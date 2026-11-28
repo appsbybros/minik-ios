@@ -84,18 +84,23 @@ func configure(locale:String,strings:String)->void:
 	if store!=null:store.start(PRODUCT)
 
 func restore_full_game()->void:
-	if store==null:notice(t("Purchase unavailable. Please try again later."));return
+	if store==null:notice(unavailable());return
 	store.restore()
 
 # ---- App Store ------------------------------------------------------------------------------------------------------
 
 func _buy()->void:
-	if store==null or not store.can_buy():notice(t("Purchase unavailable. Please try again later."));return
+	if store==null or not store.can_buy():notice(unavailable());return
 	store.buy()
 
 func _store_owned()->void:set_owned(true)
 func _store_failed(reason:String)->void:
-	if reason!="cancelled":notice(t("Purchase unavailable. Please try again later."))
+	if reason!="cancelled":notice(unavailable())
+## "Purchase unavailable" and, under it, the App Store's own answer (its error and code, or the missing product),
+## so the real cause is visible (owner, 2026-11-29). Without the StoreKit module it says so.
+func unavailable()->String:
+	var detail:="App Store: the StoreKit module is not loaded" if store==null else (str(store.get_last_problem()) if store.has_method("get_last_problem") else "")
+	return t("Purchase unavailable. Please try again later.")+("\n\n"+detail if detail!="" else "")
 # Android restore(): the ownership is what the store reports.
 func _store_restored(found:bool)->void:set_owned(found)
 

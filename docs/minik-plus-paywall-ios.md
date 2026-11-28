@@ -34,8 +34,8 @@ Nothing here has been compiled yet: the first compile is the CI Compile Check.
 
   | Target | `MinikFullAccessProductIdentifier` | `MinikFreeWeekProductIdentifier` | `MinikLegacyRemoveAdsProductIdentifier` |
   |---|---|---|---|
-  | MinikPlus | `minik_plus_full_access` | `minik_plus_free_week` | `remove_ads_minik` |
-  | MinikPlusEnglish | `minik_english_full_access` | `minik_english_free_week` | `remove_ads_minik_english` |
+  | MinikPlus | `minik_plus_full_acces` | `minik_plus_free_week` | `remove_ads_minik` |
+  | MinikPlusEnglish | `minik_english_full_acces` | `minik_english_free_week` | `remove_ads_minik_english` |
 
   The other apps have none of these keys (`MinikCommerceConfiguration.paywall == nil`), so they keep their exact
   one-product catalog.
@@ -117,6 +117,18 @@ the app no longer depends on them to let the child in:
   - A later App Store date can only move the start earlier, so this never gives a second week.
 - **Buying full access still needs the App Store.** Restore stays available.
 
+## 29 November 2026: the full-access product ID, and the App Store's own answer on screen
+
+**The real reason Unlock everything never loaded.** App Store Connect has the full-access purchases as
+`minik_plus_full_acces` and `minik_english_full_acces` (no final "s"); the apps asked for `..._full_access`, so the
+App Store answered without them in every TestFlight build. A product ID can never be changed, so `project.yml` now
+uses the App Store Connect spelling. (Android's Play product keeps `minik_plus_full_access`; it is another store.)
+
+**The App Store's own answer under the message.** Under the friendly message the window now shows, small, what the
+App Store itself said (`MinikCommerceController.storeProblemDetail`): its error with domain and code, a timeout, or
+"no product "<id>" (received: ...)" with the products it did send. Minik Maze shows the same under "Purchase
+unavailable" (`get_last_problem()` in `Maze/native/src/maze_storekit.mm`).
+
 ## Bug report of 22 November 2026: button text and the store message
 
 **Button text sat low (iPhone and iPad).** Fredoka's line box has more room above the letters than below
@@ -138,7 +150,7 @@ and the window says:
 | `.purchasesNotAllowed` (a purchase failed and `AppStore.canMakePayments` is false) | Purchases are turned off on this device. A parent can allow them in Settings > Screen Time. |
 
 All four are in both String Catalogs, in every language of the two apps. If TestFlight shows "isn't available in
-the App Store", complete `minik_plus_full_access` in App Store Connect (texts, price, review screenshot), so that
+the App Store", complete `minik_plus_full_acces` in App Store Connect (texts, price, review screenshot), so that
 it is at least "Ready to Submit".
 
 `ios-run-check.yml` installs a fresh app on an iPhone and an iPad Simulator, launches it in the chosen languages
@@ -187,9 +199,9 @@ For each app, create two In-App Purchases (Monetization > In-App Purchases):
 
 | App | Product ID | Type | Price | Display name |
 |---|---|---|---|---|
-| Minik Plus | `minik_plus_full_access` | Non-Consumable | the chosen one-time price | e.g. "Full access" / "גישה מלאה" |
+| Minik Plus | `minik_plus_full_acces` | Non-Consumable | the chosen one-time price | e.g. "Full access" / "גישה מלאה" |
 | Minik Plus | `minik_plus_free_week` | Non-Consumable | **Free** (price tier 0) | **"7-day Trial"** (Guideline 3.1.1) |
-| Minik Plus English | `minik_english_full_access` | Non-Consumable | the chosen one-time price | e.g. "Full access" |
+| Minik Plus English | `minik_english_full_acces` | Non-Consumable | the chosen one-time price | e.g. "Full access" |
 | Minik Plus English | `minik_english_free_week` | Non-Consumable | **Free** (price tier 0) | **"7-day Trial"** |
 
 1. Give each product a localized display name and description. In the description of the free one, say that the

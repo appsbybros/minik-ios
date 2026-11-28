@@ -249,6 +249,10 @@ final class MinikCommerceController: ObservableObject {
     @Published private(set) var isPaywallRequested = false
     /// Minik Plus: the reason of the latest store failure, for the window's message.
     @Published private(set) var storeProblem: MinikStoreProblem = .notAnswering
+    /// Minik Plus: what the App Store itself answered at the latest failure (its error, or which product
+    /// was missing from its answer), shown under the message so a parent or the developer sees the real
+    /// cause (owner, 29 November 2026). Empty when there is nothing more to say.
+    @Published private(set) var storeProblemDetail = ""
 
     let configuration: MinikCommerceConfiguration
     private let store: (any CommerceStore)?
@@ -505,9 +509,13 @@ final class MinikCommerceController: ObservableObject {
                 if let fullAccess = loaded.first(where: { $0.id == paywall.fullAccessProductID }) {
                     fullAccessProduct = fullAccess
                 }
-                if fullAccessProduct == nil { storeProblem = .productUnavailable }
+                if fullAccessProduct == nil {
+                    storeProblem = .productUnavailable
+                    storeProblemDetail = Self.missingProductDetail(paywall.fullAccessProductID, loaded: loaded)
+                }
             } catch {
                 storeProblem = connectionProblem()
+                storeProblemDetail = Self.storeErrorDetail(error, timeout: storeRequestTimeout)
             }
         }
         guard freeWeekProduct != nil else {
@@ -563,7 +571,7 @@ final class MinikCommerceController: ObservableObject {
                 status = .cancelled
             }
         } catch {
-            fail(purchaseProblem(error))
+            fail(purchaseProblem(error), detail: Self.storeErrorDetail(error, timeout: storeRequestTimeout))
         }
     }
 
@@ -605,8 +613,12 @@ final class MinikCommerceController: ObservableObject {
         async let entitlements = MinikStoreDeadline.value(within: timeout) {
             try await store.refreshEntitlements()
         }
-        let loadedProducts = try? await products
-        let state = try? await entitlements
+        var loadedProducts: [CommerceProduct]?
+        var productsError: Error?
+        do { loadedProducts = try await products } catch { productsError = error }
+        var state: EntitlementState?
+        var entitlementsError: Error?
+        do { state = try await entitlements } catch { entitlementsError = error }
         if let loadedProducts {
             fullAccessProduct = loadedProducts.first { $0.id == paywall.fullAccessProductID }
             freeWeekProduct = loadedProducts.first { $0.id == paywall.freeWeekProductID }
@@ -617,17 +629,51 @@ final class MinikCommerceController: ObservableObject {
         }
         if fullAccessProduct != nil && state != nil {
             status = .ready
-        } else if loadedProducts != nil && fullAccessProduct == nil {
-            // The App Store answered, without Unlock everything (e.g. not yet ready in App Store Connect).
-            fail(.productUnavailable)
+        } else if let loadedProducts, fullAccessProduct == nil {
+            // The App Store answered, without Unlock everything (e.g. not yet ready in App Store Connect,
+            // or a product ID that differs from the one in App Store Connect).
+            fail(.productUnavailable, detail: Self.missingProductDetail(paywall.fullAccessProductID, loaded: loadedProducts))
         } else {
-            fail(connectionProblem())
+            let error = productsError ?? entitlementsError
+            fail(connectionProblem(), detail: error.map { Self.storeErrorDetail($0, timeout: timeout) } ?? "")
         }
     }
 
-    private func fail(_ problem: MinikStoreProblem) {
+    private func fail(_ problem: MinikStoreProblem, detail: String = "") {
         storeProblem = problem
+        storeProblemDetail = detail
         status = .failed
+    }
+
+    /// The App Store answered without `productID`: names it and what the answer held instead.
+    nonisolated static func missingProductDetail(_ productID: CommerceProductID, loaded: [CommerceProduct]) -> String {
+        let received = loaded.map(\.id.rawValue).sorted()
+        return "App Store: no product \"\(productID.rawValue)\" (received: "
+            + (received.isEmpty ? "none" : received.joined(separator: ", ")) + ")"
+    }
+
+    /// The App Store's own error, with its domain and code, as the window shows it under the message.
+    nonisolated static func storeErrorDetail(_ error: Error, timeout: Duration) -> String {
+        if error is MinikStoreDeadline.Expired {
+            return "App Store: no answer within \(timeout.components.seconds) s"
+        }
+        if let commerceError = error as? CommerceError {
+            switch commerceError {
+            case .productNotFound(let id):
+                return "App Store: no product \"\(id.rawValue)\""
+            default:
+                return "App Store: \(commerceError)"
+            }
+        }
+        let ns = error as NSError
+        var text = "App Store: \(ns.localizedDescription) (\(ns.domain) \(ns.code))"
+        if let underlying = ns.userInfo[NSUnderlyingErrorKey] as? NSError {
+            text += " ← \(underlying.domain) \(underlying.code)"
+        }
+        if let storeKitError = error as? StoreKitError {
+            text += " [\(String(describing: storeKitError).prefix(160))]"
+        }
+        return text
     }
 
     /// A request that got no answer: the device is offline, or the App Store itself is not answering.
@@ -675,8 +721,8 @@ final class MinikCommerceController: ObservableObject {
         case .entitlements(let state):
             apply(state)
             status = .ready
-        case .failure:
-            fail(connectionProblem())
+        case .failure(let failure):
+            fail(connectionProblem(), detail: "App Store: a purchase update failed (\(failure.kind.rawValue))")
         }
     }
 

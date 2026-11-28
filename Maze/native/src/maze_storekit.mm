@@ -8,6 +8,9 @@
 //   price_changed(price)     the localized App Store price is known
 //   purchase_failed(reason)  "cancelled" or "failed"
 //   restore_finished(found)  a restore ended; found tells whether the unlock was among the purchases
+//
+// get_last_problem() is the App Store's own answer at the latest failure (its error with domain and code,
+// or that the product was missing from its answer), shown under "Purchase unavailable" (owner, 2026-11-29).
 
 #import <Foundation/Foundation.h>
 #import <StoreKit/StoreKit.h>
@@ -23,6 +26,20 @@
 // SKPaymentQueue and SKProductsRequest are deprecated in favour of the Swift-only StoreKit 2; Apple still
 // supports them.
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+
+/// An App Store error as the player's notice shows it: Apple's own text, its domain and code, and the
+/// underlying error's domain and code when there is one.
+static NSString *maze_describe(NSError *error) {
+	if (error == nil) {
+		return @"App Store: failed without an error";
+	}
+	NSMutableString *text = [NSMutableString stringWithFormat:@"App Store: %@ (%@ %ld)", error.localizedDescription ?: @"", error.domain, (long)error.code];
+	NSError *underlying = error.userInfo[NSUnderlyingErrorKey];
+	if ([underlying isKindOfClass:[NSError class]]) {
+		[text appendFormat:@" ← %@ %ld", underlying.domain, (long)underlying.code];
+	}
+	return text;
+}
 
 static void maze_emit(uint64_t p_owner, const char *p_signal) {
 	if (godot::Object *owner = p_owner ? godot::ObjectDB::get_instance(p_owner) : nullptr) {
@@ -43,6 +60,7 @@ static void maze_emit(uint64_t p_owner, const char *p_signal, const godot::Varia
 @property(nonatomic, strong) SKProductsRequest *request;
 @property(nonatomic, copy) NSString *price;
 @property(nonatomic) BOOL restoredProduct;
+@property(nonatomic, copy) NSString *lastProblem;
 @end
 
 @implementation MazeStoreObserver
@@ -62,7 +80,13 @@ static void maze_emit(uint64_t p_owner, const char *p_signal, const godot::Varia
 			self.product = item;
 		}
 	}
+	if (self.product == nil) {
+		BOOL invalid = [response.invalidProductIdentifiers containsObject:self.productId];
+		self.lastProblem = [NSString stringWithFormat:@"App Store: no product \"%@\"%@", self.productId,
+				invalid ? @" (invalid product identifier)" : @""];
+	}
 	if (self.product != nil) {
+		self.lastProblem = nil;
 		NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
 		formatter.numberStyle = NSNumberFormatterCurrencyStyle;
 		formatter.locale = self.product.priceLocale;
@@ -77,6 +101,7 @@ static void maze_emit(uint64_t p_owner, const char *p_signal, const godot::Varia
 
 - (void)request:(SKRequest *)request didFailWithError:(NSError *)error {
 	// No network or no product yet: the next buy() asks again.
+	self.lastProblem = maze_describe(error);
 	self.request = nil;
 }
 
@@ -96,6 +121,9 @@ static void maze_emit(uint64_t p_owner, const char *p_signal, const godot::Varia
 			case SKPaymentTransactionStateFailed: {
 				if (ours) {
 					BOOL cancelled = [transaction.error.domain isEqualToString:SKErrorDomain] && transaction.error.code == SKErrorPaymentCancelled;
+					if (!cancelled) {
+						self.lastProblem = maze_describe(transaction.error);
+					}
 					maze_emit(self.owner, "purchase_failed", godot::String(cancelled ? "cancelled" : "failed"));
 				}
 				[queue finishTransaction:transaction];
@@ -118,6 +146,9 @@ static void maze_emit(uint64_t p_owner, const char *p_signal, const godot::Varia
 
 - (void)paymentQueue:(SKPaymentQueue *)queue restoreCompletedTransactionsFailedWithError:(NSError *)error {
 	BOOL cancelled = [error.domain isEqualToString:SKErrorDomain] && error.code == SKErrorPaymentCancelled;
+	if (!cancelled) {
+		self.lastProblem = maze_describe(error);
+	}
 	maze_emit(self.owner, "purchase_failed", godot::String(cancelled ? "cancelled" : "failed"));
 }
 
@@ -135,6 +166,7 @@ protected:
 		godot::ClassDB::bind_method(godot::D_METHOD("restore"), &MazeStoreKit::restore);
 		godot::ClassDB::bind_method(godot::D_METHOD("can_buy"), &MazeStoreKit::can_buy);
 		godot::ClassDB::bind_method(godot::D_METHOD("get_price"), &MazeStoreKit::get_price);
+		godot::ClassDB::bind_method(godot::D_METHOD("get_last_problem"), &MazeStoreKit::get_last_problem);
 		ADD_SIGNAL(godot::MethodInfo("owned"));
 		ADD_SIGNAL(godot::MethodInfo("pending"));
 		ADD_SIGNAL(godot::MethodInfo("price_changed", godot::PropertyInfo(godot::Variant::STRING, "price")));
@@ -160,10 +192,18 @@ public:
 			return false;
 		}
 		if (observer.product == nil) {
+			if (observer.lastProblem == nil) {
+				observer.lastProblem = observer.request != nil ? @"App Store: still waiting for the product's answer"
+						: [NSString stringWithFormat:@"App Store: no product \"%@\" yet", observer.productId];
+			}
 			[observer requestProduct];
 			return false;
 		}
-		return [SKPaymentQueue canMakePayments];
+		if (![SKPaymentQueue canMakePayments]) {
+			observer.lastProblem = @"In-app purchases are turned off on this device (SKPaymentQueue.canMakePayments is false)";
+			return false;
+		}
+		return true;
 	}
 
 	void buy() {
@@ -181,6 +221,11 @@ public:
 		}
 		observer.restoredProduct = NO;
 		[[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
+	}
+
+	/// The App Store's answer at the latest failure, or empty.
+	godot::String get_last_problem() const {
+		return observer != nil && observer.lastProblem != nil ? godot::String::utf8(observer.lastProblem.UTF8String) : godot::String();
 	}
 
 	godot::String get_price() const {

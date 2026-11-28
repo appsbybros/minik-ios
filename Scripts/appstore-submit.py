@@ -12,9 +12,12 @@ For each app (Xcode scheme) it
   with the version), creates or reuses the app's review submission, adds the version and submits it. App Store
   Connect's own answer is printed in full, so anything it still needs (age rating, App Privacy, screenshots...) is
   named;
-- with --replace-build as well: a version already waiting for review with an older build is withdrawn from review
-  (its review submission cancelled), then sent again with the newest build and the purchases that were waiting
-  with it. The version loses its place in the review queue.
+- with --replace-build as well: a version already waiting for review with an older build, or without a purchase
+  named by --iaps, is withdrawn from review (its review submission cancelled), then sent again with the newest build,
+  the purchases named by --iaps and the purchases that were in review with it. The version loses its place in the
+  review queue. The purchases go back to "Ready to Submit" some time after the withdrawal; the script waits for that
+  before it adds them, and at the end checks that every one of them is in review (on 22 November 2026 Minik Plus's
+  two purchases were "In Review", were not counted as waiting, and the version went to review without them).
 
 It never releases a version (no release requests) and never changes prices, texts or screenshots.
 Needs ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY (the .p8 text) and PyJWT with cryptography. Prints no secrets.
@@ -34,6 +37,10 @@ _spec.loader.exec_module(meta)
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 IN_REVIEW = {"WAITING_FOR_REVIEW", "IN_REVIEW", "PENDING_DEVELOPER_RELEASE", "PROCESSING_FOR_APP_STORE",
              "PENDING_APPLE_RELEASE", "READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "ACCEPTED"}
+# In-app purchase states: in a review submission (or past it), and the state a purchase must be in to be added.
+IAP_IN_REVIEW = {"WAITING_FOR_REVIEW", "IN_REVIEW"}
+IAP_DONE = {"APPROVED", "PENDING_BINARY_APPROVAL"}
+IAP_READY = "READY_TO_SUBMIT"
 
 
 def call(method, path, body=None):
@@ -65,6 +72,24 @@ def find_app(bundle_id):
         if app["attributes"].get("bundleId") == bundle_id:
             return app
     return None
+
+
+def iap_states(app_id):
+    return {p["attributes"].get("productId"): p["attributes"].get("state")
+            for p in get(f"/apps/{app_id}/inAppPurchasesV2?limit=50").get("data", [])}
+
+
+def wait_for_iaps(app_id, product_ids, tries=50):
+    """After a withdrawal: waits until none of product_ids is still in review (they return to Ready to Submit)."""
+    import time
+    states = iap_states(app_id)
+    for _ in range(tries):
+        busy = {pid: states.get(pid) for pid in product_ids if states.get(pid) in IAP_IN_REVIEW}
+        if not busy:
+            return states
+        time.sleep(6)
+        states = iap_states(app_id)
+    return states
 
 
 def wait_for_state(version_id, wanted, tries=40):
@@ -113,8 +138,14 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
         print(f"   review submission {s['id']}: {s['attributes'].get('state')}")
 
     newest = next((b for b in builds if b["attributes"].get("processingState") == "VALID" and not b["attributes"].get("expired")), None)
-    waiting_iaps = [p for p in iaps if p["attributes"].get("state") == "WAITING_FOR_REVIEW"]
-    if submit and replace_build and state == "WAITING_FOR_REVIEW" and newest and (not attached or attached["id"] != newest["id"]):
+    # Purchases that are in review now ("Waiting for Review" or already "In Review"): they go back with the version.
+    waiting_iaps = [p for p in iaps if p["attributes"].get("state") in IAP_IN_REVIEW]
+    missing_iaps = sorted(p["attributes"].get("productId") for p in iaps
+                          if p["attributes"].get("productId") in iap_ids and p["attributes"].get("state") == IAP_READY)
+    older_build = bool(newest) and (not attached or attached["id"] != newest["id"])
+    if state == "WAITING_FOR_REVIEW" and missing_iaps:
+        print(f"   NOTE: version {version} waits for review without: {', '.join(missing_iaps)}")
+    if submit and replace_build and state == "WAITING_FOR_REVIEW" and newest and (older_build or missing_iaps):
         open_submission = next((s for s in submissions if s["attributes"].get("state") == "WAITING_FOR_REVIEW"), None)
         if not open_submission:
             print("   no cancellable review submission found")
@@ -128,9 +159,16 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
         state = wait_for_state(version_id, EDITABLE)
         print(f"   version {version} is now {state}")
         iap_ids = set(iap_ids) | {p["attributes"].get("productId") for p in waiting_iaps}
+        wait_for_iaps(app_id, iap_ids)
         iaps = get(f"/apps/{app_id}/inAppPurchasesV2?limit=50").get("data", [])
         for p in iaps:
             print(f"   in-app purchase {p['attributes'].get('productId')}: {p['attributes'].get('state')}")
+        stuck = sorted(p["attributes"].get("productId") for p in iaps
+                       if p["attributes"].get("productId") in iap_ids and p["attributes"].get("state") in IAP_IN_REVIEW)
+        if stuck:
+            print(f"::error::still in the cancelled review, not added again: {', '.join(stuck)}. Run submit again "
+                  "(without replace_build) once they show Ready to Submit.")
+            return False
         submissions = get(f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS&limit=20").get("data", [])
     if state in IN_REVIEW:
         print(f"   version {version} is already {state}: nothing to submit")
@@ -181,13 +219,30 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
     # submission (Apple: STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION otherwise).
     for p in iaps:
         if p["attributes"].get("state") == "READY_TO_SUBMIT" and p["attributes"].get("productId") in iap_ids:
-            write("POST", "/inAppPurchaseSubmissions",
-                  {"data": {"type": "inAppPurchaseSubmissions",
-                            "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": p["id"]}}}}})
+            added, _ = write("POST", "/inAppPurchaseSubmissions",
+                             {"data": {"type": "inAppPurchaseSubmissions",
+                                       "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": p["id"]}}}}})
+            if not added:
+                # Sending the version without its purchase is what must not happen: stop before submitting.
+                print(f"::error::could not add {p['attributes'].get('productId')}; the version was not submitted")
+                return False
     ok, payload = write("PATCH", f"/reviewSubmissions/{submission_id}",
                         {"data": {"type": "reviewSubmissions", "id": submission_id, "attributes": {"submitted": True}}})
     if ok:
         print(f"   SUBMITTED: {scheme} {version} is now {payload['data']['attributes'].get('state')}")
+        # Every purchase named by --iaps (and every one that was in review before a withdrawal) must now be in review.
+        import time
+        for _ in range(10):
+            states = iap_states(app_id)
+            left_out = sorted(pid for pid in iap_ids if states.get(pid) not in IAP_IN_REVIEW | IAP_DONE)
+            if not left_out:
+                break
+            time.sleep(6)
+        for pid in sorted(iap_ids):
+            print(f"   in-app purchase {pid}: {states.get(pid)}")
+        if left_out:
+            print(f"::error::sent to review WITHOUT these purchases: {', '.join(left_out)}")
+            return False
     return ok
 
 

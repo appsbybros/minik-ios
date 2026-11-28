@@ -265,6 +265,17 @@ struct MinikPlusPaywallView: View {
                 .foregroundStyle(MinikPretty.color(0xC2416E))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            // The App Store's own answer (its error and code, or the missing product), so the real
+            // cause is visible instead of only the friendly message (owner, 29 November 2026).
+            if !commerce.storeProblemDetail.isEmpty {
+                Text(verbatim: commerce.storeProblemDetail)
+                    .font(MinikPretty.bodyFont(12 * textScale))
+                    .foregroundStyle(MinikPretty.color(0x6B6480))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+                    .environment(\.layoutDirection, .leftToRight)
+            }
             Button {
                 Task { await commerce.reloadStore() }
             } label: {

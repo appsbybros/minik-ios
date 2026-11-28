@@ -163,7 +163,9 @@ targets:
         # App Store product IDs are unique per developer account. The free week is the free
         # Non-Consumable "7-day Trial" (App Review 3.1.1). Whoever bought the earlier Remove Ads
         # (remove_ads_minik) has full access forever; it is no longer sold.
-        MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER: minik_plus_full_access
+        # The full-access IDs in App Store Connect are spelled "..._full_acces" (no final s) and an
+        # App Store product ID can never be changed, so the app asks for exactly that spelling.
+        MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER: minik_plus_full_acces
         MINIK_FREE_WEEK_PRODUCT_IDENTIFIER: minik_plus_free_week
         MINIK_LEGACY_REMOVE_ADS_PRODUCT_IDENTIFIER: remove_ads_minik
         CODE_SIGN_ENTITLEMENTS: Resources/Entitlements/MinikLanguage.entitlements
@@ -266,7 +268,9 @@ targets:
         # App Store product IDs are unique per developer account. The free week is the free
         # Non-Consumable "7-day Trial" (App Review 3.1.1). Whoever bought the earlier Remove Ads
         # (remove_ads_minik_english) has full access forever; it is no longer sold.
-        MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER: minik_english_full_access
+        # The full-access IDs in App Store Connect are spelled "..._full_acces" (no final s) and an
+        # App Store product ID can never be changed, so the app asks for exactly that spelling.
+        MINIK_FULL_ACCESS_PRODUCT_IDENTIFIER: minik_english_full_acces
         MINIK_FREE_WEEK_PRODUCT_IDENTIFIER: minik_english_free_week
         MINIK_LEGACY_REMOVE_ADS_PRODUCT_IDENTIFIER: remove_ads_minik_english
         CODE_SIGN_ENTITLEMENTS: Resources/Entitlements/MinikLanguage.entitlements

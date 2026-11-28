@@ -656,7 +656,7 @@ final class MinikPlusAccessTests: XCTestCase {
         let bundle = Bundle.main
         XCTAssertEqual(
             bundle.object(forInfoDictionaryKey: MinikPaywallProducts.fullAccessProductInfoKey) as? String,
-            "minik_plus_full_access"
+            "minik_plus_full_acces"
         )
         XCTAssertEqual(
             bundle.object(forInfoDictionaryKey: MinikPaywallProducts.freeWeekProductInfoKey) as? String,
@@ -680,7 +680,7 @@ final class MinikPlusAccessTests: XCTestCase {
 
         let commerce = MinikCommerceConfiguration.load(product: .minikPlus, bundle: bundle)
         XCTAssertNil(commerce.removeAdsProductID)
-        XCTAssertEqual(commerce.paywall?.fullAccessProductID.rawValue, "minik_plus_full_access")
+        XCTAssertEqual(commerce.paywall?.fullAccessProductID.rawValue, "minik_plus_full_acces")
         XCTAssertNil(MinikAdsConfiguration.load(product: .minikPlus, bundle: bundle).providerConfiguration)
         // MINIK_NO_ADS: the Google adapter is not compiled and the SDK is not in the process.
         XCTAssertTrue(ProductionMinikInterstitialAdServiceFactory.make() is UnconfiguredMinikInterstitialAdService)
