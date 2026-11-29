@@ -1,7 +1,7 @@
 {
  "android": {
   "repository": "MinikMaze",
-  "commit": "dce34b5653401054b62578edc635742824eb7419",
+  "commit": "c7f7b0efda9ba3f76a4161123842548fc4408d2f",
   "path": "app/src/main/assets/"
  },
  "family": {
@@ -231,7 +231,7 @@
   "validate_variants.gd.uid": "72a9b8bbccf30e7da537cae6ca6d42a409b1312aefe090375844e451e2b12f9c",
   "words.gd": "313a64af785bdcf95180ffaccf9d2bc531a0629171dd58c42ed3a6426905bf10",
   "words.gd.uid": "19505223c3885a2f0178a0fec172a480754d9575848988bfd9026745c3bb1085",
-  "world.gd": "8cd718bb8e3ed181a136ebade9449e11731b352d28f004771fe57a080ccfbcfd",
+  "world.gd": "d070c69d89f9d07134eeed9aa855f304f6f543f62909617cbf10874f200e99a2",
   "world.gd.uid": "85f0b149e1fa2dafc82312c8a20a9f074b6a73476991d8645bf92f8ba7107fc0"
  }
 }

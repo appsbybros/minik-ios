@@ -1,0 +1,47 @@
+name: App Store price
+# Reports an app's App Store price (check), or makes the app free (free). Only started by hand, and "free" only when
+# the owner asked for it. In-app purchases keep their own prices.
+run-name: ${{ format('App Store price {0} ({1})', inputs.apps, inputs.mode) }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: Schemes separated by commas (e.g. MinikAmudu)
+        required: true
+        default: MinikAmudu
+      mode:
+        description: check (only report) or free (make the app free from today)
+        required: true
+        default: check
+        type: choice
+        options:
+          - check
+          - free
+
+permissions:
+  contents: read
+
+jobs:
+  price:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Report or set the price
+        shell: bash
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APPS: ${{ inputs.apps }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          [[ "$APPS" =~ ^[A-Za-z,]+$ ]] || { echo "::error::apps must be scheme names separated by commas"; exit 1; }
+          export ASC_KEY_ID="$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')"
+          export ASC_ISSUER_ID="$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]')"
+          python3 -m pip install --quiet "pyjwt[crypto]"
+          python3 Scripts/appstore-price.py --apps "$APPS" "--$MODE"

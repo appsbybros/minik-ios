@@ -546,7 +546,7 @@ func settings()->void:
 		var choices:Array=MazeWords.NAMES.keys()
 		for lang in choices:select.add_item(MazeWords.NAMES[lang])
 		select.select(maxi(0,choices.find(profile.data[pair[0]])))
-		select.item_selected.connect(func(index):profile.data[pair[0]]=choices[index];profile.save();text.language=str(profile.data.ui);ui.layout_direction=Control.LAYOUT_DIRECTION_RTL if text.rtl() else Control.LAYOUT_DIRECTION_LTR;configure_platform();settings())
+		select.item_selected.connect(func(index):set_interface_language(str(choices[index])))
 		box.add_child(select)
 	box.add_child(label(text.t("Graphics"),23))
 	var quality:=OptionButton.new();quality.custom_minimum_size.y=60;quality.add_theme_font_size_override("font_size",24)
@@ -556,6 +556,22 @@ func settings()->void:
 	quality.item_selected.connect(func(index):profile.data.quality=modes[index];profile.save();apply_quality());box.add_child(quality)
 	box.add_child(label(text.t("Battery friendly: fewer effects. High quality: smoother edges and shadows."),20))
 	box.add_child(button(text.t("Back"),parent_screen))
+## The interface language also sets the language of the questions (owner, 29 Nov 2026: an English interface still
+## asked in Hebrew). The word language, the prompts and the explorer questions were set once from the phone's
+## language at the first start and never followed this setting. Explorer questions exist in English and Hebrew; the
+## grown-up can still choose the other one in "Adventure mode and subjects". An unfinished level restarts in the new
+## language (as when the question language changes there); completed levels, scores and the purchase stay.
+func set_interface_language(code:String)->void:
+	if not MazeWords.NAMES.has(code):return
+	var changed:=code!=str(profile.data.ui) or code!=str(profile.data.learning) or code!=str(profile.data.prompt_language)
+	profile.data.ui=code;profile.data.learning=code;profile.data.prompt_language=code
+	var questions:="he" if code=="he" else "en"
+	changed=changed or questions!=str(profile.data.question_language)
+	profile.data.question_language=questions
+	if changed:profile.data.active="";session_live=false
+	profile.save()
+	text.language=code;ui.layout_direction=Control.LAYOUT_DIRECTION_RTL if text.rtl() else Control.LAYOUT_DIRECTION_LTR
+	configure_platform();settings()
 func style_select(select:OptionButton)->void:
 	MazeSkyUI.dress(select)
 	var popup:=select.get_popup();popup.add_theme_stylebox_override("panel",MazeSkyUI.surface(MazeSkyUI.BLUE,false,true))
