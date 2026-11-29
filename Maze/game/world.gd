@@ -527,6 +527,8 @@ func journey_screen(first:int=0)->void:
 	var start:=maxi(1,view.current-1) if first==0 else first
 	var previous:=button("‹",func():journey_screen(maxi(1,start-7)));previous.disabled=start<=1;row.add_child(previous)
 	var next:=button("›",func():journey_screen(mini(99,start+7)));next.disabled=start+8>100;row.add_child(next)
+	# The arrows share the row: a button with wrapped text has no width of its own, so they had shrunk to slivers.
+	for arrow in [previous,next]:arrow.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	box.add_child(button(text.t("Back"),home,MazeSkyUI.PINK))
 
 func settings()->void:
@@ -648,6 +650,9 @@ func make_hud()->void:
 	var top:=PanelContainer.new();top.name="Top";top.add_theme_stylebox_override("panel",style(Color(.97,.99,1,.92)));hud.add_child(top)
 	var row:=HBoxContainer.new();row.layout_direction=ui.layout_direction;row.add_theme_constant_override("separation",12);top.add_child(row)
 	var pause:=button("→" if text.rtl() else "←",pause_screen,MazeSkyUI.PINK);pause.name="Back";pause.custom_minimum_size=Vector2(76,76);row.add_child(pause)
+	# An arrow sits on the font's maths axis, about 3 pixels below the letters' middle: lift it to the face's centre.
+	for state in ["normal","hover","pressed","disabled","normal_mirrored","hover_mirrored","pressed_mirrored","disabled_mirrored"]:
+		var lifted:=pause.get_theme_stylebox(state).duplicate() as StyleBox;lifted.content_margin_top-=3;lifted.content_margin_bottom+=3;pause.add_theme_stylebox_override(state,lifted)
 	score_label=label("",28);score_label.autowrap_mode=TextServer.AUTOWRAP_OFF;score_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_child(score_label)
 	health_label=label("",28);health_label.autowrap_mode=TextServer.AUTOWRAP_OFF;health_label.custom_minimum_size.x=110;row.add_child(health_label)
 	word_label=label("",26);word_label.name="Word";word_label.add_theme_stylebox_override("normal",style(Color(.98,.98,1,.95)));hud.add_child(word_label)

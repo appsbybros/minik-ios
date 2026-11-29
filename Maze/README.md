@@ -33,6 +33,13 @@ template. The game itself is copied, not rewritten.
 - **The family catalogue:** iOS uses the copy inside the app and downloads nothing.
 - **The privacy page:** an iOS version of Android's text (iPhone and iPad, App Store, no online records, no Android backup).
 - **The test-level tool:** off, as in Android release builds.
+- **Bigger on iPhone (29 Nov 2026):** the game is laid out on a 720-pixel square stretched to the screen's short side,
+  which made text about 13 points on a 375-point iPhone. `maze_services_ios.gd` scales the whole game
+  (`content_scale_factor`) so one game pixel is 0.72 points on every iPhone (a 26-pixel label is about 19 points);
+  iPads keep the 720 layout. The menus scroll where the bigger content no longer fits, as they already did on
+  landscape phones. A desktop test run takes the iPhone's width with `-- --ios-services --ios-points=375`.
+- **Same as Android 1.5.2 (dce34b5):** button text centred on the button face (it sat 3-4 px low), long switch labels
+  wrap, and the Levels ‹ › arrows take their row. These are fixed in the Android source and copied by the sync script.
 
 ## Updating from Android
 

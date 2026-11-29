@@ -52,7 +52,36 @@ func _init()->void:
 	Engine.register_singleton("MazeServices",self)
 
 func _ready()->void:
-	if layer!=null:get_viewport().size_changed.connect(_place_all)
+	if layer==null:return
+	get_viewport().size_changed.connect(_place_all)
+	_scale_for_iphone()
+	get_tree().root.size_changed.connect(_scale_for_iphone)
+
+## Bigger text and controls on iPhone (owner, 2026-11-29: "too small, hard to read and looks bad", every screen and
+## dialog). The game is laid out on a 720-pixel square stretched to the screen's short side, so on a 375-point
+## iPhone one game pixel is half a point: a 26-pixel button label came out at about 13 points, smaller than the
+## Android host's own windows (18-24 sp). The whole game (text, buttons, cards, the playing controls) is scaled up
+## by the short side so one game pixel is about 0.72 points on every iPhone: 26 pixels are about 19 points. iPads
+## (768 points and more) keep the 720 layout, which already gives more than a point per game pixel. The layouts in
+## world.gd and here follow the smaller game area (about 520 game pixels wide on a 375-point iPhone), and the menus
+## scroll where they are longer than the screen.
+const POINTS_PER_GAME_PIXEL:=0.72
+func _scale_for_iphone()->void:
+	var points:=_short_side_points()
+	if points<=0:return
+	var factor:=clampf(720.0*POINTS_PER_GAME_PIXEL/points,1.0,1.6)
+	if not is_equal_approx(get_tree().root.content_scale_factor,factor):get_tree().root.content_scale_factor=factor
+
+## The screen's short side in points (UIKit's unit). A desktop test run can give it with "-- --ios-points=375".
+func _short_side_points()->float:
+	if OS.get_name()!="iOS":
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--ios-points="):return float(arg.split("=")[1])
+		return 0.0
+	var scale:=DisplayServer.screen_get_scale()
+	var size:=Vector2(DisplayServer.window_get_size())
+	if scale<=0 or size.x<=0 or size.y<=0:return 0.0
+	return minf(size.x,size.y)/scale
 
 # ---- Android MazeServices methods ---------------------------------------------------------------------------------
 
@@ -100,6 +129,8 @@ func _store_failed(reason:String)->void:
 ## so the real cause is visible (owner, 2026-11-29). Without the StoreKit module it says so.
 func unavailable()->String:
 	var detail:="App Store: the StoreKit module is not loaded" if store==null else (str(store.get_last_problem()) if store.has_method("get_last_problem") else "")
+	# The version and build, so a screenshot says which TestFlight build it came from (owner, 2026-11-29).
+	if store!=null and store.has_method("get_app_version"):detail+=("\n" if detail!="" else "")+"Minik Maze "+str(store.get_app_version())
 	return t("Purchase unavailable. Please try again later.")+("\n\n"+detail if detail!="" else "")
 # Android restore(): the ownership is what the store reports.
 func _store_restored(found:bool)->void:set_owned(found)

@@ -10,7 +10,8 @@
 //   restore_finished(found)  a restore ended; found tells whether the unlock was among the purchases
 //
 // get_last_problem() is the App Store's own answer at the latest failure (its error with domain and code,
-// or that the product was missing from its answer), shown under "Purchase unavailable" (owner, 2026-11-29).
+// or that the product was missing from its answer), shown under "Purchase unavailable" (owner, 2026-11-29),
+// with get_app_version() ("1.5.1 (2261)") so the notice also says which build it came from.
 
 #import <Foundation/Foundation.h>
 #import <StoreKit/StoreKit.h>
@@ -167,6 +168,7 @@ protected:
 		godot::ClassDB::bind_method(godot::D_METHOD("can_buy"), &MazeStoreKit::can_buy);
 		godot::ClassDB::bind_method(godot::D_METHOD("get_price"), &MazeStoreKit::get_price);
 		godot::ClassDB::bind_method(godot::D_METHOD("get_last_problem"), &MazeStoreKit::get_last_problem);
+		godot::ClassDB::bind_method(godot::D_METHOD("get_app_version"), &MazeStoreKit::get_app_version);
 		ADD_SIGNAL(godot::MethodInfo("owned"));
 		ADD_SIGNAL(godot::MethodInfo("pending"));
 		ADD_SIGNAL(godot::MethodInfo("price_changed", godot::PropertyInfo(godot::Variant::STRING, "price")));
@@ -226,6 +228,14 @@ public:
 	/// The App Store's answer at the latest failure, or empty.
 	godot::String get_last_problem() const {
 		return observer != nil && observer.lastProblem != nil ? godot::String::utf8(observer.lastProblem.UTF8String) : godot::String();
+	}
+
+	/// "1.5.1 (2261)": the app's version and build, shown with the App Store's answer so a screenshot of a
+	/// failed purchase says which TestFlight build it came from.
+	godot::String get_app_version() const {
+		NSDictionary *info = [[NSBundle mainBundle] infoDictionary];
+		NSString *version = [NSString stringWithFormat:@"%@ (%@)", info[@"CFBundleShortVersionString"] ?: @"?", info[@"CFBundleVersion"] ?: @"?"];
+		return godot::String::utf8(version.UTF8String);
 	}
 
 	godot::String get_price() const {

@@ -41,7 +41,9 @@ static func surface(c:Color=BLUE,pressed:bool=false,panel:bool=false,disabled:bo
 		svg+='<rect x="4" y="12" width="232" height="63" rx="24" fill="#3869a5" opacity=".18"/><rect x="5" y="9" width="230" height="60" rx="23" fill="%s"/><rect x="5" y="%s" width="230" height="60" rx="23" fill="url(#face)" stroke="%s" stroke-width="2"/><rect x="13" y="%s" width="214" height="54" rx="19" fill="none" stroke="white" stroke-opacity=".72" stroke-width="2"/><rect x="25" y="%s" width="190" height="15" rx="7" fill="url(#shine)"/></svg>' % [edge,str(y),border,str(y+4),str(y+6)]
 	var s:=StyleBoxTexture.new();s.texture=svg_texture(key,svg)
 	s.texture_margin_left=36;s.texture_margin_right=36;s.texture_margin_top=32 if panel else 24;s.texture_margin_bottom=36 if panel else 28
-	s.content_margin_left=20;s.content_margin_right=20;s.content_margin_top=14 if panel else 8;s.content_margin_bottom=14 if panel else 20
+	# Text is centred on the face, not on face plus lip (owner's rule, 29 Nov 2026): the face is rows 1-61 of 80
+	# (7-67 pressed), so 4 and 23 put the glyphs in its middle, measured on the ink; pressed text moves down with it.
+	s.content_margin_left=20;s.content_margin_right=20;s.content_margin_top=14 if panel else (10 if pressed else 4);s.content_margin_bottom=14 if panel else (17 if pressed else 23)
 	return s
 static func dress(b:BaseButton,c:Color=BLUE)->void:
 	b.mouse_filter=Control.MOUSE_FILTER_PASS
@@ -52,6 +54,8 @@ static func dress(b:BaseButton,c:Color=BLUE)->void:
 	b.add_theme_color_override("font_disabled_color",Color("718b9e"));b.add_theme_font_override("font",font(true))
 static func toggle(b:CheckButton)->void:
 	dress(b,BLUE)
+	# A long label ("Ajuster automatiquement") wraps instead of making the card wider than a small phone.
+	b.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	for on in [false,true]:
 		var x:=43 if on else 17
 		var svg:='<svg xmlns="http://www.w3.org/2000/svg" width="64" height="38"><rect x="2" y="3" width="60" height="32" rx="16" fill="%s"/><rect x="4" y="4" width="56" height="25" rx="13" fill="%s"/><circle cx="%s" cy="17" r="12" fill="white" stroke="#b8ddf4" stroke-width="2"/></svg>' % ["#269d90" if on else "#6999be","#70d4bd" if on else "#c8e4f5",str(x)]
