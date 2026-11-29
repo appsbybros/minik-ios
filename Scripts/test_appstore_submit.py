@@ -246,5 +246,60 @@ class ResubmitWithPurchases(unittest.TestCase):
         self.assertNotEqual(fake.version_state, "WAITING_FOR_REVIEW", out.getvalue())
 
 
+class StorePageReport(unittest.TestCase):
+    """The read-only report of the forms besides texts, screenshots and build (29 November 2026: the owner asked
+    to get every remaining app ready to submit)."""
+
+    def setUp(self):
+        self.saved = submit.call
+
+    def tearDown(self):
+        submit.call = self.saved
+
+    def report(self, rating, review, category="GAMES", prices=("0.0",)):
+        def fake(method, path, body=None):
+            assert method == "GET", path
+            if path.startswith("/apps/app1/appInfos"):
+                return 200, {"data": [{"id": "live", "attributes": {"state": "READY_FOR_DISTRIBUTION"}},
+                                      {"id": "draft", "attributes": {"state": "PREPARE_FOR_SUBMISSION",
+                                                                     "appStoreAgeRating": "FOUR_PLUS"}}]}
+            if path == "/appInfos/draft/primaryCategory":
+                return 200, {"data": {"id": category} if category else None}
+            if path == "/appInfos/draft/ageRatingDeclaration":
+                return 200, {"data": {"attributes": rating}}
+            if path.startswith("/apps/app1/appPriceSchedule/manualPrices"):
+                return 200, {"data": [], "included": [{"type": "appPricePoints", "attributes": {"customerPrice": p}}
+                                                      for p in prices]}
+            if path == "/appStoreVersions/v1/appStoreReviewDetail":
+                return 200, {"data": {"attributes": review} if review is not None else None}
+            raise AssertionError(path)
+        submit.call = fake
+        out = io.StringIO()
+        with redirect_stdout(out):
+            submit.store_page_report({"id": "app1", "attributes": {"contentRightsDeclaration": None}}, "v1")
+        return out.getvalue()
+
+    def test_names_what_is_missing_and_never_prints_contact_details(self):
+        out = self.report({"violenceCartoonOrFantasy": "NONE", "gamblingSimulated": None, "kidsAgeBand": None},
+                          {"contactFirstName": "A", "contactLastName": "B", "contactPhone": "+972 50",
+                           "contactEmail": "x@y.z", "demoAccountRequired": False, "notes": "abc"},
+                          category=None, prices=())
+        self.assertIn("content rights: NOT ANSWERED", out)
+        self.assertIn("primary category: NOT SET", out)
+        self.assertIn("unanswered: gamblingSimulated", out)
+        self.assertNotIn("kidsAgeBand", out)
+        self.assertIn("price: NOT SET", out)
+        self.assertIn("contact complete", out)
+        self.assertNotIn("x@y.z", out)
+        self.assertNotIn("+972", out)
+
+    def test_complete_page(self):
+        out = self.report({"violenceCartoonOrFantasy": "NONE"}, None)
+        self.assertIn("primary category: GAMES", out)
+        self.assertIn("every question answered", out)
+        self.assertIn("price: free", out)
+        self.assertIn("App Review information: NOT FILLED IN", out)
+
+
 if __name__ == "__main__":
     unittest.main()

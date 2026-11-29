@@ -84,6 +84,50 @@ def find_app(bundle_id):
     return None
 
 
+# Age-rating answers that may stay empty: overrides, the Kids age band (only for "Made for Kids") and the info link.
+OPTIONAL_AGE_RATING = {"ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "kidsAgeBand",
+                       "developerAgeRatingInfoUrl"}
+LIVE_INFO_STATES = {"READY_FOR_DISTRIBUTION", "READY_FOR_SALE", "REPLACED_WITH_NEW_INFO"}
+
+
+def store_page_report(app, version_id):
+    """Read-only: the App Store Connect forms a first submission needs besides texts, screenshots and the build.
+    Prints which are filled in, never the owner's contact details. App Privacy is not in Apple's API: not reported."""
+    app_id = app["id"]
+    print(f"   content rights: {app['attributes'].get('contentRightsDeclaration') or 'NOT ANSWERED'}")
+    try:
+        infos = get(f"/apps/{app_id}/appInfos?limit=10").get("data", [])
+        info = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState"))
+                     not in LIVE_INFO_STATES), infos[0] if infos else None)
+        if info:
+            category = get(f"/appInfos/{info['id']}/primaryCategory").get("data")
+            print(f"   primary category: {category['id'] if category else 'NOT SET'}")
+            rating = (get(f"/appInfos/{info['id']}/ageRatingDeclaration").get("data") or {}).get("attributes") or {}
+            open_answers = sorted(k for k, v in rating.items() if v is None and k not in OPTIONAL_AGE_RATING)
+            print(f"   age rating: {info['attributes'].get('appStoreAgeRating') or '-'}; "
+                  + (f"unanswered: {', '.join(open_answers)}" if open_answers else "every question answered")
+                  + (f"; Kids age band {rating['kidsAgeBand']}" if rating.get("kidsAgeBand") else ""))
+    except RuntimeError as error:
+        print(f"   app information: {error}")
+    try:
+        prices = get(f"/apps/{app_id}/appPriceSchedule/manualPrices?include=appPricePoint&limit=5")
+        points = [p.get("attributes", {}).get("customerPrice") for p in prices.get("included", [])
+                  if p.get("type") == "appPricePoints"]
+        print(f"   price: {', '.join('free' if float(p or 0) == 0 else p for p in points) if points else 'NOT SET'}")
+    except (RuntimeError, ValueError) as error:
+        print(f"   price: {error}")
+    try:
+        detail = (get(f"/appStoreVersions/{version_id}/appStoreReviewDetail").get("data") or {}).get("attributes")
+        if detail is None:
+            print("   App Review information: NOT FILLED IN")
+        else:
+            contact = all(detail.get(k) for k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail"))
+            print(f"   App Review information: contact {'complete' if contact else 'INCOMPLETE'}, "
+                  f"sign-in required {detail.get('demoAccountRequired')}, notes {len(detail.get('notes') or '')} characters")
+    except RuntimeError as error:
+        print(f"   App Review information: {error}")
+
+
 def add_iap_version_item(iap, submission_id):
     """A first purchase goes to review as its own version inside the app's review submission (Apple refuses
     POST /inAppPurchaseSubmissions for it: "has no pending version for submission"). Finds the purchase's
@@ -196,6 +240,8 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
     submissions = get(f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS&limit=20").get("data", [])
     for s in submissions:
         print(f"   review submission {s['id']}: {s['attributes'].get('state')}")
+    if not submit:
+        store_page_report(app, version_id)
 
     newest = next((b for b in builds if b["attributes"].get("processingState") == "VALID" and not b["attributes"].get("expired")), None)
     # Purchases that are in review now ("Waiting for Review" or already "In Review"): they go back with the version.
