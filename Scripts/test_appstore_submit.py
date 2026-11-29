@@ -34,6 +34,7 @@ class FakeConnect:
         self.first_purchase = first_purchase  # Apple refuses /inAppPurchaseSubmissions ("no pending version")
         self.held = held                  # times the cancelled submission still holds the version
         self.iap_items = {}               # submission id -> purchase ids added as purchase versions
+        self.hide_items = False           # Apple's item list does not show which version an item holds
         self.log = []
 
     def iap_list(self):
@@ -71,7 +72,7 @@ class FakeConnect:
                 return 200, {"data": [{"id": "ver-" + match.group(1), "attributes": {"state": "PREPARE_FOR_SUBMISSION"}}]}
             match = re.match(r"/reviewSubmissions/(\w+)/items", path)
             if match:
-                items = self.items.get(match.group(1), [])
+                items = [] if self.hide_items else self.items.get(match.group(1), [])
                 return 200, {"data": [{"relationships": {"appStoreVersion": {"data": {"id": "v1"}}}} for _ in items]}
         if method == "PATCH" and path.startswith("/reviewSubmissions/"):
             sid = path.rsplit("/", 1)[1]
@@ -106,6 +107,9 @@ class FakeConnect:
                 self.held -= 1
                 return 409, {"errors": [{"code": "STATE_ERROR.ENTITY_STATE_INVALID", "meta": {"associatedErrors": {
                     "/appStoreVersions/v1": [{"code": "STATE_ERROR.ITEM_PART_OF_ANOTHER_SUBMISSION"}]}}}]}
+            if "version" in self.items[sid] and self.hide_items:
+                return 409, {"errors": [{"code": "ENTITY_ERROR", "detail":
+                    "appStoreVersion with id v1 was already added to this reviewSubmission."}]}
             self.items[sid].append("version")
             return 201, {}
         if method == "POST" and path == "/inAppPurchaseSubmissions":
@@ -203,6 +207,17 @@ class ResubmitWithPurchases(unittest.TestCase):
         self.assertEqual(fake.version_state, "WAITING_FOR_REVIEW")
         self.assertEqual(fake.iaps["minik_plus_full_acces"], "WAITING_FOR_REVIEW")
         self.assertNotIn("minik_english_full_acces", out.split("SUBMITTED", 1)[1])
+
+    def test_a_version_already_in_the_draft_is_not_an_error(self):
+        """29 November: Minik Plus English's version was in the draft, but the item list did not show it."""
+        fake = FakeConnect("READY_FOR_REVIEW", "b2", {"minik_english_full_acces": "READY_TO_SUBMIT"},
+                           {"draft": "READY_FOR_REVIEW"}, first_purchase=True)
+        fake.items["draft"] = ["version"]
+        fake.hide_items = True
+        ok, out = self.run_submit(fake, ["minik_english_full_acces"])
+        self.assertTrue(ok, out)
+        self.assertIn("already in this review submission", out)
+        self.assertEqual(fake.iaps["minik_english_full_acces"], "WAITING_FOR_REVIEW")
 
     def test_purchases_that_never_return_stop_the_resubmission(self):
         fake = FakeConnect("WAITING_FOR_REVIEW", "b1",

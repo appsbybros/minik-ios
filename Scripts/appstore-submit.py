@@ -123,6 +123,10 @@ def add_version_item(submission_id, version_id, tries=20):
         ok, payload = write("POST", "/reviewSubmissionItems", body)
         if ok:
             return True
+        if "already added to this reviewSubmission" in json.dumps(payload or {}):
+            # The item list does not show what each item holds, so a version already in this draft lands here.
+            print("    the version is already in this review submission")
+            return True
         if "ITEM_PART_OF_ANOTHER_SUBMISSION" not in json.dumps(payload or {}) or attempt == tries - 1:
             return False
         print("    the cancelled review still holds the version; trying again in 15 s")
