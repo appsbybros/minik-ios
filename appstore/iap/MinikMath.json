@@ -1,0 +1,19 @@
+{
+  "about": "Minik Math's remove-ads purchase, filled in by Scripts/appstore-iap.py (workflow 'App Store in-app purchase'). The price is NOT here: the owner chooses it. The product ID must match MINIK_REMOVE_ADS_PRODUCT_IDENTIFIER of MinikMath in project.yml.",
+  "bundleId": "com.appsbybros.minik.math",
+  "productId": "remove_ads_math",
+  "referenceName": "Minik Math remove ads",
+  "type": "NON_CONSUMABLE",
+  "familySharable": false,
+  "reviewNote": "One-time, non-consumable purchase that removes the ads for good. Without it, the app shows a child-directed, non-personalised interstitial ad after some finished practice rounds (never during a round); with it, no ads are shown. To reach it: Home screen > scroll to the bottom > \"Parents · Remove ads\" > answer the grown-up question > \"Remove ads · <price>\". \"Restore purchase\" is on the same screen.",
+  "localizations": {
+    "en-US": {
+      "name": "Remove Ads",
+      "description": "Removes all ads from Minik Math for good"
+    },
+    "he": {
+      "name": "הסרת פרסומות",
+      "description": "מסירה לתמיד את כל הפרסומות מ־Minik Math"
+    }
+  }
+}

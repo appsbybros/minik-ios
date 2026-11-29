@@ -979,6 +979,10 @@ final class ArenaView: UIView {
         text(turnText, turnCenter, top.midY + 6, hudSize)
         text(penaltyText, rtl ? textLeft : textRight, top.midY + 6, hudSize, 0xffffc6cb, right: !rtl, left: rtl)
         var instructionText = instruction()
+        // The result of a throw is shown once: when the instruction box already says it (the throw is being resolved,
+        // or this player is out), the boxes under it keep their own text (Android AmuduView, 2026-11-29: the store
+        // picture showed "You caught the ball! The thrower gets a penalty." twice).
+        let resultAbove = instructionText == feedbackText()
         let seconds = engine.countdownSeconds()
         if seconds >= 0 && seconds <= 5 {
             instructionText += "\n" + (engine.actor(engine.actionActor).map { RuleText.name($0, ownId) } ?? "") + " · " + String(seconds)
@@ -1012,7 +1016,7 @@ final class ArenaView: UIView {
                 status = LearningCopy.get("lesson_status")
             } else if engine.practice != nil {
                 status = tr("Practice at your own pace · progress is saved", "מתאמנים בקצב שלכם · ההתקדמות נשמרת")
-            } else if engine.time < engine.infoUntil {
+            } else if engine.time < engine.infoUntil && !resultAbove {
                 status = feedbackText()
             } else if mine?.active == false {
                 // A player who is out cannot run or catch: no running hint (bug report 2026-11-22, 5.x).
@@ -1048,7 +1052,8 @@ final class ArenaView: UIView {
             shoutRect = .zero
             // Bug report 2026-11-22 (5.4): the same 14-point, reading-edge text as the status above it; in landscape the
             // box is as tall as its text and ends above the view button.
-            let outText = engine.time < engine.infoUntil ? feedbackText() : (rules == .spud ? RuleText["spudOut"] : RuleText["askReturn"])
+            let showResult = engine.time < engine.infoUntil && !resultAbove
+            let outText = showResult ? feedbackText() : (rules == .spud ? RuleText["spudOut"] : RuleText["askReturn"])
             let outHeight = wide ? max(44, paragraphHeight(outText, sideWidth - 12, 14) + 14) : 0
             let box = wide ? CGRect(x: 12, y: height - 66 - outHeight, width: sideWidth - 12, height: outHeight)
                 : CGRect(x: 12, y: height * 0.855, width: width - 24, height: height - 50 - height * 0.855)
@@ -1064,7 +1069,7 @@ final class ArenaView: UIView {
                 label = RuleText["askReturn"]
             }
             panel(ctx, box, canRequest ? 0xffe91e63 : 0xff173047)
-            paragraph(engine.time < engine.infoUntil ? feedbackText() : label, box, 14, center: false)
+            paragraph(showResult ? feedbackText() : label, box, 14, center: false)
             returnRect = canRequest ? box : .zero
         }
         // Bug report 2026-11-22 (3.3): 8 points under the bottom buttons in portrait (3 before).

@@ -1,0 +1,19 @@
+{
+  "about": "Minik Bounce's remove-ads purchase, filled in by Scripts/appstore-iap.py (workflow 'App Store in-app purchase'). The price is NOT here: the owner chooses it. The product ID must match MINIK_REMOVE_ADS_PRODUCT_IDENTIFIER of MinikRetroPingPong in project.yml.",
+  "bundleId": "com.appsbybros.minik.bouncelearn",
+  "productId": "remove_ads",
+  "referenceName": "Minik Bounce remove ads",
+  "type": "NON_CONSUMABLE",
+  "familySharable": false,
+  "reviewNote": "One-time, non-consumable purchase that removes the ads for good. Without it, the app shows a child-directed, non-personalised interstitial ad after some finished games (never during a game); with it, no ads are shown. To reach it: the game setup screen > \"For parents\" > answer the grown-up question > \"Remove ads · <price>\" (the first item on the page). \"Restore purchase\" is on the same page.",
+  "localizations": {
+    "en-US": {
+      "name": "Remove Ads",
+      "description": "Removes all ads from Minik Bounce for good"
+    },
+    "he": {
+      "name": "הסרת פרסומות",
+      "description": "מסירה לתמיד את כל הפרסומות מ־Minik Bounce"
+    }
+  }
+}
