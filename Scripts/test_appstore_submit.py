@@ -193,6 +193,17 @@ class ResubmitWithPurchases(unittest.TestCase):
         self.assertIn("still holds the version", out)
         self.assertEqual(fake.version_state, "WAITING_FOR_REVIEW")
 
+    def test_purchases_of_other_apps_in_iaps_are_not_counted_and_a_draft_version_is_sent(self):
+        """29 November: one run named both Plus apps' purchases; Minik Plus English's version waited in a draft."""
+        fake = FakeConnect("READY_FOR_REVIEW", "b2", {"minik_plus_full_acces": "READY_TO_SUBMIT"},
+                           {"draft": "READY_FOR_REVIEW"}, first_purchase=True)
+        fake.items["draft"] = ["version"]
+        ok, out = self.run_submit(fake, ["minik_plus_full_acces", "minik_english_full_acces"])
+        self.assertTrue(ok, out)
+        self.assertEqual(fake.version_state, "WAITING_FOR_REVIEW")
+        self.assertEqual(fake.iaps["minik_plus_full_acces"], "WAITING_FOR_REVIEW")
+        self.assertNotIn("minik_english_full_acces", out.split("SUBMITTED", 1)[1])
+
     def test_purchases_that_never_return_stop_the_resubmission(self):
         fake = FakeConnect("WAITING_FOR_REVIEW", "b1",
                            {"minik_plus_free_week": "IN_REVIEW"}, {"old": "WAITING_FOR_REVIEW"}, return_delay=10**6)

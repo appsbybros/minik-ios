@@ -34,7 +34,9 @@ _spec = importlib.util.spec_from_file_location("appstore_metadata", ROOT / "Scri
 meta = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(meta)
 
-EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
+# READY_FOR_REVIEW: the version is in a review submission that was not sent yet (a draft); it can still be sent.
+EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY",
+            "READY_FOR_REVIEW"}
 IN_REVIEW = {"WAITING_FOR_REVIEW", "IN_REVIEW", "PENDING_DEVELOPER_RELEASE", "PROCESSING_FOR_APP_STORE",
              "PENDING_APPLE_RELEASE", "READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "ACCEPTED"}
 # In-app purchase states: in a review submission (or past it), and the state a purchase must be in to be added.
@@ -287,11 +289,12 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
         import time
         for _ in range(10):
             states = iap_states(app_id)
-            left_out = sorted(pid for pid in iap_ids if states.get(pid) not in IAP_IN_REVIEW | IAP_DONE)
+            # --iaps can name purchases of several apps: only this app's own purchases count here.
+            left_out = sorted(pid for pid in iap_ids if pid in states and states[pid] not in IAP_IN_REVIEW | IAP_DONE)
             if not left_out:
                 break
             time.sleep(6)
-        for pid in sorted(iap_ids):
+        for pid in sorted(pid for pid in iap_ids if pid in states):
             print(f"   in-app purchase {pid}: {states.get(pid)}")
         if left_out:
             print(f"::error::sent to review WITHOUT these purchases: {', '.join(left_out)}")
