@@ -22,7 +22,7 @@ _spec.loader.exec_module(submit)
 class FakeConnect:
     """Just enough of App Store Connect for run(): one app, one version, builds, purchases, submissions."""
 
-    def __init__(self, version_state, attached, iaps, submissions, return_delay=3):
+    def __init__(self, version_state, attached, iaps, submissions, return_delay=3, first_purchase=False, held=0):
         self.version_state = version_state
         self.attached = attached
         self.iaps = dict(iaps)            # productId -> state
@@ -31,6 +31,9 @@ class FakeConnect:
         self.return_delay = return_delay  # polls until withdrawn purchases are Ready to Submit again
         self.pending_return = None
         self.withdrawn = set()            # purchases that were in the cancelled review
+        self.first_purchase = first_purchase  # Apple refuses /inAppPurchaseSubmissions ("no pending version")
+        self.held = held                  # times the cancelled submission still holds the version
+        self.iap_items = {}               # submission id -> purchase ids added as purchase versions
         self.log = []
 
     def iap_list(self):
@@ -63,6 +66,9 @@ class FakeConnect:
                 return 200, {"data": self.iap_list()}
             if path.startswith("/reviewSubmissions?"):
                 return 200, {"data": [{"id": sid, "attributes": {"state": state}} for sid, state in self.submissions.items()]}
+            match = re.match(r"/v2/inAppPurchases/iap-(\w+)/versions", path)
+            if match:
+                return 200, {"data": [{"id": "ver-" + match.group(1), "attributes": {"state": "PREPARE_FOR_SUBMISSION"}}]}
             match = re.match(r"/reviewSubmissions/(\w+)/items", path)
             if match:
                 items = self.items.get(match.group(1), [])
@@ -79,6 +85,8 @@ class FakeConnect:
             if attributes.get("submitted"):
                 self.submissions[sid] = "WAITING_FOR_REVIEW"
                 self.version_state = "WAITING_FOR_REVIEW"
+                for pid in self.iap_items.get(sid, []):
+                    self.iaps[pid] = "WAITING_FOR_REVIEW"
                 return 200, {"data": {"attributes": {"state": "WAITING_FOR_REVIEW"}}}
         if method == "PATCH" and path == "/appStoreVersions/v1/relationships/build":
             self.attached = body["data"]["id"]
@@ -88,10 +96,23 @@ class FakeConnect:
             self.items["new"] = []
             return 201, {"data": {"id": "new", "attributes": {"state": "READY_FOR_REVIEW"}}}
         if method == "POST" and path == "/reviewSubmissionItems":
-            self.items[body["data"]["relationships"]["reviewSubmission"]["data"]["id"]].append("version")
+            relationships = body["data"]["relationships"]
+            sid = relationships["reviewSubmission"]["data"]["id"]
+            if "inAppPurchaseVersion" in relationships:
+                pid = relationships["inAppPurchaseVersion"]["data"]["id"][len("ver-"):]
+                self.iap_items.setdefault(sid, []).append(pid)
+                return 201, {}
+            if self.held > 0:
+                self.held -= 1
+                return 409, {"errors": [{"code": "STATE_ERROR.ENTITY_STATE_INVALID", "meta": {"associatedErrors": {
+                    "/appStoreVersions/v1": [{"code": "STATE_ERROR.ITEM_PART_OF_ANOTHER_SUBMISSION"}]}}}]}
+            self.items[sid].append("version")
             return 201, {}
         if method == "POST" and path == "/inAppPurchaseSubmissions":
             pid = body["data"]["relationships"]["inAppPurchaseV2"]["data"]["id"][len("iap-"):]
+            if self.first_purchase:
+                return 409, {"errors": [{"code": "ENTITY_ERROR.RELATIONSHIP.INVALID",
+                                         "detail": f"InAppPurchase {pid} has no pending version for submission"}]}
             if self.iaps.get(pid) != "READY_TO_SUBMIT":
                 return 409, {"errors": [{"code": "STATE_ERROR", "detail": pid + " is not ready"}]}
             self.iaps[pid] = "WAITING_FOR_REVIEW"
@@ -153,6 +174,25 @@ class ResubmitWithPurchases(unittest.TestCase):
         self.assertNotIn(("PATCH", "/reviewSubmissions/old"), fake.log)
         self.assertIn("waits for review without: minik_plus_free_week, minik_plus_full_acces", out)
 
+    def test_a_first_purchase_goes_in_as_its_own_version_item(self):
+        """29 November: Apple refused /inAppPurchaseSubmissions for Minik Plus English's first purchases."""
+        fake = FakeConnect("WAITING_FOR_REVIEW", "b1",
+                           {"minik_english_free_week": "WAITING_FOR_REVIEW", "minik_english_full_acces": "WAITING_FOR_REVIEW"},
+                           {"old": "WAITING_FOR_REVIEW"}, first_purchase=True)
+        ok, out = self.run_submit(fake, ["minik_english_free_week", "minik_english_full_acces"])
+        self.assertTrue(ok, out)
+        self.assertEqual(set(fake.iaps.values()), {"WAITING_FOR_REVIEW"}, out)
+        self.assertIn(("GET", "/v2/inAppPurchases/iap-minik_english_full_acces/versions?limit=50"), fake.log)
+
+    def test_the_version_is_added_once_the_cancelled_review_lets_go_of_it(self):
+        """29 November: Minik Plus's version was still part of the cancelled submission (ITEM_PART_OF_ANOTHER_SUBMISSION)."""
+        fake = FakeConnect("WAITING_FOR_REVIEW", "b1", {"minik_plus_full_acces": "READY_TO_SUBMIT"},
+                           {"old": "WAITING_FOR_REVIEW"}, held=2)
+        ok, out = self.run_submit(fake, ["minik_plus_full_acces"])
+        self.assertTrue(ok, out)
+        self.assertIn("still holds the version", out)
+        self.assertEqual(fake.version_state, "WAITING_FOR_REVIEW")
+
     def test_purchases_that_never_return_stop_the_resubmission(self):
         fake = FakeConnect("WAITING_FOR_REVIEW", "b1",
                            {"minik_plus_free_week": "IN_REVIEW"}, {"old": "WAITING_FOR_REVIEW"}, return_delay=10**6)
@@ -166,7 +206,8 @@ class ResubmitWithPurchases(unittest.TestCase):
         original = fake.__call__
 
         def refuse_purchases(method, path, body=None):
-            if path == "/inAppPurchaseSubmissions":
+            purchase_item = path == "/reviewSubmissionItems" and "inAppPurchaseVersion" in body["data"]["relationships"]
+            if path == "/inAppPurchaseSubmissions" or purchase_item:
                 fake.log.append((method, path))
                 return 409, {"errors": [{"code": "STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION"}]}
             return original(method, path, body)

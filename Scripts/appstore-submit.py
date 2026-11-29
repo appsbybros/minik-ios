@@ -46,6 +46,14 @@ IAP_READY = "READY_TO_SUBMIT"
 def call(method, path, body=None):
     if "releaseRequest" in path or "phasedRelease" in path:
         raise SystemExit("refused: this script never releases a version")
+    if path.startswith("/v2/"):
+        # Apple's v2 resources (in-app purchases and their versions) share the host and the key.
+        saved = meta.API
+        meta.API = saved.rsplit("/v1", 1)[0] + "/v2"
+        try:
+            return meta.http_call(method, path[len("/v2"):], body)
+        finally:
+            meta.API = saved
     return meta.http_call(method, path, body)
 
 
@@ -72,6 +80,52 @@ def find_app(bundle_id):
         if app["attributes"].get("bundleId") == bundle_id:
             return app
     return None
+
+
+def add_iap_version_item(iap, submission_id):
+    """A first purchase goes to review as its own version inside the app's review submission (Apple refuses
+    POST /inAppPurchaseSubmissions for it: "has no pending version for submission"). Finds the purchase's
+    version that is not approved yet (or creates one) and adds it to the submission. True when Apple accepted."""
+    status, payload = call("GET", f"/v2/inAppPurchases/{iap['id']}/versions?limit=50")
+    print(f"    GET /v2/inAppPurchases/{iap['id']}/versions: HTTP {status}"
+          + ("" if status == 200 else f" - {meta.errors_text(payload)}"))
+    if status != 200:
+        return False
+    versions = payload.get("data", [])
+    for v in versions:
+        print(f"      purchase version {v['id']}: {v['attributes'].get('state')}")
+    done = {"APPROVED", "ACCEPTED", "REPLACED_WITH_NEW_VERSION"}
+    editable = next((v for v in versions if v["attributes"].get("state") not in done), None)
+    if editable is None:
+        ok, created = write("POST", "/inAppPurchaseVersions",
+                            {"data": {"type": "inAppPurchaseVersions", "relationships": {
+                                "inAppPurchase": {"data": {"type": "inAppPurchases", "id": iap["id"]}}}}})
+        if not ok:
+            return False
+        editable = created["data"]
+    ok, _ = write("POST", "/reviewSubmissionItems",
+                  {"data": {"type": "reviewSubmissionItems", "relationships": {
+                      "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission_id}},
+                      "inAppPurchaseVersion": {"data": {"type": "inAppPurchaseVersions", "id": editable["id"]}}}}})
+    return ok
+
+
+def add_version_item(submission_id, version_id, tries=20):
+    """Adds the app version to the submission. Right after a withdrawal the cancelled submission can still hold
+    it for a while (ITEM_PART_OF_ANOTHER_SUBMISSION): then it waits and tries again."""
+    import time
+    body = {"data": {"type": "reviewSubmissionItems", "relationships": {
+        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission_id}},
+        "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}}
+    for attempt in range(tries):
+        ok, payload = write("POST", "/reviewSubmissionItems", body)
+        if ok:
+            return True
+        if "ITEM_PART_OF_ANOTHER_SUBMISSION" not in json.dumps(payload or {}) or attempt == tries - 1:
+            return False
+        print("    the cancelled review still holds the version; trying again in 15 s")
+        time.sleep(15)
+    return False
 
 
 def iap_states(app_id):
@@ -209,11 +263,7 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
         if rel and rel.get("id") == version_id:
             has_version = True
     if not has_version:
-        ok, _ = write("POST", "/reviewSubmissionItems",
-                      {"data": {"type": "reviewSubmissionItems", "relationships": {
-                          "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission_id}},
-                          "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}})
-        if not ok:
+        if not add_version_item(submission_id, version_id):
             return False
     # A first non-consumable must go to review together with a version: it is added once the version is in the
     # submission (Apple: STATE_ERROR.FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION otherwise).
@@ -222,6 +272,9 @@ def run(scheme, version, submit, iap_ids=(), replace_build=False):
             added, _ = write("POST", "/inAppPurchaseSubmissions",
                              {"data": {"type": "inAppPurchaseSubmissions",
                                        "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": p["id"]}}}}})
+            if not added:
+                print("    trying the purchase's own version in the review submission instead")
+                added = add_iap_version_item(p, submission_id)
             if not added:
                 # Sending the version without its purchase is what must not happen: stop before submitting.
                 print(f"::error::could not add {p['attributes'].get('productId')}; the version was not submitted")
