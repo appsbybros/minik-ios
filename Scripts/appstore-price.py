@@ -45,8 +45,14 @@ def schedule(app_id):
     payload = get(f"/apps/{app_id}/appPriceSchedule?include=baseTerritory")
     data = payload.get("data") or {}
     base = (((data.get("relationships") or {}).get("baseTerritory") or {}).get("data") or {}).get("id", "?")
-    prices = get(f"/appPriceSchedules/{data.get('id', app_id)}/manualPrices?"
-                 + urllib.parse.urlencode({"include": "appPricePoint,territory", "limit": "50"}))
+    try:
+        prices = get(f"/appPriceSchedules/{data.get('id', app_id)}/manualPrices?"
+                     + urllib.parse.urlencode({"include": "appPricePoint,territory", "limit": "50"}))
+    except RuntimeError as error:
+        # An app whose "Pricing and Availability" was never filled in has no schedule to list (HTTP 404).
+        if "HTTP 404" not in str(error):
+            raise
+        return base, []
     points = {item["id"]: item.get("attributes", {}) for item in prices.get("included", [])
               if item.get("type") == "appPricePoints"}
     rows = []

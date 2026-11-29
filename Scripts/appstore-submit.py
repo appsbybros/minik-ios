@@ -116,7 +116,7 @@ def store_page_report(app, version_id):
                   if p.get("type") == "appPricePoints"]
         print(f"   price: {', '.join('free' if float(p or 0) == 0 else p for p in points) if points else 'NOT SET'}")
     except (RuntimeError, ValueError) as error:
-        print(f"   price: {error}")
+        print("   price: NOT SET" if "HTTP 404" in str(error) else f"   price: {error}")
     try:
         detail = (get(f"/appStoreVersions/{version_id}/appStoreReviewDetail").get("data") or {}).get("attributes")
         if detail is None:

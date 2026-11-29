@@ -91,6 +91,18 @@ class PriceTests(unittest.TestCase):
         self.assertEqual(fake.posts, [])
         self.assertIn("already free", out)
 
+    def test_never_priced_app_reads_as_no_price(self):
+        fake = FakeConnect()
+        original = fake.__call__
+
+        def no_schedule(method, path, body=None):
+            if method == "GET" and path.startswith("/appPriceSchedules/app1/manualPrices") and not fake.posts:
+                return 404, {"errors": [{"title": "There is no resource of type 'null' with id 'app1'"}]}
+            return original(method, path, body)
+        ok, out = self.run_with(no_schedule, False)
+        self.assertTrue(ok, out)
+        self.assertIn("no manual price", out)
+
     def test_refusal_is_reported(self):
         fake = FakeConnect(refuse=True)
         ok, out = self.run_with(fake, True)
