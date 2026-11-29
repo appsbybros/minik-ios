@@ -86,7 +86,7 @@ def find_app(bundle_id):
 
 # Age-rating answers that may stay empty: overrides, the Kids age band (only for "Made for Kids") and the info link.
 OPTIONAL_AGE_RATING = {"ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "kidsAgeBand",
-                       "developerAgeRatingInfoUrl"}
+                       "developerAgeRatingInfoUrl", "gracRatingClassificationNumber"}
 LIVE_INFO_STATES = {"READY_FOR_DISTRIBUTION", "READY_FOR_SALE", "REPLACED_WITH_NEW_INFO"}
 
 
@@ -110,7 +110,8 @@ def store_page_report(app, version_id):
     except RuntimeError as error:
         print(f"   app information: {error}")
     try:
-        prices = get(f"/apps/{app_id}/appPriceSchedule/manualPrices?include=appPricePoint&limit=5")
+        schedule = get(f"/apps/{app_id}/appPriceSchedule").get("data") or {}
+        prices = get(f"/appPriceSchedules/{schedule.get('id', app_id)}/manualPrices?include=appPricePoint&limit=5")
         points = [p.get("attributes", {}).get("customerPrice") for p in prices.get("included", [])
                   if p.get("type") == "appPricePoints"]
         print(f"   price: {', '.join('free' if float(p or 0) == 0 else p for p in points) if points else 'NOT SET'}")

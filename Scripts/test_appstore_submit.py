@@ -267,7 +267,9 @@ class StorePageReport(unittest.TestCase):
                 return 200, {"data": {"id": category} if category else None}
             if path == "/appInfos/draft/ageRatingDeclaration":
                 return 200, {"data": {"attributes": rating}}
-            if path.startswith("/apps/app1/appPriceSchedule/manualPrices"):
+            if path == "/apps/app1/appPriceSchedule":
+                return 200, {"data": {"id": "app1", "type": "appPriceSchedules"}}
+            if path.startswith("/appPriceSchedules/app1/manualPrices"):
                 return 200, {"data": [], "included": [{"type": "appPricePoints", "attributes": {"customerPrice": p}}
                                                       for p in prices]}
             if path == "/appStoreVersions/v1/appStoreReviewDetail":
