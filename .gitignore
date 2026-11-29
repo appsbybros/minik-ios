@@ -12,6 +12,12 @@ GeneratedInfoPlists/
 !Config/Firebase/MinikPingPong/GoogleService-Info.plist
 # Triple Shot's registration, once the owner adds it (project.yml, target MinikTripleShot).
 !Config/Firebase/MinikTripleShot/GoogleService-Info.plist
+# The MinikSwish registrations of the online games (owner, 2026-11-29).
+!Config/Firebase/MinikAmudu/GoogleService-Info.plist
+!Config/Firebase/MinikMultiPingPong/GoogleService-Info.plist
+!Config/Firebase/MinikSplash/GoogleService-Info.plist
+!Config/Firebase/MinikSquash/GoogleService-Info.plist
+!Config/Firebase/MinikBeachVolley/GoogleService-Info.plist
 
 # Xcode user data and build output
 DerivedData/

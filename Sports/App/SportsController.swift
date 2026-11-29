@@ -56,8 +56,6 @@ final class SportsController: ObservableObject, SportsOnlineHost {
     @Published var pausePresented = false
     /// Android `FamilyTournamentUi.confirmSave` ("Save this tournament?").
     @Published private(set) var saveCupPresented = false
-    @Published var gatePresented = false
-    @Published var gateAnswer = ""
     @Published var shareSheet: SportsShare?
     @Published private(set) var revision = 0
 
@@ -97,7 +95,6 @@ final class SportsController: ObservableObject, SportsOnlineHost {
     private var nonce: Int64 = 0
     private var paused = false
     private var lifecyclePaused = false
-    private var gateAction: (() -> Void)?
     private let sounds = SportsSounds()
     private let music = SportsMusic()
     private var memoryObserver: NSObjectProtocol?
@@ -829,27 +826,10 @@ final class SportsController: ObservableObject, SportsOnlineHost {
 
     // MARK: Parent gate and zone
 
-    /// Android `parentGate(action)`: "For a grown-up: 8 × 7 = ?".
+    /// Android `parentGate(action)` = `FamilyAdultGate.open(this, action)` (Android 5ebdc75): the shared grown-up check
+    /// with a new multiplication each time, instead of the old fixed "8 × 7" (the apps teach multiplication).
     func parentGate(_ action: @escaping () -> Void) {
-        gateAnswer = ""
-        gateAction = action
-        gatePresented = true
-    }
-
-    func confirmGate() {
-        let action = gateAction
-        gatePresented = false
-        gateAction = nil
-        if gateAnswer.trimmingCharacters(in: .whitespaces) == "56" {
-            action?()
-        } else {
-            message(tr("Please try again.", "נסו שוב."))
-        }
-    }
-
-    func cancelGate() {
-        gatePresented = false
-        gateAction = nil
+        FamilyMessages.shared.adultGate(action)
     }
 
     func parentZone() { page(.parentZone) }

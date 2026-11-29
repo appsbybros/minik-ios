@@ -393,10 +393,14 @@ def sha(path):
 def check_files(android):
     pairs = [("Audio/" + n + ".mp3", MODULE + "/res/raw/" + n + ".mp3") for n in SOUNDS]
     pairs += [("Art/" + n, MODULE + "/assets/art/" + n) for n in ("atlas.json", "directions.json", "volley-actions.json", "volley-passes.json")]
-    pairs += [("Privacy/privacy-%s.html" % n, MODULE + "/assets/privacy/%s.html" % n) for n in LANGUAGES]
+    # The privacy pages are iOS's own since 2026-11-29 (Android's describe Google ads, Google Play purchases and
+    # Android): they are checked for being present in every language, not for matching Android.
+    missing = [n for n in LANGUAGES if not os.path.isfile(os.path.join(SPORTS, "Privacy/privacy-%s.html" % n))]
+    for n in missing:
+        print("  missing: Privacy/privacy-%s.html" % n)
     pairs += [("Assets.xcassets/Menu/%s_menu_clean.imageset/%s_menu_clean.png" % (n, n), "%s/src/main/res/drawable-nodpi/%s_menu_clean.png" % (n, n))
               for n in ("squash", "volley")]
-    ok = True
+    ok = not missing
     for ios, droid in pairs:
         if sha(os.path.join(SPORTS, ios)) != sha(os.path.join(android, droid)):
             print("  differs: " + ios)

@@ -581,6 +581,9 @@ targets:
         buildPhase: resources
       - path: Resources/Privacy/ModernPong/PrivacyInfo.xcprivacy
         buildPhase: resources
+      # Firebase project minikswish (online rooms), registered by the owner on 2026-11-29.
+      - path: Config/Firebase/MinikMultiPingPong/GoogleService-Info.plist
+        buildPhase: resources
       - path: Family
     info:
       properties:
@@ -609,8 +612,8 @@ targets:
         product: FirebaseDatabase
       - package: AppStoreCommerceKit
         product: AppStoreCommerceKit
-      - package: GoogleMobileAds
-        product: GoogleMobileAds
+      # No GoogleMobileAds: Multi Ping Pong never shows ads (MultiPong/MPAds.swift has no ad unit), so the SDK is
+      # not linked and Apple's privacy report lists none of Google's data (2026-11-29).
 
   MultiPongTests:
     type: bundle.unit-test
@@ -723,6 +726,9 @@ targets:
       - path: Family
       - path: Resources/Privacy/Splash/PrivacyInfo.xcprivacy
         buildPhase: resources
+      # Firebase project minikswish (online rooms), registered by the owner on 2026-11-29.
+      - path: Config/Firebase/MinikSplash/GoogleService-Info.plist
+        buildPhase: resources
     info:
       path: GeneratedInfoPlists/MinikSplash-Info.plist
       properties:
@@ -784,6 +790,9 @@ targets:
       - path: Family
       - path: Resources/Privacy/Sports/PrivacyInfo.xcprivacy
         buildPhase: resources
+      # Firebase project minikswish (online rooms), registered by the owner on 2026-11-29.
+      - path: Config/Firebase/MinikSquash/GoogleService-Info.plist
+        buildPhase: resources
     info:
       path: GeneratedInfoPlists/MinikSquash-Info.plist
       properties:
@@ -833,6 +842,9 @@ targets:
       - path: Sports
       - path: Family
       - path: Resources/Privacy/Sports/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      # Firebase project minikswish (online rooms), registered by the owner on 2026-11-29.
+      - path: Config/Firebase/MinikBeachVolley/GoogleService-Info.plist
         buildPhase: resources
     info:
       path: GeneratedInfoPlists/MinikBeachVolley-Info.plist
@@ -908,11 +920,10 @@ targets:
       - path: Family
       - path: Resources/Privacy/TripleShot/PrivacyInfo.xcprivacy
         buildPhase: resources
-      # Online play (rooms, leaderboard, progress) needs the iOS app com.appsbybros.minik.swish registered in the
-      # Firebase project minikswish, the Android app's project. Commit its GoogleService-Info.plist at this path
-      # (.gitignore allows it) and uncomment these two lines in the same commit; until then the app runs offline.
-      # - path: Config/Firebase/MinikTripleShot/GoogleService-Info.plist
-      #   buildPhase: resources
+      # Online play (rooms, leaderboard, progress): the iOS app com.appsbybros.minik.swish registered in the Firebase
+      # project minikswish, the Android app's project (owner, 2026-11-29).
+      - path: Config/Firebase/MinikTripleShot/GoogleService-Info.plist
+        buildPhase: resources
     info:
       path: GeneratedInfoPlists/MinikTripleShot-Info.plist
       properties:

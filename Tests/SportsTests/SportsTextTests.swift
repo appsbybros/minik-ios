@@ -55,9 +55,4 @@ final class SportsTextTests: XCTestCase {
         AppText.configure("nl")
         XCTAssertEqual(SportsText.feedback("Correct answer: 7", "התשובה הנכונה: 7", false), "Juiste antwoord: \u{200E}7\u{200E}")
     }
-
-    func testParentGateExpressionIsIsolated() {
-        XCTAssertEqual(ParentGate.isolate("For a grown-up: 8 × 7 = ?"), "For a grown-up: \u{2066}8 × 7 = ?\u{2069}")
-        XCTAssertEqual(ParentGate.isolate("لشخص بالغ: 8 × 7 = ؟"), "لشخص بالغ: \u{2066}8 × 7 = ؟\u{2069}")
-    }
 }

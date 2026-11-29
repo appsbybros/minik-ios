@@ -598,11 +598,9 @@ struct SportsRootView: View {
             if controller.saveCupPresented {
                 SaveCupDialog(controller: controller)
             }
-            // Under the app's own grown-up gate and toasts, which the card's links open above it.
+            // Under the toasts; the card's links and the grown-up check open above it.
+            // The grown-up check is the shared Family one (FamilyMessages.adultGate), drawn by FamilyOverlay.
             FamilyOverlay()
-            if controller.gatePresented {
-                ParentGate(controller: controller)
-            }
             SportsToastOverlay(controller: controller)
         }
         .preferredColorScheme(.light)
@@ -815,41 +813,6 @@ struct SaveCupDialog: View {
         }
         .buttonStyle(SportsSkyButtonStyle(color: color, radius: 16))
         .padding(.top, 18)
-    }
-}
-
-/// Android `parentGate(action)`: "For a grown-up: 8 × 7 = ?" with a number field.
-@MainActor
-struct ParentGate: View {
-    @ObservedObject var controller: SportsController
-
-    var body: some View {
-        let c = controller
-        let raw = c.tr("For a grown-up: 8 × 7 = ?", "למבוגר: 8 × 7 = ?")
-        DialogCard(ParentGate.isolate(raw), actions: [(c.tr("Back", "חזרה"), { c.cancelGate() }), (c.tr("Continue", "המשך"), { c.confirmGate() })],
-                   cancel: { c.cancelGate() }) {
-            TextField(c.tr("Your answer", "התשובה שלכם"), text: $controller.gateAnswer)
-                .keyboardType(.numberPad)
-                .font(.system(size: 18))
-                .foregroundColor(SportsPalette.color(ink))
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .frame(minHeight: 48)
-                .background(RoundedRectangle(cornerRadius: 10).stroke(SportsPalette.color(0xff567780), lineWidth: 1))
-                .padding(.bottom, 12)
-        }
-    }
-
-    /// Android wraps "8 × 7 = ?" (or "؟") in LRI…PDI so it reads left to right in every language.
-    nonisolated static func isolate(_ text: String) -> String {
-        guard let regex = try? NSRegularExpression(pattern: "8 × 7 = [؟?]") else { return text }
-        let ns = text as NSString
-        var output = text
-        for match in regex.matches(in: text, range: NSRange(location: 0, length: ns.length)).reversed() {
-            let found = ns.substring(with: match.range)
-            output = (output as NSString).replacingCharacters(in: match.range, with: "\u{2066}" + found + "\u{2069}")
-        }
-        return output
     }
 }
 
@@ -1469,15 +1432,35 @@ struct ParentZonePage: View {
     }
 }
 
-/// Android `privacyPage()`: the bundled policy in the device language (JavaScript off).
+/// Android `privacyPage()`: the bundled policy in the device language (JavaScript off). Only the bundled page opens
+/// inside the app; its links (Firebase, Google, the e-mail address) open in Safari or Mail, so the app has no web
+/// browsing of its own (App Store "Unrestricted Web Access: No", 2026-11-29).
 @MainActor
 struct PrivacyWeb: UIViewRepresentable {
     let language: String
+
+    final class Coordinator: NSObject, WKNavigationDelegate {
+        // The same delegate shape as Spud's policy page (Amudu/UI/Screens.swift), which builds with Swift 5.9.
+        func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            guard let url = navigationAction.request.url, !url.isFileURL else {
+                decisionHandler(.allow)
+                return
+            }
+            if navigationAction.navigationType == .linkActivated, url.scheme == "https" || url.scheme == "mailto" {
+                MainActor.assumeIsolated { UIApplication.shared.open(url) }
+            }
+            decisionHandler(.cancel)
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.defaultWebpagePreferences.allowsContentJavaScript = false
         let web = WKWebView(frame: .zero, configuration: configuration)
+        web.navigationDelegate = context.coordinator
         web.isOpaque = false
         web.backgroundColor = SportsPalette.ui(SportsPalette.page)
         if let url = Bundle.main.url(forResource: "privacy-" + language, withExtension: "html")

@@ -219,6 +219,12 @@ final class FamilyMessages: ObservableObject {
         gateRequest = FamilyGateRequest(x: 4 + Int.random(in: 0..<6), y: 3 + Int.random(in: 0..<6), approved: approved)
     }
 
+    /// Android `FamilyAdultGate.open(activity, action)`: the shared grown-up check ("x × y = ?", x in 4...9, y in 3...8)
+    /// for a host without a gate of its own (Android Sports 5ebdc75 moved to it from the fixed "8 × 7").
+    func adultGate(_ approved: @escaping () -> Void) {
+        open(nil, approved)
+    }
+
     func confirmGate() {
         guard let request = gateRequest else { return }
         if let value = FamilyMessages.answer(gateAnswer), value == request.x * request.y {
