@@ -183,8 +183,14 @@ final class Game1Tests: XCTestCase {
         )
         XCTAssertEqual(f.horseAvailableCategories(), [QuestionCategory.SCIENCE, QuestionCategory.AI, QuestionCategory.MATH])
 
+        // Android f5bc7f9: no subjects means the picker's subjects (Astronomy and Paradox are Science topics now);
+        // Android 69f01a4 adds Psychometric and SAT after Bagrut.
         f.config = TripleShotGameConfig(playerName: "P", selectedCategories: KLinkedSet<QuestionCategory>())
-        XCTAssertEqual(f.horseAvailableCategories(), Array(QuestionCategory.allCases))
+        XCTAssertEqual(f.horseAvailableCategories(), [
+            QuestionCategory.GENERAL_KNOWLEDGE, QuestionCategory.PROGRAMMING, QuestionCategory.SCIENCE, QuestionCategory.AI,
+            QuestionCategory.HISTORY, QuestionCategory.ENGLISH, QuestionCategory.KIDS_ARITHMETIC, QuestionCategory.MATH,
+            QuestionCategory.MATRICULATION_MATH, QuestionCategory.PSYCHOMETRIC, QuestionCategory.SAT,
+        ])
     }
 
     // MARK: - Texts (L675-695, L1541-1549)
@@ -322,13 +328,34 @@ final class Game1Tests: XCTestCase {
         XCTAssertTrue(opponentsScroll.isFillViewport)
         XCTAssertNotNil(root.findViewById(R.id.opponentsContainer) as ALinearLayout?)
 
-        // Tutorial card.
-        let tutorialCard: ACardView = try XCTUnwrap(root.findViewById(R.id.tutorialCard))
+        // Tutorial card (Android f5bc7f9: a TutorialPanelCard under the question card, its body in a ScrollView).
+        let tutorialCard: TutorialPanelCard = try XCTUnwrap(root.findViewById(R.id.tutorialCard))
         XCTAssertEqual(tutorialCard.visibility, AView.GONE)
+        XCTAssertEqual(tutorialCard.maxHeightPx, 0)
         let tutorialParams = try XCTUnwrap(tutorialCard.layoutParams as? AConstraintLayout.LayoutParams)
-        XCTAssertEqual(tutorialParams.verticalBias, 0.43)
+        XCTAssertEqual(tutorialParams.width, 0)
+        XCTAssertEqual(tutorialParams.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(tutorialParams.topToBottom, R.id.questionCard)
+        XCTAssertEqual(tutorialParams.topToTop, AConstraintLayout.LayoutParams.UNSET)
+        XCTAssertEqual(tutorialParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(tutorialParams.startToStart, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(tutorialParams.endToEnd, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(tutorialParams.verticalBias, 0)
         XCTAssertEqual(tutorialParams.matchConstraintMaxWidth, px(620))
         XCTAssertEqual(tutorialParams.marginStart, px(14))
+        XCTAssertEqual(tutorialParams.marginEnd, px(14))
+        XCTAssertEqual(tutorialParams.topMargin, px(8))
+        XCTAssertEqual(tutorialParams.bottomMargin, px(8))
+        let tutorialBodyScroll: AScrollView = try XCTUnwrap(root.findViewById(R.id.tutorialBodyScroll))
+        let bodyScrollParams = try XCTUnwrap(tutorialBodyScroll.layoutParams as? ALinearLayout.LayoutParams)
+        XCTAssertEqual(bodyScrollParams.height, 0)
+        XCTAssertEqual(bodyScrollParams.weight, 1)
+        XCTAssertEqual(bodyScrollParams.topMargin, px(4))
+        XCTAssertFalse(tutorialBodyScroll.isFillViewport)
+        // android:requiresFadingEdge="vertical" android:fadingEdgeLength="18dp"
+        XCTAssertEqual((tutorialBodyScroll as? AFadingEdgeScrollView)?.fadingEdgeLengthPx, px(18))
+        let tutorialBodyView: ATextView = try XCTUnwrap(root.findViewById(R.id.tutorialBody))
+        XCTAssertTrue(tutorialBodyView.parentGroup === tutorialBodyScroll)
         XCTAssertEqual(tutorialCard.radius, dimen(18))
         XCTAssertEqual(tutorialCard.cardElevation, dimen(4))
         XCTAssertEqual(tutorialCard.strokeWidth, px(2))

@@ -9,8 +9,17 @@ import XCTest
 //
 // Golden values marked "JVM" were printed by work/w-team1/golden/src/TeamGolden.kt, which holds the Kotlin functions
 // copied verbatim from the Android file (role scores, assignTeamRoles, roleHomeSpot, rebuildDefensiveAssignments,
-// the shotChance formula and updateDribbleRhythm) compiled with kotlinc 2.3.21 against model/TripleShotCharacters.kt.
+// the 6c38131 shotChance formula, since removed, and updateDribbleRhythm) compiled with kotlinc 2.3.21 against model/TripleShotCharacters.kt.
 // The acceptance invariants come from the Android device tests listed in spec 11 section 8.4.
+//
+// Android f5bc7f9 replaced the hold-for-a-better-shot gather (shotChance / shoot) with the jump that starts on the press
+// (ShotMotion, TeamShotPlanner, ShotRelease), a real alley-oop catch and defender levels: those tests were rewritten for
+// the f5bc7f9 behaviour; their expected base percentages come from a float32 emulation of the Kotlin formula.
+// Android 69f01a4 (team feedback of 2026-12-01): a far tap on the ball runs the defender to it (the steal tests reach
+// through the run), passes are aimed by the press (a clean human pass in the pass test), the double-tap alley-oop gave
+// way to cuts that go up for a timed lob and the person's jump at the rim, and a loose ball follows the rebound physics
+// (the runtime-state test saves its world point). The random draws named below were checked with a Python copy of
+// Kotlin's XorWowRandom (seed 7: 0.9576, 0.0028, 0.5480, ...; seed 4: 0.0331, ...).
 
 private typealias Court = TripleShotTeamCourtView
 private typealias Team = TripleShotTeamCourtView.Team
@@ -25,8 +34,18 @@ private final class RecordingTeamListener: TripleShotTeamCourtView.Listener {
     var guidances: [TripleShotTeamCourtView.HumanGuidance] = []
     var shotClocks: [Int] = []
     var liveTimes: [Int64] = []
+    var meters: [(Float, Float, Float, Bool)] = []
+    var releases: [(Int, ShotRelease.Timing?, TeamShotPlanner.Finish)] = []
+    var feedbackCleared = 0
 
     func onTeamBasket(team: Team, points: Int) { baskets.append((team, points)) }
+    func onShotMeter(progress01: Float, perfectStart01: Float, perfectEnd01: Float, visible: Bool) {
+        meters.append((progress01, perfectStart01, perfectEnd01, visible))
+    }
+    func onShotReleased(percent: Int, timing: ShotRelease.Timing?, finish: TeamShotPlanner.Finish) {
+        releases.append((percent, timing, finish))
+    }
+    func onShotFeedbackCleared() { feedbackCleared += 1 }
     func onPossessionChanged(team: Team) { possessions.append(team) }
     func onStatus(message: String, team: Team?) { statuses.append((message, team)) }
     func onShotQuality(percent: Int, visible: Bool) { shotQualities.append((percent, visible)) }
@@ -136,6 +155,13 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertNil(a.screenTargetId)
         XCTAssertNil(a.returnPassId)
         XCTAssertEqual(a.boost01, 0)
+        // f5bc7f9 fields: feet on the floor, no shot, no dunk frame chosen.
+        XCTAssertEqual(a.jumpAirMs, 0)
+        XCTAssertEqual(a.liftM, 0)
+        XCTAssertNil(a.shot)
+        XCTAssertEqual(a.dunkFrameIndex, -1)
+        XCTAssertEqual(a.recentMaxMps, 0)
+        XCTAssertEqual(a.trail.velocity(now: 1000).first, 0)
         // Identity semantics (Kotlin shares one mutable instance everywhere).
         let b = Court.Actor(id: "H0", team: .HUMAN, characterId: "woman_dark",
                             profile: TripleShotCharacterRoster.womanDark, x: 12, y: 34)
@@ -149,8 +175,35 @@ final class TeamCourtPart1Tests: XCTestCase {
         listener.onLiveTime(milliseconds: 16)
         listener.onHumanGuidanceChanged(guidance: Court.HumanGuidance(role: .WING, matchupName: nil,
                                                                       defenseScheme: .ZONE))
+        listener.onShotMeter(progress01: 0.5, perfectStart01: 0.4, perfectEnd01: 0.6, visible: true)
+        listener.onShotReleased(percent: 50, timing: nil, finish: .LAYUP)
+        listener.onShotFeedbackCleared()
         listener.onStatus(message: "x")
         XCTAssertEqual(listener.statuses, ["x"])
+        // 69f01a4: a screen without a queue treats an action status as an ordinary status (Kotlin default body).
+        listener.onActionStatus(message: "y")
+        listener.onActionStatus(message: "z", team: .HUMAN)
+        XCTAssertEqual(listener.statuses, ["x", "y", "z"])
+    }
+
+    // MARK: - Defender levels (151bb6a)
+
+    func testDefenderLevelTunesOnlyTheOpponentsDefenders() {
+        let court = roster1()
+        XCTAssertEqual(court.defenseLevel, DefenseLevel.TOUGH, "a view that is never given a level stays TOUGH")
+        XCTAssertEqual(court.opponentDefense.level, DefenseLevel.TOUGH)
+        court.defenseLevel = .EASY
+        XCTAssertEqual(court.opponentDefense.level, DefenseLevel.EASY)
+        XCTAssertEqual(court.toughDefense.level, DefenseLevel.TOUGH)
+        // The computer's defenders use the chosen level; the human's AI teammates always defend like TOUGH.
+        XCTAssertEqual(court.defenseFor(defender: actor(court, "O0")).level, DefenseLevel.EASY)
+        XCTAssertEqual(court.defenseFor(defender: actor(court, "H1")).level, DefenseLevel.TOUGH)
+        XCTAssertEqual(court.defenseAgainst(attacker: actor(court, "H0")).level, DefenseLevel.EASY)
+        XCTAssertEqual(court.defenseAgainst(attacker: actor(court, "O0")).level, DefenseLevel.TOUGH)
+        // configure (a rematch) keeps the level.
+        court.configure(teamSize: 2, humanCharacterId: "woman_dark", teammateCharacterIds: ["coach_67"],
+                        opponentCharacterIds: ["nova", "flare"], seed: 9)
+        XCTAssertEqual(court.defenseLevel, DefenseLevel.EASY)
     }
 
     // MARK: - Court style, hoops and role homes (spec 11 section 4.8)
@@ -503,7 +556,6 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(court.gameTime(), before)           // the fake clock did not move outside the pause
         XCTAssertEqual(court.pausedDuration, 1200)
         XCTAssertEqual(court.lastLiveTick, 0)
-        XCTAssertEqual(court.looseLastNanos, 0)
         AndroidKitTestLoop.advance(millis: 40)
         XCTAssertEqual(court.gameTime(), before + 40)
     }
@@ -629,27 +681,41 @@ final class TeamCourtPart1Tests: XCTestCase {
 
     // MARK: - Shooting (spec 11 section 4.7)
 
-    func testShotChanceMatchesTheJvmFormulaInEveryZone() {
+    func testHumanBasePercentUsesTheZoneOfThePaintedLineInMetres() {
+        // f5bc7f9 (82eb337, 04b5e70): zones are measured in floor metres from the basket, the 3-point line is the
+        // painted one (4.03 m straight on at sunset_pulse), and there is no "hold longer for a better shot" any more.
+        // Expected values: a float32 emulation of the Kotlin humanBasePercent (25 + zone * 0.67 - contest + boost
+        // - beyond-the-line penalty + finish bonus; a dunk is 72 + dunking * 0.25 - contest * 20 + boost).
         let court = roster1()
         court.startPossession(team: .HUMAN)
-        let h0 = actor(court, "H0")   // woman_dark: inside 78, midRange 83, threePoint 86
+        let h0 = actor(court, "H0")   // woman_dark: inside 78, midRange 83, threePoint 86, dunking 72
         actor(court, "O0").x = 1350; actor(court, "O0").y = 260
         actor(court, "O1").x = 320; actor(court, "O1").y = 260
-        // (y of H0 below the top hoop foot, held ms, boost, expected chance) from the JVM WDSHOT lines.
-        let goldens: [(Float, Int64, Float, Int)] = [
-            (404, 0, 0, 34), (404, 200, 0.2, 36), (404, 450, 0.35, 37), (404, 700, 0, 54), (404, 1000, 0.2, 78),
-            (404, 1500, 0.35, 80), (554, 0, 0, 36), (554, 700, 0.2, 58), (554, 1000, 0.35, 83), (554, 1500, 0, 80),
-            (704, 450, 0.2, 38), (704, 700, 0.35, 60), (704, 1000, 0, 82), (704, 1500, 0.2, 84),
+        // (y below the top hoop foot 304, metres, zone rating, JUMP_SHOT with boost 0 / 0.35)
+        let cases: [(Float, Float, Int, Float, Float)] = [
+            (354, 1.7, 78, 77.26, 80.06),     // inside 2.2 m: the inside rating
+            (404, 3.4, 83, 80.61, 83.41),     // inside the painted line: mid-range
+            (454, 5.1, 86, 78.63, 81.43),     // 1.07 m past the line: three, 0.57 m * 7 points of heave penalty
         ]
-        for (y, held, boost, expected) in goldens {
+        for (y, metres, zone, plain, boosted) in cases {
             h0.x = 834; h0.y = y
-            court.setActorBoost(actorId: "H0", boost01: boost)
             XCTAssertEqual(court.contest01(shooter: h0), 0)
-            XCTAssertEqual(court.shotChance(actor: h0, heldMs: held), expected, "y \(y) held \(held) boost \(boost)")
+            XCTAssertEqual(court.metresToHoop(actor: h0), metres, accuracy: 0.0001)
+            XCTAssertEqual(court.threeLineM(actor: h0), 4.03, accuracy: 0.0001)
+            XCTAssertEqual(court.zoneRating(actor: h0), zone)
+            court.setActorBoost(actorId: "H0", boost01: 0)
+            XCTAssertEqual(court.humanBasePercent(actor: h0, finish: .JUMP_SHOT), plain, accuracy: 0.001, "y \(y)")
+            XCTAssertEqual(court.humanBasePercent(actor: h0, finish: .LAYUP), plain + 6, accuracy: 0.001, "y \(y)")
+            XCTAssertEqual(court.humanBasePercent(actor: h0, finish: .FADEAWAY), plain - 6, accuracy: 0.001, "y \(y)")
+            XCTAssertEqual(court.humanBasePercent(actor: h0, finish: .DRIFT), plain - 4, accuracy: 0.001, "y \(y)")
+            XCTAssertEqual(court.humanBasePercent(actor: h0, finish: .DUNK), 90, accuracy: 0.001, "y \(y)")
+            court.setActorBoost(actorId: "H0", boost01: 0.35)
+            XCTAssertEqual(court.humanBasePercent(actor: h0, finish: .JUMP_SHOT), boosted, accuracy: 0.001, "y \(y)")
+            XCTAssertEqual(court.humanBasePercent(actor: h0, finish: .DUNK), 92.8, accuracy: 0.001, "y \(y)")
         }
     }
 
-    func testTwoFingerHoldGathersBeforeTheBallIsReleased() {
+    func testSecondFingerStartsTheJumpAndLiftingItThrowsAtOnce() throws {
         let court = roster1()
         let listener = RecordingTeamListener()
         court.setListener(listener: listener)
@@ -660,53 +726,109 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertTrue(court.onTouchEvent(touch(AMotionEvent.ACTION_DOWN, down, 100, 120)))
         XCTAssertTrue(court.onTouchEvent(touches(AMotionEvent.ACTION_POINTER_DOWN, actionIndex: 1, down,
                                                  ids: [0, 1], xs: [100, 400], ys: [120, 300])))
-        XCTAssertTrue(court.shotHoldActive)                  // the second finger starts the gather at once
+        // The press starts the shot at once: a standing shooter jumps in place, released by the finger.
+        XCTAssertTrue(court.shotHoldActive)
         XCTAssertEqual(court.shotPointerId, 1)
-        XCTAssertEqual(h0.motion, .SHOT_LOW)
+        XCTAssertEqual(court.pendingShotActor, "H0")
+        let shot = try XCTUnwrap(h0.shot)
+        XCTAssertEqual(shot.plan.finish, .JUMP_SHOT)
+        XCTAssertTrue(shot.timed)
+        XCTAssertEqual(shot.basePercent, -1)
+        XCTAssertEqual(shot.gatherMs, ShotRelease.GATHER_MS)
+        XCTAssertEqual(shot.airMs, ShotRelease.airMs(jumping: h0.profile.ratings.jumping))
+        XCTAssertEqual(h0.motion, .SHOT_LOW)                    // knees bend first
+        XCTAssertTrue(h0.hasBall)
+        XCTAssertEqual(listener.meters.last?.0, 0)              // the release meter starts empty ...
+        XCTAssertEqual(listener.meters.last?.3, true)
+        XCTAssertEqual(listener.shotQualities.last?.0, 0)       // ... and no chance is shown before the throw
         XCTAssertEqual(listener.shotQualities.last?.1, true)
-        AndroidKitTestLoop.advance(millis: 1200)
+
+        // At the top of the jump.
+        AndroidKitTestLoop.advance(millis: shot.apexAt - shot.startedAt)
+        court.updateActors(now: court.gameTime())
+        XCTAssertEqual(h0.motion, .SHOT_SET)
+        XCTAssertGreaterThan(h0.liftM, 0)
+        XCTAssertGreaterThan(h0.jumpPx, 0)
+        XCTAssertTrue(h0.hasBall)
+        XCTAssertFalse(court.ballInFlight)
+
+        // Letting go throws the ball at once, with the timing of this moment (the top: perfect).
         XCTAssertTrue(court.onTouchEvent(touches(AMotionEvent.ACTION_POINTER_UP, actionIndex: 1, down,
                                                  ids: [0, 1], xs: [100, 400], ys: [120, 300])))
         XCTAssertFalse(court.shotHoldActive)
-        XCTAssertEqual(court.pendingShotActor, "H0")          // the shot is queued ...
-        XCTAssertFalse(court.ballInFlight)                    // ... but not released yet
-        XCTAssertTrue(h0.hasBall)
-        AndroidKitTestLoop.advance(millis: 280)
-        XCTAssertEqual(h0.motion, .SHOT_SET)
-        XCTAssertGreaterThan(h0.jumpPx, 0)
-        XCTAssertTrue(h0.hasBall)
-        AndroidKitTestLoop.advance(millis: 220)               // 500 ms after the release: the ball flies (>= 520 ms)
         XCTAssertNil(court.pendingShotActor)
         XCTAssertTrue(court.ballInFlight)
         XCTAssertEqual(court.ballFlightKind, .SHOT)
         XCTAssertFalse(h0.hasBall)
         XCTAssertEqual(court.possession, .HUMAN)
+        XCTAssertEqual(h0.motion, .RELEASE)
+        XCTAssertTrue(shot.released)
+        let release = try XCTUnwrap(listener.releases.last)
+        XCTAssertEqual(release.1, .PERFECT)
+        XCTAssertEqual(release.2, .JUMP_SHOT)
+        XCTAssertEqual(release.0, court.humanBasePercent(actor: h0, finish: .JUMP_SHOT).toInt().coerceIn(5, 95))
+        XCTAssertEqual(listener.meters.last?.3, false)          // the meter hides when the ball leaves
+
+        // The body lands after the jump; the ball is still flying (a jump shot flies 1-1.35 s).
+        AndroidKitTestLoop.advance(millis: shot.landAt - court.gameTime())
+        court.updateActors(now: court.gameTime())
+        XCTAssertNil(h0.shot)
+        XCTAssertEqual(h0.liftM, 0)
+        XCTAssertEqual(h0.jumpPx, 0)
+        XCTAssertEqual(h0.motion, .IDLE)
+        XCTAssertTrue(court.ballInFlight)
     }
 
-    func testShootRequiresTheBallAndOneGatherAtATime() {
+    func testStartShotRequiresTheBallAndOneShotAtATime() throws {
         let court = roster1()
         court.startPossession(team: .HUMAN)
         let h0 = actor(court, "H0")
         let h1 = actor(court, "H1")
-        court.shoot(actor: h1, chance: 50)                   // no ball: ignored
+        let jumper = TeamShotPlanner.Plan(finish: .JUMP_SHOT)
+        XCTAssertFalse(court.startShot(actor: h1, plan: jumper, aiPercent: 50))   // no ball: ignored
         XCTAssertNil(court.pendingShotActor)
-        court.shoot(actor: h0, chance: 50)
+        XCTAssertTrue(court.startShot(actor: h0, plan: jumper, aiPercent: 50))
         XCTAssertEqual(court.pendingShotActor, "H0")
         XCTAssertEqual(h0.motion, .SHOT_LOW)
-        XCTAssertEqual(h0.actionLockUntil, court.gameTime() + 1100)
+        let shot = try XCTUnwrap(h0.shot)
+        XCTAssertFalse(shot.timed, "a computer percentage releases at the top by itself")
+        XCTAssertEqual(shot.basePercent, 50)
+        XCTAssertEqual(h0.actionLockUntil, shot.landAt + 120)
         h1.hasBall = true
-        court.shoot(actor: h1, chance: 50)                   // another gather is pending: ignored
+        XCTAssertFalse(court.startShot(actor: h1, plan: jumper, aiPercent: 50))   // another shot is on: ignored
         XCTAssertEqual(court.pendingShotActor, "H0")
         h1.hasBall = false
-        // Possession lost during the gather: the queued shot is dropped at 470 ms.
+        // Possession lost on the way up: at the top the ball is not released; the body just lands.
         court.possession = .OPPONENT
-        AndroidKitTestLoop.advance(millis: 470)
+        AndroidKitTestLoop.advance(millis: shot.apexAt - shot.startedAt)
+        court.updateShotMotion(actor: h0, now: court.gameTime())
+        XCTAssertTrue(shot.released)
         XCTAssertNil(court.pendingShotActor)
         XCTAssertFalse(court.ballInFlight)
         XCTAssertTrue(h0.hasBall)
     }
 
-    func testHumanBlockAttemptOnAnOpponentShotJumpsIntoBlock() {
+    func testAShotOnItsWayUpBeatsTheShotClock() throws {
+        let court = roster1()
+        let listener = RecordingTeamListener()
+        court.setListener(listener: listener)
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN)
+        court.updateActors(now: court.gameTime())
+        XCTAssertTrue(court.startShot(actor: actor(court, "H0"), plan: TeamShotPlanner.Plan(finish: .JUMP_SHOT),
+                                      aiPercent: 40))
+        let shot = try XCTUnwrap(actor(court, "H0").shot)
+        court.possessionStartedAt = court.gameTime() - 24_000         // the clock runs out now
+        AndroidKitTestLoop.advance(millis: 30)
+        XCTAssertLessThan(court.gameTime(), shot.apexAt, "still on the way up")
+        court.updateActors(now: court.gameTime())
+        XCTAssertEqual(court.shotClockLeftMs, 0)
+        XCTAssertEqual(listener.shotClocks.last, 0)
+        XCTAssertEqual(court.possession, .HUMAN, "no 24-second turnover while the shot is on its way up")
+        XCTAssertTrue(listener.deadBalls.isEmpty)
+    }
+
+    func testHumanBlockAttemptOnAnOpponentShotJumpsIntoBlock() throws {
         let court = roster1()
         court.practiceQuiet = true
         court.startPossession(team: .OPPONENT)
@@ -714,8 +836,10 @@ final class TeamCourtPart1Tests: XCTestCase {
         let defender = actor(court, "H0")
         defender.x = shooter.x + 20
         defender.y = shooter.y - 20
-        court.shoot(actor: shooter, chance: 60)
-        AndroidKitTestLoop.advance(millis: 480)
+        XCTAssertTrue(court.startShot(actor: shooter, plan: TeamShotPlanner.Plan(finish: .JUMP_SHOT), aiPercent: 60))
+        let shot = try XCTUnwrap(shooter.shot)
+        AndroidKitTestLoop.advance(millis: shot.apexAt - shot.startedAt)
+        court.updateShotMotion(actor: shooter, now: court.gameTime())   // the computer releases at the top
         XCTAssertTrue(court.ballInFlight)
         court.attemptHumanDefensiveAction()
         XCTAssertEqual(defender.motion, .BLOCK)
@@ -724,8 +848,28 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(defender.actionLockUntil, defender.jumpUntil)
     }
 
+    func testAShooterOnTheWayUpCanOnlyBeBlockedNeverStripped() throws {
+        let court = roster1()
+        court.practiceQuiet = true
+        court.startPossession(team: .OPPONENT)
+        let shooter = actor(court, "O0")
+        let defender = actor(court, "H0")
+        defender.x = shooter.x + 20
+        defender.y = shooter.y - 20                               // 0.73 m: inside the 1.3 m block reach
+        XCTAssertTrue(court.startShot(actor: shooter, plan: TeamShotPlanner.Plan(finish: .JUMP_SHOT), aiPercent: 60))
+        let shot = try XCTUnwrap(shooter.shot)
+        court.attemptHumanDefensiveAction()
+        XCTAssertEqual(defender.motion, .BLOCK, "a jump to block, not a steal reach")
+        XCTAssertEqual(defender.lastStealAttempt, court.gameTime())
+        XCTAssertEqual(defender.actionLockUntil, defender.jumpUntil)
+        XCTAssertFalse(court.ballInFlight)
+        // Either the block roll knocked the ball loose (the shot then never leaves the hand) or the shooter goes on.
+        XCTAssertEqual(court.looseBall, shot.released)
+        XCTAssertEqual(shooter.hasBall, !shot.released)
+    }
     /// The steal roll is the first random draw after configure in 2v2 (no zone roll): seed 4 draws 0.033 (below the
     /// 0.08 minimum chance, so it always succeeds) and seed 7 draws 0.958 (above the 0.58 maximum, so it always fails).
+    /// 69f01a4 (e62a875): a tap from too far starts the run to the ball; the reach comes when the run is in range.
     private func stealScenario(seed: Int64) -> (Court, RecordingTeamListener, Court.Actor, Court.Actor) {
         let court = roster1(seed: seed)
         let listener = RecordingTeamListener()
@@ -738,11 +882,15 @@ final class TeamCourtPart1Tests: XCTestCase {
         defender.y = handler.y - 100                         // 3.4 m away: out of reach, no cooldown
         let cooldownBefore = defender.lastStealAttempt
         court.attemptHumanDefensiveAction()
-        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_steal_get_closer))
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_steal_chase))
         XCTAssertEqual(listener.statuses.last?.1, .HUMAN)
         XCTAssertEqual(defender.lastStealAttempt, cooldownBefore)
-        defender.y = handler.y - 20
-        court.attemptHumanDefensiveAction()
+        XCTAssertEqual(court.stealChaseTargetId, "O0", "the run to the ball starts")
+        XCTAssertNotEqual(defender.motion, .STEAL)
+        defender.y = handler.y - 20                          // 0.68 m: the run is in range
+        court.updateHumanStealChase(now: court.gameTime())
+        XCTAssertNil(court.stealChaseTargetId, "the reach ends the run")
+        XCTAssertNil(court.stealLungeActorId, "0.68 m is inside the body gap: no lunge")
         XCTAssertEqual(defender.motion, .STEAL)
         XCTAssertEqual(defender.lastStealAttempt, court.gameTime())
         XCTAssertEqual(defender.actionLockUntil, court.gameTime() + 360)
@@ -766,7 +914,7 @@ final class TeamCourtPart1Tests: XCTestCase {
     }
 
     func testFailedHumanStealResetsThePoseAfter380Ms() {
-        let (court, _, handler, defender) = stealScenario(seed: 7)
+        let (court, listener, handler, defender) = stealScenario(seed: 7)
         AndroidKitTestLoop.advance(millis: 379)
         XCTAssertEqual(defender.motion, .STEAL)
         AndroidKitTestLoop.advance(millis: 1)
@@ -774,8 +922,72 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(defender.actionLockUntil, 0)
         XCTAssertTrue(handler.hasBall)
         XCTAssertEqual(court.possession, .OPPONENT)
+        // 69f01a4: the miss is said at once, in the computer team's tone.
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_steal_miss))
+        XCTAssertEqual(listener.statuses.last?.1, .OPPONENT)
         court.attemptHumanDefensiveAction()                   // 650 ms cooldown since the attempt
         XCTAssertEqual(defender.motion, .IDLE)
+        XCTAssertNil(court.stealChaseTargetId)
+    }
+
+    func testAFarTapRunsTheDefenderToTheBallAndTheRunGivesUpInTime() {
+        let court = roster1()
+        let listener = RecordingTeamListener()
+        court.setListener(listener: listener)
+        court.practiceQuiet = true
+        court.startPossession(team: .OPPONENT)
+        let handler = actor(court, "O0")
+        let defender = actor(court, "H0")
+        defender.x = handler.x
+        defender.y = handler.y - 150                         // 5.1 m away
+        court.attemptHumanDefensiveAction()
+        XCTAssertEqual(court.stealChaseTargetId, "O0")
+        let startGap = court.floorDistance(a: defender, b: handler)
+        AndroidKitTestLoop.advance(millis: 40)
+        court.updateHumanStealChase(now: court.gameTime())
+        XCTAssertLessThan(court.floorDistance(a: defender, b: handler), startGap, "the defender runs at the ball")
+        XCTAssertEqual(defender.motion, .WALK)
+        XCTAssertEqual(court.stealChaseTargetId, "O0")
+        // A second tap while running keeps the run going (its clock restarts), it is not a reach from afar.
+        AndroidKitTestLoop.advance(millis: 100)
+        court.attemptHumanDefensiveAction()
+        XCTAssertEqual(court.stealChaseStartedAt, court.gameTime())
+        XCTAssertNotEqual(defender.motion, .STEAL)
+        // A handler who keeps away is not chased forever.
+        handler.y = defender.y + 200
+        court.stealChaseStartedAt = court.gameTime() - TeamStealRules.CHASE_MAX_MS
+        court.updateHumanStealChase(now: court.gameTime())
+        XCTAssertNil(court.stealChaseTargetId)
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_steal_gave_up))
+        XCTAssertEqual(listener.statuses.last?.1, .HUMAN)
+        // Switching the controlled player ends a run.
+        court.attemptHumanDefensiveAction()
+        XCTAssertEqual(court.stealChaseTargetId, "O0")
+        court.setControlled(id: "H1")
+        XCTAssertNil(court.stealChaseTargetId)
+    }
+
+    func testAReachFromAlmostInRangeLungesTowardTheBallButNotIntoTheHandler() {
+        let court = roster1()
+        court.practiceQuiet = true
+        court.startPossession(team: .OPPONENT)
+        let handler = actor(court, "O0")
+        let defender = actor(court, "H0")
+        defender.x = handler.x
+        defender.y = handler.y - 35                          // 1.19 m: in reach, outside the body gap
+        let gap = court.floorDistance(a: defender, b: handler)
+        court.attemptHumanDefensiveAction()
+        XCTAssertEqual(defender.motion, .STEAL)
+        XCTAssertEqual(court.stealLungeActorId, "H0")
+        let lunge = TeamStealRules.lungeM(distanceM: gap)
+        XCTAssertGreaterThan(lunge, 0)
+        XCTAssertEqual(khypot((court.stealLungeToX - court.stealLungeFromX) * 0.014,
+                              (court.stealLungeToY - court.stealLungeFromY) * 0.034), lunge, accuracy: 0.001)
+        XCTAssertGreaterThan(court.stealLungeToY, court.stealLungeFromY, "toward the handler")
+        AndroidKitTestLoop.advance(millis: TeamStealRules.LUNGE_MS)
+        court.updateStealLunge(now: court.gameTime())
+        XCTAssertNil(court.stealLungeActorId)
+        XCTAssertGreaterThanOrEqual(court.floorDistance(a: defender, b: handler), TeamStealRules.BODY_GAP_M - 0.001)
     }
 
     // MARK: - Touch (spec 11 section 4.5) and movement (section 4.6)
@@ -899,7 +1111,12 @@ final class TeamCourtPart1Tests: XCTestCase {
         court.practiceQuiet = true                            // no pass interceptions
         court.startPossession(team: .HUMAN)
         let h0 = actor(court, "H0"), h1 = actor(court, "H1")
-        court.passBall(from: h0, to: h1)
+        // 69f01a4: a press on the receiver's body is a clean pass (no aim error). Draws: the off-line direction
+        // (seed 7: 0.9576), then the catch roll 0.0028 < 0.99.
+        court.passBall(from: h0, to: h1, humanAim: Court.PassIntent(pointerId: 0, teammateId: "H1", offsetDp: 0,
+                                                                     dirX: 0, dirY: 0))
+        XCTAssertEqual(court.passFromId, "H0")
+        XCTAssertFalse(court.passReceiverRuns, "a ball on the hands needs no run")
         XCTAssertFalse(h0.hasBall)
         XCTAssertEqual(h0.motion, .SHOT_MID)
         XCTAssertEqual(h0.actionLockUntil, court.gameTime() + 600)
@@ -915,27 +1132,237 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(court.possession, .HUMAN)
     }
 
-    func testAlleyOopWithoutDefendersScoresTwo() {
+    func testAWidePassMissesTheHandsAndGoesOnIntoTheReboundPhysics() {
         let court = roster1()
         let listener = RecordingTeamListener()
         court.setListener(listener: listener)
         court.practiceQuiet = true
         court.startPossession(team: .HUMAN)
+        let h0 = actor(court, "H0"), h1 = actor(court, "H1")
+        // A press far from the receiver: the ball goes the 3 m maximum off line, beyond any reach (catch chance 0).
+        court.passBall(from: h0, to: h1, humanAim: Court.PassIntent(pointerId: 0, teammateId: "H1", offsetDp: 300,
+                                                                     dirX: 1, dirY: 0))
+        XCTAssertEqual(court.ballFlightKind, .PASS)
+        XCTAssertTrue(court.passReceiverRuns, "the receiver runs for an off-line ball")
+        XCTAssertEqual(court.passReactAt, court.gameTime() + 110 + TeamPassRules.RECEIVER_REACT_MS)
+        AndroidKitTestLoop.advance(millis: 110 + 430 + 100)
+        XCTAssertFalse(court.ballInFlight)
+        XCTAssertFalse(h1.hasBall)
+        XCTAssertNil(court.passReceiverId)
+        XCTAssertFalse(court.passReceiverRuns)
+        XCTAssertTrue(court.looseBall)
+        XCTAssertNotNil(court.loosePath)
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_ball_loose))
+        XCTAssertEqual(listener.statuses.dropLast().last?.0, getString(R.string.minik_swish_team_pass_out))
+        XCTAssertNil(listener.statuses.dropLast().last?.1)
+    }
+
+    func testATapOnTheTeammateWithTheBallAsksForItAndATapOnAFreeTeammateDoesNotPassTwice() {
+        let court = roster1()
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN)
+        let h0 = actor(court, "H0"), h1 = actor(court, "H1")
+        // Passes are made when the finger lifts (PassIntent): a confirmed tap on a teammate no longer passes.
+        court.handleActorTap(actor: h1)
+        XCTAssertFalse(court.ballInFlight)
+        XCTAssertTrue(h0.hasBall)
+        // Pass and cut: the teammate holds the ball while the person keeps the passer.
+        court.giveBall(actor: h1, switchControl: false)
+        XCTAssertTrue(h1.hasBall)
+        XCTAssertEqual(court.activeHumanActorId, "H0")
+        XCTAssertTrue(court.canHumanJumpOffBall(), "off the ball while a teammate has it, a press is a jump")
+        // A tap on that teammate asks for the ball back.
+        court.handleActorTap(actor: h1)
+        XCTAssertTrue(court.ballInFlight)
+        XCTAssertEqual(court.ballFlightKind, .PASS)
+        XCTAssertEqual(court.passReceiverId, "H0")
+        XCTAssertEqual(court.passFromId, "H1")
+    }
+
+    func testThePasserLooksAtThePassInItsOwnHalf() {
+        let court = roster1()
+        court.startPossession(team: .HUMAN)
+        let h0 = actor(court, "H0")
+        h0.x = 834; h0.y = 700                                // the human team's own (back) half: y > 470.5
+        h0.facing = .BACK; h0.mirror = false
+        // A target to the left on the court is to the left on the screen (RIGHT_X = 0.835, RIGHT_Z = -0.55).
+        court.facePass(from: h0, targetX: 634, targetY: 700, now: court.gameTime())
+        XCTAssertEqual(h0.facing, .SIDE)
+        XCTAssertTrue(h0.mirror)
+        court.facePass(from: h0, targetX: 1034, targetY: 700, now: court.gameTime())
+        XCTAssertEqual(h0.facing, .SIDE)
+        XCTAssertFalse(h0.mirror)
+        // Straight up the court: away from the camera.
+        court.facePass(from: h0, targetX: 834, targetY: 300, now: court.gameTime())
+        XCTAssertEqual(h0.facing, .BACK)
+    }
+
+    func testAFreePlayerUnderTheRimDunksAndAGuardedOneDoesNot() {
+        let court = roster1()
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN)
+        let h0 = actor(court, "H0")
+        let hoop = court.attackingHoop(team: .HUMAN)
+        for opponent in court.actors.filter({ $0.team == .OPPONENT }) { opponent.x = 1350; opponent.y = 800 }
+        h0.x = hoop.footX; h0.y = hoop.footY + 35             // 1.19 m from the rim, standing still
+        XCTAssertEqual(court.rimContest01(attacker: h0), 0)
+        XCTAssertEqual(court.planShot(actor: h0, now: court.gameTime()).finish, .DUNK,
+                       "free, able (woman_dark 72/78) and this close: a standing dunk")
+        // A defender between the shooter and the rim, close: not free, so a standing press is a jump shot.
+        let o0 = actor(court, "O0")
+        o0.x = hoop.footX; o0.y = hoop.footY + 20
+        XCTAssertGreaterThanOrEqual(court.rimContest01(attacker: h0), TeamDunkRules.FREE_MAX_CONTEST)
+        XCTAssertEqual(court.planShot(actor: h0, now: court.gameTime()).finish, .JUMP_SHOT)
+        // The same defender beaten and trailing (further from the rim than the shooter) counts only a third.
+        o0.y = hoop.footY + 55
+        let trailing = court.rimContest01(attacker: h0)
+        let expected = TeamDunkRules.rimContest01(gapM: court.floorDistance(a: h0, b: o0),
+                                                  defenderToRimM: TeamCourtMetres.distance(sourceDx: 0, sourceDy: -55),
+                                                  attackerToRimM: court.metresToHoop(actor: h0),
+                                                  defense: o0.profile.ratings.defense)
+        XCTAssertEqual(trailing, expected, accuracy: 0.0001)
+        XCTAssertLessThan(trailing, TeamDunkRules.FREE_MAX_CONTEST)
+    }
+
+    func testAFreeComputerHandlerUnderTheRimGoesUpForADunkAtOnce() {
+        let court = roster1()
+        court.startPossession(team: .OPPONENT)
+        let o0 = actor(court, "O0")
+        let hoop = court.attackingHoop(team: .OPPONENT)
+        for human in court.actors.filter({ $0.team == .HUMAN }) { human.x = 400; human.y = 300 }
+        o0.x = hoop.footX; o0.y = hoop.footY - 30             // about 1 m from the bottom rim
+        XCTAssertTrue(court.aiWantsDunk(handler: o0, now: court.gameTime()), "nova 88/92 free under the rim")
+        o0.y = hoop.footY - 200                               // 6.8 m out: not very close
+        XCTAssertFalse(court.aiWantsDunk(handler: o0, now: court.gameTime()))
+    }
+
+    func testACutGoesUpForAnAlleyOopAndALobOnTimeIsCaughtAndSlammed() throws {
+        // 69f01a4 (7509fd9): a cutter goes up (practice focus: always), the call shows while a pass would still
+        // reach the hands, and a lob from the person timed for the top of the jump is caught and slammed.
+        // Draws (seed 7): the go-up roll 0.9576 < 1, the dunk frame, the catch roll 0.5480 < the on-time chance.
+        let court = roster1()
+        let listener = RecordingTeamListener()
+        court.setListener(listener: listener)
+        court.practiceQuiet = true
+        court.practiceAlleyFocus = { true }
+        court.startPossession(team: .HUMAN)
         for opponent in court.actors.filter({ $0.team == .OPPONENT }) {   // nobody near the lob or the rim
             opponent.x = 1350
             opponent.y = 800
         }
-        court.startAlleyOop(from: actor(court, "H0"), receiver: actor(court, "H1"))
-        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_alley_oop))
+        let h0 = actor(court, "H0")
+        let h1 = actor(court, "H1")
+        h1.x = 834
+        h1.y = 520                                            // 7.3 m from the rim
+        court.maybeStartAlleyRun(cutter: h1, now: court.gameTime())
+        XCTAssertEqual(court.alleyRunId, "H1")
+        let run = try XCTUnwrap(h1.shot)
+        XCTAssertTrue(run.alleyOop)
+        XCTAssertEqual(run.plan.finish, .DUNK)
+        XCTAssertEqual(run.basePercent, -1)
+        XCTAssertEqual(run.gatherMs, 0)
+        XCTAssertEqual(h1.travelScale, 0)
+        XCTAssertFalse(run.caught)
+        XCTAssertEqual(run.finishPercent, -1)
+        // A second cutter cannot start another run while this one is on.
+        court.maybeStartAlleyRun(cutter: h1, now: court.gameTime())
+        XCTAssertTrue(h1.shot === run)
+
+        // The pass that reaches the hands exactly at the top of the jump.
+        let flightMs = AlleyOopRules.lobFlightMs(
+            distanceM: TeamCourtMetres.distance(sourceDx: run.landX - h0.x, sourceDy: run.landY - h0.y))
+        let passAt = run.apexAt - flightMs
+        XCTAssertGreaterThan(passAt, court.gameTime(), "the run leaves the passer time to see the call")
+        AndroidKitTestLoop.advance(millis: passAt - court.gameTime())
+        court.updateAlleyOops(now: court.gameTime())
+        XCTAssertTrue(court.alleyCueOn)
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_alley_call, h1.profile.displayName))
+        let markers = court.alleyMarkers(worldActors: court.actors.map { court.worldActor(actor: $0) })
+        XCTAssertEqual(markers.count, 1)
+        XCTAssertEqual(markers.first?.text, getString(R.string.minik_swish_team_alley_marker))
+        XCTAssertEqual(markers.first?.position.y ?? 0, h1.liftM + 2.75, accuracy: 0.0001)
+
+        court.passBall(from: h0, to: h1, humanAim: Court.PassIntent(pointerId: 0, teammateId: "H1", offsetDp: 0,
+                                                                     dirX: 0, dirY: 0))
+        XCTAssertTrue(court.alleyLobThrown)
         XCTAssertEqual(court.ballFlightKind, .ALLEY_OOP)
-        XCTAssertEqual(actor(court, "H1").cutUntil, court.gameTime() + 950)
-        AndroidKitTestLoop.advance(millis: 700)
-        XCTAssertEqual(listener.baskets.count, 1)
-        XCTAssertEqual(listener.baskets.first?.0, .HUMAN)
-        XCTAssertEqual(listener.baskets.first?.1, 2)
-        XCTAssertEqual(listener.deadBalls, [.OPPONENT])
-        XCTAssertEqual(actor(court, "H1").motion, .DUNK)
-        XCTAssertFalse(court.ballVisible)
+        XCTAssertFalse(h0.hasBall)
+        AndroidKitTestLoop.advance(millis: flightMs + 40)
+        XCTAssertTrue(run.caught, "on time and on line: caught in the air")
+        XCTAssertTrue(h1.hasBall)
+        XCTAssertEqual(court.possession, .HUMAN)
+        XCTAssertEqual(run.finishPercent, AlleyOopRules.finishPercent(dunking: h1.profile.ratings.dunking,
+                                                                      jumping: h1.profile.ratings.jumping,
+                                                                      rimContest01: 0))
+        XCTAssertTrue(listener.statuses.contains { $0.0 == getString(R.string.minik_swish_team_alley_oop) })
+        // The computer catcher slams at the top by itself (already past it here).
+        court.updateShotMotion(actor: h1, now: court.gameTime())
+        XCTAssertTrue(run.released)
+        XCTAssertFalse(h1.hasBall)
+        XCTAssertEqual(court.ballFlightKind, .SHOT)
+        AndroidKitTestLoop.advance(millis: 170 + 100)
+        XCTAssertFalse(court.ballInFlight)
+        XCTAssertTrue(listener.baskets.count == 1 || court.looseBall, "made (2 points) or off the rim")
+    }
+
+    func testThePersonJumpsAtTheRimAndThrowsACaughtLobDown() throws {
+        let court = roster1()
+        let listener = RecordingTeamListener()
+        court.setListener(listener: listener)
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN)
+        for opponent in court.actors.filter({ $0.team == .OPPONENT }) { opponent.x = 1350; opponent.y = 800 }
+        let h0 = actor(court, "H0")
+        let h1 = actor(court, "H1")
+        court.giveBall(actor: h1, switchControl: false)       // pass and cut: the teammate holds the ball
+        let hoop = court.attackingHoop(team: .HUMAN)
+        h0.x = hoop.footX; h0.y = hoop.footY + 50             // 1.7 m from the rim, inside the 2.6 m lob jump range
+        court.startHumanLobJump()
+        let jump = try XCTUnwrap(h0.shot)
+        XCTAssertTrue(jump.alleyOop)
+        XCTAssertEqual(jump.plan.finish, .DUNK)
+        XCTAssertEqual(jump.approachMs, 0)
+        XCTAssertEqual(jump.gatherMs, Court.HUMAN_LOB_GATHER_MS)
+        XCTAssertEqual(h0.actionLockUntil, jump.landAt + 120)
+        // Hands up in the air until the lob is caught (the rebound picture), never released by itself.
+        AndroidKitTestLoop.advance(millis: jump.apexAt - court.gameTime())
+        court.updateShotMotion(actor: h0, now: court.gameTime())
+        XCTAssertEqual(h0.motion, .REBOUND)
+        XCTAssertFalse(jump.released)
+        // The lob is caught (as throwLobToHuman does on a good catch); lifting the finger throws it down.
+        jump.caught = true
+        h1.hasBall = false
+        h0.hasBall = true
+        let down = AndroidKitTestLoop.nowMillis
+        XCTAssertTrue(court.onTouchEvent(touch(AMotionEvent.ACTION_DOWN, down, 1000, 400)))
+        XCTAssertTrue(court.onTouchEvent(touch(AMotionEvent.ACTION_UP, down, 1000, 400)))
+        XCTAssertTrue(jump.released)
+        XCTAssertFalse(h0.hasBall)
+        XCTAssertEqual(court.ballFlightKind, .SHOT)
+        if AlleyOopRules.airThrowIsAlleyOop(distanceToRimM: court.metresToHoop(actor: h0)) {
+            // At the rim: the alley-oop dunk.
+            XCTAssertEqual(h0.motion, .DUNK)
+            XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_alley_oop))
+        } else {
+            // Too far to throw it down: a shot from the air; the body finishes its jump.
+            XCTAssertNil(h0.shot)
+            XCTAssertEqual(h0.jumpUntil, jump.landAt)
+        }
+    }
+
+    func testPersonsJumpFarFromTheRimIsAnOrdinaryJump() {
+        let court = roster1()
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN)
+        let h0 = actor(court, "H0")
+        let h1 = actor(court, "H1")
+        court.giveBall(actor: h1, switchControl: false)
+        h0.x = 834; h0.y = 700                                // far from the rim
+        court.startHumanLobJump()
+        XCTAssertNil(h0.shot)
+        XCTAssertEqual(h0.motion, .REBOUND)
+        XCTAssertGreaterThan(h0.jumpUntil, court.gameTime())
+        XCTAssertFalse(court.canHumanJumpOffBall(), "already in the air")
     }
 
     // MARK: - Opponent ball-handler AI (spec 11 section 4.10)
@@ -973,7 +1400,7 @@ final class TeamCourtPart1Tests: XCTestCase {
 
     // MARK: - Runtime state (spec 11 section 4.13)
 
-    func testRuntimeStateRoundTripTurnsAnInFlightBallIntoALooseBall() {
+    func testRuntimeStateRoundTripTurnsAnInFlightBallIntoALooseBall() throws {
         let court = roster2()
         let listener = RecordingTeamListener()
         court.setListener(listener: listener)
@@ -982,9 +1409,10 @@ final class TeamCourtPart1Tests: XCTestCase {
         o1.x = 700; o1.y = 500; o1.boost01 = 0.2; o1.screenTargetId = "O0"; o1.motion = .WALK
         court.setControlled(id: "H2")
         court.ballInFlight = true
-        court.looseVxSource = 0
-        court.looseVySource = 0
+        court.premiumFlightBall = CourtPoint(x: 1.5, y: 2.0, z: -3.0)
         let saved = court.saveRuntimeState()
+        // 69f01a4: the ball in the air is saved where it is, with no speed.
+        XCTAssertEqual(saved.getFloatArray("looseWorld"), [1.5, 2.0, -3.0, 0, 0, 0])
         XCTAssertEqual(saved.getInt("actorCount", -1), 6)
         XCTAssertEqual(saved.getString("possession"), "OPPONENT")
         XCTAssertEqual(saved.getStringArrayList("assignmentKeys"), court.defensiveAssignments.keys)
@@ -1004,7 +1432,14 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(court.defensiveAssignments.keys, saved.getStringArrayList("assignmentKeys"))
         XCTAssertFalse(court.ballInFlight)
         XCTAssertTrue(court.looseBall)
-        XCTAssertEqual(court.looseVySource, 45)
+        // It continues as a loose ball from that point on the rebound physics path.
+        let path = try XCTUnwrap(court.loosePath)
+        let start = path.position(timeS: 0)
+        XCTAssertEqual(start.x, 1.5, accuracy: 0.0001)
+        XCTAssertEqual(start.y, 2.0, accuracy: 0.0001)
+        XCTAssertEqual(start.z, -3.0, accuracy: 0.0001)
+        XCTAssertEqual(court.looseStartedAt, court.gameTime())
+        XCTAssertEqual(court.looseContactsPlayed, 0)
         XCTAssertEqual(listener.possessions.last, .OPPONENT)
 
         let small = roster1()

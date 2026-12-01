@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="he">
+  <question id="sci_physics_paradoxes_001" level="1">
+    <prompt lang="he">במדע, מהו פרדוקס?</prompt>
+    <answer correct="false">חוק שהוכח כשגוי</answer>
+    <answer correct="true">מסקנה שנראית סותרת את ההיגיון</answer>
+    <answer correct="false">מדידה עם שגיאה גדולה</answer>
+    <answer correct="false">תאוריה שאיש עדיין לא בדק בניסוי</answer>
+    <explanation lang="he">פרדוקס נראה סותר או אבסורדי. פתרונו חושף לעיתים קרובות הנחה סמויה, ולכן פיזיקאים אוהבים פרדוקסים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_002" level="1">
+    <prompt lang="he">מהו ניסוי מחשבתי?</prompt>
+    <answer correct="true">תרחיש שבוחנים בדמיון לפי חוקי הפיזיקה</answer>
+    <answer correct="false">ניסוי מעבדה שבודק איך המוח האנושי חושב</answer>
+    <answer correct="false">ניסוי שמריצים במחשב-על</answer>
+    <answer correct="false">ניחוש שעושים לפני כל ניסוי</answer>
+    <explanation lang="he">בוחנים בו בדמיון מה חוקי הפיזיקה צופים, בלי ציוד. גליליאו ואינשטיין הגיעו כך לתגליות חשובות.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_003" level="1">
+    <prompt lang="he">פרדוקס אולברס עוסק באיזו תופעה יומיומית?</prompt>
+    <answer correct="false">הירח נראה גדול יותר ליד האופק</answer>
+    <answer correct="true">שמי הלילה חשוכים</answer>
+    <answer correct="false">הכוכבים מנצנצים</answer>
+    <answer correct="false">שמי היום כחולים</answer>
+    <explanation lang="he">אילו החלל היה אינסופי, נצחי ומלא כוכבים, כל קו ראייה היה מסתיים בכוכב, וכל שמי הלילה היו בוהקים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_004" level="1">
+    <prompt lang="he">לפני פתיחת הקופסה, איך תורת הקוונטים מתארת את החתול של שרדינגר?</prompt>
+    <answer correct="false">חי בוודאות</answer>
+    <answer correct="false">מת בוודאות</answer>
+    <answer correct="true">חי ומת בעת ובעונה אחת</answer>
+    <answer correct="false">ישן עד שמישהו מסתכל עליו</answer>
+    <explanation lang="he">גורל החתול קשור לאירוע קוונטי, ולכן התאוריה מציבה אותו בסופרפוזיציה של שני המצבים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_005" level="1">
+    <prompt lang="he">כוס מלאה מים מכוסה בכרטיס והופכים אותה. למה המים לא נשפכים?</prompt>
+    <answer correct="false">המים נדבקים לזכוכית כמו דבק</answer>
+    <answer correct="false">הכרטיס מגנטי</answer>
+    <answer correct="false">הכבידה חלשה יותר כשהכוס הפוכה</answer>
+    <answer correct="true">לחץ האוויר דוחף את הכרטיס למעלה</answer>
+    <explanation lang="he">האוויר לוחץ על הכרטיס בכ-1 ק"ג לכל סמ"ר, הרבה יותר ממשקל המים. מתח הפנים עוזר לאטום את השוליים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_006" level="1">
+    <prompt lang="he">איזה הוגה יווני קדום הציג את הפרדוקס של אכילס והצב?</prompt>
+    <answer correct="false">ארכימדס</answer>
+    <answer correct="true">זנון מאלאה</answer>
+    <answer correct="false">פיתגורס</answer>
+    <answer correct="false">פרמנידס מאלאה</answer>
+    <explanation lang="he">זנון מאלאה, במאה החמישית לפני הספירה, ניסח כמה פרדוקסים שנועדו להראות שתנועה בלתי אפשרית.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_007" level="1">
+    <prompt lang="he">ניוטון דמיין ירייה מתותח על הר גבוה מאוד. מה קורה אם הפגז מהיר מספיק?</prompt>
+    <answer correct="true">הוא נופל סביב כדור הארץ ללא הרף</answer>
+    <answer correct="false">הוא עף ישר למעלה ויוצא אל החלל החיצון</answer>
+    <answer correct="false">הוא נעצר באוויר ומרחף</answer>
+    <answer correct="false">הוא נופל מיד ישר למטה</answer>
+    <explanation lang="he">פני הקרקע מתעקלים ומתרחקים באותו קצב שבו הפגז נופל, ולכן הוא מקיף את כדור הארץ. זה בדיוק מסלול.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_008" level="1">
+    <prompt lang="he">בניסוי המחשבתי של מקסוול, מה עושה ה'שד' הזעיר?</prompt>
+    <answer correct="false">מחמם את הגז בחיכוך</answer>
+    <answer correct="false">מפרק כל מולקולה לאטומים הבודדים שלה</answer>
+    <answer correct="false">סופר כל אטום בקופסה</answer>
+    <answer correct="true">ממיין מולקולות מהירות ואיטיות</answer>
+    <explanation lang="he">השד פותח דלת קטנה רק למולקולות מהירות בכיוון אחד ולאיטיות בכיוון השני, וכך צד אחד מתחמם והשני מתקרר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_009" level="1">
+    <prompt lang="he">אחרי שמערבבים כוס תה עם עלים, היכן העלים מתאספים?</prompt>
+    <answer correct="false">סביב השוליים של תחתית הכוס</answer>
+    <answer correct="false">צפים על פני התה</answer>
+    <answer correct="false">מתפזרים בשווה על התחתית</answer>
+    <answer correct="true">באמצע תחתית הכוס</answer>
+    <explanation lang="he">באופן מפתיע הם מתאספים במרכז ולא נזרקים אל השוליים. החידה הזו ידועה כפרדוקס עלי התה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_010" level="1">
+    <prompt lang="he">ב-2009 ערך הוקינג מסיבה לנוסעים בזמן ושלח את ההזמנות רק אחריה. מי הגיע?</prompt>
+    <answer correct="true">אף אחד</answer>
+    <answer correct="false">שלושה אורחים</answer>
+    <answer correct="false">רק הסטודנטים של הוקינג</answer>
+    <answer correct="false">כמאה אנשים</answer>
+    <explanation lang="he">איש לא הגיע. הוקינג התבדח שזה רמז לכך שמסע לעבר אולי בלתי אפשרי, אף שזו כמובן לא הוכחה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_011" level="1">
+    <prompt lang="he">איזה ניסוי מחשבתי מגיל הנעורים, לדברי אינשטיין, הוביל אותו לתורת היחסות?</prompt>
+    <answer correct="false">נפילה מגג</answer>
+    <answer correct="false">צפייה בתפוח שנופל</answer>
+    <answer correct="true">ריצה לצד קרן אור</answer>
+    <answer correct="false">סיבוב דלי מים</answer>
+    <explanation lang="he">בגיל 16 בערך תהה איך ייראה גל אור למי שנע לצדו באותה מהירות. כעבור עשר שנים פרסם את תורת היחסות הפרטית.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_012" level="1">
+    <prompt lang="he">דלי מים תלוי על חבל ומסתובב בקצב קבוע. איזו צורה מקבלים פני המים?</prompt>
+    <answer correct="false">שטוחים ומאוזנים</answer>
+    <answer correct="false">גבוהים במרכז ונמוכים בדפנות, ככיפה</answer>
+    <answer correct="false">נטויים לצד אחד</answer>
+    <answer correct="true">נמוכים במרכז וגבוהים בדפנות</answer>
+    <explanation lang="he">המים המסתובבים נדחקים החוצה ומטפסים על הדפנות, וכך נוצרת שקערורית במרכז. בחתך, פני המים הם פרבולה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_013" level="1">
+    <prompt lang="he">מה יכול להימלט מתוך אופק האירועים של חור שחור?</prompt>
+    <answer correct="false">רק אור</answer>
+    <answer correct="false">רק גלי רדיו</answer>
+    <answer correct="true">שום דבר, אפילו לא אור</answer>
+    <answer correct="false">כל גוף שנע מהר מספיק לשם כך</answer>
+    <explanation lang="he">בתוך האופק נדרשת מהירות גבוהה ממהירות האור כדי להימלט, ושום דבר לא מגיע אליה. לכן החור נראה שחור.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_014" level="1">
+    <prompt lang="he">למה החומר האפל נקרא 'אפל'?</prompt>
+    <answer correct="false">הוא עשוי אבק שחור</answer>
+    <answer correct="true">הוא לא פולט אור שאפשר לגלות</answer>
+    <answer correct="false">הוא קיים רק בלילה</answer>
+    <answer correct="false">הוא בולע כל צליל</answer>
+    <explanation lang="he">החומר האפל לא זוהר ולא בולע אור בשום דרך שאנו רואים. אנו יודעים עליו רק בזכות כוח המשיכה שלו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_015" level="1">
+    <prompt lang="he">אור עובר דרך שני סדקים צרים וקרובים אל מסך. מה מופיע עליו?</prompt>
+    <answer correct="true">שורה של פסים בהירים וכהים</answer>
+    <answer correct="false">שני קווים בהירים ותו לא</answer>
+    <answer correct="false">כתם אור אחיד</answer>
+    <answer correct="false">נקודה בהירה אחת</answer>
+    <explanation lang="he">הגלים משני הסדקים מתחזקים במקומות מסוימים ומתבטלים באחרים. הניסוי של תומס יאנג הראה שלאור יש תכונות של גל.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_016" level="1">
+    <prompt lang="he">קוביית קרח צפה בכוס מלאה מים עד שפתה. מה קורה כשהיא נמסה?</prompt>
+    <answer correct="false">המים גולשים מהכוס</answer>
+    <answer correct="false">המפלס יורד מעט</answer>
+    <answer correct="false">המפלס יורד הרבה</answer>
+    <answer correct="true">המפלס נשאר זהה</answer>
+    <explanation lang="he">קרח צף דוחה בדיוק את משקלו במים. כשהוא נמס הוא הופך לאותה כמות מים, ולכן המפלס לא משתנה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_017" level="1">
+    <prompt lang="he">מה טוען אפקט מפמבה?</prompt>
+    <answer correct="false">מים קרים תמיד רותחים מהר יותר ממים חמים</answer>
+    <answer correct="true">מים חמים עשויים לקפוא מהר יותר מקרים</answer>
+    <answer correct="false">קרח נמס מהר יותר במים מלוחים</answer>
+    <answer correct="false">מים מתכווצים כשהם קופאים</answer>
+    <explanation lang="he">הטענה היא שבתנאים מסוימים מים חמים קופאים ראשונים. בחלק מהניסויים זה נמדד ובאחרים לא, והנושא עדיין שנוי במחלוקת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_018" level="1">
+    <prompt lang="he">לפי הפרדוקס של בראס, מה יכולה לעשות תוספת כביש חדש לרשת עמוסה?</prompt>
+    <answer correct="false">תמיד לקצר כל נסיעה</answer>
+    <answer correct="false">לשנות רק את מסלולי המשאיות</answer>
+    <answer correct="true">להאט את הנסיעה של כולם</answer>
+    <answer correct="false">לא להשפיע כלל</answer>
+    <explanation lang="he">קיצור דרך חדש עלול להאט את כולם, וסגירת כבישים אף שיפרה לעיתים את התנועה. דיטריך בראס תיאר זאת ב-1968.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_019" level="1">
+    <prompt lang="he">הירח המלא נראה ענק כשהוא סמוך לאופק. מדוע?</prompt>
+    <answer correct="false">הוא קרוב אלינו יותר באותה שעה</answer>
+    <answer correct="false">האוויר מגדיל אותו כמו עדשה</answer>
+    <answer correct="false">הוא מתנפח כשקר</answer>
+    <answer correct="true">המוח שלנו טועה בהערכת גודלו</answer>
+    <explanation lang="he">במדידה במצלמה הוא באותו גודל, ואף מעט קטן יותר, ליד האופק. 'אשליית הירח' מתרחשת בתפיסה שלנו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_020" level="1">
+    <prompt lang="he">האם 'הצד האפל' של הירח תמיד חשוך?</prompt>
+    <answer correct="true">לא, זה רק הצד שאיננו רואים</answer>
+    <answer correct="false">כן, אור השמש לא מגיע אליו</answer>
+    <answer correct="false">כן, כדור הארץ תמיד מסתיר את השמש</answer>
+    <answer correct="false">לא, הוא זוהר מחום עצמי</answer>
+    <explanation lang="he">בצד הרחוק יש יום ולילה כמו בצד הקרוב. הוא 'אפל' רק במובן של לא ידוע, כי הוא תמיד פונה הרחק מכדור הארץ.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_021" level="1">
+    <prompt lang="he">האם אפשר להגיע ברגל למקום שבו הקשת בענן נוגעת בקרקע?</prompt>
+    <answer correct="true">לא, היא זזה יחד עם הצופה</answer>
+    <answer correct="false">כן, אם הולכים מהר מספיק</answer>
+    <answer correct="false">כן, אבל רק אחרי שהגשם נפסק</answer>
+    <answer correct="false">לא, היא רחוקה מכל דרך</answer>
+    <explanation lang="he">קשת בענן אינה עצם במקום מסוים. היא נראית בזווית קבועה, כ-42°, מהנקודה שמול השמש, ולכן היא זזה עם הצופה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_022" level="1">
+    <prompt lang="he">האם האסלות מורידות מים בכיוון ההפוך בחצי הכדור הדרומי בגלל סיבוב כדור הארץ?</prompt>
+    <answer correct="false">כן, תמיד בכיוון ההפוך</answer>
+    <answer correct="false">כן, אבל רק על קו המשווה</answer>
+    <answer correct="true">לא, השפעת הסיבוב חלשה מדי</answer>
+    <answer correct="false">לא, המים בהן אף פעם לא מסתחררים</answer>
+    <explanation lang="he">אפקט קוריוליס חשוב בסופות ענק, אבל באסלה הוא זניח לעומת צורת האסלה והאופן שבו המים נכנסים אליה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_023" level="1">
+    <prompt lang="he">מה מתאר 'אפקט הפרפר'?</prompt>
+    <answer correct="false">חרקים יכולים לנווט את מזג האוויר</answer>
+    <answer correct="true">שינוי זעיר יכול לגדול להבדל עצום</answer>
+    <answer correct="false">צבעי הכנפיים נובעים מגלי אור</answer>
+    <answer correct="false">משק כנפיים מחמם את האוויר</answer>
+    <explanation lang="he">במערכות כאוטיות כמו מזג האוויר, שינוי זעיר בהתחלה יכול להוביל לתוצאה שונה לגמרי. אדוארד לורנץ הפך את הדימוי למפורסם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_024" level="1">
+    <prompt lang="he">האם ברק יכול לפגוע באותו מקום פעמיים?</prompt>
+    <answer correct="false">לא, המטען החשמלי במקום כבר נוצל כולו</answer>
+    <answer correct="false">רק אם הפגיעה הראשונה החטיאה</answer>
+    <answer correct="true">כן, בניינים גבוהים נפגעים שוב ושוב</answer>
+    <answer correct="false">לא, המקום מוגן אחרי הפגיעה</answer>
+    <explanation lang="he">האמרה היא מיתוס. עצמים גבוהים ומחודדים נפגעים שוב ושוב: בניין האמפייר סטייט סופג כ-20 פגיעות בשנה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_025" level="1">
+    <prompt lang="he">מי אמר, פחות או יותר, ש'אלוהים אינו משחק בקוביות' עם היקום?</prompt>
+    <answer correct="false">ארווין שרדינגר</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <answer correct="false">סטיבן הוקינג</answer>
+    <answer correct="true">אלברט אינשטיין</answer>
+    <explanation lang="he">אינשטיין כתב זאת במכתב למקס בורן ב-1926, כהתנגדות לרעיון שאירועים קוונטיים אקראיים באמת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_026" level="1">
+    <prompt lang="he">מה מודדת שנת אור?</prompt>
+    <answer correct="false">משך זמן</answer>
+    <answer correct="true">מרחק</answer>
+    <answer correct="false">מהירות</answer>
+    <answer correct="false">בהירות</answer>
+    <explanation lang="he">זהו המרחק שהאור עובר בשנה, כ-9.5 טריליון ק"מ. השם נשמע כמו זמן, אבל זו יחידת אורך.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_027" level="1">
+    <prompt lang="he">מסתכלים על כוכב במרחק 1,000 שנות אור. מתי יצא ממנו האור שאנו רואים?</prompt>
+    <answer correct="false">ממש עכשיו</answer>
+    <answer correct="false">לפני כ-1,000 ימים</answer>
+    <answer correct="true">לפני כ-1,000 שנה</answer>
+    <answer correct="false">לפני כמיליון שנה</answer>
+    <explanation lang="he">האור צריך 1,000 שנה כדי לעבור את המרחק הזה, ולכן אנו רואים את הכוכב כפי שהיה אז. להסתכל רחוק פירושו להסתכל אל העבר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_028" level="1">
+    <prompt lang="he">בן כמה היקום, לפי המדידות הנוכחיות?</prompt>
+    <answer correct="false">כ-13.8 מיליון שנה</answer>
+    <answer correct="false">כ-4.6 מיליארד שנה</answer>
+    <answer correct="false">הוא קיים מאז ומעולם</answer>
+    <answer correct="true">כ-13.8 מיליארד שנה</answer>
+    <explanation lang="he">המפץ הגדול התרחש לפני כ-13.8 מיליארד שנה. 4.6 מיליארד שנה הוא גיל השמש וכדור הארץ.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_029" level="1">
+    <prompt lang="he">פרדוקס פרמי שואל 'איפה כולם?'. מי הם 'כולם'?</prompt>
+    <answer correct="false">גשושיות חלל שאבדו</answer>
+    <answer correct="false">אסטרונאוטים שנעלמו בחלל</answer>
+    <answer correct="true">תרבויות של חייזרים</answer>
+    <answer correct="false">בני אדם קדומים</answer>
+    <explanation lang="he">בגלקסיה שלנו יש מיליארדי כוכבים והיא עתיקה מאוד, כך שחייזרים מתקדמים היו יכולים להתפשט בה. ובכל זאת לא ראינו להם סימן.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_030" level="1">
+    <prompt lang="he">החתול של שרדינגר הוא ניסוי מחשבתי מפורסם מאיזה תחום?</prompt>
+    <answer correct="false">גנטיקה</answer>
+    <answer correct="true">מכניקת הקוונטים</answer>
+    <answer correct="false">התנהגות בעלי חיים</answer>
+    <answer correct="false">אופטיקה קלאסית</answer>
+    <explanation lang="he">ארווין שרדינגר תיאר אותו ב-1935, בוויכוח על מה תורת הקוונטים אומרת על המציאות.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_031" level="1">
+    <prompt lang="he">מהו הסכום 1/2 + 1/4 + 1/8 + 1/16 + … עד אינסוף?</prompt>
+    <answer correct="false">אינסוף</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">אין לו ערך</answer>
+    <explanation lang="he">כל איבר סוגר חצי מהפער שנותר עד 1, ולכן הסכום האינסופי שווה בדיוק 1. רעיון זה עונה על הפרדוקסים של זנון על תנועה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_032" level="1">
+    <prompt lang="he">איזה הוגה קדום לימד שגופים כבדים נופלים מהר יותר מקלים?</prompt>
+    <answer correct="true">אריסטו</answer>
+    <answer correct="false">ארכימדס</answer>
+    <answer correct="false">זנון</answer>
+    <answer correct="false">תלמי</answer>
+    <explanation lang="he">השקפתו של אריסטו התקבלה כמעט 2,000 שנה, עד שגליליאו הראה שבלי אוויר כל הגופים נופלים אותו דבר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_033" level="1">
+    <prompt lang="he">מאיזה מבנה, לפי הסיפור, הפיל גליליאו כדורים כדי לבדוק נפילה?</prompt>
+    <answer correct="false">מגדל אייפל</answer>
+    <answer correct="true">המגדל הנטוי בפיזה</answer>
+    <answer correct="false">כיפת בזיליקת פטרוס הקדוש</answer>
+    <answer correct="false">הקולוסיאום</answer>
+    <explanation lang="he">הסיפור מגיע מתלמידו ויויאני, והיסטוריונים מפקפקים בכך שהתרחש. הניסויים של גליליאו נעשו בכדורים שמתגלגלים במדרון.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_034" level="1">
+    <prompt lang="he">בפיזיקה, מהו חור תולעת?</prompt>
+    <answer correct="false">סדק בקרום של כוכב לכת</answer>
+    <answer correct="false">חור שחפר מטאוריט</answer>
+    <answer correct="true">קיצור דרך אפשרי במרחב-זמן</answer>
+    <answer correct="false">פער חשוך בין הזרועות של גלקסיה</answer>
+    <explanation lang="he">תורת היחסות הכללית מתירה מנהרות כאלה על הנייר, אבל אף אחת לא נמצאה, והחזקתה פתוחה תדרוש חומר אקזוטי.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_035" level="1">
+    <prompt lang="he">לאיזה כוכב לכת צפיפות ממוצעת נמוכה מזו של מים?</prompt>
+    <answer correct="false">צדק</answer>
+    <answer correct="true">שבתאי</answer>
+    <answer correct="false">מאדים</answer>
+    <answer correct="false">חמה</answer>
+    <explanation lang="he">הצפיפות הממוצעת של שבתאי היא כ-0.7 גרם לסמ"ק, פחות מ-1 של מים, כי הוא עשוי בעיקר מימן והליום.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_036" level="1">
+    <prompt lang="he">לכוכב באיזה צבע יש את פני השטח החמים ביותר?</prompt>
+    <answer correct="true">כחול</answer>
+    <answer correct="false">אדום</answer>
+    <answer correct="false">כתום</answer>
+    <answer correct="false">צהוב</answer>
+    <explanation lang="he">גופים חמים יותר זוהרים באורכי גל קצרים יותר. כוכבים כחולים חמים מ-30,000 K, ואדומים כ-3,000 K. 'לוהט עד אדום' הוא דווקא הקצה הקר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_037" level="1">
+    <prompt lang="he">כדור מופל מראש התורן של ספינה ששטה בתנועה חלקה. היכן הוא נוחת?</prompt>
+    <answer correct="true">לרגלי התורן</answer>
+    <answer correct="false">מאחורי התורן, לכיוון הירכתיים</answer>
+    <answer correct="false">בים מאחורי הספינה</answer>
+    <answer correct="false">לפני התורן</answer>
+    <explanation lang="he">הכדור כבר נע קדימה עם הספינה ושומר על מהירות זו בנפילה. גליליאו טען כך שאיננו יכולים לחוש בתנועת כדור הארץ.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_038" level="1">
+    <prompt lang="he">אנו רואים תמיד את אותו צד של הירח. האם הירח מסתובב סביב צירו?</prompt>
+    <answer correct="false">לא, הוא לא מסתובב כלל</answer>
+    <answer correct="false">כן, פעם ביום</answer>
+    <answer correct="false">כן, פעם בשנה</answer>
+    <answer correct="true">כן, פעם בכל הקפה</answer>
+    <explanation lang="he">הוא מסתובב פעם אחת בכל הקפה של כדור הארץ, ולכן אותו צד פונה אלינו תמיד. נעילת הגאות הזאת נגרמה מכוחות הגאות של כדור הארץ.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_039" level="1">
+    <prompt lang="he">איך סוודר צמר שומר על חום הגוף?</prompt>
+    <answer correct="false">הוא מייצר חום משלו</answer>
+    <answer correct="false">הוא סופג חום מהאוויר</answer>
+    <answer correct="true">הוא מאט את איבוד חום הגוף</answer>
+    <answer correct="false">הוא מחזיר אור שמש אל העור</answer>
+    <explanation lang="he">הצמר לא מייצר חום. הוא לוכד אוויר דומם, מוליך גרוע, ולכן החום שהגוף מייצר בורח לאט יותר. סוודר על פסל יישאר קר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_040" level="1">
+    <prompt lang="he">מה צבעה של השמש כשמסתכלים עליה מהחלל, מעל האוויר?</prompt>
+    <answer correct="true">לבן</answer>
+    <answer correct="false">צהוב</answer>
+    <answer correct="false">כתום</answer>
+    <answer correct="false">אדום</answer>
+    <explanation lang="he">השמש פולטת את כל צבעי האור הנראה, והם מתמזגים ללבן. מהקרקע היא נראית צהבהבה, בין היתר כי האוויר מפזר חלק מהכחול.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_041" level="2">
+    <prompt lang="he">מהי התשובה העיקרית לפרדוקס אולברס על חשכת הלילה?</prompt>
+    <answer correct="false">אבק חוסם את אור הכוכבים הרחוקים</answer>
+    <answer correct="false">הכוכבים מפוזרים בדלילות רבה מדי</answer>
+    <answer correct="false">בוהק הירח מסתיר את הכוכבים</answer>
+    <answer correct="true">ליקום יש גיל סופי</answer>
+    <explanation lang="he">לאור מכוכבים רחוקים מאוד לא היה זמן להגיע אלינו, וכוכבים גם לא זורחים לנצח. התפשטות היקום מעמעמת עוד מעט את האור הרחוק.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_042" level="2">
+    <prompt lang="he">איזה פיזיקאי שאל 'איפה כולם?' בארוחת צהריים בלוס אלמוס ב-1950?</prompt>
+    <answer correct="false">אלברט אינשטיין</answer>
+    <answer correct="true">אנריקו פרמי</answer>
+    <answer correct="false">קרל סייגן</answer>
+    <answer correct="false">ריצ'רד פיינמן</answer>
+    <explanation lang="he">אנריקו פרמי שאל זאת בשיחה עם עמיתים על דיווחים על עב"מים: אם חייזרים נפוצים, למה לא ראינו אותם?</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_043" level="2">
+    <prompt lang="he">מה ביקש שרדינגר להראות בניסוי המחשבתי על החתול?</prompt>
+    <answer correct="true">שחוקי הקוונטים נראים אבסורדיים בעולם שלנו</answer>
+    <answer correct="false">שבעלי חיים חשים ישירות בקרינה רדיואקטיבית</answer>
+    <answer correct="false">שצפייה באטום משנה את משקלו</answer>
+    <answer correct="false">שיצורים חיים אינם כפופים לחוקי הפיזיקה</answer>
+    <explanation lang="he">הוא ראה אבסורד בחתול שהוא חי ומת גם יחד, והשתמש בדימוי כדי לבקר את הפירוש המקובל של תורת הקוונטים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_044" level="2">
+    <prompt lang="he">השד של מקסוול נראה כמפר איזה חוק פיזיקלי?</prompt>
+    <answer correct="false">החוק הראשון של ניוטון</answer>
+    <answer correct="true">החוק השני של התרמודינמיקה</answer>
+    <answer correct="false">החוק של שימור המטען החשמלי</answer>
+    <answer correct="false">חוק אוהם</answer>
+    <explanation lang="he">במיון המולקולות הוא היה יוצר צד חם וצד קר בלי להשקיע עבודה, ומקטין את האנטרופיה. החוק השני קובע שזה לא קורה מעצמו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_045" level="2">
+    <prompt lang="he">מה טוען פרדוקס הדיכוטומיה של זנון על הליכה אל דלת?</prompt>
+    <answer correct="true">אינסוף נקודות אמצע מונעות להגיע אליה</answer>
+    <answer correct="false">הדלת מתרחקת מעט ממי שמתקרב אליה בכל צעד</answer>
+    <answer correct="false">כל צעד חייב להימשך יותר מקודמו</answer>
+    <answer correct="false">הליכה מהירה יותר מגדילה את המרחק</answer>
+    <explanation lang="he">זנון טען שאי אפשר להשלים אינסוף משימות. כיום ידוע שאינסוף צעדים שהולכים ומתקצרים יכולים להסתכם בזמן סופי.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_046" level="2">
+    <prompt lang="he">גליליאו דמיין אבן כבדה קשורה לאבן קלה. מה הראה הטיעון הזה?</prompt>
+    <answer correct="false">גופים כבדים תמיד נופלים מהר יותר</answer>
+    <answer correct="false">הצמד נופל לאט יותר משתי האבנים</answer>
+    <answer correct="true">בלי אוויר כל הגופים נופלים באותו קצב</answer>
+    <answer correct="false">חבל משנה את אופן הנפילה</answer>
+    <explanation lang="he">אילו כבד נפל מהר יותר, הקלה הייתה מאטה את הצמד, אבל הצמד כבד יותר ולכן אמור להיות מהיר יותר. רק קצב שווה פותר את הסתירה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_047" level="2">
+    <prompt lang="he">למה ניוטון הציב את התותח הדמיוני שלו על הר שמעל האוויר?</prompt>
+    <answer correct="false">כדי שכוח המשיכה שם יהיה חלש יותר</answer>
+    <answer correct="false">כדי שאפשר יהיה לראות את הפגז מרחוק</answer>
+    <answer correct="false">כדי שהתותח יירה בעוצמה רבה יותר</answer>
+    <answer correct="true">כדי שגרר האוויר לא יאט את הפגז</answer>
+    <explanation lang="he">בלי התנגדות אוויר, פגז מהיר מספיק יכול להקיף את כדור הארץ שוב ושוב. לוויינים אמיתיים טסים מעל רוב האוויר מאותה סיבה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_048" level="2">
+    <prompt lang="he">כלים בצורות שונות מלאים מים לאותו עומק. באיזה מהם הלחץ בתחתית הגבוה ביותר?</prompt>
+    <answer correct="false">בכלי הרחב ביותר</answer>
+    <answer correct="false">בכלי שמכיל הכי הרבה מים</answer>
+    <answer correct="true">הלחץ זהה בכולם</answer>
+    <answer correct="false">בכלי הצר ביותר</answer>
+    <explanation lang="he">הלחץ בנוזל תלוי רק בעומק ובצפיפות, לא בצורת הכלי או בכמות המים. זה הפרדוקס ההידרוסטטי.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_049" level="2">
+    <prompt lang="he">באיזו תקופה בשנה כדור הארץ הכי קרוב לשמש?</prompt>
+    <answer correct="false">בסוף יוני</answer>
+    <answer correct="false">בסוף מרץ</answer>
+    <answer correct="false">בסוף חודש ספטמבר</answer>
+    <answer correct="true">בתחילת ינואר</answer>
+    <explanation lang="he">כדור הארץ הכי קרוב לשמש בתחילת ינואר, בחורף של חצי הכדור הצפוני. העונות נובעות מנטיית ציר כדור הארץ, לא מהמרחק.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_050" level="2">
+    <prompt lang="he">מה היה קורה לגוף שנופל ברגליים קדימה לעבר חור שחור קטן?</prompt>
+    <answer correct="false">הוא היה נדחס לכדור קטן והדוק</answer>
+    <answer correct="false">הוא היה קופא מיד</answer>
+    <answer correct="false">הוא היה ניתז מהאופק</answer>
+    <answer correct="true">הוא היה נמתח לארוך ודק</answer>
+    <explanation lang="he">הכבידה מושכת את כפות הרגליים חזק בהרבה מהראש, ולכן הגוף נמתח. פיזיקאים קוראים לזה באמת 'ספגטיפיקציה'.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_051" level="2">
+    <prompt lang="he">מה מנסה להעריך משוואת דרייק?</prompt>
+    <answer correct="false">את גילם של הכוכבים העתיקים בגלקסיה</answer>
+    <answer correct="false">את מספר כוכבי הלכת סביב השמש</answer>
+    <answer correct="false">את קצב הדעיכה של אותות רדיו בחלל</answer>
+    <answer correct="true">את מספר תרבויות החייזרים המשדרות בגלקסיה</answer>
+    <explanation lang="he">פרנק דרייק ניסח אותה ב-1961 כמכפלה של גורמים, כמו קצב היווצרות כוכבים ושיעור כוכבי הלכת שיש בהם חיים. רוב הגורמים עדיין לא ידועים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_052" level="2">
+    <prompt lang="he">מה מחפש בעיקר פרויקט SETI, החיפוש אחר תבונה מחוץ לכדור הארץ?</prompt>
+    <answer correct="false">מאובנים על מאדים</answer>
+    <answer correct="true">אותות שיוצרת טכנולוגיה של חייזרים</answer>
+    <answer correct="false">כוכבי לכת בגודל כדור הארץ</answer>
+    <answer correct="false">שביטים שנושאים מים</answer>
+    <explanation lang="he">SETI סורק בעיקר גלי רדיו ואור לייזר בחיפוש אחר אותות שמקור טבעי לא היה יוצר. עד היום לא נמצא אות מאומת של חייזרים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_053" level="2">
+    <prompt lang="he">במערך של החתול של שרדינגר, מה עשוי לשחרר את הרעל, או שלא?</prompt>
+    <answer correct="false">שעון שמכוון לצלצל בזמן אקראי כלשהו</answer>
+    <answer correct="true">התפרקות של אטום רדיואקטיבי יחיד</answer>
+    <answer correct="false">החתול שדורך על מתג</answer>
+    <answer correct="false">פתיחת הקופסה מבחוץ</answer>
+    <explanation lang="he">מונה גייגר מזהה אם האטום התפרק. כיוון שההתפרקות היא אירוע קוונטי, התאוריה משאירה את הרעל, ואת החתול, במצב לא מוכרע.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_054" level="2">
+    <prompt lang="he">לפי פרשנות העולמות המרובים, מה קורה כשמבצעים מדידה קוונטית?</prompt>
+    <answer correct="false">פונקציית הגל קורסת לתוצאה אקראית אחת</answer>
+    <answer correct="false">מכשיר המדידה תמיד משתבש</answer>
+    <answer correct="false">דבר לא קורה עד שאדם מסתכל</answer>
+    <answer correct="true">כל תוצאה מתרחשת בענף משלה</answer>
+    <explanation lang="he">יו אוורט הציע אותה ב-1957: פונקציית הגל לעולם לא קורסת, והעולם מתפצל לענפים. זו אחת מכמה פרשנויות מתחרות.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_055" level="2">
+    <prompt lang="he">מי כינה את השזירה הקוונטית 'פעולת רפאים מרחוק'?</prompt>
+    <answer correct="true">אלברט אינשטיין</answer>
+    <answer correct="false">נילס בוהר</answer>
+    <answer correct="false">מקס פלאנק</answer>
+    <answer correct="false">ארווין שרדינגר</answer>
+    <explanation lang="he">אינשטיין השתמש בביטוי במכתב למקס בורן ב-1947. הוא חשד שתורת הקוונטים מחמיצה משהו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_056" level="2">
+    <prompt lang="he">שני חלקיקים שזורים. מה נכון לגבי מדידתם, גם במרחק רב זה מזה?</prompt>
+    <answer correct="false">מדידת האחד הורסת את השני</answer>
+    <answer correct="false">התוצאות שלהם בלתי תלויות</answer>
+    <answer correct="true">התוצאות שלהם מתואמות</answer>
+    <answer correct="false">אפשר למדוד רק את הקרוב מביניהם</answer>
+    <explanation lang="he">כל תוצאה לבדה נראית אקראית, אבל התוצאות של הזוג קשורות זו לזו בכל מרחק. עדיין אי אפשר להעביר כך הודעה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_057" level="2">
+    <prompt lang="he">למה מתכוונים פיזיקאים ב'חץ הזמן'?</prompt>
+    <answer correct="false">האטת הזמן ליד מסה גדולה</answer>
+    <answer correct="false">שעון שבנוי בתוך חץ</answer>
+    <answer correct="true">הכיוון החד-סטרי מהעבר אל העתיד</answer>
+    <answer correct="false">המהירות שבה הזמן חולף</answer>
+    <explanation lang="he">רוב חוקי היסוד פועלים אותו דבר גם לאחור, ובכל זאת ביצים נשברות ולא מתאחות. החץ קשור לאנטרופיה, שגדלה עם הזמן.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_058" level="2">
+    <prompt lang="he">בסיפור, עותק של מחזות שייקספיר נלקח אחורה בזמן ונמסר לו, והוא מעתיק אותו. מה מוזר כאן?</prompt>
+    <answer correct="false">המחזות היו משתנים בכל פעם</answer>
+    <answer correct="true">אף אחד מעולם לא כתב את המחזות</answer>
+    <answer correct="false">שייקספיר היה נעלם</answer>
+    <answer correct="false">הספר היה מזדקן לאחור</answer>
+    <explanation lang="he">'פרדוקס הבוטסטרפ' הוא לולאה בלי סתירה אבל בלי מקור: המחזות קיימים רק כי הם כבר היו קיימים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_059" level="2">
+    <prompt lang="he">כדור אחד נורה מרובה במקביל לקרקע ואחר מופל באותו רגע. בהתעלם מהאוויר, איזה נוחת קודם?</prompt>
+    <answer correct="true">שניהם נוחתים באותו זמן</answer>
+    <answer correct="false">הכדור שהופל</answer>
+    <answer correct="false">הכדור שנורה</answer>
+    <answer correct="false">זה תלוי בסוג הרובה שבו יורים</answer>
+    <explanation lang="he">המהירות האופקית לא משנה את קצב הנפילה. שני הכדורים נופלים מאותו גובה באותה תאוצה, ולכן על קרקע מישורית הם נוחתים יחד.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_060" level="2">
+    <prompt lang="he">למה הרבה יותר קל לשמור על שיווי משקל באופניים בתנועה מאשר באופניים עומדים?</prompt>
+    <answer correct="false">הדוושות המסתובבות דוחפות אותם לעמידה</answer>
+    <answer correct="false">האוויר הזורם מחזיק אותם</answer>
+    <answer correct="true">ההיגוי מחזיר את הגלגלים אל מתחת למרכז הכובד</answer>
+    <answer correct="false">הם שוקלים פחות בזמן תנועה</answer>
+    <explanation lang="he">כשאופניים בתנועה נוטים, ההגה פונה לכיוון הנטייה והגלגלים מתגלגלים חזרה אל מתחת למרכז הכובד. אופניים עומדים לא יכולים לעשות זאת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_061" level="2">
+    <prompt lang="he">מי ערך לראשונה את ניסוי שני הסדקים באור, בסביבות 1801?</prompt>
+    <answer correct="true">תומס יאנג</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <answer correct="false">מייקל פאראדיי</answer>
+    <answer correct="false">כריסטיאן הויגנס</answer>
+    <explanation lang="he">הפסים של תומס יאנג הראו שאור מתנהג כגל, בניגוד לתפיסת החלקיקים של ניוטון. יותר ממאה שנה אחר כך גם אלקטרונים הראו זאת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_062" level="2">
+    <prompt lang="he">האור מגלקסיות רחוקות מגיע אדום יותר משיצא. מה הגורם העיקרי לכך?</prompt>
+    <answer correct="false">אבק צובע את האור באדום</answer>
+    <answer correct="true">התפשטות המרחב מותחת אותו</answer>
+    <answer correct="false">הגלקסיות מתקררות</answer>
+    <answer correct="false">האטמוספרה שלנו מסננת את הכחול</answer>
+    <explanation lang="he">בזמן שהאור בדרך המרחב מתפשט, והגלים נמתחים לאורכי גל ארוכים ואדומים יותר. ההסחה לאדום הזו גדלה עם המרחק.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_063" level="2">
+    <prompt lang="he">פסגות הרים קרובות יותר לשמש. למה בדרך כלל קר בהן יותר?</prompt>
+    <answer correct="true">אוויר שעולה מתפשט ומתקרר בלחץ נמוך</answer>
+    <answer correct="false">עננים מסתירים שם את השמש כמעט תמיד</answer>
+    <answer correct="false">רוחות מעיפות משם את חום השמש</answer>
+    <answer correct="false">קרני השמש חלשות יותר שם</answer>
+    <explanation lang="he">התקרבות של 3 ק"מ לשמש שנמצאת במרחק 150 מיליון ק"מ לא משנה דבר. האוויר בגובה דליל יותר, ואוויר שעולה מתפשט ומתקרר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_064" level="2">
+    <prompt lang="he">איך נראית להבת נר בתחנת החלל הבינלאומית?</prompt>
+    <answer correct="false">טיפה גבוהה ומחודדת</answer>
+    <answer correct="true">כדור עגול ועמום</answer>
+    <answer correct="false">קו אנכי דק</answer>
+    <answer correct="false">אי אפשר להדליק אותה כלל</answer>
+    <explanation lang="he">על כדור הארץ גז חם עולה ומושך את הלהבה למעלה. בנפילה חופשית אין 'למעלה' לאוויר החם, והלהבה הופכת לכדור כחלחל וחלש.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_065" level="2">
+    <prompt lang="he">סלינקי מתוח תלוי מהיד ומשחררים אותו. מה עושה הקצה התחתון שלו בהתחלה?</prompt>
+    <answer correct="true">נשאר תלוי במקומו באוויר</answer>
+    <answer correct="false">נופל מהר יותר מהקצה העליון</answer>
+    <answer correct="false">קופץ כלפי מעלה</answer>
+    <answer correct="false">נופל יחד עם הקצה העליון</answer>
+    <explanation lang="he">הקצה התחתון 'לא יודע' ששוחרר עד שגל הקריסה מגיע אליו. עד אז הכבידה ומתיחת הקפיץ עדיין מאוזנות שם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_066" level="2">
+    <prompt lang="he">אגם עמוק קפא בחורף. מה בערך הטמפרטורה של המים בקרקעית?</prompt>
+    <answer correct="false">מינוס 10 °C</answer>
+    <answer correct="false">0 °C</answer>
+    <answer correct="false">10 °C</answer>
+    <answer correct="true">כ-4 °C</answer>
+    <explanation lang="he">המים הכי צפופים בכ-4 °C, ולכן מים כאלה שוקעים ונשארים בקרקעית, ומים קרים יותר וקרח צפים מעליהם. כך דגים שורדים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_067" level="2">
+    <prompt lang="he">שני אנשים מושכים בקצות חבל בכוח של 100 N בכל צד, ושום דבר לא זז. מהי המתיחות בחבל?</prompt>
+    <answer correct="true">100 N</answer>
+    <answer correct="false">200 N</answer>
+    <answer correct="false">0 N</answer>
+    <answer correct="false">50 N</answer>
+    <explanation lang="he">המתיחות היא הכוח שבו מושכים כל קצה. אם קושרים קצה אחד לקיר ומושכים ב-100 N, המתיחות זהה, כי הקיר מושך בחזרה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_068" level="2">
+    <prompt lang="he">חלונות ישנים בכנסיות עבים לעיתים קרובות יותר בתחתיתם. מדוע?</prompt>
+    <answer correct="false">הזכוכית זורמת לאט למטה במשך מאות שנים</answer>
+    <answer correct="false">הגשם שחק את החלק העליון</answer>
+    <answer correct="false">חום הנרות המיס את הזכוכית</answer>
+    <answer correct="true">הזגוגיות יוצרו מלכתחילה לא אחידות</answer>
+    <explanation lang="he">בטמפרטורת החדר זכוכית הייתה צריכה זמן ארוך מגיל היקום כדי לזרום באופן נראה. הזגוגיות היו לא אחידות, וחלקן הותקנו כשהצד העבה למעלה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_069" level="2">
+    <prompt lang="he">למה פסטה מתבשלת לאט יותר גבוה בהרים?</prompt>
+    <answer correct="false">במים שם יש פחות חמצן</answer>
+    <answer correct="false">הסיר מאבד חום לרוח</answer>
+    <answer correct="true">המים רותחים בטמפרטורה נמוכה יותר</answer>
+    <answer correct="false">הכבידה חלשה יותר שם</answer>
+    <explanation lang="he">בלחץ אוויר נמוך המים רותחים מתחת ל-100 °C, כ-90 °C בגובה 3,000 מ'. המים רותחים אבל קרים יותר, ולכן האוכל מתבשל לאט.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_070" level="2">
+    <prompt lang="he">מה הראתה בפועל התמונה הראשונה של חור שחור, שפורסמה ב-2019?</prompt>
+    <answer correct="false">כדור שחור על רקע כוכבים</answer>
+    <answer correct="false">נקודת אור בוהקת במרכז</answer>
+    <answer correct="false">ספירלה של כוכבים שנופלים פנימה</answer>
+    <answer correct="true">צל כהה מוקף טבעת של גז זוהר</answer>
+    <explanation lang="he">טלסקופ אופק האירועים צילם את M87*, חור שחור ענק. רואים צל כהה במרכז, ומסביבו גז חם וזוהר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_071" level="2">
+    <prompt lang="he">בקירוב, מה מודדת האנטרופיה?</prompt>
+    <answer correct="true">בכמה דרכים אפשר לסדר את חלקי המערכת</answer>
+    <answer correct="false">כמה מהר המערכת נעה</answer>
+    <answer correct="false">כמה מסה יש במערכת</answer>
+    <answer correct="false">כמה חמה המערכת למגע</answer>
+    <explanation lang="he">האנטרופיה סופרת את הסידורים המיקרוסקופיים שנראים זהים מבחוץ, ולכן מתוארת לעיתים כאי-סדר. במערכת סגורה היא נוטה לגדול.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_072" level="2">
+    <prompt lang="he">מה לוקח לנוגה יותר זמן: סיבוב אחד סביב צירו או הקפה אחת של השמש?</prompt>
+    <answer correct="false">הקפה אחת של השמש</answer>
+    <answer correct="true">סיבוב אחד סביב צירו</answer>
+    <answer correct="false">שניהם לוקחים בדיוק אותו זמן</answer>
+    <answer correct="false">נוגה לא מסתובב כלל</answer>
+    <explanation lang="he">נוגה מסתובב סביב צירו פעם בכ-243 ימי כדור הארץ, לאט יותר מההקפה שלו, 225 ימים, ובכיוון הפוך לרוב כוכבי הלכת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_073" level="2">
+    <prompt lang="he">החלל קר מאוד, אז למה חלליות כמו תחנת החלל צריכות רדיאטורים גדולים?</prompt>
+    <answer correct="false">כדי לחמם את הצוות בלילה</answer>
+    <answer correct="false">כדי להפיק חשמל מחום</answer>
+    <answer correct="true">כדי להיפטר מעודפי חום</answer>
+    <answer correct="false">כדי להגן מפני מטאורים</answer>
+    <explanation lang="he">ריק לא מוליך חום בהולכה או בהסעה, ולכן חום מאנשים וממכשירים יכול לצאת רק כקרינה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_074" level="2">
+    <prompt lang="he">הטיעון של ניוטון על דלי מסתובב נועד להכריע באיזו שאלה?</prompt>
+    <answer correct="false">האם אפשר לדחוס מים</answer>
+    <answer correct="false">למה דלי מסתובב דולף בשוליו</answer>
+    <answer correct="true">האם סיבוב הוא מוחלט או רק יחסי</answer>
+    <answer correct="false">מה מגביל את מהירות סיבוב המים</answer>
+    <explanation lang="he">פני המים המעוקלים מעידים על סיבוב גם בלי שום דבר סמוך להשוואה. ניוטון הסיק שסיבוב הוא מוחלט, ביחס למרחב עצמו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_075" level="2">
+    <prompt lang="he">איזה חלק בערך מתכולת האנרגיה של היקום הוא חומר רגיל, החומר של כוכבים ושלנו?</prompt>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-95%</answer>
+    <answer correct="false">כ-25%</answer>
+    <answer correct="true">כ-5%</answer>
+    <explanation lang="he">החומר הרגיל הוא כ-5%. החומר האפל מהווה כ-27% והאנרגיה האפלה כ-68%. את שניהם עדיין לא מבינים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_076" level="2">
+    <prompt lang="he">מה, לפי ההשערה, גורמת האנרגיה האפלה?</prompt>
+    <answer correct="false">את זוהר שמי הלילה</answer>
+    <answer correct="false">את המשיכה שמחזיקה גלקסיות יחד</answer>
+    <answer correct="true">את ההאצה בהתפשטות היקום</answer>
+    <answer correct="false">את החום בתוך חורים שחורים</answer>
+    <explanation lang="he">מאז 1998 התצפיות מראות שהתפשטות היקום מואצת. 'אנרגיה אפלה' הוא השם לגורם הלא-ידוע.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_077" level="2">
+    <prompt lang="he">למה מכונת תנועה נצחית לא יכולה לפעול לנצח ולבצע עבודה מועילה?</prompt>
+    <answer correct="false">החלקים שלה יישחקו מהר מדי</answer>
+    <answer correct="false">עוד לא נמצא החומר המתאים</answer>
+    <answer correct="false">היא תצטרך להסתובב מהר מהאור</answer>
+    <answer correct="true">היא תפר את חוקי התרמודינמיקה</answer>
+    <explanation lang="he">היא הייתה יוצרת אנרגיה יש מאין, בניגוד לשימור האנרגיה, או הופכת חום כולו לעבודה, בניגוד לחוק השני. משרדי פטנטים רבים מסרבים לבחון אותן.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_078" level="2">
+    <prompt lang="he">ערבוב מלח עם קרח יוצר תערובת קרה מ-0 °C. איך קרח שנמס יכול להתקרר?</prompt>
+    <answer correct="false">המלח מגיב ופולט קור</answer>
+    <answer correct="true">הקרח נמס מתחת ל-0 °C וסופג חום</answer>
+    <answer correct="false">המלח מחזיר את החום הרחק מהקרח</answer>
+    <answer correct="false">המלח הופך את הקרח לצפוף וקר יותר</answer>
+    <explanation lang="he">מים מלוחים קופאים מתחת ל-0 °C, ולכן הקרח ממשיך להימס, וההמסה סופגת חום מהתערובת. מכונות גלידה ישנות השתמשו בטריק הזה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_079" level="2">
+    <prompt lang="he">במהלך ליקוי החמה של 1919, מה מדדו המשלחות של ארתור אדינגטון?</prompt>
+    <answer correct="false">את הטמפרטורה המדויקת של השמש</answer>
+    <answer correct="false">את מהירות הצל של הירח</answer>
+    <answer correct="false">את משקל העטרה של השמש</answer>
+    <answer correct="true">את סטיית אור הכוכבים שעבר ליד השמש</answer>
+    <explanation lang="he">כוכבים ליד השמש המוסתרת נראו מוזזים, בערך כפי שחזתה תורת היחסות הכללית של אינשטיין. התוצאה הפכה את אינשטיין למפורסם בכל העולם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_080" level="2">
+    <prompt lang="he">מראה נראית כמחליפה ימין ושמאל, אבל לא למעלה ולמטה. מה היא הופכת באמת?</prompt>
+    <answer correct="true">פנים ואחור</answer>
+    <answer correct="false">רק ימין ושמאל</answer>
+    <answer correct="false">גם למעלה ולמטה</answer>
+    <answer correct="false">שום דבר</answer>
+    <explanation lang="he">המראה הופכת את כיוון העומק: החזית של ההשתקפות פונה אלינו. אנו מפרשים זאת כהחלפת ימין ושמאל, כי מדמיינים את עצמנו מסתובבים לעמוד שם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_081" level="3">
+    <prompt lang="he">למה ענני אבק שחוסמים אור כוכבים אינם פותרים את פרדוקס אולברס?</prompt>
+    <answer correct="false">יש בחלל מעט מדי אבק</answer>
+    <answer correct="false">האבק מחזיר את האור אלינו</answer>
+    <answer correct="true">האבק היה מתחמם וזוהר בעצמו</answer>
+    <answer correct="false">האבק חוסם רק אור אדום</answer>
+    <explanation lang="he">ביקום נצחי, אבק שבולע אור כוכבים היה מתחמם עד שהיה זוהר כמו הכוכבים. חסימת האור לא מעלימה את האנרגיה שלו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_082" level="3">
+    <prompt lang="he">איזה פיזיקאי צרפתי תיאר לראשונה, ב-1911, את גרסת התאומים של פרדוקס השעונים?</prompt>
+    <answer correct="false">אנרי פואנקרה</answer>
+    <answer correct="false">לואי דה ברויי</answer>
+    <answer correct="true">פול לנז'בן</answer>
+    <answer correct="false">פייר קירי</answer>
+    <explanation lang="he">פול לנז'בן סיפר על נוסע בקליע מהיר שחוזר לכדור ארץ שהזדקן הרבה יותר. אינשטיין ציין את השפעת השעון הנע כבר ב-1905.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_083" level="3">
+    <prompt lang="he">בפרדוקס הסולם והאסם, מה מתאפשר לכאורה במערכת של האסם בזכות התכווצות האורך?</prompt>
+    <answer correct="false">הסולם מתארך ככל שהוא מאיץ קדימה</answer>
+    <answer correct="false">אי אפשר לסגור את דלתות האסם</answer>
+    <answer correct="false">הסולם עובר דרך הקיר</answer>
+    <answer correct="true">סולם ארוך מדי נכנס כולו לאסם</answer>
+    <explanation lang="he">בתנועה מהירה הסולם מתכווץ ונכנס בין הדלתות. אבל במערכת של הסולם דווקא האסם קצר יותר, ולכן זה נראה כפרדוקס.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_084" level="3">
+    <prompt lang="he">מה אומר עקרון העקביות העצמית של נוביקוב על מסע אל העבר?</prompt>
+    <answer correct="true">אירועים בלולאת זמן חייבים להתאים זה לזה</answer>
+    <answer correct="false">כל מסע יוצר יקום נפרד</answer>
+    <answer correct="false">הנוסעים תמיד שוכחים מה ראו</answer>
+    <answer correct="false">כל מסע דורש אנרגיה אינסופית</answer>
+    <explanation lang="he">איגור נוביקוב הציע בשנות ה-80 שאי אפשר לשנות את העבר: מעשים של מי שנוסע בזמן תמיד היו חלק מההיסטוריה, ולכן לא נוצרים פרדוקסים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_085" level="3">
+    <prompt lang="he">מי טבע את הביטוי 'חץ הזמן' בשנות ה-20?</prompt>
+    <answer correct="false">לודוויג בולצמן</answer>
+    <answer correct="false">אלברט אינשטיין</answer>
+    <answer correct="true">ארתור אדינגטון</answer>
+    <answer correct="false">ארווין שרדינגר</answer>
+    <explanation lang="he">ארתור אדינגטון הציג אותו בהרצאות ב-1927, שפורסמו בספר 'טבעו של העולם הפיזיקלי', וקשר את כיוון הזמן לאנטרופיה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_086" level="3">
+    <prompt lang="he">איזו פרשנות של מכניקת הקוונטים הוכחה בניסוי כנכונה?</prompt>
+    <answer correct="false">פרשנות קופנהגן</answer>
+    <answer correct="false">העולמות המרובים</answer>
+    <answer correct="true">אף אחת עד כה, הוויכוח נמשך</answer>
+    <answer correct="false">תאוריית גל הטייס</answer>
+    <explanation lang="he">הפרשנויות העיקריות חוזות אותן תוצאות בניסויים של היום, ולכן הנתונים עוד לא מכריעים ביניהן. הפיזיקאים עדיין חלוקים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_087" level="3">
+    <prompt lang="he">אלקטרונים עוברים בשני סדקים, וגלאי רושם באיזה סדק עבר כל אחד. מה קורה?</prompt>
+    <answer correct="false">הפסים נעשים חדים יותר</answer>
+    <answer correct="false">האלקטרונים נעצרים בסדקים</answer>
+    <answer correct="false">מופיעים פי שניים פסים</answer>
+    <answer correct="true">פסי ההתאבכות נעלמים</answer>
+    <explanation lang="he">השגת מידע על המסלול הורסת את ההתאבכות. על המסך מופיעים אז שני פסים פשוטים, כאילו האלקטרונים הם חלקיקים רגילים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_088" level="3">
+    <prompt lang="he">במה עוסק פרדוקס המידע של חורים שחורים?</prompt>
+    <answer correct="false">חורים שחורים משנים את צבע האור</answer>
+    <answer correct="true">האידוי שלהם נראה כמוחק מידע</answer>
+    <answer correct="false">שום גשושית לא יכולה לדווח מבפנים</answer>
+    <answer correct="false">חורים שחורים מסתירים את המסה שלהם</answer>
+    <explanation lang="he">קרינת הוקינג נראית אקראית, ולכן כשחור שחור מתאדה, פרטי מה שנפל לתוכו נראים אבודים. תורת הקוונטים קובעת שמידע לא יכול להיעלם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_089" level="3">
+    <prompt lang="he">מהו רעיון 'המסננת הגדולה' שהוצע כתשובה לפרדוקס פרמי?</prompt>
+    <answer correct="false">ענן אבק מסתיר את שידורי החייזרים</answer>
+    <answer correct="false">החייזרים מסננים את האותות שלנו</answer>
+    <answer correct="false">האוויר שלנו חוסם אור של חייזרים</answer>
+    <answer correct="true">שלב כלשהו בדרך נדיר ביותר</answer>
+    <explanation lang="he">אי-שם בין כימיה דוממת לתרבות שמתפשטת בגלקסיה יש שלב קשה מאוד. לא ידוע אם הוא כבר מאחורינו או לפנינו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_090" level="3">
+    <prompt lang="he">מהו פרדוקס השמש הצעירה והחלשה?</prompt>
+    <answer correct="false">כוכבים צעירים עמומים מכדי לראותם</answer>
+    <answer correct="false">בעבר השמש הייתה בהירה מהיום</answer>
+    <answer correct="false">הירח הצעיר חסם את אור השמש</answer>
+    <answer correct="true">השמש הייתה עמומה, אבל היו מים נוזליים</answer>
+    <explanation lang="he">לפני כ-4 מיליארד שנה השמש פלטה כ-25%–30% פחות אור. כדור הארץ היה אמור לקפוא, אבל סלעים מראים שהיו בו מים נוזליים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_091" level="3">
+    <prompt lang="he">אכילס רץ 10 m/s וצב 1 m/s, עם יתרון של 90 m. מתי אכילס משיג אותו?</prompt>
+    <answer correct="true">אחרי 10 s</answer>
+    <answer correct="false">אחרי 9 s</answer>
+    <answer correct="false">לעולם לא</answer>
+    <answer correct="false">אחרי 90 s</answer>
+    <explanation lang="he">הוא מצמצם 9 m בכל שנייה, ולכן 90 m לוקחים 10 s. הצעדים האינסופיים של זנון (90 m, 9 m, 0.9 m…) מסתכמים ב-100 m.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_092" level="3">
+    <prompt lang="he">מה מצא הפרדוקס של ד'אלמבר מ-1752 עבור זורם אידיאלי בלי צמיגות?</prompt>
+    <answer correct="false">גרר אינסופי בכל מהירות</answer>
+    <answer correct="true">אפס גרר על גוף שנע במהירות קבועה</answer>
+    <answer correct="false">גרר שגדל עם המרחק</answer>
+    <answer correct="false">גרר שפועל רק על החלק האחורי של הגוף</answer>
+    <explanation lang="he">החישוב של זרימה מושלמת בלי חיכוך נותן אפס גרר על גוף שנע במהירות קבועה, וזה בבירור סותר את הניסיון.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_093" level="3">
+    <prompt lang="he">על שם מי נקרא אפקט מפמבה?</prompt>
+    <answer correct="true">תלמיד מטנזניה, בשנות ה-60</answer>
+    <answer correct="false">כימאי קנייתי בשנות ה-80</answer>
+    <answer correct="false">יצרן גלידה ותיק מדרום אפריקה</answer>
+    <answer correct="false">מלומד יווני מימי קדם</answer>
+    <explanation lang="he">ארסטו מפמבה ראה בבית הספר ב-1963 תערובת גלידה חמה קופאת ראשונה, ופרסם זאת עם הפיזיקאי דניס אוסבורן ב-1969.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_094" level="3">
+    <prompt lang="he">מה שואלת חידת הממטרה של פיינמן?</prompt>
+    <answer correct="false">למה סילוני הממטרה מתעקלים</answer>
+    <answer correct="true">לאן היא מסתובבת כשהיא יונקת מים</answer>
+    <answer correct="false">כמה מהר היא מסתובבת בלחץ גבוה</answer>
+    <answer correct="false">למה היא מסתובבת מהר יותר במים קרים</answer>
+    <explanation lang="he">ממטרה מסתובבת כשסילונים דוחפים מים החוצה. כשהיא שקועה ויונקת מים פנימה, לאן תסתובב, אם בכלל? הוויכוח נמשך עשרות שנים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_095" level="3">
+    <prompt lang="he">מהי בעיית האופק בקוסמולוגיה?</prompt>
+    <answer correct="true">אזורים בלי קשר ביניהם שווים בטמפרטורה</answer>
+    <answer correct="false">גלקסיות מסתירות זו את זו ליד האופק</answer>
+    <answer correct="false">אור מתעקם בקצה היקום</answer>
+    <answer correct="false">קרינת הרקע חלשה מכדי למדוד אותה</answer>
+    <explanation lang="he">בצדדים מנוגדים של השמיים טמפרטורת קרינת הרקע זהה עד כדי 1 ל-100,000, אף שלפי המפץ הגדול הפשוט הם מעולם לא החליפו אור.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_096" level="3">
+    <prompt lang="he">מי טען לראשונה ב-1933 שבצביר גלקסיות יש מסה רבה בהרבה מזו של הכוכבים הנראים?</prompt>
+    <answer correct="false">אדווין האבל</answer>
+    <answer correct="false">ורה רובין</answer>
+    <answer correct="true">פריץ צוויקי</answer>
+    <answer correct="false">אלברט אינשטיין</answer>
+    <explanation lang="he">פריץ צוויקי מצא שהגלקסיות בצביר קומה נעות מהר מכדי שהחומר הנראה לבדו יחזיק אותן, וכינה את המסה החסרה 'חומר אפל'.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_097" level="3">
+    <prompt lang="he">אינשטיין דמיין שהוא נע לצד קרן אור. מה הטריד אותו במה שהיה רואה?</prompt>
+    <answer correct="false">אור בוהק מכדי שעין אנושית תוכל לשאת</answer>
+    <answer correct="true">גל קפוא, שחוקי מקסוול אוסרים</answer>
+    <answer correct="false">אור שהופך לגל קול</answer>
+    <answer correct="false">קרן שמתעקמת סביבו</answer>
+    <explanation lang="he">במהירות האור הגל היה נראה עומד, גל אלקטרומגנטי קפוא. משוואות מקסוול אינן מתירות דבר כזה, רמז שהוביל לתורת היחסות.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_098" level="3">
+    <prompt lang="he">כדור עופרת וכדור עץ באותו גודל נופלים ממגדל גבוה, באוויר. מה קורה?</prompt>
+    <answer correct="true">כדור העופרת נוחת ראשון</answer>
+    <answer correct="false">הם נוחתים בדיוק באותו זמן</answer>
+    <answer correct="false">כדור העץ נוחת ראשון</answer>
+    <answer correct="false">כדור העץ נעצר ומרחף</answer>
+    <explanation lang="he">שניהם חשים גרר אוויר דומה, אבל הוא חלק קטן יותר ממשקל כדור העופרת. באוויר כדור צפוף יותר נופל מהר יותר; רק בריק הם שווים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_099" level="3">
+    <prompt lang="he">למה ההסבר 'לחץ המחליקיים ממיס את הקרח' אינו מסביר היטב את חלקלקות הקרח?</prompt>
+    <answer correct="false">להבי המחליקיים חדים מכדי ללחוץ</answer>
+    <answer correct="true">הלחץ מוריד את נקודת ההתכה רק מעט</answer>
+    <answer correct="false">לחץ גורם לקרח לקפוא מחדש ולהתקשות</answer>
+    <answer correct="false">קרח תמיד קשה יותר מפלדה</answer>
+    <explanation lang="he">גם לחץ גבוה מתחת למחליקיים מוריד את נקודת ההתכה בכמה מעלות לכל היותר, אבל קרח חלק גם בקור עז, וגם תחת נעליים רגילות.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_100" level="3">
+    <prompt lang="he">בלון הליום מרחף בתוך מכונית סגורה. המכונית בולמת בחוזקה. לאן זז הבלון?</prompt>
+    <answer correct="false">קדימה, כמו הנוסעים</answer>
+    <answer correct="false">ישר למעלה</answer>
+    <answer correct="true">אחורה</answer>
+    <answer correct="false">הוא נשאר בדיוק במקומו</answer>
+    <explanation lang="he">בבלימה האוויר הצפוף נדחק קדימה, והלחץ בחזית עולה. הבלון הקל נדחף לכיוון האחורי.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_101" level="3">
+    <prompt lang="he">בהשוואה לאנשים על הקרקע, איך מזדקנים האסטרונאוטים בתחנת החלל?</prompt>
+    <answer correct="false">מעט מהר יותר: הכבידה שם חלשה יותר</answer>
+    <answer correct="false">בדיוק באותו קצב כמו על הקרקע</answer>
+    <answer correct="false">הרבה יותר לאט, בימים בכל שנה</answer>
+    <answer correct="true">מעט לאט יותר: המהירות גוברת על הגובה</answer>
+    <explanation lang="he">התנועה ב-7.7 ק"מ בשנייה מאטה את השעונים שלהם יותר משהכבידה החלשה מאיצה אותם. ההפרש הוא אלפיות שנייה בחודשים, אבל הוא אמיתי.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_102" level="3">
+    <prompt lang="he">לפי מערכת הרציף, שני ברקים פוגעים בקצות רכבת נוסעת באותו רגע. מה קורה במערכת של הרכבת?</prompt>
+    <answer correct="true">הפגיעה בחזית קודמת</answer>
+    <answer correct="false">הפגיעה באחור קודמת</answer>
+    <answer correct="false">גם שם הן בו-זמניות</answer>
+    <answer correct="false">אף פגיעה לא מתרחשת</answer>
+    <explanation lang="he">במערכת הרכבת הפגיעה בחזית מתרחשת קודם. הדוגמה של אינשטיין מראה שאירועים בו-זמניים לצופה אחד אינם בהכרח כאלה לאחר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_103" level="3">
+    <prompt lang="he">במה שונה פרדוקס הבוטסטרפ מפרדוקס הסבא?</prompt>
+    <answer correct="true">הלולאה בו עקבית אבל חסרת מקור</answer>
+    <answer correct="false">הוא עוסק רק במסע אל העתיד</answer>
+    <answer correct="false">הוא יכול לקרות רק עם מכונות</answer>
+    <answer correct="false">הוא דורש לפחות שני נוסעים בזמן</answer>
+    <explanation lang="he">בפרדוקס הסבא העבר סותר את עצמו. בפרדוקס הבוטסטרפ אין סתירה, אבל לחפץ או לרעיון אין התחלה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_104" level="3">
+    <prompt lang="he">מה המחיש 'השד של לפלס', שתואר ב-1814?</prompt>
+    <answer correct="false">שחום תמיד זורם מחם לקר</answer>
+    <answer correct="true">שידיעה מלאה של ההווה קובעת את כל העתיד</answer>
+    <answer correct="false">שלחלל אין שום קצה</answer>
+    <answer correct="false">שהאור עשוי מחלקיקים זעירים</answer>
+    <explanation lang="he">לפלס דמיין תבונה שיודעת את המיקום והכוח של כל חלקיק. עבורה העתיד ודאי לגמרי. מכניקת הקוונטים ערערה רעיון זה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_105" level="3">
+    <prompt lang="he">במאמר שלהם מ-1935, מה טענו אינשטיין, פודולסקי ורוזן על מכניקת הקוונטים?</prompt>
+    <answer correct="false">היא פשוט שגויה לגבי אטומים</answer>
+    <answer correct="false">היא מתירה שליחת אותות מהירים מהאור</answer>
+    <answer correct="false">היא תקפה לאור אבל לא לחומר</answer>
+    <answer correct="true">היא אינה תיאור שלם של המציאות</answer>
+    <explanation lang="he">בעזרת שני חלקיקים שזורים טענו שלכל אחד יש תכונות מוגדרות שהתאוריה אינה מתארת, ולכן מכניקת הקוונטים אינה שלמה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_106" level="3">
+    <prompt lang="he">במבט מרחוק, מה נראה שקורה לגשושית שנופלת לחור שחור?</prompt>
+    <answer correct="false">היא מאיצה ונעלמת בהבזק</answer>
+    <answer correct="false">היא ניתזת חזרה מהאופק</answer>
+    <answer correct="false">היא זוהרת חזק וכחול יותר</answer>
+    <answer correct="true">היא מאטה, מאדימה ודועכת ליד האופק</answer>
+    <explanation lang="he">התארכות הזמן הכבידתית מאטה את האותות שלה ומסיטה אותם לאדום. מרחוק לא רואים אותה חוצה, אף שהגשושית עצמה נופלת פנימה מהר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_107" level="3">
+    <prompt lang="he">מה מציעה 'השערת גן החיות' על חייזרים?</prompt>
+    <answer correct="true">הם צופים בנו ונמנעים במכוון ממגע</answer>
+    <answer correct="false">הם מחזיקים חיות מכדור הארץ בגני חיות</answer>
+    <answer correct="false">הם בעלי חיים בלי טכנולוגיה</answer>
+    <answer correct="false">כולם נכחדו הרבה לפנינו</answer>
+    <explanation lang="he">ג'ון בול הציע אותה ב-1973: תרבויות מתקדמות משאירות אותנו לנפשנו, כמו בשמורת טבע. זו השערה בלבד, בלי ראיות.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_108" level="3">
+    <prompt lang="he">איזו תשובה לפרדוקס פרמי אוששה?</prompt>
+    <answer correct="false">המסננת הגדולה</answer>
+    <answer correct="false">השערת גן החיות</answer>
+    <answer correct="true">אף אחת, השאלה פתוחה</answer>
+    <answer correct="false">רעיון כדור הארץ הנדיר</answer>
+    <explanation lang="he">כל התשובות שהוצעו, מחיים נדירים ועד חייזרים מסתתרים, הן עדיין השערות. בלי נתונים על חיים מחוץ לכדור הארץ אין הסכמה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_109" level="3">
+    <prompt lang="he">פרדוקס החץ של זנון טוען שחץ מעופף עומד במקומו בכל רגע. מה עונה עליו?</prompt>
+    <answer correct="false">חיצים אינם עצמים מוצקים באמת</answer>
+    <answer correct="true">מהירות מוגדרת כגבול בזמנים שהולכים ומתקצרים</answer>
+    <answer correct="false">הזמן עשוי מתמונות קפואות נפרדות</answer>
+    <answer correct="false">האוויר הנע נושא את החץ</answer>
+    <explanation lang="he">בחשבון האינפיניטסימלי מהירות ברגע היא הגבול של מרחק חלקי זמן כשהפרק מתכווץ. לכן לחץ יש מהירות גם ברגע אחד.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_110" level="3">
+    <prompt lang="he">למה מתרחש הפרדוקס של בראס?</prompt>
+    <answer correct="true">הבחירה האישית הטובה ביותר פוגעת בכולם</answer>
+    <answer correct="false">כבישים חדשים נבנים צרים מדי</answer>
+    <answer correct="false">רמזורים לא מתמודדים עם צמתים חדשים</answer>
+    <answer correct="false">כבישים נוספים מושכים יותר משאיות</answer>
+    <explanation lang="he">התנועה מתייצבת במצב שבו אף אחד לא מרוויח משינוי מסלול לבד, שיווי משקל נאש, והוא עלול להיות גרוע לכולם. דיטריך בראס הראה זאת ב-1968.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_111" level="3">
+    <prompt lang="he">ב'חבית של פסקל', צינור דק וגבוה מלא מים מפוצץ חבית חזקה. איך כמות מים קטנה עושה זאת?</prompt>
+    <answer correct="false">צינורות צרים מאיצים את המים</answer>
+    <answer correct="false">אוויר כלוא בצינור מתפשט</answer>
+    <answer correct="true">הלחץ תלוי בגובה המים, לא בכמותם</answer>
+    <answer correct="false">המשקל של הצינור עצמו מועך את המכסה</answer>
+    <explanation lang="he">עמוד מים של 10 מ' מוסיף כאטמוספרה אחת של לחץ על כל דופן החבית, בלי קשר לעובי הצינור. הסיפור מיוחס לפסקל.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_112" level="3">
+    <prompt lang="he">איזה פיזיקאי מפורסם פרסם ב-1926 הסבר לפרדוקס עלי התה?</prompt>
+    <answer correct="false">נילס בוהר</answer>
+    <answer correct="false">ארווין שרדינגר</answer>
+    <answer correct="false">מקס פלאנק</answer>
+    <answer correct="true">אלברט אינשטיין</answer>
+    <explanation lang="he">המאמר הקצר של אינשטיין מ-1926 הסביר את התופעה, והשתמש באותו רעיון כדי להסביר מדוע נהרות מתפתלים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_113" level="3">
+    <prompt lang="he">מהי בעיית השטיחות בקוסמולוגיה?</prompt>
+    <answer correct="false">רוב הגלקסיות נראות שטוחות מהצד</answer>
+    <answer correct="false">המרחב ריק מכדי להתעקם</answer>
+    <answer correct="false">אור המפץ נראה חלק מדי</answer>
+    <answer correct="true">הצפיפות הייתה חייבת להיות קריטית כמעט בדיוק</answer>
+    <explanation lang="he">כל סטייה קטנה מהצפיפות הקריטית גדלה עם הזמן. כדי שהמרחב יהיה שטוח כל כך היום, היקום המוקדם נזקק לכוונון מדויק להפליא.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_114" level="3">
+    <prompt lang="he">מי הציע ב-1980 את האינפלציה הקוסמית כדי לפתור את בעיות האופק והשטיחות?</prompt>
+    <answer correct="false">סטיבן הוקינג</answer>
+    <answer correct="true">אלן גות'</answer>
+    <answer correct="false">ג'ורג' גאמוב</answer>
+    <answer correct="false">אדווין האבל</answer>
+    <explanation lang="he">אלן גות' הציע פרץ קצר של התפשטות מעריכית מיד אחרי המפץ הגדול. אנדריי לינדה ואחרים שיפרו את הרעיון זמן קצר אחר כך.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_115" level="3">
+    <prompt lang="he">באיזה מקום בחלל התרחש המפץ הגדול?</prompt>
+    <answer correct="false">ליד מרכז שביל החלב</answer>
+    <answer correct="false">בנקודה שבה יש היום חור שחור</answer>
+    <answer correct="true">בכל מקום בבת אחת, אין מרכז</answer>
+    <answer correct="false">בקצה היקום הנצפה</answer>
+    <explanation lang="he">המפץ הגדול לא היה פיצוץ אל תוך חלל ריק. כל המרחב התפשט ממצב חם וצפוף, ולכן כל מקום היה חלק ממנו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_116" level="3">
+    <prompt lang="he">למה הוסיף אינשטיין קבוע קוסמולוגי למשוואותיו ב-1917?</prompt>
+    <answer correct="true">כדי לשמור על יקום סטטי</answer>
+    <answer correct="false">כדי להסביר חורים שחורים</answer>
+    <answer correct="false">כדי שהאור יתעקם יותר</answer>
+    <answer correct="false">כדי לחזות את המפץ הגדול</answer>
+    <explanation lang="he">המשוואות שלו דרשו יקום שמתפשט או מתכווץ, והאמונה אז הייתה ביקום קבוע. אחרי שהאבל גילה את ההתפשטות, הוא ויתר על האיבר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_117" level="3">
+    <prompt lang="he">במעלית המאיצה של אינשטיין, קרן אור חוצה אותה לרוחב. מה זה רמז על הכבידה?</prompt>
+    <answer correct="false">הכבידה יכולה לעצור את האור</answer>
+    <answer correct="false">האור אינו מושפע מכבידה</answer>
+    <answer correct="false">הכבידה הופכת אור לחום</answer>
+    <answer correct="true">הכבידה חייבת לעקם גם אור</answer>
+    <explanation lang="he">במעלית שמאיצה מעלה הקרן פוגעת בקיר הנגדי נמוך יותר, ולכן מסלולה מתעקם. לפי עקרון השקילות גם כבידה חייבת לעקם אור.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_118" level="3">
+    <prompt lang="he">כדי להתחיל פנייה מהירה שמאלה באופניים מהירים, לאן מסובבים קודם את הכידון לרגע?</prompt>
+    <answer correct="true">ימינה</answer>
+    <answer correct="false">שמאלה</answer>
+    <answer correct="false">לא מסובבים, רק נוטים</answer>
+    <answer correct="false">ישר, ואז בולמים</answer>
+    <explanation lang="he">סיבוב קצר ימינה גורם לאופניים לנטות שמאלה, ואז הם פונים שמאלה. 'היגוי הפוך' זה נעשה לרוב בלי לשים לב.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_119" level="3">
+    <prompt lang="he">מסירה בבריכה זורקים סלע כבד למים, והוא שוקע. מה קורה למפלס המים בבריכה?</prompt>
+    <answer correct="false">הוא עולה</answer>
+    <answer correct="false">הוא נשאר זהה</answer>
+    <answer correct="true">הוא יורד</answer>
+    <answer correct="false">הוא עולה ואז חוזר</answer>
+    <explanation lang="he">בסירה הסלע דחה מים במשקלו, יותר מנפחו. בקרקעית הוא דוחה רק את נפחו, ולכן המפלס יורד.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_120" level="3">
+    <prompt lang="he">בדלי של ניוטון, מתי פני המים מעוקלים ביותר?</prompt>
+    <answer correct="false">ברגע שהדלי מתחיל להסתובב</answer>
+    <answer correct="false">זמן רב אחרי שהדלי נעצר</answer>
+    <answer correct="true">כשהמים והדלי מסתובבים יחד</answer>
+    <answer correct="false">לפני שמשהו מתחיל להסתובב</answer>
+    <explanation lang="he">בהתחלה הדלי מסתובב והמים שטוחים. מאוחר יותר המים מסתובבים יחד עם הדלי, בלי תנועה יחסית אליו, ואז הם מעוקלים ביותר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_121" level="4">
+    <prompt lang="he">מסע ב-0.8c נמשך 10 שנים בזמן כדור הארץ. כמה זמן עובר על מי שבחללית?</prompt>
+    <answer correct="false">10 שנים</answer>
+    <answer correct="true">6 שנים</answer>
+    <answer correct="false">8 שנים</answer>
+    <answer correct="false">כ-4 שנים</answer>
+    <explanation lang="he">ב-0.8c מקדם התארכות הזמן הוא γ = 1/√(1 − 0.64) = 5/3, ולכן בחללית עוברות 10 × 0.6 = 6 שנים, בהתעלם מרגע הסיבוב.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_122" level="4">
+    <prompt lang="he">מי הצביעו לראשונה על פרדוקס השמש הצעירה והחלשה, ב-1972?</prompt>
+    <answer correct="false">סטיבן הוקינג ורוג'ר פנרוז</answer>
+    <answer correct="false">אדווין האבל ומילטון הומסון</answer>
+    <answer correct="true">קרל סייגן וג'ורג' מולן</answer>
+    <answer correct="false">פרד הויל ותומס גולד</answer>
+    <explanation lang="he">קרל סייגן וג'ורג' מולן ציינו ששמש מוקדמת ועמומה הייתה אמורה להקפיא את כדור הארץ, והציעו אפקט חממה חזק יותר בעבר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_123" level="4">
+    <prompt lang="he">שתי רקטות שקשורות בחוט דק מאיצות באופן זהה במערכת השיגור. מה קורה לחוט?</prompt>
+    <answer correct="false">הוא מתרופף</answer>
+    <answer correct="true">הוא נקרע</answer>
+    <answer correct="false">הוא נשאר בדיוק כפי שהיה</answer>
+    <answer correct="false">הוא מקרב את הרקטות זו לזו</answer>
+    <explanation lang="he">זה פרדוקס החלליות של בל. פיזיקאים רבים עונים תחילה שלא יקרה דבר, אבל החוט נמתח ונקרע, כפי שהסביר ג'ון בל ב-1976.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_124" level="4">
+    <prompt lang="he">איך משתנה טמפרטורת הוקינג של חור שחור כשהמסה שלו גדלה?</prompt>
+    <answer correct="false">היא עולה</answer>
+    <answer correct="true">היא יורדת</answer>
+    <answer correct="false">היא נשארת קבועה</answer>
+    <answer correct="false">היא עולה ואז יורדת</answer>
+    <explanation lang="he">טמפרטורת הוקינג הפוכה למסה. חור שחור במסת השמש קר בהרבה מקרינת הרקע של 2.7 K, ולכן הוא קולט יותר משהוא פולט.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_125" level="4">
+    <prompt lang="he">לייזר שמוזז על פני הירח גורם לנקודת האור לנוע מהר מהאור. האם זה מפר את תורת היחסות?</prompt>
+    <answer correct="false">כן, ולכן זה לא יכול לקרות</answer>
+    <answer correct="false">כן, אבל רק רחוק מכדור הארץ</answer>
+    <answer correct="false">לא, האור מאט ליד הירח</answer>
+    <answer correct="true">לא, שום דבר לא נע לאורך הנקודה</answer>
+    <explanation lang="he">כל נקודה בכתם נוצרת מפוטונים אחרים שנשלחו מכדור הארץ. שום חומר או מסר לא עובר מנקודה לנקודה, ולכן אין הפרה של חוק.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_126" level="4">
+    <prompt lang="he">כוכבים רחוקים נראים עמומים יותר. למה זה לבדו לא פותר את פרדוקס אולברס ביקום אינסופי ואחיד?</prompt>
+    <answer correct="true">מספרם גדל באותו קצב שאורם נחלש</answer>
+    <answer correct="false">כוכבים רחוקים גדולים בהרבה מקרובים</answer>
+    <answer correct="false">האור לא באמת נחלש עם המרחק</answer>
+    <answer correct="false">כוכבים רחוקים חמים יותר מקרובים</answer>
+    <explanation lang="he">במעטפת כוכבים במרחק r מספר הכוכבים גדל כמו r², והאור מכל כוכב נחלש כמו 1/r². כל מעטפת תורמת אותה בהירות.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_127" level="4">
+    <prompt lang="he">במובן מסוים, כל השמיים אכן זוהרים באופן אחיד לכל כיוון. במה?</prompt>
+    <answer correct="false">באור מגלקסיית אנדרומדה</answer>
+    <answer correct="false">באור שמש שמוחזר מאבק</answer>
+    <answer correct="true">בקרינת הרקע הקוסמית</answer>
+    <answer correct="false">בגלי רדיו מהירח</answer>
+    <explanation lang="he">זה אור מהתקופה שבה היקום הצעיר היה חם כמו פני כוכב. ההתפשטות מתחה אותו למיקרוגלים של כ-2.7 K.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_128" level="4">
+    <prompt lang="he">ב-1971 בדקו הפלה וקיטינג את התארכות הזמן באופן ישיר. איך?</prompt>
+    <answer correct="false">בתזמון מיואונים בטבעת מאיץ</answer>
+    <answer correct="true">בשעונים אטומיים שטסו סביב העולם</answer>
+    <answer correct="false">בשעון שנשלח ברקטה לירח</answer>
+    <answer correct="false">בשעונים שהסתובבו בצנטריפוגה</answer>
+    <explanation lang="he">השעונים שטסו מזרחה פיגרו, ואלה שטסו מערבה הקדימו, בהשוואה לשעונים על הקרקע, כפי שתורת היחסות חוזה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_129" level="4">
+    <prompt lang="he">מה פותר את פרדוקס הסולם והאסם?</prompt>
+    <answer correct="true">יחסיות הבו-זמניות</answer>
+    <answer correct="false">המסה של הסולם גדלה</answer>
+    <answer correct="false">הדלתות נעות במהירות האור</answer>
+    <answer correct="false">התכווצות האורך היא רק אשליה</answer>
+    <explanation lang="he">דלתות שנסגרות באותו רגע במערכת האסם אינן נסגרות יחד במערכת הסולם, ולכן שתי נקודות המבט מסכימות על מה שקורה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_130" level="4">
+    <prompt lang="he">מה מציעה השערת הגנת הכרונולוגיה של סטיבן הוקינג?</prompt>
+    <answer correct="false">חורים שחורים מחזירים חומר אחורה בזמן</answer>
+    <answer correct="true">חוקי הפיזיקה מונעים בניית מכונות זמן</answer>
+    <answer correct="false">אי אפשר לפגוע במי שנוסע בזמן</answer>
+    <answer correct="false">הזמן זורם לאחור ליד חור תולעת</answer>
+    <explanation lang="he">לפי ההשערה מ-1992, אפקטים קוונטיים יהרסו כל מכונת זמן כשהיא נוצרת וכך ישמרו על ההיסטוריה. היא עדיין לא הוכחה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_131" level="4">
+    <prompt lang="he">בגרסה של פולצ'ינסקי לפרדוקס מסע בזמן, מה נשלח דרך חור תולעת אל העבר?</prompt>
+    <answer correct="false">מכתב לסבא ולסבתא של השולח</answer>
+    <answer correct="false">שעון שמכוון לשעה שגויה</answer>
+    <answer correct="true">כדור ביליארד שפוגע בעצמו הצעיר</answer>
+    <answer correct="false">אלומת אור מן העתיד</answer>
+    <explanation lang="he">הכדור יוצא מוקדם יותר ומסיט את עצמו, כך שלא ייכנס. פיזיקאים מצאו שקיימים גם מסלולים עקביים, למשל פגיעה צדדית קלה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_132" level="4">
+    <prompt lang="he">מה קובע עקרון לנדאואר (1961)?</prompt>
+    <answer correct="false">מדידה של עצם תמיד מחממת אותו</answer>
+    <answer correct="false">מידע אינו יכול לנוע מהר מהאור</answer>
+    <answer correct="true">מחיקת ביט פולטת לפחות kT ln 2 חום</answer>
+    <answer correct="false">כל פעולה לוגית דורשת לפחות ג'אול</answer>
+    <explanation lang="he">רולף לנדאואר הראה שלמחיקת זיכרון יש מחיר חום מינימלי, כ-3×10⁻²¹ J לביט בטמפרטורת החדר. העיקרון קושר מידע לאנטרופיה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_133" level="4">
+    <prompt lang="he">למה המחגר הזעיר של פיינמן, שמולקולות גז מטלטלות, לא יפיק עבודה בטמפרטורה אחידה?</prompt>
+    <answer correct="true">גם הלשונית רועדת ומאפשרת לו להחליק</answer>
+    <answer correct="false">מולקולות הגז איטיות מדי מכדי לדחוף אותו</answer>
+    <answer correct="false">החיכוך יעצור אותו מיד</answer>
+    <answer correct="false">הגלגל יתחמם עד שיימס</answer>
+    <explanation lang="he">בטמפרטורה אחת הלשונית רועדת כמו הכנף, ולכן הגלגל מחליק לאחור באותה תדירות שהוא מתקדם. אין עבודה נטו, כפי שדורש החוק השני.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_134" level="4">
+    <prompt lang="he">מה הייתה ההתנגדות של לושמידט ב-1876 לתאוריה של בולצמן על עליית האנטרופיה?</prompt>
+    <answer correct="false">אטומים אינם דברים ממשיים</answer>
+    <answer correct="false">אי אפשר למדוד אנטרופיה ישירות</answer>
+    <answer correct="false">מולקולות גז לא מצייתות לחוקי ניוטון</answer>
+    <answer correct="true">מחוקים הפיכים לא נובע שינוי חד-כיווני</answer>
+    <explanation lang="he">אם הופכים את מהירות כל מולקולה, החוקים פועלים לאחור והאנטרופיה יורדת. לכן עליית האנטרופיה אינה נובעת מהחוקים לבדם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_135" level="4">
+    <prompt lang="he">לאן מתחקים רוב הפיזיקאים את מקורו של חץ הזמן?</prompt>
+    <answer correct="false">לכיוון הסיבוב של שביל החלב</answer>
+    <answer correct="true">לאנטרופיה הנמוכה מאוד של היקום המוקדם</answer>
+    <answer correct="false">לאופן שבו תוכננו השעונים הראשונים</answer>
+    <answer correct="false">לדחיפה הקבועה של האנרגיה האפלה</answer>
+    <explanation lang="he">האנטרופיה עולה כי היא התחילה נמוכה מאוד סמוך למפץ הגדול. מדוע היקום התחיל במצב מסודר כל כך, זו עדיין שאלה פתוחה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_136" level="4">
+    <prompt lang="he">איזו חידה מעלה פרדוקס גיבס?</prompt>
+    <answer correct="false">למה גזים מתקררים כשהם מתפשטים מהר</answer>
+    <answer correct="true">האם ערבוב גז עם עצמו מעלה אנטרופיה</answer>
+    <answer correct="false">למה מנועי חום מבזבזים אנרגיה</answer>
+    <answer correct="false">למה אנטרופיה של קרח יכולה להיות שלילית</answer>
+    <explanation lang="he">ספירה קלאסית קובעת שהסרת מחיצה בין שתי דגימות של אותו גז מעלה אנטרופיה, אף ששום דבר לא משתנה באמת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_137" level="4">
+    <prompt lang="he">מהי בעיית המדידה במכניקת הקוונטים?</prompt>
+    <answer correct="true">למה רואים תוצאה אחת ולא סופרפוזיציה</answer>
+    <answer correct="false">למה גלאים לעולם אינם מדויקים מספיק</answer>
+    <answer correct="false">למה אטומים קטנים מכדי לראותם</answer>
+    <answer correct="false">למה מדידה לוקחת כל כך הרבה זמן</answer>
+    <explanation lang="he">המשוואות מתפתחות בצורה חלקה לסופרפוזיציות, ובכל זאת כל מדידה מראה תוצאה מוגדרת אחת. איך זה קורה, לא הוכרע.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_138" level="4">
+    <prompt lang="he">מה אומר משפט בל (1964) על תורת הקוונטים?</prompt>
+    <answer correct="false">היא מתירה העברת הודעות מהר מהאור</answer>
+    <answer correct="false">היא חייבת להיות חלקית ולהיות מוחלפת</answer>
+    <answer correct="true">משתנים נסתרים מקומיים לא יכולים לשחזר אותה</answer>
+    <answer correct="false">היא תקפה רק לחלקיקים בודדים</answer>
+    <explanation lang="he">כל תאוריה עם ערכים מקומיים קבועים מראש חייבת לקיים את אי-שוויוני בל. תורת הקוונטים חוזה הפרה שלהם, והניסויים מאשרים זאת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_139" level="4">
+    <prompt lang="he">מי חלקו את פרס נובל לפיזיקה לשנת 2022 על ניסויי בל עם פוטונים שזורים?</prompt>
+    <answer correct="false">דיראק, הייזנברג ושרדינגר</answer>
+    <answer correct="true">אספה, קלאוזר וצייליגר</answer>
+    <answer correct="false">פנרוז, גנצל וגז</answer>
+    <answer correct="false">היגס, אנגלר וברו</answer>
+    <explanation lang="he">אלן אספה, ג'ון קלאוזר ואנטון צייליגר הראו שהטבע מפר את אי-שוויוני בל, וכך נשללו משתנים נסתרים מקומיים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_140" level="4">
+    <prompt lang="he">מה מעמיד בספק הניסוי המחשבתי 'החבר של ויגנר' (1961)?</prompt>
+    <answer correct="false">האם אור יוצא ממעבדה אטומה</answer>
+    <answer correct="false">האם שני חברים יכולים לחלוק נתונים</answer>
+    <answer correct="false">האם אטומים יכולים להיות מודעים לנו</answer>
+    <answer correct="true">מי צודק כשצופה עצמו נצפה</answer>
+    <explanation lang="he">חבר במעבדה סגורה מודד מערכת ורואה תוצאה. ויגנר, מבחוץ, מתאר את המעבדה ואת החבר כסופרפוזיציה. שני התיאורים נראים סותרים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_141" level="4">
+    <prompt lang="he">מהו אפקט זנון הקוונטי?</prompt>
+    <answer correct="false">חלקיקים נעים בצעדים שהולכים וקטנים</answer>
+    <answer correct="true">מדידה תכופה יכולה להקפיא שינוי במערכת</answer>
+    <answer correct="false">אטומים מתפרקים מהר יותר בקור</answer>
+    <answer correct="false">האור נעצר בכל נקודת אמצע</answer>
+    <explanation lang="he">מדידות תכופות של מערכת לא יציבה מחזירות אותה שוב ושוב למצבה ומאטות או עוצרות את השינוי. הדבר נצפה ביונים לכודים ב-1990.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_142" level="4">
+    <prompt lang="he">מה מצבו היום של פרדוקס המידע של חורים שחורים?</prompt>
+    <answer correct="false">הוכרע: המידע אובד באמת</answer>
+    <answer correct="true">לא הוכרע, אך רבים סבורים שהמידע יוצא</answer>
+    <answer correct="false">הוכח שאין לו תשובה אפשרית</answer>
+    <answer correct="false">הוכרע בתצפית על חור שחור</answer>
+    <explanation lang="he">חישובים רבים מרמזים שהמידע יוצא, אבל איך בדיוק, ומה חווה מי שנופל פנימה, עדיין שנוי במחלוקת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_143" level="4">
+    <prompt lang="he">למה לפרדוקס פרמי יש כוח רב כל כך, בהתחשב בגיל הגלקסיה?</prompt>
+    <answer correct="false">אותות רדיו דועכים בתוך שנות אור ספורות</answer>
+    <answer correct="false">כוכבים כבים מהר מכדי שיתפתחו חיים</answer>
+    <answer correct="true">גם חלליות איטיות היו מתפשטות בה מהר</answer>
+    <answer correct="false">המסע היה דורש חלליות מהירות מהאור</answer>
+    <explanation lang="he">במהירות של 1% ממהירות האור, חציית 100,000 שנות אור לוקחת כ-10 מיליון שנה, הרף עין לעומת גיל הגלקסיה, יותר מ-13 מיליארד שנה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_144" level="4">
+    <prompt lang="he">מהי התשובה המובילה שהוצעה לפרדוקס השמש הצעירה והחלשה?</prompt>
+    <answer correct="false">כדור הארץ הקיף הרבה יותר קרוב לשמש</answer>
+    <answer correct="false">גאות הירח חיממה את האוקיינוסים</answer>
+    <answer correct="true">יותר גזי חממה, אם כי זה עדיין נתון לוויכוח</answer>
+    <answer correct="false">הרי געש ענקיים חיממו את כל השמיים</answer>
+    <explanation lang="he">יותר פחמן דו-חמצני ומתאן היו לוכדים חום נוסף. כמה היה מהם, ומה עוד עזר, למשל פחות עננים, עדיין שנוי במחלוקת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_145" level="4">
+    <prompt lang="he">מה פותר את הפרדוקס של ד'אלמבר על אפס גרר?</prompt>
+    <answer correct="true">צמיגות פועלת בשכבת גבול דקה</answer>
+    <answer correct="false">זורמים אינם רציפים באמת</answer>
+    <answer correct="false">הכבידה מוסיפה את הגרר החסר</answer>
+    <answer correct="false">גופים אמיתיים לעולם אינם חלקים</answer>
+    <explanation lang="he">ליד הדופן הצמיגות מאטה את הזרימה בשכבה דקה, שעלולה להינתק ולהשאיר שובל. השובל יוצר גרר, גם בזורמים כמעט אידיאליים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_146" level="4">
+    <prompt lang="he">מה מעמדו המדעי של אפקט מפמבה במים כיום?</prompt>
+    <answer correct="false">הוכח בכל התנאים</answer>
+    <answer correct="false">הופרך ונזנח</answer>
+    <answer correct="false">הוסבר בגורם ידוע אחד</answer>
+    <answer correct="true">שנוי במחלוקת, ותלוי במערך הניסוי</answer>
+    <explanation lang="he">חלק מהניסויים הקפדניים רואים אותו ואחרים לא, והתוצאה תלויה בגורמים כמו הכלי, קירור-על וזרימת האוויר. אין הסבר מוסכם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_147" level="4">
+    <prompt lang="he">בגרסת הקפיצים והחוטים של פרדוקס בראס, מה עשוי לקרות כשחותכים חוט אחד?</prompt>
+    <answer correct="false">המשקולת מתנדנדת הצידה</answer>
+    <answer correct="false">המשקולת נופלת לרצפה</answer>
+    <answer correct="false">כל הקפיצים נמתחים עוד</answer>
+    <answer correct="true">המשקולת עולה למעלה</answer>
+    <explanation lang="he">חיתוך החוט מעביר את הקפיצים מטור למקביל, ולכן הם נמתחים פחות והמשקולת עולה. זה מקביל להסרת כביש.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_148" level="4">
+    <prompt lang="he">מה מראים ניסויים קפדניים על ממטרה שיונקת מים פנימה?</prompt>
+    <answer correct="true">היא מסתובבת לאט בהרבה מהרגיל</answer>
+    <answer correct="false">היא מסתובבת באותה מהירות, אבל לאחור</answer>
+    <answer correct="false">היא מסתובבת מהר יותר מהרגיל</answer>
+    <answer correct="false">היא מתהפכת ומסתובבת על צדה</answer>
+    <explanation lang="he">מחקר באוניברסיטת ניו יורק ב-2024 מצא שהיא מסתובבת הפוך לכיוון הרגיל, לאט פי 50 בערך. ניסויים קודמים נחלקו, ולעיתים לא ראו סיבוב.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_149" level="4">
+    <prompt lang="he">מה ענה ארנסט מאך לטיעון הדלי של ניוטון?</prompt>
+    <answer correct="false">למים יש סיבוב פנימי נסתר</answer>
+    <answer correct="false">החיכוך עם הדפנות מעקם את המים</answer>
+    <answer correct="false">לחץ האוויר מעקם את פני המים</answer>
+    <answer correct="true">הסיבוב הוא ביחס לחומר הרחוק ביקום</answer>
+    <explanation lang="he">מאך טען שלתנועה יש משמעות רק ביחס לחומר אחר, כמו הכוכבים הרחוקים. אינשטיין כינה זאת מאוחר יותר 'עקרון מאך'.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_150" level="4">
+    <prompt lang="he">במה עוסק פרדוקס אהרנפסט (1909)?</prompt>
+    <answer correct="false">שעון שמתקתק לאחור כשהוא נע</answer>
+    <answer correct="false">אור שכלוא לעד בין מראות</answer>
+    <answer correct="false">גלגל שאינו יכול לעצור על קרח</answer>
+    <answer correct="true">דסקה מסתובבת: ההיקף מתכווץ, הרדיוס לא</answer>
+    <explanation lang="he">מבחוץ, השפה הנעה מתכווצת, אבל הרדיוס, שנע בניצב לאורכו, לא. לכן בדסקה קשיחה ההיקף אינו שווה ל-2π כפול הרדיוס.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_151" level="4">
+    <prompt lang="he">מה גורם לעלי תה מעורבבים להתאסף במרכז תחתית הכוס?</prompt>
+    <answer correct="false">העלים נמשכים למרכז החם יותר</answer>
+    <answer correct="false">בועות עולות דוחפות אותם למרכז</answer>
+    <answer correct="true">זרימה פנימה בשכבה התחתונה שהואטה</answer>
+    <answer correct="false">צורת הכוס מתעלת אותם פנימה</answer>
+    <explanation lang="he">החיכוך מאט את המים בתחתית, ולכן שם דחיפת הלחץ פנימה גוברת ויוצרת זרם פנימה שנושא את העלים למרכז.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_152" level="4">
+    <prompt lang="he">מהו 'מוח בולצמן' בקוסמולוגיה?</prompt>
+    <answer correct="true">מוח שנוצר מתנודה אקראית</answer>
+    <answer correct="false">מחשב שמדמה את היקום כולו</answer>
+    <answer correct="false">גוש צפוף של חומר אפל בצורת מוח</answer>
+    <answer correct="false">המודל של בולצמן לגז חושב</answer>
+    <explanation lang="he">ביקום עצום בשיווי משקל, תנודה אקראית שיוצרת מוח בודד עם זיכרונות מזויפים סבירה בהרבה מתנודה שיוצרת קוסמוס מסודר שלם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_153" level="4">
+    <prompt lang="he">איך האינפלציה הקוסמית פותרת את בעיית האופק?</prompt>
+    <answer correct="false">האור נע מהר יותר ביקום המוקדם</answer>
+    <answer correct="false">האנרגיה האפלה פיזרה את החום בשווה בכל מקום</answer>
+    <answer correct="true">השמיים שלנו צמחו מאזור זעיר אחד מקושר</answer>
+    <answer correct="false">השמיים נראים אחידים רק במקרה</answer>
+    <explanation lang="he">לפני האינפלציה, האזור שהפך ליקום הנצפה שלנו היה קטן מספיק כדי שהטמפרטורה בו תתאזן. האינפלציה ניפחה אותו מאוד.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_154" level="4">
+    <prompt lang="he">מה מעמדה המדעי של האינפלציה הקוסמית כיום?</prompt>
+    <answer correct="false">אוששה בגלי הכבידה שהיא חוזה</answer>
+    <answer correct="false">נשללה בידי לוויין פלאנק</answer>
+    <answer correct="true">מקובלת על רבים, אך טרם אוששה</answer>
+    <answer correct="false">ננטשה לטובת מודל היקום היציב</answer>
+    <explanation lang="he">האינפלציה מתאימה היטב לנתוני קרינת הרקע, אבל גלי הכבידה הקדמוניים שהיא חוזה טרם נמצאו, וחלק מהפיזיקאים מפקפקים בה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_155" level="4">
+    <prompt lang="he">מה גילתה ורה רובין על כוכבים בשולי גלקסיות ספירליות?</prompt>
+    <answer correct="false">הם מקיפים לאט יותר, כפי שחוקי קפלר צופים</answer>
+    <answer correct="true">הם מקיפים מהר בערך כמו כוכבים פנימיים</answer>
+    <answer correct="false">הם כמעט אינם מקיפים את המרכז</answer>
+    <answer correct="false">הם מקיפים בכיוון ההפוך</answer>
+    <explanation lang="he">כשרוב המסה הנראית במרכז, כוכבים רחוקים אמורים להאט עם המרחק. עקומות סיבוב שטוחות מצביעות על מסה בלתי נראית, חומר אפל.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_156" level="4">
+    <prompt lang="he">למה צביר הקליע נחשב לראיה חזקה לחומר אפל?</prompt>
+    <answer correct="false">הוא זוהר רק בקרני X</answer>
+    <answer correct="false">כמעט אין בו כוכבים</answer>
+    <answer correct="true">רוב המסה בו נמצאת הרחק מהגז החם</answer>
+    <answer correct="false">כל הגלקסיות בו מסתובבות באותו כיוון</answer>
+    <explanation lang="he">בהתנגשות של שני צבירים הגז החם, רוב החומר הרגיל, הואט, אבל עדשות כבידה מראות שרוב המסה עברה הלאה, כמו שחומר אפל היה עושה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_157" level="4">
+    <prompt lang="he">מהי בעיית הקבוע הקוסמולוגי?</prompt>
+    <answer correct="true">אנרגיית הריק שהתאוריה חוזה גדולה מדי</answer>
+    <answer correct="false">הקבוע משתנה כל הזמן</answer>
+    <answer correct="false">אינשטיין טעה בחישוביו</answer>
+    <answer correct="false">מהירות האור משתנה בחלל</answer>
+    <explanation lang="he">ההערכה הפשוטה של תורת השדות הקוונטית לאנרגיה של חלל ריק גדולה בהרבה מהאנרגיה האפלה שאנו מודדים. איש אינו יודע מדוע.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_158" level="4">
+    <prompt lang="he">בכנס סולביי של 1930, איך ענה בוהר לאתגר תיבת הפוטון של אינשטיין?</prompt>
+    <answer correct="true">בעזרת תורת היחסות הכללית של אינשטיין עצמו</answer>
+    <answer correct="false">במציאת פגם בגלגלי השעון</answer>
+    <answer correct="false">בהוכחה שלפוטונים אין אנרגיה</answer>
+    <answer correct="false">בהוכחה שהתיבה תהיה כבדה מדי</answer>
+    <explanation lang="he">שקילת התיבה מזיזה אותה בשדה הכבידה, וזה משנה את קצב השעון שבה. אי-הוודאות בזמן מצילה את עקרון אי-הוודאות של אנרגיה וזמן.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_159" level="4">
+    <prompt lang="he">ב-2011 נבנו אופני ניסוי שבהם בוטלו האפקט הגירוסקופי ואפקט הטרייל של ההיגוי. מה הם הראו?</prompt>
+    <answer correct="false">הם נפלו מיד</answer>
+    <answer correct="false">הם נסעו רק במעגלים</answer>
+    <answer correct="false">הם נזקקו להיגוי בידיים כל הזמן</answer>
+    <answer correct="true">הם עדיין שמרו על איזון בעצמם</answer>
+    <explanation lang="he">כשנדחפו, האופניים הניסיוניים נשארו זקופים לבדם, ולכן לא הגירוסקופ ולא הטרייל הכרחיים. גם פיזור המסה חשוב.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_160" level="4">
+    <prompt lang="he">לפי המדע הנוכחי, למה קרח חלקלק?</prompt>
+    <answer correct="false">פני הקרח חלקים לגמרי</answer>
+    <answer correct="true">זה עדיין נתון לוויכוח, וכמה גורמים נחקרים</answer>
+    <answer correct="false">לחץ שממיס אותו מסביר הכל</answer>
+    <answer correct="false">קרח דוחה גומי כמו מגנט</answer>
+    <explanation lang="he">הרעיונות המובילים הם שכבה דקה דמוית נוזל על פני השטח והמסה בחום החיכוך. תפקידם בטמפרטורות שונות עדיין שנוי במחלוקת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_161" level="5">
+    <prompt lang="he">איזה סופר הציע לראשונה, ב-1848, שהשמיים חשוכים כי אור כוכבים רחוקים טרם הגיע אלינו?</prompt>
+    <answer correct="false">ז'ול ורן</answer>
+    <answer correct="false">ה"ג ולס</answer>
+    <answer correct="false">נתניאל הותורן</answer>
+    <answer correct="true">אדגר אלן פו</answer>
+    <explanation lang="he">ביצירה 'אאוריקה' טען פו שיש בשמיים רווחים חשוכים כי לאור מעבר להם לא היה זמן להגיע, קרוב לתשובה המודרנית.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_162" level="5">
+    <prompt lang="he">האם התאוצה בעת הסיבוב היא שגורמת לתאום הנוסע להיות צעיר יותר?</prompt>
+    <answer correct="false">כן, התאוצה עצמה מאטה שעונים</answer>
+    <answer correct="false">כן, הפער שווה לזמן הסיבוב</answer>
+    <answer correct="false">לא, התאומים יוצאים באותו גיל</answer>
+    <answer correct="true">לא, הפער נובע ממסלולים שונים במרחב-זמן</answer>
+    <explanation lang="he">בגרסה שבה שעונים מעבירים קריאות בין חלליות, איש אינו מאיץ, ובכל זאת הפער נשאר. ההזדקנות תלויה באורך המסלול במרחב-זמן.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_163" level="5">
+    <prompt lang="he">בפרדוקס החלליות של בל, למה החוט נקרע?</prompt>
+    <answer correct="true">הרווח קבוע, אבל החוט הנע חייב להתכווץ</answer>
+    <answer correct="false">חום המנועים מחליש את החוט</answer>
+    <answer correct="false">התאוצה הופכת את החוט לכבד מדי</answer>
+    <answer correct="false">האור אינו משיג את החללית הקדמית</answer>
+    <explanation lang="he">במערכת השיגור הרווח נשאר קבוע, אבל האורך הטבעי של חוט נע מתכווץ. במערכות החלליות עצמן, החלליות מתרחקות זו מזו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_164" level="5">
+    <prompt lang="he">מה מצא קורט גדל במשוואות של אינשטיין ב-1949?</prompt>
+    <answer correct="false">הוכחה שחורים שחורים לא יכולים להתקיים</answer>
+    <answer correct="false">יקום שחייב לקרוס בקרוב</answer>
+    <answer correct="false">טעות נסתרת במשוואות השדה</answer>
+    <answer correct="true">יקום מסתובב עם לולאות בזמן</answer>
+    <explanation lang="he">גדל מצא פתרון של יקום מסתובב שבו מסלולים חוזרים אחורה בזמן. היקום האמיתי שלנו אינו מראה סימן לסיבוב כזה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_165" level="5">
+    <prompt lang="he">לפי צ'רלס בנט (1982), איזה שלב חייב לעלות לשד של מקסוול באנטרופיה?</prompt>
+    <answer correct="false">פתיחת הדלת וסגירתה</answer>
+    <answer correct="true">מחיקת הזיכרון שלו כדי להתחיל מחדש</answer>
+    <answer correct="false">מדידת המהירות של כל מולקולה</answer>
+    <answer correct="false">הארת המולקולות כדי לראותן</answer>
+    <explanation lang="he">בנט הראה שמדידה אפשרית, עקרונית, באופן הפיך. אבל הזיכרון של השד מתמלא, ומחיקתו עולה בחום, לפי עקרון לנדאואר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_166" level="5">
+    <prompt lang="he">המנוע של לאו סילארד מ-1929 קשר מידע לעבודה. כמה מולקולות גז היו בתיבה שלו?</prompt>
+    <answer correct="false">שתיים</answer>
+    <answer correct="true">אחת</answer>
+    <answer correct="false">מיליארד</answer>
+    <answer correct="false">מספר אבוגדרו</answer>
+    <explanation lang="he">ידיעה באיזה חצי של התיבה נמצאת המולקולה היחידה מאפשרת לה לדחוף בוכנה ולהפיק עד kT ln 2 עבודה, ערך של ביט אחד.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_167" level="5">
+    <prompt lang="he">ההתנגדות של צרמלו לבולצמן ב-1896 התבססה על איזו תוצאה מתמטית?</prompt>
+    <answer correct="true">משפט החזרה של פואנקרה</answer>
+    <answer correct="false">משפט אי-השלמות של גדל</answer>
+    <answer correct="false">משפט נתר</answer>
+    <answer correct="false">המשפט האחרון של פרמה</answer>
+    <explanation lang="he">מערכת סגורה חייבת לחזור בסופו של דבר קרוב מאוד למצבה ההתחלתי, ולכן האנטרופיה לא תעלה לנצח. אלא שזמן ההמתנה ארוך להפליא.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_168" level="5">
+    <prompt lang="he">מהו התיקון המקובל לפרדוקס גיבס במכניקה הסטטיסטית?</prompt>
+    <answer correct="true">לחלק את מספר המצבים ב-N!</answer>
+    <answer correct="false">להתעלם מכל אנטרופיית ערבוב</answer>
+    <answer correct="false">להוסיף לגז איבר חום נסתר</answer>
+    <answer correct="false">להתייחס לכל גז כלא-אידיאלי</answer>
+    <explanation lang="he">החלפה של חלקיקים זהים אינה יוצרת מצב חדש, ולכן מספר המצבים מחולק ב-N!. כך האנטרופיה נעשית אקסטנסיבית והפרדוקס נעלם.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_169" level="5">
+    <prompt lang="he">מה מסבירה הדקוהרנטיות הקוונטית, ומה לא?</prompt>
+    <answer correct="false">היא מסבירה לגמרי את קריסת פונקציית הגל</answer>
+    <answer correct="false">היא מוכיחה את פרשנות העולמות המרובים</answer>
+    <answer correct="false">היא תקפה רק לאור ולא לחומר</answer>
+    <answer correct="true">היא מסבירה דעיכת התאבכות, לא תוצאה בודדת</answer>
+    <explanation lang="he">מגע עם הסביבה מוחק במהירות התאבכות בין חלופות גדולות. מדוע רואים אז תוצאה מסוימת אחת, זה עדיין שנוי במחלוקת.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_170" level="5">
+    <prompt lang="he">בניסוי CHSH, משתנים נסתרים מקומיים מגבילים את הערך S ל-2. לאיזה ערך מגיעה תורת הקוונטים?</prompt>
+    <answer correct="true">2√2, כ-2.83</answer>
+    <answer correct="false">בדיוק 2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">אינסוף</answer>
+    <explanation lang="he">תורת הקוונטים מתירה עד 2√2, חסם צירלסון. ניסויים מודדים ערכים גבוהים בבירור מ-2, וכך שוללים משתנים נסתרים מקומיים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_171" level="5">
+    <prompt lang="he">למה מדידות תכופות מאטות שינוי באפקט זנון הקוונטי?</prompt>
+    <answer correct="false">כל מדידה מוסיפה למערכת אנרגיה</answer>
+    <answer correct="true">בהתחלה סיכוי השינוי גדל כמו t², לא כמו t</answer>
+    <answer correct="false">הגלאים מקררים את המערכת עד שהיא קופאת לגמרי</answer>
+    <answer correct="false">לחץ האור מקבע את האטומים</answer>
+    <explanation lang="he">בזמנים קצרים הסיכוי לקפיצה גדל כריבוע הזמן. אם מחלקים את הזמן לבדיקות קצרות רבות, הסיכוי הכולל נשאר זעיר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_172" level="5">
+    <prompt lang="he">בניסוי 'מוחק קוונטי', היכן חוזרת ההתאבכות אחרי שמוחקים את מידע המסלול?</prompt>
+    <answer correct="false">ישירות על המסך, לעיני כולם</answer>
+    <answer correct="true">רק בתת-קבוצות שממוינות לפי פוטוני השותף</answer>
+    <answer correct="false">בשום מקום, היא אבדה לתמיד</answer>
+    <answer correct="false">רק בפוטונים שנשלחים אחורה בזמן</answer>
+    <explanation lang="he">התבנית הכוללת על המסך אינה משתנה. ההתאבכות מופיעה רק אחרי מיון הפגיעות לפי נתוני השותפים השזורים, ולכן שום מסר לא חוזר בזמן.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_173" level="5">
+    <prompt lang="he">כשהוקינג הודה ב-2004 שהפסיד בהתערבות על מידע בחורים שחורים, מה נתן לג'ון פרסקיל?</prompt>
+    <answer correct="false">בקבוק יין משובח</answer>
+    <answer correct="false">עותק חתום של ספרו</answer>
+    <answer correct="true">אנציקלופדיה של בייסבול</answer>
+    <answer correct="false">טלסקופ קטן</answer>
+    <explanation lang="he">ההתערבות מ-1997 הבטיחה אנציקלופדיה 'שממנה אפשר לשלוף מידע כרצון', והיא עסקה בבייסבול. קיפ תורן, שותפו להתערבות, לא הודה בהפסד.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_174" level="5">
+    <prompt lang="he">נמלה הולכת 1 ס"מ בשנייה על חבל גומי באורך 1 ק"מ, שמתארך בק"מ בכל שנייה. האם היא מגיעה לקצה?</prompt>
+    <answer correct="false">לא, הקצה מתרחק מהר מדי</answer>
+    <answer correct="false">רק אם החבל מפסיק להימתח</answer>
+    <answer correct="true">כן, אחרי זמן ארוך להפליא</answer>
+    <answer correct="false">כן, אחרי כ-1,000 שניות</answer>
+    <explanation lang="he">בכל שנייה היא עוברת חלק קטן והולך, אבל לא אפסי, מהחבל. החלקים מסתכמים כמו הטור ההרמוני, שמתבדר, ולכן היא מגיעה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_175" level="5">
+    <prompt lang="he">איזה פיזיקאי ישראלי הציע ב-1983 את MOND, שינוי של חוק הכבידה במקום חומר אפל?</prompt>
+    <answer correct="false">יעקב בקנשטיין</answer>
+    <answer correct="false">יקיר אהרונוב</answer>
+    <answer correct="false">אבי לייב</answer>
+    <answer correct="true">מרדכי מילגרום</answer>
+    <explanation lang="he">מרדכי מילגרום ממכון ויצמן הציע שהכבידה משתנה בתאוצות זעירות מאוד. הרעיון מתאים לסיבוב גלקסיות, אך מתקשה בצבירי גלקסיות.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_176" level="5">
+    <prompt lang="he">איזו הנחה במשפט H של בולצמן מכניסה בשקט את חץ הזמן?</prompt>
+    <answer correct="false">שימור אנרגיה בכל התנגשות</answer>
+    <answer correct="true">כאוס מולקולרי לפני כל התנגשות</answer>
+    <answer correct="false">מולקולות הן נקודות עגולות לגמרי</answer>
+    <answer correct="false">הכבידה בין המולקולות זניחה</answer>
+    <explanation lang="he">ההנחה (Stosszahlansatz) היא שמולקולות אינן מתואמות לפני התנגשות, אבל לא אחריה. האסימטריה הזו מניבה את עליית האנטרופיה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_177" level="5">
+    <prompt lang="he">מה מציעות תאוריות קריסה אובייקטיבית כמו GRW (1986)?</prompt>
+    <answer correct="true">קריסות אקראיות, מהירות בהרבה בעצמים גדולים</answer>
+    <answer correct="false">קריסה מתרחשת רק בתודעה אנושית</answer>
+    <answer correct="false">קריסה אף פעם לא מתרחשת</answer>
+    <answer correct="false">גלי כבידה גורמים לקריסה</answer>
+    <explanation lang="he">תאוריית GRW מוסיפה קריסות אקראיות נדירות לכל חלקיק. בחתול יש כל כך הרבה חלקיקים שהוא קורס כמעט מיד. הניסויים לבדיקתה נמשכים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_178" level="5">
+    <prompt lang="he">האם תוצאות ניסויי בל שוללות כל תאוריה של משתנים נסתרים?</prompt>
+    <answer correct="false">כן, את כולן ללא יוצא מן הכלל</answer>
+    <answer correct="true">לא, תאוריות לא-מקומיות כמו של בוהם שורדות</answer>
+    <answer correct="false">לא, הן שוללות את תורת הקוונטים</answer>
+    <answer correct="false">כן, חוץ מהתאוריה של אינשטיין עצמו</answer>
+    <explanation lang="he">ניסויי בל שוללים משתנים נסתרים מקומיים. מכניקת בוהם, שבה מיקומים נסתרים מונחים באופן לא-מקומי, תואמת את כל תחזיות הקוונטים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_179" level="5">
+    <prompt lang="he">איזו מסקנה הסיק תחילה יוג'ין ויגנר מהניסוי המחשבתי על 'החבר'?</prompt>
+    <answer correct="false">כל מעבדה חייבת להיות ממוגנת</answer>
+    <answer correct="false">תורת הקוונטים פשוט שגויה</answer>
+    <answer correct="false">כל חבר חי בעולם נפרד</answer>
+    <answer correct="true">התודעה עשויה לגרום לקריסה</answer>
+    <explanation lang="he">ב-1961 הציע ויגנר שהתודעה של החבר מסיימת את הסופרפוזיציה. מאוחר יותר זנח את הרעיון, ומעטים מחזיקים בו היום.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_180" level="5">
+    <prompt lang="he">בניסוי הבחירה המושהית של וילר, מערך המדידה נבחר אחרי שהפוטון עבר. מה נמצא?</prompt>
+    <answer correct="false">הפוטון משנה את עברו</answer>
+    <answer correct="false">אפשר לשלוח מסרים אחורה בזמן</answer>
+    <answer correct="false">הפוטון מתפצל לשני פוטונים</answer>
+    <answer correct="true">תחזיות הקוונטים מתקיימות, ואין מסר לעבר</answer>
+    <explanation lang="he">ניסויים מאז 2007 תואמים בדיוק את תחזיות הקוונטים. שום מידע לא נע אחורה בזמן; הפרדוקס נובע מהדמיון של מסלול מוגדר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_181" level="5">
+    <prompt lang="he">מה מראה בודק הפצצות של אליצור ויידמן (1993)?</prompt>
+    <answer correct="false">אור יכול לנטרל פצצה בבטחה</answer>
+    <answer correct="true">אפשר לגלות פצצה פעילה בלי לגעת בה</answer>
+    <answer correct="false">כל פוטון בודד שיגיע יפעיל את הפצצה</answer>
+    <answer correct="false">מראות חוסמות כל פוטון</answer>
+    <explanation lang="he">פצצה פעילה שחוסמת זרוע אחת באינטרפרומטר משנה לאן מגיעים הפוטונים, ולכן אפשר לעיתים לגלות אותה בלי מגע. אבשלום אליצור ולב ויידמן ישראלים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_182" level="5">
+    <prompt lang="he">אם המידע נשמר, מה אומרת עקומת פייג' על אנטרופיית הקרינה של חור שחור?</prompt>
+    <answer correct="false">עולה לעד</answer>
+    <answer correct="true">עולה ואז יורדת חזרה לאפס</answer>
+    <answer correct="false">נשארת אפס כל הזמן</answer>
+    <answer correct="false">יורדת ואז עולה שוב לאט</answer>
+    <explanation lang="he">דון פייג' הראה ב-1993 שהאנטרופיה חייבת להתהפך בערך באמצע האידוי. החישוב המקורי של הוקינג נתן עקומה שרק עולה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_183" level="5">
+    <prompt lang="he">מה הציע טיעון 'חומת האש' (AMPS) מ-2012 לגבי חורים שחורים?</prompt>
+    <answer correct="true">הנופלים עלולים לפגוש אנרגיה עצומה באופק</answer>
+    <answer correct="false">חורים שחורים עטופים במעטה של פלזמה לוהטת</answer>
+    <answer correct="false">קרינת הוקינג אינה קיימת</answer>
+    <answer correct="false">המידע מסתתר במרכז עצמו</answer>
+    <explanation lang="he">אלמהירי, מרולף, פולצ'ינסקי וסאלי טענו ששמירת המידע עשויה לחייב אופק לוהט, בניגוד לאופק החלק שתורת היחסות חוזה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_184" level="5">
+    <prompt lang="he">למה השמש נעשתה בהירה יותר במהלך חייה?</prompt>
+    <answer correct="false">היא צוברת מסה משביטים שפוגעים בה</answer>
+    <answer correct="false">היא מתקרבת לאט לכדור הארץ</answer>
+    <answer correct="true">הליום מצטבר בליבה, והיא מתחממת</answer>
+    <answer correct="false">כתמי השמש דועכים עם הזמן</answer>
+    <explanation lang="he">כשההיתוך הופך מימן להליום, הליבה מתכווצת ומתחממת, וההיתוך מואץ. השמש מתבהרת בכ-10% בכל מיליארד שנה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_185" level="5">
+    <prompt lang="he">מי הציג ב-1904 את תורת שכבת הגבול, שהסבירה איך נוצר גרר בזרימה כמעט אידיאלית?</prompt>
+    <answer correct="false">אוסבורן ריינולדס</answer>
+    <answer correct="false">ג'ורג' סטוקס</answer>
+    <answer correct="true">לודוויג פרנדטל</answer>
+    <answer correct="false">דניאל ברנולי</answer>
+    <explanation lang="he">לודוויג פרנדטל הראה שהצמיגות פועלת בשכבה דקה ליד הדופן. זה הסביר גרר והינתקות זרימה, ועיצב את האווירודינמיקה המודרנית.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_186" level="5">
+    <prompt lang="he">הרבה לפני מפמבה, איזה מחבר קדום כתב שמים שחוממו קופאים מהר יותר?</prompt>
+    <answer correct="false">אפלטון</answer>
+    <answer correct="false">פיתגורס</answer>
+    <answer correct="false">תלמי</answer>
+    <answer correct="true">אריסטו</answer>
+    <explanation lang="he">אריסטו מזכיר זאת בספר 'מטאורולוגיה', ומאוחר יותר ציינו זאת גם פרנסיס בייקון ודקארט. השם המודרני נקבע ב-1969.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_187" level="5">
+    <prompt lang="he">כשהעיכוב בכבישים ליניארי בעומס, עד כמה גרוע יכול להיות ניתוב אנוכי לעומת התכנון האופטימלי?</prompt>
+    <answer correct="false">פי 2</answer>
+    <answer correct="false">לא גרוע יותר בכלל, בשום מצב</answer>
+    <answer correct="true">לכל היותר פי 4/3</answer>
+    <answer correct="false">ללא גבול</answer>
+    <explanation lang="he">ראפגרדן וטרדוש הוכיחו ב-2002 שבעיכובים ליניאריים 'מחיר האנרכיה' הוא לכל היותר 4/3. הדוגמה של בראס מגיעה בדיוק לגבול הזה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_188" level="5">
+    <prompt lang="he">מי דן בחידת הממטרה ההפוכה בדפוס הרבה לפני שפיינמן הפך אותה למפורסמת?</prompt>
+    <answer correct="true">ארנסט מאך</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <answer correct="false">לורד קלווין</answer>
+    <answer correct="false">דניאל ברנולי</answer>
+    <explanation lang="he">ארנסט מאך תיאר אותה בספרו 'המדע של המכניקה' מ-1883. פיינמן הפך אותה מאוחר יותר למפורסמת בסיפורים על הניסוי שערך בפרינסטון.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_189" level="5">
+    <prompt lang="he">איזה אפקט, שנקשר לעיתים לרעיונות של מאך, מדדה Gravity Probe B סביב כדור הארץ?</prompt>
+    <answer correct="false">גלי כבידה שכדור הארץ עצמו פולט</answer>
+    <answer correct="false">גרר של גושי חומר אפל סביב כדור הארץ</answer>
+    <answer correct="true">גרירת המרחב-זמן בסיבוב כדור הארץ</answer>
+    <answer correct="false">משיכת הגאות של הירח</answer>
+    <explanation lang="he">מסה מסתובבת גוררת מעט את המרחב-זמן סביבה. Gravity Probe B אישרה זאת בעזרת גירוסקופים במסלול, ודיווחה ב-2011.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_190" level="5">
+    <prompt lang="he">מה רמזה חידת הדסקה המסתובבת לאינשטיין בדרך לתורת היחסות הכללית?</prompt>
+    <answer correct="false">סיבוב חייב להיות מוחלט בכל זאת</answer>
+    <answer correct="false">האור אינו יכול לנוע במעגל</answer>
+    <answer correct="true">במערכות מואצות הגיאומטריה אינה אוקלידית</answer>
+    <answer correct="false">דסקה מהירה מאבדת את כל מסתה</answer>
+    <explanation lang="he">על דסקה מסתובבת היחס בין ההיקף לרדיוס שונה מ-2π. אינשטיין ראה בכך רמז שהכבידה, כמו תאוצה, מעקמת את הגיאומטריה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_191" level="5">
+    <prompt lang="he">למה קוסמולוגים רואים במוחות בולצמן סימן אזהרה לתאוריה?</prompt>
+    <answer correct="false">הם היו מחממים את היקום יותר מדי</answer>
+    <answer correct="false">טלסקופים מגלים אותם שוב ושוב</answer>
+    <answer correct="false">הם היו מוכיחים את קיום המולטיוורס</answer>
+    <answer correct="true">לא יכולנו לסמוך על הנתונים שלנו</answer>
+    <explanation lang="he">מודל שבו רוב הצופים הם מוחות אקראיים חוזה שהזיכרונות שלנו כנראה שגויים, וכך מערער את הראיות למודל עצמו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_192" level="5">
+    <prompt lang="he">ב-2014 הודיע BICEP2 על סימנים לגלי הכבידה של האינפלציה. מה קרה אחר כך?</prompt>
+    <answer correct="false">לוויין פלאנק אישר את התגלית</answer>
+    <answer correct="true">אבק גלקטי הסביר את רוב האות</answer>
+    <answer correct="false">התגלית זכתה בפרס נובל</answer>
+    <answer correct="false">האות הגיע מהשדה המגנטי של כדור הארץ</answer>
+    <explanation lang="he">ניתוח משותף עם פלאנק ב-2015 מצא שדפוס הקיטוב יכול לנבוע מאבק בגלקסיה שלנו. גלים קדמוניים טרם נמצאו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_193" level="5">
+    <prompt lang="he">בערך בכמה טועה ההערכה הקוונטית הפשוטה לאנרגיית הריק לעומת האנרגיה האפלה הנמדדת?</prompt>
+    <answer correct="false">בערך פי 2</answer>
+    <answer correct="false">בערך פי 10</answer>
+    <answer correct="false">בערך פי מיליון שלם</answer>
+    <answer correct="true">בכ-120 סדרי גודל</answer>
+    <explanation lang="he">סיכום אנרגיית האפס הקוונטית עד סקאלת פלאנק נותן בערך פי 10¹²⁰ מהערך הנמדד, ולכן היא מכונה התחזית הגרועה בפיזיקה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_194" level="5">
+    <prompt lang="he">מהו 'מתח האבל'?</prompt>
+    <answer correct="true">שיטות מדידה חלוקות על קצב ההתפשטות</answer>
+    <answer correct="false">המראה של טלסקופ האבל מעוותת</answer>
+    <answer correct="false">צבירי גלקסיות נמשכים זה לזה חזק מדי</answer>
+    <answer correct="false">ההתפשטות נעצרה לפני מיליארד שנה</answer>
+    <explanation lang="he">נתוני היקום המוקדם נותנים כ-67 ק"מ בשנייה למגה-פרסק, ומדידות מקומיות כ-73. נכון ל-2026, הפער לא הוסבר ונתון לוויכוח.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_195" level="5">
+    <prompt lang="he">מה הראה ניסוי התיבה של אינשטיין מ-1906, שבו אור נפלט בתוך תיבה סגורה?</prompt>
+    <answer correct="false">לאור אין שום תנע</answer>
+    <answer correct="false">תיבה סגורה אינה יכולה להכיל אור</answer>
+    <answer correct="true">האור חייב לשאת מסה של E/c²</answer>
+    <answer correct="false">אור מעלים מסה במגע</answer>
+    <explanation lang="he">התיבה נרתעת כשהאור חוצה אותה. כדי שמרכז המסה יישאר במקומו, האור חייב להעביר מסה של E/c² מקצה לקצה.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_196" level="5">
+    <prompt lang="he">מי דיווח שהפיל שני כדורי עופרת, אחד כבד פי עשרה, ממגדל כנסייה בדלפט ב-1586?</prompt>
+    <answer correct="false">גליליאו גליליי</answer>
+    <answer correct="false">יוהאנס קפלר</answer>
+    <answer correct="true">סימון סטווין</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <explanation lang="he">סימון סטווין ויאן קורנטס דה חרוט ראו ששני הכדורים נוחתים יחד, שנים לפני עבודתו של גליליאו על גופים נופלים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_197" level="5">
+    <prompt lang="he">איזה מדען הציע ב-1850 שעל פני הקרח יש שכבה דקה דמוית נוזל?</prompt>
+    <answer correct="false">ג'יימס ג'ול</answer>
+    <answer correct="true">מייקל פאראדיי</answer>
+    <answer correct="false">לורד קלווין</answer>
+    <answer correct="false">ג'יימס קלרק מקסוול</answer>
+    <explanation lang="he">פאראדיי הבחין ששתי חתיכות קרח שנלחצות זו לזו מתאחות, והציע שעל הקרח יש שכבה רטובה. שכבות 'התכה מוקדמת' כאלה אומתו מאוחר יותר.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_198" level="5">
+    <prompt lang="he">קבל טעון מחובר בחוטים לקבל זהה וריק. איזה חלק מהאנרגיה האגורה הולך לאיבוד?</prompt>
+    <answer correct="true">חצי</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="false">רבע</answer>
+    <answer correct="false">כולה</answer>
+    <explanation lang="he">המטען מתחלק, וכל קבל מגיע למתח V/2. האנרגיה יורדת מ-½CV² ל-¼CV². החצי הולך לחום ולקרינה, בלי קשר להתנגדות החוטים.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_199" level="5">
+    <prompt lang="he">גלקסיות רחוקות מאוד מתרחקות מאיתנו מהר מהאור. למה זה לא מפר את תורת היחסות?</prompt>
+    <answer correct="false">האור שלהן מאט בדרך</answer>
+    <answer correct="false">המהירות שלהן היא רק טעות מדידה</answer>
+    <answer correct="false">תורת היחסות נכשלת במרחקים גדולים</answer>
+    <answer correct="true">המרחב מתפשט, ושום דבר לא עוקף אור מקומית</answer>
+    <explanation lang="he">תורת היחסות הפרטית מגבילה תנועה במרחב הקרוב. התפשטות המרחב בין גלקסיות רחוקות יכולה לעבור את c בלי ששום דבר עוקף אור במקומו.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_200" level="5">
+    <prompt lang="he">כלי מתרחב כלפי מעלה. איך משתווה כוח המים על התחתית למשקל המים?</prompt>
+    <answer correct="true">קטן ממנו; הדפנות המשופעות נושאות את השאר</answer>
+    <answer correct="false">שווה לו בדיוק, כמו בכל צורה</answer>
+    <answer correct="false">גדול ממנו, כי החלק העליון רחב</answer>
+    <answer correct="false">אפס, כי הדפנות נושאות הכל</answer>
+    <explanation lang="he">הכוח על התחתית הוא הלחץ ρgh כפול שטח התחתית, בכל צורה. בכלי מתרחב יש מים נוספים מעל הדפנות, והן נושאות את משקלם.</explanation>
+  </question>
+</question-bank>

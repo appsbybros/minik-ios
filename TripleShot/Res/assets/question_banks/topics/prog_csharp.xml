@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_csharp_001" level="1">
+    <prompt lang="he">איזו מתודה היא נקודת הכניסה של תוכנית C#?</prompt>
+    <answer correct="false">Start</answer>
+    <answer correct="true">Main</answer>
+    <answer correct="false">Run</answer>
+    <answer correct="false">Init</answer>
+    <explanation lang="he">ההרצה מתחילה במתודה הסטטית Main. ב-top-level statements הקומפיילר יוצר את Main בעצמו.</explanation>
+  </question>
+  <question id="prog_csharp_002" level="1">
+    <prompt lang="he">מה עושה Console.WriteLine("Hi");?</prompt>
+    <answer correct="false">מדפיסה Hi בלי מעבר שורה</answer>
+    <answer correct="true">מדפיסה Hi ואחריו מעבר שורה</answer>
+    <answer correct="false">קוראת שורת טקסט שהוקלדה במקלדת</answer>
+    <answer correct="false">כותבת Hi לקובץ בשם Hi</answer>
+    <explanation lang="he">WriteLine כותבת את הטקסט ואחריו מעבר שורה. Console.Write כותבת אותו בלי מעבר שורה.</explanation>
+  </question>
+  <question id="prog_csharp_003" level="1">
+    <prompt lang="he">איזו סיומת יש לקובצי קוד מקור של C#?</prompt>
+    <answer correct="false">.c</answer>
+    <answer correct="false">.csproj</answer>
+    <answer correct="true">.cs</answer>
+    <answer correct="false">.sharp</answer>
+    <explanation lang="he">הקוד נשמר בקובצי .cs. קובץ .csproj הוא קובץ הפרויקט, ובו ההגדרות והחבילות.</explanation>
+  </question>
+  <question id="prog_csharp_004" level="1">
+    <prompt lang="he">איך מתחילה הערה של שורה אחת ב-C#?</prompt>
+    <answer correct="false">#</answer>
+    <answer correct="true">//</answer>
+    <answer correct="false">--</answer>
+    <answer correct="false">'</answer>
+    <explanation lang="he">כל מה שאחרי // עד סוף השורה הוא הערה. הערה של כמה שורות נכתבת בין /* ל-*/.</explanation>
+  </question>
+  <question id="prog_csharp_005" level="1">
+    <prompt lang="he">איזו פקודה יוצרת אפליקציית קונסול חדשה?</prompt>
+    <answer correct="true">dotnet new console</answer>
+    <answer correct="false">dotnet create app</answer>
+    <answer correct="false">dotnet init console</answer>
+    <answer correct="false">dotnet make console</answer>
+    <explanation lang="he">dotnet new יוצר פרויקט מתבנית, ו-console היא התבנית של אפליקציית שורת פקודה.</explanation>
+  </question>
+  <question id="prog_csharp_006" level="1">
+    <prompt lang="he">איזו פקודה בונה ומריצה את הפרויקט שבתיקייה הנוכחית?</prompt>
+    <answer correct="false">dotnet start</answer>
+    <answer correct="false">dotnet launch</answer>
+    <answer correct="true">dotnet run</answer>
+    <answer correct="false">dotnet go</answer>
+    <explanation lang="he">dotnet run מקמפל את הפרויקט אם צריך ואז מריץ אותו. dotnet build רק בונה אותו.</explanation>
+  </question>
+  <question id="prog_csharp_007" level="1">
+    <prompt lang="he">איזה טיפוס ב-C# מחזיק רק true או false?</prompt>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">bit</answer>
+    <answer correct="false">flag</answer>
+    <answer correct="true">bool</answer>
+    <explanation lang="he">bool הוא כינוי ל-System.Boolean. בניגוד ל-Java, אין ב-C# מילת מפתח boolean.</explanation>
+  </question>
+  <question id="prog_csharp_008" level="1">
+    <prompt lang="he">int a = 9, b = 4; מה הערך של a / b?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">2.25</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">2.0</answer>
+    <explanation lang="he">חילוק של שני int נותן int: החלק השברי נחתך, ולכן 9 / 4 הוא 2.</explanation>
+  </question>
+  <question id="prog_csharp_009" level="1">
+    <prompt lang="he">מה הערך של 9 / 4.0?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">2.25</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">כשאחד האופרנדים הוא double, החילוק נעשה בנקודה צפה, והתוצאה היא 2.25.</explanation>
+  </question>
+  <question id="prog_csharp_010" level="1">
+    <prompt lang="he">מה הערך של 10 % 3?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">3.33</answer>
+    <explanation lang="he">האופרטור % מחזיר את השארית: 10 = 3 * 3 + 1, ולכן התוצאה היא 1.</explanation>
+  </question>
+  <question id="prog_csharp_011" level="1">
+    <prompt lang="he">איזה מהבאים הוא ליטרל char תקין ב-C#?</prompt>
+    <answer correct="false">"A"</answer>
+    <answer correct="false">`A`</answer>
+    <answer correct="true">'A'</answer>
+    <answer correct="false">@A</answer>
+    <explanation lang="he">ערך char נכתב בין גרשיים בודדים, כמו 'A'. מירכאות כפולות יוצרות string.</explanation>
+  </question>
+  <question id="prog_csharp_012" level="1">
+    <prompt lang="he">int[] nums = { 10, 20, 30 }; מה הערך של nums[2]?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">30</answer>
+    <explanation lang="he">האינדקסים מתחילים מ-0: nums[0] הוא 10, nums[1] הוא 20 ו-nums[2] הוא 30.</explanation>
+  </question>
+  <question id="prog_csharp_013" level="1">
+    <prompt lang="he">int[] arr = new int[5]; איזה ביטוי מחזיר 5?</prompt>
+    <answer correct="false">arr.Count</answer>
+    <answer correct="true">arr.Length</answer>
+    <answer correct="false">arr.Size()</answer>
+    <answer correct="false">arr.length</answer>
+    <explanation lang="he">למערכים יש מאפיין Length, באות L גדולה. ברשימות (List) משתמשים ב-Count.</explanation>
+  </question>
+  <question id="prog_csharp_014" level="1">
+    <prompt lang="he">מה היתרון העיקרי של List&lt;int&gt; על פני int[]?</prompt>
+    <answer correct="false">היא תמיד מהירה יותר</answer>
+    <answer correct="false">היא לא צורכת זיכרון</answer>
+    <answer correct="false">היא יכולה להכיל טיפוסים מעורבים</answer>
+    <answer correct="true">היא יכולה לגדול ולקטון</answer>
+    <explanation lang="he">למערך יש אורך קבוע מרגע שנוצר. List&lt;T&gt; גדלה מעצמה כשמוסיפים איברים, ו-Count מחזיר את גודלה.</explanation>
+  </question>
+  <question id="prog_csharp_015" level="1">
+    <prompt lang="he">var x = 5; איזה טיפוס הקומפיילר נותן ל-x?</prompt>
+    <answer correct="false">object</answer>
+    <answer correct="true">int</answer>
+    <answer correct="false">dynamic</answer>
+    <answer correct="false">long</answer>
+    <explanation lang="he">var לוקח את הטיפוס מהצד הימני, כאן int. המשתנה נשאר בעל טיפוס סטטי, ממש כמו int x = 5.</explanation>
+  </question>
+  <question id="prog_csharp_016" level="1">
+    <prompt lang="he">string name = "Dana"; איזה ביטוי נותן Hi Dana?</prompt>
+    <answer correct="false">"Hi {name}"</answer>
+    <answer correct="false">@"Hi {name}"</answer>
+    <answer correct="true">$"Hi {name}"</answer>
+    <answer correct="false">#"Hi {name}"</answer>
+    <explanation lang="he">הסימן $ לפני המחרוזת מפעיל אינטרפולציה: מה שבתוך {} מוחלף בערך. בלעדיו הטקסט {name} נשאר כמו שהוא.</explanation>
+  </question>
+  <question id="prog_csharp_017" level="1">
+    <prompt lang="he">int x = 5; x += 3; מה הערך של x עכשיו?</prompt>
+    <answer correct="true">8</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">53</answer>
+    <explanation lang="he">x += 3 הוא קיצור של x = x + 3, ולכן x עובר מ-5 ל-8.</explanation>
+  </question>
+  <question id="prog_csharp_018" level="1">
+    <prompt lang="he">מה התוצאה של "5" + 3 ב-C#?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">"53"</answer>
+    <answer correct="false">"8"</answer>
+    <explanation lang="he">כשאחד האופרנדים הוא string, האופרטור + מחבר טקסט: 3 הופך ל-"3" והתוצאה היא "53".</explanation>
+  </question>
+  <question id="prog_csharp_019" level="1">
+    <prompt lang="he">איזה אופרטור בודק אם שני ערכים שווים?</prompt>
+    <answer correct="false">=</answer>
+    <answer correct="true">==</answer>
+    <answer correct="false">===</answer>
+    <answer correct="false">!=</answer>
+    <explanation lang="he">== משווה בין ערכים, ו-= מבצע השמה. ב-C# אין אופרטור ===.</explanation>
+  </question>
+  <question id="prog_csharp_020" level="1">
+    <prompt lang="he">מה הערך של 10 &gt; 3 &amp;&amp; 2 &gt; 5?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">&amp;&amp; מחזיר true רק כששני הצדדים true. כאן 2 &gt; 5 הוא false, ולכן כל הביטוי false.</explanation>
+  </question>
+  <question id="prog_csharp_021" level="1">
+    <prompt lang="he">איזו מילת מפתח יוצרת אובייקט חדש ממחלקה?</prompt>
+    <answer correct="true">new</answer>
+    <answer correct="false">create</answer>
+    <answer correct="false">make</answer>
+    <answer correct="false">alloc</answer>
+    <explanation lang="he">new מקצה את האובייקט ומריץ את הבנאי שלו, למשל var p = new Person();.</explanation>
+  </question>
+  <question id="prog_csharp_022" level="1">
+    <prompt lang="he">איזה טיפוס החזרה מציין שמתודה לא מחזירה כלום?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="true">void</answer>
+    <answer correct="false">none</answer>
+    <explanation lang="he">מתודת void מבצעת פעולה ולא מחזירה ערך, למשל static void Greet() { ... }.</explanation>
+  </question>
+  <question id="prog_csharp_023" level="1">
+    <prompt lang="he">כמה פעמים רץ הגוף של for (int i = 0; i &lt; 4; i++)?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">בלי סוף</answer>
+    <explanation lang="he">i מקבל את הערכים 0, 1, 2 ו-3. כש-i מגיע ל-4 התנאי i &lt; 4 נכשל והלולאה נעצרת.</explanation>
+  </question>
+  <question id="prog_csharp_024" level="1">
+    <prompt lang="he">מה עושה continue בתוך לולאה?</prompt>
+    <answer correct="false">יוצאת מהלולאה</answer>
+    <answer correct="false">מפעילה את התוכנית מחדש</answer>
+    <answer correct="false">משהה את הלולאה לשנייה</answer>
+    <answer correct="true">מדלגת לסיבוב הבא</answer>
+    <explanation lang="he">continue מדלגת על שאר הגוף וממשיכה לסיבוב הבא. break יוצאת מהלולאה לגמרי.</explanation>
+  </question>
+  <question id="prog_csharp_025" level="1">
+    <prompt lang="he">string s = "hello"; מה הערך של s.Length?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">Length מחזיר את מספר התווים במחרוזת. ב-hello יש 5 תווים.</explanation>
+  </question>
+  <question id="prog_csharp_026" level="1">
+    <prompt lang="he">איזו חברה יצרה את C# ומובילה את הפיתוח שלה?</prompt>
+    <answer correct="false">Oracle</answer>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Apple</answer>
+    <answer correct="true">Microsoft</answer>
+    <explanation lang="he">Microsoft השיקה את C# יחד עם .NET בסביבות שנת 2000. כיום השפה מפותחת בקוד פתוח ב-GitHub.</explanation>
+  </question>
+  <question id="prog_csharp_027" level="1">
+    <prompt lang="he">האם Total ו-total הם אותו שם משתנה ב-C#?</prompt>
+    <answer correct="true">לא, C# מבחינה בין אותיות גדולות לקטנות</answer>
+    <answer correct="false">כן, השפה מתעלמת מגודל האותיות</answer>
+    <answer correct="false">רק במשתנים מקומיים</answer>
+    <answer correct="false">רק בתוך מחלקות</answer>
+    <explanation lang="he">C# רגישה לגודל אותיות, ולכן Total ו-total הם שני משתנים שונים. גם Main ו-main הם שמות שונים.</explanation>
+  </question>
+  <question id="prog_csharp_028" level="1">
+    <prompt lang="he">איזה טיפוס הוא הבחירה הרגילה למספר כמו 3.14?</prompt>
+    <answer correct="false">int</answer>
+    <answer correct="false">char</answer>
+    <answer correct="false">bool</answer>
+    <answer correct="true">double</answer>
+    <explanation lang="he">double שומר מספרים עם חלק עשרוני ב-64 ביט. ליטרל כמו 3.14 הוא double כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_csharp_029" level="1">
+    <prompt lang="he">איזו קריאה ממירה את המחרוזת "42" ל-int?</prompt>
+    <answer correct="false">(int)"42"</answer>
+    <answer correct="true">int.Parse("42")</answer>
+    <answer correct="false">"42".ToInt()</answer>
+    <answer correct="false">int.From("42")</answer>
+    <explanation lang="he">int.Parse ממירה טקסט ל-int וזורקת חריגה אם הטקסט אינו מספר. המרה מפורשת (cast) מ-string ל-int לא עוברת קומפילציה.</explanation>
+  </question>
+  <question id="prog_csharp_030" level="1">
+    <prompt lang="he">מה מחזירה Console.ReadLine()?</prompt>
+    <answer correct="true">את השורה שהוקלדה, כ-string</answer>
+    <answer correct="false">את המקש הבא, כ-char</answer>
+    <answer correct="false">את המספר שהוקלד, כ-int</answer>
+    <answer correct="false">כלום, היא רק ממתינה</answer>
+    <explanation lang="he">ReadLine קוראת שורת טקסט שלמה עד Enter ומחזירה אותה כמחרוזת. את המספר צריך להמיר בנפרד, למשל עם int.Parse.</explanation>
+  </question>
+  <question id="prog_csharp_031" level="1">
+    <prompt lang="he">const int Max = 10; מה קורה בשורה Max = 20;?</prompt>
+    <answer correct="false">Max הופך ל-20</answer>
+    <answer correct="false">חריגה בזמן ריצה</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">Max נשאר 10 בשקט</answer>
+    <explanation lang="he">const הוא קבוע שנקבע בזמן קומפילציה. כל ניסיון לשנות אותו נדחה על ידי הקומפיילר.</explanation>
+  </question>
+  <question id="prog_csharp_032" level="1">
+    <prompt lang="he">איזו מילת מפתח מצהירה על מחלקה חדשה?</prompt>
+    <answer correct="true">class</answer>
+    <answer correct="false">type</answer>
+    <answer correct="false">object</answer>
+    <answer correct="false">def</answer>
+    <explanation lang="he">class Person { ... } מגדירה מחלקה בשם Person. ממנה יוצרים אובייקטים עם new.</explanation>
+  </question>
+  <question id="prog_csharp_033" level="1">
+    <prompt lang="he">מה המשמעות של null במשתנה מסוג string?</prompt>
+    <answer correct="false">הוא מכיל מחרוזת ריקה</answer>
+    <answer correct="false">הוא מכיל את הטקסט null</answer>
+    <answer correct="false">הוא מכיל אפס</answer>
+    <answer correct="true">הוא לא מפנה לשום אובייקט</answer>
+    <explanation lang="he">null פירושו שאין אובייקט בכלל. מחרוזת ריקה "" היא אובייקט אמיתי שאורכו 0.</explanation>
+  </question>
+  <question id="prog_csharp_034" level="1">
+    <prompt lang="he">int n = 7; מה ידפיס if (n &gt; 10) Console.Write("A"); else Console.Write("B");?</prompt>
+    <answer correct="true">B</answer>
+    <answer correct="false">A</answer>
+    <answer correct="false">AB</answer>
+    <answer correct="false">כלום</answer>
+    <explanation lang="he">7 אינו גדול מ-10, ולכן התנאי false וענף ה-else מדפיס B.</explanation>
+  </question>
+  <question id="prog_csharp_035" level="1">
+    <prompt lang="he">int i = 0; while (i &lt; 3) i++; מה הערך של i אחרי הלולאה?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">הלולאה מגדילה את i עד שהתנאי i &lt; 3 נכשל, וזה קורה כש-i שווה 3.</explanation>
+  </question>
+  <question id="prog_csharp_036" level="1">
+    <prompt lang="he">איזה משנה גישה מאפשר לכל קוד להשתמש באיבר?</prompt>
+    <answer correct="false">private</answer>
+    <answer correct="false">protected</answer>
+    <answer correct="true">public</answer>
+    <answer correct="false">internal</answer>
+    <explanation lang="he">public פתוח לכולם. private מגביל את הגישה למחלקה עצמה, ו-internal מגביל אותה לאותו assembly.</explanation>
+  </question>
+  <question id="prog_csharp_037" level="1">
+    <prompt lang="he">int x = 3; מה הערך של x &gt; 5 ? "big" : "small"?</prompt>
+    <answer correct="true">"small"</answer>
+    <answer correct="false">"big"</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">האופרטור ?: מחזיר את הערך הראשון אם התנאי true, ואחרת את השני. 3 &gt; 5 הוא false, ולכן התוצאה "small".</explanation>
+  </question>
+  <question id="prog_csharp_038" level="1">
+    <prompt lang="he">מה מאפשרת השורה using System; בראש הקובץ?</prompt>
+    <answer correct="false">להריץ את התוכנית מהר יותר</answer>
+    <answer correct="false">לטעון חבילת NuGet</answer>
+    <answer correct="false">להריץ פקודות של ה-shell של מערכת ההפעלה</answer>
+    <answer correct="true">לכתוב Console במקום System.Console</answer>
+    <explanation lang="he">using מייבא namespace, כך שאפשר לכתוב שמות קצרים. היא לא טוענת קוד ולא משנה ביצועים.</explanation>
+  </question>
+  <question id="prog_csharp_039" level="1">
+    <prompt lang="he">מה מחזירה "cat".ToUpper()?</prompt>
+    <answer correct="false">"Cat"</answer>
+    <answer correct="false">"cAT"</answer>
+    <answer correct="false">"cat"</answer>
+    <answer correct="true">"CAT"</answer>
+    <explanation lang="he">ToUpper מחזירה מחרוזת חדשה שבה כל האותיות גדולות. המחרוזת המקורית לא משתנה.</explanation>
+  </question>
+  <question id="prog_csharp_040" level="1">
+    <prompt lang="he">איזו מילת מפתח מקבצת מחלקות קשורות תחת שם אחד, כמו MyApp.Models?</prompt>
+    <answer correct="false">package</answer>
+    <answer correct="false">module</answer>
+    <answer correct="true">namespace</answer>
+    <answer correct="false">group</answer>
+    <explanation lang="he">namespace מארגן טיפוסים ומונע התנגשויות בין שמות. ב-Java משתמשים ב-package לאותה מטרה.</explanation>
+  </question>
+  <question id="prog_csharp_041" level="2">
+    <prompt lang="he">בכמה קבצים בפרויקט מותר לכתוב top-level statements?</prompt>
+    <answer correct="true">רק בקובץ אחד</answer>
+    <answer correct="false">בכל מספר של קבצים</answer>
+    <answer correct="false">בדיוק בשניים</answer>
+    <answer correct="false">באחד לכל namespace</answer>
+    <explanation lang="he">הקוד העליון הופך ל-Main של התוכנית, ולכן מותר רק קובץ אחד כזה. בשאר הקבצים מגדירים טיפוסים.</explanation>
+  </question>
+  <question id="prog_csharp_042" level="2">
+    <prompt lang="he">בתוכנית עם top-level statements, איך ניגשים לארגומנטים של שורת הפקודה?</prompt>
+    <answer correct="false">רק דרך Environment.Args</answer>
+    <answer correct="false">אי אפשר לגשת אליהם</answer>
+    <answer correct="true">דרך המשתנה args</answer>
+    <answer correct="false">דרך Main.args</answer>
+    <explanation lang="he">הקומפיילר מספק משתנה בשם args מסוג string[], בדיוק כמו הפרמטר של Main רגילה.</explanation>
+  </question>
+  <question id="prog_csharp_043" level="2">
+    <prompt lang="he">איזה מהטיפוסים הבאים הוא טיפוס ערך (value type)?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">List&lt;int&gt;</answer>
+    <answer correct="false">object</answer>
+    <answer correct="true">DateTime</answer>
+    <explanation lang="he">DateTime הוא struct, ולכן טיפוס ערך. string, List&lt;int&gt; ו-object הם טיפוסי הפניה.</explanation>
+  </question>
+  <question id="prog_csharp_044" level="2">
+    <prompt lang="he">struct P { public int X; } P a = new P(); P b = a; b.X = 5; מה הערך של a.X?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">השמה של struct מעתיקה את כל הערך. b הוא עותק נפרד, ולכן השינוי בו לא נוגע ב-a.</explanation>
+  </question>
+  <question id="prog_csharp_045" level="2">
+    <prompt lang="he">class P { public int X; } var a = new P(); var b = a; b.X = 5; מה הערך של a.X?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">מחלקה היא טיפוס הפניה: a ו-b מפנים לאותו אובייקט, ולכן השינוי דרך b נראה גם דרך a.</explanation>
+  </question>
+  <question id="prog_csharp_046" level="2">
+    <prompt lang="he">איזה ערך יש לשדה מסוג string במחלקה אם לא הציבו בו כלום?</prompt>
+    <answer correct="false">""</answer>
+    <answer correct="false">"null"</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">שדות מקבלים ערך ברירת מחדל: null לטיפוסי הפניה כמו string, 0 למספרים ו-false ל-bool.</explanation>
+  </question>
+  <question id="prog_csharp_047" level="2">
+    <prompt lang="he">איזו הצהרה מאפשרת למשתנה int להכיל null?</prompt>
+    <answer correct="false">int x = null;</answer>
+    <answer correct="false">Nullable x = null;</answer>
+    <answer correct="false">int! x = null;</answer>
+    <answer correct="true">int? x = null;</answer>
+    <explanation lang="he">int? הוא קיצור של Nullable&lt;int&gt;: מספר int ועוד אפשרות של היעדר ערך. int רגיל לא יכול להיות null.</explanation>
+  </question>
+  <question id="prog_csharp_048" level="2">
+    <prompt lang="he">string? s = null; מה הערך של s ?? "none"?</prompt>
+    <answer correct="true">"none"</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">""</answer>
+    <answer correct="false">חריגה</answer>
+    <explanation lang="he">?? מחזיר את הצד השמאלי אם הוא לא null, ואחרת את הצד הימני. כאן s הוא null, ולכן מתקבל "none".</explanation>
+  </question>
+  <question id="prog_csharp_049" level="2">
+    <prompt lang="he">Person? p = null; מה הערך של p?.Name?</prompt>
+    <answer correct="false">""</answer>
+    <answer correct="false">חריגה</answer>
+    <answer correct="false">"null"</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="he">?. עוצר ומחזיר null כשהצד השמאלי הוא null, במקום לזרוק NullReferenceException.</explanation>
+  </question>
+  <question id="prog_csharp_050" level="2">
+    <prompt lang="he">string s = "hat"; s.Replace("h", "c"); מה הערך של s עכשיו?</prompt>
+    <answer correct="false">"cat"</answer>
+    <answer correct="true">"hat"</answer>
+    <answer correct="false">"chat"</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">מחרוזות הן immutable. Replace מחזירה מחרוזת חדשה, וכאן התוצאה פשוט נזרקת. צריך לכתוב s = s.Replace(...).</explanation>
+  </question>
+  <question id="prog_csharp_051" level="2">
+    <prompt lang="he">מה עושה ה-@ ב-@"C:\temp\new"?</prompt>
+    <answer correct="false">הופך אותה לאינטרפולציה</answer>
+    <answer correct="false">הופך אותה למערך תווים</answer>
+    <answer correct="true">גורם ל-\ להיות תו רגיל</answer>
+    <answer correct="false">הופך אותה לקבוע</answer>
+    <explanation lang="he">במחרוזת verbatim ה-\ הוא סתם תו, כך ש-\t ו-\n אינם רצפי בריחה. מירכאות כותבים כשתי מירכאות.</explanation>
+  </question>
+  <question id="prog_csharp_052" level="2">
+    <prompt lang="he">למה כדאי להשתמש ב-StringBuilder כדי לחבר הרבה חלקי טקסט בלולאה?</prompt>
+    <answer correct="false">הוא ממיין את החלקים</answer>
+    <answer correct="false">הוא נדרש עבור Unicode</answer>
+    <answer correct="false">הוא הופך כל מחרוזת לניתנת לשינוי</answer>
+    <answer correct="true">הוא חוסך מחרוזת חדשה בכל צעד</answer>
+    <explanation lang="he">כל + על string יוצר מחרוזת חדשה ומעתיק את הקודמת. StringBuilder מוסיף לחוצץ אחד, ו-ToString בונה את התוצאה בסוף.</explanation>
+  </question>
+  <question id="prog_csharp_053" level="2">
+    <prompt lang="he">איזו קריאה מוסיפה את 7 לסוף List&lt;int&gt; nums?</prompt>
+    <answer correct="true">nums.Add(7)</answer>
+    <answer correct="false">nums.Push(7)</answer>
+    <answer correct="false">nums.Append(7)</answer>
+    <answer correct="false">nums.Insert(7)</answer>
+    <explanation lang="he">Add מוסיפה לסוף הרשימה עצמה. Append של LINQ מחזירה רצף חדש ולא משנה את nums.</explanation>
+  </question>
+  <question id="prog_csharp_054" level="2">
+    <prompt lang="he">var d = new Dictionary&lt;string, int&gt;(); מה עושה קריאת d["x"] כשהמפתח "x" חסר?</prompt>
+    <answer correct="false">מחזירה 0, ערך ברירת המחדל של int</answer>
+    <answer correct="false">מחזירה null</answer>
+    <answer correct="false">מוסיפה את "x" עם 0</answer>
+    <answer correct="true">זורקת KeyNotFoundException</answer>
+    <explanation lang="he">קריאה של מפתח חסר דרך האינדקסר זורקת חריגה. TryGetValue או ContainsKey בודקים קודם, בלי חריגה.</explanation>
+  </question>
+  <question id="prog_csharp_055" level="2">
+    <prompt lang="he">var s = new HashSet&lt;int&gt; { 1, 2, 2, 3 }; מה הערך של s.Count?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">חריגה</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">HashSet שומר כל ערך פעם אחת בלבד. ה-2 השני לא נוסף, ולכן נשארים 1, 2 ו-3.</explanation>
+  </question>
+  <question id="prog_csharp_056" level="2">
+    <prompt lang="he">מה מחזירה dict.TryGetValue(key, out var v)?</prompt>
+    <answer correct="false">את הערך, או null</answer>
+    <answer correct="true">true אם המפתח נמצא</answer>
+    <answer correct="false">את מספר ההתאמות</answer>
+    <answer correct="false">את המיקום של המפתח</answer>
+    <explanation lang="he">היא מחזירה bool ושמה את הערך ב-v. כך מפתח חסר לא גורם לחריגה, ואין צורך בחיפוש נוסף.</explanation>
+  </question>
+  <question id="prog_csharp_057" level="2">
+    <prompt lang="he">ב-x switch { 1 =&gt; "one", _ =&gt; "other" }, מה המשמעות של _?</prompt>
+    <answer correct="false">רק הערך 0</answer>
+    <answer correct="true">כל ערך אחר</answer>
+    <answer correct="false">רק הערך null</answer>
+    <answer correct="false">שגיאת תחביר</answer>
+    <explanation lang="he">_ הוא תבנית discard שמתאימה לכל ערך. כאן היא תופסת כל מה שאינו 1, כמו default.</explanation>
+  </question>
+  <question id="prog_csharp_058" level="2">
+    <prompt lang="he">מה עושה if (obj is string s)?</prompt>
+    <answer correct="false">ממיר כל obj למחרוזת</answer>
+    <answer correct="true">בודק את הטיפוס, ואם מתאים שם אותו ב-s</answer>
+    <answer correct="false">משווה את obj לטקסט שב-s</answer>
+    <answer correct="false">ממיר את obj ל-string וזורק חריגה אם נכשל</answer>
+    <explanation lang="he">זו תבנית טיפוס: אם obj הוא string, התנאי true והמשתנה s מקבל אותו כ-string. אחרת התנאי false.</explanation>
+  </question>
+  <question id="prog_csharp_059" level="2">
+    <prompt lang="he">המשתנה obj מסוג object מחזיק int. מה מחזיר obj as string?</prompt>
+    <answer correct="true">null</answer>
+    <answer correct="false">חריגה</answer>
+    <answer correct="false">את המספר כטקסט</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <explanation lang="he">as מנסה לבצע את ההמרה ומחזיר null כשהיא נכשלת, במקום לזרוק חריגה כמו cast רגיל.</explanation>
+  </question>
+  <question id="prog_csharp_060" level="2">
+    <prompt lang="he">על מה מצהיר public int Age { get; set; }?</prompt>
+    <answer correct="true">מאפיין אוטומטי (auto-property)</answer>
+    <answer correct="false">שדה ציבורי בשם Age</answer>
+    <answer correct="false">מתודה בשם Age שאין לה גוף</answer>
+    <answer correct="false">קבוע של זמן הקומפילציה בשם Age</answer>
+    <explanation lang="he">הקומפיילר יוצר שדה גיבוי מוסתר ואת ה-get וה-set שלו. מבחוץ זה נראה כמו שדה, אבל זה מאפיין.</explanation>
+  </question>
+  <question id="prog_csharp_061" level="2">
+    <prompt lang="he">איזה שם יש לבנאי של מחלקה ב-C#?</prompt>
+    <answer correct="false">init</answer>
+    <answer correct="false">constructor</answer>
+    <answer correct="false">new</answer>
+    <answer correct="true">השם של המחלקה</answer>
+    <explanation lang="he">בנאי נכתב כמו מתודה בלי טיפוס החזרה, ושמו כשם המחלקה: public Person(string name) { ... }.</explanation>
+  </question>
+  <question id="prog_csharp_062" level="2">
+    <prompt lang="he">מה פירוש static על איבר של מחלקה?</prompt>
+    <answer correct="false">אי אפשר לשנות את הערך שלו אחרי ההצבה</answer>
+    <answer correct="false">הוא private</answer>
+    <answer correct="true">הוא שייך לטיפוס ולא למופע</answer>
+    <answer correct="false">הוא רץ ב-thread אחר</answer>
+    <explanation lang="he">לאיבר static יש עותק אחד לכל הטיפוס, וניגשים אליו דרך שם המחלקה, כמו Math.Max, בלי ליצור מופע.</explanation>
+  </question>
+  <question id="prog_csharp_063" level="2">
+    <prompt lang="he">בהינתן void Greet(string name = "you"), מה הערך של name בקריאה Greet()?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <answer correct="true">"you"</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">לפרמטר אופציונלי יש ערך ברירת מחדל, והוא מקבל אותו כשלא מעבירים ארגומנט.</explanation>
+  </question>
+  <question id="prog_csharp_064" level="2">
+    <prompt lang="he">איזו קריאה משתמשת בארגומנט בעל שם (named argument)?</prompt>
+    <answer correct="false">Greet("Dana")</answer>
+    <answer correct="true">Greet(name: "Dana")</answer>
+    <answer correct="false">Greet(name =&gt; "Dana")</answer>
+    <answer correct="false">Greet(@name "Dana")</answer>
+    <explanation lang="he">שם הפרמטר ואחריו נקודתיים מציינים לאיזה פרמטר הערך שייך. כך אפשר לשנות את הסדר ולדלג על פרמטרים אופציונליים.</explanation>
+  </question>
+  <question id="prog_csharp_065" level="2">
+    <prompt lang="he">איך מצהירים שהמחלקה Dog יורשת מ-Animal?</prompt>
+    <answer correct="true">class Dog : Animal</answer>
+    <answer correct="false">class Dog extends Animal</answer>
+    <answer correct="false">class Dog inherits Animal</answer>
+    <answer correct="false">class Dog &lt; Animal</answer>
+    <explanation lang="he">ב-C# הנקודתיים מציינים ירושה. אותו תחביר משמש גם למימוש ממשקים: class Dog : Animal, IComparable.</explanation>
+  </question>
+  <question id="prog_csharp_066" level="2">
+    <prompt lang="he">מכמה מחלקות בסיס יכולה מחלקה ב-C# לרשת ישירות?</prompt>
+    <answer correct="false">מאף אחת</answer>
+    <answer correct="true">מאחת</answer>
+    <answer correct="false">משתיים</answer>
+    <answer correct="false">מכל מספר</answer>
+    <explanation lang="he">למחלקה יש מחלקת בסיס אחת בלבד, אבל היא יכולה לממש כמה ממשקים שצריך.</explanation>
+  </question>
+  <question id="prog_csharp_067" level="2">
+    <prompt lang="he">מתי רץ בלוק finally?</prompt>
+    <answer correct="true">בין אם נזרקה חריגה ובין אם לא</answer>
+    <answer correct="false">רק אחרי חריגה</answer>
+    <answer correct="false">רק כשה-try הסתיים בלי שום חריגה</answer>
+    <answer correct="false">רק אם catch זורק שוב</answer>
+    <explanation lang="he">finally רץ תמיד ביציאה מה-try, גם אחרי return או חריגה, ולכן משחררים בו משאבים.</explanation>
+  </question>
+  <question id="prog_csharp_068" level="2">
+    <prompt lang="he">Func&lt;int, int&gt; f = x =&gt; x * 2; מה מחזיר f(5)?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">25</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="he">ה-lambda מקבלת x ומחזירה x * 2. Func&lt;int, int&gt; מקבל int ומחזיר int, ולכן f(5) הוא 10.</explanation>
+  </question>
+  <question id="prog_csharp_069" level="2">
+    <prompt lang="he">nums הוא { 1, 2, 3, 4 }. מה מניב nums.Where(n =&gt; n &gt; 2)?</prompt>
+    <answer correct="false">את המספר 3</answer>
+    <answer correct="true">את 3 ו-4</answer>
+    <answer correct="false">מוחק את 1 ו-2 מ-nums</answer>
+    <answer correct="false">את הערך true</answer>
+    <explanation lang="he">Where מחזירה רק את האיברים שעומדים בתנאי, ולא משנה את האוסף המקורי.</explanation>
+  </question>
+  <question id="prog_csharp_070" level="2">
+    <prompt lang="he">אילו ערכים מניב new[] { 1, 2, 3 }.Select(n =&gt; n * n)?</prompt>
+    <answer correct="true">1, 4, 9</answer>
+    <answer correct="false">1, 2, 3</answer>
+    <answer correct="false">2, 4, 6</answer>
+    <answer correct="false">14</answer>
+    <explanation lang="he">Select ממפה כל איבר לערך חדש. כאן כל מספר מוכפל בעצמו.</explanation>
+  </question>
+  <question id="prog_csharp_071" level="2">
+    <prompt lang="he">מה רמת הגישה של איבר במחלקה שהוצהר בלי משנה גישה?</prompt>
+    <answer correct="false">public</answer>
+    <answer correct="false">internal</answer>
+    <answer correct="true">private</answer>
+    <answer correct="false">protected</answer>
+    <explanation lang="he">ב-C# איברי מחלקה הם private כברירת מחדל. מחלקה עליונה עצמה, בלי משנה, היא internal.</explanation>
+  </question>
+  <question id="prog_csharp_072" level="2">
+    <prompt lang="he">מה הערך של (int)3.9?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.9</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">המרה מפורשת מ-double ל-int חותכת את החלק השברי, לכיוון אפס. היא לא מעגלת.</explanation>
+  </question>
+  <question id="prog_csharp_073" level="2">
+    <prompt lang="he">איזו השמה עוברת קומפילציה בלי המרה מפורשת?</prompt>
+    <answer correct="false">int i = 5L;</answer>
+    <answer correct="false">float f = 1.5;</answer>
+    <answer correct="true">long l = 5;</answer>
+    <answer correct="false">byte b = 300;</answer>
+    <explanation lang="he">המרה מ-int ל-long לא מאבדת מידע, ולכן היא implicit. בשאר ההשמות עלול ללכת מידע לאיבוד, והקומפיילר דוחה אותן.</explanation>
+  </question>
+  <question id="prog_csharp_074" level="2">
+    <prompt lang="he">מה מחזירה int.TryParse("abc", out int n)?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">חריגה</answer>
+    <answer correct="false">null</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="he">TryParse מחזירה false לקלט לא תקין במקום לזרוק חריגה, ומציבה 0 ב-n.</explanation>
+  </question>
+  <question id="prog_csharp_075" level="2">
+    <prompt lang="he">מה משווה האופרטור == בין שני משתנים מסוג string?</prompt>
+    <answer correct="false">את הכתובות בזיכרון</answer>
+    <answer correct="false">רק את האורכים</answer>
+    <answer correct="true">את תוכן הטקסט</answer>
+    <answer correct="false">את ה-hash codes</answer>
+    <explanation lang="he">string מגדירה את == כהשוואה של התווים, כך שטקסט זהה נותן true גם כשאלה שני אובייקטים שונים.</explanation>
+  </question>
+  <question id="prog_csharp_076" level="2">
+    <prompt lang="he">מה מכיל new int[3]?</prompt>
+    <answer correct="false">שלושה null</answer>
+    <answer correct="false">כלום, הוא ריק</answer>
+    <answer correct="true">0, 0, 0</answer>
+    <answer correct="false">ערכים אקראיים</answer>
+    <explanation lang="he">מערך חדש מתמלא בערכי ברירת מחדל. עבור int זה 0, ולכן יש בו שלושה אפסים.</explanation>
+  </question>
+  <question id="prog_csharp_077" level="2">
+    <prompt lang="he">ב-Unity, מאיזו מחלקה יורשים רוב הסקריפטים שנכתבים ב-C#?</prompt>
+    <answer correct="false">GameObject</answer>
+    <answer correct="false">UnityEngine.Script</answer>
+    <answer correct="true">MonoBehaviour</answer>
+    <answer correct="false">Scene</answer>
+    <explanation lang="he">סקריפט שיורש מ-MonoBehaviour מוצמד ל-GameObject, ו-Unity קוראת למתודות שלו כמו Start ו-Update.</explanation>
+  </question>
+  <question id="prog_csharp_078" level="2">
+    <prompt lang="he">איזו פקודה מוסיפה לפרויקט את חבילת ה-NuGet בשם Newtonsoft.Json?</prompt>
+    <answer correct="false">dotnet install Newtonsoft.Json</answer>
+    <answer correct="true">dotnet add package Newtonsoft.Json</answer>
+    <answer correct="false">nuget get Newtonsoft.Json</answer>
+    <answer correct="false">dotnet new Newtonsoft.Json</answer>
+    <explanation lang="he">הפקודה מורידה את החבילה מ-NuGet ומוסיפה PackageReference לקובץ ה-.csproj.</explanation>
+  </question>
+  <question id="prog_csharp_079" level="2">
+    <prompt lang="he">int x = 0; מה עושה 10 / x?</prompt>
+    <answer correct="false">מחזיר 0</answer>
+    <answer correct="true">זורק DivideByZeroException</answer>
+    <answer correct="false">מחזיר double.PositiveInfinity</answer>
+    <answer correct="false">מחזיר null</answer>
+    <explanation lang="he">חילוק שלמים באפס זורק DivideByZeroException. ב-double, לעומת זאת, 10.0 / 0 נותן Infinity.</explanation>
+  </question>
+  <question id="prog_csharp_080" level="2">
+    <prompt lang="he">record Point(int X, int Y); מה הערך של new Point(1, 2) == new Point(1, 2)?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">תלוי בזיכרון</answer>
+    <explanation lang="he">records משווים לפי ערך: הקומפיילר יוצר == ו-Equals שמשווים כל מאפיין.</explanation>
+  </question>
+  <question id="prog_csharp_081" level="3">
+    <prompt lang="he">מה מתודה חייבת לעשות עם פרמטר out לפני שהיא חוזרת?</prompt>
+    <answer correct="false">לקרוא אותו קודם</answer>
+    <answer correct="false">להשאיר אותו בלי שינוי</answer>
+    <answer correct="true">להציב בו ערך</answer>
+    <answer correct="false">להפוך אותו לקריאה בלבד</answer>
+    <explanation lang="he">out מעביר משתנה בהפניה לצורך פלט, והקומפיילר דורש להציב בו ערך. ב-ref המשתנה חייב להיות מאותחל כבר לפני הקריאה.</explanation>
+  </question>
+  <question id="prog_csharp_082" level="3">
+    <prompt lang="he">מה פירוש המשנה in על פרמטר?</prompt>
+    <answer correct="false">חובה להציב בו ערך</answer>
+    <answer correct="false">הוא אופציונלי</answer>
+    <answer correct="true">מועבר בהפניה, לקריאה בלבד</answer>
+    <answer correct="false">מועבר כעותק שאפשר לשנות</answer>
+    <explanation lang="he">in מעביר את הארגומנט בהפניה בלי העתקה, והמתודה לא יכולה לשנות אותו. זה שימושי ל-struct גדולים.</explanation>
+  </question>
+  <question id="prog_csharp_083" level="3">
+    <prompt lang="he">p1 הוא record. מה var p2 = p1 with { Age = 31 }; עושה ל-p1?</prompt>
+    <answer correct="false">מציב בו Age = 31</answer>
+    <answer correct="false">הופך אותו ל-null</answer>
+    <answer correct="false">הופך אותו לאותו אובייקט כמו p2</answer>
+    <answer correct="true">כלום, p2 הוא עותק עם שינוי</answer>
+    <explanation lang="he">with יוצר עותק חדש של ה-record עם המאפיינים ששונו, וה-record המקורי נשאר כמו שהיה.</explanation>
+  </question>
+  <question id="prog_csharp_084" level="3">
+    <prompt lang="he">איזה סוג טיפוס מגדיר record struct Point(int X, int Y);?</prompt>
+    <answer correct="false">טיפוס הפניה</answer>
+    <answer correct="false">ממשק</answer>
+    <answer correct="true">טיפוס ערך</answer>
+    <answer correct="false">מחלקה סטטית</answer>
+    <explanation lang="he">record struct הוא struct, ולכן טיפוס ערך, עם שוויון לפי ערך ו-ToString שהקומפיילר יוצר. record לבד הוא מחלקה.</explanation>
+  </question>
+  <question id="prog_csharp_085" level="3">
+    <prompt lang="he">בהינתן public string Name { get; init; }, מתי אפשר להציב ב-Name?</prompt>
+    <answer correct="true">רק בזמן יצירת האובייקט</answer>
+    <answer correct="false">בכל זמן</answer>
+    <answer correct="false">אף פעם, הוא לקריאה בלבד</answer>
+    <answer correct="false">רק מקוד סטטי</answer>
+    <explanation lang="he">init מאפשר הצבה בבנאי או ב-object initializer, כמו new P { Name = "A" }. הצבה מאוחרת יותר לא עוברת קומפילציה.</explanation>
+  </question>
+  <question id="prog_csharp_086" level="3">
+    <prompt lang="he">ב-Person יש public required string Name { get; set; }. מה גורם new Person() בלי Name?</prompt>
+    <answer correct="false">Name מקבל null</answer>
+    <answer correct="false">חריגה בזמן ריצה</answer>
+    <answer correct="false">רק אזהרה</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">חובה להציב איבר required ב-object initializer, כמו new Person { Name = "Ada" }, אחרת הקוד לא עובר קומפילציה.</explanation>
+  </question>
+  <question id="prog_csharp_087" level="3">
+    <prompt lang="he">על מה מצהיר class Greeter(string name) { ... } ב-C# 12?</prompt>
+    <answer correct="false">על record שיש לו מאפיין ציבורי בשם name</answer>
+    <answer correct="true">על מחלקה עם primary constructor</answer>
+    <answer correct="false">על מחלקה גנרית</answer>
+    <answer correct="false">על מתודה בשם Greeter</answer>
+    <explanation lang="he">primary constructors (מ-C# 12) מגדירים פרמטרים על המחלקה עצמה, ואפשר להשתמש ב-name בכל גוף המחלקה.</explanation>
+  </question>
+  <question id="prog_csharp_088" level="3">
+    <prompt lang="he">איזו טענה על שדות const ו-readonly נכונה?</prompt>
+    <answer correct="false">אפשר להציב ב-const בתוך בנאי</answer>
+    <answer correct="false">readonly חייב להיות ליטרל</answer>
+    <answer correct="false">רק const עובד עם int</answer>
+    <answer correct="true">אפשר להציב ב-readonly בתוך בנאי</answer>
+    <explanation lang="he">const הוא קבוע של זמן קומפילציה. שדה readonly מוצב בהצהרה או בבנאי, גם מנתונים שידועים רק בזמן ריצה.</explanation>
+  </question>
+  <question id="prog_csharp_089" level="3">
+    <prompt lang="he">B : A דורסת (override) את M() הווירטואלית ומחזירה "B" במקום "A". A x = new B(); מה מחזיר x.M()?</prompt>
+    <answer correct="false">"A"</answer>
+    <answer correct="true">"B"</answer>
+    <answer correct="false">"AB"</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">override מחליף את המתודה הווירטואלית, ולכן הקריאה נקבעת לפי הטיפוס בזמן ריצה, B, ולא לפי טיפוס המשתנה A.</explanation>
+  </question>
+  <question id="prog_csharp_090" level="3">
+    <prompt lang="he">M() של A מחזירה "A". B מסתירה אותה עם public new string M() =&gt; "B". מה מחזיר ((A)new B()).M()?</prompt>
+    <answer correct="false">"B"</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">"A"</answer>
+    <answer correct="false">"A" ואז "B"</answer>
+    <explanation lang="he">new מסתיר את המתודה ולא דורס אותה. קריאה דרך הפניה מטיפוס A מגיעה ל-M() של A.</explanation>
+  </question>
+  <question id="prog_csharp_091" level="3">
+    <prompt lang="he">Shape היא מחלקה abstract. מה קורה בשורה new Shape()?</prompt>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">חריגה בזמן ריצה</answer>
+    <answer correct="false">נוצר Shape ריק</answer>
+    <answer correct="false">מוחזר null</answer>
+    <explanation lang="he">אי אפשר ליצור מופע של מחלקה מופשטת. יוצרים מופע של מחלקה יורשת שמממשת את האיברים המופשטים.</explanation>
+  </question>
+  <question id="prog_csharp_092" level="3">
+    <prompt lang="he">מה עושה השורה namespace MyApp.Data; (עם נקודה-פסיק)?</prompt>
+    <answer correct="false">מייבאת את MyApp.Data</answer>
+    <answer correct="false">יוצרת alias בשם Data</answer>
+    <answer correct="true">שמה את כל הקובץ ב-namespace הזה</answer>
+    <answer correct="false">זו שגיאת תחביר</answer>
+    <explanation lang="he">file-scoped namespace (מ-C# 10) חל על כל הטיפוסים בקובץ וחוסך זוג סוגריים ורמת הזחה אחת.</explanation>
+  </question>
+  <question id="prog_csharp_093" level="3">
+    <prompt lang="he">בהינתן int Sum(params int[] n), מה מקבל n בקריאה Sum() בלי ארגומנטים?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">מערך עם 0 אחד</answer>
+    <answer correct="true">מערך ריק</answer>
+    <explanation lang="he">params אוסף את הארגומנטים למערך. כשאין ארגומנטים, n הוא מערך ריק ולא null.</explanation>
+  </question>
+  <question id="prog_csharp_094" level="3">
+    <prompt lang="he">מה יכולה מתודה בממשק לכלול מאז C# 8, שלא יכלה קודם?</prompt>
+    <answer correct="true">גוף (מימוש ברירת מחדל)</answer>
+    <answer correct="false">שדות של מופע ששומרים מצב</answer>
+    <answer correct="false">בנאי</answer>
+    <answer correct="false">finalizer</answer>
+    <explanation lang="he">default interface methods מאפשרים להוסיף לממשק קיים מתודה עם מימוש, בלי לשבור מחלקות שכבר מממשות אותו.</explanation>
+  </question>
+  <question id="prog_csharp_095" level="3">
+    <prompt lang="he">מה דורש where T : new() מהטיפוס T?</prompt>
+    <answer correct="true">בנאי ציבורי בלי פרמטרים</answer>
+    <answer correct="false">ש-T יהיה struct</answer>
+    <answer correct="false">ש-T יהיה מחלקה חדשה</answer>
+    <answer correct="false">ש-T לא יהיה null</answer>
+    <explanation lang="he">האילוץ מאפשר לכתוב new T() בתוך הקוד הגנרי, ולכן ל-T חייב להיות בנאי public בלי פרמטרים.</explanation>
+  </question>
+  <question id="prog_csharp_096" level="3">
+    <prompt lang="he">ב-Func&lt;string, int, bool&gt;, איזה טיפוס הוא טיפוס ההחזרה?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">int</answer>
+    <answer correct="false">אין, Func מחזיר void</answer>
+    <answer correct="true">bool</answer>
+    <explanation lang="he">ב-Func, הארגומנט הגנרי האחרון הוא טיפוס ההחזרה. delegate שלא מחזיר ערך הוא Action, למשל Action&lt;string&gt;.</explanation>
+  </question>
+  <question id="prog_csharp_097" level="3">
+    <prompt lang="he">מה עושה sealed על מחלקה?</prompt>
+    <answer correct="false">הופך את כל האיברים ל-private</answer>
+    <answer correct="false">הופך אותה ל-immutable</answer>
+    <answer correct="true">מונע ממחלקות אחרות לרשת ממנה</answer>
+    <answer correct="false">מונע יצירת מופעים</answer>
+    <explanation lang="he">אי אפשר לרשת ממחלקה sealed, כמו string. על מתודה, sealed override מונע דריסה נוספת במחלקות יורשות.</explanation>
+  </question>
+  <question id="prog_csharp_098" level="3">
+    <prompt lang="he">מה מוסיפה מילת המפתח event לשדה delegate?</prompt>
+    <answer correct="false">הוא רץ באופן אסינכרוני</answer>
+    <answer correct="true">קוד חיצוני יכול רק להירשם ולבטל רישום</answer>
+    <answer correct="false">הוא מחזיק handler אחד בלבד</answer>
+    <answer correct="false">הוא הופך ל-static</answer>
+    <explanation lang="he">רק המחלקה שמצהירה על event יכולה להפעיל או לאפס אותו. קוד אחר יכול רק להירשם (+=) ולבטל רישום (-=).</explanation>
+  </question>
+  <question id="prog_csharp_099" level="3">
+    <prompt lang="he">var list = new List&lt;int&gt; { 1, 2 }; var q = list.Where(n =&gt; n &gt; 0); list.Add(3); מה מחזיר q.Count()?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">חריגה</answer>
+    <explanation lang="he">Where רצה בעצלות (deferred): q מחושב רק כש-Count() עובר עליו, אחרי שה-3 כבר נוסף. ToList() היה מקבע את התוצאה.</explanation>
+  </question>
+  <question id="prog_csharp_100" level="3">
+    <prompt lang="he">לאיזה פורמט הקומפיילר של C# מתרגם את קוד המקור?</prompt>
+    <answer correct="true">Intermediate Language (IL)</answer>
+    <answer correct="false">קוד מכונה ישיר למעבד אחד מסוים</answer>
+    <answer correct="false">JavaScript</answer>
+    <answer correct="false">Java bytecode</answer>
+    <explanation lang="he">הקומפיילר יוצר IL ומטא-דאטה בקובץ .dll. בזמן ריצה ה-JIT של ה-CLR מתרגם את ה-IL לקוד מכונה.</explanation>
+  </question>
+  <question id="prog_csharp_101" level="3">
+    <prompt lang="he">מה מחזיר new[] { 1, 2, 3, 4, 5 }.GroupBy(n =&gt; n % 2).Count()?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">GroupBy יוצר קבוצה לכל מפתח שונה. n % 2 נותן רק 0 או 1, ולכן יש שתי קבוצות: זוגיים ואי-זוגיים.</explanation>
+  </question>
+  <question id="prog_csharp_102" level="3">
+    <prompt lang="he">מה מחזירה FirstOrDefault() על List&lt;int&gt; ריקה?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">InvalidOperationException</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="he">FirstOrDefault מחזירה default(int), כלומר 0. First() הייתה זורקת InvalidOperationException על רשימה ריקה.</explanation>
+  </question>
+  <question id="prog_csharp_103" level="3">
+    <prompt lang="he">איזה מהבאים הוא תחביר שאילתה (query syntax) תקין של LINQ?</prompt>
+    <answer correct="true">from n in nums where n &gt; 2 select n</answer>
+    <answer correct="false">select n from nums where n &gt; 2</answer>
+    <answer correct="false">nums select n where n &gt; 2</answer>
+    <answer correct="false">for n in nums where n &gt; 2 select n</answer>
+    <explanation lang="he">שאילתה מתחילה ב-from ומסתיימת ב-select או ב-group. הקומפיילר מתרגם אותה לקריאות Where ו-Select.</explanation>
+  </question>
+  <question id="prog_csharp_104" level="3">
+    <prompt lang="he">בתוך catch (Exception ex), למה throw; עדיף בדרך כלל על throw ex;?</prompt>
+    <answer correct="false">הוא קצר יותר לכתיבה</answer>
+    <answer correct="true">הוא שומר על ה-stack trace המקורי</answer>
+    <answer correct="false">הוא בולע את החריגה</answer>
+    <answer correct="false">הוא יוצר חריגה חדשה</answer>
+    <explanation lang="he">throw ex; מאפס את ה-stack trace לשורה הנוכחית, ומקור הבעיה הולך לאיבוד. throw; זורק שוב את אותה חריגה כמו שהיא.</explanation>
+  </question>
+  <question id="prog_csharp_105" level="3">
+    <prompt lang="he">מה עושה catch (IOException e) when (e.Message.Contains("disk"))?</prompt>
+    <answer correct="false">תופס כל IOException</answer>
+    <answer correct="true">תופס רק אם התנאי true</answer>
+    <answer correct="false">בודק את התנאי אחרי ה-catch</answer>
+    <answer correct="false">לא עובר קומפילציה</answer>
+    <explanation lang="he">זהו exception filter: ה-catch נכנס לפעולה רק כשהטיפוס מתאים והתנאי true. אחרת החריגה ממשיכה הלאה.</explanation>
+  </question>
+  <question id="prog_csharp_106" level="3">
+    <prompt lang="he">מה מבטיח using (var f = File.OpenRead(path)) { ... }?</prompt>
+    <answer correct="false">שכל הקובץ ייקרא</answer>
+    <answer correct="true">ש-f.Dispose() ירוץ בסוף הבלוק</answer>
+    <answer correct="false">שהקובץ יימחק מהדיסק כשהבלוק מסתיים</answer>
+    <answer correct="false">שהקובץ יישמר בזיכרון</answer>
+    <explanation lang="he">using קורא ל-Dispose בתוך finally מוסתר, גם אם נזרקת חריגה, כך שהקובץ משתחרר תמיד.</explanation>
+  </question>
+  <question id="prog_csharp_107" level="3">
+    <prompt lang="he">מתי משתחרר f אחרי using var f = File.OpenRead(path); בתוך מתודה?</prompt>
+    <answer correct="false">מיד אחרי השורה הזו</answer>
+    <answer correct="false">כשה-GC רץ</answer>
+    <answer correct="false">אף פעם באופן אוטומטי</answer>
+    <answer correct="true">בסוף הבלוק שמכיל אותו</answer>
+    <explanation lang="he">using declaration (מ-C# 8) קורא ל-Dispose כשהמשתנה יוצא מה-scope, כלומר בסוף הבלוק, בלי סוגריים נוספים.</explanation>
+  </question>
+  <question id="prog_csharp_108" level="3">
+    <prompt lang="he">מה עושה await בתוך מתודה async?</prompt>
+    <answer correct="false">חוסם את ה-thread עד הסיום</answer>
+    <answer correct="true">משהה את המתודה בלי לחסום את ה-thread</answer>
+    <answer correct="false">מעביר את כל ההמשך של המתודה ל-thread חדש</answer>
+    <answer correct="false">מבטל את ה-Task</answer>
+    <explanation lang="he">await משחרר את ה-thread בזמן שה-Task רץ, וממשיך את המתודה מאותה נקודה כשה-Task מסתיים.</explanation>
+  </question>
+  <question id="prog_csharp_109" level="3">
+    <prompt lang="he">למה כדאי להימנע מ-async void, חוץ מאשר ב-event handlers?</prompt>
+    <answer correct="true">אי אפשר להמתין לה ולתפוס את חריגותיה</answer>
+    <answer correct="false">היא תמיד רצה לאט יותר מ-async Task</answer>
+    <answer correct="false">אסור להשתמש בה ב-await</answer>
+    <answer correct="false">היא מחזירה null במקום Task שכבר הסתיים</answer>
+    <explanation lang="he">אין Task להחזיר, ולכן הקורא לא יודע מתי היא נגמרת, וחריגה בה עלולה להפיל את התהליך. עדיף async Task.</explanation>
+  </question>
+  <question id="prog_csharp_110" level="3">
+    <prompt lang="he">בתוך מחלקה סטטית, איזו הצהרה יוצרת extension method ל-string?</prompt>
+    <answer correct="true">static int Words(this string s)</answer>
+    <answer correct="false">int Words(extends string s)</answer>
+    <answer correct="false">static int string.Words()</answer>
+    <answer correct="false">int Words(ref string s)</answer>
+    <explanation lang="he">המילה this לפני הפרמטר הראשון הופכת מתודה סטטית ל-extension method, ואז אפשר לכתוב "a b".Words().</explanation>
+  </question>
+  <question id="prog_csharp_111" level="3">
+    <prompt lang="he">מה בודק p is { Age: &gt;= 18 }?</prompt>
+    <answer correct="false">ש-p הוא מספר של 18 ומעלה</answer>
+    <answer correct="false">ש-p.Age שווה בדיוק 18</answer>
+    <answer correct="true">ש-p אינו null ו-p.Age הוא 18 לפחות</answer>
+    <answer correct="false">של-p יש מאפיין בשם Age</answer>
+    <explanation lang="he">זו תבנית מאפיין (property pattern): היא נכשלת על null, ובודקת את Age בעזרת תבנית יחסית (relational pattern).</explanation>
+  </question>
+  <question id="prog_csharp_112" level="3">
+    <prompt lang="he">מה מחזיר n switch { &lt; 0 =&gt; "neg", 0 =&gt; "zero", _ =&gt; "pos" } כאשר n = 0?</prompt>
+    <answer correct="true">"zero"</answer>
+    <answer correct="false">"neg"</answer>
+    <answer correct="false">"pos"</answer>
+    <answer correct="false">חריגה</answer>
+    <explanation lang="he">התבניות נבדקות לפי הסדר. 0 לא עומד ב-&lt; 0, אבל מתאים לתבנית הקבועה 0, ולכן מוחזר "zero".</explanation>
+  </question>
+  <question id="prog_csharp_113" level="3">
+    <prompt lang="he">איזה מערך מתאים לתבנית הרשימה [1, ..]?</prompt>
+    <answer correct="false">[0, 1]</answer>
+    <answer correct="false">[]</answer>
+    <answer correct="true">[1, 5, 9]</answer>
+    <answer correct="false">[2, 1]</answer>
+    <explanation lang="he">[1, ..] מתאים לרצף שהאיבר הראשון בו הוא 1, ואחריו כל מספר של איברים (ה-slice ..).</explanation>
+  </question>
+  <question id="prog_csharp_114" level="3">
+    <prompt lang="he">int[] a = [1, 2]; int[] b = [..a, 3]; מה יש ב-b?</prompt>
+    <answer correct="false">[[1, 2], 3]</answer>
+    <answer correct="false">[3, 1, 2]</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">[1, 2, 3]</answer>
+    <explanation lang="he">ה-spread element .. פורס את האיברים של a בתוך ה-collection expression, ואחריהם מגיע 3.</explanation>
+  </question>
+  <question id="prog_csharp_115" level="3">
+    <prompt lang="he">string? s = null; s ??= "x"; s ??= "y"; מה הערך של s?</prompt>
+    <answer correct="false">"y"</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">"xy"</answer>
+    <answer correct="true">"x"</answer>
+    <explanation lang="he">??= מציב רק כשהמשתנה null. ההצבה הראשונה מציבה "x", והשנייה לא עושה כלום כי s כבר לא null.</explanation>
+  </question>
+  <question id="prog_csharp_116" level="3">
+    <prompt lang="he">מה עושה ה-! ב-name!.Length בזמן ריצה?</prompt>
+    <answer correct="true">כלום, הוא רק משתיק אזהרה</answer>
+    <answer correct="false">מוסיף בדיקת null שזורקת</answer>
+    <answer correct="false">מחזיר 0 כש-name הוא null</answer>
+    <answer correct="false">מבצע שלילה לוגית על name</answer>
+    <explanation lang="he">! הוא null-forgiving operator: הוא אומר לקומפיילר ש-name אינו null ולא מייצר קוד. על null עדיין תיזרק NullReferenceException.</explanation>
+  </question>
+  <question id="prog_csharp_117" level="3">
+    <prompt lang="he">int x = int.MaxValue; x++; מה הערך של x בהגדרות ברירת המחדל?</prompt>
+    <answer correct="false">int.MaxValue</answer>
+    <answer correct="false">OverflowException</answer>
+    <answer correct="true">int.MinValue</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">כברירת מחדל חשבון שלמים הוא unchecked, ולכן הערך מתגלגל ל-int.MinValue, כלומר מינוס 2147483648.</explanation>
+  </question>
+  <question id="prog_csharp_118" level="3">
+    <prompt lang="he">x שווה int.MaxValue. מה עושה checked(x + 1)?</prompt>
+    <answer correct="false">מחזיר int.MinValue אחרי גלישה</answer>
+    <answer correct="true">זורק OverflowException</answer>
+    <answer correct="false">מחזיר int.MaxValue</answer>
+    <answer correct="false">מחזיר 0</answer>
+    <explanation lang="he">בהקשר checked, גלישה בחשבון שלמים זורקת OverflowException במקום להתגלגל בשקט.</explanation>
+  </question>
+  <question id="prog_csharp_119" level="3">
+    <prompt lang="he">איזו שורה גורמת ל-boxing?</prompt>
+    <answer correct="false">int a = 5;</answer>
+    <answer correct="true">object o = 5;</answer>
+    <answer correct="false">long l = 5;</answer>
+    <answer correct="false">var s = "5";</answer>
+    <explanation lang="he">boxing עוטף ערך של טיפוס ערך באובייקט על ה-heap, כשמציבים אותו במשתנה מסוג object או ממשק.</explanation>
+  </question>
+  <question id="prog_csharp_120" level="3">
+    <prompt lang="he">מה היתרון העיקרי של raw string literal כמו """...""" (מ-C# 11)?</prompt>
+    <answer correct="false">הוא נשמר כבתים</answer>
+    <answer correct="false">הוא מהיר יותר בזמן ריצה</answer>
+    <answer correct="false">הוא תמיד עם אינטרפולציה</answer>
+    <answer correct="true">אין צורך לברוח ממירכאות ומ-\</answer>
+    <explanation lang="he">ב-raw string אפשר לכתוב JSON, regex או נתיבים כמו שהם. הוא מתחיל ונגמר בשלוש מירכאות לפחות.</explanation>
+  </question>
+  <question id="prog_csharp_121" level="4">
+    <prompt lang="he">ב-ASP.NET Core, באיזו תדירות נוצר שירות שנרשם עם AddScoped?</prompt>
+    <answer correct="false">פעם אחת לכל האפליקציה</answer>
+    <answer correct="false">בכל פעם שמבקשים אותו</answer>
+    <answer correct="true">פעם אחת לכל בקשת HTTP</answer>
+    <answer correct="false">פעם אחת לכל thread</answer>
+    <explanation lang="he">Scoped נוצר פעם אחת לכל scope, ובאפליקציית web זו בקשה אחת. Singleton נוצר פעם אחת, ו-Transient בכל פעם שמבקשים אותו.</explanation>
+  </question>
+  <question id="prog_csharp_122" level="4">
+    <prompt lang="he">ב-minimal API של ASP.NET Core, איזו שורה עונה ל-GET / עם Hello?</prompt>
+    <answer correct="false">app.Get("/", "Hello");</answer>
+    <answer correct="true">app.MapGet("/", () =&gt; "Hello");</answer>
+    <answer correct="false">app.Route("GET /", "Hello");</answer>
+    <answer correct="false">app.UseGet(() =&gt; "Hello");</answer>
+    <explanation lang="he">MapGet ממפה נתיב ופועל HTTP ל-delegate. הערך שה-lambda מחזירה נשלח כגוף התגובה.</explanation>
+  </question>
+  <question id="prog_csharp_123" level="4">
+    <prompt lang="he">ב-EF Core, מה מייצג מאפיין DbSet&lt;Product&gt; ב-DbContext?</prompt>
+    <answer correct="true">טבלת מוצרים לשאילתות ולשמירה</answer>
+    <answer correct="false">שורה אחת של מוצר</answer>
+    <answer correct="false">מחרוזת חיבור למסד הנתונים</answer>
+    <answer correct="false">סקריפט migration</answer>
+    <explanation lang="he">DbSet&lt;T&gt; מייצג את אוסף הישויות, בדרך כלל טבלה. שאילתות LINQ עליו מתורגמות ל-SQL.</explanation>
+  </question>
+  <question id="prog_csharp_124" level="4">
+    <prompt lang="he">ב-EF Core, מתי ישויות שנוספו או שונו נכתבות למסד הנתונים?</prompt>
+    <answer correct="false">מיד כשקוראים ל-Add()</answer>
+    <answer correct="false">כשה-DbContext נוצר</answer>
+    <answer correct="false">כשה-GC רץ</answer>
+    <answer correct="true">כשקוראים ל-SaveChanges()</answer>
+    <explanation lang="he">ה-DbContext עוקב אחרי השינויים בזיכרון. SaveChanges שולח את כולם למסד, בדרך כלל בטרנזקציה אחת.</explanation>
+  </question>
+  <question id="prog_csharp_125" level="4">
+    <prompt lang="he">string a = "hi"; string b = "hi"; מה מחזיר object.ReferenceEquals(a, b)?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">משתנה מהרצה להרצה</answer>
+    <explanation lang="he">ליטרלים זהים באותו assembly עוברים interning, ולכן שני המשתנים מפנים לאותו מופע של string.</explanation>
+  </question>
+  <question id="prog_csharp_126" level="4">
+    <prompt lang="he">for (int i = 0; i &lt; 3; i++) acts.Add(() =&gt; Console.Write(i)); ואז מריצים את כל acts. מה מודפס?</prompt>
+    <answer correct="false">012</answer>
+    <answer correct="false">000</answer>
+    <answer correct="true">333</answer>
+    <answer correct="false">222</answer>
+    <explanation lang="he">כל ה-lambdas לוכדות את אותו משתנה i, שערכו 3 כשהן רצות. ב-foreach כל סיבוב מקבל משתנה חדש, ושם היה מודפס 012.</explanation>
+  </question>
+  <question id="prog_csharp_127" level="4">
+    <prompt lang="he">int i = 5; object o = i; i = 6; מה ידפיס Console.WriteLine(o)?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">boxing מעתיק את הערך לאובייקט חדש. שינוי של i אחר כך לא נוגע בעותק שבתוך o.</explanation>
+  </question>
+  <question id="prog_csharp_128" level="4">
+    <prompt lang="he">object o = 5; מה עושה long l = (long)o;?</prompt>
+    <answer correct="true">זורק InvalidCastException</answer>
+    <answer correct="false">ממיר את הערך ומציב את 5 ב-l</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">מציב 0 ב-l</answer>
+    <explanation lang="he">unboxing מותר רק לטיפוס המדויק שנארז. (long)(int)o עובד: קודם unboxing ל-int, ואחר כך המרה ל-long.</explanation>
+  </question>
+  <question id="prog_csharp_129" level="4">
+    <prompt lang="he">object a = 5, b = 5; מה הערך של a == b?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">חריגה</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="he">== על object משווה הפניות, וכל 5 נארז לאובייקט נפרד. a.Equals(b) היה מחזיר true.</explanation>
+  </question>
+  <question id="prog_csharp_130" level="4">
+    <prompt lang="he">record Person(string Name, int Age); מה מחזיר new Person("Ann", 30).ToString()?</prompt>
+    <answer correct="false">Person</answer>
+    <answer correct="true">Person { Name = Ann, Age = 30 }</answer>
+    <answer correct="false">Person(Ann, 30)</answer>
+    <answer correct="false">{ "Name": "Ann", "Age": 30 }</answer>
+    <explanation lang="he">הקומפיילר יוצר ל-record מתודת ToString שמציגה את שם הטיפוס ואת כל המאפיינים הציבוריים עם הערכים שלהם.</explanation>
+  </question>
+  <question id="prog_csharp_131" level="4">
+    <prompt lang="he">record R(int[] Data); מה הערך של new R([1]) == new R([1])?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">חריגה</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="he">שוויון של record משווה כל איבר עם Equals, ומערכים משווים לפי הפניה. שני מערכים נפרדים אינם שווים.</explanation>
+  </question>
+  <question id="prog_csharp_132" level="4">
+    <prompt lang="he">עבור record R(List&lt;int&gt; Items): var b = a with { }; b.Items.Add(1); מה קורה ל-a.Items?</prompt>
+    <answer correct="false">כלום, with יוצר עותק עמוק</answer>
+    <answer correct="false">שגיאת קומפילציה, Items הוא init</answer>
+    <answer correct="true">גם בה מופיע ה-1 החדש</answer>
+    <answer correct="false">היא מתרוקנת</answer>
+    <explanation lang="he">with יוצר עותק רדוד: ההפניה לרשימה מועתקת, ולכן a ו-b חולקים את אותה List.</explanation>
+  </question>
+  <question id="prog_csharp_133" level="4">
+    <prompt lang="he">עבור record struct P(int X, int Y), האם p.X = 5; עובר קומפילציה?</prompt>
+    <answer correct="false">לא, record struct הוא immutable</answer>
+    <answer correct="true">כן, למאפיינים שלו יש set</answer>
+    <answer correct="false">רק עם with</answer>
+    <answer correct="false">רק בתוך ה-struct</answer>
+    <explanation lang="he">ב-record struct פוזיציוני המאפיינים הם get; set;. כדי לקבל מאפייני init בלבד כותבים readonly record struct.</explanation>
+  </question>
+  <question id="prog_csharp_134" level="4">
+    <prompt lang="he">class Person(string name) { } var p = new Person("Ann"); האם p.name עובר קומפילציה?</prompt>
+    <answer correct="false">כן, name הופך למאפיין ציבורי</answer>
+    <answer correct="true">לא, name הוא רק פרמטר שזמין במחלקה</answer>
+    <answer correct="false">כן, כשדה לקריאה בלבד</answer>
+    <answer correct="false">רק עם מילת המפתח init</answer>
+    <explanation lang="he">בניגוד ל-record, פרמטרים של primary constructor במחלקה לא יוצרים איברים ציבוריים. הם נלכדים רק אם גוף המחלקה משתמש בהם.</explanation>
+  </question>
+  <question id="prog_csharp_135" level="4">
+    <prompt lang="he">ב-C# 12, מה קורה בשורה var nums = [1, 2, 3];?</prompt>
+    <answer correct="false">nums הוא int[]</answer>
+    <answer correct="false">nums הוא List&lt;int&gt;, טיפוס ברירת המחדל</answer>
+    <answer correct="false">nums הוא Span&lt;int&gt;</answer>
+    <answer correct="true">שגיאת קומפילציה: אין טיפוס יעד</answer>
+    <explanation lang="he">ל-collection expression אין טיפוס טבעי, והוא צריך טיפוס יעד, כמו int[] nums = [1, 2, 3];. עם var אין לו כזה.</explanation>
+  </question>
+  <question id="prog_csharp_136" level="4">
+    <prompt lang="he">List&lt;Point&gt; pts מחזיקה struct בשם Point שאפשר לשנות. מה עושה pts[0].X = 5;?</prompt>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">משנה את הנקודה הראשונה</answer>
+    <answer correct="false">משנה עותק בשקט</answer>
+    <answer correct="false">זורק חריגה</answer>
+    <explanation lang="he">האינדקסר מחזיר עותק של ה-struct, ולכן הקומפיילר אוסר לשנות אותו (CS1612). באיבר של מערך, arr[0].X = 5 עובד.</explanation>
+  </question>
+  <question id="prog_csharp_137" level="4">
+    <prompt lang="he">מה קורה כשקוראים ל-list.Add() בתוך foreach (var x in list)?</prompt>
+    <answer correct="false">האיבר החדש מדולג</answer>
+    <answer correct="true">InvalidOperationException</answer>
+    <answer correct="false">הלולאה לא נגמרת לעולם</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">List&lt;T&gt; מזהה את השינוי בצעד הבא של הלולאה וזורקת InvalidOperationException: Collection was modified.</explanation>
+  </question>
+  <question id="prog_csharp_138" level="4">
+    <prompt lang="he">מלבד המחלקה עצמה, מי יכול לגשת לאיבר private protected?</prompt>
+    <answer correct="false">כל מחלקה באותו assembly</answer>
+    <answer correct="false">מחלקות יורשות בכל assembly</answer>
+    <answer correct="true">מחלקות יורשות באותו assembly</answer>
+    <answer correct="false">אף מחלקה אחרת</answer>
+    <explanation lang="he">private protected דורש את שני התנאים: מחלקה יורשת וגם אותו assembly. ב-protected internal מספיק אחד מהם.</explanation>
+  </question>
+  <question id="prog_csharp_139" level="4">
+    <prompt lang="he">מה פירוש המשנה file על טיפוס (מ-C# 11)?</prompt>
+    <answer correct="false">הטיפוס נשמר לדיסק</answer>
+    <answer correct="false">הטיפוס קורא מקובץ</answer>
+    <answer correct="true">הטיפוס גלוי רק בקובץ המקור שלו</answer>
+    <answer correct="false">הטיפוס גלוי רק בתיקייה שלו</answer>
+    <explanation lang="he">טיפוס file גלוי רק בקובץ שבו הוא מוגדר. כך מחוללי קוד (source generators) יכולים ליצור עזרים בלי התנגשויות שמות.</explanation>
+  </question>
+  <question id="prog_csharp_140" level="4">
+    <prompt lang="he">לממשק I יש מתודת default בשם Hi(). המחלקה C : I לא מגדירה Hi. האם new C().Hi() עובר קומפילציה?</prompt>
+    <answer correct="false">כן, C יורשת את Hi</answer>
+    <answer correct="false">כן, אבל זה זורק בזמן ריצה</answer>
+    <answer correct="true">לא, קוראים לה דרך I, כמו ((I)c).Hi()</answer>
+    <answer correct="false">לא, C חייבת לממש את Hi</answer>
+    <explanation lang="he">איברי ממשק עם מימוש ברירת מחדל לא עוברים בירושה למחלקה. אפשר להגיע אליהם רק דרך טיפוס הממשק.</explanation>
+  </question>
+  <question id="prog_csharp_141" level="4">
+    <prompt lang="he">אפליקציית קונסול חדשה ב-.NET 8 משתמשת ב-Console בלי using System;. למה זה עובר קומפילציה?</prompt>
+    <answer correct="false">C# תמיד מייבאת את System</answer>
+    <answer correct="true">ה-SDK מוסיף global using מובלעים</answer>
+    <answer correct="false">Console היא מילת מפתח</answer>
+    <answer correct="false">top-level statements מייבאים הכול</answer>
+    <explanation lang="he">עם &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;, ה-SDK מוסיף global using ל-System ולעוד namespaces נפוצים.</explanation>
+  </question>
+  <question id="prog_csharp_142" level="4">
+    <prompt lang="he">למה אי אפשר להגדיר Span&lt;int&gt; כשדה של מחלקה?</prompt>
+    <answer correct="true">הוא ref struct, שחי רק על ה-stack</answer>
+    <answer correct="false">הוא גדול מדי מכדי להיות שדה של מחלקה</answer>
+    <answer correct="false">הוא immutable</answer>
+    <answer correct="false">הוא לא יכול להכיל int</answer>
+    <explanation lang="he">Span&lt;T&gt; הוא תצוגה על זיכרון שמאפשרת חיתוך בלי העתקה. כ-ref struct אסור לו להגיע ל-heap, ולכן הוא לא יכול להיות שדה במחלקה.</explanation>
+  </question>
+  <question id="prog_csharp_143" level="4">
+    <prompt lang="he">מהי local function?</prompt>
+    <answer correct="true">מתודה שמוגדרת בתוך מתודה אחרת</answer>
+    <answer correct="false">מתודה באותו קובץ</answer>
+    <answer correct="false">מתודה private static</answer>
+    <answer correct="false">lambda ששמורה בשדה private static</answer>
+    <explanation lang="he">local function מוגדרת בתוך מתודה, זמינה רק בה ויכולה להשתמש במשתנים המקומיים שלה. היא נוחה לעזרים קטנים ולרקורסיה.</explanation>
+  </question>
+  <question id="prog_csharp_144" level="4">
+    <prompt lang="he">איזו מהבאות היא הגדרה של expression-bodied member?</prompt>
+    <answer correct="false">int Sq(int x) { x * x }</answer>
+    <answer correct="true">int Sq(int x) =&gt; x * x;</answer>
+    <answer correct="false">int Sq(int x) -&gt; x * x;</answer>
+    <answer correct="false">int Sq(int x) = x * x;</answer>
+    <explanation lang="he">=&gt; ואחריו ביטוי אחד מחליף גוף עם return. אותו תחביר עובד גם במאפיינים, כמו public int Area =&gt; W * H;.</explanation>
+  </question>
+  <question id="prog_csharp_145" level="4">
+    <prompt lang="he">איזו השמה של טיפוסים גנריים עוברת קומפילציה?</prompt>
+    <answer correct="false">List&lt;object&gt; a = new List&lt;string&gt;();</answer>
+    <answer correct="false">List&lt;string&gt; b = new List&lt;object&gt;();</answer>
+    <answer correct="true">IEnumerable&lt;object&gt; c = new List&lt;string&gt;();</answer>
+    <answer correct="false">IList&lt;object&gt; d = new List&lt;string&gt;();</answer>
+    <explanation lang="he">IEnumerable&lt;out T&gt; הוא covariant, ולכן רצף של מחרוזות הוא גם רצף של אובייקטים. List&lt;T&gt; ו-IList&lt;T&gt; הם invariant.</explanation>
+  </question>
+  <question id="prog_csharp_146" level="4">
+    <prompt lang="he">מה קורה אם catch (Exception) מופיע לפני catch (IOException) באותו try?</prompt>
+    <answer correct="false">IOException עדיין נתפסת ראשונה</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">הבלוק של IOException לא ירוץ, בשקט</answer>
+    <answer correct="false">שני הבלוקים רצים</answer>
+    <explanation lang="he">ה-catch השני לעולם לא יוכל לרוץ, ולכן הקומפיילר מדווח על שגיאה (CS0160). מסדרים catch מהספציפי לכללי.</explanation>
+  </question>
+  <question id="prog_csharp_147" level="4">
+    <prompt lang="he">האם מותר לכתוב return בתוך בלוק finally ב-C#?</prompt>
+    <answer correct="false">כן, והוא גובר על ה-return של ה-try</answer>
+    <answer correct="false">כן, אבל רק return null</answer>
+    <answer correct="true">לא, זו שגיאת קומפילציה</answer>
+    <answer correct="false">רק במתודות async</answer>
+    <explanation lang="he">אסור לשליטה לצאת מבלוק finally (CS0157), ולכן אין בו return, וגם לא break או goto שיוצאים ממנו.</explanation>
+  </question>
+  <question id="prog_csharp_148" level="4">
+    <prompt lang="he">מה עושה int F() { try { return 1; } finally { Console.Write("F"); } }?</prompt>
+    <answer correct="false">מחזירה 1 ולא מדפיסה</answer>
+    <answer correct="false">מדפיסה F ולא מחזירה ערך</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">מדפיסה F ומחזירה 1</answer>
+    <explanation lang="he">הערך 1 נשמר, finally רץ ומדפיס F, ורק אז המתודה חוזרת עם 1.</explanation>
+  </question>
+  <question id="prog_csharp_149" level="4">
+    <prompt lang="he">מה מחזיר Math.Round(2.5) ב-.NET?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">2.5</answer>
+    <answer correct="false">חריגה</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="he">כברירת מחדל Math.Round מעגלת לזוגי הקרוב (MidpointRounding.ToEven), ולכן 2.5 הופך ל-2 ו-3.5 הופך ל-4.</explanation>
+  </question>
+  <question id="prog_csharp_150" level="4">
+    <prompt lang="he">איזו השוואה מחזירה true ב-C#?</prompt>
+    <answer correct="true">0.1m + 0.2m == 0.3m</answer>
+    <answer correct="false">0.1 + 0.2 == 0.3</answer>
+    <answer correct="false">1.1 + 2.2 == 3.3</answer>
+    <answer correct="false">(0.1 + 0.2).Equals(0.3)</answer>
+    <explanation lang="he">decimal שומר ספרות עשרוניות במדויק, ולכן 0.1m + 0.2m הוא בדיוק 0.3m. double משתמש בשברים בינאריים, ויש בו סטייה קטנה.</explanation>
+  </question>
+  <question id="prog_csharp_151" level="4">
+    <prompt lang="he">מהו כלל חשוב כשצורכים ValueTask?</prompt>
+    <answer correct="false">תמיד לקרוא קודם ל-.Result</answer>
+    <answer correct="false">לשמור אותו ולהמתין לו כמה פעמים</answer>
+    <answer correct="false">אסור להשתמש בו עם async</answer>
+    <answer correct="true">להמתין לו (await) פעם אחת בלבד</answer>
+    <explanation lang="he">ValueTask עשוי לעטוף אובייקט שממוחזר, ולכן אסור להמתין לו פעמיים. כשצריך יותר, קוראים ל-AsTask().</explanation>
+  </question>
+  <question id="prog_csharp_152" level="4">
+    <prompt lang="he">מה המשמעות של await task.ConfigureAwait(false)?</prompt>
+    <answer correct="true">להמשיך בלי ה-context שנלכד</answer>
+    <answer correct="false">לא להמתין ל-Task</answer>
+    <answer correct="false">להריץ את ה-Task ב-thread חדש</answer>
+    <answer correct="false">להתעלם מהחריגות של ה-Task</answer>
+    <explanation lang="he">ההמשך לא חוזר ל-SynchronizationContext המקורי, למשל ל-thread של ה-UI. זה מקובל בקוד של ספריות.</explanation>
+  </question>
+  <question id="prog_csharp_153" level="4">
+    <prompt lang="he">ב-handler של כפתור ב-WPF, למה GetDataAsync().Result עלול להקפיא את האפליקציה?</prompt>
+    <answer correct="false">Result איטי מטבעו</answer>
+    <answer correct="false">Result מבטל את ה-Task</answer>
+    <answer correct="true">ה-Task צריך את ה-thread של ה-UI שחסום</answer>
+    <answer correct="false">אי אפשר להריץ Task ב-WPF</answer>
+    <explanation lang="he">Result חוסם את ה-thread של ה-UI, וההמשך שאחרי ה-await מחכה לרוץ דווקא עליו, וכך כל אחד מחכה לשני.</explanation>
+  </question>
+  <question id="prog_csharp_154" level="4">
+    <prompt lang="he">A() ו-B() הן קריאות I/O אסינכרוניות של שנייה כל אחת. כמה זמן לוקח await Task.WhenAll(A(), B())?</prompt>
+    <answer correct="false">בערך 2 שניות</answer>
+    <answer correct="false">כמעט אפס זמן</answer>
+    <answer correct="false">זה נתקע (deadlock)</answer>
+    <answer correct="true">בערך שנייה אחת</answer>
+    <explanation lang="he">שתי הקריאות מתחילות לפני ההמתנה ורצות במקביל. await לכל אחת בנפרד, בזו אחר זו, היה לוקח בערך 2 שניות.</explanation>
+  </question>
+  <question id="prog_csharp_155" level="4">
+    <prompt lang="he">מה נמצא בדור 0 (generation 0) של ה-GC ב-.NET?</prompt>
+    <answer correct="false">אובייקטים שלעולם לא נאספים</answer>
+    <answer correct="false">רק שדות סטטיים</answer>
+    <answer correct="true">אובייקטים שהוקצו לאחרונה</answer>
+    <answer correct="false">מערכים גדולים</answer>
+    <explanation lang="he">אובייקטים חדשים נכנסים לדור 0, שנאסף לעיתים קרובות. אובייקטים ששורדים עוברים לדור 1, ואחר כך לדור 2.</explanation>
+  </question>
+  <question id="prog_csharp_156" level="4">
+    <prompt lang="he">למה מתודת Dispose() קוראת לעיתים קרובות ל-GC.SuppressFinalize(this)?</prompt>
+    <answer correct="false">כדי לשחרר זיכרון מיד</answer>
+    <answer correct="true">הניקוי כבר נעשה, אין צורך ב-finalizer</answer>
+    <answer correct="false">כדי למנוע מה-GC לאסוף את האובייקט</answer>
+    <answer correct="false">זה נדרש כדי לעבור קומפילציה</answer>
+    <explanation lang="he">אחרי Dispose המשאבים כבר שוחררו, והקריאה חוסכת את הריצה של ה-finalizer ואת סבב ה-GC הנוסף שהוא דורש.</explanation>
+  </question>
+  <question id="prog_csharp_157" level="4">
+    <prompt lang="he">ב-Unity, איזה טיפוס מחזירה מתודה של coroutine שמשתמשת ב-yield return?</prompt>
+    <answer correct="false">Task</answer>
+    <answer correct="true">IEnumerator</answer>
+    <answer correct="false">void</answer>
+    <answer correct="false">Coroutine</answer>
+    <explanation lang="he">coroutine ב-Unity היא iterator שמחזיר IEnumerator ומופעל עם StartCoroutine. yield return null ממתין פריים אחד.</explanation>
+  </question>
+  <question id="prog_csharp_158" level="4">
+    <prompt lang="he">לטיפוס יש מתודת מופע Show(), וגם extension method בשם Show(). לאיזו מהן קורא x.Show()?</prompt>
+    <answer correct="true">למתודת המופע</answer>
+    <answer correct="false">ל-extension method</answer>
+    <answer correct="false">לשתיהן, קודם למתודת המופע</answer>
+    <answer correct="false">שגיאת קומפילציה: דו-משמעות</answer>
+    <explanation lang="he">הקומפיילר מחפש קודם מתודת מופע מתאימה, ובודק extension methods רק אם לא מצא כזו.</explanation>
+  </question>
+  <question id="prog_csharp_159" level="4">
+    <prompt lang="he">מה עושה [Obsolete("Use B", true)] לקוד שקורא למתודה?</prompt>
+    <answer correct="false">כלום, לא בזמן ריצה ולא בקומפילציה</answer>
+    <answer correct="false">רושם אזהרה ביומן בזמן ריצה</answer>
+    <answer correct="false">מוחק את המתודה</answer>
+    <answer correct="true">הופך את הקריאה לשגיאת קומפילציה</answer>
+    <explanation lang="he">attribute הוא מטא-דאטה שהקומפיילר יכול לקרוא. הארגומנט true הופך את האזהרה הרגילה של Obsolete לשגיאה.</explanation>
+  </question>
+  <question id="prog_csharp_160" level="4">
+    <prompt lang="he">מי יכול להשתמש במחלקה שהוצהרה internal?</prompt>
+    <answer correct="false">רק קוד באותו namespace</answer>
+    <answer correct="false">רק מחלקות יורשות</answer>
+    <answer correct="false">רק קוד באותו קובץ</answer>
+    <answer correct="true">כל קוד באותו assembly</answer>
+    <explanation lang="he">internal מגביל את הגישה ל-assembly, כלומר לפרויקט שמתקמפל ל-.dll אחד. InternalsVisibleTo יכול לפתוח אותה לפרויקט בדיקות.</explanation>
+  </question>
+  <question id="prog_csharp_161" level="5">
+    <prompt lang="he">A() קורא למתודה הווירטואלית Show(). ב-B : A יש int x = 5; ו-Show() שמדפיסה את x. מה ידפיס new B()?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">ב-C# מאתחלי השדות של B רצים לפני הבנאי של A, ולכן x כבר 5. ערך שמוצב בגוף הבנאי של B עדיין היה 0.</explanation>
+  </question>
+  <question id="prog_csharp_162" level="5">
+    <prompt lang="he">struct S { public int X; public S() { X = 1; } } מה הערך של default(S).X?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">null</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">default(S) מאפס את כל השדות ולא מריץ את הבנאי בלי הפרמטרים. new S() כן מריץ אותו ונותן 1.</explanation>
+  </question>
+  <question id="prog_csharp_163" level="5">
+    <prompt lang="he">object[] arr = new string[2]; arr[0] = 42; מה קורה?</prompt>
+    <answer correct="true">ArrayTypeMismatchException</answer>
+    <answer correct="false">נשמר 42</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">42 מומר למחרוזת ונשמר בתור "42"</answer>
+    <explanation lang="he">מערכים ב-C# הם covariant, אבל המערך האמיתי הוא string[]. ה-runtime בודק כל כתיבה וזורק חריגה.</explanation>
+  </question>
+  <question id="prog_csharp_164" level="5">
+    <prompt lang="he">מה קורה עם static bool Same&lt;T&gt;(T a, T b) =&gt; a == b;?</prompt>
+    <answer correct="false">משווה ערכים</answer>
+    <answer correct="false">משווה הפניות</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">קורא ל-Equals</answer>
+    <explanation lang="he">הקומפיילר לא יודע אם ל-T יש אופרטור ==. במקום זה משתמשים ב-EqualityComparer&lt;T&gt;.Default.Equals(a, b).</explanation>
+  </question>
+  <question id="prog_csharp_165" level="5">
+    <prompt lang="he">class C&lt;T&gt; { public static int N; } אחרי C&lt;int&gt;.N = 1; מה הערך של C&lt;string&gt;.N?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="he">כל טיפוס גנרי סגור, כמו C&lt;int&gt; ו-C&lt;string&gt;, הוא טיפוס נפרד עם שדות סטטיים משלו.</explanation>
+  </question>
+  <question id="prog_csharp_166" level="5">
+    <prompt lang="he">יש העמסות M(object o) ו-M(string s). איזו מהן רצה בקריאה M(null)?</prompt>
+    <answer correct="false">M(object)</answer>
+    <answer correct="false">שגיאת קומפילציה: דו-משמעות</answer>
+    <answer correct="true">M(string)</answer>
+    <answer correct="false">אף אחת, נזרקת חריגה</answer>
+    <explanation lang="he">string ניתן להמרה ל-object, ולכן M(string) ספציפית יותר ונבחרת. הוספה של M(int[]) הייתה יוצרת דו-משמעות.</explanation>
+  </question>
+  <question id="prog_csharp_167" level="5">
+    <prompt lang="he">App משתמשת ב-const Max = 10 מהספרייה L. ב-L שינו אותו ל-20, ו-App לא קומפלה מחדש. מה App רואה?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">שגיאה בטעינה</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">ערך const מועתק לקוד הקורא בזמן הקומפילציה. לערכים שעשויים להשתנות בין גרסאות משתמשים ב-static readonly.</explanation>
+  </question>
+  <question id="prog_csharp_168" level="5">
+    <prompt lang="he">מה הערכים של double.NaN == double.NaN ושל double.NaN.Equals(double.NaN)?</prompt>
+    <answer correct="false">true ו-true</answer>
+    <answer correct="false">false ו-false</answer>
+    <answer correct="true">false ו-true</answer>
+    <answer correct="false">true ו-false</answer>
+    <explanation lang="he">== פועל לפי IEEE 754, ולפיו NaN לא שווה לשום דבר. Equals מחשיב NaN כשווה לעצמו, כדי שיעבוד כמפתח במילון.</explanation>
+  </question>
+  <question id="prog_csharp_169" level="5">
+    <prompt lang="he">מה עושה Math.Abs(int.MinValue)?</prompt>
+    <answer correct="false">מחזיר int.MaxValue, הערך הקרוב ביותר</answer>
+    <answer correct="false">מחזיר int.MinValue</answer>
+    <answer correct="true">זורק OverflowException</answer>
+    <answer correct="false">מחזיר 0</answer>
+    <explanation lang="he">לערך המוחלט של int.MinValue אין ייצוג ב-int, כי int.MaxValue קטן ממנו ב-1, ולכן Math.Abs זורקת חריגה.</explanation>
+  </question>
+  <question id="prog_csharp_170" level="5">
+    <prompt lang="he">מה עושה int x = int.MaxValue + 1;?</prompt>
+    <answer correct="false">מציב ב-x את int.MinValue</answer>
+    <answer correct="false">זורק OverflowException</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">מציב ב-x את 0</answer>
+    <explanation lang="he">ביטויים קבועים נבדקים לגלישה בזמן קומפילציה (CS0220). אותו חיבור עם משתנה מתגלגל בשקט בזמן ריצה.</explanation>
+  </question>
+  <question id="prog_csharp_171" level="5">
+    <prompt lang="he">מה נכון לגבי התנאי ב-catch (Exception e) when (...)?</prompt>
+    <answer correct="false">הוא רץ אחרי בלוקי finally פנימיים</answer>
+    <answer correct="false">מותר לו לבדוק רק את הטיפוס של e</answer>
+    <answer correct="false">הוא חייב להיות קבוע</answer>
+    <answer correct="true">הוא רץ לפני שה-stack מתפרק</answer>
+    <explanation lang="he">filters רצים בשלב הראשון של הטיפול, לפני ה-unwinding. תנאי false משאיר את ה-stack שלם, ולכן הם טובים גם ללוגים.</explanation>
+  </question>
+  <question id="prog_csharp_172" level="5">
+    <prompt lang="he">שני ה-Tasks ב-await Task.WhenAll(t1, t2) נכשלים. מה זורק ה-await?</prompt>
+    <answer correct="false">AggregateException עם שתיהן</answer>
+    <answer correct="false">כלום, השגיאות נבלעות</answer>
+    <answer correct="false">את החריגה האחרונה</answer>
+    <answer correct="true">רק את החריגה הראשונה</answer>
+    <explanation lang="he">await זורק רק את החריגה הפנימית הראשונה. המאפיין Exception של ה-Task ש-WhenAll החזיר עדיין מכיל את שתיהן.</explanation>
+  </question>
+  <question id="prog_csharp_173" level="5">
+    <prompt lang="he">Task נכשל עם InvalidOperationException. מה זורק task.Wait()?</prompt>
+    <answer correct="true">AggregateException</answer>
+    <answer correct="false">InvalidOperationException</answer>
+    <answer correct="false">TaskCanceledException</answer>
+    <answer correct="false">כלום</answer>
+    <explanation lang="he">Wait() ו-Result עוטפים כשלים ב-AggregateException. await ו-GetAwaiter().GetResult() זורקים את החריגה המקורית.</explanation>
+  </question>
+  <question id="prog_csharp_174" level="5">
+    <prompt lang="he">מה קורה כשכותבים await בתוך בלוק lock?</prompt>
+    <answer correct="false">זה עובד כרגיל</answer>
+    <answer correct="false">הנעילה משתחררת ב-await</answer>
+    <answer correct="false">תמיד deadlock בזמן ריצה</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <explanation lang="he">הנעילה קשורה ל-thread, והקוד אחרי await עשוי לרוץ על thread אחר, ולכן הקומפיילר דוחה זאת (CS1996). משתמשים ב-SemaphoreSlim.</explanation>
+  </question>
+  <question id="prog_csharp_175" level="5">
+    <prompt lang="he">ב-C# 13 עם .NET 9, מה משתנה כש-lock פועל על אובייקט מסוג System.Threading.Lock?</prompt>
+    <answer correct="false">הוא הופך לאסינכרוני</answer>
+    <answer correct="true">הוא משתמש ב-Lock.EnterScope() ולא ב-Monitor</answer>
+    <answer correct="false">הוא נועל בין תהליכים</answer>
+    <answer correct="false">אפשר להמתין לו עם await</answer>
+    <explanation lang="he">הקומפיילר מזהה את הטיפוס החדש Lock ומשתמש ב-API הייעודי שלו במקום ב-Monitor. מספיק לשנות את טיפוס אובייקט הנעילה.</explanation>
+  </question>
+  <question id="prog_csharp_176" level="5">
+    <prompt lang="he">ב-C# 13, מה יכול לבוא אחרי מילת המפתח params?</prompt>
+    <answer correct="false">רק T[]</answer>
+    <answer correct="false">רק IEnumerable&lt;T&gt;</answer>
+    <answer correct="true">ReadOnlySpan&lt;T&gt; ואוספים נוספים</answer>
+    <answer correct="false">רק object[], שעושה boxing לכל ארגומנט</answer>
+    <explanation lang="he">מ-C# 13, params עובד עם Span&lt;T&gt;, ReadOnlySpan&lt;T&gt;, List&lt;T&gt; וממשקי אוספים, ולא רק עם מערכים. Span חוסך הקצאה.</explanation>
+  </question>
+  <question id="prog_csharp_177" level="5">
+    <prompt lang="he">מה מאפשר where T : allows ref struct (מ-C# 13)?</prompt>
+    <answer correct="false">T חייב להיות ref struct</answer>
+    <answer correct="true">T יכול להיות ref struct כמו Span&lt;int&gt;</answer>
+    <answer correct="false">T חייב להיות struct</answer>
+    <answer correct="false">T לא יכול להיות struct</answer>
+    <explanation lang="he">זה anti-constraint: הוא מרחיב את הטיפוסים המותרים גם ל-ref struct, והקומפיילר אוכף על T את כללי ה-ref safety.</explanation>
+  </question>
+  <question id="prog_csharp_178" level="5">
+    <prompt lang="he">כש-nullable reference types פעילים, מה string? משנה בזמן ריצה לעומת string?</prompt>
+    <answer correct="false">מוסיף בדיקת null בכל הצבה למשתנה</answer>
+    <answer correct="false">עושה boxing למחרוזת</answer>
+    <answer correct="false">משתמש ב-Nullable&lt;string&gt;</answer>
+    <answer correct="true">כלום, הוא משפיע רק על אזהרות</answer>
+    <explanation lang="he">string? ו-string הם אותו טיפוס בזמן ריצה. ההערות מזינות את ניתוח הזרימה של הקומפיילר ומוסיפות רק attributes.</explanation>
+  </question>
+  <question id="prog_csharp_179" level="5">
+    <prompt lang="he">ב-.NET 8, מה עושה Dynamic PGO, שפועל כברירת מחדל?</prompt>
+    <answer correct="false">מקמפל את כל הקוד מראש</answer>
+    <answer correct="false">מכבה את ה-JIT</answer>
+    <answer correct="true">מקמפל מחדש קוד חם לפי פרופיל ריצה</answer>
+    <answer correct="false">אוסף זבל במקביל</answer>
+    <explanation lang="he">עם tiered compilation, הקוד מקומפל קודם מהר ועם מדידה. מתודות חמות מקומפלות שוב בעזרת הנתונים שנאספו.</explanation>
+  </question>
+  <question id="prog_csharp_180" level="5">
+    <prompt lang="he">למה שימוש רב ברפלקציה עלול להיות בעיה בפרסום עם Native AOT?</prompt>
+    <answer correct="true">trimming עלול להסיר את מה שהיא מחפשת</answer>
+    <answer correct="false">היא איטית יותר רק במצב JIT</answer>
+    <answer correct="false">באפליקציות AOT אסור attributes</answer>
+    <answer correct="false">אפליקציות AOT רצות רק ב-Linux</answer>
+    <explanation lang="he">Native AOT מקמפל מראש ומסיר קוד שלא בשימוש, ולכן טיפוסים שנגישים רק ברפלקציה עלולים להיעלם. source generators פותרים זאת.</explanation>
+  </question>
+  <question id="prog_csharp_181" level="5">
+    <prompt lang="he">ב-ASP.NET Core במצב Development, שירות singleton מקבל בבנאי שירות scoped. מה קורה?</prompt>
+    <answer correct="false">זה עובד, וה-scoped מתנהג כ-singleton</answer>
+    <answer correct="true">בדיקת ה-scopes זורקת חריגה</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">נוצר scoped חדש בכל קריאה</answer>
+    <explanation lang="he">בדיקת ה-scopes פעילה ב-Development ודוחה scoped שנלכד בתוך singleton, כי אחרת הוא היה חי לנצח (captive dependency).</explanation>
+  </question>
+  <question id="prog_csharp_182" level="5">
+    <prompt lang="he">שני threads מריצים בו-זמנית שאילתות על אותו DbContext של EF Core. מה נכון?</prompt>
+    <answer correct="true">זה לא נתמך, ועלולה להיזרק חריגה</answer>
+    <answer correct="false">זה עובד, DbContext הוא thread-safe</answer>
+    <answer correct="false">השאילתות נכנסות לתור אוטומטית</answer>
+    <answer correct="false">כל thread מקבל עותק משלו</answer>
+    <explanation lang="he">DbContext אינו thread-safe. EF Core מזהה את רוב השימושים המקבילים וזורק InvalidOperationException. משתמשים ב-context לכל יחידת עבודה.</explanation>
+  </question>
+  <question id="prog_csharp_183" level="5">
+    <prompt lang="he">ב-db.Users.AsEnumerable().Where(u =&gt; u.Age &gt; 30), איפה רץ הסינון?</prompt>
+    <answer correct="false">בפסוקית WHERE של ה-SQL שנשלח לשרת</answer>
+    <answer correct="false">ב-stored procedure</answer>
+    <answer correct="false">זה אסור</answer>
+    <answer correct="true">בזיכרון, אחרי טעינת כל המשתמשים</answer>
+    <explanation lang="he">אחרי AsEnumerable, ה-Where של LINQ to Objects רץ ב-C#. על IQueryable, EF Core היה מתרגם אותו ל-SQL.</explanation>
+  </question>
+  <question id="prog_csharp_184" level="5">
+    <prompt lang="he">למה מוסיפים AsNoTracking() לשאילתה ב-EF Core?</prompt>
+    <answer correct="false">כדי לנעול את השורות</answer>
+    <answer correct="false">כדי לטעון נתונים קשורים</answer>
+    <answer correct="true">לדלג על מעקב שינויים בנתונים לקריאה</answer>
+    <answer correct="false">כדי לכבות את הלוג של ה-SQL</answer>
+    <explanation lang="he">בלי מעקב, EF Core לא שומר snapshot של כל ישות, ולכן שאילתות לקריאה בלבד מהירות יותר וצורכות פחות זיכרון.</explanation>
+  </question>
+  <question id="prog_csharp_185" level="5">
+    <prompt lang="he">ב-EF Core, מה עושה .Include(b =&gt; b.Posts)?</prompt>
+    <answer correct="false">מוסיף עמודה בשם Posts</answer>
+    <answer correct="true">טוען מראש את הפוסטים של כל בלוג</answer>
+    <answer correct="false">מסנן בלוגים שיש להם פוסטים</answer>
+    <answer correct="false">מכניס את Posts ל-migrations</answer>
+    <explanation lang="he">Include מבצע eager loading של ישויות קשורות יחד עם השאילתה, ומונע את בעיית N+1 של שאילתה נוספת לכל בלוג.</explanation>
+  </question>
+  <question id="prog_csharp_186" level="5">
+    <prompt lang="he">איזו שיטת מיון שומרת על הסדר המקורי של איברים עם מפתחות שווים?</prompt>
+    <answer correct="true">Enumerable.OrderBy</answer>
+    <answer correct="false">List&lt;T&gt;.Sort</answer>
+    <answer correct="false">Array.Sort</answer>
+    <answer correct="false">List&lt;T&gt;.Sort עם Comparison</answer>
+    <explanation lang="he">OrderBy של LINQ הוא מיון יציב (stable). List&lt;T&gt;.Sort ו-Array.Sort משתמשים ב-introsort, שאינו יציב.</explanation>
+  </question>
+  <question id="prog_csharp_187" level="5">
+    <prompt lang="he">new List&lt;int&gt;().Sum() מחזיר 0. מה עושה new List&lt;int&gt;().Max()?</prompt>
+    <answer correct="true">זורק InvalidOperationException</answer>
+    <answer correct="false">מחזיר 0</answer>
+    <answer correct="false">מחזיר את int.MinValue כערך מיוחד</answer>
+    <answer correct="false">מחזיר null</answer>
+    <explanation lang="he">לרצף ריק של טיפוס שאינו nullable אין מקסימום, ולכן Max זורקת חריגה. על List&lt;int?&gt; היא מחזירה null.</explanation>
+  </question>
+  <question id="prog_csharp_188" level="5">
+    <prompt lang="he">מה עושה new[] { 1, 2, 3 }.Single(n =&gt; n &gt; 1)?</prompt>
+    <answer correct="false">מחזיר 2</answer>
+    <answer correct="false">מחזיר 3</answer>
+    <answer correct="false">מחזיר את שתי ההתאמות, 2 ואחריו 3</answer>
+    <answer correct="true">זורק InvalidOperationException</answer>
+    <explanation lang="he">Single דורשת שבדיוק איבר אחד יעמוד בתנאי. כאן גם 2 וגם 3 עומדים בו, ולכן נזרקת חריגה. First הייתה מחזירה 2.</explanation>
+  </question>
+  <question id="prog_csharp_189" level="5">
+    <prompt lang="he">Get() הוא iterator שמדפיס "run" בהתחלה. var q = Get(); q.Count(); q.Sum(); כמה פעמים יודפס run?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">תלוי בגודל הרצף</answer>
+    <explanation lang="he">כל מעבר על IEnumerable מריץ את ה-iterator מההתחלה. קריאה אחת ל-ToList() ושימוש ברשימה היו מונעים את הריצה הכפולה.</explanation>
+  </question>
+  <question id="prog_csharp_190" level="5">
+    <prompt lang="he">מתודת iterator זורקת ArgumentNullException כשהארגומנט שלה null. מתי החריגה נזרקת?</prompt>
+    <answer correct="false">כשקוראים למתודה</answer>
+    <answer correct="false">בזמן קומפילציה</answer>
+    <answer correct="true">כשהמעבר על הרצף מתחיל</answer>
+    <answer correct="false">אף פעם</answer>
+    <explanation lang="he">גוף ה-iterator, כולל הבדיקות, רץ רק ב-MoveNext הראשון. כדי לבדוק כבר בזמן הקריאה עוטפים אותו במתודה רגילה.</explanation>
+  </question>
+  <question id="prog_csharp_191" level="5">
+    <prompt lang="he">מה יכול לקרות ב-ConcurrentDictionary.GetOrAdd(key, factory) כשכמה threads מתחרים?</prompt>
+    <answer correct="true">factory עלולה לרוץ יותר מפעם אחת</answer>
+    <answer correct="false">factory תמיד רצה בדיוק פעם אחת</answer>
+    <answer correct="false">נוצר deadlock</answer>
+    <answer correct="false">נזרקת חריגה כשמפתחות מתנגשים</answer>
+    <explanation lang="he">factory רצה מחוץ לנעילה, ולכן שני threads עשויים להריץ אותה, אבל רק ערך אחד נשמר. עוטפים ב-Lazy&lt;T&gt; כשזה חשוב.</explanation>
+  </question>
+  <question id="prog_csharp_192" level="5">
+    <prompt lang="he">הרבה threads מריצים count++ על int משותף. מהו תיקון נכון?</prompt>
+    <answer correct="false">להגדיר את count כ-volatile</answer>
+    <answer correct="false">לכתוב count += 1 במקום</answer>
+    <answer correct="false">להפוך את count ל-long</answer>
+    <answer correct="true">Interlocked.Increment(ref count)</answer>
+    <explanation lang="he">count++ הוא קריאה, חיבור וכתיבה, ולכן threads דורסים זה את זה. Interlocked.Increment מבצע את כל זה כפעולה אטומית.</explanation>
+  </question>
+  <question id="prog_csharp_193" level="5">
+    <prompt lang="he">ב-.NET Core ואילך, מה נכון לגבי "abc".GetHashCode()?</prompt>
+    <answer correct="true">הוא יכול להשתנות בין הרצות של התוכנית</answer>
+    <answer correct="false">הוא זהה בכל מחשב ולתמיד</answer>
+    <answer correct="false">הוא שווה לאורך המחרוזת</answer>
+    <answer correct="false">הוא תמיד 0 לליטרלים</answer>
+    <explanation lang="he">ה-hash של מחרוזות אקראי לכל תהליך, כהגנה מהתקפות hash flooding. לכן לא שומרים אותו ולא שולחים אותו החוצה.</explanation>
+  </question>
+  <question id="prog_csharp_194" level="5">
+    <prompt lang="he">c הוא שדה readonly מסוג struct שניתן לשינוי, עם Count 0. במתודה: c.Inc(); c.Inc(); מה c.Count?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">קריאה למתודה על שדה readonly מסוג struct רגיל פועלת על עותק מוסתר (defensive copy), ולכן השדה עצמו לא משתנה.</explanation>
+  </question>
+  <question id="prog_csharp_195" level="5">
+    <prompt lang="he">var a = new { X = 1 }; var b = new { X = 1 }; מה הערכים של a.Equals(b) ושל a == b?</prompt>
+    <answer correct="false">false ו-false</answer>
+    <answer correct="false">true ו-true</answer>
+    <answer correct="false">false ו-true</answer>
+    <answer correct="true">true ו-false</answer>
+    <explanation lang="he">טיפוסים אנונימיים דורסים את Equals כך שישווה מאפיינים, אבל לא מגדירים ==, ולכן == משווה הפניות.</explanation>
+  </question>
+  <question id="prog_csharp_196" level="5">
+    <prompt lang="he">Func&lt;int&gt; f = () =&gt; 1; f += () =&gt; 2; מה מחזיר f()?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">מערך של 1 ו-2</answer>
+    <explanation lang="he">delegate מרובה (multicast) מריץ את כל המתודות לפי הסדר, אבל מחזיר רק את הערך של האחרונה.</explanation>
+  </question>
+  <question id="prog_csharp_197" level="5">
+    <prompt lang="he">btn.Click += (s, e) =&gt; Log(); ואחר כך btn.Click -= (s, e) =&gt; Log();. האם ה-handler הוסר?</prompt>
+    <answer correct="false">כן, הקוד זהה</answer>
+    <answer correct="true">לא, זה delegate אחר</answer>
+    <answer correct="false">כן, אבל רק אחרי GC</answer>
+    <answer correct="false">נזרקת חריגה</answer>
+    <explanation lang="he">כל lambda מתקמפלת למתודה משלה, ולכן -= לא מוצא delegate תואם. כדי לבטל רישום שומרים את ה-handler במשתנה.</explanation>
+  </question>
+  <question id="prog_csharp_198" level="5">
+    <prompt lang="he">מה עושה המשנה static על lambda, כמו static x =&gt; x * 2?</prompt>
+    <answer correct="false">מריץ אותה פעם אחת בלבד</answer>
+    <answer correct="true">אוסר ללכוד משתנים מקומיים או this</answer>
+    <answer correct="false">שומר אותה בשדה סטטי</answer>
+    <answer correct="false">הופך אותה ל-thread-safe</answer>
+    <explanation lang="he">lambda סטטית (מ-C# 9) לא יכולה ללכוד משתנים או this, ולכן היא לא יוצרת closure והקצאה בטעות.</explanation>
+  </question>
+  <question id="prog_csharp_199" level="5">
+    <prompt lang="he">מה נכון לגבי finalizer ב-C# (~MyClass())?</prompt>
+    <answer correct="false">הוא רץ כשהמשתנה יוצא מה-scope</answer>
+    <answer correct="false">הוא מחליף קריאות ל-Dispose()</answer>
+    <answer correct="false">הוא רץ לפני הבנאי</answer>
+    <answer correct="true">הוא רץ מאוחר יותר, בזמן שה-GC קובע</answer>
+    <explanation lang="he">finalizer רץ על thread ייעודי אחרי שה-GC מגלה שהאובייקט לא נגיש, ומעכב את האיסוף שלו. עדיף IDisposable.</explanation>
+  </question>
+  <question id="prog_csharp_200" level="5">
+    <prompt lang="he">כברירת מחדל ב-.NET, אובייקטים מאיזה גודל נכנסים ישר ל-Large Object Heap?</prompt>
+    <answer correct="true">85,000 בתים ומעלה</answer>
+    <answer correct="false">קילובייט אחד ומעלה</answer>
+    <answer correct="false">מגהבייט אחד ומעלה</answer>
+    <answer correct="false">כל מערך</answer>
+    <explanation lang="he">אובייקט של 85,000 בתים ומעלה מוקצה ב-LOH, שנאסף רק עם דור 2 וכברירת מחדל לא עובר דחיסה (compaction).</explanation>
+  </question>
+</question-bank>

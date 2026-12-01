@@ -64,6 +64,9 @@ final class ModelsTests: XCTestCase {
         }
         // Room meta/categories are sorted by name (String.compareTo).
         XCTAssertEqual(QuestionCategory.allCases.map { $0.name }.sorted(), TSModelsGolden.categoryNamesSorted)
+        // Android f5bc7f9: Astronomy and Paradox stay for saved data but are not in the picker (their questions are
+        // Science topics now).
+        XCTAssertEqual(QuestionCategory.allCases.filter { !$0.inPicker }, [QuestionCategory.ASTRONOMY, .PARADOX])
     }
 
     func testEnumCaseOrderMatchesKotlinOrdinals() {
@@ -76,6 +79,8 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(TripleShotCourtAtmosphere.allCases.map { $0.name }, TSModelsGolden.atmosphereNames)
         XCTAssertEqual(GameType.allCases.map { $0.ordinal }, [0, 1, 2, 3, 4])
         XCTAssertEqual(QuestionCategory.MATRICULATION_MATH.ordinal, 10)
+        XCTAssertEqual(QuestionCategory.PSYCHOMETRIC.ordinal, 11)
+        XCTAssertEqual(QuestionCategory.SAT.ordinal, 12)
     }
 
     // MARK: - TripleShotGameConfig
@@ -106,6 +111,10 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(c.opponentTeamName, "")
         XCTAssertEqual(c.teamColor, -8988417)          // 0xff76d8ff.toInt()
         XCTAssertEqual(c.opponentTeamColor, -18567)    // 0xffffb779.toInt()
+        // Android f5bc7f9: no topic keys (every topic of the subjects) and the default defender level.
+        XCTAssertTrue(c.selectedTopicKeys.isEmpty)
+        XCTAssertEqual(c.defenseLevel, DefenseLevel.NORMAL)
+        XCTAssertEqual(c.selectedTopics, QuestionTopicCatalog.all)
     }
 
     func testGameConfigSeedDefaultsToTheClockAtConstruction() {
@@ -891,10 +900,11 @@ private enum TSModelsGolden {
         ("\u{1E9E}", true),
     ]
 
-    /// (ordinal, name, Hebrew label, English label) from QuestionCategory.values().
+    /// (ordinal, name, Hebrew label, English label) from QuestionCategory.values() (Android 69f01a4: Bagrut, then the
+    /// new Psychometric and SAT subjects at the end).
     static let categoryRows: [(Int, String, String, String)] = [
         (0, "GENERAL_KNOWLEDGE", "\u{5D9}\u{5D3}\u{5E2} \u{5DB}\u{5DC}\u{5DC}\u{5D9}", "General knowledge"),
-        (1, "PROGRAMMING", "\u{5E8}\u{5D0}\u{5D9}\u{5D5}\u{5DF} \u{5EA}\u{5DB}\u{5E0}\u{5D5}\u{5EA}", "Programming interview"),
+        (1, "PROGRAMMING", "\u{5EA}\u{5DB}\u{5E0}\u{5D5}\u{5EA}", "Programming"),
         (2, "SCIENCE", "\u{5DE}\u{5D3}\u{5E2}", "Science"),
         (3, "ASTRONOMY", "\u{5D0}\u{5E1}\u{5D8}\u{5E8}\u{5D5}\u{5E0}\u{5D5}\u{5DE}\u{5D9}\u{5D4}", "Astronomy"),
         (4, "PARADOX", "\u{5E4}\u{5E8}\u{5D3}\u{5D5}\u{5E7}\u{5E1}\u{5D9}\u{5DD} \u{5D1}\u{5DE}\u{5D3}\u{5E2} \u{5D5}\u{5DE}\u{5D7}\u{5E9}\u{5D1}\u{5D4}", "Science & thought paradoxes"),
@@ -903,10 +913,12 @@ private enum TSModelsGolden {
         (7, "ENGLISH", "\u{5DC}\u{5D9}\u{5DE}\u{5D5}\u{5D3} \u{5D0}\u{5E0}\u{5D2}\u{5DC}\u{5D9}\u{5EA}", "Learn English"),
         (8, "KIDS_ARITHMETIC", "\u{5D7}\u{5E9}\u{5D1}\u{5D5}\u{5DF} \u{5DC}\u{5D9}\u{5DC}\u{5D3}\u{5D9}\u{5DD}", "Kids arithmetic"),
         (9, "MATH", "\u{5DE}\u{5EA}\u{5DE}\u{5D8}\u{5D9}\u{5E7}\u{5D4}", "Mathematics"),
-        (10, "MATRICULATION_MATH", "\u{5DE}\u{5EA}\u{5DE}\u{5D8}\u{5D9}\u{5E7}\u{5D4} \u{5DC}\u{5D1}\u{5D2}\u{5E8}\u{5D5}\u{5EA} - \u{5EA}\u{5E8}\u{5D2}\u{5D5}\u{5DC}", "Matriculation math practice"),
+        (10, "MATRICULATION_MATH", "\u{5D1}\u{5D2}\u{5E8}\u{5D5}\u{5D9}\u{5D5}\u{5EA}", "Bagrut (Israeli matriculation)"),
+        (11, "PSYCHOMETRIC", "\u{5E4}\u{5E1}\u{5D9}\u{5DB}\u{5D5}\u{5DE}\u{5D8}\u{5E8}\u{5D9}", "Psychometric exam"),
+        (12, "SAT", "SAT", "SAT"),
     ]
 
-    static let categoryNamesSorted = ["AI", "ASTRONOMY", "ENGLISH", "GENERAL_KNOWLEDGE", "HISTORY", "KIDS_ARITHMETIC", "MATH", "MATRICULATION_MATH", "PARADOX", "PROGRAMMING", "SCIENCE"]
+    static let categoryNamesSorted = ["AI", "ASTRONOMY", "ENGLISH", "GENERAL_KNOWLEDGE", "HISTORY", "KIDS_ARITHMETIC", "MATH", "MATRICULATION_MATH", "PARADOX", "PROGRAMMING", "PSYCHOMETRIC", "SAT", "SCIENCE"]
 
     static let orientationNames = ["PORTRAIT", "LANDSCAPE"]
     static let gameTypeNames = ["PRACTICE", "SHOOTING_CHALLENGE", "HORSE", "ONE_ON_ONE", "TEAM_MATCH"]
@@ -1086,7 +1098,7 @@ private enum TSModelsGolden {
         "woman_dark|Maya|FEMALE|SHARPSHOOTER|adaptive=false|human=true|bot=true|R=78,83,86,84,62,70,48,74,88,72,66,87,88,60,78|T=THREE_POINT,62,68,38,58|Q=74,63,14|shoot=78,83,86|ovr=74|league=77",
         "rooza|Rooza|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=76,82,79,95,58,60,43,88,94,78,68,97,91,52,96|T=MID_RANGE,88,84,35,78|Q=52,94,58|shoot=76,82,79|ovr=75|league=80",
         "nova|Mia Essence Skies|FEMALE|BALANCED|adaptive=false|human=true|bot=true|R=86,88,84,91,82,88,79,82,88,88,86,91,89,82,92|T=MID_RANGE,74,74,72,66|Q=91,88,6|shoot=86,88,84|ovr=85|league=87",
-        "unicorn_32|Sonic|MALE|BIG|adaptive=false|human=true|bot=true|R=92,72,58,62,94,89,92,45,58,86,91,57,74,96,78|T=INSIDE,84,32,96,48|Q=84,34,8|shoot=92,72,58|ovr=73|league=79",
+        "unicorn_32|Dunkicorn|MALE|BIG|adaptive=false|human=true|bot=true|R=92,72,58,62,94,89,92,45,58,86,91,57,74,96,78|T=INSIDE,84,32,96,48|Q=84,34,8|shoot=92,72,58|ovr=73|league=79",
         "coach_67|Coach 67|MALE|BIG|adaptive=false|human=true|bot=true|R=90,75,64,55,97,85,86,52,64,80,93,50,72,98,72|T=INSIDE,79,38,88,42|Q=78,47,10|shoot=90,75,64|ovr=74|league=78",
         "zephyr|Comet|MALE|SLASHER|adaptive=false|human=true|bot=true|R=84,81,78,89,76,75,76,86,85,91,85,90,84,72,96|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=84,81,78|ovr=81|league=84",
         "kyra|Gaya|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=84,81,78,89,76,75,76,86,85,91,85,90,84,72,96|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=84,81,78|ovr=81|league=84",
@@ -1153,8 +1165,8 @@ private enum TSModelsGolden {
         "shot": "{aimError=D:0xbfd0000000000000, arcError=D:0xbffb333340000000, hotHand=B:true, id=S:\"-Nabc\", made=B:false, playerName=S:\"Gaya\", playerUid=S:\"u2\", powerError=D:0x3fb99999a0000000, pullBack=D:0x3fe8000000000000, rawPeakGyro=D:0x400dccccc0000000, rawReleasePitchDeg=L:15, releasedAt=L:1760000031234, samples=[{depth=L:0, tms=L:0, x=L:410, y=L:1100}, {depth=L:0, tms=L:55, x=D:0x407ae80000000000, y=D:0x408f920000000000}], shotSpotX=L:512, shotSpotY=D:0x4092720000000000}",
         "boardDefault": "{bestCorrectAnswers=L:0, bestKnowledgeStreak=L:0, bestRunCategories=[], bestRunCorrectAnswers=L:0, bestRunKnowledgeAccuracyPercent=L:0, bestRunMadeShots=L:0, bestRunShootingPercent=L:0, bestRunShots=L:0, bestScore=L:0, bestShootingStreak=L:0, name=S:\"\", uid=S:\"\", updatedAt=L:0}",
         "board": "{bestCorrectAnswers=L:14, bestKnowledgeStreak=L:9, bestRunCategories=[S:\"AI\", S:\"MATH\"], bestRunCorrectAnswers=L:12, bestRunKnowledgeAccuracyPercent=L:75, bestRunMadeShots=L:11, bestRunShootingPercent=L:68, bestRunShots=L:16, bestScore=L:57, bestShootingStreak=L:6, name=S:\"Comet\", uid=S:\"u9\", updatedAt=L:1760000040000}",
-        "metaDefault": "{categories=[], createdAt=L:0, gameType=S:\"SHOOTING_CHALLENGE\", hostUid=S:\"\", maxPlayers=L:4, seed=L:0, startedAt=L:0, status=S:\"WAITING\", timeLimitSeconds=L:60}",
-        "meta": "{categories=[S:\"AI\", S:\"ASTRONOMY\"], createdAt=L:1760000000000, gameType=S:\"HORSE\", hostUid=S:\"u1\", maxPlayers=L:4, seed=L:-4611686018427387904, startedAt=L:1760000010000, status=S:\"PLAYING\", timeLimitSeconds=L:60}",
+        "metaDefault": "{categories=[], createdAt=L:0, gameType=S:\"SHOOTING_CHALLENGE\", hostUid=S:\"\", maxPlayers=L:4, seed=L:0, startedAt=L:0, status=S:\"WAITING\", timeLimitSeconds=L:60, topics=[]}",
+        "meta": "{categories=[S:\"AI\", S:\"ASTRONOMY\"], createdAt=L:1760000000000, gameType=S:\"HORSE\", hostUid=S:\"u1\", maxPlayers=L:4, seed=L:-4611686018427387904, startedAt=L:1760000010000, status=S:\"PLAYING\", timeLimitSeconds=L:60, topics=[]}",
         "playerDefault": "{bestKnowledgeStreak=L:0, bestShootingStreak=L:0, correctAnswers=L:0, finished=B:false, knowledgeStreak=L:0, lastEvent=S:\"\", madeShots=L:0, name=S:\"\", score=L:0, shootingStreak=L:0, shots=L:0, uid=S:\"\", updatedAt=L:0}",
         "player": "{bestKnowledgeStreak=L:3, bestShootingStreak=L:2, correctAnswers=L:5, finished=B:true, knowledgeStreak=L:2, lastEvent=S:\"\u{5E1}\u{5D9}\u{5D9}\u{5DD}\", madeShots=L:4, name=S:\"Gaya\", score=L:12, shootingStreak=L:1, shots=L:6, uid=S:\"u2\", updatedAt=L:1760000050000}",
     ]

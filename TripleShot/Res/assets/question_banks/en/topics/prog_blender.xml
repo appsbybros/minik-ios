@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_blender_001" level="1">
+    <prompt lang="en">Which key switches between Object Mode and Edit Mode?</prompt>
+    <answer correct="false">Space</answer>
+    <answer correct="false">Enter</answer>
+    <answer correct="true">Tab</answer>
+    <answer correct="false">Esc</answer>
+    <explanation lang="en">Tab enters Edit Mode, where the vertices, edges and faces of the selected mesh can be changed. Press it again to go back.</explanation>
+  </question>
+  <question id="prog_blender_002" level="1">
+    <prompt lang="en">What does the default General startup scene contain?</prompt>
+    <answer correct="true">A cube, a camera and a light</answer>
+    <answer correct="false">A sphere, a camera and a light</answer>
+    <answer correct="false">A plane, a cube and a camera</answer>
+    <answer correct="false">A monkey head (Suzanne) and a light</answer>
+    <explanation lang="en">A new General file opens with a cube, a camera and a light, so a first render works right away.</explanation>
+  </question>
+  <question id="prog_blender_003" level="1">
+    <prompt lang="en">Which editor lists every object in the scene as a tree?</prompt>
+    <answer correct="true">Outliner</answer>
+    <answer correct="false">Properties</answer>
+    <answer correct="false">Timeline</answer>
+    <answer correct="false">Info</answer>
+    <explanation lang="en">The Outliner shows the scene's collections and objects as a tree; click a name to select it, the eye icon hides it.</explanation>
+  </question>
+  <question id="prog_blender_004" level="1">
+    <prompt lang="en">Which editor is used to edit modifiers, materials and render settings?</prompt>
+    <answer correct="false">The Outliner</answer>
+    <answer correct="false">The Timeline</answer>
+    <answer correct="false">The Asset Browser</answer>
+    <answer correct="true">The Properties editor</answer>
+    <explanation lang="en">The Properties editor has tabs for render, output, scene, object, modifiers, materials and more.</explanation>
+  </question>
+  <question id="prog_blender_005" level="1">
+    <prompt lang="en">Which editor under the 3D Viewport in Layout shows frames and play buttons?</prompt>
+    <answer correct="false">Outliner</answer>
+    <answer correct="false">Graph Editor</answer>
+    <answer correct="true">Timeline</answer>
+    <answer correct="false">Shader Editor</answer>
+    <explanation lang="en">The Timeline shows the current frame, the start and end frames, keyframes of selected objects and playback controls.</explanation>
+  </question>
+  <question id="prog_blender_006" level="1">
+    <prompt lang="en">With a three-button mouse, how do you orbit the 3D Viewport?</prompt>
+    <answer correct="true">Drag with the middle button</answer>
+    <answer correct="false">Drag with the right button</answer>
+    <answer correct="false">Double-click the left button</answer>
+    <answer correct="false">Scroll the wheel</answer>
+    <explanation lang="en">Middle-mouse drag orbits around the view's center. Add Shift to pan, and scroll to zoom.</explanation>
+  </question>
+  <question id="prog_blender_007" level="1">
+    <prompt lang="en">Which mouse action pans the 3D Viewport (slides it sideways)?</prompt>
+    <answer correct="true">Shift + middle-mouse drag</answer>
+    <answer correct="false">Ctrl + right-click</answer>
+    <answer correct="false">Alt + scroll wheel</answer>
+    <answer correct="false">Shift + left-click</answer>
+    <explanation lang="en">Holding Shift while dragging with the middle mouse button slides the view without rotating it.</explanation>
+  </question>
+  <question id="prog_blender_008" level="1">
+    <prompt lang="en">What is the quickest way to zoom the 3D Viewport in and out?</prompt>
+    <answer correct="false">Press Z</answer>
+    <answer correct="false">Hold Alt and drag</answer>
+    <answer correct="true">Scroll the mouse wheel</answer>
+    <answer correct="false">Press Tab twice</answer>
+    <explanation lang="en">Scrolling zooms toward or away from the view center; Ctrl + middle-mouse drag zooms smoothly.</explanation>
+  </question>
+  <question id="prog_blender_009" level="1">
+    <prompt lang="en">Which key starts moving (grabbing) the selected objects?</prompt>
+    <answer correct="false">M</answer>
+    <answer correct="false">T</answer>
+    <answer correct="false">D</answer>
+    <answer correct="true">G</answer>
+    <explanation lang="en">G is Grab/Move. Move the mouse, then click or press Enter to confirm, or right-click or Esc to cancel.</explanation>
+  </question>
+  <question id="prog_blender_010" level="1">
+    <prompt lang="en">Which key rotates the selected objects?</prompt>
+    <answer correct="false">O</answer>
+    <answer correct="true">R</answer>
+    <answer correct="false">T</answer>
+    <answer correct="false">Q</answer>
+    <explanation lang="en">R starts rotation around the pivot point; type an axis and a number, such as R Z 90, for an exact turn.</explanation>
+  </question>
+  <question id="prog_blender_011" level="1">
+    <prompt lang="en">Which key scales the selected objects?</prompt>
+    <answer correct="false">Z</answer>
+    <answer correct="false">C</answer>
+    <answer correct="false">V</answer>
+    <answer correct="true">S</answer>
+    <explanation lang="en">S scales from the pivot point; S then 2 doubles the size, and S X 0 flattens along X.</explanation>
+  </question>
+  <question id="prog_blender_012" level="1">
+    <prompt lang="en">Which shortcut opens the Add menu for new objects in the 3D Viewport?</prompt>
+    <answer correct="false">Ctrl+N</answer>
+    <answer correct="true">Shift+A</answer>
+    <answer correct="false">Alt+A</answer>
+    <answer correct="false">Ctrl+A</answer>
+    <explanation lang="en">Shift+A opens the Add menu: meshes, curves, lights and cameras appear at the 3D cursor. Ctrl+A is Apply.</explanation>
+  </question>
+  <question id="prog_blender_013" level="1">
+    <prompt lang="en">In Object Mode, which key deletes the selected objects (after a confirm)?</prompt>
+    <answer correct="true">X</answer>
+    <answer correct="false">D</answer>
+    <answer correct="false">Q</answer>
+    <answer correct="false">W</answer>
+    <explanation lang="en">X asks to confirm and then deletes; the Delete key deletes without asking.</explanation>
+  </question>
+  <question id="prog_blender_014" level="1">
+    <prompt lang="en">Which shortcut undoes the last action?</prompt>
+    <answer correct="true">Ctrl+Z</answer>
+    <answer correct="false">Ctrl+Y</answer>
+    <answer correct="false">Alt+Z</answer>
+    <answer correct="false">Shift+U</answer>
+    <explanation lang="en">Ctrl+Z undoes and Shift+Ctrl+Z redoes. Edit &gt; Undo History lists the steps to jump back to.</explanation>
+  </question>
+  <question id="prog_blender_015" level="1">
+    <prompt lang="en">What file extension does Blender use for its own project files?</prompt>
+    <answer correct="true">.blend</answer>
+    <answer correct="false">.bpy</answer>
+    <answer correct="false">.bld</answer>
+    <answer correct="false">.b3d</answer>
+    <explanation lang="en">.blend files hold the whole project: objects, materials, animation and settings. Ctrl+S saves one.</explanation>
+  </question>
+  <question id="prog_blender_016" level="1">
+    <prompt lang="en">Which key renders the current frame as an image?</prompt>
+    <answer correct="true">F12</answer>
+    <answer correct="false">F5</answer>
+    <answer correct="false">F2</answer>
+    <answer correct="false">F9</answer>
+    <explanation lang="en">F12 renders the frame from the active camera; Ctrl+F12 renders the whole animation.</explanation>
+  </question>
+  <question id="prog_blender_017" level="1">
+    <prompt lang="en">Which numpad key shows the front view?</prompt>
+    <answer correct="true">Numpad 1</answer>
+    <answer correct="false">Numpad 3</answer>
+    <answer correct="false">Numpad 7</answer>
+    <answer correct="false">Numpad 9</answer>
+    <explanation lang="en">Numpad 1 looks along the Y axis at the model's front; Ctrl+Numpad 1 shows the back.</explanation>
+  </question>
+  <question id="prog_blender_018" level="1">
+    <prompt lang="en">You want to look straight down on the scene. Which numpad key?</prompt>
+    <answer correct="false">Numpad 1</answer>
+    <answer correct="true">Numpad 7</answer>
+    <answer correct="false">Numpad 3</answer>
+    <answer correct="false">Numpad 5</answer>
+    <explanation lang="en">Numpad 7 is the top view, handy for laying out floors and rooms. Ctrl+Numpad 7 looks from below.</explanation>
+  </question>
+  <question id="prog_blender_019" level="1">
+    <prompt lang="en">Which key shows the scene through the active camera?</prompt>
+    <answer correct="true">Numpad 0</answer>
+    <answer correct="false">Numpad 5</answer>
+    <answer correct="false">Numpad .</answer>
+    <answer correct="false">Numpad 9</answer>
+    <explanation lang="en">Numpad 0 shows exactly what the active camera will render; press it again to go back.</explanation>
+  </question>
+  <question id="prog_blender_020" level="1">
+    <prompt lang="en">In Edit Mode, pressing 2 on the number row switches to which select mode?</prompt>
+    <answer correct="false">Vertex select</answer>
+    <answer correct="false">Face select</answer>
+    <answer correct="false">Object select</answer>
+    <answer correct="true">Edge select</answer>
+    <explanation lang="en">1, 2 and 3 above the letters switch to vertex, edge and face select modes while in Edit Mode.</explanation>
+  </question>
+  <question id="prog_blender_021" level="1">
+    <prompt lang="en">In a mesh, what is a vertex?</prompt>
+    <answer correct="false">A flat polygon</answer>
+    <answer correct="true">A single point in space</answer>
+    <answer correct="false">A line between two points</answer>
+    <answer correct="false">A group of objects</answer>
+    <explanation lang="en">Vertices are points; edges join two vertices; faces fill a closed loop of edges.</explanation>
+  </question>
+  <question id="prog_blender_022" level="1">
+    <prompt lang="en">What is a mesh face with exactly four sides called?</prompt>
+    <answer correct="true">Quad</answer>
+    <answer correct="false">Tri</answer>
+    <answer correct="false">N-gon</answer>
+    <answer correct="false">Pole</answer>
+    <explanation lang="en">Quads have four edges, tris three, and n-gons five or more. Quads subdivide and deform most cleanly.</explanation>
+  </question>
+  <question id="prog_blender_023" level="1">
+    <prompt lang="en">Which shortcut makes a copy of the selected object and lets you move it?</prompt>
+    <answer correct="false">Ctrl+C</answer>
+    <answer correct="false">Ctrl+D</answer>
+    <answer correct="true">Shift+D</answer>
+    <answer correct="false">Alt+C</answer>
+    <explanation lang="en">Shift+D duplicates and starts a move right away; right-click to leave the copy in place.</explanation>
+  </question>
+  <question id="prog_blender_024" level="1">
+    <prompt lang="en">In Edit Mode, which key pulls new geometry out of the selected faces?</prompt>
+    <answer correct="false">F</answer>
+    <answer correct="true">E</answer>
+    <answer correct="false">I</answer>
+    <answer correct="false">P</answer>
+    <explanation lang="en">E extrudes: it copies the selection, connects it with new side faces and lets you move it out.</explanation>
+  </question>
+  <question id="prog_blender_025" level="1">
+    <prompt lang="en">In the 3D Viewport, what does pressing A do?</prompt>
+    <answer correct="false">Adds a new cube</answer>
+    <answer correct="false">Applies the scale</answer>
+    <answer correct="true">Selects everything</answer>
+    <answer correct="false">Opens the animation menu</answer>
+    <explanation lang="en">A selects all; Alt+A deselects all, and Ctrl+I inverts the selection.</explanation>
+  </question>
+  <question id="prog_blender_026" level="1">
+    <prompt lang="en">What are the tabs along the top, such as Layout, Modeling and Shading?</prompt>
+    <answer correct="false">Scenes</answer>
+    <answer correct="false">Add-ons</answer>
+    <answer correct="true">Workspaces</answer>
+    <answer correct="false">Collections</answer>
+    <explanation lang="en">Workspaces are saved screen layouts for one task; Shading, for example, opens a Shader Editor and a material preview.</explanation>
+  </question>
+  <question id="prog_blender_027" level="1">
+    <prompt lang="en">Which programming language does Blender use for scripts and add-ons?</prompt>
+    <answer correct="false">Lua</answer>
+    <answer correct="false">C#</answer>
+    <answer correct="false">JavaScript</answer>
+    <answer correct="true">Python</answer>
+    <explanation lang="en">Blender embeds Python; the bpy module gives scripts access to scenes, objects, operators and the interface.</explanation>
+  </question>
+  <question id="prog_blender_028" level="1">
+    <prompt lang="en">Which workspace opens a Text Editor and a Python Console?</prompt>
+    <answer correct="false">Animation</answer>
+    <answer correct="true">Scripting</answer>
+    <answer correct="false">Rendering</answer>
+    <answer correct="false">Compositing</answer>
+    <explanation lang="en">The Scripting workspace shows a Python Console, a Text Editor and the Info log of the commands you ran.</explanation>
+  </question>
+  <question id="prog_blender_029" level="1">
+    <prompt lang="en">In the 3D Viewport, which key inserts a keyframe?</prompt>
+    <answer correct="false">O</answer>
+    <answer correct="false">F</answer>
+    <answer correct="true">I</answer>
+    <answer correct="false">J</answer>
+    <explanation lang="en">I keys the selected objects on the current frame. In Blender 4.1+ it keys the default channels without a menu.</explanation>
+  </question>
+  <question id="prog_blender_030" level="1">
+    <prompt lang="en">With the default keymap, what does the Spacebar do in the 3D Viewport?</prompt>
+    <answer correct="false">Opens search</answer>
+    <answer correct="false">Selects all</answer>
+    <answer correct="true">Plays the animation</answer>
+    <answer correct="false">Toggles Edit Mode</answer>
+    <explanation lang="en">Space starts and stops playback by default; F3 opens the search menu.</explanation>
+  </question>
+  <question id="prog_blender_031" level="1">
+    <prompt lang="en">In animation, what is a keyframe?</prompt>
+    <answer correct="false">The frame that gets rendered first</answer>
+    <answer correct="true">A value stored at a chosen frame</answer>
+    <answer correct="false">A camera cut between shots</answer>
+    <answer correct="false">A still image used as a texture</answer>
+    <explanation lang="en">Keyframes store property values at chosen frames; Blender fills the frames in between with an interpolated curve.</explanation>
+  </question>
+  <question id="prog_blender_032" level="1">
+    <prompt lang="en">What is Sculpt Mode mainly used for?</prompt>
+    <answer correct="false">Placing bones in a rig</answer>
+    <answer correct="true">Shaping a mesh like clay with brushes</answer>
+    <answer correct="false">Painting vertex weights</answer>
+    <answer correct="false">Editing UV islands</answer>
+    <explanation lang="en">Sculpt Mode pushes, pulls and smooths many vertices at once with brushes, much like modeling digital clay.</explanation>
+  </question>
+  <question id="prog_blender_033" level="1">
+    <prompt lang="en">What does UV unwrapping do?</prompt>
+    <answer correct="false">Removes hidden faces</answer>
+    <answer correct="false">Splits a mesh into objects</answer>
+    <answer correct="false">Smooths the mesh surface</answer>
+    <answer correct="true">Lays the 3D surface flat in 2D</answer>
+    <explanation lang="en">Unwrapping maps each face to a 2D spot on the image, so a texture knows where to land on the model.</explanation>
+  </question>
+  <question id="prog_blender_034" level="1">
+    <prompt lang="en">What is the 3D cursor (the red and white ring) used for?</prompt>
+    <answer correct="false">Showing the light direction</answer>
+    <answer correct="false">Marking the render area</answer>
+    <answer correct="true">Placing new objects and pivots</answer>
+    <answer correct="false">Measuring distances</answer>
+    <explanation lang="en">New objects appear at the 3D cursor, and it can serve as a pivot point. Shift+right-click moves it.</explanation>
+  </question>
+  <question id="prog_blender_035" level="1">
+    <prompt lang="en">While moving with G, what does pressing X do?</prompt>
+    <answer correct="false">Deletes the object</answer>
+    <answer correct="false">Cancels the move</answer>
+    <answer correct="true">Locks the move to the X axis</answer>
+    <answer correct="false">Mirrors along X</answer>
+    <explanation lang="en">Typing X, Y or Z during G, R or S constrains the change to that axis; a colored line shows it.</explanation>
+  </question>
+  <question id="prog_blender_036" level="1">
+    <prompt lang="en">Which shader node does a new material use by default?</prompt>
+    <answer correct="true">Principled BSDF</answer>
+    <answer correct="false">Diffuse BSDF</answer>
+    <answer correct="false">Emission</answer>
+    <answer correct="false">Toon BSDF</answer>
+    <explanation lang="en">New materials start with a Principled BSDF connected to the Material Output: one node for color, metal, roughness and more.</explanation>
+  </question>
+  <question id="prog_blender_037" level="1">
+    <prompt lang="en">What is a modifier in Blender?</prompt>
+    <answer correct="false">A script that runs when Blender starts</answer>
+    <answer correct="false">A material that changes over time</answer>
+    <answer correct="false">A preset that edits keyboard shortcuts</answer>
+    <answer correct="true">A non-destructive effect on an object</answer>
+    <explanation lang="en">Modifiers change how an object looks without touching its base mesh, and can be tweaked, reordered or removed any time.</explanation>
+  </question>
+  <question id="prog_blender_038" level="1">
+    <prompt lang="en">What does applying a modifier do?</prompt>
+    <answer correct="false">Turns it off for renders</answer>
+    <answer correct="false">Moves it up to the top of the stack</answer>
+    <answer correct="false">Copies it to all objects</answer>
+    <answer correct="true">Makes its effect part of the mesh</answer>
+    <explanation lang="en">Apply (Ctrl+A over the modifier) bakes the result into the mesh data and removes the modifier, so it can no longer be tweaked.</explanation>
+  </question>
+  <question id="prog_blender_039" level="1">
+    <prompt lang="en">Which format is the usual choice for loading Blender models in three.js?</prompt>
+    <answer correct="false">.blend</answer>
+    <answer correct="false">.obj with .mtl</answer>
+    <answer correct="true">glTF / GLB</answer>
+    <answer correct="false">.stl</answer>
+    <explanation lang="en">glTF (or its one-file binary form, GLB) keeps meshes, PBR materials and animation, and three.js loads it with GLTFLoader.</explanation>
+  </question>
+  <question id="prog_blender_040" level="1">
+    <prompt lang="en">What does the Subdivision Surface modifier do?</prompt>
+    <answer correct="false">Cuts the mesh in half</answer>
+    <answer correct="false">Removes faces to save memory</answer>
+    <answer correct="false">Adds random bumps</answer>
+    <answer correct="true">Splits faces to make it smoother</answer>
+    <explanation lang="en">Subdivision Surface splits every face and rounds the shape, so a simple low-poly cage looks smooth and detailed.</explanation>
+  </question>
+  <question id="prog_blender_041" level="2">
+    <prompt lang="en">What does Numpad 5 toggle in the 3D Viewport?</prompt>
+    <answer correct="true">Perspective and orthographic</answer>
+    <answer correct="false">Wireframe and solid shading modes</answer>
+    <answer correct="false">Local view and global view</answer>
+    <answer correct="false">Edit Mode and Object Mode</answer>
+    <explanation lang="en">Orthographic view removes perspective, so parallel lines stay parallel; it is handy for precise modeling from side views.</explanation>
+  </question>
+  <question id="prog_blender_042" level="2">
+    <prompt lang="en">Which key zooms the view to fit the selected objects?</prompt>
+    <answer correct="false">Numpad 0</answer>
+    <answer correct="false">Numpad 5</answer>
+    <answer correct="false">Home</answer>
+    <answer correct="true">Numpad . (period)</answer>
+    <explanation lang="en">Frame Selected (Numpad .) centers and zooms on the selection; Home (Frame All) shows everything.</explanation>
+  </question>
+  <question id="prog_blender_043" level="2">
+    <prompt lang="en">Which editor shows keyframes as diamonds over time, handy for retiming many objects?</prompt>
+    <answer correct="false">Graph Editor</answer>
+    <answer correct="true">Dope Sheet</answer>
+    <answer correct="false">NLA Editor</answer>
+    <answer correct="false">Drivers</answer>
+    <explanation lang="en">The Dope Sheet lists keyframes per object and channel; select and move them with G, or scale their timing with S.</explanation>
+  </question>
+  <question id="prog_blender_044" level="2">
+    <prompt lang="en">In Edit Mode, what does Ctrl+R add?</prompt>
+    <answer correct="false">A bevel along every edge</answer>
+    <answer correct="false">A new UV seam on the edge</answer>
+    <answer correct="false">A knife cut along a drawn path</answer>
+    <answer correct="true">An edge loop around the mesh</answer>
+    <explanation lang="en">Loop Cut and Slide (Ctrl+R) adds an edge loop; scroll to add more cuts, then click and slide it into place.</explanation>
+  </question>
+  <question id="prog_blender_045" level="2">
+    <prompt lang="en">Which Edit Mode key makes a smaller face inside each selected face?</prompt>
+    <answer correct="false">E</answer>
+    <answer correct="false">F</answer>
+    <answer correct="false">B</answer>
+    <answer correct="true">I</answer>
+    <explanation lang="en">Inset (I) adds a border of new faces and shrinks the selection inward; press I again to inset each face on its own.</explanation>
+  </question>
+  <question id="prog_blender_046" level="2">
+    <prompt lang="en">Which tool, started with K, cuts new edges along lines you click?</prompt>
+    <answer correct="false">Bisect</answer>
+    <answer correct="true">Knife</answer>
+    <answer correct="false">Loop Cut</answer>
+    <answer correct="false">Rip</answer>
+    <explanation lang="en">The Knife tool draws cuts across faces point by point; press Enter or Space to confirm the cut.</explanation>
+  </question>
+  <question id="prog_blender_047" level="2">
+    <prompt lang="en">In Edit Mode, what does Ctrl+B do to selected edges?</prompt>
+    <answer correct="true">Bevels them</answer>
+    <answer correct="false">Bridges them</answer>
+    <answer correct="false">Splits them</answer>
+    <answer correct="false">Dissolves them</answer>
+    <explanation lang="en">Bevel (Ctrl+B) rounds or chamfers edges; scroll while dragging to add segments. Ctrl+Shift+B bevels vertices.</explanation>
+  </question>
+  <question id="prog_blender_048" level="2">
+    <prompt lang="en">In Edit Mode, which key opens the Merge menu (At Center, By Distance...)?</prompt>
+    <answer correct="false">J</answer>
+    <answer correct="false">Ctrl+M</answer>
+    <answer correct="true">M</answer>
+    <answer correct="false">Alt+J</answer>
+    <explanation lang="en">M merges selected vertices into one: at center, at cursor, at first or last, or by distance.</explanation>
+  </question>
+  <question id="prog_blender_049" level="2">
+    <prompt lang="en">What is special about a copy made with Alt+D?</prompt>
+    <answer correct="false">It is hidden in final renders</answer>
+    <answer correct="true">It shares the same mesh data</answer>
+    <answer correct="false">It is saved in a separate file</answer>
+    <answer correct="false">It cannot be moved or rotated</answer>
+    <explanation lang="en">Alt+D makes a linked duplicate: editing the mesh in Edit Mode changes both, while each keeps its own transform.</explanation>
+  </question>
+  <question id="prog_blender_050" level="2">
+    <prompt lang="en">What does Ctrl+A &gt; Scale do to an object scaled to 2?</prompt>
+    <answer correct="false">Shrinks it back to its original size</answer>
+    <answer correct="true">Keeps its size but sets scale to 1</answer>
+    <answer correct="false">Doubles it again to scale 4</answer>
+    <answer correct="false">Locks scale so it cannot change</answer>
+    <explanation lang="en">Apply Scale bakes the scale into the mesh: it looks the same but reads 1, 1, 1, which modifiers and exporters expect.</explanation>
+  </question>
+  <question id="prog_blender_051" level="2">
+    <prompt lang="en">With the default left-click select keymap, how do you place the 3D cursor?</prompt>
+    <answer correct="true">Shift + right-click</answer>
+    <answer correct="false">Ctrl + left-click</answer>
+    <answer correct="false">Alt + middle-mouse click</answer>
+    <answer correct="false">Double right-click</answer>
+    <explanation lang="en">Shift+right-click puts the 3D cursor on the surface under the mouse; Shift+S opens more cursor snapping options.</explanation>
+  </question>
+  <question id="prog_blender_052" level="2">
+    <prompt lang="en">While moving with G, what does Shift+Z do?</prompt>
+    <answer correct="false">Moves along the Z axis only</answer>
+    <answer correct="false">Snaps the move to the Z grid</answer>
+    <answer correct="true">Moves on X and Y but not Z</answer>
+    <answer correct="false">Resets the Z location to 0</answer>
+    <explanation lang="en">Shift plus an axis locks that axis out, so G then Shift+Z slides the object across the floor (XY) plane.</explanation>
+  </question>
+  <question id="prog_blender_053" level="2">
+    <prompt lang="en">Which key toggles the 3D Viewport sidebar with exact Location, Rotation and Scale?</prompt>
+    <answer correct="false">T</answer>
+    <answer correct="false">P</answer>
+    <answer correct="false">Ctrl+N</answer>
+    <answer correct="true">N</answer>
+    <explanation lang="en">N shows the sidebar; its Item tab lets you type exact transform values. T toggles the toolbar on the left.</explanation>
+  </question>
+  <question id="prog_blender_054" level="2">
+    <prompt lang="en">Which key opens a search for any menu command by name?</prompt>
+    <answer correct="false">F1</answer>
+    <answer correct="true">F3</answer>
+    <answer correct="false">F5</answer>
+    <answer correct="false">F10</answer>
+    <explanation lang="en">F3 opens the menu search; type part of an operator's name, such as 'smart uv', and press Enter.</explanation>
+  </question>
+  <question id="prog_blender_055" level="2">
+    <prompt lang="en">You hid some faces with H. How do you show them again?</prompt>
+    <answer correct="false">Shift+H</answer>
+    <answer correct="false">Ctrl+H</answer>
+    <answer correct="false">H again</answer>
+    <answer correct="true">Alt+H</answer>
+    <explanation lang="en">H hides the selection, Shift+H hides everything else, and Alt+H reveals all hidden items.</explanation>
+  </question>
+  <question id="prog_blender_056" level="2">
+    <prompt lang="en">In Edit Mode, what does Alt+click on an edge select?</prompt>
+    <answer correct="false">Only that edge</answer>
+    <answer correct="false">All linked geometry</answer>
+    <answer correct="true">The whole edge loop</answer>
+    <answer correct="false">The edge ring beside it</answer>
+    <explanation lang="en">Alt+click selects the loop running through the clicked edge; Ctrl+Alt+click selects the parallel edge ring instead.</explanation>
+  </question>
+  <question id="prog_blender_057" level="2">
+    <prompt lang="en">What is an n-gon?</prompt>
+    <answer correct="false">A face with only three sides</answer>
+    <answer correct="false">A vertex where five edges meet</answer>
+    <answer correct="true">A face with five or more sides</answer>
+    <answer correct="false">An edge that has no faces</answer>
+    <explanation lang="en">N-gons are fine on flat surfaces, but they can shade and subdivide badly on curved areas, so quads are preferred.</explanation>
+  </question>
+  <question id="prog_blender_058" level="2">
+    <prompt lang="en">What do game engines and GPUs turn every quad and n-gon into?</prompt>
+    <answer correct="true">Triangles</answer>
+    <answer correct="false">Quads</answer>
+    <answer correct="false">Voxels</answer>
+    <answer correct="false">NURBS patches</answer>
+    <explanation lang="en">GPUs draw triangles, so every face is split into tris on export or import; polygon budgets are counted in triangles.</explanation>
+  </question>
+  <question id="prog_blender_059" level="2">
+    <prompt lang="en">With the Face Orientation overlay on, what does a red face mean?</prompt>
+    <answer correct="false">It is selected</answer>
+    <answer correct="false">It has no material assigned</answer>
+    <answer correct="true">Its back side faces you</answer>
+    <answer correct="false">It is an n-gon</answer>
+    <explanation lang="en">Blue shows a face's front and red its back. Red on the outside of a closed model means flipped normals.</explanation>
+  </question>
+  <question id="prog_blender_060" level="2">
+    <prompt lang="en">In Edit Mode, which shortcut recalculates normals to point outside?</prompt>
+    <answer correct="false">Ctrl+F</answer>
+    <answer correct="false">Ctrl+N</answer>
+    <answer correct="false">Shift+R</answer>
+    <answer correct="true">Shift+N</answer>
+    <explanation lang="en">Shift+N (Recalculate Outside) makes the selected faces point outward; Shift+Ctrl+N points them inward.</explanation>
+  </question>
+  <question id="prog_blender_061" level="2">
+    <prompt lang="en">Which modifier repeats an object in a row, like fence posts or stairs?</prompt>
+    <answer correct="true">Array</answer>
+    <answer correct="false">Mirror</answer>
+    <answer correct="false">Screw</answer>
+    <answer correct="false">Solidify</answer>
+    <explanation lang="en">Array makes copies with a relative or constant offset; Count sets how many, and Merge can weld them together.</explanation>
+  </question>
+  <question id="prog_blender_062" level="2">
+    <prompt lang="en">Which modifier gives a flat plane real thickness?</prompt>
+    <answer correct="true">Solidify</answer>
+    <answer correct="false">Displace</answer>
+    <answer correct="false">Bevel</answer>
+    <answer correct="false">Wireframe</answer>
+    <explanation lang="en">Solidify extrudes the whole surface along its normals by the Thickness value, for walls, cloth or shells.</explanation>
+  </question>
+  <question id="prog_blender_063" level="2">
+    <prompt lang="en">In the Boolean modifier, which operation cuts one object's shape out of another?</prompt>
+    <answer correct="false">Union</answer>
+    <answer correct="true">Difference</answer>
+    <answer correct="false">Intersect</answer>
+    <answer correct="false">Knife Project</answer>
+    <explanation lang="en">Difference subtracts the cutter's volume, Union joins both, and Intersect keeps only the overlap.</explanation>
+  </question>
+  <question id="prog_blender_064" level="2">
+    <prompt lang="en">Which modifier lowers the polygon count by a Ratio?</prompt>
+    <answer correct="false">Remesh</answer>
+    <answer correct="true">Decimate</answer>
+    <answer correct="false">Weld</answer>
+    <answer correct="false">Triangulate</answer>
+    <explanation lang="en">Decimate in Collapse mode keeps the given ratio of faces, such as 0.5 for half; it is a quick way to make LODs.</explanation>
+  </question>
+  <question id="prog_blender_065" level="2">
+    <prompt lang="en">In Object Mode, what does Ctrl+2 do to the selected mesh?</prompt>
+    <answer correct="false">Moves it into the second collection</answer>
+    <answer correct="false">Switches to edge select</answer>
+    <answer correct="false">Sets two material slots</answer>
+    <answer correct="true">Adds Subdivision Surface, level 2</answer>
+    <explanation lang="en">Ctrl+0 to Ctrl+5 add a Subdivision Surface modifier, or change its viewport level, on the selected objects.</explanation>
+  </question>
+  <question id="prog_blender_066" level="2">
+    <prompt lang="en">How does EEVEE differ from Cycles?</prompt>
+    <answer correct="false">EEVEE only renders still images</answer>
+    <answer correct="false">EEVEE needs an NVIDIA graphics card</answer>
+    <answer correct="false">EEVEE cannot render shadows</answer>
+    <answer correct="true">EEVEE is a fast real-time engine</answer>
+    <explanation lang="en">EEVEE rasterizes like a game engine and renders in seconds; Cycles path traces light for more accurate but slower results.</explanation>
+  </question>
+  <question id="prog_blender_067" level="2">
+    <prompt lang="en">For a Sun light, which setting has no effect on the lighting?</prompt>
+    <answer correct="false">Its rotation</answer>
+    <answer correct="false">Its strength</answer>
+    <answer correct="true">Its location</answer>
+    <answer correct="false">Its color</answer>
+    <explanation lang="en">A Sun acts as if infinitely far away, so its light depends on its direction (rotation), not on where it sits.</explanation>
+  </question>
+  <question id="prog_blender_068" level="2">
+    <prompt lang="en">In Object Mode, what does M do?</prompt>
+    <answer correct="false">Merges the selected objects</answer>
+    <answer correct="true">Moves them to a collection</answer>
+    <answer correct="false">Mirrors them on X</answer>
+    <answer correct="false">Adds a material</answer>
+    <explanation lang="en">M opens Move to Collection; Shift+M links objects to another collection too. In Edit Mode, M merges vertices.</explanation>
+  </question>
+  <question id="prog_blender_069" level="2">
+    <prompt lang="en">After Ctrl+P &gt; Object, what happens when you move the parent?</prompt>
+    <answer correct="false">The child is deleted</answer>
+    <answer correct="true">The child moves with it</answer>
+    <answer correct="false">The child stays in place</answer>
+    <answer correct="false">Both merge into one object</answer>
+    <explanation lang="en">Ctrl+P makes the active object (selected last) the parent; children follow its moves, turns and scaling.</explanation>
+  </question>
+  <question id="prog_blender_070" level="2">
+    <prompt lang="en">Before unwrapping, what does Mark Seam on an edge tell Blender?</prompt>
+    <answer correct="true">Cut the UVs apart here</answer>
+    <answer correct="false">Keep this edge sharp</answer>
+    <answer correct="false">Never move this edge</answer>
+    <answer correct="false">Bevel this edge on export</answer>
+    <explanation lang="en">Seams are where the UV map is cut open, like seams on clothing; Unwrap then flattens each piece.</explanation>
+  </question>
+  <question id="prog_blender_071" level="2">
+    <prompt lang="en">In Weight Paint mode, what does red mean?</prompt>
+    <answer correct="false">No influence (0.0)</answer>
+    <answer correct="false">Half influence (0.5)</answer>
+    <answer correct="true">Full influence (1.0)</answer>
+    <answer correct="false">The vertex is locked</answer>
+    <explanation lang="en">Weights run from blue (0, no influence) through green to red (1, full influence of the bone or group).</explanation>
+  </question>
+  <question id="prog_blender_072" level="2">
+    <prompt lang="en">What are shape keys typically used for?</prompt>
+    <answer correct="false">Locking bones in place</answer>
+    <answer correct="false">Saving extra UV layouts per mesh</answer>
+    <answer correct="true">Blinks and facial expressions</answer>
+    <answer correct="false">Switching between materials</answer>
+    <explanation lang="en">A shape key stores a moved copy of the vertices; its Value blends from the Basis shape toward it, e.g. a smile.</explanation>
+  </question>
+  <question id="prog_blender_073" level="2">
+    <prompt lang="en">Which export format is the long-standing choice for rigged models in Unity?</prompt>
+    <answer correct="false">STL</answer>
+    <answer correct="false">PLY</answer>
+    <answer correct="true">FBX</answer>
+    <answer correct="false">SVG</answer>
+    <explanation lang="en">FBX carries meshes, materials, armatures, skin weights and animation clips, and Unity imports it natively.</explanation>
+  </question>
+  <question id="prog_blender_074" level="2">
+    <prompt lang="en">How can you see vertex, face and triangle counts in the 3D Viewport?</prompt>
+    <answer correct="true">Turn on Statistics in Overlays</answer>
+    <answer correct="false">Open the Preferences &gt; System tab</answer>
+    <answer correct="false">Press Ctrl+I</answer>
+    <answer correct="false">Enable X-ray</answer>
+    <explanation lang="en">The Statistics overlay lists objects, vertices, edges, faces and triangles for the scene or the current selection.</explanation>
+  </question>
+  <question id="prog_blender_075" level="2">
+    <prompt lang="en">What does File &gt; Append do with an object from another .blend file?</prompt>
+    <answer correct="false">Links it as read-only</answer>
+    <answer correct="false">Opens the other file</answer>
+    <answer correct="false">Imports only its mesh data</answer>
+    <answer correct="true">Copies it into this file</answer>
+    <explanation lang="en">Append makes a full local copy you can edit; Link instead references the source file and stays in sync with it.</explanation>
+  </question>
+  <question id="prog_blender_076" level="2">
+    <prompt lang="en">Which key toggles Proportional Editing, which also moves nearby unselected parts?</prompt>
+    <answer correct="false">P</answer>
+    <answer correct="true">O</answer>
+    <answer correct="false">Ctrl+O</answer>
+    <answer correct="false">Alt+O</answer>
+    <explanation lang="en">With O on, a move also drags nearby geometry with a soft falloff; scroll the wheel while moving to change its radius.</explanation>
+  </question>
+  <question id="prog_blender_077" level="2">
+    <prompt lang="en">Box select in Solid view misses the vertices on the back. What helps?</prompt>
+    <answer correct="false">Press Numpad 5</answer>
+    <answer correct="false">Switch to face select mode</answer>
+    <answer correct="true">Toggle X-ray with Alt+Z</answer>
+    <answer correct="false">Press Shift+H</answer>
+    <explanation lang="en">X-ray makes the mesh see-through, so box and lasso select also catch hidden vertices behind the front faces.</explanation>
+  </question>
+  <question id="prog_blender_078" level="2">
+    <prompt lang="en">In Object Mode, which shortcut joins the selected meshes into one object?</prompt>
+    <answer correct="false">Ctrl+G</answer>
+    <answer correct="false">Ctrl+P</answer>
+    <answer correct="false">Shift+J</answer>
+    <answer correct="true">Ctrl+J</answer>
+    <explanation lang="en">Ctrl+J merges all selected objects into the active one; P in Edit Mode separates parts back out.</explanation>
+  </question>
+  <question id="prog_blender_079" level="2">
+    <prompt lang="en">In a rigid body simulation, which type should the floor use?</prompt>
+    <answer correct="true">Passive</answer>
+    <answer correct="false">Active</answer>
+    <answer correct="false">Kinematic</answer>
+    <answer correct="false">Dynamic</answer>
+    <explanation lang="en">Passive bodies collide but are never moved by the simulation; Active bodies fall and bounce off them.</explanation>
+  </question>
+  <question id="prog_blender_080" level="2">
+    <prompt lang="en">What does Shade Smooth change on a low-poly sphere?</prompt>
+    <answer correct="false">It adds more faces</answer>
+    <answer correct="false">It merges close vertices</answer>
+    <answer correct="false">It applies a subdivision level</answer>
+    <answer correct="true">It blends normals across faces</answer>
+    <explanation lang="en">Shade Smooth only interpolates normals across faces for soft shading; the geometry and silhouette stay the same.</explanation>
+  </question>
+  <question id="prog_blender_081" level="3">
+    <prompt lang="en">Snapping is off. How do you snap a single move without turning it on?</prompt>
+    <answer correct="false">Hold Shift while moving</answer>
+    <answer correct="true">Hold Ctrl while moving</answer>
+    <answer correct="false">Press Shift+Tab twice</answer>
+    <answer correct="false">Hold Alt while moving</answer>
+    <explanation lang="en">Holding Ctrl during a transform temporarily inverts snapping; Shift+Tab or the magnet icon switches it on for good.</explanation>
+  </question>
+  <question id="prog_blender_082" level="3">
+    <prompt lang="en">During G, X locks to global X. With the default Global orientation, what does a second X do?</prompt>
+    <answer correct="false">Cancels the move</answer>
+    <answer correct="true">Switches to the local X axis</answer>
+    <answer correct="false">Flips the move to the negative side</answer>
+    <answer correct="false">Doubles the speed</answer>
+    <explanation lang="en">Pressing the axis key again switches to the object's own (local) axis; a third press removes the constraint.</explanation>
+  </question>
+  <question id="prog_blender_083" level="3">
+    <prompt lang="en">In Edit Mode, what does pressing G twice do?</prompt>
+    <answer correct="false">Moves in screen space</answer>
+    <answer correct="false">Grabs the whole object</answer>
+    <answer correct="false">Snaps to the grid</answer>
+    <answer correct="true">Slides along the mesh</answer>
+    <explanation lang="en">GG starts Vertex Slide or Edge Slide, moving the selection along neighboring edges without changing the shape much.</explanation>
+  </question>
+  <question id="prog_blender_084" level="3">
+    <prompt lang="en">While dragging a transform, what does holding Shift do?</prompt>
+    <answer correct="false">Snaps to whole units</answer>
+    <answer correct="false">Cancels the drag</answer>
+    <answer correct="true">Makes the motion finer</answer>
+    <answer correct="false">Locks the Z axis</answer>
+    <explanation lang="en">Holding Shift makes the mouse move the selection much less, for small and precise tweaks.</explanation>
+  </question>
+  <question id="prog_blender_085" level="3">
+    <prompt lang="en">You scale several faces and want each to shrink around its own center. Which pivot?</prompt>
+    <answer correct="false">Median Point</answer>
+    <answer correct="false">Bounding Box Center</answer>
+    <answer correct="true">Individual Origins</answer>
+    <answer correct="false">Active Element</answer>
+    <explanation lang="en">Individual Origins transforms each selected island or object around its own center instead of a shared one.</explanation>
+  </question>
+  <question id="prog_blender_086" level="3">
+    <prompt lang="en">An object's origin sits far from its mesh. Which command moves it to the mesh center?</prompt>
+    <answer correct="false">Geometry to Origin</answer>
+    <answer correct="false">Origin to 3D Cursor</answer>
+    <answer correct="true">Origin to Geometry</answer>
+    <answer correct="false">Apply Location</answer>
+    <explanation lang="en">Set Origin &gt; Origin to Geometry moves the origin to the mesh's center; Geometry to Origin moves the mesh instead.</explanation>
+  </question>
+  <question id="prog_blender_087" level="3">
+    <prompt lang="en">Which option lets you move an object's origin by hand with G, leaving the mesh still?</prompt>
+    <answer correct="false">Snap Base: Active</answer>
+    <answer correct="true">Affect Only Origins</answer>
+    <answer correct="false">Lock Object Modes</answer>
+    <answer correct="false">Origin to 3D Cursor</answer>
+    <explanation lang="en">In the viewport's Options menu, Affect Only Origins makes G, R and S change the origin while the geometry stays put.</explanation>
+  </question>
+  <question id="prog_blender_088" level="3">
+    <prompt lang="en">How does Dissolve Edges differ from Delete Edges?</prompt>
+    <answer correct="false">It also deletes the vertices</answer>
+    <answer correct="false">It works only on quad faces</answer>
+    <answer correct="false">It moves the edges inward</answer>
+    <answer correct="true">It keeps the surface closed</answer>
+    <explanation lang="en">Delete Edges leaves holes where faces used those edges; Dissolve merges the faces around them into one.</explanation>
+  </question>
+  <question id="prog_blender_089" level="3">
+    <prompt lang="en">Which Edit Mode command welds duplicate vertices sitting at the same spot?</prompt>
+    <answer correct="false">Dissolve Vertices</answer>
+    <answer correct="false">Delete Loose</answer>
+    <answer correct="false">Edge Split</answer>
+    <answer correct="true">Merge by Distance</answer>
+    <explanation lang="en">M &gt; By Distance (formerly Remove Doubles) merges vertices closer than a threshold, fixing seams and shading errors.</explanation>
+  </question>
+  <question id="prog_blender_090" level="3">
+    <prompt lang="en">In topology, what is a pole?</prompt>
+    <answer correct="false">A face with five or more sides</answer>
+    <answer correct="false">An edge used as a UV seam</answer>
+    <answer correct="true">A vertex with 3 or 5+ edges</answer>
+    <answer correct="false">The object's origin point</answer>
+    <explanation lang="en">Most vertices in a quad mesh have 4 edges; poles have 3, or 5 or more, and can pinch under subdivision.</explanation>
+  </question>
+  <question id="prog_blender_091" level="3">
+    <prompt lang="en">Why do modelers prefer quads for characters that will bend?</prompt>
+    <answer correct="false">Quads use less memory</answer>
+    <answer correct="true">Quads form clean edge loops</answer>
+    <answer correct="false">Engines cannot render tris</answer>
+    <answer correct="false">Quads need no UVs</answer>
+    <explanation lang="en">Quads create edge loops that follow muscles and joints, so they subdivide and deform evenly when bones bend them.</explanation>
+  </question>
+  <question id="prog_blender_092" level="3">
+    <prompt lang="en">A box with Subdivision Surface looks like a blob. What keeps its corners crisp?</prompt>
+    <answer correct="false">Shade Flat</answer>
+    <answer correct="true">Support loops near edges</answer>
+    <answer correct="false">A higher Render subdivision level</answer>
+    <answer correct="false">Recalculate normals</answer>
+    <explanation lang="en">Extra edge loops close to an edge (or an Edge Crease with Shift+E) tighten the subdivided curve and keep it sharp.</explanation>
+  </question>
+  <question id="prog_blender_093" level="3">
+    <prompt lang="en">A Mirror and a Subdivision Surface modifier leave a crease at the center. Fix?</prompt>
+    <answer correct="true">Put Mirror above Subdivision</answer>
+    <answer correct="false">Put Subdivision above Mirror</answer>
+    <answer correct="false">Apply the scale first</answer>
+    <answer correct="false">Turn on Shade Smooth</answer>
+    <explanation lang="en">Modifiers run top to bottom. Mirroring first lets subdivision smooth across the middle as one connected mesh.</explanation>
+  </question>
+  <question id="prog_blender_094" level="3">
+    <prompt lang="en">What does Clipping in the Mirror modifier do?</prompt>
+    <answer correct="false">Hides the mirrored half while in Edit Mode</answer>
+    <answer correct="false">Cuts away faces past the mirror plane</answer>
+    <answer correct="false">Limits how far the camera renders</answer>
+    <answer correct="true">Keeps center vertices on the mirror plane</answer>
+    <explanation lang="en">With Clipping on, vertices on the mirror plane stay stuck to it, so the two halves never overlap or split apart.</explanation>
+  </question>
+  <question id="prog_blender_095" level="3">
+    <prompt lang="en">How do you make an Array modifier place copies in a circle?</prompt>
+    <answer correct="false">Fit Type: Fit Curve on a circle path</answer>
+    <answer correct="false">Raise Count and enable Merge</answer>
+    <answer correct="true">Object Offset with a rotated Empty</answer>
+    <answer correct="false">Set Relative Offset to 360</answer>
+    <explanation lang="en">Object Offset adds the Empty's transform per copy; rotate the Empty by 360/Count degrees around the center axis.</explanation>
+  </question>
+  <question id="prog_blender_096" level="3">
+    <prompt lang="en">In Blender 4.1+, what does Shade Auto Smooth add to an object?</prompt>
+    <answer correct="true">A Smooth by Angle modifier</answer>
+    <answer correct="false">An Auto Smooth checkbox</answer>
+    <answer correct="false">A Subdivision modifier</answer>
+    <answer correct="false">A Weighted Normal modifier</answer>
+    <explanation lang="en">4.1 removed the mesh's Auto Smooth checkbox; Shade Auto Smooth now adds a Smooth by Angle geometry nodes modifier.</explanation>
+  </question>
+  <question id="prog_blender_097" level="3">
+    <prompt lang="en">What does texel density measure?</prompt>
+    <answer correct="false">Faces per square meter</answer>
+    <answer correct="false">Texture file size on disk</answer>
+    <answer correct="false">Mipmap levels per texture</answer>
+    <answer correct="true">Texture pixels per meter</answer>
+    <explanation lang="en">Texel density is texture pixels per meter of surface. Keeping it even stops some props looking blurrier than others.</explanation>
+  </question>
+  <question id="prog_blender_098" level="3">
+    <prompt lang="en">Which Color Space should an Image Texture node use for a roughness map?</prompt>
+    <answer correct="true">Non-Color</answer>
+    <answer correct="false">sRGB</answer>
+    <answer correct="false">Filmic sRGB</answer>
+    <answer correct="false">AgX Base sRGB</answer>
+    <explanation lang="en">Roughness, metallic and normal maps hold data, not colors. Non-Color stops Blender from applying sRGB gamma to them.</explanation>
+  </question>
+  <question id="prog_blender_099" level="3">
+    <prompt lang="en">How should a tangent-space normal map image reach the Principled BSDF?</prompt>
+    <answer correct="false">Plugged straight into Normal</answer>
+    <answer correct="false">Through a Bump node</answer>
+    <answer correct="true">Through a Normal Map node</answer>
+    <answer correct="false">Into Base Color</answer>
+    <explanation lang="en">Image Texture (Non-Color) goes into a Normal Map node, whose Normal output feeds the shader's Normal input.</explanation>
+  </question>
+  <question id="prog_blender_100" level="3">
+    <prompt lang="en">After texture painting a new image, what must be done to keep the paint?</prompt>
+    <answer correct="false">Bake it to vertex colors</answer>
+    <answer correct="true">Save or pack the image</answer>
+    <answer correct="false">Apply all modifiers</answer>
+    <answer correct="false">Switch to Object Mode</answer>
+    <explanation lang="en">A painted image lives in memory until it is saved to a file or packed into the .blend; otherwise the strokes are lost.</explanation>
+  </question>
+  <question id="prog_blender_101" level="3">
+    <prompt lang="en">Which render engine has to be active to bake textures in Blender?</prompt>
+    <answer correct="false">EEVEE</answer>
+    <answer correct="false">Workbench</answer>
+    <answer correct="false">Any engine</answer>
+    <answer correct="true">Cycles</answer>
+    <explanation lang="en">The Bake panel only exists for Cycles; switch the engine to Cycles to bake normals, AO or lighting.</explanation>
+  </question>
+  <question id="prog_blender_102" level="3">
+    <prompt lang="en">When baking, how does Blender know which image to write to?</prompt>
+    <answer correct="true">The active Image Texture node</answer>
+    <answer correct="false">The image open in the UV Editor</answer>
+    <answer correct="false">The first image in the file</answer>
+    <answer correct="false">The image in Output Properties</answer>
+    <explanation lang="en">Cycles bakes into the active (last clicked) Image Texture node in the material; it does not need to be connected.</explanation>
+  </question>
+  <question id="prog_blender_103" level="3">
+    <prompt lang="en">In classic three-point lighting, what are the three lights?</prompt>
+    <answer correct="false">Sun, sky and bounce</answer>
+    <answer correct="true">Key, fill and rim</answer>
+    <answer correct="false">Front, top and bottom</answer>
+    <answer correct="false">Point, spot and area</answer>
+    <explanation lang="en">The key light is the main source, the fill softens its shadows, and the rim (back) light separates the subject from the background.</explanation>
+  </question>
+  <question id="prog_blender_104" level="3">
+    <prompt lang="en">With Depth of Field on, what does lowering the camera's F-Stop do?</prompt>
+    <answer correct="false">Sharpens the whole image</answer>
+    <answer correct="false">Brightens the render</answer>
+    <answer correct="true">Blurs the background more</answer>
+    <answer correct="false">Widens the field of view</answer>
+    <explanation lang="en">A lower F-Stop means a wider aperture and shallower focus, so areas away from the focus distance blur more.</explanation>
+  </question>
+  <question id="prog_blender_105" level="3">
+    <prompt lang="en">Which shortcut moves the active camera to match the current view?</prompt>
+    <answer correct="false">Ctrl+Numpad 0</answer>
+    <answer correct="true">Ctrl+Alt+Numpad 0</answer>
+    <answer correct="false">Shift+Numpad 0</answer>
+    <answer correct="false">Alt+Numpad 0</answer>
+    <explanation lang="en">Ctrl+Alt+Numpad 0 snaps the active camera to the viewport's angle; Ctrl+Numpad 0 makes the selected object the camera.</explanation>
+  </question>
+  <question id="prog_blender_106" level="3">
+    <prompt lang="en">Which editor post-processes a finished render with nodes such as Glare and Color Balance?</prompt>
+    <answer correct="false">Shader Editor</answer>
+    <answer correct="false">Video Sequencer</answer>
+    <answer correct="false">Image Editor</answer>
+    <answer correct="true">Compositor</answer>
+    <explanation lang="en">The Compositor takes render passes from a Render Layers node and combines them with effect nodes after rendering.</explanation>
+  </question>
+  <question id="prog_blender_107" level="3">
+    <prompt lang="en">What does Dyntopo (dynamic topology) do while sculpting?</prompt>
+    <answer correct="true">Adds and removes faces under the brush</answer>
+    <answer correct="false">Adds subdivision levels to the mesh</answer>
+    <answer correct="false">Mirrors every stroke to the other side</answer>
+    <answer correct="false">Rebuilds the mesh as even voxels</answer>
+    <explanation lang="en">Dyntopo retopologizes under the brush, adding triangles where detail is needed; it breaks UVs and face sets.</explanation>
+  </question>
+  <question id="prog_blender_108" level="3">
+    <prompt lang="en">In Sculpt Mode, what does Ctrl+R run when Dyntopo is off?</prompt>
+    <answer correct="true">Voxel Remesh</answer>
+    <answer correct="false">Loop Cut</answer>
+    <answer correct="false">Rotate View</answer>
+    <answer correct="false">Redo</answer>
+    <explanation lang="en">Ctrl+R voxel-remeshes into an even, closed mesh; R sets the voxel size first. Good for blocking out shapes.</explanation>
+  </question>
+  <question id="prog_blender_109" level="3">
+    <prompt lang="en">A Bezier curve is invisible in renders. Which setting turns it into a round tube?</prompt>
+    <answer correct="false">Geometry &gt; Extrude</answer>
+    <answer correct="false">Shape &gt; Resolution</answer>
+    <answer correct="true">Bevel &gt; Depth</answer>
+    <answer correct="false">Shape &gt; Twist Method</answer>
+    <explanation lang="en">Bevel Depth sweeps a round profile along the curve, making a pipe or cable; Extrude alone only makes a flat ribbon.</explanation>
+  </question>
+  <question id="prog_blender_110" level="3">
+    <prompt lang="en">To bind a mesh to an armature with weights made for you, what do you use?</prompt>
+    <answer correct="false">Ctrl+P &gt; Object</answer>
+    <answer correct="false">Ctrl+P &gt; With Empty Groups</answer>
+    <answer correct="false">Ctrl+J &gt; Join</answer>
+    <answer correct="true">Ctrl+P &gt; With Automatic Weights</answer>
+    <explanation lang="en">Select the mesh, then the armature last, and use Ctrl+P &gt; With Automatic Weights: it adds an Armature modifier and bone vertex groups.</explanation>
+  </question>
+  <question id="prog_blender_111" level="3">
+    <prompt lang="en">What does inverse kinematics (IK) let an animator do?</prompt>
+    <answer correct="false">Rotate each bone one by one</answer>
+    <answer correct="true">Move a hand and let the arm follow</answer>
+    <answer correct="false">Mirror a pose to the other side</answer>
+    <answer correct="false">Record motion capture from a webcam</answer>
+    <explanation lang="en">With IK you place the end of a chain, like a hand or foot, and Blender solves the rotations of the bones above it.</explanation>
+  </question>
+  <question id="prog_blender_112" level="3">
+    <prompt lang="en">In the Graph Editor, which key sets keyframe interpolation (Constant, Linear, Bezier)?</prompt>
+    <answer correct="false">I</answer>
+    <answer correct="false">V</answer>
+    <answer correct="false">Shift+E</answer>
+    <answer correct="true">T</answer>
+    <explanation lang="en">T sets interpolation between keys; V sets handle types, and Shift+E sets extrapolation before and after the keys.</explanation>
+  </question>
+  <question id="prog_blender_113" level="3">
+    <prompt lang="en">How do you keep the top edge of a curtain fixed in a cloth simulation?</prompt>
+    <answer correct="false">Mark it as a seam</answer>
+    <answer correct="false">Set it to Passive</answer>
+    <answer correct="true">Use it as the Pin Group</answer>
+    <answer correct="false">Give it a Collision modifier</answer>
+    <explanation lang="en">Cloth's Shape &gt; Pin Group takes a vertex group; pinned vertices stay put or follow the object while the rest falls.</explanation>
+  </question>
+  <question id="prog_blender_114" level="3">
+    <prompt lang="en">In Geometry Nodes, which two nodes scatter rocks over a ground mesh?</prompt>
+    <answer correct="false">Mesh to Points + Join Geometry</answer>
+    <answer correct="false">Points to Vertices + Realize Instances</answer>
+    <answer correct="true">Distribute Points + Instance on Points</answer>
+    <answer correct="false">Subdivide Mesh + Set Material</answer>
+    <explanation lang="en">Distribute Points on Faces scatters points across the surface, and Instance on Points puts a rock on each one.</explanation>
+  </question>
+  <question id="prog_blender_115" level="3">
+    <prompt lang="en">You linked a model from a library .blend. Why can't you edit its mesh here?</prompt>
+    <answer correct="false">Linked data is locked with a password</answer>
+    <answer correct="true">Its data lives in the source file</answer>
+    <answer correct="false">Linked meshes are stored as images</answer>
+    <answer correct="false">Linking imports only the materials</answer>
+    <explanation lang="en">Link references the library file, so edits are made there and every file using it updates; Append or an override allows local changes.</explanation>
+  </question>
+  <question id="prog_blender_116" level="3">
+    <prompt lang="en">What is the difference between .glb and .gltf + .bin files?</prompt>
+    <answer correct="true">GLB packs it all in one binary file</answer>
+    <answer correct="false">GLB cannot store any animation</answer>
+    <answer correct="false">GLB supports only static meshes</answer>
+    <answer correct="false">GLB is meant for Unity, glTF for web</answer>
+    <explanation lang="en">Both hold the same glTF data. GLB is a single binary file with buffers and textures inside, easy to load and share.</explanation>
+  </question>
+  <question id="prog_blender_117" level="3">
+    <prompt lang="en">In Python, obj.rotation_euler.z = 90 turns the object by how much?</prompt>
+    <answer correct="false">90 degrees</answer>
+    <answer correct="false">90 percent</answer>
+    <answer correct="false">One quarter turn</answer>
+    <answer correct="true">90 radians</answer>
+    <explanation lang="en">Rotation values in bpy are radians; use math.radians(90) for a 90 degree turn.</explanation>
+  </question>
+  <question id="prog_blender_118" level="3">
+    <prompt lang="en">Which module gives the objects the user has selected right now?</prompt>
+    <answer correct="false">bpy.data</answer>
+    <answer correct="false">bpy.ops</answer>
+    <answer correct="true">bpy.context</answer>
+    <answer correct="false">bpy.utils</answer>
+    <explanation lang="en">bpy.context describes the current state, such as selected_objects and active_object; bpy.data holds every data-block in the file.</explanation>
+  </question>
+  <question id="prog_blender_119" level="3">
+    <prompt lang="en">Where can you see the Python command for a button you just clicked?</prompt>
+    <answer correct="false">The Outliner</answer>
+    <answer correct="false">The Console log</answer>
+    <answer correct="true">The Info editor</answer>
+    <answer correct="false">The Properties editor</answer>
+    <explanation lang="en">The Info editor logs operators as Python lines, e.g. bpy.ops.mesh.primitive_cube_add(...), ready to copy into scripts.</explanation>
+  </question>
+  <question id="prog_blender_120" level="3">
+    <prompt lang="en">In the Text Editor, which shortcut runs the current script?</prompt>
+    <answer correct="false">Ctrl+Enter</answer>
+    <answer correct="false">F5</answer>
+    <answer correct="true">Alt+P</answer>
+    <answer correct="false">Ctrl+R</answer>
+    <explanation lang="en">Alt+P (Text &gt; Run Script, or the play button) runs the open text block as Python inside Blender.</explanation>
+  </question>
+  <question id="prog_blender_121" level="4">
+    <prompt lang="en">In Smart UV Project, what happens when you lower the Angle Limit?</prompt>
+    <answer correct="false">Fewer and larger UV islands</answer>
+    <answer correct="false">Islands are rotated to fit better</answer>
+    <answer correct="false">The gaps between all the islands grow</answer>
+    <answer correct="true">More, smaller islands, less stretch</answer>
+    <explanation lang="en">Faces whose normals differ by more than the limit are split apart, so a low limit cuts more islands with less distortion.</explanation>
+  </question>
+  <question id="prog_blender_122" level="4">
+    <prompt lang="en">Why leave a margin (padding) between UV islands for a game texture?</prompt>
+    <answer correct="false">It makes later unwrapping faster</answer>
+    <answer correct="true">Mipmaps blur colors across seams</answer>
+    <answer correct="false">Engines reject islands that touch</answer>
+    <answer correct="false">It shrinks the texture file size</answer>
+    <explanation lang="en">Smaller mipmap levels average neighboring pixels, so islands packed too tightly pick up their neighbors' colors at a distance.</explanation>
+  </question>
+  <question id="prog_blender_123" level="4">
+    <prompt lang="en">Mirrored parts can share UV space in the color map. Why not in a lightmap UV?</prompt>
+    <answer correct="false">Lightmaps need square textures only</answer>
+    <answer correct="false">Lightmaps ignore UVs completely</answer>
+    <answer correct="false">Overlaps double the lightmap size</answer>
+    <answer correct="true">Each face needs its own lit pixels</answer>
+    <explanation lang="en">Baked light differs per spot, so overlapping faces would share one shadow; that is why engines use a separate unique UV2.</explanation>
+  </question>
+  <question id="prog_blender_124" level="4">
+    <prompt lang="en">A DirectX-style normal map looks lit from below in Blender. What fixes it?</prompt>
+    <answer correct="false">Set its color space to sRGB</answer>
+    <answer correct="false">Raise its Strength</answer>
+    <answer correct="true">Invert its green channel</answer>
+    <answer correct="false">Use a Bump node</answer>
+    <explanation lang="en">Blender expects OpenGL (Y+) normal maps; DirectX (Y-) maps store green flipped, so dents look like bumps until inverted.</explanation>
+  </question>
+  <question id="prog_blender_125" level="4">
+    <prompt lang="en">Baking high-poly detail onto a low-poly model with Selected to Active: which is active?</prompt>
+    <answer correct="false">The high-poly model</answer>
+    <answer correct="true">The low-poly model</answer>
+    <answer correct="false">Whichever has more UVs</answer>
+    <answer correct="false">A third cage object</answer>
+    <explanation lang="en">Select the high-poly first, then Shift-click the low-poly so it is active; the bake goes into the active object's image.</explanation>
+  </question>
+  <question id="prog_blender_126" level="4">
+    <prompt lang="en">A normal map bake has missing patches where the high-poly sticks out. What helps?</prompt>
+    <answer correct="false">Lower the bake margin</answer>
+    <answer correct="true">Raise Extrusion or use a cage</answer>
+    <answer correct="false">Switch to EEVEE</answer>
+    <answer correct="false">Bake with more render samples</answer>
+    <explanation lang="en">Rays start from the low-poly surface; Extrusion or a cage pushes their start outward so they hit parts outside it.</explanation>
+  </question>
+  <question id="prog_blender_127" level="4">
+    <prompt lang="en">What does the Weighted Normal modifier do for beveled hard-surface models?</prompt>
+    <answer correct="false">Adds extra segments to each bevel</answer>
+    <answer correct="false">Flips inverted normals</answer>
+    <answer correct="true">Makes big flat faces shade flat</answer>
+    <answer correct="false">Removes custom normals</answer>
+    <explanation lang="en">It weights each vertex normal by face area, so large faces stay flat and the small bevels take the shading gradient.</explanation>
+  </question>
+  <question id="prog_blender_128" level="4">
+    <prompt lang="en">Booleans give broken results. Which mesh property should both objects have?</prompt>
+    <answer correct="true">Closed, manifold geometry</answer>
+    <answer correct="false">Faces that are all triangles</answer>
+    <answer correct="false">Matching material slots</answer>
+    <answer correct="false">The same origin point</answer>
+    <explanation lang="en">Booleans need a clear inside and outside, so holes, loose edges and flipped normals confuse them.</explanation>
+  </question>
+  <question id="prog_blender_129" level="4">
+    <prompt lang="en">How do you find holes and stray edges that break 3D printing or booleans?</prompt>
+    <answer correct="false">Select &gt; Select Random</answer>
+    <answer correct="false">Mesh &gt; Clean Up &gt; Limited Dissolve</answer>
+    <answer correct="false">Select &gt; Checker Deselect</answer>
+    <answer correct="true">Select All by Trait &gt; Non Manifold</answer>
+    <explanation lang="en">Non Manifold selects edges with fewer or more than two faces, such as hole borders, loose wires and internal faces.</explanation>
+  </question>
+  <question id="prog_blender_130" level="4">
+    <prompt lang="en">A Bevel modifier looks wider on one side of a stretched box. Most likely fix?</prompt>
+    <answer correct="false">Add more segments</answer>
+    <answer correct="false">Recalculate normals</answer>
+    <answer correct="true">Apply the scale with Ctrl+A</answer>
+    <answer correct="false">Switch Limit Method to None</answer>
+    <explanation lang="en">Modifiers work in local space, so a non-uniform object scale stretches the bevel width; applying the scale evens it out.</explanation>
+  </question>
+  <question id="prog_blender_131" level="4">
+    <prompt lang="en">You want a chain of links to follow a path. What order do the modifiers need?</prompt>
+    <answer correct="true">Array above Curve</answer>
+    <answer correct="false">Curve above Array</answer>
+    <answer correct="false">Order does not matter</answer>
+    <answer correct="false">Curve must be applied first</answer>
+    <explanation lang="en">The stack runs top to bottom: Array first builds the full chain, then Curve bends its whole length along the path.</explanation>
+  </question>
+  <question id="prog_blender_132" level="4">
+    <prompt lang="en">Why choose Multires over Dyntopo for a sculpt that will be baked onto a low-poly?</prompt>
+    <answer correct="false">Multires sculpts faster</answer>
+    <answer correct="true">It keeps the base mesh and its UVs</answer>
+    <answer correct="false">It adds detail only where needed</answer>
+    <answer correct="false">Dyntopo cannot use X symmetry at all</answer>
+    <explanation lang="en">Multires keeps the low base mesh with its UVs and stores detail in levels you can step down, ideal for baking.</explanation>
+  </question>
+  <question id="prog_blender_133" level="4">
+    <prompt lang="en">EEVEE in Blender 4.2+ has no Bloom checkbox. How do you get bloom?</prompt>
+    <answer correct="true">A Glare node set to Bloom</answer>
+    <answer correct="false">Raise Emission Strength</answer>
+    <answer correct="false">Enable Screen Space Reflections</answer>
+    <answer correct="false">Use the Workbench engine</answer>
+    <explanation lang="en">4.2 removed EEVEE's Bloom option; add a Glare node in Bloom mode in the Compositor, which can also show in the viewport.</explanation>
+  </question>
+  <question id="prog_blender_134" level="4">
+    <prompt lang="en">Since Blender 4.0, which view transform is the default in new files?</prompt>
+    <answer correct="false">Filmic</answer>
+    <answer correct="false">Standard</answer>
+    <answer correct="false">Khronos PBR Neutral</answer>
+    <answer correct="true">AgX</answer>
+    <explanation lang="en">AgX replaced Filmic as the default in 4.0; it handles very bright, saturated colors more gracefully.</explanation>
+  </question>
+  <question id="prog_blender_135" level="4">
+    <prompt lang="en">How do you light a scene with an HDRI image?</prompt>
+    <answer correct="false">Load it into a Sun light</answer>
+    <answer correct="false">Set it as a camera background image</answer>
+    <answer correct="true">Environment Texture in the World</answer>
+    <answer correct="false">Put it on a big emissive plane</answer>
+    <explanation lang="en">An Environment Texture node in the World shader wraps the HDRI around the scene, giving both light and reflections.</explanation>
+  </question>
+  <question id="prog_blender_136" level="4">
+    <prompt lang="en">With Node Wrangler on, what does Ctrl+Shift+click on a shader node do?</prompt>
+    <answer correct="true">Previews its output directly</answer>
+    <answer correct="false">Deletes it and its links</answer>
+    <answer correct="false">Mutes the node</answer>
+    <answer correct="false">Groups it with its neighbors</answer>
+    <explanation lang="en">Node Wrangler wires the clicked node's output to the Material Output, so you can check one texture or mask in the viewport.</explanation>
+  </question>
+  <question id="prog_blender_137" level="4">
+    <prompt lang="en">A model with a Mirror modifier exports to glTF as only one half. Likely cause?</prompt>
+    <answer correct="false">glTF cannot hold mirrored meshes</answer>
+    <answer correct="false">The normals were all flipped</answer>
+    <answer correct="false">+Y Up was turned off</answer>
+    <answer correct="true">Apply Modifiers was off</answer>
+    <explanation lang="en">The glTF exporter's Apply Modifiers option (off by default) writes the evaluated mesh; without it only the base half exports.</explanation>
+  </question>
+  <question id="prog_blender_138" level="4">
+    <prompt lang="en">Blender is Z-up and glTF is Y-up. What does the exporter's +Y Up option do?</prompt>
+    <answer correct="false">Rotates the camera only</answer>
+    <answer correct="true">Converts the axes for you</answer>
+    <answer correct="false">Flips the normals</answer>
+    <answer correct="false">Scales the whole scene by 100</answer>
+    <explanation lang="en">+Y Up (on by default) converts Blender's Z-up coordinates to glTF's Y-up, so models stand upright in three.js.</explanation>
+  </question>
+  <question id="prog_blender_139" level="4">
+    <prompt lang="en">Which FBX export option bakes the axis change into the mesh to avoid odd rotations in Unity?</prompt>
+    <answer correct="false">Apply Unit</answer>
+    <answer correct="false">Apply Scalings</answer>
+    <answer correct="false">Add Leaf Bones</answer>
+    <answer correct="true">Apply Transform</answer>
+    <explanation lang="en">Apply Transform writes the axis conversion into the vertex data, so objects import with zero rotation; it is marked experimental.</explanation>
+  </question>
+  <question id="prog_blender_140" level="4">
+    <prompt lang="en">How can Unity build an LOD Group from one FBX file automatically?</prompt>
+    <answer correct="false">Put each LOD in a separate scene</answer>
+    <answer correct="true">Name meshes Rock_LOD0, Rock_LOD1</answer>
+    <answer correct="false">Add a Decimate modifier</answer>
+    <answer correct="false">Export with Apply Transform</answer>
+    <explanation lang="en">Unity reads the _LOD0, _LOD1... suffixes, where 0 is the most detailed, and creates an LOD Group on import.</explanation>
+  </question>
+  <question id="prog_blender_141" level="4">
+    <prompt lang="en">A game prop uses six materials. Why merge them into one with a texture atlas?</prompt>
+    <answer correct="false">Atlases allow higher poly counts</answer>
+    <answer correct="false">Unity accepts only one material per file</answer>
+    <answer correct="true">Fewer materials mean fewer draw calls</answer>
+    <answer correct="false">Atlases remove the need for UVs</answer>
+    <explanation lang="en">Each material on a mesh is usually its own draw call; one atlas texture and material lets the engine draw it in one go.</explanation>
+  </question>
+  <question id="prog_blender_142" level="4">
+    <prompt lang="en">A rig animated with IK and constraints must play in Unity. What should be done first?</prompt>
+    <answer correct="false">Delete the constraints and export</answer>
+    <answer correct="false">Export as OBJ</answer>
+    <answer correct="true">Bake the action to keyframes</answer>
+    <answer correct="false">Convert bones to empties</answer>
+    <explanation lang="en">Engines do not run Blender constraints, so the motion must become plain keyframes: Bake Action (or the exporter's baking) does that.</explanation>
+  </question>
+  <question id="prog_blender_143" level="4">
+    <prompt lang="en">In the Action Editor, what does Push Down do with the current action?</prompt>
+    <answer correct="false">Deletes its keyframes</answer>
+    <answer correct="true">Moves it into an NLA strip</answer>
+    <answer correct="false">Copies it to the clipboard</answer>
+    <answer correct="false">Lowers every key value by one</answer>
+    <explanation lang="en">Push Down turns the action into a strip on an NLA track, freeing the object for a new action; strips can then be layered.</explanation>
+  </question>
+  <question id="prog_blender_144" level="4">
+    <prompt lang="en">Which F-Curve modifier makes a walk cycle repeat forever in the Graph Editor?</prompt>
+    <answer correct="false">Noise</answer>
+    <answer correct="false">Envelope</answer>
+    <answer correct="false">Stepped</answer>
+    <answer correct="true">Cycles</answer>
+    <explanation lang="en">The Cycles modifier repeats the keyed range before and after it; Channel &gt; Extrapolation Mode &gt; Make Cyclic adds it.</explanation>
+  </question>
+  <question id="prog_blender_145" level="4">
+    <prompt lang="en">What do Blender shape keys become in a glTF file?</prompt>
+    <answer correct="false">Bone animations</answer>
+    <answer correct="true">Morph targets</answer>
+    <answer correct="false">Vertex colors</answer>
+    <answer correct="false">Separate meshes</answer>
+    <explanation lang="en">Shape keys export as glTF morph targets (blend shapes in Unity), and their Value animation exports as weights.</explanation>
+  </question>
+  <question id="prog_blender_146" level="4">
+    <prompt lang="en">How do you pose a character rig linked from another .blend in your shot file?</prompt>
+    <answer correct="true">Make a Library Override</answer>
+    <answer correct="false">Append the rig twice in a row</answer>
+    <answer correct="false">Use File &gt; Recover</answer>
+    <answer correct="false">Unlink the library</answer>
+    <explanation lang="en">A Library Override makes local, editable versions of linked data, so the rig can be posed while still updating from the library.</explanation>
+  </question>
+  <question id="prog_blender_147" level="4">
+    <prompt lang="en">In a Blender file path, what does a leading // mean?</prompt>
+    <answer correct="false">A network drive</answer>
+    <answer correct="false">The folder Blender is installed in</answer>
+    <answer correct="false">The user's home folder</answer>
+    <answer correct="true">Relative to the .blend file</answer>
+    <explanation lang="en">//textures/wood.png is relative to the .blend's folder, so the project still finds its files after it is moved.</explanation>
+  </question>
+  <question id="prog_blender_148" level="4">
+    <prompt lang="en">Why can an unused material vanish after saving and reopening a file?</prompt>
+    <answer correct="false">Blender compresses it</answer>
+    <answer correct="true">Data with zero users is not saved</answer>
+    <answer correct="false">Materials expire after a week</answer>
+    <answer correct="false">It was moved to the Asset Browser</answer>
+    <explanation lang="en">Data-blocks with no users are skipped when saving; the Fake User (shield) button keeps them.</explanation>
+  </question>
+  <question id="prog_blender_149" level="4">
+    <prompt lang="en">In Geometry Nodes, what does a diamond-shaped socket mean?</prompt>
+    <answer correct="true">It can vary per element (a field)</answer>
+    <answer correct="false">It accepts geometry and nothing else</answer>
+    <answer correct="false">It is an output nobody uses</answer>
+    <answer correct="false">It holds one integer value</answer>
+    <explanation lang="en">A diamond marks a field: a value that can differ per point, edge or face, like Position, evaluated on the geometry.</explanation>
+  </question>
+  <question id="prog_blender_150" level="4">
+    <prompt lang="en">After Instance on Points, a Set Position node will not move each rock's vertices. Why?</prompt>
+    <answer correct="false">Set Position works only on curves</answer>
+    <answer correct="false">The rocks need UV maps first</answer>
+    <answer correct="true">They are instances; use Realize Instances</answer>
+    <answer correct="false">Points cannot store a position</answer>
+    <explanation lang="en">Instances share one mesh and only their transforms can change; Realize Instances turns them into real, editable geometry.</explanation>
+  </question>
+  <question id="prog_blender_151" level="4">
+    <prompt lang="en">A script calls bpy.ops 10,000 times in a loop and is very slow. Better approach?</prompt>
+    <answer correct="false">Run it in the Python Console instead</answer>
+    <answer correct="true">Edit bpy.data or mesh data directly</answer>
+    <answer correct="false">Run the loop from several threads</answer>
+    <answer correct="false">Add time.sleep() between calls</answer>
+    <explanation lang="en">Each operator call checks context, updates the scene and may push undo; writing to data such as mesh.vertices is far faster.</explanation>
+  </question>
+  <question id="prog_blender_152" level="4">
+    <prompt lang="en">A mesh vertex's v.co is local. How do you get its world position?</prompt>
+    <answer correct="false">v.co + obj.location</answer>
+    <answer correct="false">obj.location @ v.co</answer>
+    <answer correct="false">v.co * obj.scale</answer>
+    <answer correct="true">obj.matrix_world @ v.co</answer>
+    <explanation lang="en">matrix_world holds location, rotation, scale and parents; multiplying with @ maps local coordinates to world space.</explanation>
+  </question>
+  <question id="prog_blender_153" level="4">
+    <prompt lang="en">bpy.context.active_object = obj raises an error. What sets the active object?</prompt>
+    <answer correct="true">context.view_layer.objects.active = obj</answer>
+    <answer correct="false">context.scene.objects.active = obj</answer>
+    <answer correct="false">obj.select = True</answer>
+    <answer correct="false">obj.active_set(True)</answer>
+    <explanation lang="en">Context members are read-only; the active object belongs to the view layer, so set view_layer.objects.active.</explanation>
+  </question>
+  <question id="prog_blender_154" level="4">
+    <prompt lang="en">obj = bpy.data.objects.new('Box', mesh) runs, but nothing appears. What is missing?</prompt>
+    <answer correct="false">Calling mesh.update()</answer>
+    <answer correct="true">Linking obj to a collection</answer>
+    <answer correct="false">Setting obj.hide_render = False</answer>
+    <answer correct="false">Saving the file</answer>
+    <explanation lang="en">New objects exist only in bpy.data until linked, e.g. with bpy.context.collection.objects.link(obj).</explanation>
+  </question>
+  <question id="prog_blender_155" level="4">
+    <prompt lang="en">What should an Operator's execute() return when it succeeds?</prompt>
+    <answer correct="false">True</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">{'FINISHED'}</answer>
+    <answer correct="false">'OK'</answer>
+    <explanation lang="en">execute returns a set: {'FINISHED'} on success or {'CANCELLED'} when nothing was done; modal operators use {'RUNNING_MODAL'}.</explanation>
+  </question>
+  <question id="prog_blender_156" level="4">
+    <prompt lang="en">An IK constraint on a forearm bone bends the whole spine. Which setting limits it to the arm?</prompt>
+    <answer correct="true">Chain Length</answer>
+    <answer correct="false">Iterations</answer>
+    <answer correct="false">Pole Angle</answer>
+    <answer correct="false">Weight Position</answer>
+    <explanation lang="en">Chain Length counts bones up from the IK bone; 0 means all parents, so 2 covers just the forearm and upper arm.</explanation>
+  </question>
+  <question id="prog_blender_157" level="4">
+    <prompt lang="en">In an IK leg, what does the Pole Target control?</prompt>
+    <answer correct="false">How far the foot can reach</answer>
+    <answer correct="true">Which way the knee points</answer>
+    <answer correct="false">How many bones bend</answer>
+    <answer correct="false">The speed of the solver</answer>
+    <explanation lang="en">The pole target sets the plane the chain bends in, so a target in front of the knee keeps it pointing forward.</explanation>
+  </question>
+  <question id="prog_blender_158" level="4">
+    <prompt lang="en">What can OBJ not store that FBX and glTF can?</prompt>
+    <answer correct="true">Armatures and skinned animation</answer>
+    <answer correct="false">UV coordinates</answer>
+    <answer correct="false">Vertex normals</answer>
+    <answer correct="false">Polygons with more than four sides</answer>
+    <explanation lang="en">OBJ is static geometry with UVs, normals and .mtl materials; it has no bones, skin weights or animation.</explanation>
+  </question>
+  <question id="prog_blender_159" level="4">
+    <prompt lang="en">In Cycles, how do you render only the shadow a CG object casts onto a filmed floor?</prompt>
+    <answer correct="true">Make the floor a Shadow Catcher</answer>
+    <answer correct="false">Set the floor to Holdout</answer>
+    <answer correct="false">Hide the floor in renders</answer>
+    <answer correct="false">Give the floor an Emission shader</answer>
+    <explanation lang="en">Object &gt; Visibility &gt; Shadow Catcher makes a surface invisible except for the shadows and light it receives, ready to composite.</explanation>
+  </question>
+  <question id="prog_blender_160" level="4">
+    <prompt lang="en">A 2048 px texture covers a wall 4 m wide. What is its texel density?</prompt>
+    <answer correct="false">2048 px/m</answer>
+    <answer correct="false">1024 px/m</answer>
+    <answer correct="false">8192 px/m</answer>
+    <answer correct="true">512 px/m</answer>
+    <explanation lang="en">Texel density is pixels divided by meters: 2048 / 4 = 512 px/m. A 2 m wall would get 1024 px/m.</explanation>
+  </question>
+  <question id="prog_blender_161" level="5">
+    <prompt lang="en">In Blender 4.1+ Object Mode, what does K do in the 3D Viewport?</prompt>
+    <answer correct="false">Starts the Knife tool</answer>
+    <answer correct="true">Inserts keys via a Keying Set menu</answer>
+    <answer correct="false">Deletes all keyframes of the selection</answer>
+    <answer correct="false">Toggles Auto Keying on or off</answer>
+    <explanation lang="en">Since 4.1, I keys the default channels from Preferences with no menu, and K opens a menu to insert keys with a Keying Set.</explanation>
+  </question>
+  <question id="prog_blender_162" level="5">
+    <prompt lang="en">In Blender 4.0, what replaced armature bone layers and bone groups?</prompt>
+    <answer correct="false">Vertex groups</answer>
+    <answer correct="false">Scene collections</answer>
+    <answer correct="false">Bone constraints</answer>
+    <answer correct="true">Bone collections</answer>
+    <explanation lang="en">4.0 introduced named Bone Collections, which can be nested, hidden or soloed, replacing the 32 fixed bone layers.</explanation>
+  </question>
+  <question id="prog_blender_163" level="5">
+    <prompt lang="en">Since Blender 4.4, how can one action animate both an object and its material?</prompt>
+    <answer correct="false">With an NLA meta strip</answer>
+    <answer correct="false">With two linked duplicates</answer>
+    <answer correct="true">With one action slot for each</answer>
+    <answer correct="false">With a driver on the material color</answer>
+    <explanation lang="en">4.4 added slotted actions: an action holds separate slots, and each animated data-block picks the action and its own slot.</explanation>
+  </question>
+  <question id="prog_blender_164" level="5">
+    <prompt lang="en">Since Blender 4.2, where can a set of objects be re-exported to glTF in one click?</prompt>
+    <answer correct="true">Collection Properties &gt; Exporters</answer>
+    <answer correct="false">File &gt; Export &gt; Batch</answer>
+    <answer correct="false">Preferences &gt; File Paths &gt; Export</answer>
+    <answer correct="false">The Asset Browser</answer>
+    <explanation lang="en">4.2 added collection exporters: the settings are saved on the collection, so one button re-exports it with the same options.</explanation>
+  </question>
+  <question id="prog_blender_165" level="5">
+    <prompt lang="en">Since Blender 4.2, which file describes an add-on packaged as an extension?</prompt>
+    <answer correct="false">setup.py</answer>
+    <answer correct="true">blender_manifest.toml</answer>
+    <answer correct="false">addon.json</answer>
+    <answer correct="false">pyproject.toml</answer>
+    <explanation lang="en">Extensions carry a blender_manifest.toml with id, version, license and permissions, replacing the bl_info dict of legacy add-ons.</explanation>
+  </question>
+  <question id="prog_blender_166" level="5">
+    <prompt lang="en">Blender 4.0 removed passing a context dict to bpy.ops. What replaces it?</prompt>
+    <answer correct="true">with context.temp_override(...):</answer>
+    <answer correct="false">bpy.ops.override(...)</answer>
+    <answer correct="false">context.copy() alone</answer>
+    <answer correct="false">bpy.ops.call(ctx, ...)</answer>
+    <explanation lang="en">Wrap the operator call in a with context.temp_override(area=..., active_object=...) block to change what it sees.</explanation>
+  </question>
+  <question id="prog_blender_167" level="5">
+    <prompt lang="en">blender -b scene.blend -a -o //out/frame ignores the output path. Which order works?</prompt>
+    <answer correct="false">blender -a -b scene.blend -o //out/frame</answer>
+    <answer correct="false">blender -o //out/frame -a -b scene.blend</answer>
+    <answer correct="true">blender -b scene.blend -o //out/frame -a</answer>
+    <answer correct="false">blender scene.blend -a -b -o //out/frame</answer>
+    <explanation lang="en">Arguments run left to right and -a starts rendering at once, so -o must come before it, after the .blend is loaded.</explanation>
+  </question>
+  <question id="prog_blender_168" level="5">
+    <prompt lang="en">Which call gives a BMesh you can edit live while the object is in Edit Mode?</prompt>
+    <answer correct="true">bmesh.from_edit_mesh(obj.data)</answer>
+    <answer correct="false">bmesh.new(obj.data)</answer>
+    <answer correct="false">obj.data.to_bmesh()</answer>
+    <answer correct="false">bmesh.ops.edit_mesh(obj.data)</answer>
+    <explanation lang="en">bmesh.from_edit_mesh wraps the edit-mode mesh; after changes call bmesh.update_edit_mesh(obj.data) to refresh the view.</explanation>
+  </question>
+  <question id="prog_blender_169" level="5">
+    <prompt lang="en">In Edit Mode you moved vertices, but obj.data.vertices still has the old positions. Why?</prompt>
+    <answer correct="false">The undo stack is full</answer>
+    <answer correct="false">Python caches all the mesh data</answer>
+    <answer correct="false">Vertices are read-only</answer>
+    <answer correct="true">Edit Mode data syncs on exit</answer>
+    <explanation lang="en">Edit Mode works on a separate BMesh; it is written to obj.data on leaving Edit Mode or by obj.update_from_editmode().</explanation>
+  </question>
+  <question id="prog_blender_170" level="5">
+    <prompt lang="en">How does a script read a mesh with all its modifiers applied, without applying them?</prompt>
+    <answer correct="false">obj.data.copy()</answer>
+    <answer correct="false">obj.modifiers.apply_all()</answer>
+    <answer correct="true">obj.evaluated_get(depsgraph).to_mesh()</answer>
+    <answer correct="false">bpy.data.meshes.evaluate(obj)</answer>
+    <explanation lang="en">Get the depsgraph with context.evaluated_depsgraph_get(); the evaluated object's to_mesh() returns the final geometry.</explanation>
+  </question>
+  <question id="prog_blender_171" level="5">
+    <prompt lang="en">A frame_change_post handler stops running after File &gt; Open. What keeps it?</prompt>
+    <answer correct="false">Registering it twice</answer>
+    <answer correct="false">Storing it in bpy.data.texts</answer>
+    <answer correct="false">Calling it from draw()</answer>
+    <answer correct="true">The @persistent decorator</answer>
+    <explanation lang="en">Handlers are cleared when a file loads unless they are decorated with @bpy.app.handlers.persistent.</explanation>
+  </question>
+  <question id="prog_blender_172" level="5">
+    <prompt lang="en">Setting obj.name inside a Panel's draw() raises an error. Why?</prompt>
+    <answer correct="false">Panels cannot read objects</answer>
+    <answer correct="false">Names can only be set in invoke()</answer>
+    <answer correct="true">draw() may not write to ID data</answer>
+    <answer correct="false">obj.name is always read-only</answer>
+    <explanation lang="en">draw() runs on every redraw in a restricted context; change data in an operator or a property update callback instead.</explanation>
+  </question>
+  <question id="prog_blender_173" level="5">
+    <prompt lang="en">What does each item in an EnumProperty's items list look like?</prompt>
+    <answer correct="true">(identifier, name, description)</answer>
+    <answer correct="false">{name: value}</answer>
+    <answer correct="false">A single string</answer>
+    <answer correct="false">(index, value)</answer>
+    <explanation lang="en">Items are tuples like ('CUBE', 'Cube', 'Add a cube'); an optional icon and number can follow.</explanation>
+  </question>
+  <question id="prog_blender_174" level="5">
+    <prompt lang="en">What does bpy.data.objects.new('Ctrl', None) create?</prompt>
+    <answer correct="false">An error</answer>
+    <answer correct="false">An empty mesh object</answer>
+    <answer correct="false">A camera</answer>
+    <answer correct="true">An Empty object</answer>
+    <explanation lang="en">Passing None as the data makes an Empty, which has only a transform; link it to a collection to see it.</explanation>
+  </question>
+  <question id="prog_blender_175" level="5">
+    <prompt lang="en">Why triangulate a low-poly model before baking its normal map for a game?</prompt>
+    <answer correct="false">Cycles can only bake triangulated meshes</answer>
+    <answer correct="true">So the engine splits quads identically</answer>
+    <answer correct="false">Normal maps need square UV islands</answer>
+    <answer correct="false">Triangles need no tangent data</answer>
+    <explanation lang="en">Tangent-space normals depend on how quads are split; baking and rendering the same triangles (MikkTSpace) avoids shading seams.</explanation>
+  </question>
+  <question id="prog_blender_176" level="5">
+    <prompt lang="en">In a packed glTF ORM texture, which channel holds roughness?</prompt>
+    <answer correct="false">Red</answer>
+    <answer correct="true">Green</answer>
+    <answer correct="false">Blue</answer>
+    <answer correct="false">Alpha</answer>
+    <explanation lang="en">glTF reads occlusion from R, roughness from G and metallic from B, so one image can carry all three.</explanation>
+  </question>
+  <question id="prog_blender_177" level="5">
+    <prompt lang="en">How does Blender's glTF exporter find a baked ambient occlusion map to export?</prompt>
+    <answer correct="false">From the alpha of the Base Color</answer>
+    <answer correct="false">From an AO pass in the View Layer</answer>
+    <answer correct="true">From a glTF Material Output group</answer>
+    <answer correct="false">From the World settings</answer>
+    <explanation lang="en">The exporter looks for a node group named glTF Material Output with an Occlusion input; Blender itself does not render it.</explanation>
+  </question>
+  <question id="prog_blender_178" level="5">
+    <prompt lang="en">A Blender rig has extra '_end' bones at every chain tip in Unity. Which FBX option adds them?</prompt>
+    <answer correct="true">Add Leaf Bones</answer>
+    <answer correct="false">Only Deform Bones</answer>
+    <answer correct="false">Primary Bone Axis</answer>
+    <answer correct="false">Bake Animation</answer>
+    <explanation lang="en">Add Leaf Bones (on by default) appends an end bone to each chain to store its length; turn it off for game rigs.</explanation>
+  </question>
+  <question id="prog_blender_179" level="5">
+    <prompt lang="en">A rig has many control bones that move no vertices. Which FBX option leaves them out?</prompt>
+    <answer correct="false">Add Leaf Bones</answer>
+    <answer correct="false">Key All Bones</answer>
+    <answer correct="true">Only Deform Bones</answer>
+    <answer correct="false">Force Connect Children</answer>
+    <explanation lang="en">Only Deform Bones writes bones with Deform enabled (plus parents they need), keeping controls and IK helpers out.</explanation>
+  </question>
+  <question id="prog_blender_180" level="5">
+    <prompt lang="en">Which Up and Forward axes does Blender's FBX exporter use by default?</prompt>
+    <answer correct="false">Z Up, Y Forward</answer>
+    <answer correct="false">Y Up, Z Forward</answer>
+    <answer correct="false">Z Up, X Forward</answer>
+    <answer correct="true">Y Up, -Z Forward</answer>
+    <explanation lang="en">The defaults, Y Up and -Z Forward, match the Y-up convention of Unity and most other apps; Blender itself is Z-up.</explanation>
+  </question>
+  <question id="prog_blender_181" level="5">
+    <prompt lang="en">'Bone Heat Weighting: failed to find solution' appears. What usually fixes it?</prompt>
+    <answer correct="false">Adding more bones</answer>
+    <answer correct="false">Turning X-Axis Mirror on in the rig</answer>
+    <answer correct="false">Switching to Cycles</answer>
+    <answer correct="true">Merging doubles and fixing the mesh</answer>
+    <explanation lang="en">Heat weighting fails on duplicate vertices, overlapping or non-manifold parts and tiny scales; clean the mesh and apply scale.</explanation>
+  </question>
+  <question id="prog_blender_182" level="5">
+    <prompt lang="en">Rotation F-curves jump by 360° and the bone spins between keys. What fixes it?</prompt>
+    <answer correct="true">Discontinuity (Euler) Filter</answer>
+    <answer correct="false">Clean Channels</answer>
+    <answer correct="false">Bake Sound to F-Curves</answer>
+    <answer correct="false">Sample Keyframes</answer>
+    <explanation lang="en">Channel &gt; Discontinuity (Euler) Filter adds or removes full turns between keys so Euler curves stay continuous.</explanation>
+  </question>
+  <question id="prog_blender_183" level="5">
+    <prompt lang="en">Where can the Multiresolution modifier sit in the stack?</prompt>
+    <answer correct="false">Anywhere in the stack</answer>
+    <answer correct="true">Before any Generate modifier</answer>
+    <answer correct="false">Only after Subdivision Surface</answer>
+    <answer correct="false">Only at the very bottom</answer>
+    <explanation lang="en">Multires cannot follow modifiers that change geometry, such as Generate ones; deform modifiers after it act on its levels.</explanation>
+  </question>
+  <question id="prog_blender_184" level="5">
+    <prompt lang="en">Which Geometry Nodes feature lets each frame build on the previous frame's result?</prompt>
+    <answer correct="false">Repeat Zone</answer>
+    <answer correct="true">Simulation Zone</answer>
+    <answer correct="false">Bake node</answer>
+    <answer correct="false">Capture Attribute</answer>
+    <explanation lang="en">A Simulation Zone passes its state from one frame to the next, which is how particle or growth effects are built.</explanation>
+  </question>
+  <question id="prog_blender_185" level="5">
+    <prompt lang="en">A GLB exported with Draco compression fails to load in three.js. What is missing?</prompt>
+    <answer correct="false">An OBJLoader fallback</answer>
+    <answer correct="true">A DRACOLoader set on GLTFLoader</answer>
+    <answer correct="false">A KTX2Loader set on the GLTFLoader</answer>
+    <answer correct="false">The .bin file</answer>
+    <explanation lang="en">Draco meshes need a decoder: create a DRACOLoader, point it at the decoder files and pass it to GLTFLoader.setDRACOLoader.</explanation>
+  </question>
+  <question id="prog_blender_186" level="5">
+    <prompt lang="en">For a baked normal map, where should a low-poly model's hard (sharp) edges go?</prompt>
+    <answer correct="false">Only on quads</answer>
+    <answer correct="false">Away from any UV seam</answer>
+    <answer correct="false">Inside a single UV island</answer>
+    <answer correct="true">On UV seams</answer>
+    <explanation lang="en">A hard edge splits the vertex normals and the baked map changes sharply there; a UV seam gives it padding and hides the line.</explanation>
+  </question>
+  <question id="prog_blender_187" level="5">
+    <prompt lang="en">Where does Blender store custom split normals?</prompt>
+    <answer correct="true">Per face corner</answer>
+    <answer correct="false">Per vertex</answer>
+    <answer correct="false">Per edge</answer>
+    <answer correct="false">Per object</answer>
+    <explanation lang="en">Custom normals live on face corners, so one vertex can have a different normal in each face that uses it.</explanation>
+  </question>
+  <question id="prog_blender_188" level="5">
+    <prompt lang="en">In Blender's mesh API, what is an item of mesh.loops?</prompt>
+    <answer correct="false">A closed ring of edges</answer>
+    <answer correct="false">An edge loop the user selected</answer>
+    <answer correct="true">One corner of a face</answer>
+    <answer correct="false">A cycle of repeated keyframes</answer>
+    <explanation lang="en">Each polygon lists its corners in mesh.loops; a loop points to one vertex and one edge, and UVs are stored per loop.</explanation>
+  </question>
+  <question id="prog_blender_189" level="5">
+    <prompt lang="en">How does the Exclude checkbox on a collection differ from hiding it with the eye?</prompt>
+    <answer correct="true">It removes it from the view layer</answer>
+    <answer correct="false">It hides it only in final renders</answer>
+    <answer correct="false">It deletes the collection's objects</answer>
+    <answer correct="false">It works exactly like the eye icon</answer>
+    <explanation lang="en">Excluded collections are not evaluated at all; the eye only hides objects in the viewport while they still compute.</explanation>
+  </question>
+  <question id="prog_blender_190" level="5">
+    <prompt lang="en">In Blender's Python Console, what are C and D?</prompt>
+    <answer correct="false">Copy and delete helpers</answer>
+    <answer correct="true">bpy.context and bpy.data</answer>
+    <answer correct="false">bpy.ops and bpy.types</answer>
+    <answer correct="false">The Cube and its mesh Data</answer>
+    <explanation lang="en">The console predefines C = bpy.context and D = bpy.data, so C.object or D.materials save typing.</explanation>
+  </question>
+  <question id="prog_blender_191" level="5">
+    <prompt lang="en">Without 'UNDO' in an operator's bl_options, what happens after it runs?</prompt>
+    <answer correct="false">It can never be run a second time</answer>
+    <answer correct="false">It no longer shows up in F3 search</answer>
+    <answer correct="false">It always runs in the background</answer>
+    <answer correct="true">It adds no undo step of its own</answer>
+    <explanation lang="en">bl_options = {'REGISTER', 'UNDO'} pushes an undo step and enables the Adjust Last Operation panel for its properties.</explanation>
+  </question>
+  <question id="prog_blender_192" level="5">
+    <prompt lang="en">For a Panel in the 3D Viewport's N sidebar, which bl_region_type is used?</prompt>
+    <answer correct="true">'UI'</answer>
+    <answer correct="false">'TOOLS'</answer>
+    <answer correct="false">'WINDOW'</answer>
+    <answer correct="false">'HEADER'</answer>
+    <explanation lang="en">bl_space_type 'VIEW_3D' with bl_region_type 'UI' puts it in the sidebar, and bl_category names its tab.</explanation>
+  </question>
+  <question id="prog_blender_193" level="5">
+    <prompt lang="en">A bone's Euler rotation gets stuck as two axes line up. Which rotation mode avoids this?</prompt>
+    <answer correct="false">XYZ Euler</answer>
+    <answer correct="false">ZYX Euler</answer>
+    <answer correct="true">Quaternion (WXYZ)</answer>
+    <answer correct="false">YXZ Euler</answer>
+    <explanation lang="en">Any Euler order can gimbal lock when its middle axis turns 90°; quaternions, Blender's default for bones, do not.</explanation>
+  </question>
+  <question id="prog_blender_194" level="5">
+    <prompt lang="en">Weights were copied from another mesh, but the bones do not move it. What must match?</prompt>
+    <answer correct="false">Material slot names</answer>
+    <answer correct="true">Vertex group and bone names</answer>
+    <answer correct="false">UV map names</answer>
+    <answer correct="false">The object and armature names</answer>
+    <explanation lang="en">The Armature modifier links each vertex group to the bone with the exact same name; a typo means that part never moves.</explanation>
+  </question>
+  <question id="prog_blender_195" level="5">
+    <prompt lang="en">With the bundled Rigify add-on, what do you do after fitting a metarig to a character?</prompt>
+    <answer correct="false">Apply all its modifiers</answer>
+    <answer correct="false">Apply all of its bone constraints</answer>
+    <answer correct="false">Export it to FBX right away</answer>
+    <answer correct="true">Generate the final rig from it</answer>
+    <explanation lang="en">Rigify's metarig is a simple guide skeleton; Generate Rig builds the full control rig with IK/FK switches from it.</explanation>
+  </question>
+  <question id="prog_blender_196" level="5">
+    <prompt lang="en">By default, how many bone influences per vertex does the glTF exporter keep?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">Unlimited</answer>
+    <explanation lang="en">Real-time engines usually expect 4 weights per vertex, so extra ones are dropped; the exporter can include all if needed.</explanation>
+  </question>
+  <question id="prog_blender_197" level="5">
+    <prompt lang="en">A material uses a .tga texture. What does the glTF exporter do with it?</prompt>
+    <answer correct="false">Fails the export</answer>
+    <answer correct="false">Embeds the .tga file unchanged</answer>
+    <answer correct="false">Drops the texture</answer>
+    <answer correct="true">Converts it to PNG or JPEG</answer>
+    <explanation lang="en">Core glTF allows only PNG and JPEG images, so the exporter converts other formats, which makes exporting slower.</explanation>
+  </question>
+  <question id="prog_blender_198" level="5">
+    <prompt lang="en">Auto Run Python Scripts is off. Which driver still works?</prompt>
+    <answer correct="true">A simple expression like frame / 10</answer>
+    <answer correct="false">One that calls a custom Python function</answer>
+    <answer correct="false">One using import math</answer>
+    <answer correct="false">One reading a text block</answer>
+    <explanation lang="en">Simple expressions (math on variables, frame, sin and similar) run in Blender's own evaluator without Python, so they stay safe.</explanation>
+  </question>
+  <question id="prog_blender_199" level="5">
+    <prompt lang="en">Unity is Y-up and left-handed. What is Blender?</prompt>
+    <answer correct="true">Z-up and right-handed</answer>
+    <answer correct="false">Y-up and left-handed</answer>
+    <answer correct="false">Z-up and left-handed</answer>
+    <answer correct="false">Y-up and right-handed</answer>
+    <explanation lang="en">Blender is Z-up and right-handed, Unity Y-up and left-handed; the FBX exporter's axis settings convert between them.</explanation>
+  </question>
+  <question id="prog_blender_200" level="5">
+    <prompt lang="en">Which two functions does Blender call when an add-on is enabled and disabled?</prompt>
+    <answer correct="false">start() and stop()</answer>
+    <answer correct="true">register() and unregister()</answer>
+    <answer correct="false">init() and exit()</answer>
+    <answer correct="false">load() and unload()</answer>
+    <explanation lang="en">Enabling calls the module's register(), which usually calls bpy.utils.register_class; disabling calls unregister().</explanation>
+  </question>
+</question-bank>

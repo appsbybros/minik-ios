@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of `ui/TripleShotLeagueFragment.kt` (Android 6c38131), statement by statement (spec 17-teamfrag 4.14).
+// Port of `ui/TripleShotLeagueFragment.kt` (Android f5bc7f9), statement by statement (spec 17-teamfrag 4.14).
 //
 // The page is built in code exactly as the Kotlin builds it. Its effective look comes from the restylers the activity
 // installs, as on the Android device: TripleShotControls.watch turns the "Back" / "Back to table" button into the
@@ -285,7 +285,7 @@ final class TripleShotLeagueFragment: AFragment {
             panel.addView(text(value: tr(en: "Round \(next.round + 1) \u{00B7} \(s.matchSeconds == 0 ? "First to 11" : "Timed match"). Finishing the game updates the table. Leaving early keeps this fixture available.", hebrew: "מחזור \(next.round + 1) \u{00B7} \(s.matchSeconds == 0 ? "הראשונים ל\u{05BE}11 מנצחים" : "משחק לפי זמן"). סיום המשחק מעדכן את הטבלה. יציאה מוקדמת משאירה את המשחק זמין."), size: 16, color: ink))
             if s.matchSeconds > 0 { panel.addView(text(value: tr(en: "Timed match: \(s.matchSeconds / 60) minutes", hebrew: "משחק לפי זמן: \(s.matchSeconds / 60) דקות"), size: 18, color: ink)) }
             panel.addView(button(title: tr(en: "Play league match", hebrew: "משחק ליגה"), color: mine.color) { [weak self] in
-                (self?.parentFragment as? TripleShotHostFragment)?.startGame(config: TripleShotGameConfig(playerName: mine.name, gameType: GameType.TEAM_MATCH, selectedCategories: KLinkedSet(), botMatch: true, playerCharacterId: mine.roster[0], teamSize: mine.roster.count, teammateCharacterIds: Array(mine.roster.dropFirst(1)), opponentCharacterIds: opponent.roster, seed: s.seed &+ Int64(next.round), timeLimitSeconds: s.matchSeconds, leagueSeasonId: s.id, leagueFixtureKey: next.key, teamName: mine.name, opponentTeamName: opponent.name, teamColor: mine.color, opponentTeamColor: opponent.color))
+                (self?.parentFragment as? TripleShotHostFragment)?.startGame(config: TripleShotGameConfig(playerName: mine.name, gameType: GameType.TEAM_MATCH, selectedCategories: KLinkedSet(), botMatch: true, playerCharacterId: mine.roster[0], teamSize: mine.roster.count, teammateCharacterIds: Array(mine.roster.dropFirst(1)), opponentCharacterIds: opponent.roster, seed: s.seed &+ Int64(next.round), timeLimitSeconds: s.matchSeconds, leagueSeasonId: s.id, leagueFixtureKey: next.key, teamName: mine.name, opponentTeamName: opponent.name, teamColor: mine.color, opponentTeamColor: opponent.color, defenseLevel: TripleShotDefenseLevelStore.load(self?.requireContext())))
             }, { let lp = ALinearLayout.LayoutParams(-1, -2); lp.topMargin = dp(n: 20); lp.bottomMargin = dp(n: 12); return lp }())
         } else {
             let panel = card(); panel.addView(text(value: rank == 1 ? tr(en: "League champions!", hebrew: "אלופי הליגה!") : tr(en: "Season complete! Place \(rank)", hebrew: "העונה הושלמה! מקום \(rank)"), size: 25, color: ink))

@@ -23,7 +23,7 @@ final class ResourcesTests: XCTestCase {
     // MARK: - Strings
 
     func testHebrewDefaultStrings() {
-        XCTAssertEqual(AResources.text(R.string.app_name, language: "he"), "טריפל שוט")
+        XCTAssertEqual(AResources.text(R.string.app_name, language: "he"), "קולעים ולומדים")
         // values/minik_swish_bot.xml has "\n" and a run of three spaces before 🏀: aapt2 keeps one space.
         XCTAssertEqual(AResources.text(R.string.minik_swish_bot_result_summary, language: "he"),
                        "🤖 %1$s — ניקוד: %2$d נק׳\n🧠 שיא רצף ידע: %3$d 🏀 שיא רצף קליעות: %4$d")
@@ -33,7 +33,7 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(AResources.text(R.string.minik_swish_live_hud_players, language: "he"), "לייב %1$d/4")
         XCTAssertEqual(AResources.text(R.string.minik_swish_one_on_one_shot_quality, language: "he"), "איכות הזריקה • %1$d%%")
         XCTAssertEqual(AResources.text(R.string.minik_swish_horse_move_help_short, language: "he"),
-                       "בחרו מקום לזריקה ולחצו „מוכן — קבע מיקום”.")
+                       "בחרו מקום לזריקה ולחצו „אישור המיקום”.")
         // "?" is plain text for aapt2 (an attribute reference needs a name).
         XCTAssertEqual(AResources.text(R.string.minik_swish_tutorial_help_symbol, language: "he"), "?")
         XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "he"), "")
@@ -41,7 +41,7 @@ final class ResourcesTests: XCTestCase {
     }
 
     func testEnglishStrings() {
-        XCTAssertEqual(AResources.text(R.string.app_name, language: "en"), "Triple Shot")
+        XCTAssertEqual(AResources.text(R.string.app_name, language: "en"), "Shoot & Learn")
         XCTAssertEqual(AResources.text(R.string.minik_swish_horse_bot_turn, language: "en"), "MINIK's turn")
         XCTAssertEqual(AResources.text(R.string.minik_swish_info_privacy_title, language: "en"), "Information & privacy")
         XCTAssertEqual(AResources.text(R.string.minik_swish_character_stats_defense, language: "en"), "Defense & handle")
@@ -50,16 +50,27 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(AResources.text(R.string.minik_swish_bot_result_summary, language: "en"),
                        "🤖 %1$s — Score: %2$d pts\n🧠 Best knowledge streak: %3$d 🏀 Best shooting streak: %4$d")
         XCTAssertEqual(AResources.text(R.string.minik_swish_horse_move_help_short, language: "en"),
-                       "Choose a shooting spot, then tap “Ready — set spot”.")
+                       "Choose a shooting spot, then tap “Ready — lock spot”.")
         XCTAssertEqual(AResources.text(R.string.minik_swish_one_on_one_spin, language: "en"),
                        "Spin attempt — move into any space you create.")
         let howTo = AResources.text(R.string.minik_swish_team_intro_how_to, language: "en")
+        // Android 69f01a4: passing near a teammate, the alley-oop call and pass-and-cut, and tap-to-steal.
         XCTAssertEqual(howTo,
-                       "Move: swipe the court.\nPass: tap a teammate.\nShoot: hold empty court for about one second, then release. "
-                       + "We aim at the basket; distance, the defender and your character's shooting ability determine the chance. "
-                       + "A full meter helps but does not guarantee a basket. Drive close for a layup or dunk.\n"
-                       + "Alley-oop: double-tap a teammate.\nScreen: hold a teammate.\n"
-                       + "Defense: move close and tap anywhere on the court. Tap a teammate to switch defender.\n"
+                       "Move: swipe the court.\nPass: tap a teammate, or near one (nearer to them than to the basket). The closer "
+                       + "your tap is to the teammate, the more accurate the pass; a sloppy pass can be stolen or go out of "
+                       + "bounds.\nShoot: press and hold empty court (or put a second finger "
+                       + "down while you run). Your player jumps at once; let go at the top of the jump. The chance shows when the "
+                       + "ball leaves the hand; distance, the defender and your character's shooting decide it. Running at the "
+                       + "basket, a tap is enough for a layup, or a dunk when you are free. Moving away jumps back (fadeaway); "
+                       + "moving sideways jumps that way.\n"
+                       + "Alley-oop: when a teammate cuts to the basket and \u{201C}ALLEY-OOP \u{2191}\u{201D} appears over them, tap "
+                       + "them at once: the lob must reach their hands at the top of the jump (too early, too late or a sloppy "
+                       + "tap and it misses). Or double-tap a teammate to pass and cut: you keep your own player; run to the "
+                       + "basket and press to jump at the rim; a teammate may lob it to you; tap again in the air to slam it. "
+                       + "Tap the teammate with the ball to get it back.\nScreen: hold a teammate.\n"
+                       + "Steal: on defense, tap the ball or the player holding it. Your player runs to the ball and reaches for "
+                       + "it as soon as it is close enough (a swipe takes the control back). Against a shooter in the air the "
+                       + "tap is a block. Tap a teammate to switch defender.\n"
                        + "Shoot before the 24-second shot clock expires.\n"
                        + "Change hands: swipe left-right-left. Repeat quickly for a behind-the-back crossover.\n"
                        + "Spin: draw a small circle while dribbling. Quick repeats help, but a guard can still stay with you.\n"
@@ -72,7 +83,7 @@ final class ResourcesTests: XCTestCase {
     func testDeviceTestKeysInBothLanguages() {
         let pairs: [(AStringRes, String, String)] = [
             (R.string.minik_swish_team_intro_start, "Start game", "מתחילים"),
-            (R.string.minik_swish_horse_ready_to_aim, "Ready — lock spot", "מוכן — קבע מיקום"),
+            (R.string.minik_swish_horse_ready_to_aim, "Ready — lock spot", "אישור המיקום"),
             (R.string.minik_swish_one_on_one_exit_game, "Exit game", "יציאה מהמשחק"),
             (R.string.minik_swish_team_home, "Home", "לתפריט"),
             (R.string.minik_swish_bot_setup_title, "Play vs bot", "משחק נגד בוט"),
@@ -89,8 +100,8 @@ final class ResourcesTests: XCTestCase {
         // translatable="false", only in values/: Android takes it from the default resources.
         XCTAssertEqual(AResources.english.untranslated, ["minik_swish_privacy_policy_url"])
         XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "en"), "")
-        XCTAssertEqual(AResources.hebrew.strings.count, 510)
-        XCTAssertEqual(AResources.english.strings.count, 510)
+        XCTAssertEqual(AResources.hebrew.strings.count, 545)
+        XCTAssertEqual(AResources.english.strings.count, 545)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -126,14 +137,17 @@ final class ResourcesTests: XCTestCase {
     func testGlobalGettersFollowTheLanguage() {
         AResources.localeOverride = ALocale("en")
         XCTAssertEqual(AResources.language, "en")
-        XCTAssertEqual(getString(R.string.app_name), "Triple Shot")
-        XCTAssertEqual(getText(R.string.triple_shot_title), "TRIPLE SHOT")
+        XCTAssertEqual(getString(R.string.app_name), "Shoot & Learn")
+        XCTAssertEqual(getText(R.string.triple_shot_title), "BASKETBALL\nSHOOT & LEARN")
+        XCTAssertEqual(TripleShotApp.label, "Shoot & Learn")
         XCTAssertEqual(AResources.getString(R.string.triple_shot_home), "Home")
         XCTAssertEqual(getQuantityString(R.plurals.minik_swish_topics_count, 1), "1 topic selected")
         XCTAssertEqual(getQuantityString(R.plurals.minik_swish_topics_count, 3), "%d topics selected")
         XCTAssertEqual(getString(android.R.string.cancel), "Cancel")
         AResources.localeOverride = ALocale("he", "IL")
-        XCTAssertEqual(getString(R.string.app_name), "טריפל שוט")
+        XCTAssertEqual(getString(R.string.app_name), "קולעים ולומדים")
+        XCTAssertEqual(getText(R.string.triple_shot_title), "כדורסל\nקולעים ולומדים")
+        XCTAssertEqual(TripleShotApp.label, "קולעים ולומדים")
         XCTAssertEqual(getString(R.string.triple_shot_home), "לתפריט")
         XCTAssertEqual(getString(android.R.string.cancel), "ביטול")
         XCTAssertEqual(AResources.getQuantityString(R.plurals.minik_swish_topics_count, 2), "%d נושאים נבחרו")
@@ -144,7 +158,7 @@ final class ResourcesTests: XCTestCase {
     func testThirdLanguageDeviceGetsHebrewTextsAndItsOwnRules() {
         AResources.localeOverride = ALocale("fr", "FR")
         XCTAssertEqual(AResources.language, "he")
-        XCTAssertEqual(getString(R.string.app_name), "טריפל שוט")
+        XCTAssertEqual(getString(R.string.app_name), "קולעים ולומדים")
         XCTAssertEqual(getQuantityString(R.plurals.minik_swish_topics_count, 0), "נושא אחד נבחר")
         XCTAssertEqual(getQuantityString(R.plurals.minik_swish_topics_count, 1), "נושא אחד נבחר")
         XCTAssertEqual(getQuantityString(R.plurals.minik_swish_topics_count, 3), "%d נושאים נבחרו")
@@ -343,7 +357,7 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(R.drawable.zephyr_steal_side, "zephyr_steal_side")
         XCTAssertEqual(R.drawable.triple_play, "triple_play")
         XCTAssertEqual(R.mipmap.ic_launcher, "ic_launcher")
-        XCTAssertEqual(R.raw.basket_swish, "basket_swish")
+        XCTAssertEqual(R.raw.basket_net_swish, "basket_net_swish")
         XCTAssertEqual(R.id.courtView, "courtView")
         XCTAssertEqual(R.layout.fragment_triple_shot_game, "fragment_triple_shot_game")
         XCTAssertEqual(R.style.Theme_TripleShot, "Theme.TripleShot")
@@ -351,7 +365,7 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(android.R.attr.progressBarStyleHorizontal, 16842872)
         XCTAssertEqual(android.R.attr.state_pressed, 16842919)
         XCTAssertEqual(android.R.layout.simple_spinner_item, "android:simple_spinner_item")
-        XCTAssertEqual(AResourceIndex.id.count, 120)
+        XCTAssertEqual(AResourceIndex.id.count, 124)
         XCTAssertEqual(AResourceIndex.xmlDrawables, ["triple_help", "triple_pause", "triple_play", "triple_shot_answer_idle",
                                                      "triple_shot_answer_selected", "triple_shot_feedback_panel", "triple_shot_panel"])
     }
@@ -391,7 +405,7 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(AResources.getIdentifier("android:string/cancel", ""), "android:cancel")
         XCTAssertEqual(AResources.getIdentifier("android:cancel", "string"), "android:cancel")
         XCTAssertNil(AResources.getIdentifier("android:string/ok", ""))
-        XCTAssertEqual(AResources.getIdentifier("basket_swish", "raw"), "basket_swish")
+        XCTAssertEqual(AResources.getIdentifier("basket_net_swish", "raw"), "basket_net_swish")
         XCTAssertEqual(AResources.getIdentifier("courtView", "id"), "courtView")
         XCTAssertEqual(AResources.getIdentifier("fragment_triple_shot_home", "layout"), "fragment_triple_shot_home")
         XCTAssertEqual(AResources.getIdentifier("triple_shot_ink", "color"), "triple_shot_ink")
@@ -481,7 +495,8 @@ final class ResourcesTests: XCTestCase {
     // MARK: - Raw, assets and the source manifest
 
     func testRawAndAssets() throws {
-        for name in [R.raw.basket_bounce, R.raw.basket_catch, R.raw.basket_swish, R.raw.beach_version_36_to_45] {
+        for name in [R.raw.basket_bounce, R.raw.basket_catch, R.raw.basket_net_swish, R.raw.basket_rim,
+                     R.raw.basket_backboard, R.raw.beach_version_36_to_45] {
             let url = try XCTUnwrap(AResources.rawURL(name), name)
             XCTAssertTrue(FileManager.default.fileExists(atPath: url.path), name)
         }
@@ -501,15 +516,21 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "6c38131")
+        XCTAssertEqual(android["commit"] as? String, "69f01a4")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
-        XCTAssertEqual(files.count, 762)   // 725 images + 15 raw + 22 question banks
+        // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
+        // topic banks (Bagrut, Psychometric, SAT) in each language.
+        XCTAssertEqual(files.count, 850)   // 725 images + 17 raw + 108 question banks (22 + 86 topic banks)
         // Android's Ogg Vorbis raw files are bundled as CAF/ALAC conversions (AVAudioFile cannot read Ogg).
         let converted = try XCTUnwrap(manifest["converted"] as? [String: [String: String]])
-        XCTAssertEqual(converted.count, 10)
+        XCTAssertEqual(converted.count, 13)
         XCTAssertEqual(converted["raw/basket_menu.caf"]?["source"], "app/src/main/res/raw/basket_menu.ogg")
         XCTAssertTrue(converted.keys.allSatisfy { files[$0] != nil && $0.hasSuffix(".caf") })
-        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/") }.count, 22)
+        XCTAssertEqual(converted["raw/basket_net_swish.caf"]?["source"], "app/src/main/res/raw/basket_net_swish.ogg")
+        XCTAssertNil(files["raw/basket_swish.wav"])
+        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/") }.count, 108)
+        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/topics/") }.count, 43)
+        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/en/topics/") }.count, 43)
         let generated = try XCTUnwrap(manifest["generated"] as? [String: String])
         XCTAssertEqual(generated.keys.sorted(),
                        ["R.swift", "drawable-sizes.json", "strings/android.json", "strings/en.json", "strings/he.json"])

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="bagrut_history_001" level="1">
+    <prompt lang="he">איזה חג מציין את ניצחון החשמונאים ואת חנוכת המקדש מחדש?</prompt>
+    <answer correct="false">סוכות</answer>
+    <answer correct="false">פורים</answer>
+    <answer correct="true">חנוכה</answer>
+    <answer correct="false">שבועות</answer>
+    <explanation lang="he">חנוכה מציין את טיהור המקדש וחנוכתו מחדש בידי יהודה המכבי ואנשיו, אחרי ניצחונם על הצבא הסלווקי.</explanation>
+  </question>
+  <question id="bagrut_history_002" level="1">
+    <prompt lang="he">איזו מעצמה החריבה את בית המקדש השני בשנת 70 לספירה?</prompt>
+    <answer correct="false">מצרים</answer>
+    <answer correct="false">בבל</answer>
+    <answer correct="false">פרס</answer>
+    <answer correct="true">רומא</answer>
+    <explanation lang="he">הצבא הרומי בפיקוד טיטוס כבש את ירושלים בשנת 70 לספירה, בימי המרד הגדול, ושרף את בית המקדש.</explanation>
+  </question>
+  <question id="bagrut_history_003" level="1">
+    <prompt lang="he">איזו משפחה הנהיגה את המרד נגד השלטון הסלווקי ביהודה?</prompt>
+    <answer correct="false">בית הלל</answer>
+    <answer correct="false">בית הורדוס</answer>
+    <answer correct="false">בית דוד</answer>
+    <answer correct="true">החשמונאים</answer>
+    <explanation lang="he">מתתיהו הכוהן ובניו, ובראשם יהודה המכבי, הנהיגו את המרד שפרץ ב-167 לפנה"ס.</explanation>
+  </question>
+  <question id="bagrut_history_004" level="1">
+    <prompt lang="he">באיזה מבצר ליד ים המלח החזיקו מעמד המורדים האחרונים של המרד הגדול?</prompt>
+    <answer correct="true">מצדה</answer>
+    <answer correct="false">גמלא</answer>
+    <answer correct="false">יודפת</answer>
+    <answer correct="false">הרודיון</answer>
+    <explanation lang="he">מצדה נפלה לידי הרומאים בשנת 73 או 74 לספירה. לפי יוסף בן מתתיהו, רוב המגינים בחרו למות ולא ליפול בשבי.</explanation>
+  </question>
+  <question id="bagrut_history_005" level="2">
+    <prompt lang="he">איזה מלך פרסי התיר לגולי בבל לשוב ליהודה ולבנות את המקדש?</prompt>
+    <answer correct="false">נבוכדנצר</answer>
+    <answer correct="false">דריוש</answer>
+    <answer correct="false">אחשוורוש</answer>
+    <answer correct="true">כורש</answer>
+    <explanation lang="he">הצהרת כורש (538 לפנה"ס) התירה ליהודים לשוב לארץ ולבנות מחדש את בית המקדש, וכך החלה שיבת ציון.</explanation>
+  </question>
+  <question id="bagrut_history_006" level="2">
+    <prompt lang="he">מי כבש את ארץ ישראל מידי הפרסים בשנת 332 לפנה"ס?</prompt>
+    <answer correct="true">אלכסנדר מוקדון</answer>
+    <answer correct="false">אנטיוכוס הרביעי</answer>
+    <answer correct="false">תלמי הראשון</answer>
+    <answer correct="false">פומפיוס</answer>
+    <explanation lang="he">כיבושי אלכסנדר מוקדון סיימו את השלטון הפרסי ופתחו את התקופה ההלניסטית בארץ ישראל ובמזרח.</explanation>
+  </question>
+  <question id="bagrut_history_007" level="2">
+    <prompt lang="he">מהו הלניזם?</prompt>
+    <answer correct="false">דת עתיקה של ממלכת פרס</answer>
+    <answer correct="false">כת יהודית שפעלה ביהודה בימי הבית השני</answer>
+    <answer correct="false">שיטת המשפט של רומא</answer>
+    <answer correct="true">מיזוג תרבות יוון עם תרבויות המזרח</answer>
+    <explanation lang="he">הלניזם הוא התרבות שנוצרה ממפגש התרבות היוונית עם תרבויות המזרח אחרי כיבושי אלכסנדר מוקדון.</explanation>
+  </question>
+  <question id="bagrut_history_008" level="2">
+    <prompt lang="he">איזה מלך סלווקי אסר ב-167 לפנה"ס על קיום מצוות היהדות?</prompt>
+    <answer correct="false">סלבקוס הראשון</answer>
+    <answer correct="false">אנטיוכוס השלישי</answer>
+    <answer correct="true">אנטיוכוס הרביעי</answer>
+    <answer correct="false">תלמי השני</answer>
+    <explanation lang="he">אנטיוכוס הרביעי אפיפנס אסר על שמירת שבת, ברית מילה ולימוד תורה, והכניס פולחן זר למקדש.</explanation>
+  </question>
+  <question id="bagrut_history_009" level="1">
+    <prompt lang="he">מי פתח במרד החשמונאים בכפר מודיעין?</prompt>
+    <answer correct="false">שמעון החשמונאי</answer>
+    <answer correct="false">יהודה המכבי</answer>
+    <answer correct="true">מתתיהו הכוהן</answer>
+    <answer correct="false">יוחנן הורקנוס</answer>
+    <explanation lang="he">מתתיהו הרג במודיעין יהודי שבא להקריב לאלילים ואת הפקיד הסלווקי, ויצא עם בניו אל ההרים.</explanation>
+  </question>
+  <question id="bagrut_history_010" level="5">
+    <prompt lang="he">איזה כוהן גדול הקים גימנסיון בירושלים וביקש לרשום את תושביה כאזרחי אנטיוכיה?</prompt>
+    <answer correct="false">שמעון הצדיק</answer>
+    <answer correct="false">חוניו השלישי</answer>
+    <answer correct="false">אלקימוס</answer>
+    <answer correct="true">יאסון</answer>
+    <explanation lang="he">יאסון קנה את הכהונה הגדולה מאנטיוכוס הרביעי בסביבות 175 לפנה"ס וקידם את הפיכת ירושלים לעיר יוונית (פוליס).</explanation>
+  </question>
+  <question id="bagrut_history_011" level="4">
+    <prompt lang="he">איזה מבני מתתיהו השיג עצמאות מדינית ליהודה ב-142 לפנה"ס?</prompt>
+    <answer correct="true">שמעון</answer>
+    <answer correct="false">יונתן</answer>
+    <answer correct="false">אלעזר</answer>
+    <answer correct="false">יוחנן</answer>
+    <explanation lang="he">בימי שמעון בוטל המס לסלווקים, ואספה גדולה בירושלים אישרה אותו כמנהיג העם וככוהן גדול.</explanation>
+  </question>
+  <question id="bagrut_history_012" level="5">
+    <prompt lang="he">איזה שליט חשמונאי כבש את אדום וחייב את תושביה להתגייר?</prompt>
+    <answer correct="false">שמעון</answer>
+    <answer correct="false">אלכסנדר ינאי</answer>
+    <answer correct="true">יוחנן הורקנוס</answer>
+    <answer correct="false">יהודה המכבי</answer>
+    <explanation lang="he">יוחנן הורקנוס, בנו של שמעון, הרחיב את גבולות המדינה, כבש את אדום וחייב את האדומים להתגייר.</explanation>
+  </question>
+  <question id="bagrut_history_013" level="4">
+    <prompt lang="he">איזו מלכה חשמונאית שלטה בשנים 76-67 לפנה"ס וקירבה את הפרושים?</prompt>
+    <answer correct="false">הלני המלכה</answer>
+    <answer correct="false">מרים החשמונאית</answer>
+    <answer correct="false">ברניקי</answer>
+    <answer correct="true">שלומית אלכסנדרה</answer>
+    <explanation lang="he">שלומית אלכסנדרה, אלמנת אלכסנדר ינאי, שלטה אחריו. ימיה נזכרים כימי שלום, והיא נתנה לפרושים השפעה רבה.</explanation>
+  </question>
+  <question id="bagrut_history_014" level="4">
+    <prompt lang="he">מלחמת האחים בין אילו שניים הביאה להתערבות רומא ב-63 לפנה"ס?</prompt>
+    <answer correct="false">יהודה המכבי ואלעזר</answer>
+    <answer correct="true">הורקנוס השני ואריסטובולוס השני</answer>
+    <answer correct="false">הורדוס ופצאל</answer>
+    <answer correct="false">שמעון ויונתן</answer>
+    <explanation lang="he">שני בני שלומית אלכסנדרה נאבקו על השלטון ופנו לרומא. פומפיוס כבש את ירושלים, ועצמאות החשמונאים הגיעה לקצה.</explanation>
+  </question>
+  <question id="bagrut_history_015" level="3">
+    <prompt lang="he">איזה מצביא רומי כבש את ירושלים בשנת 63 לפנה"ס?</prompt>
+    <answer correct="false">אספסיאנוס</answer>
+    <answer correct="false">טיטוס</answer>
+    <answer correct="true">פומפיוס</answer>
+    <answer correct="false">יוליוס קיסר</answer>
+    <explanation lang="he">פומפיוס כבש את ירושלים ב-63 לפנה"ס. יהודה נעשתה תלויה ברומא, והחשמונאים איבדו את עצמאותם.</explanation>
+  </question>
+  <question id="bagrut_history_016" level="1">
+    <prompt lang="he">איזה מלך מטעם רומא שיפץ והגדיל מאוד את בית המקדש השני?</prompt>
+    <answer correct="false">אגריפס השני</answer>
+    <answer correct="true">הורדוס</answer>
+    <answer correct="false">ארכלאוס</answer>
+    <answer correct="false">אנטיפטרוס</answer>
+    <explanation lang="he">הורדוס, שמלך מטעם רומא בשנים 37-4 לפנה"ס, שיפץ את המקדש והרחיב את הר הבית. הכותל המערבי הוא חלק מעבודתו.</explanation>
+  </question>
+  <question id="bagrut_history_017" level="2">
+    <prompt lang="he">איזו עיר נמל גדולה בנה הורדוס על חוף הים התיכון?</prompt>
+    <answer correct="false">עכו</answer>
+    <answer correct="false">יפו</answer>
+    <answer correct="true">קיסריה</answer>
+    <answer correct="false">אשקלון</answer>
+    <explanation lang="he">הורדוס בנה את קיסריה ואת נמלה לכבוד הקיסר אוגוסטוס. לימים הייתה העיר מושב הנציבים הרומיים.</explanation>
+  </question>
+  <question id="bagrut_history_018" level="3">
+    <prompt lang="he">איזו קבוצה דחתה את התורה שבעל פה והייתה קשורה לכהונה העליונה?</prompt>
+    <answer correct="true">הצדוקים</answer>
+    <answer correct="false">הפרושים</answer>
+    <answer correct="false">האיסיים</answer>
+    <answer correct="false">הקנאים</answer>
+    <explanation lang="he">הצדוקים, רובם כוהנים ובני משפחות עשירות, קיבלו רק את התורה שבכתב. הפרושים קיבלו גם את התורה שבעל פה.</explanation>
+  </question>
+  <question id="bagrut_history_019" level="3">
+    <prompt lang="he">עם איזו כת מזהים לרוב את הקהילה של קומראן ואת מגילות ים המלח?</prompt>
+    <answer correct="false">הפרושים</answer>
+    <answer correct="false">הצדוקים</answer>
+    <answer correct="true">האיסיים</answer>
+    <answer correct="false">השומרונים</answer>
+    <explanation lang="he">רוב החוקרים מזהים את כת קומראן עם האיסיים, קבוצה שחיה בשיתוף, הקפידה על טהרה ופרשה מן המקדש.</explanation>
+  </question>
+  <question id="bagrut_history_020" level="4">
+    <prompt lang="he">מאין קיבלו הסיקריים את שמם?</prompt>
+    <answer correct="false">משם המנהיג הראשון שלהם</answer>
+    <answer correct="false">מכפר בגליל שבו נוסדה הקבוצה לראשונה</answer>
+    <answer correct="true">מפגיון קצר שהסתירו בבגדיהם</answer>
+    <answer correct="false">ממילה יוונית שפירושה כוהן</answer>
+    <explanation lang="he">"סיקה" בלטינית היא פגיון קצר. הסיקריים רצחו בעזרתו יריבים בתוך ההמון, ובמרד הגדול התבצרו במצדה.</explanation>
+  </question>
+  <question id="bagrut_history_021" level="2">
+    <prompt lang="he">באיזו שנה פרץ המרד הגדול נגד רומא?</prompt>
+    <answer correct="false">37 לפנה"ס</answer>
+    <answer correct="false">70 לספירה</answer>
+    <answer correct="false">132 לספירה</answer>
+    <answer correct="true">66 לספירה</answer>
+    <explanation lang="he">המרד הגדול פרץ ב-66 לספירה ונמשך עד נפילת מצדה ב-73 או 74. במהלכו, בשנת 70, חרבו ירושלים והמקדש.</explanation>
+  </question>
+  <question id="bagrut_history_022" level="4">
+    <prompt lang="he">איזה מצביא רומי, לימים קיסר, דיכא את המרד בגליל בשנת 67 לספירה?</prompt>
+    <answer correct="false">אדריאנוס</answer>
+    <answer correct="false">טיטוס</answer>
+    <answer correct="true">אספסיאנוס</answer>
+    <answer correct="false">פומפיוס</answer>
+    <explanation lang="he">אספסיאנוס כבש את הגליל ב-67. כשהוכרז לקיסר ב-69, השאיר לבנו טיטוס את המצור על ירושלים.</explanation>
+  </question>
+  <question id="bagrut_history_023" level="3">
+    <prompt lang="he">מי פיקד על הגנת יודפת ולימים כתב את תולדות המרד הגדול?</prompt>
+    <answer correct="true">יוסף בן מתתיהו</answer>
+    <answer correct="false">יוחנן מגוש חלב</answer>
+    <answer correct="false">שמעון בר גיורא</answer>
+    <answer correct="false">אלעזר בן יאיר</answer>
+    <explanation lang="he">יוסף בן מתתיהו נכנע לרומאים אחרי נפילת יודפת, וברומא כתב את "תולדות מלחמת היהודים ברומאים".</explanation>
+  </question>
+  <question id="bagrut_history_024" level="2">
+    <prompt lang="he">מי עמד בראש המורדים במצדה?</prompt>
+    <answer correct="false">שמעון בר גיורא</answer>
+    <answer correct="true">אלעזר בן יאיר</answer>
+    <answer correct="false">יוחנן מגוש חלב</answer>
+    <answer correct="false">שמעון בר כוסבא</answer>
+    <explanation lang="he">אלעזר בן יאיר הנהיג את הסיקריים במצדה. לפי יוסף בן מתתיהו, נאם בפניהם לפני שבחרו למות ולא ליפול בשבי.</explanation>
+  </question>
+  <question id="bagrut_history_025" level="2">
+    <prompt lang="he">איזה חכם הקים מרכז תורה ביבנה בזמן המרד הגדול ואחריו?</prompt>
+    <answer correct="false">רבי עקיבא</answer>
+    <answer correct="true">רבן יוחנן בן זכאי</answer>
+    <answer correct="false">הלל הזקן</answer>
+    <answer correct="false">רבי יהודה הנשיא</answer>
+    <explanation lang="he">לפי המסורת, רבן יוחנן בן זכאי יצא מירושלים הנצורה וביקש מאספסיאנוס את יבנה וחכמיה. שם המשיכה ההנהגה היהודית.</explanation>
+  </question>
+  <question id="bagrut_history_026" level="4">
+    <prompt lang="he">איזו אנדרטה ברומא מתארת את כלי המקדש, ובהם המנורה, נישאים כשלל?</prompt>
+    <answer correct="false">הקולוסיאום</answer>
+    <answer correct="true">שער טיטוס</answer>
+    <answer correct="false">עמוד טריאנוס</answer>
+    <answer correct="false">הפנתאון</answer>
+    <explanation lang="he">שער טיטוס נבנה לזכר ניצחונו במלחמה ביהודה. התבליט שבו מראה את המנורה נישאת בתהלוכת הניצחון ברומא.</explanation>
+  </question>
+  <question id="bagrut_history_027" level="1">
+    <prompt lang="he">באיזה יום מתאבלים לפי המסורת על חורבן שני בתי המקדש?</prompt>
+    <answer correct="false">עשרה בטבת</answer>
+    <answer correct="false">י"ז בתמוז</answer>
+    <answer correct="true">תשעה באב</answer>
+    <answer correct="false">צום גדליה</answer>
+    <explanation lang="he">לפי המסורת, שני בתי המקדש חרבו בתשעה באב, ולכן זהו יום הצום והאבל המרכזי על החורבן.</explanation>
+  </question>
+  <question id="bagrut_history_028" level="4">
+    <prompt lang="he">את מה הנציחו המטבעות הרומיים שעליהם הכתובת "יהודה השבויה"?</prompt>
+    <answer correct="false">את ייסוד איליה קפיטולינה</answer>
+    <answer correct="false">את הכתרת הורדוס</answer>
+    <answer correct="false">את כיבוש פומפיוס</answer>
+    <answer correct="true">את דיכוי המרד הגדול</answer>
+    <explanation lang="he">אספסיאנוס וטיטוס טבעו מטבעות אלה (Judaea Capta) לציון ניצחונם על המורדים ביהודה בשנת 70 לספירה.</explanation>
+  </question>
+  <question id="bagrut_history_029" level="5">
+    <prompt lang="he">איזה מס הטילה רומא על היהודים אחרי שנת 70, במקום מחצית השקל למקדש?</prompt>
+    <answer correct="false">הארנונה</answer>
+    <answer correct="false">הג'זיה</answer>
+    <answer correct="false">המעשר</answer>
+    <answer correct="true">המס היהודי (פיסקוס יודאיקוס)</answer>
+    <explanation lang="he">אחרי החורבן חייב אספסיאנוס כל יהודי לשלם שתי דרכמות בשנה למקדש יופיטר ברומא, במקום מחצית השקל.</explanation>
+  </question>
+  <question id="bagrut_history_030" level="5">
+    <prompt lang="he">לפי יוסף בן מתתיהו, מי היה השליט החשמונאי הראשון שנטל לעצמו תואר מלך?</prompt>
+    <answer correct="false">שמעון</answer>
+    <answer correct="true">אריסטובולוס הראשון</answer>
+    <answer correct="false">יוחנן הורקנוס</answer>
+    <answer correct="false">יהודה המכבי</answer>
+    <explanation lang="he">יוסף בן מתתיהו מספר שאריסטובולוס, בנו של יוחנן הורקנוס, היה הראשון שהכתיר את עצמו למלך, בשנת 104 לפנה"ס.</explanation>
+  </question>
+  <question id="bagrut_history_031" level="5">
+    <prompt lang="he">באיזה קרב נפל אלעזר החשמונאי כשתקף פיל מלחמה?</prompt>
+    <answer correct="false">אלעשה</answer>
+    <answer correct="false">בית חורון</answer>
+    <answer correct="false">אמאוס</answer>
+    <answer correct="true">בית זכריה</answer>
+    <explanation lang="he">בקרב בית זכריה דקר אלעזר פיל שחשב שהמלך רוכב עליו, והפיל נפל עליו והמית אותו.</explanation>
+  </question>
+  <question id="bagrut_history_032" level="5">
+    <prompt lang="he">איזו שושלת שלטה בארץ ישראל ברוב המאה ה-3 לפנה"ס, לפני הסלווקים?</prompt>
+    <answer correct="true">התלמיים</answer>
+    <answer correct="false">האנטיגונים</answer>
+    <answer correct="false">החשמונאים</answer>
+    <answer correct="false">האחמנים</answer>
+    <explanation lang="he">אחרי מות אלכסנדר שלטו בארץ התלמיים ממצרים. בסביבות 200 לפנה"ס, אחרי קרב פניאס, עברה הארץ לסלווקים.</explanation>
+  </question>
+  <question id="bagrut_history_033" level="1">
+    <prompt lang="he">מה קרה ליהודי ספרד בשנת 1492?</prompt>
+    <answer correct="false">הם הקימו ממלכה משלהם</answer>
+    <answer correct="false">הם קיבלו שוויון זכויות</answer>
+    <answer correct="true">הם גורשו מן הממלכה</answer>
+    <answer correct="false">הם עברו כולם לאנגליה</answer>
+    <explanation lang="he">צו הגירוש של פרדיננד ואיזבלה חייב את יהודי ספרד להתנצר או לעזוב. רבים עברו לפורטוגל ולאימפריה העות'מאנית.</explanation>
+  </question>
+  <question id="bagrut_history_034" level="1">
+    <prompt lang="he">מי כתב את הפירוש הנפוץ ביותר לתורה ולתלמוד, בצרפת של המאה ה-11?</prompt>
+    <answer correct="true">רש"י</answer>
+    <answer correct="false">הרמב"ם</answer>
+    <answer correct="false">הרמב"ן</answer>
+    <answer correct="false">רבי יהודה הלוי</answer>
+    <explanation lang="he">רבי שלמה יצחקי (רש"י) חי בטרואה שבצרפת. פירושיו לתנ"ך ולתלמוד נלמדים עד היום כמעט בכל מקום.</explanation>
+  </question>
+  <question id="bagrut_history_035" level="2">
+    <prompt lang="he">איך נקרא חיבור ההלכה הגדול שכתב הרמב"ם?</prompt>
+    <answer correct="false">ספר הזוהר</answer>
+    <answer correct="false">שולחן ערוך</answer>
+    <answer correct="false">ספר הכוזרי</answer>
+    <answer correct="true">משנה תורה</answer>
+    <explanation lang="he">"משנה תורה" מסדר את כל ההלכה ב-14 ספרים. הרמב"ם כתב גם את החיבור הפילוסופי "מורה נבוכים".</explanation>
+  </question>
+  <question id="bagrut_history_036" level="3">
+    <prompt lang="he">איזה משורר והוגה מספרד כתב את "הכוזרי"?</prompt>
+    <answer correct="false">רבי שלמה אבן גבירול</answer>
+    <answer correct="false">הרמב"ם</answer>
+    <answer correct="true">רבי יהודה הלוי</answer>
+    <answer correct="false">רבי משה אבן עזרא</answer>
+    <explanation lang="he">רבי יהודה הלוי, משורר "שירי ציון", כתב את הכוזרי כוויכוח לפני מלך הכוזרים. בסוף ימיו יצא לארץ ישראל.</explanation>
+  </question>
+  <question id="bagrut_history_037" level="2">
+    <prompt lang="he">במהלך איזה אירוע נטבחו ב-1096 קהילות יהודיות בערי הריין?</prompt>
+    <answer correct="true">מסע הצלב הראשון</answer>
+    <answer correct="false">מלחמת מאה השנים</answer>
+    <answer correct="false">המוות השחור</answer>
+    <answer correct="false">הרקונקיסטה</answer>
+    <explanation lang="he">צלבנים בדרכם לירושלים תקפו את קהילות וורמס, מגנצא ושפייר. במסורת נקראים האירועים "גזירות תתנ"ו".</explanation>
+  </question>
+  <question id="bagrut_history_038" level="4">
+    <prompt lang="he">איך נקרא מס הגולגולת ששילמו יהודים ונוצרים בארצות האסלאם?</prompt>
+    <answer correct="true">ג'זיה</answer>
+    <answer correct="false">זכאת</answer>
+    <answer correct="false">מעשר</answer>
+    <answer correct="false">ארנונה</answer>
+    <explanation lang="he">כבני חסות (ד'ימים) שילמו יהודים ונוצרים ג'זיה, בתמורה להגנה, לחופש פולחן ולפטור משירות צבאי.</explanation>
+  </question>
+  <question id="bagrut_history_039" level="4">
+    <prompt lang="he">איזו ועידה של הכנסייה קבעה ב-1215 שיהודים יישאו סימן היכר בלבושם?</prompt>
+    <answer correct="false">ועידת הוותיקן השנייה</answer>
+    <answer correct="false">ועידת ניקאה</answer>
+    <answer correct="false">ועידת טרנטו</answer>
+    <answer correct="true">ועידת הלטראן הרביעית</answer>
+    <explanation lang="he">ועידת הלטראן הרביעית קבעה שיהודים ומוסלמים יובדלו בלבושם. בארצות רבות נקבע בעקבותיה טלאי או כובע מיוחד.</explanation>
+  </question>
+  <question id="bagrut_history_040" level="3">
+    <prompt lang="he">איזו ממלכה גירשה ב-1290 את כל היהודים שחיו בה?</prompt>
+    <answer correct="false">צרפת</answer>
+    <answer correct="true">אנגליה</answer>
+    <answer correct="false">ספרד</answer>
+    <answer correct="false">פורטוגל</answer>
+    <explanation lang="he">המלך אדוארד הראשון גירש את יהודי אנגליה ב-1290. הם הורשו לחזור רק באמצע המאה ה-17, בימי קרומוול.</explanation>
+  </question>
+  <question id="bagrut_history_041" level="1">
+    <prompt lang="he">מהי עלילת דם?</prompt>
+    <answer correct="false">מס מיוחד שהוטל על קהילות יהודיות</answer>
+    <answer correct="false">חוק שאסר על יהודים לעסוק ברפואה</answer>
+    <answer correct="true">האשמת שווא שיהודים משתמשים בדם נוצרים</answer>
+    <answer correct="false">ויכוח דתי בין רבנים לכמרים</answer>
+    <explanation lang="he">עלילת הדם טענה שיהודים רוצחים ילדים נוצרים לצורכי פולחן. אחת הראשונות הידועות הופצה בנוריץ' שבאנגליה ב-1144.</explanation>
+  </question>
+  <question id="bagrut_history_042" level="3">
+    <prompt lang="he">במה הואשמו יהודים בזמן מגפת "המוות השחור" (1348-1350)?</prompt>
+    <answer correct="true">בהרעלת בארות</answer>
+    <answer correct="false">בהלוואה בריבית</answer>
+    <answer correct="false">בריגול למען המוסלמים</answer>
+    <answer correct="false">בהצתת כנסיות</answer>
+    <explanation lang="he">יהודים הואשמו בשקר שהרעילו בארות כדי להפיץ את המגפה, וקהילות רבות בגרמניה ובשווייץ נטבחו.</explanation>
+  </question>
+  <question id="bagrut_history_043" level="2">
+    <prompt lang="he">איך נקראו יהודי ספרד שהתנצרו, לרוב בלחץ, וחלקם שמרו מצוות בסתר?</prompt>
+    <answer correct="true">אנוסים</answer>
+    <answer correct="false">קראים</answer>
+    <answer correct="false">גאונים</answer>
+    <answer correct="false">שומרונים</answer>
+    <explanation lang="he">אחרי הפרעות של 1391 ובעקבות הגירוש התנצרו רבים מיהודי ספרד. חלק מן האנוסים שמרו בסתר על מנהגי היהדות.</explanation>
+  </question>
+  <question id="bagrut_history_044" level="3">
+    <prompt lang="he">איזה מוסד של הכנסייה חקר "נוצרים חדשים" שנחשדו בשמירת יהדות בסתר?</prompt>
+    <answer correct="false">המסדר הטבטוני</answer>
+    <answer correct="true">האינקוויזיציה</answer>
+    <answer correct="false">אבירי המקדש</answer>
+    <answer correct="false">ועד ארבע הארצות</answer>
+    <explanation lang="he">האינקוויזיציה הספרדית הוקמה ב-1478. היא חקרה ושפטה אנוסים, ורבים מהם הוצאו להורג בשריפה.</explanation>
+  </question>
+  <question id="bagrut_history_045" level="4">
+    <prompt lang="he">מי היו הגאונים?</prompt>
+    <answer correct="false">ראשי הקהילות בפולין</answer>
+    <answer correct="false">משוררים בחצרות השליטים בספרד המוסלמית</answer>
+    <answer correct="false">חכמי המשנה בארץ ישראל</answer>
+    <answer correct="true">ראשי הישיבות בסורא ובפומבדיתא</answer>
+    <explanation lang="he">הגאונים עמדו בראש ישיבות בבל בערך מהמאה ה-6 עד המאה ה-11, ופסקו הלכה בתשובות לקהילות בכל העולם.</explanation>
+  </question>
+  <question id="bagrut_history_046" level="5">
+    <prompt lang="he">איזה סולטן עות'מאני קלט ברצון את מגורשי ספרד?</prompt>
+    <answer correct="false">מהמט השני</answer>
+    <answer correct="false">סולימאן המפואר</answer>
+    <answer correct="true">באיזיד השני</answer>
+    <answer correct="false">סלים הראשון</answer>
+    <explanation lang="he">באיזיד השני (שלט בשנים 1481-1512) קיבל את מגורשי ספרד לאימפריה. רבים התיישבו באיסטנבול ובשאלוניקי.</explanation>
+  </question>
+  <question id="bagrut_history_047" level="5">
+    <prompt lang="he">איזה מדינאי ומשורר יהודי היה וזיר ומפקד צבא בממלכת גרנדה במאה ה-11?</prompt>
+    <answer correct="false">חסדאי אבן שפרוט</answer>
+    <answer correct="true">שמואל הנגיד</answer>
+    <answer correct="false">דון יצחק אברבנאל</answer>
+    <answer correct="false">דון יוסף נשיא</answer>
+    <explanation lang="he">שמואל הנגיד (אבן נגרלה) שירת את מלך גרנדה כווזיר ופיקד על צבאו. הוא גם היה משורר ותלמיד חכם חשוב.</explanation>
+  </question>
+  <question id="bagrut_history_048" level="5">
+    <prompt lang="he">רדיפותיה של איזו שושלת מוסלמית במאה ה-12 הביאו את משפחת הרמב"ם לעזוב את קורדובה?</prompt>
+    <answer correct="false">האומיים</answer>
+    <answer correct="true">האלמוואחידון</answer>
+    <answer correct="false">הפאטמים</answer>
+    <answer correct="false">העבאסים</answer>
+    <explanation lang="he">האלמוואחידון כבשו את קורדובה ב-1148 וכפו את האסלאם על יהודים ונוצרים. משפחת הרמב"ם נדדה ולבסוף הגיעה למצרים.</explanation>
+  </question>
+  <question id="bagrut_history_049" level="4">
+    <prompt lang="he">איזה מוסד ייצג וניהל את קהילות יהודי פולין מהמאה ה-16 עד המאה ה-18?</prompt>
+    <answer correct="true">ועד ארבע הארצות</answer>
+    <answer correct="false">הסנהדרין הגדולה</answer>
+    <answer correct="false">ראש הגולה</answer>
+    <answer correct="false">תנועת הבונד</answer>
+    <explanation lang="he">ועד ארבע הארצות היה גוף אוטונומי של נציגי הקהילות. הוא חילק את נטל המסים, הכריע בסכסוכים ופוזר ב-1764.</explanation>
+  </question>
+  <question id="bagrut_history_050" level="4">
+    <prompt lang="he">מי הנהיג את מרד הקוזאקים של 1648, שבו נטבחו קהילות יהודיות רבות באוקראינה?</prompt>
+    <answer correct="false">איוואן האיום</answer>
+    <answer correct="false">סטנקה רזין</answer>
+    <answer correct="true">בוגדן חמלניצקי</answer>
+    <answer correct="false">יאן סוביסקי</answer>
+    <explanation lang="he">מרד חמלניצקי נגד השלטון הפולני לווה בטבח בקהילות יהודיות. במסורת נקראים האירועים "גזירות ת"ח ות"ט".</explanation>
+  </question>
+  <question id="bagrut_history_051" level="5">
+    <prompt lang="he">איזה מסמך קבע לפי המסורת את ההגבלות על בני החסות בארצות האסלאם?</prompt>
+    <answer correct="true">תנאי עומר</answer>
+    <answer correct="false">המגנה כרטה</answer>
+    <answer correct="false">צו מילאנו</answer>
+    <answer correct="false">חוזה טורדסיאס</answer>
+    <explanation lang="he">"תנאי עומר", המיוחסים לח'ליף עומר, אסרו בין השאר לבנות בתי תפילה חדשים וחייבו לבוש מבדיל.</explanation>
+  </question>
+  <question id="bagrut_history_052" level="5">
+    <prompt lang="he">מי ייצג את היהדות בוויכוח ברצלונה בשנת 1263?</prompt>
+    <answer correct="false">רש"י</answer>
+    <answer correct="false">הרמב"ם</answer>
+    <answer correct="true">הרמב"ן</answer>
+    <answer correct="false">רבי יחיאל מפריז</answer>
+    <explanation lang="he">הרמב"ן התווכח עם המומר פבלו כריסטיאני בנוכחות מלך אראגון. אחרי הוויכוח עזב את ספרד ועלה לארץ ישראל.</explanation>
+  </question>
+  <question id="bagrut_history_053" level="5">
+    <prompt lang="he">מהי גניזת קהיר?</prompt>
+    <answer correct="true">כתבים שנשמרו בבית כנסת בפוסטאט</answer>
+    <answer correct="false">ספריית הח'ליף בבגדד</answer>
+    <answer correct="false">מערה ובה מגילות ליד ים המלח</answer>
+    <answer correct="false">ארכיון של קהילה בספרד</answer>
+    <explanation lang="he">בגניזה של בית הכנסת בן עזרא בפוסטאט נשמרו מאות אלפי דפים, החושפים את חיי היהודים בארצות האסלאם בימי הביניים.</explanation>
+  </question>
+  <question id="bagrut_history_054" level="2">
+    <prompt lang="he">באיזה עיסוק התרכזו יהודים רבים באירופה הנוצרית בימי הביניים?</prompt>
+    <answer correct="false">עבודת אדמה</answer>
+    <answer correct="true">הלוואה בריבית</answer>
+    <answer correct="false">שירות צבאי</answer>
+    <answer correct="false">בניית ספינות</answer>
+    <explanation lang="he">הכנסייה אסרה על נוצרים להלוות בריבית, ויהודים נדחקו מן החקלאות ומן הגילדות, ולכן רבים עסקו בהלוואות ובמסחר.</explanation>
+  </question>
+  <question id="bagrut_history_055" level="2">
+    <prompt lang="he">מה פירוש המונח "אמנציפציה" בהקשר של יהודי אירופה בעת החדשה?</prompt>
+    <answer correct="false">מעבר לנצרות</answer>
+    <answer correct="false">גירוש מן המדינה</answer>
+    <answer correct="true">קבלת שוויון זכויות אזרחי</answer>
+    <answer correct="false">עלייה לארץ ישראל</answer>
+    <explanation lang="he">אמנציפציה פירושה שחרור: מתן זכויות אזרח שוות ליהודים. התהליך החל בצרפת ב-1791 והתפשט באירופה במאה ה-19.</explanation>
+  </question>
+  <question id="bagrut_history_056" level="2">
+    <prompt lang="he">איזו מדינה הייתה הראשונה באירופה שהעניקה ליהודים שוויון זכויות מלא, ב-1791?</prompt>
+    <answer correct="true">צרפת</answer>
+    <answer correct="false">אנגליה</answer>
+    <answer correct="false">פרוסיה</answer>
+    <answer correct="false">רוסיה</answer>
+    <explanation lang="he">האספה הלאומית של צרפת המהפכנית העניקה ב-1791 אזרחות מלאה לכל יהודי צרפת, ברוח הצהרת זכויות האדם והאזרח.</explanation>
+  </question>
+  <question id="bagrut_history_057" level="5">
+    <prompt lang="he">מי אמר ב-1789: "ליהודים כאומה - כלום, ליהודים כיחידים - הכול"?</prompt>
+    <answer correct="false">האב גרגואר</answer>
+    <answer correct="false">רובספייר</answer>
+    <answer correct="true">הרוזן קלרמון-טונר</answer>
+    <answer correct="false">נפוליאון בונפרטה</answer>
+    <explanation lang="he">קלרמון-טונר תמך באספה הלאומית בזכויות ליהודים, בתנאי שיוותרו על האוטונומיה של קהילתם כ"אומה" נפרדת.</explanation>
+  </question>
+  <question id="bagrut_history_058" level="4">
+    <prompt lang="he">איזה שליט כינס ב-1807 "סנהדרין גדולה" של רבנים ומנהיגים יהודים?</prompt>
+    <answer correct="false">יוזף השני</answer>
+    <answer correct="true">נפוליאון</answer>
+    <answer correct="false">אלכסנדר הראשון</answer>
+    <answer correct="false">פרידריך הגדול</answer>
+    <explanation lang="he">נפוליאון ביקש מן הסנהדרין לאשר שחוקי היהדות מתיישבים עם נאמנות לצרפת ולחוקיה.</explanation>
+  </question>
+  <question id="bagrut_history_059" level="2">
+    <prompt lang="he">מי נחשב לאבי תנועת ההשכלה היהודית?</prompt>
+    <answer correct="false">בנימין זאב הרצל</answer>
+    <answer correct="true">משה מנדלסון</answer>
+    <answer correct="false">הבעל שם טוב</answer>
+    <answer correct="false">הגאון מווילנה</answer>
+    <explanation lang="he">משה מנדלסון, פילוסוף מברלין במאה ה-18, קרא ליהודים לרכוש השכלה כללית ואת השפה הגרמנית, ולצד זאת לשמור על דתם.</explanation>
+  </question>
+  <question id="bagrut_history_060" level="2">
+    <prompt lang="he">מה היה "תחום המושב" באימפריה הרוסית?</prompt>
+    <answer correct="false">שכונה יהודית מגודרת בעיר</answer>
+    <answer correct="false">חבל ארץ שיועד למושבות חקלאיות של יהודים</answer>
+    <answer correct="true">האזור שבו הותר ליהודים לגור</answer>
+    <answer correct="false">גבול האימפריה עם פולין</answer>
+    <explanation lang="he">תחום המושב, במערב האימפריה, היה האזור היחיד שבו הותר לרוב היהודים לגור. הוא בוטל רק אחרי המהפכה של 1917.</explanation>
+  </question>
+  <question id="bagrut_history_061" level="5">
+    <prompt lang="he">איזה שליט רוסי קבע את תחום המושב בשנת 1791?</prompt>
+    <answer correct="false">פטר הגדול</answer>
+    <answer correct="false">ניקולאי הראשון</answer>
+    <answer correct="true">יקטרינה הגדולה</answer>
+    <answer correct="false">אלכסנדר השני</answer>
+    <explanation lang="he">חלוקות פולין הביאו מספר גדול של יהודים תחת שלטון רוסיה, ויקטרינה השנייה הגבילה את מגוריהם לאזורי המערב.</explanation>
+  </question>
+  <question id="bagrut_history_062" level="5">
+    <prompt lang="he">מי היו הקנטוניסטים ברוסיה של ניקולאי הראשון?</prompt>
+    <answer correct="false">חיילים שהגנו על יהודים מפרעות</answer>
+    <answer correct="false">סוחרים שקיבלו זכות מגורים בערים הגדולות</answer>
+    <answer correct="false">מורים בבתי ספר ממשלתיים</answer>
+    <answer correct="true">נערים יהודים שגויסו לצבא לשנים רבות</answer>
+    <explanation lang="he">מ-1827 חויבו הקהילות למסור נערים לבתי ספר צבאיים ואחר כך ל-25 שנות שירות. רבים מהם נלחצו להתנצר.</explanation>
+  </question>
+  <question id="bagrut_history_063" level="4">
+    <prompt lang="he">איזה אירוע ב-1881 הצית את גל הפרעות ביהודי דרום רוסיה ("הסופות בנגב")?</prompt>
+    <answer correct="false">שחרור הצמיתים</answer>
+    <answer correct="false">מלחמת קרים</answer>
+    <answer correct="false">מהפכת אוקטובר</answer>
+    <answer correct="true">רצח הצאר אלכסנדר השני</answer>
+    <explanation lang="he">אחרי רצח הצאר במרץ 1881 פרצו פרעות בעשרות ערים. הן דחפו רבים להגר לאמריקה, והיו רקע לעלייה הראשונה.</explanation>
+  </question>
+  <question id="bagrut_history_064" level="3">
+    <prompt lang="he">איזה פוגרום ב-1903 זעזע את העולם והוליד את השיר "בעיר ההריגה" של ביאליק?</prompt>
+    <answer correct="false">פוגרום אודסה</answer>
+    <answer correct="true">פוגרום קישינב</answer>
+    <answer correct="false">פוגרום קייב</answer>
+    <answer correct="false">פוגרום ביאליסטוק</answer>
+    <explanation lang="he">בקישינב שבבסרביה נרצחו קרוב ל-50 יהודים. ביאליק תיאר בשירו את האכזריות ואת חוסר האונים של הקורבנות.</explanation>
+  </question>
+  <question id="bagrut_history_065" level="1">
+    <prompt lang="he">איזה קצין יהודי בצבא צרפת הורשע ב-1894 בבגידה שלא ביצע?</prompt>
+    <answer correct="false">אמיל זולא</answer>
+    <answer correct="true">אלפרד דרייפוס</answer>
+    <answer correct="false">לאון בלום</answer>
+    <answer correct="false">אדולף כרמיה</answer>
+    <explanation lang="he">פרשת דרייפוס חשפה שנאת יהודים עזה בצרפת. הרצל סיקר אותה כעיתונאי בפריז, ודרייפוס זוכה רק ב-1906.</explanation>
+  </question>
+  <question id="bagrut_history_066" level="3">
+    <prompt lang="he">איך נקרא המכתב הגלוי שפרסם אמיל זולא ב-1898 להגנת דרייפוס?</prompt>
+    <answer correct="false">"מדינת היהודים"</answer>
+    <answer correct="true">"אני מאשים"</answer>
+    <answer correct="false">"אוטואמנציפציה"</answer>
+    <answer correct="false">"רומי וירושלים"</answer>
+    <explanation lang="he">ב"אני מאשים" האשים זולא את ראשי הצבא בהסתרת האמת. המכתב הפך את הפרשה למאבק ציבורי גדול.</explanation>
+  </question>
+  <question id="bagrut_history_067" level="3">
+    <prompt lang="he">במה נבדלה האנטישמיות המודרנית משנאת היהודים הדתית המסורתית?</prompt>
+    <answer correct="false">היא פגעה רק ביהודים עשירים</answer>
+    <answer correct="true">היא ראתה ביהודים גזע ולא דת</answer>
+    <answer correct="false">היא התקיימה רק ברוסיה</answer>
+    <answer correct="false">היא דרשה מכל היהודים להתנצר</answer>
+    <explanation lang="he">האנטישמיות המודרנית ראתה ביהודים גזע נחות שאינו יכול להשתנות, ולכן בעיניה גם המרת דת לא "פתרה" דבר.</explanation>
+  </question>
+  <question id="bagrut_history_068" level="5">
+    <prompt lang="he">מי הפיץ ב-1879 את המונח "אנטישמיות" וייסד את "ליגת האנטישמים"?</prompt>
+    <answer correct="false">היינריך פון טרייצ'קה</answer>
+    <answer correct="false">יוסטון צ'מברליין</answer>
+    <answer correct="true">וילהלם מאר</answer>
+    <answer correct="false">ריכרד וגנר</answer>
+    <explanation lang="he">העיתונאי הגרמני וילהלם מאר הפך את המונח לשמה של תנועה פוליטית, שהציגה את שנאת היהודים כגזעית ו"מדעית".</explanation>
+  </question>
+  <question id="bagrut_history_069" level="2">
+    <prompt lang="he">מה הם "הפרוטוקולים של זקני ציון"?</prompt>
+    <answer correct="true">מסמך אנטישמי מזויף</answer>
+    <answer correct="false">תוכנית הקונגרס הציוני</answer>
+    <answer correct="false">מסכת בתלמוד הבבלי</answer>
+    <answer correct="false">הסכם שלום בין מדינות</answer>
+    <explanation lang="he">הפרוטוקולים, שזויפו ברוסיה בתחילת המאה ה-20, טוענים למזימה יהודית להשתלט על העולם. הם הופצו בכל העולם.</explanation>
+  </question>
+  <question id="bagrut_history_070" level="2">
+    <prompt lang="he">איזו תנועה דתית ייסד הבעל שם טוב במזרח אירופה במאה ה-18?</prompt>
+    <answer correct="false">הקראות</answer>
+    <answer correct="false">הרפורמה</answer>
+    <answer correct="false">ההשכלה</answer>
+    <answer correct="true">החסידות</answer>
+    <explanation lang="he">החסידות הדגישה שמחה, תפילה בהתלהבות ודבקות באל, ונתנה לצדיק מקום מרכזי כמנהיג הקהילה.</explanation>
+  </question>
+  <question id="bagrut_history_071" level="3">
+    <prompt lang="he">מי עמד בראש המתנגדים לתנועת החסידות?</prompt>
+    <answer correct="false">שמשון רפאל הירש</answer>
+    <answer correct="false">משה מנדלסון</answer>
+    <answer correct="true">הגאון מווילנה</answer>
+    <answer correct="false">רבי נחמן מברסלב</answer>
+    <explanation lang="he">הגאון מווילנה, רבי אליהו, ראה בחסידות סכנה ללימוד התורה ולסדר הקהילה, והטיל עליה חרם.</explanation>
+  </question>
+  <question id="bagrut_history_072" level="1">
+    <prompt lang="he">מהי לאומיות?</prompt>
+    <answer correct="false">תנועה הקוראת להתעוררות דתית בקרב ההמונים</answer>
+    <answer correct="false">שלטון של מלך יחיד</answer>
+    <answer correct="false">תורה כלכלית של מסחר חופשי</answer>
+    <answer correct="true">רעיון שלכל עם זכות למדינה משלו</answer>
+    <explanation lang="he">הלאומיות רואה בעם, בעל שפה, היסטוריה ותרבות משותפות, יחידה שזכאית להגדרה עצמית ולמדינה משלה.</explanation>
+  </question>
+  <question id="bagrut_history_073" level="3">
+    <prompt lang="he">מה היה "אביב העמים"?</prompt>
+    <answer correct="true">גל מהפכות באירופה בשנת 1848</answer>
+    <answer correct="false">הסכם שלום אחרי מלחמות נפוליאון</answer>
+    <answer correct="false">איחוד גרמניה בשנת 1871</answer>
+    <answer correct="false">חג לאומי בצרפת</answer>
+    <explanation lang="he">ב-1848 פרצו מהפכות בצרפת, בגרמניה, באוסטריה ובאיטליה, בדרישה לחוקה, לחירויות ולאחדות לאומית.</explanation>
+  </question>
+  <question id="bagrut_history_074" level="3">
+    <prompt lang="he">איזו מפלגה סוציאליסטית יהודית נוסדה בווילנה ב-1897 והתנגדה לציונות?</prompt>
+    <answer correct="false">חובבי ציון</answer>
+    <answer correct="false">פועלי ציון</answer>
+    <answer correct="false">המזרחי</answer>
+    <answer correct="true">הבונד</answer>
+    <explanation lang="he">הבונד ביקש אוטונומיה תרבותית ליהודים, ביידיש, במקומות שבהם כבר חיו, ולא מדינה בארץ ישראל.</explanation>
+  </question>
+  <question id="bagrut_history_075" level="2">
+    <prompt lang="he">לאן היגרו רוב היהודים שעזבו את מזרח אירופה בשנים 1881-1914?</prompt>
+    <answer correct="false">לארץ ישראל</answer>
+    <answer correct="true">לארצות הברית</answer>
+    <answer correct="false">לארגנטינה</answer>
+    <answer correct="false">לדרום אפריקה</answer>
+    <explanation lang="he">יותר משני מיליון יהודים היגרו מערבה, ורובם הגדול לארצות הברית. רק מיעוט קטן עלה לארץ ישראל.</explanation>
+  </question>
+  <question id="bagrut_history_076" level="4">
+    <prompt lang="he">איזה ארגון שנוסד בפריז ב-1860 הקים בתי ספר יהודיים במזרח התיכון ובצפון אפריקה?</prompt>
+    <answer correct="true">כל ישראל חברים (אליאנס)</answer>
+    <answer correct="false">חובבי ציון</answer>
+    <answer correct="false">הג'וינט</answer>
+    <answer correct="false">יק"א</answer>
+    <explanation lang="he">"כל ישראל חברים" פעל להגנה על זכויות היהודים ולחינוך מודרני, והקים רשת בתי ספר ממרוקו ועד איראן.</explanation>
+  </question>
+  <question id="bagrut_history_077" level="5">
+    <prompt lang="he">איזה צו העניק ב-1870 אזרחות צרפתית ליהודי אלג'יריה?</prompt>
+    <answer correct="false">צו נאנט</answer>
+    <answer correct="true">צו כרמיה</answer>
+    <answer correct="false">קוד נפוליאון</answer>
+    <answer correct="false">הסכם סייקס-פיקו</answer>
+    <explanation lang="he">צו כרמיה, על שם שר המשפטים היהודי אדולף כרמיה, הפך את רוב יהודי אלג'יריה לאזרחים צרפתים.</explanation>
+  </question>
+  <question id="bagrut_history_078" level="1">
+    <prompt lang="he">מי מכונה "חוזה המדינה"?</prompt>
+    <answer correct="false">דוד בן-גוריון</answer>
+    <answer correct="true">בנימין זאב הרצל</answer>
+    <answer correct="false">חיים ויצמן</answer>
+    <answer correct="false">זאב ז'בוטינסקי</answer>
+    <explanation lang="he">הרצל חזה בספרו "מדינת היהודים" ובקונגרס הציוני הראשון את הקמתה של מדינה יהודית, כ-50 שנה לפני שקמה.</explanation>
+  </question>
+  <question id="bagrut_history_079" level="1">
+    <prompt lang="he">באיזו עיר התכנס הקונגרס הציוני הראשון ב-1897?</prompt>
+    <answer correct="true">בזל</answer>
+    <answer correct="false">וינה</answer>
+    <answer correct="false">פריז</answer>
+    <answer correct="false">לונדון</answer>
+    <explanation lang="he">הרצל כינס את הקונגרס בבזל שבשווייץ. בו נוסדה ההסתדרות הציונית והתקבלה "תוכנית בזל".</explanation>
+  </question>
+  <question id="bagrut_history_080" level="1">
+    <prompt lang="he">איך נקרא הספר שפרסם הרצל ב-1896?</prompt>
+    <answer correct="false">אלטנוילנד</answer>
+    <answer correct="true">מדינת היהודים</answer>
+    <answer correct="false">אוטואמנציפציה</answer>
+    <answer correct="false">רומי וירושלים</answer>
+    <explanation lang="he">ב"מדינת היהודים" טען הרצל שהפתרון לשאלת היהודים הוא מדינה משלהם, שתקום בהסכמה בין-לאומית.</explanation>
+  </question>
+  <question id="bagrut_history_081" level="3">
+    <prompt lang="he">מי כתב את החיבור "אוטואמנציפציה" (1882)?</prompt>
+    <answer correct="false">משה הס</answer>
+    <answer correct="false">אחד העם</answer>
+    <answer correct="true">יהודה לייב פינסקר</answer>
+    <answer correct="false">מקס נורדאו</answer>
+    <explanation lang="he">אחרי פרעות 1881 כתב הרופא פינסקר מאודסה שהיהודים חייבים לשחרר את עצמם ולהקים מולדת. לימים עמד בראש חובבי ציון.</explanation>
+  </question>
+  <question id="bagrut_history_082" level="2">
+    <prompt lang="he">איזו תנועה קמה ברוסיה אחרי פרעות 1881 כדי לעודד התיישבות בארץ ישראל?</prompt>
+    <answer correct="false">המזרחי</answer>
+    <answer correct="false">הבונד</answer>
+    <answer correct="false">ההשכלה</answer>
+    <answer correct="true">חובבי ציון</answer>
+    <explanation lang="he">אגודות חובבי ציון תמכו במתיישבי העלייה הראשונה, ובוועידת קטוביץ (1884) התאחדו בהנהגת פינסקר.</explanation>
+  </question>
+  <question id="bagrut_history_083" level="4">
+    <prompt lang="he">לפי תוכנית בזל, באיזה אופן יובטח הבית לעם היהודי בארץ ישראל?</prompt>
+    <answer correct="true">במשפט הכללי (הבין-לאומי)</answer>
+    <answer correct="false">בכוח צבאי של המתיישבים</answer>
+    <answer correct="false">בפסק של בית הדין הרבני הגדול</answer>
+    <answer correct="false">ברכישת קרקעות בלבד</answer>
+    <explanation lang="he">תוכנית בזל קבעה: "הציונות שואפת להקים לעם היהודי בית מולדת בארץ ישראל המובטח במשפט הכללי".</explanation>
+  </question>
+  <question id="bagrut_history_084" level="2">
+    <prompt lang="he">איזה שטח הציעה בריטניה ב-1903 להתיישבות יהודית, במה שנקרא "תוכנית אוגנדה"?</prompt>
+    <answer correct="false">חצי האי קרים</answer>
+    <answer correct="false">חבל ארץ בארגנטינה</answer>
+    <answer correct="false">האי מדגסקר</answer>
+    <answer correct="true">חבל ארץ במזרח אפריקה</answer>
+    <explanation lang="he">בריטניה הציעה שטח במזרח אפריקה (כיום בקניה). ההצעה עוררה פולמוס חריף, והקונגרס השביעי (1905) דחה אותה.</explanation>
+  </question>
+  <question id="bagrut_history_085" level="3">
+    <prompt lang="he">מי פיתח את הציונות הרוחנית, שראתה בארץ ישראל מרכז רוחני לעם?</prompt>
+    <answer correct="false">בנימין זאב הרצל</answer>
+    <answer correct="true">אחד העם</answer>
+    <answer correct="false">יהודה לייב פינסקר</answer>
+    <answer correct="false">מקס נורדאו</answer>
+    <explanation lang="he">אחד העם (אשר גינצברג) טען שיש קודם לחדש את התרבות העברית וליצור בארץ מרכז רוחני שישפיע על התפוצות.</explanation>
+  </question>
+  <question id="bagrut_history_086" level="3">
+    <prompt lang="he">איזו תנועה ציונית דתית נוסדה בשנת 1902?</prompt>
+    <answer correct="false">בני עקיבא</answer>
+    <answer correct="false">אגודת ישראל</answer>
+    <answer correct="false">הפועל הצעיר</answer>
+    <answer correct="true">המזרחי</answer>
+    <explanation lang="he">המזרחי, בהנהגת הרב יצחק יעקב ריינס, צירפה שומרי מצוות לציונות. שמה הוא ראשי תיבות של "מרכז רוחני".</explanation>
+  </question>
+  <question id="bagrut_history_087" level="3">
+    <prompt lang="he">איזו קרן נוסדה בקונגרס הציוני החמישי (1901) כדי לרכוש קרקעות בארץ ישראל?</prompt>
+    <answer correct="false">קרן היסוד</answer>
+    <answer correct="true">הקרן הקיימת לישראל</answer>
+    <answer correct="false">אוצר התיישבות היהודים</answer>
+    <answer correct="false">הג'וינט</answer>
+    <explanation lang="he">הקרן הקיימת רכשה אדמות כקניין של העם כולו, ונודעה בקופסה הכחולה שבה נאספו תרומות בבתים.</explanation>
+  </question>
+  <question id="bagrut_history_088" level="2">
+    <prompt lang="he">מי היה "הנדיב הידוע" שתמך במושבות העלייה הראשונה?</prompt>
+    <answer correct="false">משה מונטיפיורי</answer>
+    <answer correct="true">הברון אדמונד דה רוטשילד</answer>
+    <answer correct="false">הברון מוריס הירש</answer>
+    <answer correct="false">בנימין זאב הרצל</answer>
+    <explanation lang="he">הברון אדמונד דה רוטשילד מימן מושבות כמו ראשון לציון וזכרון יעקב, ופקידיו ניהלו בהן את החקלאות.</explanation>
+  </question>
+  <question id="bagrut_history_089" level="1">
+    <prompt lang="he">מי מכונה "מחיה השפה העברית"?</prompt>
+    <answer correct="true">אליעזר בן-יהודה</answer>
+    <answer correct="false">חיים נחמן ביאליק</answer>
+    <answer correct="false">אחד העם</answer>
+    <answer correct="false">שאול טשרניחובסקי</answer>
+    <explanation lang="he">אליעזר בן-יהודה גידל את בנו בעברית בלבד, חידש מילים רבות וחיבר מילון גדול של הלשון העברית.</explanation>
+  </question>
+  <question id="bagrut_history_090" level="2">
+    <prompt lang="he">באילו שנים הייתה העלייה הראשונה?</prompt>
+    <answer correct="true">1882-1903</answer>
+    <answer correct="false">1904-1914</answer>
+    <answer correct="false">1919-1923</answer>
+    <answer correct="false">1924-1929</answer>
+    <explanation lang="he">העלייה הראשונה החלה אחרי הפרעות ברוסיה. עולים מרוסיה, מרומניה ומתימן הקימו מושבות ושכונות חדשות.</explanation>
+  </question>
+  <question id="bagrut_history_091" level="1">
+    <prompt lang="he">איזו קבוצה, לימים קיבוץ, נוסדה ראשונה, ב-1910, על שפת הכנרת?</prompt>
+    <answer correct="false">מרחביה</answer>
+    <answer correct="false">נהלל</answer>
+    <answer correct="false">עין חרוד</answer>
+    <answer correct="true">דגניה</answer>
+    <explanation lang="he">דגניה נוסדה בידי חלוצי העלייה השנייה כקבוצה שיתופית, והיא מכונה "אם הקבוצות".</explanation>
+  </question>
+  <question id="bagrut_history_092" level="1">
+    <prompt lang="he">איזו עיר נוסדה ב-1909 בשם "אחוזת בית"?</prompt>
+    <answer correct="true">תל אביב</answer>
+    <answer correct="false">ראשון לציון</answer>
+    <answer correct="false">פתח תקווה</answer>
+    <answer correct="false">חדרה</answer>
+    <explanation lang="he">אחוזת בית נוסדה ליד יפו כשכונה עברית מודרנית. ב-1910 נקראה תל אביב, כשם התרגום העברי של "אלטנוילנד" של הרצל.</explanation>
+  </question>
+  <question id="bagrut_history_093" level="4">
+    <prompt lang="he">איזו מושבה, שנוסדה ב-1878, מכונה "אם המושבות"?</prompt>
+    <answer correct="false">ראשון לציון</answer>
+    <answer correct="true">פתח תקווה</answer>
+    <answer correct="false">ראש פינה</answer>
+    <answer correct="false">זכרון יעקב</answer>
+    <explanation lang="he">פתח תקווה נוסדה בידי יהודים מן היישוב הישן בירושלים, עוד לפני העלייה הראשונה.</explanation>
+  </question>
+  <question id="bagrut_history_094" level="3">
+    <prompt lang="he">איזה ארגון שמירה הקימו אנשי העלייה השנייה ב-1909?</prompt>
+    <answer correct="false">האצ"ל</answer>
+    <answer correct="false">ההגנה</answer>
+    <answer correct="false">הפלמ"ח</answer>
+    <answer correct="true">השומר</answer>
+    <explanation lang="he">השומר קם מתוך ארגון "בר גיורא" וביקש שיהודים ישמרו בעצמם על המושבות במקום שומרים ערבים.</explanation>
+  </question>
+  <question id="bagrut_history_095" level="4">
+    <prompt lang="he">מה פירוש הסיסמה "כיבוש העבודה" של העלייה השנייה?</prompt>
+    <answer correct="false">כיבוש אדמות מבעליהן בכוח הנשק</answer>
+    <answer correct="true">שיהודים יעשו בעצמם כל עבודה</answer>
+    <answer correct="false">השתלטות על מפעלי הממשל</answer>
+    <answer correct="false">הגבלת שעות העבודה ביום</answer>
+    <explanation lang="he">חלוצי העלייה השנייה דרשו מן האיכרים להעסיק פועלים יהודים, וראו בעבודה עברית תנאי לתחייה הלאומית.</explanation>
+  </question>
+  <question id="bagrut_history_096" level="4">
+    <prompt lang="he">איזה הוגה מן העלייה השנייה הטיף ל"דת העבודה"?</prompt>
+    <answer correct="false">יוסף חיים ברנר</answer>
+    <answer correct="false">ברל כצנלסון</answer>
+    <answer correct="false">בר בורוכוב</answer>
+    <answer correct="true">א"ד גורדון</answer>
+    <explanation lang="he">אהרן דוד גורדון עלה בגיל מבוגר ועבד כפועל. הוא האמין שעבודת האדמה תחדש את העם היהודי ואת קשרו לטבע.</explanation>
+  </question>
+  <question id="bagrut_history_097" level="2">
+    <prompt lang="he">איזה ארגון עובדים נוסד ב-1920 ואיחד את רוב הפועלים היהודים בארץ?</prompt>
+    <answer correct="false">מפא"י</answer>
+    <answer correct="false">הפועל הצעיר</answer>
+    <answer correct="false">גדוד העבודה</answer>
+    <answer correct="true">ההסתדרות</answer>
+    <explanation lang="he">ההסתדרות ניהלה קופת חולים, חברת בנייה ומפעלים רבים. דוד בן-גוריון היה המזכיר הכללי הראשון שלה.</explanation>
+  </question>
+  <question id="bagrut_history_098" level="1">
+    <prompt lang="he">מי נפל בהגנה על תל חי ב-1920?</prompt>
+    <answer correct="false">יצחק שדה</answer>
+    <answer correct="false">אלכסנדר זייד</answer>
+    <answer correct="true">יוסף טרומפלדור</answer>
+    <answer correct="false">אורד וינגייט</answer>
+    <explanation lang="he">טרומפלדור ושבעה מחבריו נהרגו בקרב על תל חי בגליל העליון. לפי המסורת אמר לפני מותו "טוב למות בעד ארצנו".</explanation>
+  </question>
+  <question id="bagrut_history_099" level="4">
+    <prompt lang="he">מאיזו מדינה הגיעו רוב עולי העלייה הרביעית (1924-1929), רבים מהם בני המעמד הבינוני?</prompt>
+    <answer correct="false">תימן</answer>
+    <answer correct="false">גרמניה</answer>
+    <answer correct="true">פולין</answer>
+    <answer correct="false">עיראק</answer>
+    <explanation lang="he">מדיניות המסים של שר האוצר הפולני גרבסקי דחפה סוחרים ובעלי מלאכה לעלות, ולכן היא נקראת גם "עליית גרבסקי".</explanation>
+  </question>
+  <question id="bagrut_history_100" level="5">
+    <prompt lang="he">איזה הסכם מ-1933 אפשר ליהודי גרמניה להעביר חלק מרכושם לארץ ישראל?</prompt>
+    <answer correct="false">חוזה רפאלו</answer>
+    <answer correct="false">הסכם מינכן</answer>
+    <answer correct="true">הסכם ההעברה</answer>
+    <answer correct="false">חוזה לוזאן</answer>
+    <explanation lang="he">העולים הפקידו כסף בגרמניה, ובו נקנו סחורות גרמניות שיוצאו לארץ ונמכרו בה. ההסכם עורר מחלוקת חריפה.</explanation>
+  </question>
+  <question id="bagrut_history_101" level="4">
+    <prompt lang="he">איזה בית ספר חקלאי ייסד שארל נטר ב-1870 ליד יפו?</prompt>
+    <answer correct="false">נהלל</answer>
+    <answer correct="false">כדורי</answer>
+    <answer correct="false">בן שמן</answer>
+    <answer correct="true">מקווה ישראל</answer>
+    <explanation lang="he">מקווה ישראל, של חברת "כל ישראל חברים", היה בית הספר החקלאי הראשון בארץ והכשיר דורות של חקלאים.</explanation>
+  </question>
+  <question id="bagrut_history_102" level="5">
+    <prompt lang="he">על איזה מוסד פרצה ב-1913 "מלחמת השפות" בין עברית לגרמנית?</prompt>
+    <answer correct="false">האוניברסיטה העברית</answer>
+    <answer correct="true">הטכניון בחיפה</answer>
+    <answer correct="false">גימנסיה הרצליה</answer>
+    <answer correct="false">בית הספר בצלאל</answer>
+    <explanation lang="he">חברת "עזרה" הגרמנית רצתה שמקצועות המדע בטכניון יילמדו בגרמנית. מורים ותלמידים שבתו, והעברית ניצחה.</explanation>
+  </question>
+  <question id="bagrut_history_103" level="4">
+    <prompt lang="he">מה הייתה שיטת "חומה ומגדל" בשנים 1936-1939?</prompt>
+    <answer correct="false">הצבת מגדלי שמירה בערים</answer>
+    <answer correct="false">בניית חומה סביב ירושלים</answer>
+    <answer correct="true">הקמת יישוב שלם ביום אחד</answer>
+    <answer correct="false">ביצור הגבול עם סוריה</answer>
+    <explanation lang="he">בזמן המרד הערבי הוקמו יישובים ביום אחד, עם גדר ומגדל תצפית, וכך הורחבה מפת ההתיישבות לקראת תוכניות החלוקה.</explanation>
+  </question>
+  <question id="bagrut_history_104" level="5">
+    <prompt lang="he">איזה ספר פרסם משה הס ב-1862, ובו קרא לתחייה לאומית יהודית?</prompt>
+    <answer correct="false">דרישת ציון</answer>
+    <answer correct="false">מדינת היהודים</answer>
+    <answer correct="false">אוטואמנציפציה</answer>
+    <answer correct="true">רומי וירושלים</answer>
+    <explanation lang="he">משה הס, סוציאליסט שעבד בעבר עם מרקס, טען ב"רומי וירושלים" שהיהודים הם אומה וזקוקים למדינה בארץ ישראל.</explanation>
+  </question>
+  <question id="bagrut_history_105" level="4">
+    <prompt lang="he">איך מכונים הרב יהודה אלקלעי והרב צבי הירש קלישר בתולדות הציונות?</prompt>
+    <answer correct="false">מנהיגי הרפורמה</answer>
+    <answer correct="false">מייסדי החסידות</answer>
+    <answer correct="false">ראשי תנועת ההשכלה</answer>
+    <answer correct="true">מבשרי הציונות</answer>
+    <explanation lang="he">באמצע המאה ה-19 קראו שני הרבנים ליישב את ארץ ישראל כצעד ראשון לגאולה, עשרות שנים לפני הרצל.</explanation>
+  </question>
+  <question id="bagrut_history_106" level="1">
+    <prompt lang="he">איזו אימפריה שלטה בארץ ישראל עד מלחמת העולם הראשונה?</prompt>
+    <answer correct="false">הבריטית</answer>
+    <answer correct="true">העות'מאנית</answer>
+    <answer correct="false">הביזנטית</answer>
+    <answer correct="false">הפרסית</answer>
+    <explanation lang="he">הטורקים העות'מאנים שלטו בארץ מ-1516 עד שהבריטים כבשו אותה בשנים 1917-1918.</explanation>
+  </question>
+  <question id="bagrut_history_107" level="1">
+    <prompt lang="he">איזו מדינה פרסמה את הצהרת בלפור ב-1917?</prompt>
+    <answer correct="false">רוסיה</answer>
+    <answer correct="false">צרפת</answer>
+    <answer correct="false">ארצות הברית</answer>
+    <answer correct="true">בריטניה</answer>
+    <explanation lang="he">שר החוץ הבריטי ארתור בלפור הודיע שממשלתו רואה בעין יפה הקמת בית לאומי לעם היהודי בארץ ישראל.</explanation>
+  </question>
+  <question id="bagrut_history_108" level="4">
+    <prompt lang="he">למי הייתה מופנית הצהרת בלפור, שנכתבה כמכתב ב-2 בנובמבר 1917?</prompt>
+    <answer correct="false">נחום סוקולוב</answer>
+    <answer correct="false">חיים ויצמן</answer>
+    <answer correct="true">הלורד וולטר רוטשילד</answer>
+    <answer correct="false">הרברט סמואל</answer>
+    <explanation lang="he">בלפור שלח את ההצהרה ללורד רוטשילד, ממנהיגי יהודי בריטניה, וביקש שיעביר אותה לפדרציה הציונית.</explanation>
+  </question>
+  <question id="bagrut_history_109" level="2">
+    <prompt lang="he">מה הייתה ניל"י?</prompt>
+    <answer correct="false">עיתון עברי שיצא ביפו</answer>
+    <answer correct="false">יחידה יהודית בצבא העות'מאני</answer>
+    <answer correct="true">רשת ריגול יהודית שסייעה לבריטים</answer>
+    <answer correct="false">קבוצת פועלים חקלאיים בעמק יזרעאל</answer>
+    <explanation lang="he">ניל"י, ראשי תיבות של "נצח ישראל לא ישקר", העבירה לבריטים מידע על הצבא העות'מאני בשנים 1915-1917.</explanation>
+  </question>
+  <question id="bagrut_history_110" level="3">
+    <prompt lang="he">מי מראשי ניל"י נעצרה בזכרון יעקב ב-1917 ושמה קץ לחייה אחרי עינויים?</prompt>
+    <answer correct="false">רחל ינאית</answer>
+    <answer correct="false">חנה סנש</answer>
+    <answer correct="false">מניה שוחט</answer>
+    <answer correct="true">שרה אהרנסון</answer>
+    <explanation lang="he">שרה אהרנסון ניהלה את בסיס ניל"י בזכרון יעקב. אחרי חשיפת הרשת נעצרה ועונתה, ולא מסרה מידע.</explanation>
+  </question>
+  <question id="bagrut_history_111" level="3">
+    <prompt lang="he">איזה הסכם סודי מ-1916 חילק את המזרח התיכון לאזורי השפעה של בריטניה וצרפת?</prompt>
+    <answer correct="false">הצהרת בלפור</answer>
+    <answer correct="true">הסכם סייקס-פיקו</answer>
+    <answer correct="false">ועידת סן רמו</answer>
+    <answer correct="false">חוזה ורסאי</answer>
+    <explanation lang="he">לפי ההסכם, סוריה ולבנון יהיו בהשפעה צרפתית, עיראק בהשפעה בריטית, ורוב ארץ ישראל תהיה תחת ממשל בין-לאומי.</explanation>
+  </question>
+  <question id="bagrut_history_112" level="2">
+    <prompt lang="he">איזה גנרל בריטי נכנס לירושלים בדצמבר 1917?</prompt>
+    <answer correct="true">אדמונד אלנבי</answer>
+    <answer correct="false">ברנרד מונטגומרי</answer>
+    <answer correct="false">הרברט קיצ'נר</answer>
+    <answer correct="false">אורד וינגייט</answer>
+    <explanation lang="he">אלנבי פיקד על הכוחות שכבשו את הארץ מידי העות'מאנים. הוא נכנס לעיר העתיקה ברגל, כאות כבוד למקום.</explanation>
+  </question>
+  <question id="bagrut_history_113" level="4">
+    <prompt lang="he">באיזו ועידה הוחלט ב-1920 להעניק לבריטניה את המנדט על ארץ ישראל?</prompt>
+    <answer correct="true">ועידת סן רמו</answer>
+    <answer correct="false">ועידת ורסאי</answer>
+    <answer correct="false">ועידת קהיר</answer>
+    <answer correct="false">ועידת אוויאן</answer>
+    <explanation lang="he">בסן רמו חילקו בעלות הברית את שטחי האימפריה העות'מאנית. הצהרת בלפור שולבה בכתב המנדט, שחבר הלאומים אישר ב-1922.</explanation>
+  </question>
+  <question id="bagrut_history_114" level="5">
+    <prompt lang="he">מי היה הנציב העליון הבריטי הראשון בארץ ישראל (1920)?</prompt>
+    <answer correct="false">אלן קנינגהם</answer>
+    <answer correct="false">ארתור ווקופ</answer>
+    <answer correct="false">הרולד מקמייקל</answer>
+    <answer correct="true">הרברט סמואל</answer>
+    <explanation lang="he">סר הרברט סמואל, פוליטיקאי יהודי מבריטניה, כיהן בשנים 1920-1925 והקים את מנגנון השלטון האזרחי של המנדט.</explanation>
+  </question>
+  <question id="bagrut_history_115" level="5">
+    <prompt lang="he">איזה עיקרון לעלייה היהודית קבע הספר הלבן של צ'רצ'יל (1922)?</prompt>
+    <answer correct="false">איסור מוחלט על עלייה</answer>
+    <answer correct="false">מכסה קבועה של 1,000 עולים בכל שנה</answer>
+    <answer correct="true">כושר הקליטה הכלכלי של הארץ</answer>
+    <answer correct="false">עלייה מארצות אירופה בלבד</answer>
+    <explanation lang="he">הספר הלבן של 1922 קבע שהעלייה לא תעלה על יכולתה הכלכלית של הארץ לקלוט עולים חדשים.</explanation>
+  </question>
+  <question id="bagrut_history_116" level="2">
+    <prompt lang="he">באיזו עיר נרצחו 67 יהודים בפרעות תרפ"ט (1929)?</prompt>
+    <answer correct="false">יפו</answer>
+    <answer correct="false">צפת</answer>
+    <answer correct="true">חברון</answer>
+    <answer correct="false">טבריה</answer>
+    <explanation lang="he">בפרעות 1929 נרצחו בחברון 67 יהודים, והקהילה העתיקה פונתה מן העיר. היו גם יהודים שניצלו בזכות שכנים ערבים.</explanation>
+  </question>
+  <question id="bagrut_history_117" level="2">
+    <prompt lang="he">באילו שנים התרחש המרד הערבי הגדול נגד השלטון הבריטי והציונות?</prompt>
+    <answer correct="false">1929-1930</answer>
+    <answer correct="false">1920-1921</answer>
+    <answer correct="true">1936-1939</answer>
+    <answer correct="false">1947-1949</answer>
+    <explanation lang="he">המרד, שנקרא ביישוב "המאורעות", החל בשביתה כללית ב-1936 ונמשך בגלי אלימות עד 1939.</explanation>
+  </question>
+  <question id="bagrut_history_118" level="3">
+    <prompt lang="he">איזו ועדה הציעה לראשונה, ב-1937, לחלק את הארץ למדינה יהודית ולמדינה ערבית?</prompt>
+    <answer correct="true">ועדת פיל</answer>
+    <answer correct="false">ועדת אונסקו"פ</answer>
+    <answer correct="false">ועדת שו</answer>
+    <answer correct="false">הוועדה האנגלו-אמריקנית</answer>
+    <explanation lang="he">ועדת פיל, שנשלחה בעקבות המרד הערבי, קבעה שהמנדט אינו ניתן לביצוע, והציעה מדינה יהודית קטנה בגליל ובשפלה.</explanation>
+  </question>
+  <question id="bagrut_history_119" level="4">
+    <prompt lang="he">כמה עולים יהודים התיר הספר הלבן של 1939 במשך חמש שנים?</prompt>
+    <answer correct="false">30,000</answer>
+    <answer correct="true">75,000</answer>
+    <answer correct="false">150,000</answer>
+    <answer correct="false">300,000</answer>
+    <explanation lang="he">הספר הלבן של מקדונלד הגביל את העלייה ל-75,000 בחמש שנים, צמצם את רכישת הקרקעות והבטיח מדינה עצמאית בתוך עשר שנים.</explanation>
+  </question>
+  <question id="bagrut_history_120" level="1">
+    <prompt lang="he">איזה ארגון מחתרתי, שנוסד ב-1920, היה כוח המגן העיקרי של היישוב?</prompt>
+    <answer correct="false">השומר</answer>
+    <answer correct="true">ההגנה</answer>
+    <answer correct="false">לח"י</answer>
+    <answer correct="false">הפלמ"ח</answer>
+    <explanation lang="he">ההגנה קמה אחרי מאורעות 1920 ופעלה במחתרת בכפיפות להנהגת היישוב. ב-1948 הייתה לבסיס של צה"ל.</explanation>
+  </question>
+  <question id="bagrut_history_121" level="2">
+    <prompt lang="he">מי ייסד את התנועה הרוויזיוניסטית ב-1925?</prompt>
+    <answer correct="true">זאב ז'בוטינסקי</answer>
+    <answer correct="false">דוד בן-גוריון</answer>
+    <answer correct="false">מנחם בגין</answer>
+    <answer correct="false">אברהם שטרן</answer>
+    <explanation lang="he">ז'בוטינסקי דרש מדינה יהודית משני עברי הירדן ובניית כוח צבאי יהודי. תנועת הנוער של תנועתו הייתה בית"ר.</explanation>
+  </question>
+  <question id="bagrut_history_122" level="1">
+    <prompt lang="he">איך נקרא כוח העילית של ההגנה שהוקם ב-1941?</prompt>
+    <answer correct="false">האצ"ל</answer>
+    <answer correct="false">הלח"י</answer>
+    <answer correct="true">הפלמ"ח</answer>
+    <answer correct="false">הנוטרים</answer>
+    <explanation lang="he">הפלמ"ח הוקם כשנראה שהגרמנים עלולים לפלוש לארץ. לוחמיו התאמנו ועבדו בקיבוצים, ובמלחמת העצמאות היו כוח מרכזי.</explanation>
+  </question>
+  <question id="bagrut_history_123" level="3">
+    <prompt lang="he">מי אמר: "נילחם במלחמה כאילו אין ספר לבן, ובספר הלבן כאילו אין מלחמה"?</prompt>
+    <answer correct="true">דוד בן-גוריון</answer>
+    <answer correct="false">חיים ויצמן</answer>
+    <answer correct="false">זאב ז'בוטינסקי</answer>
+    <answer correct="false">מנחם בגין</answer>
+    <explanation lang="he">בן-גוריון קבע כך את מדיניות היישוב במלחמת העולם השנייה: לסייע לבריטים נגד הנאצים ולהיאבק בהגבלות הספר הלבן.</explanation>
+  </question>
+  <question id="bagrut_history_124" level="5">
+    <prompt lang="he">באיזו עיר התקבלה ב-1942 "תוכנית בילטמור", שדרשה להקים קהילייה יהודית בארץ?</prompt>
+    <answer correct="false">לונדון</answer>
+    <answer correct="true">ניו יורק</answer>
+    <answer correct="false">בזל</answer>
+    <answer correct="false">ירושלים</answer>
+    <explanation lang="he">בכנס ציוני במלון בילטמור בניו יורק דרשו בן-גוריון ואחרים לפתוח את שערי הארץ ולהקים בה "קהילייה יהודית".</explanation>
+  </question>
+  <question id="bagrut_history_125" level="5">
+    <prompt lang="he">מה היה "הסזון" בשנים 1944-1945?</prompt>
+    <answer correct="true">מסע ההגנה נגד אנשי האצ"ל</answer>
+    <answer correct="false">מבצע בריטי נגד הקיבוצים</answer>
+    <answer correct="false">גל של עלייה בלתי לגאלית</answer>
+    <answer correct="false">איסור בריטי על רכישת קרקעות</answer>
+    <explanation lang="he">ההגנה התנגדה לפעולות האצ"ל נגד הבריטים בזמן המלחמה. אנשיה חטפו לוחמי אצ"ל ומסרו רבים מהם לבריטים.</explanation>
+  </question>
+  <question id="bagrut_history_126" level="3">
+    <prompt lang="he">איזה ארגון פוצץ ב-1946 אגף במלון המלך דוד, שבו שכן מטה השלטון הבריטי?</prompt>
+    <answer correct="false">הפלמ"ח</answer>
+    <answer correct="false">הלח"י</answer>
+    <answer correct="true">האצ"ל</answer>
+    <answer correct="false">ההגנה</answer>
+    <explanation lang="he">בפיצוץ ביולי 1946 נהרגו 91 בני אדם. הפעולה תוכננה במסגרת תנועת המרי העברי, אך האצ"ל ביצע אותה.</explanation>
+  </question>
+  <question id="bagrut_history_127" level="4">
+    <prompt lang="he">מה הייתה "השבת השחורה" (29 ביוני 1946)?</prompt>
+    <answer correct="false">פרעות בעיר העתיקה בירושלים</answer>
+    <answer correct="false">פיצוץ גשרים בידי הפלמ"ח</answer>
+    <answer correct="true">מבצע בריטי למעצר ראשי היישוב</answer>
+    <answer correct="false">טביעה של ספינת מעפילים מול חופי הארץ</answer>
+    <explanation lang="he">במבצע "אגתה" עצרו הבריטים אלפים, ובהם ראשי הסוכנות היהודית, וחיפשו נשק בקיבוצים כדי לשבור את תנועת המרי.</explanation>
+  </question>
+  <question id="bagrut_history_128" level="3">
+    <prompt lang="he">איזו ספינת מעפילים ובה כ-4,500 ניצולי שואה הוחזרה ב-1947 לאירופה?</prompt>
+    <answer correct="false">פטריה</answer>
+    <answer correct="false">סטרומה</answer>
+    <answer correct="false">אלטלנה</answer>
+    <answer correct="true">אקסודוס</answer>
+    <explanation lang="he">הבריטים השתלטו על "יציאת אירופה תש"ז" (אקסודוס) והחזירו את נוסעיה לגרמניה. הפרשה עוררה הזדהות רבה בעולם.</explanation>
+  </question>
+  <question id="bagrut_history_129" level="1">
+    <prompt lang="he">באיזה תאריך החליטה עצרת האו"ם על תוכנית החלוקה של ארץ ישראל?</prompt>
+    <answer correct="true">29 בנובמבר 1947</answer>
+    <answer correct="false">14 במאי 1948</answer>
+    <answer correct="false">2 בנובמבר 1917</answer>
+    <answer correct="false">15 במאי 1948</answer>
+    <explanation lang="he">ב-29 בנובמבר 1947 קיבלה העצרת את החלטה 181: מדינה יהודית, מדינה ערבית ומשטר בין-לאומי בירושלים.</explanation>
+  </question>
+  <question id="bagrut_history_130" level="5">
+    <prompt lang="he">כמה מדינות הצביעו בעד תוכנית החלוקה (החלטה 181) בעצרת האו"ם?</prompt>
+    <answer correct="true">33</answer>
+    <answer correct="false">25</answer>
+    <answer correct="false">45</answer>
+    <answer correct="false">51</answer>
+    <explanation lang="he">33 מדינות הצביעו בעד, 13 נגד ו-10 נמנעו. נדרש רוב של שני שלישים מבין המצביעים בעד ונגד.</explanation>
+  </question>
+  <question id="bagrut_history_131" level="4">
+    <prompt lang="he">מי היה המופתי של ירושלים, מנהיג התנועה הלאומית הערבית בארץ בתקופת המנדט?</prompt>
+    <answer correct="false">עז א-דין אל-קסאם</answer>
+    <answer correct="false">עבד אל-קאדר אל-חוסייני</answer>
+    <answer correct="false">פאוזי אל-קאוקג'י</answer>
+    <answer correct="true">חאג' אמין אל-חוסייני</answer>
+    <explanation lang="he">חאג' אמין אל-חוסייני מונה למופתי ב-1921 ועמד בראש הוועד הערבי העליון. במלחמת העולם השנייה שיתף פעולה עם גרמניה הנאצית.</explanation>
+  </question>
+  <question id="bagrut_history_132" level="5">
+    <prompt lang="he">איזה גוף נבחר של היישוב בחר את "הוועד הלאומי"?</prompt>
+    <answer correct="false">ההסתדרות הציונית</answer>
+    <answer correct="false">הסוכנות היהודית</answer>
+    <answer correct="true">אספת הנבחרים</answer>
+    <answer correct="false">מועצת העם</answer>
+    <explanation lang="he">אספת הנבחרים, שנבחרה בבחירות כלליות ביישוב החל ב-1920, בחרה את הוועד הלאומי שניהל את ענייני היישוב.</explanation>
+  </question>
+  <question id="bagrut_history_133" level="2">
+    <prompt lang="he">מה הייתה "עלייה ב'" בתקופת המנדט?</prompt>
+    <answer correct="false">עלייה מארצות ערב בלבד</answer>
+    <answer correct="false">גל שני של חלוצים מרוסיה</answer>
+    <answer correct="false">עלייה של בעלי הון בלבד</answer>
+    <answer correct="true">עלייה בלתי לגאלית בניגוד להגבלות</answer>
+    <explanation lang="he">עלייה ב' (ההעפלה) הביאה עולים בלי רישיונות, לרוב בספינות, בניגוד למכסות שקבעו הבריטים.</explanation>
+  </question>
+  <question id="bagrut_history_134" level="1">
+    <prompt lang="he">מי עמד בראש גרמניה הנאצית?</prompt>
+    <answer correct="false">בניטו מוסוליני</answer>
+    <answer correct="true">אדולף היטלר</answer>
+    <answer correct="false">יוסיף סטלין</answer>
+    <answer correct="false">אוטו פון ביסמרק</answer>
+    <explanation lang="he">היטלר עמד בראש המפלגה הנאצית, מונה לקנצלר ב-1933 ושלט בגרמניה כדיקטטור עד מותו ב-1945.</explanation>
+  </question>
+  <question id="bagrut_history_135" level="1">
+    <prompt lang="he">באיזו שנה פרצה מלחמת העולם השנייה?</prompt>
+    <answer correct="false">1933</answer>
+    <answer correct="false">1914</answer>
+    <answer correct="true">1939</answer>
+    <answer correct="false">1941</answer>
+    <explanation lang="he">המלחמה פרצה ב-1 בספטמבר 1939, כשגרמניה פלשה לפולין. בריטניה וצרפת הכריזו עליה מלחמה יומיים אחר כך.</explanation>
+  </question>
+  <question id="bagrut_history_136" level="1">
+    <prompt lang="he">כמה יהודים נרצחו בשואה, בקירוב?</prompt>
+    <answer correct="false">כ-12 מיליון</answer>
+    <answer correct="false">כמיליון</answer>
+    <answer correct="false">כ-600,000</answer>
+    <answer correct="true">כשישה מיליון</answer>
+    <explanation lang="he">הנאצים ועוזריהם רצחו כשישה מיליון יהודים, כשני שלישים מיהודי אירופה, ובהם כמיליון וחצי ילדים.</explanation>
+  </question>
+  <question id="bagrut_history_137" level="1">
+    <prompt lang="he">איזה סימן חויבו יהודים לשאת על בגדיהם בשטחים רבים שבשליטת הנאצים?</prompt>
+    <answer correct="false">סרט ירוק על הזרוע</answer>
+    <answer correct="true">טלאי צהוב בצורת מגן דוד</answer>
+    <answer correct="false">כובע שחור מחודד</answer>
+    <answer correct="false">סיכה כחולה על הדש</answer>
+    <explanation lang="he">הנאצים חייבו יהודים לשאת טלאי צהוב, ובחלק מן השטחים סרט זרוע לבן עם מגן דוד כחול, כדי לסמן ולבודד אותם.</explanation>
+  </question>
+  <question id="bagrut_history_138" level="1">
+    <prompt lang="he">מה היה מחנה ההשמדה הגדול ביותר של הנאצים?</prompt>
+    <answer correct="false">דכאו</answer>
+    <answer correct="true">אושוויץ-בירקנאו</answer>
+    <answer correct="false">טרזיינשטט</answer>
+    <answer correct="false">ברגן-בלזן</answer>
+    <explanation lang="he">באושוויץ-בירקנאו שבפולין נרצחו כמיליון ומאה אלף בני אדם, רובם הגדול יהודים.</explanation>
+  </question>
+  <question id="bagrut_history_139" level="2">
+    <prompt lang="he">מתי מונה היטלר לקנצלר גרמניה?</prompt>
+    <answer correct="true">בינואר 1933</answer>
+    <answer correct="false">בספטמבר 1939</answer>
+    <answer correct="false">בנובמבר 1923</answer>
+    <answer correct="false">באוגוסט 1934</answer>
+    <explanation lang="he">הנשיא הינדנבורג מינה את היטלר לקנצלר ב-30 בינואר 1933. בתוך חודשים ספורים הפכה גרמניה לדיקטטורה.</explanation>
+  </question>
+  <question id="bagrut_history_140" level="2">
+    <prompt lang="he">אילו חוקים מ-1935 שללו מיהודי גרמניה את אזרחותם ואסרו נישואים עם גרמנים?</prompt>
+    <answer correct="false">חוקי מאי</answer>
+    <answer correct="false">חוק ההסמכה</answer>
+    <answer correct="true">חוקי נירנברג</answer>
+    <answer correct="false">חוקי ויימאר</answer>
+    <explanation lang="he">חוקי נירנברג (ספטמבר 1935) הגדירו מיהו יהודי לפי מוצא ולא לפי דת, והפכו את היהודים לנתינים בלי זכויות.</explanation>
+  </question>
+  <question id="bagrut_history_141" level="1">
+    <prompt lang="he">מה היה "ליל הבדולח" בנובמבר 1938?</prompt>
+    <answer correct="false">תחילת המרד הגדול של לוחמי גטו ורשה</answer>
+    <answer correct="false">הפצצה אווירית על לונדון</answer>
+    <answer correct="false">שריפת הרייכסטאג בברלין</answer>
+    <answer correct="true">פוגרום ביהודי גרמניה ואוסטריה</answer>
+    <explanation lang="he">ב-9-10 בנובמבר 1938 הוצתו מאות בתי כנסת, נופצו חנויות, נרצחו עשרות יהודים ונשלחו כ-30,000 למחנות.</explanation>
+  </question>
+  <question id="bagrut_history_142" level="3">
+    <prompt lang="he">מה היה היודנראט?</prompt>
+    <answer correct="false">ועד ההצלה של היישוב היהודי בארץ ישראל</answer>
+    <answer correct="false">מחתרת יהודית בגטו ורשה</answer>
+    <answer correct="false">משטרה גרמנית בשטחי הכיבוש</answer>
+    <answer correct="true">מועצה יהודית שמינו הנאצים בגטו</answer>
+    <explanation lang="he">הנאצים מינו יודנראט בכל קהילה כדי שיבצע את פקודותיהם. הוא ניהל גם אספקה, עבודה ובריאות בתנאים בלתי אפשריים.</explanation>
+  </question>
+  <question id="bagrut_history_143" level="1">
+    <prompt lang="he">איזה מוסד בישראל מעניק את התואר "חסיד אומות העולם"?</prompt>
+    <answer correct="true">יד ושם</answer>
+    <answer correct="false">הכנסת</answer>
+    <answer correct="false">בית המשפט העליון</answer>
+    <answer correct="false">משרד החוץ</answer>
+    <explanation lang="he">יד ושם מעניק את התואר ללא-יהודים שסיכנו את חייהם כדי להציל יהודים בשואה. עשרות אלפים כבר הוכרו.</explanation>
+  </question>
+  <question id="bagrut_history_144" level="2">
+    <prompt lang="he">מה היה הגטו הגדול ביותר באירופה הכבושה?</prompt>
+    <answer correct="false">גטו לודז'</answer>
+    <answer correct="true">גטו ורשה</answer>
+    <answer correct="false">גטו וילנה</answer>
+    <answer correct="false">גטו קרקוב</answer>
+    <explanation lang="he">בגטו ורשה נדחסו יותר מ-400,000 בני אדם. רבים מתו מרעב וממחלות, ורבים גורשו ב-1942 לטרבלינקה ונרצחו שם.</explanation>
+  </question>
+  <question id="bagrut_history_145" level="2">
+    <prompt lang="he">מי פיקד על מרד גטו ורשה?</prompt>
+    <answer correct="false">אבא קובנר</answer>
+    <answer correct="true">מרדכי אנילביץ'</answer>
+    <answer correct="false">יצחק צוקרמן</answer>
+    <answer correct="false">אדם צ'רניאקוב</answer>
+    <explanation lang="he">מרדכי אנילביץ' פיקד על הארגון היהודי הלוחם (אי"ל). הוא נפל בבונקר ברחוב מילא 18 במאי 1943.</explanation>
+  </question>
+  <question id="bagrut_history_146" level="3">
+    <prompt lang="he">מתי פרץ המרד הגדול בגטו ורשה?</prompt>
+    <answer correct="true">באפריל 1943</answer>
+    <answer correct="false">בספטמבר 1939</answer>
+    <answer correct="false">בינואר 1945</answer>
+    <answer correct="false">ביוני 1941</answer>
+    <explanation lang="he">המרד פרץ ב-19 באפריל 1943, ערב פסח, כשהגרמנים נכנסו לחסל את הגטו. הלוחמים החזיקו מעמד כמעט חודש.</explanation>
+  </question>
+  <question id="bagrut_history_147" level="3">
+    <prompt lang="he">באיזו ועידה ב-1942 תיאמו בכירי השלטון הנאצי את ביצוע "הפתרון הסופי"?</prompt>
+    <answer correct="true">ועידת ואנזה</answer>
+    <answer correct="false">ועידת מינכן</answer>
+    <answer correct="false">ועידת אוויאן</answer>
+    <answer correct="false">ועידת יאלטה</answer>
+    <explanation lang="he">בוועידת ואנזה ליד ברלין (20 בינואר 1942) תיאמו בכירים נאצים את גירוש יהודי אירופה ורציחתם.</explanation>
+  </question>
+  <question id="bagrut_history_148" level="4">
+    <prompt lang="he">מי עמד בראש ועידת ואנזה?</prompt>
+    <answer correct="true">ריינהרד היידריך</answer>
+    <answer correct="false">היינריך הימלר</answer>
+    <answer correct="false">אדולף אייכמן</answer>
+    <answer correct="false">הרמן גרינג</answer>
+    <explanation lang="he">היידריך, ראש המשרד הראשי לביטחון הרייך, כינס את הוועידה וניהל אותה. אייכמן היה אחראי על הפרוטוקול שלה.</explanation>
+  </question>
+  <question id="bagrut_history_149" level="3">
+    <prompt lang="he">מה היו האיינזצגרופן?</prompt>
+    <answer correct="false">מחנות עבודה בגרמניה</answer>
+    <answer correct="true">יחידות רצח ניידות של ה-SS</answer>
+    <answer correct="false">גטאות במזרח פולין</answer>
+    <answer correct="false">יחידות של פרטיזנים יהודים</answer>
+    <explanation lang="he">אחרי הפלישה לברית המועצות ב-1941 ירו האיינזצגרופן, בעזרת שוטרים ומשתפי פעולה מקומיים, ביותר ממיליון יהודים.</explanation>
+  </question>
+  <question id="bagrut_history_150" level="4">
+    <prompt lang="he">באיזה גיא ליד קייב נרצחו כ-33,000 יהודים בתוך יומיים בספטמבר 1941?</prompt>
+    <answer correct="true">באבי יאר</answer>
+    <answer correct="false">פונאר</answer>
+    <answer correct="false">רומבולה</answer>
+    <answer correct="false">חלמנו</answer>
+    <explanation lang="he">ב-29-30 בספטמבר 1941 ירו הגרמנים ועוזריהם בבאבי יאר ב-33,771 יהודים, אחד מן הטבחים הגדולים בשואה.</explanation>
+  </question>
+  <question id="bagrut_history_151" level="1">
+    <prompt lang="he">איך נקרא הספר שכתב היטלר באמצע שנות ה-20, ובו הציג את משנתו?</prompt>
+    <answer correct="false">הפרוטוקולים</answer>
+    <answer correct="false">הקפיטל</answer>
+    <answer correct="true">מיין קאמפף</answer>
+    <answer correct="false">יסודות המאה ה-19</answer>
+    <explanation lang="he">היטלר החל לכתוב את "מיין קאמפף" ("מאבקי") בכלא אחרי ניסיון ההפיכה של 1923. הספר מלא שנאת יהודים ותורת גזע.</explanation>
+  </question>
+  <question id="bagrut_history_152" level="4">
+    <prompt lang="he">איזה חוק ממרץ 1933 התיר לממשלת היטלר לחוקק בלי הרייכסטאג?</prompt>
+    <answer correct="true">חוק ההסמכה</answer>
+    <answer correct="false">חוקי נירנברג</answer>
+    <answer correct="false">חוקת ויימאר</answer>
+    <answer correct="false">חוזה ורסאי</answer>
+    <explanation lang="he">חוק ההסמכה (מרץ 1933) העביר לממשלה את סמכות החקיקה וסלל את הדרך לדיקטטורה של היטלר.</explanation>
+  </question>
+  <question id="bagrut_history_153" level="4">
+    <prompt lang="he">במה עסקה ועידת אוויאן שהתכנסה ביולי 1938?</prompt>
+    <answer correct="true">בפליטים יהודים מגרמניה ומאוסטריה</answer>
+    <answer correct="false">בחלוקת צ'כוסלובקיה</answer>
+    <answer correct="false">בחלוקת ארץ ישראל</answer>
+    <answer correct="false">בהגבלת החימוש של גרמניה הנאצית מחדש</answer>
+    <explanation lang="he">בוועידה השתתפו 32 מדינות. כמעט כולן סירבו לקלוט עוד פליטים יהודים, והנאצים ראו בכך עדות לאדישות העולם.</explanation>
+  </question>
+  <question id="bagrut_history_154" level="5">
+    <prompt lang="he">איזה ראש יודנראט בגטו ורשה שם קץ לחייו ביולי 1942, כשהחלו הגירושים?</prompt>
+    <answer correct="false">משה מרין</answer>
+    <answer correct="false">חיים רומקובסקי</answer>
+    <answer correct="false">יעקב גנס</answer>
+    <answer correct="true">אדם צ'רניאקוב</answer>
+    <explanation lang="he">כשלא הצליח להציל את ילדי הגטו, בלע צ'רניאקוב רעל ב-23 ביולי 1942, יום אחרי תחילת הגירוש הגדול לטרבלינקה.</explanation>
+  </question>
+  <question id="bagrut_history_155" level="5">
+    <prompt lang="he">מי כתב בכרוז בגטו וילנה (1942) את הקריאה "אל נלך כצאן לטבח"?</prompt>
+    <answer correct="true">אבא קובנר</answer>
+    <answer correct="false">מרדכי אנילביץ'</answer>
+    <answer correct="false">יצחק ויטנברג</answer>
+    <answer correct="false">חנה סנש</answer>
+    <explanation lang="he">בכרוז שהוקרא ב-1 בינואר 1942 קבע קובנר שהגירושים לפונאר הם רצח שיטתי, וקרא לצעירים להתגונן.</explanation>
+  </question>
+  <question id="bagrut_history_156" level="3">
+    <prompt lang="he">איזו צנחנית ומשוררת מן היישוב הוצאה להורג בהונגריה ב-1944?</prompt>
+    <answer correct="false">שרה אהרנסון</answer>
+    <answer correct="false">רחל בלובשטיין</answer>
+    <answer correct="true">חנה סנש</answer>
+    <answer correct="false">צביה לובטקין</answer>
+    <explanation lang="he">חנה סנש צנחה ב-1944 ביוגוסלביה, נתפסה בגבול הונגריה והוצאה להורג בבודפשט. היא כתבה את "הליכה לקיסריה".</explanation>
+  </question>
+  <question id="bagrut_history_157" level="5">
+    <prompt lang="he">באיזה מחנה החל הרצח במשאיות גז כבר בדצמבר 1941?</prompt>
+    <answer correct="false">סוביבור</answer>
+    <answer correct="false">טרבלינקה</answer>
+    <answer correct="false">מיידנק</answer>
+    <answer correct="true">חלמנו</answer>
+    <explanation lang="he">חלמנו, ליד לודז', היה מחנה ההשמדה הראשון. יהודים נרצחו בו במשאיות שגז הפליטה שלהן הוזרם אל תא המטען.</explanation>
+  </question>
+  <question id="bagrut_history_158" level="5">
+    <prompt lang="he">אילו מחנות השמדה היו חלק ממבצע ריינהרד?</prompt>
+    <answer correct="false">דכאו, בוכנוולד וזקסנהאוזן</answer>
+    <answer correct="true">בלז'ץ, סוביבור וטרבלינקה</answer>
+    <answer correct="false">טרזיינשטט, ראוונסבריק ומאוטהאוזן</answer>
+    <answer correct="false">ברגן-בלזן, נויאנגמה ושטוטהוף</answer>
+    <explanation lang="he">במבצע ריינהרד, שנקרא על שם היידריך, נרצחו בשלושת המחנות כ-1.7 מיליון יהודים, רובם מפולין, בשנים 1942-1943.</explanation>
+  </question>
+  <question id="bagrut_history_159" level="2">
+    <prompt lang="he">באיזה תאריך עברי חל יום הזיכרון לשואה ולגבורה בישראל?</prompt>
+    <answer correct="false">ה' באייר</answer>
+    <answer correct="true">כ"ז בניסן</answer>
+    <answer correct="false">ט' באב</answer>
+    <answer correct="false">כ"ה בכסלו</answer>
+    <explanation lang="he">הכנסת קבעה את כ"ז בניסן, סמוך למרד גטו ורשה שפרץ בפסח, ובין פסח ליום העצמאות.</explanation>
+  </question>
+  <question id="bagrut_history_160" level="5">
+    <prompt lang="he">איזה כינוי ניתן לניצולי השואה שהתקבצו באירופה אחרי המלחמה?</prompt>
+    <answer correct="true">שארית הפליטה</answer>
+    <answer correct="false">דור המדבר</answer>
+    <answer correct="false">חובבי ציון</answer>
+    <answer correct="false">שבי ציון</answer>
+    <explanation lang="he">"שארית הפליטה", צירוף מן התנ"ך, כינה את הניצולים, ורבים מהם שהו במחנות עקורים בגרמניה, באוסטריה ובאיטליה.</explanation>
+  </question>
+  <question id="bagrut_history_161" level="4">
+    <prompt lang="he">מה הייתה "הבריחה" בשנים 1944-1948?</prompt>
+    <answer correct="false">בריחת אסירים ממחנה סוביבור</answer>
+    <answer correct="false">בריחת נאצים לדרום אמריקה</answer>
+    <answer correct="true">תנועה מאורגנת של ניצולים מערבה</answer>
+    <answer correct="false">פינוי ילדים יהודים מגרמניה לבריטניה</answer>
+    <explanation lang="he">הבריחה העבירה כ-250,000 ניצולים ממזרח אירופה אל מחנות העקורים ונמלי הים, ומשם רבים עלו ארצה.</explanation>
+  </question>
+  <question id="bagrut_history_162" level="2">
+    <prompt lang="he">באיזו עיר נשפטו ראשי המשטר הנאצי בשנים 1945-1946?</prompt>
+    <answer correct="true">נירנברג</answer>
+    <answer correct="false">ברלין</answer>
+    <answer correct="false">האג</answer>
+    <answer correct="false">מינכן</answer>
+    <explanation lang="he">בית הדין הצבאי הבין-לאומי בנירנברג שפט 22 מבכירי המשטר על פשעי מלחמה ופשעים נגד האנושות, ו-12 נידונו למוות.</explanation>
+  </question>
+  <question id="bagrut_history_163" level="2">
+    <prompt lang="he">באיזו עיר נשפט אדולף אייכמן ב-1961?</prompt>
+    <answer correct="false">וינה</answer>
+    <answer correct="false">נירנברג</answer>
+    <answer correct="false">בואנוס איירס</answer>
+    <answer correct="true">ירושלים</answer>
+    <explanation lang="he">סוכני המוסד לכדו את אייכמן בארגנטינה ב-1960. משפטו בירושלים חשף את השואה לקהל רחב, והוא הוצא להורג ב-1962.</explanation>
+  </question>
+  <question id="bagrut_history_164" level="5">
+    <prompt lang="he">כמה יהודים גורשו מהונגריה, רובם לאושוויץ, באביב ובקיץ 1944?</prompt>
+    <answer correct="false">כ-1,200,000</answer>
+    <answer correct="false">כ-43,000</answer>
+    <answer correct="true">כ-437,000</answer>
+    <answer correct="false">כ-100,000</answer>
+    <explanation lang="he">אחרי הכיבוש הגרמני במרץ 1944 גירשו הנאצים והז'נדרמריה ההונגרית כ-437,000 יהודים בתוך פחות מחודשיים.</explanation>
+  </question>
+  <question id="bagrut_history_165" level="1">
+    <prompt lang="he">באיזו עיר הסתתרה אנה פרנק עם משפחתה ובה כתבה את יומנה?</prompt>
+    <answer correct="false">פריז</answer>
+    <answer correct="false">ברלין</answer>
+    <answer correct="true">אמסטרדם</answer>
+    <answer correct="false">בריסל</answer>
+    <explanation lang="he">משפחת פרנק הסתתרה בדירה נסתרת באמסטרדם בשנים 1942-1944. אנה מתה בברגן-בלזן ב-1945, ויומנה פורסם אחרי המלחמה.</explanation>
+  </question>
+  <question id="bagrut_history_166" level="5">
+    <prompt lang="he">אילו אחים הקימו ביערות בלארוס מחנה פרטיזנים שהציל יותר מ-1,200 יהודים?</prompt>
+    <answer correct="true">האחים בילסקי</answer>
+    <answer correct="false">האחים אהרנסון</answer>
+    <answer correct="false">האחים שול</answer>
+    <answer correct="false">האחים לוינסון</answer>
+    <explanation lang="he">טוביה, אסאל וזוס בילסקי הקימו ביער נליבוקי מחנה משפחות שקלט כל יהודי שהגיע אליו, גם זקנים וילדים.</explanation>
+  </question>
+  <question id="bagrut_history_167" level="3">
+    <prompt lang="he">איזה מחנך ורופא הלך עם ילדי בית היתומים שלו אל הגירוש לטרבלינקה ב-1942?</prompt>
+    <answer correct="false">יצחק קצנלסון</answer>
+    <answer correct="false">עמנואל רינגלבלום</answer>
+    <answer correct="false">אדם צ'רניאקוב</answer>
+    <answer correct="true">יאנוש קורצ'אק</answer>
+    <explanation lang="he">קורצ'אק דחה הצעות להינצל, ובאוגוסט 1942 הלך עם כ-200 ילדים ועם אנשי הצוות אל הרכבת לטרבלינקה.</explanation>
+  </question>
+  <question id="bagrut_history_168" level="1">
+    <prompt lang="he">באיזו שנה הוכרזה הקמת מדינת ישראל?</prompt>
+    <answer correct="false">1917</answer>
+    <answer correct="false">1947</answer>
+    <answer correct="false">1949</answer>
+    <answer correct="true">1948</answer>
+    <explanation lang="he">המדינה הוכרזה ב-14 במאי 1948, יום לפני סיום המנדט הבריטי בארץ.</explanation>
+  </question>
+  <question id="bagrut_history_169" level="1">
+    <prompt lang="he">מי הקריא את מגילת העצמאות בטקס הכרזת המדינה?</prompt>
+    <answer correct="true">דוד בן-גוריון</answer>
+    <answer correct="false">חיים ויצמן</answer>
+    <answer correct="false">משה שרת</answer>
+    <answer correct="false">מנחם בגין</answer>
+    <explanation lang="he">בן-גוריון, יושב ראש מנהלת העם, הקריא את המגילה, וחברי מועצת העם חתמו עליה.</explanation>
+  </question>
+  <question id="bagrut_history_170" level="1">
+    <prompt lang="he">באיזו עיר הוכרזה מדינת ישראל?</prompt>
+    <answer correct="true">תל אביב</answer>
+    <answer correct="false">ירושלים</answer>
+    <answer correct="false">חיפה</answer>
+    <answer correct="false">רחובות</answer>
+    <explanation lang="he">הטקס נערך במוזיאון תל אביב (בית דיזנגוף) בשדרות רוטשילד, כי ירושלים הייתה נצורה.</explanation>
+  </question>
+  <question id="bagrut_history_171" level="1">
+    <prompt lang="he">מי היה הנשיא הראשון של מדינת ישראל?</prompt>
+    <answer correct="false">זלמן שזר</answer>
+    <answer correct="false">דוד בן-גוריון</answer>
+    <answer correct="false">יצחק בן-צבי</answer>
+    <answer correct="true">חיים ויצמן</answer>
+    <explanation lang="he">חיים ויצמן, מדען ומנהיג ציוני ותיק, נבחר לנשיא ב-1949. יצחק בן-צבי נבחר אחרי מותו ב-1952.</explanation>
+  </question>
+  <question id="bagrut_history_172" level="2">
+    <prompt lang="he">באיזה תאריך עברי הוכרזה הקמת המדינה?</prompt>
+    <answer correct="false">כ"ז בניסן תש"ח</answer>
+    <answer correct="false">כ"ט בכסלו תש"ח</answer>
+    <answer correct="true">ה' באייר תש"ח</answer>
+    <answer correct="false">ט"ו בשבט תש"ט</answer>
+    <explanation lang="he">ה' באייר תש"ח היה 14 במאי 1948. לכן יום העצמאות חל בה' באייר, ולעיתים הוא מוקדם או נדחה כדי שלא יחול סמוך לשבת.</explanation>
+  </question>
+  <question id="bagrut_history_173" level="2">
+    <prompt lang="he">צבאה של איזו מדינה פלש לישראל מדרום במאי 1948?</prompt>
+    <answer correct="false">סוריה</answer>
+    <answer correct="false">עיראק</answer>
+    <answer correct="true">מצרים</answer>
+    <answer correct="false">לבנון</answer>
+    <explanation lang="he">ב-15 במאי 1948 פלשו צבאות מצרים, עבר הירדן, סוריה, עיראק ולבנון. המצרים התקדמו מדרום, לאורך החוף ובנגב.</explanation>
+  </question>
+  <question id="bagrut_history_174" level="3">
+    <prompt lang="he">מה הייתה מטרת מבצע נחשון באפריל 1948?</prompt>
+    <answer correct="false">לכבוש את באר שבע</answer>
+    <answer correct="false">לכבוש את אילת</answer>
+    <answer correct="false">להשתלט על הגליל</answer>
+    <answer correct="true">לפתוח את הדרך לירושלים</answer>
+    <explanation lang="he">נחשון היה המבצע הגדול הראשון של ההגנה. הוא פתח זמנית את הדרך לירושלים הנצורה ואפשר לשיירות להגיע אליה.</explanation>
+  </question>
+  <question id="bagrut_history_175" level="3">
+    <prompt lang="he">מה הייתה "דרך בורמה" במלחמת העצמאות?</prompt>
+    <answer correct="false">כביש החוף לחיפה</answer>
+    <answer correct="false">דרך האספקה לנגב</answer>
+    <answer correct="true">דרך עוקפת לירושלים הנצורה</answer>
+    <answer correct="false">דרך הברחה מלבנון</answer>
+    <explanation lang="he">ביוני 1948 נפרצה דרך עפר בהרי ירושלים שעקפה את לטרון, וכך הגיעו מזון ונשק לירושלים הנצורה.</explanation>
+  </question>
+  <question id="bagrut_history_176" level="4">
+    <prompt lang="he">איזה גוש יישובים נפל בידי הלגיון הערבי ב-13 במאי 1948, יום לפני הכרזת המדינה?</prompt>
+    <answer correct="false">גוש קטיף</answer>
+    <answer correct="true">גוש עציון</answer>
+    <answer correct="false">גוש שגב</answer>
+    <answer correct="false">גוש חלוצה</answer>
+    <explanation lang="he">אחרי מצור ממושך נכבש גוש עציון. רוב מגיני כפר עציון נהרגו, ושאר היישובים בגוש נכנעו למחרת.</explanation>
+  </question>
+  <question id="bagrut_history_177" level="3">
+    <prompt lang="he">מה הייתה "אלטלנה"?</prompt>
+    <answer correct="false">ספינת מעפילים שטבעה ב-1942</answer>
+    <answer correct="true">ספינת נשק של האצ"ל שהופגזה ב-1948</answer>
+    <answer correct="false">מבצע לכיבוש אילת</answer>
+    <answer correct="false">מבצר בדרך לירושלים</answer>
+    <explanation lang="he">ביוני 1948, בזמן ההפוגה, הורה בן-גוריון לעצור את הספינה. בקרבות בכפר ויתקין ובתל אביב נהרגו 16 אנשי אצ"ל ו-3 חיילים.</explanation>
+  </question>
+  <question id="bagrut_history_178" level="4">
+    <prompt lang="he">באיזה מבצע הגיע צה"ל לאום רשרש (אילת) במרץ 1949?</prompt>
+    <answer correct="false">מבצע חורב</answer>
+    <answer correct="false">מבצע יואב</answer>
+    <answer correct="true">מבצע עובדה</answer>
+    <answer correct="false">מבצע חירם</answer>
+    <explanation lang="he">במבצע עובדה הגיעו כוחות צה"ל לחוף ים סוף והניפו את "דגל הדיו", דגל מאולתר שצויר בדיו.</explanation>
+  </question>
+  <question id="bagrut_history_179" level="4">
+    <prompt lang="he">איזה מתווך מטעם האו"ם נרצח בירושלים בספטמבר 1948?</prompt>
+    <answer correct="false">דאג המרשולד</answer>
+    <answer correct="false">ראלף באנץ'</answer>
+    <answer correct="true">פולקה ברנדוט</answer>
+    <answer correct="false">או תאנט</answer>
+    <explanation lang="he">הרוזן השוודי ברנדוט נרצח בידי אנשי לח"י, שהתנגדו לתוכניתו להוציא את ירושלים והנגב מן המדינה היהודית.</explanation>
+  </question>
+  <question id="bagrut_history_180" level="5">
+    <prompt lang="he">באיזה אי נחתמו ב-1949 הסכמי שביתת הנשק של ישראל עם מצרים ועם ירדן?</prompt>
+    <answer correct="false">מלטה</answer>
+    <answer correct="false">קפריסין</answer>
+    <answer correct="false">כרתים</answer>
+    <answer correct="true">רודוס</answer>
+    <explanation lang="he">השיחות ברודוס התנהלו בתיווך ראלף באנץ' מן האו"ם. ההסכם עם מצרים, שנחתם בפברואר 1949, היה הראשון.</explanation>
+  </question>
+  <question id="bagrut_history_181" level="3">
+    <prompt lang="he">מהו "הקו הירוק"?</prompt>
+    <answer correct="false">הגבול עם מצרים מ-1906</answer>
+    <answer correct="false">גבול תוכנית החלוקה של 1947</answer>
+    <answer correct="true">קווי שביתת הנשק של 1949</answer>
+    <answer correct="false">קו הפסקת האש של 1967</answer>
+    <explanation lang="he">הקו נקרא כך כי סומן בירוק על מפות הסכמי שביתת הנשק. הוא היה גבול המדינה בפועל עד 1967.</explanation>
+  </question>
+  <question id="bagrut_history_182" level="5">
+    <prompt lang="he">באיזו חזית נערך מבצע יואב באוקטובר 1948?</prompt>
+    <answer correct="false">בעמק הירדן, נגד הסורים</answer>
+    <answer correct="false">בגליל, נגד צבא ההצלה</answer>
+    <answer correct="false">בירושלים, נגד הלגיון</answer>
+    <answer correct="true">בנגב, נגד הצבא המצרי</answer>
+    <explanation lang="he">מבצע יואב פרץ את המצור המצרי על יישובי הנגב והביא לכיבוש באר שבע ב-21 באוקטובר 1948.</explanation>
+  </question>
+  <question id="bagrut_history_183" level="5">
+    <prompt lang="he">איזו תוכנית של ההגנה ממרץ 1948 נועדה להשתלט על שטח המדינה העברית ועל הדרכים אליה?</prompt>
+    <answer correct="false">תוכנית בילטמור</answer>
+    <answer correct="true">תוכנית ד'</answer>
+    <answer correct="false">תוכנית אלון</answer>
+    <answer correct="false">תוכנית מרשל</answer>
+    <explanation lang="he">תוכנית ד' ("תוכנית דלת") קבעה כיבוש עמדות, כפרים ודרכים כדי לאבטח את שטח המדינה לקראת פלישת צבאות ערב.</explanation>
+  </question>
+  <question id="bagrut_history_184" level="3">
+    <prompt lang="he">איך מכנים הפלסטינים את מלחמת 1948 ואת יציאתם לפליטות?</prompt>
+    <answer correct="true">הנכבה</answer>
+    <answer correct="false">האינתיפאדה</answer>
+    <answer correct="false">הנכסה</answer>
+    <answer correct="false">יום האדמה</answer>
+    <explanation lang="he">"נכבה" פירושה אסון. במלחמה ברחו או גורשו כ-700,000 ערבים פלסטינים מבתיהם והפכו לפליטים.</explanation>
+  </question>
+  <question id="bagrut_history_185" level="1">
+    <prompt lang="he">איזה חוק מ-1950 מעניק לכל יהודי את הזכות לעלות לישראל?</prompt>
+    <answer correct="false">חוק האזרחות</answer>
+    <answer correct="true">חוק השבות</answer>
+    <answer correct="false">חוק יסוד: הכנסת</answer>
+    <answer correct="false">חוק חינוך ממלכתי</answer>
+    <explanation lang="he">חוק השבות קובע ש"כל יהודי זכאי לעלות ארצה". ב-1970 הורחב גם לילדים ולנכדים של יהודים ולבני זוגם.</explanation>
+  </question>
+  <question id="bagrut_history_186" level="1">
+    <prompt lang="he">מה היו המעברות בראשית שנות ה-50?</prompt>
+    <answer correct="false">נמלי יציאה באירופה</answer>
+    <answer correct="false">בסיסי צבא סמוך לגבול</answer>
+    <answer correct="false">קיבוצים חדשים בנגב</answer>
+    <answer correct="true">מחנות מגורים זמניים לעולים</answer>
+    <explanation lang="he">במעברות גרו עולים באוהלים ובפחונים, לעיתים שנים, עד שנבנה להם דיור קבע. בשיאן גרו בהן יותר מ-200,000 איש.</explanation>
+  </question>
+  <question id="bagrut_history_187" level="5">
+    <prompt lang="he">איזה שר עמד בראש משטר הצנע בשנים הראשונות של המדינה?</prompt>
+    <answer correct="false">לוי אשכול</answer>
+    <answer correct="true">דב יוסף</answer>
+    <answer correct="false">פנחס ספיר</answer>
+    <answer correct="false">משה שרת</answer>
+    <explanation lang="he">בראשית שנות ה-50 הקציב משטר הצנע מזון ומוצרים בתלושים. השר דב יוסף ניהל אותו, ולצידו צמח שוק שחור.</explanation>
+  </question>
+  <question id="bagrut_history_188" level="2">
+    <prompt lang="he">יהודי איזו מדינה הובאו ארצה במבצע "על כנפי נשרים" (מרבד הקסמים)?</prompt>
+    <answer correct="false">עיראק</answer>
+    <answer correct="true">תימן</answer>
+    <answer correct="false">מרוקו</answer>
+    <answer correct="false">אתיופיה</answer>
+    <explanation lang="he">בשנים 1949-1950 הוטסו לישראל כ-49,000 יהודים מתימן ומעדן, ברוח הפסוק "ואשא אתכם על כנפי נשרים".</explanation>
+  </question>
+  <question id="bagrut_history_189" level="4">
+    <prompt lang="he">יהודי איזו מדינה עלו במבצע "עזרא ונחמיה" בשנים 1950-1951?</prompt>
+    <answer correct="false">תימן</answer>
+    <answer correct="true">עיראק</answer>
+    <answer correct="false">סוריה</answer>
+    <answer correct="false">איראן</answer>
+    <explanation lang="he">אחרי שחוק התיר להם לוותר על אזרחותם, עלו בתוך כשנה כ-120,000 מיהודי עיראק, כמעט כל הקהילה העתיקה.</explanation>
+  </question>
+  <question id="bagrut_history_190" level="3">
+    <prompt lang="he">עם איזו מדינה חתמה ישראל ב-1952 על הסכם השילומים?</prompt>
+    <answer correct="false">פולין</answer>
+    <answer correct="false">מזרח גרמניה</answer>
+    <answer correct="false">אוסטריה</answer>
+    <answer correct="true">מערב גרמניה</answer>
+    <explanation lang="he">בהסכם לוקסמבורג התחייבה מערב גרמניה לשלם לישראל 3 מיליארד מרק, בעיקר בסחורות ובשירותים.</explanation>
+  </question>
+  <question id="bagrut_history_191" level="3">
+    <prompt lang="he">מה קרה לאוכלוסייה היהודית בישראל בשנים 1948-1951?</prompt>
+    <answer correct="false">היא גדלה בערך פי חמישה</answer>
+    <answer correct="false">היא גדלה בכ-10% בלבד</answer>
+    <answer correct="false">היא קטנה בגלל הגירה</answer>
+    <answer correct="true">היא גדלה בערך פי שניים</answer>
+    <explanation lang="he">בעלייה ההמונית הגיעו כ-690,000 עולים, ניצולי שואה ויהודי ארצות האסלאם, והאוכלוסייה היהודית כמעט הוכפלה.</explanation>
+  </question>
+  <question id="bagrut_history_192" level="5">
+    <prompt lang="he">מה קבעה "החלטת הררי" של הכנסת ב-1950?</prompt>
+    <answer correct="false">שירושלים היא בירת ישראל</answer>
+    <answer correct="true">שהחוקה תיכתב פרקים בחוקי יסוד</answer>
+    <answer correct="false">שהעברית היא השפה הרשמית</answer>
+    <answer correct="false">שחוק השבות יחול על כל יהודי בעולם</answer>
+    <explanation lang="he">במקום לחוקק חוקה אחת, החליטה הכנסת שהחוקה תיכתב פרקים-פרקים, וכל פרק יהיה חוק יסוד.</explanation>
+  </question>
+  <question id="bagrut_history_193" level="3">
+    <prompt lang="he">מה היה רעיון "כור ההיתוך" בשנותיה הראשונות של המדינה?</prompt>
+    <answer correct="false">פיתוח תעשיית מתכת בארץ</answer>
+    <answer correct="false">הפרדת העולים זה מזה לפי ארץ המוצא</answer>
+    <answer correct="true">מיזוג העולים לזהות ישראלית אחת</answer>
+    <answer correct="false">הקמת ערים בנגב בלבד</answer>
+    <explanation lang="he">המדיניות ביקשה לעצב "ישראלי חדש" על חשבון המסורות שהביאו העולים מארצותיהם, ולכן גם עוררה ביקורת.</explanation>
+  </question>
+  <question id="bagrut_history_194" level="4">
+    <prompt lang="he">עם איזה מנהיג מזוהה עקרון ה"ממלכתיות", כמו פירוק הפלמ"ח ואיחוד זרמי החינוך?</prompt>
+    <answer correct="false">לוי אשכול</answer>
+    <answer correct="false">מנחם בגין</answer>
+    <answer correct="false">משה שרת</answer>
+    <answer correct="true">דוד בן-גוריון</answer>
+    <explanation lang="he">בן-גוריון דרש שגופים שהיו שייכים למפלגות ולתנועות, כמו כוחות לחימה וזרמי חינוך, יעברו לאחריות המדינה.</explanation>
+  </question>
+  <question id="bagrut_history_195" level="5">
+    <prompt lang="he">איזה חוק משנת 1953 ביטל את "הזרמים" בחינוך?</prompt>
+    <answer correct="true">חוק חינוך ממלכתי</answer>
+    <answer correct="false">חוק לימוד חובה</answer>
+    <answer correct="false">חוק השבות</answer>
+    <answer correct="false">חוק שעות עבודה ומנוחה</answer>
+    <explanation lang="he">החוק החליף את זרמי החינוך המפלגתיים (זרם העובדים, הכללי והמזרחי) בחינוך ממלכתי ובחינוך ממלכתי-דתי.</explanation>
+  </question>
+  <question id="bagrut_history_196" level="4">
+    <prompt lang="he">מי הנהיג את המחאה הסוערת נגד הסכם השילומים עם גרמניה ב-1952?</prompt>
+    <answer correct="false">דוד בן-גוריון</answer>
+    <answer correct="true">מנחם בגין</answer>
+    <answer correct="false">לוי אשכול</answer>
+    <answer correct="false">יצחק בן-צבי</answer>
+    <explanation lang="he">בגין נאם בעצרת בירושלים נגד לקיחת "כסף דמים", והמפגינים התעמתו עם המשטרה ליד בניין הכנסת.</explanation>
+  </question>
+  <question id="bagrut_history_197" level="1">
+    <prompt lang="he">מי היה ראש הממשלה הראשון של ישראל?</prompt>
+    <answer correct="true">דוד בן-גוריון</answer>
+    <answer correct="false">גולדה מאיר</answer>
+    <answer correct="false">משה שרת</answer>
+    <answer correct="false">לוי אשכול</answer>
+    <explanation lang="he">בן-גוריון עמד בראש הממשלה בשנים 1948-1953 ושוב בשנים 1955-1963. משה שרת כיהן בתקופה שביניהן.</explanation>
+  </question>
+  <question id="bagrut_history_198" level="3">
+    <prompt lang="he">מה היו "עיירות הפיתוח" בשנות ה-50?</prompt>
+    <answer correct="true">ערים חדשות לעולים בפריפריה</answer>
+    <answer correct="false">שכונות עשירים בתל אביב</answer>
+    <answer correct="false">מושבות מימי העלייה הראשונה</answer>
+    <answer correct="false">בסיסי אימונים של צה"ל</answer>
+    <explanation lang="he">עיירות כמו דימונה, ירוחם וקריית שמונה יושבו בעולים חדשים כדי לפזר את האוכלוסייה ולחזק את אזורי הספר.</explanation>
+  </question>
+  <question id="bagrut_history_199" level="5">
+    <prompt lang="he">באיזו עיר פרצו ב-1959 מהומות ואדי סאליב, מחאה של עולים מצפון אפריקה?</prompt>
+    <answer correct="true">חיפה</answer>
+    <answer correct="false">באר שבע</answer>
+    <answer correct="false">ירושלים</answer>
+    <answer correct="false">אשדוד</answer>
+    <explanation lang="he">המהומות פרצו בשכונת ואדי סאליב בחיפה אחרי ששוטר ירה בתושב. הן חשפו את תחושת הקיפוח של עולים ממרוקו.</explanation>
+  </question>
+  <question id="bagrut_history_200" level="4">
+    <prompt lang="he">מתי נערכו הבחירות לאספה המכוננת, שהפכה לכנסת הראשונה?</prompt>
+    <answer correct="false">במאי 1948</answer>
+    <answer correct="true">בינואר 1949</answer>
+    <answer correct="false">בנובמבר 1947</answer>
+    <answer correct="false">ביולי 1951</answer>
+    <explanation lang="he">הבחירות נערכו ב-25 בינואר 1949. מפא"י בראשות בן-גוריון זכתה במספר המושבים הגדול ביותר.</explanation>
+  </question>
+</question-bank>

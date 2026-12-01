@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_python_001" level="1">
+    <prompt lang="en">What does print("Hello") do?</prompt>
+    <answer correct="false">Saves Hello to a file</answer>
+    <answer correct="false">Creates a variable named Hello</answer>
+    <answer correct="true">Shows Hello in the output</answer>
+    <answer correct="false">Returns Hello without showing it</answer>
+    <explanation lang="en">print writes its arguments as text to the standard output and ends with a new line.</explanation>
+  </question>
+  <question id="prog_python_002" level="1">
+    <prompt lang="en">Which character starts a comment in Python?</prompt>
+    <answer correct="true">#</answer>
+    <answer correct="false">//</answer>
+    <answer correct="false">--</answer>
+    <answer correct="false">/*</answer>
+    <explanation lang="en">Everything from # to the end of the line is a comment, and Python ignores it.</explanation>
+  </question>
+  <question id="prog_python_003" level="1">
+    <prompt lang="en">How does Python mark the lines that belong to a block, such as the body of an if?</prompt>
+    <answer correct="false">Curly braces { }</answer>
+    <answer correct="false">The keyword end</answer>
+    <answer correct="false">A semicolon after each line</answer>
+    <answer correct="true">Indentation</answer>
+    <explanation lang="en">Python uses indentation as syntax: the lines of a block are indented by the same amount under the line that opens it.</explanation>
+  </question>
+  <question id="prog_python_004" level="1">
+    <prompt lang="en">What does type(3.0) return?</prompt>
+    <answer correct="false">&lt;class 'int'&gt;</answer>
+    <answer correct="true">&lt;class 'float'&gt;</answer>
+    <answer correct="false">&lt;class 'double'&gt;</answer>
+    <answer correct="false">&lt;class 'decimal'&gt;</answer>
+    <explanation lang="en">A number written with a decimal point is a float, even when its fraction part is zero.</explanation>
+  </question>
+  <question id="prog_python_005" level="1">
+    <prompt lang="en">What is the value of 7 // 2?</prompt>
+    <answer correct="false">3.5</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">// is floor division: it divides and rounds down to a whole number, so 7 // 2 is 3.</explanation>
+  </question>
+  <question id="prog_python_006" level="1">
+    <prompt lang="en">What is the value of 7 % 3?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">0.7</answer>
+    <answer correct="false">21</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="en">% gives the remainder of a division: 7 = 2 * 3 + 1, so the remainder is 1.</explanation>
+  </question>
+  <question id="prog_python_007" level="1">
+    <prompt lang="en">What is the value of 2 ** 3?</prompt>
+    <answer correct="true">8</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">9</answer>
+    <answer correct="false">23</answer>
+    <explanation lang="en">** is the power operator: 2 ** 3 means 2 * 2 * 2, which is 8.</explanation>
+  </question>
+  <question id="prog_python_008" level="1">
+    <prompt lang="en">What is the value of 10 / 2?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">5.0</answer>
+    <answer correct="false">"5"</answer>
+    <explanation lang="en">In Python 3, / always returns a float, even when the division is exact. Use // for a whole-number result.</explanation>
+  </question>
+  <question id="prog_python_009" level="1">
+    <prompt lang="en">Which value does Python use to mean "no value"?</prompt>
+    <answer correct="true">None</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">nil</answer>
+    <explanation lang="en">None is Python's "no value" object. The words null, undefined and nil belong to other languages.</explanation>
+  </question>
+  <question id="prog_python_010" level="1">
+    <prompt lang="en">Which of these is a valid boolean value in Python?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">True</answer>
+    <answer correct="false">TRUE</answer>
+    <answer correct="false">yes</answer>
+    <explanation lang="en">The booleans are True and False, with a capital first letter. Python is case-sensitive, so true is an unknown name.</explanation>
+  </question>
+  <question id="prog_python_011" level="1">
+    <prompt lang="en">What does len("hello") return?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">"hello"</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="en">len counts the characters in the string: h, e, l, l and o.</explanation>
+  </question>
+  <question id="prog_python_012" level="1">
+    <prompt lang="en">What is the index of the first item in a list?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">It depends on the list</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="en">Lists are zero-based: the first item is at index 0, the second at index 1, and so on.</explanation>
+  </question>
+  <question id="prog_python_013" level="1">
+    <prompt lang="en">What is "ab" * 3?</prompt>
+    <answer correct="false">"ab3"</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">"ababab"</answer>
+    <answer correct="false">"aaabbb"</answer>
+    <explanation lang="en">Multiplying a string by a whole number repeats the string that many times.</explanation>
+  </question>
+  <question id="prog_python_014" level="1">
+    <prompt lang="en">Which line creates a list with the numbers 1, 2 and 3?</prompt>
+    <answer correct="true">nums = [1, 2, 3]</answer>
+    <answer correct="false">nums = (1, 2, 3)</answer>
+    <answer correct="false">nums = {1, 2, 3}</answer>
+    <answer correct="false">nums = &lt;1, 2, 3&gt;</answer>
+    <explanation lang="en">Square brackets create a list. Parentheses create a tuple, and braces create a set.</explanation>
+  </question>
+  <question id="prog_python_015" level="1">
+    <prompt lang="en">Which method adds an item to the end of a list?</prompt>
+    <answer correct="false">push()</answer>
+    <answer correct="false">add()</answer>
+    <answer correct="false">insert_end()</answer>
+    <answer correct="true">append()</answer>
+    <explanation lang="en">list.append(x) puts x at the end of the list. push belongs to other languages, and add is a set method.</explanation>
+  </question>
+  <question id="prog_python_016" level="1">
+    <prompt lang="en">What type of value does input() return?</prompt>
+    <answer correct="false">int</answer>
+    <answer correct="true">str</answer>
+    <answer correct="false">It depends on what was typed</answer>
+    <answer correct="false">bool</answer>
+    <explanation lang="en">input always returns the typed text as a str. To get a number, convert it, for example with int(input()).</explanation>
+  </question>
+  <question id="prog_python_017" level="1">
+    <prompt lang="en">Which keyword defines a function?</prompt>
+    <answer correct="true">def</answer>
+    <answer correct="false">function</answer>
+    <answer correct="false">func</answer>
+    <answer correct="false">define</answer>
+    <explanation lang="en">A function starts with def, then its name, parentheses and a colon, for example def greet():.</explanation>
+  </question>
+  <question id="prog_python_018" level="1">
+    <prompt lang="en">Which character ends the line if x &gt; 5 before its indented block?</prompt>
+    <answer correct="false">A semicolon ;</answer>
+    <answer correct="false">A brace {</answer>
+    <answer correct="true">A colon :</answer>
+    <answer correct="false">A period .</answer>
+    <explanation lang="en">Lines that open a block, such as if, for, while, def and class, end with a colon. The block below them is indented.</explanation>
+  </question>
+  <question id="prog_python_019" level="1">
+    <prompt lang="en">Which numbers does range(3) produce?</prompt>
+    <answer correct="false">1, 2, 3</answer>
+    <answer correct="false">0, 1, 2, 3</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">0, 1, 2</answer>
+    <explanation lang="en">range(n) starts at 0 and stops before n, so range(3) gives 0, 1 and 2.</explanation>
+  </question>
+  <question id="prog_python_020" level="1">
+    <prompt lang="en">What is "Hello"[1]?</prompt>
+    <answer correct="false">"H"</answer>
+    <answer correct="true">"e"</answer>
+    <answer correct="false">"He"</answer>
+    <answer correct="false">"l"</answer>
+    <explanation lang="en">Indexes start at 0, so index 1 is the second character, "e".</explanation>
+  </question>
+  <question id="prog_python_021" level="1">
+    <prompt lang="en">Which operator checks whether two values are equal?</prompt>
+    <answer correct="true">==</answer>
+    <answer correct="false">=</answer>
+    <answer correct="false">===</answer>
+    <answer correct="false">:=</answer>
+    <explanation lang="en">== compares two values. A single = assigns a value to a variable, and === does not exist in Python.</explanation>
+  </question>
+  <question id="prog_python_022" level="1">
+    <prompt lang="en">Which line creates a dictionary?</prompt>
+    <answer correct="false">d = ["a": 1]</answer>
+    <answer correct="false">d = ("a" = 1)</answer>
+    <answer correct="false">d = &lt;"a", 1&gt;</answer>
+    <answer correct="true">d = {"a": 1}</answer>
+    <explanation lang="en">A dict is written in braces as key: value pairs separated by commas.</explanation>
+  </question>
+  <question id="prog_python_023" level="1">
+    <prompt lang="en">Which of these is a valid variable name?</prompt>
+    <answer correct="false">2nd_place</answer>
+    <answer correct="false">my-score</answer>
+    <answer correct="true">my_score</answer>
+    <answer correct="false">class</answer>
+    <explanation lang="en">Names may use letters, digits and _, but they cannot start with a digit or be a keyword such as class.</explanation>
+  </question>
+  <question id="prog_python_024" level="1">
+    <prompt lang="en">What does elif do in an if statement?</prompt>
+    <answer correct="false">Ends the if block</answer>
+    <answer correct="true">Checks another condition, like else if</answer>
+    <answer correct="false">Repeats the if</answer>
+    <answer correct="false">Handles errors</answer>
+    <explanation lang="en">elif checks its condition only when all the conditions above it were false.</explanation>
+  </question>
+  <question id="prog_python_025" level="1">
+    <prompt lang="en">Which keyword is Python's logical AND?</prompt>
+    <answer correct="true">and</answer>
+    <answer correct="false">&amp;&amp;</answer>
+    <answer correct="false">AND</answer>
+    <answer correct="false">with</answer>
+    <explanation lang="en">Python uses the words and, or and not. &amp;&amp; and || are not valid Python, and AND is just an unknown name.</explanation>
+  </question>
+  <question id="prog_python_026" level="1">
+    <prompt lang="en">What is str(5) + "5"?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="true">"55"</answer>
+    <answer correct="false">"10"</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">str(5) turns the number into the text "5", and + joins two strings.</explanation>
+  </question>
+  <question id="prog_python_027" level="1">
+    <prompt lang="en">What happens when Python runs "5" + 5?</prompt>
+    <answer correct="false">It gives 10</answer>
+    <answer correct="false">It gives "55"</answer>
+    <answer correct="false">It gives 55</answer>
+    <answer correct="true">It raises a TypeError</answer>
+    <explanation lang="en">Python does not convert types silently here: adding a str and an int raises a TypeError.</explanation>
+  </question>
+  <question id="prog_python_028" level="1">
+    <prompt lang="en">What is "abc"[-1]?</prompt>
+    <answer correct="true">"c"</answer>
+    <answer correct="false">"a"</answer>
+    <answer correct="false">"b"</answer>
+    <answer correct="false">An IndexError</answer>
+    <explanation lang="en">Negative indexes count from the end, so index -1 is the last character.</explanation>
+  </question>
+  <question id="prog_python_029" level="1">
+    <prompt lang="en">What does "a" in "cat" return?</prompt>
+    <answer correct="false">False</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">True</answer>
+    <answer correct="false">"a"</answer>
+    <explanation lang="en">in checks whether the text appears inside the string. "cat" contains "a", so the result is True.</explanation>
+  </question>
+  <question id="prog_python_030" level="1">
+    <prompt lang="en">What does bool(0) return?</prompt>
+    <answer correct="false">True</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">False</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">The number 0 is falsy. Every other number, positive or negative, is truthy.</explanation>
+  </question>
+  <question id="prog_python_031" level="1">
+    <prompt lang="en">What does print(1, 2, 3) display?</prompt>
+    <answer correct="false">123</answer>
+    <answer correct="true">1 2 3</answer>
+    <answer correct="false">1, 2, 3</answer>
+    <answer correct="false">(1, 2, 3)</answer>
+    <explanation lang="en">print puts one space between its arguments by default. The sep parameter changes the separator.</explanation>
+  </question>
+  <question id="prog_python_032" level="1">
+    <prompt lang="en">What does "hello".upper() return?</prompt>
+    <answer correct="true">"HELLO"</answer>
+    <answer correct="false">"Hello"</answer>
+    <answer correct="false">"hELLO"</answer>
+    <answer correct="false">None, since it changes the string</answer>
+    <explanation lang="en">upper returns a new string in capital letters. Strings never change in place.</explanation>
+  </question>
+  <question id="prog_python_033" level="1">
+    <prompt lang="en">What does max([3, 7, 2]) return?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">12</answer>
+    <answer correct="true">7</answer>
+    <explanation lang="en">max returns the largest item. min returns the smallest, and sum adds them all up.</explanation>
+  </question>
+  <question id="prog_python_034" level="1">
+    <prompt lang="en">What does break do inside a loop?</prompt>
+    <answer correct="false">Skips to the next round</answer>
+    <answer correct="true">Exits the loop at once</answer>
+    <answer correct="false">Pauses the program</answer>
+    <answer correct="false">Restarts the loop</answer>
+    <explanation lang="en">break ends the nearest loop immediately. continue skips only the rest of the current round.</explanation>
+  </question>
+  <question id="prog_python_035" level="1">
+    <prompt lang="en">What does x += 1 do?</prompt>
+    <answer correct="false">Checks if x equals 1</answer>
+    <answer correct="false">Sets x to 1</answer>
+    <answer correct="true">Adds 1 to x</answer>
+    <answer correct="false">Makes x positive</answer>
+    <explanation lang="en">x += 1 is short for x = x + 1. The same form works with other operators, such as *= and /=.</explanation>
+  </question>
+  <question id="prog_python_036" level="1">
+    <prompt lang="en">What does a while loop do?</prompt>
+    <answer correct="true">Runs its block while its condition is true</answer>
+    <answer correct="false">Runs its block exactly once</answer>
+    <answer correct="false">Runs once for each item of a list</answer>
+    <answer correct="false">Waits a fixed amount of time</answer>
+    <explanation lang="en">while checks its condition before each round and stops as soon as the condition is false.</explanation>
+  </question>
+  <question id="prog_python_037" level="1">
+    <prompt lang="en">What does return do in a function?</prompt>
+    <answer correct="false">Prints a value</answer>
+    <answer correct="false">Restarts the function</answer>
+    <answer correct="false">Saves a value to a file</answer>
+    <answer correct="true">Ends the function and sends back a value</answer>
+    <explanation lang="en">return stops the function and hands its value to the code that called it.</explanation>
+  </question>
+  <question id="prog_python_038" level="1">
+    <prompt lang="en">What does int("42") return?</prompt>
+    <answer correct="false">"42"</answer>
+    <answer correct="false">42.0</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">42</answer>
+    <explanation lang="en">int converts the text "42" into the whole number 42.</explanation>
+  </question>
+  <question id="prog_python_039" level="1">
+    <prompt lang="en">Which line prints every item of the list fruits?</prompt>
+    <answer correct="false">foreach f in fruits: print(f)</answer>
+    <answer correct="true">for f in fruits: print(f)</answer>
+    <answer correct="false">for (f : fruits) print(f)</answer>
+    <answer correct="false">loop fruits as f: print(f)</answer>
+    <explanation lang="en">for item in collection: runs the block once for each item, in order.</explanation>
+  </question>
+  <question id="prog_python_040" level="1">
+    <prompt lang="en">What is the difference between 'hi' and "hi" in Python?</prompt>
+    <answer correct="false">'hi' is a character, "hi" a string</answer>
+    <answer correct="false">Only "hi" is valid</answer>
+    <answer correct="true">No difference, both are the same str</answer>
+    <answer correct="false">'hi' is a comment</answer>
+    <explanation lang="en">Single and double quotes make the same str. Choosing one lets the other appear inside, as in "It's".</explanation>
+  </question>
+  <question id="prog_python_041" level="2">
+    <prompt lang="en">x = 3. What is f"{x * 2}"?</prompt>
+    <answer correct="true">"6"</answer>
+    <answer correct="false">"x * 2"</answer>
+    <answer correct="false">"{6}"</answer>
+    <answer correct="false">"33"</answer>
+    <explanation lang="en">An f-string evaluates the expression inside the braces and puts its result into the text.</explanation>
+  </question>
+  <question id="prog_python_042" level="2">
+    <prompt lang="en">What is f"{3.14159:.2f}"?</prompt>
+    <answer correct="false">"3.1"</answer>
+    <answer correct="false">"3.14159"</answer>
+    <answer correct="true">"3.14"</answer>
+    <answer correct="false">"3.142"</answer>
+    <explanation lang="en">The part after the colon is the format spec: .2f shows a float with two digits after the decimal point.</explanation>
+  </question>
+  <question id="prog_python_043" level="2">
+    <prompt lang="en">What is "Python"[1:4]?</prompt>
+    <answer correct="false">"Pyth"</answer>
+    <answer correct="true">"yth"</answer>
+    <answer correct="false">"ytho"</answer>
+    <answer correct="false">"Pyt"</answer>
+    <explanation lang="en">A slice [start:stop] begins at start and stops before stop, so it takes indexes 1, 2 and 3.</explanation>
+  </question>
+  <question id="prog_python_044" level="2">
+    <prompt lang="en">What is [1, 2, 3, 4, 5][::2]?</prompt>
+    <answer correct="false">[2, 4]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[3, 4, 5]</answer>
+    <answer correct="true">[1, 3, 5]</answer>
+    <explanation lang="en">The third slice number is the step: start at the beginning and take every second item.</explanation>
+  </question>
+  <question id="prog_python_045" level="2">
+    <prompt lang="en">Which expression gives the string s reversed?</prompt>
+    <answer correct="true">s[::-1]</answer>
+    <answer correct="false">s.reverse()</answer>
+    <answer correct="false">reverse(s)</answer>
+    <answer correct="false">s[-1:]</answer>
+    <explanation lang="en">A slice with step -1 walks from the end to the start. str has no reverse method, and s[-1:] is only the last character.</explanation>
+  </question>
+  <question id="prog_python_046" level="2">
+    <prompt lang="en">a = [1, 2]; a.append([3, 4]). What is len(a)?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">append adds its argument as one item, here a whole list. extend would add 3 and 4 separately.</explanation>
+  </question>
+  <question id="prog_python_047" level="2">
+    <prompt lang="en">What does a.pop() do to a list a when called with no argument?</prompt>
+    <answer correct="false">Removes the first item</answer>
+    <answer correct="false">Empties the list</answer>
+    <answer correct="false">Returns the last item and keeps it</answer>
+    <answer correct="true">Removes and returns the last item</answer>
+    <explanation lang="en">pop() takes the last item out of the list and returns it. pop(i) does the same for index i.</explanation>
+  </question>
+  <question id="prog_python_048" level="2">
+    <prompt lang="en">a = [1, 2, 3, 2]; a.remove(2). What is a?</prompt>
+    <answer correct="false">[1, 3]</answer>
+    <answer correct="false">[1, 2, 2]</answer>
+    <answer correct="true">[1, 3, 2]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <explanation lang="en">remove deletes only the first item equal to the value, and raises ValueError if there is none.</explanation>
+  </question>
+  <question id="prog_python_049" level="2">
+    <prompt lang="en">t = (1, 2). What happens on t[0] = 5?</prompt>
+    <answer correct="true">A TypeError is raised</answer>
+    <answer correct="false">t becomes (5, 2)</answer>
+    <answer correct="false">t becomes (5, 1, 2)</answer>
+    <answer correct="false">A new tuple is assigned to t</answer>
+    <explanation lang="en">Tuples are immutable: their items cannot be replaced after the tuple is created.</explanation>
+  </question>
+  <question id="prog_python_050" level="2">
+    <prompt lang="en">The dict d has no key "x". What does d.get("x", 0) return?</prompt>
+    <answer correct="false">None</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">A KeyError</answer>
+    <answer correct="false">"x"</answer>
+    <explanation lang="en">get returns the default given as the second argument instead of raising KeyError, as d["x"] would.</explanation>
+  </question>
+  <question id="prog_python_051" level="2">
+    <prompt lang="en">What does len({1, 2, 2, 3}) return?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">A set keeps each value only once, so the repeated 2 is dropped and three items remain.</explanation>
+  </question>
+  <question id="prog_python_052" level="2">
+    <prompt lang="en">What does type({}) return?</prompt>
+    <answer correct="true">&lt;class 'dict'&gt;</answer>
+    <answer correct="false">&lt;class 'set'&gt;</answer>
+    <answer correct="false">&lt;class 'list'&gt;</answer>
+    <answer correct="false">&lt;class 'tuple'&gt;</answer>
+    <explanation lang="en">Empty braces make an empty dict. An empty set must be written set().</explanation>
+  </question>
+  <question id="prog_python_053" level="2">
+    <prompt lang="en">What is list(enumerate("ab"))?</prompt>
+    <answer correct="false">[('a', 0), ('b', 1)]</answer>
+    <answer correct="false">[0, 1]</answer>
+    <answer correct="false">[(1, 'a'), (2, 'b')]</answer>
+    <answer correct="true">[(0, 'a'), (1, 'b')]</answer>
+    <explanation lang="en">enumerate pairs each item with its index, starting at 0 unless another start value is given.</explanation>
+  </question>
+  <question id="prog_python_054" level="2">
+    <prompt lang="en">What is list(zip([1, 2], ["a", "b"]))?</prompt>
+    <answer correct="false">[1, 2, 'a', 'b']</answer>
+    <answer correct="true">[(1, 'a'), (2, 'b')]</answer>
+    <answer correct="false">[[1, 2], ['a', 'b']]</answer>
+    <answer correct="false">{1: 'a', 2: 'b'}</answer>
+    <explanation lang="en">zip walks several iterables side by side and gives a tuple with one item from each at every step.</explanation>
+  </question>
+  <question id="prog_python_055" level="2">
+    <prompt lang="en">What is "a,b,c".split(",")?</prompt>
+    <answer correct="false">('a', 'b', 'c')</answer>
+    <answer correct="false">'abc'</answer>
+    <answer correct="false">['a,b,c']</answer>
+    <answer correct="true">['a', 'b', 'c']</answer>
+    <explanation lang="en">split cuts the string at each separator and returns the pieces as a list of strings.</explanation>
+  </question>
+  <question id="prog_python_056" level="2">
+    <prompt lang="en">What is "-".join(["a", "b", "c"])?</prompt>
+    <answer correct="false">"-a-b-c-"</answer>
+    <answer correct="false">"abc-"</answer>
+    <answer correct="true">"a-b-c"</answer>
+    <answer correct="false">['a-b-c']</answer>
+    <explanation lang="en">join puts the string it is called on between the items of the list, not before or after them.</explanation>
+  </question>
+  <question id="prog_python_057" level="2">
+    <prompt lang="en">What is [x * x for x in range(4)]?</prompt>
+    <answer correct="true">[0, 1, 4, 9]</answer>
+    <answer correct="false">[1, 4, 9, 16]</answer>
+    <answer correct="false">[0, 2, 4, 6]</answer>
+    <answer correct="false">[0, 1, 2, 3]</answer>
+    <explanation lang="en">The list comprehension squares each x from range(4), which is 0, 1, 2 and 3.</explanation>
+  </question>
+  <question id="prog_python_058" level="2">
+    <prompt lang="en">What is [x for x in range(10) if x % 3 == 0]?</prompt>
+    <answer correct="false">[3, 6, 9]</answer>
+    <answer correct="true">[0, 3, 6, 9]</answer>
+    <answer correct="false">[0, 3, 6]</answer>
+    <answer correct="false">[1, 4, 7]</answer>
+    <explanation lang="en">The if part keeps only values divisible by 3. 0 counts too, since 0 % 3 is 0.</explanation>
+  </question>
+  <question id="prog_python_059" level="2">
+    <prompt lang="en">Which of these values is truthy?</prompt>
+    <answer correct="false">""</answer>
+    <answer correct="false">[]</answer>
+    <answer correct="true">"0"</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">Any non-empty string is truthy, even "0". Empty strings, empty containers and zero are falsy.</explanation>
+  </question>
+  <question id="prog_python_060" level="2">
+    <prompt lang="en">What is the recommended way to test whether x is None?</prompt>
+    <answer correct="false">x == None</answer>
+    <answer correct="false">x.isNone()</answer>
+    <answer correct="false">type(x) == None</answer>
+    <answer correct="true">x is None</answer>
+    <explanation lang="en">There is only one None object, so is checks for it directly. PEP 8 recommends is None over == None.</explanation>
+  </question>
+  <question id="prog_python_061" level="2">
+    <prompt lang="en">What is the difference between == and is?</prompt>
+    <answer correct="true">== compares values, is compares identity</answer>
+    <answer correct="false">There is no difference</answer>
+    <answer correct="false">is compares values, == compares identity</answer>
+    <answer correct="false">is works only on numbers</answer>
+    <explanation lang="en">a == b asks if the values are equal. a is b asks if both names point to the very same object.</explanation>
+  </question>
+  <question id="prog_python_062" level="2">
+    <prompt lang="en">def f(): pass. What does f() return?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">None</answer>
+    <answer correct="false">An empty string</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">A function that ends without a return statement returns None.</explanation>
+  </question>
+  <question id="prog_python_063" level="2">
+    <prompt lang="en">a, b = 1, 2, then a, b = b, a. What are a and b now?</prompt>
+    <answer correct="true">a is 2, b is 1</answer>
+    <answer correct="false">a is 1, b is 2</answer>
+    <answer correct="false">Both are 2</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">The right side builds the tuple (2, 1) first, then unpacks it into a and b, which swaps them.</explanation>
+  </question>
+  <question id="prog_python_064" level="2">
+    <prompt lang="en">Which exception does int("abc") raise?</prompt>
+    <answer correct="false">TypeError</answer>
+    <answer correct="false">SyntaxError</answer>
+    <answer correct="false">NameError</answer>
+    <answer correct="true">ValueError</answer>
+    <explanation lang="en">The argument has the right type, a str, but its value is not a number, so int raises ValueError.</explanation>
+  </question>
+  <question id="prog_python_065" level="2">
+    <prompt lang="en">Which statement handles an error so the program does not crash?</prompt>
+    <answer correct="false">if / else</answer>
+    <answer correct="false">with / as</answer>
+    <answer correct="true">try / except</answer>
+    <answer correct="false">for / else</answer>
+    <explanation lang="en">Code that may fail goes in try. If it raises a matching exception, the except block runs instead of a crash.</explanation>
+  </question>
+  <question id="prog_python_066" level="2">
+    <prompt lang="en">What does with open("data.txt") as f: guarantee?</prompt>
+    <answer correct="false">The file is created if missing</answer>
+    <answer correct="true">The file is closed when the block ends</answer>
+    <answer correct="false">The file is locked for other programs</answer>
+    <answer correct="false">The whole file is read into memory</answer>
+    <explanation lang="en">with closes the file when the block ends, even if an exception happens inside the block.</explanation>
+  </question>
+  <question id="prog_python_067" level="2">
+    <prompt lang="en">What does open("log.txt", "w") do to a file that already exists?</prompt>
+    <answer correct="false">Adds new text at its end</answer>
+    <answer correct="false">Opens it read-only</answer>
+    <answer correct="false">Raises an error</answer>
+    <answer correct="true">Erases its content first</answer>
+    <explanation lang="en">Mode "w" truncates the file. Mode "a" appends to it, and mode "x" fails if the file already exists.</explanation>
+  </question>
+  <question id="prog_python_068" level="2">
+    <prompt lang="en">After import math, what is math.sqrt(16)?</prompt>
+    <answer correct="true">4.0</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">256</answer>
+    <answer correct="false">8.0</answer>
+    <explanation lang="en">math.sqrt always returns a float, so the result is 4.0. math.isqrt returns a whole int.</explanation>
+  </question>
+  <question id="prog_python_069" level="2">
+    <prompt lang="en">What does the line if __name__ == "__main__": check?</prompt>
+    <answer correct="false">That a main() function exists</answer>
+    <answer correct="false">That the code has no errors</answer>
+    <answer correct="true">That the file was run directly, not imported</answer>
+    <answer correct="false">That Python 3 is running</answer>
+    <explanation lang="en">A file run as a script gets __name__ == "__main__". When it is imported, __name__ is the module's name.</explanation>
+  </question>
+  <question id="prog_python_070" level="2">
+    <prompt lang="en">What does the pass statement do?</prompt>
+    <answer correct="false">Skips to the next loop round</answer>
+    <answer correct="true">Nothing; it fills a spot that needs code</answer>
+    <answer correct="false">Leaves the function</answer>
+    <answer correct="false">Raises an error</answer>
+    <explanation lang="en">An empty block is a syntax error, so pass serves as a placeholder that does nothing.</explanation>
+  </question>
+  <question id="prog_python_071" level="2">
+    <prompt lang="en">Which command creates a virtual environment in a folder named env?</prompt>
+    <answer correct="false">pip install venv env</answer>
+    <answer correct="false">python --new-env env</answer>
+    <answer correct="false">venv create env</answer>
+    <answer correct="true">python -m venv env</answer>
+    <explanation lang="en">The built-in venv module creates an isolated environment, with its own Python and packages, for one project.</explanation>
+  </question>
+  <question id="prog_python_072" level="2">
+    <prompt lang="en">Which command installs the package requests from PyPI?</prompt>
+    <answer correct="false">pip get requests</answer>
+    <answer correct="false">python install requests</answer>
+    <answer correct="true">pip install requests</answer>
+    <answer correct="false">import requests --install</answer>
+    <explanation lang="en">pip downloads the package and its dependencies from the Python Package Index and installs them.</explanation>
+  </question>
+  <question id="prog_python_073" level="2">
+    <prompt lang="en">How many spaces per indentation level does PEP 8 recommend?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">PEP 8, Python's style guide, says to use 4 spaces per indentation level and to prefer spaces over tabs.</explanation>
+  </question>
+  <question id="prog_python_074" level="2">
+    <prompt lang="en">Which function name follows PEP 8?</prompt>
+    <answer correct="true">calculate_total</answer>
+    <answer correct="false">calculateTotal</answer>
+    <answer correct="false">CalculateTotal</answer>
+    <answer correct="false">CALCULATE_TOTAL</answer>
+    <explanation lang="en">Functions and variables use lowercase words joined by _. Classes use CapWords, and constants use UPPER_CASE.</explanation>
+  </question>
+  <question id="prog_python_075" level="2">
+    <prompt lang="en">In a class, what is the __init__ method for?</prompt>
+    <answer correct="false">Deleting the object</answer>
+    <answer correct="false">Running code when the module is imported</answer>
+    <answer correct="true">Setting up a new object's attributes</answer>
+    <answer correct="false">Making attributes private</answer>
+    <explanation lang="en">Python calls __init__ right after it creates an object, so it can set the object's starting attributes.</explanation>
+  </question>
+  <question id="prog_python_076" level="2">
+    <prompt lang="en">Inside a method, what does self refer to?</prompt>
+    <answer correct="false">The class itself</answer>
+    <answer correct="true">The object the method was called on</answer>
+    <answer correct="false">The parent class</answer>
+    <answer correct="false">The current module</answer>
+    <explanation lang="en">Calling obj.method() passes obj as the first argument, which by convention is named self.</explanation>
+  </question>
+  <question id="prog_python_077" level="2">
+    <prompt lang="en">What is "even" if 4 % 2 == 0 else "odd"?</prompt>
+    <answer correct="false">"odd"</answer>
+    <answer correct="false">True</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">"even"</answer>
+    <explanation lang="en">The conditional expression gives the value before if when the condition is true, otherwise the value after else.</explanation>
+  </question>
+  <question id="prog_python_078" level="2">
+    <prompt lang="en">What is a triple-quoted string on the first line of a function's body called?</prompt>
+    <answer correct="true">A docstring</answer>
+    <answer correct="false">A block comment</answer>
+    <answer correct="false">A raw string</answer>
+    <answer correct="false">A heredoc</answer>
+    <explanation lang="en">The first string in a function, class or module is its docstring. It is stored in __doc__ and shown by help().</explanation>
+  </question>
+  <question id="prog_python_079" level="2">
+    <prompt lang="en">Which error does Python report when the body of an if is not indented?</prompt>
+    <answer correct="false">ValueError</answer>
+    <answer correct="false">NameError</answer>
+    <answer correct="true">IndentationError</answer>
+    <answer correct="false">TypeError</answer>
+    <explanation lang="en">Indentation is part of Python's syntax, so a missing or inconsistent indent fails before the code even runs.</explanation>
+  </question>
+  <question id="prog_python_080" level="2">
+    <prompt lang="en">In def f(x: int) -&gt; str:, what does the str after the arrow describe?</prompt>
+    <answer correct="false">The type of x</answer>
+    <answer correct="true">The type the function returns</answer>
+    <answer correct="false">A default value for x</answer>
+    <answer correct="false">A conversion of the result to str</answer>
+    <explanation lang="en">The arrow after the parameter list marks the return type hint, and x: int is the hint for the parameter.</explanation>
+  </question>
+  <question id="prog_python_081" level="3">
+    <prompt lang="en">def f(a, L=[]): L.append(a); return L. After f(1), what does f(2) return?</prompt>
+    <answer correct="false">[2]</answer>
+    <answer correct="false">[2, 1]</answer>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">The default list is created once, when def runs, so all calls share it. Use L=None and make a new list inside.</explanation>
+  </question>
+  <question id="prog_python_082" level="3">
+    <prompt lang="en">a = [1, 2]; b = a; b.append(3). What is a?</prompt>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[3]</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">b = a copies only the reference: both names point to the same list, so a change made through b shows in a.</explanation>
+  </question>
+  <question id="prog_python_083" level="3">
+    <prompt lang="en">a = [[1], [2]]; b = a.copy(); b[0].append(9). What is a?</prompt>
+    <answer correct="false">[[1], [2]]</answer>
+    <answer correct="false">[[9], [2]]</answer>
+    <answer correct="false">[[1], [2], 9]</answer>
+    <answer correct="true">[[1, 9], [2]]</answer>
+    <explanation lang="en">copy() is shallow: it makes a new outer list, but the inner lists are shared by a and b.</explanation>
+  </question>
+  <question id="prog_python_084" level="3">
+    <prompt lang="en">Which call copies a list together with every list nested inside it?</prompt>
+    <answer correct="false">a.copy()</answer>
+    <answer correct="true">copy.deepcopy(a)</answer>
+    <answer correct="false">a[:]</answer>
+    <answer correct="false">list(a)</answer>
+    <explanation lang="en">copy.deepcopy copies recursively. a.copy(), a[:] and list(a) copy only the outer list.</explanation>
+  </question>
+  <question id="prog_python_085" level="3">
+    <prompt lang="en">def f(*args): return args. What does f(1, 2) return?</prompt>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="true">(1, 2)</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">{1, 2}</answer>
+    <explanation lang="en">*args collects all extra positional arguments into a tuple.</explanation>
+  </question>
+  <question id="prog_python_086" level="3">
+    <prompt lang="en">def f(**kw): return kw. What does f(a=1) return?</prompt>
+    <answer correct="true">{'a': 1}</answer>
+    <answer correct="false">[('a', 1)]</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">('a', 1)</answer>
+    <explanation lang="en">**kw collects all extra keyword arguments into a dict that maps each name to its value.</explanation>
+  </question>
+  <question id="prog_python_087" level="3">
+    <prompt lang="en">def f(a, *, b): ... How can b be passed?</prompt>
+    <answer correct="false">Only by position</answer>
+    <answer correct="false">It cannot be passed</answer>
+    <answer correct="true">Only by name, as in f(1, b=2)</answer>
+    <answer correct="false">Only inside a list</answer>
+    <explanation lang="en">Parameters after a bare * are keyword-only, so f(1, 2) raises a TypeError.</explanation>
+  </question>
+  <question id="prog_python_088" level="3">
+    <prompt lang="en">In which order does Python search scopes when it looks up a name?</prompt>
+    <answer correct="false">Global, Local, Built-in, Enclosing</answer>
+    <answer correct="false">Built-in, Global, Enclosing, Local</answer>
+    <answer correct="false">Local, Global, Enclosing, Built-in</answer>
+    <answer correct="true">Local, Enclosing, Global, Built-in</answer>
+    <explanation lang="en">This is the LEGB rule: the function's own names first, then enclosing functions, the module, and the built-ins.</explanation>
+  </question>
+  <question id="prog_python_089" level="3">
+    <prompt lang="en">x = 0 at module level. What lets a function assign a new value to that x?</prompt>
+    <answer correct="true">Writing global x in the function</answer>
+    <answer correct="false">Writing nonlocal x in the function</answer>
+    <answer correct="false">Nothing, plain x = 1 already does it</answer>
+    <answer correct="false">Writing import x in the function</answer>
+    <explanation lang="en">Without global x, assigning to x inside a function creates a new local variable and leaves the module's x alone.</explanation>
+  </question>
+  <question id="prog_python_090" level="3">
+    <prompt lang="en">Which keyword lets a nested function assign to a variable of the function around it?</prompt>
+    <answer correct="false">global</answer>
+    <answer correct="false">outer</answer>
+    <answer correct="true">nonlocal</answer>
+    <answer correct="false">static</answer>
+    <explanation lang="en">nonlocal makes the name refer to the nearest enclosing function's variable instead of creating a new local one.</explanation>
+  </question>
+  <question id="prog_python_091" level="3">
+    <prompt lang="en">def make(n): return lambda x: x + n. What is make(5)(1)?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">The lambda is a closure: it keeps access to n = 5 from the call that created it, even after make returned.</explanation>
+  </question>
+  <question id="prog_python_092" level="3">
+    <prompt lang="en">What is sorted(["bb", "a", "ccc"], key=len)?</prompt>
+    <answer correct="false">['ccc', 'bb', 'a']</answer>
+    <answer correct="false">['bb', 'a', 'ccc']</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="true">['a', 'bb', 'ccc']</answer>
+    <explanation lang="en">key=len makes sorted compare the strings by their lengths, 2, 1 and 3, instead of by their text.</explanation>
+  </question>
+  <question id="prog_python_093" level="3">
+    <prompt lang="en">a = [3, 1, 2].sort(). What is a?</prompt>
+    <answer correct="true">None</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">[3, 1, 2]</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">list.sort() sorts the list in place and returns None. sorted() returns a new sorted list.</explanation>
+  </question>
+  <question id="prog_python_094" level="3">
+    <prompt lang="en">What is {x: x * x for x in range(3)}?</prompt>
+    <answer correct="false">[0, 1, 4]</answer>
+    <answer correct="false">{0, 1, 4}</answer>
+    <answer correct="true">{0: 0, 1: 1, 2: 4}</answer>
+    <answer correct="false">{1: 1, 2: 4, 3: 9}</answer>
+    <explanation lang="en">A dict comprehension builds key: value pairs, here each x mapped to its square.</explanation>
+  </question>
+  <question id="prog_python_095" level="3">
+    <prompt lang="en">What is sum(x * x for x in range(4))?</prompt>
+    <answer correct="false">30</answer>
+    <answer correct="true">14</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="en">The generator expression yields 0, 1, 4 and 9 one at a time, without building a list, and sum adds them.</explanation>
+  </question>
+  <question id="prog_python_096" level="3">
+    <prompt lang="en">In try / except / else, when does the else block run?</prompt>
+    <answer correct="false">Always, before finally</answer>
+    <answer correct="false">Only after an exception was handled</answer>
+    <answer correct="false">Only when except re-raises</answer>
+    <answer correct="true">Only when try raised no exception</answer>
+    <explanation lang="en">else runs only if the try block finished without an exception. This keeps the try block small and focused.</explanation>
+  </question>
+  <question id="prog_python_097" level="3">
+    <prompt lang="en">When does a finally block run?</prompt>
+    <answer correct="false">Only if an exception happened</answer>
+    <answer correct="false">Only if no exception happened</answer>
+    <answer correct="true">Always, with or without an exception</answer>
+    <answer correct="false">Only when the program exits</answer>
+    <explanation lang="en">finally runs on every way out of try: normal end, exception or return. It is the place for cleanup code.</explanation>
+  </question>
+  <question id="prog_python_098" level="3">
+    <prompt lang="en">How is a custom exception type usually defined?</prompt>
+    <answer correct="true">class MyError(Exception): pass</answer>
+    <answer correct="false">def MyError(): raise</answer>
+    <answer correct="false">exception MyError: pass</answer>
+    <answer correct="false">MyError = Error()</answer>
+    <explanation lang="en">Custom exceptions subclass Exception or one of its subclasses, so they can be raised and caught like built-in ones.</explanation>
+  </question>
+  <question id="prog_python_099" level="3">
+    <prompt lang="en">In class Dog(Animal), what does super().__init__(name) inside Dog.__init__ call?</prompt>
+    <answer correct="false">Dog's own __init__ again</answer>
+    <answer correct="true">Animal's __init__</answer>
+    <answer correct="false">Only object's __init__</answer>
+    <answer correct="false">The module's setup code</answer>
+    <explanation lang="en">super() gives access to the parent class, so the parent's setup code also runs for the new Dog.</explanation>
+  </question>
+  <question id="prog_python_100" level="3">
+    <prompt lang="en">Which method does print(obj) use to get the text of an object?</prompt>
+    <answer correct="false">__repr__</answer>
+    <answer correct="false">__print__</answer>
+    <answer correct="false">__text__</answer>
+    <answer correct="true">__str__</answer>
+    <explanation lang="en">print calls str(obj), which uses __str__. If a class defines only __repr__, str() falls back to it.</explanation>
+  </question>
+  <question id="prog_python_101" level="3">
+    <prompt lang="en">What does putting @property on a method let callers do?</prompt>
+    <answer correct="true">Read it like an attribute, without ()</answer>
+    <answer correct="false">Call it without passing self</answer>
+    <answer correct="false">Hide it from other modules</answer>
+    <answer correct="false">Run it only once per object</answer>
+    <explanation lang="en">obj.area then runs the method and returns its result. A matching @area.setter method can control assignment.</explanation>
+  </question>
+  <question id="prog_python_102" level="3">
+    <prompt lang="en">What does a @classmethod receive as its first argument?</prompt>
+    <answer correct="false">The instance, self</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="true">The class, cls</answer>
+    <answer correct="false">The parent class</answer>
+    <explanation lang="en">A classmethod gets the class it was called on, so it is often used for alternative constructors like from_string.</explanation>
+  </question>
+  <question id="prog_python_103" level="3">
+    <prompt lang="en">Which extra argument does Python pass automatically to a @staticmethod?</prompt>
+    <answer correct="false">self</answer>
+    <answer correct="false">cls</answer>
+    <answer correct="false">The module</answer>
+    <answer correct="true">No extra argument</answer>
+    <explanation lang="en">A staticmethod is a plain function stored in the class. It receives only the arguments the caller passes.</explanation>
+  </question>
+  <question id="prog_python_104" level="3">
+    <prompt lang="en">Which methods does @dataclass write for you from the class's annotated fields?</prompt>
+    <answer correct="false">A getter and setter for each field</answer>
+    <answer correct="true">__init__, __repr__ and __eq__</answer>
+    <answer correct="false">Database save and load methods</answer>
+    <answer correct="false">Only __init__</answer>
+    <explanation lang="en">From fields such as x: int, the dataclass decorator generates __init__, __repr__ and __eq__ by default.</explanation>
+  </question>
+  <question id="prog_python_105" level="3">
+    <prompt lang="en">def f(x: int): return x. What does f("hi") do?</prompt>
+    <answer correct="false">Raises a TypeError</answer>
+    <answer correct="true">Returns "hi"</answer>
+    <answer correct="false">Converts "hi" to an int</answer>
+    <answer correct="false">Raises a SyntaxError</answer>
+    <explanation lang="en">Type hints are not checked at run time. Tools such as mypy check them before the code runs.</explanation>
+  </question>
+  <question id="prog_python_106" level="3">
+    <prompt lang="en">Which type hint means "an int or None" in modern Python?</prompt>
+    <answer correct="true">int | None</answer>
+    <answer correct="false">int or None</answer>
+    <answer correct="false">int &amp; None</answer>
+    <answer correct="false">int?</answer>
+    <explanation lang="en">Since Python 3.10, X | Y writes a union of types. int | None means the same as Optional[int].</explanation>
+  </question>
+  <question id="prog_python_107" level="3">
+    <prompt lang="en">What does print(-7 // 2) show?</prompt>
+    <answer correct="false">-3</answer>
+    <answer correct="false">-3.5</answer>
+    <answer correct="true">-4</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">// rounds down, toward minus infinity, not toward zero. -3.5 rounded down is -4.</explanation>
+  </question>
+  <question id="prog_python_108" level="3">
+    <prompt lang="en">What does 0.1 + 0.2 == 0.3 return?</prompt>
+    <answer correct="false">True</answer>
+    <answer correct="false">None</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">False</answer>
+    <explanation lang="en">Floats are stored in binary, so 0.1 + 0.2 is 0.30000000000000004. Compare floats with math.isclose.</explanation>
+  </question>
+  <question id="prog_python_109" level="3">
+    <prompt lang="en">After import json, what is json.dumps({"ok": True})?</prompt>
+    <answer correct="false">'{"ok": True}'</answer>
+    <answer correct="true">'{"ok": true}'</answer>
+    <answer correct="false">{'ok': True}</answer>
+    <answer correct="false">'ok=true'</answer>
+    <explanation lang="en">json.dumps turns Python objects into JSON text, where True becomes true and None becomes null.</explanation>
+  </question>
+  <question id="prog_python_110" level="3">
+    <prompt lang="en">With from collections import Counter, what is Counter("hello").most_common(1)?</prompt>
+    <answer correct="true">[('l', 2)]</answer>
+    <answer correct="false">[('h', 1)]</answer>
+    <answer correct="false">('l', 2)</answer>
+    <answer correct="false">{'l': 2}</answer>
+    <explanation lang="en">Counter counts each item. most_common(n) returns a list of the n most frequent (item, count) pairs.</explanation>
+  </question>
+  <question id="prog_python_111" level="3">
+    <prompt lang="en">d = defaultdict(list); d["a"].append(1). What is d["a"]?</prompt>
+    <answer correct="false">A KeyError</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">[1]</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="en">For a missing key, defaultdict calls list() to create the starting value, so append works at once.</explanation>
+  </question>
+  <question id="prog_python_112" level="3">
+    <prompt lang="en">What is {1, 2, 3} &amp; {2, 3, 4}?</prompt>
+    <answer correct="false">{1, 2, 3, 4}</answer>
+    <answer correct="false">{1, 4}</answer>
+    <answer correct="false">{1}</answer>
+    <answer correct="true">{2, 3}</answer>
+    <explanation lang="en">&amp; gives the intersection: the items found in both sets. The | operator gives the union.</explanation>
+  </question>
+  <question id="prog_python_113" level="3">
+    <prompt lang="en">What happens on d = {[1, 2]: "x"}?</prompt>
+    <answer correct="false">d gets the key (1, 2)</answer>
+    <answer correct="true">A TypeError: unhashable type</answer>
+    <answer correct="false">d gets two keys, 1 and 2</answer>
+    <answer correct="false">A KeyError</answer>
+    <explanation lang="en">Dict keys must be hashable. Lists can change, so they are not hashable. A tuple such as (1, 2) works.</explanation>
+  </question>
+  <question id="prog_python_114" level="3">
+    <prompt lang="en">def g(): yield 1; yield 2. What is list(g())?</prompt>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">[1]</answer>
+    <answer correct="false">[2]</answer>
+    <answer correct="false">A generator object</answer>
+    <explanation lang="en">Each yield produces one value. list() runs the generator to the end and collects 1 and 2.</explanation>
+  </question>
+  <question id="prog_python_115" level="3">
+    <prompt lang="en">What does writing @deco above def f(): mean?</prompt>
+    <answer correct="false">deco runs every time f returns</answer>
+    <answer correct="false">f is renamed to deco</answer>
+    <answer correct="true">f = deco(f), right after f is defined</answer>
+    <answer correct="false">f runs once when the module loads</answer>
+    <explanation lang="en">A decorator is a function that takes f and returns its replacement. @deco is short for f = deco(f).</explanation>
+  </question>
+  <question id="prog_python_116" level="3">
+    <prompt lang="en">Which two methods make an object usable in a with statement?</prompt>
+    <answer correct="false">__open__ and __close__</answer>
+    <answer correct="false">__init__ and __del__</answer>
+    <answer correct="false">__start__ and __stop__</answer>
+    <answer correct="true">__enter__ and __exit__</answer>
+    <explanation lang="en">with calls __enter__ at the start and __exit__ at the end, even when the block raises an exception.</explanation>
+  </question>
+  <question id="prog_python_117" level="3">
+    <prompt lang="en">What does an __init__.py file in a folder traditionally do?</prompt>
+    <answer correct="false">Lists the files to compile</answer>
+    <answer correct="true">Marks the folder as a regular package</answer>
+    <answer correct="false">Creates a virtual environment</answer>
+    <answer correct="false">Stores pip settings</answer>
+    <explanation lang="en">It makes the folder a regular package, and its code runs the first time the package is imported.</explanation>
+  </question>
+  <question id="prog_python_118" level="3">
+    <prompt lang="en">What can the body of a lambda contain?</prompt>
+    <answer correct="true">A single expression</answer>
+    <answer correct="false">Any number of statements</answer>
+    <answer correct="false">Only a return statement</answer>
+    <answer correct="false">Only one variable name</answer>
+    <explanation lang="en">A lambda body is one expression whose value is returned. Statements such as loops, try or assignments need def.</explanation>
+  </question>
+  <question id="prog_python_119" level="3">
+    <prompt lang="en">What does the walrus operator do in (n := len(a))?</prompt>
+    <answer correct="false">Compares two values</answer>
+    <answer correct="false">Declares a constant</answer>
+    <answer correct="true">Assigns a value inside an expression</answer>
+    <answer correct="false">Declares a variable's type</answer>
+    <explanation lang="en">The walrus operator, from Python 3.8, assigns a value and also returns it, as in while (line := f.readline()):.</explanation>
+  </question>
+  <question id="prog_python_120" level="3">
+    <prompt lang="en">In a match statement, what does case _: match?</prompt>
+    <answer correct="false">Only None</answer>
+    <answer correct="true">Any value not matched by an earlier case</answer>
+    <answer correct="false">Only an empty string</answer>
+    <answer correct="false">Only a variable named _</answer>
+    <explanation lang="en">_ is the wildcard pattern: it matches anything and binds no name, so it works like a default case.</explanation>
+  </question>
+  <question id="prog_python_121" level="4">
+    <prompt lang="en">fs = [lambda: i for i in range(3)]. What is [f() for f in fs]?</prompt>
+    <answer correct="false">[0, 1, 2]</answer>
+    <answer correct="false">[3, 3, 3]</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">[2, 2, 2]</answer>
+    <explanation lang="en">Closures look up i when they are called, not when created, and by then i is 2. Writing lambda i=i: i fixes it.</explanation>
+  </question>
+  <question id="prog_python_122" level="4">
+    <prompt lang="en">x = 1 at module level. def f(): print(x); x = 2. What does f() do?</prompt>
+    <answer correct="false">Prints 1</answer>
+    <answer correct="false">Prints 2</answer>
+    <answer correct="true">Raises UnboundLocalError</answer>
+    <answer correct="false">Raises TypeError</answer>
+    <explanation lang="en">The assignment makes x local in the whole function, so print(x) reads a local that has no value yet.</explanation>
+  </question>
+  <question id="prog_python_123" level="4">
+    <prompt lang="en">def f(a, /, b): ... Which call raises a TypeError?</prompt>
+    <answer correct="false">f(1, 2)</answer>
+    <answer correct="false">f(1, b=2)</answer>
+    <answer correct="false">f(*[1, 2])</answer>
+    <answer correct="true">f(a=1, b=2)</answer>
+    <explanation lang="en">Parameters before / are positional-only, so a cannot be passed by name. b can be passed either way.</explanation>
+  </question>
+  <question id="prog_python_124" level="4">
+    <prompt lang="en">a = [1]; b = a; a += [2]. What is b?</prompt>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">[1]</answer>
+    <answer correct="false">[2]</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">For lists, += extends the same list in place. a = a + [2] would build a new list and leave b as [1].</explanation>
+  </question>
+  <question id="prog_python_125" level="4">
+    <prompt lang="en">g = (x for x in [1, 2]); list(g). What does a second list(g) return?</prompt>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">A StopIteration error</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">[]</answer>
+    <explanation lang="en">A generator can be consumed only once. After it is exhausted, it yields nothing more.</explanation>
+  </question>
+  <question id="prog_python_126" level="4">
+    <prompt lang="en">Which statement about a list is true?</prompt>
+    <answer correct="false">It is an iterator with __next__</answer>
+    <answer correct="true">It is iterable but not an iterator</answer>
+    <answer correct="false">It cannot be passed to iter()</answer>
+    <answer correct="false">It is a kind of generator</answer>
+    <explanation lang="en">iter(a_list) returns a new list iterator each time. The list itself has __iter__ but no __next__.</explanation>
+  </question>
+  <question id="prog_python_127" level="4">
+    <prompt lang="en">def g(): yield from [1, 2]; yield 3. What is list(g())?</prompt>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">[[1, 2], 3]</answer>
+    <answer correct="false">[3]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <explanation lang="en">yield from passes on each value of the inner iterable one by one, and then the generator continues.</explanation>
+  </question>
+  <question id="prog_python_128" level="4">
+    <prompt lang="en">@a is written above @b, which is above def f(). What is f afterwards?</prompt>
+    <answer correct="false">b(a(f))</answer>
+    <answer correct="false">a(f) and b(f) separately</answer>
+    <answer correct="false">a(b)(f)</answer>
+    <answer correct="true">a(b(f))</answer>
+    <explanation lang="en">Decorators apply bottom-up: the one nearest def wraps f first, and the one above wraps that result.</explanation>
+  </question>
+  <question id="prog_python_129" level="4">
+    <prompt lang="en">What does @functools.wraps(func) do on a decorator's inner wrapper?</prompt>
+    <answer correct="false">Makes the wrapper run faster</answer>
+    <answer correct="false">Caches the wrapper's results</answer>
+    <answer correct="true">Copies func's name and docstring to it</answer>
+    <answer correct="false">Catches func's exceptions</answer>
+    <explanation lang="en">Without wraps, the decorated function would report the wrapper's __name__ and __doc__ instead of its own.</explanation>
+  </question>
+  <question id="prog_python_130" level="4">
+    <prompt lang="en">In a @contextlib.contextmanager function, which keyword marks where the with block runs?</prompt>
+    <answer correct="true">yield</answer>
+    <answer correct="false">return</answer>
+    <answer correct="false">await</answer>
+    <answer correct="false">pass</answer>
+    <explanation lang="en">Code before yield is the setup, the yielded value goes to as, and code after yield runs when the block ends.</explanation>
+  </question>
+  <question id="prog_python_131" level="4">
+    <prompt lang="en">Inside an except block, what does a bare raise statement do?</prompt>
+    <answer correct="false">Raises a new RuntimeError</answer>
+    <answer correct="false">Ends the program quietly</answer>
+    <answer correct="false">Causes a SyntaxError</answer>
+    <answer correct="true">Re-raises the exception being handled</answer>
+    <explanation lang="en">raise with no argument re-raises the current exception with its original traceback, for example after logging it.</explanation>
+  </question>
+  <question id="prog_python_132" level="4">
+    <prompt lang="en">Why does except Exception: not catch KeyboardInterrupt?</prompt>
+    <answer correct="false">The OS handles it first</answer>
+    <answer correct="true">It inherits from BaseException, not Exception</answer>
+    <answer correct="false">It is not an exception at all</answer>
+    <answer correct="false">It happens only in threads</answer>
+    <explanation lang="en">KeyboardInterrupt and SystemExit derive directly from BaseException, so Ctrl+C still stops the program.</explanation>
+  </question>
+  <question id="prog_python_133" level="4">
+    <prompt lang="en">class Shape(ABC) has an @abstractmethod area that is not implemented. What does Shape() do?</prompt>
+    <answer correct="false">Creates the object normally</answer>
+    <answer correct="false">Returns None</answer>
+    <answer correct="true">Raises a TypeError</answer>
+    <answer correct="false">Raises NotImplementedError</answer>
+    <explanation lang="en">A class with unimplemented abstract methods cannot be instantiated. A subclass must define area first.</explanation>
+  </question>
+  <question id="prog_python_134" level="4">
+    <prompt lang="en">Inside class Bank, self.__pin = 1 stores the value under which attribute name?</prompt>
+    <answer correct="false">__pin</answer>
+    <answer correct="false">_pin</answer>
+    <answer correct="true">_Bank__pin</answer>
+    <answer correct="false">Bank.pin</answer>
+    <explanation lang="en">Names with two leading underscores are mangled with the class name to avoid clashes in subclasses. It is not real privacy.</explanation>
+  </question>
+  <question id="prog_python_135" level="4">
+    <prompt lang="en">class C: items = []. a, b = C(), C(); a.items.append(1). What is b.items?</prompt>
+    <answer correct="true">[1]</answer>
+    <answer correct="false">[]</answer>
+    <answer correct="false">An AttributeError</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="en">items is a class attribute: one list shared by all instances. A separate list per object belongs in __init__.</explanation>
+  </question>
+  <question id="prog_python_136" level="4">
+    <prompt lang="en">What does @dataclass(frozen=True) do?</prompt>
+    <answer correct="false">Blocks subclassing of the class</answer>
+    <answer correct="true">Makes fields read-only after creation</answer>
+    <answer correct="false">Saves instances to disk</answer>
+    <answer correct="false">Allows only one instance</answer>
+    <explanation lang="en">Assigning to a field then raises FrozenInstanceError, and with the default eq=True the class also gets __hash__.</explanation>
+  </question>
+  <question id="prog_python_137" level="4">
+    <prompt lang="en">In a dataclass, how is a field given a new empty list as its default?</prompt>
+    <answer correct="false">tags: list = []</answer>
+    <answer correct="false">tags: list = list</answer>
+    <answer correct="false">tags = list()</answer>
+    <answer correct="true">tags: list = field(default_factory=list)</answer>
+    <explanation lang="en">dataclass rejects a plain [] default with ValueError. default_factory builds a fresh list for every instance.</explanation>
+  </question>
+  <question id="prog_python_138" level="4">
+    <prompt lang="en">print([obj]) shows obj using which of its methods?</prompt>
+    <answer correct="true">__repr__</answer>
+    <answer correct="false">__str__</answer>
+    <answer correct="false">__format__</answer>
+    <answer correct="false">__print__</answer>
+    <explanation lang="en">Containers show their items with repr(), even though print calls str() on the list itself.</explanation>
+  </question>
+  <question id="prog_python_139" level="4">
+    <prompt lang="en">What is True + True?</prompt>
+    <answer correct="false">True</answer>
+    <answer correct="false">"TrueTrue"</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">A TypeError</answer>
+    <explanation lang="en">bool is a subclass of int: in arithmetic, True acts as 1 and False as 0.</explanation>
+  </question>
+  <question id="prog_python_140" level="4">
+    <prompt lang="en">What does print(-2 ** 2) show?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">0.25</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">-4</answer>
+    <explanation lang="en">** binds more tightly than the unary minus, so 2 ** 2 = 4 is computed first and then negated.</explanation>
+  </question>
+  <question id="prog_python_141" level="4">
+    <prompt lang="en">What does round(2.5) return?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">2.5</answer>
+    <answer correct="false">3.0</answer>
+    <explanation lang="en">round sends exact halves to the nearest even number (banker's rounding), so 2.5 gives 2 and 3.5 gives 4.</explanation>
+  </question>
+  <question id="prog_python_142" level="4">
+    <prompt lang="en">a and b both hold the int 1000. Is a is b guaranteed to be True?</prompt>
+    <answer correct="true">No, it is an implementation detail</answer>
+    <answer correct="false">Yes, equal ints are always one object</answer>
+    <answer correct="false">Yes, for any number under 10,000</answer>
+    <answer correct="false">No, is always gives False for ints</answer>
+    <explanation lang="en">Whether equal ints are the same object is an implementation detail that can vary. Always compare numbers with ==.</explanation>
+  </question>
+  <question id="prog_python_143" level="4">
+    <prompt lang="en">x = 5. What is f"{x=}"?</prompt>
+    <answer correct="false">"5"</answer>
+    <answer correct="false">"x"</answer>
+    <answer correct="true">"x=5"</answer>
+    <answer correct="false">"True"</answer>
+    <explanation lang="en">The = specifier, added in Python 3.8, shows the expression's text followed by its value, which helps debugging.</explanation>
+  </question>
+  <question id="prog_python_144" level="4">
+    <prompt lang="en">a = [1, 2, 3]; a[1:2] = [7, 8, 9]. What is a?</prompt>
+    <answer correct="false">[1, [7, 8, 9], 3]</answer>
+    <answer correct="true">[1, 7, 8, 9, 3]</answer>
+    <answer correct="false">[1, 7, 3]</answer>
+    <answer correct="false">A ValueError</answer>
+    <explanation lang="en">Assigning to a slice replaces that part of the list with the new items, and the list can grow or shrink.</explanation>
+  </question>
+  <question id="prog_python_145" level="4">
+    <prompt lang="en">What is list(zip(*[[1, 2], [3, 4]]))?</prompt>
+    <answer correct="false">[(1, 2), (3, 4)]</answer>
+    <answer correct="false">[1, 2, 3, 4]</answer>
+    <answer correct="false">[[1, 3], [2, 4]]</answer>
+    <answer correct="true">[(1, 3), (2, 4)]</answer>
+    <explanation lang="en">* unpacks the rows into separate arguments, and zip pairs their columns, which transposes the matrix.</explanation>
+  </question>
+  <question id="prog_python_146" level="4">
+    <prompt lang="en">With from itertools import combinations, what is len(list(combinations("abcd", 2)))?</prompt>
+    <answer correct="true">6</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">16</answer>
+    <explanation lang="en">combinations picks unordered pairs with no repeats: 4 * 3 / 2 = 6. permutations would give 12 ordered pairs.</explanation>
+  </question>
+  <question id="prog_python_147" level="4">
+    <prompt lang="en">Why use collections.deque instead of a list for a FIFO queue?</prompt>
+    <answer correct="false">It keeps items sorted</answer>
+    <answer correct="false">It removes duplicates</answer>
+    <answer correct="true">It adds and removes at both ends in O(1)</answer>
+    <answer correct="false">It uses no memory for items</answer>
+    <explanation lang="en">deque.popleft() is O(1), while list.pop(0) must shift every remaining item, which is O(n).</explanation>
+  </question>
+  <question id="prog_python_148" level="4">
+    <prompt lang="en">What does the @functools.lru_cache decorator do?</prompt>
+    <answer correct="false">Limits how often a function may run</answer>
+    <answer correct="true">Remembers results for repeated arguments</answer>
+    <answer correct="false">Runs the function in a thread</answer>
+    <answer correct="false">Logs every call</answer>
+    <explanation lang="en">lru_cache stores results by argument, so a repeated call returns at once. The arguments must be hashable.</explanation>
+  </question>
+  <question id="prog_python_149" level="4">
+    <prompt lang="en">Why must pickle.load never be used on data from an untrusted source?</prompt>
+    <answer correct="false">It is too slow for big files</answer>
+    <answer correct="false">It can only read text</answer>
+    <answer correct="false">It deletes the file after reading</answer>
+    <answer correct="true">Unpickling can run arbitrary code</answer>
+    <explanation lang="en">A pickle can tell Python to call any function while loading. For untrusted data, use a safe format like JSON.</explanation>
+  </question>
+  <question id="prog_python_150" level="4">
+    <prompt lang="en">In the default CPython build, why don't threads speed up CPU-bound Python code?</prompt>
+    <answer correct="true">The GIL runs one thread's bytecode at a time</answer>
+    <answer correct="false">Threads cannot share memory</answer>
+    <answer correct="false">Python threads are not real OS threads</answer>
+    <answer correct="false">The OS limits Python to one core</answer>
+    <explanation lang="en">The Global Interpreter Lock lets only one thread run Python bytecode at a time. For CPU-bound work, use processes.</explanation>
+  </question>
+  <question id="prog_python_151" level="4">
+    <prompt lang="en">In standard CPython, for which kind of work do threads help most?</prompt>
+    <answer correct="false">Heavy number crunching</answer>
+    <answer correct="false">Lowering memory use</answer>
+    <answer correct="true">Waiting on I/O, such as network calls</answer>
+    <answer correct="false">Making one loop run faster</answer>
+    <explanation lang="en">A thread that waits for I/O releases the GIL, so other threads can run in the meantime.</explanation>
+  </question>
+  <question id="prog_python_152" level="4">
+    <prompt lang="en">Why can multiprocessing speed up CPU-bound Python code?</prompt>
+    <answer correct="true">Each process has its own interpreter and GIL</answer>
+    <answer correct="false">It removes the GIL from the main process</answer>
+    <answer correct="false">It compiles the code to C</answer>
+    <answer correct="false">Its processes share all variables</answer>
+    <explanation lang="en">Separate processes run in parallel on several cores. The cost is that data must be copied between them.</explanation>
+  </question>
+  <question id="prog_python_153" level="4">
+    <prompt lang="en">async def f(): return 1. What does calling f() without await give?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">A coroutine object</answer>
+    <answer correct="false">None</answer>
+    <answer correct="false">A finished Future</answer>
+    <explanation lang="en">Calling an async function only creates a coroutine. It runs when awaited or scheduled, for example by asyncio.run.</explanation>
+  </question>
+  <question id="prog_python_154" level="4">
+    <prompt lang="en">What does await asyncio.gather(a(), b()) do?</prompt>
+    <answer correct="false">Runs a() to the end, then b()</answer>
+    <answer correct="false">Runs a() and b() in two processes</answer>
+    <answer correct="false">Returns only the first result</answer>
+    <answer correct="true">Runs both concurrently, returns both results</answer>
+    <explanation lang="en">gather schedules the coroutines together and returns a list of their results in the order they were passed.</explanation>
+  </question>
+  <question id="prog_python_155" level="4">
+    <prompt lang="en">A module is imported twice in one program. How often does its top-level code run?</prompt>
+    <answer correct="true">Once</answer>
+    <answer correct="false">Twice</answer>
+    <answer correct="false">Each time one of its names is used</answer>
+    <answer correct="false">Never</answer>
+    <explanation lang="en">The first import runs the module and caches it in sys.modules. Later imports reuse that cached module.</explanation>
+  </question>
+  <question id="prog_python_156" level="4">
+    <prompt lang="en">In which order does PEP 8 group import statements?</prompt>
+    <answer correct="false">Local, third-party, standard library</answer>
+    <answer correct="false">Alphabetically, with no groups</answer>
+    <answer correct="true">Standard library, third-party, local</answer>
+    <answer correct="false">Third-party, standard library, local</answer>
+    <explanation lang="en">PEP 8 puts imports at the top of the file in three groups, with a blank line between the groups.</explanation>
+  </question>
+  <question id="prog_python_157" level="4">
+    <prompt lang="en">What does the Python idiom EAFP recommend?</prompt>
+    <answer correct="false">Check every condition before acting</answer>
+    <answer correct="true">Just try the action and handle the exception</answer>
+    <answer correct="false">Exit as fast as possible on errors</answer>
+    <answer correct="false">Avoid exceptions in production code</answer>
+    <explanation lang="en">EAFP means "Easier to Ask Forgiveness than Permission": use try / except instead of many if checks up front.</explanation>
+  </question>
+  <question id="prog_python_158" level="4">
+    <prompt lang="en">When does the else block of a for loop run?</prompt>
+    <answer correct="false">When the loop body raises an error</answer>
+    <answer correct="false">Only when the iterable is empty</answer>
+    <answer correct="false">After every iteration</answer>
+    <answer correct="true">When the loop ends without break</answer>
+    <explanation lang="en">else runs if the loop finished normally. A break skips it, which suits search loops that may find nothing.</explanation>
+  </question>
+  <question id="prog_python_159" level="4">
+    <prompt lang="en">How does asyncio run many tasks at once?</prompt>
+    <answer correct="true">One thread switches tasks at each await</answer>
+    <answer correct="false">It starts one thread per task</answer>
+    <answer correct="false">It starts one process per task</answer>
+    <answer correct="false">It runs tasks on the GPU</answer>
+    <explanation lang="en">The event loop runs in a single thread, and tasks hand control back to it at await points. This is cooperative multitasking.</explanation>
+  </question>
+  <question id="prog_python_160" level="4">
+    <prompt lang="en">What is a pyproject.toml file for?</prompt>
+    <answer correct="false">Listing packages installed on the computer</answer>
+    <answer correct="false">Holding a virtual environment</answer>
+    <answer correct="true">Project metadata, build and tool settings</answer>
+    <answer correct="false">Python's global settings</answer>
+    <explanation lang="en">Standardized by PEP 518 and PEP 621, it declares how to build the project, its dependencies and tool settings.</explanation>
+  </question>
+  <question id="prog_python_161" level="5">
+    <prompt lang="en">A function's try block runs return 1 and its finally block runs return 2. What is returned?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">(1, 2)</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="en">finally runs after the return value is set, and its own return replaces it. Python 3.14 and later warn about this.</explanation>
+  </question>
+  <question id="prog_python_162" level="5">
+    <prompt lang="en">What does raise ValueError() from err set on the new exception?</prompt>
+    <answer correct="false">Its message to str(err)</answer>
+    <answer correct="false">Its __traceback__ to err</answer>
+    <answer correct="false">Its __context__ to None</answer>
+    <answer correct="true">Its __cause__ to err</answer>
+    <explanation lang="en">from sets __cause__, and the traceback says the first exception was the direct cause of the new one.</explanation>
+  </question>
+  <question id="prog_python_163" level="5">
+    <prompt lang="en">Inside an except block, what does raise NewError() from None do?</prompt>
+    <answer correct="true">Hides the original error from the traceback</answer>
+    <answer correct="false">Raises nothing</answer>
+    <answer correct="false">Raises the original error instead</answer>
+    <answer correct="false">Clears all exception handlers</answer>
+    <explanation lang="en">from None sets __suppress_context__, so the "During handling of the above exception" part is not shown.</explanation>
+  </question>
+  <question id="prog_python_164" level="5">
+    <prompt lang="en">What does except*, added in Python 3.11, handle?</prompt>
+    <answer correct="false">Every exception type at once</answer>
+    <answer correct="false">Exceptions from all threads</answer>
+    <answer correct="true">Matching parts of an ExceptionGroup</answer>
+    <answer correct="false">Only exceptions from async code</answer>
+    <explanation lang="en">An ExceptionGroup bundles several exceptions. Each except* clause handles the ones that match its type.</explanation>
+  </question>
+  <question id="prog_python_165" level="5">
+    <prompt lang="en">What happens when a context manager's __exit__ returns True after an exception in the block?</prompt>
+    <answer correct="false">The exception is raised twice</answer>
+    <answer correct="false">The with block runs again</answer>
+    <answer correct="false">The program exits</answer>
+    <answer correct="true">The exception is suppressed</answer>
+    <explanation lang="en">A true value from __exit__ tells Python the exception was handled, so the code after the with block continues.</explanation>
+  </question>
+  <question id="prog_python_166" level="5">
+    <prompt lang="en">What happens to assert statements when Python runs with the -O flag?</prompt>
+    <answer correct="false">They turn into warnings</answer>
+    <answer correct="true">They are removed and never run</answer>
+    <answer correct="false">They run twice</answer>
+    <answer correct="false">They print instead of raising</answer>
+    <explanation lang="en">-O sets __debug__ to False and strips asserts, so assert must never be used to check user input.</explanation>
+  </question>
+  <question id="prog_python_167" level="5">
+    <prompt lang="en">class X(A, B), class Y(B, A), then class Z(X, Y). What happens?</prompt>
+    <answer correct="true">TypeError: no consistent MRO</answer>
+    <answer correct="false">Z's MRO is Z, X, Y, A, B</answer>
+    <answer correct="false">Z's MRO is Z, X, A, Y, B</answer>
+    <answer correct="false">Python silently picks A first</answer>
+    <explanation lang="en">X needs A before B, and Y needs B before A. C3 linearization cannot satisfy both, so creating Z fails.</explanation>
+  </question>
+  <question id="prog_python_168" level="5">
+    <prompt lang="en">class D(B, C), and B and C both subclass A. For a D object, what does super().m() in B.m call?</prompt>
+    <answer correct="false">A.m</answer>
+    <answer correct="false">B.m again</answer>
+    <answer correct="true">C.m</answer>
+    <answer correct="false">object.m</answer>
+    <explanation lang="en">super() follows the MRO of type(self), which is D, B, C, A. The class after B there is C, not B's parent A.</explanation>
+  </question>
+  <question id="prog_python_169" level="5">
+    <prompt lang="en">A class defines __eq__ but not __hash__. What happens when one of its objects is put in a set?</prompt>
+    <answer correct="false">It hashes by id() as usual</answer>
+    <answer correct="false">It hashes using __eq__</answer>
+    <answer correct="false">It works but prints a warning</answer>
+    <answer correct="true">TypeError: unhashable type</answer>
+    <explanation lang="en">Defining __eq__ sets __hash__ to None, so the objects are unhashable until __hash__ is defined too.</explanation>
+  </question>
+  <question id="prog_python_170" level="5">
+    <prompt lang="en">What does defining __slots__ = ("x",) in a class do?</prompt>
+    <answer correct="false">Makes x a read-only property</answer>
+    <answer correct="true">Allows only x as an attribute, saving memory</answer>
+    <answer correct="false">Speeds up method calls only</answer>
+    <answer correct="false">Creates a setter for x</answer>
+    <explanation lang="en">Instances get fixed slots and no __dict__, so they use less memory and reject other attributes with AttributeError.</explanation>
+  </question>
+  <question id="prog_python_171" level="5">
+    <prompt lang="en">How does __new__ differ from __init__?</prompt>
+    <answer correct="true">__new__ creates it, __init__ sets it up</answer>
+    <answer correct="false">__new__ runs after __init__</answer>
+    <answer correct="false">They are two names for one method</answer>
+    <answer correct="false">__new__ exists only in dataclasses</answer>
+    <explanation lang="en">__new__ is a static method that builds and returns the instance. It matters for immutable types and singletons.</explanation>
+  </question>
+  <question id="prog_python_172" level="5">
+    <prompt lang="en">What happens when a class's __init__ returns 5?</prompt>
+    <answer correct="false">The new object becomes 5</answer>
+    <answer correct="false">The 5 is silently ignored</answer>
+    <answer correct="false">A SyntaxError at definition</answer>
+    <answer correct="true">A TypeError when an object is created</answer>
+    <explanation lang="en">__init__ must return None. Python checks this every time an object is created and raises TypeError otherwise.</explanation>
+  </question>
+  <question id="prog_python_173" level="5">
+    <prompt lang="en">Which value should __add__ return for an unsupported operand so Python tries the other side?</prompt>
+    <answer correct="false">None</answer>
+    <answer correct="false">False</answer>
+    <answer correct="true">NotImplemented</answer>
+    <answer correct="false">NotImplementedError</answer>
+    <explanation lang="en">Returning NotImplemented lets Python try the other operand's __radd__, and raise TypeError if that fails too.</explanation>
+  </question>
+  <question id="prog_python_174" level="5">
+    <prompt lang="en">property, classmethod and staticmethod are all built on which protocol?</prompt>
+    <answer correct="false">The iterator protocol</answer>
+    <answer correct="true">The descriptor protocol</answer>
+    <answer correct="false">The buffer protocol</answer>
+    <answer correct="false">The context manager protocol</answer>
+    <explanation lang="en">A descriptor is a class attribute with __get__ (and maybe __set__ or __delete__) that controls attribute access.</explanation>
+  </question>
+  <question id="prog_python_175" level="5">
+    <prompt lang="en">What does type(int) return?</prompt>
+    <answer correct="true">&lt;class 'type'&gt;</answer>
+    <answer correct="false">&lt;class 'int'&gt;</answer>
+    <answer correct="false">&lt;class 'object'&gt;</answer>
+    <answer correct="false">&lt;class 'class'&gt;</answer>
+    <explanation lang="en">Classes are objects too. The class of a class is its metaclass, and the default metaclass is type.</explanation>
+  </question>
+  <question id="prog_python_176" level="5">
+    <prompt lang="en">What is {True: "a", 1: "b"}?</prompt>
+    <answer correct="false">{True: 'a', 1: 'b'}</answer>
+    <answer correct="false">{1: 'b'}</answer>
+    <answer correct="false">{True: 'a'}</answer>
+    <answer correct="true">{True: 'b'}</answer>
+    <explanation lang="en">True == 1 and both hash the same, so they are one key. The first key object stays and the last value wins.</explanation>
+  </question>
+  <question id="prog_python_177" level="5">
+    <prompt lang="en">t = ([1],). What happens on t[0] += [2]?</prompt>
+    <answer correct="true">TypeError, but t[0] is now [1, 2]</answer>
+    <answer correct="false">TypeError, and t is unchanged</answer>
+    <answer correct="false">t[0] becomes [1, 2] with no error</answer>
+    <answer correct="false">A SyntaxError</answer>
+    <explanation lang="en">+= first extends the list in place, then tries to store it back into the tuple, and that assignment fails.</explanation>
+  </question>
+  <question id="prog_python_178" level="5">
+    <prompt lang="en">d = dict.fromkeys(["a", "b"], []); d["a"].append(1). What is d["b"]?</prompt>
+    <answer correct="false">[]</answer>
+    <answer correct="false">A KeyError</answer>
+    <answer correct="true">[1]</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="en">fromkeys uses the same list object as the value of every key. Use {k: [] for k in keys} for separate lists.</explanation>
+  </question>
+  <question id="prog_python_179" level="5">
+    <prompt lang="en">def gen(): x = yield 1; yield x * 10. After g = gen(); next(g), what is g.send(5)?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">50</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">send(5) resumes the paused yield, which evaluates to 5. So x is 5, and the next yield gives 50.</explanation>
+  </question>
+  <question id="prog_python_180" level="5">
+    <prompt lang="en">A generator function runs return 7 after its last yield. Where does the 7 go?</prompt>
+    <answer correct="true">Into StopIteration.value</answer>
+    <answer correct="false">It is yielded as a last item</answer>
+    <answer correct="false">Into the generator's __dict__</answer>
+    <answer correct="false">It raises a TypeError</answer>
+    <explanation lang="en">return ends the generator and stores its value in StopIteration.value. A yield from expression returns that value.</explanation>
+  </question>
+  <question id="prog_python_181" level="5">
+    <prompt lang="en">@retry(3) is placed above def f(). What must retry(3) return?</prompt>
+    <answer correct="false">The number 3</answer>
+    <answer correct="false">The final wrapped f</answer>
+    <answer correct="false">A class</answer>
+    <answer correct="true">A decorator that takes f</answer>
+    <explanation lang="en">Python first calls retry(3), then applies its result to f. So a decorator with arguments needs three levels of functions.</explanation>
+  </question>
+  <question id="prog_python_182" level="5">
+    <prompt lang="en">With from itertools import groupby, what is [k for k, _ in groupby("aabaa")]?</prompt>
+    <answer correct="false">['a', 'b']</answer>
+    <answer correct="true">['a', 'b', 'a']</answer>
+    <answer correct="false">['b', 'a']</answer>
+    <answer correct="false">['a', 'a', 'b', 'a', 'a']</answer>
+    <explanation lang="en">groupby groups only runs of equal neighbors, so the data is usually sorted first to get one group per key.</explanation>
+  </question>
+  <question id="prog_python_183" level="5">
+    <prompt lang="en">In Python 3.12+, what is list(itertools.batched("abcde", 2))?</prompt>
+    <answer correct="false">[('a', 'b'), ('c', 'd')]</answer>
+    <answer correct="false">['ab', 'cd', 'e']</answer>
+    <answer correct="true">[('a', 'b'), ('c', 'd'), ('e',)]</answer>
+    <answer correct="false">[('a', 'c', 'e'), ('b', 'd')]</answer>
+    <explanation lang="en">batched, new in 3.12, splits an iterable into tuples of n items. The last tuple may be shorter.</explanation>
+  </question>
+  <question id="prog_python_184" level="5">
+    <prompt lang="en">Which Python 3.12 syntax declares a generic function?</prompt>
+    <answer correct="true">def first[T](xs: list[T]) -&gt; T:</answer>
+    <answer correct="false">def first&lt;T&gt;(xs: list&lt;T&gt;) -&gt; T:</answer>
+    <answer correct="false">generic T: def first(xs) -&gt; T:</answer>
+    <answer correct="false">def first(xs: list[T]) with T:</answer>
+    <explanation lang="en">PEP 695 lets type parameters go in square brackets after the function name, with no TypeVar import needed.</explanation>
+  </question>
+  <question id="prog_python_185" level="5">
+    <prompt lang="en">What does type Point = tuple[float, float] do in Python 3.12+?</prompt>
+    <answer correct="false">Calls the type() function</answer>
+    <answer correct="false">Creates a new class Point</answer>
+    <answer correct="false">Checks a value's type</answer>
+    <answer correct="true">Creates a type alias named Point</answer>
+    <explanation lang="en">The type statement from PEP 695 creates a lazily evaluated TypeAliasType, which type checkers treat as an alias.</explanation>
+  </question>
+  <question id="prog_python_186" level="5">
+    <prompt lang="en">What does a class based on typing.Protocol let a type checker do?</prompt>
+    <answer correct="false">Enforce types at run time</answer>
+    <answer correct="false">Handle network protocols</answer>
+    <answer correct="true">Match types by methods, not inheritance</answer>
+    <answer correct="false">Make method calls faster</answer>
+    <explanation lang="en">Protocol enables structural typing: any class with the right methods fits, even without inheriting from it.</explanation>
+  </question>
+  <question id="prog_python_187" level="5">
+    <prompt lang="en">What does the optional free-threaded build of CPython, introduced in 3.13, remove?</prompt>
+    <answer correct="false">The garbage collector</answer>
+    <answer correct="true">The GIL</answer>
+    <answer correct="false">Reference counting</answer>
+    <answer correct="false">The threading module</answer>
+    <explanation lang="en">PEP 703 made a build without the Global Interpreter Lock, so threads can run Python code on several cores at once.</explanation>
+  </question>
+  <question id="prog_python_188" level="5">
+    <prompt lang="en">Several threads run count += 1 on a shared int. Is the final total guaranteed correct?</prompt>
+    <answer correct="false">Yes, the GIL makes it atomic</answer>
+    <answer correct="false">Yes, because ints are immutable</answer>
+    <answer correct="false">No, ints cannot be shared by threads</answer>
+    <answer correct="true">No, the read, add and write can interleave</answer>
+    <explanation lang="en">count += 1 is several bytecode steps, and a thread switch between them can lose an update. Guard it with a Lock.</explanation>
+  </question>
+  <question id="prog_python_189" level="5">
+    <prompt lang="en">With the spawn start method, why does multiprocessing code need if __name__ == "__main__":?</prompt>
+    <answer correct="true">Child processes import the main module again</answer>
+    <answer correct="false">It makes the processes faster</answer>
+    <answer correct="false">It turns off the GIL</answer>
+    <answer correct="false">It is required only on Linux</answer>
+    <explanation lang="en">spawn, the default on Windows and macOS, re-imports the script in every child. Unguarded code would start processes again.</explanation>
+  </question>
+  <question id="prog_python_190" level="5">
+    <prompt lang="en">How does multiprocessing pass arguments to a worker process?</prompt>
+    <answer correct="false">It shares the same objects in memory</answer>
+    <answer correct="false">It sends only the variable names</answer>
+    <answer correct="false">It converts them to JSON</answer>
+    <answer correct="true">It pickles them and sends a copy</answer>
+    <explanation lang="en">Processes have separate memory, so arguments and results are pickled. Changes in the child do not reach the parent.</explanation>
+  </question>
+  <question id="prog_python_191" level="5">
+    <prompt lang="en">What happens when a coroutine calls time.sleep(5) inside a running asyncio event loop?</prompt>
+    <answer correct="false">Only that task waits</answer>
+    <answer correct="false">It raises an error</answer>
+    <answer correct="true">The whole event loop freezes for 5 seconds</answer>
+    <answer correct="false">Python turns it into asyncio.sleep</answer>
+    <explanation lang="en">time.sleep blocks the thread that runs the loop, so no other task can run. Use await asyncio.sleep(5) instead.</explanation>
+  </question>
+  <question id="prog_python_192" level="5">
+    <prompt lang="en">What does asyncio.create_task(coro()) do?</prompt>
+    <answer correct="false">Runs coro in a new thread</answer>
+    <answer correct="true">Schedules it to run concurrently on the loop</answer>
+    <answer correct="false">Runs coro to the end right away</answer>
+    <answer correct="false">Starts a new process</answer>
+    <explanation lang="en">The task starts running at the next await point. Keep a reference to it, or it may be garbage collected mid-run.</explanation>
+  </question>
+  <question id="prog_python_193" level="5">
+    <prompt lang="en">In an asyncio.TaskGroup (3.11+), what happens when one task fails?</prompt>
+    <answer correct="false">The failure is ignored</answer>
+    <answer correct="false">The failed task is retried</answer>
+    <answer correct="false">The event loop stops</answer>
+    <answer correct="true">Others are cancelled, ExceptionGroup raised</answer>
+    <explanation lang="en">TaskGroup cancels the remaining tasks and, on leaving async with, raises the errors together in an ExceptionGroup.</explanation>
+  </question>
+  <question id="prog_python_194" level="5">
+    <prompt lang="en">Which methods must an object have to be looped over with async for?</prompt>
+    <answer correct="false">__iter__ and __next__</answer>
+    <answer correct="false">Only __await__</answer>
+    <answer correct="true">__aiter__ and __anext__</answer>
+    <answer correct="false">__aenter__ and __aexit__</answer>
+    <explanation lang="en">async for calls __aiter__ once, then awaits __anext__ until it raises StopAsyncIteration.</explanation>
+  </question>
+  <question id="prog_python_195" level="5">
+    <prompt lang="en">How does CPython free most objects that are no longer used?</prompt>
+    <answer correct="false">Only by a periodic garbage collector</answer>
+    <answer correct="true">By reference counting, plus a cycle collector</answer>
+    <answer correct="false">Only when the program exits</answer>
+    <answer correct="false">Only when the code calls del</answer>
+    <explanation lang="en">An object is freed as soon as its reference count drops to 0. The gc module finds reference cycles that counting misses.</explanation>
+  </question>
+  <question id="prog_python_196" level="5">
+    <prompt lang="en">What is the weakref module mainly used for?</prompt>
+    <answer correct="false">Make deep copies of objects</answer>
+    <answer correct="false">Lock objects between threads</answer>
+    <answer correct="true">Refer to an object without keeping it alive</answer>
+    <answer correct="false">Make objects immutable</answer>
+    <explanation lang="en">A weak reference does not raise the reference count, so the object can still be freed. This suits caches.</explanation>
+  </question>
+  <question id="prog_python_197" level="5">
+    <prompt lang="en">What does python -m mypkg run when mypkg is a package?</prompt>
+    <answer correct="false">Only mypkg/__init__.py</answer>
+    <answer correct="false">mypkg/main.py</answer>
+    <answer correct="false">Every module in mypkg</answer>
+    <answer correct="true">mypkg/__main__.py</answer>
+    <explanation lang="en">-m imports the package, which runs __init__.py, and then executes its __main__.py as the main program.</explanation>
+  </question>
+  <question id="prog_python_198" level="5">
+    <prompt lang="en">How does @functools.cached_property differ from @property?</prompt>
+    <answer correct="true">It computes once per instance, then reuses it</answer>
+    <answer correct="false">It caches one value for all instances</answer>
+    <answer correct="false">It is computed when the class is created</answer>
+    <answer correct="false">It cannot be read from outside</answer>
+    <explanation lang="en">The first access runs the method and stores the result in the instance's __dict__. Later reads skip the method.</explanation>
+  </question>
+  <question id="prog_python_199" level="5">
+    <prompt lang="en">A class has __getitem__ but no __iter__. Can a for loop iterate over its objects?</prompt>
+    <answer correct="false">No, it raises a TypeError</answer>
+    <answer correct="false">Only if it also has __len__</answer>
+    <answer correct="true">Yes, with 0, 1, 2... until IndexError</answer>
+    <answer correct="false">Only for subclasses of list</answer>
+    <explanation lang="en">When __iter__ is missing, iter() falls back to the old sequence protocol and calls __getitem__ with rising indexes.</explanation>
+  </question>
+  <question id="prog_python_200" level="5">
+    <prompt lang="en">In Python 3, x was never defined. After [x for x in range(3)], what does print(x) do?</prompt>
+    <answer correct="false">Prints 2</answer>
+    <answer correct="true">Raises NameError</answer>
+    <answer correct="false">Prints 3</answer>
+    <answer correct="false">Prints [0, 1, 2]</answer>
+    <explanation lang="en">A comprehension has its own scope, so its loop variable does not leak out, unlike the variable of a for loop.</explanation>
+  </question>
+</question-bank>

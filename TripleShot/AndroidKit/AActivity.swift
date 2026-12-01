@@ -2268,10 +2268,35 @@ final class KitDecorView: AFrameLayout {
         }
     }
 
-    /// A fraction as aapt2 stores it (TypedValue complex: 23-bit mantissa, radix 0p23) and complexToFloat reads it.
+    /// A fraction resource ("95%"; `value` is 0.95) as aapt2 compiles it and TypedValue.complexToFloat reads it back.
+    /// ResTable::stringToFloat parses the percent with strtof, multiplies it by the Float 1.0f / 100, stores
+    /// bits = (uint64_t)(f * (1 << 23) + .5f) with the radix that fits (0p23 below 1) as a 24-bit mantissa, and
+    /// complexToFloat returns mantissa / 2^(23 - shift). The percent is recovered first because 80 % is
+    /// 80f * 0.01f = 0.79999995 (mantissa 0x666666 in the APK), not the encoding of the Float nearest 0.8 (0x666667).
     static func complexFraction(_ value: Float) -> Float {
-        let bits = UInt64(value * Float(1 << 23) + 0.5)
-        let mantissa = bits & 0xFFFFFF
-        return Float(mantissa) / Float(1 << 23)
+        guard value.isFinite, value.magnitude < 1_000_000 else { return value }
+        // The percent as written in the XML (up to four decimals), then f *= scale in Float.
+        let percent = Float((Double(value) * 1_000_000).rounded() / 10_000)
+        var f = percent * (Float(1) / 100)
+        let neg = f < 0
+        if neg {
+            f = -f
+        }
+        let bits = UInt64(f * Float(1 << 23) + 0.5)
+        let shift: UInt64
+        if bits & 0x7F_FFFF == 0 {
+            shift = 23 // COMPLEX_RADIX_23p0: no fraction
+        } else if bits & 0xFFFF_FFFF_FF80_0000 == 0 {
+            shift = 0 // COMPLEX_RADIX_0p23
+        } else if bits & 0xFFFF_FFFF_8000_0000 == 0 {
+            shift = 8 // COMPLEX_RADIX_8p15
+        } else if bits & 0xFFFF_FF80_0000_0000 == 0 {
+            shift = 16 // COMPLEX_RADIX_16p7
+        } else {
+            shift = 23 // COMPLEX_RADIX_23p0
+        }
+        let mantissa = (bits >> shift) & 0xFF_FFFF
+        let result = Float(mantissa) / Float(UInt64(1) << (23 - shift))
+        return neg ? -result : result
     }
 }

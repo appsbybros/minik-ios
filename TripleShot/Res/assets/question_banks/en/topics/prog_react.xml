@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_react_001" level="1">
+    <prompt lang="en">What is React?</prompt>
+    <answer correct="false">A database for web apps</answer>
+    <answer correct="false">A CSS library for styling pages</answer>
+    <answer correct="true">A JavaScript library for building UIs</answer>
+    <answer correct="false">A new language that replaces JavaScript</answer>
+    <explanation lang="en">React is a JavaScript library for building user interfaces out of reusable components.</explanation>
+  </question>
+  <question id="prog_react_002" level="1">
+    <prompt lang="en">What is a component in React?</prompt>
+    <answer correct="false">A CSS class that styles a page</answer>
+    <answer correct="true">A reusable piece of UI, usually a function</answer>
+    <answer correct="false">A config file that stores the app's settings</answer>
+    <answer correct="false">A server that sends HTML</answer>
+    <explanation lang="en">A component is a reusable piece of UI. Today it is usually a JavaScript function that returns JSX.</explanation>
+  </question>
+  <question id="prog_react_003" level="1">
+    <prompt lang="en">What is JSX?</prompt>
+    <answer correct="false">A new browser built for React</answer>
+    <answer correct="true">Syntax for writing markup in JavaScript</answer>
+    <answer correct="false">A JSON format for a React app's settings</answer>
+    <answer correct="false">A CSS preprocessor</answer>
+    <explanation lang="en">JSX is a syntax extension that lets you write HTML-like markup inside JavaScript files.</explanation>
+  </question>
+  <question id="prog_react_004" level="1">
+    <prompt lang="en">In JSX, which attribute sets a CSS class on an element?</prompt>
+    <answer correct="false">class</answer>
+    <answer correct="true">className</answer>
+    <answer correct="false">cssClass</answer>
+    <answer correct="false">styleName</answer>
+    <explanation lang="en">class is a reserved word in JavaScript, so JSX uses className, like the DOM property of the same name.</explanation>
+  </question>
+  <question id="prog_react_005" level="1">
+    <prompt lang="en">How do you put a JavaScript expression inside JSX?</prompt>
+    <answer correct="false">Inside double quotes " "</answer>
+    <answer correct="false">Inside &lt;% %&gt;</answer>
+    <answer correct="false">Inside square brackets [ ]</answer>
+    <answer correct="true">Inside curly braces { }</answer>
+    <explanation lang="en">Curly braces switch from markup back to JavaScript, for example &lt;h1&gt;{user.name}&lt;/h1&gt;.</explanation>
+  </question>
+  <question id="prog_react_006" level="1">
+    <prompt lang="en">How must the name of your own component start when you use it in JSX?</prompt>
+    <answer correct="true">With a capital letter, like &lt;Header /&gt;</answer>
+    <answer correct="false">With a lowercase letter, like &lt;header /&gt;</answer>
+    <answer correct="false">With the word use, like &lt;useHeader /&gt;</answer>
+    <answer correct="false">With an underscore, like &lt;_header /&gt;</answer>
+    <explanation lang="en">JSX treats lowercase tags as built-in HTML elements, so your own components must start with a capital letter.</explanation>
+  </question>
+  <question id="prog_react_007" level="1">
+    <prompt lang="en">Why does this fail? return &lt;h1&gt;Hi&lt;/h1&gt;&lt;p&gt;Bye&lt;/p&gt;;</prompt>
+    <answer correct="false">A &lt;p&gt; may never come right after an &lt;h1&gt;</answer>
+    <answer correct="false">The text needs quotes</answer>
+    <answer correct="true">JSX must return a single root element</answer>
+    <answer correct="false">&lt;h1&gt; must be self-closing</answer>
+    <explanation lang="en">A component returns one JSX expression. Wrap the two tags in a parent element or a fragment &lt;&gt;...&lt;/&gt;.</explanation>
+  </question>
+  <question id="prog_react_008" level="1">
+    <prompt lang="en">What does &lt;&gt;...&lt;/&gt; do in JSX?</prompt>
+    <answer correct="true">Groups elements without adding a DOM node</answer>
+    <answer correct="false">Creates an empty &lt;div&gt;</answer>
+    <answer correct="false">Comments out the code inside</answer>
+    <answer correct="false">Marks text that should not be translated</answer>
+    <explanation lang="en">&lt;&gt;...&lt;/&gt; is a fragment. It lets a component return several elements without an extra wrapper in the DOM.</explanation>
+  </question>
+  <question id="prog_react_009" level="1">
+    <prompt lang="en">How does a parent component pass data to a child component?</prompt>
+    <answer correct="false">Through a global variable</answer>
+    <answer correct="false">Through the browser's localStorage object</answer>
+    <answer correct="false">Through the child's state</answer>
+    <answer correct="true">Through props, written as JSX attributes</answer>
+    <explanation lang="en">Props are written like attributes, for example &lt;Avatar size={40} /&gt;, and arrive in the child as an object.</explanation>
+  </question>
+  <question id="prog_react_010" level="1">
+    <prompt lang="en">May a child component change the props it receives?</prompt>
+    <answer correct="false">Yes, any time</answer>
+    <answer correct="false">Yes, but only number props</answer>
+    <answer correct="true">No, props are read-only</answer>
+    <answer correct="false">Only inside useEffect</answer>
+    <explanation lang="en">Props belong to the parent. The child only reads them and asks the parent to change them, for example through a callback.</explanation>
+  </question>
+  <question id="prog_react_011" level="1">
+    <prompt lang="en">Which Hook adds state to a function component?</prompt>
+    <answer correct="false">useEffect</answer>
+    <answer correct="true">useState</answer>
+    <answer correct="false">useRef</answer>
+    <answer correct="false">useId</answer>
+    <explanation lang="en">useState gives a component a value that it remembers between renders, plus a function to update it.</explanation>
+  </question>
+  <question id="prog_react_012" level="1">
+    <prompt lang="en">What does useState(0) return?</prompt>
+    <answer correct="false">Only the number 0</answer>
+    <answer correct="false">An object with get and set methods</answer>
+    <answer correct="false">A Promise that resolves to 0</answer>
+    <answer correct="true">An array: the current value and a setter</answer>
+    <explanation lang="en">useState returns a pair, which is usually destructured: const [count, setCount] = useState(0).</explanation>
+  </question>
+  <question id="prog_react_013" level="1">
+    <prompt lang="en">const [count, setCount] = useState(0); How do you change count to 5?</prompt>
+    <answer correct="true">setCount(5)</answer>
+    <answer correct="false">count = 5</answer>
+    <answer correct="false">useState(5)</answer>
+    <answer correct="false">this.setState(5)</answer>
+    <explanation lang="en">Only the setter tells React about the change. Assigning to count does not update the screen.</explanation>
+  </question>
+  <question id="prog_react_014" level="1">
+    <prompt lang="en">What happens after you call a state setter with a new value?</prompt>
+    <answer correct="false">The page reloads</answer>
+    <answer correct="true">React re-renders the component</answer>
+    <answer correct="false">Nothing until you call render()</answer>
+    <answer correct="false">The browser clears the form</answer>
+    <explanation lang="en">Setting state queues a re-render. React calls the component again and updates the DOM with the new result.</explanation>
+  </question>
+  <question id="prog_react_015" level="1">
+    <prompt lang="en">Which JSX runs handleClick when the button is clicked?</prompt>
+    <answer correct="true">&lt;button onClick={handleClick}&gt;</answer>
+    <answer correct="false">&lt;button onclick="handleClick()"&gt;</answer>
+    <answer correct="false">&lt;button click={handleClick}&gt;</answer>
+    <answer correct="false">&lt;button onPress={handleClick}&gt;</answer>
+    <explanation lang="en">React events are camelCase props that take a function, so you pass handleClick itself, not a string.</explanation>
+  </question>
+  <question id="prog_react_016" level="1">
+    <prompt lang="en">What does a function component return?</prompt>
+    <answer correct="false">An HTML string that the browser parses</answer>
+    <answer correct="false">A CSS file</answer>
+    <answer correct="false">A URL to load</answer>
+    <answer correct="true">JSX that describes what to show</answer>
+    <explanation lang="en">A component returns JSX (or null). React turns that description into real DOM elements on the page.</explanation>
+  </question>
+  <question id="prog_react_017" level="1">
+    <prompt lang="en">How do you usually render a list of items from an array in JSX?</prompt>
+    <answer correct="false">With a for loop written inside the JSX</answer>
+    <answer correct="false">With items.forEach(...) inside braces</answer>
+    <answer correct="true">With items.map(...) inside braces</answer>
+    <answer correct="false">With a &lt;list&gt; tag that takes the array</answer>
+    <explanation lang="en">map returns a new array of JSX elements, which React can render. forEach returns undefined, so nothing appears.</explanation>
+  </question>
+  <question id="prog_react_018" level="1">
+    <prompt lang="en">Which special prop should every item in a rendered list have?</prompt>
+    <answer correct="false">name</answer>
+    <answer correct="false">index</answer>
+    <answer correct="false">order</answer>
+    <answer correct="true">key</answer>
+    <explanation lang="en">key lets React tell list items apart between renders, so it can update, add or remove the right ones.</explanation>
+  </question>
+  <question id="prog_react_019" level="1">
+    <prompt lang="en">Which line is valid JSX for an image?</prompt>
+    <answer correct="false">&lt;img src="a.png"&gt;</answer>
+    <answer correct="false">&lt;img src=a.png /&gt;</answer>
+    <answer correct="true">&lt;img src="a.png" /&gt;</answer>
+    <answer correct="false">&lt;img&gt;a.png&lt;/img&gt;</answer>
+    <explanation lang="en">In JSX every tag must be closed. Tags without children, like img, close themselves with /&gt;.</explanation>
+  </question>
+  <question id="prog_react_020" level="1">
+    <prompt lang="en">Which JSX shows &lt;p&gt;Welcome&lt;/p&gt; only when isLoggedIn is true?</prompt>
+    <answer correct="true">{isLoggedIn &amp;&amp; &lt;p&gt;Welcome&lt;/p&gt;}</answer>
+    <answer correct="false">{if (isLoggedIn) &lt;p&gt;Welcome&lt;/p&gt;}</answer>
+    <answer correct="false">&lt;if test={isLoggedIn}&gt;&lt;p&gt;Welcome&lt;/p&gt;&lt;/if&gt;</answer>
+    <answer correct="false">&lt;p v-if="isLoggedIn"&gt;Welcome&lt;/p&gt;</answer>
+    <explanation lang="en">JSX braces take expressions, not statements. With &amp;&amp;, the &lt;p&gt; appears only when the left side is true.</explanation>
+  </question>
+  <question id="prog_react_021" level="1">
+    <prompt lang="en">What can a component return to render nothing?</prompt>
+    <answer correct="true">null</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">"null"</answer>
+    <answer correct="false">{}</answer>
+    <explanation lang="en">null renders nothing. 0 would appear as the text 0, "null" is text, and a plain object causes an error.</explanation>
+  </question>
+  <question id="prog_react_022" level="1">
+    <prompt lang="en">Which is the correct way to write an inline style in JSX?</prompt>
+    <answer correct="false">style="color: red"</answer>
+    <answer correct="false">style={color: red}</answer>
+    <answer correct="false">css={{ color: "red" }}</answer>
+    <answer correct="true">style={{ color: "red" }}</answer>
+    <explanation lang="en">style takes a JavaScript object. The outer braces start an expression and the inner ones are the object.</explanation>
+  </question>
+  <question id="prog_react_023" level="1">
+    <prompt lang="en">What is a Hook in React?</prompt>
+    <answer correct="false">A CSS rule that runs on hover</answer>
+    <answer correct="false">A browser event, like click</answer>
+    <answer correct="true">A React function like useState or useRef</answer>
+    <answer correct="false">A file that links React to a database</answer>
+    <explanation lang="en">Hooks are functions whose names start with use. They let components use React features such as state and effects.</explanation>
+  </question>
+  <question id="prog_react_024" level="1">
+    <prompt lang="en">A page renders &lt;Counter /&gt; twice. How do the two counters relate?</prompt>
+    <answer correct="true">Each has its own separate state</answer>
+    <answer correct="false">They always share one count between them</answer>
+    <answer correct="false">Only the first one works</answer>
+    <answer correct="false">React shows an error</answer>
+    <explanation lang="en">Every place a component is rendered is a separate instance, and each instance keeps its own state.</explanation>
+  </question>
+  <question id="prog_react_025" level="1">
+    <prompt lang="en">How do you write a comment inside JSX markup?</prompt>
+    <answer correct="false">&lt;!-- comment --&gt;</answer>
+    <answer correct="false">// comment</answer>
+    <answer correct="false"># comment</answer>
+    <answer correct="true">{/* comment */}</answer>
+    <explanation lang="en">Inside JSX you open braces to write JavaScript, and put a block comment inside them.</explanation>
+  </question>
+  <question id="prog_react_026" level="1">
+    <prompt lang="en">In &lt;Card&gt;&lt;p&gt;Hi&lt;/p&gt;&lt;/Card&gt;, how does Card receive the &lt;p&gt;?</prompt>
+    <answer correct="false">As props.content</answer>
+    <answer correct="false">As props.innerHTML</answer>
+    <answer correct="true">As props.children</answer>
+    <answer correct="false">As props.slot</answer>
+    <explanation lang="en">Whatever is placed between a component's opening and closing tags arrives in its children prop.</explanation>
+  </question>
+  <question id="prog_react_027" level="1">
+    <prompt lang="en">function Greeting({ name }) { ... } How do you pass the name Ana?</prompt>
+    <answer correct="false">&lt;Greeting&gt;name=Ana&lt;/Greeting&gt;</answer>
+    <answer correct="true">&lt;Greeting name="Ana" /&gt;</answer>
+    <answer correct="false">Greeting("Ana")</answer>
+    <answer correct="false">&lt;Greeting {Ana} /&gt;</answer>
+    <explanation lang="en">Props are passed as attributes on the tag. Greeting then reads name from its props object.</explanation>
+  </question>
+  <question id="prog_react_028" level="1">
+    <prompt lang="en">Which project lets you use React to build native mobile apps?</prompt>
+    <answer correct="false">React Mobile</answer>
+    <answer correct="true">React Native</answer>
+    <answer correct="false">ReactDOM</answer>
+    <answer correct="false">React Phone</answer>
+    <explanation lang="en">React Native renders React components to native iOS and Android views instead of the browser DOM.</explanation>
+  </question>
+  <question id="prog_react_029" level="1">
+    <prompt lang="en">Which file extension is commonly used for files that contain JSX?</prompt>
+    <answer correct="false">.html</answer>
+    <answer correct="false">.json</answer>
+    <answer correct="false">.css</answer>
+    <answer correct="true">.jsx</answer>
+    <explanation lang="en">Files with JSX usually end in .jsx, or .tsx when written in TypeScript. A build tool compiles them.</explanation>
+  </question>
+  <question id="prog_react_030" level="1">
+    <prompt lang="en">What does &lt;p&gt;{2 + 3}&lt;/p&gt; show on the screen?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">2 + 3</answer>
+    <answer correct="false">{2 + 3}</answer>
+    <answer correct="false">23</answer>
+    <explanation lang="en">Code inside braces is evaluated as JavaScript, so React shows the result, 5.</explanation>
+  </question>
+  <question id="prog_react_031" level="1">
+    <prompt lang="en">Which component shows the heading Hi?</prompt>
+    <answer correct="false">function T() { &lt;h1&gt;Hi&lt;/h1&gt;; }</answer>
+    <answer correct="false">function T() { return "&lt;h1&gt;Hi&lt;/h1&gt;"; }</answer>
+    <answer correct="false">function T() { print(&lt;h1&gt;Hi&lt;/h1&gt;); }</answer>
+    <answer correct="true">function T() { return &lt;h1&gt;Hi&lt;/h1&gt;; }</answer>
+    <explanation lang="en">A component must return its JSX. Without return it renders nothing, and a string is shown as plain text.</explanation>
+  </question>
+  <question id="prog_react_032" level="1">
+    <prompt lang="en">What is state in a React component?</prompt>
+    <answer correct="false">A CSS file for the component</answer>
+    <answer correct="true">Data a component remembers between renders</answer>
+    <answer correct="false">The URL of the current page</answer>
+    <answer correct="false">A list of every prop the component receives</answer>
+    <explanation lang="en">State is a component's memory. When it changes, React renders the component again to show the new data.</explanation>
+  </question>
+  <question id="prog_react_033" level="1">
+    <prompt lang="en">What is the main difference between props and state?</prompt>
+    <answer correct="false">Props can hold only numbers</answer>
+    <answer correct="false">State is shared by all components in the app</answer>
+    <answer correct="true">Props come from a parent, state is internal</answer>
+    <answer correct="false">State is read-only, props can be changed</answer>
+    <explanation lang="en">A parent passes props in. State is created and updated inside the component itself.</explanation>
+  </question>
+  <question id="prog_react_034" level="1">
+    <prompt lang="en">Which line imports useState?</prompt>
+    <answer correct="false">import useState from "react-dom";</answer>
+    <answer correct="false">import { useState } from "hooks";</answer>
+    <answer correct="true">import { useState } from "react";</answer>
+    <answer correct="false">require("useState");</answer>
+    <explanation lang="en">Hooks are named exports of the react package, so they are imported with braces from "react".</explanation>
+  </question>
+  <question id="prog_react_035" level="1">
+    <prompt lang="en">Can a browser run JSX directly, without a build step?</prompt>
+    <answer correct="false">Yes, all modern browsers support it natively</answer>
+    <answer correct="true">No, it must be compiled to JavaScript first</answer>
+    <answer correct="false">Only Chrome can</answer>
+    <answer correct="false">Only inside &lt;script type="jsx"&gt;</answer>
+    <explanation lang="en">JSX is not part of JavaScript. Tools like Babel, SWC or esbuild compile it to plain function calls.</explanation>
+  </question>
+  <question id="prog_react_036" level="1">
+    <prompt lang="en">When state changes, what does React update in the browser?</prompt>
+    <answer correct="true">Only the DOM parts that actually changed</answer>
+    <answer correct="false">The whole page, by reloading it</answer>
+    <answer correct="false">Every element on the page</answer>
+    <answer correct="false">Only the &lt;head&gt; of the page</answer>
+    <explanation lang="en">React compares the new output with the previous one and changes only the DOM nodes that differ.</explanation>
+  </question>
+  <question id="prog_react_037" level="1">
+    <prompt lang="en">Which JSX shows "On" when isOn is true and "Off" otherwise?</prompt>
+    <answer correct="true">{isOn ? "On" : "Off"}</answer>
+    <answer correct="false">{if (isOn) "On" else "Off"}</answer>
+    <answer correct="false">{isOn ? "On"}</answer>
+    <answer correct="false">&lt;if isOn&gt;On&lt;else&gt;Off&lt;/if&gt;</answer>
+    <explanation lang="en">The conditional operator ? : is an expression, so it can go inside JSX braces and choose between two values.</explanation>
+  </question>
+  <question id="prog_react_038" level="1">
+    <prompt lang="en">In function Card({ title }), what does { title } do?</prompt>
+    <answer correct="false">Creates a new state variable</answer>
+    <answer correct="false">Imports title from another JavaScript file</answer>
+    <answer correct="false">Makes title a global variable</answer>
+    <answer correct="true">Takes title out of the props object</answer>
+    <explanation lang="en">Props arrive as one object. Destructuring in the parameter list reads props.title into a variable.</explanation>
+  </question>
+  <question id="prog_react_039" level="1">
+    <prompt lang="en">In a typical React web app, where is the whole app rendered?</prompt>
+    <answer correct="false">Into the &lt;head&gt; element</answer>
+    <answer correct="true">Into a root element, like &lt;div id="root"&gt;</answer>
+    <answer correct="false">Into a separate browser tab or popup window</answer>
+    <answer correct="false">Into the browser console</answer>
+    <explanation lang="en">The HTML page has one empty element. createRoot takes it, and React renders the app inside it.</explanation>
+  </question>
+  <question id="prog_react_040" level="1">
+    <prompt lang="en">Which prop runs a function each time the text in an &lt;input&gt; changes?</prompt>
+    <answer correct="false">onType</answer>
+    <answer correct="false">onText</answer>
+    <answer correct="true">onChange</answer>
+    <answer correct="false">onEdit</answer>
+    <explanation lang="en">In React, onChange fires on every keystroke, not only when the field loses focus as in plain HTML.</explanation>
+  </question>
+  <question id="prog_react_041" level="2">
+    <prompt lang="en">How do you call remove(id) only when the button is clicked?</prompt>
+    <answer correct="true">onClick={() =&gt; remove(id)}</answer>
+    <answer correct="false">onClick={remove(id)}</answer>
+    <answer correct="false">onClick="remove(id)"</answer>
+    <answer correct="false">onClick={remove}(id)</answer>
+    <explanation lang="en">The arrow function is created now and called on click. onClick={remove(id)} would call remove during rendering.</explanation>
+  </question>
+  <question id="prog_react_042" level="2">
+    <prompt lang="en">&lt;button onClick={setCount(count + 1)}&gt; causes "Too many re-renders". Why?</prompt>
+    <answer correct="true">setCount is called during every render</answer>
+    <answer correct="false">setCount needs an await</answer>
+    <answer correct="false">Buttons cannot change a component's state</answer>
+    <answer correct="false">count must be a string</answer>
+    <explanation lang="en">The code calls setCount while rendering, which triggers another render, and so on. Pass a function: () =&gt; setCount(count + 1).</explanation>
+  </question>
+  <question id="prog_react_043" level="2">
+    <prompt lang="en">In &lt;Age value="30" /&gt;, what is the type of the value prop?</prompt>
+    <answer correct="false">number</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">object</answer>
+    <answer correct="true">string</answer>
+    <explanation lang="en">Quoted attribute values are strings. To pass the number 30, write value={30}.</explanation>
+  </question>
+  <question id="prog_react_044" level="2">
+    <prompt lang="en">Which JSX attribute replaces HTML's for on a &lt;label&gt;?</prompt>
+    <answer correct="false">for</answer>
+    <answer correct="false">labelFor</answer>
+    <answer correct="false">forId</answer>
+    <answer correct="true">htmlFor</answer>
+    <explanation lang="en">for is a reserved word in JavaScript, so JSX uses htmlFor, the DOM property name.</explanation>
+  </question>
+  <question id="prog_react_045" level="2">
+    <prompt lang="en">In React 19, which code renders &lt;App /&gt; into the page?</prompt>
+    <answer correct="false">ReactDOM.render(&lt;App /&gt;, el)</answer>
+    <answer correct="false">document.write(&lt;App /&gt;)</answer>
+    <answer correct="false">App.mount(el)</answer>
+    <answer correct="true">createRoot(el).render(&lt;App /&gt;)</answer>
+    <explanation lang="en">createRoot from react-dom/client is the way to start an app. ReactDOM.render was removed in React 19.</explanation>
+  </question>
+  <question id="prog_react_046" level="2">
+    <prompt lang="en">Which package connects React components to the browser DOM?</prompt>
+    <answer correct="false">react-native</answer>
+    <answer correct="false">react-html</answer>
+    <answer correct="true">react-dom</answer>
+    <answer correct="false">react-browser</answer>
+    <explanation lang="en">The react package defines components and Hooks. react-dom renders them into a web page.</explanation>
+  </question>
+  <question id="prog_react_047" level="2">
+    <prompt lang="en">count is 0. A click runs setCount(count + 1) three times. What is count after it?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">count is 0 in this render, so each call sets 0 + 1. React processes all three and the result is 1.</explanation>
+  </question>
+  <question id="prog_react_048" level="2">
+    <prompt lang="en">count is 0. A click runs setCount(c =&gt; c + 1) three times. What is count after it?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="en">An updater function gets the latest pending value, so the three updates go from 0 to 1, 2 and 3.</explanation>
+  </question>
+  <question id="prog_react_049" level="2">
+    <prompt lang="en">Which code correctly adds item to the items state array?</prompt>
+    <answer correct="false">items.push(item)</answer>
+    <answer correct="true">setItems([...items, item])</answer>
+    <answer correct="false">items.push(item); setItems(items)</answer>
+    <answer correct="false">setItems(items.add(item))</answer>
+    <explanation lang="en">Treat state as immutable and create a new array. push changes the old one, and React sees the same array.</explanation>
+  </question>
+  <question id="prog_react_050" level="2">
+    <prompt lang="en">user is { name, age } in state. How do you change only name to "Bo"?</prompt>
+    <answer correct="false">user.name = "Bo"</answer>
+    <answer correct="false">setUser({ name: "Bo" })</answer>
+    <answer correct="true">setUser({ ...user, name: "Bo" })</answer>
+    <answer correct="false">setUser(user.name = "Bo")</answer>
+    <explanation lang="en">Spread copies the old fields into a new object and then overrides name. setUser({ name: "Bo" }) would drop age.</explanation>
+  </question>
+  <question id="prog_react_051" level="2">
+    <prompt lang="en">Which code removes the item with id 3 from the items state?</prompt>
+    <answer correct="false">items.splice(2, 1)</answer>
+    <answer correct="true">setItems(items.filter(i =&gt; i.id !== 3))</answer>
+    <answer correct="false">delete items[3]</answer>
+    <answer correct="false">setItems(items.pop(3))</answer>
+    <explanation lang="en">filter returns a new array without the item. splice and delete change the existing array in place.</explanation>
+  </question>
+  <question id="prog_react_052" level="2">
+    <prompt lang="en">What makes an &lt;input&gt; a controlled input?</prompt>
+    <answer correct="false">It has an id attribute</answer>
+    <answer correct="false">It is inside a &lt;form&gt;</answer>
+    <answer correct="true">Its value comes from state, with onChange</answer>
+    <answer correct="false">It sets defaultValue from a state variable</answer>
+    <explanation lang="en">In a controlled input, React state is the single source of truth: value={text} plus onChange to update it.</explanation>
+  </question>
+  <question id="prog_react_053" level="2">
+    <prompt lang="en">Which prop sets only the starting text of an uncontrolled &lt;input&gt;?</prompt>
+    <answer correct="true">defaultValue</answer>
+    <answer correct="false">value</answer>
+    <answer correct="false">initial</answer>
+    <answer correct="false">placeholder</answer>
+    <explanation lang="en">defaultValue sets the first value and then lets the browser keep the text. value would make the input controlled.</explanation>
+  </question>
+  <question id="prog_react_054" level="2">
+    <prompt lang="en">What is useEffect mainly for?</prompt>
+    <answer correct="false">Styling a component</answer>
+    <answer correct="false">Declaring state variables</answer>
+    <answer correct="true">Syncing a component with outside systems</answer>
+    <answer correct="false">Creating new components while the app runs</answer>
+    <explanation lang="en">Effects run after rendering to connect with things outside React, like timers, subscriptions or network requests.</explanation>
+  </question>
+  <question id="prog_react_055" level="2">
+    <prompt lang="en">When does useEffect(fn, []) run fn?</prompt>
+    <answer correct="false">Before every render</answer>
+    <answer correct="true">After the component first mounts</answer>
+    <answer correct="false">After every render</answer>
+    <answer correct="false">Only when the user closes the browser tab</answer>
+    <explanation lang="en">An empty dependency list means it never needs to re-run after mount. In development, Strict Mode runs it twice to test cleanup.</explanation>
+  </question>
+  <question id="prog_react_056" level="2">
+    <prompt lang="en">When does useEffect(fn) with no dependency array run fn?</prompt>
+    <answer correct="false">Only once</answer>
+    <answer correct="false">Never</answer>
+    <answer correct="false">Only on unmount</answer>
+    <answer correct="true">After every render</answer>
+    <explanation lang="en">Without a dependency array, React runs the effect after the first render and after each re-render.</explanation>
+  </question>
+  <question id="prog_react_057" level="2">
+    <prompt lang="en">How does an effect clean up, for example to stop a timer?</prompt>
+    <answer correct="false">It calls useCleanup()</answer>
+    <answer correct="false">It sets the deps to null</answer>
+    <answer correct="false">React clears timers by itself</answer>
+    <answer correct="true">It returns a cleanup function</answer>
+    <explanation lang="en">Return a function from the effect, for example () =&gt; clearInterval(id), and React calls it when cleanup is needed.</explanation>
+  </question>
+  <question id="prog_react_058" level="2">
+    <prompt lang="en">Two sibling components need the same changing data. What is the usual fix?</prompt>
+    <answer correct="true">Lift the state to their common parent</answer>
+    <answer correct="false">Copy the state into both siblings</answer>
+    <answer correct="false">Store it in a global variable</answer>
+    <answer correct="false">Let one sibling read the other's state</answer>
+    <explanation lang="en">This is lifting state up: the parent owns the state and passes it down as props, with callbacks to change it.</explanation>
+  </question>
+  <question id="prog_react_059" level="2">
+    <prompt lang="en">How can a child tell its parent that a button was clicked?</prompt>
+    <answer correct="false">By changing its own props</answer>
+    <answer correct="true">By calling a function prop from the parent</answer>
+    <answer correct="false">By dispatching a DOM event to window</answer>
+    <answer correct="false">By reading the parent's state directly</answer>
+    <explanation lang="en">The parent passes a function such as onAdd={addItem}, and the child calls onAdd() in its click handler.</explanation>
+  </question>
+  <question id="prog_react_060" level="2">
+    <prompt lang="en">count is 0. What does {count &amp;&amp; &lt;p&gt;New&lt;/p&gt;} render?</prompt>
+    <answer correct="false">Nothing</answer>
+    <answer correct="false">&lt;p&gt;New&lt;/p&gt;</answer>
+    <answer correct="false">false</answer>
+    <answer correct="true">The text 0</answer>
+    <explanation lang="en">0 &amp;&amp; ... evaluates to 0, and React renders the number 0. Check count &gt; 0 instead.</explanation>
+  </question>
+  <question id="prog_react_061" level="2">
+    <prompt lang="en">What is the best key for items loaded from a database?</prompt>
+    <answer correct="false">Math.random()</answer>
+    <answer correct="false">The array index</answer>
+    <answer correct="false">The text shown for the item</answer>
+    <answer correct="true">The item's unique id</answer>
+    <explanation lang="en">A stable id from the data stays the same between renders and identifies each item even when the list changes.</explanation>
+  </question>
+  <question id="prog_react_062" level="2">
+    <prompt lang="en">In an onSubmit handler, what stops the browser from reloading the page?</prompt>
+    <answer correct="true">e.preventDefault()</answer>
+    <answer correct="false">return false</answer>
+    <answer correct="false">e.stopPropagation()</answer>
+    <answer correct="false">e.cancel = true</answer>
+    <explanation lang="en">React does not treat return false as cancel. Call preventDefault() on the event object instead.</explanation>
+  </question>
+  <question id="prog_react_063" level="2">
+    <prompt lang="en">What is the e object that React passes to an event handler?</prompt>
+    <answer correct="false">The raw DOM node</answer>
+    <answer correct="false">A snapshot of the component's state and props</answer>
+    <answer correct="false">A Promise for the event</answer>
+    <answer correct="true">A synthetic event wrapping the browser event</answer>
+    <explanation lang="en">React's SyntheticEvent works the same in all browsers. The original browser event is in e.nativeEvent.</explanation>
+  </question>
+  <question id="prog_react_064" level="2">
+    <prompt lang="en">In an input's onChange handler, where is the new text?</prompt>
+    <answer correct="false">e.value</answer>
+    <answer correct="false">e.text</answer>
+    <answer correct="true">e.target.value</answer>
+    <answer correct="false">e.input</answer>
+    <explanation lang="en">e.target is the input element that fired the event, and its value property holds the current text.</explanation>
+  </question>
+  <question id="prog_react_065" level="2">
+    <prompt lang="en">Which props make a checkbox controlled?</prompt>
+    <answer correct="false">value and onChange</answer>
+    <answer correct="true">checked and onChange</answer>
+    <answer correct="false">selected and onClick</answer>
+    <answer correct="false">defaultChecked and onChange</answer>
+    <explanation lang="en">For checkboxes the controlled prop is checked, and the handler reads the new value from e.target.checked.</explanation>
+  </question>
+  <question id="prog_react_066" level="2">
+    <prompt lang="en">In React 19, how do you give a function component's prop a default value?</prompt>
+    <answer correct="false">Button.defaultProps = { size: "m" }</answer>
+    <answer correct="false">props.default("size", "m")</answer>
+    <answer correct="false">useDefault("size", "m")</answer>
+    <answer correct="true">function Button({ size = "m" })</answer>
+    <explanation lang="en">Use JavaScript default values when destructuring. React 19 removed defaultProps for function components.</explanation>
+  </question>
+  <question id="prog_react_067" level="2">
+    <prompt lang="en">Which of these makes a component re-render?</prompt>
+    <answer correct="false">A change to a local variable inside it</answer>
+    <answer correct="false">A change to a ref's current value</answer>
+    <answer correct="false">A console.log call inside it</answer>
+    <answer correct="true">A change to its own state</answer>
+    <explanation lang="en">State updates schedule a render. Local variables and ref.current can change without React noticing.</explanation>
+  </question>
+  <question id="prog_react_068" level="2">
+    <prompt lang="en">What does useRef(0) return?</prompt>
+    <answer correct="true">An object { current: 0 } kept between renders</answer>
+    <answer correct="false">A pair [value, setter]</answer>
+    <answer correct="false">A DOM element</answer>
+    <answer correct="false">The number 0, copied every render</answer>
+    <explanation lang="en">useRef gives the same object on every render. Changing ref.current does not trigger a re-render.</explanation>
+  </question>
+  <question id="prog_react_069" level="2">
+    <prompt lang="en">const inputRef = useRef(null); &lt;input ref={inputRef} /&gt;. How do you focus the input?</prompt>
+    <answer correct="false">inputRef.focus()</answer>
+    <answer correct="true">inputRef.current.focus()</answer>
+    <answer correct="false">useFocus(inputRef)</answer>
+    <answer correct="false">document.focus(inputRef)</answer>
+    <explanation lang="en">After React attaches the element, inputRef.current is the DOM input, so you call its focus() method.</explanation>
+  </question>
+  <question id="prog_react_070" level="2">
+    <prompt lang="en">What problem does useContext mainly solve?</prompt>
+    <answer correct="true">Sending data deep without passing props</answer>
+    <answer correct="false">Making components render faster</answer>
+    <answer correct="false">Fetching data from a server</answer>
+    <answer correct="false">Storing data after the browser tab closes</answer>
+    <explanation lang="en">A provider high in the tree supplies a value, and any component below can read it without prop drilling.</explanation>
+  </question>
+  <question id="prog_react_071" level="2">
+    <prompt lang="en">What does &lt;Button {...props} /&gt; do?</prompt>
+    <answer correct="false">Passes props as one prop called props</answer>
+    <answer correct="true">Passes every field of props as its own prop</answer>
+    <answer correct="false">Copies Button's props into props</answer>
+    <answer correct="false">Creates a new state from props</answer>
+    <explanation lang="en">JSX spread passes each property of the object as a separate prop, like writing them all out by hand.</explanation>
+  </question>
+  <question id="prog_react_072" level="2">
+    <prompt lang="en">Where may you call Hooks like useState?</prompt>
+    <answer correct="true">Top level of a component or custom Hook</answer>
+    <answer correct="false">Inside if statements</answer>
+    <answer correct="false">Inside loops</answer>
+    <answer correct="false">Inside event handler functions like onClick</answer>
+    <explanation lang="en">Hooks never go inside conditions, loops or nested functions, so every render calls all of them.</explanation>
+  </question>
+  <question id="prog_react_073" level="2">
+    <prompt lang="en">What must the name of a custom Hook start with?</prompt>
+    <answer correct="false">hook</answer>
+    <answer correct="true">use</answer>
+    <answer correct="false">with</answer>
+    <answer correct="false">on</answer>
+    <explanation lang="en">The use prefix tells React and its linter that the function may call other Hooks and must follow their rules.</explanation>
+  </question>
+  <question id="prog_react_074" level="2">
+    <prompt lang="en">Inside a component, how can you show &lt;Login /&gt; when there is no user?</prompt>
+    <answer correct="false">Call Login() inside a useEffect callback</answer>
+    <answer correct="false">Wrap the JSX in an &lt;if&gt; tag</answer>
+    <answer correct="true">Write if (!user) return &lt;Login /&gt;;</answer>
+    <answer correct="false">Throw new Login()</answer>
+    <explanation lang="en">A component is a normal function, so a plain if statement with an early return can choose what to render.</explanation>
+  </question>
+  <question id="prog_react_075" level="2">
+    <prompt lang="en">What is React DevTools?</prompt>
+    <answer correct="false">A code editor for React</answer>
+    <answer correct="false">A cloud server that hosts and runs React apps</answer>
+    <answer correct="true">A browser extension to inspect components</answer>
+    <answer correct="false">A command that builds the app</answer>
+    <explanation lang="en">React DevTools adds Components and Profiler panels to the browser, showing the tree, props, state and Hooks.</explanation>
+  </question>
+  <question id="prog_react_076" level="2">
+    <prompt lang="en">What does wrapping an app in &lt;StrictMode&gt; do?</prompt>
+    <answer correct="false">Blocks all console warnings</answer>
+    <answer correct="false">Makes the production build smaller and faster</answer>
+    <answer correct="true">Adds extra checks in development only</answer>
+    <answer correct="false">Turns JavaScript strict mode off</answer>
+    <explanation lang="en">Strict Mode re-runs renders and effects in development to expose bugs. It has no effect in production.</explanation>
+  </question>
+  <question id="prog_react_077" level="2">
+    <prompt lang="en">What does a compiler turn &lt;h1&gt;Hi&lt;/h1&gt; into?</prompt>
+    <answer correct="false">A string of HTML</answer>
+    <answer correct="false">A real DOM element created at build time</answer>
+    <answer correct="true">A function call, like jsx("h1", ...)</answer>
+    <answer correct="false">A CSS rule</answer>
+    <explanation lang="en">JSX compiles to calls such as jsx("h1", { children: "Hi" }) or React.createElement, which return plain objects.</explanation>
+  </question>
+  <question id="prog_react_078" level="2">
+    <prompt lang="en">How is the CSS property background-color written in a JSX style object?</prompt>
+    <answer correct="false">background_color</answer>
+    <answer correct="false">BackgroundColor</answer>
+    <answer correct="true">backgroundColor</answer>
+    <answer correct="false">bgColor</answer>
+    <explanation lang="en">Style object keys use camelCase DOM names, for example style={{ backgroundColor: "red" }}.</explanation>
+  </question>
+  <question id="prog_react_079" level="2">
+    <prompt lang="en">A component has let total = 0; and a click runs total++. Why doesn't the screen change?</prompt>
+    <answer correct="true">React does not track local variables</answer>
+    <answer correct="false">total++ is not allowed in JSX</answer>
+    <answer correct="false">The screen updates only after a page reload</answer>
+    <answer correct="false">Clicks cannot change numbers</answer>
+    <explanation lang="en">Changing total does not schedule a render, and every render starts again from total = 0. Use state instead.</explanation>
+  </question>
+  <question id="prog_react_080" level="2">
+    <prompt lang="en">In React, what does "rendering" a component mean?</prompt>
+    <answer correct="true">React calls the component to see what to show</answer>
+    <answer correct="false">The browser paints pixels on the screen</answer>
+    <answer correct="false">The server sends a new HTML page</answer>
+    <answer correct="false">The component is saved to disk</answer>
+    <explanation lang="en">Rendering is React calling your component function. React then commits any differences to the DOM.</explanation>
+  </question>
+  <question id="prog_react_081" level="3">
+    <prompt lang="en">How unique must keys be?</prompt>
+    <answer correct="false">Unique across every list in the whole app</answer>
+    <answer correct="false">Unique across the page</answer>
+    <answer correct="false">They may repeat freely</answer>
+    <answer correct="true">Unique among siblings in the same list</answer>
+    <explanation lang="en">Keys only need to differ between siblings. Two different lists can use the same keys.</explanation>
+  </question>
+  <question id="prog_react_082" level="3">
+    <prompt lang="en">Child has useState(props.start). The parent later passes a new start. What happens to the state?</prompt>
+    <answer correct="false">It updates to the new start</answer>
+    <answer correct="false">React throws an error</answer>
+    <answer correct="true">It keeps its current value</answer>
+    <answer correct="false">It resets to undefined</answer>
+    <explanation lang="en">The initial value is used only on the first render. Later changes to start are ignored by that state.</explanation>
+  </question>
+  <question id="prog_react_083" level="3">
+    <prompt lang="en">In a map, each item returns a &lt;dt&gt; and a &lt;dd&gt; without a wrapper. What can hold the key?</prompt>
+    <answer correct="false">&lt;&gt; with a key prop</answer>
+    <answer correct="true">&lt;Fragment key={id}&gt;</answer>
+    <answer correct="false">The first &lt;dt&gt; only</answer>
+    <answer correct="false">A key on the array itself</answer>
+    <explanation lang="en">The short &lt;&gt; syntax cannot take attributes, but &lt;Fragment key={id}&gt; groups the pair and carries the key.</explanation>
+  </question>
+  <question id="prog_react_084" level="3">
+    <prompt lang="en">What should a component do while it renders?</prompt>
+    <answer correct="true">Just compute JSX, with no side effects</answer>
+    <answer correct="false">Fetch data from the server and set state</answer>
+    <answer correct="false">Change global variables</answer>
+    <answer correct="false">Write directly to the DOM</answer>
+    <explanation lang="en">Components should be pure: the same props and state give the same JSX. Side effects belong in handlers or effects.</explanation>
+  </question>
+  <question id="prog_react_085" level="3">
+    <prompt lang="en">In Redux, how does a component ask for a state change?</prompt>
+    <answer correct="true">It dispatches an action</answer>
+    <answer correct="false">It edits the store object directly</answer>
+    <answer correct="false">It calls setState on the store</answer>
+    <answer correct="false">It reloads the reducer</answer>
+    <explanation lang="en">Components dispatch plain action objects like { type: "cart/add" }, and reducers compute the new state.</explanation>
+  </question>
+  <question id="prog_react_086" level="3">
+    <prompt lang="en">Why use React Router's &lt;Link to="/about"&gt; instead of &lt;a href="/about"&gt;?</prompt>
+    <answer correct="false">&lt;a&gt; tags are not allowed in JSX</answer>
+    <answer correct="false">Link opens a new tab by default</answer>
+    <answer correct="false">Link always reloads the page from the server</answer>
+    <answer correct="true">It navigates without a full page reload</answer>
+    <explanation lang="en">Link changes the URL with the History API and renders the new route on the client, keeping app state.</explanation>
+  </question>
+  <question id="prog_react_087" level="3">
+    <prompt lang="en">Why can array indexes be risky as keys?</prompt>
+    <answer correct="false">Numbers are slow to compare</answer>
+    <answer correct="false">React rejects numeric keys</answer>
+    <answer correct="false">They make the list render twice</answer>
+    <answer correct="true">On reorder, state can attach to wrong items</answer>
+    <explanation lang="en">Keys tie state and DOM to items. If the order changes, index 0 is a different item, but React keeps its old state.</explanation>
+  </question>
+  <question id="prog_react_088" level="3">
+    <prompt lang="en">Why write &lt;Profile key={userId} /&gt; outside a list?</prompt>
+    <answer correct="false">To make Profile render faster</answer>
+    <answer correct="false">To pass userId as a prop</answer>
+    <answer correct="false">To silence a React warning</answer>
+    <answer correct="true">To reset Profile's state when userId changes</answer>
+    <explanation lang="en">A new key makes React treat it as a different component, so it unmounts the old one and mounts fresh state.</explanation>
+  </question>
+  <question id="prog_react_089" level="3">
+    <prompt lang="en">{flag ? &lt;Counter /&gt; : &lt;Counter /&gt;} shows 2, then flag flips. What does the counter show?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">It throws an error</answer>
+    <explanation lang="en">Both branches put a Counter at the same position in the tree, so React keeps the same instance and its state.</explanation>
+  </question>
+  <question id="prog_react_090" level="3">
+    <prompt lang="en">count is 0. A handler runs setCount(count + 1); console.log(count); What is logged?</prompt>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="en">State is a snapshot for the current render. The new value appears only in the next render.</explanation>
+  </question>
+  <question id="prog_react_091" level="3">
+    <prompt lang="en">A click handler calls three different state setters. How many re-renders follow?</prompt>
+    <answer correct="false">Three</answer>
+    <answer correct="false">Two</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">One</answer>
+    <explanation lang="en">React batches state updates made in the same event and re-renders once after the handler finishes.</explanation>
+  </question>
+  <question id="prog_react_092" level="3">
+    <prompt lang="en">A handler runs items.push(4); setItems(items); What happens on screen?</prompt>
+    <answer correct="false">The new item appears</answer>
+    <answer correct="false">React throws an error</answer>
+    <answer correct="false">The list renders twice</answer>
+    <answer correct="true">Nothing changes</answer>
+    <explanation lang="en">It is the same array object, and React compares with Object.is, so it skips the update.</explanation>
+  </question>
+  <question id="prog_react_093" level="3">
+    <prompt lang="en">In the Next.js App Router, which file makes the /about page?</prompt>
+    <answer correct="false">pages/about.html</answer>
+    <answer correct="false">app/about.js</answer>
+    <answer correct="true">app/about/page.js</answer>
+    <answer correct="false">routes/about/index.jsx</answer>
+    <explanation lang="en">In the App Router, folders define URL segments and a page.js (or .tsx) file makes the segment a visible page.</explanation>
+  </question>
+  <question id="prog_react_094" level="3">
+    <prompt lang="en">p is { name, addr: { city } } in state. How do you change only the city?</prompt>
+    <answer correct="true">setP({ ...p, addr: { ...p.addr, city } })</answer>
+    <answer correct="false">p.addr.city = city; setP(p)</answer>
+    <answer correct="false">setP({ ...p, city })</answer>
+    <answer correct="false">setP({ addr: { city } })</answer>
+    <explanation lang="en">Spread copies only one level, so every changed nested object needs its own copy. React does not see a mutated p.</explanation>
+  </question>
+  <question id="prog_react_095" level="3">
+    <prompt lang="en">How does React decide that an effect's dependency has changed?</prompt>
+    <answer correct="false">It compares JSON strings</answer>
+    <answer correct="true">It compares each value with Object.is</answer>
+    <answer correct="false">It deep-compares objects</answer>
+    <answer correct="false">It re-runs on every render anyway</answer>
+    <explanation lang="en">Each dependency is compared with its previous value using Object.is, so a new object is always a change.</explanation>
+  </question>
+  <question id="prog_react_096" level="3">
+    <prompt lang="en">const options = { id }; useEffect(..., [options]); Why does the effect run every render?</prompt>
+    <answer correct="false">id is a number</answer>
+    <answer correct="true">options is a new object every render</answer>
+    <answer correct="false">Effects always run every render</answer>
+    <answer correct="false">The array has only one item</answer>
+    <explanation lang="en">Objects created during render are new each time. Depend on id instead, or create options inside the effect.</explanation>
+  </question>
+  <question id="prog_react_097" level="3">
+    <prompt lang="en">When does React run an effect's cleanup function?</prompt>
+    <answer correct="true">Before the effect re-runs, and on unmount</answer>
+    <answer correct="false">Only when the page reloads</answer>
+    <answer correct="false">Right after the effect runs</answer>
+    <answer correct="false">Before the first render</answer>
+    <explanation lang="en">React cleans up the previous effect before running it with new dependencies, and once more on unmount.</explanation>
+  </question>
+  <question id="prog_react_098" level="3">
+    <prompt lang="en">In Strict Mode (dev), an effect logs setup and its cleanup logs cleanup. What appears on mount?</prompt>
+    <answer correct="false">setup</answer>
+    <answer correct="false">setup, setup</answer>
+    <answer correct="false">cleanup, setup</answer>
+    <answer correct="true">setup, cleanup, setup</answer>
+    <explanation lang="en">Strict Mode mounts, unmounts and mounts again in development to check that the cleanup undoes the setup.</explanation>
+  </question>
+  <question id="prog_react_099" level="3">
+    <prompt lang="en">An effect fetches data for userId. How do you avoid showing a stale response after userId changes?</prompt>
+    <answer correct="false">Add a delay before each fetch</answer>
+    <answer correct="false">Remove userId from the effect's dependencies</answer>
+    <answer correct="false">Fetch in the render body instead</answer>
+    <answer correct="true">Ignore or abort it in the effect's cleanup</answer>
+    <explanation lang="en">The cleanup sets an ignore flag or calls AbortController.abort(), so a late answer for the old userId is dropped.</explanation>
+  </question>
+  <question id="prog_react_100" level="3">
+    <prompt lang="en">ref = useRef(0). A button runs ref.current++ and shows {ref.current}. What is shown after 2 clicks?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="en">Changing a ref does not re-render, so the screen still shows the value from the first render, 0.</explanation>
+  </question>
+  <question id="prog_react_101" level="3">
+    <prompt lang="en">When is ref.current set to the DOM node for &lt;div ref={ref}&gt;?</prompt>
+    <answer correct="false">When useRef is called</answer>
+    <answer correct="false">During the component's first render</answer>
+    <answer correct="false">Only after a click</answer>
+    <answer correct="true">After React commits the DOM</answer>
+    <explanation lang="en">During render the node does not exist yet. React sets ref.current in the commit, before effects run.</explanation>
+  </question>
+  <question id="prog_react_102" level="3">
+    <prompt lang="en">What does useMemo(() =&gt; calc(a), [a]) do?</prompt>
+    <answer correct="false">Runs calc in a background thread</answer>
+    <answer correct="true">Reuses calc's result until a changes</answer>
+    <answer correct="false">Saves calc's result to localStorage for later</answer>
+    <answer correct="false">Delays calc until the page is idle</answer>
+    <explanation lang="en">useMemo caches a computed value between renders and recalculates it only when a dependency changes.</explanation>
+  </question>
+  <question id="prog_react_103" level="3">
+    <prompt lang="en">What does useCallback(fn, deps) return?</prompt>
+    <answer correct="false">The result of calling fn</answer>
+    <answer correct="false">A Promise for fn</answer>
+    <answer correct="false">A debounced copy of fn</answer>
+    <answer correct="true">The same fn between renders until deps change</answer>
+    <explanation lang="en">useCallback caches the function itself, so its identity stays stable. It is like useMemo(() =&gt; fn, deps).</explanation>
+  </question>
+  <question id="prog_react_104" level="3">
+    <prompt lang="en">What does wrapping a component in memo() do?</prompt>
+    <answer correct="true">Skips re-renders when props are unchanged</answer>
+    <answer correct="false">Caches its state in memory forever</answer>
+    <answer correct="false">Makes it render on the server</answer>
+    <answer correct="false">Stops it from ever re-rendering</answer>
+    <explanation lang="en">memo compares each prop with Object.is and reuses the last result when all of them are equal.</explanation>
+  </question>
+  <question id="prog_react_105" level="3">
+    <prompt lang="en">A component calls useContext(ThemeContext) with no provider above it. What does it get?</prompt>
+    <answer correct="false">undefined, always</answer>
+    <answer correct="false">An error is thrown</answer>
+    <answer correct="true">The default passed to createContext</answer>
+    <answer correct="false">The value from the last provider rendered</answer>
+    <explanation lang="en">Without a matching provider above it, useContext returns the default value given to createContext(default).</explanation>
+  </question>
+  <question id="prog_react_106" level="3">
+    <prompt lang="en">In React 19, how can you provide a context value?</prompt>
+    <answer correct="false">&lt;ThemeContext.Value is="dark"&gt;</answer>
+    <answer correct="false">provide(ThemeContext, "dark")</answer>
+    <answer correct="true">&lt;ThemeContext value="dark"&gt;</answer>
+    <answer correct="false">useProvide(ThemeContext, "dark")</answer>
+    <explanation lang="en">React 19 lets you render the context itself as a provider. &lt;ThemeContext.Provider&gt; still works too.</explanation>
+  </question>
+  <question id="prog_react_107" level="3">
+    <prompt lang="en">const [state, dispatch] = useReducer(reducer, init); What does dispatch({ type: "add" }) do?</prompt>
+    <answer correct="false">Returns the new state at once</answer>
+    <answer correct="true">Runs reducer(state, action) for new state</answer>
+    <answer correct="false">Replaces state with the action object</answer>
+    <answer correct="false">Sends the action to a server</answer>
+    <explanation lang="en">React passes the current state and the action to the reducer, and its return value becomes the next state.</explanation>
+  </question>
+  <question id="prog_react_108" level="3">
+    <prompt lang="en">What should a reducer do with the current state?</prompt>
+    <answer correct="true">Return new state, never mutate the old</answer>
+    <answer correct="false">Mutate it and return nothing</answer>
+    <answer correct="false">Save it to the server</answer>
+    <answer correct="false">Call setState on it</answer>
+    <explanation lang="en">Reducers must be pure functions. They return a new object or array, and React compares it with the old state.</explanation>
+  </question>
+  <question id="prog_react_109" level="3">
+    <prompt lang="en">Two components both call the custom Hook useOnline(). What do they share?</prompt>
+    <answer correct="false">The same state value, stored in one place</answer>
+    <answer correct="true">The logic, but each has its own state</answer>
+    <answer correct="false">Nothing; it throws an error</answer>
+    <answer correct="false">The same DOM node</answer>
+    <explanation lang="en">A custom Hook is reused code. Each call creates its own state and effects, independent of other callers.</explanation>
+  </question>
+  <question id="prog_react_110" level="3">
+    <prompt lang="en">Why must Hooks not be called inside if statements?</prompt>
+    <answer correct="false">if blocks run after rendering</answer>
+    <answer correct="false">Hooks are too slow when inside conditions</answer>
+    <answer correct="true">React tracks Hooks by their call order</answer>
+    <answer correct="false">Conditions cannot read state</answer>
+    <explanation lang="en">React stores Hook data in a list per component. Skipping a call shifts every later Hook to the wrong slot.</explanation>
+  </question>
+  <question id="prog_react_111" level="3">
+    <prompt lang="en">In React 19, how does a function component receive a ref from its parent?</prompt>
+    <answer correct="false">Only by wrapping it in forwardRef</answer>
+    <answer correct="true">As a regular prop named ref</answer>
+    <answer correct="false">Through useContext</answer>
+    <answer correct="false">Through this.refs</answer>
+    <explanation lang="en">React 19 passes ref to function components as a normal prop, so forwardRef is no longer needed.</explanation>
+  </question>
+  <question id="prog_react_112" level="3">
+    <prompt lang="en">What does const Chart = lazy(() =&gt; import("./Chart")) do?</prompt>
+    <answer correct="true">Loads Chart's code only when it first renders</answer>
+    <answer correct="false">Renders Chart after a 1 second delay</answer>
+    <answer correct="false">Imports Chart on the server only</answer>
+    <answer correct="false">Makes Chart re-render less often</answer>
+    <explanation lang="en">lazy splits Chart into its own bundle and loads it on first render, while Suspense shows a fallback.</explanation>
+  </question>
+  <question id="prog_react_113" level="3">
+    <prompt lang="en">What does &lt;Suspense fallback={&lt;Spinner /&gt;}&gt; show while a child is still loading?</prompt>
+    <answer correct="false">Nothing at all</answer>
+    <answer correct="true">&lt;Spinner /&gt;</answer>
+    <answer correct="false">The previous page</answer>
+    <answer correct="false">An error message</answer>
+    <explanation lang="en">When a child suspends, for example lazy code or use(promise), the nearest Suspense shows its fallback.</explanation>
+  </question>
+  <question id="prog_react_114" level="3">
+    <prompt lang="en">In React 19, how do you write an error boundary yourself?</prompt>
+    <answer correct="false">With a useCatch Hook</answer>
+    <answer correct="false">With a try/catch block wrapping all the JSX</answer>
+    <answer correct="true">As a class with getDerivedStateFromError</answer>
+    <answer correct="false">With &lt;Suspense onError&gt;</answer>
+    <explanation lang="en">React has no Hook for this. Error boundaries are still classes, or you use a library like react-error-boundary.</explanation>
+  </question>
+  <question id="prog_react_115" level="3">
+    <prompt lang="en">Which error does an error boundary not catch?</prompt>
+    <answer correct="false">An error thrown while a child renders</answer>
+    <answer correct="true">An error thrown inside an onClick handler</answer>
+    <answer correct="false">An error thrown inside a child's useEffect</answer>
+    <answer correct="false">A failed lazy() import</answer>
+    <explanation lang="en">Boundaries catch errors in rendering and effects. Event handlers run outside rendering, so use try/catch there.</explanation>
+  </question>
+  <question id="prog_react_116" level="3">
+    <prompt lang="en">What does createPortal(&lt;Modal /&gt;, document.body) do?</prompt>
+    <answer correct="false">Opens the modal in a new browser window</answer>
+    <answer correct="true">Renders Modal in body, outside the parent DOM</answer>
+    <answer correct="false">Moves the whole app into body</answer>
+    <answer correct="false">Loads Modal from another site</answer>
+    <explanation lang="en">A portal puts children into another DOM node, which helps modals and tooltips escape overflow and z-index.</explanation>
+  </question>
+  <question id="prog_react_117" level="3">
+    <prompt lang="en">What does "use client" at the top of a file mean?</prompt>
+    <answer correct="true">Its components are Client Components</answer>
+    <answer correct="false">Its code runs only on the server</answer>
+    <answer correct="false">It turns off server rendering</answer>
+    <answer correct="false">It delays loading until the page is idle</answer>
+    <explanation lang="en">It marks a boundary: the module and what it imports are sent to the browser and may use state and events.</explanation>
+  </question>
+  <question id="prog_react_118" level="3">
+    <prompt lang="en">Which of these can a Server Component not use?</prompt>
+    <answer correct="false">async/await</answer>
+    <answer correct="false">Reading files on the server</answer>
+    <answer correct="true">useState and onClick</answer>
+    <answer correct="false">Rendering Client Components</answer>
+    <explanation lang="en">Server Components run on the server and ship no code for interactivity, so state and event handlers need a Client Component.</explanation>
+  </question>
+  <question id="prog_react_119" level="3">
+    <prompt lang="en">What is hydration?</prompt>
+    <answer correct="false">Loading images lazily</answer>
+    <answer correct="false">Compressing JavaScript bundles to load faster</answer>
+    <answer correct="true">Attaching React to server-rendered HTML</answer>
+    <answer correct="false">Saving state to localStorage</answer>
+    <explanation lang="en">hydrateRoot makes server HTML interactive: React renders the same tree in the browser and attaches handlers.</explanation>
+  </question>
+  <question id="prog_react_120" level="3">
+    <prompt lang="en">What is reconciliation in React?</prompt>
+    <answer correct="true">Comparing the new UI tree with the old one</answer>
+    <answer correct="false">Merging two Git branches</answer>
+    <answer correct="false">Sorting state alphabetically</answer>
+    <answer correct="false">Combining CSS files</answer>
+    <explanation lang="en">After a render, React diffs the new tree against the previous one and applies only the needed DOM changes.</explanation>
+  </question>
+  <question id="prog_react_121" level="4">
+    <prompt lang="en">What does useActionState(action, initial) return?</prompt>
+    <answer correct="true">[state, dispatchAction, isPending]</answer>
+    <answer correct="false">[state, setState]</answer>
+    <answer correct="false">{ data, error, loading }</answer>
+    <answer correct="false">A Promise of the new state after the action</answer>
+    <explanation lang="en">It returns the latest state, a function that triggers the action, and a flag that is true while it is pending.</explanation>
+  </question>
+  <question id="prog_react_122" level="4">
+    <prompt lang="en">With &lt;form action={formAction}&gt; from useActionState, what does the action function receive?</prompt>
+    <answer correct="false">Only the submit event</answer>
+    <answer correct="true">The previous state and the FormData</answer>
+    <answer correct="false">The new state only</answer>
+    <answer correct="false">The form's DOM node and its submit event</answer>
+    <explanation lang="en">The action is called with the previous state first, then the payload, which for a form is its FormData.</explanation>
+  </question>
+  <question id="prog_react_123" level="4">
+    <prompt lang="en">Where must useFormStatus be called to get a form's pending state?</prompt>
+    <answer correct="false">In the same component that renders the &lt;form&gt;</answer>
+    <answer correct="false">In any component on the page</answer>
+    <answer correct="false">In the form's onSubmit handler</answer>
+    <answer correct="true">In a component rendered inside the &lt;form&gt;</answer>
+    <explanation lang="en">useFormStatus, from react-dom, reads the parent &lt;form&gt;. It does not see a form rendered by the same component.</explanation>
+  </question>
+  <question id="prog_react_124" level="4">
+    <prompt lang="en">What is useOptimistic for?</prompt>
+    <answer correct="false">Prefetching data before a click</answer>
+    <answer correct="false">Retrying failed requests until they succeed</answer>
+    <answer correct="false">Caching results between pages</answer>
+    <answer correct="true">Showing expected results during an action</answer>
+    <explanation lang="en">It shows a temporary value during the action. When the action ends, the UI shows the real state again.</explanation>
+  </question>
+  <question id="prog_react_125" level="4">
+    <prompt lang="en">In React 19, &lt;form action={save}&gt; is submitted. What happens?</prompt>
+    <answer correct="false">The page reloads with a GET request</answer>
+    <answer correct="false">save gets the submit event object</answer>
+    <answer correct="true">save is called with the form's FormData</answer>
+    <answer correct="false">React ignores a function action</answer>
+    <explanation lang="en">React calls the function in a Transition with a FormData of the named inputs. No preventDefault is needed.</explanation>
+  </question>
+  <question id="prog_react_126" level="4">
+    <prompt lang="en">What can use() do that other Hooks cannot?</prompt>
+    <answer correct="false">Run only on the server</answer>
+    <answer correct="false">Keep running after the component unmounts</answer>
+    <answer correct="false">Change props</answer>
+    <answer correct="true">Be called inside if statements and loops</answer>
+    <explanation lang="en">use reads a Promise or a context and, unlike Hooks such as useContext, may be called conditionally.</explanation>
+  </question>
+  <question id="prog_react_127" level="4">
+    <prompt lang="en">A component calls use(promise) and the promise is still pending. What happens?</prompt>
+    <answer correct="false">use returns undefined</answer>
+    <answer correct="true">It suspends until the promise resolves</answer>
+    <answer correct="false">React blocks the main thread</answer>
+    <answer correct="false">The component renders with null</answer>
+    <explanation lang="en">The component suspends, the nearest Suspense shows its fallback, and React renders again once the promise resolves.</explanation>
+  </question>
+  <question id="prog_react_128" level="4">
+    <prompt lang="en">The promise passed to use() rejects. What handles the error?</prompt>
+    <answer correct="false">A try/catch around use()</answer>
+    <answer correct="true">The nearest error boundary</answer>
+    <answer correct="false">use returns the error object</answer>
+    <answer correct="false">The Suspense fallback</answer>
+    <explanation lang="en">use cannot be wrapped in try/catch. A rejected promise is thrown to the nearest error boundary.</explanation>
+  </question>
+  <question id="prog_react_129" level="4">
+    <prompt lang="en">What does startTransition from useTransition do?</prompt>
+    <answer correct="true">Marks state updates as non-urgent</answer>
+    <answer correct="false">Animates elements between pages</answer>
+    <answer correct="false">Runs code in a Web Worker</answer>
+    <answer correct="false">Delays a state update by a fixed time</answer>
+    <explanation lang="en">Updates in a transition can be interrupted by urgent ones like typing, and isPending tells you they are running.</explanation>
+  </question>
+  <question id="prog_react_130" level="4">
+    <prompt lang="en">What does useDeferredValue(query) give you?</prompt>
+    <answer correct="false">query after a fixed 300 ms delay</answer>
+    <answer correct="true">A version of query that may lag behind</answer>
+    <answer correct="false">query saved to the URL</answer>
+    <answer correct="false">A Promise of query</answer>
+    <explanation lang="en">React first renders with the old value and then renders the new one in the background, keeping typing responsive.</explanation>
+  </question>
+  <question id="prog_react_131" level="4">
+    <prompt lang="en">memo(Child) gets style={{ color: "red" }}. Does it re-render when the parent does?</prompt>
+    <answer correct="false">No, memo skips it</answer>
+    <answer correct="true">Yes, the object is new each time</answer>
+    <answer correct="false">Only if color changes</answer>
+    <answer correct="false">No, styles are ignored by memo</answer>
+    <explanation lang="en">{ color: "red" } creates a new object every render, so the shallow compare fails. Hoist it or wrap it in useMemo.</explanation>
+  </question>
+  <question id="prog_react_132" level="4">
+    <prompt lang="en">When does wrapping a handler in useCallback actually help?</prompt>
+    <answer correct="false">Always, it makes every function faster</answer>
+    <answer correct="false">When the function is used only once</answer>
+    <answer correct="true">When passed to a memo child or an effect dep</answer>
+    <answer correct="false">When the component has no props</answer>
+    <explanation lang="en">A stable function identity matters only to code that compares it, like memo props or effect dependencies.</explanation>
+  </question>
+  <question id="prog_react_133" level="4">
+    <prompt lang="en">A provider gets value={{ user, logout }} as a new object each render. What is the effect?</prompt>
+    <answer correct="false">Nothing, React compares objects deeply</answer>
+    <answer correct="false">Only the provider re-renders</answer>
+    <answer correct="false">Consumers stop updating</answer>
+    <answer correct="true">Every consumer re-renders each time</answer>
+    <explanation lang="en">Context compares the value with Object.is. Wrap the object in useMemo so consumers render only when it changes.</explanation>
+  </question>
+  <question id="prog_react_134" level="4">
+    <prompt lang="en">Parent renders Child, and both have useEffect. On mount, which effect runs first?</prompt>
+    <answer correct="false">Parent's effect</answer>
+    <answer correct="false">They run at the same time</answer>
+    <answer correct="false">The order is random</answer>
+    <answer correct="true">Child's effect</answer>
+    <explanation lang="en">React renders top-down but runs effects bottom-up, so children's effects run before their parents'.</explanation>
+  </question>
+  <question id="prog_react_135" level="4">
+    <prompt lang="en">What is new about ref callbacks in React 19?</prompt>
+    <answer correct="false">They run before render</answer>
+    <answer correct="false">They must be async</answer>
+    <answer correct="false">They fully replace useRef and createRef</answer>
+    <answer correct="true">They can return a cleanup function</answer>
+    <explanation lang="en">A ref callback may return a function. React calls it when the element is removed, instead of calling the ref with null.</explanation>
+  </question>
+  <question id="prog_react_136" level="4">
+    <prompt lang="en">In React 19, a component renders &lt;title&gt;Cart&lt;/title&gt;. Where does it end up?</prompt>
+    <answer correct="false">Inside the component's &lt;div&gt;</answer>
+    <answer correct="false">Nowhere, it is ignored</answer>
+    <answer correct="false">In a new browser tab</answer>
+    <answer correct="true">In the document &lt;head&gt;</answer>
+    <explanation lang="en">React 19 hoists &lt;title&gt;, &lt;meta&gt; and &lt;link&gt; tags rendered in components into the document head.</explanation>
+  </question>
+  <question id="prog_react_137" level="4">
+    <prompt lang="en">Which Hook is designed for subscribing to an external store, like a browser API?</prompt>
+    <answer correct="true">useSyncExternalStore</answer>
+    <answer correct="false">useEffectEvent</answer>
+    <answer correct="false">useInsertionEffect</answer>
+    <answer correct="false">useImperativeHandle</answer>
+    <explanation lang="en">useSyncExternalStore(subscribe, getSnapshot) subscribes to outside data and re-renders when the snapshot changes.</explanation>
+  </question>
+  <question id="prog_react_138" level="4">
+    <prompt lang="en">Which method lets a class error boundary show a fallback UI after an error?</prompt>
+    <answer correct="false">componentWillCatch</answer>
+    <answer correct="false">static getDerivedStateFromProps</answer>
+    <answer correct="false">renderError</answer>
+    <answer correct="true">static getDerivedStateFromError</answer>
+    <explanation lang="en">getDerivedStateFromError returns new state that switches to the fallback. componentDidCatch is for logging.</explanation>
+  </question>
+  <question id="prog_react_139" level="4">
+    <prompt lang="en">A click inside a portal bubbles to which onClick handlers?</prompt>
+    <answer correct="false">Only handlers on document.body</answer>
+    <answer correct="true">Handlers of its React ancestors</answer>
+    <answer correct="false">None, portals stop events</answer>
+    <answer correct="false">Only handlers inside the portal</answer>
+    <explanation lang="en">Events from a portal bubble by the React tree, not the DOM tree, so the parent component's onClick still fires.</explanation>
+  </question>
+  <question id="prog_react_140" level="4">
+    <prompt lang="en">Which kind of component may be an async function that awaits data?</prompt>
+    <answer correct="false">Client Components</answer>
+    <answer correct="true">Server Components</answer>
+    <answer correct="false">Class components</answer>
+    <answer correct="false">Components inside &lt;StrictMode&gt; only</answer>
+    <explanation lang="en">Server Components can be async and await data directly while rendering. Client Components cannot be async.</explanation>
+  </question>
+  <question id="prog_react_141" level="4">
+    <prompt lang="en">A Server Component passes onClick={handle} to a Client Component. What happens?</prompt>
+    <answer correct="false">It works like any prop</answer>
+    <answer correct="false">handle runs on the server on each click</answer>
+    <answer correct="true">An error: functions are not serializable</answer>
+    <answer correct="false">React converts handle to a string</answer>
+    <explanation lang="en">Props crossing to the client must be serializable. Plain functions are not; only Server Functions can be passed.</explanation>
+  </question>
+  <question id="prog_react_142" level="4">
+    <prompt lang="en">What does the "use server" directive mark?</prompt>
+    <answer correct="false">Server Components</answer>
+    <answer correct="true">Server Functions the client can call</answer>
+    <answer correct="false">Files that the bundler skips during the build</answer>
+    <answer correct="false">Code that runs only in tests</answer>
+    <explanation lang="en">"use server" marks functions the client can call over the network. Server Components need no directive.</explanation>
+  </question>
+  <question id="prog_react_143" level="4">
+    <prompt lang="en">How can a Client Component show a Server Component?</prompt>
+    <answer correct="false">By importing it directly</answer>
+    <answer correct="false">By calling it like a regular function in JSX</answer>
+    <answer correct="true">By getting it as children or another prop</answer>
+    <answer correct="false">By wrapping it in useEffect</answer>
+    <explanation lang="en">Importing it would make it client code. A Server Component parent can pass it in as children instead.</explanation>
+  </question>
+  <question id="prog_react_144" level="4">
+    <prompt lang="en">Which code in render most likely causes a hydration mismatch?</prompt>
+    <answer correct="true">&lt;p&gt;{Date.now()}&lt;/p&gt;</answer>
+    <answer correct="false">&lt;p&gt;{props.title}&lt;/p&gt;</answer>
+    <answer correct="false">&lt;p&gt;{2 + 2}&lt;/p&gt;</answer>
+    <answer correct="false">&lt;p&gt;{items.length}&lt;/p&gt;</answer>
+    <explanation lang="en">The server and the browser render at different times, so Date.now() gives different text and the HTML does not match.</explanation>
+  </question>
+  <question id="prog_react_145" level="4">
+    <prompt lang="en">A timestamp unavoidably differs between server and client. What silences its mismatch warning?</prompt>
+    <answer correct="false">key={Date.now()}</answer>
+    <answer correct="false">useMemo around the text</answer>
+    <answer correct="true">suppressHydrationWarning on the element</answer>
+    <answer correct="false">Wrapping it in &lt;StrictMode&gt;</answer>
+    <explanation lang="en">suppressHydrationWarning silences text mismatches one level deep. Use it only for unavoidable cases like timestamps.</explanation>
+  </question>
+  <question id="prog_react_146" level="4">
+    <prompt lang="en">What happens in React's commit phase?</prompt>
+    <answer correct="false">Components are called to build their JSX</answer>
+    <answer correct="false">Code is compiled to JavaScript</answer>
+    <answer correct="true">React applies the changes to the DOM</answer>
+    <answer correct="false">State updates are queued</answer>
+    <explanation lang="en">In the render phase React calls components and computes changes. In the commit phase it updates the DOM, then effects run.</explanation>
+  </question>
+  <question id="prog_react_147" level="4">
+    <prompt lang="en">{flag ? &lt;div&gt;&lt;Counter /&gt;&lt;/div&gt; : &lt;section&gt;&lt;Counter /&gt;&lt;/section&gt;} shows 2. flag flips. What is shown?</prompt>
+    <answer correct="true">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">The parent element type changed from div to section, so React removes the whole subtree and Counter starts over.</explanation>
+  </question>
+  <question id="prog_react_148" level="4">
+    <prompt lang="en">Since React 18, are state updates inside setTimeout batched?</prompt>
+    <answer correct="false">No, each one still causes its own render</answer>
+    <answer correct="false">Only in class components</answer>
+    <answer correct="false">Only with flushSync</answer>
+    <answer correct="true">Yes, batching is automatic everywhere</answer>
+    <explanation lang="en">With createRoot, React batches updates from timeouts, promises and native events, not only from React events.</explanation>
+  </question>
+  <question id="prog_react_149" level="4">
+    <prompt lang="en">What does flushSync(() =&gt; setOpen(true)) from react-dom do?</prompt>
+    <answer correct="false">Delays the DOM update until the next frame</answer>
+    <answer correct="false">Batches it with later updates</answer>
+    <answer correct="true">Applies the update to the DOM right away</answer>
+    <answer correct="false">Sends the update to the server</answer>
+    <explanation lang="en">flushSync forces React to render and commit at once, so the next line can read the updated DOM. Use it rarely.</explanation>
+  </question>
+  <question id="prog_react_150" level="4">
+    <prompt lang="en">React Testing Library recommends which query first for a Save button?</prompt>
+    <answer correct="false">container.querySelector("button.save")</answer>
+    <answer correct="true">getByRole("button", { name: "Save" })</answer>
+    <answer correct="false">getByTestId("save")</answer>
+    <answer correct="false">getByClassName("save")</answer>
+    <explanation lang="en">Queries by role and accessible name find elements the way users and screen readers do, so tests stay meaningful.</explanation>
+  </question>
+  <question id="prog_react_151" level="4">
+    <prompt lang="en">In React Testing Library, which query fits checking that an element is not shown?</prompt>
+    <answer correct="true">queryByText</answer>
+    <answer correct="false">getByText</answer>
+    <answer correct="false">findByText</answer>
+    <answer correct="false">getAllByText</answer>
+    <explanation lang="en">queryBy returns null when nothing matches, so you can assert absence. getBy throws and findBy waits.</explanation>
+  </question>
+  <question id="prog_react_152" level="4">
+    <prompt lang="en">Text appears only after a fetch finishes. Which RTL query waits for it?</prompt>
+    <answer correct="false">getByText</answer>
+    <answer correct="false">await queryByText(...)</answer>
+    <answer correct="true">await findByText(...)</answer>
+    <answer correct="false">screen.debug()</answer>
+    <explanation lang="en">findBy returns a Promise that keeps retrying until the element appears or a timeout passes.</explanation>
+  </question>
+  <question id="prog_react_153" level="4">
+    <prompt lang="en">In React 19, where should act be imported from?</prompt>
+    <answer correct="false">react-dom/test-utils</answer>
+    <answer correct="false">react-test-renderer</answer>
+    <answer correct="true">react</answer>
+    <answer correct="false">react-dom/server</answer>
+    <explanation lang="en">React 19 moved act to the react package. Importing it from react-dom/test-utils is deprecated.</explanation>
+  </question>
+  <question id="prog_react_154" level="4">
+    <prompt lang="en">Why may a Redux Toolkit createSlice reducer write state.count++?</prompt>
+    <answer correct="true">Immer turns it into an immutable update</answer>
+    <answer correct="false">The store is copied on every action</answer>
+    <answer correct="false">Redux no longer needs state to be immutable</answer>
+    <answer correct="false">count is a special mutable field</answer>
+    <explanation lang="en">createSlice wraps reducers with Immer, which records the changes on a draft and produces a new state object.</explanation>
+  </question>
+  <question id="prog_react_155" level="4">
+    <prompt lang="en">With Zustand, const count = useStore(s =&gt; s.count). When does the component re-render?</prompt>
+    <answer correct="true">When count changes</answer>
+    <answer correct="false">When any store field changes</answer>
+    <answer correct="false">Never, Zustand has no updates</answer>
+    <answer correct="false">On every animation frame</answer>
+    <explanation lang="en">Zustand compares the selected value, so a component re-renders only when its slice changes. No provider is needed.</explanation>
+  </question>
+  <question id="prog_react_156" level="4">
+    <prompt lang="en">In the Next.js App Router, what is a component in the app folder by default?</prompt>
+    <answer correct="false">A Client Component</answer>
+    <answer correct="true">A Server Component</answer>
+    <answer correct="false">A class component</answer>
+    <answer correct="false">A static HTML file</answer>
+    <explanation lang="en">Components in app are Server Components by default. Add "use client" to use state, effects and events.</explanation>
+  </question>
+  <question id="prog_react_157" level="4">
+    <prompt lang="en">In React Router, where does a nested child route render inside its parent layout?</prompt>
+    <answer correct="false">In &lt;Children /&gt;</answer>
+    <answer correct="false">In &lt;Route.Slot /&gt;</answer>
+    <answer correct="false">In &lt;Nested /&gt;</answer>
+    <answer correct="true">In &lt;Outlet /&gt;</answer>
+    <explanation lang="en">The parent route's component renders &lt;Outlet /&gt;, and React Router puts the matching child route there.</explanation>
+  </question>
+  <question id="prog_react_158" level="4">
+    <prompt lang="en">A list renders 10,000 rows and scrolls slowly. What is the usual fix?</prompt>
+    <answer correct="true">Virtualize it, rendering only visible rows</answer>
+    <answer correct="false">Wrap each row in useEffect</answer>
+    <answer correct="false">Use index keys</answer>
+    <answer correct="false">Add Strict Mode</answer>
+    <explanation lang="en">Libraries like react-window or TanStack Virtual keep only the rows on screen in the DOM.</explanation>
+  </question>
+  <question id="prog_react_159" level="4">
+    <prompt lang="en">Why should you measure React performance in a production build?</prompt>
+    <answer correct="false">Production builds log more timing details</answer>
+    <answer correct="false">DevTools works only in production</answer>
+    <answer correct="true">Dev mode adds checks that slow rendering</answer>
+    <answer correct="false">Hooks run only in production</answer>
+    <explanation lang="en">Development mode includes extra warnings and Strict Mode double renders, so timings there look worse than real.</explanation>
+  </question>
+  <question id="prog_react_160" level="4">
+    <prompt lang="en">What does React Compiler do?</prompt>
+    <answer correct="true">Adds automatic memoization at build time</answer>
+    <answer correct="false">Compiles React into WebAssembly</answer>
+    <answer correct="false">Replaces JSX with HTML templates</answer>
+    <answer correct="false">Converts class components to Hooks for you</answer>
+    <explanation lang="en">It analyzes components at build time and inserts memoization, so manual useMemo, useCallback and memo are needed less.</explanation>
+  </question>
+  <question id="prog_react_161" level="5">
+    <prompt lang="en">Effect with []: setInterval(() =&gt; setCount(count + 1), 1000). What is count after 5 s?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">It keeps growing forever</answer>
+    <explanation lang="en">The interval's closure always sees count = 0 from the first render, so it keeps setting 1. Use setCount(c =&gt; c + 1).</explanation>
+  </question>
+  <question id="prog_react_162" level="5">
+    <prompt lang="en">What does useEffect(() =&gt; { setCount(count + 1); }) with no dependency array cause?</prompt>
+    <answer correct="false">One extra render</answer>
+    <answer correct="true">An endless render loop</answer>
+    <answer correct="false">Nothing, React ignores it</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">The effect runs after every render and sets new state, which renders again and runs the effect again, forever.</explanation>
+  </question>
+  <question id="prog_react_163" level="5">
+    <prompt lang="en">Why is defining function Row() inside the body of List a performance and state bug?</prompt>
+    <answer correct="false">Row cannot receive props</answer>
+    <answer correct="false">Nested functions cannot return JSX</answer>
+    <answer correct="false">Row runs only once</answer>
+    <answer correct="true">Row is a new component type on each render</answer>
+    <explanation lang="en">Each List render creates a different Row function, so React unmounts and remounts every Row, losing its state.</explanation>
+  </question>
+  <question id="prog_react_164" level="5">
+    <prompt lang="en">fullName depends on first and last in state. What is the best way to get it?</prompt>
+    <answer correct="false">Sync a fullName state in useEffect</answer>
+    <answer correct="false">Store it in a ref</answer>
+    <answer correct="false">Use useLayoutEffect</answer>
+    <answer correct="true">Calculate it during render</answer>
+    <explanation lang="en">Values that can be computed from props or state should be computed while rendering. An effect adds an extra render.</explanation>
+  </question>
+  <question id="prog_react_165" level="5">
+    <prompt lang="en">When should you use useLayoutEffect instead of useEffect?</prompt>
+    <answer correct="false">For every data fetch</answer>
+    <answer correct="false">For code that must run on the server</answer>
+    <answer correct="false">To run code before the first render</answer>
+    <answer correct="true">To measure layout before the browser paints</answer>
+    <explanation lang="en">useLayoutEffect runs after DOM changes but before paint, so a tooltip can be measured and moved without flicker.</explanation>
+  </question>
+  <question id="prog_react_166" level="5">
+    <prompt lang="en">What did the Fiber architecture make possible?</prompt>
+    <answer correct="false">Running React apps without any JavaScript</answer>
+    <answer correct="false">Writing components in CSS</answer>
+    <answer correct="false">Using Hooks in class components</answer>
+    <answer correct="true">Pausing and resuming rendering work</answer>
+    <explanation lang="en">Fiber splits rendering into small units of work, which enables interruptible, prioritized concurrent rendering.</explanation>
+  </question>
+  <question id="prog_react_167" level="5">
+    <prompt lang="en">&lt;div&gt;{show &amp;&amp; &lt;p&gt;Hi&lt;/p&gt;}&lt;Counter /&gt;&lt;/div&gt;. Counter is at 3 and show turns true. What does it show?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">It remounts and logs an error</answer>
+    <explanation lang="en">false still holds the first child slot, so Counter stays in the second slot and keeps its state.</explanation>
+  </question>
+  <question id="prog_react_168" level="5">
+    <prompt lang="en">&lt;Item key="a1" /&gt; is rendered. Inside Item, what is props.key?</prompt>
+    <answer correct="false">"a1"</answer>
+    <answer correct="true">undefined</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="en">key is used by React itself and is not passed as a prop. Pass the value under another name, like id.</explanation>
+  </question>
+  <question id="prog_react_169" level="5">
+    <prompt lang="en">items.map(i =&gt; &lt;li&gt;&lt;Item key={i.id} /&gt;&lt;/li&gt;) still warns about keys. Why?</prompt>
+    <answer correct="false">Item must be a class</answer>
+    <answer correct="false">ids cannot be numbers</answer>
+    <answer correct="false">Built-in elements like li cannot have keys</answer>
+    <answer correct="true">The key must be on the outer &lt;li&gt;</answer>
+    <explanation lang="en">Keys belong on the elements returned directly by map. Here those are the &lt;li&gt; elements, which have no key.</explanation>
+  </question>
+  <question id="prog_react_170" level="5">
+    <prompt lang="en">What happens with key={Math.random()} on list items?</prompt>
+    <answer correct="false">React shuffles the items into random order</answer>
+    <answer correct="false">Keys are ignored in production</answer>
+    <answer correct="false">Nothing, any unique key works</answer>
+    <answer correct="true">Every item remounts on every render</answer>
+    <explanation lang="en">The key changes on each render, so React treats every item as new: DOM and state are thrown away each time.</explanation>
+  </question>
+  <question id="prog_react_171" level="5">
+    <prompt lang="en">In React 19, what happens to propTypes set on a function component?</prompt>
+    <answer correct="false">React checks them in production too</answer>
+    <answer correct="false">They throw on a wrong type</answer>
+    <answer correct="true">React ignores them</answer>
+    <answer correct="false">They are converted to TypeScript</answer>
+    <explanation lang="en">React 19 removed propTypes checks. Use TypeScript or another type checker to validate props.</explanation>
+  </question>
+  <question id="prog_react_172" level="5">
+    <prompt lang="en">What is useImperativeHandle for?</prompt>
+    <answer correct="false">Handling errors thrown inside effect code</answer>
+    <answer correct="true">Choosing what a parent's ref can access</answer>
+    <answer correct="false">Running code before paint</answer>
+    <answer correct="false">Reading form status</answer>
+    <explanation lang="en">It lets a component expose a custom object, such as { focus }, to a ref instead of the whole DOM node.</explanation>
+  </question>
+  <question id="prog_react_173" level="5">
+    <prompt lang="en">Why should lazy() be called at the top level of a module, not inside a component?</prompt>
+    <answer correct="false">lazy works only in class components</answer>
+    <answer correct="true">In a component, each render remounts it</answer>
+    <answer correct="false">Top-level code runs on the server only</answer>
+    <answer correct="false">React requires lazy in index.js</answer>
+    <explanation lang="en">lazy returns a new component type each time it is called, so calling it during render loses state on every render.</explanation>
+  </question>
+  <question id="prog_react_174" level="5">
+    <prompt lang="en">What must the Promise from lazy's load function resolve to?</prompt>
+    <answer correct="true">An object whose default is a component</answer>
+    <answer correct="false">A JSX element</answer>
+    <answer correct="false">A string with the module's path</answer>
+    <answer correct="false">A string of the component's rendered HTML</answer>
+    <explanation lang="en">lazy renders the default property. For a named export, map it: .then(m =&gt; ({ default: m.Chart })).</explanation>
+  </question>
+  <question id="prog_react_175" level="5">
+    <prompt lang="en">In memo(Comp, arePropsEqual), what should arePropsEqual return to skip a re-render?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">The new props</answer>
+    <explanation lang="en">It returns true when old and new props are equal, so React reuses the last result. Wrong logic leaves stale UI.</explanation>
+  </question>
+  <question id="prog_react_176" level="5">
+    <prompt lang="en">Why can dispatch from useReducer be left out of effect dependencies?</prompt>
+    <answer correct="false">Effects ignore functions</answer>
+    <answer correct="true">Its identity is stable across renders</answer>
+    <answer correct="false">It is created inside the effect</answer>
+    <answer correct="false">React copies it into every effect for you</answer>
+    <explanation lang="en">React guarantees that dispatch, like a useState setter, stays the same function, so listing it changes nothing.</explanation>
+  </question>
+  <question id="prog_react_177" level="5">
+    <prompt lang="en">Which state update during rendering does React allow?</prompt>
+    <answer correct="true">Its own state, guarded by a condition</answer>
+    <answer correct="false">A parent's state</answer>
+    <answer correct="false">Any state, inside a loop</answer>
+    <answer correct="false">A sibling's state, updated through a ref</answer>
+    <explanation lang="en">To adjust state when a prop changes, a component may set its own state while rendering if guarded, like if (prev !== items).</explanation>
+  </question>
+  <question id="prog_react_178" level="5">
+    <prompt lang="en">App renders &lt;Layout&gt;&lt;Expensive /&gt;&lt;/Layout&gt;. Layout's own state changes. Does Expensive re-render?</prompt>
+    <answer correct="true">No, its element came from App unchanged</answer>
+    <answer correct="false">Yes, all children always re-render with it</answer>
+    <answer correct="false">Only if Expensive uses memo</answer>
+    <answer correct="false">Yes, twice in production</answer>
+    <explanation lang="en">App created the Expensive element and App did not re-render, so the same children object is passed and skipped.</explanation>
+  </question>
+  <question id="prog_react_179" level="5">
+    <prompt lang="en">A memo component reads a context with useContext. The context value changes. What happens?</prompt>
+    <answer correct="false">memo blocks the update</answer>
+    <answer correct="false">It updates only on the next prop change</answer>
+    <answer correct="true">It re-renders anyway</answer>
+    <answer correct="false">It throws an error</answer>
+    <explanation lang="en">memo only compares props. A component always re-renders when a context it reads changes.</explanation>
+  </question>
+  <question id="prog_react_180" level="5">
+    <prompt lang="en">Why not wrap setText for a controlled &lt;input&gt; in startTransition?</prompt>
+    <answer correct="false">Transitions only work with fetch requests</answer>
+    <answer correct="false">startTransition is async-only</answer>
+    <answer correct="false">Inputs cannot have state</answer>
+    <answer correct="true">Typing must update the input urgently</answer>
+    <explanation lang="en">Transition updates can be delayed, so the input would lag. Keep the input urgent and defer only the heavy part.</explanation>
+  </question>
+  <question id="prog_react_181" level="5">
+    <prompt lang="en">Navigation inside startTransition makes a shown page suspend. What does React display?</prompt>
+    <answer correct="true">The old content until the new one is ready</answer>
+    <answer correct="false">The Suspense fallback at once</answer>
+    <answer correct="false">A blank screen</answer>
+    <answer correct="false">An error boundary</answer>
+    <explanation lang="en">Transitions avoid hiding content that is already visible. React keeps the old UI, and isPending can show progress.</explanation>
+  </question>
+  <question id="prog_react_182" level="5">
+    <prompt lang="en">What must every Server Function ("use server") do with its arguments?</prompt>
+    <answer correct="false">Nothing, since only your own app can call it</answer>
+    <answer correct="true">Validate them and check the user's rights</answer>
+    <answer correct="false">Encrypt them in the browser</answer>
+    <answer correct="false">Convert them to JSX</answer>
+    <explanation lang="en">A Server Function is a public HTTP endpoint. Anyone can call it with any data, so check input and permissions.</explanation>
+  </question>
+  <question id="prog_react_183" level="5">
+    <prompt lang="en">In Server Components, what does React's cache(fn) do?</prompt>
+    <answer correct="false">Stores fn results in the browser</answer>
+    <answer correct="false">Caches results forever across all users</answer>
+    <answer correct="false">Makes fn run on the client</answer>
+    <answer correct="true">Reuses results for the same args per request</answer>
+    <explanation lang="en">cache memoizes a function for one server request, so several components can call getUser(id) with one fetch.</explanation>
+  </question>
+  <question id="prog_react_184" level="5">
+    <prompt lang="en">In React 19.2, what does &lt;Activity mode="hidden"&gt; do to its children?</prompt>
+    <answer correct="true">Hides them but keeps their state</answer>
+    <answer correct="false">Unmounts them and drops all their state</answer>
+    <answer correct="false">Renders them on the server only</answer>
+    <answer correct="false">Pauses their CSS animations</answer>
+    <explanation lang="en">Hidden Activity children keep their state, their effects are cleaned up, and their updates run at low priority.</explanation>
+  </question>
+  <question id="prog_react_185" level="5">
+    <prompt lang="en">In React 19.2, what is useEffectEvent for?</prompt>
+    <answer correct="false">Adding DOM event listeners</answer>
+    <answer correct="false">Replacing onClick props</answer>
+    <answer correct="true">Using latest values without effect re-runs</answer>
+    <answer correct="false">Running effects during render</answer>
+    <explanation lang="en">A function from useEffectEvent sees the latest props and state but is not a dependency, so it does not re-trigger the effect.</explanation>
+  </question>
+  <question id="prog_react_186" level="5">
+    <prompt lang="en">getSnapshot passed to useSyncExternalStore returns { ...store } each call. What happens?</prompt>
+    <answer correct="false">It works, just slower</answer>
+    <answer correct="true">An infinite render loop</answer>
+    <answer correct="false">React deep-compares the objects</answer>
+    <answer correct="false">The store stops sending updates</answer>
+    <explanation lang="en">React compares snapshots with Object.is. A new object every call looks like a change each time, causing a loop.</explanation>
+  </question>
+  <question id="prog_react_187" level="5">
+    <prompt lang="en">In concurrent rendering, what is "tearing"?</prompt>
+    <answer correct="true">UI parts showing different store values</answer>
+    <answer correct="false">A CSS layout glitch</answer>
+    <answer correct="false">A memory leak in effects</answer>
+    <answer correct="false">Splitting a bundle into chunks</answer>
+    <explanation lang="en">If a store changes mid-render, some components may read the old value and some the new. useSyncExternalStore prevents it.</explanation>
+  </question>
+  <question id="prog_react_188" level="5">
+    <prompt lang="en">With SSR and several Suspense boundaries, how does React 18+ hydrate?</prompt>
+    <answer correct="false">The whole page at once, top to bottom</answer>
+    <answer correct="false">Only after all JavaScript is loaded</answer>
+    <answer correct="true">Boundary by boundary, clicked parts first</answer>
+    <answer correct="false">Only the parts that use state</answer>
+    <explanation lang="en">Selective hydration hydrates each Suspense boundary separately and prioritizes the one the user interacts with.</explanation>
+  </question>
+  <question id="prog_react_189" level="5">
+    <prompt lang="en">Which react-dom/server API streams HTML in Node.js with Suspense support?</prompt>
+    <answer correct="false">renderToString</answer>
+    <answer correct="true">renderToPipeableStream</answer>
+    <answer correct="false">renderToStaticMarkup</answer>
+    <answer correct="false">hydrateRoot</answer>
+    <explanation lang="en">renderToPipeableStream sends the shell first and streams Suspense content as it resolves. Web streams use renderToReadableStream.</explanation>
+  </question>
+  <question id="prog_react_190" level="5">
+    <prompt lang="en">A Client Component calls use(fetch(url)) directly in render. What goes wrong?</prompt>
+    <answer correct="false">use cannot read fetch results</answer>
+    <answer correct="false">The data is fetched only once</answer>
+    <answer correct="true">A new Promise each render keeps it suspending</answer>
+    <answer correct="false">It runs only on the server</answer>
+    <explanation lang="en">Promises passed to use in Client Components must be cached. Create them in a Server Component or read them from a cache.</explanation>
+  </question>
+  <question id="prog_react_191" level="5">
+    <prompt lang="en">Since React 17, where does React attach its event listeners?</prompt>
+    <answer correct="true">On the root container of the app</answer>
+    <answer correct="false">On every DOM element that has a handler</answer>
+    <answer correct="false">On document only</answer>
+    <answer correct="false">On window only</answer>
+    <explanation lang="en">Delegating to the root container lets several React apps or versions run on one page without conflicts.</explanation>
+  </question>
+  <question id="prog_react_192" level="5">
+    <prompt lang="en">Who is useInsertionEffect mainly meant for?</prompt>
+    <answer correct="false">Form libraries</answer>
+    <answer correct="false">Client routing libraries</answer>
+    <answer correct="true">CSS-in-JS libraries</answer>
+    <answer correct="false">Testing libraries</answer>
+    <explanation lang="en">It runs before layout effects so a CSS-in-JS library can insert &lt;style&gt; tags before anything measures the layout.</explanation>
+  </question>
+  <question id="prog_react_193" level="5">
+    <prompt lang="en">In React 19 Strict Mode (dev), what happens to a ref callback when the element first mounts?</prompt>
+    <answer correct="true">It runs, cleans up, and runs again</answer>
+    <answer correct="false">It runs once, as in production</answer>
+    <answer correct="false">It is skipped until the first update</answer>
+    <answer correct="false">It runs only after hydration</answer>
+    <explanation lang="en">React 19 Strict Mode also double-invokes ref callbacks on mount, to check that their cleanup works.</explanation>
+  </question>
+  <question id="prog_react_194" level="5">
+    <prompt lang="en">Why does React Testing Library prefer userEvent over fireEvent?</prompt>
+    <answer correct="false">userEvent skips React's handlers</answer>
+    <answer correct="false">fireEvent does not work with React</answer>
+    <answer correct="false">userEvent runs faster</answer>
+    <answer correct="true">userEvent simulates the full user interaction</answer>
+    <explanation lang="en">user.type fires focus, key, input and change events in order, while fireEvent dispatches one single event.</explanation>
+  </question>
+  <question id="prog_react_195" level="5">
+    <prompt lang="en">Which React Testing Library helper tests a custom Hook directly?</prompt>
+    <answer correct="false">render(useCounter)</answer>
+    <answer correct="true">renderHook(() =&gt; useCounter())</answer>
+    <answer correct="false">testHook(useCounter)</answer>
+    <answer correct="false">mount(useCounter())</answer>
+    <explanation lang="en">renderHook renders a tiny test component that calls the Hook and gives you result.current to inspect.</explanation>
+  </question>
+  <question id="prog_react_196" level="5">
+    <prompt lang="en">In the Next.js App Router, what must an error.js file be?</prompt>
+    <answer correct="false">A Server Component</answer>
+    <answer correct="false">A JSON file</answer>
+    <answer correct="true">A Client Component</answer>
+    <answer correct="false">An async function</answer>
+    <explanation lang="en">error.js becomes the error boundary for its route segment, and error boundaries must be Client Components.</explanation>
+  </question>
+  <question id="prog_react_197" level="5">
+    <prompt lang="en">In the Next.js App Router, what does a loading.js file create?</prompt>
+    <answer correct="false">A service worker</answer>
+    <answer correct="true">A Suspense boundary with an instant fallback</answer>
+    <answer correct="false">A progress bar shown in the browser's tab bar</answer>
+    <answer correct="false">A server-side cache</answer>
+    <explanation lang="en">Next.js wraps the segment's page in &lt;Suspense&gt; and shows loading.js as its fallback while content streams in.</explanation>
+  </question>
+  <question id="prog_react_198" level="5">
+    <prompt lang="en">Can a Server Component read a value with useContext?</prompt>
+    <answer correct="false">Yes, like any component</answer>
+    <answer correct="false">Yes, but only in production</answer>
+    <answer correct="true">No, context is not supported there</answer>
+    <answer correct="false">Only if the provider is on the server too</answer>
+    <explanation lang="en">Server Components cannot use useContext or use(context). Read context in a Client Component instead.</explanation>
+  </question>
+  <question id="prog_react_199" level="5">
+    <prompt lang="en">You want to store a function in state. Why does useState(myFn) not do that?</prompt>
+    <answer correct="false">Functions cannot be in state</answer>
+    <answer correct="false">React serializes the state into a JSON string</answer>
+    <answer correct="false">It throws in Strict Mode</answer>
+    <answer correct="true">React calls myFn and stores its return value</answer>
+    <explanation lang="en">A function argument is treated as a lazy initializer. To store the function itself, write useState(() =&gt; myFn).</explanation>
+  </question>
+  <question id="prog_react_200" level="5">
+    <prompt lang="en">dispatchAction from useActionState is called twice quickly. How does React run the action?</prompt>
+    <answer correct="false">Both calls run in parallel on the same state</answer>
+    <answer correct="false">The second call is dropped</answer>
+    <answer correct="true">One after another, each gets the last state</answer>
+    <answer correct="false">Only the second call runs</answer>
+    <explanation lang="en">useActionState queues calls in order, and each call receives the state returned by the previous one.</explanation>
+  </question>
+</question-bank>

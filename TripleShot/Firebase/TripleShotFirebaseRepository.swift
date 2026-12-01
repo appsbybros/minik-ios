@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame dd722e5), spec 05.
+// Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame f5bc7f9), spec 05.
 //
 // Translated statement by statement onto AndroidKit's Android-shaped Firebase (AFirebase.swift,
 // AFirebaseCodec.swift) and the wire codecs of Model/TripleShotModelsFirebase.swift, so every path, key, JSON type,
@@ -105,6 +105,8 @@ final class TripleShotFirebaseRepository {
         selectedCategories: S,
         gameType: GameType = .SHOOTING_CHALLENGE,
         timeLimitSeconds: Int = 60,
+        /** Topic keys of [selectedCategories]; empty means every topic of those subjects. */
+        selectedTopicKeys: KLinkedSet<String> = KLinkedSet(),
         callback: @escaping (Result<(first: String, second: Int64), Error>) -> Void
     ) where S.Element == QuestionCategory {
         let selectedCategories = KLinkedSet(selectedCategories)
@@ -121,6 +123,7 @@ final class TripleShotFirebaseRepository {
                 uid: uid,
                 playerName: playerName,
                 selectedCategories: selectedCategories,
+                selectedTopicKeys: selectedTopicKeys,
                 gameType: gameType,
                 timeLimitSeconds: timeLimitSeconds,
                 attempt: 0,
@@ -142,6 +145,7 @@ final class TripleShotFirebaseRepository {
         uid: String,
         playerName: String,
         selectedCategories: KLinkedSet<QuestionCategory>,
+        selectedTopicKeys: KLinkedSet<String>,
         gameType: GameType,
         timeLimitSeconds: Int,
         attempt: Int,
@@ -164,6 +168,7 @@ final class TripleShotFirebaseRepository {
                     uid: uid,
                     playerName: playerName,
                     selectedCategories: selectedCategories,
+                    selectedTopicKeys: selectedTopicKeys,
                     gameType: gameType,
                     timeLimitSeconds: timeLimitSeconds,
                     attempt: attempt + 1,
@@ -176,6 +181,7 @@ final class TripleShotFirebaseRepository {
                 uid: uid,
                 playerName: playerName,
                 selectedCategories: selectedCategories,
+                selectedTopicKeys: selectedTopicKeys,
                 gameType: gameType,
                 timeLimitSeconds: timeLimitSeconds,
                 seed: seed
@@ -211,28 +217,34 @@ final class TripleShotFirebaseRepository {
         }
     }
 
-    /// The `updates` map of tryCreateRoom (Kotlin 146-157): one atomic multi-path write of the room meta and the
+    /// The `updates` map of tryCreateRoom (Kotlin 150-164): one atomic multi-path write of the room meta and the
     /// host's player node. `playerName` is passed on to playerMap, which ignores it (Android).
     func roomCreationUpdates(
         uid: String,
         playerName: String,
         selectedCategories: KLinkedSet<QuestionCategory>,
+        selectedTopicKeys: KLinkedSet<String>,
         gameType: GameType,
         timeLimitSeconds: Int,
         seed: Int64
     ) -> [String: Any] {
-        return [
+        var updates: [String: Any] = [
             "meta/hostUid": uid,
             "meta/status": "WAITING",
             "meta/seed": seed,
             "meta/createdAt": AServerValue.TIMESTAMP,
             "meta/startedAt": Int64(0),
             "meta/gameType": gameType.name,
+            // Older clients read only the subjects; newer ones prefer meta/topics.
             "meta/categories": selectedCategories.map { $0.name }.stableSorted { $0.javaPrecedes($1) },
             "meta/timeLimitSeconds": timeLimitSeconds.coerceIn(10, 600),
             "meta/maxPlayers": 4,
             "players/\(uid)": playerMap(uid: uid, name: playerName)
         ]
+        if !selectedTopicKeys.isEmpty {
+            updates["meta/topics"] = selectedTopicKeys.elements.stableSorted { $0.javaPrecedes($1) }
+        }
+        return updates
     }
 
     func joinRoom(codeRaw: String, playerName: String, callback: @escaping (Result<Int64, Error>) -> Void) {

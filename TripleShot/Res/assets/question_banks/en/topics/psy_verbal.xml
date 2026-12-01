@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="en">
+  <question id="psy_verbal_001" level="1">
+    <prompt lang="en">Which pair has the same relation as painter : brush?</prompt>
+    <answer correct="true">carpenter : hammer</answer>
+    <answer correct="false">teacher : student</answer>
+    <answer correct="false">doctor : patient</answer>
+    <answer correct="false">actor : stage</answer>
+    <explanation lang="en">A painter works with a brush as a carpenter works with a hammer: a worker and the tool of the trade.</explanation>
+  </question>
+  <question id="psy_verbal_002" level="1">
+    <prompt lang="en">Which pair has the same relation as puppy : dog?</prompt>
+    <answer correct="false">cat : mouse</answer>
+    <answer correct="true">calf : cow</answer>
+    <answer correct="false">egg : hen</answer>
+    <answer correct="false">horse : stable</answer>
+    <explanation lang="en">A puppy is a young dog as a calf is a young cow. An egg is not a young animal.</explanation>
+  </question>
+  <question id="psy_verbal_003" level="1">
+    <prompt lang="en">Which pair has the same relation as hot : cold?</prompt>
+    <answer correct="false">big : huge</answer>
+    <answer correct="false">fast : quick</answer>
+    <answer correct="true">tall : short</answer>
+    <answer correct="false">pretty : lovely</answer>
+    <explanation lang="en">Hot and cold are opposites, like tall and short. Big–huge differ in degree; fast–quick are synonyms.</explanation>
+  </question>
+  <question id="psy_verbal_004" level="1">
+    <prompt lang="en">Which pair has the same relation as finger : hand?</prompt>
+    <answer correct="false">glove : hand</answer>
+    <answer correct="true">leaf : tree</answer>
+    <answer correct="false">shoe : foot</answer>
+    <answer correct="false">clock : time</answer>
+    <explanation lang="en">A finger is part of a hand as a leaf is part of a tree. Gloves and shoes are only worn on body parts.</explanation>
+  </question>
+  <question id="psy_verbal_005" level="1">
+    <prompt lang="en">Which pair has the same relation as bee : hive?</prompt>
+    <answer correct="false">cat : milk</answer>
+    <answer correct="false">dog : bone</answer>
+    <answer correct="true">bird : nest</answer>
+    <answer correct="false">fish : fin</answer>
+    <explanation lang="en">A hive is a bee's home as a nest is a bird's home.</explanation>
+  </question>
+  <question id="psy_verbal_006" level="1">
+    <prompt lang="en">Which pair has the same relation as pen : write?</prompt>
+    <answer correct="false">book : library</answer>
+    <answer correct="false">chair : table</answer>
+    <answer correct="false">notebook : page</answer>
+    <answer correct="true">knife : cut</answer>
+    <explanation lang="en">A pen is used to write as a knife is used to cut: a tool and the action it is made for.</explanation>
+  </question>
+  <question id="psy_verbal_007" level="1">
+    <prompt lang="en">Which pair has the same relation as apple : fruit?</prompt>
+    <answer correct="false">carrot : soup</answer>
+    <answer correct="false">tree : forest</answer>
+    <answer correct="true">rose : flower</answer>
+    <answer correct="false">bread : flour</answer>
+    <explanation lang="en">An apple is a kind of fruit as a rose is a kind of flower.</explanation>
+  </question>
+  <question id="psy_verbal_008" level="1">
+    <prompt lang="en">Which pair has the same relation as doctor : hospital?</prompt>
+    <answer correct="false">patient : medicine</answer>
+    <answer correct="true">chef : restaurant</answer>
+    <answer correct="false">judge : law</answer>
+    <answer correct="false">student : exam</answer>
+    <explanation lang="en">A doctor works in a hospital as a chef works in a restaurant: a worker and the workplace.</explanation>
+  </question>
+  <question id="psy_verbal_009" level="1">
+    <prompt lang="en">Which pair has the same relation as hunger : food?</prompt>
+    <answer correct="true">thirst : water</answer>
+    <answer correct="false">joy : smile</answer>
+    <answer correct="false">cold : winter</answer>
+    <answer correct="false">anger : shout</answer>
+    <explanation lang="en">Food satisfies hunger as water satisfies thirst: a need and what fulfills it.</explanation>
+  </question>
+  <question id="psy_verbal_010" level="1">
+    <prompt lang="en">Which pair has the same relation as book : page?</prompt>
+    <answer correct="false">car : road</answer>
+    <answer correct="false">plane : pilot</answer>
+    <answer correct="true">train : carriage</answer>
+    <answer correct="false">ship : port</answer>
+    <explanation lang="en">A book is made of many pages as a train is made of many carriages.</explanation>
+  </question>
+  <question id="psy_verbal_011" level="1">
+    <prompt lang="en">Which pair has the same relation as small : tiny?</prompt>
+    <answer correct="false">strong : weak</answer>
+    <answer correct="false">long : wide</answer>
+    <answer correct="true">big : huge</answer>
+    <answer correct="false">wet : water</answer>
+    <explanation lang="en">Tiny is very small as huge is very big: the same quality to an extreme degree.</explanation>
+  </question>
+  <question id="psy_verbal_012" level="1">
+    <prompt lang="en">Which pair has the same relation as journalist : article?</prompt>
+    <answer correct="true">poet : poem</answer>
+    <answer correct="false">reader : book</answer>
+    <answer correct="false">singer : microphone</answer>
+    <answer correct="false">teacher : classroom</answer>
+    <explanation lang="en">A journalist writes an article as a poet writes a poem: a creator and the work.</explanation>
+  </question>
+  <question id="psy_verbal_013" level="1">
+    <prompt lang="en">Which word is closest in meaning to 'clever'?</prompt>
+    <answer correct="false">lazy</answer>
+    <answer correct="true">smart</answer>
+    <answer correct="false">sad</answer>
+    <answer correct="false">noisy</answer>
+    <explanation lang="en">Clever means quick to understand and learn, that is, smart.</explanation>
+  </question>
+  <question id="psy_verbal_014" level="1">
+    <prompt lang="en">What does 'enormous' mean?</prompt>
+    <answer correct="false">Very small</answer>
+    <answer correct="false">Very fast</answer>
+    <answer correct="true">Very big, huge</answer>
+    <answer correct="false">Very far</answer>
+    <explanation lang="en">Enormous means very big: an enormous crowd.</explanation>
+  </question>
+  <question id="psy_verbal_015" level="1">
+    <prompt lang="en">What does 'brave' mean?</prompt>
+    <answer correct="false">Not talking</answer>
+    <answer correct="false">Not sleeping</answer>
+    <answer correct="false">Not moving</answer>
+    <answer correct="true">Not afraid of danger</answer>
+    <explanation lang="en">A brave person faces danger and acts despite fear.</explanation>
+  </question>
+  <question id="psy_verbal_016" level="1">
+    <prompt lang="en">What is the opposite of 'hardworking'?</prompt>
+    <answer correct="true">lazy</answer>
+    <answer correct="false">diligent</answer>
+    <answer correct="false">persistent</answer>
+    <answer correct="false">quick</answer>
+    <explanation lang="en">Hardworking means putting in effort; its opposite is lazy. Diligent and persistent are synonyms.</explanation>
+  </question>
+  <question id="psy_verbal_017" level="1">
+    <prompt lang="en">Which word is closest in meaning to 'converse'?</prompt>
+    <answer correct="true">talk</answer>
+    <answer correct="false">be silent</answer>
+    <answer correct="false">listen</answer>
+    <answer correct="false">write</answer>
+    <explanation lang="en">To converse is to talk with someone. Being silent and listening are nearly the opposite.</explanation>
+  </question>
+  <question id="psy_verbal_018" level="1">
+    <prompt lang="en">What does 'seldom' mean?</prompt>
+    <answer correct="false">Every day</answer>
+    <answer correct="false">Always</answer>
+    <answer correct="false">Often</answer>
+    <answer correct="true">Very rarely</answer>
+    <explanation lang="en">Seldom means not often, only on rare occasions: he seldom visits.</explanation>
+  </question>
+  <question id="psy_verbal_019" level="1">
+    <prompt lang="en">Complete: 'Dan was very hungry, so he ___.'</prompt>
+    <answer correct="true">ate a big meal</answer>
+    <answer correct="false">went to bed early</answer>
+    <answer correct="false">drank a glass of water</answer>
+    <answer correct="false">read a book</answer>
+    <explanation lang="en">So introduces a result: a hungry person eats. The other options do not follow from hunger.</explanation>
+  </question>
+  <question id="psy_verbal_020" level="1">
+    <prompt lang="en">Complete: 'It was raining hard outside, so we took ___.'</prompt>
+    <answer correct="false">sunglasses</answer>
+    <answer correct="false">a straw hat</answer>
+    <answer correct="false">a ball</answer>
+    <answer correct="true">an umbrella</answer>
+    <explanation lang="en">An umbrella protects against rain, so it is the logical result.</explanation>
+  </question>
+  <question id="psy_verbal_021" level="1">
+    <prompt lang="en">Complete: 'Although he was very tired, he ___.'</prompt>
+    <answer correct="false">went to bed</answer>
+    <answer correct="false">rested on the couch</answer>
+    <answer correct="false">kept yawning</answer>
+    <answer correct="true">kept on working</answer>
+    <explanation lang="en">Although signals a contrast: despite being tired, he did something unexpected – kept working.</explanation>
+  </question>
+  <question id="psy_verbal_022" level="1">
+    <prompt lang="en">Complete: 'The test was very easy, so most students ___.'</prompt>
+    <answer correct="false">failed it</answer>
+    <answer correct="false">skipped it</answer>
+    <answer correct="true">passed it</answer>
+    <answer correct="false">complained about it</answer>
+    <explanation lang="en">An easy test leads to success, and so calls for a matching result.</explanation>
+  </question>
+  <question id="psy_verbal_023" level="1">
+    <prompt lang="en">Complete: 'He spoke very quietly so as ___ the baby.'</prompt>
+    <answer correct="false">to wake</answer>
+    <answer correct="false">to bathe</answer>
+    <answer correct="false">to amuse</answer>
+    <answer correct="true">not to wake</answer>
+    <explanation lang="en">Speaking quietly is meant not to disturb the sleeping baby: so as introduces a purpose.</explanation>
+  </question>
+  <question id="psy_verbal_024" level="1">
+    <prompt lang="en">Complete: 'Summer is very hot, whereas winter is ___.'</prompt>
+    <answer correct="false">even hotter</answer>
+    <answer correct="false">dry</answer>
+    <answer correct="true">cold</answer>
+    <answer correct="false">long</answer>
+    <explanation lang="en">Whereas signals a contrast: the heat of summer is set against the cold of winter.</explanation>
+  </question>
+  <question id="psy_verbal_025" level="1">
+    <prompt lang="en">Dan is taller than Ron, and Ron is taller than Gil. Who is the shortest?</prompt>
+    <answer correct="false">Dan</answer>
+    <answer correct="false">Ron</answer>
+    <answer correct="false">Cannot be known</answer>
+    <answer correct="true">Gil</answer>
+    <explanation lang="en">Dan is taller than Ron and Ron is taller than Gil, so Gil is shorter than both.</explanation>
+  </question>
+  <question id="psy_verbal_026" level="1">
+    <prompt lang="en">All dogs bark. Rex is a dog. What follows?</prompt>
+    <answer correct="false">Rex is a cat</answer>
+    <answer correct="false">Everything that barks is Rex</answer>
+    <answer correct="false">Rex does not bark</answer>
+    <answer correct="true">Rex barks</answer>
+    <explanation lang="en">If all dogs bark and Rex is a dog, Rex barks. It does not follow that everything that barks is Rex.</explanation>
+  </question>
+  <question id="psy_verbal_027" level="1">
+    <prompt lang="en">Today is Tuesday. What day will it be the day after tomorrow?</prompt>
+    <answer correct="true">Thursday</answer>
+    <answer correct="false">Wednesday</answer>
+    <answer correct="false">Friday</answer>
+    <answer correct="false">Monday</answer>
+    <explanation lang="en">Tomorrow is Wednesday, and the day after tomorrow, two days from today, is Thursday.</explanation>
+  </question>
+  <question id="psy_verbal_028" level="1">
+    <prompt lang="en">'Whoever arrives on time gets a gift.' Ronit arrived on time. What follows?</prompt>
+    <answer correct="false">Ronit gets no gift</answer>
+    <answer correct="true">Ronit gets a gift</answer>
+    <answer correct="false">Everyone gets a gift</answer>
+    <answer correct="false">Ronit was late</answer>
+    <explanation lang="en">The rule says everyone who arrives on time gets a gift, and Ronit did, so she gets one.</explanation>
+  </question>
+  <question id="psy_verbal_029" level="1">
+    <prompt lang="en">'The summer was very hot, so more ice cream was sold.' What caused the high sales?</prompt>
+    <answer correct="false">The low price</answer>
+    <answer correct="true">The heat</answer>
+    <answer correct="false">The new flavors</answer>
+    <answer correct="false">The ads</answer>
+    <explanation lang="en">The word so presents the heat as the cause and the sales as the result.</explanation>
+  </question>
+  <question id="psy_verbal_030" level="1">
+    <prompt lang="en">'There will be a trip tomorrow unless it rains.' What happens if it rains?</prompt>
+    <answer correct="false">The trip goes ahead</answer>
+    <answer correct="false">The trip is moved earlier</answer>
+    <answer correct="false">The trip runs longer</answer>
+    <answer correct="true">The trip is called off</answer>
+    <explanation lang="en">Unless means 'if not': rain is the one case in which the trip does not happen.</explanation>
+  </question>
+  <question id="psy_verbal_031" level="1">
+    <prompt lang="en">Which pair has the same relation as bird : fly?</prompt>
+    <answer correct="false">cat : milk</answer>
+    <answer correct="false">horse : stable</answer>
+    <answer correct="true">fish : swim</answer>
+    <answer correct="false">cow : grass</answer>
+    <explanation lang="en">A bird moves by flying as a fish moves by swimming: an animal and its way of moving.</explanation>
+  </question>
+  <question id="psy_verbal_032" level="1">
+    <prompt lang="en">Which pair has the same relation as teacher : student?</prompt>
+    <answer correct="false">doctor : disease</answer>
+    <answer correct="true">coach : player</answer>
+    <answer correct="false">cook : soup</answer>
+    <answer correct="false">driver : road</answer>
+    <explanation lang="en">A teacher guides a student as a coach guides a player; the other pairs are not guide and guided.</explanation>
+  </question>
+  <question id="psy_verbal_033" level="1">
+    <prompt lang="en">What does 'suddenly' mean?</prompt>
+    <answer correct="false">Slowly</answer>
+    <answer correct="false">Always</answer>
+    <answer correct="true">All at once</answer>
+    <answer correct="false">At the end</answer>
+    <explanation lang="en">Suddenly means all at once, without warning: suddenly there was thunder.</explanation>
+  </question>
+  <question id="psy_verbal_034" level="1">
+    <prompt lang="en">Complete: 'He left the key at home, so he could not ___ the car.'</prompt>
+    <answer correct="false">wash</answer>
+    <answer correct="true">start</answer>
+    <answer correct="false">paint</answer>
+    <answer correct="false">see</answer>
+    <explanation lang="en">Without the key you cannot start the car; washing or seeing it needs no key.</explanation>
+  </question>
+  <question id="psy_verbal_035" level="1">
+    <prompt lang="en">A basket holds only apples and bananas. I took out a fruit that is not an apple. What is it?</prompt>
+    <answer correct="false">An apple</answer>
+    <answer correct="false">An orange</answer>
+    <answer correct="true">A banana</answer>
+    <answer correct="false">Cannot be known</answer>
+    <explanation lang="en">There are only two kinds of fruit in the basket; if it is not an apple, it must be a banana.</explanation>
+  </question>
+  <question id="psy_verbal_036" level="1">
+    <prompt lang="en">'No child in the class likes soup.' Dana is a child in the class. What follows?</prompt>
+    <answer correct="false">Dana likes soup</answer>
+    <answer correct="false">Everyone likes soup</answer>
+    <answer correct="true">Dana does not like soup</answer>
+    <answer correct="false">Dana left the class</answer>
+    <explanation lang="en">'No child' covers every child in the class, Dana included: she does not like soup.</explanation>
+  </question>
+  <question id="psy_verbal_037" level="1">
+    <prompt lang="en">'The library is closed every Saturday.' Today is Saturday. What is true?</prompt>
+    <answer correct="true">The library is closed today</answer>
+    <answer correct="false">The library is open today</answer>
+    <answer correct="false">It is closed tomorrow</answer>
+    <answer correct="false">It has closed for good</answer>
+    <explanation lang="en">The rule covers every Saturday and today is Saturday, so the library is closed today. Nothing is said about tomorrow.</explanation>
+  </question>
+  <question id="psy_verbal_038" level="1">
+    <prompt lang="en">Which pair has the same relation as key : lock?</prompt>
+    <answer correct="false">hat : head</answer>
+    <answer correct="false">window : wall</answer>
+    <answer correct="true">opener : can</answer>
+    <answer correct="false">book : shelf</answer>
+    <explanation lang="en">A key opens a lock as an opener opens a can: a tool and the thing it opens.</explanation>
+  </question>
+  <question id="psy_verbal_039" level="1">
+    <prompt lang="en">What does 'confused' mean?</prompt>
+    <answer correct="false">Very happy</answer>
+    <answer correct="false">Very tired</answer>
+    <answer correct="true">Not understanding what is going on</answer>
+    <answer correct="false">Not hungry</answer>
+    <explanation lang="en">Confused means unable to think clearly or understand what is going on.</explanation>
+  </question>
+  <question id="psy_verbal_040" level="1">
+    <prompt lang="en">'This kit suits children aged six and up.' Whom does it not suit?</prompt>
+    <answer correct="true">A boy who is four years old</answer>
+    <answer correct="false">A girl of seven</answer>
+    <answer correct="false">A boy of nine</answer>
+    <answer correct="false">A girl of twelve</answer>
+    <explanation lang="en">'Six and up' covers only children aged six or more; a four-year-old is too young.</explanation>
+  </question>
+  <question id="psy_verbal_041" level="2">
+    <prompt lang="en">Which pair has the same relation as carpenter : wood?</prompt>
+    <answer correct="false">driver : road</answer>
+    <answer correct="false">police officer : law</answer>
+    <answer correct="true">tailor : cloth</answer>
+    <answer correct="false">teacher : board</answer>
+    <explanation lang="en">A carpenter works wood as a tailor works cloth: a craftsperson and the material of the trade.</explanation>
+  </question>
+  <question id="psy_verbal_042" level="2">
+    <prompt lang="en">Which pair has the same relation as flock : sheep?</prompt>
+    <answer correct="false">forest : shade</answer>
+    <answer correct="true">pack : wolf</answer>
+    <answer correct="false">shelf : book</answer>
+    <answer correct="false">class : teacher</answer>
+    <explanation lang="en">A flock is a group of sheep as a pack is a group of wolves. A class is a group of students, not teachers.</explanation>
+  </question>
+  <question id="psy_verbal_043" level="2">
+    <prompt lang="en">Which pair has the same relation as drought : rain?</prompt>
+    <answer correct="true">famine : food</answer>
+    <answer correct="false">flood : water</answer>
+    <answer correct="false">winter : cold</answer>
+    <answer correct="false">cloud : shade</answer>
+    <explanation lang="en">A drought is a severe lack of rain as a famine is a severe lack of food. A flood is too much water.</explanation>
+  </question>
+  <question id="psy_verbal_044" level="2">
+    <prompt lang="en">Which pair has the same relation as whisper : shout?</prompt>
+    <answer correct="false">chat : talk</answer>
+    <answer correct="false">crying : tear</answer>
+    <answer correct="true">drizzle : downpour</answer>
+    <answer correct="false">laugh : joke</answer>
+    <explanation lang="en">A whisper and a shout are the two extremes of loudness, as a drizzle and a downpour are for rain.</explanation>
+  </question>
+  <question id="psy_verbal_045" level="2">
+    <prompt lang="en">Which pair has the same relation as thermometer : temperature?</prompt>
+    <answer correct="false">camera : photo</answer>
+    <answer correct="true">clock : time</answer>
+    <answer correct="false">oven : bread</answer>
+    <answer correct="false">map : route</answer>
+    <explanation lang="en">A thermometer measures temperature as a clock measures time: an instrument and what it measures.</explanation>
+  </question>
+  <question id="psy_verbal_046" level="2">
+    <prompt lang="en">Which pair has the same relation as blind : sight?</prompt>
+    <answer correct="true">deaf : hearing</answer>
+    <answer correct="false">sick : doctor</answer>
+    <answer correct="false">old : cane</answer>
+    <answer correct="false">happy : smile</answer>
+    <explanation lang="en">Blind means lacking sight as deaf means lacking hearing.</explanation>
+  </question>
+  <question id="psy_verbal_047" level="2">
+    <prompt lang="en">Which pair has the same relation as wheat : bread?</prompt>
+    <answer correct="false">cow : barn</answer>
+    <answer correct="false">tree : forest</answer>
+    <answer correct="false">water : sea</answer>
+    <answer correct="true">grapes : wine</answer>
+    <explanation lang="en">Bread is made from wheat as wine is made from grapes: a raw material and its product.</explanation>
+  </question>
+  <question id="psy_verbal_048" level="2">
+    <prompt lang="en">Which pair has the same relation as judge : verdict?</prompt>
+    <answer correct="true">doctor : diagnosis</answer>
+    <answer correct="false">lawyer : client</answer>
+    <answer correct="false">actor : audience</answer>
+    <answer correct="false">teacher : class</answer>
+    <explanation lang="en">A judge gives a verdict as a doctor gives a diagnosis: a professional and the decision they reach.</explanation>
+  </question>
+  <question id="psy_verbal_049" level="2">
+    <prompt lang="en">What does 'stubborn' mean?</prompt>
+    <answer correct="false">Giving in easily</answer>
+    <answer correct="false">Talking a lot</answer>
+    <answer correct="true">Refusing to change one's mind</answer>
+    <answer correct="false">Liking to help</answer>
+    <explanation lang="en">Stubborn means sticking to one's view and refusing to change it, even against good arguments.</explanation>
+  </question>
+  <question id="psy_verbal_050" level="2">
+    <prompt lang="en">What does 'wasteful' mean?</prompt>
+    <answer correct="false">Saving every penny</answer>
+    <answer correct="true">Using money or things carelessly</answer>
+    <answer correct="false">Earning a lot</answer>
+    <answer correct="false">Buying nothing</answer>
+    <explanation lang="en">Wasteful means using up money or things carelessly; its opposite is thrifty.</explanation>
+  </question>
+  <question id="psy_verbal_051" level="2">
+    <prompt lang="en">What does 'talkative' mean?</prompt>
+    <answer correct="false">Mostly silent</answer>
+    <answer correct="false">A good listener</answer>
+    <answer correct="true">Fond of talking a lot</answer>
+    <answer correct="false">Good at writing</answer>
+    <explanation lang="en">Talkative means fond of talking a lot; its opposite is quiet or taciturn.</explanation>
+  </question>
+  <question id="psy_verbal_052" level="2">
+    <prompt lang="en">What does 'indifferent' mean?</prompt>
+    <answer correct="true">Not caring at all</answer>
+    <answer correct="false">Easily excited</answer>
+    <answer correct="false">Quick to anger</answer>
+    <answer correct="false">Afraid of change</answer>
+    <explanation lang="en">Indifferent means showing no interest or feeling: he stayed indifferent to the requests.</explanation>
+  </question>
+  <question id="psy_verbal_053" level="2">
+    <prompt lang="en">What does 'rare' mean?</prompt>
+    <answer correct="false">Very common</answer>
+    <answer correct="true">Seldom found or seen</answer>
+    <answer correct="false">Very expensive</answer>
+    <answer correct="false">Very old</answer>
+    <explanation lang="en">Rare means seldom found or seen: a rare stamp, a rare disease. Its opposite is common.</explanation>
+  </question>
+  <question id="psy_verbal_054" level="2">
+    <prompt lang="en">What does 'introverted' mean?</prompt>
+    <answer correct="true">Keeping to oneself</answer>
+    <answer correct="false">Loving the spotlight</answer>
+    <answer correct="false">Speaking loudly</answer>
+    <answer correct="false">Angry at everyone</answer>
+    <explanation lang="en">Introverted means turned inward and reserved, not quick to share. Its opposite is extroverted.</explanation>
+  </question>
+  <question id="psy_verbal_055" level="2">
+    <prompt lang="en">What does 'linger' mean?</prompt>
+    <answer correct="false">Hurry away</answer>
+    <answer correct="false">Run off</answer>
+    <answer correct="true">Stay longer than needed</answer>
+    <answer correct="false">Disappear</answer>
+    <explanation lang="en">To linger is to stay somewhere longer than necessary, slow to leave.</explanation>
+  </question>
+  <question id="psy_verbal_056" level="2">
+    <prompt lang="en">What is the opposite of 'temporary'?</prompt>
+    <answer correct="false">passing</answer>
+    <answer correct="true">permanent</answer>
+    <answer correct="false">brief</answer>
+    <answer correct="false">quick</answer>
+    <explanation lang="en">Temporary means lasting a limited time; the opposite is permanent. Passing is close to temporary.</explanation>
+  </question>
+  <question id="psy_verbal_057" level="2">
+    <prompt lang="en">Complete: 'The movie was so ___ that I fell asleep halfway through.'</prompt>
+    <answer correct="true">boring</answer>
+    <answer correct="false">exciting</answer>
+    <answer correct="false">funny</answer>
+    <answer correct="false">scary</answer>
+    <explanation lang="en">People fall asleep in a boring film; an exciting, funny or scary one keeps them awake.</explanation>
+  </question>
+  <question id="psy_verbal_058" level="2">
+    <prompt lang="en">Complete: 'The player hurt his leg, ___ he kept playing to the end.'</prompt>
+    <answer correct="false">and so</answer>
+    <answer correct="false">because</answer>
+    <answer correct="false">that is,</answer>
+    <answer correct="true">and yet</answer>
+    <explanation lang="en">Playing on despite the injury goes against what we expect, so and yet fits.</explanation>
+  </question>
+  <question id="psy_verbal_059" level="2">
+    <prompt lang="en">Complete: 'The price of the product rose, ___ demand for it fell.'</prompt>
+    <answer correct="false">nevertheless</answer>
+    <answer correct="false">despite this</answer>
+    <answer correct="true">and so</answer>
+    <answer correct="false">unless</answer>
+    <explanation lang="en">A price rise usually lowers demand: cause and result, so and so fits.</explanation>
+  </question>
+  <question id="psy_verbal_060" level="2">
+    <prompt lang="en">Complete: 'The room was ___: there was not even one chair in it.'</prompt>
+    <answer correct="false">full</answer>
+    <answer correct="false">tidy</answer>
+    <answer correct="true">empty</answer>
+    <answer correct="false">lit</answer>
+    <explanation lang="en">With not even one chair, the room is empty. The colon introduces an explanation of the missing word.</explanation>
+  </question>
+  <question id="psy_verbal_061" level="2">
+    <prompt lang="en">Complete: 'Rina is very ___; she always arrives on time for every meeting.'</prompt>
+    <answer correct="false">lazy</answer>
+    <answer correct="true">punctual</answer>
+    <answer correct="false">messy</answer>
+    <answer correct="false">chatty</answer>
+    <explanation lang="en">Someone who always arrives on time is punctual; the second half explains the trait.</explanation>
+  </question>
+  <question id="psy_verbal_062" level="2">
+    <prompt lang="en">'All the apples in the basket are red.' I took out a green fruit. What follows?</prompt>
+    <answer correct="false">The fruit is an apple</answer>
+    <answer correct="true">The fruit is not an apple</answer>
+    <answer correct="false">All fruit in it is green</answer>
+    <answer correct="false">It has no apples</answer>
+    <explanation lang="en">If the fruit were an apple, it would be red. It is green, so it is not an apple.</explanation>
+  </question>
+  <question id="psy_verbal_063" level="2">
+    <prompt lang="en">'If it rains, the road is wet.' The road is dry. What follows?</prompt>
+    <answer correct="false">It is raining</answer>
+    <answer correct="false">The road is wet</answer>
+    <answer correct="true">It is not raining</answer>
+    <answer correct="false">Cannot be known</answer>
+    <explanation lang="en">If it were raining, the road would be wet. The road is dry, so it is not raining.</explanation>
+  </question>
+  <question id="psy_verbal_064" level="2">
+    <prompt lang="en">'Not all the students passed the test.' What must be true?</prompt>
+    <answer correct="false">All the students failed</answer>
+    <answer correct="true">At least one student failed</answer>
+    <answer correct="false">Most students failed</answer>
+    <answer correct="false">No student passed</answer>
+    <explanation lang="en">'Not all' means at least one did not pass. It does not mean most or all failed.</explanation>
+  </question>
+  <question id="psy_verbal_065" level="2">
+    <prompt lang="en">'Some of the paintings in the show are Dan's.' What must be true?</prompt>
+    <answer correct="false">All the paintings are Dan's</answer>
+    <answer correct="true">At least one painting is Dan's</answer>
+    <answer correct="false">Most paintings are Dan's</answer>
+    <answer correct="false">All Dan's paintings are shown</answer>
+    <explanation lang="en">'Some' means at least one; we cannot tell whether most are his or whether all his paintings are shown.</explanation>
+  </question>
+  <question id="psy_verbal_066" level="2">
+    <prompt lang="en">'All tickets for the show sold out within an hour.' What is reasonable to infer?</prompt>
+    <answer correct="false">The show was canceled</answer>
+    <answer correct="false">The tickets were free</answer>
+    <answer correct="true">Demand for tickets was high</answer>
+    <answer correct="false">The show will be postponed</answer>
+    <explanation lang="en">Selling out so fast points to high demand. The other options do not follow from the sentence.</explanation>
+  </question>
+  <question id="psy_verbal_067" level="2">
+    <prompt lang="en">'The school canceled the trip because of a storm forecast.' Why was it canceled?</prompt>
+    <answer correct="true">Stormy weather was expected</answer>
+    <answer correct="false">There were too few guides</answer>
+    <answer correct="false">It cost too much</answer>
+    <answer correct="false">Too few signed up</answer>
+    <explanation lang="en">Because of introduces the reason: a storm forecast, meaning stormy weather was expected.</explanation>
+  </question>
+  <question id="psy_verbal_068" level="2">
+    <prompt lang="en">Which pair has the same relation as umbrella : rain?</prompt>
+    <answer correct="false">hat : head</answer>
+    <answer correct="true">sunscreen : sun</answer>
+    <answer correct="false">coat : button</answer>
+    <answer correct="false">cup : water</answer>
+    <explanation lang="en">An umbrella protects against rain as sunscreen protects against the sun.</explanation>
+  </question>
+  <question id="psy_verbal_069" level="2">
+    <prompt lang="en">Which pair has the same relation as library : books?</prompt>
+    <answer correct="false">kitchen : chef</answer>
+    <answer correct="false">school : teacher</answer>
+    <answer correct="true">archive : documents</answer>
+    <answer correct="false">garden : gate</answer>
+    <explanation lang="en">A library keeps books as an archive keeps documents: a place and the collection it holds.</explanation>
+  </question>
+  <question id="psy_verbal_070" level="2">
+    <prompt lang="en">Which pair has the same relation as caterpillar : butterfly?</prompt>
+    <answer correct="false">chick : nest</answer>
+    <answer correct="false">egg : shell</answer>
+    <answer correct="false">flower : bee</answer>
+    <answer correct="true">tadpole : frog</answer>
+    <explanation lang="en">A caterpillar grows into a butterfly as a tadpole grows into a frog: an early stage and the adult.</explanation>
+  </question>
+  <question id="psy_verbal_071" level="2">
+    <prompt lang="en">Which pair has the same relation as chirp : bird?</prompt>
+    <answer correct="false">feather : rooster</answer>
+    <answer correct="false">nest : sparrow</answer>
+    <answer correct="true">bark : dog</answer>
+    <answer correct="false">milk : cow</answer>
+    <explanation lang="en">A chirp is the sound a bird makes as a bark is the sound a dog makes.</explanation>
+  </question>
+  <question id="psy_verbal_072" level="2">
+    <prompt lang="en">What does 'naive' mean?</prompt>
+    <answer correct="false">Always seeking profit</answer>
+    <answer correct="false">Suspicious of everyone</answer>
+    <answer correct="false">Hurting others</answer>
+    <answer correct="true">Trusting others too easily</answer>
+    <explanation lang="en">Naive means lacking experience and trusting too easily; the opposite is shrewd or suspicious.</explanation>
+  </question>
+  <question id="psy_verbal_073" level="2">
+    <prompt lang="en">'Every player on the team is over 18.' Yossi is 16. What follows?</prompt>
+    <answer correct="true">Yossi is not on the team</answer>
+    <answer correct="false">Yossi is on the team</answer>
+    <answer correct="false">Yossi coaches the team</answer>
+    <answer correct="false">The team has no players</answer>
+    <explanation lang="en">If Yossi were a player, he would be over 18. He is 16, so he is not on the team.</explanation>
+  </question>
+  <question id="psy_verbal_074" level="2">
+    <prompt lang="en">'Only ticket holders entered the hall.' Noa had no ticket. What follows?</prompt>
+    <answer correct="false">Noa entered the hall</answer>
+    <answer correct="false">Everyone entered the hall</answer>
+    <answer correct="false">The hall was empty</answer>
+    <answer correct="true">Noa did not enter the hall</answer>
+    <explanation lang="en">'Only ticket holders' makes a ticket necessary to enter; without one, Noa did not get in.</explanation>
+  </question>
+  <question id="psy_verbal_075" level="2">
+    <prompt lang="en">Complete: '___ he trained every day, he could not win.'</prompt>
+    <answer correct="true">Although</answer>
+    <answer correct="false">Because</answer>
+    <answer correct="false">Since</answer>
+    <answer correct="false">As</answer>
+    <explanation lang="en">Daily training should lead to winning, yet he lost: a contrast, so although (concession) fits.</explanation>
+  </question>
+  <question id="psy_verbal_076" level="2">
+    <prompt lang="en">Which word is closest in meaning to 'talented'?</prompt>
+    <answer correct="false">hardworking</answer>
+    <answer correct="true">gifted</answer>
+    <answer correct="false">polite</answer>
+    <answer correct="false">experienced</answer>
+    <explanation lang="en">Talented and gifted both mean having natural ability. Hardworking describes effort, a different trait.</explanation>
+  </question>
+  <question id="psy_verbal_077" level="2">
+    <prompt lang="en">Which pair has the same relation as nail : hammer?</prompt>
+    <answer correct="true">screw : screwdriver</answer>
+    <answer correct="false">saw : wood</answer>
+    <answer correct="false">needle : thread</answer>
+    <answer correct="false">paintbrush : canvas</answer>
+    <explanation lang="en">A hammer drives a nail as a screwdriver drives a screw: the fastener and the tool that drives it.</explanation>
+  </question>
+  <question id="psy_verbal_078" level="2">
+    <prompt lang="en">Complete: 'He was so ___ that he gave all his money to the poor.'</prompt>
+    <answer correct="true">generous</answer>
+    <answer correct="false">stingy</answer>
+    <answer correct="false">careless</answer>
+    <answer correct="false">sad</answer>
+    <explanation lang="en">Giving all one's money to the poor results from generosity; a stingy person would do the opposite.</explanation>
+  </question>
+  <question id="psy_verbal_079" level="2">
+    <prompt lang="en">Four runners raced. Dan finished neither first nor last. Where could he have finished?</prompt>
+    <answer correct="false">First</answer>
+    <answer correct="true">Second or third</answer>
+    <answer correct="false">Fourth</answer>
+    <answer correct="false">First or fourth</answer>
+    <explanation lang="en">Of four places, first and last (fourth) are ruled out, leaving second or third.</explanation>
+  </question>
+  <question id="psy_verbal_080" level="2">
+    <prompt lang="en">'Entry is free for children up to 5 and adults over 65.' Who must pay?</prompt>
+    <answer correct="true">A woman aged 40</answer>
+    <answer correct="false">A boy of 3</answer>
+    <answer correct="false">A man of 70</answer>
+    <answer correct="false">A baby of one</answer>
+    <explanation lang="en">Only children up to 5 and adults over 65 enter free; a woman of 40 is in neither group.</explanation>
+  </question>
+  <question id="psy_verbal_081" level="3">
+    <prompt lang="en">Which pair has the same relation as sword : sheath?</prompt>
+    <answer correct="false">camera : photograph</answer>
+    <answer correct="false">key : door</answer>
+    <answer correct="false">pen : ink</answer>
+    <answer correct="true">letter : envelope</answer>
+    <explanation lang="en">A sword is kept in a sheath as a letter is kept in an envelope: an object and its cover.</explanation>
+  </question>
+  <question id="psy_verbal_082" level="3">
+    <prompt lang="en">Which pair has the same relation as bus : passengers?</prompt>
+    <answer correct="false">road : cars</answer>
+    <answer correct="false">station : trains</answer>
+    <answer correct="false">driver : wheel</answer>
+    <answer correct="true">tanker : fuel</answer>
+    <explanation lang="en">A bus carries passengers as a tanker carries fuel: a vehicle and the load it carries.</explanation>
+  </question>
+  <question id="psy_verbal_083" level="3">
+    <prompt lang="en">Which pair has the same relation as alarm clock : waking?</prompt>
+    <answer correct="false">kitchen table : leg</answer>
+    <answer correct="false">book : page</answer>
+    <answer correct="true">lamp : lighting</answer>
+    <answer correct="false">bed : sheet</answer>
+    <explanation lang="en">An alarm clock exists for waking as a lamp exists for lighting: a device and its purpose.</explanation>
+  </question>
+  <question id="psy_verbal_084" level="3">
+    <prompt lang="en">Which pair has the same relation as wound : bandage?</prompt>
+    <answer correct="false">illness : fever</answer>
+    <answer correct="false">doctor : medicine</answer>
+    <answer correct="true">fracture : cast</answer>
+    <answer correct="false">pain : tear</answer>
+    <explanation lang="en">A wound gets a bandage as a fracture gets a cast: an injury and what covers it while it heals.</explanation>
+  </question>
+  <question id="psy_verbal_085" level="3">
+    <prompt lang="en">Which pair has the same relation as atlas : maps?</prompt>
+    <answer correct="true">album : photos</answer>
+    <answer correct="false">pencil : drawing</answer>
+    <answer correct="false">oven : cake</answer>
+    <answer correct="false">shelf : wall</answer>
+    <explanation lang="en">An atlas is a collection of maps as an album is a collection of photos.</explanation>
+  </question>
+  <question id="psy_verbal_086" level="3">
+    <prompt lang="en">Which pair has the same relation as fear : terror?</prompt>
+    <answer correct="false">love : hate</answer>
+    <answer correct="false">sadness : tear</answer>
+    <answer correct="true">anger : rage</answer>
+    <answer correct="false">joy : laughter</answer>
+    <explanation lang="en">Terror is intense fear as rage is intense anger: the same feeling at a higher pitch.</explanation>
+  </question>
+  <question id="psy_verbal_087" level="3">
+    <prompt lang="en">Which pair has the same relation as ant : hardworking?</prompt>
+    <answer correct="false">elephant : trunk</answer>
+    <answer correct="false">dog : leash</answer>
+    <answer correct="false">fish : water</answer>
+    <answer correct="true">fox : sly</answer>
+    <explanation lang="en">In fables the ant stands for hard work and the fox for slyness: an animal and the trait it symbolizes.</explanation>
+  </question>
+  <question id="psy_verbal_088" level="3">
+    <prompt lang="en">Which pair has the same relation as police officer : criminal?</prompt>
+    <answer correct="false">shepherd : sheep</answer>
+    <answer correct="true">cat : mouse</answer>
+    <answer correct="false">teacher : student</answer>
+    <answer correct="false">judge : law</answer>
+    <explanation lang="en">A police officer chases a criminal to catch him as a cat chases a mouse.</explanation>
+  </question>
+  <question id="psy_verbal_089" level="3">
+    <prompt lang="en">Which pair has the same relation as prison : prisoner?</prompt>
+    <answer correct="false">home : family</answer>
+    <answer correct="false">shop : seller</answer>
+    <answer correct="false">library : reader</answer>
+    <answer correct="true">cage : bird</answer>
+    <explanation lang="en">A prison holds a prisoner against his will as a cage holds a bird.</explanation>
+  </question>
+  <question id="psy_verbal_090" level="3">
+    <prompt lang="en">What does 'complacent' mean?</prompt>
+    <answer correct="false">Worried about every possible risk</answer>
+    <answer correct="true">Too self-satisfied to see danger</answer>
+    <answer correct="false">Angry and upset</answer>
+    <answer correct="false">Sad and depressed</answer>
+    <explanation lang="en">Complacent means so pleased with one's situation that one overlooks danger.</explanation>
+  </question>
+  <question id="psy_verbal_091" level="3">
+    <prompt lang="en">What does 'smug' mean?</prompt>
+    <answer correct="false">Shy and embarrassed</answer>
+    <answer correct="false">Poor and needy</answer>
+    <answer correct="false">Tired and worn out</answer>
+    <answer correct="true">Pleased with oneself</answer>
+    <explanation lang="en">Smug means showing too much satisfaction with oneself: a smug smile.</explanation>
+  </question>
+  <question id="psy_verbal_092" level="3">
+    <prompt lang="en">What is a 'flatterer'?</prompt>
+    <answer correct="false">One who always tells the blunt truth</answer>
+    <answer correct="true">One who praises to win favors</answer>
+    <answer correct="false">One who complains about everything</answer>
+    <answer correct="false">A loner</answer>
+    <explanation lang="en">A flatterer gives excessive, insincere praise to win favor.</explanation>
+  </question>
+  <question id="psy_verbal_093" level="3">
+    <prompt lang="en">What does 'miserly' mean?</prompt>
+    <answer correct="false">generous</answer>
+    <answer correct="true">stingy, mean</answer>
+    <answer correct="false">wealthy</answer>
+    <answer correct="false">lazy</answer>
+    <explanation lang="en">Miserly means stingy, hating to spend or give money.</explanation>
+  </question>
+  <question id="psy_verbal_094" level="3">
+    <prompt lang="en">What does 'rash' mean?</prompt>
+    <answer correct="true">Acting hastily without thought</answer>
+    <answer correct="false">Acting slowly and carefully</answer>
+    <answer correct="false">Not acting at all</answer>
+    <answer correct="false">Acting only on detailed orders</answer>
+    <explanation lang="en">Rash means acting too quickly, without thinking first: a rash decision.</explanation>
+  </question>
+  <question id="psy_verbal_095" level="3">
+    <prompt lang="en">What does 'lenient' mean?</prompt>
+    <answer correct="false">Holding a grudge</answer>
+    <answer correct="false">Punishing harshly</answer>
+    <answer correct="false">Seeking revenge</answer>
+    <answer correct="true">Tolerant, not strict</answer>
+    <explanation lang="en">Lenient means tolerant and not strict, quick to let mistakes go.</explanation>
+  </question>
+  <question id="psy_verbal_096" level="3">
+    <prompt lang="en">What does 'implore' mean?</prompt>
+    <answer correct="false">Refuse firmly</answer>
+    <answer correct="false">Ask a single question politely</answer>
+    <answer correct="true">Beg urgently and repeatedly</answer>
+    <answer correct="false">Demand with threats</answer>
+    <explanation lang="en">To implore is to beg urgently and repeatedly: he implored her to stay.</explanation>
+  </question>
+  <question id="psy_verbal_097" level="3">
+    <prompt lang="en">What does 'disclaimed' mean in 'the minister disclaimed responsibility'?</prompt>
+    <answer correct="false">Took it on himself</answer>
+    <answer correct="false">Shared it with everyone else</answer>
+    <answer correct="true">Denied having it</answer>
+    <answer correct="false">Increased it</answer>
+    <explanation lang="en">To disclaim responsibility is to deny that it is yours.</explanation>
+  </question>
+  <question id="psy_verbal_098" level="3">
+    <prompt lang="en">What does 'resentment' mean?</prompt>
+    <answer correct="true">Bitterness at unfair treatment</answer>
+    <answer correct="false">Great and sudden happiness</answer>
+    <answer correct="false">A feeling of deep tiredness</answer>
+    <answer correct="false">A strong curiosity about things</answer>
+    <explanation lang="en">Resentment is bitterness at being treated unfairly.</explanation>
+  </question>
+  <question id="psy_verbal_099" level="3">
+    <prompt lang="en">What is the opposite of 'humble'?</prompt>
+    <answer correct="false">modest</answer>
+    <answer correct="false">shy</answer>
+    <answer correct="false">quiet</answer>
+    <answer correct="true">arrogant</answer>
+    <explanation lang="en">Humble means modest, not proud; the opposite is arrogant. Modest is a synonym.</explanation>
+  </question>
+  <question id="psy_verbal_100" level="3">
+    <prompt lang="en">What is the opposite of 'meticulous'?</prompt>
+    <answer correct="false">precise</answer>
+    <answer correct="false">orderly</answer>
+    <answer correct="false">cautious</answer>
+    <answer correct="true">careless</answer>
+    <explanation lang="en">Meticulous means paying great attention to detail; the opposite is careless.</explanation>
+  </question>
+  <question id="psy_verbal_101" level="3">
+    <prompt lang="en">What does 'controversy' mean?</prompt>
+    <answer correct="true">A heated public dispute</answer>
+    <answer correct="false">General agreement</answer>
+    <answer correct="false">A festive ceremony</answer>
+    <answer correct="false">A long and boring lecture</answer>
+    <explanation lang="en">A controversy is a heated public disagreement: a fierce controversy in the press.</explanation>
+  </question>
+  <question id="psy_verbal_102" level="3">
+    <prompt lang="en">Complete: 'The defendant ___ all the charges and said he was innocent.'</prompt>
+    <answer correct="false">confirmed</answer>
+    <answer correct="true">denied</answer>
+    <answer correct="false">accepted</answer>
+    <answer correct="false">published</answer>
+    <explanation lang="en">Someone who says he is innocent denies the charges, claiming they are false.</explanation>
+  </question>
+  <question id="psy_verbal_103" level="3">
+    <prompt lang="en">Complete: 'The argument was so ___ that both sides left the room angry.'</prompt>
+    <answer correct="false">calm</answer>
+    <answer correct="false">short</answer>
+    <answer correct="false">amusing</answer>
+    <answer correct="true">heated</answer>
+    <explanation lang="en">Storming out in anger follows a heated argument; a calm or amusing one would not lead to that.</explanation>
+  </question>
+  <question id="psy_verbal_104" level="3">
+    <prompt lang="en">Complete: 'The researcher presented ___ findings, so no one challenged his conclusions.'</prompt>
+    <answer correct="false">dubious</answer>
+    <answer correct="true">clear-cut</answer>
+    <answer correct="false">merely partial</answer>
+    <answer correct="false">contradictory</answer>
+    <explanation lang="en">Only clear-cut findings leave no room to challenge the conclusions; so calls for a fitting reason.</explanation>
+  </question>
+  <question id="psy_verbal_105" level="3">
+    <prompt lang="en">Complete: 'Unlike his ___ brother, Yoav is quiet and likes being alone.'</prompt>
+    <answer correct="false">shy</answer>
+    <answer correct="false">introverted</answer>
+    <answer correct="true">sociable</answer>
+    <answer correct="false">silent</answer>
+    <explanation lang="en">Unlike calls for the opposite of Yoav's quiet, solitary nature: sociable. The others describe Yoav himself.</explanation>
+  </question>
+  <question id="psy_verbal_106" level="3">
+    <prompt lang="en">Complete: 'Despite the coach's ___, the team kept losing.'</prompt>
+    <answer correct="false">laziness</answer>
+    <answer correct="true">efforts</answer>
+    <answer correct="false">absence</answer>
+    <answer correct="false">failures</answer>
+    <explanation lang="en">Despite signals a contrast: the coach tried hard, yet the team lost. Laziness or absence would explain the losses.</explanation>
+  </question>
+  <question id="psy_verbal_107" level="3">
+    <prompt lang="en">Complete: 'The speech was ___: it lasted three hours and nobody remembered a thing.'</prompt>
+    <answer correct="false">short and sharp</answer>
+    <answer correct="true">long-winded and dull</answer>
+    <answer correct="false">moving and inspiring</answer>
+    <answer correct="false">concise and clear</answer>
+    <explanation lang="en">A three-hour speech that no one remembers is long-winded (too long) and dull.</explanation>
+  </question>
+  <question id="psy_verbal_108" level="3">
+    <prompt lang="en">Complete: 'The government ___ the travel restrictions, so the roads filled up again.'</prompt>
+    <answer correct="false">tightened</answer>
+    <answer correct="false">imposed</answer>
+    <answer correct="false">extended</answer>
+    <answer correct="true">lifted</answer>
+    <explanation lang="en">The roads filled because people could travel again: the restrictions were lifted.</explanation>
+  </question>
+  <question id="psy_verbal_109" level="3">
+    <prompt lang="en">Complete: 'He is usually late, but this time, ___, he arrived first.'</prompt>
+    <answer correct="true">unusually</answer>
+    <answer correct="false">as usual</answer>
+    <answer correct="false">as expected</answer>
+    <answer correct="false">as was his custom</answer>
+    <explanation lang="en">But sets this time against his habit of being late, so arriving first was unusual.</explanation>
+  </question>
+  <question id="psy_verbal_110" level="3">
+    <prompt lang="en">'Everyone who trains gets stronger.' Ron got stronger. What is true?</prompt>
+    <answer correct="false">Ron must have trained</answer>
+    <answer correct="false">Ron did not train</answer>
+    <answer correct="false">Ron will stop training</answer>
+    <answer correct="true">Ron may have trained</answer>
+    <explanation lang="en">Training leads to strength, but it is not the only way. So Ron may have trained, but not necessarily.</explanation>
+  </question>
+  <question id="psy_verbal_111" level="3">
+    <prompt lang="en">'All the students in the course read the book, and some liked it.' What must be true?</prompt>
+    <answer correct="true">Someone read the book and liked it</answer>
+    <answer correct="false">All the students liked the book</answer>
+    <answer correct="false">Nobody liked the book</answer>
+    <answer correct="false">Only students in the course read it</answer>
+    <explanation lang="en">The students who liked the book also read it, so at least one person read it and liked it.</explanation>
+  </question>
+  <question id="psy_verbal_112" level="3">
+    <prompt lang="en">'No poet is rich. Some teachers are poets.' What must be true?</prompt>
+    <answer correct="false">No teacher is rich</answer>
+    <answer correct="true">Some teachers are not rich</answer>
+    <answer correct="false">All teachers are poor poets</answer>
+    <answer correct="false">Some rich people are teachers</answer>
+    <explanation lang="en">The teachers who are poets are not rich, so some teachers are not rich. Nothing is known about the rest.</explanation>
+  </question>
+  <question id="psy_verbal_113" level="3">
+    <prompt lang="en">Dan, Ron, Gil: doctor, cook, driver. Dan isn't the doctor; Ron is neither doctor nor cook. Dan is?</prompt>
+    <answer correct="true">The cook</answer>
+    <answer correct="false">The doctor</answer>
+    <answer correct="false">The driver</answer>
+    <answer correct="false">Cannot be known</answer>
+    <explanation lang="en">Ron is neither doctor nor cook, so he drives. Dan is not the doctor, so he is the cook, and Gil is the doctor.</explanation>
+  </question>
+  <question id="psy_verbal_114" level="3">
+    <prompt lang="en">What is the negation of the claim 'All birds fly'?</prompt>
+    <answer correct="false">No bird flies</answer>
+    <answer correct="true">Some bird does not fly</answer>
+    <answer correct="false">Only birds fly</answer>
+    <answer correct="false">Most birds cannot fly at all</answer>
+    <explanation lang="en">To deny 'all X are Y', one counterexample is enough: at least one bird does not fly.</explanation>
+  </question>
+  <question id="psy_verbal_115" level="3">
+    <prompt lang="en">Five houses stand in a row. Dana's is second from the left. Where is it from the right?</prompt>
+    <answer correct="false">Second</answer>
+    <answer correct="false">Third</answer>
+    <answer correct="true">Fourth</answer>
+    <answer correct="false">Fifth</answer>
+    <explanation lang="en">In a row of five, second from the left is fourth from the right (5 minus 2, plus 1).</explanation>
+  </question>
+  <question id="psy_verbal_116" level="3">
+    <prompt lang="en">'Most residents backed the plan, but it was rejected.' What can be inferred?</prompt>
+    <answer correct="false">Most residents opposed it</answer>
+    <answer correct="false">Nobody supported the plan</answer>
+    <answer correct="false">In the end all approved the plan</answer>
+    <answer correct="true">Majority support did not decide it</answer>
+    <explanation lang="en">The plan was rejected despite majority support, so that support was not what decided the matter.</explanation>
+  </question>
+  <question id="psy_verbal_117" level="3">
+    <prompt lang="en">'The doctor advised less salt because the patient's blood pressure is high.' What is assumed?</prompt>
+    <answer correct="true">Less salt may lower blood pressure</answer>
+    <answer correct="false">Salt makes food taste better</answer>
+    <answer correct="false">High blood pressure is not dangerous at all</answer>
+    <answer correct="false">The patient likes salty food</answer>
+    <explanation lang="en">The advice only makes sense if cutting salt can lower high blood pressure.</explanation>
+  </question>
+  <question id="psy_verbal_118" level="3">
+    <prompt lang="en">'The author wrote simply so that children could understand the book too.' Why the simple style?</prompt>
+    <answer correct="false">To shorten the book</answer>
+    <answer correct="false">To save on costs</answer>
+    <answer correct="false">To impress the literary critics</answer>
+    <answer correct="true">So children can understand</answer>
+    <explanation lang="en">So that introduces the purpose: letting children understand the book too.</explanation>
+  </question>
+  <question id="psy_verbal_119" level="3">
+    <prompt lang="en">'The author describes nature at length but hardly describes his characters.' What is true?</prompt>
+    <answer correct="true">Nature gets more space than characters</answer>
+    <answer correct="false">The author dislikes nature</answer>
+    <answer correct="false">Characters are described in great detail</answer>
+    <answer correct="false">The book has no characters</answer>
+    <explanation lang="en">Nature gets long descriptions and the characters very few, so nature takes more space. Characters exist but are barely described.</explanation>
+  </question>
+  <question id="psy_verbal_120" level="3">
+    <prompt lang="en">'The shop is open all day Sunday to Thursday, and Friday mornings only.' When is it closed?</prompt>
+    <answer correct="false">Monday at noon</answer>
+    <answer correct="false">Friday morning</answer>
+    <answer correct="true">Friday evening</answer>
+    <answer correct="false">Tuesday morning</answer>
+    <explanation lang="en">On Friday the shop opens only in the morning, so it is closed in the evening. It is open at the other times listed.</explanation>
+  </question>
+  <question id="psy_verbal_121" level="4">
+    <prompt lang="en">Which pair has the same relation as persuasion : agreement?</prompt>
+    <answer correct="false">running : exhaustion</answer>
+    <answer correct="false">sleep : dream</answer>
+    <answer correct="false">eating : plate</answer>
+    <answer correct="true">search : discovery</answer>
+    <explanation lang="en">Persuasion aims at agreement as a search aims at discovery: an effort and its intended goal. Exhaustion is a side effect.</explanation>
+  </question>
+  <question id="psy_verbal_122" level="4">
+    <prompt lang="en">Which pair has the same relation as medicine : illness?</prompt>
+    <answer correct="false">fire : smoke</answer>
+    <answer correct="false">rain : storm cloud</answer>
+    <answer correct="false">sun : heat</answer>
+    <answer correct="true">water : thirst</answer>
+    <explanation lang="en">Medicine cures illness as water quenches thirst: something that ends an unwanted state already present.</explanation>
+  </question>
+  <question id="psy_verbal_123" level="4">
+    <prompt lang="en">Which pair has the same relation as vaccine : disease?</prompt>
+    <answer correct="false">painkiller : pain</answer>
+    <answer correct="true">railing : fall</answer>
+    <answer correct="false">key : door</answer>
+    <answer correct="false">alarm : noise</answer>
+    <explanation lang="en">A vaccine prevents disease in advance as a railing prevents a fall. A painkiller acts only after the pain has started.</explanation>
+  </question>
+  <question id="psy_verbal_124" level="4">
+    <prompt lang="en">Which pair has the same relation as coward : courage?</prompt>
+    <answer correct="false">hero : war</answer>
+    <answer correct="true">miser : generosity</answer>
+    <answer correct="false">kindergarten teacher : patience</answer>
+    <answer correct="false">rich man : money</answer>
+    <explanation lang="en">A coward lacks courage as a miser lacks generosity: a person and the quality they lack. A rich man has plenty of money.</explanation>
+  </question>
+  <question id="psy_verbal_125" level="4">
+    <prompt lang="en">Which pair has the same relation as defense attorney : prosecutor?</prompt>
+    <answer correct="false">teacher : principal</answer>
+    <answer correct="false">doctor : nurse</answer>
+    <answer correct="false">pilot : flight attendant</answer>
+    <answer correct="true">attacker : defender</answer>
+    <explanation lang="en">In a trial the defense protects the accused and the prosecutor attacks: opposing sides, like attacker and defender.</explanation>
+  </question>
+  <question id="psy_verbal_126" level="4">
+    <prompt lang="en">Which pair has the same relation as lighthouse : ship?</prompt>
+    <answer correct="false">bridge : river</answer>
+    <answer correct="false">sail : wind</answer>
+    <answer correct="false">anchor : ocean floor</answer>
+    <answer correct="true">road sign : driver</answer>
+    <explanation lang="en">A lighthouse guides ships as a road sign guides drivers: a means of guidance and its user.</explanation>
+  </question>
+  <question id="psy_verbal_127" level="4">
+    <prompt lang="en">Which pair has the same relation as expert : expertise?</prompt>
+    <answer correct="true">novice : inexperience</answer>
+    <answer correct="false">manager : office</answer>
+    <answer correct="false">student : exam</answer>
+    <answer correct="false">artist : brush</answer>
+    <explanation lang="en">An expert is defined by expertise as a novice is defined by inexperience: a person and the trait that defines them.</explanation>
+  </question>
+  <question id="psy_verbal_128" level="4">
+    <prompt lang="en">Which pair has the same relation as poem : stanza?</prompt>
+    <answer correct="false">picture : frame</answer>
+    <answer correct="false">story : author</answer>
+    <answer correct="false">meal : recipe</answer>
+    <answer correct="true">play : act</answer>
+    <explanation lang="en">A poem is divided into stanzas as a play is divided into acts: a work and the units it is built from.</explanation>
+  </question>
+  <question id="psy_verbal_129" level="4">
+    <prompt lang="en">Which pair has the same relation as diplomat : tact?</prompt>
+    <answer correct="false">actor : stage</answer>
+    <answer correct="false">pilot : fighter aircraft</answer>
+    <answer correct="true">surgeon : steady hand</answer>
+    <answer correct="false">teacher : board</answer>
+    <explanation lang="en">A diplomat needs tact to do the job well as a surgeon needs a steady hand: a profession and a quality it requires.</explanation>
+  </question>
+  <question id="psy_verbal_130" level="4">
+    <prompt lang="en">Which pair has the same relation as archaeologist : excavation?</prompt>
+    <answer correct="false">police officer : prison cell</answer>
+    <answer correct="false">gardener : flower</answer>
+    <answer correct="false">photographer : photo</answer>
+    <answer correct="true">detective : investigation</answer>
+    <explanation lang="en">An archaeologist finds things by excavating as a detective finds things by investigating: a professional and the working method.</explanation>
+  </question>
+  <question id="psy_verbal_131" level="4">
+    <prompt lang="en">Which pair has the same relation as grain : sand?</prompt>
+    <answer correct="false">branch : tree</answer>
+    <answer correct="false">cloud : rain</answer>
+    <answer correct="true">drop : water</answer>
+    <answer correct="false">ice : cold</answer>
+    <explanation lang="en">A grain is a tiny unit of sand as a drop is a tiny unit of water. A branch is a part of a tree, not a unit of a substance.</explanation>
+  </question>
+  <question id="psy_verbal_132" level="4">
+    <prompt lang="en">Which pair has the same relation as con artist : dupe?</prompt>
+    <answer correct="true">predator : prey</answer>
+    <answer correct="false">doctor : patient</answer>
+    <answer correct="false">teacher : pupil</answer>
+    <answer correct="false">seller : buyer</answer>
+    <explanation lang="en">A con artist exploits a dupe as a predator feeds on its prey: the exploiter and the victim.</explanation>
+  </question>
+  <question id="psy_verbal_133" level="4">
+    <prompt lang="en">What does 'obsequious' mean?</prompt>
+    <answer correct="false">Proud and scornful of others</answer>
+    <answer correct="false">Honest and plain</answer>
+    <answer correct="false">Angry and violent</answer>
+    <answer correct="true">Overly eager to please</answer>
+    <explanation lang="en">Obsequious means too eager to please or obey, fawning on people in power.</explanation>
+  </question>
+  <question id="psy_verbal_134" level="4">
+    <prompt lang="en">What does 'despicable' mean?</prompt>
+    <answer correct="false">Generous and noble-minded</answer>
+    <answer correct="false">Quiet and shy</answer>
+    <answer correct="false">Tired and weak</answer>
+    <answer correct="true">Vile and contemptible</answer>
+    <explanation lang="en">Despicable means vile, deserving contempt: a despicable act.</explanation>
+  </question>
+  <question id="psy_verbal_135" level="4">
+    <prompt lang="en">What does 'listless' mean?</prompt>
+    <answer correct="true">Lacking energy or interest</answer>
+    <answer correct="false">Strong, lively and energetic</answer>
+    <answer correct="false">Angry and impatient</answer>
+    <answer correct="false">Happy and lively</answer>
+    <explanation lang="en">Listless means lacking energy, enthusiasm or interest.</explanation>
+  </question>
+  <question id="psy_verbal_136" level="4">
+    <prompt lang="en">What does 'arbitrary' mean?</prompt>
+    <answer correct="false">Based on a clear and known rule</answer>
+    <answer correct="true">Done without reason or rule</answer>
+    <answer correct="false">Done by agreement</answer>
+    <answer correct="false">Done with great care</answer>
+    <explanation lang="en">Arbitrary means decided on a whim, without reason or rule: an arbitrary decision.</explanation>
+  </question>
+  <question id="psy_verbal_137" level="4">
+    <prompt lang="en">What does 'resourcefulness' mean?</prompt>
+    <answer correct="true">Finding ways out of difficulty</answer>
+    <answer correct="false">A tendency to panic in any crisis</answer>
+    <answer correct="false">Great fear</answer>
+    <answer correct="false">Excessive pride</answer>
+    <explanation lang="en">Resourcefulness is the ability to find quick, clever solutions in a difficult situation.</explanation>
+  </question>
+  <question id="psy_verbal_138" level="4">
+    <prompt lang="en">What does 'revulsion' mean?</prompt>
+    <answer correct="false">Pleasure and delight</answer>
+    <answer correct="true">Disgust and loathing</answer>
+    <answer correct="false">Surprise</answer>
+    <answer correct="false">Tiredness</answer>
+    <explanation lang="en">Revulsion is a strong feeling of disgust and loathing.</explanation>
+  </question>
+  <question id="psy_verbal_139" level="4">
+    <prompt lang="en">What does 'impudence' mean?</prompt>
+    <answer correct="false">humility</answer>
+    <answer correct="false">cowardice</answer>
+    <answer correct="true">cheek</answer>
+    <answer correct="false">foolishness</answer>
+    <explanation lang="en">Impudence is rude, shameless disrespect, in other words cheek.</explanation>
+  </question>
+  <question id="psy_verbal_140" level="4">
+    <prompt lang="en">What does 'ranted' mean in 'the speaker ranted at the crowd'?</prompt>
+    <answer correct="false">Spoke softly, calmly and with restraint</answer>
+    <answer correct="true">Spoke loudly and angrily</answer>
+    <answer correct="false">Said nothing</answer>
+    <answer correct="false">Spoke with humor</answer>
+    <explanation lang="en">To rant is to speak loudly, angrily and at length.</explanation>
+  </question>
+  <question id="psy_verbal_141" level="4">
+    <prompt lang="en">What does 'acquiesced' mean in 'the manager acquiesced to the request'?</prompt>
+    <answer correct="false">Refused</answer>
+    <answer correct="false">Ignored it</answer>
+    <answer correct="false">Got angry</answer>
+    <answer correct="true">Agreed</answer>
+    <explanation lang="en">To acquiesce is to agree or give in, often without protest.</explanation>
+  </question>
+  <question id="psy_verbal_142" level="4">
+    <prompt lang="en">What does 'favored' mean in 'she favored the second option'?</prompt>
+    <answer correct="true">Preferred</answer>
+    <answer correct="false">Forgot</answer>
+    <answer correct="false">Lost</answer>
+    <answer correct="false">Invited</answer>
+    <explanation lang="en">To favor something here means to prefer it: she preferred the second option.</explanation>
+  </question>
+  <question id="psy_verbal_143" level="4">
+    <prompt lang="en">What is the opposite of 'moderate'?</prompt>
+    <answer correct="false">measured</answer>
+    <answer correct="false">calm</answer>
+    <answer correct="true">extreme</answer>
+    <answer correct="false">careful</answer>
+    <explanation lang="en">Moderate means avoiding extremes; the opposite is extreme. Measured, calm and careful are close to moderate.</explanation>
+  </question>
+  <question id="psy_verbal_144" level="4">
+    <prompt lang="en">What is the opposite of 'overt'?</prompt>
+    <answer correct="true">covert</answer>
+    <answer correct="false">obvious</answer>
+    <answer correct="false">public</answer>
+    <answer correct="false">known</answer>
+    <explanation lang="en">Overt means done openly; the opposite is covert, done in secret.</explanation>
+  </question>
+  <question id="psy_verbal_145" level="4">
+    <prompt lang="en">Complete: 'His words were ___: they could be read in two opposite ways.'</prompt>
+    <answer correct="false">unequivocal</answer>
+    <answer correct="false">to the point</answer>
+    <answer correct="false">untrue</answer>
+    <answer correct="true">ambiguous</answer>
+    <explanation lang="en">What can be understood in two ways is ambiguous; the colon explains the missing word.</explanation>
+  </question>
+  <question id="psy_verbal_146" level="4">
+    <prompt lang="en">Complete: 'The manager ___ the decision, though at first he strongly opposed it.'</prompt>
+    <answer correct="false">rejected</answer>
+    <answer correct="true">adopted</answer>
+    <answer correct="false">vetoed</answer>
+    <answer correct="false">canceled</answer>
+    <explanation lang="en">Though signals a contrast: he first opposed it and in the end accepted it, so he adopted it.</explanation>
+  </question>
+  <question id="psy_verbal_147" level="4">
+    <prompt lang="en">Complete: 'The study found a link between the two factors but did not prove ___ between them.'</prompt>
+    <answer correct="true">a causal link</answer>
+    <answer correct="false">a correlation</answer>
+    <answer correct="false">a similarity</answer>
+    <answer correct="false">a clear difference</answer>
+    <explanation lang="en">The study already found a link (a correlation); but marks what was not shown: that one factor causes the other.</explanation>
+  </question>
+  <question id="psy_verbal_148" level="4">
+    <prompt lang="en">Complete: 'The review was ___: it praised the film but also pointed out its flaws.'</prompt>
+    <answer correct="false">scathing</answer>
+    <answer correct="true">balanced</answer>
+    <answer correct="false">gushing</answer>
+    <answer correct="false">superficial</answer>
+    <explanation lang="en">A review with both praise and criticism of flaws is balanced.</explanation>
+  </question>
+  <question id="psy_verbal_149" level="4">
+    <prompt lang="en">Complete: 'Because of a ___ of raw materials, the factory had to cut production.'</prompt>
+    <answer correct="false">glut</answer>
+    <answer correct="true">shortage</answer>
+    <answer correct="false">availability</answer>
+    <answer correct="false">surplus</answer>
+    <explanation lang="en">Cutting production follows from a lack of raw materials; a glut or surplus would allow more production.</explanation>
+  </question>
+  <question id="psy_verbal_150" level="4">
+    <prompt lang="en">Complete: 'The minister ___ the decision, saying he could not accept it.'</prompt>
+    <answer correct="true">distanced himself from</answer>
+    <answer correct="false">was thrilled by</answer>
+    <answer correct="false">enjoyed</answer>
+    <answer correct="false">was very favorably impressed by</answer>
+    <explanation lang="en">Saying he could not accept it fits distancing himself from the decision: voicing reservations.</explanation>
+  </question>
+  <question id="psy_verbal_151" level="4">
+    <prompt lang="en">Complete: 'The author is known for his ___ style: he says a lot in few words.'</prompt>
+    <answer correct="false">flowery</answer>
+    <answer correct="true">concise</answer>
+    <answer correct="false">wordy</answer>
+    <answer correct="false">clumsy</answer>
+    <explanation lang="en">Saying a lot in few words is a concise style; flowery and wordy are nearly the opposite.</explanation>
+  </question>
+  <question id="psy_verbal_152" level="4">
+    <prompt lang="en">Complete: 'Although the chances were ___, the team did not give up – and succeeded.'</prompt>
+    <answer correct="false">good</answer>
+    <answer correct="false">certain</answer>
+    <answer correct="true">slim</answer>
+    <answer correct="false">promising</answer>
+    <explanation lang="en">Although signals a contrast: the team kept going despite slim, very small chances.</explanation>
+  </question>
+  <question id="psy_verbal_153" level="4">
+    <prompt lang="en">'If you study, you will pass the test.' Which claim is equivalent?</prompt>
+    <answer correct="false">If you passed, you studied</answer>
+    <answer correct="true">If you failed, you did not study</answer>
+    <answer correct="false">If you don't study, you won't pass</answer>
+    <answer correct="false">Only those who passed studied</answer>
+    <explanation lang="en">'If A then B' is equivalent to 'if not B then not A'. The other claims reverse the direction and do not follow.</explanation>
+  </question>
+  <question id="psy_verbal_154" level="4">
+    <prompt lang="en">'Only club members may enter, and the rule is kept.' Yossi entered. What follows?</prompt>
+    <answer correct="true">Yossi is a member</answer>
+    <answer correct="false">All members entered</answer>
+    <answer correct="false">Yossi is not a member</answer>
+    <answer correct="false">Nothing can be known</answer>
+    <explanation lang="en">'Only members enter' means everyone who entered is a member. Yossi entered, so he is a member.</explanation>
+  </question>
+  <question id="psy_verbal_155" level="4">
+    <prompt lang="en">Avi stands to the right of Beni, and Gil to the left of Beni. What must be true?</prompt>
+    <answer correct="false">Avi is left of Gil</answer>
+    <answer correct="false">Beni is at the end of the row</answer>
+    <answer correct="false">Gil is right next to Beni</answer>
+    <answer correct="true">Gil is left of Avi</answer>
+    <explanation lang="en">Gil is left of Beni and Beni is left of Avi, so Gil is left of Avi. Nothing is known about gaps or ends of the row.</explanation>
+  </question>
+  <question id="psy_verbal_156" level="4">
+    <prompt lang="en">'Most of the firm's staff are engineers, and most of its staff live in Haifa.' What must be true?</prompt>
+    <answer correct="false">Most of its engineers live in Haifa</answer>
+    <answer correct="false">All Haifa residents are engineers</answer>
+    <answer correct="true">Some engineer there lives in Haifa</answer>
+    <answer correct="false">No engineer lives in Haifa</answer>
+    <explanation lang="en">Two groups that are each more than half the staff must overlap, so some engineer lives in Haifa.</explanation>
+  </question>
+  <question id="psy_verbal_157" level="4">
+    <prompt lang="en">What is the negation of 'No participant got full marks'?</prompt>
+    <answer correct="false">Each and every participant got full marks</answer>
+    <answer correct="true">At least one participant got full marks</answer>
+    <answer correct="false">No participant got any marks</answer>
+    <answer correct="false">Most participants got some marks</answer>
+    <explanation lang="en">The negation of 'none did' is 'at least one did'. 'Every participant did' claims too much.</explanation>
+  </question>
+  <question id="psy_verbal_158" level="4">
+    <prompt lang="en">'Crime fell after street lights were installed, so the lights prevented crime.' What weakens this?</prompt>
+    <answer correct="false">The lights were very expensive</answer>
+    <answer correct="true">Crime also fell in cities without them</answer>
+    <answer correct="false">Residents are very happy with the new lights</answer>
+    <answer correct="false">The lights save electricity</answer>
+    <explanation lang="en">If crime fell without lights too, something else may have lowered it, which weakens the link to the lights.</explanation>
+  </question>
+  <question id="psy_verbal_159" level="4">
+    <prompt lang="en">'Students who eat breakfast get higher grades, so breakfast boosts grades.' What weakens this?</prompt>
+    <answer correct="false">Breakfast is healthy</answer>
+    <answer correct="false">Most students at the school eat breakfast</answer>
+    <answer correct="true">These students also sleep more</answer>
+    <answer correct="false">Grades were checked in every subject</answer>
+    <explanation lang="en">If breakfast eaters also sleep more, sleep may be what raises their grades: a third factor.</explanation>
+  </question>
+  <question id="psy_verbal_160" level="4">
+    <prompt lang="en">'The writer presents two sides of a debate without choosing between them.' What is the likely aim?</prompt>
+    <answer correct="false">To win readers over to the first view</answer>
+    <answer correct="false">To mock both sides</answer>
+    <answer correct="false">To prove the second is wrong</answer>
+    <answer correct="true">To present the debate fairly</answer>
+    <explanation lang="en">Presenting two sides without deciding aims to describe the debate, not to argue for one side.</explanation>
+  </question>
+  <question id="psy_verbal_161" level="5">
+    <prompt lang="en">Which pair has the same relation as chatterbox : talking?</prompt>
+    <answer correct="false">runner : running</answer>
+    <answer correct="false">reader : book</answer>
+    <answer correct="false">hungry : food</answer>
+    <answer correct="true">glutton : eating</answer>
+    <explanation lang="en">A chatterbox talks to excess as a glutton eats to excess. A runner simply runs, with no excess implied.</explanation>
+  </question>
+  <question id="psy_verbal_162" level="5">
+    <prompt lang="en">Which pair has the same relation as censor : deletion?</prompt>
+    <answer correct="false">reader : book</answer>
+    <answer correct="false">author : publishing house</answer>
+    <answer correct="true">editor : correction</answer>
+    <answer correct="false">critic : play</answer>
+    <explanation lang="en">A censor's typical act is deleting, as an editor's is correcting: a role and what it does to a text.</explanation>
+  </question>
+  <question id="psy_verbal_163" level="5">
+    <prompt lang="en">Which pair has the same relation as miserliness : thrift?</prompt>
+    <answer correct="false">caution : cowardice</answer>
+    <answer correct="false">generosity : tightfistedness</answer>
+    <answer correct="false">joy : sorrow</answer>
+    <answer correct="true">stubbornness : persistence</answer>
+    <explanation lang="en">Miserliness is thrift taken too far, as stubbornness is persistence taken too far. In caution : cowardice the order is reversed.</explanation>
+  </question>
+  <question id="psy_verbal_164" level="5">
+    <prompt lang="en">Which pair has the same relation as earthquake : seismograph?</prompt>
+    <answer correct="false">speed : racing car</answer>
+    <answer correct="false">height : mountain summit</answer>
+    <answer correct="false">distance : road</answer>
+    <answer correct="true">air pressure : barometer</answer>
+    <explanation lang="en">A seismograph measures earthquakes as a barometer measures air pressure: a phenomenon and the instrument that measures it.</explanation>
+  </question>
+  <question id="psy_verbal_165" level="5">
+    <prompt lang="en">Which pair has the same relation as copy : original?</prompt>
+    <answer correct="false">sound : echo</answer>
+    <answer correct="true">reflection : figure</answer>
+    <answer correct="false">shadow : sun</answer>
+    <answer correct="false">picture : picture frame</answer>
+    <explanation lang="en">A copy reproduces an original as a reflection reproduces a figure. In sound : echo the order is reversed.</explanation>
+  </question>
+  <question id="psy_verbal_166" level="5">
+    <prompt lang="en">Which pair has the same relation as brake : vehicle?</prompt>
+    <answer correct="true">dam : river</answer>
+    <answer correct="false">engine : plane</answer>
+    <answer correct="false">rudder : ship</answer>
+    <answer correct="false">fuel : car</answer>
+    <explanation lang="en">A brake stops a vehicle's motion as a dam stops a river's flow. An engine and fuel drive; a rudder steers.</explanation>
+  </question>
+  <question id="psy_verbal_167" level="5">
+    <prompt lang="en">Which pair has the same relation as forecast : future?</prompt>
+    <answer correct="false">clock : present</answer>
+    <answer correct="false">memory : forgetting</answer>
+    <answer correct="false">plan : execution</answer>
+    <answer correct="true">history : past</answer>
+    <explanation lang="en">A forecast is an account of the future as history is an account of the past: an account and the time it covers.</explanation>
+  </question>
+  <question id="psy_verbal_168" level="5">
+    <prompt lang="en">Which pair has the same relation as grief : death?</prompt>
+    <answer correct="false">anger : shouting</answer>
+    <answer correct="false">fear : courage</answer>
+    <answer correct="false">fatigue : sleep</answer>
+    <answer correct="true">joy : success</answer>
+    <explanation lang="en">Grief is the emotional response to death as joy is the response to success. Shouting expresses anger; it does not cause it.</explanation>
+  </question>
+  <question id="psy_verbal_169" level="5">
+    <prompt lang="en">Which pair has the same relation as arbitrator : dispute?</prompt>
+    <answer correct="false">spectator : football game</answer>
+    <answer correct="true">firefighter : fire</answer>
+    <answer correct="false">actor : role</answer>
+    <answer correct="false">tourist : map</answer>
+    <explanation lang="en">An arbitrator ends a dispute as a firefighter ends a fire: someone whose job is to resolve a problem.</explanation>
+  </question>
+  <question id="psy_verbal_170" level="5">
+    <prompt lang="en">Which pair has the same relation as suspicion : proof?</prompt>
+    <answer correct="false">question : answer</answer>
+    <answer correct="false">evidence : district judge</answer>
+    <answer correct="true">hypothesis : fact</answer>
+    <answer correct="false">doubt : question</answer>
+    <explanation lang="en">Suspicion is partial certainty and proof is full certainty, like hypothesis versus fact.</explanation>
+  </question>
+  <question id="psy_verbal_171" level="5">
+    <prompt lang="en">Which pair has the same relation as cough : cold?</prompt>
+    <answer correct="false">medicine : illness</answer>
+    <answer correct="false">doctor : patient</answer>
+    <answer correct="true">fever : infection</answer>
+    <answer correct="false">health : exercise</answer>
+    <explanation lang="en">A cough is a symptom of a cold as a fever is a symptom of an infection: a sign and the illness it points to.</explanation>
+  </question>
+  <question id="psy_verbal_172" level="5">
+    <prompt lang="en">Which pair has the same relation as librarian : library?</prompt>
+    <answer correct="false">reader : book</answer>
+    <answer correct="true">curator : museum</answer>
+    <answer correct="false">visitor : exhibition</answer>
+    <answer correct="false">tourist : hotel</answer>
+    <explanation lang="en">A librarian is in charge of a library's collection as a curator is in charge of a museum's. Visitors and tourists only visit.</explanation>
+  </question>
+  <question id="psy_verbal_173" level="5">
+    <prompt lang="en">What does 'ambivalent' mean?</prompt>
+    <answer correct="false">Totally indifferent</answer>
+    <answer correct="false">Fully certain of one's view and stance</answer>
+    <answer correct="true">Having mixed feelings</answer>
+    <answer correct="false">Very angry</answer>
+    <explanation lang="en">Ambivalent means having mixed or opposing feelings about the same thing, such as attraction and dislike.</explanation>
+  </question>
+  <question id="psy_verbal_174" level="5">
+    <prompt lang="en">What does 'pedantic' mean?</prompt>
+    <answer correct="true">Overly fussy about small details</answer>
+    <answer correct="false">Scornful of rules</answer>
+    <answer correct="false">Creative, original, thinks outside the box</answer>
+    <answer correct="false">Hasty and shallow</answer>
+    <explanation lang="en">Pedantic means overly concerned with small details and rules, to the point of pettiness.</explanation>
+  </question>
+  <question id="psy_verbal_175" level="5">
+    <prompt lang="en">What does 'anachronistic' mean?</prompt>
+    <answer correct="false">Innovative and advanced</answer>
+    <answer correct="true">Out of place in its time</answer>
+    <answer correct="false">Timeless and true in every era</answer>
+    <answer correct="false">Very fast</answer>
+    <explanation lang="en">Anachronistic means out of place in its time: outdated, or belonging to another period.</explanation>
+  </question>
+  <question id="psy_verbal_176" level="5">
+    <prompt lang="en">What does 'sanctimonious' mean?</prompt>
+    <answer correct="true">Acting morally superior</answer>
+    <answer correct="false">Truly and wholeheartedly devout</answer>
+    <answer correct="false">Believing in nothing</answer>
+    <answer correct="false">Behaving modestly</answer>
+    <explanation lang="en">Sanctimonious means making a show of being morally better than others.</explanation>
+  </question>
+  <question id="psy_verbal_177" level="5">
+    <prompt lang="en">What does 'chagrin' mean?</prompt>
+    <answer correct="false">Great joy</answer>
+    <answer correct="false">Suppressed, silent anger</answer>
+    <answer correct="true">Annoyed disappointment</answer>
+    <answer correct="false">Relief</answer>
+    <explanation lang="en">Chagrin is distress and annoyance at a disappointment or failure.</explanation>
+  </question>
+  <question id="psy_verbal_178" level="5">
+    <prompt lang="en">What does 'futile' mean in 'the effort was futile'?</prompt>
+    <answer correct="false">Unpaid</answer>
+    <answer correct="false">Too short</answer>
+    <answer correct="true">Hopeless and pointless</answer>
+    <answer correct="false">Without a clear and convincing reason</answer>
+    <explanation lang="en">Futile means having no chance of success: the effort was pointless.</explanation>
+  </question>
+  <question id="psy_verbal_179" level="5">
+    <prompt lang="en">What does 'bombastic' mean in 'a bombastic style'?</prompt>
+    <answer correct="false">Plain and clear</answer>
+    <answer correct="false">Brief and to the point</answer>
+    <answer correct="false">Funny and light</answer>
+    <answer correct="true">Pompous and inflated</answer>
+    <explanation lang="en">A bombastic style is full of high-sounding, inflated language.</explanation>
+  </question>
+  <question id="psy_verbal_180" level="5">
+    <prompt lang="en">What does 'exonerate' mean?</prompt>
+    <answer correct="false">Convict</answer>
+    <answer correct="false">Accuse</answer>
+    <answer correct="false">Charge with a crime</answer>
+    <answer correct="true">Clear of blame</answer>
+    <explanation lang="en">To exonerate is to clear someone of blame or guilt.</explanation>
+  </question>
+  <question id="psy_verbal_181" level="5">
+    <prompt lang="en">What does 'hackneyed' mean?</prompt>
+    <answer correct="true">Overused and unoriginal</answer>
+    <answer correct="false">Rare and special</answer>
+    <answer correct="false">Wrong and confused</answer>
+    <answer correct="false">Brand new and surprising to all</answer>
+    <explanation lang="en">Hackneyed means used so often that it has become stale and unoriginal.</explanation>
+  </question>
+  <question id="psy_verbal_182" level="5">
+    <prompt lang="en">What does the idiom 'second nature' mean?</prompt>
+    <answer correct="true">A habit so ingrained it is automatic</answer>
+    <answer correct="false">Something one hates</answer>
+    <answer correct="false">Something one forbids</answer>
+    <answer correct="false">Something one earns all one's money from</answer>
+    <explanation lang="en">Second nature is a habit so deeply ingrained that it comes automatically.</explanation>
+  </question>
+  <question id="psy_verbal_183" level="5">
+    <prompt lang="en">What does 'a fly in the ointment' mean?</prompt>
+    <answer correct="false">A total success</answer>
+    <answer correct="false">A hard problem with no solution</answer>
+    <answer correct="true">A small flaw in something good</answer>
+    <answer correct="false">An unexpected gift</answer>
+    <explanation lang="en">A fly in the ointment is a small flaw that spoils something otherwise good.</explanation>
+  </question>
+  <question id="psy_verbal_184" level="5">
+    <prompt lang="en">What does 'came to naught' mean in 'the efforts came to naught'?</prompt>
+    <answer correct="false">Succeeded beyond hopes</answer>
+    <answer correct="false">Lasted a long time</answer>
+    <answer correct="false">Helped a little</answer>
+    <answer correct="true">Failed completely</answer>
+    <explanation lang="en">To come to naught is to produce nothing and fail completely.</explanation>
+  </question>
+  <question id="psy_verbal_185" level="5">
+    <prompt lang="en">Complete: 'The speech, meant to make peace, did the opposite: it only ___ the dispute.'</prompt>
+    <answer correct="true">inflamed</answer>
+    <answer correct="false">settled</answer>
+    <answer correct="false">softened</answer>
+    <answer correct="false">ended</answer>
+    <explanation lang="en">'Did the opposite' shows that instead of calming things, the speech inflamed the dispute.</explanation>
+  </question>
+  <question id="psy_verbal_186" level="5">
+    <prompt lang="en">Complete: 'The critic, known for his ___ reviews, surprised all by praising the play.'</prompt>
+    <answer correct="false">flattering</answer>
+    <answer correct="false">sympathetic</answer>
+    <answer correct="true">scathing</answer>
+    <answer correct="false">moderate</answer>
+    <explanation lang="en">The surprise shows that praise was unusual for him, so his reviews were usually scathing.</explanation>
+  </question>
+  <question id="psy_verbal_187" level="5">
+    <prompt lang="en">Complete: 'The findings did not ___ the hypothesis, nor did they refute it.'</prompt>
+    <answer correct="true">confirm</answer>
+    <answer correct="false">disprove</answer>
+    <answer correct="false">contradict</answer>
+    <answer correct="false">cancel</answer>
+    <explanation lang="en">'Nor did they refute it' requires the first part to be the opposite: confirming. It was neither confirmed nor refuted.</explanation>
+  </question>
+  <question id="psy_verbal_188" level="5">
+    <prompt lang="en">Complete: 'Precisely because he was ___, he checked every detail twice.'</prompt>
+    <answer correct="false">happy-go-lucky</answer>
+    <answer correct="true">distrustful</answer>
+    <answer correct="false">careless</answer>
+    <answer correct="false">rash</answer>
+    <explanation lang="en">Checking everything twice comes from a lack of trust. Carelessness or rashness would lead to the opposite.</explanation>
+  </question>
+  <question id="psy_verbal_189" level="5">
+    <prompt lang="en">Complete: 'The plan looked ___ on paper, but in practice it proved unworkable.'</prompt>
+    <answer correct="false">doomed</answer>
+    <answer correct="false">complicated</answer>
+    <answer correct="true">promising</answer>
+    <answer correct="false">impractical</answer>
+    <explanation lang="en">But contrasts how it looked on paper with reality, so on paper it looked promising.</explanation>
+  </question>
+  <question id="psy_verbal_190" level="5">
+    <prompt lang="en">Complete: 'He ___ his views, so it is hard to know what he really thinks.'</prompt>
+    <answer correct="false">flaunts</answer>
+    <answer correct="true">conceals</answer>
+    <answer correct="false">publicizes</answer>
+    <answer correct="false">stresses</answer>
+    <explanation lang="en">It is hard to know the views of someone who conceals them and keeps them to himself.</explanation>
+  </question>
+  <question id="psy_verbal_191" level="5">
+    <prompt lang="en">'If the rain stops, we will hike or go to the beach.' We did neither. What follows?</prompt>
+    <answer correct="false">The rain stopped</answer>
+    <answer correct="false">We went to the movies instead</answer>
+    <answer correct="true">The rain did not stop</answer>
+    <answer correct="false">Nothing can be known</answer>
+    <explanation lang="en">Had the rain stopped, we would have done one of the two. We did neither, so the rain did not stop.</explanation>
+  </question>
+  <question id="psy_verbal_192" level="5">
+    <prompt lang="en">'Everyone who signed up by May got a discount.' Dan got a discount. What is true?</prompt>
+    <answer correct="false">Dan must have signed up by May</answer>
+    <answer correct="true">Dan may have signed up after May</answer>
+    <answer correct="false">Dan must have signed up after May</answer>
+    <answer correct="false">Dan never signed up</answer>
+    <explanation lang="en">The rule does not say that only May sign-ups got a discount; Dan may have got it for another reason.</explanation>
+  </question>
+  <question id="psy_verbal_193" level="5">
+    <prompt lang="en">Ron says 'Dana lies'; Dana says 'we both tell the truth'. Each always lies or never does. So?</prompt>
+    <answer correct="true">Ron is truthful, Dana lies</answer>
+    <answer correct="false">Both are truthful</answer>
+    <answer correct="false">Both lie</answer>
+    <answer correct="false">Ron lies, Dana is truthful</answer>
+    <explanation lang="en">If Dana were truthful, Ron would be too, yet he says she lies. So Dana lies, and Ron, who said so, is truthful.</explanation>
+  </question>
+  <question id="psy_verbal_194" level="5">
+    <prompt lang="en">'At least one of Dan and Ron will come. If Dan comes, Ron won't.' Ron did not come. So?</prompt>
+    <answer correct="true">Dan came</answer>
+    <answer correct="false">Dan did not come</answer>
+    <answer correct="false">Both came</answer>
+    <answer correct="false">Cannot be known</answer>
+    <explanation lang="en">At least one of them came and Ron did not, so Dan came. The second rule does not contradict this.</explanation>
+  </question>
+  <question id="psy_verbal_195" level="5">
+    <prompt lang="en">'There is no student in the class who did not read at least one book.' What does it mean?</prompt>
+    <answer correct="false">No student read a book</answer>
+    <answer correct="false">Some students did not read</answer>
+    <answer correct="false">Every student read exactly one single book</answer>
+    <answer correct="true">Every student read at least one book</answer>
+    <explanation lang="en">'No one who did not read' means everyone read. 'At least one book' allows more than one, not exactly one.</explanation>
+  </question>
+  <question id="psy_verbal_196" level="5">
+    <prompt lang="en">'Large hospitals have higher death rates, so a small hospital is better.' What weakens this?</prompt>
+    <answer correct="false">Large hospitals employ many more doctors</answer>
+    <answer correct="true">The sickest patients go to large ones</answer>
+    <answer correct="false">Small hospitals cost less</answer>
+    <answer correct="false">Patients prefer a nearby hospital</answer>
+    <explanation lang="en">If the sickest patients go to large hospitals, their higher death rate reflects the patients, not the care.</explanation>
+  </question>
+  <question id="psy_verbal_197" level="5">
+    <prompt lang="en">'A poll on a running fans' site found that 90% of Israelis run weekly.' What is the flaw?</prompt>
+    <answer correct="false">The question was long</answer>
+    <answer correct="false">Too few people answered the question</answer>
+    <answer correct="false">The poll was online</answer>
+    <answer correct="true">The sample is not representative</answer>
+    <explanation lang="en">Visitors to a running fans' site run more than average, so they cannot stand for all Israelis.</explanation>
+  </question>
+  <question id="psy_verbal_198" level="5">
+    <prompt lang="en">'Every successful CEO we interviewed rises early, so rising early brings success.' The flaw?</prompt>
+    <answer correct="true">Early risers who failed were not checked</answer>
+    <answer correct="false">The number of interviewees was far too small</answer>
+    <answer correct="false">Success is a subjective notion</answer>
+    <answer correct="false">Rising early is healthy</answer>
+    <explanation lang="en">Only successful people were interviewed. To show a link, early risers who failed must be checked too.</explanation>
+  </question>
+  <question id="psy_verbal_199" level="5">
+    <prompt lang="en">'He is not an engineer, so his claim about the bridge is wrong.' What is the flaw?</prompt>
+    <answer correct="true">It attacks the speaker, not the claim</answer>
+    <answer correct="false">It generalizes from one case</answer>
+    <answer correct="false">It assumes exactly what it must prove</answer>
+    <answer correct="false">It confuses cause and effect</answer>
+    <explanation lang="en">Whether a claim is true depends on evidence, not on who makes it; rejecting it because of the speaker is a fallacy.</explanation>
+  </question>
+  <question id="psy_verbal_200" level="5">
+    <prompt lang="en">'If we let students be late once, soon they will be late every day.' Which fallacy is this?</prompt>
+    <answer correct="false">Hasty generalization</answer>
+    <answer correct="false">Circular argument</answer>
+    <answer correct="false">Appeal to authority</answer>
+    <answer correct="true">Slippery slope</answer>
+    <explanation lang="en">It assumes without proof that one small step must lead to a chain of extreme results: a slippery slope.</explanation>
+  </question>
+</question-bank>

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Port of `ui/TripleShotControls.kt` (Android 6c38131), statement by statement.
+/// Port of `ui/TripleShotControls.kt` (Android f5bc7f9), statement by statement.
 ///
 /// Local navigation styling, including dynamically opened dialogs and older XML screens.
 /// Swift API: the Kotlin parameter names are the labels (DESIGN 2.1); the unlabelled forms forward to them.
@@ -81,6 +81,31 @@ enum TripleShotControls {
         root.post { [weak root] in if let root = root { visit(view: root) } }
     }
     static func watch(_ root: AView) { watch(root: root) }
+    /** Rule 1 for window (AlertDialog) buttons, which the game does not create itself: the letters sit in the middle
+     * of the painted face, exactly as on TripleShotButton (letterTarget). The shared family aligner skips these
+     * buttons (their text layout is 1,048,576 px wide), so this moves the letters with the top and bottom padding,
+     * keeping the total. Window buttons sit 0.4 dp lower than that: centred exactly, the owner found the character
+     * picker's Cancel and Select "maybe bit bit bit too high" (2026-11-30). */
+    static func centreLetters(button: AButton) {
+        // The listener holds the button weakly (the button's own observer holds the listener: an ARC cycle).
+        button.viewTreeObserver.addOnPreDrawListener(AOnPreDrawListener { [weak button] in
+            guard let button = button else { return true }
+            guard let face = button.background as? FamilySkyDrawable else { return true }
+            if face.isPanel || button.width == 0 || button.height == 0 || button.text.isEmpty { return true }
+            if face.bounds.width() != button.width || face.bounds.height() != button.height {
+                face.setBounds(0, 0, button.width, button.height)
+            }
+            guard let middle = letterMiddle(view: button) else { return true }
+            // Java Math.round(float) = Kotlin roundToInt.
+            let shift = (letterTarget(face: face, state: button.drawableState) + 0.4 * button.resources.displayMetrics.density - middle).roundToInt()
+            let top = button.paddingTop + shift
+            let bottom = button.paddingBottom - shift
+            if shift == 0 || top < 0 || bottom < 0 { return true }
+            button.setPadding(button.paddingLeft, top, button.paddingRight, bottom)
+            return false // draw once the letters are in place
+        })
+    }
+    static func centreLetters(_ button: AButton) { centreLetters(button: button) }
 
     static func icon(button: AButton, kind: String, label: String) {
         let d = AResources.displayMetrics.density

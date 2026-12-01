@@ -1,515 +1,1603 @@
 <?xml version='1.0' encoding='utf-8'?>
 <question-bank version="1" mode="BAGRUT_MATHEMATICS" language="he">
   <question id="bagrut_001" level="1">
-    <prompt lang="he">מחיר מוצר הוא 100 ₪ והוא התייקר ב-20%. מה המחיר החדש?</prompt>
-    <answer correct="true">120</answer>
+    <prompt lang="he">מחיר מוצר הוא 100 שקלים, והוא עלה ב-20%. מה המחיר החדש?</prompt>
     <answer correct="false">130</answer>
     <answer correct="false">140</answer>
+    <answer correct="true">120</answer>
     <answer correct="false">110</answer>
-    <explanation lang="he">מכפילים ב-1.20: 120 ₪.</explanation>
+    <explanation lang="he">מכפילים ב-1.2 ומקבלים 100 · 1.2 = 120 שקלים.</explanation>
   </question>
   <question id="bagrut_002" level="1">
-    <prompt lang="he">מחיר מוצר הוא 120 ₪ והוא התייקר ב-30%. מה המחיר החדש?</prompt>
-    <answer correct="false">169</answer>
-    <answer correct="false">182</answer>
-    <answer correct="false">143</answer>
-    <answer correct="true">156</answer>
-    <explanation lang="he">מכפילים ב-1.30: 156 ₪.</explanation>
+    <prompt lang="he">מעיל במחיר 250 שקלים נמכר בהנחה של 20%. מה המחיר אחרי ההנחה?</prompt>
+    <answer correct="false">230</answer>
+    <answer correct="false">210</answer>
+    <answer correct="true">200</answer>
+    <answer correct="false">180</answer>
+    <explanation lang="he">אחרי הנחה של 20% נשארים 80% מהמחיר: 250 · 0.8 = 200 שקלים.</explanation>
   </question>
   <question id="bagrut_003" level="1">
-    <prompt lang="he">מחיר מוצר הוא 160 ₪ והוא התייקר ב-20%. מה המחיר החדש?</prompt>
-    <answer correct="false">176</answer>
-    <answer correct="false">224</answer>
-    <answer correct="true">192</answer>
-    <answer correct="false">208</answer>
-    <explanation lang="he">מכפילים ב-1.20: 192 ₪.</explanation>
+    <prompt lang="he">מהו הפתרון של המשוואה 3x + 5 = 20?</prompt>
+    <answer correct="true">x = 5</answer>
+    <answer correct="false">x = 25/3</answer>
+    <answer correct="false">x = 15</answer>
+    <answer correct="false">x = 3</answer>
+    <explanation lang="he">מחסירים 5 ומקבלים 3x = 15, ואז מחלקים ב-3: x = 5.</explanation>
   </question>
   <question id="bagrut_004" level="1">
-    <prompt lang="he">מחיר מוצר הוא 200 ₪ והוא התייקר ב-20%. מה המחיר החדש?</prompt>
-    <answer correct="false">220</answer>
-    <answer correct="false">260</answer>
-    <answer correct="false">280</answer>
-    <answer correct="true">240</answer>
-    <explanation lang="he">מכפילים ב-1.20: 240 ₪.</explanation>
+    <prompt lang="he">נתון הישר y = 2x - 5. מהו ערך y כאשר x = 6?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="he">מציבים x = 6 ומקבלים y = 2 · 6 - 5 = 7.</explanation>
+  </question>
+  <question id="bagrut_005" level="1">
+    <prompt lang="he">מהו השיפוע של הישר העובר דרך הנקודות (1, 2) ו-(3, 8)?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">1/3</answer>
+    <explanation lang="he">השיפוע הוא הפרש ה-y חלקי הפרש ה-x: (8 - 2) / (3 - 1) = 3.</explanation>
+  </question>
+  <question id="bagrut_006" level="1">
+    <prompt lang="he">מהו הממוצע של הנתונים 2, 5, 9, 10, 14?</prompt>
+    <answer correct="false">9</answer>
+    <answer correct="false">7</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">סכום הנתונים הוא 40, ויש 5 נתונים: 40 / 5 = 8.</explanation>
   </question>
   <question id="bagrut_007" level="1">
-    <prompt lang="he">מחיר מוצר הוא 100 ₪ והוא התייקר ב-30%. מה המחיר החדש?</prompt>
-    <answer correct="false">140</answer>
-    <answer correct="true">130</answer>
-    <answer correct="false">150</answer>
-    <answer correct="false">120</answer>
-    <explanation lang="he">מכפילים ב-1.30: 130 ₪.</explanation>
+    <prompt lang="he">מהו החציון של הנתונים 3, 8, 1, 7, 5?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">4.8</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">בסדר עולה: 1, 3, 5, 7, 8. הערך האמצעי הוא 5.</explanation>
   </question>
   <question id="bagrut_008" level="1">
-    <prompt lang="he">מחיר מוצר הוא 160 ₪ והוא התייקר ב-30%. מה המחיר החדש?</prompt>
-    <answer correct="false">242</answer>
-    <answer correct="true">208</answer>
-    <answer correct="false">191</answer>
-    <answer correct="false">225</answer>
-    <explanation lang="he">מכפילים ב-1.30: 208 ₪.</explanation>
+    <prompt lang="he">מטילים קובייה הוגנת. מה ההסתברות לקבל מספר גדול מ-4?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">1/6</answer>
+    <answer correct="false">2/3</answer>
+    <explanation lang="he">שתי תוצאות מתוך שש (5 ו-6): 2/6 = 1/3.</explanation>
   </question>
   <question id="bagrut_009" level="1">
-    <prompt lang="he">מחיר מוצר הוא 100 ₪ והוא התייקר ב-10%. מה המחיר החדש?</prompt>
-    <answer correct="false">101</answer>
-    <answer correct="true">110</answer>
-    <answer correct="false">119</answer>
-    <answer correct="false">128</answer>
-    <explanation lang="he">מכפילים ב-1.10: 110 ₪.</explanation>
+    <prompt lang="he">במשולש ישר-זווית הניצבים הם 5 ו-12. מה אורך היתר?</prompt>
+    <answer correct="true">13</answer>
+    <answer correct="false">17</answer>
+    <answer correct="false">15</answer>
+    <answer correct="false">14</answer>
+    <explanation lang="he">לפי משפט פיתגורס: √(5² + 12²) = √169 = 13.</explanation>
   </question>
   <question id="bagrut_010" level="1">
-    <prompt lang="he">מחיר מוצר הוא 160 ₪ והוא התייקר ב-10%. מה המחיר החדש?</prompt>
-    <answer correct="false">190</answer>
-    <answer correct="false">162</answer>
-    <answer correct="true">176</answer>
-    <answer correct="false">204</answer>
-    <explanation lang="he">מכפילים ב-1.10: 176 ₪.</explanation>
+    <prompt lang="he">בסדרה חשבונית האיבר הראשון הוא 3 וההפרש 4. מהו האיבר העשירי?</prompt>
+    <answer correct="false">43</answer>
+    <answer correct="true">39</answer>
+    <answer correct="false">40</answer>
+    <answer correct="false">36</answer>
+    <explanation lang="he">האיבר העשירי הוא a₁ + 9d = 3 + 9 · 4 = 39.</explanation>
   </question>
   <question id="bagrut_011" level="1">
-    <prompt lang="he">מחיר מוצר הוא 160 ₪ והוא התייקר ב-25%. מה המחיר החדש?</prompt>
-    <answer correct="false">184</answer>
-    <answer correct="false">232</answer>
-    <answer correct="true">200</answer>
-    <answer correct="false">216</answer>
-    <explanation lang="he">מכפילים ב-1.25: 200 ₪.</explanation>
+    <prompt lang="he">באיזו נקודה הישר y = 4x - 7 חותך את ציר ה-y?</prompt>
+    <answer correct="true">(0, -7)</answer>
+    <answer correct="false">(0, 7)</answer>
+    <answer correct="false">(0, 4)</answer>
+    <answer correct="false">(7, 0)</answer>
+    <explanation lang="he">על ציר ה-y מתקיים x = 0, ולכן y = -7.</explanation>
+  </question>
+  <question id="bagrut_012" level="1">
+    <prompt lang="he">מהם הפתרונות של המשוואה x² = 49?</prompt>
+    <answer correct="false">x = 7</answer>
+    <answer correct="false">x = ±49</answer>
+    <answer correct="false">x = 7/2</answer>
+    <answer correct="true">x = 7 או x = -7</answer>
+    <explanation lang="he">גם 7² וגם (-7)² שווים ל-49, ולכן יש שני פתרונות.</explanation>
   </question>
   <question id="bagrut_013" level="1">
-    <prompt lang="he">מחיר מוצר הוא 120 ₪ והוא התייקר ב-20%. מה המחיר החדש?</prompt>
-    <answer correct="false">156</answer>
-    <answer correct="true">144</answer>
-    <answer correct="false">132</answer>
-    <answer correct="false">168</answer>
-    <explanation lang="he">מכפילים ב-1.20: 144 ₪.</explanation>
+    <prompt lang="he">30 מתוך 120 תלמידים עברו מבחן. כמה אחוזים מהם עברו?</prompt>
+    <answer correct="true">25%</answer>
+    <answer correct="false">30%</answer>
+    <answer correct="false">40%</answer>
+    <answer correct="false">4%</answer>
+    <explanation lang="he">30 / 120 = 0.25, כלומר 25%.</explanation>
   </question>
   <question id="bagrut_014" level="1">
-    <prompt lang="he">מחיר מוצר הוא 200 ₪ והוא התייקר ב-25%. מה המחיר החדש?</prompt>
-    <answer correct="false">270</answer>
-    <answer correct="false">290</answer>
-    <answer correct="false">230</answer>
-    <answer correct="true">250</answer>
-    <explanation lang="he">מכפילים ב-1.25: 250 ₪.</explanation>
+    <prompt lang="he">למה שווה הביטוי 2(x + 3) - x אחרי פישוט?</prompt>
+    <answer correct="false">x + 3</answer>
+    <answer correct="true">x + 6</answer>
+    <answer correct="false">3x + 6</answer>
+    <answer correct="false">x + 5</answer>
+    <explanation lang="he">פותחים סוגריים: 2x + 6 - x = x + 6.</explanation>
+  </question>
+  <question id="bagrut_015" level="1">
+    <prompt lang="he">מטילים מטבע הוגן 3 פעמים. כמה רצפים שונים של תוצאות אפשריים?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">9</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">בכל הטלה יש 2 תוצאות: 2³ = 8.</explanation>
+  </question>
+  <question id="bagrut_016" level="1">
+    <prompt lang="he">במשולש ישר-זווית, למה שווה sin α של הזווית החדה α?</prompt>
+    <answer correct="true">ניצב מול הזווית / יתר</answer>
+    <answer correct="false">ניצב ליד הזווית / יתר</answer>
+    <answer correct="false">ניצב מול / ניצב ליד</answer>
+    <answer correct="false">יתר / ניצב מול הזווית</answer>
+    <explanation lang="he">סינוס של זווית חדה הוא הניצב שמול הזווית חלקי היתר.</explanation>
+  </question>
+  <question id="bagrut_017" level="1">
+    <prompt lang="he">מהו השכיח של הנתונים 2, 3, 3, 5, 7, 7, 7, 9?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">5.375</answer>
+    <explanation lang="he">הערך 7 מופיע שלוש פעמים, יותר מכל ערך אחר.</explanation>
+  </question>
+  <question id="bagrut_018" level="1">
+    <prompt lang="he">למה שווה 2³ · 2⁴?</prompt>
+    <answer correct="false">2¹²</answer>
+    <answer correct="true">2⁷</answer>
+    <answer correct="false">4⁷</answer>
+    <answer correct="false">4¹²</answer>
+    <explanation lang="he">בכפל חזקות עם אותו בסיס מחברים את המעריכים: 3 + 4 = 7.</explanation>
   </question>
   <question id="bagrut_019" level="1">
-    <prompt lang="he">מחיר מוצר הוא 240 ₪ והוא התייקר ב-25%. מה המחיר החדש?</prompt>
-    <answer correct="false">325</answer>
-    <answer correct="false">350</answer>
-    <answer correct="true">300</answer>
-    <answer correct="false">275</answer>
-    <explanation lang="he">מכפילים ב-1.25: 300 ₪.</explanation>
+    <prompt lang="he">מהי נקודת החיתוך של הישרים y = x + 1 ו-y = 3x - 5?</prompt>
+    <answer correct="true">(3, 4)</answer>
+    <answer correct="false">(4, 3)</answer>
+    <answer correct="false">(2, 3)</answer>
+    <answer correct="false">(-3, -2)</answer>
+    <explanation lang="he">מ-x + 1 = 3x - 5 מקבלים x = 3, ולכן y = 4.</explanation>
+  </question>
+  <question id="bagrut_020" level="1">
+    <prompt lang="he">מהו המרחק בין הנקודות A(1, 2) ו-B(4, 6)?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">25</answer>
+    <answer correct="false">√7</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">לפי נוסחת המרחק: √(3² + 4²) = √25 = 5.</explanation>
+  </question>
+  <question id="bagrut_021" level="1">
+    <prompt lang="he">מהי נקודת האמצע של הקטע AB, כאשר A(2, 5) ו-B(8, 1)?</prompt>
+    <answer correct="true">(5, 3)</answer>
+    <answer correct="false">(6, -4)</answer>
+    <answer correct="false">(3, 2)</answer>
+    <answer correct="false">(10, 6)</answer>
+    <explanation lang="he">ממצעים את השיעורים: ((2 + 8)/2, (5 + 1)/2) = (5, 3).</explanation>
   </question>
   <question id="bagrut_022" level="1">
-    <prompt lang="he">מחיר מוצר הוא 120 ₪ והוא התייקר ב-25%. מה המחיר החדש?</prompt>
-    <answer correct="true">150</answer>
-    <answer correct="false">174</answer>
-    <answer correct="false">138</answer>
-    <answer correct="false">162</answer>
-    <explanation lang="he">מכפילים ב-1.25: 150 ₪.</explanation>
-  </question>
-  <question id="bagrut_025" level="2">
-    <prompt lang="he">לישר y=2x-5. מה ערך y כאשר x=6?</prompt>
-    <answer correct="true">7</answer>
-    <answer correct="false">8</answer>
-    <answer correct="false">9</answer>
-    <answer correct="false">6</answer>
-    <explanation lang="he">מציבים x=6: y=7.</explanation>
-  </question>
-  <question id="bagrut_026" level="2">
-    <prompt lang="he">לישר y=-2x+2. מה ערך y כאשר x=1?</prompt>
-    <answer correct="false">-1</answer>
-    <answer correct="false">1</answer>
-    <answer correct="true">0</answer>
-    <answer correct="false">2</answer>
-    <explanation lang="he">מציבים x=1: y=0.</explanation>
-  </question>
-  <question id="bagrut_027" level="2">
-    <prompt lang="he">לישר y=4x-1. מה ערך y כאשר x=-2?</prompt>
-    <answer correct="false">-10</answer>
-    <answer correct="false">-7</answer>
-    <answer correct="false">-8</answer>
-    <answer correct="true">-9</answer>
-    <explanation lang="he">מציבים x=-2: y=-9.</explanation>
-  </question>
-  <question id="bagrut_028" level="2">
-    <prompt lang="he">לישר y=-1x+4. מה ערך y כאשר x=0?</prompt>
-    <answer correct="false">3</answer>
-    <answer correct="true">4</answer>
-    <answer correct="false">5</answer>
-    <answer correct="false">6</answer>
-    <explanation lang="he">מציבים x=0: y=4.</explanation>
-  </question>
-  <question id="bagrut_029" level="2">
-    <prompt lang="he">לישר y=5x+5. מה ערך y כאשר x=7?</prompt>
-    <answer correct="false">43</answer>
-    <answer correct="false">46</answer>
-    <answer correct="false">37</answer>
-    <answer correct="true">40</answer>
-    <explanation lang="he">מציבים x=7: y=40.</explanation>
-  </question>
-  <question id="bagrut_030" level="2">
-    <prompt lang="he">לישר y=-5x+8. מה ערך y כאשר x=6?</prompt>
-    <answer correct="true">-22</answer>
-    <answer correct="false">-23</answer>
-    <answer correct="false">-21</answer>
-    <answer correct="false">-20</answer>
-    <explanation lang="he">מציבים x=6: y=-22.</explanation>
-  </question>
-  <question id="bagrut_031" level="2">
-    <prompt lang="he">לישר y=-5x-4. מה ערך y כאשר x=3?</prompt>
-    <answer correct="false">-20</answer>
-    <answer correct="true">-19</answer>
-    <answer correct="false">-17</answer>
-    <answer correct="false">-18</answer>
-    <explanation lang="he">מציבים x=3: y=-19.</explanation>
-  </question>
-  <question id="bagrut_032" level="2">
-    <prompt lang="he">לישר y=2x-3. מה ערך y כאשר x=3?</prompt>
-    <answer correct="false">2</answer>
-    <answer correct="false">5</answer>
-    <answer correct="true">3</answer>
-    <answer correct="false">4</answer>
-    <explanation lang="he">מציבים x=3: y=3.</explanation>
-  </question>
-  <question id="bagrut_033" level="2">
-    <prompt lang="he">לישר y=3x+7. מה ערך y כאשר x=7?</prompt>
-    <answer correct="false">30</answer>
-    <answer correct="true">28</answer>
-    <answer correct="false">32</answer>
-    <answer correct="false">26</answer>
-    <explanation lang="he">מציבים x=7: y=28.</explanation>
-  </question>
-  <question id="bagrut_034" level="2">
-    <prompt lang="he">לישר y=5x-7. מה ערך y כאשר x=-2?</prompt>
-    <answer correct="true">-17</answer>
-    <answer correct="false">-15</answer>
-    <answer correct="false">-16</answer>
-    <answer correct="false">-18</answer>
-    <explanation lang="he">מציבים x=-2: y=-17.</explanation>
-  </question>
-  <question id="bagrut_035" level="2">
-    <prompt lang="he">לישר y=-3x-5. מה ערך y כאשר x=-5?</prompt>
-    <answer correct="false">9</answer>
-    <answer correct="false">11</answer>
+    <prompt lang="he">בכיתה 30 תלמידים, והיחס בין מספר הבנים למספר הבנות הוא 2:3. כמה בנות יש בכיתה?</prompt>
     <answer correct="false">12</answer>
-    <answer correct="true">10</answer>
-    <explanation lang="he">מציבים x=-5: y=10.</explanation>
-  </question>
-  <question id="bagrut_036" level="2">
-    <prompt lang="he">לישר y=-3x-5. מה ערך y כאשר x=2?</prompt>
-    <answer correct="true">-11</answer>
-    <answer correct="false">-12</answer>
-    <answer correct="false">-10</answer>
-    <answer correct="false">-9</answer>
-    <explanation lang="he">מציבים x=2: y=-11.</explanation>
-  </question>
-  <question id="bagrut_037" level="2">
-    <prompt lang="he">לישר y=-3x+2. מה ערך y כאשר x=-1?</prompt>
-    <answer correct="false">7</answer>
-    <answer correct="false">4</answer>
-    <answer correct="false">6</answer>
-    <answer correct="true">5</answer>
-    <explanation lang="he">מציבים x=-1: y=5.</explanation>
-  </question>
-  <question id="bagrut_038" level="2">
-    <prompt lang="he">לישר y=1x+2. מה ערך y כאשר x=8?</prompt>
-    <answer correct="true">10</answer>
-    <answer correct="false">9</answer>
-    <answer correct="false">12</answer>
-    <answer correct="false">11</answer>
-    <explanation lang="he">מציבים x=8: y=10.</explanation>
-  </question>
-  <question id="bagrut_039" level="2">
-    <prompt lang="he">לישר y=2x-8. מה ערך y כאשר x=1?</prompt>
-    <answer correct="false">-5</answer>
-    <answer correct="true">-6</answer>
-    <answer correct="false">-4</answer>
-    <answer correct="false">-7</answer>
-    <explanation lang="he">מציבים x=1: y=-6.</explanation>
-  </question>
-  <question id="bagrut_040" level="2">
-    <prompt lang="he">לישר y=5x+8. מה ערך y כאשר x=-4?</prompt>
-    <answer correct="false">-11</answer>
-    <answer correct="false">-10</answer>
-    <answer correct="false">-13</answer>
-    <answer correct="true">-12</answer>
-    <explanation lang="he">מציבים x=-4: y=-12.</explanation>
-  </question>
-  <question id="bagrut_041" level="2">
-    <prompt lang="he">לישר y=1x-3. מה ערך y כאשר x=0?</prompt>
-    <answer correct="false">-1</answer>
-    <answer correct="false">-2</answer>
-    <answer correct="true">-3</answer>
-    <answer correct="false">-4</answer>
-    <explanation lang="he">מציבים x=0: y=-3.</explanation>
-  </question>
-  <question id="bagrut_042" level="2">
-    <prompt lang="he">לישר y=5x+4. מה ערך y כאשר x=0?</prompt>
-    <answer correct="false">3</answer>
-    <answer correct="false">5</answer>
-    <answer correct="false">6</answer>
-    <answer correct="true">4</answer>
-    <explanation lang="he">מציבים x=0: y=4.</explanation>
-  </question>
-  <question id="bagrut_043" level="2">
-    <prompt lang="he">לישר y=-3x+0. מה ערך y כאשר x=0?</prompt>
-    <answer correct="false">2</answer>
-    <answer correct="true">0</answer>
-    <answer correct="false">1</answer>
-    <answer correct="false">-1</answer>
-    <explanation lang="he">מציבים x=0: y=0.</explanation>
-  </question>
-  <question id="bagrut_044" level="2">
-    <prompt lang="he">לישר y=2x+1. מה ערך y כאשר x=0?</prompt>
-    <answer correct="false">2</answer>
-    <answer correct="true">1</answer>
-    <answer correct="false">0</answer>
-    <answer correct="false">3</answer>
-    <explanation lang="he">מציבים x=0: y=1.</explanation>
-  </question>
-  <question id="bagrut_045" level="2">
-    <prompt lang="he">לישר y=3x-6. מה ערך y כאשר x=6?</prompt>
-    <answer correct="false">13</answer>
-    <answer correct="false">14</answer>
-    <answer correct="true">12</answer>
-    <answer correct="false">11</answer>
-    <explanation lang="he">מציבים x=6: y=12.</explanation>
-  </question>
-  <question id="bagrut_046" level="2">
-    <prompt lang="he">לישר y=-1x+0. מה ערך y כאשר x=3?</prompt>
-    <answer correct="false">-2</answer>
-    <answer correct="true">-3</answer>
-    <answer correct="false">-1</answer>
-    <answer correct="false">-4</answer>
-    <explanation lang="he">מציבים x=3: y=-3.</explanation>
-  </question>
-  <question id="bagrut_047" level="2">
-    <prompt lang="he">לישר y=-2x+0. מה ערך y כאשר x=5?</prompt>
-    <answer correct="false">-9</answer>
-    <answer correct="true">-10</answer>
-    <answer correct="false">-8</answer>
-    <answer correct="false">-11</answer>
-    <explanation lang="he">מציבים x=5: y=-10.</explanation>
-  </question>
-  <question id="bagrut_048" level="2">
-    <prompt lang="he">לישר y=-1x+4. מה ערך y כאשר x=2?</prompt>
-    <answer correct="true">2</answer>
-    <answer correct="false">4</answer>
-    <answer correct="false">1</answer>
-    <answer correct="false">3</answer>
-    <explanation lang="he">מציבים x=2: y=2.</explanation>
-  </question>
-  <question id="bagrut_049" level="3">
-    <prompt lang="he">במשולש ישר-זווית הניצבים הם 5 ו-12. מה אורך היתר?</prompt>
-    <answer correct="false">12</answer>
-    <answer correct="false">14</answer>
-    <answer correct="true">13</answer>
-    <answer correct="false">15</answer>
-    <explanation lang="he">לפי פיתגורס: √(5²+12²)=13.</explanation>
-  </question>
-  <question id="bagrut_050" level="3">
-    <prompt lang="he">במשולש ישר-זווית הניצבים הם 6 ו-8. מה אורך היתר?</prompt>
-    <answer correct="false">12</answer>
-    <answer correct="false">9</answer>
-    <answer correct="true">10</answer>
-    <answer correct="false">11</answer>
-    <explanation lang="he">לפי פיתגורס: √(6²+8²)=10.</explanation>
-  </question>
-  <question id="bagrut_051" level="3">
-    <prompt lang="he">במשולש ישר-זווית הניצבים הם 3 ו-4. מה אורך היתר?</prompt>
-    <answer correct="true">5</answer>
-    <answer correct="false">6</answer>
-    <answer correct="false">4</answer>
-    <answer correct="false">7</answer>
-    <explanation lang="he">לפי פיתגורס: √(3²+4²)=5.</explanation>
-  </question>
-  <question id="bagrut_052" level="3">
-    <prompt lang="he">במשולש ישר-זווית הניצבים הם 7 ו-24. מה אורך היתר?</prompt>
-    <answer correct="false">27</answer>
-    <answer correct="false">29</answer>
-    <answer correct="true">25</answer>
-    <answer correct="false">23</answer>
-    <explanation lang="he">לפי פיתגורס: √(7²+24²)=25.</explanation>
-  </question>
-  <question id="bagrut_058" level="3">
-    <prompt lang="he">במשולש ישר-זווית הניצבים הם 8 ו-15. מה אורך היתר?</prompt>
-    <answer correct="true">17</answer>
-    <answer correct="false">16</answer>
-    <answer correct="false">18</answer>
-    <answer correct="false">19</answer>
-    <explanation lang="he">לפי פיתגורס: √(8²+15²)=17.</explanation>
-  </question>
-  <question id="bagrut_073" level="4">
-    <prompt lang="he">מטילים מטבע הוגן 2 פעמים. כמה רצפים אפשריים שונים יש?</prompt>
-    <answer correct="false">6</answer>
-    <answer correct="false">5</answer>
-    <answer correct="false">3</answer>
-    <answer correct="true">4</answer>
-    <explanation lang="he">בכל הטלה 2 אפשרויות, לכן 2^2=4.</explanation>
-  </question>
-  <question id="bagrut_074" level="4">
-    <prompt lang="he">מטילים מטבע הוגן 5 פעמים. כמה רצפים אפשריים שונים יש?</prompt>
-    <answer correct="true">32</answer>
-    <answer correct="false">30</answer>
-    <answer correct="false">34</answer>
-    <answer correct="false">36</answer>
-    <explanation lang="he">בכל הטלה 2 אפשרויות, לכן 2^5=32.</explanation>
-  </question>
-  <question id="bagrut_075" level="4">
-    <prompt lang="he">מטילים מטבע הוגן 3 פעמים. כמה רצפים אפשריים שונים יש?</prompt>
-    <answer correct="false">7</answer>
-    <answer correct="false">9</answer>
-    <answer correct="true">8</answer>
-    <answer correct="false">10</answer>
-    <explanation lang="he">בכל הטלה 2 אפשרויות, לכן 2^3=8.</explanation>
-  </question>
-  <question id="bagrut_083" level="4">
-    <prompt lang="he">מטילים מטבע הוגן 4 פעמים. כמה רצפים אפשריים שונים יש?</prompt>
-    <answer correct="false">15</answer>
-    <answer correct="true">16</answer>
-    <answer correct="false">17</answer>
-    <answer correct="false">18</answer>
-    <explanation lang="he">בכל הטלה 2 אפשרויות, לכן 2^4=16.</explanation>
-  </question>
-  <question id="bagrut_097" level="5">
-    <prompt lang="he">אם f(x)=2x², מהו f'(5)?</prompt>
-    <answer correct="false">19</answer>
-    <answer correct="true">20</answer>
-    <answer correct="false">22</answer>
-    <answer correct="false">21</answer>
-    <explanation lang="he">f'(x)=4x ולכן f'(5)=20.</explanation>
-  </question>
-  <question id="bagrut_098" level="5">
-    <prompt lang="he">אם f(x)=5x², מהו f'(2)?</prompt>
-    <answer correct="false">21</answer>
-    <answer correct="true">20</answer>
-    <answer correct="false">19</answer>
-    <answer correct="false">22</answer>
-    <explanation lang="he">f'(x)=10x ולכן f'(2)=20.</explanation>
-  </question>
-  <question id="bagrut_099" level="5">
-    <prompt lang="he">אם f(x)=1x², מהו f'(6)?</prompt>
-    <answer correct="true">12</answer>
-    <answer correct="false">13</answer>
-    <answer correct="false">14</answer>
-    <answer correct="false">11</answer>
-    <explanation lang="he">f'(x)=2x ולכן f'(6)=12.</explanation>
-  </question>
-  <question id="bagrut_100" level="5">
-    <prompt lang="he">אם f(x)=1x², מהו f'(5)?</prompt>
-    <answer correct="true">10</answer>
-    <answer correct="false">12</answer>
-    <answer correct="false">11</answer>
-    <answer correct="false">9</answer>
-    <explanation lang="he">f'(x)=2x ולכן f'(5)=10.</explanation>
-  </question>
-  <question id="bagrut_101" level="5">
-    <prompt lang="he">אם f(x)=5x², מהו f'(5)?</prompt>
-    <answer correct="false">54</answer>
-    <answer correct="true">50</answer>
-    <answer correct="false">58</answer>
-    <answer correct="false">46</answer>
-    <explanation lang="he">f'(x)=10x ולכן f'(5)=50.</explanation>
-  </question>
-  <question id="bagrut_103" level="5">
-    <prompt lang="he">אם f(x)=5x², מהו f'(6)?</prompt>
-    <answer correct="false">65</answer>
-    <answer correct="true">60</answer>
-    <answer correct="false">55</answer>
-    <answer correct="false">70</answer>
-    <explanation lang="he">f'(x)=10x ולכן f'(6)=60.</explanation>
-  </question>
-  <question id="bagrut_104" level="5">
-    <prompt lang="he">אם f(x)=3x², מהו f'(4)?</prompt>
-    <answer correct="false">22</answer>
-    <answer correct="true">24</answer>
-    <answer correct="false">28</answer>
-    <answer correct="false">26</answer>
-    <explanation lang="he">f'(x)=6x ולכן f'(4)=24.</explanation>
-  </question>
-  <question id="bagrut_105" level="5">
-    <prompt lang="he">אם f(x)=4x², מהו f'(3)?</prompt>
-    <answer correct="false">22</answer>
-    <answer correct="false">26</answer>
-    <answer correct="false">28</answer>
-    <answer correct="true">24</answer>
-    <explanation lang="he">f'(x)=8x ולכן f'(3)=24.</explanation>
-  </question>
-  <question id="bagrut_107" level="5">
-    <prompt lang="he">אם f(x)=2x², מהו f'(1)?</prompt>
-    <answer correct="true">4</answer>
-    <answer correct="false">6</answer>
-    <answer correct="false">5</answer>
-    <answer correct="false">3</answer>
-    <explanation lang="he">f'(x)=4x ולכן f'(1)=4.</explanation>
-  </question>
-  <question id="bagrut_108" level="5">
-    <prompt lang="he">אם f(x)=2x², מהו f'(4)?</prompt>
-    <answer correct="false">18</answer>
-    <answer correct="false">15</answer>
-    <answer correct="true">16</answer>
-    <answer correct="false">17</answer>
-    <explanation lang="he">f'(x)=4x ולכן f'(4)=16.</explanation>
-  </question>
-  <question id="bagrut_109" level="5">
-    <prompt lang="he">אם f(x)=3x², מהו f'(3)?</prompt>
     <answer correct="true">18</answer>
     <answer correct="false">20</answer>
-    <answer correct="false">19</answer>
-    <answer correct="false">17</answer>
-    <explanation lang="he">f'(x)=6x ולכן f'(3)=18.</explanation>
+    <answer correct="false">15</answer>
+    <explanation lang="he">3 מכל 5 תלמידים הן בנות: 30 · 3/5 = 18.</explanation>
   </question>
-  <question id="bagrut_110" level="5">
-    <prompt lang="he">אם f(x)=1x², מהו f'(2)?</prompt>
-    <answer correct="true">4</answer>
-    <answer correct="false">6</answer>
-    <answer correct="false">5</answer>
-    <answer correct="false">3</answer>
-    <explanation lang="he">f'(x)=2x ולכן f'(2)=4.</explanation>
+  <question id="bagrut_023" level="1">
+    <prompt lang="he">מהם הפתרונות של המשוואה (x - 2)(x + 5) = 0?</prompt>
+    <answer correct="false">x = -2 או x = 5</answer>
+    <answer correct="true">x = 2 או x = -5</answer>
+    <answer correct="false">x = 2 או x = 5</answer>
+    <answer correct="false">x = -2 או x = -5</answer>
+    <explanation lang="he">מכפלה שווה ל-0 כאשר אחד הגורמים שווה ל-0: x = 2 או x = -5.</explanation>
   </question>
-  <question id="bagrut_111" level="5">
-    <prompt lang="he">אם f(x)=5x², מהו f'(4)?</prompt>
-    <answer correct="false">37</answer>
-    <answer correct="false">46</answer>
-    <answer correct="true">40</answer>
-    <answer correct="false">43</answer>
-    <explanation lang="he">f'(x)=10x ולכן f'(4)=40.</explanation>
+  <question id="bagrut_024" level="1">
+    <prompt lang="he">מהו השיפוע של ישר המקביל לישר y = 3x + 1?</prompt>
+    <answer correct="false">m = -3</answer>
+    <answer correct="true">m = 3</answer>
+    <answer correct="false">m = 1/3</answer>
+    <answer correct="false">m = -1/3</answer>
+    <explanation lang="he">לישרים מקבילים יש שיפועים שווים, ולכן m = 3.</explanation>
   </question>
-  <question id="bagrut_112" level="5">
-    <prompt lang="he">אם f(x)=5x², מהו f'(3)?</prompt>
-    <answer correct="false">32</answer>
-    <answer correct="true">30</answer>
-    <answer correct="false">34</answer>
-    <answer correct="false">28</answer>
-    <explanation lang="he">f'(x)=10x ולכן f'(3)=30.</explanation>
+  <question id="bagrut_025" level="1">
+    <prompt lang="he">בשקית 3 כדורים אדומים ו-5 כחולים. מה ההסתברות להוציא כדור אדום?</prompt>
+    <answer correct="true">3/8</answer>
+    <answer correct="false">3/5</answer>
+    <answer correct="false">5/8</answer>
+    <answer correct="false">1/3</answer>
+    <explanation lang="he">יש 3 כדורים אדומים מתוך 8 כדורים: 3/8.</explanation>
   </question>
-  <question id="bagrut_115" level="5">
-    <prompt lang="he">אם f(x)=3x², מהו f'(1)?</prompt>
-    <answer correct="false">8</answer>
-    <answer correct="false">5</answer>
-    <answer correct="true">6</answer>
-    <answer correct="false">7</answer>
-    <explanation lang="he">f'(x)=6x ולכן f'(1)=6.</explanation>
+  <question id="bagrut_026" level="1">
+    <prompt lang="he">מפקידים 1000 שקלים בריבית דריבית של 10% לשנה. כמה כסף יהיה אחרי שנתיים?</prompt>
+    <answer correct="false">1200</answer>
+    <answer correct="false">1100</answer>
+    <answer correct="false">1220</answer>
+    <answer correct="true">1210</answer>
+    <explanation lang="he">בכל שנה כופלים ב-1.1: 1000 · 1.1² = 1210 שקלים.</explanation>
   </question>
-  <question id="bagrut_117" level="5">
-    <prompt lang="he">אם f(x)=3x², מהו f'(2)?</prompt>
-    <answer correct="false">13</answer>
-    <answer correct="true">12</answer>
+  <question id="bagrut_027" level="1">
+    <prompt lang="he">מהו הטווח של הנתונים 4, 9, 2, 15, 7?</prompt>
     <answer correct="false">11</answer>
-    <answer correct="false">14</answer>
-    <explanation lang="he">f'(x)=6x ולכן f'(2)=12.</explanation>
-  </question>
-  <question id="bagrut_118" level="5">
-    <prompt lang="he">אם f(x)=1x², מהו f'(4)?</prompt>
-    <answer correct="false">9</answer>
+    <answer correct="false">15</answer>
     <answer correct="false">7</answer>
-    <answer correct="false">10</answer>
-    <answer correct="true">8</answer>
-    <explanation lang="he">f'(x)=2x ולכן f'(4)=8.</explanation>
+    <answer correct="true">13</answer>
+    <explanation lang="he">הטווח הוא הנתון הגדול פחות הנתון הקטן: 15 - 2 = 13.</explanation>
   </question>
-  <question id="bagrut_119" level="5">
-    <prompt lang="he">אם f(x)=3x², מהו f'(6)?</prompt>
+  <question id="bagrut_028" level="1">
+    <prompt lang="he">מהו הפתרון של המשוואה 5x - 3 = 2x + 9?</prompt>
+    <answer correct="false">x = 2</answer>
+    <answer correct="true">x = 4</answer>
+    <answer correct="false">x = 6</answer>
+    <answer correct="false">x = 12</answer>
+    <explanation lang="he">מעבירים אגפים ומקבלים 3x = 12, ולכן x = 4.</explanation>
+  </question>
+  <question id="bagrut_029" level="1">
+    <prompt lang="he">מהו השטח של מעגל שרדיוסו 3?</prompt>
+    <answer correct="false">6π</answer>
+    <answer correct="true">9π</answer>
+    <answer correct="false">3π</answer>
+    <answer correct="false">18π</answer>
+    <explanation lang="he">שטח מעגל הוא πr², ולכן π · 3² = 9π.</explanation>
+  </question>
+  <question id="bagrut_030" level="1">
+    <prompt lang="he">איזו נקודה נמצאת על הישר y = 2x + 1?</prompt>
+    <answer correct="false">(1, 2)</answer>
+    <answer correct="true">(2, 5)</answer>
+    <answer correct="false">(0, 2)</answer>
+    <answer correct="false">(3, 6)</answer>
+    <explanation lang="he">מציבים x = 2 ומקבלים y = 2 · 2 + 1 = 5.</explanation>
+  </question>
+  <question id="bagrut_031" level="1">
+    <prompt lang="he">למה שווה cos 60°?</prompt>
+    <answer correct="true">1/2</answer>
+    <answer correct="false">√3/2</answer>
+    <answer correct="false">√2/2</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">במשולש 30°-60°-90° הניצב שליד זווית 60° שווה לחצי היתר.</explanation>
+  </question>
+  <question id="bagrut_032" level="1">
+    <prompt lang="he">בסדרה החשבונית 5, 8, 11, ... מהו מקומו של האיבר ששווה ל-32?</prompt>
+    <answer correct="false">9</answer>
+    <answer correct="false">11</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="he">5 + 3(n - 1) = 32, ולכן n - 1 = 9 ו-n = 10.</explanation>
+  </question>
+  <question id="bagrut_033" level="1">
+    <prompt lang="he">מהו הפירוק לגורמים של x² - 9?</prompt>
+    <answer correct="false">(x - 3)²</answer>
+    <answer correct="true">(x - 3)(x + 3)</answer>
+    <answer correct="false">x(x - 9)</answer>
+    <answer correct="false">(x + 3)²</answer>
+    <explanation lang="he">זהו הפרש ריבועים: a² - b² = (a - b)(a + b).</explanation>
+  </question>
+  <question id="bagrut_034" level="1">
+    <prompt lang="he">מהו קודקוד הפרבולה y = x² - 4?</prompt>
+    <answer correct="false">(-4, 0)</answer>
+    <answer correct="true">(0, -4)</answer>
+    <answer correct="false">(2, 0)</answer>
+    <answer correct="false">(0, 4)</answer>
+    <explanation lang="he">זו הפרבולה y = x² מוזזת 4 יחידות למטה, ולכן הקודקוד הוא (0, -4).</explanation>
+  </question>
+  <question id="bagrut_035" level="1">
+    <prompt lang="he">מטילים שתי קוביות הוגנות. מה ההסתברות שסכום התוצאות יהיה 12?</prompt>
+    <answer correct="false">1/12</answer>
+    <answer correct="false">1/6</answer>
+    <answer correct="true">1/36</answer>
+    <answer correct="false">1/18</answer>
+    <explanation lang="he">רק התוצאה (6, 6) מתוך 36 התוצאות האפשריות נותנת 12.</explanation>
+  </question>
+  <question id="bagrut_036" level="1">
+    <prompt lang="he">במשולש ישר-זווית, הניצב שמול α הוא 3 והניצב שליד α הוא 4. מהו tan α?</prompt>
+    <answer correct="false">4/3</answer>
+    <answer correct="false">3/5</answer>
+    <answer correct="true">3/4</answer>
+    <answer correct="false">4/5</answer>
+    <explanation lang="he">טנגנס הוא הניצב שמול הזווית חלקי הניצב שליד הזווית: 3/4.</explanation>
+  </question>
+  <question id="bagrut_037" level="1">
+    <prompt lang="he">כמה הם 15% מ-80?</prompt>
+    <answer correct="false">15</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="he">15% הם 0.15, ולכן 0.15 · 80 = 12.</explanation>
+  </question>
+  <question id="bagrut_038" level="1">
+    <prompt lang="he">נתונה הפונקציה f(x) = x² - 3x. מהו f(-2)?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">14</answer>
+    <explanation lang="he">מציבים: (-2)² - 3 · (-2) = 4 + 6 = 10.</explanation>
+  </question>
+  <question id="bagrut_039" level="1">
+    <prompt lang="he">למה שווה (x³)²?</prompt>
+    <answer correct="false">x⁵</answer>
+    <answer correct="false">x⁹</answer>
+    <answer correct="true">x⁶</answer>
+    <answer correct="false">2x³</answer>
+    <explanation lang="he">בחזקה של חזקה כופלים את המעריכים: 3 · 2 = 6.</explanation>
+  </question>
+  <question id="bagrut_040" level="1">
+    <prompt lang="he">מהו הפתרון של מערכת המשוואות x + y = 10 ו-x - y = 4?</prompt>
+    <answer correct="false">x = 6, y = 4</answer>
+    <answer correct="false">x = 3, y = 7</answer>
+    <answer correct="true">x = 7, y = 3</answer>
+    <answer correct="false">x = 8, y = 2</answer>
+    <explanation lang="he">מחברים את המשוואות: 2x = 14, ולכן x = 7 ו-y = 3.</explanation>
+  </question>
+  <question id="bagrut_041" level="2">
+    <prompt lang="he">כמה פתרונות ממשיים יש למשוואה x² + 2x + 5 = 0?</prompt>
+    <answer correct="false">שני פתרונות</answer>
+    <answer correct="true">אין פתרון</answer>
+    <answer correct="false">פתרון אחד</answer>
+    <answer correct="false">אינסוף פתרונות</answer>
+    <explanation lang="he">הדיסקרימיננטה היא 2² - 4 · 1 · 5 = -16, והיא שלילית.</explanation>
+  </question>
+  <question id="bagrut_042" level="2">
+    <prompt lang="he">מהו שיעור ה-x של קודקוד הפרבולה y = x² - 6x + 5?</prompt>
+    <answer correct="true">x = 3</answer>
+    <answer correct="false">x = -3</answer>
+    <answer correct="false">x = 6</answer>
+    <answer correct="false">x = 5</answer>
+    <explanation lang="he">לפי הנוסחה x = -b/(2a) = 6/2 = 3.</explanation>
+  </question>
+  <question id="bagrut_043" level="2">
+    <prompt lang="he">נתונה הפונקציה f(x) = 2x². מהו f'(5)?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">50</answer>
+    <answer correct="false">25</answer>
+    <answer correct="true">20</answer>
+    <explanation lang="he">הנגזרת היא f'(x) = 4x, ולכן f'(5) = 20.</explanation>
+  </question>
+  <question id="bagrut_044" level="2">
+    <prompt lang="he">מהי הנגזרת של f(x) = x³ - 4x?</prompt>
+    <answer correct="false">3x² - 4x</answer>
+    <answer correct="false">x² - 4</answer>
+    <answer correct="false">3x³ - 4</answer>
+    <answer correct="true">3x² - 4</answer>
+    <explanation lang="he">לפי כלל החזקה: (x³)' = 3x², ו-(4x)' = 4.</explanation>
+  </question>
+  <question id="bagrut_045" level="2">
+    <prompt lang="he">מהי משוואת המשיק לגרף y = x² בנקודה שבה x = 1?</prompt>
+    <answer correct="true">y = 2x - 1</answer>
+    <answer correct="false">y = 2x + 1</answer>
+    <answer correct="false">y = x + 1</answer>
+    <answer correct="false">y = 2x</answer>
+    <explanation lang="he">נקודת ההשקה היא (1, 1) והשיפוע y' = 2x = 2, ולכן y = 2x - 1.</explanation>
+  </question>
+  <question id="bagrut_046" level="2">
+    <prompt lang="he">ביישוב 2000 תושבים, ומספרם גדל ב-5% בשנה. איזה ביטוי נותן את מספרם אחרי t שנים?</prompt>
+    <answer correct="false">2000 + 1.05t</answer>
+    <answer correct="true">2000 · 1.05^t</answer>
+    <answer correct="false">2000 · 0.05^t</answer>
+    <answer correct="false">2000 · 1.5^t</answer>
+    <explanation lang="he">בכל שנה כופלים בגורם הגדילה 1.05, ולכן 2000 · 1.05^t.</explanation>
+  </question>
+  <question id="bagrut_047" level="2">
+    <prompt lang="he">במשולש ישר-זווית היתר הוא 10 ואחת הזוויות היא 30°. מה אורך הניצב שמולה?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">5√3</answer>
+    <answer correct="false">10√3</answer>
+    <answer correct="false">20</answer>
+    <explanation lang="he">הניצב שמול הזווית שווה ל-10 · sin 30° = 10 · 1/2 = 5.</explanation>
+  </question>
+  <question id="bagrut_048" level="2">
+    <prompt lang="he">מהו סכום 10 האיברים הראשונים בסדרה 1, 3, 5, ...?</prompt>
+    <answer correct="false">90</answer>
+    <answer correct="false">110</answer>
+    <answer correct="false">19</answer>
+    <answer correct="true">100</answer>
+    <explanation lang="he">האיבר העשירי הוא 19, והסכום הוא 10 · (1 + 19) / 2 = 100.</explanation>
+  </question>
+  <question id="bagrut_049" level="2">
+    <prompt lang="he">מוסיפים 5 לכל נתון בקבוצת נתונים. מה קורה לסטיית התקן?</prompt>
+    <answer correct="false">גדלה ב-5</answer>
+    <answer correct="false">גדלה ב-√5</answer>
+    <answer correct="false">מוכפלת פי 2</answer>
+    <answer correct="true">נשארת ללא שינוי</answer>
+    <explanation lang="he">גם הממוצע גדל ב-5, ולכן המרחקים של הנתונים מהממוצע לא משתנים.</explanation>
+  </question>
+  <question id="bagrut_050" level="2">
+    <prompt lang="he">המאורעות A ו-B בלתי תלויים, P(A) = 0.5 ו-P(B) = 0.4. מה ההסתברות ששניהם יקרו?</prompt>
+    <answer correct="false">0.9</answer>
+    <answer correct="false">0.1</answer>
+    <answer correct="true">0.2</answer>
+    <answer correct="false">0.45</answer>
+    <explanation lang="he">במאורעות בלתי תלויים כופלים את ההסתברויות: 0.5 · 0.4 = 0.2.</explanation>
+  </question>
+  <question id="bagrut_051" level="2">
+    <prompt lang="he">הפונקציה F היא פונקציה קדומה של f(x) = 2x, ו-F(0) = 3. מהי F(x)?</prompt>
+    <answer correct="false">2x² + 3</answer>
+    <answer correct="false">x² + 3x</answer>
+    <answer correct="true">x² + 3</answer>
+    <answer correct="false">x² - 3</answer>
+    <explanation lang="he">F(x) = x² + C, ומ-F(0) = 3 מקבלים C = 3.</explanation>
+  </question>
+  <question id="bagrut_052" level="2">
+    <prompt lang="he">מהו השטח שמתחת לגרף y = x² בין x = 0 ל-x = 3?</prompt>
+    <answer correct="true">9</answer>
+    <answer correct="false">27</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">האינטגרל של x² מ-0 עד 3 הוא 3³/3 = 9.</explanation>
+  </question>
+  <question id="bagrut_053" level="2">
+    <prompt lang="he">נתונה הפונקציה f(x) = x³ - 3x. באיזה x יש לה מקסימום מקומי?</prompt>
+    <answer correct="false">x = 1</answer>
+    <answer correct="true">x = -1</answer>
+    <answer correct="false">x = 0</answer>
+    <answer correct="false">x = 3</answer>
+    <explanation lang="he">הנגזרת 3x² - 3 מתאפסת ב-x = ±1, ובנקודה x = -1 היא עוברת מחיובית לשלילית.</explanation>
+  </question>
+  <question id="bagrut_054" level="2">
+    <prompt lang="he">באיזה תחום הפונקציה f(x) = x² - 4x עולה?</prompt>
+    <answer correct="false">x &lt; 2</answer>
+    <answer correct="false">x &gt; 4</answer>
+    <answer correct="true">x &gt; 2</answer>
+    <answer correct="false">0 &lt; x &lt; 4</answer>
+    <explanation lang="he">הנגזרת f'(x) = 2x - 4 חיובית כאשר x &gt; 2.</explanation>
+  </question>
+  <question id="bagrut_055" level="2">
+    <prompt lang="he">מהו השיפוע של ישר המאונך לישר y = 2x - 1?</prompt>
+    <answer correct="false">m = 2</answer>
+    <answer correct="false">m = -2</answer>
+    <answer correct="false">m = 1/2</answer>
+    <answer correct="true">m = -1/2</answer>
+    <explanation lang="he">מכפלת השיפועים של ישרים מאונכים היא מינוס 1: 2 · (-1/2) = -1.</explanation>
+  </question>
+  <question id="bagrut_056" level="2">
+    <prompt lang="he">איזה ישר עובר דרך הנקודה (1, 5) ושיפועו 3?</prompt>
+    <answer correct="true">y = 3x + 2</answer>
+    <answer correct="false">y = 3x + 5</answer>
+    <answer correct="false">y = 3x - 2</answer>
+    <answer correct="false">y = 5x + 3</answer>
+    <explanation lang="he">לפי y - 5 = 3(x - 1) מקבלים y = 3x + 2.</explanation>
+  </question>
+  <question id="bagrut_057" level="2">
+    <prompt lang="he">בהתפלגות נורמלית, איזה אחוז בערך מהנתונים נמצא במרחק של עד סטיית תקן אחת מהממוצע?</prompt>
+    <answer correct="false">50%</answer>
+    <answer correct="true">68%</answer>
+    <answer correct="false">95%</answer>
+    <answer correct="false">34%</answer>
+    <explanation lang="he">כ-34% מכל צד של הממוצע, ובסך הכול כ-68%.</explanation>
+  </question>
+  <question id="bagrut_058" level="2">
+    <prompt lang="he">ממוצע הציונים 70 וסטיית התקן 10. בכמה סטיות תקן ציון 90 גבוה מהממוצע?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">1.5</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">20</answer>
+    <explanation lang="he">מחלקים את ההפרש בסטיית התקן: (90 - 70) / 10 = 2.</explanation>
+  </question>
+  <question id="bagrut_059" level="2">
+    <prompt lang="he">ערכה של מכונית 100,000 שקלים, והוא יורד ב-10% בכל שנה. מה ערכה אחרי שנתיים?</prompt>
+    <answer correct="false">80,000</answer>
+    <answer correct="false">90,000</answer>
+    <answer correct="false">82,000</answer>
+    <answer correct="true">81,000</answer>
+    <explanation lang="he">בכל שנה כופלים ב-0.9: 100,000 · 0.9² = 81,000.</explanation>
+  </question>
+  <question id="bagrut_060" level="2">
+    <prompt lang="he">בסדרה חשבונית האיבר השלישי הוא 11 והאיבר השביעי 23. מהו ההפרש d?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">12</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">בין האיבר השלישי לשביעי יש 4 הפרשים: (23 - 11) / 4 = 3.</explanation>
+  </question>
+  <question id="bagrut_061" level="2">
+    <prompt lang="he">שחקנית קולעת 80% מזריקות העונשין. היא זורקת פעמיים. מה ההסתברות שתחטיא בשתיהן?</prompt>
+    <answer correct="false">0.4</answer>
+    <answer correct="false">0.16</answer>
+    <answer correct="true">0.04</answer>
+    <answer correct="false">0.02</answer>
+    <explanation lang="he">ההסתברות להחטאה היא 0.2, והזריקות בלתי תלויות: 0.2 · 0.2 = 0.04.</explanation>
+  </question>
+  <question id="bagrut_062" level="2">
+    <prompt lang="he">ההסתברות לגשם 0.3. ביום גשום ההסתברות לאחר 0.5, ובשאר הימים 0.1. מה ההסתברות לאחר?</prompt>
+    <answer correct="true">0.22</answer>
+    <answer correct="false">0.6</answer>
+    <answer correct="false">0.5</answer>
+    <answer correct="false">0.3</answer>
+    <explanation lang="he">לפי עץ ההסתברויות: 0.3 · 0.5 + 0.7 · 0.1 = 0.15 + 0.07 = 0.22.</explanation>
+  </question>
+  <question id="bagrut_063" level="2">
+    <prompt lang="he">מהם הפתרונות של המשוואה x² - 5x + 6 = 0?</prompt>
+    <answer correct="false">x = -2, x = -3</answer>
+    <answer correct="true">x = 2, x = 3</answer>
+    <answer correct="false">x = 1, x = 6</answer>
+    <answer correct="false">x = -1, x = 6</answer>
+    <explanation lang="he">מפרקים לגורמים: x² - 5x + 6 = (x - 2)(x - 3).</explanation>
+  </question>
+  <question id="bagrut_064" level="2">
+    <prompt lang="he">מהי הדיסקרימיננטה של המשוואה 2x² - 3x - 2 = 0?</prompt>
+    <answer correct="true">25</answer>
+    <answer correct="false">41</answer>
+    <answer correct="false">17</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">לפי b² - 4ac: 9 - 4 · 2 · (-2) = 9 + 16 = 25.</explanation>
+  </question>
+  <question id="bagrut_065" level="2">
+    <prompt lang="he">לכל זווית α, למה שווה sin²α + cos²α?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">tan α</answer>
+    <explanation lang="he">במעגל היחידה sin α ו-cos α הם ניצבים במשולש שהיתר שלו 1.</explanation>
+  </question>
+  <question id="bagrut_066" level="2">
+    <prompt lang="he">במשולש ישר-זווית, הניצב שליד α הוא 6 והיתר הוא 12. מהי הזווית α?</prompt>
+    <answer correct="true">60°</answer>
+    <answer correct="false">30°</answer>
+    <answer correct="false">45°</answer>
+    <answer correct="false">90°</answer>
+    <explanation lang="he">מתקיים cos α = 6/12 = 1/2, ולכן α = 60°.</explanation>
+  </question>
+  <question id="bagrut_067" level="2">
+    <prompt lang="he">מהי הנגזרת של הפונקציה הקבועה f(x) = 5?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">5x</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">פונקציה קבועה לא משתנה, ולכן הנגזרת שלה היא 0.</explanation>
+  </question>
+  <question id="bagrut_068" level="2">
+    <prompt lang="he">מהו האינטגרל הלא מסוים של 3x² + 1?</prompt>
+    <answer correct="false">6x + C</answer>
+    <answer correct="false">x³ + C</answer>
+    <answer correct="false">3x³ + x + C</answer>
+    <answer correct="true">x³ + x + C</answer>
+    <explanation lang="he">הנגזרת של x³ + x היא 3x² + 1.</explanation>
+  </question>
+  <question id="bagrut_069" level="2">
+    <prompt lang="he">מהו האינטגרל של 2x בין x = 1 ל-x = 3?</prompt>
+    <answer correct="true">8</answer>
+    <answer correct="false">9</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="he">הפונקציה הקדומה היא x², ולכן 3² - 1² = 8.</explanation>
+  </question>
+  <question id="bagrut_070" level="2">
+    <prompt lang="he">איזה מהישרים הבאים מקביל לציר ה-x?</prompt>
+    <answer correct="false">x = 4</answer>
+    <answer correct="true">y = 4</answer>
+    <answer correct="false">y = 4x</answer>
+    <answer correct="false">y = x + 4</answer>
+    <explanation lang="he">בישר y = 4 השיפוע הוא 0, ולכן הוא מקביל לציר ה-x.</explanation>
+  </question>
+  <question id="bagrut_071" level="2">
+    <prompt lang="he">סכום שני מספרים הוא 20, ואחד מהם גדול מהשני ב-4. מהו המספר הגדול?</prompt>
+    <answer correct="true">12</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">מ-x + (x + 4) = 20 מקבלים x = 8, ולכן המספר הגדול הוא 12.</explanation>
+  </question>
+  <question id="bagrut_072" level="2">
+    <prompt lang="he">מחיר עלה ב-10% ואחר כך ירד ב-10%. מה השינוי הכולל במחיר?</prompt>
+    <answer correct="true">ירידה של 1%</answer>
+    <answer correct="false">ללא שינוי</answer>
+    <answer correct="false">עלייה של 1%</answer>
+    <answer correct="false">ירידה של 2%</answer>
+    <explanation lang="he">1.1 · 0.9 = 0.99, כלומר המחיר נמוך ב-1% מהמחיר ההתחלתי.</explanation>
+  </question>
+  <question id="bagrut_073" level="2">
+    <prompt lang="he">מהו תחום ההגדרה של f(x) = √(x - 3)?</prompt>
+    <answer correct="false">x &gt; 3</answer>
+    <answer correct="false">x ≤ 3</answer>
+    <answer correct="true">x ≥ 3</answer>
+    <answer correct="false">x ≥ 0</answer>
+    <explanation lang="he">הביטוי שמתחת לשורש חייב להיות אי-שלילי: x - 3 ≥ 0.</explanation>
+  </question>
+  <question id="bagrut_074" level="2">
+    <prompt lang="he">ממוצע הציונים של 10 תלמידים הוא 80, ושל 30 תלמידים אחרים 60. מהו הממוצע של כולם?</prompt>
+    <answer correct="false">70</answer>
+    <answer correct="true">65</answer>
+    <answer correct="false">75</answer>
+    <answer correct="false">60</answer>
+    <explanation lang="he">ממוצע משוקלל: (10 · 80 + 30 · 60) / 40 = 2600 / 40 = 65.</explanation>
+  </question>
+  <question id="bagrut_075" level="2">
+    <prompt lang="he">כמות גדלה ב-20% בכל שנה. מהו גורם הגדילה השנתי q?</prompt>
+    <answer correct="false">0.2</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">0.8</answer>
+    <answer correct="true">1.2</answer>
+    <explanation lang="he">בכל שנה הכמות היא 100% + 20% מהכמות הקודמת, כלומר פי 1.2.</explanation>
+  </question>
+  <question id="bagrut_076" level="2">
+    <prompt lang="he">באיזה x המשיק לגרף f(x) = x² + 4x מקביל לציר ה-x?</prompt>
+    <answer correct="true">x = -2</answer>
+    <answer correct="false">x = 2</answer>
+    <answer correct="false">x = 4</answer>
+    <answer correct="false">x = 0</answer>
+    <explanation lang="he">המשיק אופקי כאשר f'(x) = 2x + 4 = 0, כלומר x = -2.</explanation>
+  </question>
+  <question id="bagrut_077" level="2">
+    <prompt lang="he">היקף מלבן הוא 20. מהו השטח הגדול ביותר האפשרי שלו?</prompt>
+    <answer correct="true">25</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">24</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="he">הצלעות הן x ו-(10 - x), והמכפלה x(10 - x) מקסימלית כאשר x = 5: השטח 25.</explanation>
+  </question>
+  <question id="bagrut_078" level="2">
+    <prompt lang="he">מהו הסכום 1 + 2 + 3 + ... + 100?</prompt>
+    <answer correct="false">5000</answer>
+    <answer correct="false">10100</answer>
+    <answer correct="true">5050</answer>
+    <answer correct="false">4950</answer>
+    <explanation lang="he">סכום סדרה חשבונית: 100 · (1 + 100) / 2 = 5050.</explanation>
+  </question>
+  <question id="bagrut_079" level="2">
+    <prompt lang="he">מטילים קובייה פעמיים. מה ההסתברות לקבל 6 לפחות פעם אחת?</prompt>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">1/6</answer>
+    <answer correct="true">11/36</answer>
+    <answer correct="false">5/18</answer>
+    <explanation lang="he">לפי המאורע המשלים: 1 - (5/6)² = 1 - 25/36 = 11/36.</explanation>
+  </question>
+  <question id="bagrut_080" level="2">
+    <prompt lang="he">מהו החציון של הנתונים 2, 4, 7, 9, 12, 20?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">9</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">יש 6 נתונים, ולכן ממצעים את שני האמצעיים: (7 + 9) / 2 = 8.</explanation>
+  </question>
+  <question id="bagrut_081" level="3">
+    <prompt lang="he">בסדרה ההנדסית 3, 6, 12, ... מהו האיבר השמיני?</prompt>
+    <answer correct="false">192</answer>
+    <answer correct="false">768</answer>
+    <answer correct="true">384</answer>
+    <answer correct="false">256</answer>
+    <explanation lang="he">האיבר השמיני הוא a₁ · q⁷ = 3 · 2⁷ = 384.</explanation>
+  </question>
+  <question id="bagrut_082" level="3">
+    <prompt lang="he">מהו הסכום 1 + 2 + 4 + ... + 512?</prompt>
+    <answer correct="false">1024</answer>
+    <answer correct="false">512</answer>
+    <answer correct="false">2047</answer>
+    <answer correct="true">1023</answer>
+    <explanation lang="he">עשרה איברים בסדרה הנדסית עם q = 2: הסכום הוא 2¹⁰ - 1 = 1023.</explanation>
+  </question>
+  <question id="bagrut_083" level="3">
+    <prompt lang="he">מהם המרכז והרדיוס של המעגל (x - 2)² + (y + 3)² = 25?</prompt>
+    <answer correct="false">(-2, 3), r = 5</answer>
+    <answer correct="false">(2, -3), r = 25</answer>
+    <answer correct="false">(-2, 3), r = 25</answer>
+    <answer correct="true">(2, -3), r = 5</answer>
+    <explanation lang="he">במשוואה (x - a)² + (y - b)² = R² המרכז הוא (a, b) והרדיוס R = √25 = 5.</explanation>
+  </question>
+  <question id="bagrut_084" level="3">
+    <prompt lang="he">איזה מעגל מרכזו בראשית הצירים והוא עובר דרך הנקודה (3, 4)?</prompt>
+    <answer correct="false">x² + y² = 7</answer>
+    <answer correct="false">x² + y² = 5</answer>
+    <answer correct="false">x² + y² = 49</answer>
+    <answer correct="true">x² + y² = 25</answer>
+    <explanation lang="he">ריבוע הרדיוס הוא 3² + 4² = 25.</explanation>
+  </question>
+  <question id="bagrut_085" level="3">
+    <prompt lang="he">נתון P(A ∩ B) = 0.12 ו-P(B) = 0.4. מהי P(A|B)?</prompt>
+    <answer correct="true">0.3</answer>
+    <answer correct="false">0.048</answer>
+    <answer correct="false">0.52</answer>
+    <answer correct="false">0.28</answer>
+    <explanation lang="he">לפי הגדרת ההסתברות המותנית: P(A ∩ B) / P(B) = 0.12 / 0.4 = 0.3.</explanation>
+  </question>
+  <question id="bagrut_086" level="3">
+    <prompt lang="he">מטילים מטבע הוגן 4 פעמים. מה ההסתברות לקבל עץ בדיוק פעמיים?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="false">1/16</answer>
+    <answer correct="true">3/8</answer>
+    <explanation lang="he">לפי נוסחת ברנולי: 6 · (1/2)⁴ = 6/16 = 3/8.</explanation>
+  </question>
+  <question id="bagrut_087" level="3">
+    <prompt lang="he">במשולש, a = 10 והזווית שמולה היא 30°. מהו רדיוס המעגל החוסם R?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">10√3</answer>
+    <answer correct="true">10</answer>
+    <explanation lang="he">לפי משפט הסינוסים a / sin α = 2R, ולכן 2R = 10 / 0.5 = 20 ו-R = 10.</explanation>
+  </question>
+  <question id="bagrut_088" level="3">
+    <prompt lang="he">במשולש שתי צלעות הן 5 ו-8, והזווית ביניהן 60°. מה אורך הצלע השלישית?</prompt>
+    <answer correct="false">√89</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="he">לפי משפט הקוסינוסים: 25 + 64 - 2 · 5 · 8 · 0.5 = 49, ולכן הצלע 7.</explanation>
+  </question>
+  <question id="bagrut_089" level="3">
+    <prompt lang="he">מהי הנגזרת של f(x) = √x?</prompt>
+    <answer correct="false">1/√x</answer>
+    <answer correct="true">1/(2√x)</answer>
+    <answer correct="false">2√x</answer>
+    <answer correct="false">√x/2</answer>
+    <explanation lang="he">כותבים √x = x^(1/2), והנגזרת היא (1/2) · x^(-1/2).</explanation>
+  </question>
+  <question id="bagrut_090" level="3">
+    <prompt lang="he">מהי הנגזרת של f(x) = 1/x?</prompt>
+    <answer correct="false">1/x²</answer>
+    <answer correct="false">ln x</answer>
+    <answer correct="true">-1/x²</answer>
+    <answer correct="false">-1/x</answer>
+    <explanation lang="he">כותבים 1/x = x^(-1), והנגזרת היא -x^(-2) = -1/x².</explanation>
+  </question>
+  <question id="bagrut_091" level="3">
+    <prompt lang="he">מהי הנגזרת של (2x + 1)³?</prompt>
+    <answer correct="false">3(2x + 1)²</answer>
+    <answer correct="false">2(2x + 1)³</answer>
+    <answer correct="true">6(2x + 1)²</answer>
+    <answer correct="false">6(2x + 1)</answer>
+    <explanation lang="he">לפי כלל השרשרת: 3(2x + 1)² · 2 = 6(2x + 1)².</explanation>
+  </question>
+  <question id="bagrut_092" level="3">
+    <prompt lang="he">מהי האסימפטוטה האנכית של f(x) = 3/(x - 2)?</prompt>
+    <answer correct="false">y = 3</answer>
+    <answer correct="false">x = -2</answer>
+    <answer correct="true">x = 2</answer>
+    <answer correct="false">y = 0</answer>
+    <explanation lang="he">המכנה מתאפס ב-x = 2, והמונה שם שונה מ-0.</explanation>
+  </question>
+  <question id="bagrut_093" level="3">
+    <prompt lang="he">מהי האסימפטוטה האופקית של f(x) = (2x + 1)/(x - 3)?</prompt>
+    <answer correct="false">x = 3</answer>
+    <answer correct="false">y = 1/3</answer>
+    <answer correct="false">y = -1/3</answer>
+    <answer correct="true">y = 2</answer>
+    <explanation lang="he">כאשר x שואף לאינסוף, המנה שואפת ל-2x/x = 2.</explanation>
+  </question>
+  <question id="bagrut_094" level="3">
+    <prompt lang="he">למה שווה log₂ 32?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="he">כי 2⁵ = 32.</explanation>
+  </question>
+  <question id="bagrut_095" level="3">
+    <prompt lang="he">מהו הפתרון של המשוואה 2^x = 1/8?</prompt>
+    <answer correct="false">x = 3</answer>
+    <answer correct="true">x = -3</answer>
+    <answer correct="false">x = 1/3</answer>
+    <answer correct="false">x = -1/3</answer>
+    <explanation lang="he">כי 1/8 = 2^(-3), ולכן x = -3.</explanation>
+  </question>
+  <question id="bagrut_096" level="3">
+    <prompt lang="he">מהו הפתרון של אי-השוויון x² - 4 &lt; 0?</prompt>
+    <answer correct="false">x &lt; 2</answer>
+    <answer correct="false">x &gt; 2 או x &lt; -2</answer>
+    <answer correct="true">-2 &lt; x &lt; 2</answer>
+    <answer correct="false">x &lt; -2</answer>
+    <explanation lang="he">הפרבולה x² - 4 שלילית בין השורשים x = -2 ו-x = 2.</explanation>
+  </question>
+  <question id="bagrut_097" level="3">
+    <prompt lang="he">בסדרה הנדסית a₁ = 2 ו-a₄ = 54. מהי המנה q?</prompt>
+    <answer correct="true">q = 3</answer>
+    <answer correct="false">q = 9</answer>
+    <answer correct="false">q = 27</answer>
+    <answer correct="false">q = 6</answer>
+    <explanation lang="he">מתקיים a₄ = a₁ · q³, ולכן q³ = 27 ו-q = 3.</explanation>
+  </question>
+  <question id="bagrut_098" level="3">
+    <prompt lang="he">בכמה דרכים אפשר לבחור 3 שחקנים מתוך 8 לקבוצה?</prompt>
+    <answer correct="false">24</answer>
+    <answer correct="false">336</answer>
+    <answer correct="false">112</answer>
+    <answer correct="true">56</answer>
+    <explanation lang="he">הסדר לא חשוב: 8 · 7 · 6 / 3! = 336 / 6 = 56.</explanation>
+  </question>
+  <question id="bagrut_099" level="3">
+    <prompt lang="he">מהי הנגזרת של f(x) = (x + 1)/(x - 1)?</prompt>
+    <answer correct="false">2/(x - 1)²</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">-2/(x - 1)²</answer>
+    <answer correct="false">-2/(x - 1)</answer>
+    <explanation lang="he">לפי נגזרת המנה: ((x - 1) - (x + 1)) / (x - 1)² = -2/(x - 1)².</explanation>
+  </question>
+  <question id="bagrut_100" level="3">
+    <prompt lang="he">מהו השטח הכלוא בין y = x ל-y = x² בתחום 0 ≤ x ≤ 1?</prompt>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/6</answer>
+    <answer correct="false">2/3</answer>
+    <explanation lang="he">האינטגרל של x - x² מ-0 עד 1 הוא 1/2 - 1/3 = 1/6.</explanation>
+  </question>
+  <question id="bagrut_101" level="3">
+    <prompt lang="he">מהו שיפוע המשיק למעגל x² + y² = 25 בנקודה (3, 4)?</prompt>
+    <answer correct="false">m = 4/3</answer>
+    <answer correct="false">m = 3/4</answer>
+    <answer correct="true">m = -3/4</answer>
+    <answer correct="false">m = -1</answer>
+    <explanation lang="he">שיפוע הרדיוס לנקודה הוא 4/3, והמשיק מאונך לרדיוס, ולכן שיפועו מינוס 3/4.</explanation>
+  </question>
+  <question id="bagrut_102" level="3">
+    <prompt lang="he">כמה נקודות משותפות יש לישר y = 6 ולמעגל x² + y² = 25?</prompt>
+    <answer correct="false">שתי נקודות</answer>
+    <answer correct="false">נקודה אחת</answer>
+    <answer correct="false">שלוש נקודות</answer>
+    <answer correct="true">אף נקודה</answer>
+    <explanation lang="he">המעגל מגיע לכל היותר עד y = 5, ולכן הישר y = 6 לא פוגש אותו.</explanation>
+  </question>
+  <question id="bagrut_103" level="3">
+    <prompt lang="he">מהו המוקד של הפרבולה y² = 8x?</prompt>
+    <answer correct="false">(4, 0)</answer>
+    <answer correct="false">(8, 0)</answer>
+    <answer correct="true">(2, 0)</answer>
+    <answer correct="false">(0, 2)</answer>
+    <explanation lang="he">בצורה y² = 2px כאן p = 4, והמוקד הוא (p/2, 0) = (2, 0).</explanation>
+  </question>
+  <question id="bagrut_104" level="3">
+    <prompt lang="he">מהו המרחק של ראשית הצירים מהישר 3x + 4y - 10 = 0?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">2.5</answer>
+    <explanation lang="he">לפי נוסחת המרחק מנקודה לישר: |0 + 0 - 10| / √(3² + 4²) = 10 / 5 = 2.</explanation>
+  </question>
+  <question id="bagrut_105" level="3">
+    <prompt lang="he">מספר החיידקים מוכפל כל 3 שעות. פי כמה הוא גדל ב-12 שעות?</prompt>
+    <answer correct="true">16</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">32</answer>
+    <explanation lang="he">ב-12 שעות יש 4 הכפלות: 2⁴ = 16.</explanation>
+  </question>
+  <question id="bagrut_106" level="3">
+    <prompt lang="he">זמן מחצית החיים של חומר הוא 5 שנים. כמה נשאר מ-80 גרם שלו אחרי 15 שנים?</prompt>
+    <answer correct="false">20 גרם</answer>
+    <answer correct="false">40 גרם</answer>
+    <answer correct="false">5 גרם</answer>
+    <answer correct="true">10 גרם</answer>
+    <explanation lang="he">15 שנים הן 3 זמני מחצית חיים: 80 · (1/2)³ = 10 גרם.</explanation>
+  </question>
+  <question id="bagrut_107" level="3">
+    <prompt lang="he">למה שווה log 2 + log 5 (לוגריתם בבסיס 10)?</prompt>
+    <answer correct="false">log 7</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">0.7</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">סכום לוגריתמים הוא הלוגריתם של המכפלה: log 10 = 1.</explanation>
+  </question>
+  <question id="bagrut_108" level="3">
+    <prompt lang="he">מהו הפתרון של המשוואה log₃ x = 4?</prompt>
+    <answer correct="true">x = 81</answer>
+    <answer correct="false">x = 12</answer>
+    <answer correct="false">x = 64</answer>
+    <answer correct="false">x = 4/3</answer>
+    <explanation lang="he">לפי הגדרת הלוגריתם: x = 3⁴ = 81.</explanation>
+  </question>
+  <question id="bagrut_109" level="3">
+    <prompt lang="he">מהם הפתרונות של sin x = 1/2 בתחום 0° ≤ x ≤ 180°?</prompt>
+    <answer correct="false">רק 30°</answer>
+    <answer correct="true">30° ו-150°</answer>
+    <answer correct="false">רק 60°</answer>
+    <answer correct="false">30° ו-60°</answer>
+    <explanation lang="he">מתקיים sin 30° = 1/2, וגם sin 150° = sin(180° - 30°) = 1/2.</explanation>
+  </question>
+  <question id="bagrut_110" level="3">
+    <prompt lang="he">במשולש שתי צלעות הן 6 ו-8, והזווית ביניהן 30°. מה שטח המשולש?</prompt>
+    <answer correct="true">12</answer>
+    <answer correct="false">24</answer>
+    <answer correct="false">48</answer>
+    <answer correct="false">12√3</answer>
+    <explanation lang="he">שטח משולש הוא (1/2) · 6 · 8 · sin 30° = 12.</explanation>
+  </question>
+  <question id="bagrut_111" level="3">
+    <prompt lang="he">בהטלת שתי קוביות התקבל סכום 8. מה ההסתברות ששתי הקוביות הראו אותו מספר?</prompt>
+    <answer correct="false">1/6</answer>
+    <answer correct="true">1/5</answer>
+    <answer correct="false">1/36</answer>
+    <answer correct="false">1/4</answer>
+    <explanation lang="he">לסכום 8 יש 5 תוצאות, ורק (4, 4) היא זוג זהה: 1/5.</explanation>
+  </question>
+  <question id="bagrut_112" level="3">
+    <prompt lang="he">המאורעות A ו-B בלתי תלויים, P(A) = 0.5 ו-P(B) = 0.6. מהי P(A ∪ B)?</prompt>
+    <answer correct="false">1.1</answer>
+    <answer correct="false">0.3</answer>
+    <answer correct="true">0.8</answer>
+    <answer correct="false">0.9</answer>
+    <explanation lang="he">לפי נוסחת האיחוד: 0.5 + 0.6 - 0.5 · 0.6 = 0.8.</explanation>
+  </question>
+  <question id="bagrut_113" level="3">
+    <prompt lang="he">כל זריקת עונשין נקלעת בהסתברות 0.8. מה ההסתברות שבדיוק 4 מתוך 5 זריקות ייקלעו?</prompt>
+    <answer correct="false">0.8⁴ · 0.2</answer>
+    <answer correct="false">0.8⁴ + 0.2</answer>
+    <answer correct="false">0.8⁴</answer>
+    <answer correct="true">5 · 0.8⁴ · 0.2</answer>
+    <explanation lang="he">לפי ברנולי: יש 5 מקומות אפשריים להחטאה, ולכן 5 · 0.8⁴ · 0.2, בערך 0.41.</explanation>
+  </question>
+  <question id="bagrut_114" level="3">
+    <prompt lang="he">היכן מקבלת הפונקציה f(x) = x + 4/x מינימום בתחום x &gt; 0?</prompt>
+    <answer correct="false">x = 4</answer>
+    <answer correct="false">x = 1</answer>
+    <answer correct="false">x = 16</answer>
+    <answer correct="true">x = 2</answer>
+    <explanation lang="he">הנגזרת 1 - 4/x² מתאפסת ב-x = 2, ושם היא עוברת משלילית לחיובית.</explanation>
+  </question>
+  <question id="bagrut_115" level="3">
+    <prompt lang="he">מהי הנגזרת של √(x² + 9) בנקודה x = 4?</prompt>
+    <answer correct="false">1/10</answer>
+    <answer correct="false">8/5</answer>
+    <answer correct="false">1/5</answer>
+    <answer correct="true">4/5</answer>
+    <explanation lang="he">הנגזרת היא x / √(x² + 9), ולכן ב-x = 4 מקבלים 4/5.</explanation>
+  </question>
+  <question id="bagrut_116" level="3">
+    <prompt lang="he">מידות תיבה הן 3 × 4 × 12. מה אורך האלכסון של התיבה?</prompt>
+    <answer correct="false">19</answer>
+    <answer correct="false">12.5</answer>
+    <answer correct="true">13</answer>
+    <answer correct="false">15</answer>
+    <explanation lang="he">לפי פיתגורס במרחב: √(3² + 4² + 12²) = √169 = 13.</explanation>
+  </question>
+  <question id="bagrut_117" level="3">
+    <prompt lang="he">צלעות משולש הן 3, 5 ו-7. מהי הזווית שמול הצלע שאורכה 7?</prompt>
+    <answer correct="false">90°</answer>
+    <answer correct="false">150°</answer>
+    <answer correct="true">120°</answer>
+    <answer correct="false">135°</answer>
+    <explanation lang="he">לפי משפט הקוסינוסים: cos γ = (9 + 25 - 49) / 30 = -1/2, ולכן 120°.</explanation>
+  </question>
+  <question id="bagrut_118" level="3">
+    <prompt lang="he">רכבת עוברת 240 ק"מ. במהירות גבוהה ב-20 קמ"ש היא הייתה מגיעה שעה מוקדם יותר. מהי מהירותה?</prompt>
+    <answer correct="false">80 קמ"ש</answer>
+    <answer correct="false">40 קמ"ש</answer>
+    <answer correct="false">50 קמ"ש</answer>
+    <answer correct="true">60 קמ"ש</answer>
+    <explanation lang="he">מ-240/v - 240/(v + 20) = 1 מקבלים v² + 20v - 4800 = 0, ולכן v = 60.</explanation>
+  </question>
+  <question id="bagrut_119" level="3">
+    <prompt lang="he">מהו הסכום של הסדרה ההנדסית האינסופית 8 + 4 + 2 + 1 + ...?</prompt>
+    <answer correct="false">15</answer>
+    <answer correct="true">16</answer>
+    <answer correct="false">∞</answer>
+    <answer correct="false">32</answer>
+    <explanation lang="he">המנה היא q = 1/2, ולכן הסכום 8 / (1 - 1/2) = 16.</explanation>
+  </question>
+  <question id="bagrut_120" level="3">
+    <prompt lang="he">צינור A ממלא בריכה ב-6 שעות, וצינור B ב-3 שעות. כמה זמן ימלאו אותה יחד?</prompt>
+    <answer correct="false">4.5 שעות</answer>
+    <answer correct="false">3 שעות</answer>
+    <answer correct="true">שעתיים</answer>
+    <answer correct="false">9 שעות</answer>
+    <explanation lang="he">בכל שעה הם ממלאים יחד 1/6 + 1/3 = 1/2 מהבריכה, ולכן שעתיים.</explanation>
+  </question>
+  <question id="bagrut_121" level="4">
+    <prompt lang="he">מהי הנגזרת של e^(2x)?</prompt>
+    <answer correct="true">2e^(2x)</answer>
+    <answer correct="false">e^(2x)</answer>
+    <answer correct="false">2x · e^(2x - 1)</answer>
+    <answer correct="false">e^(2x) / 2</answer>
+    <explanation lang="he">לפי כלל השרשרת: e^(2x) · 2 = 2e^(2x).</explanation>
+  </question>
+  <question id="bagrut_122" level="4">
+    <prompt lang="he">מהי הנגזרת של ln(x² + 1)?</prompt>
+    <answer correct="false">1/(x² + 1)</answer>
+    <answer correct="true">2x/(x² + 1)</answer>
+    <answer correct="false">2x · ln x</answer>
+    <answer correct="false">x/(x² + 1)</answer>
+    <explanation lang="he">הנגזרת של ln u היא u'/u, וכאן u = x² + 1 ו-u' = 2x.</explanation>
+  </question>
+  <question id="bagrut_123" level="4">
+    <prompt lang="he">מהו האינטגרל של e^x בין x = 0 ל-x = 1?</prompt>
+    <answer correct="true">e - 1</answer>
+    <answer correct="false">e</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">1/e</answer>
+    <explanation lang="he">הפונקציה הקדומה של e^x היא e^x, ולכן e¹ - e⁰ = e - 1.</explanation>
+  </question>
+  <question id="bagrut_124" level="4">
+    <prompt lang="he">מהי הנגזרת של sin(3x)?</prompt>
+    <answer correct="true">3cos(3x)</answer>
+    <answer correct="false">cos(3x)</answer>
+    <answer correct="false">-3sin x</answer>
+    <answer correct="false">3cos x</answer>
+    <explanation lang="he">לפי כלל השרשרת: cos(3x) כפול הנגזרת הפנימית 3.</explanation>
+  </question>
+  <question id="bagrut_125" level="4">
+    <prompt lang="he">מהו האינטגרל הלא מסוים של 1/x עבור x &gt; 0?</prompt>
+    <answer correct="false">1/x² + C</answer>
+    <answer correct="false">-1/x² + C</answer>
+    <answer correct="true">ln x + C</answer>
+    <answer correct="false">e^x + C</answer>
+    <explanation lang="he">הנגזרת של ln x היא 1/x.</explanation>
+  </question>
+  <question id="bagrut_126" level="4">
+    <prompt lang="he">מהי הנגזרת של tan x?</prompt>
+    <answer correct="true">1/cos²x</answer>
+    <answer correct="false">sin²x</answer>
+    <answer correct="false">-cos x</answer>
+    <answer correct="false">cot x</answer>
+    <explanation lang="he">לפי נגזרת המנה של sin x / cos x: (cos²x + sin²x) / cos²x = 1/cos²x.</explanation>
+  </question>
+  <question id="bagrut_127" level="4">
+    <prompt lang="he">מהו הפתרון של המשוואה e^x = 5?</prompt>
+    <answer correct="true">x = ln 5</answer>
+    <answer correct="false">x = 5/e</answer>
+    <answer correct="false">x = e⁵</answer>
+    <answer correct="false">x = √5</answer>
+    <explanation lang="he">מפעילים ln על שני האגפים: x = ln 5.</explanation>
+  </question>
+  <question id="bagrut_128" level="4">
+    <prompt lang="he">למה שווה ln(e³)?</prompt>
+    <answer correct="false">e³</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">3e</answer>
+    <explanation lang="he">הפונקציות ln ו-e^x הפוכות זו לזו, ולכן ln(e³) = 3.</explanation>
+  </question>
+  <question id="bagrut_129" level="4">
+    <prompt lang="he">מהו הפתרון של המשוואה log₂ x + log₂(x - 2) = 3?</prompt>
+    <answer correct="false">x = -2</answer>
+    <answer correct="true">x = 4</answer>
+    <answer correct="false">x = 4 או x = -2</answer>
+    <answer correct="false">x = 5</answer>
+    <explanation lang="he">מקבלים x(x - 2) = 8, כלומר x = 4 או x = -2, אבל הלוגריתמים מוגדרים רק כאשר x &gt; 2.</explanation>
+  </question>
+  <question id="bagrut_130" level="4">
+    <prompt lang="he">מהו האינטגרל של sin x בין 0 ל-π?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">π</answer>
+    <explanation lang="he">הפונקציה הקדומה היא -cos x, ולכן -cos π + cos 0 = 1 + 1 = 2.</explanation>
+  </question>
+  <question id="bagrut_131" level="4">
+    <prompt lang="he">מסובבים סביב ציר ה-x את השטח שמתחת ל-y = √x בתחום 0 ≤ x ≤ 4. מהו נפח גוף הסיבוב?</prompt>
+    <answer correct="true">8π</answer>
+    <answer correct="false">16π</answer>
+    <answer correct="false">4π</answer>
+    <answer correct="false">32π/3</answer>
+    <explanation lang="he">הנפח הוא π כפול האינטגרל של (√x)² = x מ-0 עד 4, כלומר π · 8 = 8π.</explanation>
+  </question>
+  <question id="bagrut_132" level="4">
+    <prompt lang="he">נתון M(t) = M₀ · e^(kt), והכמות קטנה פי 2 בכל 10 שנים. מהו k?</prompt>
+    <answer correct="true">k = -ln 2 / 10</answer>
+    <answer correct="false">k = ln 2 / 10</answer>
+    <answer correct="false">k = -10 ln 2</answer>
+    <answer correct="false">k = -0.5</answer>
+    <explanation lang="he">מ-e^(10k) = 1/2 מקבלים 10k = -ln 2.</explanation>
+  </question>
+  <question id="bagrut_133" level="4">
+    <prompt lang="he">איזה ביטוי שווה ל-sin 2α?</prompt>
+    <answer correct="false">2 sin α</answer>
+    <answer correct="false">1 - cos²α</answer>
+    <answer correct="true">2 sin α cos α</answer>
+    <answer correct="false">sin α cos α</answer>
+    <explanation lang="he">לפי נוסחת הזווית הכפולה: sin 2α = 2 sin α cos α.</explanation>
+  </question>
+  <question id="bagrut_134" level="4">
+    <prompt lang="he">מהם הפתרונות של 2cos x = 1 בתחום 0 ≤ x &lt; 2π?</prompt>
+    <answer correct="false">π/3 ו-2π/3</answer>
+    <answer correct="false">π/6 ו-5π/6</answer>
+    <answer correct="true">π/3 ו-5π/3</answer>
+    <answer correct="false">π/6 ו-11π/6</answer>
+    <explanation lang="he">מתקיים cos x = 1/2 ב-x = π/3 וגם ב-x = 2π - π/3 = 5π/3.</explanation>
+  </question>
+  <question id="bagrut_135" level="4">
+    <prompt lang="he">מהו המחזור של הפונקציה sin(2x)?</prompt>
+    <answer correct="false">2π</answer>
+    <answer correct="false">4π</answer>
+    <answer correct="true">π</answer>
+    <answer correct="false">π/2</answer>
+    <explanation lang="he">הפונקציה חוזרת על עצמה כש-2x גדל ב-2π, כלומר כש-x גדל ב-π.</explanation>
+  </question>
+  <question id="bagrut_136" level="4">
+    <prompt lang="he">מהי האסימפטוטה האופקית של f(x) = e^(-x) + 3 כאשר x → ∞?</prompt>
+    <answer correct="false">y = 0</answer>
+    <answer correct="true">y = 3</answer>
+    <answer correct="false">x = 3</answer>
+    <answer correct="false">y = 4</answer>
+    <explanation lang="he">הביטוי e^(-x) שואף ל-0, ולכן f(x) שואפת ל-3.</explanation>
+  </question>
+  <question id="bagrut_137" level="4">
+    <prompt lang="he">מהו האינטגרל הלא מסוים של x · e^(x²)?</prompt>
+    <answer correct="false">e^(x²) + C</answer>
+    <answer correct="false">2e^(x²) + C</answer>
+    <answer correct="true">e^(x²)/2 + C</answer>
+    <answer correct="false">e^(2x) + C</answer>
+    <explanation lang="he">הנגזרת של e^(x²) היא 2x · e^(x²), ולכן מחלקים ב-2.</explanation>
+  </question>
+  <question id="bagrut_138" level="4">
+    <prompt lang="he">מהי הנגזרת של x · ln x?</prompt>
+    <answer correct="false">1/x</answer>
+    <answer correct="false">ln x</answer>
+    <answer correct="false">x/ln x</answer>
+    <answer correct="true">ln x + 1</answer>
+    <explanation lang="he">לפי נגזרת המכפלה: 1 · ln x + x · (1/x) = ln x + 1.</explanation>
+  </question>
+  <question id="bagrut_139" level="4">
+    <prompt lang="he">היכן מקבלת הפונקציה f(x) = x · e^x מינימום?</prompt>
+    <answer correct="false">x = 0</answer>
+    <answer correct="true">x = -1</answer>
+    <answer correct="false">x = 1</answer>
+    <answer correct="false">x = e</answer>
+    <explanation lang="he">הנגזרת e^x(1 + x) מתאפסת ב-x = -1, ושם היא עוברת משלילית לחיובית.</explanation>
+  </question>
+  <question id="bagrut_140" level="4">
+    <prompt lang="he">מהו תחום ההגדרה של f(x) = ln(4 - x²)?</prompt>
+    <answer correct="false">x &gt; 2</answer>
+    <answer correct="true">-2 &lt; x &lt; 2</answer>
+    <answer correct="false">x ≠ ±2</answer>
+    <answer correct="false">x ≤ 2</answer>
+    <explanation lang="he">הלוגריתם מוגדר רק כאשר 4 - x² &gt; 0, כלומר כאשר |x| &lt; 2.</explanation>
+  </question>
+  <question id="bagrut_141" level="4">
+    <prompt lang="he">באיזה x נמצאת נקודת הפיתול של f(x) = x³ - 6x²?</prompt>
+    <answer correct="false">x = 0</answer>
+    <answer correct="true">x = 2</answer>
+    <answer correct="false">x = 4</answer>
+    <answer correct="false">x = 6</answer>
+    <explanation lang="he">הנגזרת השנייה 6x - 12 מחליפה סימן ב-x = 2.</explanation>
+  </question>
+  <question id="bagrut_142" level="4">
+    <prompt lang="he">לאילו ערכים של המנה q יש לסדרה הנדסית אינסופית סכום סופי?</prompt>
+    <answer correct="false">q &gt; 0</answer>
+    <answer correct="false">q &gt; 1</answer>
+    <answer correct="false">q &lt; 1</answer>
+    <answer correct="true">|q| &lt; 1</answer>
+    <explanation lang="he">האיברים צריכים לשאוף ל-0, וזה קורה בדיוק כאשר |q| &lt; 1.</explanation>
+  </question>
+  <question id="bagrut_143" level="4">
+    <prompt lang="he">1% מהאנשים חולים. הבדיקה חיובית ל-90% מהחולים ול-10% מהבריאים. מה הסיכוי שמי שנמצא חיובי חולה?</prompt>
+    <answer correct="false">0.9</answer>
+    <answer correct="false">0.1</answer>
+    <answer correct="true">1/12</answer>
+    <answer correct="false">0.5</answer>
+    <explanation lang="he">לפי בייס: 0.01 · 0.9 / (0.01 · 0.9 + 0.99 · 0.1) = 0.009 / 0.108 = 1/12.</explanation>
+  </question>
+  <question id="bagrut_144" level="4">
+    <prompt lang="he">מהי משוואת המשיק לגרף y = ln x בנקודה x = 1?</prompt>
+    <answer correct="true">y = x - 1</answer>
+    <answer correct="false">y = x</answer>
+    <answer correct="false">y = x + 1</answer>
+    <answer correct="false">y = 2x - 2</answer>
+    <explanation lang="he">בנקודה x = 1 מתקיים y = 0, והשיפוע 1/x = 1, ולכן y = x - 1.</explanation>
+  </question>
+  <question id="bagrut_145" level="4">
+    <prompt lang="he">מהו האינטגרל של e^(2x) בין x = 0 ל-x = 1?</prompt>
+    <answer correct="false">e² - 1</answer>
+    <answer correct="true">(e² - 1)/2</answer>
+    <answer correct="false">2e² - 2</answer>
+    <answer correct="false">(e - 1)/2</answer>
+    <explanation lang="he">הפונקציה הקדומה היא e^(2x)/2, ולכן (e² - 1)/2.</explanation>
+  </question>
+  <question id="bagrut_146" level="4">
+    <prompt lang="he">בקובייה, מהי הזווית בין אלכסון הקובייה לבסיס?</prompt>
+    <answer correct="false">45°</answer>
+    <answer correct="false">30°</answer>
+    <answer correct="true">≈35.3°</answer>
+    <answer correct="false">≈54.7°</answer>
+    <explanation lang="he">הטנגנס של הזווית הוא המקצוע חלקי אלכסון הבסיס: 1/√2, ולכן הזווית בערך 35.3°.</explanation>
+  </question>
+  <question id="bagrut_147" level="4">
+    <prompt lang="he">מהם המרכז והרדיוס של המעגל x² + y² - 6x + 4y - 12 = 0?</prompt>
+    <answer correct="false">(-3, 2), r = 5</answer>
+    <answer correct="true">(3, -2), r = 5</answer>
+    <answer correct="false">(3, -2), r = 12</answer>
+    <answer correct="false">(-3, 2), r = 25</answer>
+    <explanation lang="he">משלימים לריבוע: (x - 3)² + (y + 2)² = 12 + 9 + 4 = 25.</explanation>
+  </question>
+  <question id="bagrut_148" level="4">
+    <prompt lang="he">מהו המקום הגאומטרי של הנקודות שמרחקן מ-(0, 0) שווה למרחקן מ-(4, 0)?</prompt>
+    <answer correct="true">הישר x = 2</answer>
+    <answer correct="false">הישר y = 2</answer>
+    <answer correct="false">המעגל x² + y² = 4</answer>
+    <answer correct="false">הישר y = x</answer>
+    <explanation lang="he">זהו האנך האמצעי לקטע שבין שתי הנקודות, כלומר הישר x = 2.</explanation>
+  </question>
+  <question id="bagrut_149" level="4">
+    <prompt lang="he">בסדרה a₁ = 2, וכל איבר שווה ל-3 כפול האיבר הקודם פחות 1. מהו a₄?</prompt>
+    <answer correct="false">14</answer>
+    <answer correct="false">38</answer>
     <answer correct="false">42</answer>
-    <answer correct="false">39</answer>
-    <answer correct="false">33</answer>
-    <answer correct="true">36</answer>
-    <explanation lang="he">f'(x)=6x ולכן f'(6)=36.</explanation>
+    <answer correct="true">41</answer>
+    <explanation lang="he">מחשבים לפי הסדר: a₂ = 5, a₃ = 14, a₄ = 3 · 14 - 1 = 41.</explanation>
+  </question>
+  <question id="bagrut_150" level="4">
+    <prompt lang="he">מהי הנגזרת של 2^x?</prompt>
+    <answer correct="false">x · 2^(x - 1)</answer>
+    <answer correct="true">2^x · ln 2</answer>
+    <answer correct="false">2^x</answer>
+    <answer correct="false">2^x / ln 2</answer>
+    <explanation lang="he">כותבים 2^x = e^(x ln 2), ולכן הנגזרת היא 2^x · ln 2.</explanation>
+  </question>
+  <question id="bagrut_151" level="4">
+    <prompt lang="he">איזו מהפונקציות הבאות זוגית, כלומר f(-x) = f(x)?</prompt>
+    <answer correct="false">x³</answer>
+    <answer correct="true">cos x</answer>
+    <answer correct="false">sin x</answer>
+    <answer correct="false">x³ + x</answer>
+    <explanation lang="he">מתקיים cos(-x) = cos x, ושאר הפונקציות אי-זוגיות.</explanation>
+  </question>
+  <question id="bagrut_152" level="4">
+    <prompt lang="he">למה שווה log₄ 8?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3/2</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/2</answer>
+    <explanation lang="he">כי 4^(3/2) = (√4)³ = 2³ = 8.</explanation>
+  </question>
+  <question id="bagrut_153" level="4">
+    <prompt lang="he">מהם הפתרונות של המשוואה 9^x - 4 · 3^x + 3 = 0?</prompt>
+    <answer correct="false">רק x = 1</answer>
+    <answer correct="false">x = 1 או x = 3</answer>
+    <answer correct="false">x = 0 או x = 3</answer>
+    <answer correct="true">x = 0 או x = 1</answer>
+    <explanation lang="he">מציבים t = 3^x ומקבלים t² - 4t + 3 = 0, ולכן t = 1 או t = 3, כלומר x = 0 או x = 1.</explanation>
+  </question>
+  <question id="bagrut_154" level="4">
+    <prompt lang="he">מהי הנגזרת של cos²x?</prompt>
+    <answer correct="false">2cos x</answer>
+    <answer correct="false">2sin x</answer>
+    <answer correct="false">sin 2x</answer>
+    <answer correct="true">-sin 2x</answer>
+    <explanation lang="he">לפי כלל השרשרת: 2cos x · (-sin x) = -2 sin x cos x = -sin 2x.</explanation>
+  </question>
+  <question id="bagrut_155" level="4">
+    <prompt lang="he">מהו השטח שמתחת לגרף y = 1/x בין x = 1 ל-x = e?</prompt>
+    <answer correct="false">e</answer>
+    <answer correct="false">e - 1</answer>
+    <answer correct="false">1/e</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">הפונקציה הקדומה היא ln x, ולכן ln e - ln 1 = 1.</explanation>
+  </question>
+  <question id="bagrut_156" level="4">
+    <prompt lang="he">באיזה תחום הפונקציה f(x) = e^x - x יורדת?</prompt>
+    <answer correct="true">x &lt; 0</answer>
+    <answer correct="false">x &gt; 0</answer>
+    <answer correct="false">x &lt; 1</answer>
+    <answer correct="false">x &gt; 1</answer>
+    <explanation lang="he">הנגזרת e^x - 1 שלילית כאשר x &lt; 0.</explanation>
+  </question>
+  <question id="bagrut_157" level="4">
+    <prompt lang="he">מהו הערך הגדול ביותר של sin x + cos x?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">√2</answer>
+    <answer correct="false">√2/2</answer>
+    <explanation lang="he">מתקיים sin x + cos x = √2 · sin(x + 45°), והמקסימום הוא √2.</explanation>
+  </question>
+  <question id="bagrut_158" level="4">
+    <prompt lang="he">באיזו נקודה על הגרף y = e^x המשיק עובר דרך ראשית הצירים?</prompt>
+    <answer correct="false">(0, 1)</answer>
+    <answer correct="false">(e, 1)</answer>
+    <answer correct="false">(-1, 1/e)</answer>
+    <answer correct="true">(1, e)</answer>
+    <explanation lang="he">המשיק בנקודה x = a עובר בראשית כאשר e^a(1 - a) = 0, כלומר a = 1.</explanation>
+  </question>
+  <question id="bagrut_159" level="4">
+    <prompt lang="he">איזה ביטוי שווה ל-sin(α + β)?</prompt>
+    <answer correct="true">sin α cos β + cos α sin β</answer>
+    <answer correct="false">sin α sin β + cos α cos β</answer>
+    <answer correct="false">sin α cos β - cos α sin β</answer>
+    <answer correct="false">sin α + sin β</answer>
+    <explanation lang="he">זוהי נוסחת הסינוס של סכום זוויות.</explanation>
+  </question>
+  <question id="bagrut_160" level="4">
+    <prompt lang="he">בקופסה 5 כרטיסים אדומים ו-3 כחולים. מוציאים שניים בלי החזרה. מה ההסתברות ששניהם אדומים?</prompt>
+    <answer correct="false">1/4</answer>
+    <answer correct="false">5/8</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">5/14</answer>
+    <explanation lang="he">ההסתברות היא 5/8 · 4/7 = 20/56 = 5/14.</explanation>
+  </question>
+  <question id="bagrut_161" level="5">
+    <prompt lang="he">למה שווה i^2026?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">i</answer>
+    <answer correct="true">-1</answer>
+    <answer correct="false">-i</answer>
+    <explanation lang="he">החזקות של i חוזרות כל 4, ו-2026 נותן שארית 2 בחלוקה ב-4: i² = -1.</explanation>
+  </question>
+  <question id="bagrut_162" level="5">
+    <prompt lang="he">מהו הערך המוחלט של המספר המרוכב 3 + 4i?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">25</answer>
+    <answer correct="false">√7</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">הערך המוחלט הוא √(3² + 4²) = √25 = 5.</explanation>
+  </question>
+  <question id="bagrut_163" level="5">
+    <prompt lang="he">למה שווה (1 + i)²?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">2i</answer>
+    <answer correct="false">-2i</answer>
+    <answer correct="false">2 + 2i</answer>
+    <explanation lang="he">פותחים סוגריים: 1 + 2i + i² = 1 + 2i - 1 = 2i.</explanation>
+  </question>
+  <question id="bagrut_164" level="5">
+    <prompt lang="he">מהו הצמוד של המספר 2 - 5i?</prompt>
+    <answer correct="false">-2 + 5i</answer>
+    <answer correct="true">2 + 5i</answer>
+    <answer correct="false">-2 - 5i</answer>
+    <answer correct="false">5 - 2i</answer>
+    <explanation lang="he">בצמוד מחליפים את הסימן של החלק המדומה בלבד.</explanation>
+  </question>
+  <question id="bagrut_165" level="5">
+    <prompt lang="he">למה שווה (2 + i)(2 - i)?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">4 - 2i</answer>
+    <explanation lang="he">זו מכפלת מספר בצמוד שלו: 4 - i² = 4 + 1 = 5.</explanation>
+  </question>
+  <question id="bagrut_166" level="5">
+    <prompt lang="he">מהו הארגומנט (הזווית) של המספר המרוכב 1 + i?</prompt>
+    <answer correct="false">90°</answer>
+    <answer correct="true">45°</answer>
+    <answer correct="false">60°</answer>
+    <answer correct="false">30°</answer>
+    <explanation lang="he">המספר 1 + i נמצא על הישר y = x ברביע הראשון, ולכן 45°.</explanation>
+  </question>
+  <question id="bagrut_167" level="5">
+    <prompt lang="he">למה שווה (2 cis 20°)³?</prompt>
+    <answer correct="false">6 cis 60°</answer>
+    <answer correct="false">8 cis 20°</answer>
+    <answer correct="false">2 cis 60°</answer>
+    <answer correct="true">8 cis 60°</answer>
+    <explanation lang="he">לפי דה-מואבר: מעלים את הערך המוחלט בחזקת 3 ומכפילים את הזווית ב-3.</explanation>
+  </question>
+  <question id="bagrut_168" level="5">
+    <prompt lang="he">כמה פתרונות מרוכבים יש למשוואה z⁵ = 1?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">למשוואה z^n = 1 יש בדיוק n פתרונות, שורשי היחידה.</explanation>
+  </question>
+  <question id="bagrut_169" level="5">
+    <prompt lang="he">מהו סכום כל הפתרונות המרוכבים של המשוואה z⁴ = 16?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="he">הפתרונות הם 2, 2i, -2, -2i, והם מבטלים זה את זה בזוגות.</explanation>
+  </question>
+  <question id="bagrut_170" level="5">
+    <prompt lang="he">מהי המכפלה הסקלרית (1, 2, 3) · (4, -5, 6)?</prompt>
+    <answer correct="false">32</answer>
+    <answer correct="false">18</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="he">מכפילים רכיב ברכיב ומחברים: 4 - 10 + 18 = 12.</explanation>
+  </question>
+  <question id="bagrut_171" level="5">
+    <prompt lang="he">מה אורכו של הווקטור (2, -1, 2)?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">9</answer>
+    <answer correct="false">√3</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">האורך הוא √(2² + 1² + 2²) = √9 = 3.</explanation>
+  </question>
+  <question id="bagrut_172" level="5">
+    <prompt lang="he">לאיזה k הווקטורים (2, k, 1) ו-(3, 2, -4) מאונכים?</prompt>
+    <answer correct="true">k = -1</answer>
+    <answer correct="false">k = 1</answer>
+    <answer correct="false">k = 5</answer>
+    <answer correct="false">k = 2</answer>
+    <explanation lang="he">המכפלה הסקלרית 6 + 2k - 4 צריכה להיות 0, ולכן k = -1.</explanation>
+  </question>
+  <question id="bagrut_173" level="5">
+    <prompt lang="he">מהי הזווית בין הווקטורים u = (1, 0, 0) ו-v = (1, 1, 0)?</prompt>
+    <answer correct="false">30°</answer>
+    <answer correct="false">60°</answer>
+    <answer correct="true">45°</answer>
+    <answer correct="false">90°</answer>
+    <explanation lang="he">מתקיים cos θ = 1 / (1 · √2) = 1/√2, ולכן θ = 45°.</explanation>
+  </question>
+  <question id="bagrut_174" level="5">
+    <prompt lang="he">איזו נקודה נמצאת על הישר (1, 2, 3) + t(2, 0, -1)?</prompt>
+    <answer correct="true">(3, 2, 2)</answer>
+    <answer correct="false">(2, 0, -1)</answer>
+    <answer correct="false">(3, 2, 4)</answer>
+    <answer correct="false">(1, 2, 2)</answer>
+    <explanation lang="he">עבור t = 1 מקבלים (1 + 2, 2 + 0, 3 - 1) = (3, 2, 2).</explanation>
+  </question>
+  <question id="bagrut_175" level="5">
+    <prompt lang="he">מהו וקטור נורמל למישור 2x - y + 3z = 7?</prompt>
+    <answer correct="false">(2, -1, 7)</answer>
+    <answer correct="false">(7, 2, -1)</answer>
+    <answer correct="false">(-1, 3, 7)</answer>
+    <answer correct="true">(2, -1, 3)</answer>
+    <explanation lang="he">המקדמים של x, y ו-z במשוואת המישור הם רכיבי וקטור נורמל.</explanation>
+  </question>
+  <question id="bagrut_176" level="5">
+    <prompt lang="he">מהו המרחק של הנקודה (2, 2, 2) מהמישור x + y + z = 0?</prompt>
+    <answer correct="true">2√3</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">√3</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">לפי נוסחת המרחק מנקודה למישור: |2 + 2 + 2| / √3 = 6/√3 = 2√3.</explanation>
+  </question>
+  <question id="bagrut_177" level="5">
+    <prompt lang="he">מהו סוג המשולש שקודקודיו (1, 0, 0), (0, 1, 0) ו-(0, 0, 1)?</prompt>
+    <answer correct="false">ישר-זווית</answer>
+    <answer correct="true">שווה-צלעות</answer>
+    <answer correct="false">שווה-שוקיים בלבד</answer>
+    <answer correct="false">שונה-צלעות</answer>
+    <explanation lang="he">כל צלע באורך √2, למשל הווקטור בין שני הקודקודים הראשונים הוא (-1, 1, 0).</explanation>
+  </question>
+  <question id="bagrut_178" level="5">
+    <prompt lang="he">נתון |z| = 2 ו-|w| = 3. מהו |z · w|?</prompt>
+    <answer correct="true">6</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">√13</answer>
+    <answer correct="false">1.5</answer>
+    <explanation lang="he">הערך המוחלט של מכפלה שווה למכפלת הערכים המוחלטים: 2 · 3 = 6.</explanation>
+  </question>
+  <question id="bagrut_179" level="5">
+    <prompt lang="he">נתון z = a + bi. מהו הסכום של z והצמוד שלו?</prompt>
+    <answer correct="false">2bi</answer>
+    <answer correct="false">a² + b²</answer>
+    <answer correct="true">2a</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">מחברים: (a + bi) + (a - bi) = 2a, כלומר פעמיים החלק הממשי.</explanation>
+  </question>
+  <question id="bagrut_180" level="5">
+    <prompt lang="he">איזו קבוצת נקודות מתארת המשוואה |z - 2i| = 3?</prompt>
+    <answer correct="false">מעגל שמרכזו (2, 0) ורדיוסו 3</answer>
+    <answer correct="false">הישר y = 3</answer>
+    <answer correct="true">מעגל שמרכזו (0, 2) ורדיוסו 3</answer>
+    <answer correct="false">מעגל שמרכזו (0, 2) ורדיוסו 9</answer>
+    <explanation lang="he">הביטוי |z - 2i| הוא המרחק של z מהנקודה 2i, כלומר מ-(0, 2).</explanation>
+  </question>
+  <question id="bagrut_181" level="5">
+    <prompt lang="he">מלבד z = 1, מהם הארגומנטים של הפתרונות של z³ = 1?</prompt>
+    <answer correct="false">90° ו-270°</answer>
+    <answer correct="true">120° ו-240°</answer>
+    <answer correct="false">60° ו-300°</answer>
+    <answer correct="false">רק 180°</answer>
+    <explanation lang="he">שורשי היחידה מסדר 3 מפוזרים על מעגל היחידה במרווחים של 360°/3 = 120°.</explanation>
+  </question>
+  <question id="bagrut_182" level="5">
+    <prompt lang="he">מהי הנגזרת של ln(sin x)?</prompt>
+    <answer correct="false">1/sin x</answer>
+    <answer correct="true">cos x / sin x</answer>
+    <answer correct="false">-tan x</answer>
+    <answer correct="false">ln(cos x)</answer>
+    <explanation lang="he">הנגזרת של ln u היא u'/u, וכאן u = sin x ו-u' = cos x.</explanation>
+  </question>
+  <question id="bagrut_183" level="5">
+    <prompt lang="he">מהו האינטגרל הלא מסוים של cos(2x)?</prompt>
+    <answer correct="false">2sin(2x) + C</answer>
+    <answer correct="false">sin(2x) + C</answer>
+    <answer correct="false">-sin(2x) + C</answer>
+    <answer correct="true">sin(2x)/2 + C</answer>
+    <explanation lang="he">הנגזרת של sin(2x)/2 היא cos(2x) · 2 / 2 = cos(2x).</explanation>
+  </question>
+  <question id="bagrut_184" level="5">
+    <prompt lang="he">מסובבים סביב ציר ה-x את השטח שמתחת ל-y = sin x בתחום 0 ≤ x ≤ π. מהו נפח גוף הסיבוב?</prompt>
+    <answer correct="true">π²/2</answer>
+    <answer correct="false">2π</answer>
+    <answer correct="false">π/2</answer>
+    <answer correct="false">π²</answer>
+    <explanation lang="he">הנפח הוא π כפול האינטגרל של sin²x מ-0 עד π, כלומר π · π/2 = π²/2.</explanation>
+  </question>
+  <question id="bagrut_185" level="5">
+    <prompt lang="he">לאיזה ערך שואף x · e^(-x) כאשר x → ∞?</prompt>
+    <answer correct="false">∞</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">e</answer>
+    <explanation lang="he">הפונקציה e^x גדלה מהר יותר מכל חזקה של x, ולכן x / e^x שואף ל-0.</explanation>
+  </question>
+  <question id="bagrut_186" level="5">
+    <prompt lang="he">כמה פתרונות יש למשוואה e^x = x + 2?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">לפונקציה g(x) = e^x - x - 2 יש מינימום g(0) = -1 &lt; 0, והיא שואפת לאינסוף בשני הצדדים.</explanation>
+  </question>
+  <question id="bagrut_187" level="5">
+    <prompt lang="he">היכן מקבלת הפונקציה f(x) = e^(-x²) מקסימום?</prompt>
+    <answer correct="true">x = 0</answer>
+    <answer correct="false">x = 1</answer>
+    <answer correct="false">x = -1</answer>
+    <answer correct="false">x = e</answer>
+    <explanation lang="he">המעריך -x² מקסימלי ב-x = 0, ולכן המקסימום הוא f(0) = 1.</explanation>
+  </question>
+  <question id="bagrut_188" level="5">
+    <prompt lang="he">בהוכחה באינדוקציה, אחרי הבדיקה עבור n = 1, מה צריך להוכיח?</prompt>
+    <answer correct="true">אם P(n) נכונה, אז גם P(n+1) נכונה</answer>
+    <answer correct="false">את P(n) לכל n בנפרד</answer>
+    <answer correct="false">את P(2) ואת P(3)</answer>
+    <answer correct="false">ש-P(n+1) נכונה עבור n = 1</answer>
+    <explanation lang="he">הצעד P(n) ⇒ P(n+1), יחד עם P(1), מכסה את כל המספרים הטבעיים.</explanation>
+  </question>
+  <question id="bagrut_189" level="5">
+    <prompt lang="he">מהו הגבול של (2n + 1)/(n + 3) כאשר n → ∞?</prompt>
+    <answer correct="false">1/3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">∞</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">מחלקים ב-n: (2 + 1/n)/(1 + 3/n) שואף ל-2.</explanation>
+  </question>
+  <question id="bagrut_190" level="5">
+    <prompt lang="he">בסדרה הנדסית עם מנה q, מהי המנה של הסדרה a₁, a₃, a₅, ...?</prompt>
+    <answer correct="false">2q</answer>
+    <answer correct="true">q²</answer>
+    <answer correct="false">q</answer>
+    <answer correct="false">√q</answer>
+    <explanation lang="he">כל צעד מדלג על איבר אחד, ולכן כופלים ב-q פעמיים.</explanation>
+  </question>
+  <question id="bagrut_191" level="5">
+    <prompt lang="he">מהו האינטגרל של x³ בין x = -1 ל-x = 1?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1/4</answer>
+    <explanation lang="he">הפונקציה x³ אי-זוגית, ולכן שני החצאים מתבטלים: 1/4 - 1/4 = 0.</explanation>
+  </question>
+  <question id="bagrut_192" level="5">
+    <prompt lang="he">נתון P(A) = 0.6, P(B|A) = 0.5 ו-P(B|Ā) = 0.25. מהי P(A|B)?</prompt>
+    <answer correct="false">0.5</answer>
+    <answer correct="false">0.3</answer>
+    <answer correct="false">0.6</answer>
+    <answer correct="true">0.75</answer>
+    <explanation lang="he">מחשבים P(B) = 0.6 · 0.5 + 0.4 · 0.25 = 0.4, ולכן P(A|B) = 0.3 / 0.4 = 0.75.</explanation>
+  </question>
+  <question id="bagrut_193" level="5">
+    <prompt lang="he">כל זריקה נקלעת בהסתברות 0.3. בעשר זריקות, איזה מספר קליעות הוא הסביר ביותר?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">המספר הסביר ביותר קרוב ל-n · p = 3: ההסתברות ל-3 קליעות, כ-0.267, גבוהה מזו של 2 או 4.</explanation>
+  </question>
+  <question id="bagrut_194" level="5">
+    <prompt lang="he">צלעות משולש הן 6, 9 ו-10. לאילו קטעים מחלק חוצה הזווית שבין הצלעות 6 ו-9 את הצלע 10?</prompt>
+    <answer correct="true">4 ו-6</answer>
+    <answer correct="false">5 ו-5</answer>
+    <answer correct="false">3 ו-7</answer>
+    <answer correct="false">4.5 ו-5.5</answer>
+    <explanation lang="he">חוצה הזווית מחלק את הצלע ביחס הצלעות הסמוכות 6:9 = 2:3, ולכן 4 ו-6.</explanation>
+  </question>
+  <question id="bagrut_195" level="5">
+    <prompt lang="he">יחס הדמיון בין שני משולשים דומים הוא 2:3. מהו יחס השטחים שלהם?</prompt>
+    <answer correct="false">2:3</answer>
+    <answer correct="false">8:27</answer>
+    <answer correct="true">4:9</answer>
+    <answer correct="false">√2:√3</answer>
+    <explanation lang="he">יחס השטחים הוא ריבוע יחס הדמיון: 2² : 3² = 4:9.</explanation>
+  </question>
+  <question id="bagrut_196" level="5">
+    <prompt lang="he">שני מיתרים נחתכים בתוך מעגל. אחד מחולק ל-4 ול-6, והשני ל-3 ול-x. מהו x?</prompt>
+    <answer correct="false">x = 4.5</answer>
+    <answer correct="false">x = 2</answer>
+    <answer correct="true">x = 8</answer>
+    <answer correct="false">x = 7</answer>
+    <explanation lang="he">מכפלות הקטעים של שני המיתרים שוות: 4 · 6 = 3 · x, ולכן x = 8.</explanation>
+  </question>
+  <question id="bagrut_197" level="5">
+    <prompt lang="he">מנקודה מחוץ למעגל יוצאים משיק באורך 6 וחותך שחלקו החיצוני 4. מה אורך החותך כולו?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">9</answer>
+    <explanation lang="he">ריבוע המשיק שווה למכפלת החלק החיצוני בחותך כולו: 36 = 4 · 9.</explanation>
+  </question>
+  <question id="bagrut_198" level="5">
+    <prompt lang="he">מהו הערך המדויק של sin 15°?</prompt>
+    <answer correct="false">(√6 + √2)/4</answer>
+    <answer correct="false">√3/4</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="true">(√6 - √2)/4</answer>
+    <explanation lang="he">לפי נוסחת ההפרש: sin(45° - 30°) = (√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4.</explanation>
+  </question>
+  <question id="bagrut_199" level="5">
+    <prompt lang="he">כמה פתרונות ממשיים יש למשוואה x³ + x = 5?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">הנגזרת 3x² + 1 חיובית תמיד, ולכן הפונקציה עולה ומקבלת את הערך 5 פעם אחת.</explanation>
+  </question>
+  <question id="bagrut_200" level="5">
+    <prompt lang="he">היכן מקבלת הפונקציה f(x) = ln x / x מקסימום?</prompt>
+    <answer correct="false">x = 1</answer>
+    <answer correct="false">x = e²</answer>
+    <answer correct="false">x = 1/e</answer>
+    <answer correct="true">x = e</answer>
+    <explanation lang="he">הנגזרת (1 - ln x)/x² מתאפסת ב-x = e, ושם היא עוברת מחיובית לשלילית.</explanation>
   </question>
 </question-bank>

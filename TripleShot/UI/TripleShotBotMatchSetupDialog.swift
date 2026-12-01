@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame dd722e5), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame f5bc7f9), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Android f5bc7f9 adds the "Defender" card (Easy / Normal / Tough) under "How many per side?", shown only for a Game;
+// its Kotlin local `var selectedDefenseLevel` lives in SetupState like the other local vars.
 //
 // The single "Play vs bot" surface: one fixed-size custom ADialog (width = FamilyReadingPanel.contentWidth of 94 % of
 // the window width, height = 91 % of the window height, transparent window background, dim 0.58, no window animation,
@@ -43,6 +45,8 @@ enum TripleShotBotMatchSetupDialog {
         var opponents: [TripleShotCharacterProfile]
         var gameOrientation: TripleShotGameOrientation
         var courtId: String
+        /** How tightly the computer's defenders play in 1v1 / 2v2 / 3v3. */
+        var defenseLevel: DefenseLevel
     }
 
     /// The local `var`s of Kotlin `show` (lines 105-127 and 328-330) and the local functions that only read and write
@@ -65,6 +69,8 @@ enum TripleShotBotMatchSetupDialog {
         var selectedPrimaryBot: TripleShotCharacterProfile
         var selectedTeammates: [TripleShotCharacterProfile] = []
         var selectedOpponents: [TripleShotCharacterProfile]
+        /// Kotlin `var selectedDefenseLevel = initialDefenseLevel` (declared with the Defender card, line 165).
+        var selectedDefenseLevel: DefenseLevel
 
         let allTeamProfiles: [TripleShotCharacterProfile]
 
@@ -77,8 +83,10 @@ enum TripleShotBotMatchSetupDialog {
             canSelectHuman: @escaping (TripleShotCharacterProfile) -> Bool,
             canSelectBot: @escaping (TripleShotCharacterProfile) -> Bool,
             physicalGameOrientation: TripleShotGameOrientation,
+            initialDefenseLevel: DefenseLevel = DefenseLevel.DEFAULT,
             random: KotlinRandom = KotlinRandom.Default
         ) {
+            self.selectedDefenseLevel = initialDefenseLevel
             self.canSelectHuman = canSelectHuman
             self.canSelectBot = canSelectBot
             self.random = random
@@ -219,7 +227,8 @@ enum TripleShotBotMatchSetupDialog {
                 teammates: selectedMode == GameType.TEAM_MATCH ? selectedTeammates : [],
                 opponents: selectedMode == GameType.TEAM_MATCH ? selectedOpponents : [selectedPrimaryBot],
                 gameOrientation: physicalGameOrientation,
-                courtId: selectedCourtId
+                courtId: selectedCourtId,
+                defenseLevel: selectedDefenseLevel
             )
         }
     }
@@ -232,6 +241,7 @@ enum TripleShotBotMatchSetupDialog {
         currentBotId: String,
         canSelectHuman: @escaping (TripleShotCharacterProfile) -> Bool,
         canSelectBot: @escaping (TripleShotCharacterProfile) -> Bool,
+        initialDefenseLevel: DefenseLevel = DefenseLevel.DEFAULT,
         onStart: @escaping (Selection) -> Void
     ) {
         if !fragment.isAdded || humanProfiles.isEmpty || botProfiles.isEmpty { return }
@@ -294,7 +304,8 @@ enum TripleShotBotMatchSetupDialog {
             physicalGameOrientation:
                 context.resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
                     ? TripleShotGameOrientation.LANDSCAPE
-                    : TripleShotGameOrientation.PORTRAIT
+                    : TripleShotGameOrientation.PORTRAIT,
+            initialDefenseLevel: initialDefenseLevel
         )
         let physicalOrientationListener = AOrientationEventListener(context) { orientation in
             state.onOrientationChanged(orientation: orientation)
@@ -361,6 +372,75 @@ enum TripleShotBotMatchSetupDialog {
         let teamOptionsParams = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
         teamOptionsParams.bottomMargin = dp(v: 10)
         content.addView(teamOptions, teamOptionsParams)
+
+        // Defender level: same card and buttons as "How many per side?", shown only for a Game.
+        // (`var selectedDefenseLevel = initialDefenseLevel` is `state.selectedDefenseLevel`.)
+        let defenseOptions = SkyMaterialCardView()
+        defenseOptions.radius = dp(v: 18).toFloat()
+        defenseOptions.cardElevation = 0
+        defenseOptions.setCardBackgroundColor(AColor.parseColor("#F8F5FC"))
+        defenseOptions.strokeColor = AColor.parseColor("#33176AC0")
+        defenseOptions.strokeWidth = dp(v: 1)
+        defenseOptions.visibility = AView.GONE
+        let defenseOptionsBody = ALinearLayout()
+        defenseOptionsBody.orientation = ALinearLayout.VERTICAL
+        defenseOptionsBody.setPadding(dp(v: 10), dp(v: 9), dp(v: 10), dp(v: 9))
+        defenseOptions.addView(defenseOptionsBody)
+        let defenseTitle = ATextView()
+        defenseTitle.text = fragment.getString(R.string.minik_swish_defense_level_title)
+        defenseTitle.textSize = 12
+        defenseTitle.setTypeface(defenseTitle.typeface, ATypeface.BOLD)
+        defenseTitle.setTextColor(AColor.parseColor("#4B3A64"))
+        defenseTitle.gravity = AGravity.CENTER
+        defenseOptionsBody.addView(defenseTitle)
+        let defenseRow = ALinearLayout()
+        defenseRow.orientation = ALinearLayout.HORIZONTAL
+        defenseRow.gravity = AGravity.CENTER
+        defenseRow.setPadding(0, dp(v: 6), 0, 0)
+        defenseOptionsBody.addView(defenseRow)
+        // `listOf(EASY to ..., NORMAL to ..., TOUGH to ...).associate { ... }`: a LinkedHashMap in level order.
+        var defenseButtons = KLinkedMap<DefenseLevel, TripleShotButton>()
+        let defenseLabels: [(DefenseLevel, AStringRes)] = [
+            (DefenseLevel.EASY, R.string.minik_swish_defense_level_easy),
+            (DefenseLevel.NORMAL, R.string.minik_swish_defense_level_normal),
+            (DefenseLevel.TOUGH, R.string.minik_swish_defense_level_tough)
+        ]
+        for (level, labelRes) in defenseLabels {
+            let button = TripleShotButton()
+            button.text = fragment.getString(labelRes)
+            button.isAllCaps = false
+            button.cornerRadius = dp(v: 14)
+            button.textSize = 16
+            let levelParams = ALinearLayout.LayoutParams(0, dp(v: 42), 1)
+            levelParams.marginStart = dp(v: 3)
+            levelParams.marginEnd = dp(v: 3)
+            defenseRow.addView(button, levelParams)
+            defenseButtons[level] = button
+        }
+        let defenseHint = ATextView()
+        defenseHint.text = fragment.getString(R.string.minik_swish_defense_level_hint)
+        defenseHint.textSize = 10.5
+        defenseHint.setTextColor(AColor.parseColor("#67777D"))
+        defenseHint.gravity = AGravity.CENTER
+        defenseHint.setPadding(0, dp(v: 6), 0, 0)
+        defenseOptionsBody.addView(defenseHint)
+        let defenseOptionsParams = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+        defenseOptionsParams.bottomMargin = dp(v: 10)
+        content.addView(defenseOptions, defenseOptionsParams)
+        func refreshDefenseButtons() {
+            for (level, button) in defenseButtons {
+                let selected = level == state.selectedDefenseLevel
+                button.backgroundTintList = AColorStateList.valueOf(AColor.parseColor(selected ? "#176AC0" : "#E5F1FF"))
+                button.setTextColor(AColor.parseColor(selected ? "#FFFFFF" : "#463A53"))
+            }
+        }
+        for (level, button) in defenseButtons {
+            button.setOnClickListener { _ in
+                state.selectedDefenseLevel = level
+                refreshDefenseButtons()
+            }
+        }
+        refreshDefenseButtons()
 
         // Basketball presentation choices live in the same Play-vs-Bot setup. They are hidden for
         // Shooting Challenge / HORSE so those mature portrait modes stay untouched.
@@ -759,6 +839,7 @@ enum TripleShotBotMatchSetupDialog {
             horseMode.setSelected(selected: state.selectedMode == GameType.HORSE)
             gameMode.setSelected(selected: state.selectedMode == GameType.ONE_ON_ONE || state.selectedMode == GameType.TEAM_MATCH)
             teamOptions.visibility = gameMode.card.isSelected ? AView.VISIBLE : AView.GONE
+            defenseOptions.visibility = teamOptions.visibility
             for (size, button) in sizeButtons {
                 let selected = size == state.selectedTeamSize
                 button.backgroundTintList = AColorStateList.valueOf(AColor.parseColor(selected ? "#176AC0" : "#E5F1FF"))

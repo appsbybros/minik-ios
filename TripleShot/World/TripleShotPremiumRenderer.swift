@@ -3,7 +3,7 @@ import Metal
 import QuartzCore
 import simd
 
-// Port of view/TripleShotPremiumRenderer.kt (TripleShotGame 6c38131), statement by statement (spec 06 sections 3.4,
+// Port of view/TripleShotPremiumRenderer.kt (Android f5bc7f9), statement by statement (spec 06 sections 3.4,
 // 4.1-4.10, 4.13, 7, 8 and 9.3). The GLSurfaceView.Renderer becomes a Metal renderer driven from the main thread:
 // TripleShotGpuWorldView calls `onSurfaceCreated` / `onSurfaceChanged` / `onDrawFrame` from AChoreographer's
 // post-traversal phase (after the court views submitted this vsync's snapshot), so everything that was @Volatile or
@@ -30,6 +30,8 @@ import simd
 // Android PIXELS (the surface size in px), DESIGN section 9. android.opengl.Matrix.invertM/multiplyMV are ported
 // exactly (Float maths in the AOSP order). Diagnostics (frame-gap histogram, TRIPLE_GPU/TRIPLE_PLAY/TRIPLE_TEXTURE
 // logs) are kept; glGetError -> the previous command buffer's error, glGetString -> the Metal device name.
+// f5bc7f9 (ec35c84): my team's rings are modes 11 (teammates, deep teal) and 12 (me, thicker mint), and team games
+// draw a bobbing mode-10 arrow (MARKER_WIDTH x MARKER_HEIGHT) over the controlled player, depth test off.
 
 /** Consumes immutable presentation state. Never advances physics, possession, AI or scores. */
 final class TripleShotPremiumRenderer {
@@ -342,9 +344,17 @@ final class TripleShotPremiumRenderer {
         for a in scene.actors {
             horizontal(x: a.position.x, y: 0.015, z: a.position.z, w: 1.35, d: 0.78)
             draw(mesh: quad, r: 0.018, g: 0.02, b: 0.045, a: 0.52 / (1 + a.position.y), mode: 3)
-            if a.controlled || a.team == 1 {
-                horizontal(x: a.position.x, y: 0.022, z: a.position.z, w: 1.45, d: 0.98)
-                draw(mesh: quad, r: 0.10, g: 0.95, b: 0.68, a: a.controlled ? 0.88 : 0.32, mode: 4)
+            // Owner (2026-11-30): teammates' circles darker and more noticeable; mine different again.
+            // Teammates: a solid deep-teal ring with a dark edge, readable on the bright neon floors and the
+            // dark sunset floor alike. Me: a wider, thicker, bright mint ring (plus the arrow over my head).
+            if a.team == 1 {
+                if a.controlled {
+                    horizontal(x: a.position.x, y: 0.022, z: a.position.z, w: 1.70, d: 1.15)
+                    draw(mesh: quad, r: 0.42, g: 1, b: 0.82, a: 1, mode: 12)
+                } else {
+                    horizontal(x: a.position.x, y: 0.022, z: a.position.z, w: 1.45, d: 0.98)
+                    draw(mesh: quad, r: 0, g: 0.55, b: 0.50, a: 1, mode: 11)
+                }
             }
         }
         for b in scene.balls.filter({ $0.owner == nil }) {
@@ -379,6 +389,18 @@ final class TripleShotPremiumRenderer {
             glDepthMaskOn = false; glDepthFuncGreater = true
             draw(mesh: quad, r: 0.65, g: 0.65, b: 0.65, a: 0.65, mode: 5, texture: tex)
             glDepthFuncGreater = false; glDepthMaskOn = true
+        }
+        // Team games: a bobbing arrow over the player I control, drawn on top so it is never hidden.
+        if scene.teamSize > 1, let a = scene.actors.first(where: { $0.controlled && $0.team == 1 }) {
+            let s = sprite(actor: a)
+            let head: Float = a.position.y + (s.map { $0.height * $0.anchorY } ?? 2.3)
+            let phase: Float = (now % 10_000_000_000).toFloat() / 1e9 * 2 * PI_F * 1.1
+            let bob: Float = ksin(phase) * 0.07
+            glDepthTest = false; glDepthMaskOn = false
+            billboard(x: a.position.x, top: head + 0.14 + bob + TripleShotPremiumRenderer.MARKER_HEIGHT, z: a.position.z,
+                      w: TripleShotPremiumRenderer.MARKER_WIDTH, h: TripleShotPremiumRenderer.MARKER_HEIGHT, anchor: 0.5)
+            draw(mesh: quad, r: 0.42, g: 1, b: 0.82, a: 1, mode: 10)
+            glDepthTest = true; glDepthMaskOn = true
         }
         // Preserve the source pack's explicit fingertip mask as a small physical layer.
         for a in scene.actors {
@@ -481,6 +503,10 @@ final class TripleShotPremiumRenderer {
         let placeholder: MTLTexture?
         let sampleCount: Int
     }
+
+    /** Size of the "this is me" arrow over the controlled player in team games, in metres. */
+    static let MARKER_WIDTH: Float = 0.66
+    static let MARKER_HEIGHT: Float = 0.56
 
     /// Made once (by the first renderer) and shared: the Metal library is compiled at run time, as in Android's
     /// glCompileShader.

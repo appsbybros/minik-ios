@@ -402,14 +402,17 @@ final class FirebaseRepositoryTests: XCTestCase {
             uid: "uidA",
             playerName: "Private Full Name",
             selectedCategories: KLinkedSet([QuestionCategory.MATH, .ENGLISH, .KIDS_ARITHMETIC, .MATH]),
+            selectedTopicKeys: KLinkedSet(["math", "english", "arithmetic_x", "math"]),
             gameType: .HORSE,
             timeLimitSeconds: 60,
             seed: -3141592653589793238
         )
         XCTAssertEqual(updates.keys.sorted(), [
             "meta/categories", "meta/createdAt", "meta/gameType", "meta/hostUid", "meta/maxPlayers", "meta/seed",
-            "meta/startedAt", "meta/status", "meta/timeLimitSeconds", "players/uidA"
+            "meta/startedAt", "meta/status", "meta/timeLimitSeconds", "meta/topics", "players/uidA"
         ])
+        // Android f5bc7f9: `if (selectedTopicKeys.isNotEmpty()) updates["meta/topics"] = selectedTopicKeys.sorted()`.
+        XCTAssertEqual(json(updates["meta/topics"]), "[S(arithmetic_x),S(english),S(math)]")
         XCTAssertEqual(json(updates["meta/hostUid"]), "S(uidA)")
         XCTAssertEqual(json(updates["meta/status"]), "S(WAITING)")
         XCTAssertEqual(json(updates["meta/seed"]), "L(-3141592653589793238)")
@@ -424,11 +427,14 @@ final class FirebaseRepositoryTests: XCTestCase {
 
         // timeLimitSeconds.coerceIn(10, 600)
         let short = repository.roomCreationUpdates(uid: "u", playerName: "", selectedCategories: KLinkedSet<QuestionCategory>(),
+                                                   selectedTopicKeys: KLinkedSet<String>(),
                                                    gameType: .SHOOTING_CHALLENGE, timeLimitSeconds: 5, seed: 1)
         XCTAssertEqual(json(short["meta/timeLimitSeconds"]), "L(10)")
+        XCTAssertNil(short["meta/topics"])                       // no topics: the key is not written
         XCTAssertEqual(json(short["meta/categories"]), "[]")
         XCTAssertEqual(json(short["meta/gameType"]), "S(SHOOTING_CHALLENGE)")
         let long = repository.roomCreationUpdates(uid: "u", playerName: "", selectedCategories: KLinkedSet<QuestionCategory>(),
+                                                  selectedTopicKeys: KLinkedSet<String>(),
                                                   gameType: .SHOOTING_CHALLENGE, timeLimitSeconds: 900, seed: 1)
         XCTAssertEqual(json(long["meta/timeLimitSeconds"]), "L(600)")
     }

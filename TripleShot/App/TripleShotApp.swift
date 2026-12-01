@@ -17,8 +17,10 @@ import UIKit
 
 /// The application's AndroidManifest.xml: label, activities and their attributes.
 enum TripleShotApp {
-    /// android:label of the application (the same in every language).
-    static let label = "Triple Shot"
+    /// android:label of the application: "@string/app_name" since Android 69f01a4 (a4b022c), "קולעים ולומדים" /
+    /// "Shoot & Learn" by language. The home-screen name is the Info.plist's (the default resources, Hebrew) and
+    /// TripleShot/he.lproj and TripleShot/en.lproj InfoPlist.strings.
+    static var label: String { return getString(R.string.app_name) }
 
     /// android:configChanges of TripleShotDemoActivity and BasketballJourneyActivity.
     static let handledConfigChanges = AActivityInfo.CONFIG_ORIENTATION | AActivityInfo.CONFIG_SCREEN_SIZE

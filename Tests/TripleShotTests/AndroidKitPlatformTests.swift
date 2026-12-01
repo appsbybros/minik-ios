@@ -565,12 +565,14 @@ final class AndroidKitPlatformTests: XCTestCase {
         XCTAssertEqual(presenter.events.last, "hide:second@3083")
     }
 
-    func testToastTextMayBeAStringResourceName() {
+    /// Toast.makeText(context, CharSequence, duration) shows the text as given; makeText(context, @StringRes int,
+    /// duration) is the `res:` overload (a String argument is never looked up as a resource name).
+    func testToastTextIsLiteralTextOrAStringResource() {
         XCTAssertEqual(AToast.makeText("No suitable app is installed", AToast.LENGTH_LONG).text,
                        "No suitable app is installed")
-        XCTAssertEqual(AToast.makeText(R.string.minik_swish_bot_setup_choose_ready, AToast.LENGTH_SHORT).text,
+        XCTAssertEqual(AToast.makeText(res: R.string.minik_swish_bot_setup_choose_ready, AToast.LENGTH_SHORT).text,
                        getString(R.string.minik_swish_bot_setup_choose_ready))
-        XCTAssertEqual(AToast.makeText(nil, android.R.string.cancel, AToast.LENGTH_SHORT).text,
+        XCTAssertEqual(AToast.makeText(nil, res: android.R.string.cancel, AToast.LENGTH_SHORT).text,
                        getString(android.R.string.cancel))
         XCTAssertEqual(AToast.makeText("a", AToast.LENGTH_LONG).getDuration(), AToast.LENGTH_LONG)
     }
@@ -662,7 +664,15 @@ final class AndroidKitPlatformTests: XCTestCase {
     }
 
     func testDecorViewMinimumWidthOfFloatingWindows() {
-        XCTAssertEqual(KitDecorView.complexFraction(0.95), Float(7_969_177) / Float(1 << 23))
+        // The Res_value data aapt2 wrote for AppCompat's abc_dialog_min_width_major / minor (default, large, xlarge)
+        // in the Android app's APK, identical to the framework's dialog_min_width_major / minor in android-36's
+        // android.jar (`aapt2 dump chunks`): 0x53333330 65 %, 0x46666730 55 %, 0x39999a30 45 %, 0x79999a30 95 %,
+        // 0x66666630 80 %, 0x5c28f630 72 % (radix 0p23, the mantissa in bits 8-31).
+        let aapt: [(Float, Int)] = [(0.65, 0x533333), (0.55, 0x466667), (0.45, 0x39999A),
+                                    (0.95, 0x79999A), (0.80, 0x666666), (0.72, 0x5C28F6)]
+        for (fraction, mantissa) in aapt {
+            XCTAssertEqual(KitDecorView.complexFraction(fraction), Float(mantissa) / Float(1 << 23), "\(fraction)")
+        }
         AConfiguration.current = portraitPhoneConfiguration()
         let window = AWindow(context: nil, isFloating: true)
         window.minWidthMajor = 0.65
@@ -689,7 +699,7 @@ final class AndroidKitPlatformTests: XCTestCase {
             .setTitle("Game paused")
             .setMessage("The game and clock are waiting for you.")
             .setPositiveButton("Resume", nil)
-            .setNegativeButton(android.R.string.cancel, nil)
+            .setNegativeButton(res: android.R.string.cancel, nil)
             .create()
         XCTAssertNil(dialog.getButton(AAlertDialog.BUTTON_POSITIVE))
         dialog.create()
@@ -718,9 +728,12 @@ final class AndroidKitPlatformTests: XCTestCase {
             .create()
         dialog.show()
         XCTAssertTrue(dialog.isShowing)
+        // The window's first traversal (ViewRootImpl.setView scheduled it behind a sync barrier) runs before anyone
+        // can tap a button.
+        AndroidKitTestLoop.advance(millis: 50)
         dialog.getButton(AAlertDialog.BUTTON_POSITIVE).performClick()
         XCTAssertTrue(log.isEmpty)
-        AndroidKitTestLoop.runDueMessages()
+        AndroidKitTestLoop.advance(millis: 50)
         XCTAssertEqual(log, ["click -1", "dismiss"])
         XCTAssertFalse(dialog.isShowing)
     }
@@ -738,12 +751,18 @@ final class AndroidKitPlatformTests: XCTestCase {
         XCTAssertTrue(dialog.isShowing)
         XCTAssertTrue(a.showingDialogs.contains { $0 === dialog })
         XCTAssertTrue(dialog.dimsBehind)
+        // Dialog.show posts the show message after WindowManager.addView, whose ViewRootImpl.setView ->
+        // scheduleTraversals put a sync barrier in the queue: OnShowListener runs after the window's first traversal.
         AndroidKitTestLoop.runDueMessages()
+        XCTAssertEqual(log, [])
+        AndroidKitTestLoop.advance(millis: 50)
+        XCTAssertEqual(log, ["show"])
         dialog.cancel()
         dialog.cancel()
         XCTAssertFalse(dialog.isShowing)
         XCTAssertFalse(a.showingDialogs.contains { $0 === dialog })
-        AndroidKitTestLoop.runDueMessages()
+        XCTAssertEqual(log, ["show"])
+        AndroidKitTestLoop.advance(millis: 50)
         XCTAssertEqual(log, ["show", "cancel", "dismiss"])
     }
 

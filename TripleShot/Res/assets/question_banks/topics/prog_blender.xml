@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_blender_001" level="1">
+    <prompt lang="he">איזה מקש עובר בין Object Mode ל-Edit Mode?</prompt>
+    <answer correct="false">Space</answer>
+    <answer correct="false">Enter</answer>
+    <answer correct="true">Tab</answer>
+    <answer correct="false">Esc</answer>
+    <explanation lang="he">Tab מעביר ל-Edit Mode, שבו עורכים את הקודקודים, הצלעות והפאות של ה-mesh הנבחר. לחיצה נוספת מחזירה ל-Object Mode.</explanation>
+  </question>
+  <question id="prog_blender_002" level="1">
+    <prompt lang="he">מה יש בסצנת הפתיחה General שמוצגת כברירת מחדל?</prompt>
+    <answer correct="true">קובייה, מצלמה ומקור אור</answer>
+    <answer correct="false">כדור, מצלמה ומקור אור</answer>
+    <answer correct="false">משטח, קובייה ומצלמה</answer>
+    <answer correct="false">ראש קוף (Suzanne) ומקור אור</answer>
+    <explanation lang="he">קובץ General חדש נפתח עם קובייה, מצלמה ומקור אור, כך שאפשר לרנדר מיד.</explanation>
+  </question>
+  <question id="prog_blender_003" level="1">
+    <prompt lang="he">איזה editor ב-Blender מציג את כל האובייקטים בסצנה כעץ?</prompt>
+    <answer correct="true">Outliner</answer>
+    <answer correct="false">Properties</answer>
+    <answer correct="false">Timeline</answer>
+    <answer correct="false">Info</answer>
+    <explanation lang="he">ה-Outliner מציג את האוספים והאובייקטים בסצנה כעץ. לחיצה על שם בוחרת אותו, ואייקון העין מסתיר אותו.</explanation>
+  </question>
+  <question id="prog_blender_004" level="1">
+    <prompt lang="he">באיזה editor עורכים modifiers, חומרים והגדרות רינדור?</prompt>
+    <answer correct="false">ב-Outliner</answer>
+    <answer correct="false">ב-Timeline</answer>
+    <answer correct="false">ב-Asset Browser</answer>
+    <answer correct="true">ב-Properties editor</answer>
+    <explanation lang="he">ל-Properties editor יש לשוניות לרינדור, לפלט, לסצנה, לאובייקט, ל-modifiers, לחומרים ועוד.</explanation>
+  </question>
+  <question id="prog_blender_005" level="1">
+    <prompt lang="he">איזה editor מתחת ל-3D Viewport ב-Layout מציג פריימים וכפתורי ניגון?</prompt>
+    <answer correct="false">Outliner</answer>
+    <answer correct="false">Graph Editor</answer>
+    <answer correct="true">Timeline</answer>
+    <answer correct="false">Shader Editor</answer>
+    <explanation lang="he">ה-Timeline מציג את הפריים הנוכחי, את פריימי ההתחלה והסיום, את ה-keyframes של הנבחרים וכפתורי ניגון.</explanation>
+  </question>
+  <question id="prog_blender_006" level="1">
+    <prompt lang="he">איך מסובבים את המבט ב-3D Viewport עם עכבר בעל שלושה כפתורים?</prompt>
+    <answer correct="true">גרירה עם הכפתור האמצעי</answer>
+    <answer correct="false">גרירה עם הכפתור הימני</answer>
+    <answer correct="false">לחיצה כפולה על הכפתור השמאלי</answer>
+    <answer correct="false">גלילה בגלגלת</answer>
+    <explanation lang="he">גרירה עם הכפתור האמצעי מסובבת את המבט סביב המרכז. עם Shift היא מזיזה את המבט, וגלילה מקרבת ומרחיקה.</explanation>
+  </question>
+  <question id="prog_blender_007" level="1">
+    <prompt lang="he">איזו פעולת עכבר מזיזה את המבט ב-3D Viewport הצידה (pan)?</prompt>
+    <answer correct="true">Shift + גרירה בכפתור האמצעי</answer>
+    <answer correct="false">Ctrl + לחיצה ימנית</answer>
+    <answer correct="false">Alt + גלילה בגלגלת</answer>
+    <answer correct="false">Shift + לחיצה שמאלית</answer>
+    <explanation lang="he">החזקת Shift בזמן גרירה בכפתור האמצעי מזיזה את המבט הצידה בלי לסובב אותו.</explanation>
+  </question>
+  <question id="prog_blender_008" level="1">
+    <prompt lang="he">מהי הדרך המהירה לקרב ולהרחיק את המבט ב-3D Viewport?</prompt>
+    <answer correct="false">לחיצה על Z</answer>
+    <answer correct="false">החזקת Alt וגרירה</answer>
+    <answer correct="true">גלילה בגלגלת העכבר</answer>
+    <answer correct="false">לחיצה כפולה על Tab</answer>
+    <explanation lang="he">גלילה בגלגלת מקרבת ומרחיקה ממרכז המבט. Ctrl וגרירה בכפתור האמצעי עושים זום רציף.</explanation>
+  </question>
+  <question id="prog_blender_009" level="1">
+    <prompt lang="he">איזה מקש מתחיל להזיז (Grab) את האובייקטים הנבחרים?</prompt>
+    <answer correct="false">M</answer>
+    <answer correct="false">T</answer>
+    <answer correct="false">D</answer>
+    <answer correct="true">G</answer>
+    <explanation lang="he">G הוא Grab/Move. מזיזים את העכבר, ולחיצה או Enter מאשרים. לחיצה ימנית או Esc מבטלים.</explanation>
+  </question>
+  <question id="prog_blender_010" level="1">
+    <prompt lang="he">איזה מקש מסובב את האובייקטים הנבחרים?</prompt>
+    <answer correct="false">O</answer>
+    <answer correct="true">R</answer>
+    <answer correct="false">T</answer>
+    <answer correct="false">Q</answer>
+    <explanation lang="he">R מתחיל סיבוב סביב נקודת ה-pivot. אפשר להקליד ציר ומספר, למשל R Z 90, לסיבוב מדויק.</explanation>
+  </question>
+  <question id="prog_blender_011" level="1">
+    <prompt lang="he">איזה מקש משנה את הגודל (scale) של האובייקטים הנבחרים?</prompt>
+    <answer correct="false">Z</answer>
+    <answer correct="false">C</answer>
+    <answer correct="false">V</answer>
+    <answer correct="true">S</answer>
+    <explanation lang="he">S משנה גודל ביחס לנקודת ה-pivot. S ואז 2 מכפיל את הגודל, ו-S X 0 משטח לאורך ציר X.</explanation>
+  </question>
+  <question id="prog_blender_012" level="1">
+    <prompt lang="he">איזה קיצור פותח את תפריט Add להוספת אובייקטים ב-3D Viewport?</prompt>
+    <answer correct="false">Ctrl+N</answer>
+    <answer correct="true">Shift+A</answer>
+    <answer correct="false">Alt+A</answer>
+    <answer correct="false">Ctrl+A</answer>
+    <explanation lang="he">Shift+A פותח את תפריט Add: מוסיפים meshes, עקומות, אורות ומצלמות במיקום ה-3D cursor. Ctrl+A הוא Apply.</explanation>
+  </question>
+  <question id="prog_blender_013" level="1">
+    <prompt lang="he">ב-Object Mode, איזה מקש מוחק את האובייקטים הנבחרים (אחרי אישור)?</prompt>
+    <answer correct="true">X</answer>
+    <answer correct="false">D</answer>
+    <answer correct="false">Q</answer>
+    <answer correct="false">W</answer>
+    <explanation lang="he">X מבקש אישור ואז מוחק. מקש Delete מוחק בלי לשאול.</explanation>
+  </question>
+  <question id="prog_blender_014" level="1">
+    <prompt lang="he">איזה קיצור מבטל את הפעולה האחרונה?</prompt>
+    <answer correct="true">Ctrl+Z</answer>
+    <answer correct="false">Ctrl+Y</answer>
+    <answer correct="false">Alt+Z</answer>
+    <answer correct="false">Shift+U</answer>
+    <explanation lang="he">Ctrl+Z מבטל ו-Shift+Ctrl+Z מחזיר. ב-Edit &gt; Undo History רואים את כל הצעדים ואפשר לקפוץ אחורה.</explanation>
+  </question>
+  <question id="prog_blender_015" level="1">
+    <prompt lang="he">באיזו סיומת Blender שומר את קובצי הפרויקט שלו?</prompt>
+    <answer correct="true">.blend</answer>
+    <answer correct="false">.bpy</answer>
+    <answer correct="false">.bld</answer>
+    <answer correct="false">.b3d</answer>
+    <explanation lang="he">קובץ .blend מכיל את כל הפרויקט: אובייקטים, חומרים, אנימציה והגדרות. Ctrl+S שומר אותו.</explanation>
+  </question>
+  <question id="prog_blender_016" level="1">
+    <prompt lang="he">איזה מקש מרנדר את הפריים הנוכחי כתמונה?</prompt>
+    <answer correct="true">F12</answer>
+    <answer correct="false">F5</answer>
+    <answer correct="false">F2</answer>
+    <answer correct="false">F9</answer>
+    <explanation lang="he">F12 מרנדר את הפריים מנקודת המבט של המצלמה הפעילה, ו-Ctrl+F12 מרנדר את כל האנימציה.</explanation>
+  </question>
+  <question id="prog_blender_017" level="1">
+    <prompt lang="he">איזה מקש ב-Numpad מציג מבט מלפנים (Front)?</prompt>
+    <answer correct="true">Numpad 1</answer>
+    <answer correct="false">Numpad 3</answer>
+    <answer correct="false">Numpad 7</answer>
+    <answer correct="false">Numpad 9</answer>
+    <explanation lang="he">Numpad 1 מסתכל לאורך ציר Y על החזית של המודל, ו-Ctrl+Numpad 1 מציג את הגב.</explanation>
+  </question>
+  <question id="prog_blender_018" level="1">
+    <prompt lang="he">רוצים להסתכל על הסצנה ישר מלמעלה. איזה מקש ב-Numpad?</prompt>
+    <answer correct="false">Numpad 1</answer>
+    <answer correct="true">Numpad 7</answer>
+    <answer correct="false">Numpad 3</answer>
+    <answer correct="false">Numpad 5</answer>
+    <explanation lang="he">Numpad 7 הוא המבט מלמעלה, נוח לתכנון רצפות וחדרים. Ctrl+Numpad 7 מסתכל מלמטה.</explanation>
+  </question>
+  <question id="prog_blender_019" level="1">
+    <prompt lang="he">איזה מקש מציג את הסצנה דרך המצלמה הפעילה?</prompt>
+    <answer correct="true">Numpad 0</answer>
+    <answer correct="false">Numpad 5</answer>
+    <answer correct="false">Numpad .</answer>
+    <answer correct="false">Numpad 9</answer>
+    <explanation lang="he">Numpad 0 מראה בדיוק מה שהמצלמה הפעילה תרנדר. לחיצה נוספת מחזירה למבט הקודם.</explanation>
+  </question>
+  <question id="prog_blender_020" level="1">
+    <prompt lang="he">ב-Edit Mode, לחיצה על 2 בשורת המספרים עוברת לאיזה מצב בחירה?</prompt>
+    <answer correct="false">בחירת קודקודים (Vertex)</answer>
+    <answer correct="false">בחירת פאות (Face)</answer>
+    <answer correct="false">בחירת אובייקטים</answer>
+    <answer correct="true">בחירת צלעות (Edge)</answer>
+    <explanation lang="he">המקשים 1, 2 ו-3 שמעל האותיות עוברים לבחירת קודקודים, צלעות ופאות בזמן Edit Mode.</explanation>
+  </question>
+  <question id="prog_blender_021" level="1">
+    <prompt lang="he">מהו קודקוד (vertex) ב-mesh?</prompt>
+    <answer correct="false">מצולע שטוח</answer>
+    <answer correct="true">נקודה בודדת במרחב</answer>
+    <answer correct="false">קו בין שתי נקודות</answer>
+    <answer correct="false">קבוצה של אובייקטים</answer>
+    <explanation lang="he">קודקודים הם נקודות, צלע מחברת שני קודקודים, ופאה ממלאת לולאה סגורה של צלעות.</explanation>
+  </question>
+  <question id="prog_blender_022" level="1">
+    <prompt lang="he">איך נקראת פאה ב-mesh עם ארבע צלעות בדיוק?</prompt>
+    <answer correct="true">Quad</answer>
+    <answer correct="false">Tri</answer>
+    <answer correct="false">N-gon</answer>
+    <answer correct="false">Pole</answer>
+    <explanation lang="he">ל-quad יש ארבע צלעות, ל-tri שלוש ול-n-gon חמש ומעלה. quads מתחלקים ומתעוותים בצורה הנקייה ביותר.</explanation>
+  </question>
+  <question id="prog_blender_023" level="1">
+    <prompt lang="he">איזה קיצור יוצר עותק של האובייקט הנבחר ומאפשר להזיז אותו מיד?</prompt>
+    <answer correct="false">Ctrl+C</answer>
+    <answer correct="false">Ctrl+D</answer>
+    <answer correct="true">Shift+D</answer>
+    <answer correct="false">Alt+C</answer>
+    <explanation lang="he">Shift+D משכפל ומתחיל הזזה מיד. לחיצה ימנית משאירה את העותק במקום המקורי.</explanation>
+  </question>
+  <question id="prog_blender_024" level="1">
+    <prompt lang="he">ב-Edit Mode, איזה מקש מושך גאומטריה חדשה החוצה מהפאות הנבחרות?</prompt>
+    <answer correct="false">F</answer>
+    <answer correct="true">E</answer>
+    <answer correct="false">I</answer>
+    <answer correct="false">P</answer>
+    <explanation lang="he">E מבצע extrude: מעתיק את הבחירה, מחבר אותה בפאות צד חדשות ומאפשר להזיז אותה החוצה.</explanation>
+  </question>
+  <question id="prog_blender_025" level="1">
+    <prompt lang="he">מה עושה לחיצה על A ב-3D Viewport?</prompt>
+    <answer correct="false">מוסיפה קובייה חדשה</answer>
+    <answer correct="false">מחילה את ה-scale</answer>
+    <answer correct="true">בוחרת את הכול</answer>
+    <answer correct="false">פותחת את תפריט האנימציה</answer>
+    <explanation lang="he">A בוחר את הכול, Alt+A מבטל את כל הבחירה ו-Ctrl+I הופך אותה.</explanation>
+  </question>
+  <question id="prog_blender_026" level="1">
+    <prompt lang="he">מה הן הלשוניות בחלק העליון, כמו Layout, Modeling ו-Shading?</prompt>
+    <answer correct="false">סצנות (Scenes)</answer>
+    <answer correct="false">תוספים (Add-ons)</answer>
+    <answer correct="true">סביבות עבודה (Workspaces)</answer>
+    <answer correct="false">אוספים (Collections)</answer>
+    <explanation lang="he">Workspaces הן פריסות מסך שמורות למשימה אחת. Shading, למשל, פותחת Shader Editor ותצוגת חומרים.</explanation>
+  </question>
+  <question id="prog_blender_027" level="1">
+    <prompt lang="he">באיזו שפת תכנות Blender משתמש לסקריפטים ולתוספים (add-ons)?</prompt>
+    <answer correct="false">Lua</answer>
+    <answer correct="false">C#</answer>
+    <answer correct="false">JavaScript</answer>
+    <answer correct="true">Python</answer>
+    <explanation lang="he">Blender כולל Python מובנה, והמודול bpy נותן לסקריפטים גישה לסצנות, לאובייקטים, לאופרטורים ולממשק.</explanation>
+  </question>
+  <question id="prog_blender_028" level="1">
+    <prompt lang="he">איזו סביבת עבודה (workspace) פותחת Text Editor ו-Python Console?</prompt>
+    <answer correct="false">Animation</answer>
+    <answer correct="true">Scripting</answer>
+    <answer correct="false">Rendering</answer>
+    <answer correct="false">Compositing</answer>
+    <explanation lang="he">ב-Scripting יש Python Console, Text Editor ו-Info שמציג את הפקודות שהורצו.</explanation>
+  </question>
+  <question id="prog_blender_029" level="1">
+    <prompt lang="he">איזה מקש מכניס keyframe ב-3D Viewport?</prompt>
+    <answer correct="false">O</answer>
+    <answer correct="false">F</answer>
+    <answer correct="true">I</answer>
+    <answer correct="false">J</answer>
+    <explanation lang="he">I שומר keyframe לאובייקטים הנבחרים בפריים הנוכחי. מגרסה 4.1 הוא שומר את ערוצי ברירת המחדל בלי תפריט.</explanation>
+  </question>
+  <question id="prog_blender_030" level="1">
+    <prompt lang="he">במפת המקשים הרגילה, מה עושה מקש הרווח ב-3D Viewport?</prompt>
+    <answer correct="false">פותח חיפוש</answer>
+    <answer correct="false">בוחר את הכול</answer>
+    <answer correct="true">מנגן את האנימציה</answer>
+    <answer correct="false">מחליף ל-Edit Mode</answer>
+    <explanation lang="he">כברירת מחדל רווח מתחיל ועוצר את הניגון. F3 פותח את תפריט החיפוש.</explanation>
+  </question>
+  <question id="prog_blender_031" level="1">
+    <prompt lang="he">מהו keyframe באנימציה?</prompt>
+    <answer correct="false">הפריים שמרונדר ראשון</answer>
+    <answer correct="true">ערך ששמור בפריים שנבחר</answer>
+    <answer correct="false">חיתוך בין שתי מצלמות</answer>
+    <answer correct="false">תמונה קבועה שמשמשת כטקסטורה</answer>
+    <explanation lang="he">keyframe שומר ערך של מאפיין בפריים מסוים, ו-Blender ממלא את הפריימים שביניהם בעקומה.</explanation>
+  </question>
+  <question id="prog_blender_032" level="1">
+    <prompt lang="he">לשם מה משתמשים בעיקר ב-Sculpt Mode?</prompt>
+    <answer correct="false">מיקום עצמות בשלד</answer>
+    <answer correct="true">עיצוב mesh כמו חימר בעזרת מברשות</answer>
+    <answer correct="false">צביעת משקלים לקודקודים</answer>
+    <answer correct="false">עריכת איי UV</answer>
+    <explanation lang="he">ב-Sculpt Mode מברשות דוחפות, מושכות ומחליקות קודקודים רבים בבת אחת, כמו עבודה בחימר דיגיטלי.</explanation>
+  </question>
+  <question id="prog_blender_033" level="1">
+    <prompt lang="he">מה עושה UV unwrapping?</prompt>
+    <answer correct="false">מוחק פאות מוסתרות</answer>
+    <answer correct="false">מפצל mesh לכמה אובייקטים</answer>
+    <answer correct="false">מחליק את פני ה-mesh</answer>
+    <answer correct="true">פורש את המשטח התלת-ממדי ל-2D</answer>
+    <explanation lang="he">unwrapping ממפה כל פאה למקום בתמונה דו-ממדית, כך שהטקסטורה יודעת איפה לשבת על המודל.</explanation>
+  </question>
+  <question id="prog_blender_034" level="1">
+    <prompt lang="he">לשם מה משמש ה-3D cursor (הטבעת האדומה-לבנה)?</prompt>
+    <answer correct="false">מראה את כיוון האור</answer>
+    <answer correct="false">מסמן את אזור הרינדור</answer>
+    <answer correct="true">מיקום אובייקטים חדשים ונקודת pivot</answer>
+    <answer correct="false">מדידת מרחקים</answer>
+    <explanation lang="he">אובייקטים חדשים נוצרים במיקום ה-3D cursor, ואפשר להשתמש בו כנקודת pivot. Shift ולחיצה ימנית מזיזים אותו.</explanation>
+  </question>
+  <question id="prog_blender_035" level="1">
+    <prompt lang="he">בזמן הזזה עם G, מה עושה לחיצה על X?</prompt>
+    <answer correct="false">מוחקת את האובייקט</answer>
+    <answer correct="false">מבטלת את ההזזה</answer>
+    <answer correct="true">נועלת את ההזזה לציר X</answer>
+    <answer correct="false">משקפת לאורך X</answer>
+    <explanation lang="he">הקלדת X, Y או Z בזמן G, R או S מגבילה את השינוי לאותו ציר, וקו צבעוני מראה אותו.</explanation>
+  </question>
+  <question id="prog_blender_036" level="1">
+    <prompt lang="he">באיזה shader node חומר חדש משתמש כברירת מחדל?</prompt>
+    <answer correct="true">Principled BSDF</answer>
+    <answer correct="false">Diffuse BSDF</answer>
+    <answer correct="false">Emission</answer>
+    <answer correct="false">Toon BSDF</answer>
+    <explanation lang="he">חומר חדש מתחיל עם Principled BSDF שמחובר ל-Material Output: node אחד לצבע, למתכתיות, לחספוס ועוד.</explanation>
+  </question>
+  <question id="prog_blender_037" level="1">
+    <prompt lang="he">מהו modifier ב-Blender?</prompt>
+    <answer correct="false">סקריפט שרץ כש-Blender עולה</answer>
+    <answer correct="false">חומר שמשתנה עם הזמן</answer>
+    <answer correct="false">הגדרה שעורכת קיצורי מקלדת</answer>
+    <answer correct="true">אפקט לא הרסני על אובייקט</answer>
+    <explanation lang="he">modifier משנה את מראה האובייקט בלי לגעת ב-mesh הבסיסי, ואפשר לכוונן, לסדר מחדש או להסיר אותו בכל רגע.</explanation>
+  </question>
+  <question id="prog_blender_038" level="1">
+    <prompt lang="he">מה עושה החלה (Apply) של modifier?</prompt>
+    <answer correct="false">מכבה אותו ברינדור</answer>
+    <answer correct="false">מעבירה אותו לראש המחסנית</answer>
+    <answer correct="false">מעתיקה אותו לכל האובייקטים</answer>
+    <answer correct="true">הופכת את האפקט לחלק מה-mesh</answer>
+    <explanation lang="he">Apply, או Ctrl+A מעל ה-modifier, מטמיע את התוצאה בנתוני ה-mesh ומסיר את ה-modifier, ואי אפשר עוד לכוונן אותו.</explanation>
+  </question>
+  <question id="prog_blender_039" level="1">
+    <prompt lang="he">איזה פורמט הוא הבחירה הרגילה לטעינת מודלים מ-Blender ב-three.js?</prompt>
+    <answer correct="false">.blend</answer>
+    <answer correct="false">.obj עם .mtl</answer>
+    <answer correct="true">glTF / GLB</answer>
+    <answer correct="false">.stl</answer>
+    <explanation lang="he">glTF, או הגרסה הבינארית בקובץ אחד GLB, שומר meshes, חומרי PBR ואנימציה, ו-three.js טוען אותו עם GLTFLoader.</explanation>
+  </question>
+  <question id="prog_blender_040" level="1">
+    <prompt lang="he">מה עושה ה-modifier בשם Subdivision Surface?</prompt>
+    <answer correct="false">חוצה את ה-mesh לשניים</answer>
+    <answer correct="false">מוחק פאות כדי לחסוך זיכרון</answer>
+    <answer correct="false">מוסיף בליטות אקראיות</answer>
+    <answer correct="true">מחלק פאות כדי להחליק את הצורה</answer>
+    <explanation lang="he">Subdivision Surface מחלק כל פאה ומעגל את הצורה, כך שמודל low-poly פשוט נראה חלק ומפורט.</explanation>
+  </question>
+  <question id="prog_blender_041" level="2">
+    <prompt lang="he">בין מה מחליף Numpad 5 ב-3D Viewport?</prompt>
+    <answer correct="true">מבט פרספקטיבה ומבט אורתוגרפי</answer>
+    <answer correct="false">תצוגת Wireframe ותצוגת Solid</answer>
+    <answer correct="false">Local View ו-Global View</answer>
+    <answer correct="false">Edit Mode ו-Object Mode</answer>
+    <explanation lang="he">מבט אורתוגרפי מבטל את הפרספקטיבה, כך שקווים מקבילים נשארים מקבילים. נוח למידול מדויק ממבטי צד.</explanation>
+  </question>
+  <question id="prog_blender_042" level="2">
+    <prompt lang="he">איזה מקש ממרכז ומקרב את המבט כך שהאובייקטים הנבחרים ימלאו אותו?</prompt>
+    <answer correct="false">Numpad 0</answer>
+    <answer correct="false">Numpad 5</answer>
+    <answer correct="false">Home</answer>
+    <answer correct="true">Numpad . (נקודה)</answer>
+    <explanation lang="he">Frame Selected (Numpad .) ממרכז ומקרב אל הבחירה, ו-Home (Frame All) מציג את כל מה שבסצנה.</explanation>
+  </question>
+  <question id="prog_blender_043" level="2">
+    <prompt lang="he">איזה editor מציג keyframes כיהלומים לאורך זמן ונוח לשינוי תזמון של אובייקטים רבים?</prompt>
+    <answer correct="false">Graph Editor</answer>
+    <answer correct="true">Dope Sheet</answer>
+    <answer correct="false">NLA Editor</answer>
+    <answer correct="false">Drivers</answer>
+    <explanation lang="he">ה-Dope Sheet מציג keyframes לכל אובייקט וערוץ. בוחרים ומזיזים אותם עם G, או משנים את התזמון עם S.</explanation>
+  </question>
+  <question id="prog_blender_044" level="2">
+    <prompt lang="he">ב-Edit Mode, מה Ctrl+R מוסיף?</prompt>
+    <answer correct="false">bevel לאורך כל הצלעות</answer>
+    <answer correct="false">תפר UV חדש על הצלע</answer>
+    <answer correct="false">חיתוך סכין לאורך מסלול שמציירים</answer>
+    <answer correct="true">לולאת צלעות שמקיפה את ה-mesh</answer>
+    <explanation lang="he">Loop Cut and Slide (Ctrl+R) מוסיף לולאת צלעות. גלילה מוסיפה חיתוכים, ואז לוחצים ומחליקים אותה למקום.</explanation>
+  </question>
+  <question id="prog_blender_045" level="2">
+    <prompt lang="he">איזה מקש ב-Edit Mode יוצר פאה קטנה יותר בתוך כל פאה נבחרת?</prompt>
+    <answer correct="false">E</answer>
+    <answer correct="false">F</answer>
+    <answer correct="false">B</answer>
+    <answer correct="true">I</answer>
+    <explanation lang="he">Inset (I) מוסיף שוליים של פאות חדשות ומכווץ את הבחירה פנימה. לחיצה נוספת על I מבצעת inset לכל פאה בנפרד.</explanation>
+  </question>
+  <question id="prog_blender_046" level="2">
+    <prompt lang="he">איזה כלי, שמופעל עם K, חותך צלעות חדשות לאורך קווים שלוחצים עליהם?</prompt>
+    <answer correct="false">Bisect</answer>
+    <answer correct="true">Knife</answer>
+    <answer correct="false">Loop Cut</answer>
+    <answer correct="false">Rip</answer>
+    <explanation lang="he">כלי ה-Knife מצייר חיתוכים על פני הפאות נקודה אחרי נקודה. Enter או רווח מאשרים את החיתוך.</explanation>
+  </question>
+  <question id="prog_blender_047" level="2">
+    <prompt lang="he">ב-Edit Mode, מה עושה Ctrl+B לצלעות נבחרות?</prompt>
+    <answer correct="true">מבצע להן bevel (שיפוע)</answer>
+    <answer correct="false">מחבר אותן בגשר (bridge)</answer>
+    <answer correct="false">מפצל אותן</answer>
+    <answer correct="false">ממיס אותן (dissolve)</answer>
+    <explanation lang="he">Bevel (Ctrl+B) מעגל או משפע צלעות. גלילה בזמן הגרירה מוסיפה מקטעים, ו-Ctrl+Shift+B עושה bevel לקודקודים.</explanation>
+  </question>
+  <question id="prog_blender_048" level="2">
+    <prompt lang="he">ב-Edit Mode, איזה מקש פותח את תפריט Merge (At Center, By Distance וכו')?</prompt>
+    <answer correct="false">J</answer>
+    <answer correct="false">Ctrl+M</answer>
+    <answer correct="true">M</answer>
+    <answer correct="false">Alt+J</answer>
+    <explanation lang="he">M ממזג קודקודים נבחרים לקודקוד אחד: במרכז, ב-cursor, בראשון או באחרון, או לפי מרחק.</explanation>
+  </question>
+  <question id="prog_blender_049" level="2">
+    <prompt lang="he">מה מיוחד בעותק שנוצר עם Alt+D?</prompt>
+    <answer correct="false">הוא מוסתר ברינדור הסופי</answer>
+    <answer correct="true">הוא חולק mesh עם המקור</answer>
+    <answer correct="false">הוא נשמר בקובץ נפרד</answer>
+    <answer correct="false">אי אפשר להזיז או לסובב אותו</answer>
+    <explanation lang="he">Alt+D יוצר linked duplicate: עריכת ה-mesh ב-Edit Mode משנה את שניהם, אבל לכל אחד יש מיקום, סיבוב וגודל משלו.</explanation>
+  </question>
+  <question id="prog_blender_050" level="2">
+    <prompt lang="he">מה עושה Ctrl+A &gt; Scale לאובייקט עם scale של 2?</prompt>
+    <answer correct="false">מכווץ אותו חזרה לגודל המקורי</answer>
+    <answer correct="true">שומר על הגודל וקובע scale של 1</answer>
+    <answer correct="false">מכפיל שוב ל-scale של 4</answer>
+    <answer correct="false">נועל את ה-scale כך שלא ישתנה</answer>
+    <explanation lang="he">Apply Scale מטמיע את ה-scale ב-mesh: המראה זהה אבל הערך הוא 1, 1, 1, כפי ש-modifiers ומייצאים מצפים.</explanation>
+  </question>
+  <question id="prog_blender_051" level="2">
+    <prompt lang="he">במפת המקשים הרגילה (בחירה בלחיצה שמאלית), איך ממקמים את ה-3D cursor?</prompt>
+    <answer correct="true">Shift + לחיצה ימנית</answer>
+    <answer correct="false">Ctrl + לחיצה שמאלית</answer>
+    <answer correct="false">Alt + לחיצה אמצעית</answer>
+    <answer correct="false">לחיצה ימנית כפולה</answer>
+    <explanation lang="he">Shift ולחיצה ימנית מניחים את ה-3D cursor על המשטח שמתחת לעכבר. Shift+S פותח עוד אפשרויות הצמדה ל-cursor.</explanation>
+  </question>
+  <question id="prog_blender_052" level="2">
+    <prompt lang="he">בזמן הזזה עם G, מה עושה Shift+Z?</prompt>
+    <answer correct="false">מזיז רק לאורך ציר Z</answer>
+    <answer correct="false">מצמיד את ההזזה לרשת של Z</answer>
+    <answer correct="true">מזיז ב-X וב-Y אבל לא ב-Z</answer>
+    <answer correct="false">מאפס את המיקום ב-Z</answer>
+    <explanation lang="he">Shift עם ציר מוציא את הציר הזה, כך ש-G ואז Shift+Z מחליק את האובייקט על מישור הרצפה (XY).</explanation>
+  </question>
+  <question id="prog_blender_053" level="2">
+    <prompt lang="he">איזה מקש מציג ומסתיר את הסרגל הצדדי של ה-3D Viewport עם Location, Rotation ו-Scale?</prompt>
+    <answer correct="false">T</answer>
+    <answer correct="false">P</answer>
+    <answer correct="false">Ctrl+N</answer>
+    <answer correct="true">N</answer>
+    <explanation lang="he">N מציג את ה-sidebar. בלשונית Item מקלידים ערכי טרנספורמציה מדויקים. T מציג את סרגל הכלים משמאל.</explanation>
+  </question>
+  <question id="prog_blender_054" level="2">
+    <prompt lang="he">איזה מקש פותח חיפוש של כל פקודה בתפריטים לפי שם?</prompt>
+    <answer correct="false">F1</answer>
+    <answer correct="true">F3</answer>
+    <answer correct="false">F5</answer>
+    <answer correct="false">F10</answer>
+    <explanation lang="he">F3 פותח את חיפוש התפריטים: מקלידים חלק משם הפעולה, למשל smart uv, ולוחצים Enter.</explanation>
+  </question>
+  <question id="prog_blender_055" level="2">
+    <prompt lang="he">פאות הוסתרו עם H. איך מציגים אותן שוב?</prompt>
+    <answer correct="false">Shift+H</answer>
+    <answer correct="false">Ctrl+H</answer>
+    <answer correct="false">לחיצה נוספת על H</answer>
+    <answer correct="true">Alt+H</answer>
+    <explanation lang="he">H מסתיר את הבחירה, Shift+H מסתיר את כל השאר, ו-Alt+H מציג מחדש את כל מה שהוסתר.</explanation>
+  </question>
+  <question id="prog_blender_056" level="2">
+    <prompt lang="he">ב-Edit Mode, מה בוחרת לחיצה עם Alt על צלע?</prompt>
+    <answer correct="false">רק את הצלע הזו</answer>
+    <answer correct="false">את כל הגאומטריה המחוברת</answer>
+    <answer correct="true">את כל לולאת הצלעות (loop)</answer>
+    <answer correct="false">את טבעת הצלעות (ring) שלידה</answer>
+    <explanation lang="he">Alt ולחיצה בוחרים את הלולאה שעוברת דרך הצלע. Ctrl+Alt ולחיצה בוחרים במקום זאת את טבעת הצלעות המקבילות.</explanation>
+  </question>
+  <question id="prog_blender_057" level="2">
+    <prompt lang="he">מהו n-gon?</prompt>
+    <answer correct="false">פאה עם שלוש צלעות בלבד</answer>
+    <answer correct="false">קודקוד שנפגשות בו חמש צלעות</answer>
+    <answer correct="true">פאה עם חמש צלעות או יותר</answer>
+    <answer correct="false">צלע שאין לה פאות</answer>
+    <explanation lang="he">n-gons בסדר על משטחים שטוחים, אבל על אזורים מעוגלים הם עלולים להיראות רע ולהתחלק לא טוב, ולכן מעדיפים quads.</explanation>
+  </question>
+  <question id="prog_blender_058" level="2">
+    <prompt lang="he">לאיזה סוג צורה מנועי משחק וכרטיסי מסך מחלקים כל quad ו-n-gon?</prompt>
+    <answer correct="true">משולשים</answer>
+    <answer correct="false">Quads</answer>
+    <answer correct="false">ווקסלים</answer>
+    <answer correct="false">משטחי NURBS</answer>
+    <explanation lang="he">כרטיס המסך מצייר משולשים, ולכן כל פאה מחולקת למשולשים בייצוא או בייבוא. תקציבי פוליגונים נספרים במשולשים.</explanation>
+  </question>
+  <question id="prog_blender_059" level="2">
+    <prompt lang="he">כשהשכבה Face Orientation מופעלת, מה מסמנת פאה אדומה?</prompt>
+    <answer correct="false">שהיא נבחרה</answer>
+    <answer correct="false">שלא הוקצה לה חומר באף חריץ</answer>
+    <answer correct="true">שרואים את הצד האחורי שלה</answer>
+    <answer correct="false">שהיא n-gon</answer>
+    <explanation lang="he">כחול הוא הצד הקדמי של פאה ואדום הוא הצד האחורי. אדום מבחוץ על מודל סגור אומר שה-normals הפוכים.</explanation>
+  </question>
+  <question id="prog_blender_060" level="2">
+    <prompt lang="he">ב-Edit Mode, איזה קיצור מחשב מחדש את ה-normals כך שיפנו החוצה?</prompt>
+    <answer correct="false">Ctrl+F</answer>
+    <answer correct="false">Ctrl+N</answer>
+    <answer correct="false">Shift+R</answer>
+    <answer correct="true">Shift+N</answer>
+    <explanation lang="he">Shift+N (Recalculate Outside) מפנה את הפאות הנבחרות החוצה, ו-Shift+Ctrl+N מפנה אותן פנימה.</explanation>
+  </question>
+  <question id="prog_blender_061" level="2">
+    <prompt lang="he">איזה modifier משכפל אובייקט בשורה, כמו עמודי גדר או מדרגות?</prompt>
+    <answer correct="true">Array</answer>
+    <answer correct="false">Mirror</answer>
+    <answer correct="false">Screw</answer>
+    <answer correct="false">Solidify</answer>
+    <explanation lang="he">Array יוצר עותקים עם היסט יחסי או קבוע. Count קובע כמה עותקים, ו-Merge יכול לחבר אותם יחד.</explanation>
+  </question>
+  <question id="prog_blender_062" level="2">
+    <prompt lang="he">איזה modifier נותן למשטח שטוח עובי אמיתי?</prompt>
+    <answer correct="true">Solidify</answer>
+    <answer correct="false">Displace</answer>
+    <answer correct="false">Bevel</answer>
+    <answer correct="false">Wireframe</answer>
+    <explanation lang="he">Solidify מקפיץ את כל המשטח לאורך ה-normals לפי ערך Thickness, לקירות, לבדים או לקליפות.</explanation>
+  </question>
+  <question id="prog_blender_063" level="2">
+    <prompt lang="he">ב-modifier בשם Boolean, איזו פעולה חותכת את צורת אובייקט אחד מתוך אחר?</prompt>
+    <answer correct="false">Union</answer>
+    <answer correct="true">Difference</answer>
+    <answer correct="false">Intersect</answer>
+    <answer correct="false">Knife Project</answer>
+    <explanation lang="he">Difference מחסיר את הנפח של החותך, Union מאחד את שניהם, ו-Intersect משאיר רק את החפיפה.</explanation>
+  </question>
+  <question id="prog_blender_064" level="2">
+    <prompt lang="he">איזה modifier מוריד את מספר הפוליגונים לפי Ratio?</prompt>
+    <answer correct="false">Remesh</answer>
+    <answer correct="true">Decimate</answer>
+    <answer correct="false">Weld</answer>
+    <answer correct="false">Triangulate</answer>
+    <explanation lang="he">Decimate במצב Collapse משאיר את היחס שנבחר מהפאות, למשל 0.5 לחצי. זו דרך מהירה ליצור LODs.</explanation>
+  </question>
+  <question id="prog_blender_065" level="2">
+    <prompt lang="he">ב-Object Mode, מה עושה Ctrl+2 ל-mesh הנבחר?</prompt>
+    <answer correct="false">מעביר אותו אל האוסף השני בסצנה</answer>
+    <answer correct="false">עובר לבחירת צלעות</answer>
+    <answer correct="false">יוצר לו שני חריצי חומר</answer>
+    <answer correct="true">מוסיף subdivision ברמה 2</answer>
+    <explanation lang="he">Ctrl+0 עד Ctrl+5 מוסיפים Subdivision Surface, או משנים את רמת התצוגה שלו, לאובייקטים הנבחרים.</explanation>
+  </question>
+  <question id="prog_blender_066" level="2">
+    <prompt lang="he">במה EEVEE שונה מ-Cycles?</prompt>
+    <answer correct="false">EEVEE מרנדר רק תמונות סטילס</answer>
+    <answer correct="false">EEVEE דורש כרטיס מסך של NVIDIA</answer>
+    <answer correct="false">EEVEE לא יכול לרנדר צללים</answer>
+    <answer correct="true">EEVEE הוא מנוע מהיר בזמן אמת</answer>
+    <explanation lang="he">EEVEE מבצע rasterization כמו מנוע משחק ומרנדר בשניות. Cycles עוקב אחרי מסלולי אור, מדויק יותר אך איטי יותר.</explanation>
+  </question>
+  <question id="prog_blender_067" level="2">
+    <prompt lang="he">באור מסוג Sun, איזו הגדרה לא משפיעה על התאורה?</prompt>
+    <answer correct="false">הסיבוב שלו</answer>
+    <answer correct="false">העוצמה שלו</answer>
+    <answer correct="true">המיקום שלו</answer>
+    <answer correct="false">הצבע שלו</answer>
+    <explanation lang="he">Sun נמצא כאילו במרחק אינסופי, ולכן האור שלו תלוי בכיוון (הסיבוב) ולא במקום שבו הוא עומד.</explanation>
+  </question>
+  <question id="prog_blender_068" level="2">
+    <prompt lang="he">ב-Object Mode, מה עושה M?</prompt>
+    <answer correct="false">ממזג את האובייקטים הנבחרים</answer>
+    <answer correct="true">מעביר אותם לאוסף אחר</answer>
+    <answer correct="false">משקף אותם על ציר X</answer>
+    <answer correct="false">מוסיף להם חומר חדש</answer>
+    <explanation lang="he">M פותח את Move to Collection, ו-Shift+M מקשר אובייקטים גם לאוסף נוסף. ב-Edit Mode, M ממזג קודקודים.</explanation>
+  </question>
+  <question id="prog_blender_069" level="2">
+    <prompt lang="he">אחרי Ctrl+P &gt; Object, מה קורה כשמזיזים את ההורה (parent)?</prompt>
+    <answer correct="false">הילד נמחק</answer>
+    <answer correct="true">הילד זז יחד איתו</answer>
+    <answer correct="false">הילד נשאר במקומו</answer>
+    <answer correct="false">שניהם מתמזגים לאובייקט אחד</answer>
+    <explanation lang="he">Ctrl+P הופך את האובייקט הפעיל (שנבחר אחרון) להורה. הילדים זזים, מסתובבים ומשנים גודל יחד איתו.</explanation>
+  </question>
+  <question id="prog_blender_070" level="2">
+    <prompt lang="he">לפני unwrapping, מה אומר ל-Blender סימון Mark Seam על צלע?</prompt>
+    <answer correct="true">לחתוך כאן את ה-UV</answer>
+    <answer correct="false">להשאיר את הצלע חדה</answer>
+    <answer correct="false">לא להזיז את הצלע לעולם</answer>
+    <answer correct="false">לעשות לצלע bevel אחר כך</answer>
+    <explanation lang="he">Seams הם המקומות שבהם מפת ה-UV נחתכת, כמו תפרים בבגד. Unwrap פורש אחר כך כל חלק לשטוח.</explanation>
+  </question>
+  <question id="prog_blender_071" level="2">
+    <prompt lang="he">ב-Weight Paint, מה מסמן הצבע האדום?</prompt>
+    <answer correct="false">אין השפעה (0.0)</answer>
+    <answer correct="false">חצי השפעה (0.5)</answer>
+    <answer correct="true">השפעה מלאה (1.0)</answer>
+    <answer correct="false">הקודקוד נעול לעריכה</answer>
+    <explanation lang="he">המשקלים נעים מכחול (0, אין השפעה) דרך ירוק ועד אדום (1, השפעה מלאה של העצם או הקבוצה).</explanation>
+  </question>
+  <question id="prog_blender_072" level="2">
+    <prompt lang="he">לשם מה משתמשים בדרך כלל ב-shape keys?</prompt>
+    <answer correct="false">נעילת עצמות במקום</answer>
+    <answer correct="false">שמירת כמה פריסות UV לכל mesh</answer>
+    <answer correct="true">מצמוצים והבעות פנים</answer>
+    <answer correct="false">החלפה בין חומרים</answer>
+    <explanation lang="he">shape key שומר עותק מוזז של הקודקודים, וה-Value שלו ממזג מצורת ה-Basis אליו, למשל לחיוך.</explanation>
+  </question>
+  <question id="prog_blender_073" level="2">
+    <prompt lang="he">איזה פורמט ייצוא הוא הבחירה הוותיקה למודלים עם שלד ב-Unity?</prompt>
+    <answer correct="false">STL</answer>
+    <answer correct="false">PLY</answer>
+    <answer correct="true">FBX</answer>
+    <answer correct="false">SVG</answer>
+    <explanation lang="he">FBX נושא meshes, חומרים, שלדים, משקלי skin וקליפי אנימציה, ו-Unity מייבא אותו באופן מובנה.</explanation>
+  </question>
+  <question id="prog_blender_074" level="2">
+    <prompt lang="he">איך רואים ב-3D Viewport את מספר הקודקודים, הפאות והמשולשים?</prompt>
+    <answer correct="true">מפעילים Statistics ב-Overlays</answer>
+    <answer correct="false">פותחים את Preferences &gt; System</answer>
+    <answer correct="false">לוחצים Ctrl+I</answer>
+    <answer correct="false">מפעילים X-ray</answer>
+    <explanation lang="he">שכבת Statistics מציגה כמה אובייקטים, קודקודים, צלעות, פאות ומשולשים יש בסצנה או בבחירה.</explanation>
+  </question>
+  <question id="prog_blender_075" level="2">
+    <prompt lang="he">מה עושה File &gt; Append עם אובייקט מקובץ .blend אחר?</prompt>
+    <answer correct="false">מקשר אותו לקריאה בלבד</answer>
+    <answer correct="false">פותח את הקובץ האחר</answer>
+    <answer correct="false">מייבא רק את נתוני ה-mesh שלו</answer>
+    <answer correct="true">מעתיק אותו לקובץ הנוכחי</answer>
+    <explanation lang="he">Append יוצר עותק מקומי מלא שאפשר לערוך. Link, לעומת זאת, מפנה לקובץ המקור ונשאר מסונכרן איתו.</explanation>
+  </question>
+  <question id="prog_blender_076" level="2">
+    <prompt lang="he">איזה מקש מפעיל את Proportional Editing, שמזיז גם חלקים קרובים שלא נבחרו?</prompt>
+    <answer correct="false">P</answer>
+    <answer correct="true">O</answer>
+    <answer correct="false">Ctrl+O</answer>
+    <answer correct="false">Alt+O</answer>
+    <explanation lang="he">כש-O פעיל, הזזה גוררת גם גאומטריה קרובה בדעיכה רכה. גלילה בזמן ההזזה משנה את הרדיוס.</explanation>
+  </question>
+  <question id="prog_blender_077" level="2">
+    <prompt lang="he">בחירה מלבנית בתצוגת Solid מפספסת את הקודקודים מאחור. מה עוזר?</prompt>
+    <answer correct="false">ללחוץ Numpad 5</answer>
+    <answer correct="false">לעבור לבחירת פאות</answer>
+    <answer correct="true">להפעיל X-ray עם Alt+Z</answer>
+    <answer correct="false">ללחוץ Shift+H</answer>
+    <explanation lang="he">X-ray הופך את ה-mesh לשקוף, כך שבחירה מלבנית או lasso תופסת גם קודקודים מוסתרים מאחורי הפאות הקדמיות.</explanation>
+  </question>
+  <question id="prog_blender_078" level="2">
+    <prompt lang="he">ב-Object Mode, איזה קיצור מאחד את ה-meshes הנבחרים לאובייקט אחד?</prompt>
+    <answer correct="false">Ctrl+G</answer>
+    <answer correct="false">Ctrl+P</answer>
+    <answer correct="false">Shift+J</answer>
+    <answer correct="true">Ctrl+J</answer>
+    <explanation lang="he">Ctrl+J מאחד את כל האובייקטים הנבחרים לתוך האובייקט הפעיל. P ב-Edit Mode מפריד חלקים בחזרה.</explanation>
+  </question>
+  <question id="prog_blender_079" level="2">
+    <prompt lang="he">בסימולציית rigid body, באיזה סוג צריכה הרצפה להשתמש?</prompt>
+    <answer correct="true">Passive</answer>
+    <answer correct="false">Active</answer>
+    <answer correct="false">Kinematic</answer>
+    <answer correct="false">Dynamic</answer>
+    <explanation lang="he">גוף Passive מתנגש אבל הסימולציה לא מזיזה אותו. גופי Active נופלים ומתנגשים בו.</explanation>
+  </question>
+  <question id="prog_blender_080" level="2">
+    <prompt lang="he">מה משנה Shade Smooth בכדור low-poly?</prompt>
+    <answer correct="false">מוסיף לו עוד פאות</answer>
+    <answer correct="false">ממזג קודקודים קרובים</answer>
+    <answer correct="false">מחיל עליו רמת subdivision</answer>
+    <answer correct="true">מחליק את ה-normals בין הפאות</answer>
+    <explanation lang="he">Shade Smooth רק מחליק את ה-normals בין הפאות כדי שההצללה תהיה רכה. הגאומטריה וקו המתאר לא משתנים.</explanation>
+  </question>
+  <question id="prog_blender_081" level="3">
+    <prompt lang="he">ההצמדה (snapping) כבויה. איך מצמידים הזזה אחת בלי להפעיל אותה?</prompt>
+    <answer correct="false">מחזיקים Shift בזמן ההזזה</answer>
+    <answer correct="true">מחזיקים Ctrl בזמן ההזזה</answer>
+    <answer correct="false">לוחצים פעמיים Shift+Tab</answer>
+    <answer correct="false">מחזיקים Alt בזמן ההזזה</answer>
+    <explanation lang="he">החזקת Ctrl בזמן טרנספורמציה הופכת זמנית את מצב ההצמדה. Shift+Tab או אייקון המגנט מפעילים אותה דרך קבע.</explanation>
+  </question>
+  <question id="prog_blender_082" level="3">
+    <prompt lang="he">בזמן G, לחיצה על X נועלת לציר X הגלובלי. עם כיוון Global הרגיל, מה עושה לחיצה שנייה?</prompt>
+    <answer correct="false">מבטלת את ההזזה</answer>
+    <answer correct="true">עוברת לציר X המקומי (Local)</answer>
+    <answer correct="false">הופכת את ההזזה לצד השלילי</answer>
+    <answer correct="false">מכפילה את המהירות</answer>
+    <explanation lang="he">לחיצה נוספת על אותו ציר עוברת לציר המקומי של האובייקט, ולחיצה שלישית מבטלת את ההגבלה.</explanation>
+  </question>
+  <question id="prog_blender_083" level="3">
+    <prompt lang="he">ב-Edit Mode, מה עושה לחיצה כפולה על G?</prompt>
+    <answer correct="false">מזיזה במישור המסך</answer>
+    <answer correct="false">תופסת את כל האובייקט</answer>
+    <answer correct="false">מצמידה לרשת</answer>
+    <answer correct="true">מחליקה לאורך ה-mesh</answer>
+    <explanation lang="he">GG מפעיל Vertex Slide או Edge Slide: הבחירה מחליקה לאורך הצלעות השכנות בלי לשנות הרבה את הצורה.</explanation>
+  </question>
+  <question id="prog_blender_084" level="3">
+    <prompt lang="he">מה עושה החזקת Shift בזמן גרירה של טרנספורמציה?</prompt>
+    <answer correct="false">מצמידה ליחידות שלמות</answer>
+    <answer correct="false">מבטלת את הגרירה</answer>
+    <answer correct="true">הופכת את התנועה לעדינה יותר</answer>
+    <answer correct="false">נועלת את ציר Z</answer>
+    <explanation lang="he">החזקת Shift גורמת לעכבר להזיז את הבחירה הרבה פחות, לכיוונונים קטנים ומדויקים.</explanation>
+  </question>
+  <question id="prog_blender_085" level="3">
+    <prompt lang="he">משנים גודל לכמה פאות ורוצים שכל אחת תתכווץ סביב המרכז שלה. איזה pivot?</prompt>
+    <answer correct="false">Median Point</answer>
+    <answer correct="false">Bounding Box Center</answer>
+    <answer correct="true">Individual Origins</answer>
+    <answer correct="false">Active Element</answer>
+    <explanation lang="he">Individual Origins מפעיל את הטרנספורמציה על כל אי או אובייקט נבחר סביב המרכז שלו, ולא סביב מרכז משותף.</explanation>
+  </question>
+  <question id="prog_blender_086" level="3">
+    <prompt lang="he">ה-origin של אובייקט רחוק מה-mesh שלו. איזו פקודה מעבירה אותו למרכז ה-mesh?</prompt>
+    <answer correct="false">Geometry to Origin</answer>
+    <answer correct="false">Origin to 3D Cursor</answer>
+    <answer correct="true">Origin to Geometry</answer>
+    <answer correct="false">Apply Location</answer>
+    <explanation lang="he">Set Origin &gt; Origin to Geometry מעביר את ה-origin למרכז ה-mesh. Geometry to Origin מזיז במקום זאת את ה-mesh.</explanation>
+  </question>
+  <question id="prog_blender_087" level="3">
+    <prompt lang="he">איזו אפשרות מאפשרת להזיז ביד עם G את ה-origin של אובייקט, בלי להזיז את ה-mesh?</prompt>
+    <answer correct="false">Snap Base: Active</answer>
+    <answer correct="true">Affect Only Origins</answer>
+    <answer correct="false">Lock Object Modes</answer>
+    <answer correct="false">Origin to 3D Cursor</answer>
+    <explanation lang="he">בתפריט Options של ה-viewport, Affect Only Origins גורם ל-G, R ו-S לשנות את ה-origin בזמן שהגאומטריה נשארת במקומה.</explanation>
+  </question>
+  <question id="prog_blender_088" level="3">
+    <prompt lang="he">במה Dissolve Edges שונה מ-Delete Edges?</prompt>
+    <answer correct="false">הוא מוחק גם את הקודקודים</answer>
+    <answer correct="false">הוא עובד רק על quads</answer>
+    <answer correct="false">הוא מזיז את הצלעות פנימה</answer>
+    <answer correct="true">הוא משאיר את המשטח סגור</answer>
+    <explanation lang="he">Delete Edges משאיר חורים במקום הפאות שהשתמשו בצלעות. Dissolve ממזג את הפאות שסביבן לפאה אחת.</explanation>
+  </question>
+  <question id="prog_blender_089" level="3">
+    <prompt lang="he">איזו פקודה ב-Edit Mode מאחדת קודקודים כפולים שיושבים באותה נקודה?</prompt>
+    <answer correct="false">Dissolve Vertices</answer>
+    <answer correct="false">Delete Loose</answer>
+    <answer correct="false">Edge Split</answer>
+    <answer correct="true">Merge by Distance</answer>
+    <explanation lang="he">M &gt; By Distance (שנקרא בעבר Remove Doubles) ממזג קודקודים קרובים יותר מסף מסוים ומתקן תפרים ובעיות הצללה.</explanation>
+  </question>
+  <question id="prog_blender_090" level="3">
+    <prompt lang="he">בטופולוגיה, מהו pole?</prompt>
+    <answer correct="false">פאה עם חמש צלעות או יותר</answer>
+    <answer correct="false">צלע שמשמשת כתפר UV</answer>
+    <answer correct="true">קודקוד עם 3 צלעות או 5 ומעלה</answer>
+    <answer correct="false">נקודת ה-origin של האובייקט</answer>
+    <explanation lang="he">ברוב הקודקודים ב-mesh של quads נפגשות 4 צלעות. ב-pole יש 3, או 5 ויותר, והוא עלול ליצור קמט ב-subdivision.</explanation>
+  </question>
+  <question id="prog_blender_091" level="3">
+    <prompt lang="he">למה מעדיפים quads בדמויות שיתכופפו?</prompt>
+    <answer correct="false">quads צורכים פחות זיכרון</answer>
+    <answer correct="true">quads יוצרים לולאות צלעות נקיות</answer>
+    <answer correct="false">מנועים לא מסוגלים לצייר משולשים</answer>
+    <answer correct="false">quads לא צריכים UV</answer>
+    <explanation lang="he">quads יוצרים לולאות צלעות שעוקבות אחרי שרירים ומפרקים, ולכן מתחלקים ומתעוותים בצורה אחידה כשעצמות מכופפות אותם.</explanation>
+  </question>
+  <question id="prog_blender_092" level="3">
+    <prompt lang="he">קובייה עם Subdivision Surface נראית כמו כדור רך. מה ישמור על הפינות חדות?</prompt>
+    <answer correct="false">Shade Flat</answer>
+    <answer correct="true">לולאות תמיכה ליד הצלעות</answer>
+    <answer correct="false">רמת Render גבוהה יותר</answer>
+    <answer correct="false">חישוב מחדש של ה-normals</answer>
+    <explanation lang="he">לולאות צלעות נוספות קרוב לצלע, או Edge Crease עם Shift+E, מהדקות את העיגול שנוצר ושומרות עליו חד.</explanation>
+  </question>
+  <question id="prog_blender_093" level="3">
+    <prompt lang="he">Mirror ו-Subdivision Surface יוצרים קמט באמצע המודל. מה מתקן?</prompt>
+    <answer correct="true">לשים את Mirror מעל Subdivision</answer>
+    <answer correct="false">לשים את Subdivision מעל Mirror</answer>
+    <answer correct="false">להחיל קודם את ה-scale</answer>
+    <answer correct="false">להפעיל Shade Smooth</answer>
+    <explanation lang="he">modifiers רצים מלמעלה למטה. כש-Mirror קודם, ה-subdivision מחליק את האמצע כ-mesh מחובר אחד.</explanation>
+  </question>
+  <question id="prog_blender_094" level="3">
+    <prompt lang="he">מה עושה האפשרות Clipping ב-modifier בשם Mirror?</prompt>
+    <answer correct="false">מסתירה את החצי המשוקף בזמן Edit Mode</answer>
+    <answer correct="false">חותכת פאות שעוברות את מישור השיקוף</answer>
+    <answer correct="false">מגבילה את מרחק הרינדור של המצלמה</answer>
+    <answer correct="true">שומרת קודקודי מרכז על מישור השיקוף</answer>
+    <explanation lang="he">כש-Clipping פעיל, קודקודים על מישור השיקוף נצמדים אליו, כך ששני החצאים לא חופפים ולא נפרדים.</explanation>
+  </question>
+  <question id="prog_blender_095" level="3">
+    <prompt lang="he">איך גורמים ל-modifier בשם Array לסדר עותקים במעגל?</prompt>
+    <answer correct="false">Fit Type: Fit Curve על מסלול מעגלי</answer>
+    <answer correct="false">להגדיל Count ולהפעיל Merge</answer>
+    <answer correct="true">Object Offset עם Empty מסובב</answer>
+    <answer correct="false">לקבוע Relative Offset של 360</answer>
+    <explanation lang="he">Object Offset מוסיף לכל עותק את הטרנספורמציה של ה-Empty. מסובבים את ה-Empty ב-360 חלקי Count מעלות סביב ציר המרכז.</explanation>
+  </question>
+  <question id="prog_blender_096" level="3">
+    <prompt lang="he">ב-Blender 4.1 ומעלה, מה מוסיף Shade Auto Smooth לאובייקט?</prompt>
+    <answer correct="true">modifier בשם Smooth by Angle</answer>
+    <answer correct="false">תיבת סימון Auto Smooth</answer>
+    <answer correct="false">modifier בשם Subdivision</answer>
+    <answer correct="false">modifier בשם Weighted Normal</answer>
+    <explanation lang="he">גרסה 4.1 הסירה את תיבת Auto Smooth מה-mesh. Shade Auto Smooth מוסיף במקומה modifier מסוג Geometry Nodes בשם Smooth by Angle.</explanation>
+  </question>
+  <question id="prog_blender_097" level="3">
+    <prompt lang="he">מה מודדת צפיפות טקסלים (texel density)?</prompt>
+    <answer correct="false">פאות למטר רבוע</answer>
+    <answer correct="false">גודל קובץ הטקסטורה בדיסק</answer>
+    <answer correct="false">מספר רמות mipmap בטקסטורה</answer>
+    <answer correct="true">פיקסלים של טקסטורה למטר</answer>
+    <explanation lang="he">texel density היא מספר פיקסלי טקסטורה למטר של משטח. שמירה עליה אחידה מונעת מאובייקטים מסוימים להיראות מטושטשים יותר.</explanation>
+  </question>
+  <question id="prog_blender_098" level="3">
+    <prompt lang="he">באיזה Color Space צריך Image Texture node להשתמש למפת roughness?</prompt>
+    <answer correct="true">Non-Color</answer>
+    <answer correct="false">sRGB</answer>
+    <answer correct="false">Filmic sRGB</answer>
+    <answer correct="false">AgX Base sRGB</answer>
+    <explanation lang="he">מפות roughness, metallic ו-normal מכילות נתונים, לא צבעים. Non-Color מונע מ-Blender להחיל עליהן המרת sRGB.</explanation>
+  </question>
+  <question id="prog_blender_099" level="3">
+    <prompt lang="he">איך צריכה תמונת normal map מסוג tangent space להגיע ל-Principled BSDF?</prompt>
+    <answer correct="false">ישירות לכניסת Normal</answer>
+    <answer correct="false">דרך Bump node</answer>
+    <answer correct="true">דרך Normal Map node</answer>
+    <answer correct="false">לכניסת Base Color</answer>
+    <explanation lang="he">Image Texture במצב Non-Color נכנס ל-Normal Map node, והיציאה Normal שלו מחוברת לכניסת Normal של ה-shader.</explanation>
+  </question>
+  <question id="prog_blender_100" level="3">
+    <prompt lang="he">אחרי ציור טקסטורה על תמונה חדשה, מה צריך לעשות כדי לשמור את הציור?</prompt>
+    <answer correct="false">לאפות אותה לצבעי קודקודים</answer>
+    <answer correct="true">לשמור את התמונה או לארוז אותה (pack)</answer>
+    <answer correct="false">להחיל את כל ה-modifiers</answer>
+    <answer correct="false">לעבור ל-Object Mode</answer>
+    <explanation lang="he">תמונה מצוירת נשמרת רק בזיכרון עד ששומרים אותה לקובץ או אורזים אותה בקובץ ה-.blend, אחרת הציור אובד.</explanation>
+  </question>
+  <question id="prog_blender_101" level="3">
+    <prompt lang="he">איזה מנוע רינדור צריך להיות פעיל כדי לאפות (bake) טקסטורות ב-Blender?</prompt>
+    <answer correct="false">EEVEE</answer>
+    <answer correct="false">Workbench</answer>
+    <answer correct="false">כל מנוע</answer>
+    <answer correct="true">Cycles</answer>
+    <explanation lang="he">לוח Bake קיים רק ב-Cycles, ולכן עוברים ל-Cycles כדי לאפות normals, AO או תאורה.</explanation>
+  </question>
+  <question id="prog_blender_102" level="3">
+    <prompt lang="he">באפייה, איך Blender יודע לאיזו תמונה לכתוב?</prompt>
+    <answer correct="true">לפי ה-Image Texture node הפעיל</answer>
+    <answer correct="false">לפי התמונה שפתוחה ב-UV Editor</answer>
+    <answer correct="false">לפי התמונה הראשונה בקובץ</answer>
+    <answer correct="false">לפי התמונה שב-Output Properties</answer>
+    <explanation lang="he">Cycles אופה לתוך ה-Image Texture node הפעיל (זה שנלחץ אחרון) בחומר. הוא לא חייב להיות מחובר.</explanation>
+  </question>
+  <question id="prog_blender_103" level="3">
+    <prompt lang="he">בתאורת שלוש נקודות קלאסית, מהם שלושת האורות?</prompt>
+    <answer correct="false">Sun, sky ו-bounce</answer>
+    <answer correct="true">Key, fill ו-rim</answer>
+    <answer correct="false">מלפנים, מלמעלה ומלמטה</answer>
+    <answer correct="false">Point, spot ו-area</answer>
+    <explanation lang="he">ה-key הוא האור הראשי, ה-fill מרכך את הצללים שלו, וה-rim מאחור מפריד את הדמות מהרקע.</explanation>
+  </question>
+  <question id="prog_blender_104" level="3">
+    <prompt lang="he">כש-Depth of Field פעיל, מה עושה הורדת ה-F-Stop של המצלמה?</prompt>
+    <answer correct="false">מחדדת את כל התמונה</answer>
+    <answer correct="false">מבהירה את הרינדור</answer>
+    <answer correct="true">מטשטשת יותר את הרקע</answer>
+    <answer correct="false">מרחיבה את שדה הראייה</answer>
+    <explanation lang="he">F-Stop נמוך הוא צמצם פתוח יותר ועומק שדה רדוד, ולכן אזורים רחוקים ממרחק הפוקוס מיטשטשים יותר.</explanation>
+  </question>
+  <question id="prog_blender_105" level="3">
+    <prompt lang="he">איזה קיצור מזיז את המצלמה הפעילה כך שתתאים למבט הנוכחי?</prompt>
+    <answer correct="false">Ctrl+Numpad 0</answer>
+    <answer correct="true">Ctrl+Alt+Numpad 0</answer>
+    <answer correct="false">Shift+Numpad 0</answer>
+    <answer correct="false">Alt+Numpad 0</answer>
+    <explanation lang="he">Ctrl+Alt+Numpad 0 מצמיד את המצלמה הפעילה לזווית ה-viewport. Ctrl+Numpad 0 הופך את האובייקט הנבחר למצלמה.</explanation>
+  </question>
+  <question id="prog_blender_106" level="3">
+    <prompt lang="he">איזה editor מעבד רינדור גמור בעזרת nodes כמו Glare ו-Color Balance?</prompt>
+    <answer correct="false">Shader Editor</answer>
+    <answer correct="false">Video Sequencer</answer>
+    <answer correct="false">Image Editor</answer>
+    <answer correct="true">Compositor</answer>
+    <explanation lang="he">ה-Compositor מקבל את מעברי הרינדור מ-Render Layers node ומשלב אותם עם nodes של אפקטים אחרי הרינדור.</explanation>
+  </question>
+  <question id="prog_blender_107" level="3">
+    <prompt lang="he">מה עושה Dyntopo (טופולוגיה דינמית) בזמן פיסול?</prompt>
+    <answer correct="true">מוסיף ומוחק פאות מתחת למברשת</answer>
+    <answer correct="false">מוסיף רמות subdivision ל-mesh</answer>
+    <answer correct="false">משקף כל משיכה לצד השני</answer>
+    <answer correct="false">בונה את ה-mesh מחדש מווקסלים</answer>
+    <explanation lang="he">Dyntopo בונה מחדש את הטופולוגיה מתחת למברשת ומוסיף משולשים איפה שצריך פרטים. הוא הורס UVs ו-face sets.</explanation>
+  </question>
+  <question id="prog_blender_108" level="3">
+    <prompt lang="he">ב-Sculpt Mode, מה מפעיל Ctrl+R כש-Dyntopo כבוי?</prompt>
+    <answer correct="true">Voxel Remesh</answer>
+    <answer correct="false">Loop Cut</answer>
+    <answer correct="false">Rotate View</answer>
+    <answer correct="false">Redo</answer>
+    <explanation lang="he">Ctrl+R מבצע Voxel Remesh ל-mesh אחיד וסגור, ו-R קובע לפני כן את גודל הווקסל. מתאים לשלב בניית הצורה.</explanation>
+  </question>
+  <question id="prog_blender_109" level="3">
+    <prompt lang="he">עקומת Bezier לא נראית ברינדור. איזו הגדרה תהפוך אותה לצינור עגול?</prompt>
+    <answer correct="false">Geometry &gt; Extrude</answer>
+    <answer correct="false">Shape &gt; Resolution</answer>
+    <answer correct="true">Bevel &gt; Depth</answer>
+    <answer correct="false">Shape &gt; Twist Method</answer>
+    <explanation lang="he">Bevel Depth מעביר פרופיל עגול לאורך העקומה ויוצר צינור או כבל. Extrude לבד יוצר רק סרט שטוח.</explanation>
+  </question>
+  <question id="prog_blender_110" level="3">
+    <prompt lang="he">כדי לחבר mesh לשלד (armature) עם משקלים שנוצרים אוטומטית, במה משתמשים?</prompt>
+    <answer correct="false">Ctrl+P &gt; Object</answer>
+    <answer correct="false">Ctrl+P &gt; With Empty Groups</answer>
+    <answer correct="false">Ctrl+J &gt; Join</answer>
+    <answer correct="true">Ctrl+P &gt; With Automatic Weights</answer>
+    <explanation lang="he">בוחרים את ה-mesh ואחריו את השלד, ו-Ctrl+P &gt; With Automatic Weights מוסיף Armature modifier וקבוצת קודקודים לכל עצם.</explanation>
+  </question>
+  <question id="prog_blender_111" level="3">
+    <prompt lang="he">מה מאפשר IK (inverse kinematics) לאנימטורים?</prompt>
+    <answer correct="false">לסובב כל עצם אחת אחרי השנייה</answer>
+    <answer correct="true">להזיז כף יד ולתת לזרוע לעקוב</answer>
+    <answer correct="false">לשקף תנוחה לצד השני</answer>
+    <answer correct="false">להקליט תנועה ממצלמת רשת</answer>
+    <explanation lang="he">ב-IK ממקמים את קצה השרשרת, כמו כף יד או רגל, ו-Blender מחשב את הסיבובים של העצמות שמעליו.</explanation>
+  </question>
+  <question id="prog_blender_112" level="3">
+    <prompt lang="he">ב-Graph Editor, איזה מקש קובע את האינטרפולציה בין keyframes (Constant, Linear, Bezier)?</prompt>
+    <answer correct="false">I</answer>
+    <answer correct="false">V</answer>
+    <answer correct="false">Shift+E</answer>
+    <answer correct="true">T</answer>
+    <explanation lang="he">T קובע אינטרפולציה בין מפתחות, V קובע סוג ידיות, ו-Shift+E קובע אקסטרפולציה לפני המפתחות ואחריהם.</explanation>
+  </question>
+  <question id="prog_blender_113" level="3">
+    <prompt lang="he">איך משאירים את הקצה העליון של וילון קבוע בסימולציית cloth?</prompt>
+    <answer correct="false">מסמנים אותו כ-seam</answer>
+    <answer correct="false">מגדירים אותו כ-Passive</answer>
+    <answer correct="true">קובעים אותו כ-Pin Group</answer>
+    <answer correct="false">מוסיפים לו Collision modifier</answer>
+    <explanation lang="he">ב-Cloth, תחת Shape &gt; Pin Group, בוחרים קבוצת קודקודים. קודקודים מקובעים נשארים במקום והשאר נופל.</explanation>
+  </question>
+  <question id="prog_blender_114" level="3">
+    <prompt lang="he">ב-Geometry Nodes, אילו שני nodes מפזרים סלעים על פני mesh של קרקע?</prompt>
+    <answer correct="false">Mesh to Points ו-Join Geometry</answer>
+    <answer correct="false">Points to Vertices ו-Realize Instances</answer>
+    <answer correct="true">Distribute Points ו-Instance on Points</answer>
+    <answer correct="false">Subdivide Mesh ו-Set Material</answer>
+    <explanation lang="he">Distribute Points on Faces מפזר נקודות על המשטח, ו-Instance on Points מציב סלע על כל נקודה.</explanation>
+  </question>
+  <question id="prog_blender_115" level="3">
+    <prompt lang="he">מודל קושר (Link) מקובץ .blend של ספרייה. למה אי אפשר לערוך כאן את ה-mesh שלו?</prompt>
+    <answer correct="false">הנתונים נעולים בסיסמה</answer>
+    <answer correct="true">הנתונים שייכים לקובץ המקור</answer>
+    <answer correct="false">meshes מקושרים נשמרים כתמונות</answer>
+    <answer correct="false">Link מייבא רק את החומרים</answer>
+    <explanation lang="he">Link מפנה לקובץ הספרייה, ולכן עורכים שם וכל קובץ שמשתמש בו מתעדכן. Append או override מאפשרים שינוי מקומי.</explanation>
+  </question>
+  <question id="prog_blender_116" level="3">
+    <prompt lang="he">מה ההבדל בין קובץ .glb לבין .gltf עם .bin?</prompt>
+    <answer correct="true">GLB אורז הכול בקובץ בינארי אחד</answer>
+    <answer correct="false">GLB לא שומר אנימציה בכלל</answer>
+    <answer correct="false">GLB תומך רק ב-meshes סטטיים</answer>
+    <answer correct="false">GLB מיועד ל-Unity ו-glTF לרשת</answer>
+    <explanation lang="he">שניהם מכילים אותם נתוני glTF. GLB הוא קובץ בינארי יחיד עם ה-buffers והטקסטורות בפנים, קל לטעינה ולשיתוף.</explanation>
+  </question>
+  <question id="prog_blender_117" level="3">
+    <prompt lang="he">ב-Python, ב-obj.rotation_euler.z = 90 האובייקט מסתובב בכמה?</prompt>
+    <answer correct="false">90 מעלות</answer>
+    <answer correct="false">90 אחוז</answer>
+    <answer correct="false">רבע סיבוב</answer>
+    <answer correct="true">90 רדיאנים</answer>
+    <explanation lang="he">ערכי סיבוב ב-bpy הם ברדיאנים. לסיבוב של 90 מעלות משתמשים ב-math.radians(90).</explanation>
+  </question>
+  <question id="prog_blender_118" level="3">
+    <prompt lang="he">איזה מודול נותן את האובייקטים שנבחרים כרגע?</prompt>
+    <answer correct="false">bpy.data</answer>
+    <answer correct="false">bpy.ops</answer>
+    <answer correct="true">bpy.context</answer>
+    <answer correct="false">bpy.utils</answer>
+    <explanation lang="he">bpy.context מתאר את המצב הנוכחי, כמו selected_objects ו-active_object. bpy.data מכיל את כל ה-data-blocks בקובץ.</explanation>
+  </question>
+  <question id="prog_blender_119" level="3">
+    <prompt lang="he">איפה אפשר לראות את פקודת ה-Python של כפתור שנלחץ זה עתה?</prompt>
+    <answer correct="false">ב-Outliner</answer>
+    <answer correct="false">ביומן ה-Console</answer>
+    <answer correct="true">ב-Info editor</answer>
+    <answer correct="false">ב-Properties editor</answer>
+    <explanation lang="he">ה-Info editor רושם כל אופרטור כשורת Python, למשל bpy.ops.mesh.primitive_cube_add(...), שאפשר להעתיק לסקריפט.</explanation>
+  </question>
+  <question id="prog_blender_120" level="3">
+    <prompt lang="he">ב-Text Editor, איזה קיצור מריץ את הסקריפט הנוכחי?</prompt>
+    <answer correct="false">Ctrl+Enter</answer>
+    <answer correct="false">F5</answer>
+    <answer correct="true">Alt+P</answer>
+    <answer correct="false">Ctrl+R</answer>
+    <explanation lang="he">Alt+P, או Text &gt; Run Script וכפתור ה-play, מריץ את הטקסט הפתוח כ-Python בתוך Blender.</explanation>
+  </question>
+  <question id="prog_blender_121" level="4">
+    <prompt lang="he">ב-Smart UV Project, מה קורה כשמורידים את Angle Limit?</prompt>
+    <answer correct="false">פחות איים, וכל אחד גדול יותר</answer>
+    <answer correct="false">האיים מסתובבים כדי להתאים טוב יותר</answer>
+    <answer correct="false">הרווחים בין כל האיים גדלים</answer>
+    <answer correct="true">יותר איים קטנים ופחות מתיחה</answer>
+    <explanation lang="he">פאות שה-normals שלהן שונים ביותר מהסף מופרדות, ולכן סף נמוך חותך יותר איים עם פחות עיוות.</explanation>
+  </question>
+  <question id="prog_blender_122" level="4">
+    <prompt lang="he">למה משאירים מרווח (padding) בין איי UV בטקסטורה למשחק?</prompt>
+    <answer correct="false">זה מזרז unwrapping בהמשך</answer>
+    <answer correct="true">ב-mipmaps צבעים זולגים מעבר לתפרים</answer>
+    <answer correct="false">מנועים דוחים איים שנוגעים זה בזה</answer>
+    <answer correct="false">זה מקטין את גודל קובץ הטקסטורה</answer>
+    <explanation lang="he">רמות mipmap קטנות ממצעות פיקסלים שכנים, ולכן איים צפופים מדי קולטים מרחוק את הצבע של השכנים.</explanation>
+  </question>
+  <question id="prog_blender_123" level="4">
+    <prompt lang="he">חלקים משוקפים יכולים לחלוק שטח UV במפת הצבע. למה לא ב-UV של lightmap?</prompt>
+    <answer correct="false">lightmaps דורשות טקסטורות ריבועיות</answer>
+    <answer correct="false">lightmaps מתעלמות מ-UV</answer>
+    <answer correct="false">חפיפה מכפילה את גודל ה-lightmap</answer>
+    <answer correct="true">לכל פאה צריכים פיקסלי אור משלה</answer>
+    <explanation lang="he">האור האפוי שונה בכל נקודה, ולכן פאות חופפות היו חולקות אותו צל. בגלל זה מנועים משתמשים ב-UV2 נפרד וייחודי.</explanation>
+  </question>
+  <question id="prog_blender_124" level="4">
+    <prompt lang="he">normal map בסגנון DirectX נראה ב-Blender כאילו מואר מלמטה. מה מתקן?</prompt>
+    <answer correct="false">לקבוע לו color space של sRGB</answer>
+    <answer correct="false">להגדיל את ה-Strength</answer>
+    <answer correct="true">להפוך את הערוץ הירוק</answer>
+    <answer correct="false">לחבר אותו ל-Bump node</answer>
+    <explanation lang="he">Blender מצפה ל-normal maps בסגנון OpenGL (Y+). במפות DirectX הירוק הפוך, ולכן שקעים נראים כבליטות עד שהופכים אותו.</explanation>
+  </question>
+  <question id="prog_blender_125" level="4">
+    <prompt lang="he">באפיית פרטים ממודל high-poly ל-low-poly עם Selected to Active, איזה מהם פעיל?</prompt>
+    <answer correct="false">מודל ה-high-poly</answer>
+    <answer correct="true">מודל ה-low-poly</answer>
+    <answer correct="false">זה שיש לו יותר UV</answer>
+    <answer correct="false">אובייקט cage שלישי</answer>
+    <explanation lang="he">בוחרים קודם את ה-high-poly ואז Shift ולחיצה על ה-low-poly כדי שיהיה פעיל. האפייה נכתבת לתמונה של האובייקט הפעיל.</explanation>
+  </question>
+  <question id="prog_blender_126" level="4">
+    <prompt lang="he">באפיית normal map חסרים כתמים במקומות שבהם ה-high-poly בולט החוצה. מה עוזר?</prompt>
+    <answer correct="false">להקטין את ה-margin של האפייה</answer>
+    <answer correct="true">להגדיל Extrusion או להשתמש ב-cage</answer>
+    <answer correct="false">לעבור ל-EEVEE</answer>
+    <answer correct="false">לאפות עם הרבה יותר samples ברינדור</answer>
+    <explanation lang="he">הקרניים יוצאות ממשטח ה-low-poly. Extrusion או cage מזיזים את נקודת ההתחלה החוצה כדי לפגוע גם בחלקים שבולטים.</explanation>
+  </question>
+  <question id="prog_blender_127" level="4">
+    <prompt lang="he">מה עושה Weighted Normal modifier למודלים קשיחים עם bevels?</prompt>
+    <answer correct="false">מוסיף מקטעים לכל bevel</answer>
+    <answer correct="false">הופך normals הפוכים</answer>
+    <answer correct="true">פאות גדולות נראות שטוחות</answer>
+    <answer correct="false">מוחק את ה-custom normals</answer>
+    <explanation lang="he">הוא משקלל את ה-normal בכל קודקוד לפי שטח הפאה, כך שפאות גדולות נשארות שטוחות וה-bevels הקטנים לוקחים את מעבר ההצללה.</explanation>
+  </question>
+  <question id="prog_blender_128" level="4">
+    <prompt lang="he">Booleans נותנים תוצאות שבורות. איזו תכונה צריכה להיות ל-mesh של שני האובייקטים?</prompt>
+    <answer correct="true">גאומטריה סגורה ו-manifold</answer>
+    <answer correct="false">רק פאות של משולשים, בלי quads</answer>
+    <answer correct="false">אותם חריצי חומר</answer>
+    <answer correct="false">אותה נקודת origin</answer>
+    <explanation lang="he">Booleans צריכים פנים וחוץ ברורים, ולכן חורים, צלעות בודדות ו-normals הפוכים מבלבלים אותם.</explanation>
+  </question>
+  <question id="prog_blender_129" level="4">
+    <prompt lang="he">איך מוצאים חורים וצלעות תועות שמקלקלים הדפסת תלת-ממד או Booleans?</prompt>
+    <answer correct="false">Select &gt; Select Random</answer>
+    <answer correct="false">Mesh &gt; Clean Up &gt; Limited Dissolve</answer>
+    <answer correct="false">Select &gt; Checker Deselect</answer>
+    <answer correct="true">Select All by Trait &gt; Non Manifold</answer>
+    <explanation lang="he">Non Manifold בוחר צלעות עם פחות או יותר משתי פאות, כמו שולי חורים, צלעות חשופות ופאות פנימיות.</explanation>
+  </question>
+  <question id="prog_blender_130" level="4">
+    <prompt lang="he">Bevel modifier נראה רחב יותר בצד אחד של קופסה מתוחה. מה כנראה מתקן?</prompt>
+    <answer correct="false">להוסיף עוד מקטעים</answer>
+    <answer correct="false">לחשב מחדש את ה-normals</answer>
+    <answer correct="true">להחיל את ה-scale עם Ctrl+A</answer>
+    <answer correct="false">לשנות את Limit Method ל-None</answer>
+    <explanation lang="he">modifiers עובדים במרחב המקומי, ולכן scale לא אחיד מותח את רוחב ה-bevel. החלת ה-scale מאזנת אותו.</explanation>
+  </question>
+  <question id="prog_blender_131" level="4">
+    <prompt lang="he">רוצים ששרשרת חוליות תעקוב אחרי מסלול. באיזה סדר צריכים להיות ה-modifiers?</prompt>
+    <answer correct="true">Array מעל Curve</answer>
+    <answer correct="false">Curve מעל Array</answer>
+    <answer correct="false">הסדר לא משנה</answer>
+    <answer correct="false">צריך להחיל קודם את Curve</answer>
+    <explanation lang="he">המחסנית רצה מלמעלה למטה: Array בונה קודם את כל השרשרת, ואז Curve מכופף את כל האורך לאורך המסלול.</explanation>
+  </question>
+  <question id="prog_blender_132" level="4">
+    <prompt lang="he">למה לבחור Multires ולא Dyntopo לפיסול שייאפה ל-low-poly?</prompt>
+    <answer correct="false">פיסול ב-Multires מהיר יותר</answer>
+    <answer correct="true">הוא שומר את mesh הבסיס וה-UV</answer>
+    <answer correct="false">הוא מוסיף פרטים רק איפה שצריך</answer>
+    <answer correct="false">ב-Dyntopo אי אפשר להשתמש בסימטריה</answer>
+    <explanation lang="he">Multires שומר את mesh הבסיס הנמוך עם ה-UV שלו ושומר את הפרטים ברמות שאפשר לרדת ביניהן. מושלם לאפייה.</explanation>
+  </question>
+  <question id="prog_blender_133" level="4">
+    <prompt lang="he">ל-EEVEE ב-Blender 4.2 ומעלה אין תיבת Bloom. איך מקבלים bloom?</prompt>
+    <answer correct="true">Glare node במצב Bloom</answer>
+    <answer correct="false">מגדילים את Emission Strength</answer>
+    <answer correct="false">מפעילים Screen Space Reflections</answer>
+    <answer correct="false">עוברים למנוע Workbench</answer>
+    <explanation lang="he">גרסה 4.2 הסירה את Bloom מ-EEVEE. מוסיפים ב-Compositor את Glare node במצב Bloom, שאפשר לראות גם ב-viewport.</explanation>
+  </question>
+  <question id="prog_blender_134" level="4">
+    <prompt lang="he">מאז Blender 4.0, איזה view transform הוא ברירת המחדל בקבצים חדשים?</prompt>
+    <answer correct="false">Filmic</answer>
+    <answer correct="false">Standard</answer>
+    <answer correct="false">Khronos PBR Neutral</answer>
+    <answer correct="true">AgX</answer>
+    <explanation lang="he">AgX החליף את Filmic כברירת מחדל בגרסה 4.0, והוא מטפל טוב יותר בצבעים בהירים ורוויים מאוד.</explanation>
+  </question>
+  <question id="prog_blender_135" level="4">
+    <prompt lang="he">איך מאירים סצנה בעזרת תמונת HDRI?</prompt>
+    <answer correct="false">טוענים אותה לאור Sun</answer>
+    <answer correct="false">מגדירים אותה כרקע של המצלמה</answer>
+    <answer correct="true">Environment Texture ב-World</answer>
+    <answer correct="false">שמים אותה על משטח עם Emission</answer>
+    <explanation lang="he">Environment Texture node ב-shader של ה-World עוטף את ה-HDRI סביב הסצנה ונותן גם אור וגם השתקפויות.</explanation>
+  </question>
+  <question id="prog_blender_136" level="4">
+    <prompt lang="he">כש-Node Wrangler פעיל, מה עושה Ctrl+Shift ולחיצה על shader node?</prompt>
+    <answer correct="true">מציג תצוגה מקדימה של הפלט שלו</answer>
+    <answer correct="false">מוחק אותו ואת החיבורים שלו</answer>
+    <answer correct="false">משתיק (mute) את ה-node</answer>
+    <answer correct="false">מקבץ אותו עם השכנים שלו</answer>
+    <explanation lang="he">Node Wrangler מחבר את הפלט של ה-node ל-Material Output, כך שאפשר לבדוק טקסטורה או מסכה אחת ב-viewport.</explanation>
+  </question>
+  <question id="prog_blender_137" level="4">
+    <prompt lang="he">מודל עם Mirror modifier מיוצא ל-glTF רק כחצי. מה הסיבה הסבירה?</prompt>
+    <answer correct="false">glTF לא שומר meshes משוקפים</answer>
+    <answer correct="false">כל ה-normals היו הפוכים</answer>
+    <answer correct="false">האפשרות Y Up הייתה כבויה</answer>
+    <answer correct="true">Apply Modifiers היה כבוי</answer>
+    <explanation lang="he">האפשרות Apply Modifiers במייצא glTF, שכבויה כברירת מחדל, כותבת את ה-mesh הסופי. בלעדיה מיוצא רק חצי הבסיס.</explanation>
+  </question>
+  <question id="prog_blender_138" level="4">
+    <prompt lang="he">Blender עובד עם Z למעלה ו-glTF עם Y למעלה. מה עושה האפשרות Y Up במייצא?</prompt>
+    <answer correct="false">מסובבת רק את המצלמה</answer>
+    <answer correct="true">ממירה את הצירים אוטומטית</answer>
+    <answer correct="false">הופכת את ה-normals</answer>
+    <answer correct="false">מגדילה את כל הסצנה פי 100</answer>
+    <explanation lang="he">האפשרות Y Up, שפעילה כברירת מחדל, ממירה קואורדינטות מ-Z למעלה ל-Y למעלה, כך שהמודלים עומדים ישר ב-three.js.</explanation>
+  </question>
+  <question id="prog_blender_139" level="4">
+    <prompt lang="he">איזו אפשרות בייצוא FBX מטמיעה את שינוי הצירים ב-mesh כדי למנוע סיבובים מוזרים ב-Unity?</prompt>
+    <answer correct="false">Apply Unit</answer>
+    <answer correct="false">Apply Scalings</answer>
+    <answer correct="false">Add Leaf Bones</answer>
+    <answer correct="true">Apply Transform</answer>
+    <explanation lang="he">Apply Transform כותב את המרת הצירים לתוך נתוני הקודקודים, כך שהאובייקטים מיובאים בלי סיבוב. היא מסומנת כניסיונית.</explanation>
+  </question>
+  <question id="prog_blender_140" level="4">
+    <prompt lang="he">איך Unity יכול לבנות LOD Group אוטומטית מקובץ FBX אחד?</prompt>
+    <answer correct="false">לשים כל LOD בסצנה נפרדת</answer>
+    <answer correct="true">שמות כמו Rock_LOD0, Rock_LOD1</answer>
+    <answer correct="false">להוסיף Decimate modifier לכל רמה</answer>
+    <answer correct="false">לייצא עם Apply Transform</answer>
+    <explanation lang="he">Unity מזהה את הסיומות _LOD0, _LOD1 וכן הלאה, כש-0 הוא המפורט ביותר, ויוצר LOD Group בזמן הייבוא.</explanation>
+  </question>
+  <question id="prog_blender_141" level="4">
+    <prompt lang="he">אביזר במשחק משתמש בשישה חומרים. למה לאחד אותם לאחד עם texture atlas?</prompt>
+    <answer correct="false">atlas מאפשר יותר פוליגונים</answer>
+    <answer correct="false">Unity מקבל רק חומר אחד לכל קובץ</answer>
+    <answer correct="true">פחות חומרים הם פחות draw calls</answer>
+    <answer correct="false">atlas מבטל את הצורך ב-UV</answer>
+    <explanation lang="he">כל חומר ב-mesh הוא בדרך כלל draw call נפרד. טקסטורת atlas אחת וחומר אחד מאפשרים למנוע לצייר הכול בבת אחת.</explanation>
+  </question>
+  <question id="prog_blender_142" level="4">
+    <prompt lang="he">שלד עם IK ו-constraints צריך לרוץ ב-Unity. מה צריך לעשות קודם?</prompt>
+    <answer correct="false">למחוק את ה-constraints ולייצא</answer>
+    <answer correct="false">לייצא כ-OBJ</answer>
+    <answer correct="true">לאפות את ה-action ל-keyframes</answer>
+    <answer correct="false">להמיר את העצמות ל-empties</answer>
+    <explanation lang="he">מנועים לא מריצים constraints של Blender, ולכן התנועה צריכה להפוך ל-keyframes רגילים: Bake Action, או האפייה במייצא, עושה זאת.</explanation>
+  </question>
+  <question id="prog_blender_143" level="4">
+    <prompt lang="he">ב-Action Editor, מה עושה Push Down עם ה-action הנוכחי?</prompt>
+    <answer correct="false">מוחק את ה-keyframes שלו</answer>
+    <answer correct="true">מעביר אותו לרצועת NLA</answer>
+    <answer correct="false">מעתיק אותו ללוח</answer>
+    <answer correct="false">מוריד כל ערך מפתח באחד</answer>
+    <explanation lang="he">Push Down הופך את ה-action לרצועה (strip) במסלול NLA ומשחרר את האובייקט ל-action חדש. אחר כך אפשר לשלב רצועות בשכבות.</explanation>
+  </question>
+  <question id="prog_blender_144" level="4">
+    <prompt lang="he">איזה F-Curve modifier גורם למחזור הליכה לחזור שוב ושוב ב-Graph Editor?</prompt>
+    <answer correct="false">Noise</answer>
+    <answer correct="false">Envelope</answer>
+    <answer correct="false">Stepped</answer>
+    <answer correct="true">Cycles</answer>
+    <explanation lang="he">Cycles modifier חוזר על טווח המפתחות לפניו ואחריו. Channel &gt; Extrapolation Mode &gt; Make Cyclic מוסיף אותו.</explanation>
+  </question>
+  <question id="prog_blender_145" level="4">
+    <prompt lang="he">לאיזה מבנה של glTF מיוצאים shape keys של Blender?</prompt>
+    <answer correct="false">אנימציות עצמות</answer>
+    <answer correct="true">Morph targets</answer>
+    <answer correct="false">צבעי קודקודים</answer>
+    <answer correct="false">meshes נפרדים</answer>
+    <explanation lang="he">shape keys מיוצאים כ-morph targets של glTF (ב-Unity הם נקראים blend shapes), ואנימציית ה-Value שלהם מיוצאת כמשקלים.</explanation>
+  </question>
+  <question id="prog_blender_146" level="4">
+    <prompt lang="he">איך מעמידים בתנוחה שלד של דמות שקושר מקובץ .blend אחר?</prompt>
+    <answer correct="true">Make Library Override</answer>
+    <answer correct="false">לעשות Append לשלד פעמיים</answer>
+    <answer correct="false">File &gt; Recover</answer>
+    <answer correct="false">לנתק את הספרייה (unlink)</answer>
+    <explanation lang="he">Library Override יוצר גרסה מקומית שאפשר לערוך מנתונים מקושרים, כך שאפשר להזיז את השלד ועדיין לקבל עדכונים מהספרייה.</explanation>
+  </question>
+  <question id="prog_blender_147" level="4">
+    <prompt lang="he">בנתיב קובץ ב-Blender, מה פירוש // בהתחלה?</prompt>
+    <answer correct="false">כונן רשת</answer>
+    <answer correct="false">התיקייה שבה Blender מותקן</answer>
+    <answer correct="false">תיקיית הבית של המשתמש</answer>
+    <answer correct="true">יחסי לקובץ ה-.blend</answer>
+    <explanation lang="he">נתיב שמתחיל ב-// יחסי לתיקייה של קובץ ה-.blend, כך שהפרויקט מוצא את הקבצים שלו גם אחרי שמעבירים אותו.</explanation>
+  </question>
+  <question id="prog_blender_148" level="4">
+    <prompt lang="he">למה חומר שלא בשימוש יכול להיעלם אחרי שמירה ופתיחה מחדש של הקובץ?</prompt>
+    <answer correct="false">Blender דוחס אותו</answer>
+    <answer correct="true">נתונים בלי משתמשים לא נשמרים</answer>
+    <answer correct="false">חומרים פגים אחרי שבוע</answer>
+    <answer correct="false">הוא הועבר ל-Asset Browser</answer>
+    <explanation lang="he">data-blocks בלי משתמשים מדולגים בשמירה. כפתור Fake User (המגן) שומר אותם.</explanation>
+  </question>
+  <question id="prog_blender_149" level="4">
+    <prompt lang="he">ב-Geometry Nodes, מה מסמן socket בצורת מעוין?</prompt>
+    <answer correct="true">ערך שמשתנה לכל אלמנט (field)</answer>
+    <answer correct="false">מקבל רק גאומטריה ושום דבר אחר</answer>
+    <answer correct="false">יציאה שאף אחד לא משתמש בה</answer>
+    <answer correct="false">מחזיק מספר שלם אחד</answer>
+    <explanation lang="he">מעוין מסמן field: ערך שיכול להיות שונה לכל נקודה, צלע או פאה, כמו Position, ומחושב על הגאומטריה.</explanation>
+  </question>
+  <question id="prog_blender_150" level="4">
+    <prompt lang="he">אחרי Instance on Points, הצומת Set Position לא מזיז את קודקודי הסלעים. למה?</prompt>
+    <answer correct="false">Set Position עובד רק על עקומות ונקודות</answer>
+    <answer correct="false">הסלעים צריכים קודם מפות UV</answer>
+    <answer correct="true">הם instances, צריך Realize Instances</answer>
+    <answer correct="false">נקודות לא יכולות לשמור מיקום</answer>
+    <explanation lang="he">instances חולקים mesh אחד ואפשר לשנות רק את הטרנספורמציה שלהם. Realize Instances הופך אותם לגאומטריה אמיתית שאפשר לערוך.</explanation>
+  </question>
+  <question id="prog_blender_151" level="4">
+    <prompt lang="he">סקריפט קורא ל-bpy.ops עשרת אלפים פעמים בלולאה והוא איטי מאוד. מה עדיף?</prompt>
+    <answer correct="false">להריץ אותו ב-Python Console במקום</answer>
+    <answer correct="true">לכתוב ישירות ל-bpy.data או ל-mesh</answer>
+    <answer correct="false">להריץ את הלולאה מכמה threads</answer>
+    <answer correct="false">להוסיף time.sleep() בין הקריאות</answer>
+    <explanation lang="he">כל קריאה לאופרטור בודקת context, מעדכנת את הסצנה ולפעמים שומרת undo. כתיבה ישירה לנתונים כמו mesh.vertices מהירה בהרבה.</explanation>
+  </question>
+  <question id="prog_blender_152" level="4">
+    <prompt lang="he">v.co של קודקוד ב-mesh הוא מקומי. איך מקבלים את המיקום שלו בעולם?</prompt>
+    <answer correct="false">v.co + obj.location</answer>
+    <answer correct="false">obj.location @ v.co</answer>
+    <answer correct="false">v.co * obj.scale</answer>
+    <answer correct="true">obj.matrix_world @ v.co</answer>
+    <explanation lang="he">matrix_world כולל מיקום, סיבוב, scale והורים, והכפלה עם @ ממירה קואורדינטות מקומיות למרחב העולם.</explanation>
+  </question>
+  <question id="prog_blender_153" level="4">
+    <prompt lang="he">bpy.context.active_object = obj מעלה שגיאה. מה קובע את האובייקט הפעיל?</prompt>
+    <answer correct="true">context.view_layer.objects.active = obj</answer>
+    <answer correct="false">context.scene.objects.active = obj</answer>
+    <answer correct="false">obj.select = True</answer>
+    <answer correct="false">obj.active_set(True)</answer>
+    <explanation lang="he">השדות של context הם לקריאה בלבד. האובייקט הפעיל שייך ל-view layer, ולכן קובעים את view_layer.objects.active.</explanation>
+  </question>
+  <question id="prog_blender_154" level="4">
+    <prompt lang="he">obj = bpy.data.objects.new('Box', mesh) רץ, אבל שום דבר לא מופיע. מה חסר?</prompt>
+    <answer correct="false">לקרוא ל-mesh.update()</answer>
+    <answer correct="true">לקשר את obj לאוסף (collection)</answer>
+    <answer correct="false">לקבוע את obj.hide_render = False</answer>
+    <answer correct="false">לשמור את הקובץ</answer>
+    <explanation lang="he">אובייקט חדש קיים רק ב-bpy.data עד שמקשרים אותו, למשל עם bpy.context.collection.objects.link(obj).</explanation>
+  </question>
+  <question id="prog_blender_155" level="4">
+    <prompt lang="he">מה צריכה execute() של Operator להחזיר כשהיא מצליחה?</prompt>
+    <answer correct="false">True</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">{'FINISHED'}</answer>
+    <answer correct="false">'OK'</answer>
+    <explanation lang="he">execute מחזירה set: את {'FINISHED'} בהצלחה או את {'CANCELLED'} כשלא נעשה כלום. אופרטורים מודאליים מחזירים {'RUNNING_MODAL'}.</explanation>
+  </question>
+  <question id="prog_blender_156" level="4">
+    <prompt lang="he">IK constraint על עצם האמה מכופף את כל עמוד השדרה. איזו הגדרה מגבילה אותו לזרוע?</prompt>
+    <answer correct="true">Chain Length</answer>
+    <answer correct="false">Iterations</answer>
+    <answer correct="false">Pole Angle</answer>
+    <answer correct="false">Weight Position</answer>
+    <explanation lang="he">Chain Length סופר עצמות כלפי מעלה מעצם ה-IK. ערך 0 פירושו כל ההורים, ו-2 כולל רק את האמה ואת הזרוע העליונה.</explanation>
+  </question>
+  <question id="prog_blender_157" level="4">
+    <prompt lang="he">ברגל עם IK, על מה שולט ה-Pole Target?</prompt>
+    <answer correct="false">כמה רחוק כף הרגל מגיעה</answer>
+    <answer correct="true">לאיזה כיוון הברך פונה</answer>
+    <answer correct="false">כמה עצמות מתכופפות</answer>
+    <answer correct="false">מהירות הפתרון</answer>
+    <explanation lang="he">ה-Pole Target קובע את המישור שבו השרשרת מתכופפת, ולכן מטרה מול הברך שומרת אותה פונה קדימה.</explanation>
+  </question>
+  <question id="prog_blender_158" level="4">
+    <prompt lang="he">מה OBJ לא יכול לשמור, ש-FBX ו-glTF כן שומרים?</prompt>
+    <answer correct="true">שלדים ואנימציית skin</answer>
+    <answer correct="false">קואורדינטות UV</answer>
+    <answer correct="false">normals של קודקודים</answer>
+    <answer correct="false">פוליגונים עם יותר מארבע צלעות</answer>
+    <explanation lang="he">OBJ הוא גאומטריה סטטית עם UV, normals וחומרי .mtl. אין בו עצמות, משקלי skin או אנימציה.</explanation>
+  </question>
+  <question id="prog_blender_159" level="4">
+    <prompt lang="he">ב-Cycles, איך מרנדרים רק את הצל שאובייקט ממוחשב מטיל על רצפה מצולמת?</prompt>
+    <answer correct="true">להגדיר את הרצפה כ-Shadow Catcher</answer>
+    <answer correct="false">להגדיר את הרצפה כ-Holdout</answer>
+    <answer correct="false">להסתיר את הרצפה ברינדור</answer>
+    <answer correct="false">לתת לרצפה shader מסוג Emission חזק</answer>
+    <explanation lang="he">Object &gt; Visibility &gt; Shadow Catcher הופך משטח לבלתי נראה חוץ מהצללים והאור שהוא מקבל, מוכן לשילוב בצילום.</explanation>
+  </question>
+  <question id="prog_blender_160" level="4">
+    <prompt lang="he">טקסטורה של 2048 פיקסלים מכסה קיר ברוחב 4 מטרים. מהי צפיפות הטקסלים?</prompt>
+    <answer correct="false">2048 px/m</answer>
+    <answer correct="false">1024 px/m</answer>
+    <answer correct="false">8192 px/m</answer>
+    <answer correct="true">512 px/m</answer>
+    <explanation lang="he">צפיפות טקסלים היא פיקסלים חלקי מטרים: 2048 חלקי 4 הם 512 px/m. קיר של 2 מטרים היה מקבל 1024 px/m.</explanation>
+  </question>
+  <question id="prog_blender_161" level="5">
+    <prompt lang="he">ב-Blender 4.1 ומעלה, מה עושה K ב-Object Mode בתוך ה-3D Viewport?</prompt>
+    <answer correct="false">מפעיל את כלי ה-Knife</answer>
+    <answer correct="true">מכניס מפתחות דרך תפריט Keying Set</answer>
+    <answer correct="false">מוחק את כל ה-keyframes של האובייקטים</answer>
+    <answer correct="false">מפעיל או מכבה Auto Keying</answer>
+    <explanation lang="he">מאז 4.1 המקש I שומר את ערוצי ברירת המחדל מ-Preferences בלי תפריט, ו-K פותח תפריט להכנסת מפתחות לפי Keying Set.</explanation>
+  </question>
+  <question id="prog_blender_162" level="5">
+    <prompt lang="he">ב-Blender 4.0, מה החליף את ה-bone layers ואת ה-bone groups של השלד?</prompt>
+    <answer correct="false">Vertex groups</answer>
+    <answer correct="false">Scene collections</answer>
+    <answer correct="false">Bone constraints</answer>
+    <answer correct="true">Bone collections</answer>
+    <explanation lang="he">גרסה 4.0 הוסיפה Bone Collections בעלי שם, שאפשר לקנן, להסתיר או לבודד, במקום 32 שכבות העצמות הקבועות.</explanation>
+  </question>
+  <question id="prog_blender_163" level="5">
+    <prompt lang="he">מאז Blender 4.4, איך action אחד יכול להנפיש גם אובייקט וגם את החומר שלו?</prompt>
+    <answer correct="false">עם meta strip ב-NLA</answer>
+    <answer correct="false">עם שני linked duplicates</answer>
+    <answer correct="true">עם action slot נפרד לכל אחד</answer>
+    <answer correct="false">עם driver שמחובר לצבע של החומר</answer>
+    <explanation lang="he">גרסה 4.4 הוסיפה slotted actions: ב-action יש slots נפרדים, וכל data-block מונפש בוחר את ה-action וה-slot שלו.</explanation>
+  </question>
+  <question id="prog_blender_164" level="5">
+    <prompt lang="he">מאז Blender 4.2, איפה אפשר לייצא מחדש קבוצת אובייקטים ל-glTF בלחיצה אחת?</prompt>
+    <answer correct="true">Collection Properties &gt; Exporters</answer>
+    <answer correct="false">File &gt; Export &gt; Batch</answer>
+    <answer correct="false">Preferences &gt; File Paths &gt; Export</answer>
+    <answer correct="false">ב-Asset Browser</answer>
+    <explanation lang="he">גרסה 4.2 הוסיפה exporters לאוספים: ההגדרות נשמרות על האוסף, וכפתור אחד מייצא אותו שוב עם אותן אפשרויות.</explanation>
+  </question>
+  <question id="prog_blender_165" level="5">
+    <prompt lang="he">מאז Blender 4.2, איזה קובץ מתאר add-on שנארז כ-extension?</prompt>
+    <answer correct="false">setup.py</answer>
+    <answer correct="true">blender_manifest.toml</answer>
+    <answer correct="false">addon.json</answer>
+    <answer correct="false">pyproject.toml</answer>
+    <explanation lang="he">extensions כוללות blender_manifest.toml עם מזהה, גרסה, רישיון והרשאות, במקום המילון bl_info של add-ons ישנים.</explanation>
+  </question>
+  <question id="prog_blender_166" level="5">
+    <prompt lang="he">גרסה 4.0 של Blender הסירה את האפשרות להעביר dict של context ל-bpy.ops. מה בא במקומה?</prompt>
+    <answer correct="true">with context.temp_override(...):</answer>
+    <answer correct="false">bpy.ops.override(...)</answer>
+    <answer correct="false">context.copy() לבדו</answer>
+    <answer correct="false">bpy.ops.call(ctx, ...)</answer>
+    <explanation lang="he">עוטפים את הקריאה לאופרטור בבלוק with context.temp_override(area=..., active_object=...) כדי לשנות את מה שהוא רואה.</explanation>
+  </question>
+  <question id="prog_blender_167" level="5">
+    <prompt lang="he">הפקודה blender -b scene.blend -a -o //out/frame מתעלמת מנתיב הפלט. איזה סדר עובד?</prompt>
+    <answer correct="false">blender -a -b scene.blend -o //out/frame</answer>
+    <answer correct="false">blender -o //out/frame -a -b scene.blend</answer>
+    <answer correct="true">blender -b scene.blend -o //out/frame -a</answer>
+    <answer correct="false">blender scene.blend -a -b -o //out/frame</answer>
+    <explanation lang="he">הארגומנטים מעובדים משמאל לימין, ורינדור האנימציה מתחיל מיד כשמגיעים אליו. לכן נתיב הפלט צריך לבוא לפניו, אחרי טעינת הקובץ.</explanation>
+  </question>
+  <question id="prog_blender_168" level="5">
+    <prompt lang="he">איזו קריאה נותנת BMesh שאפשר לערוך בזמן שהאובייקט ב-Edit Mode?</prompt>
+    <answer correct="true">bmesh.from_edit_mesh(obj.data)</answer>
+    <answer correct="false">bmesh.new(obj.data)</answer>
+    <answer correct="false">obj.data.to_bmesh()</answer>
+    <answer correct="false">bmesh.ops.edit_mesh(obj.data)</answer>
+    <explanation lang="he">bmesh.from_edit_mesh עוטף את ה-mesh של Edit Mode. אחרי השינויים קוראים ל-bmesh.update_edit_mesh(obj.data) כדי לרענן את התצוגה.</explanation>
+  </question>
+  <question id="prog_blender_169" level="5">
+    <prompt lang="he">ב-Edit Mode הוזזו קודקודים, אבל obj.data.vertices עדיין מחזיק את המיקומים הישנים. למה?</prompt>
+    <answer correct="false">מחסנית ה-undo מלאה</answer>
+    <answer correct="false">Python שומר את כל נתוני ה-mesh במטמון</answer>
+    <answer correct="false">הקודקודים הם לקריאה בלבד</answer>
+    <answer correct="true">נתוני Edit Mode נכתבים ביציאה ממנו</answer>
+    <explanation lang="he">Edit Mode עובד על BMesh נפרד. הוא נכתב ל-obj.data ביציאה מ-Edit Mode או בקריאה ל-obj.update_from_editmode().</explanation>
+  </question>
+  <question id="prog_blender_170" level="5">
+    <prompt lang="he">איך סקריפט קורא mesh עם כל ה-modifiers מוחלים, בלי להחיל אותם באמת?</prompt>
+    <answer correct="false">obj.data.copy()</answer>
+    <answer correct="false">obj.modifiers.apply_all()</answer>
+    <answer correct="true">obj.evaluated_get(depsgraph).to_mesh()</answer>
+    <answer correct="false">bpy.data.meshes.evaluate(obj)</answer>
+    <explanation lang="he">מקבלים depsgraph עם context.evaluated_depsgraph_get(), ו-to_mesh() של האובייקט המחושב מחזיר את הגאומטריה הסופית.</explanation>
+  </question>
+  <question id="prog_blender_171" level="5">
+    <prompt lang="he">handler של frame_change_post מפסיק לרוץ אחרי File &gt; Open. מה ישמור אותו?</prompt>
+    <answer correct="false">לרשום אותו פעמיים</answer>
+    <answer correct="false">לשמור אותו ב-bpy.data.texts</answer>
+    <answer correct="false">לקרוא לו מתוך draw()</answer>
+    <answer correct="true">ה-decorator בשם @persistent</answer>
+    <explanation lang="he">handlers נמחקים כשקובץ נטען, אלא אם מסמנים אותם עם @bpy.app.handlers.persistent.</explanation>
+  </question>
+  <question id="prog_blender_172" level="5">
+    <prompt lang="he">שינוי obj.name בתוך draw() של Panel מעלה שגיאה. למה?</prompt>
+    <answer correct="false">Panels לא יכולים לקרוא אובייקטים</answer>
+    <answer correct="false">אפשר לשנות שמות רק ב-invoke()</answer>
+    <answer correct="true">אסור ל-draw() לכתוב לנתוני ID</answer>
+    <answer correct="false">obj.name הוא תמיד לקריאה בלבד</answer>
+    <explanation lang="he">draw() רץ בכל ציור מחדש בהקשר מוגבל. משנים נתונים באופרטור או ב-callback של update במאפיין.</explanation>
+  </question>
+  <question id="prog_blender_173" level="5">
+    <prompt lang="he">איך נראה כל פריט ברשימת items של EnumProperty?</prompt>
+    <answer correct="true">(identifier, name, description)</answer>
+    <answer correct="false">{name: value}</answer>
+    <answer correct="false">מחרוזת אחת</answer>
+    <answer correct="false">(index, value)</answer>
+    <explanation lang="he">פריטים הם tuples כמו ('CUBE', 'Cube', 'Add a cube'), ואפשר להוסיף אחריהם אייקון ומספר.</explanation>
+  </question>
+  <question id="prog_blender_174" level="5">
+    <prompt lang="he">מה יוצר bpy.data.objects.new('Ctrl', None)?</prompt>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="false">אובייקט mesh ריק מקודקודים</answer>
+    <answer correct="false">מצלמה</answer>
+    <answer correct="true">אובייקט מסוג Empty</answer>
+    <explanation lang="he">העברת None בתור data יוצרת Empty, שיש לו רק טרנספורמציה. מקשרים אותו לאוסף כדי לראות אותו.</explanation>
+  </question>
+  <question id="prog_blender_175" level="5">
+    <prompt lang="he">למה לבצע triangulate למודל low-poly לפני אפיית ה-normal map שלו למשחק?</prompt>
+    <answer correct="false">Cycles אופה רק meshes של משולשים</answer>
+    <answer correct="true">כדי שהמנוע יחלק quads באותו אופן</answer>
+    <answer correct="false">normal maps דורשים איי UV ריבועיים</answer>
+    <answer correct="false">למשולשים לא צריך נתוני tangent</answer>
+    <explanation lang="he">normals ב-tangent space תלויים באופן חלוקת ה-quads. אפייה ורינדור על אותם משולשים (MikkTSpace) מונעים תפרי הצללה.</explanation>
+  </question>
+  <question id="prog_blender_176" level="5">
+    <prompt lang="he">בטקסטורת ORM ארוזה של glTF, באיזה ערוץ נמצא ה-roughness?</prompt>
+    <answer correct="false">אדום (R)</answer>
+    <answer correct="true">ירוק (G)</answer>
+    <answer correct="false">כחול (B)</answer>
+    <answer correct="false">אלפא (A)</answer>
+    <explanation lang="he">glTF קורא occlusion מערוץ R, את ה-roughness מ-G ואת ה-metallic מ-B, כך שתמונה אחת נושאת את שלושתם.</explanation>
+  </question>
+  <question id="prog_blender_177" level="5">
+    <prompt lang="he">איך מייצא ה-glTF של Blender מוצא מפת ambient occlusion אפויה לייצוא?</prompt>
+    <answer correct="false">מערוץ האלפא של ה-Base Color בחומר</answer>
+    <answer correct="false">מ-AO pass ב-View Layer</answer>
+    <answer correct="true">מ-node group בשם glTF Material Output</answer>
+    <answer correct="false">מהגדרות ה-World של הסצנה</answer>
+    <explanation lang="he">המייצא מחפש node group בשם glTF Material Output עם כניסת Occlusion. Blender עצמו לא משתמש בה ברינדור.</explanation>
+  </question>
+  <question id="prog_blender_178" level="5">
+    <prompt lang="he">לשלד מ-Blender יש ב-Unity עצמות '_end' נוספות בקצה כל שרשרת. איזו אפשרות FBX מוסיפה אותן?</prompt>
+    <answer correct="true">Add Leaf Bones</answer>
+    <answer correct="false">Only Deform Bones</answer>
+    <answer correct="false">Primary Bone Axis</answer>
+    <answer correct="false">Bake Animation</answer>
+    <explanation lang="he">Add Leaf Bones, שפעילה כברירת מחדל, מוסיפה עצם קצה לכל שרשרת כדי לשמור את אורכה. בשלדים למשחקים מכבים אותה.</explanation>
+  </question>
+  <question id="prog_blender_179" level="5">
+    <prompt lang="he">בשלד יש עצמות שליטה רבות שלא מזיזות קודקודים. איזו אפשרות FBX משמיטה אותן?</prompt>
+    <answer correct="false">Add Leaf Bones</answer>
+    <answer correct="false">Key All Bones</answer>
+    <answer correct="true">Only Deform Bones</answer>
+    <answer correct="false">Force Connect Children</answer>
+    <explanation lang="he">Only Deform Bones כותב רק עצמות עם Deform מופעל (ואת ההורים שהן צריכות), כך שעצמות שליטה ועזרי IK לא מיוצאים.</explanation>
+  </question>
+  <question id="prog_blender_180" level="5">
+    <prompt lang="he">באילו צירי Up ו-Forward מייצא ה-FBX של Blender משתמש כברירת מחדל?</prompt>
+    <answer correct="false">Z Up, Y Forward</answer>
+    <answer correct="false">Y Up, Z Forward</answer>
+    <answer correct="false">Z Up, X Forward</answer>
+    <answer correct="true">Y Up, -Z Forward</answer>
+    <explanation lang="he">ברירת המחדל, Up של Y ו-Forward של מינוס Z, מתאימה למוסכמת Y למעלה של Unity ורוב התוכנות. Blender עצמו עובד עם Z למעלה.</explanation>
+  </question>
+  <question id="prog_blender_181" level="5">
+    <prompt lang="he">מופיעה ההודעה 'Bone Heat Weighting: failed to find solution'. מה בדרך כלל מתקן?</prompt>
+    <answer correct="false">הוספת עוד עצמות</answer>
+    <answer correct="false">הפעלת X-Axis Mirror בעריכת השלד</answer>
+    <answer correct="false">מעבר ל-Cycles</answer>
+    <answer correct="true">ניקוי ה-mesh ומיזוג כפילויות</answer>
+    <explanation lang="he">חישוב המשקלים נכשל על קודקודים כפולים, על חלקים חופפים או לא manifold ועל גדלים זעירים. מנקים את ה-mesh ומחילים scale.</explanation>
+  </question>
+  <question id="prog_blender_182" level="5">
+    <prompt lang="he">עקומות סיבוב קופצות ב-360° והעצם מסתחררת בין המפתחות. מה מתקן?</prompt>
+    <answer correct="true">Discontinuity (Euler) Filter</answer>
+    <answer correct="false">Clean Channels</answer>
+    <answer correct="false">Bake Sound to F-Curves</answer>
+    <answer correct="false">Sample Keyframes</answer>
+    <explanation lang="he">Channel &gt; Discontinuity (Euler) Filter מוסיף או מוריד סיבובים שלמים בין מפתחות, כך שעקומות Euler נשארות רציפות.</explanation>
+  </question>
+  <question id="prog_blender_183" level="5">
+    <prompt lang="he">איפה יכול Multiresolution modifier לשבת במחסנית?</prompt>
+    <answer correct="false">בכל מקום במחסנית</answer>
+    <answer correct="true">לפני כל modifier מסוג Generate</answer>
+    <answer correct="false">רק מתחת ל-Subdivision Surface במחסנית</answer>
+    <answer correct="false">רק בתחתית המחסנית</answer>
+    <explanation lang="he">Multires לא יכול לבוא אחרי modifiers שמשנים גאומטריה, כמו אלה מסוג Generate. modifiers של עיוות אחריו פועלים על הרמות שלו.</explanation>
+  </question>
+  <question id="prog_blender_184" level="5">
+    <prompt lang="he">איזו יכולת ב-Geometry Nodes מאפשרת לכל פריים להמשיך מהתוצאה של הפריים הקודם?</prompt>
+    <answer correct="false">Repeat Zone</answer>
+    <answer correct="true">Simulation Zone</answer>
+    <answer correct="false">Bake node</answer>
+    <answer correct="false">Capture Attribute</answer>
+    <explanation lang="he">Simulation Zone מעביר את המצב שלו מפריים לפריים, וכך בונים אפקטים של חלקיקים או של גדילה.</explanation>
+  </question>
+  <question id="prog_blender_185" level="5">
+    <prompt lang="he">קובץ GLB שיוצא עם דחיסת Draco לא נטען ב-three.js. מה חסר?</prompt>
+    <answer correct="false">גיבוי עם OBJLoader</answer>
+    <answer correct="true">DRACOLoader שמוגדר ב-GLTFLoader</answer>
+    <answer correct="false">KTX2Loader שמוגדר ב-GLTFLoader</answer>
+    <answer correct="false">קובץ ה-.bin</answer>
+    <explanation lang="he">meshes של Draco צריכים מפענח: יוצרים DRACOLoader, מפנים אותו לקובצי המפענח ומעבירים אותו ל-GLTFLoader.setDRACOLoader.</explanation>
+  </question>
+  <question id="prog_blender_186" level="5">
+    <prompt lang="he">באפיית normal map, איפה צריכות להיות הצלעות הקשות (sharp) של מודל low-poly?</prompt>
+    <answer correct="false">רק על quads</answer>
+    <answer correct="false">רחוק מכל תפר UV</answer>
+    <answer correct="false">בתוך אי UV אחד</answer>
+    <answer correct="true">על תפרי UV</answer>
+    <explanation lang="he">צלע קשה מפצלת את ה-normals, והמפה האפויה משתנה שם בחדות. תפר UV נותן לה מרווח ומונע קו גלוי.</explanation>
+  </question>
+  <question id="prog_blender_187" level="5">
+    <prompt lang="he">היכן Blender שומר custom split normals?</prompt>
+    <answer correct="true">לכל פינת פאה</answer>
+    <answer correct="false">לכל קודקוד</answer>
+    <answer correct="false">לכל צלע</answer>
+    <answer correct="false">לכל אובייקט שלם</answer>
+    <explanation lang="he">custom normals נשמרים על פינות הפאות, כך שלקודקוד אחד יכול להיות normal שונה בכל פאה שמשתמשת בו.</explanation>
+  </question>
+  <question id="prog_blender_188" level="5">
+    <prompt lang="he">ב-API של mesh ב-Blender, מהו פריט ב-mesh.loops?</prompt>
+    <answer correct="false">טבעת סגורה של צלעות</answer>
+    <answer correct="false">edge loop שנבחר בממשק</answer>
+    <answer correct="true">פינה אחת של פאה</answer>
+    <answer correct="false">מחזור של keyframes חוזרים</answer>
+    <explanation lang="he">כל polygon מפרט את הפינות שלו ב-mesh.loops. כל loop מצביע על קודקוד אחד ועל צלע אחת, ו-UV נשמרים לכל loop.</explanation>
+  </question>
+  <question id="prog_blender_189" level="5">
+    <prompt lang="he">במה תיבת Exclude של אוסף שונה מהסתרה עם אייקון העין?</prompt>
+    <answer correct="true">היא מוציאה אותו מה-view layer</answer>
+    <answer correct="false">היא מסתירה אותו רק ברינדור</answer>
+    <answer correct="false">היא מוחקת את האובייקטים שבו</answer>
+    <answer correct="false">היא פועלת בדיוק כמו העין</answer>
+    <explanation lang="he">אוסף מוחרג לא מחושב בכלל. העין רק מסתירה אובייקטים ב-viewport, והם עדיין מחושבים.</explanation>
+  </question>
+  <question id="prog_blender_190" level="5">
+    <prompt lang="he">ב-Python Console של Blender, מה הם C ו-D?</prompt>
+    <answer correct="false">פונקציות עזר להעתקה ומחיקה</answer>
+    <answer correct="true">bpy.context ו-bpy.data</answer>
+    <answer correct="false">bpy.ops ו-bpy.types</answer>
+    <answer correct="false">הקובייה והנתונים שלה</answer>
+    <explanation lang="he">הקונסולה מגדירה מראש C = bpy.context ו-D = bpy.data, ולכן C.object או D.materials חוסכים הקלדה.</explanation>
+  </question>
+  <question id="prog_blender_191" level="5">
+    <prompt lang="he">בלי 'UNDO' ב-bl_options של אופרטור, מה קורה אחרי שהוא רץ?</prompt>
+    <answer correct="false">אי אפשר להריץ אותו פעם שנייה</answer>
+    <answer correct="false">הוא לא מופיע יותר בחיפוש F3</answer>
+    <answer correct="false">הוא תמיד רץ ברקע</answer>
+    <answer correct="true">אין לו צעד undo משלו</answer>
+    <explanation lang="he">bl_options = {'REGISTER', 'UNDO'} שומר צעד undo ומאפשר את לוח Adjust Last Operation עבור המאפיינים שלו.</explanation>
+  </question>
+  <question id="prog_blender_192" level="5">
+    <prompt lang="he">ל-Panel בסרגל הצד N של ה-3D Viewport, באיזה bl_region_type משתמשים?</prompt>
+    <answer correct="true">'UI'</answer>
+    <answer correct="false">'TOOLS'</answer>
+    <answer correct="false">'WINDOW'</answer>
+    <answer correct="false">'HEADER'</answer>
+    <explanation lang="he">bl_space_type של 'VIEW_3D' יחד עם bl_region_type של 'UI' שמים אותו בסרגל הצד, ו-bl_category קובע את שם הלשונית.</explanation>
+  </question>
+  <question id="prog_blender_193" level="5">
+    <prompt lang="he">סיבוב Euler של עצם נתקע כששני צירים מתיישרים. איזה מצב סיבוב מונע את זה?</prompt>
+    <answer correct="false">XYZ Euler</answer>
+    <answer correct="false">ZYX Euler</answer>
+    <answer correct="true">Quaternion (WXYZ)</answer>
+    <answer correct="false">YXZ Euler</answer>
+    <explanation lang="he">כל סדר Euler עלול להינעל (gimbal lock) כשהציר האמצעי מסתובב ב-90°. קווטרניונים, ברירת המחדל לעצמות ב-Blender, לא.</explanation>
+  </question>
+  <question id="prog_blender_194" level="5">
+    <prompt lang="he">המשקלים הועתקו מ-mesh אחר, אבל העצמות לא מזיזות אותו. מה חייב להתאים?</prompt>
+    <answer correct="false">שמות חריצי החומר</answer>
+    <answer correct="true">שמות קבוצות הקודקודים והעצמות</answer>
+    <answer correct="false">השמות של מפות ה-UV בשני המודלים</answer>
+    <answer correct="false">שמות האובייקט והשלד</answer>
+    <explanation lang="he">Armature modifier מחבר כל קבוצת קודקודים לעצם עם אותו שם בדיוק. שגיאת כתיב פירושה שהחלק הזה לא יזוז.</explanation>
+  </question>
+  <question id="prog_blender_195" level="5">
+    <prompt lang="he">עם התוסף המובנה Rigify, מה עושים אחרי שמתאימים metarig לדמות?</prompt>
+    <answer correct="false">מחילים את כל ה-modifiers שלו</answer>
+    <answer correct="false">מחילים את כל ה-constraints של העצמות</answer>
+    <answer correct="false">מייצאים אותו ל-FBX מיד</answer>
+    <answer correct="true">מייצרים ממנו את השלד הסופי (Generate)</answer>
+    <explanation lang="he">ה-metarig של Rigify הוא שלד הנחיה פשוט, ו-Generate Rig בונה ממנו שלד שליטה מלא עם מתגי IK/FK.</explanation>
+  </question>
+  <question id="prog_blender_196" level="5">
+    <prompt lang="he">כברירת מחדל, כמה השפעות של עצמות לכל קודקוד מייצא ה-glTF שומר?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">ללא הגבלה</answer>
+    <explanation lang="he">מנועי זמן אמת מצפים בדרך כלל ל-4 משקלים לכל קודקוד, ולכן השאר נזרקים. אפשר לבקש מהמייצא לכלול את כולם.</explanation>
+  </question>
+  <question id="prog_blender_197" level="5">
+    <prompt lang="he">חומר משתמש בטקסטורה מסוג .tga. מה עושה איתה מייצא ה-glTF?</prompt>
+    <answer correct="false">מכשיל את הייצוא</answer>
+    <answer correct="false">מטמיע את ה-.tga כמו שהוא</answer>
+    <answer correct="false">משמיט את הטקסטורה</answer>
+    <answer correct="true">ממיר אותה ל-PNG או JPEG</answer>
+    <explanation lang="he">glTF הבסיסי מאפשר רק תמונות PNG ו-JPEG, ולכן המייצא ממיר פורמטים אחרים, מה שמאט את הייצוא.</explanation>
+  </question>
+  <question id="prog_blender_198" level="5">
+    <prompt lang="he">Auto Run Python Scripts כבוי. איזה driver עדיין עובד?</prompt>
+    <answer correct="true">ביטוי פשוט כמו frame / 10</answer>
+    <answer correct="false">driver שקורא לפונקציית Python מותאמת</answer>
+    <answer correct="false">driver שמשתמש ב-import math</answer>
+    <answer correct="false">driver שקורא מ-text block</answer>
+    <explanation lang="he">ביטויים פשוטים (חשבון על משתנים, frame, sin וכדומה) רצים במעריך הפנימי של Blender בלי Python, ולכן הם בטוחים.</explanation>
+  </question>
+  <question id="prog_blender_199" level="5">
+    <prompt lang="he">Unity עובד עם Y למעלה ומערכת יד שמאל. מה Blender?</prompt>
+    <answer correct="true">Z למעלה, מערכת יד ימין</answer>
+    <answer correct="false">Y למעלה, מערכת יד שמאל</answer>
+    <answer correct="false">Z למעלה, מערכת יד שמאל</answer>
+    <answer correct="false">Y למעלה, מערכת יד ימין</answer>
+    <explanation lang="he">Blender עובד עם Z למעלה ומערכת יד ימין, ו-Unity עם Y למעלה ויד שמאל. הגדרות הצירים במייצא FBX ממירות ביניהם.</explanation>
+  </question>
+  <question id="prog_blender_200" level="5">
+    <prompt lang="he">לאילו שתי פונקציות Blender קורא כשמפעילים ומכבים add-on?</prompt>
+    <answer correct="false">start() ו-stop()</answer>
+    <answer correct="true">register() ו-unregister()</answer>
+    <answer correct="false">init() ו-exit()</answer>
+    <answer correct="false">load() ו-unload()</answer>
+    <explanation lang="he">הפעלה קוראת ל-register() של המודול, שבדרך כלל קורא ל-bpy.utils.register_class, וכיבוי קורא ל-unregister().</explanation>
+  </question>
+</question-bank>

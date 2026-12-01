@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="en">
+  <question id="sci_math_paradoxes_001" level="1">
+    <prompt lang="en">In the classic Monty Hall problem, what is behind the three doors?</prompt>
+    <answer correct="false">Two cars and one goat</answer>
+    <answer correct="false">Three cars of different value</answer>
+    <answer correct="true">One car and two goats</answer>
+    <answer correct="false">Three goats and no car</answer>
+    <explanation lang="en">One door hides a car and two hide goats. The player picks a door, then the host opens one of the other two to show a goat.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_002" level="1">
+    <prompt lang="en">In the Monty Hall problem, what is the chance that the first door picked hides the car?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/4</answer>
+    <explanation lang="en">There are three doors and one car, and the first pick is a blind guess, so it is right 1/3 of the time.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_003" level="1">
+    <prompt lang="en">A fair coin lands heads 5 times in a row. What is the chance of heads on the next flip?</prompt>
+    <answer correct="true">1/2</answer>
+    <answer correct="false">Less than 1/2</answer>
+    <answer correct="false">More than 1/2</answer>
+    <answer correct="false">1/32</answer>
+    <explanation lang="en">Each flip of a fair coin is independent. The coin has no memory, so heads stays at 1/2 no matter what came before.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_004" level="1">
+    <prompt lang="en">What is the mistaken belief that tails is 'due' after a long run of heads called?</prompt>
+    <answer correct="false">The sunk cost fallacy</answer>
+    <answer correct="false">The base rate fallacy</answer>
+    <answer correct="false">Survivorship bias</answer>
+    <answer correct="true">The gambler's fallacy</answer>
+    <explanation lang="en">The gambler's fallacy treats independent events as if they must even out soon. A fair coin is never 'due' for either side.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_005" level="1">
+    <prompt lang="en">In a fair lottery, which ticket is likelier to win: 1, 2, 3, 4, 5, 6 or 3, 11, 19, 24, 37, 42?</prompt>
+    <answer correct="false">1, 2, 3, 4, 5, 6</answer>
+    <answer correct="true">Both have the same chance</answer>
+    <answer correct="false">3, 11, 19, 24, 37, 42</answer>
+    <answer correct="false">It depends on the lottery machine</answer>
+    <explanation lang="en">Every specific combination has exactly the same chance. 1 to 6 only looks special to people; the draw does not care.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_006" level="1">
+    <prompt lang="en">A fair coin is flipped 6 times. Which exact sequence is more likely: HHHHHH or HTTHTH?</prompt>
+    <answer correct="false">HHHHHH</answer>
+    <answer correct="false">HTTHTH</answer>
+    <answer correct="false">It depends on the first flip</answer>
+    <answer correct="true">They are equally likely</answer>
+    <explanation lang="en">Each exact sequence of 6 fair flips has probability (1/2)^6 = 1/64. HTTHTH only looks more random to the eye.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_007" level="1">
+    <prompt lang="en">Is 0.999... (with the 9s going on forever) equal to 1?</prompt>
+    <answer correct="false">No, it is just below 1</answer>
+    <answer correct="false">No, it only gets close to 1</answer>
+    <answer correct="true">Yes, exactly</answer>
+    <answer correct="false">Only after rounding</answer>
+    <explanation lang="en">1/3 = 0.333..., and three times that is 0.999... = 1. No real number fits between them, so they are the same number.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_008" level="1">
+    <prompt lang="en">Is there a largest whole number?</prompt>
+    <answer correct="true">No, n + 1 is always bigger</answer>
+    <answer correct="false">Yes, a googolplex</answer>
+    <answer correct="false">Yes, but nobody knows it</answer>
+    <answer correct="false">Yes, infinity</answer>
+    <explanation lang="en">For any whole number n, n + 1 is bigger, so the whole numbers never end. Infinity is not itself a whole number.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_009" level="1">
+    <prompt lang="en">Is there a smallest positive fraction?</prompt>
+    <answer correct="false">Yes, one millionth</answer>
+    <answer correct="false">Yes, but it is too small to write down</answer>
+    <answer correct="true">No, half of it is always smaller</answer>
+    <answer correct="false">Yes, zero</answer>
+    <explanation lang="en">Half of any positive fraction is still positive and smaller, so there is no smallest one. Zero is not positive.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_010" level="1">
+    <prompt lang="en">Are there more counting numbers (1, 2, 3, ...) than even numbers (2, 4, 6, ...)?</prompt>
+    <answer correct="false">Yes, twice as many</answer>
+    <answer correct="false">Yes, exactly one more</answer>
+    <answer correct="false">No, there are more even numbers</answer>
+    <answer correct="true">No, both sets are the same size</answer>
+    <explanation lang="en">Pair each n with 2n: 1↔2, 2↔4, 3↔6, and so on. Every number gets exactly one partner, so the two infinite sets are the same size.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_011" level="1">
+    <prompt lang="en">What is 1/2 + 1/4 + 1/8 + 1/16 + ..., with the terms going on forever?</prompt>
+    <answer correct="false">Infinity</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">It has no value</answer>
+    <explanation lang="en">Each term covers half of what is left on the way to 1. The partial sums get as close to 1 as we like, so the sum is exactly 1.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_012" level="1">
+    <prompt lang="en">About how many people are needed for a better than 50% chance that two share a birthday?</prompt>
+    <answer correct="true">23</answer>
+    <answer correct="false">183</answer>
+    <answer correct="false">365</answer>
+    <answer correct="false">57</answer>
+    <explanation lang="en">With 365 equally likely birthdays, 23 people already give a 50.7% chance, because every pair of people is a possible match.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_013" level="1">
+    <prompt lang="en">The infinite monkey theorem says a monkey hitting keys at random forever will almost surely...</prompt>
+    <answer correct="false">Never type a meaningful word</answer>
+    <answer correct="true">Type any given text, such as Hamlet</answer>
+    <answer correct="false">Type only the letters it likes</answer>
+    <answer correct="false">Repeat a single letter forever</answer>
+    <explanation lang="en">Any fixed text has a tiny chance at each attempt. Over infinitely many attempts it appears with probability 1, after an absurdly long time.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_014" level="1">
+    <prompt lang="en">In mathematics, what does the word 'paradox' usually mean?</prompt>
+    <answer correct="false">A rule that holds only for big numbers</answer>
+    <answer correct="false">A famous problem that is still open</answer>
+    <answer correct="false">A proof written in reverse order</answer>
+    <answer correct="true">A result that seems to defy intuition</answer>
+    <explanation lang="en">Some paradoxes are true but surprising, like Monty Hall. Others expose a real flaw in the rules, like Russell's paradox in naive set theory.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_015" level="1">
+    <prompt lang="en">Hilbert's hotel has infinitely many rooms, all full. How can it fit one new guest?</prompt>
+    <answer correct="false">Put two guests in room 1</answer>
+    <answer correct="false">Send the guest in the last room elsewhere</answer>
+    <answer correct="true">Move each guest from room n to n + 1</answer>
+    <answer correct="false">It cannot, because it is full</answer>
+    <explanation lang="en">After everyone moves up one room, room 1 is free. There is no last room, so nobody is pushed out.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_016" level="1">
+    <prompt lang="en">Guests pay $30 for a room; $5 is refunded, but the bellhop keeps $2 of it. What does the hotel keep?</prompt>
+    <answer correct="false">$27</answer>
+    <answer correct="true">$25</answer>
+    <answer correct="false">$28</answer>
+    <answer correct="false">$29</answer>
+    <explanation lang="en">The hotel keeps $25, the bellhop $2, and the guests get $3 back: 25 + 2 + 3 = 30. Nothing is missing.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_017" level="1">
+    <prompt lang="en">In basketball, what does the 'hot hand' belief claim?</prompt>
+    <answer correct="false">Cold hands cause more misses</answer>
+    <answer correct="false">Left-handed players shoot better</answer>
+    <answer correct="true">After a run of makes, the next is likelier</answer>
+    <answer correct="false">Free throws get easier in the final minutes</answer>
+    <explanation lang="en">The belief is that success breeds success. Whether such streaks go beyond chance has been argued over by statisticians for decades.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_018" level="1">
+    <prompt lang="en">A 'proof' that 1 = 2 usually hides which illegal step?</prompt>
+    <answer correct="false">Adding 1 to both sides</answer>
+    <answer correct="true">Dividing both sides by zero</answer>
+    <answer correct="false">Multiplying both sides by 2</answer>
+    <answer correct="false">Swapping the two sides</answer>
+    <explanation lang="en">In the classic version a = b, so a − b = 0, and the 'proof' divides by a − b. Dividing by zero breaks the rules of algebra.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_019" level="1">
+    <prompt lang="en">Among any 13 people, what is certain?</prompt>
+    <answer correct="true">Two were born in the same month</answer>
+    <answer correct="false">Two share a birthday</answer>
+    <answer correct="false">Someone was born in January or February</answer>
+    <answer correct="false">Two are the same age</answer>
+    <explanation lang="en">There are only 12 months, so among 13 people at least two must share one. This is the pigeonhole principle.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_020" level="1">
+    <prompt lang="en">How many points does a line segment 1 cm long contain?</prompt>
+    <answer correct="false">About a million</answer>
+    <answer correct="false">Exactly 100</answer>
+    <answer correct="false">As many as its atoms</answer>
+    <answer correct="true">Infinitely many</answer>
+    <explanation lang="en">A mathematical point has no size, and between any two points lies another one, so even a tiny segment holds infinitely many points.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_021" level="1">
+    <prompt lang="en">Who was Monty Hall, after whom the Monty Hall problem is named?</prompt>
+    <answer correct="false">A probability professor</answer>
+    <answer correct="false">A chess champion</answer>
+    <answer correct="false">A casino owner</answer>
+    <answer correct="true">A TV game show host</answer>
+    <explanation lang="en">Monty Hall hosted the US game show Let's Make a Deal, where players chose among doors and boxes that hid prizes.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_022" level="1">
+    <prompt lang="en">In the ordinary sense, what happens to 1 + 2 + 3 + 4 + ... as we keep adding?</prompt>
+    <answer correct="false">It settles at 1,000</answer>
+    <answer correct="false">It settles at a small fraction</answer>
+    <answer correct="true">It grows without any limit</answer>
+    <answer correct="false">It drops below zero</answer>
+    <explanation lang="en">Each step adds a bigger number, so the partial sums pass every bound. The series diverges and has no ordinary sum.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_023" level="1">
+    <prompt lang="en">In the Monty Hall problem, which door does the host open?</prompt>
+    <answer correct="true">An unpicked door with a goat</answer>
+    <answer correct="false">The door the player picked first</answer>
+    <answer correct="false">The door with the car</answer>
+    <answer correct="false">Any door, chosen at random</answer>
+    <explanation lang="en">The host knows where the car is and always opens another door that hides a goat. That knowledge is what makes switching pay.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_024" level="1">
+    <prompt lang="en">Measuring a rocky coastline with a shorter ruler usually gives a total length that is...</prompt>
+    <answer correct="false">Shorter</answer>
+    <answer correct="true">Longer</answer>
+    <answer correct="false">Exactly the same</answer>
+    <answer correct="false">Zero</answer>
+    <explanation lang="en">A shorter ruler follows more bays and bends, so the total keeps growing. This is the coastline paradox: a coast has no single true length.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_025" level="1">
+    <prompt lang="en">A fair die is rolled 6 times. Is at least one 6 guaranteed?</prompt>
+    <answer correct="false">Yes, each face shows once</answer>
+    <answer correct="false">Yes, if the die is fair</answer>
+    <answer correct="false">No, the chance is exactly 1/6</answer>
+    <answer correct="true">No, the chance is about 67%</answer>
+    <explanation lang="en">The chance of no 6 at all is (5/6)^6 ≈ 33.5%, so at least one 6 shows up only about 66.5% of the time.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_026" level="1">
+    <prompt lang="en">Ignoring leap years, what is the chance that two given people share a birthday?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/23</answer>
+    <answer correct="true">1/365</answer>
+    <answer correct="false">1/730</answer>
+    <explanation lang="en">Whatever the first person's birthday is, the second matches it with chance 1/365. Big groups differ because they hold many pairs.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_027" level="1">
+    <prompt lang="en">A bat and ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much is the ball?</prompt>
+    <answer correct="true">5 cents</answer>
+    <answer correct="false">10 cents</answer>
+    <answer correct="false">1 cent</answer>
+    <answer correct="false">15 cents</answer>
+    <explanation lang="en">If the ball is x, the bat is x + 1.00, so 2x + 1.00 = 1.10 and x = 0.05. The quick answer, 10 cents, makes the total $1.20.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_028" level="1">
+    <prompt lang="en">A patch of lily pads doubles in size every day and covers a lake on day 48. When did it cover half?</prompt>
+    <answer correct="false">Day 24</answer>
+    <answer correct="false">Day 12</answer>
+    <answer correct="false">Day 36</answer>
+    <answer correct="true">Day 47</answer>
+    <explanation lang="en">Since it doubles daily, the lake was half covered just one day before it was fully covered: day 47.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_029" level="1">
+    <prompt lang="en">If 5 machines make 5 widgets in 5 minutes, how long do 100 machines take to make 100 widgets?</prompt>
+    <answer correct="false">100 minutes</answer>
+    <answer correct="true">5 minutes</answer>
+    <answer correct="false">20 minutes</answer>
+    <answer correct="false">50 minutes</answer>
+    <explanation lang="en">Each machine makes one widget in 5 minutes. So 100 machines working together make 100 widgets in the same 5 minutes.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_030" level="1">
+    <prompt lang="en">A car drives to a town at 30 km/h and back the same way at 60 km/h. What is its average speed?</prompt>
+    <answer correct="false">45 km/h</answer>
+    <answer correct="false">50 km/h</answer>
+    <answer correct="true">40 km/h</answer>
+    <answer correct="false">35 km/h</answer>
+    <explanation lang="en">For 60 km each way: 2 hours out, 1 hour back, 120 km in 3 hours = 40 km/h. More of the time is spent at the slow speed.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_031" level="1">
+    <prompt lang="en">A price rises 50% and then falls 50%. Where does it end up?</prompt>
+    <answer correct="true">25% lower than at the start</answer>
+    <answer correct="false">Back where it started</answer>
+    <answer correct="false">25% higher than at the start</answer>
+    <answer correct="false">50% lower than at the start</answer>
+    <explanation lang="en">From 100 it rises to 150, and half of 150 is 75. The fall is taken from a bigger base, so the price ends 25% lower.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_032" level="1">
+    <prompt lang="en">Chessboard rice: 1 grain on square 1, doubling on each next square. About how many on square 64?</prompt>
+    <answer correct="false">128</answer>
+    <answer correct="false">About 4 million</answer>
+    <answer correct="true">About 9.2 × 10^18</answer>
+    <answer correct="false">About 640 billion</answer>
+    <explanation lang="en">Square 64 holds 2^63 ≈ 9.2 × 10^18 grains, hundreds of millions of tonnes. Repeated doubling grows shockingly fast.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_033" level="1">
+    <prompt lang="en">From noon until just before midnight, how many times do a clock's hour and minute hands overlap?</prompt>
+    <answer correct="false">12 times</answer>
+    <answer correct="true">11 times</answer>
+    <answer correct="false">24 times</answer>
+    <answer correct="false">13 times</answer>
+    <explanation lang="en">The hands meet every 12/11 hours, about 1 h 5 min. In 12 hours that is 11 meetings: at noon and then 10 more.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_034" level="1">
+    <prompt lang="en">A deck of 52 cards is shuffled well. Has that exact order probably ever happened before?</prompt>
+    <answer correct="false">Yes, about one time in ten</answer>
+    <answer correct="false">Yes, most orders have appeared</answer>
+    <answer correct="false">Only in a large casino</answer>
+    <answer correct="true">Almost surely not</answer>
+    <explanation lang="en">There are 52! ≈ 8 × 10^67 orders, so even billions of shuffles a second since the Big Bang would barely scratch them.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_035" level="1">
+    <prompt lang="en">A snail climbs 3 m up a 10 m well each day and slips 2 m each night. On which day does it get out?</prompt>
+    <answer correct="true">Day 8</answer>
+    <answer correct="false">Day 10</answer>
+    <answer correct="false">Day 7</answer>
+    <answer correct="false">Day 5</answer>
+    <explanation lang="en">After 7 days and nights it is 7 m up. On day 8 it climbs 3 m to the top and is out before it can slip back.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_036" level="1">
+    <prompt lang="en">Something has a 1% chance on each try. Do 100 independent tries make it certain to happen?</prompt>
+    <answer correct="false">Yes, 100 × 1% = 100%</answer>
+    <answer correct="false">Yes, if each try is fair</answer>
+    <answer correct="true">No, the chance is about 63%</answer>
+    <answer correct="false">No, the chance is about 10%</answer>
+    <explanation lang="en">The chance of 100 failures is 0.99^100 ≈ 36.6%, so success comes only about 63.4% of the time. Chances do not simply add.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_037" level="1">
+    <prompt lang="en">A straight fence is 10 m long with a post every 1 m, including both ends. How many posts?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">9</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">10 gaps of 1 m need 11 posts, one more than the number of gaps. Mixing up the two is called the fencepost error.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_038" level="1">
+    <prompt lang="en">One envelope holds twice as much as the other. Before opening either, does switching help?</prompt>
+    <answer correct="false">Yes, it gains 25% on average</answer>
+    <answer correct="false">Yes, it always doubles the money</answer>
+    <answer correct="false">Only when switching twice</answer>
+    <answer correct="true">No, both have the same expected value</answer>
+    <explanation lang="en">With no information, the two envelopes are symmetric, so neither is better. A famous argument that says to switch must contain a flaw.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_039" level="1">
+    <prompt lang="en">Of two children, the older is a girl; each child is a girl with chance 1/2. Chance both are girls?</prompt>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="true">1/2</answer>
+    <answer correct="false">2/3</answer>
+    <explanation lang="en">Only the younger child is unknown, and it is a girl with chance 1/2. The older child's sex tells us nothing about the younger one's.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_040" level="1">
+    <prompt lang="en">A bus comes exactly every 10 minutes. Arriving at a random moment, what is the average wait?</prompt>
+    <answer correct="true">5 minutes</answer>
+    <answer correct="false">10 minutes</answer>
+    <answer correct="false">2.5 minutes</answer>
+    <answer correct="false">7.5 minutes</answer>
+    <explanation lang="en">The wait is spread evenly from 0 to 10 minutes, so it averages 5. With irregular buses the average wait gets longer.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_041" level="2">
+    <prompt lang="en">In the Monty Hall problem, what is the chance of winning the car by switching doors?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">3/4</answer>
+    <answer correct="true">2/3</answer>
+    <explanation lang="en">Switching wins whenever the first pick was a goat, which happens 2/3 of the time, since the host must then leave the car closed.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_042" level="2">
+    <prompt lang="en">Whose 1990 magazine column made the Monty Hall problem famous, drawing thousands of angry letters?</prompt>
+    <answer correct="false">Martin Gardner</answer>
+    <answer correct="true">Marilyn vos Savant</answer>
+    <answer correct="false">Paul Erdős</answer>
+    <answer correct="false">Douglas Hofstadter</answer>
+    <explanation lang="en">Marilyn vos Savant answered 'switch' in Parade magazine. Many readers, including PhDs, wrote that she was wrong. She was right.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_043" level="2">
+    <prompt lang="en">Monty Hall with 100 doors: the host then opens 98 goat doors. What is the chance switching wins?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/99</answer>
+    <answer correct="true">99/100</answer>
+    <answer correct="false">1/100</answer>
+    <explanation lang="en">The first pick is right only 1/100 of the time. In every other case, the one door the host leaves shut hides the car.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_044" level="2">
+    <prompt lang="en">In a class of 30 (365 equally likely birthdays), what is the chance that two share a birthday?</prompt>
+    <answer correct="true">About 71%</answer>
+    <answer correct="false">About 8%</answer>
+    <answer correct="false">About 30%</answer>
+    <answer correct="false">About 50%</answer>
+    <explanation lang="en">The chance that all 30 differ is (365 × 364 × ... × 336) / 365^30 ≈ 29.4%, so a shared birthday has a chance of about 70.6%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_045" level="2">
+    <prompt lang="en">The birthday paradox works because 23 people form many possible pairs. How many?</prompt>
+    <answer correct="false">23</answer>
+    <answer correct="true">253</answer>
+    <answer correct="false">506</answer>
+    <answer correct="false">46</answer>
+    <explanation lang="en">Each pair could match. 23 people form 23 × 22 / 2 = 253 pairs, which is why a match is likelier than intuition says.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_046" level="2">
+    <prompt lang="en">In 1913 at the Monte Carlo Casino, roulette famously landed on black how many times in a row?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">15</answer>
+    <answer correct="false">50</answer>
+    <answer correct="true">26</answer>
+    <explanation lang="en">Gamblers lost fortunes betting that red was 'due'. Each spin was independent, so red never became likelier.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_047" level="2">
+    <prompt lang="en">3 red cards are drawn from a shuffled 52-card deck and set aside. Is the next card likelier black?</prompt>
+    <answer correct="true">Yes, 26 of the 49 left are black</answer>
+    <answer correct="false">No, cards have no memory</answer>
+    <answer correct="false">No, it is always 1/2</answer>
+    <answer correct="false">Yes, but only once 10 reds are gone</answer>
+    <explanation lang="en">Without replacement, the past changes what is left: 26 black and 23 red remain. Coin flips differ because nothing is used up.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_048" level="2">
+    <prompt lang="en">What does Simpson's paradox describe?</prompt>
+    <answer correct="false">Small samples always mislead</answer>
+    <answer correct="false">Two averages always cancel out</answer>
+    <answer correct="true">A trend in each group flips when combined</answer>
+    <answer correct="false">A rare event always happens if we wait long</answer>
+    <explanation lang="en">A treatment can win in every subgroup yet lose overall, when the groups differ a lot in size or difficulty.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_049" level="2">
+    <prompt lang="en">A test for a disease is '99% accurate'. Does a positive result mean a 99% chance of being sick?</prompt>
+    <answer correct="false">Yes, exactly 99% of the time</answer>
+    <answer correct="true">No, it depends on how rare the disease is</answer>
+    <answer correct="false">Yes, as long as the test was done properly</answer>
+    <answer correct="false">No, it is always exactly 50%</answer>
+    <explanation lang="en">If the disease is rare, false positives among the many healthy people can outnumber true cases. Ignoring this is the base rate fallacy.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_050" level="2">
+    <prompt lang="en">The friendship paradox says that, on average, people's friends...</prompt>
+    <answer correct="false">Have fewer friends than they do</answer>
+    <answer correct="false">Have exactly as many friends</answer>
+    <answer correct="false">Are mostly strangers to each other</answer>
+    <answer correct="true">Have more friends than they do</answer>
+    <explanation lang="en">Sociologist Scott Feld described it in 1991. It holds in nearly every real social network where friend counts vary.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_051" level="2">
+    <prompt lang="en">The terms of 1 + 1/2 + 1/3 + 1/4 + ... shrink toward zero. What happens to the sum?</prompt>
+    <answer correct="false">It converges to 2</answer>
+    <answer correct="true">It grows without limit</answer>
+    <answer correct="false">It converges to e</answer>
+    <answer correct="false">It converges to exactly 10</answer>
+    <explanation lang="en">The harmonic series diverges, though very slowly. Terms that shrink to zero do not guarantee a finite sum.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_052" level="2">
+    <prompt lang="en">What is strange about Gabriel's horn, the endless trumpet shape?</prompt>
+    <answer correct="true">Finite volume but infinite surface area</answer>
+    <answer correct="false">Finite surface area but infinite volume</answer>
+    <answer correct="false">Zero volume and zero surface area</answer>
+    <answer correct="false">Infinite volume and infinite length</answer>
+    <explanation lang="en">Spinning y = 1/x for x ≥ 1 gives a horn that a finite amount of paint could fill, yet whose surface could never be painted.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_053" level="2">
+    <prompt lang="en">Each step of the Koch snowflake multiplies its perimeter by 4/3. What happens to the perimeter?</prompt>
+    <answer correct="false">It doubles once, then stops</answer>
+    <answer correct="false">It shrinks toward zero</answer>
+    <answer correct="true">It grows without limit</answer>
+    <answer correct="false">It stays the same</answer>
+    <explanation lang="en">(4/3)^n grows without bound, so the perimeter is infinite, even though the whole snowflake fits inside a small circle.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_054" level="2">
+    <prompt lang="en">By Benford's law, about how often is 1 the first digit in many real-world data sets?</prompt>
+    <answer correct="true">About 30%</answer>
+    <answer correct="false">About 11%</answer>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 20%</answer>
+    <explanation lang="en">Benford's law gives log10(2) ≈ 30.1% for a leading 1, falling to about 4.6% for 9. A uniform spread would give 11% each.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_055" level="2">
+    <prompt lang="en">What do the partial sums of Grandi's series 1 − 1 + 1 − 1 + ... do?</prompt>
+    <answer correct="false">They grow larger and larger without limit</answer>
+    <answer correct="false">They settle at 0</answer>
+    <answer correct="false">They settle at 1</answer>
+    <answer correct="true">They jump between 1 and 0 forever</answer>
+    <explanation lang="en">They go 1, 0, 1, 0, ... and never settle on one value, so the series diverges and has no ordinary sum.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_056" level="2">
+    <prompt lang="en">100 kg of potatoes are 99% water. They dry until they are 98% water. What do they weigh now?</prompt>
+    <answer correct="false">98 kg</answer>
+    <answer correct="true">50 kg</answer>
+    <answer correct="false">99 kg</answer>
+    <answer correct="false">90 kg</answer>
+    <explanation lang="en">The 1 kg of solids does not change. At 98% water it is 2% of the total, so the total is 1 / 0.02 = 50 kg.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_057" level="2">
+    <prompt lang="en">A rope fits snugly around the equator. How much longer must it be to float 1 m above it everywhere?</prompt>
+    <answer correct="false">About 6,400 km</answer>
+    <answer correct="false">About 40 km</answer>
+    <answer correct="true">About 6.3 m</answer>
+    <answer correct="false">Exactly 1 m</answer>
+    <explanation lang="en">Circumference is 2πr, so adding 1 m to the radius adds 2π ≈ 6.28 m, whatever the size of the Earth.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_058" level="2">
+    <prompt lang="en">If a sheet of paper 0.1 mm thick were folded in half 42 times, how thick would the stack be?</prompt>
+    <answer correct="false">About 4 m</answer>
+    <answer correct="false">About as tall as a house</answer>
+    <answer correct="false">About 40 km</answer>
+    <answer correct="true">Farther than the Moon</answer>
+    <explanation lang="en">0.1 mm × 2^42 ≈ 440,000 km, more than the 384,000 km average distance to the Moon. Real paper cannot be folded that often.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_059" level="2">
+    <prompt lang="en">In World War II, where did Abraham Wald advise adding armor to bombers?</prompt>
+    <answer correct="true">Where returning planes had no holes</answer>
+    <answer correct="false">Where returning planes had most holes</answer>
+    <answer correct="false">Only on the wing tips</answer>
+    <answer correct="false">Evenly over the whole plane</answer>
+    <explanation lang="en">Planes hit in those spots, such as the engines, did not make it back. Judging only by the survivors is survivorship bias.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_060" level="2">
+    <prompt lang="en">A team has a far-above-average game, partly through luck. What is its next game most likely to be?</prompt>
+    <answer correct="false">Even better</answer>
+    <answer correct="true">Closer to average</answer>
+    <answer correct="false">Exactly the same</answer>
+    <answer correct="false">Far below average</answer>
+    <explanation lang="en">Luck does not repeat on demand, so extreme results tend to be followed by more ordinary ones. This is regression to the mean.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_061" level="2">
+    <prompt lang="en">Can most members of a group be above the group's average (mean)?</prompt>
+    <answer correct="false">No, at most half can be</answer>
+    <answer correct="false">Only if all values are equal</answer>
+    <answer correct="true">Yes, if a few very low values drag it down</answer>
+    <answer correct="false">Only in groups larger than 100</answer>
+    <explanation lang="en">In 1, 10, 10, 10 the mean is 7.75, and three of the four values are above it. It is the median that splits a group in half.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_062" level="2">
+    <prompt lang="en">10 students average 80 on a test and 30 others average 90. What is the average of all 40?</prompt>
+    <answer correct="false">85</answer>
+    <answer correct="false">90</answer>
+    <answer correct="false">80</answer>
+    <answer correct="true">87.5</answer>
+    <explanation lang="en">Total points: 10 × 80 + 30 × 90 = 3,500, and 3,500 / 40 = 87.5. Averaging the two averages ignores the group sizes.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_063" level="2">
+    <prompt lang="en">If dots are scattered on a map completely at random, what do they usually show?</prompt>
+    <answer correct="true">Some clusters, by chance alone</answer>
+    <answer correct="false">A perfectly even spread</answer>
+    <answer correct="false">A neat grid pattern</answer>
+    <answer correct="false">No two dots near each other</answer>
+    <explanation lang="en">True randomness is clumpy. Seeing meaning in such clusters, like 'cancer clusters' found after the fact, is the clustering illusion.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_064" level="2">
+    <prompt lang="en">In 20 fair coin flips, what is the chance of a run of at least 4 in a row of the same side?</prompt>
+    <answer correct="false">About 5%</answer>
+    <answer correct="false">About 25%</answer>
+    <answer correct="true">About 77%</answer>
+    <answer correct="false">About 99%</answer>
+    <explanation lang="en">It is about 76.8%. People who fake random sequences avoid long runs, which is one way to spot made-up coin flips.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_065" level="2">
+    <prompt lang="en">In mathematics, what does the Banach–Tarski paradox say?</prompt>
+    <answer correct="false">Every solid ball has zero volume</answer>
+    <answer correct="true">A ball can become two balls of the same size</answer>
+    <answer correct="false">A sphere can never be cut into pieces</answer>
+    <answer correct="false">Any two balls have the same volume</answer>
+    <explanation lang="en">A solid ball can be cut into finitely many pieces that are moved and rotated into two balls the same size as the original.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_066" level="2">
+    <prompt lang="en">Who first proved, in the 1870s, that some infinite sets are bigger than others?</prompt>
+    <answer correct="false">David Hilbert</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <answer correct="false">Leonhard Euler</answer>
+    <answer correct="true">Georg Cantor</answer>
+    <explanation lang="en">Georg Cantor showed that the real numbers cannot be paired one-to-one with the counting numbers, so infinity comes in different sizes.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_067" level="2">
+    <prompt lang="en">Hilbert's full hotel gets a bus with infinitely many new guests. Which move frees enough rooms?</prompt>
+    <answer correct="true">Move each guest from room n to room 2n</answer>
+    <answer correct="false">Put all the new guests in room 1</answer>
+    <answer correct="false">Move every guest up 1,000 rooms</answer>
+    <answer correct="false">Build a second infinite floor</answer>
+    <explanation lang="en">Moving n to 2n puts the old guests in the even rooms, so all the odd rooms, infinitely many, are free for the newcomers.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_068" level="2">
+    <prompt lang="en">Galileo saw that the squares 1, 4, 9, 16, ... get rarer, yet pair up one-to-one with what?</prompt>
+    <answer correct="false">The first 100 counting numbers</answer>
+    <answer correct="false">The points of a solid square</answer>
+    <answer correct="true">All the counting numbers</answer>
+    <answer correct="false">The numbers below one million</answer>
+    <explanation lang="en">Pair n with n²: 1↔1, 2↔4, 3↔9, and so on. Every counting number has its own square, so there are as many squares as numbers.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_069" level="2">
+    <prompt lang="en">In the missing square puzzle, the same 4 pieces make two 13 × 5 'triangles', one with a hole. Why?</prompt>
+    <answer correct="false">One piece secretly shrinks</answer>
+    <answer correct="true">Neither shape is really a triangle</answer>
+    <answer correct="false">The grid squares are not equal</answer>
+    <answer correct="false">The hole is an optical illusion</answer>
+    <explanation lang="en">The two small triangles have different slopes, so the long edge bends slightly. The thin sliver between the shapes adds up to one square.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_070" level="2">
+    <prompt lang="en">Missing dollar riddle: the guests paid $27 and the bellhop has $2, making $29. What is the mistake?</prompt>
+    <answer correct="false">The clerk gave the wrong change</answer>
+    <answer correct="false">The guests really paid $31</answer>
+    <answer correct="true">The $2 is part of the $27, not extra</answer>
+    <answer correct="false">A dollar was lost to rounding</answer>
+    <explanation lang="en">The $27 the guests paid is $25 for the room plus the bellhop's $2. Adding the $3 refund, not the $2, gives back the $30.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_071" level="2">
+    <prompt lang="en">Does a 2 cm segment contain more points than a 1 cm segment?</prompt>
+    <answer correct="true">No, both have the same number</answer>
+    <answer correct="false">Yes, exactly twice as many</answer>
+    <answer correct="false">Yes, one more point</answer>
+    <answer correct="false">No, the short one has more</answer>
+    <explanation lang="en">The map x → 2x pairs every point of the short segment with exactly one point of the long one, so both hold the same infinite number.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_072" level="2">
+    <prompt lang="en">A gambler doubles the bet after every loss at roulette. Does this beat the casino over time?</prompt>
+    <answer correct="false">Yes, it always wins in the end</answer>
+    <answer correct="false">Yes, if the first bet is small</answer>
+    <answer correct="false">Only when betting on red</answer>
+    <answer correct="true">No, rare huge losses cancel small wins</answer>
+    <explanation lang="en">Each bet still has a negative expected value. Many small wins are offset by rare losing runs that empty the bankroll or hit the table limit.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_073" level="2">
+    <prompt lang="en">In a family of 4 children (each a boy or a girl with chance 1/2), which split is most likely?</prompt>
+    <answer correct="false">2 and 2</answer>
+    <answer correct="true">3 and 1, either way</answer>
+    <answer correct="false">It depends on the first child</answer>
+    <answer correct="false">4 and 0, either way</answer>
+    <explanation lang="en">Two of each has chance 6/16 = 37.5%, while 3 and 1 either way has 8/16 = 50%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_074" level="2">
+    <prompt lang="en">A fair coin gave heads in its first 10 flips. How many heads are expected after 100 flips in total?</prompt>
+    <answer correct="false">50</answer>
+    <answer correct="false">45</answer>
+    <answer correct="true">55</answer>
+    <answer correct="false">60</answer>
+    <explanation lang="en">The 10 heads stay, and the other 90 flips give 45 on average: 55 in all. Streaks are diluted by later flips, not corrected.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_075" level="2">
+    <prompt lang="en">Most car crashes happen close to home. Why doesn't this prove that home roads are more dangerous?</prompt>
+    <answer correct="true">Most driving happens near home</answer>
+    <answer correct="false">Home roads are poorly built</answer>
+    <answer correct="false">Drivers are tired near home</answer>
+    <answer correct="false">Far-away crashes go unreported</answer>
+    <explanation lang="en">People drive near home far more often. Crashes must be compared per kilometer driven, not as raw totals.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_076" level="2">
+    <prompt lang="en">Ice cream sales and drownings rise and fall together. What is the most likely explanation?</prompt>
+    <answer correct="false">Ice cream causes cramps</answer>
+    <answer correct="false">Drowning boosts ice cream sales</answer>
+    <answer correct="false">Pure coincidence</answer>
+    <answer correct="true">Hot weather boosts both</answer>
+    <explanation lang="en">Hot weather sends more people both to ice cream stands and into the water. A hidden common cause creates the correlation.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_077" level="2">
+    <prompt lang="en">In a room of 23, what is the chance that someone else shares one particular person's birthday?</prompt>
+    <answer correct="false">About 50%</answer>
+    <answer correct="true">About 6%</answer>
+    <answer correct="false">About 23%</answer>
+    <answer correct="false">About 1%</answer>
+    <explanation lang="en">Each of the other 22 misses with chance 364/365, so the chance is 1 − (364/365)^22 ≈ 5.9%. The 50% figure is about any pair.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_078" level="2">
+    <prompt lang="en">A car drives 1 km at 30 km/h. How fast must it drive a 2nd km to average 60 km/h over both?</prompt>
+    <answer correct="false">90 km/h</answer>
+    <answer correct="false">120 km/h</answer>
+    <answer correct="true">It is impossible</answer>
+    <answer correct="false">Any speed above 60 km/h</answer>
+    <explanation lang="en">A 60 km/h average over 2 km allows 2 minutes in total, but the first km at 30 km/h already used both minutes.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_079" level="2">
+    <prompt lang="en">One hospital has 15 births a day, another 45. Which records more days with over 60% boys?</prompt>
+    <answer correct="true">The small hospital</answer>
+    <answer correct="false">The large hospital</answer>
+    <answer correct="false">Both about equally</answer>
+    <answer correct="false">Neither, ever</answer>
+    <explanation lang="en">Small samples swing more: about 15% of days at the small one vs about 7% at the large one. A famous Kahneman and Tversky example.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_080" level="2">
+    <prompt lang="en">A risk goes from 1 in 10,000 to 2 in 10,000: 'risk doubles!'. What changed in absolute terms?</prompt>
+    <answer correct="false">It rose by 100 percentage points</answer>
+    <answer correct="false">It rose from 1% to 2%</answer>
+    <answer correct="false">Now half of all people are at risk</answer>
+    <answer correct="true">It rose by 0.01 percentage points</answer>
+    <explanation lang="en">The relative risk rose 100%, but the absolute risk rose only from 0.01% to 0.02%, one extra case per 10,000 people.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_081" level="3">
+    <prompt lang="en">Among two-child families with at least one boy (each child 50/50), what fraction have two boys?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="false">2/3</answer>
+    <explanation lang="en">Of BB, BG, GB and GG, only GG is ruled out, leaving three equal cases, one of them BB. 'The older is a boy' would give 1/2.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_082" level="3">
+    <prompt lang="en">Boxes: 2 gold, 2 silver, 1 of each. A coin from a random box is gold. Chance the other is gold?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">3/4</answer>
+    <answer correct="true">2/3</answer>
+    <explanation lang="en">Of the three gold coins, two sit in the gold-gold box, and each is equally likely to be drawn. So the chance is 2/3 (Bertrand, 1889).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_083" level="3">
+    <prompt lang="en">A, B or C is pardoned at random. The warden tells A that B dies (coin flip if A is). A's chance?</prompt>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">The warden can always name someone else, so A learns nothing: still 1/3. C's chance rises to 2/3, like the closed Monty Hall door.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_084" level="3">
+    <prompt lang="en">A host not knowing where the car is opens another door at random: a goat. Chance switching wins?</prompt>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="true">1/2</answer>
+    <answer correct="false">3/4</answer>
+    <explanation lang="en">Of the four equally likely ways a goat can be shown, switching wins in two. Without the host's knowledge, the edge disappears.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_085" level="3">
+    <prompt lang="en">1% are sick. A test spots 99% of them and flags 1% of the healthy. Chance a positive person is sick?</prompt>
+    <answer correct="false">99%</answer>
+    <answer correct="true">50%</answer>
+    <answer correct="false">90%</answer>
+    <answer correct="false">1%</answer>
+    <explanation lang="en">Out of 10,000 people: 99 sick test positive, and so do 99 of the 9,900 healthy. Only 99 of the 198 positives are sick: 50%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_086" level="3">
+    <prompt lang="en">Treating 'P(evidence | innocent)' as if it were 'P(innocent | evidence)' is called what?</prompt>
+    <answer correct="false">The ecological fallacy</answer>
+    <answer correct="false">The conjunction fallacy</answer>
+    <answer correct="false">The sunk cost fallacy</answer>
+    <answer correct="true">The prosecutor's fallacy</answer>
+    <explanation lang="en">A 1 in a million chance of a random match is not a 1 in a million chance of innocence. That depends on how many others could match.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_087" level="3">
+    <prompt lang="en">Why do most people's friends have more friends than they do, on average?</prompt>
+    <answer correct="true">Popular people are on many friend lists</answer>
+    <answer correct="false">People lie about their number of friends</answer>
+    <answer correct="false">Most people have no friends at all</answer>
+    <answer correct="false">Friendships are rarely mutual</answer>
+    <explanation lang="en">Someone with 100 friends shows up on 100 friend lists, someone with 1 friend on just one. Averaging over friends over-counts the popular.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_088" level="3">
+    <prompt lang="en">Buses come at random (a Poisson process), on average every 10 minutes. What is the average wait?</prompt>
+    <answer correct="false">5 minutes</answer>
+    <answer correct="false">2.5 minutes</answer>
+    <answer correct="true">10 minutes</answer>
+    <answer correct="false">20 minutes</answer>
+    <explanation lang="en">A random arrival tends to land in a long gap, since long gaps cover more time. For Poisson buses the mean wait is the full 10 minutes.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_089" level="3">
+    <prompt lang="en">A school has one class of 10 and one of 90. What class size does the average student sit in?</prompt>
+    <answer correct="false">50</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">90</answer>
+    <answer correct="true">82</answer>
+    <explanation lang="en">10 students sit in a class of 10 and 90 in a class of 90: (10 × 10 + 90 × 90) / 100 = 82. Classes average 50, students feel 82.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_090" level="3">
+    <prompt lang="en">Flip a coin until heads; if that takes k flips, win $2^k. What is the expected prize?</prompt>
+    <answer correct="false">$2</answer>
+    <answer correct="true">Infinite</answer>
+    <answer correct="false">$4</answer>
+    <answer correct="false">$100</answer>
+    <explanation lang="en">Each possible outcome adds (1/2)^k × 2^k = $1 to the expectation, and there are infinitely many outcomes, so the sum is infinite.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_091" level="3">
+    <prompt lang="en">How did Daniel Bernoulli resolve the St. Petersburg paradox in 1738?</prompt>
+    <answer correct="false">He proved the expected value is finite</answer>
+    <answer correct="false">He banned games with infinite prizes</answer>
+    <answer correct="true">He said each extra dollar is worth less</answer>
+    <answer correct="false">He showed that the coin had to be biased</answer>
+    <explanation lang="en">He valued money by its usefulness (utility), which grows like a logarithm. Valued that way, the game is worth a modest, finite amount.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_092" level="3">
+    <prompt lang="en">Two envelopes: a naive argument says the other has 2A or A/2, 50/50. What expected value results?</prompt>
+    <answer correct="true">1.25A</answer>
+    <answer correct="false">A</answer>
+    <answer correct="false">2A</answer>
+    <answer correct="false">1.5A</answer>
+    <explanation lang="en">(2A + A/2) / 2 = 1.25A, which would make switching, and switching back, always pay. That is absurd, so the argument is flawed.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_093" level="3">
+    <prompt lang="en">Berkeley admitted men at a higher overall rate in 1973. What did department-level data show?</prompt>
+    <answer correct="false">Every department favored men</answer>
+    <answer correct="true">Most departments did not favor men</answer>
+    <answer correct="false">The data had been faked</answer>
+    <answer correct="false">Women mostly chose easy departments</answer>
+    <explanation lang="en">Women applied more to competitive departments with low admission rates. Within departments there was little or no bias against them.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_094" level="3">
+    <prompt lang="en">Treatment A beat B for small and for large kidney stones, yet B won overall. What explains this?</prompt>
+    <answer correct="false">B was simply the better treatment</answer>
+    <answer correct="false">The study counted patients twice</answer>
+    <answer correct="false">Small stones were much rarer in that study</answer>
+    <answer correct="true">A was used mostly on hard, large stones</answer>
+    <explanation lang="en">In 1986 data A had 93% vs 87% on small stones and 73% vs 69% on large ones, but A got far more of the hard, large cases.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_095" level="3">
+    <prompt lang="en">A college takes anyone with top grades or top test scores. Among admits the two look opposed. Name?</prompt>
+    <answer correct="false">Simpson's paradox</answer>
+    <answer correct="false">The gambler's fallacy</answer>
+    <answer correct="true">Berkson's paradox</answer>
+    <answer correct="false">Benford's law</answer>
+    <explanation lang="en">Selecting on 'one or the other' leaves out students low in both, which creates a false negative link. This is Berkson's paradox.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_096" level="3">
+    <prompt lang="en">In 1638, what did Galileo conclude from pairing the counting numbers with their squares?</prompt>
+    <answer correct="true">Equal, more and less fail for infinities</answer>
+    <answer correct="false">There are more numbers than squares</answer>
+    <answer correct="false">There are more squares than numbers</answer>
+    <answer correct="false">Infinite sets can never be paired up at all</answer>
+    <explanation lang="en">Galileo gave up comparing infinite collections. Cantor later took the opposite route: one-to-one pairing defines equal size.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_097" level="3">
+    <prompt lang="en">What does Cantor's diagonal argument (1891) prove?</prompt>
+    <answer correct="false">There are infinitely many primes</answer>
+    <answer correct="false">The square root of 2 is irrational</answer>
+    <answer correct="true">The real numbers cannot be listed</answer>
+    <answer correct="false">Every number has a decimal form</answer>
+    <explanation lang="en">Given any list of reals, change the nth digit of the nth number to build a number not on the list. So the reals are uncountable.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_098" level="3">
+    <prompt lang="en">Are there more fractions (rational numbers) than counting numbers?</prompt>
+    <answer correct="false">Yes, infinitely more</answer>
+    <answer correct="true">No, they can be listed one by one</answer>
+    <answer correct="false">Yes, twice as many</answer>
+    <answer correct="false">No, there are fewer fractions than numbers</answer>
+    <explanation lang="en">Cantor listed all fractions by walking a zigzag through a grid of numerators and denominators, so the two sets are the same size.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_099" level="3">
+    <prompt lang="en">In 1902 Russell wrote to which logician, whose new system of logic his paradox made inconsistent?</prompt>
+    <answer correct="false">Georg Cantor</answer>
+    <answer correct="false">David Hilbert</answer>
+    <answer correct="false">Kurt Gödel</answer>
+    <answer correct="true">Gottlob Frege</answer>
+    <explanation lang="en">Frege's Basic Laws of Arithmetic let any property define a set. Russell's set of all sets that are not members of themselves broke it.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_100" level="3">
+    <prompt lang="en">Gödel's first incompleteness theorem (1931) says a consistent system that covers basic arithmetic...</prompt>
+    <answer correct="true">Cannot settle some of its own statements</answer>
+    <answer correct="false">Must contain a contradiction</answer>
+    <answer correct="false">Can prove every true statement it can state</answer>
+    <answer correct="false">Can be replaced by a computer</answer>
+    <explanation lang="en">Some statements can be neither proved nor disproved inside it, and adding them as axioms just creates new ones.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_101" level="3">
+    <prompt lang="en">Spinning y = 1/x for x ≥ 1 around the x-axis gives Gabriel's horn. What is its volume?</prompt>
+    <answer correct="false">Infinite</answer>
+    <answer correct="false">2π</answer>
+    <answer correct="true">π</answer>
+    <answer correct="false">π/2</answer>
+    <explanation lang="en">Volume = π times the integral of 1/x² from 1 to ∞, which is π. The surface area involves the integral of 1/x, which diverges.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_102" level="3">
+    <prompt lang="en">Which 1967 paper by Benoit Mandelbrot used the coastline paradox to introduce fractal ideas?</prompt>
+    <answer correct="false">The Fractal Geometry of Nature</answer>
+    <answer correct="true">How Long Is the Coast of Britain?</answer>
+    <answer correct="false">Chaos: Making a New Science</answer>
+    <answer correct="false">The Shape of Space</answer>
+    <explanation lang="en">Published in Science, it built on Lewis Fry Richardson's data showing that measured coasts and borders grow as the ruler shrinks.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_103" level="3">
+    <prompt lang="en">How did Nicole Oresme show, around 1350, that the harmonic series diverges?</prompt>
+    <answer correct="true">Grouped terms into blocks worth at least 1/2</answer>
+    <answer correct="false">Showed every term is larger than 1/2</answer>
+    <answer correct="false">Added up the terms using tables</answer>
+    <answer correct="false">Multiplied each term by its square</answer>
+    <explanation lang="en">1/3 + 1/4 &gt; 1/2, 1/5 + ... + 1/8 &gt; 1/2, and so on. Infinitely many blocks of at least 1/2 add up to infinity.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_104" level="3">
+    <prompt lang="en">Unlike the harmonic series, 1 + 1/4 + 1/9 + 1/16 + ... converges. To what? (Euler, 1734)</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">e</answer>
+    <answer correct="false">π/2</answer>
+    <answer correct="true">π²/6</answer>
+    <explanation lang="en">The sum of 1/n² is π²/6 ≈ 1.645, the Basel problem. Squaring the terms makes them shrink fast enough for a finite sum.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_105" level="3">
+    <prompt lang="en">A dart lands uniformly at random in a circle of radius 1. Chance it lands within 0.5 of the center?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/4</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">1/8</answer>
+    <explanation lang="en">Area grows with the square of the radius: π(0.5)² / π(1)² = 1/4. Half the radius covers only a quarter of the area.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_106" level="3">
+    <prompt lang="en">Achilles runs 10 times as fast as a tortoise starting 100 m ahead. How far does he run to catch it?</prompt>
+    <answer correct="false">110 m</answer>
+    <answer correct="false">He never catches it</answer>
+    <answer correct="false">1,000 m</answer>
+    <answer correct="true">About 111.1 m</answer>
+    <explanation lang="en">100 + 10 + 1 + 0.1 + ... = 100 / (1 − 1/10) = 1000/9 ≈ 111.1 m. Infinitely many stages fit into a finite distance and time.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_107" level="3">
+    <prompt lang="en">The missing square puzzle uses side lengths 2, 3, 5, 8 and 13. Which sequence are they from?</prompt>
+    <answer correct="true">The Fibonacci numbers</answer>
+    <answer correct="false">The prime numbers</answer>
+    <answer correct="false">The square numbers</answer>
+    <answer correct="false">The powers of 2</answer>
+    <explanation lang="en">Ratios of Fibonacci numbers such as 2/5 and 3/8 are close but not equal, so the 'straight' edges hide a tiny bend.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_108" level="3">
+    <prompt lang="en">Which of these data sets should NOT follow Benford's law?</prompt>
+    <answer correct="false">Populations of the world's cities</answer>
+    <answer correct="false">Lengths of rivers</answer>
+    <answer correct="true">Adult heights in centimeters</answer>
+    <answer correct="false">Company revenues</answer>
+    <explanation lang="en">Benford's law needs data spread over several orders of magnitude. Adult heights nearly always start with 1 (150 to 199 cm).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_109" level="3">
+    <prompt lang="en">Three voters rank A&gt;B&gt;C, B&gt;C&gt;A and C&gt;A&gt;B. What do the head-to-head majority votes give?</prompt>
+    <answer correct="false">A wins every head-to-head vote</answer>
+    <answer correct="true">A cycle: each beats one and loses to one</answer>
+    <answer correct="false">A three-way tie in every vote</answer>
+    <answer correct="false">B wins every head-to-head vote</answer>
+    <explanation lang="en">Each pair is decided 2 to 1: A beats B and B beats C, yet C beats A. There is no overall winner: the Condorcet paradox (1785).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_110" level="3">
+    <prompt lang="en">Group X is {1, 2, 3} and group Y is {4, 5, 6}. Moving 4 from Y to X does what to their averages?</prompt>
+    <answer correct="true">Both averages go up</answer>
+    <answer correct="false">Both averages go down</answer>
+    <answer correct="false">X goes up, Y goes down</answer>
+    <answer correct="false">Neither average changes</answer>
+    <explanation lang="en">X's average rises from 2 to 2.5 and Y's from 5 to 5.5. This is the Will Rogers phenomenon, seen when patients move between disease stages.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_111" level="3">
+    <prompt lang="en">What did Gilovich, Vallone and Tversky conclude in 1985 about the hot hand in basketball?</prompt>
+    <answer correct="false">Streaks were far longer than chance</answer>
+    <answer correct="false">Only free throws showed streaks</answer>
+    <answer correct="false">Players shot worse when watched</answer>
+    <answer correct="true">Streaks matched pure chance</answer>
+    <explanation lang="en">They found no more streakiness than coin flips would give and called the hot hand a cognitive illusion. Later work challenged this.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_112" level="3">
+    <prompt lang="en">A number is picked uniformly at random from 0 to 1. What is the chance it is exactly 0.5?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/10</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">1/1,000,000</answer>
+    <explanation lang="en">There are uncountably many possible values, and each single one has probability 0. Yet 0.5 can still occur: probability 0 is not impossible.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_113" level="3">
+    <prompt lang="en">A monkey types 6 random letters on a 26-letter keyboard. What is the chance it types 'banana'?</prompt>
+    <answer correct="false">1 in 156</answer>
+    <answer correct="true">1 in 26^6, about 309 million</answer>
+    <answer correct="false">1 in 6^26, about 10^20</answer>
+    <answer correct="false">1 in 2^26, about 67 million</answer>
+    <explanation lang="en">Each letter must match, with chance 1/26 each, so the chance is (1/26)^6 = 1/308,915,776. Longer texts become absurdly unlikely.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_114" level="3">
+    <prompt lang="en">A famous 'proof' by induction shows that all horses are the same color. At which step does it fail?</prompt>
+    <answer correct="true">Going from 1 horse to 2 horses</answer>
+    <answer correct="false">The case of a single horse</answer>
+    <answer correct="false">Going from 10 to 11 horses</answer>
+    <answer correct="false">The final count of all horses</answer>
+    <explanation lang="en">The step leaves out one horse, then another, and relies on the two groups overlapping. With only 2 horses they share no horse.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_115" level="3">
+    <prompt lang="en">In calculus, why is ∞ − ∞ called an indeterminate form?</prompt>
+    <answer correct="false">It always equals 0</answer>
+    <answer correct="false">It always equals infinity</answer>
+    <answer correct="false">It equals 1 by convention</answer>
+    <answer correct="true">Such limits can take any value</answer>
+    <explanation lang="en">(x + 5) − x tends to 5, x² − x tends to infinity and x − x² to minus infinity. The form alone does not fix the limit.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_116" level="3">
+    <prompt lang="en">Flight instructors saw praise followed by worse landings and criticism by better ones. Main reason?</prompt>
+    <answer correct="false">Praise makes pilots lazy</answer>
+    <answer correct="true">Regression to the mean</answer>
+    <answer correct="false">Punishment truly works better</answer>
+    <answer correct="false">The instructors graded unfairly</answer>
+    <explanation lang="en">Kahneman's classic example: an unusually good landing is usually followed by a more ordinary one, whatever the instructor says.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_117" level="3">
+    <prompt lang="en">A fair coin is flipped 1,000 times. What is the chance of exactly 500 heads?</prompt>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 25%</answer>
+    <answer correct="true">About 2.5%</answer>
+    <answer correct="false">About 0.1%</answer>
+    <explanation lang="en">C(1000, 500) / 2^1000 ≈ 2.5%. 500 is the single most likely count, but many other counts lie close to it.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_118" level="3">
+    <prompt lang="en">Which controversial axiom of set theory does the Banach–Tarski paradox rely on?</prompt>
+    <answer correct="true">The axiom of choice</answer>
+    <answer correct="false">The axiom of infinity</answer>
+    <answer correct="false">The parallel postulate</answer>
+    <answer correct="false">The axiom of extensionality</answer>
+    <explanation lang="en">The axiom of choice lets the proof pick one point from each of uncountably many sets with no rule, which builds the strange pieces.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_119" level="3">
+    <prompt lang="en">Fair $1 bets: $10 against a casino's $990, until one side is broke. Chance the $10 side wins it all?</prompt>
+    <answer correct="false">50%</answer>
+    <answer correct="false">10%</answer>
+    <answer correct="false">0.1%</answer>
+    <answer correct="true">1%</answer>
+    <explanation lang="en">In a fair game, the chance of ruining the other side equals one's share of all the money: 10 / 1,000 = 1%. Small bankrolls usually lose.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_120" level="3">
+    <prompt lang="en">With 70 people and 365 equally likely birthdays, what is the chance that two share a birthday?</prompt>
+    <answer correct="false">About 70%</answer>
+    <answer correct="false">About 50%</answer>
+    <answer correct="true">About 99.9%</answer>
+    <answer correct="false">About 19%</answer>
+    <explanation lang="en">The chance that all 70 differ is about 0.08%, so a match happens about 99.9% of the time, with far fewer than 365 people.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_121" level="4">
+    <prompt lang="en">Two-child families with a Tuesday-born boy (all cases equally likely): what share have two boys?</prompt>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">13/27</answer>
+    <answer correct="false">1/7</answer>
+    <explanation lang="en">Of the 27 equally likely (sex, weekday) pairs with a Tuesday boy, 13 are two boys. Extra detail about one boy moves the answer toward 1/2.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_122" level="4">
+    <prompt lang="en">Random chord (random endpoints): chance it is longer than the inscribed equilateral triangle's side?</prompt>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="false">2/3</answer>
+    <explanation lang="en">Fix one end: the chord is longer only if the other end lands in the opposite third of the circle: 1/3. Other methods give 1/2 or 1/4.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_123" level="4">
+    <prompt lang="en">A host offers a switch only when the first pick is the car. Offered one, what is the chance it wins?</prompt>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="en">The offer itself reveals that the first pick is the car, so switching always loses. The host's rule, not just the open door, decides.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_124" level="4">
+    <prompt lang="en">4 doors, 1 car. After the pick the host shows a goat. Switching to a random closed door wins with?</prompt>
+    <answer correct="false">1/4</answer>
+    <answer correct="true">3/8</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">3/4</answer>
+    <explanation lang="en">The first pick is a goat 3/4 of the time, and the car is then behind one of the two other closed doors: 3/4 × 1/2 = 3/8, more than 1/4.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_125" level="4">
+    <prompt lang="en">Grandi's series 1 − 1 + 1 − 1 + ... has no ordinary sum. Which method assigns it a value, and what?</prompt>
+    <answer correct="false">Abel summation gives 0</answer>
+    <answer correct="false">Ordinary limits give 1</answer>
+    <answer correct="true">Cesàro averaging gives 1/2</answer>
+    <answer correct="false">Zeta regularization gives 1</answer>
+    <explanation lang="en">The partial sums 1, 0, 1, 0, ... have running averages that tend to 1/2. Abel's method also gives 1/2.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_126" level="4">
+    <prompt lang="en">1 in 1,000 are sick. A test finds every case but flags 5% of the healthy. Chance a positive is sick?</prompt>
+    <answer correct="true">About 2%</answer>
+    <answer correct="false">About 95%</answer>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 5%</answer>
+    <explanation lang="en">Per 1,000 people: 1 true positive and about 50 false ones, so about 1 in 51 ≈ 2%. In a 1978 Harvard study the most common answer was 95%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_127" level="4">
+    <prompt lang="en">Why was the '1 in 73 million' figure in the 1999 Sally Clark trial badly wrong?</prompt>
+    <answer correct="false">Its sample of British families was too small</answer>
+    <answer correct="false">It ignored the parents' ages</answer>
+    <answer correct="false">It was a simple typing error</answer>
+    <answer correct="true">It treated two cot deaths as independent</answer>
+    <explanation lang="en">Squaring 1 in 8,543 assumes independence, but families share genetic and other risks. It was also misread as the chance of innocence.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_128" level="4">
+    <prompt lang="en">Joseph Berkson (1946) showed that false links between diseases can arise in which kind of study?</prompt>
+    <answer correct="false">Surveys of identical twins raised apart</answer>
+    <answer correct="true">Studies of hospital patients only</answer>
+    <answer correct="false">Polls by random phone dialing</answer>
+    <answer correct="false">Trials with a placebo group</answer>
+    <explanation lang="en">Patients are in hospital because they have some illness, so selecting them can create links between diseases that do not exist outside.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_129" level="4">
+    <prompt lang="en">Justice out-hit Jeter in both 1995 and 1996, yet Jeter's two-year batting average was higher. How?</prompt>
+    <answer correct="false">Jeter's numbers were miscounted by the league</answer>
+    <answer correct="false">Justice played in more games</answer>
+    <answer correct="true">Their at-bats were split very differently</answer>
+    <answer correct="false">Averages cannot be combined</answer>
+    <explanation lang="en">Jeter hit .250 in just 48 at-bats in 1995 and .314 in 582 in 1996. Justice's weights ran the other way: a real Simpson's paradox.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_130" level="4">
+    <prompt lang="en">Parrondo's paradox: games A and B each lose money alone. What can happen when they are alternated?</prompt>
+    <answer correct="false">They lose twice as fast</answer>
+    <answer correct="false">They always break even</answer>
+    <answer correct="false">Losses can only grow</answer>
+    <answer correct="true">The combination can win</answer>
+    <explanation lang="en">Juan Parrondo (1996) made game B depend on current capital, so mixing in A tilts B's odds. Two losing games can make a winning one.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_131" level="4">
+    <prompt lang="en">Why doesn't the Banach–Tarski paradox contradict the fact that moving pieces keeps total volume?</prompt>
+    <answer correct="true">The pieces have no definable volume</answer>
+    <answer correct="false">The pieces are stretched slightly</answer>
+    <answer correct="false">The second ball is hollow</answer>
+    <answer correct="false">Math has no conservation of volume</answer>
+    <explanation lang="en">The pieces are non-measurable: no volume can be assigned to them, so 'volume before equals volume after' cannot even be stated.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_132" level="4">
+    <prompt lang="en">Hilbert's full hotel gets infinitely many buses of infinitely many guests each. Which method works?</prompt>
+    <answer correct="false">Everyone moves up one room for each bus</answer>
+    <answer correct="false">Each bus gets a single room</answer>
+    <answer correct="true">Room numbers that are powers of primes</answer>
+    <answer correct="false">All guests share rooms in pairs</answer>
+    <explanation lang="en">Old guests go to rooms 2^n, and guest n of bus k to room p^n, where p is the (k+1)th prime. Powers of different primes never collide.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_133" level="4">
+    <prompt lang="en">Cantor's theorem says that for every set S, the set of all subsets of S is...</prompt>
+    <answer correct="false">The same size as S</answer>
+    <answer correct="true">Strictly larger than S</answer>
+    <answer correct="false">Smaller than S if S is infinite</answer>
+    <answer correct="false">Always countable</answer>
+    <explanation lang="en">No pairing covers all subsets: the subset of elements not in their own partner is always missed. So there is no largest infinity.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_134" level="4">
+    <prompt lang="en">Algebraic numbers are countable but the reals are not. What follows about transcendental numbers?</prompt>
+    <answer correct="false">They are countable</answer>
+    <answer correct="false">They are only π and e</answer>
+    <answer correct="false">They are far rarer than the algebraic numbers</answer>
+    <answer correct="true">Almost all real numbers are transcendental</answer>
+    <explanation lang="en">Removing a countable set from an uncountable one leaves an uncountable set, so almost every real number is transcendental.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_135" level="4">
+    <prompt lang="en">Cantor wrote 'I see it, but I don't believe it' (1877) about which of his results?</prompt>
+    <answer correct="true">A segment has as many points as a square</answer>
+    <answer correct="false">The rationals can be listed</answer>
+    <answer correct="false">Some infinities are bigger than others</answer>
+    <answer correct="false">A square's diagonal is irrational</answer>
+    <explanation lang="en">He paired the points of a segment one-to-one with the points of a square, so dimension does not change how many points there are.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_136" level="4">
+    <prompt lang="en">How does Zermelo–Fraenkel set theory avoid Russell's paradox?</prompt>
+    <answer correct="false">It bans all infinite sets</answer>
+    <answer correct="false">It declares the paradox true</answer>
+    <answer correct="true">New sets are cut from existing sets</answer>
+    <answer correct="false">It drops the empty set</answer>
+    <explanation lang="en">The axiom of separation only forms {x in A : property} inside a set A that already exists, so no 'set of all sets' can be built.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_137" level="4">
+    <prompt lang="en">Gödel's second incompleteness theorem says a consistent system like Peano arithmetic cannot...</prompt>
+    <answer correct="false">Prove any statement at all</answer>
+    <answer correct="true">Prove its own consistency</answer>
+    <answer correct="false">Contain the number zero</answer>
+    <answer correct="false">Be written down in full</answer>
+    <explanation lang="en">If such a system could prove its own consistency, it would be inconsistent. Its consistency can only be shown from a stronger system.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_138" level="4">
+    <prompt lang="en">Gödel's unprovable sentence says, roughly, what about itself?</prompt>
+    <answer correct="true">'This statement cannot be proved here'</answer>
+    <answer correct="false">'This statement is false'</answer>
+    <answer correct="false">'Every true statement can be proved here'</answer>
+    <answer correct="false">'Zero equals one'</answer>
+    <explanation lang="en">Unlike the liar sentence, it speaks of provability, not truth. If the system is consistent, the sentence is true and unprovable in it.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_139" level="4">
+    <prompt lang="en">Why is 'the smallest positive integer not definable in fewer than twenty words' paradoxical?</prompt>
+    <answer correct="false">No such integer exists</answer>
+    <answer correct="false">It secretly refers to an infinite number</answer>
+    <answer correct="false">It defines a negative number</answer>
+    <answer correct="true">The phrase itself has under 20 words</answer>
+    <explanation lang="en">Finitely many numbers have definitions under 20 words, so such a number exists, yet this phrase defines it. Russell credited G. G. Berry.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_140" level="4">
+    <prompt lang="en">From the sentence 'If this sentence is true, then X', naive logic lets one prove what?</prompt>
+    <answer correct="false">Only that X is false</answer>
+    <answer correct="true">Any claim X at all</answer>
+    <answer correct="false">Nothing; it is meaningless</answer>
+    <answer correct="false">Only claims about numbers</answer>
+    <explanation lang="en">Assume the sentence; then X follows, so the sentence holds, so X is true. Haskell Curry (1942) showed this works for any X.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_141" level="4">
+    <prompt lang="en">The Koch snowflake has infinite perimeter. Its area is how many times that of the starting triangle?</prompt>
+    <answer correct="false">Infinitely many times</answer>
+    <answer correct="false">2 times</answer>
+    <answer correct="true">8/5 times</answer>
+    <answer correct="false">4/3 times</answer>
+    <explanation lang="en">Each step adds triangles whose total area forms a geometric series. It converges, giving 8/5 of the original triangle's area.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_142" level="4">
+    <prompt lang="en">How many terms of the harmonic series 1 + 1/2 + 1/3 + ... are needed for the sum to pass 10?</prompt>
+    <answer correct="true">12,367</answer>
+    <answer correct="false">1,000</answer>
+    <answer correct="false">100</answer>
+    <answer correct="false">About a billion</answer>
+    <explanation lang="en">The partial sum is about ln n + 0.577, so it passes 10 at n = 12,367. Passing 100 would take about 1.5 × 10^43 terms.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_143" level="4">
+    <prompt lang="en">Riemann's rearrangement theorem: a conditionally convergent series can be reordered to sum to...</prompt>
+    <answer correct="false">Only its original sum</answer>
+    <answer correct="false">Only zero</answer>
+    <answer correct="false">Only a larger sum</answer>
+    <answer correct="true">Any real number at all</answer>
+    <explanation lang="en">Its positive terms and its negative terms each diverge, so picking them in a suitable order can steer the partial sums to any target.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_144" level="4">
+    <prompt lang="en">What is the sum of the alternating harmonic series 1 − 1/2 + 1/3 − 1/4 + ...?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">ln 2 ≈ 0.693</answer>
+    <answer correct="false">π/4</answer>
+    <answer correct="false">It diverges</answer>
+    <explanation lang="en">Unlike the harmonic series, alternating signs make it converge, to ln 2. Reordered, the same terms can give a different sum.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_145" level="4">
+    <prompt lang="en">Stacking identical books at a table's edge, how far can the top book overhang, given enough books?</prompt>
+    <answer correct="false">Half a book length</answer>
+    <answer correct="false">One book length</answer>
+    <answer correct="true">As far as we like</answer>
+    <answer correct="false">Two book lengths</answer>
+    <explanation lang="en">With n books the overhang can reach half the nth harmonic number, which diverges, so there is no limit; 4 books already pass one length.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_146" level="4">
+    <prompt lang="en">Karl Weierstrass's 1872 function showed that a function can be...</prompt>
+    <answer correct="true">Continuous everywhere, differentiable nowhere</answer>
+    <answer correct="false">Differentiable everywhere, continuous nowhere</answer>
+    <answer correct="false">Undefined at every rational number</answer>
+    <answer correct="false">Faster-growing than any exponential</answer>
+    <explanation lang="en">His sum of cosine waves has no tangent at any point. Many at the time called such functions 'monsters'.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_147" level="4">
+    <prompt lang="en">The Cantor set (remove middle thirds forever) has total length 0. How many points does it have?</prompt>
+    <answer correct="false">Only the endpoints 0 and 1</answer>
+    <answer correct="false">Finitely many</answer>
+    <answer correct="false">Countably many</answer>
+    <answer correct="true">Uncountably many</answer>
+    <explanation lang="en">Its points are exactly the numbers in [0, 1] whose base-3 digits are all 0s and 2s, and these are as many as all the reals.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_148" level="4">
+    <prompt lang="en">What did Giuseppe Peano's 1890 curve show?</prompt>
+    <answer correct="false">Every closed curve has a finite length</answer>
+    <answer correct="true">A continuous curve can fill a square</answer>
+    <answer correct="false">Every continuous curve has a tangent</answer>
+    <answer correct="false">The circle can be squared</answer>
+    <explanation lang="en">It maps the interval [0, 1] continuously onto a whole square, breaking the intuition that a curve is thin and one-dimensional.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_149" level="4">
+    <prompt lang="en">Many candidates come one by one, each hired or rejected on the spot. Best chance of hiring the best?</prompt>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 10%</answer>
+    <answer correct="true">About 37%</answer>
+    <answer correct="false">About 1/n</answer>
+    <explanation lang="en">Skip the first n/e (about 37%), then take the first one better than all before. This finds the best with chance tending to 1/e.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_150" level="4">
+    <prompt lang="en">n guests get their hats back at random. As n grows, the chance nobody gets their own hat tends to?</prompt>
+    <answer correct="true">1/e ≈ 36.8%</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">1/2</answer>
+    <explanation lang="en">The share of derangements tends to 1/e, and is already 36.79% for 10 guests. It hardly depends on the number of guests.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_151" level="4">
+    <prompt lang="en">With Efron's four dice, A beats B, B beats C, C beats D and D beats A. Each with what probability?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">5/9</answer>
+    <answer correct="false">3/4</answer>
+    <answer correct="true">2/3</answer>
+    <explanation lang="en">'Beats' is not transitive here: every die loses to another one 2/3 of the time, so whoever chooses second can always pick a winner.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_152" level="4">
+    <prompt lang="en">Flipping a fair coin, what is the expected number of flips to first see HH, and to first see HT?</prompt>
+    <answer correct="false">4 for both</answer>
+    <answer correct="true">6 for HH, 4 for HT</answer>
+    <answer correct="false">4 for HH, 6 for HT</answer>
+    <answer correct="false">2 for both</answer>
+    <explanation lang="en">After an H, a miss for HT (another H) still leaves us one step away, but a miss for HH (a T) sends us back to the start.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_153" level="4">
+    <prompt lang="en">Which beats even odds: at least one 6 in 4 rolls, or at least one double 6 in 24 rolls of two dice?</prompt>
+    <answer correct="true">Only one 6 in 4 rolls</answer>
+    <answer correct="false">Only one double 6 in 24 rolls</answer>
+    <answer correct="false">Both are better than even</answer>
+    <answer correct="false">Neither is better than even</answer>
+    <explanation lang="en">1 − (5/6)^4 ≈ 51.8%, but 1 − (35/36)^24 ≈ 49.1%. The Chevalier de Méré's puzzle helped spark Pascal and Fermat's letters of 1654.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_154" level="4">
+    <prompt lang="en">Arrow's theorem: no ranked voting rule for 3+ options meets all of some fairness conditions. One is?</prompt>
+    <answer correct="false">Secret ballots for every voter</answer>
+    <answer correct="false">A runoff between the top two</answer>
+    <answer correct="true">Independence of irrelevant alternatives</answer>
+    <answer correct="false">Each voter ranks at most two options</answer>
+    <explanation lang="en">The others are unrestricted domain, unanimity (Pareto) and non-dictatorship. Kenneth Arrow proved it in 1951 and won a Nobel in 1972.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_155" level="4">
+    <prompt lang="en">Sleeping Beauty wakes once if a coin lands heads, twice (memory wiped) if tails. Credence in heads?</prompt>
+    <answer correct="false">Exactly 1/2, proven</answer>
+    <answer correct="false">Exactly 1/3, proven</answer>
+    <answer correct="false">Exactly 2/3, proven</answer>
+    <answer correct="true">Still debated: mostly 1/3 vs 1/2</answer>
+    <explanation lang="en">Thirders count awakenings and say 1/3; halfers say the coin is fair and she learns nothing new, so 1/2. Philosophers still disagree.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_156" level="4">
+    <prompt lang="en">Is there one agreed explanation of what goes wrong in the two envelopes paradox?</prompt>
+    <answer correct="true">No, several resolutions are still debated</answer>
+    <answer correct="false">Yes: the expected 25% gain is perfectly real</answer>
+    <answer correct="false">Yes, always keep the first one</answer>
+    <answer correct="false">No, the problem has no flaw</answer>
+    <explanation lang="en">Most agree the switching argument is flawed but disagree on exactly why: priors, infinite expectations or one symbol used for two amounts.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_157" level="4">
+    <prompt lang="en">By the birthday paradox, about how many tries find a collision in an ideal n-bit hash function?</prompt>
+    <answer correct="false">About 2^n</answer>
+    <answer correct="false">About n²</answer>
+    <answer correct="true">About 2^(n/2)</answer>
+    <answer correct="false">About n/2</answer>
+    <explanation lang="en">With N = 2^n outputs, about √N tries give a good chance of a match, so a 128-bit hash has only about 64 bits of collision resistance.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_158" level="4">
+    <prompt lang="en">How many others are needed for a better than 50% chance that one shares a given person's birthday?</prompt>
+    <answer correct="false">183</answer>
+    <answer correct="true">253</answer>
+    <answer correct="false">365</answer>
+    <answer correct="false">23</answer>
+    <explanation lang="en">1 − (364/365)^n first passes 1/2 at n = 253, about 11 times the 23 people needed for a match between any two.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_159" level="4">
+    <prompt lang="en">In 1881, Simon Newcomb noticed the first-digit pattern later called Benford's law. From what?</prompt>
+    <answer correct="false">Stock prices in newspapers</answer>
+    <answer correct="false">Tables of census figures for US cities</answer>
+    <answer correct="false">Ship logbooks</answer>
+    <answer correct="true">Worn early pages of logarithm tables</answer>
+    <explanation lang="en">The pages for numbers starting with 1 were the most worn. Physicist Frank Benford rediscovered and tested the pattern in 1938.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_160" level="4">
+    <prompt lang="en">Which French mathematician wrote of typing monkeys in 1913, an early infinite monkey theorem?</prompt>
+    <answer correct="false">Arthur Eddington</answer>
+    <answer correct="true">Émile Borel</answer>
+    <answer correct="false">Jorge Luis Borges</answer>
+    <answer correct="false">Thomas Huxley</answer>
+    <explanation lang="en">Émile Borel used a million monkeys at typewriters to picture a very unlikely event. Eddington and Borges later reused the image.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_161" level="5">
+    <prompt lang="en">What is the smallest number of pieces needed for the Banach–Tarski doubling of a solid ball?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">Infinitely many</answer>
+    <explanation lang="en">Raphael Robinson proved in 1947 that 5 pieces suffice and that no smaller number works for a solid ball.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_162" level="5">
+    <prompt lang="en">Why is there no Banach–Tarski paradox for a disc in the plane?</prompt>
+    <answer correct="true">All plane sets can get a consistent area</answer>
+    <answer correct="false">A disc has fewer points than a ball</answer>
+    <answer correct="false">Cutting is impossible in 2D</answer>
+    <answer correct="false">Choice fails in two dimensions</answer>
+    <explanation lang="en">The plane's group of motions is amenable, so Banach (1923) could give every planar set a finitely additive area that motions preserve.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_163" level="5">
+    <prompt lang="en">Tarski's circle-squaring problem: can a disc be cut up and moved into a square of the same area?</prompt>
+    <answer correct="false">No, it is impossible</answer>
+    <answer correct="false">Only with infinitely many pieces</answer>
+    <answer correct="false">Only if the square is larger</answer>
+    <answer correct="true">Yes, with finitely many pieces</answer>
+    <explanation lang="en">Miklós Laczkovich proved it in 1990, with about 10^50 pieces moved only by translations, with no rotations at all.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_164" level="5">
+    <prompt lang="en">Banach and Tarski built on which 1914 result about cutting up the surface of a sphere?</prompt>
+    <answer correct="false">The Vitali set paradox</answer>
+    <answer correct="true">The Hausdorff paradox</answer>
+    <answer correct="false">Skolem's paradox</answer>
+    <answer correct="false">Richard's paradox</answer>
+    <explanation lang="en">Felix Hausdorff showed that a sphere, minus a countable set, splits into pieces A, B, C with A, B, C and B ∪ C all congruent.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_165" level="5">
+    <prompt lang="en">ZFC proves uncountable sets exist, yet if consistent it has a countable model. How is this resolved?</prompt>
+    <answer correct="false">ZFC must be inconsistent</answer>
+    <answer correct="false">Uncountable sets do not really exist</answer>
+    <answer correct="true">'Countable' is relative to the model</answer>
+    <answer correct="false">The reals are really countable</answer>
+    <explanation lang="en">This is Skolem's paradox. Inside the countable model, the bijection that would count its 'uncountable' sets is missing.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_166" level="5">
+    <prompt lang="en">The Burali-Forti paradox (1897) shows that which collection cannot be a set?</prompt>
+    <answer correct="true">The collection of all ordinals</answer>
+    <answer correct="false">The collection of all even numbers</answer>
+    <answer correct="false">The collection of all real numbers</answer>
+    <answer correct="false">The empty set</answer>
+    <explanation lang="en">If all ordinals formed a set, it would be well-ordered and have an ordinal of its own, larger than every ordinal, itself included.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_167" level="5">
+    <prompt lang="en">What is known about the continuum hypothesis (no infinity strictly between ℕ and ℝ in size)?</prompt>
+    <answer correct="false">Cantor proved it true</answer>
+    <answer correct="false">Gödel proved it false</answer>
+    <answer correct="false">Paul Cohen proved it true in 1963</answer>
+    <answer correct="true">ZFC can neither prove nor refute it</answer>
+    <explanation lang="en">Gödel (1940) showed ZFC cannot refute it, and Paul Cohen (1963) showed ZFC cannot prove it, using his new method of forcing.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_168" level="5">
+    <prompt lang="en">What is surprising about Goodstein sequences, which grow enormously at first?</prompt>
+    <answer correct="false">They grow forever</answer>
+    <answer correct="true">They always hit 0, yet PA cannot prove it</answer>
+    <answer correct="false">They reach 0 only for small starting values</answer>
+    <answer correct="false">Their behavior is still unknown</answer>
+    <explanation lang="en">Goodstein (1944) proved every such sequence ends at 0. Kirby and Paris (1982) showed Peano arithmetic (PA) cannot prove this.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_169" level="5">
+    <prompt lang="en">Gentzen proved Peano arithmetic consistent in 1936. Why doesn't that contradict Gödel?</prompt>
+    <answer correct="false">It shows Gödel was wrong</answer>
+    <answer correct="false">It used only the axioms of Peano arithmetic</answer>
+    <answer correct="true">It used induction up to the ordinal ε₀</answer>
+    <answer correct="false">A flaw was later found in it</answer>
+    <explanation lang="en">His proof used transfinite induction up to ε₀, which Peano arithmetic itself cannot prove. Gödel only rules out a proof from within.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_170" level="5">
+    <prompt lang="en">A formal Berry paradox proves which result about the shortest description of a string?</prompt>
+    <answer correct="true">Kolmogorov complexity is uncomputable</answer>
+    <answer correct="false">Every whole number has a short description</answer>
+    <answer correct="false">The halting problem is solvable</answer>
+    <answer correct="false">English has finitely many words</answer>
+    <explanation lang="en">If a program could compute shortest-description lengths, a short program could find 'the first string needing a long one'.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_171" level="5">
+    <prompt lang="en">Unlike the liar or Russell's paradox, Curry's paradox needs no use of which logical ingredient?</prompt>
+    <answer correct="false">Self-reference</answer>
+    <answer correct="false">Implication (if... then)</answer>
+    <answer correct="false">Any logical rule at all</answer>
+    <answer correct="true">Negation</answer>
+    <explanation lang="en">It uses only self-reference and 'if... then', so logics that weaken negation to escape the liar can still fall to Curry's paradox.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_172" level="5">
+    <prompt lang="en">In what sense can 1 + 2 + 3 + 4 + ... be assigned the value −1/12?</prompt>
+    <answer correct="false">Its partial sums approach it</answer>
+    <answer correct="true">Through zeta function regularization</answer>
+    <answer correct="false">By Cesàro averaging</answer>
+    <answer correct="false">Through computer rounding errors</answer>
+    <explanation lang="en">The series diverges, but the analytic continuation of the Riemann zeta function gives ζ(−1) = −1/12. Such values appear in string theory.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_173" level="5">
+    <prompt lang="en">What happens to the sum of the reciprocals of the primes, 1/2 + 1/3 + 1/5 + 1/7 + 1/11 + ...?</prompt>
+    <answer correct="true">It diverges, though extremely slowly</answer>
+    <answer correct="false">It converges, very slowly, to about 2.5</answer>
+    <answer correct="false">It converges to π²/6</answer>
+    <answer correct="false">It converges to ln 2</answer>
+    <explanation lang="en">Euler showed in 1737 that it diverges, growing like ln ln n: the primes up to 10 million give a sum of only about 3.04.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_174" level="5">
+    <prompt lang="en">Delete from the harmonic series every term whose denominator contains the digit 9. What happens?</prompt>
+    <answer correct="false">It diverges like the harmonic series</answer>
+    <answer correct="false">It converges to exactly 9</answer>
+    <answer correct="true">It converges, to about 22.92</answer>
+    <answer correct="false">It converges to about 2.3</answer>
+    <explanation lang="en">Kempner (1914): almost all large numbers contain a 9, so the surviving terms thin out fast enough for the sum to converge, to about 22.92.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_175" level="5">
+    <prompt lang="en">What is the fractal (similarity) dimension of the Koch curve?</prompt>
+    <answer correct="false">Exactly 1</answer>
+    <answer correct="false">About 1.58</answer>
+    <answer correct="false">Exactly 2</answer>
+    <answer correct="true">About 1.26</answer>
+    <explanation lang="en">Each step makes 4 copies scaled by 1/3, so 3^D = 4 and D = log 4 / log 3 ≈ 1.26: more than a line, less than a plane.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_176" level="5">
+    <prompt lang="en">In Mandelbrot's 1967 paper, about what fractal dimension did the west coast of Britain have?</prompt>
+    <answer correct="true">About 1.25</answer>
+    <answer correct="false">About 1.02</answer>
+    <answer correct="false">About 1.75</answer>
+    <answer correct="false">Exactly 2</answer>
+    <explanation lang="en">From Richardson's data, measured length grows like (ruler length)^(1 − D) with D ≈ 1.25. South Africa's smooth coast was about 1.02.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_177" level="5">
+    <prompt lang="en">For 3+ candidates, what does the Gibbard–Satterthwaite theorem say about deterministic voting rules?</prompt>
+    <answer correct="false">Every rule finds a Condorcet winner</answer>
+    <answer correct="true">Every non-dictatorial rule invites tactics</answer>
+    <answer correct="false">Plurality voting cannot be manipulated</answer>
+    <answer correct="false">Ranked ballots always beat approval</answer>
+    <explanation lang="en">Unless one voter dictates or some candidate can never win, some voter can sometimes gain by ranking insincerely.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_178" level="5">
+    <prompt lang="en">With 3 candidates and very many voters ranking at random, how often is there no Condorcet winner?</prompt>
+    <answer correct="false">About 0.1%</answer>
+    <answer correct="false">About 33%</answer>
+    <answer correct="true">About 8.8%</answer>
+    <answer correct="false">About 50%</answer>
+    <explanation lang="en">With all rankings equally likely, the chance of a majority cycle tends to 1/4 − (3/(2π))·arcsin(1/3) ≈ 8.8% (Guilbaud, 1952).</explanation>
+  </question>
+  <question id="sci_math_paradoxes_179" level="5">
+    <prompt lang="en">In 1985 Feinstein found lung cancer survival rose in every stage with no real gain overall. Why?</prompt>
+    <answer correct="true">Better scans moved patients to later stages</answer>
+    <answer correct="false">A new drug improved survival in every stage</answer>
+    <answer correct="false">Patients were counted twice</answer>
+    <answer correct="false">Survival data were faked</answer>
+    <explanation lang="en">Better imaging found small spread, moving the sickest early-stage patients into later stages: the Will Rogers phenomenon.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_180" level="5">
+    <prompt lang="en">Miller and Sanjurjo (2018) reopened the hot hand debate. What flaw did they find in the 1985 study?</prompt>
+    <answer correct="false">The original data were faked</answer>
+    <answer correct="false">Players shot better when tired</answer>
+    <answer correct="false">Streaks were counted too often</answer>
+    <answer correct="true">Post-streak hit rates are biased downward</answer>
+    <explanation lang="en">In finite sequences the hit share right after hits is expected to fall below the hit rate. Corrected, the data suggest a modest hot hand.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_181" level="5">
+    <prompt lang="en">In his 2000 paper on the Sleeping Beauty problem, which credence in heads did Adam Elga defend?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/3</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/4</answer>
+    <explanation lang="en">Elga argued for 1/3 and David Lewis replied with 1/2. The problem is still debated, with thirders, halfers and other views.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_182" level="5">
+    <prompt lang="en">Why can't the other envelope hold 2A or A/2 with chance 1/2 for every possible amount A?</prompt>
+    <answer correct="true">No distribution is uniform over all amounts</answer>
+    <answer correct="false">The two envelopes are not symmetric</answer>
+    <answer correct="false">The amounts must be whole numbers</answer>
+    <answer correct="false">The host always picks the larger one</answer>
+    <explanation lang="en">That needs a uniform distribution over infinitely many scales, which does not exist. Some priors still favor switching, so debate goes on.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_183" level="5">
+    <prompt lang="en">St. Petersburg game paying $2^k, capped at the casino's $2^30 (about $1 billion). Expected prize?</prompt>
+    <answer correct="false">About $1 billion</answer>
+    <answer correct="false">Infinite</answer>
+    <answer correct="true">About $31</answer>
+    <answer correct="false">About $2</answer>
+    <explanation lang="en">Each of the first 30 outcomes adds $1, and all longer games together add $1 more: $31. Real limits shrink the 'infinite' value.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_184" level="5">
+    <prompt lang="en">Who first posed the St. Petersburg problem, in a 1713 letter to Pierre Raymond de Montmort?</prompt>
+    <answer correct="false">Daniel Bernoulli</answer>
+    <answer correct="false">Pierre de Fermat</answer>
+    <answer correct="false">Blaise Pascal</answer>
+    <answer correct="true">Nicolaus Bernoulli</answer>
+    <explanation lang="en">Nicolaus Bernoulli posed it. His cousin Daniel published the utility-based answer in 1738 in the journal of the St. Petersburg Academy.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_185" level="5">
+    <prompt lang="en">Bus gaps alternate 5 min and 15 min. Arriving at a random time, what is the average wait?</prompt>
+    <answer correct="false">5 minutes</answer>
+    <answer correct="true">6.25 minutes</answer>
+    <answer correct="false">7.5 minutes</answer>
+    <answer correct="false">10 minutes</answer>
+    <explanation lang="en">Mean wait = E[T²] / (2E[T]) = 125 / 20 = 6.25 min. The 15-minute gaps fill 75% of the time, so arrivals land in them more often.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_186" level="5">
+    <prompt lang="en">A random friend's average friend count is E[d²]/E[d]. When does it equal the average E[d]?</prompt>
+    <answer correct="false">When the network is very large</answer>
+    <answer correct="false">When all friendships are mutual</answer>
+    <answer correct="false">When everyone has at least one friend</answer>
+    <answer correct="true">When everyone has the same number of friends</answer>
+    <explanation lang="en">E[d²]/E[d] = E[d] + Var(d)/E[d], so the two are equal only when the variance is 0: everyone has the same number of friends.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_187" level="5">
+    <prompt lang="en">Christakis and Fowler's 2009 Harvard flu study: when did named friends get sick, vs random students?</prompt>
+    <answer correct="true">About two weeks earlier</answer>
+    <answer correct="false">At the same time</answer>
+    <answer correct="false">About two weeks later</answer>
+    <answer correct="false">Only the next year</answer>
+    <explanation lang="en">Friends sit more centrally in the network, so the flu reached them about two weeks sooner. The friendship paradox can give early warning.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_188" level="5">
+    <prompt lang="en">Pick door 1. The host, who opens the lowest-numbered goat door he can, opens door 3. P(switch wins)?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">1/3</answer>
+    <explanation lang="en">If the car were behind door 1, he would have opened door 2. So door 3 means the car is behind door 2: switching wins for sure.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_189" level="5">
+    <prompt lang="en">For Bertrand's random chord, which answer did E. T. Jaynes (1973) argue for, and why?</prompt>
+    <answer correct="true">1/2, from invariance to shifts and scaling</answer>
+    <answer correct="false">1/3, from random endpoints</answer>
+    <answer correct="false">1/4, from random midpoints</answer>
+    <answer correct="false">That no answer can ever be called correct</answer>
+    <explanation lang="en">Jaynes asked which method is unchanged if the circle is moved or rescaled, as with straws tossed at a circle. Only 'random radius', 1/2, is.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_190" level="5">
+    <prompt lang="en">An 8 × 8 square is cut and rebuilt as a 5 × 13 rectangle: 64 = 65? Which identity explains it?</prompt>
+    <answer correct="false">The Pythagorean theorem</answer>
+    <answer correct="false">Euler's identity</answer>
+    <answer correct="false">Fermat's little theorem for prime numbers</answer>
+    <answer correct="true">Cassini's identity for Fibonacci numbers</answer>
+    <explanation lang="en">For consecutive Fibonacci numbers, F(n−1)·F(n+1) − F(n)² = ±1, so 5 × 13 − 8² = 1. A thin diagonal gap holds the extra unit.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_191" level="5">
+    <prompt lang="en">100 prisoners each open 50 of 100 boxes to find their own number. Best chance that all succeed?</prompt>
+    <answer correct="false">Nearly 0, like random guessing</answer>
+    <answer correct="true">About 31%</answer>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 37%</answer>
+    <explanation lang="en">Each starts at the box with their own number and follows the cycle. All succeed if no cycle is longer than 50: about 31.2%.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_192" level="5">
+    <prompt lang="en">Penney's game: a rival picks HHH. Which 3-flip pattern should we pick, and how often does it win?</prompt>
+    <answer correct="true">THH, winning 7/8 of the time</answer>
+    <answer correct="false">HHT, winning 3/4 of the time</answer>
+    <answer correct="false">TTT, winning 7/8 of the time</answer>
+    <answer correct="false">HTH, winning 2/3 of the time</answer>
+    <explanation lang="en">Unless HHH comes in the first 3 flips (chance 1/8), any HHH is preceded by a T, so THH appears first. THH wins 7/8 of the time.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_193" level="5">
+    <prompt lang="en">What does Lindley's paradox (1957) describe in very large samples?</prompt>
+    <answer correct="false">Both approaches always agree</answer>
+    <answer correct="false">Large samples make p-values useless</answer>
+    <answer correct="true">p &lt; 0.05 yet the posterior favors the null</answer>
+    <answer correct="false">Priors stop mattering in large samples</answer>
+    <explanation lang="en">With huge n, a result can be 'significant' at p &lt; 0.05 while a Bayesian analysis with a diffuse prior strongly favors the null hypothesis.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_194" level="5">
+    <prompt lang="en">Stein's paradox: jointly estimating k normal means, sample means can be beaten once k is at least?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">From 3 means up, the James–Stein estimator has lower total expected squared error for every true value, even for unrelated quantities.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_195" level="5">
+    <prompt lang="en">In Lord's paradox (1967), two statisticians study the same weight data on two groups. What happens?</prompt>
+    <answer correct="false">One analysis has an arithmetic error</answer>
+    <answer correct="true">Two sound analyses reach opposite answers</answer>
+    <answer correct="false">The data were collected twice</answer>
+    <answer correct="false">Weight cannot be measured reliably</answer>
+    <explanation lang="en">One compares mean weight gains and finds no effect; the other adjusts for starting weight and finds one. They ask different questions.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_196" level="5">
+    <prompt lang="en">The Allais paradox (1953) shows real choices often violate which part of decision theory?</prompt>
+    <answer correct="false">The law of large numbers</answer>
+    <answer correct="true">Expected utility's independence axiom</answer>
+    <answer correct="false">Bayes' theorem</answer>
+    <answer correct="false">The central limit theorem</answer>
+    <explanation lang="en">Many prefer a sure $1 million to a gamble, yet reverse that preference when both options are diluted by the same chance of nothing.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_197" level="5">
+    <prompt lang="en">In 1957 Stephen Smale proved that a sphere can be turned inside out in 3D. Under which rules?</prompt>
+    <answer correct="false">Tearing one small hole is allowed</answer>
+    <answer correct="false">It must be cut along a great circle</answer>
+    <answer correct="true">Self-crossing allowed, but no creases</answer>
+    <answer correct="false">Stretching only, never self-crossing</answer>
+    <explanation lang="en">The surface may pass through itself but must stay smooth, with no tears or sharp folds. The proof came years before anyone could picture it.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_198" level="5">
+    <prompt lang="en">Simpson's paradox is named after Edward Simpson (1951). Who had already described it in 1903?</prompt>
+    <answer correct="false">Ronald Fisher</answer>
+    <answer correct="true">Udny Yule</answer>
+    <answer correct="false">Francis Galton</answer>
+    <answer correct="false">Florence Nightingale</answer>
+    <explanation lang="en">Udny Yule wrote about it in 1903, and Karl Pearson's group noticed it even earlier, so it is also called the Yule–Simpson effect.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_199" level="5">
+    <prompt lang="en">Which mathematician argued in 1754 that two coin tosses give at least one head with chance 2/3?</prompt>
+    <answer correct="false">Leonhard Euler</answer>
+    <answer correct="false">Daniel Bernoulli</answer>
+    <answer correct="false">Joseph-Louis Lagrange</answer>
+    <answer correct="true">Jean d'Alembert</answer>
+    <explanation lang="en">D'Alembert counted H, TH and TT as equally likely. They are not: H covers both HH and HT, so the right answer is 3/4.</explanation>
+  </question>
+  <question id="sci_math_paradoxes_200" level="5">
+    <prompt lang="en">Who first posed the Monty Hall problem by name, in 1975 letters to The American Statistician?</prompt>
+    <answer correct="false">Marilyn vos Savant</answer>
+    <answer correct="false">Martin Gardner</answer>
+    <answer correct="true">Steve Selvin</answer>
+    <answer correct="false">Paul Erdős</answer>
+    <explanation lang="en">Biostatistician Steve Selvin posed and solved it in 1975, 15 years before Marilyn vos Savant's column made it famous.</explanation>
+  </question>
+</question-bank>

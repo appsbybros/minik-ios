@@ -2,10 +2,12 @@ import XCTest
 @testable import MinikTripleShot
 
 /// Audio parity tests.
-/// * BasketballAudio (view/BasketballAudio.kt, spec 07 §4.10): which foley plays for consecutive world snapshots —
-///   catch 0.55 on every owner change while a ball exists (pick-up, release, first held frame), bounce 0.5 when the
-///   dribble phase crosses 0.5 upward (> 300 ms apart), swish 0.65 for |netSway| > 0.005 (> 900 ms apart), all gated by
-///   the "sound" preference and by the load-complete listener. The SoundPool is a recording fake.
+/// * BasketballAudio (view/BasketballAudio.kt, spec 07 §4.10, Android 69f01a4): which foley plays for consecutive world
+///   snapshots — catch 0.55 on every owner change while a ball exists (pick-up, release, first held frame), bounce 0.5
+///   when the dribble phase crosses 0.5 upward (> 300 ms apart); the net sway no longer plays anything — and which ball
+///   contact plays (`contact(kind, strength01)`: net swish 0.8, rim and glass 0.3 + 0.55 s, floor bounce 0.12 + 0.43 s,
+///   at least 90 ms apart per kind), all gated by the "sound" preference and by the load-complete listener. The
+///   SoundPool is a recording fake.
 /// * AndroidKit SoundPool / ToneGenerator (AAudio.swift) rendered offline with an engine-less mixer: stereo gains,
 ///   loops, stream stealing, pause/autoPause, Android's argument checks, and the AOSP fixed-point TONE_PROP_ACK
 ///   (expected samples computed from the AOSP WaveGenerator integer arithmetic).
@@ -67,6 +69,8 @@ final class AudioTests: XCTestCase {
     private static let BOUNCE = 1
     private static let CATCH = 2
     private static let SWISH = 3
+    private static let RIM = 4
+    private static let BOARD = 5
 
     private var prefs: ASharedPreferences!
     private var pool: FakeSoundPool!
@@ -96,6 +100,8 @@ final class AudioTests: XCTestCase {
         pool.complete(AudioTests.BOUNCE)
         pool.complete(AudioTests.CATCH)
         pool.complete(AudioTests.SWISH)
+        pool.complete(AudioTests.RIM)
+        pool.complete(AudioTests.BOARD)
     }
 
     private func actor(_ id: String, _ motion: TripleShotPlayerRenderer.Motion = .IDLE,
@@ -127,14 +133,15 @@ final class AudioTests: XCTestCase {
 
     // MARK: - BasketballAudio
 
-    func testLoadsTheThreeFoleySoundsInKotlinOrder() {
-        XCTAssertEqual(pool.loads, [R.raw.basket_bounce, R.raw.basket_catch, R.raw.basket_swish])
+    func testLoadsTheFoleySoundsInKotlinOrder() {
+        XCTAssertEqual(pool.loads, [R.raw.basket_bounce, R.raw.basket_catch, R.raw.basket_net_swish, R.raw.basket_rim,
+                                    R.raw.basket_backboard])
         XCTAssertTrue(pool.plays.isEmpty)
     }
 
     func testNothingPlaysBeforeItsLoadCompleted() {
         held("a")                                    // catch not loaded yet: silent, the owner is still tracked
-        audio.frame(scene([], netSway: 0.02))        // swish not loaded: silent
+        audio.contact(kind: .SWISH, strength01: 1)   // swish not loaded: silent
         XCTAssertTrue(pool.plays.isEmpty)
         pool.complete(AudioTests.CATCH)
         held("b")
@@ -197,32 +204,67 @@ final class AudioTests: XCTestCase {
         XCTAssertEqual(played, [AudioTests.CATCH, AudioTests.BOUNCE])
     }
 
-    func testSwishNeedsNetSwayAboveTheThresholdMoreThan900msApart() {
+    /// Android a3f8ec2: the net sway of a frame plays nothing; the court calls contact(SWISH) when the ball goes in.
+    func testTheNetSwayNoLongerPlaysASwish() {
         loadAll()
-        audio.frame(scene([], netSway: 0.005))       // not above 0.005
-        audio.frame(scene([], netSway: 0.0051))      // swish
-        clock.now += 900
-        audio.frame(scene([], netSway: -0.02))       // |sway| counts, but only 900 ms later
+        audio.frame(scene([], netSway: 0.02))
+        clock.now += 1000
+        audio.frame(scene([], netSway: -0.5))
+        XCTAssertTrue(pool.plays.isEmpty)
+    }
+
+    func testEachContactPlaysItsSoundLouderTheHarderItIs() {
+        loadAll()
+        audio.contact(kind: .SWISH, strength01: 0)                 // the net is always 0.8
+        audio.contact(kind: .RIM, strength01: 1)                   // 0.3 + 0.55
+        audio.contact(kind: .BOARD, strength01: 0)                 // 0.3
+        audio.contact(kind: .FLOOR, strength01: 0.5)               // the dribble sound, 0.12 + 0.43 * 0.5
+        XCTAssertEqual(played, [AudioTests.SWISH, AudioTests.RIM, AudioTests.BOARD, AudioTests.BOUNCE])
+        let rimFull: Float = 0.3 + 0.55 * 1
+        let boardTouch: Float = 0.3 + 0.55 * 0
+        let floorHalf: Float = 0.12 + 0.43 * 0.5
+        XCTAssertEqual(pool.plays.map { $0.left }, [0.8, rimFull, boardTouch, floorHalf])
+        XCTAssertEqual(pool.plays.map { $0.right }, pool.plays.map { $0.left })
+        XCTAssertEqual(pool.plays[1],
+                       FakeSoundPool.Play(soundID: AudioTests.RIM, left: rimFull, right: rimFull, priority: 1, loop: 0, rate: 1))
+    }
+
+    func testTheStrengthIsClampedToZeroToOne() {
+        loadAll()
+        audio.contact(kind: .RIM, strength01: 7)
+        audio.contact(kind: .FLOOR, strength01: -3)
+        let rimFull: Float = 0.3 + 0.55 * 1
+        let floorTouch: Float = 0.12 + 0.43 * 0
+        XCTAssertEqual(pool.plays.map { $0.left }, [rimFull, floorTouch])
+    }
+
+    func testTheSameContactPlaysAtMostOnceEvery90msButOtherKindsStillPlay() {
+        loadAll()
+        audio.contact(kind: .RIM, strength01: 1)
+        clock.now += 89
+        audio.contact(kind: .RIM, strength01: 1)                   // 89 ms later: silent
+        audio.contact(kind: .BOARD, strength01: 1)                 // another kind: plays
         clock.now += 1
-        audio.frame(scene([], netSway: -0.02))       // swish
-        XCTAssertEqual(played, [AudioTests.SWISH, AudioTests.SWISH])
-        XCTAssertEqual(pool.plays[0],
-                       FakeSoundPool.Play(soundID: AudioTests.SWISH, left: 0.65, right: 0.65, priority: 1, loop: 0,
-                                          rate: 1))
+        audio.contact(kind: .RIM, strength01: 1)                   // 90 ms after the first rim: plays
+        XCTAssertEqual(played, [AudioTests.RIM, AudioTests.BOARD, AudioTests.RIM])
     }
 
     func testTheSoundPreferenceMutesEveryPlayButTheDebounceStillAdvances() {
         loadAll()
         prefs.edit().putBoolean("sound", false).commit()
         held("a", .DRIBBLE, 0.8)                                                      // muted catch and bounce
-        audio.frame(scene([ball("a")], [actor("a", .DRIBBLE, 0.8)], netSway: 0.02))   // muted swish
+        audio.contact(kind: .SWISH, strength01: 1)                                    // muted swish
         XCTAssertTrue(pool.plays.isEmpty)
         prefs.edit().putBoolean("sound", true).commit()
-        clock.now += 500
-        audio.frame(scene([ball("a")], [actor("a", .DRIBBLE, 0.1)], netSway: 0.02))   // 500 ms after the muted swish
-        audio.frame(scene([ball("a")], [actor("a", .DRIBBLE, 0.6)]))                  // 500 ms after the muted bounce
-        clock.now += 401
-        audio.frame(scene([ball("a")], [actor("a", .DRIBBLE, 0.6)], netSway: 0.02))   // 901 ms: swish
+        clock.now += 50
+        audio.contact(kind: .SWISH, strength01: 1)                                    // 50 ms after the muted swish
+        clock.now += 250
+        audio.frame(scene([ball("a")], [actor("a", .DRIBBLE, 0.1)]))
+        audio.frame(scene([ball("a")], [actor("a", .DRIBBLE, 0.6)]))                  // 300 ms after the muted bounce
+        clock.now += 1
+        audio.frame(scene([ball("a")], [actor("a", .DRIBBLE, 0.1)]))
+        audio.frame(scene([ball("a")], [actor("a", .DRIBBLE, 0.6)]))                  // 301 ms: bounce
+        audio.contact(kind: .SWISH, strength01: 1)                                    // 301 ms: swish
         XCTAssertEqual(played, [AudioTests.BOUNCE, AudioTests.SWISH])
     }
 
@@ -230,8 +272,10 @@ final class AudioTests: XCTestCase {
         pool.complete(AudioTests.BOUNCE)
         pool.complete(AudioTests.CATCH, -1)
         pool.complete(AudioTests.SWISH)
+        pool.complete(AudioTests.RIM, -1)
         held("a")
-        audio.frame(scene([ball("a")], [actor("a")], netSway: 0.02))
+        audio.contact(kind: .RIM, strength01: 1)
+        audio.contact(kind: .SWISH, strength01: 1)
         XCTAssertEqual(played, [AudioTests.SWISH])
     }
 

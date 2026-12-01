@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/TripleShotProgressFragment.kt (Android 6c38131), statement by statement (spec 25 sections 4.1,
+// Port of ui/TripleShotProgressFragment.kt (Android f5bc7f9), statement by statement (spec 25 sections 4.1,
 // 6.1, 7.1, 8.1-8.8). res/layout/fragment_triple_shot_progress.xml is built in code by
 // `TripleShotProgressFragment.Layout` (same tree, ids, attributes and layout params) and registered with
 // ALayoutInflater, so `Fragment(R.layout.fragment_triple_shot_progress)` inflates it like Android.
@@ -315,8 +315,8 @@ final class TripleShotProgressFragment: AFragment {
         body.addView(top)
 
         let promptText = ATextView()
-        // `attempt.prompt.ifBlank { attempt.questionId }`
-        promptText.text = attempt.prompt.kotlinIsBlank ? attempt.questionId : attempt.prompt
+        // `QuestionBidi.forDisplay(attempt.prompt.ifBlank { attempt.questionId }, rtlUi())`
+        promptText.text = QuestionBidi.forDisplay(attempt.prompt.kotlinIsBlank ? attempt.questionId : attempt.prompt, rtlUi())
         promptText.textSize = 17
         promptText.setTypeface(promptText.typeface, ATypeface.BOLD)
         promptText.setTextColor(AColor.parseColor("#1B2B32"))
@@ -347,10 +347,13 @@ final class TripleShotProgressFragment: AFragment {
         return card
     }
 
+    /** Saved attempts are shown with code and Latin runs isolated, like the quiz screens (older saves have none). */
+    private func rtlUi() -> Bool { return ["he", "iw"].contains(resources.configuration.locales[0].language) }
+
     private func addAnswerLine(parent: ALinearLayout, label: String, value: String, positive: Bool) {
         let line = ATextView()
-        // `"$label: ${value.ifBlank { "—" }}"`
-        line.text = "\(label): \(value.kotlinIsBlank ? "\u{2014}" : value)"
+        // `"$label: ${QuestionBidi.forDisplay(value.ifBlank { "—" }, rtlUi())}"`
+        line.text = "\(label): \(QuestionBidi.forDisplay(value.kotlinIsBlank ? "\u{2014}" : value, rtlUi()))"
         line.textSize = 14
         line.setTextColor(AColor.parseColor(positive ? "#246B59" : "#9C4B47"))
         line.setPadding(0, dp(value: 7), 0, 0)

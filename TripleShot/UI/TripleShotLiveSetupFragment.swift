@@ -1,6 +1,6 @@
 import Foundation
 
-/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android snapshot dd722e5), statement by statement (spec 19 §4.3 and
+/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android f5bc7f9), statement by statement (spec 19 §4.3 and
 /// §4.6.3, room calls spec 05 §4.6), plus `res/layout/fragment_triple_shot_live_setup.xml` built in code
 /// (`TripleShotLiveSetupLayout`, registered for `R.layout.fragment_triple_shot_live_setup`).
 ///
@@ -18,7 +18,7 @@ import Foundation
 /// Closures kept by views, the back dispatcher and Firebase capture `self` weakly and re-check `isAdded` like the
 /// Kotlin lambdas (a released fragment behaves as a not-added one). `throwable.message` is the AndroidKit Throwable
 /// message (`AFirebaseException.message`, nil for an unconfigured Firebase, which shows `minik_swish_firebase_error`).
-/// The Kotlin-private `playerName`, `selectedCategories`, `placeholderDrawable` and `overall` are internal so the
+/// The Kotlin-private `playerName`, `selection`, `placeholderDrawable` and `overall` are internal so the
 /// parity tests can check them.
 ///
 /// iOS-only (spec 19 §4.6.3: "iOS keeps the safe area"): the layout's ScrollView adds the system-bar and
@@ -63,12 +63,12 @@ final class TripleShotLiveSetupFragment: AFragment {
         return name.kotlinIsBlank ? getString(R.string.triple_shot_live_setup_player_fallback) : name
     }
 
-    /// Kotlin `private val selectedCategories: Set<QuestionCategory>`: the argument names parsed with `valueOf`
-    /// (invalid names dropped) in argument order, all topics (ordinal order) when empty. Recomputed on every access.
-    var selectedCategories: KLinkedSet<QuestionCategory> {
-        let names = requireArguments().getStringArrayList(TripleShotLiveSetupFragment.ARG_CATEGORIES) ?? []
-        let categories = KLinkedSet(names.compactMap { name in QuestionCategory.named(name) })
-        return categories.isEmpty ? KLinkedSet(QuestionCategory.allCases) : categories
+    /** The host's topics (arguments from before topics existed carry only subjects). Recomputed on every access. */
+    var selection: QuestionTopicCatalog.Selection {
+        return QuestionTopicCatalog.selectionOf(
+            requireArguments().getStringArrayList(TripleShotLiveSetupFragment.ARG_TOPICS),
+            requireArguments().getStringArrayList(TripleShotLiveSetupFragment.ARG_CATEGORIES)
+        )
     }
 
     /// Registers the Swift builder of `R.layout.fragment_triple_shot_live_setup` once (ALayoutInflater).
@@ -289,7 +289,7 @@ final class TripleShotLiveSetupFragment: AFragment {
         rulesSummary.text = getString(
             R.string.triple_shot_live_setup_rules,
             modeName,
-            selectedCategories.count
+            selection.keys.count
         )
     }
 
@@ -300,10 +300,11 @@ final class TripleShotLiveSetupFragment: AFragment {
 
         firebase.createRoom(
             playerName: playerName,
-            selectedCategories: selectedCategories,
+            selectedCategories: selection.categories,
             gameType: selectedGameType,
             // HORSE ignores the timer in-game. Keeping 60 preserves one stable Firebase shape.
-            timeLimitSeconds: TripleShotLiveSetupFragment.SHOOTING_CHALLENGE_SECONDS
+            timeLimitSeconds: TripleShotLiveSetupFragment.SHOOTING_CHALLENGE_SECONDS,
+            selectedTopicKeys: selection.keys
         ) { [weak self] result in
             guard let self, self.isAdded else { return }
 
@@ -349,8 +350,11 @@ final class TripleShotLiveSetupFragment: AFragment {
                 // runCatching { GameType.valueOf(meta.gameType) }.getOrDefault(selectedGameType)
                 let gameType = GameType.named(meta.gameType) ?? selectedGameType
 
-                // meta.categories.mapNotNull { valueOf }.toSet().ifEmpty { selectedCategories }
-                let metaCategories = KLinkedSet(meta.categories.compactMap { name in QuestionCategory.named(name) })
+                let roomTopics = QuestionTopicCatalog.selectionOf(
+                    topicKeys: meta.topics,
+                    categoryNames: meta.categories,
+                    fallback: QuestionTopicCatalog.resolve(selection.keys, [QuestionCategory]())
+                )
 
                 (parentFragment as? TripleShotHostFragment)?.startGame(
                     config: TripleShotGameConfig(
@@ -359,7 +363,8 @@ final class TripleShotLiveSetupFragment: AFragment {
                         limitMode: gameType == GameType.HORSE
                             ? GameLimitMode.BALLS_ONLY
                             : GameLimitMode.TIME_ONLY,
-                        selectedCategories: metaCategories.isEmpty ? selectedCategories : metaCategories,
+                        selectedCategories: roomTopics.categories,
+                        selectedTopicKeys: roomTopics.keys,
                         roomId: code,
                         roomStartedAtMs: meta.startedAt,
                         playerCharacterId: selectedCharacterId,
@@ -501,16 +506,19 @@ final class TripleShotLiveSetupFragment: AFragment {
 
     private static let ARG_PLAYER_NAME = "player_name"
     private static let ARG_CATEGORIES = "categories"
+    private static let ARG_TOPICS = "topics"
     private static let ARG_CHARACTER_ID = "character_id"
     private static let SHOOTING_CHALLENGE_SECONDS = 60
     private static let PREFS_NAME = "triple_shot"
     private static let KEY_PLAYER_CHARACTER = "player_character"
 
-    /// Kotlin `newInstance(playerName, selectedCategories: Set<QuestionCategory>, playerCharacterId)`. Any ordered
-    /// sequence of topics is accepted and keeps Kotlin Set semantics (first occurrence wins, iteration order kept).
+    /// Kotlin `newInstance(playerName, selectedCategories: Set<QuestionCategory>, selectedTopicKeys: Set<String>,
+    /// playerCharacterId)`. Any ordered sequence of subjects is accepted and keeps Kotlin Set semantics (first
+    /// occurrence wins, iteration order kept).
     static func newInstance<S: Sequence>(
         playerName: String,
         selectedCategories: S,
+        selectedTopicKeys: KLinkedSet<String>,
         playerCharacterId: String
     ) -> TripleShotLiveSetupFragment where S.Element == QuestionCategory {
         let categories = KLinkedSet(selectedCategories)
@@ -521,6 +529,8 @@ final class TripleShotLiveSetupFragment: AFragment {
             ARG_CATEGORIES,
             categories.elements.map { category in category.name }
         )
+        // Kotlin `ArrayList(selectedTopicKeys.sorted())` (String.compareTo).
+        arguments.putStringArrayList(ARG_TOPICS, selectedTopicKeys.elements.stableSorted { $0.javaPrecedes($1) })
         arguments.putString(ARG_CHARACTER_ID, playerCharacterId)
         fragment.arguments = arguments
         return fragment

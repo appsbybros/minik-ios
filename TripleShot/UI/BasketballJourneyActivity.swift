@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/BasketballJourneyActivity.kt (Android 6c38131), statement by statement (spec 25 sections 4.3,
+// Port of ui/BasketballJourneyActivity.kt (Android 69f01a4), statement by statement (spec 25 sections 4.3,
 // 4.4, 6.2, 7.3, 8.1-8.11): the Daily Court Journey (brief, list, game, result pages) and the app's Settings page, every
 // view built in code as in Kotlin, the game page driving an embedded TripleShotTeamCourtView in practice mode.
 //
@@ -12,7 +12,8 @@ import Foundation
 // - Beep: AToneGenerator(STREAM_MUSIC, 25).startTone(TONE_PROP_ACK, 65): the AOSP tone sequencer port (one 1200 Hz
 //   beep cut at 65 ms).
 // - Settings: "More Minik apps & games" is FamilyBridge.showMoreApps with the family adult gate (FamilyAdultGate.open);
-//   rate / share / feedback go through the fixed "8 × 7 = ?" gate (answer "56"). The App Store id of Triple Shot is
+//   rate / share / feedback go through the same shared, localized grown-up gate (Android 0ee5418: `adult` is
+//   `FamilyAdultGate.open(this, action)`, here FamilyBridge.adultGate). The App Store id of Triple Shot is
 //   not known yet and the family catalogue's "tripleshot" entry has no iOS link, so the Android intents are kept:
 //   AIntent maps the own Play listing to the App Store rating prompt (Rate) and rewrites it to the catalogue landing
 //   page in the shared text (Share); mailto: opens the mail app (Feedback).
@@ -26,6 +27,10 @@ import Foundation
 // - iOS-only (DESIGN 2.8 / 12.3): while the game's break controls are hidden, Android's only way out is the system
 //   Back key (save + brief). Here a tap on the game panel (HUD / progress bar column) while they are INVISIBLE shows
 //   them again (showBreakControls), which makes the existing Back control reachable; nothing else changes.
+// - 69f01a4 (e62a875, ebe77d5, 7509fd9): the PASS, STEAL and ALLEY instructions describe the new team controls (a
+//   press near a teammate passes with accuracy by distance, a tap on the ball runs to it for the steal, a tap on
+//   the cutter when "ALLEY-OOP" shows over them), and the alley-oop stage lets every teammate's cut go up for one
+//   (`practiceAlleyFocus`).
 
 final class BasketballJourneyActivity: AActivity {
     // Kotlin: `getSharedPreferences(if (qa) "basketball_journey_qa" else "basketball_journey", 0)`.
@@ -188,16 +193,16 @@ final class BasketballJourneyActivity: AActivity {
     private func instruction(skill: BasketballSkill) -> String {
         switch skill {
         case .MOVE: return tr(en: "Swipe to dribble. Move through the court while keeping the ball; only your own movement counts.", hebrew: "החליקו כדי לכדרר. זוזו במגרש כשהכדור אצלכם; רק התנועה שלכם נספרת.")
-        case .PASS: return tr(en: "Tap a teammate to pass. Wait until the ball arrives. Control follows the receiver, so you can pass back.", hebrew: "הקישו על חבר קבוצה כדי למסור. חכו שהכדור יגיע. השליטה עוברת למקבל ואפשר למסור בחזרה.")
+        case .PASS: return tr(en: "Tap a teammate (or right next to them) to pass. The closer your tap, the more accurate the pass. Wait until the ball arrives. Control follows the receiver, so you can pass back.", hebrew: "הקישו על חבר קבוצה (או ממש לידו) כדי למסור. ככל שההקשה קרובה יותר, המסירה מדויקת יותר. חכו שהכדור יגיע. השליטה עוברת למקבל ואפשר למסור בחזרה.")
         case .RELEASE: return tr(en: "With the ball, hold still on the court. Release when the shot meter reaches 65% or more. Moving cancels the shot.", hebrew: "כשהכדור אצלכם, לחצו בלי לזוז על המגרש. שחררו כשהמד מגיע ל־65% לפחות. תנועה מבטלת את הזריקה.")
         case .BASKET: return tr(en: "Dribble closer for an easier shot. Hold, then release at a strong meter. Only baskets from your own shots count.", hebrew: "כדררו קרוב יותר לזריקה נוחה. לחצו ושחררו כשהמד גבוה. רק סלים מהזריקות שלכם נספרים.")
         case .SWITCH: return tr(en: "While the opponents have the ball, tap another teammate to switch defender. Follow the ball together.", hebrew: "כשהכדור אצל היריבים, הקישו על חבר קבוצה אחר כדי להחליף שומר. עקבו יחד אחרי הכדור.")
-        case .STEAL: return tr(en: "Swipe close to the ball handler, then tap the court to try a steal or block. A clean catch counts; keep trying without rushing.", hebrew: "החליקו קרוב למחזיק הכדור ואז הקישו במגרש כדי לנסות לחטוף או לחסום. רק חטיפה מוצלחת נספרת; אפשר לנסות בנחת.")
+        case .STEAL: return tr(en: "Tap the ball or the player holding it. Your player runs to the ball and reaches for it as soon as it is close enough. A clean steal counts; keep trying without rushing.", hebrew: "הקישו על הכדור או על השחקן שמחזיק אותו. השחקן שלכם ירוץ אל הכדור וינסה לחטוף ברגע שיהיה קרוב מספיק. רק חטיפה מוצלחת נספרת; אפשר לנסות בנחת.")
         case .SCREEN: return tr(en: "With the ball, hold a teammate to ask for a screen. Wait for the teammate to reach and block the defender, then move into the space.", hebrew: "כשהכדור אצלכם, לחצו לחיצה ארוכה על חבר קבוצה כדי לבקש חסימה. חכו שיגיע ויחסום את השומר ואז נועו לשטח שהתפנה.")
         case .CROSSOVER: return tr(en: "With the ball, swipe left, right, left (or the reverse). The ball changes hands; stay in control of your movement.", hebrew: "כשהכדור אצלכם, החליקו שמאלה, ימינה, שמאלה — או להפך. הכדור מחליף ידיים ואתם ממשיכים לשלוט בתנועה.")
         case .BEHIND_BACK: return tr(en: "Make two left-right-left moves in quick succession. The second hand change goes behind your back. Move into the space you create.", hebrew: "בצעו פעמיים ברצף שמאלה–ימינה–שמאלה. בהחלפה השנייה הכדור עובר מאחורי הגב. נועו לשטח שהתפנה.")
         case .SPIN: return tr(en: "With the ball, draw a small circle on the court to spin. Near a guard, it may create space. A quick repeat improves your chance, but never guarantees escape.", hebrew: "כשהכדור אצלכם, ציירו עיגול קטן על המגרש כדי להסתובב. ליד שומר זה עשוי לפנות מקום. ניסיון נוסף מיד אחר כך משפר את הסיכוי, אך לא מבטיח הצלחה.")
-        case .ALLEY: return tr(en: "With the ball, double-tap a teammate for an alley-oop. An open passing lane helps. Only a completed team finish counts.", hebrew: "כשהכדור אצלכם, הקישו פעמיים על חבר קבוצה לאלי־אופ. נתיב מסירה פנוי עוזר. רק סיום קבוצתי מוצלח נספר.")
+        case .ALLEY: return tr(en: "With the ball, wait for a teammate to cut to the basket. When “ALLEY-OOP ↑” appears over them, tap them at once: the lob must reach their hands at the top of the jump. Only a completed team finish counts.", hebrew: "כשהכדור אצלכם, חכו שחבר קבוצה ירוץ לסל. כשמעליו מופיע „אלי־אופ ↑”, הקישו עליו מיד: הלוב צריך להגיע לידיים בשיא הקפיצה. רק סיום קבוצתי מוצלח נספר.")
         }
     }
 
@@ -270,9 +275,11 @@ final class BasketballJourneyActivity: AActivity {
             self.showBreakControls()
         }
         let c = TripleShotTeamCourtView(); court = c; c.setCourtStyle(style: TripleShotCourtCatalog.find(id: "sunset_pulse"))
+        c.defenseLevel = TripleShotDefenseLevelStore.load(self)
         c.configure(teamSize: stage.teamSize, humanCharacterId: "woman_dark", teammateCharacterIds: helpers,
                     opponentCharacterIds: opponents, seed: 991 + step.toLong())
-        c.practiceQuiet = stage.quiet; c.practiceAction = { [weak self, weak c] skill, amount in
+        c.practiceQuiet = stage.quiet; c.practiceAlleyFocus = { p.active == BasketballSkill.ALLEY }
+        c.practiceAction = { [weak self, weak c] skill, amount in
             guard let self = self else { return }
             if self.resumed && self.ready && !self.paused && self.page == "game" {
                 let changed = p.event(skill: skill, amount: amount)
@@ -411,14 +418,7 @@ final class BasketballJourneyActivity: AActivity {
         for (i, b) in buttons.suffix(3).enumerated() { FamilyMenu.style(v: b, color: colors[i]) }
     }
 
-    private func adult(action: @escaping () -> Void) {
-        let field = AEditText(); field.hint = "8 \u{00D7} 7 = ?"; field.textDirection = AView.TEXT_DIRECTION_LTR
-        field.layoutDirection = AView.LAYOUT_DIRECTION_LTR; field.inputType = AInputType.TYPE_CLASS_NUMBER; field.setTextColor(ink)
-        field.setHintTextColor(argbInt(0xff556477))
-        AAlertDialog.Builder(self).setTitle(tr(en: "For grown-ups", hebrew: "למבוגרים")).setView(field)
-            .setPositiveButton(tr(en: "Continue", hebrew: "המשך"), { _, _ in if field.text.ktrim() == "56" { action() } })
-            .setNegativeButton(res: android.R.string.cancel, nil).show()
-    }
+    private func adult(action: @escaping () -> Void) { FamilyBridge.adultGate(self, action) }
 
     private func external(i: AIntent) {
         do {

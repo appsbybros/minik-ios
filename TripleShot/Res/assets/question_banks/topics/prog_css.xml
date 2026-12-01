@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_css_001" level="1">
+    <prompt lang="he">מה פירוש ראשי התיבות CSS?</prompt>
+    <answer correct="true">Cascading Style Sheets</answer>
+    <answer correct="false">Computer Style Sheets</answer>
+    <answer correct="false">Creative Style System</answer>
+    <answer correct="false">Colorful Sheet Styles</answer>
+    <explanation lang="he">CSS הם Cascading Style Sheets: כללים שקובעים איך HTML נראה, ומשתלבים זה בזה בתהליך שנקרא cascade.</explanation>
+  </question>
+  <question id="prog_css_002" level="1">
+    <prompt lang="he">ב-p { color: red; }, מה זה color?</prompt>
+    <answer correct="false">הסלקטור (selector)</answer>
+    <answer correct="true">המאפיין (property)</answer>
+    <answer correct="false">הערך (value)</answer>
+    <answer correct="false">האלמנט</answer>
+    <explanation lang="he">הצהרה בנויה מ-property: value. כאן color הוא המאפיין, ו-red הוא הערך שניתן לו.</explanation>
+  </question>
+  <question id="prog_css_003" level="1">
+    <prompt lang="he">ב-h1 { font-size: 32px; }, איזה חלק בוחר את האלמנטים שיעוצבו?</prompt>
+    <answer correct="false">font-size</answer>
+    <answer correct="false">32px</answer>
+    <answer correct="false">{ }</answer>
+    <answer correct="true">h1</answer>
+    <explanation lang="he">הסלקטור נכתב לפני הסוגריים המסולסלים. h1 בוחר את כל אלמנטי &lt;h1&gt; בדף.</explanation>
+  </question>
+  <question id="prog_css_004" level="1">
+    <prompt lang="he">איזה תו מסיים כל הצהרה בתוך כלל CSS?</prompt>
+    <answer correct="false">,</answer>
+    <answer correct="true">;</answer>
+    <answer correct="false">.</answer>
+    <answer correct="false">|</answer>
+    <explanation lang="he">כל זוג property: value מסתיים בנקודה-פסיק. אפשר לוותר עליה אחרי ההצהרה האחרונה, אבל בטוח יותר להשאיר אותה.</explanation>
+  </question>
+  <question id="prog_css_005" level="1">
+    <prompt lang="he">איזה אלמנט HTML טוען קובץ CSS חיצוני?</prompt>
+    <answer correct="false">&lt;script src="style.css"&gt;</answer>
+    <answer correct="false">&lt;style src="style.css"&gt;</answer>
+    <answer correct="true">&lt;link rel="stylesheet" href="style.css"&gt;</answer>
+    <answer correct="false">&lt;css href="style.css"&gt;</answer>
+    <explanation lang="he">&lt;link rel="stylesheet"&gt; בתוך ה-&lt;head&gt; טוען קובץ CSS. האלמנט &lt;style&gt; מכיל CSS שכתוב בתוך הדף עצמו.</explanation>
+  </question>
+  <question id="prog_css_006" level="1">
+    <prompt lang="he">איזה attribute של HTML מוסיף CSS ישירות לאלמנט אחד?</prompt>
+    <answer correct="false">class</answer>
+    <answer correct="false">css</answer>
+    <answer correct="true">style</answer>
+    <answer correct="false">design</answer>
+    <explanation lang="he">style="color: red" מחיל הצהרות על האלמנט הזה בלבד. זה נוח לבדיקות, אבל קשה לתחזוקה.</explanation>
+  </question>
+  <question id="prog_css_007" level="1">
+    <prompt lang="he">איזה סלקטור בוחר אלמנטים עם class="card"?</prompt>
+    <answer correct="false">#card</answer>
+    <answer correct="false">card</answer>
+    <answer correct="true">.card</answer>
+    <answer correct="false">*card</answer>
+    <explanation lang="he">סלקטור של class מתחיל בנקודה. הסלקטור #card בוחר לפי id, ו-card לבדו בוחר אלמנט &lt;card&gt;.</explanation>
+  </question>
+  <question id="prog_css_008" level="1">
+    <prompt lang="he">איזה סלקטור בוחר את האלמנט עם id="main"?</prompt>
+    <answer correct="false">.main</answer>
+    <answer correct="true">#main</answer>
+    <answer correct="false">main</answer>
+    <answer correct="false">@main</answer>
+    <explanation lang="he">סולמית מתחילה סלקטור של id. ערך id אמור להיות ייחודי בדף, ולכן #main מכוון לאלמנט אחד.</explanation>
+  </question>
+  <question id="prog_css_009" level="1">
+    <prompt lang="he">איך כותבים הערה ב-CSS?</prompt>
+    <answer correct="true">/* note */</answer>
+    <answer correct="false">// note</answer>
+    <answer correct="false">&lt;!-- note --&gt;</answer>
+    <answer correct="false"># note</answer>
+    <explanation lang="he">ב-CSS יש רק הערות /* */, והן יכולות להשתרע על כמה שורות. // אינו הערה ב-CSS רגיל ועלול לשבור את הכלל הבא.</explanation>
+  </question>
+  <question id="prog_css_010" level="1">
+    <prompt lang="he">איזה מאפיין משנה את צבע הטקסט?</prompt>
+    <answer correct="false">font-color</answer>
+    <answer correct="false">text-color</answer>
+    <answer correct="true">color</answer>
+    <answer correct="false">foreground</answer>
+    <explanation lang="he">המאפיין color קובע את צבע הטקסט. אין ב-CSS מאפיין בשם font-color או text-color.</explanation>
+  </question>
+  <question id="prog_css_011" level="1">
+    <prompt lang="he">איזה מאפיין קובע את צבע הרקע של אלמנט?</prompt>
+    <answer correct="false">bgcolor</answer>
+    <answer correct="false">color-background</answer>
+    <answer correct="true">background-color</answer>
+    <answer correct="false">fill</answer>
+    <explanation lang="he">background-color צובע את הרקע של האלמנט. bgcolor הוא attribute ישן של HTML ולא מאפיין CSS.</explanation>
+  </question>
+  <question id="prog_css_012" level="1">
+    <prompt lang="he">איזה מאפיין הופך טקסט למודגש?</prompt>
+    <answer correct="false">text-weight</answer>
+    <answer correct="false">font-style</answer>
+    <answer correct="false">text-bold</answer>
+    <answer correct="true">font-weight</answer>
+    <explanation lang="he">font-weight: bold (או 700) מדגיש טקסט. font-style אחראי על כתב נטוי.</explanation>
+  </question>
+  <question id="prog_css_013" level="1">
+    <prompt lang="he">איזו הצהרה ממרכזת את הטקסט בתוך בלוק?</prompt>
+    <answer correct="false">align: center;</answer>
+    <answer correct="false">text-position: middle;</answer>
+    <answer correct="true">text-align: center;</answer>
+    <answer correct="false">font-align: center;</answer>
+    <explanation lang="he">text-align קובע איך תוכן inline, כמו טקסט, מיושר בתוך הבלוק: לשמאל, לימין, למרכז או לשני הצדדים.</explanation>
+  </question>
+  <question id="prog_css_014" level="1">
+    <prompt lang="he">איזה מאפיין מוסיף רווח בין התוכן של אלמנט לבין ה-border שלו?</prompt>
+    <answer correct="false">margin</answer>
+    <answer correct="true">padding</answer>
+    <answer correct="false">gap</answer>
+    <answer correct="false">spacing</answer>
+    <explanation lang="he">padding הוא רווח פנימי, בתוך ה-border. margin הוא רווח חיצוני, מחוץ ל-border.</explanation>
+  </question>
+  <question id="prog_css_015" level="1">
+    <prompt lang="he">איזה מאפיין מעגל את הפינות של קופסה?</prompt>
+    <answer correct="false">corner-radius</answer>
+    <answer correct="true">border-radius</answer>
+    <answer correct="false">border-round</answer>
+    <answer correct="false">radius</answer>
+    <explanation lang="he">border-radius: 8px מעגל את כל הפינות. ערך גדול כמו 50% על ריבוע יוצר עיגול.</explanation>
+  </question>
+  <question id="prog_css_016" level="1">
+    <prompt lang="he">ב-border: 2px solid black, מה קובע solid?</prompt>
+    <answer correct="false">את העובי</answer>
+    <answer correct="false">את הצבע</answer>
+    <answer correct="true">את סגנון הקו</answer>
+    <answer correct="false">את צורת הפינות</answer>
+    <explanation lang="he">הקיצור border מקבל עובי, סגנון וצבע. solid הוא הסגנון, ויש גם dashed, dotted ו-double.</explanation>
+  </question>
+  <question id="prog_css_017" level="1">
+    <prompt lang="he">איזה סלקטור בוחר כל אלמנט בדף?</prompt>
+    <answer correct="true">*</answer>
+    <answer correct="false">all</answer>
+    <answer correct="false">%</answer>
+    <answer correct="false">body</answer>
+    <explanation lang="he">* הוא הסלקטור האוניברסלי. הוא מתאים לכל אלמנט ולא מוסיף דבר ל-specificity.</explanation>
+  </question>
+  <question id="prog_css_018" level="1">
+    <prompt lang="he">מה עושה h1, h2 { color: navy; }?</prompt>
+    <answer correct="true">צובע גם h1 וגם h2 בכחול כהה</answer>
+    <answer correct="false">מעצב h2 שנמצא בתוך h1</answer>
+    <answer correct="false">מעצב h1 ומבטל את h2</answer>
+    <answer correct="false">שגיאה: מותר סלקטור אחד בכלל</answer>
+    <explanation lang="he">פסיק יוצר רשימת סלקטורים. ההצהרות חלות על כל אלמנט שמתאים לאחד מהם.</explanation>
+  </question>
+  <question id="prog_css_019" level="1">
+    <prompt lang="he">מה בוחר הסלקטור div p?</prompt>
+    <answer correct="true">כל p שנמצא בתוך div, בכל עומק</answer>
+    <answer correct="false">רק p שהוא ילד ישיר של div</answer>
+    <answer correct="false">כל div וכל p</answer>
+    <answer correct="false">p שבא מיד אחרי div</answer>
+    <explanation lang="he">רווח הוא ה-descendant combinator. הסלקטור div &gt; p היה בוחר רק ילדים ישירים.</explanation>
+  </question>
+  <question id="prog_css_020" level="1">
+    <prompt lang="he">על מה חל הסלקטור a:hover?</prompt>
+    <answer correct="false">על כל קישור שנלחץ</answer>
+    <answer correct="false">על קישורים שנפתחים בלשונית חדשה</answer>
+    <answer correct="false">על קישורים שיש להם href</answer>
+    <answer correct="true">על קישור כשהסמן נמצא מעליו</answer>
+    <explanation lang="he">:hover הוא pseudo-class שחל כל עוד הסמן נמצא מעל האלמנט, למשל סמן של עכבר.</explanation>
+  </question>
+  <question id="prog_css_021" level="1">
+    <prompt lang="he">מה עושה display: none?</prompt>
+    <answer correct="true">מסתיר את האלמנט ומפנה את מקומו</answer>
+    <answer correct="false">הופך אותו לשקוף אבל שומר את מקומו</answer>
+    <answer correct="false">מזיז אותו אל מחוץ למסך</answer>
+    <answer correct="false">מוחק אותו מה-HTML</answer>
+    <explanation lang="he">עם display: none האלמנט לא מוצג ולא תופס מקום, אבל הוא עדיין קיים ב-DOM.</explanation>
+  </question>
+  <question id="prog_css_022" level="1">
+    <prompt lang="he">איזה אלמנט הוא inline כברירת מחדל?</prompt>
+    <answer correct="false">&lt;div&gt;</answer>
+    <answer correct="false">&lt;p&gt;</answer>
+    <answer correct="false">&lt;section&gt;</answer>
+    <answer correct="true">&lt;span&gt;</answer>
+    <explanation lang="he">&lt;span&gt; זורם בתוך שורת טקסט. &lt;div&gt;, &lt;p&gt; ו-&lt;section&gt; הם אלמנטי block שמתחילים בשורה חדשה.</explanation>
+  </question>
+  <question id="prog_css_023" level="1">
+    <prompt lang="he">איזה צבע הוא #ff0000?</prompt>
+    <answer correct="false">ירוק</answer>
+    <answer correct="false">כחול</answer>
+    <answer correct="false">שחור</answer>
+    <answer correct="true">אדום</answer>
+    <explanation lang="he">צבע hex בנוי כ-#RRGGBB. ff הוא מקסימום אדום, ו-00 פירושו בלי ירוק ובלי כחול.</explanation>
+  </question>
+  <question id="prog_css_024" level="1">
+    <prompt lang="he">איזה מאפיין קובע את גודל הטקסט?</prompt>
+    <answer correct="false">text-size</answer>
+    <answer correct="true">font-size</answer>
+    <answer correct="false">font-scale</answer>
+    <answer correct="false">size</answer>
+    <explanation lang="he">font-size קובע את גודל הטקסט, למשל 16px או 1.25rem.</explanation>
+  </question>
+  <question id="prog_css_025" level="1">
+    <prompt lang="he">שני כללים עם אותו סלקטור קובעים צבעים שונים. איזה מהם קובע?</prompt>
+    <answer correct="false">הראשון בקובץ</answer>
+    <answer correct="false">הצבע הכהה יותר</answer>
+    <answer correct="false">אף אחד, ברירת המחדל של הדפדפן</answer>
+    <answer correct="true">זה שמופיע מאוחר יותר</answer>
+    <explanation lang="he">כשהחשיבות וה-specificity שווים, ההצהרה שמופיעה אחרונה ב-CSS מנצחת.</explanation>
+  </question>
+  <question id="prog_css_026" level="1">
+    <prompt lang="he">באיזה אלמנט HTML כותבים CSS בתוך הדף עצמו?</prompt>
+    <answer correct="false">&lt;css&gt;</answer>
+    <answer correct="true">&lt;style&gt;</answer>
+    <answer correct="false">&lt;script&gt;</answer>
+    <answer correct="false">&lt;design&gt;</answer>
+    <explanation lang="he">אלמנט &lt;style&gt;, בדרך כלל ב-&lt;head&gt;, מכיל כללים לדף הזה בלבד. CSS שמשותף לכמה דפים עדיף בקובץ מקושר.</explanation>
+  </question>
+  <question id="prog_css_027" level="1">
+    <prompt lang="he">איזה צבע הוא rgb(0, 0, 255)?</prompt>
+    <answer correct="true">כחול</answer>
+    <answer correct="false">אדום</answer>
+    <answer correct="false">ירוק</answer>
+    <answer correct="false">לבן</answer>
+    <explanation lang="he">rgb() מקבלת אדום, ירוק וכחול בטווח 0 עד 255. כאן רק הכחול בעוצמה מלאה.</explanation>
+  </question>
+  <question id="prog_css_028" level="1">
+    <prompt lang="he">איזו הצהרה מסירה את הקו התחתון מקישורים?</prompt>
+    <answer correct="false">underline: none;</answer>
+    <answer correct="false">text-style: plain;</answer>
+    <answer correct="false">font-decoration: none;</answer>
+    <answer correct="true">text-decoration: none;</answer>
+    <explanation lang="he">הדפדפן מוסיף לקישורים קו תחתון בעזרת text-decoration, והערך none מסיר אותו.</explanation>
+  </question>
+  <question id="prog_css_029" level="1">
+    <prompt lang="he">איזה מאפיין מוסיף צל סביב קופסה?</prompt>
+    <answer correct="false">text-shadow</answer>
+    <answer correct="false">shadow</answer>
+    <answer correct="false">border-shadow</answer>
+    <answer correct="true">box-shadow</answer>
+    <explanation lang="he">box-shadow מצייר צל סביב הקופסה של האלמנט. text-shadow מוסיף צל לאותיות בלבד.</explanation>
+  </question>
+  <question id="prog_css_030" level="1">
+    <prompt lang="he">איזה מאפיין קובע את המרווח בין שורות טקסט?</prompt>
+    <answer correct="true">line-height</answer>
+    <answer correct="false">line-gap</answer>
+    <answer correct="false">text-spacing</answer>
+    <answer correct="false">letter-spacing</answer>
+    <explanation lang="he">line-height קובע את הגובה של כל שורה. letter-spacing משנה דווקא את הרווח בין האותיות.</explanation>
+  </question>
+  <question id="prog_css_031" level="1">
+    <prompt lang="he">איזה מאפיין מגדיר תמונה כרקע של אלמנט?</prompt>
+    <answer correct="false">background-src</answer>
+    <answer correct="false">image</answer>
+    <answer correct="true">background-image</answer>
+    <answer correct="false">img-background</answer>
+    <explanation lang="he">background-image: url("bg.png") מצייר את התמונה מאחורי התוכן. כברירת מחדל היא חוזרת על עצמה וממלאת את הקופסה.</explanation>
+  </question>
+  <question id="prog_css_032" level="1">
+    <prompt lang="he">מה עושה opacity: 0.5?</prompt>
+    <answer correct="true">הופך את האלמנט לשקוף למחצה</answer>
+    <answer correct="false">מקטין את האלמנט לחצי</answer>
+    <answer correct="false">מבהיר רק את הטקסט שבתוך האלמנט</answer>
+    <answer correct="false">מסתיר חצי מהאלמנט</answer>
+    <explanation lang="he">opacity נע בין 0 (בלתי נראה) ל-1 (אטום). הוא משפיע על האלמנט ועל כל מה שבתוכו.</explanation>
+  </question>
+  <question id="prog_css_033" level="1">
+    <prompt lang="he">איזה ערך display הופך אלמנט למכיל flexbox?</prompt>
+    <answer correct="true">display: flex</answer>
+    <answer correct="false">display: box</answer>
+    <answer correct="false">display: row</answer>
+    <answer correct="false">display: stack</answer>
+    <explanation lang="he">display: flex הופך את האלמנט ל-flex container, והילדים הישירים שלו הופכים ל-flex items.</explanation>
+  </question>
+  <question id="prog_css_034" level="1">
+    <prompt lang="he">במכיל flex עם הגדרות ברירת מחדל, איך מסודרים הילדים?</prompt>
+    <answer correct="false">זה מתחת לזה בעמודה</answer>
+    <answer correct="true">זה ליד זה בשורה</answer>
+    <answer correct="false">זה על גבי זה באותו מקום</answer>
+    <answer correct="false">ברשת של תאים שווים</answer>
+    <explanation lang="he">ערך ההתחלה של flex-direction הוא row, ולכן ה-flex items מסתדרים לרוחב לאורך הציר הראשי.</explanation>
+  </question>
+  <question id="prog_css_035" level="1">
+    <prompt lang="he">איזה מאפיין קובע את הרווח בין פריטים במכיל flex או grid?</prompt>
+    <answer correct="false">spacing</answer>
+    <answer correct="true">gap</answer>
+    <answer correct="false">padding</answer>
+    <answer correct="false">item-margin</answer>
+    <explanation lang="he">gap מוסיף רווח רק בין הפריטים, ולא בשוליים החיצוניים. הוא עובד גם ב-flexbox וגם ב-grid.</explanation>
+  </question>
+  <question id="prog_css_036" level="1">
+    <prompt lang="he">מה עושה max-width: 600px?</prompt>
+    <answer correct="false">קובע רוחב של 600px בדיוק</answer>
+    <answer correct="false">קובע רוחב של 600px לפחות</answer>
+    <answer correct="false">חל רק במסכים שרוחבם 600px או פחות</answer>
+    <answer correct="true">לא נותן לאלמנט להיות רחב מ-600px</answer>
+    <explanation lang="he">max-width מגביל את הרוחב מלמעלה. האלמנט יכול להיות צר יותר, ולכן זה שימושי לפריסות גמישות.</explanation>
+  </question>
+  <question id="prog_css_037" level="1">
+    <prompt lang="he">שני אלמנטים ממוקמים חופפים. איזה מאפיין קובע מי מהם מלפנים?</prompt>
+    <answer correct="false">order</answer>
+    <answer correct="false">stack-order</answer>
+    <answer correct="true">z-index</answer>
+    <answer correct="false">layer</answer>
+    <explanation lang="he">z-index קובע את הסדר מלפנים לאחור של קופסאות ממוקמות. ערך גבוה יותר מצויר לפני ערך נמוך יותר.</explanation>
+  </question>
+  <question id="prog_css_038" level="1">
+    <prompt lang="he">ב-font-family: Arial, sans-serif, בשביל מה sans-serif?</prompt>
+    <answer correct="false">הוא הופך את הטקסט לנטוי</answer>
+    <answer correct="false">הוא מסיר את הסריפים מ-Arial</answer>
+    <answer correct="false">חובה לכתוב אותו אחרי כל גופן</answer>
+    <answer correct="true">הוא גיבוי אם Arial לא קיים</answer>
+    <explanation lang="he">הדפדפן משתמש בגופן הראשון ברשימה שזמין לו. משפחה כללית כמו sans-serif בסוף הרשימה זמינה תמיד.</explanation>
+  </question>
+  <question id="prog_css_039" level="1">
+    <prompt lang="he">מה עושה overflow: hidden לתוכן שלא נכנס?</prompt>
+    <answer correct="true">חותך אותו בקצה הקופסה</answer>
+    <answer correct="false">מקטין אותו כדי שייכנס</answer>
+    <answer correct="false">מוסיף פסי גלילה</answer>
+    <answer correct="false">מרחיב את הקופסה</answer>
+    <explanation lang="he">תוכן שחורג מה-padding box נחתך ולא מוצג. overflow: auto היה מוסיף פסי גלילה במקום.</explanation>
+  </question>
+  <question id="prog_css_040" level="1">
+    <prompt lang="he">למה &lt;h1&gt; נראה גדול ומודגש גם בלי שום CSS?</prompt>
+    <answer correct="false">כי HTML מכתיב את הגודל</answer>
+    <answer correct="true">עיצוב ברירת המחדל של הדפדפן</answer>
+    <answer correct="false">קובץ הגופן עצמו מגדיל את הכותרות</answer>
+    <answer correct="false">מערכת ההפעלה קובעת זאת</answer>
+    <explanation lang="he">לכל דפדפן יש user agent stylesheet עם עיצוב ברירת מחדל, וה-CSS של האתר דורס אותו.</explanation>
+  </question>
+  <question id="prog_css_041" level="2">
+    <prompt lang="he">לאיזה סלקטור יש specificity גבוה יותר: .btn או button?</prompt>
+    <answer correct="false">button, כי זו תגית אמיתית</answer>
+    <answer correct="false">הם שווים</answer>
+    <answer correct="false">זה שמופיע מאוחר יותר</answer>
+    <answer correct="true">.btn, כי class גובר על type</answer>
+    <explanation lang="he">class שווה יותר מסלקטור של type, ולכן .btn מנצח גם אם הכלל של button מופיע אחריו.</explanation>
+  </question>
+  <question id="prog_css_042" level="2">
+    <prompt lang="he">#nav a { color: red } ו-.menu a { color: blue } חלים על אותו קישור. מה צבעו?</prompt>
+    <answer correct="true">אדום</answer>
+    <answer correct="false">כחול</answer>
+    <answer correct="false">סגול</answer>
+    <answer correct="false">צבע הקישור הרגיל</answer>
+    <explanation lang="he">id שווה יותר מכל מספר של classes, ולכן #nav a מנצח בלי קשר לסדר.</explanation>
+  </question>
+  <question id="prog_css_043" level="2">
+    <prompt lang="he">מה בוחר ul &gt; li?</prompt>
+    <answer correct="false">כל li בכל מקום בתוך ul</answer>
+    <answer correct="false">את ה-li הראשון בכל ul</answer>
+    <answer correct="true">li שהוא ילד ישיר של ul</answer>
+    <answer correct="false">ul שמכיל li</answer>
+    <explanation lang="he">&gt; הוא ה-child combinator. li שנמצא בתוך ol מקונן בתוך ה-ul לא ייבחר.</explanation>
+  </question>
+  <question id="prog_css_044" level="2">
+    <prompt lang="he">מה בוחר h2 + p?</prompt>
+    <answer correct="false">כל p שבא אחרי h2</answer>
+    <answer correct="true">את ה-p שבא מיד אחרי h2</answer>
+    <answer correct="false">גם h2 וגם p</answer>
+    <answer correct="false">p שנמצא בתוך h2</answer>
+    <explanation lang="he">+ הוא ה-next-sibling combinator: ה-p חייב להיות האח הבא מיד אחרי ה-h2, תחת אותו הורה.</explanation>
+  </question>
+  <question id="prog_css_045" level="2">
+    <prompt lang="he">איזה סלקטור בוחר קישורים שה-href שלהם מסתיים ב-.pdf, ורק אותם?</prompt>
+    <answer correct="false">a[href^=".pdf"]</answer>
+    <answer correct="false">a[href*=".pdf"]</answer>
+    <answer correct="true">a[href$=".pdf"]</answer>
+    <answer correct="false">a[href~=".pdf"]</answer>
+    <explanation lang="he">$= בודק סיום, ^= בודק התחלה ו-*= בודק הכלה בכל מקום, כך ש-*= יבחר גם "a.pdf.html".</explanation>
+  </question>
+  <question id="prog_css_046" level="2">
+    <prompt lang="he">איזה מהמאפיינים האלה עובר בירושה לילדים כברירת מחדל?</prompt>
+    <answer correct="false">border</answer>
+    <answer correct="true">color</answer>
+    <answer correct="false">padding</answer>
+    <answer correct="false">margin</answer>
+    <explanation lang="he">מאפייני טקסט כמו color ו-font-family עוברים בירושה. מאפייני קופסה כמו border, padding ו-margin לא.</explanation>
+  </question>
+  <question id="prog_css_047" level="2">
+    <prompt lang="he">box-sizing ברירת מחדל, width: 200px, padding: 10px, border: 1px. מה רוחב הקופסה המצוירת?</prompt>
+    <answer correct="false">200px</answer>
+    <answer correct="false">210px</answer>
+    <answer correct="true">222px</answer>
+    <answer correct="false">220px</answer>
+    <explanation lang="he">ב-content-box מוסיפים לרוחב את ה-padding וה-border משני הצדדים: 200 + 2×10 + 2×1 = 222px.</explanation>
+  </question>
+  <question id="prog_css_048" level="2">
+    <prompt lang="he">מה משנה box-sizing: border-box?</prompt>
+    <answer correct="false">ה-border מפסיק לתפוס מקום</answer>
+    <answer correct="false">ה-margin נכלל ברוחב</answer>
+    <answer correct="false">ה-border מצויר בתוך התוכן</answer>
+    <answer correct="true">width כולל את ה-padding וה-border</answer>
+    <explanation lang="he">עם border-box, הערך של width ו-height הוא גודל ה-border box, ולכן padding ו-border מקטינים את אזור התוכן במקום להגדיל את הקופסה.</explanation>
+  </question>
+  <question id="prog_css_049" level="2">
+    <prompt lang="he">ב-margin: 10px 20px, אילו צדדים מקבלים 20px?</prompt>
+    <answer correct="false">למעלה ולמטה</answer>
+    <answer correct="false">למעלה ושמאל</answer>
+    <answer correct="false">רק ימין</answer>
+    <answer correct="true">ימין ושמאל</answer>
+    <explanation lang="he">עם שני ערכים, הראשון הוא למעלה ולמטה, והשני הוא ימין ושמאל.</explanation>
+  </question>
+  <question id="prog_css_050" level="2">
+    <prompt lang="he">מה עושה margin: 0 auto לבלוק עם width: 600px?</prompt>
+    <answer correct="false">מבטל את כל השוליים</answer>
+    <answer correct="false">מיישר אותו לשמאל</answer>
+    <answer correct="true">ממרכז אותו לרוחב</answer>
+    <answer correct="false">ממרכז אותו לגובה</answer>
+    <explanation lang="he">שולי auto מימין ומשמאל מתחלקים שווה בשטח הפנוי, וכך בלוק עם רוחב קבוע ממורכז.</explanation>
+  </question>
+  <question id="prog_css_051" level="2">
+    <prompt lang="he">ב-margin: 1px 2px 3px 4px, איזה ערך הוא השוליים השמאליים?</prompt>
+    <answer correct="false">2px</answer>
+    <answer correct="true">4px</answer>
+    <answer correct="false">1px</answer>
+    <answer correct="false">3px</answer>
+    <explanation lang="he">ארבעה ערכים הולכים עם כיוון השעון מלמעלה: למעלה, ימין, למטה, שמאל. לכן השוליים משמאל הם 4px.</explanation>
+  </question>
+  <question id="prog_css_052" level="2">
+    <prompt lang="he">מה אלמנט inline-block יכול לעשות ואלמנט inline לא?</prompt>
+    <answer correct="true">לקבל width ו-height</answer>
+    <answer correct="false">להתחיל בשורה חדשה משלו</answer>
+    <answer correct="false">להכיל טקסט</answer>
+    <answer correct="false">להיות מוסתר עם display: none</answer>
+    <explanation lang="he">inline-block יושב בשורה כמו טקסט, אבל מכבד width, height ו-margin אנכי. אלמנט inline רגיל מתעלם מ-width ו-height.</explanation>
+  </question>
+  <question id="prog_css_053" level="2">
+    <prompt lang="he">מה עושה position: relative; top: 20px?</prompt>
+    <answer correct="false">מזיז אותו 20px למעלה וסוגר את הרווח</answer>
+    <answer correct="false">מצמיד אותו 20px מראש החלון</answer>
+    <answer correct="false">מוסיף 20px של margin עליון</answer>
+    <answer correct="true">מזיז אותו 20px למטה, ומקומו נשמר</answer>
+    <explanation lang="he">קופסה במיקום relative זזה ממקומה הרגיל, אבל הפריסה עדיין שומרת את המקום שבו הייתה.</explanation>
+  </question>
+  <question id="prog_css_054" level="2">
+    <prompt lang="he">ביחס למה ממוקם אלמנט עם position: absolute?</prompt>
+    <answer correct="false">תמיד ביחס ל-&lt;body&gt;</answer>
+    <answer correct="false">ביחס לאח שלפניו</answer>
+    <answer correct="true">ביחס לאב הקרוב שאינו static</answer>
+    <answer correct="false">ביחס למיקום הגלילה הנוכחי של הדף</answer>
+    <explanation lang="he">הוא נמדד מהאב הקדמון הקרוב שה-position שלו אינו static. אם אין כזה, הוא נמדד מה-initial containing block.</explanation>
+  </question>
+  <question id="prog_css_055" level="2">
+    <prompt lang="he">איזה ערך position משאיר אלמנט באותו מקום על המסך בזמן גלילת הדף?</prompt>
+    <answer correct="false">absolute</answer>
+    <answer correct="false">relative</answer>
+    <answer correct="true">fixed</answer>
+    <answer correct="false">static</answer>
+    <explanation lang="he">fixed ממקם את האלמנט ביחס ל-viewport, ולכן הוא לא זז כשהדף נגלל.</explanation>
+  </question>
+  <question id="prog_css_056" level="2">
+    <prompt lang="he">מה עושה position: sticky; top: 0 לכותרת?</prompt>
+    <answer correct="false">מצמיד אותה למעלה כבר מההתחלה</answer>
+    <answer correct="false">מוציא אותה מזרימת הדף</answer>
+    <answer correct="true">נגללת רגיל ואז נדבקת למעלה</answer>
+    <answer correct="false">מצמיד אותה לתחתית</answer>
+    <explanation lang="he">אלמנט sticky מתנהג כמו relative עד שהגלילה הייתה מעבירה אותו את top: 0, ואז הוא נדבק, בגבולות ההורה שלו.</explanation>
+  </question>
+  <question id="prog_css_057" level="2">
+    <prompt lang="he">איזה מאפיין של flexbox מיישר פריטים לאורך הציר הראשי?</prompt>
+    <answer correct="false">align-items</answer>
+    <answer correct="true">justify-content</answer>
+    <answer correct="false">align-content</answer>
+    <answer correct="false">flex-wrap</answer>
+    <explanation lang="he">justify-content מפזר את הפריטים לאורך הציר הראשי (אופקי ב-row). align-items פועל על הציר הניצב.</explanation>
+  </question>
+  <question id="prog_css_058" level="2">
+    <prompt lang="he">ב-flex בכיוון row, איזו הצהרה ממרכזת את הפריטים לגובה?</prompt>
+    <answer correct="true">align-items: center</answer>
+    <answer correct="false">justify-content: center</answer>
+    <answer correct="false">vertical-align: middle</answer>
+    <answer correct="false">text-align: center</answer>
+    <explanation lang="he">ב-row הציר הניצב הוא אנכי, ו-align-items מיישר את הפריטים לאורכו.</explanation>
+  </question>
+  <question id="prog_css_059" level="2">
+    <prompt lang="he">מה עושה flex-direction: column?</prompt>
+    <answer correct="true">מסדר את הפריטים מלמעלה למטה</answer>
+    <answer correct="false">מחלק את המכיל לעמודות</answer>
+    <answer correct="false">משווה את רוחב הפריטים</answer>
+    <answer correct="false">הופך את סדר הפריטים</answer>
+    <explanation lang="he">הציר הראשי הופך לאנכי, והפריטים נערמים זה מתחת לזה. עכשיו justify-content פועל לגובה ו-align-items לרוחב.</explanation>
+  </question>
+  <question id="prog_css_060" level="2">
+    <prompt lang="he">מה מאפשר flex-wrap: wrap?</prompt>
+    <answer correct="false">גלישת טקסט בתוך הפריטים</answer>
+    <answer correct="false">כיווץ פריטים מתחת לגודל התוכן</answer>
+    <answer correct="true">מעבר פריטים לשורות חדשות</answer>
+    <answer correct="false">גלילה של המכיל</answer>
+    <explanation lang="he">כברירת מחדל ה-flex items נשארים בשורה אחת ומתכווצים. עם wrap, פריטים שלא נכנסים עוברים לשורה נוספת.</explanation>
+  </question>
+  <question id="prog_css_061" level="2">
+    <prompt lang="he">מה יוצר grid-template-columns: 1fr 1fr 1fr?</prompt>
+    <answer correct="false">שלוש שורות בגובה שווה</answer>
+    <answer correct="false">עמודה אחת רחבה פי 3</answer>
+    <answer correct="true">שלוש עמודות ברוחב שווה</answer>
+    <answer correct="false">שלוש עמודות של 1px</answer>
+    <explanation lang="he">fr הוא חלק מהשטח הפנוי. שלוש עמודות של 1fr מחלקות את הרוחב שווה בשווה, וכך גם repeat(3, 1fr).</explanation>
+  </question>
+  <question id="prog_css_062" level="2">
+    <prompt lang="he">למה שווה 1rem?</prompt>
+    <answer correct="false">לגודל הגופן של ההורה</answer>
+    <answer correct="true">לגודל הגופן של אלמנט השורש</answer>
+    <answer correct="false">ל-1% מרוחב ה-viewport</answer>
+    <answer correct="false">תמיד ל-16px</answer>
+    <explanation lang="he">rem יחסי לגודל הגופן של אלמנט השורש &lt;html&gt;. ברירת המחדל היא 16px, אבל המשתמשים והדף יכולים לשנות אותה.</explanation>
+  </question>
+  <question id="prog_css_063" level="2">
+    <prompt lang="he">להורה יש font-size: 20px ולילד font-size: 1.5em. מה גודל הגופן של הילד?</prompt>
+    <answer correct="false">1.5px</answer>
+    <answer correct="false">24px</answer>
+    <answer correct="true">30px</answer>
+    <answer correct="false">20px</answer>
+    <explanation lang="he">ב-font-size, היחידה em יחסית לגודל הגופן של ההורה: 20px × 1.5 = 30px.</explanation>
+  </question>
+  <question id="prog_css_064" level="2">
+    <prompt lang="he">מה זה 50vh?</prompt>
+    <answer correct="false">50% מגובה ההורה</answer>
+    <answer correct="false">50% מגובה הדף כולו</answer>
+    <answer correct="false">50 פיקסלים לגובה</answer>
+    <answer correct="true">חצי מגובה ה-viewport</answer>
+    <explanation lang="he">1vh הוא 1% מגובה ה-viewport, ולכן 50vh הוא חצי מגובה החלון הנראה, בלי קשר להורה.</explanation>
+  </question>
+  <question id="prog_css_065" level="2">
+    <prompt lang="he">איך משתמשים במאפיין המותאם --main-color כערך?</prompt>
+    <answer correct="false">$main-color</answer>
+    <answer correct="true">var(--main-color)</answer>
+    <answer correct="false">--main-color()</answer>
+    <answer correct="false">@main-color</answer>
+    <explanation lang="he">קוראים custom properties עם var(). הסימנים $ ו-@ שייכים למשתנים בכלים כמו Sass ו-Less, לא ל-CSS עצמו.</explanation>
+  </question>
+  <question id="prog_css_066" level="2">
+    <prompt lang="he">מה עושה color: var(--accent, orange) אם --accent לא מוגדר?</prompt>
+    <answer correct="false">זורק שגיאה ועוצר את ה-CSS</answer>
+    <answer correct="false">משתמש בצבע ריק</answer>
+    <answer correct="false">משתמש בשחור</answer>
+    <answer correct="true">משתמש ב-orange</answer>
+    <explanation lang="he">מה שבא אחרי הפסיק הראשון הוא ערך גיבוי, שמשמש כשאין ל-custom property ערך.</explanation>
+  </question>
+  <question id="prog_css_067" level="2">
+    <prompt lang="he">מה בוחר הסלקטור :root בדף HTML?</prompt>
+    <answer correct="false">את האלמנט &lt;body&gt;</answer>
+    <answer correct="false">את האלמנט הראשון בתוך &lt;body&gt;</answer>
+    <answer correct="false">את האלמנט &lt;head&gt;</answer>
+    <answer correct="true">את האלמנט &lt;html&gt;</answer>
+    <explanation lang="he">:root בוחר את אלמנט השורש של המסמך, כלומר &lt;html&gt;. זה המקום המקובל ל-custom properties גלובליים.</explanation>
+  </question>
+  <question id="prog_css_068" level="2">
+    <prompt lang="he">מתי חל @media (max-width: 600px) { ... }?</prompt>
+    <answer correct="true">כשה-viewport ברוחב 600px או פחות</answer>
+    <answer correct="false">כשה-viewport רחב מ-600px</answer>
+    <answer correct="false">רק בטלפונים</answer>
+    <answer correct="false">כשהרוחב של האלמנט עצמו קטן מ-600px</answer>
+    <explanation lang="he">max-width ב-media query פירושו "עד". הכללים חלים כל עוד רוחב ה-viewport הוא 600px לכל היותר.</explanation>
+  </question>
+  <question id="prog_css_069" level="2">
+    <prompt lang="he">ב-CSS בגישת mobile-first, באילו media queries משתמשים בדרך כלל?</prompt>
+    <answer correct="true">min-width, למסכים גדולים יותר</answer>
+    <answer correct="false">max-width, למסכים קטנים יותר</answer>
+    <answer correct="false">רק orientation</answer>
+    <answer correct="false">רק print</answer>
+    <explanation lang="he">ב-mobile-first כותבים קודם עיצוב בסיס למסכים קטנים, ואז מוסיפים שאילתות min-width שמשנות דברים ככל שיש יותר מקום.</explanation>
+  </question>
+  <question id="prog_css_070" level="2">
+    <prompt lang="he">מה עושה transition: background-color 0.3s?</prompt>
+    <answer correct="false">מנפיש את הצבע בלולאה</answer>
+    <answer correct="true">מנפיש שינויי background-color במשך 0.3s</answer>
+    <answer correct="false">מעכב כל שינוי של background-color ב-0.3s</answer>
+    <answer correct="false">מחליף צבע כל 0.3s</answer>
+    <explanation lang="he">transition מחליק את המעבר בין שני ערכים, למשל ב-:hover, במקום קפיצה מיידית.</explanation>
+  </question>
+  <question id="prog_css_071" level="2">
+    <prompt lang="he">מה עושה transform: rotate(45deg)?</prompt>
+    <answer correct="true">מסובב את האלמנט 45 מעלות עם כיוון השעון</answer>
+    <answer correct="false">מסובב את האלמנט 45 מעלות נגד כיוון השעון</answer>
+    <answer correct="false">מטה את כל הדף</answer>
+    <answer correct="false">מסובב רק את הרקע</answer>
+    <explanation lang="he">ב-CSS זווית חיובית מסובבת עם כיוון השעון. rotate() נכתב ב-transform, יחד עם פונקציות כמו translate() ו-scale().</explanation>
+  </question>
+  <question id="prog_css_072" level="2">
+    <prompt lang="he">מה עושה visibility: hidden?</prompt>
+    <answer correct="false">מוציא אותו מהפריסה של הדף</answer>
+    <answer correct="false">הופך אותו לשקוף ב-50%</answer>
+    <answer correct="false">מסתיר אותו רק במסכים קטנים</answer>
+    <answer correct="true">מסתיר אותו, אבל שומר את מקומו</answer>
+    <explanation lang="he">visibility: hidden הופך את הקופסה לבלתי נראית, אבל היא עדיין תופסת מקום בפריסה, בניגוד ל-display: none.</explanation>
+  </question>
+  <question id="prog_css_073" level="2">
+    <prompt lang="he">#title { color: red } מול h1 { color: blue !important } על אותו h1. מה הצבע?</prompt>
+    <answer correct="false">אדום, ה-id ספציפי יותר</answer>
+    <answer correct="false">אדום, הוא מופיע ראשון</answer>
+    <answer correct="false">סגול, ערבוב של שניהם</answer>
+    <answer correct="true">כחול, !important מנצח</answer>
+    <explanation lang="he">הצהרות !important גוברות על הצהרות רגילות עוד לפני שמשווים specificity.</explanation>
+  </question>
+  <question id="prog_css_074" level="2">
+    <prompt lang="he">לאלמנט יש style="color: green" ובגיליון יש #box { color: red }. מה הצבע?</prompt>
+    <answer correct="false">אדום</answer>
+    <answer correct="true">ירוק</answer>
+    <answer correct="false">שחור</answer>
+    <answer correct="false">מה שנטען אחרון</answer>
+    <explanation lang="he">סגנון inline ב-attribute של style גובר על כל סלקטור בגיליון. רק !important בגיליון יכול לגבור עליו.</explanation>
+  </question>
+  <question id="prog_css_075" level="2">
+    <prompt lang="he">מה בוחר li:first-child?</prompt>
+    <answer correct="true">li שהוא הילד הראשון של ההורה שלו</answer>
+    <answer correct="false">את הילד הראשון בתוך כל li</answer>
+    <answer correct="false">רק את ה-li הראשון מבין כל ה-li בדף</answer>
+    <answer correct="false">כל li חוץ מהראשון</answer>
+    <explanation lang="he">ה-pseudo-class מתאר את ה-li עצמו: הוא נבחר כשה-li הזה הוא הילד הראשון של ההורה שלו.</explanation>
+  </question>
+  <question id="prog_css_076" level="2">
+    <prompt lang="he">מה ::before צריך כדי שיוצג משהו?</prompt>
+    <answer correct="false">ערך display</answer>
+    <answer correct="true">מאפיין content</answer>
+    <answer correct="false">ערך position</answer>
+    <answer correct="false">הורה עם ::after</answer>
+    <explanation lang="he">::before יוצר קופסה רק כשמוגדר לו content, גם אם זו מחרוזת ריקה "". הוא נוצר כילד הראשון בתוך האלמנט.</explanation>
+  </question>
+  <question id="prog_css_077" level="2">
+    <prompt lang="he">איזה צבע הוא hsl(120, 100%, 50%)?</prompt>
+    <answer correct="false">אדום</answer>
+    <answer correct="false">כחול</answer>
+    <answer correct="false">אפור</answer>
+    <answer correct="true">ירוק</answer>
+    <explanation lang="he">hsl() מקבלת גוון במעלות: 0 אדום, 120 ירוק, 240 כחול. רוויה מלאה ובהירות 50% נותנות את הצבע הטהור.</explanation>
+  </question>
+  <question id="prog_css_078" level="2">
+    <prompt lang="he">מה פירוש הערך האחרון ב-rgb(0 0 0 / 50%)?</prompt>
+    <answer correct="false">בהירות</answer>
+    <answer correct="false">רוויה</answer>
+    <answer correct="false">ערוץ הכחול</answer>
+    <answer correct="true">אטימות (alpha)</answer>
+    <explanation lang="he">בתחביר המודרני עם רווחים, הערך שאחרי הלוכסן הוא alpha. 50% נותן שחור שקוף למחצה.</explanation>
+  </question>
+  <question id="prog_css_079" level="2">
+    <prompt lang="he">מה עושה overflow: auto?</prompt>
+    <answer correct="true">מציג פסי גלילה רק כשהתוכן חורג</answer>
+    <answer correct="false">תמיד מציג פסי גלילה</answer>
+    <answer correct="false">מסתיר את התוכן החורג בלי אפשרות לגלול</answer>
+    <answer correct="false">נותן לתוכן לגלוש החוצה</answer>
+    <explanation lang="he">auto מוסיף פסי גלילה רק כשהתוכן לא נכנס. visible נותן לו לגלוש החוצה, ו-hidden חותך אותו.</explanation>
+  </question>
+  <question id="prog_css_080" level="2">
+    <prompt lang="he">בלי כיוון, לאיזה כיוון הולך linear-gradient(red, blue)?</prompt>
+    <answer correct="true">מלמעלה (אדום) למטה (כחול)</answer>
+    <answer correct="false">משמאל (אדום) לימין (כחול)</answer>
+    <answer correct="false">מהמרכז החוצה</answer>
+    <answer correct="false">מלמטה (אדום) למעלה (כחול)</answer>
+    <explanation lang="he">כיוון ברירת המחדל הוא to bottom, כלומר 180deg. כדי לשנות אותו כותבים to right או זווית כמו 90deg.</explanation>
+  </question>
+  <question id="prog_css_081" level="3">
+    <prompt lang="he">מה ה-specificity של #main .item p?</prompt>
+    <answer correct="false">(0, 2, 1)</answer>
+    <answer correct="false">(1, 0, 2)</answer>
+    <answer correct="true">(1, 1, 1)</answer>
+    <answer correct="false">(3, 0, 0)</answer>
+    <explanation lang="he">סופרים specificity כ-(ids, classes/attributes/pseudo-classes, types): כאן id אחד, class אחד ו-type אחד.</explanation>
+  </question>
+  <question id="prog_css_082" level="3">
+    <prompt lang="he">מה ה-specificity של :is(#a, .b) span?</prompt>
+    <answer correct="false">(0, 1, 1)</answer>
+    <answer correct="false">(0, 0, 1)</answer>
+    <answer correct="true">(1, 0, 1)</answer>
+    <answer correct="false">(1, 1, 1)</answer>
+    <explanation lang="he">:is() מקבל את ה-specificity של הארגומנט הספציפי ביותר שלו, כאן #a, גם כשהאלמנט נבחר בזכות .b.</explanation>
+  </question>
+  <question id="prog_css_083" level="3">
+    <prompt lang="he">מה מיוחד ב-specificity של :where()?</prompt>
+    <answer correct="false">הוא שווה ל-class אחד</answer>
+    <answer correct="false">הוא שווה לארגומנט הספציפי ביותר</answer>
+    <answer correct="false">הוא שווה ל-id אחד</answer>
+    <answer correct="true">הוא תמיד אפס</answer>
+    <explanation lang="he">:where() לא מוסיף דבר ל-specificity, ולכן הוא מתאים לעיצובי ברירת מחדל שקל לדרוס.</explanation>
+  </question>
+  <question id="prog_css_084" level="3">
+    <prompt lang="he">מה בוחר .card:has(img)?</prompt>
+    <answer correct="false">תמונות שבתוך .card</answer>
+    <answer correct="false">את התמונה הראשונה אחרי .card</answer>
+    <answer correct="true">כל .card שמכיל img</answer>
+    <answer correct="false">.card שנמצא בתוך img</answer>
+    <explanation lang="he">:has() בוחר אלמנט לפי מה שנמצא בתוכו, וכך אפשר לעצב הורה לפי הילדים שלו.</explanation>
+  </question>
+  <question id="prog_css_085" level="3">
+    <prompt lang="he">מה בוחר li:not(.active)?</prompt>
+    <answer correct="false">רק li עם ה-class בשם active</answer>
+    <answer correct="false">כלום, :not דורש type</answer>
+    <answer correct="false">את האלמנט שאחרי li פעיל</answer>
+    <answer correct="true">li שאין לו ה-class בשם active</answer>
+    <explanation lang="he">:not() בוחר אלמנטים שלא מתאימים לארגומנט שלו. ה-specificity שלו הוא של הארגומנט, כאן class אחד.</explanation>
+  </question>
+  <question id="prog_css_086" level="3">
+    <prompt lang="he">אילו שורות בוחר tr:nth-child(2n+1)?</prompt>
+    <answer correct="false">שורות זוגיות: 2, 4, 6...</answer>
+    <answer correct="false">כל שורה חוץ מהראשונה</answer>
+    <answer correct="true">שורות אי-זוגיות: 1, 3, 5...</answer>
+    <answer correct="false">רק את שורה 3</answer>
+    <explanation lang="he">n מקבל 0, 1, 2 וכן הלאה, ולכן 2n+1 נותן 1, 3, 5. המילה odd שקולה לזה.</explanation>
+  </question>
+  <question id="prog_css_087" level="3">
+    <prompt lang="he">בתוך div יש h2, p, p בסדר הזה. מה בוחר שם p:nth-child(1)?</prompt>
+    <answer correct="false">את ה-p הראשון</answer>
+    <answer correct="true">כלום</answer>
+    <answer correct="false">את ה-h2</answer>
+    <answer correct="false">את שני ה-p</answer>
+    <explanation lang="he">nth-child סופר את כל האחים. הילד הראשון הוא h2 ולא p, ולכן אין התאמה. p:nth-of-type(1) כן היה בוחר.</explanation>
+  </question>
+  <question id="prog_css_088" level="3">
+    <prompt lang="he">שני אחים מסוג block: לראשון margin-bottom: 20px ולשני margin-top: 30px. מה הרווח ביניהם?</prompt>
+    <answer correct="false">50px</answer>
+    <answer correct="false">20px</answer>
+    <answer correct="false">25px</answer>
+    <answer correct="true">30px</answer>
+    <explanation lang="he">שוליים אנכיים צמודים מתמזגים לשוליים אחד בגודל הגדול מביניהם: 30px.</explanation>
+  </question>
+  <question id="prog_css_089" level="3">
+    <prompt lang="he">בתוך איזה מכיל השוליים האנכיים של הילדים לא מתמזגים?</prompt>
+    <answer correct="false">מכיל block רגיל</answer>
+    <answer correct="true">מכיל flex</answer>
+    <answer correct="false">אלמנט &lt;body&gt;</answer>
+    <answer correct="false">מכיל שהוגדר לו width</answer>
+    <explanation lang="he">מיזוג שוליים הוא כלל של פריסת block. בפריטי flex ו-grid השוליים נשארים נפרדים.</explanation>
+  </question>
+  <question id="prog_css_090" level="3">
+    <prompt lang="he">ה-margin-top של ילד מופיע מעל ההורה במקום בתוכו. איזה תיקון מונע זאת?</prompt>
+    <answer correct="true">לתת להורה padding-top: 1px</answer>
+    <answer correct="false">לתת לילד display: block</answer>
+    <answer correct="false">לתת להורה margin-top: 0</answer>
+    <answer correct="false">לתת לילד position: static</answer>
+    <explanation lang="he">השוליים של ההורה ושל הילד הראשון מתמזגים רק אם שום דבר לא מפריד ביניהם. padding, border או display: flow-root בהורה מונעים זאת.</explanation>
+  </question>
+  <question id="prog_css_091" level="3">
+    <prompt lang="he">grid-template-columns: 200px 1fr 2fr ברשת ברוחב 800px בלי gap. מה רוחב העמודה של 2fr?</prompt>
+    <answer correct="false">533px</answer>
+    <answer correct="false">200px</answer>
+    <answer correct="true">400px</answer>
+    <answer correct="false">300px</answer>
+    <explanation lang="he">קודם מורידים את העמודות הקבועות: 800 פחות 200 משאיר 600px, שמתחלקים ל-3 חלקים של 200px. 2fr מקבל 400px.</explanation>
+  </question>
+  <question id="prog_css_092" level="3">
+    <prompt lang="he">מה עושה grid-column: 1 / -1?</prompt>
+    <answer correct="false">שם את הפריט בעמודה האחרונה של הרשת</answer>
+    <answer correct="true">מותח את הפריט על פני כל העמודות</answer>
+    <answer correct="false">מסתיר את הפריט</answer>
+    <answer correct="false">הופך את סדר העמודות</answer>
+    <explanation lang="he">קו מינוס 1 הוא הקו האחרון של הרשת המפורשת, ולכן הפריט נמשך מהקו הראשון ועד האחרון.</explanation>
+  </question>
+  <question id="prog_css_093" level="3">
+    <prompt lang="he">מה עושה grid-column: span 2?</prompt>
+    <answer correct="true">גורם לפריט לתפוס שתי עמודות</answer>
+    <answer correct="false">מעביר את הפריט לעמודה השנייה ברשת</answer>
+    <answer correct="false">מוסיף שתי עמודות ריקות</answer>
+    <answer correct="false">קובע gap של 2px</answer>
+    <explanation lang="he">span קובע על כמה מסלולים הפריט נפרש. המיקום עצמו נקבע בסידור האוטומטי.</explanation>
+  </question>
+  <question id="prog_css_094" level="3">
+    <prompt lang="he">מה המשמעות של minmax(200px, 1fr) למסלול ברשת?</prompt>
+    <answer correct="false">בדיוק 200px</answer>
+    <answer correct="false">לכל היותר 200px</answer>
+    <answer correct="false">200px או 1fr באקראי</answer>
+    <answer correct="true">לפחות 200px ולכל היותר 1fr</answer>
+    <explanation lang="he">minmax(min, max) לא נותן למסלול לקטון מתחת לערך הראשון, ומאפשר לו לגדול עד הערך השני.</explanation>
+  </question>
+  <question id="prog_css_095" level="3">
+    <prompt lang="he">repeat(auto-fit, minmax(150px, 1fr)) עם 2 פריטים בלבד ברשת רחבה. מה קורה?</prompt>
+    <answer correct="false">מסלולים ריקים נשארים בסוף השורה</answer>
+    <answer correct="true">שני הפריטים נמתחים וממלאים את השורה</answer>
+    <answer correct="false">כל פריט ברוחב 150px בדיוק</answer>
+    <answer correct="false">הפריטים נערמים בעמודה אחת</answer>
+    <explanation lang="he">auto-fit מכווץ מסלולים ריקים לאפס, ולכן פריטי 1fr נמתחים. auto-fill היה משאיר את המסלולים הריקים ורווח בסוף.</explanation>
+  </question>
+  <question id="prog_css_096" level="3">
+    <prompt lang="he">grid-template-areas: "head head" "side main". איך מציבים פריט באזור main?</prompt>
+    <answer correct="false">grid-template: main;</answer>
+    <answer correct="true">grid-area: main;</answer>
+    <answer correct="false">area: main;</answer>
+    <answer correct="false">grid-name: main;</answer>
+    <explanation lang="he">כל מחרוזת היא שורה של תאים עם שמות. grid-area: main מציב את הפריט בתאים שנקראים main.</explanation>
+  </question>
+  <question id="prog_css_097" level="3">
+    <prompt lang="he">איפה אפשר להשתמש ב-custom property שהוגדר על .card?</prompt>
+    <answer correct="false">בכל מקום בדף</answer>
+    <answer correct="false">רק בתוך הכלל של .card עצמו</answer>
+    <answer correct="false">רק באלמנטים שאחרי .card</answer>
+    <answer correct="true">ב-.card ובצאצאים שלו</answer>
+    <explanation lang="he">custom properties עוברים בירושה כמו color. הגדרה ב-:root הופכת אותם לגלובליים, והגדרה ב-.card תקפה בתוך הכרטיס.</explanation>
+  </question>
+  <question id="prog_css_098" level="3">
+    <prompt lang="he">למה calc(100% -40px) לא תקין, ו-calc(100% - 40px) כן?</prompt>
+    <answer correct="false">אי אפשר לערבב % עם px בתוך אותו calc</answer>
+    <answer correct="false">calc דורש יחידה בהתחלה</answer>
+    <answer correct="true">חובה לשים רווחים סביב חיבור וחיסור</answer>
+    <answer correct="false">calc עובד רק ב-width</answer>
+    <explanation lang="he">בלי הרווח, המינוס נצמד ל-40px והופך אותו למספר שלילי שעומד ליד 100%, ולא לחיסור. סביב * ו-/ הרווחים לא חובה.</explanation>
+  </question>
+  <question id="prog_css_099" level="3">
+    <prompt lang="he">מה עושה font-size: clamp(1rem, 4vw, 2rem)?</prompt>
+    <answer correct="true">גדל עם ה-viewport, בין 1rem ל-2rem</answer>
+    <answer correct="false">תמיד משתמש ב-4vw</answer>
+    <answer correct="false">בוחר באופן אקראי אחד משלושת הערכים</answer>
+    <answer correct="false">1rem, ו-2rem במעבר עכבר</answer>
+    <explanation lang="he">clamp(min, preferred, max) משתמש ב-4vw, אבל אף פעם לא יורד מתחת ל-1rem ולא עולה מעל 2rem.</explanation>
+  </question>
+  <question id="prog_css_100" level="3">
+    <prompt lang="he">מה עושה width: min(100%, 600px)?</prompt>
+    <answer correct="true">ממלא את ההורה, אבל עוצר ב-600px</answer>
+    <answer correct="false">תמיד ברוחב 600px</answer>
+    <answer correct="false">ברוחב 600px לפחות</answer>
+    <answer correct="false">תמיד בוחר את הערך הגדול מבין השניים</answer>
+    <explanation lang="he">min() בוחרת את הערך הקטן. בהורה ברוחב 400px התוצאה 400px, ובהורה ברוחב 1000px היא 600px.</explanation>
+  </question>
+  <question id="prog_css_101" level="3">
+    <prompt lang="he">מה מודדת היחידה ch?</prompt>
+    <answer correct="false">תו אחד בכל גופן: 8px</answer>
+    <answer correct="false">גובה של אות גדולה</answer>
+    <answer correct="true">רוחב התו "0" בגופן</answer>
+    <answer correct="false">1% מגובה השורה</answer>
+    <explanation lang="he">1ch הוא רוחב הספרה 0 בגופן הנוכחי, ולכן max-width: 60ch נותן שורות של כ-60 תווים.</explanation>
+  </question>
+  <question id="prog_css_102" level="3">
+    <prompt lang="he">למה להשתמש ב-100dvh במקום 100vh בנייד?</prompt>
+    <answer correct="false">dvh עובד בדפדפנים ישנים יותר</answer>
+    <answer correct="true">dvh מתעדכן כשסרגל הדפדפן מופיע ונעלם</answer>
+    <answer correct="false">dvh כולל את גובה המקלדת</answer>
+    <answer correct="false">dvh מתעלם מצפיפות הפיקסלים</answer>
+    <explanation lang="he">סרגלי הדפדפן בנייד גדלים ומתכווצים. dvh עוקב אחרי הגובה הנראה ברגע זה, ו-svh ו-lvh משתמשים בקטן ובגדול ביותר.</explanation>
+  </question>
+  <question id="prog_css_103" level="3">
+    <prompt lang="he">מה המשמעות של currentColor?</prompt>
+    <answer correct="true">ערך ה-color של האלמנט עצמו</answer>
+    <answer correct="false">צבע הרקע של ההורה</answer>
+    <answer correct="false">הצבע האחרון שנכתב בקובץ</answer>
+    <answer correct="false">צבע ההדגשה של הדפדפן</answer>
+    <explanation lang="he">currentColor הוא ערך ה-color המחושב של האלמנט. אייקון עם fill: currentColor מקבל את צבע הטקסט שסביבו.</explanation>
+  </question>
+  <question id="prog_css_104" level="3">
+    <prompt lang="he">מה היתרון העיקרי של oklch() על פני hsl()?</prompt>
+    <answer correct="false">יש בו יותר שמות צבעים</answer>
+    <answer correct="true">ערכי בהירות שווים נראים בהירים באותה מידה</answer>
+    <answer correct="false">הוא קצר יותר לכתיבה</answer>
+    <answer correct="false">הוא עובד גם במסכים שלא הוגדר להם פרופיל צבע</answer>
+    <explanation lang="he">ב-hsl, צהוב וכחול בבהירות 50% נראים שונים מאוד. oklch בנוי כך שהבהירות תתאים לאופן שבו העין רואה.</explanation>
+  </question>
+  <question id="prog_css_105" level="3">
+    <prompt lang="he">מה אנימציית CSS יכולה לעשות ו-transition לא?</prompt>
+    <answer correct="false">להשתמש ב-timing function</answer>
+    <answer correct="false">להנפיש צבע</answer>
+    <answer correct="true">לרוץ מעצמה דרך כמה שלבים</answer>
+    <answer correct="false">לקבל משך זמן</answer>
+    <explanation lang="he">transition רץ רק כשערך משתנה. אנימציה עם @keyframes יכולה להתחיל מעצמה, לחזור בלולאה ולעבור דרך שלבים רבים.</explanation>
+  </question>
+  <question id="prog_css_106" level="3">
+    <prompt lang="he">מה עושה animation-fill-mode: forwards?</prompt>
+    <answer correct="false">מריץ את האנימציה קדימה בלבד</answer>
+    <answer correct="false">קופץ מיד לסוף</answer>
+    <answer correct="false">חוזר על האנימציה לנצח</answer>
+    <answer correct="true">שומר בסוף את העיצוב של ה-keyframe האחרון</answer>
+    <explanation lang="he">בלי זה, בסוף האנימציה האלמנט חוזר לעיצוב הרגיל שלו. forwards משאיר את המסגרת האחרונה.</explanation>
+  </question>
+  <question id="prog_css_107" level="3">
+    <prompt lang="he">אלמנט מקבל transform: translateX(50px). מה קורה לאחים שלו?</prompt>
+    <answer correct="false">גם הם זזים 50px</answer>
+    <answer correct="false">הם זזים הצידה כדי לפנות מקום</answer>
+    <answer correct="true">הם נשארים במקומם</answer>
+    <answer correct="false">הם נדחפים שורה למטה</answer>
+    <explanation lang="he">transform משנה רק איפה האלמנט מצויר. הפריסה, ולכן כל שאר הקופסאות, נשארת כפי שהייתה.</explanation>
+  </question>
+  <question id="prog_css_108" level="3">
+    <prompt lang="he">איזה אלמנט מוסתר עדיין יכול לקבל לחיצות?</prompt>
+    <answer correct="true">אלמנט עם opacity: 0</answer>
+    <answer correct="false">אלמנט עם visibility: hidden</answer>
+    <answer correct="false">אלמנט עם display: none</answer>
+    <answer correct="false">אלמנט בתוך הורה עם display: none</answer>
+    <explanation lang="he">opacity: 0 רק הופך אותו לשקוף. הוא עדיין תופס מקום ומקבל לחיצות, בניגוד ל-visibility: hidden ול-display: none.</explanation>
+  </question>
+  <question id="prog_css_109" level="3">
+    <prompt lang="he">בקינון, מה המשמעות של .btn { &amp;:hover { color: red } }?</prompt>
+    <answer correct="false">.btn :hover</answer>
+    <answer correct="true">.btn:hover</answer>
+    <answer correct="false">:hover .btn</answer>
+    <answer correct="false">.btn &gt; :hover</answer>
+    <explanation lang="he">&amp; מייצג את הסלקטור של ההורה, ולכן &amp;:hover הוא .btn:hover, בלי רווח ביניהם.</explanation>
+  </question>
+  <question id="prog_css_110" level="3">
+    <prompt lang="he">בקינון של CSS, מה בוחר .card { .title { color: red } }?</prompt>
+    <answer correct="false">.card.title</answer>
+    <answer correct="false">רק .title</answer>
+    <answer correct="true">אלמנטי .title בתוך .card</answer>
+    <answer correct="false">.card שליד .title</answer>
+    <explanation lang="he">סלקטור מקונן בלי &amp; מתפרש כצאצא של ההורה, בדיוק כמו &amp; .title.</explanation>
+  </question>
+  <question id="prog_css_111" level="3">
+    <prompt lang="he">בדף RTL, באיזה צד קובע margin-inline-start את השוליים?</prompt>
+    <answer correct="false">שמאל</answer>
+    <answer correct="false">למעלה</answer>
+    <answer correct="false">למטה</answer>
+    <answer correct="true">ימין</answer>
+    <explanation lang="he">מאפיינים לוגיים הולכים לפי כיוון הכתיבה. בטקסט מימין לשמאל, תחילת השורה היא בצד ימין.</explanation>
+  </question>
+  <question id="prog_css_112" level="3">
+    <prompt lang="he">בטקסט אופקי רגיל, מה קובע padding-block: 1rem?</prompt>
+    <answer correct="false">padding משמאל ומימין</answer>
+    <answer correct="true">padding למעלה ולמטה</answer>
+    <answer correct="false">רק padding עליון</answer>
+    <answer correct="false">את כל ארבעת הצדדים</answer>
+    <explanation lang="he">ציר ה-block הוא הכיוון שבו בלוקים נערמים, אנכי בכתיבה אופקית. padding-inline קובע את שני הצדדים האחרים.</explanation>
+  </question>
+  <question id="prog_css_113" level="3">
+    <prompt lang="he">מה מזהה @media (prefers-color-scheme: dark)?</prompt>
+    <answer correct="false">חדר חשוך דרך המצלמה</answer>
+    <answer correct="false">מסך בבהירות נמוכה</answer>
+    <answer correct="false">שלדף יש רקע כהה</answer>
+    <answer correct="true">שנבחר מראה כהה במערכת או בדפדפן</answer>
+    <explanation lang="he">השאילתה מתקיימת כשהמערכת או הדפדפן מוגדרים למראה כהה, וכך הדף יכול להציג צבעים כהים.</explanation>
+  </question>
+  <question id="prog_css_114" level="3">
+    <prompt lang="he">למה משתמשים ב-@media (prefers-reduced-motion: reduce)?</prompt>
+    <answer correct="false">כדי להאיץ מכשירים איטיים</answer>
+    <answer correct="true">כדי לצמצם תנועה למי שביקשו פחות תנועה</answer>
+    <answer correct="false">כדי למנוע טעינת סרטונים</answer>
+    <answer correct="false">כדי להסתיר את כל האנימציות ממנועי חיפוש</answer>
+    <explanation lang="he">יש אנשים שתנועה גורמת להם לסחרחורת או מסיחה את דעתם. כשהשאילתה מתקיימת, מחליפים אנימציות גדולות בדהייה או מבטלים אותן.</explanation>
+  </question>
+  <question id="prog_css_115" level="3">
+    <prompt lang="he">ב-BEM, איזה שם class מייצג element של הבלוק card?</prompt>
+    <answer correct="true">.card__title</answer>
+    <answer correct="false">.card--title</answer>
+    <answer correct="false">.card-title-block</answer>
+    <answer correct="false">.title.card</answer>
+    <explanation lang="he">BEM נכתב כ-block__element--modifier. שני קווים תחתונים מסמנים element, ושני מקפים מסמנים modifier.</explanation>
+  </question>
+  <question id="prog_css_116" level="3">
+    <prompt lang="he">ב-BEM, איך בדרך כלל מחילים ב-HTML גרסה ראשית (primary) של .button?</prompt>
+    <answer correct="false">class="button--primary" לבד</answer>
+    <answer correct="true">class="button button--primary"</answer>
+    <answer correct="false">class="button__primary"</answer>
+    <answer correct="false">class="primary(button)"</answer>
+    <explanation lang="he">modifier רק מוסיף שינויים, ולכן כותבים אותו ליד ה-class של הבלוק, שנושא את העיצוב המשותף.</explanation>
+  </question>
+  <question id="prog_css_117" level="3">
+    <prompt lang="he">מה צריך להיות לאב קדמון כדי ש-@container (min-width: 400px) יעבוד?</prompt>
+    <answer correct="true">container-type: inline-size</answer>
+    <answer correct="false">display: container</answer>
+    <answer correct="false">position: relative</answer>
+    <answer correct="false">overflow: hidden</answer>
+    <explanation lang="he">container queries מחפשים את האב הקרוב שהוגדר כ-size container בעזרת container-type או הקיצור container.</explanation>
+  </question>
+  <question id="prog_css_118" level="3">
+    <prompt lang="he">למה להשתמש ב-container query ולא ב-media query לרכיב כרטיס?</prompt>
+    <answer correct="true">הכרטיס מתאים את עצמו למקום שלו ולא למסך</answer>
+    <answer correct="false">container queries נטענים מהר יותר</answer>
+    <answer correct="false">media queries לא עובדים ב-grid</answer>
+    <answer correct="false">container queries מזהים גם מסכי מגע</answer>
+    <explanation lang="he">אותו כרטיס יכול לשבת באזור ראשי רחב או בסרגל צד צר. container query מגיב לרוחב שהכרטיס מקבל בפועל.</explanation>
+  </question>
+  <question id="prog_css_119" level="3">
+    <prompt lang="he">@layer base, theme; שתי השכבות קובעות p { color }. מי מנצחת בלי !important?</prompt>
+    <answer correct="false">base, כי הוגדרה ראשונה</answer>
+    <answer correct="false">הסלקטור הספציפי יותר</answer>
+    <answer correct="false">אף אחת, הן מבטלות זו את זו</answer>
+    <answer correct="true">theme, השכבה המאוחרת</answer>
+    <explanation lang="he">בהצהרות רגילות שכבה מאוחרת מנצחת שכבה מוקדמת, בלי קשר ל-specificity בתוך כל שכבה.</explanation>
+  </question>
+  <question id="prog_css_120" level="3">
+    <prompt lang="he">סגנון מחוץ לכל שכבה מול סגנון ב-@layer components, שניהם רגילים. מי מנצח?</prompt>
+    <answer correct="true">הסגנון שמחוץ לשכבות</answer>
+    <answer correct="false">הסגנון שבשכבה</answer>
+    <answer correct="false">הספציפי יותר</answer>
+    <answer correct="false">זה שמופיע מאוחר יותר</answer>
+    <explanation lang="he">בהצהרות רגילות, סגנונות מחוץ לשכבות מתנהגים כמו השכבה האחרונה, ולכן גוברים על כל שכבה עם שם.</explanation>
+  </question>
+  <question id="prog_css_121" level="4">
+    <prompt lang="he">מה מהבאים יוצר stacking context חדש?</prompt>
+    <answer correct="false">position: relative עם z-index: auto</answer>
+    <answer correct="false">display: block</answer>
+    <answer correct="false">margin: auto</answer>
+    <answer correct="true">opacity: 0.9</answer>
+    <explanation lang="he">opacity קטן מ-1 יוצר stacking context, וכך גם transform, filter, isolation: isolate ו-z-index מספרי על אלמנט ממוקם.</explanation>
+  </question>
+  <question id="prog_css_122" level="4">
+    <prompt lang="he">הורה עם z-index: 1, ילד שלו עם z-index: 9999, ואח של ההורה עם z-index: 2, כולם ממוקמים. מי למעלה?</prompt>
+    <answer correct="false">הילד, כי 9999 הכי גבוה</answer>
+    <answer correct="false">תלוי בסדר ב-DOM</answer>
+    <answer correct="true">האח של ההורה</answer>
+    <answer correct="false">הם מתערבבים</answer>
+    <explanation lang="he">ההורה יוצר stacking context, ולכן 9999 של הילד נחשב רק בתוכו. ההורה כולו נמצא מתחת לאח עם z-index: 2.</explanation>
+  </question>
+  <question id="prog_css_123" level="4">
+    <prompt lang="he">למה position: sticky מפסיק לעבוד כשלאב קדמון יש overflow: hidden?</prompt>
+    <answer correct="false">hidden מבטל מיקום</answer>
+    <answer correct="true">האב הופך לקופסת הגלילה שאליה הוא נדבק</answer>
+    <answer correct="false">sticky דורש overflow: scroll על ה-body</answer>
+    <answer correct="false">hidden מסתיר את האלמנט הדביק</answer>
+    <explanation lang="he">sticky נצמד לאב הגולל הקרוב ביותר. overflow: hidden יוצר אב כזה שלא נגלל בפועל, ולכן שום דבר לא נדבק.</explanation>
+  </question>
+  <question id="prog_css_124" level="4">
+    <prompt lang="he">אלמנט position: fixed נמצא בתוך הורה עם transform: translateZ(0). למה הוא מקובע?</prompt>
+    <answer correct="false">ל-viewport, כמו תמיד</answer>
+    <answer correct="false">לאלמנט &lt;html&gt;</answer>
+    <answer correct="true">להורה שיש לו transform</answer>
+    <answer correct="false">למכיל הגלילה הקרוב</answer>
+    <explanation lang="he">transform כלשהו על אב קדמון הופך אותו ל-containing block של צאצאים עם fixed, והם נגללים יחד איתו.</explanation>
+  </question>
+  <question id="prog_css_125" level="4">
+    <prompt lang="he">div { display: unset } מול div { display: revert }. איזה display מקבל כל אחד?</prompt>
+    <answer correct="false">block ו-inline</answer>
+    <answer correct="false">שניהם block</answer>
+    <answer correct="false">שניהם inline</answer>
+    <answer correct="true">inline ו-block</answer>
+    <explanation lang="he">unset נותן למאפיין שלא עובר בירושה את הערך ההתחלתי שלו, inline. revert חוזר לברירת המחדל של הדפדפן ל-div, שהיא block.</explanation>
+  </question>
+  <question id="prog_css_126" level="4">
+    <prompt lang="he">שורת flex ברוחב 600px עם שני פריטים: flex-basis של 100px ו-flex-grow של 1 ושל 3. מה הרוחבים?</prompt>
+    <answer correct="true">200px ו-400px</answer>
+    <answer correct="false">150px ו-450px</answer>
+    <answer correct="false">100px ו-500px</answer>
+    <answer correct="false">300px ו-300px</answer>
+    <explanation lang="he">השטח הפנוי הוא 600 פחות 200, כלומר 400px, והוא מתחלק ביחס 1:3. הפריטים מקבלים 100+100 = 200px ו-100+300 = 400px.</explanation>
+  </question>
+  <question id="prog_css_127" level="4">
+    <prompt lang="he">למה שקול flex: 1?</prompt>
+    <answer correct="false">grow 0, shrink 1, basis auto</answer>
+    <answer correct="false">grow 1, shrink 0, basis auto</answer>
+    <answer correct="true">grow 1, shrink 1, basis 0%</answer>
+    <answer correct="false">grow 1, shrink 1, basis auto</answer>
+    <explanation lang="he">מספר יחיד קובע את flex-grow, עם shrink 1 ו-basis 0%. לעומת זאת flex: auto הוא 1 1 auto, וערך ההתחלה הוא 0 1 auto.</explanation>
+  </question>
+  <question id="prog_css_128" level="4">
+    <prompt lang="he">לילד של flex item יש טקסט nowrap עם ellipsis, אבל ה-item לא מתכווץ. מה מתקן?</prompt>
+    <answer correct="true">min-width: 0 על ה-flex item</answer>
+    <answer correct="false">flex-shrink: 0 על ה-flex item</answer>
+    <answer correct="false">flex-basis: auto על ה-flex item</answer>
+    <answer correct="false">flex-wrap: wrap על המכיל</answer>
+    <explanation lang="he">ל-flex items יש כברירת מחדל min-width: auto, ולכן הם לא מתכווצים מתחת לרוחב התוכן. min-width: 0 מסיר את הרצפה הזו.</explanation>
+  </question>
+  <question id="prog_css_129" level="4">
+    <prompt lang="he">בשורת flex, מה עושה margin-left: auto לפריט האחרון?</prompt>
+    <answer correct="false">ממרכז אותו</answer>
+    <answer correct="false">כלום ב-flexbox</answer>
+    <answer correct="true">דוחף אותו עד הקצה הימני</answer>
+    <answer correct="false">נותן לו שוליים שווים</answer>
+    <explanation lang="he">שולי auto ב-flexbox בולעים את השטח הפנוי. זה טריק נפוץ כדי לדחוף את הקישור האחרון בתפריט לקצה הסרגל.</explanation>
+  </question>
+  <question id="prog_css_130" level="4">
+    <prompt lang="he">מתי align-content משפיע על מכיל flex?</prompt>
+    <answer correct="false">תמיד, גם עם flex-wrap: nowrap</answer>
+    <answer correct="false">רק עם flex-direction: column</answer>
+    <answer correct="false">רק כשלפריטים יש margin</answer>
+    <answer correct="true">רק כש-flex-wrap הוא wrap או wrap-reverse</answer>
+    <explanation lang="he">align-content מפזר את שורות ה-flex עצמן. מכיל nowrap הוא חד-שורתי ומתעלם ממנו, ושם משתמשים ב-align-items.</explanation>
+  </question>
+  <question id="prog_css_131" level="4">
+    <prompt lang="he">עם grid-template-columns: 1fr 1fr, מילה ארוכה מרחיבה עמודה אחת. מה ישמור אותן שוות?</prompt>
+    <answer correct="false">repeat(2, 1fr)</answer>
+    <answer correct="true">minmax(0, 1fr) minmax(0, 1fr)</answer>
+    <answer correct="false">1fr 1fr auto</answer>
+    <answer correct="false">fit-content(1fr) fit-content(1fr)</answer>
+    <explanation lang="he">1fr שקול ל-minmax(auto, 1fr), ולכן מסלול לא קטן מתחת לתוכן שלו. מינימום 0 מאפשר לשתיהן להישאר שוות.</explanation>
+  </question>
+  <question id="prog_css_132" level="4">
+    <prompt lang="he">מה עושה grid-auto-flow: dense?</prompt>
+    <answer correct="false">מבטל את ה-gap בין הפריטים</answer>
+    <answer correct="false">משווה את גובה כל השורות</answer>
+    <answer correct="true">ממלא חורים מוקדמים בפריטים מאוחרים</answer>
+    <answer correct="false">דוחס את הפריטים לפחות עמודות, רחבות יותר</answer>
+    <explanation lang="he">הסידור האוטומטי בדרך כלל רק מתקדם קדימה. dense ממלא חורים בפריטים קטנים יותר, וזה עלול לשנות את הסדר החזותי.</explanation>
+  </question>
+  <question id="prog_css_133" level="4">
+    <prompt lang="he">מה קובע grid-auto-rows: 100px?</prompt>
+    <answer correct="false">רק את השורה הראשונה</answer>
+    <answer correct="false">את הרווח בין השורות</answer>
+    <answer correct="false">את הגובה הכולל של הרשת</answer>
+    <answer correct="true">שורות שנוצרות אוטומטית לפריטים נוספים</answer>
+    <explanation lang="he">מסלולים שלא הוגדרו ב-grid-template-rows הם implicit. grid-auto-rows קובע את הגודל שלהם, למשל של שורות שנוספות כשיש עוד פריטים.</explanation>
+  </question>
+  <question id="prog_css_134" level="4">
+    <prompt lang="he">מה עושה grid-template-columns: subgrid ברשת מקוננת?</prompt>
+    <answer correct="false">יוצר עותק מוקטן של ההורה</answer>
+    <answer correct="true">משתמש במסלולי העמודות של רשת ההורה</answer>
+    <answer correct="false">מסתיר את העמודות של ההורה</answer>
+    <answer correct="false">מפצל כל עמודה לשתיים</answer>
+    <explanation lang="he">subgrid מיישר את הילדים שלו על המסלולים של ההורה, וכך תוכן בכרטיסים נפרדים יכול להתיישר יחד.</explanation>
+  </question>
+  <question id="prog_css_135" level="4">
+    <prompt lang="he">מה זה 1cqi?</prompt>
+    <answer correct="false">1% מרוחב ה-viewport</answer>
+    <answer correct="false">1% מגודל הגופן של ההורה</answer>
+    <answer correct="true">1% מגודל ה-inline של ה-query container</answer>
+    <answer correct="false">הרוחב של תו אחד בתוך ה-query container</answer>
+    <explanation lang="he">יחידות container query מודדות ביחס למכיל הקרוב: cqi לפי הגודל ה-inline שלו ו-cqb לפי גודל ה-block.</explanation>
+  </question>
+  <question id="prog_css_136" level="4">
+    <prompt lang="he">למה קופסה עם container-type: size קרסה לגובה אפס?</prompt>
+    <answer correct="false">size דורש display: grid</answer>
+    <answer correct="true">size מתעלם מגובה התוכן</answer>
+    <answer correct="false">size עובד רק במצב landscape</answer>
+    <answer correct="false">size מוסיף overflow: hidden</answer>
+    <explanation lang="he">size containment מחשב את הקופסה כאילו היא ריקה בשני הצירים, ולכן צריך לתת לה גובה. לשאילתות רוחב משתמשים ב-inline-size.</explanation>
+  </question>
+  <question id="prog_css_137" level="4">
+    <prompt lang="he">ל-.box יש container-type: inline-size. האם @container (min-width: 500px) שמעצב אותו בודק אותו עצמו?</prompt>
+    <answer correct="true">לא, הוא בודק מכיל שהוא אב קדמון</answer>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">רק אם ל-.box יש גובה</answer>
+    <answer correct="false">רק לפי ה-padding box שלו</answer>
+    <explanation lang="he">אלמנט לא יכול להגיב לגודל של עצמו, אחרת העיצוב היה משנה את הגודל בלולאה. השאילתה בודקת מכילים שהם אבות קדמונים.</explanation>
+  </question>
+  <question id="prog_css_138" level="4">
+    <prompt lang="he">למה @media (min-width: var(--bp)) לא עובד?</prompt>
+    <answer correct="true">אי אפשר להשתמש ב-var() בתוך media query</answer>
+    <answer correct="false">--bp חייב להיות ב-px</answer>
+    <answer correct="false">media query דורש לסמן את --bp ב-!important</answer>
+    <answer correct="false">זה עובד רק בתוך @layer</answer>
+    <explanation lang="he">custom properties שייכים לאלמנטים, ול-media query אין אלמנט לקרוא מהם. משתמשים בערך קבוע או בכלי כמו Sass.</explanation>
+  </question>
+  <question id="prog_css_139" level="4">
+    <prompt lang="he">p { --size: red; width: var(--size); } באיזה רוחב ה-p יוצא?</prompt>
+    <answer correct="false">מתעלמים מ-red, ולכן הרוחב 0</answer>
+    <answer correct="false">הכלל נזרק כבר בשלב הפענוח</answer>
+    <answer correct="true">auto, כאילו width הוא unset</answer>
+    <answer correct="false">הערך של כלל width קודם</answer>
+    <explanation lang="he">var() נבדק מאוחר. תוצאה לא תקינה לא חוזרת לכלל קודם, אלא המאפיין מתנהג כ-unset, ולכן הרוחב auto.</explanation>
+  </question>
+  <question id="prog_css_140" level="4">
+    <prompt lang="he">ב-:root מוגדר --Main: red. במה ישתמש color: var(--main)?</prompt>
+    <answer correct="false">red, אין הבדל בין אותיות גדולות לקטנות</answer>
+    <answer correct="false">red, אבל רק ב-:root</answer>
+    <answer correct="false">שגיאה שעוצרת את הגיליון</answer>
+    <answer correct="true">לא red: --main הוא שם אחר</answer>
+    <explanation lang="he">שמות של custom properties רגישים לאותיות גדולות וקטנות, בניגוד לרוב CSS. --main לא מוגדר כאן, ולכן color יורש מההורה.</explanation>
+  </question>
+  <question id="prog_css_141" level="4">
+    <prompt lang="he">למה לרשום custom property עם @property?</prompt>
+    <answer correct="false">כדי להפוך אותו לגלובלי</answer>
+    <answer correct="true">כדי לתת לו טיפוס שמאפשר הנפשה חלקה</answer>
+    <answer correct="false">כדי שיעבוד גם בדפדפנים ישנים כמו IE 11</answer>
+    <answer correct="false">כדי להשתמש בו ב-media queries</answer>
+    <explanation lang="he">custom property לא רשום הוא רק טקסט ומתחלף בבת אחת. עם syntax כמו &lt;angle&gt; הדפדפן יכול לחשב ערכי ביניים.</explanation>
+  </question>
+  <question id="prog_css_142" level="4">
+    <prompt lang="he">להורה יש line-height: 150% ו-font-size: 10px, ולילד font-size: 30px. מה ה-line-height של הילד?</prompt>
+    <answer correct="false">45px</answer>
+    <answer correct="false">30px</answer>
+    <answer correct="true">15px</answer>
+    <answer correct="false">150%</answer>
+    <explanation lang="he">line-height באחוזים מחושב לאורך כבר בהורה (15px), והאורך הזה עובר בירושה. ערך בלי יחידה, 1.5, היה נותן 45px.</explanation>
+  </question>
+  <question id="prog_css_143" level="4">
+    <prompt lang="he">לאלמנט יש font-size: 20px ו-padding: 2em. כמה padding יש לו?</prompt>
+    <answer correct="false">32px</answer>
+    <answer correct="true">40px</answer>
+    <answer correct="false">2px</answer>
+    <answer correct="false">תלוי בגודל הגופן של השורש</answer>
+    <explanation lang="he">מחוץ למאפיין font-size עצמו, em מתייחס לגודל הגופן של האלמנט עצמו: 2 × 20px = 40px.</explanation>
+  </question>
+  <question id="prog_css_144" level="4">
+    <prompt lang="he">להורה יש color: red !important, ולילד p יש color: blue. מה צבע הילד?</prompt>
+    <answer correct="false">אדום, !important עובר בירושה</answer>
+    <answer correct="true">כחול</answer>
+    <answer correct="false">אדום, הורה גובר על ילד</answer>
+    <answer correct="false">סגול</answer>
+    <explanation lang="he">ירושה משמשת רק כשלאלמנט אין ערך משלו. הכחול שהוגדר לילד גובר על כל ערך שמגיע בירושה.</explanation>
+  </question>
+  <question id="prog_css_145" level="4">
+    <prompt lang="he">למה &lt;button&gt; ו-&lt;input&gt; מציגים לעיתים קרובות גופן שונה מזה של הדף?</prompt>
+    <answer correct="false">הם לא יכולים להשתמש בגופני רשת</answer>
+    <answer correct="true">עיצוב הדפדפן קובע להם גופן משלהם</answer>
+    <answer correct="false">הם תמיד משתמשים בגופן האמוג'י</answer>
+    <answer correct="false">font-family לא עובר בירושה לאף אלמנט</answer>
+    <explanation lang="he">גיליון ברירת המחדל נותן לפקדי טפסים גופן משלהם במקום לרשת. מוסיפים button, input { font: inherit; } כדי שיתאימו לדף.</explanation>
+  </question>
+  <question id="prog_css_146" level="4">
+    <prompt lang="he">למה :root { color: blue } גובר על html { color: red } גם כש-html מופיע אחריו?</prompt>
+    <answer correct="false">כללי :root תמיד נטענים לפני כללי html</answer>
+    <answer correct="false">html אינו סלקטור תקין</answer>
+    <answer correct="false">custom properties מנצחים</answer>
+    <answer correct="true">:root הוא pseudo-class, שגובר על type</answer>
+    <explanation lang="he">ל-:root יש specificity של (0,1,0), כמו class. html הוא סלקטור type עם (0,0,1).</explanation>
+  </question>
+  <question id="prog_css_147" level="4">
+    <prompt lang="he">מה ה-specificity של [id="main"]?</prompt>
+    <answer correct="false">(1, 0, 0), כמו #main</answer>
+    <answer correct="false">(0, 0, 1)</answer>
+    <answer correct="false">(0, 0, 0)</answer>
+    <answer correct="true">(0, 1, 0), כמו class</answer>
+    <explanation lang="he">סלקטורי attribute נספרים כמו class גם כשהם בודקים את ה-attribute של id, ולכן [id="main"] חלש יותר מ-#main.</explanation>
+  </question>
+  <question id="prog_css_148" level="4">
+    <prompt lang="he">מה בוחר h2:has(+ p)?</prompt>
+    <answer correct="true">h2 שמיד אחריו בא p</answer>
+    <answer correct="false">p שבא מיד אחרי h2</answer>
+    <answer correct="false">h2 שמכיל p</answer>
+    <answer correct="false">כל h2 שלפני p כלשהו</answer>
+    <explanation lang="he">:has() יכול לבדוק גם אחים שבאים אחרי האלמנט, עם + או ~, ולא רק צאצאים. העיצוב חל על ה-h2 ולא על ה-p.</explanation>
+  </question>
+  <question id="prog_css_149" level="4">
+    <prompt lang="he">מה בוחר li:nth-child(-n+3)?</prompt>
+    <answer correct="true">את שלושת הפריטים הראשונים</answer>
+    <answer correct="false">את שלושת הפריטים האחרונים</answer>
+    <answer correct="false">כל פריט שלישי</answer>
+    <answer correct="false">פריטים מ-3 והלאה</answer>
+    <explanation lang="he">כש-n מקבל 0, 1, 2 וכן הלאה, הנוסחה נותנת 3, 2, 1 ואז אפס ומספרים שליליים, שלא מתאימים לשום דבר. לכן רק פריטים 1 עד 3.</explanation>
+  </question>
+  <question id="prog_css_150" level="4">
+    <prompt lang="he">למה כדאי לכתוב סגנונות קישור בסדר :link, :visited, :hover, :active?</prompt>
+    <answer correct="false">הדפדפן קורא pseudo-classes לפי האלפבית</answer>
+    <answer correct="false">אחרת אי אפשר לעצב קישורים שבוקרו</answer>
+    <answer correct="false">רק הסדר הזה הוא CSS תקין</answer>
+    <answer correct="true">ה-specificity שלהם שווה, ולכן המאוחר מנצח</answer>
+    <explanation lang="he">כל הארבעה הם pseudo-class בודד. אם :hover בא לפני :visited ושניהם קובעים color, קישור שבוקר לא ישתנה ב-hover.</explanation>
+  </question>
+  <question id="prog_css_151" level="4">
+    <prompt lang="he">למה translate(-50%, -50%) ממרכז אלמנט שמוקם עם top: 50%; left: 50%?</prompt>
+    <answer correct="false">האחוזים ב-translate הם מגודל אלמנט ההורה</answer>
+    <answer correct="false">הוא מזיז את ההורה במקום</answer>
+    <answer correct="true">האחוזים ב-translate הם מגודל האלמנט עצמו</answer>
+    <answer correct="false">הוא מצמיד את האלמנט לרשת</answer>
+    <explanation lang="he">top ו-left מציבים את הפינה שלו במרכז ההורה. האחוזים של translate נמדדים מהקופסה של האלמנט עצמו, ולכן הוא חוזר בחצי מגודלו.</explanation>
+  </question>
+  <question id="prog_css_152" level="4">
+    <prompt lang="he">האם transform: translateX(100px) rotate(90deg) ו-rotate(90deg) translateX(100px) נראים אותו דבר?</prompt>
+    <answer correct="false">כן, הסדר אף פעם לא משנה</answer>
+    <answer correct="false">כן, אבל רק בריבועים</answer>
+    <answer correct="false">רק אם transform-origin הוא 0 0</answer>
+    <answer correct="true">לא: השני מזיז אותו למטה ולא ימינה</answer>
+    <explanation lang="he">כל פונקציה פועלת במערכת הצירים שהשאירה הקודמת. אחרי rotate(90deg) ציר x מצביע למטה, ולכן התזוזה היא למטה.</explanation>
+  </question>
+  <question id="prog_css_153" level="4">
+    <prompt lang="he">מה עושה font-display: swap ב-@font-face?</prompt>
+    <answer correct="false">מסתיר טקסט עד שהגופן נטען</answer>
+    <answer correct="true">מציג גופן גיבוי ומחליף כשהגופן מגיע</answer>
+    <answer correct="false">מחליף גופנים במעבר עכבר</answer>
+    <answer correct="false">טוען את הגופן רק כשהחיבור לרשת מהיר</answer>
+    <explanation lang="he">swap מציג מיד את גופן הגיבוי ומחליף אותו כשגופן הרשת מגיע. הטקסט קריא מוקדם יותר, במחיר של קפיצה בפריסה.</explanation>
+  </question>
+  <question id="prog_css_154" level="4">
+    <prompt lang="he">איזה פורמט של גופן רשת הוא הבחירה המקובלת כיום?</prompt>
+    <answer correct="false">TTF</answer>
+    <answer correct="true">WOFF2</answer>
+    <answer correct="false">EOT</answer>
+    <answer correct="false">גופני SVG</answer>
+    <explanation lang="he">WOFF2 דחוס ב-Brotli ונתמך בכל הדפדפנים העדכניים. EOT וגופני SVG מיושנים.</explanation>
+  </question>
+  <question id="prog_css_155" level="4">
+    <prompt lang="he">background: url(a.png), url(b.png), linear-gradient(red, blue); איזו שכבה למעלה?</prompt>
+    <answer correct="true">a.png</answer>
+    <answer correct="false">b.png</answer>
+    <answer correct="false">הגרדיאנט</answer>
+    <answer correct="false">הן מתמזגות באופן שווה</answer>
+    <explanation lang="he">שכבות רקע נרשמות מלמעלה למטה: הראשונה היא הקרובה ביותר לצופה. צבע הרקע נמצא מתחת לכולן.</explanation>
+  </question>
+  <question id="prog_css_156" level="4">
+    <prompt lang="he">למה background-color: linear-gradient(red, blue) לא עובד?</prompt>
+    <answer correct="true">גרדיאנט הוא תמונה ולא צבע</answer>
+    <answer correct="false">גרדיאנטים דורשים -webkit-</answer>
+    <answer correct="false">חסר כיוון</answer>
+    <answer correct="false">גרדיאנטים עובדים רק על body</answer>
+    <explanation lang="he">גרדיאנטים הם ערכים מסוג &lt;image&gt;. כותבים אותם ב-background-image או ב-background, ואף פעם לא ב-background-color.</explanation>
+  </question>
+  <question id="prog_css_157" level="4">
+    <prompt lang="he">איך נראה linear-gradient(to right, red 50%, blue 50%)?</prompt>
+    <answer correct="false">מעבר חלק מאדום לכחול</answer>
+    <answer correct="false">אדום בקצוות וכחול באמצע</answer>
+    <answer correct="true">שני חצאים אחידים עם קו חד</answer>
+    <answer correct="false">פס אדום על רקע כחול</answer>
+    <explanation lang="he">כששתי נקודות צבע נמצאות באותו מיקום, אין מרחב למעבר, והצבע מתחלף בקו חד.</explanation>
+  </question>
+  <question id="prog_css_158" level="4">
+    <prompt lang="he">background-size: cover או contain, איזה מהם עלול לחתוך את התמונה?</prompt>
+    <answer correct="true">cover</answer>
+    <answer correct="false">contain</answer>
+    <answer correct="false">שניהם תמיד חותכים</answer>
+    <answer correct="false">אף אחד מהם לא חותך</answer>
+    <explanation lang="he">cover מגדיל את התמונה עד שהיא ממלאת את כל הקופסה וחותך את מה שחורג. contain מכניס את כולה, ועלול להשאיר שטח ריק.</explanation>
+  </question>
+  <question id="prog_css_159" level="4">
+    <prompt lang="he">לאלמנט יש overflow-x: hidden ו-overflow-y: visible. לאיזה ערך מחושב overflow-y?</prompt>
+    <answer correct="false">visible</answer>
+    <answer correct="false">hidden</answer>
+    <answer correct="true">auto</answer>
+    <answer correct="false">clip</answer>
+    <explanation lang="he">אי אפשר לשלב visible עם ערך שיוצר גלילה בציר השני, ולכן הוא הופך ל-auto. כדי לחתוך ציר אחד בלבד משתמשים ב-clip.</explanation>
+  </question>
+  <question id="prog_css_160" level="4">
+    <prompt lang="he">מה צריך text-overflow: ellipsis כדי להציג ... בשורה אחת?</prompt>
+    <answer correct="false">רק את text-overflow עצמו</answer>
+    <answer correct="false">white-space: normal ו-overflow: visible</answer>
+    <answer correct="true">white-space: nowrap ו-overflow: hidden</answer>
+    <answer correct="false">font-size קבוע</answer>
+    <explanation lang="he">הטקסט חייב להישאר בשורה אחת ולהיחתך. אם overflow הוא visible או שמותר לשבור שורות, שום דבר לא נחתך ואין שלוש נקודות.</explanation>
+  </question>
+  <question id="prog_css_161" level="5">
+    <prompt lang="he">בקינון, מה ה-specificity של .a, #b { .c { } } עבור .c שבתוך .a?</prompt>
+    <answer correct="false">(0, 2, 0)</answer>
+    <answer correct="false">(0, 1, 0)</answer>
+    <answer correct="false">(2, 0, 0)</answer>
+    <answer correct="true">(1, 1, 0)</answer>
+    <explanation lang="he">הסלקטור המקונן הופך ל-:is(.a, #b) .c, ו-:is() מקבל את הארגומנט הספציפי ביותר, ה-id, גם כשההתאמה הייתה דרך .a.</explanation>
+  </question>
+  <question id="prog_css_162" level="5">
+    <prompt lang="he">בקינון, מה בוחר .a { .b &amp; { color: red } }?</prompt>
+    <answer correct="false">.a .b</answer>
+    <answer correct="false">.a.b</answer>
+    <answer correct="false">.a &gt; .b</answer>
+    <answer correct="true">.b .a</answer>
+    <explanation lang="he">&amp; יכול להופיע בכל מקום בסלקטור המקונן. כאן הוא בא אחרי .b, ולכן הכלל בוחר אלמנטי .a שנמצאים בתוך .b.</explanation>
+  </question>
+  <question id="prog_css_163" level="5">
+    <prompt lang="he">שתי הצהרות !important: אחת ב-@layer base ואחת מחוץ לשכבות. מי מנצחת?</prompt>
+    <answer correct="true">זו שב-@layer base</answer>
+    <answer correct="false">זו שמחוץ לשכבות</answer>
+    <answer correct="false">הספציפית יותר</answer>
+    <answer correct="false">המאוחרת יותר בקובץ</answer>
+    <explanation lang="he">עם !important סדר השכבות מתהפך: שכבות מוקדמות גוברות על מאוחרות, וכל שכבה גוברת על סגנונות שמחוץ לשכבות.</explanation>
+  </question>
+  <question id="prog_css_164" level="5">
+    <prompt lang="he">בזמן אנימציה פעילה של color, כלל רגיל קובע גם הוא color. איזה ערך מוצג?</prompt>
+    <answer correct="false">של הכלל, אם הוא ספציפי יותר</answer>
+    <answer correct="false">של הכלל, אם הוא מאוחר יותר</answer>
+    <answer correct="false">ממוצע של שניהם</answer>
+    <answer correct="true">הערך של האנימציה</answer>
+    <explanation lang="he">ב-cascade, אנימציות נמצאות מעל כל ההצהרות הרגילות. רק הצהרות !important, ו-transitions, גוברות עליהן.</explanation>
+  </question>
+  <question id="prog_css_165" level="5">
+    <prompt lang="he">מה קורה להצהרה עם !important בתוך @keyframes?</prompt>
+    <answer correct="false">היא גוברת על הכול</answer>
+    <answer correct="false">היא גורמת לאנימציה לחזור בלולאה</answer>
+    <answer correct="false">היא חובה ב-transform</answer>
+    <answer correct="true">מתעלמים ממנה</answer>
+    <explanation lang="he">מתעלמים מהצהרות עם !important בתוך keyframe, אבל שאר ההצהרות באותו keyframe עדיין חלות.</explanation>
+  </question>
+  <question id="prog_css_166" level="5">
+    <prompt lang="he">למה a:hover, a:nope { color: red } לא עושה כלום, ו-:is(a:hover, a:nope) כן עובד?</prompt>
+    <answer correct="false">:is() מהיר יותר</answer>
+    <answer correct="false">:nope תקין בתוך :is()</answer>
+    <answer correct="true">:is() מוותר רק על החלק הלא תקין</answer>
+    <answer correct="false">רשימות עובדות רק עם classes</answer>
+    <explanation lang="he">סלקטור לא מוכר אחד פוסל רשימה רגילה שלמה. :is() ו-:where() מקבלים רשימה סלחנית ומדלגים רק על הפריטים הפגומים.</explanation>
+  </question>
+  <question id="prog_css_167" level="5">
+    <prompt lang="he">מה בוחר :nth-child(2 of .item)?</prompt>
+    <answer correct="false">את הילד השני של ההורה, אבל רק אם יש לו .item</answer>
+    <answer correct="true">את האח השני שיש לו את ה-class בשם item</answer>
+    <answer correct="false">כל .item שני</answer>
+    <answer correct="false">את ה-.item השני בכל הדף</answer>
+    <explanation lang="he">התחביר of S מסנן קודם: הוא סופר רק אחים שמתאימים ל-.item, ואז בוחר את השני מביניהם.</explanation>
+  </question>
+  <question id="prog_css_168" level="5">
+    <prompt lang="he">איזה סלקטור לא תקין ב-CSS?</prompt>
+    <answer correct="true">.a:has(.b:has(.c))</answer>
+    <answer correct="false">.a:has(&gt; .b)</answer>
+    <answer correct="false">.a:not(:has(.b))</answer>
+    <answer correct="false">.a:is(:has(.b))</answer>
+    <explanation lang="he">אי אפשר לקנן :has() בתוך :has() אחר, כדי שההתאמה תישאר מהירה. מותר לשים אותו בתוך :not() או :is().</explanation>
+  </question>
+  <question id="prog_css_169" level="5">
+    <prompt lang="he">לילד ממוקם יש z-index: -1, וההורה ממוקם עם z-index: auto. איפה הילד מצויר?</prompt>
+    <answer correct="false">מעל הרקע של ההורה</answer>
+    <answer correct="false">מעל הכול</answer>
+    <answer correct="false">הוא לא מצויר</answer>
+    <answer correct="true">מאחורי הרקע של ההורה</answer>
+    <explanation lang="he">z-index: auto לא יוצר stacking context, ולכן הילד מצטרף להקשר חיצוני ונצבע מתחת להורה. isolation: isolate בהורה ישאיר אותו מעל הרקע.</explanation>
+  </question>
+  <question id="prog_css_170" level="5">
+    <prompt lang="he">מה ההבדל האמיתי בין z-index: auto ל-z-index: 0 באלמנט ממוקם?</prompt>
+    <answer correct="false">אין הבדל, הם זהים</answer>
+    <answer correct="true">0 יוצר stacking context, ו-auto לא</answer>
+    <answer correct="false">auto שם את האלמנט מאחורי האחים שלו</answer>
+    <answer correct="false">0 מסתיר את האלמנט</answer>
+    <explanation lang="he">שניהם נצבעים ברמה 0 בין האחים, אבל רק מספר שלם כמו 0 הופך את האלמנט ל-stacking context שמכיל את הילדים שלו.</explanation>
+  </question>
+  <question id="prog_css_171" level="5">
+    <prompt lang="he">מוגדר html { font-size: 20px }. כמה זה 40rem בתוך @media (min-width: 40rem)?</prompt>
+    <answer correct="false">800px</answer>
+    <answer correct="true">בדרך כלל 640px, לפי ברירת המחדל 16px</answer>
+    <answer correct="false">40% מה-viewport</answer>
+    <answer correct="false">תלוי בגודל הגופן של body</answer>
+    <explanation lang="he">יחידות יחסיות ב-media queries משתמשות בגודל הגופן ההתחלתי, בדרך כלל 16px של הדפדפן או של המשתמשים, ולא ב-CSS של הדף.</explanation>
+  </question>
+  <question id="prog_css_172" level="5">
+    <prompt lang="he">מה נותן font-size: clamp(3rem, 2vw, 1rem), כשהמינימום גדול מהמקסימום?</prompt>
+    <answer correct="false">1rem</answer>
+    <answer correct="false">2vw</answer>
+    <answer correct="true">3rem</answer>
+    <answer correct="false">הכלל לא תקין</answer>
+    <explanation lang="he">clamp(MIN, VAL, MAX) שווה ל-max(MIN, min(VAL, MAX)), ולכן המינימום מנצח כשהגבולות סותרים.</explanation>
+  </question>
+  <question id="prog_css_173" level="5">
+    <prompt lang="he">מה משמש כערך גיבוי ב-var(--a, 1px, 2px)?</prompt>
+    <answer correct="false">1px</answer>
+    <answer correct="true">1px, 2px</answer>
+    <answer correct="false">2px</answer>
+    <answer correct="false">הביטוי לא תקין</answer>
+    <explanation lang="he">כל מה שאחרי הפסיק הראשון הוא ערך הגיבוי, כולל פסיקים. כך אפשר לכתוב גיבוי כמו רשימת גופנים.</explanation>
+  </question>
+  <question id="prog_css_174" level="5">
+    <prompt lang="he">בדף RTL אופקי, איזו פינה מעגל border-start-start-radius?</prompt>
+    <answer correct="false">השמאלית העליונה</answer>
+    <answer correct="false">הימנית התחתונה</answer>
+    <answer correct="true">הימנית העליונה</answer>
+    <answer correct="false">השמאלית התחתונה</answer>
+    <explanation lang="he">ה-start הראשון הוא תחילת ה-block (למעלה), והשני הוא תחילת ה-inline, שהיא צד ימין ב-RTL.</explanation>
+  </question>
+  <question id="prog_css_175" level="5">
+    <prompt lang="he">דפדפנים מתאימים סלקטור כמו .nav li a החל מאיזה חלק?</prompt>
+    <answer correct="true">a, החלק האחרון</answer>
+    <answer correct="false">.nav, החלק הראשון</answer>
+    <answer correct="false">li, החלק האמצעי</answer>
+    <answer correct="false">כל החלקים בבת אחת</answer>
+    <explanation lang="he">המנועים מתחילים מה-key selector שבסוף ועולים במעלה האבות, וכך פוסלים מהר את רוב האלמנטים.</explanation>
+  </question>
+  <question id="prog_css_176" level="5">
+    <prompt lang="he">הנפשה של איזה מאפיין יכולה בדרך כלל לדלג גם על layout וגם על paint?</prompt>
+    <answer correct="false">width</answer>
+    <answer correct="false">top</answer>
+    <answer correct="true">transform</answer>
+    <answer correct="false">box-shadow</answer>
+    <explanation lang="he">את transform ו-opacity אפשר להחיל בשלב ה-composite. width ו-top מחייבים layout, ו-box-shadow מחייב paint מחדש.</explanation>
+  </question>
+  <question id="prog_css_177" level="5">
+    <prompt lang="he">שינוי של background-color גורם לאיזו עבודת רינדור?</prompt>
+    <answer correct="false">layout, paint ו-composite</answer>
+    <answer correct="false">רק composite</answer>
+    <answer correct="true">paint ו-composite, בלי layout</answer>
+    <answer correct="false">שום עבודה</answer>
+    <explanation lang="he">שינוי צבע לא מזיז דבר ולא משנה גודל, ולכן אין layout, אבל צריך לצבוע מחדש את הפיקסלים.</explanation>
+  </question>
+  <question id="prog_css_178" level="5">
+    <prompt lang="he">לולאה קובעת el.style.width ואז קוראת el.offsetHeight בכל סיבוב. למה זה איטי?</prompt>
+    <answer correct="false">offsetHeight מיושן ואיטי</answer>
+    <answer correct="false">שינויי style נכנסים לתור לנצח</answer>
+    <answer correct="false">כל סיבוב צובע מחדש את כל המסך</answer>
+    <answer correct="true">כל קריאה מאלצת layout סינכרוני</answer>
+    <explanation lang="he">קריאת מידות אחרי כתיבת style מכריחה את הדפדפן לחשב layout מיד. מקבצים את כל הקריאות ואז את כל הכתיבות, וכך נמנעים מ-layout thrashing.</explanation>
+  </question>
+  <question id="prog_css_179" level="5">
+    <prompt lang="he">מה הסיכון בהוספת will-change: transform להרבה אלמנטים?</prompt>
+    <answer correct="false">transform מפסיק לעבוד</answer>
+    <answer correct="false">האלמנטים נעשים בלתי נראים</answer>
+    <answer correct="false">ה-layout רץ פי שניים</answer>
+    <answer correct="true">שכבות נוספות צורכות הרבה זיכרון</answer>
+    <explanation lang="he">will-change יכול להעביר אלמנטים לשכבות compositor משלהם. יותר מדי שכבות מבזבזות זיכרון גרפי ועלולות דווקא להאט.</explanation>
+  </question>
+  <question id="prog_css_180" level="5">
+    <prompt lang="he">מה עושה content-visibility: auto?</prompt>
+    <answer correct="false">מסתיר תוכן מקוראי מסך</answer>
+    <answer correct="true">מדלג על עבודת רינדור לתוכן שמחוץ למסך</answer>
+    <answer correct="false">טוען רק תמונות באופן עצל</answer>
+    <answer correct="false">מסתיר תוכן עד מעבר עכבר</answer>
+    <explanation lang="he">אזורים שמחוץ למסך מדלגים על layout ו-paint עד שהם מתקרבים ל-viewport. משלבים עם contain-intrinsic-size כדי שפס הגלילה לא יקפוץ.</explanation>
+  </question>
+  <question id="prog_css_181" level="5">
+    <prompt lang="he">translate: 100px 0 יחד עם transform: rotate(45deg) באותו אלמנט שקולים לאיזה transform?</prompt>
+    <answer correct="true">translate(100px) rotate(45deg)</answer>
+    <answer correct="false">rotate(45deg) translate(100px)</answer>
+    <answer correct="false">רק rotate(45deg)</answer>
+    <answer correct="false">רק translate(100px)</answer>
+    <explanation lang="he">המאפיינים הנפרדים translate, rotate ו-scale באים לפני רשימת ה-transform ובסדר קבוע, בלי קשר לסדר הכתיבה.</explanation>
+  </question>
+  <question id="prog_css_182" level="5">
+    <prompt lang="he">מה עושה animation-delay: -1s באנימציה של 4s?</prompt>
+    <answer correct="false">מחכה שנייה לפני ההתחלה</answer>
+    <answer correct="true">מתחיל מיד, כאילו עברה כבר שנייה</answer>
+    <answer correct="false">מריץ אותה לאחור</answer>
+    <answer correct="false">זה לא תקין ומתעלמים מזה</answer>
+    <explanation lang="he">השהיה שלילית מתחילה את האנימציה מיד, כאילו היא כבר רצה זמן כזה. זה שימושי כדי להזיז זה מזה פריטים שחוזרים בלולאה.</explanation>
+  </question>
+  <question id="prog_css_183" level="5">
+    <prompt lang="he">מה display: contents עושה לאלמנט?</prompt>
+    <answer correct="false">מסתיר את הילדים שלו</answer>
+    <answer correct="true">מבטל את הקופסה שלו, והילדים תופסים את מקומה</answer>
+    <answer correct="false">הופך אותו למכיל flex</answer>
+    <answer correct="false">מתאים את גודלו לתוכן</answer>
+    <explanation lang="he">האלמנט לא יוצר קופסה, ולכן הילדים שלו מתנהגים כילדים של ההורה, למשל כפריטי grid. ה-background וה-border שלו נעלמים.</explanation>
+  </question>
+  <question id="prog_css_184" level="5">
+    <prompt lang="he">איזה display מקבל כברירת מחדל אלמנט מותאם כמו &lt;my-card&gt;?</prompt>
+    <answer correct="false">block</answer>
+    <answer correct="true">inline</answer>
+    <answer correct="false">none</answer>
+    <answer correct="false">contents</answer>
+    <explanation lang="he">הערך ההתחלתי של display הוא inline, ולדפדפן אין עיצוב ברירת מחדל לאלמנטים לא מוכרים. לכן נותנים להם display: block.</explanation>
+  </question>
+  <question id="prog_css_185" level="5">
+    <prompt lang="he">&lt;span&gt; מקבל position: absolute. מה ה-display המחושב שלו?</prompt>
+    <answer correct="true">block</answer>
+    <answer correct="false">inline</answer>
+    <answer correct="false">inline-block</answer>
+    <answer correct="false">absolute</answer>
+    <explanation lang="he">מיקום absolute ו-float הופכים את הקופסה ל-block, ולכן width ו-height חלים עליה למרות שזה span.</explanation>
+  </question>
+  <question id="prog_css_186" level="5">
+    <prompt lang="he">מה קורה ל-padding אנכי על &lt;span&gt; מסוג inline בתוך פסקה?</prompt>
+    <answer correct="false">מתעלמים ממנו לגמרי</answer>
+    <answer correct="false">הוא מרחיק את השורות זו מזו</answer>
+    <answer correct="true">הוא מצויר, אבל לא מזיז שורות</answer>
+    <answer correct="false">הוא הופך את ה-span ל-block</answer>
+    <explanation lang="he">קופסאות inline מציירות את ה-padding האנכי ואת הרקע, ולפעמים הם חופפים לשורות אחרות, אבל גובה השורה לא משתנה.</explanation>
+  </question>
+  <question id="prog_css_187" level="5">
+    <prompt lang="he">מה עושה color-scheme: light dark על :root?</prompt>
+    <answer correct="false">מעביר את הדף כולו למצב כהה בשעות הלילה</answer>
+    <answer correct="true">נותן לפקדים מובנים לעקוב אחרי המראה</answer>
+    <answer correct="false">הופך את כל הצבעים במצב כהה</answer>
+    <answer correct="false">מגדיר שני custom properties</answer>
+    <explanation lang="he">הוא מודיע לדפדפן שהדף תומך בשני המצבים, וכך פקדי טפסים, פסי גלילה ורקע ברירת המחדל עוקבים אחרי ההעדפה של המשתמשים.</explanation>
+  </question>
+  <question id="prog_css_188" level="5">
+    <prompt lang="he">light-dark(black, white) נשאר שחור גם במצב כהה. מה בדרך כלל חסר?</prompt>
+    <answer correct="true">color-scheme: light dark</answer>
+    <answer correct="false">media query של prefers-color-scheme</answer>
+    <answer correct="false">כפתור החלפת מראה ב-JavaScript</answer>
+    <answer correct="false">כלל @property</answer>
+    <explanation lang="he">light-dark() הולך לפי ערכת הצבעים שבשימוש. בלי color-scheme שמתיר dark, הערכה נשארת בהירה ונבחר השחור.</explanation>
+  </question>
+  <question id="prog_css_189" level="5">
+    <prompt lang="he">מה מפיק color-mix(in oklch, blue 30%, white)?</prompt>
+    <answer correct="false">כחול באטימות 30%</answer>
+    <answer correct="false">70% כחול ו-30% לבן</answer>
+    <answer correct="true">תערובת של 30% כחול ו-70% לבן</answer>
+    <answer correct="false">טקסט לבן על כחול</answer>
+    <explanation lang="he">כשמצוין רק אחוז אחד, הצבע השני מקבל את השאר, כלומר לבן 70%. התוצאה היא כחול בהיר.</explanation>
+  </question>
+  <question id="prog_css_190" level="5">
+    <prompt lang="he">כמה אטום הצבע #00000080?</prompt>
+    <answer correct="false">אטום לגמרי</answer>
+    <answer correct="false">אטום ב-8%</answer>
+    <answer correct="true">אטום בערך ב-50%</answer>
+    <answer correct="false">שקוף לגמרי</answer>
+    <explanation lang="he">שתי ספרות ה-hex האחרונות הן alpha. 80 ב-hex הוא 128 מתוך 255, כלומר בערך 50%.</explanation>
+  </question>
+  <question id="prog_css_191" level="5">
+    <prompt lang="he">בדף עם dir="rtl", לאיזה כיוון מסודרים flex items בשורה?</prompt>
+    <answer correct="false">משמאל לימין</answer>
+    <answer correct="false">מלמעלה למטה</answer>
+    <answer correct="false">תלוי בגופן</answer>
+    <answer correct="true">מימין לשמאל</answer>
+    <explanation lang="he">flex-direction: row הולך לפי כיוון ה-inline, ולכן ב-RTL הציר הראשי מתחיל מימין והפריט הראשון הוא הימני ביותר.</explanation>
+  </question>
+  <question id="prog_css_192" level="5">
+    <prompt lang="he">עם writing-mode: vertical-rl, מה קובע inline-size?</prompt>
+    <answer correct="false">רוחב</answer>
+    <answer correct="false">גודל גופן</answer>
+    <answer correct="true">גובה</answer>
+    <answer correct="false">ריווח שורות</answer>
+    <explanation lang="he">בכתיבה אנכית השורות רצות מלמעלה למטה, ולכן ציר ה-inline אנכי ו-inline-size מתאים לגובה.</explanation>
+  </question>
+  <question id="prog_css_193" level="5">
+    <prompt lang="he">למה לעטוף אפקטי hover ב-@media (hover: hover)?</prompt>
+    <answer correct="false">זה מאיץ את ה-hover</answer>
+    <answer correct="false">בלי זה :hover לא עובד בכלל</answer>
+    <answer correct="false">זה מסתיר את הסמן במסכי מגע</answer>
+    <answer correct="true">במסכי מגע hover עלול להיתקע אחרי הקשה</answer>
+    <explanation lang="he">במכשירי מגע הקשה יכולה להפעיל :hover ולהשאיר אותו פעיל. השאילתה מחילה עיצובי hover רק כשאמצעי הקלט הראשי באמת יכול לרחף.</explanation>
+  </question>
+  <question id="prog_css_194" level="5">
+    <prompt lang="he">ההורה ברוחב 400px ובגובה 100px. לילד יש padding-top: 50%. מה גובה ה-padding?</prompt>
+    <answer correct="true">200px</answer>
+    <answer correct="false">50px</answer>
+    <answer correct="false">0px</answer>
+    <answer correct="false">100px</answer>
+    <explanation lang="he">padding ו-margin באחוזים, גם למעלה ולמטה, מחושבים מרוחב ה-containing block: 50% מ-400px.</explanation>
+  </question>
+  <question id="prog_css_195" level="5">
+    <prompt lang="he">אחים צמודים מסוג block: לראשון margin-bottom: 30px ולשני margin-top: -10px. מה הרווח?</prompt>
+    <answer correct="true">20px</answer>
+    <answer correct="false">30px</answer>
+    <answer correct="false">40px</answer>
+    <answer correct="false">10px</answer>
+    <explanation lang="he">כששוליים חיוביים ושליליים מתמזגים, מחברים אותם: 30 ועוד מינוס 10 שווה 20px.</explanation>
+  </question>
+  <question id="prog_css_196" level="5">
+    <prompt lang="he">div ריק עם margin-top: 20px ו-margin-bottom: 30px נמצא בין שתי פסקאות בלי שוליים. מה הרווח?</prompt>
+    <answer correct="false">50px</answer>
+    <answer correct="false">0px</answer>
+    <answer correct="false">20px</answer>
+    <answer correct="true">30px</answer>
+    <explanation lang="he">בבלוק ריק בלי גובה, padding או border, השוליים העליונים והתחתונים מתמזגים זה עם זה, ונשאר הגדול מביניהם, 30px.</explanation>
+  </question>
+  <question id="prog_css_197" level="5">
+    <prompt lang="he">לילד absolute יש inset: 0 בתוך הורה relative עם padding ו-border. איזה שטח הוא מכסה?</prompt>
+    <answer correct="false">את ה-content box של ההורה</answer>
+    <answer correct="true">את ה-padding box של ההורה</answer>
+    <answer correct="false">את ה-border box של ההורה</answer>
+    <answer correct="false">את כל ה-viewport</answer>
+    <explanation lang="he">ה-containing block של אלמנט absolute הוא ה-padding box של האב הממוקם, ולכן הוא מגיע עד הצד הפנימי של ה-border.</explanation>
+  </question>
+  <question id="prog_css_198" level="5">
+    <prompt lang="he">איפה חייבים לכתוב כללי @import?</prompt>
+    <answer correct="false">בכל מקום בקובץ, גם אחרי כל הכללים האחרים</answer>
+    <answer correct="false">בתוך בלוק @media</answer>
+    <answer correct="false">בסוף הקובץ</answer>
+    <answer correct="true">לפני כל הכללים, חוץ מ-@charset ו-@layer</answer>
+    <explanation lang="he">@import שמופיע אחרי כלל אחר (מלבד @charset והצהרות @layer) לא תקין, והדפדפן מתעלם ממנו.</explanation>
+  </question>
+  <question id="prog_css_199" level="5">
+    <prompt lang="he">למה a:visited לא יכול לשנות background-image או width?</prompt>
+    <answer correct="true">פרטיות: אתרים היו מזהים את היסטוריית הגלישה</answer>
+    <answer correct="false">המאפיינים האלה לא חלים על קישורים</answer>
+    <answer correct="false">זה היה מאט את טעינת הדף</answer>
+    <answer correct="false">רק :link רשאי לשנות פריסה</answer>
+    <explanation lang="he">כדי למנוע ריגול אחרי ההיסטוריה, :visited יכול לשנות רק מאפייני צבע, וסקריפטים מקבלים את הערכים של קישור שלא בוקר.</explanation>
+  </question>
+  <question id="prog_css_200" level="5">
+    <prompt lang="he">במה overflow: clip שונה מ-overflow: hidden?</prompt>
+    <answer correct="true">clip לא יוצר scroll container</answer>
+    <answer correct="false">clip מסתיר גם את האלמנט עצמו</answer>
+    <answer correct="false">hidden חותך רק את ציר x</answer>
+    <answer correct="false">אין ביניהם הבדל</answer>
+    <explanation lang="he">hidden עדיין יוצר scroll container, שסקריפטים יכולים לגלול ושילדי sticky נצמדים אליו. clip רק חותך את התוכן.</explanation>
+  </question>
+</question-bank>

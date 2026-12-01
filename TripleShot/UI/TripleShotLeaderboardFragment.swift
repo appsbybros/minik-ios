@@ -1,12 +1,13 @@
 import Foundation
 
-/// Port of `ui/TripleShotLeaderboardFragment.kt` (Android 6c38131), statement by statement (spec 25 §4.2,
+/// Port of `ui/TripleShotLeaderboardFragment.kt` (Android f5bc7f9), statement by statement (spec 25 §4.2,
 /// §7.2; repository spec 05 §4.11), plus `res/layout/fragment_triple_shot_leaderboard.xml` built in code
 /// (`TripleShotLeaderboardLayout`, registered for `R.layout.fragment_triple_shot_leaderboard`).
 ///
-/// The global top 20 by best score (tab 0) or by best shooting streak (tab 1). The tab labels, the empty text and the
-/// connection toast follow the device language (Hebrew for he/iw, else English), as on Android; the back text and the
-/// load-error fallback stay hard-coded Hebrew. A response is used only while the view that asked for it is still the
+/// The global top 20 by best score (tab 0) or by best shooting streak (tab 1). The tab labels and the connection toast
+/// follow the device language (Hebrew for he/iw, else English), as on Android; the empty text, the back text and the
+/// load-error fallback are string resources (minik_swish_leaderboard_empty, minik_swish_progress_back,
+/// minik_swish_leaderboard_load_error). A response is used only while the view that asked for it is still the
 /// fragment's view; otherwise, as on Android, the last response to arrive wins with its own captured mode, and a
 /// failed load keeps the old rows under the "no results" text.
 ///
@@ -48,7 +49,7 @@ final class TripleShotLeaderboardFragment: AFragment {
         let he = ["he", "iw"].contains(resources.configuration.locales[0].language)
         progress = TripleShotLeaderboardFragment.leaderboardRequireView(view, R.id.leaderboardProgress, AProgressBar.self)
         empty = TripleShotLeaderboardFragment.leaderboardRequireView(view, R.id.leaderboardEmpty, ATextView.self)
-        empty.text = he ? "אין עדיין תוצאות" : "No scores yet"
+        empty.setText(res: R.string.minik_swish_leaderboard_empty)
 
         let list = TripleShotLeaderboardFragment.leaderboardRequireView(view, R.id.leaderboardList, ARecyclerView.self)
         list.layoutManager = ALinearLayoutManager(requireContext())
@@ -115,7 +116,7 @@ final class TripleShotLeaderboardFragment: AFragment {
                     empty.visibility = AView.VISIBLE
                     AToast.makeText(
                         requireContext(),
-                        leaderboardThrowableMessage(error) ?? "שגיאת טעינה",
+                        leaderboardThrowableMessage(error) ?? getString(R.string.minik_swish_leaderboard_load_error),
                         AToast.LENGTH_LONG
                     ).show()
                 }
@@ -150,8 +151,9 @@ private func leaderboardThrowableMessage(_ error: Error) -> String? {
 /// The view tree of `res/layout/fragment_triple_shot_leaderboard.xml`, built in code with the XML's ids, attributes
 /// and constraints in XML order (DESIGN 2.8). Sizes, margins, paddings, text sizes and the button corner radius are
 /// pixel sizes (`getDimensionPixelSize`, rounded). The back button is a `Widget.MaterialComponents.Button.OutlinedButton`
-/// TripleShotButton with the text "חזרה"; the app-wide TripleShotControls turns it into the red close X (its parent is a
-/// ConstraintLayout, so it stays at its constraints, top 19 dp / end 16 dp) with "חזרה" as its accessibility label.
+/// TripleShotButton with the text @string/minik_swish_progress_back ("חזרה" / "Back"); the app-wide TripleShotControls
+/// turns it into the red close X (its parent is a ConstraintLayout, so it stays at its constraints, top 19 dp / end
+/// 16 dp) with that text as its accessibility label.
 ///
 enum TripleShotLeaderboardLayout {
 
@@ -252,11 +254,11 @@ enum TripleShotLeaderboardLayout {
         progressParams.topToTop = PARENT
         root.addView(progress, progressParams)
 
-        // <TextView @+id/leaderboardEmpty wrap x wrap text "אין עדיין תוצאות" @color/triple_shot_ink 18sp gone,
+        // <TextView @+id/leaderboardEmpty wrap x wrap text @string/minik_swish_leaderboard_empty @color/triple_shot_ink 18sp gone,
         //  constrained to the four parent edges>
         let empty = ATextView()
         empty.viewId = R.id.leaderboardEmpty
-        empty.setText("אין עדיין תוצאות")
+        empty.setText(res: R.string.minik_swish_leaderboard_empty)
         empty.setTextColor(R.color.triple_shot_ink)
         empty.applyXmlTextSize(18)
         empty.visibility = AView.GONE
@@ -268,11 +270,11 @@ enum TripleShotLeaderboardLayout {
         root.addView(empty, emptyParams)
 
         // <TripleShotButton @+id/leaderboardBackButton style OutlinedButton 52dp x 52dp marginStart 16dp marginEnd 16dp
-        //  marginTop 19dp text "חזרה" textAllCaps false cornerRadius 17dp, top to parent, end to parent,
+        //  marginTop 19dp text @string/minik_swish_progress_back textAllCaps false cornerRadius 17dp, top to parent, end to parent,
         //  strokeColor @color/triple_shot_green>
         let back = TripleShotButton(style: .OUTLINED)
         back.viewId = R.id.leaderboardBackButton
-        back.setText("חזרה")
+        back.setText(res: R.string.minik_swish_progress_back)
         back.setAllCaps(false)
         back.setCornerRadius(px(17))
         back.setStrokeColor(AColorStateList.valueOf(R.color.triple_shot_green))

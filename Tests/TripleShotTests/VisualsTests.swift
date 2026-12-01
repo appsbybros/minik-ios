@@ -10,7 +10,10 @@ import XCTest
 //    area plus TripleShotPhysics/TripleShotCharacters/TripleShotModels) against stub Android classes and prints
 //    golden.txt; work/t-visuals/gen_tests.py embeds it at the end of this file. Regenerated for Android 6c38131
 //    (the same harness and generator over the 6c38131 copies of those nine files: coach67 frames, playfulHold, bob
-//    heights, the renderer's crossover fields). Floats are compared by bit pattern
+//    heights, the renderer's crossover fields). Android f5bc7f9 (a8ab215) resized Mia's, Comet's and Flare's steal
+//    frames: their SLOT and visualTopY rows were updated with the renderer's own Float statements (checked to give the
+//    old rows from the old heights), and the RAW digests are checked with the old lines put back
+//    (visualsStealChangesF5bc7f9). Floats are compared by bit pattern
 //    (`%08x` of floatToRawIntBits). Covered: the fully resolved catalog of the 12 roster ids (every slot: drawable,
 //    anchors, socket, display height, foreground rect), digests of the raw tables (including the frames that the
 //    catalog composition overrides), heldBallPosition / worldFrame / visualTopY for 1500 states at densities 1, 2
@@ -78,6 +81,28 @@ private func setEncoding(_ s: CharacterSpriteSet) -> String {
     l.append("spectator=\(fr(s.spectator))")
     return l.joined(separator: "\n")
 }
+
+/// Android a8ab215 (in f5bc7f9): "Mia's, Comet's and Flare's steal sizes". The setEncoding lines it changed, per
+/// `RAW|source|name` row: (the f5bc7f9 line, the 6c38131 line the JVM digest was made from). Heights 130 / 136 / 158 dp
+/// for Mia (nova), 190 / 175 / 190 dp for Comet's hand table (zephyr; the resolved Comet uses the Completion pack's
+/// steal frames), 165 dp for Flare's front; the front frames lost their 1.11 vertical anchor.
+private let visualsStealChangesF5bc7f9: [String: [(new: String, old: String)]] = {
+    let nova: [(new: String, old: String)] = [
+        ("steal.back=nova_steal_back,3f000000,3f800000,-,-,43020000,-", "steal.back=nova_steal_back,3f000000,3f800000,-,-,43320000,-"),
+        ("steal.side=nova_steal_side,3f000000,3f800000,-,-,43080000,-", "steal.side=nova_steal_side,3f000000,3f800000,-,-,43190000,-"),
+        ("steal.front=nova_steal_front,3f000000,3f800000,-,-,431e0000,-", "steal.front=nova_steal_front,3f000000,3f8e147b,-,-,42dc0000,-"),
+    ]
+    let zephyr: [(new: String, old: String)] = [
+        ("steal.back=zephyr_steal_back,3f000000,3f800000,-,-,433e0000,-", "steal.back=zephyr_steal_back,3f000000,3f800000,-,-,43320000,-"),
+        ("steal.side=zephyr_steal_side,3f000000,3f800000,-,-,432f0000,-", "steal.side=zephyr_steal_side,3f000000,3f800000,-,-,43190000,-"),
+        ("steal.front=zephyr_steal_front,3f000000,3f800000,-,-,433e0000,-", "steal.front=zephyr_steal_front,3f000000,3f8e147b,-,-,42dc0000,-"),
+    ]
+    let flare: [(new: String, old: String)] = [
+        ("steal.front=flare_steal_front,3f000000,3f800000,-,-,43250000,-", "steal.front=flare_steal_front,3f000000,3f8e147b,-,-,42dc0000,-"),
+    ]
+    return ["hand|miaEssenceSkies": nova, "catalog|nova": nova, "hand|zephyr": zephyr, "hand|flare": flare,
+            "catalog|flare": flare]
+}()
 
 /// FNV-1a 64 over UTF-8, printed like java.lang.Long.toHexString.
 private func fnv(_ s: String) -> String {
@@ -446,7 +471,20 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
                 XCTFail("no table for \(f[1]) \(f[2])")
                 continue
             }
-            let e = setEncoding(s)
+            var e = setEncoding(s)
+            if let changes = visualsStealChangesF5bc7f9["\(f[1])|\(f[2])"] {
+                // Android a8ab215 (f5bc7f9) resized these steal frames; the JVM digest is of the 6c38131 table, so the
+                // new lines are checked as written and the old ones put back before hashing.
+                var encodedLines = e.components(separatedBy: "\n")
+                for change in changes {
+                    guard let index = encodedLines.firstIndex(of: change.new) else {
+                        XCTFail("\(f[1]) \(f[2]): no line \(change.new)")
+                        continue
+                    }
+                    encodedLines[index] = change.old
+                }
+                e = encodedLines.joined(separator: "\n")
+            }
             XCTAssertEqual(f[3], fnv(e), "\(f[1]) \(f[2])")
             XCTAssertEqual(f[4], "\(e.split(separator: "\n", omittingEmptySubsequences: false).count)", "\(f[1]) \(f[2])")
         }
@@ -563,6 +601,9 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
                 let nameField = line.hasPrefix("dunk") ? fields[6] : fields[0]
                 if nameField != "-" { reachable.insert(String(nameField)) }
             }
+            // `playfulHold` (Android 6c38131, Coach 67's coach_67_shot_back_low) is not part of setEncoding (whose
+            // digests predate it), but it is drawn: count it here.
+            if let hold = s.playfulHold { reachable.insert(hold.resId) }
         }
         [TripleShotCharacterVisualCatalog.womanDark, TripleShotCharacterVisualCatalog.miaEssenceSkies,
          TripleShotCharacterVisualCatalog.coach67, TripleShotCharacterVisualCatalog.zephyr,
@@ -1257,9 +1298,9 @@ SLOT|nova|shotFront.low|nova_shot_front_low,3f000000,3f800000,4344cccd,43d4cccd,
 SLOT|nova|shotFront.mid|nova_shot_front_mid,3f000000,3f800000,433c6666,433d3333,433c0000,-
 SLOT|nova|shotFront.set|nova_shot_front_set,3f000000,3f800000,433b0000,42506666,43480000,-
 SLOT|nova|shotFront.release|basket_nova_15,3f000000,3f800000,41fae148,411d5c29,43610000,-
-SLOT|nova|steal.back|nova_steal_back,3f000000,3f800000,-,-,43320000,-
-SLOT|nova|steal.side|nova_steal_side,3f000000,3f800000,-,-,43190000,-
-SLOT|nova|steal.front|nova_steal_front,3f000000,3f8e147b,-,-,42dc0000,-
+SLOT|nova|steal.back|nova_steal_back,3f000000,3f800000,-,-,43020000,-
+SLOT|nova|steal.side|nova_steal_side,3f000000,3f800000,-,-,43080000,-
+SLOT|nova|steal.front|nova_steal_front,3f000000,3f800000,-,-,431e0000,-
 SLOT|nova|block.back|nova_block_back,3f000000,3f800000,-,-,434b0000,-
 SLOT|nova|block.side|nova_block_side,3f000000,3f800000,-,-,43500000,-
 SLOT|nova|block.front|nova_block_front,3f000000,3f800000,-,-,432a0000,-
@@ -1526,7 +1567,7 @@ SLOT|flare|shotFront.set|flare_shot_front_set,3f000000,3f800000,42df0000,41d7333
 SLOT|flare|shotFront.release|basket_flare_15,3f000000,3f800000,42368f5c,4113d70a,43610000,-
 SLOT|flare|steal.back|flare_steal_back,3f000000,3f800000,-,-,43320000,-
 SLOT|flare|steal.side|flare_steal_side,3f000000,3f800000,-,-,43190000,-
-SLOT|flare|steal.front|flare_steal_front,3f000000,3f8e147b,-,-,42dc0000,-
+SLOT|flare|steal.front|flare_steal_front,3f000000,3f800000,-,-,43250000,-
 SLOT|flare|block.back|flare_block_back,3f000000,3f800000,-,-,434b0000,-
 SLOT|flare|block.side|flare_block_side,3f000000,3f800000,-,-,43500000,-
 SLOT|flare|block.front|flare_block_front,3f000000,3f800000,-,-,432a0000,-
@@ -1771,9 +1812,9 @@ private let visualsHeldGolden = """
 1 nova DRIBBLE BACK > nova_idle_back 4400f8e4 4450bb06 442f0000
 1 nova DRIBBLE SIDE > basket_nova_02 43fd0000 4450a000 442f0000
 1 nova DRIBBLE FRONT > nova_idle_front 4403b99a 444fb555 442f0000
-1 nova STEAL BACK > nova_steal_back 4401cccd 44596000 44348000
-1 nova STEAL SIDE > nova_steal_side 4401cccd 44596000 443ac000
-1 nova STEAL FRONT > nova_steal_front 4401cccd 44596000 4442799a
+1 nova STEAL BACK > nova_steal_back 4401cccd 44596000 44408000
+1 nova STEAL SIDE > nova_steal_side 4401cccd 44596000 443f0000
+1 nova STEAL FRONT > nova_steal_front 4401cccd 44596000 44398000
 1 nova BLOCK BACK > nova_block_back 4401cccd 44596000 442e4000
 1 nova BLOCK SIDE > nova_block_side 4401cccd 44596000 442d0000
 1 nova BLOCK FRONT > nova_block_front 4401cccd 44596000 44368000
@@ -1989,7 +2030,7 @@ private let visualsHeldGolden = """
 1 flare DRIBBLE FRONT > flare_front_defense 4404dcba 44516f46 443268ba
 1 flare STEAL BACK > flare_steal_back 4401cccd 44596000 44348000
 1 flare STEAL SIDE > flare_steal_side 4401cccd 44596000 443ac000
-1 flare STEAL FRONT > flare_steal_front 4401cccd 44596000 4442799a
+1 flare STEAL FRONT > flare_steal_front 4401cccd 44596000 4437c000
 1 flare BLOCK BACK > flare_block_back 4401cccd 44596000 442e4000
 1 flare BLOCK SIDE > flare_block_side 4401cccd 44596000 442d0000
 1 flare BLOCK FRONT > flare_block_front 4401cccd 44596000 44368000

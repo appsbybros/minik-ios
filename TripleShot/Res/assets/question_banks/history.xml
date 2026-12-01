@@ -1,83 +1,1603 @@
 <?xml version='1.0' encoding='utf-8'?>
 <question-bank version="1" mode="HISTORY" language="he">
-  <question id="history_001" level="2">
+  <question id="history_001" level="1">
     <prompt lang="he">באיזו שנה נפלה חומת ברלין?</prompt>
-    <answer correct="false">1991</answer>
     <answer correct="false">1979</answer>
+    <answer correct="false">1991</answer>
     <answer correct="true">1989</answer>
     <answer correct="false">1961</answer>
-    <explanation lang="he">החומה נפתחה בנובמבר 1989.</explanation>
+    <explanation lang="he">החומה נפתחה ב-9 בנובמבר 1989, וגרמניה התאחדה כעבור פחות משנה.</explanation>
   </question>
   <question id="history_002" level="2">
     <prompt lang="he">איזו תרבות עתיקה בנתה את מאצ'ו פיצ'ו?</prompt>
-    <answer correct="true">האינקה</answer>
     <answer correct="false">המאיה</answer>
+    <answer correct="true">האינקה</answer>
     <answer correct="false">האצטקים</answer>
     <answer correct="false">הרומאים</answer>
-    <explanation lang="he">מאצ'ו פיצ'ו נבנתה בידי האינקה במאה ה-15.</explanation>
+    <explanation lang="he">מאצ'ו פיצ'ו נבנתה במאה ה-15 בהרי האנדים שבפרו, כנראה כאחוזה של שליט האינקה פצ'קוטי.</explanation>
   </question>
-  <question id="history_003" level="3">
+  <question id="history_003" level="2">
     <prompt lang="he">מי היה הקיסר הרומי הראשון?</prompt>
+    <answer correct="false">יוליוס קיסר</answer>
     <answer correct="false">קונסטנטינוס</answer>
     <answer correct="false">נירון</answer>
-    <answer correct="false">יוליוס קיסר</answer>
     <answer correct="true">אוגוסטוס</answer>
-    <explanation lang="he">אוגוסטוס נחשב לקיסר הראשון של האימפריה הרומית.</explanation>
+    <explanation lang="he">אוקטביאנוס, בנו המאומץ של יוליוס קיסר, קיבל ב-27 לפנה"ס את התואר אוגוסטוס ונחשב לקיסר הרומי הראשון.</explanation>
   </question>
   <question id="history_004" level="1">
     <prompt lang="he">איזה אירוע החל באירופה בשנת 1914?</prompt>
+    <answer correct="true">מלחמת העולם הראשונה</answer>
     <answer correct="false">מלחמת קרים</answer>
     <answer correct="false">מלחמת העולם השנייה</answer>
     <answer correct="false">המהפכה הצרפתית</answer>
-    <answer correct="true">מלחמת העולם הראשונה</answer>
-    <explanation lang="he">מלחמת העולם הראשונה החלה בקיץ 1914.</explanation>
+    <explanation lang="he">מלחמת העולם הראשונה פרצה בקיץ 1914 ונמשכה עד נובמבר 1918. מיליוני חיילים נהרגו בה.</explanation>
   </question>
   <question id="history_005" level="2">
     <prompt lang="he">איזו המצאה מזוהה עם יוהנס גוטנברג באירופה של המאה ה-15?</prompt>
-    <answer correct="false">טלפון</answer>
     <answer correct="true">דפוס באותיות מתכת ניידות</answer>
-    <answer correct="false">מנוע קיטור</answer>
-    <answer correct="false">טלגרף</answer>
-    <explanation lang="he">גוטנברג פיתח מערכת דפוס יעילה באותיות ניידות.</explanation>
+    <answer correct="false">מצפן מגנטי לניווט בים הפתוח</answer>
+    <answer correct="false">השעון המכני הראשון</answer>
+    <answer correct="false">עדשות למשקפי קריאה</answer>
+    <explanation lang="he">בסביבות 1450 פיתח גוטנברג במיינץ דפוס באותיות ניידות. התנ"ך שהדפיס הפך לסמל של מהפכת הדפוס.</explanation>
   </question>
-  <question id="history_006" level="3">
+  <question id="history_006" level="2">
     <prompt lang="he">מה הייתה דרך המשי?</prompt>
-    <answer correct="false">מסלול ימי בלבד סביב אפריקה</answer>
-    <answer correct="false">כביש רומי יחיד</answer>
-    <answer correct="true">רשת נתיבי מסחר בין אזורים באסיה, אירופה וצפון אפריקה</answer>
-    <answer correct="false">נהר בסין</answer>
-    <explanation lang="he">דרך המשי הייתה רשת של נתיבים, לא דרך אחת.</explanation>
+    <answer correct="false">נתיב שיט על נהר בסין</answer>
+    <answer correct="false">נתיב ימי סביב אפריקה אל נמלי הודו</answer>
+    <answer correct="false">כביש רומי מרומא לפרס</answer>
+    <answer correct="true">רשת דרכי מסחר בין סין למערב</answer>
+    <explanation lang="he">דרך המשי הייתה רשת של נתיבים ביבשה ובים, שבהם עברו משי, תבלינים, רעיונות ודתות בין סין, הודו, המזרח התיכון ואירופה.</explanation>
   </question>
   <question id="history_007" level="1">
     <prompt lang="he">איזו מהפכה החלה בצרפת ב-1789?</prompt>
+    <answer correct="false">אביב פראג</answer>
     <answer correct="false">המהפכה התעשייתית</answer>
     <answer correct="false">המהפכה הרוסית</answer>
-    <answer correct="false">האביב של פראג</answer>
     <answer correct="true">המהפכה הצרפתית</answer>
-    <explanation lang="he">1789 היא שנת פתיחת המהפכה הצרפתית.</explanation>
+    <explanation lang="he">המהפכה הצרפתית, שהחלה ב-1789, הפילה את המלוכה המוחלטת והפיצה באירופה רעיונות של חירות ושוויון.</explanation>
   </question>
   <question id="history_008" level="3">
-    <prompt lang="he">מי כתב את הצהרת העצמאות האמריקאית בנוסח הראשוני העיקרי?</prompt>
+    <prompt lang="he">מי היה המחבר העיקרי של הצהרת העצמאות האמריקאית?</prompt>
     <answer correct="false">ג'ורג' וושינגטון</answer>
     <answer correct="true">תומאס ג'פרסון</answer>
-    <answer correct="false">בנג'מין פרנקלין לבדו</answer>
+    <answer correct="false">אלכסנדר המילטון</answer>
     <answer correct="false">אברהם לינקולן</answer>
-    <explanation lang="he">ג'פרסון היה המחבר העיקרי של הטיוטה שאושרה ב-1776.</explanation>
+    <explanation lang="he">ג'פרסון ניסח את הטיוטה עבור ועדה של חמישה חברים, והקונגרס הקונטיננטלי אישר אותה אחרי תיקונים.</explanation>
   </question>
   <question id="history_009" level="3">
     <prompt lang="he">איזו אימפריה שלטה בקונסטנטינופול עד 1453?</prompt>
     <answer correct="true">האימפריה הביזנטית</answer>
-    <answer correct="false">האימפריה הבריטית</answer>
+    <answer correct="false">הקיסרות הרומית הקדושה</answer>
     <answer correct="false">האימפריה המונגולית</answer>
-    <answer correct="false">האימפריה האצטקית</answer>
-    <explanation lang="he">קונסטנטינופול הייתה בירת האימפריה הביזנטית עד הכיבוש העות'מאני.</explanation>
+    <answer correct="false">הח'ליפות העבאסית</answer>
+    <explanation lang="he">קונסטנטינופול הייתה בירת האימפריה הביזנטית עד שהעות'מאנים בפיקוד מהמט השני כבשו אותה ב-1453.</explanation>
   </question>
-  <question id="history_010" level="2">
+  <question id="history_010" level="1">
     <prompt lang="he">מה הייתה המהפכה התעשייתית?</prompt>
-    <answer correct="false">רפורמה בלוח השנה</answer>
-    <answer correct="true">מעבר רחב לייצור ממוכן, מפעלים ושינויים כלכליים-חברתיים</answer>
+    <answer correct="false">רפורמה בלוח השנה שבו השתמשה אירופה</answer>
+    <answer correct="true">מעבר לייצור במכונות ובמפעלים</answer>
     <answer correct="false">מלחמה בין בריטניה לצרפת</answer>
-    <answer correct="false">תנועה אמנותית בלבד</answer>
-    <explanation lang="he">המהפכה התעשייתית שינתה ייצור, תחבורה, ערים וחברה.</explanation>
+    <answer correct="false">תנועה אמנותית באירופה</answer>
+    <explanation lang="he">מסוף המאה ה-18 שינו כוח הקיטור והמפעלים את הייצור, את התחבורה, את הערים ואת החברה כולה.</explanation>
+  </question>
+  <question id="history_011" level="1">
+    <prompt lang="he">באיזו מדינה נמצאות הפירמידות הגדולות של גיזה?</prompt>
+    <answer correct="false">מקסיקו</answer>
+    <answer correct="true">מצרים</answer>
+    <answer correct="false">עיראק</answer>
+    <answer correct="false">יוון</answer>
+    <explanation lang="he">הפירמידות של גיזה נבנו לפני כ-4,500 שנה כקברים לפרעונים. הגדולה שבהן נבנתה עבור המלך ח'ופו.</explanation>
+  </question>
+  <question id="history_012" level="1">
+    <prompt lang="he">איך נקראו מלכי מצרים העתיקה?</prompt>
+    <answer correct="false">קיסרים</answer>
+    <answer correct="true">פרעונים</answer>
+    <answer correct="false">סולטנים</answer>
+    <answer correct="false">ח'ליפים</answer>
+    <explanation lang="he">הפרעונים נחשבו לבני אלים ושלטו במצרים במשך כשלושת אלפים שנה.</explanation>
+  </question>
+  <question id="history_013" level="1">
+    <prompt lang="he">מי ייסד את הבודהיזם?</prompt>
+    <answer correct="true">סידהרתה גאוטמה (הבודהה)</answer>
+    <answer correct="false">קונפוציוס</answer>
+    <answer correct="false">זרתוסטרא</answer>
+    <answer correct="false">לאו דזה</answer>
+    <explanation lang="he">סידהרתה גאוטמה, נסיך מצפון הודו שחי בערך במאה ה-5 לפנה"ס, נודע כבודהה, "המואר".</explanation>
+  </question>
+  <question id="history_014" level="2">
+    <prompt lang="he">באיזה כתב השתמשו המצרים הקדמונים בכתובות על מקדשים?</prompt>
+    <answer correct="true">כתב החרטומים (הירוגליפים)</answer>
+    <answer correct="false">כתב היתדות</answer>
+    <answer correct="false">האלפבית הלטיני</answer>
+    <answer correct="false">כתב הרונות</answer>
+    <explanation lang="he">ההירוגליפים שילבו סימנים לצלילים ולמילים, ושימשו בעיקר לכתובות על מקדשים וקברים.</explanation>
+  </question>
+  <question id="history_015" level="2">
+    <prompt lang="he">בין אילו שני נהרות שכנה מסופוטמיה?</prompt>
+    <answer correct="false">האינדוס והגנגס</answer>
+    <answer correct="false">הנילוס והירדן</answer>
+    <answer correct="true">החידקל והפרת</answer>
+    <answer correct="false">הדנובה והריין</answer>
+    <explanation lang="he">"מסופוטמיה" פירושה "ארץ בין הנהרות". שם, בעיראק של היום, קמו ערים קדומות כמו אור ובבל.</explanation>
+  </question>
+  <question id="history_016" level="2">
+    <prompt lang="he">את קברו של איזה פרעה גילה הווארד קרטר כמעט שלם ב-1922?</prompt>
+    <answer correct="false">ח'ופו</answer>
+    <answer correct="false">רעמסס השני</answer>
+    <answer correct="true">תות-ענח-אמון</answer>
+    <answer correct="false">קלאופטרה</answer>
+    <explanation lang="he">קברו של תות-ענח-אמון בעמק המלכים כמעט לא נשדד, ונמצאו בו אלפי חפצים ומסכת זהב מפורסמת.</explanation>
+  </question>
+  <question id="history_017" level="3">
+    <prompt lang="he">איזו תרבות פיתחה את כתב היתדות?</prompt>
+    <answer correct="false">המצרים</answer>
+    <answer correct="true">השומרים</answer>
+    <answer correct="false">היוונים</answer>
+    <answer correct="false">הסינים</answer>
+    <explanation lang="he">השומרים בדרום מסופוטמיה פיתחו לפני כ-5,000 שנה את כתב היתדות, שנלחץ בקנה לתוך לוחות טין רכים.</explanation>
+  </question>
+  <question id="history_018" level="3">
+    <prompt lang="he">איזה מלך בבלי פרסם את אחד מקובצי החוקים הכתובים הקדומים ביותר?</prompt>
+    <answer correct="false">אשורבניפל</answer>
+    <answer correct="false">נבוכדנצר</answer>
+    <answer correct="false">סרגון</answer>
+    <answer correct="true">חמורבי</answer>
+    <explanation lang="he">קובץ החוקים של חמורבי (בערך 1750 לפנה"ס) נחקק על אסטלה ובו גם העיקרון "עין תחת עין".</explanation>
+  </question>
+  <question id="history_019" level="3">
+    <prompt lang="he">איזו אבן עזרה לפענח את כתב החרטומים המצרי?</prompt>
+    <answer correct="true">אבן רוזטה</answer>
+    <answer correct="false">מצבת מישע</answer>
+    <answer correct="false">כתובת בהיסתון</answer>
+    <answer correct="false">האבן השחורה</answer>
+    <explanation lang="he">על אבן רוזטה כתוב אותו נוסח ביוונית, בכתב דמוטי ובהירוגליפים. בעזרתה פענח שאמפוליון את הכתב ב-1822.</explanation>
+  </question>
+  <question id="history_020" level="3">
+    <prompt lang="he">איזה שליט איחד את סין בשנת 221 לפנה"ס והיה לקיסר הראשון שלה?</prompt>
+    <answer correct="true">צ'ין שי חואנג</answer>
+    <answer correct="false">קובלאי חאן</answer>
+    <answer correct="false">קונפוציוס</answer>
+    <answer correct="false">סון יאט-סן</answer>
+    <explanation lang="he">צ'ין שי חואנג איחד את המדינות הלוחמות, האחיד את הכתב והמידות וחיבר חומות לחומה הגדולה. בקברו נמצא צבא הטרקוטה.</explanation>
+  </question>
+  <question id="history_021" level="3">
+    <prompt lang="he">איזו תרבות בנתה את הערים טיקאל ופלנקה ופיתחה כתב ולוח שנה מדויק?</prompt>
+    <answer correct="true">המאיה</answer>
+    <answer correct="false">האינקה</answer>
+    <answer correct="false">האצטקים</answer>
+    <answer correct="false">המאפוצ'ה</answer>
+    <explanation lang="he">המאיה, בדרום מקסיקו ובגואטמלה של היום, פיתחו כתב, אסטרונומיה ומתמטיקה שכללה את המספר אפס.</explanation>
+  </question>
+  <question id="history_022" level="4">
+    <prompt lang="he">איזה פרעה ניסה להפוך את האטון, דסקת השמש, למרכז הפולחן במצרים?</prompt>
+    <answer correct="false">תות-ענח-אמון</answer>
+    <answer correct="false">רעמסס השני</answer>
+    <answer correct="true">אחנאתון</answer>
+    <answer correct="false">ח'ופו</answer>
+    <explanation lang="he">אחנאתון (המאה ה-14 לפנה"ס) העביר את הבירה לאמרנה. אחרי מותו חזרה מצרים לפולחן האלים הישנים.</explanation>
+  </question>
+  <question id="history_023" level="5">
+    <prompt lang="he">איזו עיר של תרבות עמק האינדוס ידועה ברחובות מתוכננים ובמערכת ניקוז?</prompt>
+    <answer correct="false">אור</answer>
+    <answer correct="true">מוהנג'ו-דארו</answer>
+    <answer correct="false">ממפיס</answer>
+    <answer correct="false">בבל</answer>
+    <explanation lang="he">מוהנג'ו-דארו, בפקיסטן של היום, פרחה לפני כ-4,500 שנה. היו בה רחובות ישרים, בתים מלבנים ותעלות ביוב מכוסות.</explanation>
+  </question>
+  <question id="history_024" level="5">
+    <prompt lang="he">איך נקראה הדרך הגדולה שבנו הפרסים מסרדיס לשושן?</prompt>
+    <answer correct="false">הדרך האפיאנית</answer>
+    <answer correct="false">דרך המשי</answer>
+    <answer correct="false">דרך הים</answer>
+    <answer correct="true">דרך המלך</answer>
+    <explanation lang="he">דרך המלך, באורך של כ-2,500 ק"מ, חיברה את האימפריה הפרסית, ושליחים רכובים החליפו סוסים בתחנות לאורכה.</explanation>
+  </question>
+  <question id="history_025" level="5">
+    <prompt lang="he">באיזו אימפריה שלט אשוקה, שהפיץ את הבודהיזם במאה ה-3 לפנה"ס?</prompt>
+    <answer correct="false">אימפריית קושאן</answer>
+    <answer correct="false">אימפריית גופטה</answer>
+    <answer correct="false">האימפריה המוגולית</answer>
+    <answer correct="true">אימפריית מאוריה</answer>
+    <explanation lang="he">אשוקה, קיסר מאוריה בהודו, התחרט על הטבח במלחמת קלינגה, אימץ את הבודהיזם והפיץ את עקרונותיו בכתובות על עמודים.</explanation>
+  </question>
+  <question id="history_026" level="5">
+    <prompt lang="he">איזה קרב בין מצרים לחתים, בערך ב-1274 לפנה"ס, הוביל לאחד מהסכמי השלום הקדומים?</prompt>
+    <answer correct="false">קרב גאוגמלה</answer>
+    <answer correct="false">קרב מגידו</answer>
+    <answer correct="true">קרב קדש</answer>
+    <answer correct="false">קרב מרתון</answer>
+    <explanation lang="he">בקרב קדש שבסוריה נלחם רעמסס השני בחתים בלי הכרעה. כ-15 שנה אחר כך חתמו הצדדים על הסכם שלום כתוב.</explanation>
+  </question>
+  <question id="history_027" level="5">
+    <prompt lang="he">באיזו בירה אשורית שכנה הספרייה הגדולה של אשורבניפל?</prompt>
+    <answer correct="true">נינוה</answer>
+    <answer correct="false">בבל</answer>
+    <answer correct="false">אור</answer>
+    <answer correct="false">פרספוליס</answer>
+    <explanation lang="he">בספריית אשורבניפל בנינוה נמצאו עשרות אלפי לוחות טין, ובהם עלילות גלגמש.</explanation>
+  </question>
+  <question id="history_028" level="1">
+    <prompt lang="he">באיזו עיר-מדינה יוונית התפתחה הדמוקרטיה במאה ה-5 לפנה"ס?</prompt>
+    <answer correct="true">אתונה</answer>
+    <answer correct="false">ספרטה</answer>
+    <answer correct="false">קורינתוס</answer>
+    <answer correct="false">תבאי</answer>
+    <explanation lang="he">באתונה החליטו האזרחים, הגברים החופשיים, על ענייני העיר באספת העם. נשים, עבדים וזרים לא הצביעו.</explanation>
+  </question>
+  <question id="history_029" level="1">
+    <prompt lang="he">איזו עיר-מדינה יוונית נודעה בחברה צבאית ובחינוך קשוח לנערים?</prompt>
+    <answer correct="false">מילטוס</answer>
+    <answer correct="false">אתונה</answer>
+    <answer correct="true">ספרטה</answer>
+    <answer correct="false">דלפי</answer>
+    <explanation lang="he">בספרטה החלו הנערים אימון צבאי כבר בגיל 7, והאזרחים חיו כחיילים כל ימיהם.</explanation>
+  </question>
+  <question id="history_030" level="2">
+    <prompt lang="he">מי היה מורו של אלכסנדר מוקדון?</prompt>
+    <answer correct="false">פיתגורס</answer>
+    <answer correct="false">אפלטון</answer>
+    <answer correct="false">סוקרטס</answer>
+    <answer correct="true">אריסטו</answer>
+    <explanation lang="he">פיליפוס השני, אביו של אלכסנדר, הזמין את הפילוסוף אריסטו ללמד את בנו כשהיה נער.</explanation>
+  </question>
+  <question id="history_031" level="2">
+    <prompt lang="he">איזה פילוסוף נידון למוות באתונה בשנת 399 לפנה"ס?</prompt>
+    <answer correct="false">דיוגנס</answer>
+    <answer correct="false">אפלטון</answer>
+    <answer correct="false">אריסטו</answer>
+    <answer correct="true">סוקרטס</answer>
+    <explanation lang="he">סוקרטס הואשם בהשחתת הנוער ובכפירה ומת אחרי ששתה רעל. את משנתו מכירים בעיקר מכתבי תלמידו אפלטון.</explanation>
+  </question>
+  <question id="history_032" level="3">
+    <prompt lang="he">באיזה קרב, ב-490 לפנה"ס, הביסו האתונאים את הפרסים?</prompt>
+    <answer correct="false">סלמיס</answer>
+    <answer correct="false">תרמופילאי</answer>
+    <answer correct="true">מרתון</answer>
+    <answer correct="false">פלטאה</answer>
+    <explanation lang="he">האתונאים ניצחו במרתון את צבאו של דריוש הראשון. לפי האגדה רץ שליח לאתונה עם הבשורה, ומכאן שם ריצת המרתון.</explanation>
+  </question>
+  <question id="history_033" level="3">
+    <prompt lang="he">איזו מלחמה (431-404 לפנה"ס) נערכה בין אתונה לספרטה?</prompt>
+    <answer correct="true">מלחמת הפלופונסוס</answer>
+    <answer correct="false">המלחמות הפרסיות</answer>
+    <answer correct="false">המלחמות הפוניות</answer>
+    <answer correct="false">מלחמת טרויה</answer>
+    <explanation lang="he">המלחמה הסתיימה בניצחון ספרטה ובכניעת אתונה, וסיימה את תור הזהב של אתונה.</explanation>
+  </question>
+  <question id="history_034" level="3">
+    <prompt lang="he">איזה מדינאי הנהיג את אתונה בתור הזהב שלה ויזם את בניית הפרתנון?</prompt>
+    <answer correct="false">סולון</answer>
+    <answer correct="true">פריקלס</answer>
+    <answer correct="false">דרקון</answer>
+    <answer correct="false">תמיסטוקלס</answer>
+    <explanation lang="he">פריקלס הנהיג את אתונה בערך בשנים 461-429 לפנה"ס, חיזק את הדמוקרטיה ויזם את המקדשים באקרופוליס.</explanation>
+  </question>
+  <question id="history_035" level="4">
+    <prompt lang="he">מה היה אוסטרקיזם באתונה העתיקה?</prompt>
+    <answer correct="false">מס על סוחרים זרים</answer>
+    <answer correct="false">טקס התבגרות של נערים אתונאים בני 18</answer>
+    <answer correct="true">הצבעה על הגליית אזרח לעשר שנים</answer>
+    <answer correct="false">בחירת מצביאים בהגרלה</answer>
+    <explanation lang="he">האזרחים כתבו שם על חרס (אוסטרקון). אם הצביעו די אזרחים, מי שקיבל הכי הרבה קולות הוגלה לעשר שנים.</explanation>
+  </question>
+  <question id="history_036" level="4">
+    <prompt lang="he">איזה קרב ימי ב-480 לפנה"ס היה נקודת המפנה בפלישת קסרקסס ליוון?</prompt>
+    <answer correct="false">לפנטו</answer>
+    <answer correct="false">מרתון</answer>
+    <answer correct="false">אקטיום</answer>
+    <answer correct="true">סלמיס</answer>
+    <explanation lang="he">בסלמיס פיתה תמיסטוקלס את הצי הפרסי למצר צר, והספינות היווניות ניצחו. קסרקסס נסוג לאסיה.</explanation>
+  </question>
+  <question id="history_037" level="5">
+    <prompt lang="he">איזה מדינאי אתונאי נחשב ל"אבי הדמוקרטיה" בזכות הרפורמות שלו ב-508 לפנה"ס?</prompt>
+    <answer correct="false">פריקלס</answer>
+    <answer correct="true">קליסתנס</answer>
+    <answer correct="false">סולון</answer>
+    <answer correct="false">פייסיסטרטוס</answer>
+    <explanation lang="he">קליסתנס חילק את האזרחים לעשרה שבטים חדשים לפי מקום מגורים ולא לפי משפחה, וחיזק את אספת העם.</explanation>
+  </question>
+  <question id="history_038" level="5">
+    <prompt lang="he">איזה היסטוריון אתונאי כתב את תולדות מלחמת הפלופונסוס?</prompt>
+    <answer correct="true">תוקידידס</answer>
+    <answer correct="false">הרודוטוס</answer>
+    <answer correct="false">הומרוס</answer>
+    <answer correct="false">פלוטרכוס</answer>
+    <explanation lang="he">תוקידידס, שהיה בעצמו מצביא במלחמה, כתב את תולדותיה וחיפש בהן סיבות אנושיות ולא את רצון האלים.</explanation>
+  </question>
+  <question id="history_039" level="1">
+    <prompt lang="he">איזה מנהיג רומי נרצח באידוס של מרץ, 44 לפנה"ס?</prompt>
+    <answer correct="false">אוגוסטוס</answer>
+    <answer correct="true">יוליוס קיסר</answer>
+    <answer correct="false">נירון</answer>
+    <answer correct="false">קונסטנטינוס</answer>
+    <explanation lang="he">יוליוס קיסר נדקר למוות בישיבת הסנאט בידי סנטורים, ובהם ברוטוס, שחששו שיהפוך את עצמו למלך.</explanation>
+  </question>
+  <question id="history_040" level="1">
+    <prompt lang="he">למה שימש בעיקר הקולוסיאום ברומא?</prompt>
+    <answer correct="false">למרוצי מרכבות</answer>
+    <answer correct="false">לישיבות הסנאט</answer>
+    <answer correct="true">למופעי גלדיאטורים</answer>
+    <answer correct="false">לתפילה במקדש</answer>
+    <explanation lang="he">בקולוסיאום, שנחנך ב-80 לספירה, צפו עשרות אלפים בקרבות גלדיאטורים ובציד חיות. מרוצי מרכבות נערכו בקירקוס מקסימוס.</explanation>
+  </question>
+  <question id="history_041" level="2">
+    <prompt lang="he">איזה מצביא קרתגי חצה את האלפים עם פילים כדי לתקוף את רומא?</prompt>
+    <answer correct="false">פירוס</answer>
+    <answer correct="false">סקיפיו</answer>
+    <answer correct="false">המילקר</answer>
+    <answer correct="true">חניבעל</answer>
+    <explanation lang="he">בשנת 218 לפנה"ס חצה חניבעל את האלפים והביס את הרומאים בקאנאי, אך לבסוף הובס בזאמה.</explanation>
+  </question>
+  <question id="history_042" level="3">
+    <prompt lang="he">איך נקראו המלחמות בין רומא לקרתגו?</prompt>
+    <answer correct="false">מלחמות האזרחים</answer>
+    <answer correct="false">מלחמות גאליה</answer>
+    <answer correct="false">מלחמת הפלופונסוס</answer>
+    <answer correct="true">המלחמות הפוניות</answer>
+    <explanation lang="he">בשלוש המלחמות הפוניות (264-146 לפנה"ס) הפכה רומא למעצמת הים התיכון, ובסופן החריבה את קרתגו.</explanation>
+  </question>
+  <question id="history_043" level="3">
+    <prompt lang="he">באיזו שנה נפלה לפי המקובל האימפריה הרומית המערבית?</prompt>
+    <answer correct="false">1453 לספירה</answer>
+    <answer correct="false">410 לספירה</answer>
+    <answer correct="false">330 לספירה</answer>
+    <answer correct="true">476 לספירה</answer>
+    <explanation lang="he">ב-476 הדיח המצביא הגרמני אודואקר את הקיסר האחרון במערב, רומולוס אוגוסטולוס. האימפריה במזרח המשיכה להתקיים.</explanation>
+  </question>
+  <question id="history_044" level="3">
+    <prompt lang="he">איזה קיסר התיר את הנצרות בצו מילאנו (313)?</prompt>
+    <answer correct="false">טיטוס</answer>
+    <answer correct="false">נירון</answer>
+    <answer correct="false">דיוקלטיאנוס</answer>
+    <answer correct="true">קונסטנטינוס</answer>
+    <explanation lang="he">קונסטנטינוס הגדול התיר פולחן נוצרי, תמך בכנסייה, ייסד את קונסטנטינופול ונטבל לנצרות לפני מותו.</explanation>
+  </question>
+  <question id="history_045" level="4">
+    <prompt lang="he">מה היה "השלום הרומי" (Pax Romana)?</prompt>
+    <answer correct="false">מקדש לאלת השלום ברומא</answer>
+    <answer correct="false">הסכם השלום שסיים את המלחמות עם קרתגו</answer>
+    <answer correct="false">חוק שאסר מלחמות אזרחים</answer>
+    <answer correct="true">כמאתיים שנות שקט יחסי באימפריה</answer>
+    <explanation lang="he">מימי אוגוסטוס ועד סוף המאה ה-2 לספירה שרר באימפריה שקט יחסי, שאפשר מסחר, בנייה ודרכים בטוחות.</explanation>
+  </question>
+  <question id="history_046" level="5">
+    <prompt lang="he">איזה קיסר חילק את השלטון באימפריה בין ארבעה שליטים (טטררכיה)?</prompt>
+    <answer correct="true">דיוקלטיאנוס</answer>
+    <answer correct="false">אדריאנוס</answer>
+    <answer correct="false">מרקוס אורליוס</answer>
+    <answer correct="false">קליגולה</answer>
+    <explanation lang="he">דיוקלטיאנוס (284-305) הנהיג שלטון של שני קיסרים בכירים ושני משניים כדי לנהל ולהגן על האימפריה הענקית.</explanation>
+  </question>
+  <question id="history_047" level="5">
+    <prompt lang="he">אילו אחים ניסו במאה ה-2 לפנה"ס לחלק אדמות לעניי רומא ונהרגו?</prompt>
+    <answer correct="false">האחים בורג'ה</answer>
+    <answer correct="false">רומולוס ורמוס</answer>
+    <answer correct="false">האחים סקיפיו</answer>
+    <answer correct="true">האחים גראכוס</answer>
+    <explanation lang="he">טיבריוס וגאיוס גראכוס קידמו רפורמה בקרקעות לטובת האיכרים העניים. שניהם מתו באלימות שהובילו מתנגדיהם בסנאט.</explanation>
+  </question>
+  <question id="history_048" level="5">
+    <prompt lang="he">איזה בעל תפקיד ברפובליקה הרומית ייצג את הפלבאים ויכול היה להטיל וטו?</prompt>
+    <answer correct="false">הדיקטטור</answer>
+    <answer correct="false">הקונסול</answer>
+    <answer correct="false">הצנזור</answer>
+    <answer correct="true">טריבון העם</answer>
+    <explanation lang="he">טריבוני העם נבחרו בידי הפלבאים, היו חסינים, ויכלו לעצור בווטו החלטות של שופטים ושל הסנאט.</explanation>
+  </question>
+  <question id="history_049" level="1">
+    <prompt lang="he">מי היו הוויקינגים?</prompt>
+    <answer correct="false">אבירים צרפתים שלחמו במסעי הצלב</answer>
+    <answer correct="true">יורדי ים ושודדים מסקנדינביה</answer>
+    <answer correct="false">נוודים מערבות אסיה</answer>
+    <answer correct="false">נזירים ממנזרי אירלנד</answer>
+    <explanation lang="he">בין המאה ה-8 למאה ה-11 פשטו הוויקינגים על חופי אירופה, סחרו והתיישבו באנגליה, באיסלנד ואף בצפון אמריקה.</explanation>
+  </question>
+  <question id="history_050" level="1">
+    <prompt lang="he">איזו מגפה פגעה באירופה באמצע המאה ה-14 והרגה שליש מתושביה ויותר?</prompt>
+    <answer correct="false">השפעת הספרדית</answer>
+    <answer correct="true">המוות השחור</answer>
+    <answer correct="false">האבעבועות השחורות</answer>
+    <answer correct="false">הכולרה</answer>
+    <explanation lang="he">המוות השחור, מגפת דבר שהגיעה ב-1347, הרג בתוך שנים ספורות שליש עד מחצית מתושבי אירופה.</explanation>
+  </question>
+  <question id="history_051" level="1">
+    <prompt lang="he">מי ייסד את האימפריה המונגולית?</prompt>
+    <answer correct="true">ג'ינגיס חאן</answer>
+    <answer correct="false">קובלאי חאן</answer>
+    <answer correct="false">אטילה</answer>
+    <answer correct="false">טימור לנג</answer>
+    <explanation lang="he">ג'ינגיס חאן איחד את שבטי המונגולים ב-1206 ויצא למסעות כיבוש. יורשיו יצרו את האימפריה הרציפה הגדולה בהיסטוריה.</explanation>
+  </question>
+  <question id="history_052" level="2">
+    <prompt lang="he">מי הוכתר בידי האפיפיור לקיסר בשנת 800?</prompt>
+    <answer correct="true">קרל הגדול</answer>
+    <answer correct="false">ויליאם הכובש</answer>
+    <answer correct="false">אוטו הראשון</answer>
+    <answer correct="false">יוסטיניאנוס</answer>
+    <explanation lang="he">קרל הגדול, מלך הפרנקים, איחד חלקים גדולים ממערב אירופה, והאפיפיור לאו השלישי הכתיר אותו ברומא ביום חג המולד.</explanation>
+  </question>
+  <question id="history_053" level="2">
+    <prompt lang="he">מהו פאודליזם?</prompt>
+    <answer correct="false">כלכלה של מסחר ימי</answer>
+    <answer correct="false">שלטון של אספה נבחרת של כל האזרחים</answer>
+    <answer correct="true">אדמה תמורת שירות ונאמנות לאדון</answer>
+    <answer correct="false">מערכת של ערים חופשיות</answer>
+    <explanation lang="he">בפאודליזם העניק אדון אדמה (פאוד) לווסאל תמורת שירות צבאי ונאמנות, והאיכרים עיבדו את האדמה.</explanation>
+  </question>
+  <question id="history_054" level="2">
+    <prompt lang="he">איזו מגילה מ-1215 הגבילה את כוחו של מלך אנגליה?</prompt>
+    <answer correct="true">המגנה כרטה</answer>
+    <answer correct="false">מגילת הזכויות</answer>
+    <answer correct="false">צו נאנט</answer>
+    <answer correct="false">הצהרת העצמאות</answer>
+    <explanation lang="he">הברונים כפו על המלך ג'ון לחתום על המגנה כרטה, שקבעה שגם המלך כפוף לחוק ושאין לכלוא אדם חופשי בלי משפט.</explanation>
+  </question>
+  <question id="history_055" level="2">
+    <prompt lang="he">איזה סוחר ונציאני תיאר את סין בימי קובלאי חאן?</prompt>
+    <answer correct="false">כריסטופר קולומבוס</answer>
+    <answer correct="true">מרקו פולו</answer>
+    <answer correct="false">אבן בטוטה</answer>
+    <answer correct="false">ואסקו דה גאמה</answer>
+    <explanation lang="he">מרקו פולו שהה בסין כ-17 שנה בסוף המאה ה-13, וספר מסעותיו עורר באירופה סקרנות רבה כלפי המזרח.</explanation>
+  </question>
+  <question id="history_056" level="2">
+    <prompt lang="he">איזו נערה צרפתייה הובילה צבא נגד האנגלים והועלתה על המוקד ב-1431?</prompt>
+    <answer correct="false">קתרין דה מדיצ'י</answer>
+    <answer correct="false">מארי אנטואנט</answer>
+    <answer correct="false">אלינור מאקוויטניה</answer>
+    <answer correct="true">ז'אן ד'ארק</answer>
+    <explanation lang="he">ז'אן ד'ארק סייעה להסיר את המצור מאורליאן ב-1429. היא נתפסה, נשפטה בידי האנגלים ובני בריתם והוצאה להורג ברואן.</explanation>
+  </question>
+  <question id="history_057" level="3">
+    <prompt lang="he">איזה קרב ב-1066 פתח את הכיבוש הנורמני של אנגליה?</prompt>
+    <answer correct="false">קרסי</answer>
+    <answer correct="false">אז'ינקור</answer>
+    <answer correct="false">בנוקברן</answer>
+    <answer correct="true">הייסטינגס</answer>
+    <explanation lang="he">ויליאם, דוכס נורמנדי, הביס בהייסטינגס את המלך הרולד, הוכתר למלך אנגליה ונודע בכינוי "ויליאם הכובש".</explanation>
+  </question>
+  <question id="history_058" level="3">
+    <prompt lang="he">מהי ההג'רה (622)?</prompt>
+    <answer correct="false">הפילוג בין סונה לשיעה</answer>
+    <answer correct="false">כיבוש ירושלים בידי המוסלמים</answer>
+    <answer correct="false">העלייה לרגל השנתית למכה</answer>
+    <answer correct="true">הגירת מוחמד ממכה למדינה</answer>
+    <explanation lang="he">ההג'רה היא הגירתם של מוחמד ומאמיניו ממכה ליתר'ב, שנקראה אחר כך מדינה. בה מתחיל לוח השנה המוסלמי.</explanation>
+  </question>
+  <question id="history_059" level="3">
+    <prompt lang="he">איזה מנהיג מוסלמי כבש את ירושלים מידי הצלבנים בשנת 1187?</prompt>
+    <answer correct="false">הארון א-רשיד</answer>
+    <answer correct="false">סולימאן המפואר</answer>
+    <answer correct="true">צלאח א-דין</answer>
+    <answer correct="false">בייברס</answer>
+    <explanation lang="he">צלאח א-דין הביס את הצלבנים בקרב קרני חיטין ב-1187, ובאותה שנה נכנעה לו ירושלים.</explanation>
+  </question>
+  <question id="history_060" level="3">
+    <prompt lang="he">איך נקראה המלחמה בין אנגליה לצרפת בשנים 1337-1453?</prompt>
+    <answer correct="false">מלחמת שבע השנים</answer>
+    <answer correct="false">מלחמת שלושים השנים</answer>
+    <answer correct="false">מלחמת השושנים</answer>
+    <answer correct="true">מלחמת מאה השנים</answer>
+    <explanation lang="he">למרות שמה, המלחמה נמשכה 116 שנים, עם הפסקות. בסופה איבדה אנגליה כמעט את כל אדמותיה בצרפת.</explanation>
+  </question>
+  <question id="history_061" level="3">
+    <prompt lang="he">איך נקראו השליטים הצבאיים שהחזיקו בשלטון בפועל ביפן במשך מאות שנים?</prompt>
+    <answer correct="false">קיסרים</answer>
+    <answer correct="false">סמוראים</answer>
+    <answer correct="false">דאימיו</answer>
+    <answer correct="true">שוגונים</answer>
+    <explanation lang="he">השוגון היה המפקד הצבאי העליון ששלט בפועל ביפן מסוף המאה ה-12 עד 1867, והקיסר נשאר בעיקר דמות סמלית.</explanation>
+  </question>
+  <question id="history_062" level="4">
+    <prompt lang="he">באיזו שנה התרחש "הפילוג הגדול" בין הכנסייה הקתולית לכנסייה האורתודוקסית?</prompt>
+    <answer correct="false">1517</answer>
+    <answer correct="true">1054</answer>
+    <answer correct="false">800</answer>
+    <answer correct="false">1204</answer>
+    <explanation lang="he">ב-1054 הטילו נציג האפיפיור ופטריארך קונסטנטינופול חרם זה על זה, והנצרות נחלקה למערבית ולמזרחית.</explanation>
+  </question>
+  <question id="history_063" level="4">
+    <prompt lang="he">איזה קיסר ביזנטי ריכז את החוק הרומי בקובץ אחד במאה ה-6?</prompt>
+    <answer correct="false">בסיליוס השני</answer>
+    <answer correct="false">קונסטנטינוס</answer>
+    <answer correct="false">הרקליוס</answer>
+    <answer correct="true">יוסטיניאנוס</answer>
+    <explanation lang="he">קובץ החוקים של יוסטיניאנוס השפיע על שיטות המשפט באירופה עד היום. יוסטיניאנוס בנה גם את כנסיית איה סופיה.</explanation>
+  </question>
+  <question id="history_064" level="4">
+    <prompt lang="he">באיזו אימפריה במערב אפריקה שלט מנסה מוסה, שנודע בעושרו העצום?</prompt>
+    <answer correct="false">אימפריית סונגאי</answer>
+    <answer correct="true">אימפריית מאלי</answer>
+    <answer correct="false">ממלכת אקסום</answer>
+    <answer correct="false">ממלכת בנין</answer>
+    <explanation lang="he">מנסה מוסה שלט במאלי במאה ה-14. בעלייה לרגל למכה ב-1324 חילק זהב רב כל כך, עד שמחירו ירד במצרים.</explanation>
+  </question>
+  <question id="history_065" level="4">
+    <prompt lang="he">איזה קרב ב-732 עצר את התקדמות הצבא המוסלמי לתוך צרפת?</prompt>
+    <answer correct="false">קרב מנזיקרט</answer>
+    <answer correct="false">קרב הייסטינגס</answer>
+    <answer correct="true">קרב טור (פואטייה)</answer>
+    <answer correct="false">קרב חיטין</answer>
+    <explanation lang="he">שארל מרטל, מנהיג הפרנקים, הביס ליד טור ופואטייה צבא מוסלמי שהגיע מספרד, ועצר את התפשטותו צפונה.</explanation>
+  </question>
+  <question id="history_066" level="4">
+    <prompt lang="he">איזה אפיפיור קרא ב-1095 למסע הצלב הראשון?</prompt>
+    <answer correct="false">גרגוריוס השביעי</answer>
+    <answer correct="true">אורבנוס השני</answer>
+    <answer correct="false">אינוקנטיוס השלישי</answer>
+    <answer correct="false">לאו השלישי</answer>
+    <explanation lang="he">בנאום בוועידת קלרמון קרא אורבנוס השני לאבירי אירופה לצאת ולכבוש את ירושלים, ופתח את עידן מסעי הצלב.</explanation>
+  </question>
+  <question id="history_067" level="5">
+    <prompt lang="he">איזו שושלת קבעה את בירתה בבגדד ונודעה ב"בית החוכמה"?</prompt>
+    <answer correct="false">האומיים</answer>
+    <answer correct="true">העבאסים</answer>
+    <answer correct="false">הפאטמים</answer>
+    <answer correct="false">הסלג'וקים</answer>
+    <explanation lang="he">הח'ליפים העבאסים ייסדו את בגדד ב-762. ב"בית החוכמה" תורגמו ספרי מדע ופילוסופיה יווניים לערבית.</explanation>
+  </question>
+  <question id="history_068" level="5">
+    <prompt lang="he">איזו שושלת מוסלמית ייסדה ח'ליפות שבירתה קורדובה שבספרד?</prompt>
+    <answer correct="false">העבאסים</answer>
+    <answer correct="true">האומיים</answer>
+    <answer correct="false">הפאטמים</answer>
+    <answer correct="false">הממלוכים</answer>
+    <explanation lang="he">אחרי שהעבאסים הפילו את האומיים בדמשק ב-750, נמלט עבד א-רחמן לספרד. צאצאו הכריז ב-929 על ח'ליפות קורדובה.</explanation>
+  </question>
+  <question id="history_069" level="5">
+    <prompt lang="he">מה הייתה "הליגה ההנזאית"?</prompt>
+    <answer correct="true">ברית מסחר של ערים בצפון אירופה</answer>
+    <answer correct="false">מסדר של אבירים צלבנים בארץ הקודש</answer>
+    <answer correct="false">איגוד של אוניברסיטאות</answer>
+    <answer correct="false">ברית צבאית נגד המונגולים</answer>
+    <explanation lang="he">ערים כמו ליבק, המבורג וברמן התאגדו החל במאה ה-13 כדי לשלוט במסחר בים הבלטי ובים הצפוני.</explanation>
+  </question>
+  <question id="history_070" level="5">
+    <prompt lang="he">איך כינו היפנים את הסופות שפגעו בציי הפלישה המונגוליים ב-1274 וב-1281?</prompt>
+    <answer correct="false">בושידו</answer>
+    <answer correct="false">צונאמי</answer>
+    <answer correct="false">טייפון</answer>
+    <answer correct="true">קמיקזה ("הרוח האלוהית")</answer>
+    <explanation lang="he">היפנים ראו בסופות שהטביעו רבות מספינות קובלאי חאן הגנה מן האלים. במלחמת העולם השנייה נקראו כך טייסי ההתאבדות.</explanation>
+  </question>
+  <question id="history_071" level="5">
+    <prompt lang="he">איזה הסכם ב-1122 סיים את "פולמוס ההשקעה" בין האפיפיור לקיסר?</prompt>
+    <answer correct="true">הסכם וורמס</answer>
+    <answer correct="false">שלום אוגסבורג</answer>
+    <answer correct="false">חוזה ורדן</answer>
+    <answer correct="false">צו מילאנו</answer>
+    <explanation lang="he">לפי ההסכם, הכנסייה בוחרת את הבישופים ומעניקה להם את הסמלים הדתיים, והקיסר מעניק להם את הסמכויות החילוניות.</explanation>
+  </question>
+  <question id="history_072" level="5">
+    <prompt lang="he">איזה מרד באנגליה ב-1381 הנהיג וואט טיילר?</prompt>
+    <answer correct="false">מלחמת השושנים</answer>
+    <answer correct="false">מרד ג'ק קייד</answer>
+    <answer correct="true">מרד האיכרים</answer>
+    <answer correct="false">המהפכה המהוללת</answer>
+    <explanation lang="he">האיכרים מרדו בעקבות מס גולגולת ונגד הצמיתות. הם צעדו ללונדון, אך המרד דוכא וטיילר נהרג.</explanation>
+  </question>
+  <question id="history_073" level="1">
+    <prompt lang="he">מי הגיע ליבשת אמריקה בשנת 1492 בשליחות ספרד?</prompt>
+    <answer correct="false">פרדיננד מגלן</answer>
+    <answer correct="false">ואסקו דה גאמה</answer>
+    <answer correct="true">כריסטופר קולומבוס</answer>
+    <answer correct="false">ג'יימס קוק</answer>
+    <explanation lang="he">קולומבוס חיפש דרך מערבה להודו ונחת באיי הבהאמה. הוא האמין עד מותו שהגיע לאסיה.</explanation>
+  </question>
+  <question id="history_074" level="1">
+    <prompt lang="he">מי צייר את המונה ליזה?</prompt>
+    <answer correct="false">וינסנט ואן גוך</answer>
+    <answer correct="false">מיכלאנג'לו</answer>
+    <answer correct="false">רפאל</answer>
+    <answer correct="true">לאונרדו דה וינצ'י</answer>
+    <explanation lang="he">לאונרדו, צייר, ממציא ומדען, צייר את המונה ליזה בתחילת המאה ה-16. היא מוצגת כיום במוזיאון הלובר בפריז.</explanation>
+  </question>
+  <question id="history_075" level="2">
+    <prompt lang="he">מי צייר את תקרת הקפלה הסיסטינית ברומא?</prompt>
+    <answer correct="false">טיציאן</answer>
+    <answer correct="false">לאונרדו דה וינצ'י</answer>
+    <answer correct="false">בוטיצ'לי</answer>
+    <answer correct="true">מיכלאנג'לו</answer>
+    <explanation lang="he">מיכלאנג'לו צייר את התקרה בשנים 1508-1512, ובה את "בריאת האדם". הוא גם פיסל את פסל דוד.</explanation>
+  </question>
+  <question id="history_076" level="2">
+    <prompt lang="he">מי פרסם ב-1517 את 95 התזות נגד מכירת שטרי מחילה?</prompt>
+    <answer correct="false">ז'אן קלווין</answer>
+    <answer correct="true">מרטין לותר</answer>
+    <answer correct="false">ג'ון ויקליף</answer>
+    <answer correct="false">הנרי השמיני</answer>
+    <explanation lang="he">התזות של מרטין לותר בוויטנברג פתחו את הרפורמציה הפרוטסטנטית, שפיצלה את הנצרות המערבית.</explanation>
+  </question>
+  <question id="history_077" level="2">
+    <prompt lang="he">המשלחת של מי הייתה הראשונה שהקיפה את כדור הארץ (1519-1522)?</prompt>
+    <answer correct="true">פרדיננד מגלן</answer>
+    <answer correct="false">כריסטופר קולומבוס</answer>
+    <answer correct="false">ג'יימס קוק</answer>
+    <answer correct="false">פרנסיס דרייק</answer>
+    <explanation lang="he">מגלן נהרג בפיליפינים ב-1521. חואן סבסטיאן אלקנו השלים את המסע עם ספינה אחת ו-18 מלחים בלבד.</explanation>
+  </question>
+  <question id="history_078" level="2">
+    <prompt lang="he">מי הציע ב-1543 שכדור הארץ סובב סביב השמש?</prompt>
+    <answer correct="false">גלילאו גליליי</answer>
+    <answer correct="true">ניקולאוס קופרניקוס</answer>
+    <answer correct="false">יוהנס קפלר</answer>
+    <answer correct="false">תלמי</answer>
+    <explanation lang="he">קופרניקוס פרסם את המודל ההליוצנטרי בשנת מותו. גלילאו וקפלר חיזקו אותו מאוחר יותר בתצפיות ובחישובים.</explanation>
+  </question>
+  <question id="history_079" level="2">
+    <prompt lang="he">איזה מדען איטלקי, שגילה את ירחי צדק, נשפט בידי האינקוויזיציה ב-1633?</prompt>
+    <answer correct="false">ג'ורדנו ברונו</answer>
+    <answer correct="true">גלילאו גליליי</answer>
+    <answer correct="false">לאונרדו דה וינצ'י</answer>
+    <answer correct="false">אוונג'ליסטה טוריצ'לי</answer>
+    <explanation lang="he">גלילאו תמך בתורה שכדור הארץ סובב סביב השמש. הוא נאלץ לחזור בו, ונגזר עליו מעצר בית עד סוף ימיו.</explanation>
+  </question>
+  <question id="history_080" level="3">
+    <prompt lang="he">מי היה האירופי הראשון שהגיע להודו בדרך הים, סביב אפריקה, ב-1498?</prompt>
+    <answer correct="false">כריסטופר קולומבוס</answer>
+    <answer correct="false">ברתולומאו דיאש</answer>
+    <answer correct="true">ואסקו דה גאמה</answer>
+    <answer correct="false">אמריגו וספוצ'י</answer>
+    <explanation lang="he">ואסקו דה גאמה הפליג מפורטוגל סביב אפריקה והגיע לקליקוט, וכך נפתח נתיב ימי ישיר לסחר בתבלינים.</explanation>
+  </question>
+  <question id="history_081" level="3">
+    <prompt lang="he">איזה כובש ספרדי הפיל את האימפריה האצטקית?</prompt>
+    <answer correct="false">פרנסיסקו פיסארו</answer>
+    <answer correct="true">הרנאן קורטס</answer>
+    <answer correct="false">ואסקו נונייס דה בלבואה</answer>
+    <answer correct="false">חואן פונסה דה לאון</answer>
+    <explanation lang="he">קורטס נחת במקסיקו ב-1519, ובעזרת בעלי ברית מקומיים ומגפת אבעבועות כבש את טנוצ'טיטלן ב-1521.</explanation>
+  </question>
+  <question id="history_082" level="3">
+    <prompt lang="he">איזה מלך אנגלי נפרד מהכנסייה הקתולית אחרי שהאפיפיור סירב לבטל את נישואיו?</prompt>
+    <answer correct="false">ג'יימס הראשון</answer>
+    <answer correct="false">אדוארד השישי</answer>
+    <answer correct="true">הנרי השמיני</answer>
+    <answer correct="false">ריצ'רד השלישי</answer>
+    <explanation lang="he">ב-1534 הכריז הנרי השמיני על עצמו כראש הכנסייה של אנגליה. בסך הכול נישא שש פעמים.</explanation>
+  </question>
+  <question id="history_083" level="3">
+    <prompt lang="he">איזה הוגה מפירנצה כתב את "הנסיך" (1513)?</prompt>
+    <answer correct="false">דנטה אליגיירי</answer>
+    <answer correct="true">ניקולו מקיאוולי</answer>
+    <answer correct="false">תומאס מור</answer>
+    <answer correct="false">ארסמוס מרוטרדם</answer>
+    <explanation lang="he">ב"הנסיך" טען מקיאוולי ששליט צריך לעשות את מה ששומר על שלטונו, גם בניגוד למוסר. מכאן המונח "מקיאווליזם".</explanation>
+  </question>
+  <question id="history_084" level="4">
+    <prompt lang="he">איזה הסכם ב-1494 חילק את הארצות החדשות בין ספרד לפורטוגל?</prompt>
+    <answer correct="false">הסכם וורמס</answer>
+    <answer correct="false">שלום וסטפליה</answer>
+    <answer correct="false">חוזה אוטרכט</answer>
+    <answer correct="true">חוזה טורדסיאס</answer>
+    <explanation lang="he">החוזה קבע קו מצפון לדרום באוקיינוס האטלנטי: ממערב לו לספרד, ממזרח לו לפורטוגל. לכן מדברים בברזיל פורטוגזית.</explanation>
+  </question>
+  <question id="history_085" level="4">
+    <prompt lang="he">איזה מסדר קתולי ייסד איגנטיוס מלויולה?</prompt>
+    <answer correct="false">הפרנציסקנים</answer>
+    <answer correct="true">הישועים</answer>
+    <answer correct="false">הדומיניקנים</answer>
+    <answer correct="false">הבנדיקטינים</answer>
+    <explanation lang="he">המסדר הישועי, שאושר ב-1540, עמד בחזית הרפורמציה הנגדית, הקים בתי ספר רבים ושלח מיסיונרים לאסיה ולאמריקה.</explanation>
+  </question>
+  <question id="history_086" level="4">
+    <prompt lang="he">איזו ועידה של הכנסייה (1545-1563) הייתה לב הרפורמציה הנגדית?</prompt>
+    <answer correct="true">ועידת טרנטו</answer>
+    <answer correct="false">ועידת ניקאה</answer>
+    <answer correct="false">ועידת קונסטנץ</answer>
+    <answer correct="false">ועידת הלטראן הרביעית</answer>
+    <explanation lang="he">ועידת טרנטו חיזקה את עיקרי האמונה הקתולית מול הפרוטסטנטים ותיקנה ליקויים בכנסייה, כמו מכירת שטרי מחילה.</explanation>
+  </question>
+  <question id="history_087" level="4">
+    <prompt lang="he">איזה הסכם ב-1648 סיים את מלחמת שלושים השנים?</prompt>
+    <answer correct="true">שלום וסטפליה</answer>
+    <answer correct="false">שלום אוגסבורג</answer>
+    <answer correct="false">חוזה אוטרכט</answer>
+    <answer correct="false">קונגרס וינה</answer>
+    <explanation lang="he">שלום וסטפליה ביסס את עקרון הריבונות של המדינות והכיר בעצמאות הולנד ושווייץ.</explanation>
+  </question>
+  <question id="history_088" level="4">
+    <prompt lang="he">מהו "החילוף הקולומביאני"?</prompt>
+    <answer correct="true">חילופי צמחים, חיות ומחלות בין יבשות</answer>
+    <answer correct="false">הסכם סחר שנחתם בין ממלכות ספרד ופורטוגל</answer>
+    <answer correct="false">חילופי שבויים אחרי מלחמה</answer>
+    <answer correct="false">שינוי לוח השנה באירופה</answer>
+    <explanation lang="he">אחרי 1492 עברו לאירופה תפוחי אדמה, תירס ועגבניות, ולאמריקה סוסים, חיטה ומחלות כמו אבעבועות שחורות.</explanation>
+  </question>
+  <question id="history_089" level="5">
+    <prompt lang="he">איזה נסיך פורטוגלי עודד במאה ה-15 מסעות ימיים לאורך חופי אפריקה?</prompt>
+    <answer correct="false">מנואל הראשון</answer>
+    <answer correct="true">הנריקה הספן</answer>
+    <answer correct="false">ז'ואאו השני</answer>
+    <answer correct="false">פיליפ השני</answer>
+    <explanation lang="he">הנסיך הנריקה מימן משלחות שיישבו את מדירה והאיים האזוריים והתקדמו דרומה לאורך מערב אפריקה, ופתח את עידן התגליות.</explanation>
+  </question>
+  <question id="history_090" level="5">
+    <prompt lang="he">מי היה האירופי הראשון שעקף את כף התקווה הטובה, ב-1488?</prompt>
+    <answer correct="false">ואסקו דה גאמה</answer>
+    <answer correct="true">ברתולומאו דיאש</answer>
+    <answer correct="false">פדרו קברל</answer>
+    <answer correct="false">פרדיננד מגלן</answer>
+    <explanation lang="he">ברתולומאו דיאש הפורטוגלי עקף את קצה אפריקה וחזר. כעשר שנים אחריו הגיע ואסקו דה גאמה בדרך זו להודו.</explanation>
+  </question>
+  <question id="history_091" level="5">
+    <prompt lang="he">איזה הסכם ב-1555 התיר לנסיכים הגרמנים לקבוע את דת ארצם?</prompt>
+    <answer correct="false">שלום וסטפליה</answer>
+    <answer correct="true">שלום אוגסבורג</answer>
+    <answer correct="false">צו נאנט</answer>
+    <answer correct="false">הסכם וורמס</answer>
+    <explanation lang="he">שלום אוגסבורג קבע את העיקרון "של מי השלטון, שלו הדת", והכיר בלותרנות לצד הקתוליות בקיסרות.</explanation>
+  </question>
+  <question id="history_092" level="1">
+    <prompt lang="he">מי ניסח את חוקי התנועה ואת חוק הכבידה העולמי?</prompt>
+    <answer correct="true">אייזק ניוטון</answer>
+    <answer correct="false">אלברט איינשטיין</answer>
+    <answer correct="false">גלילאו גליליי</answer>
+    <answer correct="false">צ'ארלס דרווין</answer>
+    <explanation lang="he">בספרו "פרינקיפיה" (1687) הסביר ניוטון באותם חוקים גם נפילת תפוח וגם את תנועת הירח וכוכבי הלכת.</explanation>
+  </question>
+  <question id="history_093" level="2">
+    <prompt lang="he">איזה מלך צרפתי כונה "מלך השמש" והעביר את חצרו לארמון ורסאי?</prompt>
+    <answer correct="false">נפוליאון הראשון</answer>
+    <answer correct="false">לואי ה-16</answer>
+    <answer correct="true">לואי ה-14</answer>
+    <answer correct="false">הנרי הרביעי</answer>
+    <explanation lang="he">לואי ה-14 מלך 72 שנה (1643-1715) והיה לסמל של המלוכה האבסולוטית.</explanation>
+  </question>
+  <question id="history_094" level="4">
+    <prompt lang="he">מי כתב את "האמנה החברתית" (1762)?</prompt>
+    <answer correct="true">ז'אן-ז'אק רוסו</answer>
+    <answer correct="false">וולטר</answer>
+    <answer correct="false">מונטסקייה</answer>
+    <answer correct="false">דני דידרו</answer>
+    <explanation lang="he">רוסו טען שהריבונות שייכת לעם ושהחוק צריך לבטא את "הרצון הכללי". רעיונותיו השפיעו על המהפכה הצרפתית.</explanation>
+  </question>
+  <question id="history_095" level="4">
+    <prompt lang="he">איזה הוגה צרפתי הציע את עקרון הפרדת הרשויות בספרו "רוח החוקים"?</prompt>
+    <answer correct="true">מונטסקייה</answer>
+    <answer correct="false">וולטר</answer>
+    <answer correct="false">רוסו</answer>
+    <answer correct="false">דקארט</answer>
+    <explanation lang="he">מונטסקייה טען שיש להפריד בין הרשות המחוקקת, המבצעת והשופטת כדי למנוע עריצות. החוקה האמריקאית אימצה את הרעיון.</explanation>
+  </question>
+  <question id="history_096" level="4">
+    <prompt lang="he">איזה פילוסוף אנגלי טען שלכל אדם זכויות טבעיות לחיים, לחירות ולקניין?</prompt>
+    <answer correct="false">תומאס הובס</answer>
+    <answer correct="true">ג'ון לוק</answer>
+    <answer correct="false">דייוויד יום</answer>
+    <answer correct="false">ג'ון סטיוארט מיל</answer>
+    <explanation lang="he">לוק טען שממשלה קיימת בהסכמת הנשלטים כדי להגן על זכויותיהם. רעיונותיו השפיעו על הצהרת העצמאות האמריקאית.</explanation>
+  </question>
+  <question id="history_097" level="4">
+    <prompt lang="he">איזה אירוע ב-1688 החליף את ג'יימס השני בוויליאם ומרי והגביל את כוח המלך באנגליה?</prompt>
+    <answer correct="false">מלחמת האזרחים האנגלית</answer>
+    <answer correct="true">המהפכה המהוללת</answer>
+    <answer correct="false">מרד האיכרים</answer>
+    <answer correct="false">מלחמת השושנים</answer>
+    <explanation lang="he">המהפכה המהוללת עברה כמעט בלי קרבות באנגליה. ב-1689 התקבלה מגילת הזכויות, שחיזקה את הפרלמנט.</explanation>
+  </question>
+  <question id="history_098" level="1">
+    <prompt lang="he">באיזו שנה אומצה הצהרת העצמאות של ארצות הברית?</prompt>
+    <answer correct="true">1776</answer>
+    <answer correct="false">1789</answer>
+    <answer correct="false">1812</answer>
+    <answer correct="false">1865</answer>
+    <explanation lang="he">הקונגרס הקונטיננטלי אישר את ההצהרה ב-4 ביולי 1776, ומאז זהו יום העצמאות האמריקאי.</explanation>
+  </question>
+  <question id="history_099" level="1">
+    <prompt lang="he">מי היה הנשיא הראשון של ארצות הברית?</prompt>
+    <answer correct="false">תומאס ג'פרסון</answer>
+    <answer correct="true">ג'ורג' וושינגטון</answer>
+    <answer correct="false">אברהם לינקולן</answer>
+    <answer correct="false">ג'ון אדמס</answer>
+    <explanation lang="he">וושינגטון, מפקד הצבא במלחמת העצמאות, נבחר לנשיא ב-1789 וכיהן שתי קדנציות.</explanation>
+  </question>
+  <question id="history_100" level="1">
+    <prompt lang="he">על איזה כלא בפריז הסתער ההמון ב-14 ביולי 1789?</prompt>
+    <answer correct="false">הקונסיירז'רי</answer>
+    <answer correct="false">הלובר</answer>
+    <answer correct="false">ורסאי</answer>
+    <answer correct="true">הבסטיליה</answer>
+    <explanation lang="he">נפילת הבסטיליה, סמל לשלטון המלך, הפכה לסמל המהפכה. 14 ביולי הוא יום החג הלאומי של צרפת.</explanation>
+  </question>
+  <question id="history_101" level="1">
+    <prompt lang="he">מה הייתה סיסמת המהפכה הצרפתית?</prompt>
+    <answer correct="false">לחם, שלום, אדמה</answer>
+    <answer correct="false">אל, מולדת, משפחה</answer>
+    <answer correct="true">חירות, שוויון, אחווה</answer>
+    <answer correct="false">אחדות, משמעת, עבודה</answer>
+    <explanation lang="he">הסיסמה נולדה במהפכה, והיא עד היום הסיסמה הרשמית של הרפובליקה הצרפתית.</explanation>
+  </question>
+  <question id="history_102" level="1">
+    <prompt lang="he">באיזו מדינה החלה המהפכה התעשייתית?</prompt>
+    <answer correct="false">ארצות הברית</answer>
+    <answer correct="false">צרפת</answer>
+    <answer correct="false">גרמניה</answer>
+    <answer correct="true">בריטניה</answer>
+    <explanation lang="he">בבריטניה של המאה ה-18 היו פחם וברזל, הון, שווקים במושבות וממציאים, והמפעלים הראשונים קמו בה.</explanation>
+  </question>
+  <question id="history_103" level="2">
+    <prompt lang="he">מה הייתה "מסיבת התה של בוסטון" (1773)?</prompt>
+    <answer correct="false">חגיגה לכבוד סוף המלחמה</answer>
+    <answer correct="false">קבלת פנים למושל הבריטי</answer>
+    <answer correct="true">מחאה שבה הושלך תה לים</answer>
+    <answer correct="false">הסכם סחר בין המושבות</answer>
+    <explanation lang="he">מתיישבים מחופשים השליכו לנמל בוסטון ארגזי תה בריטי, במחאה על מסים שהטילה בריטניה בלי ייצוג.</explanation>
+  </question>
+  <question id="history_104" level="2">
+    <prompt lang="he">איזה מלך צרפתי הוצא להורג בגיליוטינה ב-1793?</prompt>
+    <answer correct="false">לואי פיליפ</answer>
+    <answer correct="false">לואי ה-14</answer>
+    <answer correct="false">שארל העשירי</answer>
+    <answer correct="true">לואי ה-16</answer>
+    <explanation lang="he">לואי ה-16 הורשע בבגידה ונערף בינואר 1793. אשתו, מארי אנטואנט, הוצאה להורג כעבור חודשים אחדים.</explanation>
+  </question>
+  <question id="history_105" level="2">
+    <prompt lang="he">באיזה קרב הובס נפוליאון סופית ב-1815?</prompt>
+    <answer correct="false">טרפלגר</answer>
+    <answer correct="false">אוסטרליץ</answer>
+    <answer correct="true">ווטרלו</answer>
+    <answer correct="false">בורודינו</answer>
+    <explanation lang="he">בווטרלו שבבלגיה הביסו כוחות בריטיים ופרוסיים את נפוליאון. הוא הוגלה לאי סנט הלנה ומת שם ב-1821.</explanation>
+  </question>
+  <question id="history_106" level="2">
+    <prompt lang="he">השיפורים של מי הפכו את מנוע הקיטור ליעיל ומעשי?</prompt>
+    <answer correct="false">ג'ורג' סטיבנסון</answer>
+    <answer correct="false">תומאס אדיסון</answer>
+    <answer correct="true">ג'יימס ואט</answer>
+    <answer correct="false">אלי ויטני</answer>
+    <explanation lang="he">ג'יימס ואט הוסיף למנוע מעבה נפרד (1769) ושיפורים נוספים, ומנועיו הניעו מכרות, מפעלים ובהמשך רכבות.</explanation>
+  </question>
+  <question id="history_107" level="2">
+    <prompt lang="he">מי כתב יחד עם פרידריך אנגלס את "המניפסט הקומוניסטי" (1848)?</prompt>
+    <answer correct="true">קרל מרקס</answer>
+    <answer correct="false">ולדימיר לנין</answer>
+    <answer correct="false">אדם סמית'</answer>
+    <answer correct="false">רוברט אוון</answer>
+    <explanation lang="he">מרקס ואנגלס טענו שההיסטוריה היא מאבק מעמדות, וקראו לפועלי כל העולם להתאחד.</explanation>
+  </question>
+  <question id="history_108" level="2">
+    <prompt lang="he">מי הנהיג את הבולשביקים במהפכת אוקטובר 1917 ברוסיה?</prompt>
+    <answer correct="false">יוסיף סטלין</answer>
+    <answer correct="true">ולדימיר לנין</answer>
+    <answer correct="false">ניקולאי השני</answer>
+    <answer correct="false">אלכסנדר קרנסקי</answer>
+    <explanation lang="he">לנין והבולשביקים תפסו את השלטון בפטרוגרד, הפילו את הממשלה הזמנית של קרנסקי, וב-1922 הקימו את ברית המועצות.</explanation>
+  </question>
+  <question id="history_109" level="3">
+    <prompt lang="he">מה היה "שלטון הטרור" (1793-1794) בצרפת?</prompt>
+    <answer correct="false">שלטונו של נפוליאון כקיסר</answer>
+    <answer correct="false">מלחמה של צרפת נגד בריטניה</answer>
+    <answer correct="true">תקופה של הוצאות להורג המוניות</answer>
+    <answer correct="false">מרד איכרים בדרום צרפת</answer>
+    <explanation lang="he">בשלטון הטרור הוצאו להורג אלפים שנחשדו כאויבי המהפכה, רבים בגיליוטינה, בהנהגת "הוועד לביטחון הציבור".</explanation>
+  </question>
+  <question id="history_110" level="3">
+    <prompt lang="he">איזה מסמך הכריז ב-1789 על זכויות טבעיות של כל אדם בצרפת?</prompt>
+    <answer correct="false">קוד נפוליאון</answer>
+    <answer correct="false">החוקה האזרחית של הכמורה</answer>
+    <answer correct="true">הצהרת זכויות האדם והאזרח</answer>
+    <answer correct="false">מגילת הזכויות</answer>
+    <explanation lang="he">ההצהרה קבעה שבני האדם נולדים חופשיים ושווים בזכויות, ושהריבונות שייכת לאומה. היא השפיעה על חוקות רבות.</explanation>
+  </question>
+  <question id="history_111" level="3">
+    <prompt lang="he">איזה כינוס של מעצמות אירופה (1814-1815) שרטט מחדש את מפת אירופה אחרי נפוליאון?</prompt>
+    <answer correct="false">ועידת ורסאי</answer>
+    <answer correct="false">ועידת ברלין</answer>
+    <answer correct="false">שלום וסטפליה</answer>
+    <answer correct="true">קונגרס וינה</answer>
+    <explanation lang="he">בקונגרס וינה, בהנהגת מטרניך, החזירו המעצמות שושלות מלוכה ויצרו מאזן כוחות ששמר על שלום יחסי עשרות שנים.</explanation>
+  </question>
+  <question id="history_112" level="3">
+    <prompt lang="he">איזה מנהיג, שכונה "המשחרר", הוביל את ונצואלה, קולומביה וארצות נוספות לעצמאות מספרד?</prompt>
+    <answer correct="false">חוסה דה סן מרטין</answer>
+    <answer correct="true">סימון בוליבר</answer>
+    <answer correct="false">מיגל אידלגו</answer>
+    <answer correct="false">פרנסיסקו דה מירנדה</answer>
+    <explanation lang="he">בוליבר הוביל בתחילת המאה ה-19 את מלחמות העצמאות בצפון דרום אמריקה, והמדינה בוליביה נקראת על שמו.</explanation>
+  </question>
+  <question id="history_113" level="4">
+    <prompt lang="he">באיזה קרב ב-1781 נכנע הצבא הבריטי, והוכרעה בפועל מלחמת העצמאות האמריקאית?</prompt>
+    <answer correct="false">בונקר היל</answer>
+    <answer correct="false">סרטוגה</answer>
+    <answer correct="false">לקסינגטון</answer>
+    <answer correct="true">יורקטאון</answer>
+    <explanation lang="he">ביורקטאון כיתרו כוחות אמריקאים וצרפתים את צבאו של קורנווליס, והוא נכנע. הסכם השלום נחתם בפריז ב-1783.</explanation>
+  </question>
+  <question id="history_114" level="4">
+    <prompt lang="he">לאיזה אי הוגלה נפוליאון בפעם הראשונה, ב-1814?</prompt>
+    <answer correct="false">קורסיקה</answer>
+    <answer correct="false">סנט הלנה</answer>
+    <answer correct="true">אלבה</answer>
+    <answer correct="false">סרדיניה</answer>
+    <explanation lang="he">נפוליאון ברח מאלבה ב-1815 וחזר לשלוט בצרפת כמאה יום. אחרי תבוסתו הסופית הוגלה לסנט הלנה.</explanation>
+  </question>
+  <question id="history_115" level="4">
+    <prompt lang="he">איזה קובץ חוקים צרפתי מ-1804 השפיע על המשפט האזרחי בארצות רבות?</prompt>
+    <answer correct="false">המגנה כרטה</answer>
+    <answer correct="false">חוקי נירנברג</answer>
+    <answer correct="false">קובץ יוסטיניאנוס</answer>
+    <answer correct="true">קוד נפוליאון</answer>
+    <explanation lang="he">קוד נפוליאון קבע שוויון בפני החוק, זכות קניין וחופש דת, והיה למודל למשפט האזרחי באירופה ומחוצה לה.</explanation>
+  </question>
+  <question id="history_116" level="4">
+    <prompt lang="he">מי היו הלודיטים באנגליה של תחילת המאה ה-19?</prompt>
+    <answer correct="false">חברי פרלמנט ליברלים</answer>
+    <answer correct="false">ממציאים של מכונות טקסטיל</answer>
+    <answer correct="false">בעלי מפעלים עשירים</answer>
+    <answer correct="true">פועלים שניפצו מכונות</answer>
+    <explanation lang="he">פועלי טקסטיל שחששו לפרנסתם ניפצו מכונות בשנים 1811-1816. כיום "לודיט" הוא כינוי למי שמתנגד לטכנולוגיה.</explanation>
+  </question>
+  <question id="history_117" level="4">
+    <prompt lang="he">מי המציא את מנפטת הכותנה (1793), שהגבירה את גידול הכותנה בדרום ארה"ב?</prompt>
+    <answer correct="false">רוברט פולטון</answer>
+    <answer correct="false">ג'יימס ואט</answer>
+    <answer correct="true">אלי ויטני</answer>
+    <answer correct="false">סמואל מורס</answer>
+    <explanation lang="he">המנפטה הפרידה במהירות את הזרעים מסיבי הכותנה. הכותנה נעשתה רווחית מאוד, והעבדות במטעים התרחבה.</explanation>
+  </question>
+  <question id="history_118" level="4">
+    <prompt lang="he">איזו מושבה בקריביים זכתה בעצמאות ב-1804 אחרי מרד עבדים?</prompt>
+    <answer correct="false">קובה</answer>
+    <answer correct="true">האיטי</answer>
+    <answer correct="false">ג'מייקה</answer>
+    <answer correct="false">פוארטו ריקו</answer>
+    <explanation lang="he">המרד בסן דומינג הצרפתית, בהנהגת טוסן לוברטור ואחריו דסלין, הוליד את האיטי, המדינה הראשונה שהקימו עבדים משוחררים.</explanation>
+  </question>
+  <question id="history_119" level="4">
+    <prompt lang="he">מי הנהיג את התנועה שהפילה ב-1911 את שושלת צ'ינג בסין?</prompt>
+    <answer correct="false">מאו דזה-דונג</answer>
+    <answer correct="true">סון יאט-סן</answer>
+    <answer correct="false">צ'יאנג קאי-שק</answer>
+    <answer correct="false">דנג שיאו-פינג</answer>
+    <explanation lang="he">סון יאט-סן, "אבי סין המודרנית", היה לנשיא הזמני של הרפובליקה הסינית שהוכרזה ב-1912.</explanation>
+  </question>
+  <question id="history_120" level="5">
+    <prompt lang="he">איזה מסמך שלטוני ראשון של ארה"ב (1781) הוחלף בחוקה של 1787?</prompt>
+    <answer correct="false">אמנת המייפלאואר</answer>
+    <answer correct="false">מגילת הזכויות</answer>
+    <answer correct="false">הצהרת העצמאות</answer>
+    <answer correct="true">תקנון הקונפדרציה</answer>
+    <explanation lang="he">תקנון הקונפדרציה נתן לממשל המרכזי כוח מועט מאוד, אפילו בלי סמכות להטיל מסים, ולכן נכתבה חוקה חדשה.</explanation>
+  </question>
+  <question id="history_121" level="5">
+    <prompt lang="he">היכן נשבעו צירי המעמד השלישי ביוני 1789 שלא להתפזר עד שתהיה לצרפת חוקה?</prompt>
+    <answer correct="false">בכלא הבסטיליה</answer>
+    <answer correct="false">בקתדרלת נוטרדאם</answer>
+    <answer correct="true">באולם משחק כדור (טניס)</answer>
+    <answer correct="false">בארמון הלובר</answer>
+    <explanation lang="he">כשנמנעה מהם הכניסה לאולם הישיבות, התכנסו הצירים באולם משחק כדור בוורסאי. השבועה הייתה צעד מכריע בראשית המהפכה.</explanation>
+  </question>
+  <question id="history_122" level="5">
+    <prompt lang="he">מה הייתה "ההפיכה של תרמידור" ביולי 1794?</prompt>
+    <answer correct="true">הפלת רובספייר וסיום הטרור</answer>
+    <answer correct="false">הכתרת נפוליאון לקיסר של צרפת</answer>
+    <answer correct="false">הוצאת המלך להורג</answer>
+    <answer correct="false">כיבוש הבסטיליה</answer>
+    <explanation lang="he">חברי הקונבנט שחששו לחייהם הפילו את רובספייר, שהוצא להורג למחרת. תרמידור הוא חודש בלוח השנה המהפכני.</explanation>
+  </question>
+  <question id="history_123" level="5">
+    <prompt lang="he">מה הייתה ה"ספינינג ג'ני" שהמציא ג'יימס הרגריבס?</prompt>
+    <answer correct="true">מכונה שטוותה כמה חוטים בבת אחת</answer>
+    <answer correct="false">קטר הקיטור הראשון</answer>
+    <answer correct="false">נול אריגה שפעל בכוח מים</answer>
+    <answer correct="false">מכונה שהפרידה את הזרעים מסיבי הכותנה</answer>
+    <explanation lang="he">הג'ני, מסביבות 1765, אפשרה לאדם אחד לטוות שמונה חוטים ויותר בבת אחת, והאיצה את ייצור הטקסטיל.</explanation>
+  </question>
+  <question id="history_124" level="5">
+    <prompt lang="he">איזה קו רכבת, שנפתח ב-1830, היה הקו הבין-עירוני הראשון שהופעל בקטרי קיטור בלבד?</prompt>
+    <answer correct="false">סטוקטון-דרלינגטון</answer>
+    <answer correct="false">לונדון-ברייטון</answer>
+    <answer correct="true">ליברפול-מנצ'סטר</answer>
+    <answer correct="false">פריז-ליון</answer>
+    <explanation lang="he">הקו בין ליברפול למנצ'סטר, עם הקטרים של סטיבנסון, הפעיל רכבות נוסעים ומטען לפי לוח זמנים והיה למודל לרכבות בעולם.</explanation>
+  </question>
+  <question id="history_125" level="1">
+    <prompt lang="he">מי היה נשיא ארצות הברית בזמן מלחמת האזרחים?</prompt>
+    <answer correct="false">תאודור רוזוולט</answer>
+    <answer correct="false">ג'ורג' וושינגטון</answer>
+    <answer correct="true">אברהם לינקולן</answer>
+    <answer correct="false">תומאס ג'פרסון</answer>
+    <explanation lang="he">לינקולן הוביל את הצפון במלחמה (1861-1865), פעל לביטול העבדות ונרצח ימים ספורים אחרי סיומה.</explanation>
+  </question>
+  <question id="history_126" level="1">
+    <prompt lang="he">איזו מלכה שלטה בבריטניה בשנים 1837-1901?</prompt>
+    <answer correct="false">אן</answer>
+    <answer correct="false">אליזבת הראשונה</answer>
+    <answer correct="false">מרי השנייה</answer>
+    <answer correct="true">ויקטוריה</answer>
+    <explanation lang="he">ויקטוריה מלכה 63 שנה, בתקופה שבה הייתה האימפריה הבריטית בשיא כוחה, ועל שמה נקראת "התקופה הוויקטוריאנית".</explanation>
+  </question>
+  <question id="history_127" level="2">
+    <prompt lang="he">איזה מדינאי פרוסי הוביל את איחוד גרמניה ב-1871?</prompt>
+    <answer correct="true">אוטו פון ביסמרק</answer>
+    <answer correct="false">קלמנס פון מטרניך</answer>
+    <answer correct="false">וילהלם השני</answer>
+    <answer correct="false">פרידריך הגדול</answer>
+    <explanation lang="he">ביסמרק איחד את גרמניה בשלוש מלחמות, ובהן מלחמת צרפת-פרוסיה, והיה לקנצלר הראשון של הקיסרות הגרמנית.</explanation>
+  </question>
+  <question id="history_128" level="3">
+    <prompt lang="he">איזה מסמך הכריז ב-1863 על שחרור העבדים במדינות הקונפדרציה?</prompt>
+    <answer correct="true">הצהרת האמנציפציה</answer>
+    <answer correct="false">מגילת הזכויות</answer>
+    <answer correct="false">נאום גטיסברג</answer>
+    <answer correct="false">תקנון הקונפדרציה</answer>
+    <explanation lang="he">לינקולן פרסם את ההצהרה במהלך מלחמת האזרחים. העבדות בוטלה סופית בכל ארה"ב בתיקון ה-13 לחוקה (1865).</explanation>
+  </question>
+  <question id="history_129" level="3">
+    <prompt lang="he">איך נקראה תקופת המודרניזציה המהירה ביפן שהחלה ב-1868?</prompt>
+    <answer correct="true">רסטורציית מייג'י</answer>
+    <answer correct="false">שוגונות טוקוגאווה</answer>
+    <answer correct="false">המהפכה התרבותית</answer>
+    <answer correct="false">מהפכת שינחאי</answer>
+    <explanation lang="he">בתקופת מייג'י הוחזר השלטון לקיסר, בוטל מעמד הסמוראים, ויפן אימצה תעשייה, צבא וחוקה בסגנון מערבי.</explanation>
+  </question>
+  <question id="history_130" level="3">
+    <prompt lang="he">על מה נלחמו בריטניה וסין במלחמות האופיום במאה ה-19?</prompt>
+    <answer correct="false">על השליטה בנתיבי הסחר הימיים להודו</answer>
+    <answer correct="true">על סחר האופיום ופתיחת סין לסחר</answer>
+    <answer correct="false">על איי יפן</answer>
+    <answer correct="false">על דרך המשי ביבשה</answer>
+    <explanation lang="he">סין ניסתה לעצור את הברחת האופיום מהודו הבריטית. היא הובסה, נאלצה לפתוח נמלים ומסרה את הונג קונג לבריטניה.</explanation>
+  </question>
+  <question id="history_131" level="4">
+    <prompt lang="he">איזו ועידה (1884-1885) קבעה כללים לחלוקת אפריקה בין מעצמות אירופה?</prompt>
+    <answer correct="true">ועידת ברלין</answer>
+    <answer correct="false">קונגרס וינה</answer>
+    <answer correct="false">ועידת מינכן</answer>
+    <answer correct="false">ועידת יאלטה</answer>
+    <explanation lang="he">בוועידת ברלין, שכינס ביסמרק בלי שום נציג אפריקאי, קבעו המעצמות כללים שהאיצו את "המרוץ לאפריקה".</explanation>
+  </question>
+  <question id="history_132" level="5">
+    <prompt lang="he">איזה מרד בסין (1850-1864) היה אחת ממלחמות האזרחים הקטלניות בהיסטוריה?</prompt>
+    <answer correct="true">מרד טאיפינג</answer>
+    <answer correct="false">מרד הבוקסרים</answer>
+    <answer correct="false">המהפכה התרבותית</answer>
+    <answer correct="false">מרד הטורבנים הצהובים</answer>
+    <explanation lang="he">מנהיג המרד, הונג שיו-צ'ואן, טען שהוא אחיו של ישו. לפי ההערכות נהרגו במלחמה 20 מיליון בני אדם ויותר.</explanation>
+  </question>
+  <question id="history_133" level="5">
+    <prompt lang="he">איזה צאר שחרר את הצמיתים ברוסיה ב-1861?</prompt>
+    <answer correct="false">פטר הגדול</answer>
+    <answer correct="false">ניקולאי הראשון</answer>
+    <answer correct="true">אלכסנדר השני</answer>
+    <answer correct="false">ניקולאי השני</answer>
+    <explanation lang="he">אלכסנדר השני ביטל את הצמיתות ויזם רפורמות נוספות, אך מהפכנים רצחו אותו ב-1881.</explanation>
+  </question>
+  <question id="history_134" level="5">
+    <prompt lang="he">איזה קצין ימי אמריקאי אילץ את יפן לפתוח את נמליה לסחר ב-1853-1854?</prompt>
+    <answer correct="true">מתיו פרי</answer>
+    <answer correct="false">דאגלס מקארתור</answer>
+    <answer correct="false">ג'ורג' דיואי</answer>
+    <answer correct="false">ויליאם סוורד</answer>
+    <explanation lang="he">הקומודור פרי הגיע עם "הספינות השחורות" למפרץ אדו, והסכם קנגאווה (1854) סיים את הסתגרותה של יפן מאז המאה ה-17.</explanation>
+  </question>
+  <question id="history_135" level="5">
+    <prompt lang="he">מה הייתה התוצאה העיקרית של המרד בהודו ב-1857?</prompt>
+    <answer correct="true">שלטון ישיר של הכתר הבריטי בהודו</answer>
+    <answer correct="false">עצמאות להודו</answer>
+    <answer correct="false">שליטה צרפתית בהודו</answer>
+    <answer correct="false">יותר כוח לחברת הודו המזרחית הבריטית</answer>
+    <explanation lang="he">אחרי דיכוי המרד איבדה חברת הודו המזרחית את סמכויות השלטון, ומ-1858 שלט הכתר הבריטי בהודו ישירות ("הראג' הבריטי").</explanation>
+  </question>
+  <question id="history_136" level="1">
+    <prompt lang="he">למי מייחסים את המצאת הטלפון ב-1876?</prompt>
+    <answer correct="true">אלכסנדר גרהם בל</answer>
+    <answer correct="false">תומאס אדיסון</answer>
+    <answer correct="false">סמואל מורס</answer>
+    <answer correct="false">ניקולה טסלה</answer>
+    <explanation lang="he">בל קיבל ב-1876 פטנט על הטלפון. גם ממציאים אחרים, כמו אלישה גריי ואנטוניו מאוצ'י, עבדו על רעיונות דומים.</explanation>
+  </question>
+  <question id="history_137" level="1">
+    <prompt lang="he">אילו אחים ביצעו ב-1903 את הטיסה הממונעת הראשונה במטוס?</prompt>
+    <answer correct="false">האחים גרים</answer>
+    <answer correct="false">האחים מונגולפייה</answer>
+    <answer correct="false">האחים לומייר</answer>
+    <answer correct="true">האחים רייט</answer>
+    <explanation lang="he">ב-17 בדצמבר 1903, בצפון קרוליינה, הטיסו אורוויל ווילבר רייט מטוס ממונע. הטיסה הראשונה נמשכה 12 שניות.</explanation>
+  </question>
+  <question id="history_138" level="1">
+    <prompt lang="he">מי פיתח ב-1879 נורת להט מעשית ומסחרית?</prompt>
+    <answer correct="true">תומאס אדיסון</answer>
+    <answer correct="false">אלכסנדר גרהם בל</answer>
+    <answer correct="false">בנג'מין פרנקלין</answer>
+    <answer correct="false">מייקל פאראדיי</answer>
+    <explanation lang="he">המעבדה של אדיסון פיתחה נורה עם חוט פחם שדלקה זמן רב, ובנתה גם מערכות לייצור חשמל ולהפצתו.</explanation>
+  </question>
+  <question id="history_139" level="2">
+    <prompt lang="he">מי גילה את הפניצילין ב-1928?</prompt>
+    <answer correct="false">לואי פסטר</answer>
+    <answer correct="true">אלכסנדר פלמינג</answer>
+    <answer correct="false">רוברט קוך</answer>
+    <answer correct="false">אדוארד ג'נר</answer>
+    <explanation lang="he">פלמינג הבחין שעובש הרג חיידקים בצלחת מעבדה. בשנות ה-40 הפך הפניצילין לאנטיביוטיקה הראשונה בשימוש נרחב.</explanation>
+  </question>
+  <question id="history_140" level="2">
+    <prompt lang="he">מי הנהיג ב-1913 פס ייצור נע לייצור מכוניות?</prompt>
+    <answer correct="false">קרל בנץ</answer>
+    <answer correct="true">הנרי פורד</answer>
+    <answer correct="false">גוטליב דיימלר</answer>
+    <answer correct="false">אנצו פרארי</answer>
+    <explanation lang="he">פס הייצור של פורד קיצר מאוד את זמן ההרכבה של "מודל T" והוזיל את המכונית כך שגם פועלים יכלו לקנות אותה.</explanation>
+  </question>
+  <question id="history_141" level="3">
+    <prompt lang="he">מי המציא את "הרשת העולמית" (World Wide Web) ב-1989?</prompt>
+    <answer correct="true">טים ברנרס-לי</answer>
+    <answer correct="false">ביל גייטס</answer>
+    <answer correct="false">סטיב ג'ובס</answer>
+    <answer correct="false">וינטון סרף</answer>
+    <explanation lang="he">ברנרס-לי, מדען בריטי במעבדת CERN, הגה את הרשת כדרך לשתף מסמכים מקושרים. היא נפתחה לציבור בתחילת שנות ה-90.</explanation>
+  </question>
+  <question id="history_142" level="4">
+    <prompt lang="he">איזה רכיב, שהומצא ב-1947 במעבדות בל, החליף את שפופרות הריק באלקטרוניקה?</prompt>
+    <answer correct="true">הטרנזיסטור</answer>
+    <answer correct="false">המיקרופון</answer>
+    <answer correct="false">הלייזר</answer>
+    <answer correct="false">הסוללה</answer>
+    <explanation lang="he">הטרנזיסטור, של ברדין, בראטיין ושוקלי, איפשר מכשירים קטנים וזולים, ובהמשך שבבים ומחשבים.</explanation>
+  </question>
+  <question id="history_143" level="4">
+    <prompt lang="he">מי פיתח ב-1796 את החיסון הראשון, נגד אבעבועות שחורות?</prompt>
+    <answer correct="false">יונס סאלק</answer>
+    <answer correct="false">לואי פסטר</answer>
+    <answer correct="true">אדוארד ג'נר</answer>
+    <answer correct="false">אלכסנדר פלמינג</answer>
+    <explanation lang="he">ג'נר הבחין שחולבות שנדבקו באבעבועות הפרות לא חלו באבעבועות שחורות, והשתמש בכך לחיסון. המחלה הוכרזה כמוכחדת ב-1980.</explanation>
+  </question>
+  <question id="history_144" level="4">
+    <prompt lang="he">מי בנה ב-1885-1886 את המכונית המעשית הראשונה עם מנוע בעירה פנימית?</prompt>
+    <answer correct="true">קרל בנץ</answer>
+    <answer correct="false">הנרי פורד</answer>
+    <answer correct="false">רודולף דיזל</answer>
+    <answer correct="false">ג'יימס ואט</answer>
+    <explanation lang="he">קרל בנץ קיבל ב-1886 פטנט על מכונית תלת-גלגלית. אשתו, ברטה בנץ, ערכה בה את הנסיעה הארוכה הראשונה.</explanation>
+  </question>
+  <question id="history_145" level="2">
+    <prompt lang="he">רצח מי הצית את מלחמת העולם הראשונה ב-1914?</prompt>
+    <answer correct="false">הקייזר וילהלם השני</answer>
+    <answer correct="true">הארכידוכס פרנץ פרדיננד</answer>
+    <answer correct="false">הצאר ניקולאי השני</answer>
+    <answer correct="false">הקיסר פרנץ יוזף</answer>
+    <explanation lang="he">ב-28 ביוני 1914 ירה סטודנט סרבי-בוסני ביורש העצר האוסטרי בסרייבו. מערכת הבריתות גררה את אירופה למלחמה בתוך שבועות.</explanation>
+  </question>
+  <question id="history_146" level="2">
+    <prompt lang="he">איזה חוזה קבע ב-1919 את תנאי השלום עם גרמניה?</prompt>
+    <answer correct="false">קונגרס וינה</answer>
+    <answer correct="false">חוזה ברסט-ליטובסק</answer>
+    <answer correct="false">הסכם מינכן</answer>
+    <answer correct="true">חוזה ורסאי</answer>
+    <explanation lang="he">החוזה הטיל על גרמניה אחריות למלחמה, פיצויים כבדים ואובדן שטחים. רבים בגרמניה ראו בו השפלה.</explanation>
+  </question>
+  <question id="history_147" level="3">
+    <prompt lang="he">איך נקראה הברית של גרמניה, אוסטרו-הונגריה, האימפריה העות'מאנית ובולגריה?</prompt>
+    <answer correct="false">ההסכמה המשולשת</answer>
+    <answer correct="true">מעצמות המרכז</answer>
+    <answer correct="false">מעצמות הציר</answer>
+    <answer correct="false">ברית ורשה</answer>
+    <explanation lang="he">מעצמות המרכז נלחמו נגד בעלות הברית: צרפת, בריטניה, רוסיה, ובהמשך גם איטליה וארצות הברית.</explanation>
+  </question>
+  <question id="history_148" level="3">
+    <prompt lang="he">איזה מבצע של בעלות הברית במצרי הדרדנלים (1915-1916) נכשל מול העות'מאנים?</prompt>
+    <answer correct="false">קרב ורדן</answer>
+    <answer correct="false">קרב הסום</answer>
+    <answer correct="true">מערכת גליפולי</answer>
+    <answer correct="false">קרב טננברג</answer>
+    <explanation lang="he">בגליפולי ניסו כוחות בריטיים, צרפתיים, אוסטרליים וניו זילנדיים לפרוץ לעבר איסטנבול, ונסוגו אחרי אבדות כבדות.</explanation>
+  </question>
+  <question id="history_149" level="3">
+    <prompt lang="he">איזה ארגון בין-לאומי הוקם אחרי מלחמת העולם הראשונה כדי למנוע מלחמות?</prompt>
+    <answer correct="true">חבר הלאומים</answer>
+    <answer correct="false">האומות המאוחדות</answer>
+    <answer correct="false">נאט"ו</answer>
+    <answer correct="false">האיחוד האירופי</answer>
+    <explanation lang="he">חבר הלאומים הוקם ב-1920 ביוזמת הנשיא וילסון, אך ארה"ב לא הצטרפה אליו, והוא לא הצליח למנוע את מלחמת העולם השנייה.</explanation>
+  </question>
+  <question id="history_150" level="4">
+    <prompt lang="he">איזה קרב ב-1916 סביב עיר מבצר צרפתית נמשך כעשרה חודשים?</prompt>
+    <answer correct="true">ורדן</answer>
+    <answer correct="false">הסום</answer>
+    <answer correct="false">המארן</answer>
+    <answer correct="false">איפר</answer>
+    <explanation lang="he">בקרב ורדן נהרגו ונפצעו מאות אלפי חיילים צרפתים וגרמנים, והוא הפך לסמל של מלחמת ההתשה בחזית המערבית.</explanation>
+  </question>
+  <question id="history_151" level="4">
+    <prompt lang="he">איזו אוניית נוסעים טובעה ב-1915 בידי צוללת גרמנית והסעירה את דעת הקהל בארה"ב?</prompt>
+    <answer correct="false">טיטאניק</answer>
+    <answer correct="true">לוסיטניה</answer>
+    <answer correct="false">בריטניק</answer>
+    <answer correct="false">קווין מרי</answer>
+    <explanation lang="he">בטביעת הלוסיטניה נהרגו כ-1,200 בני אדם, ובהם 128 אמריקאים. ארה"ב נכנסה למלחמה רק ב-1917.</explanation>
+  </question>
+  <question id="history_152" level="5">
+    <prompt lang="he">איזה מברק גרמני מ-1917 הציע למקסיקו ברית נגד ארצות הברית?</prompt>
+    <answer correct="false">מברק קרוגר</answer>
+    <answer correct="false">מברק אמס</answer>
+    <answer correct="true">מברק צימרמן</answer>
+    <answer correct="false">מברק בלפור</answer>
+    <explanation lang="he">הבריטים יירטו ופענחו את המברק של שר החוץ הגרמני צימרמן. פרסומו סייע להכנסת ארה"ב למלחמה באפריל 1917.</explanation>
+  </question>
+  <question id="history_153" level="5">
+    <prompt lang="he">איזה חוזה הוציא את רוסיה ממלחמת העולם הראשונה ב-1918?</prompt>
+    <answer correct="false">חוזה טריאנון</answer>
+    <answer correct="false">חוזה ורסאי</answer>
+    <answer correct="true">חוזה ברסט-ליטובסק</answer>
+    <answer correct="false">חוזה רפאלו</answer>
+    <explanation lang="he">הבולשביקים חתמו על החוזה במרץ 1918 וויתרו על שטחים עצומים, ובהם אוקראינה וארצות הבלטיות.</explanation>
+  </question>
+  <question id="history_154" level="1">
+    <prompt lang="he">איזו מדינה תקפה את פרל הארבור בדצמבר 1941?</prompt>
+    <answer correct="false">איטליה</answer>
+    <answer correct="false">גרמניה</answer>
+    <answer correct="true">יפן</answer>
+    <answer correct="false">ברית המועצות</answer>
+    <explanation lang="he">ההתקפה היפנית על בסיס הצי האמריקאי בהוואי, ב-7 בדצמבר 1941, הכניסה את ארצות הברית למלחמת העולם השנייה.</explanation>
+  </question>
+  <question id="history_155" level="1">
+    <prompt lang="he">באיזו שנה הסתיימה מלחמת העולם השנייה?</prompt>
+    <answer correct="false">1939</answer>
+    <answer correct="false">1944</answer>
+    <answer correct="false">1946</answer>
+    <answer correct="true">1945</answer>
+    <explanation lang="he">גרמניה נכנעה במאי 1945, ויפן נכנעה בספטמבר 1945, אחרי הפצצות האטום.</explanation>
+  </question>
+  <question id="history_156" level="1">
+    <prompt lang="he">על אילו שתי ערים הוטלו פצצות אטום באוגוסט 1945?</prompt>
+    <answer correct="false">קיוטו וקובה</answer>
+    <answer correct="false">טוקיו ואוסקה</answer>
+    <answer correct="true">הירושימה ונגסאקי</answer>
+    <answer correct="false">ברלין ודרזדן</answer>
+    <explanation lang="he">ארה"ב הטילה פצצת אטום על הירושימה ב-6 באוגוסט 1945 ועל נגסאקי ב-9 באוגוסט. עשרות אלפים נהרגו מיד.</explanation>
+  </question>
+  <question id="history_157" level="1">
+    <prompt lang="he">מי היה ראש ממשלת בריטניה ברוב שנות מלחמת העולם השנייה?</prompt>
+    <answer correct="false">מרגרט תאצ'ר</answer>
+    <answer correct="false">נוויל צ'מברליין</answer>
+    <answer correct="false">קלמנט אטלי</answer>
+    <answer correct="true">וינסטון צ'רצ'יל</answer>
+    <explanation lang="he">צ'רצ'יל נכנס לתפקיד במאי 1940, כשגרמניה תקפה במערב, ונאומיו חיזקו את רוח הבריטים לאורך המלחמה.</explanation>
+  </question>
+  <question id="history_158" level="1">
+    <prompt lang="he">מה הייתה השואה?</prompt>
+    <answer correct="true">רצח שישה מיליון יהודים בידי הנאצים</answer>
+    <answer correct="false">מלחמת אזרחים ברוסיה</answer>
+    <answer correct="false">משבר כלכלי עולמי</answer>
+    <answer correct="false">גירוש כל היהודים מממלכת ספרד בשנת 1492</answer>
+    <explanation lang="he">במלחמת העולם השנייה רצחו הנאצים ועוזריהם באופן שיטתי כשישה מיליון יהודים, ורדפו ורצחו גם קבוצות נוספות.</explanation>
+  </question>
+  <question id="history_159" level="2">
+    <prompt lang="he">מה היה "יום ה-D" (6 ביוני 1944)?</prompt>
+    <answer correct="false">כניעת גרמניה</answer>
+    <answer correct="false">הפצצת פרל הארבור</answer>
+    <answer correct="true">נחיתת בעלות הברית בנורמנדי</answer>
+    <answer correct="false">פלישת גרמניה לפולין בספטמבר 1939</answer>
+    <explanation lang="he">ביום ה-D נחתו בחופי נורמנדי שבצרפת יותר מ-150,000 חיילים, ופתחו חזית שנייה במערב אירופה.</explanation>
+  </question>
+  <question id="history_160" level="2">
+    <prompt lang="he">איזה אירוע באוקטובר 1929 פתח את "השפל הגדול"?</prompt>
+    <answer correct="true">קריסת הבורסה בוול סטריט</answer>
+    <answer correct="false">סיום מלחמת העולם הראשונה</answer>
+    <answer correct="false">מהפכת אוקטובר ברוסיה</answer>
+    <answer correct="false">עליית היטלר לשלטון</answer>
+    <explanation lang="he">התרסקות המניות בניו יורק פתחה משבר כלכלי עולמי: בנקים קרסו, ומיליונים איבדו את מקום עבודתם.</explanation>
+  </question>
+  <question id="history_161" level="3">
+    <prompt lang="he">איזה קרב (1942-1943) היה נקודת המפנה בחזית המזרחית?</prompt>
+    <answer correct="false">ורשה</answer>
+    <answer correct="false">ברלין</answer>
+    <answer correct="true">סטלינגרד</answer>
+    <answer correct="false">קייב</answer>
+    <explanation lang="he">הצבא האדום כיתר את הארמייה השישית הגרמנית בסטלינגרד, והיא נכנעה בפברואר 1943. מאז נסוגה גרמניה במזרח.</explanation>
+  </question>
+  <question id="history_162" level="3">
+    <prompt lang="he">איזו מערכה אווירית ב-1940 מנעה פלישה גרמנית לבריטניה?</prompt>
+    <answer correct="true">המערכה על בריטניה</answer>
+    <answer correct="false">קרב אל-עלמיין</answer>
+    <answer correct="false">מבצע ברברוסה</answer>
+    <answer correct="false">המערכה על האוקיינוס האטלנטי</answer>
+    <explanation lang="he">חיל האוויר המלכותי הדף את הלופטוואפה בקיץ ובסתיו 1940, והיטלר דחה את תוכנית הפלישה לבריטניה.</explanation>
+  </question>
+  <question id="history_163" level="4">
+    <prompt lang="he">איזה קרב ימי ב-1942 היה נקודת מפנה במלחמה באוקיינוס השקט?</prompt>
+    <answer correct="false">איוו ג'ימה</answer>
+    <answer correct="false">פרל הארבור</answer>
+    <answer correct="true">מידוויי</answer>
+    <answer correct="false">אוקינאווה</answer>
+    <explanation lang="he">במידוויי, ביוני 1942, הטביעה ארצות הברית ארבע נושאות מטוסים יפניות, ויפן איבדה את היוזמה בים.</explanation>
+  </question>
+  <question id="history_164" level="4">
+    <prompt lang="he">אילו מנהיגים נפגשו בוועידת יאלטה בפברואר 1945?</prompt>
+    <answer correct="false">דה גול, צ'רצ'יל ורוזוולט</answer>
+    <answer correct="false">טרומן, אטלי וסטלין</answer>
+    <answer correct="false">היטלר, מוסוליני וטוג'ו</answer>
+    <answer correct="true">רוזוולט, צ'רצ'יל וסטלין</answer>
+    <explanation lang="he">ביאלטה שבחצי האי קרים סיכמו השלושה על חלוקת גרמניה לאזורי כיבוש, על הקמת האו"ם ועל עתיד מזרח אירופה.</explanation>
+  </question>
+  <question id="history_165" level="4">
+    <prompt lang="he">איזה קרב במצרים ב-1942 היה נקודת מפנה במערכה בצפון אפריקה?</prompt>
+    <answer correct="true">אל-עלמיין</answer>
+    <answer correct="false">טוברוק</answer>
+    <answer correct="false">קאסרין</answer>
+    <answer correct="false">סטלינגרד</answer>
+    <explanation lang="he">באל-עלמיין הביס מונטגומרי את צבאו של רומל בנובמבר 1942, והכוחות הגרמניים והאיטלקיים נדחקו עד תוניסיה.</explanation>
+  </question>
+  <question id="history_166" level="5">
+    <prompt lang="he">איזה אזור בצפון-מזרח סין כבשה יפן ב-1931?</prompt>
+    <answer correct="false">טייוואן</answer>
+    <answer correct="true">מנצ'וריה</answer>
+    <answer correct="false">קוריאה</answer>
+    <answer correct="false">שנגחאי</answer>
+    <explanation lang="he">אחרי "תקרית מוקדן" כבשה יפן את מנצ'וריה והקימה בה את מדינת החסות מנצ'וקואו. חבר הלאומים גינה זאת, ויפן פרשה ממנו.</explanation>
+  </question>
+  <question id="history_167" level="5">
+    <prompt lang="he">מי עמד בראש משטר וישי בצרפת, ששיתף פעולה עם גרמניה הנאצית?</prompt>
+    <answer correct="false">ז'ורז' קלמנסו</answer>
+    <answer correct="false">שארל דה גול</answer>
+    <answer correct="true">פיליפ פטן</answer>
+    <answer correct="false">לאון בלום</answer>
+    <explanation lang="he">המרשל פטן, גיבור ורדן ממלחמת העולם הראשונה, עמד בראש משטר וישי בשנים 1940-1944. אחרי המלחמה נידון למוות, ועונשו הומתק למאסר עולם.</explanation>
+  </question>
+  <question id="history_168" level="1">
+    <prompt lang="he">אילו שתי מעצמות עמדו במרכז המלחמה הקרה?</prompt>
+    <answer correct="false">סין ויפן</answer>
+    <answer correct="false">בריטניה וצרפת</answer>
+    <answer correct="true">ארה"ב וברית המועצות</answer>
+    <answer correct="false">גרמניה ואיטליה</answer>
+    <explanation lang="he">המלחמה הקרה (1947-1991) הייתה יריבות בין שני גושים בהובלת ארה"ב וברית המועצות, בלי מלחמה ישירה ביניהן.</explanation>
+  </question>
+  <question id="history_169" level="1">
+    <prompt lang="he">מי היה האדם הראשון בחלל (1961)?</prompt>
+    <answer correct="false">ניל ארמסטרונג</answer>
+    <answer correct="true">יורי גגארין</answer>
+    <answer correct="false">ולנטינה טרשקובה</answer>
+    <answer correct="false">באז אולדרין</answer>
+    <explanation lang="he">הקוסמונאוט הסובייטי יורי גגארין הקיף את כדור הארץ בחללית ווסטוק 1 ב-12 באפריל 1961.</explanation>
+  </question>
+  <question id="history_170" level="1">
+    <prompt lang="he">מי היה האדם הראשון שהלך על הירח (1969)?</prompt>
+    <answer correct="true">ניל ארמסטרונג</answer>
+    <answer correct="false">יורי גגארין</answer>
+    <answer correct="false">באז אולדרין</answer>
+    <answer correct="false">ג'ון גלן</answer>
+    <explanation lang="he">ניל ארמסטרונג יצא מרכב הנחיתה של אפולו 11 ב-20 ביולי 1969 (שעון ארה"ב), ובאז אולדרין הצטרף אליו כעבור כ-20 דקות.</explanation>
+  </question>
+  <question id="history_171" level="2">
+    <prompt lang="he">איזו מדינה שיגרה ב-1957 את ספוטניק, הלוויין המלאכותי הראשון?</prompt>
+    <answer correct="false">בריטניה</answer>
+    <answer correct="false">ארצות הברית</answer>
+    <answer correct="true">ברית המועצות</answer>
+    <answer correct="false">סין</answer>
+    <explanation lang="he">שיגור ספוטניק באוקטובר 1957 הדהים את המערב ופתח את "מרוץ החלל" בין ברית המועצות לארצות הברית.</explanation>
+  </question>
+  <question id="history_172" level="2">
+    <prompt lang="he">איזו ברית צבאית הקימו ב-1949 ארצות הברית ומדינות מערב אירופה?</prompt>
+    <answer correct="false">האיחוד האירופי</answer>
+    <answer correct="false">ברית ורשה</answer>
+    <answer correct="false">חבר הלאומים</answer>
+    <answer correct="true">נאט"ו</answer>
+    <explanation lang="he">חברות נאט"ו התחייבו שהתקפה על אחת מהן תיחשב התקפה על כולן.</explanation>
+  </question>
+  <question id="history_173" level="2">
+    <prompt lang="he">איזה משבר ב-1962 קירב את המעצמות יותר מכול למלחמה גרעינית?</prompt>
+    <answer correct="false">מלחמת קוריאה</answer>
+    <answer correct="false">המצור על ברלין</answer>
+    <answer correct="true">משבר הטילים בקובה</answer>
+    <answer correct="false">משבר סואץ</answer>
+    <explanation lang="he">ארה"ב גילתה טילים גרעיניים סובייטיים בקובה והטילה סגר ימי. אחרי 13 ימים הוסכם שהטילים יפונו.</explanation>
+  </question>
+  <question id="history_174" level="2">
+    <prompt lang="he">באיזו שנה התפרקה ברית המועצות?</prompt>
+    <answer correct="false">1989</answer>
+    <answer correct="true">1991</answer>
+    <answer correct="false">1985</answer>
+    <answer correct="false">1995</answer>
+    <explanation lang="he">בדצמבר 1991 התפרקה ברית המועצות ל-15 מדינות עצמאיות, ובהן רוסיה, אוקראינה וקזחסטן.</explanation>
+  </question>
+  <question id="history_175" level="3">
+    <prompt lang="he">מה הייתה "תוכנית מרשל"?</prompt>
+    <answer correct="false">הסכם לפירוק נשק גרעיני</answer>
+    <answer correct="false">תוכנית סובייטית לחקלאות שיתופית</answer>
+    <answer correct="true">סיוע אמריקאי לשיקום מערב אירופה</answer>
+    <answer correct="false">חלוקת גרמניה לאזורי כיבוש</answer>
+    <explanation lang="he">בשנים 1948-1952 העניקה ארה"ב למדינות מערב אירופה כ-13 מיליארד דולר כדי לשקם את כלכלתן ולבלום את הקומוניזם.</explanation>
+  </question>
+  <question id="history_176" level="3">
+    <prompt lang="he">איזו מלחמה (1950-1953) הסתיימה בקו חלוקה סמוך לקו הרוחב ה-38?</prompt>
+    <answer correct="false">מלחמת וייטנאם</answer>
+    <answer correct="true">מלחמת קוריאה</answer>
+    <answer correct="false">מלחמת סין-יפן</answer>
+    <answer correct="false">מלחמת האזרחים בסין</answer>
+    <explanation lang="he">צפון קוריאה פלשה לדרום ב-1950. כוחות האו"ם בהובלת ארה"ב וכוחות סיניים נלחמו, והמלחמה הסתיימה בשביתת נשק ולא בהסכם שלום.</explanation>
+  </question>
+  <question id="history_177" level="3">
+    <prompt lang="he">איזה מנהיג סובייטי הנהיג את מדיניות הגלאסנוסט והפרסטרויקה?</prompt>
+    <answer correct="false">ליאוניד ברז'נייב</answer>
+    <answer correct="false">ניקיטה חרושצ'וב</answer>
+    <answer correct="true">מיכאיל גורבצ'וב</answer>
+    <answer correct="false">בוריס ילצין</answer>
+    <explanation lang="he">גורבצ'וב, בשלטון מ-1985, הנהיג פתיחות ורפורמות, שתרמו לסיום המלחמה הקרה ולהתפרקות ברית המועצות.</explanation>
+  </question>
+  <question id="history_178" level="4">
+    <prompt lang="he">איזה מרד ב-1956 דוכא בידי הצבא הסובייטי?</prompt>
+    <answer correct="false">שביתות סולידריות</answer>
+    <answer correct="false">אביב פראג</answer>
+    <answer correct="false">מרד ורשה</answer>
+    <answer correct="true">המהפכה ההונגרית</answer>
+    <explanation lang="he">בבודפשט דרשו המפגינים לצאת מברית ורשה ולערוך בחירות חופשיות. טנקים סובייטיים דיכאו את המרד, ואלפים נהרגו.</explanation>
+  </question>
+  <question id="history_179" level="4">
+    <prompt lang="he">איך נקראה תקופת הרפורמות בצ'כוסלובקיה ב-1968, שדוכאה בפלישת ברית ורשה?</prompt>
+    <answer correct="false">המהפכה ההונגרית</answer>
+    <answer correct="false">המהפכה הקטיפתית</answer>
+    <answer correct="true">אביב פראג</answer>
+    <answer correct="false">סתיו העמים</answer>
+    <explanation lang="he">אלכסנדר דובצ'ק ביקש ליצור "סוציאליזם עם פנים אנושיות". באוגוסט 1968 פלשו כוחות ברית ורשה ודיכאו את הרפורמות.</explanation>
+  </question>
+  <question id="history_180" level="4">
+    <prompt lang="he">באיזו שנה נפלה סייגון והסתיימה מלחמת וייטנאם?</prompt>
+    <answer correct="false">1973</answer>
+    <answer correct="false">1968</answer>
+    <answer correct="true">1975</answer>
+    <answer correct="false">1979</answer>
+    <explanation lang="he">באפריל 1975 נכנס הצבא הצפון-וייטנאמי לסייגון, וכעבור שנה אוחדה וייטנאם תחת שלטון קומוניסטי.</explanation>
+  </question>
+  <question id="history_181" level="5">
+    <prompt lang="he">מה הייתה "דוקטרינת טרומן" (1947)?</prompt>
+    <answer correct="false">תוכנית לפירוק האימפריה הבריטית בהדרגה</answer>
+    <answer correct="false">תוכנית לחלוקת גרמניה</answer>
+    <answer correct="false">איסור על ניסויים גרעיניים</answer>
+    <answer correct="true">סיוע למדינות כדי לבלום את הקומוניזם</answer>
+    <explanation lang="he">טרומן הודיע שארה"ב תסייע לעמים שמתנגדים להשתלטות קומוניסטית, והחל ביוון ובטורקיה. כך החלה מדיניות הבלימה.</explanation>
+  </question>
+  <question id="history_182" level="5">
+    <prompt lang="he">איזו תנועת עובדים בפולין, בהנהגת לך ולנסה, קראה תיגר על השלטון הקומוניסטי?</prompt>
+    <answer correct="false">אביב פראג</answer>
+    <answer correct="false">צ'רטה 77</answer>
+    <answer correct="false">הבונד</answer>
+    <answer correct="true">סולידריות</answer>
+    <explanation lang="he">סולידריות נוסדה ב-1980 במספנות גדנסק. ב-1989 ניצחה בבחירות חלקיות, ופולין הובילה את מזרח אירופה אל מחוץ לקומוניזם.</explanation>
+  </question>
+  <question id="history_183" level="1">
+    <prompt lang="he">מי הנהיג את המאבק הבלתי אלים לעצמאות הודו?</prompt>
+    <answer correct="false">אינדירה גנדי</answer>
+    <answer correct="false">ג'ווהרלל נהרו</answer>
+    <answer correct="false">מוחמד עלי ג'ינאח</answer>
+    <answer correct="true">מהטמה גנדי</answer>
+    <explanation lang="he">גנדי הוביל חרמות, צעדות ושביתות רעב נגד השלטון הבריטי. הוא נרצח בינואר 1948.</explanation>
+  </question>
+  <question id="history_184" level="1">
+    <prompt lang="he">מי נבחר ב-1994 לנשיא השחור הראשון של דרום אפריקה?</prompt>
+    <answer correct="false">סטיב ביקו</answer>
+    <answer correct="false">דזמונד טוטו</answer>
+    <answer correct="false">תאבו מבקי</answer>
+    <answer correct="true">נלסון מנדלה</answer>
+    <explanation lang="he">מנדלה ישב בכלא 27 שנה בשל מאבקו באפרטהייד. הוא שוחרר ב-1990 ונבחר לנשיא בבחירות החופשיות הראשונות.</explanation>
+  </question>
+  <question id="history_185" level="2">
+    <prompt lang="he">באיזו שנה קיבלה הודו עצמאות מבריטניה?</prompt>
+    <answer correct="true">1947</answer>
+    <answer correct="false">1945</answer>
+    <answer correct="false">1950</answer>
+    <answer correct="false">1962</answer>
+    <explanation lang="he">הודו נעשתה עצמאית ב-15 באוגוסט 1947, וג'ווהרלל נהרו היה לראש הממשלה הראשון שלה.</explanation>
+  </question>
+  <question id="history_186" level="2">
+    <prompt lang="he">מה היה האפרטהייד?</prompt>
+    <answer correct="true">משטר הפרדה גזעית בדרום אפריקה</answer>
+    <answer correct="false">תנועת עצמאות בהודו שתחת שלטון בריטניה</answer>
+    <answer correct="false">מלחמת אזרחים בקונגו</answer>
+    <answer correct="false">ברית של מדינות אפריקה</answer>
+    <explanation lang="he">משטר האפרטהייד (1948-1994) הפריד בחוק בין לבנים לשחורים ושלל מן הרוב השחור זכויות פוליטיות.</explanation>
+  </question>
+  <question id="history_187" level="3">
+    <prompt lang="he">לאילו שתי מדינות חולקה הודו הבריטית ב-1947?</prompt>
+    <answer correct="false">הודו ובנגלדש</answer>
+    <answer correct="true">הודו ופקיסטן</answer>
+    <answer correct="false">הודו וסרי לנקה</answer>
+    <answer correct="false">הודו ונפאל</answer>
+    <explanation lang="he">החלוקה לפי דת הביאה להגירה של מיליונים ולאלימות קשה. מזרח פקיסטן נעשתה ב-1971 למדינה בנגלדש.</explanation>
+  </question>
+  <question id="history_188" level="4">
+    <prompt lang="he">איזו מושבה בריטית, שנקראה "חוף הזהב", זכתה בעצמאות ב-1957?</prompt>
+    <answer correct="false">קניה</answer>
+    <answer correct="true">גאנה</answer>
+    <answer correct="false">ניגריה</answer>
+    <answer correct="false">אוגנדה</answer>
+    <explanation lang="he">עצמאות גאנה פתחה גל של עצמאות ביבשת: ב-1960 לבדה זכו בעצמאות 17 מדינות אפריקאיות.</explanation>
+  </question>
+  <question id="history_189" level="5">
+    <prompt lang="he">מי הנהיג את גאנה לעצמאות והיה למנהיגה הראשון?</prompt>
+    <answer correct="false">ג'וליוס נייררה</answer>
+    <answer correct="false">ג'ומו קניאטה</answer>
+    <answer correct="true">קוואמה נקרומה</answer>
+    <answer correct="false">פטריס לומומבה</answer>
+    <explanation lang="he">נקרומה, מדובריו הבולטים של הפאן-אפריקניזם, היה ראש הממשלה ואחר כך הנשיא של גאנה, עד שהודח בהפיכה ב-1966.</explanation>
+  </question>
+  <question id="history_190" level="5">
+    <prompt lang="he">איזה קרב ב-1954 סיים את השלטון הצרפתי בהודו-סין?</prompt>
+    <answer correct="false">יה דראנג</answer>
+    <answer correct="false">קה סאן</answer>
+    <answer correct="false">הואה</answer>
+    <answer correct="true">דיין ביין פו</answer>
+    <explanation lang="he">כוחות הווייטמין בהנהגת וו נגוין זיאפ כיתרו את הבסיס הצרפתי. התבוסה הובילה להסכמי ז'נבה ולחלוקת וייטנאם.</explanation>
+  </question>
+  <question id="history_191" level="5">
+    <prompt lang="he">באיזו עיר נפגשו ב-1955 מדינות אסיה ואפריקה, צעד בדרך לתנועת הבלתי מזדהות?</prompt>
+    <answer correct="false">בלגרד</answer>
+    <answer correct="true">בנדונג</answer>
+    <answer correct="false">ניו דלהי</answer>
+    <answer correct="false">קהיר</answer>
+    <explanation lang="he">בוועידת בנדונג שבאינדונזיה השתתפו 29 מדינות, רובן עצמאיות זה מקרוב, וקראו לשים קץ לקולוניאליזם.</explanation>
+  </question>
+  <question id="history_192" level="5">
+    <prompt lang="he">מי הנהיג את קניה לעצמאות והיה לנשיאה הראשון?</prompt>
+    <answer correct="false">קוואמה נקרומה</answer>
+    <answer correct="true">ג'ומו קניאטה</answer>
+    <answer correct="false">נלסון מנדלה</answer>
+    <answer correct="false">ג'וליוס נייררה</answer>
+    <explanation lang="he">קניאטה נכלא בידי הבריטים בזמן מרד המאו מאו. קניה זכתה בעצמאות ב-1963, והוא כיהן כנשיא עד מותו ב-1978.</explanation>
+  </question>
+  <question id="history_193" level="1">
+    <prompt lang="he">מי נשא ב-1963 את הנאום "יש לי חלום"?</prompt>
+    <answer correct="false">מלקולם אקס</answer>
+    <answer correct="true">מרטין לותר קינג</answer>
+    <answer correct="false">ג'ון פ. קנדי</answer>
+    <answer correct="false">ברק אובמה</answer>
+    <explanation lang="he">מרטין לותר קינג, מנהיג המאבק לזכויות האזרח, נאם בצעדה לוושינגטון. הוא זכה בפרס נובל לשלום ב-1964 ונרצח ב-1968.</explanation>
+  </question>
+  <question id="history_194" level="1">
+    <prompt lang="he">איזה נשיא אמריקאי נרצח בדאלאס ב-1963?</prompt>
+    <answer correct="false">אברהם לינקולן</answer>
+    <answer correct="true">ג'ון פ. קנדי</answer>
+    <answer correct="false">ריצ'רד ניקסון</answer>
+    <answer correct="false">רונלד רייגן</answer>
+    <explanation lang="he">קנדי נורה בזמן נסיעה בשיירה בדאלאס ב-22 בנובמבר 1963. סגנו, לינדון ג'ונסון, הושבע לנשיא באותו יום.</explanation>
+  </question>
+  <question id="history_195" level="1">
+    <prompt lang="he">איזה ארגון בין-לאומי נוסד ב-1945 כדי לשמור על שלום העולם?</prompt>
+    <answer correct="false">נאט"ו</answer>
+    <answer correct="false">חבר הלאומים</answer>
+    <answer correct="true">האומות המאוחדות</answer>
+    <answer correct="false">האיחוד האירופי</answer>
+    <explanation lang="he">האו"ם נוסד באוקטובר 1945. מטהו בניו יורק, ומועצת הביטחון שלו אחראית לשמירה על השלום והביטחון.</explanation>
+  </question>
+  <question id="history_196" level="3">
+    <prompt lang="he">איזה נשיא אמריקאי התפטר ב-1974 בעקבות פרשת ווטרגייט?</prompt>
+    <answer correct="false">ג'ימי קרטר</answer>
+    <answer correct="false">ג'רלד פורד</answer>
+    <answer correct="false">לינדון ג'ונסון</answer>
+    <answer correct="true">ריצ'רד ניקסון</answer>
+    <explanation lang="he">ניקסון התפטר כשהתברר שסייע להסתיר פריצה למטה המפלגה הדמוקרטית. הוא הנשיא האמריקאי היחיד שהתפטר.</explanation>
+  </question>
+  <question id="history_197" level="4">
+    <prompt lang="he">מה קרה במשבר הנפט של 1973?</prompt>
+    <answer correct="false">ונצואלה הלאימה את חברות הנפט</answer>
+    <answer correct="false">דליפת נפט ענקית ממכלית שטבעה במפרץ מקסיקו</answer>
+    <answer correct="false">נמצא נפט בקרקעית הים הצפוני</answer>
+    <answer correct="true">מדינות ערב הטילו אמברגו נפט על המערב</answer>
+    <explanation lang="he">בזמן מלחמת יום הכיפורים הטילו יצרניות נפט ערביות אמברגו על מדינות שתמכו בישראל, ומחיר הנפט עלה בערך פי ארבעה.</explanation>
+  </question>
+  <question id="history_198" level="4">
+    <prompt lang="he">באיזו שנה התקבל בארה"ב חוק זכויות האזרח שאסר הפרדה במקומות ציבוריים?</prompt>
+    <answer correct="false">1972</answer>
+    <answer correct="false">1954</answer>
+    <answer correct="true">1964</answer>
+    <answer correct="false">1945</answer>
+    <explanation lang="he">חוק זכויות האזרח, שהנשיא ג'ונסון חתם עליו ב-1964, אסר אפליה בעבודה ובמקומות ציבוריים על רקע גזע, דת, מין או מוצא.</explanation>
+  </question>
+  <question id="history_199" level="5">
+    <prompt lang="he">איזה הסכם מ-1992 ייסד את האיחוד האירופי?</prompt>
+    <answer correct="false">הסכם שנגן</answer>
+    <answer correct="false">אמנת רומא</answer>
+    <answer correct="true">הסכם מאסטריכט</answer>
+    <answer correct="false">הסכם ליסבון</answer>
+    <explanation lang="he">הסכם מאסטריכט, שנכנס לתוקף ב-1993, הקים את האיחוד האירופי וסלל את הדרך למטבע המשותף, האירו.</explanation>
+  </question>
+  <question id="history_200" level="5">
+    <prompt lang="he">איזה הסכם מ-1957 הקים את הקהילה הכלכלית האירופית (השוק המשותף)?</prompt>
+    <answer correct="false">חוזה ורסאי</answer>
+    <answer correct="false">הסכם מאסטריכט</answer>
+    <answer correct="false">חוזה פריז</answer>
+    <answer correct="true">אמנת רומא</answer>
+    <explanation lang="he">שש מדינות, ובהן צרפת, מערב גרמניה ואיטליה, חתמו על אמנת רומא, שיצרה שוק משותף שממנו צמח לימים האיחוד האירופי.</explanation>
   </question>
 </question-bank>

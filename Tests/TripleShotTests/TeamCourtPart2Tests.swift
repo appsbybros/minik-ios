@@ -3,7 +3,14 @@ import UIKit
 @testable import MinikTripleShot
 
 // Area w-team2: TripleShotTeamCourtView lines 2328-4096 (spec 12-team2), ported in
-// TripleShot/View/TripleShotTeamCourtView+Part2.swift.
+// TripleShot/View/TripleShotTeamCourtView+Part2.swift (now Kotlin f5bc7f9 lines 2993-4864).
+//
+// Android f5bc7f9 changed some of the values below: the computer's shot quality is measured in floor metres against
+// the painted 3-point line (82eb337, 04b5e70), no computer player runs faster than full speed (travelScale <= 1),
+// defensive and rebound jumps follow one gravity (TeamShotPlanner.jumpHeightM). Those expected values were produced
+// by a float32 emulation of the f5bc7f9 Kotlin formulas (numpy, IEEE single precision in the Kotlin operation
+// order), checked first against the unchanged JVM goldens of this file (contest01, distances, the planned-movement
+// steps at travel scale 1.35) - not on the JVM. They are marked "f5bc7f9".
 //
 // Every expected value below was computed on the JVM by the VERBATIM Kotlin code of TripleShotTeamCourtView.kt
 // (snapshot dd722e5): a harness copies the Kotlin lines of both halves of the class, replaces only the Android-only
@@ -14,6 +21,13 @@ import UIKit
 // No GPU is needed: the court is created detached (its 32 ms AI tick never runs), AndroidKit's fake clock drives
 // gameTime(), System.nanoTime() and the postAction/ValueAnimator callbacks, and the GPU geometry services are only
 // called where their result is not asserted.
+//
+// Android 69f01a4 replaced the source-space loose ball (gravity 720, floor bounce 0.42) with a world-metre path from
+// game/ReboundPhysics: the loose-ball tests now check that the court follows that path (computed independently here
+// with the same ReboundPhysics calls), that a floor bounce beyond the court is a dead ball, and that the nearest player
+// whose hands reach the ball takes it; the rebound chase runs to the path's intercept point. A screener's roll may now
+// go up for an alley-oop: the go-up roll is the draw after the test's own nextInt() check (seed 6: raw value 5, 0.1408,
+// below the 0.34 teammate chance; seed 10: raw value 4, 0.4807, not; Kotlin XorWowRandom reproduced in Python).
 
 private typealias Court = TripleShotTeamCourtView
 private typealias CourtActor = TripleShotTeamCourtView.Actor
@@ -42,6 +56,16 @@ private func nextIntAfter(seed: Int64, draws: Int) -> Int32 {
     let reference = KotlinRandom(seed: seed)
     for _ in 0..<draws { _ = reference.nextInt() }
     return reference.nextInt()
+}
+
+/// Records the dead balls of a loose ball that goes out (the other callbacks use the protocol defaults or do nothing).
+private final class DeadBallListener: TripleShotTeamCourtView.Listener {
+    var deadBalls: [TripleShotTeamCourtView.Team] = []
+    func onTeamBasket(team: TripleShotTeamCourtView.Team, points: Int) {}
+    func onPossessionChanged(team: TripleShotTeamCourtView.Team) {}
+    func onStatus(message: String, team: TripleShotTeamCourtView.Team?) {}
+    func onShotQuality(percent: Int, visible: Bool) {}
+    func onDeadBall(defaultNextTeam: TripleShotTeamCourtView.Team) { deadBalls.append(defaultNextTeam) }
 }
 
 final class TeamCourtPart2Tests: XCTestCase {
@@ -142,18 +166,19 @@ final class TeamCourtPart2Tests: XCTestCase {
         assertBits(court.distance(a: h0, b: actor(court, "O0")), 0x42c80000, "distance 100")
         assertBits(court.distanceToHoop(a: h0), 0x43480000, "distanceToHoop 200")
         assertBits(court.contest01(shooter: h0), 0x3f2416ce, "contest01 (0.640973)")
-        assertBits(court.aiShotQuality(actor: h0), 0x3f3b94ab, "aiShotQuality contested (0.73273724)")
+        // f5bc7f9: 6.8 m straight out, 2.77 m past the painted line (4.03 m): a three with 2.27 m * 7 heave points.
+        assertBits(court.aiShotQuality(actor: h0), 0x3f0d1de2, "aiShotQuality contested (0.5512372, f5bc7f9)")
         place(court, "O0", 1300, 300)
         assertBits(court.contest01(shooter: h0), 0x00000000, "contest01 open")
-        assertBits(court.aiShotQuality(actor: h0), 0x3f67e281, "aiShotQuality open (0.9057999)")
+        assertBits(court.aiShotQuality(actor: h0), 0x3f396bb9, "aiShotQuality open (0.72429997, f5bc7f9)")
         place(court, "H0", 834, 404)
-        assertBits(court.aiShotQuality(actor: h0), 0x3f6ab366, "aiShotQuality inside zone")
+        assertBits(court.aiShotQuality(actor: h0), 0x3f67e281, "aiShotQuality 3.4 m: mid-range (0.9057999)")
         place(court, "H0", 834, 704)
-        assertBits(court.aiShotQuality(actor: h0), 0x3f621965, "aiShotQuality three-point zone")
+        assertBits(court.aiShotQuality(actor: h0), 0x3e7e425c, "aiShotQuality 13.6 m: a heave (0.24830002, f5bc7f9)")
 
         place(court, "H0", 834, 600); place(court, "H1", 600, 450); place(court, "O0", 700, 540); place(court, "O1", 1300, 800)
         assertBits(court.passLaneSafety(from: h0, to: actor(court, "H1")), 0x3e21cbcd, "passLaneSafety")
-        assertBits(court.aiPassScore(from: h0, to: actor(court, "H1")), 0x3edb22b7, "aiPassScore")
+        assertBits(court.aiPassScore(from: h0, to: actor(court, "H1")), 0x3ec9c361, "aiPassScore (0.39406875, f5bc7f9)")
         assertBits(court.distancePointToSegment(p: APointF(700, 540), a: APointF(834, 600), b: APointF(600, 450)),
                    0x41ae6b9f, "distancePointToSegment")
         assertBits(court.distancePointToSegment(p: APointF(10, 10), a: APointF(3, 4), b: APointF(3.01, 4)),
@@ -227,7 +252,8 @@ final class TeamCourtPart2Tests: XCTestCase {
         } else {
             assertPoint(o0.targetX, o0.targetY, 0x44508000, 0x440b37fb, "on-ball target (834, 589 - 32.125313)")
         }
-        assertBits(o0.travelScale, 0x3f9c28f6, "urgency 1.22 (view distance > 150 dp)")
+        // f5bc7f9: the urgency 1.22 (view distance > 150 dp) is capped at full speed (TOUGH urgencyScale 1).
+        assertBits(o0.travelScale, 0x3f800000, "urgency 1.22 capped at 1")
         XCTAssertEqual(o0.motion, Motion.IDLE, "out of steal reach: no reach")
 
         // One eased update after the handler moves.
@@ -282,68 +308,71 @@ final class TeamCourtPart2Tests: XCTestCase {
 
     // MARK: - Loose ball (spec 12 §4.8, §7.8)
 
-    func testLooseBallPhysicsMatchesTheSpecGoldenSteps() {
+    func testAKnockedLooseBallFollowsTheReboundPhysicsPathFromWhereItIsDrawn() {
         let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
         place(court, "H0", 309, 255); place(court, "H1", 309, 400); place(court, "O0", 1359, 255); place(court, "O1", 1359, 330)
-        court.startLooseBallSource(sourceX: 884, sourceY: 226, vxSource: 120, vySource: 140)
+        court.possession = .HUMAN
+        court.premiumFlightBall = CourtPoint(x: 0.5, y: 1.0, z: 0.4)   // where the ball is drawn (no scene yet)
+        court.startLooseBallSource(sourceX: 884, sourceY: 226, vxSource: 50, vySource: 40)
         XCTAssertTrue(court.looseBall)
         XCTAssertTrue(court.ballVisible)
-        XCTAssertEqual(court.looseLastNanos, 0)
-        // (ballX, ballY, vx, vy, focusY) after each call; call 0 uses dt 0.016, later calls 0.033 s of nanoTime.
-        let golden: [Int: (UInt32, UInt32, UInt32, UInt32, UInt32)] = [
-            0: (0x445d7ae1, 0x43646ca0, 0x42ec6667, 0x4317851f, 0x436948ed),   // (885.92, 228.42432) v (118.200005, 151.52)
-            1: (0x445e7484, 0x436a3564, 0x42e8daa1, 0x432f47ae, 0x43704505),   // (889.82056, 234.20856) v (116.42701, 175.28)
-            2: (0x445f6a69, 0x4370c6e1, 0x42e55c78, 0x43470a3d, 0x43772bca),
-            10: (0x44669953, 0x43a0c671, 0x42cb3d85, 0x43c28f5d, 0x439d33a4),
-            20: (0x446e7051, 0x43f68acb, 0x42aebb5d, 0x441cae16, 0x43e45387),
-            30: (0x44752dc9, 0x4439c1b1, 0x429638ed, 0x4458147e, 0x4428dd17),
-            35: (0x4477db41, 0x4448dab7, 0x42489361, 0xc3acb74e, 0x4441e982),  // after the floor bounce
-            40: (0x4479dd20, 0x443d8bab, 0x4239fa24, 0xc362a1ce, 0x4446d66f),  // (999.4551, 758.1823) v (46.494278, -226.63205)
-        ]
-        for call in 0...40 {
-            if call > 0 { AFakeClock.advance(byNanos: 33_000_000) }
+        XCTAssertFalse(court.ballInFlight)
+        XCTAssertEqual(court.looseStartedAt, court.gameTime())
+        XCTAssertEqual(court.looseContactsPlayed, 0)
+        // The same path, computed here: pushed by the old source speeds in metres, popping up 1.2 m/s.
+        let start = ReboundPhysics.Vec3(x: 0.5, y: 1.0, z: 0.4)
+        let push = ReboundPhysics.Vec3(x: 50 * TeamCourtMetres.METRES_PER_SOURCE_X, y: Court.KNOCKED_BALL_POP_MPS,
+                                       z: 40 * TeamCourtMetres.METRES_PER_SOURCE_X)
+        let expected = ReboundPhysics.reboundFrom(basket: court.nearestReboundBasket(z: 0.4), at: start, incoming: push).path
+        XCTAssertEqual(court.ballSourceX, TripleShotWorldCoordinates.teamSourceX(x: 0.5))
+        XCTAssertEqual(court.ballSourceY, TripleShotWorldCoordinates.teamSourceY(z: 0.4))
+        for step in 1...6 {
+            AndroidKitTestLoop.advance(millis: 100)
             court.updateLooseBall(now: court.gameTime())
-            XCTAssertTrue(court.looseBall, "still loose after call \(call)")
-            if let g = golden[call] {
-                assertPoint(court.ballSourceX, court.ballSourceY, g.0, g.1, "ball after call \(call)")
-                assertPoint(court.looseVxSource, court.looseVySource, g.2, g.3, "velocity after call \(call)")
-                assertBits(court.ballCameraFocusX, g.0, "focusX after call \(call)")
-                assertBits(court.ballCameraFocusY, g.4, "focusY after call \(call)")
-            }
+            XCTAssertTrue(court.looseBall, "nobody near: still loose after step \(step)")
+            let t = court.looseElapsedS(now: court.gameTime())
+            let p = expected.position(timeS: t)
+            XCTAssertEqual(court.ballSourceX, TripleShotWorldCoordinates.teamSourceX(x: p.x), "step \(step)")
+            XCTAssertEqual(court.ballSourceY, TripleShotWorldCoordinates.teamSourceY(z: p.z), "step \(step)")
+            let drawn = court.looseBallWorld(now: court.gameTime())
+            XCTAssertEqual(drawn?.y ?? -1, p.y, accuracy: 0.0001, "height included, step \(step)")
         }
-        // dt is clamped to 0.035 s after a long gap and to 0.005 s after a tiny one.
-        AFakeClock.advance(byNanos: 500_000_000)
-        court.updateLooseBall(now: court.gameTime())
-        assertPoint(court.ballSourceX, court.ballSourceY, 0x447a4546, 0x443bc876, "clamped long dt")
-        assertPoint(court.looseVxSource, court.looseVySource, 0x42372ffd, 0xc3496e9b, "clamped long dt velocity")
-        AFakeClock.advance(byNanos: 1_000_000)
-        court.updateLooseBall(now: court.gameTime())
-        assertPoint(court.ballSourceX, court.ballSourceY, 0x447a53ee, 0x443b8928, "clamped short dt")
-        assertPoint(court.looseVxSource, court.looseVySource, 0x4234708d, 0xc345d501, "clamped short dt velocity")
+        // Every floor contact passed so far was played (and counted once).
+        let t = court.looseElapsedS(now: court.gameTime())
+        XCTAssertEqual(court.looseContactsPlayed, expected.contacts.filter { $0.timeS <= t }.count)
+        // The world point is drawn spinning (rolled distance over the radius) and on the rebound path.
+        XCTAssertNotEqual(court.looseSpinDegrees(), 0)
     }
 
-    func testLooseBallLeavingTheSideIsADeadBall() {
+    func testALooseBallThatBouncesBeyondTheCourtIsADeadBall() {
         let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
+        let listener = DeadBallListener()
+        court.setListener(listener: listener)
         place(court, "H0", 1359, 805); place(court, "H1", 1359, 700); place(court, "O0", 1300, 805); place(court, "O1", 1300, 700)
-        court.startLooseBallSource(sourceX: 60, sourceY: 500, vxSource: -3000, vySource: 0)
+        court.possession = .HUMAN
+        court.premiumFlightBall = CourtPoint(x: 0, y: 1.0, z: 0)
+        court.startLooseBallSource(sourceX: 60, sourceY: 500, vxSource: -1500, vySource: 0)   // 21 m/s to the left
         var steps = 0
-        while court.looseBall && steps < 20 {
-            court.looseLastNanos = 0
+        while court.looseBall && steps < 40 {
+            AndroidKitTestLoop.advance(millis: 50)
             court.updateLooseBall(now: court.gameTime())
             steps += 1
         }
-        XCTAssertEqual(steps, 3)
+        XCTAssertLessThan(steps, 40)
         XCTAssertFalse(court.looseBall)
         XCTAssertFalse(court.ballVisible)
-        assertBits(court.ballSourceX, 0xc2a3b39e, "x past -45")
+        XCTAssertNil(court.loosePath)
+        XCTAssertEqual(listener.deadBalls, [.OPPONENT], "the other team's ball")
     }
 
-    func testNearestActorWithin72ClaimsTheLooseBallAsARebound() {
+    func testTheNearestPlayerWhoseHandsReachTheLooseBallTakesItAsARebound() {
         let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
-        place(court, "H0", 309, 255); place(court, "H1", 309, 400); place(court, "O0", 900, 520); place(court, "O1", 1359, 330)
+        place(court, "H0", 309, 255); place(court, "H1", 309, 400); place(court, "O0", 900, 470); place(court, "O1", 1359, 330)
+        court.premiumFlightBall = TripleShotWorldCoordinates.team(sourceX: 900, sourceY: 450, lift: 1.0)
         court.startLooseBallSource(sourceX: 900, sourceY: 450, vxSource: 0, vySource: 0)
-        court.updateLooseBall(now: court.gameTime())
+        court.updateLooseBall(now: court.gameTime())          // 1 m up, 0.68 m away: within the hands' reach
         XCTAssertFalse(court.looseBall)
+        XCTAssertNil(court.loosePath)
         XCTAssertEqual(court.currentBallHandler()?.id, "O0")
         XCTAssertEqual(court.possession, .OPPONENT)
         XCTAssertEqual(actor(court, "O0").lastReboundClaimAt, court.gameTime())
@@ -352,11 +381,29 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertEqual(actor(court, "O0").facing, Facing.FRONT, "opponents face their attacking (bottom) hoop")
     }
 
+    func testAMissedShotTouchesTheBasketAndReboundsWithItsOwnRandomNumbers() {
+        let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
+        let hoop = court.attackingHoop(team: .HUMAN)
+        let from = TripleShotWorldCoordinates.team(sourceX: 834, sourceY: 560, lift: 2.4)
+        court.random = KotlinRandom(seed: 3)
+        let plan = court.planMissRebound(hoop: hoop, from: from, flightMs: 1100, finish: .JUMP_SHOT)
+        XCTAssertEqual(court.random.nextInt(), nextIntAfter(seed: 3, draws: 0), "the rebound never draws from the shot rolls")
+        // The planned touch is on the basket the shot was aimed at.
+        let basket = court.reboundBasket(hoop: hoop)
+        XCTAssertLessThan(abs(plan.contact.z - basket.rim.z), 1.5)
+        XCTAssertEqual(basket.rim.y, TripleShotWorldCoordinates.RIM_HEIGHT)
+        XCTAssertEqual(basket.towardCourtZ, basket.rim.z > 0 ? -1 : 1)
+        // startMissRebound with the plan makes it the loose ball's path.
+        court.startMissRebound(plan: plan, hoop: hoop, flightMs: 1100, gravityArc: true)
+        XCTAssertTrue(court.looseBall)
+        XCTAssertTrue(court.loosePath === plan.path)
+    }
+
     // MARK: - Defense (spec 12 §4.6)
 
     func testHelpDefenderScoreUsesTheKotlinParseOfTheIfElse() {
         // Kotlin: `assignmentThreat * if (stat) 54f else 44f - distance * 0.035f` multiplies the threat by
-        // (44 - distance * 0.035): H2 scores 23.856194 and wins; the spec's reading would pick H1 (16.17 > 9.62).
+        // (44 - distance * 0.035): H2 wins (f5bc7f9: 23.032654 against H1's 18.11893).
         let court = makeCourt([MAYA, MAYA, MAYA], [MAYA, MAYA, MAYA])
         court.possession = .OPPONENT
         actor(court, "O0").hasBall = true
@@ -365,8 +412,9 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.defensiveAssignments["H0"] = "O0"
         court.defensiveAssignments["H1"] = "O1"
         court.defensiveAssignments["H2"] = "O2"
-        assertBits(court.aiShotQuality(actor: actor(court, "O1")), 0x3f621965, "threat O1")
-        assertBits(court.aiShotQuality(actor: actor(court, "O2")), 0x3f621965, "threat O2")
+        // f5bc7f9: the painted line is not symmetric: O1 (left) is 0.52 m past it, O2 (right) 0.12 m inside it.
+        assertBits(court.aiShotQuality(actor: actor(court, "O1")), 0x3f61cdfe, "threat O1 (0.88204944, f5bc7f9)")
+        assertBits(court.aiShotQuality(actor: actor(court, "O2")), 0x3f67e281, "threat O2 (0.9057999, f5bc7f9)")
         let helper = court.chooseHelpDefender(assignments: court.assignmentActors(), handler: actor(court, "O0"),
                                               now: court.gameTime())
         XCTAssertEqual(helper, "H2")
@@ -386,7 +434,8 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.defensiveAssignments["O1"] = "H1"
         court.defensiveAssignments["O2"] = "H2"
         XCTAssertEqual(court.handlerIdleMs(handler: h0, now: now), 5000)
-        // Equal scores (no distance term for a stationary double team): the first maximum in map order wins.
+        // No distance term for a stationary double team; f5bc7f9: H1 (left) is a slightly smaller threat than H2
+        // (0.19048 against 0.19820, both far past the painted line), so O1 wins.
         XCTAssertEqual(court.chooseHelpDefender(assignments: court.assignmentActors(), handler: h0, now: now), "O1")
         XCTAssertNil(court.chooseHelpDefender(assignments: court.assignmentActors(), handler: nil, now: now))
     }
@@ -456,7 +505,7 @@ final class TeamCourtPart2Tests: XCTestCase {
         let o1 = actor(court, "O1")
         court.moveAiToward(actor: h1, tx: 700, ty: 400, speedScale: 0.9)
         court.moveAiToward(actor: o1, tx: 1100, ty: 320, speedScale: 1.5)
-        assertBits(o1.travelScale, 0x3faccccd, "travelScale clamped to 1.35")
+        assertBits(o1.travelScale, 0x3f800000, "travelScale clamped to full speed (1.0, f5bc7f9)")
         court.movementAt = 0
         court.advancePlannedMovement(now: now)   // first call: dt = TEAM_FRAME_MS / 1000
         XCTAssertEqual(court.movementAt, now)
@@ -466,14 +515,15 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertEqual(h1.facing, Facing.SIDE)
         XCTAssertFalse(h1.mirror)
         XCTAssertEqual(h1.lastMeaningfulMovementAt, now)
-        assertPoint(o1.x, o1.y, 0x449443fd, 0x43976335, "O1 after dt 0.032")
+        assertPoint(o1.x, o1.y, 0x4494b71a, 0x4397071e, "O1 after dt 0.032 (f5bc7f9)")
         XCTAssertEqual(o1.facing, Facing.SIDE)
         XCTAssertTrue(o1.mirror, "mirror follows a left step larger than 1.4")
         XCTAssertEqual(actor(court, "H0").x, 400, "the controlled human is never moved by the AI")
         court.advancePlannedMovement(now: now + 40)   // dt = 0.04
         assertPoint(h1.x, h1.y, 0x441833d5, 0x43f59856, "H1 after dt 0.04")
         assertPoint(h1.vx, h1.vy, 0x409c9e80, 0xc09c9ec0, "H1 second step")
-        assertPoint(o1.x, o1.y, 0x449218f9, 0x43991f38, "O1 after dt 0.04")
+        assertPoint(o1.x, o1.y, 0x44931bfb, 0x43985004, "O1 after dt 0.04 (f5bc7f9)")
+        XCTAssertGreaterThan(o1.recentMaxMps, 0, "the run is logged for the speed rule")
     }
 
     // MARK: - Rebounds (spec 12 §4.8)
@@ -489,10 +539,10 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.updateShotReboundAnticipation(now: court.gameTime())
         let expected: [(String, UInt32, UInt32, UInt32)] = [
             ("H1", 0x441d4000, 0x44094000, 0x3f1eb852),  // outlet (629, 549) at 0.62
-            ("H2", 0x44440000, 0x43b30000, 0x3f85590c),  // crash rank 0 (784, 358)
+            ("H2", 0x44440000, 0x43b30000, 0x3f800000),  // crash rank 0 (784, 358); 1.0417 capped at 1 (f5bc7f9)
             ("O0", 0x4481e000, 0x44094000, 0x3f1eb852),  // outlet (1039, 549)
-            ("O1", 0x44640000, 0x43bf0000, 0x3f85590c),  // crash rank 1 (912, 382)
-            ("O2", 0x44440000, 0x43b30000, 0x3f85590c),  // crash rank 0 (784, 358)
+            ("O1", 0x44640000, 0x43bf0000, 0x3f800000),  // crash rank 1 (912, 382)
+            ("O2", 0x44440000, 0x43b30000, 0x3f800000),  // crash rank 0 (784, 358)
         ]
         for (id, tx, ty, travel) in expected {
             let a = actor(court, id)
@@ -513,15 +563,27 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.ballSourceY = 650
         place(court, "H0", 834, 300); place(court, "H1", 600, 640); place(court, "H2", 1000, 700)
         place(court, "O0", 834, 500); place(court, "O1", 700, 690); place(court, "O2", 980, 620)
+        // 69f01a4: no rebound path, no chase.
         court.updateAiLooseBallChase(now: court.gameTime())
-        let expected: [(String, UInt32, UInt32, UInt32)] = [
-            ("H1", 0x44610000, 0x44228000, 0x3f974492),  // chase the ball (900, 650)
-            ("H2", 0x44610000, 0x44228000, 0x3f974492),
+        XCTAssertEqual(actor(court, "H1").travelScale, 0)
+        // A ball lying at (900, 650): every chaser runs to it, the outlets spread as before.
+        let lying = TripleShotWorldCoordinates.team(sourceX: 900, sourceY: 650, lift: ReboundPhysics.BALL_RADIUS)
+        court.loosePath = ReboundPhysics.simulate(start: ReboundPhysics.Vec3(x: lying.x, y: lying.y, z: lying.z),
+                                                  velocity: ReboundPhysics.Vec3(x: 0, y: 0, z: 0), basket: nil)
+        court.looseStartedAt = court.gameTime()
+        court.updateAiLooseBallChase(now: court.gameTime())
+        for id in ["H1", "H2", "O2"] {
+            let a = actor(court, id)
+            XCTAssertEqual(a.targetX, 900, accuracy: 0.05, "loose target \(id)")
+            XCTAssertEqual(a.targetY, 650, accuracy: 0.05, "loose target \(id)")
+            assertBits(a.travelScale, 0x3f800000, "loose speed \(id): 1.18 capped at 1 (f5bc7f9)")
+            XCTAssertEqual(a.jumpUntil, 0, "a ball on the floor is not jumped for (\(id))")
+        }
+        let outlets: [(String, UInt32, UInt32, UInt32)] = [
             ("O0", 0x4483c000, 0x43f90000, 0x3f147ae1),  // outlet (1054, 498) at 0.58
             ("O1", 0x44198000, 0x43f90000, 0x3f147ae1),  // outlet (614, 498)
-            ("O2", 0x44610000, 0x44228000, 0x3f974492),
         ]
-        for (id, tx, ty, travel) in expected {
+        for (id, tx, ty, travel) in outlets {
             let a = actor(court, id)
             assertPoint(a.targetX, a.targetY, tx, ty, "loose target \(id)")
             assertBits(a.travelScale, travel, "loose speed \(id)")
@@ -551,7 +613,7 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.updateOffBallOffense(actor: actor(court, "H1"), handler: actor(court, "H0"), now: now)
         court.updateOffBallOffense(actor: actor(court, "H2"), handler: actor(court, "H0"), now: now)
         assertPoint(actor(court, "H1").targetX, actor(court, "H1").targetY, 0x443e8000, 0x43bf0000, "WING cut (762, 382)")
-        assertBits(actor(court, "H1").travelScale, 0x3f828f5c, "cut speed 1.02")
+        assertBits(actor(court, "H1").travelScale, 0x3f800000, "cut speed 1.02 capped at 1 (f5bc7f9)")
         assertPoint(actor(court, "H2").targetX, actor(court, "H2").targetY, 0x44628000, 0x43b30000, "INTERIOR cut (906, 358)")
 
         let opponents = makeCourt([MAYA, MAYA], [MAYA, MAYA])
@@ -578,10 +640,12 @@ final class TeamCourtPart2Tests: XCTestCase {
     /// BasketballMoves and roster (woman_dark defense 66 -> chance 0.884; coach_67 roll probability 0.58174):
     /// seed 2 = success, freeze 117, no roll; seed 6 = success, freeze 260, roll; seed 10 = failed screen, roll.
     func testScreenPlantsForTheFullDelayThenDrawsTheScreenAndTheRoll() {
-        // seed, screen succeeded, freeze draw, roll cut started, cutUntil - t0 after the delayed cut
-        let cases: [(Int64, Bool, Int64, Bool, Int64)] = [(2, true, 117, false, 0), (6, true, 260, true, 2141),
-                                                          (10, false, 0, true, 2141)]
-        for (seed, success, freeze, rolled, cut) in cases {
+        // seed, screen succeeded, freeze draw, roll cut started, cutUntil - t0 after the delayed cut, the roll goes
+        // up for an alley-oop (69f01a4: its draw below the 0.34 teammate chance)
+        let cases: [(Int64, Bool, Int64, Bool, Int64, Bool)] = [(2, true, 117, false, 0, false),
+                                                                (6, true, 260, true, 2141, true),
+                                                                (10, false, 0, true, 2141, false)]
+        for (seed, success, freeze, rolled, cut, alley) in cases {
             let court = makeCourt([MAYA, "coach_67", MAYA], [MAYA, MAYA, MAYA])
             court.random = KotlinRandom(seed: seed)
             court.possession = .HUMAN
@@ -614,8 +678,19 @@ final class TeamCourtPart2Tests: XCTestCase {
                            "seed \(seed): screen, freeze (on success) and roll draws")
             AndroidKitTestLoop.advance(millis: 650)
             if rolled {
-                XCTAssertEqual(h1.cutUntil - t0, cut, "seed \(seed): the screener rolls")
                 XCTAssertEqual(h1.screenHoldUntil, 0, "beginCut clears the hold")
+                if alley {
+                    // The cutter goes up: its run to the rim and the jump keep the cut on until the landing.
+                    XCTAssertEqual(court.alleyRunId, "H1", "seed \(seed)")
+                    let run = h1.shot
+                    XCTAssertEqual(run?.alleyOop, true)
+                    XCTAssertEqual(h1.cutUntil, max(t0 + cut, run?.landAt ?? 0), "seed \(seed): the run ends at the landing")
+                    XCTAssertEqual(h1.travelScale, 0)
+                } else {
+                    XCTAssertNil(court.alleyRunId, "seed \(seed)")
+                    XCTAssertNil(h1.shot)
+                    XCTAssertEqual(h1.cutUntil - t0, cut, "seed \(seed): the screener rolls")
+                }
             } else {
                 XCTAssertEqual(h1.cutUntil, 0, "seed \(seed): no roll")
                 XCTAssertEqual(h1.screenHoldUntil - t0, 830)
@@ -626,11 +701,14 @@ final class TeamCourtPart2Tests: XCTestCase {
     // MARK: - Jumps (spec 12 §4.14)
 
     func testJumpHeightsDurationsAndDefensiveReset() {
-        let golden: [Int: (UInt32, UInt32, UInt32, UInt32, UInt32)] = [
-            // contested, uncontested, updateJump at t = .5, at 100 ms, boosted at 200 ms
-            1: (0x4283cbc6, 0x425cea4a, 0x427f851f, 0x41ed7dfd, 0x427716e1),   // 65.898 / 55.2288 / 63.88 dp
-            2: (0x4303cbc6, 0x42dcea4a, 0x42ff851f, 0x426d7dfd, 0x42f716e1),
-            3: (0x4345b1a9, 0x4325afb8, 0x433fa3d7, 0x42b21e7e, 0x43395129),
+        // f5bc7f9 (82eb337): the height follows one gravity for the air time (g * T^2 / 8 at the top), in metres
+        // (liftM); jumpPx is the old 2D height of the same lift (liftM / 0.012 m per dp). Boost no longer changes it.
+        // (liftM at 325 / 100 / 200 ms of a 650 ms jump, then jumpPx at each for densities 1, 2, 3), f5bc7f9.
+        let lifts: [UInt32] = [0x3f047ef9, 0x3e89fbe7, 0x3ee1cac0]   // 0.51756245 / 0.2695 / 0.44099998 m
+        let golden: [Int: [UInt32]] = [
+            1: [0x422c8554, 0x41b3aaaa, 0x42130000],
+            2: [0x42ac8554, 0x4233aaaa, 0x42930000],
+            3: [0x430163ff, 0x4286c000, 0x42dc8000],
         ]
         guard let g = golden[Int(density)] else {
             XCTFail("no golden for density \(density)")
@@ -642,24 +720,28 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.beginActorJump(actor: h0, contested: true)
         XCTAssertEqual(h0.jumpStarted, now)
         XCTAssertEqual(h0.jumpUntil - h0.jumpStarted, 650)
-        assertBits(h0.jumpPx, g.0, "contested initial jump")
+        XCTAssertEqual(h0.jumpAirMs, 650)
+        XCTAssertEqual(h0.jumpPx, 0, "the height comes from updateJump")
         let o1 = actor(court, "O1")
         court.beginActorJump(actor: o1, contested: false)
-        XCTAssertEqual(o1.jumpUntil - o1.jumpStarted, 520)
-        assertBits(o1.jumpPx, g.1, "uncontested initial jump")
+        XCTAssertEqual(o1.jumpUntil - o1.jumpStarted, 560)
         court.beginActorJump(actor: actor(court, "H1"), contested: false)
-        XCTAssertEqual(actor(court, "H1").jumpUntil - actor(court, "H1").jumpStarted, 820, "kyra")
+        XCTAssertEqual(actor(court, "H1").jumpUntil - actor(court, "H1").jumpStarted, 760, "kyra")
         court.beginActorJump(actor: actor(court, "O0"), contested: true)
-        XCTAssertEqual(actor(court, "O0").jumpUntil - actor(court, "O0").jumpStarted, 820, "zephyr")
+        XCTAssertEqual(actor(court, "O0").jumpUntil - actor(court, "O0").jumpStarted, 760, "zephyr")
         court.updateJump(actor: h0, now: h0.jumpStarted + 325)
-        assertBits(h0.jumpPx, g.2, "sine peak")
+        assertBits(h0.liftM, lifts[0], "top of the jump (liftM)")
+        assertBits(h0.jumpPx, g[0], "top of the jump (jumpPx)")
         court.updateJump(actor: h0, now: h0.jumpStarted + 100)
-        assertBits(h0.jumpPx, g.3, "sine at 100 ms")
+        assertBits(h0.liftM, lifts[1], "at 100 ms (liftM)")
+        assertBits(h0.jumpPx, g[1], "at 100 ms (jumpPx)")
         h0.boost01 = 0.35
         court.updateJump(actor: h0, now: h0.jumpStarted + 200)
-        assertBits(h0.jumpPx, g.4, "boosted sine at 200 ms")
+        assertBits(h0.liftM, lifts[2], "at 200 ms, boost ignored (liftM)")
+        assertBits(h0.jumpPx, g[2], "at 200 ms (jumpPx)")
         court.updateJump(actor: h0, now: h0.jumpUntil)
         XCTAssertEqual(h0.jumpPx, 0)
+        XCTAssertEqual(h0.liftM, 0)
 
         // Defensive jump: pose, lock = jumpUntil, reset posted at jumpUntil - started + 20 on the game clock.
         court.beginDefensiveJump(actor: o1, motion: .BLOCK)
@@ -756,6 +838,42 @@ final class TeamCourtPart2Tests: XCTestCase {
         place(court, "H0", 800, 500); place(court, "O0", 860, 520)
         court.maybeAttemptAiSteal(defender: actor(court, "O0"), handler: h0, now: now)
         XCTAssertEqual(court.random.nextInt(), nextIntAfter(seed: 7, draws: 0))
+        XCTAssertEqual(actor(court, "O0").motion, Motion.IDLE)
+    }
+
+    func testNoComputerStealInTheFirstSecondsOfAHumanPossessionOrOnAShooter() {
+        // f5bc7f9: DefenseTuning.CHECK_BALL_GRACE_MS (1.2 s) after a human possession starts nobody reaches in, at any
+        // level; a shooter already in the air is never stripped. Same reach and retry as the retry-gate test above.
+        for (sinceStart, commits) in [(Int64(1199), false), (1200, true)] {
+            let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
+            court.random = KotlinRandom(seed: 7)
+            let now = court.gameTime()
+            court.possessionStartedAt = now - sinceStart
+            let h0 = actor(court, "H0")
+            h0.hasBall = true
+            h0.possessionReceivedAt = now - 5000
+            h0.lastMeaningfulMovementAt = now - 5000
+            place(court, "H0", 800, 500); place(court, "O0", 860, 520)
+            let o0 = actor(court, "O0")
+            o0.lastStealAttempt = now - 980
+            court.maybeAttemptAiSteal(defender: o0, handler: h0, now: now)
+            XCTAssertEqual(court.random.nextInt(), nextIntAfter(seed: 7, draws: commits ? 1 : 0), "\(sinceStart) ms")
+            XCTAssertEqual(o0.motion, commits ? Motion.STEAL : Motion.IDLE, "\(sinceStart) ms")
+        }
+        let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
+        court.random = KotlinRandom(seed: 7)
+        let now = court.gameTime()
+        let h0 = actor(court, "H0")
+        h0.hasBall = true
+        h0.possessionReceivedAt = now - 5000
+        h0.lastMeaningfulMovementAt = now - 5000
+        place(court, "H0", 800, 500); place(court, "O0", 860, 520)
+        actor(court, "O0").lastStealAttempt = now - 980
+        h0.shot = Court.ShotMotion(plan: TeamShotPlanner.Plan(finish: .JUMP_SHOT), startedAt: now, startX: 800,
+                                   startY: 500, takeOffX: 800, takeOffY: 500, landX: 800, landY: 500, approachMs: 0,
+                                   gatherMs: 120, airMs: 600, timed: true, basePercent: -1, zoneRating: 83)
+        court.maybeAttemptAiSteal(defender: actor(court, "O0"), handler: h0, now: now)
+        XCTAssertEqual(court.random.nextInt(), nextIntAfter(seed: 7, draws: 0), "a shooter in the air: no reach")
         XCTAssertEqual(actor(court, "O0").motion, Motion.IDLE)
     }
 
@@ -889,5 +1007,26 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertEqual(Court.STEAL_TRANSFER_DELAY_MS, 150)
         XCTAssertEqual(Court.TEAM_FULL_COURT_STYLE_IDS, ["sunset_pulse", "sunset_cove", "neon_tide", "neon_falls"])
         XCTAssertEqual(Court.FULL_COURT_STYLE_ID, "sunset_pulse")
+        // f5bc7f9
+        XCTAssertEqual(Court.SHOT_HOLD_DELAY_MS, 170)
+        XCTAssertEqual(Court.SHOT_CLOCK_MS, 24_000)
+        XCTAssertEqual(Court.WORLD_METRES_PER_DP, 0.012)
+        XCTAssertEqual(Court.AI_CLOSE_FINISH_M, 2.6)
+        XCTAssertEqual(Court.AI_OUT_OF_RANGE_DRIVE_MS, 5000)
+        XCTAssertEqual(Court.DUNK_HAND_IN_FRONT_M, 0.18)
+        XCTAssertEqual(Court.DUNK_HAND_ABOVE_RIM_M, 0.05)
+        XCTAssertEqual(Court.DUNK_MIN_LIFT_M, 0.55)
+        XCTAssertEqual(Court.DUNK_MAX_LIFT_M, 1.25)
+        XCTAssertEqual(Court.ALLEY_OOP_GLIDE_M, 1.0)
+        // 69f01a4 (ALLEY_OOP_MIN_MS / ALLEY_OOP_MAX_MS and SOURCE_BALL_GRAVITY are gone)
+        XCTAssertEqual(Court.KNOCKED_BALL_POP_MPS, 1.2)
+        XCTAssertEqual(Court.REBOUND_SEED_SALT, 0x5EB0D0)
+        XCTAssertEqual(Court.REBOUND_JUMP_MS, 650)
+        XCTAssertEqual(Court.BODY_HEIGHT_M, 1.85)
+        XCTAssertEqual(Court.BODY_HALF_WIDTH_M, 0.30)
+        XCTAssertEqual(Court.HUMAN_LOB_GATHER_MS, 60)
+        XCTAssertEqual(Court.MISSED_PASS_CARRY_MPS, 3.5)
+        XCTAssertEqual(Court.HUMAN_CUT_LOB_MAX_M, 5.2)
+        XCTAssertEqual(Court.HUMAN_LOB_REACTION_MS, 250)
     }
 }

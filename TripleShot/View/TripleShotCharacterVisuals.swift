@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of view/TripleShotCharacterVisuals.kt (Android 6c38131), statement by statement (spec 07 §3.1, §4.1).
+// Port of view/TripleShotCharacterVisuals.kt (Android f5bc7f9), statement by statement (spec 07 §3.1, §4.1).
 // Drawable ids are their Android resource names (R.drawable.x is a String). `ballForegroundRect01` stays an
 // android.graphics.RectF (ARectF: left, top, right, bottom). The Kotlin data classes become structs; their
 // synthesized `==`/hash differ from Kotlin's data-class equality (Float.compare) only for NaN and -0.0, which no
@@ -584,9 +584,12 @@ enum TripleShotCharacterVisualCatalog {
             release: CharacterSpriteFrame(resId: R.drawable.nova_release_front, anchorX01: 0.50)
         ),
         steal: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.nova_steal_back, anchorX01: 0.50, targetHeightDp: 178),
-            side: CharacterSpriteFrame(resId: R.drawable.nova_steal_side, anchorX01: 0.50, targetHeightDp: 153),
-            front: CharacterSpriteFrame(resId: R.drawable.nova_steal_front, anchorX01: 0.50, anchorY01: 1.11, targetHeightDp: 110)
+            // Mia's steal pictures are 900 px wide and drawn at other body scales than Maya's crops, whose heights
+            // these once copied: the front reach was a third smaller than Mia standing, the back one 40% bigger.
+            // Heights chosen so her head, shorts and shoes match her standing size (owner's video, 2026-11-30).
+            back: CharacterSpriteFrame(resId: R.drawable.nova_steal_back, anchorX01: 0.50, targetHeightDp: 130),
+            side: CharacterSpriteFrame(resId: R.drawable.nova_steal_side, anchorX01: 0.50, targetHeightDp: 136),
+            front: CharacterSpriteFrame(resId: R.drawable.nova_steal_front, anchorX01: 0.50, targetHeightDp: 158)
         ),
         block: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.nova_block_back, anchorX01: 0.50, targetHeightDp: 203),
@@ -889,9 +892,10 @@ enum TripleShotCharacterVisualCatalog {
             release: CharacterSpriteFrame(resId: R.drawable.zephyr_front_throw, anchorX01: 0.50)
         ),
         steal: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.zephyr_steal_back, anchorX01: 0.50, targetHeightDp: 178),
-            side: CharacterSpriteFrame(resId: R.drawable.zephyr_steal_side, anchorX01: 0.50, targetHeightDp: 153),
-            front: CharacterSpriteFrame(resId: R.drawable.zephyr_steal_front, anchorX01: 0.50, anchorY01: 1.11, targetHeightDp: 110)
+            // Same copied-heights problem as Mia: matched to Comet's standing head and shoe size.
+            back: CharacterSpriteFrame(resId: R.drawable.zephyr_steal_back, anchorX01: 0.50, targetHeightDp: 190),
+            side: CharacterSpriteFrame(resId: R.drawable.zephyr_steal_side, anchorX01: 0.50, targetHeightDp: 175),
+            front: CharacterSpriteFrame(resId: R.drawable.zephyr_steal_front, anchorX01: 0.50, targetHeightDp: 190)
         ),
         block: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.zephyr_block_back, anchorX01: 0.50, targetHeightDp: 203),
@@ -997,7 +1001,8 @@ enum TripleShotCharacterVisualCatalog {
         steal: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.flare_steal_back, anchorX01: 0.50, targetHeightDp: 178),
             side: CharacterSpriteFrame(resId: R.drawable.flare_steal_side, anchorX01: 0.50, targetHeightDp: 153),
-            front: CharacterSpriteFrame(resId: R.drawable.flare_steal_front, anchorX01: 0.50, anchorY01: 1.11, targetHeightDp: 110)
+            // The copied front height drew Flare's front reach a third smaller than Flare standing.
+            front: CharacterSpriteFrame(resId: R.drawable.flare_steal_front, anchorX01: 0.50, targetHeightDp: 165)
         ),
         block: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.flare_block_back, anchorX01: 0.50, targetHeightDp: 203),

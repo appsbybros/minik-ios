@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_angular_001" level="1">
+    <prompt lang="he">מה זה Angular?</prompt>
+    <answer correct="false">מנוע מסד נתונים ששומר מידע של אפליקציות אינטרנט</answer>
+    <answer correct="false">פריימוורק CSS לפריסה רספונסיבית של דפים</answer>
+    <answer correct="true">פריימוורק TypeScript לבניית אפליקציות אינטרנט</answer>
+    <answer correct="false">סביבת הרצה ל-JavaScript בשרת, כמו Node.js</answer>
+    <explanation lang="he">Angular הוא פריימוורק לבניית אפליקציות אינטרנט שמבוסס על TypeScript, וכולל קומפוננטות, ניתוב, טפסים וכלי HTTP מובנים.</explanation>
+  </question>
+  <question id="prog_angular_002" level="1">
+    <prompt lang="he">איזו חברה מובילה את הפיתוח של Angular?</prompt>
+    <answer correct="false">Meta</answer>
+    <answer correct="true">Google</answer>
+    <answer correct="false">Microsoft</answer>
+    <answer correct="false">Mozilla</answer>
+    <explanation lang="he">את Angular מפתח צוות ב-Google, יחד עם קהילת הקוד הפתוח.</explanation>
+  </question>
+  <question id="prog_angular_003" level="1">
+    <prompt lang="he">באיזו שפה כותבים אפליקציות Angular?</prompt>
+    <answer correct="true">TypeScript</answer>
+    <answer correct="false">Python</answer>
+    <answer correct="false">Dart</answer>
+    <answer correct="false">Kotlin</answer>
+    <explanation lang="he">Angular כתוב ב-TypeScript, ופרויקטים חדשים משתמשים בה לקומפוננטות, לשירותים ולשאר הקוד.</explanation>
+  </question>
+  <question id="prog_angular_004" level="1">
+    <prompt lang="he">איזו פקודה יוצרת פרויקט Angular חדש?</prompt>
+    <answer correct="false">ng start my-app</answer>
+    <answer correct="false">ng create-project my-app</answer>
+    <answer correct="false">ng init my-app</answer>
+    <answer correct="true">ng new my-app</answer>
+    <explanation lang="he">ng new יוצר workspace עם אפליקציה ראשונית, מתקין חבילות ומגדיר בנייה, בדיקות והרצה.</explanation>
+  </question>
+  <question id="prog_angular_005" level="1">
+    <prompt lang="he">איזו פקודה מריצה את האפליקציה בשרת פיתוח מקומי?</prompt>
+    <answer correct="false">ng run-dev</answer>
+    <answer correct="true">ng serve</answer>
+    <answer correct="false">ng launch</answer>
+    <answer correct="false">ng host</answer>
+    <explanation lang="he">ng serve בונה את האפליקציה בזיכרון, מגיש אותה מקומית ומרענן את הדפדפן כשקבצים משתנים.</explanation>
+  </question>
+  <question id="prog_angular_006" level="1">
+    <prompt lang="he">באיזו כתובת ng serve מגיש את האפליקציה כברירת מחדל?</prompt>
+    <answer correct="false">http://localhost:3000</answer>
+    <answer correct="false">http://localhost:8080</answer>
+    <answer correct="true">http://localhost:4200</answer>
+    <answer correct="false">http://localhost:5173</answer>
+    <explanation lang="he">שרת הפיתוח מאזין כברירת מחדל לפורט 4200, ואפשר לשנות זאת עם האפשרות --port.</explanation>
+  </question>
+  <question id="prog_angular_007" level="1">
+    <prompt lang="he">מה עושה ng generate component header?</prompt>
+    <answer correct="true">יוצר את הקבצים של קומפוננטת header חדשה</answer>
+    <answer correct="false">מוריד header מהאתר של Angular</answer>
+    <answer correct="false">משנה את שם האפליקציה כולה ל-header</answer>
+    <answer correct="false">מוסיף אוטומטית header לכל הדפים באפליקציה</answer>
+    <explanation lang="he">ה-CLI יוצר את המחלקה, התבנית, העיצוב וקובץ הבדיקה של הקומפוננטה. הקיצור הוא ng g c header.</explanation>
+  </question>
+  <question id="prog_angular_008" level="1">
+    <prompt lang="he">מה עושה ng build?</prompt>
+    <answer correct="false">מפעיל את האפליקציה על שרת ציבורי</answer>
+    <answer correct="true">מהדר את האפליקציה לקבצים מוכנים לפריסה</answer>
+    <answer correct="false">מוחק מהפרויקט את כל הקומפוננטות שלא בשימוש</answer>
+    <answer correct="false">משדרג את Angular לגרסה האחרונה</answer>
+    <explanation lang="he">ng build מהדר וממטב את האפליקציה וכותב את התוצרים לתיקייה dist. כברירת מחדל הוא משתמש בתצורת production.</explanation>
+  </question>
+  <question id="prog_angular_009" level="1">
+    <prompt lang="he">איזה דקורטור הופך מחלקה לקומפוננטה של Angular?</prompt>
+    <answer correct="false">@Injectable</answer>
+    <answer correct="false">@Directive</answer>
+    <answer correct="false">@Pipe</answer>
+    <answer correct="true">@Component</answer>
+    <explanation lang="he">@Component נותן למחלקה selector ותבנית, וכך Angular יכול להציג אותה כחלק מהממשק.</explanation>
+  </question>
+  <question id="prog_angular_010" level="1">
+    <prompt lang="he">לקומפוננטה יש selector: 'app-header'. איך משתמשים בה בתבנית?</prompt>
+    <answer correct="true">&lt;app-header /&gt;</answer>
+    <answer correct="false">{{ app-header }}</answer>
+    <answer correct="false">&lt;component name="app-header"&gt;</answer>
+    <answer correct="false">@app-header()</answer>
+    <explanation lang="he">ה-selector הוא שם התגית. Angular מציג את הקומפוננטה בכל מקום שבו &lt;app-header /&gt; מופיע בתבנית.</explanation>
+  </question>
+  <question id="prog_angular_011" level="1">
+    <prompt lang="he">איזה תחביר מציג ערך של שדה בקומפוננטה כטקסט בתבנית?</prompt>
+    <answer correct="false">[title]</answer>
+    <answer correct="false">(title)</answer>
+    <answer correct="true">{{ title }}</answer>
+    <answer correct="false">#title</answer>
+    <explanation lang="he">סוגריים מסולסלים כפולים הם interpolation. Angular מחשב את הביטוי ומכניס את התוצאה כטקסט.</explanation>
+  </question>
+  <question id="prog_angular_012" level="1">
+    <prompt lang="he">מה עושה &lt;img [src]="photoUrl"&gt;?</prompt>
+    <answer correct="false">קובע ל-src את הטקסט המילולי photoUrl</answer>
+    <answer correct="true">קושר את המאפיין src לערך של photoUrl</answer>
+    <answer correct="false">מאזין לאירוע בשם src על התמונה</answer>
+    <answer correct="false">יוצר משתנה תבנית בשם src</answer>
+    <explanation lang="he">סוגריים מרובעים הם property binding. Angular מחשב את photoUrl ושומר את ה-src של האלמנט מעודכן לפיו.</explanation>
+  </question>
+  <question id="prog_angular_013" level="1">
+    <prompt lang="he">איזה תחביר מריץ את save() כשלוחצים על כפתור?</prompt>
+    <answer correct="false">&lt;button [click]="save()"&gt;</answer>
+    <answer correct="false">&lt;button {click}="save()"&gt;</answer>
+    <answer correct="false">&lt;button #click="save()"&gt;</answer>
+    <answer correct="true">&lt;button (click)="save()"&gt;</answer>
+    <explanation lang="he">סוגריים עגולים הם event binding. Angular מאזין לאירוע click ומריץ את הפקודה בכל פעם שהוא קורה.</explanation>
+  </question>
+  <question id="prog_angular_014" level="1">
+    <prompt lang="he">לאיזה סוג קישור [(ngModel)]="name" הוא דוגמה?</prompt>
+    <answer correct="true">קישור דו-כיווני</answer>
+    <answer correct="false">קישור חד-פעמי</answer>
+    <answer correct="false">קישור ל-attribute</answer>
+    <answer correct="false">קישור לעיצוב</answer>
+    <explanation lang="he">התחביר [( )], "בננה בקופסה", משלב property binding ו-event binding, כך שהמידע זורם לשני הכיוונים.</explanation>
+  </question>
+  <question id="prog_angular_015" level="1">
+    <prompt lang="he">איזה בלוק מובנה מציג תוכן רק כשתנאי מתקיים?</prompt>
+    <answer correct="false">@for</answer>
+    <answer correct="true">@if</answer>
+    <answer correct="false">@defer</answer>
+    <answer correct="false">@let</answer>
+    <explanation lang="he">@if (condition) { ... } מציג את התוכן רק כשהתנאי truthy, ואפשר להוסיף אחריו בלוק @else.</explanation>
+  </question>
+  <question id="prog_angular_016" level="1">
+    <prompt lang="he">איזה בלוק מובנה חוזר על תבנית עבור כל פריט ברשימה?</prompt>
+    <answer correct="false">@switch</answer>
+    <answer correct="false">@if</answer>
+    <answer correct="false">@repeat</answer>
+    <answer correct="true">@for</answer>
+    <explanation lang="he">@for (item of items; track item.id) { ... } מציג את התוכן פעם אחת עבור כל פריט באוסף.</explanation>
+  </question>
+  <question id="prog_angular_017" level="1">
+    <prompt lang="he">מה זה pipe בתבנית של Angular?</prompt>
+    <answer correct="false">ערוץ ששולח מידע מהתבנית לשרת</answer>
+    <answer correct="false">קישור שמחבר בין שני נתיבים</answer>
+    <answer correct="true">פונקציה שמעצבת ערך לתצוגה</answer>
+    <answer correct="false">כלל CSS ששולט בפריסת הדף</answer>
+    <explanation lang="he">pipe משנה ערך בתבנית לפני שהוא מוצג, למשל {{ price | currency }} מציג מספר כסכום כסף.</explanation>
+  </question>
+  <question id="prog_angular_018" level="1">
+    <prompt lang="he">מה מוצג עבור {{ 'angular' | uppercase }}?</prompt>
+    <answer correct="true">ANGULAR</answer>
+    <answer correct="false">Angular</answer>
+    <answer correct="false">angular</answer>
+    <answer correct="false">aNGULAR</answer>
+    <explanation lang="he">ה-pipe המובנה uppercase הופך את כל המחרוזת לאותיות גדולות.</explanation>
+  </question>
+  <question id="prog_angular_019" level="1">
+    <prompt lang="he">מה זה service ב-Angular?</prompt>
+    <answer correct="false">קומפוננטה שאין לה תבנית משלה</answer>
+    <answer correct="false">שרת שמארח את האפליקציה</answer>
+    <answer correct="false">סוג מיוחד של נתיב באפליקציה</answer>
+    <answer correct="true">מחלקה ללוגיקה ולמידע משותפים</answer>
+    <explanation lang="he">שירותים מכילים לוגיקה שחלקים רבים באפליקציה צריכים, כמו טעינת מידע, ו-Angular מזריק אותם היכן שצריך.</explanation>
+  </question>
+  <question id="prog_angular_020" level="1">
+    <prompt lang="he">באיזו פונקציה מקבלים service בתוך קומפוננטה ב-Angular המודרני?</prompt>
+    <answer correct="false">require()</answer>
+    <answer correct="true">inject()</answer>
+    <answer correct="false">import()</answer>
+    <answer correct="false">provide()</answer>
+    <explanation lang="he">private api = inject(ApiService); מבקש ממנגנון ה-dependency injection של Angular מופע של השירות.</explanation>
+  </question>
+  <question id="prog_angular_021" level="1">
+    <prompt lang="he">איזה מאפיין ב-@Component מצביע על קובץ HTML נפרד לתבנית?</prompt>
+    <answer correct="true">templateUrl</answer>
+    <answer correct="false">htmlFile</answer>
+    <answer correct="false">templatePath</answer>
+    <answer correct="false">view</answer>
+    <explanation lang="he">templateUrl: './header.html' טוען את התבנית מקובץ. המאפיין template מכיל במקום זאת HTML ישירות בקוד.</explanation>
+  </question>
+  <question id="prog_angular_022" level="1">
+    <prompt lang="he">מה זה signal ב-Angular?</prompt>
+    <answer correct="false">הודעה שהאפליקציה שולחת לשרת</answer>
+    <answer correct="false">אירוע של הדפדפן, כמו click או keydown</answer>
+    <answer correct="true">ערך שמודיע לקוראים שלו כשהוא משתנה</answer>
+    <answer correct="false">נתיב שנטען רק כשצריך אותו</answer>
+    <explanation lang="he">signal מחזיק ערך ומודיע ל-Angular אילו חלקים באפליקציה קוראים אותו, כדי שיתעדכנו כשהערך משתנה.</explanation>
+  </question>
+  <question id="prog_angular_023" level="1">
+    <prompt lang="he">count = signal(0). איך קוראים את הערך שלו?</prompt>
+    <answer correct="false">count.value</answer>
+    <answer correct="false">count.get</answer>
+    <answer correct="false">count[0]</answer>
+    <answer correct="true">count()</answer>
+    <explanation lang="he">signal הוא פונקציית getter. הקריאה count() מחזירה את הערך הנוכחי, גם בתבניות: {{ count() }}.</explanation>
+  </question>
+  <question id="prog_angular_024" level="1">
+    <prompt lang="he">count = signal(0). איזו שורה קובעת את הערך שלו ל-5?</prompt>
+    <answer correct="false">count = 5</answer>
+    <answer correct="false">count(5)</answer>
+    <answer correct="true">count.set(5)</answer>
+    <answer correct="false">count.value = 5</answer>
+    <explanation lang="he">set() מחליף את הערך של signal שאפשר לכתוב אליו ומודיע לכל מי שקורא אותו.</explanation>
+  </question>
+  <question id="prog_angular_025" level="1">
+    <prompt lang="he">היכן הנתב מציג את הקומפוננטה של הנתיב הנוכחי?</prompt>
+    <answer correct="false">ב-&lt;router-view&gt;</answer>
+    <answer correct="true">ב-&lt;router-outlet /&gt;</answer>
+    <answer correct="false">ב-&lt;ng-route&gt;</answer>
+    <answer correct="false">ישירות בתגית &lt;body&gt;</answer>
+    <explanation lang="he">&lt;router-outlet /&gt; מסמן היכן יוצג תוכן הניתוב. הנתב מציג את הקומפוננטה המתאימה מיד לידו.</explanation>
+  </question>
+  <question id="prog_angular_026" level="1">
+    <prompt lang="he">איזה קישור עובר ל-/about בלי לטעון מחדש את הדף?</prompt>
+    <answer correct="false">&lt;a href="/about"&gt;</answer>
+    <answer correct="true">&lt;a routerLink="/about"&gt;</answer>
+    <answer correct="false">&lt;a ng-href="/about"&gt;</answer>
+    <answer correct="false">&lt;a (go)="/about"&gt;</answer>
+    <explanation lang="he">routerLink מאפשר לנתב של Angular להחליף את התצוגה בדפדפן. href רגיל גורם לדפדפן לטעון את הדף מחדש.</explanation>
+  </question>
+  <question id="prog_angular_027" level="1">
+    <prompt lang="he">איך מתקינים את Angular CLI באופן גלובלי עם npm?</prompt>
+    <answer correct="true">npm install -g @angular/cli</answer>
+    <answer correct="false">npm install -g angular</answer>
+    <answer correct="false">npm install -g ng-tools</answer>
+    <answer correct="false">npm install -g @angular/core</answer>
+    <explanation lang="he">ה-CLI נמצא בחבילה @angular/cli. אחרי ההתקנה הפקודה ng זמינה בטרמינל.</explanation>
+  </question>
+  <question id="prog_angular_028" level="1">
+    <prompt lang="he">ב-Angular של היום קומפוננטות הן standalone כברירת מחדל. מה זה אומר?</prompt>
+    <answer correct="false">הן לא יכולות להשתמש בשום קומפוננטה אחרת</answer>
+    <answer correct="false">הן רצות בלי דפדפן ובלי שרת</answer>
+    <answer correct="true">הן מייבאות את מה שצריך, בלי NgModule</answer>
+    <answer correct="false">כל אחת חייבת להיות בפרויקט משלה</answer>
+    <explanation lang="he">קומפוננטה standalone מציינת את התלויות שלה ב-imports, ולכן אין צורך להצהיר עליה ב-NgModule.</explanation>
+  </question>
+  <question id="prog_angular_029" level="1">
+    <prompt lang="he">התבנית של App משתמשת ב-&lt;app-card /&gt;. היכן צריך לרשום את Card?</prompt>
+    <answer correct="false">בקובץ index.html</answer>
+    <answer correct="false">במערך styles</answer>
+    <answer correct="false">בקובץ package.json</answer>
+    <answer correct="true">במערך imports של App</answer>
+    <explanation lang="he">קומפוננטה standalone חייבת לייבא כל קומפוננטה, directive ו-pipe שהתבנית שלה משתמשת בהם, למשל imports: [Card].</explanation>
+  </question>
+  <question id="prog_angular_030" level="1">
+    <prompt lang="he">מה זה directive ב-Angular?</prompt>
+    <answer correct="false">פקודה שמריצים עם Angular CLI</answer>
+    <answer correct="false">קובץ שמפרט את כללי הניתוב של האפליקציה</answer>
+    <answer correct="true">מחלקה שמוסיפה התנהגות לאלמנטים</answer>
+    <answer correct="false">סוג מיוחד של בקשת HTTP</answer>
+    <explanation lang="he">directives משנים את המראה או ההתנהגות של אלמנטים. קומפוננטות הן directives שיש להן גם תבנית משלהן.</explanation>
+  </question>
+  <question id="prog_angular_031" level="1">
+    <prompt lang="he">במחלקת הקומפוננטה יש title = 'Shop'. מה מציג &lt;h1&gt;{{ title }}&lt;/h1&gt;?</prompt>
+    <answer correct="false">title</answer>
+    <answer correct="false">{{ title }}</answer>
+    <answer correct="true">Shop</answer>
+    <answer correct="false">כלום, עד שקוראים ל-title()</answer>
+    <explanation lang="he">התבנית יכולה לקרוא את השדות של הקומפוננטה. ה-interpolation מכניס את הערך הנוכחי, ולכן הכותרת היא Shop.</explanation>
+  </question>
+  <question id="prog_angular_032" level="1">
+    <prompt lang="he">בקוד Angular ישן משתמשים ב-*ngIf. במה משתמשות תבניות של היום במקומו?</prompt>
+    <answer correct="false">ng-if="..."</answer>
+    <answer correct="false">v-if="..."</answer>
+    <answer correct="false">{#if ...}</answer>
+    <answer correct="true">@if (...) { }</answer>
+    <explanation lang="he">הבלוק המובנה @if החליף את *ngIf, שמסומן כ-deprecated מאז v20. באותו אופן @for ו-@switch מחליפים את *ngFor ו-*ngSwitch.</explanation>
+  </question>
+  <question id="prog_angular_033" level="1">
+    <prompt lang="he">איזה service של Angular שולח בקשות HTTP לשרת?</prompt>
+    <answer correct="true">HttpClient</answer>
+    <answer correct="false">FetchService</answer>
+    <answer correct="false">Router</answer>
+    <answer correct="false">XhrModule</answer>
+    <explanation lang="he">HttpClient מ-@angular/common/http כולל מתודות כמו get ו-post שמחזירות Observable של התשובה.</explanation>
+  </question>
+  <question id="prog_angular_034" level="1">
+    <prompt lang="he">מה עושה ng test?</prompt>
+    <answer correct="false">בודק את סגנון הקוד</answer>
+    <answer correct="true">מריץ את בדיקות היחידה של הפרויקט</answer>
+    <answer correct="false">בודק את החיבור לאינטרנט</answer>
+    <answer correct="false">מעלה את האפליקציה לשרת בדיקות</answer>
+    <explanation lang="he">ng test בונה את האפליקציה במצב בדיקה ומריץ את בדיקות היחידה, ומריץ אותן שוב כשקבצים משתנים.</explanation>
+  </question>
+  <question id="prog_angular_035" level="1">
+    <prompt lang="he">איזה בלוק אפשר להוסיף אחרי @for כדי להציג תוכן כשהרשימה ריקה?</prompt>
+    <answer correct="false">@else</answer>
+    <answer correct="true">@empty</answer>
+    <answer correct="false">@none</answer>
+    <answer correct="false">@default</answer>
+    <explanation lang="he">@for (...) { ... } @empty { &lt;p&gt;No items&lt;/p&gt; } מציג את התוכן של @empty כשאין פריטים באוסף.</explanation>
+  </question>
+  <question id="prog_angular_036" level="1">
+    <prompt lang="he">איך כותבים בלוק חלופי ל-@if (loggedIn)?</prompt>
+    <answer correct="true">@if (loggedIn) {...} @else {...}</answer>
+    <answer correct="false">@if (loggedIn) {...} else {...}</answer>
+    <answer correct="false">@if (loggedIn) {...} @otherwise {...}</answer>
+    <answer correct="false">@if (!loggedIn) @then {...}</answer>
+    <explanation lang="he">בלוק @else מיד אחרי בלוק ה-@if מוצג כשהתנאי falsy, ו-@else if מוסיף תנאים נוספים.</explanation>
+  </question>
+  <question id="prog_angular_037" level="1">
+    <prompt lang="he">איזו פקודה מוסיפה ספרייה ומריצה את ההגדרה שלה, למשל Angular Material?</prompt>
+    <answer correct="false">ng install @angular/material</answer>
+    <answer correct="true">ng add @angular/material</answer>
+    <answer correct="false">ng import @angular/material</answer>
+    <answer correct="false">ng get @angular/material</answer>
+    <explanation lang="he">ng add מתקין את החבילה ומריץ את ה-schematic שלה, שיכול לעדכן קובצי הגדרה ולהוסיף providers.</explanation>
+  </question>
+  <question id="prog_angular_038" level="1">
+    <prompt lang="he">איזה מאפיין ב-@Component מכיל CSS שחל רק על הקומפוננטה?</prompt>
+    <answer correct="false">css</answer>
+    <answer correct="false">theme</answer>
+    <answer correct="true">styles</answer>
+    <answer correct="false">classList</answer>
+    <explanation lang="he">styles מכיל CSS ישירות ו-styleUrl מצביע על קובץ CSS. כברירת מחדל העיצוב חל רק על התבנית של הקומפוננטה.</explanation>
+  </question>
+  <question id="prog_angular_039" level="1">
+    <prompt lang="he">מה מכילה התבנית (template) של קומפוננטה?</prompt>
+    <answer correct="false">את בדיקות היחידה שנכתבו לקומפוננטה</answer>
+    <answer correct="false">את הכתובת של שרת ה-backend</answer>
+    <answer correct="false">את רשימת חבילות ה-npm שהיא משתמשת בהן</answer>
+    <answer correct="true">את ה-HTML שהקומפוננטה מציגה</answer>
+    <explanation lang="he">התבנית היא HTML עם תחביר של Angular, כמו bindings ו-control flow, והיא מתארת מה הקומפוננטה מציגה.</explanation>
+  </question>
+  <question id="prog_angular_040" level="1">
+    <prompt lang="he">מה הקשר בין AngularJS ל-Angular של היום?</prompt>
+    <answer correct="false">אותו פריימוורק, רק בשם חדש</answer>
+    <answer correct="true">הפריימוורק הישן (1.x), שכבר לא נתמך</answer>
+    <answer correct="false">ספריית הבדיקות של Angular</answer>
+    <answer correct="false">הגרסה של Angular שמיועדת לאפליקציות מובייל</answer>
+    <explanation lang="he">AngularJS הוא הפריימוורק המקורי מגרסה 1.x. Angular, מגרסה 2 והלאה, נכתב מחדש, והתמיכה ב-AngularJS הסתיימה ב-2021.</explanation>
+  </question>
+  <question id="prog_angular_041" level="2">
+    <prompt lang="he">איך מצהירים על signal input בשם label בקומפוננטה?</prompt>
+    <answer correct="false">label = signal.input('');</answer>
+    <answer correct="false">@Prop() label: string;</answer>
+    <answer correct="false">label = output&lt;string&gt;();</answer>
+    <answer correct="true">label = input&lt;string&gt;();</answer>
+    <explanation lang="he">input() יוצר signal לקריאה בלבד שמקבל את הערך שההורה קושר, כמו &lt;app-tag [label]="name" /&gt;.</explanation>
+  </question>
+  <question id="prog_angular_042" level="2">
+    <prompt lang="he">בקומפוננטת ילד יש saved = output&lt;string&gt;(). איך היא שולחת אירוע להורה?</prompt>
+    <answer correct="true">this.saved.emit('done')</answer>
+    <answer correct="false">this.saved.set('done')</answer>
+    <answer correct="false">this.saved.next('done')</answer>
+    <answer correct="false">this.saved('done')</answer>
+    <explanation lang="he">output() מחזיר OutputEmitterRef. הקריאה ל-emit() שולחת את הערך למאזין (saved) של ההורה.</explanation>
+  </question>
+  <question id="prog_angular_043" level="2">
+    <prompt lang="he">איך ההורה מריץ את onSaved עם הערך של ה-output בשם saved של הילד?</prompt>
+    <answer correct="false">&lt;app-form [saved]="onSaved($event)" /&gt;</answer>
+    <answer correct="false">&lt;app-form saved="onSaved($event)" /&gt;</answer>
+    <answer correct="true">&lt;app-form (saved)="onSaved($event)" /&gt;</answer>
+    <answer correct="false">&lt;app-form #saved="onSaved($event)" /&gt;</answer>
+    <explanation lang="he">ל-outputs מאזינים עם event binding. $event מכיל את הערך שהילד העביר ל-emit().</explanation>
+  </question>
+  <question id="prog_angular_044" level="2">
+    <prompt lang="he">איזו שורה מצהירה על input שההורה חייב תמיד לספק?</prompt>
+    <answer correct="true">id = input.required&lt;string&gt;();</answer>
+    <answer correct="false">id = input&lt;string&gt;({ must: true });</answer>
+    <answer correct="false">id = input&lt;string&gt;(required);</answer>
+    <answer correct="false">id = required(input&lt;string&gt;());</answer>
+    <explanation lang="he">input.required() גורם לקומפיילר לדווח על שגיאה כשהורה משתמש בקומפוננטה בלי לקשור את ה-input.</explanation>
+  </question>
+  <question id="prog_angular_045" level="2">
+    <prompt lang="he">מה עושה הדקורטור הוותיק @Input() על שדה במחלקה?</prompt>
+    <answer correct="false">קורא ערך מתוך שדה טקסט בטופס</answer>
+    <answer correct="false">מסמן את השדה כפרטי</answer>
+    <answer correct="false">שומר אותו ב-local storage</answer>
+    <answer correct="true">מאפשר להורה לקשור אליו ערך</answer>
+    <explanation lang="he">@Input() הוא הדרך מבוססת הדקורטורים להצהיר על input. הוא עדיין עובד, אבל בקוד חדש משתמשים בדרך כלל בפונקציה input().</explanation>
+  </question>
+  <question id="prog_angular_046" level="2">
+    <prompt lang="he">מה יוצר computed()?</prompt>
+    <answer correct="false">signal שאפשר לכתוב אליו ולשנות אותו עם set()</answer>
+    <answer correct="true">signal לקריאה בלבד שנגזר מ-signals אחרים</answer>
+    <answer correct="false">Observable שפולט ערך לאורך זמן</answer>
+    <answer correct="false">טיימר שמחשב מחדש כל שנייה</answer>
+    <explanation lang="he">const total = computed(() =&gt; price() * qty()); מחושב מחדש כש-price או qty משתנים, ואין לו מתודת set.</explanation>
+  </question>
+  <question id="prog_angular_047" level="2">
+    <prompt lang="he">איזו שורה מוסיפה 1 ל-count = signal(0) לפי הערך הנוכחי שלו?</prompt>
+    <answer correct="false">count.set(c =&gt; c + 1)</answer>
+    <answer correct="false">count.next(count() + 1)</answer>
+    <answer correct="true">count.update(c =&gt; c + 1)</answer>
+    <answer correct="false">count.value++</answer>
+    <explanation lang="he">update() מעביר את הערך הנוכחי לפונקציה ושומר את מה שהיא מחזירה, ואילו set() פשוט מחליף את הערך.</explanation>
+  </question>
+  <question id="prog_angular_048" level="2">
+    <prompt lang="he">למה @for דורש ביטוי track?</prompt>
+    <answer correct="false">כדי למיין את הרשימה לפי השדה שבמעקב</answer>
+    <answer correct="false">כדי להגביל כמה פריטים מוצגים</answer>
+    <answer correct="false">כדי שהרשימה תהיה לקריאה בלבד בתבנית</answer>
+    <answer correct="true">כדי לזהות כל פריט ולשמור על ה-DOM שלו</answer>
+    <explanation lang="he">track item.id אומר ל-Angular איזה פריט הוא איזה, וכך בשינוי ברשימה הוא שומר או מזיז צמתי DOM קיימים במקום לבנות אותם מחדש.</explanation>
+  </question>
+  <question id="prog_angular_049" level="2">
+    <prompt lang="he">בתוך @for, איזה משתנה מחזיק את המיקום של הפריט הנוכחי?</prompt>
+    <answer correct="true">$index</answer>
+    <answer correct="false">$position</answer>
+    <answer correct="false">$i</answer>
+    <answer correct="false">$key</answer>
+    <explanation lang="he">@for מספק את $index, $first, $last, $even, $odd ו-$count. $index מתחיל מ-0.</explanation>
+  </question>
+  <question id="prog_angular_050" level="2">
+    <prompt lang="he">איזה בלוק מובנה בוחר אחד מכמה מקרים לפי ערך?</prompt>
+    <answer correct="false">@if עם @case ו-@else</answer>
+    <answer correct="false">@for עם @when ו-@empty</answer>
+    <answer correct="true">@switch עם @case ו-@default</answer>
+    <answer correct="false">@match עם @arm ו-@default</answer>
+    <explanation lang="he">@switch (status) { @case ('ok') {...} @default {...} } מציג את המקרה ששווה לערך, בלי מעבר למקרה הבא.</explanation>
+  </question>
+  <question id="prog_angular_051" level="2">
+    <prompt lang="he">מה עושה effect()?</prompt>
+    <answer correct="false">יוצר signal חדש שנגזר מ-signals אחרים</answer>
+    <answer correct="true">מריץ קוד שוב כש-signals שהוא קורא משתנים</answer>
+    <answer correct="false">מעכב עדכון של signal בשנייה אחת</answer>
+    <answer correct="false">שולח ערך של signal לשרת</answer>
+    <explanation lang="he">effect מריץ פעולת לוואי, כמו רישום ללוג או שמירה ב-localStorage, ומריץ אותה שוב כשאחד ה-signals שקרא משתנה.</explanation>
+  </question>
+  <question id="prog_angular_052" level="2">
+    <prompt lang="he">{{ today | date:'shortDate' }}: מה זה 'shortDate'?</prompt>
+    <answer correct="true">פרמטר שמועבר ל-pipe בשם date</answer>
+    <answer correct="false">pipe נוסף שמופעל אחרי date</answer>
+    <answer correct="false">שם של מחלקת CSS לתאריכים</answer>
+    <answer correct="false">משתנה שמוגדר בקומפוננטה</answer>
+    <explanation lang="he">נקודתיים אחרי שם ה-pipe מעבירות לו פרמטר. פרמטרים נוספים מופרדים בעוד נקודתיים.</explanation>
+  </question>
+  <question id="prog_angular_053" level="2">
+    <prompt lang="he">למה ng build מדווח על שגיאה ב-{{ usr.name }} כשאין במחלקה שדה usr?</prompt>
+    <answer correct="false">הדפדפן בודק את ה-HTML במהלך כל בנייה</answer>
+    <answer correct="false">Angular מריץ את כל התבניות בבדיקות</answer>
+    <answer correct="true">תבניות נבדקות מול הטיפוסים של המחלקה</answer>
+    <answer correct="false">ESLint רץ בכל בנייה כברירת מחדל</answer>
+    <explanation lang="he">הקומפיילר של Angular הופך תבניות לקוד TypeScript ובודק את הטיפוסים שלהן, ולכן שם שלא קיים במחלקה מכשיל את הבנייה.</explanation>
+  </question>
+  <question id="prog_angular_054" level="2">
+    <prompt lang="he">מה עושה ה-pipe בשם async עם Observable בתבנית?</prompt>
+    <answer correct="false">ממיר אותו ל-Promise</answer>
+    <answer correct="false">מעכב את התצוגה עד שהדף נטען</answer>
+    <answer correct="false">מריץ אותו ב-thread ברקע</answer>
+    <answer correct="true">נרשם אליו ומציג את הערך האחרון</answer>
+    <explanation lang="he">{{ user$ | async }} נרשם, מציג כל ערך חדש ומבטל את הרישום אוטומטית כשהקומפוננטה נהרסת.</explanation>
+  </question>
+  <question id="prog_angular_055" level="2">
+    <prompt lang="he">איזה binding קובע attribute של HTML שאין לו property מתאים ב-DOM?</prompt>
+    <answer correct="false">[data-id]="id"</answer>
+    <answer correct="true">[attr.data-id]="id"</answer>
+    <answer correct="false">(data-id)="id"</answer>
+    <answer correct="false">{data-id}="id"</answer>
+    <explanation lang="he">property binding פועל על properties של ה-DOM. הקידומת attr. קובעת את ה-attribute עצמו, כמו שצריך עבור data-*.</explanation>
+  </question>
+  <question id="prog_angular_056" level="2">
+    <prompt lang="he">מה עושה [class.active]="isActive"?</prompt>
+    <answer correct="true">מוסיף את המחלקה active כש-isActive הוא truthy</answer>
+    <answer correct="false">קובע את ה-attribute class לטקסט isActive</answer>
+    <answer correct="false">מסיר את כל שאר המחלקות</answer>
+    <answer correct="false">יוצר מחלקת CSS בשם active</answer>
+    <explanation lang="he">class binding מוסיף או מסיר מחלקת CSS אחת באלמנט ולא נוגע בשאר המחלקות.</explanation>
+  </question>
+  <question id="prog_angular_057" level="2">
+    <prompt lang="he">מה עושה [style.width.px]="size" כש-size הוא 200?</prompt>
+    <answer correct="false">קובע רוחב של 200%</answer>
+    <answer correct="false">מוסיף מחלקה בשם width</answer>
+    <answer correct="true">קובע רוחב של 200px</answer>
+    <answer correct="false">קובע את ה-attribute width לטקסט size</answer>
+    <explanation lang="he">ל-style binding אפשר להוסיף יחידה. כאן Angular קובע לאלמנט עיצוב inline של width: 200px.</explanation>
+  </question>
+  <question id="prog_angular_058" level="2">
+    <prompt lang="he">ב-(input)="onType($event)", מה זה $event?</prompt>
+    <answer correct="false">המופע של הקומפוננטה</answer>
+    <answer correct="true">אובייקט האירוע של ה-DOM</answer>
+    <answer correct="false">הערך הקודם של השדה</answer>
+    <answer correct="false">Observable של הקשות</answer>
+    <explanation lang="he">באירועי DOM, $event הוא אובייקט האירוע המקורי, כך ש-onType יכול לקרוא את event.target ואת הערך החדש.</explanation>
+  </question>
+  <question id="prog_angular_059" level="2">
+    <prompt lang="he">מה עושה (keyup.enter)="search()"?</prompt>
+    <answer correct="true">מריץ את search() כשמשחררים את Enter</answer>
+    <answer correct="false">מריץ את search() בכל הקשה על מקש</answer>
+    <answer correct="false">חוסם את מקש Enter בשדה הזה</answer>
+    <answer correct="false">מריץ את search() פעם אחת כשהדף נטען</answer>
+    <explanation lang="he">Angular תומך בסינון מקשים באירועי מקלדת, ולכן ה-handler רץ רק עבור מקש Enter.</explanation>
+  </question>
+  <question id="prog_angular_060" level="2">
+    <prompt lang="he">מה יוצר #email ב-&lt;input #email&gt;?</prompt>
+    <answer correct="false">סלקטור id של CSS לעיצוב השדה</answer>
+    <answer correct="false">כלל שהופך את השדה לשדה חובה</answer>
+    <answer correct="true">משתנה תבנית שמפנה לשדה</answer>
+    <answer correct="false">signal חדש בשם email במחלקה</answer>
+    <explanation lang="he">משתנה הפניה בתבנית מאפשר לחלקים אחרים בה להשתמש באלמנט, למשל (click)="send(email.value)".</explanation>
+  </question>
+  <question id="prog_angular_061" level="2">
+    <prompt lang="he">למה לשים קוד אתחול שמשתמש ב-inputs ב-ngOnInit ולא ב-constructor?</prompt>
+    <answer correct="false">בתוך ה-constructor עוד אי אפשר להשתמש ב-this</answer>
+    <answer correct="false">ngOnInit תמיד רץ לפני ה-constructor</answer>
+    <answer correct="false">אסור לכתוב constructor בקומפוננטה</answer>
+    <answer correct="true">כשה-constructor רץ, ה-inputs עוד לא נקבעו</answer>
+    <explanation lang="he">Angular יוצר קודם את המחלקה ורק אחר כך קובע את ה-inputs. ngOnInit רץ פעם אחת אחרי שה-inputs נקבעו בפעם הראשונה.</explanation>
+  </question>
+  <question id="prog_angular_062" level="2">
+    <prompt lang="he">איזה lifecycle hook הוא המקום לנקות טיימרים ורישומים?</prompt>
+    <answer correct="false">ngOnInit</answer>
+    <answer correct="true">ngOnDestroy</answer>
+    <answer correct="false">ngAfterViewInit</answer>
+    <answer correct="false">ngDoCheck</answer>
+    <explanation lang="he">ngOnDestroy רץ ממש לפני ש-Angular הורס את הקומפוננטה, ולכן שם עוצרים עבודה שהייתה ממשיכה לרוץ.</explanation>
+  </question>
+  <question id="prog_angular_063" level="2">
+    <prompt lang="he">מה נותן @Injectable({ providedIn: 'root' }) לשירות?</prompt>
+    <answer correct="false">מופע חדש לכל קומפוננטה שמשתמשת בו</answer>
+    <answer correct="false">גישה לקבצים בתיקיית השורש</answer>
+    <answer correct="true">מופע משותף אחד לכל האפליקציה</answer>
+    <answer correct="false">עותק נפרד לכל נתיב</answer>
+    <explanation lang="he">ה-injector הראשי יוצר מופע אחד בשימוש הראשון. אם אף אחד לא מזריק את השירות, הבנייה יכולה להשמיט אותו (tree shaking).</explanation>
+  </question>
+  <question id="prog_angular_064" level="2">
+    <prompt lang="he">איזה נתיב מתאים לכתובת /user/42 ושומר את 42?</prompt>
+    <answer correct="true">{ path: 'user/:id', component: User }</answer>
+    <answer correct="false">{ path: 'user/{id}', component: User }</answer>
+    <answer correct="false">{ path: 'user/*id', component: User }</answer>
+    <answer correct="false">{ path: 'user?id', component: User }</answer>
+    <explanation lang="he">נקודתיים מסמנות פרמטר בנתיב. הנתב שומר את הערך בשם id, למשל ב-ActivatedRoute.paramMap.</explanation>
+  </question>
+  <question id="prog_angular_065" level="2">
+    <prompt lang="he">למה משמש הנתיב { path: '**', component: NotFound }?</prompt>
+    <answer correct="false">להתאמה לכתובת של דף הבית ולשום כתובת אחרת</answer>
+    <answer correct="true">להצגת דף לכל כתובת שלא התאימה לנתיב אחר</answer>
+    <answer correct="false">לטעינת כל הנתיבים של האפליקציה בבת אחת</answer>
+    <answer correct="false">להפניית כל הבקשות לשרת</answer>
+    <explanation lang="he">** מתאים לכל כתובת. הנתב בוחר את ההתאמה הראשונה לפי הסדר, ולכן נתיב ה-wildcard נכתב אחרון.</explanation>
+  </question>
+  <question id="prog_angular_066" level="2">
+    <prompt lang="he">למה מוסיפים pathMatch: 'full' לנתיב { path: '', redirectTo: 'home' }?</prompt>
+    <answer correct="false">redirectTo עובד רק עם pathMatch בערך 'full'</answer>
+    <answer correct="false">זה גורם להפניה לרוץ מהר יותר</answer>
+    <answer correct="true">אחרת '' יתאים לתחילת כל כתובת</answer>
+    <answer correct="false">זה שומר את ה-query string אחרי ההפניה</answer>
+    <explanation lang="he">עם ברירת המחדל 'prefix', נתיב ריק מתאים לתחילת כל כתובת. עם 'full' ההפניה קורית רק כשהכתובת כולה ריקה.</explanation>
+  </question>
+  <question id="prog_angular_067" level="2">
+    <prompt lang="he">איך קומפוננטה עוברת ל-/home מתוך הקוד?</prompt>
+    <answer correct="false">window.route('/home')</answer>
+    <answer correct="false">inject(HttpClient).get('/home')</answer>
+    <answer correct="false">this.redirect('/home')</answer>
+    <answer correct="true">inject(Router).navigate(['/home'])</answer>
+    <explanation lang="he">Router.navigate מקבל מערך של מקטעי נתיב, כמו ['/user', id], ואילו navigateByUrl מקבל כתובת מלאה כמחרוזת.</explanation>
+  </question>
+  <question id="prog_angular_068" level="2">
+    <prompt lang="he">תבנית משתמשת ב-[formControl]="name". מה הקומפוננטה צריכה לייבא?</prompt>
+    <answer correct="true">ReactiveFormsModule</answer>
+    <answer correct="false">FormsModule</answer>
+    <answer correct="false">HttpClientModule</answer>
+    <answer correct="false">RouterModule</answer>
+    <explanation lang="he">ה-directives של טפסים ריאקטיביים, כמו formControl, formGroup ו-formControlName, מגיעים מ-ReactiveFormsModule.</explanation>
+  </question>
+  <question id="prog_angular_069" level="2">
+    <prompt lang="he">[(ngModel)] נכשל עם "Can't bind to 'ngModel'". מה בדרך כלל חסר?</prompt>
+    <answer correct="false">ReactiveFormsModule ב-main.ts של האפליקציה</answer>
+    <answer correct="true">FormsModule ב-imports של הקומפוננטה</answer>
+    <answer correct="false">attribute בשם name על הקומפוננטה</answer>
+    <answer correct="false">@Input בשם ngModel</answer>
+    <explanation lang="he">ngModel שייך ל-FormsModule, המודול של טפסים מבוססי תבנית, והקומפוננטה חייבת לייבא אותו כדי להשתמש בו.</explanation>
+  </question>
+  <question id="prog_angular_070" level="2">
+    <prompt lang="he">מה עושה new FormControl('', Validators.required)?</prompt>
+    <answer correct="true">מסמן את השדה כלא תקין כשהוא ריק</answer>
+    <answer correct="false">חוסם כל הקלדה בתוך השדה</answer>
+    <answer correct="false">ממלא את השדה במילה required</answer>
+    <answer correct="false">מסתיר את השדה עד הלחיצה הראשונה עליו</answer>
+    <explanation lang="he">Validators.required מוסיף שגיאת required כשהערך ריק, ולכן control.valid הוא false ו-errors מכיל את המפתח required.</explanation>
+  </question>
+  <question id="prog_angular_071" level="2">
+    <prompt lang="he">בתוך &lt;form [formGroup]="form"&gt;, איך מקשרים שדה input ל-control בשם email?</prompt>
+    <answer correct="false">ngModel="form.email"</answer>
+    <answer correct="false">[control]="form.email"</answer>
+    <answer correct="false">name="form.controls.email"</answer>
+    <answer correct="true">formControlName="email"</answer>
+    <explanation lang="he">formControlName מחפש את ה-control לפי השם ב-FormGroup ההורה ושומר על סנכרון בין השדה ל-control.</explanation>
+  </question>
+  <question id="prog_angular_072" level="2">
+    <prompt lang="he">מה מחזיר http.get&lt;User[]&gt;('/api/users')?</prompt>
+    <answer correct="false">את מערך המשתמשים, מיד</answer>
+    <answer correct="false">Promise שמתממש למשתמשים</answer>
+    <answer correct="true">Observable שפולט את התשובה</answer>
+    <answer correct="false">signal שמחזיק את המשתמשים</answer>
+    <explanation lang="he">המתודות של HttpClient מחזירות Observable. הבקשה נשלחת כשמישהו נרשם אליו, למשל ה-pipe בשם async.</explanation>
+  </question>
+  <question id="prog_angular_073" level="2">
+    <prompt lang="he">מה זה Observable של RxJS?</prompt>
+    <answer correct="false">ערך קבוע שלעולם לא משתנה</answer>
+    <answer correct="true">זרם שיכול לפלוט ערכים רבים לאורך זמן</answer>
+    <answer correct="false">רשימת ערכים שנשמרת בדפדפן</answer>
+    <answer correct="false">פונקציה שרצה בדיוק פעם אחת, בעלייה</answer>
+    <explanation lang="he">Observable מעביר למנויים שלו ערכים, שגיאה או סיום. Angular משתמש בו ל-HTTP, לאירועי הנתב ולטפסים.</explanation>
+  </question>
+  <question id="prog_angular_074" level="2">
+    <prompt lang="he">איזה אופרטור של RxJS משנה כל ערך שנפלט, כמו Array.map?</prompt>
+    <answer correct="false">filter</answer>
+    <answer correct="false">tap</answer>
+    <answer correct="false">take</answer>
+    <answer correct="true">map</answer>
+    <explanation lang="he">obs.pipe(map(x =&gt; x * 2)) פולט כל ערך מהמקור כשהוא מוכפל ב-2.</explanation>
+  </question>
+  <question id="prog_angular_075" level="2">
+    <prompt lang="he">מה עושה &lt;ng-content /&gt; בתבנית של קומפוננטה?</prompt>
+    <answer correct="false">טוען תוכן לדף מהשרת</answer>
+    <answer correct="false">יוצר div ריק כממלא מקום</answer>
+    <answer correct="false">חוזר על התבנית של הקומפוננטה פעמיים</answer>
+    <answer correct="true">מציג את התוכן שבין התגיות שלה</answer>
+    <explanation lang="he">זה content projection: ב-&lt;app-card&gt;&lt;p&gt;Hi&lt;/p&gt;&lt;/app-card&gt; ה-&lt;p&gt; מופיע במקום שבו בתבנית של הכרטיס יש &lt;ng-content /&gt;.</explanation>
+  </question>
+  <question id="prog_angular_076" level="2">
+    <prompt lang="he">מה עושה ViewEncapsulation.Emulated, ברירת המחדל, לעיצוב של קומפוננטה?</prompt>
+    <answer correct="false">מחיל אותו על כל אלמנט בדף</answer>
+    <answer correct="false">מתעלם ממנו ב-build של production</answer>
+    <answer correct="true">מגביל אותו לתבנית של הקומפוננטה עצמה</answer>
+    <answer correct="false">מעביר אותו אל הקובץ הגלובלי styles.css</answer>
+    <explanation lang="he">Angular מוסיף attributes ייחודיים לאלמנטים של הקומפוננטה ומשכתב את הסלקטורים ב-CSS שלה, כך שהעיצוב לא דולף החוצה.</explanation>
+  </question>
+  <question id="prog_angular_077" level="2">
+    <prompt lang="he">בעיצוב של קומפוננטה, למה מכוון הסלקטור :host?</prompt>
+    <answer correct="true">לאלמנט המארח של הקומפוננטה</answer>
+    <answer correct="false">לאלמנט הראשון בתבנית</answer>
+    <answer correct="false">לאלמנט &lt;body&gt;</answer>
+    <answer correct="false">לשרת שמארח את האפליקציה</answer>
+    <explanation lang="he">:host מעצב את האלמנט שמתאים ל-selector של הקומפוננטה, למשל &lt;app-card&gt; עצמו, מתוך ה-CSS של הקומפוננטה.</explanation>
+  </question>
+  <question id="prog_angular_078" level="2">
+    <prompt lang="he">מה עושה structural directive ש-attribute directive לא עושה?</prompt>
+    <answer correct="false">משנה את הצבע והגופן של אלמנט</answer>
+    <answer correct="false">מאזין לאירועי click על האלמנט</answer>
+    <answer correct="false">קורא את ה-attributes של האלמנט</answer>
+    <answer correct="true">מוסיף או מסיר אלמנטים מה-DOM</answer>
+    <explanation lang="he">attribute directives משנים מראה או התנהגות של אלמנט קיים. structural directives, כמו *ngIf הוותיק, משנים את מבנה ה-DOM.</explanation>
+  </question>
+  <question id="prog_angular_079" level="2">
+    <prompt lang="he">איך מגדירים pipe מותאם אישית?</prompt>
+    <answer correct="false">פונקציה בשם pipe() שמיוצאת מקובץ</answer>
+    <answer correct="true">מחלקה עם @Pipe ומתודת transform()</answer>
+    <answer correct="false">כלל CSS עם אותו שם כמו ה-pipe</answer>
+    <answer correct="false">קומפוננטה עם תבנית ריקה</answer>
+    <explanation lang="he">@Pipe({ name: 'initials' }) על מחלקה שמממשת PipeTransform. Angular קורא ל-transform(value, ...args) כדי לקבל את הפלט.</explanation>
+  </question>
+  <question id="prog_angular_080" level="2">
+    <prompt lang="he">למה &lt;ng-container&gt; שימושי?</prompt>
+    <answer correct="true">לקיבוץ אלמנטים בלי להוסיף אלמנט ל-DOM</answer>
+    <answer correct="false">לטעינה עצלה של קומפוננטה לפי דרישה</answer>
+    <answer correct="false">לשמירת העיצוב הגלובלי של האפליקציה</answer>
+    <answer correct="false">להגדרת נתיב חדש בתוך התבנית של הקומפוננטה</answer>
+    <explanation lang="he">&lt;ng-container&gt; לא מוסיף אלמנט משלו, ולכן אפשר לשים עליו directives או לקבץ תוכן בלי עטיפה מיותרת.</explanation>
+  </question>
+  <question id="prog_angular_081" level="3">
+    <prompt lang="he">בילד יש value = model(0). איך ההורה קושר אותו בשני הכיוונים ל-count?</prompt>
+    <answer correct="false">&lt;app-stepper [value]="count" /&gt;</answer>
+    <answer correct="false">&lt;app-stepper (value)="count" /&gt;</answer>
+    <answer correct="false">&lt;app-stepper [[value]]="count" /&gt;</answer>
+    <answer correct="true">&lt;app-stepper [(value)]="count" /&gt;</answer>
+    <explanation lang="he">model() הוא input שאפשר לכתוב אליו. כשהילד קורא ל-value.set(), ה-count של ההורה מתעדכן דרך [(value)].</explanation>
+  </question>
+  <question id="prog_angular_082" level="3">
+    <prompt lang="he">למה שקול [(size)]="s"?</prompt>
+    <answer correct="false">[size]="s" (size)="s = $event"</answer>
+    <answer correct="true">[size]="s" (sizeChange)="s = $event"</answer>
+    <answer correct="false">[sizeChange]="s" (size)="s"</answer>
+    <answer correct="false">[size]="s" (change)="s = $event"</answer>
+    <explanation lang="he">קישור דו-כיווני הוא property binding יחד עם event binding. שם האירוע הוא שם ה-property עם התוספת Change.</explanation>
+  </question>
+  <question id="prog_angular_083" level="3">
+    <prompt lang="he">מה מאפשר disabled = input(false, { transform: booleanAttribute })?</prompt>
+    <answer correct="true">לכתוב &lt;app-btn disabled /&gt; ולקבל true</answer>
+    <answer correct="false">לקשור ל-input רק ערכים מספריים</answer>
+    <answer correct="false">לשנות את ה-input מתוך הכפתור עצמו</answer>
+    <answer correct="false">להסתיר את ה-input מקומפוננטת ההורה</answer>
+    <explanation lang="he">booleanAttribute הופך attribute שקיים, גם עם מחרוזת ריקה, ל-true, בדומה ל-attribute המקורי disabled.</explanation>
+  </question>
+  <question id="prog_angular_084" level="3">
+    <prompt lang="he">בקומפוננטה יש name = input(''). מה קורה בקריאה this.name.set('x')?</prompt>
+    <answer correct="false">הערך המקושר מתעדכן גם אצל קומפוננטת ההורה</answer>
+    <answer correct="false">זה עובד, אבל מופיעה אזהרה בקונסול</answer>
+    <answer correct="true">שגיאת קומפילציה: inputs הם לקריאה בלבד</answer>
+    <answer correct="false">ה-input חוזר לערך ברירת המחדל שלו</answer>
+    <explanation lang="he">input() מחזיר InputSignal, שאין לו מתודת set. לערך שהקומפוננטה עצמה רשאית לשנות משתמשים ב-model().</explanation>
+  </question>
+  <question id="prog_angular_085" level="3">
+    <prompt lang="he">מתי linkedSignal מתאים יותר מ-computed?</prompt>
+    <answer correct="false">כשהערך לעולם לא משתנה אחרי עליית האפליקציה</answer>
+    <answer correct="true">כשהערך הנגזר צריך להיות גם ניתן לשינוי</answer>
+    <answer correct="false">כשקוראים ערכים מ-Observable</answer>
+    <answer correct="false">כשהערך מגיע מנתיב</answer>
+    <explanation lang="he">את linkedSignal(() =&gt; options()[0]) אפשר לשנות ידנית, והוא מתאפס לערך מחושב חדש כש-options משתנה.</explanation>
+  </question>
+  <question id="prog_angular_086" level="3">
+    <prompt lang="he">מה עושה untracked(() =&gt; b()) בתוך computed()?</prompt>
+    <answer correct="false">מוחק את ה-signal b אחרי הקריאה</answer>
+    <answer correct="false">קורא את הערך ש-b היה לפני השינוי</answer>
+    <answer correct="false">מעכב את הקריאה של b עד שהדפדפן פנוי</answer>
+    <answer correct="true">קורא את b בלי להפוך אותו לתלות</answer>
+    <explanation lang="he">signals שנקראים בתוך untracked לא נרשמים כתלויות, ולכן שינויים ב-b לא גורמים לחישוב מחדש של ה-computed.</explanation>
+  </question>
+  <question id="prog_angular_087" level="3">
+    <prompt lang="he">מה מחזיר toSignal(user$) כשלא נותנים initialValue?</prompt>
+    <answer correct="false">Observable שפולט signals</answer>
+    <answer correct="false">signal שאפשר לכתוב אליו עם set ו-update</answer>
+    <answer correct="true">signal שהטיפוס שלו כולל undefined</answer>
+    <answer correct="false">Promise שמתממש עם הערך הראשון</answer>
+    <explanation lang="he">עד ש-user$ פולט, ל-signal אין ערך והוא מחזיר undefined. initialValue או requireSync: true מסירים את ה-undefined.</explanation>
+  </question>
+  <question id="prog_angular_088" level="3">
+    <prompt lang="he">const s = new Subject(); s.next(1); s.subscribe(v =&gt; log(v)); s.next(2); מה נרשם?</prompt>
+    <answer correct="false">1 ו-2</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">Subject לא שומר ערכים. המנוי הצטרף אחרי ש-1 נשלח, ולכן הוא מקבל רק את 2.</explanation>
+  </question>
+  <question id="prog_angular_089" level="3">
+    <prompt lang="he">const s = new BehaviorSubject(0); s.next(1); s.subscribe(v =&gt; log(v)); s.next(2); מה נרשם?</prompt>
+    <answer correct="false">0, 1, 2</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">0, 2</answer>
+    <answer correct="true">1, 2</answer>
+    <explanation lang="he">BehaviorSubject שומר את הערך הנוכחי ונותן אותו לכל מנוי חדש, ולכן נרשמים 1 ואחר כך 2.</explanation>
+  </question>
+  <question id="prog_angular_090" level="3">
+    <prompt lang="he">למה switchMap נפוץ בחיפוש תוך כדי הקלדה שקורא ל-HTTP?</prompt>
+    <answer correct="true">הוא מבטל את הבקשה הקודמת</answer>
+    <answer correct="false">הוא מריץ את כל הבקשות במקביל וממזג</answer>
+    <answer correct="false">הוא מנסה שוב בקשות שנכשלו</answer>
+    <answer correct="false">הוא שומר את כל התוצאות במטמון</answer>
+    <explanation lang="he">switchMap מבטל את הרישום ל-Observable הפנימי הקודם, כך שתשובה ישנה ואיטית לא תדרוס תוצאות חדשות.</explanation>
+  </question>
+  <question id="prog_angular_091" level="3">
+    <prompt lang="he">מה עושה debounceTime(300) לזרם של הקשות?</prompt>
+    <answer correct="false">פולט כל 300 ms בכל מקרה</answer>
+    <answer correct="false">מעכב כל ערך ב-300 ms</answer>
+    <answer correct="true">פולט ערך רק אחרי 300 ms בלי הקשות</answer>
+    <answer correct="false">משמיט ערכים שעברו 300 ms מאז שנוצרו</answer>
+    <explanation lang="he">כל ערך חדש מאפס את הטיימר, ורק הערך האחרון נפלט אחרי 300 ms שבהם לא הגיע ערך חדש.</explanation>
+  </question>
+  <question id="prog_angular_092" level="3">
+    <prompt lang="he">מה עושה takeUntilDestroyed() ב-obs$.pipe(takeUntilDestroyed())?</prompt>
+    <answer correct="false">הורס את הקומפוננטה אחרי ערך אחד</answer>
+    <answer correct="true">מבטל את הרישום כשהקומפוננטה נהרסת</answer>
+    <answer correct="false">עוצר את הזרם אחרי השגיאה הראשונה</answer>
+    <answer correct="false">גורם ל-Observable לא להסתיים ולא להיכשל לעולם</answer>
+    <explanation lang="he">הוא משתמש ב-DestroyRef הנוכחי כדי לסיים את הזרם בהריסה. מחוץ ל-injection context מעבירים לו DestroyRef.</explanation>
+  </question>
+  <question id="prog_angular_093" level="3">
+    <prompt lang="he">קומפוננטה קוראת ל-http.get('/api/items') אבל לא נרשמת אליו. מה קורה?</prompt>
+    <answer correct="false">הבקשה נשלחת פעם אחת</answer>
+    <answer correct="false">הבקשה נשלחת ונשמרת במטמון</answer>
+    <answer correct="false">Angular זורק שגיאה</answer>
+    <answer correct="true">שום בקשה לא נשלחת</answer>
+    <explanation lang="he">ה-Observables של HttpClient הם cold: הבקשה יוצאת רק כשמישהו נרשם, ושוב בכל רישום חדש.</explanation>
+  </question>
+  <question id="prog_angular_094" level="3">
+    <prompt lang="he">איך נראה HTTP interceptor פונקציונלי?</prompt>
+    <answer correct="false">(req) =&gt; req.send()</answer>
+    <answer correct="false">(res) =&gt; res.json()</answer>
+    <answer correct="true">(req, next) =&gt; next(req)</answer>
+    <answer correct="false">() =&gt; fetch(req)</answer>
+    <explanation lang="he">HttpInterceptorFn מקבל את הבקשה ואת next ומחזיר next(req). רושמים אותו עם provideHttpClient(withInterceptors([...])).</explanation>
+  </question>
+  <question id="prog_angular_095" level="3">
+    <prompt lang="he">למה interceptor משתמש ב-req.clone({ setHeaders: {...} }) כדי להוסיף header?</prompt>
+    <answer correct="true">אובייקטים של HttpRequest הם immutable</answer>
+    <answer correct="false">clone() מהיר יותר מעריכה</answer>
+    <answer correct="false">אפשר לקבוע headers רק פעם אחת באפליקציה</answer>
+    <answer correct="false">הבקשה המקורית כבר נשלחה</answer>
+    <explanation lang="he">בקשות הן immutable, ולכן interceptor יוצר עותק משונה עם clone() ומעביר את העותק ל-next().</explanation>
+  </question>
+  <question id="prog_angular_096" level="3">
+    <prompt lang="he">מה עושה loadComponent: () =&gt; import('./admin').then(m =&gt; m.Admin) בנתיב?</prompt>
+    <answer correct="false">טוען את הקוד של Admin לפני שהאפליקציה עולה</answer>
+    <answer correct="false">מציג את Admin רק בצד השרת</answer>
+    <answer correct="false">מייבא את Admin לכל קובץ של קומפוננטה</answer>
+    <answer correct="true">טוען את הקוד של Admin רק כשהנתיב נפתח</answer>
+    <explanation lang="he">ה-import הדינמי מכניס את Admin לחבילה נפרדת, שהדפדפן מוריד רק בניווט הראשון לנתיב.</explanation>
+  </question>
+  <question id="prog_angular_097" level="3">
+    <prompt lang="he">מה guard מסוג CanActivateFn יכול להחזיר כדי להפנות ל-/login?</prompt>
+    <answer correct="false">את מחרוזת הכתובת '/login'</answer>
+    <answer correct="true">router.createUrlTree(['/login'])</answer>
+    <answer correct="false">null, כדי שהנתב יבחר נתיב</answer>
+    <answer correct="false">throw new Error('/login')</answer>
+    <explanation lang="he">עם router = inject(Router), ה-guard מחזיר UrlTree כדי להפנות. true מאפשר, false חוסם, וגם RedirectCommand מפנה.</explanation>
+  </question>
+  <question id="prog_angular_098" level="3">
+    <prompt lang="he">איזה guard עוזר להזהיר על שינויים שלא נשמרו לפני שעוזבים דף?</prompt>
+    <answer correct="false">canActivate</answer>
+    <answer correct="false">canMatch</answer>
+    <answer correct="true">canDeactivate</answer>
+    <answer correct="false">resolve</answer>
+    <explanation lang="he">canDeactivate רץ כשמנווטים החוצה מהנתיב ומקבל את הקומפוננטה, ולכן הוא יכול לשאול לפני העזיבה.</explanation>
+  </question>
+  <question id="prog_angular_099" level="3">
+    <prompt lang="he">מה עושה resolver של נתיב?</prompt>
+    <answer correct="true">טוען מידע לפני שהנתיב מופעל</answer>
+    <answer correct="false">מתקן כתובות שבורות או שגויות</answer>
+    <answer correct="false">פותר התנגשויות CSS בין דפים</answer>
+    <answer correct="false">בוחר את השרת המהיר ביותר לבקשה</answer>
+    <explanation lang="he">ResolveFn רץ בזמן הניווט. הנתב מחכה למידע ומעביר אותו לנתיב, למשל ב-data של הנתיב.</explanation>
+  </question>
+  <question id="prog_angular_100" level="3">
+    <prompt lang="he">לנתיב יש children. מה התבנית של קומפוננטת ההורה חייבת להכיל?</prompt>
+    <answer correct="false">רשימה של routerLink</answer>
+    <answer correct="false">@for על הילדים</answer>
+    <answer correct="false">כלום, הילדים מוצגים אוטומטית</answer>
+    <answer correct="true">&lt;router-outlet /&gt; משלה</answer>
+    <explanation lang="he">הקומפוננטות של נתיבי הילדים מוצגות בתוך ה-&lt;router-outlet /&gt; של ההורה, בתוך התצוגה שלו.</explanation>
+  </question>
+  <question id="prog_angular_101" level="3">
+    <prompt lang="he">בטפסים מבוססי תבנית (template-driven), היכן נוצר מודל הטופס?</prompt>
+    <answer correct="true">על ידי ngModel ו-directives אחרים בתבנית</answer>
+    <answer correct="false">במפורש, במחלקת הקומפוננטה</answer>
+    <answer correct="false">בשרת, כשהטופס נשלח</answer>
+    <answer correct="false">בקובץ angular.json, תחת הגדרות הטפסים</answer>
+    <explanation lang="he">בטפסים מבוססי תבנית ה-directives יוצרים את ה-controls. בטפסים ריאקטיביים בונים FormControl ו-FormGroup במחלקה.</explanation>
+  </question>
+  <question id="prog_angular_102" level="3">
+    <prompt lang="he">מה ההבדל בין setValue ל-patchValue ב-FormGroup?</prompt>
+    <answer correct="false">רק patchValue מריץ את ה-validators</answer>
+    <answer correct="false">setValue אסינכרוני ו-patchValue סינכרוני</answer>
+    <answer correct="true">setValue דורש את כל המפתחות, patchValue חלק</answer>
+    <answer correct="false">patchValue מאפס קודם את הטופס</answer>
+    <explanation lang="he">setValue זורק שגיאה אם חסר control באובייקט, ואילו patchValue מעדכן רק את ה-controls שקיבל.</explanation>
+  </question>
+  <question id="prog_angular_103" level="3">
+    <prompt lang="he">נכנסים לשדה ויוצאים ממנו בלי להקליד. מה נכון לגבי ה-control?</prompt>
+    <answer correct="false">dirty הוא true ו-touched הוא false</answer>
+    <answer correct="true">touched הוא true ו-dirty הוא false</answer>
+    <answer correct="false">שניהם true</answer>
+    <answer correct="false">שניהם false</answer>
+    <explanation lang="he">touched הופך ל-true ביציאה מהשדה (blur), ואילו dirty הופך ל-true רק כשהמשתמש משנה את הערך בממשק.</explanation>
+  </question>
+  <question id="prog_angular_104" level="3">
+    <prompt lang="he">מה פונקציית ולידציה מותאמת צריכה להחזיר כשהערך תקין?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <answer correct="false">{ valid: true }</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="he">ValidatorFn מחזיר null לערך תקין, או אובייקט שגיאות כמו { tooShort: true } כשהערך לא תקין.</explanation>
+  </question>
+  <question id="prog_angular_105" level="3">
+    <prompt lang="he">מתי FormArray הוא הכלי המתאים?</prompt>
+    <answer correct="true">לרשימת controls שאורכה משתנה</answer>
+    <answer correct="false">לתיבת סימון אחת או למתג</answer>
+    <answer correct="false">לטופס עם קבוצה קבועה של שדות עם שמות</answer>
+    <answer correct="false">לשליחת הטופס לשרת</answer>
+    <explanation lang="he">FormArray מחזיק controls לפי אינדקס, ואפשר להוסיף ולהסיר פריטים, למשל ברשימה של מספרי טלפון.</explanation>
+  </question>
+  <question id="prog_angular_106" level="3">
+    <prompt lang="he">מה pipe טהור (pure) עושה אחרת מ-pipe לא טהור?</prompt>
+    <answer correct="false">רץ מחדש בכל סבב של change detection</answer>
+    <answer correct="false">יכול לעצב רק מחרוזות</answer>
+    <answer correct="true">רץ מחדש רק כשהקלטים שלו משתנים</answer>
+    <answer correct="false">לא יכול לקבל פרמטרים</answer>
+    <explanation lang="he">pipes הם טהורים כברירת מחדל. pure: false גורם ל-Angular לקרוא ל-transform בכל change detection, וזה יקר יותר.</explanation>
+  </question>
+  <question id="prog_angular_107" level="3">
+    <prompt lang="he">מה עושה host: { '(mouseenter)': 'show()' } במטא-דאטה של directive?</prompt>
+    <answer correct="false">מציג את האלמנט המארח כשהדף נטען</answer>
+    <answer correct="true">מריץ את show() כשהעכבר נכנס לאלמנט המארח</answer>
+    <answer correct="false">מוסיף attribute בשם mouseenter</answer>
+    <answer correct="false">קושר את show() למחלקת CSS על האלמנט המארח</answer>
+    <explanation lang="he">המאפיין host מוסיף מאזינים ו-bindings לאלמנט המארח. Angular ממליץ עליו במקום @HostListener ו-@HostBinding.</explanation>
+  </question>
+  <question id="prog_angular_108" level="3">
+    <prompt lang="he">לאיזה מבנה Angular ממיר את &lt;div *appUnless="done"&gt;?</prompt>
+    <answer correct="false">ל-div עם attribute בשם hidden</answer>
+    <answer correct="false">לשני div, שאחד מהם מוסתר</answer>
+    <answer correct="false">ל-div עם מחלקה בשם done</answer>
+    <answer correct="true">ל-&lt;ng-template&gt; שעוטף את ה-div</answer>
+    <explanation lang="he">הקידומת * היא קיצור. האלמנט עובר לתוך &lt;ng-template&gt;, וה-directive מחליט מתי להציג אותו.</explanation>
+  </question>
+  <question id="prog_angular_109" level="3">
+    <prompt lang="he">מה עושה ViewEncapsulation.None לעיצוב של קומפוננטה?</prompt>
+    <answer correct="true">הופך אותו לעיצוב גלובלי לכל הדף</answer>
+    <answer correct="false">מסיר את כל העיצוב של הקומפוננטה</answer>
+    <answer correct="false">מכניס אותו ל-shadow root מקורי</answer>
+    <answer correct="false">מחיל אותו רק בזמן הרצת בדיקות</answer>
+    <explanation lang="he">עם None, Angular מוסיף את ה-CSS לדף כמו שהוא, ולכן הסלקטורים שלו יכולים להתאים לאלמנטים בכל מקום.</explanation>
+  </question>
+  <question id="prog_angular_110" level="3">
+    <prompt lang="he">במה משתמש ViewEncapsulation.ShadowDom?</prompt>
+    <answer correct="false">ב-iframe נפרד לכל קומפוננטה</answer>
+    <answer correct="false">בשמות מחלקות CSS אקראיים</answer>
+    <answer correct="true">ב-Shadow DOM המקורי של הדפדפן</answer>
+    <answer correct="false">בקובץ CSS נפרד לכל דף באפליקציה</answer>
+    <explanation lang="he">Angular מצמיד shadow root לאלמנט המארח ומכניס לתוכו את התצוגה והעיצוב של הקומפוננטה.</explanation>
+  </question>
+  <question id="prog_angular_111" level="3">
+    <prompt lang="he">מה עושה ChangeDetectionStrategy.OnPush?</prompt>
+    <answer correct="false">בודק את הקומפוננטה בכל אירוע בדפדפן</answer>
+    <answer correct="true">בודק את הקומפוננטה רק אחרי הודעה</answer>
+    <answer correct="false">מכבה את ה-change detection לתמיד</answer>
+    <answer correct="false">מעביר את כל הרינדור לשרת</answer>
+    <explanation lang="he">זו ברירת המחדל מאז v22. הקומפוננטה נבדקת אחרי inputs חדשים, אירוע בה, שינוי ב-signal שהיא קוראת או markForCheck.</explanation>
+  </question>
+  <question id="prog_angular_112" level="3">
+    <prompt lang="he">באפליקציה שמשתמשת ב-zone.js, מה zone.js עושה בשביל change detection?</prompt>
+    <answer correct="false">שומר את ה-state של האפליקציה בין דפים</answer>
+    <answer correct="false">מטפל בניתוב בין הדפים של האפליקציה</answer>
+    <answer correct="false">מהדר את התבניות בדפדפן בזמן ריצה</answer>
+    <answer correct="true">מודיע ל-Angular כשעבודה אסינכרונית נגמרת</answer>
+    <explanation lang="he">zone.js עוטף APIs של הדפדפן כמו setTimeout, promises ואירועים, כדי ש-Angular יוכל להריץ change detection אחריהם.</explanation>
+  </question>
+  <question id="prog_angular_113" level="3">
+    <prompt lang="he">אפליקציות חדשות מ-Angular v21 הן zoneless. מה מתזמן בהן change detection?</prompt>
+    <answer correct="true">עדכוני signal, אירועי תבנית, markForCheck</answer>
+    <answer correct="false">כל setTimeout, Promise וקריאת fetch</answer>
+    <answer correct="false">טיימר מובנה של Angular שרץ כל 100 ms</answer>
+    <answer correct="false">רק קריאות ידניות ל-detectChanges בקוד</answer>
+    <explanation lang="he">בלי zone.js, Angular מגיב להודעות: signals שנקראים בתבנית, מאזינים בתבנית או ב-host, markForCheck ו-setInput.</explanation>
+  </question>
+  <question id="prog_angular_114" level="3">
+    <prompt lang="he">מה ngOnChanges מקבל?</prompt>
+    <answer correct="false">את אירוע ה-DOM שגרם לשינוי בערך ה-input</answer>
+    <answer correct="false">רשימה של מחלקות CSS שהשתנו באלמנט</answer>
+    <answer correct="true">SimpleChanges עם ערכים ישנים וחדשים</answer>
+    <answer correct="false">את הכתובת הנוכחית של הנתב</answer>
+    <explanation lang="he">לכל input שהשתנה יש previousValue, currentValue ו-firstChange. כשיש inputs קשורים, הקריאה הראשונה באה לפני ngOnInit.</explanation>
+  </question>
+  <question id="prog_angular_115" level="3">
+    <prompt lang="he">למה משתמשים ב-afterNextRender כדי לאתחל ספריית גרפים על canvas?</prompt>
+    <answer correct="false">הוא רץ לפני ה-constructor של הקומפוננטה</answer>
+    <answer correct="false">הוא רץ בשרת כדי לחסוך זמן</answer>
+    <answer correct="false">הוא רץ שוב בכל הקשה</answer>
+    <answer correct="true">הוא רץ אחרי הרינדור, ורק בדפדפן</answer>
+    <explanation lang="he">afterNextRender רץ פעם אחת אחרי הרינדור הבא, כשה-DOM כבר קיים, ולעולם לא רץ בזמן רינדור בשרת.</explanation>
+  </question>
+  <question id="prog_angular_116" level="3">
+    <prompt lang="he">איך קומפוננטת כרטיס מציגה את ה-header בנפרד משאר התוכן שמוקרן אליה?</prompt>
+    <answer correct="false">&lt;ng-content name="card-header" /&gt;</answer>
+    <answer correct="true">&lt;ng-content select="[card-header]" /&gt;</answer>
+    <answer correct="false">&lt;ng-slot name="card-header" /&gt;</answer>
+    <answer correct="false">&lt;ng-content [slot]="card-header" /&gt;</answer>
+    <explanation lang="he">select מקבל סלקטור CSS. ילדים שמתאימים לו נכנסים למשבצת הזאת, ו-&lt;ng-content /&gt; בלי select מקבל את כל השאר.</explanation>
+  </question>
+  <question id="prog_angular_117" level="3">
+    <prompt lang="he">בתבנית יש &lt;input #box&gt;. מה נותן box = viewChild&lt;ElementRef&gt;('box')?</prompt>
+    <answer correct="true">signal של ה-ElementRef של השדה</answer>
+    <answer correct="false">את הטקסט שהוקלד כרגע בשדה</answer>
+    <answer correct="false">עותק של התבנית של הקומפוננטה</answer>
+    <answer correct="false">Observable של הקשות</answer>
+    <explanation lang="he">viewChild מחזיר signal שמחזיק את תוצאת השאילתה. הערך שלו undefined עד שהתצוגה נוצרת.</explanation>
+  </question>
+  <question id="prog_angular_118" level="3">
+    <prompt lang="he">קומפוננטה רושמת את CartService ב-providers שלה. מה מקבל כל מופע של הקומפוננטה?</prompt>
+    <answer correct="false">את ה-CartService של כל האפליקציה</answer>
+    <answer correct="false">שום שירות עד ה-bootstrap</answer>
+    <answer correct="false">proxy לקריאה בלבד</answer>
+    <answer correct="true">מופע CartService משלו</answer>
+    <explanation lang="he">providers של קומפוננטה יוצרים מופע לכל מופע של הקומפוננטה, שמשותף לילדים שלה ונהרס יחד איתה.</explanation>
+  </question>
+  <question id="prog_angular_119" level="3">
+    <prompt lang="he">איך מזריקים ערך הגדרה, כמו מחרוזת של כתובת API?</prompt>
+    <answer correct="false">מזריקים אותו ישירות לפי הטיפוס string</answer>
+    <answer correct="false">שמים אותו במשתנה גלובלי על window</answer>
+    <answer correct="true">יוצרים InjectionToken ומספקים לו ערך</answer>
+    <answer correct="false">מוסיפים @Injectable לקבוע המחרוזת</answer>
+    <explanation lang="he">const API_URL = new InjectionToken&lt;string&gt;('API_URL');, אחר כך { provide: API_URL, useValue: '...' } ו-inject(API_URL).</explanation>
+  </question>
+  <question id="prog_angular_120" level="3">
+    <prompt lang="he">היכן מותר לקרוא ל-inject()?</prompt>
+    <answer correct="false">בכל מקום, גם בתוך setTimeout</answer>
+    <answer correct="true">ב-constructor או באתחול של שדה</answer>
+    <answer correct="false">רק בתוך ngOnInit</answer>
+    <answer correct="false">רק בקובץ main.ts</answer>
+    <explanation lang="he">inject() דורש injection context, כמו זמן הבנייה, factory של provider או runInInjectionContext. אחרת נזרקת שגיאה.</explanation>
+  </question>
+  <question id="prog_angular_121" level="4">
+    <prompt lang="he">pipe טהור מקבל מערך. הקומפוננטה קוראת ל-items.push(x). מה ה-pipe עושה?</prompt>
+    <answer correct="false">רץ מחדש ומציג את הפריט החדש</answer>
+    <answer correct="true">לא רץ מחדש: ההפניה למערך זהה</answer>
+    <answer correct="false">זורק שגיאה על השינוי במערך</answer>
+    <answer correct="false">רץ מחדש רק ב-build של production</answer>
+    <explanation lang="he">pipe טהור רץ מחדש רק כשההפניה לקלט משתנה. כותבים items = [...items, x] או משתמשים ב-pipe לא טהור.</explanation>
+  </question>
+  <question id="prog_angular_122" level="4">
+    <prompt lang="he">ההורה משנה את user.name באובייקט שמועבר ל-input של ילד OnPush. האם הילד מתעדכן?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">רק אם הילד משתמש ב-ngOnChanges</answer>
+    <answer correct="true">לא, ההפניה ב-input לא השתנתה</answer>
+    <answer correct="false">כן, אבל רק ב-dev mode</answer>
+    <explanation lang="he">Angular משווה inputs עם Object.is. אובייקט ששונה מבפנים הוא אותה הפניה, ולכן ילד OnPush לא נבדק.</explanation>
+  </question>
+  <question id="prog_angular_123" level="4">
+    <prompt lang="he">s = signal({ n: 1 }); s.update(o =&gt; { o.n = 2; return o; }); האם computed(() =&gt; s().n) מחושב מחדש?</prompt>
+    <answer correct="false">כן, update תמיד מודיע לקוראים</answer>
+    <answer correct="false">כן, אבל רק ברינדור הבא</answer>
+    <answer correct="false">נזרקת שגיאה על שינוי האובייקט</answer>
+    <answer correct="true">לא, זו אותה הפניה לאובייקט</answer>
+    <explanation lang="he">signals משווים עם Object.is כברירת מחדל. החזרת אותו אובייקט אינה שינוי, ולכן התלויים שומרים את הערך הישן.</explanation>
+  </question>
+  <question id="prog_angular_124" level="4">
+    <prompt lang="he">const d = computed(() =&gt; heavy(a())); אף אחד לא קורא את d. כמה פעמים heavy רץ?</prompt>
+    <answer correct="true">אף פעם, computed הוא עצלן</answer>
+    <answer correct="false">פעם אחת כש-d נוצר</answer>
+    <answer correct="false">בכל פעם ש-a משתנה</answer>
+    <answer correct="false">בכל change detection</answer>
+    <explanation lang="he">computed רץ רק כשקוראים אותו, ואז שומר את התוצאה עד שאחת התלויות משתנה.</explanation>
+  </question>
+  <question id="prog_angular_125" level="4">
+    <prompt lang="he">כפתור התחברות קורא ל-API בכל לחיצה. איזה אופרטור מתעלם מלחיצות בזמן שבקשה רצה?</prompt>
+    <answer correct="false">switchMap</answer>
+    <answer correct="false">mergeMap</answer>
+    <answer correct="false">concatMap</answer>
+    <answer correct="true">exhaustMap</answer>
+    <explanation lang="he">exhaustMap מתעלם מערכים חדשים כל עוד ה-Observable הפנימי פעיל, ואילו switchMap היה מבטל את הבקשה ומתחיל מחדש.</explanation>
+  </question>
+  <question id="prog_angular_126" level="4">
+    <prompt lang="he">effect קורא את count. handler אחד קורא ל-set(1), set(2) ו-set(3). כמה פעמים ה-effect ירוץ שוב?</prompt>
+    <answer correct="true">פעם אחת, עם 3</answer>
+    <answer correct="false">שלוש פעמים</answer>
+    <answer correct="false">פעמיים</answer>
+    <answer correct="false">אף פעם</answer>
+    <explanation lang="he">effects רצים באופן אסינכרוני, בזמן change detection, אחרי שסומנו לריצה, ולכן הם רואים רק את הערך האחרון, 3.</explanation>
+  </question>
+  <question id="prog_angular_127" level="4">
+    <prompt lang="he">effect קורא signal בתוך callback של setTimeout. האם ה-signal הזה נרשם כתלות?</prompt>
+    <answer correct="false">כן, כל קריאה של signal נרשמת</answer>
+    <answer correct="false">רק אם ה-signal הוא computed</answer>
+    <answer correct="true">לא, רק קריאות סינכרוניות נרשמות</answer>
+    <answer correct="false">כן, אבל רק אחרי ה-timeout הראשון</answer>
+    <explanation lang="he">תלויות נרשמות רק בזמן שפונקציית ה-effect רצה. קריאות ב-callbacks מאוחרים יותר קורות מחוץ למעקב.</explanation>
+  </question>
+  <question id="prog_angular_128" level="4">
+    <prompt lang="he">selected = linkedSignal(() =&gt; options()[0]). קובעים את selected ל-'b' ואז options משתנה. מה הערך?</prompt>
+    <answer correct="false">עדיין 'b', הערך שנקבע</answer>
+    <answer correct="true">הפריט הראשון של options החדש</answer>
+    <answer correct="false">undefined עד שקובעים אותו שוב</answer>
+    <answer correct="false">שגיאה, כי המקור השתנה</answer>
+    <explanation lang="he">ערך שנקבע ידנית נשמר עד שהמקור משתנה. אז linkedSignal מחושב מחדש, אלא אם אפשרות computation שומרת את הערך הקודם.</explanation>
+  </question>
+  <question id="prog_angular_129" level="4">
+    <prompt lang="he">מתי toSignal(obs$) נרשם ל-obs$?</prompt>
+    <answer correct="false">בפעם הראשונה שקוראים את ה-signal</answer>
+    <answer correct="false">כשהתבנית מוצגת</answer>
+    <answer correct="false">רק אחרי ש-obs$ מסתיים</answer>
+    <answer correct="true">מיד כשקוראים ל-toSignal</answer>
+    <explanation lang="he">toSignal נרשם מיד ומבטל את הרישום כשה-injection context שלו נהרס, למשל הקומפוננטה.</explanation>
+  </question>
+  <question id="prog_angular_130" level="4">
+    <prompt lang="he">שני pipes מסוג async בתבנית קוראים את אותו Observable של http.get. כמה בקשות נשלחות?</prompt>
+    <answer correct="true">שתיים, אחת לכל רישום</answer>
+    <answer correct="false">אחת, HttpClient שומר במטמון</answer>
+    <answer correct="false">אף אחת עד שלוחצים על כפתור</answer>
+    <answer correct="false">אחת, ה-async pipe משתף אותה</answer>
+    <explanation lang="he">כל רישום ל-Observable קר של HttpClient שולח בקשה משלו. shareReplay(1), או @let עם async pipe אחד, מונעים זאת.</explanation>
+  </question>
+  <question id="prog_angular_131" level="4">
+    <prompt lang="he">מה forkJoin([a$, b$]) פולט?</prompt>
+    <answer correct="false">כל ערך מכל אחד מהמקורות ברגע שהוא מגיע</answer>
+    <answer correct="false">את הערך הראשון שאחד מהם פולט</answer>
+    <answer correct="true">את הערך האחרון של כל אחד, כשכולם מסתיימים</answer>
+    <answer correct="false">זוג חדש של ערכים בכל פעם ששניהם פולטים</answer>
+    <explanation lang="he">forkJoin מחכה שכל המקורות יסתיימו ופולט מערך אחד. הוא מתאים לקריאות HTTP מקבילות, שפולטות פעם אחת ומסתיימות.</explanation>
+  </question>
+  <question id="prog_angular_132" level="4">
+    <prompt lang="he">מה עושה combineLatest([a$, b$])?</prompt>
+    <answer correct="false">מחכה ששניהם יסתיימו ואז פולט פעם אחת</answer>
+    <answer correct="true">פולט את הערכים האחרונים כשאחד מהם פולט</answer>
+    <answer correct="false">פולט רק כששניהם פולטים יחד</answer>
+    <answer correct="false">פולט קודם את כל a$ ואחר כך את כל b$</answer>
+    <explanation lang="he">אחרי שכל מקור פלט לפחות פעם אחת, כל ערך חדש מאחד מהם פולט מערך של הערכים האחרונים.</explanation>
+  </question>
+  <question id="prog_angular_133" level="4">
+    <prompt lang="he">כש-user: User | null, הביטוי {{ user.name }} נכשל בבדיקת הטיפוסים. איזו תבנית מתקנת זאת?</prompt>
+    <answer correct="false">{{ user-&gt;name }}</answer>
+    <answer correct="false">{{ (user).name }}</answer>
+    <answer correct="false">{{ user.name ?? }}</answer>
+    <answer correct="true">{{ user?.name }}</answer>
+    <explanation lang="he">בדיקת התבניות המחמירה יודעת ש-user עשוי להיות null. ?. מחזיר undefined במקום להיכשל, וגם @if (user) מצמצם את הטיפוס.</explanation>
+  </question>
+  <question id="prog_angular_134" level="4">
+    <prompt lang="he">רשומים ה-interceptors [a, b]. באיזה סדר הם מטפלים בבקשה ובתשובה?</prompt>
+    <answer correct="true">בקשה: a ואז b. תשובה: b ואז a</answer>
+    <answer correct="false">בקשה: a ואז b. תשובה: a ואז b</answer>
+    <answer correct="false">בקשה: b ואז a. תשובה: a ואז b</answer>
+    <answer correct="false">בסדר אקראי</answer>
+    <explanation lang="he">כל interceptor עוטף את הבא אחריו. הבקשה עוברת ב-a, ב-b ואז בשרת, והתשובה חוזרת דרך b ואז דרך a.</explanation>
+  </question>
+  <question id="prog_angular_135" level="4">
+    <prompt lang="he">http.get&lt;User&gt;('/api/me') מחזיר JSON שחסר בו שדה. מה Angular עושה?</prompt>
+    <answer correct="false">זורק שגיאת ולידציה עבור השדה החסר</answer>
+    <answer correct="false">ממלא את השדה החסר בערך null</answer>
+    <answer correct="true">כלום: &lt;User&gt; הוא טיפוס לקומפילציה בלבד</answer>
+    <answer correct="false">שולח את הבקשה שוב כדי לקבל את השדה החסר</answer>
+    <explanation lang="he">פרמטר הטיפוס רק אומר ל-TypeScript למה לצפות. HttpClient לא בודק את התשובה, ולכן אם צריך, בודקים אותה בקוד.</explanation>
+  </question>
+  <question id="prog_angular_136" level="4">
+    <prompt lang="he">איך בקשה יכולה לסמן ל-interceptor לא להוסיף את ה-header של ההזדהות?</prompt>
+    <answer correct="false">קובעים לבקשה HTTP method בשם SKIP</answer>
+    <answer correct="true">מעבירים HttpContextToken ב-context שלה</answer>
+    <answer correct="false">משתמשים במופע נוסף של HttpClient</answer>
+    <answer correct="false">קוראים ל-next() פעמיים בתוך ה-interceptor</answer>
+    <explanation lang="he">HttpContext מעביר מטא-דאטה ש-interceptors קוראים עם req.context.get(TOKEN), והוא לעולם לא נשלח לשרת.</explanation>
+  </question>
+  <question id="prog_angular_137" level="4">
+    <prompt lang="he">במה canMatch שונה מ-canActivate?</prompt>
+    <answer correct="false">הוא רץ אחרי שהקומפוננטה נטענת</answer>
+    <answer correct="false">הוא יכול להחזיר רק true, לעולם לא false</answer>
+    <answer correct="false">הוא רץ רק בזמן רינדור בשרת</answer>
+    <answer correct="true">כשהוא מחזיר false, הנתב מנסה נתיבים אחרים</answer>
+    <explanation lang="he">canMatch קובע אם הנתיב מתאים בכלל. כשהוא מחזיר false הנתב ממשיך לחפש, והקוד של נתיב עצל לא נטען.</explanation>
+  </question>
+  <question id="prog_angular_138" level="4">
+    <prompt lang="he">UserPage קורא את route.snapshot.paramMap פעם אחת. עוברים מ-/user/1 ל-/user/2. מה קורה?</prompt>
+    <answer correct="true">היא נשמרת ועדיין מציגה את משתמש 1</answer>
+    <answer correct="false">נוצר מופע חדש שמציג את משתמש 2</answer>
+    <answer correct="false">הדף כולו נטען מחדש מהשרת</answer>
+    <answer correct="false">הנתב זורק שגיאת ניווט</answer>
+    <explanation lang="he">כברירת מחדל הנתב משתמש שוב באותה קומפוננטה כשרק הפרמטרים משתנים. כדי להגיב משתמשים ב-paramMap כ-Observable או ב-input.</explanation>
+  </question>
+  <question id="prog_angular_139" level="4">
+    <prompt lang="he">עם withComponentInputBinding(), איך קומפוננטה בנתיב מקבלת את הפרמטר :id?</prompt>
+    <answer correct="false">id = inject(ID)</answer>
+    <answer correct="false">id = route('id')</answer>
+    <answer correct="true">id = input&lt;string&gt;()</answer>
+    <answer correct="false">@Param() id</answer>
+    <explanation lang="he">הנתב קושר פרמטרים של הנתיב וה-query, data סטטי ותוצאות של resolvers ל-inputs עם שם תואם.</explanation>
+  </question>
+  <question id="prog_angular_140" level="4">
+    <prompt lang="he">new FormControl('') בלי אפשרויות. מה הטיפוס של הערך שלו?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="true">string | null</answer>
+    <answer correct="false">any</answer>
+    <answer correct="false">string | undefined</answer>
+    <explanation lang="he">reset() מחזיר control ל-null אלא אם הוא nonNullable, ולכן הטיפוס הוא string | null. עם { nonNullable: true } הוא string.</explanation>
+  </question>
+  <question id="prog_angular_141" level="4">
+    <prompt lang="he">ב-FormGroup יש control מושבת. מה ההבדל בין value ל-getRawValue()?</prompt>
+    <answer correct="false">getRawValue מדלג על כל ה-validators</answer>
+    <answer correct="false">value הוא מחרוזת JSON של הטופס</answer>
+    <answer correct="false">אין הבדל, שניהם מחזירים אותו אובייקט</answer>
+    <answer correct="true">value משמיט controls מושבתים</answer>
+    <explanation lang="he">controls מושבתים לא נכללים ב-value, ולכן הטיפוס שלו הוא Partial. getRawValue() כולל את כל ה-controls.</explanation>
+  </question>
+  <question id="prog_angular_142" level="4">
+    <prompt lang="he">ל-control יש validators סינכרוניים ו-validator אסינכרוני. מתי האסינכרוני רץ?</prompt>
+    <answer correct="true">רק אחרי שכל הסינכרוניים עוברים</answer>
+    <answer correct="false">לפני שה-validators הסינכרוניים רצים</answer>
+    <answer correct="false">רק כשהטופס נשלח</answer>
+    <answer correct="false">במקביל ל-validators הסינכרוניים</answer>
+    <explanation lang="he">Angular מדלג על validators אסינכרוניים כל עוד יש שגיאות סינכרוניות. בזמן שאחד רץ, הסטטוס של ה-control הוא PENDING.</explanation>
+  </question>
+  <question id="prog_angular_143" level="4">
+    <prompt lang="he">איזה interface מאפשר לקומפוננטה מותאמת לעבוד עם formControlName ו-ngModel?</prompt>
+    <answer correct="false">Validator</answer>
+    <answer correct="false">OnChanges</answer>
+    <answer correct="true">ControlValueAccessor</answer>
+    <answer correct="false">FormControlDirective</answer>
+    <explanation lang="he">מממשים writeValue, registerOnChange ו-registerOnTouched ומספקים את המחלקה כ-NG_VALUE_ACCESSOR.</explanation>
+  </question>
+  <question id="prog_angular_144" level="4">
+    <prompt lang="he">במה viewProviders שונים מ-providers בקומפוננטה?</prompt>
+    <answer correct="false">viewProviders משותפים לכל האפליקציה</answer>
+    <answer correct="true">תוכן מוקרן לא רואה את viewProviders</answer>
+    <answer correct="false">providers גלויים רק בבדיקות</answer>
+    <answer correct="false">viewProviders קיימים רק בשרת</answer>
+    <explanation lang="he">viewProviders גלויים לתצוגה של הקומפוננטה עצמה, אבל לא לתוכן שמוקרן אליה עם &lt;ng-content&gt;.</explanation>
+  </question>
+  <question id="prog_angular_145" level="4">
+    <prompt lang="he">מה מחזיר inject(Logger, { optional: true }) כשאין provider?</prompt>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">Logger חדש</answer>
+    <answer correct="false">נזרקת NullInjectorError</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="he">בלי optional, provider חסר גורם ל-NullInjectorError. עם optional: true, inject מחזיר null במקום זאת.</explanation>
+  </question>
+  <question id="prog_angular_146" level="4">
+    <prompt lang="he">מה עושה { provide: Logger, useExisting: FileLogger }?</prompt>
+    <answer correct="false">יוצר FileLogger נוסף עבור Logger</answer>
+    <answer correct="true">הופך את Logger לכינוי למופע של FileLogger</answer>
+    <answer correct="false">משתמש ב-Logger רק אם FileLogger נכשל</answer>
+    <answer correct="false">מעתיק את כל המתודות של FileLogger ל-Logger</answer>
+    <explanation lang="he">useExisting מחזיר את המופע שכבר סופק עבור FileLogger, ואילו useClass: FileLogger היה יוצר מופע נפרד.</explanation>
+  </question>
+  <question id="prog_angular_147" level="4">
+    <prompt lang="he">מה עושה multi: true ב-provider?</prompt>
+    <answer correct="true">מוסיף את הערך למערך של אותו token</answer>
+    <answer correct="false">יוצר מופעים רבים של מחלקה</answer>
+    <answer correct="false">משתף אותו בין אפליקציות באותו דף</answer>
+    <answer correct="false">מספק אותו בכל injector באפליקציה</answer>
+    <explanation lang="he">כמה providers מסוג multi לאותו token נאספים, כך ש-inject(TOKEN) מחזיר מערך של כל הערכים שלהם.</explanation>
+  </question>
+  <question id="prog_angular_148" level="4">
+    <prompt lang="he">קומפוננטת ילד קוראת input מסוג required ב-constructor שלה. מה קורה?</prompt>
+    <answer correct="false">מתקבל undefined בינתיים</answer>
+    <answer correct="false">מתקבל ערך ברירת המחדל של ה-input</answer>
+    <answer correct="true">נזרקת שגיאה: ל-input עוד אין ערך</answer>
+    <answer correct="false">הקריאה מחכה עד שההורה קובע ערך</answer>
+    <explanation lang="he">inputs נקבעים אחרי הבנייה. קריאה של input.required() לפני כן זורקת שגיאה, ולכן קוראים אותו ב-computed, ב-effect או ב-ngOnInit.</explanation>
+  </question>
+  <question id="prog_angular_149" level="4">
+    <prompt lang="he">מה contentChild() מוצא ש-viewChild() לא מוצא?</prompt>
+    <answer correct="false">אלמנטים בתבנית של הקומפוננטה עצמה</answer>
+    <answer correct="false">אלמנטים ב-index.html</answer>
+    <answer correct="false">אלמנטים של נתיבים אחרים</answer>
+    <answer correct="true">אלמנטים שהוקרנו לתוך הקומפוננטה</answer>
+    <explanation lang="he">viewChild מחפש בתבנית של הקומפוננטה עצמה, ו-contentChild מחפש בתוכן שההורה הניח בין התגיות שלה.</explanation>
+  </question>
+  <question id="prog_angular_150" level="4">
+    <prompt lang="he">מתי מופיעה השגיאה ExpressionChangedAfterItHasBeenCheckedError?</prompt>
+    <answer correct="true">ב-dev mode, כשערך משתנה אחרי שנבדק</answer>
+    <answer correct="false">ב-production, בכל רינדור איטי</answer>
+    <answer correct="false">כשבקשת HTTP נכשלת בזמן רינדור</answer>
+    <answer correct="false">כששתי קומפוננטות חולקות selector אחד</answer>
+    <explanation lang="he">ב-dev mode Angular בודק את ה-bindings פעם נוספת. אם ערך השתנה, למשל ילד שינה state של ההורה, מדווחת השגיאה הזאת.</explanation>
+  </question>
+  <question id="prog_angular_151" level="4">
+    <prompt lang="he">מה עושה ChangeDetectorRef.markForCheck()?</prompt>
+    <answer correct="true">מסמן אותה ואת האבות שלה לבדיקה</answer>
+    <answer correct="false">מריץ change detection כבר עכשיו</answer>
+    <answer correct="false">מנתק את הקומפוננטה מבדיקות</answer>
+    <answer correct="false">יוצר את הקומפוננטה מחדש</answer>
+    <explanation lang="he">markForCheck מתזמן בדיקה של הקומפוננטה ושל האבות שלה, ואילו detectChanges בודק את התצוגה מיד ובאופן סינכרוני.</explanation>
+  </question>
+  <question id="prog_angular_152" level="4">
+    <prompt lang="he">באפליקציה zoneless, setTimeout(() =&gt; this.msg = 'done') משנה שדה רגיל. מה קורה?</prompt>
+    <answer correct="false">התצוגה מתעדכנת מיד</answer>
+    <answer correct="true">התצוגה לא מתעדכנת מעצמה</answer>
+    <answer correct="false">Angular זורק שגיאה</answer>
+    <answer correct="false">zone.js נטען אוטומטית</answer>
+    <explanation lang="he">בלי zone.js אף אחד לא מודיע ל-Angular על השינוי. הופכים את msg ל-signal או קוראים ל-markForCheck כדי לתזמן עדכון.</explanation>
+  </question>
+  <question id="prog_angular_153" level="4">
+    <prompt lang="he">signal שנקרא בתבנית של קומפוננטת OnPush משתנה. אילו קומפוננטות מתרעננות?</prompt>
+    <answer correct="false">כל הקומפוננטות באפליקציה</answer>
+    <answer correct="false">רק קומפוננטת השורש של האפליקציה</answer>
+    <answer correct="true">רק קומפוננטות שהתבנית שלהן קוראת אותו</answer>
+    <answer correct="false">כל קומפוננטות ה-OnPush שמוצגות כרגע בדף</answer>
+    <explanation lang="he">Angular מרענן רק את התצוגות שקוראות את ה-signal שהשתנה, ולא כל קומפוננטה בדרך אליהן.</explanation>
+  </question>
+  <question id="prog_angular_154" level="4">
+    <prompt lang="he">אילו תלויות של בלוק @defer באמת נטענות בעצלות?</prompt>
+    <answer correct="false">כולן, כולל ה-services שבשימוש</answer>
+    <answer correct="false">רק services שמוזרקים בתוך הבלוק</answer>
+    <answer correct="false">רק NgModules שהקומפוננטה מייבאת</answer>
+    <answer correct="true">תלויות standalone שבשימוש רק ב-@defer</answer>
+    <explanation lang="he">קומפוננטות, directives ו-pipes חייבים להיות standalone ולא לשמש מחוץ ל-@defer באותו קובץ, אחרת הם נטענים מראש.</explanation>
+  </question>
+  <question id="prog_angular_155" level="4">
+    <prompt lang="he">בזמן SSR בלי incremental hydration, מה השרת מציג עבור בלוק @defer?</prompt>
+    <answer correct="true">את תוכן ה-@placeholder, או כלום</answer>
+    <answer correct="false">את התוכן הנדחה עצמו, מרונדר במלואו</answer>
+    <answer correct="false">את בלוק ה-@loading, עד ה-hydration</answer>
+    <answer correct="false">הודעת שגיאה במקום הבלוק</answer>
+    <explanation lang="he">triggers לא רצים בשרת, ולכן הוא מציג את ה-placeholder. אחר כך הדפדפן עושה hydration ומפעיל את ה-triggers.</explanation>
+  </question>
+  <question id="prog_angular_156" level="4">
+    <prompt lang="he">בלוק @defer (when ready()) כבר הוצג. ready() הופך ל-false. מה קורה?</prompt>
+    <answer correct="false">הוא חוזר ל-placeholder</answer>
+    <answer correct="true">הוא נשאר מוצג</answer>
+    <answer correct="false">הוא מציג שוב את @loading</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <explanation lang="he">triggers של defer פועלים פעם אחת. אחרי שהתוכן נטען והוצג, הבלוק לא חוזר ל-placeholder.</explanation>
+  </question>
+  <question id="prog_angular_157" level="4">
+    <prompt lang="he">עם SSR, היכן צריך להריץ קוד שמשתמש ב-localStorage?</prompt>
+    <answer correct="false">ב-constructor של הקומפוננטה, כרגיל</answer>
+    <answer correct="false">באתחול של שדה במחלקת הקומפוננטה</answer>
+    <answer correct="true">ב-afterNextRender או אחרי בדיקת דפדפן</answer>
+    <answer correct="false">ב-data של הגדרת הנתיב</answer>
+    <explanation lang="he">משתנים גלובליים של הדפדפן כמו window ו-localStorage לא קיימים בשרת. afterNextRender ו-isPlatformBrowser מריצים קוד רק בדפדפן.</explanation>
+  </question>
+  <question id="prog_angular_158" level="4">
+    <prompt lang="he">מה עושה hydration, שמופעל עם provideClientHydration()?</prompt>
+    <answer correct="false">שולח את ה-state של האפליקציה בחזרה לשרת</answer>
+    <answer correct="false">מוריד מראש את כל הנתיבים העצלים</answer>
+    <answer correct="false">דוחס את התמונות ב-HTML מהשרת</answer>
+    <answer correct="true">משתמש שוב ב-DOM מהשרת במקום לבנות אותו</answer>
+    <explanation lang="he">הלקוח מתחבר לצמתי ה-DOM הקיימים ומוסיף מאזינים, וכך נמנע הבהוב ומשתפרים מדדים כמו LCP ו-CLS.</explanation>
+  </question>
+  <question id="prog_angular_159" level="4">
+    <prompt lang="he">כברירת מחדל, באיזה סדר ה-pipe בשם keyvalue מחזיר את הרשומות של אובייקט?</prompt>
+    <answer correct="false">לפי סדר ההוספה</answer>
+    <answer correct="false">ממוינות לפי הערך</answer>
+    <answer correct="true">ממוינות לפי המפתח</answer>
+    <answer correct="false">בסדר אקראי</answer>
+    <explanation lang="he">keyvalue ממיין את הרשומות לפי המפתח בסדר Unicode. אפשר להעביר compareFn כדי לשנות זאת, או null כדי לשמור על הסדר המקורי.</explanation>
+  </question>
+  <question id="prog_angular_160" level="4">
+    <prompt lang="he">איך מתפרש {{ isVip ? 'gold' : 'basic' | uppercase }}?</prompt>
+    <answer correct="true">isVip ? 'gold' : ('basic' | uppercase)</answer>
+    <answer correct="false">(isVip ? 'gold' : 'basic') | uppercase</answer>
+    <answer correct="false">זו שגיאת תחביר</answer>
+    <answer correct="false">uppercase חל על isVip</answer>
+    <explanation lang="he">אופרטור ה-pipe קודם לאופרטור הטרנרי, ולכן רק 'basic' עובר ל-uppercase. כדי להעביר את כל התוצאה מוסיפים סוגריים.</explanation>
+  </question>
+  <question id="prog_angular_161" level="5">
+    <prompt lang="he">הפונקציה של computed זורקת שגיאה. קוראים אותו שוב לפני שתלות כלשהי משתנה. מה קורה?</prompt>
+    <answer correct="false">הפונקציה רצה שוב מיד מההתחלה</answer>
+    <answer correct="false">מתקבל undefined בקריאה הזאת</answer>
+    <answer correct="true">השגיאה השמורה נזרקת שוב, בלי ריצה</answer>
+    <answer correct="false">מתקבל הערך התקין האחרון שחושב</answer>
+    <explanation lang="he">computed שומר שגיאות כמו ערכים. הוא זורק שוב את אותה שגיאה עד שתלות משתנה וגורמת לריצה חדשה.</explanation>
+  </question>
+  <question id="prog_angular_162" level="5">
+    <prompt lang="he">a ו-b נגזרים מ-x, ו-total = computed(() =&gt; a() + b()). כש-x משתנה, total יכול לערבב a חדש עם b ישן?</prompt>
+    <answer correct="false">כן, לרגע קצר</answer>
+    <answer correct="true">לא, signals הם glitch-free</answer>
+    <answer correct="false">רק באפליקציות zoneless</answer>
+    <answer correct="false">רק אם קוראים את a קודם</answer>
+    <explanation lang="he">שינוי רק מסמן את התלויים כלא עדכניים, והערכים מחושבים מחדש כשקוראים אותם, ולכן total לעולם לא רואה ערבוב לא עקבי.</explanation>
+  </question>
+  <question id="prog_angular_163" level="5">
+    <prompt lang="he">מה עושה הפונקציה onCleanup שמועברת ל-effect?</prompt>
+    <answer correct="false">עוצרת את ה-effect לתמיד אחרי ריצה אחת</answer>
+    <answer correct="false">מאפסת את כל ה-signals שה-effect קרא</answer>
+    <answer correct="false">מנקה את המטמון של הדפדפן עבור הדף</answer>
+    <answer correct="true">מריצה קוד לפני הריצה הבאה או בהריסה</answer>
+    <explanation lang="he">effect((onCleanup) =&gt; { const t = setInterval(...); onCleanup(() =&gt; clearInterval(t)); }) מונע דליפות בין ריצות.</explanation>
+  </question>
+  <question id="prog_angular_164" level="5">
+    <prompt lang="he">s = signal(0); toObservable(s).subscribe(log); s.set(1); s.set(2); s.set(3); מה נרשם?</prompt>
+    <answer correct="true">רק 3</answer>
+    <answer correct="false">1, 2, 3</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="false">0, 1, 2, 3</answer>
+    <explanation lang="he">toObservable משתמש ב-effect, שרץ מאוחר יותר ורואה רק את הערך הסופי. signals אף פעם לא מודיעים על שינוי באופן סינכרוני.</explanation>
+  </question>
+  <question id="prog_angular_165" level="5">
+    <prompt lang="he">term$.pipe(switchMap(t =&gt; http.get(t)), catchError(() =&gt; of([]))). בקשה אחת נכשלת. מה קורה?</prompt>
+    <answer correct="false">נפלט [] והחיפוש ממשיך</answer>
+    <answer correct="false">הבקשה שנכשלה נשלחת שוב</answer>
+    <answer correct="true">נפלט [] והזרם מסתיים</answer>
+    <answer correct="false">השגיאה פשוט נבלעת</answer>
+    <explanation lang="he">catchError על הזרם החיצוני מחליף אותו ב-of([]), שמסתיים. כדי שהחיפוש ימשיך, שמים את catchError בתוך ה-switchMap.</explanation>
+  </question>
+  <question id="prog_angular_166" level="5">
+    <prompt lang="he">@let total = price() * qty(); האם (click)="total = 0" יכול לשנות אותו?</prompt>
+    <answer correct="false">כן, כמו כל שדה במחלקה</answer>
+    <answer correct="false">רק בתוך בלוק @if</answer>
+    <answer correct="false">כן, אבל רק פעם אחת בכל רינדור</answer>
+    <answer correct="true">לא, ערכי @let הם לקריאה בלבד</answer>
+    <explanation lang="he">@let מצהיר על משתנה תבנית לקריאה בלבד. הוא מתעדכן בעצמו כש-price או qty משתנים, אבל אי אפשר להציב בו ערך.</explanation>
+  </question>
+  <question id="prog_angular_167" level="5">
+    <prompt lang="he">service ברמת root מזריק token שסופק רק ב-providers של נתיב עצל. מה קורה?</prompt>
+    <answer correct="false">הוא מקבל בשקט את הערך מהנתיב העצל</answer>
+    <answer correct="true">שגיאה: root לא רואה providers של נתיב</answer>
+    <answer correct="false">הוא מקבל undefined עבור ה-token</answer>
+    <answer correct="false">Angular מעתיק את ה-provider אל ה-root</answer>
+    <explanation lang="he">החיפוש עולה מ-injector רק אל ההורים שלו. ל-injector הראשי אין גישה ל-injector הצאצא של נתיב עצל.</explanation>
+  </question>
+  <question id="prog_angular_168" level="5">
+    <prompt lang="he">איזו אפשרות גורמת ל-inject() לחפש רק מה-injector של ההורה ומעלה?</prompt>
+    <answer correct="false">{ self: true }</answer>
+    <answer correct="false">{ host: true }</answer>
+    <answer correct="true">{ skipSelf: true }</answer>
+    <answer correct="false">{ optional: true }</answer>
+    <explanation lang="he">skipSelf מתעלם מה-providers של האלמנט הנוכחי. שימוש נפוץ הוא תפריט מקונן שמזריק את התפריט ההורה שלו.</explanation>
+  </question>
+  <question id="prog_angular_169" level="5">
+    <prompt lang="he">באיזה סדר רצים לראשונה ngAfterViewInit, ngOnInit ו-ngAfterContentInit?</prompt>
+    <answer correct="true">ngOnInit, ngAfterContentInit, ngAfterViewInit</answer>
+    <answer correct="false">ngOnInit, ngAfterViewInit, ngAfterContentInit</answer>
+    <answer correct="false">ngAfterContentInit, ngOnInit, ngAfterViewInit</answer>
+    <answer correct="false">ngAfterViewInit, ngAfterContentInit, ngOnInit</answer>
+    <explanation lang="he">Angular מאתחל קודם את הקומפוננטה, אחר כך את התוכן המוקרן אליה ולבסוף את התצוגה שלה ואת קומפוננטות הילד.</explanation>
+  </question>
+  <question id="prog_angular_170" level="5">
+    <prompt lang="he">למה afterNextRender מקבל שלבים כמו write ו-read?</prompt>
+    <answer correct="false">כדי להריץ את אותו קוד בשרת ובלקוח</answer>
+    <answer correct="false">כדי לבחור אם להשתמש ב-zone.js או ב-zoneless</answer>
+    <answer correct="false">כדי לקבוע באיזה סדר נתיבים נטענים</answer>
+    <answer correct="true">כדי למנוע layout כפוי בסידור עבודת ה-DOM</answer>
+    <explanation lang="he">Angular מריץ קודם earlyRead, אחר כך write, אחר כך mixedReadWrite ובסוף read, כך שכתיבות ל-DOM לא מתערבבות עם קריאות layout.</explanation>
+  </question>
+  <question id="prog_angular_171" level="5">
+    <prompt lang="he">afterRender קיבל שם חדש ב-Angular v20. איך הוא נקרא היום?</prompt>
+    <answer correct="false">afterAllRender</answer>
+    <answer correct="true">afterEveryRender</answer>
+    <answer correct="false">onRender</answer>
+    <answer correct="false">afterViewRender</answer>
+    <explanation lang="he">afterEveryRender רץ אחרי כל רינדור, ו-afterNextRender רץ פעם אחת אחרי הרינדור הבא. שניהם רצים רק בדפדפן.</explanation>
+  </question>
+  <question id="prog_angular_172" level="5">
+    <prompt lang="he">על אותו נתיב יש guard ו-resolver. מי רץ קודם?</prompt>
+    <answer correct="false">ה-resolver, כדי שה-guards יקראו את המידע שלו</answer>
+    <answer correct="false">שניהם רצים באותו זמן, במקביל</answer>
+    <answer correct="true">ה-guard. resolvers רצים רק אם הוא עובר</answer>
+    <answer correct="false">מי שמוגדר ראשון בנתיב</answer>
+    <explanation lang="he">הנתב בודק קודם את ה-guards, כמו canDeactivate ו-canActivate. resolvers רצים רק אחרי שכל ה-guards מאשרים את הניווט.</explanation>
+  </question>
+  <question id="prog_angular_173" level="5">
+    <prompt lang="he">עם withComponentInputBinding(), גם query param וגם resolver מספקים id. מי גובר?</prompt>
+    <answer correct="true">ה-resolver</answer>
+    <answer correct="false">ה-query param</answer>
+    <answer correct="false">הפרמטר בנתיב</answer>
+    <answer correct="false">אף אחד, זו שגיאה</answer>
+    <explanation lang="he">ה-inputs נקשרים מ-query params, מפרמטרים של הנתיב, מ-data סטטי ולבסוף מ-resolvers. מקור מאוחר גובר, ולכן ה-resolver מנצח.</explanation>
+  </question>
+  <question id="prog_angular_174" level="5">
+    <prompt lang="he">לנתיב יש providers: [CartService] ו-loadChildren. היכן נמצא המופע של CartService?</prompt>
+    <answer correct="false">ב-injector הראשי, כמו providedIn root</answer>
+    <answer correct="false">ב-injector של כל קומפוננטת ילד</answer>
+    <answer correct="false">ב-injector של הפלטפורמה, שמשותף לאפליקציות</answer>
+    <answer correct="true">ב-environment injector של הנתיב הזה</answer>
+    <explanation lang="he">providers של נתיב יוצרים environment injector עבור הנתיב. הנתיב והילדים שלו חולקים שם מופע אחד.</explanation>
+  </question>
+  <question id="prog_angular_175" level="5">
+    <prompt lang="he">מה עושה @Component({ hostDirectives: [Tooltip] })?</prompt>
+    <answer correct="false">מייבא את Tooltip לשימוש בתבנית</answer>
+    <answer correct="true">מפעיל את Tooltip על האלמנט המארח</answer>
+    <answer correct="false">יוצר service בשם Tooltip</answer>
+    <answer correct="false">טוען את Tooltip בעצלות</answer>
+    <explanation lang="he">ה-directive composition API מצמיד directives מסוג standalone לאלמנט המארח. ה-inputs וה-outputs שלהם נחשפים רק אם מפרטים אותם.</explanation>
+  </question>
+  <question id="prog_angular_176" level="5">
+    <prompt lang="he">מאז Angular v22, באיזו אסטרטגיית change detection קומפוננטה משתמשת כברירת מחדל?</prompt>
+    <answer correct="false">Eager</answer>
+    <answer correct="true">OnPush</answer>
+    <answer correct="false">Default</answer>
+    <answer correct="false">Zoneless</answer>
+    <explanation lang="he">OnPush הפך לברירת המחדל ב-v22. ChangeDetectionStrategy.Eager שומר על ההתנהגות הישנה של בדיקה תמיד, ו-Default מסומן כ-deprecated.</explanation>
+  </question>
+  <question id="prog_angular_177" level="5">
+    <prompt lang="he">ב-Angular v22, באיזה API משתמש HttpClient כברירת מחדל כדי לשלוח בקשות?</prompt>
+    <answer correct="true">fetch</answer>
+    <answer correct="false">XMLHttpRequest</answer>
+    <answer correct="false">WebSocket</answer>
+    <answer correct="false">navigator.sendBeacon</answer>
+    <explanation lang="he">FetchBackend הוא ברירת המחדל, ולכן withFetch() כבר לא נחוץ. withXhr() עובר ל-XMLHttpRequest, למשל לדיווח על התקדמות העלאה.</explanation>
+  </question>
+  <question id="prog_angular_178" level="5">
+    <prompt lang="he">באפליקציה zoneless, האם setValue('x') של טופס ריאקטיבי מתזמן change detection בעצמו?</prompt>
+    <answer correct="false">כן, כל עדכון של טופס מתזמן</answer>
+    <answer correct="false">רק בקומפוננטת OnPush</answer>
+    <answer correct="true">לא, הוא לא מודיע ל-Angular</answer>
+    <answer correct="false">רק ב-build של dev mode</answer>
+    <explanation lang="he">עדכונים של טפסים ריאקטיביים לא מתזמנים change detection. bindings בתבנית שקוראים את הטופס צריכים signal או markForCheck.</explanation>
+  </question>
+  <question id="prog_angular_179" level="5">
+    <prompt lang="he">מה קורה ל-NgZone.onStable באפליקציה zoneless?</prompt>
+    <answer correct="false">הוא פולט אחרי כל רינדור</answer>
+    <answer correct="false">הוא פולט פעם אחת בעליית האפליקציה</answer>
+    <answer correct="false">הוא זורק שגיאה כשנרשמים אליו</answer>
+    <answer correct="true">הוא אף פעם לא פולט</answer>
+    <explanation lang="he">בלי zone.js, onStable ו-onMicrotaskEmpty אף פעם לא פולטים. במקומם משתמשים ב-afterNextRender או ב-afterEveryRender.</explanation>
+  </question>
+  <question id="prog_angular_180" level="5">
+    <prompt lang="he">בבדיקה עם TestBed, מה עושה fixture.componentRef.setInput('name', 'Ann')?</prompt>
+    <answer correct="true">קובע input כמו binding של הורה</answer>
+    <answer correct="false">כותב ישירות לשדה פרטי במחלקה</answer>
+    <answer correct="false">מחליף את התבנית של הקומפוננטה</answer>
+    <answer correct="false">מחליף את ה-input ב-spy של בדיקה</answer>
+    <explanation lang="he">setInput עובד גם עם signal inputs, שאי אפשר לקבוע ישירות, ומסמן את הקומפוננטה ל-change detection.</explanation>
+  </question>
+  <question id="prog_angular_181" level="5">
+    <prompt lang="he">איך בודקים בבדיקה ששירות שלח GET ל-/api/users?</prompt>
+    <answer correct="false">router.navigate(['/api/users'])</answer>
+    <answer correct="false">fixture.detectChanges('/api/users')</answer>
+    <answer correct="true">httpTesting.expectOne('/api/users')</answer>
+    <answer correct="false">TestBed.request('/api/users')</answer>
+    <explanation lang="he">עם provideHttpClientTesting(), HttpTestingController.expectOne מוצא את הבקשה, flush() עונה לה ו-verify() בודק שאין בקשות נוספות.</explanation>
+  </question>
+  <question id="prog_angular_182" level="5">
+    <prompt lang="he">פרויקטים חדשים של Angular CLI מ-v21 מריצים בדיקות יחידה עם איזה runner כברירת מחדל?</prompt>
+    <answer correct="false">Karma</answer>
+    <answer correct="true">Vitest</answer>
+    <answer correct="false">Jest</answer>
+    <answer correct="false">Mocha</answer>
+    <explanation lang="he">פרויקטים חדשים כוללים Vitest עם jsdom. Karma עם Jasmine היה ברירת המחדל קודם, והוא עדיין נתמך.</explanation>
+  </question>
+  <question id="prog_angular_183" level="5">
+    <prompt lang="he">ב-Angular v22, באיזה change detection משתמש TestBed כברירת מחדל, גם כש-zone.js נטען?</prompt>
+    <answer correct="true">zoneless</answer>
+    <answer correct="false">מבוסס zone.js</answer>
+    <answer correct="false">אף אחד, עד שקוראים ל-detectChanges</answer>
+    <answer correct="false">מה שמוגדר ב-main.ts</answer>
+    <explanation lang="he">TestBed הוא zoneless כברירת מחדל. כדי לבדוק התנהגות מבוססת zone.js מוסיפים provideZoneChangeDetection() ל-providers שלו.</explanation>
+  </question>
+  <question id="prog_angular_184" level="5">
+    <prompt lang="he">קומפוננטה מוצהרת ב-NgModule (גישה ישנה). מה הדקורטור שלה חייב לכלול מאז Angular v19?</prompt>
+    <answer correct="false">module: true</answer>
+    <answer correct="false">declared: true</answer>
+    <answer correct="false">standalone: 'module'</answer>
+    <answer correct="true">standalone: false</answer>
+    <explanation lang="he">מאז v19 קומפוננטות הן standalone כברירת מחדל, ולכן קומפוננטה שמוצהרת ב-NgModule חייבת לכלול standalone: false.</explanation>
+  </question>
+  <question id="prog_angular_185" level="5">
+    <prompt lang="he">במערכת ה-NgModule הישנה, אפשר להצהיר על קומפוננטה אחת בשני NgModules?</prompt>
+    <answer correct="true">לא, רק לאחד. כדי לשתף מייצאים אותה</answer>
+    <answer correct="false">כן, בכמה NgModules שצריך</answer>
+    <answer correct="false">כן, אבל בשני NgModules לכל היותר</answer>
+    <answer correct="false">רק אם שני ה-NgModules נטענים בעצלות</answer>
+    <explanation lang="he">רכיב שמוצהר ב-declarations שייך ל-NgModule אחד בלבד. מודולים אחרים משתמשים בו כשהם מייבאים מודול שמייצא אותו.</explanation>
+  </question>
+  <question id="prog_angular_186" level="5">
+    <prompt lang="he">איך אפליקציית standalone משתמשת ב-providers של NgModule ישן?</prompt>
+    <answer correct="false">provideModule(LegacyModule)</answer>
+    <answer correct="false">inject(LegacyModule)</answer>
+    <answer correct="true">importProvidersFrom(LegacyModule)</answer>
+    <answer correct="false">bootstrapModule(LegacyModule)</answer>
+    <explanation lang="he">importProvidersFrom אוסף את ה-providers של NgModules לשימוש ב-bootstrapApplication או ב-providers של נתיב.</explanation>
+  </question>
+  <question id="prog_angular_187" level="5">
+    <prompt lang="he">@for (item of items; track $index) עם שדות קלט בפנים. הרשימה מסודרת מחדש. מה עלול להשתבש?</prompt>
+    <answer correct="false">Angular זורק שגיאה על מפתח track כפול</answer>
+    <answer correct="true">טקסט שהוקלד נשאר במיקומים הישנים</answer>
+    <answer correct="false">הרשימה מפסיקה להיות מוצגת</answer>
+    <answer correct="false">הפריטים ממוינים חזרה אוטומטית</answer>
+    <explanation lang="he">מעקב לפי אינדקס קושר צמתי DOM למיקומים ולא לפריטים. אחרי סידור מחדש הצמתים והמצב שלהם נשארים במקום, והמידע זז.</explanation>
+  </question>
+  <question id="prog_angular_188" level="5">
+    <prompt lang="he">לבלוק @defer (on viewport) אין הפניה לאלמנט trigger. מה חייב להיות ב-@placeholder שלו?</prompt>
+    <answer correct="false">זמן מינימלי</answer>
+    <answer correct="false">attribute בשם id</answer>
+    <answer correct="false">שום תוכן</answer>
+    <answer correct="true">אלמנט שורש יחיד</answer>
+    <explanation lang="he">בלי הפניה, Angular עוקב אחרי ה-placeholder עצמו עם IntersectionObserver, ולכן נדרש בו אלמנט שורש אחד בדיוק.</explanation>
+  </question>
+  <question id="prog_angular_189" level="5">
+    <prompt lang="he">מה עושה @defer (on interaction; prefetch on idle)?</prompt>
+    <answer correct="false">מציג בזמן פנוי ומוריד באינטראקציה</answer>
+    <answer correct="true">מוריד קוד בזמן פנוי ומציג באינטראקציה</answer>
+    <answer correct="false">מציג את הבלוק פעמיים, גם בשרת וגם בלקוח</answer>
+    <answer correct="false">מוריד את הקוד מראש כבר בשרת</answer>
+    <explanation lang="he">prefetch קובע מתי התלויות יורדות, והטריגר הראשי קובע מתי הבלוק מוצג, ובמקרה הטוב הקוד כבר נטען עד אז.</explanation>
+  </question>
+  <question id="prog_angular_190" level="5">
+    <prompt lang="he">מה מוסיף incremental hydration עם @defer (hydrate on viewport)?</prompt>
+    <answer correct="false">הבלוק לא מוצג בשרת בכלל</answer>
+    <answer correct="false">הבלוק מוצג פעמיים, בשרת ובדפדפן</answer>
+    <answer correct="true">ה-HTML מהשרת עובר hydration כשהוא נראה</answer>
+    <answer correct="false">ה-CSS של הבלוק נטען ב-viewport</answer>
+    <explanation lang="he">השרת מציג את התוכן האמיתי של הבלוק, והקוד שלו נטען ועובר hydration רק כשה-trigger של hydrate מופעל בדפדפן.</explanation>
+  </question>
+  <question id="prog_angular_191" level="5">
+    <prompt lang="he">עם hydration, קומפוננטה משנה את ה-DOM ישירות דרך APIs מקוריים. מה הסיכון?</prompt>
+    <answer correct="true">שגיאת אי-התאמה ב-hydration</answer>
+    <answer correct="false">ה-hydration נעשה מהיר יותר</answer>
+    <answer correct="false">הקומפוננטה מאבדת את ה-CSS שלה</answer>
+    <answer correct="false">כל בקשת HTTP נשלחת פעמיים</answer>
+    <explanation lang="he">hydration מצפה שה-DOM יתאים למה ש-Angular הציג. שינויים ישירים שוברים זאת, ו-ngSkipHydration מוציא קומפוננטה מהתהליך.</explanation>
+  </question>
+  <question id="prog_angular_192" level="5">
+    <prompt lang="he">עם SSR, למה בקשת GET של HttpClient בזמן הרינדור לרוב לא חוזרת בדפדפן?</prompt>
+    <answer correct="false">הדפדפן עצמו שומר במטמון כל בקשת GET</answer>
+    <answer correct="true">ה-transfer cache משתמש שוב בתשובה</answer>
+    <answer correct="false">השרת חוסם את הבקשה השנייה</answer>
+    <answer correct="false">בקשות GET לא רצות בדפדפן</answer>
+    <explanation lang="he">provideClientHydration כולל את ה-HTTP transfer cache: תשובות מהשרת מוטמעות בדף ומשמשות שוב בזמן ה-hydration.</explanation>
+  </question>
+  <question id="prog_angular_193" level="5">
+    <prompt lang="he">בהגדרת server routes, מה עושה RenderMode.Prerender?</prompt>
+    <answer correct="false">מרנדר את הדף מחדש בכל בקשה</answer>
+    <answer correct="false">מרנדר רק בדפדפן של המשתמש</answer>
+    <answer correct="false">מדלג על הנתיב בזמן רינדור בשרת</answer>
+    <answer correct="true">מרנדר HTML סטטי בזמן הבנייה</answer>
+    <explanation lang="he">Prerender (SSG) יוצר HTML בזמן הבנייה. RenderMode.Server מרנדר בכל בקשה, ו-RenderMode.Client מרנדר בדפדפן.</explanation>
+  </question>
+  <question id="prog_angular_194" level="5">
+    <prompt lang="he">מה עושה event replay ב-hydration?</prompt>
+    <answer correct="true">משחזר לחיצות שקרו לפני סוף ה-hydration</answer>
+    <answer correct="false">מקליט סשנים של משתמשים לניתוח</answer>
+    <answer correct="false">חוזר על בקשות HTTP שנכשלו</answer>
+    <answer correct="false">מריץ שוב את האנימציות של הדף אחרי הטעינה</answer>
+    <explanation lang="he">לפני שהאפליקציה עוברת hydration, Angular לוכד אירועי משתמש על ה-HTML מהשרת ומשחזר אותם כשה-handlers קיימים.</explanation>
+  </question>
+  <question id="prog_angular_195" level="5">
+    <prompt lang="he">איזה attribute ב-&lt;img&gt; גורם ל-NgOptimizedImage להתייחס לתמונה כבעלת עדיפות גבוהה (LCP)?</prompt>
+    <answer correct="false">eager</answer>
+    <answer correct="false">important</answer>
+    <answer correct="true">priority</answer>
+    <answer correct="false">lcp</answer>
+    <explanation lang="he">עם ngSrc, ה-attribute בשם priority קובע fetchpriority=high וטעינה מיידית. משתמשים בו לתמונה הגדולה בראש הדף.</explanation>
+  </question>
+  <question id="prog_angular_196" level="5">
+    <prompt lang="he">תבנית קוראת למתודה רגילה, {{ getTotal() }}. למה זה יכול להיות איטי?</prompt>
+    <answer correct="false">היא מהודרת מחדש בזמן ריצה בכל פעם</answer>
+    <answer correct="false">היא חוסמת בקשות HTTP בזמן שהיא רצה</answer>
+    <answer correct="false">היא מבטלת את OnPush לקומפוננטה</answer>
+    <answer correct="true">היא רצה בכל בדיקה של הקומפוננטה</answer>
+    <explanation lang="he">Angular לא יכול לדעת אם התוצאה של מתודה השתנתה, ולכן קורא לה בכל בדיקה. computed או pipe טהור שומרים את התוצאה.</explanation>
+  </question>
+  <question id="prog_angular_197" level="5">
+    <prompt lang="he">ילד עוטף את &lt;ng-content /&gt; ב-@if (open()), ו-open() הוא false. האם הקומפוננטה המוקרנת נוצרת?</prompt>
+    <answer correct="true">כן, תוכן מוקרן תמיד נוצר</answer>
+    <answer correct="false">לא, @if מונע את היצירה שלה</answer>
+    <answer correct="false">רק בזמן רינדור בשרת</answer>
+    <answer correct="false">רק כש-open() הופך ל-true בפעם הראשונה</answer>
+    <explanation lang="he">ההורה יוצר את התוכן המוקרן והילד רק ממקם אותו. כדי שתוכן ייווצר רק כשצריך, מעבירים &lt;ng-template&gt;.</explanation>
+  </question>
+  <question id="prog_angular_198" level="5">
+    <prompt lang="he">מה עושה תוכן שנמצא בתוך &lt;ng-content&gt;Default&lt;/ng-content&gt;?</prompt>
+    <answer correct="false">תמיד מוצג לפני התוכן המוקרן</answer>
+    <answer correct="true">מוצג כשלא הוקרן תוכן מתאים</answer>
+    <answer correct="false">Angular מתעלם ממנו</answer>
+    <answer correct="false">מחליף את התוכן המוקרן</answer>
+    <explanation lang="he">הילדים של &lt;ng-content&gt; הם תוכן חלופי. Angular מציג אותם רק כשהמשבצת לא מקבלת צמתים מוקרנים מתאימים.</explanation>
+  </question>
+  <question id="prog_angular_199" level="5">
+    <prompt lang="he">מה המעמד של ::ng-deep בעיצוב של קומפוננטות?</prompt>
+    <answer correct="false">מומלץ לעיצוב ערכות נושא בקומפוננטות ילד</answer>
+    <answer correct="false">חובה בכל שימוש ב-ShadowDom</answer>
+    <answer correct="true">לא מומלץ, נשמר רק לתאימות</answer>
+    <answer correct="false">הוסר מ-Angular ב-v20</answer>
+    <explanation lang="he">::ng-deep מבטל את ההגבלה לקומפוננטה בהמשך הסלקטור. Angular ממליץ לא להשתמש בו בקוד חדש ושומר אותו רק לתאימות לאחור.</explanation>
+  </question>
+  <question id="prog_angular_200" level="5">
+    <prompt lang="he">Signal Forms (@angular/forms/signals, יציב מ-v22): מה הפונקציה form() מקבלת?</prompt>
+    <answer correct="false">FormGroup שנבנה עם FormBuilder</answer>
+    <answer correct="false">Observable של ערכי הטופס</answer>
+    <answer correct="false">הפניה לאלמנט form של HTML</answer>
+    <answer correct="true">WritableSignal שמחזיק את המודל</answer>
+    <explanation lang="he">form(signal({ email: '' })) בונה עץ שדות מעל המודל וכותב אליו ישירות, ו-[formField] קושר שדה בטופס לשדה קלט.</explanation>
+  </question>
+</question-bank>

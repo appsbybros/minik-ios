@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="en">
+  <question id="sci_biology_001" level="1">
+    <prompt lang="en">What is the basic unit of life?</prompt>
+    <answer correct="false">The atom</answer>
+    <answer correct="true">The cell</answer>
+    <answer correct="false">The organ</answer>
+    <answer correct="false">The tissue</answer>
+    <explanation lang="en">Every living thing is made of one or more cells, the smallest units that can carry out life processes.</explanation>
+  </question>
+  <question id="sci_biology_002" level="1">
+    <prompt lang="en">Which organ pumps blood around the body?</prompt>
+    <answer correct="false">The lungs</answer>
+    <answer correct="true">The heart</answer>
+    <answer correct="false">The liver</answer>
+    <answer correct="false">The kidneys</answer>
+    <explanation lang="en">The heart is a muscle that contracts about 60 to 100 times a minute at rest, pushing blood through the vessels.</explanation>
+  </question>
+  <question id="sci_biology_003" level="1">
+    <prompt lang="en">Which gas do plants take in from the air to make food?</prompt>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="true">Carbon dioxide</answer>
+    <answer correct="false">Nitrogen</answer>
+    <answer correct="false">Hydrogen</answer>
+    <explanation lang="en">In photosynthesis, plants combine carbon dioxide from the air with water to build sugars.</explanation>
+  </question>
+  <question id="sci_biology_004" level="1">
+    <prompt lang="en">Which organ controls the body and lets us think?</prompt>
+    <answer correct="false">The heart</answer>
+    <answer correct="false">The stomach</answer>
+    <answer correct="false">The spine</answer>
+    <answer correct="true">The brain</answer>
+    <explanation lang="en">The brain receives signals from the senses, makes decisions and sends commands to the muscles through nerves.</explanation>
+  </question>
+  <question id="sci_biology_005" level="1">
+    <prompt lang="en">Which part of a plant takes in water from the soil?</prompt>
+    <answer correct="false">The leaves</answer>
+    <answer correct="true">The roots</answer>
+    <answer correct="false">The flowers</answer>
+    <answer correct="false">The bark</answer>
+    <explanation lang="en">Roots absorb water and minerals, mostly through tiny root hairs, and also anchor the plant in the ground.</explanation>
+  </question>
+  <question id="sci_biology_006" level="1">
+    <prompt lang="en">What gives plants their green color?</prompt>
+    <answer correct="true">Chlorophyll</answer>
+    <answer correct="false">Hemoglobin</answer>
+    <answer correct="false">Anthocyanin</answer>
+    <answer correct="false">Melanin</answer>
+    <explanation lang="en">Chlorophyll is a pigment in chloroplasts that absorbs red and blue light and reflects green light.</explanation>
+  </question>
+  <question id="sci_biology_007" level="1">
+    <prompt lang="en">What are animals with a backbone called?</prompt>
+    <answer correct="false">Invertebrates</answer>
+    <answer correct="false">Arthropods</answer>
+    <answer correct="true">Vertebrates</answer>
+    <answer correct="false">Mollusks</answer>
+    <explanation lang="en">Vertebrates, such as fish, birds and mammals, have a backbone made of vertebrae.</explanation>
+  </question>
+  <question id="sci_biology_008" level="1">
+    <prompt lang="en">Which of these animals is a mammal?</prompt>
+    <answer correct="true">Bat</answer>
+    <answer correct="false">Penguin</answer>
+    <answer correct="false">Shark</answer>
+    <answer correct="false">Crocodile</answer>
+    <explanation lang="en">Bats are mammals: they have fur and feed their young with milk. They are the only mammals that truly fly.</explanation>
+  </question>
+  <question id="sci_biology_009" level="1">
+    <prompt lang="en">What is an animal that eats only plants called?</prompt>
+    <answer correct="false">Carnivore</answer>
+    <answer correct="false">Omnivore</answer>
+    <answer correct="false">Scavenger</answer>
+    <answer correct="true">Herbivore</answer>
+    <explanation lang="en">Herbivores such as cows and rabbits eat only plants. Their teeth and guts are adapted to digest plant matter.</explanation>
+  </question>
+  <question id="sci_biology_010" level="1">
+    <prompt lang="en">What are organisms that make their own food, such as plants, called?</prompt>
+    <answer correct="false">Consumers</answer>
+    <answer correct="false">Decomposers</answer>
+    <answer correct="false">Predators</answer>
+    <answer correct="true">Producers</answer>
+    <explanation lang="en">Producers make food from simple substances, usually by photosynthesis, and start almost every food chain.</explanation>
+  </question>
+  <question id="sci_biology_011" level="1">
+    <prompt lang="en">Which organisms are the main decomposers of dead plants and animals?</prompt>
+    <answer correct="true">Fungi and bacteria</answer>
+    <answer correct="false">Mosses and ferns</answer>
+    <answer correct="false">Birds and reptiles</answer>
+    <answer correct="false">Grasses and trees</answer>
+    <explanation lang="en">Decomposers break dead matter into simple substances and return nutrients to the soil for plants to reuse.</explanation>
+  </question>
+  <question id="sci_biology_012" level="1">
+    <prompt lang="en">Which organs do humans use to breathe?</prompt>
+    <answer correct="false">The kidneys</answer>
+    <answer correct="false">The stomach</answer>
+    <answer correct="false">The liver</answer>
+    <answer correct="true">The lungs</answer>
+    <explanation lang="en">In the lungs, oxygen passes from the air into the blood, and carbon dioxide passes out to be breathed out.</explanation>
+  </question>
+  <question id="sci_biology_013" level="1">
+    <prompt lang="en">What is the largest organ of the human body?</prompt>
+    <answer correct="false">The liver</answer>
+    <answer correct="true">The skin</answer>
+    <answer correct="false">The brain</answer>
+    <answer correct="false">The lungs</answer>
+    <explanation lang="en">The skin covers the whole body and is the heaviest organ. The liver is the largest internal organ.</explanation>
+  </question>
+  <question id="sci_biology_014" level="1">
+    <prompt lang="en">About how many bones does an adult human have?</prompt>
+    <answer correct="false">About 156</answer>
+    <answer correct="true">About 206</answer>
+    <answer correct="false">About 106</answer>
+    <answer correct="false">About 306</answer>
+    <explanation lang="en">An adult has about 206 bones. Babies have more, but some of them fuse together as they grow.</explanation>
+  </question>
+  <question id="sci_biology_015" level="1">
+    <prompt lang="en">Which blood cells carry oxygen?</prompt>
+    <answer correct="false">White blood cells</answer>
+    <answer correct="true">Red blood cells</answer>
+    <answer correct="false">Platelets</answer>
+    <answer correct="false">Plasma cells</answer>
+    <explanation lang="en">Red blood cells are packed with hemoglobin, a protein that binds oxygen in the lungs and releases it in tissues.</explanation>
+  </question>
+  <question id="sci_biology_016" level="1">
+    <prompt lang="en">Which scientist is best known for the theory of evolution by natural selection?</prompt>
+    <answer correct="false">Isaac Newton</answer>
+    <answer correct="true">Charles Darwin</answer>
+    <answer correct="false">Louis Pasteur</answer>
+    <answer correct="false">Gregor Mendel</answer>
+    <explanation lang="en">Charles Darwin described natural selection in his book On the Origin of Species, published in 1859.</explanation>
+  </question>
+  <question id="sci_biology_017" level="1">
+    <prompt lang="en">Antibiotics are medicines that work against which germs?</prompt>
+    <answer correct="true">Bacteria</answer>
+    <answer correct="false">Viruses</answer>
+    <answer correct="false">Prions</answer>
+    <answer correct="false">Parasitic worms</answer>
+    <explanation lang="en">Antibiotics attack parts that only bacteria have, such as their cell wall. They do not work on viruses like the flu.</explanation>
+  </question>
+  <question id="sci_biology_018" level="1">
+    <prompt lang="en">Which group do frogs belong to?</prompt>
+    <answer correct="true">Amphibians</answer>
+    <answer correct="false">Reptiles</answer>
+    <answer correct="false">Fish</answer>
+    <answer correct="false">Mammals</answer>
+    <explanation lang="en">Amphibians like frogs usually start life in water with gills, then live on land and breathe with lungs and skin.</explanation>
+  </question>
+  <question id="sci_biology_019" level="1">
+    <prompt lang="en">Which of these is not a living thing?</prompt>
+    <answer correct="true">A salt crystal</answer>
+    <answer correct="false">A mushroom</answer>
+    <answer correct="false">A bacterium</answer>
+    <answer correct="false">A sea sponge</answer>
+    <explanation lang="en">A crystal can grow, but it has no cells, does not feed or reproduce, and does not respond to its surroundings.</explanation>
+  </question>
+  <question id="sci_biology_020" level="1">
+    <prompt lang="en">How do bees help flowering plants?</prompt>
+    <answer correct="false">They water the soil around the plant</answer>
+    <answer correct="false">They eat insects that harm the leaves</answer>
+    <answer correct="true">They carry pollen between flowers</answer>
+    <answer correct="false">They loosen the soil near the roots</answer>
+    <explanation lang="en">Bees move pollen from flower to flower. This pollination lets the plant make seeds.</explanation>
+  </question>
+  <question id="sci_biology_021" level="1">
+    <prompt lang="en">In which part of a typical plant does most photosynthesis happen?</prompt>
+    <answer correct="false">The roots</answer>
+    <answer correct="false">The flowers</answer>
+    <answer correct="true">The leaves</answer>
+    <answer correct="false">The seeds</answer>
+    <explanation lang="en">Leaves are wide and thin to catch a lot of light, and their cells are full of chloroplasts.</explanation>
+  </question>
+  <question id="sci_biology_022" level="1">
+    <prompt lang="en">What is the change of a caterpillar into a butterfly called?</prompt>
+    <answer correct="false">Photosynthesis</answer>
+    <answer correct="false">Hibernation</answer>
+    <answer correct="true">Metamorphosis</answer>
+    <answer correct="false">Migration</answer>
+    <explanation lang="en">In metamorphosis, an animal's body changes form. A caterpillar becomes a pupa, and inside it a butterfly forms.</explanation>
+  </question>
+  <question id="sci_biology_023" level="1">
+    <prompt lang="en">Which vitamin does the skin make when it is exposed to sunlight?</prompt>
+    <answer correct="false">Vitamin A</answer>
+    <answer correct="false">Vitamin C</answer>
+    <answer correct="true">Vitamin D</answer>
+    <answer correct="false">Vitamin K</answer>
+    <explanation lang="en">UVB light lets the skin make vitamin D, which helps the body absorb calcium and build strong bones.</explanation>
+  </question>
+  <question id="sci_biology_024" level="1">
+    <prompt lang="en">Where does digestion begin?</prompt>
+    <answer correct="true">In the mouth</answer>
+    <answer correct="false">In the stomach</answer>
+    <answer correct="false">In the small intestine</answer>
+    <answer correct="false">In the large intestine</answer>
+    <explanation lang="en">Teeth break food into pieces, and saliva contains amylase, an enzyme that starts breaking down starch.</explanation>
+  </question>
+  <question id="sci_biology_025" level="1">
+    <prompt lang="en">How do most fish take in oxygen from water?</prompt>
+    <answer correct="false">With lungs</answer>
+    <answer correct="false">Through their scales</answer>
+    <answer correct="true">With gills</answer>
+    <answer correct="false">Through their fins</answer>
+    <explanation lang="en">Water flows over the gills, and oxygen passes through their thin walls into the blood.</explanation>
+  </question>
+  <question id="sci_biology_026" level="1">
+    <prompt lang="en">Which kingdom do mushrooms belong to?</prompt>
+    <answer correct="false">Plants</answer>
+    <answer correct="false">Animals</answer>
+    <answer correct="true">Fungi</answer>
+    <answer correct="false">Bacteria</answer>
+    <explanation lang="en">Mushrooms are fungi. Unlike plants, fungi have no chlorophyll and feed by absorbing nutrients from their surroundings.</explanation>
+  </question>
+  <question id="sci_biology_027" level="1">
+    <prompt lang="en">How many legs does an insect have?</prompt>
+    <answer correct="false">Four</answer>
+    <answer correct="false">Eight</answer>
+    <answer correct="false">Ten</answer>
+    <answer correct="true">Six</answer>
+    <explanation lang="en">Adult insects have six legs and three body parts. Spiders have eight legs and are arachnids, not insects.</explanation>
+  </question>
+  <question id="sci_biology_028" level="1">
+    <prompt lang="en">What is the main job of white blood cells?</prompt>
+    <answer correct="false">Carrying oxygen</answer>
+    <answer correct="false">Helping blood clot</answer>
+    <answer correct="false">Carrying digested food</answer>
+    <answer correct="true">Fighting infections</answer>
+    <explanation lang="en">White blood cells are part of the immune system. They destroy germs and make antibodies against them.</explanation>
+  </question>
+  <question id="sci_biology_029" level="1">
+    <prompt lang="en">Which organ digests food with a strong acid?</prompt>
+    <answer correct="false">The liver</answer>
+    <answer correct="true">The stomach</answer>
+    <answer correct="false">The kidneys</answer>
+    <answer correct="false">The bladder</answer>
+    <explanation lang="en">The stomach makes hydrochloric acid and the enzyme pepsin, which start breaking down proteins.</explanation>
+  </question>
+  <question id="sci_biology_030" level="1">
+    <prompt lang="en">What is the natural place where an organism lives called?</prompt>
+    <answer correct="false">Its food chain</answer>
+    <answer correct="false">Its niche</answer>
+    <answer correct="true">Its habitat</answer>
+    <answer correct="false">Its population</answer>
+    <explanation lang="en">A habitat is the place that gives an organism food, water, shelter and the right conditions, such as a pond or a forest.</explanation>
+  </question>
+  <question id="sci_biology_031" level="1">
+    <prompt lang="en">What does a vaccine do?</prompt>
+    <answer correct="false">Kills all the bacteria in the body</answer>
+    <answer correct="true">Trains the immune system against a germ</answer>
+    <answer correct="false">Replaces white blood cells that died</answer>
+    <answer correct="false">Cures an illness that has already started</answer>
+    <explanation lang="en">A vaccine shows the immune system a harmless form or part of a germ, so it can react fast to the real germ later.</explanation>
+  </question>
+  <question id="sci_biology_032" level="1">
+    <prompt lang="en">Which instrument do we use to see cells?</prompt>
+    <answer correct="false">A telescope</answer>
+    <answer correct="false">A stethoscope</answer>
+    <answer correct="false">A thermometer</answer>
+    <answer correct="true">A microscope</answer>
+    <explanation lang="en">Most cells are too small to see with the naked eye. Microscopes magnify them tens to thousands of times.</explanation>
+  </question>
+  <question id="sci_biology_033" level="1">
+    <prompt lang="en">Humans, bears and pigs eat both plants and animals. What are such animals called?</prompt>
+    <answer correct="false">Herbivores</answer>
+    <answer correct="false">Carnivores</answer>
+    <answer correct="true">Omnivores</answer>
+    <answer correct="false">Decomposers</answer>
+    <explanation lang="en">Omnivores eat both plant and animal food, so they can switch to other food when one kind is scarce.</explanation>
+  </question>
+  <question id="sci_biology_034" level="1">
+    <prompt lang="en">What is the shape of a DNA molecule called?</prompt>
+    <answer correct="false">A single ring</answer>
+    <answer correct="true">A double helix</answer>
+    <answer correct="false">A flat sheet</answer>
+    <answer correct="false">A triple helix</answer>
+    <explanation lang="en">DNA is made of two strands that twist around each other, like a twisted ladder.</explanation>
+  </question>
+  <question id="sci_biology_035" level="1">
+    <prompt lang="en">Which gas do plants release during photosynthesis?</prompt>
+    <answer correct="false">Carbon dioxide</answer>
+    <answer correct="true">Oxygen</answer>
+    <answer correct="false">Nitrogen</answer>
+    <answer correct="false">Methane</answer>
+    <explanation lang="en">Plants split water during photosynthesis and release the oxygen as a by-product. This is the oxygen we breathe.</explanation>
+  </question>
+  <question id="sci_biology_036" level="1">
+    <prompt lang="en">What does it mean that a species is extinct?</prompt>
+    <answer correct="false">It moved to a new habitat</answer>
+    <answer correct="false">It is protected by law</answer>
+    <answer correct="false">It has very few members left</answer>
+    <answer correct="true">No members of it are alive</answer>
+    <explanation lang="en">An extinct species has died out completely, like the dodo. A species with very few members left is endangered.</explanation>
+  </question>
+  <question id="sci_biology_037" level="1">
+    <prompt lang="en">Which organs filter the blood and make urine?</prompt>
+    <answer correct="false">The liver</answer>
+    <answer correct="true">The kidneys</answer>
+    <answer correct="false">The bladder</answer>
+    <answer correct="false">The spleen</answer>
+    <explanation lang="en">The kidneys filter waste and extra water out of the blood. The urine then flows to the bladder, where it is stored.</explanation>
+  </question>
+  <question id="sci_biology_038" level="1">
+    <prompt lang="en">What carries fast electrical signals between the brain and the body?</prompt>
+    <answer correct="true">Nerves</answer>
+    <answer correct="false">Blood vessels</answer>
+    <answer correct="false">Tendons</answer>
+    <answer correct="false">Bones</answer>
+    <explanation lang="en">Nerves are bundles of long nerve cells that carry electrical signals to and from the brain and spinal cord.</explanation>
+  </question>
+  <question id="sci_biology_039" level="1">
+    <prompt lang="en">What do most seeds need to start sprouting?</prompt>
+    <answer correct="false">Only bright light and dry air</answer>
+    <answer correct="false">Salt water and cold</answer>
+    <answer correct="true">Water, warmth and oxygen</answer>
+    <answer correct="false">Total darkness and no air</answer>
+    <explanation lang="en">Water wakes the seed, warmth lets its enzymes work, and oxygen fuels respiration. Most seeds do not need light.</explanation>
+  </question>
+  <question id="sci_biology_040" level="1">
+    <prompt lang="en">Which of these animals is a reptile?</prompt>
+    <answer correct="true">Snake</answer>
+    <answer correct="false">Salamander</answer>
+    <answer correct="false">Whale</answer>
+    <answer correct="false">Toad</answer>
+    <explanation lang="en">Snakes are reptiles with dry, scaly skin. Salamanders and toads are amphibians, and whales are mammals.</explanation>
+  </question>
+  <question id="sci_biology_041" level="2">
+    <prompt lang="en">Which idea is part of the cell theory?</prompt>
+    <answer correct="false">Cells can form from nonliving matter</answer>
+    <answer correct="false">Only animals are made of cells</answer>
+    <answer correct="false">Every cell has a cell wall</answer>
+    <answer correct="true">New cells come from existing cells</answer>
+    <explanation lang="en">Cell theory: all living things are made of cells, the cell is the basic unit of life, and cells come from cells.</explanation>
+  </question>
+  <question id="sci_biology_042" level="2">
+    <prompt lang="en">What do prokaryotic cells, such as bacteria, lack?</prompt>
+    <answer correct="true">A nucleus</answer>
+    <answer correct="false">A cell membrane</answer>
+    <answer correct="false">Ribosomes</answer>
+    <answer correct="false">DNA</answer>
+    <explanation lang="en">In prokaryotes the DNA lies in the cytoplasm, in a region called the nucleoid, with no membrane around it.</explanation>
+  </question>
+  <question id="sci_biology_043" level="2">
+    <prompt lang="en">In which organelle does photosynthesis take place?</prompt>
+    <answer correct="false">Mitochondrion</answer>
+    <answer correct="false">Nucleus</answer>
+    <answer correct="false">Vacuole</answer>
+    <answer correct="true">Chloroplast</answer>
+    <explanation lang="en">Chloroplasts hold chlorophyll and the enzymes that use light energy to build sugar from carbon dioxide and water.</explanation>
+  </question>
+  <question id="sci_biology_044" level="2">
+    <prompt lang="en">Which structure do plant cells have but animal cells do not?</prompt>
+    <answer correct="false">Cell membrane</answer>
+    <answer correct="false">Mitochondria</answer>
+    <answer correct="true">Cell wall</answer>
+    <answer correct="false">Ribosomes</answer>
+    <explanation lang="en">Plant cells have a stiff cell wall made of cellulose outside the membrane. Animal cells have only a membrane.</explanation>
+  </question>
+  <question id="sci_biology_045" level="2">
+    <prompt lang="en">What is the main job of the cell membrane?</prompt>
+    <answer correct="false">It builds proteins for the cell</answer>
+    <answer correct="false">It stores the cell's genetic code</answer>
+    <answer correct="false">It turns sugar into energy for the cell</answer>
+    <answer correct="true">It controls what enters and leaves</answer>
+    <explanation lang="en">The membrane is selectively permeable: it lets some substances pass freely and controls the passage of others.</explanation>
+  </question>
+  <question id="sci_biology_046" level="2">
+    <prompt lang="en">In diffusion, which way do particles move overall?</prompt>
+    <answer correct="false">From low to high concentration</answer>
+    <answer correct="false">Only through protein pumps</answer>
+    <answer correct="true">From high to low concentration</answer>
+    <answer correct="false">Only when the cell spends ATP</answer>
+    <explanation lang="en">Diffusion is passive: random motion spreads particles from where they are crowded to where there are fewer.</explanation>
+  </question>
+  <question id="sci_biology_047" level="2">
+    <prompt lang="en">Osmosis is the diffusion of which substance across a membrane?</prompt>
+    <answer correct="true">Water</answer>
+    <answer correct="false">Glucose</answer>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="false">Salt</answer>
+    <explanation lang="en">In osmosis, water crosses a selectively permeable membrane toward the side with more dissolved substances.</explanation>
+  </question>
+  <question id="sci_biology_048" level="2">
+    <prompt lang="en">How many chromosomes does a typical human body cell have?</prompt>
+    <answer correct="false">23</answer>
+    <answer correct="false">44</answer>
+    <answer correct="true">46</answer>
+    <answer correct="false">48</answer>
+    <explanation lang="en">Body cells have 46 chromosomes in 23 pairs: one set from the mother and one set from the father.</explanation>
+  </question>
+  <question id="sci_biology_049" level="2">
+    <prompt lang="en">Which base pairs with adenine in DNA?</prompt>
+    <answer correct="false">Guanine</answer>
+    <answer correct="false">Cytosine</answer>
+    <answer correct="false">Uracil</answer>
+    <answer correct="true">Thymine</answer>
+    <explanation lang="en">In DNA, A pairs with T and C pairs with G through hydrogen bonds. Uracil replaces thymine only in RNA.</explanation>
+  </question>
+  <question id="sci_biology_050" level="2">
+    <prompt lang="en">What is a group of the same species living in one area called?</prompt>
+    <answer correct="false">A community</answer>
+    <answer correct="false">An ecosystem</answer>
+    <answer correct="false">A food web</answer>
+    <answer correct="true">A population</answer>
+    <explanation lang="en">A population is all the members of one species in an area. Several populations living together form a community.</explanation>
+  </question>
+  <question id="sci_biology_051" level="2">
+    <prompt lang="en">What is a gene?</prompt>
+    <answer correct="false">A type of cell in the blood</answer>
+    <answer correct="true">A stretch of DNA that codes for a product</answer>
+    <answer correct="false">A protein that copies DNA</answer>
+    <answer correct="false">A whole chromosome pair</answer>
+    <explanation lang="en">A gene is a stretch of DNA with the instructions for one product, usually a protein. Humans have about 20,000 protein-coding genes.</explanation>
+  </question>
+  <question id="sci_biology_052" level="2">
+    <prompt lang="en">What is true of a dominant allele?</prompt>
+    <answer correct="false">It always comes from the father</answer>
+    <answer correct="true">It shows its effect even with one copy</answer>
+    <answer correct="false">It is always the more common one</answer>
+    <answer correct="false">It only appears in females</answer>
+    <explanation lang="en">One dominant allele is enough to show the trait. A recessive allele shows only when both copies are recessive.</explanation>
+  </question>
+  <question id="sci_biology_053" level="2">
+    <prompt lang="en">What is an organism's phenotype?</prompt>
+    <answer correct="false">Its full set of genes</answer>
+    <answer correct="false">The pair of alleles it has</answer>
+    <answer correct="false">The number of its chromosomes</answer>
+    <answer correct="true">Its observable traits</answer>
+    <explanation lang="en">The phenotype is how traits appear, like eye color. The genotype is the set of alleles behind them.</explanation>
+  </question>
+  <question id="sci_biology_054" level="2">
+    <prompt lang="en">What does natural selection mean?</prompt>
+    <answer correct="true">Well-adapted individuals leave more young</answer>
+    <answer correct="false">Animals choose to change to fit their home</answer>
+    <answer correct="false">Humans breed animals for traits they want</answer>
+    <answer correct="false">Body parts grow when an animal needs them</answer>
+    <explanation lang="en">Heritable traits that help survival and reproduction become more common in a population over generations.</explanation>
+  </question>
+  <question id="sci_biology_055" level="2">
+    <prompt lang="en">How many chambers does the human heart have?</prompt>
+    <answer correct="false">Two</answer>
+    <answer correct="false">Three</answer>
+    <answer correct="true">Four</answer>
+    <answer correct="false">Six</answer>
+    <explanation lang="en">The heart has two atria that receive blood and two ventricles that pump it out to the lungs and the body.</explanation>
+  </question>
+  <question id="sci_biology_056" level="2">
+    <prompt lang="en">Which blood type is known as the universal donor for red blood cells?</prompt>
+    <answer correct="true">O negative</answer>
+    <answer correct="false">AB positive</answer>
+    <answer correct="false">A negative</answer>
+    <answer correct="false">B positive</answer>
+    <explanation lang="en">O negative red cells have no A, B or Rh antigens, so in an emergency they can be given to almost anyone.</explanation>
+  </question>
+  <question id="sci_biology_057" level="2">
+    <prompt lang="en">Which organ makes insulin?</prompt>
+    <answer correct="true">The pancreas</answer>
+    <answer correct="false">The liver</answer>
+    <answer correct="false">The thyroid</answer>
+    <answer correct="false">The kidneys</answer>
+    <explanation lang="en">Beta cells in the pancreas release insulin, which helps cells take in glucose and lowers blood sugar.</explanation>
+  </question>
+  <question id="sci_biology_058" level="2">
+    <prompt lang="en">Where does gas exchange happen in the lungs?</prompt>
+    <answer correct="false">In the trachea</answer>
+    <answer correct="false">In the bronchi</answer>
+    <answer correct="false">In the diaphragm</answer>
+    <answer correct="true">In the alveoli</answer>
+    <explanation lang="en">Alveoli are millions of tiny air sacs with thin walls and many capillaries, giving a huge surface for gas exchange.</explanation>
+  </question>
+  <question id="sci_biology_059" level="2">
+    <prompt lang="en">What do arteries do?</prompt>
+    <answer correct="true">Carry blood away from the heart</answer>
+    <answer correct="false">Carry blood back to the heart</answer>
+    <answer correct="false">Link arteries and veins in tissues</answer>
+    <answer correct="false">Make new red blood cells</answer>
+    <explanation lang="en">Arteries have thick, elastic walls that handle high pressure. Most carry oxygen-rich blood, but the pulmonary artery does not.</explanation>
+  </question>
+  <question id="sci_biology_060" level="2">
+    <prompt lang="en">What does xylem carry in a plant?</prompt>
+    <answer correct="true">Water and minerals from the roots</answer>
+    <answer correct="false">Sugars from the leaves</answer>
+    <answer correct="false">Oxygen to the roots</answer>
+    <answer correct="false">Seeds to the flowers</answer>
+    <explanation lang="en">Xylem vessels carry water and dissolved minerals up from the roots. Phloem carries sugars from the leaves.</explanation>
+  </question>
+  <question id="sci_biology_061" level="2">
+    <prompt lang="en">What is transpiration in plants?</prompt>
+    <answer correct="false">Making sugar from light</answer>
+    <answer correct="false">Taking in water through the leaves</answer>
+    <answer correct="false">Moving pollen between flowers</answer>
+    <answer correct="true">Losing water vapor through the leaves</answer>
+    <explanation lang="en">Water evaporates from leaves, mostly through stomata. This loss helps pull water up from the roots.</explanation>
+  </question>
+  <question id="sci_biology_062" level="2">
+    <prompt lang="en">About what share of energy passes from one level of a food chain to the next?</prompt>
+    <answer correct="false">About 1%</answer>
+    <answer correct="true">About 10%</answer>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 90%</answer>
+    <explanation lang="en">Most energy is used for life processes or lost as heat, so only about 10% is stored in the bodies of the next level.</explanation>
+  </question>
+  <question id="sci_biology_063" level="2">
+    <prompt lang="en">What is a relationship between two species in which both benefit called?</prompt>
+    <answer correct="false">Parasitism</answer>
+    <answer correct="false">Predation</answer>
+    <answer correct="true">Mutualism</answer>
+    <answer correct="false">Competition</answer>
+    <explanation lang="en">In mutualism both partners gain, like bees that get nectar while they pollinate the flowers.</explanation>
+  </question>
+  <question id="sci_biology_064" level="2">
+    <prompt lang="en">Which is an example of parasitism?</prompt>
+    <answer correct="false">A bee visiting a flower</answer>
+    <answer correct="false">A lion hunting a zebra</answer>
+    <answer correct="true">A tick feeding on a dog</answer>
+    <answer correct="false">Two birds competing for seeds</answer>
+    <explanation lang="en">A parasite lives on or in a host and feeds on it. It harms the host but usually does not kill it quickly.</explanation>
+  </question>
+  <question id="sci_biology_065" level="2">
+    <prompt lang="en">What is an invasive species?</prompt>
+    <answer correct="false">A native species close to extinction</answer>
+    <answer correct="false">Any species that hunts other animals</answer>
+    <answer correct="true">A non-native species that spreads and harms</answer>
+    <answer correct="false">A species found in only one place</answer>
+    <explanation lang="en">Invasive species, like cane toads in Australia, are brought to a new place by people, spread, and harm native species.</explanation>
+  </question>
+  <question id="sci_biology_066" level="2">
+    <prompt lang="en">Which biome has permanently frozen ground called permafrost?</prompt>
+    <answer correct="true">Tundra</answer>
+    <answer correct="false">Savanna</answer>
+    <answer correct="false">Desert</answer>
+    <answer correct="false">Rainforest</answer>
+    <explanation lang="en">The tundra is cold and treeless. Below a thin top layer, the soil stays frozen all year round.</explanation>
+  </question>
+  <question id="sci_biology_067" level="2">
+    <prompt lang="en">Which of these has no cells at all?</prompt>
+    <answer correct="true">A virus</answer>
+    <answer correct="false">A bacterium</answer>
+    <answer correct="false">A yeast</answer>
+    <answer correct="false">An amoeba</answer>
+    <explanation lang="en">A virus is genetic material inside a protein coat. It has no cells and can multiply only inside a host cell.</explanation>
+  </question>
+  <question id="sci_biology_068" level="2">
+    <prompt lang="en">Who discovered penicillin in 1928?</prompt>
+    <answer correct="false">Louis Pasteur</answer>
+    <answer correct="false">Robert Koch</answer>
+    <answer correct="true">Alexander Fleming</answer>
+    <answer correct="false">Edward Jenner</answer>
+    <explanation lang="en">Fleming saw that Penicillium mold killed bacteria on a plate. Penicillin became the first widely used antibiotic.</explanation>
+  </question>
+  <question id="sci_biology_069" level="2">
+    <prompt lang="en">Which scientist showed that heating kills microbes in drinks, a process now named after him?</prompt>
+    <answer correct="false">Robert Hooke</answer>
+    <answer correct="false">Gregor Mendel</answer>
+    <answer correct="true">Louis Pasteur</answer>
+    <answer correct="false">Carl Linnaeus</answer>
+    <explanation lang="en">Pasteurization heats milk or juice to kill most harmful microbes. Pasteur also helped establish the germ theory of disease.</explanation>
+  </question>
+  <question id="sci_biology_070" level="2">
+    <prompt lang="en">Which plant did Gregor Mendel use in his famous heredity experiments?</prompt>
+    <answer correct="false">Corn</answer>
+    <answer correct="true">Garden pea</answer>
+    <answer correct="false">Wheat</answer>
+    <answer correct="false">Tomato</answer>
+    <explanation lang="en">Mendel crossed thousands of pea plants and found that traits are passed on in predictable ratios.</explanation>
+  </question>
+  <question id="sci_biology_071" level="2">
+    <prompt lang="en">Which feature do all mammals share?</prompt>
+    <answer correct="true">Females make milk for their young</answer>
+    <answer correct="false">They all give birth to live young</answer>
+    <answer correct="false">They all live on land</answer>
+    <answer correct="false">They all have scales</answer>
+    <explanation lang="en">All mammals feed their young with milk and have hair. The platypus and echidnas even lay eggs.</explanation>
+  </question>
+  <question id="sci_biology_072" level="2">
+    <prompt lang="en">What are enzymes?</prompt>
+    <answer correct="false">Fats that store energy</answer>
+    <answer correct="false">Sugars that build cell walls</answer>
+    <answer correct="true">Proteins that speed up reactions</answer>
+    <answer correct="false">Minerals that strengthen bones</answer>
+    <explanation lang="en">Enzymes are biological catalysts, mostly proteins. They speed up reactions and are not used up in them.</explanation>
+  </question>
+  <question id="sci_biology_073" level="2">
+    <prompt lang="en">Which molecule is the cell's main energy currency?</prompt>
+    <answer correct="true">ATP</answer>
+    <answer correct="false">DNA</answer>
+    <answer correct="false">Glucose</answer>
+    <answer correct="false">Cholesterol</answer>
+    <explanation lang="en">ATP releases energy when its last phosphate group is removed, and the cell uses it to power almost all its work.</explanation>
+  </question>
+  <question id="sci_biology_074" level="2">
+    <prompt lang="en">Which gas made by yeast makes bread dough rise?</prompt>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="true">Carbon dioxide</answer>
+    <answer correct="false">Methane</answer>
+    <answer correct="false">Ammonia</answer>
+    <explanation lang="en">Yeast ferments sugars into carbon dioxide and ethanol. The gas forms bubbles in the dough, and the alcohol bakes off.</explanation>
+  </question>
+  <question id="sci_biology_075" level="2">
+    <prompt lang="en">What is homeostasis?</prompt>
+    <answer correct="false">Growth of an organism over time</answer>
+    <answer correct="false">Change of species over generations</answer>
+    <answer correct="true">Keeping internal conditions stable</answer>
+    <answer correct="false">Making copies of DNA</answer>
+    <explanation lang="en">Homeostasis keeps things like body temperature, water balance and blood sugar within a narrow range.</explanation>
+  </question>
+  <question id="sci_biology_076" level="2">
+    <prompt lang="en">About what is normal human body temperature?</prompt>
+    <answer correct="false">About 33°C</answer>
+    <answer correct="false">About 35°C</answer>
+    <answer correct="true">About 37°C</answer>
+    <answer correct="false">About 40°C</answer>
+    <explanation lang="en">A healthy body stays near 37°C (about 98.6°F), and a fever usually means 38°C or more.</explanation>
+  </question>
+  <question id="sci_biology_077" level="2">
+    <prompt lang="en">What does mitosis produce?</prompt>
+    <answer correct="false">Four cells with half the chromosomes</answer>
+    <answer correct="false">Only sperm and egg cells</answer>
+    <answer correct="false">Two cells with different DNA</answer>
+    <answer correct="true">Two cells identical to the parent</answer>
+    <explanation lang="en">Mitosis copies the chromosomes and splits them evenly, giving two identical cells for growth and repair.</explanation>
+  </question>
+  <question id="sci_biology_078" level="2">
+    <prompt lang="en">What is the main purpose of meiosis?</prompt>
+    <answer correct="true">Making gametes such as sperm and eggs</answer>
+    <answer correct="false">Repairing damaged skin</answer>
+    <answer correct="false">Helping a body grow larger</answer>
+    <answer correct="false">Copying DNA before cell division</answer>
+    <explanation lang="en">Meiosis halves the chromosome number, so a human sperm or egg has 23, and fertilization restores 46.</explanation>
+  </question>
+  <question id="sci_biology_079" level="2">
+    <prompt lang="en">Life is divided into three domains. Which list is correct?</prompt>
+    <answer correct="true">Bacteria, Archaea, Eukarya</answer>
+    <answer correct="false">Plants, Animals, Fungi</answer>
+    <answer correct="false">Bacteria, Viruses, Eukarya</answer>
+    <answer correct="false">Prokaryotes, Protists, Animals</answer>
+    <explanation lang="en">Carl Woese proposed the three domains in 1990. Archaea look like bacteria but differ from them in key molecules.</explanation>
+  </question>
+  <question id="sci_biology_080" level="2">
+    <prompt lang="en">What are proteins built from?</prompt>
+    <answer correct="false">Fatty acids</answer>
+    <answer correct="true">Amino acids</answer>
+    <answer correct="false">Nucleotides</answer>
+    <answer correct="false">Simple sugars</answer>
+    <explanation lang="en">Proteins are long chains of amino acids. There are 20 standard kinds, and their order decides the protein's shape.</explanation>
+  </question>
+  <question id="sci_biology_081" level="3">
+    <prompt lang="en">Where in the chloroplast do the light-dependent reactions take place?</prompt>
+    <answer correct="false">In the stroma</answer>
+    <answer correct="false">Between the inner and outer membranes</answer>
+    <answer correct="false">In the starch grains</answer>
+    <answer correct="true">In the thylakoid membranes</answer>
+    <explanation lang="en">Chlorophyll in the thylakoid membranes captures light to make ATP and NADPH. The Calvin cycle then uses them in the stroma.</explanation>
+  </question>
+  <question id="sci_biology_082" level="3">
+    <prompt lang="en">What does aerobic cellular respiration make from glucose and oxygen?</prompt>
+    <answer correct="false">Starch, oxygen and heat</answer>
+    <answer correct="false">Glucose and oxygen</answer>
+    <answer correct="false">Lactic acid only</answer>
+    <answer correct="true">Carbon dioxide, water and ATP</answer>
+    <explanation lang="en">Respiration breaks glucose down with oxygen into carbon dioxide and water, storing the released energy in ATP.</explanation>
+  </question>
+  <question id="sci_biology_083" level="3">
+    <prompt lang="en">Where in the cell does glycolysis take place?</prompt>
+    <answer correct="true">In the cytoplasm</answer>
+    <answer correct="false">In the nucleus</answer>
+    <answer correct="false">In the mitochondrial matrix</answer>
+    <answer correct="false">In the chloroplast</answer>
+    <explanation lang="en">Glycolysis splits glucose into two pyruvate molecules in the cytoplasm, with or without oxygen.</explanation>
+  </question>
+  <question id="sci_biology_084" level="3">
+    <prompt lang="en">During hard exercise, which substance do muscles short of oxygen make?</prompt>
+    <answer correct="false">Ethanol</answer>
+    <answer correct="true">Lactic acid</answer>
+    <answer correct="false">Glucose</answer>
+    <answer correct="false">Urea</answer>
+    <explanation lang="en">Without enough oxygen, muscle cells turn pyruvate into lactate. This keeps glycolysis running and making a little ATP.</explanation>
+  </question>
+  <question id="sci_biology_085" level="3">
+    <prompt lang="en">What makes rough endoplasmic reticulum (ER) look rough?</prompt>
+    <answer correct="true">Ribosomes on its surface</answer>
+    <answer correct="false">Small crystals of salt</answer>
+    <answer correct="false">Folds of DNA</answer>
+    <answer correct="false">Tiny lysosomes</answer>
+    <explanation lang="en">Ribosomes on rough ER make proteins for membranes or for export from the cell. Smooth ER makes lipids.</explanation>
+  </question>
+  <question id="sci_biology_086" level="3">
+    <prompt lang="en">Which organelle modifies, sorts and packages proteins for transport?</prompt>
+    <answer correct="false">Nucleolus</answer>
+    <answer correct="false">Lysosome</answer>
+    <answer correct="true">Golgi apparatus</answer>
+    <answer correct="false">Centriole</answer>
+    <explanation lang="en">Proteins from the ER reach the Golgi, which modifies them, tags them and ships them off in vesicles.</explanation>
+  </question>
+  <question id="sci_biology_087" level="3">
+    <prompt lang="en">What do lysosomes contain?</prompt>
+    <answer correct="false">Chlorophyll</answer>
+    <answer correct="true">Digestive enzymes</answer>
+    <answer correct="false">The cell's DNA</answer>
+    <answer correct="false">Stored water</answer>
+    <explanation lang="en">Lysosomes are sacs of enzymes that break down worn-out parts, food particles and germs the cell has taken in.</explanation>
+  </question>
+  <question id="sci_biology_088" level="3">
+    <prompt lang="en">How is active transport different from diffusion?</prompt>
+    <answer correct="false">It only moves water across membranes</answer>
+    <answer correct="true">It uses energy to go against a gradient</answer>
+    <answer correct="false">It needs no proteins in the membrane</answer>
+    <answer correct="false">It works only in plant cells</answer>
+    <explanation lang="en">In active transport, carrier proteins use ATP to move substances from low to high concentration.</explanation>
+  </question>
+  <question id="sci_biology_089" level="3">
+    <prompt lang="en">What happens to a red blood cell placed in pure water?</prompt>
+    <answer correct="false">It shrinks and wrinkles</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="true">It swells and may burst</answer>
+    <answer correct="false">It divides in two</answer>
+    <explanation lang="en">Pure water has fewer solutes than the cell, so water rushes in by osmosis. With no cell wall, the cell can burst.</explanation>
+  </question>
+  <question id="sci_biology_090" level="3">
+    <prompt lang="en">A plant cell is placed in very salty water. What happens to it?</prompt>
+    <answer correct="false">It swells until it bursts</answer>
+    <answer correct="false">It gains water and becomes firmer</answer>
+    <answer correct="false">Nothing, since the wall blocks water</answer>
+    <answer correct="true">Its membrane pulls away from the wall</answer>
+    <explanation lang="en">Water leaves the cell by osmosis, so its contents shrink and the membrane pulls away from the wall. This is plasmolysis.</explanation>
+  </question>
+  <question id="sci_biology_091" level="3">
+    <prompt lang="en">Starch is a long chain made of which units?</prompt>
+    <answer correct="true">Glucose</answer>
+    <answer correct="false">Amino acids</answer>
+    <answer correct="false">Fatty acids</answer>
+    <answer correct="false">Nucleotides</answer>
+    <explanation lang="en">Starch is a polysaccharide made of many glucose units. Plants store energy this way, mainly in seeds and tubers.</explanation>
+  </question>
+  <question id="sci_biology_092" level="3">
+    <prompt lang="en">Why can't humans digest cellulose, the dietary fiber in plants?</prompt>
+    <answer correct="false">It is a protein, not a sugar</answer>
+    <answer correct="false">It contains no carbon</answer>
+    <answer correct="true">We lack an enzyme that breaks its bonds</answer>
+    <answer correct="false">It dissolves too fast in the stomach</answer>
+    <explanation lang="en">Cellulose is made of glucose, but breaking its bonds needs cellulase. Cows rely on gut microbes that make it.</explanation>
+  </question>
+  <question id="sci_biology_093" level="3">
+    <prompt lang="en">What usually happens to a human enzyme heated to about 60°C?</prompt>
+    <answer correct="true">It denatures and stops working</answer>
+    <answer correct="false">It works faster forever</answer>
+    <answer correct="false">It turns into a sugar</answer>
+    <answer correct="false">It makes copies of itself</answer>
+    <explanation lang="en">Heat breaks the bonds that hold the enzyme's shape, so its active site no longer fits the substrate.</explanation>
+  </question>
+  <question id="sci_biology_094" level="3">
+    <prompt lang="en">Pepsin, a stomach enzyme, works best at about which pH?</prompt>
+    <answer correct="true">About 2</answer>
+    <answer correct="false">About 7</answer>
+    <answer correct="false">About 9</answer>
+    <answer correct="false">About 12</answer>
+    <explanation lang="en">Pepsin is adapted to the very acidic stomach. Most enzymes in the small intestine work best near pH 7 to 8.</explanation>
+  </question>
+  <question id="sci_biology_095" level="3">
+    <prompt lang="en">Which sugar is part of RNA nucleotides?</prompt>
+    <answer correct="true">Ribose</answer>
+    <answer correct="false">Deoxyribose</answer>
+    <answer correct="false">Glucose</answer>
+    <answer correct="false">Fructose</answer>
+    <explanation lang="en">RNA has ribose, which has one more oxygen atom than DNA's deoxyribose. RNA also uses uracil instead of thymine.</explanation>
+  </question>
+  <question id="sci_biology_096" level="3">
+    <prompt lang="en">What is transcription?</prompt>
+    <answer correct="false">Copying DNA before cell division</answer>
+    <answer correct="true">Making RNA from a DNA template</answer>
+    <answer correct="false">Building a protein at the ribosome</answer>
+    <answer correct="false">Cutting genes out of DNA</answer>
+    <explanation lang="en">In transcription, RNA polymerase reads a gene and builds a matching mRNA. In eukaryotes this happens in the nucleus.</explanation>
+  </question>
+  <question id="sci_biology_097" level="3">
+    <prompt lang="en">In translation, what does transfer RNA (tRNA) do?</prompt>
+    <answer correct="false">Carries the gene out of the nucleus</answer>
+    <answer correct="false">Joins the two DNA strands</answer>
+    <answer correct="true">Brings amino acids to the ribosome</answer>
+    <answer correct="false">Cuts introns out of mRNA</answer>
+    <explanation lang="en">Each tRNA carries one amino acid and has an anticodon that pairs with the matching codon on the mRNA.</explanation>
+  </question>
+  <question id="sci_biology_098" level="3">
+    <prompt lang="en">How many bases make up one codon?</prompt>
+    <answer correct="true">Three</answer>
+    <answer correct="false">Two</answer>
+    <answer correct="false">Four</answer>
+    <answer correct="false">Six</answer>
+    <explanation lang="en">A codon is three bases long. With four bases there are 64 codons, enough for 20 amino acids and stop signals.</explanation>
+  </question>
+  <question id="sci_biology_099" level="3">
+    <prompt lang="en">Both parents are Aa. What share of their offspring is expected to be aa?</prompt>
+    <answer correct="false">0%</answer>
+    <answer correct="true">25%</answer>
+    <answer correct="false">50%</answer>
+    <answer correct="false">75%</answer>
+    <explanation lang="en">A Punnett square gives AA, Aa, Aa and aa, so one in four offspring, or 25%, is expected to be aa.</explanation>
+  </question>
+  <question id="sci_biology_100" level="3">
+    <prompt lang="en">Why is red-green color blindness more common in males?</prompt>
+    <answer correct="true">Its gene is on the X chromosome</answer>
+    <answer correct="false">Its gene is on the Y chromosome</answer>
+    <answer correct="false">Males have weaker eyes</answer>
+    <answer correct="false">Testosterone damages the retina</answer>
+    <explanation lang="en">Males have only one X, so one recessive allele causes it. Females need the allele on both X chromosomes.</explanation>
+  </question>
+  <question id="sci_biology_101" level="3">
+    <prompt lang="en">A person with blood type AB has both A and B antigens. What is this pattern called?</prompt>
+    <answer correct="true">Codominance</answer>
+    <answer correct="false">Incomplete dominance</answer>
+    <answer correct="false">Recessive inheritance</answer>
+    <answer correct="false">Sex linkage</answer>
+    <explanation lang="en">In codominance both alleles show fully in the phenotype, so the red blood cells carry both A and B antigens.</explanation>
+  </question>
+  <question id="sci_biology_102" level="3">
+    <prompt lang="en">Red snapdragons crossed with white ones give pink offspring. What does this show?</prompt>
+    <answer correct="false">Codominance</answer>
+    <answer correct="false">A new mutation</answer>
+    <answer correct="false">Sex-linked inheritance</answer>
+    <answer correct="true">Incomplete dominance</answer>
+    <explanation lang="en">In incomplete dominance the heterozygote is in between. Crossing two pink plants gives red, pink and white in a 1:2:1 ratio.</explanation>
+  </question>
+  <question id="sci_biology_103" level="3">
+    <prompt lang="en">A human arm, a bat wing and a whale flipper share one bone layout. What are they called?</prompt>
+    <answer correct="true">Homologous structures</answer>
+    <answer correct="false">Analogous structures</answer>
+    <answer correct="false">Vestigial structures</answer>
+    <answer correct="false">Mutated structures</answer>
+    <explanation lang="en">Homologous structures come from a common ancestor and were changed for different uses. They are evidence of evolution.</explanation>
+  </question>
+  <question id="sci_biology_104" level="3">
+    <prompt lang="en">A canyon splits one population, and in time the two groups cannot interbreed. What is this?</prompt>
+    <answer correct="false">Coevolution of two species</answer>
+    <answer correct="true">Speciation by geographic isolation</answer>
+    <answer correct="false">Artificial selection by people</answer>
+    <answer correct="false">Extinction of the population</answer>
+    <explanation lang="en">Separated groups meet different conditions and mutations and drift apart until they become separate species.</explanation>
+  </question>
+  <question id="sci_biology_105" level="3">
+    <prompt lang="en">Which statement about evolution is correct?</prompt>
+    <answer correct="false">Individuals evolve during their lifetime</answer>
+    <answer correct="true">Populations evolve over generations</answer>
+    <answer correct="false">Evolution always makes life more complex</answer>
+    <answer correct="false">Evolution has a planned final goal</answer>
+    <explanation lang="en">An individual's genes do not change to fit the environment. Evolution is a change in allele frequencies in a population.</explanation>
+  </question>
+  <question id="sci_biology_106" level="3">
+    <prompt lang="en">What is the correct relationship between humans and chimpanzees?</prompt>
+    <answer correct="false">Humans evolved from chimpanzees</answer>
+    <answer correct="false">Chimpanzees evolved from humans</answer>
+    <answer correct="false">They are not related at all</answer>
+    <answer correct="true">They share a common ancestor</answer>
+    <explanation lang="en">Humans and chimpanzees are like cousins: both lines split from a shared ancestor about 5 to 7 million years ago.</explanation>
+  </question>
+  <question id="sci_biology_107" level="3">
+    <prompt lang="en">What does phloem carry in a plant?</prompt>
+    <answer correct="false">Water up from the roots</answer>
+    <answer correct="false">Air to the leaves</answer>
+    <answer correct="false">Only minerals from the soil</answer>
+    <answer correct="true">Sugars made in the leaves</answer>
+    <explanation lang="en">Phloem moves sugars from where they are made or stored to where they are needed, such as roots, fruits and buds.</explanation>
+  </question>
+  <question id="sci_biology_108" level="3">
+    <prompt lang="en">Which organisms turn nitrogen gas from the air into a form plants can use?</prompt>
+    <answer correct="false">Fungi in the soil</answer>
+    <answer correct="false">Plant roots on their own</answer>
+    <answer correct="true">Certain bacteria</answer>
+    <answer correct="false">Earthworms</answer>
+    <explanation lang="en">Nitrogen-fixing bacteria, like Rhizobium in legume root nodules, turn N2 into ammonia that plants can use.</explanation>
+  </question>
+  <question id="sci_biology_109" level="3">
+    <prompt lang="en">In the carbon cycle, which process takes carbon dioxide out of the air?</prompt>
+    <answer correct="false">Burning fuels</answer>
+    <answer correct="false">Cellular respiration</answer>
+    <answer correct="false">Decomposition</answer>
+    <answer correct="true">Photosynthesis</answer>
+    <explanation lang="en">Photosynthesis locks the carbon of CO2 into sugars. Respiration, burning and decay release it back into the air.</explanation>
+  </question>
+  <question id="sci_biology_110" level="3">
+    <prompt lang="en">How does a signal usually cross a synapse between two neurons?</prompt>
+    <answer correct="false">By red blood cells crossing the gap</answer>
+    <answer correct="false">By sound waves in the fluid</answer>
+    <answer correct="false">By the neuron's nucleus moving across</answer>
+    <answer correct="true">By chemicals called neurotransmitters</answer>
+    <explanation lang="en">The first neuron releases neurotransmitters into the gap. They bind receptors on the next cell and start a new signal.</explanation>
+  </question>
+  <question id="sci_biology_111" level="3">
+    <prompt lang="en">Which part of the brain mainly coordinates balance and movement?</prompt>
+    <answer correct="false">Cerebrum</answer>
+    <answer correct="false">Medulla</answer>
+    <answer correct="true">Cerebellum</answer>
+    <answer correct="false">Hypothalamus</answer>
+    <explanation lang="en">The cerebellum, at the back of the brain, fine-tunes movement, posture and balance. Damage to it makes motion clumsy.</explanation>
+  </question>
+  <question id="sci_biology_112" level="3">
+    <prompt lang="en">Which chamber of the heart has the thickest muscular wall?</prompt>
+    <answer correct="true">Left ventricle</answer>
+    <answer correct="false">Right ventricle</answer>
+    <answer correct="false">Left atrium</answer>
+    <answer correct="false">Right atrium</answer>
+    <explanation lang="en">The left ventricle pumps blood to the whole body, so it needs more force than the right side, which pumps only to the lungs.</explanation>
+  </question>
+  <question id="sci_biology_113" level="3">
+    <prompt lang="en">Which of these blood vessels carries oxygen-rich blood?</prompt>
+    <answer correct="true">The pulmonary vein</answer>
+    <answer correct="false">The pulmonary artery</answer>
+    <answer correct="false">The vena cava</answer>
+    <answer correct="false">The jugular vein</answer>
+    <explanation lang="en">Unlike most veins, the pulmonary veins carry oxygen-rich blood, from the lungs to the left atrium.</explanation>
+  </question>
+  <question id="sci_biology_114" level="3">
+    <prompt lang="en">What does bile do in digestion?</prompt>
+    <answer correct="true">Breaks fat into small droplets</answer>
+    <answer correct="false">Digests proteins into amino acids</answer>
+    <answer correct="false">Kills bacteria in the mouth</answer>
+    <answer correct="false">Absorbs water in the colon</answer>
+    <explanation lang="en">Bile is made by the liver and stored in the gallbladder. It breaks fat into tiny droplets so lipase can digest it faster.</explanation>
+  </question>
+  <question id="sci_biology_115" level="3">
+    <prompt lang="en">Why is the inner wall of the small intestine covered with villi?</prompt>
+    <answer correct="false">To push food along with tiny hairs</answer>
+    <answer correct="false">To make stomach acid</answer>
+    <answer correct="true">To give a huge surface for absorption</answer>
+    <answer correct="false">To store bile for later</answer>
+    <explanation lang="en">Villi, with even tinier microvilli on them, greatly enlarge the surface through which digested food enters the blood.</explanation>
+  </question>
+  <question id="sci_biology_116" level="3">
+    <prompt lang="en">Which hormone raises blood sugar when it falls too low?</prompt>
+    <answer correct="false">Insulin</answer>
+    <answer correct="false">Melatonin</answer>
+    <answer correct="false">Oxytocin</answer>
+    <answer correct="true">Glucagon</answer>
+    <explanation lang="en">When blood sugar drops, the pancreas releases glucagon, which makes the liver break down glycogen into glucose.</explanation>
+  </question>
+  <question id="sci_biology_117" level="3">
+    <prompt lang="en">Which glands release adrenaline in a fight-or-flight response?</prompt>
+    <answer correct="true">The adrenal glands</answer>
+    <answer correct="false">The thyroid gland</answer>
+    <answer correct="false">The pituitary gland</answer>
+    <answer correct="false">The salivary glands</answer>
+    <explanation lang="en">The adrenal glands sit on top of the kidneys. Adrenaline speeds up the heart and raises blood sugar for quick action.</explanation>
+  </question>
+  <question id="sci_biology_118" level="3">
+    <prompt lang="en">How do most bacteria reproduce?</prompt>
+    <answer correct="false">By meiosis and fertilization</answer>
+    <answer correct="true">By binary fission</answer>
+    <answer correct="false">By forming seeds</answer>
+    <answer correct="false">By mitosis with a spindle</answer>
+    <explanation lang="en">A bacterium copies its circular DNA and splits in two. In good conditions some, like E. coli, divide about every 20 minutes.</explanation>
+  </question>
+  <question id="sci_biology_119" level="3">
+    <prompt lang="en">Whose X-ray images of DNA were key to Watson and Crick's double-helix model?</prompt>
+    <answer correct="false">Barbara McClintock</answer>
+    <answer correct="false">Marie Curie</answer>
+    <answer correct="false">Lynn Margulis</answer>
+    <answer correct="true">Rosalind Franklin</answer>
+    <explanation lang="en">Franklin's X-ray work, including Photo 51, showed that DNA is a helix. Watson and Crick used her data in 1953.</explanation>
+  </question>
+  <question id="sci_biology_120" level="3">
+    <prompt lang="en">What is a genetically modified organism (GMO)?</prompt>
+    <answer correct="false">Any crop grown with chemical fertilizer</answer>
+    <answer correct="false">A hybrid of two plant varieties</answer>
+    <answer correct="false">An organism that mutated naturally</answer>
+    <answer correct="true">One whose genes were edited in a lab</answer>
+    <explanation lang="en">In a GMO, genes are added, removed or changed with lab tools. Example: Bt corn, which makes its own insect-killing protein.</explanation>
+  </question>
+  <question id="sci_biology_121" level="4">
+    <prompt lang="en">Where is the electron transport chain of cellular respiration located?</prompt>
+    <answer correct="true">Inner mitochondrial membrane</answer>
+    <answer correct="false">Outer mitochondrial membrane</answer>
+    <answer correct="false">Mitochondrial matrix</answer>
+    <answer correct="false">Cytoplasm</answer>
+    <explanation lang="en">Its proteins sit in the folded inner membrane (the cristae) and pump protons that drive ATP synthase.</explanation>
+  </question>
+  <question id="sci_biology_122" level="4">
+    <prompt lang="en">What is the final electron acceptor in aerobic respiration?</prompt>
+    <answer correct="false">Glucose</answer>
+    <answer correct="true">Oxygen</answer>
+    <answer correct="false">NAD+</answer>
+    <answer correct="false">Carbon dioxide</answer>
+    <explanation lang="en">At the end of the chain, oxygen accepts electrons and protons and forms water. Without oxygen, the chain stops.</explanation>
+  </question>
+  <question id="sci_biology_123" level="4">
+    <prompt lang="en">Where does the Krebs (citric acid) cycle take place in eukaryotes?</prompt>
+    <answer correct="false">In the cytoplasm</answer>
+    <answer correct="false">In the nucleus</answer>
+    <answer correct="false">On the cell membrane</answer>
+    <answer correct="true">In the mitochondrial matrix</answer>
+    <explanation lang="en">Pyruvate enters the mitochondria, and the Krebs cycle in the matrix releases CO2 and loads the carriers NADH and FADH2.</explanation>
+  </question>
+  <question id="sci_biology_124" level="4">
+    <prompt lang="en">What is the net ATP gain from glycolysis of one glucose molecule?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">Glycolysis makes 4 ATP but spends 2 to get started, so the net gain is 2 ATP, plus 2 NADH.</explanation>
+  </question>
+  <question id="sci_biology_125" level="4">
+    <prompt lang="en">Which evidence supports the idea that mitochondria came from ancient bacteria?</prompt>
+    <answer correct="true">They have their own circular DNA</answer>
+    <answer correct="false">They are found in all prokaryotes</answer>
+    <answer correct="false">They make glucose from light</answer>
+    <answer correct="false">They have no membranes at all</answer>
+    <explanation lang="en">Endosymbiotic theory: mitochondria have bacteria-like circular DNA and ribosomes, a double membrane, and divide on their own.</explanation>
+  </question>
+  <question id="sci_biology_126" level="4">
+    <prompt lang="en">How do bacterial ribosomes differ from those in human cells?</prompt>
+    <answer correct="false">They are larger (90S)</answer>
+    <answer correct="true">They are smaller (70S vs 80S)</answer>
+    <answer correct="false">They contain no RNA</answer>
+    <answer correct="false">They are found only in the nucleus</answer>
+    <explanation lang="en">Bacterial 70S ribosomes differ from our 80S ones, so antibiotics like streptomycin can block them while mostly sparing ours.</explanation>
+  </question>
+  <question id="sci_biology_127" level="4">
+    <prompt lang="en">What is true of facilitated diffusion?</prompt>
+    <answer correct="false">It moves substances against their gradient</answer>
+    <answer correct="false">It needs ATP for every molecule</answer>
+    <answer correct="true">It uses membrane proteins but no energy</answer>
+    <answer correct="false">It happens only in plant cells</answer>
+    <explanation lang="en">Channel or carrier proteins let ions and polar molecules like glucose cross the membrane down their gradient, with no ATP.</explanation>
+  </question>
+  <question id="sci_biology_128" level="4">
+    <prompt lang="en">How does a competitive inhibitor slow an enzyme?</prompt>
+    <answer correct="false">It destroys the enzyme for good</answer>
+    <answer correct="false">It binds the substrate itself</answer>
+    <answer correct="false">It changes the gene for the enzyme</answer>
+    <answer correct="true">It occupies the active site</answer>
+    <explanation lang="en">It resembles the substrate and sits in the active site. Adding more substrate can outcompete it.</explanation>
+  </question>
+  <question id="sci_biology_129" level="4">
+    <prompt lang="en">In a membrane's phospholipid bilayer, where do the fatty acid tails point?</prompt>
+    <answer correct="false">Out toward the water on both sides</answer>
+    <answer correct="false">Into the cytoplasm only</answer>
+    <answer correct="false">Into the nucleus</answer>
+    <answer correct="true">Inward, away from the water</answer>
+    <explanation lang="en">The phosphate heads are hydrophilic and face the water. The fatty acid tails are hydrophobic and hide in the middle.</explanation>
+  </question>
+  <question id="sci_biology_130" level="4">
+    <prompt lang="en">Which list goes from the broadest group to the narrowest?</prompt>
+    <answer correct="false">Species, genus, family, order</answer>
+    <answer correct="false">Kingdom, class, phylum, order</answer>
+    <answer correct="false">Phylum, kingdom, genus, family</answer>
+    <answer correct="true">Kingdom, phylum, class, order</answer>
+    <explanation lang="en">The full order is domain, kingdom, phylum, class, order, family, genus, species. Humans are Homo sapiens: genus, then species.</explanation>
+  </question>
+  <question id="sci_biology_131" level="4">
+    <prompt lang="en">Why is DNA's lagging strand copied in short Okazaki fragments?</prompt>
+    <answer correct="true">DNA polymerase can only build 5' to 3'</answer>
+    <answer correct="false">The lagging strand has no bases</answer>
+    <answer correct="false">Helicase works on only one strand</answer>
+    <answer correct="false">RNA is copied instead of DNA</answer>
+    <explanation lang="en">The two strands run in opposite directions. Polymerase follows the fork on one, but on the other it must work backward in pieces.</explanation>
+  </question>
+  <question id="sci_biology_132" level="4">
+    <prompt lang="en">What did the Meselson-Stahl experiment (1958) show about DNA replication?</prompt>
+    <answer correct="false">Each new DNA has two new strands</answer>
+    <answer correct="true">Each new DNA has one old and one new strand</answer>
+    <answer correct="false">Old and new DNA mix in random pieces</answer>
+    <answer correct="false">DNA is copied only in the nucleus</answer>
+    <explanation lang="en">Using heavy and light nitrogen, they showed replication is semi-conservative: each old strand is a template for a new one.</explanation>
+  </question>
+  <question id="sci_biology_133" level="4">
+    <prompt lang="en">In eukaryotes, what happens to the introns in a newly made RNA?</prompt>
+    <answer correct="false">They are translated into protein</answer>
+    <answer correct="false">They are sent to the ribosome first</answer>
+    <answer correct="true">They are cut out by splicing</answer>
+    <answer correct="false">They are copied back into DNA</answer>
+    <explanation lang="en">Splicing removes the introns and joins the exons. Alternative splicing lets one gene make several proteins.</explanation>
+  </question>
+  <question id="sci_biology_134" level="4">
+    <prompt lang="en">Which of these mRNA codons is a stop codon?</prompt>
+    <answer correct="false">AUG</answer>
+    <answer correct="true">UAA</answer>
+    <answer correct="false">GGC</answer>
+    <answer correct="false">UUU</answer>
+    <explanation lang="en">UAA, UAG and UGA code for no amino acid and make the ribosome release the protein. AUG is the start codon.</explanation>
+  </question>
+  <question id="sci_biology_135" level="4">
+    <prompt lang="en">Why is deleting one base in a gene often worse than replacing one base?</prompt>
+    <answer correct="false">It removes the whole chromosome</answer>
+    <answer correct="false">It always stops transcription</answer>
+    <answer correct="true">It shifts the reading frame</answer>
+    <answer correct="false">It changes the DNA into RNA</answer>
+    <explanation lang="en">Codons are read in threes, so a deletion shifts every later codon and usually garbles the rest of the protein.</explanation>
+  </question>
+  <question id="sci_biology_136" level="4">
+    <prompt lang="en">Why is the sickle-cell allele common in some regions with malaria?</prompt>
+    <answer correct="false">It is dominant over the normal allele</answer>
+    <answer correct="true">Carriers with one copy resist malaria better</answer>
+    <answer correct="false">Malaria itself causes the mutation</answer>
+    <answer correct="false">It protects against all infections</answer>
+    <explanation lang="en">This is heterozygote advantage: one copy protects against malaria, while two copies cause sickle-cell disease.</explanation>
+  </question>
+  <question id="sci_biology_137" level="4">
+    <prompt lang="en">When does crossing over between homologous chromosomes happen?</prompt>
+    <answer correct="false">Anaphase of mitosis</answer>
+    <answer correct="false">S phase of interphase</answer>
+    <answer correct="false">Telophase II of meiosis</answer>
+    <answer correct="true">Prophase I of meiosis</answer>
+    <explanation lang="en">In prophase I, paired homologs swap segments at chiasmata, creating new combinations of alleles.</explanation>
+  </question>
+  <question id="sci_biology_138" level="4">
+    <prompt lang="en">What usually causes Down syndrome?</prompt>
+    <answer correct="false">A missing X chromosome</answer>
+    <answer correct="true">An extra copy of chromosome 21</answer>
+    <answer correct="false">A virus during pregnancy</answer>
+    <answer correct="false">A mutation in one base pair</answer>
+    <explanation lang="en">Usually nondisjunction in meiosis leaves an egg or sperm with two copies of chromosome 21, giving trisomy 21.</explanation>
+  </question>
+  <question id="sci_biology_139" level="4">
+    <prompt lang="en">Both parents are AaBb, with the genes on different chromosomes. What phenotype ratio is expected?</prompt>
+    <answer correct="false">3:1</answer>
+    <answer correct="false">1:2:1</answer>
+    <answer correct="false">1:1:1:1</answer>
+    <answer correct="true">9:3:3:1</answer>
+    <explanation lang="en">Each gene alone gives 3:1, and independent assortment multiplies them: (3:1) × (3:1) = 9:3:3:1.</explanation>
+  </question>
+  <question id="sci_biology_140" level="4">
+    <prompt lang="en">A few people settle an island, and a rare allele becomes common there. What is this?</prompt>
+    <answer correct="false">Natural selection for the allele</answer>
+    <answer correct="false">Gene flow from the mainland</answer>
+    <answer correct="true">The founder effect</answer>
+    <answer correct="false">Convergent evolution</answer>
+    <explanation lang="en">A small founding group carries a random sample of alleles, so a rare allele can become common by chance. It is a kind of genetic drift.</explanation>
+  </question>
+  <question id="sci_biology_141" level="4">
+    <prompt lang="en">Bird wings and insect wings do the same job but evolved separately. What are they?</prompt>
+    <answer correct="false">Homologous structures</answer>
+    <answer correct="false">Vestigial structures</answer>
+    <answer correct="true">Analogous structures</answer>
+    <answer correct="false">Identical structures</answer>
+    <explanation lang="en">Analogous structures come from convergent evolution: similar needs shape unrelated body parts in similar ways.</explanation>
+  </question>
+  <question id="sci_biology_142" level="4">
+    <prompt lang="en">What does the myelin sheath around many axons do?</prompt>
+    <answer correct="false">Makes neurotransmitters</answer>
+    <answer correct="true">Speeds up nerve signals</answer>
+    <answer correct="false">Stores calcium for muscles</answer>
+    <answer correct="false">Connects two neurons together</answer>
+    <explanation lang="en">Myelin insulates the axon, so the signal jumps between gaps called nodes of Ranvier. Multiple sclerosis damages it.</explanation>
+  </question>
+  <question id="sci_biology_143" level="4">
+    <prompt lang="en">During an action potential, what makes the inside of a neuron briefly positive?</prompt>
+    <answer correct="true">Sodium ions rushing in</answer>
+    <answer correct="false">Potassium ions rushing in</answer>
+    <answer correct="false">Chloride ions rushing in</answer>
+    <answer correct="false">Calcium leaving the cell</answer>
+    <explanation lang="en">Voltage-gated sodium channels open and Na+ floods in. Then potassium flows out and the membrane returns to rest.</explanation>
+  </question>
+  <question id="sci_biology_144" level="4">
+    <prompt lang="en">Which white blood cells turn into plasma cells that release antibodies?</prompt>
+    <answer correct="false">Helper T cells</answer>
+    <answer correct="true">B cells</answer>
+    <answer correct="false">Neutrophils</answer>
+    <answer correct="false">Macrophages</answer>
+    <explanation lang="en">B cells mature in the bone marrow. When they meet their antigen, some become plasma cells that pour out antibodies.</explanation>
+  </question>
+  <question id="sci_biology_145" level="4">
+    <prompt lang="en">Dolly the sheep (1996) was the first mammal cloned in which way?</prompt>
+    <answer correct="true">From an adult body cell</answer>
+    <answer correct="false">From a frozen embryo split in two</answer>
+    <answer correct="false">From a mix of two species</answer>
+    <answer correct="false">From lab-made artificial DNA</answer>
+    <explanation lang="en">Scientists put the nucleus of an adult udder cell into an egg cell whose nucleus was removed. This is nuclear transfer.</explanation>
+  </question>
+  <question id="sci_biology_146" level="4">
+    <prompt lang="en">When the body is short of water, what does the hormone ADH do?</prompt>
+    <answer correct="false">It makes the kidneys release more water</answer>
+    <answer correct="false">It raises blood sugar</answer>
+    <answer correct="false">It speeds up the heart</answer>
+    <answer correct="true">It makes the kidneys keep more water</answer>
+    <explanation lang="en">ADH, released by the pituitary, makes kidney ducts more permeable, so more water returns to the blood and urine gets concentrated.</explanation>
+  </question>
+  <question id="sci_biology_147" level="4">
+    <prompt lang="en">Which structure acts as the heart's natural pacemaker?</prompt>
+    <answer correct="true">The sinoatrial (SA) node</answer>
+    <answer correct="false">The aortic valve</answer>
+    <answer correct="false">The left ventricle</answer>
+    <answer correct="false">The vagus nerve</answer>
+    <explanation lang="en">The SA node in the right atrium fires on its own and starts each heartbeat. Nerves only speed it up or slow it down.</explanation>
+  </question>
+  <question id="sci_biology_148" level="4">
+    <prompt lang="en">Which is an example of positive feedback in the body?</prompt>
+    <answer correct="false">Sweating when body temperature rises</answer>
+    <answer correct="false">Insulin release after a meal</answer>
+    <answer correct="true">Oxytocin making labor contractions stronger</answer>
+    <answer correct="false">Shivering when you are cold</answer>
+    <explanation lang="en">Contractions trigger more oxytocin, which makes them stronger until birth. The other examples are negative feedback.</explanation>
+  </question>
+  <question id="sci_biology_149" level="4">
+    <prompt lang="en">Which plant hormone makes shoots bend toward light?</prompt>
+    <answer correct="false">Ethylene</answer>
+    <answer correct="false">Abscisic acid</answer>
+    <answer correct="false">Gibberellin</answer>
+    <answer correct="true">Auxin</answer>
+    <explanation lang="en">Auxin moves to the shaded side of the shoot and makes those cells grow longer, so the tip bends toward the light.</explanation>
+  </question>
+  <question id="sci_biology_150" level="4">
+    <prompt lang="en">What is the carrying capacity of an environment?</prompt>
+    <answer correct="false">The number of species that live there</answer>
+    <answer correct="true">The largest population it can sustain</answer>
+    <answer correct="false">The fastest rate a population can grow</answer>
+    <answer correct="false">The total mass of its producers</answer>
+    <explanation lang="en">Limits like food and space slow growth as a population nears carrying capacity (K), giving an S-shaped curve.</explanation>
+  </question>
+  <question id="sci_biology_151" level="4">
+    <prompt lang="en">Why do top predators often carry the most pollutants like DDT or mercury?</prompt>
+    <answer correct="true">The toxin concentrates up the food chain</answer>
+    <answer correct="false">They live closest to factories</answer>
+    <answer correct="false">They drink more water than their prey</answer>
+    <answer correct="false">Their livers make the toxin themselves</answer>
+    <explanation lang="en">Such toxins are stored in fat and not excreted, so each level eats many contaminated meals. This is biomagnification.</explanation>
+  </question>
+  <question id="sci_biology_152" level="4">
+    <prompt lang="en">Why does PCR use Taq polymerase, from a hot-spring bacterium?</prompt>
+    <answer correct="false">It copies RNA into DNA</answer>
+    <answer correct="false">It cuts DNA at set sites</answer>
+    <answer correct="true">It survives the near-boiling steps</answer>
+    <answer correct="false">It glows under UV light</answer>
+    <explanation lang="en">Each PCR cycle heats DNA to about 95°C to separate the strands. Taq stays active, so it need not be added each cycle.</explanation>
+  </question>
+  <question id="sci_biology_153" level="4">
+    <prompt lang="en">In gel electrophoresis, why does DNA move toward the positive electrode?</prompt>
+    <answer correct="false">Gravity pulls it through the gel</answer>
+    <answer correct="false">Its sugars are attracted by magnets</answer>
+    <answer correct="true">Its phosphates carry negative charges</answer>
+    <answer correct="false">The gel heats it and pushes it along</answer>
+    <explanation lang="en">The phosphate backbone is negative, so DNA moves toward the positive pole. Shorter pieces move faster through the gel.</explanation>
+  </question>
+  <question id="sci_biology_154" level="4">
+    <prompt lang="en">What do restriction enzymes do in genetic engineering?</prompt>
+    <answer correct="false">Join DNA pieces together</answer>
+    <answer correct="false">Copy DNA many times</answer>
+    <answer correct="false">Turn RNA into DNA</answer>
+    <answer correct="true">Cut DNA at specific sequences</answer>
+    <explanation lang="en">Bacteria use them to cut up viral DNA. In the lab they cut at set sites, often leaving sticky ends that ligase can join.</explanation>
+  </question>
+  <question id="sci_biology_155" level="4">
+    <prompt lang="en">What does reverse transcriptase, used by HIV, do?</prompt>
+    <answer correct="false">Makes protein from DNA</answer>
+    <answer correct="false">Cuts DNA into pieces</answer>
+    <answer correct="true">Makes DNA from an RNA template</answer>
+    <answer correct="false">Copies DNA into more DNA</answer>
+    <explanation lang="en">Retroviruses like HIV have RNA genomes. Reverse transcriptase turns them into DNA, which is inserted into the host's genome.</explanation>
+  </question>
+  <question id="sci_biology_156" level="4">
+    <prompt lang="en">In the lysogenic cycle, what does a bacteriophage do?</prompt>
+    <answer correct="false">It bursts the host cell at once</answer>
+    <answer correct="false">It kills the host's ribosomes first</answer>
+    <answer correct="true">Its DNA joins the host's DNA and waits</answer>
+    <answer correct="false">It infects only human cells</answer>
+    <explanation lang="en">The viral DNA is copied along with the host's DNA for generations. Stress can switch it to the lytic cycle, which bursts the cell.</explanation>
+  </question>
+  <question id="sci_biology_157" level="4">
+    <prompt lang="en">How does antibiotic resistance spread in a bacterial population?</prompt>
+    <answer correct="false">Bacteria learn to avoid the drug</answer>
+    <answer correct="true">Resistant bacteria survive and multiply</answer>
+    <answer correct="false">The drug turns bacteria into viruses</answer>
+    <answer correct="false">Patients become immune to the drug</answer>
+    <explanation lang="en">The drug kills sensitive bacteria, and the few with resistance genes take over. Bacteria can also pass such genes to each other.</explanation>
+  </question>
+  <question id="sci_biology_158" level="4">
+    <prompt lang="en">From whom do humans normally inherit their mitochondrial DNA?</prompt>
+    <answer correct="false">From the father only</answer>
+    <answer correct="false">From both parents equally</answer>
+    <answer correct="false">From all four grandparents</answer>
+    <answer correct="true">From the mother only</answer>
+    <explanation lang="en">Mitochondria come from the egg cell. The sperm's few mitochondria are normally destroyed after fertilization.</explanation>
+  </question>
+  <question id="sci_biology_159" level="4">
+    <prompt lang="en">In CRISPR-Cas9 gene editing, what guides Cas9 to the right place in the DNA?</prompt>
+    <answer correct="false">A matching antibody</answer>
+    <answer correct="false">A short DNA primer</answer>
+    <answer correct="false">A restriction enzyme</answer>
+    <answer correct="true">A guide RNA that matches the target</answer>
+    <explanation lang="en">Cas9 cuts where the guide RNA pairs with the DNA. The cell's repair of the cut can disable or rewrite the gene.</explanation>
+  </question>
+  <question id="sci_biology_160" level="4">
+    <prompt lang="en">Fungal cell walls are mainly made of which substance?</prompt>
+    <answer correct="false">Cellulose</answer>
+    <answer correct="true">Chitin</answer>
+    <answer correct="false">Peptidoglycan</answer>
+    <answer correct="false">Keratin</answer>
+    <explanation lang="en">Fungi build walls of chitin, the tough material in insect exoskeletons. Plants use cellulose, and bacteria use peptidoglycan.</explanation>
+  </question>
+  <question id="sci_biology_161" level="5">
+    <prompt lang="en">For each ATP used, what does the sodium-potassium pump move?</prompt>
+    <answer correct="false">2 Na+ in and 3 K+ out</answer>
+    <answer correct="false">3 K+ in and 2 Na+ out</answer>
+    <answer correct="true">3 Na+ out and 2 K+ in</answer>
+    <answer correct="false">1 Na+ out and 1 K+ in</answer>
+    <explanation lang="en">Pumping 3 Na+ out and 2 K+ in keeps both gradients and makes the inside of the cell more negative.</explanation>
+  </question>
+  <question id="sci_biology_162" level="5">
+    <prompt lang="en">About what is the resting membrane potential of a typical neuron?</prompt>
+    <answer correct="false">About +70 mV</answer>
+    <answer correct="false">About 0 mV</answer>
+    <answer correct="false">About +30 mV</answer>
+    <answer correct="true">About -70 mV</answer>
+    <explanation lang="en">At rest the inside is about 70 mV more negative than the outside, mainly because K+ leaks out. A spike peaks near +30 mV.</explanation>
+  </question>
+  <question id="sci_biology_163" level="5">
+    <prompt lang="en">Isotope tracing showed that the oxygen released in photosynthesis comes from which molecule?</prompt>
+    <answer correct="false">Carbon dioxide</answer>
+    <answer correct="false">Glucose</answer>
+    <answer correct="false">Chlorophyll</answer>
+    <answer correct="true">Water</answer>
+    <explanation lang="en">Photosystem II splits water (photolysis) and releases its oxygen as O2. CO2 supplies the carbon for the sugar.</explanation>
+  </question>
+  <question id="sci_biology_164" level="5">
+    <prompt lang="en">Which Calvin cycle enzyme fixes CO2 and is likely the most abundant protein on Earth?</prompt>
+    <answer correct="true">RuBisCO</answer>
+    <answer correct="false">ATP synthase</answer>
+    <answer correct="false">Hemoglobin</answer>
+    <answer correct="false">Amylase</answer>
+    <explanation lang="en">RuBisCO joins CO2 to RuBP. It is slow and sometimes grabs O2 by mistake, so plants make huge amounts of it.</explanation>
+  </question>
+  <question id="sci_biology_165" level="5">
+    <prompt lang="en">How do CAM plants such as cacti save water?</prompt>
+    <answer correct="false">They keep their stomata shut at all times</answer>
+    <answer correct="true">They open stomata at night and store CO2</answer>
+    <answer correct="false">They make sugar without any CO2</answer>
+    <answer correct="false">They take in water through their spines</answer>
+    <explanation lang="en">CAM plants take in CO2 at night, store it as malic acid, and use it by day while their stomata stay closed against the heat.</explanation>
+  </question>
+  <question id="sci_biology_166" level="5">
+    <prompt lang="en">What does the Casparian strip in the root endodermis do?</prompt>
+    <answer correct="true">Makes water pass through cell membranes</answer>
+    <answer correct="false">Stores starch for the winter</answer>
+    <answer correct="false">Carries sugar down from the leaves</answer>
+    <answer correct="false">Holds root hairs onto the soil</answer>
+    <explanation lang="en">This waxy band blocks the path between cells, so water and ions must cross a membrane, letting the root choose what enters.</explanation>
+  </question>
+  <question id="sci_biology_167" level="5">
+    <prompt lang="en">What does the Bohr effect describe?</prompt>
+    <answer correct="false">CO2 turning into glucose in the blood</answer>
+    <answer correct="true">Lower pH making hemoglobin release O2</answer>
+    <answer correct="false">Red cells dividing at high altitude</answer>
+    <answer correct="false">Hemoglobin gripping O2 tighter in acid</answer>
+    <explanation lang="en">Active muscles make CO2 and acid. Lower pH weakens hemoglobin's hold on O2, so more oxygen is released where it is needed.</explanation>
+  </question>
+  <question id="sci_biology_168" level="5">
+    <prompt lang="en">Why can steroid hormones like estrogen act on receptors inside the cell?</prompt>
+    <answer correct="false">They are large proteins</answer>
+    <answer correct="true">They are lipids that cross the membrane</answer>
+    <answer correct="false">They enter through ion channels</answer>
+    <answer correct="false">They are carried in by antibodies</answer>
+    <explanation lang="en">Steroids are made from cholesterol and pass through the lipid bilayer, then bind receptors that act on genes.</explanation>
+  </question>
+  <question id="sci_biology_169" level="5">
+    <prompt lang="en">What does the enzyme telomerase do?</prompt>
+    <answer correct="false">Cuts introns out of RNA</answer>
+    <answer correct="false">Joins Okazaki fragments into one strand</answer>
+    <answer correct="true">Adds repeats to the ends of chromosomes</answer>
+    <answer correct="false">Unwinds the helix at the replication fork</answer>
+    <explanation lang="en">Telomerase rebuilds telomeres, which shorten with each division. It is active in stem cells and most cancer cells.</explanation>
+  </question>
+  <question id="sci_biology_170" level="5">
+    <prompt lang="en">Why is the protein p53 called the guardian of the genome?</prompt>
+    <answer correct="true">It stops damaged cells from dividing</answer>
+    <answer correct="false">It copies DNA without errors</answer>
+    <answer correct="false">It makes extra chromosomes</answer>
+    <answer correct="false">It speeds up cell division</answer>
+    <explanation lang="en">When DNA is damaged, p53 halts the cell cycle for repair or triggers apoptosis. About half of cancers have p53 mutations.</explanation>
+  </question>
+  <question id="sci_biology_171" level="5">
+    <prompt lang="en">In E. coli, when is the lac operon switched on most strongly?</prompt>
+    <answer correct="false">When glucose is high and lactose is absent</answer>
+    <answer correct="false">When both glucose and lactose are high</answer>
+    <answer correct="true">When there is lactose but little glucose</answer>
+    <answer correct="false">When the cell is dividing</answer>
+    <explanation lang="en">Lactose removes the repressor, and low glucose raises cAMP-CAP, which boosts transcription of the lactose genes.</explanation>
+  </question>
+  <question id="sci_biology_172" level="5">
+    <prompt lang="en">How did Hershey and Chase (1952) show that DNA is the genetic material?</prompt>
+    <answer correct="false">Heat-killed bacteria changed living bacteria</answer>
+    <answer correct="false">DNA was photographed with X-rays</answer>
+    <answer correct="true">Phage DNA, not protein, entered the bacteria</answer>
+    <answer correct="false">Peas showed 3:1 trait ratios</answer>
+    <explanation lang="en">They tagged phage DNA with radioactive phosphorus and protein with sulfur. Only the labeled DNA entered the bacteria.</explanation>
+  </question>
+  <question id="sci_biology_173" level="5">
+    <prompt lang="en">4% of a population has a recessive disease (aa). Under Hardy-Weinberg, what share are carriers?</prompt>
+    <answer correct="false">4%</answer>
+    <answer correct="false">16%</answer>
+    <answer correct="true">32%</answer>
+    <answer correct="false">48%</answer>
+    <explanation lang="en">q² = 0.04, so q = 0.2 and p = 0.8. Carriers are 2pq = 2 × 0.8 × 0.2 = 0.32, or 32%.</explanation>
+  </question>
+  <question id="sci_biology_174" level="5">
+    <prompt lang="en">In the double fertilization of flowering plants, what does the second sperm fertilize?</prompt>
+    <answer correct="false">The egg again, making twins</answer>
+    <answer correct="false">The pollen tube</answer>
+    <answer correct="true">The central cell, forming endosperm</answer>
+    <answer correct="false">The seed coat</answer>
+    <explanation lang="en">One sperm fertilizes the egg to form the embryo. The other joins the central cell to form the triploid endosperm, the seed's food.</explanation>
+  </question>
+  <question id="sci_biology_175" level="5">
+    <prompt lang="en">In oxidative phosphorylation, what directly drives ATP synthase?</prompt>
+    <answer correct="false">Glucose binding to it</answer>
+    <answer correct="false">Light absorbed by the mitochondrial membrane</answer>
+    <answer correct="false">Electrons from DNA</answer>
+    <answer correct="true">A flow of protons down their gradient</answer>
+    <explanation lang="en">The electron transport chain pumps H+ out of the matrix. H+ flowing back through ATP synthase spins it and makes ATP.</explanation>
+  </question>
+  <question id="sci_biology_176" level="5">
+    <prompt lang="en">Which feature sets archaeal cell membranes apart from those of bacteria and eukaryotes?</prompt>
+    <answer correct="false">They contain cellulose</answer>
+    <answer correct="true">Their lipids have ether links</answer>
+    <answer correct="false">They lack any lipids</answer>
+    <answer correct="false">They are made of chitin like fungi</answer>
+    <explanation lang="en">Archaeal lipids use ether bonds and branched chains instead of ester bonds, which helps some archaea survive extreme heat.</explanation>
+  </question>
+  <question id="sci_biology_177" level="5">
+    <prompt lang="en">Which of these is an epigenetic change?</prompt>
+    <answer correct="false">A base swapped for another base</answer>
+    <answer correct="true">DNA methylation that silences a gene</answer>
+    <answer correct="false">A chromosome broken in two</answer>
+    <answer correct="false">A gene copied onto a plasmid</answer>
+    <explanation lang="en">Epigenetic marks like methylation change how genes are used without changing the DNA sequence, and can pass to daughter cells.</explanation>
+  </question>
+  <question id="sci_biology_178" level="5">
+    <prompt lang="en">In Griffith's 1928 experiment, what turned harmless bacteria deadly?</prompt>
+    <answer correct="false">A virus from the mice</answer>
+    <answer correct="false">Antibodies the mice made against them</answer>
+    <answer correct="true">Material from heat-killed deadly bacteria</answer>
+    <answer correct="false">Exposure to UV light</answer>
+    <explanation lang="en">Something from dead virulent bacteria transformed live harmless ones. In 1944 Avery's team showed that it was DNA.</explanation>
+  </question>
+  <question id="sci_biology_179" level="5">
+    <prompt lang="en">What did the Miller-Urey experiment (1953) produce from simple gases and sparks?</prompt>
+    <answer correct="false">Living cells</answer>
+    <answer correct="false">DNA strands</answer>
+    <answer correct="false">Complete proteins</answer>
+    <answer correct="true">Amino acids</answer>
+    <explanation lang="en">Sparks through methane, ammonia, hydrogen and water made amino acids, showing life's building blocks can form without life.</explanation>
+  </question>
+  <question id="sci_biology_180" level="5">
+    <prompt lang="en">What does surfactant in the alveoli do?</prompt>
+    <answer correct="false">Kills bacteria in the lungs</answer>
+    <answer correct="false">Carries oxygen into the blood</answer>
+    <answer correct="false">Makes mucus to trap dust</answer>
+    <answer correct="true">Lowers surface tension so alveoli stay open</answer>
+    <explanation lang="en">Without surfactant, the surface tension of water would collapse the tiny alveoli. Very premature babies often lack it.</explanation>
+  </question>
+  <question id="sci_biology_181" level="5">
+    <prompt lang="en">Two genes recombine in 10% of offspring. What does this suggest?</prompt>
+    <answer correct="false">They sit on two different chromosomes</answer>
+    <answer correct="true">They are about 10 map units apart</answer>
+    <answer correct="false">They are the same gene</answer>
+    <answer correct="false">They are always inherited apart</answer>
+    <explanation lang="en">Linked genes on one chromosome separate only by crossing over. 1% recombination is defined as 1 map unit (centimorgan).</explanation>
+  </question>
+  <question id="sci_biology_182" level="5">
+    <prompt lang="en">How can a new plant species arise in a single generation, with no geographic barrier?</prompt>
+    <answer correct="false">By genetic drift</answer>
+    <answer correct="false">By natural selection</answer>
+    <answer correct="false">By the founder effect</answer>
+    <answer correct="true">By polyploidy</answer>
+    <explanation lang="en">An error in meiosis can double the chromosome sets. The polyploid plant cannot breed with its parents, so it is a new species.</explanation>
+  </question>
+  <question id="sci_biology_183" level="5">
+    <prompt lang="en">In what form is most carbon dioxide carried in the blood?</prompt>
+    <answer correct="false">Bound to the iron in hemoglobin</answer>
+    <answer correct="false">As gas bubbles</answer>
+    <answer correct="true">As bicarbonate ions in plasma</answer>
+    <answer correct="false">As glucose</answer>
+    <explanation lang="en">Carbonic anhydrase in red cells turns CO2 and water into carbonic acid, which splits into H+ and bicarbonate (about 70%).</explanation>
+  </question>
+  <question id="sci_biology_184" level="5">
+    <prompt lang="en">What do Hox genes control in animal development?</prompt>
+    <answer correct="false">Blood type in mammals</answer>
+    <answer correct="false">The speed of respiration in each cell</answer>
+    <answer correct="true">What forms along the head-tail axis</answer>
+    <answer correct="false">The color of the skin</answer>
+    <explanation lang="en">Hox genes code for transcription factors that tell each segment what to become. Mutations can put legs where antennae should be.</explanation>
+  </question>
+  <question id="sci_biology_185" level="5">
+    <prompt lang="en">Why can one tRNA read more than one codon?</prompt>
+    <answer correct="false">Codons are read two bases at a time</answer>
+    <answer correct="true">The third base pairs loosely (wobble)</answer>
+    <answer correct="false">tRNA can change its amino acid</answer>
+    <answer correct="false">Ribosomes ignore the first base of each codon</answer>
+    <explanation lang="en">Crick's wobble hypothesis: the third codon base can pair loosely, for example G with U, so fewer kinds of tRNA are needed.</explanation>
+  </question>
+  <question id="sci_biology_186" level="5">
+    <prompt lang="en">What is added to eukaryotic mRNA before it leaves the nucleus?</prompt>
+    <answer correct="false">Introns and a start codon</answer>
+    <answer correct="true">A 5' cap and a poly-A tail</answer>
+    <answer correct="false">Ribosomes and tRNA</answer>
+    <answer correct="false">A second DNA strand</answer>
+    <explanation lang="en">The cap and the poly-A tail protect the mRNA from breakdown and help ribosomes find and translate it.</explanation>
+  </question>
+  <question id="sci_biology_187" level="5">
+    <prompt lang="en">Infected body cells show viral pieces on MHC class I. Which cells recognize them?</prompt>
+    <answer correct="true">Cytotoxic (CD8) T cells</answer>
+    <answer correct="false">Helper (CD4) T cells</answer>
+    <answer correct="false">Plasma cells making antibodies</answer>
+    <answer correct="false">Mast cells</answer>
+    <explanation lang="en">MHC I is on nearly all nucleated cells and is read by CD8 killer T cells. MHC II is read by CD4 helper T cells.</explanation>
+  </question>
+  <question id="sci_biology_188" level="5">
+    <prompt lang="en">Hamilton's rule, rB &gt; C, explains which behavior?</prompt>
+    <answer correct="true">Helping relatives at a cost to oneself</answer>
+    <answer correct="false">Mating with the strongest partner</answer>
+    <answer correct="false">Migrating with the seasons</answer>
+    <answer correct="false">Storing food for winter</answer>
+    <explanation lang="en">Altruism can spread if r (relatedness) times B (benefit to the relative) is greater than C (the cost to the helper).</explanation>
+  </question>
+  <question id="sci_biology_189" level="5">
+    <prompt lang="en">According to the pressure-flow model, what drives sugar flow in phloem?</prompt>
+    <answer correct="false">Evaporation from the leaves</answer>
+    <answer correct="false">Transpiration pulling water up from roots</answer>
+    <answer correct="false">Gravity pulling the sap down</answer>
+    <answer correct="true">Water entering where sugar is loaded</answer>
+    <explanation lang="en">Sugar loaded at the source draws in water by osmosis, building pressure that pushes sap toward sinks like roots and fruit.</explanation>
+  </question>
+  <question id="sci_biology_190" level="5">
+    <prompt lang="en">A mutation changes the codon UAC to UAG. What kind of mutation is this?</prompt>
+    <answer correct="false">Silent mutation</answer>
+    <answer correct="true">Nonsense mutation</answer>
+    <answer correct="false">Frameshift mutation</answer>
+    <answer correct="false">Missense mutation</answer>
+    <explanation lang="en">UAC codes for tyrosine, but UAG is a stop codon, so the protein is cut short. A missense change gives a different amino acid.</explanation>
+  </question>
+  <question id="sci_biology_191" level="5">
+    <prompt lang="en">What is a Barr body in the cells of female mammals?</prompt>
+    <answer correct="false">An extra nucleus</answer>
+    <answer correct="false">A cluster of mitochondria</answer>
+    <answer correct="false">A Y chromosome remnant</answer>
+    <answer correct="true">An inactivated X chromosome</answer>
+    <explanation lang="en">In each female cell one X is condensed and mostly silenced at random, so X gene dosage matches males. Calico cats show this.</explanation>
+  </question>
+  <question id="sci_biology_192" level="5">
+    <prompt lang="en">What are prions, which cause diseases like mad cow disease?</prompt>
+    <answer correct="false">Tiny bacteria without walls</answer>
+    <answer correct="false">Viruses that have lost their protein coat</answer>
+    <answer correct="true">Misfolded proteins that misfold others</answer>
+    <answer correct="false">Fungal spores</answer>
+    <explanation lang="en">A prion is a misfolded protein that makes normal copies of the same protein misfold too. It has no DNA or RNA.</explanation>
+  </question>
+  <question id="sci_biology_193" level="5">
+    <prompt lang="en">Which idea proposed by Lamarck does modern biology reject?</prompt>
+    <answer correct="false">Species can change over long periods</answer>
+    <answer correct="false">Fossils are remains of long-dead organisms</answer>
+    <answer correct="true">Traits gained in life pass to offspring</answer>
+    <answer correct="false">Living things are made of cells</answer>
+    <explanation lang="en">Lamarck thought a giraffe's stretched neck was passed on. Traits acquired by use are not written into DNA, so they are not inherited.</explanation>
+  </question>
+  <question id="sci_biology_194" level="5">
+    <prompt lang="en">Why do Gram-positive bacteria stain purple in a Gram stain?</prompt>
+    <answer correct="true">Their thick peptidoglycan wall keeps the dye</answer>
+    <answer correct="false">They have no cell wall</answer>
+    <answer correct="false">They contain chlorophyll</answer>
+    <answer correct="false">An outer membrane makes them soak up the dye</answer>
+    <explanation lang="en">Their thick peptidoglycan wall traps the crystal violet dye. Gram-negative bacteria have a thin wall and an outer membrane.</explanation>
+  </question>
+  <question id="sci_biology_195" level="5">
+    <prompt lang="en">Where sea otters disappear, sea urchins boom and kelp forests vanish. What is this an example of?</prompt>
+    <answer correct="false">Primary succession</answer>
+    <answer correct="false">Biomagnification</answer>
+    <answer correct="false">Genetic drift</answer>
+    <answer correct="true">A trophic cascade</answer>
+    <explanation lang="en">Otters eat urchins, and urchins eat kelp. Losing a top predator ripples down the food chain. Otters are a keystone species.</explanation>
+  </question>
+  <question id="sci_biology_196" level="5">
+    <prompt lang="en">In the nitrogen cycle, what do nitrifying bacteria do?</prompt>
+    <answer correct="false">Turn N2 gas into ammonia</answer>
+    <answer correct="false">Turn nitrate back into N2 gas</answer>
+    <answer correct="false">Break down proteins into ammonia</answer>
+    <answer correct="true">Turn ammonia into nitrite and nitrate</answer>
+    <explanation lang="en">Nitrifying bacteria oxidize ammonia to nitrite and then to nitrate, which plants absorb. Denitrifiers return N2 to the air.</explanation>
+  </question>
+  <question id="sci_biology_197" level="5">
+    <prompt lang="en">Which biologist championed the endosymbiotic theory of mitochondria and chloroplasts?</prompt>
+    <answer correct="false">Rachel Carson</answer>
+    <answer correct="true">Lynn Margulis</answer>
+    <answer correct="false">Barbara McClintock</answer>
+    <answer correct="false">Jane Goodall</answer>
+    <explanation lang="en">In the late 1960s, Lynn Margulis argued that these organelles began as free-living bacteria. Once doubted, the idea is now well supported.</explanation>
+  </question>
+  <question id="sci_biology_198" level="5">
+    <prompt lang="en">In genomic imprinting, what decides whether a copy of a gene is active?</prompt>
+    <answer correct="true">Which parent it came from</answer>
+    <answer correct="false">The person's blood type</answer>
+    <answer correct="false">The age of the cell</answer>
+    <answer correct="false">Its position on the X chromosome</answer>
+    <explanation lang="en">Imprinted genes are marked, often by methylation, in the egg or sperm, so only the mother's or only the father's copy is used.</explanation>
+  </question>
+  <question id="sci_biology_199" level="5">
+    <prompt lang="en">Which organ mainly releases erythropoietin (EPO) when blood oxygen is low?</prompt>
+    <answer correct="false">The liver</answer>
+    <answer correct="true">The kidneys</answer>
+    <answer correct="false">The spleen</answer>
+    <answer correct="false">The thyroid</answer>
+    <explanation lang="en">Kidney cells sense low oxygen and release EPO, which makes the bone marrow produce more red blood cells.</explanation>
+  </question>
+  <question id="sci_biology_200" level="5">
+    <prompt lang="en">Who independently came up with natural selection and presented it with Darwin in 1858?</prompt>
+    <answer correct="false">Thomas Malthus</answer>
+    <answer correct="true">Alfred Russel Wallace</answer>
+    <answer correct="false">Jean-Baptiste Lamarck</answer>
+    <answer correct="false">Charles Lyell</answer>
+    <explanation lang="en">Wallace sent Darwin his own theory from Southeast Asia, and their joint papers were read to the Linnean Society in 1858.</explanation>
+  </question>
+</question-bank>

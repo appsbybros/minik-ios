@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/TripleShotCharacterPickerDialog.kt (TripleShotGame 6c38131), spec 19 sections 4.2, 4.5, 4.6.2 and 8.
+// Port of ui/TripleShotCharacterPickerDialog.kt (TripleShotGame f5bc7f9), spec 19 sections 4.2, 4.5, 4.6.2 and 8.
 //
 // The image-first single-character picker: a MaterialAlertDialogBuilder dialog (AndroidKit AMaterialAlertDialogBuilder:
 // the M2 alert card, title, "Select" / "Cancel" text buttons in colorPrimary, ALL CAPS in English) whose view is built
@@ -245,6 +245,17 @@ enum TripleShotCharacterPickerDialog {
             if let it = dialog?.getButton(AAlertDialog.BUTTON_NEGATIVE) {
                 FamilySkyUi.button(button: it, colors: AColorStateList.valueOf(argbInt(0xffe91e63)))
                 it.setTextColor(AColor.WHITE)
+                // Letters in the middle of the face (rule 1), like the game's own buttons; they sat 8 px low.
+                TripleShotControls.centreLetters(button: it)
+            }
+            // "Select" is the main action, so it is a full button in strong blue (it used to be a faint text link
+            // beside a strong Cancel). A character that cannot be chosen yet greys it out.
+            if let it = dialog?.getButton(AAlertDialog.BUTTON_POSITIVE) {
+                FamilySkyUi.button(button: it, colors: AColorStateList.valueOf(FamilyMenu.LINK))
+                it.setTextColor(AColorStateList(
+                    [[-AStateSet.state_enabled], []],
+                    [argbInt(0xff6b7c8c), AColor.WHITE]))
+                TripleShotControls.centreLetters(button: it)
             }
             TripleShotControls.watch(root: dialog!.window!.decorView)
 

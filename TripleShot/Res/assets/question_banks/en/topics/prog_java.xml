@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_java_001" level="1">
+    <prompt lang="en">Which method runs first when a Java program starts?</prompt>
+    <answer correct="false">start()</answer>
+    <answer correct="false">init()</answer>
+    <answer correct="false">run()</answer>
+    <answer correct="true">main(String[] args)</answer>
+    <explanation lang="en">A Java program always starts running in the method public static void main(String[] args).</explanation>
+  </question>
+  <question id="prog_java_002" level="1">
+    <prompt lang="en">Which statement prints Hello and then moves to a new line?</prompt>
+    <answer correct="false">System.out.print("Hello");</answer>
+    <answer correct="false">console.log("Hello");</answer>
+    <answer correct="false">print("Hello");</answer>
+    <answer correct="true">System.out.println("Hello");</answer>
+    <explanation lang="en">println prints its argument followed by a line break. print writes the text without the line break.</explanation>
+  </question>
+  <question id="prog_java_003" level="1">
+    <prompt lang="en">How is a comment that spans several lines written in Java?</prompt>
+    <answer correct="false"># ... #</answer>
+    <answer correct="true">/* ... */</answer>
+    <answer correct="false">&lt;!-- ... --&gt;</answer>
+    <answer correct="false">{- ... -}</answer>
+    <explanation lang="en">Everything between /* and */ is a comment, even across lines. A single-line comment starts with //.</explanation>
+  </question>
+  <question id="prog_java_004" level="1">
+    <prompt lang="en">Which character ends most statements in Java?</prompt>
+    <answer correct="false">.</answer>
+    <answer correct="false">:</answer>
+    <answer correct="true">;</answer>
+    <answer correct="false">,</answer>
+    <explanation lang="en">Statements such as int x = 5; end with a semicolon. Leaving it out is a compile error.</explanation>
+  </question>
+  <question id="prog_java_005" level="1">
+    <prompt lang="en">Which primitive type is the usual choice for whole numbers like 42?</prompt>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">char</answer>
+    <answer correct="true">int</answer>
+    <answer correct="false">String</answer>
+    <explanation lang="en">int stores whole numbers in 32 bits. String is a class for text, not a primitive type.</explanation>
+  </question>
+  <question id="prog_java_006" level="1">
+    <prompt lang="en">Which type can hold only the values true and false?</prompt>
+    <answer correct="false">bool</answer>
+    <answer correct="true">boolean</answer>
+    <answer correct="false">bit</answer>
+    <answer correct="false">flag</answer>
+    <explanation lang="en">Java's logical type is boolean. Unlike some other languages, Java has no bool keyword.</explanation>
+  </question>
+  <question id="prog_java_007" level="1">
+    <prompt lang="en">int a = 7, b = 2; What is the value of a / b?</prompt>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">3.0</answer>
+    <explanation lang="en">Dividing two ints gives an int: the fraction is dropped, so 7 / 2 is 3.</explanation>
+  </question>
+  <question id="prog_java_008" level="1">
+    <prompt lang="en">What is the value of 17 % 5?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">3.4</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">% gives the remainder of a division: 17 = 3 * 5 + 2, so the remainder is 2.</explanation>
+  </question>
+  <question id="prog_java_009" level="1">
+    <prompt lang="en">Which file extension does Java source code use?</prompt>
+    <answer correct="false">.class</answer>
+    <answer correct="false">.jar</answer>
+    <answer correct="true">.java</answer>
+    <answer correct="false">.js</answer>
+    <explanation lang="en">Source code goes in .java files. The compiler turns them into .class files that hold bytecode.</explanation>
+  </question>
+  <question id="prog_java_010" level="1">
+    <prompt lang="en">Which command compiles the file Hello.java?</prompt>
+    <answer correct="true">javac Hello.java</answer>
+    <answer correct="false">java -build Hello.java</answer>
+    <answer correct="false">jar Hello.java</answer>
+    <answer correct="false">jvm Hello.java</answer>
+    <explanation lang="en">javac is the Java compiler. It creates Hello.class, which is then run with java Hello.</explanation>
+  </question>
+  <question id="prog_java_011" level="1">
+    <prompt lang="en">Which of these is a valid char literal?</prompt>
+    <answer correct="false">"A"</answer>
+    <answer correct="false">`A`</answer>
+    <answer correct="false">A'</answer>
+    <answer correct="true">'A'</answer>
+    <explanation lang="en">A char is written in single quotes, like 'A'. Double quotes make a String.</explanation>
+  </question>
+  <question id="prog_java_012" level="1">
+    <prompt lang="en">int[] a = {4, 5, 6}; What is the value of a[1]?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">Array indexes start at 0, so a[0] is 4 and a[1] is 5.</explanation>
+  </question>
+  <question id="prog_java_013" level="1">
+    <prompt lang="en">How do you get the number of elements in an array arr?</prompt>
+    <answer correct="true">arr.length</answer>
+    <answer correct="false">arr.length()</answer>
+    <answer correct="false">arr.size()</answer>
+    <answer correct="false">arr.count()</answer>
+    <explanation lang="en">length is a field of every array and is written without parentheses. Lists use the size() method.</explanation>
+  </question>
+  <question id="prog_java_014" level="1">
+    <prompt lang="en">What does "Java".length() return?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="en">The length() method counts the characters in a String. "Java" has 4 characters.</explanation>
+  </question>
+  <question id="prog_java_015" level="1">
+    <prompt lang="en">Which keyword creates a new object from a class?</prompt>
+    <answer correct="false">create</answer>
+    <answer correct="false">make</answer>
+    <answer correct="false">alloc</answer>
+    <answer correct="true">new</answer>
+    <explanation lang="en">new allocates the object and runs its constructor, as in new Scanner(System.in).</explanation>
+  </question>
+  <question id="prog_java_016" level="1">
+    <prompt lang="en">Which keyword makes one class inherit from another?</prompt>
+    <answer correct="false">implements</answer>
+    <answer correct="false">inherits</answer>
+    <answer correct="true">extends</answer>
+    <answer correct="false">super</answer>
+    <explanation lang="en">class Dog extends Animal makes Dog a subclass of Animal. implements is used for interfaces.</explanation>
+  </question>
+  <question id="prog_java_017" level="1">
+    <prompt lang="en">A file contains public class Hello. What must the file be named?</prompt>
+    <answer correct="true">Hello.java</answer>
+    <answer correct="false">hello.java</answer>
+    <answer correct="false">Main.java</answer>
+    <answer correct="false">Any name ending in .java</answer>
+    <explanation lang="en">A public class must be in a file with exactly its name, including upper and lower case.</explanation>
+  </question>
+  <question id="prog_java_018" level="1">
+    <prompt lang="en">Which operator means logical AND in a condition?</prompt>
+    <answer correct="false">||</answer>
+    <answer correct="true">&amp;&amp;</answer>
+    <answer correct="false">and</answer>
+    <answer correct="false">**</answer>
+    <explanation lang="en">a &amp;&amp; b is true only when both sides are true. The || operator means OR.</explanation>
+  </question>
+  <question id="prog_java_019" level="1">
+    <prompt lang="en">What is the difference between = and == in Java?</prompt>
+    <answer correct="true">= assigns a value, == compares</answer>
+    <answer correct="false">= compares, == assigns a value</answer>
+    <answer correct="false">They mean the same thing</answer>
+    <answer correct="false">== works only on strings</answer>
+    <explanation lang="en">x = 5 stores 5 in x, while x == 5 checks whether x equals 5 and gives a boolean.</explanation>
+  </question>
+  <question id="prog_java_020" level="1">
+    <prompt lang="en">int x = 5; x++; What is the value of x now?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="en">x++ increases x by 1, so x goes from 5 to 6.</explanation>
+  </question>
+  <question id="prog_java_021" level="1">
+    <prompt lang="en">How many times does for (int i = 0; i &lt; 3; i++) run its body?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">Forever</answer>
+    <explanation lang="en">i takes the values 0, 1 and 2. When i reaches 3, the condition i &lt; 3 is false and the loop stops.</explanation>
+  </question>
+  <question id="prog_java_022" level="1">
+    <prompt lang="en">Which keyword leaves a loop immediately?</prompt>
+    <answer correct="false">stop</answer>
+    <answer correct="false">exit</answer>
+    <answer correct="false">end</answer>
+    <answer correct="true">break</answer>
+    <explanation lang="en">break ends the nearest loop (or switch) at once, and the program continues after it.</explanation>
+  </question>
+  <question id="prog_java_023" level="1">
+    <prompt lang="en">What does continue do inside a loop?</prompt>
+    <answer correct="true">Skips to the next iteration</answer>
+    <answer correct="false">Ends the loop</answer>
+    <answer correct="false">Restarts the loop from the start</answer>
+    <answer correct="false">Ends the program</answer>
+    <explanation lang="en">continue skips the rest of the current pass and goes straight on to the next one.</explanation>
+  </question>
+  <question id="prog_java_024" level="1">
+    <prompt lang="en">What is the return type of a method that returns nothing?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="true">void</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="false">none</answer>
+    <explanation lang="en">void means the method gives back no value, as in public static void main.</explanation>
+  </question>
+  <question id="prog_java_025" level="1">
+    <prompt lang="en">What does JVM stand for?</prompt>
+    <answer correct="true">Java Virtual Machine</answer>
+    <answer correct="false">Java Version Manager</answer>
+    <answer correct="false">Java Visual Module</answer>
+    <answer correct="false">Joint Virtual Memory</answer>
+    <explanation lang="en">The Java Virtual Machine runs the compiled bytecode and manages the program's memory.</explanation>
+  </question>
+  <question id="prog_java_026" level="1">
+    <prompt lang="en">What must be installed to compile Java programs?</prompt>
+    <answer correct="false">A web browser</answer>
+    <answer correct="false">Only the JRE</answer>
+    <answer correct="true">The JDK</answer>
+    <answer correct="false">Node.js</answer>
+    <explanation lang="en">The JDK (Java Development Kit) includes the javac compiler. A runtime alone can only run programs.</explanation>
+  </question>
+  <question id="prog_java_027" level="1">
+    <prompt lang="en">What does Java's slogan "Write once, run anywhere" mean?</prompt>
+    <answer correct="false">Code may be written only once, never edited</answer>
+    <answer correct="true">Compiled code runs anywhere there is a JVM</answer>
+    <answer correct="false">Java runs only in web browsers</answer>
+    <answer correct="false">Java code never needs compiling</answer>
+    <explanation lang="en">javac produces platform-independent bytecode, and a JVM built for each system runs that same bytecode.</explanation>
+  </question>
+  <question id="prog_java_028" level="1">
+    <prompt lang="en">Which type is the usual choice for a number with a fraction, like 3.14?</prompt>
+    <answer correct="true">double</answer>
+    <answer correct="false">int</answer>
+    <answer correct="false">char</answer>
+    <answer correct="false">boolean</answer>
+    <explanation lang="en">double stores decimal numbers in 64 bits. A literal like 3.14 is a double by default.</explanation>
+  </question>
+  <question id="prog_java_029" level="1">
+    <prompt lang="en">Which operator turns true into false and false into true?</prompt>
+    <answer correct="false">~</answer>
+    <answer correct="false">-</answer>
+    <answer correct="true">!</answer>
+    <answer correct="false">?</answer>
+    <explanation lang="en">! is logical NOT: !true is false and !false is true.</explanation>
+  </question>
+  <question id="prog_java_030" level="1">
+    <prompt lang="en">Which keyword stops a variable from getting a new value after it is set?</prompt>
+    <answer correct="false">const</answer>
+    <answer correct="true">final</answer>
+    <answer correct="false">static</answer>
+    <answer correct="false">fixed</answer>
+    <explanation lang="en">A final variable can be assigned only once. const is a reserved word in Java but has no use.</explanation>
+  </question>
+  <question id="prog_java_031" level="1">
+    <prompt lang="en">What is the relationship between a class and an object?</prompt>
+    <answer correct="false">A class is an instance of an object</answer>
+    <answer correct="false">They are two names for one thing</answer>
+    <answer correct="false">A class is a variable in an object</answer>
+    <answer correct="true">An object is an instance of a class</answer>
+    <explanation lang="en">A class describes fields and methods. Each object created from it with new is an instance of that class.</explanation>
+  </question>
+  <question id="prog_java_032" level="1">
+    <prompt lang="en">Which keyword sends a value back from a method to its caller?</prompt>
+    <answer correct="false">send</answer>
+    <answer correct="false">back</answer>
+    <answer correct="false">output</answer>
+    <answer correct="true">return</answer>
+    <explanation lang="en">return ends the method and passes the value back, as in return a + b;.</explanation>
+  </question>
+  <question id="prog_java_033" level="1">
+    <prompt lang="en">What does it mean when a reference variable is null?</prompt>
+    <answer correct="true">It refers to no object</answer>
+    <answer correct="false">It holds the number 0</answer>
+    <answer correct="false">It holds an empty string</answer>
+    <answer correct="false">It holds the value false</answer>
+    <explanation lang="en">null means the variable points to no object at all. It is also the default value of reference fields.</explanation>
+  </question>
+  <question id="prog_java_034" level="1">
+    <prompt lang="en">Which keyword lets you use a class from another package by its short name?</prompt>
+    <answer correct="false">include</answer>
+    <answer correct="false">using</answer>
+    <answer correct="false">require</answer>
+    <answer correct="true">import</answer>
+    <explanation lang="en">import java.util.ArrayList; lets you write ArrayList instead of the full name java.util.ArrayList.</explanation>
+  </question>
+  <question id="prog_java_035" level="1">
+    <prompt lang="en">What does Math.max(3, 7) return?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">true</answer>
+    <explanation lang="en">Math.max returns the larger of its two arguments, here 7. Math.min would return 3.</explanation>
+  </question>
+  <question id="prog_java_036" level="1">
+    <prompt lang="en">What do curly braces { } group together in a Java method?</prompt>
+    <answer correct="true">A block of statements</answer>
+    <answer correct="false">A comment</answer>
+    <answer correct="false">A text string</answer>
+    <answer correct="false">An array index</answer>
+    <explanation lang="en">Braces mark a block, such as the body of a method, of an if or of a loop.</explanation>
+  </question>
+  <question id="prog_java_037" level="1">
+    <prompt lang="en">Which class is a list that grows as you add elements?</prompt>
+    <answer correct="false">int[]</answer>
+    <answer correct="true">ArrayList</answer>
+    <answer correct="false">Math</answer>
+    <answer correct="false">String</answer>
+    <explanation lang="en">ArrayList resizes itself when needed. A plain array like int[] has a fixed length.</explanation>
+  </question>
+  <question id="prog_java_038" level="1">
+    <prompt lang="en">Which block handles an exception thrown inside a try block?</prompt>
+    <answer correct="true">catch</answer>
+    <answer correct="false">finally</answer>
+    <answer correct="false">throw</answer>
+    <answer correct="false">else</answer>
+    <explanation lang="en">catch (Exception e) { ... } runs when an exception of a matching type is thrown in the try block.</explanation>
+  </question>
+  <question id="prog_java_039" level="1">
+    <prompt lang="en">An array has length 5. What is the index of its last element?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">Indexes run from 0 to length - 1, so the last of 5 elements is at index 4.</explanation>
+  </question>
+  <question id="prog_java_040" level="1">
+    <prompt lang="en">Which of these is a valid variable name in Java?</prompt>
+    <answer correct="false">2total</answer>
+    <answer correct="false">my-total</answer>
+    <answer correct="false">class</answer>
+    <answer correct="true">myTotal</answer>
+    <explanation lang="en">Names may use letters, digits, _ and $, but cannot start with a digit or be a keyword like class.</explanation>
+  </question>
+  <question id="prog_java_041" level="2">
+    <prompt lang="en">What does System.out.println(1 + 2 + "3"); print?</prompt>
+    <answer correct="true">33</answer>
+    <answer correct="false">123</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">15</answer>
+    <explanation lang="en">+ works left to right: 1 + 2 is the number 3, then 3 + "3" joins as text into "33".</explanation>
+  </question>
+  <question id="prog_java_042" level="2">
+    <prompt lang="en">What is the value of 10 / 4.0?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">2.0</answer>
+    <answer correct="true">2.5</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">When one operand is a double, the other is converted too, and the division keeps the fraction.</explanation>
+  </question>
+  <question id="prog_java_043" level="2">
+    <prompt lang="en">How many primitive types does Java have?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">8</answer>
+    <explanation lang="en">byte, short, int, long, float, double, char and boolean. Every other type is a reference type.</explanation>
+  </question>
+  <question id="prog_java_044" level="2">
+    <prompt lang="en">Why must you write List&lt;Integer&gt; instead of List&lt;int&gt;?</prompt>
+    <answer correct="false">int is too small for a list</answer>
+    <answer correct="true">Generics accept only reference types</answer>
+    <answer correct="false">Lists can hold only strings</answer>
+    <answer correct="false">List&lt;int&gt; is faster but deprecated</answer>
+    <explanation lang="en">Type arguments must be classes, so a primitive type is replaced by its wrapper class, here Integer.</explanation>
+  </question>
+  <question id="prog_java_045" level="2">
+    <prompt lang="en">What is autoboxing?</prompt>
+    <answer correct="false">Packing compiled classes into a JAR file</answer>
+    <answer correct="false">Casting a double to an int</answer>
+    <answer correct="true">Converting int to Integer automatically</answer>
+    <answer correct="false">Creating objects without new</answer>
+    <explanation lang="en">The compiler wraps primitives in their wrapper class when needed. For example, list.add(5) becomes Integer.valueOf(5).</explanation>
+  </question>
+  <question id="prog_java_046" level="2">
+    <prompt lang="en">String s = "hi"; s.toUpperCase(); System.out.println(s); What is printed?</prompt>
+    <answer correct="true">hi</answer>
+    <answer correct="false">HI</answer>
+    <answer correct="false">Hi</answer>
+    <answer correct="false">Nothing</answer>
+    <explanation lang="en">Strings are immutable. toUpperCase returns a new String, and here that result is thrown away.</explanation>
+  </question>
+  <question id="prog_java_047" level="2">
+    <prompt lang="en">Which class is best for building a long text piece by piece in a loop?</prompt>
+    <answer correct="false">String</answer>
+    <answer correct="false">Character</answer>
+    <answer correct="false">StringPool</answer>
+    <answer correct="true">StringBuilder</answer>
+    <explanation lang="en">StringBuilder changes one buffer in place. Using + on Strings in a loop creates a new object every time.</explanation>
+  </question>
+  <question id="prog_java_048" level="2">
+    <prompt lang="en">Why use equals instead of == to compare two String objects?</prompt>
+    <answer correct="false">== is slower for strings</answer>
+    <answer correct="true">== checks references, equals checks text</answer>
+    <answer correct="false">equals ignores upper and lower case letters</answer>
+    <answer correct="false">== does not compile for strings</answer>
+    <explanation lang="en">== checks whether both variables point to the same object. equals checks whether the characters match.</explanation>
+  </question>
+  <question id="prog_java_049" level="2">
+    <prompt lang="en">What is special about a constructor?</prompt>
+    <answer correct="false">It must be declared static</answer>
+    <answer correct="false">It must return the new object using return</answer>
+    <answer correct="true">It has the class's name and no return type</answer>
+    <answer correct="false">It can run only once per program</answer>
+    <explanation lang="en">A constructor runs when new creates an object. It is named like the class and has no return type, not even void.</explanation>
+  </question>
+  <question id="prog_java_050" level="2">
+    <prompt lang="en">What is true about an abstract class?</prompt>
+    <answer correct="false">All of its methods must be declared abstract</answer>
+    <answer correct="false">It cannot have constructors</answer>
+    <answer correct="true">It cannot be created directly with new</answer>
+    <answer correct="false">It cannot have fields</answer>
+    <explanation lang="en">An abstract class may have normal and abstract methods, fields and constructors, but only its subclasses can be instantiated.</explanation>
+  </question>
+  <question id="prog_java_051" level="2">
+    <prompt lang="en">What does static mean on a method?</prompt>
+    <answer correct="false">The method can never change</answer>
+    <answer correct="false">The method runs only once</answer>
+    <answer correct="true">It belongs to the class, not to an object</answer>
+    <answer correct="false">It can be called only from the main method</answer>
+    <explanation lang="en">A static method is called on the class, like Math.max(1, 2), with no object needed. It has no this.</explanation>
+  </question>
+  <question id="prog_java_052" level="2">
+    <prompt lang="en">Which access modifier makes a member visible only inside its own class?</prompt>
+    <answer correct="false">public</answer>
+    <answer correct="false">protected</answer>
+    <answer correct="false">static</answer>
+    <answer correct="true">private</answer>
+    <explanation lang="en">private members can be used only by code in the same class. It is the usual choice for fields.</explanation>
+  </question>
+  <question id="prog_java_053" level="2">
+    <prompt lang="en">What is method overloading?</prompt>
+    <answer correct="false">A subclass replacing a parent's method</answer>
+    <answer correct="false">Calling a method too many times</answer>
+    <answer correct="true">Same name, different parameter lists</answer>
+    <answer correct="false">A method with too many lines</answer>
+    <explanation lang="en">print(int) and print(String) can exist side by side. The compiler picks one by the argument types.</explanation>
+  </question>
+  <question id="prog_java_054" level="2">
+    <prompt lang="en">What does the @Override annotation ask the compiler to check?</prompt>
+    <answer correct="true">The method overrides a parent method</answer>
+    <answer correct="false">The method is final</answer>
+    <answer correct="false">The method runs before the other methods</answer>
+    <answer correct="false">The method is private</answer>
+    <explanation lang="en">If no matching method exists in a superclass or interface, for example due to a typo in the name, compilation fails.</explanation>
+  </question>
+  <question id="prog_java_055" level="2">
+    <prompt lang="en">What does super(...) do as the first line of a constructor?</prompt>
+    <answer correct="true">Calls the parent class's constructor</answer>
+    <answer correct="false">Creates a separate parent object</answer>
+    <answer correct="false">Calls a static method</answer>
+    <answer correct="false">Makes the class abstract</answer>
+    <explanation lang="en">super(...) runs the superclass constructor first. If it is left out, the compiler inserts super() itself.</explanation>
+  </question>
+  <question id="prog_java_056" level="2">
+    <prompt lang="en">How many classes can a Java class directly extend?</prompt>
+    <answer correct="false">Two</answer>
+    <answer correct="false">As many as needed</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">One</answer>
+    <explanation lang="en">Java has single class inheritance, but a class may implement any number of interfaces.</explanation>
+  </question>
+  <question id="prog_java_057" level="2">
+    <prompt lang="en">Which class does every Java class ultimately inherit from?</prompt>
+    <answer correct="false">Base</answer>
+    <answer correct="false">Class</answer>
+    <answer correct="false">Main</answer>
+    <answer correct="true">Object</answer>
+    <explanation lang="en">java.lang.Object is the root of the hierarchy. It provides methods like equals, hashCode and toString.</explanation>
+  </question>
+  <question id="prog_java_058" level="2">
+    <prompt lang="en">In a classic switch with case labels and colons, what happens without break?</prompt>
+    <answer correct="false">The switch ends right after the matching case</answer>
+    <answer correct="true">Execution falls through to the next case</answer>
+    <answer correct="false">The code does not compile</answer>
+    <answer correct="false">Only the default case runs</answer>
+    <explanation lang="en">Without break, the statements of the following cases also run, until a break or the end of the switch.</explanation>
+  </question>
+  <question id="prog_java_059" level="2">
+    <prompt lang="en">What is special about a do-while loop?</prompt>
+    <answer correct="false">It checks the condition first</answer>
+    <answer correct="true">Its body runs at least once</answer>
+    <answer correct="false">It can never end</answer>
+    <answer correct="false">It can only count upward</answer>
+    <explanation lang="en">do { ... } while (cond); checks the condition after each pass, so the body runs once even if cond is false.</explanation>
+  </question>
+  <question id="prog_java_060" level="2">
+    <prompt lang="en">int[] a = new int[3]; a[3] = 1; What happens?</prompt>
+    <answer correct="false">The array grows to 4 elements</answer>
+    <answer correct="false">Nothing; the value is ignored</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">ArrayIndexOutOfBoundsException</answer>
+    <explanation lang="en">Valid indexes are 0 to 2. The check happens at runtime, so the code compiles and then throws.</explanation>
+  </question>
+  <question id="prog_java_061" level="2">
+    <prompt lang="en">String s = null; int n = s.length(); What happens?</prompt>
+    <answer correct="true">NullPointerException</answer>
+    <answer correct="false">n becomes 0</answer>
+    <answer correct="false">n becomes null</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">s points to no object, so there is nothing to call length() on, and a NullPointerException is thrown.</explanation>
+  </question>
+  <question id="prog_java_062" level="2">
+    <prompt lang="en">Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;(); What does m.get("x") return?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">An exception</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">""</answer>
+    <explanation lang="en">get returns null when the key is missing. getOrDefault lets you choose another value instead.</explanation>
+  </question>
+  <question id="prog_java_063" level="2">
+    <prompt lang="en">What can a Set never contain?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="true">Duplicate elements</answer>
+    <answer correct="false">More than 100 elements</answer>
+    <answer correct="false">Strings</answer>
+    <explanation lang="en">Adding an element that equals one already in the set does not change it, and add returns false.</explanation>
+  </question>
+  <question id="prog_java_064" level="2">
+    <prompt lang="en">When does a finally block run?</prompt>
+    <answer correct="false">Only when an exception was thrown in try</answer>
+    <answer correct="false">Only when no exception was thrown</answer>
+    <answer correct="true">After try, whether or not it threw</answer>
+    <answer correct="false">Only when catch is missing</answer>
+    <explanation lang="en">finally runs after try (and any catch) both on success and on failure, so it is used for cleanup.</explanation>
+  </question>
+  <question id="prog_java_065" level="2">
+    <prompt lang="en">Which word in a method header declares that it may throw a checked exception?</prompt>
+    <answer correct="false">throw</answer>
+    <answer correct="false">catch</answer>
+    <answer correct="false">raises</answer>
+    <answer correct="true">throws</answer>
+    <explanation lang="en">void read() throws IOException warns its callers. throw (without s) is the statement that actually throws.</explanation>
+  </question>
+  <question id="prog_java_066" level="2">
+    <prompt lang="en">int x = 10; int y = x &gt; 5 ? 1 : 2; What is the value of y?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">cond ? a : b gives a when cond is true. 10 &gt; 5 is true, so y is 1.</explanation>
+  </question>
+  <question id="prog_java_067" level="2">
+    <prompt lang="en">What happens when Integer.parseInt("abc") runs?</prompt>
+    <answer correct="false">It returns 0</answer>
+    <answer correct="true">NumberFormatException</answer>
+    <answer correct="false">It returns null</answer>
+    <answer correct="false">It returns -1</answer>
+    <explanation lang="en">parseInt turns text made of digits into an int. Text that is not a valid number makes it throw.</explanation>
+  </question>
+  <question id="prog_java_068" level="2">
+    <prompt lang="en">What does System.out.println(Math.pow(2, 3)); print?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">8.0</answer>
+    <answer correct="false">9.0</answer>
+    <explanation lang="en">Math.pow always returns a double, so the result 8 is printed as 8.0.</explanation>
+  </question>
+  <question id="prog_java_069" level="2">
+    <prompt lang="en">What is the value of (int) 3.99?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.99</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">Casting a double to int drops the fraction instead of rounding. Use Math.round to round.</explanation>
+  </question>
+  <question id="prog_java_070" level="2">
+    <prompt lang="en">What does var do in var count = 10;?</prompt>
+    <answer correct="false">Lets count hold any type later</answer>
+    <answer correct="true">The compiler infers the type int</answer>
+    <answer correct="false">Makes count a global variable</answer>
+    <answer correct="false">Makes count a constant</answer>
+    <explanation lang="en">var (Java 10+) lets the compiler work out the type from the value. count is still a plain int.</explanation>
+  </question>
+  <question id="prog_java_071" level="2">
+    <prompt lang="en">Which file describes a Maven project and its dependencies?</prompt>
+    <answer correct="true">pom.xml</answer>
+    <answer correct="false">build.gradle</answer>
+    <answer correct="false">package.json</answer>
+    <answer correct="false">MANIFEST.MF</answer>
+    <explanation lang="en">Maven reads the Project Object Model from pom.xml. Gradle uses build.gradle or build.gradle.kts.</explanation>
+  </question>
+  <question id="prog_java_072" level="2">
+    <prompt lang="en">Which JUnit annotation marks a method as a test?</prompt>
+    <answer correct="false">@Check</answer>
+    <answer correct="true">@Test</answer>
+    <answer correct="false">@Run</answer>
+    <answer correct="false">@Assert</answer>
+    <explanation lang="en">JUnit finds and runs every method marked @Test and reports which tests pass and which fail.</explanation>
+  </question>
+  <question id="prog_java_073" level="2">
+    <prompt lang="en">How is the memory of objects that are no longer used freed in Java?</prompt>
+    <answer correct="false">By calling delete</answer>
+    <answer correct="false">By calling free() on every unused object</answer>
+    <answer correct="false">It is never freed</answer>
+    <answer correct="true">Automatically, by the garbage collector</answer>
+    <explanation lang="en">The garbage collector finds objects the program can no longer reach and reclaims their memory.</explanation>
+  </question>
+  <question id="prog_java_074" level="2">
+    <prompt lang="en">What does javac produce from Java source code?</prompt>
+    <answer correct="true">Bytecode in .class files</answer>
+    <answer correct="false">Machine code for one CPU</answer>
+    <answer correct="false">JavaScript files</answer>
+    <answer correct="false">HTML pages</answer>
+    <explanation lang="en">javac outputs bytecode that any JVM can run. It is not tied to one processor or operating system.</explanation>
+  </question>
+  <question id="prog_java_075" level="2">
+    <prompt lang="en">Which is a valid Java lambda that adds two numbers?</prompt>
+    <answer correct="false">(a, b) =&gt; a + b</answer>
+    <answer correct="false">lambda a, b: a + b</answer>
+    <answer correct="true">(a, b) -&gt; a + b</answer>
+    <answer correct="false">fn(a, b) { a + b }</answer>
+    <explanation lang="en">Java lambdas use the -&gt; arrow. The =&gt; arrow belongs to JavaScript and C#, and lambda ... : to Python.</explanation>
+  </question>
+  <question id="prog_java_076" level="2">
+    <prompt lang="en">int i = 5; int j = i++; What are i and j afterwards?</prompt>
+    <answer correct="false">i = 6, j = 6</answer>
+    <answer correct="false">i = 5, j = 5</answer>
+    <answer correct="false">i = 5, j = 6</answer>
+    <answer correct="true">i = 6, j = 5</answer>
+    <explanation lang="en">i++ gives the old value (5) to j and then adds 1 to i. ++i would give the new value.</explanation>
+  </question>
+  <question id="prog_java_077" level="2">
+    <prompt lang="en">In the condition a &amp;&amp; b, when is b not evaluated at all?</prompt>
+    <answer correct="false">When a is true</answer>
+    <answer correct="true">When a is false</answer>
+    <answer correct="false">Never; both always run</answer>
+    <answer correct="false">When b is a constant</answer>
+    <explanation lang="en">&amp;&amp; short-circuits: if a is false the result must be false, so b is skipped. This allows x != null &amp;&amp; x.ok().</explanation>
+  </question>
+  <question id="prog_java_078" level="2">
+    <prompt lang="en">Which keyword stops a class from having any subclasses?</prompt>
+    <answer correct="false">static</answer>
+    <answer correct="true">final</answer>
+    <answer correct="false">const</answer>
+    <answer correct="false">abstract</answer>
+    <explanation lang="en">A final class such as String cannot be extended. final on a method stops it from being overridden.</explanation>
+  </question>
+  <question id="prog_java_079" level="2">
+    <prompt lang="en">Which package is imported automatically, so String and Math need no import?</prompt>
+    <answer correct="true">java.lang</answer>
+    <answer correct="false">java.util</answer>
+    <answer correct="false">java.io</answer>
+    <answer correct="false">java.base</answer>
+    <explanation lang="en">Every Java file sees java.lang automatically. Classes like ArrayList from java.util need an import.</explanation>
+  </question>
+  <question id="prog_java_080" level="2">
+    <prompt lang="en">int[] a = {1, 2}; int[] b = a; b[0] = 9; What is the value of a[0]?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">9</answer>
+    <explanation lang="en">Arrays are objects. b = a copies the reference, so both names point to the same array.</explanation>
+  </question>
+  <question id="prog_java_081" level="3">
+    <prompt lang="en">What is the value of Integer.MAX_VALUE + 1?</prompt>
+    <answer correct="true">Integer.MIN_VALUE</answer>
+    <answer correct="false">ArithmeticException</answer>
+    <answer correct="false">Integer.MAX_VALUE</answer>
+    <answer correct="false">2147483648</answer>
+    <explanation lang="en">int arithmetic wraps around silently on overflow. When that matters, Math.addExact throws instead.</explanation>
+  </question>
+  <question id="prog_java_082" level="3">
+    <prompt lang="en">If a.equals(b) is true, what must be true of their hash codes?</prompt>
+    <answer correct="false">They must be different</answer>
+    <answer correct="true">a.hashCode() == b.hashCode()</answer>
+    <answer correct="false">There is no rule</answer>
+    <answer correct="false">Both must be 0</answer>
+    <explanation lang="en">The contract says equal objects must have equal hash codes. Unequal objects may still share one.</explanation>
+  </question>
+  <question id="prog_java_083" level="3">
+    <prompt lang="en">String a = "hi"; String b = "hi"; What is a == b?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">It changes from run to run</answer>
+    <explanation lang="en">Identical string literals are stored once in the string pool, so a and b refer to the same object.</explanation>
+  </question>
+  <question id="prog_java_084" level="3">
+    <prompt lang="en">Why is comparing two Integer objects with == a known bug?</prompt>
+    <answer correct="false">== unboxes and loses precision</answer>
+    <answer correct="false">== on Integer does not compile</answer>
+    <answer correct="false">== on Integer always throws</answer>
+    <answer correct="true">It compares references, not values</answer>
+    <explanation lang="en">Small values (-128 to 127) come from a cache, so == may seem to work and then fail for 1000. Use equals.</explanation>
+  </question>
+  <question id="prog_java_085" level="3">
+    <prompt lang="en">Integer x = null; int y = x; What happens?</prompt>
+    <answer correct="false">y becomes 0</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">NullPointerException</answer>
+    <answer correct="false">y becomes null</answer>
+    <explanation lang="en">int y = x unboxes by calling x.intValue(). With x being null, that throws a NullPointerException.</explanation>
+  </question>
+  <question id="prog_java_086" level="3">
+    <prompt lang="en">record Point(int x, int y) {} How do you read x from a Point p?</prompt>
+    <answer correct="false">p.getX()</answer>
+    <answer correct="true">p.x()</answer>
+    <answer correct="false">Point.x</answer>
+    <answer correct="false">p.get("x")</answer>
+    <explanation lang="en">A record gets one accessor per component, named exactly like it: x() and y(), with no get prefix.</explanation>
+  </question>
+  <question id="prog_java_087" level="3">
+    <prompt lang="en">Which of these does a record NOT generate automatically?</prompt>
+    <answer correct="false">equals()</answer>
+    <answer correct="true">Setter methods</answer>
+    <answer correct="false">hashCode()</answer>
+    <answer correct="false">toString()</answer>
+    <explanation lang="en">Record components are private final fields. A record is an unchanging data carrier, so it has no setters.</explanation>
+  </question>
+  <question id="prog_java_088" level="3">
+    <prompt lang="en">enum Color { RED, GREEN } What does Color.values() return?</prompt>
+    <answer correct="false">The number of constants</answer>
+    <answer correct="false">A List of all constants, sorted by name</answer>
+    <answer correct="true">An array of all constants in order</answer>
+    <answer correct="false">A Set of constant names</answer>
+    <explanation lang="en">values() returns a new Color[] with the constants in declaration order, which is handy for loops.</explanation>
+  </question>
+  <question id="prog_java_089" level="3">
+    <prompt lang="en">What changes when a switch uses case X -&gt; instead of case X:?</prompt>
+    <answer correct="false">Each case needs a break</answer>
+    <answer correct="true">There is no fall-through between cases</answer>
+    <answer correct="false">Only int values are allowed</answer>
+    <answer correct="false">The default case is forbidden</answer>
+    <explanation lang="en">With -&gt; only the matching case runs, so no break is needed. This form also works in switch expressions.</explanation>
+  </question>
+  <question id="prog_java_090" level="3">
+    <prompt lang="en">Since Java 8, what does the default keyword allow inside an interface?</prompt>
+    <answer correct="true">Methods with a body that classes inherit</answer>
+    <answer correct="false">Default values for the interface's fields</answer>
+    <answer correct="false">A default constructor</answer>
+    <answer correct="false">A default case for switch</answer>
+    <explanation lang="en">Default methods let an interface add behavior without breaking the classes that already implement it.</explanation>
+  </question>
+  <question id="prog_java_091" level="3">
+    <prompt lang="en">Animal a = new Dog(); a.speak(); Dog overrides speak(). Which version runs?</prompt>
+    <answer correct="false">Animal's</answer>
+    <answer correct="false">Both, Animal's first</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">Dog's</answer>
+    <explanation lang="en">Overridden methods are chosen at runtime by the object's real class, not by the variable's type.</explanation>
+  </question>
+  <question id="prog_java_092" level="3">
+    <prompt lang="en">A method in a class has no access modifier at all. Where can it be used?</prompt>
+    <answer correct="false">Everywhere</answer>
+    <answer correct="false">Only in its own class</answer>
+    <answer correct="true">Only within the same package</answer>
+    <answer correct="false">Only in subclasses</answer>
+    <explanation lang="en">No modifier means package-private: visible to classes in the same package, even ones that are not subclasses.</explanation>
+  </question>
+  <question id="prog_java_093" level="3">
+    <prompt lang="en">Who can access a protected member?</prompt>
+    <answer correct="false">Only its own class</answer>
+    <answer correct="true">The same package and subclasses</answer>
+    <answer correct="false">Only the same package</answer>
+    <answer correct="false">Everyone</answer>
+    <explanation lang="en">protected adds subclasses in other packages to package access. It is wider than package-private.</explanation>
+  </question>
+  <question id="prog_java_094" level="3">
+    <prompt lang="en">Which list is faster for get(i) at a random index?</prompt>
+    <answer correct="true">ArrayList</answer>
+    <answer correct="false">LinkedList</answer>
+    <answer correct="false">Both take the same time</answer>
+    <answer correct="false">Neither supports get(i)</answer>
+    <explanation lang="en">ArrayList reads from an array in O(1). LinkedList must walk node by node, which is O(n).</explanation>
+  </question>
+  <question id="prog_java_095" level="3">
+    <prompt lang="en">What does a TreeMap offer that a HashMap does not?</prompt>
+    <answer correct="true">Keys kept in sorted order</answer>
+    <answer correct="false">Duplicate keys</answer>
+    <answer correct="false">Always faster lookups</answer>
+    <answer correct="false">Thread safety</answer>
+    <explanation lang="en">TreeMap is a red-black tree with sorted keys and O(log n) operations. HashMap has no order but O(1) on average.</explanation>
+  </question>
+  <question id="prog_java_096" level="3">
+    <prompt lang="en">Removing elements from an ArrayList inside a for-each loop over it usually throws what?</prompt>
+    <answer correct="false">IndexOutOfBoundsException</answer>
+    <answer correct="false">NullPointerException</answer>
+    <answer correct="true">ConcurrentModificationException</answer>
+    <answer correct="false">Nothing; it works fine</answer>
+    <explanation lang="en">The list's iterator notices a change it did not make itself and throws on its next step.</explanation>
+  </question>
+  <question id="prog_java_097" level="3">
+    <prompt lang="en">Which is a safe way to remove all negative numbers from a List&lt;Integer&gt; list?</prompt>
+    <answer correct="false">list.remove(x) inside a for-each loop</answer>
+    <answer correct="false">Make the list final first</answer>
+    <answer correct="false">Wrap the loop in synchronized</answer>
+    <answer correct="true">list.removeIf(x -&gt; x &lt; 0)</answer>
+    <explanation lang="en">removeIf does the iteration and the removal itself. Iterator.remove() inside an explicit loop is also safe.</explanation>
+  </question>
+  <question id="prog_java_098" level="3">
+    <prompt lang="en">try (var in = new FileInputStream(f)) { ... } What does this guarantee?</prompt>
+    <answer correct="true">in.close() runs automatically</answer>
+    <answer correct="false">Exceptions inside are ignored</answer>
+    <answer correct="false">The whole file is loaded into memory</answer>
+    <answer correct="false">The file is deleted after use</answer>
+    <explanation lang="en">try-with-resources closes every AutoCloseable it declares when the block ends, even after an exception.</explanation>
+  </question>
+  <question id="prog_java_099" level="3">
+    <prompt lang="en">Which exceptions does the compiler force you to catch or declare?</prompt>
+    <answer correct="false">RuntimeException and its subclasses</answer>
+    <answer correct="false">Error and its subclasses</answer>
+    <answer correct="false">Only NullPointerException</answer>
+    <answer correct="true">Checked ones, such as IOException</answer>
+    <explanation lang="en">Checked exceptions extend Exception but not RuntimeException. Unchecked ones need no catch or throws.</explanation>
+  </question>
+  <question id="prog_java_100" level="3">
+    <prompt lang="en">What makes an interface a functional interface?</prompt>
+    <answer correct="false">It has only static methods</answer>
+    <answer correct="false">It has no methods at all</answer>
+    <answer correct="true">It has exactly one abstract method</answer>
+    <answer correct="false">Its name must contain the word Function</answer>
+    <explanation lang="en">One abstract method lets a lambda implement it. The @FunctionalInterface annotation is optional but checks this.</explanation>
+  </question>
+  <question id="prog_java_101" level="3">
+    <prompt lang="en">Which functional interface takes a T and returns a boolean?</prompt>
+    <answer correct="false">Supplier&lt;T&gt;</answer>
+    <answer correct="false">Consumer&lt;T&gt;</answer>
+    <answer correct="false">Runnable</answer>
+    <answer correct="true">Predicate&lt;T&gt;</answer>
+    <explanation lang="en">Predicate&lt;T&gt; has boolean test(T t) and is what filter() expects. Supplier gives a value, Consumer takes one.</explanation>
+  </question>
+  <question id="prog_java_102" level="3">
+    <prompt lang="en">Which method reference means the same as s -&gt; s.length()?</prompt>
+    <answer correct="false">String.length</answer>
+    <answer correct="false">s::length()</answer>
+    <answer correct="true">String::length</answer>
+    <answer correct="false">String-&gt;length</answer>
+    <explanation lang="en">Class::method refers to an instance method, and the lambda's argument becomes the object it is called on.</explanation>
+  </question>
+  <question id="prog_java_103" level="3">
+    <prompt lang="en">What does List.of(1, 2, 3, 4).stream().filter(n -&gt; n % 2 == 0).map(n -&gt; n * 10).toList() return?</prompt>
+    <answer correct="false">[10, 30]</answer>
+    <answer correct="true">[20, 40]</answer>
+    <answer correct="false">[2, 4]</answer>
+    <answer correct="false">[10, 20, 30, 40]</answer>
+    <explanation lang="en">filter keeps the even numbers 2 and 4, then map multiplies each of them by 10.</explanation>
+  </question>
+  <question id="prog_java_104" level="3">
+    <prompt lang="en">A stream pipeline has filter and map but no terminal operation. What runs?</prompt>
+    <answer correct="false">filter runs on every element, map does not</answer>
+    <answer correct="false">Only map runs</answer>
+    <answer correct="true">Nothing; intermediate steps are lazy</answer>
+    <answer correct="false">It throws an exception</answer>
+    <explanation lang="en">filter and map only build the pipeline. Work starts when a terminal operation such as toList or forEach is called.</explanation>
+  </question>
+  <question id="prog_java_105" level="3">
+    <prompt lang="en">What does Optional.ofNullable(null).orElse("none") return?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">Optional.empty</answer>
+    <answer correct="false">NullPointerException</answer>
+    <answer correct="true">"none"</answer>
+    <explanation lang="en">ofNullable(null) gives an empty Optional, and orElse returns the fallback when there is no value.</explanation>
+  </question>
+  <question id="prog_java_106" level="3">
+    <prompt lang="en">At runtime, what is true about an ArrayList&lt;String&gt; and an ArrayList&lt;Integer&gt;?</prompt>
+    <answer correct="true">Same class; type arguments are erased</answer>
+    <answer correct="false">They are two different classes</answer>
+    <answer correct="false">ArrayList&lt;Integer&gt; stores raw ints</answer>
+    <answer correct="false">Only one of them can exist at a time</answer>
+    <explanation lang="en">Generics are checked by the compiler and then erased, so getClass() is ArrayList.class for both.</explanation>
+  </question>
+  <question id="prog_java_107" level="3">
+    <prompt lang="en">What does sealed interface Shape permits Circle, Square mean?</prompt>
+    <answer correct="false">Shape cannot be implemented</answer>
+    <answer correct="false">Shape cannot have default methods</answer>
+    <answer correct="true">Only Circle and Square may implement it</answer>
+    <answer correct="false">Shape is visible only in its package</answer>
+    <explanation lang="en">A sealed type lists its allowed subtypes. Any other class that tries to implement it fails to compile.</explanation>
+  </question>
+  <question id="prog_java_108" level="3">
+    <prompt lang="en">In if (obj instanceof String s) { ... }, what is s?</prompt>
+    <answer correct="false">A new copy of obj's text</answer>
+    <answer correct="false">The boolean result of the instanceof test</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">obj as a String, usable in the if body</answer>
+    <explanation lang="en">Pattern matching tests the type and binds a typed variable in one step, so no separate cast is needed.</explanation>
+  </question>
+  <question id="prog_java_109" level="3">
+    <prompt lang="en">How does a Java text block begin?</prompt>
+    <answer correct="false">With ''' (three single quotes)</answer>
+    <answer correct="true">With """ and a line break</answer>
+    <answer correct="false">With ``` (three backticks)</answer>
+    <answer correct="false">With &lt;&lt;&lt; and a name</answer>
+    <explanation lang="en">A text block opens with """ followed by a line break and closes with """. It keeps line breaks without \n.</explanation>
+  </question>
+  <question id="prog_java_110" level="3">
+    <prompt lang="en">Where can var be used?</prompt>
+    <answer correct="true">Local variables with an initializer</answer>
+    <answer correct="false">Class fields that have an initializer</answer>
+    <answer correct="false">Method parameters</answer>
+    <answer correct="false">Method return types</answer>
+    <explanation lang="en">var works only for local variables (loop variables included) whose type the compiler can infer from the value.</explanation>
+  </question>
+  <question id="prog_java_111" level="3">
+    <prompt lang="en">Where are objects created with new stored?</prompt>
+    <answer correct="false">On the stack</answer>
+    <answer correct="false">In the .class file</answer>
+    <answer correct="true">On the heap</answer>
+    <answer correct="false">In CPU registers</answer>
+    <explanation lang="en">Objects live on the shared heap. Each thread's stack holds local variables, including references to objects.</explanation>
+  </question>
+  <question id="prog_java_112" level="3">
+    <prompt lang="en">When does an object become eligible for garbage collection?</prompt>
+    <answer correct="false">Always when its method ends</answer>
+    <answer correct="true">When no live code can reach it</answer>
+    <answer correct="false">When it is declared final</answer>
+    <answer correct="false">One minute after it is created</answer>
+    <explanation lang="en">The GC frees objects that no chain of references from running code or static fields can reach.</explanation>
+  </question>
+  <question id="prog_java_113" level="3">
+    <prompt lang="en">What does calling System.gc() do?</prompt>
+    <answer correct="true">Suggests a GC run; the JVM may ignore it</answer>
+    <answer correct="false">Forces an immediate full garbage collection</answer>
+    <answer correct="false">Deletes every object in memory</answer>
+    <answer correct="false">Stops the JVM safely</answer>
+    <explanation lang="en">System.gc() is only a hint. Correct programs should not depend on when, or whether, the GC runs.</explanation>
+  </question>
+  <question id="prog_java_114" level="3">
+    <prompt lang="en">What happens if you call thread.run() instead of thread.start()?</prompt>
+    <answer correct="false">Two threads start</answer>
+    <answer correct="false">An exception is thrown</answer>
+    <answer correct="true">run() executes on the current thread</answer>
+    <answer correct="false">It behaves exactly the same as start()</answer>
+    <explanation lang="en">start() creates a new thread that then calls run(). Calling run() directly is just a normal method call.</explanation>
+  </question>
+  <question id="prog_java_115" level="3">
+    <prompt lang="en">What does making an instance method synchronized ensure?</prompt>
+    <answer correct="false">It runs on a new thread</answer>
+    <answer correct="true">Only one thread at a time per object</answer>
+    <answer correct="false">It runs faster</answer>
+    <answer correct="false">It can never throw exceptions</answer>
+    <explanation lang="en">A thread must hold the object's lock to enter, so others wait. This prevents race conditions on shared state.</explanation>
+  </question>
+  <question id="prog_java_116" level="3">
+    <prompt lang="en">Which call creates a thread pool with 4 threads?</prompt>
+    <answer correct="true">Executors.newFixedThreadPool(4)</answer>
+    <answer correct="false">new ThreadPool(4)</answer>
+    <answer correct="false">Thread.pool(4)</answer>
+    <answer correct="false">Executors.threads(4)</answer>
+    <explanation lang="en">Executors provides ready-made ExecutorService pools. Tasks sent with submit() share those 4 threads.</explanation>
+  </question>
+  <question id="prog_java_117" level="3">
+    <prompt lang="en">How does Java pass arguments to methods?</prompt>
+    <answer correct="false">Objects by reference, primitives by value</answer>
+    <answer correct="false">Everything by reference</answer>
+    <answer correct="false">By name, like a macro</answer>
+    <answer correct="true">By value; object references are copied</answer>
+    <explanation lang="en">A method can change an object through the copied reference, but assigning to the parameter never affects the caller.</explanation>
+  </question>
+  <question id="prog_java_118" level="3">
+    <prompt lang="en">In a standard Maven project, where does the main Java code go?</prompt>
+    <answer correct="false">src/java</answer>
+    <answer correct="false">main/src</answer>
+    <answer correct="false">java/src/main</answer>
+    <answer correct="true">src/main/java</answer>
+    <explanation lang="en">Maven's convention is src/main/java for code and src/test/java for tests. Gradle uses the same layout.</explanation>
+  </question>
+  <question id="prog_java_119" level="3">
+    <prompt lang="en">Which JUnit 5 assertion checks that some code throws an exception?</prompt>
+    <answer correct="true">assertThrows</answer>
+    <answer correct="false">assertException</answer>
+    <answer correct="false">expectThrow</answer>
+    <answer correct="false">assertFails</answer>
+    <explanation lang="en">assertThrows(IllegalArgumentException.class, () -&gt; parse("x")) passes only if that exception is thrown.</explanation>
+  </question>
+  <question id="prog_java_120" level="3">
+    <prompt lang="en">What are virtual threads, made final in Java 21?</prompt>
+    <answer correct="false">Threads that run on the GPU</answer>
+    <answer correct="true">Lightweight threads managed by the JVM</answer>
+    <answer correct="false">Fake threads used only in tests</answer>
+    <answer correct="false">Threads that each run in a separate JVM</answer>
+    <explanation lang="en">The JVM runs many virtual threads on a few operating system threads, so an app can have millions of them.</explanation>
+  </question>
+  <question id="prog_java_121" level="4">
+    <prompt lang="en">What is the value of (byte) 200?</prompt>
+    <answer correct="false">200</answer>
+    <answer correct="false">127</answer>
+    <answer correct="true">-56</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">byte holds -128 to 127. The cast keeps the low 8 bits, so 200 wraps around to 200 - 256 = -56.</explanation>
+  </question>
+  <question id="prog_java_122" level="4">
+    <prompt lang="en">short s = 1; s = s + 1; What happens?</prompt>
+    <answer correct="false">s becomes 2</answer>
+    <answer correct="false">An overflow at runtime</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">s stays 1</answer>
+    <explanation lang="en">s + 1 is an int, which cannot be assigned to a short without a cast. s += 1 compiles, as it casts implicitly.</explanation>
+  </question>
+  <question id="prog_java_123" level="4">
+    <prompt lang="en">long ms = 30 * 24 * 60 * 60 * 1000; Why is the value of ms wrong?</prompt>
+    <answer correct="false">A long is too small to hold that number</answer>
+    <answer correct="true">The int multiplication overflows first</answer>
+    <answer correct="false">Nothing is wrong with it</answer>
+    <answer correct="false">Literals are always double</answer>
+    <explanation lang="en">All operands are int, so the product overflows before it is widened to long. Write 30L * 24 * ... instead.</explanation>
+  </question>
+  <question id="prog_java_124" level="4">
+    <prompt lang="en">A and its subclass B both declare static void hi(). A a = new B(); a.hi(); Which runs?</prompt>
+    <answer correct="false">B.hi(), chosen by the runtime object</answer>
+    <answer correct="false">Both, A's first</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">A.hi(), chosen by the declared type</answer>
+    <explanation lang="en">Static methods are hidden, not overridden. The call is bound at compile time to the variable's type.</explanation>
+  </question>
+  <question id="prog_java_125" level="4">
+    <prompt lang="en">A class has m(Object o) and m(String s). Which one does m(null) call?</prompt>
+    <answer correct="true">m(String s)</answer>
+    <answer correct="false">m(Object o)</answer>
+    <answer correct="false">Neither; it is ambiguous</answer>
+    <answer correct="false">Neither; it throws an NPE</answer>
+    <explanation lang="en">null fits both, and the compiler picks the most specific type. String is more specific than Object.</explanation>
+  </question>
+  <question id="prog_java_126" level="4">
+    <prompt lang="en">A() calls show(). B extends A with int x = 5 and a show() that prints x. What does new B() print?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A's constructor runs before B's field initializers, so B's show() still sees x at its default value 0.</explanation>
+  </question>
+  <question id="prog_java_127" level="4">
+    <prompt lang="en">A class implements interfaces I and J, and both have default void hi(). What must the class do?</prompt>
+    <answer correct="false">Nothing; I's version wins</answer>
+    <answer correct="false">Rename one of the interfaces</answer>
+    <answer correct="false">Nothing; it can never compile</answer>
+    <answer correct="true">Override hi(), e.g. calling I.super.hi()</answer>
+    <explanation lang="en">Two inherited defaults with the same signature conflict. The class must override and may pick one with I.super.hi().</explanation>
+  </question>
+  <question id="prog_java_128" level="4">
+    <prompt lang="en">What is a record's compact constructor, like Age { ... }, mainly used for?</prompt>
+    <answer correct="false">Creating a record with no components at all</answer>
+    <answer correct="true">Validating or normalizing the components</answer>
+    <answer correct="false">Making the record use less memory</answer>
+    <answer correct="false">Copying one record into another</answer>
+    <explanation lang="en">It runs before the fields are assigned, e.g. Age { if (v &lt; 0) throw new IllegalArgumentException(); }.</explanation>
+  </question>
+  <question id="prog_java_129" level="4">
+    <prompt lang="en">A switch expression on enum Color {RED, GREEN, BLUE} covers only RED and GREEN, no default. Result?</prompt>
+    <answer correct="false">BLUE returns null</answer>
+    <answer correct="false">BLUE returns 0</answer>
+    <answer correct="true">A compile error: not exhaustive</answer>
+    <answer correct="false">An exception only for BLUE</answer>
+    <explanation lang="en">A switch expression must cover every possible value, so the compiler rejects it until BLUE or default is added.</explanation>
+  </question>
+  <question id="prog_java_130" level="4">
+    <prompt lang="en">A regular class extends a sealed class. Which modifier must it declare?</prompt>
+    <answer correct="false">abstract</answer>
+    <answer correct="false">static</answer>
+    <answer correct="false">public</answer>
+    <answer correct="true">final, sealed or non-sealed</answer>
+    <explanation lang="en">Each permitted subclass states how the hierarchy goes on: closed (final), restricted (sealed) or open (non-sealed).</explanation>
+  </question>
+  <question id="prog_java_131" level="4">
+    <prompt lang="en">Shape is sealed and permits only Circle and Square. Does a switch with both cases need default?</prompt>
+    <answer correct="false">Yes, a switch always needs default</answer>
+    <answer correct="true">No; the compiler knows it is exhaustive</answer>
+    <answer correct="false">Only when the cases are records</answer>
+    <answer correct="false">Yes, or it throws for Square</answer>
+    <explanation lang="en">Sealed types let the compiler prove every case is covered. A new subtype then breaks the build, not production.</explanation>
+  </question>
+  <question id="prog_java_132" level="4">
+    <prompt lang="en">Which Java 21 case label deconstructs a record Point(int x, int y)?</prompt>
+    <answer correct="true">case Point(int x, int y) -&gt;</answer>
+    <answer correct="false">case new Point(x, y) -&gt;</answer>
+    <answer correct="false">case Point{x, y} -&gt;</answer>
+    <answer correct="false">case Point p(x, y) -&gt;</answer>
+    <explanation lang="en">Record patterns check the type and pull the components out into new variables in one step.</explanation>
+  </question>
+  <question id="prog_java_133" level="4">
+    <prompt lang="en">In a Java 21 switch, which keyword adds a condition to a pattern case?</prompt>
+    <answer correct="true">when</answer>
+    <answer correct="false">if</answer>
+    <answer correct="false">where</answer>
+    <answer correct="false">and</answer>
+    <explanation lang="en">case String s when s.length() &gt; 3 -&gt; ... matches only Strings longer than 3 characters.</explanation>
+  </question>
+  <question id="prog_java_134" level="4">
+    <prompt lang="en">A switch on a String has a default but no case null. What happens if the value is null?</prompt>
+    <answer correct="false">The default branch runs</answer>
+    <answer correct="false">Nothing runs</answer>
+    <answer correct="true">NullPointerException</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Unless the switch has case null (allowed since Java 21), a null value throws a NullPointerException, even with default.</explanation>
+  </question>
+  <question id="prog_java_135" level="4">
+    <prompt lang="en">A class declares both m(List&lt;String&gt; a) and m(List&lt;Integer&gt; a). What happens?</prompt>
+    <answer correct="false">It works; calls are chosen by type</answer>
+    <answer correct="true">A compile error: both have the same erasure</answer>
+    <answer correct="false">The second replaces the first</answer>
+    <answer correct="false">Calls are chosen at runtime</answer>
+    <explanation lang="en">After erasure both are m(List), and one class cannot have two methods with the same erased signature.</explanation>
+  </question>
+  <question id="prog_java_136" level="4">
+    <prompt lang="en">Which parameter accepts List&lt;Integer&gt;, List&lt;Number&gt; and List&lt;Object&gt;, and allows adding Integers?</prompt>
+    <answer correct="false">List&lt;? extends Integer&gt;</answer>
+    <answer correct="false">List&lt;Number&gt;</answer>
+    <answer correct="true">List&lt;? super Integer&gt;</answer>
+    <answer correct="false">List&lt;?&gt;</answer>
+    <explanation lang="en">PECS: a list that consumes Integers uses ? super Integer. ? extends lets you read, but you cannot add to it.</explanation>
+  </question>
+  <question id="prog_java_137" level="4">
+    <prompt lang="en">List&lt;Number&gt; nums = new ArrayList&lt;Integer&gt;(); What happens?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">It compiles and works</answer>
+    <answer correct="false">A ClassCastException at runtime</answer>
+    <answer correct="false">It compiles with only a warning</answer>
+    <explanation lang="en">Generics are invariant: a List&lt;Integer&gt; is not a List&lt;Number&gt;, or a Double could be added to it.</explanation>
+  </question>
+  <question id="prog_java_138" level="4">
+    <prompt lang="en">A class overrides equals() but not hashCode(). What goes wrong in a HashSet of its objects?</prompt>
+    <answer correct="false">Nothing goes wrong</answer>
+    <answer correct="true">Equal objects can be stored twice</answer>
+    <answer correct="false">The class does not compile</answer>
+    <answer correct="false">add() throws an exception for duplicates</answer>
+    <explanation lang="en">Equal objects keep different default hash codes, so they usually land in different buckets.</explanation>
+  </question>
+  <question id="prog_java_139" level="4">
+    <prompt lang="en">A key already in a HashMap is changed so that its hashCode() changes. What can happen?</prompt>
+    <answer correct="false">The map rehashes it automatically</answer>
+    <answer correct="true">get() can no longer find the entry</answer>
+    <answer correct="false">The entry is removed</answer>
+    <answer correct="false">An exception is thrown at once</answer>
+    <explanation lang="en">The entry stays in the bucket of the old hash while lookups search the new one, so keys should be immutable.</explanation>
+  </question>
+  <question id="prog_java_140" level="4">
+    <prompt lang="en">List&lt;String&gt; list = Arrays.asList("a", "b"); Which call works?</prompt>
+    <answer correct="false">list.add("c")</answer>
+    <answer correct="false">list.remove(0)</answer>
+    <answer correct="false">list.clear()</answer>
+    <answer correct="true">list.set(0, "z")</answer>
+    <explanation lang="en">Arrays.asList returns a fixed-size view of the array. set changes an element, but add, remove and clear throw.</explanation>
+  </question>
+  <question id="prog_java_141" level="4">
+    <prompt lang="en">List&lt;Integer&gt; list = new ArrayList&lt;&gt;(List.of(1, 2, 3)); list.remove(1); What is list?</prompt>
+    <answer correct="false">[2, 3]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="true">[1, 3]</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">remove(int) removes by index, so index 1 (the value 2) goes. Use remove(Integer.valueOf(1)) to remove by value.</explanation>
+  </question>
+  <question id="prog_java_142" level="4">
+    <prompt lang="en">Which list can be changed while a for-each loop is iterating over it, without an exception?</prompt>
+    <answer correct="true">CopyOnWriteArrayList</answer>
+    <answer correct="false">ArrayList</answer>
+    <answer correct="false">LinkedList</answer>
+    <answer correct="false">Vector</answer>
+    <explanation lang="en">Its iterators walk a fixed snapshot of the array, and every change copies the array. The others are fail-fast.</explanation>
+  </question>
+  <question id="prog_java_143" level="4">
+    <prompt lang="en">int f() { try { return 1; } finally { return 2; } } What does f() return?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">finally runs after the try's return, and its own return replaces the result. Avoid return inside finally.</explanation>
+  </question>
+  <question id="prog_java_144" level="4">
+    <prompt lang="en">try (A a = new A(); B b = new B()) { } In which order are the resources closed?</prompt>
+    <answer correct="false">a, then b</answer>
+    <answer correct="true">b, then a</answer>
+    <answer correct="false">In parallel</answer>
+    <answer correct="false">Only b is closed</answer>
+    <explanation lang="en">Resources close in reverse order of creation, so b, which may depend on a, is closed first.</explanation>
+  </question>
+  <question id="prog_java_145" level="4">
+    <prompt lang="en">catch (Exception e) comes before catch (IOException e) on the same try. What happens?</prompt>
+    <answer correct="false">IOException goes to the second catch</answer>
+    <answer correct="true">A compile error: it is already caught</answer>
+    <answer correct="false">Both catch blocks run</answer>
+    <answer correct="false">The order does not matter</answer>
+    <explanation lang="en">The first catch already covers IOException, so the second is unreachable. List the specific types first.</explanation>
+  </question>
+  <question id="prog_java_146" level="4">
+    <prompt lang="en">A lambda reads the local variable count, and count++ runs later in the method. Result?</prompt>
+    <answer correct="false">The lambda sees the newest value</answer>
+    <answer correct="false">The lambda sees the first value</answer>
+    <answer correct="false">A runtime exception</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">Lambdas may capture only final or effectively final locals. Changing count anywhere breaks that.</explanation>
+  </question>
+  <question id="prog_java_147" level="4">
+    <prompt lang="en">Stream.of(1, 2, 3).peek(System.out::print).filter(n -&gt; n &gt; 1).findFirst(); What is printed?</prompt>
+    <answer correct="false">123</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="en">Streams process one element at a time. findFirst stops once 2 passes the filter, so 3 is never read.</explanation>
+  </question>
+  <question id="prog_java_148" level="4">
+    <prompt lang="en">What does Stream.of(1, 2, 3, 4).reduce(0, Integer::sum) return?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">24</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">Optional[10]</answer>
+    <explanation lang="en">With an identity value, reduce returns a plain value: 0+1+2+3+4 = 10. Without one it returns an Optional.</explanation>
+  </question>
+  <question id="prog_java_149" level="4">
+    <prompt lang="en">Compared with opt.orElseGet(() -&gt; load()), what does opt.orElse(load()) do differently?</prompt>
+    <answer correct="true">Calls load() even when a value is present</answer>
+    <answer correct="false">Never calls load()</answer>
+    <answer correct="false">Throws NoSuchElementException if opt is empty</answer>
+    <answer correct="false">Nothing; they behave the same</answer>
+    <explanation lang="en">The argument of orElse is evaluated before the call. orElseGet runs the supplier only when the Optional is empty.</explanation>
+  </question>
+  <question id="prog_java_150" level="4">
+    <prompt lang="en">When should you use Optional.flatMap instead of Optional.map?</prompt>
+    <answer correct="false">When the Optional is empty</answer>
+    <answer correct="false">When the value is a List</answer>
+    <answer correct="false">When you need a default value if it is empty</answer>
+    <answer correct="true">When the function returns an Optional</answer>
+    <explanation lang="en">map would wrap the result again, giving Optional&lt;Optional&lt;T&gt;&gt;. flatMap returns the function's Optional as it is.</explanation>
+  </question>
+  <question id="prog_java_151" level="4">
+    <prompt lang="en">Two threads both run count++ on a shared volatile int count. Is that thread-safe?</prompt>
+    <answer correct="true">No; count++ is not atomic</answer>
+    <answer correct="false">Yes; volatile makes it atomic</answer>
+    <answer correct="false">Only on 64-bit JVMs</answer>
+    <answer correct="false">Only with exactly two threads</answer>
+    <explanation lang="en">volatile makes writes visible to other threads, but count++ is a read, an add and a write, so updates can be lost.</explanation>
+  </question>
+  <question id="prog_java_152" level="4">
+    <prompt lang="en">Which class gives a thread-safe counter without writing any locks?</prompt>
+    <answer correct="false">Integer</answer>
+    <answer correct="false">VolatileInteger</answer>
+    <answer correct="true">AtomicInteger</answer>
+    <answer correct="false">SynchronizedInt</answer>
+    <explanation lang="en">AtomicInteger.incrementAndGet() uses compare-and-set instructions, so no increment is ever lost.</explanation>
+  </question>
+  <question id="prog_java_153" level="4">
+    <prompt lang="en">Which change is allowed when overriding a method?</prompt>
+    <answer correct="false">Reducing visibility, e.g. public to private</answer>
+    <answer correct="true">Returning a subtype of the return type</answer>
+    <answer correct="false">Throwing a broader checked exception</answer>
+    <answer correct="false">Changing the parameter types</answer>
+    <explanation lang="en">Covariant returns are allowed. Lower visibility or broader checked exceptions fail, and new parameter types overload.</explanation>
+  </question>
+  <question id="prog_java_154" level="4">
+    <prompt lang="en">Which Java 21 call returns an ExecutorService that starts a new virtual thread per task?</prompt>
+    <answer correct="false">Executors.newCachedThreadPool()</answer>
+    <answer correct="false">Executors.newVirtualThreadPool(10)</answer>
+    <answer correct="true">Executors.newVirtualThreadPerTaskExecutor()</answer>
+    <answer correct="false">Thread.ofVirtual().pool()</answer>
+    <explanation lang="en">Virtual threads are cheap, so instead of a pool, each submitted task simply gets a new thread of its own.</explanation>
+  </question>
+  <question id="prog_java_155" level="4">
+    <prompt lang="en">What does the JVM's JIT compiler do?</prompt>
+    <answer correct="false">Compiles .java files into .class files</answer>
+    <answer correct="true">Compiles hot bytecode into machine code</answer>
+    <answer correct="false">Collects unused objects</answer>
+    <answer correct="false">Checks code style before running</answer>
+    <explanation lang="en">The JIT watches which methods run often and compiles them to optimized machine code while the program runs.</explanation>
+  </question>
+  <question id="prog_java_156" level="4">
+    <prompt lang="en">var f = () -&gt; 42; What happens?</prompt>
+    <answer correct="false">f becomes a Supplier&lt;Integer&gt;</answer>
+    <answer correct="false">f becomes an Object</answer>
+    <answer correct="false">f becomes a Runnable</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">A lambda needs a target functional interface type, and var gives it none. Declare e.g. Supplier&lt;Integer&gt; f instead.</explanation>
+  </question>
+  <question id="prog_java_157" level="4">
+    <prompt lang="en">How does a text block treat the indentation that all of its lines share?</prompt>
+    <answer correct="false">Keeps it exactly as written</answer>
+    <answer correct="false">Turns it into tab characters</answer>
+    <answer correct="true">Strips it from every line</answer>
+    <answer correct="false">Rejects it with a compile error</answer>
+    <explanation lang="en">Incidental indentation is removed, using the least indented line or the closing """ as the edge. Relative indents stay.</explanation>
+  </question>
+  <question id="prog_java_158" level="4">
+    <prompt lang="en">Which Maven scope makes a dependency available only when compiling and running tests?</prompt>
+    <answer correct="false">provided</answer>
+    <answer correct="true">test</answer>
+    <answer correct="false">runtime</answer>
+    <answer correct="false">compile</answer>
+    <explanation lang="en">A JUnit dependency usually has &lt;scope&gt;test&lt;/scope&gt;, so it is not on the main classpath or in the final package.</explanation>
+  </question>
+  <question id="prog_java_159" level="4">
+    <prompt lang="en">Which JUnit 5 annotation runs a method before every single test method?</prompt>
+    <answer correct="false">@Before</answer>
+    <answer correct="false">@BeforeAll</answer>
+    <answer correct="false">@Setup</answer>
+    <answer correct="true">@BeforeEach</answer>
+    <explanation lang="en">@BeforeEach runs before each test and @BeforeAll once per class. @Before is the old JUnit 4 name.</explanation>
+  </question>
+  <question id="prog_java_160" level="4">
+    <prompt lang="en">Which method, added to List by Java 21's sequenced collections, returns the last element?</prompt>
+    <answer correct="false">list.last()</answer>
+    <answer correct="true">list.getLast()</answer>
+    <answer correct="false">list.peekEnd()</answer>
+    <answer correct="false">list.tail()</answer>
+    <explanation lang="en">SequencedCollection gives lists and deques getFirst(), getLast(), addFirst(), addLast() and reversed().</explanation>
+  </question>
+  <question id="prog_java_161" level="5">
+    <prompt lang="en">What does Math.abs(Integer.MIN_VALUE) return?</prompt>
+    <answer correct="false">Integer.MAX_VALUE</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">ArithmeticException</answer>
+    <answer correct="true">Integer.MIN_VALUE</answer>
+    <explanation lang="en">+2147483648 does not fit in an int, so negating MIN_VALUE overflows back to itself. Math.absExact throws instead.</explanation>
+  </question>
+  <question id="prog_java_162" level="5">
+    <prompt lang="en">What is the int value of 1 &lt;&lt; 33?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">8589934592</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">For int shifts only the low 5 bits of the distance are used, so 33 acts like 33 % 32 = 1.</explanation>
+  </question>
+  <question id="prog_java_163" level="5">
+    <prompt lang="en">Integer i = null; Integer r = true ? i : 0; What happens?</prompt>
+    <answer correct="true">NullPointerException</answer>
+    <answer correct="false">r is null</answer>
+    <answer correct="false">r is 0</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">With an Integer and an int operand, the conditional's type is int, so i is unboxed and the null throws.</explanation>
+  </question>
+  <question id="prog_java_164" level="5">
+    <prompt lang="en">final String a = "x"; String b = a + "y"; What is b == "xy"?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It varies between runs</answer>
+    <explanation lang="en">a is a compile-time constant, so a + "y" is folded into the pooled literal "xy". Without final it is false.</explanation>
+  </question>
+  <question id="prog_java_165" level="5">
+    <prompt lang="en">NaN == NaN is false. What does Double.valueOf(Double.NaN).equals(Double.NaN) return?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">NullPointerException</answer>
+    <answer correct="false">It does not compile</answer>
+    <answer correct="true">true</answer>
+    <explanation lang="en">Double.equals compares bit patterns, so NaN equals NaN and 0.0 does not equal -0.0. This keeps hash maps sane.</explanation>
+  </question>
+  <question id="prog_java_166" level="5">
+    <prompt lang="en">How does Math.round treat a value exactly halfway between two integers, like 2.5?</prompt>
+    <answer correct="false">Rounds away from zero</answer>
+    <answer correct="false">Rounds to the nearest even number</answer>
+    <answer correct="true">Rounds toward positive infinity</answer>
+    <answer correct="false">Rounds toward zero</answer>
+    <explanation lang="en">Math.round(x) is floor(x + 0.5): 2.5 becomes 3, but -2.5 becomes -2. Math.rint rounds to even.</explanation>
+  </question>
+  <question id="prog_java_167" level="5">
+    <prompt lang="en">In Java, which sign does a nonzero result of a % b have?</prompt>
+    <answer correct="false">Always positive</answer>
+    <answer correct="false">The sign of b</answer>
+    <answer correct="false">Positive if a &gt; b</answer>
+    <answer correct="true">The sign of a</answer>
+    <explanation lang="en">Division truncates toward zero, so the remainder follows the dividend: -7 % 3 is -1 and 7 % -3 is 1.</explanation>
+  </question>
+  <question id="prog_java_168" level="5">
+    <prompt lang="en">C implements Comparable&lt;C&gt; with compareTo(C). What extra method does javac add to C?</prompt>
+    <answer correct="false">A copy of equals(Object)</answer>
+    <answer correct="true">A bridge compareTo(Object)</answer>
+    <answer correct="false">A static compareTo(C, C)</answer>
+    <answer correct="false">None at all</answer>
+    <explanation lang="en">After erasure the interface method is compareTo(Object), so javac adds a synthetic bridge that casts and calls compareTo(C).</explanation>
+  </question>
+  <question id="prog_java_169" level="5">
+    <prompt lang="en">Object o = ...; if (o instanceof List&lt;String&gt; l) { } What happens?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">It works like a normal check</answer>
+    <answer correct="false">It is always false</answer>
+    <answer correct="false">It compiles with a warning</answer>
+    <explanation lang="en">The JVM cannot check String at runtime and casting Object to List&lt;String&gt; is unsafe, so javac rejects it. Use List&lt;?&gt;.</explanation>
+  </question>
+  <question id="prog_java_170" level="5">
+    <prompt lang="en">A switch on Object has case CharSequence cs -&gt; before case String s -&gt;. What happens?</prompt>
+    <answer correct="false">Strings go to the more specific case String s</answer>
+    <answer correct="false">Strings match both cases</answer>
+    <answer correct="false">A runtime exception</answer>
+    <answer correct="true">A compile error: the case is dominated</answer>
+    <explanation lang="en">Every String is a CharSequence, so the later case could never match. javac requires the more specific patterns first.</explanation>
+  </question>
+  <question id="prog_java_171" level="5">
+    <prompt lang="en">record R(int[] a) {} What does new R(new int[]{1}).equals(new R(new int[]{1})) return?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">An exception</answer>
+    <explanation lang="en">A record's equals compares each component with that component's own equals, and arrays compare by reference.</explanation>
+  </question>
+  <question id="prog_java_172" level="5">
+    <prompt lang="en">In double-checked locking for a lazy singleton, why must the instance field be volatile?</prompt>
+    <answer correct="true">Others could see a half-built object</answer>
+    <answer correct="false">synchronized requires volatile fields</answer>
+    <answer correct="false">It makes the getter faster</answer>
+    <answer correct="false">It lets the field be null</answer>
+    <explanation lang="en">Without volatile, the reference can be published before the constructor's writes are visible to other threads.</explanation>
+  </question>
+  <question id="prog_java_173" level="5">
+    <prompt lang="en">What does the Java Memory Model allow for a non-volatile long or double field?</prompt>
+    <answer correct="true">Writes split into two 32-bit halves</answer>
+    <answer correct="false">Values rounded to 32 bits</answer>
+    <answer correct="false">Writes that are always atomic</answer>
+    <answer correct="false">Reads that always see the newest value</answer>
+    <explanation lang="en">Such a write may be done as two 32-bit writes, so a reader can see a torn value. volatile makes it atomic.</explanation>
+  </question>
+  <question id="prog_java_174" level="5">
+    <prompt lang="en">In Java 21, what pins a virtual thread to its carrier thread while it blocks?</prompt>
+    <answer correct="false">Calling Thread.sleep()</answer>
+    <answer correct="true">Blocking inside a synchronized block</answer>
+    <answer correct="false">Using a ReentrantLock</answer>
+    <answer correct="false">Allocating large objects</answer>
+    <explanation lang="en">In Java 21 a virtual thread that blocks inside synchronized cannot unmount, so it holds its carrier. Java 24 fixed this.</explanation>
+  </question>
+  <question id="prog_java_175" level="5">
+    <prompt lang="en">What is the advised way to let only 10 of many virtual threads use a database at once?</prompt>
+    <answer correct="false">Making the connection field volatile</answer>
+    <answer correct="false">Thread.setPriority on each thread</answer>
+    <answer correct="true">A Semaphore with 10 permits</answer>
+    <answer correct="false">Calling Thread.yield() often</answer>
+    <explanation lang="en">Virtual threads should not be pooled. A Semaphore limits how many enter the call, while the rest wait cheaply.</explanation>
+  </question>
+  <question id="prog_java_176" level="5">
+    <prompt lang="en">How does javac normally compile a lambda expression?</prompt>
+    <answer correct="true">To an invokedynamic call site</answer>
+    <answer correct="false">To an anonymous inner .class file</answer>
+    <answer correct="false">To a reflection call</answer>
+    <answer correct="false">To a string parsed at runtime</answer>
+    <explanation lang="en">On first use, LambdaMetafactory links it and builds the implementing object at runtime from a generated private method.</explanation>
+  </question>
+  <question id="prog_java_177" level="5">
+    <prompt lang="en">Since Java 8, where does HotSpot keep class metadata?</prompt>
+    <answer correct="true">In Metaspace, in native memory</answer>
+    <answer correct="false">In PermGen, inside the heap</answer>
+    <answer correct="false">In the young generation</answer>
+    <answer correct="false">On each thread's stack</answer>
+    <explanation lang="en">Java 8 removed PermGen. Metaspace grows in native memory, and its size can be capped with a JVM flag.</explanation>
+  </question>
+  <question id="prog_java_178" level="5">
+    <prompt lang="en">Which garbage collector has been HotSpot's default on server-class machines since Java 9?</prompt>
+    <answer correct="false">Parallel GC</answer>
+    <answer correct="false">CMS</answer>
+    <answer correct="false">ZGC</answer>
+    <answer correct="true">G1</answer>
+    <explanation lang="en">G1 splits the heap into regions and aims for short, predictable pauses. CMS was removed in Java 14.</explanation>
+  </question>
+  <question id="prog_java_179" level="5">
+    <prompt lang="en">What did Java 21 add to the ZGC garbage collector?</prompt>
+    <answer correct="true">A generational mode</answer>
+    <answer correct="false">Its first release</answer>
+    <answer correct="false">Stop-the-world compaction</answer>
+    <answer correct="false">Reference counting</answer>
+    <explanation lang="en">Generational ZGC (JEP 439) collects young objects more often, keeping ZGC's very short pauses at lower cost.</explanation>
+  </question>
+  <question id="prog_java_180" level="5">
+    <prompt lang="en">What can HotSpot's JIT do with an object that never escapes the method creating it?</prompt>
+    <answer correct="false">Move it to Metaspace</answer>
+    <answer correct="true">Avoid heap allocation (scalar replacement)</answer>
+    <answer correct="false">Turn it into a static field</answer>
+    <answer correct="false">Save it to disk</answer>
+    <explanation lang="en">Escape analysis proves no other code can see the object, so its fields can become plain local values.</explanation>
+  </question>
+  <question id="prog_java_181" level="5">
+    <prompt lang="en">What is the status of Object.finalize() since Java 18?</prompt>
+    <answer correct="false">The recommended way to free resources</answer>
+    <answer correct="true">Deprecated for removal</answer>
+    <answer correct="false">Called right after every GC</answer>
+    <answer correct="false">Required for AutoCloseable</answer>
+    <explanation lang="en">JEP 421 deprecated finalization for removal. Use try-with-resources or java.lang.ref.Cleaner instead.</explanation>
+  </question>
+  <question id="prog_java_182" level="5">
+    <prompt lang="en">What happens to a WeakHashMap entry whose key is no longer strongly referenced elsewhere?</prompt>
+    <answer correct="true">It can be removed after a GC</answer>
+    <answer correct="false">It stays until removed by hand</answer>
+    <answer correct="false">Its key turns into null</answer>
+    <answer correct="false">The map throws an exception</answer>
+    <explanation lang="en">Keys are held through weak references, so the GC may clear them, and the map then drops those entries.</explanation>
+  </question>
+  <question id="prog_java_183" level="5">
+    <prompt lang="en">Under the parent-delegation model, what does a class loader do first when asked for a class?</prompt>
+    <answer correct="false">Loads it from its own path</answer>
+    <answer correct="false">Compiles the source file</answer>
+    <answer correct="false">Throws ClassNotFoundException</answer>
+    <answer correct="true">Asks its parent loader</answer>
+    <explanation lang="en">Requests go up to the bootstrap loader first, so core classes like java.lang.String cannot be replaced.</explanation>
+  </question>
+  <question id="prog_java_184" level="5">
+    <prompt lang="en">When do instance field initializers run during new Foo()?</prompt>
+    <answer correct="false">Before the superclass constructor</answer>
+    <answer correct="false">After the whole constructor body has finished</answer>
+    <answer correct="true">After super(), before the rest of the body</answer>
+    <answer correct="false">When the class is loaded</answer>
+    <explanation lang="en">The superclass constructor runs first, then field initializers and instance blocks in order, then the rest of the body.</explanation>
+  </question>
+  <question id="prog_java_185" level="5">
+    <prompt lang="en">Why is (a, b) -&gt; a - b a risky Comparator&lt;Integer&gt;?</prompt>
+    <answer correct="false">It sorts in descending order</answer>
+    <answer correct="true">Subtraction can overflow and flip the sign</answer>
+    <answer correct="false">It does not compile</answer>
+    <answer correct="false">It cannot handle two equal values correctly</answer>
+    <explanation lang="en">MIN_VALUE - 1 overflows to a positive number, so the order comes out wrong. Use Integer.compare(a, b).</explanation>
+  </question>
+  <question id="prog_java_186" level="5">
+    <prompt lang="en">How does javac compile a switch on a String?</prompt>
+    <answer correct="true">A switch on hashCode(), then equals()</answer>
+    <answer correct="false">Interning plus == checks</answer>
+    <answer correct="false">A chain of compareTo calls</answer>
+    <answer correct="false">A regular expression match</answer>
+    <explanation lang="en">javac switches on the hash code to find candidates, then calls equals to rule out hash collisions.</explanation>
+  </question>
+  <question id="prog_java_187" level="5">
+    <prompt lang="en">Since Java 9's compact strings, how does a String with only Latin-1 text store it?</prompt>
+    <answer correct="true">One byte per character</answer>
+    <answer correct="false">Two bytes per character</answer>
+    <answer correct="false">As UTF-8 bytes</answer>
+    <answer correct="false">As an int per code point</answer>
+    <explanation lang="en">A String holds a byte[] plus a coder flag: Latin-1 uses 1 byte per char, other text is UTF-16 with 2.</explanation>
+  </question>
+  <question id="prog_java_188" level="5">
+    <prompt lang="en">Two transitive dependencies need different versions of one library. Which does Maven pick?</prompt>
+    <answer correct="false">Always the highest version</answer>
+    <answer correct="false">Always the lowest version</answer>
+    <answer correct="true">The nearest one in the tree</answer>
+    <answer correct="false">It fails the build</answer>
+    <explanation lang="en">Maven's "nearest wins" rule takes the version closest to your project; on a tie, the one declared first.</explanation>
+  </question>
+  <question id="prog_java_189" level="5">
+    <prompt lang="en">In Gradle's java-library plugin, how does api differ from implementation?</prompt>
+    <answer correct="false">api is only for tests</answer>
+    <answer correct="true">api deps reach consumers' compile classpath</answer>
+    <answer correct="false">implementation deps are not packaged</answer>
+    <answer correct="false">They are the same</answer>
+    <explanation lang="en">implementation keeps a dependency internal, so consumers compile faster and do not come to depend on it by accident.</explanation>
+  </question>
+  <question id="prog_java_190" level="5">
+    <prompt lang="en">In JUnit 5 with the default lifecycle, what must an @BeforeAll method be?</prompt>
+    <answer correct="false">private</answer>
+    <answer correct="false">abstract</answer>
+    <answer correct="false">Returning boolean</answer>
+    <answer correct="true">static</answer>
+    <explanation lang="en">It runs before any instance of the test class exists, so it must be static unless @TestInstance(PER_CLASS) is used.</explanation>
+  </question>
+  <question id="prog_java_191" level="5">
+    <prompt lang="en">By default, how often does JUnit 5 create a new instance of a test class?</prompt>
+    <answer correct="false">Once per test class</answer>
+    <answer correct="false">Once per JVM</answer>
+    <answer correct="true">Once for each test method</answer>
+    <answer correct="false">Once per test suite</answer>
+    <explanation lang="en">A fresh instance per test keeps tests independent, since fields changed by one test cannot leak into another.</explanation>
+  </question>
+  <question id="prog_java_192" level="5">
+    <prompt lang="en">Interface I has static void util(). Class C implements I. Does C.util() compile?</prompt>
+    <answer correct="false">Yes, it is inherited</answer>
+    <answer correct="false">Yes, but with a warning</answer>
+    <answer correct="true">No; call it as I.util()</answer>
+    <answer correct="false">Only inside C</answer>
+    <explanation lang="en">Unlike static methods of classes, static interface methods are not inherited by the classes that implement them.</explanation>
+  </question>
+  <question id="prog_java_193" level="5">
+    <prompt lang="en">Where must the permitted subclasses of a sealed class be declared?</prompt>
+    <answer correct="false">Anywhere on the classpath</answer>
+    <answer correct="true">Same module (or same package)</answer>
+    <answer correct="false">Only in the same file</answer>
+    <answer correct="false">Only as nested classes</answer>
+    <explanation lang="en">A sealed class and its subclasses must be in one module, or, in the unnamed module, in one package.</explanation>
+  </question>
+  <question id="prog_java_194" level="5">
+    <prompt lang="en">Why is a single-element enum often called the best way to write a singleton?</prompt>
+    <answer correct="false">Enums are faster than classes</answer>
+    <answer correct="true">The JVM guarantees exactly one instance</answer>
+    <answer correct="false">Enums can be subclassed</answer>
+    <answer correct="false">Enums are reloaded on every call</answer>
+    <explanation lang="en">Enum constants are created once, and neither serialization nor reflection can make extra copies of them.</explanation>
+  </question>
+  <question id="prog_java_195" level="5">
+    <prompt lang="en">Can code rely on ConcurrentModificationException to detect concurrent changes?</prompt>
+    <answer correct="false">Yes, it is always thrown</answer>
+    <answer correct="false">Yes, but only for LinkedList</answer>
+    <answer correct="true">No; fail-fast checks are best-effort</answer>
+    <answer correct="false">No; it is never thrown</answer>
+    <explanation lang="en">The Javadoc says fail-fast behavior is not guaranteed, so it should be used only to detect bugs.</explanation>
+  </question>
+  <question id="prog_java_196" level="5">
+    <prompt lang="en">What happens with map.put("k", null) on a ConcurrentHashMap?</prompt>
+    <answer correct="false">The value is stored as null</answer>
+    <answer correct="false">The key is removed</answer>
+    <answer correct="false">Nothing happens</answer>
+    <answer correct="true">NullPointerException</answer>
+    <explanation lang="en">null keys and values are banned, because under concurrency a null from get() must clearly mean "absent".</explanation>
+  </question>
+  <question id="prog_java_197" level="5">
+    <prompt lang="en">In try-with-resources, the body throws and then close() throws too. What does the caller get?</prompt>
+    <answer correct="true">The body's exception; close()'s is suppressed</answer>
+    <answer correct="false">Only close()'s exception</answer>
+    <answer correct="false">Both, one after the other</answer>
+    <answer correct="false">Nothing; both are swallowed</answer>
+    <explanation lang="en">The close() exception is attached to the first one and can be read with getSuppressed().</explanation>
+  </question>
+  <question id="prog_java_198" level="5">
+    <prompt lang="en">A class has m(long x) and m(Integer x). Which one does m(5) call?</prompt>
+    <answer correct="false">m(Integer x)</answer>
+    <answer correct="false">Neither; it is ambiguous</answer>
+    <answer correct="false">It is chosen at runtime</answer>
+    <answer correct="true">m(long x)</answer>
+    <explanation lang="en">Overload resolution first tries without boxing. Widening int to long already matches then, before Integer is considered.</explanation>
+  </question>
+  <question id="prog_java_199" level="5">
+    <prompt lang="en">A and its subclass B both declare a field name. A a = new B(); Which field does a.name read?</prompt>
+    <answer correct="false">B's, chosen at runtime</answer>
+    <answer correct="false">Both, joined together</answer>
+    <answer correct="true">A's, chosen by the declared type</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Fields are never overridden, only hidden. Field access is resolved at compile time from the variable's type.</explanation>
+  </question>
+  <question id="prog_java_200" level="5">
+    <prompt lang="en">By default, which threads do the work of a parallel stream?</prompt>
+    <answer correct="false">A brand-new platform thread for each element</answer>
+    <answer correct="false">Virtual threads only</answer>
+    <answer correct="false">Only the main thread</answer>
+    <answer correct="true">The common ForkJoinPool and the caller</answer>
+    <explanation lang="en">Parallel streams use ForkJoinPool.commonPool() plus the calling thread, so blocking tasks there hurt the whole JVM.</explanation>
+  </question>
+</question-bank>

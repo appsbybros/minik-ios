@@ -1,13 +1,14 @@
 import Foundation
 
-// Port of ui/TripleShotGameFragment.kt (Android 6c38131), lines 1950-3886: part 2 of the split class
+// Port of ui/TripleShotGameFragment.kt (Android f5bc7f9), lines 1952-4111: part 2 of the split class
 // (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member order kept.
 //
-// - Only methods, the nested `TutorialStep` enum (Kotlin L58-64, assigned to this part) and the companion object
-//   live here. Every stored property of the Kotlin class is declared by part 1 (TripleShotGameFragment.swift).
+// - Only methods, the nested `TutorialStep` enum (Kotlin L60-66) and `LiveTurnEvent` enum (L73-85), the nested
+//   `TutorialFit` class (L2801, assigned to this part) and the companion object live here. Every stored property of
+//   the Kotlin class is declared by part 1 (TripleShotGameFragment.swift).
 //   Kotlin `private` members are internal (split class). Companion constants are `static let` members, read as
 //   `TripleShotGameFragment.NAME` from instance code.
-// - `override fun onDestroyView()` (Kotlin L3763) is `onDestroyView_impl()`; part 1 declares the forwarding
+// - `override fun onDestroyView()` (Kotlin L3972) is `onDestroyView_impl()`; part 1 declares the forwarding
 //   `override` stub (DESIGN 2.10).
 // - Argument labels are the Kotlin parameter names (DESIGN 2.1).
 // - Closures kept by views, the Handler, the court, the bot or Firebase capture `self` weakly (Android's GC
@@ -29,6 +30,54 @@ extension TripleShotGameFragment {
         case FREE_PLAY
     }
 
+    /**
+     * A live player's last turn, shown under their score on the other players' screens. The Hebrew phrases are
+     * what every app version sends, so they stay the values in the room; each screen shows them in its own
+     * language.
+     */
+    enum LiveTurnEvent: String, KotlinEnum {
+        case CORRECT_MADE
+        case CORRECT_MISSED
+        case WRONG_MADE
+        case WRONG_MISSED
+        case FINISHED
+
+        var wire: String {
+            switch self {
+            case .CORRECT_MADE: return "ענה נכון וקלע \u{1F525}"
+            case .CORRECT_MISSED: return "ענה נכון, החטיא"
+            case .WRONG_MADE: return "קלע, אבל טעה בתשובה"
+            case .WRONG_MISSED: return "החטיא וטעה"
+            case .FINISHED: return "סיים"
+            }
+        }
+
+        var label: AStringRes {
+            switch self {
+            case .CORRECT_MADE: return R.string.minik_swish_live_event_correct_made
+            case .CORRECT_MISSED: return R.string.minik_swish_live_event_correct_missed
+            case .WRONG_MADE: return R.string.minik_swish_live_event_wrong_made
+            case .WRONG_MISSED: return R.string.minik_swish_live_event_wrong_missed
+            case .FINISHED: return R.string.minik_swish_live_event_finished
+            }
+        }
+
+        static func fromWire(_ value: String) -> LiveTurnEvent? {
+            return LiveTurnEvent.allCases.first { $0.wire == value }
+        }
+    }
+
+    /// Kotlin `private class TutorialFit(val natural: Int, val minimum: Int)` (L2801).
+    final class TutorialFit {
+        let natural: Int
+        let minimum: Int
+
+        init(natural: Int, minimum: Int) {
+            self.natural = natural
+            self.minimum = minimum
+        }
+    }
+
     func showHorseQuestionForHuman(category: QuestionCategory) {
         let q = nextHorseQuestion(category: category)
         horseQuestion = q
@@ -43,7 +92,7 @@ extension TripleShotGameFragment {
                     .language
             )
         questionText.text = readableQuestion(prompt: q.prompt)
-        questionText.textSize = questionTextSizeFor(length: q.prompt.length)
+        questionText.textSize = questionTextSizeFor(length: visibleLength(text: q.prompt))
         questionText.background = questionReadableBackground()
         if let outlined = questionText as? OutlinedTextView {
             outlined.setOutlineColor(color: AColor.rgb(18, 35, 48))
@@ -82,7 +131,7 @@ extension TripleShotGameFragment {
             tv.maxLines = 3
             tv.ellipsize = ATextUtils.TruncateAt.END
             tv.text = answerDisplayText(index: index, text: option.text)
-            tv.textSize = answerTextSizeFor(length: option.text.length, answerCount: q.answers.count)
+            tv.textSize = answerTextSizeFor(length: visibleLength(text: option.text), answerCount: q.answers.count)
             tv.textDirection = AView.TEXT_DIRECTION_LOCALE
             tv.setTextColor(AColor.rgb(18, 35, 48))
             tv.setOutlineColor(color: AColor.rgb(18, 35, 48))
@@ -222,9 +271,11 @@ extension TripleShotGameFragment {
             (horseQuestionCounter.toLong() &* 0x9E3779B9) ^
             category.ordinal.toLong()
 
-        let pool = TripleShotQuestionRepository.shuffled(
+        // The chosen subject's selected topics (a challenge from an older client may name another subject).
+        let subjectTopics = config.selectedTopics.filter { $0.category == category }
+        let pool = TripleShotQuestionRepository.shuffledTopics(
             seed: seed,
-            categories: KLinkedSet([category])
+            topics: subjectTopics.isEmpty ? QuestionTopicCatalog.topicsOf(category) : subjectTopics
         )
 
         let chosen =
@@ -284,7 +335,7 @@ extension TripleShotGameFragment {
                 .language
         )
         questionText.text = readableQuestion(prompt: q.prompt)
-        questionText.textSize = questionTextSizeFor(length: q.prompt.length)
+        questionText.textSize = questionTextSizeFor(length: visibleLength(text: q.prompt))
         questionText.background = questionReadableBackground()
         answerStrip.removeAllViews()
         answerViews.removeAll()
@@ -379,20 +430,10 @@ extension TripleShotGameFragment {
         }
     }
 
+    /** Arithmetic, code and Latin runs read left to right inside a Hebrew sentence (the repository already did it;
+     * repeating is harmless). */
     func readableQuestion(prompt: String) -> String {
-        // Keep arithmetic left-to-right inside an otherwise right-to-left sentence.
-        let colon = prompt.utf16.firstIndex(of: 0x3A).map { prompt.utf16.distance(from: prompt.utf16.startIndex, to: $0) } ?? -1
-        if colon < 0 { return prompt }
-        let expression = prompt.ksubstring(colon + 1).ktrim()
-        // Kotlin `expression.all { it.isDigit() || it.isWhitespace() || it in "()+-*/×÷.=%" }` over UTF-16 chars.
-        let allowed = Set("()+-*/×÷.=%".utf16)
-        let readable = expression.utf16.allSatisfy { unit in
-            if allowed.contains(unit) || kIsWhitespace(unit) { return true }
-            guard let scalar = Unicode.Scalar(unit) else { return false }   // a surrogate is no digit
-            return scalar.properties.generalCategory == .decimalNumber
-        }
-        return !expression.isEmpty && readable
-            ? prompt.ksubstring(0, colon + 1) + " \u{2066}" + expression + "\u{2069}" : prompt
+        return QuestionBidi.forDisplay(prompt, ["he", "iw"].contains(resources.configuration.locales[0].language))
     }
 
     func horseReadableAttemptFeedback(
@@ -847,17 +888,18 @@ extension TripleShotGameFragment {
         let uid =
             firebase.currentUid() ?? ""
 
-        // Hebrew in every locale: other devices show `lastEvent` verbatim (spec 14 section 4.11).
-        let event: String
+        // The Hebrew wire phrase in every locale; each receiving screen shows it in its own language (LiveTurnEvent).
+        let turnEvent: LiveTurnEvent
         if quality == 100 && made {
-            event = "ענה נכון וקלע \u{1F525}"
+            turnEvent = .CORRECT_MADE
         } else if quality == 100 {
-            event = "ענה נכון, החטיא"
+            turnEvent = .CORRECT_MISSED
         } else if made {
-            event = "קלע, אבל טעה בתשובה"
+            turnEvent = .WRONG_MADE
         } else {
-            event = "החטיא וטעה"
+            turnEvent = .WRONG_MISSED
         }
+        let event = turnEvent.wire
 
         firebase.updateLiveState(
             roomCodeRaw: room,
@@ -894,6 +936,266 @@ extension TripleShotGameFragment {
             params.topMargin = dp(v: 7)
             questionCard.layoutParams = params
         }
+    }
+
+    /** Wider than tall: a landscape phone or a large screen held sideways. */
+    func isWideGameLayout() -> Bool {
+        let root = view
+        if let root = root, root.width > 0 && root.height > 0 { return root.width > root.height }
+        return resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
+    }
+
+    // The placement state (`tutorialPlacedWide`, `questionUiShown`, `tutorialDockEdge`, `tutorialAppliedPlacement`,
+    // `tutorialFitCache`, `tutorialDockRefresh`) is stored by part 1; `TutorialFit` is declared above.
+
+    func isQuestionUiShown() -> Bool {
+        return questionUiShown && questionCard.visibility == AView.VISIBLE
+    }
+
+    func refreshTutorialPlacement() {
+        if tutorialCard != nil && (tutorialCard.visibility == AView.VISIBLE || tutorialPlacedWide) {
+            placeTutorialCard()
+        }
+    }
+
+    /**
+     * Where the tutorial panel stands, in either language.
+     *
+     * While a question is shown it never covers the question or its answers: under the question card on a tall
+     * screen; on a wide one the question card moves to the start side and the panel stands beside it.
+     *
+     * While the player aims and shoots (the question card is faded out) it docks in the free space next to what the
+     * court view draws: the player, the basket, the ball's path and the answer spots, normally at the bottom edge
+     * (see [TutorialPanelPlacement]). The court's camera follows the player and the ball, so the space is checked
+     * again a few times a second while docked.
+     *
+     * The panel is as tall as its page. When the space is shorter, its height cap shrinks it and only the body
+     * text scrolls ([TutorialPanelCard]); the title and the buttons always show. Hiding the panel restores the
+     * centred question card.
+     */
+    func placeTutorialCard() {
+        if tutorialCard == nil || questionCard == nil { return }
+        guard let root = view else { return }
+        guard let panel = tutorialCard.layoutParams as? AConstraintLayout.LayoutParams else { return }
+        guard let question = questionCard.layoutParams as? AConstraintLayout.LayoutParams else { return }
+        handler.removeCallbacks(tutorialDockRefresh)
+        let unset = AConstraintLayout.LayoutParams.UNSET
+        let parent = AConstraintLayout.LayoutParams.PARENT_ID
+        let shown = tutorialCard.visibility == AView.VISIBLE
+        let wide = shown && isWideGameLayout()
+        let questionUp = isQuestionUiShown()
+        let beside = wide && questionUp
+        tutorialPlacedWide = beside
+
+        let questionPercent = beside
+            ? TripleShotGameFragment.WIDE_QUESTION_CARD_WIDTH_PERCENT
+            : TripleShotGameFragment.QUESTION_CARD_WIDTH_PERCENT
+        let questionBias: Float = beside ? 0 : 0.5
+        if question.matchConstraintPercentWidth != questionPercent || question.horizontalBias != questionBias {
+            question.matchConstraintPercentWidth = questionPercent
+            question.horizontalBias = questionBias
+            questionCard.layoutParams = question
+        }
+        if !shown {
+            tutorialDockEdge = nil
+            return
+        }
+        // Called before the screen has a size: the layout's own constraints (under the question card) hold until
+        // the root's layout listener places the panel again.
+        if root.width <= 0 || root.height <= 0 { return }
+
+        let contentLeft = root.paddingLeft
+        let contentTop = root.paddingTop
+        let contentRight = root.width - root.paddingRight
+        let contentBottom = root.height - root.paddingBottom
+        let bottomLimit = tutorialBottomLimit(contentBottom: contentBottom)
+        let fullWidth = Swift.min(contentRight - contentLeft - 2 * dp(v: 14), dp(v: 620)).coerceAtLeast(1)
+
+        var topToBottom = unset
+        var topToTop = unset
+        var bottomToBottom = unset
+        var startToStart = unset
+        var startToEnd = unset
+        var endToEnd = unset
+        var width = 0
+        var topMargin = 0
+        var bottomMargin = 0
+        var marginStart = 0
+        var marginEnd = 0
+        let cap: Int
+        if beside {
+            tutorialDockEdge = nil
+            topToBottom = R.id.topHud
+            // Below the shot-style button, which shares this corner while aiming.
+            topMargin = dp(v: 46)
+            startToEnd = R.id.questionCard
+            endToEnd = parent
+            marginStart = dp(v: 10)
+            marginEnd = dp(v: 10)
+            bottomToBottom = parent
+            bottomMargin = contentBottom - bottomLimit
+            let estimatedWidth = Swift.min(
+                (Float(contentRight - contentLeft) * (1 - TripleShotGameFragment.WIDE_QUESTION_CARD_WIDTH_PERCENT)).roundToInt() - dp(v: 20),
+                dp(v: 620)
+            )
+            cap = Swift.max(bottomLimit - (topHud.bottom + dp(v: 46)), tutorialFit(width: estimatedWidth).minimum)
+        } else if questionUp {
+            tutorialDockEdge = nil
+            topToBottom = R.id.questionCard
+            topMargin = dp(v: 8)
+            startToStart = parent
+            endToEnd = parent
+            marginStart = dp(v: 14)
+            marginEnd = dp(v: 14)
+            bottomToBottom = parent
+            bottomMargin = contentBottom - bottomLimit
+            cap = tutorialCap(space: bottomLimit - (questionCard.bottom + dp(v: 8)), fit: tutorialFit(width: fullWidth))
+        } else {
+            // `root.findViewById<View>(R.id.shotStyleButton)?.takeIf { it.visibility == View.VISIBLE }?.bottom ?: 0`
+            let shotStyleButton: AView? = root.findViewById(R.id.shotStyleButton)
+            let shotStyleBottom = shotStyleButton != nil && shotStyleButton!.visibility == AView.VISIBLE ? shotStyleButton!.bottom : 0
+            let safe = TutorialPanelPlacement.Box(
+                contentLeft,
+                Swift.max(topHud.bottom, shotStyleBottom) + dp(v: 6),
+                contentRight,
+                bottomLimit
+            )
+            // In whole 8dp steps, so the camera's small moves do not resize the panel all the time.
+            func sideWidth(_ band: TutorialPanelPlacement.Box) -> Int {
+                let w = Swift.min(band.width - 2 * dp(v: 8), dp(v: TripleShotGameFragment.TUTORIAL_MAX_SIDE_WIDTH_DP)).coerceAtLeast(dp(v: 8))
+                return w - w % dp(v: 8)
+            }
+            func widthFor(_ dock: TutorialPanelPlacement.Dock) -> Int {
+                switch dock.edge {
+                case .LEFT, .RIGHT: return sideWidth(dock.band)
+                default: return fullWidth
+                }
+            }
+            let dock = TutorialPanelPlacement.choose(
+                safe: safe,
+                action: courtActionBox(),
+                gap: dp(v: TripleShotGameFragment.TUTORIAL_DOCK_GAP_DP),
+                wide: wide,
+                minSideWidth: dp(v: TripleShotGameFragment.TUTORIAL_MIN_SIDE_WIDTH_DP),
+                current: tutorialDockEdge
+            ) { tutorialFit(width: widthFor($0)).natural }
+            tutorialDockEdge = dock.edge
+            switch dock.edge {
+            case .TOP, .BOTTOM:
+                if dock.edge == .TOP {
+                    topToTop = parent
+                    topMargin = dock.band.top - contentTop
+                } else {
+                    bottomToBottom = parent
+                    bottomMargin = contentBottom - dock.band.bottom
+                }
+                startToStart = parent
+                endToEnd = parent
+                marginStart = dp(v: 14)
+                marginEnd = dp(v: 14)
+
+            case .LEFT, .RIGHT:
+                topToTop = parent
+                topMargin = dock.band.top - contentTop
+                width = sideWidth(dock.band)
+                let onLeft = dock.edge == .LEFT
+                let outer =
+                    onLeft ? dock.band.left - contentLeft + dp(v: 8) : contentRight - dock.band.right + dp(v: 8)
+                // Start/end follow the layout direction; the physical side maps onto one of them.
+                let rtl = root.layoutDirection == AView.LAYOUT_DIRECTION_RTL
+                if onLeft != rtl {
+                    startToStart = parent
+                    marginStart = outer
+                } else {
+                    endToEnd = parent
+                    marginEnd = outer
+                }
+            }
+            cap = tutorialCap(space: dock.band.height, fit: tutorialFit(width: widthFor(dock)))
+            handler.postDelayed(tutorialDockRefresh, TripleShotGameFragment.TUTORIAL_DOCK_REFRESH_MS)
+        }
+
+        // Kotlin `listOf(...)` of ids and pixels: ids are view-id strings in AndroidKit, so the pixels are compared as
+        // their decimal text (each position holds one kind, so equality is unchanged).
+        let placement: [String] = [
+            topToBottom, topToTop, bottomToBottom, startToStart, startToEnd, endToEnd,
+            String(width), String(topMargin), String(bottomMargin), String(marginStart), String(marginEnd)
+        ]
+        if placement != tutorialAppliedPlacement {
+            tutorialAppliedPlacement = placement
+            panel.topToBottom = topToBottom
+            panel.topToTop = topToTop
+            panel.bottomToTop = unset
+            panel.bottomToBottom = bottomToBottom
+            panel.startToStart = startToStart
+            panel.startToEnd = startToEnd
+            panel.endToStart = unset
+            panel.endToEnd = endToEnd
+            panel.leftToLeft = unset
+            panel.leftToRight = unset
+            panel.rightToLeft = unset
+            panel.rightToRight = unset
+            panel.width = width
+            panel.height = AViewGroup.LayoutParams.WRAP_CONTENT
+            // Not constrainedHeight: with it ConstraintLayout kept an earlier page's height. The cap below does it.
+            panel.constrainedHeight = false
+            panel.verticalBias = 0
+            panel.matchConstraintMaxWidth = dp(v: 620)
+            panel.topMargin = topMargin
+            panel.bottomMargin = bottomMargin
+            panel.marginStart = marginStart
+            panel.marginEnd = marginEnd
+            tutorialCard.layoutParams = panel
+        }
+        tutorialCard.maxHeightPx = cap
+    }
+
+    /** No cap when the page fits; otherwise the space, but never less than the title, two lines and the buttons. */
+    func tutorialCap(space: Int, fit: TutorialFit) -> Int {
+        return fit.natural <= space ? 0 : Swift.max(space - space.coerceAtLeast(0) % dp(v: 4), fit.minimum)
+    }
+
+    /**
+     * Height the current tutorial page needs at [width] pixels, and the least height that still shows its title,
+     * two lines of its text and all of its buttons.
+     */
+    func tutorialFit(width: Int) -> TutorialFit {
+        let key = "\(width)|\(tutorialTitle.text)|\(tutorialBody.text)|\(tutorialNextButton.text)"
+        if let cached = tutorialFitCache[key] { return cached }
+        let natural = tutorialCard.naturalHeight(width: width)
+        let body = tutorialBodyScroll.measuredHeight
+        let twoLines = 2 * tutorialBody.lineHeight + tutorialBody.paddingTop + tutorialBody.paddingBottom
+        if tutorialFitCache.count > 32 { tutorialFitCache.removeAll() }
+        let fit = TutorialFit(natural: natural, minimum: natural - body + Swift.min(body, twoLines))
+        tutorialFitCache[key] = fit
+        return fit
+    }
+
+    /** Lowest pixel the tutorial panel may reach: above the bottom exit button and the opponents' strip. */
+    func tutorialBottomLimit(contentBottom: Int) -> Int {
+        var limit = contentBottom - dp(v: 8)
+        if persistentExit?.visibility == AView.VISIBLE || feedbackTapOverlay?.visibility == AView.VISIBLE {
+            limit = Swift.min(limit, contentBottom - dp(v: TripleShotGameFragment.EXIT_BUTTON_BAND_DP))
+        }
+        if opponentsScroll != nil && opponentsScroll.visibility == AView.VISIBLE && opponentsScroll.height > 0 {
+            limit = Swift.min(limit, opponentsScroll.top - dp(v: 6))
+        }
+        return limit
+    }
+
+    /** What the court view draws for this shot, in the root's pixels; null until the world has been framed. */
+    func courtActionBox() -> TutorialPanelPlacement.Box? {
+        if courtView == nil || courtView.width <= 0 { return nil }
+        guard let r = courtView.gameplayScreenBounds() else { return nil }
+        let dx = Float(courtView.left) + courtView.translationX
+        let dy = Float(courtView.top) + courtView.translationY
+        // kotlin.math.floor / ceil on Float, then Float.toInt().
+        return TutorialPanelPlacement.Box(
+            (r.left + dx).rounded(.down).toInt(),
+            (r.top + dy).rounded(.down).toInt(),
+            (r.right + dx).rounded(.up).toInt(),
+            (r.bottom + dy).rounded(.up).toInt()
+        )
     }
 
     func installTapToContinueOverlay(root: AView) {
@@ -938,6 +1240,8 @@ extension TripleShotGameFragment {
             overlay.visibility = AView.VISIBLE
             overlay.bringToFront()
         }
+        // The overlay's exit button now takes the bottom of the screen.
+        refreshTutorialPlacement()
     }
 
     func continueAfterFeedback() {
@@ -949,6 +1253,7 @@ extension TripleShotGameFragment {
         feedbackShowing = false
         feedbackText.visibility = AView.GONE
         action()
+        refreshTutorialPlacement()
     }
 
     func tapToContinueHint() -> String {
@@ -981,6 +1286,8 @@ extension TripleShotGameFragment {
             .start()
 
         for answerView in answerViews { answerView.isClickable = selectedAnswerIndex < 0 }
+        questionUiShown = true
+        refreshTutorialPlacement()
     }
 
     func fadeQuestionUiForAiming() {
@@ -992,6 +1299,9 @@ extension TripleShotGameFragment {
             .alpha(TripleShotGameFragment.AIMING_UI_ALPHA)
             .setDuration(TripleShotGameFragment.UI_FADE_AIM_MS)
             .start()
+        // The card fades out completely while aiming: the court below it is what the player needs to see.
+        questionUiShown = false
+        refreshTutorialPlacement()
     }
 
     func hideQuestionUiForShot() {
@@ -1003,6 +1313,8 @@ extension TripleShotGameFragment {
             .alpha(0)
             .setDuration(TripleShotGameFragment.UI_FADE_SHOT_MS)
             .start()
+        questionUiShown = false
+        refreshTutorialPlacement()
     }
 
     /**
@@ -1057,6 +1369,12 @@ extension TripleShotGameFragment {
         case 2: return AColor.rgb(181, 66, 146)   // C - magenta
         default: return AColor.rgb(35, 145, 94)   // D - green
         }
+    }
+
+    /** Length without the invisible direction isolates that Hebrew questions carry around code. */
+    func visibleLength(text: String) -> Int {
+        // Kotlin `text.count { it.code !in 0x2066..0x2069 }` over UTF-16 chars.
+        return text.utf16.filter { !(0x2066...0x2069).contains($0) }.count
     }
 
     func questionTextSizeFor(length: Int) -> Float {
@@ -1157,7 +1475,7 @@ extension TripleShotGameFragment {
                     streakText.text = liveHorseText(hebrew: "התור של \(name)", english: "\(name)'s turn")
                 }
             } else {
-                streakText.text = liveHorseText(hebrew: "מתחבר לחדר\u{2026}", english: "Connecting\u{2026}")
+                streakText.text = liveHorseText(hebrew: "מתחברים לחדר\u{2026}", english: "Connecting\u{2026}")
             }
             ballsText.visibility = AView.GONE
             return
@@ -1221,7 +1539,7 @@ extension TripleShotGameFragment {
             isPracticeMode() || config.limitMode == GameLimitMode.BALLS_ONLY
         ballsText.visibility = showBalls ? AView.VISIBLE : AView.GONE
         if isPracticeMode() {
-            ballsText.text = "זריקות \(scoring.shots)"
+            ballsText.text = getString(R.string.minik_swish_hud_shots, scoring.shots)
         } else {
             ballsText.text = "\u{1F3C0} \(scoring.shots)/\(config.ballLimit)"
         }
@@ -1282,7 +1600,7 @@ extension TripleShotGameFragment {
         feedbackTapOverlay?.visibility = AView.GONE
         questionCard.animate().cancel(); questionCard.visibility = AView.GONE
         answerStrip.visibility = AView.GONE; feedbackText.visibility = AView.GONE
-        tutorialActive = false; tutorialCard.visibility = AView.GONE
+        tutorialActive = false; hideTutorialCard()
 
         // `(100f * correctAnswers / shots).roundToInt()`: Float maths, then Math.round.
         let accuracy =
@@ -1341,13 +1659,12 @@ extension TripleShotGameFragment {
                 )
             }
         } else {
-            // Hebrew in every locale (spec 14 section 6.3).
             if config.isMultiplayer {
-                resultRankText.text = "מסכם את משחק הלייב..."
+                resultRankText.text = getString(R.string.minik_swish_result_live_summary)
             } else if config.isRanked {
-                resultRankText.text = "שומר תוצאה..."
+                resultRankText.text = getString(R.string.minik_swish_result_saving)
             } else {
-                resultRankText.text = "מצב אימון \u{2014} לא נכנס לדירוג"
+                resultRankText.text = getString(R.string.minik_swish_result_practice_unranked)
             }
         }
 
@@ -1392,14 +1709,14 @@ extension TripleShotGameFragment {
 
                         switch rankResult {
                         case .success(let rank):
-                            self.resultRankText.text = "השיא שלך: \(entry.bestScore) \u{2022} מיקום #\(rank)"
+                            self.resultRankText.text = self.getString(R.string.minik_swish_result_best_rank, entry.bestScore, rank)
                         case .failure:
-                            self.resultRankText.text = "השיא שלך: \(entry.bestScore)"
+                            self.resultRankText.text = self.getString(R.string.minik_swish_result_best, entry.bestScore)
                         }
                     }
                 case .failure:
                     self.resultRankText.text =
-                        "לא ניתן היה לשמור דירוג כרגע"
+                        self.getString(R.string.minik_swish_result_rank_failed)
                 }
             }
         }
@@ -1420,7 +1737,7 @@ extension TripleShotGameFragment {
                 correctAnswers: scoring.correctAnswers,
                 madeShots: scoring.madeShots,
                 shots: scoring.shots,
-                lastEvent: "סיים",
+                lastEvent: LiveTurnEvent.FINISHED.wire,
                 finished: true
             )
         )
@@ -1669,7 +1986,8 @@ extension TripleShotGameFragment {
                 lastEventLine.textSize = 11.5
                 lastEventLine.gravity = AGravity.START
                 lastEventLine.textDirection = AView.TEXT_DIRECTION_LOCALE
-                lastEventLine.text = p.lastEvent
+                // Shown in this player's language, whatever the sender's language was.
+                lastEventLine.text = LiveTurnEvent.fromWire(p.lastEvent).map { getString($0.label) } ?? p.lastEvent
                 chip.addView(lastEventLine)
             }
 
@@ -1736,10 +2054,14 @@ extension TripleShotGameFragment {
     func hideTutorialCard() {
         if tutorialCard != nil {
             tutorialCard.visibility = AView.GONE
+            handler.removeCallbacks(tutorialDockRefresh)
+            tutorialDockEdge = nil
+            // A wide screen gave the panel the side of the question card: centre the card again.
+            if tutorialPlacedWide { placeTutorialCard() }
         }
     }
 
-    /// The texts are Hebrew in every locale (spec 14 section 6.3), including the "Next" label.
+    /// The texts are string resources (Hebrew or English by the device language), including the "Next" label.
     func updateTutorialUi() {
         if !tutorialActive || !isAdded { return }
 
@@ -1753,52 +2075,18 @@ extension TripleShotGameFragment {
                 )
             ]
 
+        let title: AStringRes
+        let body: AStringRes
         switch step {
-        case .CHOOSE_ANSWER:
-            tutorialTitle.text =
-                "1/4 \u{2022} בחר תשובה"
-
-            tutorialBody.text =
-                "לחץ על התשובה שאתה חושב שנכונה. " +
-                "השחקן יכדרר אוטומטית לעמדת הזריקה שלה."
-
-        case .AIM:
-            tutorialTitle.text =
-                "2/4 \u{2022} כוון"
-
-            tutorialBody.text =
-                "אפשר לסובב מעט את הטלפון ימינה/שמאלה, " +
-                "או לגרור ימינה/שמאלה בכל מקום על המגרש. " +
-                "הנקודה ליד הסל מראה את כיוון הזריקה."
-
-        case .PULL_BACK:
-            tutorialTitle.text =
-                "3/4 \u{2022} בנה קשת"
-
-            tutorialBody.text =
-                "הטה את הטלפון מעט לאחור, או גרור למטה/למעלה על המגרש. " +
-                "במגע, המרחק של הגרירה קובע גם את הקשת וגם את עוצמת הבסיס: " +
-                "מעט מדי נוטה להיות קצר, יותר מדי נוטה להיות חזק."
-
-        case .THROW:
-            tutorialTitle.text =
-                "4/4 \u{2022} זרוק"
-
-            tutorialBody.text =
-                "במגע: כשמצאת כיוון וקשת שנראים לך טוב, פשוט שחרר. " +
-                "Flick למעלה מוסיף עוד כוח, אבל הוא לא חובה. " +
-                "עם המכשיר עצמו המהירות קדימה עדיין קובעת את הכוח."
-
-        case .FREE_PLAY:
-            tutorialTitle.text =
-                "מעולה \u{1F3AF}"
-
-            tutorialBody.text =
-                "זה הכול: תשובה \u{2192} כיוון \u{2192} קשת/עוצמה \u{2192} זריקה. " +
-                "במגע לומדים את נקודת הכוח דרך עומק הגרירה; " +
-                "בחיישנים המהירות קדימה נותנת שליטה ידנית מלאה. " +
-                "הכפתור ? פותח שוב את כל ההדרכה."
+        case .CHOOSE_ANSWER: title = R.string.minik_swish_tutorial_choose_title; body = R.string.minik_swish_tutorial_choose_body
+        case .AIM: title = R.string.minik_swish_tutorial_aim_title; body = R.string.minik_swish_tutorial_aim_body
+        case .PULL_BACK: title = R.string.minik_swish_tutorial_pull_title; body = R.string.minik_swish_tutorial_pull_body
+        case .THROW: title = R.string.minik_swish_tutorial_throw_title; body = R.string.minik_swish_tutorial_throw_body
+        case .FREE_PLAY: title = R.string.minik_swish_tutorial_free_title; body = R.string.minik_swish_tutorial_free_body
         }
+        tutorialTitle.setText(res: title)
+        tutorialBody.setText(res: body)
+        tutorialBodyScroll.scrollTo(0, 0)
 
         tutorialPrevButton.isEnabled =
             tutorialPage > TutorialStep.CHOOSE_ANSWER.ordinal
@@ -1814,10 +2102,12 @@ extension TripleShotGameFragment {
             tutorialNextButton.isEnabled ? 1 : 0.35
         )
 
-        tutorialNextButton.text =
-            tutorialPage >= TutorialStep.FREE_PLAY.ordinal
-                ? "הבא"
-                : "הבא \u{203A}"
+        tutorialNextButton.setText(
+            res: tutorialPage >= TutorialStep.FREE_PLAY.ordinal
+                ? R.string.minik_swish_tutorial_next_plain
+                : R.string.minik_swish_tutorial_next
+        )
+        placeTutorialCard()
     }
 
     /// `(v * resources.displayMetrics.density).roundToInt()`: Int * Float is a Float product, then Math.round.
@@ -1864,6 +2154,7 @@ extension TripleShotGameFragment {
     static let ARG_GAME_TYPE = "game_type"
     static let ARG_MODE = "mode"
     static let ARG_CATEGORIES = "categories"
+    static let ARG_TOPICS = "topics"
     static let ARG_ROOM = "room"
     static let ARG_ROOM_STARTED_AT = "room_started_at"
     static let ARG_BOT_MATCH = "bot_match"
@@ -1890,6 +2181,16 @@ extension TripleShotGameFragment {
     static let BOT_RESPONSE_DELAY_MS: Int64 = 260
     static let HORSE_BOT_THINK_DELAY_MS: Int64 = 620
     static let QUESTION_CARD_WIDTH_PERCENT: Float = 0.90
+    /** Question card width on a wide screen while the tutorial panel stands beside it. */
+    static let WIDE_QUESTION_CARD_WIDTH_PERCENT: Float = 0.56
+    /** How often the docked tutorial panel re-checks the free space while the court's camera moves. */
+    static let TUTORIAL_DOCK_REFRESH_MS: Int64 = 400
+    /** Clear space between the docked tutorial panel and the player, basket, ball path or answer spots. */
+    static let TUTORIAL_DOCK_GAP_DP = 10
+    static let TUTORIAL_MIN_SIDE_WIDTH_DP = 220
+    static let TUTORIAL_MAX_SIDE_WIDTH_DP = 360
+    /** The bottom exit button (52dp tall, 20dp above the bottom edge) plus a little air. */
+    static let EXIT_BUTTON_BAND_DP = 78
     static let HORSE_END_CELEBRATION_MS: Int64 = 2800
     static let HEBREW_ANSWER_LABELS = ["\u{5D0}", "\u{5D1}", "\u{5D2}", "\u{5D3}"]
     static let HORSE_RECENT_QUESTION_MEMORY = 8
@@ -1917,6 +2218,11 @@ extension TripleShotGameFragment {
             config.selectedCategories.elements
                 .kSortedBy { $0.ordinal }
                 .map { $0.name }
+        )
+        // Kotlin `sorted()` (String.compareTo); topic keys are ASCII, where Swift's order is the same.
+        arguments.putStringArrayList(
+            ARG_TOPICS,
+            config.selectedTopicKeys.elements.sorted()
         )
         arguments.putString(
             ARG_ROOM,

@@ -4,6 +4,8 @@ import simd
 // `VERTEX` (lines 311-315) and `FRAGMENT` (lines 316-384), translated statement by statement into the Metal Shading
 // Language (spec 06 sections 4.7, 8 items 5-7 and 9.4). The library is compiled at run time from this string
 // (`MTLDevice.makeLibrary(source:options:)`), like the Splash precedent.
+// Matches Android f5bc7f9: ec35c84 added mode 10 (the "this is me" arrow over the controlled team player) and modes
+// 11 / 12 (the teammates' deep-teal ring and my thicker ring, both with a dark edge).
 //
 // The only intentional changes (marked PORT in the source):
 //  - GL clip z ([-w, w]) is remapped to Metal's [0, w] in the vertex function: `z = (z + w) * 0.5`. The CPU keeps the
@@ -155,6 +157,34 @@ enum TripleShotPremiumShaders {
             float alpha = u.mode == 3 ? (1.0f - smoothstep(0.05f, 1.0f, r))
                 : smoothstep(0.68f, 0.79f, r) * (1.0f - smoothstep(0.86f, 1.0f, r));
             return float4(u.color.rgb * u.color.a * alpha, u.color.a * alpha);
+        }
+        if (u.mode == 10) {
+            // Down-pointing arrow: a coloured triangle inside a dark outline.
+            float2 p = in.uv;
+            float hw = 0.46f * (0.93f - p.y) / 0.85f;
+            float dx = abs(p.x - 0.5f);
+            float outer = smoothstep(0.06f, 0.09f, p.y) * (1.0f - smoothstep(hw - 0.02f, hw + 0.01f, dx)) * step(p.y, 0.95f);
+            float innerHalf = hw - 0.085f;
+            float inner = smoothstep(0.15f, 0.18f, p.y) * (1.0f - smoothstep(innerHalf - 0.02f, innerHalf + 0.01f, dx))
+                * step(p.y, 0.80f);
+            if (outer < 0.01f) {
+                discard_fragment(); // PORT: discard
+                return float4(0.0f);
+            }
+            float3 c = mix(float3(0.02f, 0.05f, 0.07f), u.color.rgb, inner);
+            return float4(c * outer * u.color.a, outer * u.color.a);
+        }
+        if (u.mode == 11 || u.mode == 12) {
+            float2 p = (in.uv - 0.5f) * 2.0f;
+            float r = length(p);
+            // Ring band with a dark edge on both sides; mode 12 (me) is thicker.
+            float inner = u.mode == 12 ? 0.56f : 0.70f;
+            float band = smoothstep(inner, inner + 0.04f, r) * (1.0f - smoothstep(0.91f, 0.95f, r));
+            float shell = smoothstep(inner - 0.08f, inner - 0.04f, r) * (1.0f - smoothstep(0.97f, 1.0f, r));
+            float edge = max(shell - band, 0.0f) * 0.75f;
+            float3 c = u.color.rgb * band + float3(0.02f, 0.04f, 0.06f) * edge;
+            float alpha = (band + edge) * u.color.a;
+            return float4(c * u.color.a, alpha);
         }
         if (u.mode == 6) {
             return u.color;

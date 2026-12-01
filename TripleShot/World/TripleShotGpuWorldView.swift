@@ -3,9 +3,13 @@ import Metal
 import QuartzCore
 import UIKit
 
-// Port of view/TripleShotGpuWorldView.kt (TripleShotGame 6c38131), statement by statement (spec 06 sections 3.5, 4.1-4.4,
+// Port of view/TripleShotGpuWorldView.kt (Android 69f01a4), statement by statement (spec 06 sections 3.5, 4.1-4.4,
 // 4.11, 8 and 9.3): TripleShotSpriteRegion, TripleShotPreparedTexture, TripleShotGpuWorldView and
 // TripleShotWorldHostView. The texture work of `decode` / `prepareActor` lives in TripleShotTextureFactory.swift.
+// Matches Android 69f01a4: bd01803 added the host view's read-only `gameplayScreenBounds()` (TripleShotGameplayBounds
+// of the last framed scene, in px), which the tutorial panel placement reads; a3f8ec2 added the ball sounds of the host
+// view (`ballSound`, `playBallSwish`, `playBallContact`: net, rim, glass and floor through BasketballAudio.contact).
+// Kotlin `protected` members are internal here (the court views in other files call them).
 //
 // GLSurfaceView -> an AView whose layer is a CAMetalLayer (no backing store: SurfaceView sets willNotDraw). Android's
 // GL thread (RENDERMODE_CONTINUOUSLY) becomes an AChoreographer post-traversal handler: it runs on every 60 Hz vsync
@@ -318,6 +322,24 @@ class TripleShotWorldHostView: AFrameLayout {
     }()
     private let loading = AProgressBar()
     func whenWorldReady(action: @escaping () -> Void) { if gpuWorld.isWorldReady() { post(action) } else { readyCallbacks.append(action) } }
+    /**
+     * Where the last frame drew the players, the basket, the ball, the guides and the answer spots (plus room for
+     * the ball's arc above the board), in this view's pixels. Null until the world has been framed. Read-only.
+     */
+    func gameplayScreenBounds() -> ARectF? {
+        guard let scene = worldScene else { return nil }
+        if !gpuWorld.isWorldReady() { return nil }
+        let density = resources.displayMetrics.density
+        let world = gpuWorld
+        let box = TripleShotGameplayBounds.of(
+            scene: scene,
+            project: { p in world.project(p: p) },
+            actorBox: { actor in
+                world.actorBounds(actor: actor).map { ScreenBox($0.left, $0.top, $0.right, $0.bottom) }
+            },
+            markerPadPx: 22 * density, ballPadPx: 12 * density)
+        return box.map { ARectF($0.left, $0.top, $0.right, $0.bottom) }
+    }
     fileprivate let textPaint: APaint = {
         let paint = APaint(APaint.ANTI_ALIAS_FLAG)
         paint.color = AColor.WHITE; paint.textAlign = APaint.Align.CENTER; paint.typeface = ATypeface.DEFAULT_BOLD
@@ -357,6 +379,39 @@ class TripleShotWorldHostView: AFrameLayout {
     func present(_ scene: TripleShotWorldSnapshot) { present(scene: scene) }
 
     override func onDetachedFromWindow() { courtAudio?.close(); courtAudio = nil; super.onDetachedFromWindow() }
+    /** A ball sound at the moment it happens (net, rim, glass, floor), [strength01] = how hard. */
+    func ballSound(kind: BasketballAudio.Contact, strength01: Float) {
+        if !isShown { return }
+        if courtAudio == nil { courtAudio = BasketballAudio() }
+        courtAudio?.contact(kind: kind, strength01: strength01)
+    }
+    /** The net of a basket. */
+    func playBallSwish() { ballSound(kind: BasketballAudio.Contact.SWISH, strength01: 1) }
+    /** A rebound physics contact (game/ReboundPhysics) moving into the surface at [speedMps]; light touches are silent. */
+    func playBallContact(surface: ReboundPhysics.Surface, speedMps: Float) {
+        let floor = surface == ReboundPhysics.Surface.FLOOR
+        if speedMps < (floor ? TripleShotWorldHostView.FLOOR_SOUND_MIN_MPS : TripleShotWorldHostView.BASKET_SOUND_MIN_MPS) {
+            return
+        }
+        let kind: BasketballAudio.Contact
+        switch surface {
+        case .RIM: kind = BasketballAudio.Contact.RIM
+        case .FLOOR: kind = BasketballAudio.Contact.FLOOR
+        default: kind = BasketballAudio.Contact.BOARD
+        }
+        ballSound(kind: kind, strength01: speedMps / (floor ? TripleShotWorldHostView.FLOOR_FULL_SOUND_MPS
+                                                            : TripleShotWorldHostView.BASKET_FULL_SOUND_MPS))
+    }
+    /// Kotlin positional call forms `ballSound(kind, strength01)` / `playBallContact(surface, speedMps)`.
+    func ballSound(_ kind: BasketballAudio.Contact, _ strength01: Float) { ballSound(kind: kind, strength01: strength01) }
+    func playBallContact(_ surface: ReboundPhysics.Surface, _ speedMps: Float) {
+        playBallContact(surface: surface, speedMps: speedMps)
+    }
+    // Kotlin `private companion object`.
+    private static let FLOOR_SOUND_MIN_MPS: Float = 0.8
+    private static let BASKET_SOUND_MIN_MPS: Float = 0.6
+    private static let FLOOR_FULL_SOUND_MPS: Float = 8
+    private static let BASKET_FULL_SOUND_MPS: Float = 6
     override func onInterceptTouchEvent(_ ev: AMotionEvent) -> Bool { return true }
     override func dispatchTouchEvent(_ ev: AMotionEvent) -> Bool {
         return !gpuWorld.isWorldReady() ? true : super.dispatchTouchEvent(ev)

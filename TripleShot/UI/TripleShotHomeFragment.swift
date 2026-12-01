@@ -1,6 +1,6 @@
 import UIKit
 
-/// Port of `ui/TripleShotHomeFragment.kt` (Android 6c38131), statement by statement (spec 18 §3.3, §4.3-§4.11,
+/// Port of `ui/TripleShotHomeFragment.kt` (Android 69f01a4), statement by statement (spec 18 §3.3, §4.3-§4.11,
 /// spec 22 §4.5 for the menu sections).
 ///
 /// The main menu: private player name, topic selection, launches of every mode (free practice, play vs bot, Live rooms,
@@ -20,7 +20,13 @@ import UIKit
 ///
 /// Additions for the parity tests (no behaviour change): the arithmetic of the ball loop is `TripleShotHomeBallMotion`
 /// (the Kotlin locals and frame body, same statements and order), the arithmetic of `placeCharacters()` is
-/// `mayaFrame` / `guestFrame`, and the topic button text is `topicButtonText(selectedCategories:language:)`.
+/// `mayaFrame` / `guestFrame`, and the topic button text is `topicButtonText(names:playableCount:)`.
+///
+/// Topics (Android f5bc7f9): the picker saves QuestionTopic keys ("selected_topics"); on the first run after the update
+/// they are made from the old "selected_categories" subject names (QuestionTopicCatalog.savedSelection), and the subject
+/// names are still written for an older app version installed over this one. Android 22118f6: "every topic" is saved as
+/// its own setting ("selected_topics_all"), so topics added by later versions are chosen too; a choice saved by an older
+/// version is saved again once with it. The home title is two lines since a4b022c (layout: centred, 30sp, 0.92 spacing).
 ///
 /// iOS-only additions. (1) DESIGN 2.8 / 12.3, spec 18 §4.2.6 / §10.1: a guest waiting in a joined Live lobby leaves it on
 /// Android only with the system Back key (`waitingRoomBackCallback`), which iOS does not have. The room panel therefore
@@ -69,9 +75,10 @@ final class TripleShotHomeFragment: AFragment {
 
     private var prefs: ASharedPreferences!
 
-    /// Kotlin `MutableSet<QuestionCategory>` (`mutableSetOf()` / `toMutableSet()`: a LinkedHashSet).
-    private var selectedCategories:
-        KLinkedSet<QuestionCategory> = KLinkedSet()
+    /** Saved picker choice ([QuestionTopic.key]s), including topics whose banks are not packaged yet. */
+    /// (Kotlin `MutableSet<String>`: `mutableSetOf()` / `toMutableSet()`, a LinkedHashSet.)
+    private var selectedTopicKeys:
+        KLinkedSet<String> = KLinkedSet()
 
     /// View id of the iOS-only "Leave room" control of the room panel (no Android counterpart; see the type comment).
     static let IOS_LEAVE_ROOM_BUTTON_ID = "tripleShotHomeIosLeaveRoomButton"
@@ -146,8 +153,8 @@ final class TripleShotHomeFragment: AFragment {
             prefs.getString(TripleShotHomeFragment.KEY_PLAYER_NAME, "")
         )
 
-        selectedCategories =
-            loadSelectedCategories()
+        selectedTopicKeys =
+            loadSelectedTopicKeys()
 
         updateTopicButton()
 
@@ -339,7 +346,7 @@ final class TripleShotHomeFragment: AFragment {
         let saved = section(en: "Results & standings", heb: "תוצאות ודירוגים", expanded: false, color: argbInt(0xffe91e63))
         move(v: homeRequireView(view, R.id.leaderboardButton, AView.self), to: saved, color: argbInt(0xffff5b67))
         let leaderboardButton = homeRequireView(view, R.id.leaderboardButton, TripleShotButton.self)
-        leaderboardButton.inkOverride = AColor.BLACK; leaderboardButton.labelOffsetDp = Float(-0.5)
+        leaderboardButton.inkOverride = AColor.BLACK
         homeRequireView(view, R.id.statsButton, AButton.self).text = he ? "ההתקדמות שלי" : "My progress"
         let advanced = section(en: "Advanced", heb: "מתקדם", expanded: false, color: FamilyMenu.ADVANCED)
         move(v: settings, to: advanced, color: FamilyMenu.ADVANCED)
@@ -473,7 +480,8 @@ final class TripleShotHomeFragment: AFragment {
         homeBallView = ball
 
         let density = resources.displayMetrics.density
-        // floorY, maxX, x, y, vx, vy, bounceCount, lastNs = System.nanoTime(), startedNs = lastNs (Kotlin L410-419).
+        // floorY, maxX, x, y, vx, vy, bounceCount, lastNs = System.nanoTime(), startedNs = lastNs, playedSec = 0f
+        // (Kotlin L414-428).
         var motion = TripleShotHomeBallMotion(
             rootWidth: root.width, rootHeight: root.height, size: size, density: density, nowNs: ASystem.nanoTime()
         )
@@ -601,7 +609,7 @@ final class TripleShotHomeFragment: AFragment {
             validatedName()
         else { return }
 
-        if selectedCategories.isEmpty {
+        if playableTopics().isEmpty {
             AToast.makeText(
                 requireContext(),
                 res: R.string.minik_swish_choose_at_least_one_topic,
@@ -623,8 +631,8 @@ final class TripleShotHomeFragment: AFragment {
                         playerName: name,
                         gameType: gameType,
                         limitMode: limitMode,
-                        selectedCategories:
-                            self.selectedCategories,
+                        selectedCategories: self.playableCategories(),
+                        selectedTopicKeys: self.playableTopicKeys(),
                         playerCharacterId: playerCharacterId,
                         seed: ASystem.currentTimeMillis(),
                         ballLimit: Int(Int32.max),
@@ -655,9 +663,10 @@ final class TripleShotHomeFragment: AFragment {
             // Keep the real-art guard for future roster additions; all current characters have packs.
             canSelectHuman: { TripleShotCharacterVisualCatalog.hasVisuals(characterId: $0.id) },
             canSelectBot: { TripleShotCharacterVisualCatalog.hasVisuals(characterId: $0.id) },
+            initialDefenseLevel: TripleShotDefenseLevelStore.load(requireContext()),
             onStart: { selection in
                 let gameType = selection.gameType
-                if gameType != GameType.ONE_ON_ONE && gameType != GameType.TEAM_MATCH && self.selectedCategories.isEmpty {
+                if gameType != GameType.ONE_ON_ONE && gameType != GameType.TEAM_MATCH && self.playableTopics().isEmpty {
                     AToast.makeText(
                         self.requireContext(),
                         res: R.string.minik_swish_choose_at_least_one_topic,
@@ -680,6 +689,8 @@ final class TripleShotHomeFragment: AFragment {
 
                 self.savePlayerCharacterId(id: resolvedHumanId)
                 self.saveBotCharacterId(id: resolvedBotId)
+                // Remembered for the next setup, the league and the daily journey.
+                TripleShotDefenseLevelStore.save(self.requireContext(), selection.defenseLevel)
 
                 (self.parentFragment as? TripleShotHostFragment)?
                     .startGame(
@@ -690,7 +701,8 @@ final class TripleShotHomeFragment: AFragment {
                                 gameType == GameType.HORSE || gameType == GameType.ONE_ON_ONE || gameType == GameType.TEAM_MATCH
                                 ? GameLimitMode.BALLS_ONLY
                                 : GameLimitMode.TIME_ONLY,
-                            selectedCategories: self.selectedCategories,
+                            selectedCategories: self.playableCategories(),
+                            selectedTopicKeys: self.playableTopicKeys(),
                             botMatch: true,
                             playerCharacterId: resolvedHumanId,
                             botCharacterId: resolvedBotId,
@@ -703,7 +715,8 @@ final class TripleShotHomeFragment: AFragment {
                             ballLimit: Int(Int32.max),
                             timeLimitSeconds:
                                 gameType == GameType.HORSE || gameType == GameType.ONE_ON_ONE || gameType == GameType.TEAM_MATCH ? 0
-                                : TripleShotHomeFragment.SHOOTING_CHALLENGE_SECONDS
+                                : TripleShotHomeFragment.SHOOTING_CHALLENGE_SECONDS,
+                            defenseLevel: selection.defenseLevel
                         )
                     )
             }
@@ -776,82 +789,110 @@ final class TripleShotHomeFragment: AFragment {
     }
 
     private func showTopicPicker() {
-        TripleShotTopicsDialog.show(c: requireContext(), title: getString(R.string.minik_swish_choose_topics), selected: selectedCategories) { pending in
-            self.selectedCategories = pending; self.saveSelectedCategories(); self.updateTopicButton()
+        // `selectedTopicKeys + playableTopicKeys()`: the saved order, then the played topics not in it.
+        var opening = selectedTopicKeys
+        opening.addAll(playableTopicKeys())
+        TripleShotTopicsDialog.show(
+            c: requireContext(),
+            title: getString(R.string.minik_swish_choose_topics),
+            // A saved choice whose topics are not packaged yet opens with what the match would really ask.
+            selected: opening,
+            available: availableTopics()
+        ) { pending in
+            self.selectedTopicKeys = pending
+            self.saveSelectedTopics()
+            self.updateTopicButton()
         }
     }
 
+    /** Topics whose banks are packaged, in display order. */
+    private func availableTopics() -> [QuestionTopic] {
+        return TripleShotQuestionRepository.availableTopics(context: requireContext())
+    }
+
+    /** What a match asks now: the selected topics that are packaged (see [QuestionTopicCatalog.playable]). */
+    private func playableTopics() -> [QuestionTopic] {
+        let packaged = Set(availableTopics())
+        return QuestionTopicCatalog.playable(
+            QuestionTopicCatalog.resolve(selectedTopicKeys, [QuestionCategory]())
+        ) { packaged.contains($0) }
+    }
+
+    private func playableTopicKeys() -> KLinkedSet<String> {
+        return KLinkedSet(playableTopics().map { $0.key })
+    }
+
+    /** Parent subjects of the played topics: stats, bots, HORSE and old online clients use these. */
+    private func playableCategories() -> KLinkedSet<QuestionCategory> {
+        return QuestionTopicCatalog.subjectsOf(playableTopics())
+    }
+
+    /** "Topics: all", "Topics: Java • Python", "Java, Python +3"... kept short enough for the button. */
     private func updateTopicButton() {
-        let language =
-            currentLanguageCode()
+        let names =
+            QuestionTopicCatalog.summaryNames(playableTopicKeys(), availableTopics(), currentLanguageCode())
 
         topicButton.text =
-            TripleShotHomeFragment.topicButtonText(
-                selectedCategories: selectedCategories,
-                language: language
-            )
+            TripleShotHomeFragment.topicButtonText(names: names, playableCount: playableTopicKeys().count)
     }
 
-    /// The `when` of updateTopicButton (Kotlin L939-963) for a selection and a language code: all topics ->
-    /// "Topics: all"; one or two -> the prefix, a space and their labels in ordinal order joined by " • "; more -> the
-    /// `minik_swish_topics_count` plural. (`getString` / `resources.getQuantityString` of the fragment are the app's
-    /// string tables.)
-    static func topicButtonText(selectedCategories: KLinkedSet<QuestionCategory>, language: String) -> String {
-        let all =
-            KLinkedSet(QuestionCategory.allCases)
-
-        if selectedCategories == all {
-            return AResources.getString(
-                R.string.minik_swish_topics_all
-            )
-        } else if selectedCategories.count <= 2 {
-            return AResources.getString(
-                R.string.minik_swish_topics_prefix
-            ) +
-                " " +
-                selectedCategories.elements
-                    .kSortedBy { $0.ordinal }
-                    .map {
-                        $0.labelFor(languageCode: language)
-                    }
-                    .joined(separator: " \u{2022} ")
-        } else {
-            return AContextResources.shared.getQuantityString(
-                R.plurals.minik_swish_topics_count,
-                selectedCategories.count,
-                selectedCategories.count
-            )
+    /// The text of updateTopicButton (Kotlin L938-957) for the summary names (nil = every available topic) and the
+    /// number of played topics: the first candidate of at most TOPIC_BUTTON_MAX_CHARS UTF-16 units among "<prefix>
+    /// <names joined by " • ">" (two names or fewer), "<a>, <b> +<n>" (more than two), "<a> +<n>" (more than one) and
+    /// the single name, else the `minik_swish_topics_count` plural. (The fragment's `getString` /
+    /// `resources.getQuantityString` are the app's string tables.)
+    static func topicButtonText(names: [String]?, playableCount: Int) -> String {
+        guard let names = names else {
+            return AResources.getString(R.string.minik_swish_topics_all)
         }
+        let prefix = AResources.getString(R.string.minik_swish_topics_prefix)
+        // Kotlin `listOfNotNull(...)`, in this order.
+        var candidates: [String] = []
+        if names.count <= 2 { candidates.append("\(prefix) " + names.joined(separator: " \u{2022} ")) }
+        if names.count > 2 {
+            candidates.append(AResources.getString(R.string.minik_swish_topics_two_more, names[0], names[1], names.count - 2))
+        }
+        if names.count > 1 {
+            candidates.append(AResources.getString(R.string.minik_swish_topics_one_more, names[0], names.count - 1))
+        }
+        if names.count == 1 { candidates.append(names[0]) }
+        if let fitting = candidates.first(where: { $0.length <= TripleShotHomeFragment.TOPIC_BUTTON_MAX_CHARS }) {
+            return fitting
+        }
+        return AContextResources.shared.getQuantityString(R.plurals.minik_swish_topics_count, playableCount, playableCount)
     }
 
-    private func loadSelectedCategories() ->
-        KLinkedSet<QuestionCategory> {
-
-        let saved =
-            prefs.getStringSet(
-                TripleShotHomeFragment.KEY_SELECTED_CATEGORIES,
-                nil
-            )
-
-        guard let saved, !saved.isEmpty else {
-            return KLinkedSet(QuestionCategory.allCases)
+    /**
+     * Reads "selected_topics" and "selected_topics_all" (every topic, also those added later). A choice saved by an
+     * older version is saved again once, with "selected_topics_all"; before "selected_topics" existed it is made
+     * from "selected_categories".
+     */
+    private func loadSelectedTopicKeys() -> KLinkedSet<String> {
+        // `if (prefs.contains(key)) prefs.getStringSet(key, null)?.toSet() else null`
+        func saved(_ key: String) -> [String]? {
+            return prefs.contains(key) ? prefs.getStringSet(key, nil) : nil
         }
 
-        // `runCatching { QuestionCategory.valueOf(name) }.getOrNull()`: unknown names are dropped.
-        let parsed =
-            KLinkedSet(saved.compactMap { name in
-                QuestionCategory.named(name)
-            })
-
-        return parsed.isEmpty ? KLinkedSet(QuestionCategory.allCases) : parsed
+        let savedTopics = saved(TripleShotHomeFragment.KEY_SELECTED_TOPICS)
+        let savedAll: Bool? = prefs.contains(TripleShotHomeFragment.KEY_ALL_TOPICS)
+            ? prefs.getBoolean(TripleShotHomeFragment.KEY_ALL_TOPICS, false) : nil
+        let keys = QuestionTopicCatalog.savedSelection(savedTopics, saved(TripleShotHomeFragment.KEY_SELECTED_CATEGORIES), savedAll)
+        if savedTopics == nil || savedAll == nil {
+            selectedTopicKeys = keys
+            saveSelectedTopics()
+        }
+        return keys
     }
 
-    private func saveSelectedCategories() {
+    private func saveSelectedTopics() {
+        let topics = QuestionTopicCatalog.resolve(selectedTopicKeys, [QuestionCategory]())
         prefs.edit()
+            .putStringSet(TripleShotHomeFragment.KEY_SELECTED_TOPICS, selectedTopicKeys.elements)
+            .putBoolean(TripleShotHomeFragment.KEY_ALL_TOPICS, QuestionTopicCatalog.choosesAll(selectedTopicKeys, availableTopics()))
+            // Still written so that an older app version installed over this one keeps the choice.
             .putStringSet(
                 TripleShotHomeFragment.KEY_SELECTED_CATEGORIES,
-                selectedCategories
-                    .map { $0.name }
+                QuestionTopicCatalog.subjectsOf(topics).map { $0.name }
             )
             .apply()
     }
@@ -865,7 +906,7 @@ final class TripleShotHomeFragment: AFragment {
     }
     private func openLiveSetupWithNickname(name: String) {
 
-        if selectedCategories.isEmpty {
+        if playableTopics().isEmpty {
             AToast.makeText(
                 requireContext(),
                 res: R.string.minik_swish_choose_at_least_one_topic,
@@ -877,7 +918,8 @@ final class TripleShotHomeFragment: AFragment {
 
         (parentFragment as? TripleShotHostFragment)?.showLiveSetup(
             playerName: name,
-            selectedCategories: selectedCategories,
+            selectedCategories: playableCategories(),
+            selectedTopicKeys: playableTopicKeys(),
             playerCharacterId: loadPlayerCharacterId()
         )
     }
@@ -1003,13 +1045,7 @@ final class TripleShotHomeFragment: AFragment {
                         self.validatedName()
                             ?? self.getString(R.string.triple_shot_live_setup_player_fallback)
 
-                    let parsedCategories =
-                        KLinkedSet(
-                            meta.categories
-                                .compactMap { categoryName in
-                                    QuestionCategory.named(categoryName)
-                                }
-                        )
+                    let roomTopics = QuestionTopicCatalog.selectionOf(meta.topics, meta.categories)
 
                     (self.parentFragment as? TripleShotHostFragment)?
                         .startGame(
@@ -1023,8 +1059,8 @@ final class TripleShotHomeFragment: AFragment {
                                         ?? GameType.SHOOTING_CHALLENGE) == GameType.HORSE
                                     ? GameLimitMode.BALLS_ONLY
                                     : GameLimitMode.TIME_ONLY,
-                                selectedCategories:
-                                    parsedCategories.isEmpty ? KLinkedSet(QuestionCategory.allCases) : parsedCategories,
+                                selectedCategories: roomTopics.categories,
+                                selectedTopicKeys: roomTopics.keys,
                                 roomId: code,
                                 roomStartedAtMs: meta.startedAt,
                                 playerCharacterId: self.loadPlayerCharacterId(),
@@ -1368,6 +1404,17 @@ final class TripleShotHomeFragment: AFragment {
     private static let KEY_SELECTED_CATEGORIES =
         "selected_categories"
 
+    private static let KEY_SELECTED_TOPICS =
+        "selected_topics"
+
+    /** True when the player chose every topic, so topics added by later versions are chosen too. */
+    private static let KEY_ALL_TOPICS =
+        "selected_topics_all"
+
+    /** About two lines of the 14sp topic button on a narrow phone. */
+    static let TOPIC_BUTTON_MAX_CHARS =
+        34
+
     private static let KEY_PLAYER_CHARACTER =
         "player_character"
 
@@ -1440,9 +1487,11 @@ final class TripleShotHomeFragment: AFragment {
 // MARK: - The one-shot home ball (Kotlin L409-475)
 
 /// The state of installAndStartHomeBall: the Kotlin locals (`floorY`, `maxX`, `x`, `y`, `vx`, `vy`, `bounceCount`,
-/// `lastNs`, `startedNs`, L410-419) and the body of its frame Runnable (L428-475), with the same Float statements in the
-/// same order, as a value type so the parity tests can drive it with a fixed clock (JVM golden vectors in HomeTests;
-/// spec 18 §4.4.10). Units are Android px: the speeds and thresholds are multiplied by the density as on Android.
+/// `lastNs`, `startedNs`, `playedSec`, L414-428) and the body of its frame Runnable (L437-520), with the same Float
+/// statements in the same order, as a value type so the parity tests can drive it with a fixed clock (golden vectors in
+/// HomeTests; spec 18 §4.4.10). Units are Android px: the speeds and thresholds are multiplied by the density as on
+/// Android. Android f5bc7f9: the bounce runs on its own clock (`playedSec`, the sum of the clamped frame steps), so a
+/// slow phone sees the whole bounce, only slower; the old 7 s wall-clock stop froze the ball mid-air there.
 struct TripleShotHomeBallMotion {
     let size: Int
     let density: Float
@@ -1455,6 +1504,8 @@ struct TripleShotHomeBallMotion {
     var bounceCount: Int
     var lastNs: Int64
     let startedNs: Int64
+    /// Kotlin `var playedSec = 0f`: the sum of the frame steps.
+    var playedSec: Float
 
     /// What one frame writes to the views (Kotlin L463-475).
     struct Step: Equatable {
@@ -1463,9 +1514,12 @@ struct TripleShotHomeBallMotion {
         var y: Float
         /// `ball.rotation += (vx * dt / size) * 105f` (degrees), nil when `size <= 0` (Kotlin `if (size > 0)`).
         var rotationDelta: Float?
-        /// `homeMayaView?.alpha = 1f - .75f * (elapsedSec / 5f).coerceIn(0f, 1f)`.
+        /// `homeMayaView?.alpha = 1f - .75f * (playedSec / 5f).coerceIn(0f, 1f)`; .25f when the loop ends with the
+        /// ball in the air.
         var mayaAlpha: Float
-        /// `(!settled || elapsedSec < 5f) && elapsedSec < 7.0f`: `root.postOnAnimation(this)`.
+        /// `(!settled || playedSec < 5f) && playedSec < 9f && wallSec < 20f`: `root.postOnAnimation(this)`. Otherwise a
+        /// ball still above the floor is put on it (`y = floorY; ball.y = y; homeMayaView?.alpha = .25f`): `y` is then
+        /// the floor.
         var postAgain: Bool
     }
 
@@ -1486,6 +1540,7 @@ struct TripleShotHomeBallMotion {
         bounceCount = 0
         lastNs = nowNs
         startedNs = nowNs
+        playedSec = 0
     }
 
     /// The frame Runnable's body after its `isAdded` / parent guard (Kotlin L429-475).
@@ -1493,6 +1548,7 @@ struct TripleShotHomeBallMotion {
         let dt = ((now - lastNs).toFloat() / Float(1_000_000_000))
             .coerceIn(0.001, 0.032)
         lastNs = now
+        playedSec += dt
 
         // Approximate real-world gravity in screen space. The restitution slowly drops,
         // so each bounce is visibly lower than the previous one.
@@ -1525,16 +1581,23 @@ struct TripleShotHomeBallMotion {
 
         let rotationDelta: Float? = size > 0 ? (vx * dt / Float(size)) * Float(105) : nil
 
-        let elapsedSec = (now - startedNs).toFloat() / Float(1_000_000_000)
-        let mayaAlpha = Float(1) - Float(0.75) * (elapsedSec / Float(5)).coerceIn(0, 1)
+        var mayaAlpha = Float(1) - Float(0.75) * (playedSec / Float(5)).coerceIn(0, 1)
         let settled = y >= floorY - Float(0.5) && vy == 0 && abs(vx) < Float(18) * density
+        let wallSec = (now - startedNs).toFloat() / Float(1_000_000_000)
+
+        let postAgain = (!settled || playedSec < 5) && playedSec < 9 && wallSec < 20
+        if !postAgain && y < floorY {
+            // A very slow device ran out of time: the ball ends resting on the floor, never in the air.
+            y = floorY
+            mayaAlpha = 0.25
+        }
 
         return Step(
             x: x,
             y: y,
             rotationDelta: rotationDelta,
             mayaAlpha: mayaAlpha,
-            postAgain: (!settled || elapsedSec < 5) && elapsedSec < Float(7.0)
+            postAgain: postAgain
         )
     }
 }
@@ -1642,12 +1705,15 @@ enum TripleShotHomeLayout {
         header.setPaddingRelative(px(20), px(34), px(20), px(8))
 
         //   <com.appsbybros.minik.swish.ui.OutlinedTitleView @+id/homeTitle wrap x wrap @string/triple_shot_title
-        //    textColor @color/triple_shot_ink 32sp bold>
+        //    gravity center lineSpacingMultiplier 0.92 textColor @color/triple_shot_ink 30sp bold>
+        //   (Android a4b022c: the two-line title "BASKETBALL / SHOOT & LEARN", centred, 32sp -> 30sp.)
         let title = OutlinedTitleView()
         title.viewId = R.id.homeTitle
         title.setText(res: R.string.triple_shot_title)
+        title.gravity = AGravity.CENTER
+        title.setLineSpacing(0, 0.92)
         title.setTextColor(R.color.triple_shot_ink)
-        title.applyXmlTextSize(32)
+        title.applyXmlTextSize(30)
         bold(title)
         header.addView(title, ALinearLayout.LayoutParams(WRAP, WRAP))
 

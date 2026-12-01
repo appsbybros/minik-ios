@@ -1,17 +1,19 @@
 import Foundation
 
-/// Port of `ui/TripleShotGameFragment.kt` (Android 6c38131), part 1: Kotlin lines 1-1949 (DESIGN 2.9).
+/// Port of `ui/TripleShotGameFragment.kt` (Android f5bc7f9), part 1: Kotlin lines 1-1951 (DESIGN 2.9).
 ///
-/// This file declares the class, ALL stored properties of the whole Kotlin class (L66-209), every override of the
+/// This file declares the class, ALL stored properties of the whole Kotlin class (L87-228 and the tutorial
+/// placement state of L2789-2806), every override of the
 /// whole Kotlin file (DESIGN 2.10: `onDestroyView` forwards to `onDestroyView_impl` of part 2) and translates, in
-/// Kotlin order, every member of L211-1948: config from the arguments, insets, court / sensor wiring, court touch
+/// Kotlin order, every member of L230-1951: config from the arguments, insets, court / sensor wiring, court touch
 /// routing, the question / answer flow, the sensor listener, knowledge recording, `performShot`, the Live HORSE
 /// dispatcher and the local HORSE turn loop up to the bot's choices. It also builds the view tree of
 /// `res/layout/fragment_triple_shot_game.xml` in code (`TripleShotGameLayout`, registered for
 /// `R.layout.fragment_triple_shot_game`), with the same ids, attributes and params as the XML.
 ///
-/// Part 2 (Kotlin L1950-3886, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
-/// nested `TutorialStep` (Kotlin L58-64) and the companion constants and `newInstance` as statics.
+/// Part 2 (Kotlin L1952-4111, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
+/// nested `TutorialStep` (Kotlin L60-66), `LiveTurnEvent` (L73-85) and `TutorialFit` (L2801), and the companion
+/// constants and `newInstance` as statics.
 ///
 /// Members are `internal` (Kotlin `private` inside a class split over several files, DESIGN 2.1). Argument labels are
 /// the Kotlin parameter names (DESIGN 2.1). Units are Android pixels (DESIGN 2.5). Closures kept by views, the
@@ -111,8 +113,9 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
     var answerStrip: ALinearLayout!
 
     var tutorialHelpButton: AButton!
-    var tutorialCard: AView!
+    var tutorialCard: TutorialPanelCard!
     var tutorialTitle: ATextView!
+    var tutorialBodyScroll: AView!
     var tutorialBody: ATextView!
     var tutorialPrevButton: AButton!
     var tutorialNextButton: AButton!
@@ -120,6 +123,30 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
 
     var opponentsScroll: AHorizontalScrollView!
     var opponentsContainer: ALinearLayout!
+
+    // Tutorial panel placement state (declared by Kotlin before placeTutorialCard, f5bc7f9 L2789-2806).
+
+    /** Whether [placeTutorialCard] last put the panel beside the question card. */
+    var tutorialPlacedWide = false
+
+    /** The question card is up; false while it is faded out for aiming and the shot. */
+    var questionUiShown = false
+
+    /** Edge the panel is docked to while the player aims and shoots; null while a question is shown. */
+    var tutorialDockEdge: TutorialPanelPlacement.Edge? = nil
+
+    /** Constraints [placeTutorialCard] last applied, so an unchanged placement does not lay the screen out again. */
+    /// (Kotlin `List<Int>` of view ids and pixels; AndroidKit view ids are strings, so the pixels are kept as text.)
+    var tutorialAppliedPlacement: [String]? = nil
+
+    /// Kotlin `HashMap<String, TutorialFit>` (part 2 declares `TutorialFit`).
+    var tutorialFitCache: [String: TutorialFit] = [:]
+
+    /** While docked, the court's camera keeps following the player and the ball, so the free space is re-checked. */
+    lazy var tutorialDockRefresh: ARunnable = ARunnable { [weak self] in
+        guard let self else { return }
+        if self.isAdded && self.view != nil { self.placeTutorialCard() }
+    }
 
     var resultOverlay: AView!
     var resultScoreText: ATextView!
@@ -230,17 +257,12 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             }
         let gameType = parsedGameType ?? defaultGameType
 
-        var selectedCategories =
-            KLinkedSet(
-                (requireArguments()
-                    .getStringArrayList(TripleShotGameFragment.ARG_CATEGORIES) ?? [])
-                    .compactMap { name in
-                        QuestionCategory.named(name)
-                    }
+        // Topic keys win; arguments from before topics existed carry only subjects; nothing means every topic.
+        let selection =
+            QuestionTopicCatalog.selectionOf(
+                requireArguments().getStringArrayList(TripleShotGameFragment.ARG_TOPICS),
+                requireArguments().getStringArrayList(TripleShotGameFragment.ARG_CATEGORIES)
             )
-        if selectedCategories.isEmpty {
-            selectedCategories = KLinkedSet(QuestionCategory.allCases)
-        }
 
         let playerNameArg = requireArguments().getString(TripleShotGameFragment.ARG_NAME) ?? ""
         let playerCharacterArg = requireArguments().getString(TripleShotGameFragment.ARG_PLAYER_CHARACTER) ?? ""
@@ -250,7 +272,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 playerNameArg.kotlinIsBlank ? "Player" : playerNameArg,
             gameType: gameType,
             limitMode: mode,
-            selectedCategories: selectedCategories,
+            selectedCategories: selection.categories,
+            selectedTopicKeys: selection.keys,
             roomId: requireArguments().getString(TripleShotGameFragment.ARG_ROOM),
             roomStartedAtMs: requireArguments().getLong(TripleShotGameFragment.ARG_ROOM_STARTED_AT, 0),
             botMatch: requireArguments().getBoolean(TripleShotGameFragment.ARG_BOT_MATCH, false),
@@ -279,9 +302,9 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         )
 
         questions =
-            TripleShotQuestionRepository.shuffled(
+            TripleShotQuestionRepository.shuffledTopics(
                 seed: config.seed,
-                categories: config.selectedCategories
+                topics: config.selectedTopics
             )
 
         secondsLeft = config.timeLimitSeconds
@@ -374,9 +397,16 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         tutorialHelpButton =
             TripleShotGameFragment.game1RequireView(view, R.id.tutorialHelpButton, AButton.self)
         tutorialCard =
-            TripleShotGameFragment.game1RequireView(view, R.id.tutorialCard, AView.self)
+            TripleShotGameFragment.game1RequireView(view, R.id.tutorialCard, TutorialPanelCard.self)
+        // A new view starts from the layout's own constraints.
+        tutorialAppliedPlacement = nil
+        tutorialFitCache.removeAll()
+        tutorialDockEdge = nil
+        questionUiShown = false
         tutorialTitle =
             TripleShotGameFragment.game1RequireView(view, R.id.tutorialTitle, ATextView.self)
+        tutorialBodyScroll =
+            TripleShotGameFragment.game1RequireView(view, R.id.tutorialBodyScroll, AView.self)
         tutorialBody =
             TripleShotGameFragment.game1RequireView(view, R.id.tutorialBody, ATextView.self)
         tutorialPrevButton =
@@ -385,6 +415,22 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             TripleShotGameFragment.game1RequireView(view, R.id.tutorialNextButton, AButton.self)
         tutorialDismissButton =
             TripleShotGameFragment.game1RequireView(view, R.id.tutorialDismissButton, AButton.self)
+        // Turning a large screen (orientation requests are ignored there) or resizing the window changes where the
+        // panel fits; so does the question card growing or shrinking (feedback text, answer review, a new question).
+        view.addOnLayoutChangeListener(AOnLayoutChangeListener { [weak self, weak view] _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom in
+            guard let self, let view else { return }
+            let resized = right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop
+            let besideQuestion = self.isWideGameLayout() && self.isQuestionUiShown()
+            if self.tutorialCard.visibility == AView.VISIBLE && (resized || besideQuestion != self.tutorialPlacedWide) {
+                view.post { [weak self] in self?.placeTutorialCard() }
+            }
+        })
+        questionCard.addOnLayoutChangeListener(AOnLayoutChangeListener { [weak self, weak view] _, left, _, right, bottom, oldLeft, _, oldRight, oldBottom in
+            guard let self, let view else { return }
+            if self.tutorialCard.visibility == AView.VISIBLE && (bottom != oldBottom || left != oldLeft || right != oldRight) {
+                view.post { [weak self] in self?.placeTutorialCard() }
+            }
+        })
 
         opponentsScroll =
             TripleShotGameFragment.game1RequireView(view, R.id.opponentsScroll, AHorizontalScrollView.self)
@@ -722,7 +768,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 TripleShotGameFragment.game1ConfigurationLanguage(resources)
             )
         questionText.text = readableQuestion(prompt: q.prompt)
-        questionText.textSize = questionTextSizeFor(length: q.prompt.length)
+        questionText.textSize = questionTextSizeFor(length: visibleLength(text: q.prompt))
         questionText.background = questionReadableBackground()
         if let outlined = questionText as? OutlinedTextView {
             outlined.setOutlineColor(color: AColor.rgb(18, 35, 48))
@@ -766,7 +812,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             tv.maxLines = 3
             tv.ellipsize = ATextUtils.TruncateAt.END
             tv.text = answerDisplayText(index: index, text: option.text)
-            tv.textSize = answerTextSizeFor(length: option.text.length, answerCount: q.answers.count)
+            tv.textSize = answerTextSizeFor(length: visibleLength(text: option.text), answerCount: q.answers.count)
             tv.textDirection = AView.TEXT_DIRECTION_LOCALE
 
             // A translucent warm card does the heavy readability work. A very thin
@@ -978,13 +1024,13 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
 
         if fallbackSensors {
             var missingParts: [String] = []
-            if !hasRotation { missingParts.append("rotation") }
-            if !hasGyro { missingParts.append("gyroscope") }
+            if !hasRotation { missingParts.append(getString(R.string.minik_swish_sensor_rotation)) }
+            if !hasGyro { missingParts.append(getString(R.string.minik_swish_sensor_gyroscope)) }
             let missing = missingParts.joined(separator: " + ")
 
             AToast.makeText(
                 requireContext(),
-                "חסר חיישן \(missing) \u{2014} אפשר לשחק באופן מלא עם גרירה ו-Swipe על המגרש.",
+                getString(R.string.minik_swish_sensor_missing, missing),
                 AToast.LENGTH_LONG
             ).show()
         }
@@ -1297,7 +1343,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             questionText.text =
                 if state.phase == LiveHorseState.PHASE_SETTING {
                     liveHorseText(
-                        hebrew: "\(currentName) בוחר נושא ומיקום לחיוב\u{2026}",
+                        hebrew: "התור של \(currentName) לבחור נושא ומיקום לחיוב\u{2026}",
                         english: "\(currentName) is choosing a topic and shot location\u{2026}"
                     )
                 } else {
@@ -1558,6 +1604,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         answerStrip.visibility = AView.GONE
         feedbackText.visibility = AView.GONE
         courtView.startLiveHorseCelebration(humanWon: state.winnerUid == myUid)
+        // Every game ends with its result sound and clapping (owner, 2026-11-30); live HORSE had none.
+        if let a = activity { BasketballSoundscape.result(activity: a, won: state.winnerUid == myUid, challenge: true) }
         restoreUiLayering()
         topHud.bringToFront()
 
@@ -1738,7 +1786,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
 
     func horseAvailableCategories() -> [QuestionCategory] {
         (config.selectedCategories.isEmpty
-            ? Array(QuestionCategory.allCases)
+            ? QuestionTopicCatalog.pickerSubjects
             : config.selectedCategories.elements)
             .kSortedBy { $0.ordinal }
     }
@@ -2261,10 +2309,15 @@ enum TripleShotGameLayout {
         root.addView(opponentsScroll, opponentsScrollParams)
 
         // Tutorial intentionally remains a real translucent card: it is temporary teaching UI.
-        // <MaterialCardView @+id/tutorialCard 0dp x wrap marginStart/End 14dp gone cardBackgroundColor #CCFFFFFF
-        //  cardCornerRadius 18dp cardElevation 4dp four parent edges vertical_bias 0.43 width_max 620dp
-        //  strokeColor #AA32BFA8 strokeWidth 2dp>
-        let tutorialCard = ACardView()
+        // placeTutorialCard() decides where it stands. While a question is shown it sits under the question card
+        // (beside it on a wide screen) and never covers the question or its answers. While the player aims and
+        // shoots it docks in the free space the court view reports, away from the player, the basket, the ball's
+        // path and the answer spots. The card is as tall as its page up to a cap set from that space; past the cap
+        // only the body text scrolls, so the title and the buttons are never cut off.
+        // <TutorialPanelCard @+id/tutorialCard 0dp x wrap marginStart/End 14dp marginTop/Bottom 8dp gone
+        //  cardBackgroundColor #CCFFFFFF cardCornerRadius 18dp cardElevation 4dp bottom/end/start to parent,
+        //  top to bottom of questionCard, vertical_bias 0 width_max 620dp strokeColor #AA32BFA8 strokeWidth 2dp>
+        let tutorialCard = TutorialPanelCard()
         tutorialCard.viewId = R.id.tutorialCard
         tutorialCard.visibility = AView.GONE
         tutorialCard.setCardBackgroundColor(AColor.parseColor("#CCFFFFFF"))
@@ -2274,12 +2327,14 @@ enum TripleShotGameLayout {
         tutorialCard.strokeWidth = px(2)
         let tutorialCardParams = AConstraintLayout.LayoutParams(0, WRAP)
         tutorialCardParams.marginStart = px(14)
+        tutorialCardParams.topMargin = px(8)
         tutorialCardParams.marginEnd = px(14)
+        tutorialCardParams.bottomMargin = px(8)
         tutorialCardParams.bottomToBottom = PARENT
         tutorialCardParams.endToEnd = PARENT
         tutorialCardParams.startToStart = PARENT
-        tutorialCardParams.topToTop = PARENT
-        tutorialCardParams.verticalBias = 0.43
+        tutorialCardParams.topToBottom = R.id.questionCard
+        tutorialCardParams.verticalBias = 0
         tutorialCardParams.matchConstraintMaxWidth = px(620)
 
         //   <LinearLayout match x wrap vertical paddingStart 14 paddingTop 9 paddingEnd 14 paddingBottom 8>
@@ -2297,18 +2352,29 @@ enum TripleShotGameLayout {
         tutorialTitle.layoutParams = ALinearLayout.LayoutParams(MATCH, WRAP)
         tutorialColumn.addView(tutorialTitle)
 
-        //     <TextView @+id/tutorialBody match x wrap marginTop 4dp gravity center lineSpacingExtra 2dp
-        //      @color/triple_shot_ink 14sp>
+        //     Takes the height left under the panel's cap; the text scrolls when that is short.
+        //     <ScrollView @+id/tutorialBodyScroll match x 0dp marginTop 4dp weight 1 fadingEdgeLength 18dp
+        //      fillViewport false requiresFadingEdge vertical scrollbars vertical>
+        let tutorialBodyScroll = AFadingEdgeScrollView()
+        tutorialBodyScroll.viewId = R.id.tutorialBodyScroll
+        tutorialBodyScroll.fadingEdgeLengthPx = px(18)
+        tutorialBodyScroll.isFillViewport = false
+        tutorialBodyScroll.isVerticalScrollBarEnabled = true
+        let tutorialBodyScrollParams = ALinearLayout.LayoutParams(MATCH, 0, 1)
+        tutorialBodyScrollParams.topMargin = px(4)
+        tutorialBodyScroll.layoutParams = tutorialBodyScrollParams
+        tutorialColumn.addView(tutorialBodyScroll)
+
+        //       <TextView @+id/tutorialBody match x wrap gravity center lineSpacingExtra 2dp
+        //        @color/triple_shot_ink 14sp>
         let tutorialBody = ATextView()
         tutorialBody.viewId = R.id.tutorialBody
         tutorialBody.gravity = AGravity.CENTER
         tutorialBody.setLineSpacing(Float(px(2)), 1)
         tutorialBody.setTextColor(R.color.triple_shot_ink)
         tutorialBody.applyXmlTextSize(14)
-        let tutorialBodyParams = ALinearLayout.LayoutParams(MATCH, WRAP)
-        tutorialBodyParams.topMargin = px(4)
-        tutorialBody.layoutParams = tutorialBodyParams
-        tutorialColumn.addView(tutorialBody)
+        tutorialBody.layoutParams = AFrameLayout.LayoutParams(MATCH, WRAP)
+        tutorialBodyScroll.addView(tutorialBody)
 
         //     <LinearLayout match x 40dp marginTop 4dp gravity center horizontal>
         let tutorialButtons = ALinearLayout()

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="psy_english_001" level="1">
+    <prompt lang="he">השלימו: The road was wet and ___, so we drove slowly</prompt>
+    <answer correct="false">empty</answer>
+    <answer correct="false">bright</answer>
+    <answer correct="false">familiar</answer>
+    <answer correct="true">slippery</answer>
+    <explanation lang="he">כביש רטוב וחלק (slippery) מחייב לנסוע לאט. שאר המילים לא מסבירות את הנסיעה האיטית.</explanation>
+  </question>
+  <question id="psy_english_002" level="1">
+    <prompt lang="he">השלימו: Dan was so ___ that he fell asleep in class</prompt>
+    <answer correct="false">hungry</answer>
+    <answer correct="true">tired</answer>
+    <answer correct="false">angry</answer>
+    <answer correct="false">happy</answer>
+    <explanation lang="he">עייפות (tired) היא הסיבה ההגיונית להירדם בשיעור.</explanation>
+  </question>
+  <question id="psy_english_003" level="1">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Tom is older than Ben."</prompt>
+    <answer correct="false">Tom and Ben are the same age</answer>
+    <answer correct="false">Ben is taller than Tom</answer>
+    <answer correct="true">Ben is younger than Tom</answer>
+    <answer correct="false">Tom is younger than Ben</answer>
+    <explanation lang="he">אם טום מבוגר מבן, אז בן צעיר מטום.</explanation>
+  </question>
+  <question id="psy_english_004" level="1">
+    <prompt lang="he">השלימו: The museum is ___ on Mondays, so we can't visit then</prompt>
+    <answer correct="false">open</answer>
+    <answer correct="false">free</answer>
+    <answer correct="true">closed</answer>
+    <answer correct="false">new</answer>
+    <explanation lang="he">אי אפשר לבקר כי המוזיאון סגור (closed) בימי שני.</explanation>
+  </question>
+  <question id="psy_english_005" level="1">
+    <prompt lang="he">השלימו: She ___ the test because she studied hard</prompt>
+    <answer correct="false">failed</answer>
+    <answer correct="true">passed</answer>
+    <answer correct="false">missed</answer>
+    <answer correct="false">forgot</answer>
+    <explanation lang="he">למידה קשה מובילה להצלחה: היא עברה (passed) את המבחן.</explanation>
+  </question>
+  <question id="psy_english_006" level="1">
+    <prompt lang="he">קראו: "Children under 12 must be with an adult." למי מותר להגיע לבד?</prompt>
+    <answer correct="false">A child of 8</answer>
+    <answer correct="false">A child of 11</answer>
+    <answer correct="false">A child of 10</answer>
+    <answer correct="true">A teen of 15</answer>
+    <explanation lang="he">רק ילדים מתחת לגיל 12 צריכים מבוגר, ולכן רק בן או בת 15 יכולים להגיע לבד.</explanation>
+  </question>
+  <question id="psy_english_007" level="1">
+    <prompt lang="he">השלימו: It was very ___ outside, so I wore a coat</prompt>
+    <answer correct="false">hot</answer>
+    <answer correct="false">sunny</answer>
+    <answer correct="true">cold</answer>
+    <answer correct="false">dry</answer>
+    <explanation lang="he">לובשים מעיל כשקר (cold) בחוץ.</explanation>
+  </question>
+  <question id="psy_english_008" level="1">
+    <prompt lang="he">השלימו: He spoke so ___ that nobody could hear him</prompt>
+    <answer correct="false">loudly</answer>
+    <answer correct="false">clearly</answer>
+    <answer correct="false">angrily</answer>
+    <answer correct="true">quietly</answer>
+    <explanation lang="he">אם איש לא שמע אותו, הוא דיבר בשקט (quietly).</explanation>
+  </question>
+  <question id="psy_english_009" level="1">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "I have never been to Paris."</prompt>
+    <answer correct="false">I went to Paris last year</answer>
+    <answer correct="false">I live in Paris</answer>
+    <answer correct="false">I want to visit Paris</answer>
+    <answer correct="true">I have not visited Paris</answer>
+    <explanation lang="he">never been to פירושו מעולם לא ביקרתי, כלומר I have not visited Paris.</explanation>
+  </question>
+  <question id="psy_english_010" level="1">
+    <prompt lang="he">השלימו: The shop was ___, so we had to wait in a long line</prompt>
+    <answer correct="true">crowded</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="false">spacious</answer>
+    <answer correct="false">dark</answer>
+    <explanation lang="he">חנות עמוסה (crowded) היא הסיבה לתור ארוך. חנות ריקה הייתה מובילה להפך.</explanation>
+  </question>
+  <question id="psy_english_011" level="1">
+    <prompt lang="he">השלימו: My grandfather is very ___; he is 95 years old</prompt>
+    <answer correct="false">young</answer>
+    <answer correct="false">tall</answer>
+    <answer correct="true">old</answer>
+    <answer correct="false">busy</answer>
+    <explanation lang="he">בן 95 הוא זקן מאוד (old). החלק השני מסביר את החלק הראשון.</explanation>
+  </question>
+  <question id="psy_english_012" level="1">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "The bus was late, so I missed the meeting."</prompt>
+    <answer correct="false">I was late, so the bus left without me</answer>
+    <answer correct="false">The meeting was late because of the bus</answer>
+    <answer correct="true">I missed the meeting because of the bus</answer>
+    <answer correct="false">The bus waited for me after the meeting</answer>
+    <explanation lang="he">האוטובוס איחר, ובגלל זה הפגישה הוחמצה: so הופך ל-because of.</explanation>
+  </question>
+  <question id="psy_english_013" level="1">
+    <prompt lang="he">השלימו: Water is ___ for all living things</prompt>
+    <answer correct="true">necessary</answer>
+    <answer correct="false">dangerous</answer>
+    <answer correct="false">useless</answer>
+    <answer correct="false">expensive</answer>
+    <explanation lang="he">כל היצורים החיים זקוקים למים, ולכן המים הכרחיים (necessary).</explanation>
+  </question>
+  <question id="psy_english_014" level="1">
+    <prompt lang="he">השלימו: We were ___ when our team won the cup</prompt>
+    <answer correct="false">sad</answer>
+    <answer correct="false">bored</answer>
+    <answer correct="true">delighted</answer>
+    <answer correct="false">miserable</answer>
+    <explanation lang="he">ניצחון של הקבוצה גורם לשמחה רבה (delighted).</explanation>
+  </question>
+  <question id="psy_english_015" level="1">
+    <prompt lang="he">קראו: "Tickets cost $10 for adults and $5 for children." כמה משלמים שני מבוגרים?</prompt>
+    <answer correct="false">$10</answer>
+    <answer correct="false">$15</answer>
+    <answer correct="false">$5</answer>
+    <answer correct="true">$20</answer>
+    <explanation lang="he">כל מבוגר משלם 10 דולר, ולכן שני מבוגרים משלמים 20 דולר.</explanation>
+  </question>
+  <question id="psy_english_016" level="1">
+    <prompt lang="he">השלימו: The test was ___, so everyone finished it quickly</prompt>
+    <answer correct="false">hard</answer>
+    <answer correct="true">easy</answer>
+    <answer correct="false">long</answer>
+    <answer correct="false">boring</answer>
+    <explanation lang="he">מבחן קל (easy) מסיימים מהר. מבחן קשה או ארוך היה לוקח יותר זמן.</explanation>
+  </question>
+  <question id="psy_english_017" level="1">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Sara is the tallest girl in her class."</prompt>
+    <answer correct="false">Sara is shorter than all her classmates</answer>
+    <answer correct="true">No girl in her class is taller than Sara</answer>
+    <answer correct="false">Sara is as tall as her teacher</answer>
+    <answer correct="false">Some girls in her class are taller</answer>
+    <explanation lang="he">אם שרה הכי גבוהה בכיתה, אף ילדה בכיתה אינה גבוהה ממנה.</explanation>
+  </question>
+  <question id="psy_english_018" level="1">
+    <prompt lang="he">השלימו: I can't ___ my keys. Have you seen them?</prompt>
+    <answer correct="false">lose</answer>
+    <answer correct="true">find</answer>
+    <answer correct="false">open</answer>
+    <answer correct="false">give</answer>
+    <explanation lang="he">השאלה Have you seen them? מראה שהמפתחות אבדו ואי אפשר למצוא אותם: I can't find.</explanation>
+  </question>
+  <question id="psy_english_019" level="1">
+    <prompt lang="he">השלימו: He was ___ to hear the good news</prompt>
+    <answer correct="false">sorry</answer>
+    <answer correct="false">afraid</answer>
+    <answer correct="true">glad</answer>
+    <answer correct="false">angry</answer>
+    <explanation lang="he">חדשות טובות משמחות: glad פירושה שמח.</explanation>
+  </question>
+  <question id="psy_english_020" level="1">
+    <prompt lang="he">קראו: "Dogs need daily walks, while cats usually do not." מה נכון?</prompt>
+    <answer correct="false">Cats need daily walks</answer>
+    <answer correct="true">Dogs need more walks than cats</answer>
+    <answer correct="false">Dogs and cats both need walks</answer>
+    <answer correct="false">Cats walk more than dogs</answer>
+    <explanation lang="he">כלבים צריכים טיול כל יום, וחתולים בדרך כלל לא, ולכן כלבים צריכים יותר טיולים.</explanation>
+  </question>
+  <question id="psy_english_021" level="1">
+    <prompt lang="he">השלימו: The movie was so ___ that I watched it twice</prompt>
+    <answer correct="false">boring</answer>
+    <answer correct="true">good</answer>
+    <answer correct="false">bad</answer>
+    <answer correct="false">terrible</answer>
+    <explanation lang="he">צופים פעמיים בסרט כשהוא טוב (good). שאר המילים מתארות סרט שלא רוצים לראות שוב.</explanation>
+  </question>
+  <question id="psy_english_022" level="1">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Nobody answered the phone."</prompt>
+    <answer correct="true">The phone was not answered</answer>
+    <answer correct="false">Everyone answered the phone</answer>
+    <answer correct="false">The phone did not ring</answer>
+    <answer correct="false">Somebody answered the phone</answer>
+    <explanation lang="he">Nobody פירושו אף אחד: איש לא ענה, כלומר לא ענו לטלפון.</explanation>
+  </question>
+  <question id="psy_english_023" level="1">
+    <prompt lang="he">השלימו: She is very ___; she always tells the truth</prompt>
+    <answer correct="false">lazy</answer>
+    <answer correct="false">funny</answer>
+    <answer correct="false">shy</answer>
+    <answer correct="true">honest</answer>
+    <explanation lang="he">מי שתמיד אומרים את האמת הם ישרים (honest).</explanation>
+  </question>
+  <question id="psy_english_024" level="1">
+    <prompt lang="he">השלימו: Turn off the light ___ you leave the room</prompt>
+    <answer correct="false">during</answer>
+    <answer correct="true">when</answer>
+    <answer correct="false">because</answer>
+    <answer correct="false">unless</answer>
+    <explanation lang="he">when פירושה כאשר: מכבים את האור בזמן שיוצאים מהחדר.</explanation>
+  </question>
+  <question id="psy_english_025" level="1">
+    <prompt lang="he">קראו: "The old bridge is unsafe, so it is closed." מה פירוש unsafe?</prompt>
+    <answer correct="false">very old</answer>
+    <answer correct="false">very long</answer>
+    <answer correct="true">dangerous</answer>
+    <answer correct="false">closed</answer>
+    <explanation lang="he">unsafe פירושה לא בטוח, כלומר מסוכן (dangerous). לכן הגשר נסגר.</explanation>
+  </question>
+  <question id="psy_english_026" level="1">
+    <prompt lang="he">השלימו: I was ___ because I didn't eat lunch</prompt>
+    <answer correct="false">sleepy</answer>
+    <answer correct="false">cold</answer>
+    <answer correct="false">late</answer>
+    <answer correct="true">hungry</answer>
+    <explanation lang="he">מי שלא אכלו ארוחת צהריים רעבים (hungry). זה הקשר ההגיוני בין שני חלקי המשפט.</explanation>
+  </question>
+  <question id="psy_english_027" level="1">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "It is too cold to swim today."</prompt>
+    <answer correct="false">It is warm enough to swim today</answer>
+    <answer correct="false">We swam today even though it was cold</answer>
+    <answer correct="false">Swimming is fun on cold days</answer>
+    <answer correct="true">It is so cold that we can't swim today</answer>
+    <explanation lang="he">too cold to swim פירושו קר מכדי לשחות, כלומר כל כך קר שאי אפשר לשחות.</explanation>
+  </question>
+  <question id="psy_english_028" level="1">
+    <prompt lang="he">השלימו: Please be ___; the floor is wet</prompt>
+    <answer correct="false">quick</answer>
+    <answer correct="false">loud</answer>
+    <answer correct="true">careful</answer>
+    <answer correct="false">late</answer>
+    <explanation lang="he">רצפה רטובה היא סיבה להיזהר: careful פירושה זהיר.</explanation>
+  </question>
+  <question id="psy_english_029" level="1">
+    <prompt lang="he">השלימו: He lost his job, so he can't ___ a new car</prompt>
+    <answer correct="true">afford</answer>
+    <answer correct="false">drive</answer>
+    <answer correct="false">wash</answer>
+    <answer correct="false">see</answer>
+    <explanation lang="he">afford פירושו לעמוד בהוצאה. בלי עבודה אין כסף לקנות מכונית חדשה.</explanation>
+  </question>
+  <question id="psy_english_030" level="1">
+    <prompt lang="he">קראו: "Ron got up late, missed breakfast and ran to school." מה רון לא עשה?</prompt>
+    <answer correct="false">Get up late</answer>
+    <answer correct="true">Eat breakfast</answer>
+    <answer correct="false">Run to school</answer>
+    <answer correct="false">Go to school</answer>
+    <explanation lang="he">missed breakfast פירושו שרון לא אכל ארוחת בוקר. את שאר הדברים הוא עשה.</explanation>
+  </question>
+  <question id="psy_english_031" level="1">
+    <prompt lang="he">השלימו: The room was so ___ that we couldn't see anything</prompt>
+    <answer correct="false">big</answer>
+    <answer correct="false">clean</answer>
+    <answer correct="false">warm</answer>
+    <answer correct="true">dark</answer>
+    <explanation lang="he">לא רואים כלום כשחשוך (dark).</explanation>
+  </question>
+  <question id="psy_english_032" level="1">
+    <prompt lang="he">השלימו: After the long walk, we were ___ and drank lots of water</prompt>
+    <answer correct="false">hungry</answer>
+    <answer correct="true">thirsty</answer>
+    <answer correct="false">sleepy</answer>
+    <answer correct="false">freezing</answer>
+    <explanation lang="he">שותים הרבה מים כשצמאים (thirsty).</explanation>
+  </question>
+  <question id="psy_english_033" level="1">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Ann can't swim."</prompt>
+    <answer correct="false">Ann swims very well</answer>
+    <answer correct="false">Ann likes swimming</answer>
+    <answer correct="true">Ann is unable to swim</answer>
+    <answer correct="false">Ann can swim a little</answer>
+    <explanation lang="he">can't פירושו לא מסוגלת, ולכן Ann is unable to swim.</explanation>
+  </question>
+  <question id="psy_english_034" level="1">
+    <prompt lang="he">השלימו: My phone is ___; I need to buy a new one</prompt>
+    <answer correct="false">new</answer>
+    <answer correct="true">broken</answer>
+    <answer correct="false">cheap</answer>
+    <answer correct="false">ringing</answer>
+    <explanation lang="he">קונים טלפון חדש כשהישן שבור (broken).</explanation>
+  </question>
+  <question id="psy_english_035" level="1">
+    <prompt lang="he">השלימו: The baby is ___; please don't wake him</prompt>
+    <answer correct="false">crying</answer>
+    <answer correct="false">eating</answer>
+    <answer correct="true">sleeping</answer>
+    <answer correct="false">laughing</answer>
+    <explanation lang="he">אפשר להעיר רק מי שישן (sleeping).</explanation>
+  </question>
+  <question id="psy_english_036" level="1">
+    <prompt lang="he">קראו: "The train leaves at 9:00 and arrives at 11:00." כמה זמן נמשכת הנסיעה?</prompt>
+    <answer correct="true">2 hours</answer>
+    <answer correct="false">9 hours</answer>
+    <answer correct="false">11 hours</answer>
+    <answer correct="false">20 hours</answer>
+    <explanation lang="he">מתשע עד אחת עשרה עוברות שעתיים.</explanation>
+  </question>
+  <question id="psy_english_037" level="1">
+    <prompt lang="he">השלימו: The tea is too hot; let it ___ for a minute</prompt>
+    <answer correct="false">boil</answer>
+    <answer correct="true">cool</answer>
+    <answer correct="false">burn</answer>
+    <answer correct="false">heat</answer>
+    <explanation lang="he">תה חם מדי צריך להתקרר (cool) לפני ששותים.</explanation>
+  </question>
+  <question id="psy_english_038" level="1">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Dan arrived before Maya."</prompt>
+    <answer correct="false">Maya arrived before Dan</answer>
+    <answer correct="true">Maya arrived after Dan</answer>
+    <answer correct="false">Dan and Maya came together</answer>
+    <answer correct="false">Dan did not arrive</answer>
+    <explanation lang="he">אם דן הגיע לפני מאיה, מאיה הגיעה אחרי דן.</explanation>
+  </question>
+  <question id="psy_english_039" level="1">
+    <prompt lang="he">השלימו: I forgot my umbrella, so I got ___ in the rain</prompt>
+    <answer correct="false">dry</answer>
+    <answer correct="false">warm</answer>
+    <answer correct="false">hot</answer>
+    <answer correct="true">wet</answer>
+    <explanation lang="he">בלי מטרייה נרטבים בגשם: got wet.</explanation>
+  </question>
+  <question id="psy_english_040" level="1">
+    <prompt lang="he">השלימו: Lions are ___ animals; they can be very dangerous</prompt>
+    <answer correct="false">tiny</answer>
+    <answer correct="true">wild</answer>
+    <answer correct="false">tame</answer>
+    <answer correct="false">slow</answer>
+    <explanation lang="he">wild פירושה פראי, ולכן מסוכן. tame פירושה מאולף, ההפך.</explanation>
+  </question>
+  <question id="psy_english_041" level="2">
+    <prompt lang="he">השלימו: The concert was very ___; all the tickets were sold in an hour</prompt>
+    <answer correct="false">quiet</answer>
+    <answer correct="false">short</answer>
+    <answer correct="true">popular</answer>
+    <answer correct="false">expensive</answer>
+    <explanation lang="he">כרטיסים נמכרים מהר כשהאירוע פופולרי (popular), כלומר אהוב על רבים.</explanation>
+  </question>
+  <question id="psy_english_042" level="2">
+    <prompt lang="he">השלימו: Although he was ___, he went to work as usual</prompt>
+    <answer correct="false">healthy</answer>
+    <answer correct="false">ready</answer>
+    <answer correct="false">awake</answer>
+    <answer correct="true">ill</answer>
+    <explanation lang="he">Although מציגה ניגוד: למרות שהיה חולה (ill), הוא הלך לעבודה.</explanation>
+  </question>
+  <question id="psy_english_043" level="2">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Smoking is not allowed in this building."</prompt>
+    <answer correct="true">You may not smoke in this building</answer>
+    <answer correct="false">You may smoke only in some rooms</answer>
+    <answer correct="false">Smoking here is allowed at night</answer>
+    <answer correct="false">This building is only for smokers</answer>
+    <explanation lang="he">not allowed פירושו אסור, ולכן You may not smoke, אסור לעשן.</explanation>
+  </question>
+  <question id="psy_english_044" level="2">
+    <prompt lang="he">השלימו: She ___ the invitation because she was busy that night</prompt>
+    <answer correct="false">accepted</answer>
+    <answer correct="false">enjoyed</answer>
+    <answer correct="false">sent</answer>
+    <answer correct="true">declined</answer>
+    <explanation lang="he">מי שעסוקים באותו ערב דוחים את ההזמנה: declined פירושו דחתה.</explanation>
+  </question>
+  <question id="psy_english_045" level="2">
+    <prompt lang="he">קראו: "Most birds can fly, but penguins cannot." מה אפשר להסיק?</prompt>
+    <answer correct="false">All birds can fly</answer>
+    <answer correct="false">Penguins fly very well</answer>
+    <answer correct="false">Penguins are not birds</answer>
+    <answer correct="true">Not all birds can fly</answer>
+    <explanation lang="he">פינגווינים הם ציפורים שאינן עפות, ולכן לא כל הציפורים עפות.</explanation>
+  </question>
+  <question id="psy_english_046" level="2">
+    <prompt lang="he">השלימו: The medicine helped her ___ quickly after the illness</prompt>
+    <answer correct="false">lose</answer>
+    <answer correct="false">postpone</answer>
+    <answer correct="false">avoid</answer>
+    <answer correct="true">recover</answer>
+    <explanation lang="he">recover פירושו להחלים. תרופה עוזרת להחלים ממחלה.</explanation>
+  </question>
+  <question id="psy_english_047" level="2">
+    <prompt lang="he">השלימו: Prices have ___, so everything costs more now</prompt>
+    <answer correct="true">risen</answer>
+    <answer correct="false">fallen</answer>
+    <answer correct="false">stopped</answer>
+    <answer correct="false">frozen</answer>
+    <explanation lang="he">אם הכול עולה יותר, המחירים עלו (risen). fallen פירושו ירדו, ההפך.</explanation>
+  </question>
+  <question id="psy_english_048" level="2">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Not everyone liked the film."</prompt>
+    <answer correct="true">Some people did not like the film</answer>
+    <answer correct="false">Nobody at all liked the film</answer>
+    <answer correct="false">Everyone who saw the film liked it</answer>
+    <answer correct="false">The film was not shown to everyone</answer>
+    <explanation lang="he">Not everyone פירושו לא כולם: היו כאלה שלא אהבו את הסרט, אבל לא בהכרח כולם.</explanation>
+  </question>
+  <question id="psy_english_049" level="2">
+    <prompt lang="he">השלימו: The detective found a ___ that helped solve the crime</prompt>
+    <answer correct="false">crowd</answer>
+    <answer correct="false">ticket</answer>
+    <answer correct="false">problem</answer>
+    <answer correct="true">clue</answer>
+    <explanation lang="he">clue פירושו רמז. רמז עוזר לבלש לפענח פשע.</explanation>
+  </question>
+  <question id="psy_english_050" level="2">
+    <prompt lang="he">השלימו: Our neighbors are very ___; they always help us</prompt>
+    <answer correct="false">rude</answer>
+    <answer correct="false">noisy</answer>
+    <answer correct="false">strange</answer>
+    <answer correct="true">kind</answer>
+    <explanation lang="he">מי שתמיד עוזרים לאחרים הם אדיבים (kind).</explanation>
+  </question>
+  <question id="psy_english_051" level="2">
+    <prompt lang="he">השלימו: He is very ___; he often gives money to people in need</prompt>
+    <answer correct="false">selfish</answer>
+    <answer correct="false">impatient</answer>
+    <answer correct="false">poor</answer>
+    <answer correct="true">generous</answer>
+    <explanation lang="he">מי שנותנים כסף לנזקקים הם נדיבים (generous). selfish פירושה אנוכי, ההפך.</explanation>
+  </question>
+  <question id="psy_english_052" level="2">
+    <prompt lang="he">השלימו: The teacher ___ us to keep trying, even when it was hard</prompt>
+    <answer correct="false">forbade</answer>
+    <answer correct="true">encouraged</answer>
+    <answer correct="false">ignored</answer>
+    <answer correct="false">discouraged</answer>
+    <explanation lang="he">encourage פירושו לעודד. המורה עודדה להמשיך לנסות.</explanation>
+  </question>
+  <question id="psy_english_053" level="2">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "I'd rather walk than take the bus."</prompt>
+    <answer correct="false">I never walk when I can take the bus</answer>
+    <answer correct="true">I prefer walking to taking the bus</answer>
+    <answer correct="false">Walking is slower than taking the bus</answer>
+    <answer correct="false">I walk to the bus stop every day</answer>
+    <explanation lang="he">would rather X than Y פירושו להעדיף את X על פני Y: מעדיפים ללכת ברגל.</explanation>
+  </question>
+  <question id="psy_english_054" level="2">
+    <prompt lang="he">השלימו: She felt ___ before the exam, so she couldn't sleep</prompt>
+    <answer correct="false">calm</answer>
+    <answer correct="false">bored</answer>
+    <answer correct="false">proud</answer>
+    <answer correct="true">nervous</answer>
+    <explanation lang="he">לחץ ועצבנות (nervous) לפני מבחן מסבירים למה לא הצליחה לישון.</explanation>
+  </question>
+  <question id="psy_english_055" level="2">
+    <prompt lang="he">השלימו: The storm ___ many houses near the beach</prompt>
+    <answer correct="true">damaged</answer>
+    <answer correct="false">built</answer>
+    <answer correct="false">painted</answer>
+    <answer correct="false">sold</answer>
+    <explanation lang="he">סערה גורמת נזק: damaged פירושו גרמה נזק.</explanation>
+  </question>
+  <question id="psy_english_056" level="2">
+    <prompt lang="he">השלימו: Wear a helmet to ___ head injuries</prompt>
+    <answer correct="true">prevent</answer>
+    <answer correct="false">cause</answer>
+    <answer correct="false">treat</answer>
+    <answer correct="false">notice</answer>
+    <explanation lang="he">prevent פירושו למנוע. קסדה מונעת פגיעות ראש.</explanation>
+  </question>
+  <question id="psy_english_057" level="2">
+    <prompt lang="he">קראו: "Ruth visits her parents every other week." באיזו תדירות היא מבקרת?</prompt>
+    <answer correct="false">Every week</answer>
+    <answer correct="false">Twice a week</answer>
+    <answer correct="false">Once a month</answer>
+    <answer correct="true">Every two weeks</answer>
+    <explanation lang="he">every other week פירושו שבוע כן ושבוע לא, כלומר פעם בשבועיים.</explanation>
+  </question>
+  <question id="psy_english_058" level="2">
+    <prompt lang="he">השלימו: He is so ___ that he wants to know how everything works</prompt>
+    <answer correct="true">curious</answer>
+    <answer correct="false">tired</answer>
+    <answer correct="false">quiet</answer>
+    <answer correct="false">exhausted</answer>
+    <explanation lang="he">curious פירושה סקרן: רוצה לדעת איך הכול עובד.</explanation>
+  </question>
+  <question id="psy_english_059" level="2">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "The more you practice, the better you get."</prompt>
+    <answer correct="false">Practice does not help you improve</answer>
+    <answer correct="false">You get better if you practice less</answer>
+    <answer correct="true">Practicing more makes you improve</answer>
+    <answer correct="false">Good players do not need practice</answer>
+    <explanation lang="he">המבנה the more... the better פירושו שככל שמתאמנים יותר, משתפרים יותר.</explanation>
+  </question>
+  <question id="psy_english_060" level="2">
+    <prompt lang="he">השלימו: It was a very ___ day; nothing special happened</prompt>
+    <answer correct="false">exciting</answer>
+    <answer correct="true">ordinary</answer>
+    <answer correct="false">strange</answer>
+    <answer correct="false">terrible</answer>
+    <explanation lang="he">ordinary פירושה רגיל. אם שום דבר מיוחד לא קרה, היום היה רגיל.</explanation>
+  </question>
+  <question id="psy_english_061" level="2">
+    <prompt lang="he">השלימו: The firefighter was ___; he ran into the burning house to save a child</prompt>
+    <answer correct="false">lazy</answer>
+    <answer correct="false">afraid</answer>
+    <answer correct="true">brave</answer>
+    <answer correct="false">selfish</answer>
+    <explanation lang="he">brave פירושה אמיץ: נכנס לבית בוער כדי להציל ילד.</explanation>
+  </question>
+  <question id="psy_english_062" level="2">
+    <prompt lang="he">השלימו: Please don't ___ water; turn off the tap</prompt>
+    <answer correct="false">drink</answer>
+    <answer correct="false">boil</answer>
+    <answer correct="false">freeze</answer>
+    <answer correct="true">waste</answer>
+    <explanation lang="he">waste פירושו לבזבז. סוגרים את הברז כדי לא לבזבז מים.</explanation>
+  </question>
+  <question id="psy_english_063" level="2">
+    <prompt lang="he">קראו: "The café is closed today because the owner is ill." למה בית הקפה סגור?</prompt>
+    <answer correct="false">It is a holiday</answer>
+    <answer correct="true">The owner is sick</answer>
+    <answer correct="false">It has no coffee</answer>
+    <answer correct="false">It is being repaired</answer>
+    <explanation lang="he">because the owner is ill: בית הקפה סגור כי הבעלים חולים.</explanation>
+  </question>
+  <question id="psy_english_064" level="2">
+    <prompt lang="he">השלימו: Customers ___ about the slow service, so the manager apologized</prompt>
+    <answer correct="false">celebrated</answer>
+    <answer correct="false">agreed</answer>
+    <answer correct="false">paid</answer>
+    <answer correct="true">complained</answer>
+    <explanation lang="he">המנהל התנצל כי הלקוחות התלוננו (complained) על השירות האיטי.</explanation>
+  </question>
+  <question id="psy_english_065" level="2">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Dan is as tall as his father."</prompt>
+    <answer correct="false">Dan is a little taller than his father</answer>
+    <answer correct="true">Dan and his father are the same height</answer>
+    <answer correct="false">Dan's father is taller than Dan</answer>
+    <answer correct="false">Dan will soon be as tall as his father</answer>
+    <explanation lang="he">as tall as פירושו גבוה באותה מידה: לדן ולאביו אותו גובה.</explanation>
+  </question>
+  <question id="psy_english_066" level="2">
+    <prompt lang="he">השלימו: The bridge is ___; it was built only last year</prompt>
+    <answer correct="true">new</answer>
+    <answer correct="false">ancient</answer>
+    <answer correct="false">broken</answer>
+    <answer correct="false">famous</answer>
+    <explanation lang="he">גשר שנבנה רק בשנה שעברה הוא חדש (new). ancient פירושה עתיק, ההפך.</explanation>
+  </question>
+  <question id="psy_english_067" level="2">
+    <prompt lang="he">השלימו: He ___ that he had taken the money and said he was sorry</prompt>
+    <answer correct="false">denied</answer>
+    <answer correct="false">forgot</answer>
+    <answer correct="true">admitted</answer>
+    <answer correct="false">hid</answer>
+    <explanation lang="he">admit פירושו להודות. מי שאומרים שהם מצטערים מודים במעשה.</explanation>
+  </question>
+  <question id="psy_english_068" level="2">
+    <prompt lang="he">קראו: "The festival takes place annually in June." באיזו תדירות הוא מתקיים?</prompt>
+    <answer correct="false">Every month</answer>
+    <answer correct="false">Twice a year</answer>
+    <answer correct="true">Once a year</answer>
+    <answer correct="false">Every June and July</answer>
+    <explanation lang="he">annually פירושה מדי שנה, כלומר פעם בשנה.</explanation>
+  </question>
+  <question id="psy_english_069" level="2">
+    <prompt lang="he">השלימו: This road is ___; many accidents happen here</prompt>
+    <answer correct="false">beautiful</answer>
+    <answer correct="false">new</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="true">dangerous</answer>
+    <explanation lang="he">כביש שקורות בו תאונות רבות הוא מסוכן (dangerous).</explanation>
+  </question>
+  <question id="psy_english_070" level="2">
+    <prompt lang="he">השלימו: The prices in this shop are very ___; I can't buy anything here</prompt>
+    <answer correct="false">low</answer>
+    <answer correct="false">fair</answer>
+    <answer correct="false">cheap</answer>
+    <answer correct="true">high</answer>
+    <explanation lang="he">אם אי אפשר לקנות כלום, המחירים גבוהים (high).</explanation>
+  </question>
+  <question id="psy_english_071" level="2">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Unless it rains, we will play outside."</prompt>
+    <answer correct="false">We'll play outside, but only if it rains</answer>
+    <answer correct="false">We will play inside even if it is dry</answer>
+    <answer correct="false">It rained, so we did not play outside</answer>
+    <answer correct="true">If it doesn't rain, we'll play outside</answer>
+    <explanation lang="he">unless פירושה אלא אם כן, כלומר if not: אם לא ירד גשם, נשחק בחוץ.</explanation>
+  </question>
+  <question id="psy_english_072" level="2">
+    <prompt lang="he">השלימו: We need to ___ our English before the trip abroad</prompt>
+    <answer correct="true">improve</answer>
+    <answer correct="false">translate</answer>
+    <answer correct="false">ignore</answer>
+    <answer correct="false">lose</answer>
+    <explanation lang="he">improve פירושו לשפר. לפני נסיעה לחו"ל כדאי לשפר את האנגלית.</explanation>
+  </question>
+  <question id="psy_english_073" level="2">
+    <prompt lang="he">השלימו: The movie was ___ long; it lasted almost four hours</prompt>
+    <answer correct="false">barely</answer>
+    <answer correct="true">extremely</answer>
+    <answer correct="false">moderately</answer>
+    <answer correct="false">hardly</answer>
+    <explanation lang="he">ארבע שעות זה ארוך מאוד: extremely פירושה במידה קיצונית.</explanation>
+  </question>
+  <question id="psy_english_074" level="2">
+    <prompt lang="he">קראו: "The new phone is light and easy to carry." מה פירוש light כאן?</prompt>
+    <answer correct="false">bright</answer>
+    <answer correct="false">cheap</answer>
+    <answer correct="true">not heavy</answer>
+    <answer correct="false">colorful</answer>
+    <explanation lang="he">easy to carry מראה ש-light כאן פירושה קל משקל, לא כבד.</explanation>
+  </question>
+  <question id="psy_english_075" level="2">
+    <prompt lang="he">השלימו: She ___ a lot of money at her new job</prompt>
+    <answer correct="false">loses</answer>
+    <answer correct="true">earns</answer>
+    <answer correct="false">owes</answer>
+    <answer correct="false">borrows</answer>
+    <explanation lang="he">earn פירושו להרוויח. בעבודה מרוויחים כסף.</explanation>
+  </question>
+  <question id="psy_english_076" level="2">
+    <prompt lang="he">השלימו: The exam results will be ___ next week, so we must wait</prompt>
+    <answer correct="true">announced</answer>
+    <answer correct="false">forgotten</answer>
+    <answer correct="false">canceled</answer>
+    <answer correct="false">corrected</answer>
+    <explanation lang="he">announce פירושו להודיע ברבים. מחכים כי התוצאות יפורסמו רק בשבוע הבא.</explanation>
+  </question>
+  <question id="psy_english_077" level="2">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "I've lived here since I was born."</prompt>
+    <answer correct="false">I was born somewhere else</answer>
+    <answer correct="true">I have always lived here</answer>
+    <answer correct="false">I moved here a short time ago</answer>
+    <answer correct="false">I will live here until I die</answer>
+    <explanation lang="he">since I was born פירושו מאז הלידה, כלומר תמיד גרתי כאן.</explanation>
+  </question>
+  <question id="psy_english_078" level="2">
+    <prompt lang="he">השלימו: Please ___ your phone during the lesson; it's very distracting</prompt>
+    <answer correct="false">answer</answer>
+    <answer correct="false">recharge</answer>
+    <answer correct="false">display</answer>
+    <answer correct="true">silence</answer>
+    <explanation lang="he">silence כפועל פירושו להשתיק. טלפון מצלצל מפריע בשיעור.</explanation>
+  </question>
+  <question id="psy_english_079" level="2">
+    <prompt lang="he">קראו: "Sam rarely eats meat; he prefers vegetables." מה נכון?</prompt>
+    <answer correct="true">Sam seldom eats meat</answer>
+    <answer correct="false">Sam eats meat every day</answer>
+    <answer correct="false">Sam dislikes vegetables</answer>
+    <answer correct="false">Sam never eats vegetables</answer>
+    <explanation lang="he">rarely ו-seldom פירושן לעיתים רחוקות.</explanation>
+  </question>
+  <question id="psy_english_080" level="2">
+    <prompt lang="he">השלימו: The two sisters look so ___ that people often mix them up</prompt>
+    <answer correct="false">different</answer>
+    <answer correct="true">similar</answer>
+    <answer correct="false">tall</answer>
+    <answer correct="false">young</answer>
+    <explanation lang="he">מתבלבלים בין שתי אחיות כשהן דומות (similar) מאוד.</explanation>
+  </question>
+  <question id="psy_english_081" level="3">
+    <prompt lang="he">השלימו: Glass is ___, so pack the vases carefully</prompt>
+    <answer correct="true">fragile</answer>
+    <answer correct="false">durable</answer>
+    <answer correct="false">flexible</answer>
+    <answer correct="false">transparent</answer>
+    <explanation lang="he">fragile פירושה שביר. דבר שביר אורזים בזהירות.</explanation>
+  </question>
+  <question id="psy_english_082" level="3">
+    <prompt lang="he">השלימו: His instructions were so ___ that nobody knew what to do</prompt>
+    <answer correct="false">precise</answer>
+    <answer correct="false">detailed</answer>
+    <answer correct="true">vague</answer>
+    <answer correct="false">helpful</answer>
+    <explanation lang="he">vague פירושה מעורפל ולא ברור, ולכן איש לא ידע מה לעשות.</explanation>
+  </question>
+  <question id="psy_english_083" level="3">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Hardly anyone came to the meeting."</prompt>
+    <answer correct="false">Almost everyone came to the meeting</answer>
+    <answer correct="false">The meeting was hard for everyone</answer>
+    <answer correct="true">Very few people came to the meeting</answer>
+    <answer correct="false">Nobody at all came to the meeting</answer>
+    <explanation lang="he">hardly anyone פירושו כמעט אף אחד, כלומר מעט מאוד אנשים.</explanation>
+  </question>
+  <question id="psy_english_084" level="3">
+    <prompt lang="he">השלימו: Despite his ___ salary, he lives in a huge house</prompt>
+    <answer correct="false">high</answer>
+    <answer correct="false">generous</answer>
+    <answer correct="true">modest</answer>
+    <answer correct="false">growing</answer>
+    <explanation lang="he">Despite דורשת ניגוד: משכורת צנועה (modest) לעומת בית ענק.</explanation>
+  </question>
+  <question id="psy_english_085" level="3">
+    <prompt lang="he">השלימו: The company ___ smoking in all its offices; no one may smoke there</prompt>
+    <answer correct="false">encourages</answer>
+    <answer correct="false">allows</answer>
+    <answer correct="false">supports</answer>
+    <answer correct="true">prohibits</answer>
+    <explanation lang="he">prohibit פירושו לאסור. no one may smoke מראה שהעישון אסור.</explanation>
+  </question>
+  <question id="psy_english_086" level="3">
+    <prompt lang="he">השלימו: The data was ___, so the scientists' conclusions were wrong</prompt>
+    <answer correct="false">accurate</answer>
+    <answer correct="false">reliable</answer>
+    <answer correct="true">flawed</answer>
+    <answer correct="false">complete</answer>
+    <explanation lang="he">flawed פירושה פגום. נתונים פגומים מובילים למסקנות שגויות.</explanation>
+  </question>
+  <question id="psy_english_087" level="3">
+    <prompt lang="he">קראו: "The population of the town has doubled since 1990." מה נכון?</prompt>
+    <answer correct="false">It is half what it was in 1990</answer>
+    <answer correct="true">It is twice what it was in 1990</answer>
+    <answer correct="false">It has stayed the same since 1990</answer>
+    <answer correct="false">It has fallen since 1990</answer>
+    <explanation lang="he">doubled פירושו גדל פי שניים.</explanation>
+  </question>
+  <question id="psy_english_088" level="3">
+    <prompt lang="he">השלימו: She was ___ to accept the offer at first, but later agreed</prompt>
+    <answer correct="false">eager</answer>
+    <answer correct="false">delighted</answer>
+    <answer correct="false">happy</answer>
+    <answer correct="true">reluctant</answer>
+    <explanation lang="he">reluctant פירושה מהססת, לא רוצה. but later agreed מראה שבהתחלה היססה.</explanation>
+  </question>
+  <question id="psy_english_089" level="3">
+    <prompt lang="he">השלימו: The new road will ___ the journey time from two hours to one</prompt>
+    <answer correct="true">reduce</answer>
+    <answer correct="false">double</answer>
+    <answer correct="false">extend</answer>
+    <answer correct="false">prolong</answer>
+    <explanation lang="he">משעתיים לשעה זו ירידה: reduce פירושו להפחית.</explanation>
+  </question>
+  <question id="psy_english_090" level="3">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "The film was not as good as the book."</prompt>
+    <answer correct="true">The book was better than the film</answer>
+    <answer correct="false">The film was better than the book</answer>
+    <answer correct="false">The film and book were equally good</answer>
+    <answer correct="false">Neither the book nor the film was good</answer>
+    <explanation lang="he">not as good as פירושו פחות טוב מ-: הספר היה טוב יותר מהסרט.</explanation>
+  </question>
+  <question id="psy_english_091" level="3">
+    <prompt lang="he">השלימו: The museum is open ___; you can visit it any day of the year</prompt>
+    <answer correct="true">daily</answer>
+    <answer correct="false">rarely</answer>
+    <answer correct="false">weekly</answer>
+    <answer correct="false">seasonally</answer>
+    <explanation lang="he">daily פירושה מדי יום. אפשר לבקר בכל יום בשנה.</explanation>
+  </question>
+  <question id="psy_english_092" level="3">
+    <prompt lang="he">השלימו: The guide tried to ___ us to stay, but we left anyway</prompt>
+    <answer correct="false">prevent</answer>
+    <answer correct="true">persuade</answer>
+    <answer correct="false">forbid</answer>
+    <answer correct="false">deny</answer>
+    <explanation lang="he">persuade פירושו לשכנע. but we left anyway מראה שהשכנוע לא הצליח.</explanation>
+  </question>
+  <question id="psy_english_093" level="3">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "She had no choice but to resign."</prompt>
+    <answer correct="false">She chose to stay in her job</answer>
+    <answer correct="true">She had to quit her job</answer>
+    <answer correct="false">She had several reasons to resign</answer>
+    <answer correct="false">She refused to leave her job</answer>
+    <explanation lang="he">had no choice but to פירושו לא הייתה ברירה אלא: היא נאלצה להתפטר.</explanation>
+  </question>
+  <question id="psy_english_094" level="3">
+    <prompt lang="he">השלימו: The two reports are ___; one says profits rose, the other that they fell</prompt>
+    <answer correct="false">complementary</answer>
+    <answer correct="false">similar</answer>
+    <answer correct="false">accurate</answer>
+    <answer correct="true">contradictory</answer>
+    <explanation lang="he">contradictory פירושה סותרים: דוח אחד אומר עלייה והשני ירידה.</explanation>
+  </question>
+  <question id="psy_english_095" level="3">
+    <prompt lang="he">קראו: "The doctor advised him to cut down on sugar." מה עליו לעשות?</prompt>
+    <answer correct="true">Eat less sugar</answer>
+    <answer correct="false">Stop eating sugar</answer>
+    <answer correct="false">Eat more sugar</answer>
+    <answer correct="false">Cook with sugar</answer>
+    <explanation lang="he">cut down on פירושו להפחית, לא להפסיק לגמרי.</explanation>
+  </question>
+  <question id="psy_english_096" level="3">
+    <prompt lang="he">השלימו: The athlete's ___ training helped her win the gold medal</prompt>
+    <answer correct="false">occasional</answer>
+    <answer correct="false">careless</answer>
+    <answer correct="false">brief</answer>
+    <answer correct="true">intensive</answer>
+    <explanation lang="he">intensive פירושה אינטנסיבי, מאומץ. אימון כזה מוביל לזכייה.</explanation>
+  </question>
+  <question id="psy_english_097" level="3">
+    <prompt lang="he">השלימו: The climbers were ___ from the village for days by the heavy snow</prompt>
+    <answer correct="false">visited</answer>
+    <answer correct="false">welcomed</answer>
+    <answer correct="true">isolated</answer>
+    <answer correct="false">invited</answer>
+    <explanation lang="he">isolated from פירושו מנותקים מ-: השלג ניתק את המטפסים מהכפר.</explanation>
+  </question>
+  <question id="psy_english_098" level="3">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Few students passed the exam."</prompt>
+    <answer correct="false">Most of the students passed the exam</answer>
+    <answer correct="true">Only a small number passed the exam</answer>
+    <answer correct="false">No student passed the exam</answer>
+    <answer correct="false">The exam had few questions</answer>
+    <explanation lang="he">Few (בלי a) פירושה מעט מאוד: רק מספר קטן של תלמידים עברו.</explanation>
+  </question>
+  <question id="psy_english_099" level="3">
+    <prompt lang="he">השלימו: He didn't break the vase by accident; he did it ___</prompt>
+    <answer correct="false">unintentionally</answer>
+    <answer correct="false">slowly</answer>
+    <answer correct="false">quietly</answer>
+    <answer correct="true">deliberately</answer>
+    <explanation lang="he">deliberately פירושה בכוונה, ההפך מ-by accident.</explanation>
+  </question>
+  <question id="psy_english_100" level="3">
+    <prompt lang="he">השלימו: There is ___ food for everyone, so no one will go hungry</prompt>
+    <answer correct="false">insufficient</answer>
+    <answer correct="false">scarce</answer>
+    <answer correct="true">sufficient</answer>
+    <answer correct="false">no</answer>
+    <explanation lang="he">sufficient פירושה מספיק. יש מספיק אוכל, ולכן איש לא יהיה רעב.</explanation>
+  </question>
+  <question id="psy_english_101" level="3">
+    <prompt lang="he">השלימו: The instructions were ___, so everyone understood them at once</prompt>
+    <answer correct="true">straightforward</answer>
+    <answer correct="false">complicated</answer>
+    <answer correct="false">confusing</answer>
+    <answer correct="false">misleading</answer>
+    <explanation lang="he">straightforward פירושה פשוט וברור, ולכן כולם הבינו מיד.</explanation>
+  </question>
+  <question id="psy_english_102" level="3">
+    <prompt lang="he">השלימו: Although the task seemed ___, it took us only ten minutes</prompt>
+    <answer correct="true">difficult</answer>
+    <answer correct="false">simple</answer>
+    <answer correct="false">pleasant</answer>
+    <answer correct="false">brief</answer>
+    <explanation lang="he">Although דורשת ניגוד: המשימה נראתה קשה (difficult), ובכל זאת נמשכה רק עשר דקות.</explanation>
+  </question>
+  <question id="psy_english_103" level="3">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "The concert was canceled due to the storm."</prompt>
+    <answer correct="false">The storm began after the concert</answer>
+    <answer correct="false">The concert went on despite the storm</answer>
+    <answer correct="false">The concert caused a storm of protest</answer>
+    <answer correct="true">The storm led to the concert's cancellation</answer>
+    <explanation lang="he">due to פירושו בגלל: הסערה גרמה לביטול הקונצרט.</explanation>
+  </question>
+  <question id="psy_english_104" level="3">
+    <prompt lang="he">השלימו: The shy boy rarely ___ in class discussions; he prefers to listen</prompt>
+    <answer correct="false">hesitates</answer>
+    <answer correct="false">listens</answer>
+    <answer correct="true">participates</answer>
+    <answer correct="false">blushes</answer>
+    <explanation lang="he">participate פירושו להשתתף. הילד הביישן מעדיף להקשיב ולכן כמעט לא משתתף.</explanation>
+  </question>
+  <question id="psy_english_105" level="3">
+    <prompt lang="he">קראו: "Unlike most of his colleagues, Ben works from home." מה נכון?</prompt>
+    <answer correct="false">Ben's colleagues work from home</answer>
+    <answer correct="true">Most of Ben's colleagues work elsewhere</answer>
+    <answer correct="false">Ben works in the office</answer>
+    <answer correct="false">Ben has no colleagues</answer>
+    <explanation lang="he">Unlike most of his colleagues מראה שרוב העמיתים אינם עובדים מהבית אלא במקום אחר.</explanation>
+  </question>
+  <question id="psy_english_106" level="3">
+    <prompt lang="he">השלימו: The bread was so ___ that it was as hard as a rock</prompt>
+    <answer correct="true">stale</answer>
+    <answer correct="false">fresh</answer>
+    <answer correct="false">soft</answer>
+    <answer correct="false">warm</answer>
+    <explanation lang="he">stale פירושה לא טרי. לחם ישן מתייבש ונעשה קשה כמו אבן.</explanation>
+  </question>
+  <question id="psy_english_107" level="3">
+    <prompt lang="he">השלימו: The witness gave an ___ account of the accident, with every detail correct</prompt>
+    <answer correct="true">accurate</answer>
+    <answer correct="false">emotional</answer>
+    <answer correct="false">unclear</answer>
+    <answer correct="false">incomplete</answer>
+    <explanation lang="he">accurate פירושה מדויק, כמו שמראה with every detail correct.</explanation>
+  </question>
+  <question id="psy_english_108" level="3">
+    <prompt lang="he">השלימו: She is very ___; she plans every detail of her trips months ahead</prompt>
+    <answer correct="true">organized</answer>
+    <answer correct="false">spontaneous</answer>
+    <answer correct="false">forgetful</answer>
+    <answer correct="false">careless</answer>
+    <explanation lang="he">organized פירושה מאורגנת: מתכננת כל פרט חודשים מראש. spontaneous הוא ההפך.</explanation>
+  </question>
+  <question id="psy_english_109" level="3">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "He is too young to drive."</prompt>
+    <answer correct="false">He drives very well for his age</answer>
+    <answer correct="false">He is old enough to drive</answer>
+    <answer correct="false">He is young but drives a lot</answer>
+    <answer correct="true">He is not old enough to drive</answer>
+    <explanation lang="he">too young to פירושו צעיר מדי, כלומר אינו מבוגר מספיק כדי לנהוג.</explanation>
+  </question>
+  <question id="psy_english_110" level="3">
+    <prompt lang="he">השלימו: The professor's lecture was so ___ that half the students fell asleep</prompt>
+    <answer correct="false">fascinating</answer>
+    <answer correct="false">lively</answer>
+    <answer correct="true">tedious</answer>
+    <answer correct="false">brief</answer>
+    <explanation lang="he">tedious פירושה מייגע ומשעמם, ולכן הסטודנטים נרדמו.</explanation>
+  </question>
+  <question id="psy_english_111" level="3">
+    <prompt lang="he">השלימו: Prices ___ sharply last year, from $10 to $25</prompt>
+    <answer correct="true">rose</answer>
+    <answer correct="false">fell</answer>
+    <answer correct="false">varied</answer>
+    <answer correct="false">settled</answer>
+    <explanation lang="he">מ-10 ל-25 זו עלייה חדה: rose פירושו עלו.</explanation>
+  </question>
+  <question id="psy_english_112" level="3">
+    <prompt lang="he">קראו: "The bakery, once popular, now has few customers." מה קרה?</prompt>
+    <answer correct="false">It has always been empty</answer>
+    <answer correct="false">It became more popular</answer>
+    <answer correct="true">It lost most of its customers</answer>
+    <answer correct="false">It opened a new branch</answer>
+    <explanation lang="he">once popular פירושו שפעם הייתה פופולרית, ועכשיו יש מעט לקוחות: היא איבדה לקוחות.</explanation>
+  </question>
+  <question id="psy_english_113" level="3">
+    <prompt lang="he">השלימו: The rules are ___; there are no exceptions</prompt>
+    <answer correct="true">strict</answer>
+    <answer correct="false">flexible</answer>
+    <answer correct="false">unclear</answer>
+    <answer correct="false">new</answer>
+    <explanation lang="he">strict פירושה נוקשה, קפדני. כללים בלי יוצאים מן הכלל הם נוקשים.</explanation>
+  </question>
+  <question id="psy_english_114" level="3">
+    <prompt lang="he">השלימו: Scientists are trying to ___ the cause of the disease</prompt>
+    <answer correct="true">identify</answer>
+    <answer correct="false">ignore</answer>
+    <answer correct="false">spread</answer>
+    <answer correct="false">celebrate</answer>
+    <explanation lang="he">identify פירושו לזהות. מדענים מנסים לזהות את הגורם למחלה.</explanation>
+  </question>
+  <question id="psy_english_115" level="3">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "I wish I had studied harder."</prompt>
+    <answer correct="false">I studied very hard</answer>
+    <answer correct="false">I will study harder next time</answer>
+    <answer correct="true">I regret not studying harder</answer>
+    <answer correct="false">I am glad I studied so hard</answer>
+    <explanation lang="he">wish ו-past perfect מביעים חרטה על העבר: מצטערים שלא למדו יותר.</explanation>
+  </question>
+  <question id="psy_english_116" level="3">
+    <prompt lang="he">השלימו: The town is famous for its ___ buildings, some over 800 years old</prompt>
+    <answer correct="true">ancient</answer>
+    <answer correct="false">modern</answer>
+    <answer correct="false">tiny</answer>
+    <answer correct="false">temporary</answer>
+    <explanation lang="he">ancient פירושה עתיק. בניינים בני יותר מ-800 שנה הם עתיקים.</explanation>
+  </question>
+  <question id="psy_english_117" level="3">
+    <prompt lang="he">השלימו: Because the evidence was ___, the judge could not reach a decision</prompt>
+    <answer correct="false">conclusive</answer>
+    <answer correct="false">clear</answer>
+    <answer correct="false">strong</answer>
+    <answer correct="true">insufficient</answer>
+    <explanation lang="he">insufficient פירושה לא מספיק. בלי מספיק ראיות אי אפשר להכריע.</explanation>
+  </question>
+  <question id="psy_english_118" level="3">
+    <prompt lang="he">השלימו: Her ___ remarks hurt everyone's feelings</prompt>
+    <answer correct="false">kind</answer>
+    <answer correct="false">polite</answer>
+    <answer correct="true">offensive</answer>
+    <answer correct="false">gentle</answer>
+    <explanation lang="he">offensive פירושה פוגעני. הערות פוגעניות פוגעות ברגשות.</explanation>
+  </question>
+  <question id="psy_english_119" level="3">
+    <prompt lang="he">קראו: "The bridge, though old, is still safe to use." מה נכון?</prompt>
+    <answer correct="true">The bridge is old but safe</answer>
+    <answer correct="false">The bridge is new and safe</answer>
+    <answer correct="false">The bridge is old and unsafe</answer>
+    <answer correct="false">The bridge is closed</answer>
+    <explanation lang="he">though old פירושו אף שהוא ישן, והמשפט אומר שהגשר עדיין בטוח.</explanation>
+  </question>
+  <question id="psy_english_120" level="3">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Only members may enter the club."</prompt>
+    <answer correct="true">Non-members cannot enter the club</answer>
+    <answer correct="false">Anyone can enter the club</answer>
+    <answer correct="false">Members must leave the club</answer>
+    <answer correct="false">Members may bring guests</answer>
+    <explanation lang="he">Only members פירושו רק חברים, ולכן מי שאינם חברים אינם יכולים להיכנס.</explanation>
+  </question>
+  <question id="psy_english_121" level="4">
+    <prompt lang="he">השלימו: The politician's speech was deliberately ___, so no one knew his real view</prompt>
+    <answer correct="false">explicit</answer>
+    <answer correct="false">candid</answer>
+    <answer correct="false">concise</answer>
+    <answer correct="true">ambiguous</answer>
+    <explanation lang="he">ambiguous פירושה דו-משמעי. נאום דו-משמעי מסתיר את העמדה האמיתית.</explanation>
+  </question>
+  <question id="psy_english_122" level="4">
+    <prompt lang="he">השלימו: The new drug's side effects were ___; most patients felt nothing</prompt>
+    <answer correct="false">severe</answer>
+    <answer correct="false">alarming</answer>
+    <answer correct="false">dangerous</answer>
+    <answer correct="true">negligible</answer>
+    <explanation lang="he">negligible פירושה זניח. אם רוב המטופלים לא הרגישו כלום, תופעות הלוואי זניחות.</explanation>
+  </question>
+  <question id="psy_english_123" level="4">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Had I known about the traffic, I would have left earlier."</prompt>
+    <answer correct="false">I left early because of the traffic</answer>
+    <answer correct="false">I knew of the traffic, so I left early</answer>
+    <answer correct="true">Not knowing of the traffic, I left late</answer>
+    <answer correct="false">The traffic made me leave earlier</answer>
+    <explanation lang="he">Had I known פירושו אילו ידעתי: לא ידעו על הפקק, ולכן יצאו מאוחר.</explanation>
+  </question>
+  <question id="psy_english_124" level="4">
+    <prompt lang="he">השלימו: His ___ attitude made him popular; he was always sure things would go well</prompt>
+    <answer correct="false">pessimistic</answer>
+    <answer correct="false">gloomy</answer>
+    <answer correct="false">cynical</answer>
+    <answer correct="true">optimistic</answer>
+    <explanation lang="he">optimistic פירושה אופטימי: בטוח שהכול יסתדר. pessimistic הוא ההפך.</explanation>
+  </question>
+  <question id="psy_english_125" level="4">
+    <prompt lang="he">קראו: "The theory, widely accepted today, was ridiculed when first proposed." מה נכון?</prompt>
+    <answer correct="false">It was always popular</answer>
+    <answer correct="false">It is rejected today</answer>
+    <answer correct="false">It was ignored at first, then rejected</answer>
+    <answer correct="true">It was mocked at first, accepted later</answer>
+    <explanation lang="he">ridiculed פירושו לעגו לה. בהתחלה לעגו לתאוריה, והיום היא מקובלת.</explanation>
+  </question>
+  <question id="psy_english_126" level="4">
+    <prompt lang="he">השלימו: The once-popular technology is now ___; nobody uses it anymore</prompt>
+    <answer correct="false">innovative</answer>
+    <answer correct="true">obsolete</answer>
+    <answer correct="false">prevalent</answer>
+    <answer correct="false">essential</answer>
+    <explanation lang="he">obsolete פירושה מיושן, שיצא משימוש. nobody uses it anymore מאשר זאת.</explanation>
+  </question>
+  <question id="psy_english_127" level="4">
+    <prompt lang="he">השלימו: Her ___ manner made everyone feel welcome at once</prompt>
+    <answer correct="false">hostile</answer>
+    <answer correct="false">aloof</answer>
+    <answer correct="false">arrogant</answer>
+    <answer correct="true">cordial</answer>
+    <explanation lang="he">cordial פירושה לבבי וחם, ולכן כולם הרגישו רצויים.</explanation>
+  </question>
+  <question id="psy_english_128" level="4">
+    <prompt lang="he">השלימו: Because the judge was ___, both sides trusted her decision</prompt>
+    <answer correct="false">biased</answer>
+    <answer correct="false">corrupt</answer>
+    <answer correct="true">impartial</answer>
+    <answer correct="false">hostile</answer>
+    <explanation lang="he">impartial פירושה לא משוחד, שאינו נוטה לאף צד, ולכן שני הצדדים סמכו עליה.</explanation>
+  </question>
+  <question id="psy_english_129" level="4">
+    <prompt lang="he">השלימו: Mobile phones have become ___; almost everyone carries one</prompt>
+    <answer correct="true">ubiquitous</answer>
+    <answer correct="false">obsolete</answer>
+    <answer correct="false">scarce</answer>
+    <answer correct="false">expensive</answer>
+    <explanation lang="he">ubiquitous פירושה נמצא בכל מקום, וזה מתאים לכך שכמעט לכולם יש טלפון.</explanation>
+  </question>
+  <question id="psy_english_130" level="4">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "The more he insisted, the less they believed him."</prompt>
+    <answer correct="false">They believed him because he insisted</answer>
+    <answer correct="true">His insisting made them doubt him more</answer>
+    <answer correct="false">He stopped insisting once they believed</answer>
+    <answer correct="false">They insisted that he was lying</answer>
+    <explanation lang="he">ככל שהתעקש יותר, האמינו לו פחות: ההתעקשות הגבירה את הספק.</explanation>
+  </question>
+  <question id="psy_english_131" level="4">
+    <prompt lang="he">השלימו: The patient's condition remained ___, neither improving nor getting worse</prompt>
+    <answer correct="false">improving</answer>
+    <answer correct="true">stable</answer>
+    <answer correct="false">erratic</answer>
+    <answer correct="false">deteriorating</answer>
+    <explanation lang="he">stable פירושה יציב: לא משתפר ולא מחמיר.</explanation>
+  </question>
+  <question id="psy_english_132" level="4">
+    <prompt lang="he">השלימו: Trying to argue with him is ___; he never changes his mind</prompt>
+    <answer correct="true">futile</answer>
+    <answer correct="false">fruitful</answer>
+    <answer correct="false">essential</answer>
+    <answer correct="false">rewarding</answer>
+    <explanation lang="he">futile פירושה חסר תוחלת. אם הוא אף פעם לא משנה את דעתו, הוויכוח לשווא.</explanation>
+  </question>
+  <question id="psy_english_133" level="4">
+    <prompt lang="he">קראו: "The drug proved effective, albeit with some mild side effects." מה נכון?</prompt>
+    <answer correct="false">It worked and had no side effects</answer>
+    <answer correct="false">It failed but had mild side effects</answer>
+    <answer correct="true">It worked despite mild side effects</answer>
+    <answer correct="false">It had severe side effects</answer>
+    <explanation lang="he">albeit פירושה אם כי: התרופה הייתה יעילה, אם כי עם תופעות לוואי קלות.</explanation>
+  </question>
+  <question id="psy_english_134" level="4">
+    <prompt lang="he">השלימו: He is so ___ with money that he refuses to buy a new coat</prompt>
+    <answer correct="false">generous</answer>
+    <answer correct="true">frugal</answer>
+    <answer correct="false">careless</answer>
+    <answer correct="false">wasteful</answer>
+    <explanation lang="he">frugal פירושה חסכן מאוד: מסרב להוציא כסף גם על מעיל.</explanation>
+  </question>
+  <question id="psy_english_135" level="4">
+    <prompt lang="he">השלימו: The company's profits were ___, so it hired hundreds of new workers</prompt>
+    <answer correct="false">declining</answer>
+    <answer correct="false">modest</answer>
+    <answer correct="true">soaring</answer>
+    <answer correct="false">negligible</answer>
+    <explanation lang="he">soaring פירושה מזנקים. רווחים גבוהים מאפשרים לגייס עובדים רבים.</explanation>
+  </question>
+  <question id="psy_english_136" level="4">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "It was not until midnight that she finished the report."</prompt>
+    <answer correct="false">She finished the report before midnight</answer>
+    <answer correct="false">She did not finish the report at all</answer>
+    <answer correct="true">She finished the report only at midnight</answer>
+    <answer correct="false">She stopped writing the report at midnight</answer>
+    <explanation lang="he">not until midnight פירושו רק בחצות: היא סיימה את הדוח רק בחצות.</explanation>
+  </question>
+  <question id="psy_english_137" level="4">
+    <prompt lang="he">השלימו: The teacher was ___; she let students hand in work late without penalty</prompt>
+    <answer correct="true">lenient</answer>
+    <answer correct="false">strict</answer>
+    <answer correct="false">harsh</answer>
+    <answer correct="false">rigid</answer>
+    <explanation lang="he">lenient פירושה מקל, סלחן: מאפשר הגשה באיחור בלי עונש.</explanation>
+  </question>
+  <question id="psy_english_138" level="4">
+    <prompt lang="he">השלימו: Despite many failures, she remained ___ and finally succeeded</prompt>
+    <answer correct="true">tenacious</answer>
+    <answer correct="false">discouraged</answer>
+    <answer correct="false">indifferent</answer>
+    <answer correct="false">hesitant</answer>
+    <explanation lang="he">tenacious פירושה עיקש ונחוש: לא ויתרה למרות הכישלונות.</explanation>
+  </question>
+  <question id="psy_english_139" level="4">
+    <prompt lang="he">קראו: "Fame can be fleeting; many stars are forgotten in a year." מה פירוש fleeting?</prompt>
+    <answer correct="false">lasting</answer>
+    <answer correct="true">brief</answer>
+    <answer correct="false">painful</answer>
+    <answer correct="false">rewarding</answer>
+    <explanation lang="he">fleeting פירושה חולף, קצר מועד: כוכבים רבים נשכחים בתוך שנה.</explanation>
+  </question>
+  <question id="psy_english_140" level="4">
+    <prompt lang="he">השלימו: The witness's story was ___, changing each time she told it</prompt>
+    <answer correct="false">consistent</answer>
+    <answer correct="false">convincing</answer>
+    <answer correct="false">reliable</answer>
+    <answer correct="true">inconsistent</answer>
+    <explanation lang="he">inconsistent פירושה לא עקבי: הסיפור השתנה בכל פעם.</explanation>
+  </question>
+  <question id="psy_english_141" level="4">
+    <prompt lang="he">השלימו: The plan is ___; we have the money, the staff and the time</prompt>
+    <answer correct="true">feasible</answer>
+    <answer correct="false">impossible</answer>
+    <answer correct="false">unrealistic</answer>
+    <answer correct="false">risky</answer>
+    <explanation lang="he">feasible פירושה בר ביצוע: יש את כל מה שצריך כדי לבצע את התוכנית.</explanation>
+  </question>
+  <question id="psy_english_142" level="4">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Rarely does he arrive on time."</prompt>
+    <answer correct="false">He is usually on time</answer>
+    <answer correct="true">He is usually late</answer>
+    <answer correct="false">He never arrives at all</answer>
+    <answer correct="false">He rarely arrives late</answer>
+    <explanation lang="he">Rarely does he arrive on time פירושו שרק לעיתים רחוקות הוא מגיע בזמן, כלומר בדרך כלל מאחר.</explanation>
+  </question>
+  <question id="psy_english_143" level="4">
+    <prompt lang="he">השלימו: The river was ___ by waste from the factory</prompt>
+    <answer correct="true">polluted</answer>
+    <answer correct="false">purified</answer>
+    <answer correct="false">protected</answer>
+    <answer correct="false">preserved</answer>
+    <explanation lang="he">polluted פירושה מזוהם. פסולת מפעל מזהמת נהרות.</explanation>
+  </question>
+  <question id="psy_english_144" level="4">
+    <prompt lang="he">השלימו: Critics were ___ about the plan, doubting it would ever work</prompt>
+    <answer correct="false">enthusiastic</answer>
+    <answer correct="false">confident</answer>
+    <answer correct="false">optimistic</answer>
+    <answer correct="true">skeptical</answer>
+    <explanation lang="he">skeptical פירושה ספקני: המבקרים פקפקו בכך שהתוכנית תעבוד.</explanation>
+  </question>
+  <question id="psy_english_145" level="4">
+    <prompt lang="he">השלימו: Mountain gorillas are ___ to extinction because so few remain</prompt>
+    <answer correct="false">immune</answer>
+    <answer correct="true">vulnerable</answer>
+    <answer correct="false">indifferent</answer>
+    <answer correct="false">resistant</answer>
+    <explanation lang="he">vulnerable פירושה פגיע. כשנשארו מעט פרטים, המין פגיע להכחדה.</explanation>
+  </question>
+  <question id="psy_english_146" level="4">
+    <prompt lang="he">קראו: "Even experts disagree about the painting's origin." מה אפשר להסיק?</prompt>
+    <answer correct="false">Experts know who painted it</answer>
+    <answer correct="true">Its origin is uncertain</answer>
+    <answer correct="false">The painting is a fake</answer>
+    <answer correct="false">Only experts like the painting</answer>
+    <explanation lang="he">אם אפילו המומחים חלוקים, המקור של הציור אינו ודאי.</explanation>
+  </question>
+  <question id="psy_english_147" level="4">
+    <prompt lang="he">השלימו: The storm was ___; nothing like it had ever been recorded</prompt>
+    <answer correct="false">routine</answer>
+    <answer correct="true">unprecedented</answer>
+    <answer correct="false">predictable</answer>
+    <answer correct="false">minor</answer>
+    <explanation lang="he">unprecedented פירושה חסר תקדים: דבר כזה לא נרשם מעולם.</explanation>
+  </question>
+  <question id="psy_english_148" level="4">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "She is anything but lazy."</prompt>
+    <answer correct="false">She is a little lazy</answer>
+    <answer correct="false">She is lazy about everything</answer>
+    <answer correct="false">She is lazy but clever</answer>
+    <answer correct="true">She is certainly not lazy</answer>
+    <explanation lang="he">anything but פירושו בשום אופן לא: היא בהחלט לא עצלנית.</explanation>
+  </question>
+  <question id="psy_english_149" level="4">
+    <prompt lang="he">השלימו: His ___ handwriting was so hard to read that nobody understood the note</prompt>
+    <answer correct="false">neat</answer>
+    <answer correct="true">illegible</answer>
+    <answer correct="false">elegant</answer>
+    <answer correct="false">careful</answer>
+    <explanation lang="he">illegible פירושה לא קריא, ולכן איש לא הבין את הפתק.</explanation>
+  </question>
+  <question id="psy_english_150" level="4">
+    <prompt lang="he">השלימו: The two theories seem different, but they are actually ___</prompt>
+    <answer correct="false">contradictory</answer>
+    <answer correct="false">unrelated</answer>
+    <answer correct="true">compatible</answer>
+    <answer correct="false">opposite</answer>
+    <explanation lang="he">but מציינת ניגוד ל-seem different: התאוריות בעצם מתיישבות זו עם זו (compatible).</explanation>
+  </question>
+  <question id="psy_english_151" level="4">
+    <prompt lang="he">השלימו: The documentary offered only a ___ look at the war, ignoring its deeper causes</prompt>
+    <answer correct="false">profound</answer>
+    <answer correct="false">thorough</answer>
+    <answer correct="false">detailed</answer>
+    <answer correct="true">superficial</answer>
+    <explanation lang="he">superficial פירושה שטחי. ignoring its deeper causes מראה שהמבט לא העמיק.</explanation>
+  </question>
+  <question id="psy_english_152" level="4">
+    <prompt lang="he">השלימו: His ___ remarks were meant to calm the angry crowd</prompt>
+    <answer correct="false">inflammatory</answer>
+    <answer correct="false">provocative</answer>
+    <answer correct="true">conciliatory</answer>
+    <answer correct="false">hostile</answer>
+    <explanation lang="he">conciliatory פירושה מפייס. דברים מפייסים נועדו להרגיע. inflammatory פירושה מסית.</explanation>
+  </question>
+  <question id="psy_english_153" level="4">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "No sooner had the show started than the lights went out."</prompt>
+    <answer correct="false">The lights went out before the show</answer>
+    <answer correct="false">The show started after the lights went out</answer>
+    <answer correct="true">The lights went out just as the show began</answer>
+    <answer correct="false">The show ended when the lights came on</answer>
+    <explanation lang="he">No sooner... than פירושו מיד לאחר ש-: האורות כבו ממש כשהמופע התחיל.</explanation>
+  </question>
+  <question id="psy_english_154" level="4">
+    <prompt lang="he">השלימו: Exercise can ___ the symptoms of stress, making people feel calmer</prompt>
+    <answer correct="true">alleviate</answer>
+    <answer correct="false">aggravate</answer>
+    <answer correct="false">intensify</answer>
+    <answer correct="false">prolong</answer>
+    <explanation lang="he">alleviate פירושו להקל. making people feel calmer מראה שהתסמינים פוחתים.</explanation>
+  </question>
+  <question id="psy_english_155" level="4">
+    <prompt lang="he">השלימו: The rules were applied ___; some people were punished and others were not</prompt>
+    <answer correct="false">consistently</answer>
+    <answer correct="true">arbitrarily</answer>
+    <answer correct="false">fairly</answer>
+    <answer correct="false">strictly</answer>
+    <explanation lang="he">arbitrarily פירושה באופן שרירותי, בלי היגיון קבוע: חלק נענשו וחלק לא.</explanation>
+  </question>
+  <question id="psy_english_156" level="4">
+    <prompt lang="he">השלימו: The CEO's ___ speech moved the audience to tears</prompt>
+    <answer correct="true">eloquent</answer>
+    <answer correct="false">monotonous</answer>
+    <answer correct="false">incoherent</answer>
+    <answer correct="false">tedious</answer>
+    <explanation lang="he">eloquent פירושה רהוט ומשכנע. נאום כזה יכול לרגש עד דמעות.</explanation>
+  </question>
+  <question id="psy_english_157" level="4">
+    <prompt lang="he">קראו: "The new policy has had an adverse effect on small businesses." מה נכון?</prompt>
+    <answer correct="true">It has harmed small businesses</answer>
+    <answer correct="false">It has helped small businesses</answer>
+    <answer correct="false">It has had no effect on businesses</answer>
+    <answer correct="false">It only affects large businesses</answer>
+    <explanation lang="he">adverse פירושה שלילי, מזיק: המדיניות פגעה בעסקים קטנים.</explanation>
+  </question>
+  <question id="psy_english_158" level="4">
+    <prompt lang="he">השלימו: Although the hike was ___, the view from the top made it worthwhile</prompt>
+    <answer correct="false">effortless</answer>
+    <answer correct="true">grueling</answer>
+    <answer correct="false">pleasant</answer>
+    <answer correct="false">short</answer>
+    <explanation lang="he">grueling פירושה מפרך. Although דורשת ניגוד: הטיול היה קשה, אבל הנוף הצדיק אותו.</explanation>
+  </question>
+  <question id="psy_english_159" level="4">
+    <prompt lang="he">השלימו: The suspect remained ___, refusing to answer any questions</prompt>
+    <answer correct="true">silent</answer>
+    <answer correct="false">talkative</answer>
+    <answer correct="false">cooperative</answer>
+    <answer correct="false">honest</answer>
+    <explanation lang="he">מי שמסרבים לענות על שאלות נשארים שותקים (silent).</explanation>
+  </question>
+  <question id="psy_english_160" level="4">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "She could hardly have been more helpful."</prompt>
+    <answer correct="false">She was not very helpful</answer>
+    <answer correct="false">She could have helped more</answer>
+    <answer correct="false">She was hardly ever helpful</answer>
+    <answer correct="true">She was extremely helpful</answer>
+    <explanation lang="he">could hardly have been more helpful פירושו שקשה היה לעזור יותר, כלומר עזרה מאוד.</explanation>
+  </question>
+  <question id="psy_english_161" level="5">
+    <prompt lang="he">השלימו: His ___ reply, a single word, frustrated the reporters</prompt>
+    <answer correct="false">verbose</answer>
+    <answer correct="false">rambling</answer>
+    <answer correct="false">elaborate</answer>
+    <answer correct="true">laconic</answer>
+    <explanation lang="he">laconic פירושה תמציתי עד קיצוניות, במילים מעטות מאוד, כמו תשובה של מילה אחת.</explanation>
+  </question>
+  <question id="psy_english_162" level="5">
+    <prompt lang="he">השלימו: The ___ employee agreed with everything the boss said, hoping for a promotion</prompt>
+    <answer correct="true">obsequious</answer>
+    <answer correct="false">defiant</answer>
+    <answer correct="false">insubordinate</answer>
+    <answer correct="false">candid</answer>
+    <explanation lang="he">obsequious פירושה חנפן ומתרפס: מסכים לכול כדי לזכות בקידום.</explanation>
+  </question>
+  <question id="psy_english_163" level="5">
+    <prompt lang="he">השלימו: The ___ child refused to obey any of the rules</prompt>
+    <answer correct="false">docile</answer>
+    <answer correct="true">recalcitrant</answer>
+    <answer correct="false">compliant</answer>
+    <answer correct="false">meek</answer>
+    <explanation lang="he">recalcitrant פירושה סרבן, מתנגד לסמכות. docile ו-compliant פירושן צייתן.</explanation>
+  </question>
+  <question id="psy_english_164" level="5">
+    <prompt lang="he">השלימו: The guard gave the bag only a ___ glance before waving us through</prompt>
+    <answer correct="false">meticulous</answer>
+    <answer correct="true">perfunctory</answer>
+    <answer correct="false">thorough</answer>
+    <answer correct="false">prolonged</answer>
+    <explanation lang="he">perfunctory פירושה שטחי, נעשה כלאחר יד ובלי תשומת לב.</explanation>
+  </question>
+  <question id="psy_english_165" level="5">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Far from being a failure, the project exceeded expectations."</prompt>
+    <answer correct="false">The project failed despite high hopes</answer>
+    <answer correct="false">The project was a partial failure</answer>
+    <answer correct="true">The project did better than expected</answer>
+    <answer correct="false">Expectations for the project were low</answer>
+    <explanation lang="he">Far from being a failure פירושו רחוק מכישלון: הפרויקט הצליח יותר מהצפוי.</explanation>
+  </question>
+  <question id="psy_english_166" level="5">
+    <prompt lang="he">השלימו: Her ___ explanation made the complex theory easy for everyone to grasp</prompt>
+    <answer correct="false">abstruse</answer>
+    <answer correct="false">convoluted</answer>
+    <answer correct="false">obscure</answer>
+    <answer correct="true">lucid</answer>
+    <explanation lang="he">lucid פירושה בהיר וצלול. abstruse ו-obscure פירושן קשה להבנה.</explanation>
+  </question>
+  <question id="psy_english_167" level="5">
+    <prompt lang="he">השלימו: The witness's ___ answers, which could be read two ways, annoyed the judge</prompt>
+    <answer correct="false">unequivocal</answer>
+    <answer correct="true">equivocal</answer>
+    <answer correct="false">explicit</answer>
+    <answer correct="false">forthright</answer>
+    <explanation lang="he">equivocal פירושה דו-משמעי ומתחמק. unequivocal פירושה חד-משמעי, ההפך.</explanation>
+  </question>
+  <question id="psy_english_168" level="5">
+    <prompt lang="he">השלימו: The ___ of evidence against him made his conviction almost certain</prompt>
+    <answer correct="false">dearth</answer>
+    <answer correct="false">scarcity</answer>
+    <answer correct="true">preponderance</answer>
+    <answer correct="false">absence</answer>
+    <explanation lang="he">preponderance פירושה רוב מכריע, כמות גדולה. dearth ו-scarcity פירושן מחסור.</explanation>
+  </question>
+  <question id="psy_english_169" level="5">
+    <prompt lang="he">קראו: "The author's claims, though plausible, are largely unsubstantiated." הטענות הן:</prompt>
+    <answer correct="true">believable but unproven</answer>
+    <answer correct="false">proven and convincing</answer>
+    <answer correct="false">false and unbelievable</answer>
+    <answer correct="false">proven but implausible</answer>
+    <explanation lang="he">plausible פירושה סביר, ו-unsubstantiated פירושה לא מבוסס בראיות.</explanation>
+  </question>
+  <question id="psy_english_170" level="5">
+    <prompt lang="he">השלימו: Despite his ___ upbringing, he became one of the richest men in the country</prompt>
+    <answer correct="true">impoverished</answer>
+    <answer correct="false">privileged</answer>
+    <answer correct="false">wealthy</answer>
+    <answer correct="false">luxurious</answer>
+    <explanation lang="he">impoverished פירושה עני מאוד. Despite דורשת ניגוד לעושר שהגיע אליו.</explanation>
+  </question>
+  <question id="psy_english_171" level="5">
+    <prompt lang="he">השלימו: The scientist was ___ in her research, checking every result three times</prompt>
+    <answer correct="false">cavalier</answer>
+    <answer correct="true">assiduous</answer>
+    <answer correct="false">negligent</answer>
+    <answer correct="false">haphazard</answer>
+    <explanation lang="he">assiduous פירושה שקדן ויסודי מאוד: בודקת כל תוצאה שלוש פעמים.</explanation>
+  </question>
+  <question id="psy_english_172" level="5">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Not once did he complain about the pain."</prompt>
+    <answer correct="false">He complained about the pain only once</answer>
+    <answer correct="false">He complained about the pain all the time</answer>
+    <answer correct="false">He felt no pain at all</answer>
+    <answer correct="true">He never complained about the pain</answer>
+    <explanation lang="he">Not once פירושו אף לא פעם אחת: הוא מעולם לא התלונן.</explanation>
+  </question>
+  <question id="psy_english_173" level="5">
+    <prompt lang="he">השלימו: The meeting was ___ by a series of pointless arguments</prompt>
+    <answer correct="false">expedited</answer>
+    <answer correct="false">facilitated</answer>
+    <answer correct="true">protracted</answer>
+    <answer correct="false">abbreviated</answer>
+    <explanation lang="he">protract פירושו להאריך ולמשוך. ויכוחים מיותרים מאריכים ישיבה.</explanation>
+  </question>
+  <question id="psy_english_174" level="5">
+    <prompt lang="he">השלימו: His ___ remarks about his rival were meant to hurt, not to inform</prompt>
+    <answer correct="false">benign</answer>
+    <answer correct="false">objective</answer>
+    <answer correct="true">disparaging</answer>
+    <answer correct="false">flattering</answer>
+    <explanation lang="he">disparaging פירושה מזלזל ומשפיל, וזה מתאים לכוונה לפגוע.</explanation>
+  </question>
+  <question id="psy_english_175" level="5">
+    <prompt lang="he">קראו: "The once-thriving port is now a mere shadow of its former self." מה נכון?</prompt>
+    <answer correct="true">The port has declined greatly</answer>
+    <answer correct="false">The port is busier than ever</answer>
+    <answer correct="false">The port was never important</answer>
+    <answer correct="false">The port has just been built</answer>
+    <explanation lang="he">once-thriving פירושו שפעם שגשג, ו-a shadow of its former self פירושו שנשאר ממנו מעט.</explanation>
+  </question>
+  <question id="psy_english_176" level="5">
+    <prompt lang="he">השלימו: Far from being ___, the general was praised for his courage in battle</prompt>
+    <answer correct="false">intrepid</answer>
+    <answer correct="true">pusillanimous</answer>
+    <answer correct="false">valiant</answer>
+    <answer correct="false">audacious</answer>
+    <explanation lang="he">pusillanimous פירושה פחדן. Far from being מציג את ההפך מהאומץ שבזכותו שובח.</explanation>
+  </question>
+  <question id="psy_english_177" level="5">
+    <prompt lang="he">השלימו: The report's findings were ___ by three independent studies with the same results</prompt>
+    <answer correct="false">refuted</answer>
+    <answer correct="false">undermined</answer>
+    <answer correct="true">corroborated</answer>
+    <answer correct="false">disputed</answer>
+    <explanation lang="he">corroborate פירושו לאשש. מחקרים שהגיעו לאותן תוצאות מאששים את הממצאים.</explanation>
+  </question>
+  <question id="psy_english_178" level="5">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Scarcely a day passes without some new scandal."</prompt>
+    <answer correct="false">New scandals are very rare</answer>
+    <answer correct="false">There was a scandal only one day</answer>
+    <answer correct="true">New scandals appear almost daily</answer>
+    <answer correct="false">Scandals pass quickly and are forgotten</answer>
+    <explanation lang="he">Scarcely a day passes without פירושו שכמעט אין יום בלי: שערוריות חדשות כמעט מדי יום.</explanation>
+  </question>
+  <question id="psy_english_179" level="5">
+    <prompt lang="he">השלימו: Usually ___, he surprised everyone by talking nonstop at the party</prompt>
+    <answer correct="false">garrulous</answer>
+    <answer correct="true">taciturn</answer>
+    <answer correct="false">sociable</answer>
+    <answer correct="false">loquacious</answer>
+    <explanation lang="he">taciturn פירושה שתקן. ההפתעה היא שאדם שבדרך כלל שותק דיבר בלי הפסקה.</explanation>
+  </question>
+  <question id="psy_english_180" level="5">
+    <prompt lang="he">השלימו: The billionaire was famously ___, refusing even to heat his own mansion</prompt>
+    <answer correct="false">munificent</answer>
+    <answer correct="true">parsimonious</answer>
+    <answer correct="false">extravagant</answer>
+    <answer correct="false">philanthropic</answer>
+    <explanation lang="he">parsimonious פירושה קמצן במיוחד: מסרב אפילו לחמם את ביתו.</explanation>
+  </question>
+  <question id="psy_english_181" level="5">
+    <prompt lang="he">השלימו: Her ___ remarks sounded wise but fell apart under closer examination</prompt>
+    <answer correct="false">cogent</answer>
+    <answer correct="false">incontrovertible</answer>
+    <answer correct="true">specious</answer>
+    <answer correct="false">rigorous</answer>
+    <explanation lang="he">specious פירושה נראה נכון במבט ראשון אך שגוי למעשה.</explanation>
+  </question>
+  <question id="psy_english_182" level="5">
+    <prompt lang="he">קראו: "The minister's resignation, long rumored, came as no surprise." מה נכון?</prompt>
+    <answer correct="false">The resignation shocked everyone</answer>
+    <answer correct="false">Nobody had expected her to resign</answer>
+    <answer correct="true">People had expected the resignation</answer>
+    <answer correct="false">The minister refused to resign</answer>
+    <explanation lang="he">long rumored פירושו שדובר על כך זמן רב, ולכן ההתפטרות לא הפתיעה: ציפו לה.</explanation>
+  </question>
+  <question id="psy_english_183" level="5">
+    <prompt lang="he">השלימו: The talks failed because both sides remained ___, refusing any compromise</prompt>
+    <answer correct="false">flexible</answer>
+    <answer correct="true">intransigent</answer>
+    <answer correct="false">conciliatory</answer>
+    <answer correct="false">amenable</answer>
+    <explanation lang="he">intransigent פירושה בלתי מתפשר, עיקש בעמדותיו.</explanation>
+  </question>
+  <question id="psy_english_184" level="5">
+    <prompt lang="he">השלימו: The ___ effects of the chemical did not appear until years after exposure</prompt>
+    <answer correct="false">immediate</answer>
+    <answer correct="false">beneficial</answer>
+    <answer correct="false">instantaneous</answer>
+    <answer correct="true">insidious</answer>
+    <explanation lang="he">insidious פירושה ערמומי, מזיק בהדרגה ובלי שמרגישים, כמו נזק שמתגלה רק אחרי שנים.</explanation>
+  </question>
+  <question id="psy_english_185" level="5">
+    <prompt lang="he">השלימו: To ___ the angry customers, the company offered full refunds</prompt>
+    <answer correct="true">placate</answer>
+    <answer correct="false">provoke</answer>
+    <answer correct="false">alienate</answer>
+    <answer correct="false">antagonize</answer>
+    <explanation lang="he">placate פירושו לפייס, להרגיע. החזר כספי נועד לפייס לקוחות כועסים.</explanation>
+  </question>
+  <question id="psy_english_186" level="5">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Were it not for her support, I would have given up long ago."</prompt>
+    <answer correct="true">Her support kept me from giving up</answer>
+    <answer correct="false">I gave up despite her support</answer>
+    <answer correct="false">She gave up long before I did</answer>
+    <answer correct="false">Without support, she would have quit</answer>
+    <explanation lang="he">Were it not for פירושו אלמלא: בזכות התמיכה שלה הדובר לא ויתר.</explanation>
+  </question>
+  <question id="psy_english_187" level="5">
+    <prompt lang="he">השלימו: Critics found the novel ___; its 900 pages could have been cut by half</prompt>
+    <answer correct="false">concise</answer>
+    <answer correct="false">succinct</answer>
+    <answer correct="false">terse</answer>
+    <answer correct="true">prolix</answer>
+    <explanation lang="he">prolix פירושה ארכני, מרבה במילים. שאר המילים פירושן תמציתי.</explanation>
+  </question>
+  <question id="psy_english_188" level="5">
+    <prompt lang="he">השלימו: The ruling ___ the journalist, proving her reports had been accurate all along</prompt>
+    <answer correct="false">incriminated</answer>
+    <answer correct="true">vindicated</answer>
+    <answer correct="false">condemned</answer>
+    <answer correct="false">discredited</answer>
+    <explanation lang="he">vindicate פירושו לטהר שם, להוכיח שמישהו צדק.</explanation>
+  </question>
+  <question id="psy_english_189" level="5">
+    <prompt lang="he">קראו: "The story, though widely repeated, is almost certainly apocryphal." הסיפור:</prompt>
+    <answer correct="true">probably untrue</answer>
+    <answer correct="false">definitely true</answer>
+    <answer correct="false">rarely told</answer>
+    <answer correct="false">recently invented</answer>
+    <explanation lang="he">apocryphal פירושה מפוקפק, כנראה לא אמיתי, גם אם מספרים אותו הרבה.</explanation>
+  </question>
+  <question id="psy_english_190" level="5">
+    <prompt lang="he">השלימו: Her ___ for detail made her an excellent proofreader</prompt>
+    <answer correct="false">disregard</answer>
+    <answer correct="false">contempt</answer>
+    <answer correct="true">penchant</answer>
+    <answer correct="false">aversion</answer>
+    <explanation lang="he">penchant פירושה נטייה או חיבה למשהו. חיבה לפרטים מתאימה להגהה.</explanation>
+  </question>
+  <question id="psy_english_191" level="5">
+    <prompt lang="he">השלימו: The fame of most pop stars proves ___, fading within a few years</prompt>
+    <answer correct="false">enduring</answer>
+    <answer correct="false">perennial</answer>
+    <answer correct="false">permanent</answer>
+    <answer correct="true">ephemeral</answer>
+    <explanation lang="he">ephemeral פירושה חולף, קצר מועד: התהילה דועכת בתוך כמה שנים.</explanation>
+  </question>
+  <question id="psy_english_192" level="5">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "Much as I admire his talent, I cannot excuse his behavior."</prompt>
+    <answer correct="false">I admire his behavior as much as his talent</answer>
+    <answer correct="false">His talent excuses his behavior</answer>
+    <answer correct="true">I admire his talent but not his behavior</answer>
+    <answer correct="false">I admire neither his talent nor behavior</answer>
+    <explanation lang="he">Much as פירושו עד כמה ש-, אף ש-: מעריכים את הכישרון, אבל לא סולחים על ההתנהגות.</explanation>
+  </question>
+  <question id="psy_english_193" level="5">
+    <prompt lang="he">השלימו: The old man's ___ advice proved right; everything he predicted came true</prompt>
+    <answer correct="true">prescient</answer>
+    <answer correct="false">misguided</answer>
+    <answer correct="false">naive</answer>
+    <answer correct="false">irrelevant</answer>
+    <explanation lang="he">prescient פירושה רואה את הנולד: כל מה שחזה התגשם.</explanation>
+  </question>
+  <question id="psy_english_194" level="5">
+    <prompt lang="he">השלימו: His ___ lifestyle, with three mansions and a private jet, shocked the voters</prompt>
+    <answer correct="false">austere</answer>
+    <answer correct="false">frugal</answer>
+    <answer correct="false">modest</answer>
+    <answer correct="true">ostentatious</answer>
+    <explanation lang="he">ostentatious פירושה ראוותני, שנועד להרשים. שלוש אחוזות ומטוס פרטי הם ראווה.</explanation>
+  </question>
+  <question id="psy_english_195" level="5">
+    <prompt lang="he">קראו: "Her apparent indifference belied her deep concern for the patients." מה נכון?</prompt>
+    <answer correct="false">She did not care about the patients</answer>
+    <answer correct="false">She seemed to care but did not</answer>
+    <answer correct="true">She cared deeply but hid it</answer>
+    <answer correct="false">The patients did not care about her</answer>
+    <explanation lang="he">belie פירושו להציג תמונה כוזבת: היא נראתה אדישה, אבל למעשה דאגה מאוד.</explanation>
+  </question>
+  <question id="psy_english_196" level="5">
+    <prompt lang="he">השלימו: The new law is ___; it has no means of enforcement</prompt>
+    <answer correct="true">toothless</answer>
+    <answer correct="false">draconian</answer>
+    <answer correct="false">stringent</answer>
+    <answer correct="false">rigorous</answer>
+    <explanation lang="he">toothless פירושו חסר שיניים, כלומר חוק בלי כוח אכיפה.</explanation>
+  </question>
+  <question id="psy_english_197" level="5">
+    <prompt lang="he">השלימו: The ___ student questioned every claim and demanded evidence for it</prompt>
+    <answer correct="false">credulous</answer>
+    <answer correct="false">gullible</answer>
+    <answer correct="true">discerning</answer>
+    <answer correct="false">naive</answer>
+    <explanation lang="he">discerning פירושה בעל שיקול דעת חד. credulous ו-gullible פירושן מאמין לכל דבר.</explanation>
+  </question>
+  <question id="psy_english_198" level="5">
+    <prompt lang="he">איזה משפט מביע את אותו רעיון? "The plan is anything but foolproof."</prompt>
+    <answer correct="false">The plan cannot fail</answer>
+    <answer correct="false">The plan is foolish</answer>
+    <answer correct="true">The plan could easily fail</answer>
+    <answer correct="false">The plan has been tested</answer>
+    <explanation lang="he">anything but foolproof פירושו רחוק מלהיות חסין טעויות: התוכנית עלולה בקלות להיכשל.</explanation>
+  </question>
+  <question id="psy_english_199" level="5">
+    <prompt lang="he">השלימו: He tried to ___ the issue with jargon so that no one would notice the error</prompt>
+    <answer correct="false">clarify</answer>
+    <answer correct="false">illuminate</answer>
+    <answer correct="true">obfuscate</answer>
+    <answer correct="false">simplify</answer>
+    <explanation lang="he">obfuscate פירושו לטשטש ולהסתיר. ז'רגון נועד כאן לבלבל ולהסתיר את הטעות.</explanation>
+  </question>
+  <question id="psy_english_200" level="5">
+    <prompt lang="he">קראו: "The new evidence did little to dispel doubts about his innocence." מה נכון?</prompt>
+    <answer correct="false">He was proven innocent</answer>
+    <answer correct="true">Doubts about him remained</answer>
+    <answer correct="false">All doubts were removed</answer>
+    <answer correct="false">There were never any doubts</answer>
+    <explanation lang="he">dispel פירושו להפיג. did little to dispel פירושו שהספקות כמעט לא הופגו ונשארו.</explanation>
+  </question>
+</question-bank>

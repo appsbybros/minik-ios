@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame dd722e5), statement by statement.
+// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame 69f01a4; a3f8ec2 added teamSourceX / teamSourceY, the
+// inverse of `team`, for the rebound physics), statement by statement.
 // Spec 06 sections 3.1 and 7. Units are presentation metres (X right, Y up, Z toward the camera).
 // Kotlin data classes become structs with `var` properties (so `copy(x = ...)` can be written as a mutated copy).
 // Only `CourtPoint` is compared by value on Android (`hoopKey != scene.hoops` in the renderer), so it alone gets
@@ -168,4 +169,12 @@ enum TripleShotWorldCoordinates {
     static func team(sourceX: Float, sourceY: Float, lift: Float = 0) -> CourtPoint {
         return CourtPoint(x: (sourceX - 834) * 0.014, y: lift, z: (sourceY - 531) * 0.034)
     }
+
+    /** The team court's source point under world point (x, z): the inverse of [team]. */
+    static func teamSourceX(x: Float) -> Float { return 834 + x / 0.014 }
+    static func teamSourceY(z: Float) -> Float { return 531 + z / 0.034 }
+
+    /// Kotlin positional call forms `teamSourceX(x)` / `teamSourceY(z)`.
+    static func teamSourceX(_ x: Float) -> Float { return teamSourceX(x: x) }
+    static func teamSourceY(_ z: Float) -> Float { return teamSourceY(z: z) }
 }

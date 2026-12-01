@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of model/TripleShotCharacters.kt (TripleShotGame 6c38131). Spec 01 section 7.3.
+// Port of model/TripleShotCharacters.kt (TripleShotGame 69f01a4: character 32 is "Dunkicorn" since 69f01a4). Spec 01
+// section 7.3.
 
 /**
  * Basketball ability ratings shared by human-controlled characters and character bots.
@@ -407,7 +408,7 @@ enum TripleShotCharacterRoster {
 
     static let unicorn32 = TripleShotCharacterProfile(
         id: ID_UNICORN_32,
-        displayName: "Sonic",
+        displayName: "Dunkicorn",
         gender: .MALE,
         ratings: BasketballRatings(
             inside: 92,

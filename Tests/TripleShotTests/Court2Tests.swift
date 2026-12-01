@@ -1,7 +1,9 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Area w-court2: TripleShotCourtView+Part2.swift (Kotlin TripleShotCourtView.kt 2655-5347, spec 09-court2).
+// Area w-court2: TripleShotCourtView+Part2.swift (Kotlin TripleShotCourtView.kt 2743-5722 at Android f5bc7f9,
+// spec 09-court2). The floor-metre 1-on-1 additions of f5bc7f9 (shot plans, layups, dunks, the painted 3-point line,
+// the defender levels) are covered at the end of this file.
 //
 // Golden vectors were produced on the JVM (kotlin-stdlib 2.3.21) by a harness that copies the Kotlin formulas of
 // this range verbatim (work/w-court2/harness/Court2Golden.kt, Timings.kt). Every Float is compared bit for bit.
@@ -319,7 +321,7 @@ final class Court2Tests: XCTestCase {
             let foot = court.worldGround(x: 500, y: 1500)
             func place(_ dx: Float, _ y: Float, age: Float) {
                 court.worldLooseBall = TripleShotLooseBall(start: CourtPoint(x: foot.x + dx, y: y, z: foot.z),
-                                                           velocity: CourtPoint(x: 0, y: 0, z: 0), gravity: 9.8)
+                                                           velocity: CourtPoint(x: 0, y: 0, z: 0))
                 court.oneOnOneLooseBallAgeSeconds = age
             }
             let label = "human=\(human)"
@@ -372,7 +374,7 @@ final class Court2Tests: XCTestCase {
             // The world ball lies on the floor at the (500, 1500) feet.
             let foot = court.worldGround(x: 500, y: 1500)
             court.worldLooseBall = TripleShotLooseBall(start: CourtPoint(x: foot.x, y: TripleShotLooseBall.RADIUS, z: foot.z),
-                                                       velocity: CourtPoint(x: 0, y: 0, z: 0), gravity: 9.8)
+                                                       velocity: CourtPoint(x: 0, y: 0, z: 0))
         }
 
         // Before the claim delay nobody may pick the ball up.
@@ -737,22 +739,24 @@ final class Court2Tests: XCTestCase {
         XCTAssertFalse(court.oneOnOneBallOnDefenderSide(defenderX: 700, handlerX: 500, ballX: 440))
     }
 
-    func testDunkLotteryPicksAnAuthoredFrame() {
+    /// Android aa30d9b: one dunk pose for the whole jump, facing the basket from the take-off spot; the computer
+    /// avoids repeating its last dunk when another frame with that facing exists.
+    func testDunkFrameFacesTheBasketAndAvoidsTheLastOne() {
         let court = TripleShotCourtView()
-        court.botCharacterId = TripleShotCharacterRoster.ID_WOMAN_DARK
-        let count = TripleShotCharacterVisualCatalog.find(characterId: court.botCharacterId)?.dunks.count ?? 0
-        XCTAssertGreaterThan(count, 0)
-        for serial in 0..<40 {
-            court.oneOnOneLooseEventSerial = Int64(serial)
-            court.oneOnOneBotRecentAttackIntensity01 = Float(serial % 10) / 9
-            court.oneOnOneBotLastDunkFrameIndex = serial % count
-            AndroidKitTestLoop.advance(millis: 7)   // the lottery is seeded from nanoTime()
-            let index = court.chooseOneOnOneBotDunkFrame()
-            XCTAssertTrue(index >= 0 && index < count, "index \(index)")
+        let id = TripleShotCharacterRoster.ID_WOMAN_DARK
+        let dunks = TripleShotCharacterVisualCatalog.find(characterId: id)?.dunks ?? []
+        XCTAssertFalse(dunks.isEmpty)
+        for facing in TripleShotPlayerRenderer.Facing.allCases {
+            let matching = dunks.indices.filter { dunks[$0].facing == facing }
+            let pool = matching.isEmpty ? Array(dunks.indices) : matching
+            for avoid in -1..<dunks.count {
+                AndroidKitTestLoop.advance(millis: 7)   // the choice is seeded from nanoTime()
+                let index = court.chooseOneOnOneDunkFrame(characterId: id, facing: facing, avoid: avoid)
+                XCTAssertTrue(pool.contains(index), "\(facing) avoid \(avoid): \(index)")
+                if pool.count > 1 { XCTAssertNotEqual(index, avoid, "\(facing)") }
+            }
         }
-        court.botCharacterId = "no_such_character"
-        XCTAssertEqual(court.chooseOneOnOneBotDunkFrame(), -1)
-        XCTAssertNil(court.currentOneOnOneBotDunkSprite())
+        XCTAssertEqual(court.chooseOneOnOneDunkFrame(characterId: "no_such_character", facing: .BACK, avoid: -1), -1)
     }
 
     // MARK: - Silent no-callback guards and bot teardown (spec 09 §8.2)
@@ -808,5 +812,203 @@ final class Court2Tests: XCTestCase {
         XCTAssertTrue(court.botEnabled)
         XCTAssertEqual(court.botLabel, "MAYA")
         XCTAssertNil(court.botCurrentStation)
+    }
+
+    // MARK: - 1-on-1 in floor metres (Android f5bc7f9: ec090ea, aa30d9b, 5a5a854, 151bb6a, f5bc7f9)
+
+    /// A laid-out 1v1 court (not attached: posted runnables stay queued) with both players placed in floor metres.
+    private func floorCourt() -> TripleShotCourtView {
+        let court = TripleShotCourtView()
+        court.layout(0, 0, 1080, 2340)
+        court.oneOnOneEnabled = true
+        court.botEnabled = true
+        return court
+    }
+
+    /// Places a player `dx` m right of and `dz` m in front of (toward the camera) the middle of the basket.
+    private func place(_ court: TripleShotCourtView, human: Bool, dx: Float, dz: Float) {
+        let hoop = court.worldHoop()
+        court.setOneOnOneFeetWorld(human: human, x: hoop.x + dx, z: hoop.z + dz)
+    }
+
+    func testFeetInFloorMetresAndThePaintedLine() {
+        let court = floorCourt()
+        place(court, human: true, dx: 0, dz: 5)
+        XCTAssertEqual(court.oneOnOneDistanceToBasketM(human: true), 5, accuracy: 0.002)
+        let feet = court.oneOnOneFeetWorld(human: true)
+        let hoop = court.worldHoop()
+        XCTAssertEqual(court.oneOnOneThreeLineM(human: true),
+                       OneOnOneCourtLines.threeLineM(courtId: court.premiumCourtId, dx: feet.x - hoop.x, dz: feet.z - hoop.z))
+        XCTAssertEqual(court.currentHumanShotZone(), .MID_RANGE)
+        place(court, human: true, dx: 0, dz: 3)
+        XCTAssertEqual(court.currentHumanShotZone(), .INSIDE)
+        let line = court.oneOnOneThreeLineM(human: true)
+        place(court, human: true, dx: 0, dz: line + 0.1)
+        XCTAssertEqual(court.currentHumanShotZone(), .THREE_POINT)
+        // The bot's zone uses the same painted line once the court is laid out.
+        place(court, human: false, dx: 0, dz: line + 0.1)
+        XCTAssertEqual(court.currentBotShotZone(), .THREE_POINT)
+        // Not a 1v1 court or not laid out: the documented fallbacks.
+        XCTAssertEqual(TripleShotCourtView().oneOnOneDistanceToBasketM(human: true), 6)
+        XCTAssertEqual(TripleShotCourtView().oneOnOneThreeLineM(human: false), 7)
+        // A world move is clamped to the 1v1 floor (x within 7.8 m of the hoop, z from 1.8 m behind it).
+        court.moveOneOnOneFeetWorldBy(human: true, dx: -40, dz: -40)
+        let clamped = court.oneOnOneFeetWorld(human: true)
+        XCTAssertGreaterThanOrEqual(clamped.x, hoop.x - 7.8 - 0.01)
+        XCTAssertGreaterThanOrEqual(clamped.z, hoop.z - 1.8 - 0.01)
+    }
+
+    func testComputerFinishByFloorMetresLaneAndContest() {
+        let court = floorCourt()
+        court.sharedHorseBallOwner = .BOT
+        // The defender far behind the shooter: an open lane and (almost) no contest.
+        place(court, human: true, dx: 0, dz: 9.5)
+        place(court, human: false, dx: 0, dz: 2.0)
+        XCTAssertTrue(court.oneOnOneBotIsAtFinishRange())
+        XCTAssertLessThanOrEqual(court.oneOnOneBotShotContest01(), OneOnOneShotPlan.DUNK_MAX_CONTEST)
+        XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 80), .DUNK)
+        XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 50), .LAYUP)
+        place(court, human: false, dx: 0, dz: 3.5)
+        XCTAssertFalse(court.oneOnOneBotIsAtFinishRange())
+        XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 80), .LAYUP)
+        place(court, human: false, dx: 0, dz: 6.0)
+        XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 80), .JUMPER)
+        // A defender standing in the lane: no dunk, and from 3.5 m no layup either.
+        place(court, human: false, dx: 0, dz: 3.5)
+        place(court, human: true, dx: 0, dz: 2.0)
+        XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 99), .JUMPER)
+        // Without the ball (or not laid out) it is always a jumper.
+        court.sharedHorseBallOwner = .HUMAN
+        XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 1, dunkAbility: 99), .JUMPER)
+    }
+
+    func testHumanShotPlanFollowsTheRecentRun() {
+        let court = floorCourt()
+        court.sharedHorseBallOwner = .HUMAN
+        place(court, human: false, dx: 0, dz: 9.5)
+        place(court, human: true, dx: 0, dz: 3.2)
+        // Standing: a jump shot in place.
+        XCTAssertEqual(court.planOneOnOneHumanShot(dunkAbility: 99).kind, .STILL_JUMPER)
+        // Running at the rim at 90% of top speed from 3.2 m, free: a dunk with a good dunker, else a layup.
+        let cap = OneOnOneShotPlan.runSpeedCapMps(speedRating: court.oneOnOneHumanSpeedRating)
+        court.oneOnOneHumanRunVelX = 0
+        court.oneOnOneHumanRunVelZ = -0.9 * cap
+        court.oneOnOneHumanRunAtNanos = ASystem.nanoTime()
+        XCTAssertEqual(court.planOneOnOneHumanShot(dunkAbility: 99).kind, .DUNK)
+        XCTAssertEqual(court.planOneOnOneHumanShot(dunkAbility: 40).kind, .LAYUP)
+        // The run is kept for 350 ms, then fades out by 700 ms.
+        AndroidKitTestLoop.advance(millis: 340)
+        XCTAssertEqual(court.oneOnOneHumanRecentRun().y, -0.9 * cap)
+        AndroidKitTestLoop.advance(millis: 400)
+        XCTAssertEqual(court.oneOnOneHumanRecentRun().y, 0)
+        XCTAssertEqual(court.planOneOnOneHumanShot(dunkAbility: 99).kind, .STILL_JUMPER)
+        // A finger-jitter sample (under 0.5 m/s) never erases the run; a real one replaces a stale run.
+        court.sampleOneOnOneHumanRunVelocity(from: CourtPoint(x: 0, y: 0, z: 0), to: CourtPoint(x: 0.001, y: 0, z: 0), dt: 0.016)
+        XCTAssertEqual(court.oneOnOneHumanRecentRun().x, 0)
+        court.sampleOneOnOneHumanRunVelocity(from: CourtPoint(x: 0, y: 0, z: 0), to: CourtPoint(x: 0.064, y: 0, z: 0), dt: 0.016)
+        XCTAssertEqual(court.oneOnOneHumanRecentRun().x, 4, accuracy: 0.001)
+        // Not the human's ball: no plan beyond a standing jumper.
+        court.sharedHorseBallOwner = .BOT
+        XCTAssertEqual(court.planOneOnOneHumanShot(dunkAbility: 99).kind, .STILL_JUMPER)
+    }
+
+    /// The jump shot jumps after the 120 ms gather and lands at ShotRelease.landMs; the layup takes two quick steps.
+    func testHumanShotMotionTimesFromShotRelease() {
+        let court = floorCourt()
+        court.sharedHorseBallOwner = .HUMAN
+        place(court, human: false, dx: 0, dz: 9.5)
+        place(court, human: true, dx: 0, dz: 5)
+        let now = ASystem.nanoTime()
+        let still = OneOnOneShotPlan.Plan(.STILL_JUMPER, 0, 0, 0, 0, 0)
+        XCTAssertEqual(court.beginOneOnOneHumanShotMotion(plan: still), ShotRelease.landMs(jumping: court.oneOnOneHumanJumpRating))
+        XCTAssertEqual(court.oneOnOneHumanJumpStartedAtNanos, now + ShotRelease.GATHER_MS * 1_000_000)
+        XCTAssertEqual(court.oneOnOneHumanJumpUntilNanos - court.oneOnOneHumanJumpStartedAtNanos,
+                       ShotRelease.airMs(jumping: court.oneOnOneHumanJumpRating) * 1_000_000)
+        XCTAssertEqual(court.oneOnOneHumanJumpHeightMultiplier, TripleShotCourtView.ONE_ON_ONE_JUMPER_LIFT_MULTIPLIER)
+        XCTAssertEqual(court.oneOnOneHumanActiveFinish, .JUMPER)
+        XCTAssertNotNil(court.oneOnOneHumanShotFacingLock)
+
+        let layup = OneOnOneShotPlan.plan(dx: 0, dz: 3.5, vx: 0,
+                                          vz: -0.9 * OneOnOneShotPlan.runSpeedCapMps(speedRating: court.oneOnOneHumanSpeedRating),
+                                          speedCapMps: OneOnOneShotPlan.runSpeedCapMps(speedRating: court.oneOnOneHumanSpeedRating),
+                                          dunkAbility: 40, laneOpen: true, contest01: 0)
+        XCTAssertEqual(layup.kind, .LAYUP)
+        let releaseIn = court.beginOneOnOneHumanShotMotion(plan: layup)
+        XCTAssertEqual(releaseIn, 2 * OneOnOneShotPlan.LAYUP_STEP_MS + OneOnOneShotPlan.LAYUP_AIR_MS / 2)
+        XCTAssertEqual(court.oneOnOneHumanActiveFinish, .LAYUP)
+        XCTAssertEqual(court.oneOnOneHumanJumpHeightMultiplier, TripleShotCourtView.ONE_ON_ONE_LAYUP_LIFT_MULTIPLIER)
+        // The two steps carry the feet toward the rim.
+        let before = court.oneOnOneDistanceToBasketM(human: true)
+        AndroidKitTestLoop.advance(millis: 2 * OneOnOneShotPlan.LAYUP_STEP_MS + 20)
+        XCTAssertLessThan(court.oneOnOneDistanceToBasketM(human: true), before - 1)
+    }
+
+    /// Owner item 5: the computer's drive moves in floor metres at the human's top speed for the same Speed rating,
+    /// and its dribble stops 1.45 m from the basket.
+    func testComputerDriveStepIsCappedLikeAHuman() {
+        let court = floorCourt()
+        court.sharedHorseBallOwner = .BOT
+        place(court, human: true, dx: 6, dz: 9)
+        place(court, human: false, dx: 0, dz: 6)
+        let before = court.oneOnOneDistanceToBasketM(human: false)
+        court.moveOneOnOneBotAttackStep(forwardDp: 3.85, lateralDp: 0)
+        let step = before - court.oneOnOneDistanceToBasketM(human: false)
+        let expected = OneOnOneShotPlan.runSpeedCapMps(speedRating: court.oneOnOneBotSpeedRating) *
+            TripleShotCourtView.ONE_ON_ONE_BOT_ATTACK_TICK_SECONDS
+        XCTAssertEqual(step, expected, accuracy: 0.002)
+        place(court, human: false, dx: 0, dz: 1.5)
+        AndroidKitTestLoop.advance(millis: 200)   // a stale step uses the 48 ms tick again
+        court.moveOneOnOneBotAttackStep(forwardDp: 3.85, lateralDp: 0)
+        XCTAssertGreaterThanOrEqual(court.oneOnOneDistanceToBasketM(human: false), TripleShotCourtView.ONE_ON_ONE_BOT_RIM_STOP_M - 0.002)
+        // During a dunk the drive step does nothing.
+        court.oneOnOneBotDunkActive = true
+        let frozen = court.oneOnOneFeetWorld(human: false)
+        AndroidKitTestLoop.advance(millis: 48)
+        court.moveOneOnOneBotAttackStep(forwardDp: 3.85, lateralDp: 3.85)
+        XCTAssertEqual(court.oneOnOneFeetWorld(human: false), frozen)
+    }
+
+    /// Android ec090ea/aa30d9b: a 1v1 shot lives in the vertical plane hand -> basket, so its x starts several
+    /// metres left of the hoop. The old phone-width test ended every shot from beyond about 4.5 m on its first frame.
+    func testRadialShotOutsideIsMeasuredInMetres() {
+        let court = floorCourt()
+        let geometry = court.buildPhysicsGeometry()
+        let metresPerPx = court.worldVerticalScale()
+        let start = geometry.hoopCenterX - 7 / metresPerPx
+        let launch = makeShotState(x: start, y: geometry.hoopY + 0.4 / metresPerPx, vx: 0, vy: 0)
+        XCTAssertLessThan(start, -Float(court.width) * 0.35, "the old rule would have ended this 7 m shot at once")
+        XCTAssertFalse(court.oneOnOneRadialShotOutside(state: launch, geometry: geometry))
+        let underFloor = makeShotState(x: geometry.hoopCenterX,
+                                       y: geometry.hoopY + (TripleShotWorldCoordinates.RIM_HEIGHT + 0.35) / metresPerPx, vx: 0, vy: 0)
+        XCTAssertTrue(court.oneOnOneRadialShotOutside(state: underFloor, geometry: geometry))
+        let pastBasket = makeShotState(x: geometry.hoopCenterX + 9.2 / metresPerPx, y: geometry.hoopY, vx: 0, vy: 0)
+        XCTAssertTrue(court.oneOnOneRadialShotOutside(state: pastBasket, geometry: geometry))
+        let behindStart = TripleShotPhysics.ShotState(
+            x: start - 9.2 / metresPerPx, y: geometry.hoopY, vx: 0, vy: 0,
+            startX: start, startY: geometry.hoopY, targetX: geometry.hoopCenterX, targetY: geometry.hoopY,
+            initialVx: 0, initialVy: 0, gravity: geometry.gravityPxPerSec2, expectedFlightSeconds: 1,
+            pathMode: .NORMAL, initialCurveAccelerationX: 0
+        )
+        XCTAssertTrue(court.oneOnOneRadialShotOutside(state: behindStart, geometry: geometry))
+    }
+
+    /// Android 151bb6a + f5bc7f9: the court keeps the chosen defender level (TOUGH when none is given) and the
+    /// computer never reaches for the ball in the first 1.2 s of a human possession.
+    func testDefenderLevelAndPossessionGrace() {
+        let court = TripleShotCourtView()
+        XCTAssertEqual(court.oneOnOneDefense, DefenseTuning.oneOnOne(level: .TOUGH))
+        court.setOneOnOneEnabled(enabled: true, defenseLevel: .EASY)
+        XCTAssertEqual(court.oneOnOneDefense, DefenseTuning.oneOnOne(level: .EASY))
+        court.setOneOnOneEnabled(enabled: false)
+        XCTAssertEqual(court.oneOnOneDefense, DefenseTuning.oneOnOne(level: .TOUGH))
+
+        let laidOut = TripleShotCourtView()
+        laidOut.layout(0, 0, 1080, 2340)
+        laidOut.setOneOnOneEnabled(enabled: true, defenseLevel: .NORMAL)
+        let now = ASystem.nanoTime()
+        laidOut.oneOnOneGiveBallToHuman()
+        XCTAssertEqual(laidOut.oneOnOneHumanStealProtectedUntilNanos,
+                       now + DefenseTuning.humanPossessionGraceMs(levelProtectionMs: 504) * 1_000_000)
+        XCTAssertEqual(laidOut.oneOnOneHumanStealProtectedUntilNanos, now + 1_200 * 1_000_000)
     }
 }

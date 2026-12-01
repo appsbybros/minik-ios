@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="he">
+  <question id="sci_biology_001" level="1">
+    <prompt lang="he">מהי יחידת החיים הבסיסית?</prompt>
+    <answer correct="false">האטום</answer>
+    <answer correct="true">התא</answer>
+    <answer correct="false">האיבר</answer>
+    <answer correct="false">הרקמה</answer>
+    <explanation lang="he">כל יצור חי בנוי מתא אחד או יותר, והתא הוא היחידה הקטנה ביותר שמקיימת תהליכי חיים.</explanation>
+  </question>
+  <question id="sci_biology_002" level="1">
+    <prompt lang="he">איזה איבר מזרים את הדם בכל הגוף?</prompt>
+    <answer correct="false">הריאות</answer>
+    <answer correct="true">הלב</answer>
+    <answer correct="false">הכבד</answer>
+    <answer correct="false">הכליות</answer>
+    <explanation lang="he">הלב הוא שריר שמתכווץ במנוחה כ-60 עד 100 פעמים בדקה ודוחף את הדם בכלי הדם.</explanation>
+  </question>
+  <question id="sci_biology_003" level="1">
+    <prompt lang="he">איזה גז קולטים הצמחים מהאוויר כדי לייצר מזון?</prompt>
+    <answer correct="false">חמצן</answer>
+    <answer correct="true">פחמן דו-חמצני</answer>
+    <answer correct="false">חנקן</answer>
+    <answer correct="false">מימן</answer>
+    <explanation lang="he">בהטמעה הצמחים מחברים פחמן דו-חמצני מהאוויר עם מים ובונים מהם סוכרים.</explanation>
+  </question>
+  <question id="sci_biology_004" level="1">
+    <prompt lang="he">איזה איבר שולט בגוף ומאפשר לנו לחשוב?</prompt>
+    <answer correct="false">הלב</answer>
+    <answer correct="false">הקיבה</answer>
+    <answer correct="false">עמוד השדרה</answer>
+    <answer correct="true">המוח</answer>
+    <explanation lang="he">המוח מקבל אותות מהחושים, מעבד אותם ושולח פקודות לשרירים דרך העצבים.</explanation>
+  </question>
+  <question id="sci_biology_005" level="1">
+    <prompt lang="he">איזה חלק של הצמח קולט מים מהקרקע?</prompt>
+    <answer correct="false">העלים</answer>
+    <answer correct="true">השורשים</answer>
+    <answer correct="false">הפרחים</answer>
+    <answer correct="false">הקליפה</answer>
+    <explanation lang="he">השורשים קולטים מים ומינרלים, בעיקר דרך שערות כשורשים זעירות, וגם מעגנים את הצמח בקרקע.</explanation>
+  </question>
+  <question id="sci_biology_006" level="1">
+    <prompt lang="he">מה מעניק לצמחים את הצבע הירוק?</prompt>
+    <answer correct="true">כלורופיל</answer>
+    <answer correct="false">המוגלובין</answer>
+    <answer correct="false">אנתוציאנין</answer>
+    <answer correct="false">מלנין</answer>
+    <explanation lang="he">כלורופיל הוא פיגמנט בכלורופלסטים שבולע אור אדום וכחול ומחזיר אור ירוק.</explanation>
+  </question>
+  <question id="sci_biology_007" level="1">
+    <prompt lang="he">איך נקראים בעלי חיים שיש להם עמוד שדרה?</prompt>
+    <answer correct="false">חסרי חוליות</answer>
+    <answer correct="false">פרוקי רגליים</answer>
+    <answer correct="true">בעלי חוליות</answer>
+    <answer correct="false">רכיכות</answer>
+    <explanation lang="he">לבעלי חוליות, כמו דגים, עופות ויונקים, יש עמוד שדרה הבנוי מחוליות.</explanation>
+  </question>
+  <question id="sci_biology_008" level="1">
+    <prompt lang="he">איזה מבעלי החיים האלה הוא יונק?</prompt>
+    <answer correct="true">עטלף</answer>
+    <answer correct="false">פינגווין</answer>
+    <answer correct="false">כריש</answer>
+    <answer correct="false">תנין</answer>
+    <explanation lang="he">עטלפים הם יונקים: יש להם פרווה והם מניקים את צאצאיהם. הם היונקים היחידים שמעופפים באמת.</explanation>
+  </question>
+  <question id="sci_biology_009" level="1">
+    <prompt lang="he">איך נקרא בעל חיים שאוכל רק צמחים?</prompt>
+    <answer correct="false">אוכל בשר</answer>
+    <answer correct="false">אוכל כל</answer>
+    <answer correct="false">אוכל נבלות</answer>
+    <answer correct="true">אוכל צמחים</answer>
+    <explanation lang="he">אוכלי צמחים, כמו פרות וארנבים, ניזונים רק מצמחים, והשיניים ומערכת העיכול שלהם מותאמות לכך.</explanation>
+  </question>
+  <question id="sci_biology_010" level="1">
+    <prompt lang="he">איך נקראים יצורים שמייצרים בעצמם את המזון שלהם, כמו צמחים?</prompt>
+    <answer correct="false">צרכנים</answer>
+    <answer correct="false">מפרקים</answer>
+    <answer correct="false">טורפים</answer>
+    <answer correct="true">יצרנים</answer>
+    <explanation lang="he">יצרנים מייצרים מזון מחומרים פשוטים, לרוב בהטמעה, ובהם מתחילות כמעט כל שרשראות המזון.</explanation>
+  </question>
+  <question id="sci_biology_011" level="1">
+    <prompt lang="he">אילו יצורים הם המפרקים העיקריים של צמחים ובעלי חיים מתים?</prompt>
+    <answer correct="true">פטריות וחיידקים</answer>
+    <answer correct="false">טחבים ושרכים</answer>
+    <answer correct="false">עופות וזוחלים</answer>
+    <answer correct="false">עשבים ועצים</answer>
+    <explanation lang="he">המפרקים מפרקים חומר מת לחומרים פשוטים ומחזירים מינרלים לקרקע, כדי שהצמחים ישתמשו בהם שוב.</explanation>
+  </question>
+  <question id="sci_biology_012" level="1">
+    <prompt lang="he">באילו איברים בני אדם נושמים?</prompt>
+    <answer correct="false">הכליות</answer>
+    <answer correct="false">הקיבה</answer>
+    <answer correct="false">הכבד</answer>
+    <answer correct="true">הריאות</answer>
+    <explanation lang="he">בריאות החמצן עובר מהאוויר אל הדם, והפחמן הדו-חמצני עובר מהדם החוצה ונפלט בנשיפה.</explanation>
+  </question>
+  <question id="sci_biology_013" level="1">
+    <prompt lang="he">מהו האיבר הגדול ביותר בגוף האדם?</prompt>
+    <answer correct="false">הכבד</answer>
+    <answer correct="true">העור</answer>
+    <answer correct="false">המוח</answer>
+    <answer correct="false">הריאות</answer>
+    <explanation lang="he">העור מכסה את כל הגוף ושוקל יותר מכל איבר אחר. הכבד הוא האיבר הפנימי הגדול ביותר.</explanation>
+  </question>
+  <question id="sci_biology_014" level="1">
+    <prompt lang="he">בערך כמה עצמות יש באדם בוגר?</prompt>
+    <answer correct="false">כ-156</answer>
+    <answer correct="true">כ-206</answer>
+    <answer correct="false">כ-106</answer>
+    <answer correct="false">כ-306</answer>
+    <explanation lang="he">לאדם בוגר יש כ-206 עצמות. לתינוקות יש יותר, אבל חלק מהן מתאחות זו לזו בזמן הגדילה.</explanation>
+  </question>
+  <question id="sci_biology_015" level="1">
+    <prompt lang="he">אילו תאי דם נושאים את החמצן?</prompt>
+    <answer correct="false">תאי דם לבנים</answer>
+    <answer correct="true">תאי דם אדומים</answer>
+    <answer correct="false">טסיות דם</answer>
+    <answer correct="false">תאי פלזמה</answer>
+    <explanation lang="he">תאי הדם האדומים מלאים בהמוגלובין, חלבון שקושר חמצן בריאות ומשחרר אותו ברקמות.</explanation>
+  </question>
+  <question id="sci_biology_016" level="1">
+    <prompt lang="he">איזה מדען ידוע בעיקר בזכות תורת האבולוציה בברירה טבעית?</prompt>
+    <answer correct="false">אייזק ניוטון</answer>
+    <answer correct="true">צ'ארלס דרווין</answer>
+    <answer correct="false">לואי פסטר</answer>
+    <answer correct="false">גרגור מנדל</answer>
+    <explanation lang="he">צ'ארלס דרווין תיאר את הברירה הטבעית בספרו "מוצא המינים", שיצא לאור ב-1859.</explanation>
+  </question>
+  <question id="sci_biology_017" level="1">
+    <prompt lang="he">אנטיביוטיקה היא תרופה שפועלת נגד אילו מחוללי מחלות?</prompt>
+    <answer correct="true">חיידקים</answer>
+    <answer correct="false">נגיפים</answer>
+    <answer correct="false">פריונים</answer>
+    <answer correct="false">תולעים טפיליות</answer>
+    <explanation lang="he">אנטיביוטיקה פוגעת במבנים שיש רק לחיידקים, כמו דופן התא שלהם. היא לא פועלת נגד נגיפים כמו שפעת.</explanation>
+  </question>
+  <question id="sci_biology_018" level="1">
+    <prompt lang="he">לאיזו מחלקה שייכות הצפרדעים?</prompt>
+    <answer correct="true">דו-חיים</answer>
+    <answer correct="false">זוחלים</answer>
+    <answer correct="false">דגים</answer>
+    <answer correct="false">יונקים</answer>
+    <explanation lang="he">דו-חיים כמו צפרדעים מתחילים את חייהם במים ונושמים בזימים, ובהמשך חיים ביבשה ונושמים בריאות ובעור.</explanation>
+  </question>
+  <question id="sci_biology_019" level="1">
+    <prompt lang="he">מה מהבאים אינו יצור חי?</prompt>
+    <answer correct="true">גביש מלח</answer>
+    <answer correct="false">פטרייה</answer>
+    <answer correct="false">חיידק</answer>
+    <answer correct="false">ספוג ים</answer>
+    <explanation lang="he">גביש יכול לגדול, אבל אין לו תאים, הוא לא ניזון, לא מתרבה ולא מגיב לסביבה.</explanation>
+  </question>
+  <question id="sci_biology_020" level="1">
+    <prompt lang="he">איך דבורים עוזרות לצמחים פורחים?</prompt>
+    <answer correct="false">משקות את האדמה סביב הצמח</answer>
+    <answer correct="false">אוכלות חרקים שפוגעים בעלים</answer>
+    <answer correct="true">מעבירות אבקה בין פרחים</answer>
+    <answer correct="false">מאווררות את האדמה ליד השורשים</answer>
+    <explanation lang="he">הדבורים מעבירות אבקה מפרח לפרח. ההאבקה הזאת מאפשרת לצמח ליצור זרעים.</explanation>
+  </question>
+  <question id="sci_biology_021" level="1">
+    <prompt lang="he">באיזה חלק של צמח טיפוסי מתרחשת רוב ההטמעה?</prompt>
+    <answer correct="false">השורשים</answer>
+    <answer correct="false">הפרחים</answer>
+    <answer correct="true">העלים</answer>
+    <answer correct="false">הזרעים</answer>
+    <explanation lang="he">העלים רחבים ודקים כדי לקלוט הרבה אור, והתאים שלהם מלאים בכלורופלסטים.</explanation>
+  </question>
+  <question id="sci_biology_022" level="1">
+    <prompt lang="he">איך נקרא השינוי של זחל לפרפר?</prompt>
+    <answer correct="false">הטמעה</answer>
+    <answer correct="false">תרדמת חורף</answer>
+    <answer correct="true">גלגול</answer>
+    <answer correct="false">נדידה</answer>
+    <explanation lang="he">בגלגול גוף בעל החיים משנה את צורתו. הזחל הופך לגולם, ובתוכו מתפתח הפרפר.</explanation>
+  </question>
+  <question id="sci_biology_023" level="1">
+    <prompt lang="he">איזה ויטמין העור מייצר כשהוא נחשף לשמש?</prompt>
+    <answer correct="false">ויטמין A</answer>
+    <answer correct="false">ויטמין C</answer>
+    <answer correct="true">ויטמין D</answer>
+    <answer correct="false">ויטמין K</answer>
+    <explanation lang="he">קרינת UVB מאפשרת לעור לייצר ויטמין D, שעוזר לגוף לספוג סידן ולבנות עצמות חזקות.</explanation>
+  </question>
+  <question id="sci_biology_024" level="1">
+    <prompt lang="he">היכן מתחיל העיכול?</prompt>
+    <answer correct="true">בפה</answer>
+    <answer correct="false">בקיבה</answer>
+    <answer correct="false">במעי הדק</answer>
+    <answer correct="false">במעי הגס</answer>
+    <explanation lang="he">השיניים מפוררות את המזון, והרוק מכיל עמילאז, אנזים שמתחיל לפרק עמילן.</explanation>
+  </question>
+  <question id="sci_biology_025" level="1">
+    <prompt lang="he">איך רוב הדגים מקבלים חמצן מהמים?</prompt>
+    <answer correct="false">בריאות</answer>
+    <answer correct="false">דרך הקשקשים</answer>
+    <answer correct="true">בזימים</answer>
+    <answer correct="false">דרך הסנפירים</answer>
+    <explanation lang="he">המים זורמים על פני הזימים, ודרך הדפנות הדקות שלהם החמצן עובר אל הדם.</explanation>
+  </question>
+  <question id="sci_biology_026" level="1">
+    <prompt lang="he">לאיזו ממלכה שייכות פטריות הכובע?</prompt>
+    <answer correct="false">צמחים</answer>
+    <answer correct="false">בעלי חיים</answer>
+    <answer correct="true">פטריות</answer>
+    <answer correct="false">חיידקים</answer>
+    <explanation lang="he">פטריות אינן צמחים: אין להן כלורופיל, והן ניזונות מספיגת חומרים מזינים מהסביבה.</explanation>
+  </question>
+  <question id="sci_biology_027" level="1">
+    <prompt lang="he">כמה רגליים יש לחרק?</prompt>
+    <answer correct="false">ארבע</answer>
+    <answer correct="false">שמונה</answer>
+    <answer correct="false">עשר</answer>
+    <answer correct="true">שש</answer>
+    <explanation lang="he">לחרקים בוגרים יש שש רגליים ושלושה חלקי גוף. לעכבישים יש שמונה רגליים, והם עכבישאים ולא חרקים.</explanation>
+  </question>
+  <question id="sci_biology_028" level="1">
+    <prompt lang="he">מה התפקיד העיקרי של תאי הדם הלבנים?</prompt>
+    <answer correct="false">נושאים חמצן</answer>
+    <answer correct="false">עוזרים לקרישת הדם</answer>
+    <answer correct="false">מובילים מזון מעוכל</answer>
+    <answer correct="true">נלחמים בזיהומים</answer>
+    <explanation lang="he">תאי הדם הלבנים הם חלק ממערכת החיסון. הם משמידים מחוללי מחלות ומייצרים נגדם נוגדנים.</explanation>
+  </question>
+  <question id="sci_biology_029" level="1">
+    <prompt lang="he">איזה איבר מעכל מזון בעזרת חומצה חזקה?</prompt>
+    <answer correct="false">הכבד</answer>
+    <answer correct="true">הקיבה</answer>
+    <answer correct="false">הכליות</answer>
+    <answer correct="false">שלפוחית השתן</answer>
+    <explanation lang="he">הקיבה מפרישה חומצה הידרוכלורית ואת האנזים פפסין, שמתחילים לפרק חלבונים.</explanation>
+  </question>
+  <question id="sci_biology_030" level="1">
+    <prompt lang="he">איך נקרא המקום הטבעי שבו יצור חי?</prompt>
+    <answer correct="false">שרשרת המזון שלו</answer>
+    <answer correct="false">הנישה שלו</answer>
+    <answer correct="true">בית הגידול שלו</answer>
+    <answer correct="false">האוכלוסייה שלו</answer>
+    <explanation lang="he">בית גידול הוא המקום שמספק ליצור מזון, מים, מחסה ותנאים מתאימים, למשל בריכה או יער.</explanation>
+  </question>
+  <question id="sci_biology_031" level="1">
+    <prompt lang="he">מה עושה חיסון?</prompt>
+    <answer correct="false">הורג את כל החיידקים בגוף</answer>
+    <answer correct="true">מאמן את מערכת החיסון נגד מחולל מחלה</answer>
+    <answer correct="false">מחליף תאי דם לבנים שמתו</answer>
+    <answer correct="false">מרפא מחלה שכבר התחילה</answer>
+    <explanation lang="he">חיסון חושף את מערכת החיסון לצורה או לחלק לא מזיקים של מחולל המחלה, כדי שתגיב מהר כשתפגוש אותו באמת.</explanation>
+  </question>
+  <question id="sci_biology_032" level="1">
+    <prompt lang="he">באיזה מכשיר משתמשים כדי לראות תאים?</prompt>
+    <answer correct="false">טלסקופ</answer>
+    <answer correct="false">סטטוסקופ</answer>
+    <answer correct="false">מדחום</answer>
+    <answer correct="true">מיקרוסקופ</answer>
+    <explanation lang="he">רוב התאים קטנים מכדי שנראה אותם בעין. מיקרוסקופ מגדיל אותם עשרות עד אלפי מונים.</explanation>
+  </question>
+  <question id="sci_biology_033" level="1">
+    <prompt lang="he">בני אדם, דובים וחזירים אוכלים גם צמחים וגם בעלי חיים. איך נקראים בעלי חיים כאלה?</prompt>
+    <answer correct="false">אוכלי צמחים</answer>
+    <answer correct="false">אוכלי בשר</answer>
+    <answer correct="true">אוכלי כל</answer>
+    <answer correct="false">מפרקים</answer>
+    <explanation lang="he">אוכלי כל ניזונים גם מצמחים וגם מבעלי חיים, ולכן הם יכולים לעבור למזון אחר כשאחד מהם חסר.</explanation>
+  </question>
+  <question id="sci_biology_034" level="1">
+    <prompt lang="he">איך נקרא המבנה של מולקולת DNA?</prompt>
+    <answer correct="false">טבעת יחידה</answer>
+    <answer correct="true">סליל כפול</answer>
+    <answer correct="false">יריעה שטוחה</answer>
+    <answer correct="false">סליל משולש</answer>
+    <explanation lang="he">ה-DNA בנוי משני גדילים שמתפתלים זה סביב זה, כמו סולם מפותל.</explanation>
+  </question>
+  <question id="sci_biology_035" level="1">
+    <prompt lang="he">איזה גז משחררים הצמחים בהטמעה?</prompt>
+    <answer correct="false">פחמן דו-חמצני</answer>
+    <answer correct="true">חמצן</answer>
+    <answer correct="false">חנקן</answer>
+    <answer correct="false">מתאן</answer>
+    <explanation lang="he">בהטמעה הצמחים מפרקים מים ומשחררים את החמצן כתוצר לוואי. זה החמצן שאנחנו נושמים.</explanation>
+  </question>
+  <question id="sci_biology_036" level="1">
+    <prompt lang="he">מה פירוש הדבר שמין מסוים נכחד?</prompt>
+    <answer correct="false">הוא עבר לבית גידול חדש</answer>
+    <answer correct="false">הוא מוגן בחוק</answer>
+    <answer correct="false">נותרו ממנו פרטים מעטים מאוד</answer>
+    <answer correct="true">לא נותרו ממנו פרטים חיים</answer>
+    <explanation lang="he">מין שנכחד נעלם לגמרי, כמו הדודו. מין שנותרו ממנו פרטים מעטים נקרא מין בסכנת הכחדה.</explanation>
+  </question>
+  <question id="sci_biology_037" level="1">
+    <prompt lang="he">אילו איברים מסננים את הדם ומייצרים שתן?</prompt>
+    <answer correct="false">הכבד</answer>
+    <answer correct="true">הכליות</answer>
+    <answer correct="false">שלפוחית השתן</answer>
+    <answer correct="false">הטחול</answer>
+    <explanation lang="he">הכליות מסננות מהדם פסולת ומים עודפים. השתן עובר משם אל שלפוחית השתן ונאגר בה.</explanation>
+  </question>
+  <question id="sci_biology_038" level="1">
+    <prompt lang="he">מה מוליך אותות חשמליים מהירים בין המוח לשאר הגוף?</prompt>
+    <answer correct="true">עצבים</answer>
+    <answer correct="false">כלי דם</answer>
+    <answer correct="false">גידים</answer>
+    <answer correct="false">עצמות</answer>
+    <explanation lang="he">עצבים הם צרורות של תאי עצב ארוכים שמוליכים אותות חשמליים אל המוח ואל חוט השדרה וממנו.</explanation>
+  </question>
+  <question id="sci_biology_039" level="1">
+    <prompt lang="he">מה צריכים רוב הזרעים כדי להתחיל לנבוט?</prompt>
+    <answer correct="false">רק אור חזק ואוויר יבש</answer>
+    <answer correct="false">מים מלוחים וקור</answer>
+    <answer correct="true">מים, חום וחמצן</answer>
+    <answer correct="false">חושך מוחלט ובלי אוויר</answer>
+    <explanation lang="he">המים מעוררים את הזרע, החום מאפשר לאנזימים לפעול והחמצן משמש לנשימה. רוב הזרעים לא זקוקים לאור.</explanation>
+  </question>
+  <question id="sci_biology_040" level="1">
+    <prompt lang="he">מי מבעלי החיים האלה הוא זוחל?</prompt>
+    <answer correct="true">נחש</answer>
+    <answer correct="false">סלמנדרה</answer>
+    <answer correct="false">לוויתן</answer>
+    <answer correct="false">קרפדה</answer>
+    <explanation lang="he">נחשים הם זוחלים: עורם יבש ומכוסה קשקשים. סלמנדרות וקרפדות הן דו-חיים, ולוויתן הוא יונק.</explanation>
+  </question>
+  <question id="sci_biology_041" level="2">
+    <prompt lang="he">איזה רעיון הוא חלק מתורת התא?</prompt>
+    <answer correct="false">תאים יכולים להיווצר מחומר דומם</answer>
+    <answer correct="false">רק בעלי חיים בנויים מתאים</answer>
+    <answer correct="false">לכל תא יש דופן תא</answer>
+    <answer correct="true">תאים חדשים נוצרים מתאים קיימים</answer>
+    <explanation lang="he">תורת התא קובעת שכל היצורים החיים בנויים מתאים, שהתא הוא יחידת החיים הבסיסית ושכל תא נוצר מתא אחר.</explanation>
+  </question>
+  <question id="sci_biology_042" level="2">
+    <prompt lang="he">מה אין לתאים פרוקריוטיים, כמו חיידקים?</prompt>
+    <answer correct="true">גרעין</answer>
+    <answer correct="false">קרום תא</answer>
+    <answer correct="false">ריבוזומים</answer>
+    <answer correct="false">DNA</answer>
+    <explanation lang="he">בפרוקריוטים ה-DNA נמצא בציטופלסמה, באזור שנקרא נוקלאואיד, בלי קרום שעוטף אותו.</explanation>
+  </question>
+  <question id="sci_biology_043" level="2">
+    <prompt lang="he">באיזה אברון מתרחשת ההטמעה?</prompt>
+    <answer correct="false">מיטוכונדריה</answer>
+    <answer correct="false">גרעין</answer>
+    <answer correct="false">חלולית</answer>
+    <answer correct="true">כלורופלסט</answer>
+    <explanation lang="he">בכלורופלסטים נמצאים הכלורופיל והאנזימים שמנצלים את אנרגיית האור לבניית סוכר מפחמן דו-חמצני וממים.</explanation>
+  </question>
+  <question id="sci_biology_044" level="2">
+    <prompt lang="he">איזה מבנה יש בתאי צמח ואין בתאי בעלי חיים?</prompt>
+    <answer correct="false">קרום התא</answer>
+    <answer correct="false">מיטוכונדריה</answer>
+    <answer correct="true">דופן התא</answer>
+    <answer correct="false">ריבוזומים</answer>
+    <explanation lang="he">לתאי צמח יש דופן תא קשיחה מתאית מחוץ לקרום. לתאי בעלי חיים יש רק קרום תא.</explanation>
+  </question>
+  <question id="sci_biology_045" level="2">
+    <prompt lang="he">מה התפקיד העיקרי של קרום התא?</prompt>
+    <answer correct="false">בונה חלבונים בשביל התא</answer>
+    <answer correct="false">שומר את המידע התורשתי</answer>
+    <answer correct="false">הופך סוכר לאנרגיה בשביל התא</answer>
+    <answer correct="true">מבקר מה נכנס לתא ומה יוצא ממנו</answer>
+    <explanation lang="he">הקרום בררני: הוא מאפשר לחומרים מסוימים לעבור בחופשיות ומבקר את המעבר של אחרים.</explanation>
+  </question>
+  <question id="sci_biology_046" level="2">
+    <prompt lang="he">בדיפוזיה, לאן נעים החלקיקים?</prompt>
+    <answer correct="false">מריכוז נמוך לריכוז גבוה</answer>
+    <answer correct="false">רק דרך משאבות חלבון</answer>
+    <answer correct="true">מריכוז גבוה לריכוז נמוך</answer>
+    <answer correct="false">רק כשהתא משקיע ATP</answer>
+    <explanation lang="he">דיפוזיה היא תהליך סביל: התנועה האקראית של החלקיקים מפזרת אותם מאזור צפוף לאזור דליל.</explanation>
+  </question>
+  <question id="sci_biology_047" level="2">
+    <prompt lang="he">אוסמוזה היא דיפוזיה של איזה חומר דרך קרום בררני?</prompt>
+    <answer correct="true">מים</answer>
+    <answer correct="false">גלוקוז</answer>
+    <answer correct="false">חמצן</answer>
+    <answer correct="false">מלח</answer>
+    <explanation lang="he">באוסמוזה המים עוברים דרך קרום בררני אל הצד שבו ריכוז המומסים גבוה יותר.</explanation>
+  </question>
+  <question id="sci_biology_048" level="2">
+    <prompt lang="he">כמה כרומוזומים יש בתא גוף רגיל של אדם?</prompt>
+    <answer correct="false">23</answer>
+    <answer correct="false">44</answer>
+    <answer correct="true">46</answer>
+    <answer correct="false">48</answer>
+    <explanation lang="he">בתאי הגוף יש 46 כרומוזומים ב-23 זוגות: סדרה אחת מהאם וסדרה אחת מהאב.</explanation>
+  </question>
+  <question id="sci_biology_049" level="2">
+    <prompt lang="he">איזה בסיס מתזווג עם אדנין ב-DNA?</prompt>
+    <answer correct="false">גואנין</answer>
+    <answer correct="false">ציטוזין</answer>
+    <answer correct="false">אורציל</answer>
+    <answer correct="true">תימין</answer>
+    <explanation lang="he">ב-DNA, A מתזווג עם T ו-C מתזווג עם G בקשרי מימן. אורציל מחליף את התימין רק ב-RNA.</explanation>
+  </question>
+  <question id="sci_biology_050" level="2">
+    <prompt lang="he">איך נקראת קבוצה של פרטים מאותו מין שחיים באותו אזור?</prompt>
+    <answer correct="false">חברה ביולוגית</answer>
+    <answer correct="false">מערכת אקולוגית</answer>
+    <answer correct="false">מארג מזון</answer>
+    <answer correct="true">אוכלוסייה</answer>
+    <explanation lang="he">אוכלוסייה היא כל הפרטים של מין אחד באזור מסוים. כמה אוכלוסיות שחיות יחד יוצרות חברה ביולוגית.</explanation>
+  </question>
+  <question id="sci_biology_051" level="2">
+    <prompt lang="he">מהו גן?</prompt>
+    <answer correct="false">סוג של תא בדם</answer>
+    <answer correct="true">מקטע DNA שמקודד לתוצר מסוים</answer>
+    <answer correct="false">חלבון שמשכפל DNA</answer>
+    <answer correct="false">זוג כרומוזומים שלם</answer>
+    <explanation lang="he">גן הוא מקטע DNA שמכיל הוראות לתוצר אחד, לרוב חלבון. לאדם יש כ-20,000 גנים שמקודדים לחלבונים.</explanation>
+  </question>
+  <question id="sci_biology_052" level="2">
+    <prompt lang="he">מה נכון לגבי אלל שולט (דומיננטי)?</prompt>
+    <answer correct="false">הוא תמיד מגיע מהאב</answer>
+    <answer correct="true">הוא מתבטא גם כשיש ממנו עותק אחד</answer>
+    <answer correct="false">הוא תמיד הנפוץ יותר באוכלוסייה</answer>
+    <answer correct="false">הוא מופיע רק אצל נקבות</answer>
+    <explanation lang="he">די בעותק אחד של אלל שולט כדי שהתכונה תתבטא. אלל נסגן מתבטא רק כששני העותקים נסגנים.</explanation>
+  </question>
+  <question id="sci_biology_053" level="2">
+    <prompt lang="he">מהו הפנוטיפ של יצור?</prompt>
+    <answer correct="false">כל אוסף הגנים שלו</answer>
+    <answer correct="false">צמד האללים שיש לו</answer>
+    <answer correct="false">מספר הכרומוזומים שלו</answer>
+    <answer correct="true">התכונות הנצפות שלו</answer>
+    <explanation lang="he">הפנוטיפ הוא האופן שבו התכונות מתבטאות, כמו צבע העיניים. הגנוטיפ הוא האללים שגורמים להן.</explanation>
+  </question>
+  <question id="sci_biology_054" level="2">
+    <prompt lang="he">מה המשמעות של ברירה טבעית?</prompt>
+    <answer correct="true">פרטים מותאמים יותר משאירים יותר צאצאים</answer>
+    <answer correct="false">בעלי חיים בוחרים להשתנות כדי להתאים לסביבה</answer>
+    <answer correct="false">בני אדם מטפחים בעלי חיים לתכונות רצויות</answer>
+    <answer correct="false">איברים צומחים כשבעל החיים צריך אותם</answer>
+    <explanation lang="he">תכונות תורשתיות שעוזרות לשרוד ולהתרבות נעשות נפוצות יותר באוכלוסייה במהלך הדורות.</explanation>
+  </question>
+  <question id="sci_biology_055" level="2">
+    <prompt lang="he">מכמה חללים (עליות וחדרים) בנוי לב האדם?</prompt>
+    <answer correct="false">שניים</answer>
+    <answer correct="false">שלושה</answer>
+    <answer correct="true">ארבעה</answer>
+    <answer correct="false">שישה</answer>
+    <explanation lang="he">בלב יש שתי עליות שמקבלות דם ושני חדרים ששואבים אותו החוצה, אל הריאות ואל הגוף.</explanation>
+  </question>
+  <question id="sci_biology_056" level="2">
+    <prompt lang="he">איזה סוג דם נחשב לתורם האוניברסלי של תאי דם אדומים?</prompt>
+    <answer correct="true">O שלילי</answer>
+    <answer correct="false">AB חיובי</answer>
+    <answer correct="false">A שלילי</answer>
+    <answer correct="false">B חיובי</answer>
+    <explanation lang="he">על תאי דם אדומים מסוג O שלילי אין אנטיגנים מסוג A או B וגם לא Rh, ולכן בחירום אפשר לתת אותם כמעט לכל אחד.</explanation>
+  </question>
+  <question id="sci_biology_057" level="2">
+    <prompt lang="he">איזה איבר מייצר אינסולין?</prompt>
+    <answer correct="true">הלבלב</answer>
+    <answer correct="false">הכבד</answer>
+    <answer correct="false">בלוטת התריס</answer>
+    <answer correct="false">הכליות</answer>
+    <explanation lang="he">תאי בטא בלבלב מפרישים אינסולין, שעוזר לתאים לקלוט גלוקוז ומוריד את רמת הסוכר בדם.</explanation>
+  </question>
+  <question id="sci_biology_058" level="2">
+    <prompt lang="he">היכן מתרחש חילוף הגזים בריאות?</prompt>
+    <answer correct="false">בקנה הנשימה</answer>
+    <answer correct="false">בסמפונות</answer>
+    <answer correct="false">בסרעפת</answer>
+    <answer correct="true">בנאדיות</answer>
+    <explanation lang="he">הנאדיות הן מיליוני שקיקי אוויר זעירים עם דפנות דקות ונימים רבים, שיוצרים שטח פנים עצום לחילוף גזים.</explanation>
+  </question>
+  <question id="sci_biology_059" level="2">
+    <prompt lang="he">מה עושים העורקים?</prompt>
+    <answer correct="true">מובילים דם מהלב והלאה</answer>
+    <answer correct="false">מחזירים דם אל הלב</answer>
+    <answer correct="false">מחברים עורקים לוורידים ברקמות</answer>
+    <answer correct="false">מייצרים תאי דם אדומים</answer>
+    <explanation lang="he">לעורקים דפנות עבות וגמישות שעומדות בלחץ גבוה. רובם נושאים דם עשיר בחמצן, חוץ מעורק הריאה.</explanation>
+  </question>
+  <question id="sci_biology_060" level="2">
+    <prompt lang="he">מה מובילה העצה (קסילם) בצמח?</prompt>
+    <answer correct="true">מים ומינרלים מהשורשים</answer>
+    <answer correct="false">סוכרים מהעלים</answer>
+    <answer correct="false">חמצן אל השורשים</answer>
+    <answer correct="false">זרעים אל הפרחים</answer>
+    <explanation lang="he">צינורות העצה מובילים מים ומינרלים מומסים מהשורשים כלפי מעלה. השיפה מובילה סוכרים מהעלים.</explanation>
+  </question>
+  <question id="sci_biology_061" level="2">
+    <prompt lang="he">מהו דיות בצמחים?</prompt>
+    <answer correct="false">ייצור סוכר בעזרת אור</answer>
+    <answer correct="false">קליטת מים דרך העלים</answer>
+    <answer correct="false">העברת אבקה בין פרחים</answer>
+    <answer correct="true">איבוד אדי מים דרך העלים</answer>
+    <explanation lang="he">מים מתאדים מהעלים, בעיקר דרך הפיוניות. האידוי הזה עוזר למשוך מים מהשורשים כלפי מעלה.</explanation>
+  </question>
+  <question id="sci_biology_062" level="2">
+    <prompt lang="he">בערך איזה חלק מהאנרגיה עובר מדרג אחד בשרשרת המזון לדרג הבא?</prompt>
+    <answer correct="false">כ-1%</answer>
+    <answer correct="true">כ-10%</answer>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-90%</answer>
+    <explanation lang="he">רוב האנרגיה מנוצלת לתהליכי חיים או אובדת כחום, ולכן רק כ-10% נאגרים בגוף של הדרג הבא.</explanation>
+  </question>
+  <question id="sci_biology_063" level="2">
+    <prompt lang="he">איך נקרא קשר בין שני מינים שבו שניהם מרוויחים?</prompt>
+    <answer correct="false">טפילות</answer>
+    <answer correct="false">טריפה</answer>
+    <answer correct="true">הדדיות</answer>
+    <answer correct="false">תחרות</answer>
+    <explanation lang="he">בהדדיות שני הצדדים מרוויחים, למשל דבורים שמקבלות צוף ובאותו זמן מאביקות את הפרחים.</explanation>
+  </question>
+  <question id="sci_biology_064" level="2">
+    <prompt lang="he">מה מהבאים הוא דוגמה לטפילות?</prompt>
+    <answer correct="false">דבורה שמבקרת בפרח</answer>
+    <answer correct="false">אריה שצד זברה</answer>
+    <answer correct="true">קרצייה שניזונה מדם של כלב</answer>
+    <answer correct="false">שתי ציפורים שמתחרות על זרעים</answer>
+    <explanation lang="he">טפיל חי על הפונדקאי או בתוכו וניזון ממנו. הוא פוגע בו, אבל לרוב לא הורג אותו מהר.</explanation>
+  </question>
+  <question id="sci_biology_065" level="2">
+    <prompt lang="he">מהו מין פולש?</prompt>
+    <answer correct="false">מין מקומי שעומד להיכחד</answer>
+    <answer correct="false">כל מין שצד בעלי חיים אחרים</answer>
+    <answer correct="true">מין זר שמתפשט ופוגע בסביבה החדשה</answer>
+    <answer correct="false">מין שחי רק במקום אחד</answer>
+    <explanation lang="he">מינים פולשים, כמו קרפדת הקנה באוסטרליה, מגיעים בעזרת האדם למקום חדש, מתפשטים ופוגעים במינים המקומיים.</explanation>
+  </question>
+  <question id="sci_biology_066" level="2">
+    <prompt lang="he">באיזה ביום יש קרקע שקפואה לצמיתות (פרמפרוסט)?</prompt>
+    <answer correct="true">טונדרה</answer>
+    <answer correct="false">סוואנה</answer>
+    <answer correct="false">מדבר</answer>
+    <answer correct="false">יער גשם</answer>
+    <explanation lang="he">הטונדרה קרה וחסרת עצים. מתחת לשכבה עליונה דקה, הקרקע נשארת קפואה כל השנה.</explanation>
+  </question>
+  <question id="sci_biology_067" level="2">
+    <prompt lang="he">למי מאלה אין תאים בכלל?</prompt>
+    <answer correct="true">נגיף</answer>
+    <answer correct="false">חיידק</answer>
+    <answer correct="false">שמר</answer>
+    <answer correct="false">אמבה</answer>
+    <explanation lang="he">נגיף הוא חומר תורשתי בתוך מעטפת חלבון. אין לו תאים, והוא יכול להשתכפל רק בתוך תא מאכסן.</explanation>
+  </question>
+  <question id="sci_biology_068" level="2">
+    <prompt lang="he">מי גילה את הפניצילין ב-1928?</prompt>
+    <answer correct="false">לואי פסטר</answer>
+    <answer correct="false">רוברט קוך</answer>
+    <answer correct="true">אלכסנדר פלמינג</answer>
+    <answer correct="false">אדוארד ג'נר</answer>
+    <explanation lang="he">פלמינג הבחין שעובש הפניציליום הרג חיידקים בצלחת. הפניצילין הפך לאנטיביוטיקה הראשונה שנכנסה לשימוש נרחב.</explanation>
+  </question>
+  <question id="sci_biology_069" level="2">
+    <prompt lang="he">איזה מדען הראה שחימום הורג חיידקים במשקאות, בתהליך שנקרא היום על שמו?</prompt>
+    <answer correct="false">רוברט הוק</answer>
+    <answer correct="false">גרגור מנדל</answer>
+    <answer correct="true">לואי פסטר</answer>
+    <answer correct="false">קרל לינאוס</answer>
+    <explanation lang="he">בפסטור מחממים חלב או מיץ כדי להרוג את רוב החיידקים המזיקים. פסטר גם עזר לבסס את תורת החיידקים.</explanation>
+  </question>
+  <question id="sci_biology_070" level="2">
+    <prompt lang="he">באיזה צמח השתמש גרגור מנדל בניסויי התורשה המפורסמים שלו?</prompt>
+    <answer correct="false">תירס</answer>
+    <answer correct="true">אפונה</answer>
+    <answer correct="false">חיטה</answer>
+    <answer correct="false">עגבנייה</answer>
+    <explanation lang="he">מנדל הכליא אלפי צמחי אפונה וגילה שתכונות עוברות בתורשה ביחסים קבועים שאפשר לחזות.</explanation>
+  </question>
+  <question id="sci_biology_071" level="2">
+    <prompt lang="he">איזו תכונה משותפת לכל היונקים?</prompt>
+    <answer correct="true">הנקבות מייצרות חלב לצאצאים</answer>
+    <answer correct="false">כולם ממליטים ולדות חיים</answer>
+    <answer correct="false">כולם חיים ביבשה</answer>
+    <answer correct="false">לכולם יש קשקשים</answer>
+    <explanation lang="he">כל היונקים מניקים את צאצאיהם ויש להם שיער. הברווזן והקיפודנים אפילו מטילים ביצים.</explanation>
+  </question>
+  <question id="sci_biology_072" level="2">
+    <prompt lang="he">מהם אנזימים?</prompt>
+    <answer correct="false">שומנים שאוגרים אנרגיה</answer>
+    <answer correct="false">סוכרים שבונים דופן תא</answer>
+    <answer correct="true">חלבונים שמזרזים תגובות</answer>
+    <answer correct="false">מינרלים שמחזקים עצמות</answer>
+    <explanation lang="he">אנזימים הם זרזים ביולוגיים, ברובם חלבונים. הם מאיצים תגובות ואינם מתכלים בהן.</explanation>
+  </question>
+  <question id="sci_biology_073" level="2">
+    <prompt lang="he">איזו מולקולה היא "מטבע האנרגיה" העיקרי של התא?</prompt>
+    <answer correct="true">ATP</answer>
+    <answer correct="false">DNA</answer>
+    <answer correct="false">גלוקוז</answer>
+    <answer correct="false">כולסטרול</answer>
+    <explanation lang="he">ATP משחרר אנרגיה כשקבוצת הפוספט האחרונה שלו מתנתקת, והתא משתמש בה כמעט לכל עבודה שהוא עושה.</explanation>
+  </question>
+  <question id="sci_biology_074" level="2">
+    <prompt lang="he">איזה גז שמייצרים השמרים גורם לבצק לתפוח?</prompt>
+    <answer correct="false">חמצן</answer>
+    <answer correct="true">פחמן דו-חמצני</answer>
+    <answer correct="false">מתאן</answer>
+    <answer correct="false">אמוניה</answer>
+    <explanation lang="he">השמרים מתסיסים סוכרים לפחמן דו-חמצני ולאתנול. הגז יוצר בועות בבצק, והכוהל מתאדה באפייה.</explanation>
+  </question>
+  <question id="sci_biology_075" level="2">
+    <prompt lang="he">מהי הומאוסטזיס?</prompt>
+    <answer correct="false">גדילה של יצור עם הזמן</answer>
+    <answer correct="false">שינוי של מינים לאורך דורות</answer>
+    <answer correct="true">שמירה על סביבה פנימית יציבה</answer>
+    <answer correct="false">יצירת עותקים של DNA</answer>
+    <explanation lang="he">הומאוסטזיס שומרת על ערכים כמו חום הגוף, כמות המים ורמת הסוכר בדם בטווח צר.</explanation>
+  </question>
+  <question id="sci_biology_076" level="2">
+    <prompt lang="he">בערך מהו חום הגוף התקין של אדם?</prompt>
+    <answer correct="false">כ-33 מעלות</answer>
+    <answer correct="false">כ-35 מעלות</answer>
+    <answer correct="true">כ-37 מעלות</answer>
+    <answer correct="false">כ-40 מעלות</answer>
+    <explanation lang="he">גוף בריא נשמר סביב 37 מעלות צלזיוס, ובדרך כלל מדברים על חום כשהמדחום מראה 38 ומעלה.</explanation>
+  </question>
+  <question id="sci_biology_077" level="2">
+    <prompt lang="he">מה נוצר בחלוקת מיטוזה?</prompt>
+    <answer correct="false">ארבעה תאים עם חצי מהכרומוזומים</answer>
+    <answer correct="false">רק תאי זרע וביצית</answer>
+    <answer correct="false">שני תאים עם DNA שונה</answer>
+    <answer correct="true">שני תאים זהים לתא האם</answer>
+    <explanation lang="he">במיטוזה הכרומוזומים משוכפלים ומתחלקים שווה בשווה, ונוצרים שני תאים זהים לגדילה ולתיקון רקמות.</explanation>
+  </question>
+  <question id="sci_biology_078" level="2">
+    <prompt lang="he">מה התפקיד העיקרי של מיוזה?</prompt>
+    <answer correct="true">יצירת תאי מין, כמו זרע וביצית</answer>
+    <answer correct="false">תיקון עור פגוע</answer>
+    <answer correct="false">גדילה של הגוף</answer>
+    <answer correct="false">שכפול DNA לפני חלוקה</answer>
+    <explanation lang="he">המיוזה מחלקת את מספר הכרומוזומים בחצי, כך שבזרע או בביצית של אדם יש 23, וההפריה מחזירה ל-46.</explanation>
+  </question>
+  <question id="sci_biology_079" level="2">
+    <prompt lang="he">החיים מחולקים לשלושה תחומים (דומיינים). איזו רשימה נכונה?</prompt>
+    <answer correct="true">חיידקים, ארכאונים, איקריוטים</answer>
+    <answer correct="false">צמחים, בעלי חיים, פטריות</answer>
+    <answer correct="false">חיידקים, נגיפים, איקריוטים</answer>
+    <answer correct="false">פרוקריוטים, פרוטיסטים, בעלי חיים</answer>
+    <explanation lang="he">קרל ווז הציע את שלושת התחומים ב-1990. ארכאונים דומים לחיידקים במראה, אבל שונים מהם במולקולות מרכזיות.</explanation>
+  </question>
+  <question id="sci_biology_080" level="2">
+    <prompt lang="he">ממה בנויים חלבונים?</prompt>
+    <answer correct="false">חומצות שומן</answer>
+    <answer correct="true">חומצות אמינו</answer>
+    <answer correct="false">נוקלאוטידים</answer>
+    <answer correct="false">סוכרים פשוטים</answer>
+    <explanation lang="he">חלבונים הם שרשראות ארוכות של חומצות אמינו. יש 20 סוגים עיקריים, והסדר שלהם קובע את צורת החלבון.</explanation>
+  </question>
+  <question id="sci_biology_081" level="3">
+    <prompt lang="he">היכן בכלורופלסט מתרחשות תגובות האור של ההטמעה?</prompt>
+    <answer correct="false">בסטרומה</answer>
+    <answer correct="false">בין הקרום הפנימי לחיצוני</answer>
+    <answer correct="false">בגרגרי העמילן</answer>
+    <answer correct="true">בקרומי התילקואידים</answer>
+    <explanation lang="he">הכלורופיל בקרומי התילקואידים קולט אור ומייצר ATP ו-NADPH. מעגל קלווין משתמש בהם אחר כך בסטרומה.</explanation>
+  </question>
+  <question id="sci_biology_082" level="3">
+    <prompt lang="he">מה מייצרת נשימה תאית אווירנית מגלוקוז ומחמצן?</prompt>
+    <answer correct="false">עמילן, חמצן וחום</answer>
+    <answer correct="false">גלוקוז וחמצן</answer>
+    <answer correct="false">רק חומצת חלב</answer>
+    <answer correct="true">פחמן דו-חמצני, מים ו-ATP</answer>
+    <explanation lang="he">בנשימה התאית הגלוקוז מתפרק בעזרת חמצן לפחמן דו-חמצני ולמים, והאנרגיה שמשתחררת נאגרת ב-ATP.</explanation>
+  </question>
+  <question id="sci_biology_083" level="3">
+    <prompt lang="he">היכן בתא מתרחשת הגליקוליזה?</prompt>
+    <answer correct="true">בציטופלסמה</answer>
+    <answer correct="false">בגרעין</answer>
+    <answer correct="false">במטריקס של המיטוכונדריה</answer>
+    <answer correct="false">בכלורופלסט</answer>
+    <explanation lang="he">בגליקוליזה הגלוקוז מתפרק לשתי מולקולות פירובט בציטופלסמה, בנוכחות חמצן או בלעדיו.</explanation>
+  </question>
+  <question id="sci_biology_084" level="3">
+    <prompt lang="he">בזמן מאמץ קשה, איזה חומר מייצרים שרירים שחסר להם חמצן?</prompt>
+    <answer correct="false">אתנול</answer>
+    <answer correct="true">חומצת חלב</answer>
+    <answer correct="false">גלוקוז</answer>
+    <answer correct="false">שתנן</answer>
+    <explanation lang="he">כשאין די חמצן, תאי השריר הופכים פירובט לחומצת חלב. כך הגליקוליזה ממשיכה ומייצרת מעט ATP.</explanation>
+  </question>
+  <question id="sci_biology_085" level="3">
+    <prompt lang="he">מה גורם ל-ER המחוספס (הרשתית התוך-תאית) להיראות מחוספס?</prompt>
+    <answer correct="true">ריבוזומים שעל פניו</answer>
+    <answer correct="false">גבישי מלח קטנים</answer>
+    <answer correct="false">קפלים של DNA</answer>
+    <answer correct="false">ליזוזומים זעירים</answer>
+    <explanation lang="he">הריבוזומים שעל ה-ER המחוספס מייצרים חלבונים לקרומים או לייצוא מהתא. ה-ER החלק מייצר שומנים.</explanation>
+  </question>
+  <question id="sci_biology_086" level="3">
+    <prompt lang="he">איזה אברון משנה, ממיין ואורז חלבונים לשליחה?</prompt>
+    <answer correct="false">גרעינון</answer>
+    <answer correct="false">ליזוזום</answer>
+    <answer correct="true">מערכת גולג'י</answer>
+    <answer correct="false">צנטריול</answer>
+    <explanation lang="he">חלבונים מה-ER מגיעים למערכת גולג'י, שמשנה אותם, מסמנת אותם ושולחת אותם בשלפוחיות.</explanation>
+  </question>
+  <question id="sci_biology_087" level="3">
+    <prompt lang="he">מה יש בתוך ליזוזומים?</prompt>
+    <answer correct="false">כלורופיל</answer>
+    <answer correct="true">אנזימי עיכול</answer>
+    <answer correct="false">ה-DNA של התא</answer>
+    <answer correct="false">מים אגורים</answer>
+    <explanation lang="he">ליזוזומים הם שקיקים עם אנזימים שמפרקים חלקים בלויים, חלקיקי מזון ומחוללי מחלות שהתא בלע.</explanation>
+  </question>
+  <question id="sci_biology_088" level="3">
+    <prompt lang="he">במה שונה הובלה פעילה מדיפוזיה?</prompt>
+    <answer correct="false">היא מעבירה רק מים דרך קרומים</answer>
+    <answer correct="true">היא משקיעה אנרגיה כדי לנוע נגד מפל ריכוזים</answer>
+    <answer correct="false">היא לא צריכה חלבונים בקרום</answer>
+    <answer correct="false">היא קיימת רק בתאי צמח</answer>
+    <explanation lang="he">בהובלה פעילה חלבוני נשא משתמשים ב-ATP כדי להעביר חומרים מריכוז נמוך לריכוז גבוה.</explanation>
+  </question>
+  <question id="sci_biology_089" level="3">
+    <prompt lang="he">מה קורה לתא דם אדום שמכניסים למים מזוקקים?</prompt>
+    <answer correct="false">מתכווץ ומתקמט</answer>
+    <answer correct="false">לא משתנה</answer>
+    <answer correct="true">מתנפח ועלול להתפוצץ</answer>
+    <answer correct="false">מתחלק לשניים</answer>
+    <explanation lang="he">במים מזוקקים ריכוז המומסים נמוך משל התא, ולכן מים נכנסים באוסמוזה. בלי דופן תא, התא עלול להתפוצץ.</explanation>
+  </question>
+  <question id="sci_biology_090" level="3">
+    <prompt lang="he">תא צמח נמצא במים מלוחים מאוד. מה קורה לו?</prompt>
+    <answer correct="false">מתנפח עד שהוא מתפוצץ</answer>
+    <answer correct="false">קולט מים ונעשה קשיח יותר</answer>
+    <answer correct="false">כלום, כי הדופן חוסמת מים</answer>
+    <answer correct="true">הקרום שלו מתרחק מהדופן</answer>
+    <explanation lang="he">מים יוצאים מהתא באוסמוזה, התוכן מתכווץ והקרום מתרחק מהדופן. התהליך נקרא פלסמוליזה.</explanation>
+  </question>
+  <question id="sci_biology_091" level="3">
+    <prompt lang="he">עמילן הוא שרשרת ארוכה של אילו יחידות?</prompt>
+    <answer correct="true">גלוקוז</answer>
+    <answer correct="false">חומצות אמינו</answer>
+    <answer correct="false">חומצות שומן</answer>
+    <answer correct="false">נוקלאוטידים</answer>
+    <explanation lang="he">עמילן הוא רב-סוכר הבנוי מיחידות גלוקוז רבות. כך צמחים אוגרים אנרגיה, בעיקר בזרעים ובפקעות.</explanation>
+  </question>
+  <question id="sci_biology_092" level="3">
+    <prompt lang="he">למה בני אדם לא מסוגלים לעכל תאית, הסיבים התזונתיים שבצמחים?</prompt>
+    <answer correct="false">היא חלבון ולא סוכר</answer>
+    <answer correct="false">אין בה פחמן</answer>
+    <answer correct="true">חסר לנו אנזים שמפרק את הקשרים שלה</answer>
+    <answer correct="false">היא מתמוססת מהר מדי בקיבה</answer>
+    <explanation lang="he">גם תאית בנויה מגלוקוז, אבל לפירוק הקשרים שלה צריך צלולאז. פרות נעזרות בחיידקי מעיים שמייצרים אותו.</explanation>
+  </question>
+  <question id="sci_biology_093" level="3">
+    <prompt lang="he">מה קורה בדרך כלל לאנזים אנושי שמחממים לכ-60 מעלות?</prompt>
+    <answer correct="true">עובר דנטורציה ומפסיק לפעול</answer>
+    <answer correct="false">פועל מהר יותר לתמיד</answer>
+    <answer correct="false">הופך לסוכר</answer>
+    <answer correct="false">מייצר עותקים של עצמו</answer>
+    <explanation lang="he">החום שובר את הקשרים ששומרים על מבנה האנזים, ולכן האתר הפעיל כבר לא מתאים למצע.</explanation>
+  </question>
+  <question id="sci_biology_094" level="3">
+    <prompt lang="he">בערך באיזה pH פועל הכי טוב פפסין, אנזים של הקיבה?</prompt>
+    <answer correct="true">כ-2</answer>
+    <answer correct="false">כ-7</answer>
+    <answer correct="false">כ-9</answer>
+    <answer correct="false">כ-12</answer>
+    <explanation lang="he">פפסין מותאם לסביבה החומצית מאוד של הקיבה. רוב האנזימים במעי הדק פועלים הכי טוב סביב pH של 7 עד 8.</explanation>
+  </question>
+  <question id="sci_biology_095" level="3">
+    <prompt lang="he">איזה סוכר נמצא בנוקלאוטידים של RNA?</prompt>
+    <answer correct="true">ריבוז</answer>
+    <answer correct="false">דאוקסיריבוז</answer>
+    <answer correct="false">גלוקוז</answer>
+    <answer correct="false">פרוקטוז</answer>
+    <explanation lang="he">ב-RNA יש ריבוז, שיש בו אטום חמצן אחד יותר מבדאוקסיריבוז של ה-DNA. ב-RNA יש גם אורציל במקום תימין.</explanation>
+  </question>
+  <question id="sci_biology_096" level="3">
+    <prompt lang="he">מהו שעתוק?</prompt>
+    <answer correct="false">שכפול DNA לפני חלוקת התא</answer>
+    <answer correct="true">יצירת RNA לפי תבנית של DNA</answer>
+    <answer correct="false">בניית חלבון בריבוזום</answer>
+    <answer correct="false">חיתוך גנים מתוך ה-DNA</answer>
+    <explanation lang="he">בשעתוק האנזים RNA פולימראז קורא גן ובונה mRNA מתאים. באיקריוטים זה קורה בגרעין.</explanation>
+  </question>
+  <question id="sci_biology_097" level="3">
+    <prompt lang="he">מה תפקידו של tRNA בתרגום?</prompt>
+    <answer correct="false">מוציא את הגן מהגרעין</answer>
+    <answer correct="false">מחבר את שני גדילי ה-DNA</answer>
+    <answer correct="true">מביא חומצות אמינו לריבוזום</answer>
+    <answer correct="false">חותך אינטרונים מה-mRNA</answer>
+    <explanation lang="he">כל tRNA נושא חומצת אמינו אחת, ויש לו אנטיקודון שמתזווג עם הקודון המתאים ב-mRNA.</explanation>
+  </question>
+  <question id="sci_biology_098" level="3">
+    <prompt lang="he">מכמה בסיסים בנוי קודון אחד?</prompt>
+    <answer correct="true">שלושה</answer>
+    <answer correct="false">שניים</answer>
+    <answer correct="false">ארבעה</answer>
+    <answer correct="false">שישה</answer>
+    <explanation lang="he">קודון בנוי משלושה בסיסים. עם ארבעה בסיסים יש 64 קודונים, די ל-20 חומצות אמינו ולאותות עצירה.</explanation>
+  </question>
+  <question id="sci_biology_099" level="3">
+    <prompt lang="he">שני הורים הם Aa. איזה חלק מהצאצאים צפוי להיות aa?</prompt>
+    <answer correct="false">0%</answer>
+    <answer correct="true">25%</answer>
+    <answer correct="false">50%</answer>
+    <answer correct="false">75%</answer>
+    <explanation lang="he">בריבוע פנט מתקבלים AA, Aa, Aa ו-aa, ולכן אחד מכל ארבעה צאצאים, 25%, צפוי להיות aa.</explanation>
+  </question>
+  <question id="sci_biology_100" level="3">
+    <prompt lang="he">למה עיוורון צבעים אדום-ירוק נפוץ יותר אצל זכרים?</prompt>
+    <answer correct="true">הגן שלו נמצא בכרומוזום X</answer>
+    <answer correct="false">הגן שלו נמצא בכרומוזום Y</answer>
+    <answer correct="false">לזכרים יש עיניים חלשות יותר</answer>
+    <answer correct="false">טסטוסטרון פוגע ברשתית</answer>
+    <explanation lang="he">לזכרים יש X אחד, ולכן די באלל נסגן אחד. נקבות צריכות את האלל בשני כרומוזומי ה-X.</explanation>
+  </question>
+  <question id="sci_biology_101" level="3">
+    <prompt lang="he">לאדם עם סוג דם AB יש גם אנטיגן A וגם אנטיגן B. איך נקרא דפוס התורשה הזה?</prompt>
+    <answer correct="true">שליטה משותפת</answer>
+    <answer correct="false">שליטה חלקית</answer>
+    <answer correct="false">תורשה נסגנית</answer>
+    <answer correct="false">תורשה תלוית מין</answer>
+    <explanation lang="he">בשליטה משותפת שני האללים מתבטאים במלואם, ולכן על תאי הדם האדומים יש גם אנטיגן A וגם אנטיגן B.</explanation>
+  </question>
+  <question id="sci_biology_102" level="3">
+    <prompt lang="he">פרחי לוע ארי אדומים מוכלאים עם לבנים ונותנים צאצאים ורודים. מה זה מראה?</prompt>
+    <answer correct="false">שליטה משותפת</answer>
+    <answer correct="false">מוטציה חדשה</answer>
+    <answer correct="false">תורשה תלוית מין</answer>
+    <answer correct="true">שליטה חלקית</answer>
+    <explanation lang="he">בשליטה חלקית לפרט ההטרוזיגוטי יש תכונת ביניים. הכלאה של שני ורודים נותנת אדום, ורוד ולבן ביחס 1:2:1.</explanation>
+  </question>
+  <question id="sci_biology_103" level="3">
+    <prompt lang="he">לזרוע של אדם, לכנף של עטלף ולסנפיר של לוויתן יש אותו מבנה עצמות. איך נקראים מבנים כאלה?</prompt>
+    <answer correct="true">איברים הומולוגיים</answer>
+    <answer correct="false">איברים אנלוגיים</answer>
+    <answer correct="false">איברים שרידיים</answer>
+    <answer correct="false">איברים מוטנטיים</answer>
+    <explanation lang="he">איברים הומולוגיים מקורם באב קדמון משותף, והם השתנו לשימושים שונים. זו אחת העדויות לאבולוציה.</explanation>
+  </question>
+  <question id="sci_biology_104" level="3">
+    <prompt lang="he">קניון מפצל אוכלוסייה אחת, ועם הזמן שתי הקבוצות כבר לא יכולות להתרבות זו עם זו. מה זה?</prompt>
+    <answer correct="false">אבולוציה משותפת של שני מינים</answer>
+    <answer correct="true">היווצרות מין בבידוד גאוגרפי</answer>
+    <answer correct="false">ברירה מלאכותית בידי אדם</answer>
+    <answer correct="false">הכחדה של האוכלוסייה</answer>
+    <explanation lang="he">קבוצות מופרדות נחשפות לתנאים ולמוטציות שונים ומתרחקות זו מזו, עד שהן הופכות למינים נפרדים.</explanation>
+  </question>
+  <question id="sci_biology_105" level="3">
+    <prompt lang="he">איזו טענה על אבולוציה נכונה?</prompt>
+    <answer correct="false">פרטים עוברים אבולוציה במהלך חייהם</answer>
+    <answer correct="true">אוכלוסיות עוברות אבולוציה לאורך דורות</answer>
+    <answer correct="false">אבולוציה תמיד הופכת יצורים למורכבים יותר</answer>
+    <answer correct="false">לאבולוציה יש מטרה סופית מתוכננת</answer>
+    <explanation lang="he">הגנים של פרט לא משתנים כדי להתאים לסביבה. אבולוציה היא שינוי בשכיחות האללים באוכלוסייה.</explanation>
+  </question>
+  <question id="sci_biology_106" level="3">
+    <prompt lang="he">מה הקשר הנכון בין בני אדם לשימפנזים?</prompt>
+    <answer correct="false">בני האדם התפתחו משימפנזים</answer>
+    <answer correct="false">השימפנזים התפתחו מבני אדם</answer>
+    <answer correct="false">אין ביניהם שום קרבה</answer>
+    <answer correct="true">יש להם אב קדמון משותף</answer>
+    <explanation lang="he">בני אדם ושימפנזים הם כמו בני דודים: שני הקווים נפרדו מאב קדמון משותף לפני כ-5 עד 7 מיליון שנים.</explanation>
+  </question>
+  <question id="sci_biology_107" level="3">
+    <prompt lang="he">מה מובילה השיפה (פלואם) בצמח?</prompt>
+    <answer correct="false">מים מהשורשים כלפי מעלה</answer>
+    <answer correct="false">אוויר אל העלים</answer>
+    <answer correct="false">רק מינרלים מהקרקע</answer>
+    <answer correct="true">סוכרים שנוצרו בעלים</answer>
+    <explanation lang="he">השיפה מובילה סוכרים מהמקום שבו הם נוצרים או נאגרים אל המקומות שצריכים אותם, כמו שורשים, פירות וניצנים.</explanation>
+  </question>
+  <question id="sci_biology_108" level="3">
+    <prompt lang="he">אילו יצורים הופכים חנקן מהאוויר לצורה שצמחים יכולים לנצל?</prompt>
+    <answer correct="false">פטריות בקרקע</answer>
+    <answer correct="false">שורשי הצמחים בעצמם</answer>
+    <answer correct="true">חיידקים מסוימים</answer>
+    <answer correct="false">שלשולים</answer>
+    <explanation lang="he">חיידקים מקבעי חנקן, כמו ריזוביום בגבשושיות שבשורשי קטניות, הופכים N2 לאמוניה שהצמחים מנצלים.</explanation>
+  </question>
+  <question id="sci_biology_109" level="3">
+    <prompt lang="he">במחזור הפחמן, איזה תהליך מוציא פחמן דו-חמצני מהאוויר?</prompt>
+    <answer correct="false">שריפת דלקים</answer>
+    <answer correct="false">נשימה תאית</answer>
+    <answer correct="false">פירוק חומר מת</answer>
+    <answer correct="true">הטמעה</answer>
+    <explanation lang="he">בהטמעה הפחמן שב-CO2 נקשר בסוכרים. נשימה, שריפה וריקבון מחזירים אותו לאוויר.</explanation>
+  </question>
+  <question id="sci_biology_110" level="3">
+    <prompt lang="he">איך אות עובר בדרך כלל דרך סינפסה בין שני תאי עצב?</prompt>
+    <answer correct="false">בעזרת תאי דם אדומים שחוצים את הרווח</answer>
+    <answer correct="false">בגלי קול בנוזל</answer>
+    <answer correct="false">הגרעין של תא העצב עובר לצד השני</answer>
+    <answer correct="true">בעזרת חומרים שנקראים מוליכים עצביים</answer>
+    <explanation lang="he">תא העצב הראשון משחרר מוליכים עצביים לרווח. הם נקשרים לקולטנים בתא הבא ומעוררים בו אות חדש.</explanation>
+  </question>
+  <question id="sci_biology_111" level="3">
+    <prompt lang="he">איזה חלק של המוח אחראי בעיקר על תיאום תנועה ושיווי משקל?</prompt>
+    <answer correct="false">המוח הגדול</answer>
+    <answer correct="false">המוח המוארך</answer>
+    <answer correct="true">המוח הקטן</answer>
+    <answer correct="false">ההיפותלמוס</answer>
+    <explanation lang="he">המוח הקטן, בחלק האחורי של המוח, מכוונן תנועה, יציבה ושיווי משקל. פגיעה בו גורמת לתנועות מגושמות.</explanation>
+  </question>
+  <question id="sci_biology_112" level="3">
+    <prompt lang="he">לאיזה חלל בלב יש הדופן השרירית העבה ביותר?</prompt>
+    <answer correct="true">החדר השמאלי</answer>
+    <answer correct="false">החדר הימני</answer>
+    <answer correct="false">העלייה השמאלית</answer>
+    <answer correct="false">העלייה הימנית</answer>
+    <explanation lang="he">החדר השמאלי מזרים דם לכל הגוף, ולכן הוא צריך כוח רב יותר מהצד הימני, שמזרים דם רק לריאות.</explanation>
+  </question>
+  <question id="sci_biology_113" level="3">
+    <prompt lang="he">איזה מכלי הדם האלה נושא דם עשיר בחמצן?</prompt>
+    <answer correct="true">וריד הריאה</answer>
+    <answer correct="false">עורק הריאה</answer>
+    <answer correct="false">הווריד הנבוב</answer>
+    <answer correct="false">וריד הצוואר</answer>
+    <explanation lang="he">בניגוד לרוב הוורידים, ורידי הריאה נושאים דם עשיר בחמצן, מהריאות אל העלייה השמאלית.</explanation>
+  </question>
+  <question id="sci_biology_114" level="3">
+    <prompt lang="he">מה עושה המרה בעיכול?</prompt>
+    <answer correct="true">מפרקת שומן לטיפות קטנות</answer>
+    <answer correct="false">מפרקת חלבונים לחומצות אמינו</answer>
+    <answer correct="false">הורגת חיידקים בפה</answer>
+    <answer correct="false">סופגת מים במעי הגס</answer>
+    <explanation lang="he">המרה מיוצרת בכבד ונאגרת בכיס המרה. היא מפרקת שומן לטיפות זעירות, וכך הליפאז מעכל אותו מהר יותר.</explanation>
+  </question>
+  <question id="sci_biology_115" level="3">
+    <prompt lang="he">למה הדופן הפנימית של המעי הדק מכוסה בסיסים?</prompt>
+    <answer correct="false">כדי לדחוף מזון בשערות זעירות</answer>
+    <answer correct="false">כדי לייצר חומצת קיבה</answer>
+    <answer correct="true">כדי ליצור שטח ספיגה עצום</answer>
+    <answer correct="false">כדי לאגור מרה לשימוש מאוחר</answer>
+    <explanation lang="he">על הסיסים יש מיקרו-סיסים זעירים עוד יותר, ויחד הם מגדילים מאוד את השטח שדרכו המזון המעוכל נספג לדם.</explanation>
+  </question>
+  <question id="sci_biology_116" level="3">
+    <prompt lang="he">איזה הורמון מעלה את רמת הסוכר בדם כשהיא יורדת מדי?</prompt>
+    <answer correct="false">אינסולין</answer>
+    <answer correct="false">מלטונין</answer>
+    <answer correct="false">אוקסיטוצין</answer>
+    <answer correct="true">גלוקגון</answer>
+    <explanation lang="he">כשרמת הסוכר יורדת, הלבלב מפריש גלוקגון, שגורם לכבד לפרק גליקוגן לגלוקוז.</explanation>
+  </question>
+  <question id="sci_biology_117" level="3">
+    <prompt lang="he">אילו בלוטות מפרישות אדרנלין בתגובת "הילחם או ברח"?</prompt>
+    <answer correct="true">בלוטות יותרת הכליה</answer>
+    <answer correct="false">בלוטת התריס</answer>
+    <answer correct="false">בלוטת יותרת המוח</answer>
+    <answer correct="false">בלוטות הרוק</answer>
+    <explanation lang="he">בלוטות יותרת הכליה יושבות מעל הכליות. אדרנלין מאיץ את הלב ומעלה את רמת הסוכר לפעולה מהירה.</explanation>
+  </question>
+  <question id="sci_biology_118" level="3">
+    <prompt lang="he">איך מתרבים רוב החיידקים?</prompt>
+    <answer correct="false">במיוזה ובהפריה</answer>
+    <answer correct="true">בחלוקה לשניים (בינארית)</answer>
+    <answer correct="false">ביצירת זרעים</answer>
+    <answer correct="false">במיטוזה עם כישור</answer>
+    <explanation lang="he">החיידק משכפל את ה-DNA הטבעתי שלו ומתפצל לשניים. בתנאים טובים חלקם, כמו E. coli, מתחלקים כל כ-20 דקות.</explanation>
+  </question>
+  <question id="sci_biology_119" level="3">
+    <prompt lang="he">תצלומי הרנטגן של DNA של איזו מדענית היו חיוניים למודל הסליל הכפול של ווטסון וקריק?</prompt>
+    <answer correct="false">ברברה מקלינטוק</answer>
+    <answer correct="false">מארי קירי</answer>
+    <answer correct="false">לין מרגוליס</answer>
+    <answer correct="true">רוזלינד פרנקלין</answer>
+    <explanation lang="he">עבודת הרנטגן של פרנקלין, ובה "תצלום 51", הראתה שה-DNA הוא סליל. ווטסון וקריק השתמשו בנתונים שלה ב-1953.</explanation>
+  </question>
+  <question id="sci_biology_120" level="3">
+    <prompt lang="he">מהו אורגניזם מהונדס גנטית (GMO)?</prompt>
+    <answer correct="false">כל גידול שמדשנים בדשן כימי</answer>
+    <answer correct="false">הכלאה של שני זנים של צמח</answer>
+    <answer correct="false">יצור שעבר מוטציה טבעית</answer>
+    <answer correct="true">יצור שהגנים שלו שונו במעבדה</answer>
+    <explanation lang="he">ב-GMO מוסיפים, מסירים או משנים גנים בכלי מעבדה. דוגמה: תירס Bt שמייצר בעצמו חלבון קוטל חרקים.</explanation>
+  </question>
+  <question id="sci_biology_121" level="4">
+    <prompt lang="he">היכן נמצאת שרשרת העברת האלקטרונים של הנשימה התאית?</prompt>
+    <answer correct="true">בקרום הפנימי של המיטוכונדריה</answer>
+    <answer correct="false">בקרום החיצוני של המיטוכונדריה</answer>
+    <answer correct="false">במטריקס של המיטוכונדריה</answer>
+    <answer correct="false">בציטופלסמה</answer>
+    <explanation lang="he">החלבונים שלה נמצאים בקרום הפנימי המקופל (קריסטות) ושואבים פרוטונים שמניעים את ATP סינתאז.</explanation>
+  </question>
+  <question id="sci_biology_122" level="4">
+    <prompt lang="he">מהו מקבל האלקטרונים הסופי בנשימה אווירנית?</prompt>
+    <answer correct="false">גלוקוז</answer>
+    <answer correct="true">חמצן</answer>
+    <answer correct="false">NAD+</answer>
+    <answer correct="false">פחמן דו-חמצני</answer>
+    <explanation lang="he">בסוף השרשרת החמצן מקבל אלקטרונים ופרוטונים ויוצר מים. בלי חמצן השרשרת נעצרת.</explanation>
+  </question>
+  <question id="sci_biology_123" level="4">
+    <prompt lang="he">היכן מתרחש מעגל קרבס (מעגל החומצה הציטרית) באיקריוטים?</prompt>
+    <answer correct="false">בציטופלסמה</answer>
+    <answer correct="false">בגרעין</answer>
+    <answer correct="false">בקרום התא</answer>
+    <answer correct="true">במטריקס של המיטוכונדריה</answer>
+    <explanation lang="he">הפירובט נכנס למיטוכונדריה, ומעגל קרבס במטריקס משחרר CO2 וטוען את הנשאים NADH ו-FADH2.</explanation>
+  </question>
+  <question id="sci_biology_124" level="4">
+    <prompt lang="he">מהו הרווח נטו של ATP מגליקוליזה של מולקולת גלוקוז אחת?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="he">בגליקוליזה נוצרות 4 מולקולות ATP, אבל 2 מושקעות בהתחלה, כך שהרווח נטו הוא 2 ATP ועוד 2 NADH.</explanation>
+  </question>
+  <question id="sci_biology_125" level="4">
+    <prompt lang="he">איזו עדות תומכת ברעיון שהמיטוכונדריה מקורה בחיידקים קדומים?</prompt>
+    <answer correct="true">יש לה DNA טבעתי משלה</answer>
+    <answer correct="false">היא נמצאת בכל הפרוקריוטים</answer>
+    <answer correct="false">היא מייצרת גלוקוז מאור</answer>
+    <answer correct="false">אין לה קרומים בכלל</answer>
+    <explanation lang="he">לפי תאוריית האנדוסימביוזה: למיטוכונדריה יש DNA טבעתי וריבוזומים כמו לחיידקים, קרום כפול, והיא מתחלקת בעצמה.</explanation>
+  </question>
+  <question id="sci_biology_126" level="4">
+    <prompt lang="he">במה שונים הריבוזומים של חיידקים מאלה שבתאי אדם?</prompt>
+    <answer correct="false">הם גדולים יותר (90S)</answer>
+    <answer correct="true">הם קטנים יותר (70S לעומת 80S)</answer>
+    <answer correct="false">אין בהם RNA</answer>
+    <answer correct="false">הם נמצאים רק בגרעין</answer>
+    <explanation lang="he">הריבוזומים של חיידקים (70S) שונים משלנו (80S), ולכן אנטיביוטיקות כמו סטרפטומיצין חוסמות אותם וכמעט לא פוגעות בשלנו.</explanation>
+  </question>
+  <question id="sci_biology_127" level="4">
+    <prompt lang="he">מה נכון לגבי דיפוזיה בעזרת נשא (דיפוזיה מזורזת)?</prompt>
+    <answer correct="false">היא מעבירה חומרים נגד מפל הריכוזים</answer>
+    <answer correct="false">היא צורכת ATP לכל מולקולה</answer>
+    <answer correct="true">היא נעזרת בחלבוני קרום בלי השקעת אנרגיה</answer>
+    <answer correct="false">היא קיימת רק בתאי צמח</answer>
+    <explanation lang="he">חלבוני תעלה או נשא מאפשרים ליונים ולמולקולות קוטביות כמו גלוקוז לעבור את הקרום במורד מפל הריכוזים, בלי ATP.</explanation>
+  </question>
+  <question id="sci_biology_128" level="4">
+    <prompt lang="he">איך מעכב תחרותי מאט פעילות של אנזים?</prompt>
+    <answer correct="false">הורס את האנזים לתמיד</answer>
+    <answer correct="false">נקשר למצע עצמו</answer>
+    <answer correct="false">משנה את הגן של האנזים</answer>
+    <answer correct="true">תופס את האתר הפעיל</answer>
+    <explanation lang="he">הוא דומה למצע ונקשר לאתר הפעיל. הוספה של עוד מצע יכולה לגבור עליו.</explanation>
+  </question>
+  <question id="sci_biology_129" level="4">
+    <prompt lang="he">בשכבה הכפולה של פוספוליפידים בקרום, לאן פונים זנבות חומצות השומן?</prompt>
+    <answer correct="false">החוצה, אל המים משני הצדדים</answer>
+    <answer correct="false">רק אל תוך הציטופלסמה</answer>
+    <answer correct="false">אל הגרעין</answer>
+    <answer correct="true">פנימה, הרחק מהמים</answer>
+    <explanation lang="he">ראשי הפוספט אוהבי מים ופונים אל המים. זנבות חומצות השומן דוחי מים ומתכנסים במרכז השכבה.</explanation>
+  </question>
+  <question id="sci_biology_130" level="4">
+    <prompt lang="he">איזו רשימה מסודרת מהקבוצה הרחבה ביותר לצרה ביותר?</prompt>
+    <answer correct="false">מין, סוג, משפחה, סדרה</answer>
+    <answer correct="false">ממלכה, מחלקה, מערכה, סדרה</answer>
+    <answer correct="false">מערכה, ממלכה, סוג, משפחה</answer>
+    <answer correct="true">ממלכה, מערכה, מחלקה, סדרה</answer>
+    <explanation lang="he">הסדר המלא: תחום, ממלכה, מערכה, מחלקה, סדרה, משפחה, סוג ומין. האדם הוא Homo sapiens: שם הסוג ואחריו שם המין.</explanation>
+  </question>
+  <question id="sci_biology_131" level="4">
+    <prompt lang="he">למה הגדיל המפגר משוכפל בקטעים קצרים, מקטעי אוקזאקי?</prompt>
+    <answer correct="true">DNA פולימראז בונה רק בכיוון 5' ל-3'</answer>
+    <answer correct="false">בגדיל המפגר אין בסיסים</answer>
+    <answer correct="false">ההליקאז פועל רק על גדיל אחד</answer>
+    <answer correct="false">במקום DNA משוכפל RNA</answer>
+    <explanation lang="he">שני הגדילים מנוגדי כיוון. הפולימראז מתקדם עם המזלג באחד מהם, ובשני הוא חייב לבנות לאחור, קטע אחר קטע.</explanation>
+  </question>
+  <question id="sci_biology_132" level="4">
+    <prompt lang="he">מה הראה ניסוי מזלסון ושטאל (1958) על שכפול DNA?</prompt>
+    <answer correct="false">בכל מולקולה חדשה יש שני גדילים חדשים</answer>
+    <answer correct="true">בכל מולקולה חדשה יש גדיל ישן וגדיל חדש</answer>
+    <answer correct="false">DNA ישן וחדש מתערבבים בקטעים אקראיים</answer>
+    <answer correct="false">DNA משוכפל רק בגרעין</answer>
+    <explanation lang="he">בעזרת חנקן כבד וקל הם הראו שהשכפול שמרני למחצה: כל גדיל ישן משמש תבנית לגדיל חדש.</explanation>
+  </question>
+  <question id="sci_biology_133" level="4">
+    <prompt lang="he">מה קורה לאינטרונים ב-RNA חדש שנוצר באיקריוטים?</prompt>
+    <answer correct="false">מתורגמים לחלבון</answer>
+    <answer correct="false">נשלחים קודם לריבוזום</answer>
+    <answer correct="true">נחתכים החוצה בשחבור</answer>
+    <answer correct="false">מועתקים בחזרה ל-DNA</answer>
+    <explanation lang="he">בשחבור מוסרים האינטרונים והאקסונים מחוברים זה לזה. שחבור חלופי מאפשר לגן אחד לייצר כמה חלבונים.</explanation>
+  </question>
+  <question id="sci_biology_134" level="4">
+    <prompt lang="he">איזה מהקודונים האלה ב-mRNA הוא קודון עצירה?</prompt>
+    <answer correct="false">AUG</answer>
+    <answer correct="true">UAA</answer>
+    <answer correct="false">GGC</answer>
+    <answer correct="false">UUU</answer>
+    <explanation lang="he">UAA, UAG ו-UGA לא מקודדים לאף חומצת אמינו, ובעקבותיהם הריבוזום משחרר את החלבון. AUG הוא קודון ההתחלה.</explanation>
+  </question>
+  <question id="sci_biology_135" level="4">
+    <prompt lang="he">למה מחיקה של בסיס אחד בגן גרועה לרוב מהחלפה של בסיס אחד?</prompt>
+    <answer correct="false">היא מסירה את כל הכרומוזום</answer>
+    <answer correct="false">היא תמיד עוצרת את השעתוק</answer>
+    <answer correct="true">היא מזיזה את מסגרת הקריאה</answer>
+    <answer correct="false">היא הופכת את ה-DNA ל-RNA</answer>
+    <explanation lang="he">הקודונים נקראים בשלשות, ולכן מחיקה מזיזה את כל הקודונים שאחריה ובדרך כלל משבשת את המשך החלבון.</explanation>
+  </question>
+  <question id="sci_biology_136" level="4">
+    <prompt lang="he">למה האלל של אנמיה חרמשית נפוץ באזורים מסוימים שיש בהם מלריה?</prompt>
+    <answer correct="false">הוא שולט על האלל הרגיל</answer>
+    <answer correct="true">נשאים עם עותק אחד עמידים יותר למלריה</answer>
+    <answer correct="false">המלריה גורמת למוטציה</answer>
+    <answer correct="false">הוא מגן מפני כל הזיהומים</answer>
+    <explanation lang="he">זה יתרון ההטרוזיגוט: עותק אחד מגן מפני מלריה, ושני עותקים גורמים למחלת האנמיה החרמשית.</explanation>
+  </question>
+  <question id="sci_biology_137" level="4">
+    <prompt lang="he">מתי מתרחש שחלוף (קרוסינג-אובר) בין כרומוזומים הומולוגיים?</prompt>
+    <answer correct="false">באנאפזה של מיטוזה</answer>
+    <answer correct="false">בשלב S של האינטרפזה</answer>
+    <answer correct="false">בטלופזה II של מיוזה</answer>
+    <answer correct="true">בפרופזה I של מיוזה</answer>
+    <explanation lang="he">בפרופזה I הכרומוזומים ההומולוגיים מוצמדים ומחליפים קטעים בכיאזמות, וכך נוצרים צירופי אללים חדשים.</explanation>
+  </question>
+  <question id="sci_biology_138" level="4">
+    <prompt lang="he">מה בדרך כלל גורם לתסמונת דאון?</prompt>
+    <answer correct="false">חוסר בכרומוזום X</answer>
+    <answer correct="true">עותק נוסף של כרומוזום 21</answer>
+    <answer correct="false">נגיף בזמן ההיריון</answer>
+    <answer correct="false">מוטציה בזוג בסיסים אחד</answer>
+    <explanation lang="he">בדרך כלל אי-היפרדות במיוזה משאירה בביצית או בזרע שני עותקים של כרומוזום 21, וכך נוצרת טריזומיה 21.</explanation>
+  </question>
+  <question id="sci_biology_139" level="4">
+    <prompt lang="he">שני הורים הם AaBb, והגנים נמצאים בכרומוזומים שונים. מה יחס הפנוטיפים הצפוי?</prompt>
+    <answer correct="false">3:1</answer>
+    <answer correct="false">1:2:1</answer>
+    <answer correct="false">1:1:1:1</answer>
+    <answer correct="true">9:3:3:1</answer>
+    <explanation lang="he">כל גן לבד נותן 3:1, ובזכות חלוקה בלתי תלויה של הגנים היחסים מוכפלים: (3:1) × (3:1) = 9:3:3:1.</explanation>
+  </question>
+  <question id="sci_biology_140" level="4">
+    <prompt lang="he">אנשים מעטים מתיישבים באי, ואלל נדיר נעשה שם נפוץ. איך נקראת התופעה?</prompt>
+    <answer correct="false">ברירה טבעית לטובת האלל</answer>
+    <answer correct="false">זרימת גנים מהיבשת</answer>
+    <answer correct="true">אפקט המייסד</answer>
+    <answer correct="false">אבולוציה מתכנסת</answer>
+    <explanation lang="he">קבוצת מייסדים קטנה נושאת מדגם אקראי של אללים, ולכן במקרה אלל נדיר יכול להיעשות שכיח. זה סוג של סחף גנטי.</explanation>
+  </question>
+  <question id="sci_biology_141" level="4">
+    <prompt lang="he">לכנפי ציפורים ולכנפי חרקים יש אותו תפקיד, אבל הן התפתחו בנפרד. מה הן?</prompt>
+    <answer correct="false">איברים הומולוגיים</answer>
+    <answer correct="false">איברים שרידיים</answer>
+    <answer correct="true">איברים אנלוגיים</answer>
+    <answer correct="false">איברים זהים</answer>
+    <explanation lang="he">איברים אנלוגיים נוצרים באבולוציה מתכנסת: צרכים דומים מעצבים בצורה דומה איברים שאינם קרובים.</explanation>
+  </question>
+  <question id="sci_biology_142" level="4">
+    <prompt lang="he">מה עושה מעטפת המיאלין שסביב אקסונים רבים?</prompt>
+    <answer correct="false">מייצרת מוליכים עצביים</answer>
+    <answer correct="true">מאיצה את האותות העצביים</answer>
+    <answer correct="false">אוגרת סידן לשרירים</answer>
+    <answer correct="false">מחברת שני תאי עצב זה לזה</answer>
+    <explanation lang="he">המיאלין מבודד את האקסון, ולכן האות קופץ בין רווחים שנקראים צמתי רנווייה. בטרשת נפוצה המיאלין נפגע.</explanation>
+  </question>
+  <question id="sci_biology_143" level="4">
+    <prompt lang="he">בזמן פוטנציאל פעולה, מה גורם לפנים תא העצב להפוך לרגע לחיובי?</prompt>
+    <answer correct="true">יוני נתרן שנכנסים בבת אחת</answer>
+    <answer correct="false">יוני אשלגן שנכנסים בבת אחת</answer>
+    <answer correct="false">יוני כלור שנכנסים בבת אחת</answer>
+    <answer correct="false">סידן שיוצא מהתא</answer>
+    <explanation lang="he">תעלות נתרן תלויות מתח נפתחות, ו-Na+ נכנס בבת אחת. אחר כך אשלגן יוצא, והקרום חוזר למנוחה.</explanation>
+  </question>
+  <question id="sci_biology_144" level="4">
+    <prompt lang="he">אילו תאי דם לבנים הופכים לתאי פלזמה שמפרישים נוגדנים?</prompt>
+    <answer correct="false">תאי T מסייעים</answer>
+    <answer correct="true">תאי B</answer>
+    <answer correct="false">נויטרופילים</answer>
+    <answer correct="false">מקרופאגים</answer>
+    <explanation lang="he">תאי B מבשילים במח העצם. כשהם פוגשים את האנטיגן שלהם, חלקם הופכים לתאי פלזמה שמפרישים נוגדנים רבים.</explanation>
+  </question>
+  <question id="sci_biology_145" level="4">
+    <prompt lang="he">הכבשה דולי (1996) הייתה היונק הראשון ששובט באיזו דרך?</prompt>
+    <answer correct="true">מתא גוף של כבשה בוגרת</answer>
+    <answer correct="false">מעובר קפוא שפוצל לשניים</answer>
+    <answer correct="false">משילוב של שני מינים</answer>
+    <answer correct="false">מ-DNA מלאכותי שנבנה במעבדה</answer>
+    <explanation lang="he">המדענים העבירו גרעין מתא עטין של כבשה בוגרת לביצית שהוצא ממנה הגרעין. השיטה נקראת העברת גרעין.</explanation>
+  </question>
+  <question id="sci_biology_146" level="4">
+    <prompt lang="he">כשחסרים לגוף מים, מה עושה ההורמון ADH?</prompt>
+    <answer correct="false">גורם לכליות להפריש יותר מים</answer>
+    <answer correct="false">מעלה את רמת הסוכר בדם</answer>
+    <answer correct="false">מאיץ את קצב הלב</answer>
+    <answer correct="true">גורם לכליות להחזיר יותר מים לדם</answer>
+    <explanation lang="he">ADH מבלוטת יותרת המוח מגביר את חדירות צינוריות הכליה, כך שיותר מים חוזרים לדם והשתן מרוכז יותר.</explanation>
+  </question>
+  <question id="sci_biology_147" level="4">
+    <prompt lang="he">איזה מבנה משמש קוצב הלב הטבעי?</prompt>
+    <answer correct="true">קשר הסינוס (SA)</answer>
+    <answer correct="false">המסתם האאורטלי</answer>
+    <answer correct="false">החדר השמאלי</answer>
+    <answer correct="false">עצב הוואגוס</answer>
+    <explanation lang="he">קשר הסינוס בעלייה הימנית יורה אותות מעצמו ומתחיל כל פעימה. העצבים רק מאיצים או מאטים אותו.</explanation>
+  </question>
+  <question id="sci_biology_148" level="4">
+    <prompt lang="he">מה מהבאים הוא דוגמה למשוב חיובי בגוף?</prompt>
+    <answer correct="false">הזעה כשחום הגוף עולה</answer>
+    <answer correct="false">הפרשת אינסולין אחרי ארוחה</answer>
+    <answer correct="true">אוקסיטוצין שמחזק את צירי הלידה</answer>
+    <answer correct="false">רעד כשקר</answer>
+    <explanation lang="he">הצירים מעוררים הפרשה של עוד אוקסיטוצין, שמחזק את הצירים עד הלידה. שאר הדוגמאות הן משוב שלילי.</explanation>
+  </question>
+  <question id="sci_biology_149" level="4">
+    <prompt lang="he">איזה הורמון צמחי גורם לגבעולים להתכופף לכיוון האור?</prompt>
+    <answer correct="false">אתילן</answer>
+    <answer correct="false">חומצה אבסיסית</answer>
+    <answer correct="false">גיברלין</answer>
+    <answer correct="true">אוקסין</answer>
+    <explanation lang="he">האוקסין עובר לצד המוצל של הגבעול ומאריך שם את התאים, ולכן הקצה מתכופף לכיוון האור.</explanation>
+  </question>
+  <question id="sci_biology_150" level="4">
+    <prompt lang="he">מהו כושר הנשיאה של סביבה?</prompt>
+    <answer correct="false">מספר המינים שחיים בה</answer>
+    <answer correct="true">גודל האוכלוסייה המרבי שהיא יכולה לקיים</answer>
+    <answer correct="false">קצב הגידול המהיר ביותר של אוכלוסייה</answer>
+    <answer correct="false">המסה הכוללת של היצרנים שבה</answer>
+    <explanation lang="he">מגבלות כמו מזון ושטח מאטות את הגדילה כשהאוכלוסייה מתקרבת לכושר הנשיאה (K), ונוצרת עקומה בצורת S.</explanation>
+  </question>
+  <question id="sci_biology_151" level="4">
+    <prompt lang="he">למה לטורפי-על יש לרוב הריכוז הגבוה ביותר של מזהמים כמו DDT או כספית?</prompt>
+    <answer correct="true">הרעלן מצטבר במעלה שרשרת המזון</answer>
+    <answer correct="false">הם חיים הכי קרוב למפעלים</answer>
+    <answer correct="false">הם שותים יותר מים מהטרף שלהם</answer>
+    <answer correct="false">הכבד שלהם מייצר את הרעלן בעצמו</answer>
+    <explanation lang="he">רעלנים כאלה נאגרים בשומן ולא מופרשים, ולכן כל דרג אוכל הרבה טרף מזוהם. התופעה נקראת הגדלה ביולוגית.</explanation>
+  </question>
+  <question id="sci_biology_152" level="4">
+    <prompt lang="he">למה PCR משתמש ב-Taq פולימראז, שמקורו בחיידק ממעיינות חמים?</prompt>
+    <answer correct="false">הוא מעתיק RNA ל-DNA</answer>
+    <answer correct="false">הוא חותך DNA ברצפים קבועים מראש</answer>
+    <answer correct="true">הוא עמיד לחום של כ-95 מעלות</answer>
+    <answer correct="false">הוא זוהר באור UV</answer>
+    <explanation lang="he">בכל מחזור PCR מחממים את ה-DNA לכ-95 מעלות כדי להפריד את הגדילים. Taq נשאר פעיל, ולא צריך להוסיף אותו מחדש.</explanation>
+  </question>
+  <question id="sci_biology_153" level="4">
+    <prompt lang="he">בהפרדה בג'ל (אלקטרופורזה), למה DNA נע לעבר האלקטרודה החיובית?</prompt>
+    <answer correct="false">כוח הכובד מושך אותו</answer>
+    <answer correct="false">הסוכרים שלו נמשכים למגנט</answer>
+    <answer correct="true">קבוצות הפוספט שלו טעונות שלילית</answer>
+    <answer correct="false">הג'ל מחמם אותו ודוחף אותו קדימה</answer>
+    <explanation lang="he">שלד הפוספט טעון שלילית, ולכן ה-DNA נע לעבר הקוטב החיובי. קטעים קצרים נעים בג'ל מהר יותר.</explanation>
+  </question>
+  <question id="sci_biology_154" level="4">
+    <prompt lang="he">מה עושים אנזימי הגבלה בהנדסה גנטית?</prompt>
+    <answer correct="false">מחברים קטעי DNA זה לזה</answer>
+    <answer correct="false">משכפלים קטע DNA פעמים רבות מאוד</answer>
+    <answer correct="false">הופכים RNA ל-DNA</answer>
+    <answer correct="true">חותכים DNA ברצפים מסוימים</answer>
+    <explanation lang="he">חיידקים משתמשים בהם כדי לחתוך DNA של נגיפים. במעבדה הם חותכים באתרים קבועים, לרוב עם קצוות דביקים שליגאז מחבר.</explanation>
+  </question>
+  <question id="sci_biology_155" level="4">
+    <prompt lang="he">מה עושה האנזים רוורס טרנסקריפטאז, שבו משתמש HIV?</prompt>
+    <answer correct="false">מייצר חלבון מ-DNA</answer>
+    <answer correct="false">חותך DNA לקטעים</answer>
+    <answer correct="true">בונה DNA לפי תבנית של RNA</answer>
+    <answer correct="false">משכפל DNA קיים לעותקים נוספים</answer>
+    <explanation lang="he">לרטרו-נגיפים כמו HIV יש גנום של RNA. האנזים הופך אותו ל-DNA, שמשתלב בגנום של התא המאכסן.</explanation>
+  </question>
+  <question id="sci_biology_156" level="4">
+    <prompt lang="he">מה עושה בקטריופאג' במחזור הליזוגני?</prompt>
+    <answer correct="false">מפוצץ את התא המאכסן מיד</answer>
+    <answer correct="false">הורס קודם כול את כל הריבוזומים של המאכסן</answer>
+    <answer correct="true">ה-DNA שלו משתלב ב-DNA של המאכסן ומחכה</answer>
+    <answer correct="false">תוקף רק תאים של בני אדם</answer>
+    <explanation lang="he">ה-DNA הנגיפי משוכפל יחד עם ה-DNA של המאכסן במשך דורות. עקה יכולה להעביר אותו למחזור הליטי, שבו התא מתפוצץ.</explanation>
+  </question>
+  <question id="sci_biology_157" level="4">
+    <prompt lang="he">איך מתפשטת עמידות לאנטיביוטיקה באוכלוסיית חיידקים?</prompt>
+    <answer correct="false">החיידקים לומדים להתחמק מהתרופה</answer>
+    <answer correct="true">חיידקים עמידים שורדים ומתרבים</answer>
+    <answer correct="false">התרופה הופכת חיידקים לנגיפים</answer>
+    <answer correct="false">המטופלים מתחסנים נגד התרופה</answer>
+    <explanation lang="he">התרופה הורגת חיידקים רגישים, והמעטים שיש להם גני עמידות משתלטים. חיידקים יכולים גם להעביר גנים כאלה זה לזה.</explanation>
+  </question>
+  <question id="sci_biology_158" level="4">
+    <prompt lang="he">ממי בני אדם יורשים בדרך כלל את ה-DNA המיטוכונדריאלי שלהם?</prompt>
+    <answer correct="false">רק מהאב</answer>
+    <answer correct="false">משני ההורים באותה מידה</answer>
+    <answer correct="false">מארבעת הסבים והסבתות</answer>
+    <answer correct="true">רק מהאם</answer>
+    <explanation lang="he">המיטוכונדריה מגיעות מהביצית. המיטוכונדריה המעטות של תא הזרע מושמדות בדרך כלל אחרי ההפריה.</explanation>
+  </question>
+  <question id="sci_biology_159" level="4">
+    <prompt lang="he">בעריכת גנים ב-CRISPR-Cas9, מה מכוון את Cas9 למקום הנכון ב-DNA?</prompt>
+    <answer correct="false">נוגדן מתאים</answer>
+    <answer correct="false">תחל DNA קצר</answer>
+    <answer correct="false">אנזים הגבלה</answer>
+    <answer correct="true">RNA מנחה שמתאים לרצף המטרה</answer>
+    <explanation lang="he">Cas9 חותך היכן שה-RNA המנחה מתזווג עם ה-DNA. התיקון של החתך בתא יכול לנטרל את הגן או לשכתב אותו.</explanation>
+  </question>
+  <question id="sci_biology_160" level="4">
+    <prompt lang="he">מאיזה חומר בנויה בעיקר דופן התא של פטריות?</prompt>
+    <answer correct="false">תאית</answer>
+    <answer correct="true">כיטין</answer>
+    <answer correct="false">פפטידוגליקן</answer>
+    <answer correct="false">קרטין</answer>
+    <explanation lang="he">פטריות בונות דופן מכיטין, אותו חומר קשיח שבשלד החיצוני של חרקים. צמחים משתמשים בתאית וחיידקים בפפטידוגליקן.</explanation>
+  </question>
+  <question id="sci_biology_161" level="5">
+    <prompt lang="he">על כל ATP שנצרך, מה מעבירה משאבת הנתרן-אשלגן?</prompt>
+    <answer correct="false">2 Na+ פנימה ו-3 K+ החוצה</answer>
+    <answer correct="false">3 K+ פנימה ו-2 Na+ החוצה</answer>
+    <answer correct="true">3 Na+ החוצה ו-2 K+ פנימה</answer>
+    <answer correct="false">Na+ אחד החוצה ו-K+ אחד פנימה</answer>
+    <explanation lang="he">הוצאת 3 Na+ והכנסת 2 K+ שומרות על שני מפלי הריכוז ותורמות למטען השלילי בתוך התא.</explanation>
+  </question>
+  <question id="sci_biology_162" level="5">
+    <prompt lang="he">בערך מהו פוטנציאל המנוחה של תא עצב טיפוסי?</prompt>
+    <answer correct="false">בערך פלוס 70 mV</answer>
+    <answer correct="false">בערך 0 mV</answer>
+    <answer correct="false">בערך פלוס 30 mV</answer>
+    <answer correct="true">בערך מינוס 70 mV</answer>
+    <explanation lang="he">במנוחה פנים התא שלילי בכ-70 מיליוולט ביחס לחוץ, בעיקר כי K+ דולף החוצה. בשיא פוטנציאל הפעולה המתח מגיע לבערך פלוס 30.</explanation>
+  </question>
+  <question id="sci_biology_163" level="5">
+    <prompt lang="he">ניסויים באיזוטופים הראו שהחמצן שמשתחרר בהטמעה מגיע מאיזו מולקולה?</prompt>
+    <answer correct="false">פחמן דו-חמצני</answer>
+    <answer correct="false">גלוקוז</answer>
+    <answer correct="false">כלורופיל</answer>
+    <answer correct="true">מים</answer>
+    <explanation lang="he">פוטוסיסטם II מפרק מים (פוטוליזה) ומשחרר את החמצן שלהם כ-O2. ה-CO2 מספק את הפחמן לסוכר.</explanation>
+  </question>
+  <question id="sci_biology_164" level="5">
+    <prompt lang="he">איזה אנזים של מעגל קלווין מקבע CO2 ונחשב כנראה לחלבון הנפוץ ביותר על פני כדור הארץ?</prompt>
+    <answer correct="true">RuBisCO</answer>
+    <answer correct="false">ATP סינתאז</answer>
+    <answer correct="false">המוגלובין</answer>
+    <answer correct="false">עמילאז</answer>
+    <explanation lang="he">RuBisCO מחבר CO2 ל-RuBP. הוא איטי ולפעמים קושר O2 בטעות, ולכן הצמחים מייצרים ממנו כמויות עצומות.</explanation>
+  </question>
+  <question id="sci_biology_165" level="5">
+    <prompt lang="he">איך צמחי CAM, כמו קקטוסים, חוסכים במים?</prompt>
+    <answer correct="false">הפיוניות שלהם סגורות תמיד, ביום ובלילה</answer>
+    <answer correct="true">פותחים פיוניות בלילה ואוגרים CO2</answer>
+    <answer correct="false">מייצרים סוכר בלי CO2 בכלל</answer>
+    <answer correct="false">קולטים מים דרך הקוצים</answer>
+    <explanation lang="he">צמחי CAM קולטים CO2 בלילה, אוגרים אותו כחומצה מאלית ומשתמשים בו ביום, כשהפיוניות סגורות מפני החום.</explanation>
+  </question>
+  <question id="sci_biology_166" level="5">
+    <prompt lang="he">מה תפקידה של רצועת קספרי באנדודרמיס של השורש?</prompt>
+    <answer correct="true">מאלצת מים לעבור דרך קרומי התאים</answer>
+    <answer correct="false">אוגרת עמילן לחורף</answer>
+    <answer correct="false">מובילה סוכרים מהעלים אל קצות השורשים</answer>
+    <answer correct="false">מצמידה את שערות השורש לקרקע</answer>
+    <explanation lang="he">הרצועה השעוונית חוסמת את המעבר בין התאים, ולכן מים ויונים חייבים לעבור דרך קרום, והשורש בוחר מה ייכנס.</explanation>
+  </question>
+  <question id="sci_biology_167" level="5">
+    <prompt lang="he">מה מתאר אפקט בוהר?</prompt>
+    <answer correct="false">הפיכה של CO2 לגלוקוז בדם</answer>
+    <answer correct="true">pH נמוך שגורם להמוגלובין לשחרר O2</answer>
+    <answer correct="false">תאי דם אדומים שמתחלקים בגובה רב</answer>
+    <answer correct="false">המוגלובין שנאחז ב-O2 חזק יותר בחומצה</answer>
+    <explanation lang="he">שרירים פעילים מייצרים CO2 וחומצה. ה-pH הנמוך מחליש את אחיזת ההמוגלובין בחמצן, ולכן יותר חמצן משתחרר היכן שצריך.</explanation>
+  </question>
+  <question id="sci_biology_168" level="5">
+    <prompt lang="he">למה הורמונים סטרואידיים כמו אסטרוגן יכולים לפעול על קולטנים שבתוך התא?</prompt>
+    <answer correct="false">הם חלבונים גדולים</answer>
+    <answer correct="true">הם שומנים שעוברים דרך הקרום</answer>
+    <answer correct="false">הם נכנסים דרך תעלות יונים</answer>
+    <answer correct="false">הם מוכנסים לתא בעזרת נוגדנים</answer>
+    <explanation lang="he">סטרואידים מיוצרים מכולסטרול ועוברים דרך שכבת השומנים, ואז נקשרים לקולטנים שמשפיעים על גנים.</explanation>
+  </question>
+  <question id="sci_biology_169" level="5">
+    <prompt lang="he">מה עושה האנזים טלומראז?</prompt>
+    <answer correct="false">חותך אינטרונים מ-RNA</answer>
+    <answer correct="false">מחבר את מקטעי אוקזאקי לגדיל רציף אחד</answer>
+    <answer correct="true">מוסיף רצפים חוזרים לקצות הכרומוזומים</answer>
+    <answer correct="false">פותח את הסליל במזלג השכפול</answer>
+    <explanation lang="he">טלומראז בונה מחדש את הטלומרים, שמתקצרים בכל חלוקה. הוא פעיל בתאי גזע וברוב תאי הסרטן.</explanation>
+  </question>
+  <question id="sci_biology_170" level="5">
+    <prompt lang="he">למה החלבון p53 נקרא "שומר הגנום"?</prompt>
+    <answer correct="true">עוצר חלוקה של תאים עם DNA פגוע</answer>
+    <answer correct="false">משכפל DNA בלי שגיאות</answer>
+    <answer correct="false">מייצר כרומוזומים נוספים</answer>
+    <answer correct="false">מאיץ את חלוקת התא כשיש צורך בגדילה</answer>
+    <explanation lang="he">כשה-DNA נפגע, p53 עוצר את מחזור התא לתיקון או מפעיל מוות תאי מתוכנת. בכמחצית ממקרי הסרטן יש מוטציה ב-p53.</explanation>
+  </question>
+  <question id="sci_biology_171" level="5">
+    <prompt lang="he">בחיידק E. coli, מתי האופרון lac פעיל במידה הרבה ביותר?</prompt>
+    <answer correct="false">כשיש הרבה גלוקוז ואין לקטוז</answer>
+    <answer correct="false">כשיש הרבה גלוקוז וגם לקטוז</answer>
+    <answer correct="true">כשיש לקטוז ומעט גלוקוז</answer>
+    <answer correct="false">כשהתא מתחלק</answer>
+    <explanation lang="he">הלקטוז מסלק את הרפרסור, וגלוקוז נמוך מעלה את cAMP-CAP, שמגביר את שעתוק הגנים לפירוק לקטוז.</explanation>
+  </question>
+  <question id="sci_biology_172" level="5">
+    <prompt lang="he">איך הראו הרשי וצ'ייס (1952) שה-DNA הוא החומר התורשתי?</prompt>
+    <answer correct="false">חיידקים שהומתו בחום שינו חיידקים חיים אחרים</answer>
+    <answer correct="false">ה-DNA צולם בקרני רנטגן</answer>
+    <answer correct="true">ה-DNA של הפאג', ולא החלבון, נכנס לחיידקים</answer>
+    <answer correct="false">אפונה הראתה יחסי תכונות של 3:1</answer>
+    <explanation lang="he">הם סימנו את ה-DNA של הפאג' בזרחן רדיואקטיבי ואת החלבון בגופרית. רק ה-DNA המסומן נכנס לחיידקים.</explanation>
+  </question>
+  <question id="sci_biology_173" level="5">
+    <prompt lang="he">ל-4% מהאוכלוסייה יש מחלה נסגנית (aa). לפי שיווי משקל הרדי-ויינברג, מה שיעור הנשאים?</prompt>
+    <answer correct="false">4%</answer>
+    <answer correct="false">16%</answer>
+    <answer correct="true">32%</answer>
+    <answer correct="false">48%</answer>
+    <explanation lang="he">q² = 0.04, ולכן q = 0.2 ו-p = 0.8. שיעור הנשאים הוא 2pq = 2 × 0.8 × 0.2 = 0.32, כלומר 32%.</explanation>
+  </question>
+  <question id="sci_biology_174" level="5">
+    <prompt lang="he">בהפריה הכפולה של צמחים פורחים, את מה מפרה תא הזרע השני?</prompt>
+    <answer correct="false">את הביצית פעם שנייה, ונוצרים תאומים</answer>
+    <answer correct="false">את צינור האבקה</answer>
+    <answer correct="true">את התא המרכזי, ונוצר אנדוספרם</answer>
+    <answer correct="false">את קליפת הזרע</answer>
+    <explanation lang="he">תא זרע אחד מפרה את הביצית ויוצר עובר. השני מתאחד עם התא המרכזי ויוצר אנדוספרם טריפלואידי, רקמת המזון של הזרע.</explanation>
+  </question>
+  <question id="sci_biology_175" level="5">
+    <prompt lang="he">בזרחון חמצוני, מה מניע ישירות את האנזים ATP סינתאז?</prompt>
+    <answer correct="false">גלוקוז שנקשר אליו</answer>
+    <answer correct="false">אור שנבלע בקרום הפנימי של המיטוכונדריה</answer>
+    <answer correct="false">אלקטרונים מה-DNA</answer>
+    <answer correct="true">זרימת פרוטונים במורד מפל הריכוזים</answer>
+    <explanation lang="he">שרשרת העברת האלקטרונים שואבת H+ אל מחוץ למטריקס. ה-H+ שזורם בחזרה דרך ATP סינתאז מסובב אותו ונוצר ATP.</explanation>
+  </question>
+  <question id="sci_biology_176" level="5">
+    <prompt lang="he">איזו תכונה מבדילה את קרום התא של ארכאונים מזה של חיידקים ואיקריוטים?</prompt>
+    <answer correct="false">יש בו תאית</answer>
+    <answer correct="true">בשומנים שלו יש קשרי אתר</answer>
+    <answer correct="false">אין בו שומנים בכלל</answer>
+    <answer correct="false">הוא בנוי מכיטין כמו דופן הפטריות</answer>
+    <explanation lang="he">בשומני הקרום של ארכאונים יש קשרי אתר ושרשראות מסועפות במקום קשרי אסטר, וזה עוזר לחלקם לשרוד חום קיצוני.</explanation>
+  </question>
+  <question id="sci_biology_177" level="5">
+    <prompt lang="he">מה מהבאים הוא שינוי אפיגנטי?</prompt>
+    <answer correct="false">החלפה של בסיס אחד בגן בבסיס אחר</answer>
+    <answer correct="true">מתילציה של DNA שמשתיקה גן</answer>
+    <answer correct="false">שבירה של כרומוזום לשניים</answer>
+    <answer correct="false">העתקה של גן לפלסמיד</answer>
+    <explanation lang="he">סימנים אפיגנטיים כמו מתילציה משנים את ביטוי הגנים בלי לשנות את רצף ה-DNA, ויכולים לעבור לתאי הבת.</explanation>
+  </question>
+  <question id="sci_biology_178" level="5">
+    <prompt lang="he">בניסוי של גריפית' (1928), מה הפך חיידקים לא מזיקים לקטלניים?</prompt>
+    <answer correct="false">נגיף מהעכברים</answer>
+    <answer correct="false">נוגדנים שהעכברים ייצרו נגד החיידקים</answer>
+    <answer correct="true">חומר מחיידקים אלימים שהומתו בחום</answer>
+    <answer correct="false">חשיפה לאור UV</answer>
+    <explanation lang="he">חומר מחיידקים אלימים מתים הפך חיידקים לא מזיקים לאלימים. ב-1944 הראו אייברי ועמיתיו שהחומר הזה הוא DNA.</explanation>
+  </question>
+  <question id="sci_biology_179" level="5">
+    <prompt lang="he">מה נוצר בניסוי מילר-יורי (1953) מגזים פשוטים וניצוצות חשמל?</prompt>
+    <answer correct="false">תאים חיים</answer>
+    <answer correct="false">גדילי DNA</answer>
+    <answer correct="false">חלבונים שלמים</answer>
+    <answer correct="true">חומצות אמינו</answer>
+    <explanation lang="he">ניצוצות בתערובת של מתאן, אמוניה, מימן ומים יצרו חומצות אמינו, והראו שאבני הבניין של החיים יכולות להיווצר בלי חיים.</explanation>
+  </question>
+  <question id="sci_biology_180" level="5">
+    <prompt lang="he">מה עושה הסורפקטנט בנאדיות?</prompt>
+    <answer correct="false">הורג חיידקים בריאות</answer>
+    <answer correct="false">מוביל חמצן מהנאדיות אל הדם</answer>
+    <answer correct="false">מייצר ריר שלוכד אבק וחיידקים</answer>
+    <answer correct="true">מוריד מתח פנים ומונע קריסת נאדיות</answer>
+    <explanation lang="he">בלי סורפקטנט, מתח הפנים של המים היה גורם לנאדיות הזעירות לקרוס. לפגים רבים חסר החומר הזה.</explanation>
+  </question>
+  <question id="sci_biology_181" level="5">
+    <prompt lang="he">שני גנים עוברים רקומבינציה ב-10% מהצאצאים. מה זה מרמז?</prompt>
+    <answer correct="false">הם נמצאים על כרומוזומים שונים</answer>
+    <answer correct="true">המרחק ביניהם כ-10 יחידות מפה</answer>
+    <answer correct="false">הם בעצם אותו גן</answer>
+    <answer correct="false">הם תמיד עוברים בתורשה בנפרד</answer>
+    <explanation lang="he">גנים תאחיזים על אותו כרומוזום נפרדים רק בשחלוף. 1% רקומבינציה מוגדר כיחידת מפה אחת (סנטימורגן).</explanation>
+  </question>
+  <question id="sci_biology_182" level="5">
+    <prompt lang="he">איך יכול מין צמח חדש להיווצר בדור אחד, בלי מחסום גאוגרפי?</prompt>
+    <answer correct="false">בסחף גנטי</answer>
+    <answer correct="false">בברירה טבעית</answer>
+    <answer correct="false">באפקט המייסד</answer>
+    <answer correct="true">בפוליפלואידיות</answer>
+    <explanation lang="he">שגיאה במיוזה יכולה להכפיל את מערכות הכרומוזומים. הצמח הפוליפלואידי לא יכול להתרבות עם הוריו, ולכן הוא מין חדש.</explanation>
+  </question>
+  <question id="sci_biology_183" level="5">
+    <prompt lang="he">באיזו צורה מובל רוב הפחמן הדו-חמצני בדם?</prompt>
+    <answer correct="false">קשור לברזל שבהמוגלובין</answer>
+    <answer correct="false">כבועות גז</answer>
+    <answer correct="true">כיוני ביקרבונט בפלזמה</answer>
+    <answer correct="false">כגלוקוז</answer>
+    <explanation lang="he">האנזים קרבוניק אנהידראז בתאי הדם האדומים הופך CO2 ומים לחומצה פחמתית, שמתפרקת ל-H+ ולביקרבונט (כ-70%).</explanation>
+  </question>
+  <question id="sci_biology_184" level="5">
+    <prompt lang="he">על מה שולטים גני Hox בהתפתחות של בעלי חיים?</prompt>
+    <answer correct="false">סוג הדם ביונקים</answer>
+    <answer correct="false">קצב הנשימה התאית ברקמות השונות</answer>
+    <answer correct="true">מה נוצר לאורך ציר הראש-זנב</answer>
+    <answer correct="false">צבע העור</answer>
+    <explanation lang="he">גני Hox מקודדים לגורמי שעתוק שקובעים לכל מקטע בגוף מה יהיה. מוטציה בהם יכולה ליצור רגליים במקום מחושים.</explanation>
+  </question>
+  <question id="sci_biology_185" level="5">
+    <prompt lang="he">למה tRNA אחד יכול לקרוא יותר מקודון אחד?</prompt>
+    <answer correct="false">קודונים נקראים שני בסיסים בכל פעם</answer>
+    <answer correct="true">הבסיס השלישי מתזווג בגמישות (wobble)</answer>
+    <answer correct="false">tRNA יכול להחליף את חומצת האמינו שלו</answer>
+    <answer correct="false">הריבוזום מתעלם מהבסיס הראשון בכל קודון</answer>
+    <explanation lang="he">השערת ה-wobble של קריק: הבסיס השלישי בקודון יכול להתזווג בגמישות, למשל G עם U, ולכן צריך פחות סוגי tRNA.</explanation>
+  </question>
+  <question id="sci_biology_186" level="5">
+    <prompt lang="he">אילו תוספות מקבל mRNA איקריוטי לפני שהוא יוצא מהגרעין?</prompt>
+    <answer correct="false">אינטרונים וקודון התחלה</answer>
+    <answer correct="true">כיפה ב-5' וזנב poly-A</answer>
+    <answer correct="false">ריבוזומים ו-tRNA</answer>
+    <answer correct="false">גדיל DNA שני</answer>
+    <explanation lang="he">הכיפה וזנב ה-poly-A מגינים על ה-mRNA מפירוק ועוזרים לריבוזום למצוא אותו ולתרגם אותו.</explanation>
+  </question>
+  <question id="sci_biology_187" level="5">
+    <prompt lang="he">תאי גוף נגועים מציגים קטעי נגיף על MHC מסוג I. אילו תאים מזהים אותם?</prompt>
+    <answer correct="true">תאי T ציטוטוקסיים (CD8)</answer>
+    <answer correct="false">תאי T מסייעים (CD4)</answer>
+    <answer correct="false">תאי פלזמה שמייצרים נוגדנים</answer>
+    <answer correct="false">תאי פיטום</answer>
+    <explanation lang="he">MHC I נמצא כמעט על כל התאים בעלי גרעין, ותאי T קוטלים (CD8) מזהים אותו. MHC II מזוהה בידי תאי T מסייעים (CD4).</explanation>
+  </question>
+  <question id="sci_biology_188" level="5">
+    <prompt lang="he">כלל המילטון, rB &gt; C, מסביר איזו התנהגות?</prompt>
+    <answer correct="true">עזרה לקרובים במחיר אישי</answer>
+    <answer correct="false">הזדווגות עם בן הזוג החזק ביותר</answer>
+    <answer correct="false">נדידה עם עונות השנה</answer>
+    <answer correct="false">אגירת מזון לחורף</answer>
+    <explanation lang="he">אלטרואיזם יכול להתפשט אם r (מידת הקרבה) כפול B (התועלת לקרוב) גדול מ-C (המחיר לעוזר).</explanation>
+  </question>
+  <question id="sci_biology_189" level="5">
+    <prompt lang="he">לפי מודל זרימת הלחץ, מה מניע את זרימת הסוכר בשיפה?</prompt>
+    <answer correct="false">אידוי מהעלים</answer>
+    <answer correct="false">דיות שמושכת מים מהשורשים כלפי מעלה</answer>
+    <answer correct="false">כוח הכובד שמושך את המוהל</answer>
+    <answer correct="true">מים שנכנסים במקום שבו נטען סוכר</answer>
+    <explanation lang="he">סוכר שנטען במקור מושך מים באוסמוזה, ונוצר לחץ שדוחף את המוהל אל אזורי הצריכה, כמו שורשים ופירות.</explanation>
+  </question>
+  <question id="sci_biology_190" level="5">
+    <prompt lang="he">מוטציה משנה את הקודון UAC ל-UAG. איזה סוג מוטציה זה?</prompt>
+    <answer correct="false">מוטציה שקטה</answer>
+    <answer correct="true">מוטציית נונסנס</answer>
+    <answer correct="false">מוטציית הזזת מסגרת</answer>
+    <answer correct="false">מוטציית מיסנס</answer>
+    <explanation lang="he">UAC מקודד לטירוזין, אבל UAG הוא קודון עצירה, ולכן החלבון נקטע. במוטציית מיסנס מתקבלת חומצת אמינו אחרת.</explanation>
+  </question>
+  <question id="sci_biology_191" level="5">
+    <prompt lang="he">מהו גופיף בר (Barr body) בתאים של יונקות?</prompt>
+    <answer correct="false">גרעין נוסף</answer>
+    <answer correct="false">צבר של מיטוכונדריה</answer>
+    <answer correct="false">שארית של כרומוזום Y</answer>
+    <answer correct="true">כרומוזום X שהושבת</answer>
+    <explanation lang="he">בכל תא נקבי כרומוזום X אחד נדחס ומושתק ברובו באקראי, כדי שמינון גני ה-X ישתווה לזכרים. חתולות טריקולור מדגימות זאת.</explanation>
+  </question>
+  <question id="sci_biology_192" level="5">
+    <prompt lang="he">מהם פריונים, שגורמים למחלות כמו מחלת הפרה המשוגעת?</prompt>
+    <answer correct="false">חיידקים זעירים בלי דופן</answer>
+    <answer correct="false">נגיפים שאיבדו את מעטפת החלבון שלהם</answer>
+    <answer correct="true">חלבונים מקופלים לא נכון שמדביקים אחרים</answer>
+    <answer correct="false">נבגים של פטריות</answer>
+    <explanation lang="he">פריון הוא חלבון בקיפול שגוי שגורם לעותקים תקינים של אותו חלבון להתקפל לא נכון. אין בו DNA או RNA.</explanation>
+  </question>
+  <question id="sci_biology_193" level="5">
+    <prompt lang="he">איזה רעיון של למרק הביולוגיה המודרנית דוחה?</prompt>
+    <answer correct="false">מינים משתנים לאורך זמן רב</answer>
+    <answer correct="false">מאובנים הם שרידים של יצורים שחיו בעבר הרחוק</answer>
+    <answer correct="true">תכונות שנרכשו בחיים עוברות לצאצאים</answer>
+    <answer correct="false">יצורים חיים בנויים מתאים</answer>
+    <explanation lang="he">למרק חשב שצוואר שהג'ירפה מתחה עובר לצאצאיה. תכונות שנרכשות בשימוש לא נכתבות ב-DNA, ולכן אינן עוברות בתורשה.</explanation>
+  </question>
+  <question id="sci_biology_194" level="5">
+    <prompt lang="he">למה חיידקים גראם-חיוביים נצבעים בסגול בצביעת גראם?</prompt>
+    <answer correct="true">הדופן העבה שלהם שומרת את הצבע</answer>
+    <answer correct="false">אין להם דופן תא</answer>
+    <answer correct="false">יש בהם כלורופיל</answer>
+    <answer correct="false">הקרום החיצוני שלהם בולע צבע ורוד</answer>
+    <explanation lang="he">דופן הפפטידוגליקן העבה שלהם לוכדת את צבע הקריסטל סגול. לחיידקים גראם-שליליים יש דופן דקה וקרום חיצוני.</explanation>
+  </question>
+  <question id="sci_biology_195" level="5">
+    <prompt lang="he">היכן שלוטרות הים נעלמות, קיפודי הים מתרבים ויערות האצות נעלמים. לאיזו תופעה זו דוגמה?</prompt>
+    <answer correct="false">תוריש ראשוני</answer>
+    <answer correct="false">הגדלה ביולוגית</answer>
+    <answer correct="false">סחף גנטי</answer>
+    <answer correct="true">מפל טרופי</answer>
+    <explanation lang="he">לוטרות אוכלות קיפודי ים, וקיפודי ים אוכלים אצות. היעלמות של טורף-על מתגלגלת במורד שרשרת המזון. הלוטרה היא מין מפתח.</explanation>
+  </question>
+  <question id="sci_biology_196" level="5">
+    <prompt lang="he">במחזור החנקן, מה עושים חיידקי ניטריפיקציה?</prompt>
+    <answer correct="false">הופכים גז N2 לאמוניה</answer>
+    <answer correct="false">הופכים חנקה בחזרה לגז N2</answer>
+    <answer correct="false">מפרקים חלבונים של יצורים מתים לאמוניה</answer>
+    <answer correct="true">הופכים אמוניה לחנקית ולחנקה</answer>
+    <explanation lang="he">חיידקי הניטריפיקציה מחמצנים אמוניה לחנקית ואז לחנקה, שהצמחים קולטים. חיידקי דה-ניטריפיקציה מחזירים N2 לאוויר.</explanation>
+  </question>
+  <question id="sci_biology_197" level="5">
+    <prompt lang="he">איזו ביולוגית קידמה את תאוריית האנדוסימביוזה של המיטוכונדריה והכלורופלסטים?</prompt>
+    <answer correct="false">רייצ'ל קרסון</answer>
+    <answer correct="true">לין מרגוליס</answer>
+    <answer correct="false">ברברה מקלינטוק</answer>
+    <answer correct="false">ג'יין גודול</answer>
+    <explanation lang="he">בסוף שנות ה-60 טענה לין מרגוליס שהאברונים האלה היו פעם חיידקים עצמאיים. הרעיון עורר ספקות, והיום יש לו תמיכה רחבה.</explanation>
+  </question>
+  <question id="sci_biology_198" level="5">
+    <prompt lang="he">בהחתמה גנומית, מה קובע אם עותק של גן פעיל?</prompt>
+    <answer correct="true">מאיזה הורה הוא הגיע</answer>
+    <answer correct="false">סוג הדם של האדם</answer>
+    <answer correct="false">הגיל של התא</answer>
+    <answer correct="false">המיקום שלו על כרומוזום X</answer>
+    <explanation lang="he">גנים מוחתמים מסומנים, לרוב במתילציה, בביצית או בזרע, ולכן פועל רק העותק מהאם או רק העותק מהאב.</explanation>
+  </question>
+  <question id="sci_biology_199" level="5">
+    <prompt lang="he">איזה איבר מפריש בעיקר את ההורמון אריתרופויאטין (EPO) כשרמת החמצן בדם נמוכה?</prompt>
+    <answer correct="false">הכבד</answer>
+    <answer correct="true">הכליות</answer>
+    <answer correct="false">הטחול</answer>
+    <answer correct="false">בלוטת התריס</answer>
+    <explanation lang="he">תאים בכליות חשים במחסור בחמצן ומפרישים EPO, שגורם למח העצם לייצר יותר תאי דם אדומים.</explanation>
+  </question>
+  <question id="sci_biology_200" level="5">
+    <prompt lang="he">מי הגה באופן עצמאי את רעיון הברירה הטבעית והציג אותו יחד עם דרווין ב-1858?</prompt>
+    <answer correct="false">תומס מלתוס</answer>
+    <answer correct="true">אלפרד ראסל וואלאס</answer>
+    <answer correct="false">ז'אן-בטיסט למרק</answer>
+    <answer correct="false">צ'ארלס לייל</answer>
+    <explanation lang="he">וואלאס שלח לדרווין מדרום-מזרח אסיה תאוריה משלו, והמאמרים של שניהם הוצגו יחד בחברה הלינאית ב-1858.</explanation>
+  </question>
+</question-bank>

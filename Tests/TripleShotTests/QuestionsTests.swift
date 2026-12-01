@@ -49,28 +49,70 @@ final class QuestionsTests: XCTestCase {
         }
     }
 
-    // MARK: - QuestionLocalizationTest
+    // MARK: - QuestionLocalizationTest (Android 69f01a4)
 
-    func testEnglishBanksRetainIdsLevelsAndCorrectPositions() throws {
-        for name in Self.bankFiles("question_banks") {
-            let he = try Self.parseBank("question_banks/\(name)", "he")
-            let en = try Self.parseBank("question_banks/en/\(name)", "en")
+    /** Bagrut Hebrew language: its English questions are about Hebrew words. */
+    private static let HEBREW_LANGUAGE_TOPICS: Set<String> = ["bagrut_hebrew"]
+
+    /** Every Hebrew bank in [folder] has an English twin with the same ids, levels and correct answers. */
+    private func assertTwins(_ folder: String, _ check: (String, [Question]) -> Void = { _, _ in }) throws {
+        let prefix = folder.isEmpty ? "question_banks" : "question_banks/\(folder)"
+        for name in Self.bankFiles(prefix) {
+            let stem = String(name.dropLast(4))   // f.nameWithoutExtension
+            let he = try Self.parseBank("\(prefix)/\(name)", "he")
+            let twin = "question_banks/en/" + (folder.isEmpty ? "" : "\(folder)/") + name
+            XCTAssertTrue(AResources.assetExists(twin), "\(name) has no English twin")
+            let en = try Self.parseBank(twin, "en")
             XCTAssertEqual(he.count, en.count, name)
             for (a, b) in zip(he, en) {
                 XCTAssertEqual(a.id, b.id)
                 XCTAssertEqual(a.level, b.level)
                 XCTAssertEqual(a.correctAnswerIndex, b.correctAnswerIndex)
                 XCTAssertEqual(4, b.answers.kDistinct().count)
-                // b.prompt + b.answers.joinToString() + b.explanation
-                XCTAssertFalse(Self.containsHebrew(b.prompt + b.answers.joined(separator: ", ") + (b.explanation ?? "null")),
-                               b.prompt)
+                // Hebrew is allowed only inside a quoted code string (a Node.js question measures "שלום" in bytes),
+                // and in Bagrut Hebrew language, whose English questions are about Hebrew words.
+                // b.prompt + b.answers.joinToString() + b.explanation, without Regex("\"[^\"]*\"") matches.
+                let english = Self.withoutQuotedStrings(b.prompt + b.answers.joined(separator: ", ") + (b.explanation ?? "null"))
+                if !Self.HEBREW_LANGUAGE_TOPICS.contains(stem) { XCTAssertFalse(Self.containsHebrew(english), b.prompt) }
             }
+            check(name, he)
+        }
+    }
+
+    func testEnglishBanksRetainIdsLevelsAndCorrectPositions() throws {
+        try assertTwins("")
+    }
+
+    func testEnglishTopicBanksRetainIdsLevelsAndCorrectPositions() throws {
+        XCTAssertEqual(43, Self.bankFiles("question_banks/topics").count)
+        try assertTwins("topics") { name, he in
+            XCTAssertFalse(he.isEmpty, name)
+            let stem = String(name.dropLast(4))   // nameWithoutExtension
+            for q in he {
+                XCTAssertTrue(q.id.hasPrefix("\(stem)_"), q.id)
+                XCTAssertTrue((1...5).contains(q.level), q.id)
+                XCTAssertEqual(4, q.answers.count, q.id)
+            }
+            XCTAssertEqual(1, he.map { $0.mode }.kDistinct().count, name)
+        }
+    }
+
+    /** The repository remembers each asked question by id, so ids must not repeat across the banks it loads. */
+    func testQuestionIdsAreUniqueAcrossEveryLoadedBank() throws {
+        for language in ["he", "en"] {
+            var ids: [String] = []
+            for topic in QuestionTopicCatalog.all where !(language == "he" && topic.hebrewAssetIsWordList) {
+                let path = topic.assetFor(language)
+                if !AResources.assetExists(path) { continue }
+                ids += try Self.parseBank(path, language).map { $0.id }
+            }
+            XCTAssertEqual(ids.count, Set(ids).count, language)
         }
     }
 
     func testEnglishVocabularyBankIsValid() throws {
         let q = try Self.parseBank("question_banks/en/english.xml", "en")
-        XCTAssertEqual(20, q.count)
+        XCTAssertEqual(200, q.count)
         XCTAssertEqual(5, q.map { $0.level }.kDistinct().count)
     }
 
@@ -92,7 +134,7 @@ final class QuestionsTests: XCTestCase {
         }
     }
 
-    // MARK: - RefinementTest.questionRepositoryWorksInBothLanguagesAndEveryCategory (+ golden R)
+    // MARK: - RefinementTest.questionRepositoryWorksInBothLanguagesAndEveryCategory (Android 69f01a4) (+ golden R)
 
     func testQuestionRepositoryWorksInBothLanguagesAndEveryCategory() {
         var lines: [String] = []
@@ -103,7 +145,11 @@ final class QuestionsTests: XCTestCase {
                 for i in 0..<10 {
                     XCTAssertEqual(4, q[i].answers.count)
                     XCTAssertTrue(!q[i].prompt.kotlinIsBlank)
-                    if lang == "en" { XCTAssertFalse(Self.containsHebrew(q[i].prompt), q[i].prompt) }
+                    // Hebrew may appear only inside a quoted code string (a Node.js question measures "שלום" in bytes),
+                    // and in Bagrut Hebrew language, whose English questions are about Hebrew words.
+                    if lang == "en" && !q[i].id.hasPrefix("bagrut_hebrew_") {
+                        XCTAssertFalse(Self.containsHebrew(Self.withoutQuotedStrings(q[i].prompt)), q[i].prompt)
+                    }
                 }
                 let firstTen = (0..<10).map { "\(q[$0].id)#\(correctIndex(q[$0]))" }.joined(separator: " ")
                 lines.append(["R", "lang=\(lang)", category.name, firstTen, "\(q.size)"].joined(separator: "|"))
@@ -555,7 +601,8 @@ final class QuestionsTests: XCTestCase {
         let reads = [7, 0, 1, 7, 2, 3].map { "\($0):\(a[$0].category.name):\(a[$0].id)" }.joined(separator: ",")
         lines.append(["S", "out-of-order", reads, "getOrNull(-1)=" + (a.getOrNull(-1).map { "\($0)" } ?? "null"),
                       "getOrNull(4096)=" + (a.getOrNull(4096).map { "\($0)" } ?? "null"), "size=\(a.size)"].joined(separator: "|"))
-        // The categories' iteration order feeds the shuffle.
+        // Android f5bc7f9: the topics are taken in catalog order (QuestionTopicCatalog.playable), so the order of the
+        // given subjects no longer matters; this second session simply starts afresh with the same seed.
         let b = TripleShotQuestionRepository.shuffled(seed: 42, categories: [QuestionCategory.HISTORY, QuestionCategory.KIDS_ARITHMETIC])
         lines.append(["S", "set-order", (0..<4).map { "\(b[$0].category.name):\(b[$0].id)" }.joined(separator: ",")].joined(separator: "|"))
         // The latest session that generated an id receives its answers.
@@ -740,10 +787,12 @@ final class QuestionsTests: XCTestCase {
         return q.answers.firstIndex { $0.qualityPercent == 100 } ?? -1
     }
 
-    /// Golden.kt `levelById`: every bank question's level by id (he and en folders) and "words_<id>" levels.
+    /// Golden.kt `levelById`: every bank question's level by id (he and en folders) and "words_<id>" levels; since
+    /// Android f5bc7f9 also the topic banks (question_banks/topics and question_banks/en/topics).
     private static let levelById: [String: Int] = {
         var map: [String: Int] = [:]
-        for (folder, language) in [("question_banks", "he"), ("question_banks/en", "en")] {
+        for (folder, language) in [("question_banks", "he"), ("question_banks/en", "en"),
+                                   ("question_banks/topics", "he"), ("question_banks/en/topics", "en")] {
             for name in QuestionsTests.bankFiles(folder) {
                 for q in try! QuestionsTests.parseBank("\(folder)/\(name)", language) { map[q.id] = q.level }
             }
@@ -785,6 +834,23 @@ final class QuestionsTests: XCTestCase {
     /// Regex("[֐-׿]").containsMatchIn(s).
     private static func containsHebrew(_ s: String) -> Bool {
         return s.utf16.contains { $0 >= 0x0590 && $0 <= 0x05FF }
+    }
+
+    /// Kotlin `s.replace(Regex("\"[^\"]*\""), "")`: every quoted run (left to right, no overlap) removed.
+    private static func withoutQuotedStrings(_ s: String) -> String {
+        var out: [UInt16] = []
+        let units = Array(s.utf16)
+        var i = 0
+        let quote: UInt16 = 0x22
+        while i < units.count {
+            if units[i] == quote, let close = units[(i + 1)...].firstIndex(of: quote) {
+                i = close + 1
+                continue
+            }
+            out.append(units[i])
+            i += 1
+        }
+        return String(decoding: out, as: UTF16.self)
     }
 
     private static func removePrefix(_ s: String, _ prefix: String) -> String {
@@ -906,6 +972,18 @@ private enum ValidatedXmlQuestionBankParser {
 private enum QuestionsGolden {
     /// SNAP/work/t-questions/harness/Golden.kt run over the unmodified Kotlin sources (kotlin-compiler-embeddable
     /// 2.3.21, JDK 25 jbr) and the Android assets: 303 lines (the TOASTS count line is left out).
+    /// Android f5bc7f9 (one engine per QuestionTopic, QuestionTopicRotation, QuestionBidi on Hebrew texts): the R, B,
+    /// C, D and S lines were regenerated with a Python model of TripleShotQuestionRepository, the question library and
+    /// kotlin.random that first reproduced every earlier JVM line of R, B, C, D, E, F, H and S bit for bit with the
+    /// 6c38131 repository; the E, F and H lines are unchanged under f5bc7f9 (single-topic sessions draw the same).
+    /// Android 69f01a4 (Bagrut with eight topics, Psychometric and SAT appended to QuestionCategory, every topic bank
+    /// 200 questions: general knowledge, AI, history, mathematics, Bagrut maths and English Learn English grew, with new
+    /// ids): the R (now 26 lines: PSYCHOMETRIC and SAT), B, C, F, H and S lines with the same Python model and the
+    /// 69f01a4 catalog, and the XGEN, QENGINE and BANK lines with a Python translation of this test and of the Swift
+    /// question library (XmlQuestionGenerator, QuestionEngine, DifficultyEngine, AndroidQuestionBankParser). Before
+    /// switching to the 69f01a4 assets and catalog, the model reproduced every 8cbb29e line of R, B, C, D, E, F, H, S,
+    /// XGEN, QENGINE and BANK bit for bit over the 8cbb29e assets. D, E, WGEN, XGEN_NEAR, QMIX, BANK_FIRST and PARSE
+    /// are unchanged (words.xml, arithmetic.xml and science.xml did not change; the others are synthetic).
     static let lines: [String] = [
         "A|seed=0|nextInt()x3=-1934310868,1409199696,-649160781|fresh nextInt(4,3,2,439,184)=2,0,1,347,58|continued=2,0,0,36,167",
         "A|seed=1|nextInt()x3=600123930,-1531902544,-527218591|fresh nextInt(4,3,2,439,184)=0,0,1,149,13|continued=2,0,0,137,41",
@@ -913,76 +991,76 @@ private enum QuestionsGolden {
         "A|seed=123|nextInt()x3=296510812,1786788691,-507296660|fresh nextInt(4,3,2,439,184)=0,0,1,281,119|continued=1,0,0,208,84",
         "A|seed=-1|nextInt()x3=-280203964,-1115932487,-2122700674|fresh nextInt(4,3,2,439,184)=3,2,1,42,84|continued=1,1,0,329,179",
         "A|seed=1760000000000|nextInt()x3=-337619862,2111320207,791028487|fresh nextInt(4,3,2,439,184)=3,0,0,406,47|continued=2,1,0,396,158",
-        "B|seed=0|HISTORY,PARADOX,MATH,GENERAL_KNOWLEDGE,PROGRAMMING,ENGLISH,SCIENCE,AI,ASTRONOMY,KIDS_ARITHMETIC,MATRICULATION_MATH",
-        "B|seed=1|MATH,GENERAL_KNOWLEDGE,ASTRONOMY,SCIENCE,PROGRAMMING,ENGLISH,KIDS_ARITHMETIC,MATRICULATION_MATH,PARADOX,HISTORY,AI",
-        "B|seed=42|SCIENCE,MATRICULATION_MATH,PARADOX,ASTRONOMY,PROGRAMMING,MATH,HISTORY,ENGLISH,AI,GENERAL_KNOWLEDGE,KIDS_ARITHMETIC",
-        "B|seed=123|PROGRAMMING,MATH,ENGLISH,KIDS_ARITHMETIC,GENERAL_KNOWLEDGE,MATRICULATION_MATH,HISTORY,ASTRONOMY,PARADOX,AI,SCIENCE",
-        "B|seed=-1|AI,PROGRAMMING,ENGLISH,ASTRONOMY,MATH,HISTORY,KIDS_ARITHMETIC,SCIENCE,GENERAL_KNOWLEDGE,MATRICULATION_MATH,PARADOX",
-        "B|seed=1760000000000|HISTORY,MATRICULATION_MATH,PARADOX,PROGRAMMING,KIDS_ARITHMETIC,SCIENCE,ENGLISH,AI,GENERAL_KNOWLEDGE,ASTRONOMY,MATH",
-        "C|he|0|PROGRAMMING|programming_004|L2|c=3",
-        "C|he|1|MATH|math_058|L3|c=1",
+        "B|seed=0|GENERAL_KNOWLEDGE,MATH,AI,SAT,ENGLISH,PROGRAMMING,KIDS_ARITHMETIC,SCIENCE,HISTORY,PSYCHOMETRIC,MATRICULATION_MATH",
+        "B|seed=1|GENERAL_KNOWLEDGE,HISTORY,MATH,ENGLISH,AI,PROGRAMMING,MATRICULATION_MATH,KIDS_ARITHMETIC,SAT,PSYCHOMETRIC,SCIENCE",
+        "B|seed=42|MATH,PROGRAMMING,PSYCHOMETRIC,ENGLISH,KIDS_ARITHMETIC,MATRICULATION_MATH,AI,HISTORY,SCIENCE,GENERAL_KNOWLEDGE,SAT",
+        "B|seed=123|MATRICULATION_MATH,PROGRAMMING,ENGLISH,HISTORY,GENERAL_KNOWLEDGE,AI,MATH,KIDS_ARITHMETIC,PSYCHOMETRIC,SCIENCE,SAT",
+        "B|seed=-1|MATRICULATION_MATH,SAT,KIDS_ARITHMETIC,ENGLISH,PROGRAMMING,SCIENCE,HISTORY,MATH,PSYCHOMETRIC,GENERAL_KNOWLEDGE,AI",
+        "B|seed=1760000000000|PSYCHOMETRIC,KIDS_ARITHMETIC,ENGLISH,PROGRAMMING,MATRICULATION_MATH,GENERAL_KNOWLEDGE,SCIENCE,HISTORY,MATH,SAT,AI",
+        "C|he|0|MATRICULATION_MATH|bagrut_087|L3|c=3",
+        "C|he|1|PROGRAMMING|prog_flutter_106|L3|c=3",
         "C|he|2|ENGLISH|words_people_c-10|L3|c=3",
-        "C|he|3|KIDS_ARITHMETIC|arith_09_002|L9|c=3",
-        "C|he|4|GENERAL_KNOWLEDGE|general_knowledge_006|L2|c=1",
-        "C|he|5|MATRICULATION_MATH|bagrut_051|L3|c=0",
-        "C|he|6|HISTORY|history_001|L2|c=2",
-        "C|he|7|ASTRONOMY|astronomy_008|L2|c=0",
-        "C|he|8|PARADOX|paradoxes_002|L2|c=2",
-        "C|he|9|AI|artificial_intelligence_007|L2|c=0",
-        "C|he|10|SCIENCE|science_003|L2|c=2",
-        "C|he|11|PROGRAMMING|programming_008|L2|c=3",
-        "C|he|12|MATH|math_049|L3|c=2",
+        "C|he|3|HISTORY|history_176|L3|c=1",
+        "C|he|4|GENERAL_KNOWLEDGE|general_knowledge_109|L3|c=3",
+        "C|he|5|AI|artificial_intelligence_114|L3|c=3",
+        "C|he|6|MATH|math_110|L3|c=1",
+        "C|he|7|KIDS_ARITHMETIC|arith_09_005|L9|c=2",
+        "C|he|8|PSYCHOMETRIC|psy_english_095|L3|c=0",
+        "C|he|9|SCIENCE|sci_chemistry_098|L3|c=0",
+        "C|he|10|SAT|sat_reading_writing_081|L3|c=3",
+        "C|he|11|MATRICULATION_MATH|bagrut_bible_011|L3|c=1",
+        "C|he|12|PROGRAMMING|prog_unity_111|L3|c=2",
         "C|he|13|ENGLISH|words_animals_c-6|L3|c=2",
-        "C|he|14|KIDS_ARITHMETIC|arith_09_024|L9|c=2",
-        "C|he|15|GENERAL_KNOWLEDGE|general_knowledge_008|L2|c=3",
-        "C|he|16|MATRICULATION_MATH|bagrut_050|L3|c=2",
-        "C|he|17|HISTORY|history_010|L2|c=1",
-        "C|he|18|ASTRONOMY|astronomy_012|L2|c=2",
-        "C|he|19|PARADOX|paradoxes_001|L2|c=3",
-        "C|he|20|AI|artificial_intelligence_011|L2|c=2",
-        "C|he|21|SCIENCE|science_002|L2|c=0",
-        "C|en|0|PROGRAMMING|programming_004|L2|c=3",
-        "C|en|1|MATH|math_058|L3|c=1",
-        "C|en|2|ENGLISH|english_en_011|L3|c=1",
-        "C|en|3|KIDS_ARITHMETIC|arith_09_029|L9|c=1",
-        "C|en|4|GENERAL_KNOWLEDGE|general_knowledge_014|L2|c=2",
-        "C|en|5|MATRICULATION_MATH|bagrut_050|L3|c=2",
-        "C|en|6|HISTORY|history_010|L2|c=1",
-        "C|en|7|ASTRONOMY|astronomy_012|L2|c=2",
-        "C|en|8|PARADOX|paradoxes_001|L2|c=3",
-        "C|en|9|AI|artificial_intelligence_003|L2|c=1",
-        "C|en|10|SCIENCE|science_003|L2|c=2",
-        "C|en|11|PROGRAMMING|programming_008|L2|c=3",
-        "C|en|12|MATH|math_052|L3|c=3",
-        "C|en|13|ENGLISH|english_en_009|L3|c=3",
-        "C|en|14|KIDS_ARITHMETIC|arith_09_028|L9|c=3",
-        "C|en|15|GENERAL_KNOWLEDGE|general_knowledge_011|L2|c=3",
-        "C|en|16|MATRICULATION_MATH|bagrut_051|L3|c=0",
-        "C|en|17|HISTORY|history_001|L2|c=2",
-        "C|en|18|ASTRONOMY|astronomy_008|L2|c=0",
-        "C|en|19|PARADOX|paradoxes_002|L2|c=2",
-        "C|en|20|AI|artificial_intelligence_007|L2|c=0",
-        "C|en|21|SCIENCE|science_013|L2|c=3",
-        "D|0|words_verbs_c-16|L3|איך אומרים באנגלית: לענות?|Answer|Pharmacist|Brother-in-law|Toward|c=0|expl=''",
-        "D|1|words_people_c-4|L3|איך אומרים באנגלית: בן דוד?|Blanket|Decide|Kangaroo|Cousin|c=3|expl=''",
-        "D|2|words_food_c-13|L3|איך אומרים באנגלית: מרק עוף?|Leek|In front of|Chicken soup|United Kingdom|c=2|expl=''",
-        "D|3|words_verbs_c-15|L3|איך אומרים באנגלית: לבחור?|Lilac|Choose|Through|Mandarin|c=1|expl=''",
-        "D|4|words_sentences_c-5|L3|איך אומרים באנגלית: הצבע על?|Siblings|Pyramid|Cereal|Point to|c=3|expl=''",
-        "D|5|words_time_c-19|L3|איך אומרים באנגלית: אלף?|Fridge|Millennium|Baby girl|Four hundred|c=1|expl=''",
-        "D|6|words_tech_c-4|L3|איך אומרים באנגלית: מיקרוגל?|Along|Hindi|Microwave|Classroom|c=2|expl=''",
-        "D|7|words_verbs_c-19|L3|איך אומרים באנגלית: לסיים?|Show|Norway|Pupil|Finish|c=3|expl=''",
-        "D|8|words_numbers_c-8|L3|איך אומרים באנגלית: חצי?|Uncle|Half|Thirty|Mac and cheese|c=1|expl=''",
-        "D|9|words_food_c-14|L3|איך אומרים באנגלית: בייגלה?|Pretzel|Trumpet|Pentagon|Future|c=0|expl=''",
-        "D|10|words_food_c-7|L3|איך אומרים באנגלית: חביתה?|Hamburger|Scrambled eggs|Emotion|Downhill|c=1|expl=''",
-        "D|11|words_fruits_c-2|L3|איך אומרים באנגלית: תאנה?|Shelf|Towel|Across|Fig|c=3|expl=''",
-        "D|12|words_fruits_c-4|L3|איך אומרים באנגלית: אננס?|Korean|Eggplant|Pineapple|Point to|c=2|expl=''",
-        "D|13|words_home_c-5|L3|איך אומרים באנגלית: אמבטיה?|Blanket|Stew|On the bed|Bathtub|c=3|expl=''",
-        "D|14|words_tech_c-4|L3|איך אומרים באנגלית: מיקרוגל?|Quarter|In front of|Microwave|Goodbye|c=2|expl=''",
-        "D|15|words_home_c-3|L3|איך אומרים באנגלית: כיריים?|Stove|Write|Folder|Ivory|c=0|expl=''",
-        "D|16|words_countries_c-7|L3|איך אומרים באנגלית: הונגריה?|Drone|Trumpet|Mandarin|Hungary|c=3|expl=''",
-        "D|17|words_verbs_c-10|L3|איך אומרים באנגלית: לתפוס?|Catch|Choose|Cork|Ketchup|c=0|expl=''",
-        "D|18|words_vegetables_c-4|L3|איך אומרים באנגלית: כרישה?|Leek|Drone|Arabic|Kangaroo|c=0|expl=''",
-        "D|19|words_verbs_c-2|L3|איך אומרים באנגלית: לכתוב?|Ketchup|Violet|Write|Clementine|c=2|expl=''",
+        "C|he|14|HISTORY|history_021|L3|c=0",
+        "C|he|15|GENERAL_KNOWLEDGE|general_knowledge_114|L3|c=0",
+        "C|he|16|AI|artificial_intelligence_120|L3|c=2",
+        "C|he|17|MATH|math_117|L3|c=1",
+        "C|he|18|KIDS_ARITHMETIC|arith_09_017|L9|c=3",
+        "C|he|19|PSYCHOMETRIC|psy_quantitative_118|L3|c=0",
+        "C|he|20|SCIENCE|sci_physics_108|L3|c=0",
+        "C|he|21|SAT|sat_math_120|L3|c=3",
+        "C|en|0|MATRICULATION_MATH|bagrut_087|L3|c=3",
+        "C|en|1|PROGRAMMING|prog_flutter_106|L3|c=3",
+        "C|en|2|ENGLISH|english_en_119|L3|c=0",
+        "C|en|3|HISTORY|history_161|L3|c=2",
+        "C|en|4|GENERAL_KNOWLEDGE|general_knowledge_088|L3|c=1",
+        "C|en|5|AI|artificial_intelligence_098|L3|c=2",
+        "C|en|6|MATH|math_081|L3|c=1",
+        "C|en|7|KIDS_ARITHMETIC|arith_09_013|L9|c=0",
+        "C|en|8|PSYCHOMETRIC|psy_english_115|L3|c=2",
+        "C|en|9|SCIENCE|sci_chemistry_117|L3|c=1",
+        "C|en|10|SAT|sat_reading_writing_109|L3|c=2",
+        "C|en|11|MATRICULATION_MATH|bagrut_bible_163|L3|c=1",
+        "C|en|12|PROGRAMMING|prog_unity_110|L3|c=0",
+        "C|en|13|ENGLISH|english_en_085|L3|c=1",
+        "C|en|14|HISTORY|history_009|L3|c=0",
+        "C|en|15|GENERAL_KNOWLEDGE|general_knowledge_096|L3|c=0",
+        "C|en|16|AI|artificial_intelligence_088|L3|c=0",
+        "C|en|17|MATH|math_091|L3|c=0",
+        "C|en|18|KIDS_ARITHMETIC|arith_09_029|L9|c=1",
+        "C|en|19|PSYCHOMETRIC|psy_quantitative_106|L3|c=2",
+        "C|en|20|SCIENCE|sci_physics_093|L3|c=0",
+        "C|en|21|SAT|sat_math_086|L3|c=0",
+        "D|0|words_verbs_c-16|L3|איך אומרים באנגלית: לענות?|\u{2066}Answer\u{2069}|\u{2066}Pharmacist\u{2069}|\u{2066}Brother-in-law\u{2069}|\u{2066}Toward\u{2069}|c=0|expl=''",
+        "D|1|words_people_c-4|L3|איך אומרים באנגלית: בן דוד?|\u{2066}Blanket\u{2069}|\u{2066}Decide\u{2069}|\u{2066}Kangaroo\u{2069}|\u{2066}Cousin\u{2069}|c=3|expl=''",
+        "D|2|words_food_c-13|L3|איך אומרים באנגלית: מרק עוף?|\u{2066}Leek\u{2069}|\u{2066}In front of\u{2069}|\u{2066}Chicken soup\u{2069}|\u{2066}United Kingdom\u{2069}|c=2|expl=''",
+        "D|3|words_verbs_c-15|L3|איך אומרים באנגלית: לבחור?|\u{2066}Lilac\u{2069}|\u{2066}Choose\u{2069}|\u{2066}Through\u{2069}|\u{2066}Mandarin\u{2069}|c=1|expl=''",
+        "D|4|words_sentences_c-5|L3|איך אומרים באנגלית: הצבע על?|\u{2066}Siblings\u{2069}|\u{2066}Pyramid\u{2069}|\u{2066}Cereal\u{2069}|\u{2066}Point to\u{2069}|c=3|expl=''",
+        "D|5|words_time_c-19|L3|איך אומרים באנגלית: אלף?|\u{2066}Fridge\u{2069}|\u{2066}Millennium\u{2069}|\u{2066}Baby girl\u{2069}|\u{2066}Four hundred\u{2069}|c=1|expl=''",
+        "D|6|words_tech_c-4|L3|איך אומרים באנגלית: מיקרוגל?|\u{2066}Along\u{2069}|\u{2066}Hindi\u{2069}|\u{2066}Microwave\u{2069}|\u{2066}Classroom\u{2069}|c=2|expl=''",
+        "D|7|words_verbs_c-19|L3|איך אומרים באנגלית: לסיים?|\u{2066}Show\u{2069}|\u{2066}Norway\u{2069}|\u{2066}Pupil\u{2069}|\u{2066}Finish\u{2069}|c=3|expl=''",
+        "D|8|words_numbers_c-8|L3|איך אומרים באנגלית: חצי?|\u{2066}Uncle\u{2069}|\u{2066}Half\u{2069}|\u{2066}Thirty\u{2069}|\u{2066}Mac and cheese\u{2069}|c=1|expl=''",
+        "D|9|words_food_c-14|L3|איך אומרים באנגלית: בייגלה?|\u{2066}Pretzel\u{2069}|\u{2066}Trumpet\u{2069}|\u{2066}Pentagon\u{2069}|\u{2066}Future\u{2069}|c=0|expl=''",
+        "D|10|words_food_c-7|L3|איך אומרים באנגלית: חביתה?|\u{2066}Hamburger\u{2069}|\u{2066}Scrambled eggs\u{2069}|\u{2066}Emotion\u{2069}|\u{2066}Downhill\u{2069}|c=1|expl=''",
+        "D|11|words_fruits_c-2|L3|איך אומרים באנגלית: תאנה?|\u{2066}Shelf\u{2069}|\u{2066}Towel\u{2069}|\u{2066}Across\u{2069}|\u{2066}Fig\u{2069}|c=3|expl=''",
+        "D|12|words_fruits_c-4|L3|איך אומרים באנגלית: אננס?|\u{2066}Korean\u{2069}|\u{2066}Eggplant\u{2069}|\u{2066}Pineapple\u{2069}|\u{2066}Point to\u{2069}|c=2|expl=''",
+        "D|13|words_home_c-5|L3|איך אומרים באנגלית: אמבטיה?|\u{2066}Blanket\u{2069}|\u{2066}Stew\u{2069}|\u{2066}On the bed\u{2069}|\u{2066}Bathtub\u{2069}|c=3|expl=''",
+        "D|14|words_tech_c-4|L3|איך אומרים באנגלית: מיקרוגל?|\u{2066}Quarter\u{2069}|\u{2066}In front of\u{2069}|\u{2066}Microwave\u{2069}|\u{2066}Goodbye\u{2069}|c=2|expl=''",
+        "D|15|words_home_c-3|L3|איך אומרים באנגלית: כיריים?|\u{2066}Stove\u{2069}|\u{2066}Write\u{2069}|\u{2066}Folder\u{2069}|\u{2066}Ivory\u{2069}|c=0|expl=''",
+        "D|16|words_countries_c-7|L3|איך אומרים באנגלית: הונגריה?|\u{2066}Drone\u{2069}|\u{2066}Trumpet\u{2069}|\u{2066}Mandarin\u{2069}|\u{2066}Hungary\u{2069}|c=3|expl=''",
+        "D|17|words_verbs_c-10|L3|איך אומרים באנגלית: לתפוס?|\u{2066}Catch\u{2069}|\u{2066}Choose\u{2069}|\u{2066}Cork\u{2069}|\u{2066}Ketchup\u{2069}|c=0|expl=''",
+        "D|18|words_vegetables_c-4|L3|איך אומרים באנגלית: כרישה?|\u{2066}Leek\u{2069}|\u{2066}Drone\u{2069}|\u{2066}Arabic\u{2069}|\u{2066}Kangaroo\u{2069}|c=0|expl=''",
+        "D|19|words_verbs_c-2|L3|איך אומרים באנגלית: לכתוב?|\u{2066}Ketchup\u{2069}|\u{2066}Violet\u{2069}|\u{2066}Write\u{2069}|\u{2066}Clementine\u{2069}|c=2|expl=''",
         "E|0|arith_09_009|askedL9|right|prefs:ARITHMETIC_cal=1,ARITHMETIC_level=10,adaptive_intro_shown=true",
         "E|1|arith_10_023|askedL10|right|prefs:ARITHMETIC_cal=2,ARITHMETIC_level=11,adaptive_intro_shown=true",
         "E|2|arith_11_023|askedL11|right|prefs:ARITHMETIC_cal=3,ARITHMETIC_level=12,adaptive_intro_shown=true",
@@ -1000,47 +1078,47 @@ private enum QuestionsGolden {
         "E|14|arith_16_020|askedL16|wrong|prefs:ARITHMETIC_cal=8,ARITHMETIC_level=16,adaptive_intro_shown=true",
         "E|15|arith_16_011|askedL16|wrong|prefs:ARITHMETIC_cal=8,ARITHMETIC_level=16,adaptive_intro_shown=true",
         "E|new-session|first=arith_16_009|askedL16|currentLevel=16",
-        "F|0|math_051|askedL3|right@1000|prefs:MATHEMATICS_cal=1,MATHEMATICS_level=4,adaptive_intro_shown=true",
-        "F|1|math_078|askedL4|right@1000|prefs:MATHEMATICS_cal=2,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|2|math_100|askedL5|right@1000|prefs:MATHEMATICS_cal=3,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|3|math_118|askedL5|right@1000|prefs:MATHEMATICS_cal=4,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|4|math_101|askedL5|right@1000|prefs:MATHEMATICS_cal=5,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|5|math_119|askedL5|right@1000|prefs:MATHEMATICS_cal=6,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|6|math_111|askedL5|right@1000|prefs:MATHEMATICS_cal=7,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|7|math_115|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|8|math_109|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|9|math_117|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|10|math_106|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|11|math_107|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|12|math_110|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|13|math_098|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|14|math_114|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|15|math_100|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|16|math_103|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|17|math_099|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|18|math_116|askedL5|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|19|math_104|askedL5|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "F|20|math_111|askedL5|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=4,adaptive_intro_shown=true",
-        "F|21|math_079|askedL4|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=4,adaptive_intro_shown=true",
-        "F|22|math_083|askedL4|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=4,adaptive_intro_shown=true",
-        "H|AI-no-answers|1|1758086281660|artificial_intelligence_008|L2|prefs:adaptive_intro_shown=true",
-        "H|AI-no-answers|2|1756444636023|artificial_intelligence_007|L2|prefs:adaptive_intro_shown=true",
-        "H|AI-no-answers|3|1752657734958|artificial_intelligence_001|L2|prefs:adaptive_intro_shown=true",
-        "H|AI-no-answers|4|1768200152801|artificial_intelligence_011|L2|prefs:adaptive_intro_shown=true",
-        "H|AI-no-answers|5|1764681687192|artificial_intelligence_003|L2|prefs:adaptive_intro_shown=true",
-        "H|AI-no-answers|6|1763040041555|artificial_intelligence_003|L2|prefs:adaptive_intro_shown=true",
-        "H|AI-no-answers|7|1776433009674|artificial_intelligence_007|L2|prefs:adaptive_intro_shown=true",
-        "H|AI-no-answers|8|1774787694029|artificial_intelligence_011|L2|prefs:adaptive_intro_shown=true",
-        "H|AI-no-answers|9|1770732357508|artificial_intelligence_007|L2|prefs:adaptive_intro_shown=true",
-        "H|MATH-answered-right|1|1758086281648|math_058|L3|prefs:MATHEMATICS_cal=1,MATHEMATICS_level=4,adaptive_intro_shown=true",
-        "H|MATH-answered-right|2|1756444636027|math_093|L4|prefs:MATHEMATICS_cal=2,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "H|MATH-answered-right|3|1752657734946|math_098|L5|prefs:MATHEMATICS_cal=3,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "H|MATH-answered-right|4|1768200152813|math_119|L5|prefs:MATHEMATICS_cal=4,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "H|MATH-answered-right|5|1764681687188|math_108|L5|prefs:MATHEMATICS_cal=5,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "H|MATH-answered-right|6|1763040041567|math_107|L5|prefs:MATHEMATICS_cal=6,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "H|MATH-answered-right|7|1776433009670|math_101|L5|prefs:MATHEMATICS_cal=7,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "H|MATH-answered-right|8|1774787694017|math_114|L5|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
-        "H|MATH-answered-right|9|1770732357512|math_106|L5|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|0|math_107|askedL3|right@1000|prefs:MATHEMATICS_cal=1,MATHEMATICS_level=4,adaptive_intro_shown=true",
+        "F|1|math_150|askedL4|right@1000|prefs:MATHEMATICS_cal=2,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|2|math_164|askedL5|right@1000|prefs:MATHEMATICS_cal=3,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|3|math_176|askedL5|right@1000|prefs:MATHEMATICS_cal=4,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|4|math_184|askedL5|right@1000|prefs:MATHEMATICS_cal=5,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|5|math_190|askedL5|right@1000|prefs:MATHEMATICS_cal=6,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|6|math_174|askedL5|right@1000|prefs:MATHEMATICS_cal=7,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|7|math_171|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|8|math_186|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|9|math_168|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|10|math_180|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|11|math_189|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|12|math_195|askedL5|right@9000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|13|math_170|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|14|math_198|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|15|math_175|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|16|math_182|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|17|math_185|askedL5|right@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|18|math_161|askedL5|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|19|math_194|askedL5|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "F|20|math_184|askedL5|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=4,adaptive_intro_shown=true",
+        "F|21|math_143|askedL4|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=4,adaptive_intro_shown=true",
+        "F|22|math_147|askedL4|wrong@1000|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=4,adaptive_intro_shown=true",
+        "H|AI-no-answers|1|1758086281660|artificial_intelligence_095|L3|prefs:adaptive_intro_shown=true",
+        "H|AI-no-answers|2|1756444636023|artificial_intelligence_114|L3|prefs:adaptive_intro_shown=true",
+        "H|AI-no-answers|3|1752657734958|artificial_intelligence_087|L3|prefs:adaptive_intro_shown=true",
+        "H|AI-no-answers|4|1768200152801|artificial_intelligence_092|L3|prefs:adaptive_intro_shown=true",
+        "H|AI-no-answers|5|1764681687192|artificial_intelligence_097|L3|prefs:adaptive_intro_shown=true",
+        "H|AI-no-answers|6|1763040041555|artificial_intelligence_088|L3|prefs:adaptive_intro_shown=true",
+        "H|AI-no-answers|7|1776433009674|artificial_intelligence_119|L3|prefs:adaptive_intro_shown=true",
+        "H|AI-no-answers|8|1774787694029|artificial_intelligence_111|L3|prefs:adaptive_intro_shown=true",
+        "H|AI-no-answers|9|1770732357508|artificial_intelligence_010|L3|prefs:adaptive_intro_shown=true",
+        "H|MATH-answered-right|1|1758086281648|math_082|L3|prefs:MATHEMATICS_cal=1,MATHEMATICS_level=4,adaptive_intro_shown=true",
+        "H|MATH-answered-right|2|1756444636027|math_157|L4|prefs:MATHEMATICS_cal=2,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "H|MATH-answered-right|3|1752657734946|math_170|L5|prefs:MATHEMATICS_cal=3,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "H|MATH-answered-right|4|1768200152813|math_191|L5|prefs:MATHEMATICS_cal=4,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "H|MATH-answered-right|5|1764681687188|math_196|L5|prefs:MATHEMATICS_cal=5,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "H|MATH-answered-right|6|1763040041567|math_171|L5|prefs:MATHEMATICS_cal=6,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "H|MATH-answered-right|7|1776433009670|math_173|L5|prefs:MATHEMATICS_cal=7,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "H|MATH-answered-right|8|1774787694017|math_162|L5|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
+        "H|MATH-answered-right|9|1770732357512|math_194|L5|prefs:MATHEMATICS_cal=8,MATHEMATICS_level=5,adaptive_intro_shown=true",
         "G|0|true|2000|L10|cal=1|recent=|prev=9|changed=true",
         "G|1|true|2000|L11|cal=2|recent=|prev=10|changed=true",
         "G|2|true|2000|L13|cal=3|recent=|prev=11|changed=true",
@@ -1116,28 +1194,28 @@ private enum QuestionsGolden {
         "WGEN_SRC|hi|ERR IllegalArgumentException: English learning needs four usable source-to-target entries with distinct answers",
         "WGEN_SRC|fr|ERR IllegalArgumentException: English learning needs a non-English source language",
         "WGEN_SRC|iw|words_colors_b-4|איך אומרים באנגלית: כחול כהה?|he|Better/Cucumber/Globe/Dark Blue|3|nextInt=-1300293752",
-        "XGEN|seed=3|level=1|min=1|max=4|004,004,004,004,004,004,004,004,004,004,004,004,004,004,004,004|nextInt=-1783099817",
-        "XGEN|seed=3|level=2|min=1|max=4|001,008,007,011,003,011,008,003,007,003,008,007,001,001,003,007|nextInt=-1783099817",
-        "XGEN|seed=11|level=2|min=1|max=4|003,008,001,007,011,001,003,003,007,001,001,008,011,008,003,008|nextInt=944004739",
-        "XGEN|seed=11|level=3|min=1|max=4|005,009,002,006,010,002,005,005,006,002,002,009,010,009,005,009|nextInt=944004739",
-        "XGEN|seed=5|level=7|min=1|max=4|012,012,012,012,012,012,012,012,012,012,012,012,012,012,012,012|nextInt=-369745968",
-        "XGEN|seed=5|level=-2|min=1|max=4|004,004,004,004,004,004,004,004,004,004,004,004,004,004,004,004|nextInt=-369745968",
+        "XGEN|seed=3|level=1|min=1|max=5|004,037,043,020,024,017,040,049,038,028,016,022,044,033,013,026|nextInt=-1783099817",
+        "XGEN|seed=3|level=2|min=1|max=5|001,072,078,055,059,052,075,084,073,063,011,057,079,068,003,061|nextInt=-1783099817",
+        "XGEN|seed=11|level=2|min=1|max=5|068,066,070,078,084,057,081,053,083,001,003,008,062,073,007,080|nextInt=944004739",
+        "XGEN|seed=11|level=3|min=1|max=5|103,101,105,113,119,092,116,088,118,002,005,009,097,108,006,115|nextInt=944004739",
+        "XGEN|seed=5|level=7|min=1|max=5|182,161,185,198,174,196,177,184,189,168,194,162,179,192,186,181|nextInt=-369745968",
+        "XGEN|seed=5|level=-2|min=1|max=5|033,004,036,049,025,047,028,035,040,019,045,013,030,043,037,032|nextInt=-369745968",
         "XGEN_NEAR|min=1|max=6|2:b,2:a,2:a,2:a,3:d,3:c,3:c,5:e,5:d,5:c,5:e,2:b,6:e,6:e,1:a|nextInt=1967722084",
-        "QENGINE|modes=GENERAL_KNOWLEDGE,HISTORY|states={GENERAL_KNOWLEDGE=DifficultyState(level=2, calibrationAnswers=0, recentAnswers=[]), HISTORY=DifficultyState(level=2, calibrationAnswers=0, recentAnswers=[])}|general_knowledge_001,general_knowledge_008,history_010,history_001,general_knowledge_014,general_knowledge_010,general_knowledge_006,general_knowledge_007",
-        "QENGINE|mix|history_005,history_002,history_002,history_002,history_005|history_006,history_009,history_008|general_knowledge_003|nextInt=-1112063386",
-        "QENGINE|record|history_002|DifficultyResult(previousLevel=2, newLevel=3, state=DifficultyState(level=3, calibrationAnswers=1, recentAnswers=[]), levelChanged=true)|DifficultyState(level=3, calibrationAnswers=3, recentAnswers=[AnswerPerformance(correct=true, responseTimeMs=5)])|null",
+        "QENGINE|modes=GENERAL_KNOWLEDGE,HISTORY|states={GENERAL_KNOWLEDGE=DifficultyState(level=3, calibrationAnswers=0, recentAnswers=[]), HISTORY=DifficultyState(level=3, calibrationAnswers=0, recentAnswers=[])}|general_knowledge_094,general_knowledge_108,history_034,history_008,general_knowledge_092,general_knowledge_084,general_knowledge_096,general_knowledge_103",
+        "QENGINE|mix|history_176,history_187,history_196,history_080,history_141|history_182,history_025,history_166|general_knowledge_048|nextInt=-1112063386",
+        "QENGINE|record|history_175|DifficultyResult(previousLevel=3, newLevel=4, state=DifficultyState(level=4, calibrationAnswers=1, recentAnswers=[]), levelChanged=true)|DifficultyState(level=5, calibrationAnswers=3, recentAnswers=[AnswerPerformance(correct=true, responseTimeMs=5)])|null",
         "QMIX|100|[ARITHMETIC]|[SCIENCE]|0",
         "BANK|arithmetic.xml|he=439|en=439|sha256(he)=fee9734936c0daa9e6a89693536f18eb4a57ce95ac500b69e8ccfce295db7a4d|sha256(en)=45459f7fa41267b713b7a3ec4a332344d60fd1547d642c2b0ca91a0373b1a4b8|sha256(he-file,en-pref)=fee9734936c0daa9e6a89693536f18eb4a57ce95ac500b69e8ccfce295db7a4d",
-        "BANK|artificial_intelligence.xml|he=12|en=12|sha256(he)=5b8aaa82c7cc12c993f0a925711f7c16947f260b31f693e66ffc30686b724faa|sha256(en)=6afc4e352ec5fd6a73e996e91e6179b25b66d565d14c911a3171d77e2e6c5ed3|sha256(he-file,en-pref)=5b8aaa82c7cc12c993f0a925711f7c16947f260b31f693e66ffc30686b724faa",
+        "BANK|artificial_intelligence.xml|he=200|en=200|sha256(he)=7085c41155f964e5e61a2f687a48896d08bc61ed063410148b2a46234883855c|sha256(en)=556af1b163059cd824a126e258867c73d0d8914a563832a47843f3b600c6d9e8|sha256(he-file,en-pref)=7085c41155f964e5e61a2f687a48896d08bc61ed063410148b2a46234883855c",
         "BANK|astronomy.xml|he=12|en=12|sha256(he)=291ea33f689409902abfb2a484fa5f2331c2bd4f546d4159e9d8d59cb0e41c6b|sha256(en)=bb43024575943bb9bcc8b2029560554f72faffdc96a7b36a740c98a729f92c6a|sha256(he-file,en-pref)=291ea33f689409902abfb2a484fa5f2331c2bd4f546d4159e9d8d59cb0e41c6b",
-        "BANK|bagrut_mathematics.xml|he=64|en=64|sha256(he)=6b3aaa84ce4d49c1d18da22b02d877b40653e4c7dfec15aa9aa99ed131b9f3b5|sha256(en)=09c7d942b9a608c32cd8c3404608615fd0c9a056205bd5050871f83f9dc558e7|sha256(he-file,en-pref)=6b3aaa84ce4d49c1d18da22b02d877b40653e4c7dfec15aa9aa99ed131b9f3b5",
-        "BANK|general_knowledge.xml|he=20|en=20|sha256(he)=305a9ea1d6913dbb286b3d1edd1a9d0202600414729d37973146aa6b1d9b0d24|sha256(en)=ad96c9b31c691dad703eed3b12fcee27c1203b7fd3e2f088b490774a11687623|sha256(he-file,en-pref)=305a9ea1d6913dbb286b3d1edd1a9d0202600414729d37973146aa6b1d9b0d24",
-        "BANK|history.xml|he=10|en=10|sha256(he)=0e406a30d1354cf69fb16f4d0931e55f1047019b5dd2a228f2ab339a8ff701b0|sha256(en)=b66bd00cb9b1694e1544ab0268c66af7fa7419bb7e3ec52655451e85e9486792|sha256(he-file,en-pref)=0e406a30d1354cf69fb16f4d0931e55f1047019b5dd2a228f2ab339a8ff701b0",
-        "BANK|mathematics.xml|he=117|en=117|sha256(he)=d138219704d48181081622a6b70c44ceab0c597ecbe934bb5093ad58a31cbf79|sha256(en)=802cfc70d83d3c7131201ae7fa11edc32e11bceeb8cbd4a5b58485fb42050449|sha256(he-file,en-pref)=d138219704d48181081622a6b70c44ceab0c597ecbe934bb5093ad58a31cbf79",
+        "BANK|bagrut_mathematics.xml|he=200|en=200|sha256(he)=cbcf484ffe31e1c56d20de0cbd9edcd3480feead1ab2f79444859fdf66322cc6|sha256(en)=a1b2b11c3786d34ef693c0b39561d1f2cbd2aaffd7b6d83277cbdcecb55064f2|sha256(he-file,en-pref)=cbcf484ffe31e1c56d20de0cbd9edcd3480feead1ab2f79444859fdf66322cc6",
+        "BANK|general_knowledge.xml|he=200|en=200|sha256(he)=68f81be394bfde610894fc887593c2697d1a9358ae6d262cbc19e23c204d54f6|sha256(en)=dc0f3689fee99a08ef8bfa603cb3aadc261180c63ff62f8fdcf79f8c66cf0bb8|sha256(he-file,en-pref)=68f81be394bfde610894fc887593c2697d1a9358ae6d262cbc19e23c204d54f6",
+        "BANK|history.xml|he=200|en=200|sha256(he)=460cffa333765ebe9d55e7f6cbb10c2ede4c2cd835d5449daf530daab1d4582a|sha256(en)=fd930a162d76db04e62d50be4447df977ddd8e6e3c3459d1d39da5a80fb8a4c5|sha256(he-file,en-pref)=460cffa333765ebe9d55e7f6cbb10c2ede4c2cd835d5449daf530daab1d4582a",
+        "BANK|mathematics.xml|he=200|en=200|sha256(he)=57a40bdb500cda0cd0c7c6e579eb453016da8da86d0e08d6c4624bad298bce30|sha256(en)=7672e3bb3e96528767f29862340be924c726c7c2585195f95bd6224bbb8386d2|sha256(he-file,en-pref)=57a40bdb500cda0cd0c7c6e579eb453016da8da86d0e08d6c4624bad298bce30",
         "BANK|paradoxes.xml|he=10|en=10|sha256(he)=ae3322130ad537844863f09e573edf046c4e6b6bca459bd705c003b951eda471|sha256(en)=b75feb004d12d93b9077f0cc5e9d52b12844ae58fe7428d293c167ea98db7b41|sha256(he-file,en-pref)=ae3322130ad537844863f09e573edf046c4e6b6bca459bd705c003b951eda471",
         "BANK|programming.xml|he=12|en=12|sha256(he)=ef9a488ddd95a371b8acb08e26952bb35956b9cfc309518803f1e9931492f753|sha256(en)=721228ce46d3d9ff43004349345f9ed67ea703b2fbf1d273d483a9bf48a80e56|sha256(he-file,en-pref)=ef9a488ddd95a371b8acb08e26952bb35956b9cfc309518803f1e9931492f753",
         "BANK|science.xml|he=15|en=15|sha256(he)=677a2a73f33d85f64c264324937a2421005b4114337c8fa88365aa7f00518d6e|sha256(en)=d1ecc6b7761837d3cc6ac142d8517f41b7dea368c92698c51a95969f0c1bf1ba|sha256(he-file,en-pref)=677a2a73f33d85f64c264324937a2421005b4114337c8fa88365aa7f00518d6e",
-        "BANK|en/english.xml|en=20|sha256(en)=7a498a44cb9aa57a1f7e632f7bc48ce72e162a4a8100b0bb208733ccb8024548",
+        "BANK|en/english.xml|en=200|sha256(en)=7fa377e20023ff173f12e664e5b1b92c6b4f280f7ad12eacba594321b551652b",
         "BANK_FIRST|Question(id=science_001, mode=SCIENCE, level=1, prompt=מהו התהליך שבו צמחים משתמשים באור כדי לייצר סוכרים?, answers=[תסיסה, אוסמוזה, פוטוסינתזה, נשימה תאית], correctAnswerIndex=2, explanation=בפוטוסינתזה אנרגיית אור מומרת לאנרגיה כימית., language=he, imageRef=null, tags=[], allowMultipleCorrectAnswers=false, correctAnswerIndices=[2])",
         "PARSE|ok-en|OK q1~HISTORY~2~[Hello]~[a]/[b]~0~[0]~[because]~he~null~[]~false",
         "PARSE|ok-he|OK q1~HISTORY~2~[שלום]~[a]/[b]~0~[0]~[because]~he~null~[]~false",
@@ -1179,36 +1257,40 @@ private enum QuestionsGolden {
         "PARSE|textcontent|OK q1~HISTORY~1~[Hello big  world & <x> א]~[a < b]/[bcd]~0~[0]~null~en~null~[]~false",
         "PARSE|nested-descendants|OK q1~HISTORY~1~[p]~[a]/[b]~0~[0]~null~en~null~[]~false ## q2~HISTORY~1~[p2]~[x]/[y]~1~[1]~null~en~null~[]~false",
         "PARSE|whitespace-trim|OK q1~HISTORY~1~[p]~[a]/[b]~0~[0]~null~en~null~[]~false",
-        "R|lang=he|GENERAL_KNOWLEDGE|general_knowledge_011#3 general_knowledge_008#3 general_knowledge_010#2 general_knowledge_006#1 general_knowledge_001#2 general_knowledge_007#2 general_knowledge_014#2 general_knowledge_001#2 general_knowledge_001#2 general_knowledge_006#1|4096",
-        "R|lang=he|PROGRAMMING|programming_004#3 programming_008#3 programming_011#0 programming_009#1 programming_004#3 programming_008#3 programming_011#0 programming_004#3 programming_009#1 programming_004#3|4096",
-        "R|lang=he|SCIENCE|science_002#0 science_003#2 science_013#3 science_004#3 science_002#0 science_003#2 science_013#3 science_002#0 science_004#3 science_002#0|4096",
-        "R|lang=he|ASTRONOMY|astronomy_012#2 astronomy_004#0 astronomy_008#0 astronomy_004#0 astronomy_004#0 astronomy_012#2 astronomy_004#0 astronomy_012#2 astronomy_004#0 astronomy_004#0|4096",
-        "R|lang=he|PARADOX|paradoxes_005#3 paradoxes_001#3 paradoxes_002#2 paradoxes_001#3 paradoxes_001#3 paradoxes_005#3 paradoxes_001#3 paradoxes_005#3 paradoxes_001#3 paradoxes_001#3|4096",
-        "R|lang=he|AI|artificial_intelligence_003#1 artificial_intelligence_007#0 artificial_intelligence_008#2 artificial_intelligence_001#3 artificial_intelligence_011#2 artificial_intelligence_003#1 artificial_intelligence_001#3 artificial_intelligence_007#0 artificial_intelligence_011#2 artificial_intelligence_003#1|4096",
-        "R|lang=he|HISTORY|history_001#2 history_002#0 history_010#1 history_005#1 history_001#2 history_002#0 history_010#1 history_001#2 history_005#1 history_001#2|4096",
+        "R|lang=he|GENERAL_KNOWLEDGE|general_knowledge_087#3 general_knowledge_094#2 general_knowledge_103#3 general_knowledge_109#3 general_knowledge_112#3 general_knowledge_117#1 general_knowledge_097#1 general_knowledge_116#0 general_knowledge_101#2 general_knowledge_108#3|4096",
+        "R|lang=he|PROGRAMMING|prog_flutter_087#1 prog_unity_106#1 prog_ai_coding_119#1 prog_css_114#1 prog_java_088#2 prog_sql_097#2 prog_javascript_081#0 prog_python_093#0 prog_csharp_115#3 prog_react_117#0|4096",
+        "R|lang=he|SCIENCE|sci_physics_paradoxes_087#3 sci_biology_106#3 sci_physics_119#1 sci_chemistry_114#1 sci_thought_paradoxes_088#2 sci_astronomy_097#1 sci_math_paradoxes_081#1 sci_physics_paradoxes_102#0 sci_biology_099#1 sci_physics_105#3|4096",
+        "R|lang=he|ASTRONOMY|sci_astronomy_087#1 sci_astronomy_094#3 sci_astronomy_103#3 sci_astronomy_109#0 sci_astronomy_112#0 sci_astronomy_117#3 sci_astronomy_097#1 sci_astronomy_116#2 sci_astronomy_101#2 sci_astronomy_108#0|4096",
+        "R|lang=he|PARADOX|sci_math_paradoxes_087#0 sci_physics_paradoxes_106#3 sci_thought_paradoxes_119#3 sci_math_paradoxes_109#1 sci_physics_paradoxes_112#3 sci_thought_paradoxes_116#2 sci_math_paradoxes_092#0 sci_physics_paradoxes_101#3 sci_thought_paradoxes_093#0 sci_math_paradoxes_106#3|4096",
+        "R|lang=he|AI|artificial_intelligence_088#0 artificial_intelligence_095#1 artificial_intelligence_104#3 artificial_intelligence_110#2 artificial_intelligence_113#1 artificial_intelligence_118#1 artificial_intelligence_098#2 artificial_intelligence_117#1 artificial_intelligence_102#0 artificial_intelligence_109#0|4096",
+        "R|lang=he|HISTORY|history_021#0 history_057#3 history_109#2 history_130#1 history_148#2 history_176#1 history_060#3 history_175#2 history_082#2 history_129#0|4096",
         "R|lang=he|ENGLISH|words_verbs_c-16#0 words_people_c-4#3 words_food_c-13#2 words_verbs_c-15#1 words_sentences_c-5#3 words_time_c-19#1 words_tech_c-4#2 words_verbs_c-19#3 words_numbers_c-8#1 words_food_c-14#0|4096",
         "R|lang=he|KIDS_ARITHMETIC|arith_09_007#2 arith_09_011#3 arith_09_001#0 arith_09_025#2 arith_09_009#3 arith_09_026#1 arith_09_017#3 arith_09_004#1 arith_09_029#1 arith_09_002#3|4096",
-        "R|lang=he|MATH|math_063#2 math_058#1 math_062#3 math_055#1 math_057#3 math_072#3 math_066#1 math_052#3 math_061#2 math_059#3|4096",
-        "R|lang=he|MATRICULATION_MATH|bagrut_050#2 bagrut_051#0 bagrut_052#2 bagrut_049#2 bagrut_058#0 bagrut_050#2 bagrut_049#2 bagrut_051#0 bagrut_058#0 bagrut_050#2|4096",
-        "R|lang=en|GENERAL_KNOWLEDGE|general_knowledge_011#3 general_knowledge_008#3 general_knowledge_010#2 general_knowledge_006#1 general_knowledge_001#2 general_knowledge_007#2 general_knowledge_014#2 general_knowledge_001#2 general_knowledge_001#2 general_knowledge_006#1|4096",
-        "R|lang=en|PROGRAMMING|programming_004#3 programming_008#3 programming_011#0 programming_009#1 programming_004#3 programming_008#3 programming_011#0 programming_004#3 programming_009#1 programming_004#3|4096",
-        "R|lang=en|SCIENCE|science_002#0 science_003#2 science_013#3 science_004#3 science_002#0 science_003#2 science_013#3 science_002#0 science_004#3 science_002#0|4096",
-        "R|lang=en|ASTRONOMY|astronomy_012#2 astronomy_004#0 astronomy_008#0 astronomy_004#0 astronomy_004#0 astronomy_012#2 astronomy_004#0 astronomy_012#2 astronomy_004#0 astronomy_004#0|4096",
-        "R|lang=en|PARADOX|paradoxes_005#3 paradoxes_001#3 paradoxes_002#2 paradoxes_001#3 paradoxes_001#3 paradoxes_005#3 paradoxes_001#3 paradoxes_005#3 paradoxes_001#3 paradoxes_001#3|4096",
-        "R|lang=en|AI|artificial_intelligence_003#1 artificial_intelligence_007#0 artificial_intelligence_008#2 artificial_intelligence_001#3 artificial_intelligence_011#2 artificial_intelligence_003#1 artificial_intelligence_001#3 artificial_intelligence_007#0 artificial_intelligence_011#2 artificial_intelligence_003#1|4096",
-        "R|lang=en|HISTORY|history_001#2 history_002#0 history_010#1 history_005#1 history_001#2 history_002#0 history_010#1 history_001#2 history_005#1 history_001#2|4096",
-        "R|lang=en|ENGLISH|english_en_008#0 english_en_009#3 english_en_011#1 english_en_010#2 english_en_008#0 english_en_009#3 english_en_011#1 english_en_008#0 english_en_010#2 english_en_008#0|4096",
+        "R|lang=he|MATH|math_087#2 math_094#3 math_103#0 math_109#0 math_112#3 math_117#1 math_097#0 math_116#2 math_101#3 math_108#3|4096",
+        "R|lang=he|MATRICULATION_MATH|bagrut_history_042#0 bagrut_english_106#3 bagrut_hebrew_119#3 bagrut_geography_114#1 bagrut_literature_038#2 bagrut_civics_097#1 bagrut_bible_011#1 bagrut_093#3 bagrut_history_110#3 bagrut_english_105#2|4096",
+        "R|lang=he|PSYCHOMETRIC|psy_quantitative_087#2 psy_verbal_106#1 psy_english_119#0 psy_quantitative_109#0 psy_verbal_112#1 psy_english_116#0 psy_quantitative_092#2 psy_verbal_101#0 psy_english_093#1 psy_quantitative_106#2|4096",
+        "R|lang=he|SAT|sat_reading_writing_087#2 sat_math_106#1 sat_reading_writing_119#0 sat_math_109#2 sat_reading_writing_086#1 sat_math_099#1 sat_reading_writing_093#0 sat_math_105#0 sat_reading_writing_114#1 sat_math_081#1|4096",
+        "R|lang=en|GENERAL_KNOWLEDGE|general_knowledge_087#3 general_knowledge_094#2 general_knowledge_103#3 general_knowledge_109#3 general_knowledge_112#3 general_knowledge_117#1 general_knowledge_097#1 general_knowledge_116#0 general_knowledge_101#2 general_knowledge_108#3|4096",
+        "R|lang=en|PROGRAMMING|prog_flutter_087#1 prog_unity_106#1 prog_ai_coding_119#1 prog_css_114#1 prog_java_088#2 prog_sql_097#2 prog_javascript_081#0 prog_python_093#0 prog_csharp_115#3 prog_react_117#0|4096",
+        "R|lang=en|SCIENCE|sci_physics_paradoxes_087#3 sci_biology_106#3 sci_physics_119#1 sci_chemistry_114#1 sci_thought_paradoxes_088#2 sci_astronomy_097#1 sci_math_paradoxes_081#1 sci_physics_paradoxes_102#0 sci_biology_099#1 sci_physics_105#3|4096",
+        "R|lang=en|ASTRONOMY|sci_astronomy_087#1 sci_astronomy_094#3 sci_astronomy_103#3 sci_astronomy_109#0 sci_astronomy_112#0 sci_astronomy_117#3 sci_astronomy_097#1 sci_astronomy_116#2 sci_astronomy_101#2 sci_astronomy_108#0|4096",
+        "R|lang=en|PARADOX|sci_math_paradoxes_087#0 sci_physics_paradoxes_106#3 sci_thought_paradoxes_119#3 sci_math_paradoxes_109#1 sci_physics_paradoxes_112#3 sci_thought_paradoxes_116#2 sci_math_paradoxes_092#0 sci_physics_paradoxes_101#3 sci_thought_paradoxes_093#0 sci_math_paradoxes_106#3|4096",
+        "R|lang=en|AI|artificial_intelligence_088#0 artificial_intelligence_095#1 artificial_intelligence_104#3 artificial_intelligence_110#2 artificial_intelligence_113#1 artificial_intelligence_118#1 artificial_intelligence_098#2 artificial_intelligence_117#1 artificial_intelligence_102#0 artificial_intelligence_109#0|4096",
+        "R|lang=en|HISTORY|history_021#0 history_057#3 history_109#2 history_130#1 history_148#2 history_176#1 history_060#3 history_175#2 history_082#2 history_129#0|4096",
+        "R|lang=en|ENGLISH|english_en_087#1 english_en_094#1 english_en_103#3 english_en_109#3 english_en_112#1 english_en_117#0 english_en_097#2 english_en_116#0 english_en_101#3 english_en_108#3|4096",
         "R|lang=en|KIDS_ARITHMETIC|arith_09_007#2 arith_09_011#3 arith_09_001#0 arith_09_025#2 arith_09_009#3 arith_09_026#1 arith_09_017#3 arith_09_004#1 arith_09_029#1 arith_09_002#3|4096",
-        "R|lang=en|MATH|math_063#2 math_058#1 math_062#3 math_055#1 math_057#3 math_072#3 math_066#1 math_052#3 math_061#2 math_059#3|4096",
-        "R|lang=en|MATRICULATION_MATH|bagrut_050#2 bagrut_051#0 bagrut_052#2 bagrut_049#2 bagrut_058#0 bagrut_050#2 bagrut_049#2 bagrut_051#0 bagrut_058#0 bagrut_050#2|4096",
-        "S|out-of-order|7:KIDS_ARITHMETIC:arith_09_009,0:HISTORY:history_002,1:KIDS_ARITHMETIC:arith_09_006,7:KIDS_ARITHMETIC:arith_09_009,2:HISTORY:history_010,3:KIDS_ARITHMETIC:arith_09_002|getOrNull(-1)=null|getOrNull(4096)=null|size=4096",
-        "S|set-order|KIDS_ARITHMETIC:arith_09_009,HISTORY:history_002,KIDS_ARITHMETIC:arith_09_006,HISTORY:history_010",
+        "R|lang=en|MATH|math_087#2 math_094#3 math_103#0 math_109#0 math_112#3 math_117#1 math_097#0 math_116#2 math_101#3 math_108#3|4096",
+        "R|lang=en|MATRICULATION_MATH|bagrut_history_042#0 bagrut_english_106#3 bagrut_hebrew_119#3 bagrut_geography_114#1 bagrut_literature_038#2 bagrut_civics_097#1 bagrut_bible_011#1 bagrut_093#3 bagrut_history_110#3 bagrut_english_105#2|4096",
+        "R|lang=en|PSYCHOMETRIC|psy_quantitative_087#2 psy_verbal_106#1 psy_english_119#0 psy_quantitative_109#0 psy_verbal_112#1 psy_english_116#0 psy_quantitative_092#2 psy_verbal_101#0 psy_english_093#1 psy_quantitative_106#2|4096",
+        "R|lang=en|SAT|sat_reading_writing_087#2 sat_math_106#1 sat_reading_writing_119#0 sat_math_109#2 sat_reading_writing_086#1 sat_math_099#1 sat_reading_writing_093#0 sat_math_105#0 sat_reading_writing_114#1 sat_math_081#1|4096",
+        "S|out-of-order|7:HISTORY:history_057,0:KIDS_ARITHMETIC:arith_09_018,1:HISTORY:history_176,7:HISTORY:history_057,2:KIDS_ARITHMETIC:arith_09_017,3:HISTORY:history_177|getOrNull(-1)=null|getOrNull(4096)=null|size=4096",
+        "S|set-order|KIDS_ARITHMETIC:arith_09_009,HISTORY:history_008,KIDS_ARITHMETIC:arith_09_006,HISTORY:history_176",
         "S|latest-session|arith_09_009|arith_09_009|s1[1]=arith_09_001/L9|s2[1]=arith_10_023/L10|prefs:ARITHMETIC_cal=1,ARITHMETIC_level=10,adaptive_intro_shown=true",
         "S|unknown-id|prefs:ARITHMETIC_cal=1,ARITHMETIC_level=10,adaptive_intro_shown=true",
         "S|out-of-range-answers|prefs:ARITHMETIC_cal=3,ARITHMETIC_level=8,adaptive_intro_shown=true",
-        "S|currentLevel|GENERAL_KNOWLEDGE=2,PROGRAMMING=2,SCIENCE=2,ASTRONOMY=2,PARADOX=2,AI=2,HISTORY=2,ENGLISH=3,KIDS_ARITHMETIC=8,MATH=3,MATRICULATION_MATH=3",
-        "S|restore-clamp|history_008/L3,science_013/L2,history_006/L3,science_002/L2,history_009/L3,science_003/L2|history=3|science=2",
-        "S|restore-record|prefs:HISTORY_cal=8,HISTORY_level=3,SCIENCE_cal=1,SCIENCE_level=3,adaptive_intro_shown=true",
+        "S|currentLevel|GENERAL_KNOWLEDGE=null,PROGRAMMING=null,SCIENCE=null,ASTRONOMY=null,PARADOX=null,AI=null,HISTORY=null,ENGLISH=null,KIDS_ARITHMETIC=8,MATH=null,MATRICULATION_MATH=null,PSYCHOMETRIC=null,SAT=null",
+        "S|restore-clamp|sci_chemistry_102/L3,history_134/L5,sci_biology_095/L3,history_167/L5,sci_astronomy_097/L3,history_069/L5|history=5|science=null",
+        "S|restore-record|prefs:HISTORY_cal=8,HISTORY_level=5,SCIENCE_cal=5,adaptive_intro_shown=true,sci_chemistry_cal=1,sci_chemistry_level=4",
         "WSYN|WordEntry(values={en=Dog, he=כלב}, group=x_b, level=2, id=x_b-0) ## WordEntry(values={ar=قط, es=gato}, group=x_b, level=2, id=x_b-1) ## WordEntry(values={es=perro}, group=noUnderscore, level=1, id=noUnderscore-0) ## WordEntry(values={hi=कुत्ता}, group=y_Z, level=3, id=y_Z-0) ## WordEntry(values={en=Five}, group=a_b_e, level=5, id=a_b_e-0)"
     ]
 }

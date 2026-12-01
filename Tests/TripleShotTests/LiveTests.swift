@@ -119,15 +119,21 @@ final class LiveTests: XCTestCase {
         let fragment = TripleShotLiveSetupFragment.newInstance(
             playerName: "Gaya",
             selectedCategories: [QuestionCategory.MATH, QuestionCategory.AI, QuestionCategory.MATH],
+            selectedTopicKeys: KLinkedSet(["math", "prog_java", "ai"]),
             playerCharacterId: "rooza"
         )
         let arguments = fragment.requireArguments()
         XCTAssertEqual(arguments.getString("player_name"), "Gaya")
         // putStringArrayList(ArrayList(selectedCategories.map { it.name })): a Set, in its iteration order.
         XCTAssertEqual(arguments.getStringArrayList("categories"), ["MATH", "AI"])
+        // putStringArrayList(ARG_TOPICS, ArrayList(selectedTopicKeys.sorted())).
+        XCTAssertEqual(arguments.getStringArrayList("topics"), ["ai", "math", "prog_java"])
         XCTAssertEqual(arguments.getString("character_id"), "rooza")
         XCTAssertEqual(fragment.playerName, "Gaya")
-        XCTAssertEqual(fragment.selectedCategories.elements, [QuestionCategory.MATH, QuestionCategory.AI])
+        // selection: the known topic keys in catalog order, and their subjects in subject order.
+        XCTAssertEqual(fragment.selection.keys.elements, ["prog_java", "ai", "math"])
+        XCTAssertEqual(fragment.selection.categories.elements,
+                       [QuestionCategory.PROGRAMMING, QuestionCategory.AI, QuestionCategory.MATH])
         XCTAssertEqual(fragment.contentLayoutId, R.layout.fragment_triple_shot_live_setup)
         XCTAssertTrue(ALayoutInflater.isRegistered(R.layout.fragment_triple_shot_live_setup))
     }
@@ -137,18 +143,22 @@ final class LiveTests: XCTestCase {
         let fragment = TripleShotLiveSetupFragment.newInstance(
             playerName: " \t ",
             selectedCategories: [QuestionCategory](),
+            selectedTopicKeys: KLinkedSet<String>(),
             playerCharacterId: "nobody"
         )
         fragment.mHost = AActivity()
         XCTAssertEqual(fragment.playerName, AResources.getString(R.string.triple_shot_live_setup_player_fallback))
-        XCTAssertEqual(fragment.selectedCategories.elements, QuestionCategory.allCases)
+        // No topics and no subjects: every topic, and the subjects of the picker (Astronomy and Paradox are topics).
+        XCTAssertEqual(fragment.selection.keys, QuestionTopicCatalog.allKeys)
+        XCTAssertEqual(fragment.selection.categories.elements, QuestionTopicCatalog.pickerSubjects)
 
         let invalid = TripleShotLiveSetupFragment()
         let arguments = ABundle()
         arguments.putStringArrayList("categories", ["NOT_A_TOPIC", "HISTORY", "math"])
         invalid.arguments = arguments
-        // valueOf is case-sensitive: only HISTORY survives.
-        XCTAssertEqual(invalid.selectedCategories.elements, [QuestionCategory.HISTORY])
+        // Arguments from before topics existed: valueOf is case-sensitive, so only HISTORY survives, as its topic.
+        XCTAssertEqual(invalid.selection.categories.elements, [QuestionCategory.HISTORY])
+        XCTAssertEqual(invalid.selection.keys.elements, ["history"])
     }
 
     // MARK: - Live setup: layout (fragment_triple_shot_live_setup.xml)
@@ -218,6 +228,7 @@ final class LiveTests: XCTestCase {
             let fragment = TripleShotLiveSetupFragment.newInstance(
                 playerName: "Gaya",
                 selectedCategories: [QuestionCategory.MATH, QuestionCategory.AI],
+                selectedTopicKeys: KLinkedSet<String>(),
                 playerCharacterId: "rooza"
             )
             a.supportFragmentManager.beginTransaction().replace("container", fragment).commitNow()
@@ -242,7 +253,7 @@ final class LiveTests: XCTestCase {
             XCTAssertEqual(horse.cardBackgroundColor.defaultColor, AColor.parseColor("#F8FFFFFF"))
             XCTAssertEqual(horse.cardElevation, Float(0))
 
-            // renderRulesSummary: "<mode>  •  <n> topics" with the two argument topics.
+            // renderRulesSummary: "<mode>  •  <n> topics": the topics of the two argument subjects (ai, math).
             let rules = find(root, R.id.liveRulesSummary, ATextView.self)!
             XCTAssertEqual(rules.text, AFormat.format(
                 ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_rules),
@@ -313,6 +324,7 @@ final class LiveTests: XCTestCase {
             let fragment = TripleShotLiveSetupFragment.newInstance(
                 playerName: "Gaya",
                 selectedCategories: QuestionCategory.allCases,
+                selectedTopicKeys: KLinkedSet<String>(),
                 playerCharacterId: "bob"
             )
             a.supportFragmentManager.beginTransaction().replace("container", fragment).commitNow()
@@ -329,7 +341,7 @@ final class LiveTests: XCTestCase {
             XCTAssertEqual(shooting.strokeColor, AColor.parseColor("#66778B93"))
             XCTAssertEqual(rules.text, AFormat.format(
                 ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_rules),
-                [AResources.getString(R.string.triple_shot_live_setup_horse_title), QuestionCategory.allCases.count]))
+                [AResources.getString(R.string.triple_shot_live_setup_horse_title), QuestionTopicCatalog.all.count]))
             shooting.performClick()
             XCTAssertEqual(shooting.strokeWidth, liveDp(3))
             XCTAssertEqual(horse.strokeWidth, liveDp(1))
@@ -378,7 +390,8 @@ final class LiveTests: XCTestCase {
 
             // The screen's own back button (the X after TripleShotControls): leaveSetup -> popBackStack().
             let first = TripleShotLiveSetupFragment.newInstance(
-                playerName: "Gaya", selectedCategories: [QuestionCategory.MATH], playerCharacterId: "rooza")
+                playerName: "Gaya", selectedCategories: [QuestionCategory.MATH], selectedTopicKeys: KLinkedSet<String>(),
+                playerCharacterId: "rooza")
             fm.beginTransaction().replace("container", first).addToBackStack("live_setup").commit()
             _ = fm.executePendingTransactions()
             XCTAssertEqual(fm.backStackEntryCount, 1)
@@ -389,7 +402,8 @@ final class LiveTests: XCTestCase {
 
             // The kept OnBackPressedCallback (view lifecycle) runs the same leaveSetup.
             let second = TripleShotLiveSetupFragment.newInstance(
-                playerName: "Gaya", selectedCategories: [QuestionCategory.MATH], playerCharacterId: "rooza")
+                playerName: "Gaya", selectedCategories: [QuestionCategory.MATH], selectedTopicKeys: KLinkedSet<String>(),
+                playerCharacterId: "rooza")
             fm.beginTransaction().replace("container", second).addToBackStack("live_setup").commit()
             _ = fm.executePendingTransactions()
             XCTAssertEqual(fm.backStackEntryCount, 1)
@@ -465,7 +479,9 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual((card as? ACardView)?.strokeWidth, px(1))
         XCTAssertEqual(find(card, R.id.rankText, ATextView.self)?.layoutParams?.width, px(38))
         XCTAssertEqual(find(card, R.id.nameText, ATextView.self)?.maxLines, 1)
-        XCTAssertEqual(find(card, R.id.statsText, ATextView.self)?.gravity, AGravity.END)
+        // android:gravity="end": TextView.setGravity adds TOP when no vertical gravity is given (getGravity() is
+        // END | TOP on Android too).
+        XCTAssertEqual(find(card, R.id.statsText, ATextView.self)?.gravity, AGravity.END | AGravity.TOP)
     }
 
     func testRecyclerViewBindsEverySubmittedRow() {
@@ -506,10 +522,11 @@ final class LiveTests: XCTestCase {
         XCTAssertNotNil(find(root, R.id.leaderboardList, ARecyclerView.self))
         XCTAssertEqual(find(root, R.id.leaderboardProgress, AProgressBar.self)?.visibility, AView.VISIBLE)
         let empty = find(root, R.id.leaderboardEmpty, ATextView.self)
-        XCTAssertEqual(empty?.text, "\u{05D0}\u{05D9}\u{05DF} \u{05E2}\u{05D3}\u{05D9}\u{05D9}\u{05DF} \u{05EA}\u{05D5}\u{05E6}\u{05D0}\u{05D5}\u{05EA}")
+        // Android f5bc7f9: @string/minik_swish_leaderboard_empty and @string/minik_swish_progress_back.
+        XCTAssertEqual(empty?.text, AResources.getString(R.string.minik_swish_leaderboard_empty))
         XCTAssertEqual(empty?.visibility, AView.GONE)
         let back = find(root, R.id.leaderboardBackButton, AButton.self)
-        XCTAssertEqual(back?.text, "\u{05D7}\u{05D6}\u{05E8}\u{05D4}")
+        XCTAssertEqual(back?.text, AResources.getString(R.string.minik_swish_progress_back))
         XCTAssertEqual(back?.layoutParams?.width, px(52))
         XCTAssertEqual((back?.layoutParams as? AConstraintLayout.LayoutParams)?.topMargin, px(19))
         XCTAssertEqual(find(root, R.id.leaderboardList, ARecyclerView.self)?.paddingBottom, px(12))

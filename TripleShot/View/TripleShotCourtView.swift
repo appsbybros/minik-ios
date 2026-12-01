@@ -1,15 +1,19 @@
 import Foundation
 import UIKit
 
-// Port of view/TripleShotCourtView.kt (TripleShotGame 6c38131), PART 1: Kotlin lines 1-2654 (spec 08-court1).
+// Port of view/TripleShotCourtView.kt (TripleShotGame 69f01a4; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
+// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-2751 at 69f01a4 (1-2745 at 8cbb29e) (spec 08-court1).
+// 69f01a4: every shot step plays its rim / glass / net contacts (playShotContactSounds, part 3) and the loose ball
+// plays the contacts of each advance (playBallContact, TripleShotWorldHostView).
 //
 // TripleShotCourtView is split over three files (DESIGN 2.9 / 2.10):
-//   - this file (part 1): the class declaration, every nested type declared in lines 1-2654, ALL stored
-//     properties of the whole Kotlin class (including `premiumGuides` / `premiumGuidesAt` from line 5578), the
+//   - this file (part 1): the class declaration, every nested type declared in lines 1-2745, ALL stored
+//     properties of the whole Kotlin class (including `premiumGuides` / `premiumGuidesAt` from line 5962), the
 //     frame / timer runnables (lazy vars, so they can capture the view), every `override` of the whole Kotlin
-//     file, and every method of lines 1-2654;
-//   - TripleShotCourtView+Part2.swift: methods of lines 2655-5352 (extension);
-//   - TripleShotCourtView+Part3.swift: methods of lines 5353-7945 and the companion object (static members).
+//     file, and every method of lines 1-2745;
+//   - TripleShotCourtView+Part2.swift: methods of lines 2746-5725 (extension);
+//   - TripleShotCourtView+Part3.swift: methods of lines 5726-8317 and the companion object (static members).
+// Line numbers here and in the MARK comments of the three files are those of Android f5bc7f9.
 // Overrides whose Kotlin bodies are in part 3 forward to `<name>_impl` (DESIGN 2.10):
 //   onSizeChanged -> onSizeChanged_impl(_:_:_:_:), onDraw -> onDraw_impl(_:), onDetachedFromWindow ->
 //   onDetachedFromWindow_impl().
@@ -567,6 +571,9 @@ final class TripleShotCourtView: TripleShotWorldHostView {
     var oneOnOneHumanStealCooldownUntilNanos: Int64 = 0
     var oneOnOneHumanStealProtectedUntilNanos: Int64 = 0
     var oneOnOneBotStealProtectedUntilNanos: Int64 = 0
+    // The bot's defensive level when it guards the human. Views created without a level (device
+    // tests, older call-sites) keep the original TOUGH defender.
+    var oneOnOneDefense: DefenseTuning.OneOnOne = DefenseTuning.oneOnOne(level: DefenseLevel.TOUGH)
 
     enum OneOnOneBallState: String, KotlinEnum {
         case HUMAN
@@ -640,6 +647,29 @@ final class TripleShotCourtView: TripleShotWorldHostView {
     var oneOnOneBotDunkMirrorX = false
     var oneOnOneBotRecentAttackIntensity01: Float = 0.82
 
+    // 2026-11-30 (owner items 5, 6, 7, 10): shots, layups and dunks move the body in WORLD metres.
+    // The run velocity is sampled from real movement so the shot can continue in that direction.
+    var oneOnOneHumanRunVelX: Float = 0
+    var oneOnOneHumanRunVelZ: Float = 0
+    var oneOnOneHumanRunAtNanos: Int64 = 0
+    // One facing for the whole jump: the shooter keeps facing the basket and never flips pose mid-air.
+    var oneOnOneHumanShotFacingLock: TripleShotPlayerRenderer.Facing? = nil
+    var oneOnOneHumanShotMirrorLock = false
+    var oneOnOneHumanShotLockUntilNanos: Int64 = 0
+    // Human dunk: same world-space dunk as the computer player's.
+    var oneOnOneHumanDunkActive = false
+    var oneOnOneHumanDunkAnimator: AValueAnimator? = nil
+    var oneOnOneHumanDunkFacing = TripleShotPlayerRenderer.Facing.BACK
+    var oneOnOneHumanDunkMirrorX = false
+    var oneOnOneHumanDunkFrameIndex = -1
+    var oneOnOneHumanDunkLiftPx: Float = 0
+    var oneOnOneBotDunkLiftPx: Float = 0
+    // Null while the dunking hand holds the ball; the ball's world position once it is pushed through.
+    var oneOnOneHumanDunkBallWorld: CourtPoint? = nil
+    var oneOnOneBotDunkBallWorld: CourtPoint? = nil
+    var oneOnOneBotAttackStepLastNanos: Int64 = 0
+    var oneOnOneBotLastReboundJumpEndNanos: Int64 = 0
+
     // A missed/deflected 1v1 shot becomes a real loose ball instead of teleporting to the
     // other player. The loose ball uses a deliberately lightweight screen-space bounce model;
     // actual shot/rim/backboard flight still stays in TripleShotPhysics.
@@ -664,7 +694,8 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         if sharedHorseBallOwner == SharedBallOwner.HUMAN &&
             !oneOnOneLooseBallActive &&
             !shotFrameRunning &&
-            !shotGuidesVisible {
+            !shotGuidesVisible &&
+            !oneOnOneHumanDunkActive {
             updateOneOnOneBotDefensePosition(force: false)
             resolveHumanBotBodyCollision()
             maybeStartOneOnOneBotSteal()
@@ -699,6 +730,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
             if result.rimImpactSpeed >= Self.MIN_VISIBLE_RIM_IMPACT {
                 triggerRimShake(impactSpeed: result.rimImpactSpeed)
             }
+            playShotContactSounds(result: result, geometry: geometry, relaxedMadeNow: relaxedMadeNow)
 
             if result.netImpactSpeed >= Self.MIN_VISIBLE_NET_IMPACT {
                 // A side-net graze should not look identical to a basket. Non-makes get only
@@ -745,9 +777,10 @@ final class TripleShotCourtView: TripleShotWorldHostView {
             (madeAge ?? 0) >= Self.MAX_POST_MAKE_SECONDS
 
         let outside =
-            state.y > height.toFloat() + geometry.ballRadius * 4 ||
-            state.x < (-width).toFloat() * 0.35 ||
-            state.x > width.toFloat() * 1.35
+            oneOnOneEnabled ? oneOnOneRadialShotOutside(state: state, geometry: geometry)
+            : state.y > height.toFloat() + geometry.ballRadius * 4 ||
+                state.x < (-width).toFloat() * 0.35 ||
+                state.x > width.toFloat() * 1.35
 
         let timedOut = state.elapsedSeconds >= Self.MAX_SHOT_SECONDS
         let oneOnOneReboundReady = oneOnOneShotReadyForLooseBall(state: state, geometry: geometry)
@@ -785,6 +818,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
             if result.rimImpactSpeed >= Self.MIN_VISIBLE_RIM_IMPACT {
                 triggerRimShake(impactSpeed: result.rimImpactSpeed)
             }
+            playShotContactSounds(result: result, geometry: geometry, relaxedMadeNow: relaxedMadeNow)
 
             if result.netImpactSpeed >= Self.MIN_VISIBLE_NET_IMPACT {
                 let visualImpact: Float = state.made ? result.netImpactSpeed : result.netImpactSpeed * 0.22
@@ -828,9 +862,10 @@ final class TripleShotCourtView: TripleShotWorldHostView {
             (madeAge ?? 0) >= Self.MAX_POST_MAKE_SECONDS
 
         let outside =
-            state.y > height.toFloat() + geometry.ballRadius * 4 ||
-            state.x < (-width).toFloat() * 0.35 ||
-            state.x > width.toFloat() * 1.35
+            oneOnOneEnabled ? oneOnOneRadialShotOutside(state: state, geometry: geometry)
+            : state.y > height.toFloat() + geometry.ballRadius * 4 ||
+                state.x < (-width).toFloat() * 0.35 ||
+                state.x > width.toFloat() * 1.35
 
         let timedOut = state.elapsedSeconds >= Self.MAX_SHOT_SECONDS
         let oneOnOneReboundReady = oneOnOneShotReadyForLooseBall(state: state, geometry: geometry)
@@ -856,6 +891,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
 
         guard let loose = worldLooseBall else { return }
         loose.advance(seconds: dt)
+        for contact in loose.contacts { playBallContact(surface: contact.surface, speedMps: contact.speed) }
         let logical = logicalGround(p: loose.position)
         ballX = logical.x; ballY = logical.y
         ballRotationDeg += (loose.velocity.x + loose.velocity.z) * dt * 130
@@ -900,6 +936,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
                 if result.rimImpactSpeed >= Self.MIN_VISIBLE_RIM_IMPACT {
                     triggerRimShake(impactSpeed: result.rimImpactSpeed)
                 }
+                playShotContactSounds(result: result, geometry: geometry, relaxedMadeNow: false)
                 if result.netImpactSpeed >= Self.MIN_VISIBLE_NET_IMPACT {
                     triggerNetKick(impactSpeed: result.netImpactSpeed, directionHint: state.x - geometry.hoopCenterX)
                 }
@@ -976,7 +1013,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         onDetachedFromWindow_impl()
     }
 
-    // MARK: - Answer stations, transform, hit testing (Kotlin 826-1029)
+    // MARK: - Answer stations, transform, hit testing (Kotlin 861-1064)
 
     func setAnswerCount(count: Int) {
         answerCount = count.coerceIn(2, 4)
@@ -1199,7 +1236,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         return nil
     }
 
-    // MARK: - HORSE (Kotlin 1031-1659)
+    // MARK: - HORSE (Kotlin 1066-1745)
 
     /**
      * HORSE location picker. While visible, small legal-ground targets are drawn over the
@@ -1517,7 +1554,11 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         let tx = (playerX + logicalDx).coerceIn(horseFreeMinX(), horseFreeMaxX())
         let ty = clampHorseFreeY(x: tx, y: playerFootY + logicalDy)
         let bounded = limitedGroundMove(x: playerX, y: playerFootY, tx: tx, ty: ty,
-                                        limit: (Float(3.5) + oneOnOneHumanSpeedRating.toFloat() * Float(0.018)) * dt)
+                                        limit: OneOnOneShotPlan.runSpeedCapMps(speedRating: oneOnOneHumanSpeedRating) * dt)
+        if oneOnOneEnabled {
+            sampleOneOnOneHumanRunVelocity(from: worldGround(x: playerX, y: playerFootY),
+                                           to: worldGround(x: bounded.x, y: bounded.y), dt: dt)
+        }
         playerX = bounded.x; playerFootY = bounded.y
 
         let movedX = playerX - oldX
@@ -1935,7 +1976,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         invalidate()
     }
 
-    // MARK: - Aim, guide and cosmetic setters (Kotlin 1661-1741)
+    // MARK: - Aim, guide and cosmetic setters (Kotlin 1747-1827)
 
     func clearStationSelection(animate: Bool = true) {
         humanWaitingForTurn = false
@@ -2015,7 +2056,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         )
     }
 
-    // MARK: - Live multiplayer visuals (Kotlin 1743-2183)
+    // MARK: - Live multiplayer visuals (Kotlin 1829-2269)
 
     /**
      * Keeps up to three remote avatars on court. Their score is rendered by the Fragment;
@@ -2468,7 +2509,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         invalidate()
     }
 
-    // MARK: - Characters (Kotlin 2185-2197)
+    // MARK: - Characters (Kotlin 2271-2283)
 
     /**
      * Selects local visual characters without changing physics or game rules.
@@ -2484,7 +2525,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         invalidate()
     }
 
-    // MARK: - 1v1, part 1 (Kotlin 2199-2648)
+    // MARK: - 1v1, part 1 (Kotlin 2285-2736)
 
     /**
      * Enables the first playable local 1v1 vertical slice.
@@ -2521,11 +2562,15 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         botWeightRating: Int = 50,
         humanWeightRating: Int = 50,
         botJumpRating: Int = 50,
-        humanJumpRating: Int = 50
+        humanJumpRating: Int = 50,
+        defenseLevel: DefenseLevel = DefenseLevel.TOUGH
     ) {
         let botLabel = botLabel ?? self.botLabel
         oneOnOneEnabled = enabled
         oneOnOneWorldStarted = false
+        oneOnOneDefense = DefenseTuning.oneOnOne(level: defenseLevel)
+        // Android 8cbb29e: the level of each call, before and after the court has its size.
+        if enabled { ALog.i("TRIPLE_PLAY", "oneOnOneDefense=\(defenseLevel.name) sized=\(width > 0 && height > 0)") }
         oneOnOneBotBlockRating = botBlockRating.coerceIn(0, 100)
         oneOnOneHumanBlockRating = humanBlockRating.coerceIn(0, 100)
         oneOnOneBotStealRating = botStealRating.coerceIn(0, 100)
@@ -2630,7 +2675,11 @@ final class TripleShotCourtView: TripleShotWorldHostView {
                         botWeightRating: botWeightRating,
                         humanWeightRating: humanWeightRating,
                         botJumpRating: botJumpRating,
-                        humanJumpRating: humanJumpRating
+                        humanJumpRating: humanJumpRating,
+                        // Android f5bc7f9 left the level out here, so every match configured before the first
+                        // layout (the fragment's onViewCreated) got the TOUGH default instead of the chosen Easy /
+                        // Normal defender. Found while porting; Android 8cbb29e passes it too.
+                        defenseLevel: defenseLevel
                     )
                 }
             }
@@ -2756,7 +2805,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         giveSharedHorseBallToHuman()
         let now = ASystem.nanoTime()
         oneOnOneHumanStealProtectedUntilNanos =
-            now &+ Self.ONE_ON_ONE_POSSESSION_PROTECTION_MS &* 1_000_000
+            now &+ DefenseTuning.humanPossessionGraceMs(levelProtectionMs: oneOnOneDefense.possessionProtectionMs) &* 1_000_000
         oneOnOneHumanLastMoveNanos = now
         updateOneOnOneBotDefensePosition(force: true)
         removeCallbacks(oneOnOneDefenseHeartbeatRunnable)

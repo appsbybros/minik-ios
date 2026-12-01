@@ -124,7 +124,7 @@ final class DialogsTests: XCTestCase {
         // OVR = (inside + midRange + threePoint + speed + strength + height + blocking + stealing + ballHandling) / 9.
         let expected: [(id: String, name: String, ovr: Int)] = [
             ("bob", "BOB", 59), ("woman_dark", "Maya", 74), ("rooza", "Rooza", 75), ("nova", "Mia Essence Skies", 85),
-            ("unicorn_32", "Sonic", 73), ("coach_67", "Coach 67", 74), ("zephyr", "Comet", 81), ("kyra", "Gaya", 81),
+            ("unicorn_32", "Dunkicorn", 73), ("coach_67", "Coach 67", 74), ("zephyr", "Comet", 81), ("kyra", "Gaya", 81),
             ("kyra_original", "Kyra", 81), ("flare", "FLARE", 82), ("ace_23", "Ace 23", 78), ("buddy_23", "Buddy 23", 70)
         ]
         let all = TripleShotCharacterRoster.all
@@ -353,9 +353,13 @@ final class DialogsTests: XCTestCase {
                 teammates: [],
                 opponents: [profile("bob")],
                 gameOrientation: TripleShotGameOrientation.LANDSCAPE,
-                courtId: "enchanted_forest"
+                courtId: "enchanted_forest",
+                defenseLevel: DefenseLevel.NORMAL
             )
         )
+        // The Defender choice travels with the selection (Android f5bc7f9).
+        s.selectedDefenseLevel = DefenseLevel.EASY
+        XCTAssertEqual(s.startSelection()?.defenseLevel, DefenseLevel.EASY)
         // A stale team size travels with Shooting Challenge / HORSE (harmless downstream).
         tapSize(s, 2)
         tapShooting(s)

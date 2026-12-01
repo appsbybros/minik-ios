@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="en">
+  <question id="sci_thought_paradoxes_001" level="1">
+    <prompt lang="en">In logic and philosophy, what is a paradox?</prompt>
+    <answer correct="false">A short story that teaches a moral lesson</answer>
+    <answer correct="false">An idea no one has been able to test yet</answer>
+    <answer correct="false">A rule for settling legal disputes</answer>
+    <answer correct="true">Plausible steps leading to an absurd result</answer>
+    <explanation lang="en">A paradox starts from premises and steps that each seem fine, yet reaches a contradiction or a conclusion that seems plainly false.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_002" level="1">
+    <prompt lang="en">What is a thought experiment?</prompt>
+    <answer correct="false">A lab test run on the brains of volunteers</answer>
+    <answer correct="true">A scenario explored in the imagination</answer>
+    <answer correct="false">A survey of what people believe</answer>
+    <answer correct="false">A computer model of the weather</answer>
+    <explanation lang="en">A thought experiment imagines a situation, like Mary's room or the trolley, and reasons about it to test an idea, without a real lab.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_003" level="1">
+    <prompt lang="en">What is a dilemma?</prompt>
+    <answer correct="false">A question with an obvious answer</answer>
+    <answer correct="true">A forced choice between two hard options</answer>
+    <answer correct="false">A proof that a claim is false</answer>
+    <answer correct="false">A single word that has two opposite meanings</answer>
+    <explanation lang="en">In a dilemma each option has a serious cost, so choosing is hard. The prisoner's dilemma and the trolley problem are famous examples.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_004" level="1">
+    <prompt lang="en">Which sentence is the classic form of the liar paradox?</prompt>
+    <answer correct="false">"I have always told the truth."</answer>
+    <answer correct="true">"This sentence is false."</answer>
+    <answer correct="false">"Some sentences are false."</answer>
+    <answer correct="false">"Every rule has an exception."</answer>
+    <explanation lang="en">If "This sentence is false" is true, then it is false, and if it is false, then it is true. No plain true or false fits it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_005" level="1">
+    <prompt lang="en">Epimenides was from Crete. What famous claim is linked to him?</prompt>
+    <answer correct="false">"No one can know anything."</answer>
+    <answer correct="false">"Everything flows."</answer>
+    <answer correct="false">"Man is the measure of all things."</answer>
+    <answer correct="true">"All Cretans are liars."</answer>
+    <explanation lang="en">A Cretan saying that all Cretans are liars seems to undercut himself, so the line is seen as an early relative of the liar paradox.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_006" level="1">
+    <prompt lang="en">The sorites paradox takes its name from the Greek word for what?</prompt>
+    <answer correct="false">Sand</answer>
+    <answer correct="false">Grain</answer>
+    <answer correct="true">Heap</answer>
+    <answer correct="false">Number</answer>
+    <explanation lang="en">Soros means heap. One grain is not a heap, and adding one grain never seems to make a heap, yet big piles of grains are heaps.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_007" level="1">
+    <prompt lang="en">In the ship of Theseus story, what is replaced one piece at a time?</prompt>
+    <answer correct="false">Its crew members</answer>
+    <answer correct="false">Its sails and ropes</answer>
+    <answer correct="false">Its name and flag</answer>
+    <answer correct="true">Its wooden planks</answer>
+    <explanation lang="en">As rotten planks are swapped for new ones until none of the old wood is left, people ask whether it is still the same ship.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_008" level="1">
+    <prompt lang="en">Theseus, whose ship gave the puzzle its name, is a hero of which mythology?</prompt>
+    <answer correct="false">Norse</answer>
+    <answer correct="true">Greek</answer>
+    <answer correct="false">Egyptian</answer>
+    <answer correct="false">Roman</answer>
+    <explanation lang="en">Theseus was the legendary king of Athens who killed the Minotaur. Athenians were said to keep his ship as a relic for centuries.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_009" level="1">
+    <prompt lang="en">"This is my grandfather's axe. Dad replaced the head, I replaced the handle." What is the puzzle?</prompt>
+    <answer correct="true">Whether it is still the same axe</answer>
+    <answer correct="false">Who should inherit the axe next</answer>
+    <answer correct="false">Whether the axe is still sharp</answer>
+    <answer correct="false">Whether axes count as real tools</answer>
+    <explanation lang="en">It is a homely twin of the ship of Theseus: every part has been replaced, yet the family still calls it the same axe.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_010" level="1">
+    <prompt lang="en">A barber shaves exactly the men who do not shave themselves. Which question breaks this?</prompt>
+    <answer correct="false">Who cuts the barber's hair?</answer>
+    <answer correct="true">Who shaves the barber?</answer>
+    <answer correct="false">How much does a shave cost?</answer>
+    <answer correct="false">How many men live in the village?</answer>
+    <explanation lang="en">If the barber shaves himself, the rule says he must not; if he does not, the rule says he must. Both answers break the rule.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_011" level="1">
+    <prompt lang="en">In the prisoner's dilemma, what can each prisoner choose?</prompt>
+    <answer correct="false">Hire a lawyer or plead guilty</answer>
+    <answer correct="false">Escape or stay in the cell</answer>
+    <answer correct="true">Stay silent or betray the other</answer>
+    <answer correct="false">Speak first or speak second</answer>
+    <explanation lang="en">Each prisoner, questioned alone, can keep quiet (cooperate with the partner) or testify against the partner (defect).</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_012" level="1">
+    <prompt lang="en">Why does Buridan's donkey starve in the famous puzzle?</prompt>
+    <answer correct="true">It finds no reason to pick either bale</answer>
+    <answer correct="false">Its owner forgets to come back and feed it</answer>
+    <answer correct="false">The hay is placed out of its reach</answer>
+    <answer correct="false">It refuses to eat dry hay</answer>
+    <explanation lang="en">It stands exactly between two identical bales of hay. With no reason to prefer either, a purely rational choice never comes.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_013" level="1">
+    <prompt lang="en">In the classic trolley problem, what does pulling the lever do?</prompt>
+    <answer correct="true">Sends it toward one person instead</answer>
+    <answer correct="false">Stops the trolley completely</answer>
+    <answer correct="false">Warns the five people to jump clear</answer>
+    <answer correct="false">Makes the trolley go faster</answer>
+    <explanation lang="en">A runaway trolley will kill five people. Pulling the lever diverts it to a side track where it will kill one person instead.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_014" level="1">
+    <prompt lang="en">In Searle's Chinese room, how does the person inside answer Chinese questions?</prompt>
+    <answer correct="false">By slowly learning Chinese</answer>
+    <answer correct="false">By asking a translator waiting outside</answer>
+    <answer correct="true">By following a rulebook for symbols</answer>
+    <answer correct="false">By guessing at random</answer>
+    <explanation lang="en">The person matches incoming symbols to outgoing ones by rules, without knowing what they mean, yet outsiders see fluent replies.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_015" level="1">
+    <prompt lang="en">In the Mary's room thought experiment, what is special about the room Mary grows up in?</prompt>
+    <answer correct="true">It is only black and white</answer>
+    <answer correct="false">It has no windows or doors</answer>
+    <answer correct="false">It is completely silent</answer>
+    <answer correct="false">It has no books at all</answer>
+    <explanation lang="en">Mary learns every physical fact about color vision from black-and-white books and screens, but has never seen color herself.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_016" level="1">
+    <prompt lang="en">In Newcomb's problem, what choice do you face?</prompt>
+    <answer correct="false">Open a box now or wait a day</answer>
+    <answer correct="false">Keep the money or give it all away</answer>
+    <answer correct="true">Take only the closed box, or both</answer>
+    <answer correct="false">Pick a box by flipping a coin</answer>
+    <explanation lang="en">A clear box holds $1,000. A closed box holds $1,000,000 or nothing. You may take the closed box alone, or both boxes.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_017" level="1">
+    <prompt lang="en">In the classic tragedy of the commons story, what happens to the shared pasture?</prompt>
+    <answer correct="false">It is sold to a rich landowner</answer>
+    <answer correct="false">It floods every spring</answer>
+    <answer correct="false">It is fenced off by the king</answer>
+    <answer correct="true">It is ruined by overgrazing</answer>
+    <explanation lang="en">Each herder gains from adding one more animal while the damage is shared by all, so all add animals until the pasture is ruined.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_018" level="1">
+    <prompt lang="en">Which question is known as the paradox of the stone?</prompt>
+    <answer correct="false">Can a stone ever think about itself?</answer>
+    <answer correct="false">How old is the oldest stone on Earth?</answer>
+    <answer correct="false">Why do heavy stones fall so fast?</answer>
+    <answer correct="true">Can God create a rock God cannot lift?</answer>
+    <explanation lang="en">If yes, there is a stone God cannot lift; if no, there is something God cannot create. Either way, a limit on power seems to appear.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_019" level="1">
+    <prompt lang="en">In the unexpected hanging paradox, what is the prisoner told?</prompt>
+    <answer correct="true">He will be hanged on a surprise day</answer>
+    <answer correct="false">He will be freed if he guesses the day</answer>
+    <answer correct="false">He will be hanged at dawn tomorrow</answer>
+    <answer correct="false">He may choose the day himself</answer>
+    <explanation lang="en">The judge says the hanging will be on a weekday next week, and that on that morning the prisoner will not know it is the day.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_020" level="1">
+    <prompt lang="en">The paradox of value compares the prices of which two things?</prompt>
+    <answer correct="false">Bread and gold</answer>
+    <answer correct="false">Salt and silver</answer>
+    <answer correct="false">Air and land</answer>
+    <answer correct="true">Water and diamonds</answer>
+    <explanation lang="en">Water is vital to life yet cheap, while diamonds are hardly needed yet costly. Adam Smith gave the best-known statement of the puzzle.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_021" level="1">
+    <prompt lang="en">What happens in the Abilene paradox?</prompt>
+    <answer correct="false">A group splits into two angry, rival camps</answer>
+    <answer correct="false">A leader overrules everyone else</answer>
+    <answer correct="true">A group does what none of them wanted</answer>
+    <answer correct="false">A group votes but no one turns up</answer>
+    <explanation lang="en">Members go along, wrongly believing the others want it. In the story, a family takes a long, hot drive to Abilene that nobody wanted.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_022" level="1">
+    <prompt lang="en">According to the paradox of hedonism, what tends to happen if you chase pleasure directly?</prompt>
+    <answer correct="false">You find it faster than others</answer>
+    <answer correct="true">It becomes harder to find</answer>
+    <answer correct="false">You stop needing other people</answer>
+    <answer correct="false">It lasts much longer</answer>
+    <explanation lang="en">Pleasure tends to come as a side effect of pursuing other goals, like friends or work, and fades when it is made the target itself.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_023" level="1">
+    <prompt lang="en">What does the Dunning–Kruger effect describe?</prompt>
+    <answer correct="false">Experts refuse to share what they know</answer>
+    <answer correct="false">Confidence always matches real skill exactly</answer>
+    <answer correct="false">Practice makes skill drop over time</answer>
+    <answer correct="true">Weak performers overrate their own skill</answer>
+    <explanation lang="en">In a 1999 study the weakest scorers rated themselves above average. How much is real and how much is a statistical artifact is debated.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_024" level="1">
+    <prompt lang="en">In Pascal's mugging, what does the unarmed mugger offer for your wallet?</prompt>
+    <answer correct="false">A safe walk home tonight</answer>
+    <answer correct="false">Protection from other thieves</answer>
+    <answer correct="true">An astronomically large reward</answer>
+    <answer correct="false">A ticket in a fair lottery</answer>
+    <explanation lang="en">Even if the promise is almost surely false, a tiny chance times a huge enough reward can make paying look worth it on paper.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_025" level="1">
+    <prompt lang="en">In the crocodile dilemma, a crocodile takes a child. On what condition will it return the child?</prompt>
+    <answer correct="false">If the parent pays a large ransom in gold</answer>
+    <answer correct="false">After three full days have passed</answer>
+    <answer correct="true">If the parent predicts what it will do</answer>
+    <answer correct="false">If the child can swim back to shore</answer>
+    <explanation lang="en">The crocodile promises to return the child if the parent correctly predicts what the crocodile will do. One answer causes trouble.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_026" level="1">
+    <prompt lang="en">In Hempel's raven paradox, which surprising observation seems to support "All ravens are black"?</prompt>
+    <answer correct="false">A white raven</answer>
+    <answer correct="true">A green apple</answer>
+    <answer correct="false">A gray raven</answer>
+    <answer correct="false">A black cat</answer>
+    <explanation lang="en">"All ravens are black" equals "Every non-black thing is not a raven", and a green apple is a non-black non-raven, so it seems to confirm.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_027" level="1">
+    <prompt lang="en">The paradox of thrift: what can happen if everyone saves more during a recession?</prompt>
+    <answer correct="false">Prices rise very quickly</answer>
+    <answer correct="false">Banks run out of money to lend</answer>
+    <answer correct="false">Everyone grows richer at once</answer>
+    <answer correct="true">Spending and incomes fall</answer>
+    <explanation lang="en">One person's spending is another's income. If all cut spending at once, demand and incomes fall, and total savings may not rise at all.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_028" level="1">
+    <prompt lang="en">Jevons paradox: when a resource is used more efficiently, total use of it can...</prompt>
+    <answer correct="false">Stop completely</answer>
+    <answer correct="false">Fall to exactly half</answer>
+    <answer correct="true">Go up instead of down</answer>
+    <answer correct="false">Stay exactly the same</answer>
+    <explanation lang="en">Efficiency makes each use cheaper, so people use the resource for more things. Jevons saw this with coal and steam engines in 1865.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_029" level="1">
+    <prompt lang="en">Molyneux's problem: a person born blind learns shapes by touch, then gains sight. What is asked?</prompt>
+    <answer correct="false">Whether the colors will seem strange at first</answer>
+    <answer correct="false">Whether touch will grow weaker</answer>
+    <answer correct="true">Whether sight alone tells cube from sphere</answer>
+    <answer correct="false">Whether the eyes need glasses</answer>
+    <explanation lang="en">Can he tell the cube from the sphere just by looking, before touching them? William Molyneux sent this question to John Locke.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_030" level="1">
+    <prompt lang="en">Meno's paradox of inquiry asks how you can search for something when...</prompt>
+    <answer correct="false">You already own too much of it</answer>
+    <answer correct="false">Others are searching for the same thing too</answer>
+    <answer correct="false">It is hidden in a far place</answer>
+    <answer correct="true">You don't know what you're looking for</answer>
+    <explanation lang="en">If you know it, there is no need to search; if not, you can't recognize it when you find it. Plato posed this in the Meno.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_031" level="1">
+    <prompt lang="en">A teleporter scans you, destroys your body and builds an exact copy on Mars. What is the puzzle?</prompt>
+    <answer correct="false">Whether Mars has air to breathe</answer>
+    <answer correct="true">Whether the copy on Mars is really you</answer>
+    <answer correct="false">How long the journey to Mars would take</answer>
+    <answer correct="false">How much the machine would cost</answer>
+    <explanation lang="en">The copy has your body and memories, but is it you, or a new person while you died? Derek Parfit made the case famous.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_032" level="1">
+    <prompt lang="en">The paradox of tolerance warns that unlimited tolerance, even of the intolerant, can lead to...</prompt>
+    <answer correct="false">More and more tolerance over time</answer>
+    <answer correct="true">The end of tolerance itself</answer>
+    <answer correct="false">A rise in free trade</answer>
+    <answer correct="false">Stronger courts of law</answer>
+    <explanation lang="en">If the tolerant never resist the intolerant, the intolerant may win and then destroy tolerance for everyone.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_033" level="1">
+    <prompt lang="en">In philosophy of mind, what is a "philosophical zombie"?</prompt>
+    <answer correct="true">A physical twin of us with no experience</answer>
+    <answer correct="false">A corpse brought back to life by magic</answer>
+    <answer correct="false">A robot built to fool people into trusting it</answer>
+    <answer correct="false">A person who sleepwalks every night</answer>
+    <explanation lang="en">A zombie acts and talks exactly like a person, atom for atom, but has no experience at all: there is nothing it is like to be it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_034" level="1">
+    <prompt lang="en">In the bootstrap paradox of time travel, what is strange about the object or idea?</prompt>
+    <answer correct="true">It has no origin: it just loops</answer>
+    <answer correct="false">It ages backward in time</answer>
+    <answer correct="false">It can be in two places at once</answer>
+    <answer correct="false">It grows heavier with every single trip</answer>
+    <explanation lang="en">A time traveler gives young Shakespeare his own plays, which the traveler had copied from later books. Who first wrote them?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_035" level="1">
+    <prompt lang="en">Which sentence is an example of Moore's paradox?</prompt>
+    <answer correct="true">"It's raining, but I believe it isn't."</answer>
+    <answer correct="false">"It's raining, so we'll take umbrellas."</answer>
+    <answer correct="false">"It may rain, or it may not."</answer>
+    <answer correct="false">"It never rains in this town."</answer>
+    <explanation lang="en">The sentence could be true, since you can be wrong about the weather, yet saying it sounds absurd. G. E. Moore noticed the puzzle.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_036" level="1">
+    <prompt lang="en">In the heap paradox, what changes at each step?</prompt>
+    <answer correct="false">The kind of sand in the pile</answer>
+    <answer correct="true">A single grain is added or removed</answer>
+    <answer correct="false">The whole heap is cut neatly in half</answer>
+    <answer correct="false">A new heap is started</answer>
+    <explanation lang="en">Each step changes the pile by just one grain, too little to matter, yet enough steps turn a heap into a few grains.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_037" level="1">
+    <prompt lang="en">If God already knows everything you will do, which puzzle seems to arise?</prompt>
+    <answer correct="true">Whether your choices are really free</answer>
+    <answer correct="false">Whether God can make mistakes</answer>
+    <answer correct="false">Whether time can run backward</answer>
+    <answer correct="false">Whether people could learn to read minds</answer>
+    <explanation lang="en">If the knowledge cannot be wrong, it seems you cannot do otherwise. Thinkers from Boethius on have offered replies, and debate goes on.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_038" level="1">
+    <prompt lang="en">In the hedgehog's dilemma, cold hedgehogs huddle together. What goes wrong?</prompt>
+    <answer correct="false">They fall asleep and forget to eat</answer>
+    <answer correct="true">Up close their spines prick each other</answer>
+    <answer correct="false">They fight over who gets the warmest spot</answer>
+    <answer correct="false">They freeze no matter what they do</answer>
+    <explanation lang="en">Close together they get warm but hurt; apart they are safe but cold. Schopenhauer used it for human closeness, and Freud later cited it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_039" level="1">
+    <prompt lang="en">What tends to happen when people try hard not to think of a white bear?</prompt>
+    <answer correct="false">They forget what a bear is</answer>
+    <answer correct="false">They start to think in color</answer>
+    <answer correct="true">The bear keeps coming to mind</answer>
+    <answer correct="false">They fall asleep more quickly</answer>
+    <explanation lang="en">Trying to push a thought away tends to bring it back. Daniel Wegner tested this in 1987, inspired by a line from Dostoevsky.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_040" level="1">
+    <prompt lang="en">What does Nozick's experience machine offer the person who plugs in?</prompt>
+    <answer correct="false">A full record of every dream they've had</answer>
+    <answer correct="false">A way to read other people's minds</answer>
+    <answer correct="true">Any experiences they want, simulated</answer>
+    <answer correct="false">Perfect health for the rest of life</answer>
+    <explanation lang="en">It fills life with chosen pleasant experiences that feel fully real. Nozick asked whether you would plug in for the rest of your life.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_041" level="2">
+    <prompt lang="en">In the surprise exam version, students reason backward from the last day. What do they conclude?</prompt>
+    <answer correct="false">The exam must come on the very first day</answer>
+    <answer correct="false">The exam will be on the last day</answer>
+    <answer correct="true">No surprise exam is possible</answer>
+    <answer correct="false">The teacher will cancel it</answer>
+    <explanation lang="en">It can't be the last day, since they'd expect it; then not the day before, and so on. Yet a test on, say, Wednesday still surprises them.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_042" level="2">
+    <prompt lang="en">In the Grelling–Nelson paradox, what is a "heterological" word?</prompt>
+    <answer correct="false">A word borrowed from another language</answer>
+    <answer correct="false">A word with several meanings</answer>
+    <answer correct="false">A word that rhymes with itself</answer>
+    <answer correct="true">A word that does not describe itself</answer>
+    <explanation lang="en">"Long" is heterological because it is a short word. The trap: is "heterological" itself heterological? Either answer flips.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_043" level="2">
+    <prompt lang="en">Who wrote the 2004 book "The Paradox of Choice: Why More Is Less"?</prompt>
+    <answer correct="false">Daniel Kahneman</answer>
+    <answer correct="false">Malcolm Gladwell</answer>
+    <answer correct="false">Dan Ariely</answer>
+    <answer correct="true">Barry Schwartz</answer>
+    <explanation lang="en">Psychologist Barry Schwartz argued that too many options can bring stress and regret, and leave people less satisfied with what they pick.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_044" level="2">
+    <prompt lang="en">What does the Easterlin paradox say about countries over long periods?</prompt>
+    <answer correct="true">Richer, but on average hardly happier</answer>
+    <answer correct="false">Happiness rises faster than income does</answer>
+    <answer correct="false">Poor countries are always the happiest ones</answer>
+    <answer correct="false">Income and happiness fall together</answer>
+    <explanation lang="en">Richard Easterlin found in 1974 that richer people within a country are happier, but national growth did not raise average happiness much.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_045" level="2">
+    <prompt lang="en">Which premise of the heap paradox looks obviously true?</prompt>
+    <answer correct="false">Every heap has an exact number of grains</answer>
+    <answer correct="false">A heap can never lose any grains</answer>
+    <answer correct="true">Removing one grain never ends a heap</answer>
+    <answer correct="false">Sand cannot be counted grain by grain</answer>
+    <explanation lang="en">This step seems undeniable, yet repeating it shows that one grain, or none, is a heap. Most solutions reject or weaken this premise.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_046" level="2">
+    <prompt lang="en">Which puzzle is a version of the sorites paradox?</prompt>
+    <answer correct="false">The barber who shaves the village men</answer>
+    <answer correct="false">The donkey between two bales</answer>
+    <answer correct="false">The prisoner told of a surprise hanging</answer>
+    <answer correct="true">The bald man who loses hairs one by one</answer>
+    <explanation lang="en">Losing one hair never makes a man bald, yet losing them one by one does. Eubulides is credited with both the heap and the bald man.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_047" level="2">
+    <prompt lang="en">The lottery paradox: in a fair lottery, it seems rational to believe each ticket will lose. Yet...</prompt>
+    <answer correct="false">Tickets cost too much to buy</answer>
+    <answer correct="false">No one ever checks the results</answer>
+    <answer correct="false">The draw is not really random</answer>
+    <answer correct="true">You know one ticket will win</answer>
+    <explanation lang="en">Believing each ticket loses, and joining those beliefs, gives "no ticket wins", which you know is false.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_048" level="2">
+    <prompt lang="en">What makes the prisoner's dilemma a dilemma?</prompt>
+    <answer correct="false">The two prisoners are both secretly innocent</answer>
+    <answer correct="false">The guards can't be trusted</answer>
+    <answer correct="true">Betraying is best for each, worse for both</answer>
+    <answer correct="false">The judge decides at random</answer>
+    <explanation lang="en">Whatever the other does, each gets a lighter sentence by betraying. But if both betray, both do worse than if both stayed silent.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_049" level="2">
+    <prompt lang="en">Which philosopher formulated the paradox of tolerance?</prompt>
+    <answer correct="false">John Stuart Mill</answer>
+    <answer correct="false">Jean-Paul Sartre</answer>
+    <answer correct="false">Hannah Arendt</answer>
+    <answer correct="true">Karl Popper</answer>
+    <explanation lang="en">Karl Popper set it out in a note to "The Open Society and Its Enemies" (1945): unlimited tolerance leads to its own disappearance.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_050" level="2">
+    <prompt lang="en">In the crocodile dilemma, which prediction by the parent creates the paradox?</prompt>
+    <answer correct="false">"You will return my child tomorrow."</answer>
+    <answer correct="true">"You will not return my child."</answer>
+    <answer correct="false">"You will eat my child."</answer>
+    <answer correct="false">"You will swim away."</answer>
+    <explanation lang="en">Return comes only on a right guess: if it returns the child, the guess was wrong; if it keeps the child, the guess was right.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_051" level="2">
+    <prompt lang="en">In Newcomb's problem, what decides whether the closed box holds $1,000,000?</prompt>
+    <answer correct="false">A coin flipped after you choose</answer>
+    <answer correct="false">How long you take to choose</answer>
+    <answer correct="true">A forecast made earlier of your choice</answer>
+    <answer correct="false">The total in the clear box</answer>
+    <explanation lang="en">A near-perfect predictor filled the box earlier: $1,000,000 if it foresaw you taking only that box, nothing if it foresaw you taking both.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_052" level="2">
+    <prompt lang="en">In the footbridge version of the trolley problem, how could you stop the trolley?</prompt>
+    <answer correct="true">Push a heavy person off the bridge</answer>
+    <answer correct="false">Jump onto the tracks yourself</answer>
+    <answer correct="false">Throw a lever by the bridge</answer>
+    <answer correct="false">Shout to warn the five people</answer>
+    <explanation lang="en">The stranger's body would stop the trolley and save five. Many who'd pull a lever refuse to push, and the case probes why.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_053" level="2">
+    <prompt lang="en">What is Searle's Chinese room argument meant to show?</prompt>
+    <answer correct="false">Chinese is harder to learn than English</answer>
+    <answer correct="false">Computers can never translate text</answer>
+    <answer correct="false">People think best in their own language</answer>
+    <answer correct="true">Following symbol rules isn't understanding</answer>
+    <explanation lang="en">The room passes as a Chinese speaker by rule-following alone, so Searle argued that running a program cannot by itself give understanding.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_054" level="2">
+    <prompt lang="en">When Mary leaves her black-and-white room and sees red, what is the key question?</prompt>
+    <answer correct="true">Does she learn something new?</answer>
+    <answer correct="false">Will her eyes be damaged?</answer>
+    <answer correct="false">Can she still read her books?</answer>
+    <answer correct="false">Will she prefer black and white?</answer>
+    <explanation lang="en">She already knew every physical fact about color. If she still learns what red looks like, it seems some facts are not physical.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_055" level="2">
+    <prompt lang="en">Which ancient saying raises an identity puzzle much like the ship of Theseus?</prompt>
+    <answer correct="true">"You cannot step into the same river twice."</answer>
+    <answer correct="false">"There is nothing new under the sun."</answer>
+    <answer correct="false">"The unexamined life is not worth living."</answer>
+    <answer correct="false">"Nothing comes from nothing."</answer>
+    <explanation lang="en">Heraclitus held that new waters keep flowing in, so the river is always changing. Is it still the same river from moment to moment?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_056" level="2">
+    <prompt lang="en">Pascal's mugging is named as a twist on which famous argument?</prompt>
+    <answer correct="false">Descartes's evil demon</answer>
+    <answer correct="true">Pascal's wager</answer>
+    <answer correct="false">Anselm's ontological argument</answer>
+    <answer correct="false">Paley's watchmaker</answer>
+    <explanation lang="en">Pascal's wager says belief is worth it since the possible reward is infinite. The mugging shows how tiny odds of vast payoffs can mislead.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_057" level="2">
+    <prompt lang="en">In the paradox of the court, when was Euathlus to pay Protagoras for his law lessons?</prompt>
+    <answer correct="false">Before his first lesson</answer>
+    <answer correct="false">At the end of each year</answer>
+    <answer correct="true">After winning his first case</answer>
+    <answer correct="false">When he turned thirty</answer>
+    <explanation lang="en">Euathlus took no cases, so Protagoras sued him for the fee. Each side then argued he would win whatever the court decided.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_058" level="2">
+    <prompt lang="en">In the preface paradox, an author believes every claim in the book. What does the preface admit?</prompt>
+    <answer correct="false">The book was written in a hurry</answer>
+    <answer correct="false">Others helped write it</answer>
+    <answer correct="true">The book surely has some errors</answer>
+    <answer correct="false">Some claims were made up</answer>
+    <explanation lang="en">It seems rational to believe each claim and also that at least one is false, though those beliefs cannot all be true together.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_059" level="2">
+    <prompt lang="en">A teleporter builds your copy on Mars but fails to destroy you on Earth. What puzzle results?</prompt>
+    <answer correct="false">Mars will run out of room</answer>
+    <answer correct="false">The copy will soon fade away</answer>
+    <answer correct="true">Two people seem equally to be you</answer>
+    <answer correct="false">You will forget the trip</answer>
+    <explanation lang="en">Both have your memories and character, but they are two different people. Which one, if either, is you?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_060" level="2">
+    <prompt lang="en">Which is a modern example often given of the tragedy of the commons?</prompt>
+    <answer correct="false">A family sharing one car</answer>
+    <answer correct="true">Overfishing in open seas</answer>
+    <answer correct="false">A company patenting a drug</answer>
+    <answer correct="false">Tax rates rising each year</answer>
+    <explanation lang="en">Open seas belong to no one, so each fleet gains by catching more while the loss of fish is shared by all, and stocks can collapse.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_061" level="2">
+    <prompt lang="en">Sorites paradoxes arise for words like which of these?</prompt>
+    <answer correct="false">"Seven" and "eight"</answer>
+    <answer correct="false">"Even" and "prime"</answer>
+    <answer correct="true">"Tall" and "bald"</answer>
+    <answer correct="false">"Triangle" and "circle"</answer>
+    <explanation lang="en">Vague words have borderline cases and no sharp cutoff: no single height makes someone tall. Precise words like "seven" have no such gap.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_062" level="2">
+    <prompt lang="en">Jean Buridan, after whom the donkey puzzle is named, lived when?</prompt>
+    <answer correct="false">In ancient Greece</answer>
+    <answer correct="false">In the 18th century</answer>
+    <answer correct="true">In the 14th century</answer>
+    <answer correct="false">In the 20th century</answer>
+    <explanation lang="en">Buridan was a 14th-century French philosopher. The donkey is not in his surviving works; it was likely used to mock his view of the will.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_063" level="2">
+    <prompt lang="en">When the prisoner's dilemma is played many times with the same partner, what can happen?</prompt>
+    <answer correct="true">Cooperation can pay off and persist</answer>
+    <answer correct="false">Betrayal becomes impossible</answer>
+    <answer correct="false">The rules force both to stay silent</answer>
+    <answer correct="false">Neither player can ever win</answer>
+    <explanation lang="en">With future rounds at stake, betrayal can be punished later, so steady cooperation can pay, as Robert Axelrod's tournaments showed.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_064" level="2">
+    <prompt lang="en">What does the fine-tuning argument point out about our universe?</prompt>
+    <answer correct="false">It is slowly shrinking back to a point</answer>
+    <answer correct="true">Its constants fit life in a narrow range</answer>
+    <answer correct="false">It has exactly the same age as Earth</answer>
+    <answer correct="false">Its laws change from galaxy to galaxy</answer>
+    <explanation lang="en">Small changes to some constants seem to rule out stars or chemistry. Design, a multiverse and brute chance are all proposed and debated.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_065" level="2">
+    <prompt lang="en">Which question is known as the Euthyphro dilemma?</prompt>
+    <answer correct="false">Can the gods ever change their minds?</answer>
+    <answer correct="true">Pious because loved by gods, or the reverse?</answer>
+    <answer correct="false">How many gods are there in all?</answer>
+    <answer correct="false">Do the gods know the future?</answer>
+    <explanation lang="en">In Plato's Euthyphro, Socrates asks if the gods love the pious because it is pious, or if it is pious because they love it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_066" level="2">
+    <prompt lang="en">What does the inverted spectrum puzzle ask?</prompt>
+    <answer correct="true">Could your red look like my green?</answer>
+    <answer correct="false">Why is the sky blue by day?</answer>
+    <answer correct="false">Why do rainbows bend light?</answer>
+    <answer correct="false">Are some colors heavier than others?</answer>
+    <explanation lang="en">If we both call ripe tomatoes "red" and act alike, nothing could reveal that our inner color experiences are swapped. John Locke raised it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_067" level="2">
+    <prompt lang="en">What does the paradox of fiction ask?</prompt>
+    <answer correct="false">Why novels are usually longer than plays</answer>
+    <answer correct="true">How we feel for people we know are unreal</answer>
+    <answer correct="false">Whether fiction should be taught in school</answer>
+    <answer correct="false">Who owns a story once it's published</answer>
+    <explanation lang="en">We cry for Anna Karenina though we know she never lived, yet emotion seems to need belief. Colin Radford posed it in 1975.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_068" level="2">
+    <prompt lang="en">Which puzzle asks why people enjoy plays and films that make them feel sad or afraid?</prompt>
+    <answer correct="false">The paradox of fiction</answer>
+    <answer correct="false">The paradox of choice</answer>
+    <answer correct="false">The paradox of hedonism</answer>
+    <answer correct="true">The paradox of tragedy</answer>
+    <explanation lang="en">We usually avoid pain, yet seek out tragedies. David Hume tackled the question in his 1757 essay "Of Tragedy".</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_069" level="2">
+    <prompt lang="en">Countries rich in oil or minerals often grow more slowly than others. What is this called?</prompt>
+    <answer correct="false">The Jevons paradox</answer>
+    <answer correct="false">The paradox of thrift</answer>
+    <answer correct="false">The Easterlin paradox</answer>
+    <answer correct="true">The resource curse</answer>
+    <explanation lang="en">Also called the paradox of plenty: resource wealth can feed corruption, conflict and the neglect of other industries.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_070" level="2">
+    <prompt lang="en">Which of these causes the same trouble as the liar paradox?</prompt>
+    <answer correct="false">"I lied to you yesterday."</answer>
+    <answer correct="false">"You are lying to me."</answer>
+    <answer correct="false">"Everyone lies sometimes."</answer>
+    <answer correct="true">"I am lying right now."</answer>
+    <explanation lang="en">If the speaker is lying, the claim is true, so they are not lying; if they are not lying, the claim is false, so they are.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_071" level="2">
+    <prompt lang="en">Which is an everyday example of the Jevons effect?</prompt>
+    <answer correct="false">Rising fuel prices make people drive less</answer>
+    <answer correct="true">More efficient engines raise total fuel use</answer>
+    <answer correct="false">A cold winter raises heating bills</answer>
+    <answer correct="false">A new road closes for repairs</answer>
+    <explanation lang="en">Cheaper running costs can bring more trips, bigger cars and new uses, and if that rebound is big enough, total fuel use goes up.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_072" level="2">
+    <prompt lang="en">Nozick's experience machine is mainly used to challenge which view?</prompt>
+    <answer correct="false">That free will is an illusion</answer>
+    <answer correct="false">That machines can think</answer>
+    <answer correct="false">That the mind is the brain</answer>
+    <answer correct="true">That pleasure is all that matters</answer>
+    <explanation lang="en">If pleasure were all that mattered, plugging in for life would be ideal. Nozick expected most people to refuse, valuing real life and deeds.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_073" level="2">
+    <prompt lang="en">What lesson about groups does the Abilene paradox teach?</prompt>
+    <answer correct="false">Big groups decide faster than small ones</answer>
+    <answer correct="false">Leaders should always vote last</answer>
+    <answer correct="true">Unspoken doubts can lead all to a bad choice</answer>
+    <answer correct="false">Families should never travel together</answer>
+    <explanation lang="en">The trouble is mismanaged agreement: people privately agree but don't say so, so the group acts against what each one wants.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_074" level="2">
+    <prompt lang="en">"This sentence is false" talks about itself. What is this feature called?</prompt>
+    <answer correct="false">Ambiguity</answer>
+    <answer correct="true">Self-reference</answer>
+    <answer correct="false">Redundancy</answer>
+    <answer correct="false">Tautology</answer>
+    <explanation lang="en">A self-referential sentence is about itself. Many paradoxes use it, though Yablo later built a liar-like chain that seems to avoid it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_075" level="2">
+    <prompt lang="en">Braess's paradox: adding a new road to a busy road network can...</prompt>
+    <answer correct="true">Make everyone's trip slower</answer>
+    <answer correct="false">Only help drivers at night</answer>
+    <answer correct="false">Stop all traffic jams forever</answer>
+    <answer correct="false">Lower fuel prices in the area</answer>
+    <explanation lang="en">When each driver picks their own fastest route, a shortcut can lure so many that all are delayed. Dietrich Braess showed it in 1968.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_076" level="2">
+    <prompt lang="en">How does the unexpected hanging story usually end?</prompt>
+    <answer correct="false">The judge pardons the prisoner</answer>
+    <answer correct="true">He is hanged midweek, and is surprised</answer>
+    <answer correct="false">He escapes on the last night</answer>
+    <answer correct="false">The hanging is put off for a year</answer>
+    <explanation lang="en">Having "proved" that no surprise hanging can happen, the prisoner is caught off guard when the hangman comes on, say, Wednesday.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_077" level="2">
+    <prompt lang="en">Nick Bostrom's simulation argument concerns the chance that...</prompt>
+    <answer correct="false">Computers will soon replace all jobs</answer>
+    <answer correct="true">We live inside a computer simulation</answer>
+    <answer correct="false">Robots will rule the Earth</answer>
+    <answer correct="false">Dreams are made by the brain at random</answer>
+    <explanation lang="en">Bostrom (2003) argued one of three holds: few civilizations get that far, few run such simulations, or we are probably in one.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_078" level="2">
+    <prompt lang="en">What does Moravec's paradox say about artificial intelligence?</prompt>
+    <answer correct="false">AI will never beat humans at chess</answer>
+    <answer correct="true">Skills easy for toddlers are hard for AI</answer>
+    <answer correct="false">AI learns fastest from small data</answer>
+    <answer correct="false">Robots can't be built to walk</answer>
+    <explanation lang="en">Hans Moravec noted that chess or algebra came easy to machines, while seeing, grasping and walking, which toddlers master, proved very hard.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_079" level="2">
+    <prompt lang="en">In Joseph Heller's "Catch-22", why can't a pilot be grounded for insanity?</prompt>
+    <answer correct="true">Asking to be grounded shows he is sane</answer>
+    <answer correct="false">Only generals can ground pilots</answer>
+    <answer correct="false">Insane pilots are paid extra</answer>
+    <answer correct="false">The doctor is always away</answer>
+    <explanation lang="en">Flying more missions is mad, and asking out of them proves you are sane, so you must fly. The title became a word for such traps.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_080" level="2">
+    <prompt lang="en">In Dunning and Kruger's 1999 study, how did the top scorers tend to rate themselves?</prompt>
+    <answer correct="false">Far above their real rank</answer>
+    <answer correct="false">Exactly at their real rank</answer>
+    <answer correct="true">Somewhat below their real rank</answer>
+    <answer correct="false">They refused to rate themselves</answer>
+    <explanation lang="en">The best performers somewhat underrated their rank, perhaps assuming that tasks easy for them were easy for others too.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_081" level="3">
+    <prompt lang="en">Which ancient Greek thinker is usually credited with inventing the liar paradox?</prompt>
+    <answer correct="false">Zeno of Elea</answer>
+    <answer correct="false">Heraclitus of Ephesus</answer>
+    <answer correct="true">Eubulides of Miletus</answer>
+    <answer correct="false">Pythagoras of Samos</answer>
+    <explanation lang="en">Eubulides, of the Megarian school in the 4th century BCE, is credited with the liar along with the heap, the bald man and the hooded man.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_082" level="3">
+    <prompt lang="en">In the Grelling–Nelson paradox, which word is autological (describes itself)?</prompt>
+    <answer correct="false">"monosyllabic"</answer>
+    <answer correct="true">"polysyllabic"</answer>
+    <answer correct="false">"long"</answer>
+    <answer correct="false">"German"</answer>
+    <explanation lang="en">"Polysyllabic" has many syllables, so it fits itself. "Monosyllabic" has five syllables, "long" is short and "German" is not German.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_083" level="3">
+    <prompt lang="en">What is the usual resolution of the barber paradox?</prompt>
+    <answer correct="false">The barber must grow a beard</answer>
+    <answer correct="false">The barber shaves on alternate days</answer>
+    <answer correct="false">Someone from another town shaves him</answer>
+    <answer correct="true">No such barber can exist</answer>
+    <explanation lang="en">The rule describes an impossible person, so no such barber exists. Russell used the story as a light picture of his paradox of sets.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_084" level="3">
+    <prompt lang="en">In the card paradox, one side says "The other side is true". What does the other side say?</prompt>
+    <answer correct="false">"The other side is also true"</answer>
+    <answer correct="false">"This card has two sides"</answer>
+    <answer correct="false">"Nothing on this card matters"</answer>
+    <answer correct="true">"The other side is false"</answer>
+    <explanation lang="en">If side A is true, B is true, so A is false; if A is false, B is false, so A is true. No sentence talks about itself, yet a loop forms.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_085" level="3">
+    <prompt lang="en">Thomas Hobbes added a twist to the ship of Theseus. What was it?</prompt>
+    <answer correct="false">The ship sank and was later raised again</answer>
+    <answer correct="true">Old planks are rebuilt into a second ship</answer>
+    <answer correct="false">The ship was painted a new color each year</answer>
+    <answer correct="false">The crew was slowly replaced as well</answer>
+    <explanation lang="en">If someone gathers the discarded planks and rebuilds a ship from them, which of the two ships is the original ship of Theseus?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_086" level="3">
+    <prompt lang="en">According to John Locke, what makes you the same person over time?</prompt>
+    <answer correct="true">Continuity of consciousness and memory</answer>
+    <answer correct="false">Having the same body</answer>
+    <answer correct="false">Keeping the same name</answer>
+    <answer correct="false">Having the same soul substance</answer>
+    <explanation lang="en">Locke tied personal identity to consciousness reaching back in memory, not to body or soul, as in his tale of the prince and the cobbler.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_087" level="3">
+    <prompt lang="en">Which kind of reasoning does the prisoner use in the unexpected hanging paradox?</prompt>
+    <answer correct="false">Reasoning by analogy</answer>
+    <answer correct="true">Backward induction</answer>
+    <answer correct="false">Trial and error</answer>
+    <answer correct="false">Statistical sampling</answer>
+    <explanation lang="en">He rules out the last day first, then the one before, and so on back to the first, the same pattern found in game theory.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_088" level="3">
+    <prompt lang="en">In Newcomb's problem, which principle supports taking both boxes?</prompt>
+    <answer correct="false">Trusting the predictor's record</answer>
+    <answer correct="false">Picking at random to stay unpredictable</answer>
+    <answer correct="true">Dominance: the money is already set</answer>
+    <answer correct="false">Never taking a risk with money</answer>
+    <explanation lang="en">Whatever is in the closed box is already there, so taking the extra $1,000 seems to leave you better off either way. One-boxers disagree.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_089" level="3">
+    <prompt lang="en">Which simple strategy won Robert Axelrod's 1980 prisoner's dilemma tournaments?</prompt>
+    <answer correct="false">Always defect</answer>
+    <answer correct="false">Always cooperate</answer>
+    <answer correct="false">Random choice</answer>
+    <answer correct="true">Tit for tat</answer>
+    <explanation lang="en">Submitted by Anatol Rapoport, it cooperates first, then copies the other player's previous move: nice, quick to punish, quick to forgive.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_090" level="3">
+    <prompt lang="en">What is a Nash equilibrium?</prompt>
+    <answer correct="false">The outcome best for everyone together</answer>
+    <answer correct="false">A game where all players tie</answer>
+    <answer correct="true">A state where no one gains by changing alone</answer>
+    <answer correct="false">A point where the game ends</answer>
+    <explanation lang="en">Each player's choice is a best reply to the others'. In the prisoner's dilemma, both betraying is the equilibrium, though both lose by it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_091" level="3">
+    <prompt lang="en">Who popularized the phrase "the tragedy of the commons" in a 1968 essay?</prompt>
+    <answer correct="false">Elinor Ostrom</answer>
+    <answer correct="false">Adam Smith</answer>
+    <answer correct="true">Garrett Hardin</answer>
+    <answer correct="false">John Nash</answer>
+    <explanation lang="en">Ecologist Garrett Hardin wrote in Science in 1968, building on an 1833 example of overgrazing by William Forster Lloyd.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_092" level="3">
+    <prompt lang="en">What is a common reply to the paradox of the stone?</prompt>
+    <answer correct="true">Omnipotence excludes logical contradictions</answer>
+    <answer correct="false">Stones are too small to matter</answer>
+    <answer correct="false">Omnipotence only covers physical acts</answer>
+    <answer correct="false">Heavy stones cannot be created at all</answer>
+    <explanation lang="en">Aquinas and others held that omnipotence is power to do whatever is logically possible, and such a stone is a contradiction.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_093" level="3">
+    <prompt lang="en">In the famous jam study, shoppers saw 24 or 6 jams. What happened with 24?</prompt>
+    <answer correct="true">More stopped, but far fewer bought</answer>
+    <answer correct="false">Fewer stopped, but more bought</answer>
+    <answer correct="false">Shoppers bought several jars each</answer>
+    <answer correct="false">Sales were the same either way</answer>
+    <explanation lang="en">Iyengar and Lepper (2000) found 3% bought from the big display versus 30% from the small one. Later meta-analyses found mixed results.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_094" level="3">
+    <prompt lang="en">Which economist made the paradox of thrift famous in the 1930s?</prompt>
+    <answer correct="false">Adam Smith</answer>
+    <answer correct="false">Milton Friedman</answer>
+    <answer correct="true">John Maynard Keynes</answer>
+    <answer correct="false">Karl Marx</answer>
+    <explanation lang="en">Keynes stressed it in his 1936 General Theory, though the idea is older and appears in Mandeville's Fable of the Bees (1714).</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_095" level="3">
+    <prompt lang="en">Which idea is usually used to resolve the paradox of value?</prompt>
+    <answer correct="true">Marginal utility</answer>
+    <answer correct="false">Comparative advantage</answer>
+    <answer correct="false">Economies of scale</answer>
+    <answer correct="false">The labor theory of value</answer>
+    <explanation lang="en">Price reflects the value of one more unit. Water is plentiful, so an extra liter is worth little; scarce diamonds are worth a lot.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_096" level="3">
+    <prompt lang="en">Who invented the predicate "grue" to pose a new riddle of induction?</prompt>
+    <answer correct="false">Carl Hempel</answer>
+    <answer correct="true">Nelson Goodman</answer>
+    <answer correct="false">Karl Popper</answer>
+    <answer correct="false">David Hume</answer>
+    <explanation lang="en">In "Fact, Fiction, and Forecast" (1955), Nelson Goodman showed that the same evidence seems to support "green" and "grue" equally.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_097" level="3">
+    <prompt lang="en">In the paradox of the court, how did Protagoras argue he must be paid either way?</prompt>
+    <answer correct="false">A teacher is always owed a fee</answer>
+    <answer correct="true">By verdict if I win, by our deal if he wins</answer>
+    <answer correct="false">The court always backs the older party</answer>
+    <answer correct="false">Students may not sue their own teachers</answer>
+    <explanation lang="en">Euathlus replied with the mirror image: if he won, the verdict freed him; if he lost, he had not yet won a case, so the deal freed him.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_098" level="3">
+    <prompt lang="en">Which philosopher first described the trolley case, in a 1967 paper?</prompt>
+    <answer correct="false">Judith Jarvis Thomson</answer>
+    <answer correct="true">Philippa Foot</answer>
+    <answer correct="false">Peter Singer</answer>
+    <answer correct="false">Bernard Williams</answer>
+    <explanation lang="en">Philippa Foot raised it in 1967 in a paper on abortion, imagining the driver of a runaway tram.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_099" level="3">
+    <prompt lang="en">In the transplant case, a surgeon could kill one healthy patient to save five. What does it test?</prompt>
+    <answer correct="false">Whether surgeons should earn more</answer>
+    <answer correct="false">How many organs one body can give</answer>
+    <answer correct="false">Whether patients may refuse surgery</answer>
+    <answer correct="true">Whether saving more lives justifies killing</answer>
+    <explanation lang="en">Most people reject this killing even though the numbers match the lever case, so it probes whether numbers alone decide.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_100" level="3">
+    <prompt lang="en">Searle's Chinese room (1980) targets the claim he called...</prompt>
+    <answer correct="true">Strong AI</answer>
+    <answer correct="false">Weak AI</answer>
+    <answer correct="false">Behaviorism</answer>
+    <answer correct="false">Dualism</answer>
+    <explanation lang="en">Strong AI says the right program literally gives a computer a mind. Searle accepted weak AI: computers as tools for studying the mind.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_101" level="3">
+    <prompt lang="en">Who devised the Mary's room thought experiment, also called the knowledge argument?</prompt>
+    <answer correct="false">Thomas Nagel</answer>
+    <answer correct="true">Frank Jackson</answer>
+    <answer correct="false">Daniel Dennett</answer>
+    <answer correct="false">David Chalmers</answer>
+    <explanation lang="en">Frank Jackson presented Mary in "Epiphenomenal Qualia" (1982) to argue that physical facts leave out the felt quality of experience.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_102" level="3">
+    <prompt lang="en">Which philosopher made the zombie argument famous in "The Conscious Mind" (1996)?</prompt>
+    <answer correct="false">John Searle</answer>
+    <answer correct="false">Daniel Dennett</answer>
+    <answer correct="false">Frank Jackson</answer>
+    <answer correct="true">David Chalmers</answer>
+    <explanation lang="en">David Chalmers argued that if zombies are conceivable, and so possible, then consciousness is something over and above physical facts.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_103" level="3">
+    <prompt lang="en">How did Molyneux and Locke answer Molyneux's question about the cube and sphere?</prompt>
+    <answer correct="true">No, not at first sight</answer>
+    <answer correct="false">Yes, at once and easily</answer>
+    <answer correct="false">Only for the sphere</answer>
+    <answer correct="false">Only in bright light</answer>
+    <explanation lang="en">Both thought the link between how a cube feels and how it looks must be learned by experience. Locke added the puzzle to his Essay in 1694.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_104" level="3">
+    <prompt lang="en">How does Socrates answer Meno's paradox in Plato's dialogue?</prompt>
+    <answer correct="false">Inquiry is pointless and should stop</answer>
+    <answer correct="true">Learning is recollecting what the soul knew</answer>
+    <answer correct="false">Only the gods can learn anything</answer>
+    <answer correct="false">Knowledge comes only through the five senses</answer>
+    <explanation lang="en">Socrates proposes recollection (anamnesis) and shows it by guiding an untaught slave boy to solve a geometry problem by questions alone.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_105" level="3">
+    <prompt lang="en">Douglas Adams told of a puddle amazed that its hole fits it perfectly. What does this poke fun at?</prompt>
+    <answer correct="false">The fear of change</answer>
+    <answer correct="false">The gambler's fallacy</answer>
+    <answer correct="false">Trust in expert opinion</answer>
+    <answer correct="true">The view the world is made to fit us</answer>
+    <explanation lang="en">The puddle fits the hole because it took the hole's shape. Critics of fine-tuning arguments use it to suggest life adapted to the universe.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_106" level="3">
+    <prompt lang="en">What does the weak anthropic principle say?</prompt>
+    <answer correct="false">The universe was designed with humans in mind</answer>
+    <answer correct="false">Life exists on many other planets</answer>
+    <answer correct="false">Physical constants change over time</answer>
+    <answer correct="true">We can only see a universe that allows us</answer>
+    <explanation lang="en">The weak principle is a selection effect: whatever we observe must be compatible with the existence of observers like us.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_107" level="3">
+    <prompt lang="en">St. Petersburg game: the prize doubles with each toss until heads. What is its expected value?</prompt>
+    <answer correct="true">Infinite</answer>
+    <answer correct="false">Exactly $2</answer>
+    <answer correct="false">Exactly $100</answer>
+    <answer correct="false">Zero</answer>
+    <explanation lang="en">Each possible round adds the same amount to the expected value, without end, yet few would pay much to play.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_108" level="3">
+    <prompt lang="en">Three voters can make the majority prefer A to B, B to C, and C to A. What is this called?</prompt>
+    <answer correct="false">Duverger's law</answer>
+    <answer correct="false">The median voter rule</answer>
+    <answer correct="true">Condorcet's paradox</answer>
+    <answer correct="false">The bandwagon effect</answer>
+    <explanation lang="en">With rankings ABC, BCA and CAB, each option loses to another 2 to 1, so majority preference runs in a circle. Condorcet noted it in 1785.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_109" level="3">
+    <prompt lang="en">What does the paradox of voting (Downs paradox) point out?</prompt>
+    <answer correct="false">Votes are often counted wrongly</answer>
+    <answer correct="true">One vote almost never decides the result</answer>
+    <answer correct="false">Voters prefer the second-best party</answer>
+    <answer correct="false">Polls change how people vote</answer>
+    <explanation lang="en">If voting has a cost and one vote almost never decides, a purely self-interested voter seems to have no reason to vote, yet millions do.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_110" level="3">
+    <prompt lang="en">Which ancient writer said Athenians kept Theseus's ship and philosophers argued over it?</prompt>
+    <answer correct="false">Herodotus</answer>
+    <answer correct="false">Homer</answer>
+    <answer correct="false">Thucydides</answer>
+    <answer correct="true">Plutarch</answer>
+    <explanation lang="en">In his Life of Theseus, Plutarch says the ship was kept for centuries and became a standing example in philosophers' debates.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_111" level="3">
+    <prompt lang="en">Who wrote, "Ask yourself whether you are happy, and you cease to be so"?</prompt>
+    <answer correct="false">Immanuel Kant</answer>
+    <answer correct="true">John Stuart Mill</answer>
+    <answer correct="false">Friedrich Nietzsche</answer>
+    <answer correct="false">Epicurus</answer>
+    <explanation lang="en">In his Autobiography (1873), Mill said happiness is found by aiming at other ends, an idea later called the paradox of hedonism.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_112" level="3">
+    <prompt lang="en">In the study of vagueness, what is a borderline case?</prompt>
+    <answer correct="false">A case that breaks a written law</answer>
+    <answer correct="false">A case true by definition alone</answer>
+    <answer correct="true">A case a word neither clearly fits nor fails</answer>
+    <answer correct="false">A case decided by majority vote</answer>
+    <explanation lang="en">A man of middling height is a borderline case of "tall": neither clearly tall nor clearly not. Sorites arguments live on such cases.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_113" level="3">
+    <prompt lang="en">Which response to the sorites gives statements degrees of truth between 0 and 1?</prompt>
+    <answer correct="false">Epistemicism</answer>
+    <answer correct="false">Supervaluationism</answer>
+    <answer correct="true">Fuzzy logic</answer>
+    <answer correct="false">Dialetheism</answer>
+    <explanation lang="en">On a degree theory, "this is a heap" gets a little less true with each grain removed, so no single step jumps from true to false.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_114" level="3">
+    <prompt lang="en">Which view of the mind is the Mary's room argument meant to challenge?</prompt>
+    <answer correct="false">Dualism</answer>
+    <answer correct="false">Idealism</answer>
+    <answer correct="true">Physicalism</answer>
+    <answer correct="false">Panpsychism</answer>
+    <explanation lang="en">Physicalism says all facts are physical. If Mary knew them all yet learned what seeing red is like, some fact seems to be missing.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_115" level="3">
+    <prompt lang="en">What did Edmund Gettier's 1963 paper challenge?</prompt>
+    <answer correct="false">That memory is reliable</answer>
+    <answer correct="false">That the five senses can always be trusted</answer>
+    <answer correct="false">That logic can be learned</answer>
+    <answer correct="true">That justified true belief is knowledge</answer>
+    <explanation lang="en">In under three pages, Gettier gave cases where someone has a justified belief that is true only by luck, and so seems not to know.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_116" level="3">
+    <prompt lang="en">Goodman called grue the "new riddle" of induction. Whose "old" problem of induction did he mean?</prompt>
+    <answer correct="false">Aristotle's</answer>
+    <answer correct="false">Kant's</answer>
+    <answer correct="true">David Hume's</answer>
+    <answer correct="false">Francis Bacon's</answer>
+    <explanation lang="en">Hume asked why past regularities justify any prediction. Goodman asked which predicates, like green but not grue, we may project.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_117" level="3">
+    <prompt lang="en">What is the "hard problem of consciousness"?</prompt>
+    <answer correct="false">How to measure brain waves</answer>
+    <answer correct="true">Why brain processes come with experience</answer>
+    <answer correct="false">How long-term memory is stored in the brain</answer>
+    <answer correct="false">Why we sleep and dream</answer>
+    <explanation lang="en">Chalmers coined the term in 1995: explaining functions like attention is "easy"; explaining why there is felt experience at all is hard.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_118" level="3">
+    <prompt lang="en">Pascal's mugging is mainly used to challenge which kind of reasoning?</prompt>
+    <answer correct="false">Trusting strangers who make big promises</answer>
+    <answer correct="false">Reasoning by analogy</answer>
+    <answer correct="false">Counting on luck</answer>
+    <answer correct="true">Simply maximizing expected value</answer>
+    <explanation lang="en">If any payoff, however unlikely, can be made huge enough, naive expected-value math tells you to pay. Many see this as a flaw to fix.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_119" level="3">
+    <prompt lang="en">Saving is wise for one family but can hurt if everyone does it. Which error does this warn against?</prompt>
+    <answer correct="false">Begging the question</answer>
+    <answer correct="false">The gambler's fallacy</answer>
+    <answer correct="false">Appeal to authority</answer>
+    <answer correct="true">The fallacy of composition</answer>
+    <explanation lang="en">What is true of each part need not be true of the whole. The paradox of thrift is a classic case of this error in economics.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_120" level="3">
+    <prompt lang="en">Polanyi's paradox is summed up by which line?</prompt>
+    <answer correct="false">"Knowledge is power."</answer>
+    <answer correct="false">"I think, therefore I am."</answer>
+    <answer correct="false">"The more you know, the less you know."</answer>
+    <answer correct="true">"We can know more than we can tell."</answer>
+    <explanation lang="en">Michael Polanyi (1966) noted that skills like riding a bike or knowing a face rest on tacit knowledge we cannot fully put into words.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_121" level="4">
+    <prompt lang="en">Which sentence is the "strengthened liar"?</prompt>
+    <answer correct="false">"This sentence is true."</answer>
+    <answer correct="false">"This sentence has five words."</answer>
+    <answer correct="false">"The next sentence is false."</answer>
+    <answer correct="true">"This sentence is not true."</answer>
+    <explanation lang="en">It defeats the fix "the liar is neither true nor false": if it is neither, then it is not true, which is just what it says.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_122" level="4">
+    <prompt lang="en">Why is "All Cretans are liars", said by a Cretan, not a true paradox?</prompt>
+    <answer correct="false">Crete had no written laws at the time</answer>
+    <answer correct="false">It is only a rough Greek translation</answer>
+    <answer correct="false">Cretans were in fact known as honest</answer>
+    <answer correct="true">It can be false without contradiction</answer>
+    <explanation lang="en">If it is false, then not all Cretans are liars, which is fine as long as some other Cretan tells the truth. Only its truth leads to a clash.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_123" level="4">
+    <prompt lang="en">How did Alfred Tarski avoid the liar paradox in formal languages?</prompt>
+    <answer correct="false">By banning the word "not" entirely</answer>
+    <answer correct="true">By defining truth only in a metalanguage</answer>
+    <answer correct="false">By letting sentences be both true and false</answer>
+    <answer correct="false">By making all self-talk false</answer>
+    <explanation lang="en">Tarski split languages into levels: a language cannot hold its own truth predicate, which lives in a richer metalanguage one level up.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_124" level="4">
+    <prompt lang="en">Two new coins look exactly alike but are two coins. What kind of identity do they share?</prompt>
+    <answer correct="false">Numerical identity</answer>
+    <answer correct="true">Qualitative identity</answer>
+    <answer correct="false">Personal identity</answer>
+    <answer correct="false">Logical identity</answer>
+    <explanation lang="en">They are alike in every feature (qualitative identity) but are two things, not one (no numerical identity). Theseus asks about the latter.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_125" level="4">
+    <prompt lang="en">In which 1984 book did Derek Parfit discuss teleportation and the self?</prompt>
+    <answer correct="false">The Self and Its Brain</answer>
+    <answer correct="true">Reasons and Persons</answer>
+    <answer correct="false">Personal Identity</answer>
+    <answer correct="false">Mind and Cosmos</answer>
+    <explanation lang="en">Parfit's teletransporter cases appear in "Reasons and Persons", a landmark work on personal identity, ethics and rationality.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_126" level="4">
+    <prompt lang="en">In fission, each half of your brain goes into a new body. What did Parfit use this to question?</prompt>
+    <answer correct="true">The idea that identity is what matters</answer>
+    <answer correct="false">The idea that brains can be transplanted</answer>
+    <answer correct="false">The idea that memory is stored in the brain</answer>
+    <answer correct="false">The idea that two bodies can share a soul</answer>
+    <explanation lang="en">Both can't be you and neither has a better claim, yet fission seems nearly as good as survival, so identity may not be what matters.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_127" level="4">
+    <prompt lang="en">Which writer made the unexpected hanging paradox widely known in Scientific American in 1963?</prompt>
+    <answer correct="false">Isaac Asimov</answer>
+    <answer correct="false">Douglas Hofstadter</answer>
+    <answer correct="false">Raymond Smullyan</answer>
+    <answer correct="true">Martin Gardner</answer>
+    <explanation lang="en">Martin Gardner's "Mathematical Games" column spread the puzzle, which had first appeared in print in a 1948 article by D. J. O'Connor.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_128" level="4">
+    <prompt lang="en">Who first published Newcomb's problem, in a 1969 paper?</prompt>
+    <answer correct="false">John Rawls</answer>
+    <answer correct="false">David Lewis</answer>
+    <answer correct="false">Thomas Schelling</answer>
+    <answer correct="true">Robert Nozick</answer>
+    <explanation lang="en">Robert Nozick published it, crediting physicist William Newcomb, and noted that people split almost evenly, each side sure it is obvious.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_129" level="4">
+    <prompt lang="en">Who gave the prisoner's dilemma its name and its prison story, around 1950?</prompt>
+    <answer correct="true">Albert W. Tucker</answer>
+    <answer correct="false">John von Neumann</answer>
+    <answer correct="false">John Nash</answer>
+    <answer correct="false">Oskar Morgenstern</answer>
+    <explanation lang="en">Merrill Flood and Melvin Dresher devised the game at RAND in 1950; mathematician Albert W. Tucker framed it with two prisoners.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_130" level="4">
+    <prompt lang="en">Who won a Nobel Prize for showing that local communities can manage commons well?</prompt>
+    <answer correct="false">Garrett Hardin</answer>
+    <answer correct="false">Amartya Sen</answer>
+    <answer correct="true">Elinor Ostrom</answer>
+    <answer correct="false">Esther Duflo</answer>
+    <explanation lang="en">Elinor Ostrom, the first woman to win the economics Nobel (2009), found that local rules, monitoring and sanctions often protect commons.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_131" level="4">
+    <prompt lang="en">How did Boethius reply to the puzzle of God's foreknowledge and free will?</prompt>
+    <answer correct="false">Humans have no free will at all</answer>
+    <answer correct="true">God is outside time and sees all at once</answer>
+    <answer correct="false">God chooses not to know the future</answer>
+    <answer correct="false">The future is fixed by the stars</answer>
+    <explanation lang="en">In "The Consolation of Philosophy", Boethius says God sees all times in one eternal present, so his knowledge is not a prior cause.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_132" level="4">
+    <prompt lang="en">Who coined "satisficing", choosing the first option that is good enough?</prompt>
+    <answer correct="false">Daniel Kahneman</answer>
+    <answer correct="false">Barry Schwartz</answer>
+    <answer correct="false">Amos Tversky</answer>
+    <answer correct="true">Herbert Simon</answer>
+    <explanation lang="en">Herbert Simon coined it in 1956. Schwartz later found that satisficers tend to be happier with their choices than maximizers.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_133" level="4">
+    <prompt lang="en">What did Popper say about suppressing intolerant views, in his note on tolerance?</prompt>
+    <answer correct="false">They must always be banned at once</answer>
+    <answer correct="false">Only courts may decide on them</answer>
+    <answer correct="true">Not while argument can check them</answer>
+    <answer correct="false">Only when most citizens vote for it</answer>
+    <explanation lang="en">Popper said suppression would be unwise as long as reason and public opinion can keep them in check; it is a last resort.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_134" level="4">
+    <prompt lang="en">Energy economists call the extra use that follows an efficiency gain the...</prompt>
+    <answer correct="true">Rebound effect</answer>
+    <answer correct="false">Bandwagon effect</answer>
+    <answer correct="false">Halo effect</answer>
+    <answer correct="false">Placebo effect</answer>
+    <explanation lang="en">Rebound eats part of the expected savings. When it exceeds 100%, total use rises; this "backfire" is the Jevons paradox.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_135" level="4">
+    <prompt lang="en">Which economists challenged the Easterlin paradox in 2008 with data linking wealth and happiness?</prompt>
+    <answer correct="false">Daniel Kahneman and Angus Deaton</answer>
+    <answer correct="false">Esther Duflo and Abhijit Banerjee</answer>
+    <answer correct="true">Betsey Stevenson and Justin Wolfers</answer>
+    <answer correct="false">Richard Thaler and Cass Sunstein</answer>
+    <explanation lang="en">They found life satisfaction rises with income across and within countries. Easterlin disputed this, and the debate goes on.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_136" level="4">
+    <prompt lang="en">In "The Wealth of Nations", which two kinds of value did Smith contrast with water and diamonds?</prompt>
+    <answer correct="false">Real value and money value</answer>
+    <answer correct="false">Short-run value and long-run value</answer>
+    <answer correct="true">Value in use and value in exchange</answer>
+    <answer correct="false">Labor value and land value</answer>
+    <explanation lang="en">Water has great value in use but little in exchange; diamonds the reverse. Smith wrote this in 1776, before marginal utility.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_137" level="4">
+    <prompt lang="en">Which philosopher, taken with the puzzle, gave "Moore's paradox" its name?</prompt>
+    <answer correct="false">Bertrand Russell</answer>
+    <answer correct="false">A. J. Ayer</answer>
+    <answer correct="false">Alfred North Whitehead</answer>
+    <answer correct="true">Ludwig Wittgenstein</answer>
+    <explanation lang="en">Wittgenstein was struck by Moore's point that such sentences sound absurd though they can be true, and he named and discussed it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_138" level="4">
+    <prompt lang="en">Who introduced the preface paradox in a 1965 paper?</prompt>
+    <answer correct="false">Henry Kyburg</answer>
+    <answer correct="true">David Makinson</answer>
+    <answer correct="false">Bas van Fraassen</answer>
+    <answer correct="false">Carl Hempel</answer>
+    <explanation lang="en">David Makinson's short 1965 paper in Analysis set out the preface paradox, a close cousin of the lottery paradox.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_139" level="4">
+    <prompt lang="en">Who posed the lottery paradox in 1961?</prompt>
+    <answer correct="false">David Makinson</answer>
+    <answer correct="false">Rudolf Carnap</answer>
+    <answer correct="false">Frank Ramsey</answer>
+    <answer correct="true">Henry Kyburg</answer>
+    <explanation lang="en">Henry Kyburg used it to show a clash between accepting highly probable claims and combining accepted claims into one.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_140" level="4">
+    <prompt lang="en">How did Hempel himself respond to the raven paradox?</prompt>
+    <answer correct="false">He dropped the logic of confirmation</answer>
+    <answer correct="true">He accepted that a green apple confirms</answer>
+    <answer correct="false">He said only ravens can be evidence</answer>
+    <answer correct="false">He blamed a flaw in deductive logic</answer>
+    <explanation lang="en">Hempel argued the result is correct and only seems odd because we sneak in background knowledge about the world.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_141" level="4">
+    <prompt lang="en">Goodman's "grue" applies to a thing if it is green and examined before time t, or else...</prompt>
+    <answer correct="true">Blue and not examined before t</answer>
+    <answer correct="false">Green and examined after t</answer>
+    <answer correct="false">Red and never examined by anyone</answer>
+    <answer correct="false">Blue and examined before t</answer>
+    <explanation lang="en">So every emerald examined so far is both green and grue, and the evidence seems to back "all emeralds are grue" as well as green.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_142" level="4">
+    <prompt lang="en">Which proposed resolution of the Protagoras–Euathlus case is often cited?</prompt>
+    <answer correct="false">Protagoras should forgive the fee</answer>
+    <answer correct="false">The case must be dropped forever</answer>
+    <answer correct="false">A jury of students should decide</answer>
+    <answer correct="true">Rule for Euathlus, then sue again</answer>
+    <explanation lang="en">Euathlus has not yet won a case, so nothing is owed yet. But this win is his first, so a second suit by Protagoras should succeed.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_143" level="4">
+    <prompt lang="en">Who first described Pascal's mugging, before Nick Bostrom wrote a 2009 paper on it?</prompt>
+    <answer correct="false">Derek Parfit</answer>
+    <answer correct="true">Eliezer Yudkowsky</answer>
+    <answer correct="false">Peter Singer</answer>
+    <answer correct="false">William MacAskill</answer>
+    <explanation lang="en">Eliezer Yudkowsky raised it in a 2007 blog post on tiny probabilities of vast payoffs; Bostrom's paper turned it into a dialogue.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_144" level="4">
+    <prompt lang="en">Who coined the name "trolley problem" and added the footbridge case?</prompt>
+    <answer correct="true">Judith Jarvis Thomson</answer>
+    <answer correct="false">Philippa Foot</answer>
+    <answer correct="false">Frances Kamm</answer>
+    <answer correct="false">Joshua Greene</answer>
+    <explanation lang="en">Judith Jarvis Thomson named the problem in 1976 and developed variants like the bystander at the switch and the footbridge.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_145" level="4">
+    <prompt lang="en">Foot's trolley case was first used to discuss which moral principle?</prompt>
+    <answer correct="true">The doctrine of double effect</answer>
+    <answer correct="false">The golden rule</answer>
+    <answer correct="false">Kant's categorical imperative</answer>
+    <answer correct="false">The harm principle</answer>
+    <explanation lang="en">It holds that harm foreseen as a side effect may be allowed where the same harm intended as a means would not be.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_146" level="4">
+    <prompt lang="en">MIT's Moral Machine (2018) gathered millions of trolley-style choices about what?</prompt>
+    <answer correct="true">Self-driving car crashes</answer>
+    <answer correct="false">Hospital triage rules</answer>
+    <answer correct="false">Train timetables</answer>
+    <answer correct="false">Strikes by military drones</answer>
+    <explanation lang="en">The online survey asked whom a driverless car should spare in unavoidable crashes and found that preferences vary across cultures.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_147" level="4">
+    <prompt lang="en">What does the "systems reply" to the Chinese room claim?</prompt>
+    <answer correct="false">The room's walls block real learning</answer>
+    <answer correct="true">The whole system, not the man, understands</answer>
+    <answer correct="false">Computers need bodies to really understand</answer>
+    <answer correct="false">Chinese is too hard for any system</answer>
+    <explanation lang="en">The man is only one part, like a CPU; the man, rulebook and room taken together might be what understands Chinese.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_148" level="4">
+    <prompt lang="en">What does the "robot reply" to the Chinese room propose?</prompt>
+    <answer correct="false">Swap the man for a faster robot clerk</answer>
+    <answer correct="false">Let a robot judge the room's answers</answer>
+    <answer correct="true">Give the program a body that senses and acts</answer>
+    <answer correct="false">Ban robots from taking Turing tests</answer>
+    <explanation lang="en">Hooking the program to cameras and motors might link symbols to the world. Searle replied that sensor input is just more symbols to him.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_149" level="4">
+    <prompt lang="en">The zombie argument moves from zombies being conceivable to what next step?</prompt>
+    <answer correct="false">Zombies must actually exist</answer>
+    <answer correct="false">Brains are like computers</answer>
+    <answer correct="true">Zombies are therefore possible</answer>
+    <answer correct="false">Consciousness is only an illusion</answer>
+    <explanation lang="en">If zombies are possible, physical facts do not fix consciousness, so physicalism fails. Critics doubt that conceivability shows possibility.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_150" level="4">
+    <prompt lang="en">In the Meno, what geometry task does Socrates guide the slave boy through?</prompt>
+    <answer correct="false">Proving all triangles have 180 degrees</answer>
+    <answer correct="false">Finding the area of a circle</answer>
+    <answer correct="false">Building a regular pentagon</answer>
+    <answer correct="true">Doubling the area of a square</answer>
+    <explanation lang="en">The boy first guesses doubling the side, then sees by questioning that the square on the diagonal has twice the area.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_151" level="4">
+    <prompt lang="en">The bootstrap paradox is named after a 1941 time-travel story by which author?</prompt>
+    <answer correct="false">Isaac Asimov</answer>
+    <answer correct="false">H. G. Wells</answer>
+    <answer correct="true">Robert A. Heinlein</answer>
+    <answer correct="false">Arthur Conan Doyle</answer>
+    <explanation lang="en">In Heinlein's "By His Bootstraps", a man keeps meeting future versions of himself, and a notebook seems to have no origin.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_152" level="4">
+    <prompt lang="en">Who described the Abilene paradox in 1974, calling it "the management of agreement"?</prompt>
+    <answer correct="false">Irving Janis</answer>
+    <answer correct="false">Solomon Asch</answer>
+    <answer correct="true">Jerry B. Harvey</answer>
+    <answer correct="false">Stanley Milgram</answer>
+    <explanation lang="en">Management expert Jerry B. Harvey drew on a real family trip from Coleman to Abilene, Texas, on a hot afternoon.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_153" level="4">
+    <prompt lang="en">A man robbed banks believing lemon juice hid his face from cameras. Which research did this inspire?</prompt>
+    <answer correct="false">The marshmallow test</answer>
+    <answer correct="false">The Stanford prison study</answer>
+    <answer correct="false">The bystander effect studies</answer>
+    <answer correct="true">The Dunning–Kruger study</answer>
+    <explanation lang="en">McArthur Wheeler's 1995 Pittsburgh robberies, with no disguise but lemon juice, led David Dunning to study confidence that outruns skill.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_154" level="4">
+    <prompt lang="en">Which Victorian philosopher named "the fundamental paradox of hedonism" in The Methods of Ethics?</prompt>
+    <answer correct="false">Jeremy Bentham</answer>
+    <answer correct="false">John Stuart Mill</answer>
+    <answer correct="false">Herbert Spencer</answer>
+    <answer correct="true">Henry Sidgwick</answer>
+    <explanation lang="en">Henry Sidgwick (1874) noted that the impulse toward pleasure, if too dominant, defeats its own aim. Mill had made a similar point.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_155" level="4">
+    <prompt lang="en">Who coined the term "anthropic principle" at a 1973 meeting marking Copernicus's 500th birthday?</prompt>
+    <answer correct="false">Stephen Hawking</answer>
+    <answer correct="false">John Barrow</answer>
+    <answer correct="false">Fred Hoyle</answer>
+    <answer correct="true">Brandon Carter</answer>
+    <explanation lang="en">Physicist Brandon Carter meant it as a check on the Copernican idea: our place is not central, but must allow observers.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_156" level="4">
+    <prompt lang="en">In which book did Wittgenstein state the rule-following paradox?</prompt>
+    <answer correct="true">Philosophical Investigations</answer>
+    <answer correct="false">Tractatus Logico-Philosophicus</answer>
+    <answer correct="false">On Certainty</answer>
+    <answer correct="false">The Blue Book</answer>
+    <explanation lang="en">In the Investigations (1953, section 201) he wrote that no action could be fixed by a rule, since any action can be made to fit it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_157" level="4">
+    <prompt lang="en">How did Daniel Bernoulli resolve the St. Petersburg paradox in 1738?</prompt>
+    <answer correct="false">By capping how many times the coin is tossed</answer>
+    <answer correct="true">By letting utility grow ever more slowly</answer>
+    <answer correct="false">By banning infinite games</answer>
+    <answer correct="false">By using a biased coin</answer>
+    <explanation lang="en">With diminishing marginal utility, such as utility growing like the log of wealth, the game's expected utility is finite and small.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_158" level="4">
+    <prompt lang="en">In classical logic, what follows from a contradiction?</prompt>
+    <answer correct="false">Nothing at all</answer>
+    <answer correct="true">Any statement whatsoever</answer>
+    <answer correct="false">Only true statements</answer>
+    <answer correct="false">Only the contradiction itself</answer>
+    <explanation lang="en">By the principle of explosion (ex falso quodlibet), a contradiction implies everything. Paraconsistent logics reject this rule.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_159" level="4">
+    <prompt lang="en">On Putnam's Twin Earth, "water" is XYZ, not H2O. What did he conclude about meaning?</prompt>
+    <answer correct="true">Meanings just ain't in the head</answer>
+    <answer correct="false">Meaning is fixed by use alone</answer>
+    <answer correct="false">Words never have fixed meanings at all</answer>
+    <answer correct="false">Meaning depends only on sound</answer>
+    <explanation lang="en">Twins with identical brains mean different things by "water" because their worlds differ, so meaning depends partly on the environment.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_160" level="4">
+    <prompt lang="en">"You can see the computer age everywhere but in the productivity statistics." Who said it?</prompt>
+    <answer correct="false">Paul Krugman</answer>
+    <answer correct="true">Robert Solow</answer>
+    <answer correct="false">Milton Friedman</answer>
+    <answer correct="false">Alan Greenspan</answer>
+    <explanation lang="en">Nobel economist Robert Solow quipped this in 1987, naming what became known as the productivity paradox of information technology.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_161" level="5">
+    <prompt lang="en">In his 1975 theory of truth, how did Saul Kripke classify the liar sentence?</prompt>
+    <answer correct="true">Ungrounded, with no truth value</answer>
+    <answer correct="false">Both true and false</answer>
+    <answer correct="false">True, but only in a higher language</answer>
+    <answer correct="false">Simply false</answer>
+    <explanation lang="en">Kripke built truth up in stages from facts. The liar never gets a value at the fixed point: it is ungrounded and falls in a gap.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_162" level="5">
+    <prompt lang="en">Graham Priest's dialetheism says what about the liar sentence?</prompt>
+    <answer correct="false">It is meaningless</answer>
+    <answer correct="true">It is both true and false</answer>
+    <answer correct="false">It is neither true nor false</answer>
+    <answer correct="false">It is true in a metalanguage</answer>
+    <explanation lang="en">Dialetheists accept some true contradictions and use a paraconsistent logic so they don't imply everything. Most logicians disagree.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_163" level="5">
+    <prompt lang="en">Yablo's paradox uses an endless list of sentences, each saying what about the ones after it?</prompt>
+    <answer correct="true">All of them are untrue</answer>
+    <answer correct="false">All of them are true</answer>
+    <answer correct="false">The next one is true</answer>
+    <answer correct="false">At least one of them is true</answer>
+    <explanation lang="en">If one is true, all later ones are untrue, which makes the next one true: contradiction. So none is true, but then the first is true.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_164" level="5">
+    <prompt lang="en">Curry's paradox uses a sentence like which of these?</prompt>
+    <answer correct="true">"If this sentence is true, then pigs fly."</answer>
+    <answer correct="false">"This sentence is neither true nor false."</answer>
+    <answer correct="false">"The next sentence is false."</answer>
+    <answer correct="false">"Pigs cannot fly, and this is true."</answer>
+    <explanation lang="en">Assume it is true: then pigs fly. So the "if" sentence holds, so it is true, so pigs fly. Any claim can be "proved" without using negation.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_165" level="5">
+    <prompt lang="en">Quine's paradox gets self-reference without saying "this sentence". What trick does it use?</prompt>
+    <answer correct="false">A sentence printed in two languages at once</answer>
+    <answer correct="false">A list of sentences with no end</answer>
+    <answer correct="true">A phrase put after its own quotation</answer>
+    <answer correct="false">A sentence that rhymes with itself</answer>
+    <explanation lang="en">"Yields falsehood when preceded by its quotation" yields falsehood when preceded by its quotation. The sentence says that it is false.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_166" level="5">
+    <prompt lang="en">Which book of the Bible quotes the Cretan line "Cretans are always liars"?</prompt>
+    <answer correct="true">The Epistle to Titus</answer>
+    <answer correct="false">The Book of Genesis</answer>
+    <answer correct="false">The Gospel of Matthew</answer>
+    <answer correct="false">The Book of Acts</answer>
+    <explanation lang="en">Titus 1:12 cites "one of themselves, a prophet of their own", traditionally taken to be Epimenides, and adds that the testimony is true.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_167" level="5">
+    <prompt lang="en">Which view, defended by Timothy Williamson, says vague words have sharp but unknowable cutoffs?</prompt>
+    <answer correct="true">Epistemicism</answer>
+    <answer correct="false">Supervaluationism</answer>
+    <answer correct="false">Contextualism</answer>
+    <answer correct="false">Nihilism</answer>
+    <explanation lang="en">On this view one grain really does make the difference somewhere, but we can't know where. Williamson defended it in "Vagueness" (1994).</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_168" level="5">
+    <prompt lang="en">Supervaluationism, developed by Kit Fine, counts a vague sentence true when...</prompt>
+    <answer correct="true">It is true on every admissible sharpening</answer>
+    <answer correct="false">Most speakers agree that it is true</answer>
+    <answer correct="false">It is true to at least degree 0.5</answer>
+    <answer correct="false">No one can show it is false</answer>
+    <explanation lang="en">Borderline sentences are true on some sharpenings and false on others, so they lack a value, while "tall or not tall" stays true on all.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_169" level="5">
+    <prompt lang="en">What is "higher-order vagueness"?</prompt>
+    <answer correct="true">Borderline cases of being borderline</answer>
+    <answer correct="false">Vagueness in very large numbers</answer>
+    <answer correct="false">Words that are vague in every language</answer>
+    <answer correct="false">Vagueness that only experts notice</answer>
+    <explanation lang="en">The line between clear cases and borderline cases is itself blurry, so simply adding a "borderline" category does not remove sharp cutoffs.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_170" level="5">
+    <prompt lang="en">How does four-dimensionalism (perdurantism) handle change, as in the ship of Theseus?</prompt>
+    <answer correct="false">Objects never really change</answer>
+    <answer correct="false">Only the planks exist, never ships</answer>
+    <answer correct="true">Objects have temporal parts, like stages</answer>
+    <answer correct="false">Identity is decided by a vote of observers</answer>
+    <explanation lang="en">An object is a worm through spacetime made of temporal parts. Two ships can share early stages, so overlapping stories need not clash.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_171" level="5">
+    <prompt lang="en">What did Parfit call psychological connectedness and continuity, which he said is what matters?</prompt>
+    <answer correct="true">Relation R</answer>
+    <answer correct="false">The soul</answer>
+    <answer correct="false">Bodily continuity</answer>
+    <answer correct="false">Personal essence</answer>
+    <explanation lang="en">Relation R holds through overlapping memories, intentions and character. Parfit said it, not identity, is what matters in survival.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_172" level="5">
+    <prompt lang="en">Thomas Reid's "brave officer" objection to Locke's memory theory turns on which logical point?</prompt>
+    <answer correct="true">Identity is transitive, but memory is not</answer>
+    <answer correct="false">Memory can easily be faked by other people</answer>
+    <answer correct="false">Officers forget battles easily</answer>
+    <answer correct="false">Children cannot remember well</answer>
+    <explanation lang="en">The general recalls the officer, who recalls the flogged boy, but the general forgets the boy, so Locke must say he is and isn't the boy.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_173" level="5">
+    <prompt lang="en">In 1953, what did Quine say is the prisoner's mistake in the unexpected hanging?</prompt>
+    <answer correct="false">He miscounts the days of the week</answer>
+    <answer correct="false">He trusts the judge too little</answer>
+    <answer correct="false">He forgets the hangman may be ill</answer>
+    <answer correct="true">He assumes he knows the decree will hold</answer>
+    <explanation lang="en">Quine said the prisoner had no right to assume he knew the decree would hold; once that is dropped, the backward argument collapses.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_174" level="5">
+    <prompt lang="en">In Newcomb's problem, evidential decision theory tends to favor one box. Which theory favors two?</prompt>
+    <answer correct="true">Causal decision theory</answer>
+    <answer correct="false">Prospect theory</answer>
+    <answer correct="false">Bayesian updating</answer>
+    <answer correct="false">Social choice theory</answer>
+    <explanation lang="en">Causal theory weighs what your act causes; your choice can't change what's already in the box, so take both. The debate is unsettled.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_175" level="5">
+    <prompt lang="en">Frankfurt cases (1969) aim to show that moral responsibility does not require what?</prompt>
+    <answer correct="true">The ability to have done otherwise</answer>
+    <answer correct="false">Knowing what one is doing</answer>
+    <answer correct="false">Acting from reasons that are one's own</answer>
+    <answer correct="false">Being an adult</answer>
+    <explanation lang="en">A hidden device would force the act if the person wavered, but it never steps in. They seem responsible, though they couldn't do otherwise.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_176" level="5">
+    <prompt lang="en">Long before Buridan, which thinker described a man starving between equal food and drink?</prompt>
+    <answer correct="true">Aristotle</answer>
+    <answer correct="false">Plato</answer>
+    <answer correct="false">Epicurus</answer>
+    <answer correct="false">Pythagoras</answer>
+    <explanation lang="en">In On the Heavens, Aristotle mentions a man equally hungry and thirsty, set midway between food and drink, who must stay where he is.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_177" level="5">
+    <prompt lang="en">Leslie Lamport's "Buridan's principle" applies the donkey puzzle to what?</prompt>
+    <answer correct="false">Breaking ties in large voting systems</answer>
+    <answer correct="false">Animal feeding studies</answer>
+    <answer correct="true">Circuits deciding in bounded time</answer>
+    <answer correct="false">Stock market crashes</answer>
+    <explanation lang="en">Lamport argued a discrete choice made from a continuous input can't always be made in bounded time, as in metastable circuits.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_178" level="5">
+    <prompt lang="en">A 2010 meta-analysis of choice-overload studies found what average effect of more options?</prompt>
+    <answer correct="true">Close to zero, with wide variation</answer>
+    <answer correct="false">A large, steady drop in buying</answer>
+    <answer correct="false">A strong and steady rise in happiness</answer>
+    <answer correct="false">Exactly the jam study's effect</answer>
+    <explanation lang="en">Scheibehenne and colleagues found a mean effect near zero across many studies, though overload did appear under some conditions.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_179" level="5">
+    <prompt lang="en">Which principle of rational belief do the preface and lottery paradoxes put under strain?</prompt>
+    <answer correct="true">Closure under conjunction</answer>
+    <answer correct="false">The law of identity</answer>
+    <answer correct="false">Belief in testimony</answer>
+    <answer correct="false">The principle of charity in reading</answer>
+    <explanation lang="en">If you may believe each claim, may you believe them all together? Accepting each yet rejecting the conjunction breaks this closure rule.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_180" level="5">
+    <prompt lang="en">How did Goodman separate projectible predicates like "green" from ones like "grue"?</prompt>
+    <answer correct="false">By their length in letters</answer>
+    <answer correct="false">By how closely they match what nature is like</answer>
+    <answer correct="true">By entrenchment: their history of use</answer>
+    <answer correct="false">By a vote of scientists</answer>
+    <explanation lang="en">Goodman said "green" is projectible because it is entrenched, having been used in many successful past predictions, while "grue" has not.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_181" level="5">
+    <prompt lang="en">Which Roman writer's "Attic Nights" tells the story of Protagoras and Euathlus?</prompt>
+    <answer correct="true">Aulus Gellius</answer>
+    <answer correct="false">Cicero</answer>
+    <answer correct="false">Seneca</answer>
+    <answer correct="false">Pliny the Elder</answer>
+    <explanation lang="en">Aulus Gellius, writing in the 2nd century CE, says the jurors, baffled by both arguments, put off their decision.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_182" level="5">
+    <prompt lang="en">In Thomson's loop variant of the trolley problem, why does diverting the trolley save the five?</prompt>
+    <answer correct="true">The one person's body stops the trolley</answer>
+    <answer correct="false">The loop is longer, so it slows down</answer>
+    <answer correct="false">The five gain enough time to run away safely</answer>
+    <answer correct="false">The side track has a working brake</answer>
+    <explanation lang="en">The side track loops back to the five, so the trolley is stopped only by hitting the one. It asks whether using a death as a means matters.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_183" level="5">
+    <prompt lang="en">What did Joshua Greene's 2001 brain-scan studies of trolley dilemmas report?</prompt>
+    <answer correct="false">Brain activity was the same in all the cases</answer>
+    <answer correct="false">Only the visual cortex responded</answer>
+    <answer correct="true">Footbridge-type cases drew more emotion</answer>
+    <answer correct="false">People decided at random</answer>
+    <explanation lang="en">Up-close, personal harms like pushing engaged emotion-related areas more than impersonal ones like switching. What this means is debated.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_184" level="5">
+    <prompt lang="en">How did Searle answer the systems reply to the Chinese room?</prompt>
+    <answer correct="false">He admitted the room might understand</answer>
+    <answer correct="false">He said that rooms can never think</answer>
+    <answer correct="false">He added a robot body to the room</answer>
+    <answer correct="true">He said memorizing the rules changes nothing</answer>
+    <explanation lang="en">Let the man memorize the rulebook and work in his head: he is now the whole system, Searle said, and he still understands no Chinese.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_185" level="5">
+    <prompt lang="en">What does the "ability hypothesis" of Lewis and Nemirow say Mary gains on seeing red?</prompt>
+    <answer correct="false">A new physical fact about light</answer>
+    <answer correct="false">A new soul</answer>
+    <answer correct="false">Nothing at all</answer>
+    <answer correct="true">New abilities, not new facts</answer>
+    <explanation lang="en">She gains know-how: to imagine, recognize and remember red. Knowing how is not knowing a new fact, so physicalism survives, they argue.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_186" level="5">
+    <prompt lang="en">What later happened to Frank Jackson's own view of the knowledge argument?</prompt>
+    <answer correct="false">He made it even stronger with new cases</answer>
+    <answer correct="false">He turned it into a theory of art</answer>
+    <answer correct="false">He said it proved the soul exists</answer>
+    <answer correct="true">He came to reject it as a physicalist</answer>
+    <explanation lang="en">By the late 1990s Jackson had become a physicalist and argued that the knowledge argument fails, though many others still defend it.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_187" level="5">
+    <prompt lang="en">In a 2011 study, people born blind who gained sight tried to match seen and felt shapes. Result?</prompt>
+    <answer correct="true">They failed at first, then improved fast</answer>
+    <answer correct="false">They matched them perfectly at once</answer>
+    <answer correct="false">They never learned to match them at all</answer>
+    <answer correct="false">They matched only the colors</answer>
+    <explanation lang="en">Held and colleagues tested patients of India's Project Prakash: matching was near chance at first but improved within days.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_188" level="5">
+    <prompt lang="en">What does the paradox of analysis say of a correct analysis like "a bachelor is an unmarried man"?</prompt>
+    <answer correct="false">It can only be tested by surveys</answer>
+    <answer correct="true">It seems trivial: both sides mean the same</answer>
+    <answer correct="false">It works only for scientific terms</answer>
+    <answer correct="false">It must be false in some languages</answer>
+    <explanation lang="en">If both sides mean the same, the analysis tells us nothing new; if not, it is wrong. C. H. Langford named it in 1942, discussing Moore.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_189" level="5">
+    <prompt lang="en">John Leslie's firing squad analogy is used in debates about what?</prompt>
+    <answer correct="false">Capital punishment</answer>
+    <answer correct="false">Military ethics and the laws of war</answer>
+    <answer correct="false">Free will</answer>
+    <answer correct="true">Fine-tuning of the universe</answer>
+    <explanation lang="en">If fifty marksmen all miss, "else I wouldn't be here" is no answer. Leslie said a life-permitting universe likewise calls for explanation.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_190" level="5">
+    <prompt lang="en">In Kripke's puzzle, "quus" gives x + y for small numbers. What does it give otherwise?</prompt>
+    <answer correct="false">The product x times y</answer>
+    <answer correct="true">Always 5</answer>
+    <answer correct="false">Always zero</answer>
+    <answer correct="false">The difference x minus y</answer>
+    <explanation lang="en">Kripke's quus equals plus when both numbers are under 57, and 5 otherwise. Nothing in your past use seems to show you meant plus, not quus.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_191" level="5">
+    <prompt lang="en">What did Kripke's "skeptical solution" to the rule-following paradox appeal to?</prompt>
+    <answer correct="false">Hidden facts stored deep in each brain</answer>
+    <answer correct="true">Agreement in a community of speakers</answer>
+    <answer correct="false">Platonic forms of numbers</answer>
+    <answer correct="false">God's knowledge of our minds</answer>
+    <explanation lang="en">No fact makes you mean plus, Kripke's Wittgenstein says, but talk of meaning is justified by how a community checks one another's use.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_192" level="5">
+    <prompt lang="en">Maurice Allais's 1953 paradox shows people's choices often violate which axiom of expected utility?</prompt>
+    <answer correct="false">Completeness</answer>
+    <answer correct="false">Transitivity</answer>
+    <answer correct="true">Independence</answer>
+    <answer correct="false">Continuity</answer>
+    <explanation lang="en">Many prefer a sure $1M to a gamble with a 1% risk of nothing, yet reverse that preference when a shared chance is removed from both options.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_193" level="5">
+    <prompt lang="en">The Ellsberg paradox (1961) shows that people tend to avoid what?</prompt>
+    <answer correct="false">Risks of losing money</answer>
+    <answer correct="true">Unknown probabilities</answer>
+    <answer correct="false">Small gains</answer>
+    <answer correct="false">Long delays</answer>
+    <explanation lang="en">People prefer betting on an urn with known odds to one with unknown odds, even when it makes their choices inconsistent: ambiguity aversion.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_194" level="5">
+    <prompt lang="en">In Kavka's toxin puzzle, you get $1 million if at midnight you intend to do what tomorrow?</prompt>
+    <answer correct="false">Stay awake all day</answer>
+    <answer correct="false">Give half of the money to charity</answer>
+    <answer correct="true">Drink a toxin that makes you ill</answer>
+    <answer correct="false">Tell no one about the deal</answer>
+    <explanation lang="en">You're paid for the intention alone, so once paid there's no reason to drink. Knowing that, can you sincerely form the intention at all?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_195" level="5">
+    <prompt lang="en">Lewis Carroll's "What the Tortoise Said to Achilles" (1895) shows a regress in what?</prompt>
+    <answer correct="false">Measuring distances</answer>
+    <answer correct="false">Counting all the numbers to infinity</answer>
+    <answer correct="true">Justifying a rule of inference</answer>
+    <answer correct="false">Winning a race</answer>
+    <explanation lang="en">The Tortoise accepts the premises but demands each rule be added as a new premise, forever. Rules of inference can't all be premises.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_196" level="5">
+    <prompt lang="en">Fitch's paradox shows that if every truth is knowable, then what follows?</prompt>
+    <answer correct="false">No truth is ever known</answer>
+    <answer correct="true">Every truth is actually known</answer>
+    <answer correct="false">Only truths of logic can ever be known</answer>
+    <answer correct="false">Knowledge needs a body</answer>
+    <explanation lang="en">Take "p is true but unknown": knowing it would make it false. So if all truths are knowable, no truth is unknown, which seems absurd.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_197" level="5">
+    <prompt lang="en">Who first proposed the doomsday argument, which uses our birth rank to estimate humanity's future?</prompt>
+    <answer correct="false">Nick Bostrom</answer>
+    <answer correct="false">Stephen Hawking</answer>
+    <answer correct="false">Carl Sagan</answer>
+    <answer correct="true">Brandon Carter</answer>
+    <explanation lang="en">Brandon Carter raised it in 1983 and John Leslie spread it: a typical birth rank hints that we are not near the very start. It is disputed.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_198" level="5">
+    <prompt lang="en">Davidson's Swampman, a lightning-made exact copy of him, was used to argue what about thought?</prompt>
+    <answer correct="false">Copies feel no pain</answer>
+    <answer correct="false">Lightning can create living beings from mud</answer>
+    <answer correct="true">Meaning depends on causal history</answer>
+    <answer correct="false">Swamps hold hidden minds</answer>
+    <explanation lang="en">Swampman acts just like Davidson, but lacking a causal past, Davidson said, its words would at first mean nothing and refer to nothing.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_199" level="5">
+    <prompt lang="en">Critics of the Dunning–Kruger effect argue much of the classic pattern can come from what?</prompt>
+    <answer correct="false">Participants lying to look clever</answer>
+    <answer correct="false">Too few people in each test</answer>
+    <answer correct="false">Bugs in the survey software</answer>
+    <answer correct="true">Statistical artifacts</answer>
+    <explanation lang="en">Regression to the mean and a general better-than-average bias can yield a similar plot even from random data. The true size is debated.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_200" level="5">
+    <prompt lang="en">What is the usual Bayesian answer to the raven paradox?</prompt>
+    <answer correct="false">Green apples count against the claim</answer>
+    <answer correct="false">Only observed ravens can count as evidence</answer>
+    <answer correct="true">An apple confirms, but only very slightly</answer>
+    <answer correct="false">Logic must give way to intuition here</answer>
+    <explanation lang="en">Non-black things vastly outnumber ravens, so finding one more non-black non-raven raises the hypothesis's probability only negligibly.</explanation>
+  </question>
+</question-bank>
