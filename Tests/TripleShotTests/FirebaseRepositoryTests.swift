@@ -93,7 +93,7 @@ final class FirebaseRepositoryTests: XCTestCase {
         let argument = TripleShotFirebaseRepository.IllegalArgumentException("Room not found")
         XCTAssertEqual(message(argument), "Room not found")
         XCTAssertEqual(argument.description, "java.lang.IllegalArgumentException: Room not found")
-        // AndroidKit's "not configured" failure has no message, so callers fall back to minik_swish_firebase_error.
+        // AndroidKit's "not configured" failure has no message (the screens show OnlineProblemText's message anyway).
         XCTAssertNil(message(AFirebaseNotConfiguredException()))
     }
 

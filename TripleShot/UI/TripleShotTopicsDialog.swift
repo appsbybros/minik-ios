@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of ui/TripleShotTopicsDialog.kt (Android 69f01a4), statement by statement: the topic chooser of the main menu.
+// Port of ui/TripleShotTopicsDialog.kt (Android 8720cf8), statement by statement: the topic chooser of the main menu.
+// Android 8720cf8 (3be1db6, 8bb700d): a quick second tap on "Topics" no longer opens a second copy under the first
+// (`openPicker`, a OneOpenWindow from oneOpenDialog(): `show` returns while the picker it opened is still showing).
 // A plain android.app.Dialog with a transparent window and a code-built dark gradient panel: title, "Select all" /
 // "Clear all", then one row per picker subject in a ScrollView whose height follows the screen (a tri-state subject
 // box; a subject with several topics in the catalog adds a count, an arrow and a hidden list of topic boxes, even while
@@ -33,8 +35,12 @@ enum TripleShotTopicsDialog {
         init(_ value: T) { self.value = value }
     }
 
+    /** The picker on screen: a quick second tap on "Topics" must not open a second copy under it ([oneOpenDialog]). */
+    private static let openPicker = oneOpenDialog()
+
     static func show(c: AContext, title: String, selected: KLinkedSet<String>, available: [QuestionTopic],
                      apply: @escaping (KLinkedSet<String>) -> Void) {
+        if !openPicker.mayOpen() { return }
         let he = ["he", "iw"].contains(c.resources.configuration.locales[0].language)
         let lang = he ? "he" : "en"
         func tr(_ en: String, _ h: String) -> String { return he ? h : en }
@@ -247,7 +253,8 @@ enum TripleShotTopicsDialog {
         actions.addView(accept, acceptLp)
         body.addView(actions, ALinearLayout.LayoutParams(-1, -2))
         dialog.setContentView(body); dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        dialog.show(); dialog.window?.setLayout(min(dp(540), c.resources.displayMetrics.widthPixels - dp(32)), -2)
+        dialog.show(); openPicker.opened(dialog)
+        dialog.window?.setLayout(min(dp(540), c.resources.displayMetrics.widthPixels - dp(32)), -2)
     }
 
     /** A downward chevron centred in its bounds; turned 180 degrees it points up. */

@@ -1,7 +1,14 @@
 import UIKit
 
-/// Port of `ui/TripleShotHomeFragment.kt` (Android 69f01a4), statement by statement (spec 18 §3.3, §4.3-§4.11,
+/// Port of `ui/TripleShotHomeFragment.kt` (Android 8720cf8), statement by statement (spec 18 §3.3, §4.3-§4.11,
 /// spec 22 §4.5 for the menu sections).
+///
+/// Android 8720cf8: a quick double tap opens each window or screen only once (8bb700d): Information & privacy through
+/// `openInformation` (oneOpenDialog()), the daily journey and its settings page through `startScreenOnce`, which starts
+/// a screen only while no screen it started is still opening or open (until Home's next onResume). Failed room actions
+/// show OnlineProblemText's short message instead of Firebase's text (f18906f), and joining a room says "No internet
+/// connection" at once when offline and gives up waiting after OnlineProblem.ANSWER_TIMEOUT_MS (3c4608f; a late answer
+/// still opens the room, a late failure is not shown).
 ///
 /// The main menu: private player name, topic selection, launches of every mode (free practice, play vs bot, Live rooms,
 /// league), the joiner's Live waiting lobby, information/privacy, entries to the daily journey and its settings page,
@@ -35,8 +42,9 @@ import UIKit
 /// and the scroll column (with its "More below" row) keep out of the taller iOS status bar and the home indicator
 /// (`TripleShotHomeLayout.applySafeArea`); the scenery and the decorations still cover the whole screen, as on Android.
 ///
-/// Skipped: the debug-only paths (none in this file besides the shell's), Cloud practice's activity (unreachable: its
-/// button stays in the removed card and `TripleShotDelivery.enabled` is false in release builds; spec 18 §4.5 / §8.11),
+/// Skipped: the debug-only paths (none in this file besides the shell's), Cloud practice's activity and so its
+/// `startScreenOnce` listener (unreachable: its button stays in the removed card and `TripleShotDelivery.enabled` is
+/// false in release builds; spec 18 §4.5 / §8.11),
 /// and the unused private functions `moveDisclaimerBelowInfoLink`, `directChildUnderRoot`, `chooseBotCharacter` and
 /// `chooseLocalMatchCharacters` (no caller, spec 18 §8.11).
 final class TripleShotHomeFragment: AFragment {
@@ -272,7 +280,7 @@ final class TripleShotHomeFragment: AFragment {
         daily.minHeight = (Float(56) * daily.resources.displayMetrics.density).toInt()
         daily.setOnClickListener { [weak self] _ in
             guard let self else { return }
-            try! self.startActivity(AIntent(self.requireContext(), BasketballJourneyActivity.self))
+            self.startScreenOnce(intent: AIntent(self.requireContext(), BasketballJourneyActivity.self))
         }
         homeRequireView(view, R.id.practiceButton, AView.self).parentGroup!.addView(daily, 0)
         let settings = TripleShotButton()
@@ -281,7 +289,7 @@ final class TripleShotHomeFragment: AFragment {
         settings.minHeight = (Float(52) * settings.resources.displayMetrics.density).toInt()
         settings.setOnClickListener { [weak self] _ in
             guard let self else { return }
-            try! self.startActivity(AIntent(self.requireContext(), BasketballJourneyActivity.self).putExtra("page", "settings"))
+            self.startScreenOnce(intent: AIntent(self.requireContext(), BasketballJourneyActivity.self).putExtra("page", "settings"))
         }
         homeRequireView(view, R.id.homeContent, AViewGroup.self).addView(settings)
         let league = TripleShotButton()
@@ -944,12 +952,33 @@ final class TripleShotHomeFragment: AFragment {
         }
 
         TripleShotOnlineIdentity.choose(c: requireContext()) { name in
+        // Offline, Firebase would wait without answering: say so at once ([OnlineProblemText]).
+        if let it = OnlineProblemText.offline(self.requireContext()) {
+            AToast.makeText(self.requireContext(), it, AToast.LENGTH_LONG).show()
+            return
+        }
         button.isEnabled = false
+        var answered = false
+        let noAnswer = ARunnable {
+            if !answered && self.isAdded {
+                answered = true
+                button.isEnabled = true
+                AToast.makeText(
+                    self.requireContext(),
+                    OnlineProblemText.noAnswer(self.requireContext(), "Join room"),
+                    AToast.LENGTH_LONG
+                ).show()
+            }
+        }
+        button.postDelayed(noAnswer, OnlineProblem.ANSWER_TIMEOUT_MS)
 
         self.firebase.joinRoom(
             codeRaw: code,
             playerName: name
         ) { result in
+            button.removeCallbacks(noAnswer)
+            let late = answered
+            answered = true
             if !self.isAdded { return }
 
             button.isEnabled = true
@@ -964,7 +993,7 @@ final class TripleShotHomeFragment: AFragment {
                 self.showRoomPanel(code: code)
                 self.listenToRoom(code: code)
             case .failure(let error):
-                self.showError(throwable: error)
+                if !late { self.showError(throwable: error) }
             }
         }
         }
@@ -1224,6 +1253,8 @@ final class TripleShotHomeFragment: AFragment {
      * but the Play Console itself will also require a public URL.
      */
     private func showInformationAndPrivacy() {
+        // A quick second tap must not open a second copy under the first ([oneOpenDialog]).
+        if !openInformation.mayOpen() { return }
         let url =
             getString(
                 R.string.minik_swish_privacy_policy_url
@@ -1263,7 +1294,7 @@ final class TripleShotHomeFragment: AFragment {
             }
         }
 
-        builder.show()
+        openInformation.opened(builder.show())
     }
 
     private func currentLanguageCode() -> String {
@@ -1271,15 +1302,13 @@ final class TripleShotHomeFragment: AFragment {
             .language
     }
 
+    /** A short message for the player ([OnlineProblemText]); the technical one goes to the log only. */
     private func showError(
         throwable: Error
     ) {
         AToast.makeText(
             requireContext(),
-            homeThrowableMessage(throwable)
-                ?? getString(
-                    R.string.minik_swish_firebase_error
-                ),
+            OnlineProblemText.message(requireContext(), throwable, "Home room action"),
             AToast.LENGTH_LONG
         ).show()
     }
@@ -1304,6 +1333,36 @@ final class TripleShotHomeFragment: AFragment {
         // `Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q`: always true (AndroidKit models a current Android).
         window.isNavigationBarContrastEnforced =
             false
+    }
+
+    /** Information & privacy on screen. */
+    private let openInformation = oneOpenDialog()
+
+    /** A screen that Home opened in its own activity: open until Home is in front again. */
+    private final class OpenedScreen {
+        var open = true
+    }
+
+    private let openedScreens = OneOpenWindow<OpenedScreen> { $0.open }
+    private var openedScreen: OpenedScreen? = nil
+
+    /**
+     * Starts [intent] unless a screen started from Home is still opening or open (owner's report of 2026-12-02 and the
+     * Home check that followed: a quick double tap opened Daily court journey and Settings twice, so Back seemed to
+     * do nothing).
+     */
+    private func startScreenOnce(intent: AIntent) {
+        if !openedScreens.mayOpen() { return }
+        let screen = OpenedScreen()
+        openedScreen = screen
+        openedScreens.opened(screen)
+        try! startActivity(intent)
+    }
+
+    override func onResume() {
+        super.onResume()
+        openedScreen?.open = false
+        openedScreen = nil
     }
 
     override func onDestroyView() {
@@ -1636,12 +1695,6 @@ private func homeSetBackgroundTintList(_ view: AView, _ tint: AColorStateList?) 
         if background.isStateful { background.setState(view.drawableState) }
         view.invalidate()
     }
-}
-
-/// `Throwable.message` of a repository / Firebase failure (nil when the exception has no message).
-private func homeThrowableMessage(_ error: Error) -> String? {
-    if let exception = error as? AFirebaseException { return exception.message }
-    return (error as? LocalizedError)?.errorDescription
 }
 
 // MARK: - res/layout/fragment_triple_shot_home.xml

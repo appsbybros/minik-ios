@@ -101,9 +101,10 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(AResources.english.untranslated, ["minik_swish_privacy_policy_url"])
         XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "en"), "")
         // Android 2ba5512: + the five My progress game-type labels, the offline / no-answer messages and "Try again";
-        // - minik_swish_court_missing_art_hint.
-        XCTAssertEqual(AResources.hebrew.strings.count, 563)
-        XCTAssertEqual(AResources.english.strings.count, 563)
+        // - minik_swish_court_missing_art_hint. Android 8720cf8: + the four online problem messages
+        // (minik_swish_online_*) and minik_swish_character_picker_pending_hint.
+        XCTAssertEqual(AResources.hebrew.strings.count, 568)
+        XCTAssertEqual(AResources.english.strings.count, 568)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -518,7 +519,7 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "2ba5512")
+        XCTAssertEqual(android["commit"] as? String, "8720cf8")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
         // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures.

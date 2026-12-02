@@ -2,11 +2,13 @@ import Foundation
 import XCTest
 @testable import MinikTripleShot
 
-// ui/WholeText.kt and ui/QuestionScroll.kt (Android 2ba5512) on the AndroidKit TextView and ScrollView. The Android app
-// has no unit test for them (BasketballFeedbackDeviceTest checks them on a device). These pin what whole questions
-// need from the iOS text engine: every line shown (no maxLines, no ellipsis), QuestionTextFit's invisible U+200B
-// break chances used as line breaks, the size stepped down for a long word only as far as needed and never below
-// the minimum, a wrap_content view left at its normal size, and a new question starting the card's scroll at the top.
+// ui/WholeText.kt (Android 8720cf8) and ui/QuestionScroll.kt (Android 2ba5512) on the AndroidKit TextView and
+// ScrollView. The Android app has no unit test for them (BasketballFeedbackDeviceTest checks them on a device). These
+// pin what whole questions need from the iOS text engine: every line shown (no maxLines, no ellipsis), code that gets
+// QuestionTextFit's invisible U+200B break chances only while it is wider than the view (measured again at each new
+// width), those break chances used as line breaks, the size stepped down for a long word only as far as needed and
+// never below the minimum, a wrap_content view left at its normal size, and a new question starting the card's scroll
+// at the top.
 
 private func wholeExactly(_ size: Int) -> Int { AMeasureSpec.makeMeasureSpec(size, AMeasureSpec.EXACTLY) }
 private func wholeUnspecified() -> Int { AMeasureSpec.makeMeasureSpec(0, AMeasureSpec.UNSPECIFIED) }
@@ -34,19 +36,51 @@ final class WholeTextTests: XCTestCase {
         XCTAssertEqual(view.textSize, spPx(13.5), accuracy: 0.5)
     }
 
-    func testQuestionTextGetsTheCodeBreakChances() {
-        let view = ATextView()
+    func testQuestionCodeGetsBreakChancesOnlyWhileItIsWiderThanTheView() {
         let code = "renderer.setPixelRatio(window.devicePixelRatio)"
+        let broken = "renderer.setPixelRatio(\u{200B}window.devicePixelRatio)"
+        let paint = APaint(ATextView().paint)
+        paint.textSize = spPx(15)
+        let whole = paint.measureText(code)
+        let wideWidth = Int(whole * Float(1.1)) + 10
+        let narrowWidth = Int(whole * Float(0.8))
+        // Not laid out yet: nothing is measured, so the code stays whole.
+        let fresh = ATextView()
+        fresh.layoutParams = AViewGroup.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+        WholeText.question(fresh, code, 15)
+        XCTAssertEqual(fresh.text, code)
+        // Wider than the code: no break chance.
+        let roomy = ATextView()
+        roomy.layoutParams = AViewGroup.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+        roomy.text = "x"
+        wholeLayout(roomy, wideWidth)
+        WholeText.question(roomy, code, 15)
+        XCTAssertEqual(roomy.text, code)
+        // Narrower than the code: the one readable place, after "(".
+        let view = ATextView()
+        view.layoutParams = AViewGroup.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+        view.text = "x"
+        wholeLayout(view, narrowWidth)
         WholeText.question(view, code, 15)
-        XCTAssertEqual(view.text, QuestionTextFit.withCodeBreaks(code))
+        XCTAssertEqual(view.text, broken)
         XCTAssertEqual(view.text.replacingOccurrences(of: String(QuestionTextFit.BREAK), with: ""), code)
+        // Shown again at a new width (as the fragments resize a question), it stays a question and is measured again.
+        wholeLayout(view, wideWidth)
+        WholeText.show(view, view.text, 15)
+        XCTAssertEqual(view.text, code)
+        wholeLayout(view, narrowWidth)
+        WholeText.show(view, view.text, 15)
+        XCTAssertEqual(view.text, broken)
+        // Another text through show is not a question: its code gets no break chance.
+        WholeText.show(view, "Why " + code, 15)
+        XCTAssertEqual(view.text, "Why " + code)
     }
 
     func testLinesBreakAtTheInvisibleBreakChances() throws {
         let view = ATextView()
         view.textSize = 16
         view.layoutParams = AViewGroup.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
-        let shown = QuestionTextFit.withCodeBreaks("renderer.setPixelRatio(window.devicePixelRatio)")
+        let shown = QuestionTextFit.withCodeBreaks("renderer.setPixelRatio(window.devicePixelRatio)") { _ in true }
         let widest = QuestionTextFit.unbreakablePieces(shown).map { view.paint.measureText($0) }.max() ?? 0
         let whole = view.paint.measureText(shown.replacingOccurrences(of: String(QuestionTextFit.BREAK), with: ""))
         let width = Int(widest.rounded(.up)) + 6

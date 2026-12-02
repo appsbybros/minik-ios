@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of ui/TripleShotCharacterPickerDialog.kt (TripleShotGame 2ba5512), spec 19 sections 4.2, 4.5, 4.6.2 and 8.
+// Port of ui/TripleShotCharacterPickerDialog.kt (TripleShotGame 8720cf8), spec 19 sections 4.2, 4.5, 4.6.2 and 8.
+// Android 8720cf8: a quick second tap no longer opens a second picker under the first (8bb700d, `openPicker`, a
+// OneOpenWindow from oneOpenDialog()), and the hint adds the sentence about characters still waiting for their
+// animation pack only while a listed character cannot be chosen (a037d16, CharacterPickerHint).
 // Android 2ba5512: each portrait card shows the whole name (WholeText 13.5sp, down to 11sp; "Mia Essence Skies" takes
 // two lines, so the cards are 168dp tall in a 186dp strip).
 //
@@ -45,6 +48,8 @@ enum TripleShotCharacterPickerDialog {
         onSelected: @escaping (TripleShotCharacterProfile) -> Void
     ) {
         if !fragment.isAdded || profiles.isEmpty { return }
+        // A quick second tap on the button that opens it must not open a second copy under it.
+        if !openPicker.mayOpen() { return }
 
         let context = fragment.requireContext()
         let density = context.resources.displayMetrics.density
@@ -66,7 +71,11 @@ enum TripleShotCharacterPickerDialog {
         )
 
         let hint = ATextView()
-        hint.text = fragment.getString(R.string.minik_swish_character_picker_hint)
+        // The sentence about missing animation packs only while a listed character really lacks its pack.
+        hint.text = CharacterPickerHint.mentionsPendingCharacters(selectable: profiles.map(canSelect))
+            ? fragment.getString(R.string.minik_swish_character_picker_hint) + " " +
+                fragment.getString(R.string.minik_swish_character_picker_pending_hint)
+            : fragment.getString(R.string.minik_swish_character_picker_hint)
         hint.textSize = 15
         hint.setTextColor(AColor.parseColor("#3A264C"))
         hint.setPadding(0, 0, 0, dp(value: 10))
@@ -316,7 +325,11 @@ enum TripleShotCharacterPickerDialog {
         }
 
         dialog.show()
+        openPicker.opened(dialog)
     }
+
+    /** The picker on screen ([oneOpenDialog]). */
+    private static let openPicker = oneOpenDialog()
 
     /// iOS memory only: drops the click listeners of a dismissed dialog's view tree (see the file header).
     private static func releaseClickListeners(view: AView) {

@@ -1,9 +1,12 @@
 import Foundation
 import UIKit
 
-// Port of view/TripleShotCourtView.kt (TripleShotGame 2ba5512; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
-// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-2774 at 2ba5512 (1-2751 at 69f01a4, 1-2745 at
-// 8cbb29e) (spec 08-court1).
+// Port of view/TripleShotCourtView.kt (TripleShotGame 8720cf8; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
+// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-2778 at 8720cf8 (1-2774 at 2ba5512, 1-2751 at
+// 69f01a4, 1-2745 at 8cbb29e) (spec 08-court1).
+// 8720cf8 (36bb507): a tilt or an aim that is not a finite number is no tilt (DeviceTilt.finiteOr in
+// moveHorseHumanByDevice, setFineAim and setPullBack), and moveHumanFreeBy never moves the player to a position that
+// is not a number (it returns for a non-finite dx / dy or bounded move).
 // 69f01a4: every shot step plays its rim / glass / net contacts (playShotContactSounds, part 3) and the loose ball
 // plays the contacts of each advance (playBallContact, TripleShotWorldHostView).
 // 2ba5512 (ac5edd6, 856864a): the 1-on-1 world ball is dribbled with one hand, each bounce starts and ends in that hand
@@ -1436,8 +1439,9 @@ final class TripleShotCourtView: TripleShotWorldHostView {
     func moveHorseHumanByDevice(horizontal: Float, vertical: Float) {
         if !horseFreeMoveEnabled || width <= 0 || height <= 0 { return }
 
-        let x = horizontal.coerceIn(-1, 1)
-        let y = vertical.coerceIn(-1, 1)
+        // A tilt that is not a number is no tilt (abs(NaN) < 0.01 is false, and NaN once hid the player for a game).
+        let x = DeviceTilt.finiteOr(horizontal, 0).coerceIn(-1, 1)
+        let y = DeviceTilt.finiteOr(vertical, 0).coerceIn(-1, 1)
         if abs(x) < 0.01 && abs(y) < 0.01 { return }
 
         moveHumanFreeBy(
@@ -1550,6 +1554,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
     /// GPU-aware drag (spec 08 section 7.5). No guard: the callers guard.
     func moveHumanFreeBy(dx: Float, dy: Float) {
         if oneOnOneEnabled && ASystem.nanoTime() < humanRecoveryUntil { return }
+        if !dx.isFinite || !dy.isFinite { return }
         playerMoveAnimator?.cancel()
         cancelHumanIdleDribble()
 
@@ -1584,6 +1589,8 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         let ty = clampHorseFreeY(x: tx, y: playerFootY + logicalDy)
         let bounded = limitedGroundMove(x: playerX, y: playerFootY, tx: tx, ty: ty,
                                         limit: OneOnOneShotPlan.runSpeedCapMps(speedRating: oneOnOneHumanSpeedRating) * dt)
+        // The player's position is never replaced by something that is not a number.
+        if !bounded.x.isFinite || !bounded.y.isFinite { return }
         if oneOnOneEnabled {
             sampleOneOnOneHumanRunVelocity(from: worldGround(x: playerX, y: playerFootY),
                                            to: worldGround(x: bounded.x, y: bounded.y), dt: dt)
@@ -2025,12 +2032,12 @@ final class TripleShotCourtView: TripleShotWorldHostView {
     }
 
     func setFineAim(normalized: Float) {
-        fineAim = normalized.coerceIn(-1.30, 1.30)
+        fineAim = DeviceTilt.finiteOr(normalized, 0).coerceIn(-1.30, 1.30)
         invalidate()
     }
 
     func setPullBack(normalized: Float) {
-        pullBack = normalized.coerceIn(0, 1.20)
+        pullBack = DeviceTilt.finiteOr(normalized, 0).coerceIn(0, 1.20)
         if oneOnOneEnabled && pullBack >= Self.ONE_ON_ONE_CONTEST_TRIGGER_PULL {
             maybeStartOneOnOneBotContest()
         }

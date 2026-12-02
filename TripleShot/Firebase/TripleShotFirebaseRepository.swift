@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame 2ba5512), spec 05.
+// Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame 8720cf8), spec 05. Android 8720cf8 (f18906f): the
+// room checks of joinRoom fail with the shared texts OnlineProblem.ROOM_NOT_FOUND / ROOM_STARTED / ROOM_FULL (the same
+// English messages as before), which OnlineProblem recognises as a room problem.
 // Android 2ba5512 adds `warmUp` (companion): Firebase Auth and the Realtime Database are loaded once on a background
 // thread when the app opens, so the first repository, created at the first answer of a match, no longer freezes the
 // screen. PORT (iOS): the warm-up runs AFirebaseApp.kitWarmUp (AKitAdditionsUI.swift) on the main queue right after
@@ -21,8 +23,8 @@ import Foundation
 // - The literal exceptions (IllegalStateException / IllegalArgumentException with Android's English texts) are the
 //   nested AFirebaseException subclasses below, so `(error as? AFirebaseException)?.message` (also
 //   LocalizedError.errorDescription) is Throwable.getMessage() for every failure; it is nil only for AndroidKit's
-//   AFirebaseNotConfiguredException (iOS without a usable GoogleService-Info.plist), where the callers'
-//   `message ?: getString(R.string.minik_swish_firebase_error)` shows the app's own text.
+//   AFirebaseNotConfiguredException (iOS without a usable GoogleService-Info.plist). Since Android 8720cf8 the screens
+//   show OnlineProblemText's short message for every failure (that one included) and log the technical text.
 // - `Set<QuestionCategory>` parameters accept any sequence of topics and keep Kotlin Set semantics (KLinkedSet).
 // - The pure parts of a few methods (payload maps, snapshot parsing, rank count, the transaction handlers) are
 //   separate members so Tests/TripleShotTests/FirebaseRepositoryTests.swift can check them; the statements, their
@@ -268,16 +270,16 @@ final class TripleShotFirebaseRepository {
             room.get().addOnSuccessListener { snapshot in
                 let meta = snapshot.child("meta").getValue(RoomMeta.self)
                 if meta == nil || meta!.hostUid.kotlinIsBlank {
-                    callback(.failure(IllegalArgumentException("Room not found")))
+                    callback(.failure(IllegalArgumentException(OnlineProblem.ROOM_NOT_FOUND)))
                     return
                 }
                 if meta!.status != "WAITING" {
-                    callback(.failure(IllegalStateException("Room already started")))
+                    callback(.failure(IllegalStateException(OnlineProblem.ROOM_STARTED)))
                     return
                 }
                 let playersCount = snapshot.child("players").childrenCount
                 if playersCount >= 4 && !snapshot.child("players").child(uid).exists() {
-                    callback(.failure(IllegalStateException("Room is full")))
+                    callback(.failure(IllegalStateException(OnlineProblem.ROOM_FULL)))
                     return
                 }
                 room.child("players").child(uid).setValue(self.playerMap(uid: uid, name: playerName))

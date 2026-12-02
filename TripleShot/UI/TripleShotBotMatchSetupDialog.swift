@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame 2ba5512), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame 8720cf8), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Android 8720cf8 (8bb700d): a quick second tap on "Play a bot" no longer opens a second setup window under the first
+// (`openSetup`, a OneOpenWindow from oneOpenDialog()).
 // Android 2ba5512: the "missing court art" hint under the court buttons is gone (every court has its art); the
 // character tiles of the team pickers show the whole name (WholeText 10sp, down to 8.5sp; two lines fit: tiles 104dp
 // tall in a 112dp row).
@@ -248,6 +250,8 @@ enum TripleShotBotMatchSetupDialog {
         onStart: @escaping (Selection) -> Void
     ) {
         if !fragment.isAdded || humanProfiles.isEmpty || botProfiles.isEmpty { return }
+        // A quick second tap on "Play a bot" must not open a second copy under it.
+        if !openSetup.mayOpen() { return }
 
         let context = fragment.requireContext()
         let density = context.resources.displayMetrics.density
@@ -938,7 +942,11 @@ enum TripleShotBotMatchSetupDialog {
             }
         }
         dialog.show()
+        openSetup.opened(dialog)
     }
+
+    /** The setup window on screen ([oneOpenDialog]). */
+    private static let openSetup = oneOpenDialog()
 
     /// Kotlin `object : DefaultLifecycleObserver { override fun onDestroy(owner) { dialog.dismiss() } }` (713-715):
     /// the Home view going away closes the dialog. The dialog is held weakly (its activity holds it while shown).

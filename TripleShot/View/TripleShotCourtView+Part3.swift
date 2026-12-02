@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotCourtView.kt (Android 2ba5512), lines 5767-8386 (5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
+// Port of view/TripleShotCourtView.kt (Android 8720cf8, unchanged here since 2ba5512), lines 5771-8390 (5767-8386 at
+// 2ba5512, 5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
 // the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's). 2ba5512 (856864a): getting the shared ball
 // starts that player's bounce in the hand (humanBallSinceMs / botBallSinceMs), the 1-on-1 idle dribble keeps its hand
 // and a person standing with a live 1-on-1 dribble shows a stationary dribble. 69f01a4 (a3f8ec2) adds playShotContactSounds (Kotlin 7448-7465,

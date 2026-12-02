@@ -1,7 +1,7 @@
 // TripleShotCourtView+Part2.swift
 //
-// Port of android view/TripleShotCourtView.kt (Android 2ba5512) lines 2775-5766 (2752-5740 at 69f01a4, 2746-5725 at
-// 8cbb29e; the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's) (spec 09-court2). 2ba5512
+// Port of android view/TripleShotCourtView.kt (Android 8720cf8, unchanged here since 2ba5512) lines 2779-5770
+// (2775-5766 at 2ba5512, 2752-5740 at 69f01a4, 2746-5725 at 8cbb29e; the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's) (spec 09-court2). 2ba5512
 // (856864a): a crossover and a spin start the person's hand switch through the floor (humanSwitchHands). 69f01a4 (a3f8ec2, 7dcf388): the dunk's
 // net swish and rim sounds, a loose ball that moves with ReboundPhysics against the solid 1-on-1 basket, and a bot that
 // runs to where the ball will first be low enough to take (TripleShotLooseBall.interceptPoint). The local 1v1

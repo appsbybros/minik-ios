@@ -1,23 +1,25 @@
 import Foundation
 
-/// Port of `ui/TripleShotLeaderboardFragment.kt` (Android f5bc7f9), statement by statement (spec 25 §4.2,
+/// Port of `ui/TripleShotLeaderboardFragment.kt` (Android 8720cf8), statement by statement (spec 25 §4.2,
 /// §7.2; repository spec 05 §4.11), plus `res/layout/fragment_triple_shot_leaderboard.xml` built in code
 /// (`TripleShotLeaderboardLayout`, registered for `R.layout.fragment_triple_shot_leaderboard`).
 ///
-/// The global top 20 by best score (tab 0) or by best shooting streak (tab 1). The tab labels and the connection toast
-/// follow the device language (Hebrew for he/iw, else English), as on Android; the empty text, the back text and the
-/// load-error fallback are string resources (minik_swish_leaderboard_empty, minik_swish_progress_back,
-/// minik_swish_leaderboard_load_error). A response is used only while the view that asked for it is still the
-/// fragment's view; otherwise, as on Android, the last response to arrive wins with its own captured mode, and a
-/// failed load keeps the old rows under the "no results" text.
+/// The global top 20 by best score (tab 0) or by best shooting streak (tab 1). The tab labels follow the device
+/// language (Hebrew for he/iw, else English), as on Android; the empty text and the back text are string resources
+/// (minik_swish_leaderboard_empty, minik_swish_progress_back). Android 8720cf8: a problem is shown in place of the list
+/// (`showProblem`: the leaderboardEmpty text) as OnlineProblemText's short message, never Firebase's own text
+/// (f18906f); offline the screen says so at once instead of turning the spinner forever, and a sign-in or a load that
+/// gets no answer within OnlineProblem.ANSWER_TIMEOUT_MS says so too (3c4608f). Each attempt has its `loadSerial`: a
+/// response, or the "no answer" check, is used only while its attempt is the latest and the view that asked for it is
+/// still the fragment's view; a failed load keeps the old rows under the message.
 ///
 /// Swift notes: argument labels are the Kotlin parameter names (DESIGN 2.1); units are Android pixels (DESIGN 2.5).
-/// The tab listener, the back button and the Firebase callbacks capture `self` weakly and re-check the fragment's view
-/// like the Kotlin lambdas. `error.message` is the AndroidKit Throwable message (`AFirebaseException.message`).
+/// The tab listener, the back button and callback, the "no answer" check and the Firebase callbacks capture `self`
+/// weakly and re-check the fragment's view like the Kotlin lambdas.
 ///
-/// Back: Android registers no OnBackPressedCallback here (system Back sends the app to the background, spec 25 §8.5,
-/// a quirk the spec says not to port); iOS has no system Back, so the screen's own X (`leaderboardBackButton`,
-/// converted by TripleShotControls) is the exit, as on Android. No iOS-only control is added.
+/// Back (Android 39c407d): Android's Back goes Home, as from My progress and the league (an OnBackPressedCallback on
+/// the view's lifecycle, kept here); iOS has no system Back, so the screen's own X (`leaderboardBackButton`, converted
+/// by TripleShotControls) is the exit, as on Android. No iOS-only control is added.
 ///
 /// Insets: as on Android, `applyGameplayInsets` pads the whole layout root by the system-bar and display-cutout insets
 /// (white status-bar icons, then light ones: the Kotlin sets isAppearanceLightStatusBars = true right after).
@@ -86,39 +88,75 @@ final class TripleShotLeaderboardFragment: AFragment {
             .setOnClickListener { [weak self] _ in
                 (self?.parentFragment as? TripleShotHostFragment)?.backToHome()
             }
+        // Android's Back goes Home too, as from My progress and the league (it used to close the app).
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            AOnBackPressedCallback(true) { [weak self] _ in
+                (self?.parentFragment as? TripleShotHostFragment)?.backToHome()
+            }
+        )
 
+        // Offline, Firebase would wait without answering and the spinner would turn forever ([OnlineProblemText]).
+        if let it = OnlineProblemText.offline(requireContext()) {
+            showProblem(message: it)
+            return
+        }
+        progress.visibility = AView.VISIBLE
+        loadSerial += 1
+        let serial = loadSerial
+        watchForNoAnswer(serial: serial, action: "Leaderboard sign-in")
         firebase.ensureAnonymousAuth { [weak self] result in
-            guard let self, self.view === view else { return }
+            guard let self, self.view === view, serial == self.loadSerial else { return }
             switch result {
             case .success:
                 load(mode: TripleShotLeaderboardAdapter.SortMode.SCORE)
-            case .failure:
-                progress.visibility = AView.GONE
-                empty.visibility = AView.VISIBLE
-                AToast.makeText(requireContext(), he ? "לא ניתן להתחבר כרגע. נסו שוב מאוחר יותר." : "Could not connect. Please try again later.", AToast.LENGTH_LONG).show()
+            case .failure(let error):
+                showProblem(message: OnlineProblemText.message(requireContext(), error, "Leaderboard sign-in"))
             }
         }
     }
 
+    /** Counts load attempts, so that a "no answer" or a late answer from an earlier one changes nothing. */
+    private var loadSerial = 0
+
+    /** The problem's short message in place of the list (never Firebase's own text, which goes to the log). */
+    private func showProblem(message: String) {
+        progress.visibility = AView.GONE
+        empty.text = message
+        empty.visibility = AView.VISIBLE
+    }
+
+    private func watchForNoAnswer(serial: Int, action: String) {
+        view?.postDelayed({ [weak self] in
+            guard let self else { return }
+            if isAdded && serial == loadSerial && progress.visibility == AView.VISIBLE {
+                showProblem(message: OnlineProblemText.noAnswer(requireContext(), action))
+            }
+        }, OnlineProblem.ANSWER_TIMEOUT_MS)
+    }
+
     private func load(mode: TripleShotLeaderboardAdapter.SortMode) {
+        if let it = OnlineProblemText.offline(requireContext()) {
+            showProblem(message: it)
+            return
+        }
         progress.visibility = AView.VISIBLE
         empty.visibility = AView.GONE
+        loadSerial += 1
+        let serial = loadSerial
+        watchForNoAnswer(serial: serial, action: "Leaderboard")
         let activeView = view
         let consume: (Result<[LeaderboardEntry], Error>) -> Void = { [weak self] result in
             guard let self else { return }
-            if isAdded && view === activeView {
+            if isAdded && view === activeView && serial == loadSerial {
                 progress.visibility = AView.GONE
                 switch result {
                 case .success(let items):
                     adapter.submit(newItems: items, mode: mode)
+                    empty.setText(res: R.string.minik_swish_leaderboard_empty)
                     empty.visibility = items.isEmpty ? AView.VISIBLE : AView.GONE
                 case .failure(let error):
-                    empty.visibility = AView.VISIBLE
-                    AToast.makeText(
-                        requireContext(),
-                        leaderboardThrowableMessage(error) ?? getString(R.string.minik_swish_leaderboard_load_error),
-                        AToast.LENGTH_LONG
-                    ).show()
+                    showProblem(message: OnlineProblemText.message(requireContext(), error, "Leaderboard"))
                 }
             }
         }
@@ -136,14 +174,6 @@ final class TripleShotLeaderboardFragment: AFragment {
         let found: T? = root.findViewById(id)
         return found!
     }
-}
-
-/// Kotlin `error.message` of a repository / Firebase failure: AndroidKit's Throwable is AFirebaseException (nil
-/// message only for an unconfigured Firebase); any other error gives its LocalizedError description, like
-/// TripleShotHomeFragment's helper.
-private func leaderboardThrowableMessage(_ error: Error) -> String? {
-    if let exception = error as? AFirebaseException { return exception.message }
-    return (error as? LocalizedError)?.errorDescription
 }
 
 // MARK: - res/layout/fragment_triple_shot_leaderboard.xml

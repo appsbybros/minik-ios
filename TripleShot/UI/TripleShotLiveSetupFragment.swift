@@ -1,8 +1,9 @@
 import Foundation
 
-/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android f5bc7f9), statement by statement (spec 19 §4.3 and
+/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android 8720cf8), statement by statement (spec 19 §4.3 and
 /// §4.6.3, room calls spec 05 §4.6), plus `res/layout/fragment_triple_shot_live_setup.xml` built in code
-/// (`TripleShotLiveSetupLayout`, registered for `R.layout.fragment_triple_shot_live_setup`).
+/// (`TripleShotLiveSetupLayout`, registered for `R.layout.fragment_triple_shot_live_setup`). Android 8720cf8
+/// (f18906f): a failed room action shows OnlineProblemText's short message, never Firebase's own text.
 ///
 /// Image-first LIVE room creation screen. The screen owns the complete host flow: mode selection, character
 /// selection, room creation, lobby state and starting the match. Placeholder portraits are deliberately isolated
@@ -16,8 +17,7 @@ import Foundation
 ///
 /// Swift notes: argument labels are the Kotlin parameter names (DESIGN 2.1); units are Android pixels (DESIGN 2.5).
 /// Closures kept by views, the back dispatcher and Firebase capture `self` weakly and re-check `isAdded` like the
-/// Kotlin lambdas (a released fragment behaves as a not-added one). `throwable.message` is the AndroidKit Throwable
-/// message (`AFirebaseException.message`, nil for an unconfigured Firebase, which shows `minik_swish_firebase_error`).
+/// Kotlin lambdas (a released fragment behaves as a not-added one).
 /// The Kotlin-private `playerName`, `selection`, `placeholderDrawable` and `overall` are internal so the
 /// parity tests can check them.
 ///
@@ -478,10 +478,11 @@ final class TripleShotLiveSetupFragment: AFragment {
         return sum / 9
     }
 
+    /** A short message for the player ([OnlineProblemText]); the technical one goes to the log only. */
     private func showError(throwable: Error) {
         AToast.makeText(
             requireContext(),
-            liveSetupThrowableMessage(throwable) ?? getString(R.string.minik_swish_firebase_error),
+            OnlineProblemText.message(requireContext(), throwable, "Live setup"),
             AToast.LENGTH_LONG
         ).show()
     }
@@ -535,14 +536,6 @@ final class TripleShotLiveSetupFragment: AFragment {
         fragment.arguments = arguments
         return fragment
     }
-}
-
-/// Kotlin `throwable.message` of a repository / Firebase failure: AndroidKit's Throwable is AFirebaseException (nil
-/// message only for an unconfigured Firebase); any other error gives its LocalizedError description, like
-/// TripleShotHomeFragment's helper.
-private func liveSetupThrowableMessage(_ throwable: Error) -> String? {
-    if let exception = throwable as? AFirebaseException { return exception.message }
-    return (throwable as? LocalizedError)?.errorDescription
 }
 
 // MARK: - res/layout/fragment_triple_shot_live_setup.xml

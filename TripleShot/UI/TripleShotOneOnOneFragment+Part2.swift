@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 2ba5512), part 2 of 2: lines 1634-3358 (spec 16-one2).
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 8720cf8), part 2 of 2: lines 1634-3359 (1634-3358 at 2ba5512)
+// (spec 16-one2). Android 8720cf8 (36bb507): a pull-back that is not a finite number is no pull-back
+// (DeviceTilt.finiteOr in onPullBackChanged), and onMovementChanged ignores a tilt that is not a finite number.
 //
 // An extension of the class declared in TripleShotOneOnOneFragment.swift (DESIGN 2.9 / 2.10): methods, the static
 // companion constants and newInstance only; every stored property and every `override` lives in part 1. Kotlin
@@ -137,7 +139,7 @@ extension TripleShotOneOnOneFragment {
 
     func onPullBackChanged(normalizedPullBack: Float, armed: Bool) {
         if !aiming || shotInProgress || ended { return }
-        let pull = normalizedPullBack.coerceIn(0, 1.20)
+        let pull = DeviceTilt.finiteOr(normalizedPullBack, 0).coerceIn(0, 1.20)
         peakPullBackDuringAim = kmax(peakPullBackDuringAim, pull)
         courtView.setPullBack(normalized: pull)
 
@@ -290,6 +292,7 @@ extension TripleShotOneOnOneFragment {
 
     func onMovementChanged(horizontal: Float, vertical: Float) {
         if controlMode != ControlMode.ROTATE || !isAdded || ended { return }
+        if !horizontal.isFinite || !vertical.isFinite { return }
         if possessionQuestionActive || checkTransitionActive || aiming || shotInProgress { return }
 
         let now = ASystem.nanoTime()

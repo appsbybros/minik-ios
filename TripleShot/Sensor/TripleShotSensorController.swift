@@ -1,6 +1,11 @@
 import Foundation
 
-// Port of sensor/TripleShotSensorController.kt (Android snapshot dd722e5), statement by statement (spec 20).
+// Port of sensor/TripleShotSensorController.kt (Android 8720cf8; unchanged from snapshot dd722e5 up to 2ba5512),
+// statement by statement (spec 20). Android 8720cf8 (36bb507, 7f44fd6): the rotation event's angles come from
+// game/DeviceTilt (DeviceTilt.swift) instead of SensorManager.getRotationMatrixFromVector + getOrientation (NaN with
+// the phone upright), angle differences, movement axes and the aim go through DeviceTilt's NaN-safe helpers (the
+// private movementAxis / normalizeDeg are gone), a gyroscope event without a finite first value is skipped, and DEBUG
+// builds log the quaternion and angles twice a second (TRIPLE_TILT, ALog writes in DEBUG builds only).
 // Android platform pieces map to AndroidKit: SensorManager → ASensorManager.shared (CoreMotion device motion:
 // game rotation vector + calibrated gyroscope at SENSOR_DELAY_GAME = 50 Hz, main thread), MotionEvent → AMotionEvent
 // (court pixels), VelocityTracker → AVelocityTracker (LSQ2), System.currentTimeMillis() → ASystem.currentTimeMillis()
@@ -65,9 +70,6 @@ final class TripleShotSensorController: ASensorEventListener {
     private let rotationSensor: ASensor?
 
     private let gyro: ASensor?
-
-    private var matrix = [Float](repeating: 0, count: 9)
-    private var orientation = [Float](repeating: 0, count: 3)
 
     private var baseRollDeg = Float.nan
     private var basePitchDeg = Float.nan
@@ -444,18 +446,17 @@ final class TripleShotSensorController: ASensorEventListener {
     }
 
     private func handleRotation(_ event: ASensorEvent) {
-        ASensorManager.getRotationMatrixFromVector(&matrix, event.values)
-        ASensorManager.getOrientation(matrix, &orientation)
-
-        let roll =
-            mathToDegrees(orientation[2].toDouble()).toFloat()
-        let pitch =
-            mathToDegrees(orientation[1].toDouble()).toFloat()
+        // Not SensorManager.getOrientation: held exactly upright it gave NaN, and a roll that jumps by 180 degrees
+        // (see DeviceTilt). An event that is not a usable rotation is skipped and the last angles stay.
+        guard let angles = DeviceTilt.fromRotationVector(event.values) else { return }
+        let roll = angles.rollDeg
+        let pitch = angles.pitchDeg
+        if TripleShotSensorController.debugBuild { logTilt(event.values, roll, pitch) }
 
         handleRotation(rollDeg: roll, pitchDeg: pitch)
     }
 
-    /// The rest of Kotlin handleRotation (L429-537), from the device roll and pitch in degrees. Internal so tests can
+    /// The rest of Kotlin handleRotation (L426-534), from the device roll and pitch in degrees. Internal so tests can
     /// feed exact angles.
     func handleRotation(rollDeg roll: Float, pitchDeg pitch: Float) {
         if baseRollDeg.isNaN || basePitchDeg.isNaN {
@@ -472,13 +473,17 @@ final class TripleShotSensorController: ASensorEventListener {
             return
         }
 
-        currentRollDeg = normalizeDeg(roll - baseRollDeg)
-        currentPitchDeg = normalizeDeg(pitch - basePitchDeg)
+        currentRollDeg = DeviceTilt.differenceDeg(roll, baseRollDeg)
+        currentPitchDeg = DeviceTilt.differenceDeg(pitch, basePitchDeg)
 
         if movementEnabled {
             listener?.onMovementChanged(
-                horizontal: movementAxis(currentRollDeg / TripleShotSensorController.MOVE_FULL_SCALE_DEG),
-                vertical: movementAxis(currentPitchDeg / TripleShotSensorController.MOVE_FULL_SCALE_DEG)
+                horizontal: DeviceTilt.movementAxis(
+                    currentRollDeg / TripleShotSensorController.MOVE_FULL_SCALE_DEG, TripleShotSensorController.MOVE_DEAD_ZONE
+                ),
+                vertical: DeviceTilt.movementAxis(
+                    currentPitchDeg / TripleShotSensorController.MOVE_FULL_SCALE_DEG, TripleShotSensorController.MOVE_DEAD_ZONE
+                )
             )
             return
         }
@@ -580,7 +585,9 @@ final class TripleShotSensorController: ASensorEventListener {
         let now = ASystem.currentTimeMillis()
 
         // Rotation around the device X axis corresponds to the forward/back shooting motion.
-        let pitchRate = abs(event.values[0])
+        guard let firstValue = event.values.getOrNull(0) else { return }
+        let pitchRate = abs(firstValue)
+        if !pitchRate.isFinite { return }
 
         switch phase {
         case ShotPhase.ARMED:
@@ -678,7 +685,7 @@ final class TripleShotSensorController: ASensorEventListener {
     }
 
     private func combinedAim() -> Float {
-        return (sensorAim + touchAimOffset)
+        return DeviceTilt.finiteOr(sensorAim + touchAimOffset, 0)
             .coerceIn(-TripleShotSensorController.MAX_AIM, TripleShotSensorController.MAX_AIM)
     }
 
@@ -717,6 +724,32 @@ final class TripleShotSensorController: ASensorEventListener {
         sensorAim = 0
     }
 
+    private var lastTiltLogMs: Int64 = 0
+
+    /// `BuildConfig.DEBUG`: the Swift DEBUG build flag.
+    private static var debugBuild: Bool {
+        #if DEBUG
+        return true
+        #else
+        return false
+        #endif
+    }
+
+    /** Debug builds, twice a second: the raw quaternion and the angles made from it (TRIPLE_TILT), for QA. */
+    private func logTilt(_ values: [Float], _ roll: Float, _ pitch: Float) {
+        let now = ASystemClock.uptimeMillis()
+        if now - lastTiltLogMs < 500 { return }
+        lastTiltLogMs = now
+        let quaternion = values.prefix(4).map { AFormat.format(ALocale.US, "%.4f", $0) }.joined(separator: ",")
+        ALog.i(
+            "TRIPLE_TILT",
+            "q=\(quaternion) " +
+                "roll=\(AFormat.format(ALocale.US, "%.1f", roll)) pitch=\(AFormat.format(ALocale.US, "%.1f", pitch)) " +
+                "base=\(AFormat.format(ALocale.US, "%.1f", baseRollDeg)),\(AFormat.format(ALocale.US, "%.1f", basePitchDeg)) " +
+                "move=\(movementEnabled) shot=\(shotEnabled)"
+        )
+    }
+
     private func recycleVelocityTracker() {
         velocityTracker?.recycle()
         velocityTracker = nil
@@ -726,25 +759,6 @@ final class TripleShotSensorController: ASensorEventListener {
         _ sensor: ASensor?,
         _ accuracy: Int
     ) {}
-
-    private func movementAxis(_ raw: Float) -> Float {
-        let clamped = raw.coerceIn(-1, 1)
-        let magnitude = abs(clamped)
-        if magnitude <= TripleShotSensorController.MOVE_DEAD_ZONE { return 0 }
-
-        let scaled =
-            ((magnitude - TripleShotSensorController.MOVE_DEAD_ZONE) / (1 - TripleShotSensorController.MOVE_DEAD_ZONE))
-                .coerceIn(0, 1)
-
-        return scaled * clamped.ksign
-    }
-
-    private func normalizeDeg(_ value: Float) -> Float {
-        var v = value
-        while v > 180 { v -= 360 }
-        while v < -180 { v += 360 }
-        return v
-    }
 
     // companion object
     private static let MAX_AIM: Float = 1.30
