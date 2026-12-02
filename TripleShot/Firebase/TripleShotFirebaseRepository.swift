@@ -3,10 +3,10 @@ import Foundation
 // Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame 2ba5512), spec 05.
 // Android 2ba5512 adds `warmUp` (companion): Firebase Auth and the Realtime Database are loaded once on a background
 // thread when the app opens, so the first repository, created at the first answer of a match, no longer freezes the
-// screen. On iOS the thread warms the SDK through AFirebaseApp.kitWarmUp (AKitAdditionsUI.swift): FirebaseApp is
-// configured on the main thread as every AFirebaseApp.getInstance() does, and the SDK's Auth and Database instances
-// (thread-safe, cached by the SDK) are created on the warm-up thread; AndroidKit's own instance caches stay
-// main-thread only.
+// screen. PORT (iOS): the warm-up runs AFirebaseApp.kitWarmUp (AKitAdditionsUI.swift) on the main queue right after
+// launch, not on a separate thread. The freeze it prevents on Android is the JVM loading and verifying Firebase's
+// classes; the iOS SDK starts natively in milliseconds, and keeping every Firebase call on the main thread avoids any
+// chance of the warm-up thread and the main thread waiting on each other at launch (one CI run hung at launch).
 //
 // Translated statement by statement onto AndroidKit's Android-shaped Firebase (AFirebase.swift,
 // AFirebaseCodec.swift) and the wire codecs of Model/TripleShotModelsFirebase.swift, so every path, key, JSON type,
@@ -1076,12 +1076,11 @@ final class TripleShotFirebaseRepository {
         if !claimWarmUp() { return }
         // `DATABASE_URL.trimEnd('/')`
         let url = AFirebaseApp.trimmedURL(DATABASE_URL)
-        let thread = Thread {
-            // runCatching { FirebaseAuth.getInstance(); FirebaseDatabase.getInstance(url).getReference(ROOT_NODE) }
+        // Thread({ runCatching { FirebaseAuth.getInstance(); FirebaseDatabase.getInstance(url).getReference(ROOT_NODE) } },
+        //        "firebase-warm-up").start(): on iOS the main queue, after the launch work (see the header).
+        DispatchQueue.main.async {
             AFirebaseApp.kitWarmUp(databaseUrl: url, rootNode: TripleShotFirebaseRepository.ROOT_NODE)
         }
-        thread.name = "firebase-warm-up"
-        thread.start()
     }
 }
 
