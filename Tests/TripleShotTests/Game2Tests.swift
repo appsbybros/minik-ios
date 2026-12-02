@@ -502,7 +502,7 @@ final class Game2Tests: XCTestCase {
         humanWins.winner = .HUMAN
         let over = HorseGameEngine.Resolution(type: .GAME_OVER, actor: .BOT, answerCorrect: false, made: true,
                                               penaltyAdded: true, state: humanWins)
-        XCTAssertEqual(fragment.horseResolutionLongText(actor: .BOT, resolution: over), "ניצחת את Gaya בחיובים! \u{1F3C6}")
+        XCTAssertEqual(fragment.horseResolutionLongText(actor: .BOT, resolution: over), "ניצחתם את Gaya בחיובים! \u{1F3C6}")
         var botWins = state
         botWins.winner = .BOT
         let lost = HorseGameEngine.Resolution(type: .GAME_OVER, actor: .HUMAN, answerCorrect: false, made: false,

@@ -367,7 +367,7 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(android.R.attr.progressBarStyleHorizontal, 16842872)
         XCTAssertEqual(android.R.attr.state_pressed, 16842919)
         XCTAssertEqual(android.R.layout.simple_spinner_item, "android:simple_spinner_item")
-        XCTAssertEqual(AResourceIndex.id.count, 124)
+        XCTAssertEqual(AResourceIndex.id.count, 127)
         XCTAssertEqual(AResourceIndex.xmlDrawables, ["triple_help", "triple_pause", "triple_play", "triple_shot_answer_idle",
                                                      "triple_shot_answer_selected", "triple_shot_feedback_panel", "triple_shot_panel"])
     }
@@ -451,7 +451,7 @@ final class ResourcesTests: XCTestCase {
     func testDrawableTableMatchesDrawableSizesJson() throws {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("drawable-sizes.json"))
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: [String: Any]])
-        XCTAssertEqual(json.count, 725)
+        XCTAssertEqual(json.count, 729)
         XCTAssertEqual(AResources.drawables.count, json.count)
         for (name, entry) in json {
             let size = AResources.drawablePixelSize(name)
@@ -518,11 +518,11 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "69f01a4")
+        XCTAssertEqual(android["commit"] as? String, "2ba5512")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
-        // topic banks (Bagrut, Psychometric, SAT) in each language.
-        XCTAssertEqual(files.count, 850)   // 725 images + 17 raw + 108 question banks (22 + 86 topic banks)
+        // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures.
+        XCTAssertEqual(files.count, 854)   // 729 images + 17 raw + 108 question banks (22 + 86 topic banks)
         // Android's Ogg Vorbis raw files are bundled as CAF/ALAC conversions (AVAudioFile cannot read Ogg).
         let converted = try XCTUnwrap(manifest["converted"] as? [String: [String: String]])
         XCTAssertEqual(converted.count, 13)
