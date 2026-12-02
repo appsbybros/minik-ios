@@ -651,7 +651,7 @@ final class QuestionsTests: XCTestCase {
         XCTAssertEqual(prefsDump(), "adaptive_intro_shown=true")
         XCTAssertEqual(TripleShotQuestionRepository.shuffled(seed: 123, categories: [QuestionCategory.ENGLISH])[0].id, "words_verbs_c-16")
         // Only he/iw gives the Hebrew banks; every other language gets the English banks (spec 04 §4.9).
-        for (language, firstEnglishId) in [("en", "english_en_008"), ("fr", "english_en_008"), ("iw", "words_verbs_c-16")] {
+        for (language, firstEnglishId) in [("en", "english_en_087"), ("fr", "english_en_087"), ("iw", "words_verbs_c-16")] {
             setLanguage(language)
             TripleShotQuestionRepository.initialize(context: AApplication.shared)
             XCTAssertEqual(TripleShotQuestionRepository.shuffled(seed: 123, categories: [QuestionCategory.ENGLISH])[0].id, firstEnglishId,

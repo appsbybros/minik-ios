@@ -100,8 +100,8 @@ final class ResourcesTests: XCTestCase {
         // translatable="false", only in values/: Android takes it from the default resources.
         XCTAssertEqual(AResources.english.untranslated, ["minik_swish_privacy_policy_url"])
         XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "en"), "")
-        XCTAssertEqual(AResources.hebrew.strings.count, 545)
-        XCTAssertEqual(AResources.english.strings.count, 545)
+        XCTAssertEqual(AResources.hebrew.strings.count, 556)
+        XCTAssertEqual(AResources.english.strings.count, 556)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
