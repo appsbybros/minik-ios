@@ -12,7 +12,16 @@ import simd
 // Regenerated for Android 6c38131: the harness compiles the 6c38131 Kotlin (dd722e5 originally), its replicas updated to
 // the 6c38131 socket (crossover hand path) and prepareActor frame list (playfulHold). Android f5bc7f9 (a8ab215) made
 // Mia's back steal frame 130 dp tall: the two nova|stealBack rows were recomputed with the same Float statements
-// (sprite, actorBounds, TripleShotWorldMath.project over vp_solo / vp_team), which give the old rows from 178 dp. It compiles the Kotlin: TripleShotWorldMath.kt, TripleShotWorldSnapshot.kt,
+// (sprite, actorBounds, TripleShotWorldMath.project over vp_solo / vp_team), which give the old rows from 178 dp.
+// Regenerated for Android 2ba5512: the `actors` rows come from a JVM harness that compiles the 2ba5512 Kotlin
+// (TripleShotPlayerRenderer, the character catalog files, game/DribbleBall, TripleShotHandSockets) with verbatim copies
+// of the renderer's sprite / socket / actorBounds / project, the regions of `slots` and these cameras; the same harness
+// over the 69f01a4 Kotlin reproduced every previous row. The dribble rows follow the new socket (the ball at the
+// bottom of the picture's dribbling hand, DribbleBall's bounce), and the rows of the resized pictures (Maya's steal
+// and rebound, Mia's and Flare's block and rebound, Flare's end pictures, Rooza's raised arms) their new heights. Two
+// cases were added for the new hand-to-hand path through the floor: a crossover in front (crossoverFront) and a
+// behind-the-back switch during a mirrored walk (behindBackWalkMirror). The older harness described next compiles the
+// Kotlin: TripleShotWorldMath.kt, TripleShotWorldSnapshot.kt,
 // TripleShotAtmosphereRenderer.kt, TripleShotPlayerRenderer.kt, the character catalog and BasketballFeedbackArt, and
 // replicates statement by statement the parts of TripleShotPremiumRenderer.kt / TripleShotGpuWorldView.kt that need GL
 // or BitmapFactory (sprite, socket, actorBounds, screenGround, the prepareActor shelf packer with the real image sizes,
@@ -33,11 +42,16 @@ private struct RendererCase {
     let loco: Int
     let action: Int
     let lift: Float
+    /// Android 2ba5512: a hand switch on its way (crossoverProgress 0..0.999 = DribbleBall's crossover bounce).
+    var crossover: Float = 1
+    var crossFrom: Float = 1
+    var behind = false
 
     func state(_ id: String?) -> TripleShotPlayerRenderer.State {
         return TripleShotPlayerRenderer.State(x: 0, footY: 0, fineAim: 0, pullBack: 0, dribbleBouncePx: 0, hotHand: false,
                                               pose: pose, facing: facing, motion: motion, dribblePhase01: phase,
-                                              dribbleHandSign: hand, moving: moving, locomotionFrameIndex: loco,
+                                              dribbleHandSign: hand, crossoverProgress: crossover, crossoverFrom: crossFrom,
+                                              crossoverBehind: behind, moving: moving, locomotionFrameIndex: loco,
                                               characterId: id, mirrorX: mirror, actionFrameIndex: action)
     }
 }
@@ -58,7 +72,9 @@ private enum RendererGolden {
         RendererCase(name: "dunk0", pose: .NORMAL, motion: .DUNK, facing: .BACK, mirror: false, phase: 0.0, hand: 1.0, moving: false, loco: -1, action: 0, lift: 1.2),
         RendererCase(name: "walkLoco1", pose: .NORMAL, motion: .WALK, facing: .SIDE, mirror: false, phase: 0.0, hand: 1.0, moving: true, loco: 1, action: -1, lift: 0.0),
         RendererCase(name: "winner", pose: .WINNER, motion: .IDLE, facing: .BACK, mirror: false, phase: 0.0, hand: 1.0, moving: false, loco: -1, action: -1, lift: 0.0),
-        RendererCase(name: "spectator", pose: .SPECTATOR, motion: .IDLE, facing: .FRONT, mirror: false, phase: 0.0, hand: 1.0, moving: false, loco: -1, action: -1, lift: 0.0)
+        RendererCase(name: "spectator", pose: .SPECTATOR, motion: .IDLE, facing: .FRONT, mirror: false, phase: 0.0, hand: 1.0, moving: false, loco: -1, action: -1, lift: 0.0),
+        RendererCase(name: "crossoverFront", pose: .NORMAL, motion: .DRIBBLE, facing: .FRONT, mirror: false, phase: 0.0, hand: 1.0, moving: false, loco: -1, action: -1, lift: 0.0, crossover: 0.3, crossFrom: -1.0, behind: false),
+        RendererCase(name: "behindBackWalkMirror", pose: .NORMAL, motion: .WALK, facing: .SIDE, mirror: true, phase: 0.0, hand: -1.0, moving: true, loco: 0, action: -1, lift: 0.0, crossover: 0.5, crossFrom: 1.0, behind: true)
     ]
     /// TripleShotWorldCamera.viewProjection after the first update (dt 1/60 for solo/team, .016 for the spec scene).
     static let vp_test: [UInt32] = [0x3F844B72, 0xBF09AA01, 0xBF01DDF7, 0xBF01593F, 0x00000000, 0x401185B4, 0xBECB1099, 0xBECA4113, 0xBF2E3F00, 0xBF510A51, 0xBF453360, 0xBF4469D8, 0xBF82AF3A, 0xC0B8B7A1, 0x413FAA42, 0x41454983]
@@ -587,51 +603,57 @@ private enum RendererGolden {
     solo|bob|idleBack|basket_bob_01,3f731342,40072b02,3f000000,3f800000|3e99c387,3f734d6a,40a59f50|3da47ebd,3f734d6a,409aeea6|42588150,4496a10e,433f645d,44b506c7
     solo|bob|idleFrontMirrorLeft|basket_bob_00,3f6e8821,40072b02,3f000000,3f800000|3e97f142,3f734d6a,40a5b281|3d9d35ab,3f734d6a,409b01d7|425d2551,4496a10e,433e4624,44b506c7
     solo|bob|idleSideLift|basket_bob_02,3f07bbca,40072b02,3f000000,3f800000|3e5d772a,3facd9e8,40a764b9|bb742120,3facd9e8,409cb40f|429c7b85,44909cc0,432261c8,44af70a1
-    solo|bob|dribbleSide|basket_bob_02,3f07bbca,40072b02,3f000000,3f800000|bec83e1c,3ec05862,40b4316c|bf1c70fa,3ec05862,40a980c2|42a31208,4496a110,4324fa5a,44b506c7
-    solo|bob|dribbleFrontMirror|basket_bob_00,3f6e8821,40072b02,3f000000,3f800000|3f1c70fa,3ee5699c,409f12b4|3ec83e1c,3ee5699c,4094620a|425d2551,4496a10e,433e4624,44b506c7
-    solo|bob|dribbleBackHigh|basket_bob_01,3f731342,40072b02,3f000000,3f800000|3f1c70fa,3f734d69,409f12b4|3ec83e1c,3f734d69,4094620a|42588150,4496a10e,433f645d,44b506c7
+    solo|bob|dribbleSide|basket_bob_02,3f07bbca,40072b02,3f000000,3f800000|3c7355fc,3f01a58e,40a77a42|bdaf8484,3ee412eb,40a2976e|42a31208,4496a110,4324fa5a,44b506c7
+    solo|bob|dribbleFrontMirror|basket_bob_00,3f6e8821,40072b02,3f000000,3f800000|3ec9994f,3f33289c,409eeac4|3e9e942d,3f244f54,409ad590|425d2551,4496a10e,433e4624,44b506c7
+    solo|bob|dribbleBackHigh|basket_bob_01,3f731342,40072b02,3f000000,3f800000|3ed6eae5,3ef8c6c8,40a0a74a|3e8a50ed,3edd6756,40996234|42588150,4496a10e,433f645d,44b506c7
     solo|bob|shotSetFront|basket_bob_12,3f825fce,40202c90,3f000000,3f800000|3de147af,40175d50,40a9a210|bde147af,40175d50,409ef166|4238b0a7,4490c0bd,4343bdb2,44b506c7
     solo|bob|releaseSideMirror|basket_bob_17,3f84e805,40181062,3f000000,3f800000|bd3ccada,404c577c,40acec28|be883d33,404c577c,40a23b7e|421796ee,4484e064,433f991e,44a858dd
     solo|bob|stealBack|basket_bob_19,3fea40d5,3fe3150d,3f000000,3f800000|3ec52e4d,3fdb2264,40a3d5d5|3e2914ea,3fdb2264,4099252b|be391900,449ba54b,4376dd72,44b506c7
-    solo|bob|reboundSide|basket_bob_extra_08,3fa04ec4,40360419,3f000000,3f800000|3e26317b,402ebc41,40a887ec|bd6c58d0,402ebc41,409dd742|41dd1b3c,448b8d61,43527903,44b506c7
+    solo|bob|reboundSide|basket_bob_extra_08,3f7d617e,400fd8ae,3f000000,3f800000|3e1af682,400a17b1,40a8c316|bd8ca25b,400a17b1,409e126c|42493e17,4494995d,4341ed8f,44b506c7
     solo|bob|dunk0|basket_bob_21,3fb306bc,40114e3c,3f000000,3f800000|be16824a,40590519,40af0c71|bebbe4fd,40590519,40a45bc7|413f9cdb,4481d68b,4354f09a,44a4081b
     solo|bob|walkLoco1|basket_bob_08,3feab368,40072b02,3f000000,3f800000|3ef47e49,3f734d6a,40a1e34f|3e83da71,3f734d6a,409732a5|c06a8b5c,4496a10e,437715d6,44b506c7
-    solo|bob|winner|basket_bob_extra_09,3fbc8f4b,40251eb8,3f000000,3f800000|3e2fa1a3,401e83e4,40a85633|bd46982f,401e83e4,409da589|417857e7,448f94b2,43606082,44b506c7
-    solo|bob|spectator|basket_bob_extra_11,3f9ee585,4019999a,3f000000,3f800000|3e25b8d1,401374bd,40a88a68|bd6e3b78,401374bd,409dd9be|4201c32a,44924e43,4351c73b,44b506c7
+    solo|bob|winner|basket_bob_extra_09,3fa5eebe,40114e3c,3f000000,3f800000|3e28128b,400b7e4e,40a87e05|bd64d490,400b7e4e,409dcd5b|41f01bea,449441bb,43553db6,44b506c7
+    solo|bob|spectator|basket_bob_extra_11,3f8bd437,40072b02,3f000000,3f800000|3e1f5a24,4001c2e3,40a8abf7|bd83db17,4001c2e3,409dfb4d|423323f4,4496a10e,434864e4,44b506c7
+    solo|bob|crossoverFront|basket_bob_00,3f6e8821,40072b02,3f000000,3f800000|be4fa0a9,3f25e4a2,40ac1040|be9b4c26,3f16488a,40a72d6c|425d2551,4496a10e,433e4624,44b506c7
+    solo|bob|behindBackWalkMirror|basket_bob_07,3fe7e362,40072b02,3f000000,3f800000|beb9b2e5,3e75c28f,409a4e57|beb9b2e5,3e75c28f,409a4e57|c00e9e1e,4496a10e,4375b37c,44b506c7
     solo|woman_dark|idleBack|woman_dark_back_standing,3f919ce0,4018fc50,3f000000,3f800000|3efc5575,3f872b02,40a190b2|3e8bb19d,3f872b02,4096e008|421d61eb,44927357,434b3d9b,44b506c7
     solo|woman_dark|idleFrontMirrorLeft|woman_dark_front_defense,3fa2339c,400d9e84,3f000000,3f800000|3f08f14a,3f837b4a,40a0ad9d|3ea13ebd,3f837b4a,4095fcf3|4201c9fc,44951efa,435367a2,44b506c7
     solo|woman_dark|idleSideLift|basket_woman_dark_02,3f6bc8d5,4019999a,3f000000,3f800000|3e96d751,3fbd70a4,40a5be1c|3d98cde7,3fbd70a4,409b0d72|4247e6db,448c39f3,433b2c20,44af70a1
-    solo|woman_dark|dribbleSide|basket_woman_dark_02,3f6bc8d5,4019999a,3f000000,3f800000|bec83e1c,3ecd0498,40b4316c|bf1c70fa,3ecd0498,40a980c2|4255f4db,44924e43,433d9913,44b506c7
-    solo|woman_dark|dribbleFrontMirror|woman_dark_front_defense,3fa2339c,400d9e84,3f000000,3f800000|3f1c70fa,3ef0edf8,409f12b4|3ec83e1c,3ef0edf8,4094620a|4201c9fc,44951efa,435367a2,44b506c7
-    solo|woman_dark|dribbleBackHigh|woman_dark_back_standing,3f919ce0,4018fc50,3f000000,3f800000|3f1c70fa,3f872b01,409f12b4|3ec83e1c,3f872b01,4094620a|421d61eb,44927357,434b3d9b,44b506c7
+    solo|woman_dark|dribbleSide|basket_woman_dark_02,3f6bc8d5,4019999a,3f000000,3f800000|bdd41a58,3f3bc8f2,40a9f91b|be5104ce,3f2c2cda,40a51647|4255f4db,44924e43,433d9913,44b506c7
+    solo|woman_dark|dribbleFrontMirror|woman_dark_front_defense,3fa2339c,400d9e84,3f000000,3f800000|3ef7773b,3f329ca0,409d0779|3ecc7219,3f23c358,4098f245|4201c9fc,44951efa,435367a2,44b506c7
+    solo|woman_dark|dribbleBackHigh|woman_dark_back_standing,3f919ce0,4018fc50,3f000000,3f800000|3ee01f31,3f0eb050,40a0464e|3e938539,3f010098,40990138|421d61eb,44927357,434b3d9b,44b506c7
     solo|woman_dark|shotSetFront|woman_dark_shot_front_set,3f6dc48f,4019999a,3f028f5c,3f800000|3dd164de,40111bb9,40a9cbe9|bdf12a80,40111bb9,409f1b3f|424f09c5,44924e43,433cea73,44b506c7
     solo|woman_dark|releaseSideMirror|basket_woman_dark_17,3fa64dc3,402ccccd,3f000000,3f800000|bdaeb9e7,40605a1c,40adbfc3|be9c5251,40605a1c,40a30f19|418b2c01,447f99cb,43504af9,44a858dd
-    solo|woman_dark|stealBack|woman_dark_steal_back,3fd17c04,4008b439,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|410fc509,44964543,436aacd0,44b506c7
+    solo|woman_dark|stealBack|woman_dark_steal_back,3fb66a8e,3fee147b,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|41cacb36,449a6038,435d5a7b,44b506c7
     solo|woman_dark|reboundSide|woman_dark_rebound_side,3f9ef9dc,401e3540,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|41fdf355,449137c6,4351d13e,44b506c7
     solo|woman_dark|dunk0|woman_dark_dunk_back_one_hand,40047ae1,4030a3d7,3f000000,3f800000|3f3a2211,4073b021,409ca0fd|3f01d025,4073b021,4091f053|c218b0b2,44742d9a,43800fb6,44a4081b
     solo|woman_dark|walkLoco1|basket_woman_dark_08,3fe70e72,4019999a,3f000000,3f800000|3ef19246,3f8a3d71,40a20219|3e80ee6e,3f8a3d71,4097516f|c0933942,44924e43,43754aaf,44b506c7
     solo|woman_dark|winner|woman_dark_front_celebrate,3f872b02,3fef9db2,3f07ae14,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|4234911c,449a32bd,43421bdb,44b506c7
     solo|woman_dark|spectator|woman_dark_front_sitting,3f3851eb,3fddcc63,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|42909580,449c411e,4330ef10,44b506c7
+    solo|woman_dark|crossoverFront|woman_dark_front_defense,3fa2339c,400d9e84,3f000000,3f800000|be834224,3f25a685,40ad316e|beb6bdf4,3f160a6d,40a84e9a|4201c9fc,44951efa,435367a2,44b506c7
+    solo|woman_dark|behindBackWalkMirror|basket_woman_dark_07,3fe4cb16,4019999a,3f000000,3f800000|bf065238,3e75c28f,409db84e|bf065238,3e75c28f,409db84e|c05c1892,44924e43,43742d8c,44b506c7
     solo|rooza|idleBack|basket_rooza_01,3f9b7b17,4019999a,3f000000,3f800000|3eb4fa60,3f8a3d71,40a4808f|3e08ad10,3f8a3d71,4099cfe5|4208c6a3,44924e43,435018e0,44b506c7
     solo|rooza|idleFrontMirrorLeft|basket_rooza_00,3fa46f53,4019999a,3f000000,3f800000|3ebc2831,3f8a3d71,40a434eb|3e1708b2,3f8a3d71,40998441|41ecc7fd,44924e43,43548101,44b506c7
     solo|rooza|idleSideLift|basket_rooza_02,3fa6a8bc,4019999a,3f000000,3f800000|3ebdf0b9,3fbd70a4,40a42220|3e1a99c2,3fbd70a4,40997176|41c6177c,448c39f3,435356d5,44af70a1
-    solo|rooza|dribbleSide|basket_rooza_02,3fa6a8bc,4019999a,3f000000,3f800000|bec83e1c,3ecd0498,40b4316c|bf1c70fa,3ecd0498,40a980c2|41e3a5bf,44924e43,4355993d,44b506c7
-    solo|rooza|dribbleFrontMirror|basket_rooza_00,3fa46f53,4019999a,3f000000,3f800000|3f1c70fa,3ef8d8f8,409f12b4|3ec83e1c,3ef8d8f8,4094620a|41ecc7fd,44924e43,43548101,44b506c7
-    solo|rooza|dribbleBackHigh|basket_rooza_01,3f9b7b17,4019999a,3f000000,3f800000|3f1c70fa,3f8a3d70,409f12b4|3ec83e1c,3f8a3d70,4094620a|4208c6a3,44924e43,435018e0,44b506c7
-    solo|rooza|shotSetFront|basket_rooza_12,3fbe0e8f,40360419,3f000000,3f800000|3de147af,402c0150,40a9a210|bde147af,402c0150,409ef166|4143eb01,448b8d61,43611d21,44b506c7
+    solo|rooza|dribbleSide|basket_rooza_02,3fa6a8bc,4019999a,3f000000,3f800000|bb8620a0,3f0c2171,40a7e077|bdd6514e,3ef90ab1,40a2fda3|41e3a5bf,44924e43,4355993d,44b506c7
+    solo|rooza|dribbleFrontMirror|basket_rooza_00,3fa46f53,4019999a,3f000000,3f800000|3efd52ca,3f0b40bb,409cc9c0|3ed24da8,3ef8cee7,4098b48c|41ecc7fd,44924e43,43548101,44b506c7
+    solo|rooza|dribbleBackHigh|basket_rooza_01,3f9b7b17,4019999a,3f000000,3f800000|3f020b46,3ed31fc6,409ecb56|3eb77c95,3eb7c056,40978640|4208c6a3,44924e43,435018e0,44b506c7
+    solo|rooza|shotSetFront|basket_rooza_12,3fa3d576,401ce704,3f000000,3f800000|3de147af,401445d4,40a9a210|bde147af,401445d4,409ef166|41eb78aa,449186c1,4354354a,44b506c7
     solo|rooza|releaseSideMirror|basket_rooza_17,3fd3ae14,402ccccd,3f000000,3f800000|be0def2a,40605a1c,40aedf44|beb79b6d,40605a1c,40a42e9a|c0cd108b,447f99cb,4366f9c3,44a858dd
     solo|rooza|stealBack|basket_rooza_19,3fe7de86,40010625,3f000000,3f800000|3ec3bf4e,3ff9042d,40a3e4f0|3e2636ec,3ff9042d,40993446|bfa55d0c,44980f78,4375b117,44b506c7
-    solo|rooza|reboundSide|basket_rooza_extra_08,3fca3d71,40360419,3f000000,3f800000|3e343396,402ebc41,40a83e1f|bd345064,402ebc41,409d8d75|40be1a72,448b8d61,43671c19,44b506c7
+    solo|rooza|reboundSide|basket_rooza_extra_08,3fb21736,40204817,3f000000,3f800000|3e2c2250,4019dece,40a8689f|bd54957b,4019dece,409db7f5|41acf114,4490ba39,435b3981,44b506c7
     solo|rooza|dunk0|basket_rooza_21,3fc54dee,40251eb8,3f000000,3f800000|be316032,406c240b,40af99fd|bec953f1,406c240b,40a4e953|bf264b68,4479e88a,435e1ff9,44a4081b
     solo|rooza|walkLoco1|basket_rooza_08,3ffb3a25,4019999a,3f000000,3f800000|3f00df28,3f8a3d71,40a157b2|3e911a78,3f8a3d71,4096a708|c16f4732,44924e43,437f37ff,44b506c7
     solo|rooza|winner|basket_rooza_extra_09,3fd5af48,40251eb8,3f000000,3f800000|3e380659,401e83e4,40a829fa|bd250558,401e83e4,409d7950|4025476d,448f94b2,436cbe03,44b506c7
     solo|rooza|spectator|basket_rooza_extra_11,3fb6351c,4019999a,3f000000,3f800000|3e2d8263,401374bd,40a86161|bd4f1531,401374bd,409db0b7|41a3cbdf,44924e43,435d402e,44b506c7
+    solo|rooza|crossoverFront|basket_rooza_00,3fa46f53,4019999a,3f000000,3f800000|be8ec890,3f03af22,40adaade|bec24460,3ee82612,40a8c80a|41ecc7fd,44924e43,43548101,44b506c7
+    solo|rooza|behindBackWalkMirror|basket_rooza_07,3fef830a,4019999a,3f000000,3f800000|bf04fa96,3e75c28f,409d9c04|bf04fa96,3e75c28f,409d9c04|c10f0ef8,44924e44,437973fc,44b506c7
     solo|nova|idleBack|nova_idle_back,3f820c4a,4019999a,3f000000,3f800000|3edb613a,3f89976b,40a2ebed|3e557ac4,3f89976b,40983b43|423cff43,44924e43,43439496,44b506c7
     solo|nova|idleFrontMirrorLeft|nova_idle_front,3fd60419,4019999a,3f000000,3f800000|3f2630d0,3f8fdf3b,409e453f|3edbbdc8,3f8fdf3b,40939495|4084b00e,44924e44,436ce7c3,44b506c7
     solo|nova|idleSideLift|basket_nova_02,3f1902f1,4019999a,3f000000,3f800000|3e6b5177,3fbd70a4,40a71bbe|3c209c80,3fbd70a4,409c6b14|428ebf42,448c39f3,4326a9ba,44af70a1
-    solo|nova|dribbleSide|basket_nova_02,3f1902f1,4019999a,3f000000,3f800000|bec83e1c,3ecd0498,40b4316c|bf1c70fa,3ecd0498,40a980c2|429577af,44924e43,43293ac6,44b506c7
-    solo|nova|dribbleFrontMirror|nova_idle_front,3fd60419,4019999a,3f000000,3f800000|3f2630d0,3eff7220,409e453f|3edbbdc8,3eff7220,40939495|4084b00e,44924e44,436ce7c3,44b506c7
-    solo|nova|dribbleBackHigh|nova_idle_back,3f820c4a,4019999a,3f000000,3f800000|3f1c70fa,3f89976a,409f12b4|3ec83e1c,3f89976a,4094620a|423cff43,44924e43,43439496,44b506c7
+    solo|nova|dribbleSide|basket_nova_02,3f1902f1,4019999a,3f000000,3f800000|bcc98594,3f408ce4,40a84f18|be002854,3f30f0cc,40a36c44|429577af,44924e43,43293ac6,44b506c7
+    solo|nova|dribbleFrontMirror|nova_idle_front,3fd60419,4019999a,3f000000,3f800000|3f32c4f2,3f584971,40987fa7|3f1d4260,3f497029,40946a73|4084b00e,44924e44,436ce7c3,44b506c7
+    solo|nova|dribbleBackHigh|nova_idle_back,3f820c4a,4019999a,3f000000,3f800000|3ea67659,3f03f58a,40a2a5db|3e33b8c2,3eec8ba4,409b60c5|423cff43,44924e43,43439496,44b506c7
     solo|nova|shotSetFront|nova_shot_front_set,3f7b38aa,4019999a,3f000000,3f800000|3deef6a0,4010b552,40a97e05|bdd398be,4010b552,409ecd5b|42461bb4,44924e43,43416587,44b506c7
     solo|nova|releaseSideMirror|basket_nova_17,3f8b378b,402ccccd,3f000000,3f800000|bd5b2676,40605a1c,40ad1424|be8c08a6,40605a1c,40a2637a|41fcda10,447f99cb,4342c0ad,44a858dd
     solo|nova|stealBack|nova_steal_back,3febd7af,3fc7ae15,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|3f876324,449ecaf3,4377a5ad,44b506c7
@@ -640,12 +662,14 @@ private enum RendererGolden {
     solo|nova|walkLoco1|basket_nova_08,4005347a,4019999a,3f000000,3f800000|3f06f54c,3f8a3d71,40a0d76e|3e9d46c0,3f8a3d71,409626c4|c1b5fd1b,44924e43,43835872,44b506c7
     solo|nova|winner|nova_winner,3f9c9eed,4011eb85,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|420ac880,44941cd0,4350a883,44b506c7
     solo|nova|spectator|nova_spectator,3f28a55e,3fc49ba6,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|429bc1b2,449f24e4,432d13ad,44b506c7
+    solo|nova|crossoverFront|nova_idle_front,3fd60419,4019999a,3f000000,3f800000|bee3b690,3f4b33d8,40b129c2|bf0b9930,3f3b97c0,40ac46ee|4084b00e,44924e44,436ce7c3,44b506c7
+    solo|nova|behindBackWalkMirror|basket_nova_07,3fe2d5e1,4019999a,3f000000,3f800000|bee0a32b,3e75c28f,409be8a1|bee0a32b,3e75c28f,409be8a1|c01bc6ca,44924e43,437336e2,44b506c7
     solo|unicorn_32|idleBack|basket_unicorn_32_01,3fe1c604,4019999a,3f000000,3f800000|3eed55f4,3f8a3d71,40a22eba|3e796438,3f8a3d71,40977e10|bff1c764,44924e43,4372b114,44b506c7
     solo|unicorn_32|idleFrontMirrorLeft|basket_unicorn_32_00,3fe43db1,4019999a,3f000000,3f800000|3eef506a,3f8a3d71,40a219e2|3e7d5924,3f8a3d71,40976938|c049f3ba,44924e43,4373e7f9,44b506c7
     solo|unicorn_32|idleSideLift|basket_unicorn_32_02,3faaaaab,4019999a,3f000000,3f800000|3ec12746,3fbd70a4,40a40045|3e2106dc,3fbd70a4,40994f9b|41b583d1,448c39f3,4355533e,44af70a1
-    solo|unicorn_32|dribbleSide|basket_unicorn_32_02,3faaaaab,4019999a,3f000000,3f800000|bec83e1c,3ecd0498,40b4316c|bf1c70fa,3ecd0498,40a980c2|41d33089,44924e43,43579227,44b506c7
-    solo|unicorn_32|dribbleFrontMirror|basket_unicorn_32_00,3fe43db1,4019999a,3f000000,3f800000|3f1c70fa,3ef8d8f8,409f12b4|3ec83e1c,3ef8d8f8,4094620a|c049f3ba,44924e43,4373e7f9,44b506c7
-    solo|unicorn_32|dribbleBackHigh|basket_unicorn_32_01,3fe1c604,4019999a,3f000000,3f800000|3f1c70fa,3f8a3d70,409f12b4|3ec83e1c,3f8a3d70,4094620a|bff1c764,44924e43,4372b114,44b506c7
+    solo|unicorn_32|dribbleSide|basket_unicorn_32_02,3faaaaab,4019999a,3f000000,3f800000|bbb0f7f8,3efbab31,40a7e785|bdd8fec4,3edc72ff,40a304b1|41d33089,44924e43,43579227,44b506c7
+    solo|unicorn_32|dribbleFrontMirror|basket_unicorn_32_00,3fe43db1,4019999a,3f000000,3f800000|3f36b175,3f10ad83,40982cf6|3f212ee3,3f01d43b,409417c2|c049f3ba,44924e43,4373e7f9,44b506c7
+    solo|unicorn_32|dribbleBackHigh|basket_unicorn_32_01,3fe1c604,4019999a,3f000000,3f800000|3f3914da,3ed4cf1c,409a437e|3f12c7de,3eb96fac,4092fe68|bff1c764,44924e43,4372b114,44b506c7
     solo|unicorn_32|shotSetFront|basket_unicorn_32_12,3ff7058f,40360419,3f000000,3f800000|3de147af,402c0150,40a9a210|bde147af,402c0150,409ef166|c189d973,448b8d61,437d2628,44b506c7
     solo|unicorn_32|releaseSideMirror|basket_unicorn_32_17,3fc88032,402ccccd,3f000000,3f800000|be007d5c,40605a1c,40ae986f|beb0e285,40605a1c,40a3e7c5|bf0b2720,447f99cb,43616327,44a858dd
     solo|unicorn_32|stealBack|basket_unicorn_32_19,40166b81,40010625,3f000000,3f800000|3eed3877,3ff9042d,40a22ff1|3e79293e,3ff9042d,40977f47|c211d115,44980f78,438bd15e,44b506c7
@@ -654,12 +678,14 @@ private enum RendererGolden {
     solo|unicorn_32|walkLoco1|basket_unicorn_32_08,4005fa23,4019999a,3f000000,3f800000|3f0793c5,3f8a3d71,40a0ca63|3e9e83b3,3f8a3d71,409619b9|c1bc5489,44924e43,4383b9bb,44b506c7
     solo|unicorn_32|winner|basket_unicorn_32_extra_09,3febe2bd,40251eb8,3f000000,3f800000|3e3f70ff,401e83e4,40a802e7|bd075ac0,401e83e4,409d523d|c10d9cc6,448f94b2,4377ab20,44b506c7
     solo|unicorn_32|spectator|basket_unicorn_32_extra_11,3fcfc913,4019999a,3f000000,3f800000|3e360dd6,401374bd,40a8345c|bd2ce762,401374bd,409d83b2|40eb089a,44924e43,4369d6c3,44b506c7
+    solo|unicorn_32|crossoverFront|basket_unicorn_32_00,3fe43db1,4019999a,3f000000,3f800000|bede669a,3f097667,40b0f1c9|bf08f135,3ef3b49d,40ac0ef5|c049f3ba,44924e43,4373e7f9,44b506c7
+    solo|unicorn_32|behindBackWalkMirror|basket_unicorn_32_07,400e18d0,4019999a,3f000000,3f800000|bf0de804,3e75c28f,409e5827|bf0de804,3e75c28f,409e5827|c1ff0506,44924e43,4387b8bf,44b506c7
     solo|coach_67|idleBack|coach_67_back_standing,3fa24b5b,4019999a,3f000000,3f800000|3f02765c,3f89c1ca,40a1362d|3e9448e0,3f89c1ca,40968583|41f5924c,44924e43,4353734f,44b506c7
     solo|coach_67|idleFrontMirrorLeft|coach_67_front_defense,3fd3e25f,400ac994,3f000000,3f800000|3f23613a,3f813102,409e807c|3ed61e9c,3f813102,4093cfd2|40ee6821,4495c89e,436bdb2e,44b506c7
     solo|coach_67|idleSideLift|basket_coach_67_02,3f5bf0dc,4019999a,3f000000,3f800000|3e907d5d,3fbd70a4,40a60108|3d7ecc2a,3fbd70a4,409b505e|425848f4,448c39f3,43373f28,44af70a1
-    solo|coach_67|dribbleSide|basket_coach_67_02,3f5bf0dc,4019999a,3f000000,3f800000|bec83e1c,3ecd0498,40b4316c|bf1c70fa,3ecd0498,40a980c2|426638dc,44924e43,4339b302,44b506c7
-    solo|coach_67|dribbleFrontMirror|coach_67_front_defense,3fd3e25f,400ac994,3f000000,3f800000|3f23613a,3eee3f18,409e807c|3ed61e9c,3eee3f18,4093cfd2|40ee6821,4495c89e,436bdb2e,44b506c7
-    solo|coach_67|dribbleBackHigh|coach_67_back_standing,3fa24b5b,4019999a,3f000000,3f800000|3f1c70fa,3f89c1c9,409f12b4|3ec83e1c,3f89c1c9,4094620a|41f5924c,44924e43,4353734f,44b506c7
+    solo|coach_67|dribbleSide|basket_coach_67_02,3f5bf0dc,4019999a,3f000000,3f800000|be63b867,3f23f531,40ac7a1c|bea55804,3f145919,40a79748|426638dc,44924e43,4339b302,44b506c7
+    solo|coach_67|dribbleFrontMirror|coach_67_front_defense,3fd3e25f,400ac994,3f000000,3f800000|3f24003a,3f2df606,4099b6e0|3f0e7da8,3f1f1cbe,4095a1ac|40ee6821,4495c89e,436bdb2e,44b506c7
+    solo|coach_67|dribbleBackHigh|coach_67_back_standing,3fa24b5b,4019999a,3f000000,3f800000|3f04315c,3eefc48c,409e9e0d|3ebbc8c1,3ed4651c,409758f7|41f5924c,44924e43,4353734f,44b506c7
     solo|coach_67|shotSetFront|coach_67_shot_front_set,3fa877df,402c0831,3f000000,3f800000|3de147af,402034f2,40a9a210|bde147af,402034f2,409ef166|41c6f136,448deffb,43567d2c,44b506c7
     solo|coach_67|releaseSideMirror|basket_coach_67_17,3fa918de,402ccccd,3f000000,3f800000|bdb571ed,40605a1c,40add176|be9e0053,40605a1c,40a320cc|417ee5c8,447f99cc,4351b072,44a858dd
     solo|coach_67|stealBack|coach_67_steal_back,3feeb960,40181062,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c104d03a,4492aaef,437910bd,44b506c7
@@ -668,12 +694,14 @@ private enum RendererGolden {
     solo|coach_67|walkLoco1|basket_coach_67_08,40072442,4019999a,3f000000,3f800000|3f0882cb,3f8a3d71,40a0b6b6|3ea061bf,3f8a3d71,4096060c|c1c5e4fe,44924e43,43844c71,44b506c7
     solo|coach_67|winner|coach_67_front_celebrate,3fb64256,4014c513,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|41a9334a,44937168,435d46b0,44b506c7
     solo|coach_67|spectator|coach_67_front_sitting,3f97588e,3fff08b2,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|421fe0e5,44986927,434e0feb,44b506c7
+    solo|coach_67|crossoverFront|coach_67_front_defense,3fd3e25f,400ac994,3f000000,3f800000|bebf2cba,3f210412,40afa8c3|bef2a88a,3f1167fa,40aac5ef|40ee6821,4495c89e,436bdb2e,44b506c7
+    solo|coach_67|behindBackWalkMirror|basket_coach_67_07,40091e8c,4019999a,3f000000,3f800000|beb3ec70,3e75c28f,409a117d|beb3ec70,3e75c28f,409a117d|c1d6233a,44924e43,4385459e,44b506c7
     solo|zephyr|idleBack|basket_comet_ground_01,3fd23084,402840af,3f000000,3f778b59|3de147af,3f966865,40a9a210|bde147af,3f966865,409ef166|4097e8b4,449027e4,436b7a00,44b63aa5
     solo|zephyr|idleFrontMirrorLeft|basket_comet_ground_00,3fd23084,402840af,3f000000,3f791490|3de147af,3f986d44,40a9a210|bde147af,3f986d44,409ef166|40930d7d,448feaa1,436b64e4,44b602cb
     solo|zephyr|idleSideLift|basket_comet_ground_02,3fd23084,402840af,3f000000,3f791490|3ec4c11c,3fcba077,40a3da54|3e283a88,3fcba077,409929aa|3f37b268,4489cd70,436949c3,44b07024
-    solo|zephyr|dribbleSide|basket_comet_ground_23,3fd230a3,401712f5,3f000000,3f649a56|bec83e1c,3ec04e5e,40b4316c|bf1c70fa,3ec04e5e,40a980c2|410e4305,4496b0b4,436c573a,44b883e9
-    solo|zephyr|dribbleFrontMirror|basket_comet_ground_21,3fd12df1,401712f5,3f000000,3f6a9889|3f1c70fa,3ee55a40,409f12b4|3ec83e1c,3ee55a40,4094620a|410e2518,4495dd3f,436b8ec1,44b7c134
-    solo|zephyr|dribbleBackHigh|basket_comet_ground_22,3fd230a3,401712f5,3f000000,3f6fbb30|3f1c70fa,3f7ba8be,409f12b4|3ec83e1c,3f7ba8be,4094620a|40fd5e3a,449527ba,436bce7b,44b71a11
+    solo|zephyr|dribbleSide|basket_comet_ground_23,3fd230a3,401712f5,3f000000,3f649a56|bc95de88,3ef062cf,40a82d14|bdf366e6,3ed12a9d,40a34a40|410e4305,4496b0b4,436c573a,44b883e9
+    solo|zephyr|dribbleFrontMirror|basket_comet_ground_21,3fd12df1,401712f5,3f000000,3f6a9889|3f0d6e1c,3f013766,409b9287|3eefd715,3ee4bc3e,40977d53|410e2518,4495dd3f,436b8ec1,44b7c134
+    solo|zephyr|dribbleBackHigh|basket_comet_ground_22,3fd230a3,401712f5,3f000000,3f6fbb30|3f16cecc,3ef19de6,409d15c4|3ee103a0,3ed63e76,4095d0ae|40fd5e3a,449527ba,436bce7b,44b71a11
     solo|zephyr|shotSetFront|basket_comet_ground_15,3fd12db2,4025b9d8,3f000000,3f7e703b|3de147af,401ac57f,40a9a210|bde147af,401ac57f,409ef166|409ed90f,448fad4b,436a9b80,44b53ed9
     solo|zephyr|releaseSideMirror|basket_zephyr_17,3fa8a4af,402ccccd,3f000000,3f800000|bdb45a79,40605a1c,40adce96|be9dba76,40605a1c,40a31dec|41815a7c,447f99cb,4351765d,44a858dd
     solo|zephyr|stealBack|basket_comet_ground_19,3fd230a3,401712f5,3f000000,3f5b2f45|3de147af,3f4b288b,40a9a210|bde147af,3f4b288b,409ef166|411b66d0,4497fc2c,436cca93,44b9b52a
@@ -682,12 +710,14 @@ private enum RendererGolden {
     solo|zephyr|walkLoco1|basket_comet_ground_08,3fd2306b,4018157f,3f000000,3f7bbf72|3ec4c10c,3f8cf2c8,40a3da55|3e283a68,3f8cf2c8,409929ab|40d6def6,449341f6,436b3a89,44b592d5
     solo|zephyr|winner|zephyr_front_celebrate,40108963,4045023b,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c225cea0,4487f1f8,4388ec21,44b506c7
     solo|zephyr|spectator|zephyr_front_sitting,40154e8d,403a83a9,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c232adaa,448a7926,438b4520,44b506c7
+    solo|zephyr|crossoverFront|basket_comet_ground_21,3fd12df1,401712f5,3f000000,3f6a9889|bea92928,3ef88159,40aec0ce|bedca4f8,3ed94927,40a9ddfa|410e2518,4495dd3f,436b8ec1,44b7c134
+    solo|zephyr|behindBackWalkMirror|basket_comet_ground_07,3fd2306b,4018157f,3f000000,3f7ae5de|beb9b5aa,3e75c28f,409a4e75|beb9b5aa,3e75c28f,409a4e75|40d947f4,4493605d,436b451c,44b5aece
     solo|kyra|idleBack|basket_gaya_ground_01,4014f1f3,402129cc,3f000000,3f789b52|3de147af,3f916870,40a9a210|bde147af,3f916870,409ef166|c21d8540,44919e8c,438b4163,44b608af
     solo|kyra|idleFrontMirrorLeft|basket_gaya_ground_00,4014f1f3,402129cc,3f000000,3f7a747e|3de147af,3f93bc34,40a9a210|bde147af,3f93bc34,409ef166|c21e46da,4491582d,438b36f0,44b5c845
     solo|kyra|idleSideLift|basket_gaya_ground_02,4014f1f3,402129cc,3f000000,3f7b6113|3eff5994,3fc81947,40a170ea|3e8eb5bc,3fc81947,4096c040|c22f6c44,448b1c95,438a4a18,44b01424
-    solo|kyra|dribbleSide|basket_gaya_ground_23,4014f215,400129ee,3f000000,3f7350b1|bec83e1c,3ec04e5e,40b4316c|bf1c70fa,3ec04e5e,40a980c2|c207ce42,44998387,438b511d,44b66940
-    solo|kyra|dribbleFrontMirror|basket_gaya_ground_21,4014f215,400129ee,3f000000,3f6eb3bc|3f1c70fa,3ee55a40,409f12b4|3ec83e1c,3ee55a40,4094620a|c20652a3,449a0d87,438b65f9,44b6e9dc
-    solo|kyra|dribbleBackHigh|basket_gaya_ground_22,4014f215,400129ee,3f000000,3f6d8cd2|3f1c70fa,3f733332,409f12b4|3ec83e1c,3f733332,4094620a|c205f3e9,449a2ff6,438b6b2e,44b709f3
+    solo|kyra|dribbleSide|basket_gaya_ground_23,4014f215,400129ee,3f000000,3f7350b1|bd402070,3ef69d49,40a8c76f|be16ffbe,3ed76517,40a3e49b|c207ce42,44998387,438b511d,44b66940
+    solo|kyra|dribbleFrontMirror|basket_gaya_ground_21,4014f215,400129ee,3f000000,3f6eb3bc|3ec8a339,3f00931e,409ef4e5|3e9d9e17,3ee373ad,409adfb1|c20652a3,449a0d87,438b65f9,44b6e9dc
+    solo|kyra|dribbleBackHigh|basket_gaya_ground_22,4014f215,400129ee,3f000000,3f6d8cd2|3f1cfaa4,3ea68132,409c93b7|3eed5b50,3e8b21c0,40954ea1|c205f3e9,449a2ff6,438b6b2e,44b709f3
     solo|kyra|shotSetFront|basket_gaya_ground_15,4014f215,401f6b1a,3f000000,3f7c432d|3de147af,40138698,40a9a210|bde147af,40138698,409ef166|c21de6ae,44917b5b,438b2c8c,44b587d3
     solo|kyra|releaseSideMirror|basket_kyra_17,3f864530,402ccccd,3f000000,3f800000|bd435a9a,40605a1c,40acf4cd|be890f2b,40605a1c,40a24423|4208ce6a,447f99cb,434047a6,44a858dd
     solo|kyra|stealBack|basket_gaya_ground_19,4014f215,400129ee,3f000000,3f6c6541|3de147af,3f506dd3,40a9a210|bde147af,3f506dd3,409ef166|c20594fd,449a5276,438b7065,44b72a1a
@@ -696,40 +726,46 @@ private enum RendererGolden {
     solo|kyra|walkLoco1|basket_gaya_ground_08,4014f222,40120967,3f000000,3f800000|3eff59d3,3f8c31fc,40a170e8|3e8eb5fb,3f8c31fc,4096c03e|c216bd91,449415cc,438b17a4,44b506c7
     solo|kyra|winner|basket_kyra_extra_09,3fc44f30,40251eb8,3f000000,3f800000|3e323864,401e83e4,40a8488f|bd3c3d2c,401e83e4,409d97e5|41387d0a,448f94b1,436430e0,44b506c7
     solo|kyra|spectator|basket_kyra_extra_11,3fbf258d,4019999a,3f000000,3f800000|3e307ee0,401374bd,40a851a5|bd43233a,401374bd,409da0fb|417e2c49,44924e43,4361a670,44b506c7
+    solo|kyra|crossoverFront|basket_gaya_ground_21,4014f215,400129ee,3f000000,3f6eb3bc|be29fa3b,3ef98693,40ab49e5|be8878ee,3eda4e61,40a66711|c20652a3,449a0d87,438b65f9,44b6e9dc
+    solo|kyra|behindBackWalkMirror|basket_gaya_ground_07,4014f222,40120967,3f000000,3f800000|bece29b4,3e75c28f,409b25f8|bece29b4,3e75c28f,409b25f8|c216bd91,449415cc,438b17a4,44b506c7
     solo|kyra_original|idleBack|basket_kyra_original_01,40155032,4020be73,3f000000,3f7b72c5|3de147af,3f94991f,40a9a210|bde147af,3f94991f,409ef166|c21fedea,44914b44,438b5f9b,44b5a538
     solo|kyra_original|idleFrontMirrorLeft|basket_kyra_original_00,40155032,4020be73,3f000000,3f7c9668|3de147af,3f96075d,40a9a210|bde147af,3f96075d,409ef166|c2206507,44911ffa,438b592e,44b57d96
     solo|kyra_original|idleSideLift|basket_kyra_original_02,40155032,4020be73,3f000000,3f7edd05|3effd784,3fcc1637,40a16bbb|3e8f33ac,3fcc1637,4096bb11|c2321ee3,448aaf7f,438a64c8,44af98c5
-    solo|kyra_original|dribbleSide|basket_kyra_original_02,40155032,4020be73,3f000000,3f7edd05|bec83e1c,3ed83504,40b4316c|bf1c70fa,3ed83504,40a980c2|c2215330,4490c973,438b4c5a,44b52e5e
-    solo|kyra_original|dribbleFrontMirror|basket_kyra_original_00,40155032,4020be73,3f000000,3f7c9668|3f1c70fa,3f035457,409f12b4|3ec83e1c,3f035457,4094620a|c2206507,44911ffa,438b592e,44b57d96
-    solo|kyra_original|dribbleBackHigh|basket_kyra_original_01,40155032,4020be73,3f000000,3f7b72c5|3f1c70fa,3f94991e,409f12b4|3ec83e1c,3f94991e,4094620a|c21fedea,44914b44,438b5f9b,44b5a538
+    solo|kyra_original|dribbleSide|basket_kyra_original_02,40155032,4020be73,3f000000,3f7edd05|bd411bf4,3f9828b5,40a8c8ba|be173e9f,3f905aa9,40a3e5e6|c2215330,4490c973,438b4c5a,44b52e5e
+    solo|kyra_original|dribbleFrontMirror|basket_kyra_original_00,40155032,4020be73,3f000000,3f7c9668|3e48a470,3f3bc9e4,40a315e9|3de53454,3f2cf09c,409f00b5|c2206507,44911ffa,438b592e,44b57d96
+    solo|kyra_original|dribbleBackHigh|basket_kyra_original_01,40155032,4020be73,3f000000,3f7b72c5|3f234e0e,3efe2236,409c0e68|3efa0224,3ee2c2c6,4094c952|c21fedea,44914b44,438b5f9b,44b5a538
     solo|kyra_original|shotSetFront|basket_kyra_original_12,40155051,4027e37e,3f000000,3f7cbb1b|3de147af,401babe0,40a9a210|bde147af,401babe0,409ef166|c2250e36,448f6ebd,438b5940,44b57da7
     solo|kyra_original|releaseSideMirror|basket_kyra_original_17,40155051,4027e37e,3f000000,3f800000|be8f33d6,40576a52,40b1d866|beffd7ae,40576a52,40a727bc|c24cc317,44810213,43893836,44a858dd
     solo|kyra_original|stealBack|basket_kyra_original_19,40155032,401774de,3f000000,3f66a401|3de147af,3f66c88c,40a9a210|bde147af,3f66c88c,409ef166|c21211ae,44965441,438bcc3c,44b843d5
-    solo|kyra_original|reboundSide|basket_kyra_original_32,4015503f,40042adc,3f000000,3f791490|3effd796,3f6f78b5,40a16bbb|3e8f33be,3f6f78b5,4096bb11|c20d0778,44982903,438b6609,44b5ccca
+    solo|kyra_original|reboundSide|basket_kyra_original_32,403910e6,4023d07d,3f000000,3f791490|3f17cef8,3f9467f2,409f7455|3ebefa19,3f9467f2,4094c3ab|c299fbac,4490f070,439d00d7,44b5fc26
     solo|kyra_original|dunk0|basket_kyra_original_21,40155032,401774de,3f000000,3f800000|3de147af,405b2b4c,40a9a210|bde147af,405b2b4c,409ef166|c24ea1eb,448053f1,43888534,44a4081b
     solo|kyra_original|walkLoco1|basket_kyra_original_08,40155042,40105005,3f000000,3f7d7732|3effd79a,3f87aec5,40a16bbb|3e8f33c2,3f87aec5,4096bb11|c216360a,4494d320,438b52cd,44b55603
     solo|kyra_original|winner|basket_kyra_original_33,4015503f,40042adc,3f000000,3f7a771d|3de147af,3f7254e6,40a9a210|bde147af,3f7254e6,409ef166|c20d7cac,4497fe72,438b5f9f,44b5a530
     solo|kyra_original|spectator|basket_kyra_original_35,4015503f,40042adc,3f000000,3f7a771d|3effd796,3f7254e6,40a16bbb|3e8f33be,3f7254e6,4096bb11|c20d7cac,4497fe72,438b5f9f,44b5a530
+    solo|kyra_original|crossoverFront|basket_kyra_original_00,40155032,4020be73,3f000000,3f7c9668|ba2ca980,3f2db630,40a7cdef|bdcf4897,3f1e1a18,40a2eb1b|c2206507,44911ffa,438b592e,44b57d96
+    solo|kyra_original|behindBackWalkMirror|basket_kyra_original_07,40155042,40105005,3f000000,3f7d7732|bf07d909,3e75c28f,409dd87a|bf07d909,3e75c28f,409dd87a|c216360a,4494d320,438b52cd,44b55603
     solo|flare|idleBack|flare_back_standing,3fbfffff,402094f1,3f000000,3f800000|3f177c28,3f8edd8e,409f7b26|3ebe5479,3f8edd8e,4094ca7c|4166b87a,4490a808,436211f1,44b506c7
     solo|flare|idleFrontMirrorLeft|flare_front_defense,3ffc37db,400f2095,3f000000,3f800000|3f3d8834,3f8543f4,409c595c|3f053648,3f8543f4,4091a8b2|c15d6c72,4494c485,437fb4dc,44b506c7
     solo|flare|idleSideLift|basket_flare_02,3f47ce0c,4019999a,3f000000,3f800000|3e886ae8,3fbd70a4,40a65616|3d3e3882,3fbd70a4,409ba56c|426d1b60,448c39f3,433241e6,44af70a1
-    solo|flare|dribbleSide|basket_flare_02,3f47ce0c,4019999a,3f000000,3f800000|bec83e1c,3ecd0498,40b4316c|bf1c70fa,3ecd0498,40a980c2|427ae50d,44924e43,4334be88,44b506c7
-    solo|flare|dribbleFrontMirror|flare_front_defense,3ffc37db,400f2095,3f000000,3f800000|3f3d8834,3ef304fc,409c595c|3f053648,3ef304fc,4091a8b2|c15d6c72,4494c485,437fb4dc,44b506c7
-    solo|flare|dribbleBackHigh|flare_back_standing,3fbfffff,402094f1,3f000000,3f800000|3f1c70fa,3f8edd8d,409f12b4|3ec83e1c,3f8edd8d,4094620a|4166b87a,4490a808,436211f1,44b506c7
+    solo|flare|dribbleSide|basket_flare_02,3f47ce0c,4019999a,3f000000,3f800000|bdb5610e,3f32bb0a,40a9a82c|be41a829,3f231ef2,40a4c558|427ae50d,44924e43,4334be88,44b506c7
+    solo|flare|dribbleFrontMirror|flare_front_defense,3ffc37db,400f2095,3f000000,3f800000|3f3d6182,3f2c3be5,4097a007|3f27def0,3f1d629d,40938ad3|c15d6c72,4494c485,437fb4dc,44b506c7
+    solo|flare|dribbleBackHigh|flare_back_standing,3fbfffff,402094f1,3f000000,3f800000|3f00829a,3efef522,409eeba9|3eb46b3d,3ee395b2,4097a693|4166b87a,4490a808,436211f1,44b506c7
     solo|flare|shotSetFront|flare_shot_front_set,3fc32c33,4019999a,3f000000,3f800000|3de147af,400dd411,40a9a210|bde147af,400dd411,409ef166|415d1b7f,44924e43,4363a1ab,44b506c7
     solo|flare|releaseSideMirror|basket_flare_17,3fbf6358,402ccccd,3f000000,3f800000|bdeb0f91,40605a1c,40ae5eb3|beab67bc,40605a1c,40a3ae09|40879608,447f99cb,435cd503,44a858dd
     solo|flare|stealBack|flare_steal_back,4008396e,4008b439,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c1b97722,44964543,4384d4db,44b506c7
-    solo|flare|reboundSide|flare_rebound_side,3f973fac,401e3540,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|420edcbd,449137c6,434e03ac,44b506c7
+    solo|flare|reboundSide|flare_rebound_side,3fbe2986,4046e979,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|411a90fa,44877c30,43612a68,44b506c7
     solo|flare|dunk0|flare_dunk_back_one_hand,3ffab700,4030a3d7,3f000000,3f800000|3f383fd9,4073b7ba,409cc8af|3effdbda,4073b7ba,40921805|c1f532c8,44742d99,4378f6df,44a4081b
     solo|flare|walkLoco1|basket_flare_08,40163b49,4019999a,3f000000,3f800000|3f149c01,3f8a3d71,409fb7c0|3eb8942b,3f8a3d71,40950716|c220ea61,44924e43,438bb9a3,44b506c7
-    solo|flare|winner|flare_front_celebrate,403e412a,40832095,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c2c9a432,446fc495,439f6c25,44b506c7
-    solo|flare|spectator|flare_front_sitting,40168ba3,40776b0e,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c260df9d,44772d9e,438be12e,44b506c7
+    solo|flare|winner|flare_front_celebrate,3fb249d9,3ff5c290,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|41d735b6,44997ca1,435b526e,44b506c7
+    solo|flare|spectator|flare_front_sitting,3f8962fd,3fe1cac1,3f000000,3f800000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|42445103,449bcb5d,4347312f,44b506c7
+    solo|flare|crossoverFront|flare_front_defense,3ffc37db,400f2095,3f000000,3f800000|bee495b8,3f1f1aa3,40b132f2|bf0c08c5,3f0f7e8b,40ac501e|c15d6c72,4494c485,437fb4dc,44b506c7
+    solo|flare|behindBackWalkMirror|basket_flare_07,400e64a5,4019999a,3f000000,3f800000|beb65657,3e75c28f,409a2aec|beb65657,3e75c28f,409a2aec|c200b9e9,44924e43,4387de11,44b506c7
     solo|ace_23|idleBack|basket_ace_23_01,3fa56a57,4019999a,3f000000,3f800000|3ebcf172,3f8a3d71,40a42ca2|3e189b34,3f8a3d71,40997bf8|41e8c12a,44924e44,4354fc8d,44b506c7
     solo|ace_23|idleFrontMirrorLeft|basket_ace_23_00,3fb5792e,4019999a,3f000000,3f800000|3ec9d158,3f8a3d71,40a3a4fa|3e325b00,3f8a3d71,4098f450|41a6cfc5,44924e43,435ce3b0,44b506c7
     solo|ace_23|idleSideLift|basket_ace_23_02,3f354280,4019999a,3f000000,3f800000|3e80fbb6,3fbd70a4,40a6a46c|3d02bef6,3fbd70a4,409bf3c2|42802453,448c39f3,432da98f,44af70a1
-    solo|ace_23|dribbleSide|basket_ace_23_02,3f354280,4019999a,3f000000,3f800000|bec83e1c,3ecd0498,40b4316c|bf1c70fa,3ecd0498,40a980c2|4286f790,44924e43,43302e47,44b506c7
-    solo|ace_23|dribbleFrontMirror|basket_ace_23_00,3fb5792e,4019999a,3f000000,3f800000|3f1c70fa,3ef8d8f8,409f12b4|3ec83e1c,3ef8d8f8,4094620a|41a6cfc5,44924e43,435ce3b0,44b506c7
-    solo|ace_23|dribbleBackHigh|basket_ace_23_01,3fa56a57,4019999a,3f000000,3f800000|3f1c70fa,3f8a3d70,409f12b4|3ec83e1c,3f8a3d70,4094620a|41e8c12a,44924e44,4354fc8d,44b506c7
+    solo|ace_23|dribbleSide|basket_ace_23_02,3f354280,4019999a,3f000000,3f800000|bc111acc,3f1f313f,40a7fa29|bde0129e,3f0f9527,40a31755|4286f790,44924e43,43302e47,44b506c7
+    solo|ace_23|dribbleFrontMirror|basket_ace_23_00,3fb5792e,4019999a,3f000000,3f800000|3f1a6f1d,3f1022a2,409a807c|3f04ec8b,3f01495a,40966b48|41a6cfc5,44924e43,435ce3b0,44b506c7
+    solo|ace_23|dribbleBackHigh|basket_ace_23_01,3fa56a57,4019999a,3f000000,3f800000|3f0d8ceb,3eda6cec,409dd8da|3ece7fdf,3ebf0d7a,409693c4|41e8c12a,44924e44,4354fc8d,44b506c7
     solo|ace_23|shotSetFront|basket_ace_23_12,3fd70bc3,40360419,3f000000,3f800000|3de147af,402c0150,40a9a210|bde147af,402c0150,409ef166|bf2f81b0,448b8d61,436d6983,44b506c7
     solo|ace_23|releaseSideMirror|basket_ace_23_17,3f9cbd93,402ccccd,3f000000,3f800000|bd97b955,40605a1c,40ad832c|be96922d,40605a1c,40a2d282|41b34ec5,447f99cb,434b832a,44a858dd
     solo|ace_23|stealBack|basket_ace_23_19,400c856d,40010625,3f000000,3f800000|3ee150e7,3ff9042d,40a2ad61|3e615a1e,3ff9042d,4097fcb7|c1d2e39c,44980f78,4386f238,44b506c7
@@ -738,12 +774,14 @@ private enum RendererGolden {
     solo|ace_23|walkLoco1|basket_ace_23_08,3ff42675,4019999a,3f000000,3f800000|3efc11ca,3f8a3d71,40a1937b|3e8b6df2,3f8a3d71,4096e2d1|c1352723,44924e43,437bbc5f,44b506c7
     solo|ace_23|winner|basket_ace_23_extra_09,3fc84b21,40251eb8,3f000000,3f800000|3e338d1e,401e83e4,40a8418c|bd36ea44,401e83e4,409d90e2|4117a906,448f94b1,436626d7,44b506c7
     solo|ace_23|spectator|basket_ace_23_extra_11,3fa5face,4019999a,3f000000,3f800000|3e281693,401374bd,40a87df0|bd64c470,401374bd,409dcd46|41e67009,44924e43,435543a2,44b506c7
+    solo|ace_23|crossoverFront|basket_ace_23_00,3fb5792e,4019999a,3f000000,3f800000|beb54a02,3f0729a1,40af4099|bee8c5d4,3eef1b11,40aa5dc5|41a6cfc5,44924e43,435ce3b0,44b506c7
+    solo|ace_23|behindBackWalkMirror|basket_ace_23_07,3fe30f96,4019999a,3f000000,3f800000|bea2e955,3e75c28f,40995e3c|bea2e955,3e75c28f,40995e3c|c0232f1e,44924e43,43735349,44b506c7
     solo|buddy_23|idleBack|basket_buddy_23_01,3face0b3,4019999a,3f000000,3f800000|3ec2ed18,3f8a3d71,40a3ed97|3e249280,3f8a3d71,40993ced|41ca1c12,44924e43,4358a8b9,44b506c7
     solo|buddy_23|idleFrontMirrorLeft|basket_buddy_23_00,3fe0c7cf,4019999a,3f000000,3f800000|3eec8a24,3f8a3d71,40a2371e|3e77cc98,3f8a3d71,40978674|bfb0895c,44924e43,437233f9,44b506c7
     solo|buddy_23|idleSideLift|basket_buddy_23_02,3fdef7bf,4019999a,3f000000,3f800000|3eeb1613,3fbd70a4,40a2466e|3e74e476,3fbd70a4,409795c4|c08b428c,448c39f3,436f3e4c,44af70a1
-    solo|buddy_23|dribbleSide|basket_buddy_23_02,3fdef7bf,4019999a,3f000000,3f800000|bec83e1c,3ecd0498,40b4316c|bf1c70fa,3ecd0498,40a980c2|bee5b960,44924e43,43714f98,44b506c7
-    solo|buddy_23|dribbleFrontMirror|basket_buddy_23_00,3fe0c7cf,4019999a,3f000000,3f800000|3f1c70fa,3ef8d8f8,409f12b4|3ec83e1c,3ef8d8f8,4094620a|bfb0895c,44924e43,437233f9,44b506c7
-    solo|buddy_23|dribbleBackHigh|basket_buddy_23_01,3face0b3,4019999a,3f000000,3f800000|3f1c70fa,3f8a3d70,409f12b4|3ec83e1c,3f8a3d70,4094620a|41ca1c12,44924e43,4358a8b9,44b506c7
+    solo|buddy_23|dribbleSide|basket_buddy_23_02,3fdef7bf,4019999a,3f000000,3f800000|bcb804ac,3f23f531,40a84391|bdfbf06f,3f145919,40a360bd|bee5b960,44924e43,43714f98,44b506c7
+    solo|buddy_23|dribbleFrontMirror|basket_buddy_23_00,3fe0c7cf,4019999a,3f000000,3f800000|3ee7c427,3f466277,409dace5|3ebcbf05,3f37892f,409997b1|bfb0895c,44924e43,437233f9,44b506c7
+    solo|buddy_23|dribbleBackHigh|basket_buddy_23_01,3face0b3,4019999a,3f000000,3f800000|3f0ab2b9,3eef34c6,409e14f6|3ec8cb7a,3ed3d554,4096cfe0|41ca1c12,44924e43,4358a8b9,44b506c7
     solo|buddy_23|shotSetFront|basket_buddy_23_12,3fcf3233,40360419,3f000000,3f800000|3de147af,402c0150,40a9a210|bde147af,402c0150,409ef166|405814c7,448b8d61,43698c83,44b506c7
     solo|buddy_23|releaseSideMirror|basket_buddy_23_17,3fda0ea2,402ccccd,3f000000,3f800000|be159a88,40605a1c,40af07ac|bebb711c,40605a1c,40a45702|c11c0f4c,447f99cb,436a29d8,44a858dd
     solo|buddy_23|stealBack|basket_buddy_23_19,401590ad,40010625,3f000000,3f800000|3eec314f,3ff9042d,40a23ac6|3e771aee,3ff9042d,40978a1c|c20e548e,44980f78,438b65ab,44b506c7
@@ -752,12 +790,14 @@ private enum RendererGolden {
     solo|buddy_23|walkLoco1|basket_buddy_23_08,4007b105,4019999a,3f000000,3f800000|3f08f3a6,3f8a3d71,40a0ad6b|3ea14374,3f8a3d71,4095fcc1|c1ca6910,44924e43,438491b8,44b506c7
     solo|buddy_23|winner|basket_buddy_23_extra_09,3fda1031,40251eb8,3f000000,3f800000|3e397cce,401e83e4,40a82245|bd1f2b84,401e83e4,409d719b|3ea7b638,448f94b2,436ee5a9,44b506c7
     solo|buddy_23|spectator|basket_buddy_23_extra_11,3fbd57e9,4019999a,3f000000,3f800000|3e2fe4a8,401374bd,40a854d1|bd458c1a,401374bd,409da427|41867de1,44924e43,4360c33e,44b506c7
+    solo|buddy_23|crossoverFront|basket_buddy_23_00,3fe0c7cf,4019999a,3f000000,3f800000|be79d883,3f3704ff,40aceead|beb06812,3f2768e7,40a80bd9|bfb0895c,44924e43,437233f9,44b506c7
+    solo|buddy_23|behindBackWalkMirror|basket_buddy_23_07,40087507,4019999a,3f000000,3f800000|bf207f78,3e75c28f,409fdff2|bf207f78,3e75c28f,409fdff2|c1d0b2e9,44924e43,4384f22f,44b506c7
     solo|<null>|idleBack|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|<null>|idleFrontMirrorLeft|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|<null>|idleSideLift|null|3e966499,3fd33333,40a5c2d5|3d970305,3fd33333,409b122b|null
-    solo|<null>|dribbleSide|null|bec83e1c,3edda420,40b4316c|bf1c70fa,3edda420,40a980c2|null
-    solo|<null>|dribbleFrontMirror|null|3f1c70fa,3f092ba4,409f12b4|3ec83e1c,3f092ba4,4094620a|null
-    solo|<null>|dribbleBackHigh|null|3f1c70fa,3f9fffff,409f12b4|3ec83e1c,3f9fffff,4094620a|null
+    solo|<null>|dribbleSide|null|bee6d220,3f86e51f,40b14a81|bf0d26f8,3f7e2e26,40ac67ad|null
+    solo|<null>|dribbleFrontMirror|null|3f0b094d,3f9494ef,409bc4f9|3eeb0d77,3f8d284b,4097afc5|null
+    solo|<null>|dribbleBackHigh|null|3f136e82,3f3a762d,409d5cea|3eda430c,3f2cc675,409617d4|null
     solo|<null>|shotSetFront|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|<null>|releaseSideMirror|null|bd970305,4009999a,40ad814b|be966499,4009999a,40a2d0a1|null
     solo|<null>|stealBack|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
@@ -766,12 +806,14 @@ private enum RendererGolden {
     solo|<null>|walkLoco1|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|<null>|winner|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|<null>|spectator|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
+    solo|<null>|crossoverFront|null|be9e1ae0,3f86e51f,40ae4c4f|bed196b0,3f7e2e26,40a9697b|null
+    solo|<null>|behindBackWalkMirror|null|be818938,3e75c28f,4097fe90|be818938,3e75c28f,4097fe90|null
     solo|vector_x|idleBack|-,401ccccd,401ccccd,3f000000,3f700000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c2378e8c,4493dbe3,438f4a8f,44b72510
     solo|vector_x|idleFrontMirrorLeft|-,401ccccd,401ccccd,3f000000,3f700000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c2378e8c,4493dbe3,438f4a8f,44b72510
     solo|vector_x|idleSideLift|-,401ccccd,401ccccd,3f000000,3f700000|3e966499,3fd33333,40a5c2d5|3d970305,3fd33333,409b122b|c248736d,448dcd55,438e6a9c,44b19671
-    solo|vector_x|dribbleSide|-,401ccccd,401ccccd,3f000000,3f700000|bec83e1c,3edda420,40b4316c|bf1c70fa,3edda420,40a980c2|c2378e8c,4493dbe3,438f4a8f,44b72510
-    solo|vector_x|dribbleFrontMirror|-,401ccccd,401ccccd,3f000000,3f700000|3f1c70fa,3f092ba4,409f12b4|3ec83e1c,3f092ba4,4094620a|c2378e8c,4493dbe3,438f4a8f,44b72510
-    solo|vector_x|dribbleBackHigh|-,401ccccd,401ccccd,3f000000,3f700000|3f1c70fa,3f9fffff,409f12b4|3ec83e1c,3f9fffff,4094620a|c2378e8c,4493dbe3,438f4a8f,44b72510
+    solo|vector_x|dribbleSide|-,401ccccd,401ccccd,3f000000,3f700000|bee6d220,3f86e51f,40b14a81|bf0d26f8,3f7e2e26,40ac67ad|c2378e8c,4493dbe3,438f4a8f,44b72510
+    solo|vector_x|dribbleFrontMirror|-,401ccccd,401ccccd,3f000000,3f700000|3f0b094d,3f9494ef,409bc4f9|3eeb0d77,3f8d284b,4097afc5|c2378e8c,4493dbe3,438f4a8f,44b72510
+    solo|vector_x|dribbleBackHigh|-,401ccccd,401ccccd,3f000000,3f700000|3f136e82,3f3a762d,409d5cea|3eda430c,3f2cc675,409617d4|c2378e8c,4493dbe3,438f4a8f,44b72510
     solo|vector_x|shotSetFront|-,401ccccd,401ccccd,3f000000,3f700000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c2378e8c,4493dbe3,438f4a8f,44b72510
     solo|vector_x|releaseSideMirror|-,401ccccd,401ccccd,3f000000,3f700000|bd970305,4009999a,40ad814b|be966499,4009999a,40a2d0a1|c25dea04,44861b6b,438d4e4b,44aa884d
     solo|vector_x|stealBack|-,401ccccd,401ccccd,3f000000,3f700000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c2378e8c,4493dbe3,438f4a8f,44b72510
@@ -780,12 +822,14 @@ private enum RendererGolden {
     solo|vector_x|walkLoco1|-,401ccccd,401ccccd,3f000000,3f700000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c2378e8c,4493dbe3,438f4a8f,44b72510
     solo|vector_x|winner|-,401ccccd,401ccccd,3f000000,3f700000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c2378e8c,4493dbe3,438f4a8f,44b72510
     solo|vector_x|spectator|-,401ccccd,401ccccd,3f000000,3f700000|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|c2378e8c,4493dbe3,438f4a8f,44b72510
+    solo|vector_x|crossoverFront|-,401ccccd,401ccccd,3f000000,3f700000|be9e1ae0,3f86e51f,40ae4c4f|bed196b0,3f7e2e26,40a9697b|c2378e8c,4493dbe3,438f4a8f,44b72510
+    solo|vector_x|behindBackWalkMirror|-,401ccccd,401ccccd,3f000000,3f700000|be818938,3e75c28f,4097fe90|be818938,3e75c28f,4097fe90|c2378e8c,4493dbe3,438f4a8f,44b72510
     solo|unregistered|idleBack|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|unregistered|idleFrontMirrorLeft|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|unregistered|idleSideLift|null|3e966499,3fd33333,40a5c2d5|3d970305,3fd33333,409b122b|null
-    solo|unregistered|dribbleSide|null|bec83e1c,3edda420,40b4316c|bf1c70fa,3edda420,40a980c2|null
-    solo|unregistered|dribbleFrontMirror|null|3f1c70fa,3f092ba4,409f12b4|3ec83e1c,3f092ba4,4094620a|null
-    solo|unregistered|dribbleBackHigh|null|3f1c70fa,3f9fffff,409f12b4|3ec83e1c,3f9fffff,4094620a|null
+    solo|unregistered|dribbleSide|null|bee6d220,3f86e51f,40b14a81|bf0d26f8,3f7e2e26,40ac67ad|null
+    solo|unregistered|dribbleFrontMirror|null|3f0b094d,3f9494ef,409bc4f9|3eeb0d77,3f8d284b,4097afc5|null
+    solo|unregistered|dribbleBackHigh|null|3f136e82,3f3a762d,409d5cea|3eda430c,3f2cc675,409617d4|null
     solo|unregistered|shotSetFront|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|unregistered|releaseSideMirror|null|bd970305,4009999a,40ad814b|be966499,4009999a,40a2d0a1|null
     solo|unregistered|stealBack|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
@@ -794,54 +838,62 @@ private enum RendererGolden {
     solo|unregistered|walkLoco1|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|unregistered|winner|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
     solo|unregistered|spectator|null|3e966499,3fa00000,40a5c2d5|3d970305,3fa00000,409b122b|null
+    solo|unregistered|crossoverFront|null|be9e1ae0,3f86e51f,40ae4c4f|bed196b0,3f7e2e26,40a9697b|null
+    solo|unregistered|behindBackWalkMirror|null|be818938,3e75c28f,4097fe90|be818938,3e75c28f,4097fe90|null
     team|bob|idleBack|basket_bob_01,3f731342,40072b02,3f000000,3f800000|3dd5a5a7,3f734d6a,c02d965f|bdece9b7,3f734d6a,c042f7b5|44819d09,440b0f4f,448cdf7d,443526eb
     team|bob|idleFrontMirrorLeft|basket_bob_00,3f6e8821,40072b02,3f000000,3f800000|3dce5c95,3f734d6a,c02d6ffd|bdf432c9,3f734d6a,c042d153|4481b73b,440b0f4f,448cc6b8,443526eb
     team|bob|idleSideLift|basket_bob_02,3f07bbca,40072b02,3f000000,3f800000|3ca61784,3facd9e8,c02a0b8c|be4c84be,3facd9e8,c03f6ce2|4483dfd5,44028924,448a81cf,442d891a
-    team|bob|dribbleSide|basket_bob_02,3f07bbca,40072b02,3f000000,3f800000|bf164c1c,3ec05862,c0107227|bf4e9e08,3ec05862,c025d37d|448407f9,440b0f4f,448a9640,443526eb
-    team|bob|dribbleFrontMirror|basket_bob_00,3f6e8821,40072b02,3f000000,3f800000|3ed487d7,3ee5699c,c03aaf97|3e47c7fe,3ee5699c,c05010ed|4481b73b,440b0f4f,448cc6b8,443526eb
-    team|bob|dribbleBackHigh|basket_bob_01,3f731342,40072b02,3f000000,3f800000|3ed487d7,3f734d69,c03aaf97|3e47c7fe,3f734d69,c05010ed|44819d09,440b0f4f,448cdf7d,443526eb
+    team|bob|dribbleSide|basket_bob_02,3f07bbca,40072b02,3f000000,3f800000|be397eda,3f01a58e,c029e07b|be903b3e,3ee412eb,c033a625|448407f9,440b0f4f,448a9640,443526eb
+    team|bob|dribbleFrontMirror|basket_bob_00,3f6e8821,40072b02,3f000000,3f800000|3e4a7e65,3f33289c,c03aff79|3de8e83e,3f244f54,c04329e1|4481b73b,440b0f4f,448cc6b8,443526eb
+    team|bob|dribbleBackHigh|basket_bob_01,3f731342,40072b02,3f000000,3f800000|3e652190,3ef8c6c8,c037866c|3d97db41,3edd6756,c0461098|44819d09,440b0f4f,448cdf7d,443526eb
     team|bob|shotSetFront|basket_bob_12,3f825fce,40202c90,3f000000,3f800000|bdb020c5,40175d50,c02590df|be9cac09,40175d50,c03af235|4481082a,4402bc50,448d3fd8,443526eb
     team|bob|releaseSideMirror|basket_bob_17,3f84e805,40181062,3f000000,3f800000|be77e6f0,404c577c,c01efcaf|beec9750,404c577c,c0345e05|44808a06,43e37129,448d3db3,4423c9f0
     team|bob|stealBack|basket_bob_19,3fea40d5,3fe3150d,3f000000,3f800000|3e41a860,3fdb2264,c0312954|bcfcfa7c,3fdb2264,c0468aaa|447977dc,44121e0c,4491ac90,443526eb
-    team|bob|reboundSide|basket_bob_extra_08,3fa04ec4,40360419,3f000000,3f800000|bd0a0afa,402ebc41,c027c527|be81e537,402ebc41,c03d267d|447efc2c,43f6a21c,448e863e,443526eb
+    team|bob|reboundSide|basket_bob_extra_08,3f7d617e,400fd8ae,3f000000,3f800000|bd36f6e2,400a17b1,c0274ed2|be8782b4,400a17b1,c03cb028|44815195,440830e7,448d17ad,443526eb
     team|bob|dunk0|basket_bob_21,3fb306bc,40114e3c,3f000000,3f800000|beaf9b42,40590519,c01abc1d|bf101f8d,40590519,c0301d73|447c917d,43daa71e,448f3a6c,441dd0f8
     team|bob|walkLoco1|basket_bob_08,3feab368,40072b02,3f000000,3f800000|3e90242c,3f734d6a,c0350e60|3d7c02a2,3f734d6a,c04a6fb6|44790808,440b0f4f,4491b171,443526eb
-    team|bob|winner|basket_bob_extra_09,3fbc8f4b,40251eb8,3f000000,3f800000|bcc894b4,401e83e4,c028289a|be7a5a46,401e83e4,c03d89f0|447cae29,44011160,448fba50,443526eb
-    team|bob|spectator|basket_bob_extra_11,3f9ee585,4019999a,3f000000,3f800000|bd0beda2,401374bd,c027c030|be82218c,401374bd,c03d2186|447f922a,4404f0fb,448e76db,443526eb
+    team|bob|winner|basket_bob_extra_09,3fa5eebe,40114e3c,3f000000,3f800000|bd0286ba,400b7e4e,c027d8f4|be80f4af,400b7e4e,c03d3a4a|447f10bc,4407b4e3,448ec394,443526eb
+    team|bob|spectator|basket_bob_extra_11,3f8bd437,40072b02,3f000000,3f800000|bd25685a,4001c2e3,c0277d12|be8550e3,4001c2e3,c03cde68|4480ca18,440b0f4f,448da6f0,443526eb
+    team|bob|crossoverFront|basket_bob_00,3f6e8821,40072b02,3f000000,3f800000|becc2a72,3f25e4a2,c020b47e|beffa642,3f16488a,c02a7a28|4481b73b,440b0f4f,448cc6b8,443526eb
+    team|bob|behindBackWalkMirror|basket_bob_07,3fe7e362,40072b02,3f000000,3f800000|bf0f0681,3e75c28f,c0443851|bf0f0681,3e75c28f,c0443851|447948e7,440b0f4f,449192c6,443526eb
     team|woman_dark|idleBack|woman_dark_back_standing,3f919ce0,4018fc50,3f000000,3f800000|3e97fb58,3f872b02,c035b39b|3d9d5e01,3f872b02,c04b14f1|448064b1,44052598,448de602,443526eb
     team|woman_dark|idleFrontMirrorLeft|woman_dark_front_defense,3fa2339c,400d9e84,3f000000,3f800000|3ead8878,3f837b4a,c03779c5|3df39281,3f837b4a,c04cdb1b|447f761e,4408ede7,448e9ae5,443526eb
     team|woman_dark|idleSideLift|basket_woman_dark_02,3f6bc8d5,4019999a,3f000000,3f800000|3dc9f4d1,3fbd70a4,c02d58c7|bdf89a8d,3fbd70a4,c042ba1d|44817673,43f88fe2,448ca8fb,442d891a
-    team|woman_dark|dribbleSide|basket_woman_dark_02,3f6bc8d5,4019999a,3f000000,3f800000|bf164c1c,3ecd0498,c0107227|bf4e9e08,3ecd0498,c025d37d|4481a5b2,4404f0fb,448cb7bd,443526eb
-    team|woman_dark|dribbleFrontMirror|woman_dark_front_defense,3fa2339c,400d9e84,3f000000,3f800000|3ed487d7,3ef0edf8,c03aaf97|3e47c7fe,3ef0edf8,c05010ed|447f761e,4408ede7,448e9ae5,443526eb
-    team|woman_dark|dribbleBackHigh|woman_dark_back_standing,3f919ce0,4018fc50,3f000000,3f800000|3ed487d7,3f872b01,c03aaf97|3e47c7fe,3f872b01,c05010ed|448064b1,44052598,448de602,443526eb
+    team|woman_dark|dribbleSide|basket_woman_dark_02,3f6bc8d5,4019999a,3f000000,3f800000|be9960b4,3f3bc8f2,c024e2c9|beccdc84,3f2c2cda,c02ea873|4481a5b2,4404f0fb,448cb7bd,443526eb
+    team|woman_dark|dribbleFrontMirror|woman_dark_front_defense,3fa2339c,400d9e84,3f000000,3f800000|3e931d1e,3f329ca0,c03ec60e|3e502ff7,3f23c358,c046f076|447f761e,4408ede7,448e9ae5,443526eb
+    team|woman_dark|dribbleBackHigh|woman_dark_back_standing,3f919ce0,4018fc50,3f000000,3f800000|3e778a28,3f0eb050,c0384864|3dbcac71,3f010098,c046d290|448064b1,44052598,448de602,443526eb
     team|woman_dark|shotSetFront|woman_dark_shot_front_set,3f6dc48f,4019999a,3f028f5c,3f800000|bdc00397,40111bb9,c0253d2d|bea0a4bd,40111bb9,c03a9e83|44817e88,4404f0fb,448ca8a0,443526eb
     team|woman_dark|releaseSideMirror|basket_woman_dark_17,3fa64dc3,402ccccd,3f000000,3f800000|be900896,40605a1c,c01d5578|bf005637,40605a1c,c032b6ce|447d9dae,43d4bd47,448eb286,4423c9f0
-    team|woman_dark|stealBack|woman_dark_steal_back,3fd17c04,4008b439,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447b46b9,440a8db9,44909e7a,443526eb
+    team|woman_dark|stealBack|woman_dark_steal_back,3fb66a8e,3fee147b,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447e01a8,441055cc,448f7752,443526eb
     team|woman_dark|reboundSide|woman_dark_rebound_side,3f9ef9dc,401e3540,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447f7d91,44036585,448e77b9,443526eb
     team|woman_dark|dunk0|woman_dark_dunk_back_one_hand,40047ae1,4030a3d7,3f000000,3f800000|3f07f502,4073b021,c03f9305|3e9f462d,4073b021,c054f45b|4473da98,43c4150c,44930160,441dd0f8
     team|woman_dark|walkLoco1|basket_woman_dark_08,3fe70e72,4019999a,3f000000,3f800000|3e8d3829,3f8a3d71,c034d0cd|3d64a28a,3f8a3d71,c04a3223|447904ac,4404f0fb,449189b4,443526eb
     team|woman_dark|winner|woman_dark_front_celebrate,3f872b02,3fef9db2,3f07ae14,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4480bfa4,441015e7,448d1baf,443526eb
     team|woman_dark|spectator|woman_dark_front_sitting,3f3851eb,3fddcc63,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|448317f0,4412f87f,448b9f26,443526eb
+    team|woman_dark|crossoverFront|woman_dark_front_defense,3fa2339c,400d9e84,3f000000,3f800000|bee79c40,3f25a685,c01e7222|bf0d8c08,3f160a6d,c02837cc|447f761e,4408ede7,448e9ae5,443526eb
+    team|woman_dark|behindBackWalkMirror|basket_woman_dark_07,3fe4cb16,4019999a,3f000000,3f800000|bf387f46,3e75c28f,c03d6464|bf387f46,3e75c28f,c03d6464|44793949,4404f0fb,44917107,443526eb
     team|rooza|idleBack|basket_rooza_01,3f9b7b17,4019999a,3f000000,3f800000|3e214086,3f8a3d71,c02fd3e0|bd800e53,3f8a3d71,c0453536|447fe192,4404f0fb,448e519d,443526eb
     team|rooza|idleFrontMirrorLeft|basket_rooza_00,3fa46f53,4019999a,3f000000,3f800000|3e2f9c28,3f8a3d71,c0306b2a|bd46ae1e,3f8a3d71,c045cc80|447f116a,4404f0fb,448eb340,443526eb
     team|rooza|idleSideLift|basket_rooza_02,3fa6a8bc,4019999a,3f000000,3f800000|3e332d38,3fbd70a4,c03090be|bd3869de,3fbd70a4,c045f214|447e729f,43f88fe2,448ec249,442d891a
-    team|rooza|dribbleSide|basket_rooza_02,3fa6a8bc,4019999a,3f000000,3f800000|bf164c1c,3ecd0498,c0107227|bf4e9e08,3ecd0498,c025d37d|447eddb6,4404f0fb,448ecb80,443526eb
-    team|rooza|dribbleFrontMirror|basket_rooza_00,3fa46f53,4019999a,3f000000,3f800000|3ed487d7,3ef8d8f8,c03aaf97|3e47c7fe,3ef8d8f8,c05010ed|447f116a,4404f0fb,448eb340,443526eb
-    team|rooza|dribbleBackHigh|basket_rooza_01,3f9b7b17,4019999a,3f000000,3f800000|3ed487d7,3f8a3d70,c03aaf97|3e47c7fe,3f8a3d70,c05010ed|447fe192,4404f0fb,448e519d,443526eb
-    team|rooza|shotSetFront|basket_rooza_12,3fbe0e8f,40360419,3f000000,3f800000|bdb020c5,402c0150,c02590df|be9cac09,402c0150,c03af235|447c400d,43f6a21b,448fcaa3,443526eb
+    team|rooza|dribbleSide|basket_rooza_02,3fa6a8bc,4019999a,3f000000,3f800000|be4ce53f,3f0c2171,c0291411|be99ee70,3ef90ab1,c032d9bb|447eddb6,4404f0fb,448ecb80,443526eb
+    team|rooza|dribbleFrontMirror|basket_rooza_00,3fa46f53,4019999a,3f000000,3f800000|3e98f8ad,3f0b40bb,c03f4180|3e5be715,3ef8cee7,c0476be8|447f116a,4404f0fb,448eb340,443526eb
+    team|rooza|dribbleBackHigh|basket_rooza_01,3f9b7b17,4019999a,3f000000,3f800000|3e9fbc70,3ed31fc6,c03b3e55|3e2644f0,3eb7c056,c049c881|447fe192,4404f0fb,448e519d,443526eb
+    team|rooza|shotSetFront|basket_rooza_12,3fa3d576,401ce704,3f000000,3f800000|bdb020c5,401445d4,c02590df|be9cac09,401445d4,c03af235|447f11cd,4403d5ba,448eacb2,443526eb
     team|rooza|releaseSideMirror|basket_rooza_17,3fd3ae14,402ccccd,3f000000,3f800000|beab51b2,40605a1c,c01b1676|bf0dfac5,40605a1c,c03077cc|44795ad9,43d4bd47,4490ad12,4423c9f0
     team|rooza|stealBack|basket_rooza_19,3fe7de86,40010625,3f000000,3f800000|3e3eca62,3ff9042d,c0310b1e|bd09f536,3ff9042d,c0466c74|4479663a,440d13f6,44919291,443526eb
-    team|rooza|reboundSide|basket_rooza_extra_08,3fca3d71,40360419,3f000000,3f800000|bca40524,402ebc41,c02858c2|be75c854,402ebc41,c03dba18|447b2155,43f6a21c,44904f7c,443526eb
+    team|rooza|reboundSide|basket_rooza_extra_08,3fb21736,40204817,3f000000,3f800000|bce48f4c,4019dece,c02803c0|be7dd998,4019dece,c03d6516|447db779,4402b30d,448f4828,443526eb
     team|rooza|dunk0|basket_rooza_21,3fc54dee,40251eb8,3f000000,3f800000|bebd0a36,406c240b,c019a105|bf16d707,406c240b,c02f025b|447a7d6b,43cc7420,44900818,441dd0f8
     team|rooza|walkLoco1|basket_rooza_08,3ffb3a25,4019999a,3f000000,3f800000|3e9d6433,3f8a3d71,c036259b|3db3016d,3f8a3d71,c04b86f1|44772fc4,4404f0fb,449265a6,443526eb
     team|rooza|winner|basket_rooza_extra_09,3fd5af48,40251eb8,3f000000,3f800000|bc856f04,401e83e4,c028810b|be71f590,401e83e4,c03de261|447a632d,44011161,4490cc47,443526eb
     team|rooza|spectator|basket_rooza_extra_11,3fb6351c,4019999a,3f000000,3f800000|bcd98ebc,401374bd,c028123e|be7c7986,401374bd,c03d7394|447d7442,4404f0fb,448f750c,443526eb
+    team|rooza|crossoverFront|basket_rooza_00,3fa46f53,4019999a,3f000000,3f800000|bef322ac,3f03af22,c01d7f42|bf134f3e,3ee82612,c02744ec|447f116a,4404f0fb,448eb340,443526eb
+    team|rooza|behindBackWalkMirror|basket_rooza_07,3fef830a,4019999a,3f000000,3f800000|bf3727a5,3e75c28f,c03d9cf7|bf3727a5,3e75c28f,c03d9cf7|4478401c,4404f0fb,4491e5e7,443526eb
     team|nova|idleBack|nova_idle_back,3f820c4a,4019999a,3f000000,3f800000|3e6e0e3a,3f89976b,c032fd24|3c4c68a8,3f89976b,c0485e7a|44811867,4404f0fb,448d3c49,443526eb
     team|nova|idleFrontMirrorLeft|nova_idle_front,3fd60419,4019999a,3f000000,3f800000|3ee80783,3f8fdf3b,c03c4a80|3e6ec756,3f8fdf3b,c051abd6|447a90cf,4404f0fb,4490cfe4,443526eb
     team|nova|idleSideLift|basket_nova_02,3f1902f1,4019999a,3f000000,3f800000|3d0a74f4,3fbd70a4,c02a9d83|be3eaa72,3fbd70a4,c03ffed9|44835cda,43f88fe2,448ae0fd,442d891a
-    team|nova|dribbleSide|basket_nova_02,3f1902f1,4019999a,3f000000,3f800000|bf164c1c,3ecd0498,c0107227|bf4e9e08,3ecd0498,c025d37d|448386bf,4404f0fb,448af474,443526eb
-    team|nova|dribbleFrontMirror|nova_idle_front,3fd60419,4019999a,3f000000,3f800000|3ee80783,3eff7220,c03c4a80|3e6ec756,3eff7220,c051abd6|447a90cf,4404f0fb,4490cfe4,443526eb
-    team|nova|dribbleBackHigh|nova_idle_back,3f820c4a,4019999a,3f000000,3f800000|3ed487d7,3f89976a,c03aaf97|3e47c7fe,3f89976a,c05010ed|44811867,4404f0fb,448d3c49,443526eb
+    team|nova|dribbleSide|basket_nova_02,3f1902f1,4019999a,3f000000,3f800000|be61e4ed,3f408ce4,c02836ce|bea46e48,3f30f0cc,c031fc78|448386bf,4404f0fb,448af474,443526eb
+    team|nova|dribbleFrontMirror|nova_idle_front,3fd60419,4019999a,3f000000,3f800000|3f0097e3,3f584971,c047d5b3|3ed62aa4,3f497029,c050001b|447a90cf,4404f0fb,4490cfe4,443526eb
+    team|nova|dribbleBackHigh|nova_idle_back,3f820c4a,4019999a,3f000000,3f800000|3e043878,3f03f58a,c033894a|bca7dbbc,3eec8ba4,c0421376|44811867,4404f0fb,448d3c49,443526eb
     team|nova|shotSetFront|nova_shot_front_set,3f7b38aa,4019999a,3f000000,3f800000|bda271d5,4010b552,c025d8f6|be99404d,4010b552,c03b3a4c|44814bfb,4404f0fb,448d0be7,443526eb
     team|nova|releaseSideMirror|basket_nova_17,3f8b378b,402ccccd,3f000000,3f800000|be7f7dd8,40605a1c,c01eacb7|bef062c4,40605a1c,c0340e0d|4480146b,43d4bd47,448d8425,4423c9f0
     team|nova|stealBack|nova_steal_back,3febd7af,3fc7ae15,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4479931a,441685af,4491bde4,443526eb
@@ -850,12 +902,14 @@ private enum RendererGolden {
     team|nova|walkLoco1|basket_nova_08,4005347a,4019999a,3f000000,3f800000|3ea9907b,3f8a3d71,c0372622|3de3b28d,3f8a3d71,c04c8778|4475ced0,4404f0fb,44930b34,443526eb
     team|nova|winner|nova_winner,3f9c9eed,4011eb85,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447fe5fa,4407809f,448e5e0b,443526eb
     team|nova|spectator|nova_spectator,3f28a55e,3fc49ba6,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4483856b,4417034a,448b49b1,443526eb
+    team|nova|crossoverFront|nova_idle_front,3fd60419,4019999a,3f000000,3f800000|bf240856,3f4b33d8,c016817a|bf3dc63e,3f3b97c0,c0204724|447a90cf,4404f0fb,4490cfe4,443526eb
+    team|nova|behindBackWalkMirror|basket_nova_07,3fe2d5e1,4019999a,3f000000,3f800000|bf227ea4,3e75c28f,c04103bd|bf227ea4,3e75c28f,c04103bd|447966cc,4404f0fb,44915bad,443526eb
     team|unicorn_32|idleBack|basket_unicorn_32_01,3fe1c604,4019999a,3f000000,3f800000|3e88fbd7,3f8a3d71,c034778a|3d42bffa,3f8a3d71,c049d8e0|44797f7c,4404f0fb,44915019,443526eb
     team|unicorn_32|idleFrontMirrorLeft|basket_unicorn_32_00,3fe43db1,4019999a,3f000000,3f800000|3e8af64d,3f8a3d71,c034a13b|3d5293aa,3f8a3d71,c04a0291|4479461f,4404f0fb,44916b01,443526eb
     team|unicorn_32|idleSideLift|basket_unicorn_32_02,3faaaaab,4019999a,3f000000,3f800000|3e399a52,3fbd70a4,c030d475|bd1eb576,3fbd70a4,c04635cb|447e146b,43f88fe2,448eee71,442d891a
-    team|unicorn_32|dribbleSide|basket_unicorn_32_02,3faaaaab,4019999a,3f000000,3f800000|bf164c1c,3ecd0498,c0107227|bf4e9e08,3ecd0498,c025d37d|447e808c,4404f0fb,448ef733,443526eb
-    team|unicorn_32|dribbleFrontMirror|basket_unicorn_32_00,3fe43db1,4019999a,3f000000,3f800000|3ed487d7,3ef8d8f8,c03aaf97|3e47c7fe,3ef8d8f8,c05010ed|4479461f,4404f0fb,44916b01,443526eb
-    team|unicorn_32|dribbleBackHigh|basket_unicorn_32_01,3fe1c604,4019999a,3f000000,3f800000|3ed487d7,3f8a3d70,c03aaf97|3e47c7fe,3f8a3d70,c05010ed|44797f7c,4404f0fb,44915019,443526eb
+    team|unicorn_32|dribbleSide|basket_unicorn_32_02,3faaaaab,4019999a,3f000000,3f800000|be4e3bf9,3efbab31,c02905f6|be9a99ce,3edc72ff,c032cba0|447e808c,4404f0fb,448ef733,443526eb
+    team|unicorn_32|dribbleFrontMirror|basket_unicorn_32_00,3fe43db1,4019999a,3f000000,3f800000|3f048466,3f10ad83,c0487b14|3ede03aa,3f01d43b,c050a57c|4479461f,4404f0fb,44916b01,443526eb
+    team|unicorn_32|dribbleBackHigh|basket_unicorn_32_01,3fe1c604,4019999a,3f000000,3f800000|3f06e7cb,3ed4cf1c,c0444e03|3ec1359f,3eb96fac,c052d82f|44797f7c,4404f0fb,44915019,443526eb
     team|unicorn_32|shotSetFront|basket_unicorn_32_12,3ff7058f,40360419,3f000000,3f800000|bdb020c5,402c0150,c02590df|be9cac09,402c0150,c03af235|44770370,43f6a21b,449237cb,443526eb
     team|unicorn_32|releaseSideMirror|basket_unicorn_32_17,3fc88032,402ccccd,3f000000,3f800000|bea498ca,40605a1c,c01ba420|bf0a9e51,40605a1c,c0310576|447a6799,43d4bd47,44903046,4423c9f0
     team|unicorn_32|stealBack|basket_unicorn_32_19,40166b81,40010625,3f000000,3f800000|3e88de5a,3ff9042d,c034751d|3d41d412,3ff9042d,c049d673|4473339e,440d13f6,449482a3,443526eb
@@ -864,12 +918,14 @@ private enum RendererGolden {
     team|unicorn_32|walkLoco1|basket_unicorn_32_08,4005fa23,4019999a,3f000000,3f800000|3eaacd6e,3f8a3d71,c037403a|3de8a659,3f8a3d71,c04ca190|4475aaea,4404f0fb,44931c0b,443526eb
     team|unicorn_32|winner|basket_unicorn_32_extra_09,3febe2bd,40251eb8,3f000000,3f800000|bc1433b0,401e83e4,c028cf30|be6a8aea,401e83e4,c03e3086|44785c82,44011161,4491be5d,443526eb
     team|unicorn_32|spectator|basket_unicorn_32_extra_11,3fcfc913,4019999a,3f000000,3f800000|bc95331c,401374bd,c0286c47|be73ee12,401374bd,c03dcd9d|447b21a6,4404f0fb,44908bf3,443526eb
+    team|unicorn_32|crossoverFront|basket_unicorn_32_00,3fe43db1,4019999a,3f000000,3f800000|bf21605c,3f097667,c016f16d|bf3b1e44,3ef3b49d,c020b717|4479461f,4404f0fb,44916b01,443526eb
+    team|unicorn_32|behindBackWalkMirror|basket_unicorn_32_07,400e18d0,4019999a,3f000000,3f800000|bf401513,3e75c28f,c03c24b3|bf401513,3e75c28f,c03c24b3|44743165,4404f0fb,4493cd20,443526eb
     team|coach_67|idleBack|coach_67_back_standing,3fa24b5b,4019999a,3f000000,3f800000|3ea0929b,3f89c1ca,c03668a5|3dbfbb0d,3f89c1ca,c04bc9fb|447f432d,4404f0fb,448e9be9,443526eb
     team|coach_67|idleFrontMirrorLeft|coach_67_front_defense,3fd3e25f,400ac994,3f000000,3f800000|3ee26857,3f813102,c03bd408|3e6388fe,3f813102,c051355e|447b05e8,4409ddae,4490b8a6,443526eb
     team|coach_67|idleSideLift|basket_coach_67_02,3f5bf0dc,4019999a,3f000000,3f800000|3db08cff,3fbd70a4,c02cd2ef|be090130,3fbd70a4,c0423445|4481d38d,43f88fe2,448c51b3,442d891a
-    team|coach_67|dribbleSide|basket_coach_67_02,3f5bf0dc,4019999a,3f000000,3f800000|bf164c1c,3ecd0498,c0107227|bf4e9e08,3ecd0498,c025d37d|448201c6,4404f0fb,448c615c,443526eb
-    team|coach_67|dribbleFrontMirror|coach_67_front_defense,3fd3e25f,400ac994,3f000000,3f800000|3ee26857,3eee3f18,c03bd408|3e6388fe,3eee3f18,c051355e|447b05e8,4409ddae,4490b8a6,443526eb
-    team|coach_67|dribbleBackHigh|coach_67_back_standing,3fa24b5b,4019999a,3f000000,3f800000|3ed487d7,3f89c1c9,c03aaf97|3e47c7fe,3f89c1c9,c05010ed|447f432d,4404f0fb,448e9be9,443526eb
+    team|coach_67|dribbleSide|basket_coach_67_02,3f5bf0dc,4019999a,3f000000,3f800000|bed63650,3f23f531,c01fe0c7|bf04d911,3f145919,c029a671|448201c6,4404f0fb,448c615c,443526eb
+    team|coach_67|dribbleFrontMirror|coach_67_front_defense,3fd3e25f,400ac994,3f000000,3f800000|3ee3a656,3f2df606,c045673f|3eb8a134,3f1f1cbe,c04d91a7|447b05e8,4409ddae,4490b8a6,443526eb
+    team|coach_67|dribbleBackHigh|coach_67_back_standing,3fa24b5b,4019999a,3f000000,3f800000|3ea4089c,3eefc48c,c03b98e5|3e2edd48,3ed4651c,c04a2311|447f432d,4404f0fb,448e9be9,443526eb
     team|coach_67|shotSetFront|coach_67_shot_front_set,3fa877df,402c0831,3f000000,3f800000|bdb020c5,402034f2,c02590df|be9cac09,402034f2,c03af235|447e6674,43fd7355,448edf3b,443526eb
     team|coach_67|releaseSideMirror|basket_coach_67_17,3fa918de,402ccccd,3f000000,3f800000|be91b698,40605a1c,c01d3212|bf012d38,40605a1c,c0329368|447d5a87,43d4bd47,448ed1b5,4423c9f0
     team|coach_67|stealBack|coach_67_steal_back,3feeb960,40181062,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447859e1,44057475,4491dd50,443526eb
@@ -878,12 +934,14 @@ private enum RendererGolden {
     team|coach_67|walkLoco1|basket_coach_67_08,40072442,4019999a,3f000000,3f800000|3eacab7a,3f8a3d71,c0376794|3df01e89,3f8a3d71,c04cc8ea|447574c5,4404f0fb,44933571,443526eb
     team|coach_67|winner|coach_67_front_celebrate,3fb64256,4014c513,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447d87c0,44068dd6,448f759c,443526eb
     team|coach_67|spectator|coach_67_front_sitting,3f97588e,3fff08b2,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4480543c,440d9247,448e2486,443526eb
+    team|coach_67|crossoverFront|coach_67_front_defense,3fd3e25f,400ac994,3f000000,3f800000|bf11c36c,3f210412,c019837a|bf2b8154,3f1167fa,c0234924|447b05e8,4409ddae,4490b8a6,443526eb
+    team|coach_67|behindBackWalkMirror|basket_coach_67_07,40091e8c,4019999a,3f000000,3f800000|bf0c2346,3e75c28f,c044b206|bf0c2346,3e75c28f,c044b206|447518d2,4404f0fb,44936093,443526eb
     team|zephyr|idleBack|basket_comet_ground_01,3fd23084,402840af,3f000000,3f778b59|bdb020c5,3f966865,c02590df|be9cac09,3f966865,c03af235|447ac005,4401e2e9,4490a715,4436c8e4
     team|zephyr|idleFrontMirrorLeft|basket_comet_ground_00,3fd23084,402840af,3f000000,3f791490|bdb020c5,3f986d44,c02590df|be9cac09,3f986d44,c03af235|447abb5e,44018bb9,4490a6ea,44367d1b
     team|zephyr|idleSideLift|basket_comet_ground_02,3fd23084,402840af,3f000000,3f791490|3e40cdfe,3fcba077,c0312057|bd01e6c6,3fcba077,c04681ad|447a43fd,43f19e6a,4490a2a9,442ee674
-    team|zephyr|dribbleSide|basket_comet_ground_23,3fd230a3,401712f5,3f000000,3f649a56|bf164c1c,3ec04e5e,c0107227|bf4e9e08,3ec04e5e,c025d37d|447b3e89,440b2563,4490a8d3,4439e1c2
-    team|zephyr|dribbleFrontMirror|basket_comet_ground_21,3fd12df1,401712f5,3f000000,3f6a9889|3ed487d7,3ee55a40,c03aaf97|3e47c7fe,3ee55a40,c05010ed|447b45f0,4409fad3,44909d48,4438da3d
-    team|zephyr|dribbleBackHigh|basket_comet_ground_22,3fd230a3,401712f5,3f000000,3f6fbb30|3ed487d7,3f7ba8be,c03aaf97|3e47c7fe,3f7ba8be,c05010ed|447b20e8,4408fa44,4490a7c0,4437f7d3
+    team|zephyr|dribbleSide|basket_comet_ground_23,3fd230a3,401712f5,3f000000,3f649a56|be5b700b,3ef062cf,c0287ad7|bea133d6,3ed12a9d,c0324081|447b3e89,440b2563,4490a8d3,4439e1c2
+    team|zephyr|dribbleFrontMirror|basket_comet_ground_21,3fd12df1,401712f5,3f000000,3f6a9889|3eb6821a,3f013766,c041aff3|3e8b7cf8,3ee4bc3e,c049da5b|447b45f0,4409fad3,44909d48,4438da3d
+    team|zephyr|dribbleBackHigh|basket_comet_ground_22,3fd230a3,401712f5,3f000000,3f6fbb30|3ec9437b,3ef19de6,c03ea978|3e795306,3ed63e76,c04d33a4|447b20e8,4408fa44,4490a7c0,4437f7d3
     team|zephyr|shotSetFront|basket_comet_ground_15,3fd12db2,4025b9d8,3f000000,3f7e703b|bdb020c5,401ac57f,c02590df|be9cac09,401ac57f,c03af235|447ace52,44013467,44909b50,44357317
     team|zephyr|releaseSideMirror|basket_zephyr_17,3fa8a4af,402ccccd,3f000000,3f800000|be9170bb,40605a1c,c01d37d3|bf010a49,40605a1c,c0329929|447d6570,43d4bd46,448ecca4,4423c9f0
     team|zephyr|stealBack|basket_comet_ground_19,3fd230a3,401712f5,3f000000,3f5b2f45|bdb020c5,3f4b288b,c02590df|be9cac09,3f4b288b,c03af235|447b577c,440cf8c6,4490a9ba,443b7e64
@@ -892,12 +950,14 @@ private enum RendererGolden {
     team|zephyr|walkLoco1|basket_comet_ground_08,3fd2306b,4018157f,3f000000,3f7bbf72|3e40cdde,3f8cf2c8,c0312056|bd01e746,3f8cf2c8,c04681ac|447afc38,44064a99,4490a694,4435e525
     team|zephyr|winner|zephyr_front_celebrate,40108963,4045023b,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4472d2e8,43ec48b7,44940255,443526eb
     team|zephyr|spectator|zephyr_front_sitting,40154e8d,403a83a9,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|44722c12,43f38ad8,44946a5c,443526eb
+    team|zephyr|crossoverFront|basket_comet_ground_21,3fd12df1,401712f5,3f000000,3f6a9889|bf06c1a2,3ef88159,c01b5364|bf207f8a,3ed94927,c025190e|447b45f0,4409fad3,44909d48,4438da3d
+    team|zephyr|behindBackWalkMirror|basket_comet_ground_07,3fd2306b,4018157f,3f000000,3f7ae5de|bf0f07e4,3e75c28f,c0443817|bf0f07e4,3e75c28f,c0443817|447afe86,440675b0,4490a6aa,44360b1e
     team|kyra|idleBack|basket_gaya_ground_01,4014f1f3,402129cc,3f000000,3f789b52|bdb020c5,3f916870,c02590df|be9cac09,3f916870,c03af235|4472e322,4403f785,44946174,4436851c
     team|kyra|idleFrontMirrorLeft|basket_gaya_ground_00,4014f1f3,402129cc,3f000000,3f7a747e|bdb020c5,3f93bc34,c02590df|be9cac09,3f93bc34,c03af235|4472dcc6,4403938f,449461b5,44362daf
     team|kyra|idleSideLift|basket_gaya_ground_02,4014f1f3,402129cc,3f000000,3f7b6113|3e9aff77,3fc81947,c035f32a|3da96e7d,3fc81947,c04b5480|44724c06,43f55f20,44946783,442e68b6
-    team|kyra|dribbleSide|basket_gaya_ground_23,4014f215,400129ee,3f000000,3f7350b1|bf164c1c,3ec04e5e,c0107227|bf4e9e08,3ec04e5e,c025d37d|447398c0,440f1fa0,44946114,4437081c
-    team|kyra|dribbleFrontMirror|basket_gaya_ground_21,4014f215,400129ee,3f000000,3f6eb3bc|3ed487d7,3ee55a40,c03aaf97|3e47c7fe,3ee55a40,c05010ed|4473a517,440fe19d,44946091,4437b67e
-    team|kyra|dribbleBackHigh|basket_gaya_ground_22,4014f215,400129ee,3f000000,3f6d8cd2|3ed487d7,3f733332,c03aaf97|3e47c7fe,3f733332,c05010ed|4473a82a,441011ff,44946071,4437e1fe
+    team|kyra|dribbleSide|basket_gaya_ground_23,4014f215,400129ee,3f000000,3f7350b1|be78bc57,3ef69d49,c0274621|beafd9fc,3ed76517,c0310bcb|447398c0,440f1fa0,44946114,4437081c
+    team|kyra|dribbleFrontMirror|basket_gaya_ground_21,4014f215,400129ee,3f000000,3f6eb3bc|3e489239,3f00931e,c03aeb37|3de50fe6,3ee373ad,c043159f|4473a517,440fe19d,44946091,4437b67e
+    team|kyra|dribbleBackHigh|basket_gaya_ground_22,4014f215,400129ee,3f000000,3f6d8cd2|3ed59b2b,3ea68132,c03fad92|3e890133,3e8b21c0,c04e37be|4473a82a,441011ff,44946071,4437e1fe
     team|kyra|shotSetFront|basket_gaya_ground_15,4014f215,401f6b1a,3f000000,3f7c432d|bdb020c5,40138698,c02590df|be9cac09,40138698,c03af235|4472dfee,4403c589,449461f9,4435d633
     team|kyra|releaseSideMirror|basket_kyra_17,3f864530,402ccccd,3f000000,3f800000|be798ae0,40605a1c,c01eeb66|beed6948,40605a1c,c0344cbc|44804fe1,43d4bd48,448d4ced,4423c9f0
     team|kyra|stealBack|basket_gaya_ground_19,4014f215,400129ee,3f000000,3f6c6541|bdb020c5,3f506dd3,c02590df|be9cac09,3f506dd3,c03af235|4473ab40,44104277,44946050,44380d90
@@ -906,40 +966,46 @@ private enum RendererGolden {
     team|kyra|walkLoco1|basket_gaya_ground_08,4014f222,40120967,3f000000,3f800000|3e9affb6,3f8c31fc,c035f32f|3da96f79,3f8c31fc,c04b5485|44731c06,440776b0,4494627d,443526eb
     team|kyra|winner|basket_kyra_extra_09,3fc44f30,40251eb8,3f000000,3f800000|bcb3deb4,401e83e4,c02843e1|be77c386,401e83e4,c03da537|447bf91c,44011161,44900ed0,443526eb
     team|kyra|spectator|basket_kyra_extra_11,3fbf258d,4019999a,3f000000,3f800000|bcc1aacc,401374bd,c02831b5|be797d08,401374bd,c03d930b|447ca472,4404f0fb,448fd685,443526eb
+    team|kyra|crossoverFront|basket_gaya_ground_21,4014f215,400129ee,3f000000,3f6eb3bc|beb9573a,3ef98693,c0224135|beecd30c,3eda4e61,c02c06df|4473a517,440fe19d,44946091,4437b67e
+    team|kyra|behindBackWalkMirror|basket_gaya_ground_07,4014f222,40120967,3f000000,3f800000|bf1941e9,3e75c28f,c0428910|bf1941e9,3e75c28f,c0428910|44731c06,440776b0,4494627d,443526eb
     team|kyra_original|idleBack|basket_kyra_original_01,40155032,4020be73,3f000000,3f7b72c5|bdb020c5,3f94991f,c02590df|be9cac09,3f94991f,c03af235|4472ca75,44038137,449469dd,4435fe1c
     team|kyra_original|idleFrontMirrorLeft|basket_kyra_original_00,40155032,4020be73,3f000000,3f7c9668|bdb020c5,3f96075d,c02590df|be9cac09,3f96075d,c03af235|4472c68b,440343b4,44946a07,4435c84c
     team|kyra_original|idleSideLift|basket_kyra_original_02,40155032,4020be73,3f000000,3f7edd05|3e9b7d67,3fcc1637,c035fd88|3dab663d,3fcc1637,c04b5ede|447230bb,43f42698,4494701e,442dc003
-    team|kyra_original|dribbleSide|basket_kyra_original_02,40155032,4020be73,3f000000,3f7edd05|bf164c1c,3ed83504,c0107227|bf4e9e08,3ed83504,c025d37d|4472beb5,4402c8b3,44946a58,44355cb4
-    team|kyra_original|dribbleFrontMirror|basket_kyra_original_00,40155032,4020be73,3f000000,3f7c9668|3ed487d7,3f035457,c03aaf97|3e47c7fe,3f035457,c05010ed|4472c68b,440343b4,44946a07,4435c84c
-    team|kyra_original|dribbleBackHigh|basket_kyra_original_01,40155032,4020be73,3f000000,3f7b72c5|3ed487d7,3f94991e,c03aaf97|3e47c7fe,3f94991e,c05010ed|4472ca75,44038137,449469dd,4435fe1c
+    team|kyra_original|dribbleSide|basket_kyra_original_02,40155032,4020be73,3f000000,3f7edd05|be78fb37,3f9828b5,c027438b|beaff96c,3f905aa9,c0310935|4472beb5,4402c8b3,44946a58,44355cb4
+    team|kyra_original|dribbleFrontMirror|basket_kyra_original_00,40155032,4020be73,3f000000,3f7c9668|b87ca400,3f3bc9e4,c032a92d|bdac3420,3f2cf09c,c03ad395|4472c68b,440343b4,44946a07,4435c84c
+    team|kyra_original|dribbleBackHigh|basket_kyra_original_01,40155032,4020be73,3f000000,3f7b72c5|3ee241ff,3efe2236,c040b830|3e95a807,3ee2c2c6,c04f425c|4472ca75,44038137,449469dd,4435fe1c
     team|kyra_original|shotSetFront|basket_kyra_original_12,40155051,4027e37e,3f000000,3f7cbb1b|bdb020c5,401babe0,c02590df|be9cac09,401babe0,c03af235|44729f44,4400db53,44946a09,4435c863
     team|kyra_original|releaseSideMirror|basket_kyra_original_17,40155051,4027e37e,3f000000,3f800000|bef38df4,40576a52,c0152432|bf3218e6,40576a52,c02a8588|44714d3e,43d83f03,449477af,4423c9f0
     team|kyra_original|stealBack|basket_kyra_original_19,40155032,401774de,3f000000,3f66a401|bdb020c5,3f66c88c,c02590df|be9cac09,3f66c88c,c03af235|44733eb9,440aa2e4,4494672b,44398b0f
-    team|kyra_original|reboundSide|basket_kyra_original_32,4015503f,40042adc,3f000000,3f791490|3e9b7d79,3f6f78b5,c035fd8a|3dab6685,3f6f78b5,c04b5ee0|447368d0,440d37f1,449469b5,443633d3
+    team|kyra_original|reboundSide|basket_kyra_original_32,403910e6,4023d07d,3f000000,3f791490|3ecb43d4,3f9467f2,c039ec54|3e353ff8,3f9467f2,c04f4daa|446c3fd1,44030021,449773d6,44367419
     team|kyra_original|dunk0|basket_kyra_original_21,40155032,401774de,3f000000,3f800000|bdb020c5,405b2b4c,c02590df|be9cac09,405b2b4c,c03af235|44713d2b,43d64590,44947c34,441dd0f8
     team|kyra_original|walkLoco1|basket_kyra_original_08,40155042,40105005,3f000000,3f7d7732|3e9b7d7d,3f87aec5,c035fd8a|3dab6695,3f87aec5,c04b5ee0|44731c0d,440882a1,44946a30,4435928d
     team|kyra_original|winner|basket_kyra_original_33,4015503f,40042adc,3f000000,3f7a771d|bdb020c5,3f7254e6,c02590df|be9cac09,3f7254e6,c03af235|447364fe,440cfbfa,449469df,4435fe11
     team|kyra_original|spectator|basket_kyra_original_35,4015503f,40042adc,3f000000,3f7a771d|3e9b7d79,3f7254e6,c035fd8a|3dab6685,3f7254e6,c04b5ee0|447364fe,440cfbfa,449469df,4435fe11
+    team|kyra_original|crossoverFront|basket_kyra_original_00,40155032,4020be73,3f000000,3f7c9668|be4960e3,3f2db630,c0293920|be982c42,3f1e1a18,c032feca|4472c68b,440343b4,44946a07,4435c84c
+    team|kyra_original|behindBackWalkMirror|basket_kyra_original_07,40155042,40105005,3f000000,3f7d7732|bf3a0618,3e75c28f,c03d240c|bf3a0618,3e75c28f,c03d240c|44731c0d,440882a1,44946a30,4435928d
     team|flare|idleBack|flare_back_standing,3fbfffff,402094f1,3f000000,3f800000|3eca9e34,3f8edd8e,c039deb2|3e33f4b8,3f8edd8e,c04f4008|447c71df,44029930,448fdfd3,443526eb
     team|flare|idleFrontMirrorLeft|flare_front_defense,3ffc37db,400f2095,3f000000,3f800000|3f0b5b25,3f8543f4,c0402247|3ea61273,3f8543f4,c055839d|44774cc5,44086df8,44927075,443526eb
     team|flare|idleSideLift|basket_flare_02,3f47ce0c,4019999a,3f000000,3f800000|3d90432b,3fbd70a4,c02c28d3|be19261a,3fbd70a4,c0418a29|448249e1,43f88fe2,448be2c5,442d891a
-    team|flare|dribbleSide|basket_flare_02,3f47ce0c,4019999a,3f000000,3f800000|bf164c1c,3ecd0498,c0107227|bf4e9e08,3ecd0498,c025d37d|448276cc,4404f0fb,448bf393,443526eb
-    team|flare|dribbleFrontMirror|flare_front_defense,3ffc37db,400f2095,3f000000,3f800000|3f0b5b25,3ef304fc,c0402247|3ea61273,3ef304fc,c055839d|44774cc5,44086df8,44927075,443526eb
-    team|flare|dribbleBackHigh|flare_back_standing,3fbfffff,402094f1,3f000000,3f800000|3ed487d7,3f8edd8d,c03aaf97|3e47c7fe,3f8edd8d,c05010ed|447c71df,44029930,448fdfd3,443526eb
+    team|flare|dribbleSide|basket_flare_02,3f47ce0c,4019999a,3f000000,3f800000|be91b260,3f32bb0a,c02584a6|bec52e32,3f231ef2,c02f4a50|448276cc,4404f0fb,448bf393,443526eb
+    team|flare|dribbleFrontMirror|flare_front_defense,3ffc37db,400f2095,3f000000,3f800000|3f0b3473,3f2c3be5,c04994f3|3eeb63c3,3f1d629d,c051bf5b|44774cc5,44086df8,44927075,443526eb
+    team|flare|dribbleBackHigh|flare_back_standing,3fbfffff,402094f1,3f000000,3f800000|3e9cab18,3efef522,c03afdaf|3e202240,3ee395b2,c04987db|447c71df,44029930,448fdfd3,443526eb
     team|flare|shotSetFront|flare_shot_front_set,3fc32c33,4019999a,3f000000,3f800000|bdb020c5,400dd411,c02590df|be9cac09,400dd411,c03af235|447c46dc,4404f0fb,4490026b,443526eb
     team|flare|releaseSideMirror|basket_flare_17,3fbf6358,402ccccd,3f000000,3f800000|be9f1e01,40605a1c,c01c179a|bf07e0ec,40605a1c,c03178f0|447b42a9,43d4bd47,448fca8c,4423c9f0
     team|flare|stealBack|flare_steal_back,4008396e,4008b439,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4475998c,440a8db9,44934d0e,443526eb
-    team|flare|reboundSide|flare_rebound_side,3f973fac,401e3540,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|448018c8,44036585,448e2376,443526eb
+    team|flare|reboundSide|flare_rebound_side,3fbe2986,4046e979,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447bf14f,43eaf5e4,448fcbc9,443526eb
     team|flare|dunk0|flare_dunk_back_one_hand,3ffab700,4030a3d7,3f000000,3f800000|3f0612ca,4073b7ba,c03f43a1|3e9b81bd,4073b7ba,c054a4f7|44753495,43c4150b,44926116,441dd0f8
     team|flare|walkLoco1|basket_flare_08,40163b49,4019999a,3f000000,3f800000|3ec4dde6,3f8a3d71,c039657f|3e28741c,3f8a3d71,c04ec6d5|4472b72f,4404f0fb,44947e88,443526eb
-    team|flare|winner|flare_front_celebrate,403e412a,40832095,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4468a787,43bd9e3f,4497e75e,443526eb
-    team|flare|spectator|flare_front_sitting,40168ba3,40776b0e,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447090f6,43c8780c,4494855f,443526eb
+    team|flare|winner|flare_front_celebrate,3fb249d9,3ff5c290,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|447e5053,440f15ed,448f4a4f,443526eb
+    team|flare|spectator|flare_front_sitting,3f8962fd,3fe1cac1,3f000000,3f800000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|44811002,4412536f,448d8c4f,443526eb
+    team|flare|crossoverFront|flare_front_defense,3ffc37db,400f2095,3f000000,3f800000|bf2477eb,3f1f1aa3,c0166f1b|bf3e35d3,3f0f7e8b,c02034c5|44774cc5,44086df8,44927075,443526eb
+    team|flare|behindBackWalkMirror|basket_flare_07,400e64a5,4019999a,3f000000,3f800000|bf0d583a,3e75c28f,c0447f28|bf0d583a,3e75c28f,c0447f28|4474239f,4404f0fb,4493d396,443526eb
     team|ace_23|idleBack|basket_ace_23_01,3fa56a57,4019999a,3f000000,3f800000|3e312eaa,3f8a3d71,c0307bbb|bd406416,3f8a3d71,c045dd11|447efa9f,4404f0fb,448ebdf1,443526eb
     team|ace_23|idleFrontMirrorLeft|basket_ace_23_00,3fb5792e,4019999a,3f000000,3f800000|3e4aee76,3f8a3d71,c0318b0c|bcb2c9cc,3f8a3d71,c046ec62|447d8553,4404f0fb,448f6d0a,443526eb
     team|ace_23|idleSideLift|basket_ace_23_02,3f354280,4019999a,3f000000,3f800000|3d650cca,3fbd70a4,c02b8c27|be28047c,3fbd70a4,c040ed7d|4482b6db,43f88fe2,448b7c9c,442d891a
-    team|ace_23|dribbleSide|basket_ace_23_02,3f354280,4019999a,3f000000,3f800000|bf164c1c,3ecd0498,c0107227|bf4e9e08,3ecd0498,c025d37d|4482e294,4404f0fb,448b8e77,443526eb
-    team|ace_23|dribbleFrontMirror|basket_ace_23_00,3fb5792e,4019999a,3f000000,3f800000|3ed487d7,3ef8d8f8,c03aaf97|3e47c7fe,3ef8d8f8,c05010ed|447d8553,4404f0fb,448f6d0a,443526eb
-    team|ace_23|dribbleBackHigh|basket_ace_23_01,3fa56a57,4019999a,3f000000,3f800000|3ed487d7,3f8a3d70,c03aaf97|3e47c7fe,3f8a3d70,c05010ed|447efa9f,4404f0fb,448ebdf1,443526eb
+    team|ace_23|dribbleSide|basket_ace_23_02,3f354280,4019999a,3f000000,3f800000|be51c5e7,3f1f313f,c028e0ac|be9c5ec4,3f0f9527,c032a656|4482e294,4404f0fb,448b8e77,443526eb
+    team|ace_23|dribbleFrontMirror|basket_ace_23_00,3fb5792e,4019999a,3f000000,3f800000|3ed0841c,3f1022a2,c043d408|3ea57efa,3f01495a,c04bfe70|447d8553,4404f0fb,448f6d0a,443526eb
+    team|ace_23|dribbleBackHigh|basket_ace_23_01,3fa56a57,4019999a,3f000000,3f800000|3eb6bfba,3eda6cec,c03d234c|3e544b84,3ebf0d7a,c04bad78|447efa9f,4404f0fb,448ebdf1,443526eb
     team|ace_23|shotSetFront|basket_ace_23_12,3fd70bc3,40360419,3f000000,3f800000|bdb020c5,402c0150,c02590df|be9cac09,402c0150,c03af235|4479f3f4,43f6a21c,4490db1f,443526eb
     team|ace_23|releaseSideMirror|basket_ace_23_17,3f9cbd93,402ccccd,3f000000,3f800000|be8a4872,40605a1c,c01dcea8|befaec4a,40605a1c,c0332ffe|447e8393,43d4bd47,448e47c4,4423c9f0
     team|ace_23|stealBack|basket_ace_23_19,400c856d,40010625,3f000000,3f800000|3e79ed94,3ff9042d,c0337a3e|3cc52f24,3ff9042d,c048db94|4474fb0b,440d13f6,4493aac2,443526eb
@@ -948,12 +1014,14 @@ private enum RendererGolden {
     team|ace_23|walkLoco1|basket_ace_23_08,3ff42675,4019999a,3f000000,3f800000|3e97b7ad,3f8a3d71,c035ae09|3d9c4f55,3f8a3d71,c04b0f5f|4477d449,4404f0fb,4492187b,443526eb
     team|ace_23|winner|basket_ace_23_extra_09,3fc84b21,40251eb8,3f000000,3f800000|bca938e4,401e83e4,c02851e7|be766ecc,401e83e4,c03db33d|447b9c08,44011161,44903a42,443526eb
     team|ace_23|spectator|basket_ace_23_extra_11,3fa5face,4019999a,3f000000,3f800000|bd02769a,401374bd,c027d91f|be80f2ab,401374bd,c03d3a75|447eed81,4404f0fb,448ec418,443526eb
+    team|ace_23|crossoverFront|basket_ace_23_00,3fb5792e,4019999a,3f000000,3f800000|bf0cd210,3f0729a1,c01a53cd|bf268ff8,3eef1b11,c0241977|447d8553,4404f0fb,448f6d0a,443526eb
+    team|ace_23|behindBackWalkMirror|basket_ace_23_07,3fe30f96,4019999a,3f000000,3f800000|bf03a1b9,3e75c28f,c0461888|bf03a1b9,3e75c28f,c0461888|4479618f,4404f0fb,44915e23,443526eb
     team|buddy_23|idleBack|basket_buddy_23_01,3face0b3,4019999a,3f000000,3f800000|3e3d25f6,3f8a3d71,c030f9d0|bd1086e6,3f8a3d71,c0465b26|447e4d26,4404f0fb,448f0f50,443526eb
     team|buddy_23|idleFrontMirrorLeft|basket_buddy_23_00,3fe0c7cf,4019999a,3f000000,3f800000|3e883007,3f8a3d71,c03466c3|3d3c617a,3f8a3d71,c049c819|44799691,4404f0fb,44914545,443526eb
     team|buddy_23|idleSideLift|basket_buddy_23_02,3fdef7bf,4019999a,3f000000,3f800000|3e86bbf6,3fbd70a4,c0344822|3d30c0f2,3fbd70a4,c049a978|44794711,43f88fe2,44912eaf,442d891a
-    team|buddy_23|dribbleSide|basket_buddy_23_02,3fdef7bf,4019999a,3f000000,3f800000|bf164c1c,3ecd0498,c0107227|bf4e9e08,3ecd0498,c025d37d|4479c0b5,4404f0fb,44913181,443526eb
-    team|buddy_23|dribbleFrontMirror|basket_buddy_23_00,3fe0c7cf,4019999a,3f000000,3f800000|3ed487d7,3ef8d8f8,c03aaf97|3e47c7fe,3ef8d8f8,c05010ed|44799691,4404f0fb,44914545,443526eb
-    team|buddy_23|dribbleBackHigh|basket_buddy_23_01,3face0b3,4019999a,3f000000,3f800000|3ed487d7,3f8a3d70,c03aaf97|3e47c7fe,3f8a3d70,c05010ed|447e4d26,4404f0fb,448f0f50,443526eb
+    team|buddy_23|dribbleSide|basket_buddy_23_02,3fdef7bf,4019999a,3f000000,3f800000|be5fb4cf,3f23f531,c0284ddc|bea35638,3f145919,c0321386|4479c0b5,4404f0fb,44913181,443526eb
+    team|buddy_23|dribbleFrontMirror|basket_buddy_23_00,3fe0c7cf,4019999a,3f000000,3f800000|3e836a0a,3f466277,c03d7b36|3e30c9cf,3f37892f,c045a59e|44799691,4404f0fb,44914545,443526eb
+    team|buddy_23|dribbleBackHigh|basket_buddy_23_01,3face0b3,4019999a,3f000000,3f800000|3eb10b55,3eef34c6,c03cab14|3e48e2ba,3ed3d554,c04b3540|447e4d26,4404f0fb,448f0f50,443526eb
     team|buddy_23|shotSetFront|basket_buddy_23_12,3fcf3233,40360419,3f000000,3f800000|bdb020c5,402c0150,c02590df|be9cac09,402c0150,c03af235|447aacb2,43f6a21c,44908587,443526eb
     team|buddy_23|releaseSideMirror|basket_buddy_23_17,3fda0ea2,402ccccd,3f000000,3f800000|beaf2761,40605a1c,c01ac5a7|bf0fe59c,40605a1c,c03026fd|4478c18b,43d4bd47,4490f442,4423c9f0
     team|buddy_23|stealBack|basket_buddy_23_19,401590ad,40010625,3f000000,3f800000|3e87d732,3ff9042d,c0345f73|3d399ad2,3ff9042d,c049c0c9|44735af1,440d13f6,44946ffe,443526eb
@@ -962,12 +1030,14 @@ private enum RendererGolden {
     team|buddy_23|walkLoco1|basket_buddy_23_08,4007b105,4019999a,3f000000,3f800000|3ead8d2f,3f8a3d71,c0377a28|3df3a55d,3f8a3d71,c04cdb7e|44755b35,4404f0fb,4493416f,443526eb
     team|buddy_23|winner|basket_buddy_23_extra_09,3fda1031,40251eb8,3f000000,3f800000|bc7376c0,401e83e4,c0289074|be707f1b,401e83e4,c03df1ca|4479fce3,44011160,4490fc06,443526eb
     team|buddy_23|spectator|basket_buddy_23_extra_11,3fbd57e9,4019999a,3f000000,3f800000|bcc67c8c,401374bd,c0282b5c|be7a1740,401374bd,c03d8cb2|447cce60,4404f0fb,448fc2db,443526eb
+    team|buddy_23|crossoverFront|basket_buddy_23_00,3fe0c7cf,4019999a,3f000000,3f800000|bee1465e,3f3704ff,c01ef7a5|bf0a6118,3f2768e7,c028bd4f|44799691,4404f0fb,44914545,443526eb
+    team|buddy_23|behindBackWalkMirror|basket_buddy_23_07,40087507,4019999a,3f000000,3f800000|bf52ac86,3e75c28f,c039151c|bf52ac86,3e75c28f,c039151c|4475379c,4404f0fb,44935221,443526eb
     team|<null>|idleBack|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|<null>|idleFrontMirrorLeft|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|<null>|idleSideLift|null|3dc829ef,3fd33333,c02d4f56|bdfa656f,3fd33333,c042b0ac|null
-    team|<null>|dribbleSide|null|bf164c1c,3edda420,c0107227|bf4e9e08,3edda420,c025d37d|null
-    team|<null>|dribbleFrontMirror|null|3ed487d7,3f092ba4,c03aaf97|3e47c7fe,3f092ba4,c05010ed|null
-    team|<null>|dribbleBackHigh|null|3ed487d7,3f9fffff,c03aaf97|3e47c7fe,3f9fffff,c05010ed|null
+    team|<null>|dribbleSide|null|bf25961e,3f86e51f,c0163ffd|bf3f5406,3f7e2e26,c02005a7|null
+    team|<null>|dribbleFrontMirror|null|3eb1b87c,3f9494ef,c0414b0e|3e86b35a,3f8d284b,c0497576|null
+    team|<null>|dribbleBackHigh|null|3ec282e7,3f3a762d,c03e1b2c|3e6bd1de,3f2cc675,c04ca558|null
     team|<null>|shotSetFront|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|<null>|releaseSideMirror|null|be8a1ade,4009999a,c01dd268|befabeb6,4009999a,c03333be|null
     team|<null>|stealBack|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
@@ -976,12 +1046,14 @@ private enum RendererGolden {
     team|<null>|walkLoco1|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|<null>|winner|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|<null>|spectator|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
+    team|<null>|crossoverFront|null|bf013a7e,3f86e51f,c01c3c61|bf1af866,3f7e2e26,c026020b|null
+    team|<null>|behindBackWalkMirror|null|bee5e355,3e75c28f,c048d7e0|bee5e355,3e75c28f,c048d7e0|null
     team|vector_x|idleBack|-,401ccccd,401ccccd,3f000000,3f700000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4471aaae,440724ae,44950af4,443806bb
     team|vector_x|idleFrontMirrorLeft|-,401ccccd,401ccccd,3f000000,3f700000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4471aaae,440724ae,44950af4,443806bb
     team|vector_x|idleSideLift|-,401ccccd,401ccccd,3f000000,3f700000|3dc829ef,3fd33333,c02d4f56|bdfa656f,3fd33333,c042b0ac|44711a71,43fd1073,4495125f,4430784d
-    team|vector_x|dribbleSide|-,401ccccd,401ccccd,3f000000,3f700000|bf164c1c,3edda420,c0107227|bf4e9e08,3edda420,c025d37d|4471aaae,440724ae,44950af4,443806bb
-    team|vector_x|dribbleFrontMirror|-,401ccccd,401ccccd,3f000000,3f700000|3ed487d7,3f092ba4,c03aaf97|3e47c7fe,3f092ba4,c05010ed|4471aaae,440724ae,44950af4,443806bb
-    team|vector_x|dribbleBackHigh|-,401ccccd,401ccccd,3f000000,3f700000|3ed487d7,3f9fffff,c03aaf97|3e47c7fe,3f9fffff,c05010ed|4471aaae,440724ae,44950af4,443806bb
+    team|vector_x|dribbleSide|-,401ccccd,401ccccd,3f000000,3f700000|bf25961e,3f86e51f,c0163ffd|bf3f5406,3f7e2e26,c02005a7|4471aaae,440724ae,44950af4,443806bb
+    team|vector_x|dribbleFrontMirror|-,401ccccd,401ccccd,3f000000,3f700000|3eb1b87c,3f9494ef,c0414b0e|3e86b35a,3f8d284b,c0497576|4471aaae,440724ae,44950af4,443806bb
+    team|vector_x|dribbleBackHigh|-,401ccccd,401ccccd,3f000000,3f700000|3ec282e7,3f3a762d,c03e1b2c|3e6bd1de,3f2cc675,c04ca558|4471aaae,440724ae,44950af4,443806bb
     team|vector_x|shotSetFront|-,401ccccd,401ccccd,3f000000,3f700000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4471aaae,440724ae,44950af4,443806bb
     team|vector_x|releaseSideMirror|-,401ccccd,401ccccd,3f000000,3f700000|be8a1ade,4009999a,c01dd268|befabeb6,4009999a,c03333be|44706196,43e6fdef,44951bdf,4426cd0d
     team|vector_x|stealBack|-,401ccccd,401ccccd,3f000000,3f700000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4471aaae,440724ae,44950af4,443806bb
@@ -990,12 +1062,14 @@ private enum RendererGolden {
     team|vector_x|walkLoco1|-,401ccccd,401ccccd,3f000000,3f700000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4471aaae,440724ae,44950af4,443806bb
     team|vector_x|winner|-,401ccccd,401ccccd,3f000000,3f700000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4471aaae,440724ae,44950af4,443806bb
     team|vector_x|spectator|-,401ccccd,401ccccd,3f000000,3f700000|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|4471aaae,440724ae,44950af4,443806bb
+    team|vector_x|crossoverFront|-,401ccccd,401ccccd,3f000000,3f700000|bf013a7e,3f86e51f,c01c3c61|bf1af866,3f7e2e26,c026020b|4471aaae,440724ae,44950af4,443806bb
+    team|vector_x|behindBackWalkMirror|-,401ccccd,401ccccd,3f000000,3f700000|bee5e355,3e75c28f,c048d7e0|bee5e355,3e75c28f,c048d7e0|4471aaae,440724ae,44950af4,443806bb
     team|unregistered|idleBack|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|unregistered|idleFrontMirrorLeft|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|unregistered|idleSideLift|null|3dc829ef,3fd33333,c02d4f56|bdfa656f,3fd33333,c042b0ac|null
-    team|unregistered|dribbleSide|null|bf164c1c,3edda420,c0107227|bf4e9e08,3edda420,c025d37d|null
-    team|unregistered|dribbleFrontMirror|null|3ed487d7,3f092ba4,c03aaf97|3e47c7fe,3f092ba4,c05010ed|null
-    team|unregistered|dribbleBackHigh|null|3ed487d7,3f9fffff,c03aaf97|3e47c7fe,3f9fffff,c05010ed|null
+    team|unregistered|dribbleSide|null|bf25961e,3f86e51f,c0163ffd|bf3f5406,3f7e2e26,c02005a7|null
+    team|unregistered|dribbleFrontMirror|null|3eb1b87c,3f9494ef,c0414b0e|3e86b35a,3f8d284b,c0497576|null
+    team|unregistered|dribbleBackHigh|null|3ec282e7,3f3a762d,c03e1b2c|3e6bd1de,3f2cc675,c04ca558|null
     team|unregistered|shotSetFront|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|unregistered|releaseSideMirror|null|be8a1ade,4009999a,c01dd268|befabeb6,4009999a,c03333be|null
     team|unregistered|stealBack|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
@@ -1004,6 +1078,8 @@ private enum RendererGolden {
     team|unregistered|walkLoco1|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|unregistered|winner|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
     team|unregistered|spectator|null|3dc829ef,3fa00000,c02d4f56|bdfa656f,3fa00000,c042b0ac|null
+    team|unregistered|crossoverFront|null|bf013a7e,3f86e51f,c01c3c61|bf1af866,3f7e2e26,c026020b|null
+    team|unregistered|behindBackWalkMirror|null|bee5e355,3e75c28f,c048d7e0|bee5e355,3e75c28f,c048d7e0|null
     """
     /// name maxEdge inSampleSize decodedW decodedH finalW finalH
     static let decodes = """
@@ -1511,7 +1587,7 @@ final class RendererTests: XCTestCase {
     // MARK: - Metal
 
     func testUniformLayoutMatchesTheShaderStruct() {
-        XCTAssertEqual(MemoryLayout<TripleUniforms>.stride, 144)
+        XCTAssertEqual(MemoryLayout<TripleUniforms>.stride, 160)
         XCTAssertEqual(MemoryLayout<TripleUniforms>.offset(of: \.vp), 0)
         XCTAssertEqual(MemoryLayout<TripleUniforms>.offset(of: \.color), 64)
         XCTAssertEqual(MemoryLayout<TripleUniforms>.offset(of: \.floorPhoto), 80)
@@ -1522,6 +1598,9 @@ final class RendererTests: XCTestCase {
         XCTAssertEqual(MemoryLayout<TripleUniforms>.offset(of: \.team), 120)
         XCTAssertEqual(MemoryLayout<TripleUniforms>.offset(of: \.spin), 124)
         XCTAssertEqual(MemoryLayout<TripleUniforms>.offset(of: \.mode), 128)
+        // Android 2ba5512: uFloorEnd and uGround (MSL `float floorEnd` after `int mode`, `float4 ground` at 144).
+        XCTAssertEqual(MemoryLayout<TripleUniforms>.offset(of: \.floorEnd), 132)
+        XCTAssertEqual(MemoryLayout<TripleUniforms>.offset(of: \.ground), 144)
     }
 
     func testShaderLibraryCompiles() throws {

@@ -504,6 +504,10 @@ final class Court2Tests: XCTestCase {
             XCTAssertEqual(court.humanWalkingDribbleHandSign, -1, label)
             XCTAssertFalse(court.humanCrossBehind, "the first crossover is in front: \(label)")
             XCTAssertTrue(court.humanWalkingBallPassInFront, label)
+            // Android 2ba5512 (856864a): the world ball goes from the old hand through the floor, starting now.
+            XCTAssertEqual(court.humanVisualCrossAtMs, now / 1_000_000, label)
+            XCTAssertEqual(court.humanVisualCrossFrom, 1, label)
+            XCTAssertFalse(court.humanVisualCrossBehind, label)
 
             // Hesitation merges with max(); crossover overwrites (a shorter stun can shorten a longer one).
             court.oneOnOneBotReactionLockedUntilNanos = 0
@@ -518,6 +522,8 @@ final class Court2Tests: XCTestCase {
             XCTAssertEqual(court.humanDribbleHandSign, 1, label)
             XCTAssertTrue(court.humanCrossBehind, "a repeat within 2.2 s goes behind the back: \(label)")
             XCTAssertFalse(court.humanWalkingBallPassInFront, label)
+            XCTAssertEqual(court.humanVisualCrossFrom, -1, label)
+            XCTAssertTrue(court.humanVisualCrossBehind, "the behind-the-back switch passes behind the body: \(label)")
             let lockBeforeSpin = court.oneOnOneBotReactionLockedUntilNanos
 
             // Contact spin (bodies touching).
@@ -541,6 +547,9 @@ final class Court2Tests: XCTestCase {
             XCTAssertEqual(court.humanSpinAt, now, label)
             XCTAssertEqual(court.humanCrossAt, now, label)
             XCTAssertEqual(court.humanDribbleHandSign, -1, label)
+            // 2ba5512: the spin pulls the ball round in front of the body (a switch that is not behind the back).
+            XCTAssertEqual(court.humanVisualCrossFrom, 1, label)
+            XCTAssertFalse(court.humanVisualCrossBehind, label)
             court.playerMoveAnimator?.cancel()
 
             // Shot escape while aiming (side step: 1.34 jump over 430 ms).
@@ -561,6 +570,47 @@ final class Court2Tests: XCTestCase {
 
     /// RefinementTest.humanDriveFinishesAndSpinHaveRealMotion (spin half): the spin starts at the current feet
     /// (the synchronous fraction-0 update does not move the body) and has moved the body after 230 ms.
+    /// Android 2ba5512 (856864a): the 1-on-1 world ball bounces from the hand every 600 ms, counted from when the player
+    /// got the ball or from the end of the last hand switch (DribbleBall.soloPhase01), and standing with a live
+    /// dribble is a stationary dribble.
+    func testOneOnOneWorldBallStartsEachBounceInTheHand() {
+        let court = TripleShotCourtView()
+        court.layout(0, 0, 1080, 2400)
+        court.oneOnOneEnabled = true
+        court.botEnabled = true
+        court.shotGuidesVisible = false
+        court.sharedHorseBallOwner = .BOT
+        court.giveSharedHorseBallToHuman()
+        let gotBallMs = T0 / 1_000_000
+        XCTAssertEqual(court.humanBallSinceMs, gotBallMs)
+        court.cancelHumanIdleDribble()
+        XCTAssertEqual(court.currentHumanMotion(), .DRIBBLE, "standing with a live 1-on-1 dribble")
+        var state = court.stableSoloState(raw: court.humanRendererState(), human: true)
+        XCTAssertEqual(state.dribblePhase01, 0, "in the hand when the ball arrives")
+        XCTAssertEqual(state.crossoverProgress, 1, "no hand switch on its way")
+        AndroidKitTestLoop.advance(millis: 300)
+        state = court.stableSoloState(raw: court.humanRendererState(), human: true)
+        XCTAssertEqual(state.dribblePhase01, 0.5, accuracy: 1e-6, "on the floor half a bounce later")
+        // Getting the ball again while holding it does not restart the bounce.
+        court.giveSharedHorseBallToHuman()
+        XCTAssertEqual(court.humanBallSinceMs, gotBallMs)
+        court.cancelHumanIdleDribble()
+        // A hand switch: the next bounce starts in the other hand when the switch ends (420 ms later).
+        court.humanSwitchHands(from: 1, behind: false)
+        let switchMs = ASystem.nanoTime() / 1_000_000
+        XCTAssertEqual(court.humanVisualCrossAtMs, switchMs)
+        state = court.stableSoloState(raw: court.humanRendererState(), human: true)
+        XCTAssertEqual(state.crossoverProgress, 0)
+        XCTAssertEqual(state.crossoverFrom, 1)
+        AndroidKitTestLoop.advance(millis: 420)
+        state = court.stableSoloState(raw: court.humanRendererState(), human: true)
+        XCTAssertEqual(state.crossoverProgress, 1)
+        XCTAssertEqual(state.dribblePhase01, 0, "back in the hand at the end of the switch")
+        // Outside 1-on-1 the renderer keeps its own phase and the old 420 ms crossover clock.
+        court.oneOnOneEnabled = false
+        XCTAssertEqual(court.currentHumanMotion(), .IDLE)
+    }
+
     func testSpinStartsInPlaceAndMovesTheBodyWithin230Ms() {
         let court = TripleShotCourtView()
         court.oneOnOneEnabled = true

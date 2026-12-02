@@ -617,15 +617,19 @@ final class Game2Tests: XCTestCase {
         horse.horseTurnMessage = "turn"
         horse.updateHud()
         XCTAssertEqual(horse.timeText.text, "HORSE")
-        XCTAssertEqual(horse.scoreText.text, "You 0/5\nHORSE")
+        // Android 2ba5512: the whole name on its own line, then the marks and their count (HorseMarks).
+        XCTAssertEqual(horse.scoreText.text, "You\nHORSE 0/5")
+        XCTAssertEqual(horse.scoreText.contentDescription, "You 0/5")
         XCTAssertEqual(horse.botScoreText.visibility, AView.VISIBLE)
-        XCTAssertEqual(horse.botScoreText.text, "Gaya 0/5\nHORSE")
+        XCTAssertEqual(horse.botScoreText.text, "Gaya\nHORSE 0/5")
+        XCTAssertEqual(horse.botScoreText.maxLines, Int(Int32.max))
         XCTAssertEqual(horse.streakText.text, "turn")
         XCTAssertEqual(horse.ballsText.visibility, AView.GONE)
         setLanguage("he")
         horse.updateHud()
         XCTAssertEqual(horse.timeText.text, "חיובים")
-        XCTAssertEqual(horse.scoreText.text, "אני 0/5\nHORSE")
+        // Hebrew ("חיובים") shows five dots that fill one by one.
+        XCTAssertEqual(horse.scoreText.text, "אני\n\u{25CB}\u{25CB}\u{25CB}\u{25CB}\u{25CB} 0/5")
 
         setLanguage("en")
         let live = makeAttachedFragment(makeConfig(gameType: .HORSE, limitMode: .BALLS_ONLY, roomId: "ROOM42"))

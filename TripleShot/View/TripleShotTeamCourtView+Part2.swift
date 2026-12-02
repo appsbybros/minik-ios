@@ -1,7 +1,9 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 69f01a4), LINES 3940-5926, statement by statement
-// (spec 12-team2). Part 2 of the split class (DESIGN 2.9/2.10): the class, every stored property, the nested types of
+// Port of view/TripleShotTeamCourtView.kt (Android 2ba5512), LINES 4008-6007 at 2ba5512 (3940-5926 at 69f01a4),
+// statement by statement (spec 12-team2). 2ba5512 (feed623): a computer pump fake ends the dribble
+// (dribbleHold.pickUp; the faker stops and keeps the two-hand hold), giveBall gives a fresh dribble, a player who ended
+// the dribble does not travel, and the companion has CROSSOVER_MS and PICKED_UP_HOLD_MOTION. Part 2 of the split class (DESIGN 2.9/2.10): the class, every stored property, the nested types of
 // lines 1-3939 and the `override func onDraw(_:) { onDraw_impl(_:) }` stub live in TripleShotTeamCourtView.swift
 // (part 1). This file holds only methods, the nested `Transform` type (Kotlin L5560) and the companion object as
 // static members. The `L...` numbers in the MARKs and notes below are the Kotlin line numbers of the earlier port
@@ -42,6 +44,13 @@ extension TripleShotTeamCourtView {
         if !handler.hasBall || ballInFlight { return }
         handler.motion = TripleShotPlayerRenderer.Motion.SHOT_LOW
         handler.actionLockUntil = now + 520
+        // The fake ends the dribble (owner 2026-12-02): from now on this player passes, shoots or pivots, and the
+        // picture stays the two-hand hold instead of going back to a dribble (updateOpponentOffense).
+        dribbleHold.pickUp(holderId: handler.id, now: now)
+        handler.travelScale = 0
+        handler.targetX = handler.x
+        handler.targetY = handler.y
+        ALog.i("TRIPLE_PLAY", "pumpFake actor=\(handler.id) pickedUp=true")
         let fakeRead: Float =
             (defender.profile.ratings.defense.toFloat() * 0.42 + defender.profile.ratings.agility.toFloat() * 0.32) / 100
         if random.nextFloat() < (0.52 - fakeRead * 0.22).coerceIn(0.18, 0.48) {
@@ -50,7 +59,7 @@ extension TripleShotTeamCourtView {
         }
         postAction(action: { [self] in
             if handler.hasBall && !ballInFlight && handler.motion == TripleShotPlayerRenderer.Motion.SHOT_LOW {
-                handler.motion = TripleShotPlayerRenderer.Motion.DRIBBLE
+                handler.motion = withBallMotion(actor: handler)
                 invalidate()
             }
         }, delay: 430)
@@ -982,8 +991,9 @@ extension TripleShotTeamCourtView {
             case .DUNK, .RELEASE, .SHOT_LOW, .SHOT_MID, .SHOT_SET, .BLOCK, .REBOUND: actionPose = true
             default: actionPose = false
             }
+            // A player who ended the dribble may pivot but not travel with the ball.
             if actor.travelScale <= 0 || now < actor.screenedUntil || now < actor.screenHoldUntil ||
-                (actionPose && now < actor.actionLockUntil) ||
+                (actionPose && now < actor.actionLockUntil) || (actor.hasBall && !dribbleHold.mayDribble(holderId: actor.id)) ||
                 (ballFlightKind == .PASS && actor.id == passReceiverId && !(passReceiverRuns && now >= passReactAt)) {
                 actor.vx = 0; actor.vy = 0
                 continue
@@ -1009,7 +1019,7 @@ extension TripleShotTeamCourtView {
             if moving { actor.lastMeaningfulMovementAt = now }
             actor.trail.add(now: now, px: actor.x, py: actor.y)
             if now - actor.lastStealAttempt > 360 && actor.jumpUntil <= now {
-                actor.motion = actor.hasBall ? TripleShotPlayerRenderer.Motion.DRIBBLE
+                actor.motion = actor.hasBall ? withBallMotion(actor: actor)
                     : moving ? TripleShotPlayerRenderer.Motion.WALK : TripleShotPlayerRenderer.Motion.IDLE
             }
             actor.facing = basketballFacing(actor: actor, moveDx: actor.vx, moveDy: actor.vy)
@@ -1268,6 +1278,7 @@ extension TripleShotTeamCourtView {
         let now = gameTime()
         for it in actors { it.hasBall = false }
         actor.hasBall = true
+        dribbleHold.ballCaught()
         actor.motion = TripleShotPlayerRenderer.Motion.DRIBBLE
         actor.facing = facingTowardAttackingHoop(actor: actor)
         actor.possessionReceivedAt = now
@@ -1385,7 +1396,7 @@ extension TripleShotTeamCourtView {
         let started = actor.jumpStarted
         postAction(action: {
             if actor.jumpStarted == started && actor.motion == motion {
-                actor.motion = actor.hasBall ? TripleShotPlayerRenderer.Motion.DRIBBLE
+                actor.motion = actor.hasBall ? self.withBallMotion(actor: actor)
                     : TripleShotPlayerRenderer.Motion.IDLE
                 actor.actionLockUntil = 0
             }
@@ -1655,7 +1666,7 @@ extension TripleShotTeamCourtView {
             motion: actor.motion,
             dribblePhase01: actor.dribblePhase,
             dribbleHandSign: actor.dribbleHandSign,
-            crossoverProgress: ((gameTime() &- actor.crossAt).toFloat() / 420).coerceIn(0, 1),
+            crossoverProgress: ((gameTime() &- actor.crossAt).toFloat() / Self.CROSSOVER_MS.toFloat()).coerceIn(0, 1),
             crossoverFrom: actor.crossFrom, crossoverBehind: actor.crossBehind,
             moving: actor.visual.moving && gameTime() >= actor.fallenUntil,
             movingFast: abs(actor.vx) + abs(actor.vy) > 11,
@@ -2059,6 +2070,10 @@ extension TripleShotTeamCourtView {
 
     // Team dribble intentionally mirrors the mature 1v1 visual cadence.
     static let TEAM_DRIBBLE_PERIOD_MS: Int64 = 740
+    /** Length of a crossover / behind-the-back bounce from one hand to the other. */
+    static let CROSSOVER_MS: Int64 = 420
+    /** Two hands on the ball at the waist (the low shot-gather picture): the hold after an ended dribble. */
+    static let PICKED_UP_HOLD_MOTION = TripleShotPlayerRenderer.Motion.SHOT_LOW
     static let TEAM_DRIBBLE_AMPLITUDE_DP: Float = 46
 
     // Independent AI heartbeats/cooldowns. Team possessions are deliberately readable, not

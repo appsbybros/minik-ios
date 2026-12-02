@@ -1,6 +1,6 @@
 import Foundation
 
-/// Port of `TripleShotDemoActivity.kt` (Android snapshot dd722e5), statement by statement (spec 18 §3.1, §4.1, §4.12).
+/// Port of `TripleShotDemoActivity.kt` (Android 2ba5512), statement by statement (spec 18 §3.1, §4.1, §4.12).
 ///
 /// The only launcher activity. Its manifest entry (portrait, `configChanges="orientation|screenSize|
 /// smallestScreenSize|screenLayout|keyboardHidden"`, so rotation never recreates it) is registered by
@@ -11,9 +11,14 @@ import Foundation
 /// (`FamilySkyUi.watch`, `TripleShotControls.watch`, family first, like the Android listener order) on the decor view,
 /// so every screen hosted here is re-skinned like on Android, and adds the navigator `TripleShotHostFragment`.
 ///
-/// Not ported (DESIGN 3, spec 18 §8.11): the debug-only `qaCapture` / `language` locale override of L11-16
-/// (`BuildConfig.DEBUG && intent.getBooleanExtra("qaCapture", false)`). `savedInstanceState` is always null on iOS
-/// (an activity is never recreated), so the host fragment is always added.
+/// Android 2ba5512: `onCreate` first starts Firebase on a background thread (TripleShotFirebaseRepository.warmUp), so
+/// the first answer of a match no longer freezes the screen; DEBUG builds log every finger down and up on the window
+/// (TRIPLE_TAP, `dispatchTouchEvent`, ALog), as QaTapLog logs what the answers receive.
+///
+/// Not ported (DESIGN 3, spec 18 §8.11): the debug-only `qaCapture` / `language` locale override of L12-17
+/// (`BuildConfig.DEBUG && intent.getBooleanExtra("qaCapture", false)`) and the debug-only "qaQuestionIds" extra of
+/// L18-22 (TripleShotQuestionRepository.qaQuestionIds): the iOS app has no debug launch extras.
+/// `savedInstanceState` is always null on iOS (an activity is never recreated), so the host fragment is always added.
 final class TripleShotDemoActivity: AActivity {
 
     /// Registers the Swift builder of `R.layout.activity_triple_shot_demo` once (ALayoutInflater).
@@ -31,7 +36,8 @@ final class TripleShotDemoActivity: AActivity {
     }
 
     override func onCreate(_ savedInstanceState: ABundle?) {
-        // L11-16 (debug-only qaCapture locale override): not ported.
+        TripleShotFirebaseRepository.warmUp()
+        // L12-17 (debug-only qaCapture locale override) and L18-22 (debug-only qaQuestionIds): not ported.
         super.onCreate(savedInstanceState)
         // App Store captures only (TripleShotScreenshot; inert for normal launches): stage the capture's settings.
         TripleShotScreenshot.prepare(activity: self)
@@ -44,6 +50,16 @@ final class TripleShotDemoActivity: AActivity {
         }
         // App Store captures only: open the requested scene once Home is showing.
         TripleShotScreenshot.start(activity: self)
+    }
+
+    /** Debug builds: every finger down and up on the window (TRIPLE_TAP), to compare with what the answers received. */
+    override func dispatchTouchEvent(_ ev: AMotionEvent) -> Bool {
+        #if DEBUG
+        if ev.actionMasked == AMotionEvent.ACTION_DOWN || ev.actionMasked == AMotionEvent.ACTION_UP {
+            ALog.i("TRIPLE_TAP", "window touch=\(ev.actionMasked) x=\(ev.rawX.toInt()) y=\(ev.rawY.toInt())")
+        }
+        #endif
+        return super.dispatchTouchEvent(ev)
     }
 
     override func onConfigurationChanged(_ newConfig: AConfiguration) {

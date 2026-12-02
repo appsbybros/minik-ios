@@ -196,15 +196,26 @@ final class Game1Tests: XCTestCase {
     // MARK: - Texts (L675-695, L1541-1549)
 
     func testHorsePenaltyDisplay() {
-        let f = TripleShotGameFragment()
-        XCTAssertEqual(f.horsePenaltyDisplay(count: -3), "\u{2014}")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 0), "\u{2014}")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 1), "H")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 2), "HO")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 3), "HOR")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 4), "HORS")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 5), "HORSE")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 9), "HORSE")
+        // Android 2ba5512 (HorseMarks.result): English keeps the earned H-O-R-S-E letters ("—" for none); Hebrew
+        // ("חיובים") shows five dots that fill one by one.
+        let f = fragmentWithHost()
+        if configurationIsHebrew() {
+            let empty = "\u{25CB}", filled = "\u{25CF}"
+            XCTAssertEqual(f.horsePenaltyDisplay(count: -3), String(repeating: empty, count: 5))
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 0), String(repeating: empty, count: 5))
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 2), filled + filled + empty + empty + empty)
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 5), String(repeating: filled, count: 5))
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 9), String(repeating: filled, count: 5))
+        } else {
+            XCTAssertEqual(f.horsePenaltyDisplay(count: -3), "\u{2014}")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 0), "\u{2014}")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 1), "H")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 2), "HO")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 3), "HOR")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 4), "HORS")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 5), "HORSE")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 9), "HORSE")
+        }
     }
 
     func testLiveHorseTextFollowsTheConfigurationLanguage() {
@@ -258,7 +269,9 @@ final class Game1Tests: XCTestCase {
         let topHud: ALinearLayout = try XCTUnwrap(root.findViewById(R.id.topHud))
         let hudParams = try XCTUnwrap(topHud.layoutParams as? AConstraintLayout.LayoutParams)
         XCTAssertEqual(hudParams.width, 0)
-        XCTAssertEqual(hudParams.height, px(38))   // 6c38131 (1ddda77): 30 -> 38 dp
+        // 6c38131 (1ddda77): 30 -> 38 dp; Android 2ba5512: wrap_content with minHeight 38dp (a long name adds a line).
+        XCTAssertEqual(hudParams.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(topHud.minimumHeight, px(38))
         XCTAssertEqual(hudParams.marginStart, px(6))
         XCTAssertEqual(hudParams.topMargin, px(5))
         XCTAssertEqual(hudParams.startToStart, AConstraintLayout.LayoutParams.PARENT_ID)
@@ -275,7 +288,9 @@ final class Game1Tests: XCTestCase {
         XCTAssertEqual(timeText.currentTextColor, AColor.parseColor("#142129"))
         let botScoreText: ATextView = try XCTUnwrap(root.findViewById(R.id.botScoreText))
         XCTAssertEqual(botScoreText.visibility, AView.GONE)
-        XCTAssertEqual(botScoreText.ellipsize, ATextUtils.TruncateAt.MIDDLE)
+        // Android 2ba5512: no singleLine / ellipsize / maxLines (the whole bot name).
+        XCTAssertNil(botScoreText.ellipsize)
+        XCTAssertEqual(botScoreText.maxLines, Int(Int32.max))
         XCTAssertEqual(botScoreText.currentTextColor, AColor.parseColor("#6B3EB4"))
         let ballsText: ATextView = try XCTUnwrap(root.findViewById(R.id.ballsText))
         XCTAssertEqual(ballsText.visibility, AView.GONE)
@@ -293,9 +308,23 @@ final class Game1Tests: XCTestCase {
         XCTAssertEqual(cardParams.leftMargin, px(7))
         XCTAssertEqual(cardParams.topMargin, px(3))
         XCTAssertEqual(cardParams.topToBottom, R.id.topHud)
+        // Android 2ba5512: the card stops 80dp above the bottom; past that its content scrolls (questionScroll).
+        XCTAssertEqual(cardParams.bottomMargin, px(80))
+        XCTAssertEqual(cardParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertTrue(cardParams.constrainedHeight)
+        XCTAssertEqual(cardParams.verticalBias, 0)
         XCTAssertEqual(questionCard.elevation, dimen(6))
-        XCTAssertEqual(questionCard.children.count, 5)
-        XCTAssertEqual(questionCard.children.dropFirst().map { $0.viewId ?? "" },
+        XCTAssertEqual(questionCard.children.count, 2)
+        XCTAssertEqual(questionCard.children.dropFirst().map { $0.viewId ?? "" }, [R.id.questionScroll])
+        let questionScroll: AScrollView = try XCTUnwrap(root.findViewById(R.id.questionScroll))
+        XCTAssertFalse(questionScroll.isFillViewport)
+        XCTAssertEqual(questionScroll.overScrollMode, AView.OVER_SCROLL_NEVER)
+        XCTAssertEqual(questionScroll.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(questionScroll.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        let questionColumn = try XCTUnwrap(questionScroll.children.first as? ALinearLayout)
+        XCTAssertEqual(questionScroll.children.count, 1)
+        XCTAssertEqual(questionColumn.orientation, ALinearLayout.VERTICAL)
+        XCTAssertEqual(questionColumn.children.map { $0.viewId ?? "" },
                        [R.id.questionText, R.id.horseMoveHelpDismissText, R.id.answerStrip, R.id.feedbackText])
         let help: AButton = try XCTUnwrap(root.findViewById(R.id.tutorialHelpButton))
         XCTAssertEqual(help.layoutParams?.width, px(32))
@@ -307,7 +336,9 @@ final class Game1Tests: XCTestCase {
         XCTAssertTrue((root.findViewById(R.id.categoryText) as AView?) is OutlinedTextView)
         let questionText: ATextView = try XCTUnwrap(root.findViewById(R.id.questionText))
         XCTAssertTrue(questionText is OutlinedTextView)
-        XCTAssertEqual(questionText.maxLines, 4)
+        // Android 2ba5512: the whole question (no maxLines, no ellipsize).
+        XCTAssertEqual(questionText.maxLines, Int(Int32.max))
+        XCTAssertNil(questionText.ellipsize)
         XCTAssertEqual(questionText.textSize, spPx(15.5))
         XCTAssertFalse(questionText.includeFontPadding)
         XCTAssertEqual(questionText.lineSpacingExtra, Float(px(1)))
@@ -316,7 +347,7 @@ final class Game1Tests: XCTestCase {
         let feedbackText: ATextView = try XCTUnwrap(root.findViewById(R.id.feedbackText))
         XCTAssertTrue(feedbackText is OutlinedTextView)
         XCTAssertEqual(feedbackText.visibility, AView.GONE)
-        XCTAssertEqual(feedbackText.maxLines, 8)
+        XCTAssertEqual(feedbackText.maxLines, Int(Int32.max))
         XCTAssertEqual(feedbackText.textSize, spPx(16))
         XCTAssertEqual((feedbackText.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(4))
 

@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android f5bc7f9), part 2 of 2: lines 1628-3341 (spec 16-one2).
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 2ba5512), part 2 of 2: lines 1634-3358 (spec 16-one2).
 //
 // An extension of the class declared in TripleShotOneOnOneFragment.swift (DESIGN 2.9 / 2.10): methods, the static
 // companion constants and newInstance only; every stored property and every `override` lives in part 1. Kotlin
@@ -10,7 +10,10 @@ import Foundation
 // search, shot), the possession-question race, bidi and gendered-string helpers, HUD and score flashes, the end of
 // the match (winner, rematch, exit), the rating helpers and the companion object.
 //
-// Not ported: `applyHumanShootingRating` (L3132-3162, no caller: spec 16 sections 1.1 / 9.4).
+// Not ported: `applyHumanShootingRating` (L3149-3179, no caller: spec 16 sections 1.1 / 9.4).
+// Android 2ba5512: player names in status, feedback and result lines go through bidiSafeName; the possession question
+// and its answers are whole (WholeText at questionPromptSp / questionAnswerSp), each new question starts the card's
+// oneOnOneQuestionScroll at the top (QuestionScroll), and QaTapLog logs answer taps in DEBUG builds.
 // Since Android bd01803 bidiSafeQuestionPrompt delegates to model/QuestionBidi, so the former iOS-only regex helper
 // (`One2Regex`, the Kotlin `Regex` arithmetic pattern) is gone with the Kotlin Regex.
 
@@ -75,7 +78,7 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_rebound_bot_female,
                     neutralRes: R.string.minik_swish_one_on_one_rebound_bot_neutral
                 ),
-                botProfile.displayName
+                bidiSafeName(raw: botProfile.displayName)
             )
             // A real rebound continues from the place where it was caught; do not reset.
             scheduleBotPossession(alreadyHasBall: true, resetCheck: false)
@@ -239,7 +242,7 @@ extension TripleShotOneOnOneFragment {
                         femaleRes: R.string.minik_swish_one_on_one_made_female,
                         neutralRes: R.string.minik_swish_one_on_one_made_neutral
                     ),
-                    self.playerName.kotlinIsBlank ? self.humanProfile.displayName : self.playerName,
+                    self.bidiSafeName(raw: self.playerName.kotlinIsBlank ? self.humanProfile.displayName : self.playerName),
                     self.pointsFor(zone: zone)
                 )
                 self.updateHud()
@@ -265,7 +268,7 @@ extension TripleShotOneOnOneFragment {
                             femaleRes: R.string.minik_swish_one_on_one_blocked_by_bot_female,
                             neutralRes: R.string.minik_swish_one_on_one_blocked_by_bot_neutral
                         ),
-                        self.botProfile.displayName
+                        self.bidiSafeName(raw: self.botProfile.displayName)
                     )
                 } else {
                     self.statusText.text = self.getString(
@@ -275,7 +278,7 @@ extension TripleShotOneOnOneFragment {
                             femaleRes: R.string.minik_swish_one_on_one_missed_rebound_female,
                             neutralRes: R.string.minik_swish_one_on_one_missed_rebound_neutral
                         ),
-                        self.playerName.kotlinIsBlank ? self.humanProfile.displayName : self.playerName
+                        self.bidiSafeName(raw: self.playerName.kotlinIsBlank ? self.humanProfile.displayName : self.playerName)
                     )
                 }
                 self.updateHud()
@@ -557,7 +560,7 @@ extension TripleShotOneOnOneFragment {
 
         statusText.text = getString(
             R.string.minik_swish_one_on_one_bot_searching_better_shot,
-            botProfile.displayName
+            bidiSafeName(raw: botProfile.displayName)
         )
 
         // `lateinit var improve: Runnable; improve = object : Runnable { ... }`
@@ -677,7 +680,7 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_bot_aiming_female,
                     neutralRes: R.string.minik_swish_one_on_one_bot_aiming_neutral
                 ),
-                botProfile.displayName
+                bidiSafeName(raw: botProfile.displayName)
             )
         case .LAYUP:
             statusText.text = getString(
@@ -686,10 +689,10 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_bot_layup_female,
                     neutralRes: R.string.minik_swish_one_on_one_bot_layup_neutral
                 ),
-                botProfile.displayName
+                bidiSafeName(raw: botProfile.displayName)
             )
         case .DUNK:
-            statusText.text = getString(R.string.minik_swish_one_on_one_bot_dunk, botProfile.displayName)
+            statusText.text = getString(R.string.minik_swish_one_on_one_bot_dunk, bidiSafeName(raw: botProfile.displayName))
         }
         updateControls()
 
@@ -761,7 +764,7 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_made_female,
                     neutralRes: R.string.minik_swish_one_on_one_made_neutral
                 ),
-                botProfile.displayName,
+                bidiSafeName(raw: botProfile.displayName),
                 pointsFor(zone: zone)
             )
             updateHud()
@@ -789,7 +792,7 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_missed_rebound_female,
                     neutralRes: R.string.minik_swish_one_on_one_missed_rebound_neutral
                 ),
-                botProfile.displayName
+                bidiSafeName(raw: botProfile.displayName)
             )
         }
         updateHud()
@@ -892,9 +895,11 @@ extension TripleShotOneOnOneFragment {
         pendingQuestionWinnerHuman = nil
         pendingQuestionNeedsAnother = false
         questionContinueButton.visibility = AView.GONE
-        questionPrompt.text = bidiSafeQuestionPrompt(raw: question.prompt)
+        WholeText.question(questionPrompt, bidiSafeQuestionPrompt(raw: question.prompt), questionPromptSp())
         questionFeedback.setText(res: R.string.minik_swish_one_on_one_question_first_correct)
         resetQuestionAnswerStyles(question: question)
+        if let questionScroll: AScrollView = view?.findViewById(R.id.oneOnOneQuestionScroll) { QuestionScroll.newQuestion(questionScroll) }
+        QaTapLog.questionShown("1v1", questionButtons)
 
         if let r = botQuestionRunnable { handler.removeCallbacks(r) }
         botQuestionRunnable = nil
@@ -1016,6 +1021,7 @@ extension TripleShotOneOnOneFragment {
     }
 
     func submitHumanPossessionAnswer(index: Int) {
+        QaTapLog.log("1v1 answer \(index) click active=\(possessionQuestionActive) answered=\(humanAnsweredCurrentQuestion)")
         if !possessionQuestionActive || possessionQuestions.isEmpty || humanAnsweredCurrentQuestion { return }
         guard let question = currentPossessionQuestion() else { return }
         // If the app was backgrounded/suspended, delayed Handler callbacks may not have had a
@@ -1101,8 +1107,21 @@ extension TripleShotOneOnOneFragment {
             button.backgroundTintList = AColorStateList.valueOf(AColor.argb(238, 255, 255, 255))
             button.strokeColor = AColorStateList.valueOf(AColor.rgb(104, 178, 170))
             button.setTextColor(AColor.rgb(26, 45, 49))
-            if let answer = answer { button.text = answer.text }
+            if let answer = answer { WholeText.question(button, answer.text, questionAnswerSp()) }
         }
+    }
+
+    func isLandscapeLayout() -> Bool {
+        return resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
+    }
+
+    /** The question card's sizes in fragment_triple_shot_one_on_one.xml (layout and layout-land). */
+    func questionPromptSp() -> Float {
+        return isLandscapeLayout() ? 15 : 17
+    }
+
+    func questionAnswerSp() -> Float {
+        return isLandscapeLayout() ? 12 : 14
     }
 
     func revealQuestionAnswer(question: TripleShotQuestion, selectedIndex: Int? = nil) {
@@ -1118,7 +1137,7 @@ extension TripleShotOneOnOneFragment {
                 button.setTextColor(AColor.rgb(20, 92, 48))
                 // Kotlin `startsWith("✓ ")` compares UTF-16 units.
                 if !button.text.utf16.starts(with: Self.ONE2_CHECK_MARK_PREFIX.utf16) {
-                    button.text = Self.ONE2_CHECK_MARK_PREFIX + button.text
+                    WholeText.show(button, Self.ONE2_CHECK_MARK_PREFIX + button.text, questionAnswerSp())
                 }
             } else if selectedIndex == index {
                 button.backgroundTintList = AColorStateList.valueOf(AColor.rgb(255, 145, 159))
@@ -1452,7 +1471,7 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_bot_wins_female,
                     neutralRes: R.string.minik_swish_one_on_one_bot_wins_neutral
                 ),
-                winner.displayName
+                bidiSafeName(raw: winner.displayName)
             )
         }
         resultScore.text = getString(

@@ -1,6 +1,12 @@
 import Foundation
 
-// Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame f5bc7f9), spec 05.
+// Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame 2ba5512), spec 05.
+// Android 2ba5512 adds `warmUp` (companion): Firebase Auth and the Realtime Database are loaded once on a background
+// thread when the app opens, so the first repository, created at the first answer of a match, no longer freezes the
+// screen. On iOS the thread warms the SDK through AFirebaseApp.kitWarmUp (AKitAdditionsUI.swift): FirebaseApp is
+// configured on the main thread as every AFirebaseApp.getInstance() does, and the SDK's Auth and Database instances
+// (thread-safe, cached by the SDK) are created on the warm-up thread; AndroidKit's own instance caches stay
+// main-thread only.
 //
 // Translated statement by statement onto AndroidKit's Android-shaped Firebase (AFirebase.swift,
 // AFirebaseCodec.swift) and the wire codecs of Model/TripleShotModelsFirebase.swift, so every path, key, JSON type,
@@ -1047,6 +1053,36 @@ final class TripleShotFirebaseRepository {
     static let ROOM_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     static let MAX_REPLAY_SAMPLES = 60
     static let LIVE_EVENT_GRACE_MS: Int64 = 750
+
+    /// Kotlin `private val warmUpStarted = java.util.concurrent.atomic.AtomicBoolean(false)`.
+    nonisolated(unsafe) private static var warmUpStarted = false
+    private static let warmUpLock = NSLock()
+
+    /// `warmUpStarted.compareAndSet(false, true)`.
+    private static func claimWarmUp() -> Bool {
+        warmUpLock.lock()
+        defer { warmUpLock.unlock() }
+        if warmUpStarted { return false }
+        warmUpStarted = true
+        return true
+    }
+
+    /**
+     * Loads and starts Firebase Auth and Realtime Database once, on a background thread, when the app opens.
+     * Without it the first repository is created on the main thread at the first answer of a match (to record it
+     * for My progress), and that cold start froze the screen for seconds on slow devices.
+     */
+    static func warmUp() {
+        if !claimWarmUp() { return }
+        // `DATABASE_URL.trimEnd('/')`
+        let url = AFirebaseApp.trimmedURL(DATABASE_URL)
+        let thread = Thread {
+            // runCatching { FirebaseAuth.getInstance(); FirebaseDatabase.getInstance(url).getReference(ROOT_NODE) }
+            AFirebaseApp.kitWarmUp(databaseUrl: url, rootNode: TripleShotFirebaseRepository.ROOT_NODE)
+        }
+        thread.name = "firebase-warm-up"
+        thread.start()
+    }
 }
 
 // MARK: - Exceptions created by the repository

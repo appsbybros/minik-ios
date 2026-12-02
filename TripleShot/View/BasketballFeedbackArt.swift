@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of view/BasketballFeedbackArt.kt (Android snapshot dd722e5), statement by statement (spec 07 §3.4, §4.1.4-§4.1.6,
+// Port of view/BasketballFeedbackArt.kt (Android 2ba5512; 4b3a52a: Kyra's block and side rebound heights), statement by statement (spec 07 §3.4, §4.1.4-§4.1.6,
 // §6.3.3, §6.3.4). The cell tables are transcribed literally (same order, same Float literals). Quirk kept: the
 // socket x is 0.7 * w for every cell index with index % 3 == 2 (spec 07 §8.8).
 
@@ -34,12 +34,12 @@ enum BasketballFeedbackArt {
         CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_24, anchorX01: 0.5, anchorY01: 0.97436, ballSourceX: 104.500, ballSourceY: 66.300, targetHeightDp: 181.395),
         CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_25, anchorX01: 0.5, anchorY01: 0.97949, ballSourceX: 104.500, ballSourceY: 66.300, targetHeightDp: 181.395),
         CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_26, anchorX01: 0.5, anchorY01: 0.98462, ballSourceX: 146.300, ballSourceY: 66.300, targetHeightDp: 181.395),
-        CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_27, anchorX01: 0.5, anchorY01: 0.92308, ballSourceX: 104.500, ballSourceY: 101.400, targetHeightDp: 181.395),
-        CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_28, anchorX01: 0.5, anchorY01: 0.96410, ballSourceX: 104.500, ballSourceY: 101.400, targetHeightDp: 181.395),
-        CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_29, anchorX01: 0.5, anchorY01: 1.00000, ballSourceX: 146.300, ballSourceY: 101.400, targetHeightDp: 181.395),
+        CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_27, anchorX01: 0.5, anchorY01: 0.92308, ballSourceX: 104.500, ballSourceY: 101.400, targetHeightDp: 220.3),
+        CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_28, anchorX01: 0.5, anchorY01: 0.96410, ballSourceX: 104.500, ballSourceY: 101.400, targetHeightDp: 220.4),
+        CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_29, anchorX01: 0.5, anchorY01: 1.00000, ballSourceX: 146.300, ballSourceY: 101.400, targetHeightDp: 243.0),
         CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_30, anchorX01: 0.5, anchorY01: 0.95676, ballSourceX: 104.500, ballSourceY: 96.200, targetHeightDp: 172.093),
         CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_31, anchorX01: 0.5, anchorY01: 0.97297, ballSourceX: 104.500, ballSourceY: 96.200, targetHeightDp: 172.093),
-        CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_32, anchorX01: 0.5, anchorY01: 0.97297, ballSourceX: 146.300, ballSourceY: 96.200, targetHeightDp: 172.093),
+        CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_32, anchorX01: 0.5, anchorY01: 0.97297, ballSourceX: 146.300, ballSourceY: 96.200, targetHeightDp: 213.3),
         CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_33, anchorX01: 0.5, anchorY01: 0.97838, ballSourceX: 104.500, ballSourceY: 96.200, targetHeightDp: 172.093),
         CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_34, anchorX01: 0.5, anchorY01: 0.98378, ballSourceX: 104.500, ballSourceY: 96.200, targetHeightDp: 172.093),
         CharacterSpriteFrame(resId: R.drawable.basket_kyra_original_35, anchorX01: 0.5, anchorY01: 0.97838, ballSourceX: 146.300, ballSourceY: 96.200, targetHeightDp: 172.093)

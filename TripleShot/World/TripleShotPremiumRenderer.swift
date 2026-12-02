@@ -3,7 +3,7 @@ import Metal
 import QuartzCore
 import simd
 
-// Port of view/TripleShotPremiumRenderer.kt (Android f5bc7f9), statement by statement (spec 06 sections 3.4,
+// Port of view/TripleShotPremiumRenderer.kt (Android 2ba5512), statement by statement (spec 06 sections 3.4,
 // 4.1-4.10, 4.13, 7, 8 and 9.3). The GLSurfaceView.Renderer becomes a Metal renderer driven from the main thread:
 // TripleShotGpuWorldView calls `onSurfaceCreated` / `onSurfaceChanged` / `onDrawFrame` from AChoreographer's
 // post-traversal phase (after the court views submitted this vsync's snapshot), so everything that was @Volatile or
@@ -32,6 +32,11 @@ import simd
 // logs) are kept; glGetError -> the previous command buffer's error, glGetString -> the Metal device name.
 // f5bc7f9 (ec35c84): my team's rings are modes 11 (teammates, deep teal) and 12 (me, thicker mint), and team games
 // draw a bobbing mode-10 arrow (MARKER_WIDTH x MARKER_HEIGHT) over the controlled player, depth test off.
+// 2ba5512: `socket` puts a dribbled ball at the bottom of the dribbling hand of the picture on screen at the top of
+// every bounce (TripleShotHandSockets, game/DribbleBall), crossovers carry it through the floor to the other hand
+// (ac5edd6, 856864a); the floor calibration of every court, the 1-on-1 near-end limit (uFloorEnd) and the ground
+// colour of the four magical courts (uGround, drawn with the court picture bound for its sky) come from
+// TripleShotCourtFloorCalibration (1954eb9, ba178d9, 45f3262).
 
 /** Consumes immutable presentation state. Never advances physics, possession, AI or scores. */
 final class TripleShotPremiumRenderer {
@@ -212,21 +217,44 @@ final class TripleShotPremiumRenderer {
             y = 1.25
         }
         if state.mirrorX { x = -x }
-        if state.motion == TripleShotPlayerRenderer.Motion.DRIBBLE {
-            let phase = state.dribblePhase01.coerceIn(0, 1)
-            // One hand, one floor bounce. Do not cross the body on every frame/cycle.
-            x = abs(x).coerceAtLeast(0.60) * state.dribbleHandSign
-            let hand = y.coerceIn(0.95, 1.55)
-            let bounce = abs(ksin(phase * PI_F))
-            y = hand - (hand - 0.24) * bounce
-        } else if state.motion == TripleShotPlayerRenderer.Motion.IDLE && state.dribbleHandSign < 0 { x = -x }
+        let crossing = state.crossoverProgress >= 0 && state.crossoverProgress <= Float(0.999)
         var depth: Float = inFront ? 0.20 : -0.20
-        if state.crossoverProgress >= 0 && state.crossoverProgress <= Float(0.999) {
-            let t = state.crossoverProgress; let radius = abs(x).coerceAtLeast(0.62)
-            x = radius * (state.crossoverFrom + (state.dribbleHandSign - state.crossoverFrom) * t)
-            y = Float(0.24) + Float(1.02) * abs(2 * t - 1)
-            if state.crossoverBehind { depth = Float(-0.46) * ksin(t * PI_F) }
-        }
+        if state.motion == TripleShotPlayerRenderer.Motion.DRIBBLE || crossing {
+            // The ball meets the bottom of the dribbling hand of the picture on screen at the top of every bounce
+            // (owner 2026-12-02: "the ball never touches their hands"); the bounce maths is game/DribbleBall.
+            let holdX = x; let holdY = y
+            let hands: [Float]? = s?.frame.flatMap { TripleShotHandSockets.hands(resId: $0.resId) }
+            func hand(_ sign: Float) -> (first: Float, second: Float) {
+                guard let hands = hands, let s = s else {
+                    let signUnit: Float = sign < 0 ? -1 : 1
+                    return (first: abs(holdX).coerceAtLeast(0.60) * signUnit,
+                            second: holdY.coerceIn(0.95, 1.55) + DribbleBall.RADIUS_M * (1 - DribbleBall.HAND_OVERLAP))
+                }
+                let mirror: Float = state.mirrorX ? -1 : 1
+                let firstX = (hands[0] - s.anchorX) * s.width * mirror; let secondX = (hands[2] - s.anchorX) * s.width * mirror
+                if DribbleBall.handOnSide(firstX: firstX, secondX: secondX, sign: sign) == 0 {
+                    return (first: firstX, second: (s.anchorY - hands[1]) * s.height)
+                }
+                return (first: secondX, second: (s.anchorY - hands[3]) * s.height)
+            }
+            if crossing {
+                // Crossover / behind the back: one bounce from one hand, through the floor in front, into the other.
+                let t = state.crossoverProgress
+                let from = hand(state.crossoverFrom); let to = hand(state.dribbleHandSign)
+                let side = DribbleBall.crossLateral01(t: t); let height = DribbleBall.height01(phase01: t)
+                x = from.first + (to.first - from.first) * side
+                depth = state.crossoverBehind ? DribbleBall.behindBackDepthM(t: t) : DribbleBall.depthM(inFront: inFront, height01: height)
+                y = DribbleBall.centreM(handBottomM: from.second + (to.second - from.second) * side, height01: height)
+                    + DribbleBall.cameraLiftM(depthM: depth, height01: height)
+            } else {
+                let height = DribbleBall.height01(phase01: state.dribblePhase01)
+                let dribbling = hand(state.dribbleHandSign)
+                x = dribbling.first
+                depth = DribbleBall.depthM(inFront: inFront, height01: height)
+                y = DribbleBall.centreM(handBottomM: dribbling.second, height01: height)
+                    + DribbleBall.cameraLiftM(depthM: depth, height01: height)
+            }
+        } else if state.motion == TripleShotPlayerRenderer.Motion.IDLE && state.dribbleHandSign < 0 { x = -x }
         return CourtPoint(x: actor.position.x + x * TripleShotWorldMath.RIGHT_X - depth * TripleShotWorldMath.RIGHT_Z,
                           y: actor.position.y + y,
                           z: actor.position.z + x * TripleShotWorldMath.RIGHT_Z + depth * TripleShotWorldMath.RIGHT_X)
@@ -298,11 +326,14 @@ final class TripleShotPremiumRenderer {
         cameraFrame = CameraFrame(matrix: camera.viewProjection, width: width, height: height)
         uniforms.time = (now % 100_000_000_000).toFloat() / 1e9
         uniforms.flex = SIMD2<Float>(0, 0)
-        let forest = scene.courtId == "enchanted_forest" || ["skyforge_peaks", "frostline", "rain_break", "midnight_arena"].contains(scene.courtId)
+        let forest = TripleShotCourtFloorCalibration.usesForestArt(courtId: scene.courtId)
         uniforms.court = forest ? 1 : 0
         uniforms.team = scene.teamSize > 1 ? 1 : 0
-        if scene.courtId == "neon_falls" { uniforms.floorPhoto = SIMD4<Float>(0.430, 0.658, 0.356, 0.497) }
-        else { uniforms.floorPhoto = SIMD4<Float>(0.325, 0.594, 0.326, 0.490) }
+        let photo = TripleShotCourtFloorCalibration.floorPhoto(courtId: scene.courtId)
+        uniforms.floorPhoto = SIMD4<Float>(photo.baselineWidth, photo.nearWidth, photo.baselineV, photo.nearV)
+        uniforms.floorEnd = photo.nearLimitT
+        let groundColor = TripleShotCourtFloorCalibration.ground(courtId: scene.courtId)
+        uniforms.ground = SIMD4<Float>(groundColor?.red ?? 0, groundColor?.green ?? 0, groundColor?.blue ?? 0, groundColor != nil ? 1 : 0)
         let hoop = scene.hoops.first ?? CourtPoint(x: 0, y: 3.35, z: -7)
         uniforms.hoop = SIMD2<Float>(hoop.x, hoop.z)
         let bg = textures["court:\(scene.courtId)"]
@@ -313,7 +344,7 @@ final class TripleShotPremiumRenderer {
         }
         // The scenery's soft lower edge must reveal ground, not a stretched sky column.
         // Transparent scenery also must not prevent that ground from passing depth later.
-        draw(mesh: ground, r: 0.11, g: 0.12, b: 0.18, a: 1, mode: 7)
+        draw(mesh: ground, r: 0.11, g: 0.12, b: 0.18, a: 1, mode: 7, texture: bg)
         if let bg = bg {
             glDepthMaskOn = false
             // A distant vertical scenery plane, with no baked basketball equipment in its crop.

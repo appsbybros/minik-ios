@@ -1,20 +1,23 @@
 import Foundation
 
-// Port of ui/TripleShotGameFragment.kt (Android f5bc7f9), lines 1952-4111: part 2 of the split class
+// Port of ui/TripleShotGameFragment.kt (Android 2ba5512), lines 1953-4142: part 2 of the split class
 // (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member order kept.
 //
-// - Only methods, the nested `TutorialStep` enum (Kotlin L60-66) and `LiveTurnEvent` enum (L73-85), the nested
-//   `TutorialFit` class (L2801, assigned to this part) and the companion object live here. Every stored property of
+// - Only methods, the nested `TutorialStep` enum (Kotlin L62-68) and `LiveTurnEvent` enum (L75-87), the nested
+//   `TutorialFit` class (L2805, assigned to this part) and the companion object live here. Every stored property of
 //   the Kotlin class is declared by part 1 (TripleShotGameFragment.swift).
 //   Kotlin `private` members are internal (split class). Companion constants are `static let` members, read as
 //   `TripleShotGameFragment.NAME` from instance code.
-// - `override fun onDestroyView()` (Kotlin L3972) is `onDestroyView_impl()`; part 1 declares the forwarding
+// - `override fun onDestroyView()` (Kotlin L3998) is `onDestroyView_impl()`; part 1 declares the forwarding
 //   `override` stub (DESIGN 2.10).
 // - Argument labels are the Kotlin parameter names (DESIGN 2.1).
 // - Closures kept by views, the Handler, the court, the bot or Firebase capture `self` weakly (Android's GC
 //   collects such cycles, ARC does not). Each of them re-checks `isAdded` / `ended` exactly like the Kotlin code,
 //   so the behaviour is the same while the fragment exists.
 // - Dead code kept (spec 14 section 1.2): `horseAttemptLabel` and `tapReviewText` are never called, as on Android.
+// - Android 2ba5512: `horseScoreLabel` shows the whole name, then HorseMarks (letters in English, dots in Hebrew);
+//   `qaHorseMarks` (debug launch extra "qaHorseMarks") is not ported (DESIGN 3: no debug launch extras on iOS) and
+//   returns the real count, the release behaviour.
 // - No iOS-only control here: the exit control that replaces Android's system Back in every mode and phase
 //   (spec 14 sections 8.22 and 10 Q6) is part 1's HUD exit button (`IOS_EXIT_BUTTON_ID`, DESIGN 12.3).
 
@@ -91,8 +94,8 @@ extension TripleShotGameFragment {
                 languageCode: (AConfigurationCompat.getLocales(resources.configuration)[0] ?? ALocale.getDefault())
                     .language
             )
-        questionText.text = readableQuestion(prompt: q.prompt)
-        questionText.textSize = questionTextSizeFor(length: visibleLength(text: q.prompt))
+        WholeText.question(questionText, readableQuestion(prompt: q.prompt), questionTextSizeFor(length: visibleLength(text: q.prompt)))
+        if let questionScroll: AScrollView = view?.findViewById(R.id.questionScroll) { QuestionScroll.newQuestion(questionScroll) }
         questionText.background = questionReadableBackground()
         if let outlined = questionText as? OutlinedTextView {
             outlined.setOutlineColor(color: AColor.rgb(18, 35, 48))
@@ -128,10 +131,7 @@ extension TripleShotGameFragment {
             tv.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
             tv.layoutDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.LAYOUT_DIRECTION_RTL : AView.LAYOUT_DIRECTION_LTR
             tv.setPadding(dp(v: 7), dp(v: 4), dp(v: 7), dp(v: 4))
-            tv.maxLines = 3
-            tv.ellipsize = ATextUtils.TruncateAt.END
-            tv.text = answerDisplayText(index: index, text: option.text)
-            tv.textSize = answerTextSizeFor(length: visibleLength(text: option.text), answerCount: q.answers.count)
+            WholeText.question(tv, answerDisplayText(index: index, text: option.text), answerTextSizeFor(length: visibleLength(text: option.text), answerCount: q.answers.count))
             tv.textDirection = AView.TEXT_DIRECTION_LOCALE
             tv.setTextColor(AColor.rgb(18, 35, 48))
             tv.setOutlineColor(color: AColor.rgb(18, 35, 48))
@@ -171,13 +171,19 @@ extension TripleShotGameFragment {
             textView.isClickable = false
             textView.isFocusable = false
             textView.setAlpha(isCorrect || isWrongSelection ? 1 : 0.82)
+            let reviewText: String
             if isCorrect {
-                textView.text = answerDisplayText(index: index, text: option.text, statusMark: "\u{2713}")
+                reviewText = answerDisplayText(index: index, text: option.text, statusMark: "\u{2713}")
             } else if isWrongSelection {
-                textView.text = answerDisplayText(index: index, text: option.text, statusMark: "\u{2717}")
+                reviewText = answerDisplayText(index: index, text: option.text, statusMark: "\u{2717}")
             } else {
-                textView.text = answerDisplayText(index: index, text: option.text)
+                reviewText = answerDisplayText(index: index, text: option.text)
             }
+            WholeText.question(
+                textView,
+                reviewText,
+                answerTextSizeFor(length: visibleLength(text: option.text), answerCount: question.answers.count)
+            )
             if isCorrect {
                 textView.background = horseAnswerReviewBackground(
                     strokeColor: AColor.rgb(34, 139, 82),
@@ -229,13 +235,19 @@ extension TripleShotGameFragment {
             textView.isFocusable = false
             textView.setAlpha(isCorrect || isHumanWrongSelection ? 1 : 0.82)
 
+            let reviewText: String
             if isCorrect {
-                textView.text = answerDisplayText(index: index, text: option.text, statusMark: "\u{2713}")
+                reviewText = answerDisplayText(index: index, text: option.text, statusMark: "\u{2713}")
             } else if isHumanWrongSelection {
-                textView.text = answerDisplayText(index: index, text: option.text, statusMark: "\u{2717}")
+                reviewText = answerDisplayText(index: index, text: option.text, statusMark: "\u{2717}")
             } else {
-                textView.text = answerDisplayText(index: index, text: option.text)
+                reviewText = answerDisplayText(index: index, text: option.text)
             }
+            WholeText.question(
+                textView,
+                reviewText,
+                answerTextSizeFor(length: visibleLength(text: option.text), answerCount: question.answers.count)
+            )
 
             if isCorrect {
                 textView.background = horseAnswerReviewBackground(
@@ -334,8 +346,8 @@ extension TripleShotGameFragment {
             languageCode: (AConfigurationCompat.getLocales(resources.configuration)[0] ?? ALocale.getDefault())
                 .language
         )
-        questionText.text = readableQuestion(prompt: q.prompt)
-        questionText.textSize = questionTextSizeFor(length: visibleLength(text: q.prompt))
+        WholeText.question(questionText, readableQuestion(prompt: q.prompt), questionTextSizeFor(length: visibleLength(text: q.prompt)))
+        if let questionScroll: AScrollView = view?.findViewById(R.id.questionScroll) { QuestionScroll.newQuestion(questionScroll) }
         questionText.background = questionReadableBackground()
         answerStrip.removeAllViews()
         answerViews.removeAll()
@@ -404,7 +416,7 @@ extension TripleShotGameFragment {
         updateHud()
 
         feedbackText.visibility = AView.VISIBLE
-        feedbackText.maxLines = 20
+        feedbackText.maxLines = Int(Int32.max)
         feedbackText.layoutDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.LAYOUT_DIRECTION_RTL : AView.LAYOUT_DIRECTION_LTR
         feedbackText.textDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR
         feedbackText.gravity = AGravity.START | AGravity.CENTER_VERTICAL
@@ -724,7 +736,7 @@ extension TripleShotGameFragment {
                 }
 
                 self.feedbackText.visibility = AView.VISIBLE
-                self.feedbackText.maxLines = 8
+                self.feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
                 self.feedbackText.text =
                     "\(answerLine)\n\(shotLine)\n\n\(self.tapToContinueHint())"
 
@@ -1434,18 +1446,33 @@ extension TripleShotGameFragment {
         resultOverlay.bringToFront()
     }
 
+    func isHebrewUi() -> Bool {
+        return ["he", "iw"].contains(resources.configuration.locales[0].language)
+    }
+
+    /// QA (debug builds only): launch extra "qaHorseMarks" = "you,bot" shows those marks in the bar (display only).
+    /// Not ported (DESIGN 3): the iOS app has no debug launch extras, so this is always the release branch (`real`).
+    func qaHorseMarks(index: Int, real: Int) -> Int {
+        return real
+    }
+
+    /**
+     * A player's cell in the HORSE score bar (owner, 2026-12-02): the whole name (a long one wraps to a second line,
+     * see [WholeText]), then the marks and their count. English shows H-O-R-S-E with the earned letters coloured;
+     * Hebrew ("חיובים", a wrong answer adds a "סימון") shows five dots that fill one by one, ●●○○○ ([HorseMarks]).
+     */
     func horseScoreLabel(label: ATextView, name: String, count: Int) -> ACharSequence {
-        // Keep the earned letters on their own visible row, even for long roster names.
-        let score = " \(count)/5"
-        let width = (label.width - label.compoundPaddingLeft - label.compoundPaddingRight).toFloat()
-        let available = (width - label.paint.measureText(score) - 2 * resources.displayMetrics.density).coerceAtLeast(0)
-        let shortName = width > 0 ? ATextUtils.ellipsize(name, label.paint, available, ATextUtils.TruncateAt.END) : name
-        label.contentDescription = "\(name) \(count)/5, " + "HORSE".ktake(count.coerceIn(0, 5))
-        let prefix = "\(shortName)\(score)\n"
-        let text = ASpannableString(prefix + "HORSE")
+        let hebrew = isHebrewUi()
+        label.contentDescription = "\(name) \(HorseMarks.count(count))"
+        let prefix = "\(name)\n"
+        let text = ASpannableString(prefix + HorseMarks.bar(count, hebrew) + " " + HorseMarks.count(count))
         let colors = [argbInt(0xffff9f43), argbInt(0xff3498db), argbInt(0xffff5b67), argbInt(0xff158569), argbInt(0xffd49b00)]
-        for i in kuntil(0, 5) {
-            text.setSpan(AForegroundColorSpan(i < count ? colors[i] : AColor.BLACK), prefix.length + i, prefix.length + i + 1, ASpanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        let notYet = hebrew ? argbInt(0xff7b888d) : AColor.BLACK
+        for i in kuntil(0, HorseMarks.MAX) {
+            text.setSpan(
+                AForegroundColorSpan(i < count ? colors[i] : notYet),
+                prefix.length + i, prefix.length + i + 1, ASpanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
         }
         return text
     }
@@ -1457,13 +1484,14 @@ extension TripleShotGameFragment {
             timeText.text = getString(R.string.minik_swish_bot_mode_horse)
             scoreText.text = "\(liveHorseText(hebrew: "אני", english: "You")) \(state?.penalties[myUid] ?? 0)/5"
             botScoreText.visibility = AView.GONE
+            let streak: String
             if let state {
                 if !state.winnerUid.kotlinIsBlank {
-                    streakText.text = liveHorseText(hebrew: "המשחק הסתיים", english: "Match finished")
+                    streak = liveHorseText(hebrew: "המשחק הסתיים", english: "Match finished")
                 } else if state.spectatorSlots[myUid] != nil {
-                    streakText.text = liveHorseText(hebrew: "צופים", english: "Spectating")
+                    streak = liveHorseText(hebrew: "צופים", english: "Spectating")
                 } else if state.currentPlayerUid == myUid {
-                    streakText.text = liveHorseText(hebrew: "התור שלכם", english: "Your turn")
+                    streak = liveHorseText(hebrew: "התור שלכם", english: "Your turn")
                 } else {
                     let currentPlayer = latestLivePlayers.first(where: { $0.uid == state.currentPlayerUid })
                     let name: String
@@ -1472,11 +1500,16 @@ extension TripleShotGameFragment {
                     } else {
                         name = "Player"
                     }
-                    streakText.text = liveHorseText(hebrew: "התור של \(name)", english: "\(name)'s turn")
+                    streak = liveHorseText(hebrew: "התור של \(name)", english: "\(name)'s turn")
                 }
             } else {
-                streakText.text = liveHorseText(hebrew: "מתחברים לחדר\u{2026}", english: "Connecting\u{2026}")
+                streak = liveHorseText(hebrew: "מתחברים לחדר\u{2026}", english: "Connecting\u{2026}")
             }
+            WholeText.show(
+                streakText,
+                streak,
+                TripleShotGameFragment.HUD_TEXT_SP, TripleShotGameFragment.HUD_MIN_TEXT_SP
+            )
             ballsText.visibility = AView.GONE
             return
         }
@@ -1484,12 +1517,13 @@ extension TripleShotGameFragment {
         if isBotHorseMode() {
             let state = horseEngine?.snapshot()
             timeText.text = getString(R.string.minik_swish_bot_mode_horse)
-            scoreText.setSingleLine(false); scoreText.maxLines = 2; scoreText.setTextColor(argbInt(0xff158569))
-            scoreText.setText(horseScoreLabel(label: scoreText, name: liveHorseText(hebrew: "אני", english: "You"), count: state?.humanPenalties ?? 0))
+            // Whole names (owner, 2026-12-02: "Mia Essen… 0/5" was cut): the bar grows a line instead.
+            scoreText.setTextColor(argbInt(0xff158569))
+            WholeText.show(scoreText, horseScoreLabel(label: scoreText, name: liveHorseText(hebrew: "אני", english: "You"), count: qaHorseMarks(index: 0, real: state?.humanPenalties ?? 0)), TripleShotGameFragment.HUD_TEXT_SP, TripleShotGameFragment.HUD_MIN_TEXT_SP)
             botScoreText.visibility = AView.VISIBLE
-            botScoreText.setSingleLine(false); botScoreText.maxLines = 2; botScoreText.setTextColor(argbInt(0xffff5b67))
-            botScoreText.setText(horseScoreLabel(label: botScoreText, name: currentBotDisplayName(), count: state?.botPenalties ?? 0))
-            streakText.text = horseTurnMessage
+            botScoreText.setTextColor(argbInt(0xffff5b67))
+            WholeText.show(botScoreText, horseScoreLabel(label: botScoreText, name: currentBotDisplayName(), count: qaHorseMarks(index: 1, real: state?.botPenalties ?? 0)), TripleShotGameFragment.HUD_TEXT_SP, TripleShotGameFragment.HUD_MIN_TEXT_SP)
+            WholeText.show(streakText, horseTurnMessage, TripleShotGameFragment.HUD_TEXT_SP, TripleShotGameFragment.HUD_MIN_TEXT_SP)
             ballsText.visibility = AView.GONE
             return
         }
@@ -1516,6 +1550,8 @@ extension TripleShotGameFragment {
         let botState = botOpponent?.snapshot()
         botScoreText.visibility =
             config.isBotMatch ? AView.VISIBLE : AView.GONE
+        // The whole bot name (owner, 2026-12-02): a long one wraps to a second line of the bar, never "Mia Ess…".
+        let botScoreLine: String
         if config.isBotMatch {
             let botName: String
             if let botState {
@@ -1523,10 +1559,15 @@ extension TripleShotGameFragment {
             } else {
                 botName = currentBotDisplayName()
             }
-            botScoreText.text = "\(botName) \(botState?.score ?? 0)"
+            botScoreLine = "\(botName) \(botState?.score ?? 0)"
         } else {
-            botScoreText.text = ""
+            botScoreLine = ""
         }
+        WholeText.show(
+            botScoreText,
+            botScoreLine,
+            TripleShotGameFragment.HUD_TEXT_SP, TripleShotGameFragment.HUD_MIN_TEXT_SP
+        )
 
         streakText.text =
             "\u{1F9E0} \(scoring.knowledgeStreak)    \u{1F3C0} \(scoring.shootingStreak)"
@@ -2194,6 +2235,11 @@ extension TripleShotGameFragment {
     static let HORSE_END_CELEBRATION_MS: Int64 = 2800
     static let HEBREW_ANSWER_LABELS = ["\u{5D0}", "\u{5D1}", "\u{5D2}", "\u{5D3}"]
     static let HORSE_RECENT_QUESTION_MEMORY = 8
+    /** Live HORSE "someone else's turn" messages in the question card. */
+    static let LIVE_HORSE_MESSAGE_SP: Float = 16.2
+    /** The score bar's text (fragment_triple_shot_game.xml) and the smallest it steps down to for a long name. */
+    static let HUD_TEXT_SP: Float = 12.5
+    static let HUD_MIN_TEXT_SP: Float = 10
     static let BOT_COURT_SEED_SALT: Int64 = 0x424F54434F555254
 
     static func newInstance(

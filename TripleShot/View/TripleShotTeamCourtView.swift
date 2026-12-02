@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 69f01a4), PART 1: Kotlin lines 1-3939, statement by
-// statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
+// Port of view/TripleShotTeamCourtView.kt (Android 2ba5512), PART 1: Kotlin lines 1-4007 at 2ba5512 (1-3939 at
+// 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
 // Kotlin class (including the ones Kotlin declares after line 3939: lastSpeedLogAt L4907, leagueLabelColors L5336
 // and the premium* presentation timers and swishPlayedFor L5373-5375), the initialiser, every override of the whole
 // file (onDraw L5346 is a forwarding stub to `onDraw_impl` in part 2), the nested types of lines 1-3939 (incl.
@@ -32,6 +32,16 @@ import Foundation
 // - a3f8ec2 / 7dcf388 missed shots, blocks and missed lobs become a loose ball on a ReboundPhysics path (off the rim
 //   or glass, bouncing and rolling, out of bounds at a bounce beyond the court) with its own random numbers
 //   (`reboundRandom`), the rim / glass / floor / net sounds, and the computer runs to where the ball can be taken.
+// Ported up to Android 2ba5512 (from 69f01a4), the owner's dribble feedback of 2026-12-02:
+// - feed623 no double dribble: `dribbleHold` (game/DoubleDribble) is picked up by a computer pump fake (part 2) and
+//   given back by every catch, rebound, steal and new possession; a player who ended the dribble holds the ball in
+//   the two-hand picture (withBallMotion), may pivot but not travel, and the computer then passes or shoots
+//   (DoubleDribbleRules.choice in updateOpponentOffense); the person's crossover, spin or move with a picked-up ball
+//   is a "Double dribble!" turnover (personDoubleDribbled); the state survives a rotation;
+// - feed623 a no-look pass leaves from the hand on the receiver's side of the run picture (passReleaseWorld,
+//   game/PassRelease) instead of the two-hand passing picture;
+// - ac5edd6 after a crossover the next team bounce starts from the hand that caught it (DribbleBall.phase01).
+// The `L...` numbers stay those of 8cbb29e.
 // Not ported (debug-QA only, DESIGN 3): `debugForceAlley` (always the release value, false), `debugScreenAt` and
 // `debugLogPositions` (screen points logged for adb tap scripts in debug builds).
 //
@@ -515,6 +525,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     var cameraInitialized = false
     var currentCourtStyleId: String = TripleShotTeamCourtView.FULL_COURT_STYLE_ID
     var actors: [Actor] = []
+    /** Who ended their dribble and still holds the ball (double-dribble rule, game/DoubleDribble). */
+    let dribbleHold = DribbleHold()
     var listener: Listener? = nil
     /** Local guided practice only. Existing matches do not install these hooks. */
     var practiceAction: ((BasketballSkill, Double) -> Void)? = nil
@@ -1448,6 +1460,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         b.putString("defendingTeam", defendingTeam?.name)
         b.putString("defenseScheme", activeDefenseScheme.name)
 
+        b.putString("dribblePickedUpBy", dribbleHold.pickedUpBy)
+        b.putLong("dribblePickedUpAt", dribbleHold.pickedUpAt)
         b.putBoolean("ballVisible", ballVisible)
         b.putBoolean("ballInFlight", ballInFlight)
         b.putBoolean("looseBall", looseBall)
@@ -1575,6 +1589,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         let values = state.getStringArrayList("assignmentValues") ?? []
         for (key, value) in zip(keys, values) { defensiveAssignments[key] = value }
 
+        dribbleHold.restore(holderId: state.getString("dribblePickedUpBy"), at: state.getLong("dribblePickedUpAt", 0))
         ballVisible = state.getBoolean("ballVisible", false)
         ballSourceX = state.getFloat("ballSourceX", Self.FULL_COURT_CENTER_X)
         ballSourceY = state.getFloat("ballSourceY", Self.FULL_COURT_CENTER_Y)
@@ -1715,6 +1730,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         }
 
         handler.hasBall = true
+        dribbleHold.ballCaught()
         handler.possessionReceivedAt = now
         handler.lastMeaningfulMovementAt = now
         // A new ball-handler must face the basket they are ACTUALLY attacking immediately.
@@ -2085,7 +2101,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         actor.jumpPx = 0
         actor.actionLockUntil = 0
         if pendingShotActor == actor.id { pendingShotActor = nil }
-        actor.motion = actor.hasBall ? TripleShotPlayerRenderer.Motion.DRIBBLE : TripleShotPlayerRenderer.Motion.IDLE
+        actor.motion = actor.hasBall ? withBallMotion(actor: actor) : TripleShotPlayerRenderer.Motion.IDLE
     }
 
     /** Every shot in progress stops (question, restart, turnover): bodies back on the floor, no release. */
@@ -2493,7 +2509,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 actor.motion == TripleShotPlayerRenderer.Motion.SHOT_MID ||
                 actor.motion == TripleShotPlayerRenderer.Motion.SHOT_LOW ||
                 (m.alleyOop && actor.motion == TripleShotPlayerRenderer.Motion.REBOUND) {
-                actor.motion = actor.hasBall ? TripleShotPlayerRenderer.Motion.DRIBBLE
+                actor.motion = actor.hasBall ? withBallMotion(actor: actor)
                     : TripleShotPlayerRenderer.Motion.IDLE
             }
             if pendingShotActor == actor.id { pendingShotActor = nil }
@@ -2916,6 +2932,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                                                                   rimContest01: rimContest01(attacker: catcher))
                     for actor in actors { actor.hasBall = false }
                     catcher.hasBall = true
+                    dribbleHold.ballCaught()
                     possession = catcher.team
                     trackedHandlerId = catcher.id
                     trackedHandlerSince = gameTime()
@@ -3221,6 +3238,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                     m.caught = true
                     for actor in actors { actor.hasBall = false }
                     me.hasBall = true
+                    dribbleHold.ballCaught()
                     possession = Team.HUMAN
                     trackedHandlerId = me.id
                     trackedHandlerSince = gameTime()
@@ -3420,10 +3438,33 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     }
 
     /**
+     * Where the passed ball leaves [from] (already in its passing picture): the picture's hands; for a no-look pass
+     * the bottom of the hand on the receiver's side of the run / standing picture (game/PassRelease), so the ball
+     * leaves that hand toward the receiver instead of rising to the far hands and flying back over the head.
+     */
+    func passReleaseWorld(from: Actor, toX: Float, toY: Float, noLook: Bool) -> CourtPoint {
+        let world = worldActor(actor: from)
+        let inFront = from.facing != TripleShotPlayerRenderer.Facing.BACK
+        if !noLook { return gpuWorld.actorSocket(actor: world, inFront: inFront) }
+        let target = TripleShotWorldCoordinates.team(sourceX: toX, sourceY: toY)
+        let (passRight, _) = cameraDeltaM(dxM: target.x - world.position.x, dzM: target.z - world.position.z)
+        // The same picture with the ball at the top of a bounce in that hand = the ball in the hand.
+        var inHand = world
+        inHand.state.motion = TripleShotPlayerRenderer.Motion.DRIBBLE
+        inHand.state.dribblePhase01 = 0
+        inHand.state.dribbleHandSign = PassRelease.throwingHandSign(passDx: passRight)
+        inHand.state.crossoverProgress = 1
+        ALog.i("TRIPLE_PASS", "release passer=\(from.id) noLook hand=\(passRight < 0 ? "left" : "right")")
+        return gpuWorld.actorSocket(actor: inHand, inFront: inFront)
+    }
+
+    /**
      * The passer's picture (owner, 2026-12-01): in its own back half the passer faces the pass; in the front court a
      * pass against a sideways run keeps facing the run (a no-look fake). Side pictures face right; mirrored = left.
      */
-    func facePass(from: Actor, targetX: Float, targetY: Float, now: Int64) {
+    /** Returns true for a no-look pass (the picture faces away from the receiver). */
+    @discardableResult
+    func facePass(from: Actor, targetX: Float, targetY: Float, now: Int64) -> Bool {
         let (runX, runZ) = from.trail.velocity(now: now, staleMs: 600)
         let ownBackHalf = from.team == Team.HUMAN ? from.y > Self.FULL_COURT_CENTER_Y : from.y < Self.FULL_COURT_CENTER_Y
         // Left / right / up / down as the camera sees them (the court is drawn at an angle).
@@ -3440,6 +3481,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 "runToward=\(fmt2(value: runToward)) passRight=\(fmt2(value: passRight)) " +
                 "passToward=\(fmt2(value: passToward))"
         )
+        return PassRelease.isNoLook(look: look, passDx: passRight, passDy: passToward)
     }
 
     /** The receiver's catching skill (0..1) for an off-line ball. */
@@ -3491,9 +3533,11 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                                                     inFront: from.facing != TripleShotPlayerRenderer.Facing.BACK)
         from.hasBall = false
         from.travelScale = 0
-        facePass(from: from, targetX: to.x, targetY: to.y, now: now)
-        from.motion = TripleShotPlayerRenderer.Motion.SHOT_MID
+        let noLook = facePass(from: from, targetX: to.x, targetY: to.y, now: now)
+        // A no-look pass is thrown on the run from the near hand; any other pass uses the two-hand passing picture.
+        from.motion = noLook ? TripleShotPlayerRenderer.Motion.WALK : TripleShotPlayerRenderer.Motion.SHOT_MID
         from.actionLockUntil = now + 600
+        let releaseWorld = passReleaseWorld(from: from, toX: to.x, toY: to.y, noLook: noLook)
         passReceiverId = to.id
         let startSource = heldBallSourceFor(actor: from)
         let receiverHands = heldBallSourceFor(actor: to)
@@ -3550,9 +3594,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         let passDistanceSource = ksqrt(dx * dx + dy * dy)
         let duration = (245 + passDistanceSource * 0.21).toLong().coerceIn(245, 430)
         animateBallArcSource(start: gatherStart, end: startSource, durationMs: 110, apexSource: 0, cameraArcFollow01: 0,
-                             worldStartOverride: gatherWorldStart, onEnd: { [self] in
+                             worldStartOverride: gatherWorldStart, worldEndOverride: releaseWorld, onEnd: { [self] in
             animateBallArcSource(start: startSource, end: targetSource, durationMs: duration, apexSource: 38,
-                                 cameraArcFollow01: 0.04, worldEndOverride: worldEnd, onEnd: { [self] in
+                                 cameraArcFollow01: 0.04, worldStartOverride: releaseWorld, worldEndOverride: worldEnd,
+                                 onEnd: { [self] in
                 ballInFlight = false
                 ballFlightKind = BallFlightKind.NONE
                 passReceiverRuns = false
@@ -3894,7 +3939,26 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         if possession == Team.OPPONENT { notifyHumanGuidanceIfChanged(force: true) }
     }
 
+    /**
+     * The picture of a player who has the ball and is not shooting or passing: a dribble (a stationary dribble when
+     * standing), or the two-hand hold after the dribble was ended (double-dribble rule) - never the hold otherwise.
+     */
+    func withBallMotion(actor: Actor) -> TripleShotPlayerRenderer.Motion {
+        return dribbleHold.mayDribble(holderId: actor.id) ? TripleShotPlayerRenderer.Motion.DRIBBLE : Self.PICKED_UP_HOLD_MOTION
+    }
+
+    /** True (and the ball goes to the other team) when the person's player dribbles again after ending the dribble. */
+    func personDoubleDribbled(actor: Actor) -> Bool {
+        if !actor.hasBall || !DoubleDribbleRules.isViolation(holderId: actor.id, hold: dribbleHold) { return false }
+        ALog.i("TRIPLE_PLAY", "doubleDribble actor=\(actor.id) team=\(actor.team.name)")
+        // The English text and the Hebrew "double dribble!" text (written as escapes).
+        turnover(team: actor.team, english: "Double dribble!",
+                 hebrew: "\u{05D3}\u{05D0}\u{05D1}\u{05DC} \u{05D3}\u{05E8}\u{05D9}\u{05D1}\u{05DC}!")
+        return true
+    }
+
     func crossHands(actor: Actor, now: Int64) {
+        if personDoubleDribbled(actor: actor) { return }
         actor.crossBehind = now &- actor.crossAt < 2200 && !actor.crossBehind
         actor.crossFrom = actor.dribbleHandSign; actor.dribbleHandSign = -actor.dribbleHandSign; actor.crossAt = now
         if actor.controlled {
@@ -3905,6 +3969,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
 
     func trySpin(actor: Actor, direction: Int, now: Int64) {
         if now &- actor.spinAt < 400 || !actor.hasBall { return }
+        if personDoubleDribbled(actor: actor) { return }
         actor.spinAt = now; actor.spinSign = direction
         let defender = primaryDefenderFor(offense: actor) ?? nearestDefender(actor: actor, maxSource: 1000)
         if actor.controlled { practiceEvent(skill: BasketballSkill.SPIN) }
@@ -3929,6 +3994,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
          */
         let now = gameTime()
         if now < actor.actionLockUntil { return }
+        if personDoubleDribbled(actor: actor) { return }
         let dt = ((now - humanMoveAt).toFloat() / 1000).coerceIn(0, 0.05)
         humanMoveAt = now
         let foot = gpuWorld.project(p: TripleShotWorldCoordinates.team(sourceX: actor.x, sourceY: actor.y))
@@ -3965,7 +4031,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             return
         }
         if khypot(step.x * 0.014, step.y * 0.034) > 0.025 { actor.lastMeaningfulMovementAt = now }
-        actor.motion = actor.hasBall ? TripleShotPlayerRenderer.Motion.DRIBBLE : TripleShotPlayerRenderer.Motion.WALK
+        actor.motion = actor.hasBall ? withBallMotion(actor: actor) : TripleShotPlayerRenderer.Motion.WALK
         actor.facing = basketballFacing(actor: actor, moveDx: actor.vx, moveDy: actor.vy)
         clampActorToPlayableArea(actor: actor)
         resolveActorCollisions(moved: actor)
@@ -3988,7 +4054,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         actor.vy = 0
         actor.facing = basketballFacing(actor: actor, moveDx: 0, moveDy: 0)
         if !shotHoldActive && !ballInFlight {
-            actor.motion = actor.hasBall ? TripleShotPlayerRenderer.Motion.DRIBBLE : TripleShotPlayerRenderer.Motion.IDLE
+            actor.motion = actor.hasBall ? withBallMotion(actor: actor) : TripleShotPlayerRenderer.Motion.IDLE
         }
     }
 
@@ -4009,8 +4075,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             let handler = currentBallHandler()
             // A computer spin move now and then under pressure (about one every 6-8 seconds of close
             // guarding), not a spin every two seconds.
-            if let handler = handler, !handler.controlled, handler.shot == nil, now &- handler.spinAt > 2600,
-               now &- handler.possessionReceivedAt > 700 {
+            if let handler = handler, !handler.controlled, handler.shot == nil, dribbleHold.mayDribble(holderId: handler.id),
+               now &- handler.spinAt > 2600, now &- handler.possessionReceivedAt > 700 {
                 let defender = primaryDefenderFor(offense: handler)
                 if let defender = defender, floorDistance(a: handler, b: defender) < Float(1.75),
                    random.nextFloat() < Float(0.005) {
@@ -4092,11 +4158,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         }
 
         let phaseOffset: Int64 = abs(Int64(actor.id.javaHashCode)) % Self.TEAM_DRIBBLE_PERIOD_MS
-        let shifted = now + phaseOffset
-        let cycle = shifted / Self.TEAM_DRIBBLE_PERIOD_MS
-        _ = cycle
-        actor.dribblePhase =
-            (shifted % Self.TEAM_DRIBBLE_PERIOD_MS).toFloat() / Self.TEAM_DRIBBLE_PERIOD_MS.toFloat()
+        // After a crossover the next bounce starts from the hand that caught it, not from wherever the clock was.
+        let zero: Int64 = actor.crossAt >= 0 ? actor.crossAt &+ Self.CROSSOVER_MS : -phaseOffset
+        actor.dribblePhase = DribbleBall.phase01(nowMs: now, zeroMs: zero, periodMs: Self.TEAM_DRIBBLE_PERIOD_MS)
         actor.dribbleBounce =
             abs(ksin(actor.dribblePhase * PI_F)) * Self.TEAM_DRIBBLE_AMPLITUDE_DP
         // Keep the chosen hand until a deliberate crossover; facing must not swap it every frame.
@@ -4156,6 +4220,27 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                     return (first: mate, second: score.coerceAtMost(1.15))
                 }
                 .kMaxBy { $0.second }
+
+        // Ended the dribble (pump fake): pass, shoot or pivot - never dribble again (owner 2026-12-02).
+        if !dribbleHold.mayDribble(holderId: handler.id) {
+            let heldMs = now - dribbleHold.pickedUpAt
+            let mate = bestPass?.first
+            let lane: Float? = mate.map { passLaneSafety(from: handler, to: $0) }
+            let choice = DoubleDribbleRules.choice(heldMs: heldMs, laneSafety: lane, passScore: bestPass?.second ?? 0,
+                                                   shotQuality: ownShotQuality)
+            if choice != DoubleDribbleRules.Choice.HOLD {
+                let laneText = lane.map { fmt2(value: $0) } ?? "null"
+                ALog.i("TRIPLE_PLAY", "pickedUp actor=\(handler.id) heldMs=\(heldMs) choice=\(choice.name) lane=\(laneText) " +
+                    "pass=\(fmt2(value: bestPass?.second ?? 0)) shot=\(fmt2(value: ownShotQuality))")
+            }
+            switch choice {
+            case .PASS: if let mate = mate { passBall(from: handler, to: mate) }
+            case .SHOOT:
+                startAiShot(actor: handler, percent: (ownShotQuality * 100).toInt().coerceIn(12, 94), reason: "pickedUp")
+            case .HOLD: break
+            }
+            return
+        }
 
         let returnRunner = mates.first(where: { $0.id == handler.returnPassId })
         if let returnRunner = returnRunner, now < handler.returnPassUntil && returnRunner.cutUntil > now {

@@ -1,7 +1,9 @@
 import Foundation
 
-// Port of view/TripleShotCourtView.kt (Android 69f01a4), lines 5741-8351 (5726-8317 at 8cbb29e; the MARK line numbers
-// below are f5bc7f9 numbers, 3 lower than 8cbb29e's). 69f01a4 (a3f8ec2) adds playShotContactSounds (Kotlin 7448-7465,
+// Port of view/TripleShotCourtView.kt (Android 2ba5512), lines 5767-8386 (5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
+// the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's). 2ba5512 (856864a): getting the shared ball
+// starts that player's bounce in the hand (humanBallSinceMs / botBallSinceMs), the 1-on-1 idle dribble keeps its hand
+// and a person standing with a live 1-on-1 dribble shows a stationary dribble. 69f01a4 (a3f8ec2) adds playShotContactSounds (Kotlin 7448-7465,
 // before triggerRimShake): the rim, glass and net sounds of a shot simulated in screen pixels. Part 3 of the split class
 // (DESIGN 2.9/2.10; spec 10-court3). Statement by statement, Kotlin names and member order kept.
 //
@@ -508,6 +510,7 @@ extension TripleShotCourtView {
     }
 
     func giveSharedHorseBallToHuman() {
+        if sharedHorseBallOwner != SharedBallOwner.HUMAN { humanBallSinceMs = ASystem.nanoTime() / 1_000_000 }
         sharedHorseBallOwner = SharedBallOwner.HUMAN
         ballVisible = true
         botBallVisible = false
@@ -521,6 +524,7 @@ extension TripleShotCourtView {
     }
 
     func giveSharedHorseBallToBot() {
+        if sharedHorseBallOwner != SharedBallOwner.BOT { botBallSinceMs = ASystem.nanoTime() / 1_000_000 }
         sharedHorseBallOwner = SharedBallOwner.BOT
         cancelHumanIdleDribble()
         ballVisible = false
@@ -584,7 +588,8 @@ extension TripleShotCourtView {
                 self.humanIdleDribbling = false
                 self.humanIdleDribbleBouncePx = 0
                 self.humanDribblePhase01 = 0
-                self.humanDribbleHandSign *= -1
+                // 1-on-1 keeps a one-hand stationary dribble (crossovers are the person's own moves).
+                if !self.oneOnOneEnabled { self.humanDribbleHandSign *= -1 }
                 self.invalidate()
                 self.scheduleHumanIdleDribble()
             },
@@ -1028,6 +1033,12 @@ extension TripleShotCourtView {
         }
 
         if humanIdleDribbling && humanOwnsVisibleBall() {
+            return TripleShotPlayerRenderer.Motion.DRIBBLE
+        }
+
+        // 1-on-1: standing with a live dribble is a stationary dribble, also in the short pause between the idle
+        // bounces (it used to show the holding picture for a moment, so the ball jumped to its holding spot).
+        if oneOnOneEnabled && canHumanIdleDribble() {
             return TripleShotPlayerRenderer.Motion.DRIBBLE
         }
 

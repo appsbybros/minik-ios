@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotCourtCatalog.kt (TripleShotGame dd722e5). Spec 01 sections 6.2 and 7.4.
+// Port of view/TripleShotCourtCatalog.kt (TripleShotGame 2ba5512). Spec 01 sections 6.2 and 7.4.
+// 2ba5512 (1954eb9): the four magical courts have their own landscape pictures and no portrait picture.
 
 /** Visual-only atmosphere. It must never alter gameplay physics or AI. */
 enum TripleShotCourtAtmosphere: String, KotlinEnum {
@@ -101,14 +102,14 @@ enum TripleShotCourtCatalog {
             titleRes: R.string.minik_swish_court_skyforge_peaks,
             subtitleRes: R.string.minik_swish_court_skyforge_peaks_desc,
             landscapeDrawableName: "triple_shot_court_skyforge_peaks_landscape",
-            portraitDrawableName: "triple_shot_court_skyforge_peaks_portrait"
+            portraitDrawableName: nil
         ),
         TripleShotCourtStyle(
             id: "frostline",
             titleRes: R.string.minik_swish_court_frostline,
             subtitleRes: R.string.minik_swish_court_frostline_desc,
             landscapeDrawableName: "triple_shot_court_frostline_landscape",
-            portraitDrawableName: "triple_shot_court_frostline_portrait",
+            portraitDrawableName: nil,
             atmosphere: .LIGHT_SNOW
         ),
         TripleShotCourtStyle(
@@ -116,7 +117,7 @@ enum TripleShotCourtCatalog {
             titleRes: R.string.minik_swish_court_rain_break,
             subtitleRes: R.string.minik_swish_court_rain_break_desc,
             landscapeDrawableName: "triple_shot_court_rain_break_landscape",
-            portraitDrawableName: "triple_shot_court_rain_break_portrait",
+            portraitDrawableName: nil,
             atmosphere: .LIGHT_RAIN
         ),
         TripleShotCourtStyle(
@@ -124,7 +125,7 @@ enum TripleShotCourtCatalog {
             titleRes: R.string.minik_swish_court_midnight_arena,
             subtitleRes: R.string.minik_swish_court_midnight_arena_desc,
             landscapeDrawableName: "triple_shot_court_midnight_arena_landscape",
-            portraitDrawableName: "triple_shot_court_midnight_arena_portrait"
+            portraitDrawableName: nil
         )
     ]
 

@@ -6,6 +6,9 @@ import simd
 // (`MTLDevice.makeLibrary(source:options:)`), like the Splash precedent.
 // Matches Android f5bc7f9: ec35c84 added mode 10 (the "this is me" arrow over the controlled team player) and modes
 // 11 / 12 (the teammates' deep-teal ring and my thicker ring, both with a dark edge).
+// Matches Android 2ba5512 (1954eb9, ba178d9, 45f3262): `FRAGMENT` lines 367-450. New uniforms uGround (a court's own
+// ground colour, alpha 1 = used) and uFloorEnd (how far down the picture the 1-on-1 floor reads, t = 1.1): mode 7
+// fades that ground into the picture's sky beyond the scenery, and mode 2 clamps the 1-on-1 t to uFloorEnd.
 //
 // The only intentional changes (marked PORT in the source):
 //  - GL clip z ([-w, w]) is remapped to Metal's [0, w] in the vertex function: `z = (z + w) * 0.5`. The CPU keeps the
@@ -14,6 +17,8 @@ import simd
 //    v * v), MSL's pow is exp2(y * log2(x)) = NaN for v < 0. `pow(waves, 8.0)` (waves in [0, 1]) is written as squares
 //    so a 1-ulp negative sine can never produce NaN either.
 //  - `discard` is `discard_fragment()` followed by a dummy return (MSL needs a return value).
+//  - Mode 7's `smoothstep(uHoop.y - 10.0, uHoop.y - 26.0, p.y)` (2ba5512) has its edges reversed, which both GLSL and
+//    MSL leave undefined; it is written out as the Hermite formula the GL drivers compute (a fade with distance).
 //  - The floor branch's court-line `marks`, `key` and `baseline` (and the `line()` helper) are computed by Android and
 //    never used (dead code, spec 06 section 4.7 mode 2); they are left out.
 //  - `precision mediump float` has no MSL equivalent; everything is fp32 (spec 06 section 8 item 19).
@@ -21,9 +26,9 @@ import simd
 // setVertexBytes/setFragmentBytes at buffer index 1 for every draw. Vertex data: the interleaved stride-32 layout of
 // TripleShotMesh (x, y, z, u, v, nx, ny, nz) through a vertex descriptor at buffer index 0.
 
-/// The Swift mirror of the MSL `TripleUniforms` (144 bytes, same member offsets: vp 0, color 64, floorPhoto 80,
-/// flex 96, hoop 104, time 112, court 116, team 120, spin 124, mode 128). GL initialises every uniform to 0 at link
-/// time; so does this value.
+/// The Swift mirror of the MSL `TripleUniforms` (160 bytes, same member offsets: vp 0, color 64, floorPhoto 80,
+/// flex 96, hoop 104, time 112, court 116, team 120, spin 124, mode 128, floorEnd 132, ground 144). GL initialises
+/// every uniform to 0 at link time; so does this value.
 struct TripleUniforms {
     /// uVp (column-major, the Kotlin FloatArray order).
     var vp = simd_float4x4()
@@ -45,9 +50,12 @@ struct TripleUniforms {
     var spin: Float = 0
     /// uMode.
     var mode: Int32 = 0
-    var pad0: Int32 = 0
+    /// uFloorEnd (2ba5512).
+    var floorEnd: Float = 0
     var pad1: Int32 = 0
     var pad2: Int32 = 0
+    /// uGround (2ba5512): rgb and a flag in alpha.
+    var ground = SIMD4<Float>(0, 0, 0, 0)
 }
 
 enum TripleShotPremiumShaders {
@@ -70,6 +78,7 @@ enum TripleShotPremiumShaders {
 
     // uniform mat4 uVp; uniform vec2 uFlex; uniform vec4 uColor; uniform int uMode; uniform float uTime;
     // uniform float uCourt; uniform float uTeam; uniform vec2 uHoop; uniform float uSpin; uniform vec4 uFloorPhoto;
+    // uniform vec4 uGround; uniform float uFloorEnd;
     struct TripleUniforms {
         float4x4 vp;
         float4 color;
@@ -81,9 +90,10 @@ enum TripleShotPremiumShaders {
         float team;
         float spin;
         int mode;
-        int pad0;
+        float floorEnd;
         int pad1;
         int pad2;
+        float4 ground;
     };
 
     // varying vec2 vUv; varying vec3 vWorld; varying vec3 vNormal;
@@ -205,6 +215,20 @@ enum TripleShotPremiumShaders {
                 water = float3(0.075f, 0.16f, 0.095f) + float3(0.018f, 0.027f, 0.009f) * grass
                     + float3(0.025f, 0.036f, 0.013f) * patches;
             }
+            if (u.ground.a > 0.5f) {
+                // A court with its own world colour (clouds, snow, grass, night): plain ground by the court,
+                // fading beyond the scenery plane into the background sky so no sea shows above the scenery.
+                float patches = sin(p.x * 0.71f) * sin(p.y * 0.53f);
+                float3 sky = tex.sample(smp, float2(0.50f, 0.025f)).rgb;
+                float3 horizon = mix(mix(sky * 0.65f, float3(0.07f, 0.075f, 0.16f), 0.35f), sky, 0.3f);
+                // PORT: smoothstep(uHoop.y - 10.0, uHoop.y - 26.0, p.y) has edge0 > edge1 (undefined in GLSL and MSL);
+                // written out as the formula GL drivers evaluate, so the ground fades out with distance as on Android.
+                float edge0 = u.hoop.y - 10.0f;
+                float edge1 = u.hoop.y - 26.0f;
+                float distant = clamp((p.y - edge0) / (edge1 - edge0), 0.0f, 1.0f);
+                distant = distant * distant * (3.0f - 2.0f * distant);
+                water = mix(u.ground.rgb * (0.93f + 0.07f * patches), horizon, distant);
+            }
             return float4(water, 1.0f);
         }
         if (u.mode == 2) {
@@ -215,7 +239,7 @@ enum TripleShotPremiumShaders {
             // Homogeneous UVs undo its baked perspective; the GPU camera supplies the new perspective.
             // Mirror that half for a full court, avoiding the baked near backboard entirely.
             float t = u.team > 0.5f ? 1.0f - abs(p.y) / 10.8f : (p.y - u.hoop.y + 1.5f) / 12.3f;
-            t = clamp(t, 0.0f, 1.0f);
+            t = clamp(t, 0.0f, u.team > 0.5f ? 1.0f : u.floorEnd);
             float ratio = u.floorPhoto.x / u.floorPhoto.y;
             float denominator = 1.0f + (ratio - 1.0f) * t;
             float2 uv = float2(0.5f + (p.x - center) / 16.0f * u.floorPhoto.x / denominator,

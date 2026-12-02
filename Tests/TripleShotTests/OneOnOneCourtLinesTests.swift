@@ -2,11 +2,31 @@ import Foundation
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test OneOnOneCourtLinesTest.kt (Android f5bc7f9, app/src/test/.../game): the same cases
+// Port of the Android unit test OneOnOneCourtLinesTest.kt (Android 2ba5512, app/src/test/.../game): the same cases
 // and numbers. `at(angle, metres)` computes `(sin(a) * metres).toFloat()` in Double like the JVM.
 
 final class OneOnOneCourtLinesTests: XCTestCase {
-    private static let COURTS = ["enchanted_forest", "sunset_pulse", "sunset_cove", "neon_tide", "neon_falls"]
+    private static let ALL_COURTS = [
+        "enchanted_forest", "sunset_pulse", "sunset_cove", "neon_tide", "neon_falls",
+        "skyforge_peaks", "frostline", "rain_break", "midnight_arena"
+    ]
+
+    func testTheFourMagicalCourtsUseTheirOwnPaintedLine() {
+        // Measured from each new picture on the floor: straight out and on both wings.
+        let (sx, sz) = at(0, 1)
+        let (lx, lz) = at(-60, 1)
+        let (rx, rz) = at(60, 1)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: sx, dz: sz), 6.71, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: lx, dz: lz), 6.78, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: rx, dz: rz), 7.21, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "frostline", dx: sx, dz: sz), 6.56, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "rain_break", dx: sx, dz: sz), 6.45, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "midnight_arena", dx: sx, dz: sz), 6.54, accuracy: 0.01)
+        // No longer the forest's line (7.92 m straight out).
+        for court in ["skyforge_peaks", "frostline", "rain_break", "midnight_arena"] {
+            XCTAssertTrue(OneOnOneCourtLines.threeLineM(courtId: court, dx: sx, dz: sz) < 7, court)
+        }
+    }
 
     private func at(_ angleDeg: Float, _ metres: Float) -> (Float, Float) {
         let a = mathToRadians(Double(angleDeg))
@@ -21,12 +41,12 @@ final class OneOnOneCourtLinesTests: XCTestCase {
         XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "enchanted_forest", dx: lx, dz: lz), 7.22, accuracy: 0.01)
         // Half way between two table entries interpolates.
         let (mx, mz) = at(-2.5, 1)
-        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "frostline", dx: mx, dz: mz), (Float(7.76) + Float(7.92)) / 2,
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "enchanted_forest", dx: mx, dz: mz), (Float(7.76) + Float(7.92)) / 2,
                        accuracy: 0.02)
     }
 
     func testThreePointsExactlyBeyondThePaintedLine() {
-        for court in OneOnOneCourtLinesTests.COURTS {
+        for court in OneOnOneCourtLinesTests.ALL_COURTS {
             for angle: Float in [-95, -60, -30, 0, 30, 60, 95] {
                 let (ux, uz) = at(angle, 1)
                 let line = OneOnOneCourtLines.threeLineM(courtId: court, dx: ux, dz: uz)
@@ -49,7 +69,7 @@ final class OneOnOneCourtLinesTests: XCTestCase {
 
     func testAnOldHalfCourtHeaveIsFarBeyondWhatTheComputerMayTake() {
         // The owner saw half-court shots. 11 m out is well past line + 1.25 m on every court.
-        for court in OneOnOneCourtLinesTests.COURTS {
+        for court in OneOnOneCourtLinesTests.ALL_COURTS {
             let (x, z) = at(0, 11)
             let line = OneOnOneCourtLines.threeLineM(courtId: court, dx: x, dz: z)
             XCTAssertFalse(AiShotPolicy.maySettleForJumper(distanceM: 11, threeLineM: line, threePointRating: 99,

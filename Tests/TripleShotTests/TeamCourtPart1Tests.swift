@@ -1186,7 +1186,8 @@ final class TeamCourtPart1Tests: XCTestCase {
         h0.x = 834; h0.y = 700                                // the human team's own (back) half: y > 470.5
         h0.facing = .BACK; h0.mirror = false
         // A target to the left on the court is to the left on the screen (RIGHT_X = 0.835, RIGHT_Z = -0.55).
-        court.facePass(from: h0, targetX: 634, targetY: 700, now: court.gameTime())
+        // Android 2ba5512 (feed623): facing the pass is never a no-look pass.
+        XCTAssertFalse(court.facePass(from: h0, targetX: 634, targetY: 700, now: court.gameTime()))
         XCTAssertEqual(h0.facing, .SIDE)
         XCTAssertTrue(h0.mirror)
         court.facePass(from: h0, targetX: 1034, targetY: 700, now: court.gameTime())

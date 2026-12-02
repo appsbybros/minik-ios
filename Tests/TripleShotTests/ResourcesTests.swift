@@ -100,8 +100,10 @@ final class ResourcesTests: XCTestCase {
         // translatable="false", only in values/: Android takes it from the default resources.
         XCTAssertEqual(AResources.english.untranslated, ["minik_swish_privacy_policy_url"])
         XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "en"), "")
-        XCTAssertEqual(AResources.hebrew.strings.count, 556)
-        XCTAssertEqual(AResources.english.strings.count, 556)
+        // Android 2ba5512: + the five My progress game-type labels, the offline / no-answer messages and "Try again";
+        // - minik_swish_court_missing_art_hint.
+        XCTAssertEqual(AResources.hebrew.strings.count, 563)
+        XCTAssertEqual(AResources.english.strings.count, 563)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")

@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of ui/TripleShotCharacterPickerDialog.kt (TripleShotGame f5bc7f9), spec 19 sections 4.2, 4.5, 4.6.2 and 8.
+// Port of ui/TripleShotCharacterPickerDialog.kt (TripleShotGame 2ba5512), spec 19 sections 4.2, 4.5, 4.6.2 and 8.
+// Android 2ba5512: each portrait card shows the whole name (WholeText 13.5sp, down to 11sp; "Mia Essence Skies" takes
+// two lines, so the cards are 168dp tall in a 186dp strip).
 //
 // The image-first single-character picker: a MaterialAlertDialogBuilder dialog (AndroidKit AMaterialAlertDialogBuilder:
 // the M2 alert card, title, "Select" / "Cancel" text buttons in colorPrimary, ALL CAPS in English) whose view is built
@@ -82,7 +84,7 @@ enum TripleShotCharacterPickerDialog {
             cardScroll,
             ALinearLayout.LayoutParams(
                 AViewGroup.LayoutParams.MATCH_PARENT,
-                dp(value: 168)
+                dp(value: 186)
             )
         )
 
@@ -195,16 +197,16 @@ enum TripleShotCharacterPickerDialog {
                 ALinearLayout.LayoutParams(dp(value: 92), dp(value: 112))
             )
 
+            // The whole name (owner, 2026-12-02): "Mia Essence Skies" takes two lines, so every card has room for two.
             let label = ATextView()
-            label.text = profile.displayName
-            label.textSize = 13.5
             label.gravity = AGravity.CENTER
+            label.includeFontPadding = false
             label.setTypeface(label.typeface, ATypeface.BOLD)
             label.setTextColor(AColor.parseColor("#17242C"))
-            label.maxLines = 1
-            cardBody.addView(label)
+            WholeText.show(label, profile.displayName, 13.5, 11)
+            cardBody.addView(label, ALinearLayout.LayoutParams(ALinearLayout.LayoutParams.MATCH_PARENT, ALinearLayout.LayoutParams.WRAP_CONTENT))
 
-            let cardParams = ALinearLayout.LayoutParams(dp(value: 112), dp(value: 150))
+            let cardParams = ALinearLayout.LayoutParams(dp(value: 112), dp(value: 168))
             cardParams.marginEnd = dp(value: 8)
             cardRow.addView(card, cardParams)
 

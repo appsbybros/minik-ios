@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of game/OneOnOneCourtLines.kt (Android f5bc7f9), statement by statement.
+// Port of game/OneOnOneCourtLines.kt (Android 2ba5512), statement by statement. 2ba5512 (1954eb9): the four magical
+// courts (skyforge_peaks, frostline, rain_break, midnight_arena) have their own measured tables.
 // Kotlin `object OneOnOneCourtLines` -> an enum with static members (`private val` tables -> `private static let`).
 // Every function has the labelled form (the Kotlin parameter names) and the positional form. kotlin.math `hypot`
 // and `atan2` on Float are computed in Double like the JVM (`khypot`, `katan2`); `Math.toDegrees` is
@@ -26,7 +27,7 @@ enum OneOnOneCourtLines {
     private static let FIRST_ANGLE_DEG: Float = -100
     private static let STEP_DEG: Float = 5
 
-    /** enchanted_forest, skyforge_peaks, frostline, rain_break, midnight_arena share the forest floor art. */
+    /** enchanted_forest (and any court without its own table). */
     private static let FOREST: [Float] = [
         7.03, 7.15, 7.22, 7.26, 7.25, 7.27, 7.25, 7.24, 7.15, 7.18, 7.20,
         7.17, 7.17, 7.18, 7.23, 7.29, 7.36, 7.45, 7.58, 7.76, 7.92,
@@ -58,12 +59,46 @@ enum OneOnOneCourtLines {
         5.66, 5.60, 5.54, 5.47, 5.41, 5.34, 5.27, 5.20, 5.13, 5.06
     ]
 
+    /*
+     * The four magical courts of 2026-12-02 (own pictures, floor in TripleShotCourtFloorCalibration). Measured the
+     * same way from each picture as it lands on the floor; where a ray leaves the court behind the baseline
+     * (the outer one or two angles) the nearest measured value is repeated.
+     */
+    private static let SKY_CASTLE: [Float] = [
+        6.57, 6.57, 6.57, 6.62, 6.70, 6.75, 6.78, 6.78, 6.78, 6.76, 6.77,
+        6.74, 6.76, 6.73, 6.75, 6.73, 6.74, 6.73, 6.71, 6.67, 6.71,
+        6.70, 6.74, 6.80, 6.85, 6.92, 6.96, 7.00, 7.06, 7.08, 7.14,
+        7.16, 7.21, 7.23, 7.26, 7.26, 7.22, 7.17, 7.11, 7.11, 7.11
+    ]
+    private static let ICE_PALACE: [Float] = [
+        6.64, 6.64, 6.64, 6.67, 6.75, 6.77, 6.78, 6.76, 6.74, 6.74, 6.74,
+        6.73, 6.73, 6.70, 6.68, 6.66, 6.65, 6.61, 6.59, 6.55, 6.56,
+        6.55, 6.63, 6.69, 6.72, 6.74, 6.81, 6.87, 6.89, 6.93, 7.00,
+        7.03, 7.09, 7.16, 7.22, 7.28, 7.29, 7.25, 7.20, 7.20, 7.20
+    ]
+    private static let RAINBOW_RAIN: [Float] = [
+        6.59, 6.59, 6.58, 6.61, 6.62, 6.59, 6.55, 6.51, 6.47, 6.46, 6.43,
+        6.40, 6.42, 6.39, 6.40, 6.44, 6.45, 6.45, 6.44, 6.44, 6.45,
+        6.47, 6.51, 6.57, 6.60, 6.66, 6.67, 6.77, 6.83, 6.89, 6.96,
+        7.05, 7.12, 7.20, 7.28, 7.35, 7.40, 7.43, 7.42, 7.44, 7.44
+    ]
+    private static let MOONLIGHT_ARENA: [Float] = [
+        6.61, 6.61, 6.60, 6.64, 6.64, 6.62, 6.60, 6.56, 6.54, 6.52, 6.49,
+        6.48, 6.50, 6.47, 6.47, 6.50, 6.50, 6.51, 6.51, 6.52, 6.54,
+        6.56, 6.60, 6.62, 6.66, 6.74, 6.81, 6.84, 6.91, 6.97, 7.04,
+        7.13, 7.21, 7.28, 7.35, 7.40, 7.45, 7.46, 7.45, 7.50, 7.50
+    ]
+
     private static func tableFor(_ courtId: String) -> [Float] {
         switch courtId {
         case "sunset_pulse": return SUNSET_PULSE
         case "neon_tide": return NEON_TIDE
         case "sunset_cove": return SUNSET_COVE
         case "neon_falls": return NEON_FALLS
+        case "skyforge_peaks": return SKY_CASTLE
+        case "frostline": return ICE_PALACE
+        case "rain_break": return RAINBOW_RAIN
+        case "midnight_arena": return MOONLIGHT_ARENA
         default: return FOREST
         }
     }

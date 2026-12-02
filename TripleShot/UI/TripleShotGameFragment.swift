@@ -1,19 +1,25 @@
 import Foundation
 
-/// Port of `ui/TripleShotGameFragment.kt` (Android f5bc7f9), part 1: Kotlin lines 1-1951 (DESIGN 2.9).
+/// Port of `ui/TripleShotGameFragment.kt` (Android 2ba5512), part 1: Kotlin lines 1-1952 (DESIGN 2.9).
 ///
-/// This file declares the class, ALL stored properties of the whole Kotlin class (L87-228 and the tutorial
-/// placement state of L2789-2806), every override of the
+/// This file declares the class, ALL stored properties of the whole Kotlin class (L89-230 and the tutorial
+/// placement state of L2793-2810), every override of the
 /// whole Kotlin file (DESIGN 2.10: `onDestroyView` forwards to `onDestroyView_impl` of part 2) and translates, in
-/// Kotlin order, every member of L230-1951: config from the arguments, insets, court / sensor wiring, court touch
+/// Kotlin order, every member of L232-1952: config from the arguments, insets, court / sensor wiring, court touch
 /// routing, the question / answer flow, the sensor listener, knowledge recording, `performShot`, the Live HORSE
 /// dispatcher and the local HORSE turn loop up to the bot's choices. It also builds the view tree of
 /// `res/layout/fragment_triple_shot_game.xml` in code (`TripleShotGameLayout`, registered for
 /// `R.layout.fragment_triple_shot_game`), with the same ids, attributes and params as the XML.
 ///
-/// Part 2 (Kotlin L1952-4111, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
-/// nested `TutorialStep` (Kotlin L60-66), `LiveTurnEvent` (L73-85) and `TutorialFit` (L2801), and the companion
+/// Part 2 (Kotlin L1953-4142, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
+/// nested `TutorialStep` (Kotlin L62-68), `LiveTurnEvent` (L75-87) and `TutorialFit` (L2805), and the companion
 /// constants and `newInstance` as statics.
+///
+/// Android 2ba5512 (whole questions, owner 2026-12-02): questions, answers, HORSE messages and score-bar names are
+/// shown with `WholeText` (no maxLines / ellipsis; a long word steps the size down), the question card's content
+/// sits in `questionScroll` (scrolls only when the card would pass 80dp above the bottom) and each new question
+/// starts it at the top (`QuestionScroll.newQuestion`); the HUD row grows a line for a long name; the remembered
+/// HORSE shot style window opens by itself only once (`HorseShotChoice`).
 ///
 /// Members are `internal` (Kotlin `private` inside a class split over several files, DESIGN 2.1). Argument labels are
 /// the Kotlin parameter names (DESIGN 2.1). Units are Android pixels (DESIGN 2.5). Closures kept by views, the
@@ -368,16 +374,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         ballsText = TripleShotGameFragment.game1RequireView(view, R.id.ballsText, ATextView.self)
         timeText = TripleShotGameFragment.game1RequireView(view, R.id.timeText, ATextView.self)
         botScoreText = TripleShotGameFragment.game1RequireView(view, R.id.botScoreText, ATextView.self)
-        for label in [scoreText!, botScoreText!] {
-            label.addOnLayoutChangeListener(AOnLayoutChangeListener { [weak self] _, left, _, right, _, oldLeft, _, oldRight, _ in
-                guard let self else { return }
-                if right > left && right - left != oldRight - oldLeft && self.isBotHorseMode() {
-                    let state = self.horseEngine?.snapshot()
-                    self.scoreText.setText(self.horseScoreLabel(label: self.scoreText, name: self.liveHorseText(hebrew: "אני", english: "You"), count: state?.humanPenalties ?? 0))
-                    self.botScoreText.setText(self.horseScoreLabel(label: self.botScoreText, name: self.currentBotDisplayName(), count: state?.botPenalties ?? 0))
-                }
-            })
-        }
+        // Android 2ba5512 removed the score cells' layout listener (the short-name refit): WholeText refits the whole
+        // name on every width change instead.
 
         questionText = TripleShotGameFragment.game1RequireView(view, R.id.questionText, ATextView.self)
         let hebrewUi = ["he", "iw"].contains(resources.configuration.locales[0].language)
@@ -606,12 +604,18 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             if isAnyHorseMode() { showHorseShotChoice() } else { startTutorial(replay: true) }
         }
         if isAnyHorseMode() {
-            let jump = requireContext().getSharedPreferences("basketball_controls", 0).getBoolean("horseJump", false)
+            let controls = requireContext().getSharedPreferences("basketball_controls", 0)
+            let jump = controls.getBoolean(HorseShotChoice.PREF_JUMP, false)
             courtView.setHorseJumpShot(enabled: jump)
-            if savedInstanceState == nil {
+            // The remembered shot style is asked for by itself only once; the "?" button opens it any time after.
+            let ask = HorseShotChoice.askAtStart(controls.contains(HorseShotChoice.PREF_JUMP), controls.getBoolean(HorseShotChoice.PREF_ASKED, false))
+            if savedInstanceState == nil && ask {
                 view.post { [weak self] in
                     guard let self else { return }
-                    if isAdded && !ended { showHorseShotChoice() }
+                    if isAdded && !ended {
+                        controls.edit().putBoolean(HorseShotChoice.PREF_ASKED, true).apply()
+                        showHorseShotChoice()
+                    }
                 }
             }
         }
@@ -767,8 +771,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             q.category.labelFor(
                 TripleShotGameFragment.game1ConfigurationLanguage(resources)
             )
-        questionText.text = readableQuestion(prompt: q.prompt)
-        questionText.textSize = questionTextSizeFor(length: visibleLength(text: q.prompt))
+        WholeText.question(questionText, readableQuestion(prompt: q.prompt), questionTextSizeFor(length: visibleLength(text: q.prompt)))
+        if let questionScroll: AScrollView = view?.findViewById(R.id.questionScroll) { QuestionScroll.newQuestion(questionScroll) }
         questionText.background = questionReadableBackground()
         if let outlined = questionText as? OutlinedTextView {
             outlined.setOutlineColor(color: AColor.rgb(18, 35, 48))
@@ -808,11 +812,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 dp(v: 4)
             )
 
-            // Narrow tree-side cards intentionally wrap into compact 2-3 line answers.
-            tv.maxLines = 3
-            tv.ellipsize = ATextUtils.TruncateAt.END
-            tv.text = answerDisplayText(index: index, text: option.text)
-            tv.textSize = answerTextSizeFor(length: visibleLength(text: option.text), answerCount: q.answers.count)
+            // The whole answer, on as many lines as it needs (owner, 2026-12-02): never "...".
+            WholeText.question(tv, answerDisplayText(index: index, text: option.text), answerTextSizeFor(length: visibleLength(text: option.text), answerCount: q.answers.count))
             tv.textDirection = AView.TEXT_DIRECTION_LOCALE
 
             // A translucent warm card does the heavy readability work. A very thin
@@ -1185,7 +1186,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
 
             feedbackShowing = true
             feedbackText.visibility = AView.VISIBLE
-            feedbackText.maxLines = 8
+            feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
 
             feedbackText.text =
                 buildFeedback(
@@ -1308,11 +1309,14 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             sensor.prepareForAnswer()
             courtView.setShotGuidesVisible(visible: false)
             categoryText.text = ""
-            questionText.text =
+            WholeText.show(
+                questionText,
                 liveHorseText(
                     hebrew: "הודחתם מהחיובים \u{2014} אתם עדיין צופים במשחק",
                     english: "You are out of HORSE \u{2014} keep watching the match"
-                )
+                ),
+                TripleShotGameFragment.LIVE_HORSE_MESSAGE_SP
+            )
             questionText.background = questionReadableBackground()
             answerStrip.removeAllViews()
             answerViews.removeAll()
@@ -1340,7 +1344,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             courtView.setShotGuidesVisible(visible: false)
 
             categoryText.text = ""
-            questionText.text =
+            let waitingMessage: String =
                 if state.phase == LiveHorseState.PHASE_SETTING {
                     liveHorseText(
                         hebrew: "התור של \(currentName) לבחור נושא ומיקום לחיוב\u{2026}",
@@ -1352,6 +1356,11 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                         english: "\(currentName) is up \u{2014} watch the shot"
                     )
                 }
+            WholeText.show(
+                questionText,
+                waitingMessage,
+                TripleShotGameFragment.LIVE_HORSE_MESSAGE_SP
+            )
             questionText.background = questionReadableBackground()
             answerStrip.removeAllViews()
             answerViews.removeAll()
@@ -1509,7 +1518,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 q.answers.first { $0.qualityPercent >= 100 }?.text ?? ""
 
             feedbackText.visibility = AView.VISIBLE
-            feedbackText.maxLines = 8
+            feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
             var feedback = ""
             if answerCorrect {
                 feedback += getString(R.string.minik_swish_horse_feedback_you_correct)
@@ -1622,9 +1631,9 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         }
     }
 
+    /** Earned H-O-R-S-E letters in English, the five dots of "חיובים" in Hebrew ([HorseMarks]). */
     func horsePenaltyDisplay(count: Int) -> String {
-        let letters = "HORSE"
-        return count <= 0 ? "\u{2014}" : letters.ktake(count.coerceIn(0, letters.length))
+        return HorseMarks.result(count, isHebrewUi())
     }
 
     func liveHorseText(hebrew: String, english: String) -> String {
@@ -1809,8 +1818,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         selectedAnswerIndex = -1
 
         categoryText.text = ""
-        questionText.text = getString(R.string.minik_swish_horse_free_move_instructions) + "\n" + (["he", "iw"].contains(resources.configuration.locales[0].language) ? "אחרי בחירת התשובה: לחצו ומשכו כדי לכוון, ואז שחררו לזריקה." : "After choosing an answer: hold and pull to aim, then release to shoot.")
-        questionText.textSize = questionTextSizeFor(length: questionText.text.length)
+        let instructions = getString(R.string.minik_swish_horse_free_move_instructions) + "\n" + (["he", "iw"].contains(resources.configuration.locales[0].language) ? "אחרי בחירת התשובה: לחצו ומשכו כדי לכוון, ואז שחררו לזריקה." : "After choosing an answer: hold and pull to aim, then release to shoot.")
+        WholeText.show(questionText, instructions, questionTextSizeFor(length: instructions.length))
         questionText.background = questionReadableBackground()
 
         answerStrip.removeAllViews()
@@ -1959,7 +1968,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                     ),
                     currentBotDisplayName()
                 )
-        questionText.text =
+        WholeText.show(
+            questionText,
             getString(
                 currentBotGenderedString(
                     maleRes: R.string.minik_swish_horse_bot_chose_male,
@@ -1970,8 +1980,9 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 category.labelFor(
                     TripleShotGameFragment.game1ConfigurationLanguage(resources)
                 )
-            )
-        questionText.textSize = 14.5
+            ),
+            14.5
+        )
         questionText.background = questionReadableBackground()
         answerStrip.removeAllViews()
         answerViews.removeAll()
@@ -2067,16 +2078,19 @@ enum TripleShotGameLayout {
 
         // V18: one thin HUD row for the whole match. Keeping each value in a separate
         // TextView prevents RTL/BiDi from scrambling Hebrew, numbers and emoji.
-        // <LinearLayout @+id/topHud 0dp x 38dp marginStart 6 marginTop 5 marginEnd 6 background triple_shot_panel
-        //  elevation 5dp gravity center_vertical horizontal paddingStart/End 5dp, start/end/top to parent>
+        // The row is 38dp, and only grows when a cell needs a second line: a long name is shown whole.
+        // <LinearLayout @+id/topHud 0dp x wrap minHeight 38dp marginStart 6 marginTop 5 marginEnd 6 background
+        //  triple_shot_panel elevation 5dp gravity center_vertical horizontal paddingStart/End 5dp, start/end/top to
+        //  parent>
         let topHud = ALinearLayout()
         topHud.viewId = R.id.topHud
+        topHud.minimumHeight = px(38)
         topHud.setBackgroundResource(R.drawable.triple_shot_panel)
         topHud.elevation = dimen(5)
         topHud.gravity = AGravity.CENTER_VERTICAL
         topHud.orientation = ALinearLayout.HORIZONTAL
         topHud.setPaddingRelative(px(5), 0, px(5), 0)
-        let topHudParams = AConstraintLayout.LayoutParams(0, px(38))
+        let topHudParams = AConstraintLayout.LayoutParams(0, WRAP)
         topHudParams.marginStart = px(6)
         topHudParams.topMargin = px(5)
         // iOS-only (DESIGN 12.3): the end edge stops at the exit control (XML: endToEnd parent, marginEnd 6dp).
@@ -2101,10 +2115,10 @@ enum TripleShotGameLayout {
         topHud.addView(hudCell(R.id.timeText, 0.82, "#142129", 12.5))
         // <TextView @+id/scoreText weight 0.95 ... #142129 12.5sp bold>
         topHud.addView(hudCell(R.id.scoreText, 0.95, "#142129", 12.5))
-        // <TextView @+id/botScoreText weight 1.0 singleLine ellipsize="middle" #6B3EB4 12.5sp bold gone>
+        // <TextView @+id/botScoreText weight 1.0 #6B3EB4 12.5sp bold gone> (Android 2ba5512: no maxLines, singleLine or
+        // ellipsize: the whole bot name wraps to a second line, so the cell keeps TextView's default maxLines)
         let botScoreText = hudCell(R.id.botScoreText, 1.0, "#6B3EB4", 12.5)
-        botScoreText.applyXmlSingleLine(true, hasXmlEllipsize: true)
-        botScoreText.ellipsize = ATextUtils.TruncateAt.MIDDLE
+        botScoreText.maxLines = Int(Int32.max)
         botScoreText.visibility = AView.GONE
         topHud.addView(botScoreText)
         // <TextView @+id/ballsText weight 1.0 #142129 12.5sp bold gone>
@@ -2117,9 +2131,11 @@ enum TripleShotGameLayout {
 
         // Question / answers / score live over the LEFT forest (obsolete XML comment: the runtime
         // configureCenteredQuestionLayout() centres the card at 90 %).
-        // <LinearLayout @+id/questionCard 0dp x wrap marginLeft 7 marginTop 3 gravity center_horizontal vertical
-        //  paddingStart/End 3dp elevation 6dp horizontal_bias 0 left/right to parent, top to bottom of topHud,
-        //  width_percent 0.58>
+        // The card is as tall as the whole question, its answers and the feedback. Only when that is taller than
+        // the screen above the exit button does the part under the subject line scroll (questionScroll).
+        // <LinearLayout @+id/questionCard 0dp x wrap marginLeft 7 marginTop 3 marginBottom 80 gravity
+        //  center_horizontal vertical paddingStart/End 3dp elevation 6dp constrainedHeight horizontal_bias 0
+        //  left/right to parent, top to bottom of topHud, bottom to parent, vertical_bias 0, width_percent 0.58>
         let questionCard = ALinearLayout()
         questionCard.viewId = R.id.questionCard
         questionCard.gravity = AGravity.CENTER_HORIZONTAL
@@ -2129,10 +2145,14 @@ enum TripleShotGameLayout {
         let questionCardParams = AConstraintLayout.LayoutParams(0, WRAP)
         questionCardParams.leftMargin = px(7)
         questionCardParams.topMargin = px(3)
+        questionCardParams.bottomMargin = px(80)
+        questionCardParams.constrainedHeight = true
+        questionCardParams.bottomToBottom = PARENT
         questionCardParams.horizontalBias = 0
         questionCardParams.leftToLeft = PARENT
         questionCardParams.rightToRight = PARENT
         questionCardParams.topToBottom = R.id.topHud
+        questionCardParams.verticalBias = 0
         questionCardParams.matchConstraintPercentWidth = 0.58
         questionCardParams.matchConstraintDefaultWidth = AConstraintLayout.LayoutParams.MATCH_CONSTRAINT_PERCENT
 
@@ -2183,22 +2203,35 @@ enum TripleShotGameLayout {
         header.addView(categoryText)
         questionCard.addView(header)
 
-        //   <OutlinedTextView @+id/questionText match x wrap ellipsize end gravity center includeFontPadding false
-        //    lineSpacingExtra 1dp maxLines 4 paddingHorizontal 7dp paddingVertical 5dp #142129 locale 15.5sp bold>
+        //   <ScrollView @+id/questionScroll match x wrap fillViewport false overScrollMode never scrollbars vertical>
+        let questionScroll = AScrollView()
+        questionScroll.viewId = R.id.questionScroll
+        questionScroll.isFillViewport = false
+        questionScroll.overScrollMode = AView.OVER_SCROLL_NEVER
+        questionScroll.isVerticalScrollBarEnabled = true
+        questionScroll.layoutParams = ALinearLayout.LayoutParams(MATCH, WRAP)
+
+        //   <LinearLayout match x wrap gravity center_horizontal vertical>
+        let questionColumn = ALinearLayout()
+        questionColumn.gravity = AGravity.CENTER_HORIZONTAL
+        questionColumn.orientation = ALinearLayout.VERTICAL
+        questionColumn.layoutParams = AFrameLayout.LayoutParams(MATCH, WRAP)
+
+        //   The whole question, on as many lines as it needs (WholeText); never "..." or a clipped line.
+        //   <OutlinedTextView @+id/questionText match x wrap gravity center includeFontPadding false
+        //    lineSpacingExtra 1dp paddingHorizontal 7dp paddingVertical 5dp #142129 locale 15.5sp bold>
         let questionText = OutlinedTextView()
         questionText.viewId = R.id.questionText
-        questionText.ellipsize = ATextUtils.TruncateAt.END
         questionText.gravity = AGravity.CENTER
         questionText.includeFontPadding = false
         questionText.setLineSpacing(Float(px(1)), 1)
-        questionText.maxLines = 4
         questionText.setPadding(px(7), px(5), px(7), px(5))
         questionText.setTextColor(AColor.parseColor("#142129"))
         questionText.textDirection = AView.TEXT_DIRECTION_LOCALE
         questionText.applyXmlTextSize(15.5)
         bold(questionText)
         questionText.layoutParams = ALinearLayout.LayoutParams(MATCH, WRAP)
-        questionCard.addView(questionText)
+        questionColumn.addView(questionText)
 
         //   <TextView @+id/horseMoveHelpDismissText wrap x 32dp layout_gravity center_horizontal gravity center
         //    minWidth 64dp paddingHorizontal 8dp text minik_swish_horse_move_help_dismiss #1769AA locale 12.5sp bold
@@ -2218,7 +2251,7 @@ enum TripleShotGameLayout {
         let horseMoveHelpParams = ALinearLayout.LayoutParams(WRAP, px(32))
         horseMoveHelpParams.gravity = AGravity.CENTER_HORIZONTAL
         horseMoveHelpDismissText.layoutParams = horseMoveHelpParams
-        questionCard.addView(horseMoveHelpDismissText)
+        questionColumn.addView(horseMoveHelpDismissText)
 
         //   Answers are created dynamically as thin transparent outlined capsules.
         //   <LinearLayout @+id/answerStrip match x wrap marginTop 3dp gravity center vertical>
@@ -2229,18 +2262,17 @@ enum TripleShotGameLayout {
         let answerStripParams = ALinearLayout.LayoutParams(MATCH, WRAP)
         answerStripParams.topMargin = px(3)
         answerStrip.layoutParams = answerStripParams
-        questionCard.addView(answerStrip)
+        questionColumn.addView(answerStrip)
 
         //   <OutlinedTextView @+id/feedbackText match x wrap marginTop 4dp background triple_shot_feedback_panel
-        //    gravity center includeFontPadding false lineSpacingExtra 1dp maxLines 8 paddingHorizontal 8dp
-        //    paddingVertical 6dp #142129 locale 16sp bold gone>
+        //    gravity center includeFontPadding false lineSpacingExtra 1dp paddingHorizontal 8dp paddingVertical 6dp
+        //    #142129 locale 16sp bold gone> (Android 2ba5512: no maxLines)
         let feedbackText = OutlinedTextView()
         feedbackText.viewId = R.id.feedbackText
         feedbackText.setBackgroundResource(R.drawable.triple_shot_feedback_panel)
         feedbackText.gravity = AGravity.CENTER
         feedbackText.includeFontPadding = false
         feedbackText.setLineSpacing(Float(px(1)), 1)
-        feedbackText.maxLines = 8
         feedbackText.setPadding(px(8), px(6), px(8), px(6))
         feedbackText.setTextColor(AColor.parseColor("#142129"))
         feedbackText.textDirection = AView.TEXT_DIRECTION_LOCALE
@@ -2250,7 +2282,9 @@ enum TripleShotGameLayout {
         let feedbackParams = ALinearLayout.LayoutParams(MATCH, WRAP)
         feedbackParams.topMargin = px(4)
         feedbackText.layoutParams = feedbackParams
-        questionCard.addView(feedbackText)
+        questionColumn.addView(feedbackText)
+        questionScroll.addView(questionColumn)
+        questionCard.addView(questionScroll)
         root.addView(questionCard, questionCardParams)
 
         // Small per-shot animation selector. Hidden until an answer is locked. (Never referenced in code.)

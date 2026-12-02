@@ -1,6 +1,13 @@
 import Foundation
 
-// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 69f01a4), statement by statement (spec 17-teamfrag).
+// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 2ba5512), statement by statement (spec 17-teamfrag).
+// 2ba5512 additions (whole questions, owner 2026-12-02): the possession question and its answers are shown whole
+// (WholeText at questionPromptSp / questionAnswerSp) and step down together, to three quarters at most, before each
+// frame while the card is taller than its room (stepQuestionDownToRoom, QuestionTextFit.heightScale); only past that
+// the card scrolls. Each new question starts the scroll at the top with any fling stopped (QuestionScroll); the
+// right answer is scrolled to at once; the HUD, status, tip and hint lines have no line limit; help, pause and exit
+// move to the top end corner in landscape and a tall portrait question is lowered below them; QaTapLog logs answer
+// taps in DEBUG builds.
 // 69f01a4 additions (from 8cbb29e): `onActionStatus` (e62a875 / 7509fd9): a message about something happening right
 // now (a steal reach, an alley-oop call) is shown at once and the queued messages follow it; the debug-only
 // TRIPLE_STATUS log of every status (ALog, DEBUG builds only).
@@ -396,9 +403,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         exitButton.visibility = AView.GONE
         questionLocked = false
         reviewWinner = nil; reviewChoice = -1; reviewFeedbackRes = ""
-        questionPrompt.text = q.prompt
+        WholeText.question(questionPrompt, q.prompt, questionPromptSp())
         questionFeedback.setText(res: R.string.minik_swish_team_question_hint)
-        questionScroll.scrollTo(0, 0)
+        QuestionScroll.newQuestion(questionScroll)
         questionAnswers.removeAllViews()
         questionShownAt = ASystemClock.elapsedRealtime()
 
@@ -407,10 +414,8 @@ final class TripleShotTeamMatchFragment: AFragment {
 
         for (index, answer) in q.answers.enumerated() {
             let button = TripleShotButton()
-            button.text = answer.text
             button.isAllCaps = false
-            button.textSize =
-                resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE ? 13 : 14
+            WholeText.question(button, answer.text, questionAnswerSp())
             button.minHeight = dp(v: 42)
             button.cornerRadius = dp(v: 14)
             button.backgroundTintList = AColorStateList.valueOf(AColor.parseColor("#F9FFFFFF"))
@@ -424,7 +429,9 @@ final class TripleShotTeamMatchFragment: AFragment {
             )
             lp.topMargin = dp(v: index == 0 ? 4 : 5)
             questionAnswers.addView(button, lp)
+            QaTapLog.watch("team", index, button)
         }
+        fitQuestionToRoom()
         rootLayout.post { [weak self] in self?.positionQuestionFooter() }
     }
 
@@ -497,7 +504,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         scoreText.gravity = localeGravity
         scoreText.textDirection = AView.TEXT_DIRECTION_LOCALE
         scoreText.maxWidth = dp(v: landscape ? 185 : 215)
-        scoreText.maxLines = 2
+        scoreText.maxLines = Int(Int32.max) // whole names and scores (owner, 2026-12-02: nothing cut)
         hudBody.addView(scoreText, ALinearLayout.LayoutParams(AViewGroup.LayoutParams.WRAP_CONTENT, AViewGroup.LayoutParams.WRAP_CONTENT))
 
         // Kept only as a compatibility field for older saved-state code. Possession is conveyed by
@@ -510,7 +517,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         statusText.textSize = 11.5
         statusText.setTextColor(AColor.parseColor("#52656C"))
         statusText.gravity = localeGravity
-        statusText.maxLines = 3
+        statusText.maxLines = Int(Int32.max)
         statusText.textDirection = AView.TEXT_DIRECTION_LOCALE
         statusText.visibility = AView.GONE
         statusText.maxWidth = dp(v: landscape ? 190 : 215)
@@ -576,7 +583,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         tacticalTipText.setTextColor(AColor.parseColor("#23434A"))
         tacticalTipText.gravity = AGravity.CENTER
         tacticalTipText.setPadding(dp(v: 12), dp(v: 8), dp(v: 12), dp(v: 8))
-        tacticalTipText.maxLines = 3
+        tacticalTipText.maxLines = Int(Int32.max)
         tacticalTipText.textDirection = AView.TEXT_DIRECTION_LOCALE
         tacticalTipCard.addView(tacticalTipText)
         let tipLp = AFrameLayout.LayoutParams(
@@ -692,7 +699,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         questionFeedback.textSize = landscape ? 12 : 13.8
         questionFeedback.setTextColor(AColor.parseColor("#52656C"))
         questionFeedback.gravity = AGravity.CENTER
-        questionFeedback.maxLines = landscape ? 1 : 2
+        questionFeedback.maxLines = Int(Int32.max)
         questionFeedback.setPadding(dp(v: 12), dp(v: 7), dp(v: 12), dp(v: 7))
         questionHintCard.addView(questionFeedback)
 
@@ -950,6 +957,69 @@ final class TripleShotTeamMatchFragment: AFragment {
         return root
     }
 
+    private func isLandscapeNow() -> Bool {
+        return resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
+    }
+
+    /** 1, or less while the whole question and its answers need the room ([fitQuestionToRoom]). */
+    private var questionScale: Float = 1
+
+    /** The question card's room (its height limit, last measured) and the room [questionScale] was fitted to. */
+    private var questionRoom = 0
+    private var fittedRoom = -1
+
+    /** The possession question's sizes; a long word or code run steps them down further ([WholeText]). */
+    private func questionPromptSp() -> Float {
+        return (isLandscapeNow() ? Float(18) : Float(19)) * questionScale
+    }
+
+    private func questionAnswerSp() -> Float {
+        return (isLandscapeNow() ? Float(13) : Float(14)) * questionScale
+    }
+
+    private func applyQuestionScale() {
+        WholeText.show(questionPrompt, questionPrompt.text, questionPromptSp())
+        for i in kuntil(0, questionAnswers.childCount) {
+            // Kotlin `(getChildAt(i) as? MaterialButton)?.let { ... }`
+            if let it = questionAnswers.getChildAt(i) as? AButton, it.isMaterialButton {
+                WholeText.show(it, it.text, questionAnswerSp())
+                it.minHeight = dp(v: (Float(42) * questionScale).roundToInt())
+            }
+        }
+    }
+
+    /** A new question or a new orientation starts again from the normal sizes; [stepQuestionDownToRoom] follows. */
+    private func fitQuestionToRoom() {
+        if questionScroll == nil { return }
+        questionScale = 1
+        applyQuestionScale()
+    }
+
+    /**
+     * The whole question and every answer, without scrolling where possible (owner, 2026-12-02). Checked before
+     * each frame is drawn: when the card's content is taller than its room (landscape, small phones) the texts step
+     * down, to three quarters at most ([QuestionTextFit.heightScale]), and that frame waits for the smaller layout,
+     * so the player never sees the larger card. Only past the minimum does the card scroll.
+     */
+    private func stepQuestionDownToRoom() -> Bool {
+        if questionCard == nil || questionCard.visibility != AView.VISIBLE { return true }
+        // The room changed (a rotation, a resized window): a step down made for the old room no longer applies.
+        if questionRoom != fittedRoom {
+            fittedRoom = questionRoom
+            if questionScale < 1 {
+                questionScale = 1
+                applyQuestionScale()
+                return false
+            }
+        }
+        let content = questionScroll.getChildAt(0)?.height ?? 0
+        let next = QuestionTextFit.heightScale(content, questionScroll.height, questionScale)
+        if next >= questionScale - Float(0.01) { return true }
+        questionScale = next
+        applyQuestionScale()
+        return false
+    }
+
     private func buildQuestionCard() -> ACardView {
         let card = ACardView()
         card.radius = Float(dp(v: 22))
@@ -963,8 +1033,11 @@ final class TripleShotTeamMatchFragment: AFragment {
         // Kotlin `object : ScrollView(context) { override fun onMeasure(...) }`: the height-capped question scroll.
         let scroll = TeamQuestionScrollView()
         scroll.fragment = self
-        scroll.isFillViewport = false; scroll.addView(body)
+        scroll.isFillViewport = false; QuestionScroll.prepare(scroll); scroll.addView(body)
         questionScroll = scroll
+        questionScroll.viewTreeObserver.addOnPreDrawListener(AOnPreDrawListener { [weak self] in
+            self?.stepQuestionDownToRoom() ?? true
+        })
         questionScroll.addOnLayoutChangeListener(AOnLayoutChangeListener { [weak self] _, l, t, r, b, ol, ot, or, ob in
             if l != ol || t != ot || r != or || b != ob { self?.revealCorrectAnswer() }
         })
@@ -990,7 +1063,8 @@ final class TripleShotTeamMatchFragment: AFragment {
     }
 
     /// The anonymous `ScrollView` of `buildQuestionCard`: every measure pass caps its height at
-    /// `max(145 dp, screen - top inset - bottom inset - (landscape 165 : portrait 240) dp)`.
+    /// `max(145 dp, screen - top inset - bottom inset - (landscape 120 : portrait 240) dp)` and records the cap as
+    /// the question's room (`questionRoom`, Android 2ba5512).
     private final class TeamQuestionScrollView: AScrollView {
         weak var fragment: TripleShotTeamMatchFragment?
 
@@ -1003,8 +1077,11 @@ final class TripleShotTeamMatchFragment: AFragment {
             // fragment's.
             let landscape = resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
             let screen = f.rootLayout.height > 0 ? f.rootLayout.height : resources.displayMetrics.heightPixels
-            let cap = (screen - f.lastSystemTopInset - f.lastSystemBottomInset - f.dp(v: landscape ? 165 : 240)).coerceAtLeast(f.dp(v: 145))
+            // Landscape keeps room for the card's top margin and the hint line under it (about 80dp, plus air),
+            // so four answers fit on a phone without scrolling (owner, 2026-12-02: the whole question).
+            let cap = (screen - f.lastSystemTopInset - f.lastSystemBottomInset - f.dp(v: landscape ? 120 : 240)).coerceAtLeast(f.dp(v: 145))
             let limit = min(cap, AMeasureSpec.getSize(heightMeasureSpec))
+            f.questionRoom = limit
             super.onMeasure(widthMeasureSpec, AMeasureSpec.makeMeasureSpec(limit, AMeasureSpec.AT_MOST))
         }
     }
@@ -1089,9 +1166,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         statusExitLink.gravity = AGravity.CENTER
         hudCard.minimumWidth = dp(v: landscape ? 118 : 145)
         scoreText.maxWidth = dp(v: landscape ? 185 : 215)
-        scoreText.maxLines = landscape ? 2 : 1
+        scoreText.maxLines = Int(Int32.max)
         statusText.maxWidth = dp(v: landscape ? 190 : 215)
-        statusText.maxLines = landscape ? 4 : 3
+        statusText.maxLines = Int(Int32.max)
         if let lp = scoreText.layoutParams as? ALinearLayout.LayoutParams {
             lp.gravity = landscape ? localeGravity : AGravity.CENTER_HORIZONTAL
             scoreText.layoutParams = lp
@@ -1112,6 +1189,15 @@ final class TripleShotTeamMatchFragment: AFragment {
             lp.marginStart = dp(v: 24)
             lp.marginEnd = dp(v: 24)
             tacticalTipCard.layoutParams = lp
+        }
+
+        // Help, pause and exit never cover the question (2026-12-02: in landscape they sat on its title). Landscape
+        // puts the question at the top on the start side, so the buttons go to the top on the end side (the court).
+        if let lp = breakTools.layoutParams as? AFrameLayout.LayoutParams {
+            lp.gravity = AGravity.TOP | (landscape ? AGravity.END : AGravity.CENTER_HORIZONTAL)
+            lp.marginStart = landscape ? dp(v: 14) : 0
+            lp.marginEnd = landscape ? dp(v: 14) : 0
+            breakTools.layoutParams = lp
         }
 
         if let lp = shotCard.layoutParams as? AFrameLayout.LayoutParams {
@@ -1135,16 +1221,13 @@ final class TripleShotTeamMatchFragment: AFragment {
         }
         questionCard.translationY = landscape ? 0 : -Float(dp(v: 44))
         questionTitleText.textSize = landscape ? 12 : 13
-        questionPrompt.textSize = landscape ? 18 : 19
+        // The whole question and answers at this orientation's sizes, stepped down if the card needs the room.
+        fitQuestionToRoom()
 
         configureQuestionFooterForOrientation(landscape: landscape)
         exitButton.textSize = 16
         questionFeedback.textSize = landscape ? 12 : 14.4
-        questionFeedback.maxLines = 4
-        for i in kuntil(0, questionAnswers.childCount) {
-            // Kotlin `as? MaterialButton`
-            if let b = questionAnswers.getChildAt(i) as? AButton, b.isMaterialButton { b.textSize = landscape ? 13 : 14 }
-        }
+        questionFeedback.maxLines = Int(Int32.max)
 
         if let lp = introCard.layoutParams as? AFrameLayout.LayoutParams {
             lp.width = min(dp(v: 600), resources.displayMetrics.widthPixels - dp(v: 44))
@@ -1231,6 +1314,14 @@ final class TripleShotTeamMatchFragment: AFragment {
 
         questionFooterRow.post { [weak self] in
             guard let self = self else { return }
+            // A tall portrait question is lowered rather than slide under help, pause and exit.
+            if !landscape && self.breakTools.visibility == AView.VISIBLE && self.breakTools.bottom > 0 {
+                let lowest = self.breakTools.bottom + self.dp(v: 8)
+                // Kotlin `questionCard.top + questionCard.translationY < lowest`: Int + Float, compared in Float.
+                if Float(self.questionCard.top) + self.questionCard.translationY < Float(lowest) {
+                    self.questionCard.translationY = Float(lowest - self.questionCard.top)
+                }
+            }
             let rowHeight = self.questionFooterRow.height.coerceAtLeast(self.dp(v: landscape ? 36 : 44))
             let visualCardBottom = self.questionCard.bottom + self.questionCard.translationY.toInt()
             guard let updated = self.questionFooterRow.layoutParams as? AFrameLayout.LayoutParams else { return }
@@ -1729,9 +1820,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         pendingQuestionDefaultTeam = defaultTeam
         let q = nextQuestion()
         activeQuestionPosition = ((questionIndex - 1) % questions.count + questions.count) % questions.count
-        questionPrompt.text = q.prompt
+        WholeText.question(questionPrompt, q.prompt, questionPromptSp())
         questionFeedback.setText(res: R.string.minik_swish_team_question_hint)
-        questionScroll.scrollTo(0, 0)
+        QuestionScroll.newQuestion(questionScroll)
         questionAnswers.removeAllViews()
         questionShownAt = ASystemClock.elapsedRealtime()
         possessionSerial += 1
@@ -1739,9 +1830,8 @@ final class TripleShotTeamMatchFragment: AFragment {
 
         for (index, answer) in q.answers.enumerated() {
             let button = TripleShotButton()
-            button.text = answer.text
             button.isAllCaps = false
-            button.textSize = resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE ? 13 : 14
+            WholeText.question(button, answer.text, questionAnswerSp())
             button.minHeight = dp(v: 42)
             button.cornerRadius = dp(v: 14)
             button.backgroundTintList = AColorStateList.valueOf(AColor.parseColor("#F9FFFFFF"))
@@ -1752,7 +1842,10 @@ final class TripleShotTeamMatchFragment: AFragment {
             let lp = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
             lp.topMargin = dp(v: index == 0 ? 4 : 5)
             questionAnswers.addView(button, lp)
+            QaTapLog.watch("team", index, button)
         }
+        fitQuestionToRoom()
+        QaTapLog.questionShown("team", kuntil(0, questionAnswers.childCount).map { questionAnswers.getChildAt($0)! })
         rootLayout.post { [weak self] in self?.positionQuestionFooter() }
     }
 
@@ -1805,6 +1898,7 @@ final class TripleShotTeamMatchFragment: AFragment {
     }
 
     private func submitAnswer(q: TripleShotQuestion, index: Int) {
+        QaTapLog.log("team answer \(index) click locked=\(questionLocked)")
         if questionLocked { return }
         guard let chosen = q.answers.getOrNull(index) else { return }
         questionLocked = true
@@ -1874,7 +1968,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         correct.post { [weak self] in
             guard let self = self else { return }
             if self.reviewWinner != nil && correct.isAttachedToWindow {
-                correct.requestRectangleOnScreen(ARect(0, 0, correct.width, correct.height), false)
+                correct.requestRectangleOnScreen(ARect(0, 0, correct.width, correct.height), true) // at once: an animation cut off by hiding the card would take the next tap
             }
         }
     }
@@ -1893,7 +1987,7 @@ final class TripleShotTeamMatchFragment: AFragment {
             b.backgroundTintList = AColorStateList.valueOf(
                 correct ? argbInt(0xff16824a) : i == reviewChoice ? argbInt(0xffb43b42) : argbInt(0xffedf2f5)
             )
-            b.text = (correct ? "\u{2713}  " : i == reviewChoice ? "\u{00D7}  " : "") + q.answers[i].text
+            WholeText.question(b, (correct ? "\u{2713}  " : i == reviewChoice ? "\u{00D7}  " : "") + q.answers[i].text, questionAnswerSp())
         }
         revealCorrectAnswer()
         questionFeedback.setText(res: reviewFeedbackRes)
@@ -1938,7 +2032,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         } else {
             scoreText.text = getString(R.string.minik_swish_team_score_format, humanScore, opponentScore)
         }
-        if c?.leagueSeasonId.isEmpty == false { scoreText.maxLines = 4; scoreText.maxWidth = dp(v: 215) }
+        if c?.leagueSeasonId.isEmpty == false { scoreText.maxLines = Int(Int32.max); scoreText.maxWidth = dp(v: 215) }
     }
 
     private func showResult() {

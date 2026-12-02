@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/BasketballSpriteCompletion.kt (Android 6c38131), statement by statement (spec 07 §3.2, §4.1.1,
+// Port of view/BasketballSpriteCompletion.kt (Android 2ba5512; 4b3a52a: Rooza's raised-arm and Coach's release
+// heights), statement by statement (spec 07 §3.2, §4.1.1,
 // §4.1.2, §6.3.1). The 24-pose tables are transcribed literally (same order, same Float literals); `frame()` computes
 // the socket as `w * x`, `h * y` in Float at run time like Kotlin.
 
@@ -97,8 +98,8 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_rooza_09, w: 158, h: 228, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_rooza_10, w: 162, h: 224, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_rooza_11, w: 161, h: 234, x: 0.83, y: 0.45, height: 177),
-            frame(res: R.drawable.basket_rooza_12, w: 130, h: 249, x: 0.5, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_rooza_13, w: 124, h: 249, x: 0.5, y: 0.055, height: 237),
+            frame(res: R.drawable.basket_rooza_12, w: 130, h: 249, x: 0.5, y: 0.055, height: 204.3),
+            frame(res: R.drawable.basket_rooza_13, w: 124, h: 249, x: 0.5, y: 0.055, height: 205.7),
             frame(res: R.drawable.basket_rooza_14, w: 118, h: 250, x: 0.69, y: 0.055, height: 237),
             frame(res: R.drawable.basket_rooza_15, w: 140, h: 247, x: 0.28, y: 0.035, height: 225),
             frame(res: R.drawable.basket_rooza_16, w: 125, h: 244, x: 0.68, y: 0.035, height: 225),
@@ -256,7 +257,7 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_coach_67_12, w: 171, h: 267, x: 0.5, y: 0.055, height: 237),
             frame(res: R.drawable.basket_coach_67_13, w: 164, h: 267, x: 0.5, y: 0.055, height: 237),
             frame(res: R.drawable.basket_coach_67_14, w: 90, h: 276, x: 0.69, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_coach_67_15, w: 167, h: 239, x: 0.28, y: 0.035, height: 225),
+            frame(res: R.drawable.basket_coach_67_15, w: 167, h: 239, x: 0.28, y: 0.035, height: 170.7),
             frame(res: R.drawable.basket_coach_67_16, w: 160, h: 250, x: 0.68, y: 0.035, height: 225),
             frame(res: R.drawable.basket_coach_67_17, w: 137, h: 280, x: 0.68, y: 0.035, height: 225),
             frame(res: R.drawable.basket_coach_67_18, w: 220, h: 207, x: 0.68, y: 0.035, height: 168),

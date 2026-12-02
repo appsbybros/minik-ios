@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of view/TripleShotCharacterVisuals.kt (Android f5bc7f9), statement by statement (spec 07 §3.1, §4.1).
+// Port of view/TripleShotCharacterVisuals.kt (Android 2ba5512), statement by statement (spec 07 §3.1, §4.1).
+// 2ba5512 (0d923d8, 4b3a52a): players drawn at their own size: Maya's steal and rebound, Mia's block and rebound,
+// Coach's back release, Flare's block, rebound and end pictures have measured heights.
 // Drawable ids are their Android resource names (R.drawable.x is a String). `ballForegroundRect01` stays an
 // android.graphics.RectF (ARectF: left, top, right, bottom). The Kotlin data classes become structs; their
 // synthesized `==`/hash differ from Kotlin's data-class equality (Float.compare) only for NaN and -0.0, which no
@@ -254,7 +256,8 @@ enum TripleShotCharacterVisualCatalog {
             back: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_steal_back,
                 anchorX01: 0.50,
-                targetHeightDp: 178
+                // Measured on the drawn pixels (2026-12-02): 178dp drew this lunge 15% bigger than Maya standing.
+                targetHeightDp: 155
             ),
             side: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_steal_side,
@@ -267,11 +270,12 @@ enum TripleShotCharacterVisualCatalog {
             front: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_steal_front,
                 anchorX01: 0.50,
-                // The crouched FRONT reach looked planted too low compared with the standing actor.
-                // Keep the approved scale, but lift the whole action about 7dp during the reach.
-                anchorY01: 1.11,
-                // Same issue as SIDE, even more pronounced: the authored crop is only ~220 px tall.
-                targetHeightDp: 110
+                // The crouched FRONT reach looked planted too low compared with the standing actor, so the
+                // whole action is lifted about 12dp during the reach (the same lift as before at the new size).
+                anchorY01: 1.085,
+                // Measured on the drawn pixels (2026-12-02): at 110dp this reach was 23% smaller than Maya
+                // standing (head and body area); 142dp matches her.
+                targetHeightDp: 142
             )
         ),
 
@@ -297,11 +301,12 @@ enum TripleShotCharacterVisualCatalog {
             )
         ),
 
+        // Front and back rebounds measured 17-21% smaller than Maya standing (2026-12-02); the side one matched.
         rebound: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_rebound_back,
                 anchorX01: 0.50,
-                targetHeightDp: 169
+                targetHeightDp: 213
             ),
             side: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_rebound_side,
@@ -311,7 +316,7 @@ enum TripleShotCharacterVisualCatalog {
             front: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_rebound_front,
                 anchorX01: 0.50,
-                targetHeightDp: 183
+                targetHeightDp: 222
             )
         ),
 
@@ -591,15 +596,19 @@ enum TripleShotCharacterVisualCatalog {
             side: CharacterSpriteFrame(resId: R.drawable.nova_steal_side, anchorX01: 0.50, targetHeightDp: 136),
             front: CharacterSpriteFrame(resId: R.drawable.nova_steal_front, anchorX01: 0.50, targetHeightDp: 158)
         ),
+        // Block and rebound heights were also copied from Maya's crops. Measured on the drawn pixels (shorts, top,
+        // face and body area against her standing and running frames), front block, back block and both front/back
+        // rebounds came out 14-21% smaller than Mia herself; the back rebound is the small Mia in the owner's
+        // 2026-12-02 screenshot. The side frames already matched.
         block: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.nova_block_back, anchorX01: 0.50, targetHeightDp: 203),
+            back: CharacterSpriteFrame(resId: R.drawable.nova_block_back, anchorX01: 0.50, targetHeightDp: 236),
             side: CharacterSpriteFrame(resId: R.drawable.nova_block_side, anchorX01: 0.50, targetHeightDp: 208),
-            front: CharacterSpriteFrame(resId: R.drawable.nova_block_front, anchorX01: 0.50, targetHeightDp: 170)
+            front: CharacterSpriteFrame(resId: R.drawable.nova_block_front, anchorX01: 0.50, targetHeightDp: 215)
         ),
         rebound: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.nova_rebound_back, anchorX01: 0.50, targetHeightDp: 169),
+            back: CharacterSpriteFrame(resId: R.drawable.nova_rebound_back, anchorX01: 0.50, targetHeightDp: 207),
             side: CharacterSpriteFrame(resId: R.drawable.nova_rebound_side, anchorX01: 0.50, targetHeightDp: 206),
-            front: CharacterSpriteFrame(resId: R.drawable.nova_rebound_front, anchorX01: 0.50, targetHeightDp: 183)
+            front: CharacterSpriteFrame(resId: R.drawable.nova_rebound_front, anchorX01: 0.50, targetHeightDp: 226)
         ),
         dunks: [
             CharacterDunkSprite(
@@ -769,7 +778,8 @@ enum TripleShotCharacterVisualCatalog {
             low: CharacterSpriteFrame(resId: R.drawable.coach_67_shot_back_mid, anchorX01: 0.50, ballSourceX: 133, ballSourceY: 62, targetHeightDp: 202, ballForegroundRect01: ARectF(0.24, 0.055, 0.76, 0.18)),
             mid: CharacterSpriteFrame(resId: R.drawable.coach_67_shot_back_mid, anchorX01: 0.50, ballSourceX: 133.0, ballSourceY: 68.6, targetHeightDp: 202, ballForegroundRect01: ARectF(0.24, 0.055, 0.76, 0.18)),
             set: CharacterSpriteFrame(resId: R.drawable.coach_67_shot_back_set, anchorX01: 0.50, ballSourceX: 127.7, ballSourceY: 33.2, targetHeightDp: 222, ballForegroundRect01: ARectF(0.24, 0.01, 0.76, 0.115)),
-            release: CharacterSpriteFrame(resId: R.drawable.coach_67_back_after_throw, anchorX01: 0.50)
+            // The shared reference scale drew this follow-through 14% smaller than Coach standing (measured 2026-12-02).
+            release: CharacterSpriteFrame(resId: R.drawable.coach_67_back_after_throw, anchorX01: 0.50, targetHeightDp: 255)
         ),
         shotSide: CharacterShotSprites(
             low: CharacterSpriteFrame(resId: R.drawable.coach_67_shot_side_low, anchorX01: 0.50, ballSourceX: 227.2, ballSourceY: 219.8, targetHeightDp: 204),
@@ -1004,15 +1014,17 @@ enum TripleShotCharacterVisualCatalog {
             // The copied front height drew Flare's front reach a third smaller than Flare standing.
             front: CharacterSpriteFrame(resId: R.drawable.flare_steal_front, anchorX01: 0.50, targetHeightDp: 165)
         ),
+        // Maya's block/rebound heights, copied here, drew Flare 11-23% smaller than Flare standing (measured on the
+        // drawn body area against Maya's same poses, whose crops share one pixel scale).
         block: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.flare_block_back, anchorX01: 0.50, targetHeightDp: 203),
-            side: CharacterSpriteFrame(resId: R.drawable.flare_block_side, anchorX01: 0.50, targetHeightDp: 208),
-            front: CharacterSpriteFrame(resId: R.drawable.flare_block_front, anchorX01: 0.50, targetHeightDp: 170)
+            back: CharacterSpriteFrame(resId: R.drawable.flare_block_back, anchorX01: 0.50, targetHeightDp: 248),
+            side: CharacterSpriteFrame(resId: R.drawable.flare_block_side, anchorX01: 0.50, targetHeightDp: 257),
+            front: CharacterSpriteFrame(resId: R.drawable.flare_block_front, anchorX01: 0.50, targetHeightDp: 221)
         ),
         rebound: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.flare_rebound_back, anchorX01: 0.50, targetHeightDp: 169),
-            side: CharacterSpriteFrame(resId: R.drawable.flare_rebound_side, anchorX01: 0.50, targetHeightDp: 206),
-            front: CharacterSpriteFrame(resId: R.drawable.flare_rebound_front, anchorX01: 0.50, targetHeightDp: 183)
+            back: CharacterSpriteFrame(resId: R.drawable.flare_rebound_back, anchorX01: 0.50, targetHeightDp: 191),
+            side: CharacterSpriteFrame(resId: R.drawable.flare_rebound_side, anchorX01: 0.50, targetHeightDp: 259),
+            front: CharacterSpriteFrame(resId: R.drawable.flare_rebound_front, anchorX01: 0.50, targetHeightDp: 217)
         ),
         dunks: [
             CharacterDunkSprite(
@@ -1076,9 +1088,11 @@ enum TripleShotCharacterVisualCatalog {
                 contactLiftDp: 7, contactOutwardDp: 4, playerInFrontOfHoop: false
             )
         ],
-        winner: CharacterSpriteFrame(resId: R.drawable.flare_front_celebrate, anchorX01: 0.50),
-        loser: CharacterSpriteFrame(resId: R.drawable.flare_front_sitting_sad, anchorX01: 0.50),
-        spectator: CharacterSpriteFrame(resId: R.drawable.flare_front_sitting, anchorX01: 0.50)
+        // These three pictures are larger crops than Flare's standing ones, so the shared reference scale drew them
+        // about twice Flare's size (a sitting Flare 3.4 m tall, also when he falls in a team game).
+        winner: CharacterSpriteFrame(resId: R.drawable.flare_front_celebrate, anchorX01: 0.50, targetHeightDp: 160),
+        loser: CharacterSpriteFrame(resId: R.drawable.flare_front_sitting_sad, anchorX01: 0.50, targetHeightDp: 139),
+        spectator: CharacterSpriteFrame(resId: R.drawable.flare_front_sitting, anchorX01: 0.50, targetHeightDp: 147)
     )
 
     private static let previewDrawables: [String: ADrawableRes] = [

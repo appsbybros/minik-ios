@@ -360,8 +360,26 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual((overlay.background as? AColorDrawable)?.color, argbInt(0xB8000000))
         XCTAssertEqual(overlay.elevation, 0)
         let status = assertView(root, R.id.oneOnOneStatus, ATextView.self)
-        XCTAssertEqual(status.maxLines, 2)
+        // Android 2ba5512: no maxLines (and no ellipsize) on the status line in either layout.
+        XCTAssertEqual(status.maxLines, Int(Int32.max))
+        XCTAssertNil(status.ellipsize)
         XCTAssertEqual(status.text, AResources.getString(R.string.minik_swish_one_on_one_start_hint))
+        // Android 2ba5512: the question card's only child is oneOnOneQuestionScroll (match x wrap, no fillViewport,
+        // overScrollMode never), which holds the card's column; the prompt has no maxLines.
+        let questionScroll = assertView(root, R.id.oneOnOneQuestionScroll, AScrollView.self)
+        XCTAssertEqual(question.children.count, 1)
+        XCTAssertTrue(question.children.first === questionScroll)
+        XCTAssertFalse(questionScroll.isFillViewport)
+        XCTAssertEqual(questionScroll.overScrollMode, AView.OVER_SCROLL_NEVER)
+        XCTAssertEqual(questionScroll.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(questionScroll.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        let questionColumn = assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).parentGroup!
+        XCTAssertTrue(questionColumn.parentGroup === questionScroll)
+        XCTAssertEqual(questionScroll.children.count, 1)
+        XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionPrompt, ATextView.self).maxLines, Int(Int32.max))
+        let questionCardParams = question.layoutParams as! AConstraintLayout.LayoutParams
+        XCTAssertTrue(questionCardParams.constrainedHeight)
+        XCTAssertEqual(questionCardParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
         XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionPrompt, ATextView.self).rawTextDirection,
                        AView.TEXT_DIRECTION_LOCALE)
         let exit = assertView(root, TripleShotOneOnOneLayouts.IOS_EXIT_CONTROL_ID, AImageView.self)
@@ -465,7 +483,6 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(hud.radius, Float(16) * AResources.displayMetrics.density)
         XCTAssertEqual(hud.cardElevation, Float(4) * AResources.displayMetrics.density)
         let status = assertView(root, R.id.oneOnOneStatus, ATextView.self)
-        XCTAssertEqual(status.ellipsize, ATextUtils.TruncateAt.END)
         XCTAssertEqual(status.textSize, Float(ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_SP, 9.5)))
         let meterCard = assertView(root, R.id.oneOnOneShotMeterCard, ACardView.self)
         let meterParams = meterCard.layoutParams as! AConstraintLayout.LayoutParams
@@ -501,7 +518,10 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(questionParams.width, px(560))
         XCTAssertEqual(questionParams.topToTop, AConstraintLayout.LayoutParams.PARENT_ID)
         XCTAssertEqual(questionParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
-        XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionPrompt, ATextView.self).maxLines, 3)
+        // Android 2ba5512: 6dp above and below the card, which never grows past the screen (then it scrolls).
+        XCTAssertEqual(questionParams.topMargin, px(6))
+        XCTAssertEqual(questionParams.bottomMargin, px(6))
+        XCTAssertEqual(questionParams.verticalBias, 0.5)
         // Landscape uses plain MaterialButtons in a 2x2 grid.
         let answer1 = assertView(root, R.id.oneOnOneQuestionAnswer1, AButton.self)
         let answer2 = assertView(root, R.id.oneOnOneQuestionAnswer2, AButton.self)

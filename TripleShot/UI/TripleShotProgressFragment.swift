@@ -1,9 +1,14 @@
 import Foundation
 
-// Port of ui/TripleShotProgressFragment.kt (Android f5bc7f9), statement by statement (spec 25 sections 4.1,
+// Port of ui/TripleShotProgressFragment.kt (Android 2ba5512), statement by statement (spec 25 sections 4.1,
 // 6.1, 7.1, 8.1-8.8). res/layout/fragment_triple_shot_progress.xml is built in code by
 // `TripleShotProgressFragment.Layout` (same tree, ids, attributes and layout params) and registered with
 // ALayoutInflater, so `Fragment(R.layout.fragment_triple_shot_progress)` inflates it like Android.
+//
+// Android 2ba5512: offline, or with no answer after ProgressLoad.TIMEOUT_MS, the screen says why and shows "Try again"
+// (progressRetryButton) instead of a spinner that turns forever; `isOnline` reads AndroidKit's AConnectivityManager
+// (the iOS network path, AKitAdditionsUI.swift). Saved questions and answers are whole (WholeText) and the game of
+// each saved answer is named in the screen's language (`gameTypeLabel`, internal for the parity tests).
 //
 // The effective look comes from the restylers the hosting activity installs on its decor view (TripleShotDemoActivity:
 // FamilySkyUi.watch + FamilyFormStyle, then TripleShotControls.watch), exactly as on Android: the "‹" back button
@@ -34,6 +39,7 @@ final class TripleShotProgressFragment: AFragment {
     private var historyContent: ALinearLayout!
     private var loading: AProgressBar!
     private var errorText: ATextView!
+    private var retryButton: AButton!
 
     private var dashboard: TripleShotFirebaseRepository.KnowledgeDashboard? = nil
 
@@ -64,6 +70,8 @@ final class TripleShotProgressFragment: AFragment {
         historyContent = view.findViewById(R.id.historyContent)
         loading = view.findViewById(R.id.progressLoading)
         errorText = view.findViewById(R.id.progressError)
+        retryButton = view.findViewById(R.id.progressRetryButton)
+        retryButton.setOnClickListener { [weak self] _ in self?.load() }
 
         let backButton: AButton = view.findViewById(R.id.progressBackButton)!
         backButton.setOnClickListener { [weak self] _ in
@@ -83,23 +91,71 @@ final class TripleShotProgressFragment: AFragment {
         load()
     }
 
+    /** Counts load attempts, so an answer that arrives after "Try again" is not shown twice. */
+    private var loadGeneration = 0
+
+    /**
+     * The spinner turns only while the answers are really loading (owner, 2026-12-02: offline it turned forever).
+     * Offline, or with no answer after [ProgressLoad.TIMEOUT_MS], a message gives the real cause and "Try again"
+     * loads once more. Answers that still arrive after the timeout are shown.
+     */
     private func load() {
-        loading.visibility = AView.VISIBLE
+        loadGeneration += 1
+        let generation = loadGeneration
         errorText.visibility = AView.GONE
+        retryButton.visibility = AView.GONE
+        if !isOnline() {
+            showLoadProblem(problem: ProgressLoad.problem(online: false, timedOut: false))
+            return
+        }
+        loading.visibility = AView.VISIBLE
+        loading.postDelayed({ [weak self] in
+            guard let self = self else { return }
+            if self.isAdded && generation == self.loadGeneration && self.loading.visibility == AView.VISIBLE {
+                self.showLoadProblem(problem: ProgressLoad.problem(online: self.isOnline(), timedOut: true))
+            }
+        }, ProgressLoad.TIMEOUT_MS)
         firebase.loadKnowledgeDashboard(attemptLimit: 500) { [weak self] result in
             guard let self = self else { return }
-            if !self.isAdded { return }
+            if !self.isAdded || generation != self.loadGeneration { return }
             self.loading.visibility = AView.GONE
             switch result {
             case .success(let it):
+                self.errorText.visibility = AView.GONE
+                self.retryButton.visibility = AView.GONE
                 self.dashboard = it
                 self.renderProgress(data: it)
                 self.renderHistory(data: it)
             case .failure:
-                self.errorText.setText(res: R.string.minik_swish_progress_load_error)
-                self.errorText.visibility = AView.VISIBLE
+                self.showLoadProblem(problem: ProgressLoad.problem(online: self.isOnline(), timedOut: false))
             }
         }
+    }
+
+    private func showLoadProblem(problem: ProgressLoad.Problem) {
+        loading.visibility = AView.GONE
+        let message: AStringRes
+        switch problem {
+        case .OFFLINE: message = R.string.minik_swish_progress_offline
+        case .NO_ANSWER: message = R.string.minik_swish_progress_no_answer
+        case .FAILED: message = R.string.minik_swish_progress_load_error
+        }
+        errorText.setText(res: message)
+        errorText.visibility = AView.VISIBLE
+        retryButton.visibility = AView.VISIBLE
+    }
+
+    /**
+     * True when the phone has a network that reaches the internet. Kotlin reads ConnectivityManager
+     * (`getSystemService(...) ?: return true`, `activeNetwork ?: return false`,
+     * `getNetworkCapabilities(network) ?: return false`, `hasCapability(NET_CAPABILITY_INTERNET)`); AndroidKit's
+     * AConnectivityManager answers from the iOS network path (AKitAdditionsUI.swift).
+     */
+    private func isOnline() -> Bool {
+        let connectivity = AConnectivityManager.shared
+        guard let network = connectivity.activeNetwork else { return false }
+        guard let capabilities = connectivity.getNetworkCapabilities(network) else { return false }
+        return capabilities.hasCapability(ANetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     private func showTab(progress: Bool) {
@@ -315,13 +371,12 @@ final class TripleShotProgressFragment: AFragment {
         body.addView(top)
 
         let promptText = ATextView()
-        // `QuestionBidi.forDisplay(attempt.prompt.ifBlank { attempt.questionId }, rtlUi())`
-        promptText.text = QuestionBidi.forDisplay(attempt.prompt.kotlinIsBlank ? attempt.questionId : attempt.prompt, rtlUi())
-        promptText.textSize = 17
         promptText.setTypeface(promptText.typeface, ATypeface.BOLD)
         promptText.setTextColor(AColor.parseColor("#1B2B32"))
         promptText.setPadding(0, dp(value: 8), 0, 0)
         promptText.textDirection = AView.TEXT_DIRECTION_LOCALE
+        // `QuestionBidi.forDisplay(attempt.prompt.ifBlank { attempt.questionId }, rtlUi())`, whole (Android 2ba5512).
+        WholeText.question(promptText, QuestionBidi.forDisplay(attempt.prompt.kotlinIsBlank ? attempt.questionId : attempt.prompt, rtlUi()), 17)
         body.addView(promptText)
 
         addAnswerLine(parent: body, label: getString(R.string.minik_swish_progress_your_answer), value: attempt.selectedAnswer, positive: attempt.correct)
@@ -336,10 +391,11 @@ final class TripleShotProgressFragment: AFragment {
             date = ""
         }
         let footer = ATextView()
-        // `listOf(date, gameType.replace('_', ' ')).filter { it.isNotBlank() }.joinToString(" • ")`
-        footer.text = [date, attempt.gameType.replacingOccurrences(of: "_", with: " ")]
+        // `listOf(date, gameTypeLabel(attempt.gameType)).filter { it.isNotBlank() }.joinToString(" • ")`
+        footer.text = [date, gameTypeLabel(saved: attempt.gameType)]
             .filter { !$0.kotlinIsBlank }
             .joined(separator: " \u{2022} ")
+        footer.textDirection = AView.TEXT_DIRECTION_LOCALE
         footer.textSize = 10
         footer.setTextColor(AColor.parseColor("#7B888D"))
         footer.setPadding(0, dp(value: 8), 0, 0)
@@ -347,17 +403,35 @@ final class TripleShotProgressFragment: AFragment {
         return card
     }
 
+    /**
+     * The game a saved answer came from, in the screen's language (owner, 2026-12-02: Hebrew showed "TEAM MATCH").
+     * Saves keep the GameType name; one that this version does not know is shown as saved.
+     * (Kotlin-private; internal for the parity tests.)
+     */
+    func gameTypeLabel(saved: String) -> String {
+        // `runCatching { GameType.valueOf(saved) }.getOrNull() ?: return saved.replace('_', ' ')`
+        guard let type = GameType.named(saved) else { return saved.replacingOccurrences(of: "_", with: " ") }
+        let label: AStringRes
+        switch type {
+        case .PRACTICE: label = R.string.minik_swish_progress_game_practice
+        case .SHOOTING_CHALLENGE: label = R.string.minik_swish_progress_game_shooting_challenge
+        case .HORSE: label = R.string.minik_swish_progress_game_horse
+        case .ONE_ON_ONE: label = R.string.minik_swish_progress_game_one_on_one
+        case .TEAM_MATCH: label = R.string.minik_swish_progress_game_team_match
+        }
+        return getString(label)
+    }
+
     /** Saved attempts are shown with code and Latin runs isolated, like the quiz screens (older saves have none). */
     private func rtlUi() -> Bool { return ["he", "iw"].contains(resources.configuration.locales[0].language) }
 
     private func addAnswerLine(parent: ALinearLayout, label: String, value: String, positive: Bool) {
         let line = ATextView()
-        // `"$label: ${QuestionBidi.forDisplay(value.ifBlank { "—" }, rtlUi())}"`
-        line.text = "\(label): \(QuestionBidi.forDisplay(value.kotlinIsBlank ? "\u{2014}" : value, rtlUi()))"
-        line.textSize = 14
         line.setTextColor(AColor.parseColor(positive ? "#246B59" : "#9C4B47"))
         line.setPadding(0, dp(value: 7), 0, 0)
         line.textDirection = AView.TEXT_DIRECTION_LOCALE
+        // `"$label: ${QuestionBidi.forDisplay(value.ifBlank { "—" }, rtlUi())}"`, whole (Android 2ba5512).
+        WholeText.question(line, "\(label): \(QuestionBidi.forDisplay(value.kotlinIsBlank ? "\u{2014}" : value, rtlUi()))", 14)
         parent.addView(line)
     }
 
@@ -647,6 +721,28 @@ extension TripleShotProgressFragment {
             let errorParams = ALinearLayout.LayoutParams(MATCH, WRAP)
             errorParams.topMargin = px(16)
             shell.addView(error, errorParams)
+
+            // Shown with progressError: try loading again (needs the internet). Android 2ba5512.
+            // <TripleShotButton progressRetryButton>: wrap x 52dp, layout_gravity center_horizontal, marginTop 12dp,
+            // minWidth 160dp, paddingHorizontal 24dp, text minik_swish_progress_retry, textAllCaps false, 17sp, gone,
+            // backgroundTint #0B8B78, cornerRadius 18dp.
+            let retry = TripleShotButton()
+            retry.viewId = R.id.progressRetryButton
+            retry.minimumWidth = px(160)
+            retry.minWidth = px(160)
+            // paddingHorizontal replaces the style's sides (a MaterialButton has no horizontal insets); the style's
+            // top / bottom padding and insets stay.
+            retry.setPadding(px(24), retry.paddingTop, px(24), retry.paddingBottom)
+            retry.setText(res: R.string.minik_swish_progress_retry)
+            retry.setAllCaps(false)
+            retry.applyXmlTextSize(17)
+            retry.visibility = AView.GONE
+            retry.setBackgroundTintList(AColorStateList.valueOf(argbInt(0xFF0B8B78)))
+            retry.cornerRadius = px(18)
+            let retryParams = ALinearLayout.LayoutParams(WRAP, px(52))
+            retryParams.gravity = AGravity.CENTER_HORIZONTAL
+            retryParams.topMargin = px(12)
+            shell.addView(retry, retryParams)
 
             // <ScrollView progressScroll / historyScroll>: match x 0dp, weight 1, marginTop 10dp, clipToPadding false,
             // overScrollMode never, gone; each holds a vertical match x wrap column with paddingBottom 28dp.

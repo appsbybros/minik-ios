@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame f5bc7f9), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame 2ba5512), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Android 2ba5512: the "missing court art" hint under the court buttons is gone (every court has its art); the
+// character tiles of the team pickers show the whole name (WholeText 10sp, down to 8.5sp; two lines fit: tiles 104dp
+// tall in a 112dp row).
 // Android f5bc7f9 adds the "Defender" card (Easy / Normal / Tough) under "How many per side?", shown only for a Game;
 // its Kotlin local `var selectedDefenseLevel` lives in SetupState like the other local vars.
 //
@@ -494,12 +497,6 @@ enum TripleShotBotMatchSetupDialog {
             courtParams.marginEnd = dp(v: 3)
             courtRow.addView(button, courtParams)
         }
-        let courtHint = ATextView()
-        courtHint.text = fragment.getString(R.string.minik_swish_court_missing_art_hint)
-        courtHint.textSize = 9.5
-        courtHint.setTextColor(AColor.parseColor("#68777C"))
-        courtHint.setPadding(0, dp(v: 4), 0, 0)
-        presentationBody.addView(courtHint)
         let presentationParams = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
         presentationParams.bottomMargin = dp(v: 10)
         content.addView(presentationCard, presentationParams)
@@ -1117,7 +1114,7 @@ enum TripleShotBotMatchSetupDialog {
             rosterRow.orientation = ALinearLayout.HORIZONTAL
             rosterRow.setPadding(0, dp(v: 8), 0, 0)
             rosterScroll.addView(rosterRow)
-            body.addView(rosterScroll, ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, dp(v: 100)))
+            body.addView(rosterScroll, ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, dp(v: 112)))
             for profile in profiles {
                 let enabled = canSelect(profile)
                 let card = SkyMaterialCardView()
@@ -1138,15 +1135,15 @@ enum TripleShotBotMatchSetupDialog {
                 portrait.scaleType = AImageView.ScaleType.CENTER_INSIDE
                 if let res = TripleShotCharacterVisualCatalog.previewResId(characterId: profile.id) { portrait.setImageResource(res) }
                 item.addView(portrait, ALinearLayout.LayoutParams(dp(v: 64), dp(v: 68)))
+                // The whole name: "Mia Essence Skies" takes two lines, so every tile has room for two.
                 let name = ATextView()
-                name.text = profile.displayName
-                name.textSize = 10
                 name.gravity = AGravity.CENTER
-                name.maxLines = 1
+                name.includeFontPadding = false
                 name.setTypeface(name.typeface, ATypeface.BOLD)
                 name.setTextColor(AColor.parseColor("#24353D"))
-                item.addView(name)
-                let cardParams = ALinearLayout.LayoutParams(dp(v: 78), dp(v: 92))
+                WholeText.show(name, profile.displayName, 10, 8.5)
+                item.addView(name, ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT))
+                let cardParams = ALinearLayout.LayoutParams(dp(v: 78), dp(v: 104))
                 cardParams.marginEnd = dp(v: 6)
                 rosterRow.addView(card, cardParams)
                 card.setOnClickListener { [weak self] _ in

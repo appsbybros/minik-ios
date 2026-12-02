@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/BasketballSupplement.kt (Android snapshot dd722e5), statement by statement (spec 07 §3.3, §4.1.3,
+// Port of view/BasketballSupplement.kt (Android 2ba5512; 0d923d8 / 4b3a52a: Bob's extras and Rooza's raised-arm
+// heights), statement by statement (spec 07 §3.3, §4.1.3,
 // §6.3.2). The 12-frame tables are transcribed literally (pre-multiplied sockets, same Float literals).
 
 enum BasketballSupplement {
@@ -39,12 +40,12 @@ enum BasketballSupplement {
             CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_00, anchorX01: 0.5, anchorY01: 1, ballSourceX: 116.500, ballSourceY: 135.200, targetHeightDp: 205),
             CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_01, anchorX01: 0.5, anchorY01: 1, ballSourceX: 112.500, ballSourceY: 133.200, targetHeightDp: 205),
             CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_02, anchorX01: 0.5, anchorY01: 1, ballSourceX: 113.500, ballSourceY: 135.200, targetHeightDp: 205),
-            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_03, anchorX01: 0.5, anchorY01: 1, ballSourceX: 144.650, ballSourceY: 14.000, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_04, anchorX01: 0.5, anchorY01: 1, ballSourceX: 141.350, ballSourceY: 12.840, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_05, anchorX01: 0.5, anchorY01: 1, ballSourceX: 116.050, ballSourceY: 12.840, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_06, anchorX01: 0.5, anchorY01: 1, ballSourceX: 108.350, ballSourceY: 13.560, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_07, anchorX01: 0.5, anchorY01: 1, ballSourceX: 108.900, ballSourceY: 13.560, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_08, anchorX01: 0.5, anchorY01: 1, ballSourceX: 107.250, ballSourceY: 14.040, targetHeightDp: 237),
+            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_03, anchorX01: 0.5, anchorY01: 1, ballSourceX: 144.650, ballSourceY: 14.000, targetHeightDp: 195.3),
+            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_04, anchorX01: 0.5, anchorY01: 1, ballSourceX: 141.350, ballSourceY: 12.840, targetHeightDp: 192.5),
+            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_05, anchorX01: 0.5, anchorY01: 1, ballSourceX: 116.050, ballSourceY: 12.840, targetHeightDp: 210.4),
+            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_06, anchorX01: 0.5, anchorY01: 1, ballSourceX: 108.350, ballSourceY: 13.560, targetHeightDp: 214.1),
+            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_07, anchorX01: 0.5, anchorY01: 1, ballSourceX: 108.900, ballSourceY: 13.560, targetHeightDp: 212.9),
+            CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_08, anchorX01: 0.5, anchorY01: 1, ballSourceX: 107.250, ballSourceY: 14.040, targetHeightDp: 208.7),
             CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_09, anchorX01: 0.5, anchorY01: 1, ballSourceX: 121.000, ballSourceY: 13.600, targetHeightDp: 215),
             CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_10, anchorX01: 0.5, anchorY01: 1, ballSourceX: 106.700, ballSourceY: 13.800, targetHeightDp: 200),
             CharacterSpriteFrame(resId: R.drawable.basket_rooza_extra_11, anchorX01: 0.5, anchorY01: 1, ballSourceX: 113.850, ballSourceY: 13.960, targetHeightDp: 200)
@@ -77,19 +78,20 @@ enum BasketballSupplement {
             CharacterSpriteFrame(resId: R.drawable.basket_kyra_extra_10, anchorX01: 0.5, anchorY01: 1, ballSourceX: 111.100, ballSourceY: 14.400, targetHeightDp: 200),
             CharacterSpriteFrame(resId: R.drawable.basket_kyra_extra_11, anchorX01: 0.5, anchorY01: 1, ballSourceX: 123.200, ballSourceY: 14.400, targetHeightDp: 200)
         ]
+        // Bob is drawn at 0.88 of the others (see his pack in BasketballSpriteCompletion); these extras were not.
         frames["bob"] = [
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_00, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.000, ballSourceY: 123.200, targetHeightDp: 205),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_01, anchorX01: 0.5, anchorY01: 1, ballSourceX: 87.000, ballSourceY: 122.400, targetHeightDp: 205),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_02, anchorX01: 0.5, anchorY01: 1, ballSourceX: 78.000, ballSourceY: 120.400, targetHeightDp: 205),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_03, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.600, ballSourceY: 13.400, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_04, anchorX01: 0.5, anchorY01: 1, ballSourceX: 92.400, ballSourceY: 13.280, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_05, anchorX01: 0.5, anchorY01: 1, ballSourceX: 96.250, ballSourceY: 13.200, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_06, anchorX01: 0.5, anchorY01: 1, ballSourceX: 102.850, ballSourceY: 13.440, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_07, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.600, ballSourceY: 13.360, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_08, anchorX01: 0.5, anchorY01: 1, ballSourceX: 79.200, ballSourceY: 13.080, targetHeightDp: 237),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_09, anchorX01: 0.5, anchorY01: 1, ballSourceX: 99.550, ballSourceY: 12.680, targetHeightDp: 215),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_10, anchorX01: 0.5, anchorY01: 1, ballSourceX: 90.750, ballSourceY: 12.800, targetHeightDp: 200),
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_11, anchorX01: 0.5, anchorY01: 1, ballSourceX: 90.750, ballSourceY: 12.760, targetHeightDp: 200)
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_00, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.000, ballSourceY: 123.200, targetHeightDp: 180.4),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_01, anchorX01: 0.5, anchorY01: 1, ballSourceX: 87.000, ballSourceY: 122.400, targetHeightDp: 180.4),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_02, anchorX01: 0.5, anchorY01: 1, ballSourceX: 78.000, ballSourceY: 120.400, targetHeightDp: 180.4),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_03, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.600, ballSourceY: 13.400, targetHeightDp: 180.6),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_04, anchorX01: 0.5, anchorY01: 1, ballSourceX: 92.400, ballSourceY: 13.280, targetHeightDp: 181.7),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_05, anchorX01: 0.5, anchorY01: 1, ballSourceX: 96.250, ballSourceY: 13.200, targetHeightDp: 196.8),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_06, anchorX01: 0.5, anchorY01: 1, ballSourceX: 102.850, ballSourceY: 13.440, targetHeightDp: 177.2),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_07, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.600, ballSourceY: 13.360, targetHeightDp: 178.6),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_08, anchorX01: 0.5, anchorY01: 1, ballSourceX: 79.200, ballSourceY: 13.080, targetHeightDp: 187.3),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_09, anchorX01: 0.5, anchorY01: 1, ballSourceX: 99.550, ballSourceY: 12.680, targetHeightDp: 189.2),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_10, anchorX01: 0.5, anchorY01: 1, ballSourceX: 90.750, ballSourceY: 12.800, targetHeightDp: 176),
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_11, anchorX01: 0.5, anchorY01: 1, ballSourceX: 90.750, ballSourceY: 12.760, targetHeightDp: 176)
         ]
         return frames
     }()

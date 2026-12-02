@@ -1,10 +1,15 @@
 import Foundation
 import UIKit
 
-// Port of view/TripleShotCourtView.kt (TripleShotGame 69f01a4; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
-// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-2751 at 69f01a4 (1-2745 at 8cbb29e) (spec 08-court1).
+// Port of view/TripleShotCourtView.kt (TripleShotGame 2ba5512; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
+// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-2774 at 2ba5512 (1-2751 at 69f01a4, 1-2745 at
+// 8cbb29e) (spec 08-court1).
 // 69f01a4: every shot step plays its rim / glass / net contacts (playShotContactSounds, part 3) and the loose ball
 // plays the contacts of each advance (playBallContact, TripleShotWorldHostView).
+// 2ba5512 (ac5edd6, 856864a): the 1-on-1 world ball is dribbled with one hand, each bounce starts and ends in that hand
+// (DribbleBall.soloPhase01 from when the player got the ball or the last hand switch ended), and every hand switch
+// (crossover, behind the back, spin, a run turning round) goes through the floor (humanSwitchHands); standing with a
+// live dribble is a stationary dribble (part 3).
 //
 // TripleShotCourtView is split over three files (DESIGN 2.9 / 2.10):
 //   - this file (part 1): the class declaration, every nested type declared in lines 1-2745, ALL stored
@@ -203,12 +208,36 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         state.facing = turning ? raw.facing : TripleShotPlayerRenderer.Facing.allCases[tracker.facing]
         state.mirrorX = tracker.mirror
         state.pose = fallen ? TripleShotPlayerRenderer.Pose.LOSER : raw.pose
-        state.crossoverProgress = ((now &- (human ? humanCrossAt : botCrossAt)).toFloat() / Float(420_000_000)).coerceIn(0, 1)
-        state.crossoverFrom = human ? humanCrossFrom : botCrossFrom
-        state.crossoverBehind = human ? humanCrossBehind : botCrossBehind
+        // 1-on-1 world ball (owner 2026-12-02): one hand, a bounce that starts and ends in that hand, and every hand
+        // switch (crossover, behind the back, spin, a run turning round) carried through the floor (game/DribbleBall).
+        let nowMs = now / 1_000_000
+        let soloCrossAtMs = human ? humanVisualCrossAtMs : botCrossAt / 1_000_000
+        if oneOnOneEnabled {
+            state.crossoverProgress = DribbleBall.crossProgress01(nowMs: nowMs, crossAtMs: soloCrossAtMs)
+        } else {
+            state.crossoverProgress = ((now &- (human ? humanCrossAt : botCrossAt)).toFloat() / Float(420_000_000)).coerceIn(0, 1)
+        }
+        state.crossoverFrom = human && oneOnOneEnabled ? humanVisualCrossFrom : (human ? humanCrossFrom : botCrossFrom)
+        state.crossoverBehind = human && oneOnOneEnabled ? humanVisualCrossBehind : (human ? humanCrossBehind : botCrossBehind)
+        if oneOnOneEnabled {
+            state.dribblePhase01 = DribbleBall.soloPhase01(nowMs: nowMs, lastCrossAtMs: soloCrossAtMs,
+                                                           ballSinceMs: human ? humanBallSinceMs : botBallSinceMs)
+        } else {
+            state.dribblePhase01 = raw.dribblePhase01
+        }
         state.moving = tracker.moving && !fallen
         state.locomotionFrameIndex = tracker.frameIndex
         return basketCelebration(raw: state, human: human)
+    }
+    /** 1-on-1: when each player last got the ball, and the person's last hand switch (ms, System.nanoTime based). */
+    var humanBallSinceMs: Int64 = 0
+    var botBallSinceMs: Int64 = 0
+    var humanVisualCrossAtMs: Int64 = -100_000
+    var humanVisualCrossFrom: Float = 1
+    var humanVisualCrossBehind = false
+    /** The person's ball goes from the hand [from] to the current hand through the floor, starting now. */
+    func humanSwitchHands(from: Float, behind: Bool) {
+        humanVisualCrossAtMs = ASystem.nanoTime() / 1_000_000; humanVisualCrossFrom = from; humanVisualCrossBehind = behind
     }
 
     let humanSpinSeries = BasketballMoves.SpinSeries()
@@ -1578,9 +1607,15 @@ final class TripleShotCourtView: TripleShotWorldHostView {
                 abs(movedX) > abs(movedY) * 0.42 &&
                 abs(movedX) > dp(v: 0.6) {
                 // At speed, keep the live ball on the movement-side hand instead of visually
-                // running left while the dribble keeps bouncing on the right.
-                humanWalkingDribbleHandSign = humanMovementHorizontalSign
-                humanDribbleHandSign = humanMovementHorizontalSign
+                // running left while the dribble keeps bouncing on the right. The change of hand is carried
+                // through the floor like a crossover instead of the ball jumping across the body.
+                // (A switch already on its way finishes first.)
+                if humanMovementHorizontalSign != humanWalkingDribbleHandSign &&
+                    ASystem.nanoTime() / 1_000_000 &- humanVisualCrossAtMs > DribbleBall.CROSSOVER_MS {
+                    humanSwitchHands(from: humanWalkingDribbleHandSign, behind: false)
+                    humanWalkingDribbleHandSign = humanMovementHorizontalSign
+                    humanDribbleHandSign = humanMovementHorizontalSign
+                }
             }
 
             let dribbleTravelDp: Float = oneOnOneEnabled ? 30 : 22

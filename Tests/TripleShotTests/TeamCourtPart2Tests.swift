@@ -775,13 +775,60 @@ final class TeamCourtPart2Tests: XCTestCase {
             AndroidKitTestLoop.advance(millis: 429)
             XCTAssertEqual(o0.motion, Motion.SHOT_LOW)
             AndroidKitTestLoop.advance(millis: 1)
-            XCTAssertEqual(o0.motion, Motion.DRIBBLE, "seed \(seed): the fake ends after 430 ms")
+            // Android 2ba5512 (feed623): the fake ends the dribble, so after 430 ms the picture stays the two-hand
+            // hold (PICKED_UP_HOLD_MOTION) instead of going back to a dribble.
+            XCTAssertEqual(o0.motion, Motion.SHOT_LOW, "seed \(seed): the fake ended the dribble")
+            XCTAssertEqual(court.dribbleHold.pickedUpBy, "O0", "seed \(seed)")
         }
         let noBall = makeCourt([MAYA, MAYA], [MAYA, MAYA])
         noBall.random = KotlinRandom(seed: 3)
         noBall.startAiPumpFake(handler: actor(noBall, "O0"), defender: actor(noBall, "H1"), now: noBall.gameTime())
         XCTAssertEqual(noBall.random.nextInt(), nextIntAfter(seed: 3, draws: 0), "no ball: no draw")
         XCTAssertEqual(actor(noBall, "O0").motion, Motion.IDLE)
+    }
+
+    /// Android 2ba5512 (feed623): a computer pump fake ends the dribble. The faker stops where it stands and keeps the
+    /// two-hand hold, and the next catch gives a fresh dribble.
+    func testAPumpFakeEndsTheDribbleUntilTheNextCatch() {
+        let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
+        court.random = KotlinRandom(seed: 3)
+        let o0 = actor(court, "O0")
+        court.giveBall(actor: o0)
+        XCTAssertNil(court.dribbleHold.pickedUpBy)
+        XCTAssertEqual(court.withBallMotion(actor: o0), Motion.DRIBBLE)
+        o0.travelScale = 1; o0.targetX = o0.x + 200; o0.targetY = o0.y
+        let now = court.gameTime()
+        court.startAiPumpFake(handler: o0, defender: actor(court, "H1"), now: now)
+        XCTAssertEqual(court.dribbleHold.pickedUpBy, "O0")
+        XCTAssertEqual(court.dribbleHold.pickedUpAt, now)
+        XCTAssertEqual(o0.travelScale, 0)
+        XCTAssertEqual(o0.targetX, o0.x)
+        XCTAssertEqual(o0.targetY, o0.y)
+        XCTAssertEqual(court.withBallMotion(actor: o0), Motion.SHOT_LOW, "the two-hand hold")
+        XCTAssertEqual(court.withBallMotion(actor: actor(court, "O1")), Motion.DRIBBLE, "only the faker")
+        // The next catch gives a fresh dribble.
+        court.giveBall(actor: actor(court, "O1"))
+        XCTAssertNil(court.dribbleHold.pickedUpBy)
+        XCTAssertEqual(court.withBallMotion(actor: o0), Motion.DRIBBLE)
+    }
+
+    /// Android 2ba5512 (feed623): the person's crossover with a ball whose dribble was ended is a double dribble, a
+    /// turnover; with a live dribble it is a crossover.
+    func testThePersonsCrossoverAfterEndingTheDribbleIsADoubleDribble() {
+        let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
+        let listener = DeadBallListener()
+        court.setListener(listener: listener)
+        let h0 = actor(court, "H0")
+        court.giveBall(actor: h0)
+        XCTAssertFalse(court.personDoubleDribbled(actor: h0))
+        let hand = h0.dribbleHandSign
+        court.crossHands(actor: h0, now: court.gameTime())
+        XCTAssertEqual(h0.dribbleHandSign, -hand, "a live dribble crosses over")
+        XCTAssertTrue(listener.deadBalls.isEmpty)
+        court.dribbleHold.pickUp(holderId: "H0", now: court.gameTime())
+        court.crossHands(actor: h0, now: court.gameTime())
+        XCTAssertEqual(h0.dribbleHandSign, -hand, "no second crossover")
+        XCTAssertEqual(listener.deadBalls, [.OPPONENT], "the other team's ball")
     }
 
     func testPumpFakeResetKeepsItsGuard() {

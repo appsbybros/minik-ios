@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of data/TripleShotQuestionRepository.kt (TripleShotGame f5bc7f9). Spec 04 §4.1-4.10.
+// Port of data/TripleShotQuestionRepository.kt (TripleShotGame 2ba5512). Spec 04 §4.1-4.10.
+// Not ported (DESIGN 3: the iOS app has no debug launch extras): Android 2ba5512's debug-only `qaQuestionIds`
+// (TripleShotDemoActivity's "qaQuestionIds" extra; release builds force it empty) and `qaQuestion`, so every list entry
+// is generated as in a release build. Android 2ba5512's plural Hebrew intro message ("התשובות שלכם") is ported.
 //
 // - Main thread only (Kotlin `@Synchronized` on `shuffledTopics`, `generate` and `shippedTopicKeys`; every caller is
 //   UI code).
@@ -76,7 +79,7 @@ enum TripleShotQuestionRepository {
             let he = ["he", "iw"].contains((AConfigurationCompat.getLocales(app.resources.configuration)[0] ?? ALocale.getDefault()).language)
             let message: String
             if he {
-                message = "מתחילים ברמה בינונית. הרמה תותאם אוטומטית לפי התשובות שלך."
+                message = "מתחילים ברמה בינונית. הרמה תותאם אוטומטית לפי התשובות שלכם."
             } else {
                 message = "You start at a medium level. Difficulty will adjust automatically from your answers."
             }

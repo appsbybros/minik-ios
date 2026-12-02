@@ -1,19 +1,21 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android f5bc7f9), part 1 of 2: lines 1-1627 (spec 15-one1).
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 2ba5512), part 1 of 2: lines 1-1633 (spec 15-one1).
 //
 // This file declares the class (DESIGN 2.9 / 2.10): every stored property of the whole Kotlin class, the nested
 // types of lines 1-1627, the initialiser, every `override` of the whole Kotlin file, and the members of lines 1-1627
 // (lifecycle wiring, the touch router, two-finger and press-and-hold gathers, the live-dribble pump fake, the shot
 // press (jump shot, layup, dunk, fadeaway from the run), the release timing and release meter, the big % card, the
 // shot-chance model, the seeded make/miss translation, the bot's fake/jump reads, the dribble-move detectors).
-// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1628-3341) holds the ball-state handler, the sensor listener
+// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1634-3358) holds the ball-state handler, the sensor listener
 // methods, the human release, the bot AI, the possession questions, the HUD, the end of
 // the game, the rating helpers and the companion object (all constants, `newInstance`).
 //
 // The two XML layouts (res/layout and res/layout-land `fragment_triple_shot_one_on_one.xml`) are built in code by
 // `TripleShotOneOnOneLayouts` at the end of this file, with the same ids, attributes and layout params; the variant
-// follows the configuration orientation at inflation, like Android's `layout-land` qualifier.
+// follows the configuration orientation at inflation, like Android's `layout-land` qualifier. Android 2ba5512: in
+// both, the question card's content sits in `oneOnOneQuestionScroll` (the card grows with the whole question and
+// only scrolls when it would pass the screen), and the status line and the prompt have no maxLines / ellipsize.
 //
 // Dead code (spec 15 section 3.9) is not ported: handleQuickShotTouch, setQuickShotBasePull, applyQuickShotPull,
 // handleTapCandidate, convertQuickShotToPumpFake, enterShotAim, performPumpFake and handleJumpPadTouch have no
@@ -325,6 +327,12 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         questionTitle = view.findViewById(R.id.oneOnOneQuestionTitle)
         questionPrompt = view.findViewById(R.id.oneOnOneQuestionPrompt)
         questionFeedback = view.findViewById(R.id.oneOnOneQuestionFeedback)
+        // Hebrew status and feedback lines read right to left even when they start with a (Latin) player name,
+        // which bidiSafeName isolates: "Buddy 23 קלע — 2 נקודות." read left to right before (2026-12-02).
+        let paragraph = isRtlUi() ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR
+        for line in [statusText!, possessionText!, questionTitle!, questionFeedback!, resultTitle!, resultScore!] {
+            line.textDirection = paragraph
+        }
         questionContinueButton = view.findViewById(R.id.oneOnOneQuestionContinue)
         questionContinueButton.setOnClickListener { [weak self] _ in self?.continueAfterPossessionQuestion() }
         let questionExitButton: AButton = view.findViewById(R.id.oneOnOneQuestionExit)!
@@ -336,6 +344,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         questionButtons = [answer1, answer2, answer3, answer4]
         for (index, button) in questionButtons.enumerated() {
             button.setOnClickListener { [weak self] _ in self?.submitHumanPossessionAnswer(index: index) }
+            QaTapLog.watch("1v1", index, button)
         }
 
         requireActivity().onBackPressedDispatcher.addCallback(
@@ -1605,6 +1614,16 @@ enum TripleShotOneOnOneLayouts {
         }
     }
 
+    /// Android 2ba5512: <ScrollView oneOnOneQuestionScroll> match_parent x wrap_content, fillViewport false,
+    /// overScrollMode never, the question card's only child in both layouts.
+    static func questionScrollView() -> AScrollView {
+        let scroll = AScrollView()
+        scroll.viewId = R.id.oneOnOneQuestionScroll
+        scroll.isFillViewport = false
+        scroll.overScrollMode = AView.OVER_SCROLL_NEVER
+        return scroll
+    }
+
     // MARK: Shared parts
 
     /// <ConstraintLayout> root: match_parent, background #101820, layoutDirection locale (see
@@ -1631,9 +1650,10 @@ enum TripleShotOneOnOneLayouts {
         root.addView(court, fillParent())
     }
 
-    /// The HUD row and status inside the HUD card.
+    /// The HUD row and status inside the HUD card. Android 2ba5512: the status line has no maxLines or ellipsize in
+    /// either layout (the whole line).
     static func hudContent(verticalPaddingDp: Float, scoreSp: Float, possessionSp: Float, statusSp: Float,
-                           statusTopDp: Float, statusEllipsize: Bool) -> ALinearLayout {
+                           statusTopDp: Float) -> ALinearLayout {
         let content = column(horizontalPaddingDp: 10, verticalPaddingDp: verticalPaddingDp)
 
         let row = ALinearLayout()
@@ -1657,8 +1677,6 @@ enum TripleShotOneOnOneLayouts {
 
         let status = text(R.id.oneOnOneStatus, gravity: AGravity.CENTER, color: argbInt(0xFF46545B),
                           sizeSp: statusSp, bold: false)
-        status.maxLines = 2
-        if statusEllipsize { status.ellipsize = ATextUtils.TruncateAt.END }
         status.setText(res: R.string.minik_swish_one_on_one_start_hint)
         content.addView(status, linear(MATCH, WRAP, topDp: statusTopDp))
         return content
@@ -1764,7 +1782,7 @@ enum TripleShotOneOnOneLayouts {
         let hud = card(R.id.oneOnOneHudCard, background: argbInt(0xEFFFFDF7), radiusDp: 18, elevationDp: 5,
                        strokeColor: argbInt(0xD9FFFFFF), strokeWidthDp: 1)
         hud.addView(hudContent(verticalPaddingDp: 7, scoreSp: 15, possessionSp: 11, statusSp: 11,
-                               statusTopDp: 2, statusEllipsize: false),
+                               statusTopDp: 2),
                     AFrameLayout.LayoutParams(MATCH, WRAP))
         let hudParams = constrained(0, WRAP, top: true, start: true, end: true)
         hudParams.marginStart = px(8)
@@ -1798,13 +1816,18 @@ enum TripleShotOneOnOneLayouts {
         resultChanceParams.topToBottom = R.id.oneOnOneHudCard
         root.addView(resultChanceCard, resultChanceParams)
 
-        // oneOnOneQuestionCard: 0dp x wrap, marginStart/End 14dp, marginTop 10dp, clickable, focusable, gone,
-        // #E6FFFDF8, radius 22, elevation 10, stroke #B0087E70 1dp; below the HUD, start/end to parent.
+        // The whole question and every whole answer (owner, 2026-12-02). The card grows with them; only when it
+        // would be taller than the screen does its content scroll.
+        // oneOnOneQuestionCard: 0dp x wrap, marginStart/End 14dp, marginTop 10dp, marginBottom 12dp, clickable,
+        // focusable, gone, #E6FFFDF8, radius 22, elevation 10, stroke #B0087E70 1dp, constrainedHeight,
+        // vertical_bias 0; below the HUD, bottom/start/end to parent.
         let questionCard = card(R.id.oneOnOneQuestionCard, background: argbInt(0xE6FFFDF8), radiusDp: 22,
                                 elevationDp: 10, strokeColor: argbInt(0xB0087E70), strokeWidthDp: 1)
         questionCard.isClickable = true
         questionCard.isFocusable = true
         questionCard.visibility = AView.GONE
+        // <ScrollView oneOnOneQuestionScroll match x wrap fillViewport false overScrollMode never>
+        let questionScroll = questionScrollView()
         let questionContent = column(horizontalPaddingDp: 12, verticalPaddingDp: 12)
         let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: argbInt(0xFF7042B8),
                          sizeSp: 12, bold: true)
@@ -1859,11 +1882,15 @@ enum TripleShotOneOnOneLayouts {
         let exitParams = linear(WRAP, px(48), topDp: 10)
         exitParams.gravity = AGravity.CENTER_HORIZONTAL
         questionContent.addView(exitButton, exitParams)
-        questionCard.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
-        let questionParams = constrained(0, WRAP, start: true, end: true)
+        questionScroll.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
+        questionCard.addView(questionScroll, AFrameLayout.LayoutParams(MATCH, WRAP))
+        let questionParams = constrained(0, WRAP, bottom: true, start: true, end: true)
         questionParams.marginStart = px(14)
         questionParams.topMargin = px(10)
         questionParams.marginEnd = px(14)
+        questionParams.bottomMargin = px(12)
+        questionParams.constrainedHeight = true
+        questionParams.verticalBias = 0
         questionParams.topToBottom = R.id.oneOnOneHudCard
         root.addView(questionCard, questionParams)
 
@@ -1986,7 +2013,7 @@ enum TripleShotOneOnOneLayouts {
         let hud = card(R.id.oneOnOneHudCard, background: argbInt(0xEFFFFDF7), radiusDp: 16, elevationDp: 4,
                        strokeColor: argbInt(0xD9FFFFFF), strokeWidthDp: 1)
         hud.addView(hudContent(verticalPaddingDp: 5, scoreSp: 14, possessionSp: 10.5, statusSp: 9.5,
-                               statusTopDp: 1, statusEllipsize: true),
+                               statusTopDp: 1),
                     AFrameLayout.LayoutParams(MATCH, WRAP))
         let hudParams = constrained(px(440), WRAP, top: true, start: true, end: true)
         hudParams.topMargin = px(5)
@@ -2020,20 +2047,24 @@ enum TripleShotOneOnOneLayouts {
         resultChanceParams.topToBottom = R.id.oneOnOneHudCard
         root.addView(resultChanceCard, resultChanceParams)
 
-        // Questions are a compact 2x2 overlay in landscape: 560dp x wrap, clickable, focusable, gone, #F4FFFDF8,
-        // radius 20, elevation 10, stroke #B0087E70 1dp; centred (all four parent edges).
+        // Questions are a compact 2x2 overlay in landscape; it disappears before live play. The whole question and
+        // every whole answer (owner, 2026-12-02): the card grows with them, and only scrolls when it would be taller
+        // than the screen.
+        // 560dp x wrap, marginTop/Bottom 6dp, clickable, focusable, gone, #F4FFFDF8, radius 20, elevation 10,
+        // stroke #B0087E70 1dp, constrainedHeight; centred (all four parent edges).
         let questionCard = card(R.id.oneOnOneQuestionCard, background: argbInt(0xF4FFFDF8), radiusDp: 20,
                                 elevationDp: 10, strokeColor: argbInt(0xB0087E70), strokeWidthDp: 1)
         questionCard.isClickable = true
         questionCard.isFocusable = true
         questionCard.visibility = AView.GONE
+        // <ScrollView oneOnOneQuestionScroll match x wrap fillViewport false overScrollMode never>
+        let questionScroll = questionScrollView()
         let questionContent = column(horizontalPaddingDp: 10, verticalPaddingDp: 10)
         let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: argbInt(0xFF7042B8),
                          sizeSp: 10.5, bold: true)
         questionContent.addView(title, linear(MATCH, WRAP))
         let prompt = text(R.id.oneOnOneQuestionPrompt, gravity: AGravity.CENTER, color: argbInt(0xFF142129),
                           sizeSp: 15, bold: true)
-        prompt.maxLines = 3
         prompt.textDirection = AView.TEXT_DIRECTION_LOCALE
         questionContent.addView(prompt, linear(MATCH, WRAP, topDp: 3))
         questionContent.addView(
@@ -2073,8 +2104,13 @@ enum TripleShotOneOnOneLayouts {
         exitParams.marginStart = px(5)
         actions.addView(exitButton, exitParams)
         questionContent.addView(actions, linear(MATCH, WRAP))
-        questionCard.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
-        root.addView(questionCard, constrained(px(560), WRAP, top: true, bottom: true, start: true, end: true))
+        questionScroll.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
+        questionCard.addView(questionScroll, AFrameLayout.LayoutParams(MATCH, WRAP))
+        let questionParams = constrained(px(560), WRAP, top: true, bottom: true, start: true, end: true)
+        questionParams.topMargin = px(6)
+        questionParams.bottomMargin = px(6)
+        questionParams.constrainedHeight = true
+        root.addView(questionCard, questionParams)
 
         // Kept as compatibility ids; gameplay is gesture driven: a 1dp x 1dp invisible card at bottom-start with
         // four 1dp gone MaterialButtons.

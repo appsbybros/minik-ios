@@ -274,7 +274,7 @@ final class ModelsTests: XCTestCase {
         )
         XCTAssertEqual(
             TripleShotCourtCatalog.find(id: "skyforge_peaks").resolveBackgroundResId(context: nil, orientation: .PORTRAIT),
-            R.drawable.triple_shot_court_background
+            R.drawable.triple_shot_court_skyforge_peaks_landscape
         )
     }
 
@@ -1133,10 +1133,10 @@ private enum TSModelsGolden {
         "sunset_cove|minik_swish_court_sunset_cove|minik_swish_court_sunset_cove_desc|triple_shot_court_sunset_cove_landscape|null|COLORED_LIGHTS|P=triple_shot_court_sunset_cove_landscape|L=triple_shot_court_sunset_cove_landscape",
         "neon_tide|minik_swish_court_neon_tide|minik_swish_court_neon_tide_desc|triple_shot_court_neon_tide_landscape|null|COLORED_LIGHTS|P=triple_shot_court_neon_tide_landscape|L=triple_shot_court_neon_tide_landscape",
         "neon_falls|minik_swish_court_neon_falls|minik_swish_court_neon_falls_desc|triple_shot_court_neon_falls_landscape|null|COLORED_LIGHTS|P=triple_shot_court_neon_falls_landscape|L=triple_shot_court_neon_falls_landscape",
-        "skyforge_peaks|minik_swish_court_skyforge_peaks|minik_swish_court_skyforge_peaks_desc|triple_shot_court_skyforge_peaks_landscape|triple_shot_court_skyforge_peaks_portrait|NONE|P=triple_shot_court_background|L=triple_shot_court_background",
-        "frostline|minik_swish_court_frostline|minik_swish_court_frostline_desc|triple_shot_court_frostline_landscape|triple_shot_court_frostline_portrait|LIGHT_SNOW|P=triple_shot_court_background|L=triple_shot_court_background",
-        "rain_break|minik_swish_court_rain_break|minik_swish_court_rain_break_desc|triple_shot_court_rain_break_landscape|triple_shot_court_rain_break_portrait|LIGHT_RAIN|P=triple_shot_court_background|L=triple_shot_court_background",
-        "midnight_arena|minik_swish_court_midnight_arena|minik_swish_court_midnight_arena_desc|triple_shot_court_midnight_arena_landscape|triple_shot_court_midnight_arena_portrait|NONE|P=triple_shot_court_background|L=triple_shot_court_background",
+        "skyforge_peaks|minik_swish_court_skyforge_peaks|minik_swish_court_skyforge_peaks_desc|triple_shot_court_skyforge_peaks_landscape|null|NONE|P=triple_shot_court_skyforge_peaks_landscape|L=triple_shot_court_skyforge_peaks_landscape",
+        "frostline|minik_swish_court_frostline|minik_swish_court_frostline_desc|triple_shot_court_frostline_landscape|null|LIGHT_SNOW|P=triple_shot_court_frostline_landscape|L=triple_shot_court_frostline_landscape",
+        "rain_break|minik_swish_court_rain_break|minik_swish_court_rain_break_desc|triple_shot_court_rain_break_landscape|null|LIGHT_RAIN|P=triple_shot_court_rain_break_landscape|L=triple_shot_court_rain_break_landscape",
+        "midnight_arena|minik_swish_court_midnight_arena|minik_swish_court_midnight_arena_desc|triple_shot_court_midnight_arena_landscape|null|NONE|P=triple_shot_court_midnight_arena_landscape|L=triple_shot_court_midnight_arena_landscape",
     ]
 
     static let courtFindRows: [(String?, String)] = [
