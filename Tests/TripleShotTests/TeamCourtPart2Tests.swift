@@ -622,7 +622,10 @@ final class TeamCourtPart2Tests: XCTestCase {
         let left = court.offBallSpacingTarget(actor: actor(court, "H1"), handler: actor(court, "H0"))
         assertPoint(left.x, left.y, 0x443e2000, 0x44134000, "PG spot otherwise (760.5, 589)")
         let interior = court.offBallSpacingTarget(actor: actor(court, "H2"), handler: actor(court, "H0"))
-        assertPoint(interior.x, interior.y, 0x4476da8f, 0x43c37333, "INTERIOR seal (always toward -y)")
+        // Android 6b21d6b (d01feaf): the seal's step-in reads Maya's size rating (1.74 m -> 68) instead of her old height
+        // rating 70: (78 + 68 + 62) / 300 -> stepIn 32.946667 (was 33.1), so the spot moves from (987.415, 390.9) to
+        // (987.4687, 391.05334) (home (999, 424); float32 bits of the Kotlin statements).
+        assertPoint(interior.x, interior.y, 0x4476ddff, 0x43c386d4, "INTERIOR seal (always toward -y)")
 
         actor(court, "H1").role = .WING
         place(court, "H0", 1300, 805); place(court, "H1", 600, 600); place(court, "H2", 1100, 300)

@@ -118,9 +118,13 @@ final class ResourcesTests: XCTestCase {
         // (minik_swish_online_*) and minik_swish_character_picker_pending_hint. Android fea74ed: + the 1-on-1 steal and
         // ball-back messages (minik_swish_one_on_one_ball_back_bot / _you, minik_swish_one_on_one_stolen_by_bot_male /
         // _female / _neutral), minik_swish_team_give_and_go and minik_swish_privacy_policy_url_ios;
-        // - minik_swish_team_pass_and_cut.
-        XCTAssertEqual(AResources.hebrew.strings.count, 574)
-        XCTAssertEqual(AResources.english.strings.count, 574)
+        // - minik_swish_team_pass_and_cut. Android 6b21d6b: + 18 (the character card's ratings and height
+        // minik_swish_character_agility / _defense / _dunk / _height_value / _jump / _offense / _stats_more / _weight,
+        // minik_swish_choose_teammate_character, the My progress graphs and sub-subjects minik_swish_progress_*_sub_subjects /
+        // _sub_subjects / _trend_caption / _trend_empty_point / _trend_point / _without_sub_subject, and
+        // minik_swish_team_block_success / minik_swish_team_opponent_block).
+        XCTAssertEqual(AResources.hebrew.strings.count, 592)
+        XCTAssertEqual(AResources.english.strings.count, 592)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -468,7 +472,8 @@ final class ResourcesTests: XCTestCase {
     func testDrawableTableMatchesDrawableSizesJson() throws {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("drawable-sizes.json"))
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: [String: Any]])
-        XCTAssertEqual(json.count, 729)
+        // Android 6b21d6b: + 309 player pictures (208 three-quarter, 36 shooting-form and 65 drawn left-side pictures).
+        XCTAssertEqual(json.count, 1038)
         XCTAssertEqual(AResources.drawables.count, json.count)
         for (name, entry) in json {
             let size = AResources.drawablePixelSize(name)
@@ -535,11 +540,12 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "fea74ed")
+        XCTAssertEqual(android["commit"] as? String, "6b21d6b")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
-        // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures.
-        XCTAssertEqual(files.count, 854)   // 729 images + 17 raw + 108 question banks (22 + 86 topic banks)
+        // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures. Android
+        // 6b21d6b: 309 new player pictures (three-quarter, shooting-form and drawn left-side pictures).
+        XCTAssertEqual(files.count, 1163)   // 1038 images + 17 raw + 108 question banks (22 + 86 topic banks)
         // Android's Ogg Vorbis raw files are bundled as CAF/ALAC conversions (AVAudioFile cannot read Ogg).
         let converted = try XCTUnwrap(manifest["converted"] as? [String: [String: String]])
         XCTAssertEqual(converted.count, 13)

@@ -726,6 +726,16 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
          TripleShotCharacterVisualCatalog.flare, BasketballFeedbackArt.kyra].forEach(add)
         for id in ["buddy_23", "ace_23", "rooza", "unicorn_32", "kyra", "bob", "woman_dark", "nova", "coach_67", "zephyr", "flare"] {
             add(BasketballSpriteCompletion.find(id: id)!)
+            // Android 6b21d6b: with game/SpriteSet.NEW_SHOT_FORM on, BasketballDiagonalArt.apply replaces the shooting set
+            // pictures that BasketballFeedbackArt.folded gives Gaya and Comet (basket_gaya_ground_15..17,
+            // basket_comet_ground_15..17); they stay in the tables (the switch brings them back), so count the sets
+            // before apply too.
+            add(BasketballFeedbackArt.folded(old: BasketballSpriteCompletion.find(id: id)!))
+        }
+        for hand in [TripleShotCharacterVisualCatalog.womanDark, TripleShotCharacterVisualCatalog.miaEssenceSkies,
+                     TripleShotCharacterVisualCatalog.coach67, TripleShotCharacterVisualCatalog.zephyr,
+                     TripleShotCharacterVisualCatalog.flare] {
+            add(BasketballFeedbackArt.folded(old: BasketballSpriteCompletion.enrich(old: hand)))
         }
         for id in refinementIds {
             add(TripleShotCharacterVisualCatalog.find(characterId: id)!)
@@ -1003,15 +1013,16 @@ final class TripleShotPlayerRendererTests: XCTestCase {
             s.facing = facing
             return s
         }
-        // IDLE socket: woman_dark_back_standing at the reference scale 200 dp / 500 px = 0.4.
+        // IDLE socket: woman_dark_back_standing at the reference scale 200 dp / 500 px = 0.4, times Maya's real-height
+        // scale since Android 6b21d6b (PlayerSize.characterScale; JVM 6b21d6b: 541.635 / 804.0869, fea74ed: 538.2 / 812.0).
         var s = maya(.IDLE, .BACK)
-        XCTAssertEqual(538.2, r.heldBallPosition(s).x, accuracy: 0.001)
-        XCTAssertEqual(812.0, r.heldBallPosition(s).y, accuracy: 0.001)
+        XCTAssertEqual(541.635, r.heldBallPosition(s).x, accuracy: 0.001)
+        XCTAssertEqual(804.0869, r.heldBallPosition(s).y, accuracy: 0.001)
         s.mirrorX = true
-        XCTAssertEqual(461.8, r.heldBallPosition(s).x, accuracy: 0.001)
+        XCTAssertEqual(458.365, r.heldBallPosition(s).x, accuracy: 0.001)
         // A mirrored pose whose ball is in the left hand mirrors twice (back to the unmirrored side).
         s.dribbleHandSign = -1
-        XCTAssertEqual(538.2, r.heldBallPosition(s).x, accuracy: 0.001)
+        XCTAssertEqual(541.635, r.heldBallPosition(s).x, accuracy: 0.001)
         // Socket-less hand-authored frames use the legacy point, mirrored only for PRO sprites.
         s = maya(.BLOCK, .FRONT)
         XCTAssertEqual(518, r.heldBallPosition(s).x, accuracy: 0.001)
@@ -1023,9 +1034,9 @@ final class TripleShotPlayerRendererTests: XCTestCase {
         // visualScale moves the canvas socket (the GPU body ignores it).
         s = maya(.IDLE, .BACK)
         s.visualScale = 1.1
-        XCTAssertEqual(542.02, r.heldBallPosition(s).x, accuracy: 0.001)
+        XCTAssertEqual(545.7985, r.heldBallPosition(s).x, accuracy: 0.001)
         s.visualScale = 3
-        XCTAssertEqual(547.75, r.heldBallPosition(s).x, accuracy: 0.001)
+        XCTAssertEqual(552.04376, r.heldBallPosition(s).x, accuracy: 0.001)
         // DUNK: the action index wins over the facing; without an index the first dunk of the facing is used.
         s = maya(.DUNK, .SIDE)
         s.actionFrameIndex = 0
@@ -1208,8 +1219,11 @@ final class TripleShotPlayerRendererTests: XCTestCase {
             }
             XCTAssertTrue(inside > 50, "\(id): sprite not drawn (\(inside) opaque samples)")
         }
-        check("bob", .WALK, .FRONT, false, 202, 258, 397)
-        check("woman_dark", .SHOT_SET, .SIDE, true, 201, 260, 419)
+        // The sprite rectangles of the 6b21d6b Kotlin draw (Drawable.setBounds, mirrored about x = 300 for Maya): Maya's
+        // side set is now the new shooting-form picture (basket_woman_dark_form_side_set, 225 dp) at her real height;
+        // fea74ed drew woman_dark_shot_side_set in (201, 260, 419) and Bob in (214, 311, 385).
+        check("bob", .WALK, .FRONT, false, 214, 312, 385)
+        check("woman_dark", .SHOT_SET, .SIDE, true, 172, 160, 429)
     }
 }
 
