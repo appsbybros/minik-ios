@@ -21,7 +21,10 @@ import XCTest
 //    put back). Regenerated for Android fea74ed by the same harness over the fea74ed Kotlin (the 8720cf8 Kotlin
 //    reproduced every previous row): 091a554 set the heights of round 3 (running side pictures, dunks of Maya, Mia,
 //    Coach 67 and Comet, Mia's jump and rebound, and some sitting, celebrating and shooting pictures); their SLOT,
-//    RAW and held rows are the new ones. Floats are compared by bit pattern
+//    RAW and held rows are the new ones, and so are the spec 07 section 4.5 rows of Bob's set (basket_bob_12, 182 dp),
+//    Gaya's dribble (basket_gaya_ground_21, 178 dp) and Maya's side dunk (woman_dark_dunk_side_reverse_gather, 202 dp),
+//    printed by the same harness over the fea74ed TripleShotPlayerRenderer (the 8720cf8 run gave the old rows).
+//    Floats are compared by bit pattern
 //    (`%08x` of floatToRawIntBits). Covered: the fully resolved catalog of the 12 roster ids (every slot: drawable,
 //    anchors, socket, display height, foreground rect), digests of the raw tables (including the frames that the
 //    catalog composition overrides), heldBallPosition / worldFrame / visualTopY for 1500 states at densities 1, 2
@@ -1077,12 +1080,12 @@ private let visualsSpecGolden = """
 SPEC|maya-idle-back|woman_dark_back_standing|44068ccd|444b0000|538.2|812.0
 SPEC|maya-idle-back-left-hand|woman_dark_back_standing|43e6e666|444b0000|461.8|812.0
 SPEC|maya-set-side-mirror-1v1|woman_dark_shot_side_set|43e6cb9c|442fa7e7|461.5907|702.6235
-SPEC|bob-set-front|basket_bob_12|43480000|43c97495|200.0|402.9108
-SPEC|gaya-dribble-front-025|basket_gaya_ground_21|43990000|4423c8c0|306.0|655.1367
-SPEC|gaya-dribble-front-075|basket_gaya_ground_21|43930000|4423c8c0|294.0|655.1367
+SPEC|bob-set-front|basket_bob_12|43480000|43d60148|200.0|428.01
+SPEC|gaya-dribble-front-025|basket_gaya_ground_21|43990000|4422c599|306.0|651.08746
+SPEC|gaya-dribble-front-075|basket_gaya_ground_21|43930000|4422c599|294.0|651.08746
 SPEC|mia-fast-dribble-back|basket_nova_06|43c18000|443dc000|387.0|759.0
 SPEC|maya-block-front-legacy|woman_dark_block_front|4401cccd|44534000|519.2|845.0
-SPEC|maya-dunk-side-7|woman_dark_dunk_side_reverse_gather|44084800|442e3c00|545.125|696.9375
+SPEC|maya-dunk-side-7|woman_dark_dunk_side_reverse_gather|4406feab|44340600|539.9792|720.09375
 SPEC|granny-no-id|-|42e00000|43818000|112.0|259.0
 """
 
