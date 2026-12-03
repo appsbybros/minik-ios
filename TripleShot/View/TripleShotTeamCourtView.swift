@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 2ba5512), PART 1: Kotlin lines 1-4007 at 2ba5512 (1-3939 at
-// 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
+// Port of view/TripleShotTeamCourtView.kt (Android fea74ed), PART 1: Kotlin lines 1-4266 at fea74ed (1-4007 at
+// 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
 // Kotlin class (including the ones Kotlin declares after line 3939: lastSpeedLogAt L4907, leagueLabelColors L5336
 // and the premium* presentation timers and swishPlayedFor L5373-5375), the initialiser, every override of the whole
 // file (onDraw L5346 is a forwarding stub to `onDraw_impl` in part 2), the nested types of lines 1-3939 (incl.
@@ -42,6 +42,27 @@ import Foundation
 //   game/PassRelease) instead of the two-hand passing picture;
 // - ac5edd6 after a crossover the next team bounce starts from the hand that caught it (DribbleBall.phase01).
 // The `L...` numbers stay those of 8cbb29e.
+// Ported up to Android fea74ed (from 2ba5512 = 8720cf8), the owner's team feedback of 2026-12-02/03:
+// - 90221c6 / 51d6a7f / cac5bf8 / fc99fd6 give and go (game/GiveAndGoRules): the double tap keeps the person on the
+//   passer; the computer holder reads the person's run (lobToCuttingPerson, a lob caught on the floor under the rim:
+//   dropLobToPerson; a pass that leads the running person: personPassLead, and the person steps to it), passes to an
+//   open third teammate, keeps the ball (holderWaits) or shoots (holderShoots); between two computer teammates the
+//   person keeps their own player;
+// - 90221c6 / 4b59d71 / bf28bdf moving without the ball for both teams (game/TeamOffBallRules, part 2: decideOffBallMove,
+//   runOffBallPlan; the catch shot that fits the move, maybeCatchAndShoot); the computer handler's extra screen call
+//   is gone;
+// - bfd07e6 the computer handler dribbles around a guard in his way (BallHandlerRules, part 2: dribbleWay), a ball
+//   just caught is not stripped (CATCH_PROTECT_MS), rim finishes on a catch only through a free lane;
+// - cd8882f / 6735fa6 the person's teammates defend at Normal (TeamDefenseLevels: personsTeamDefense), computer-on-
+//   computer steals and interceptions are scaled by 0.3, a teammate helps at the rim (part 2: rimHelperId);
+// - 60dbfad one contested-finish rule for both teams (RimFinishRules: rimFinishContest01 / contestedRimPercent in
+//   humanBasePercent and startAiShot) and open catch-and-shoot jumpers (OpenShotRules, part 2: maybeOpenCatchJumper);
+// - c46650b / 6a25958 dunks over the rim (game/DunkPath: DunkContact, dunkGlide, dunkTakeOffClearOfRing, the push
+//   through the ring in animateBallArcSource), bad1ea6 shots face the basket at its real angle (shotFacing,
+//   game/SpriteFacing), 58296b9 the drawn body for pass taps is PlayerSize.WORLD_SCALE bigger;
+// - 33e7e87 / fa940d5 each basket's net reacts (game/NetReaction: netClocks, startBasketNetReaction) and
+//   netSettleRemainingMs tells the match how long the net still moves; 77106e2 / 1dd9986 every
+//   TripleShotCourtCatalog.teamCourtIds court plays on the same baskets (geometryProfile).
 // Not ported (debug-QA only, DESIGN 3): `debugForceAlley` (always the release value, false), `debugScreenAt` and
 // `debugLogPositions` (screen points logged for adb tap scripts in debug builds).
 //
@@ -217,6 +238,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         var caught = false
         /** Alley-oop: make chance of the slam, set at the catch (percent); -1 = not set. */
         var finishPercent = -1
+        /** Dunk: how the body reaches the rim on the way up (game/DunkPath); null = straight glide. */
+        var dunkGlide: DunkPath.Glide? = nil
 
         init(
             plan: TeamShotPlanner.Plan,
@@ -532,24 +555,26 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     var practiceAction: ((BasketballSkill, Double) -> Void)? = nil
     var practiceQuiet = false
     /**
-     * How tightly the OPPONENT team's defenders guard the human team. The human's own AI
-     * teammates always defend like TOUGH (the original behaviour), and a view that is never given
-     * a level also stays TOUGH. Keeps its value across [configure], so a rematch keeps the level.
+     * How tightly the OPPONENT team's defenders guard the human team. The human's own AI teammates defend at
+     * TeamDefenseLevels.PERSONS_TEAMMATES_LEVEL whatever is chosen, and a view that is never given a level stays
+     * TOUGH. Keeps its value across [configure], so a rematch keeps the level.
      */
     var defenseLevel: DefenseLevel = DefenseLevel.TOUGH {
         didSet {
-            opponentDefense = DefenseTuning.team(level: defenseLevel)
+            opponentDefense = DefenseTuning.team(
+                level: TeamDefenseLevels.levelFor(defenderOnPersonsTeam: false, chosen: defenseLevel))
         }
     }
     var opponentDefense: DefenseTuning.Team = DefenseTuning.team(level: DefenseLevel.TOUGH)
-    let toughDefense: DefenseTuning.Team = DefenseTuning.team(level: DefenseLevel.TOUGH)
-    /** Tuning for this defender: the chosen level for the computer's team, TOUGH for the human's. */
+    let personsTeamDefense: DefenseTuning.Team =
+        DefenseTuning.team(level: TeamDefenseLevels.levelFor(defenderOnPersonsTeam: true, chosen: DefenseLevel.TOUGH))
+    /** Tuning for this defender: the chosen level for the computer's team, TeamDefenseLevels for the human's. */
     func defenseFor(defender: Actor) -> DefenseTuning.Team {
-        return defender.team == Team.OPPONENT ? opponentDefense : toughDefense
+        return defender.team == Team.OPPONENT ? opponentDefense : personsTeamDefense
     }
     /** Tuning for whoever defends this ball handler or shooter. */
     func defenseAgainst(attacker: Actor) -> DefenseTuning.Team {
-        return attacker.team == Team.HUMAN ? opponentDefense : toughDefense
+        return attacker.team == Team.HUMAN ? opponentDefense : personsTeamDefense
     }
     /// Kotlin `mutableSetOf<String>()` (add / remove -> Boolean / clear; never iterated).
     var requestedPracticeScreens = KLinkedSet<String>()
@@ -820,8 +845,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             return true
         }
 
-        // Double tap on offense = pass and cut: the first tap passes at once (PassIntent), the second keeps the
-        // person on the passer (owner's alley-oop, 2026-12-01).
+        // Double tap on offense = give and go: the first tap passes at once (PassIntent), the second keeps the
+        // person on the passer (owner, 2026-12-02; GiveAndGoRules).
         override func onDoubleTap(_ e: AMotionEvent) -> Bool {
             guard let v = view else { return true }
             // A defensive double-tap should not swallow a valid steal just because Android suppresses
@@ -832,12 +857,12 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 return true
             }
 
-            // Pass and cut (owner's alley-oop, 2026-12-01): the first tap already passed; the second keeps the
-            // person on the passer, who can run to the basket and jump for a lob.
+            // Give and go: the first tap already passed; the second keeps the person on the passer, who can cut to
+            // the basket for a lob or get open anywhere else for the return pass.
             if v.possession == Team.HUMAN && v.ballFlightKind == BallFlightKind.PASS && v.passFromId == v.activeHumanActorId {
                 v.passKeepsPasser = true
-                ALog.i("TRIPLE_ALLEY", "passAndCut passer=\(v.passFromId ?? "null") receiver=\(v.passReceiverId ?? "null")")
-                v.listener?.onActionStatus(message: v.context.getString(R.string.minik_swish_team_pass_and_cut),
+                ALog.i("TRIPLE_GIVEGO", "start passer=\(v.passFromId ?? "null") receiver=\(v.passReceiverId ?? "null")")
+                v.listener?.onActionStatus(message: v.context.getString(R.string.minik_swish_team_give_and_go),
                                            team: Team.HUMAN)
             }
             return true
@@ -878,14 +903,31 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     // L5336 (part 2 range): `Pair<Int, Int>?` of the league label colours (own, rival).
     var leagueLabelColors: (first: Int, second: Int)? = nil
 
-    // L5373-5375 (part 2 range): presentation-only timers and points (System.nanoTime based).
+    // L5373-5375 (part 2 range; fea74ed L5966-5972 with premiumScoredEntryMps and netClocks): presentation-only
+    // timers and points (System.nanoTime based).
     var premiumScoredAt: Int64 = 0
     var premiumScoredPosition = CourtPoint(x: 0, y: 3.35, z: 0)
+    /** How fast the last basket's ball dropped into the rim (m/s). */
+    var premiumScoredEntryMps: Float = 3.7
     /** The net sound of a basket plays once per basket (the `premiumScoredAt` it was played for). */
     var swishPlayedFor: Int64 = 0
+    /** The top basket's net and the bottom basket's net, in the order of the 3D world's hoops (game/NetReaction). */
+    let netClocks: [NetReactionClock] = [NetReactionClock(), NetReactionClock()]
+
+    // fea74ed L4939-5191 (part 2 range): the off-ball decisions (TeamOffBallRules) and the move a catcher was making
+    // (Kotlin `HashMap`s, only read, set, removed and cleared; OffBallPlan / CatchMove are declared in part 2).
+    var offBallPlans: [String: OffBallPlan] = [:]
+    var catchMoves: [String: CatchMove] = [:]
+    /** The give and go started at this moment (the person's pass was caught by a computer teammate); 0 = none. */
+    var giveAndGoSince: Int64 = 0
+    /** The catch (possessionReceivedAt) already judged for an open early jumper, per player (OpenShotRules). */
+    var openCatchJudged: [String: Int64] = [:]
 
     // Kotlin declares `lastSpeedLogAt` beside logSpeeds (part 2 range); stored properties live here.
     var lastSpeedLogAt: Int64 = 0
+
+    /** fea74ed L3040: the last "HOLD" give-and-go read was logged at this time (declared after the handler). */
+    var giveAndGoHoldLogAt: Int64 = 0
 
     /// `TripleShotTeamCourtView(context, attrs)` (programmatic only).
     override init() {
@@ -945,7 +987,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
      */
     func setCourtStyle(style: TripleShotCourtStyle) {
         let chosen: TripleShotCourtStyle
-        if Self.TEAM_FULL_COURT_STYLE_IDS.contains(style.id) {
+        if TripleShotCourtCatalog.teamCourtIds.contains(style.id) {
             chosen = style
         } else {
             chosen = TripleShotCourtCatalog.find(Self.FULL_COURT_STYLE_ID)
@@ -960,12 +1002,12 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         setCourtStyle(style: style)
     }
 
-    func geometryProfile() -> CourtGeometryProfile {
-        switch currentCourtStyleId {
-        case "neon_falls": return Self.NEON_FALLS_GEOMETRY
-        default: return Self.SUNSET_GEOMETRY
-        }
-    }
+    /**
+     * Every team court has the same baskets, 7.72 m either side of the middle (owner 2026-12-03: Fairy Falls had one
+     * basket 6.6 m and the other 8.9 m from the middle). Each picture's painted court is laid around them
+     * (game/TeamCourtFloor, TripleShotCourtFloorCalibration.teamPaint).
+     */
+    func geometryProfile() -> CourtGeometryProfile { return Self.SUNSET_GEOMETRY }
 
     func topHoop() -> HoopGeometry { return geometryProfile().top }
     func bottomHoop() -> HoopGeometry { return geometryProfile().bottom }
@@ -1805,7 +1847,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
      *
      * Existing team interactions remain intact:
      * - tap teammate -> pass (or defensive switch),
-     * - double tap teammate -> alley-oop,
+     * - double tap teammate -> give and go (pass, keep your own player, get it back),
      * - long press teammate -> screen,
      * - stationary hold on empty court while owning the ball -> shot gather/release.
      *
@@ -2285,7 +2327,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         return go
     }
 
-    /** The make chance of a computer finish at the rim (the same numbers as the existing rim finish). */
+    /**
+     * The FREE make chance of a computer finish at the rim (the old numbers with nobody near); startAiShot takes the
+     * contest off with the shared rule RimFinishRules, like for the person's finishes.
+     */
     func aiRimFinishPercent(handler: Actor) -> Int {
         let ratings = handler.profile.ratings
         var insideSum: Float = ratings.inside.toFloat() * 0.38
@@ -2295,8 +2340,38 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         insideSum = insideSum + ratings.height.toFloat() * 0.08
         insideSum = insideSum + ratings.offense.toFloat() * 0.12
         let insidePower: Float = insideSum / 100
-        let finishRaw: Float = 63 + insidePower * 29 + (1 - contest01(shooter: handler)) * 9
+        let finishRaw: Float = 63 + insidePower * 29 + 9
         return finishRaw.toInt().coerceIn(48, 96)
+    }
+
+    /**
+     * The strongest contest of a finish at the rim by the finisher's opponents (RimFinishRules, one rule for both
+     * teams), scaled by how hard that defence plays (DefenseTuning.Team.shotContestPenaltyScale: the chosen level
+     * against the person, TeamDefenseLevels for the person's computer teammates).
+     */
+    func rimFinishContest01(finisher: Actor) -> Float {
+        let hoop = attackingHoop(team: finisher.team)
+        let finisherToRim = metresToHoop(actor: finisher)
+        // Kotlin `maxOfOrNull { .. } ?: 0f` (Math.max fold).
+        let defenders = actors.filter { $0.team != finisher.team }
+        var raw: Float = 0
+        if !defenders.isEmpty {
+            raw = defenders.kMaxOf { (d: Actor) -> Float in
+                let defenderToRim = TeamCourtMetres.distance(sourceDx: hoop.footX - d.x, sourceDy: hoop.footY - d.y)
+                return RimFinishRules.defenderContest01(
+                    gapM: floorDistance(a: finisher, b: d), defenderToRimM: defenderToRim, finisherToRimM: finisherToRim,
+                    blocking: d.profile.ratings.blocking, height: d.profile.ratings.height,
+                    finisherHeight: finisher.profile.ratings.height)
+            }
+        }
+        return (raw * defenseAgainst(attacker: finisher).shotContestPenaltyScale).coerceIn(0, 1)
+    }
+
+    func contestedRimPercent(finisher: Actor, freePercent: Float) -> Float {
+        let finishing = RimFinishRules.finishing01(inside: finisher.profile.ratings.inside,
+                                                   dunking: finisher.profile.ratings.dunking)
+        return RimFinishRules.contestedPercent(freePercent: freePercent, contest01: rimFinishContest01(finisher: finisher),
+                                               finishing01: finishing)
     }
 
     /**
@@ -2309,11 +2384,19 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         let contest = contest01(shooter: actor) * contestScale
         let penalty = contest * 38 * defenseAgainst(attacker: actor).shotContestPenaltyScale
         let boost = actor.boost01 * 8
+        // Finishes at the rim: the free chance, then the shared contest rule (RimFinishRules), like the computer.
         if finish == TeamShotPlanner.Finish.DUNK {
-            var dunk: Float = 72 + actor.profile.ratings.dunking.toFloat() * 0.25
-            dunk = dunk - contest * 20
-            dunk = dunk + boost
-            return dunk.coerceIn(8, 95)
+            var free: Float = 72 + actor.profile.ratings.dunking.toFloat() * 0.25
+            free = free + boost
+            return contestedRimPercent(finisher: actor, freePercent: free).coerceIn(8, 95)
+        }
+        if finish == TeamShotPlanner.Finish.LAYUP {
+            // `25f + zone * 0.67f + boost - beyondLinePenalty(actor) + 6f`, left to right.
+            var free: Float = 25 + zoneRating(actor: actor).toFloat() * 0.67
+            free = free + boost
+            free = free - beyondLinePenalty(actor: actor)
+            free = free + 6
+            return contestedRimPercent(finisher: actor, freePercent: free).coerceIn(8, 95)
         }
         // `25f + zone * 0.67f - penalty + boost - beyondLinePenalty(actor)`, left to right.
         var base: Float = 25 + zoneRating(actor: actor).toFloat() * 0.67
@@ -2332,11 +2415,26 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     }
 
     /**
-     * Where a dunker's feet must be, and how high they must rise, so the ball in the hand is just over the
-     * rim at the top of the jump. Measured on the real dunk frame and hand socket of this character.
-     * Kotlin `Triple<Float, Float, Float>` (feet x, feet y in source units, lift in metres).
+     * A dunk's contact: the feet's source point at the top ([contactX], [contactY]), how high the feet rise ([lift]),
+     * where the ball in the hand is relative to the feet ([handOffX], [handOffZ], metres) and how high the ball's centre
+     * is above the rim at the top ([apexAboveRimM]; less than DunkPath.HAND_ABOVE_RIM_M when the jump is capped).
+     * Kotlin `private data class DunkContact`; its `val (contactX, contactY, lift) = contact` reads the first three.
      */
-    func dunkContact(actor: Actor) -> (first: Float, second: Float, third: Float) {
+    struct DunkContact: Hashable {
+        var contactX: Float
+        var contactY: Float
+        var lift: Float
+        var handOffX: Float
+        var handOffZ: Float
+        var apexAboveRimM: Float
+    }
+
+    /**
+     * Where a dunker's feet must be, and how high they must rise, so the ball in the hand is over the rim at the top
+     * of the jump (game/DunkPath: the whole ball above the rim, owner 2026-12-02). Measured on the real dunk frame and
+     * hand socket of this character.
+     */
+    func dunkContact(actor: Actor) -> DunkContact {
         let hoop = attackingHoop(team: actor.team)
         let savedMotion = actor.motion
         let savedLift = actor.liftM
@@ -2350,16 +2448,58 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         actor.liftM = savedLift
         actor.jumpPx = savedJump
         let rim = TripleShotWorldCoordinates.team(sourceX: hoop.footX, sourceY: hoop.footY)
-        let handX = rim.x
-        let handZ = rim.z + towardCenterSign(hoop: hoop) * Self.DUNK_HAND_IN_FRONT_M
         let rawLift: Float = TripleShotWorldCoordinates.RIM_HEIGHT + Self.DUNK_HAND_ABOVE_RIM_M - (socket.y - world.position.y)
         let lift = rawLift.coerceIn(Self.DUNK_MIN_LIFT_M, Self.DUNK_MAX_LIFT_M)
-        let floorX = handX - (socket.x - world.position.x)
-        let floorZ = handZ - (socket.z - world.position.z)
+        // The ball over the front half of the ring on the side the dunker comes from, the body in front of the ring
+        // (game/DunkPath.feetAtContact). Coming from far to the side still counts as coming from the court side.
+        let sign = towardCenterSign(hoop: hoop)
+        let awayX: Float = world.position.x - rim.x
+        let awayZ: Float = ((world.position.z - rim.z) * sign).coerceAtLeast(abs(awayX) * 0.6).coerceAtLeast(0.05)
+        let awayLen = khypot(awayX, awayZ)
+        let handOffX: Float = socket.x - world.position.x
+        let handOffZ: Float = socket.z - world.position.z
+        let (floorX, floorZ) = DunkPath.feetAtContact(handOffX: handOffX, handOffZ: handOffZ, rimX: rim.x, rimZ: rim.z,
+                                                      dirX: awayX / awayLen, dirZ: awayZ / awayLen * sign)
         let feetX: Float = (834 + TeamCourtMetres.sourceX(metresDx: floorX)).coerceIn(playableMinX(), playableMaxX())
         let feetY: Float = (531 + TeamCourtMetres.sourceY(metresDz: floorZ)).coerceIn(Self.SOURCE_PLAY_MIN_Y,
                                                                                        Self.SOURCE_PLAY_MAX_Y)
-        return (feetX, feetY, lift)
+        // `socket.y - world.position.y + lift - RIM_HEIGHT`, left to right.
+        var apexAboveRim: Float = socket.y - world.position.y
+        apexAboveRim = apexAboveRim + lift
+        apexAboveRim = apexAboveRim - TripleShotWorldCoordinates.RIM_HEIGHT
+        return DunkContact(contactX: feetX, contactY: feetY, lift: lift, handOffX: handOffX, handOffZ: handOffZ,
+                           apexAboveRimM: apexAboveRim)
+    }
+
+    /**
+     * How a dunker taking off at ([takeOffX], [takeOffY]) reaches [contact] on the way up so the ball rises in front of
+     * the rim and is over the rim's height before it is over the ring (game/DunkPath).
+     */
+    func dunkGlide(actor: Actor, takeOffX: Float, takeOffY: Float, contact: DunkContact) -> DunkPath.Glide {
+        let rim = TripleShotWorldCoordinates.team(sourceX: attackingHoop(team: actor.team).footX,
+                                                  sourceY: attackingHoop(team: actor.team).footY)
+        let takeOff = TripleShotWorldCoordinates.team(sourceX: takeOffX, sourceY: takeOffY)
+        let top = TripleShotWorldCoordinates.team(sourceX: contact.contactX, sourceY: contact.contactY)
+        return DunkPath.plan(handX: takeOff.x + contact.handOffX, handZ: takeOff.z + contact.handOffZ,
+                             contactX: top.x + contact.handOffX, contactZ: top.z + contact.handOffZ,
+                             rimX: rim.x, rimZ: rim.z, liftM: contact.lift, apexAboveRimM: contact.apexAboveRimM)
+    }
+
+    /**
+     * A take-off so close to the rim that the ball would already be over the ring moves out by a gather step
+     * (game/DunkPath.takeOffShift). Returns the take-off's source point.
+     */
+    func dunkTakeOffClearOfRing(actor: Actor, takeOffX: Float, takeOffY: Float, contact: DunkContact) -> APointF {
+        let rim = TripleShotWorldCoordinates.team(sourceX: attackingHoop(team: actor.team).footX,
+                                                  sourceY: attackingHoop(team: actor.team).footY)
+        let takeOff = TripleShotWorldCoordinates.team(sourceX: takeOffX, sourceY: takeOffY)
+        let top = TripleShotWorldCoordinates.team(sourceX: contact.contactX, sourceY: contact.contactY)
+        let (dx, dz) = DunkPath.takeOffShift(handX: takeOff.x + contact.handOffX, handZ: takeOff.z + contact.handOffZ,
+                                             contactX: top.x + contact.handOffX, contactZ: top.z + contact.handOffZ,
+                                             rimX: rim.x, rimZ: rim.z)
+        return APointF(
+            (takeOffX + TeamCourtMetres.sourceX(metresDx: dx)).coerceIn(playableMinX(), playableMaxX()),
+            (takeOffY + TeamCourtMetres.sourceY(metresDz: dz)).coerceIn(Self.SOURCE_PLAY_MIN_Y, Self.SOURCE_PLAY_MAX_Y))
     }
 
     /** Turns the drawn body to [Actor.facing] at once (shots are committed actions), so hand sockets are right. */
@@ -2372,7 +2512,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     func chooseDunkFrame(actor: Actor) -> Int {
         guard let dunks = TripleShotCharacterVisualCatalog.find(characterId: actor.characterId)?.dunks else { return -1 }
         if dunks.isEmpty { return -1 }
-        let facing = facingTowardAttackingHoop(actor: actor)
+        // The dunk picture faces the way the dunker was just turned (shotFacing: the basket at its real angle).
+        let facing = actor.facing
         let matching = dunks.enumerated().filter { $0.element.facing == facing }.map { $0.offset }
         let pool = matching.isEmpty ? Array(dunks.indices) : matching
         return pool[random.nextInt(pool.count)]
@@ -2391,7 +2532,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         actor.travelScale = 0
         actor.vx = 0
         actor.vy = 0
-        actor.facing = facingTowardAttackingHoop(actor: actor)
+        actor.facing = shotFacing(actor: actor)
         faceNow(actor: actor, now: now)
         actor.screenTargetId = nil
 
@@ -2406,6 +2547,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         var airMs = ShotRelease.airMs(jumping: jumping)
         var gatherMs = ShotRelease.GATHER_MS
         var approachMs: Int64 = 0
+        var glidePlan: DunkPath.Glide? = nil
         switch plan.finish {
         case .LAYUP:
             let approach = plan.steps.toFloat() * plan.stepLengthM
@@ -2422,7 +2564,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             landY = takeOffY + TeamCourtMetres.sourceY(metresDz: uz * glide)
         case .DUNK:
             actor.dunkFrameIndex = chooseDunkFrame(actor: actor)
-            let (contactX, contactY, lift) = dunkContact(actor: actor)
+            let contact = dunkContact(actor: actor)
+            let contactX = contact.contactX
+            let contactY = contact.contactY
+            let lift = contact.lift
             let cdx = TeamCourtMetres.metresX(sourceDx: contactX - actor.x)
             let cdz = TeamCourtMetres.metresZ(sourceDy: contactY - actor.y)
             let toContact = khypot(cdx, cdz).coerceAtLeast(0.01)
@@ -2430,10 +2575,18 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             takeOffX = actor.x + TeamCourtMetres.sourceX(metresDx: cdx / toContact * approach)
             takeOffY = actor.y + TeamCourtMetres.sourceY(metresDz: cdz / toContact * approach)
             approachMs = plan.steps.toLong() * TeamShotPlanner.STEP_MS
+            // Too close to go up in front of the rim: a gather step out first (game/DunkPath).
+            let clear = dunkTakeOffClearOfRing(actor: actor, takeOffX: takeOffX, takeOffY: takeOffY, contact: contact)
+            if clear.x != takeOffX || clear.y != takeOffY {
+                takeOffX = clear.x
+                takeOffY = clear.y
+                approachMs = max(approachMs, TeamShotPlanner.STEP_MS)
+            }
             gatherMs = 0
             airMs = TeamShotPlanner.airMsForHeight(heightM: lift)
             landX = contactX
             landY = contactY
+            glidePlan = dunkGlide(actor: actor, takeOffX: takeOffX, takeOffY: takeOffY, contact: contact)
         default:
             landX = actor.x + TeamCourtMetres.sourceX(metresDx: plan.driftXM)
             landY = actor.y + TeamCourtMetres.sourceY(metresDz: plan.driftZM)
@@ -2459,6 +2612,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             basePercent: aiPercent?.toFloat() ?? -1,
             zoneRating: zoneRating(actor: actor)
         )
+        motion.dunkGlide = glidePlan
         actor.shot = motion
         actor.actionLockUntil = motion.landAt + 120
         actor.motion = TripleShotPlayerRenderer.Motion.SHOT_LOW
@@ -2535,7 +2689,18 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             actor.y = m.takeOffY
         } else {
             let q = ((time - m.jumpAt).toFloat() / m.airMs.coerceAtLeast(1).toFloat()).coerceIn(0, 1)
-            let glide: Float = dunk ? (q * 2).coerceAtMost(1) : q
+            // A dunk rises in front of the rim, reaches over it at the top and comes straight down (game/DunkPath).
+            // Kotlin `if (dunk) m.dunkGlide?.let { DunkPath.glide01(q * 2f, it) } ?: (q * 2f).coerceAtMost(1f) else q`.
+            let glide: Float
+            if dunk {
+                if let dunkGlide = m.dunkGlide {
+                    glide = DunkPath.glide01(rise01: q * 2, glide: dunkGlide)
+                } else {
+                    glide = (q * 2).coerceAtMost(1)
+                }
+            } else {
+                glide = q
+            }
             actor.x = m.takeOffX + (m.landX - m.takeOffX) * glide
             actor.y = m.takeOffY + (m.landY - m.takeOffY) * glide
         }
@@ -2683,6 +2848,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             gravityArc: !isDunk,
             worldEndLiftM: isDunk && made ? -0.18 : 0,
             worldEndOverride: missPlan.map { CourtPoint(x: $0.contact.x, y: $0.contact.y, z: $0.contact.z) },
+            dunkPush: isDunk,
             onEnd: { [self] in
                 ballInFlight = false
                 ballFlightKind = BallFlightKind.NONE
@@ -2695,6 +2861,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                     premiumScoredPosition = isDunk ? premiumFlightBall
                         : TripleShotWorldCoordinates.team(sourceX: targetHoop.footX, sourceY: targetHoop.footY,
                                                           lift: TripleShotWorldCoordinates.RIM_HEIGHT)
+                    startBasketNetReaction(atTopHoop: targetsTopHoop, isDunk: isDunk, shotMeters: shotMeters,
+                                           from: startWorld)
                     ballVisible = false
                     actor.boost01 = 0
                     if humanRelease { practiceEvent(skill: BasketballSkill.BASKET) }
@@ -2714,11 +2882,32 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         )
     }
 
+    /**
+     * The net of the basket just scored reacts (owner 2026-12-02, game/NetReaction): a dunk pulls it down hard, a
+     * shot drags it down and lets it swing back, away from the shooter first. Team baskets never touch the rim.
+     */
+    func startBasketNetReaction(atTopHoop: Bool, isDunk: Bool, shotMeters: Float, from: CourtPoint) {
+        let hoop = atTopHoop ? topHoop() : bottomHoop()
+        let rim = TripleShotWorldCoordinates.team(sourceX: hoop.footX, sourceY: hoop.footY,
+                                                  lift: TripleShotWorldCoordinates.RIM_HEIGHT)
+        // A longer shot comes down into the rim faster; the dunk is pushed through it.
+        premiumScoredEntryMps = isDunk ? 3.0 : (3.2 + shotMeters * 0.25).coerceAtMost(6.5)
+        let strength: Float = isDunk ? 1 : NetReaction.strength01(ballSpeedMps: premiumScoredEntryMps)
+        _ = netClocks[atTopHoop ? 0 : 1].trigger(
+            kind: isDunk ? NetReaction.Kind.DUNK : NetReaction.Kind.SWISH,
+            nowNanos: ASystem.nanoTime(),
+            strength01: strength,
+            dirX: rim.x - from.x,
+            dirZ: rim.z - from.z
+        )
+    }
+
     /*
      * Alley-oop (owner, 2026-12-01; rules in AlleyOopRules). A cutter freed by a screen sometimes goes up for it:
      * the run, the jump and its highest point are planned when it starts, and the lob - from the person's tap or a
      * computer passer's timing - must reach the hands near that highest point. The person can also be the
-     * finisher after a pass and cut: run to the rim, press to jump, catch the lob and throw it down in the air.
+     * finisher after a give and go (GiveAndGoRules): run to the rim, press to jump, catch the lob and throw it down
+     * in the air.
      */
     var alleyRunId: String? = nil
     var alleyLobThrown = false
@@ -2729,7 +2918,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     var alleyCallShown = false
     /** The call over the cutter is showing: a pass now would reach the hands in time. */
     var alleyCueOn = false
-    /** Pass and cut (double tap): the person keeps the passer; the receiver holds the ball as a computer player. */
+    /** Give and go (double tap): the person keeps the passer; the receiver holds the ball as a computer player. */
     var passKeepsPasser = false
     var passFromId: String? = nil
     /** A lob thrown to the person: when it reaches the catch point and the ideal moment to press for the jump. */
@@ -2759,6 +2948,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         passKeepsPasser = false
         humanLobInAir = false
         humanLobDecidedForJump = false
+        giveAndGoSince = 0
+        offBallPlans.removeAll()
+        catchMoves.removeAll()
     }
 
     /** A cutter (just freed by a screen) sometimes goes up for an alley-oop. */
@@ -2785,10 +2977,13 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
 
     /** The cutter's whole alley-oop: the run to the take-off, the jump, and the highest point the lob must meet. */
     func beginAlleyRun(cutter: Actor, handler: Actor, now: Int64) {
-        cutter.facing = facingTowardAttackingHoop(actor: cutter)
+        cutter.facing = shotFacing(actor: cutter)
         faceNow(actor: cutter, now: now)
         cutter.dunkFrameIndex = chooseDunkFrame(actor: cutter)
-        let (contactX, contactY, lift) = dunkContact(actor: cutter)
+        let contact = dunkContact(actor: cutter)
+        let contactX = contact.contactX
+        let contactY = contact.contactY
+        let lift = contact.lift
         let airMs = TeamShotPlanner.airMsForHeight(heightM: lift)
         let runM = TeamCourtMetres.distance(sourceDx: contactX - cutter.x, sourceDy: contactY - cutter.y)
         let topSpeed = TeamMovementRules.topSpeedMps(speed: cutter.profile.ratings.speed,
@@ -2819,6 +3014,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             zoneRating: cutter.profile.ratings.inside,
             alleyOop: true
         )
+        m.dunkGlide = dunkGlide(actor: cutter, takeOffX: m.takeOffX, takeOffY: m.takeOffY, contact: contact)
         cutter.shot = m
         cutter.actionLockUntil = now + runMs + airMs + 120
         cutter.cutUntil = max(cutter.cutUntil, now + runMs + airMs)
@@ -3017,7 +3213,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                     let interceptor = nearestDefenderToSourcePoint(attackingTeam: from.team, point: sourcePoint, maxSource: 58)
                     if let interceptor = interceptor,
                        random.nextFloat() <
-                        interceptionChance(actor: interceptor) * 0.035 * defenseFor(defender: interceptor).interceptionScale {
+                        interceptionChance(actor: interceptor) * 0.035 * defenseFor(defender: interceptor).interceptionScale *
+                        TeamDefenseLevels.stealScale(defenderIsComputer: !interceptor.controlled,
+                                                     ballIsComputers: !from.controlled) {
                         cancelBallAnimator()
                         ballInFlight = false
                         ballFlightKind = BallFlightKind.NONE
@@ -3053,7 +3251,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         startMissRebound(plan: nil, hoop: attackingHoop(team: team), flightMs: flightMs, gravityArc: true)
     }
 
-    // ---- The person as the finisher (after a pass and cut) ----
+    // ---- The person as the finisher (after a give and go) ----
 
     /** Off the ball while a teammate holds it (or a lob to the person is in the air): a press is a jump. */
     func canHumanJumpOffBall() -> Bool {
@@ -3096,10 +3294,13 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             beginDefensiveJump(actor: me, motion: TripleShotPlayerRenderer.Motion.REBOUND)
             return
         }
-        me.facing = facingTowardAttackingHoop(actor: me)
+        me.facing = shotFacing(actor: me)
         faceNow(actor: me, now: now)
         me.dunkFrameIndex = chooseDunkFrame(actor: me)
-        let (contactX, contactY, lift) = dunkContact(actor: me)
+        let contact = dunkContact(actor: me)
+        let contactX = contact.contactX
+        let contactY = contact.contactY
+        let lift = contact.lift
         let airMs = TeamShotPlanner.airMsForHeight(heightM: lift)
         let m = ShotMotion(
             plan: TeamShotPlanner.Plan(finish: TeamShotPlanner.Finish.DUNK),
@@ -3118,6 +3319,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             zoneRating: me.profile.ratings.inside,
             alleyOop: true
         )
+        m.dunkGlide = dunkGlide(actor: me, takeOffX: m.takeOffX, takeOffY: m.takeOffY, contact: contact)
         me.shot = m
         me.vx = 0
         me.vy = 0
@@ -3143,37 +3345,45 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     }
 
     /**
-     * A computer teammate with the ball may lob it to the person: when the person cuts hard to the rim (the lob is
-     * thrown ahead, and the person must press to jump in time), or when the person is already up at the rim and the
-     * lob can still reach the hands.
+     * The person pressed to jump at the rim before any lob: a computer teammate with the ball decides once whether
+     * the lob can still reach the hands at the top of the jump.
      */
-    func maybeLobToHuman(handler: Actor, me: Actor, now: Int64) -> Bool {
+    @discardableResult
+    func maybeLobToJumpingPerson(handler: Actor, me: Actor, now: Int64) -> Bool {
         if ballInFlight || humanLobInAir || alleyRunId != nil { return false }
+        guard let jump = me.shot else { return false }
+        if !jump.alleyOop || jump.caught || jump.released || humanLobDecidedForJump { return false }
+        humanLobDecidedForJump = true
         let passing01 = passingSkillProxy(actor: handler).coerceIn(0, 1)
-        if let jump = me.shot {
-            if !jump.alleyOop || jump.caught || jump.released || humanLobDecidedForJump { return false }
-            humanLobDecidedForJump = true
-            let flightMs = AlleyOopRules.lobFlightMs(
-                distanceM: TeamCourtMetres.distance(sourceDx: jump.landX - handler.x, sourceDy: jump.landY - handler.y))
-            let thrownArrival = now + flightMs
-            let timedArrival = jump.apexAt + AlleyOopRules.botTimingErrorMs(passing01: passing01,
-                                                                            randomSigned: random.nextFloat() * 2 - 1)
-            let arrival = max(thrownArrival, timedArrival)
-            let inTime = arrival - jump.apexAt <= AlleyOopRules.LATE_LIMIT_MS - 60
-            let throwIt = inTime && random.nextFloat() < AlleyOopRules.botLobChance(passing01: passing01)
-            ALog.i(
-                "TRIPLE_ALLEY",
-                "person up first: passer=\(handler.id) inTime=\(inTime) throws=\(throwIt) " +
-                    "arrivesAfterApexMs=\(arrival - jump.apexAt)"
-            )
-            if throwIt { throwLobToHuman(from: handler, me: me, arrivalAt: arrival, now: now) }
-            return throwIt
-        }
-        if now < humanLobCooldownUntil || !humanCutting(me: me, now: now) { return false }
+        let flightMs = AlleyOopRules.lobFlightMs(
+            distanceM: TeamCourtMetres.distance(sourceDx: jump.landX - handler.x, sourceDy: jump.landY - handler.y))
+        let thrownArrival = now + flightMs
+        let timedArrival = jump.apexAt + AlleyOopRules.botTimingErrorMs(passing01: passing01,
+                                                                        randomSigned: random.nextFloat() * 2 - 1)
+        let arrival = max(thrownArrival, timedArrival)
+        let inTime = arrival - jump.apexAt <= AlleyOopRules.LATE_LIMIT_MS - 60
+        let throwIt = inTime && random.nextFloat() < AlleyOopRules.botLobChance(passing01: passing01)
+        ALog.i(
+            "TRIPLE_ALLEY",
+            "person up first: passer=\(handler.id) inTime=\(inTime) throws=\(throwIt) " +
+                "arrivesAfterApexMs=\(arrival - jump.apexAt)"
+        )
+        if throwIt { throwLobToHuman(from: handler, me: me, arrivalAt: arrival, now: now) }
+        return throwIt
+    }
+
+    /**
+     * Give and go, the person cutting hard to the rim ahead of their guard (GiveAndGoRules): the lob is thrown ahead,
+     * timed for the person to reach the rim and rise; pressing to jump in time is the alley-oop, otherwise the person
+     * catches it near the basket.
+     */
+    func lobToCuttingPerson(handler: Actor, me: Actor, now: Int64) {
         humanLobCooldownUntil = now + 2600
-        let throwIt = random.nextFloat() < AlleyOopRules.botLobChance(passing01: passing01)
-        // The person needs to reach the take-off spot and rise to the top of the jump; the lob is thrown for then.
-        let (contactX, contactY, lift) = dunkContact(actor: me)
+        let passing01 = passingSkillProxy(actor: handler).coerceIn(0, 1)
+        let contact = dunkContact(actor: me)
+        let contactX = contact.contactX
+        let contactY = contact.contactY
+        let lift = contact.lift
         let runM = TeamCourtMetres.distance(sourceDx: contactX - me.x, sourceDy: contactY - me.y)
         let topSpeed = TeamMovementRules.topSpeedMps(speed: me.profile.ratings.speed, agility: me.profile.ratings.agility,
                                                      scale: TeamMovementRules.humanScale(boost01: me.boost01))
@@ -3187,10 +3397,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             .coerceAtMost(AlleyOopRules.MAX_FLIGHT_MS)
         ALog.i(
             "TRIPLE_ALLEY",
-            "person cutting distM=\(fmt2(value: metresToHoop(actor: me))) passer=\(handler.id) throws=\(throwIt) " +
+            "person cutting distM=\(fmt2(value: metresToHoop(actor: me))) passer=\(handler.id) throws=true " +
                 "flightMs=\(flightMs)"
         )
-        if !throwIt { return false }
         let arrival = now + flightMs + AlleyOopRules.botTimingErrorMs(passing01: passing01,
                                                                      randomSigned: random.nextFloat() * 2 - 1)
         throwLobToHuman(from: handler, me: me, arrivalAt: arrival.coerceAtLeast(now + AlleyOopRules.MIN_FLIGHT_MS), now: now)
@@ -3199,11 +3408,12 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             "TRIPLE_ALLEY",
             "lob to person idealJumpInMs=\(humanLobIdealJumpAt - now) arrivesInMs=\(humanLobArrivalAt - now)"
         )
-        return true
     }
 
     func throwLobToHuman(from: Actor, me: Actor, arrivalAt: Int64, now: Int64) {
-        let (contactX, contactY, _) = dunkContact(actor: me)
+        let contact = dunkContact(actor: me)
+        let contactX = contact.contactX
+        let contactY = contact.contactY
         let flightMs = (arrivalAt - now).coerceIn(AlleyOopRules.MIN_FLIGHT_MS, AlleyOopRules.MAX_FLIGHT_MS)
         let passing01 = passingSkillProxy(actor: from).coerceIn(0, 1)
         let aimErrM = TeamPassRules.aimErrorM(
@@ -3248,10 +3458,36 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 } else {
                     alleyMiss(team: Team.HUMAN, timingErrMs: err, aimErrM: aimErrM, flightMs: flightMs)
                 }
+            } else if shot == nil && me.controlled && possession == Team.HUMAN && !me.hasBall &&
+                        TeamCourtMetres.distance(
+                            sourceDx: me.x - contactX - TeamCourtMetres.sourceX(metresDx: errX * aimErrM),
+                            sourceDy: me.y - contactY - TeamCourtMetres.sourceY(metresDz: errZ * aimErrM)
+                        ) <= TripleShotTeamCourtView.LOB_FLOOR_CATCH_M {
+                // Nobody went up for it, but the person is under it: caught near the basket (give and go).
+                dropLobToPerson(me: me)
             } else {
                 // Nobody went up for it: it sails over the rim.
                 alleyMiss(team: Team.HUMAN, timingErrMs: nil, aimErrM: aimErrM, flightMs: flightMs)
             }
+        })
+    }
+
+    /** The lob comes down into the hands of the person standing under it. */
+    func dropLobToPerson(me: Actor) {
+        ballInFlight = true
+        ballFlightKind = BallFlightKind.PASS
+        let hands = heldBallSourceFor(actor: me)
+        let socket = gpuWorld.actorSocket(actor: worldActor(actor: me),
+                                          inFront: me.facing != TripleShotPlayerRenderer.Facing.BACK)
+        ALog.i("TRIPLE_ALLEY",
+               "lob comes down to the person on the floor by=\(me.id) hoopM=\(fmt2(value: metresToHoop(actor: me)))")
+        animateBallArcSource(start: APointF(ballSourceX, ballSourceY), end: hands, durationMs: 260, apexSource: 0,
+                             worldStartOverride: premiumFlightBall, worldEndOverride: socket, onEnd: { [self] in
+            ballInFlight = false
+            ballFlightKind = BallFlightKind.NONE
+            if possession != Team.HUMAN || looseBall { return }
+            giveBall(actor: me)
+            ALog.i("TRIPLE_ALLEY", "lob caught on the floor by=\(me.id)")
         })
     }
 
@@ -3283,40 +3519,163 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     }
 
     /**
-     * A computer teammate holding the ball while the person plays off it (pass and cut): lob it when the person
-     * attacks the rim, finish when free at the rim, otherwise give it back to the person soon.
+     * A computer teammate holding the ball while the person plays off it (give and go, GiveAndGoRules): it reads the
+     * person's run - a lob for an open cut to the rim, a normal pass when the person is open anywhere else, in 3x3 the
+     * third teammate when clearly more open, otherwise keep the ball (dribble and wait) or take a good shot. A tap on
+     * the holder still asks for the ball at once (handleActorTap).
      */
     func updateHumanTeamBotHandler(now: Int64) {
         guard let handler = currentBallHandler() else { return }
         if handler.team != Team.HUMAN || handler.controlled || handler.shot != nil || pendingShotActor != nil { return }
         guard let me = actors.first(where: { $0.id == activeHumanActorId && $0.team == Team.HUMAN }) else { return }
         if now < handler.actionLockUntil { return }
-        if maybeLobToHuman(handler: handler, me: me, now: now) { return }
+        // The person went up at the rim first: the lob is decided at once.
+        if me.shot != nil {
+            maybeLobToJumpingPerson(handler: handler, me: me, now: now)
+            return
+        }
         if alleyRunId != nil && alleyBotThrows && !alleyLobThrown { return }
         if now - handler.lastAiDecision < Self.TEAM_BALL_HANDLER_DECISION_MS { return }
         handler.lastAiDecision = now
-        let age = (now - trackedHandlerSince).coerceAtLeast(0)
-        let clockLeft = aiClockSecondsLeft()
-        if let clockLeft = clockLeft, clockLeft <= AiShotPolicy.LAST_SECONDS {
-            startAiShot(actor: handler, percent: (aiShotQuality(actor: handler) * 100).toInt().coerceIn(12, 94),
-                        reason: "clock")
-            return
-        }
+        if humanLobInAir || ballInFlight { return }
         if aiWantsDunk(handler: handler, now: now) {
             startAiShot(actor: handler, percent: aiRimFinishPercent(handler: handler), closeFinish: true, reason: "dunk")
             return
         }
-        if me.shot != nil || humanLobInAir { return }
-        let holdMs: Int64 = humanCutting(me: me, now: now) ? 2200 : 900
-        let lane = passLaneSafety(from: handler, to: me)
-        if (age >= holdMs && lane > 0.30) || (age >= 3200 && lane > 0.12) {
-            ALog.i("TRIPLE_ALLEY", "teammate \(handler.id) gives the ball back to \(me.id) ageMs=\(age)")
-            passBall(from: handler, to: me)
-            return
+        let heldMs = (now - trackedHandlerSince).coerceAtLeast(0)
+        let third = actors.first(where: { $0.team == Team.HUMAN && $0.id != handler.id && $0.id != me.id })
+        let person = giveAndGoReceiver(holder: handler, receiver: me, now: now)
+        let mate = third.map { giveAndGoReceiver(holder: handler, receiver: $0, now: now) }
+        let ownShot = holderOwnShot(handler: handler, now: now)
+        let read = GiveAndGoRules.Read(
+            person: person,
+            mate: mate,
+            heldMs: heldMs,
+            sinceGiveMs: giveAndGoSince > 0 ? (now - giveAndGoSince).coerceAtLeast(0) : heldMs,
+            ownShot: ownShot,
+            clockSecondsLeft: aiClockSecondsLeft(),
+            canLob: now >= humanLobCooldownUntil && alleyRunId == nil,
+            fromMate: third != nil && passFromId == third?.id
+        )
+        let action = GiveAndGoRules.decide(read: read, random01: random.nextFloat())
+        if action != GiveAndGoRules.Action.HOLD || now - giveAndGoHoldLogAt >= 1000 {
+            if action == GiveAndGoRules.Action.HOLD { giveAndGoHoldLogAt = now }
+            let mateOpenText = mate.map { fmt2(value: $0.openM) } ?? "null"
+            let mateLaneText = mate.map { fmt2(value: $0.laneSafety) } ?? "null"
+            ALog.i(
+                "TRIPLE_GIVEGO",
+                "read holder=\(handler.id) heldMs=\(heldMs) sinceGiveMs=\(read.sinceGiveMs) person=\(me.id) " +
+                    "openM=\(fmt2(value: person.openM)) lane=\(fmt2(value: person.laneSafety)) " +
+                    "speed=\(fmt2(value: person.speedMps)) cutting=\(person.cuttingToRim) rimOpen=\(person.rimOpen) " +
+                    "hoopM=\(fmt2(value: metresToHoop(actor: me))) mate=\(third?.id ?? "null") mateOpenM=\(mateOpenText) " +
+                    "mateLane=\(mateLaneText) ownShot=\(ownShot.name) -> \(action.name)"
+            )
         }
-        if age >= 4200 {
+        switch action {
+        case .LOB_TO_PERSON: lobToCuttingPerson(handler: handler, me: me, now: now)
+        case .PASS_TO_PERSON: passBall(from: handler, to: me)
+        case .PASS_TO_MATE: if let third = third { passBall(from: handler, to: third) }
+        case .SHOOT: holderShoots(handler: handler, now: now)
+        case .HOLD: holderWaits(handler: handler, me: me, heldMs: heldMs)
+        }
+    }
+
+    /** How open [receiver] is for a pass from [holder]: floor metres to the nearest defender, the lane, the run. */
+    func giveAndGoReceiver(holder: Actor, receiver: Actor, now: Int64) -> GiveAndGoRules.Receiver {
+        let defenders = actors.filter { $0.team != receiver.team }
+        // Kotlin `minOfOrNull { .. } ?: 9f` (Math.min fold).
+        var openM: Float = 9
+        if !defenders.isEmpty {
+            openM = defenders.kMinOf { (d: Actor) -> Float in floorDistance(a: receiver, b: d) }
+        }
+        let endXM = TeamCourtMetres.metresX(sourceDx: receiver.x - holder.x)
+        let endZM = TeamCourtMetres.metresZ(sourceDy: receiver.y - holder.y)
+        // The nearest defender to the ball's path, in floor metres (the same line the interception rules use).
+        var laneM: Float = 9
+        if !defenders.isEmpty {
+            laneM = defenders.kMinOf { (d: Actor) -> Float in
+                TeamPassRules.laneDistanceM(pointXM: TeamCourtMetres.metresX(sourceDx: d.x - holder.x),
+                                            pointZM: TeamCourtMetres.metresZ(sourceDy: d.y - holder.y),
+                                            endXM: endXM, endZM: endZM)
+            }
+        }
+        let (vx, vz) = receiver.trail.velocity(now: now)
+        let cutting = receiver.controlled && humanCutting(me: receiver, now: now)
+        let guardian = primaryDefenderFor(offense: receiver) ?? nearestDefender(actor: receiver, maxSource: 1000)
+        let hoop = attackingHoop(team: receiver.team)
+        var rimOpen = false
+        if cutting {
+            let guardToRimM: Float = guardian.map {
+                TeamCourtMetres.distance(sourceDx: hoop.footX - $0.x, sourceDy: hoop.footY - $0.y)
+            } ?? 99
+            let guardGapM: Float = guardian.map { floorDistance(a: receiver, b: $0) } ?? 99
+            rimOpen = GiveAndGoRules.lobOpen(
+                rimFree: TeamDunkRules.isFree(rimContest01: rimContest01(attacker: receiver)),
+                guardToRimM: guardToRimM,
+                cutterToRimM: metresToHoop(actor: receiver),
+                guardGapM: guardGapM
+            )
+        }
+        return GiveAndGoRules.Receiver(
+            openM: openM,
+            laneSafety: (laneM / Self.GIVE_AND_GO_SAFE_LANE_M).coerceIn(0, 1),
+            speedMps: khypot(vx, vz),
+            cuttingToRim: cutting,
+            rimOpen: rimOpen
+        )
+    }
+
+    /** The holder's own shot by the existing computer rules: a free finish at the rim, or a jumper it may settle for. */
+    func holderOwnShot(handler: Actor, now: Int64) -> GiveAndGoRules.OwnShot {
+        if let caught = catchMoves[handler.id], now - caught.at <= Self.CATCH_SHOT_WINDOW_MS {
+            switch catchShotFor(handler: handler, move: caught.move) {
+            case .RIM: return GiveAndGoRules.OwnShot.RIM
+            case .NONE: break
+            default: return GiveAndGoRules.OwnShot.JUMPER
+            }
+        }
+        let distM = metresToHoop(actor: handler)
+        if distM < Self.AI_CLOSE_FINISH_M && TeamDunkRules.isFree(rimContest01: rimContest01(attacker: handler)) {
+            return GiveAndGoRules.OwnShot.RIM
+        }
+        let lineM = threeLineM(actor: handler)
+        let settle = AiShotPolicy.maySettleForJumper(
+            distanceM: distM, threeLineM: lineM, threePointRating: handler.profile.ratings.threePoint,
+            midRangeRating: handler.profile.ratings.midRange, open01: 1 - contest01(shooter: handler),
+            clockSecondsLeft: aiClockSecondsLeft())
+        let threshold: Float
+        if AiShotPolicy.isThree(distanceM: distM, threeLineM: lineM) {
+            threshold = 0.68
+        } else if distM > TeamCourtMetres.INSIDE_RANGE_M {
+            threshold = 0.63
+        } else {
+            threshold = 0.59
+        }
+        return settle && aiShotQuality(actor: handler) >= threshold ? GiveAndGoRules.OwnShot.JUMPER
+            : GiveAndGoRules.OwnShot.NONE
+    }
+
+    func holderShoots(handler: Actor, now: Int64) {
+        if maybeCatchAndShoot(handler: handler, now: now, force: true) { return }
+        if metresToHoop(actor: handler) < Self.AI_CLOSE_FINISH_M {
+            startAiShot(actor: handler, percent: aiRimFinishPercent(handler: handler), closeFinish: true,
+                        reason: "giveAndGo")
+        } else {
             startAiShot(actor: handler, percent: (aiShotQuality(actor: handler) * 100).toInt().coerceIn(15, 94),
-                        reason: "teammate")
+                        reason: "giveAndGo")
+        }
+    }
+
+    /** Keep the ball: attack the rim when the guard leaves room, otherwise dribble at a spot and wait. */
+    func holderWaits(handler: Actor, me: Actor, heldMs: Int64) {
+        let guardian = primaryDefenderFor(offense: handler) ?? nearestDefender(actor: handler, maxSource: 1000)
+        let gapM: Float = guardian.map { floorDistance(a: handler, b: $0) } ?? 9
+        if heldMs >= 900 && metresToHoop(actor: handler) > Self.AI_CLOSE_FINISH_M &&
+            (gapM >= 2.2 || driveAdvantage(attacker: handler, defender: guardian) > 0.08) {
+            let hoop = attackingHoop(team: handler.team)
+            let target = applyTeammateSpacing(actor: handler,
+                                              target: APointF(hoop.footX, hoop.footY + towardCenterSign(hoop: hoop) * 40))
+            moveAiToward(actor: handler, tx: target.x, ty: target.y, speedScale: 0.78)
             return
         }
         // Kotlin `offBallSpacingTarget(handler, me)`: the ball holder spaces itself around the person.
@@ -3525,8 +3884,11 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         let errLen = khypot(errX, errZ).coerceAtLeast(0.001)
         errX /= errLen
         errZ /= errLen
-        let landX = to.x + TeamCourtMetres.sourceX(metresDx: errX * aimErrorM)
-        let landY = to.y + TeamCourtMetres.sourceY(metresDz: errZ * aimErrorM)
+        // A computer teammate's pass to the person on the run leads them (half their run during the flight), so it
+        // reaches the hands whether they keep running or stop.
+        let (leadX, leadY) = personPassLead(from: from, to: to, now: now)
+        let landX = to.x + leadX + TeamCourtMetres.sourceX(metresDx: errX * aimErrorM)
+        let landY = to.y + leadY + TeamCourtMetres.sourceY(metresDz: errZ * aimErrorM)
 
         let gatherStart = heldBallSourceFor(actor: from)
         let gatherWorldStart = gpuWorld.actorSocket(actor: worldActor(actor: from),
@@ -3560,12 +3922,13 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                     pointZM: TeamCourtMetres.metresZ(sourceDy: d.y - from.y), endXM: endXM, endZM: endZM)
                 let c = TeamPassRules.interceptionChance(defenderSkill01: interceptionChance(actor: d), laneM: lane,
                                                          aimErrorM: aimErrorM, passing01: passing01,
-                                                         levelScale: defenseFor(defender: d).interceptionScale)
+                                                         levelScale: defenseFor(defender: d).interceptionScale) *
+                    TeamDefenseLevels.stealScale(defenderIsComputer: !d.controlled, ballIsComputers: !from.controlled)
                 if c > interceptChance { interceptChance = c; interceptor = d }
             }
         }
         let intercepted = interceptor != nil && random.nextFloat() < interceptChance
-        let offLine = aimErrorM > 0.05
+        let offLine = aimErrorM > 0.05 || leadX != 0 || leadY != 0
         passReceiverRuns = !intercepted && aimErrorM > 0.25 && !to.controlled
         passReactAt = now + 110 + TeamPassRules.RECEIVER_REACT_MS
         if passReceiverRuns {
@@ -3603,6 +3966,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 passReceiverRuns = false
                 let keepPasser = passKeepsPasser && to.team == Team.HUMAN && from.controlled
                 passKeepsPasser = false
+                // Between two computer teammates during a give and go, the person keeps their own player
+                // (GiveAndGoRules.PERSON_KEEPS_OWN_PLAYER; false = control jumps to whoever catches it).
+                let botToBot = from.team == Team.HUMAN && !from.controlled && !to.controlled
+                let keepControl = keepPasser || (botToBot && GiveAndGoRules.PERSON_KEEPS_OWN_PLAYER)
                 if intercepted, let catcher = catcher {
                     passReceiverId = nil
                     giveBall(actor: catcher)
@@ -3610,7 +3977,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                                        team: catcher.team)
                     return
                 }
-                let missM = TeamCourtMetres.distance(sourceDx: to.x - landX, sourceDy: to.y - landY)
+                let rawMissM = TeamCourtMetres.distance(sourceDx: to.x - landX, sourceDy: to.y - landY)
+                // The person steps to a computer teammate's pass that arrives a little off their hands.
+                let missM = to.controlled && !from.controlled ? GiveAndGoRules.personMissM(missM: rawMissM) : rawMissM
                 let catchChance = TeamPassRules.catchChance(missM: missM, catching01: catching01(actor: to))
                 let caught = random.nextFloat() < catchChance
                 // Kotlin `landX !in MIN..MAX || landY !in MIN..MAX`.
@@ -3622,8 +3991,13 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                         "caught=\(caught) outOfBounds=\(outOfBounds)"
                 )
                 if caught {
-                    giveBall(actor: to, switchControl: !keepPasser)
-                    if keepPasser { ALog.i("TRIPLE_ALLEY", "passAndCut person keeps \(from.id); \(to.id) holds the ball") }
+                    giveBall(actor: to, switchControl: !keepControl)
+                    if keepPasser {
+                        giveAndGoSince = gameTime()
+                        ALog.i("TRIPLE_GIVEGO", "caught person keeps \(from.id); \(to.id) holds the ball")
+                    } else if botToBot {
+                        ALog.i("TRIPLE_GIVEGO", "botPass from=\(from.id) to=\(to.id) personKeeps=\(keepControl)")
+                    }
                     if humanPass { practiceEvent(skill: BasketballSkill.PASS) }
                     passReceiverId = nil
                     // Pass-and-cut creates an actual return lane; it is not an automatic basket.
@@ -3634,7 +4008,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                         to.returnPassUntil = from.cutUntil + 700
                         ALog.i("TRIPLE_PLAY", "giveAndGo cutter=\(from.id) receiver=\(to.id)")
                     }
-                    if to.team == Team.HUMAN && !keepPasser { setControlled(id: to.id) }
+                    if to.team == Team.HUMAN && !keepControl { setControlled(id: to.id) }
                 } else {
                     passReceiverId = nil
                     // Past or off the receiver's hands: the ball goes on along the pass into the rebound physics,
@@ -3649,6 +4023,26 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 }
             })
         })
+    }
+
+    /** Lead of a computer teammate's pass to the running person, in source units (0 for every other pass). */
+    func personPassLead(from: Actor, to: Actor, now: Int64) -> (first: Float, second: Float) {
+        if !to.controlled || from.controlled || to.team != Team.HUMAN { return (first: 0, second: 0) }
+        let (vx, vz) = to.trail.velocity(now: now)
+        let dx = to.x - from.x
+        let dy = to.y - from.y
+        // The pass's gather and flight (passBall's own timing).
+        let flightMsF: Float = 110 + (245 + ksqrt(dx * dx + dy * dy) * 0.21).coerceIn(245, 430)
+        let flightS: Float = flightMsF / 1000
+        var lx: Float = vx * flightS * Self.PERSON_PASS_LEAD_SHARE
+        var lz: Float = vz * flightS * Self.PERSON_PASS_LEAD_SHARE
+        let len = khypot(lx, lz)
+        if len < 0.05 { return (first: 0, second: 0) }
+        if len > Self.PERSON_PASS_MAX_LEAD_M {
+            lx *= Self.PERSON_PASS_MAX_LEAD_M / len
+            lz *= Self.PERSON_PASS_MAX_LEAD_M / len
+        }
+        return (first: TeamCourtMetres.sourceX(metresDx: lx), second: TeamCourtMetres.sourceY(metresDz: lz))
     }
 
     func commandScreen(screener: Actor, ballHandler: Actor) {
@@ -3697,10 +4091,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         if actor.team == Team.HUMAN {
             let handler = currentBallHandler()
             let me = actors.first(where: { $0.id == activeHumanActorId })
-            // Off the ball (pass and cut): a tap on the teammate who holds the ball asks for it back.
+            // Off the ball (give and go): a tap on the teammate who holds the ball asks for it back at once.
             if possession == Team.HUMAN, let handler = handler, handler.id == actor.id && !handler.controlled &&
                 handler.team == Team.HUMAN, let me = me, !me.hasBall && me.shot == nil && handler.shot == nil {
-                ALog.i("TRIPLE_ALLEY", "person asks \(handler.id) for the ball")
+                ALog.i("TRIPLE_GIVEGO", "person asks \(handler.id) for the ball")
                 passBall(from: handler, to: me)
                 return
             }
@@ -4204,6 +4598,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             startAiShot(actor: handler, percent: aiRimFinishPercent(handler: handler), closeFinish: true, reason: "dunk")
             return
         }
+        // Caught after an off-ball move: the shot that fits where the player went (TeamOffBallRules.catchShot).
+        if maybeCatchAndShoot(handler: handler, now: now) { return }
+        // Caught open and in range: a good shooter may take it now, early in the clock (OpenShotRules).
+        if maybeOpenCatchJumper(handler: handler, now: now) { return }
         let passSkill = passingSkillProxy(actor: handler)
         let baseDriveEdge = driveAdvantage(attacker: handler, defender: defender)
         let screenedBonus: Float = (defender.map { $0.screenedUntil > now } == true) ? 0.22 : 0
@@ -4263,33 +4661,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             }
         }
         let pressured = defenderDistance < 128
-        let screenedDefender = defender.map { $0.screenedUntil > now } == true
 
-        // If the ball-handler has been stationary under pressure, actively call for one screen.
-        // Earlier versions left this entirely to a low-probability off-ball RNG branch, so many
-        // possessions never developed beyond a stationary dribble.
-        if handlerAge >= Self.TEAM_SCREEN_REQUEST_HOLD_MS &&
-            (pressured || distHoop > 275 || ownShotQuality < 0.58) &&
-            !screenedDefender &&
-            !actors.contains(where: {
-                $0.team == handler.team &&
-                    $0.id != handler.id &&
-                    $0.screenTargetId == handler.id
-            }) {
-            let screener = mates
-                .filter { now >= $0.screenCooldownUntil && $0.cutUntil <= now }
-                .kMaxBy { mate -> Float in
-                    var score: Float = mate.profile.ratings.strength.toFloat() * 0.42
-                    score = score + mate.profile.ratings.height.toFloat() * 0.24
-                    score = score + mate.profile.ratings.offense.toFloat() * 0.22
-                    score = score + mate.profile.ratings.inside.toFloat() * 0.12
-                    return score
-                }
-            if let screener = screener, handlerAge >= Self.TEAM_FORCE_SCREEN_HOLD_MS || random.nextFloat() < 0.68 {
-                screener.screenTargetId = handler.id
-                screener.actionLockUntil = now + 1050
-            }
-        }
+        // Screens for the ball come from the off-ball decisions (TeamOffBallRules, owner 2026-12-02: the computer
+        // team's players without the ball move like the person's teammates), not from an extra call here.
 
         /*
          * Continuous possession flow. EVERY receiver gets the same clock from giveBall(), so a wing
@@ -4363,9 +4737,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             insidePower > 0.48
         if openCloseFinish &&
             (recentRebound || possessionAge >= Self.TEAM_MIN_FAST_FINISH_MS || handlerAge >= 900) {
-            let finishRaw: Float = 63 + insidePower * 29 + (1 - contest01(shooter: handler)) * 9
-            let chance = finishRaw.toInt().coerceIn(48, 96)
-            startAiShot(actor: handler, percent: chance, closeFinish: true, reason: "rim")
+            startAiShot(actor: handler, percent: aiRimFinishPercent(handler: handler), closeFinish: true, reason: "rim")
             return
         }
 
@@ -4516,21 +4888,28 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     /** A computer shot: the same steps, jump and drift as the player's, released at the top by itself. */
     func startAiShot(actor: Actor, percent: Int, closeFinish: Bool = false, reason: String) {
         let plan = planShot(actor: actor, now: gameTime(), closeFinish: closeFinish)
+        let rimFinish = plan.finish == TeamShotPlanner.Finish.DUNK || plan.finish == TeamShotPlanner.Finish.LAYUP
+        // A finish at the rim: the free rim chance, then the shared contest rule (RimFinishRules).
+        let base = rimFinish ? aiRimFinishPercent(handler: actor) : percent
         let raw: Int
         switch plan.finish {
-        case .DUNK: raw = percent + 6
-        case .FADEAWAY: raw = percent - 6
-        case .DRIFT: raw = percent - 4
-        default: raw = percent
+        case .DUNK: raw = base + 6
+        case .FADEAWAY: raw = base - 6
+        case .DRIFT: raw = base - 4
+        default: raw = base
         }
-        let adjusted = raw.coerceIn(5, 96)
+        let free = raw.coerceIn(5, 96)
+        let adjusted = rimFinish
+            ? contestedRimPercent(finisher: actor, freePercent: free.toFloat()).toInt().coerceIn(5, 96) : free
         let distM = metresToHoop(actor: actor)
         let lineM = threeLineM(actor: actor)
         let gameClockText = gameClockLeftSeconds.map { fmt2(value: $0) } ?? "null"
+        let rimContestText = rimFinish ? fmt2(value: rimFinishContest01(finisher: actor)) : "-"
         ALog.i(
             "TRIPLE_AI_SHOT",
             "actor=\(actor.id) team=\(actor.team.name) reason=\(reason) finish=\(plan.finish.name) " +
-                "contest=\(fmt2(value: contest01(shooter: actor))) distM=\(fmt2(value: distM)) " +
+                "contest=\(fmt2(value: contest01(shooter: actor))) " +
+                "rimContest=\(rimContestText) free=\(free) distM=\(fmt2(value: distM)) " +
                 "lineM=\(fmt2(value: lineM)) beyondLineM=\(fmt2(value: distM - lineM)) percent=\(adjusted) " +
                 "shotClock=\(fmt2(value: shotClockLeftMs.toFloat() / 1000)) gameClock=\(gameClockText)"
         )

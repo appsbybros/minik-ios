@@ -1,11 +1,14 @@
 import Foundation
 
-// Port of view/BasketballSpriteCompletion.kt (Android 2ba5512; 4b3a52a: Rooza's raised-arm and Coach's release
-// heights), statement by statement (spec 07 §3.2, §4.1.1,
+// Port of view/BasketballSpriteCompletion.kt (Android fea74ed; 4b3a52a: Rooza's raised-arm and Coach's release
+// heights; 091a554: picture heights, round 3), statement by statement (spec 07 §3.2, §4.1.1,
 // §4.1.2, §6.3.1). The 24-pose tables are transcribed literally (same order, same Float literals); `frame()` computes
 // the socket as `w * x`, `h * y` in Float at run time like Kotlin.
 
-/** Generated bindings; source/crops/pivots are in art/basketball-20261006/manifest.json. */
+/**
+ * Generated bindings; source/crops/pivots are in art/basketball-20261006/manifest.json. The last number is the drawn
+ * height in dp; some were set from measurements of the drawn body on 2026-12-02 (see TripleShotCharacterVisualCatalog).
+ */
 enum BasketballSpriteCompletion {
     private static func frame(res: ADrawableRes, w: Float, h: Float, x: Float, y: Float, height: Float) -> CharacterSpriteFrame {
         return CharacterSpriteFrame(resId: res, anchorX01: 0.5, anchorY01: 1, ballSourceX: w * x, ballSourceY: h * y,
@@ -45,10 +48,10 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_buddy_23_08, w: 197, h: 223, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_buddy_23_09, w: 168, h: 223, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_buddy_23_10, w: 166, h: 226, x: 0.51, y: 0.58, height: 177),
-            frame(res: R.drawable.basket_buddy_23_11, w: 146, h: 231, x: 0.83, y: 0.45, height: 177),
+            frame(res: R.drawable.basket_buddy_23_11, w: 146, h: 231, x: 0.83, y: 0.45, height: 195),
             frame(res: R.drawable.basket_buddy_23_12, w: 144, h: 253, x: 0.5, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_buddy_23_13, w: 133, h: 253, x: 0.5, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_buddy_23_14, w: 161, h: 252, x: 0.69, y: 0.055, height: 237),
+            frame(res: R.drawable.basket_buddy_23_13, w: 133, h: 253, x: 0.5, y: 0.055, height: 211),
+            frame(res: R.drawable.basket_buddy_23_14, w: 161, h: 252, x: 0.69, y: 0.055, height: 211),
             frame(res: R.drawable.basket_buddy_23_15, w: 141, h: 244, x: 0.28, y: 0.035, height: 225),
             frame(res: R.drawable.basket_buddy_23_16, w: 165, h: 244, x: 0.68, y: 0.035, height: 225),
             frame(res: R.drawable.basket_buddy_23_17, w: 159, h: 252, x: 0.68, y: 0.035, height: 225),
@@ -62,7 +65,7 @@ enum BasketballSpriteCompletion {
         packs["ace_23"] = pack(id: "ace_23", f: [
             frame(res: R.drawable.basket_ace_23_00, w: 153, h: 259, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_ace_23_01, w: 140, h: 260, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_ace_23_02, w: 77, h: 261, x: 0.74, y: 0.55, height: 200),
+            frame(res: R.drawable.basket_ace_23_02, w: 77, h: 261, x: 0.74, y: 0.55, height: 215),
             frame(res: R.drawable.basket_ace_23_03, w: 121, h: 263, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_ace_23_04, w: 119, h: 263, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_ace_23_05, w: 126, h: 262, x: 0.74, y: 0.55, height: 200),
@@ -72,10 +75,10 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_ace_23_09, w: 171, h: 222, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_ace_23_10, w: 166, h: 223, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_ace_23_11, w: 132, h: 229, x: 0.83, y: 0.45, height: 177),
-            frame(res: R.drawable.basket_ace_23_12, w: 153, h: 259, x: 0.5, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_ace_23_13, w: 138, h: 258, x: 0.5, y: 0.055, height: 237),
+            frame(res: R.drawable.basket_ace_23_12, w: 153, h: 259, x: 0.5, y: 0.055, height: 200),
+            frame(res: R.drawable.basket_ace_23_13, w: 138, h: 258, x: 0.5, y: 0.055, height: 202),
             frame(res: R.drawable.basket_ace_23_14, w: 97, h: 262, x: 0.69, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_ace_23_15, w: 128, h: 248, x: 0.28, y: 0.035, height: 225),
+            frame(res: R.drawable.basket_ace_23_15, w: 128, h: 248, x: 0.28, y: 0.035, height: 198),
             frame(res: R.drawable.basket_ace_23_16, w: 127, h: 253, x: 0.68, y: 0.035, height: 225),
             frame(res: R.drawable.basket_ace_23_17, w: 122, h: 269, x: 0.68, y: 0.035, height: 225),
             frame(res: R.drawable.basket_ace_23_18, w: 198, h: 202, x: 0.68, y: 0.035, height: 168),
@@ -100,16 +103,16 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_rooza_11, w: 161, h: 234, x: 0.83, y: 0.45, height: 177),
             frame(res: R.drawable.basket_rooza_12, w: 130, h: 249, x: 0.5, y: 0.055, height: 204.3),
             frame(res: R.drawable.basket_rooza_13, w: 124, h: 249, x: 0.5, y: 0.055, height: 205.7),
-            frame(res: R.drawable.basket_rooza_14, w: 118, h: 250, x: 0.69, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_rooza_15, w: 140, h: 247, x: 0.28, y: 0.035, height: 225),
-            frame(res: R.drawable.basket_rooza_16, w: 125, h: 244, x: 0.68, y: 0.035, height: 225),
-            frame(res: R.drawable.basket_rooza_17, w: 147, h: 240, x: 0.68, y: 0.035, height: 225),
+            frame(res: R.drawable.basket_rooza_14, w: 118, h: 250, x: 0.69, y: 0.055, height: 208),
+            frame(res: R.drawable.basket_rooza_15, w: 140, h: 247, x: 0.28, y: 0.035, height: 192),
+            frame(res: R.drawable.basket_rooza_16, w: 125, h: 244, x: 0.68, y: 0.035, height: 202),
+            frame(res: R.drawable.basket_rooza_17, w: 147, h: 240, x: 0.68, y: 0.035, height: 196),
             frame(res: R.drawable.basket_rooza_18, w: 195, h: 205, x: 0.68, y: 0.035, height: 168),
             frame(res: R.drawable.basket_rooza_19, w: 186, h: 207, x: 0.68, y: 0.035, height: 168),
             frame(res: R.drawable.basket_rooza_20, w: 189, h: 212, x: 0.68, y: 0.035, height: 168),
-            frame(res: R.drawable.basket_rooza_21, w: 141, h: 236, x: 0.28, y: 0.035, height: 215),
+            frame(res: R.drawable.basket_rooza_21, w: 141, h: 236, x: 0.28, y: 0.035, height: 195),
             frame(res: R.drawable.basket_rooza_22, w: 129, h: 248, x: 0.68, y: 0.035, height: 215),
-            frame(res: R.drawable.basket_rooza_23, w: 139, h: 234, x: 0.68, y: 0.035, height: 215)
+            frame(res: R.drawable.basket_rooza_23, w: 139, h: 234, x: 0.68, y: 0.035, height: 193)
         ])
         packs["unicorn_32"] = pack(id: "unicorn_32", f: [
             frame(res: R.drawable.basket_unicorn_32_00, w: 185, h: 249, x: 0.74, y: 0.55, height: 200),
@@ -119,14 +122,14 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_unicorn_32_04, w: 169, h: 251, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_unicorn_32_05, w: 165, h: 250, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_unicorn_32_06, w: 164, h: 241, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_unicorn_32_07, w: 210, h: 227, x: 0.74, y: 0.55, height: 200),
+            frame(res: R.drawable.basket_unicorn_32_07, w: 210, h: 227, x: 0.74, y: 0.55, height: 177),
             frame(res: R.drawable.basket_unicorn_32_08, w: 198, h: 227, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_unicorn_32_09, w: 197, h: 228, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_unicorn_32_10, w: 209, h: 231, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_unicorn_32_11, w: 185, h: 232, x: 0.83, y: 0.45, height: 177),
-            frame(res: R.drawable.basket_unicorn_32_12, w: 171, h: 252, x: 0.5, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_unicorn_32_13, w: 159, h: 253, x: 0.5, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_unicorn_32_14, w: 129, h: 256, x: 0.69, y: 0.055, height: 237),
+            frame(res: R.drawable.basket_unicorn_32_12, w: 171, h: 252, x: 0.5, y: 0.055, height: 205),
+            frame(res: R.drawable.basket_unicorn_32_13, w: 159, h: 253, x: 0.5, y: 0.055, height: 207),
+            frame(res: R.drawable.basket_unicorn_32_14, w: 129, h: 256, x: 0.69, y: 0.055, height: 211),
             frame(res: R.drawable.basket_unicorn_32_15, w: 158, h: 238, x: 0.28, y: 0.035, height: 225),
             frame(res: R.drawable.basket_unicorn_32_16, w: 156, h: 277, x: 0.68, y: 0.035, height: 225),
             frame(res: R.drawable.basket_unicorn_32_17, w: 152, h: 262, x: 0.68, y: 0.035, height: 225),
@@ -161,7 +164,7 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_kyra_20, w: 238, h: 185, x: 0.68, y: 0.035, height: 168),
             frame(res: R.drawable.basket_kyra_21, w: 149, h: 254, x: 0.28, y: 0.035, height: 215),
             frame(res: R.drawable.basket_kyra_22, w: 133, h: 245, x: 0.68, y: 0.035, height: 215),
-            frame(res: R.drawable.basket_kyra_23, w: 167, h: 238, x: 0.68, y: 0.035, height: 215)
+            frame(res: R.drawable.basket_kyra_23, w: 167, h: 238, x: 0.68, y: 0.035, height: 189)
         ])
         packs["bob"] = pack(id: "bob", f: [
             frame(res: R.drawable.basket_bob_00, w: 105, h: 238, x: 0.74, y: 0.55, height: 176.0),
@@ -171,13 +174,13 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_bob_04, w: 98, h: 235, x: 0.74, y: 0.55, height: 176.0),
             frame(res: R.drawable.basket_bob_05, w: 106, h: 239, x: 0.74, y: 0.55, height: 176.0),
             frame(res: R.drawable.basket_bob_06, w: 108, h: 229, x: 0.74, y: 0.55, height: 176.0),
-            frame(res: R.drawable.basket_bob_07, w: 193, h: 225, x: 0.74, y: 0.55, height: 176.0),
-            frame(res: R.drawable.basket_bob_08, w: 191, h: 220, x: 0.74, y: 0.55, height: 176.0),
+            frame(res: R.drawable.basket_bob_07, w: 193, h: 225, x: 0.74, y: 0.55, height: 156),
+            frame(res: R.drawable.basket_bob_08, w: 191, h: 220, x: 0.74, y: 0.55, height: 157),
             frame(res: R.drawable.basket_bob_09, w: 150, h: 216, x: 0.51, y: 0.58, height: 155.76),
             frame(res: R.drawable.basket_bob_10, w: 146, h: 221, x: 0.51, y: 0.58, height: 155.76),
             frame(res: R.drawable.basket_bob_11, w: 138, h: 218, x: 0.83, y: 0.45, height: 155.76),
-            frame(res: R.drawable.basket_bob_12, w: 105, h: 258, x: 0.5, y: 0.055, height: 208.56),
-            frame(res: R.drawable.basket_bob_13, w: 107, h: 258, x: 0.5, y: 0.055, height: 208.56),
+            frame(res: R.drawable.basket_bob_12, w: 105, h: 258, x: 0.5, y: 0.055, height: 182),
+            frame(res: R.drawable.basket_bob_13, w: 107, h: 258, x: 0.5, y: 0.055, height: 180),
             frame(res: R.drawable.basket_bob_14, w: 87, h: 260, x: 0.69, y: 0.055, height: 208.56),
             frame(res: R.drawable.basket_bob_15, w: 122, h: 260, x: 0.28, y: 0.035, height: 198.0),
             frame(res: R.drawable.basket_bob_16, w: 129, h: 256, x: 0.68, y: 0.035, height: 198.0),
@@ -187,7 +190,7 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_bob_20, w: 193, h: 192, x: 0.68, y: 0.035, height: 147.84),
             frame(res: R.drawable.basket_bob_21, w: 146, h: 237, x: 0.28, y: 0.035, height: 189.2),
             frame(res: R.drawable.basket_bob_22, w: 129, h: 239, x: 0.68, y: 0.035, height: 189.2),
-            frame(res: R.drawable.basket_bob_23, w: 113, h: 244, x: 0.68, y: 0.035, height: 189.2)
+            frame(res: R.drawable.basket_bob_23, w: 113, h: 244, x: 0.68, y: 0.035, height: 198)
         ])
         packs["woman_dark"] = pack(id: "woman_dark", f: [
             frame(res: R.drawable.basket_woman_dark_00, w: 160, h: 271, x: 0.74, y: 0.55, height: 200),
@@ -197,8 +200,8 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_woman_dark_04, w: 102, h: 269, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_woman_dark_05, w: 102, h: 270, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_woman_dark_06, w: 106, h: 243, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_woman_dark_07, w: 178, h: 239, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_woman_dark_08, w: 176, h: 234, x: 0.74, y: 0.55, height: 200),
+            frame(res: R.drawable.basket_woman_dark_07, w: 178, h: 239, x: 0.74, y: 0.55, height: 180),
+            frame(res: R.drawable.basket_woman_dark_08, w: 176, h: 234, x: 0.74, y: 0.55, height: 182),
             frame(res: R.drawable.basket_woman_dark_09, w: 128, h: 222, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_woman_dark_10, w: 133, h: 224, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_woman_dark_11, w: 123, h: 233, x: 0.83, y: 0.45, height: 177),
@@ -223,8 +226,8 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_nova_04, w: 91, h: 263, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_nova_05, w: 90, h: 262, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_nova_06, w: 100, h: 246, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_nova_07, w: 175, h: 237, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_nova_08, w: 209, h: 241, x: 0.74, y: 0.55, height: 200),
+            frame(res: R.drawable.basket_nova_07, w: 175, h: 237, x: 0.74, y: 0.55, height: 180),
+            frame(res: R.drawable.basket_nova_08, w: 209, h: 241, x: 0.74, y: 0.55, height: 181),
             frame(res: R.drawable.basket_nova_09, w: 174, h: 215, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_nova_10, w: 178, h: 220, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_nova_11, w: 119, h: 225, x: 0.83, y: 0.45, height: 177),
@@ -249,15 +252,15 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_coach_67_04, w: 126, h: 261, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_coach_67_05, w: 132, h: 254, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_coach_67_06, w: 129, h: 239, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_coach_67_07, w: 208, h: 233, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_coach_67_08, w: 205, h: 233, x: 0.74, y: 0.55, height: 200),
+            frame(res: R.drawable.basket_coach_67_07, w: 208, h: 233, x: 0.74, y: 0.55, height: 177),
+            frame(res: R.drawable.basket_coach_67_08, w: 205, h: 233, x: 0.74, y: 0.55, height: 182),
             frame(res: R.drawable.basket_coach_67_09, w: 179, h: 218, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_coach_67_10, w: 194, h: 220, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_coach_67_11, w: 140, h: 241, x: 0.83, y: 0.45, height: 177),
             frame(res: R.drawable.basket_coach_67_12, w: 171, h: 267, x: 0.5, y: 0.055, height: 237),
             frame(res: R.drawable.basket_coach_67_13, w: 164, h: 267, x: 0.5, y: 0.055, height: 237),
             frame(res: R.drawable.basket_coach_67_14, w: 90, h: 276, x: 0.69, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_coach_67_15, w: 167, h: 239, x: 0.28, y: 0.035, height: 170.7),
+            frame(res: R.drawable.basket_coach_67_15, w: 167, h: 239, x: 0.28, y: 0.035, height: 190),
             frame(res: R.drawable.basket_coach_67_16, w: 160, h: 250, x: 0.68, y: 0.035, height: 225),
             frame(res: R.drawable.basket_coach_67_17, w: 137, h: 280, x: 0.68, y: 0.035, height: 225),
             frame(res: R.drawable.basket_coach_67_18, w: 220, h: 207, x: 0.68, y: 0.035, height: 168),
@@ -301,8 +304,8 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_flare_04, w: 130, h: 248, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_flare_05, w: 125, h: 245, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_flare_06, w: 127, h: 235, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_flare_07, w: 216, h: 233, x: 0.74, y: 0.55, height: 200),
-            frame(res: R.drawable.basket_flare_08, w: 223, h: 228, x: 0.74, y: 0.55, height: 200),
+            frame(res: R.drawable.basket_flare_07, w: 216, h: 233, x: 0.74, y: 0.55, height: 174),
+            frame(res: R.drawable.basket_flare_08, w: 223, h: 228, x: 0.74, y: 0.55, height: 173),
             frame(res: R.drawable.basket_flare_09, w: 189, h: 223, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_flare_10, w: 185, h: 212, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_flare_11, w: 131, h: 230, x: 0.83, y: 0.45, height: 177),

@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/BasketballJourneyActivity.kt (Android 69f01a4), statement by statement (spec 25 sections 4.3,
+// Port of ui/BasketballJourneyActivity.kt (Android fea74ed), statement by statement (spec 25 sections 4.3,
 // 4.4, 6.2, 7.3, 8.1-8.11): the Daily Court Journey (brief, list, game, result pages) and the app's Settings page, every
 // view built in code as in Kotlin, the game page driving an embedded TripleShotTeamCourtView in practice mode.
 //
@@ -31,6 +31,8 @@ import Foundation
 //   press near a teammate passes with accuracy by distance, a tap on the ball runs to it for the steal, a tap on
 //   the cutter when "ALLEY-OOP" shows over them), and the alley-oop stage lets every teammate's cut go up for one
 //   (`practiceAlleyFocus`).
+// - fea74ed (90221c6): the ALLEY instruction also explains give and go (double-tap a teammate, cut to the basket,
+//   press to jump for the lob, tap again in the air to slam it).
 
 final class BasketballJourneyActivity: AActivity {
     // Kotlin: `getSharedPreferences(if (qa) "basketball_journey_qa" else "basketball_journey", 0)`.
@@ -202,7 +204,7 @@ final class BasketballJourneyActivity: AActivity {
         case .CROSSOVER: return tr(en: "With the ball, swipe left, right, left (or the reverse). The ball changes hands; stay in control of your movement.", hebrew: "כשהכדור אצלכם, החליקו שמאלה, ימינה, שמאלה — או להפך. הכדור מחליף ידיים ואתם ממשיכים לשלוט בתנועה.")
         case .BEHIND_BACK: return tr(en: "Make two left-right-left moves in quick succession. The second hand change goes behind your back. Move into the space you create.", hebrew: "בצעו פעמיים ברצף שמאלה–ימינה–שמאלה. בהחלפה השנייה הכדור עובר מאחורי הגב. נועו לשטח שהתפנה.")
         case .SPIN: return tr(en: "With the ball, draw a small circle on the court to spin. Near a guard, it may create space. A quick repeat improves your chance, but never guarantees escape.", hebrew: "כשהכדור אצלכם, ציירו עיגול קטן על המגרש כדי להסתובב. ליד שומר זה עשוי לפנות מקום. ניסיון נוסף מיד אחר כך משפר את הסיכוי, אך לא מבטיח הצלחה.")
-        case .ALLEY: return tr(en: "With the ball, wait for a teammate to cut to the basket. When “ALLEY-OOP ↑” appears over them, tap them at once: the lob must reach their hands at the top of the jump. Only a completed team finish counts.", hebrew: "כשהכדור אצלכם, חכו שחבר קבוצה ירוץ לסל. כשמעליו מופיע „אלי־אופ ↑”, הקישו עליו מיד: הלוב צריך להגיע לידיים בשיא הקפיצה. רק סיום קבוצתי מוצלח נספר.")
+        case .ALLEY: return tr(en: "With the ball, wait for a teammate to cut to the basket. When “ALLEY-OOP ↑” appears over them, tap them at once: the lob must reach their hands at the top of the jump. Or give and go: double-tap a teammate, cut to the basket and press to jump when the lob comes, then tap again in the air to slam it. Only a completed team finish counts.", hebrew: "כשהכדור אצלכם, חכו שחבר קבוצה ירוץ לסל. כשמעליו מופיע „אלי־אופ ↑”, הקישו עליו מיד: הלוב צריך להגיע לידיים בשיא הקפיצה. או תן ולך: הקישו פעמיים על חבר קבוצה, רוצו לסל ולחצו כדי לקפוץ כשהלוב מגיע, ואז הקישו שוב באוויר כדי להטביע. רק סיום קבוצתי מוצלח נספר.")
         }
     }
 

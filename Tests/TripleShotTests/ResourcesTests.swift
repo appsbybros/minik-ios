@@ -36,7 +36,11 @@ final class ResourcesTests: XCTestCase {
                        "בחרו מקום לזריקה ולחצו „אישור המיקום”.")
         // "?" is plain text for aapt2 (an attribute reference needs a name).
         XCTAssertEqual(AResources.text(R.string.minik_swish_tutorial_help_symbol, language: "he"), "?")
-        XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "he"), "")
+        // Android fea74ed (a73f418): the policy on miniklearn.com in the app's language; iOS opens its own iOS page.
+        XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "he"),
+                       "https://miniklearn.com/apps/basketball-shoot-and-learn/privacy.html?lang=he")
+        XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url_ios, language: "he"),
+                       "https://miniklearn.com/apps/basketball-shoot-and-learn/privacy-ios.html?lang=he")
         XCTAssertEqual(AResources.text(android.R.string.cancel, language: "he"), "ביטול")
     }
 
@@ -55,6 +59,7 @@ final class ResourcesTests: XCTestCase {
                        "Spin attempt — move into any space you create.")
         let howTo = AResources.text(R.string.minik_swish_team_intro_how_to, language: "en")
         // Android 69f01a4: passing near a teammate, the alley-oop call and pass-and-cut, and tap-to-steal.
+        // Android fea74ed (90221c6, 1da9deb): the double tap is give and go, with its own paragraph.
         XCTAssertEqual(howTo,
                        "Move: swipe the court.\nPass: tap a teammate, or near one (nearer to them than to the basket). The closer "
                        + "your tap is to the teammate, the more accurate the pass; a sloppy pass can be stolen or go out of "
@@ -65,9 +70,13 @@ final class ResourcesTests: XCTestCase {
                        + "moving sideways jumps that way.\n"
                        + "Alley-oop: when a teammate cuts to the basket and \u{201C}ALLEY-OOP \u{2191}\u{201D} appears over them, tap "
                        + "them at once: the lob must reach their hands at the top of the jump (too early, too late or a sloppy "
-                       + "tap and it misses). Or double-tap a teammate to pass and cut: you keep your own player; run to the "
-                       + "basket and press to jump at the rim; a teammate may lob it to you; tap again in the air to slam it. "
-                       + "Tap the teammate with the ball to get it back.\nScreen: hold a teammate.\n"
+                       + "tap and it misses).\n"
+                       + "Give and go: double-tap a teammate. The ball goes to them and you keep your own player. Cut to the "
+                       + "basket and your teammate lobs it to you: press to jump in time, then tap again in the air to slam it "
+                       + "(an alley-oop); otherwise you catch it near the basket. Or run to a free spot (a corner, a wing, the "
+                       + "free-throw line) and the ball comes back to you there. If you are closely guarded, your teammate keeps "
+                       + "dribbling, takes a good shot or, in 3v3, passes to the third teammate. Tap the teammate with the ball "
+                       + "to get it back at once.\nScreen: hold a teammate.\n"
                        + "Steal: on defense, tap the ball or the player holding it. Your player runs to the ball and reaches for "
                        + "it as soon as it is close enough (a swipe takes the control back). Against a shooter in the air the "
                        + "tap is a block. Tap a teammate to switch defender.\n"
@@ -75,7 +84,7 @@ final class ResourcesTests: XCTestCase {
                        + "Change hands: swipe left-right-left. Repeat quickly for a behind-the-back crossover.\n"
                        + "Spin: draw a small circle while dribbling. Quick repeats help, but a guard can still stay with you.\n"
                        + "A teammate comes to screen a close guard. Move around the screen; do not try to walk through the defender.")
-        XCTAssertEqual(howTo.filter { $0 == "\n" }.count, 9)
+        XCTAssertEqual(howTo.filter { $0 == "\n" }.count, 10)
         XCTAssertEqual(AResources.text(android.R.string.cancel, language: "en"), "Cancel")
     }
 
@@ -97,14 +106,21 @@ final class ResourcesTests: XCTestCase {
     }
 
     func testEnglishFallsBackToValuesPerResource() {
-        // translatable="false", only in values/: Android takes it from the default resources.
-        XCTAssertEqual(AResources.english.untranslated, ["minik_swish_privacy_policy_url"])
-        XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "en"), "")
+        // Android fea74ed (a73f418): the privacy policy links have their own English values, so no string falls back to
+        // values/ any more (before: minik_swish_privacy_policy_url, translatable="false", only in values/).
+        XCTAssertEqual(AResources.english.untranslated, [])
+        XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url, language: "en"),
+                       "https://miniklearn.com/apps/basketball-shoot-and-learn/privacy.html?lang=en")
+        XCTAssertEqual(AResources.text(R.string.minik_swish_privacy_policy_url_ios, language: "en"),
+                       "https://miniklearn.com/apps/basketball-shoot-and-learn/privacy-ios.html?lang=en")
         // Android 2ba5512: + the five My progress game-type labels, the offline / no-answer messages and "Try again";
         // - minik_swish_court_missing_art_hint. Android 8720cf8: + the four online problem messages
-        // (minik_swish_online_*) and minik_swish_character_picker_pending_hint.
-        XCTAssertEqual(AResources.hebrew.strings.count, 568)
-        XCTAssertEqual(AResources.english.strings.count, 568)
+        // (minik_swish_online_*) and minik_swish_character_picker_pending_hint. Android fea74ed: + the 1-on-1 steal and
+        // ball-back messages (minik_swish_one_on_one_ball_back_bot / _you, minik_swish_one_on_one_stolen_by_bot_male /
+        // _female / _neutral), minik_swish_team_give_and_go and minik_swish_privacy_policy_url_ios;
+        // - minik_swish_team_pass_and_cut.
+        XCTAssertEqual(AResources.hebrew.strings.count, 574)
+        XCTAssertEqual(AResources.english.strings.count, 574)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -519,7 +535,7 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "8720cf8")
+        XCTAssertEqual(android["commit"] as? String, "fea74ed")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
         // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures.

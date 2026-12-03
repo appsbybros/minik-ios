@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of game/ReboundPhysics.kt (Android 69f01a4; new in a3f8ec2, tuned by 7dcf388), statement by statement.
+// Port of game/ReboundPhysics.kt (Android fea74ed; new in a3f8ec2, tuned by 7dcf388; 1dd9986: the pole stands behind
+// the end line, POLE_BEHIND_RIM 2.6 m), statement by statement.
 // - Kotlin `object ReboundPhysics` -> an enum with static members. `data class Vec3 / Basket / Contact` -> Hashable
 //   structs (Basket's body properties are derived from its two constructor properties, so the synthesized equality is
 //   the data-class equality); `class Ball / Path / MissPlan` -> final classes. Kotlin `private` members stay private
@@ -56,7 +57,11 @@ enum ReboundPhysics {
     static let BOARD_HALF_WIDTH: Float = 1.305
     static let BOARD_BOTTOM: Float = 3.04
     static let BOARD_TOP: Float = 4.60
-    static let POLE_BEHIND_RIM: Float = 1.65
+    /**
+     * The pole stands behind the end line (owner 2026-12-03: "the pole and padding behind the end line"): the team
+     * end line is 1.63 m behind the middle of the ring (TeamCourtFloor), and the 1.2 m deep base starts 0.37 m behind it.
+     */
+    static let POLE_BEHIND_RIM: Float = 2.6
     static let POLE_HALF_WIDTH: Float = 0.17
     static let POLE_TOP: Float = 3.75
     static let BASE_HALF_WIDTH: Float = 0.475

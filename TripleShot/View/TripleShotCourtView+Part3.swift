@@ -1,11 +1,16 @@
 import Foundation
 
-// Port of view/TripleShotCourtView.kt (Android 8720cf8, unchanged here since 2ba5512), lines 5771-8390 (5767-8386 at
+// Port of view/TripleShotCourtView.kt (Android fea74ed), lines 5807-8431 (5771-8390 at 8720cf8, 5767-8386 at
 // 2ba5512, 5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
 // the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's). 2ba5512 (856864a): getting the shared ball
 // starts that player's bounce in the hand (humanBallSinceMs / botBallSinceMs), the 1-on-1 idle dribble keeps its hand
 // and a person standing with a live 1-on-1 dribble shows a stationary dribble. 69f01a4 (a3f8ec2) adds playShotContactSounds (Kotlin 7448-7465,
-// before triggerRimShake): the rim, glass and net sounds of a shot simulated in screen pixels. Part 3 of the split class
+// before triggerRimShake): the rim, glass and net sounds of a shot simulated in screen pixels. fea74ed (33e7e87): the
+// net kick (triggerNetKick / currentNetKickOffset, NET_KICK_SECONDS) is replaced by game/NetReaction
+// (triggerNetReaction, triggerMadeNetReaction, triggerNetBrush, NET_FORWARD_MPS) and the world snapshot carries the
+// net's pose; 58296b9: the standing reach is PlayerSize.WORLD_SCALE bigger; 6a25958: the dunk's ball tops out
+// DunkPath.HAND_ABOVE_RIM_M over the rim; 524804f: ONE_ON_ONE_STEAL_LOOSE_CLAIM_DELAY_SECONDS is gone (StealKnock).
+// Part 3 of the split class
 // (DESIGN 2.9/2.10; spec 10-court3). Statement by statement, Kotlin names and member order kept.
 //
 // - Only methods, computed members and the companion object live here; every stored property (including
@@ -369,7 +374,7 @@ extension TripleShotCourtView {
             markers: markers,
             guides: guides,
             rimShake: currentRimShakeOffset() / density * 0.012,
-            netSway: currentNetKickOffset().x / density * 0.012
+            nets: [netReaction.pose(nowNanos: ASystem.nanoTime())]
         ))
     }
 
@@ -1886,36 +1891,39 @@ extension TripleShotCourtView {
         )
     }
 
-    func triggerNetKick(
-        impactSpeed: Float,
-        directionHint: Float
+    /**
+     * Starts the net's reaction. [ballSpeedMps]: the ball's speed (m/s) when it dropped in or touched the net.
+     * [sidewaysMps]: its sideways speed on the screen (positive = right). The shot travels away from the camera,
+     * so the net swings back toward the board first, and to the side the ball was moving.
+     */
+    func triggerNetReaction(
+        kind: NetReaction.Kind,
+        ballSpeedMps: Float,
+        sidewaysMps: Float
     ) {
-        netKickStartedAtNanos = ASystem.nanoTime()
-        netKickAmplitudePx =
-            (impactSpeed / 420 * dp(8))
-                .coerceIn(dp(2.2), dp(12))
-        if directionHint > 0.5 {
-            netKickDirection = 1
-        } else if directionHint < -0.5 {
-            netKickDirection = -1
-        } else {
-            netKickDirection = 1
-        }
+        let strength: Float =
+            kind == NetReaction.Kind.DUNK ? 1
+            : NetReaction.strength01(ballSpeedMps: ballSpeedMps)
+        netReaction.trigger(kind: kind, nowNanos: ASystem.nanoTime(), strength01: strength, dirX: sidewaysMps,
+                            dirZ: -Self.NET_FORWARD_MPS)
     }
 
-    /// Damped sway in px; only `.x` is exported to the snapshot.
-    func currentNetKickOffset() -> APointF {
-        if netKickStartedAtNanos == 0 { return APointF(0, 0) }
+    /** A made shot's net reaction: off the rim or the board it also shakes; clean, it is a swish. */
+    func triggerMadeNetReaction(state: TripleShotPhysics.ShotState, geometry: TripleShotPhysics.Geometry) {
+        let metresPerPx = TeamShotPlanner.GRAVITY / geometry.gravityPxPerSec2.coerceAtLeast(1)
+        let kind: NetReaction.Kind =
+            state.rimHits > 0 || state.backboardHits > 0 ? NetReaction.Kind.RIM_IN
+            : NetReaction.Kind.SWISH
+        triggerNetReaction(kind: kind, ballSpeedMps: khypot(state.vx, state.vy) * metresPerPx, sidewaysMps: state.vx * metresPerPx)
+    }
 
-        let age =
-            ((ASystem.nanoTime() &- netKickStartedAtNanos).toDouble() / 1_000_000_000.0).toFloat()
-
-        if age >= Self.NET_KICK_SECONDS { return APointF(0, 0) }
-
-        let decay = kexp(-age * 5.3)
-        return APointF(
-            ksin(age * 24) * netKickAmplitudePx * 0.80 * decay * netKickDirection,
-            ksin(age * 15).coerceAtLeast(0) * netKickAmplitudePx * decay
+    /** A ball that touches the net without scoring makes it twitch, in the direction it hit. */
+    func triggerNetBrush(impactSpeedPx: Float, directionHint: Float, geometry: TripleShotPhysics.Geometry) {
+        let metresPerPx = TeamShotPlanner.GRAVITY / geometry.gravityPxPerSec2.coerceAtLeast(1)
+        triggerNetReaction(
+            kind: NetReaction.Kind.BRUSH,
+            ballSpeedMps: impactSpeedPx * metresPerPx,
+            sidewaysMps: directionHint >= 0 ? 1 : -1
         )
     }
 
@@ -2502,12 +2510,13 @@ extension TripleShotCourtView {
     /** Jump shot about 0.5 m and layup about 0.55 m high at Jumping 50 (x 27 dp x 0.012 m/dp). */
     static let ONE_ON_ONE_JUMPER_LIFT_MULTIPLIER: Float = 1.6
     static let ONE_ON_ONE_LAYUP_LIFT_MULTIPLIER: Float = 1.7
-    static let ONE_ON_ONE_STANDING_REACH_M: Float = 2.75
+    static let ONE_ON_ONE_STANDING_REACH_M: Float = 2.75 * PlayerSize.WORLD_SCALE
     static let ONE_ON_ONE_DUNK_BLOCK_REACH_M: Float = 0.75
     static let ONE_ON_ONE_DUNK_MAX_BEHIND_RIM_M: Float = 0.45
     static let ONE_ON_ONE_DUNK_MAX_AIR_TRAVEL_M: Float = 2.6
     static let ONE_ON_ONE_DUNK_CARRY_M: Float = 0.25
-    static let ONE_ON_ONE_DUNK_HAND_OVER_RIM_M: Float = 0.12
+    /** The ball's centre above the rim at the top of a dunk: the whole ball over the rim (game/DunkPath). */
+    static let ONE_ON_ONE_DUNK_HAND_OVER_RIM_M: Float = DunkPath.HAND_ABOVE_RIM_M
     static let ONE_ON_ONE_DUNK_MIN_LIFT_M: Float = 0.55
     static let ONE_ON_ONE_DUNK_MAX_LIFT_M: Float = 1.25
     /** Share of the dunk's air time the pushed ball takes to drop through the net. */
@@ -2594,7 +2603,6 @@ extension TripleShotCourtView {
     static let ONE_ON_ONE_GROUND_PICKUP_CENTER_ABOVE_FEET_DP: Float = 12
     static let ONE_ON_ONE_GROUND_PICKUP_MIN_AGE_SECONDS: Float = 0.12
     static let ONE_ON_ONE_REBOUND_CLAIM_MIN_AGE_SECONDS: Float = 0.18
-    static let ONE_ON_ONE_STEAL_LOOSE_CLAIM_DELAY_SECONDS: Float = 0.28
     static let ONE_ON_ONE_BOT_REBOUND_REACTION_SECONDS: Float = 0.16          // (unused)
     static let ONE_ON_ONE_REBOUND_HAND_HEIGHT_DP: Float = 86
     static let ONE_ON_ONE_REBOUND_JUMP_REACH_DP: Float = 58
@@ -2791,7 +2799,8 @@ extension TripleShotCourtView {
     static let MIN_VISIBLE_NET_IMPACT: Float = 32                               // view px/s
 
     static let RIM_SHAKE_SECONDS: Float = 0.48
-    static let NET_KICK_SECONDS: Float = 0.62
+    /** A shot drops into the basket moving away from the camera at about this speed (m/s), for the net's swing. */
+    static let NET_FORWARD_MPS: Float = 1.5
 }
 
 // MARK: - Kotlin positional call forms
@@ -2890,8 +2899,16 @@ extension TripleShotCourtView {
         triggerRimShake(impactSpeed: impactSpeed)
     }
 
-    func triggerNetKick(_ impactSpeed: Float, _ directionHint: Float) {
-        triggerNetKick(impactSpeed: impactSpeed, directionHint: directionHint)
+    func triggerNetReaction(_ kind: NetReaction.Kind, _ ballSpeedMps: Float, _ sidewaysMps: Float) {
+        triggerNetReaction(kind: kind, ballSpeedMps: ballSpeedMps, sidewaysMps: sidewaysMps)
+    }
+
+    func triggerMadeNetReaction(_ state: TripleShotPhysics.ShotState, _ geometry: TripleShotPhysics.Geometry) {
+        triggerMadeNetReaction(state: state, geometry: geometry)
+    }
+
+    func triggerNetBrush(_ impactSpeedPx: Float, _ directionHint: Float, _ geometry: TripleShotPhysics.Geometry) {
+        triggerNetBrush(impactSpeedPx: impactSpeedPx, directionHint: directionHint, geometry: geometry)
     }
 
     func dampOneOnOneShotImpact(_ state: TripleShotPhysics.ShotState, _ result: TripleShotPhysics.StepResult,

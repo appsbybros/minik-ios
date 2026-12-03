@@ -1,7 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 8720cf8), part 2 of 2: lines 1634-3359 (1634-3358 at 2ba5512)
-// (spec 16-one2). Android 8720cf8 (36bb507): a pull-back that is not a finite number is no pull-back
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android fea74ed), part 2 of 2: lines 1634-3389 (1634-3359 at 8720cf8,
+// 1634-3358 at 2ba5512) (spec 16-one2). Android fea74ed (524804f, 780d8e7): a ball knocked out of a dribble is a steal,
+// not a rebound (TripleShotCourtView.oneOnOneLastLooseBallStealerHuman picks the steal / ball-back messages);
+// fa940d5: after a basket the possession question card opens once the net has finished moving
+// (TripleShotCourtView.netSettleRemainingMs). Android 8720cf8 (36bb507): a pull-back that is not a finite number is no pull-back
 // (DeviceTilt.finiteOr in onPullBackChanged), and onMovementChanged ignores a tilt that is not a finite number.
 //
 // An extension of the class declared in TripleShotOneOnOneFragment.swift (DESIGN 2.9 / 2.10): methods, the static
@@ -12,7 +15,7 @@ import Foundation
 // search, shot), the possession-question race, bidi and gendered-string helpers, HUD and score flashes, the end of
 // the match (winner, rematch, exit), the rating helpers and the companion object.
 //
-// Not ported: `applyHumanShootingRating` (L3149-3179, no caller: spec 16 sections 1.1 / 9.4).
+// Not ported: `applyHumanShootingRating` (L3180-3210 at fea74ed, no caller: spec 16 sections 1.1 / 9.4).
 // Android 2ba5512: player names in status, feedback and result lines go through bidiSafeName; the possession question
 // and its answers are whole (WholeText at questionPromptSp / questionAnswerSp), each new question starts the card's
 // oneOnOneQuestionScroll at the top (QuestionScroll), and QaTapLog logs answer taps in DEBUG builds.
@@ -58,8 +61,18 @@ extension TripleShotOneOnOneFragment {
             aiming = false
             shotInProgress = false
             sensor.prepareForMovement()
-            ALog.i("TRIPLE_PLAY", "humanPossession rebound")
-            statusText.setText(res: R.string.minik_swish_one_on_one_rebound_you)
+            // A ball knocked out of a dribble is a steal, not a rebound.
+            switch courtView.oneOnOneLastLooseBallStealerHuman() {
+            case nil:
+                ALog.i("TRIPLE_PLAY", "humanPossession rebound")
+                statusText.setText(res: R.string.minik_swish_one_on_one_rebound_you)
+            case .some(true):
+                ALog.i("TRIPLE_PLAY", "humanPossession steal")
+                statusText.setText(res: R.string.minik_swish_one_on_one_steal_success)
+            case .some(false):
+                ALog.i("TRIPLE_PLAY", "humanPossession recovered")
+                statusText.setText(res: R.string.minik_swish_one_on_one_ball_back_you)
+            }
 
         case .BOT:
             humanDribblePickedUp = false
@@ -74,14 +87,26 @@ extension TripleShotOneOnOneFragment {
             aiming = false
             shotInProgress = false
             sensor.prepareForMovement()
-            statusText.text = getString(
-                genderedBotString(
+            let botStatus: AStringRes
+            switch courtView.oneOnOneLastLooseBallStealerHuman() {
+            case nil:
+                botStatus = genderedBotString(
                     maleRes: R.string.minik_swish_one_on_one_rebound_bot_male,
                     femaleRes: R.string.minik_swish_one_on_one_rebound_bot_female,
                     neutralRes: R.string.minik_swish_one_on_one_rebound_bot_neutral
-                ),
-                bidiSafeName(raw: botProfile.displayName)
-            )
+                )
+            case .some(false):
+                botStatus = genderedBotString(
+                    maleRes: R.string.minik_swish_one_on_one_stolen_by_bot_male,
+                    femaleRes: R.string.minik_swish_one_on_one_stolen_by_bot_female,
+                    neutralRes: R.string.minik_swish_one_on_one_stolen_by_bot_neutral
+                )
+            case .some(true):
+                botStatus = R.string.minik_swish_one_on_one_ball_back_bot
+            }
+            // Kotlin prints a Boolean? as true / false / null.
+            ALog.i("TRIPLE_PLAY", "botPossession loose stealerHuman=\(courtView.oneOnOneLastLooseBallStealerHuman().map { String($0) } ?? "null")")
+            statusText.text = getString(botStatus, bidiSafeName(raw: botProfile.displayName))
             // A real rebound continues from the place where it was caught; do not reset.
             scheduleBotPossession(alreadyHasBall: true, resetCheck: false)
 
@@ -874,9 +899,20 @@ extension TripleShotOneOnOneFragment {
         possessionQuestionActive = true
         possessionQuestionRound += 1
         questionTitle.text = reasonText
-        questionCard.visibility = AView.VISIBLE
-        showNextPossessionQuestion()
         updateHud()
+        // After a basket the card waits until the net has finished moving (owner, 2026-12-03: it opened 0.4 s after
+        // the score and hid the net); play is already stopped and the score message shows meanwhile.
+        let round = possessionQuestionRound
+        // Kotlin `val open = Runnable { ... }` (`open` is a Swift keyword, so the local is named openCard).
+        let openCard = ARunnable { [weak self] in
+            guard let self else { return }
+            if !isAdded || ended || !possessionQuestionActive || round != possessionQuestionRound { return }
+            questionCard.visibility = AView.VISIBLE
+            showNextPossessionQuestion()
+            updateHud()
+        }
+        let netWaitMs = courtView.netSettleRemainingMs()
+        if netWaitMs > 0 { handler.postDelayed(openCard, netWaitMs) } else { openCard.run() }
     }
 
     func currentPossessionQuestion() -> TripleShotQuestion? {

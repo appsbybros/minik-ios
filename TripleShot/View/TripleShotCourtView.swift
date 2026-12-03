@@ -1,9 +1,13 @@
 import Foundation
 import UIKit
 
-// Port of view/TripleShotCourtView.kt (TripleShotGame 8720cf8; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
-// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-2778 at 8720cf8 (1-2774 at 2ba5512, 1-2751 at
-// 69f01a4, 1-2745 at 8cbb29e) (spec 08-court1).
+// Port of view/TripleShotCourtView.kt (TripleShotGame fea74ed; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
+// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-2770 at fea74ed (1-2778 at 8720cf8, 1-2774 at
+// 2ba5512, 1-2751 at 69f01a4, 1-2745 at 8cbb29e) (spec 08-court1).
+// fea74ed (33e7e87, fa940d5): the net reacts to every basket through game/NetReaction (`netReaction`, a swish, a make
+// off the rim, a dunk or a brush; part 3 triggerNetReaction / triggerMadeNetReaction / triggerNetBrush) instead of the
+// old screen-pixel net kick, and `netSettleRemainingMs()` tells the fragments when the net has stopped moving.
+// 524804f: `oneOnOneLooseBallStealerHuman` remembers who knocked the loose ball out of the dribble (game/StealKnock).
 // 8720cf8 (36bb507): a tilt or an aim that is not a finite number is no tilt (DeviceTilt.finiteOr in
 // moveHorseHumanByDevice, setFineAim and setPullBack), and moveHumanFreeBy never moves the player to a position that
 // is not a number (it returns for a non-finite dx / dy or bounded move).
@@ -544,9 +548,12 @@ final class TripleShotCourtView: TripleShotWorldHostView {
     // Small visual feedback when the ball physically touches the rim / net.
     var rimShakeStartedAtNanos: Int64 = 0
     var rimShakeAmplitudePx: Float = 0
-    var netKickStartedAtNanos: Int64 = 0
-    var netKickAmplitudePx: Float = 0
-    var netKickDirection: Float = 1
+    /** The basket's net reaction (game/NetReaction): drag and swing for a basket, a shake off the rim, a hard pull
+     * for a dunk, a twitch when the ball only brushes the net. */
+    let netReaction = NetReactionClock()
+
+    /** Milliseconds until the last basket's net has stopped moving (game/NetReaction); 0 when the net is still. */
+    func netSettleRemainingMs() -> Int64 { return netReaction.basketRemainingMs(nowNanos: ASystem.nanoTime()) }
 
     let ballResIds: [ADrawableRes] = [
         R.drawable.basketball,
@@ -712,6 +719,8 @@ final class TripleShotCourtView: TripleShotWorldHostView {
     var oneOnOneLooseBallAgeSeconds: Float = 0
     var oneOnOneLooseBallClaimDelaySeconds: Float = TripleShotCourtView.ONE_ON_ONE_REBOUND_CLAIM_MIN_AGE_SECONDS
     var oneOnOneLooseBallLastOwnerHuman: Bool? = nil
+    /** Who knocked the current (or last) loose ball out of the dribble: true the person, false the bot, null no steal. */
+    var oneOnOneLooseBallStealerHuman: Bool? = nil
     var oneOnOneLooseBallGravityPxPerSec2: Float = 0
     var oneOnOneHumanLastMoveNanos: Int64 = 0
 
@@ -769,19 +778,13 @@ final class TripleShotCourtView: TripleShotWorldHostView {
                 // a subtle net twitch; a real make below receives the full visual kick.
                 let visualImpact: Float = state.made ? result.netImpactSpeed : result.netImpactSpeed * 0.22
                 if visualImpact >= Self.MIN_VISIBLE_NET_IMPACT * 0.55 {
-                    triggerNetKick(
-                        impactSpeed: visualImpact,
-                        directionHint: state.x - geometry.hoopCenterX
-                    )
+                    triggerNetBrush(impactSpeedPx: visualImpact, directionHint: state.x - geometry.hoopCenterX, geometry: geometry)
                 }
             }
 
             if result.madeNow || relaxedMadeNow {
                 shotMadeAtSeconds = state.elapsedSeconds
-                triggerNetKick(
-                    impactSpeed: kmax(abs(state.vy) * 0.42, Self.MIN_VISIBLE_NET_IMPACT),
-                    directionHint: state.vx
-                )
+                triggerMadeNetReaction(state: state, geometry: geometry)
             }
 
             remaining -= step
@@ -855,19 +858,13 @@ final class TripleShotCourtView: TripleShotWorldHostView {
             if result.netImpactSpeed >= Self.MIN_VISIBLE_NET_IMPACT {
                 let visualImpact: Float = state.made ? result.netImpactSpeed : result.netImpactSpeed * 0.22
                 if visualImpact >= Self.MIN_VISIBLE_NET_IMPACT * 0.55 {
-                    triggerNetKick(
-                        impactSpeed: visualImpact,
-                        directionHint: state.x - geometry.hoopCenterX
-                    )
+                    triggerNetBrush(impactSpeedPx: visualImpact, directionHint: state.x - geometry.hoopCenterX, geometry: geometry)
                 }
             }
 
             if result.madeNow || relaxedMadeNow {
                 botShotMadeAtSeconds = state.elapsedSeconds
-                triggerNetKick(
-                    impactSpeed: kmax(abs(state.vy) * 0.42, Self.MIN_VISIBLE_NET_IMPACT),
-                    directionHint: state.vx
-                )
+                triggerMadeNetReaction(state: state, geometry: geometry)
             }
 
             remaining -= step
@@ -970,14 +967,12 @@ final class TripleShotCourtView: TripleShotWorldHostView {
                 }
                 playShotContactSounds(result: result, geometry: geometry, relaxedMadeNow: false)
                 if result.netImpactSpeed >= Self.MIN_VISIBLE_NET_IMPACT {
-                    triggerNetKick(impactSpeed: result.netImpactSpeed, directionHint: state.x - geometry.hoopCenterX)
+                    triggerNetBrush(impactSpeedPx: result.netImpactSpeed, directionHint: state.x - geometry.hoopCenterX,
+                                    geometry: geometry)
                 }
                 if result.madeNow {
                     remote.madeAtSeconds = state.elapsedSeconds
-                    triggerNetKick(
-                        impactSpeed: kmax(abs(state.vy) * 0.42, Self.MIN_VISIBLE_NET_IMPACT),
-                        directionHint: state.vx
-                    )
+                    triggerMadeNetReaction(state: state, geometry: geometry)
                 }
                 remaining -= step
             }
@@ -2673,6 +2668,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         humanMovementHorizontalSign = 0
         removeCallbacks(oneOnOneDefenseHeartbeatRunnable)
         oneOnOneLooseBallLastOwnerHuman = nil
+        oneOnOneLooseBallStealerHuman = nil
         stopOneOnOneLooseBall()
 
         if !enabled {

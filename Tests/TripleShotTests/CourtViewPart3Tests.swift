@@ -594,41 +594,62 @@ final class CourtViewPart3Tests: XCTestCase {
 
     // MARK: - rim / net feedback
 
-    func testRimShakeAndNetKickAmplitudesMatchKotlin() {
+    func testRimShakeAmplitudesMatchKotlin() {
         let view = probe()
         guard let density = environmentDensity(view) else { return }
         for row in G.rimShakeAmplitudes where row.density == density {
             view.triggerRimShake(impactSpeed: fl(row.impact))
             assertBits(view.rimShakeAmplitudePx, row.bits, "rim shake amplitude for \(fl(row.impact)) px/s")
         }
-        for row in G.netKicks where row.density == density {
-            view.triggerNetKick(impactSpeed: fl(row.impact), directionHint: fl(row.hint))
-            assertBits(view.netKickAmplitudePx, row.amplitude, "net kick amplitude for \(fl(row.impact)) px/s")
-            assertBits(view.netKickDirection, row.direction, "net kick direction for hint \(fl(row.hint))")
-        }
     }
 
-    func testRimAndNetOffsetsDecayAndExpire() {
+    func testRimOffsetDecaysAndExpires() {
         let view = probe()
         view.rimShakeStartedAtNanos = 0
-        view.netKickStartedAtNanos = 0
         XCTAssertEqual(view.currentRimShakeOffset(), 0)
-        XCTAssertEqual(view.currentNetKickOffset(), APointF(0, 0))
         view.triggerRimShake(impactSpeed: 520)
-        view.triggerNetKick(impactSpeed: 420, directionHint: -1)
-        // Within the window the offsets are bounded by the amplitudes.
+        // Within the window the offset is bounded by the amplitude.
         XCTAssertLessThanOrEqual(abs(view.currentRimShakeOffset()), view.rimShakeAmplitudePx)
-        XCTAssertLessThanOrEqual(abs(view.currentNetKickOffset().x), view.netKickAmplitudePx)
         // 0.1 s after the start: Kotlin's formula, evaluated at the age the view measures (time moves on in between).
         view.rimShakeStartedAtNanos = ASystem.nanoTime() &- 100_000_000
         let rim = view.currentRimShakeOffset()
         let rimAt100ms = ksin(0.1 * 47) * kexp(-0.1 * 7.5) * view.rimShakeAmplitudePx
         XCTAssertEqual(rim, rimAt100ms, accuracy: abs(view.rimShakeAmplitudePx) * 0.05)
-        // Expired: 0.48 s (rim) and 0.62 s (net).
+        // Expired: 0.48 s.
         view.rimShakeStartedAtNanos = ASystem.nanoTime() &- 480_000_000
         XCTAssertEqual(view.currentRimShakeOffset(), 0)
-        view.netKickStartedAtNanos = ASystem.nanoTime() &- 620_000_000
-        XCTAssertEqual(view.currentNetKickOffset(), APointF(0, 0))
+    }
+
+    /// Android fea74ed (33e7e87, fa940d5): the net reacts through game/NetReaction; a basket's reaction is not cut short
+    /// by a brush, and netSettleRemainingMs tells the fragments how long it still moves.
+    func testTheNetReactsToEveryBasketThroughNetReaction() {
+        let view = probe()
+        XCTAssertNil(view.netReaction.kind)
+        XCTAssertEqual(view.netSettleRemainingMs(), 0)
+        // A clean make is a swish, a make off the rim or the board shakes the net too.
+        view.triggerMadeNetReaction(state: shotState(x: 0, y: 0, vx: 120, vy: 900, made: true), geometry: g0)
+        XCTAssertEqual(view.netReaction.kind, NetReaction.Kind.SWISH)
+        let swishWait = view.netSettleRemainingMs()
+        XCTAssertTrue(swishWait > 0 && swishWait <= 1001, "swish wait \(swishWait) ms")
+        // A brush of the net right after a basket does not cut its reaction short.
+        view.triggerNetBrush(impactSpeedPx: 400, directionHint: -3, geometry: g0)
+        XCTAssertEqual(view.netReaction.kind, NetReaction.Kind.SWISH)
+        view.netReaction.clear()
+        view.triggerMadeNetReaction(state: shotState(x: 0, y: 0, vx: -60, vy: 700, made: true, rimHits: 1), geometry: g0)
+        XCTAssertEqual(view.netReaction.kind, NetReaction.Kind.RIM_IN)
+        view.netReaction.clear()
+        view.triggerMadeNetReaction(state: shotState(x: 0, y: 0, vx: 0, vy: 700, made: true, backboardHits: 1), geometry: g0)
+        XCTAssertEqual(view.netReaction.kind, NetReaction.Kind.RIM_IN)
+        // Only brushed: it twitches, and nothing waits for it.
+        view.netReaction.clear()
+        view.triggerNetBrush(impactSpeedPx: 400, directionHint: 2, geometry: g0)
+        XCTAssertEqual(view.netReaction.kind, NetReaction.Kind.BRUSH)
+        XCTAssertEqual(view.netSettleRemainingMs(), 0)
+        // A dunk pulls it hardest and longest.
+        view.triggerNetReaction(kind: NetReaction.Kind.DUNK, ballSpeedMps: 0, sidewaysMps: 1)
+        XCTAssertEqual(view.netReaction.kind, NetReaction.Kind.DUNK)
+        let dunkWait = view.netSettleRemainingMs()
+        XCTAssertTrue(dunkWait > 1001 && dunkWait <= 1251, "dunk wait \(dunkWait) ms")
     }
 
     // MARK: - 1v1 post-processing
@@ -2031,80 +2052,6 @@ private enum CourtPart3Golden {
         (3, 0x442F0000, 0x41622763),
         (3, 0x447A0000, 0x41840000),
         (3, 0x459C4000, 0x41840000),
-    ]
-    static let netKicks: [(density: Int, impact: UInt32, hint: UInt32, amplitude: UInt32, direction: UInt32)] = [
-        (2, 0x418CCCCD, 0xC0400000, 0x408CCCCD, 0xBF800000),
-        (2, 0x418CCCCD, 0xBF000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x418CCCCD, 0x00000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x418CCCCD, 0x3F000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x418CCCCD, 0x3F028F5C, 0x408CCCCD, 0x3F800000),
-        (2, 0x418CCCCD, 0x42200000, 0x408CCCCD, 0x3F800000),
-        (2, 0x42000000, 0xC0400000, 0x408CCCCD, 0xBF800000),
-        (2, 0x42000000, 0xBF000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x42000000, 0x00000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x42000000, 0x3F000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x42000000, 0x3F028F5C, 0x408CCCCD, 0x3F800000),
-        (2, 0x42000000, 0x42200000, 0x408CCCCD, 0x3F800000),
-        (2, 0x42C80000, 0xC0400000, 0x408CCCCD, 0xBF800000),
-        (2, 0x42C80000, 0xBF000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x42C80000, 0x00000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x42C80000, 0x3F000000, 0x408CCCCD, 0x3F800000),
-        (2, 0x42C80000, 0x3F028F5C, 0x408CCCCD, 0x3F800000),
-        (2, 0x42C80000, 0x42200000, 0x408CCCCD, 0x3F800000),
-        (2, 0x43D20000, 0xC0400000, 0x41800000, 0xBF800000),
-        (2, 0x43D20000, 0xBF000000, 0x41800000, 0x3F800000),
-        (2, 0x43D20000, 0x00000000, 0x41800000, 0x3F800000),
-        (2, 0x43D20000, 0x3F000000, 0x41800000, 0x3F800000),
-        (2, 0x43D20000, 0x3F028F5C, 0x41800000, 0x3F800000),
-        (2, 0x43D20000, 0x42200000, 0x41800000, 0x3F800000),
-        (2, 0x442F0000, 0xC0400000, 0x41C00000, 0xBF800000),
-        (2, 0x442F0000, 0xBF000000, 0x41C00000, 0x3F800000),
-        (2, 0x442F0000, 0x00000000, 0x41C00000, 0x3F800000),
-        (2, 0x442F0000, 0x3F000000, 0x41C00000, 0x3F800000),
-        (2, 0x442F0000, 0x3F028F5C, 0x41C00000, 0x3F800000),
-        (2, 0x442F0000, 0x42200000, 0x41C00000, 0x3F800000),
-        (2, 0x44FA0000, 0xC0400000, 0x41C00000, 0xBF800000),
-        (2, 0x44FA0000, 0xBF000000, 0x41C00000, 0x3F800000),
-        (2, 0x44FA0000, 0x00000000, 0x41C00000, 0x3F800000),
-        (2, 0x44FA0000, 0x3F000000, 0x41C00000, 0x3F800000),
-        (2, 0x44FA0000, 0x3F028F5C, 0x41C00000, 0x3F800000),
-        (2, 0x44FA0000, 0x42200000, 0x41C00000, 0x3F800000),
-        (3, 0x418CCCCD, 0xC0400000, 0x40D33334, 0xBF800000),
-        (3, 0x418CCCCD, 0xBF000000, 0x40D33334, 0x3F800000),
-        (3, 0x418CCCCD, 0x00000000, 0x40D33334, 0x3F800000),
-        (3, 0x418CCCCD, 0x3F000000, 0x40D33334, 0x3F800000),
-        (3, 0x418CCCCD, 0x3F028F5C, 0x40D33334, 0x3F800000),
-        (3, 0x418CCCCD, 0x42200000, 0x40D33334, 0x3F800000),
-        (3, 0x42000000, 0xC0400000, 0x40D33334, 0xBF800000),
-        (3, 0x42000000, 0xBF000000, 0x40D33334, 0x3F800000),
-        (3, 0x42000000, 0x00000000, 0x40D33334, 0x3F800000),
-        (3, 0x42000000, 0x3F000000, 0x40D33334, 0x3F800000),
-        (3, 0x42000000, 0x3F028F5C, 0x40D33334, 0x3F800000),
-        (3, 0x42000000, 0x42200000, 0x40D33334, 0x3F800000),
-        (3, 0x42C80000, 0xC0400000, 0x40D33334, 0xBF800000),
-        (3, 0x42C80000, 0xBF000000, 0x40D33334, 0x3F800000),
-        (3, 0x42C80000, 0x00000000, 0x40D33334, 0x3F800000),
-        (3, 0x42C80000, 0x3F000000, 0x40D33334, 0x3F800000),
-        (3, 0x42C80000, 0x3F028F5C, 0x40D33334, 0x3F800000),
-        (3, 0x42C80000, 0x42200000, 0x40D33334, 0x3F800000),
-        (3, 0x43D20000, 0xC0400000, 0x41C00000, 0xBF800000),
-        (3, 0x43D20000, 0xBF000000, 0x41C00000, 0x3F800000),
-        (3, 0x43D20000, 0x00000000, 0x41C00000, 0x3F800000),
-        (3, 0x43D20000, 0x3F000000, 0x41C00000, 0x3F800000),
-        (3, 0x43D20000, 0x3F028F5C, 0x41C00000, 0x3F800000),
-        (3, 0x43D20000, 0x42200000, 0x41C00000, 0x3F800000),
-        (3, 0x442F0000, 0xC0400000, 0x42100000, 0xBF800000),
-        (3, 0x442F0000, 0xBF000000, 0x42100000, 0x3F800000),
-        (3, 0x442F0000, 0x00000000, 0x42100000, 0x3F800000),
-        (3, 0x442F0000, 0x3F000000, 0x42100000, 0x3F800000),
-        (3, 0x442F0000, 0x3F028F5C, 0x42100000, 0x3F800000),
-        (3, 0x442F0000, 0x42200000, 0x42100000, 0x3F800000),
-        (3, 0x44FA0000, 0xC0400000, 0x42100000, 0xBF800000),
-        (3, 0x44FA0000, 0xBF000000, 0x42100000, 0x3F800000),
-        (3, 0x44FA0000, 0x00000000, 0x42100000, 0x3F800000),
-        (3, 0x44FA0000, 0x3F000000, 0x42100000, 0x3F800000),
-        (3, 0x44FA0000, 0x3F028F5C, 0x42100000, 0x3F800000),
-        (3, 0x44FA0000, 0x42200000, 0x42100000, 0x3F800000),
     ]
     static let relaxedMakes: [(x: UInt32, y: UInt32, vy: UInt32, px: UInt32, py: UInt32, maxH: UInt32, made: Bool, below: Bool, reject: Bool, result: Bool, madeAfter: Bool)] = [
         (0x443B8000, 0x43AC8000, 0x43960000, 0x443B0000, 0x43A78000, 0x43960000, false, false, false, true, true),

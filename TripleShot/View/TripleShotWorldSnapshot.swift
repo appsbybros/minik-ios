@@ -1,7 +1,8 @@
 import Foundation
 
-// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame 69f01a4; a3f8ec2 added teamSourceX / teamSourceY, the
-// inverse of `team`, for the rebound physics), statement by statement.
+// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame fea74ed; a3f8ec2 added teamSourceX / teamSourceY, the
+// inverse of `team`, for the rebound physics; 33e7e87 replaced `netSway` with `nets`, each basket's NetReaction pose),
+// statement by statement.
 // Spec 06 sections 3.1 and 7. Units are presentation metres (X right, Y up, Z toward the camera).
 // Kotlin data classes become structs with `var` properties (so `copy(x = ...)` can be written as a mutated copy).
 // Only `CourtPoint` is compared by value on Android (`hoopKey != scene.hoops` in the renderer), so it alone gets
@@ -124,7 +125,8 @@ struct TripleShotWorldSnapshot {
     var markers: [TripleShotWorldMarker]
     var guides: [CourtPoint]
     var rimShake: Float
-    var netSway: Float
+    /** Each basket's net shape (game/NetReaction), in the order of [hoops]; a missing entry is a net at rest. */
+    var nets: [NetReaction.Pose]
     var activeHoopIndex: Int
 
     init(
@@ -138,7 +140,7 @@ struct TripleShotWorldSnapshot {
         markers: [TripleShotWorldMarker] = [],
         guides: [CourtPoint] = [],
         rimShake: Float = 0,
-        netSway: Float = 0,
+        nets: [NetReaction.Pose] = [],
         activeHoopIndex: Int = 0
     ) {
         self.timeNanos = timeNanos
@@ -151,7 +153,7 @@ struct TripleShotWorldSnapshot {
         self.markers = markers
         self.guides = guides
         self.rimShake = rimShake
-        self.netSway = netSway
+        self.nets = nets
         self.activeHoopIndex = activeHoopIndex
     }
 }

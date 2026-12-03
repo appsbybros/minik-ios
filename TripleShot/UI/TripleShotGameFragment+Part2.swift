@@ -1,14 +1,17 @@
 import Foundation
 
-// Port of ui/TripleShotGameFragment.kt (Android 2ba5512), lines 1953-4142: part 2 of the split class
-// (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member order kept.
+// Port of ui/TripleShotGameFragment.kt (Android fea74ed), lines 1960-4170 (1953-4142 at 2ba5512 / 8720cf8): part 2
+// of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member order kept.
+// fea74ed (fa940d5, fea74ed): `afterNetSettles` runs the answer review of a made basket once the net has finished
+// moving (TripleShotCourtView.netSettleRemainingMs, game/NetReaction): the local HORSE resolution (the made-basket
+// celebration now starts at once) and the bot match's bot shot wait for it, like part 1's own shot and Live HORSE.
 //
 // - Only methods, the nested `TutorialStep` enum (Kotlin L62-68) and `LiveTurnEvent` enum (L75-87), the nested
-//   `TutorialFit` class (L2805, assigned to this part) and the companion object live here. Every stored property of
+//   `TutorialFit` class (L2818, assigned to this part) and the companion object live here. Every stored property of
 //   the Kotlin class is declared by part 1 (TripleShotGameFragment.swift).
 //   Kotlin `private` members are internal (split class). Companion constants are `static let` members, read as
 //   `TripleShotGameFragment.NAME` from instance code.
-// - `override fun onDestroyView()` (Kotlin L3998) is `onDestroyView_impl()`; part 1 declares the forwarding
+// - `override fun onDestroyView()` (Kotlin L4026) is `onDestroyView_impl()`; part 1 declares the forwarding
 //   `override` stub (DESIGN 2.10).
 // - Argument labels are the Kotlin parameter names (DESIGN 2.1).
 // - Closures kept by views, the Handler, the court, the bot or Firebase capture `self` weakly (Android's GC
@@ -398,47 +401,51 @@ extension TripleShotGameFragment {
             made: made
         )
 
-        restoreUiLayering()
-        shotInProgress = false
-        feedbackShowing = true
-        courtView.setShotGuidesVisible(visible: false)
-        showQuestionUi()
-        if let question = horseQuestion {
-            showHorseAnswerReview(
-                question: question,
-                actor: actor,
-                answerCorrect: answerCorrect
-            )
-        }
-
         if made { courtView.celebrateHorseBasket(human: actor == HorseGameEngine.Player.HUMAN, dance: answerCorrect) }
-        horseTurnMessage = horseResolutionShortText(resolution: resolution)
-        updateHud()
-
-        feedbackText.visibility = AView.VISIBLE
-        feedbackText.maxLines = Int(Int32.max)
-        feedbackText.layoutDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.LAYOUT_DIRECTION_RTL : AView.LAYOUT_DIRECTION_LTR
-        feedbackText.textDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR
-        feedbackText.gravity = AGravity.START | AGravity.CENTER_VERTICAL
-        feedbackText.textDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR
-        feedbackText.setText(
-            horseReadableAttemptFeedback(
-                actor: actor,
-                answerCorrect: answerCorrect,
-                made: made,
-                correctAnswerText: correctAnswerText,
-                resolution: resolution
-            ))
-
-        if resolution.state.isGameOver {
-            waitForTapToContinue { [weak self] in
-                self?.endHorseGame(winner: resolution.state.winner)
+        // The answer review opens over the basket: it waits until the net has finished moving (owner, 2026-12-03).
+        afterNetSettles(made: made) { [weak self] in
+            guard let self else { return }
+            restoreUiLayering()
+            shotInProgress = false
+            feedbackShowing = true
+            courtView.setShotGuidesVisible(visible: false)
+            showQuestionUi()
+            if let question = horseQuestion {
+                showHorseAnswerReview(
+                    question: question,
+                    actor: actor,
+                    answerCorrect: answerCorrect
+                )
             }
-            return
-        }
 
-        waitForTapToContinue { [weak self] in
-            self?.advanceHorseTurn()
+            horseTurnMessage = horseResolutionShortText(resolution: resolution)
+            updateHud()
+
+            feedbackText.visibility = AView.VISIBLE
+            feedbackText.maxLines = Int(Int32.max)
+            feedbackText.layoutDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.LAYOUT_DIRECTION_RTL : AView.LAYOUT_DIRECTION_LTR
+            feedbackText.textDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR
+            feedbackText.gravity = AGravity.START | AGravity.CENTER_VERTICAL
+            feedbackText.textDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR
+            feedbackText.setText(
+                horseReadableAttemptFeedback(
+                    actor: actor,
+                    answerCorrect: answerCorrect,
+                    made: made,
+                    correctAnswerText: correctAnswerText,
+                    resolution: resolution
+                ))
+
+            if resolution.state.isGameOver {
+                waitForTapToContinue { [weak self] in
+                    self?.endHorseGame(winner: resolution.state.winner)
+                }
+                return
+            }
+
+            waitForTapToContinue { [weak self] in
+                self?.advanceHorseTurn()
+            }
         }
     }
 
@@ -686,67 +693,71 @@ extension TripleShotGameFragment {
                     return
                 }
 
-                bot.recordShot(
-                    turn: turn,
-                    made: shotResult.outcome.made
-                )
-
-                let botState = bot.snapshot()
-                self.courtView.setBotHotHand(active: botState.shootingStreak >= 3)
-                self.restoreUiLayering()
-
-                self.botTurnCounter += 1
-                self.shotInProgress = false
-                self.feedbackShowing = true
-                self.showQuestionUi()
-                self.showAnswerReview(
-                    question: question,
-                    selectedIndex: turn.selectedAnswerIndex
-                )
-
-                let botName = self.currentBotDisplayName()
-                let correctAnswer =
-                    question.answers
-                        .kMaxBy { $0.qualityPercent }?
-                        .text ?? ""
-                let answerLine: String
-                if turn.answerQualityPercent == 100 {
-                    answerLine = self.getString(
-                        R.string.minik_swish_feedback_named_bot_answer_correct,
-                        botName
-                    )
-                } else if turn.answerQualityPercent > 0 {
-                    answerLine = self.getString(
-                        R.string.minik_swish_feedback_named_bot_answer_partial,
-                        botName,
-                        turn.answerQualityPercent
-                    )
-                } else {
-                    answerLine = self.getString(
-                        R.string.minik_swish_feedback_named_bot_answer_wrong,
-                        botName,
-                        correctAnswer
-                    )
-                }
-                let shotLine: String
-                if shotResult.outcome.made {
-                    shotLine = self.getString(R.string.minik_swish_feedback_named_bot_made, botName)
-                } else {
-                    shotLine = self.getString(R.string.minik_swish_feedback_named_bot_missed, botName)
-                }
-
-                self.feedbackText.visibility = AView.VISIBLE
-                self.feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
-                self.feedbackText.text =
-                    "\(answerLine)\n\(shotLine)\n\n\(self.tapToContinueHint())"
-
-                self.waitForTapToContinue { [weak self] in
+                // The answer review opens over the basket: it waits until the net has finished moving.
+                self.afterNetSettles(made: shotResult.outcome.made) { [weak self] in
                     guard let self else { return }
-                    if self.shouldEndNow() {
-                        self.endGame()
+                    bot.recordShot(
+                        turn: turn,
+                        made: shotResult.outcome.made
+                    )
+
+                    let botState = bot.snapshot()
+                    self.courtView.setBotHotHand(active: botState.shootingStreak >= 3)
+                    self.restoreUiLayering()
+
+                    self.botTurnCounter += 1
+                    self.shotInProgress = false
+                    self.feedbackShowing = true
+                    self.showQuestionUi()
+                    self.showAnswerReview(
+                        question: question,
+                        selectedIndex: turn.selectedAnswerIndex
+                    )
+
+                    let botName = self.currentBotDisplayName()
+                    let correctAnswer =
+                        question.answers
+                            .kMaxBy { $0.qualityPercent }?
+                            .text ?? ""
+                    let answerLine: String
+                    if turn.answerQualityPercent == 100 {
+                        answerLine = self.getString(
+                            R.string.minik_swish_feedback_named_bot_answer_correct,
+                            botName
+                        )
+                    } else if turn.answerQualityPercent > 0 {
+                        answerLine = self.getString(
+                            R.string.minik_swish_feedback_named_bot_answer_partial,
+                            botName,
+                            turn.answerQualityPercent
+                        )
                     } else {
-                        self.questionIndex += 1
-                        self.showQuestion()
+                        answerLine = self.getString(
+                            R.string.minik_swish_feedback_named_bot_answer_wrong,
+                            botName,
+                            correctAnswer
+                        )
+                    }
+                    let shotLine: String
+                    if shotResult.outcome.made {
+                        shotLine = self.getString(R.string.minik_swish_feedback_named_bot_made, botName)
+                    } else {
+                        shotLine = self.getString(R.string.minik_swish_feedback_named_bot_missed, botName)
+                    }
+
+                    self.feedbackText.visibility = AView.VISIBLE
+                    self.feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
+                    self.feedbackText.text =
+                        "\(answerLine)\n\(shotLine)\n\n\(self.tapToContinueHint())"
+
+                    self.waitForTapToContinue { [weak self] in
+                        guard let self else { return }
+                        if self.shouldEndNow() {
+                            self.endGame()
+                        } else {
+                            self.questionIndex += 1
+                            self.showQuestion()
+                        }
                     }
                 }
             }
@@ -1243,6 +1254,22 @@ extension TripleShotGameFragment {
         }
 
         feedbackTapOverlay = overlay
+    }
+
+    /**
+     * Runs [action] once a made basket's net has finished moving (game/NetReaction), so an answer review or question
+     * that opens over the basket never hides the ball going through (owner, 2026-12-03). A miss runs it at once.
+     */
+    func afterNetSettles(made: Bool, action: @escaping () -> Void) {
+        let waitMs: Int64 = made ? courtView.netSettleRemainingMs() : 0
+        if waitMs <= 0 {
+            action()
+            return
+        }
+        handler.postDelayed({ [weak self] in
+            guard let self else { return }
+            if isAdded && !ended { action() }
+        }, waitMs)
     }
 
     func waitForTapToContinue(action: @escaping () -> Void) {

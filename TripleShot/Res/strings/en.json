@@ -1,7 +1,7 @@
 {
  "language": "en",
  "source": "values-en, then values",
- "commit": "8720cf8",
+ "commit": "fea74ed",
  "strings": {
   "app_name": "Shoot & Learn",
   "daily_court_journey": "Daily court journey",
@@ -228,7 +228,7 @@
   "minik_swish_horse_you_win": "You beat %1$s at HORSE! 🏆",
   "minik_swish_horse_your_turn": "Your turn",
   "minik_swish_hud_shots": "Shots %1$d",
-  "minik_swish_info_privacy_body": "About the questions:\nSome questions, answers, and explanations were created or edited with AI assistance and then reviewed to the best of our ability. Errors may still occur. The content is not official material from a university, education authority, examination body, or employer, and should not replace an authoritative source when accuracy matters.\n\nPrivacy in the current version:\nFor game rooms and leaderboards, the app may store a player nickname, anonymous identifier, scores, streaks, and room state in Firebase. Raw motion-sensor readings are used to control the shot and are processed on-device; the current game code does not intentionally upload those raw readings to Firebase.",
+  "minik_swish_info_privacy_body": "About the questions:\nSome questions, answers, and explanations were created or edited with AI assistance and then reviewed to the best of our ability. Errors may still occur. The content is not official material from a university, education authority, examination body, or employer, and should not replace an authoritative source when accuracy matters.\n\nPrivacy:\nFor game rooms, leaderboards and My progress, the app stores an anonymous identifier, a player nickname, scores, streaks, room state and the questions you answered with your answers in Google's Firebase. Motion-sensor readings control the shot and are processed on the device. The app has no ads or purchases. The full details are in the privacy policy.",
   "minik_swish_info_privacy_button": "Information, sources & privacy",
   "minik_swish_info_privacy_title": "Information & privacy",
   "minik_swish_leaderboard_empty": "No scores yet",
@@ -254,6 +254,8 @@
   "minik_swish_no_players": "No players in the room",
   "minik_swish_one_on_one_again": "Play again",
   "minik_swish_one_on_one_aim_hint": "Aim. Raise then lower without releasing for a pump fake; drag JUMP sideways for a side-step.",
+  "minik_swish_one_on_one_ball_back_bot": "%1$s got the ball back.",
+  "minik_swish_one_on_one_ball_back_you": "You got the ball back!",
   "minik_swish_one_on_one_ball_up": "Ball in the air…",
   "minik_swish_one_on_one_block": "Block",
   "minik_swish_one_on_one_block_success": "BLOCK! The ball was deflected — chase it",
@@ -358,6 +360,9 @@
   "minik_swish_one_on_one_steal_miss": "You missed the ball — get closer and time it better.",
   "minik_swish_one_on_one_steal_reach": "Reaching… if the hand gets to the live ball, it will be knocked loose.",
   "minik_swish_one_on_one_steal_success": "Steal! Your ball.",
+  "minik_swish_one_on_one_stolen_by_bot_female": "%1$s stole the ball.",
+  "minik_swish_one_on_one_stolen_by_bot_male": "%1$s stole the ball.",
+  "minik_swish_one_on_one_stolen_by_bot_neutral": "%1$s stole the ball.",
   "minik_swish_one_on_one_you_win": "You win!",
   "minik_swish_one_on_one_your_ball": "Your ball — dribble freely. Press and hold to jump and shoot; let go at the top.",
   "minik_swish_online_offline": "No internet connection. Connect and try again.",
@@ -368,7 +373,8 @@
   "minik_swish_opponent_score_line": "%1$s • Score: %2$d",
   "minik_swish_opponent_streaks_line": "🧠 Knowledge streak: %1$d 🏀 Shooting streak: %2$d",
   "minik_swish_practice": "Free practice",
-  "minik_swish_privacy_policy_url": "",
+  "minik_swish_privacy_policy_url": "https://miniklearn.com/apps/basketball-shoot-and-learn/privacy.html?lang=en",
+  "minik_swish_privacy_policy_url_ios": "https://miniklearn.com/apps/basketball-shoot-and-learn/privacy-ios.html?lang=en",
   "minik_swish_progress_accuracy_format": "%1$d%% correct",
   "minik_swish_progress_all_time": "All time",
   "minik_swish_progress_answers_format": "%1$d answers",
@@ -437,10 +443,11 @@
   "minik_swish_team_boost": "Boost! +speed and jump for the next play",
   "minik_swish_team_defense_hint": "Drag to defend • tap ball = steal • tap teammate = switch",
   "minik_swish_team_exit": "Exit game",
+  "minik_swish_team_give_and_go": "Give and go: cut to the basket for a lob, or get open anywhere for the pass back",
   "minik_swish_team_home": "Home",
   "minik_swish_team_intro_guard": "Primary matchup: %1$s",
   "minik_swish_team_intro_guard_unknown": "Your matchup will be set when the opponent starts a possession",
-  "minik_swish_team_intro_how_to": "Move: swipe the court.\nPass: tap a teammate, or near one (nearer to them than to the basket). The closer your tap is to the teammate, the more accurate the pass; a sloppy pass can be stolen or go out of bounds.\nShoot: press and hold empty court (or put a second finger down while you run). Your player jumps at once; let go at the top of the jump. The chance shows when the ball leaves the hand; distance, the defender and your character's shooting decide it. Running at the basket, a tap is enough for a layup, or a dunk when you are free. Moving away jumps back (fadeaway); moving sideways jumps that way.\nAlley-oop: when a teammate cuts to the basket and “ALLEY-OOP ↑” appears over them, tap them at once: the lob must reach their hands at the top of the jump (too early, too late or a sloppy tap and it misses). Or double-tap a teammate to pass and cut: you keep your own player; run to the basket and press to jump at the rim; a teammate may lob it to you; tap again in the air to slam it. Tap the teammate with the ball to get it back.\nScreen: hold a teammate.\nSteal: on defense, tap the ball or the player holding it. Your player runs to the ball and reaches for it as soon as it is close enough (a swipe takes the control back). Against a shooter in the air the tap is a block. Tap a teammate to switch defender.\nShoot before the 24-second shot clock expires.\nChange hands: swipe left-right-left. Repeat quickly for a behind-the-back crossover.\nSpin: draw a small circle while dribbling. Quick repeats help, but a guard can still stay with you.\nA teammate comes to screen a close guard. Move around the screen; do not try to walk through the defender.",
+  "minik_swish_team_intro_how_to": "Move: swipe the court.\nPass: tap a teammate, or near one (nearer to them than to the basket). The closer your tap is to the teammate, the more accurate the pass; a sloppy pass can be stolen or go out of bounds.\nShoot: press and hold empty court (or put a second finger down while you run). Your player jumps at once; let go at the top of the jump. The chance shows when the ball leaves the hand; distance, the defender and your character's shooting decide it. Running at the basket, a tap is enough for a layup, or a dunk when you are free. Moving away jumps back (fadeaway); moving sideways jumps that way.\nAlley-oop: when a teammate cuts to the basket and “ALLEY-OOP ↑” appears over them, tap them at once: the lob must reach their hands at the top of the jump (too early, too late or a sloppy tap and it misses).\nGive and go: double-tap a teammate. The ball goes to them and you keep your own player. Cut to the basket and your teammate lobs it to you: press to jump in time, then tap again in the air to slam it (an alley-oop); otherwise you catch it near the basket. Or run to a free spot (a corner, a wing, the free-throw line) and the ball comes back to you there. If you are closely guarded, your teammate keeps dribbling, takes a good shot or, in 3v3, passes to the third teammate. Tap the teammate with the ball to get it back at once.\nScreen: hold a teammate.\nSteal: on defense, tap the ball or the player holding it. Your player runs to the ball and reaches for it as soon as it is close enough (a swipe takes the control back). Against a shooter in the air the tap is a block. Tap a teammate to switch defender.\nShoot before the 24-second shot clock expires.\nChange hands: swipe left-right-left. Repeat quickly for a behind-the-back crossover.\nSpin: draw a small circle while dribbling. Quick repeats help, but a guard can still stay with you.\nA teammate comes to screen a close guard. Move around the screen; do not try to walk through the defender.",
   "minik_swish_team_intro_role": "Your role: %1$s",
   "minik_swish_team_intro_start": "Start game",
   "minik_swish_team_intro_title": "Before you start",
@@ -448,8 +455,7 @@
   "minik_swish_team_match_title": "Team game",
   "minik_swish_team_opponent_steal_success": "Opponent steal • their ball",
   "minik_swish_team_opponents": "Opponents",
-  "minik_swish_team_pass_and_cut": "Pass and cut: run to the basket and press to jump for a lob",
-  "minik_swish_team_pass_hint": "Tap teammate = pass • hold = screen • double tap = alley‑oop",
+  "minik_swish_team_pass_hint": "Tap teammate = pass • hold = screen • double tap = give and go",
   "minik_swish_team_pass_intercepted": "Pass intercepted!",
   "minik_swish_team_pass_out": "Bad pass!",
   "minik_swish_team_pick_player": "Choose player",
@@ -579,7 +585,5 @@
   }
  },
  "arrays": {},
- "untranslated": [
-  "minik_swish_privacy_policy_url"
- ]
+ "untranslated": []
 }

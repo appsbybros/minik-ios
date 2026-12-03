@@ -1,7 +1,9 @@
 import Foundation
 
-// Port of game/OneOnOneCourtLines.kt (Android 2ba5512), statement by statement. 2ba5512 (1954eb9): the four magical
-// courts (skyforge_peaks, frostline, rain_break, midnight_arena) have their own measured tables.
+// Port of game/OneOnOneCourtLines.kt (Android fea74ed), statement by statement. 2ba5512 (1954eb9): the four magical
+// courts (skyforge_peaks, frostline, rain_break, midnight_arena) have their own measured tables. fea74ed (1dd9986):
+// those four and Phoenix Beach (SUNSET_PULSE) measured again after OneOnOneCourtFloor laid each picture's court
+// around the basket.
 // Kotlin `object OneOnOneCourtLines` -> an enum with static members (`private val` tables -> `private static let`).
 // Every function has the labelled form (the Kotlin parameter names) and the positional form. kotlin.math `hypot`
 // and `atan2` on Float are computed in Double like the JVM (`khypot`, `katan2`); `Math.toDegrees` is
@@ -35,10 +37,10 @@ enum OneOnOneCourtLines {
         6.62, 6.63, 6.61, 6.65, 6.80, 6.92, 7.14, 7.35, 7.55, 7.75
     ]
     private static let SUNSET_PULSE: [Float] = [
-        7.21, 7.11, 7.01, 6.95, 6.87, 6.76, 6.70, 6.64, 6.59, 6.56, 6.52,
-        6.51, 6.53, 6.51, 6.53, 6.57, 6.59, 6.64, 6.62, 6.66, 6.65,
-        6.66, 6.72, 6.72, 6.80, 6.83, 6.89, 6.90, 6.97, 7.02, 7.09,
-        7.19, 7.28, 7.40, 7.51, 7.60, 7.75, 7.87, 7.97, 8.07, 8.17
+        7.30, 7.20, 7.13, 7.07, 6.98, 6.90, 6.83, 6.78, 6.73, 6.70, 6.68,
+        6.66, 6.68, 6.67, 6.68, 6.71, 6.72, 6.76, 6.77, 6.77, 6.75,
+        6.77, 6.78, 6.84, 6.87, 6.88, 6.93, 6.95, 7.00, 7.05, 7.12,
+        7.19, 7.27, 7.36, 7.46, 7.58, 7.69, 7.80, 7.88, 7.88, 7.88
     ]
     private static let NEON_TIDE: [Float] = [
         7.26, 7.14, 7.06, 7.03, 7.03, 6.94, 6.83, 6.71, 6.66, 6.62, 6.57,
@@ -62,31 +64,33 @@ enum OneOnOneCourtLines {
     /*
      * The four magical courts of 2026-12-02 (own pictures, floor in TripleShotCourtFloorCalibration). Measured the
      * same way from each picture as it lands on the floor; where a ray leaves the court behind the baseline
-     * (the outer one or two angles) the nearest measured value is repeated.
+     * (the outer one or two angles) the nearest measured value is repeated. Measured again on 2026-12-03, with
+     * Phoenix Beach (SUNSET_PULSE), after game/OneOnOneCourtFloor put each picture's basket spot under the ring and
+     * its end line 1.63 m behind it.
      */
     private static let SKY_CASTLE: [Float] = [
-        6.57, 6.57, 6.57, 6.62, 6.70, 6.75, 6.78, 6.78, 6.78, 6.76, 6.77,
-        6.74, 6.76, 6.73, 6.75, 6.73, 6.74, 6.73, 6.71, 6.67, 6.71,
-        6.70, 6.74, 6.80, 6.85, 6.92, 6.96, 7.00, 7.06, 7.08, 7.14,
-        7.16, 7.21, 7.23, 7.26, 7.26, 7.22, 7.17, 7.11, 7.11, 7.11
+        6.69, 6.61, 6.59, 6.65, 6.68, 6.70, 6.69, 6.67, 6.63, 6.61, 6.58,
+        6.54, 6.53, 6.52, 6.51, 6.47, 6.45, 6.48, 6.43, 6.42, 6.43,
+        6.42, 6.49, 6.55, 6.59, 6.64, 6.68, 6.75, 6.81, 6.86, 6.93,
+        6.98, 7.03, 7.08, 7.14, 7.17, 7.19, 7.16, 7.12, 7.12, 7.21
     ]
     private static let ICE_PALACE: [Float] = [
-        6.64, 6.64, 6.64, 6.67, 6.75, 6.77, 6.78, 6.76, 6.74, 6.74, 6.74,
-        6.73, 6.73, 6.70, 6.68, 6.66, 6.65, 6.61, 6.59, 6.55, 6.56,
-        6.55, 6.63, 6.69, 6.72, 6.74, 6.81, 6.87, 6.89, 6.93, 7.00,
-        7.03, 7.09, 7.16, 7.22, 7.28, 7.29, 7.25, 7.20, 7.20, 7.20
+        6.80, 6.72, 6.72, 6.75, 6.76, 6.74, 6.70, 6.66, 6.61, 6.56, 6.54,
+        6.52, 6.45, 6.42, 6.38, 6.34, 6.33, 6.30, 6.25, 6.19, 6.16,
+        6.18, 6.25, 6.30, 6.33, 6.41, 6.46, 6.48, 6.54, 6.63, 6.70,
+        6.77, 6.84, 6.92, 7.00, 7.09, 7.15, 7.18, 7.15, 7.17, 7.23
     ]
     private static let RAINBOW_RAIN: [Float] = [
-        6.59, 6.59, 6.58, 6.61, 6.62, 6.59, 6.55, 6.51, 6.47, 6.46, 6.43,
-        6.40, 6.42, 6.39, 6.40, 6.44, 6.45, 6.45, 6.44, 6.44, 6.45,
-        6.47, 6.51, 6.57, 6.60, 6.66, 6.67, 6.77, 6.83, 6.89, 6.96,
-        7.05, 7.12, 7.20, 7.28, 7.35, 7.40, 7.43, 7.42, 7.44, 7.44
+        6.75, 6.69, 6.68, 6.68, 6.66, 6.61, 6.56, 6.51, 6.46, 6.42, 6.39,
+        6.36, 6.35, 6.32, 6.33, 6.29, 6.30, 6.35, 6.30, 6.30, 6.28,
+        6.30, 6.37, 6.42, 6.45, 6.50, 6.53, 6.60, 6.66, 6.75, 6.82,
+        6.90, 6.98, 7.07, 7.16, 7.23, 7.29, 7.35, 7.35, 7.38, 7.46
     ]
     private static let MOONLIGHT_ARENA: [Float] = [
-        6.61, 6.61, 6.60, 6.64, 6.64, 6.62, 6.60, 6.56, 6.54, 6.52, 6.49,
-        6.48, 6.50, 6.47, 6.47, 6.50, 6.50, 6.51, 6.51, 6.52, 6.54,
-        6.56, 6.60, 6.62, 6.66, 6.74, 6.81, 6.84, 6.91, 6.97, 7.04,
-        7.13, 7.21, 7.28, 7.35, 7.40, 7.45, 7.46, 7.45, 7.50, 7.50
+        6.78, 6.72, 6.69, 6.70, 6.67, 6.61, 6.57, 6.51, 6.47, 6.41, 6.38,
+        6.35, 6.33, 6.31, 6.29, 6.30, 6.30, 6.28, 6.30, 6.30, 6.28,
+        6.30, 6.31, 6.36, 6.39, 6.46, 6.51, 6.59, 6.65, 6.72, 6.80,
+        6.89, 6.99, 7.07, 7.16, 7.25, 7.31, 7.36, 7.38, 7.40, 7.49
     ]
 
     private static func tableFor(_ courtId: String) -> [Float] {

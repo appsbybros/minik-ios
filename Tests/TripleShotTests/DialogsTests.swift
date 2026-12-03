@@ -270,14 +270,15 @@ final class DialogsTests: XCTestCase {
     // MARK: Courts
 
     func testCourtButtonVisibilityRules() {
-        // refreshPresentation: TEAM_MATCH shows only the four full courts, every other mode hides the team-only ones
-        // (the buttons are added in catalog order).
+        // refreshPresentation: TEAM_MATCH shows only the team courts (fea74ed: TripleShotCourtCatalog.teamCourtIds, the
+        // four magical courts too), every other mode hides the team-only ones (the buttons are added in catalog order).
         func visible(teamMatch: Bool) -> [String] {
             return TripleShotCourtCatalog.all.map { $0.id }.filter { id in
                 SetupState.courtButtonVisibility(id: id, isTeamFullCourt: teamMatch) == AView.VISIBLE
             }
         }
-        XCTAssertEqual(visible(teamMatch: true), ["sunset_pulse", "sunset_cove", "neon_tide", "neon_falls"])
+        XCTAssertEqual(visible(teamMatch: true), ["sunset_pulse", "sunset_cove", "neon_tide", "neon_falls",
+                                                  "skyforge_peaks", "frostline", "rain_break", "midnight_arena"])
         XCTAssertEqual(visible(teamMatch: false),
                        ["enchanted_forest", "sunset_pulse", "skyforge_peaks", "frostline", "rain_break", "midnight_arena"])
         XCTAssertEqual(TripleShotCourtCatalog.DEFAULT_ID, "enchanted_forest")
@@ -287,7 +288,7 @@ final class DialogsTests: XCTestCase {
         let s = makeState(currentHumanId: "woman_dark", currentBotId: "bob", seed: 42)
         for (mode, court, expected) in [
             (GameType.TEAM_MATCH, "enchanted_forest", "sunset_pulse"), (GameType.TEAM_MATCH, "neon_falls", "neon_falls"),
-            (GameType.TEAM_MATCH, "frostline", "sunset_pulse"), (GameType.ONE_ON_ONE, "neon_tide", "sunset_pulse"),
+            (GameType.TEAM_MATCH, "frostline", "frostline"), (GameType.ONE_ON_ONE, "neon_tide", "sunset_pulse"),
             (GameType.ONE_ON_ONE, "sunset_pulse", "sunset_pulse"), (GameType.ONE_ON_ONE, "rain_break", "rain_break"),
             (GameType.HORSE, "sunset_cove", "sunset_pulse"), (GameType.SHOOTING_CHALLENGE, "midnight_arena", "midnight_arena")
         ] {

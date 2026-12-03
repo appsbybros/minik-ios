@@ -1,18 +1,19 @@
 import Foundation
 
-/// Port of `ui/TripleShotGameFragment.kt` (Android 2ba5512), part 1: Kotlin lines 1-1952 (DESIGN 2.9).
+/// Port of `ui/TripleShotGameFragment.kt` (Android fea74ed), part 1: Kotlin lines 1-1959 at fea74ed (1-1952 at
+/// 2ba5512 / 8720cf8) (DESIGN 2.9).
 ///
 /// This file declares the class, ALL stored properties of the whole Kotlin class (L89-230 and the tutorial
-/// placement state of L2793-2810), every override of the
+/// placement state of L2806-2823), every override of the
 /// whole Kotlin file (DESIGN 2.10: `onDestroyView` forwards to `onDestroyView_impl` of part 2) and translates, in
-/// Kotlin order, every member of L232-1952: config from the arguments, insets, court / sensor wiring, court touch
+/// Kotlin order, every member of L232-1959: config from the arguments, insets, court / sensor wiring, court touch
 /// routing, the question / answer flow, the sensor listener, knowledge recording, `performShot`, the Live HORSE
 /// dispatcher and the local HORSE turn loop up to the bot's choices. It also builds the view tree of
 /// `res/layout/fragment_triple_shot_game.xml` in code (`TripleShotGameLayout`, registered for
 /// `R.layout.fragment_triple_shot_game`), with the same ids, attributes and params as the XML.
 ///
-/// Part 2 (Kotlin L1953-4142, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
-/// nested `TutorialStep` (Kotlin L62-68), `LiveTurnEvent` (L75-87) and `TutorialFit` (L2805), and the companion
+/// Part 2 (Kotlin L1960-4170, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
+/// nested `TutorialStep` (Kotlin L62-68), `LiveTurnEvent` (L75-87) and `TutorialFit` (L2818), and the companion
 /// constants and `newInstance` as statics.
 ///
 /// Android 2ba5512 (whole questions, owner 2026-12-02): questions, answers, HORSE messages and score-bar names are
@@ -20,6 +21,9 @@ import Foundation
 /// sits in `questionScroll` (scrolls only when the card would pass 80dp above the bottom) and each new question
 /// starts it at the top (`QuestionScroll.newQuestion`); the HUD row grows a line for a long name; the remembered
 /// HORSE shot style window opens by itself only once (`HorseShotChoice`).
+///
+/// Android fea74ed (fa940d5, fea74ed): the answer review after a basket waits until the net has finished moving
+/// (`afterNetSettles`, part 2, from TripleShotCourtView.netSettleRemainingMs); the made-basket vibration comes at once.
 ///
 /// Members are `internal` (Kotlin `private` inside a class split over several files, DESIGN 2.1). Argument labels are
 /// the Kotlin parameter names (DESIGN 2.1). Units are Android pixels (DESIGN 2.5). Closures kept by views, the
@@ -1156,81 +1160,86 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 return
             }
 
-            let outcome = shotResult.outcome
-
-            /*
-             * Knowledge remains the main source of points.
-             * Basketball skill still matters because a real make adds basket points.
-             */
-            let delta =
-                scoring.score(
-                    answerQualityPercent: chosen.qualityPercent,
-                    made: outcome.made
-                )
-
-            courtView.setHotHand(
-                active: delta.shootingStreak >= 3
-            )
-
+            // The hand feels the basket at once; only the answer review waits for the net.
             view?.performHapticFeedback(
-                outcome.made
+                shotResult.outcome.made
                     ? AHapticFeedbackConstants.LONG_PRESS
                     : AHapticFeedbackConstants.CLOCK_TICK
             )
 
-            restoreUiLayering()
-            if !config.isBotMatch {
-                showQuestionUi()
-            }
-            updateHud()
+            // The answer review opens over the basket: it waits until the net has finished moving (owner, 2026-12-03).
+            afterNetSettles(made: shotResult.outcome.made) { [weak self] in
+                guard let self else { return }
+                let outcome = shotResult.outcome
 
-            feedbackShowing = true
-            feedbackText.visibility = AView.VISIBLE
-            feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
+                /*
+                 * Knowledge remains the main source of points.
+                 * Basketball skill still matters because a real make adds basket points.
+                 */
+                let delta =
+                    scoring.score(
+                        answerQualityPercent: chosen.qualityPercent,
+                        made: outcome.made
+                    )
 
-            feedbackText.text =
-                buildFeedback(
-                    q: q,
-                    quality: chosen.qualityPercent,
-                    shotResult: shotResult,
-                    points: delta.totalPoints,
-                    multiplier: delta.knowledgeMultiplier
+                courtView.setHotHand(
+                    active: delta.shootingStreak >= 3
                 )
 
-            showAnswerReview(
-                question: q,
-                selectedIndex: selectedAnswerIndex
-            )
+                restoreUiLayering()
+                if !config.isBotMatch {
+                    showQuestionUi()
+                }
+                updateHud()
 
-            publishLiveState(
-                quality: chosen.qualityPercent,
-                made: outcome.made
-            )
+                feedbackShowing = true
+                feedbackText.visibility = AView.VISIBLE
+                feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
 
-            unlockTutorialStep(
-                step: TutorialStep.FREE_PLAY
-            )
+                feedbackText.text =
+                    buildFeedback(
+                        q: q,
+                        quality: chosen.qualityPercent,
+                        shotResult: shotResult,
+                        points: delta.totalPoints,
+                        multiplier: delta.knowledgeMultiplier
+                    )
 
-            if config.isBotMatch {
-                // The visible bot reacts to the player's completed flight, then takes its own
-                // real physics shot before the next question begins. Solo stays on the exact
-                // same 1.25-second feedback path it used before bot rendering was added.
-                handler.postDelayed({ [weak self] in
-                    guard let self else { return }
-                    if !isAdded || ended {
-                        return
-                    }
-                    runBotResponse(question: q)
-                }, TripleShotGameFragment.BOT_RESPONSE_DELAY_MS)
-            } else {
-                shotInProgress = false
-                waitForTapToContinue { [weak self] in
-                    guard let self else { return }
-                    if shouldEndNow() {
-                        endGame()
-                    } else {
-                        questionIndex += 1
-                        showQuestion()
+                showAnswerReview(
+                    question: q,
+                    selectedIndex: selectedAnswerIndex
+                )
+
+                publishLiveState(
+                    quality: chosen.qualityPercent,
+                    made: outcome.made
+                )
+
+                unlockTutorialStep(
+                    step: TutorialStep.FREE_PLAY
+                )
+
+                if config.isBotMatch {
+                    // The visible bot reacts to the player's completed flight, then takes its own
+                    // real physics shot before the next question begins. Solo stays on the exact
+                    // same 1.25-second feedback path it used before bot rendering was added.
+                    handler.postDelayed({ [weak self] in
+                        guard let self else { return }
+                        if !isAdded || ended {
+                            return
+                        }
+                        runBotResponse(question: q)
+                    }, TripleShotGameFragment.BOT_RESPONSE_DELAY_MS)
+                } else {
+                    shotInProgress = false
+                    waitForTapToContinue { [weak self] in
+                        guard let self else { return }
+                        if shouldEndNow() {
+                            endGame()
+                        } else {
+                            questionIndex += 1
+                            showQuestion()
+                        }
                     }
                 }
             }
@@ -1503,65 +1512,69 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 )
             )
 
-            restoreUiLayering()
-            shotInProgress = false
-            feedbackShowing = true
-            courtView.setShotGuidesVisible(visible: false)
-            showQuestionUi()
-            showHorseAnswerReview(
-                question: q,
-                actor: HorseGameEngine.Player.HUMAN,
-                answerCorrect: answerCorrect
-            )
-
-            let correctAnswer =
-                q.answers.first { $0.qualityPercent >= 100 }?.text ?? ""
-
-            feedbackText.visibility = AView.VISIBLE
-            feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
-            var feedback = ""
-            if answerCorrect {
-                feedback += getString(R.string.minik_swish_horse_feedback_you_correct)
-            } else {
-                feedback +=
-                    getString(
-                        R.string.minik_swish_horse_feedback_you_wrong,
-                        correctAnswer.kotlinIsBlank
-                            ? getString(R.string.minik_swish_horse_answer_unknown)
-                            : correctAnswer
-                    )
-            }
-            feedback += "\n"
-            feedback +=
-                made
-                    ? getString(R.string.minik_swish_horse_feedback_you_made)
-                    : getString(R.string.minik_swish_horse_feedback_you_missed)
-            feedback += "\n\n"
-            feedback += tapToContinueHint()
-            feedbackText.text = feedback
-
-            firebase.resolveLiveHorseAttempt(
-                roomCodeRaw: room,
-                answerCorrect: answerCorrect,
-                made: made
-            ) { [weak self] result in
+            // The answer review opens over the basket: it waits until the net has finished moving.
+            afterNetSettles(made: made) { [weak self] in
                 guard let self else { return }
-                if !isAdded { return }
+                restoreUiLayering()
+                shotInProgress = false
+                feedbackShowing = true
+                courtView.setShotGuidesVisible(visible: false)
+                showQuestionUi()
+                showHorseAnswerReview(
+                    question: q,
+                    actor: HorseGameEngine.Player.HUMAN,
+                    answerCorrect: answerCorrect
+                )
 
-                if case .failure = result {
-                    AToast.makeText(
-                        requireContext(),
-                        liveHorseText(
-                            hebrew: "לא ניתן היה לסנכרן את התור. בדקו את החיבור.",
-                            english: "Could not sync the turn. Check your connection."
-                        ),
-                        AToast.LENGTH_SHORT
-                    ).show()
+                let correctAnswer =
+                    q.answers.first { $0.qualityPercent >= 100 }?.text ?? ""
+
+                feedbackText.visibility = AView.VISIBLE
+                feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
+                var feedback = ""
+                if answerCorrect {
+                    feedback += getString(R.string.minik_swish_horse_feedback_you_correct)
+                } else {
+                    feedback +=
+                        getString(
+                            R.string.minik_swish_horse_feedback_you_wrong,
+                            correctAnswer.kotlinIsBlank
+                                ? getString(R.string.minik_swish_horse_answer_unknown)
+                                : correctAnswer
+                        )
                 }
+                feedback += "\n"
+                feedback +=
+                    made
+                        ? getString(R.string.minik_swish_horse_feedback_you_made)
+                        : getString(R.string.minik_swish_horse_feedback_you_missed)
+                feedback += "\n\n"
+                feedback += tapToContinueHint()
+                feedbackText.text = feedback
 
-                waitForTapToContinue { [weak self] in
+                firebase.resolveLiveHorseAttempt(
+                    roomCodeRaw: room,
+                    answerCorrect: answerCorrect,
+                    made: made
+                ) { [weak self] result in
                     guard let self else { return }
-                    if let latest = liveHorseState { handleLiveHorseState(state: latest) }
+                    if !isAdded { return }
+
+                    if case .failure = result {
+                        AToast.makeText(
+                            requireContext(),
+                            liveHorseText(
+                                hebrew: "לא ניתן היה לסנכרן את התור. בדקו את החיבור.",
+                                english: "Could not sync the turn. Check your connection."
+                            ),
+                            AToast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                    waitForTapToContinue { [weak self] in
+                        guard let self else { return }
+                        if let latest = liveHorseState { handleLiveHorseState(state: latest) }
+                    }
                 }
             }
         }

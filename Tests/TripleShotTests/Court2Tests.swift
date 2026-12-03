@@ -46,47 +46,38 @@ final class Court2Tests: XCTestCase {
         )
     }
 
-    // MARK: - Steal deflection (Kotlin 4333-4377): seeded Random(Int) + wrapping Long seed, 4 draws
+    // MARK: - Steal knock (Kotlin startOneOnOneStealDeflection, Android fea74ed 524804f): the seeded Random(Int) of the
+    // wrapping Long seed, three draws (side, bucket, speed roll) and the knock in court metres from game/StealKnock
 
     private struct DeflectionCase {
         let serial0: Int64
         let ballX: UInt32, ballY: UInt32, stealerX: UInt32, stealerY: UInt32
-        let vx: [UInt32]   // density 1, 2, 3
-        let vy: [UInt32]
     }
 
+    /// The seeds and screen positions of the 8720cf8 golden cases; the comments name their buckets and the old
+    /// screen-pixel speed bands (StealKnock: below 0.68 toward the stealer, below 0.83 wider, then sideways).
     private static let deflectionCases: [DeflectionCase] = [
         // bucket 0.402 (second speed band)
-        DeflectionCase(serial0: 0, ballX: 0x4407_2000, ballY: 0x4497_4800, stealerX: 0x4416_0000, stealerY: 0x44A2_8000,
-                       vx: [0x423B_0152, 0x42D2_E5DB, 0x432F_87D6], vy: [0x4241_9DA6, 0x42B6_3702, 0x42F6_CBB7]),
+        DeflectionCase(serial0: 0, ballX: 0x4407_2000, ballY: 0x4497_4800, stealerX: 0x4416_0000, stealerY: 0x44A2_8000),
         // bucket 0.783 (third band)
-        DeflectionCase(serial0: 1, ballX: 0x439C_6000, ballY: 0x44BA_0400, stealerX: 0x4382_0000, stealerY: 0x44C3_2000,
-                       vx: [0xC14A_7727, 0xC273_785B, 0xC31C_CEE9], vy: [0x42A0_D88E, 0x431D_78F5, 0x435E_AF5B]),
+        DeflectionCase(serial0: 1, ballX: 0x439C_6000, ballY: 0x44BA_0400, stealerX: 0x4382_0000, stealerY: 0x44C3_2000),
         // bucket 0.757 (third band), inexact decimal inputs
-        DeflectionCase(serial0: 2, ballX: 0x4448_551F, ballY: 0x44A6_B666, stealerX: 0x4461_999A, stealerY: 0x44AF_5CCD,
-                       vx: [0x4298_B1CB, 0x4311_DDF9, 0x4347_EF09], vy: [0x424F_30B0, 0x42BD_B5D0, 0x4300_AEBF]),
+        DeflectionCase(serial0: 2, ballX: 0x4448_551F, ballY: 0x44A6_B666, stealerX: 0x4461_999A, stealerY: 0x44AF_5CCD),
         // bucket 0.097 (first band)
-        DeflectionCase(serial0: 5, ballX: 0x43E3_8000, ballY: 0x44C8_0000, stealerX: 0x43BE_0000, stealerY: 0x44CB_C000,
-                       vx: [0xC261_4E97, 0xC2EB_4E04, 0xC32C_5478], vy: [0x4249_BA1E, 0x42B4_D890, 0x42F1_B60F]),
+        DeflectionCase(serial0: 5, ballX: 0x43E3_8000, ballY: 0x44C8_0000, stealerX: 0x43BE_0000, stealerY: 0x44CB_C000),
         // bucket 0.691 (third band, just above 0.68)
-        DeflectionCase(serial0: 9, ballX: 0x447A_0800, ballY: 0x449C_5000, stealerX: 0x446B_0000, stealerY: 0x44A1_E000,
-                       vx: [0xC2A3_889C, 0xC30F_57FC, 0xC321_154C], vy: [0x4200_5EA1, 0x423F_0C56, 0x424A_3010]),
+        DeflectionCase(serial0: 9, ballX: 0x447A_0800, ballY: 0x449C_5000, stealerX: 0x446B_0000, stealerY: 0x44A1_E000),
         // bucket 0.638 (second band)
-        DeflectionCase(serial0: 41, ballX: 0x42F6_E979, ballY: 0x44DE_2000, stealerX: 0x435E_0000, stealerY: 0x44E1_0000,
-                       vx: [0x4295_24B6, 0x430E_34D7, 0x4343_C222], vy: [0x4257_E14C, 0x42C3_E01F, 0x4305_C506]),
+        DeflectionCase(serial0: 41, ballX: 0x42F6_E979, ballY: 0x44DE_2000, stealerX: 0x435E_0000, stealerY: 0x44E1_0000),
         // stealer on top of the ball (len clamps to 1)
-        DeflectionCase(serial0: 1000, ballX: 0x4420_0000, ballY: 0x44AF_0000, stealerX: 0x4420_0000, stealerY: 0x44AF_0000,
-                       vx: [0xC137_A96C, 0xC1B7_A96C, 0xC209_BF11], vy: [0x41B2_A317, 0x4232_A317, 0x4285_FA52]),
+        DeflectionCase(serial0: 1000, ballX: 0x4420_0000, ballY: 0x44AF_0000, stealerX: 0x4420_0000, stealerY: 0x44AF_0000),
         // bucket 0.895 and 0.954 (fourth band); ball (720.25, 1350.5), stealer (640, 1420)
-        DeflectionCase(serial0: 4, ballX: 0x4434_1000, ballY: 0x44A8_D000, stealerX: 0x4420_0000, stealerY: 0x44B1_8000,
-                       vx: [0x4121_CA55, 0xC17B_4EE0, 0xC2AA_8026], vy: [0x4292_153D, 0x4312_3CC5, 0x4356_FFE2]),
-        DeflectionCase(serial0: 7, ballX: 0x4434_1000, ballY: 0x44A8_D000, stealerX: 0x4420_0000, stealerY: 0x44B1_8000,
-                       vx: [0xC27D_1DBE, 0xC2D7_28A5, 0xC2EF_F069], vy: [0x4224_3BD3, 0x4294_397E, 0x42C7_CEFB])
+        DeflectionCase(serial0: 4, ballX: 0x4434_1000, ballY: 0x44A8_D000, stealerX: 0x4420_0000, stealerY: 0x44B1_8000),
+        DeflectionCase(serial0: 7, ballX: 0x4434_1000, ballY: 0x44A8_D000, stealerX: 0x4420_0000, stealerY: 0x44B1_8000)
     ]
 
-    func testStealDeflectionMatchesKotlinGoldenVectors() throws {
+    func testAStealKnocksTheBallFromTheDribblersHandTowardTheStealer() {
         let court = TripleShotCourtView()
-        let d = try densityIndex(court)
         for c in Self.deflectionCases {
             for stealerHuman in [true, false] {
                 court.oneOnOneEnabled = true
@@ -101,17 +92,35 @@ final class Court2Tests: XCTestCase {
                 }
                 var states: [TripleShotCourtView.OneOnOneBallState] = []
                 court.oneOnOneAutomaticBallStateListener = { states.append($0) }
+                // The loose ball starts in the dribbler's hand and is knocked toward the stealer's side
+                // (StealKnock.knock of the same three draws as Kotlin from the same seed).
+                let start = stealerHuman ? court.botShotPresentation.held : court.humanShotPresentation.held
+                let handlerFeet = court.oneOnOneFeetWorld(human: !stealerHuman)
+                let stealerFeet = court.oneOnOneFeetWorld(human: stealerHuman)
+                let seedBits: Int64 = (c.serial0 + 1) &* 1103515245 &+ Int64(f(c.ballX).toBits()) &* 31 &+ Int64(f(c.ballY).toBits())
+                let random = KotlinRandom(seed: seedBits.toInt())
+                let side: Float = random.nextBoolean() ? 1 : -1
+                let bucket = random.nextFloat()
+                let speedRoll = random.nextFloat()
+                let knock = StealKnock.knock(ballX: start.x, ballZ: start.z, handlerX: handlerFeet.x, handlerZ: handlerFeet.z,
+                                             stealerX: stealerFeet.x, stealerZ: stealerFeet.z, bucket: bucket,
+                                             speedRoll: speedRoll, side: side)
 
                 court.startOneOnOneStealDeflection(liveBall: APointF(f(c.ballX), f(c.ballY)), stealerHuman: stealerHuman)
 
                 let label = "serial0=\(c.serial0) stealerHuman=\(stealerHuman)"
                 XCTAssertEqual(court.oneOnOneLooseEventSerial, c.serial0 + 1, label)
-                XCTAssertEqual(court.oneOnOneLooseBallVx.bitPattern, c.vx[d], label)
-                XCTAssertEqual(court.oneOnOneLooseBallVy.bitPattern, c.vy[d], label)
+                XCTAssertEqual(court.oneOnOneLooseBallVx, 0, label)
+                XCTAssertEqual(court.oneOnOneLooseBallVy, 0, label)
+                XCTAssertEqual(court.worldLooseBall?.position, start, label)
+                XCTAssertEqual(court.worldLooseBall?.velocity, CourtPoint(x: knock.vx, y: knock.vy, z: knock.vz), label)
+                XCTAssertEqual(court.oneOnOneLooseBallStealerHuman, stealerHuman, label)
+                XCTAssertEqual(court.oneOnOneLastLooseBallStealerHuman(), stealerHuman, label)
                 XCTAssertEqual(states, [.LOOSE], label)
                 XCTAssertTrue(court.oneOnOneLooseBallActive, label)
                 XCTAssertNil(court.sharedHorseBallOwner, label)
                 XCTAssertEqual(court.oneOnOneLooseBallLastOwnerHuman, !stealerHuman, label)
+                XCTAssertEqual(court.oneOnOneLooseBallClaimDelaySeconds, StealKnock.STEALER_CLAIM_DELAY_S, label)
                 XCTAssertEqual(court.oneOnOneLooseBallClaimDelaySeconds, Float(0.28), label)
                 XCTAssertEqual(court.oneOnOneLooseBallAgeSeconds, 0, label)
                 XCTAssertEqual(court.ballX.bitPattern, c.ballX, label)
@@ -123,6 +132,15 @@ final class Court2Tests: XCTestCase {
                 court.stopOneOnOneLooseBall()
             }
         }
+        // A rebound (no steal) forgets the stealer.
+        court.oneOnOneEnabled = true
+        court.sharedHorseBallOwner = .HUMAN
+        court.startOneOnOneLooseBall(x: 300, y: 1200, vx: 40, vy: -90)
+        XCTAssertNil(court.oneOnOneLooseBallStealerHuman)
+        XCTAssertNil(court.oneOnOneLastLooseBallStealerHuman())
+        court.stopOneOnOneLooseBall()
+        court.oneOnOneEnabled = false
+        XCTAssertNil(court.oneOnOneLastLooseBallStealerHuman())
     }
 
     func testLooseBallKeepsPreviousLastOwnerWhenNobodyOwnsTheBall() {
@@ -351,6 +369,41 @@ final class Court2Tests: XCTestCase {
         }
         court.oneOnOneHumanJumpUntilNanos = 0
         court.oneOnOneBotJumpUntilNanos = 0
+    }
+
+    /// Android fea74ed (524804f): after a steal knock the player who lost the dribble may take the ball only after
+    /// StealKnock.STRIPPED_CLAIM_DELAY_S; the stealer after STEALER_CLAIM_DELAY_S; a rebound has no such wait.
+    func testAfterAStealTheDribblerWhoLostTheBallReactsLater() {
+        let court = TripleShotCourtView()
+        court.layout(0, 0, 1080, 2400)
+        court.oneOnOneEnabled = true
+        court.oneOnOneLooseBallActive = true
+        let now: Int64 = 1_000_000_000_000
+        court.oneOnOneHumanJumpUntilNanos = 0
+        court.oneOnOneBotJumpUntilNanos = 0
+        court.playerX = 500; court.playerFootY = 1500
+        court.botX = 500; court.botFootY = 1500
+        let foot = court.worldGround(x: 500, y: 1500)
+        court.worldLooseBall = TripleShotLooseBall(start: CourtPoint(x: foot.x, y: TripleShotLooseBall.RADIUS, z: foot.z),
+                                                   velocity: CourtPoint(x: 0, y: 0, z: 0))
+        // The bot knocked it out of the person's dribble.
+        court.oneOnOneLooseBallStealerHuman = false
+        court.oneOnOneLooseBallAgeSeconds = 0.3
+        XCTAssertNotNil(court.oneOnOneReboundCandidate(human: false, now: now), "the stealer may take it after 0.28 s")
+        XCTAssertNil(court.oneOnOneReboundCandidate(human: true, now: now), "the stripped dribbler waits 0.6 s")
+        court.oneOnOneLooseBallAgeSeconds = 0.6
+        XCTAssertNotNil(court.oneOnOneReboundCandidate(human: true, now: now))
+        // The person knocked it out of the bot's dribble.
+        court.oneOnOneLooseBallStealerHuman = true
+        court.oneOnOneLooseBallAgeSeconds = 0.3
+        XCTAssertNotNil(court.oneOnOneReboundCandidate(human: true, now: now))
+        XCTAssertNil(court.oneOnOneReboundCandidate(human: false, now: now))
+        // A rebound: both may take it.
+        court.oneOnOneLooseBallStealerHuman = nil
+        XCTAssertNotNil(court.oneOnOneReboundCandidate(human: true, now: now))
+        XCTAssertNotNil(court.oneOnOneReboundCandidate(human: false, now: now))
+        // The grab radius is StealKnock's 0.85 m.
+        XCTAssertEqual(StealKnock.GRAB_RADIUS_M, 0.85)
     }
 
     // MARK: - Rebound race, dead ball (Kotlin 4505-4585)

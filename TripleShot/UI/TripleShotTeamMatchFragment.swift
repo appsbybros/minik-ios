@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 2ba5512), statement by statement (spec 17-teamfrag).
+// Port of `ui/TripleShotTeamMatchFragment.kt` (Android fea74ed), statement by statement (spec 17-teamfrag).
+// fea74ed (fa940d5): after a basket the next possession (and its question) waits at least 720 ms and until the net of
+// the basket has finished moving (`court.netSettleRemainingMs()`, game/NetReaction).
 // 2ba5512 additions (whole questions, owner 2026-12-02): the possession question and its answers are shown whole
 // (WholeText at questionPromptSp / questionAnswerSp) and step down together, to three quarters at most, before each
 // frame while the card is taller than its room (stepQuestionDownToRoom, QuestionTextFit.heightScale); only past that
@@ -20,7 +22,7 @@ import Foundation
 // activity installs (FamilySkyUi.watch, FamilyFormStyle, FamilyButtonAlignment, TripleShotControls.watch) produce the
 // same effective look as on the Android device (sky faces with 18 dp corners, lettering rule of TripleShotButton).
 //
-// Kept as on Android (spec 17 section 8): the review never auto-advances; the 720 ms dead-ball timer is not
+// Kept as on Android (spec 17 section 8): the review never auto-advances; the dead-ball timer is not
 // pause-aware; the tools come back over the result after a winning basket (8.5); the stale status after "Play again"
 // (8.9); the league score loses its second line after a rotation (8.3); the result card width is computed once in
 // buildUi (8.10); the shot clock text persists between possessions (8.4); questions have no timeout and `elapsed` may
@@ -2366,12 +2368,14 @@ extension TripleShotTeamMatchFragment: TripleShotTeamCourtView.Listener {
         showBreakTools(persistent: questionsEnabled)
         if !ended {
             pendingDeadBallTeam = defaultNextTeam
+            // After a basket the question waits until the net has finished moving, so it never hides the
+            // ball going through (owner, 2026-12-03); the scored ball and the score message keep playing.
             handler.postDelayed({ [weak self] in
                 guard let self = self else { return }
                 guard let next = self.pendingDeadBallTeam else { return }
                 self.pendingDeadBallTeam = nil
                 self.beginPossessionFlow(defaultTeam: next, restartFromOwnBaseline: self.pendingBaselineRestart)
-            }, 720)
+            }, max(Int64(720), court.netSettleRemainingMs()))
         }
     }
 

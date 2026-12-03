@@ -1255,9 +1255,12 @@ final class TripleShotHomeFragment: AFragment {
     private func showInformationAndPrivacy() {
         // A quick second tap must not open a second copy under the first ([oneOpenDialog]).
         if !openInformation.mayOpen() { return }
+        // PORT (iOS only): the App Store build opens the iOS policy page (miniklearn.com .../privacy-ios.html, which
+        // names Apple's motion sensors and the App Store instead of Google Play); Android reads
+        // minik_swish_privacy_policy_url. Both strings are synced from Android (values = Hebrew, values-en = English).
         let url =
             getString(
-                R.string.minik_swish_privacy_policy_url
+                R.string.minik_swish_privacy_policy_url_ios
             ).ktrim()
 
         let builder =

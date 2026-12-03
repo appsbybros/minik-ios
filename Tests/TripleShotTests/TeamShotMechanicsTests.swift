@@ -1,8 +1,10 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test app/src/test/.../game/TeamShotMechanicsTest.kt (Android f5bc7f9): the same cases,
-// numbers and tolerances. Kotlin `x in a..b` on Float/Long is `a <= x && x <= b`.
+// Port of the Android unit test app/src/test/.../game/TeamShotMechanicsTest.kt (Android fea74ed): the same cases,
+// numbers and tolerances. Kotlin `x in a..b` on Float/Long is `a <= x && x <= b`; a Kotlin `mapOf(...)` iterated in
+// insertion order is an array of (court, metres) pairs; `listOf(...).toSet().size` is `Set(...).count`; a Kotlin
+// assertion message is the XCTest message argument.
 
 final class TeamShotMechanicsTest: XCTestCase {
 
@@ -10,19 +12,65 @@ final class TeamShotMechanicsTest: XCTestCase {
         let straight = TeamCourtMetres.threePointLineM(courtId: "sunset_pulse", lateralM: 0, towardCourtM: 5)
         let wing = TeamCourtMetres.threePointLineM(courtId: "sunset_pulse", lateralM: 3, towardCourtM: 3)
         let corner = TeamCourtMetres.threePointLineM(courtId: "sunset_pulse", lateralM: 6, towardCourtM: 0.2)
-        XCTAssertEqual(4.03, straight, accuracy: 0.02)
+        XCTAssertEqual(4.80, straight, accuracy: 0.02)
         XCTAssertTrue(straight < wing && wing < corner)
         XCTAssertEqual(7.2, corner, accuracy: 0.15)
         // The photographed line is a little tighter on the left side than on the right.
         let leftWing = TeamCourtMetres.threePointLineM(courtId: "sunset_pulse", lateralM: -3, towardCourtM: 3)
         XCTAssertTrue(leftWing < wing && leftWing > straight)
-        // The cove court is painted further out.
-        XCTAssertTrue(TeamCourtMetres.threePointLineM(courtId: "sunset_cove", lateralM: 0, towardCourtM: 5) > straight + 1)
+        // Mermaid Lagoon's painted arc reaches a little further out straight on.
+        XCTAssertTrue(TeamCourtMetres.threePointLineM(courtId: "sunset_cove", lateralM: 0, towardCourtM: 5) >
+                      straight + 0.1)
+    }
+
+    func testTheFourMagicalCourtsUseTheirOwnPaintedLineInTeamGames() {
+        // Measured from each picture through the team floor (2026-12-02): straight on, on both wings, in the corners.
+        let straight: [(String, Float)] = [("skyforge_peaks", 4.72), ("frostline", 4.60), ("rain_break", 4.58),
+                                           ("midnight_arena", 4.62)]
+        for (court, metres) in straight {
+            XCTAssertEqual(metres, TeamCourtMetres.threePointLineM(courtId: court, lateralM: 0, towardCourtM: 5),
+                           accuracy: 0.01, court)
+            let leftWing = TeamCourtMetres.threePointLineM(courtId: court, lateralM: -3, towardCourtM: 3)
+            let rightWing = TeamCourtMetres.threePointLineM(courtId: court, lateralM: 3, towardCourtM: 3)
+            let leftCorner = TeamCourtMetres.threePointLineM(courtId: court, lateralM: -6, towardCourtM: 0.2)
+            let rightCorner = TeamCourtMetres.threePointLineM(courtId: court, lateralM: 6, towardCourtM: 0.2)
+            XCTAssertTrue(metres < leftWing && leftWing < leftCorner, court)
+            XCTAssertTrue(metres < rightWing && rightWing < rightCorner, court)
+            // Like the other pictures, the painted arc reaches a little further out on the right.
+            XCTAssertTrue(rightCorner > leftCorner, court)
+            XCTAssertTrue(6.0 <= leftCorner && leftCorner <= 6.4 && 6.5 <= rightCorner && rightCorner <= 6.9, court)
+            // Not the default court's table.
+            XCTAssertTrue(TeamCourtMetres.threePointLineM(courtId: court, lateralM: 3, towardCourtM: 3) !=
+                          TeamCourtMetres.threePointLineM(courtId: "sunset_pulse", lateralM: 3, towardCourtM: 3), court)
+            XCTAssertFalse(TeamCourtMetres.isThree(courtId: court, lateralM: 0, towardCourtM: metres - 0.1), court)
+            XCTAssertTrue(TeamCourtMetres.isThree(courtId: court, lateralM: 0, towardCourtM: metres + 0.1), court)
+        }
+    }
+
+    /**
+     * Owner 2026-12-03: the 3-point line was about 4 m from the ring. With each painted court laid around the
+     * baskets (TeamCourtFloor) it is 4.6-5.1 m straight on and 5.6-7.3 m toward the end line on every team court,
+     * and never the same table as another court.
+     */
+    func testEveryTeamCourtHasItsOwnThreePointLineAroundTheRing() {
+        let courts = ["sunset_pulse", "neon_tide", "sunset_cove", "neon_falls", "skyforge_peaks", "frostline",
+                      "rain_break", "midnight_arena"]
+        for court in courts {
+            let straight = TeamCourtMetres.threePointLineM(courtId: court, lateralM: 0, towardCourtM: 5)
+            XCTAssertTrue(4.55 <= straight && straight <= 5.1, "\(court) straight \(straight)")
+            for side: Float in [-1, 1] {
+                let baseline = TeamCourtMetres.threePointLineM(courtId: court, lateralM: side * 6, towardCourtM: 0)
+                XCTAssertTrue(5.5 <= baseline && baseline <= 7.35, "\(court) side \(side) \(baseline)")
+                XCTAssertTrue(baseline > straight, court)
+            }
+        }
+        let wings = courts.map { TeamCourtMetres.threePointLineM(courtId: $0, lateralM: 3, towardCourtM: 3) }
+        XCTAssertEqual(courts.count, Set(wings).count)
     }
 
     func testThreesAreScoredExactlyBeyondThePaintedLine() {
-        XCTAssertFalse(TeamCourtMetres.isThree(courtId: "sunset_pulse", lateralM: 0, towardCourtM: 3.9))
-        XCTAssertTrue(TeamCourtMetres.isThree(courtId: "sunset_pulse", lateralM: 0, towardCourtM: 4.2))
+        XCTAssertFalse(TeamCourtMetres.isThree(courtId: "sunset_pulse", lateralM: 0, towardCourtM: 4.7))
+        XCTAssertTrue(TeamCourtMetres.isThree(courtId: "sunset_pulse", lateralM: 0, towardCourtM: 4.9))
         // The old raw source-unit check gave 11.4 m straight on; half court is about 7.7 m.
         XCTAssertTrue(TeamCourtMetres.isThree(courtId: "sunset_pulse", lateralM: 0, towardCourtM: 7.0))
     }

@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame 8720cf8), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame fea74ed), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Android fea74ed (77106e2): in a team game the court buttons are TripleShotCourtCatalog.teamCourtIds (the four magical
+// courts too), and an unplayable court falls back to TripleShotCourtCatalog.TEAM_DEFAULT_ID.
 // Android 8720cf8 (8bb700d): a quick second tap on "Play a bot" no longer opens a second setup window under the first
 // (`openSetup`, a OneOpenWindow from oneOpenDialog()).
 // Android 2ba5512: the "missing court art" hint under the court buttons is gone (every court has its art); the
@@ -57,8 +59,9 @@ enum TripleShotBotMatchSetupDialog {
     /// The local `var`s of Kotlin `show` (lines 105-127 and 328-330) and the local functions that only read and write
     /// them (332-394), in one reference object shared by the dialog's listeners like Kotlin's captured Ref boxes.
     final class SetupState {
-        /// Team mode exposes only genuine 1672x941 two-basket courts (refreshPresentation, 232-233).
-        static let fullCourtIds: Set<String> = ["sunset_pulse", "sunset_cove", "neon_tide", "neon_falls"]
+        /// Team mode exposes only genuine 1672x941 two-basket courts (refreshPresentation, 279-280; fea74ed: the
+        /// catalog's teamCourtIds, the four magical courts included).
+        static var fullCourtIds: KLinkedSet<String> { return TripleShotCourtCatalog.teamCourtIds }
         static let teamOnlyFullCourtIds: Set<String> = ["sunset_cove", "neon_tide", "neon_falls"]
 
         let canSelectHuman: (TripleShotCharacterProfile) -> Bool
@@ -186,8 +189,12 @@ enum TripleShotBotMatchSetupDialog {
         /// instead of forcing Sunset every refresh.
         func normalizeCourt() {
             let isTeamFullCourt = selectedMode == GameType.TEAM_MATCH
-            if isTeamFullCourt && !SetupState.fullCourtIds.contains(selectedCourtId) { selectedCourtId = "sunset_pulse" }
-            if !isTeamFullCourt && SetupState.teamOnlyFullCourtIds.contains(selectedCourtId) { selectedCourtId = "sunset_pulse" }
+            if isTeamFullCourt && !SetupState.fullCourtIds.contains(selectedCourtId) {
+                selectedCourtId = TripleShotCourtCatalog.TEAM_DEFAULT_ID
+            }
+            if !isTeamFullCourt && SetupState.teamOnlyFullCourtIds.contains(selectedCourtId) {
+                selectedCourtId = TripleShotCourtCatalog.TEAM_DEFAULT_ID
+            }
         }
 
         /// The `when` of a court button's visibility in refreshPresentation (238-243): team mode shows only the full

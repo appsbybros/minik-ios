@@ -1,7 +1,7 @@
 // TripleShotCourtView+Part2.swift
 //
-// Port of android view/TripleShotCourtView.kt (Android 8720cf8, unchanged here since 2ba5512) lines 2779-5770
-// (2775-5766 at 2ba5512, 2752-5740 at 69f01a4, 2746-5725 at 8cbb29e; the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's) (spec 09-court2). 2ba5512
+// Port of android view/TripleShotCourtView.kt (Android fea74ed) lines 2771-5806 (2779-5770 at 8720cf8,
+// 2775-5766 at 2ba5512, 2752-5740 at 69f01a4, 2746-5725 at 8cbb29e; the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's) (spec 09-court2). 2ba5512
 // (856864a): a crossover and a spin start the person's hand switch through the floor (humanSwitchHands). 69f01a4 (a3f8ec2, 7dcf388): the dunk's
 // net swish and rim sounds, a loose ball that moves with ReboundPhysics against the solid 1-on-1 basket, and a bot that
 // runs to where the ball will first be low enough to take (TripleShotLooseBall.interceptPoint). The local 1v1
@@ -10,6 +10,11 @@
 // defender positioning by defender level, body collisions, box-out, steals, blocks, loose ball, rebounds), the
 // local-bot / Shooting Challenge turn helpers, and the human and bot shot launchers (animateBotShot, setStation,
 // animateShot).
+// fea74ed: the dunk's body stays in front of the ring and the ball rises in front of the rim, over it, then is pushed
+// across and down (game/DunkPath feetAtContact / takeOffShift / plan / glide01 / push01, 6a25958, c46650b); a dunk
+// pulls the net through NetReaction (33e7e87); a steal knocks the ball toward the stealer's side in court metres
+// (game/StealKnock) and the player who lost the dribble may take it back only after StealKnock's delay
+// (oneOnOneLooseBallStealerHuman, oneOnOneLastLooseBallStealerHuman, logOneOnOneLooseBall; 524804f).
 //
 // Rules (DESIGN 2.9 / 2.10): this file is an extension only. Every stored property lives in part 1
 // (TripleShotCourtView.swift) under its Kotlin name; companion constants are static members declared by the part
@@ -1248,8 +1253,17 @@ extension TripleShotCourtView {
         )
         let handOffsetX = socket.x - takeoff.x
         let handOffsetZ = socket.z - takeoff.z
-        var contactX = hoop.x - handOffsetX
-        var contactZ = (hoop.z - handOffsetZ).coerceAtLeast(hoop.z - Self.ONE_ON_ONE_DUNK_MAX_BEHIND_RIM_M)
+        // The ball over the front half of the ring on the side the dunker comes from and the body in front of the ring,
+        // never under it with the arms coming up through it (game/DunkPath.feetAtContact, owner 2026-12-02).
+        let awayX = takeoff.x - hoop.x
+        let awayZ = (takeoff.z - hoop.z).coerceAtLeast(abs(awayX) * 0.6).coerceAtLeast(0.05)
+        let awayLen = khypot(awayX, awayZ)
+        let feetAtContact = DunkPath.feetAtContact(handOffX: handOffsetX, handOffZ: handOffsetZ, rimX: hoop.x, rimZ: hoop.z,
+                                                   dirX: awayX / awayLen, dirZ: awayZ / awayLen)
+        let feetX = feetAtContact.first
+        let feetZ = feetAtContact.second
+        var contactX = feetX
+        var contactZ = feetZ.coerceAtLeast(hoop.z - Self.ONE_ON_ONE_DUNK_MAX_BEHIND_RIM_M)
         var travelX = contactX - takeoff.x
         var travelZ = contactZ - takeoff.z
         let travel = khypot(travelX, travelZ)
@@ -1265,6 +1279,17 @@ extension TripleShotCourtView {
             .coerceAtLeast(hoop.z - Self.ONE_ON_ONE_DUNK_MAX_BEHIND_RIM_M)
         let liftM = (hoop.y + Self.ONE_ON_ONE_DUNK_HAND_OVER_RIM_M - socket.y)
             .coerceIn(Self.ONE_ON_ONE_DUNK_MIN_LIFT_M, Self.ONE_ON_ONE_DUNK_MAX_LIFT_M)
+        // The ball rises in front of the rim, is above it before it is over the ring, then reaches over (game/DunkPath,
+        // owner 2026-12-02). A take-off with the ball already over the ring first drifts out of it while rising.
+        let takeOffShift = DunkPath.takeOffShift(handX: socket.x, handZ: socket.z, contactX: contactX + handOffsetX,
+                                                 contactZ: contactZ + handOffsetZ, rimX: hoop.x, rimZ: hoop.z)
+        let outX = takeOffShift.first
+        let outZ = takeOffShift.second
+        let riseFromX = takeoff.x + outX
+        let riseFromZ = takeoff.z + outZ
+        let dunkGlide = DunkPath.plan(
+            handX: riseFromX + handOffsetX, handZ: riseFromZ + handOffsetZ, contactX: contactX + handOffsetX,
+            contactZ: contactZ + handOffsetZ, rimX: hoop.x, rimZ: hoop.z, liftM: liftM, apexAboveRimM: socket.y + liftM - hoop.y)
         let contactT = OneOnOneShotPlan.DUNK_CONTACT_T
         let liftPxPerMetre = density / 0.012
         // The closures below read the final values of these locals (they never change after this point).
@@ -1365,8 +1390,10 @@ extension TripleShotCourtView {
             let lift: Float
             if t <= contactT {
                 let u = t / contactT
-                feetX = takeoff.x + (finalContactX - takeoff.x) * u
-                feetZ = takeoff.z + (finalContactZ - takeoff.z) * u
+                let g = DunkPath.glide01(rise01: u, glide: dunkGlide)
+                let out: Float = dunkGlide.clearRise01 > 0 ? (u / dunkGlide.clearRise01).coerceIn(0, 1) : 1
+                feetX = takeoff.x + outX * out + (finalContactX - riseFromX) * g
+                feetZ = takeoff.z + outZ * out + (finalContactZ - riseFromZ) * g
                 let k = (t - contactT) / contactT
                 lift = liftM * (1 - k * k)
             } else {
@@ -1396,7 +1423,9 @@ extension TripleShotCourtView {
                 if made {
                     if !netKicked {
                         netKicked = true
-                        triggerNetKick(impactSpeed: dp(v: 250), directionHint: flightX >= 0 ? 1 : -1)
+                        // A dunk pulls the net down hard, along the dunker's run (world x / z).
+                        netReaction.trigger(kind: NetReaction.Kind.DUNK, nowNanos: ASystem.nanoTime(), strength01: 1,
+                                            dirX: flightX, dirZ: flightZ)
                         playBallSwish()
                     }
                     // Kotlin `pushFrom ?: handSocketNow().also { pushFrom = it; Log.i(...) }`.
@@ -1414,9 +1443,9 @@ extension TripleShotCourtView {
                         )
                         from = it
                     }
-                    // The hand pushes the ball down through the middle of the ring; then it simply falls.
+                    // The hand pushes the ball over the ring's opening and down through its middle; then it falls.
                     let afterS = (t - contactT) * OneOnOneShotPlan.DUNK_AIR_MS.toFloat() / 1000
-                    let centre = (afterS / Self.ONE_ON_ONE_DUNK_PUSH_SECONDS).coerceIn(0, 1)
+                    let centre = DunkPath.push01(t01: (afterS / Self.ONE_ON_ONE_DUNK_PUSH_SECONDS).coerceIn(0, 1)).first
                     let pushedBallY =
                         (kmax(from.y, hoop.y + 0.05) - Self.ONE_ON_ONE_DUNK_PUSH_SPEED * afterS - 4.9 * afterS * afterS)
                             .coerceAtLeast(0.2)
@@ -1736,6 +1765,10 @@ extension TripleShotCourtView {
             let reach = dp(v: (17 + 18 * (effectiveSteal / 100)) * sideScale)
             let dx = liveBall.x - reachHand.x
             let dy = liveBall.y - reachHand.y
+            ALog.i(
+                "TRIPLE_PLAY",
+                "steal human reach hit=\(dx * dx + dy * dy <= reach * reach) handToBallDp=\(AFormat.format("%.1f", ksqrt(dx * dx + dy * dy) / density)) reachDp=\(AFormat.format("%.1f", reach / density))"
+            )
             if dx * dx + dy * dy <= reach * reach {
                 botMoveAnimator?.cancel()
                 startOneOnOneStealDeflection(
@@ -2094,48 +2127,51 @@ extension TripleShotCourtView {
         stealerHuman: Bool
     ) {
         oneOnOneLooseEventSerial &+= 1
-        let stealerX = stealerHuman ? playerX : botX
-        let stealerY = stealerHuman ? playerFootY : botFootY
         // Kotlin Long arithmetic (wrapping): serial * 1103515245L + x.toBits().toLong() * 31L + y.toBits().toLong()
         let seedBits: Int64 =
             oneOnOneLooseEventSerial &* 1103515245 &+
                 Int64(liveBall.x.toBits()) &* 31 &+
                 Int64(liveBall.y.toBits())
         let random = KotlinRandom(seed: seedBits.toInt())
-
-        let toStealerX = stealerX - liveBall.x
-        let toStealerY = (stealerY - dp(v: 20)) - liveBall.y
-        let len = ksqrt(toStealerX * toStealerX + toStealerY * toStealerY)
-            .coerceAtLeast(1)
-        let ux = toStealerX / len
-        let uy = toStealerY / len
         let side: Float = random.nextBoolean() ? 1 : -1
         let bucket = random.nextFloat()
+        let speedRoll = random.nextFloat()
 
-        let speedDp: Float
-        if bucket < 0.34 {
-            speedDp = 58 + random.nextFloat() * 22
-        } else if bucket < 0.68 {
-            speedDp = 64 + random.nextFloat() * 24
-        } else if bucket < 0.83 {
-            speedDp = 108 + random.nextFloat() * 34
-        } else {
-            speedDp = 88 + random.nextFloat() * 42
-        }
-        let towardWeight: Float = bucket < 0.68 ? 0.86 : (bucket < 0.83 ? 0.58 : 0.32)
-        let lateralWeight = (1 - towardWeight) * side
-        let vx =
-            dp(v: speedDp) * (ux * towardWeight + (-uy) * lateralWeight)
-        let vy =
-            dp(v: speedDp) * (uy * towardWeight + ux * lateralWeight) * 0.34 +
-                dp(v: 30 + random.nextFloat() * 28)
+        // The loose ball starts in the dribbler's hand, exactly where startOneOnOneLooseBall would start it.
+        let start = stealerHuman ? botShotPresentation.held : humanShotPresentation.held
+        let handlerFeet = oneOnOneFeetWorld(human: !stealerHuman)
+        let stealerFeet = oneOnOneFeetWorld(human: stealerHuman)
+        let knock = StealKnock.knock(
+            ballX: start.x, ballZ: start.z, handlerX: handlerFeet.x, handlerZ: handlerFeet.z, stealerX: stealerFeet.x,
+            stealerZ: stealerFeet.z, bucket: bucket, speedRoll: speedRoll, side: side
+        )
 
         startOneOnOneLooseBall(
             x: liveBall.x,
             y: liveBall.y,
-            vx: vx.coerceIn(-dp(v: 155), dp(v: 155)),
-            vy: vy.coerceIn(-dp(v: 70), dp(v: 165)),
-            claimDelaySeconds: Self.ONE_ON_ONE_STEAL_LOOSE_CLAIM_DELAY_SECONDS
+            vx: 0,
+            vy: 0,
+            claimDelaySeconds: StealKnock.STEALER_CLAIM_DELAY_S,
+            worldStart: start,
+            worldVelocity: CourtPoint(x: knock.vx, y: knock.vy, z: knock.vz),
+            stealerHuman: stealerHuman
+        )
+        logOneOnOneLooseBall(event: "steal knock by=\(stealerHuman ? "human" : "bot")")
+    }
+
+    func logOneOnOneLooseBall(event: String) {
+        guard let loose = worldLooseBall else { return }
+        let p = loose.position
+        let v = loose.velocity
+        let human = oneOnOneFeetWorld(human: true)
+        let bot = oneOnOneFeetWorld(human: false)
+        ALog.i(
+            "TRIPLE_PLAY",
+            "\(event) age=\(AFormat.format("%.2f", oneOnOneLooseBallAgeSeconds)) ball=(\(AFormat.format("%.2f", p.x)),\(AFormat.format("%.2f", p.y)),\(AFormat.format("%.2f", p.z)))" +
+                " v=(\(AFormat.format("%.2f", v.x)),\(AFormat.format("%.2f", v.y)),\(AFormat.format("%.2f", v.z)))" +
+                " dHuman=\(AFormat.format("%.2f", khypot(p.x - human.x, p.z - human.z)))" +
+                " dBot=\(AFormat.format("%.2f", khypot(p.x - bot.x, p.z - bot.z)))" +
+                " humanToBot=\(AFormat.format("%.2f", khypot(human.x - bot.x, human.z - bot.z)))"
         )
     }
 
@@ -2215,6 +2251,10 @@ extension TripleShotCourtView {
                 dp(v: (16 + 18 * (effectiveSteal / 100)) * sideScale * oneOnOneDefense.stealReachScale)
             let rdx = liveBall.x - reachHand.x
             let rdy = liveBall.y - reachHand.y
+            ALog.i(
+                "TRIPLE_PLAY",
+                "steal bot reach hit=\(rdx * rdx + rdy * rdy <= reach * reach) handToBallDp=\(AFormat.format("%.1f", ksqrt(rdx * rdx + rdy * rdy) / density)) reachDp=\(AFormat.format("%.1f", reach / density)) level=\(oneOnOneDefense.level.name)"
+            )
             if rdx * rdx + rdy * rdy <= reach * reach {
                 playerMoveAnimator?.cancel()
                 startOneOnOneStealDeflection(
@@ -2236,12 +2276,14 @@ extension TripleShotCourtView {
         claimDelaySeconds: Float = TripleShotCourtView.ONE_ON_ONE_REBOUND_CLAIM_MIN_AGE_SECONDS,
         gravityPxPerSec2: Float? = nil,
         worldStart: CourtPoint? = nil,
-        worldVelocity: CourtPoint? = nil
+        worldVelocity: CourtPoint? = nil,
+        stealerHuman: Bool? = nil
     ) {
         if !oneOnOneEnabled { return }
         removeCallbacks(oneOnOneLooseBallFrameRunnable)
         cancelHumanIdleDribble()
         botMoveAnimator?.cancel()
+        oneOnOneLooseBallStealerHuman = stealerHuman
         switch sharedHorseBallOwner {
         case .some(.HUMAN):
             oneOnOneLooseBallLastOwnerHuman = true
@@ -2298,6 +2340,7 @@ extension TripleShotCourtView {
 
     func claimOneOnOneLooseBall(human: Bool) {
         if !oneOnOneEnabled || !oneOnOneLooseBallActive { return }
+        logOneOnOneLooseBall(event: "loose claim by=\(human ? "human" : "bot")")
         stopOneOnOneLooseBall()
         let now = ASystem.nanoTime()
         if human {
@@ -2396,9 +2439,12 @@ extension TripleShotCourtView {
         let jumping = now < (human ? oneOnOneHumanJumpUntilNanos : oneOnOneBotJumpUntilNanos)
         let jump = (human ? oneOnOneHumanJumpOffsetPx(now: now) : oneOnOneBotJumpOffsetPx(now: now)) / density * Float(0.012)
         let reachHeight: Float = jumping ? Float(2.1) + jump : Float(1.45)
-        if ball.y > reachHeight || horizontal > 0.85 { return nil }
+        if ball.y > reachHeight || horizontal > StealKnock.GRAB_RADIUS_M { return nil }
         if oneOnOneLooseBallAgeSeconds < Self.ONE_ON_ONE_GROUND_PICKUP_MIN_AGE_SECONDS { return nil }
-        return OneOnOneReboundCandidate(human: human, score: horizontal / Float(0.85) - (jumping ? Float(0.04) : Float(0)))
+        // After a steal knock the player who lost the dribble reacts later than the stealer.
+        let stealer = oneOnOneLooseBallStealerHuman
+        if let stealer = stealer, !StealKnock.mayClaim(ageS: oneOnOneLooseBallAgeSeconds, lostTheBall: stealer != human) { return nil }
+        return OneOnOneReboundCandidate(human: human, score: horizontal / StealKnock.GRAB_RADIUS_M - (jumping ? Float(0.04) : Float(0)))
     }
 
     func updateOneOnOneBotLooseBallChase(dt: Float, now: Int64) {
@@ -2703,6 +2749,11 @@ extension TripleShotCourtView {
 
     func wasLastOneOnOneHumanShotBlockedByBot() -> Bool {
         return oneOnOneEnabled && oneOnOneHumanShotBlocked
+    }
+
+    /** Who knocked the last loose ball out of the dribble: true the person, false the bot, null a rebound. */
+    func oneOnOneLastLooseBallStealerHuman() -> Bool? {
+        return oneOnOneEnabled ? oneOnOneLooseBallStealerHuman : nil
     }
 
     /**

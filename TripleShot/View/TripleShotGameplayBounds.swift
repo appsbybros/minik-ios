@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotGameplayBounds.kt (Android f5bc7f9), statement by statement: ScreenBox and
+// Port of view/TripleShotGameplayBounds.kt (Android fea74ed; 1dd9986: the pole depth is ReboundPhysics.POLE_BEHIND_RIM),
+// statement by statement: ScreenBox and
 // TripleShotGameplayBounds. The Kotlin `object` is a Swift enum with static members; the Kotlin parameter names are
 // the labels (DESIGN 2.1), with the Kotlin positional call form beside them. `data class ScreenBox` is a struct.
 // `Pair<Float, Float>?` (a projected point) is the port's `(first: Float, second: Float)?` (TripleShotWorldMath.project,
@@ -54,7 +55,7 @@ enum TripleShotGameplayBounds {
     private static let BOARD_TOP_M: Float = 4.6
     private static let BOARD_HALF_WIDTH_M: Float = 1.3
     private static let BOARD_DEPTH_M: Float = 0.67
-    private static let POLE_DEPTH_M: Float = 1.65
+    private static let POLE_DEPTH_M: Float = ReboundPhysics.POLE_BEHIND_RIM
     private static let BASE_HALF_WIDTH_M: Float = 0.5
     private static let BASE_HALF_DEPTH_M: Float = 0.6
     private static let RIM_RADIUS_M: Float = 0.55

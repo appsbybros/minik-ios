@@ -1,9 +1,12 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test app/src/test/.../view/TripleShotCourtFloorCalibrationTest.kt (Android 2ba5512, new in
-// 1954eb9 / ba178d9 / 45f3262): the same cases, numbers and tolerances. `assertSame` on the data class is equality
-// here (structs); the Kotlin `mapOf` of measured corners is an ordered array; a destructured Pair is a Swift tuple.
+// Port of the Android unit test app/src/test/.../view/TripleShotCourtFloorCalibrationTest.kt (Android fea74ed, new in
+// 1954eb9 / ba178d9 / 45f3262; the team floor tests since 77106e2 / 1dd9986): the same cases, numbers and tolerances.
+// `assertSame` on the data class is equality here (structs); the Kotlin `mapOf` of measured corners is an ordered
+// array; a destructured Pair is a Swift tuple. `photo.copy(nearLimitT = 2f)` is a mutated copy. Kotlin's
+// `paint !== cal.TEAM_PHOENIX_BEACH` (not the same object) is "not the same six values" here (structs have no identity).
+// TripleShotCourtCatalog.teamCourtIds / TEAM_DEFAULT_ID and game/TeamCourtFloor are the team-court port's.
 
 final class TripleShotCourtFloorCalibrationTest: XCTestCase {
     private typealias Cal = TripleShotCourtFloorCalibration
@@ -83,6 +86,63 @@ final class TripleShotCourtFloorCalibrationTest: XCTestCase {
             XCTAssertTrue(nearEnd < 0.53, id)
             XCTAssertEqual(1.1, photo.nearLimitT, accuracy: 0, id)
         }
+    }
+
+    func testTheFourMagicalCourtsArePlayableInTeamGames() {
+        let team = TripleShotCourtCatalog.teamCourtIds
+        for (id, _) in measured { XCTAssertTrue(team.contains(id), id) }
+        // Every team court is a two-basket landscape picture in the catalogue, never the forest portrait.
+        for id in team {
+            XCTAssertEqual(id, TripleShotCourtCatalog.find(id).id)
+            XCTAssertFalse(Cal.usesForestArt(id), id)
+        }
+        XCTAssertFalse(team.contains("enchanted_forest"))
+        XCTAssertTrue(team.contains(TripleShotCourtCatalog.TEAM_DEFAULT_ID))
+    }
+
+    private func sameCourt(_ a: TeamCourtFloor.PaintedHalfCourt, _ b: TeamCourtFloor.PaintedHalfCourt) -> Bool {
+        return a.endLineDz == b.endLineDz && a.ringDz == b.ringDz && a.halfLineDz == b.halfLineDz && a.ringX == b.ringX
+            && a.sidelineX == b.sidelineX && a.sidelineXAtHalfLine == b.sidelineXAtHalfLine
+    }
+
+    /**
+     * 2x2 / 3x3 (owner 2026-12-03, baskets inside the court): every team court's painted end line lies on the
+     * out-of-bounds line 1.63 m behind the ring, its basket spot under the ring and its half-court line on the
+     * middle, the same at both ends.
+     */
+    func testTheTeamFloorLaysEachPaintedCourtAroundTheBaskets() {
+        for id in TripleShotCourtCatalog.teamCourtIds {
+            let paint = Cal.teamPaint(id)
+            let photo = Cal.floorPhoto(id)
+            var deep = photo
+            deep.nearLimitT = 2
+            func row(_ dz: Float) -> Float { return Cal.pictureUv(deep, 0, dz).second }
+            for end: Float in [-1, 1] {
+                let line = TeamCourtFloor.END_LINE_M - TeamCourtFloor.LINE_KEEP_M
+                XCTAssertEqual(row(paint.endLineDz + TeamCourtFloor.LINE_KEEP_M), Cal.teamPictureUv(id, 0, end * line).second,
+                               accuracy: 1e-4, id)
+                XCTAssertEqual(row(paint.ringDz), Cal.teamPictureUv(id, 0, end * TeamCourtFloor.RING_M).second, accuracy: 1e-4, id)
+                XCTAssertEqual(row(paint.halfLineDz), Cal.teamPictureUv(id, 0, 0).second, accuracy: 1e-4, id)
+                // Sideways the basket spot is under the ring and the painted sidelines on the out-of-bounds lines.
+                let (u, _) = Cal.teamPictureUv(id, 0, end * TeamCourtFloor.RING_M)
+                XCTAssertEqual(Cal.pictureUv(photo, paint.ringX, paint.ringDz).first, u, accuracy: 1e-4, id)
+            }
+            let near = Cal.teamPictureUv(id, 2, -7.0)
+            let far = Cal.teamPictureUv(id, 2, 7.0)
+            XCTAssertEqual(near.first, far.first, id)
+            XCTAssertEqual(near.second, far.second, id)
+            // Every picture has its own court (the default is Phoenix Beach).
+            if id != TripleShotCourtCatalog.TEAM_DEFAULT_ID { XCTAssertTrue(!sameCourt(paint, Cal.TEAM_PHOENIX_BEACH), id) }
+        }
+    }
+
+    func testSkyCastlesPaintedEndLineLandsOnTheOutOfBoundsLine() {
+        // Found in the picture's own pixels: the far end line is the white row 304 (rows 301-303 are the blue court
+        // edge, the marble starts above row 300).
+        let (_, v) = Cal.teamPictureUv("skyforge_peaks", 0, TeamCourtFloor.END_LINE_M)
+        XCTAssertEqual(304, v * 941, accuracy: 1.5)
+        let (_, back) = Cal.teamPictureUv("skyforge_peaks", 0, -TeamCourtFloor.END_LINE_M)
+        XCTAssertEqual(304, back * 941, accuracy: 1.5)
     }
 
     func testTheBasketStandsOnTheMiddleOfThePaintedKey() {

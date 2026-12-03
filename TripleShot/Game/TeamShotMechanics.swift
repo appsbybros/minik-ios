@@ -1,7 +1,8 @@
 import Foundation
 
-// Port of game/TeamShotMechanics.kt (Android 69f01a4), statement by statement: TeamCourtMetres, TeamShotPlanner and
-// TeamMovementRules. 0260a47: the dunk is decided by TeamDunkRules (dunk ability from dunking and jumping, the rim
+// Port of game/TeamShotMechanics.kt (Android fea74ed), statement by statement: TeamCourtMetres, TeamShotPlanner and
+// TeamMovementRules. fea74ed (1dd9986): every team court has its own painted 3-point line table, measured with the
+// picture laid around the baskets (TeamCourtFloor), including the four magical courts of 77106e2. 0260a47: the dunk is decided by TeamDunkRules (dunk ability from dunking and jumping, the rim
 // contest, no 2 m/s gate); `jumping` defaults to `dunking` like Kotlin's `jumping: Int = dunking` (Swift: `Int?`).
 // Kotlin `object`s are Swift enums with static members; the Kotlin parameter names are the labels
 // (DESIGN 2.1), and every function also has its Kotlin positional call form. `data class Plan` is a struct with the
@@ -40,23 +41,45 @@ enum TeamCourtMetres {
 
     /**
      * The painted 3-point line, as the player sees it on the floor, in metres from the middle of the basket,
-     * sampled every 10 degrees from straight on (0 = toward mid-court) to along the baseline (90) and behind it.
-     * Measured from the court photographs after the renderer's floor reprojection (TripleShotPremiumRenderer
-     * mode 2), around the basket the 3D world draws. The painted arc is not a circle on these floors (about 4 m
-     * straight on, 6.5-7.3 m in the corners) and the photographs are not quite symmetric, so each side
-     * (world x below / above the basket) has its own table.
+     * sampled every 10 degrees from straight on (0 = toward mid-court) to along the end line (90) and behind it.
+     * Measured on 2026-12-03 from each court picture laid on the floor by TeamCourtFloor (the painted basket spot on
+     * the ring, the painted end line on the out-of-bounds line), along rays from the middle of the ring. The court
+     * is two-thirds of a real court's length, so the painted arc is about 4.6-5.0 m straight on and 6.2-7.3 m to
+     * the sides; near the end line it runs straight, like the corner parts of a real 3-point line. The pictures are
+     * not quite symmetric, so each side (world x below / above the basket) has its own table. At 110 degrees the
+     * ray leaves the court before it meets the line, so the 100-degree value is repeated.
      */
-    private static let SUNSET_PULSE_LEFT: [Float] = [4.03, 4.08, 4.15, 4.29, 4.45, 4.70, 5.01, 5.39, 5.90, 6.47, 6.89, 7.20]
-    private static let SUNSET_PULSE_RIGHT: [Float] = [4.03, 4.10, 4.25, 4.43, 4.72, 5.05, 5.46, 6.02, 6.64, 7.31, 7.50, 7.60]
-    private static let SUNSET_COVE_LEFT: [Float] = [5.20, 5.25, 5.35, 5.49, 5.61, 5.76, 5.93, 6.17, 6.34, 6.60, 6.85, 7.00]
-    private static let SUNSET_COVE_RIGHT: [Float] = [5.20, 5.26, 5.37, 5.51, 5.67, 5.85, 6.05, 6.29, 6.49, 6.75, 7.00, 7.20]
+    private static let PHOENIX_BEACH_LEFT: [Float] = [4.80, 4.83, 4.93, 5.06, 5.21, 5.44, 5.71, 6.02, 6.34, 6.59, 6.75, 6.75]
+    private static let PHOENIX_BEACH_RIGHT: [Float] = [4.80, 4.87, 5.00, 5.18, 5.43, 5.74, 6.12, 6.54, 6.97, 7.28, 7.28, 7.28]
+    private static let WIZARDS_SHORE_LEFT: [Float] = [4.78, 4.80, 4.92, 5.00, 5.16, 5.40, 5.67, 5.99, 6.35, 6.43, 6.57, 6.57]
+    private static let WIZARDS_SHORE_RIGHT: [Float] = [4.78, 4.85, 4.98, 5.16, 5.38, 5.64, 5.98, 6.34, 6.71, 6.84, 7.02, 7.02]
+    private static let MERMAID_LAGOON_LEFT: [Float] = [4.94, 4.97, 5.10, 5.23, 5.45, 5.72, 6.03, 6.38, 6.70, 6.77, 6.89, 6.89]
+    private static let MERMAID_LAGOON_RIGHT: [Float] = [4.94, 4.97, 5.10, 5.29, 5.52, 5.84, 6.20, 6.60, 6.95, 7.03, 7.17, 7.17]
+    /**
+     * Fairy Falls' picture is too busy to read along single rays: its arc was fitted on the floor instead, a 5.87 m
+     * circle centred 0.82 m behind the ring, running straight 5.68 m (left) and 5.56 m (right) out near the end line.
+     */
+    private static let FAIRY_FALLS_LEFT: [Float] = [5.05, 5.07, 5.10, 5.16, 5.24, 5.34, 5.45, 5.57, 5.71, 5.68, 5.77, 5.77]
+    private static let FAIRY_FALLS_RIGHT: [Float] = [5.05, 5.05, 5.08, 5.13, 5.20, 5.28, 5.38, 5.50, 5.63, 5.56, 5.65, 5.65]
+    private static let SKY_CASTLE_LEFT: [Float] = [4.72, 4.73, 4.85, 5.02, 5.21, 5.45, 5.72, 5.97, 6.15, 6.11, 6.19, 6.19]
+    private static let SKY_CASTLE_RIGHT: [Float] = [4.72, 4.77, 4.90, 5.14, 5.40, 5.71, 6.02, 6.36, 6.60, 6.59, 6.68, 6.68]
+    private static let ICE_PALACE_LEFT: [Float] = [4.60, 4.67, 4.79, 4.95, 5.17, 5.44, 5.70, 5.96, 6.19, 6.19, 6.26, 6.26]
+    private static let ICE_PALACE_RIGHT: [Float] = [4.60, 4.67, 4.79, 5.01, 5.24, 5.53, 5.85, 6.20, 6.53, 6.60, 6.68, 6.68]
+    private static let RAINBOW_RAIN_LEFT: [Float] = [4.58, 4.63, 4.71, 4.85, 5.01, 5.25, 5.54, 5.82, 6.08, 6.18, 6.26, 6.26]
+    private static let RAINBOW_RAIN_RIGHT: [Float] = [4.58, 4.65, 4.76, 4.98, 5.22, 5.56, 5.92, 6.32, 6.67, 6.81, 6.90, 6.90]
+    private static let MOONLIGHT_ARENA_LEFT: [Float] = [4.62, 4.64, 4.74, 4.85, 5.04, 5.27, 5.54, 5.83, 6.10, 6.20, 6.28, 6.28]
+    private static let MOONLIGHT_ARENA_RIGHT: [Float] = [4.62, 4.68, 4.80, 4.97, 5.25, 5.57, 5.94, 6.34, 6.68, 6.83, 6.93, 6.93]
 
     private static func table(courtId: String, left: Bool) -> [Float] {
         switch courtId {
-        case "sunset_cove": return left ? SUNSET_COVE_LEFT : SUNSET_COVE_RIGHT
-        // neon_tide is painted like sunset_pulse. neon_falls has no matching floor around its baskets,
-        // so it uses the same line as the default court.
-        default: return left ? SUNSET_PULSE_LEFT : SUNSET_PULSE_RIGHT
+        case "neon_tide": return left ? WIZARDS_SHORE_LEFT : WIZARDS_SHORE_RIGHT
+        case "sunset_cove": return left ? MERMAID_LAGOON_LEFT : MERMAID_LAGOON_RIGHT
+        case "neon_falls": return left ? FAIRY_FALLS_LEFT : FAIRY_FALLS_RIGHT
+        case "skyforge_peaks": return left ? SKY_CASTLE_LEFT : SKY_CASTLE_RIGHT
+        case "frostline": return left ? ICE_PALACE_LEFT : ICE_PALACE_RIGHT
+        case "rain_break": return left ? RAINBOW_RAIN_LEFT : RAINBOW_RAIN_RIGHT
+        case "midnight_arena": return left ? MOONLIGHT_ARENA_LEFT : MOONLIGHT_ARENA_RIGHT
+        default: return left ? PHOENIX_BEACH_LEFT : PHOENIX_BEACH_RIGHT
         }
     }
 

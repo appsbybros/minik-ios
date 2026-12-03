@@ -117,9 +117,9 @@ final class AudioTests: XCTestCase {
     }
 
     private func scene(_ balls: [TripleShotWorldBall], _ actors: [TripleShotWorldActor] = [],
-                       netSway: Float = 0) -> TripleShotWorldSnapshot {
+                       nets: [NetReaction.Pose] = []) -> TripleShotWorldSnapshot {
         return TripleShotWorldSnapshot(timeNanos: 0, courtId: "sunset_pulse", teamSize: 1, actors: actors, balls: balls,
-                                       hoops: [], atmosphere: .NONE, netSway: netSway)
+                                       hoops: [], atmosphere: .NONE, nets: nets)
     }
 
     /// One frame in which `id` holds the only ball.
@@ -204,12 +204,13 @@ final class AudioTests: XCTestCase {
         XCTAssertEqual(played, [AudioTests.CATCH, AudioTests.BOUNCE])
     }
 
-    /// Android a3f8ec2: the net sway of a frame plays nothing; the court calls contact(SWISH) when the ball goes in.
+    /// Android a3f8ec2: the net's movement in a frame plays nothing; the court calls contact(SWISH) when the ball goes
+    /// in. Android fea74ed (33e7e87): the frame carries each net's NetReaction pose instead of a sway.
     func testTheNetSwayNoLongerPlaysASwish() {
         loadAll()
-        audio.frame(scene([], netSway: 0.02))
+        audio.frame(scene([], nets: [NetReaction.Pose(swingX: 0.02, swingZ: 0, stretch: 0.1, squeeze: 0.04)]))
         clock.now += 1000
-        audio.frame(scene([], netSway: -0.5))
+        audio.frame(scene([], nets: [NetReaction.Pose(swingX: -0.5, swingZ: 0.1, stretch: -0.05, squeeze: -0.02)]))
         XCTAssertTrue(pool.plays.isEmpty)
     }
 

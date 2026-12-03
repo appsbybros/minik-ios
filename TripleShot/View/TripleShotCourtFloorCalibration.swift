@@ -1,10 +1,14 @@
 import Foundation
 
-// Port of view/TripleShotCourtFloorCalibration.kt (Android 2ba5512, new in 1954eb9 / ba178d9 / 45f3262), statement by
+// Port of view/TripleShotCourtFloorCalibration.kt (Android fea74ed, new in 1954eb9 / ba178d9 / 45f3262), statement by
 // statement. Kotlin `object TripleShotCourtFloorCalibration` -> an enum with static members; the two data classes are
 // Hashable structs (with the Kotlin positional initialiser too). A Kotlin `Pair<Float, Float>` result is a
 // `(first: Float, second: Float)` tuple. Every function has the labelled form (the Kotlin parameter names) and the
 // positional form. Float maths in the Kotlin operation order.
+// fea74ed (1dd9986): each court picture's painted half court (TEAM_* tables, teamPaint, TEAM_MIN_T) and the 2x2 / 3x3
+// floor lookup teamPictureUv, laid around the game's baskets by game/TeamCourtFloor. The TEAM_* values are built with
+// the labelled TeamCourtFloor.PaintedHalfCourt initialiser and every one of its six values (Kotlin leaves
+// sidelineXAtHalfLine at its default, sidelineX, except Fairy Falls).
 
 /**
  * Where a court picture's far half lands on the GPU world floor (TripleShotPremiumRenderer, uFloorPhoto).
@@ -141,6 +145,64 @@ enum TripleShotCourtFloorCalibration {
         return (first: u, second: v)
     }
 
+    /*
+     * Each picture's painted half court in its own picture metres (the 1-on-1 metric above), measured on
+     * 2026-12-03 from the pictures: the end line (the painted line itself), the middle of the restricted arc under
+     * the far basket, the half-court line, that arc's x and half the distance between the painted sidelines.
+     * The AI-painted courts differ: the basket spot is 0.45 m (Sky Castle) to 1.8 m (Fairy Falls) in front of the
+     * end line, and Mermaid Lagoon's and Fairy Falls' courts are narrower. game/TeamCourtFloor lays each one on the
+     * same real-looking team court.
+     */
+    static let TEAM_PHOENIX_BEACH = TeamCourtFloor.PaintedHalfCourt(
+        endLineDz: -1.40, ringDz: -0.11, halfLineDz: 10.73, ringX: 0.10, sidelineX: 7.955, sidelineXAtHalfLine: 7.955)
+    static let TEAM_WIZARDS_SHORE = TeamCourtFloor.PaintedHalfCourt(
+        endLineDz: -1.54, ringDz: -0.21, halfLineDz: 10.73, ringX: 0.04, sidelineX: 8.14, sidelineXAtHalfLine: 8.14)
+    static let TEAM_MERMAID_LAGOON = TeamCourtFloor.PaintedHalfCourt(
+        endLineDz: 0.63, ringDz: 1.94, halfLineDz: 11.45, ringX: -0.03, sidelineX: 6.90, sidelineXAtHalfLine: 6.90)
+    /** Fairy Falls' painted court is narrower at the far end than at the half-court line in picture metres. */
+    static let TEAM_FAIRY_FALLS = TeamCourtFloor.PaintedHalfCourt(
+        endLineDz: -0.96, ringDz: 0.86, halfLineDz: 10.22, ringX: 0.02, sidelineX: 5.06, sidelineXAtHalfLine: 5.78)
+    static let TEAM_SKY_CASTLE = TeamCourtFloor.PaintedHalfCourt(
+        endLineDz: -0.17, ringDz: 0.28, halfLineDz: 10.78, ringX: 0.01, sidelineX: 7.935, sidelineXAtHalfLine: 7.935)
+    static let TEAM_ICE_PALACE = TeamCourtFloor.PaintedHalfCourt(
+        endLineDz: -0.43, ringDz: 0.37, halfLineDz: 10.705, ringX: 0.06, sidelineX: 7.97, sidelineXAtHalfLine: 7.97)
+    static let TEAM_RAINBOW_RAIN = TeamCourtFloor.PaintedHalfCourt(
+        endLineDz: -0.81, ringDz: 0.14, halfLineDz: 10.73, ringX: 0.07, sidelineX: 7.94, sidelineXAtHalfLine: 7.94)
+    static let TEAM_MOONLIGHT_ARENA = TeamCourtFloor.PaintedHalfCourt(
+        endLineDz: -0.83, ringDz: 0.26, halfLineDz: 10.76, ringX: 0.08, sidelineX: 7.94, sidelineXAtHalfLine: 7.94)
+
+    static func teamPaint(courtId: String) -> TeamCourtFloor.PaintedHalfCourt {
+        switch courtId {
+        case "neon_tide": return TEAM_WIZARDS_SHORE
+        case "sunset_cove": return TEAM_MERMAID_LAGOON
+        case "neon_falls": return TEAM_FAIRY_FALLS
+        case "skyforge_peaks": return TEAM_SKY_CASTLE
+        case "frostline": return TEAM_ICE_PALACE
+        case "rain_break": return TEAM_RAINBOW_RAIN
+        case "midnight_arena": return TEAM_MOONLIGHT_ARENA
+        default: return TEAM_PHOENIX_BEACH
+        }
+    }
+
+    /** The team floor reads at most this far above the picture's t = 0 row (behind its end line). */
+    static let TEAM_MIN_T: Float = -0.2
+
+    /**
+     * Picture position (u, v), 0..1, that the 2x2 / 3x3 floor shows at (x, z) metres from the middle of the court
+     * (TeamCourtFloor: the painted court laid around the game's baskets, the same at both ends).
+     */
+    static func teamPictureUv(courtId: String, xM: Float, zM: Float) -> (first: Float, second: Float) {
+        let photo = floorPhoto(courtId: courtId)
+        let paint = teamPaint(courtId: courtId)
+        let dz = TeamCourtFloor.pictureDz(p: paint, zM: zM)
+        let t = ((dz + 1.5) / 12.3).coerceIn(TEAM_MIN_T, 1.1)
+        let ratio = photo.baselineWidth / photo.nearWidth
+        let den: Float = 1 + (ratio - 1) * t
+        let u: Float = 0.5 + TeamCourtFloor.pictureX(p: paint, xM: xM, dz: dz) / 16 * photo.baselineWidth / den
+        let v = (photo.baselineV + (photo.nearV * ratio - photo.baselineV) * t) / den
+        return (first: u, second: v)
+    }
+
     /// Kotlin positional call forms.
     static func floorPhoto(_ courtId: String) -> TripleShotFloorPhoto { return floorPhoto(courtId: courtId) }
     static func ground(_ courtId: String) -> TripleShotGroundColor? { return ground(courtId: courtId) }
@@ -148,5 +210,9 @@ enum TripleShotCourtFloorCalibration {
     static func floorT(_ dzM: Float, _ nearLimitT: Float = 1) -> Float { return floorT(dzM: dzM, nearLimitT: nearLimitT) }
     static func pictureUv(_ photo: TripleShotFloorPhoto, _ dxM: Float, _ dzM: Float) -> (first: Float, second: Float) {
         return pictureUv(photo: photo, dxM: dxM, dzM: dzM)
+    }
+    static func teamPaint(_ courtId: String) -> TeamCourtFloor.PaintedHalfCourt { return teamPaint(courtId: courtId) }
+    static func teamPictureUv(_ courtId: String, _ xM: Float, _ zM: Float) -> (first: Float, second: Float) {
+        return teamPictureUv(courtId: courtId, xM: xM, zM: zM)
     }
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 8720cf8, unchanged in these lines since 2ba5512), part 1 of 2:
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android fea74ed, unchanged in these lines since 2ba5512), part 1 of 2:
 // lines 1-1633 (spec 15-one1).
 //
 // This file declares the class (DESIGN 2.9 / 2.10): every stored property of the whole Kotlin class, the nested
@@ -8,7 +8,7 @@ import Foundation
 // (lifecycle wiring, the touch router, two-finger and press-and-hold gathers, the live-dribble pump fake, the shot
 // press (jump shot, layup, dunk, fadeaway from the run), the release timing and release meter, the big % card, the
 // shot-chance model, the seeded make/miss translation, the bot's fake/jump reads, the dribble-move detectors).
-// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1634-3359) holds the ball-state handler, the sensor listener
+// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1634-3389) holds the ball-state handler, the sensor listener
 // methods, the human release, the bot AI, the possession questions, the HUD, the end of
 // the game, the rating helpers and the companion object (all constants, `newInstance`).
 //

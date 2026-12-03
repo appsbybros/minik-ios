@@ -28,6 +28,12 @@ import UIKit
 // whose hands reach the ball takes it; the rebound chase runs to the path's intercept point. A screener's roll may now
 // go up for an alley-oop: the go-up roll is the draw after the test's own nextInt() check (seed 6: raw value 5, 0.1408,
 // below the 0.34 teammate chance; seed 10: raw value 4, 0.4807, not; Kotlin XorWowRandom reproduced in Python).
+//
+// Android fea74ed: the painted 3-point line tables changed (4.80 m straight on at sunset_pulse), so the computer's shot
+// quality values below were recomputed with the same float32 emulation (it reproduces every earlier f5bc7f9 value bit
+// for bit with the old tables); they are marked "fea74ed". The off-ball rule of 2026-12-02 (TeamOffBallRules)
+// replaced maybePlanOffBallAction, and a run faces the nearest of the four views as the camera sees it
+// (game/SpriteFacing, with the 14-degree hysteresis).
 
 private typealias Court = TripleShotTeamCourtView
 private typealias CourtActor = TripleShotTeamCourtView.Actor
@@ -166,19 +172,19 @@ final class TeamCourtPart2Tests: XCTestCase {
         assertBits(court.distance(a: h0, b: actor(court, "O0")), 0x42c80000, "distance 100")
         assertBits(court.distanceToHoop(a: h0), 0x43480000, "distanceToHoop 200")
         assertBits(court.contest01(shooter: h0), 0x3f2416ce, "contest01 (0.640973)")
-        // f5bc7f9: 6.8 m straight out, 2.77 m past the painted line (4.03 m): a three with 2.27 m * 7 heave points.
-        assertBits(court.aiShotQuality(actor: h0), 0x3f0d1de2, "aiShotQuality contested (0.5512372, f5bc7f9)")
+        // fea74ed: 6.8 m straight out, 2.0 m past the painted line (4.80 m): a three with 1.5 m * 7 heave points.
+        assertBits(court.aiShotQuality(actor: h0), 0x3f1aea46, "aiShotQuality contested (0.6051372, fea74ed)")
         place(court, "O0", 1300, 300)
         assertBits(court.contest01(shooter: h0), 0x00000000, "contest01 open")
-        assertBits(court.aiShotQuality(actor: h0), 0x3f396bb9, "aiShotQuality open (0.72429997, f5bc7f9)")
+        assertBits(court.aiShotQuality(actor: h0), 0x3f47381d, "aiShotQuality open (0.7782, fea74ed)")
         place(court, "H0", 834, 404)
         assertBits(court.aiShotQuality(actor: h0), 0x3f67e281, "aiShotQuality 3.4 m: mid-range (0.9057999)")
         place(court, "H0", 834, 704)
-        assertBits(court.aiShotQuality(actor: h0), 0x3e7e425c, "aiShotQuality 13.6 m: a heave (0.24830002, f5bc7f9)")
+        assertBits(court.aiShotQuality(actor: h0), 0x3e9ab9f4, "aiShotQuality 13.6 m: a heave (0.30219996, fea74ed)")
 
         place(court, "H0", 834, 600); place(court, "H1", 600, 450); place(court, "O0", 700, 540); place(court, "O1", 1300, 800)
         assertBits(court.passLaneSafety(from: h0, to: actor(court, "H1")), 0x3e21cbcd, "passLaneSafety")
-        assertBits(court.aiPassScore(from: h0, to: actor(court, "H1")), 0x3ec9c361, "aiPassScore (0.39406875, f5bc7f9)")
+        assertBits(court.aiPassScore(from: h0, to: actor(court, "H1")), 0x3ed31ab9, "aiPassScore (0.41231325, fea74ed)")
         assertBits(court.distancePointToSegment(p: APointF(700, 540), a: APointF(834, 600), b: APointF(600, 450)),
                    0x41ae6b9f, "distancePointToSegment")
         assertBits(court.distancePointToSegment(p: APointF(10, 10), a: APointF(3, 4), b: APointF(3.01, 4)),
@@ -403,7 +409,7 @@ final class TeamCourtPart2Tests: XCTestCase {
 
     func testHelpDefenderScoreUsesTheKotlinParseOfTheIfElse() {
         // Kotlin: `assignmentThreat * if (stat) 54f else 44f - distance * 0.035f` multiplies the threat by
-        // (44 - distance * 0.035): H2 wins (f5bc7f9: 23.032654 against H1's 18.11893).
+        // (44 - distance * 0.035): H2 wins (fea74ed: 23.032654 against H1's 17.09785).
         let court = makeCourt([MAYA, MAYA, MAYA], [MAYA, MAYA, MAYA])
         court.possession = .OPPONENT
         actor(court, "O0").hasBall = true
@@ -412,8 +418,8 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.defensiveAssignments["H0"] = "O0"
         court.defensiveAssignments["H1"] = "O1"
         court.defensiveAssignments["H2"] = "O2"
-        // f5bc7f9: the painted line is not symmetric: O1 (left) is 0.52 m past it, O2 (right) 0.12 m inside it.
-        assertBits(court.aiShotQuality(actor: actor(court, "O1")), 0x3f61cdfe, "threat O1 (0.88204944, f5bc7f9)")
+        // fea74ed: both 5.94 m out, inside the painted line on either side (6.04 m left, 6.57 m right): mid-range.
+        assertBits(court.aiShotQuality(actor: actor(court, "O1")), 0x3f67e281, "threat O1 (0.9057999, fea74ed)")
         assertBits(court.aiShotQuality(actor: actor(court, "O2")), 0x3f67e281, "threat O2 (0.9057999, f5bc7f9)")
         let helper = court.chooseHelpDefender(assignments: court.assignmentActors(), handler: actor(court, "O0"),
                                               now: court.gameTime())
@@ -434,8 +440,8 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.defensiveAssignments["O1"] = "H1"
         court.defensiveAssignments["O2"] = "H2"
         XCTAssertEqual(court.handlerIdleMs(handler: h0, now: now), 5000)
-        // No distance term for a stationary double team; f5bc7f9: H1 (left) is a slightly smaller threat than H2
-        // (0.19048 against 0.19820, both far past the painted line), so O1 wins.
+        // No distance term for a stationary double team; fea74ed: H1 (left) is a slightly smaller threat than H2
+        // (0.24490 against 0.25070, both far past the painted line), so O1 wins.
         XCTAssertEqual(court.chooseHelpDefender(assignments: court.assignmentActors(), handler: h0, now: now), "O1")
         XCTAssertNil(court.chooseHelpDefender(assignments: court.assignmentActors(), handler: nil, now: now))
     }
@@ -512,12 +518,15 @@ final class TeamCourtPart2Tests: XCTestCase {
         assertPoint(h1.x, h1.y, 0x4416fa98, 0x43f80ad1, "H1 after dt 0.032")
         assertPoint(h1.vx, h1.vy, 0x407a9800, 0xc07a9780, "H1 step")
         XCTAssertEqual(h1.motion, Motion.WALK)
-        XCTAssertEqual(h1.facing, Facing.SIDE)
+        // fea74ed (SpriteFacing): the step is 56 degrees right of "away from the camera" as the camera sees it, inside
+        // the 45 + 14 degree hysteresis of the BACK view H1 already shows.
+        XCTAssertEqual(h1.facing, Facing.BACK)
         XCTAssertFalse(h1.mirror)
         XCTAssertEqual(h1.lastMeaningfulMovementAt, now)
         assertPoint(o1.x, o1.y, 0x4494b71a, 0x4397071e, "O1 after dt 0.032 (f5bc7f9)")
+        // fea74ed (SpriteFacing): 277 degrees, far out of the BACK quarter: the side view mirrored for the left.
         XCTAssertEqual(o1.facing, Facing.SIDE)
-        XCTAssertTrue(o1.mirror, "mirror follows a left step larger than 1.4")
+        XCTAssertTrue(o1.mirror, "a step to the screen's left mirrors the side view")
         XCTAssertEqual(actor(court, "H0").x, 400, "the controlled human is never moved by the AI")
         court.advancePlannedMovement(now: now + 40)   // dt = 0.04
         assertPoint(h1.x, h1.y, 0x441833d5, 0x43f59856, "H1 after dt 0.04")
@@ -924,10 +933,11 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertEqual(actor(court, "O0").motion, Motion.IDLE)
     }
 
-    func testOffBallPlanningDrawOrder() {
-        // (seed, screen target after the call): one draw each (the cut branch never reaches its roll here).
-        let cases: [(Int64, String?)] = [(5, nil), (8, nil), (13, nil), (21, "H0")]
-        for (seed, screen) in cases {
+    /// fea74ed (TeamOffBallRules): one decision draws the move (TeamOffBallRules.choose on the rule's shares), then a
+    /// drift draws its length and a V-cut its reverse roll; a screen goes for the handler at once. The expected move
+    /// is computed here with the same rule and the same Kotlin XorWowRandom draws.
+    func testOffBallDecisionDrawsTheMoveThenItsOwnRoll() {
+        for seed: Int64 in [5, 8, 13, 21, 34, 55, 89] {
             let court = makeCourt([MAYA, "coach_67", MAYA], [MAYA, MAYA, MAYA])
             court.random = KotlinRandom(seed: seed)
             let now = court.gameTime()
@@ -943,29 +953,78 @@ final class TeamCourtPart2Tests: XCTestCase {
             court.defensiveAssignments["O1"] = "H1"
             court.defensiveAssignments["O2"] = "H2"
             let h1 = actor(court, "H1")
-            court.maybePlanOffBallAction(actor: h1, handler: h0, now: now)
-            XCTAssertEqual(h1.lastAiDecision, now)
-            XCTAssertEqual(h1.screenTargetId, screen, "seed \(seed)")
-            XCTAssertEqual(h1.actionLockUntil, screen == nil ? 0 : now + 950, "seed \(seed)")
-            XCTAssertEqual(h1.cutUntil, 0, "seed \(seed)")
-            XCTAssertEqual(court.random.nextInt(), nextIntAfter(seed: seed, draws: 1), "seed \(seed): one draw")
-            // The 680 ms gate (lastAiDecision, shared with the handler gate): a call 679 ms later draws nothing.
-            // Two values are consumed so far (the call's draw and the check above).
-            court.maybePlanOffBallAction(actor: h1, handler: h0, now: now + 679)
-            XCTAssertEqual(h1.lastAiDecision, now)
-            XCTAssertEqual(court.random.nextInt(), nextIntAfter(seed: seed, draws: 2), "seed \(seed): gated, no draw")
+            let handlerGuard = court.primaryDefenderFor(offense: h0) ?? court.nearestDefender(actor: h0, maxSource: 1000)
+            let pressured = handlerGuard.map { court.floorDistance(a: h0, b: $0) < TeamOffBallRules.PRESSURED_M } == true
+            let guardRatings = (court.primaryDefenderFor(offense: h1) ?? court.nearestDefender(actor: h1, maxSource: 1000))!
+                .profile.ratings
+            let shares = TeamOffBallRules.shares(r: h1.profile.ratings,
+                                                 guard: TeamOffBallRules.Guard(height: guardRatings.height,
+                                                                               agility: guardRatings.agility),
+                                                 canScreen: true, handlerPressured: pressured, excluded: [],
+                                                 threeOnThree: true)
+            let reference = KotlinRandom(seed: seed)
+            let expected = TeamOffBallRules.choose(shares: shares, random01: reference.nextFloat())
+            let plan = court.decideOffBallMove(actor: h1, handler: h0, now: now)
+            XCTAssertEqual(plan.move, expected, "seed \(seed)")
+            XCTAssertTrue(court.offBallPlans["H1"] === plan, "seed \(seed)")
+            XCTAssertEqual(plan.possessionAt, court.possessionStartedAt, "seed \(seed)")
+            if expected == .DRIFT || expected == .V_CUT { _ = reference.nextFloat() }
+            XCTAssertEqual(court.random.nextInt(), reference.nextInt(), "seed \(seed): the move's draws only")
+            if expected == .SCREEN {
+                XCTAssertEqual(h1.screenTargetId, "H0", "seed \(seed)")
+                XCTAssertEqual(h1.actionLockUntil, now + 950, "seed \(seed)")
+                XCTAssertEqual(plan.until, now + TeamOffBallRules.SCREEN_REACH_MS, "seed \(seed)")
+            } else {
+                XCTAssertNil(h1.screenTargetId, "seed \(seed)")
+            }
+            // The plan is kept for the rest of this possession: a second look the same moment draws nothing.
+            XCTAssertTrue(court.livePlan(actor: h1, now: now) === plan, "seed \(seed)")
         }
+    }
+
+    /// fea74ed: no set plays while the ball is still far up the floor (more than 10.5 m from the basket): spacing only.
+    func testNoOffBallDecisionWhileTheBallIsBroughtUp() {
+        let court = makeCourt([MAYA, "coach_67", MAYA], [MAYA, MAYA, MAYA])
+        court.random = KotlinRandom(seed: 5)
+        let now = court.gameTime()
+        court.possession = .HUMAN
+        court.possessionStartedAt = now - 5000
+        let h0 = actor(court, "H0")
+        h0.hasBall = true
+        place(court, "H0", 834, 700)                          // 13.6 m from the top basket
+        let h1 = actor(court, "H1")
+        court.runOffBallPlan(actor: h1, handler: h0, now: now)
+        XCTAssertNil(court.offBallPlans["H1"])
+        XCTAssertEqual(h1.travelScale, 0.54)
+        XCTAssertEqual(court.random.nextInt(), nextIntAfter(seed: 5, draws: 0))
     }
 
     // MARK: - Facing (spec 12 §4.13)
 
     func testFacingRules() {
         let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
-        XCTAssertEqual(court.facingForVelocity(dx: 3, dy: 1), Facing.SIDE)
-        XCTAssertEqual(court.facingForVelocity(dx: 1, dy: -3), Facing.BACK)
-        XCTAssertEqual(court.facingForVelocity(dx: 1, dy: 3), Facing.FRONT)
-        XCTAssertEqual(court.facingForVelocity(dx: 0.8, dy: 1), Facing.FRONT, "|dx| must exceed |dy| * 0.8")
-        XCTAssertEqual(court.facingForVelocity(dx: -0.81, dy: -1), Facing.SIDE)
+        // fea74ed (game/SpriteFacing): the nearest of the four views of the run as the camera sees it (0 = away from
+        // the camera, 90 = to the screen's right), kept until the run is 45 + 14 degrees from the view shown.
+        let runner = actor(court, "H1")
+        func face(_ facing: Facing, _ mirror: Bool, _ dx: Float, _ dy: Float) -> (Facing, Bool) {
+            runner.facing = facing
+            runner.mirror = mirror
+            let result = court.facingForVelocity(actor: runner, dx: dx, dy: dy)
+            return (result, runner.mirror)
+        }
+        var r = face(.BACK, false, 0, -3)        // 33 degrees: still the back view
+        XCTAssertEqual(r.0, Facing.BACK); XCTAssertFalse(r.1)
+        r = face(.BACK, false, 60, -16)          // 90 degrees: the side view, not mirrored
+        XCTAssertEqual(r.0, Facing.SIDE); XCTAssertFalse(r.1)
+        r = face(.SIDE, false, 68, 8)            // 139 degrees: 49 from the right view, kept
+        XCTAssertEqual(r.0, Facing.SIDE); XCTAssertFalse(r.1)
+        r = face(.SIDE, false, 57, 18)           // 161 degrees: clearly toward the camera now
+        XCTAssertEqual(r.0, Facing.FRONT); XCTAssertFalse(r.1)
+        r = face(.FRONT, false, -60, 16)         // 270 degrees: the side view mirrored for the left
+        XCTAssertEqual(r.0, Facing.SIDE); XCTAssertTrue(r.1)
+        r = face(.SIDE, true, -3, 0)             // 303 degrees: 33 from the left view, kept
+        XCTAssertEqual(r.0, Facing.SIDE); XCTAssertTrue(r.1)
+        runner.mirror = false
         let h1 = actor(court, "H1")
         place(court, "H1", 500, 500)
         XCTAssertEqual(court.facingTowardPoint(actor: h1, targetX: 600, targetY: 400), Facing.SIDE)
@@ -1045,23 +1104,23 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertEqual(Court.SUNSET_GEOMETRY.top.footY, 304)
         XCTAssertEqual(Court.SUNSET_GEOMETRY.bottom.rimY, 620)
         XCTAssertEqual(Court.SUNSET_GEOMETRY.bottom.footY, 758)
-        XCTAssertEqual(Court.NEON_FALLS_GEOMETRY.top.footY, 338)
-        XCTAssertEqual(Court.NEON_FALLS_GEOMETRY.bottom.rimY, 672)
         XCTAssertEqual(Court.SOURCE_PLAY_MIN_X, 309)
         XCTAssertEqual(Court.SOURCE_PLAY_MAX_Y, 805)
         XCTAssertEqual(Court.TEAM_FRAME_MS, 32)
         XCTAssertEqual(Court.TEAM_DRIBBLE_PERIOD_MS, 740)
         XCTAssertEqual(Court.STEAL_TRANSFER_DELAY_MS, 150)
-        XCTAssertEqual(Court.TEAM_FULL_COURT_STYLE_IDS, ["sunset_pulse", "sunset_cove", "neon_tide", "neon_falls"])
+        // fea74ed: the team courts are the catalog's (TEAM_FULL_COURT_STYLE_IDS and NEON_FALLS_GEOMETRY are gone).
         XCTAssertEqual(Court.FULL_COURT_STYLE_ID, "sunset_pulse")
+        XCTAssertEqual(Court.FULL_COURT_STYLE_ID, TripleShotCourtCatalog.TEAM_DEFAULT_ID)
         // f5bc7f9
         XCTAssertEqual(Court.SHOT_HOLD_DELAY_MS, 170)
         XCTAssertEqual(Court.SHOT_CLOCK_MS, 24_000)
         XCTAssertEqual(Court.WORLD_METRES_PER_DP, 0.012)
         XCTAssertEqual(Court.AI_CLOSE_FINISH_M, 2.6)
         XCTAssertEqual(Court.AI_OUT_OF_RANGE_DRIVE_MS, 5000)
-        XCTAssertEqual(Court.DUNK_HAND_IN_FRONT_M, 0.18)
-        XCTAssertEqual(Court.DUNK_HAND_ABOVE_RIM_M, 0.05)
+        // fea74ed (game/DunkPath): the whole ball over the rim, out in front of its middle.
+        XCTAssertEqual(Court.DUNK_HAND_IN_FRONT_M, DunkPath.HAND_IN_FRONT_M)
+        XCTAssertEqual(Court.DUNK_HAND_ABOVE_RIM_M, DunkPath.HAND_ABOVE_RIM_M)
         XCTAssertEqual(Court.DUNK_MIN_LIFT_M, 0.55)
         XCTAssertEqual(Court.DUNK_MAX_LIFT_M, 1.25)
         XCTAssertEqual(Court.ALLEY_OOP_GLIDE_M, 1.0)
@@ -1069,11 +1128,22 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertEqual(Court.KNOCKED_BALL_POP_MPS, 1.2)
         XCTAssertEqual(Court.REBOUND_SEED_SALT, 0x5EB0D0)
         XCTAssertEqual(Court.REBOUND_JUMP_MS, 650)
-        XCTAssertEqual(Court.BODY_HEIGHT_M, 1.85)
-        XCTAssertEqual(Court.BODY_HALF_WIDTH_M, 0.30)
+        // fea74ed (game/PlayerSize): the drawn body is 10 % bigger.
+        XCTAssertEqual(Court.BODY_HEIGHT_M, 1.85 * PlayerSize.WORLD_SCALE)
+        XCTAssertEqual(Court.BODY_HALF_WIDTH_M, 0.30 * PlayerSize.WORLD_SCALE)
         XCTAssertEqual(Court.HUMAN_LOB_GATHER_MS, 60)
         XCTAssertEqual(Court.MISSED_PASS_CARRY_MPS, 3.5)
         XCTAssertEqual(Court.HUMAN_CUT_LOB_MAX_M, 5.2)
         XCTAssertEqual(Court.HUMAN_LOB_REACTION_MS, 250)
+        // fea74ed
+        XCTAssertEqual(Court.SHOT_FACING_MIN_M, 0.6)
+        XCTAssertEqual(Court.OFF_BALL_FRONT_COURT_M, 10.5)
+        XCTAssertEqual(Court.CATCH_SHOT_SETTLE_MS, 300)
+        XCTAssertEqual(Court.CATCH_SHOT_WINDOW_MS, 1600)
+        XCTAssertEqual(Court.CATCH_SHOT_TAKE_CHANCE, 0.85)
+        XCTAssertEqual(Court.LOB_FLOOR_CATCH_M, 1.6)
+        XCTAssertEqual(Court.PERSON_PASS_LEAD_SHARE, 0.5)
+        XCTAssertEqual(Court.PERSON_PASS_MAX_LEAD_M, 1.0)
+        XCTAssertEqual(Court.GIVE_AND_GO_SAFE_LANE_M, 1.5)
     }
 }

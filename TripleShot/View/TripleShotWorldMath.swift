@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotWorldMath.kt (TripleShotGame 6c38131), statement by statement.
+// Port of view/TripleShotWorldMath.kt (TripleShotGame fea74ed), statement by statement. fea74ed: the camera's `eye`
+// (6a25958) and the actors' framed head height PlayerSize.scaledM(2.5) (58296b9).
 // Spec 06 sections 3.2, 4.6, 4.10 and 7; golden values 9.6 (Tests/TripleShotTests/WorldMathTests.swift).
 // The Kotlin matrices are hand-written (no android.opengl.Matrix): column-major FloatArray(16) in the GL convention
 // (clip z in [-w, w]), kept on the CPU exactly as Kotlin computes them; the Metal vertex shader remaps clip z
@@ -84,6 +85,11 @@ final class TripleShotWorldCamera {
     private(set) var view = [Float](repeating: 0, count: 16)
     private(set) var projection = [Float](repeating: 0, count: 16)
     private(set) var viewProjection = [Float](repeating: 0, count: 16)
+    /** Where the lens is (the eye of [view]). */
+    var eye: CourtPoint {
+        return CourtPoint(x: focusX - distance * TripleShotWorldMath.RIGHT_Z, y: focusY + distance * spec.elevation,
+                          z: focusZ + distance * TripleShotWorldMath.RIGHT_X)
+    }
 
     init(spec: TripleShotCameraSpec = TripleShotCameraSpec()) {
         self.spec = spec
@@ -131,7 +137,7 @@ final class TripleShotWorldCamera {
         }
         for a in scene.actors {
             include(x: a.position.x, y: a.position.y, z: a.position.z, padding: 0.45)
-            include(x: a.position.x, y: a.position.y + 2.5, z: a.position.z, padding: 0.45)
+            include(x: a.position.x, y: a.position.y + PlayerSize.scaledM(authoredM: 2.5), z: a.position.z, padding: 0.45)
         }
         if let it = hoop {
             include(x: it.x - 1.3, y: 4.65, z: it.z)

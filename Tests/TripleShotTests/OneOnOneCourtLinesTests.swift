@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test OneOnOneCourtLinesTest.kt (Android 2ba5512, app/src/test/.../game): the same cases
+// Port of the Android unit test OneOnOneCourtLinesTest.kt (Android fea74ed, app/src/test/.../game): the same cases
 // and numbers. `at(angle, metres)` computes `(sin(a) * metres).toFloat()` in Double like the JVM.
 
 final class OneOnOneCourtLinesTests: XCTestCase {
@@ -16,12 +16,12 @@ final class OneOnOneCourtLinesTests: XCTestCase {
         let (sx, sz) = at(0, 1)
         let (lx, lz) = at(-60, 1)
         let (rx, rz) = at(60, 1)
-        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: sx, dz: sz), 6.71, accuracy: 0.01)
-        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: lx, dz: lz), 6.78, accuracy: 0.01)
-        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: rx, dz: rz), 7.21, accuracy: 0.01)
-        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "frostline", dx: sx, dz: sz), 6.56, accuracy: 0.01)
-        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "rain_break", dx: sx, dz: sz), 6.45, accuracy: 0.01)
-        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "midnight_arena", dx: sx, dz: sz), 6.54, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: sx, dz: sz), 6.43, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: lx, dz: lz), 6.63, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "skyforge_peaks", dx: rx, dz: rz), 7.03, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "frostline", dx: sx, dz: sz), 6.16, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "rain_break", dx: sx, dz: sz), 6.28, accuracy: 0.01)
+        XCTAssertEqual(OneOnOneCourtLines.threeLineM(courtId: "midnight_arena", dx: sx, dz: sz), 6.28, accuracy: 0.01)
         // No longer the forest's line (7.92 m straight out).
         for court in ["skyforge_peaks", "frostline", "rain_break", "midnight_arena"] {
             XCTAssertTrue(OneOnOneCourtLines.threeLineM(courtId: court, dx: sx, dz: sz) < 7, court)

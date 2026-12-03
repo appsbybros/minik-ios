@@ -1,7 +1,13 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 2ba5512), LINES 4008-6007 at 2ba5512 (3940-5926 at 69f01a4),
-// statement by statement (spec 12-team2). 2ba5512 (feed623): a computer pump fake ends the dribble
+// Port of view/TripleShotTeamCourtView.kt (Android fea74ed), LINES 4267-6568 at fea74ed (4008-6007 at 2ba5512,
+// 3940-5926 at 69f01a4), statement by statement (spec 12-team2). fea74ed (see part 1's header): the rim helper
+// (rimHelperId), no computer reach on a ball just caught and computer-on-computer steals scaled (maybeAttemptAiSteal),
+// the off-ball decisions of both teams (OffBallPlan, decideOffBallMove, runOffBallPlan, catch shots and open catches;
+// the stored maps live in part 1), dribbleWay, the catch bookkeeping in giveBall, the dunk push, the ball dropping
+// through the reacting nets (netClocks, netSettleRemainingMs), the four camera views (facingForVelocity, spriteView,
+// applySpriteView, shotFacing) and the new companion constants; TEAM_FULL_COURT_STYLE_IDS, NEON_FALLS_GEOMETRY,
+// TEAM_OFF_BALL_DECISION_MS and the screen-request constants are gone. 2ba5512 (feed623): a computer pump fake ends the dribble
 // (dribbleHold.pickUp; the faker stops and keeps the two-hand hold), giveBall gives a fresh dribble, a player who ended
 // the dribble does not travel, and the companion has CROSSOVER_MS and PICKED_UP_HOLD_MOTION. Part 2 of the split class (DESIGN 2.9/2.10): the class, every stored property, the nested types of
 // lines 1-3939 and the `override func onDraw(_:) { onDraw_impl(_:) }` stub live in TripleShotTeamCourtView.swift
@@ -248,6 +254,14 @@ extension TripleShotTeamCourtView {
         now: Int64
     ) {
         if practiceQuiet { return }
+        if let handler = handler, defender.id == rimHelperId(handler: handler) {
+            // TeamDefenseLevels.RIM_HELP_M: step into the way to the rim of a computer handler's drive.
+            let h = hoopLocalM(team: handler.team, x: handler.x, y: handler.y)
+            let spot = TeamDefenseLevels.rimHelpSpot(handlerLat: h[0], handlerToward: h[1])
+            let p = sourceFromHoopM(team: handler.team, lateralM: spot[0], towardM: spot[1])
+            moveAiToward(actor: defender, tx: p.x, ty: p.y, speedScale: 1)
+            return
+        }
         if activeDefenseScheme == .ZONE {
             /*
              * Zone still needs a real on-ball defender. The closest zone defender steps up and
@@ -434,6 +448,21 @@ extension TripleShotTeamCourtView {
         if assigned.hasBall { maybeAttemptAiSteal(defender: defender, handler: assigned, now: now) }
     }
 
+    /**
+     * The person's computer teammate who helps at the rim against a computer ball handler's drive
+     * (TeamDefenseLevels.needsRimHelp): the one nearest the basket who is not guarding the handler; null otherwise.
+     */
+    func rimHelperId(handler: Actor) -> String? {
+        if handler.team != .OPPONENT || !handler.hasBall { return nil }
+        if !TeamDefenseLevels.needsRimHelp(handlerIsComputer: !handler.controlled,
+                                           handlerToRimM: metresToHoop(actor: handler)) { return nil }
+        let onBall = primaryDefenderFor(offense: handler)?.id
+        let hoop = attackingHoop(team: handler.team)
+        return actors.filter { $0.team == .HUMAN && !$0.controlled && $0.id != onBall }
+            .kMinBy { TeamCourtMetres.distance(sourceDx: hoop.footX - $0.x, sourceDy: hoop.footY - $0.y) }?
+            .id
+    }
+
     func zoneBaseAnchor(defender: Actor) -> APointF {
         let hoop = defendingHoop(team: defender.team)
         let towardCenter = towardCenterSign(hoop: hoop)
@@ -510,6 +539,8 @@ extension TripleShotTeamCourtView {
     ) {
         // Nobody strips a shooter who is already in the air; the ball is his until it leaves the hand.
         if handler.shot != nil { return }
+        // ... nor a ball that was caught a moment ago (BallHandlerRules.CATCH_PROTECT_MS).
+        if !BallHandlerRules.mayStrip(msSinceCatch: now - handler.possessionReceivedAt) { return }
         // A person gets a moment after the question (or after winning the ball) before anyone reaches in.
         if handler.team == .HUMAN && now - possessionStartedAt < DefenseTuning.CHECK_BALL_GRACE_MS { return }
         let tuning = defenseFor(defender: defender)
@@ -544,7 +575,8 @@ extension TripleShotTeamCourtView {
             (((steal - protect + 25) / 100) + aggression * 0.10)
                 .coerceIn(0.04, 0.52)
         let chance: Float = tuning.stealSuccessChance(stealRating: defender.profile.ratings.stealing,
-                                                      toughChance: toughChance)
+                                                      toughChance: toughChance) *
+            TeamDefenseLevels.stealScale(defenderIsComputer: true, ballIsComputers: !handler.controlled)
         let success = random.nextFloat() < chance
 
         if success {
@@ -590,6 +622,13 @@ extension TripleShotTeamCourtView {
     func updateOffBallOffense(actor: Actor, handler: Actor?, now: Int64) {
         guard let handler = handler else { return }
 
+        // A screen decided off the ball (TeamOffBallRules) that could not be set in time is given up.
+        if let p = offBallPlans[actor.id] {
+            if p.move == TeamOffBallRules.Move.SCREEN && p.phase == 0 && now >= p.until && actor.screenTargetId != nil {
+                actor.screenTargetId = nil
+                actor.screenPlantedAt = 0
+            }
+        }
         if let screenTargetId = actor.screenTargetId {
             let foundTarget = actors.first(where: { $0.id == screenTargetId })
             if foundTarget == nil || foundTarget?.team != actor.team {
@@ -672,106 +711,375 @@ extension TripleShotTeamCourtView {
             return
         }
 
-        maybePlanOffBallAction(actor: actor, handler: handler, now: now)
-        if actor.screenTargetId != nil || actor.cutUntil > now { return }
-
-        let target = offBallSpacingTarget(actor: actor, handler: handler)
-        moveAiToward(actor: actor, tx: target.x, ty: target.y, speedScale: 0.54)
+        runOffBallPlan(actor: actor, handler: handler, now: now)
     }
 
-    func maybePlanOffBallAction(actor: Actor, handler: Actor, now: Int64) {
-        if now - actor.lastAiDecision < Self.TEAM_OFF_BALL_DECISION_MS { return }
-        actor.lastAiDecision = now
-        if now - possessionStartedAt < Self.TEAM_OFF_BALL_SETUP_GRACE_MS { return }
+    /*
+     * Off-ball offense (owner, 2026-12-02; rules in TeamOffBallRules). Every few seconds each player without the ball
+     * decides once - screen for the ball handler, drift and wait, a V-cut, a corner or wing three spot, the elbow, or
+     * a cut and post-up - and carries it out until the next decision. Both teams' players use it.
+     */
 
-        // One deliberate special action at a time prevents the classic three-player blob.
-        let activeTeamAction =
-            actors.contains(where: {
-                $0.id != actor.id &&
-                    $0.team == actor.team &&
-                    ($0.screenTargetId != nil || $0.cutUntil > now)
-            })
-        if activeTeamAction { return }
+    /// Kotlin `private class OffBallPlan` (a mutable reference kept in `offBallPlans`, part 1).
+    final class OffBallPlan {
+        let move: TeamOffBallRules.Move
+        let possessionAt: Int64
+        var until: Int64
+        /** Where the move goes (source units); a V-cut's second leg and a screener's pop go to [x2]/[y2]. */
+        var x: Float
+        var y: Float
+        var x2: Float
+        var y2: Float
+        let spot: TeamOffBallRules.Spot?
+        let reverse: Bool
+        var phase: Int
+        var phaseAt: Int64
+        var arrived: Bool
 
-        let handlerDefender = actors.filter({ $0.team != handler.team }).kMinBy { floorDistance(a: handler, b: $0) }
-        let handlerPressure: Float = handlerDefender.map { distance(a: handler, b: $0) } ?? 999
-        // A trapped child gets a teammate's real, collision-tested screen, not an invisible boost.
-        if handler.controlled, let handlerDefender = handlerDefender,
-           floorDistance(a: handler, b: handlerDefender) < Float(1.85), now >= actor.screenCooldownUntil {
-            actor.screenTargetId = handler.id
-            actor.actionLockUntil = now + 950
+        init(move: TeamOffBallRules.Move, possessionAt: Int64, until: Int64, x: Float, y: Float, x2: Float = 0,
+             y2: Float = 0, spot: TeamOffBallRules.Spot? = nil, reverse: Bool = false, phase: Int = 0,
+             phaseAt: Int64 = 0, arrived: Bool = false) {
+            self.move = move
+            self.possessionAt = possessionAt
+            self.until = until
+            self.x = x
+            self.y = y
+            self.x2 = x2
+            self.y2 = y2
+            self.spot = spot
+            self.reverse = reverse
+            self.phase = phase
+            self.phaseAt = phaseAt
+            self.arrived = arrived
+        }
+    }
+
+    /** The off-ball move a player was making when he caught the ball, for a catch shot that fits it. */
+    final class CatchMove {
+        let move: TeamOffBallRules.Move
+        let at: Int64
+
+        init(move: TeamOffBallRules.Move, at: Int64) {
+            self.move = move
+            self.at = at
+        }
+    }
+
+    func livePlan(actor: Actor, now: Int64) -> OffBallPlan? {
+        guard let p = offBallPlans[actor.id] else { return nil }
+        return p.possessionAt == possessionStartedAt && now < p.until ? p : nil
+    }
+
+    /** A point as floor metres from the basket [team] attacks: (lateral, toward mid-court). */
+    func hoopLocalM(team: Team, x: Float, y: Float) -> [Float] {
+        let hoop = attackingHoop(team: team)
+        return [TeamCourtMetres.metresX(sourceDx: x - hoop.footX),
+                TeamCourtMetres.metresZ(sourceDy: y - hoop.footY) * towardCenterSign(hoop: hoop)]
+    }
+
+    func sourceFromHoopM(team: Team, lateralM: Float, towardM: Float) -> APointF {
+        let hoop = attackingHoop(team: team)
+        return clampPointToPlayable(
+            point: APointF(hoop.footX + TeamCourtMetres.sourceX(metresDx: lateralM),
+                           hoop.footY + towardCenterSign(hoop: hoop) * TeamCourtMetres.sourceY(metresDz: towardM))
+        )
+    }
+
+    func spotSource(team: Team, spot: TeamOffBallRules.Spot) -> APointF {
+        let m = TeamOffBallRules.spotM(spot: spot, courtId: currentCourtStyleId)
+        return sourceFromHoopM(team: team, lateralM: m[0], towardM: m[1])
+    }
+
+    /** Teammates, the ball and the spots teammates are going to, as floor metres from the basket: spots to avoid. */
+    func crowdedPointsM(actor: Actor, now: Int64) -> [[Float]] {
+        var out: [[Float]] = []
+        for mate in actors.filter({ $0.team == actor.team && $0.id != actor.id }) {
+            out.append(hoopLocalM(team: actor.team, x: mate.x, y: mate.y))
+            if let p = livePlan(actor: mate, now: now) {
+                out.append(hoopLocalM(team: actor.team, x: p.x, y: p.y))
+                if p.x2 != 0 || p.y2 != 0 { out.append(hoopLocalM(team: actor.team, x: p.x2, y: p.y2)) }
+            }
+        }
+        return out
+    }
+
+    func pickSpotFor(
+        actor: Actor,
+        move: TeamOffBallRules.Move,
+        fromM: [Float],
+        now: Int64,
+        awayFromM: [Float]? = nil
+    ) -> TeamOffBallRules.Spot? {
+        return TeamOffBallRules.pickSpot(
+            candidates: TeamOffBallRules.spotsFor(move: move), courtId: currentCourtStyleId, fromLat: fromM[0],
+            fromToward: fromM[1], avoid: crowdedPointsM(actor: actor, now: now),
+            awayFromLat: awayFromM?[0], awayFromToward: awayFromM?[1]
+        )
+    }
+
+    func runOffBallPlan(actor: Actor, handler: Actor, now: Int64) {
+        // No set plays while the ball is still being brought up, or right after the possession started.
+        if now - possessionStartedAt < Self.TEAM_OFF_BALL_SETUP_GRACE_MS || metresToHoop(actor: handler) > Self.OFF_BALL_FRONT_COURT_M {
+            let target = offBallSpacingTarget(actor: actor, handler: handler)
+            moveAiToward(actor: actor, tx: target.x, ty: target.y, speedScale: 0.54)
             return
         }
-        let screenAbility: Float =
-            (actor.profile.ratings.strength.toFloat() * 0.42 +
-                actor.profile.ratings.height.toFloat() * 0.24 +
-                actor.profile.ratings.offense.toFloat() * 0.34) / 100
-        let screenRoleBias: Float
-        switch actor.role {
-        case .POINT_GUARD: screenRoleBias = 0.34
-        case .WING: screenRoleBias = 0.83
-        case .INTERIOR: screenRoleBias = 1.12
-        }
-
-        /*
-         * Screens are not restricted to the ball. Prefer the handler when pressured, otherwise a
-         * tightly-guarded off-ball teammate can receive a pin/down screen and cut into the space it
-         * creates. Only one team action is active at once, so this remains readable in 3v3.
-         */
-        let offBallScreenTarget: Actor? =
-            actors
-                .filter { $0.team == actor.team && $0.id != actor.id && $0.id != handler.id }
-                .compactMap { mate -> (Actor, Float)? in
-                    let mateDefender = primaryDefenderFor(offense: mate) ?? nearestDefender(actor: mate, maxSource: 1000)
-                    let pressure: Float = mateDefender.map { distance(a: mate, b: $0) } ?? 999
-                    return pressure < 118 ? (mate, pressure) : nil
+        let plan = livePlan(actor: actor, now: now) ?? decideOffBallMove(actor: actor, handler: handler, now: now)
+        // A screen just chosen starts on the next frame (screenTargetId, above).
+        if actor.screenTargetId != nil || actor.cutUntil > now { return }
+        switch plan.move {
+        case .SCREEN:
+            // The screen itself ran above (screenTargetId); afterwards a roll is a cut, otherwise pop out.
+            if plan.phase == 0 {
+                plan.phase = 1
+                plan.until = now + TeamOffBallRules.AFTER_SCREEN_MS
+                let pop = pickSpotFor(actor: actor, move: TeamOffBallRules.Move.V_CUT,
+                                      fromM: hoopLocalM(team: actor.team, x: actor.x, y: actor.y), now: now)
+                    ?? TeamOffBallRules.Spot.TOP
+                let p = spotSource(team: actor.team, spot: pop)
+                plan.x2 = p.x
+                plan.y2 = p.y
+            }
+            moveAiToward(actor: actor, tx: plan.x2, ty: plan.y2, speedScale: 0.8)
+        case .DRIFT:
+            moveAiToward(actor: actor, tx: plan.x, ty: plan.y, speedScale: 0.45)
+        case .SPOT_UP, .ELBOW, .POST_UP:
+            moveToSpotAndWait(actor: actor, plan: plan, now: now,
+                              speed: plan.move == TeamOffBallRules.Move.POST_UP ? 0.7 : 0.88)
+        case .V_CUT:
+            if plan.phase == 0 {
+                moveAiToward(actor: actor, tx: plan.x, ty: plan.y, speedScale: 0.9)
+                let there = TeamCourtMetres.distance(sourceDx: plan.x - actor.x, sourceDy: plan.y - actor.y) <=
+                    TeamOffBallRules.ARRIVED_M
+                if there || now - plan.phaseAt >= TeamOffBallRules.DIP_MAX_MS {
+                    changeVCutDirection(actor: actor, plan: plan, now: now)
                 }
-                .kMinBy { $0.1 }?
-                .0
-        let preferredScreenTarget: Actor
-        if handlerPressure < 132 {
-            preferredScreenTarget = handler
-        } else if let offBallScreenTarget = offBallScreenTarget {
-            preferredScreenTarget = offBallScreenTarget
-        } else {
-            preferredScreenTarget = handler
+            } else {
+                moveToSpotAndWait(actor: actor, plan: plan, now: now, speed: 1, useSecond: true)
+            }
         }
-        let targetPressure: Float =
-            preferredScreenTarget.id == handler.id ? handlerPressure
-            : primaryDefenderFor(offense: preferredScreenTarget).map { distance(a: preferredScreenTarget, b: $0) } ?? 999
+    }
 
-        if now >= actor.screenCooldownUntil &&
-            screenAbility > 0.46 &&
-            distance(a: actor, b: preferredScreenTarget) < 390 &&
-            (targetPressure < 138 || now - trackedHandlerSince >= 1550) &&
-            random.nextFloat() < (0.18 + screenAbility * 0.24) * screenRoleBias {
-            actor.screenTargetId = preferredScreenTarget.id
-            actor.actionLockUntil = now + 950
-            return
+    func moveToSpotAndWait(actor: Actor, plan: OffBallPlan, now: Int64, speed: Float, useSecond: Bool = false) {
+        let tx = useSecond ? plan.x2 : plan.x
+        let ty = useSecond ? plan.y2 : plan.y
+        if !plan.arrived && TeamCourtMetres.distance(sourceDx: tx - actor.x, sourceDy: ty - actor.y) <= TeamOffBallRules.ARRIVED_M {
+            plan.arrived = true
+            plan.until = min(plan.until, now + TeamOffBallRules.HOLD_AT_SPOT_MS)
         }
+        // On the spot: stand ready for the catch (no drifting about).
+        moveAiToward(actor: actor, tx: tx, ty: ty, speedScale: plan.arrived ? 0.35 : speed)
+    }
 
-        let ownDefender = primaryDefenderFor(offense: actor) ?? nearestDefender(actor: actor, maxSource: 1000)
-        let ownSpace: Float = ownDefender.map { distance(a: actor, b: $0) } ?? 999
-        let cutAbility: Float =
-            (actor.profile.ratings.speed.toFloat() * 0.22 +
-                actor.profile.ratings.agility.toFloat() * 0.24 +
-                actor.profile.ratings.inside.toFloat() * 0.25 +
-                actor.profile.ratings.offense.toFloat() * 0.19 +
-                actor.profile.ratings.jumping.toFloat() * 0.10) / 100
-        let cutRoleBias: Float
-        switch actor.role {
-        case .POINT_GUARD: cutRoleBias = 0.38
-        case .WING: cutRoleBias = 0.78
-        case .INTERIOR: cutRoleBias = 1.18
+    /** The V-cut's sharp change of direction: pop out the other way (or, for the reverse, cut to the basket). */
+    func changeVCutDirection(actor: Actor, plan: OffBallPlan, now: Int64) {
+        plan.phase = 1
+        plan.phaseAt = now
+        plan.until = now + TeamOffBallRules.MAX_TRAVEL_MS
+        let guardian = primaryDefenderFor(offense: actor) ?? nearestDefender(actor: actor, maxSource: 1000)
+        var lag: Int64 = 0
+        if let guardian = guardian, !guardian.controlled {
+            // The guard bit on the first step: a moment late after the change of direction.
+            lag = TeamOffBallRules.vCutLagMs(
+                agility: actor.profile.ratings.agility, offense: actor.profile.ratings.offense,
+                guardAgility: guardian.profile.ratings.agility, guardDefense: guardian.profile.ratings.defense,
+                random01: random.nextFloat(), guardOnPersonsTeam: guardian.team == .HUMAN, backdoor: plan.reverse)
+            guardian.screenedUntil = max(guardian.screenedUntil, now + lag)
         }
-        if ownSpace > 120 &&
-            cutAbility > 0.47 &&
-            distanceToHoop(a: actor) > 145 &&
-            random.nextFloat() < (0.10 + cutAbility * 0.18) * cutRoleBias {
+        if plan.reverse {
             beginCut(actor: actor, now: now)
-            // The alley-oop practice stage lets any teammate's cut become an alley-oop try.
+            plan.until = actor.cutUntil + TeamOffBallRules.HOLD_AT_SPOT_MS
+            let post = pickSpotFor(actor: actor, move: TeamOffBallRules.Move.POST_UP,
+                                   fromM: hoopLocalM(team: actor.team, x: actor.x, y: actor.y), now: now)
+                ?? TeamOffBallRules.Spot.POST_RIGHT
+            let p = spotSource(team: actor.team, spot: post)
+            plan.x2 = p.x
+            plan.y2 = p.y
             if practiceAlleyFocus?() == true || debugForceAlley() { maybeStartAlleyRun(cutter: actor, now: now) }
         }
+        ALog.i("TRIPLE_OFFBALL", "vcutTurn actor=\(actor.id) team=\(actor.team.name) reverse=\(plan.reverse) " +
+            "guard=\(guardian?.id ?? "null") lagMs=\(lag)")
+    }
+
+    /** One decision (TeamOffBallRules): what this player does for the next few seconds. */
+    func decideOffBallMove(actor: Actor, handler: Actor, now: Int64) -> OffBallPlan {
+        let mates = actors.filter { $0.team == actor.team && $0.id != actor.id }
+        let handlerGuard = primaryDefenderFor(offense: handler) ?? nearestDefender(actor: handler, maxSource: 1000)
+        let pressured = handlerGuard.map { floorDistance(a: handler, b: $0) < TeamOffBallRules.PRESSURED_M } == true
+        let screenComing = mates.contains(where: { $0.screenTargetId == handler.id })
+        let canScreen = now >= actor.screenCooldownUntil && !screenComing
+        // In 3x3 the two players without the ball never both drift, nor both go into the post.
+        // (Kotlin `mutableSetOf`: insertion order kept for the log.)
+        var excludedOrder: [TeamOffBallRules.Move] = []
+        for mate in mates {
+            guard let p = livePlan(actor: mate, now: now) else { continue }
+            if (p.move == TeamOffBallRules.Move.DRIFT || p.move == TeamOffBallRules.Move.POST_UP) &&
+                !excludedOrder.contains(p.move) {
+                excludedOrder.append(p.move)
+            }
+        }
+        let excluded = Set(excludedOrder)
+        let guardRatings = (primaryDefenderFor(offense: actor) ?? nearestDefender(actor: actor, maxSource: 1000))?.profile.ratings
+        let guardian: TeamOffBallRules.Guard? = guardRatings.map { TeamOffBallRules.Guard(height: $0.height, agility: $0.agility) }
+        let shares = TeamOffBallRules.shares(r: actor.profile.ratings, guard: guardian, canScreen: canScreen,
+                                             handlerPressured: pressured, excluded: excluded,
+                                             threeOnThree: teamSize == 3)
+        let move = TeamOffBallRules.choose(shares: shares, random01: random.nextFloat())
+        let here = hoopLocalM(team: actor.team, x: actor.x, y: actor.y)
+        let plan: OffBallPlan
+        var spot: TeamOffBallRules.Spot? = nil
+        switch move {
+        case .SCREEN:
+            actor.screenTargetId = handler.id
+            actor.actionLockUntil = now + 950
+            plan = OffBallPlan(move: move, possessionAt: possessionStartedAt, until: now + TeamOffBallRules.SCREEN_REACH_MS,
+                               x: actor.x, y: actor.y)
+        case .DRIFT:
+            // Sideways from the usual spacing spot, away from the nearest teammate.
+            let base = offBallSpacingTarget(actor: actor, handler: handler)
+            let nearest = mates.kMinBy { floorDistance(a: actor, b: $0) }
+            let side: Float = nearest == nil || nearest!.x <= actor.x ? 1 : -1
+            let target = clampPointToPlayable(
+                point: APointF(base.x + side * TeamCourtMetres.sourceX(metresDx: TeamOffBallRules.DRIFT_M), base.y))
+            plan = OffBallPlan(move: move, possessionAt: possessionStartedAt,
+                               until: now + TeamOffBallRules.driftMs(random01: random.nextFloat()), x: target.x, y: target.y)
+        case .V_CUT:
+            let reverse = random.nextFloat() < TeamOffBallRules.reverseVCutChance(r: actor.profile.ratings)
+            let turn = TeamOffBallRules.vCutTurn(fromLat: here[0], fromToward: here[1], reverse: reverse)
+            let turnSource = sourceFromHoopM(team: actor.team, lateralM: turn[0], towardM: turn[1])
+            plan = OffBallPlan(move: move, possessionAt: possessionStartedAt,
+                               until: now + TeamOffBallRules.DIP_MAX_MS + TeamOffBallRules.MAX_TRAVEL_MS,
+                               x: turnSource.x, y: turnSource.y, reverse: reverse, phaseAt: now)
+            if !reverse {
+                let chosen = pickSpotFor(actor: actor, move: move, fromM: turn, now: now, awayFromM: here)
+                    ?? TeamOffBallRules.Spot.TOP
+                spot = chosen
+                let p = spotSource(team: actor.team, spot: chosen)
+                plan.x2 = p.x
+                plan.y2 = p.y
+            }
+        case .SPOT_UP, .ELBOW, .POST_UP:
+            let chosen = pickSpotFor(actor: actor, move: move, fromM: here, now: now) ?? TeamOffBallRules.Spot.TOP
+            spot = chosen
+            let p = spotSource(team: actor.team, spot: chosen)
+            plan = OffBallPlan(move: move, possessionAt: possessionStartedAt,
+                               until: now + TeamOffBallRules.MAX_TRAVEL_MS + TeamOffBallRules.HOLD_AT_SPOT_MS,
+                               x: p.x, y: p.y, spot: chosen)
+            if move == TeamOffBallRules.Move.POST_UP && postCutOpen(actor: actor) {
+                // Cut inside first (a cutter the passer looks for), then seal in the post.
+                beginCut(actor: actor, now: now)
+                plan.until = actor.cutUntil + TeamOffBallRules.HOLD_AT_SPOT_MS
+                if practiceAlleyFocus?() == true || debugForceAlley() { maybeStartAlleyRun(cutter: actor, now: now) }
+            }
+            // A denied post-up walks to the post and seals there (no cut the passer looks for).
+        }
+        offBallPlans[actor.id] = plan
+        let sharesText = TeamOffBallRules.Move.allCases.map { "\(String($0.name.prefix(2))):\(fmt2(value: shares[$0.ordinal]))" }
+            .joined(separator: ",")
+        let excludedText = "[" + excludedOrder.map { $0.name }.joined(separator: ", ") + "]"
+        let guardHeightText = guardian.map { "\($0.height)" } ?? "null"
+        ALog.i(
+            "TRIPLE_OFFBALL",
+            "decide actor=\(actor.id) team=\(actor.team.name) char=\(actor.characterId) size=\(teamSize) handler=\(handler.id) " +
+                "move=\(move.name) spot=\(spot?.name ?? "null") canScreen=\(canScreen) pressured=\(pressured) " +
+                "excluded=\(excludedText) guardH=\(guardHeightText) " +
+                "hereM=\(fmt2(value: here[0])),\(fmt2(value: here[1])) shares=\(sharesText)"
+        )
+        return plan
+    }
+
+    // `giveAndGoSince` (Kotlin declares it here) is a stored property in part 1.
+
+    /**
+     * A ball just caught after an off-ball move gets the shot that fits it (TeamOffBallRules.catchShot): a free
+     * corner or wing three, an elbow jumper or fadeaway, a layup or dunk from the post. [force]: the holder has
+     * already decided to shoot (give and go), so no chance to swing the ball instead.
+     */
+    func maybeCatchAndShoot(handler: Actor, now: Int64, force: Bool = false) -> Bool {
+        guard let caught = catchMoves[handler.id] else { return false }
+        let age = now - caught.at
+        if age < Self.CATCH_SHOT_SETTLE_MS && !force { return false }
+        catchMoves.removeValue(forKey: handler.id)
+        if age > Self.CATCH_SHOT_WINDOW_MS { return false }
+        let shot = catchShotFor(handler: handler, move: caught.move)
+        let take = shot != TeamOffBallRules.CatchShot.NONE && (force || random.nextFloat() < Self.CATCH_SHOT_TAKE_CHANCE)
+        ALog.i(
+            "TRIPLE_OFFBALL",
+            "catch actor=\(handler.id) team=\(handler.team.name) move=\(caught.move.name) shot=\(shot.name) take=\(take) " +
+                "ageMs=\(age) distM=\(fmt2(value: metresToHoop(actor: handler))) " +
+                "lineM=\(fmt2(value: threeLineM(actor: handler))) open=\(fmt2(value: 1 - contest01(shooter: handler)))"
+        )
+        if !take { return false }
+        let quality = (aiShotQuality(actor: handler) * 100).toInt().coerceIn(20, 94)
+        switch shot {
+        case .RIM:
+            startAiShot(actor: handler, percent: aiRimFinishPercent(handler: handler), closeFinish: true,
+                        reason: "catch_\(caught.move.name)")
+        case .FADEAWAY:
+            let (toX, toZ) = hoopVectorM(actor: handler)
+            let percent = (quality - 6).coerceIn(5, 96)
+            ALog.i(
+                "TRIPLE_AI_SHOT",
+                "actor=\(handler.id) team=\(handler.team.name) reason=catch_\(caught.move.name) finish=FADEAWAY " +
+                    "contest=\(fmt2(value: contest01(shooter: handler))) " +
+                    "distM=\(fmt2(value: metresToHoop(actor: handler))) percent=\(percent)"
+            )
+            _ = startShot(actor: handler, plan: TeamOffBallRules.fadeawayPlan(toHoopXM: toX, toHoopZM: toZ),
+                          aiPercent: percent)
+        default:
+            startAiShot(actor: handler, percent: quality, reason: "catch_\(caught.move.name)")
+        }
+        return true
+    }
+
+    /** TeamOffBallRules.postCutOpen for this player and his guard. */
+    func postCutOpen(actor: Actor) -> Bool {
+        guard let guardian = primaryDefenderFor(offense: actor) ?? nearestDefender(actor: actor, maxSource: 1000) else {
+            return true
+        }
+        let hoop = attackingHoop(team: actor.team)
+        return TeamOffBallRules.postCutOpen(
+            guardGapM: floorDistance(a: actor, b: guardian),
+            guardToRimM: TeamCourtMetres.distance(sourceDx: hoop.footX - guardian.x, sourceDy: hoop.footY - guardian.y),
+            playerToRimM: metresToHoop(actor: actor))
+    }
+
+    // `openCatchJudged` (Kotlin declares it here) is a stored property in part 1.
+
+    /** OpenShotRules: judged once per catch, just after it settles. */
+    func maybeOpenCatchJumper(handler: Actor, now: Int64) -> Bool {
+        let caughtAt = handler.possessionReceivedAt
+        let age = now - caughtAt
+        if age < Self.CATCH_SHOT_SETTLE_MS || age > Self.CATCH_SHOT_WINDOW_MS || openCatchJudged[handler.id] == caughtAt {
+            return false
+        }
+        openCatchJudged[handler.id] = caughtAt
+        // Kotlin `minOfOrNull { .. } ?: 9f` (Math.min fold).
+        let defenders = actors.filter { $0.team != handler.team }
+        var nearestM: Float = 9
+        if !defenders.isEmpty {
+            nearestM = defenders.kMinOf { (d: Actor) -> Float in floorDistance(a: handler, b: d) }
+        }
+        let chance = OpenShotRules.earlyShotChance(distM: metresToHoop(actor: handler), lineM: threeLineM(actor: handler),
+                                                   nearestDefenderM: nearestM,
+                                                   threePoint: handler.profile.ratings.threePoint,
+                                                   midRange: handler.profile.ratings.midRange)
+        if chance <= 0 { return false }
+        let take = random.nextFloat() < chance
+        ALog.i("TRIPLE_OFFBALL", "openCatch actor=\(handler.id) team=\(handler.team.name) nearestM=\(fmt2(value: nearestM)) " +
+            "distM=\(fmt2(value: metresToHoop(actor: handler))) chance=\(fmt2(value: chance)) take=\(take)")
+        if take {
+            startAiShot(actor: handler, percent: (aiShotQuality(actor: handler) * 100).toInt().coerceIn(20, 94),
+                        reason: "openCatch")
+        }
+        return take
+    }
+
+    func catchShotFor(handler: Actor, move: TeamOffBallRules.Move) -> TeamOffBallRules.CatchShot {
+        return TeamOffBallRules.catchShot(
+            move: move, distM: metresToHoop(actor: handler), lineM: threeLineM(actor: handler),
+            open01: 1 - contest01(shooter: handler), r: handler.profile.ratings, clockSecondsLeft: aiClockSecondsLeft(),
+            rimFree: TeamDunkRules.isFree(rimContest01: rimContest01(attacker: handler)))
     }
 
     /**
@@ -1000,8 +1308,9 @@ extension TripleShotTeamCourtView {
             }
             // Never faster than a person with the same ratings: the urgency of a defender closing out or a
             // rebound chase is capped at full speed, and the quiz boost counts the same as for the player.
+            let (wayX, wayY) = dribbleWay(actor: actor)
             let step = BasketballMovement.step(
-                dx: actor.targetX - actor.x, dy: actor.targetY - actor.y,
+                dx: wayX, dy: wayY,
                 speed: actor.profile.ratings.speed, agility: actor.profile.ratings.agility,
                 scale: TeamMovementRules.aiScale(travelScale: actor.travelScale, boost01: actor.boost01),
                 dtSeconds: dt)
@@ -1022,10 +1331,29 @@ extension TripleShotTeamCourtView {
                 actor.motion = actor.hasBall ? withBallMotion(actor: actor)
                     : moving ? TripleShotPlayerRenderer.Motion.WALK : TripleShotPlayerRenderer.Motion.IDLE
             }
+            // basketballFacing sets the side picture's mirror from the run as the camera sees it.
             actor.facing = basketballFacing(actor: actor, moveDx: actor.vx, moveDy: actor.vy)
-            if abs(step.x) > 1.4 { actor.mirror = step.x < 0 }
         }
         logSpeeds(now: now)
+    }
+
+    /**
+     * Where a computer player moves this frame (source units, relative to him): to his target, except that a computer
+     * ball handler dribbles around a guard standing square in his way (BallHandlerRules) instead of walking into him.
+     */
+    func dribbleWay(actor: Actor) -> (first: Float, second: Float) {
+        let dx = actor.targetX - actor.x
+        let dy = actor.targetY - actor.y
+        if !actor.hasBall { return (first: dx, second: dy) }
+        guard let guardian = primaryDefenderFor(offense: actor) ?? nearestDefender(actor: actor, maxSource: 1000) else {
+            return (first: dx, second: dy)
+        }
+        let way = BallHandlerRules.steerAroundGuard(
+            toTargetX: TeamCourtMetres.metresX(sourceDx: dx), toTargetZ: TeamCourtMetres.metresZ(sourceDy: dy),
+            toGuardX: TeamCourtMetres.metresX(sourceDx: guardian.x - actor.x),
+            toGuardZ: TeamCourtMetres.metresZ(sourceDy: guardian.y - actor.y),
+            fromRimM: metresToHoop(actor: actor))
+        return (first: TeamCourtMetres.sourceX(metresDx: way[0]), second: TeamCourtMetres.sourceY(metresDz: way[1]))
     }
 
     // `lastSpeedLogAt` (Kotlin declares it here) is a stored property in part 1.
@@ -1276,6 +1604,16 @@ extension TripleShotTeamCourtView {
     func giveBall(actor: Actor, fromRebound: Bool = false, switchControl: Bool = true) {
         let previousTeam = possession
         let now = gameTime()
+        // A pass caught during an off-ball move: remember the move for a catch shot that fits it.
+        let plan = offBallPlans.removeValue(forKey: actor.id)
+        if previousTeam != actor.team || fromRebound {
+            offBallPlans.removeAll()
+            catchMoves.removeAll()
+        } else if let plan = plan, plan.possessionAt == possessionStartedAt {
+            catchMoves[actor.id] = CatchMove(move: plan.move, at: now)
+        }
+        // The give and go ends when the ball is back with the person, at a rebound or when the other team has it.
+        if actor.team != .HUMAN || actor.controlled || fromRebound { giveAndGoSince = 0 }
         for it in actors { it.hasBall = false }
         actor.hasBall = true
         dribbleHold.ballCaught()
@@ -1442,6 +1780,8 @@ extension TripleShotTeamCourtView {
         worldEndLiftM: Float = 0,
         /** Exact 3D end point (an alley-oop ends in the catcher's hand). */
         worldEndOverride: CourtPoint? = nil,
+        /** A dunk pushed down through the rim from the hand: across the ring first, then down. */
+        dunkPush: Bool = false,
         onFrame: ((Float, APointF) -> Void)? = nil,
         onEnd: @escaping () -> Void
     ) {
@@ -1493,10 +1833,18 @@ extension TripleShotTeamCourtView {
             let linearY = start.y + (end.y - start.y) * t
             let arc = 4 * t * (1 - t) * apexSource
             let lift: Float = gravityArc ? TeamShotPlanner.arcLiftM(t01: t, flightMs: durationMs) : arc * 0.014
+            // A dunk's push: over the ring's opening first, then down through it (game/DunkPath).
+            var across: Float = t
+            var down: Float = t
+            if dunkPush {
+                let (pushAcross, pushDown) = DunkPath.push01(t01: t)
+                across = pushAcross
+                down = pushDown
+            }
             premiumFlightBall = CourtPoint(
-                x: premiumFlightStart.x + (premiumFlightEnd.x - premiumFlightStart.x) * t,
-                y: premiumFlightStart.y + (premiumFlightEnd.y - premiumFlightStart.y) * t + lift,
-                z: premiumFlightStart.z + (premiumFlightEnd.z - premiumFlightStart.z) * t)
+                x: premiumFlightStart.x + (premiumFlightEnd.x - premiumFlightStart.x) * across,
+                y: premiumFlightStart.y + (premiumFlightEnd.y - premiumFlightStart.y) * down + lift,
+                z: premiumFlightStart.z + (premiumFlightEnd.z - premiumFlightStart.z) * across)
             ballSourceX = sourceX
             ballSourceY = linearY - arc
             ballCameraFocusX = sourceX
@@ -1595,18 +1943,21 @@ extension TripleShotTeamCourtView {
         let hoops = [topHoop(), bottomHoop()].map {
             TripleShotWorldCoordinates.team(sourceX: $0.footX, sourceY: $0.footY, lift: TripleShotWorldCoordinates.RIM_HEIGHT)
         }
-        let scoredAge: Float = (ASystem.nanoTime() - premiumScoredAt).toFloat() / 1e9
-        if !ballVisible && scoredAge < 0.30 {
+        let now = ASystem.nanoTime()
+        let scoredAge: Float = (now - premiumScoredAt).toFloat() / 1e9
+        // A basket's ball drops through the net (slowed by it) and on to the floor (game/NetReaction).
+        let dropFallM: Float = premiumScoredPosition.y - ReboundPhysics.BALL_RADIUS
+        if !ballVisible && scoredAge < NetReaction.ballDropS(fallM: dropFallM, entrySpeedMps: premiumScoredEntryMps) {
+            let dropM = NetReaction.ballDropM(ageS: scoredAge, entrySpeedMps: premiumScoredEntryMps)
             worldBalls.append(TripleShotWorldBall(
-                position: premiumScoredPosition.copy(y: premiumScoredPosition.y - scoredAge * 3.7),
+                position: premiumScoredPosition.copy(y: premiumScoredPosition.y - dropM),
                 resource: currentBallSkinResId,
                 rotation: scoredAge * 240))
         }
-        let sway: Float = scoredAge < 0.7 ? ksin(scoredAge * 35) * kexp(-scoredAge * 5) * 0.12 : 0
         // The net sound of a basket, once, as the net starts to swing.
         if premiumScoredAt != swishPlayedFor && scoredAge < 0.5 { swishPlayedFor = premiumScoredAt; playBallSwish() }
         present(scene: TripleShotWorldSnapshot(
-            timeNanos: ASystem.nanoTime(),
+            timeNanos: now,
             courtId: currentCourtStyleId,
             teamSize: teamSize,
             actors: worldActors,
@@ -1614,12 +1965,19 @@ extension TripleShotTeamCourtView {
             hoops: hoops,
             atmosphere: courtAtmosphere,
             markers: alleyMarkers(worldActors: worldActors),
-            netSway: sway,
+            nets: netClocks.map { $0.pose(nowNanos: now) },
             activeHoopIndex: possession == .HUMAN ? 0 : 1))
     }
 
-    // `premiumScoredAt`, `premiumScoredPosition` and `swishPlayedFor` (Kotlin declares them here) are stored
-    // properties in part 1.
+    // `premiumScoredAt`, `premiumScoredPosition`, `premiumScoredEntryMps`, `swishPlayedFor` and `netClocks` (Kotlin
+    // declares them here) are stored properties in part 1.
+
+    /** Milliseconds until the last basket's net has stopped moving (game/NetReaction); 0 when no net is moving. */
+    func netSettleRemainingMs() -> Int64 {
+        let now = ASystem.nanoTime()
+        // Kotlin `netClocks.maxOf { it.basketRemainingMs(now) }` (two clocks, never empty).
+        return netClocks.map { $0.basketRemainingMs(nowNanos: now) }.max() ?? 0
+    }
 
     /** The loose ball turns as it travels (rolled distance / radius), so a rolling ball does not slide. */
     func looseSpinDegrees() -> Float {
@@ -1916,10 +2274,47 @@ extension TripleShotTeamCourtView {
 
     // MARK: - Facing (L4615-4757)
 
-    func facingForVelocity(dx: Float, dy: Float) -> TripleShotPlayerRenderer.Facing {
-        if abs(dx) > abs(dy) * 0.8 { return .SIDE }
-        if dy < 0 { return .BACK }
-        return .FRONT
+    /**
+     * The view of a run as the camera sees it (the court is drawn at an angle): the nearest of the four pictures, kept
+     * until the run is clearly in another view's quarter, and the side picture mirrored for the left (game/SpriteFacing,
+     * owner 2026-12-02: no sudden left / right / straight flips). Source x and y are not screen directions.
+     */
+    func facingForVelocity(actor: Actor, dx: Float, dy: Float) -> TripleShotPlayerRenderer.Facing {
+        let (right, toward) = cameraDeltaM(dxM: TeamCourtMetres.metresX(sourceDx: dx), dzM: TeamCourtMetres.metresZ(sourceDy: dy))
+        let view = SpriteFacing.nearestWithHysteresis(angleDeg: SpriteFacing.angleDeg(right: right, toward: toward),
+                                                      current: spriteView(actor: actor))
+        return applySpriteView(actor: actor, view: view)
+    }
+
+    /** The actor's facing and mirror as one of the four views. */
+    func spriteView(actor: Actor) -> SpriteFacing.View {
+        switch actor.facing {
+        case .BACK: return SpriteFacing.View.AWAY
+        case .FRONT: return SpriteFacing.View.TOWARD
+        case .SIDE: return actor.mirror ? SpriteFacing.View.LEFT : SpriteFacing.View.RIGHT
+        }
+    }
+
+    /** Sets the mirror for a side view and returns the facing to draw. */
+    func applySpriteView(actor: Actor, view: SpriteFacing.View) -> TripleShotPlayerRenderer.Facing {
+        switch view {
+        case .AWAY: return .BACK
+        case .TOWARD: return .FRONT
+        default:
+            actor.mirror = view == SpriteFacing.View.LEFT
+            return .SIDE
+        }
+    }
+
+    /**
+     * Shots, dunks and alley-oops face the basket at the real angle as the camera sees it: the nearest of the four
+     * pictures (owner 2026-12-02: "the throw is sometimes diagonal to the basket but they throw right, left or straight").
+     */
+    func shotFacing(actor: Actor) -> TripleShotPlayerRenderer.Facing {
+        let (toX, toZ) = hoopVectorM(actor: actor)
+        let (right, toward) = cameraDeltaM(dxM: toX, dzM: toZ)
+        if khypot(right, toward) < Self.SHOT_FACING_MIN_M { return facingTowardAttackingHoop(actor: actor) }
+        return applySpriteView(actor: actor, view: SpriteFacing.nearest(angleDeg: SpriteFacing.angleDeg(right: right, toward: toward)))
     }
 
     func facingTowardAttackingHoop(actor: Actor) -> TripleShotPlayerRenderer.Facing {
@@ -2045,7 +2440,7 @@ extension TripleShotTeamCourtView {
         if abs(moveDx) + abs(moveDy) < Self.FACING_MOVEMENT_EPSILON_SOURCE {
             return actor.facing
         }
-        return facingForVelocity(dx: moveDx, dy: moveDy)
+        return facingForVelocity(actor: actor, dx: moveDx, dy: moveDy)
     }
 
     /// Kotlin `private fun dp(v: Float) = v * resources.displayMetrics.density` (px, DESIGN 2.5; the density is the
@@ -2079,7 +2474,6 @@ extension TripleShotTeamCourtView {
     // Independent AI heartbeats/cooldowns. Team possessions are deliberately readable, not
     // arcade-fast; open-rim exceptions are handled explicitly in the decision loop.
     static let TEAM_BALL_HANDLER_DECISION_MS: Int64 = 360
-    static let TEAM_OFF_BALL_DECISION_MS: Int64 = 680
     static let TEAM_STEAL_RETRY_MS: Int64 = 980
     static let TEAM_SCREEN_COOLDOWN_MS: Int64 = 2200
     static let TEAM_EARLY_ACTION_GRACE_MS: Int64 = 850
@@ -2090,8 +2484,6 @@ extension TripleShotTeamCourtView {
     static let TEAM_MIN_DRIVE_HOLD_MS: Int64 = 980
     static let TEAM_STUCK_HANDLER_MS: Int64 = 2700
     static let TEAM_REBOUND_PUTBACK_WINDOW_MS: Int64 = 1150
-    static let TEAM_SCREEN_REQUEST_HOLD_MS: Int64 = 1250
-    static let TEAM_FORCE_SCREEN_HOLD_MS: Int64 = 2350
     static let TEAM_FORCED_BALL_MOVEMENT_MS: Int64 = 1850
     static let TEAM_ABSOLUTE_STALL_MS: Int64 = 3000
     static let TEAM_PRESSURE_TIGHTEN_START_MS: Int64 = 1400
@@ -2105,14 +2497,9 @@ extension TripleShotTeamCourtView {
     static let STEAL_TRANSFER_DELAY_MS: Int64 = 150
 
     // Calibrated against triple_shot_court_sunset_pulse_landscape.webp (1672 x 941).
-    static let FULL_COURT_STYLE_ID = "sunset_pulse"
-    /// Kotlin `setOf(...)`; only used for membership (`style.id in TEAM_FULL_COURT_STYLE_IDS`).
-    static let TEAM_FULL_COURT_STYLE_IDS: Set<String> = [
-        "sunset_pulse",
-        "sunset_cove",
-        "neon_tide",
-        "neon_falls"
-    ]
+    // The playable team courts are TripleShotCourtCatalog.teamCourtIds; the four magical courts of
+    // 2026-12-02 share this Phoenix Beach layout (SUNSET_GEOMETRY).
+    static let FULL_COURT_STYLE_ID = TripleShotCourtCatalog.TEAM_DEFAULT_ID
     static let SOURCE_W: Float = 1672
     static let SOURCE_H: Float = 941
     static let FULL_COURT_CENTER_X: Float = SOURCE_W * 0.5
@@ -2122,13 +2509,6 @@ extension TripleShotTeamCourtView {
         top: HoopGeometry(rimX: 834, rimY: 210, footX: 834, footY: 304),
         bottom: HoopGeometry(rimX: 834, rimY: 620, footX: 834, footY: 758),
         nearHoopLayerY: 715
-    )
-
-    // Calibrated against the supplied 1672x941 neon waterfall court.
-    static let NEON_FALLS_GEOMETRY = CourtGeometryProfile(
-        top: HoopGeometry(rimX: 834, rimY: 246, footX: 834, footY: 338),
-        bottom: HoopGeometry(rimX: 834, rimY: 672, footX: 834, footY: 794),
-        nearHoopLayerY: 748
     )
 
     static let SOURCE_PLAY_MIN_X: Float = 309
@@ -2160,17 +2540,22 @@ extension TripleShotTeamCourtView {
     /** Sprite/jump conversion used by the 3D world: one dp of the old 2D renderer is 0.012 m. */
     static let WORLD_METRES_PER_DP: Float = 0.012
     static let SHOT_CLOCK_MS: Int64 = 24_000
-    /** At the top of a dunk the ball in the hand is this far in front of / above the middle of the rim. */
-    static let DUNK_HAND_IN_FRONT_M: Float = 0.18
-    static let DUNK_HAND_ABOVE_RIM_M: Float = 0.05
+    /**
+     * At the top of a dunk the ball in the hand is this far in front of / above the middle of the rim: the whole ball
+     * above the rim, so it comes down through the ring instead of up into it (game/DunkPath, owner 2026-12-02).
+     */
+    static let DUNK_HAND_IN_FRONT_M: Float = DunkPath.HAND_IN_FRONT_M
+    static let DUNK_HAND_ABOVE_RIM_M: Float = DunkPath.HAND_ABOVE_RIM_M
     /** A dunk jump rises 0.55-1.25 m (about 0.67-1.0 s in the air). */
     static let DUNK_MIN_LIFT_M: Float = 0.55
     static let DUNK_MAX_LIFT_M: Float = 1.25
     /** The alley-oop catcher glides the last metre to the rim on the way up. */
     static let ALLEY_OOP_GLIDE_M: Float = 1.0
-    /** A drawn player's body for pass taps: feet to head, and half a shoulder width (metres). */
-    static let BODY_HEIGHT_M: Float = 1.85
-    static let BODY_HALF_WIDTH_M: Float = 0.30
+    /** Closer to the basket than this (floor metres) a shot keeps the team's straight facing. */
+    static let SHOT_FACING_MIN_M: Float = 0.6
+    /** A drawn player's body for pass taps: feet to head, and half a shoulder width (metres; drawn size, game/PlayerSize). */
+    static let BODY_HEIGHT_M: Float = 1.85 * PlayerSize.WORLD_SCALE
+    static let BODY_HALF_WIDTH_M: Float = 0.30 * PlayerSize.WORLD_SCALE
     /** The person's knees bend this long before an alley-oop jump leaves the floor. */
     static let HUMAN_LOB_GATHER_MS: Int64 = 60
     /** A pass that misses the receiver's hands carries on this fast along its line (floor metres per second). */
@@ -2179,6 +2564,21 @@ extension TripleShotTeamCourtView {
     static let HUMAN_CUT_LOB_MAX_M: Float = 5.2
     /** Extra time a lob to the person leaves for pressing the jump. */
     static let HUMAN_LOB_REACTION_MS: Int64 = 250
+    /** Off-ball set plays start once the ball handler is this close to the basket (floor metres): the front court. */
+    static let OFF_BALL_FRONT_COURT_M: Float = 10.5
+    /** A catch shot (TeamOffBallRules.catchShot) waits this long for the catch to settle ... */
+    static let CATCH_SHOT_SETTLE_MS: Int64 = 300
+    /** ... and is only a catch shot this soon after the catch. */
+    static let CATCH_SHOT_WINDOW_MS: Int64 = 1600
+    /** How often a computer player takes the catch shot that fits (otherwise the possession plays on). */
+    static let CATCH_SHOT_TAKE_CHANCE: Float = 0.85
+    /** A lob nobody went up for is still caught on the floor by a person this close to where it comes down. */
+    static let LOB_FLOOR_CATCH_M: Float = 1.6
+    /** A pass to the person running leads them by this share of their run during the flight. */
+    static let PERSON_PASS_LEAD_SHARE: Float = 0.5
+    static let PERSON_PASS_MAX_LEAD_M: Float = 1.0
+    /** A pass lane with no defender within this many floor metres of the ball's path is fully safe. */
+    static let GIVE_AND_GO_SAFE_LANE_M: Float = 1.5
 }
 
 /// Kotlin `Sequence<Float>.minOrNull()`: nil when empty, else a fold with `minOf` (Math.min, NaN-propagating).

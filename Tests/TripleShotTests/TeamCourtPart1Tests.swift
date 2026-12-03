@@ -20,6 +20,10 @@ import XCTest
 // way to cuts that go up for a timed lob and the person's jump at the rim, and a loose ball follows the rebound physics
 // (the runtime-state test saves its world point). The random draws named below were checked with a Python copy of
 // Kotlin's XorWowRandom (seed 7: 0.9576, 0.0028, 0.5480, ...; seed 4: 0.0331, ...).
+// Android fea74ed: the person's computer teammates defend at Normal (TeamDefenseLevels), every team court has the same
+// baskets and the four magical courts are team courts (TripleShotCourtCatalog.teamCourtIds), the painted 3-point line
+// is 4.80 m straight on at sunset_pulse (TeamShotMechanics), and dunks and layups take the contest off with
+// RimFinishRules (zero here: nobody is within 2.4 m).
 
 private typealias Court = TripleShotTeamCourtView
 private typealias Team = TripleShotTeamCourtView.Team
@@ -194,12 +198,17 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(court.opponentDefense.level, DefenseLevel.TOUGH)
         court.defenseLevel = .EASY
         XCTAssertEqual(court.opponentDefense.level, DefenseLevel.EASY)
-        XCTAssertEqual(court.toughDefense.level, DefenseLevel.TOUGH)
-        // The computer's defenders use the chosen level; the human's AI teammates always defend like TOUGH.
+        // fea74ed (cd8882f): the human's AI teammates defend at TeamDefenseLevels.PERSONS_TEAMMATES_LEVEL (Normal).
+        XCTAssertEqual(court.personsTeamDefense.level, DefenseLevel.NORMAL)
+        // The computer's defenders use the chosen level; the human's AI teammates always defend at Normal.
         XCTAssertEqual(court.defenseFor(defender: actor(court, "O0")).level, DefenseLevel.EASY)
-        XCTAssertEqual(court.defenseFor(defender: actor(court, "H1")).level, DefenseLevel.TOUGH)
+        XCTAssertEqual(court.defenseFor(defender: actor(court, "H1")).level, DefenseLevel.NORMAL)
         XCTAssertEqual(court.defenseAgainst(attacker: actor(court, "H0")).level, DefenseLevel.EASY)
-        XCTAssertEqual(court.defenseAgainst(attacker: actor(court, "O0")).level, DefenseLevel.TOUGH)
+        XCTAssertEqual(court.defenseAgainst(attacker: actor(court, "O0")).level, DefenseLevel.NORMAL)
+        court.defenseLevel = .TOUGH
+        XCTAssertEqual(court.defenseFor(defender: actor(court, "O0")).level, DefenseLevel.TOUGH)
+        XCTAssertEqual(court.defenseFor(defender: actor(court, "H1")).level, DefenseLevel.NORMAL)
+        court.defenseLevel = .EASY
         // configure (a rematch) keeps the level.
         court.configure(teamSize: 2, humanCharacterId: "woman_dark", teammateCharacterIds: ["coach_67"],
                         opponentCharacterIds: ["nova", "flare"], seed: 9)
@@ -210,14 +219,21 @@ final class TeamCourtPart1Tests: XCTestCase {
 
     func testCourtStyleAcceptsOnlyFullCourtTeamPhotos() {
         let court = Court()
+        // fea74ed (1dd9986): every team court has the same baskets (Fairy Falls' are even now).
         court.setCourtStyle(style: TripleShotCourtCatalog.find(id: "neon_falls"))
         XCTAssertEqual(court.currentCourtStyleId, "neon_falls")
-        XCTAssertEqual(court.topHoop(), Court.HoopGeometry(rimX: 834, rimY: 246, footX: 834, footY: 338))
-        XCTAssertEqual(court.bottomHoop(), Court.HoopGeometry(rimX: 834, rimY: 672, footX: 834, footY: 794))
+        XCTAssertEqual(court.topHoop(), Court.HoopGeometry(rimX: 834, rimY: 210, footX: 834, footY: 304))
+        XCTAssertEqual(court.bottomHoop(), Court.HoopGeometry(rimX: 834, rimY: 620, footX: 834, footY: 758))
         court.setCourtStyle(style: TripleShotCourtCatalog.find(id: "neon_tide"))
         XCTAssertEqual(court.currentCourtStyleId, "neon_tide")
         XCTAssertEqual(court.topHoop(), Court.HoopGeometry(rimX: 834, rimY: 210, footX: 834, footY: 304))
+        // fea74ed (77106e2): the four magical courts are team courts too, with their own weather.
         court.setCourtStyle(style: TripleShotCourtCatalog.find(id: "frostline"))
+        XCTAssertEqual(court.currentCourtStyleId, "frostline")
+        XCTAssertEqual(court.courtAtmosphere, .LIGHT_SNOW)
+        XCTAssertEqual(court.topHoop(), Court.HoopGeometry(rimX: 834, rimY: 210, footX: 834, footY: 304))
+        // Any other court falls back to the default team court.
+        court.setCourtStyle(style: TripleShotCourtCatalog.find(id: "enchanted_forest"))
         XCTAssertEqual(court.currentCourtStyleId, "sunset_pulse")
         XCTAssertEqual(court.courtAtmosphere, .COLORED_LIGHTS)
         XCTAssertEqual(court.attackingHoop(team: .HUMAN), court.topHoop())
@@ -242,11 +258,12 @@ final class TeamCourtPart1Tests: XCTestCase {
         check(.OPPONENT, false, [(834, 524), (1039, 469), (669, 402)])
         check(.OPPONENT, true, [(834, 473), (1039, 553), (669, 638)])
         check(.HUMAN, false, [(834, 538), (629, 593), (999, 660)])
+        // fea74ed (1dd9986): Fairy Falls has the same baskets, so the same role homes.
         court.setCourtStyle(style: TripleShotCourtCatalog.find(id: "neon_falls"))
-        check(.HUMAN, true, [(834, 623), (629, 543), (999, 458)])
-        check(.OPPONENT, false, [(834, 558), (1039, 503), (669, 436)])
-        check(.OPPONENT, true, [(834, 509), (1039, 589), (669, 674)])
-        check(.HUMAN, false, [(834, 574), (629, 629), (999, 696)])
+        check(.HUMAN, true, [(834, 589), (629, 509), (999, 424)])
+        check(.OPPONENT, false, [(834, 524), (1039, 469), (669, 402)])
+        check(.OPPONENT, true, [(834, 473), (1039, 553), (669, 638)])
+        check(.HUMAN, false, [(834, 538), (629, 593), (999, 660)])
     }
 
     // MARK: - configure: roles, scores and formation (JVM goldens)
@@ -683,9 +700,10 @@ final class TeamCourtPart1Tests: XCTestCase {
 
     func testHumanBasePercentUsesTheZoneOfThePaintedLineInMetres() {
         // f5bc7f9 (82eb337, 04b5e70): zones are measured in floor metres from the basket, the 3-point line is the
-        // painted one (4.03 m straight on at sunset_pulse), and there is no "hold longer for a better shot" any more.
-        // Expected values: a float32 emulation of the Kotlin humanBasePercent (25 + zone * 0.67 - contest + boost
-        // - beyond-the-line penalty + finish bonus; a dunk is 72 + dunking * 0.25 - contest * 20 + boost).
+        // painted one (fea74ed: 4.80 m straight on at sunset_pulse), and there is no "hold longer for a better shot"
+        // any more. Expected values: a float32 emulation of the Kotlin humanBasePercent (25 + zone * 0.67 - contest +
+        // boost - beyond-the-line penalty + finish bonus; fea74ed: a layup is the free 25 + zone * 0.67 + boost -
+        // beyond + 6 and a dunk the free 72 + dunking * 0.25 + boost, both then through RimFinishRules, no contest here).
         let court = roster1()
         court.startPossession(team: .HUMAN)
         let h0 = actor(court, "H0")   // woman_dark: inside 78, midRange 83, threePoint 86, dunking 72
@@ -695,13 +713,13 @@ final class TeamCourtPart1Tests: XCTestCase {
         let cases: [(Float, Float, Int, Float, Float)] = [
             (354, 1.7, 78, 77.26, 80.06),     // inside 2.2 m: the inside rating
             (404, 3.4, 83, 80.61, 83.41),     // inside the painted line: mid-range
-            (454, 5.1, 86, 78.63, 81.43),     // 1.07 m past the line: three, 0.57 m * 7 points of heave penalty
+            (454, 5.1, 86, 82.62, 85.42),     // 0.30 m past the line: three, no heave penalty (fea74ed line 4.80)
         ]
         for (y, metres, zone, plain, boosted) in cases {
             h0.x = 834; h0.y = y
             XCTAssertEqual(court.contest01(shooter: h0), 0)
             XCTAssertEqual(court.metresToHoop(actor: h0), metres, accuracy: 0.0001)
-            XCTAssertEqual(court.threeLineM(actor: h0), 4.03, accuracy: 0.0001)
+            XCTAssertEqual(court.threeLineM(actor: h0), 4.80, accuracy: 0.0001)
             XCTAssertEqual(court.zoneRating(actor: h0), zone)
             court.setActorBoost(actorId: "H0", boost01: 0)
             XCTAssertEqual(court.humanBasePercent(actor: h0, finish: .JUMP_SHOT), plain, accuracy: 0.001, "y \(y)")
