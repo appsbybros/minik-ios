@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotCourtView.kt (Android fea74ed), lines 5807-8431 (5771-8390 at 8720cf8, 5767-8386 at
-// 2ba5512, 5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
+// Port of view/TripleShotCourtView.kt (Android 6b21d6b), lines 5928-8593 (5807-8431 at fea74ed, 5771-8390 at 8720cf8,
+// 5767-8386 at 2ba5512, 5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
 // the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's). 2ba5512 (856864a): getting the shared ball
 // starts that player's bounce in the hand (humanBallSinceMs / botBallSinceMs), the 1-on-1 idle dribble keeps its hand
 // and a person standing with a live 1-on-1 dribble shows a stationary dribble. 69f01a4 (a3f8ec2) adds playShotContactSounds (Kotlin 7448-7465,
@@ -10,6 +10,13 @@ import Foundation
 // (triggerNetReaction, triggerMadeNetReaction, triggerNetBrush, NET_FORWARD_MPS) and the world snapshot carries the
 // net's pose; 58296b9: the standing reach is PlayerSize.WORLD_SCALE bigger; 6a25958: the dunk's ball tops out
 // DunkPath.HAND_ABOVE_RIM_M over the rim; 524804f: ONE_ON_ONE_STEAL_LOOSE_CLAIM_DELAY_SECONDS is gone (StealKnock).
+// 6b21d6b (30884dd, 2720e9a, 7a66b3d, 527f7de): a 1-on-1 defender faces his man, the basket while the shot is up or the
+// loose ball at the real angle with all four pictures (oneOnOneDefenseView / oneOnOneDefenseTarget / oneOnOneDefenseAimDeg
+// with game/DefenderFacing, cameraDeltaM, facingOfView; oneOnOneDefenderFacing, oneOnOneHoopFacingFor and
+// ONE_ON_ONE_HOOP_FACING_TOLERANCE_DP are gone); the person's steal faces and mirrors toward the drawn ball
+// (humanStealView, humanStealBallDelta, StealReach.mirrorToward); a follow-through whose arm would point away from the
+// shot shows the set picture (releaseOrSet, game/ShotForm); a three-quarter shooting picture decides the ball's side
+// (humanShownDiagonal); the steal lunge moves the feet on the floor (humanStealDepthPx); screenDirectionDeg is new.
 // Part 3 of the split class
 // (DESIGN 2.9/2.10; spec 10-court3). Statement by statement, Kotlin names and member order kept.
 //
@@ -220,7 +227,7 @@ extension TripleShotCourtView {
         let humanState = humanRendererState()
         let human = TripleShotWorldActor(
             id: "human",
-            position: ground(humanState.x, playerFootY, (playerFootY - humanState.footY) / density * 0.012),
+            position: ground(humanState.x, playerFootY + humanStealDepthPx, (playerFootY - humanState.footY) / density * 0.012),
             state: humanState,
             controlled: true,
             team: 1
@@ -636,6 +643,11 @@ extension TripleShotCourtView {
         // enough that the separate dynamic ball must be drawn above the body. BACK preparation
         // keeps the ball physically in front of the player, therefore behind the rear-view body.
         if isHumanShotMotion(motion: motion) {
+            // A three-quarter shooting picture: in front when it shows the front, behind when it shows the back.
+            if humanShownDiagonal != TripleShotPlayerRenderer.Diagonal.NONE {
+                return humanShownDiagonal == TripleShotPlayerRenderer.Diagonal.FRONT ||
+                    humanShownDiagonal == TripleShotPlayerRenderer.Diagonal.FRONT_LEFT
+            }
             return currentHumanFacing(motion: motion) != TripleShotPlayerRenderer.Facing.BACK
         }
 
@@ -681,6 +693,8 @@ extension TripleShotCourtView {
             jumpOffset = physicalJumpOffset
         }
         let stealOffset = oneOnOneEnabled ? oneOnOneHumanStealVisualOffset() : APointF(0, 0)
+        // The lunge's depth moves the feet on the floor (onDraw), not up into the air.
+        humanStealDepthPx = stealOffset.y
         // Arguments with side effects are evaluated in the Kotlin argument order (facing, then mirrorX, then the
         // dunk frame lookup, which calls currentHumanFacing again); `visualScale` is pure and passed last.
         let facing = currentHumanFacing(motion: motion)
@@ -699,7 +713,7 @@ extension TripleShotCourtView {
         }
         return stableSoloState(raw: TripleShotPlayerRenderer.State(
             x: playerX + stealOffset.x,
-            footY: playerFootY - jumpOffset + stealOffset.y,
+            footY: playerFootY - jumpOffset,
             fineAim: fineAim,
             pullBack: pullBack,
             dribbleBouncePx:
@@ -739,39 +753,18 @@ extension TripleShotCourtView {
             default: return TripleShotPlayerRenderer.Facing.BACK
             }
         }
+        // A steal reaches for the ball itself (in the dribbling hand), at its real angle as the camera sees it.
+        if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.STEAL && !oneOnOneLooseBallActive {
+            return facingOfView(view: humanStealView())
+        }
         if oneOnOneEnabled && isOneOnOneActionMotion(motion: motion) {
             let targetX = oneOnOneLooseBallActive ? ballX : botX
             let targetY = oneOnOneLooseBallActive ? ballY : botFootY
             return oneOnOneActionFacing(actorX: playerX, actorFootY: playerFootY, targetX: targetX, targetY: targetY)
         }
 
-        if oneOnOneEnabled && sharedHorseBallOwner == SharedBallOwner.BOT {
-            // While Maya has the ball, the defender faces MAYA. The instant the shot is truly
-            // released, attention switches to the hoop/rebound instead of continuing to stare at
-            // the shooter. This intentionally ignores small lane/Y jitter.
-            if botShotFrameRunning {
-                let now = ASystem.nanoTime()
-                if now < oneOnOneHumanBlockUntilNanos {
-                    return oneOnOneDefenderFacing(
-                        defenderX: playerX,
-                        defenderFootY: playerFootY,
-                        ballHandlerX: botX,
-                        ballHandlerFootY: botFootY
-                    )
-                }
-                return oneOnOneHoopFacingFor(footY: playerFootY)
-            }
-            return oneOnOneDefenderFacing(
-                defenderX: playerX,
-                defenderFootY: playerFootY,
-                ballHandlerX: botX,
-                ballHandlerFootY: botFootY
-            )
-        }
-
-        if oneOnOneEnabled && oneOnOneLooseBallActive {
-            return oneOnOneHoopFacingFor(footY: playerFootY)
-        }
+        // Defending, a shot in the air or a loose ball: face the man, the basket or the ball (game/DefenderFacing).
+        if let view = oneOnOneDefenseView(human: true) { return facingOfView(view: view) }
 
         if isHumanShotMotion(motion: motion) {
             return currentHumanShotFacing()
@@ -856,6 +849,16 @@ extension TripleShotCourtView {
     func oneOnOneShotFacingFor(actorX: Float, actorFootY: Float, fallback: TripleShotPlayerRenderer.Facing) -> TripleShotPlayerRenderer.Facing {
         return shotFacingFor(actorX: actorX, actorFootY: actorFootY, fallback: fallback)
     }
+    /** The camera direction (game/SpriteFacing angle) from one player's feet to another's, NaN when they stand together. */
+    func screenDirectionDeg(fromX: Float, fromFootY: Float, toX: Float, toFootY: Float) -> Float {
+        let t = backgroundTransform()
+        let dx = (toX - fromX) / t.scaleX.coerceAtLeast(0.001) * Float(0.014)
+        let dz = (toFootY - fromFootY) / t.scaleY.coerceAtLeast(0.001) * Float(0.017)
+        let right = dx * TripleShotWorldMath.RIGHT_X + dz * TripleShotWorldMath.RIGHT_Z
+        let toward = -dx * TripleShotWorldMath.RIGHT_Z + dz * TripleShotWorldMath.RIGHT_X
+        if khypot(right, toward) < 0.3 { return Float.nan }
+        return SpriteFacing.angleDeg(right: right, toward: toward)
+    }
 
     func shotFacingFor(actorX: Float, actorFootY: Float, fallback: TripleShotPlayerRenderer.Facing) -> TripleShotPlayerRenderer.Facing {
         if width <= 0 || height <= 0 { return fallback }
@@ -883,18 +886,23 @@ extension TripleShotCourtView {
         }
         if oneOnOneHumanDunkActive { return oneOnOneHumanDunkMirrorX }
         if oneOnOneHumanShotLockActive(motion: motion) { return oneOnOneHumanShotMirrorLock }
-
-        if currentHumanFacing(motion: motion) != TripleShotPlayerRenderer.Facing.SIDE { return false }
-        if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.STEAL {
-            let facing = currentHumanFacing(motion: motion)
-            if facing != TripleShotPlayerRenderer.Facing.SIDE {
-                // STEAL FRONT/BACK art reaches to screen-left by default. Mirror it only when the
-                // live dribble is actually on the defender's screen-right side. This makes the
-                // visible hand agree with which hand the ball-handler is using.
-                let liveBall = oneOnOneLooseBallActive ? APointF(ballX, ballY) : heldBotBallPosition()
-                return liveBall.x > playerX
-            }
+        // Defending: the side picture is mirrored when the man (or the basket / the loose ball) is on the left.
+        if !isOneOnOneActionMotion(motion: motion), let view = oneOnOneDefenseView(human: true) {
+            return view == SpriteFacing.View.LEFT
         }
+
+        if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.STEAL && !oneOnOneLooseBallActive {
+            // The reaching arm points at the ball's side as the camera sees it (owner 2026-12-03). This check used to
+            // sit after the "not a side picture" return, so a front or back reach could never turn toward the ball,
+            // and it compared court x, which is not the screen's right on the angled 1-on-1 camera.
+            let view = humanStealView()
+            if view == SpriteFacing.View.LEFT { return true }
+            if view == SpriteFacing.View.RIGHT { return false }
+            return StealReach.mirrorToward(
+                pictureSide: TripleShotHandSockets.stealReachSide(characterId: humanCharacterId, facing: facingOfView(view: view)),
+                ballDx: humanStealBallDelta().first)
+        }
+        if currentHumanFacing(motion: motion) != TripleShotPlayerRenderer.Facing.SIDE { return false }
 
         if oneOnOneEnabled &&
             isOneOnOneActionMotion(motion: motion) &&
@@ -988,7 +996,7 @@ extension TripleShotCourtView {
 
         if oneOnOneEnabled && oneOnOneHumanDunkActive { return TripleShotPlayerRenderer.Motion.DUNK }
 
-        if oneOnOneEnabled && ASystem.nanoTime() < oneOnOneHumanStealUntilNanos {
+        if oneOnOneEnabled && ASystem.nanoTime() < oneOnOneHumanStealPoseUntilNanos {
             return TripleShotPlayerRenderer.Motion.STEAL
         }
 
@@ -1012,7 +1020,7 @@ extension TripleShotCourtView {
                 humanReleaseStartedAtNanos == 0 ? Int64.max
                     : (ASystem.nanoTime() &- humanReleaseStartedAtNanos) / 1_000_000
             return elapsedMs <= Self.PRO_RELEASE_POSE_MS
-                ? TripleShotPlayerRenderer.Motion.RELEASE
+                ? releaseOrSet(human: true)
                 : TripleShotPlayerRenderer.Motion.IDLE
         }
 
@@ -1158,7 +1166,7 @@ extension TripleShotCourtView {
         }
 
         if botShotFrameRunning {
-            return TripleShotPlayerRenderer.Motion.RELEASE
+            return releaseOrSet(human: false)
         }
 
         if botPullBack > 0.015 {
@@ -1170,6 +1178,27 @@ extension TripleShotCourtView {
         }
 
         return TripleShotPlayerRenderer.Motion.IDLE
+    }
+
+    /**
+     * The follow-through picture, or the set picture when a back or front follow-through's arm would point away from
+     * where the ball really flies (game/ShotForm, owner 2026-12-03).
+     */
+    func releaseOrSet(human: Bool) -> TripleShotPlayerRenderer.Motion {
+        let release = TripleShotPlayerRenderer.Motion.RELEASE
+        if !oneOnOneEnabled || width <= 0 || height <= 0 { return release }
+        let facing = human ? currentHumanFacing(motion: release) : currentBotFacing(motion: release)
+        let arm: Int
+        switch facing {
+        case TripleShotPlayerRenderer.Facing.BACK: arm = ShotForm.BACK_RELEASE_ARM
+        case TripleShotPlayerRenderer.Facing.FRONT: arm = ShotForm.FRONT_RELEASE_ARM
+        case TripleShotPlayerRenderer.Facing.SIDE: arm = 0
+        }
+        let shot = hoopScreenDirection(actorX: human ? playerX : botX, actorFootY: human ? playerFootY : botFootY)
+        let diagonal = BasketballDiagonalArt.hasDiagonals(characterId: human ? humanCharacterId : botCharacterId) &&
+            SpriteSet.NEW_SHOT_FORM
+        return ShotForm.releasePictureFits(armSide: arm, rightM: shot.x, towardM: shot.y, diagonalPictures: diagonal) ? release
+            : TripleShotPlayerRenderer.Motion.SHOT_SET
     }
 
     func isBotShotMotion(motion: TripleShotPlayerRenderer.Motion) -> Bool {
@@ -1203,34 +1232,8 @@ extension TripleShotCourtView {
             return oneOnOneActionFacing(actorX: botX, actorFootY: botFootY, targetX: targetX, targetY: targetY)
         }
 
-        if oneOnOneEnabled && sharedHorseBallOwner == SharedBallOwner.HUMAN {
-            if shotFrameRunning {
-                let elapsed = physicsState?.elapsedSeconds ?? 0
-                let stillBlocking =
-                    oneOnOneBotContestActive &&
-                        (ASystem.nanoTime() < oneOnOneBotJumpUntilNanos ||
-                            elapsed <= Self.ONE_ON_ONE_DEFENSE_BLOCK_EARLY_FLIGHT_SECONDS)
-                if stillBlocking {
-                    return oneOnOneDefenderFacing(
-                        defenderX: botX,
-                        defenderFootY: botFootY,
-                        ballHandlerX: playerX,
-                        ballHandlerFootY: playerFootY
-                    )
-                }
-                return oneOnOneHoopFacingFor(footY: botFootY)
-            }
-            return oneOnOneDefenderFacing(
-                defenderX: botX,
-                defenderFootY: botFootY,
-                ballHandlerX: playerX,
-                ballHandlerFootY: playerFootY
-            )
-        }
-
-        if oneOnOneEnabled && oneOnOneLooseBallActive {
-            return oneOnOneHoopFacingFor(footY: botFootY)
-        }
+        // Defending, a shot in the air or a loose ball: face the man, the basket or the ball (game/DefenderFacing).
+        if let view = oneOnOneDefenseView(human: false) { return facingOfView(view: view) }
 
         if isBotShotMotion(motion: motion) {
             return currentBotShotFacing()
@@ -1297,35 +1300,95 @@ extension TripleShotCourtView {
             : TripleShotPlayerRenderer.Facing.BACK
     }
 
-    /**
-     * With the current art pack defenders only have FRONT/BACK idle families. When the ball handler
-     * is roughly level with the defender, FRONT is the least surprising defensive stance; BACK is
-     * reserved for the clear case where the handler is farther up-court. This prevents a defender
-     * standing beside the attacker from inexplicably turning toward the scenery.
-     */
-    func oneOnOneDefenderFacing(
-        defenderX: Float,
-        defenderFootY: Float,
-        ballHandlerX: Float,
-        ballHandlerFootY: Float
-    ) -> TripleShotPlayerRenderer.Facing {
-        if width <= 0 || height <= 0 { return TripleShotPlayerRenderer.Facing.FRONT }
+    // (The view each 1-on-1 player last showed by the defending rule, humanDefenseView / botDefenseView, is stored in
+    // part 1.)
 
-        // With only FRONT/BACK defensive artwork, the reliable question is not where the hoop is;
-        // it is where the ball-handler is relative to the defender on the screen. While the
-        // opponent owns the ball the defender must visually face THEM, even when standing between
-        // them and the basket. Horizontal position never flips FRONT/BACK here.
-        return ballHandlerFootY >= defenderFootY
-            ? TripleShotPlayerRenderer.Facing.FRONT
-            : TripleShotPlayerRenderer.Facing.BACK
+    /**
+     * Owner 2026-12-03 (video bb_1_on_1, "she's facing backwards towards the camera"): a defender faces the player he
+     * guards at the real angle, all four pictures (the side picture when he is beside him), the basket while the shot
+     * is in the air (the block jump keeps facing the shooter), and the ball while it is loose (game/DefenderFacing).
+     * Null when [human]'s player is the one with the ball and no shot or loose ball is under way.
+     */
+    func oneOnOneDefenseView(human: Bool) -> SpriteFacing.View? {
+        guard let defense = oneOnOneDefenseTarget(human: human) else { return nil }
+        let phase = defense.first
+        let (right, toward) = defense.second
+        let view = DefenderFacing.view(rightM: right, towardM: toward, current: human ? humanDefenseView : botDefenseView)
+        if view != (human ? humanDefenseView : botDefenseView) {
+            ALog.i("TRIPLE_PLAY", "defenseView human=\(human) phase=\(phase) view=\(view) right=\(AFormat.format("%.2f", right)) toward=\(AFormat.format("%.2f", toward))")
+        }
+        if human { humanDefenseView = view } else { botDefenseView = view }
+        return view
     }
 
-    func oneOnOneHoopFacingFor(footY: Float) -> TripleShotPlayerRenderer.Facing {
-        if width <= 0 || height <= 0 { return TripleShotPlayerRenderer.Facing.BACK }
-        let hoop = sourcePointToView(sourceX: Self.SRC_HOOP_CENTER_X, sourceY: Self.SRC_HOOP_DEPTH_FOOT_Y)
-        return footY > hoop.y + dp(Self.ONE_ON_ONE_HOOP_FACING_TOLERANCE_DP)
-            ? TripleShotPlayerRenderer.Facing.BACK
-            : TripleShotPlayerRenderer.Facing.FRONT
+    /**
+     * What a 1-on-1 defender faces (game/DefenderFacing): the phase and the target as the camera sees it (right, toward,
+     * metres), or null when the defending rule does not apply.
+     */
+    func oneOnOneDefenseTarget(human: Bool) -> (first: DefenderFacing.Phase, second: (first: Float, second: Float))? {
+        if !oneOnOneEnabled || width <= 0 || height <= 0 { return nil }
+        let defending = sharedHorseBallOwner == (human ? SharedBallOwner.BOT : SharedBallOwner.HUMAN)
+        let shotUp = human ? botShotFrameRunning : shotFrameRunning
+        let blocking: Bool
+        if human {
+            blocking = ASystem.nanoTime() < oneOnOneHumanBlockUntilNanos
+        } else {
+            blocking = oneOnOneBotContestActive && (ASystem.nanoTime() < oneOnOneBotJumpUntilNanos ||
+                (physicsState?.elapsedSeconds ?? 0) <= Self.ONE_ON_ONE_DEFENSE_BLOCK_EARLY_FLIGHT_SECONDS)
+        }
+        let phase: DefenderFacing.Phase
+        if oneOnOneLooseBallActive {
+            phase = DefenderFacing.Phase.LOOSE_BALL
+        } else if !defending {
+            return nil
+        } else if shotUp && !blocking {
+            phase = DefenderFacing.Phase.SHOT_UP
+        } else {
+            phase = DefenderFacing.Phase.GUARDING
+        }
+        let feet = worldGround(x: human ? playerX : botX, y: human ? playerFootY : botFootY)
+        let man = worldGround(x: human ? botX : playerX, y: human ? botFootY : playerFootY)
+        let ball = worldLooseBall?.position ?? worldHoop()
+        let (right, toward) = DefenderFacing.target(phase: phase, man: cameraDeltaM(from: feet, to: man),
+                                                    basket: cameraDeltaM(from: feet, to: worldHoop()),
+                                                    ball: cameraDeltaM(from: feet, to: ball))
+        return (first: phase, second: (first: right, second: toward))
+    }
+
+    /** The angle (game/SpriteFacing) a 1-on-1 defender faces, for the eight-view turn; null when the rule does not apply. */
+    func oneOnOneDefenseAimDeg(human: Bool) -> Float? {
+        guard let target = oneOnOneDefenseTarget(human: human)?.second else { return nil }
+        let (right, toward) = target
+        if khypot(right, toward) < DefenderFacing.MIN_DISTANCE_M { return nil }
+        return SpriteFacing.angleDeg(right: right, toward: toward)
+    }
+
+    /** The person's reaching defender to the bot's ball on the floor, as the camera sees it (right, toward), metres. */
+    func humanStealBallDelta() -> (first: Float, second: Float) {
+        return cameraDeltaM(from: worldGround(x: playerX, y: playerFootY), to: botShotPresentation.held)
+    }
+
+    /** The picture a steal reach shows: the nearest view toward the ball (game/SpriteFacing). */
+    func humanStealView() -> SpriteFacing.View {
+        let (right, toward) = humanStealBallDelta()
+        return SpriteFacing.nearest(angleDeg: SpriteFacing.angleDeg(right: right, toward: toward))
+    }
+
+    /** A floor offset from [from] to [to] as the camera sees it: (to the screen's right, toward the camera), metres. */
+    func cameraDeltaM(from: CourtPoint, to: CourtPoint) -> (first: Float, second: Float) {
+        let dx = to.x - from.x
+        let dz = to.z - from.z
+        return (first: dx * TripleShotWorldMath.RIGHT_X + dz * TripleShotWorldMath.RIGHT_Z,
+                second: -dx * TripleShotWorldMath.RIGHT_Z + dz * TripleShotWorldMath.RIGHT_X)
+    }
+
+    // Every view is listed (no default), so new views (diagonal pictures) must be mapped here when they are added.
+    func facingOfView(view: SpriteFacing.View) -> TripleShotPlayerRenderer.Facing {
+        switch view {
+        case SpriteFacing.View.AWAY: return TripleShotPlayerRenderer.Facing.BACK
+        case SpriteFacing.View.TOWARD: return TripleShotPlayerRenderer.Facing.FRONT
+        case SpriteFacing.View.RIGHT, SpriteFacing.View.LEFT: return TripleShotPlayerRenderer.Facing.SIDE
+        }
     }
 
     func currentBotMirrorX(
@@ -1338,6 +1401,10 @@ extension TripleShotCourtView {
 
         if oneOnOneEnabled && oneOnOneBotDunkActive {
             return oneOnOneBotDunkMirrorX
+        }
+        // Defending: the side picture is mirrored when the man (or the basket / the loose ball) is on the left.
+        if !isOneOnOneActionMotion(motion: motion), let view = oneOnOneDefenseView(human: false) {
+            return view == SpriteFacing.View.LEFT
         }
 
         if currentBotFacing(motion: motion) != TripleShotPlayerRenderer.Facing.SIDE { return false }
@@ -2512,6 +2579,8 @@ extension TripleShotCourtView {
     static let ONE_ON_ONE_LAYUP_LIFT_MULTIPLIER: Float = 1.7
     static let ONE_ON_ONE_STANDING_REACH_M: Float = 2.75 * PlayerSize.WORLD_SCALE
     static let ONE_ON_ONE_DUNK_BLOCK_REACH_M: Float = 0.75
+    /** Every steal hand is as big as a Stealing-75 hand was; Stealing now decides the take (StealOdds). */
+    static let ONE_ON_ONE_STEAL_HAND_SKILL01: Float = 0.75
     static let ONE_ON_ONE_DUNK_MAX_BEHIND_RIM_M: Float = 0.45
     static let ONE_ON_ONE_DUNK_MAX_AIR_TRAVEL_M: Float = 2.6
     static let ONE_ON_ONE_DUNK_CARRY_M: Float = 0.25
@@ -2608,7 +2677,6 @@ extension TripleShotCourtView {
     static let ONE_ON_ONE_REBOUND_JUMP_REACH_DP: Float = 58
     static let ONE_ON_ONE_REBOUND_JUMP_SCORE_BONUS: Float = 0.18
     static let ONE_ON_ONE_DEFENDER_FACE_TOLERANCE_DP: Float = 9               // (unused)
-    static let ONE_ON_ONE_HOOP_FACING_TOLERANCE_DP: Float = 18
 
     static let ONE_ON_ONE_FRONT_HALF_WIDTH_SRC: Float = 350
     static let ONE_ON_ONE_SIDE_MIN_DX_SRC: Float = 108

@@ -379,28 +379,117 @@ final class CourtViewPart3Tests: XCTestCase {
         let unsized = TripleShotCourtView()
         XCTAssertEqual(unsized.shotFacingFor(actorX: 0, actorFootY: 0, fallback: .SIDE), .SIDE)
         XCTAssertEqual(unsized.oneOnOneShotFacingFor(actorX: 0, actorFootY: 0, fallback: .FRONT), .FRONT)
-        XCTAssertEqual(unsized.oneOnOneDefenderFacing(defenderX: 0, defenderFootY: 10, ballHandlerX: 0, ballHandlerFootY: 0), .FRONT)
-        XCTAssertEqual(unsized.oneOnOneHoopFacingFor(footY: 5000), .BACK)
+        // Android 6b21d6b (30884dd): the defending rule (game/DefenderFacing) needs a 1-on-1 court with a size.
+        unsized.oneOnOneEnabled = true
+        unsized.sharedHorseBallOwner = .BOT
+        XCTAssertNil(unsized.oneOnOneDefenseView(human: true))
+        XCTAssertNil(unsized.oneOnOneDefenseAimDeg(human: true))
     }
 
-    func testOneOnOneActionAndHoopFacingMatchKotlin() {
+    func testOneOnOneActionFacingMatchesKotlin() {
         let p = probe()
-        let landscape = environmentIsLandscape(p)
         guard let density = environmentDensity(p) else { return }
         for row in G.actionFacings where row.density == density {
             XCTAssertEqual(p.oneOnOneActionFacing(actorX: fl(row.ax), actorFootY: fl(row.ay), targetX: fl(row.tx), targetY: fl(row.ty)).name,
                            row.facing, "actor (\(fl(row.ax)), \(fl(row.ay))) target (\(fl(row.tx)), \(fl(row.ty)))")
         }
-        var checked = 0
-        for row in G.hoopFacings where row.landscape == landscape && row.density == density {
-            let view = makeCourt(row.w, row.h)
-            XCTAssertEqual(view.oneOnOneHoopFacingFor(footY: fl(row.footY)).name, row.facing, "\(row.w)x\(row.h) footY \(fl(row.footY))")
-            checked += 1
+    }
+
+    /// Android 6b21d6b (30884dd, owner 2026-12-03 "she's facing backwards towards the camera"): oneOnOneDefenderFacing
+    /// and oneOnOneHoopFacingFor are gone. A 1-on-1 defender faces his man at the real angle with all four pictures
+    /// (the side picture mirrored when the man is on the screen's left), the basket while the shot is up (unless he is
+    /// jumping to block it) and the loose ball (game/DefenderFacing); the player with the ball is not ruled by it.
+    func testOneOnOneDefenderFacesHisManTheBasketOrTheLooseBall() {
+        let view = probe()
+        view.oneOnOneEnabled = true
+        let hoop = view.worldHoop()
+        let rx = TripleShotWorldMath.RIGHT_X, rz = TripleShotWorldMath.RIGHT_Z
+        view.setOneOnOneFeetWorld(human: true, x: hoop.x, z: hoop.z + 4)
+        let feet = view.worldGround(x: view.playerX, y: view.playerFootY)
+        // The man 2 m away along the camera's right / toward / away directions (world x, z from (right, toward)).
+        func putMan(right: Float, toward: Float) {
+            view.setOneOnOneFeetWorld(human: false, x: feet.x + right * rx - toward * rz, z: feet.z + right * rz + toward * rx)
         }
-        XCTAssertGreaterThan(checked, 0)
-        // Defender facing: FRONT when the handler's feet are level with or below the defender's on screen.
-        XCTAssertEqual(p.oneOnOneDefenderFacing(defenderX: 0, defenderFootY: 100, ballHandlerX: 500, ballHandlerFootY: 100), .FRONT)
-        XCTAssertEqual(p.oneOnOneDefenderFacing(defenderX: 0, defenderFootY: 100, ballHandlerX: 0, ballHandlerFootY: 99.9), .BACK)
+        // Nobody defending (no owner, no loose ball) and the player with the ball: not ruled by DefenderFacing.
+        putMan(right: 0, toward: 2)
+        XCTAssertNil(view.oneOnOneDefenseView(human: true))
+        view.sharedHorseBallOwner = .HUMAN
+        XCTAssertNil(view.oneOnOneDefenseView(human: true))
+        XCTAssertNil(view.oneOnOneDefenseTarget(human: true))
+        // The bot has the ball: the person guards him.
+        view.sharedHorseBallOwner = .BOT
+        let cases: [(Float, Float, SpriteFacing.View, TripleShotPlayerRenderer.Facing, Bool)] = [
+            (0, 2, .TOWARD, .FRONT, false), (2, 0, .RIGHT, .SIDE, false), (0, -2, .AWAY, .BACK, false), (-2, 0, .LEFT, .SIDE, true)
+        ]
+        for (right, toward, wantedView, facing, mirror) in cases {
+            putMan(right: right, toward: toward)
+            guard let target = view.oneOnOneDefenseTarget(human: true) else {
+                XCTFail("no defending target for (\(right), \(toward))")
+                continue
+            }
+            XCTAssertEqual(target.first, DefenderFacing.Phase.GUARDING)
+            let man = view.cameraDeltaM(from: view.worldGround(x: view.playerX, y: view.playerFootY),
+                                        to: view.worldGround(x: view.botX, y: view.botFootY))
+            XCTAssertEqual(target.second.first, man.first)
+            XCTAssertEqual(target.second.second, man.second)
+            XCTAssertEqual(view.oneOnOneDefenseView(human: true), wantedView, "(\(right), \(toward))")
+            XCTAssertEqual(view.currentHumanFacing(motion: .IDLE), facing, "(\(right), \(toward))")
+            XCTAssertEqual(view.currentHumanMirrorX(motion: .IDLE), mirror, "(\(right), \(toward))")
+            XCTAssertEqual(view.oneOnOneDefenseAimDeg(human: true), SpriteFacing.angleDeg(right: man.first, toward: man.second))
+        }
+        // The bot's shot is up: the defender turns to the basket, unless he is in the air to block it.
+        view.botShotFrameRunning = true
+        let basket = view.cameraDeltaM(from: view.worldGround(x: view.playerX, y: view.playerFootY), to: hoop)
+        XCTAssertEqual(view.oneOnOneDefenseTarget(human: true)?.first, DefenderFacing.Phase.SHOT_UP)
+        XCTAssertEqual(view.oneOnOneDefenseTarget(human: true)?.second.first, basket.first)
+        XCTAssertEqual(view.oneOnOneDefenseTarget(human: true)?.second.second, basket.second)
+        view.oneOnOneHumanBlockUntilNanos = ASystem.nanoTime() + 1_000_000_000
+        XCTAssertEqual(view.oneOnOneDefenseTarget(human: true)?.first, DefenderFacing.Phase.GUARDING)
+        view.oneOnOneHumanBlockUntilNanos = 0
+        view.botShotFrameRunning = false
+        // A loose ball: both players face it, whoever had the ball.
+        view.oneOnOneLooseBallActive = true
+        let ball = CourtPoint(x: feet.x + 1.5 * rx, y: 0.3, z: feet.z + 1.5 * rz)
+        view.worldLooseBall = TripleShotLooseBall(start: ball, velocity: CourtPoint(x: 0, y: 0, z: 0))
+        XCTAssertEqual(view.oneOnOneDefenseTarget(human: true)?.first, DefenderFacing.Phase.LOOSE_BALL)
+        XCTAssertEqual(view.oneOnOneDefenseTarget(human: false)?.first, DefenderFacing.Phase.LOOSE_BALL)
+        XCTAssertEqual(view.oneOnOneDefenseView(human: true), .RIGHT)
+        view.oneOnOneLooseBallActive = false
+        view.worldLooseBall = nil
+        // Standing on the man: no direction to turn for (DefenderFacing.MIN_DISTANCE_M), the aim is not given.
+        view.setOneOnOneFeetWorld(human: false, x: feet.x, z: feet.z)
+        XCTAssertNil(view.oneOnOneDefenseAimDeg(human: true))
+        XCTAssertTrue(view.screenDirectionDeg(fromX: view.playerX, fromFootY: view.playerFootY, toX: view.botX, toFootY: view.botFootY).isNaN)
+        // Every view maps to one of the four pictures.
+        XCTAssertEqual(view.facingOfView(view: .AWAY), .BACK)
+        XCTAssertEqual(view.facingOfView(view: .TOWARD), .FRONT)
+        XCTAssertEqual(view.facingOfView(view: .RIGHT), .SIDE)
+        XCTAssertEqual(view.facingOfView(view: .LEFT), .SIDE)
+    }
+
+    /// Android 6b21d6b (2720e9a): the person's steal reach faces the ball as it is drawn (botShotPresentation.held) at its
+    /// real angle, and a side reach is mirrored when the ball is on the screen's left.
+    func testStealReachFacesTheDrawnBall() {
+        let view = probe()
+        view.oneOnOneEnabled = true
+        view.sharedHorseBallOwner = .BOT
+        let hoop = view.worldHoop()
+        view.setOneOnOneFeetWorld(human: true, x: hoop.x, z: hoop.z + 4)
+        let feet = view.worldGround(x: view.playerX, y: view.playerFootY)
+        let rx = TripleShotWorldMath.RIGHT_X, rz = TripleShotWorldMath.RIGHT_Z
+        view.botShotPresentation.held = CourtPoint(x: feet.x + 1.2 * rx, y: 1, z: feet.z + 1.2 * rz)
+        XCTAssertEqual(view.humanStealView(), .RIGHT)
+        XCTAssertEqual(view.currentHumanFacing(motion: .STEAL), .SIDE)
+        XCTAssertFalse(view.currentHumanMirrorX(motion: .STEAL))
+        view.botShotPresentation.held = CourtPoint(x: feet.x - 1.2 * rx, y: 1, z: feet.z - 1.2 * rz)
+        XCTAssertEqual(view.humanStealView(), .LEFT)
+        XCTAssertTrue(view.currentHumanMirrorX(motion: .STEAL))
+        view.botShotPresentation.held = CourtPoint(x: feet.x - 1.2 * rz, y: 1, z: feet.z + 1.2 * rx)
+        XCTAssertEqual(view.humanStealView(), .TOWARD)
+        XCTAssertEqual(view.currentHumanFacing(motion: .STEAL), .FRONT)
+        let delta = view.humanStealBallDelta()
+        XCTAssertEqual(delta.first, 0, accuracy: 0.01)
+        XCTAssertEqual(delta.second, 1.2, accuracy: 0.01)
     }
 
     func testMotionClassifiersAndVisualScale() {
@@ -1972,68 +2061,6 @@ private enum CourtPart3Golden {
         (3, 0x43FA0000, 0x44BB8000, 0x43C70000, 0x44BB8000, "SIDE"),
         (3, 0x43FA0000, 0x44BB8000, 0x43FA0000, 0x44BB8000, "FRONT"),
         (3, 0x43FA0000, 0x44BB8000, 0x440DC000, 0x44B5E000, "BACK"),
-    ]
-    static let hoopFacings: [(w: Int, h: Int, landscape: Bool, density: Int, footY: UInt32, facing: String)] = [
-        (1080, 2400, false, 2, 0x44ACA800, "FRONT"),
-        (1080, 2400, false, 2, 0x44B92800, "FRONT"),
-        (1080, 2400, false, 2, 0x44BDA800, "FRONT"),
-        (1080, 2400, false, 2, 0x44BDB800, "BACK"),
-        (1080, 2400, false, 2, 0x44DEA800, "BACK"),
-        (1080, 2400, false, 3, 0x44ACA800, "FRONT"),
-        (1080, 2400, false, 3, 0x44B92800, "FRONT"),
-        (1080, 2400, false, 3, 0x44BFE800, "FRONT"),
-        (1080, 2400, false, 3, 0x44BFF800, "BACK"),
-        (1080, 2400, false, 3, 0x44DEA800, "BACK"),
-        (1170, 2532, false, 2, 0x44B6D700, "FRONT"),
-        (1170, 2532, false, 2, 0x44C35700, "FRONT"),
-        (1170, 2532, false, 2, 0x44C7D700, "FRONT"),
-        (1170, 2532, false, 2, 0x44C7E700, "BACK"),
-        (1170, 2532, false, 2, 0x44E8D700, "BACK"),
-        (1170, 2532, false, 3, 0x44B6D700, "FRONT"),
-        (1170, 2532, false, 3, 0x44C35700, "FRONT"),
-        (1170, 2532, false, 3, 0x44CA1700, "FRONT"),
-        (1170, 2532, false, 3, 0x44CA2700, "BACK"),
-        (1170, 2532, false, 3, 0x44E8D700, "BACK"),
-        (828, 1792, false, 2, 0x447B8000, "FRONT"),
-        (828, 1792, false, 2, 0x448A4000, "FRONT"),
-        (828, 1792, false, 2, 0x448EC000, "FRONT"),
-        (828, 1792, false, 2, 0x448ED000, "BACK"),
-        (828, 1792, false, 2, 0x44AFC000, "BACK"),
-        (828, 1792, false, 3, 0x447B8000, "FRONT"),
-        (828, 1792, false, 3, 0x448A4000, "FRONT"),
-        (828, 1792, false, 3, 0x44910000, "FRONT"),
-        (828, 1792, false, 3, 0x44911000, "BACK"),
-        (828, 1792, false, 3, 0x44AFC000, "BACK"),
-        (1536, 2048, false, 2, 0x44982F4E, "FRONT"),
-        (1536, 2048, false, 2, 0x44A4AF4E, "FRONT"),
-        (1536, 2048, false, 2, 0x44A92F4E, "FRONT"),
-        (1536, 2048, false, 2, 0x44A93F4E, "BACK"),
-        (1536, 2048, false, 2, 0x44CA2F4E, "BACK"),
-        (1536, 2048, false, 3, 0x44982F4E, "FRONT"),
-        (1536, 2048, false, 3, 0x44A4AF4E, "FRONT"),
-        (1536, 2048, false, 3, 0x44AB6F4E, "FRONT"),
-        (1536, 2048, false, 3, 0x44AB7F4E, "BACK"),
-        (1536, 2048, false, 3, 0x44CA2F4E, "BACK"),
-        (2532, 1170, true, 2, 0x441B8700, "FRONT"),
-        (2532, 1170, true, 2, 0x44348700, "FRONT"),
-        (2532, 1170, true, 2, 0x443D8700, "FRONT"),
-        (2532, 1170, true, 2, 0x443DA700, "BACK"),
-        (2532, 1170, true, 2, 0x447F8700, "BACK"),
-        (2532, 1170, true, 3, 0x441B8700, "FRONT"),
-        (2532, 1170, true, 3, 0x44348700, "FRONT"),
-        (2532, 1170, true, 3, 0x44420700, "FRONT"),
-        (2532, 1170, true, 3, 0x44422700, "BACK"),
-        (2532, 1170, true, 3, 0x447F8700, "BACK"),
-        (2048, 1536, true, 2, 0x44540000, "FRONT"),
-        (2048, 1536, true, 2, 0x446D0000, "FRONT"),
-        (2048, 1536, true, 2, 0x44760000, "FRONT"),
-        (2048, 1536, true, 2, 0x44762000, "BACK"),
-        (2048, 1536, true, 2, 0x449C0000, "BACK"),
-        (2048, 1536, true, 3, 0x44540000, "FRONT"),
-        (2048, 1536, true, 3, 0x446D0000, "FRONT"),
-        (2048, 1536, true, 3, 0x447A8000, "FRONT"),
-        (2048, 1536, true, 3, 0x447AA000, "BACK"),
-        (2048, 1536, true, 3, 0x449C0000, "BACK"),
     ]
     static let rimShakeAmplitudes: [(density: Int, impact: UInt32, bits: UInt32)] = [
         (2, 0x00000000, 0x400CCCCD),

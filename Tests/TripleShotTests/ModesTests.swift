@@ -9,6 +9,14 @@ import XCTest
 // (scratch harness over Android snapshot dd722e5, Android's own org.json for the store format): exact Float
 // bit patterns, random draw order, house results, standings, store JSON and journey picks.
 // The league preferences of the test host are saved in setUp and restored in tearDown.
+// Android 6b21d6b (d01feaf, the owner's ratings of 2026-12-03): the rows that read the roster's ratings were
+// recomputed with the store's own formula ((inside + midRange + defense + speed) / 4, averaged, truncated):
+// STRENGTH / STRENGTH_TEAM, and the house teams the store repairs in the unit-test seasons (Maya + Rooza: 79, was 78)
+// in SEASON_REPAIRED and the final store JSON. Their results are unchanged: the simulated fixtures are all between
+// house teams, which all have the same strength (the learner's own fixtures are the test's scores). The bot run of
+// Ace 23 (seed 42) shoots from INSIDE with his new Inside rating (85, was 82): those prepareTurn rows were recomputed
+// with a Python copy of TripleShotBotOpponent and Kotlin's XorWowRandom, which reproduces every other BOT row (and
+// every old row) bit for bit; the draws are the same, only the release amplitudes changed.
 
 final class ModesTests: XCTestCase {
 
@@ -397,7 +405,8 @@ final class ModesTests: XCTestCase {
         XCTAssertEqual(0, s.matchSeconds)
         XCTAssertTrue(s.results.isEmpty)
         XCTAssertEqual(0, s.played)
-        XCTAssertEqual(TripleShotLeague.Team(id: 0, name: "Sky Comets", color: TripleShotLeague.palette[1], roster: roster, strength: 78), s.teams[0])
+        // Android 6b21d6b (d01feaf, the owner's ratings): Maya 78 and Rooza 80 make 79 (it was 78).
+        XCTAssertEqual(TripleShotLeague.Team(id: 0, name: "Sky Comets", color: TripleShotLeague.palette[1], roster: roster, strength: 79), s.teams[0])
         let choices = TripleShotCharacterRoster.botSelectable().filter { !roster.contains($0.id) && !$0.adaptiveBot }.map { $0.id }
         XCTAssertFalse(choices.contains("bob"))
         let squads = try TripleShotLeague.houseRosters(available: choices, size: 2, count: 7, seed: s.seed)
@@ -1244,7 +1253,7 @@ BOT|ace_23|42|snapshot|LOCAL_BOT,Ace 23,0,0,0,0,0,0,0,0,,false
 BOT|ace_23|42|start|1;LOCAL_BOT,Ace 23,0,0,0,0,0,0,0,0,\u2026,false
 BOT|ace_23|42|start|1;LOCAL_BOT,Ace 23,0,0,0,0,0,0,0,0,\u2026,false
 BOT|ace_23|42|choose:q0|1,100
-BOT|ace_23|42|prepare:q0:INSIDE:1,100|1,100,3d0c5f27,3d0ff69e,3c475975,00000000,00000000,3f307666
+BOT|ace_23|42|prepare:q0:INSIDE:1,100|1,100,3d079617,3d0b69d7,3c40cd2d,00000000,00000000,3f308c59
 BOT|ace_23|42|prepare:q0:MID_RANGE:-|1,100,bdd488df,bc88d9ba,bc7914ce,00000000,00000000,3f2d5f18
 BOT|ace_23|42|prepare:q0:-:-|1,100,3d6c804d,3c398c54,3c5e5125,00000000,00000000,3f2e01af
 BOT|ace_23|42|choose:q1|2,0
@@ -1253,10 +1262,10 @@ BOT|ace_23|42|prepare:q1:THREE_POINT:-|0,100,3d1f5210,bb93113f,bd4d0caa,00000000
 BOT|ace_23|42|prepare:q1:-:-|1,0,3e302c0c,3df97dfe,bd8b30c9,00000000,00000000,3f420f71
 BOT|ace_23|42|choose:q2|0,100
 BOT|ace_23|42|prepare:q2:THREE_POINT:0,100|0,100,3d8f421d,3d254430,3c4a4be8,00000000,00000000,3f2bc8b8
-BOT|ace_23|42|prepare:q2:INSIDE:-|0,100,bcacd63f,3d38db12,3c4230fc,00000000,00000000,3f2d5c18
+BOT|ace_23|42|prepare:q2:INSIDE:-|0,100,bca6f1da,3d330372,3c3bd013,00000000,00000000,3f2d8aed
 BOT|ace_23|42|prepare:q2:-:-|0,100,bd866582,3cf2bafc,3d08a134,00000000,00000000,3f33b45e
 BOT|ace_23|42|choose:q3|0,0
-BOT|ace_23|42|prepare:q3:INSIDE:0,0|0,0,3cb92c5e,3c2629e5,3d43b8d6,00000000,00000000,3f3f8ceb
+BOT|ace_23|42|prepare:q3:INSIDE:0,0|0,0,3cb2dc4f,3c20e981,3d3d4b0f,00000000,00000000,3f3f29e3
 BOT|ace_23|42|prepare:q3:MID_RANGE:-|0,0,3d54b11f,bd0e9d4c,bda2f676,00000000,00000000,3f272576
 BOT|ace_23|42|prepare:q3:-:-|0,0,3c757183,bd856207,3cfa46b9,00000000,00000000,3f38e363
 BOT|ace_23|42|choose:q4|0,50
@@ -1265,10 +1274,10 @@ BOT|ace_23|42|prepare:q4:THREE_POINT:-|2,50,3dc06071,3d8f33b2,3d09c82b,00000000,
 BOT|ace_23|42|prepare:q4:-:-|1,0,3e1c27aa,ba8550d5,bcfea895,00000000,00000000,3f35f8c0
 BOT|ace_23|42|choose:q5|0,100
 BOT|ace_23|42|prepare:q5:THREE_POINT:0,100|0,100,bd999093,bd1cf737,3cb035fc,00000000,00000000,3f32bca3
-BOT|ace_23|42|prepare:q5:INSIDE:-|0,100,3d35305c,bd0bee03,3a8be716,00000000,00000000,3f3f6a2a
+BOT|ace_23|42|prepare:q5:INSIDE:-|0,100,3d2f0313,bd0781df,3a874eae,00000000,00000000,3f3f0839
 BOT|ace_23|42|prepare:q5:-:-|0,100,3da3bcec,bc9401c0,3d07cd67,00000000,00000000,3f2ceae5
 BOT|ace_23|42|choose:q6|0,0
-BOT|ace_23|42|prepare:q6:INSIDE:0,0|0,0,bdceb361,bd2e2bb4,3b9f22ef,00000000,00000000,3f264d79
+BOT|ace_23|42|prepare:q6:INSIDE:0,0|0,0,bdc7a772,bd28aa87,3b99e8cb,00000000,00000000,3f26b4e4
 BOT|ace_23|42|prepare:q6:MID_RANGE:-|3,0,3e9b2985,bdef36fc,be006a82,00000000,00000000,3f45aef6
 BOT|ace_23|42|prepare:q6:-:-|1,100,bdb8b5fa,bc9788aa,3d133913,00000000,00000000,3f30161c
 BOT|ace_23|42|choose:q7|2,100
@@ -1277,10 +1286,10 @@ BOT|ace_23|42|prepare:q7:THREE_POINT:-|2,100,bdda2307,bde18a1e,bc9f2684,00000000
 BOT|ace_23|42|prepare:q7:-:-|1,0,3d006ac9,3d549c35,3c497585,00000000,00000000,3f3f35fb
 BOT|ace_23|42|choose:q8|3,100
 BOT|ace_23|42|prepare:q8:THREE_POINT:3,100|3,100,bd92d41d,3c98e708,3d37cd38,00000000,00000000,3f305777
-BOT|ace_23|42|prepare:q8:INSIDE:-|3,100,be2aacb4,bd1054fb,bd30465f,00000000,00000000,3f2c2914
+BOT|ace_23|42|prepare:q8:INSIDE:-|3,100,be24db2e,bd0bc539,bd2a7c1e,00000000,00000000,3f2c6186
 BOT|ace_23|42|prepare:q8:-:-|2,0,3c1a0e00,bbbdf909,bd2dabc3,00000000,00000000,3f347822
 BOT|ace_23|42|choose:q9|2,0
-BOT|ace_23|42|prepare:q9:INSIDE:2,0|2,0,3d580171,bd8ae676,3c8f4c63,00000000,00000000,3f3442fa
+BOT|ace_23|42|prepare:q9:INSIDE:2,0|2,0,3d50a44d,bd8682a7,3c8a976c,00000000,00000000,3f343a77
 BOT|ace_23|42|prepare:q9:MID_RANGE:-|0,100,3e9a7db9,bdc1bccd,3d2c4050,00000000,00000000,3f228d38
 BOT|ace_23|42|prepare:q9:-:-|1,0,bcdf1c23,3e1ce0b6,bc7ee52d,00000000,00000000,3f384ea8
 BOT|ace_23|42|choose:q10|1,100
@@ -1289,9 +1298,9 @@ BOT|ace_23|42|prepare:q10:THREE_POINT:-|1,100,3d97d245,3ca34dd2,3d241e19,0000000
 BOT|ace_23|42|prepare:q10:-:-|1,100,3de1d135,bbb13d51,bcce44dd,00000000,00000000,3f392727
 BOT|ace_23|42|choose:one_on_one|0,100
 BOT|ace_23|42|prepare:one_on_one:THREE_POINT:0,100|0,100,bd61d7b6,bd9f551f,badc24ff,00000000,00000000,3f2e60e2
-BOT|ace_23|42|prepare:one_on_one:INSIDE:-|0,100,bd5fa080,bcf3e9a4,3b43b1e2,00000000,00000000,3f38c90d
+BOT|ace_23|42|prepare:one_on_one:INSIDE:-|0,100,bd5800d9,bcec3432,3b3d4455,00000000,00000000,3f389c43
 BOT|ace_23|42|prepare:one_on_one:-:-|0,100,bb05734e,3da4c765,3d0cecde,00000000,00000000,3f2a3d89
-BOT|ace_23|42|prepare:one_on_one:INSIDE:0,100|0,100,3ccf31a6,3d90ffe3,3d56cc71,00000000,00000000,3f392e7f
+BOT|ace_23|42|prepare:one_on_one:INSIDE:0,100|0,100,3cc82169,3d8c6abb,3d4fbe40,00000000,00000000,3f38fe88
 BOT|ace_23|42|prepare:one_on_one:MID_RANGE:0,100|0,100,3d453ab8,bda8ae40,3bbfd0e4,00000000,00000000,3f353ada
 BOT|ace_23|42|prepare:one_on_one:THREE_POINT:0,100|0,100,bcc43f7f,bc168873,3d11cbec,00000000,00000000,3f430ed9
 BOT|ace_23|42|record:100:true|2;LOCAL_BOT,Ace 23,9,1,1,1,1,1,1,1,\u2705  \ud83c\udfc0,false
@@ -1403,23 +1412,23 @@ HR|woman_dark,rooza,nova,unicorn_32,coach_67,kyra,kyra_original,buddy_23|3|7|176
 HR|woman_dark,rooza,nova,unicorn_32,coach_67,kyra,kyra_original,buddy_23|3|7|1760612345678|nova,kyra_original,buddy_23;unicorn_32,coach_67,kyra;woman_dark,rooza,kyra;rooza,unicorn_32,buddy_23;woman_dark,nova,coach_67;rooza,coach_67,kyra_original;woman_dark,unicorn_32,kyra_original
 HR|woman_dark,rooza,nova,unicorn_32,coach_67,kyra,kyra_original,buddy_23|3|7|1|coach_67,kyra_original,buddy_23;woman_dark,nova,unicorn_32;rooza,kyra,buddy_23;rooza,unicorn_32,kyra_original;woman_dark,coach_67,kyra;nova,kyra,kyra_original;rooza,nova,coach_67
 STRENGTH|bob|61
-STRENGTH|woman_dark|77
+STRENGTH|woman_dark|78
 STRENGTH|rooza|80
-STRENGTH|nova|87
+STRENGTH|nova|89
 STRENGTH|unicorn_32|79
 STRENGTH|coach_67|78
-STRENGTH|zephyr|84
-STRENGTH|kyra|84
-STRENGTH|kyra_original|84
+STRENGTH|zephyr|86
+STRENGTH|kyra|86
+STRENGTH|kyra_original|86
 STRENGTH|flare|84
-STRENGTH|ace_23|80
+STRENGTH|ace_23|81
 STRENGTH|buddy_23|78
-STRENGTH_TEAM|woman_dark+rooza|78
-STRENGTH_TEAM|woman_dark+rooza+nova|81
+STRENGTH_TEAM|woman_dark+rooza|79
+STRENGTH_TEAM|woman_dark+rooza+nova|82
 STRENGTH_TEAM|unicorn_32+coach_67+flare|80
 SEASON|unit42|id=s1;seed=42;number=1;created=1000;ms=0;teams=0:Team 0:-8988417:50:a+b/1:Team 1:-18567:51:a+b/2:Team 2:-3759873:52:a+b/3:Team 3:-8330051:53:a+b/4:Team 4:-26691:54:a+b/5:Team 5:-666001:55:a+b/6:Team 6:-8988417:56:a+b/7:Team 7:-18567:57:a+b
 SEASON_JSON0|unit42|{"version":1\u002c"id":"s1"\u002c"seed":42\u002c"number":1\u002c"created":1000\u002c"matchSeconds":0\u002c"teams":[{"id":0\u002c"name":"Team 0"\u002c"color":-8988417\u002c"strength":50\u002c"roster":["a"\u002c"b"]}\u002c{"id":1\u002c"name":"Team 1"\u002c"color":-18567\u002c"strength":51\u002c"roster":["a"\u002c"b"]}\u002c{"id":2\u002c"name":"Team 2"\u002c"color":-3759873\u002c"strength":52\u002c"roster":["a"\u002c"b"]}\u002c{"id":3\u002c"name":"Team 3"\u002c"color":-8330051\u002c"strength":53\u002c"roster":["a"\u002c"b"]}\u002c{"id":4\u002c"name":"Team 4"\u002c"color":-26691\u002c"strength":54\u002c"roster":["a"\u002c"b"]}\u002c{"id":5\u002c"name":"Team 5"\u002c"color":-666001\u002c"strength":55\u002c"roster":["a"\u002c"b"]}\u002c{"id":6\u002c"name":"Team 6"\u002c"color":-8988417\u002c"strength":56\u002c"roster":["a"\u002c"b"]}\u002c{"id":7\u002c"name":"Team 7"\u002c"color":-18567\u002c"strength":57\u002c"roster":["a"\u002c"b"]}]\u002c"results":[]}
-SEASON_REPAIRED|unit42|id=s1;seed=42;number=1;created=1000;ms=0;teams=0:Team 0:-8988417:50:a+b/1:Team 1:-18567:78:woman_dark+rooza/2:Team 2:-3759873:78:woman_dark+rooza/3:Team 3:-8330051:78:woman_dark+rooza/4:Team 4:-26691:78:woman_dark+rooza/5:Team 5:-666001:78:woman_dark+rooza/6:Team 6:-8988417:78:woman_dark+rooza/7:Team 7:-18567:78:woman_dark+rooza
+SEASON_REPAIRED|unit42|id=s1;seed=42;number=1;created=1000;ms=0;teams=0:Team 0:-8988417:50:a+b/1:Team 1:-18567:79:woman_dark+rooza/2:Team 2:-3759873:79:woman_dark+rooza/3:Team 3:-8330051:79:woman_dark+rooza/4:Team 4:-26691:79:woman_dark+rooza/5:Team 5:-666001:79:woman_dark+rooza/6:Team 6:-8988417:79:woman_dark+rooza/7:Team 7:-18567:79:woman_dark+rooza
 SEASON_STEP|unit42|0|0-0-7|11|6|1|4|0-0-7=11-6 0-6-1=11-4 0-2-5=4-11 0-4-3=11-10
 SEASON_STEP|unit42|1|1-6-0|6|11|2|8|1-6-0=11-6 1-7-5=11-6 1-4-1=2-11 1-2-3=11-8
 SEASON_STEP|unit42|2|2-0-5|11|6|3|12|2-0-5=11-6 2-4-6=8-11 2-7-3=11-4 2-2-1=11-2
@@ -1435,10 +1444,10 @@ SEASON_STEP|unit42|11|11-3-0|6|11|12|48|11-3-0=11-6 11-4-2=8-11 11-1-5=11-1 11-6
 SEASON_STEP|unit42|12|12-0-2|11|6|13|52|12-0-2=11-6 12-1-3=5-11 12-4-7=11-8 12-6-5=4-11
 SEASON_STEP|unit42|13|13-1-0|6|11|14|56|13-1-0=11-6 13-2-7=6-11 13-6-3=9-11 13-4-5=11-5
 SEASON_TABLE|unit42|6:14:8:124:118:24:6 4:14:8:117:117:24:0 3:14:7:123:112:21:11 5:14:7:109:101:21:8 0:14:7:119:119:21:0 7:14:7:117:124:21:-7 2:14:6:114:120:18:-6 1:14:6:101:113:18:-12
-SEASON_JSON|unit42|{"version":1\u002c"id":"s1"\u002c"seed":42\u002c"number":1\u002c"created":1000\u002c"matchSeconds":0\u002c"teams":[{"id":0\u002c"name":"Team 0"\u002c"color":-8988417\u002c"strength":50\u002c"roster":["a"\u002c"b"]}\u002c{"id":1\u002c"name":"Team 1"\u002c"color":-18567\u002c"strength":78\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":2\u002c"name":"Team 2"\u002c"color":-3759873\u002c"strength":78\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":3\u002c"name":"Team 3"\u002c"color":-8330051\u002c"strength":78\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":4\u002c"name":"Team 4"\u002c"color":-26691\u002c"strength":78\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":5\u002c"name":"Team 5"\u002c"color":-666001\u002c"strength":78\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":6\u002c"name":"Team 6"\u002c"color":-8988417\u002c"strength":78\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":7\u002c"name":"Team 7"\u002c"color":-18567\u002c"strength":78\u002c"roster":["woman_dark"\u002c"rooza"]}]\u002c"results":[{"round":0\u002c"home":0\u002c"away":7\u002c"a":11\u002c"b":6}\u002c{"round":0\u002c"home":6\u002c"away":1\u002c"a":4\u002c"b":11}\u002c{"round":0\u002c"home":2\u002c"away":5\u002c"a":4\u002c"b":11}\u002c{"round":0\u002c"home":4\u002c"away":3\u002c"a":11\u002c"b":10}\u002c{"round":1\u002c"home":6\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":1\u002c"home":7\u002c"away":5\u002c"a":11\u002c"b":6}\u002c{"round":1\u002c"home":4\u002c"away":1\u002c"a":2\u002c"b":11}\u002c{"round":1\u002c"home":2\u002c"away":3\u002c"a":11\u002c"b":8}\u002c{"round":2\u002c"home":0\u002c"away":5\u002c"a":11\u002c"b":6}\u002c{"round":2\u002c"home":4\u002c"away":6\u002c"a":8\u002c"b":11}\u002c{"round":2\u002c"home":7\u002c"away":3\u002c"a":11\u002c"b":4}\u002c{"round":2\u002c"home":2\u002c"away":1\u002c"a":11\u002c"b":2}\u002c{"round":3\u002c"home":4\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":3\u002c"home":5\u002c"away":3\u002c"a":11\u002c"b":5}\u002c{"round":3\u002c"home":2\u002c"away":6\u002c"a":10\u002c"b":11}\u002c{"round":3\u002c"home":7\u002c"away":1\u002c"a":3\u002c"b":11}\u002c{"round":4\u002c"home":0\u002c"away":3\u002c"a":11\u002c"b":6}\u002c{"round":4\u002c"home":2\u002c"away":4\u002c"a":11\u002c"b":3}\u002c{"round":4\u002c"home":5\u002c"away":1\u002c"a":3\u002c"b":11}\u002c{"round":4\u002c"home":7\u002c"away":6\u002c"a":6\u002c"b":11}\u002c{"round":5\u002c"home":2\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":5\u002c"home":3\u002c"away":1\u002c"a":11\u002c"b":2}\u002c{"round":5\u002c"home":7\u002c"away":4\u002c"a":10\u002c"b":11}\u002c{"round":5\u002c"home":5\u002c"away":6\u002c"a":11\u002c"b":1}\u002c{"round":6\u002c"home":0\u002c"away":1\u002c"a":11\u002c"b":6}\u002c{"round":6\u002c"home":7\u002c"away":2\u002c"a":11\u002c"b":9}\u002c{"round":6\u002c"home":3\u002c"away":6\u002c"a":3\u002c"b":11}\u002c{"round":6\u002c"home":5\u002c"away":4\u002c"a":1\u002c"b":11}\u002c{"round":7\u002c"home":7\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":7\u002c"home":1\u002c"away":6\u002c"a":11\u002c"b":10}\u002c{"round":7\u002c"home":5\u002c"away":2\u002c"a":11\u002c"b":2}\u002c{"round":7\u002c"home":3\u002c"away":4\u002c"a":11\u002c"b":2}\u002c{"round":8\u002c"home":0\u002c"away":6\u002c"a":11\u002c"b":6}\u002c{"round":8\u002c"home":5\u002c"away":7\u002c"a":11\u002c"b":2}\u002c{"round":8\u002c"home":1\u002c"away":4\u002c"a":5\u002c"b":11}\u002c{"round":8\u002c"home":3\u002c"away":2\u002c"a":11\u002c"b":1}\u002c{"round":9\u002c"home":5\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":9\u002c"home":6\u002c"away":4\u002c"a":6\u002c"b":11}\u002c{"round":9\u002c"home":3\u002c"away":7\u002c"a":10\u002c"b":11}\u002c{"round":9\u002c"home":1\u002c"away":2\u002c"a":5\u002c"b":11}\u002c{"round":10\u002c"home":0\u002c"away":4\u002c"a":11\u002c"b":6}\u002c{"round":10\u002c"home":3\u002c"away":5\u002c"a":11\u002c"b":10}\u002c{"round":10\u002c"home":6\u002c"away":2\u002c"a":11\u002c"b":10}\u002c{"round":10\u002c"home":1\u002c"away":7\u002c"a":6\u002c"b":11}\u002c{"round":11\u002c"home":3\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":11\u002c"home":4\u002c"away":2\u002c"a":8\u002c"b":11}\u002c{"round":11\u002c"home":1\u002c"away":5\u002c"a":11\u002c"b":1}\u002c{"round":11\u002c"home":6\u002c"away":7\u002c"a":11\u002c"b":5}\u002c{"round":12\u002c"home":0\u002c"away":2\u002c"a":11\u002c"b":6}\u002c{"round":12\u002c"home":1\u002c"away":3\u002c"a":5\u002c"b":11}\u002c{"round":12\u002c"home":4\u002c"away":7\u002c"a":11\u002c"b":8}\u002c{"round":12\u002c"home":6\u002c"away":5\u002c"a":4\u002c"b":11}\u002c{"round":13\u002c"home":1\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":13\u002c"home":2\u002c"away":7\u002c"a":6\u002c"b":11}\u002c{"round":13\u002c"home":6\u002c"away":3\u002c"a":9\u002c"b":11}\u002c{"round":13\u002c"home":4\u002c"away":5\u002c"a":11\u002c"b":5}]}
+SEASON_JSON|unit42|{"version":1\u002c"id":"s1"\u002c"seed":42\u002c"number":1\u002c"created":1000\u002c"matchSeconds":0\u002c"teams":[{"id":0\u002c"name":"Team 0"\u002c"color":-8988417\u002c"strength":50\u002c"roster":["a"\u002c"b"]}\u002c{"id":1\u002c"name":"Team 1"\u002c"color":-18567\u002c"strength":79\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":2\u002c"name":"Team 2"\u002c"color":-3759873\u002c"strength":79\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":3\u002c"name":"Team 3"\u002c"color":-8330051\u002c"strength":79\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":4\u002c"name":"Team 4"\u002c"color":-26691\u002c"strength":79\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":5\u002c"name":"Team 5"\u002c"color":-666001\u002c"strength":79\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":6\u002c"name":"Team 6"\u002c"color":-8988417\u002c"strength":79\u002c"roster":["woman_dark"\u002c"rooza"]}\u002c{"id":7\u002c"name":"Team 7"\u002c"color":-18567\u002c"strength":79\u002c"roster":["woman_dark"\u002c"rooza"]}]\u002c"results":[{"round":0\u002c"home":0\u002c"away":7\u002c"a":11\u002c"b":6}\u002c{"round":0\u002c"home":6\u002c"away":1\u002c"a":4\u002c"b":11}\u002c{"round":0\u002c"home":2\u002c"away":5\u002c"a":4\u002c"b":11}\u002c{"round":0\u002c"home":4\u002c"away":3\u002c"a":11\u002c"b":10}\u002c{"round":1\u002c"home":6\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":1\u002c"home":7\u002c"away":5\u002c"a":11\u002c"b":6}\u002c{"round":1\u002c"home":4\u002c"away":1\u002c"a":2\u002c"b":11}\u002c{"round":1\u002c"home":2\u002c"away":3\u002c"a":11\u002c"b":8}\u002c{"round":2\u002c"home":0\u002c"away":5\u002c"a":11\u002c"b":6}\u002c{"round":2\u002c"home":4\u002c"away":6\u002c"a":8\u002c"b":11}\u002c{"round":2\u002c"home":7\u002c"away":3\u002c"a":11\u002c"b":4}\u002c{"round":2\u002c"home":2\u002c"away":1\u002c"a":11\u002c"b":2}\u002c{"round":3\u002c"home":4\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":3\u002c"home":5\u002c"away":3\u002c"a":11\u002c"b":5}\u002c{"round":3\u002c"home":2\u002c"away":6\u002c"a":10\u002c"b":11}\u002c{"round":3\u002c"home":7\u002c"away":1\u002c"a":3\u002c"b":11}\u002c{"round":4\u002c"home":0\u002c"away":3\u002c"a":11\u002c"b":6}\u002c{"round":4\u002c"home":2\u002c"away":4\u002c"a":11\u002c"b":3}\u002c{"round":4\u002c"home":5\u002c"away":1\u002c"a":3\u002c"b":11}\u002c{"round":4\u002c"home":7\u002c"away":6\u002c"a":6\u002c"b":11}\u002c{"round":5\u002c"home":2\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":5\u002c"home":3\u002c"away":1\u002c"a":11\u002c"b":2}\u002c{"round":5\u002c"home":7\u002c"away":4\u002c"a":10\u002c"b":11}\u002c{"round":5\u002c"home":5\u002c"away":6\u002c"a":11\u002c"b":1}\u002c{"round":6\u002c"home":0\u002c"away":1\u002c"a":11\u002c"b":6}\u002c{"round":6\u002c"home":7\u002c"away":2\u002c"a":11\u002c"b":9}\u002c{"round":6\u002c"home":3\u002c"away":6\u002c"a":3\u002c"b":11}\u002c{"round":6\u002c"home":5\u002c"away":4\u002c"a":1\u002c"b":11}\u002c{"round":7\u002c"home":7\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":7\u002c"home":1\u002c"away":6\u002c"a":11\u002c"b":10}\u002c{"round":7\u002c"home":5\u002c"away":2\u002c"a":11\u002c"b":2}\u002c{"round":7\u002c"home":3\u002c"away":4\u002c"a":11\u002c"b":2}\u002c{"round":8\u002c"home":0\u002c"away":6\u002c"a":11\u002c"b":6}\u002c{"round":8\u002c"home":5\u002c"away":7\u002c"a":11\u002c"b":2}\u002c{"round":8\u002c"home":1\u002c"away":4\u002c"a":5\u002c"b":11}\u002c{"round":8\u002c"home":3\u002c"away":2\u002c"a":11\u002c"b":1}\u002c{"round":9\u002c"home":5\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":9\u002c"home":6\u002c"away":4\u002c"a":6\u002c"b":11}\u002c{"round":9\u002c"home":3\u002c"away":7\u002c"a":10\u002c"b":11}\u002c{"round":9\u002c"home":1\u002c"away":2\u002c"a":5\u002c"b":11}\u002c{"round":10\u002c"home":0\u002c"away":4\u002c"a":11\u002c"b":6}\u002c{"round":10\u002c"home":3\u002c"away":5\u002c"a":11\u002c"b":10}\u002c{"round":10\u002c"home":6\u002c"away":2\u002c"a":11\u002c"b":10}\u002c{"round":10\u002c"home":1\u002c"away":7\u002c"a":6\u002c"b":11}\u002c{"round":11\u002c"home":3\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":11\u002c"home":4\u002c"away":2\u002c"a":8\u002c"b":11}\u002c{"round":11\u002c"home":1\u002c"away":5\u002c"a":11\u002c"b":1}\u002c{"round":11\u002c"home":6\u002c"away":7\u002c"a":11\u002c"b":5}\u002c{"round":12\u002c"home":0\u002c"away":2\u002c"a":11\u002c"b":6}\u002c{"round":12\u002c"home":1\u002c"away":3\u002c"a":5\u002c"b":11}\u002c{"round":12\u002c"home":4\u002c"away":7\u002c"a":11\u002c"b":8}\u002c{"round":12\u002c"home":6\u002c"away":5\u002c"a":4\u002c"b":11}\u002c{"round":13\u002c"home":1\u002c"away":0\u002c"a":11\u002c"b":6}\u002c{"round":13\u002c"home":2\u002c"away":7\u002c"a":6\u002c"b":11}\u002c{"round":13\u002c"home":6\u002c"away":3\u002c"a":9\u002c"b":11}\u002c{"round":13\u002c"home":4\u002c"away":5\u002c"a":11\u002c"b":5}]}
 SEASON_FINISHED|unit42|true|null
 SEASON|unit42t120|id=s1;seed=42;number=1;created=1000;ms=120;teams=0:Team 0:-8988417:50:a+b/1:Team 1:-18567:51:a+b/2:Team 2:-3759873:52:a+b/3:Team 3:-8330051:53:a+b/4:Team 4:-26691:54:a+b/5:Team 5:-666001:55:a+b/6:Team 6:-8988417:56:a+b/7:Team 7:-18567:57:a+b
-SEASON_REPAIRED|unit42t120|id=s1;seed=42;number=1;created=1000;ms=120;teams=0:Team 0:-8988417:50:a+b/1:Team 1:-18567:78:woman_dark+rooza/2:Team 2:-3759873:78:woman_dark+rooza/3:Team 3:-8330051:78:woman_dark+rooza/4:Team 4:-26691:78:woman_dark+rooza/5:Team 5:-666001:78:woman_dark+rooza/6:Team 6:-8988417:78:woman_dark+rooza/7:Team 7:-18567:78:woman_dark+rooza
+SEASON_REPAIRED|unit42t120|id=s1;seed=42;number=1;created=1000;ms=120;teams=0:Team 0:-8988417:50:a+b/1:Team 1:-18567:79:woman_dark+rooza/2:Team 2:-3759873:79:woman_dark+rooza/3:Team 3:-8330051:79:woman_dark+rooza/4:Team 4:-26691:79:woman_dark+rooza/5:Team 5:-666001:79:woman_dark+rooza/6:Team 6:-8988417:79:woman_dark+rooza/7:Team 7:-18567:79:woman_dark+rooza
 SEASON_STEP|unit42t120|0|0-0-7|7|5|1|4|0-0-7=7-5 0-6-1=16-11 0-2-5=14-17 0-4-3=22-19
 SEASON_STEP|unit42t120|1|1-6-0|2|9|2|8|1-6-0=9-2 1-7-5=17-8 1-4-1=17-19 1-2-3=22-12
 SEASON_STEP|unit42t120|2|2-0-5|15|14|3|12|2-0-5=15-14 2-4-6=16-20 2-7-3=19-17 2-2-1=20-11

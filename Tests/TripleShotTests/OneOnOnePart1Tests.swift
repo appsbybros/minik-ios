@@ -16,9 +16,18 @@ import XCTest
 // text sizes, constraints) plus the iOS-only exit control.
 // Not covered (they read the live court: shot contest, zone, defender geometry): humanBaseChance,
 // calculateBotShotChance, shouldBotJumpOnRealShot and the release-meter pose pull.
+// Android 6b21d6b (d01feaf) changed the roster's ratings (the owner's values of 2026-12-03): the BASE rows of the
+// characters whose inside, mid-range or three-point changed and the one BITE row whose result follows Flare's new Ball
+// handling (82) were recomputed with the same Float formulas and Kotlin's XorWow random; every other row is unchanged
+// (the same computation reproduces each of them bit for bit).
 // Android f5bc7f9 lowered MIN_SHOT_CHANCE_PERCENT from 8 to 5 (the shown % is the rolled %, like ShotRelease.chance):
 // the dd722e5 golden rows with a chance below the minimum (3) were generated with the old clamp, so the sweep checks
 // them as "exactly the minimum chance" instead.
+// Android 6b21d6b (d01feaf) changed the roster's ratings (the owner's new values, Kyra and Gaya apart). The
+// rating-dependent rows (BASE: 20 rows of Maya, Mia, Comet, Gaya, Kyra and Ace 23; BITE: FLARE vs Coach 67, seed
+// 31337, sequence 2, history t,t,t now false) were recomputed in Float32 from the 6b21d6b Kotlin formulas and ratings,
+// with Kotlin's XorWow Random and Java's List.hashCode, by a script that reproduces every previous BASE and BITE row
+// exactly from the fea74ed Kotlin.
 
 final class OneOnOnePart1Tests: XCTestCase {
 
@@ -239,12 +248,14 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(checked, TripleShotCharacterRoster.all.count * 9)
     }
 
-    /// Spec 15 section 7.4 roster table: settled open base % (Float32 truncation).
+    /// Spec 15 section 7.4 roster table: settled open base % (Float32 truncation). Android 6b21d6b (d01feaf): Maya's
+    /// mid-range is 85 (was 83), so her mid-range base is 77 (was 76).
     func testSettledOpenBasePercentMaya() {
         let fragment = makeFragment()
         let maya = TripleShotCharacterRoster.womanDark
         XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .INSIDE, finish: .JUMPER).toInt(), 82)
-        XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .MID_RANGE, finish: .JUMPER).toInt(), 76)
+        // Android 6b21d6b: Maya's Mid-range 85 (was 83): 38 + 85 * 0.46 = 77.1.
+        XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .MID_RANGE, finish: .JUMPER).toInt(), 77)
         XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .THREE_POINT, finish: .JUMPER).toInt(), 70)
         XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .THREE_POINT, finish: .LAYUP).toInt(), 86)
         XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .INSIDE, finish: .DUNK).toInt(), 90)
@@ -364,18 +375,36 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(status.maxLines, Int(Int32.max))
         XCTAssertNil(status.ellipsize)
         XCTAssertEqual(status.text, AResources.getString(R.string.minik_swish_one_on_one_start_hint))
-        // Android 2ba5512: the question card's only child is oneOnOneQuestionScroll (match x wrap, no fillViewport,
-        // overScrollMode never), which holds the card's column; the prompt has no maxLines.
+        // Android 6b21d6b (832ae1e): the question card's only child is a vertical LinearLayout (match x wrap) holding
+        // oneOnOneQuestionScroll (match x 0dp, weight 1, no fillViewport, overScrollMode never: as tall as the question
+        // and answers, scrolling only when the card has no more room) and, below it, the row of Continue and Exit
+        // game, never cut off. The prompt has no maxLines.
         let questionScroll = assertView(root, R.id.oneOnOneQuestionScroll, AScrollView.self)
         XCTAssertEqual(question.children.count, 1)
-        XCTAssertTrue(question.children.first === questionScroll)
+        let cardColumn = question.children.first as! ALinearLayout
+        XCTAssertEqual(cardColumn.orientation, ALinearLayout.VERTICAL)
+        XCTAssertEqual(cardColumn.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(cardColumn.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(cardColumn.children.count, 2)
+        XCTAssertTrue(cardColumn.children.first === questionScroll)
         XCTAssertFalse(questionScroll.isFillViewport)
         XCTAssertEqual(questionScroll.overScrollMode, AView.OVER_SCROLL_NEVER)
-        XCTAssertEqual(questionScroll.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
-        XCTAssertEqual(questionScroll.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        let scrollParams = questionScroll.layoutParams as! ALinearLayout.LayoutParams
+        XCTAssertEqual(scrollParams.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(scrollParams.height, 0)
+        XCTAssertEqual(scrollParams.weight, 1)
         let questionColumn = assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).parentGroup!
         XCTAssertTrue(questionColumn.parentGroup === questionScroll)
         XCTAssertEqual(questionScroll.children.count, 1)
+        XCTAssertEqual(questionColumn.paddingBottom, 0)
+        XCTAssertTrue(assertView(root, R.id.oneOnOneQuestionFeedback, ATextView.self).parentGroup === questionColumn)
+        // Continue and Exit game are outside the scroll, in the card's second row.
+        let actions = cardColumn.children[1] as! ALinearLayout
+        XCTAssertTrue(assertView(root, R.id.oneOnOneQuestionContinue, AButton.self).parentGroup === actions)
+        XCTAssertTrue(assertView(root, R.id.oneOnOneQuestionExit, AButton.self).parentGroup === actions)
+        XCTAssertEqual(actions.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(actions.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(actions.paddingTop, 0)
         XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionPrompt, ATextView.self).maxLines, Int(Int32.max))
         let questionCardParams = question.layoutParams as! AConstraintLayout.LayoutParams
         XCTAssertTrue(questionCardParams.constrainedHeight)
@@ -464,6 +493,29 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(exitButton.insetBottom, 0)
         XCTAssertEqual(exitButton.paddingLeft, px(10))
         XCTAssertEqual(exitButton.layoutParams?.height, px(48))
+        // Android 6b21d6b (832ae1e): far enough below the answers not to be tapped by mistake; the card is match_parent
+        // wide (not 0dp); the question column pads 12dp at the start, top and end, Continue and Exit game's column at
+        // the start, end and bottom.
+        XCTAssertEqual((exitButton.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(26))
+        XCTAssertEqual((exitButton.layoutParams as? ALinearLayout.LayoutParams)?.gravity, AGravity.CENTER_HORIZONTAL)
+        let questionCard = assertView(root, R.id.oneOnOneQuestionCard, ACardView.self)
+        let questionCardParams = questionCard.layoutParams as! AConstraintLayout.LayoutParams
+        XCTAssertEqual(questionCardParams.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(questionCardParams.marginStart, px(14))
+        XCTAssertEqual(questionCardParams.marginEnd, px(14))
+        XCTAssertEqual(questionCardParams.topToBottom, R.id.oneOnOneHudCard)
+        XCTAssertEqual(questionCardParams.verticalBias, 0)
+        let questionColumn = assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).parentGroup!
+        XCTAssertEqual(questionColumn.paddingLeft, px(12))
+        XCTAssertEqual(questionColumn.paddingTop, px(12))
+        XCTAssertEqual(questionColumn.paddingRight, px(12))
+        let actions = exitButton.parentGroup as! ALinearLayout
+        XCTAssertEqual(actions.orientation, ALinearLayout.VERTICAL)
+        XCTAssertEqual(actions.paddingLeft, px(12))
+        XCTAssertEqual(actions.paddingRight, px(12))
+        XCTAssertEqual(actions.paddingBottom, px(12))
+        XCTAssertEqual((assertView(root, R.id.oneOnOneQuestionContinue, AButton.self).layoutParams
+                            as? ALinearLayout.LayoutParams)?.topMargin, px(9))
         let resultCard = assertView(root, R.id.oneOnOneResultTitle, ATextView.self).parentGroup!.parentGroup as! ACardView
         XCTAssertEqual((resultCard.layoutParams as? AFrameLayout.LayoutParams)?.leftMargin, px(26))
         XCTAssertEqual(resultCard.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
@@ -538,6 +590,20 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(continueButton.layoutParams?.height, px(38))
         // 48dp in the XML (layout-land fragment_triple_shot_one_on_one.xml, unchanged since 6c38131).
         XCTAssertEqual(exitButton.layoutParams?.height, px(48))
+        // Android 6b21d6b (832ae1e): Exit game 16dp below the row's top (was 10dp); the question column pads 10dp at the
+        // start, top and end, the button row (horizontal) at the start, end and bottom.
+        XCTAssertEqual((exitButton.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(16))
+        XCTAssertEqual((exitButton.layoutParams as? ALinearLayout.LayoutParams)?.marginStart, px(5))
+        XCTAssertEqual((continueButton.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(4))
+        let questionColumn = assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).parentGroup!
+        XCTAssertEqual(questionColumn.paddingLeft, px(10))
+        XCTAssertEqual(questionColumn.paddingTop, px(10))
+        XCTAssertEqual(questionColumn.paddingRight, px(10))
+        let actions = exitButton.parentGroup as! ALinearLayout
+        XCTAssertEqual(actions.orientation, ALinearLayout.HORIZONTAL)
+        XCTAssertEqual(actions.paddingLeft, px(10))
+        XCTAssertEqual(actions.paddingRight, px(10))
+        XCTAssertEqual(actions.paddingBottom, px(10))
         let controls = assertView(root, R.id.oneOnOneControls, ACardView.self)
         XCTAssertEqual(controls.layoutParams?.width, px(1))
         // Landscape legacy controls: plain 1dp MaterialButtons with the Material defaults (all caps).
@@ -3794,7 +3860,7 @@ BITE flare coach_67 31337 2 t,t,f false
 BITE flare coach_67 31337 2 f,f,t false
 BITE flare coach_67 31337 2 t,f,t false
 BITE flare coach_67 31337 2 f,t,t false
-BITE flare coach_67 31337 2 t,t,t true
+BITE flare coach_67 31337 2 t,t,t false
 BITE flare coach_67 31337 3 - false
 BITE flare coach_67 31337 3 f true
 BITE flare coach_67 31337 3 t false
@@ -4448,7 +4514,7 @@ BASE bob INSIDE DUNK 0x42a53333
 BASE bob MID_RANGE DUNK 0x42a53333
 BASE bob THREE_POINT DUNK 0x42a53333
 BASE woman_dark INSIDE JUMPER 0x42a4a3d7
-BASE woman_dark MID_RANGE JUMPER 0x42985c29
+BASE woman_dark MID_RANGE JUMPER 0x429a3334
 BASE woman_dark THREE_POINT JUMPER 0x428c47ae
 BASE woman_dark INSIDE LAYUP 0x42ad0a3e
 BASE woman_dark MID_RANGE LAYUP 0x42ad0a3e
@@ -4466,8 +4532,8 @@ BASE rooza INSIDE DUNK 0x42b7ae14
 BASE rooza MID_RANGE DUNK 0x42b7ae14
 BASE rooza THREE_POINT DUNK 0x42b7ae14
 BASE nova INSIDE JUMPER 0x42abae14
-BASE nova MID_RANGE JUMPER 0x429cf5c2
-BASE nova THREE_POINT JUMPER 0x428a51ec
+BASE nova MID_RANGE JUMPER 0x42a18f5c
+BASE nova THREE_POINT JUMPER 0x428e3d71
 BASE nova INSIDE LAYUP 0x42b27ae1
 BASE nova MID_RANGE LAYUP 0x42b27ae1
 BASE nova THREE_POINT LAYUP 0x42b27ae1
@@ -4493,29 +4559,29 @@ BASE coach_67 INSIDE DUNK 0x42b8cccd
 BASE coach_67 MID_RANGE DUNK 0x42b8cccd
 BASE coach_67 THREE_POINT DUNK 0x42b8cccd
 BASE zephyr INSIDE JUMPER 0x42a9eb85
-BASE zephyr MID_RANGE JUMPER 0x4296851f
-BASE zephyr THREE_POINT JUMPER 0x428470a4
+BASE zephyr MID_RANGE JUMPER 0x429b1eb8
+BASE zephyr THREE_POINT JUMPER 0x428b4ccd
 BASE zephyr INSIDE LAYUP 0x42b11eb8
 BASE zephyr MID_RANGE LAYUP 0x42b11eb8
 BASE zephyr THREE_POINT LAYUP 0x42b11eb8
 BASE zephyr INSIDE DUNK 0x42bef5c2
 BASE zephyr MID_RANGE DUNK 0x42bef5c2
 BASE zephyr THREE_POINT DUNK 0x42bef5c2
-BASE kyra INSIDE JUMPER 0x42a9eb85
-BASE kyra MID_RANGE JUMPER 0x4296851f
+BASE kyra INSIDE JUMPER 0x42abae14
+BASE kyra MID_RANGE JUMPER 0x429b1eb8
 BASE kyra THREE_POINT JUMPER 0x428470a4
-BASE kyra INSIDE LAYUP 0x42b11eb8
-BASE kyra MID_RANGE LAYUP 0x42b11eb8
-BASE kyra THREE_POINT LAYUP 0x42b11eb8
+BASE kyra INSIDE LAYUP 0x42b27ae1
+BASE kyra MID_RANGE LAYUP 0x42b27ae1
+BASE kyra THREE_POINT LAYUP 0x42b27ae1
 BASE kyra INSIDE DUNK 0x42bef5c2
 BASE kyra MID_RANGE DUNK 0x42bef5c2
 BASE kyra THREE_POINT DUNK 0x42bef5c2
-BASE kyra_original INSIDE JUMPER 0x42a9eb85
-BASE kyra_original MID_RANGE JUMPER 0x4296851f
-BASE kyra_original THREE_POINT JUMPER 0x428470a4
-BASE kyra_original INSIDE LAYUP 0x42b11eb8
-BASE kyra_original MID_RANGE LAYUP 0x42b11eb8
-BASE kyra_original THREE_POINT LAYUP 0x42b11eb8
+BASE kyra_original INSIDE JUMPER 0x42a828f6
+BASE kyra_original MID_RANGE JUMPER 0x429a3334
+BASE kyra_original THREE_POINT JUMPER 0x4289570a
+BASE kyra_original INSIDE LAYUP 0x42afc290
+BASE kyra_original MID_RANGE LAYUP 0x42afc290
+BASE kyra_original THREE_POINT LAYUP 0x42afc290
 BASE kyra_original INSIDE DUNK 0x42bef5c2
 BASE kyra_original MID_RANGE DUNK 0x42bef5c2
 BASE kyra_original THREE_POINT DUNK 0x42bef5c2
@@ -4528,12 +4594,12 @@ BASE flare THREE_POINT LAYUP 0x42b3d70a
 BASE flare INSIDE DUNK 0x42c0a3d7
 BASE flare MID_RANGE DUNK 0x42c0a3d7
 BASE flare THREE_POINT DUNK 0x42c0a3d7
-BASE ace_23 INSIDE JUMPER 0x42a828f6
+BASE ace_23 INSIDE JUMPER 0x42aacccd
 BASE ace_23 MID_RANGE JUMPER 0x429b1eb8
 BASE ace_23 THREE_POINT JUMPER 0x428e3d71
-BASE ace_23 INSIDE LAYUP 0x42afc290
-BASE ace_23 MID_RANGE LAYUP 0x42afc290
-BASE ace_23 THREE_POINT LAYUP 0x42afc290
+BASE ace_23 INSIDE LAYUP 0x42b1cccd
+BASE ace_23 MID_RANGE LAYUP 0x42b1cccd
+BASE ace_23 THREE_POINT LAYUP 0x42b1cccd
 BASE ace_23 INSIDE DUNK 0x42b9eb85
 BASE ace_23 MID_RANGE DUNK 0x42b9eb85
 BASE ace_23 THREE_POINT DUNK 0x42b9eb85

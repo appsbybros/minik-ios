@@ -1,22 +1,26 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android fea74ed, unchanged in these lines since 2ba5512), part 1 of 2:
-// lines 1-1633 (spec 15-one1).
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 6b21d6b), part 1 of 2: lines 1-1635 (1-1633 at fea74ed)
+// (spec 15-one1). Android 6b21d6b (d01feaf): the court gets each player's size score (`ratings.sizeRating`, from the
+// real height) where it took the old 0..100 height rating, and the real heights (`botHeightM`, `humanHeightM`).
 //
 // This file declares the class (DESIGN 2.9 / 2.10): every stored property of the whole Kotlin class, the nested
 // types of lines 1-1627, the initialiser, every `override` of the whole Kotlin file, and the members of lines 1-1627
 // (lifecycle wiring, the touch router, two-finger and press-and-hold gathers, the live-dribble pump fake, the shot
 // press (jump shot, layup, dunk, fadeaway from the run), the release timing and release meter, the big % card, the
 // shot-chance model, the seeded make/miss translation, the bot's fake/jump reads, the dribble-move detectors).
-// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1634-3389) holds the ball-state handler, the sensor listener
+// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1636-3383) holds the ball-state handler, the sensor listener
 // methods, the human release, the bot AI, the possession questions, the HUD, the end of
 // the game, the rating helpers and the companion object (all constants, `newInstance`).
 //
 // The two XML layouts (res/layout and res/layout-land `fragment_triple_shot_one_on_one.xml`) are built in code by
 // `TripleShotOneOnOneLayouts` at the end of this file, with the same ids, attributes and layout params; the variant
 // follows the configuration orientation at inflation, like Android's `layout-land` qualifier. Android 2ba5512: in
-// both, the question card's content sits in `oneOnOneQuestionScroll` (the card grows with the whole question and
-// only scrolls when it would pass the screen), and the status line and the prompt have no maxLines / ellipsize.
+// both, the question and answers sit in `oneOnOneQuestionScroll`, and the status line and the prompt have no
+// maxLines / ellipsize. Android 6b21d6b (832ae1e): in both, the card holds a vertical LinearLayout with the scroll
+// (0dp, weight 1: as tall as its content, shorter and scrolling only when the card has no more room) and, below it,
+// Continue and Exit game, never cut off; the portrait card is match_parent wide (not 0dp) and its Exit game sits 26dp
+// below Continue (16dp in landscape).
 //
 // Dead code (spec 15 section 3.9) is not ported: handleQuickShotTouch, setQuickShotBasePull, applyQuickShotPull,
 // handleTapCandidate, convertQuickShotToPumpFake, enterShotAim, performPumpFake and handleJumpPadTouch have no
@@ -390,8 +394,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             humanStrengthRating: humanProfile.ratings.strength,
             botSpeedRating: botProfile.ratings.speed,
             humanSpeedRating: humanProfile.ratings.speed,
-            botHeightRating: botProfile.ratings.height,
-            humanHeightRating: humanProfile.ratings.height,
+            botHeightRating: botProfile.ratings.sizeRating,
+            humanHeightRating: humanProfile.ratings.sizeRating,
             botBallHandlingRating: botProfile.ratings.ballHandling,
             humanBallHandlingRating: humanProfile.ratings.ballHandling,
             botDefenseRating: botProfile.ratings.defense,
@@ -404,7 +408,9 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             humanWeightRating: humanProfile.ratings.weight,
             botJumpRating: botProfile.ratings.jumping,
             humanJumpRating: humanProfile.ratings.jumping,
-            defenseLevel: defenseLevel
+            defenseLevel: defenseLevel,
+            botHeightM: botProfile.ratings.heightM,
+            humanHeightM: humanProfile.ratings.heightM
         )
 
         courtView.setOneOnOneAutomaticBallStateListener { [weak self] state in
@@ -1615,8 +1621,9 @@ enum TripleShotOneOnOneLayouts {
         }
     }
 
-    /// Android 2ba5512: <ScrollView oneOnOneQuestionScroll> match_parent x wrap_content, fillViewport false,
-    /// overScrollMode never, the question card's only child in both layouts.
+    /// <ScrollView oneOnOneQuestionScroll> fillViewport false, overScrollMode never. Android 6b21d6b (832ae1e): in both
+    /// layouts it is match_parent x 0dp with weight 1, the first child of the card's vertical LinearLayout (Continue
+    /// and Exit game sit below it, outside the scroll).
     static func questionScrollView() -> AScrollView {
         let scroll = AScrollView()
         scroll.viewId = R.id.oneOnOneQuestionScroll
@@ -1818,18 +1825,28 @@ enum TripleShotOneOnOneLayouts {
         root.addView(resultChanceCard, resultChanceParams)
 
         // The whole question and every whole answer (owner, 2026-12-02). The card grows with them; only when it
-        // would be taller than the screen does its content scroll.
-        // oneOnOneQuestionCard: 0dp x wrap, marginStart/End 14dp, marginTop 10dp, marginBottom 12dp, clickable,
-        // focusable, gone, #E6FFFDF8, radius 22, elevation 10, stroke #B0087E70 1dp, constrainedHeight,
+        // would be taller than the screen do the question and answers scroll. Continue and Exit game stay below them,
+        // never cut off (2026-12-03).
+        // match_parent, not 0dp: ConstraintLayout measured a 0dp card's height at the parent's full width (without
+        // its margins), where a long question fitted on one line fewer, and kept that height, so Exit game was cut.
+        // oneOnOneQuestionCard: match_parent x wrap, marginStart/End 14dp, marginTop 10dp, marginBottom 12dp,
+        // clickable, focusable, gone, #E6FFFDF8, radius 22, elevation 10, stroke #B0087E70 1dp, constrainedHeight,
         // vertical_bias 0; below the HUD, bottom/start/end to parent.
         let questionCard = card(R.id.oneOnOneQuestionCard, background: argbInt(0xE6FFFDF8), radiusDp: 22,
                                 elevationDp: 10, strokeColor: argbInt(0xB0087E70), strokeWidthDp: 1)
         questionCard.isClickable = true
         questionCard.isFocusable = true
         questionCard.visibility = AView.GONE
-        // <ScrollView oneOnOneQuestionScroll match x wrap fillViewport false overScrollMode never>
+        // <LinearLayout match x wrap vertical>: the scroll, then Continue and Exit game.
+        let cardColumn = ALinearLayout()
+        cardColumn.orientation = ALinearLayout.VERTICAL
+        // 0dp and weight 1: as tall as its content, and shorter (scrolling) only when the card has no more room.
+        // <ScrollView oneOnOneQuestionScroll match x 0dp weight 1 fillViewport false overScrollMode never>
         let questionScroll = questionScrollView()
-        let questionContent = column(horizontalPaddingDp: 12, verticalPaddingDp: 12)
+        // <LinearLayout match x wrap vertical paddingStart/Top/End 12dp>
+        let questionContent = ALinearLayout()
+        questionContent.orientation = ALinearLayout.VERTICAL
+        questionContent.setPaddingRelative(px(12), px(12), px(12), 0)
         let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: argbInt(0xFF7042B8),
                          sizeSp: 12, bold: true)
         questionContent.addView(title, linear(MATCH, WRAP))
@@ -1855,6 +1872,10 @@ enum TripleShotOneOnOneLayouts {
         let feedback = text(R.id.oneOnOneQuestionFeedback, gravity: AGravity.CENTER, color: argbInt(0xFF46545B),
                             sizeSp: 11, bold: true)
         questionContent.addView(feedback, linear(MATCH, WRAP, topDp: 6))
+        // <LinearLayout match x wrap vertical paddingStart/End/Bottom 12dp>: Continue and Exit game.
+        let actions = ALinearLayout()
+        actions.orientation = ALinearLayout.VERTICAL
+        actions.setPaddingRelative(px(12), 0, px(12), px(12))
         let continueButton = TripleShotButton()
         continueButton.viewId = R.id.oneOnOneQuestionContinue
         continueButton.setText(res: R.string.minik_swish_one_on_one_question_continue)
@@ -1865,9 +1886,10 @@ enum TripleShotOneOnOneLayouts {
         continueButton.visibility = AView.GONE
         continueButton.setBackgroundTintList(AColorStateList.valueOf(argbInt(0xFF087E70)))
         continueButton.cornerRadius = px(15)
-        questionContent.addView(continueButton, linear(MATCH, px(44), topDp: 9))
+        actions.addView(continueButton, linear(MATCH, px(44), topDp: 9))
+        // Far enough below the answers not to be tapped by mistake (owner, 2026-12-03).
         // TripleShotButton, style Widget.MaterialComponents.Button.TextButton: wrap x 48dp, centre_horizontal,
-        // marginTop 10dp, minHeight/minWidth 0, paddingHorizontal 10dp, insetTop/insetBottom 0, backgroundTint #E91E63.
+        // marginTop 26dp, minHeight/minWidth 0, paddingHorizontal 10dp, insetTop/insetBottom 0, backgroundTint #E91E63.
         let exitButton = TripleShotButton(style: AButton.Style.TEXT)
         exitButton.viewId = R.id.oneOnOneQuestionExit
         minSize(exitButton, widthDp: 0, heightDp: 0)
@@ -1880,12 +1902,14 @@ enum TripleShotOneOnOneLayouts {
         exitButton.setTextColor(argbInt(0xFFFFFFFF))
         exitButton.applyXmlTextSize(17)
         exitButton.setBackgroundTintList(AColorStateList.valueOf(argbInt(0xFFE91E63)))
-        let exitParams = linear(WRAP, px(48), topDp: 10)
+        let exitParams = linear(WRAP, px(48), topDp: 26)
         exitParams.gravity = AGravity.CENTER_HORIZONTAL
-        questionContent.addView(exitButton, exitParams)
+        actions.addView(exitButton, exitParams)
         questionScroll.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
-        questionCard.addView(questionScroll, AFrameLayout.LayoutParams(MATCH, WRAP))
-        let questionParams = constrained(0, WRAP, bottom: true, start: true, end: true)
+        cardColumn.addView(questionScroll, linear(MATCH, 0, weight: 1))
+        cardColumn.addView(actions, linear(MATCH, WRAP))
+        questionCard.addView(cardColumn, AFrameLayout.LayoutParams(MATCH, WRAP))
+        let questionParams = constrained(MATCH, WRAP, bottom: true, start: true, end: true)
         questionParams.marginStart = px(14)
         questionParams.topMargin = px(10)
         questionParams.marginEnd = px(14)
@@ -2058,9 +2082,16 @@ enum TripleShotOneOnOneLayouts {
         questionCard.isClickable = true
         questionCard.isFocusable = true
         questionCard.visibility = AView.GONE
-        // <ScrollView oneOnOneQuestionScroll match x wrap fillViewport false overScrollMode never>
+        // The question and answers scroll when the card has no more room; Continue and Exit game stay below them,
+        // never cut off (2026-12-03). <LinearLayout match x wrap vertical>
+        let cardColumn = ALinearLayout()
+        cardColumn.orientation = ALinearLayout.VERTICAL
+        // <ScrollView oneOnOneQuestionScroll match x 0dp weight 1 fillViewport false overScrollMode never>
         let questionScroll = questionScrollView()
-        let questionContent = column(horizontalPaddingDp: 10, verticalPaddingDp: 10)
+        // <LinearLayout match x wrap vertical paddingStart/Top/End 10dp>
+        let questionContent = ALinearLayout()
+        questionContent.orientation = ALinearLayout.VERTICAL
+        questionContent.setPaddingRelative(px(10), px(10), px(10), 0)
         let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: argbInt(0xFF7042B8),
                          sizeSp: 10.5, bold: true)
         questionContent.addView(title, linear(MATCH, WRAP))
@@ -2077,9 +2108,11 @@ enum TripleShotOneOnOneLayouts {
         let feedback = text(R.id.oneOnOneQuestionFeedback, gravity: AGravity.CENTER, color: argbInt(0xFF46545B),
                             sizeSp: 9.5, bold: true)
         questionContent.addView(feedback, linear(MATCH, WRAP, topDp: 3))
+        // <LinearLayout match x wrap horizontal gravity center paddingStart/End/Bottom 10dp>
         let actions = ALinearLayout()
         actions.setGravity(AGravity.CENTER)
         actions.orientation = ALinearLayout.HORIZONTAL
+        actions.setPaddingRelative(px(10), 0, px(10), px(10))
         let continueButton = AButton()
         continueButton.viewId = R.id.oneOnOneQuestionContinue
         continueButton.setText(res: R.string.minik_swish_one_on_one_question_continue)
@@ -2092,7 +2125,7 @@ enum TripleShotOneOnOneLayouts {
         continueButton.cornerRadius = px(13)
         actions.addView(continueButton, linear(px(210), px(38), topDp: 4))
         // TripleShotButton, style Widget.MaterialComponents.Button.TextButton: wrap x 48dp, marginStart 5dp,
-        // marginTop 10dp, minHeight/minWidth 0 (default insets), backgroundTint #E91E63.
+        // marginTop 16dp, minHeight/minWidth 0 (default insets), backgroundTint #E91E63.
         let exitButton = TripleShotButton(style: AButton.Style.TEXT)
         exitButton.viewId = R.id.oneOnOneQuestionExit
         minSize(exitButton, widthDp: 0, heightDp: 0)
@@ -2101,12 +2134,13 @@ enum TripleShotOneOnOneLayouts {
         exitButton.setTextColor(argbInt(0xFFFFFFFF))
         exitButton.applyXmlTextSize(17)
         exitButton.setBackgroundTintList(AColorStateList.valueOf(argbInt(0xFFE91E63)))
-        let exitParams = linear(WRAP, px(48), topDp: 10)
+        let exitParams = linear(WRAP, px(48), topDp: 16)
         exitParams.marginStart = px(5)
         actions.addView(exitButton, exitParams)
-        questionContent.addView(actions, linear(MATCH, WRAP))
         questionScroll.addView(questionContent, AFrameLayout.LayoutParams(MATCH, WRAP))
-        questionCard.addView(questionScroll, AFrameLayout.LayoutParams(MATCH, WRAP))
+        cardColumn.addView(questionScroll, linear(MATCH, 0, weight: 1))
+        cardColumn.addView(actions, linear(MATCH, WRAP))
+        questionCard.addView(cardColumn, AFrameLayout.LayoutParams(MATCH, WRAP))
         let questionParams = constrained(px(560), WRAP, top: true, bottom: true, start: true, end: true)
         questionParams.topMargin = px(6)
         questionParams.bottomMargin = px(6)

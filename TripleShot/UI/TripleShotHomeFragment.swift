@@ -1,7 +1,10 @@
 import UIKit
 
-/// Port of `ui/TripleShotHomeFragment.kt` (Android 8720cf8), statement by statement (spec 18 §3.3, §4.3-§4.11,
+/// Port of `ui/TripleShotHomeFragment.kt` (Android 6b21d6b), statement by statement (spec 18 §3.3, §4.3-§4.11,
 /// spec 22 §4.5 for the menu sections).
+///
+/// Android 6b21d6b (cbbbcf9, 832ae1e): the room's player names are isolated (model/PlayerNameText), and the
+/// Information window's buttons are not in capitals.
 ///
 /// Android 8720cf8: a quick double tap opens each window or screen only once (8bb700d): Information & privacy through
 /// `openInformation` (oneOpenDialog()), the daily journey and its settings page through `startScreenOnce`, which starts
@@ -1226,7 +1229,7 @@ final class TripleShotHomeFragment: AFragment {
             : players
                 .prefix(4)
                 .map {
-                    $0.name.kotlinIsBlank ? getString(R.string.triple_shot_live_setup_player_fallback) : $0.name
+                    PlayerNameText.isolate(name: $0.name.kotlinIsBlank ? getString(R.string.triple_shot_live_setup_player_fallback) : $0.name)
                 }
                 .joined(separator: "  \u{2022}  ")
 
@@ -1297,7 +1300,10 @@ final class TripleShotHomeFragment: AFragment {
             }
         }
 
-        openInformation.opened(builder.show())
+        let dialog = builder.show()
+        // The app's normal button text, not CLOSE / OPEN PRIVACY POLICY.
+        for which in [AAlertDialog.BUTTON_POSITIVE, AAlertDialog.BUTTON_NEGATIVE] { dialog.getButton(which)?.isAllCaps = false }
+        openInformation.opened(dialog)
     }
 
     private func currentLanguageCode() -> String {

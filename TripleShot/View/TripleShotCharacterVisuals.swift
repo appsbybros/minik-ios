@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of view/TripleShotCharacterVisuals.kt (Android fea74ed), statement by statement (spec 07 §3.1, §4.1).
+// Port of view/TripleShotCharacterVisuals.kt (Android 6b21d6b), statement by statement (spec 07 §3.1, §4.1).
+// 6b21d6b (7a66b3d, 70b7a4d): a frame may name the shooting palm (palmSourceX/Y), a set may carry three-quarter views
+// (CharacterDiagonalPoses / CharacterDiagonalSprites, `diagonals`), `find` adds them through BasketballDiagonalArt.apply,
+// and Maya's front and side shooting pictures are drawn 10% bigger (MAYA_SHOT_LOW_DP / MAYA_SHOT_SET_DP).
 // 2ba5512 (0d923d8, 4b3a52a): players drawn at their own size: Maya's steal and rebound, Mia's block and rebound,
 // Coach's back release, Flare's block, rebound and end pictures have measured heights. fea74ed (091a554): picture
 // heights, round 3 (running side pictures, dunks, Mia's jump and the rest measured on face, torso and body area).
@@ -32,9 +35,16 @@ struct CharacterSpriteFrame: Hashable {
      * hand/forearm to cover the ball without baking a basketball into the sprite.
      */
     var ballForegroundRect01: ARectF?
+    /**
+     * The middle of the shooting hand's palm, in source-image pixels like the ball anchor (the shooting pictures of
+     * 2026-12-03, view/BasketballDiagonalArt): the ball sits on this palm in a jump shot's set point.
+     */
+    var palmSourceX: Float?
+    var palmSourceY: Float?
 
     init(resId: ADrawableRes, anchorX01: Float = 0.5, anchorY01: Float = 1, ballSourceX: Float? = nil,
-         ballSourceY: Float? = nil, targetHeightDp: Float? = nil, ballForegroundRect01: ARectF? = nil) {
+         ballSourceY: Float? = nil, targetHeightDp: Float? = nil, ballForegroundRect01: ARectF? = nil,
+         palmSourceX: Float? = nil, palmSourceY: Float? = nil) {
         self.resId = resId
         self.anchorX01 = anchorX01
         self.anchorY01 = anchorY01
@@ -42,13 +52,17 @@ struct CharacterSpriteFrame: Hashable {
         self.ballSourceY = ballSourceY
         self.targetHeightDp = targetHeightDp
         self.ballForegroundRect01 = ballForegroundRect01
+        self.palmSourceX = palmSourceX
+        self.palmSourceY = palmSourceY
     }
 
     /// Kotlin positional constructor form (the generated tables call it positionally).
     init(_ resId: ADrawableRes, _ anchorX01: Float = 0.5, _ anchorY01: Float = 1, _ ballSourceX: Float? = nil,
-         _ ballSourceY: Float? = nil, _ targetHeightDp: Float? = nil, _ ballForegroundRect01: ARectF? = nil) {
+         _ ballSourceY: Float? = nil, _ targetHeightDp: Float? = nil, _ ballForegroundRect01: ARectF? = nil,
+         _ palmSourceX: Float? = nil, _ palmSourceY: Float? = nil) {
         self.init(resId: resId, anchorX01: anchorX01, anchorY01: anchorY01, ballSourceX: ballSourceX,
-                  ballSourceY: ballSourceY, targetHeightDp: targetHeightDp, ballForegroundRect01: ballForegroundRect01)
+                  ballSourceY: ballSourceY, targetHeightDp: targetHeightDp, ballForegroundRect01: ballForegroundRect01,
+                  palmSourceX: palmSourceX, palmSourceY: palmSourceY)
     }
 
     var hasBallAnchor: Bool {
@@ -82,6 +96,39 @@ extension CharacterDirectionalActionSprites {
     /// Kotlin positional constructor form `CharacterDirectionalActionSprites(back, side, front)`.
     init(_ back: CharacterSpriteFrame, _ side: CharacterSpriteFrame, _ front: CharacterSpriteFrame) {
         self.init(back: back, side: side, front: front)
+    }
+}
+
+/** One three-quarter view of a character (owner 2026-12-03): standing, the running steps and the jump shot. */
+struct CharacterDiagonalPoses: Hashable {
+    var idle: CharacterSpriteFrame
+    var run: [CharacterSpriteFrame]
+    var shot: CharacterShotSprites? = nil
+    /** Dribbling while standing, for characters with their own dribbling pictures (Gaya, Comet). */
+    var dribble: CharacterSpriteFrame? = nil
+
+    /// Kotlin `listOf(idle) + run + listOfNotNull(shot?.low, shot?.mid, shot?.set, shot?.release, dribble)`.
+    var frames: [CharacterSpriteFrame] {
+        let extra: [CharacterSpriteFrame?] = [shot?.low, shot?.mid, shot?.set, shot?.release, dribble]
+        return [idle] + run + extra.compactMap { $0 }
+    }
+}
+
+/**
+ * The three-quarter views between the four views (view/BasketballDiagonalArt). [front] and [back] face right and are
+ * mirrored for the left, unless the character has writing on the shirt and its left pictures are drawn ([frontLeft],
+ * [backLeft]).
+ */
+struct CharacterDiagonalSprites: Hashable {
+    var front: CharacterDiagonalPoses
+    var back: CharacterDiagonalPoses
+    var frontLeft: CharacterDiagonalPoses? = nil
+    var backLeft: CharacterDiagonalPoses? = nil
+
+    /// Kotlin `listOfNotNull(front, back, frontLeft, backLeft).flatMap { it.frames }`.
+    var frames: [CharacterSpriteFrame] {
+        let poses: [CharacterDiagonalPoses?] = [front, back, frontLeft, backLeft]
+        return poses.compactMap { $0 }.flatMap { $0.frames }
     }
 }
 
@@ -130,6 +177,8 @@ struct CharacterSpriteSet: Hashable {
     var idleSide: CharacterSpriteFrame? = nil
     var locomotion: [CharacterDirectionalActionSprites] = []
     var playfulHold: CharacterSpriteFrame? = nil
+    /** Three-quarter views (owner 2026-12-03), added by view/BasketballDiagonalArt while game/SpriteSet allows them. */
+    var diagonals: CharacterDiagonalSprites? = nil
 }
 
 /**
@@ -153,6 +202,14 @@ enum TripleShotCharacterVisualCatalog {
     private static let SHOT_LOW_HEIGHT_DP: Float = 181
     private static let SHOT_MID_HEIGHT_DP: Float = 188
     private static let SHOT_SET_HEIGHT_DP: Float = 200
+
+    /*
+     * Maya's front and side shooting pictures (owner 2026-12-03: "Maya's [throwing image] is too small"): measured on
+     * the current build against her standing and running pictures (face, eye distance, shorts and body by eye at game
+     * size), the gather, the rise and the set point were 8-18% smaller; drawn 10% bigger. Her back ones matched.
+     */
+    private static let MAYA_SHOT_LOW_DP: Float = 199
+    private static let MAYA_SHOT_SET_DP: Float = 220
 
     /*
      * The original non-V17 images looked too small beside the new LOW/MID/SET art.
@@ -212,14 +269,14 @@ enum TripleShotCharacterVisualCatalog {
                 anchorX01: 0.476,
                 ballSourceX: 551,
                 ballSourceY: 555,
-                targetHeightDp: SHOT_LOW_HEIGHT_DP
+                targetHeightDp: MAYA_SHOT_LOW_DP
             ),
             mid: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_shot_side_mid,
                 anchorX01: 0.475,
                 ballSourceX: 667,
                 ballSourceY: 392,
-                targetHeightDp: 186,
+                targetHeightDp: 205,
                 ballForegroundRect01: ARectF(0.60, 0.18, 1.00, 0.39)
             ),
             set: CharacterSpriteFrame(
@@ -227,7 +284,7 @@ enum TripleShotCharacterVisualCatalog {
                 anchorX01: 0.544,
                 ballSourceX: 548,
                 ballSourceY: 127,
-                targetHeightDp: SHOT_SET_HEIGHT_DP,
+                targetHeightDp: MAYA_SHOT_SET_DP,
                 ballForegroundRect01: ARectF(0.58, 0.00, 1.00, 0.27)
             ),
             release: CharacterSpriteFrame(
@@ -242,21 +299,21 @@ enum TripleShotCharacterVisualCatalog {
                 anchorX01: 0.500,
                 ballSourceX: 318,
                 ballSourceY: 580,
-                targetHeightDp: SHOT_LOW_HEIGHT_DP
+                targetHeightDp: MAYA_SHOT_LOW_DP
             ),
             mid: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_shot_front_mid,
                 anchorX01: 0.500,
                 ballSourceX: 264,
                 ballSourceY: 260,
-                targetHeightDp: SHOT_MID_HEIGHT_DP
+                targetHeightDp: 207
             ),
             set: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_shot_front_set,
                 anchorX01: 0.510,
                 ballSourceX: 238,
                 ballSourceY: 68,
-                targetHeightDp: SHOT_SET_HEIGHT_DP
+                targetHeightDp: MAYA_SHOT_SET_DP
             ),
             // A true front follow-through has not been authored yet. The renderer keeps SET
             // briefly during release instead of rotating to the wrong SIDE/BACK family.
@@ -1149,7 +1206,7 @@ enum TripleShotCharacterVisualCatalog {
         return completed
     }()
 
-    /// The Kotlin `find` body for one non-null id:
+    /// The Kotlin `find` body for one non-null id (inside `BasketballDiagonalArt.apply(it) { ... }`, see `resolvedSets`):
     /// `if (it == "kyra_original") BasketballFeedbackArt.kyra else completedSets[it]
     ///  ?: BasketballSpriteCompletion.find(it)?.let(BasketballFeedbackArt::folded)`.
     private static func compose(_ it: String) -> CharacterSpriteSet? {
@@ -1162,13 +1219,14 @@ enum TripleShotCharacterVisualCatalog {
         return BasketballSpriteCompletion.find(id: it).map { BasketballFeedbackArt.folded(old: $0) }
     }
 
-    /// Every set the Kotlin `find` can return, composed once. That expression yields a set only for
+    /// Every set the Kotlin `find` can return, composed once:
+    /// `characterId?.let { BasketballDiagonalArt.apply(it) { <compose(it)> } }`. That expression yields a set only for
     /// "kyra_original", the `sets` keys and the BasketballSpriteCompletion pack ids; every other id gives null
     /// there and is absent here.
     private static let resolvedSets: [String: CharacterSpriteSet] = {
         var resolved: [String: CharacterSpriteSet] = [:]
         for id in ["kyra_original"] + sets.keys + BasketballSpriteCompletion.packIds where resolved[id] == nil {
-            if let set = compose(id) {
+            if let set = BasketballDiagonalArt.apply(characterId: id, base: { compose(id) }) {
                 resolved[id] = set
             }
         }

@@ -1,7 +1,8 @@
 import Foundation
 
-// Port of game/ReboundPhysics.kt (Android fea74ed; new in a3f8ec2, tuned by 7dcf388; 1dd9986: the pole stands behind
-// the end line, POLE_BEHIND_RIM 2.6 m), statement by statement.
+// Port of game/ReboundPhysics.kt (Android 6b21d6b; new in a3f8ec2, tuned by 7dcf388; 1dd9986: the pole stands behind
+// the end line, POLE_BEHIND_RIM 2.6 m; d01feaf: the grab height follows the player's real height), statement by
+// statement.
 // - Kotlin `object ReboundPhysics` -> an enum with static members. `data class Vec3 / Basket / Contact` -> Hashable
 //   structs (Basket's body properties are derived from its two constructor properties, so the synthesized equality is
 //   the data-class equality); `class Ball / Path / MissPlan` -> final classes. Kotlin `private` members stay private
@@ -68,8 +69,17 @@ enum ReboundPhysics {
     static let BASE_HALF_DEPTH: Float = 0.60
     static let BASE_HEIGHT: Float = 0.36
 
-    /** A player takes the ball with the hands up to this height (ball centre), plus the height of a jump. */
+    /**
+     * A player of BasketballRatings.REFERENCE_HEIGHT_M takes the ball with the hands up to this height (ball centre),
+     * plus the height of a jump. A taller or shorter player reaches in proportion ([reachFor], owner 2026-12-03).
+     */
     static let REACH_HEIGHT_M: Float = 2.4
+
+    /** The standing grab height (ball centre, world metres) of a player [heightM] tall (real metres). */
+    static func reachFor(heightM: Float) -> Float { return PlayerBody.forHeight(referenceM: REACH_HEIGHT_M, heightM: heightM) }
+
+    /// Kotlin positional call form `ReboundPhysics.reachFor(heightM)`.
+    static func reachFor(_ heightM: Float) -> Float { return reachFor(heightM: heightM) }
     /** ...when the ball is this close to the player's feet on the floor. */
     static let GRAB_RADIUS_M: Float = 0.95
 
@@ -486,14 +496,19 @@ enum ReboundPhysics {
         }
     }
 
-    /** Can a player whose feet are [horizontalM] from the ball (on the floor), lifted [liftM] by a jump, take it? */
-    static func canGrab(ballHeightM: Float, horizontalM: Float, liftM: Float) -> Bool {
-        return horizontalM <= GRAB_RADIUS_M && ballHeightM <= REACH_HEIGHT_M + kmax(0, liftM)
+    /**
+     * Can a player whose feet are [horizontalM] from the ball (on the floor), lifted [liftM] by a jump, take it?
+     * [reachM]: the player's standing grab height ([reachFor]).
+     */
+    static func canGrab(ballHeightM: Float, horizontalM: Float, liftM: Float,
+                        reachM: Float = ReboundPhysics.REACH_HEIGHT_M) -> Bool {
+        return horizontalM <= GRAB_RADIUS_M && ballHeightM <= reachM + kmax(0, liftM)
     }
 
-    /// Kotlin positional call form `ReboundPhysics.canGrab(ballHeightM, horizontalM, liftM)`.
-    static func canGrab(_ ballHeightM: Float, _ horizontalM: Float, _ liftM: Float) -> Bool {
-        return canGrab(ballHeightM: ballHeightM, horizontalM: horizontalM, liftM: liftM)
+    /// Kotlin positional call form `ReboundPhysics.canGrab(ballHeightM, horizontalM, liftM[, reachM])`.
+    static func canGrab(_ ballHeightM: Float, _ horizontalM: Float, _ liftM: Float,
+                        _ reachM: Float = ReboundPhysics.REACH_HEIGHT_M) -> Bool {
+        return canGrab(ballHeightM: ballHeightM, horizontalM: horizontalM, liftM: liftM, reachM: reachM)
     }
 
     /** A rebound jump reaches its top about this long after take-off (half of a 0.56 s jump). */
@@ -504,20 +519,24 @@ enum ReboundPhysics {
      * now), the ball will be coming down close to the player, above the standing reach but within [maxJumpM] more.
      */
     static func shouldJump(path: Path, nowS: Float, footX: Float, footZ: Float, maxJumpM: Float,
-                           riseS: Float = ReboundPhysics.JUMP_RISE_S) -> Bool {
+                           riseS: Float = ReboundPhysics.JUMP_RISE_S,
+                           reachM: Float = ReboundPhysics.REACH_HEIGHT_M) -> Bool {
         let at = nowS + riseS
         let p = path.position(timeS: at)
         let dx = p.x - footX
         let dz = p.z - footZ
         let falling = path.velocity(timeS: at).y < 0
-        let aboveHands = p.y > REACH_HEIGHT_M && p.y <= REACH_HEIGHT_M + maxJumpM
+        let aboveHands = p.y > reachM && p.y <= reachM + maxJumpM
         return falling && aboveHands && ksqrt(dx * dx + dz * dz) <= GRAB_RADIUS_M + 0.3
     }
 
-    /// Kotlin positional call form `ReboundPhysics.shouldJump(path, nowS, footX, footZ, maxJumpM)` (and `riseS`).
+    /// Kotlin positional call form `ReboundPhysics.shouldJump(path, nowS, footX, footZ, maxJumpM)` (and `riseS`,
+    /// `reachM`).
     static func shouldJump(_ path: Path, _ nowS: Float, _ footX: Float, _ footZ: Float, _ maxJumpM: Float,
-                           _ riseS: Float = ReboundPhysics.JUMP_RISE_S) -> Bool {
-        return shouldJump(path: path, nowS: nowS, footX: footX, footZ: footZ, maxJumpM: maxJumpM, riseS: riseS)
+                           _ riseS: Float = ReboundPhysics.JUMP_RISE_S,
+                           _ reachM: Float = ReboundPhysics.REACH_HEIGHT_M) -> Bool {
+        return shouldJump(path: path, nowS: nowS, footX: footX, footZ: footZ, maxJumpM: maxJumpM, riseS: riseS,
+                          reachM: reachM)
     }
 
     /** A ball on the floor further than this beyond where players can stand is out of bounds (they could not reach it). */

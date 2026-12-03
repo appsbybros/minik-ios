@@ -1,7 +1,14 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android fea74ed), LINES 4267-6568 at fea74ed (4008-6007 at 2ba5512,
-// 3940-5926 at 69f01a4), statement by statement (spec 12-team2). fea74ed (see part 1's header): the rim helper
+// Port of view/TripleShotTeamCourtView.kt (Android 6b21d6b), LINES 4390-6792 at 6b21d6b (4267-6568 at fea74ed,
+// 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by statement (spec 12-team2). 6b21d6b (see part 1's header):
+// the defence score, the off-ball guard and the post-up step weigh sizeRating; a computer reach takes the ball by
+// StealOdds.teamReachChance; defenders box out their man while a shot is up (game/BoxOut); rebounds by each player's
+// reach and jump (reboundReachM, jumpAirMs, PlayerBody); the contest counts the defender's reach (BlockRules); the
+// eight-view aim of every player and the defenders' facing (refreshLiveFacing, teamDefenseView, teamDefenseTarget,
+// game/DefenderFacing); the picture state through the three-quarter pictures (rendererState / rendererState4,
+// BasketballDiagonalArt.withView), the follow-through only when its arm fits (shownMotion, game/ShotForm), the bounce
+// speed and the person's reach mirror; TEAM_DRIBBLE_PERIOD_MS and REBOUND_JUMP_MS are gone. fea74ed: the rim helper
 // (rimHelperId), no computer reach on a ball just caught and computer-on-computer steals scaled (maybeAttemptAiSteal),
 // the off-ball decisions of both teams (OffBallPlan, decideOffBallMove, runOffBallPlan, catch shots and open catches;
 // the stored maps live in part 1), dribbleWay, the catch bookkeeping in giveBall, the dunk push, the ball dropping
@@ -151,7 +158,7 @@ extension TripleShotTeamCourtView {
             d.speed.toFloat() * 0.12 +
             d.agility.toFloat() * 0.18 +
             d.strength.toFloat() * 0.15 +
-            d.height.toFloat() * 0.10 +
+            d.sizeRating.toFloat() * 0.10 +
             d.defense.toFloat() * 0.30 +
             d.blocking.toFloat() * 0.15
         return ((attack - defense) / 100).coerceIn(-0.35, 0.35)
@@ -563,21 +570,16 @@ extension TripleShotTeamCourtView {
         defender.motion = TripleShotPlayerRenderer.Motion.STEAL
         defender.actionLockUntil = now + 390
 
-        let steal: Float =
-            defender.profile.ratings.stealing.toFloat() * 0.50 +
-            defender.profile.ratings.agility.toFloat() * 0.24 +
-            defender.profile.ratings.defense.toFloat() * 0.12
-        let protect: Float =
-            handler.profile.ratings.ballHandling.toFloat() * 0.52 +
-            handler.profile.ratings.agility.toFloat() * 0.16 +
-            handler.profile.ratings.strength.toFloat() * 0.10
-        let toughChance: Float =
-            (((steal - protect + 25) / 100) + aggression * 0.10)
-                .coerceIn(0.04, 0.52)
-        let chance: Float = tuning.stealSuccessChance(stealRating: defender.profile.ratings.stealing,
-                                                      toughChance: toughChance) *
+        // Whether the reach takes the ball: the defender's Stealing against the handler's Ball handling, the same at
+        // every level (StealOdds, owner 2026-12-03); the level only changed how often and from how close he reached.
+        let chance: Float =
+            StealOdds.teamReachChance(stealing: defender.profile.ratings.stealing,
+                                      ballHandling: handler.profile.ratings.ballHandling) *
             TeamDefenseLevels.stealScale(defenderIsComputer: true, ballIsComputers: !handler.controlled)
         let success = random.nextFloat() < chance
+        ALog.i("TRIPLE_STEAL", "ai reach defender=\(defender.characterId) handler=\(handler.characterId) " +
+            "person=\(handler.controlled) level=\(tuning.level.name) stealing=\(defender.profile.ratings.stealing) " +
+            "handling=\(handler.profile.ratings.ballHandling) chance=\(fmt2(value: chance)) success=\(success)")
 
         if success {
             // Show the steal action before transferring the ball. This makes the cause of the
@@ -920,7 +922,7 @@ extension TripleShotTeamCourtView {
         }
         let excluded = Set(excludedOrder)
         let guardRatings = (primaryDefenderFor(offense: actor) ?? nearestDefender(actor: actor, maxSource: 1000))?.profile.ratings
-        let guardian: TeamOffBallRules.Guard? = guardRatings.map { TeamOffBallRules.Guard(height: $0.height, agility: $0.agility) }
+        let guardian: TeamOffBallRules.Guard? = guardRatings.map { TeamOffBallRules.Guard(height: $0.sizeRating, agility: $0.agility) }
         let shares = TeamOffBallRules.shares(r: actor.profile.ratings, guard: guardian, canScreen: canScreen,
                                              handlerPressured: pressured, excluded: excluded,
                                              threeOnThree: teamSize == 3)
@@ -1115,7 +1117,7 @@ extension TripleShotTeamCourtView {
             // Keep the previous animation's average short-seal depth, but make it stable.
             let insideIntent: Float =
                 (actor.profile.ratings.inside +
-                    actor.profile.ratings.height +
+                    actor.profile.ratings.sizeRating +
                     actor.profile.ratings.strength).toFloat() / 300
             let stepIn: Float = (34 + insideIntent * 46) * 0.5
             raw = APointF(home.x - stepIn * 0.35, home.y - stepIn)
@@ -1192,6 +1194,21 @@ extension TripleShotTeamCourtView {
             let crashers = Set(ranked.prefix(crashCount).map { $0.id })
 
             for actor in candidates {
+                // Owner 2026-12-03: while the ball is still on its way up, a defender first boxes out his own man (steps
+                // between him and the basket, back to him: game/BoxOut); near the rim the rebound roles below take over.
+                if team != shootingTeam && abs(ballSourceY - hoop.rimY) >= 88 {
+                    let man = actors.first(where: { $0.id == defensiveAssignments[actor.id] && $0.team == shootingTeam })
+                    let spot = man.flatMap {
+                        BoxOut.spot(manX: 0, manZ: 0, basketX: TeamCourtMetres.metresX(sourceDx: hoop.footX - $0.x),
+                                    basketZ: TeamCourtMetres.metresZ(sourceDy: hoop.footY - $0.y))
+                    }
+                    if let man = man, let spot = spot {
+                        moveAiToward(actor: actor, tx: man.x + TeamCourtMetres.sourceX(metresDx: spot.first),
+                                     ty: man.y + TeamCourtMetres.sourceY(metresDz: spot.second),
+                                     speedScale: 0.94 + reboundSkillProxy(actor: actor) * 0.14)
+                        continue
+                    }
+                }
                 if crashers.contains(actor.id) {
                     let rankIndex = (ranked.firstIndex(where: { $0.id == actor.id }) ?? -1).coerceAtLeast(0)
                     let side: Float = rankIndex % 2 == 0 ? -1 : 1
@@ -1249,11 +1266,13 @@ extension TripleShotTeamCourtView {
                                                            agility: chaser.profile.ratings.agility,
                                                            scale: TeamMovementRules.aiScale(travelScale: 1,
                                                                                             boost01: chaser.boost01))
-                let meet = path.interceptPoint(nowS: t, fromX: feet.x, fromZ: feet.z, speedMps: runMps)
+                let reach = reboundReachM(actor: chaser)
+                let meet = path.interceptPoint(nowS: t, fromX: feet.x, fromZ: feet.z, speedMps: runMps, reachM: reach)
                 if chaser.jumpUntil <= now &&
                     ReboundPhysics.shouldJump(path: path, nowS: t, footX: feet.x, footZ: feet.z,
-                                              maxJumpM: TeamShotPlanner.apexHeightM(airMs: Self.REBOUND_JUMP_MS),
-                                              riseS: Self.REBOUND_JUMP_MS.toFloat() / 2000) {
+                                              maxJumpM: PlayerBody.jumpLiftWorldM(jumping: chaser.profile.ratings.jumping),
+                                              riseS: jumpAirMs(actor: chaser, contested: true).toFloat() / 2000,
+                                              reachM: reach) {
                     beginDefensiveJump(actor: chaser, motion: TripleShotPlayerRenderer.Motion.REBOUND)
                 }
                 moveAiToward(
@@ -1566,15 +1585,23 @@ extension TripleShotTeamCourtView {
         var claimDistance = Float.greatestFiniteMagnitude
         for actor in actors {
             let horizontal = TeamCourtMetres.distance(sourceDx: actor.x - ballSourceX, sourceDy: actor.y - ballSourceY)
+            // Each player's own reach: his height (standing reach) plus his jump in the air (PlayerBody).
             if horizontal < claimDistance &&
-                ReboundPhysics.canGrab(ballHeightM: ball.y, horizontalM: horizontal, liftM: actor.liftM) {
+                ReboundPhysics.canGrab(ballHeightM: ball.y, horizontalM: horizontal, liftM: actor.liftM,
+                                       reachM: reboundReachM(actor: actor)) {
                 claimant = actor
                 claimDistance = horizontal
             }
         }
         if let claimant = claimant {
-            ALog.i("TRIPLE_REBOUND", "claim actor=\(claimant.id) team=\(claimant.team.name) t=\(fmt2(value: t))s " +
-                "ball=\(fmtWorld(p: ball)) distM=\(fmt2(value: claimDistance)) liftM=\(fmt2(value: claimant.liftM))")
+            let contenders = actors.filter {
+                $0.id != claimant.id &&
+                    TeamCourtMetres.distance(sourceDx: $0.x - ballSourceX, sourceDy: $0.y - ballSourceY) < 2.5
+            }.map { "\($0.characterId):\(fmt2(value: reboundReachM(actor: $0) + $0.liftM))" }.joined(separator: ",")
+            ALog.i("TRIPLE_REBOUND", "claim actor=\(claimant.id) who=\(claimant.characterId) team=\(claimant.team.name) " +
+                "t=\(fmt2(value: t))s ball=\(fmtWorld(p: ball)) distM=\(fmt2(value: claimDistance)) " +
+                "liftM=\(fmt2(value: claimant.liftM)) reachM=\(fmt2(value: reboundReachM(actor: claimant))) " +
+                "contenders=" + contenders)
             looseBall = false
             loosePath = nil
             giveBall(actor: claimant, fromRebound: true)
@@ -1724,7 +1751,11 @@ extension TripleShotTeamCourtView {
         let d = distance(a: shooter, b: defender)
         let raw: Float = (1 - (d - 55) / 185).coerceIn(0, 1)
         let defense: Float = defender.profile.ratings.defense.toFloat() / 100
-        return (raw * (0.55 + defense * 0.45)).coerceIn(0, 1)
+        // A defender whose hand cannot get up to this shooter's release bothers the shot less (BlockRules).
+        let size = BlockRules.jumpShotContestSize(reach01: BlockRules.reach01(
+            shooterHeightM: shooter.profile.ratings.heightM, shooterJumping: shooter.profile.ratings.jumping,
+            defenderHeightM: defender.profile.ratings.heightM, defenderJumping: defender.profile.ratings.jumping))
+        return (raw * (0.55 + defense * 0.45) * size).coerceIn(0, 1)
     }
 
     func beginDefensiveJump(actor: Actor, motion: TripleShotPlayerRenderer.Motion) {
@@ -1748,9 +1779,24 @@ extension TripleShotTeamCourtView {
     func beginActorJump(actor: Actor, contested: Bool) {
         let now = gameTime()
         actor.jumpStarted = now
-        let duration: Int64 = ["kyra", "zephyr"].contains(actor.characterId) ? 760 : contested ? 650 : 560
-        actor.jumpUntil = now + duration
+        actor.jumpUntil = now + jumpAirMs(actor: actor, contested: contested)
         actor.jumpAirMs = actor.jumpUntil - now
+    }
+
+    /**
+     * Air time of a defensive or rebound jump: as high as the player's Jumping lets him go (PlayerBody, owner
+     * 2026-12-03), a little lower when he only hops ([contested] false). Real gravity, so a higher jump also lasts
+     * longer. Rooza, Gaya, Comet and Ace (95) rise about 1.1 m and hang about a second; Dunkicorn (65) about 0.5 m.
+     */
+    func jumpAirMs(actor: Actor, contested: Bool) -> Int64 {
+        let share: Float = contested ? 1 : 0.75
+        return TeamShotPlanner.airMsForHeight(
+            heightM: PlayerBody.jumpLiftWorldM(jumping: actor.profile.ratings.jumping) * share)
+    }
+
+    /** Standing grab height of this player for a loose ball (ball centre, world metres): his height (PlayerBody). */
+    func reboundReachM(actor: Actor) -> Float {
+        return ReboundPhysics.reachFor(heightM: actor.profile.ratings.heightM)
     }
 
     func updateJump(actor: Actor, now: Int64) {
@@ -1988,7 +2034,33 @@ extension TripleShotTeamCourtView {
         return path.rolled(timeS: looseElapsedS()) / ReboundPhysics.BALL_RADIUS * 180 / Float(Double.pi) * sign
     }
 
+    /**
+     * The picture's motion: a back or front follow-through whose arm would point away from where the ball really flies
+     * keeps the set picture (both arms up) instead (game/ShotForm, owner 2026-12-03). Presentation only.
+     */
+    func shownMotion(actor: Actor) -> TripleShotPlayerRenderer.Motion {
+        if actor.motion != TripleShotPlayerRenderer.Motion.RELEASE { return actor.motion }
+        let arm: Int
+        switch TripleShotPlayerRenderer.Facing.allCases[actor.visual.facing] {
+        case .BACK: arm = ShotForm.BACK_RELEASE_ARM
+        case .FRONT: arm = ShotForm.FRONT_RELEASE_ARM
+        case .SIDE: arm = 0
+        }
+        let (toX, toZ) = hoopVectorM(actor: actor)
+        let (right, toward) = cameraDeltaM(dxM: toX, dzM: toZ)
+        let diagonal = BasketballDiagonalArt.hasDiagonals(characterId: actor.characterId) && SpriteSet.NEW_SHOT_FORM
+        return ShotForm.releasePictureFits(armSide: arm, rightM: right, towardM: toward, diagonalPictures: diagonal)
+            ? actor.motion : TripleShotPlayerRenderer.Motion.SHOT_SET
+    }
+
     func rendererState(actor: Actor, p: APointF) -> TripleShotPlayerRenderer.State {
+        // Three-quarter pictures (owner 2026-12-03) follow the eight-view turn, except during a spin move.
+        let sinceSpin = gameTime() &- actor.spinAt
+        if sinceSpin >= 0 && sinceSpin <= 479 { return rendererState4(actor: actor, p: p) }
+        return BasketballDiagonalArt.withView(state: rendererState4(actor: actor, p: p), view8: actor.visual.view8)
+    }
+
+    func rendererState4(actor: Actor, p: APointF) -> TripleShotPlayerRenderer.State {
         let pullBack: Float
         switch actor.motion {
         case .SHOT_LOW: pullBack = 0.08
@@ -2010,6 +2082,19 @@ extension TripleShotTeamCourtView {
         } else {
             facing = TripleShotPlayerRenderer.Facing.allCases[actor.visual.facing]
         }
+        let mirrorX: Bool
+        if spinning {
+            mirrorX = (sinceSpin / 120 == 2) != (actor.spinSign < 0)
+        } else if actor.controlled && actor.motion == TripleShotPlayerRenderer.Motion.STEAL &&
+                    actor.visual.facing != TripleShotPlayerRenderer.Facing.SIDE.ordinal {
+            // The person's front or back reach turns its reaching arm to the ball's side (game/StealReach).
+            mirrorX = StealReach.mirrorToward(
+                pictureSide: TripleShotHandSockets.stealReachSide(characterId: actor.characterId,
+                                                                  facing: TripleShotPlayerRenderer.Facing.allCases[actor.visual.facing]),
+                ballDx: stealReachBallDx)
+        } else {
+            mirrorX = actor.visual.mirror
+        }
         return TripleShotPlayerRenderer.State(
             x: p.x,
             footY: p.y - actor.jumpPx,
@@ -2021,7 +2106,7 @@ extension TripleShotTeamCourtView {
             pose: gameTime() < actor.fallenUntil ? TripleShotPlayerRenderer.Pose.LOSER : TripleShotPlayerRenderer.Pose.NORMAL,
             shotStyle: TripleShotPlayerRenderer.ShotStyle.PRO,
             facing: facing,
-            motion: actor.motion,
+            motion: shownMotion(actor: actor),
             dribblePhase01: actor.dribblePhase,
             dribbleHandSign: actor.dribbleHandSign,
             crossoverProgress: ((gameTime() &- actor.crossAt).toFloat() / Self.CROSSOVER_MS.toFloat()).coerceIn(0, 1),
@@ -2030,12 +2115,13 @@ extension TripleShotTeamCourtView {
             movingFast: abs(actor.vx) + abs(actor.vy) > 11,
             locomotionFrameIndex: actor.visual.frameIndex,
             characterId: actor.characterId,
-            mirrorX: spinning ? ((sinceSpin / 120 == 2) != (actor.spinSign < 0)) : actor.visual.mirror,
+            mirrorX: mirrorX,
             actionFrameIndex: actor.motion == TripleShotPlayerRenderer.Motion.DUNK ? actor.dunkFrameIndex : -1,
             // Camera zoom belongs to the WORLD, not to the sprite. Coupling these values was the
             // reason the court became larger but the people became larger too, preserving the
             // "giants on a tiny court" look. Keep player screen scale essentially stable.
-            visualScale: Self.PLAYER_SCREEN_SCALE
+            visualScale: Self.PLAYER_SCREEN_SCALE,
+            dribbleSpeedMps: actor.dribbleClock.speedMps
         )
     }
 
@@ -2384,10 +2470,67 @@ extension TripleShotTeamCourtView {
             if !committed {
                 actor.facing = basketballFacing(actor: actor, moveDx: actor.vx, moveDy: actor.vy)
             }
+            let shooting = actor.motion == TripleShotPlayerRenderer.Motion.SHOT_LOW ||
+                actor.motion == TripleShotPlayerRenderer.Motion.SHOT_MID ||
+                actor.motion == TripleShotPlayerRenderer.Motion.SHOT_SET ||
+                actor.motion == TripleShotPlayerRenderer.Motion.RELEASE
+            // The real direction the player looks (eight views, owner 2026-12-03): a shooter and the ball handler at
+            // the basket, a defender of the handler at the handler; anyone else by the run.
+            let handler: Actor? = shooting || committed ? nil : currentBallHandler()
+            // A defender looks where game/DefenderFacing turns him: his own man, the basket while a shot is up, the loose ball.
+            let defenseAim: (first: Float, second: Float)? = shooting || committed || actor.hasBall ? nil : teamDefenseTarget(actor: actor)
+            let aim: Float
+            if shooting || actor.hasBall {
+                aim = shotAimDeg(actor: actor)
+            } else if let defenseAim = defenseAim,
+                      khypot(defenseAim.first, defenseAim.second) >= DefenderFacing.MIN_DISTANCE_M {
+                aim = SpriteFacing.angleDeg(right: defenseAim.first, toward: defenseAim.second)
+            } else if let handler = handler, handler.team != actor.team {
+                aim = aimTowardDeg(actor: actor, targetX: handler.x, targetY: handler.y)
+            } else {
+                aim = Float.nan
+            }
             actor.visual.update(now: now, nextX: actor.x, nextY: actor.y, wantedFacing: actor.facing.ordinal,
                                 sideFacing: TripleShotPlayerRenderer.Facing.SIDE.ordinal, wantedMirror: actor.mirror,
-                                committedAction: committed)
+                                committedAction: committed, aimAngleDeg: aim,
+                                diagonals: BasketballDiagonalArt.hasDiagonals(characterId: actor.characterId))
         }
+    }
+
+    /**
+     * The view of a defender (the team without the ball): his matchup, or the ball handler when he has none; the
+     * basket being shot at while a shot or an alley-oop is in the air; the ball while it is loose. Null for the team
+     * with the ball and when nobody has it yet.
+     */
+    func teamDefenseView(actor: Actor) -> SpriteFacing.View? {
+        guard let target = teamDefenseTarget(actor: actor) else { return nil }
+        let right = target.first, towardCamera = target.second
+        return DefenderFacing.view(rightM: right, towardM: towardCamera, current: spriteView(actor: actor))
+    }
+
+    /** What [teamDefenseView] faces, as the camera sees it (right, toward, metres), or null. */
+    func teamDefenseTarget(actor: Actor) -> (first: Float, second: Float)? {
+        guard let offense = possession else { return nil }
+        if actor.team == offense { return nil }
+        let phase: DefenderFacing.Phase
+        if looseBall {
+            phase = DefenderFacing.Phase.LOOSE_BALL
+        } else if ballInFlight && (ballFlightKind == BallFlightKind.SHOT || ballFlightKind == BallFlightKind.ALLEY_OOP) {
+            phase = DefenderFacing.Phase.SHOT_UP
+        } else {
+            phase = DefenderFacing.Phase.GUARDING
+        }
+        let assigned = actors.first(where: { $0.id == defensiveAssignments[actor.id] && $0.team == offense })
+        let man: Actor? = assigned ?? currentBallHandler().flatMap { $0.team == offense ? $0 : nil }
+        if man == nil && phase == DefenderFacing.Phase.GUARDING { return nil }
+        let hoop = attackingHoop(team: offense)
+        func toward(_ x: Float, _ y: Float) -> (first: Float, second: Float) {
+            return cameraDeltaM(dxM: TeamCourtMetres.metresX(sourceDx: x - actor.x),
+                                dzM: TeamCourtMetres.metresZ(sourceDy: y - actor.y))
+        }
+        let manDelta: (first: Float, second: Float) = man.map { toward($0.x, $0.y) } ?? (first: 0, second: 0)
+        return DefenderFacing.target(phase: phase, man: manDelta, basket: toward(hoop.footX, hoop.footY),
+                                     ball: toward(ballSourceX, ballSourceY))
     }
 
     func basketballFacing(actor: Actor, moveDx: Float, moveDy: Float) -> TripleShotPlayerRenderer.Facing {
@@ -2399,6 +2542,10 @@ extension TripleShotTeamCourtView {
         if actor.hasBall {
             return facingTowardAttackingHoop(actor: actor)
         }
+
+        // A defender faces his own man at the real angle, the basket while a shot is up, the loose ball while it is
+        // fought for (owner 2026-12-03; game/DefenderFacing).
+        if let view = teamDefenseView(actor: actor) { return applySpriteView(actor: actor, view: view) }
 
         let handler = currentBallHandler()
         let now = gameTime()
@@ -2463,8 +2610,6 @@ extension TripleShotTeamCourtView {
     // ~31fps keeps the dynamic ball/dribble readable without running six-player AI at 60Hz.
     static let TEAM_FRAME_MS: Int64 = 32
 
-    // Team dribble intentionally mirrors the mature 1v1 visual cadence.
-    static let TEAM_DRIBBLE_PERIOD_MS: Int64 = 740
     /** Length of a crossover / behind-the-back bounce from one hand to the other. */
     static let CROSSOVER_MS: Int64 = 420
     /** Two hands on the ball at the waist (the low shot-gather picture): the hold after an ended dribble. */
@@ -2534,8 +2679,6 @@ extension TripleShotTeamCourtView {
     /** A knocked-away (blocked) ball pops up this fast (m/s). */
     static let KNOCKED_BALL_POP_MPS: Float = 1.2
     static let REBOUND_SEED_SALT: Int64 = 0x5EB0D0
-    /** A contested (rebound) jump lasts this long (beginActorJump). */
-    static let REBOUND_JUMP_MS: Int64 = 650
 
     /** Sprite/jump conversion used by the 3D world: one dp of the old 2D renderer is 0.012 m. */
     static let WORLD_METRES_PER_DP: Float = 0.012

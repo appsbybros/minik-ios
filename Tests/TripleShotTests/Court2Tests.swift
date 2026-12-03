@@ -275,9 +275,12 @@ final class Court2Tests: XCTestCase {
         XCTAssertEqual(court.oneOnOneJumpOffsetPx(now: started, started: until, until: until), 0)   // empty window
         XCTAssertEqual(court.oneOnOneJumpOffsetPx(now: until + 1, started: started, until: until), 0)
 
+        // Android 6b21d6b (d01feaf): the rating scale is PlayerBody.jumpScale, the Jumping rating's real vertical jump against
+        // a Jumping-75 jump (bits printed by the 6b21d6b Kotlin of game/PlayerBody on the JVM).
         let scales: [(Int, UInt32)] = [
-            (-10, 0x3F47_AE14), (0, 0x3F47_AE14), (25, 0x3F63_D70A), (49, 0x3F7E_DFA4), (50, 0x3F80_0000),
-            (51, 0x3F80_C49C), (75, 0x3F93_3333), (100, 0x3FA6_6666), (140, 0x3FA6_6666)
+            (-10, 0x3F03_DC79), (0, 0x3F03_DC79), (25, 0x3F03_DC79), (40, 0x3F03_DC79), (49, 0x3F0C_11D0),
+            (50, 0x3F0D_FEB8), (51, 0x3F10_1F83), (65, 0x3F43_3284), (75, 0x3F80_0000), (80, 0x3F93_0037),
+            (95, 0x3FDB_343A), (100, 0x3FF8_56B0), (140, 0x3FF8_56B0)
         ]
         for (rating, expected) in scales {
             XCTAssertEqual(court.oneOnOneJumpRatingScale(rating: rating).bitPattern, expected, "rating \(rating)")
@@ -324,7 +327,8 @@ final class Court2Tests: XCTestCase {
     /// Android 6c38131 (1ddda77): the candidate is the world loose ball against the feet's world point: no candidate
     /// above 1.45 m (2.1 m + the jump while jumping), beyond 0.85 m horizontally or younger than 0.12 s; the score is
     /// horizontal / 0.85 minus 0.04 while jumping. The cases put the ball exactly on the feet (horizontal 0), so the
-    /// scores are exact, or clearly inside / outside the limits.
+    /// scores are exact, or clearly inside / outside the limits. Android 6b21d6b (d01feaf): both reaches are for a
+    /// 1.73 m player and grow or shrink with the real height (PlayerBody.forHeight): 1.45 m * 1.28 / 1.73 = 1.07 m.
     func testReboundCandidateUsesTheWorldBallAndFeet() {
         let court = TripleShotCourtView()
         court.layout(0, 0, 1080, 2400)
@@ -366,6 +370,17 @@ final class Court2Tests: XCTestCase {
                 court.oneOnOneBotJumpUntilNanos = now + 300_000_000
             }
             XCTAssertEqual(court.oneOnOneReboundCandidate(human: human, now: now)?.score, -Float(0.04), label)
+            // Standing, a 1.28 m player reaches 1.07 m; a 1.73 m one 1.45 m (game/PlayerBody.forHeight).
+            court.oneOnOneHumanJumpUntilNanos = 0
+            court.oneOnOneBotJumpUntilNanos = 0
+            place(0, 1.3, age: 0.5)
+            XCTAssertEqual(court.oneOnOneReboundCandidate(human: human, now: now)?.score, 0, "1.3 m, 1.73 m tall: \(label)")
+            if human { court.oneOnOneHumanHeightM = 1.28 } else { court.oneOnOneBotHeightM = 1.28 }
+            XCTAssertNil(court.oneOnOneReboundCandidate(human: human, now: now), "1.3 m, 1.28 m tall: \(label)")
+            place(0, 1.0, age: 0.5)
+            XCTAssertEqual(court.oneOnOneReboundCandidate(human: human, now: now)?.score, 0, "1.0 m, 1.28 m tall: \(label)")
+            court.oneOnOneHumanHeightM = PlayerBody.REFERENCE_HEIGHT_M
+            court.oneOnOneBotHeightM = PlayerBody.REFERENCE_HEIGHT_M
         }
         court.oneOnOneHumanJumpUntilNanos = 0
         court.oneOnOneBotJumpUntilNanos = 0
@@ -623,9 +638,11 @@ final class Court2Tests: XCTestCase {
 
     /// RefinementTest.humanDriveFinishesAndSpinHaveRealMotion (spin half): the spin starts at the current feet
     /// (the synchronous fraction-0 update does not move the body) and has moved the body after 230 ms.
-    /// Android 2ba5512 (856864a): the 1-on-1 world ball bounces from the hand every 600 ms, counted from when the player
-    /// got the ball or from the end of the last hand switch (DribbleBall.soloPhase01), and standing with a live
-    /// dribble is a stationary dribble.
+    /// Android 2ba5512 (856864a): the 1-on-1 world ball bounces from the hand, counted from when the player got the ball
+    /// or from the end of the last hand switch, and standing with a live dribble is a stationary dribble. Android
+    /// 6b21d6b (30884dd): the bounce runs on the player's own DribbleClock (600 ms standing, faster when running),
+    /// advanced every frame; a frame gap of more than 250 ms holds the phase (DribbleClock.MAX_GAP_MS), so the test
+    /// steps the clock in 100 ms frames.
     func testOneOnOneWorldBallStartsEachBounceInTheHand() {
         let court = TripleShotCourtView()
         court.layout(0, 0, 1080, 2400)
@@ -640,9 +657,13 @@ final class Court2Tests: XCTestCase {
         XCTAssertEqual(court.currentHumanMotion(), .DRIBBLE, "standing with a live 1-on-1 dribble")
         var state = court.stableSoloState(raw: court.humanRendererState(), human: true)
         XCTAssertEqual(state.dribblePhase01, 0, "in the hand when the ball arrives")
+        XCTAssertEqual(state.dribbleSpeedMps, 0, "standing")
         XCTAssertEqual(state.crossoverProgress, 1, "no hand switch on its way")
-        AndroidKitTestLoop.advance(millis: 300)
-        state = court.stableSoloState(raw: court.humanRendererState(), human: true)
+        for _ in 0..<3 {
+            AndroidKitTestLoop.advance(millis: 100)
+            state = court.stableSoloState(raw: court.humanRendererState(), human: true)
+        }
+        // JVM (6b21d6b DribbleClock): 0.16666667, 0.33333334, 0.5 after three 100 ms frames standing.
         XCTAssertEqual(state.dribblePhase01, 0.5, accuracy: 1e-6, "on the floor half a bounce later")
         // Getting the ball again while holding it does not restart the bounce.
         court.giveSharedHorseBallToHuman()
@@ -784,6 +805,8 @@ final class Court2Tests: XCTestCase {
         XCTAssertEqual(court.oneOnOneHumanStealCooldownUntilNanos, now + 820 * 1_000_000)
         XCTAssertEqual(court.oneOnOneHumanStealStartedAtNanos, now)
         XCTAssertEqual(court.oneOnOneHumanStealUntilNanos, now + 310 * 1_000_000)
+        // Android 6b21d6b (2720e9a): the reach picture and the lunge stay up for StealReach.POSE_MS (520 ms).
+        XCTAssertEqual(court.oneOnOneHumanStealPoseUntilNanos, now + 520 * 1_000_000)
         XCTAssertTrue(court.oneOnOneHumanStealResolvePosted)
         // The contact is still pending, and the cooldown runs: a second tap is refused.
         XCTAssertFalse(court.oneOnOneHumanStealAttempt())
@@ -964,6 +987,12 @@ final class Court2Tests: XCTestCase {
     func testComputerFinishByFloorMetresLaneAndContest() {
         let court = floorCourt()
         court.sharedHorseBallOwner = .BOT
+        // Android 6b21d6b (30884dd): a dunk also needs the hand over the rim from the take-off (game/DunkReach): Comet
+        // (1.84 m, Jumping 95) gets 0.39 m over it and from up to 2.04 m out (JVM: aboveRimM 0.39463067,
+        // maxTakeOffM 2.043754), Flare (1.90 m, Jumping 90) only from 1.95 m (1.9533197), a 1.73 m Jumping-50 player
+        // never (-0.42604446).
+        court.oneOnOneBotHeightM = 1.84
+        court.oneOnOneBotJumpRating = 95
         // The defender far behind the shooter: an open lane and (almost) no contest.
         place(court, human: true, dx: 0, dz: 9.5)
         place(court, human: false, dx: 0, dz: 2.0)
@@ -971,6 +1000,14 @@ final class Court2Tests: XCTestCase {
         XCTAssertLessThanOrEqual(court.oneOnOneBotShotContest01(), OneOnOneShotPlan.DUNK_MAX_CONTEST)
         XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 80), .DUNK)
         XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 50), .LAYUP)
+        court.oneOnOneBotHeightM = 1.90
+        court.oneOnOneBotJumpRating = 90
+        XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 80), .LAYUP, "too far for Flare's jump")
+        court.oneOnOneBotHeightM = PlayerBody.REFERENCE_HEIGHT_M
+        court.oneOnOneBotJumpRating = 50
+        XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 99), .LAYUP, "no reach over the rim")
+        court.oneOnOneBotHeightM = 1.84
+        court.oneOnOneBotJumpRating = 95
         place(court, human: false, dx: 0, dz: 3.5)
         XCTAssertFalse(court.oneOnOneBotIsAtFinishRange())
         XCTAssertEqual(court.chooseOneOnOneBotDriveFinish(movementIntensity01: 0.82, dunkAbility: 80), .LAYUP)
@@ -997,8 +1034,16 @@ final class Court2Tests: XCTestCase {
         court.oneOnOneHumanRunVelX = 0
         court.oneOnOneHumanRunVelZ = -0.9 * cap
         court.oneOnOneHumanRunAtNanos = ASystem.nanoTime()
+        // Android 6b21d6b (30884dd): the planned dunk takes off 1.9 m from the rim (JVM: two steps of 1.3 m from 3.2 m);
+        // only a player whose hand gets over the rim from there dunks (game/DunkReach): Comet (1.84 m, Jumping 95) does,
+        // a 1.73 m Jumping-50 player finishes with one hand (the plan without the dunk).
+        court.oneOnOneHumanHeightM = 1.84
+        court.oneOnOneHumanJumpRating = 95
         XCTAssertEqual(court.planOneOnOneHumanShot(dunkAbility: 99).kind, .DUNK)
         XCTAssertEqual(court.planOneOnOneHumanShot(dunkAbility: 40).kind, .LAYUP)
+        court.oneOnOneHumanHeightM = PlayerBody.REFERENCE_HEIGHT_M
+        court.oneOnOneHumanJumpRating = 50
+        XCTAssertEqual(court.planOneOnOneHumanShot(dunkAbility: 99).kind, .LAYUP)
         // The run is kept for 350 ms, then fades out by 700 ms.
         AndroidKitTestLoop.advance(millis: 340)
         XCTAssertEqual(court.oneOnOneHumanRecentRun().y, -0.9 * cap)

@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of game/TeamPlayRules.kt (Android 69f01a4, new in 7509fd9 / e62a875 / ebe77d5 / 8aa3529 / 0260a47),
+// Port of game/TeamPlayRules.kt (Android 6b21d6b, new in 7509fd9 / e62a875 / ebe77d5 / 8aa3529 / 0260a47; d01feaf: the
+// human's steal chance is StealOdds),
 // statement by statement: TeamStealRules, TeamPassRules, PassLookRules, TeamDunkRules and AlleyOopRules.
 // Kotlin `object`s are Swift enums with static members; the Kotlin parameter names are the labels (DESIGN 2.1), and
 // every function also has its Kotlin positional call form. `enum class` = `String, KotlinEnum` enums. A Kotlin
@@ -92,13 +93,11 @@ enum TeamStealRules {
     }
 
     /**
-     * Success chance of the human's reach. Unchanged from before the run-to-the-ball change: the defender's
-     * stealing and agility against the handler's ball handling and agility.
+     * Success chance of the human's reach: the same rule as the computer's reaches (StealOdds, owner 2026-12-03),
+     * the person's character's Stealing against the handler's Ball handling.
      */
-    static func humanStealChance(stealing: Int, agility: Int, handlerBallHandling: Int, handlerAgility: Int) -> Float {
-        let steal: Float = stealing.toFloat() * 0.48 + agility.toFloat() * 0.25
-        let protect: Float = handlerBallHandling.toFloat() * 0.48 + handlerAgility.toFloat() * 0.12
-        return ((steal - protect + 30) / 100).coerceIn(0.08, 0.58)
+    static func humanStealChance(stealing: Int, handlerBallHandling: Int) -> Float {
+        return StealOdds.teamReachChance(stealing, handlerBallHandling)
     }
 
     /// Kotlin positional call forms.
@@ -109,10 +108,8 @@ enum TeamStealRules {
         return runDirection(toTargetXM: toTargetXM, toTargetZM: toTargetZM, obstaclesXZ: obstaclesXZ)
     }
     static func lungeM(_ distanceM: Float) -> Float { return lungeM(distanceM: distanceM) }
-    static func humanStealChance(_ stealing: Int, _ agility: Int, _ handlerBallHandling: Int,
-                                 _ handlerAgility: Int) -> Float {
-        return humanStealChance(stealing: stealing, agility: agility, handlerBallHandling: handlerBallHandling,
-                                handlerAgility: handlerAgility)
+    static func humanStealChance(_ stealing: Int, _ handlerBallHandling: Int) -> Float {
+        return humanStealChance(stealing: stealing, handlerBallHandling: handlerBallHandling)
     }
 }
 

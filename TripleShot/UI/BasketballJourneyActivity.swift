@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/BasketballJourneyActivity.kt (Android fea74ed), statement by statement (spec 25 sections 4.3,
+// Port of ui/BasketballJourneyActivity.kt (Android 6b21d6b), statement by statement (spec 25 sections 4.3,
 // 4.4, 6.2, 7.3, 8.1-8.11): the Daily Court Journey (brief, list, game, result pages) and the app's Settings page, every
 // view built in code as in Kotlin, the game page driving an embedded TripleShotTeamCourtView in practice mode.
 //
@@ -33,6 +33,8 @@ import Foundation
 //   (`practiceAlleyFocus`).
 // - fea74ed (90221c6): the ALLEY instruction also explains give and go (double-tap a teammate, cut to the basket,
 //   press to jump for the lob, tap again in the air to slam it).
+// - 6b21d6b (3c89b7f): the card (Settings, the journey pages) has a 14 dp top margin like its sides, and its X keeps
+//   equal top and end margins inside it (TripleShotControls.keepInCorner, ClosePlacement).
 
 final class BasketballJourneyActivity: AActivity {
     // Kotlin: `getSharedPreferences(if (qa) "basketball_journey_qa" else "basketball_journey", 0)`.
@@ -132,13 +134,15 @@ final class BasketballJourneyActivity: AActivity {
             guard let self = self else { return }
             if self.page == "list" { self.brief() } else { self.finish() }
         }
-        TripleShotControls.icon(button: close, kind: "close", label: tr(en: "Back", hebrew: "חזרה")); close.setTag("fixed-close")
+        TripleShotControls.icon(button: close, kind: "close", label: tr(en: "Back", hebrew: "חזרה")); close.setTag("fixed-close"); TripleShotControls.keepInCorner(button: close)
         closeRow.addView(close, ALinearLayout.LayoutParams(dp(v: 52), dp(v: 52)))
         body.addView(closeRow); body.addView(label(s: title, size: 26))
+        // A card, not a dialog: as far from the top of the screen as from its sides (owner, 2026-12-03: "it could be
+        // OK if it had a fair top margin"). The X keeps equal top and end margins inside it (keepInCorner).
         // The 680 dp width for sw >= 600 is dead: FamilyReadingPanel.onMeasure overwrites lp.width (kept as on Android).
         let bodyParams = AFrameLayout.LayoutParams(resources.configuration.smallestScreenWidthDp >= 600 ? dp(v: 680) : -1, -2,
                                                    AGravity.TOP | AGravity.CENTER_HORIZONTAL)
-        bodyParams.setMargins(dp(v: 14), 0, dp(v: 14), dp(v: 20))
+        bodyParams.setMargins(dp(v: 14), dp(v: 14), dp(v: 14), dp(v: 20))
         wrap.addView(body, bodyParams)
         sc.addView(wrap); root.addView(sc); content(view: root); return body
     }

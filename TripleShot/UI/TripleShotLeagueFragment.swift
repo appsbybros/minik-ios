@@ -1,6 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotLeagueFragment.kt` (Android 2ba5512), statement by statement (spec 17-teamfrag 4.14).
+// Port of `ui/TripleShotLeagueFragment.kt` (Android 6b21d6b), statement by statement (spec 17-teamfrag 4.14).
+// Android 6b21d6b (d01feaf, cbbbcf9, 9a6e3a4): each roster character shows its real height under the name
+// (CharacterHeightText); Jump takes Height's old place in the quality list; the stars are model/RatingStars (stars on a
+// scale where 85 and 95 differ, then the number); a teammate slot's picker is titled "Choose teammate"; team names
+// inside a sentence or a table row are isolated (`shownName`, model/PlayerNameText).
 // Android 2ba5512: team names come from game/LeagueTeamNames (Hebrew house names; a saved season's house names and the
 // suggested player name are shown in the screen's language, a typed name stays as typed: `teamName`).
 //
@@ -146,14 +150,17 @@ final class TripleShotLeagueFragment: AFragment {
             item.addView(portrait, portraitLp)
             let caption = text(value: profile.displayName, size: 17, color: ink); caption.gravity = AGravity.CENTER
             item.addView(caption, ALinearLayout.LayoutParams(-1, -2))
+            // The real height under the name; Jump takes Height's old place in the list (owner 2026-12-03).
+            let height = text(value: CharacterHeightText.label(context: requireContext(), heightM: profile.ratings.heightM), size: 14, color: ink); height.gravity = AGravity.CENTER; height.setPadding(0, 0, 0, dp(n: 4))
+            item.addView(height, ALinearLayout.LayoutParams(-1, -2))
             let q = ALinearLayout(); q.orientation = ALinearLayout.VERTICAL
             let r = profile.ratings
-            let ratings: [(String, String, Int)] = [("Inside", "מקרוב", r.inside), ("Mid-range", "מרחוק", r.midRange), ("Three-point", "שלשות", r.threePoint), ("Speed", "מהירות", r.speed), ("Strength", "כוח", r.strength), ("Height", "גובה", r.height), ("Block", "חסימה", r.blocking), ("Steal", "חטיפה", r.stealing), ("Handling", "שליטה", r.ballHandling), ("Dunk", "הטבעה", r.dunking), ("Defence", "הגנה", r.defense), ("Agility", "זריזות", r.agility), ("Offence", "התקפה", r.offense), ("Weight", "משקל", r.weight), ("Jump", "קפיצה", r.jumping)]
+            let ratings: [(String, String, Int)] = [("Inside", "מקרוב", r.inside), ("Mid-range", "מרחוק", r.midRange), ("Three-point", "שלשות", r.threePoint), ("Speed", "מהירות", r.speed), ("Strength", "כוח", r.strength), ("Jump", "קפיצה", r.jumping), ("Block", "חסימה", r.blocking), ("Steal", "חטיפה", r.stealing), ("Handling", "שליטה", r.ballHandling), ("Dunk", "הטבעה", r.dunking), ("Defence", "הגנה", r.defense), ("Agility", "זריזות", r.agility), ("Offence", "התקפה", r.offense), ("Weight", "משקל", r.weight)]
             for (en, h, value) in ratings {
                 let name = text(value: tr(en: en, hebrew: h), size: 13, color: ink); name.gravity = AGravity.CENTER; name.setPadding(0, dp(n: 5), 0, 0)
                 q.addView(name, ALinearLayout.LayoutParams(-1, -2))
-                let n = ((value + 19) / 20).coerceIn(1, 5)
-                let stars = text(value: String(repeating: "\u{2605}", count: n) + String(repeating: "\u{2606}", count: 5 - n), size: 14, color: argbInt(0xff795300))
+                // Stars on a scale where 85 and 95 differ, and the number itself (RatingStars).
+                let stars = text(value: RatingStars.text(value: value), size: 14, color: argbInt(0xff795300))
                 stars.gravity = AGravity.CENTER; stars.setPadding(0, 0, 0, dp(n: 3)); stars.contentDescription = tr(en: "\(value) out of 100", hebrew: "\(value) מתוך 100")
                 q.addView(stars, ALinearLayout.LayoutParams(-1, -2))
             }
@@ -251,7 +258,9 @@ final class TripleShotLeagueFragment: AFragment {
                 line.addView(page.button(title: label, color: argbInt(0xffe0e9fa)) {
                     // Kotlin `TripleShotCharacterPickerDialog.show(this, ...)`: `this` is the fragment.
                     guard let fragment = owner.value else { return }
-                    TripleShotCharacterPickerDialog.show(fragment: fragment, mode: index == 0 ? TripleShotCharacterPickerDialog.Mode.HUMAN : TripleShotCharacterPickerDialog.Mode.BOT, profiles: available, currentId: selected[index], canSelect: { p in p.id == selected[index] || !Array(selected.prefix(size)).contains(p.id) }) { profile in selected[index] = profile.id; drawSlots() }
+                    TripleShotCharacterPickerDialog.show(fragment: fragment, mode: index == 0 ? TripleShotCharacterPickerDialog.Mode.HUMAN : TripleShotCharacterPickerDialog.Mode.BOT, profiles: available, currentId: selected[index], canSelect: { p in p.id == selected[index] || !Array(selected.prefix(size)).contains(p.id) },
+                        // A teammate slot is not an opponent (its window used to say "Choose opponent").
+                        title: index == 0 ? nil : fragment.getString(R.string.minik_swish_choose_teammate_character)) { profile in selected[index] = profile.id; drawSlots() }
                 }, ALinearLayout.LayoutParams(0, -2, 1))
                 let lineLp = ALinearLayout.LayoutParams(-1, -2); lineLp.topMargin = page.dp(n: 12); lineLp.bottomMargin = page.dp(n: 14)
                 slots.addView(line, lineLp)
@@ -280,15 +289,19 @@ final class TripleShotLeagueFragment: AFragment {
     private func teamName(team: TripleShotLeague.Team) -> String {
         return LeagueTeamNames.display(team.id, team.name, he)
     }
+    /** [teamName] inside a sentence or a table row ([PlayerNameText]). */
+    private func shownName(team: TripleShotLeague.Team) -> String {
+        return PlayerNameText.isolate(name: teamName(team: team))
+    }
 
     private func season(s: TripleShotLeague.Season) {
         let mine = s.teams[0]; let table = TripleShotLeague.standings(season: s); let rank = (table.firstIndex { $0.team.id == 0 } ?? -1) + 1
-        hero(season: true, subtitle: teamName(team: mine) + "\n" + tr(en: "Season \(s.number) \u{00B7} \(s.played)/14 games \u{00B7} Place \(rank)", hebrew: "עונה \(s.number) \u{00B7} \(s.played)/14 משחקים \u{00B7} מקום \(rank)"))
+        hero(season: true, subtitle: shownName(team: mine) + "\n" + tr(en: "Season \(s.number) \u{00B7} \(s.played)/14 games \u{00B7} Place \(rank)", hebrew: "עונה \(s.number) \u{00B7} \(s.played)/14 משחקים \u{00B7} מקום \(rank)"))
         roster(row: card(), ids: mine.roster, color: mine.color, own: true)
         let next = s.next()
         if let next = next {
             let opponent = s.teams[next.home == 0 ? next.away : next.home]; let panel = card()
-            panel.addView(text(value: tr(en: "Next up: \(teamName(team: opponent))", hebrew: "המשחק הבא: \(teamName(team: opponent))"), size: 23, color: ink)); roster(row: panel, ids: opponent.roster, color: opponent.color)
+            panel.addView(text(value: tr(en: "Next up: \(shownName(team: opponent))", hebrew: "המשחק הבא: \(shownName(team: opponent))"), size: 23, color: ink)); roster(row: panel, ids: opponent.roster, color: opponent.color)
             panel.addView(text(value: tr(en: "Round \(next.round + 1) \u{00B7} \(s.matchSeconds == 0 ? "First to 11" : "Timed match"). Finishing the game updates the table. Leaving early keeps this fixture available.", hebrew: "מחזור \(next.round + 1) \u{00B7} \(s.matchSeconds == 0 ? "הראשונים ל\u{05BE}11 מנצחים" : "משחק לפי זמן"). סיום המשחק מעדכן את הטבלה. יציאה מוקדמת משאירה את המשחק זמין."), size: 16, color: ink))
             if s.matchSeconds > 0 { panel.addView(text(value: tr(en: "Timed match: \(s.matchSeconds / 60) minutes", hebrew: "משחק לפי זמן: \(s.matchSeconds / 60) דקות"), size: 18, color: ink)) }
             panel.addView(button(title: tr(en: "Play league match", hebrew: "משחק ליגה"), color: mine.color) { [weak self] in
@@ -305,7 +318,7 @@ final class TripleShotLeagueFragment: AFragment {
         let standings = card(); let tableTitle = text(value: tr(en: "League table", hebrew: "טבלת הליגה"), size: 24, color: ink); tableTitle.gravity = AGravity.CENTER; standings.addView(tableTitle)
         standings.addView(text(value: tr(en: "3 points per win \u{00B7} ties: basket difference, then baskets scored", hebrew: "3 נקודות לניצחון \u{00B7} בשוויון: הפרש סלים ואז סלים שנקלעו"), size: 14, color: ink))
         for (i, r) in table.enumerated() {
-            let row = text(value: "\(i + 1). \(teamName(team: r.team))\n" + tr(en: "\(r.points) pts \u{00B7} \(r.wins)/\(r.played) wins \u{00B7} \(r.scored):\(r.conceded)", hebrew: "\(r.points) נק\u{05F3} \u{00B7} \(r.wins)/\(r.played) ניצחונות \u{00B7} \(r.scored):\(r.conceded)"), size: 17, color: ink)
+            let row = text(value: "\(i + 1). \(shownName(team: r.team))\n" + tr(en: "\(r.points) pts \u{00B7} \(r.wins)/\(r.played) wins \u{00B7} \(r.scored):\(r.conceded)", hebrew: "\(r.points) נק\u{05F3} \u{00B7} \(r.wins)/\(r.played) ניצחונות \u{00B7} \(r.scored):\(r.conceded)"), size: 17, color: ink)
             row.setPadding(dp(n: 12), dp(n: 10), dp(n: 12), dp(n: 10)); row.background = background(color: r.team.id == 0 ? mine.color : AColor.WHITE, radius: 14)
             let lp = ALinearLayout.LayoutParams(-1, -2); lp.topMargin = dp(n: 6)
             standings.addView(row, lp)

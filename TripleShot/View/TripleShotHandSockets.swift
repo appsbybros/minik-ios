@@ -1,6 +1,10 @@
 import Foundation
 
-// Port of view/TripleShotHandSockets.kt (Android 2ba5512, new in ac5edd6), statement by statement.
+// Port of view/TripleShotHandSockets.kt (Android 6b21d6b, new in ac5edd6), statement by statement. 6b21d6b (30884dd,
+// 2720e9a, 7a66b3d, 9936142): `hands` falls back to the three-quarter pictures (BasketballDiagonalArt) and the drawn
+// left-side pictures (BasketballLeftArt); the reaching side of the front and back steal pictures (`stealReachSide`),
+// the ball in three of Dunkicorn's shot pictures (`shotBall`) and Flare's two side pictures drawn facing left
+// (`drawnFacingLeft`) are new.
 // Kotlin `object TripleShotHandSockets` -> an enum with static members. Drawable ids are their Android resource names
 // (R.drawable.x is a String, DESIGN 2.7); `FloatArray` is `[Float]` with the same Float literals. The Kotlin
 // `private val hands by lazy` table is the static `handTable` here (a stored property and a method may not share the
@@ -135,11 +139,74 @@ enum TripleShotHandSockets {
 
     /** [image-left x, y, image-right x, y] or null. */
     static func hands(resId: ADrawableRes) -> [Float]? {
-        return handTable[resId]
+        return handTable[resId] ?? BasketballDiagonalArt.hands(resId: resId) ?? BasketballLeftArt.hands(resId: resId)
+    }
+
+    /**
+     * The screen side (+1 right, -1 left) the reaching hand of a front or back steal picture points to, for the
+     * pictures that reach with one arm and may be mirrored (no shirt number or writing). Checked by eye 2026-12-03;
+     * the others reach with both arms or carry a number, and are never mirrored (0).
+     */
+    private static let stealReach: [ADrawableRes: Int] = [
+        R.drawable.woman_dark_steal_back: -1,
+        R.drawable.woman_dark_steal_front: 1,
+        R.drawable.nova_steal_back: 1,
+        R.drawable.nova_steal_front: -1
+    ]
+
+    static func stealReachSide(resId: ADrawableRes) -> Int {
+        return stealReach[resId] ?? 0
+    }
+
+    /**
+     * Where the ball sits in shot pictures whose table point put it somewhere the hands are not (owner 2026-12-03,
+     * bb6.png: "the ball looks like it's on his hand like he doesn't have a palm; part of the palm should be seen"), as
+     * fractions of the picture; measured on labelled grids 2026-12-03. Dunkicorn's side gather had the ball on his
+     * shoulder (now in front of his open palms), his side set had it over the fingers (now resting on the palm, the
+     * palm and wrist seen under it), his back gather had it at the middle of his back (now up between his raised hands).
+     */
+    private static let shotBallTable: [ADrawableRes: [Float]] = [
+        R.drawable.basket_unicorn_32_extra_02: [0.97, 0.35],
+        R.drawable.basket_unicorn_32_14: [0.76, -0.02],
+        R.drawable.basket_unicorn_32_extra_01: [0.50, 0.24]
+    ]
+
+    /** [x, y] fractions of the picture for the ball in a shot picture, or null to keep the picture's own point. */
+    static func shotBall(resId: ADrawableRes) -> [Float]? {
+        return shotBallTable[resId] ?? BasketballLeftArt.shotBall(resId: resId)
+    }
+
+    /**
+     * Side pictures drawn facing left, unlike every other side picture (all face right and are mirrored for the left).
+     * Checked on a sheet of every character's side pictures, 2026-12-03: Flare's side set and side follow-through
+     * (his layups and side shots ended with his body and arm turned away from the basket).
+     */
+    private static let drawnFacingLeftSet: Set<ADrawableRes> = [R.drawable.basket_flare_14, R.drawable.basket_flare_17]
+
+    static func drawnFacingLeft(resId: ADrawableRes) -> Bool {
+        return drawnFacingLeftSet.contains(resId)
+    }
+
+    /** [stealReachSide] of [characterId]'s front or back steal picture (0 for the side picture or none). */
+    static func stealReachSide(characterId: String?, facing: TripleShotPlayerRenderer.Facing) -> Int {
+        guard let steal = TripleShotCharacterVisualCatalog.find(characterId: characterId)?.steal else { return 0 }
+        switch facing {
+        case .BACK: return stealReachSide(resId: steal.back.resId)
+        case .FRONT: return stealReachSide(resId: steal.front.resId)
+        case .SIDE: return 0
+        }
     }
 
     /// Kotlin positional call form `TripleShotHandSockets.hands(resId)`.
     static func hands(_ resId: ADrawableRes) -> [Float]? {
         return hands(resId: resId)
+    }
+    // Kotlin positional call forms of the 6b21d6b functions. `stealReachSide(resId)` and `stealReachSide(characterId,
+    // facing)` differ by their number of arguments, as in Kotlin.
+    static func stealReachSide(_ resId: ADrawableRes) -> Int { return stealReachSide(resId: resId) }
+    static func shotBall(_ resId: ADrawableRes) -> [Float]? { return shotBall(resId: resId) }
+    static func drawnFacingLeft(_ resId: ADrawableRes) -> Bool { return drawnFacingLeft(resId: resId) }
+    static func stealReachSide(_ characterId: String?, _ facing: TripleShotPlayerRenderer.Facing) -> Int {
+        return stealReachSide(characterId: characterId, facing: facing)
     }
 }

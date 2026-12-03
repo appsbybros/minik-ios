@@ -1,7 +1,8 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test game/DefenseTuningTest.kt (Android f5bc7f9): the same cases and numbers.
+// Port of the Android unit test game/DefenseTuningTest.kt (Android 6b21d6b; d01feaf: no steal success share, the
+// easier levels reach less often instead): the same cases and numbers.
 // Kotlin `assertEquals(expected, actual, 0f)` on Floats is an exact comparison (`accuracy: 0`).
 
 final class DefenseTuningTests: XCTestCase {
@@ -69,7 +70,6 @@ final class DefenseTuningTests: XCTestCase {
                 }
             }
             for retry: Int64 in [560, 800, 980] { XCTAssertEqual(retry, t.stealRetryMs(rating, retry)) }
-            for chance: Float in [0.04, 0.3, 0.52] { XCTAssertEqual(chance, t.stealSuccessChance(rating, chance), accuracy: 0) }
         }
     }
 
@@ -97,9 +97,6 @@ final class DefenseTuningTests: XCTestCase {
             let re = teamEasy.stealRetryMs(rating, 980)
             let rn = teamNormal.stealRetryMs(rating, 980)
             XCTAssertTrue(re >= rn && rn >= 980, "team retry \(rating): \(re) \(rn)")
-            let se = teamEasy.stealSuccessChance(rating, 0.4)
-            let sn = teamNormal.stealSuccessChance(rating, 0.4)
-            XCTAssertTrue(se <= sn && sn <= 0.4, "team steal success \(rating): \(se) \(sn)")
         }
 
         // The roster-average defender: every number clearly moves from TOUGH to NORMAL to EASY.
@@ -112,11 +109,9 @@ final class DefenseTuningTests: XCTestCase {
         XCTAssertEqual(1500, normal.stealCooldownMs(avg, avg))
         XCTAssertTrue(teamEasy.onBallGapDp(avg, 49, 0) > teamNormal.onBallGapDp(avg, 49, 0))
         XCTAssertTrue(teamNormal.onBallGapDp(avg, 49, 0) > teamTough.onBallGapDp(avg, 49, 0))
-        // Kotlin `(980L * 2.6f).toLong()`: Long * Float is a Float product.
-        XCTAssertEqual((Float(980) * Float(2.6)).toLong(), teamEasy.stealRetryMs(avg, 980))
-        XCTAssertEqual((Float(980) * Float(1.6)).toLong(), teamNormal.stealRetryMs(avg, 980))
-        XCTAssertEqual(Float(0.4) * Float(0.35), teamEasy.stealSuccessChance(avg, 0.4), accuracy: 1e-6)
-        XCTAssertEqual(Float(0.4) * Float(0.65), teamNormal.stealSuccessChance(avg, 0.4), accuracy: 1e-6)
+        // The old success shares (0.35, 0.65) are now fewer reaches: about the same steals per minute as before.
+        XCTAssertEqual(Float(980) * Float(2.6) / Float(0.35), Float(teamEasy.stealRetryMs(avg, 980)), accuracy: 2)
+        XCTAssertEqual(Float(980) * Float(1.6) / Float(0.65), Float(teamNormal.stealRetryMs(avg, 980)), accuracy: 2)
 
         let triples: [(Float, Float, Float)] = [
             (easy.idlePressureScale, normal.idlePressureScale, tough.idlePressureScale),
@@ -168,10 +163,6 @@ final class DefenseTuningTests: XCTestCase {
             )
             // Kotlin `Long.toFloat() / Long`: the divisor is converted to Float too.
             inRange("\(level) team steal wait", Float(t.stealRetryMs(weak, 980)) / Float(t.stealRetryMs(strong, 980)))
-            inRange(
-                "\(level) team steal success",
-                t.stealSuccessChance(strong, 0.4) / t.stealSuccessChance(weak, 0.4)
-            )
         }
 
         // TOUGH adds no extra spread: ratings matter only as much as they always did.
@@ -180,7 +171,6 @@ final class DefenseTuningTests: XCTestCase {
         XCTAssertEqual(o.stealCooldownMs(weak, weak), o.stealCooldownMs(strong, strong))
         XCTAssertEqual(t.onBallGapDp(weak, 49, 0), t.onBallGapDp(strong, 49, 0), accuracy: 0)
         XCTAssertEqual(t.stealRetryMs(weak, 980), t.stealRetryMs(strong, 980))
-        XCTAssertEqual(t.stealSuccessChance(weak, 0.4), t.stealSuccessChance(strong, 0.4), accuracy: 0)
     }
 
     func testEasierCushionNeverWaitsBehindTheBasket() {

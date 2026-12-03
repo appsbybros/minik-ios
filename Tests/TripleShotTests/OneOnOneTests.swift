@@ -2,6 +2,8 @@ import Foundation
 import XCTest
 @testable import MinikTripleShot
 
+// Android 6b21d6b: the rating helpers' vectors follow the new formulas and roster (see ratingData), and bidiSafeName is
+// PlayerNameText.isolate (testBidiSafeNameAndBotScoreLine).
 // Parity tests for area s-one2 (spec 16-one2): TripleShotOneOnOneFragment.kt lines 1628-3341 (Android f5bc7f9), part 2
 // of the split class (TripleShotOneOnOneFragment+Part2.swift). Pure helpers only: nothing here needs the court, the views or a
 // running looper.
@@ -600,32 +602,40 @@ final class OneOnOneTests: XCTestCase {
         }
     }
 
+    /// Android 6b21d6b (cbbbcf9): `bidiSafeName(raw) = PlayerNameText.isolate(raw)`: a first-strong isolate (FSI U+2068
+    /// ... PDI U+2069) around every non-empty name in every language, unchanged when the name is already isolated as a
+    /// whole; the bot's score line isolates the name, and in RTL the whole line too (LRI ... PDI).
     func testBidiSafeNameAndBotScoreLine() {
         let fragment = makeAttachedFragment()
         let lri = OneOnOneTests.LRI
         let pdi = OneOnOneTests.PDI
+        let fsi = "\u{2068}"
         let hebrewName = "\u{05DE}\u{05D0}\u{05D9}\u{05D4}"
 
         setLanguage("he")
-        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), lri + "Maya" + pdi)
-        XCTAssertEqual(fragment.bidiSafeName(raw: "Buddy 23"), lri + "Buddy 23" + pdi)
-        // Only an ASCII letter triggers the isolate.
-        XCTAssertEqual(fragment.bidiSafeName(raw: hebrewName), hebrewName)
-        XCTAssertEqual(fragment.bidiSafeName(raw: "23"), "23")
-        XCTAssertEqual(fragment.bidiSafeName(raw: "\u{00C9}lan"), lri + "\u{00C9}lan" + pdi)
-        XCTAssertEqual(fragment.bidiSafeName(raw: "\u{00C9}\u{00E9}"), "\u{00C9}\u{00E9}")
-        // The bot score line is isolated as a whole in RTL, without a letter check (U+00B7 middle dot).
-        XCTAssertEqual(fragment.formatBotScoreText(name: "Mia Essence Skies", score: 0), lri + "Mia Essence Skies \u{00B7} 0" + pdi)
-        XCTAssertEqual(fragment.formatBotScoreText(name: hebrewName, score: 11), lri + hebrewName + " \u{00B7} 11" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), fsi + "Maya" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: "Buddy 23"), fsi + "Buddy 23" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: hebrewName), fsi + hebrewName + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: "23"), fsi + "23" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: ""), "")
+        // Already isolated as a whole (LRI / RLI / FSI ... PDI): unchanged.
+        XCTAssertEqual(fragment.bidiSafeName(raw: lri + "Maya" + pdi), lri + "Maya" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: fsi + hebrewName + pdi), fsi + hebrewName + pdi)
+        // The bot score line is isolated as a whole in RTL (U+00B7 middle dot), the name inside it too.
+        XCTAssertEqual(fragment.formatBotScoreText(name: "Mia Essence Skies", score: 0),
+                       lri + fsi + "Mia Essence Skies" + pdi + " \u{00B7} 0" + pdi)
+        XCTAssertEqual(fragment.formatBotScoreText(name: hebrewName, score: 11), lri + fsi + hebrewName + pdi + " \u{00B7} 11" + pdi)
 
         setLanguage("en")
-        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), "Maya")
-        XCTAssertEqual(fragment.formatBotScoreText(name: "Mia Essence Skies", score: 7), "Mia Essence Skies \u{00B7} 7")
+        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), fsi + "Maya" + pdi)
+        XCTAssertEqual(fragment.bidiSafeName(raw: hebrewName), fsi + hebrewName + pdi)
+        XCTAssertEqual(fragment.formatBotScoreText(name: "Mia Essence Skies", score: 7), fsi + "Mia Essence Skies" + pdi + " \u{00B7} 7")
 
-        // A non-he/en device: Hebrew strings (values/) but LTR rules, no isolation (spec 16 section 8.11).
+        // A non-he/en device: Hebrew strings (values/) but LTR rules (spec 16 section 8.11): the name is isolated,
+        // the line is not.
         setLanguage("fr")
-        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), "Maya")
-        XCTAssertEqual(fragment.formatBotScoreText(name: "Maya", score: 3), "Maya \u{00B7} 3")
+        XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), fsi + "Maya" + pdi)
+        XCTAssertEqual(fragment.formatBotScoreText(name: "Maya", score: 3), fsi + "Maya" + pdi + " \u{00B7} 3")
     }
 
     /// Android bd01803: `bidiSafeQuestionPrompt(raw) = QuestionBidi.forDisplay(raw, isRtlUi())`.
@@ -649,19 +659,23 @@ final class OneOnOneTests: XCTestCase {
 
     // MARK: - Golden data (golden.txt of the JVM harness)
 
+    /// Android 6b21d6b (d01feaf): `effectiveDunkAbility = (dunking * 0.70f + jumping * 0.20f + sizeRating * 0.10f)`
+    /// and `effectiveBlock = blocking` over the 6b21d6b roster (real heights, the owner's new ratings, Kyra and Gaya
+    /// apart), recomputed in Float32 from the Kotlin formulas and ratings by a script that reproduces all 12 previous
+    /// (fea74ed) rows from the fea74ed Kotlin.
     private static let ratingData = """
-RATING bob 49 54
-RATING woman_dark 73 58
-RATING rooza 79 56
-RATING nova 88 83
-RATING unicorn_32 84 88
-RATING coach_67 78 83
-RATING zephyr 90 79
-RATING kyra 90 79
-RATING kyra_original 90 79
-RATING flare 92 79
-RATING ace_23 82 62
-RATING buddy_23 65 47
+RATING bob 48 52
+RATING woman_dark 74 48
+RATING rooza 75 43
+RATING nova 84 79
+RATING unicorn_32 78 92
+RATING coach_67 78 86
+RATING zephyr 90 76
+RATING kyra 89 85
+RATING kyra_original 87 76
+RATING flare 92 88
+RATING ace_23 82 50
+RATING buddy_23 57 35
 """
 
     private static let attackData = """

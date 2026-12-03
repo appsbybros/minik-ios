@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/TripleShotProgressFragment.kt (Android 2ba5512), statement by statement (spec 25 sections 4.1,
+// Port of ui/TripleShotProgressFragment.kt (Android 6b21d6b), statement by statement (spec 25 sections 4.1,
 // 6.1, 7.1, 8.1-8.8). res/layout/fragment_triple_shot_progress.xml is built in code by
 // `TripleShotProgressFragment.Layout` (same tree, ids, attributes and layout params) and registered with
 // ALayoutInflater, so `Fragment(R.layout.fragment_triple_shot_progress)` inflates it like Android.
@@ -16,12 +16,20 @@ import Foundation
 // removed), the tab buttons get FamilySkyDrawable faces (radius 18 dp, recoloured by showTab's tints), and the
 // history badges' 20 dp FamilySkyDrawable pills are flattened to 8 dp GradientDrawables (non-clickable TextViews).
 //
-// Quirks kept (spec 8.6, 4.1.5): the trend week label is the ISO week number with the CALENDAR year ("W01/24" for
-// 2024-12-30, merged with January 2024's group; "W53/27" for 2027-01-01); `dashboard` is written and never read; a
-// correct attempt whose stored answer texts differ also shows the correct-answer line; an unknown category key is
-// shown raw; the history date uses the device time zone and default locale (Gregorian), the trends UTC.
+// Android 6b21d6b (8ff9833, d44b16d, ba39b97): "Weekly trend" and "Monthly trend" are graphs (ProgressTrendChart) of
+// model/ProgressTrend's points over every saved answer (`data.answers`), in UTC weeks (Monday first) and months, with
+// the caption under the weekly title; the "W42/26" rows (addTrendRows, groupAttempts, weekKey, monthKey) are gone.
+// Each subject with sub-subjects (model/ProgressTopics) opens and closes them under its card (`addSubSubjects`,
+// `openSubjects` kept while the screen is open); a subject's and a sub-subject's numbers are drawn by the same
+// `addScoreRows`, whose title starts at the screen's start side (TEXT_ALIGNMENT_VIEW_START). The open/close row's
+// `?android:attr/selectableItemBackground` (a ripple, transparent at rest) is not set: AndroidKit draws no ripples
+// (DESIGN), so the row keeps no background, its resting look.
+//
+// Quirks kept (spec 4.1.5): `dashboard` is written and never read; a correct attempt whose stored answer texts differ
+// also shows the correct-answer line; an unknown category key is shown raw; the history date uses the device time
+// zone and default locale (Gregorian), the graphs UTC.
 // No iOS-only control: the screen's own X (progressBackButton) does what Android's Back callback does.
-// Kotlin-private helpers the parity tests call (weekKey, monthKey, groupAttempts, sumBuckets) are internal.
+// Kotlin-private helpers the parity tests call (sumBuckets) are internal.
 
 /**
  * Learning dashboard. It is intentionally read-only: the game remains the place where answers
@@ -219,11 +227,13 @@ final class TripleShotProgressFragment: AFragment {
         periodRow.addView(periodCard(title: getString(R.string.minik_swish_progress_this_month), bucket: month), weighted(start: 5))
         progressContent.addView(periodRow, matchWrap(top: 10))
 
+        // Graphs instead of "W42/26" rows (owner, 2026-12-03). Weeks and months in UTC, like the cards above.
         addSectionTitle(parent: progressContent, title: getString(R.string.minik_swish_progress_weekly_trend))
-        addTrendRows(parent: progressContent, groups: groupAttempts(attempts: data.attempts, weekly: true), maxRows: 8)
+        addCaption(parent: progressContent, caption: getString(R.string.minik_swish_progress_trend_caption))
+        addTrendChart(parent: progressContent, answers: data.answers, period: ProgressTrend.Period.WEEK)
 
         addSectionTitle(parent: progressContent, title: getString(R.string.minik_swish_progress_monthly_trend))
-        addTrendRows(parent: progressContent, groups: groupAttempts(attempts: data.attempts, weekly: false), maxRows: 6)
+        addTrendChart(parent: progressContent, answers: data.answers, period: ProgressTrend.Period.MONTH)
 
         addSectionTitle(parent: progressContent, title: getString(R.string.minik_swish_progress_categories))
         let language = currentLanguageCode()
@@ -239,7 +249,8 @@ final class TripleShotProgressFragment: AFragment {
             addEmptyText(parent: progressContent, textValue: getString(R.string.minik_swish_progress_no_data))
         } else {
             for (category, bucket) in categories {
-                progressContent.addView(categoryCard(title: category.labelFor(languageCode: language), bucket: bucket), matchWrap(top: 7))
+                let breakdown = ProgressTopics.breakdown(answers: data.answers, subject: category, subjectTotal: bucket.total)
+                progressContent.addView(categoryCard(category: category, title: category.labelFor(languageCode: language), bucket: bucket, breakdown: breakdown, language: language), matchWrap(top: 7))
             }
         }
     }
@@ -293,7 +304,16 @@ final class TripleShotProgressFragment: AFragment {
         return card
     }
 
-    private func categoryCard(title: String, bucket: TripleShotFirebaseRepository.KnowledgeBucket) -> AView {
+    /** Subjects whose sub-subjects are open; kept while the screen is open. */
+    private var openSubjects = Set<QuestionCategory>()
+
+    private func categoryCard(
+        category: QuestionCategory,
+        title: String,
+        bucket: TripleShotFirebaseRepository.KnowledgeBucket,
+        breakdown: ProgressTopics.Breakdown,
+        language: String
+    ) -> AView {
         let card = ACardView()
         card.radius = dp(value: 18).toFloat()
         card.cardElevation = 0
@@ -302,38 +322,117 @@ final class TripleShotProgressFragment: AFragment {
         body.orientation = ALinearLayout.VERTICAL
         body.setPadding(dp(value: 14), dp(value: 12), dp(value: 14), dp(value: 12))
         card.addView(body)
+        addScoreRows(body: body, title: title, percent: bucket.accuracyPercent, correct: bucket.correct, total: bucket.total, titleSize: 16)
+        if !breakdown.rows.isEmpty { addSubSubjects(body: body, category: category, subject: title, breakdown: breakdown, language: language) }
+        return card
+    }
+
+    /**
+     * A subject's sub-subjects (owner, 2026-12-03: "CSS and HTML are not the same"), each with the same numbers as
+     * the subject, under a row that opens and closes them. Answers saved before sub-subjects existed count in the
+     * subject only; a line says how many.
+     */
+    private func addSubSubjects(
+        body: ALinearLayout,
+        category: QuestionCategory,
+        subject: String,
+        breakdown: ProgressTopics.Breakdown,
+        language: String
+    ) {
+        let list = ALinearLayout()
+        list.orientation = ALinearLayout.VERTICAL
+        list.setPaddingRelative(dp(value: 12), 0, 0, dp(value: 2))
+        for row in breakdown.rows {
+            let divider = AView()
+            divider.setBackgroundColor(AColor.parseColor("#E3ECEA"))
+            let dividerParams = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, dp(value: 1))
+            dividerParams.topMargin = dp(value: 8)
+            dividerParams.bottomMargin = dp(value: 8)
+            list.addView(divider, dividerParams)
+            addScoreRows(body: list, title: row.topic.labelFor(languageCode: language), percent: row.percent, correct: row.correct, total: row.total, titleSize: 15)
+        }
+        if breakdown.withoutTopic > 0 {
+            let without = ATextView()
+            without.text = getString(R.string.minik_swish_progress_without_sub_subject, breakdown.withoutTopic)
+            without.textSize = 11
+            without.setTextColor(AColor.parseColor("#68777D"))
+            without.setPadding(0, dp(value: 10), 0, 0)
+            list.addView(without)
+        }
+        let toggle = ATextView()
+        toggle.textSize = 14
+        toggle.setTypeface(toggle.typeface, ATypeface.BOLD)
+        toggle.setTextColor(AColor.parseColor("#0B6F62"))
+        toggle.gravity = AGravity.CENTER_VERTICAL | AGravity.START
+        toggle.includeFontPadding = false
+        toggle.minHeight = dp(value: 44)
+        toggle.isClickable = true
+        toggle.isFocusable = true
+        // `background = getDrawable(?android:attr/selectableItemBackground)`: a ripple, transparent at rest; AndroidKit
+        // draws no ripples (see the file header).
+        // Kotlin's local `fun show(open)`; it reaches the views it changes through weak references (the toggle's click
+        // listener holds it: a cycle the JVM collects and ARC does not).
+        let rowCount = breakdown.rows.count
+        let show: (Bool) -> Void = { [weak self, weak list, weak toggle] isOpen in
+            guard let self = self, let list = list, let toggle = toggle else { return }
+            list.visibility = isOpen ? AView.VISIBLE : AView.GONE
+            let label = self.getString(R.string.minik_swish_progress_sub_subjects, rowCount)
+            let spannable = ASpannableString(label + (isOpen ? "  \u{25B4}" : "  \u{25BE}"))
+            spannable.setSpan(ARelativeSizeSpan(1.5), label.utf16.count, spannable.length, ASpanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            toggle.setText(spannable)
+            toggle.contentDescription = self.getString(
+                isOpen ? R.string.minik_swish_progress_hide_sub_subjects : R.string.minik_swish_progress_show_sub_subjects,
+                subject
+            )
+        }
+        show(openSubjects.contains(category))
+        toggle.setOnClickListener { [weak self] _ in
+            guard let self = self else { return }
+            let isOpen = !self.openSubjects.contains(category)
+            if isOpen { self.openSubjects.insert(category) } else { self.openSubjects.remove(category) }
+            show(isOpen)
+        }
+        let toggleParams = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+        toggleParams.topMargin = dp(value: 4)
+        body.addView(toggle, toggleParams)
+        body.addView(list)
+    }
+
+    /** Name and %, a bar, then "correct / answers": the same for a subject and its sub-subjects. */
+    private func addScoreRows(body: ALinearLayout, title: String, percent: Int, correct: Int, total: Int, titleSize: Float) {
         let row = ALinearLayout()
         row.orientation = ALinearLayout.HORIZONTAL
         row.gravity = AGravity.CENTER_VERTICAL
         let titleText = ATextView()
         titleText.text = title
-        titleText.textSize = 16
+        // A Latin name ("Java") starts at the screen's start side in Hebrew too, away from the percentage.
+        titleText.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
+        titleText.textSize = titleSize
         titleText.setTypeface(titleText.typeface, ATypeface.BOLD)
         titleText.setTextColor(AColor.parseColor("#24353D"))
         row.addView(titleText, ALinearLayout.LayoutParams(0, AViewGroup.LayoutParams.WRAP_CONTENT, 1))
         let accuracyText = ATextView()
-        accuracyText.text = getString(R.string.minik_swish_progress_accuracy_format, bucket.accuracyPercent)
-        accuracyText.textSize = 15
+        accuracyText.text = getString(R.string.minik_swish_progress_accuracy_format, percent)
+        accuracyText.textSize = titleSize - 1
         accuracyText.setTypeface(accuracyText.typeface, ATypeface.BOLD)
         accuracyText.setTextColor(AColor.parseColor("#0B8B78"))
         row.addView(accuracyText)
         body.addView(row)
         let bar = AProgressBar(nil, android.R.attr.progressBarStyleHorizontal)
         bar.max = 100
-        bar.progress = bucket.accuracyPercent
+        bar.progress = percent
         bar.progressTintList = AColorStateList.valueOf(AColor.parseColor("#0B8B78"))
         bar.progressBackgroundTintList = AColorStateList.valueOf(AColor.parseColor("#DCE9E6"))
         let barParams = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, dp(value: 8))
         barParams.topMargin = dp(value: 8)
         body.addView(bar, barParams)
         let countsText = ATextView()
-        countsText.text = getString(R.string.minik_swish_progress_correct_format, bucket.correct) +
-            " / " + getString(R.string.minik_swish_progress_answers_format, bucket.total)
+        countsText.text = getString(R.string.minik_swish_progress_correct_format, correct) +
+            " / " + getString(R.string.minik_swish_progress_answers_format, total)
         countsText.textSize = 11
         countsText.setTextColor(AColor.parseColor("#68777D"))
         countsText.setPadding(0, dp(value: 5), 0, 0)
         body.addView(countsText)
-        return card
     }
 
     private func historyCard(
@@ -445,81 +544,68 @@ final class TripleShotProgressFragment: AFragment {
         parent.addView(section)
     }
 
-    private func addTrendRows(
+    private func addCaption(parent: ALinearLayout, caption: String) {
+        let captionText = ATextView()
+        captionText.text = caption
+        captionText.textSize = 12
+        captionText.setTextColor(AColor.parseColor("#5F6F76"))
+        captionText.setPadding(dp(value: 3), 0, dp(value: 3), dp(value: 6))
+        parent.addView(captionText)
+    }
+
+    /**
+     * The weekly or monthly graph ([ProgressTrend], drawn by [ProgressTrendChart]) on a card the width of the
+     * screen, or the "not enough answers yet" text.
+     */
+    private func addTrendChart(
         parent: ALinearLayout,
-        groups: [(first: String, second: TripleShotFirebaseRepository.KnowledgeBucket)],
-        maxRows: Int
+        answers: [ProgressAnswer],
+        period: ProgressTrend.Period
     ) {
-        if groups.isEmpty {
+        let utc = ATimeZone.getTimeZone("UTC")
+        let points = ProgressTrend.points(answers: answers, period: period, nowMs: ASystem.currentTimeMillis(), zone: utc)
+        if points.isEmpty {
             addEmptyText(parent: parent, textValue: getString(R.string.minik_swish_progress_no_data))
             return
         }
-        // `groups.takeLast(maxRows)`
-        for (label, bucket) in groups.suffix(maxRows) {
-            let row = ALinearLayout()
-            row.orientation = ALinearLayout.HORIZONTAL
-            row.gravity = AGravity.CENTER_VERTICAL
-            row.setPadding(dp(value: 4), dp(value: 5), dp(value: 4), dp(value: 5))
-            let labelText = ATextView()
-            labelText.text = label
-            labelText.textSize = 11
-            labelText.setTextColor(AColor.parseColor("#607179"))
-            row.addView(labelText, ALinearLayout.LayoutParams(dp(value: 66), AViewGroup.LayoutParams.WRAP_CONTENT))
-            let bar = AProgressBar(nil, android.R.attr.progressBarStyleHorizontal)
-            bar.max = 100
-            bar.progress = bucket.accuracyPercent
-            bar.progressTintList = AColorStateList.valueOf(AColor.parseColor("#7042B8"))
-            bar.progressBackgroundTintList = AColorStateList.valueOf(AColor.parseColor("#E9E4F1"))
-            let barParams = ALinearLayout.LayoutParams(0, dp(value: 9), 1)
-            barParams.marginEnd = dp(value: 9)
-            row.addView(bar, barParams)
-            let valueText = ATextView()
-            valueText.text = "\(bucket.accuracyPercent)%  (\(bucket.total))"
-            valueText.textSize = 11
-            valueText.setTypeface(valueText.typeface, ATypeface.BOLD)
-            valueText.setTextColor(AColor.parseColor("#3B4C54"))
-            valueText.gravity = AGravity.END
-            row.addView(valueText, ALinearLayout.LayoutParams(dp(value: 72), AViewGroup.LayoutParams.WRAP_CONTENT))
-            parent.addView(row)
+        let locale = resources.configuration.locales[0]
+        let rtl = rtlUi()
+        let format = ASimpleDateFormat(period == ProgressTrend.Period.WEEK ? "d MMM" : "LLL", locale)
+        format.timeZone = utc
+        let yearFormat = ASimpleDateFormat("LLL yyyy", locale)
+        yearFormat.timeZone = utc
+        func calendarOf(_ ms: Int64) -> ACalendar {
+            let calendar = ACalendar.getInstance(utc)
+            calendar.timeInMillis = ms
+            return calendar
         }
-    }
-
-    /// Groups the attempts by UTC week or month label, oldest group first (private in Kotlin).
-    func groupAttempts(
-        attempts: [TripleShotFirebaseRepository.KnowledgeAttemptRecord],
-        weekly: Bool
-    ) -> [(first: String, second: TripleShotFirebaseRepository.KnowledgeBucket)] {
-        let tz = ATimeZone.getTimeZone("UTC")
-        // `linkedMapOf<String, MutableList<KnowledgeAttemptRecord>>()`: insertion-ordered.
-        var grouped = KLinkedMap<String, [TripleShotFirebaseRepository.KnowledgeAttemptRecord]>()
-        for attempt in attempts.filter({ $0.answeredAt > 0 }).kSortedBy({ $0.answeredAt }) {
-            let key = weekly ? weekKey(ms: attempt.answeredAt, tz: tz) : monthKey(ms: attempt.answeredAt, tz: tz)
-            // `grouped.getOrPut(key) { mutableListOf() }.add(attempt)`: a new key goes to the end, an existing one stays.
-            grouped[key, default: []].append(attempt)
+        // `points.map { YEAR }.distinct().size > 1`
+        let manyYears = Set(points.map { calendarOf($0.startMs).get(ACalendar.YEAR) }).count > 1
+        let labels: [String] = points.map { (point) -> String in
+            let january = calendarOf(point.startMs).get(ACalendar.MONTH) == ACalendar.JANUARY
+            if period == ProgressTrend.Period.MONTH && manyYears && january {
+                return yearFormat.format(ADate(point.startMs))
+            }
+            return format.format(ADate(point.startMs))
         }
-        return grouped.map { entry in
-            (first: entry.key, second: TripleShotFirebaseRepository.KnowledgeBucket(
-                total: entry.value.count,
-                correct: entry.value.filter { $0.correct }.count
-            ))
-        }
-    }
-
-    /// `"W%02d/%02d"` of WEEK_OF_YEAR (Monday first, 4 minimal days: the ISO week) and the CALENDAR year % 100
-    /// (spec 8.6: kept as on Android; private in Kotlin).
-    func weekKey(ms: Int64, tz: ATimeZone) -> String {
-        let cal = ACalendar.getInstance(tz, ALocale.US)
-        cal.timeInMillis = ms
-        cal.firstDayOfWeek = ACalendar.MONDAY
-        cal.minimalDaysInFirstWeek = 4
-        return AFormat.format(ALocale.US, "W%02d/%02d", cal.get(ACalendar.WEEK_OF_YEAR), cal.get(ACalendar.YEAR) % 100)
-    }
-
-    /// `SimpleDateFormat("MM/yy", Locale.US)` in `tz` (private in Kotlin).
-    func monthKey(ms: Int64, tz: ATimeZone) -> String {
-        let format = ASimpleDateFormat("MM/yy", ALocale.US)
-        format.timeZone = tz
-        return format.format(ADate(ms))
+        let chart = ProgressTrendChart()
+        chart.columns = points.enumerated().map { (i, point) in ProgressTrendChart.Column(labels[i], point) }
+        // Hebrew dates read right to left (the day on the right), in a graph whose time runs left to right.
+        chart.rightToLeftLabels = rtl
+        chart.contentDescription = points.enumerated().map { (i, point) -> String in
+            if let it = point.percent {
+                return getString(R.string.minik_swish_progress_trend_point, labels[i], it, point.total)
+            }
+            return getString(R.string.minik_swish_progress_trend_empty_point, labels[i])
+        }.joined(separator: "; ")
+        let card = ACardView()
+        card.radius = dp(value: 18).toFloat()
+        card.cardElevation = 0
+        card.setCardBackgroundColor(AColor.parseColor("#F5FFFFFF"))
+        let chartParams = AFrameLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+        chartParams.setMargins(dp(value: 6), dp(value: 8), dp(value: 10), dp(value: 6))
+        card.addView(chart, chartParams)
+        parent.addView(card, matchWrap(top: 2))
     }
 
     /// Sums totals and corrects (private in Kotlin).

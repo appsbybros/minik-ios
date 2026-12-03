@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of game/TeamOffBallRules.kt (Android fea74ed, new in 90221c6; 4b59d71, bf28bdf, bfd07e6), statement by
-// statement.
+// Port of game/TeamOffBallRules.kt (Android 6b21d6b, new in 90221c6; 4b59d71, bf28bdf, bfd07e6; d01feaf: the size
+// rating instead of the old height rating), statement by statement.
 // Kotlin `object`s are Swift enums with static members; the Kotlin parameter names are the labels (DESIGN 2.1), and
 // every function also has its Kotlin positional call form. `enum class` = `String, KotlinEnum` enums (`Spot`'s
 // constructor value is a computed property), `data class Guard` is a struct, `FloatArray` is `[Float]`, `Set<Move>`
@@ -56,7 +56,7 @@ enum TeamOffBallRules {
     /** Every style move keeps at least this weight, so even a pure inside player sometimes pops out. */
     static let STYLE_BASE: Float = 0.15
 
-    /** The guard of the player who decides: his height and quickness change the match-up. */
+    /** The guard of the player who decides: his size (BasketballRatings.sizeRating) and quickness change the match-up. */
     struct Guard: Hashable {
         var height: Int
         var agility: Int
@@ -83,7 +83,7 @@ enum TeamOffBallRules {
         let three: Float = skill01(rating: r.threePoint.toFloat()) + (r.threePoint.toFloat() - mean) / 25
         let mid: Float = skill01(rating: r.midRange.toFloat()) + (r.midRange.toFloat() - mean) / 25
         let insidePart: Float = r.inside.toFloat() * 0.6
-        let heightPart: Float = r.height.toFloat() * 0.2
+        let heightPart: Float = r.sizeRating.toFloat() * 0.2
         let strengthPart: Float = r.strength.toFloat() * 0.2
         let insidePower: Float = insidePart + heightPart + strengthPart
         var inside: Float = skill01(rating: insidePower) + (r.inside.toFloat() - mean) / 25
@@ -94,7 +94,7 @@ enum TeamOffBallRules {
         var vCut: Float = skill01(rating: quickness) * 0.8
         if let g = g {
             // Taller than the guard: post him up. Quicker than the guard: fake him out.
-            inside += ((r.height - g.height).toFloat() / 15).coerceIn(-0.6, 1) * 0.35
+            inside += ((r.sizeRating - g.height).toFloat() / 15).coerceIn(-0.6, 1) * 0.35
             vCut += ((r.agility - g.agility).toFloat() / 20).coerceIn(-0.5, 0.5) * 0.3
         }
         return [vCut, three, mid, inside].map { STYLE_BASE + $0.coerceAtLeast(0) * $0.coerceAtLeast(0) }

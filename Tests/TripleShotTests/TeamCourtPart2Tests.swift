@@ -34,6 +34,14 @@ import UIKit
 // for bit with the old tables); they are marked "fea74ed". The off-ball rule of 2026-12-02 (TeamOffBallRules)
 // replaced maybePlanOffBallAction, and a run faces the nearest of the four views as the camera sees it
 // (game/SpriteFacing, with the 14-degree hysteresis).
+//
+// Android 6b21d6b: real heights (the scores weigh BasketballRatings.sizeRating), the owner's new ratings (Maya: ball
+// handling 92, mid-range 85, jumping 85; Flare's passing proxy), a contest that counts the defender's reach against the
+// shooter's release (BlockRules.jumpShotContestSize), jumps as high and as long as the Jumping rating lets a player go
+// (PlayerBody, TeamShotPlanner.airMsForHeight; Gaya and Comet no longer have their own 760 ms) and Coach 67's roll
+// chance (Jumping 75). The values marked "6b21d6b" were printed by a JVM harness over the 6b21d6b Kotlin (the
+// functions copied verbatim with the 6b21d6b model and game files); the same harness over the fea74ed Kotlin gave the
+// previous values.
 
 private typealias Court = TripleShotTeamCourtView
 private typealias CourtActor = TripleShotTeamCourtView.Actor
@@ -138,11 +146,11 @@ final class TeamCourtPart2Tests: XCTestCase {
         let court = makeCourt([MAYA, "nova", "coach_67"], ["zephyr", "flare", "kyra"])
         let expected: [(String, UInt32, UInt32, UInt32, UInt32)] = [
             // id, passingSkillProxy, interceptionChance, collisionHalfWidthDp, collisionHalfDepthDp
-            ("H0", 0x3f60b780, 0x3f41a9fc, 0x42320000, 0x41f00000),  // Maya 0.8778 / 0.7565 / 44.5 / 30
+            ("H0", 0x3f65a1ca, 0x3f41a9fc, 0x42320000, 0x41f00000),  // Maya 0.89699996 (6b21d6b) / 0.7565 / 44.5 / 30
             ("H1", 0x3f63bcd4, 0x3f59ba5f, 0x42320000, 0x41f00000),  // nova 0.88960004 / 0.85050005
             ("H2", 0x3f221965, 0x3f18d4fd, 0x422c0000, 0x41e80000),  // coach_67 0.6332 / 0.59699994 / 43 / 29
             ("O0", 0x3f5ba5e4, 0x3f5e3540, 0x42340000, 0x41f00000),  // zephyr 0.85800004 / 0.86800003 / 45
-            ("O1", 0x3f5e1b08, 0x3f47ceda, 0x42440000, 0x41f00000),  // flare 0.86759996 / 0.78050005 / 49
+            ("O1", 0x3f5930bd, 0x3f47ceda, 0x42440000, 0x41f00000),  // flare 0.84839994 (6b21d6b) / 0.78050005 / 49
             ("O2", 0x3f5ba5e4, 0x3f5e3540, 0x42340000, 0x41f00000),  // kyra
         ]
         for (id, pass, intercept, halfW, halfD) in expected {
@@ -152,14 +160,15 @@ final class TeamCourtPart2Tests: XCTestCase {
             assertBits(court.collisionHalfWidthDp(actor: a), halfW, "collisionHalfWidthDp \(id)")
             assertBits(court.collisionHalfDepthDp(actor: a), halfD, "collisionHalfDepthDp \(id)")
         }
-        assertBits(court.driveAdvantage(attacker: actor(court, "H0"), defender: actor(court, "H0")), 0x3de83e48,
-                   "drive Maya vs Maya (0.11340004)")
-        assertBits(court.driveAdvantage(attacker: actor(court, "H1"), defender: actor(court, "H2")), 0x3dade00a,
-                   "drive nova vs coach_67")
-        assertBits(court.driveAdvantage(attacker: actor(court, "H2"), defender: actor(court, "H1")), 0xbe0dd2f6,
-                   "drive coach_67 vs nova")
-        assertBits(court.driveAdvantage(attacker: actor(court, "O1"), defender: actor(court, "O0")), 0x3d56a148,
-                   "drive flare vs zephyr")
+        // 6b21d6b: the defender's size is the sizeRating of his real height.
+        assertBits(court.driveAdvantage(attacker: actor(court, "H0"), defender: actor(court, "H0")), 0x3dec56e1,
+                   "drive Maya vs Maya (0.11540008, 6b21d6b)")
+        assertBits(court.driveAdvantage(attacker: actor(court, "H1"), defender: actor(court, "H2")), 0x3dbc360a,
+                   "drive nova vs coach_67 (0.09189995, 6b21d6b)")
+        assertBits(court.driveAdvantage(attacker: actor(court, "H2"), defender: actor(court, "H1")), 0xbdfced9a,
+                   "drive coach_67 vs nova (-0.12350006, 6b21d6b)")
+        assertBits(court.driveAdvantage(attacker: actor(court, "O1"), defender: actor(court, "O0")), 0x3d336785,
+                   "drive flare vs zephyr (0.0437999, 6b21d6b)")
         assertBits(court.driveAdvantage(attacker: actor(court, "H0"), defender: nil), 0x3eb33333, "drive without defender")
         XCTAssertTrue(court.isHumanOwned(actor: actor(court, "H0")))
         XCTAssertFalse(court.isHumanOwned(actor: actor(court, "H1")))
@@ -171,20 +180,21 @@ final class TeamCourtPart2Tests: XCTestCase {
         let h0 = actor(court, "H0")
         assertBits(court.distance(a: h0, b: actor(court, "O0")), 0x42c80000, "distance 100")
         assertBits(court.distanceToHoop(a: h0), 0x43480000, "distanceToHoop 200")
-        assertBits(court.contest01(shooter: h0), 0x3f2416ce, "contest01 (0.640973)")
+        // 6b21d6b: two Mayas, so the defender's hand gets to the release like the shooter's (BlockRules reach), x 1.0063.
+        assertBits(court.contest01(shooter: h0), 0x3f251efe, "contest01 (0.64500415, 6b21d6b)")
         // fea74ed: 6.8 m straight out, 2.0 m past the painted line (4.80 m): a three with 1.5 m * 7 heave points.
-        assertBits(court.aiShotQuality(actor: h0), 0x3f1aea46, "aiShotQuality contested (0.6051372, fea74ed)")
+        assertBits(court.aiShotQuality(actor: h0), 0x3f1aa2f1, "aiShotQuality contested (0.6040488, 6b21d6b)")
         place(court, "O0", 1300, 300)
         assertBits(court.contest01(shooter: h0), 0x00000000, "contest01 open")
         assertBits(court.aiShotQuality(actor: h0), 0x3f47381d, "aiShotQuality open (0.7782, fea74ed)")
         place(court, "H0", 834, 404)
-        assertBits(court.aiShotQuality(actor: h0), 0x3f67e281, "aiShotQuality 3.4 m: mid-range (0.9057999)")
+        assertBits(court.aiShotQuality(actor: h0), 0x3f6adab9, "aiShotQuality 3.4 m: mid-range (0.91739994, 6b21d6b)")
         place(court, "H0", 834, 704)
         assertBits(court.aiShotQuality(actor: h0), 0x3e9ab9f4, "aiShotQuality 13.6 m: a heave (0.30219996, fea74ed)")
 
         place(court, "H0", 834, 600); place(court, "H1", 600, 450); place(court, "O0", 700, 540); place(court, "O1", 1300, 800)
-        assertBits(court.passLaneSafety(from: h0, to: actor(court, "H1")), 0x3e21cbcd, "passLaneSafety")
-        assertBits(court.aiPassScore(from: h0, to: actor(court, "H1")), 0x3ed31ab9, "aiPassScore (0.41231325, fea74ed)")
+        assertBits(court.passLaneSafety(from: h0, to: actor(court, "H1")), 0x3e2555c5, "passLaneSafety (0.16146, 6b21d6b)")
+        assertBits(court.aiPassScore(from: h0, to: actor(court, "H1")), 0x3ed35d93, "aiPassScore (0.4128233, 6b21d6b)")
         assertBits(court.distancePointToSegment(p: APointF(700, 540), a: APointF(834, 600), b: APointF(600, 450)),
                    0x41ae6b9f, "distancePointToSegment")
         assertBits(court.distancePointToSegment(p: APointF(10, 10), a: APointF(3, 4), b: APointF(3.01, 4)),
@@ -409,7 +419,7 @@ final class TeamCourtPart2Tests: XCTestCase {
 
     func testHelpDefenderScoreUsesTheKotlinParseOfTheIfElse() {
         // Kotlin: `assignmentThreat * if (stat) 54f else 44f - distance * 0.035f` multiplies the threat by
-        // (44 - distance * 0.035): H2 wins (fea74ed: 23.032654 against H1's 17.09785).
+        // (44 - distance * 0.035): H2 wins (6b21d6b: about 22.61 against H1's 16.60).
         let court = makeCourt([MAYA, MAYA, MAYA], [MAYA, MAYA, MAYA])
         court.possession = .OPPONENT
         actor(court, "O0").hasBall = true
@@ -419,8 +429,8 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.defensiveAssignments["H1"] = "O1"
         court.defensiveAssignments["H2"] = "O2"
         // fea74ed: both 5.94 m out, inside the painted line on either side (6.04 m left, 6.57 m right): mid-range.
-        assertBits(court.aiShotQuality(actor: actor(court, "O1")), 0x3f67e281, "threat O1 (0.9057999, fea74ed)")
-        assertBits(court.aiShotQuality(actor: actor(court, "O2")), 0x3f67e281, "threat O2 (0.9057999, f5bc7f9)")
+        assertBits(court.aiShotQuality(actor: actor(court, "O1")), 0x3f6adab9, "threat O1 (0.91739994, 6b21d6b)")
+        assertBits(court.aiShotQuality(actor: actor(court, "O2")), 0x3f6adab9, "threat O2 (0.91739994, 6b21d6b)")
         let helper = court.chooseHelpDefender(assignments: court.assignmentActors(), handler: actor(court, "O0"),
                                               now: court.gameTime())
         XCTAssertEqual(helper, "H2")
@@ -646,7 +656,8 @@ final class TeamCourtPart2Tests: XCTestCase {
     /// holds 650 ms and a `screenChance(defense)` draw decides the screen: a success freezes the defender for
     /// 1100 + nextInt(501) ms (and may switch assignments), a failure frees nobody. The handler then takes the roll
     /// draw; a roll cuts 650 ms later on the game clock. Expected draws were computed on the JVM with the 6c38131
-    /// BasketballMoves and roster (woman_dark defense 66 -> chance 0.884; coach_67 roll probability 0.58174):
+    /// BasketballMoves and roster (woman_dark defense 66 -> chance 0.884; coach_67 roll probability 0.58174, 0.582964
+    /// with the 6b21d6b Jumping 75: the same outcomes, the roll draws are 0.911 / 0.514 / 0.476):
     /// seed 2 = success, freeze 117, no roll; seed 6 = success, freeze 260, roll; seed 10 = failed screen, roll.
     func testScreenPlantsForTheFullDelayThenDrawsTheScreenAndTheRoll() {
         // seed, screen succeeded, freeze draw, roll cut started, cutUntil - t0 after the delayed cut, the roll goes
@@ -712,12 +723,16 @@ final class TeamCourtPart2Tests: XCTestCase {
     func testJumpHeightsDurationsAndDefensiveReset() {
         // f5bc7f9 (82eb337): the height follows one gravity for the air time (g * T^2 / 8 at the top), in metres
         // (liftM); jumpPx is the old 2D height of the same lift (liftM / 0.012 m per dp). Boost no longer changes it.
-        // (liftM at 325 / 100 / 200 ms of a 650 ms jump, then jumpPx at each for densities 1, 2, 3), f5bc7f9.
-        let lifts: [UInt32] = [0x3f047ef9, 0x3e89fbe7, 0x3ee1cac0]   // 0.51756245 / 0.2695 / 0.44099998 m
+        // 6b21d6b (PlayerBody): a jump goes as high as the Jumping rating lets the player go, 0.75 of it for a hop, and
+        // lasts as long as that height takes under the same gravity (TeamShotPlanner.airMsForHeight): Maya (Jumping 85)
+        // 829 ms, her hop 718 ms, Gaya's hop (kyra, 95) 818 ms, Comet (zephyr, 95) 945 ms; the old 650 / 560 ms and
+        // the 760 ms of Gaya and Comet are gone. (liftM at 325 / 100 / 200 ms of Maya's 829 ms jump, then jumpPx at
+        // each for densities 1, 2, 3), 6b21d6b.
+        let lifts: [UInt32] = [0x3f4d7881, 0x3eb6e43a, 0x3f1dcdb3]   // 0.80262 / 0.35720998 / 0.61642 m
         let golden: [Int: [UInt32]] = [
-            1: [0x422c8554, 0x41b3aaaa, 0x42130000],
-            2: [0x42ac8554, 0x4233aaaa, 0x42930000],
-            3: [0x430163ff, 0x4286c000, 0x42dc8000],
+            1: [0x4285c51f, 0x41ee23d6, 0x424d792c],
+            2: [0x4305c51f, 0x426e23d6, 0x42cd792c],
+            3: [0x4348a7ae, 0x42b29ae0, 0x431a1ae1],
         ]
         guard let g = golden[Int(density)] else {
             XCTFail("no golden for density \(density)")
@@ -728,19 +743,19 @@ final class TeamCourtPart2Tests: XCTestCase {
         let h0 = actor(court, "H0")
         court.beginActorJump(actor: h0, contested: true)
         XCTAssertEqual(h0.jumpStarted, now)
-        XCTAssertEqual(h0.jumpUntil - h0.jumpStarted, 650)
-        XCTAssertEqual(h0.jumpAirMs, 650)
+        XCTAssertEqual(h0.jumpUntil - h0.jumpStarted, 829)
+        XCTAssertEqual(h0.jumpAirMs, 829)
         XCTAssertEqual(h0.jumpPx, 0, "the height comes from updateJump")
         let o1 = actor(court, "O1")
         court.beginActorJump(actor: o1, contested: false)
-        XCTAssertEqual(o1.jumpUntil - o1.jumpStarted, 560)
+        XCTAssertEqual(o1.jumpUntil - o1.jumpStarted, 718)
         court.beginActorJump(actor: actor(court, "H1"), contested: false)
-        XCTAssertEqual(actor(court, "H1").jumpUntil - actor(court, "H1").jumpStarted, 760, "kyra")
+        XCTAssertEqual(actor(court, "H1").jumpUntil - actor(court, "H1").jumpStarted, 818, "kyra")
         court.beginActorJump(actor: actor(court, "O0"), contested: true)
-        XCTAssertEqual(actor(court, "O0").jumpUntil - actor(court, "O0").jumpStarted, 760, "zephyr")
+        XCTAssertEqual(actor(court, "O0").jumpUntil - actor(court, "O0").jumpStarted, 945, "zephyr")
         court.updateJump(actor: h0, now: h0.jumpStarted + 325)
-        assertBits(h0.liftM, lifts[0], "top of the jump (liftM)")
-        assertBits(h0.jumpPx, g[0], "top of the jump (jumpPx)")
+        assertBits(h0.liftM, lifts[0], "at 325 ms (liftM)")
+        assertBits(h0.jumpPx, g[0], "at 325 ms (jumpPx)")
         court.updateJump(actor: h0, now: h0.jumpStarted + 100)
         assertBits(h0.liftM, lifts[1], "at 100 ms (liftM)")
         assertBits(h0.jumpPx, g[1], "at 100 ms (jumpPx)")
@@ -756,8 +771,8 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.beginDefensiveJump(actor: o1, motion: .BLOCK)
         XCTAssertEqual(o1.motion, Motion.BLOCK)
         XCTAssertEqual(o1.actionLockUntil, o1.jumpUntil)
-        XCTAssertEqual(o1.jumpUntil - o1.jumpStarted, 650)
-        AndroidKitTestLoop.advance(millis: 669)
+        XCTAssertEqual(o1.jumpUntil - o1.jumpStarted, 829)
+        AndroidKitTestLoop.advance(millis: 848)
         XCTAssertEqual(o1.motion, Motion.BLOCK)
         AndroidKitTestLoop.advance(millis: 1)
         XCTAssertEqual(o1.motion, Motion.IDLE)
@@ -958,7 +973,7 @@ final class TeamCourtPart2Tests: XCTestCase {
             let guardRatings = (court.primaryDefenderFor(offense: h1) ?? court.nearestDefender(actor: h1, maxSource: 1000))!
                 .profile.ratings
             let shares = TeamOffBallRules.shares(r: h1.profile.ratings,
-                                                 guard: TeamOffBallRules.Guard(height: guardRatings.height,
+                                                 guard: TeamOffBallRules.Guard(height: guardRatings.sizeRating,
                                                                                agility: guardRatings.agility),
                                                  canScreen: true, handlerPressured: pressured, excluded: [],
                                                  threeOnThree: true)
@@ -1107,7 +1122,7 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertEqual(Court.SOURCE_PLAY_MIN_X, 309)
         XCTAssertEqual(Court.SOURCE_PLAY_MAX_Y, 805)
         XCTAssertEqual(Court.TEAM_FRAME_MS, 32)
-        XCTAssertEqual(Court.TEAM_DRIBBLE_PERIOD_MS, 740)
+        // 6b21d6b: TEAM_DRIBBLE_PERIOD_MS is gone (the bounce follows the running speed, game/DribbleClock).
         XCTAssertEqual(Court.STEAL_TRANSFER_DELAY_MS, 150)
         // fea74ed: the team courts are the catalog's (TEAM_FULL_COURT_STYLE_IDS and NEON_FALLS_GEOMETRY are gone).
         XCTAssertEqual(Court.FULL_COURT_STYLE_ID, "sunset_pulse")
@@ -1127,7 +1142,7 @@ final class TeamCourtPart2Tests: XCTestCase {
         // 69f01a4 (ALLEY_OOP_MIN_MS / ALLEY_OOP_MAX_MS and SOURCE_BALL_GRAVITY are gone)
         XCTAssertEqual(Court.KNOCKED_BALL_POP_MPS, 1.2)
         XCTAssertEqual(Court.REBOUND_SEED_SALT, 0x5EB0D0)
-        XCTAssertEqual(Court.REBOUND_JUMP_MS, 650)
+        // 6b21d6b: REBOUND_JUMP_MS is gone (a jump lasts as long as the Jumping rating's height takes: jumpAirMs).
         // fea74ed (game/PlayerSize): the drawn body is 10 % bigger.
         XCTAssertEqual(Court.BODY_HEIGHT_M, 1.85 * PlayerSize.WORLD_SCALE)
         XCTAssertEqual(Court.BODY_HALF_WIDTH_M, 0.30 * PlayerSize.WORLD_SCALE)

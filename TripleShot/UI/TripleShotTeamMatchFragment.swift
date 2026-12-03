@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of `ui/TripleShotTeamMatchFragment.kt` (Android fea74ed), statement by statement (spec 17-teamfrag).
+// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 6b21d6b), statement by statement (spec 17-teamfrag).
+// 6b21d6b (d44b16d, cbbbcf9): the pause and help windows say "Exit game" ("יציאה מהמשחק") instead of an X beside
+// Resume (TripleShotControls gives that button its red face, room beside its words and centred letters); a name in a
+// sentence is isolated in both languages (`bidiSafeName` = model/PlayerNameText.isolate), the league score lines too.
 // fea74ed (fa940d5): after a basket the next possession (and its question) waits at least 720 ms and until the net of
 // the basket has finished moving (`court.netSettleRemainingMs()`, game/NetReaction).
 // 2ba5512 additions (whole questions, owner 2026-12-02): the possession question and its answers are shown whole
@@ -459,7 +462,8 @@ final class TripleShotTeamMatchFragment: AFragment {
             .setTitle(help ? (isRtlLocale() ? "איך משחקים" : "How to play") : (isRtlLocale() ? "המשחק מושהה" : "Game paused"))
             .setMessage(help ? getString(R.string.minik_swish_team_intro_how_to) : isRtlLocale() ? "המשחק והשעון מחכים לכם." : "The game and clock are waiting for you.")
             .setPositiveButton(isRtlLocale() ? "ממשיכים" : "Resume", nil)
-            .setNegativeButton(isRtlLocale() ? "יציאה" : "Exit") { [weak self] _, _ in self?.leaveToHome() }.create()
+            // A labelled button, not an X beside Resume (2026-12-03: an X in the button row read as "close the window").
+            .setNegativeButton(isRtlLocale() ? "יציאה מהמשחק" : "Exit game") { [weak self] _, _ in self?.leaveToHome() }.create()
         dialog.setOnDismissListener { [weak self] _ in
             guard let self = self else { return }
             if self.questionCard.visibility == AView.VISIBLE { self.questionShownAt += ASystemClock.elapsedRealtime() - pauseStarted }
@@ -1554,12 +1558,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         return getString(res)
     }
 
+    /** A name inside a sentence, in both languages ([PlayerNameText]). */
     private func bidiSafeName(raw: String) -> String {
-        let language = (AConfigurationCompat.getLocales(resources.configuration)[0] ?? ALocale.getDefault()).language
-        let rtl = language == "he" || language == "iw" || language == "ar"
-        // `raw.any { it in 'A'..'Z' || it in 'a'..'z' }` over UTF-16 chars.
-        let latin = raw.utf16.contains { ($0 >= 0x41 && $0 <= 0x5A) || ($0 >= 0x61 && $0 <= 0x7A) }
-        return rtl && latin ? "\u{2066}\(raw)\u{2069}" : raw
+        return PlayerNameText.isolate(name: raw)
     }
 
     // MARK: - Start of play, loading cover and shot release cards (TM:1495-1682)
@@ -2030,7 +2031,7 @@ final class TripleShotTeamMatchFragment: AFragment {
     private func updateScore() {
         let c = config
         if let c = c, !c.leagueSeasonId.isEmpty {
-            scoreText.text = "\(c.teamName)  \(humanScore)\n\(c.opponentTeamName)  \(opponentScore)"
+            scoreText.text = "\(bidiSafeName(raw: c.teamName))  \(humanScore)\n\(bidiSafeName(raw: c.opponentTeamName))  \(opponentScore)"
         } else {
             scoreText.text = getString(R.string.minik_swish_team_score_format, humanScore, opponentScore)
         }

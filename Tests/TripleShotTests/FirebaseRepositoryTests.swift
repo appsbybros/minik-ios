@@ -640,6 +640,19 @@ final class FirebaseRepositoryTests: XCTestCase {
         XCTAssertEqual(dashboard.attempts[1], TripleShotFirebaseRepository.KnowledgeAttemptRecord(id: "-A09", answeredAt: 400))
         XCTAssertEqual(dashboard.attempts[19], TripleShotFirebaseRepository.KnowledgeAttemptRecord(id: "-A21", answeredAt: 100))
 
+        // Android 6b21d6b (8ff9833): every saved answer, briefly, in the snapshot's order (no limit, no sorting); wrong
+        // JSON types read as the defaults.
+        XCTAssertEqual(dashboard.answers.count, 25)
+        XCTAssertEqual(dashboard.answers.map { $0.answeredAtMs }, (1...25).map { Int64(($0 % 5) * 100) })
+        XCTAssertEqual(dashboard.answers[3].answeredAtMs, 400)
+        XCTAssertTrue(dashboard.answers[3].correct)
+        XCTAssertEqual(dashboard.answers[3].category, "MATH")
+        XCTAssertEqual(dashboard.answers[3].questionId, "q4")
+        XCTAssertFalse(dashboard.answers[8].correct)
+        XCTAssertEqual(dashboard.answers[8].category, "")
+        XCTAssertEqual(dashboard.answers[8].questionId, "")
+        XCTAssertEqual(dashboard.answers.filter { $0.correct }.count, 1)
+
         let empty = repository.knowledgeDashboard(userSnap: ADataSnapshot(key: "u1", value: nil), attemptLimit: 250)
         XCTAssertEqual(empty, TripleShotFirebaseRepository.KnowledgeDashboard())
     }

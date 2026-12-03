@@ -3,8 +3,8 @@ import Metal
 import QuartzCore
 import UIKit
 
-// Port of view/TripleShotGpuWorldView.kt (Android fea74ed; 58296b9: the name labels sit PlayerSize.scaledM(2.65) above
-// the feet), statement by statement (spec 06 sections 3.5, 4.1-4.4, 4.11, 8 and 9.3): TripleShotSpriteRegion, TripleShotPreparedTexture, TripleShotGpuWorldView and
+// Port of view/TripleShotGpuWorldView.kt (Android 6b21d6b; 58296b9: the name labels sit PlayerSize.scaledM(2.65) above
+// the feet; d01feaf: that height follows the character's real height, PlayerSize.characterScale), statement by statement (spec 06 sections 3.5, 4.1-4.4, 4.11, 8 and 9.3): TripleShotSpriteRegion, TripleShotPreparedTexture, TripleShotGpuWorldView and
 // TripleShotWorldHostView. The texture work of `decode` / `prepareActor` lives in TripleShotTextureFactory.swift.
 // Matches Android 69f01a4: bd01803 added the host view's read-only `gameplayScreenBounds()` (TripleShotGameplayBounds
 // of the last framed scene, in px), which the tutorial panel placement reads; a3f8ec2 added the ball sounds of the host
@@ -296,7 +296,7 @@ private final class TripleShotWorldOverlayView: AView {
         host.textPaint.textSize = AResources.density * 9
         for a in scene.actors where !a.label.isEmpty {
             host.textPaint.color = a.labelColor
-            if let p = host.gpuWorld.project(p: CourtPoint(x: a.position.x, y: a.position.y + PlayerSize.scaledM(authoredM: 2.65), z: a.position.z)) {
+            if let p = host.gpuWorld.project(p: CourtPoint(x: a.position.x, y: a.position.y + PlayerSize.scaledM(authoredM: 2.65, characterScale: PlayerSize.characterScale(characterId: a.state.characterId)), z: a.position.z)) {
                 canvas.drawText(a.label, p.first, p.second, host.textPaint)
             }
         }

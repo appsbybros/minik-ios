@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of game/RimFinishRules.kt (Android fea74ed, new in 60dbfad), statement by statement: RimFinishRules and
-// OpenShotRules.
+// Port of game/RimFinishRules.kt (Android 6b21d6b, new in 60dbfad; d01feaf: the defender's reach in metres decides the
+// contest, BlockRules), statement by statement: RimFinishRules and OpenShotRules.
 // Kotlin `object`s are Swift enums with static members; the Kotlin parameter names are the labels (DESIGN 2.1), and
 // every function also has its Kotlin positional call form.
 // Numbers: Float maths in the Kotlin operation order (long expressions are split into sequential Float statements,
@@ -29,16 +29,20 @@ enum RimFinishRules {
 
     /**
      * How much one defender bothers a finish (0 = not at all .. 1 = fully). [gapM]: defender to finisher;
-     * [defenderToRimM]/[finisherToRimM]: each to the middle of the rim; [blocking]/[height]: the defender's ratings;
-     * [finisherHeight]: the finisher's height rating.
+     * [defenderToRimM]/[finisherToRimM]: each to the middle of the rim; [blocking]: the defender's rating. How high the
+     * defender's hand gets against where the finisher lets the ball go (both in real metres, from height and jumping,
+     * BlockRules) decides how much a defender in the way can do (owner, 2026-12-03): a short, low-jumping defender
+     * hardly bothers a tall, high-jumping finisher.
      */
     static func defenderContest01(
         gapM: Float,
         defenderToRimM: Float,
         finisherToRimM: Float,
         blocking: Int,
-        height: Int,
-        finisherHeight: Int
+        defenderHeightM: Float,
+        defenderJumping: Int,
+        finisherHeightM: Float,
+        finisherJumping: Int
     ) -> Float {
         let proximity: Float = ((NO_GAP_M - gapM) / (NO_GAP_M - FULL_GAP_M)).coerceIn(0, 1)
         if proximity <= 0 { return 0 }
@@ -50,11 +54,9 @@ enum RimFinishRules {
         } else {
             position = 0.3    // beaten, trailing
         }
-        let blockingPart: Float = blocking.coerceIn(0, 100).toFloat() * 0.6
-        let heightPart: Float = height.coerceIn(0, 100).toFloat() * 0.4
-        let blocker: Float = (blockingPart + heightPart) / 100
-        let sizeEdge: Float = ((height - finisherHeight).toFloat() / 40).coerceIn(-0.25, 0.25)
-        let size: Float = (0.55 + 0.45 * blocker + sizeEdge).coerceIn(0.3, 1.2)
+        let reach = BlockRules.reach01(finisherHeightM, finisherJumping, defenderHeightM, defenderJumping,
+            BlockRules.RIM_FINISH_JUMP_SHARE)
+        let size = BlockRules.rimContestSize(reach, blocking)
         return (proximity * position * size).coerceIn(0, 1)
     }
 
@@ -78,9 +80,11 @@ enum RimFinishRules {
 
     /// Kotlin positional call forms.
     static func defenderContest01(_ gapM: Float, _ defenderToRimM: Float, _ finisherToRimM: Float, _ blocking: Int,
-                                  _ height: Int, _ finisherHeight: Int) -> Float {
+                                  _ defenderHeightM: Float, _ defenderJumping: Int, _ finisherHeightM: Float,
+                                  _ finisherJumping: Int) -> Float {
         return defenderContest01(gapM: gapM, defenderToRimM: defenderToRimM, finisherToRimM: finisherToRimM,
-                                 blocking: blocking, height: height, finisherHeight: finisherHeight)
+                                 blocking: blocking, defenderHeightM: defenderHeightM, defenderJumping: defenderJumping,
+                                 finisherHeightM: finisherHeightM, finisherJumping: finisherJumping)
     }
     static func finishing01(_ inside: Int, _ dunking: Int) -> Float {
         return finishing01(inside: inside, dunking: dunking)

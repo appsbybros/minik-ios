@@ -24,6 +24,14 @@ import XCTest
 // baskets and the four magical courts are team courts (TripleShotCourtCatalog.teamCourtIds), the painted 3-point line
 // is 4.80 m straight on at sunset_pulse (TeamShotMechanics), and dunks and layups take the contest off with
 // RimFinishRules (zero here: nobody is within 2.4 m).
+// Android 6b21d6b: real heights (BasketballRatings.heightM; the role and matchup scores weigh its 0..100 sizeRating) and
+// the owner's new ratings changed the role scores (roster 1's Flare is now the INTERIOR), Maya's mid-range (85) and
+// the matchups; a dunk needs a hand that clears the rim (game/DunkReach: Maya, 1.74 m and Jumping 85, finishes with
+// one hand); the bounce follows the dribbler's running speed (game/DribbleClock); a steal is Stealing against Ball
+// handling (StealOdds) and its reach picture stays up StealReach.POSE_MS (520 ms); the alley-oop call isolates the
+// name (PlayerNameText). Those goldens were printed by a JVM harness over the 6b21d6b Kotlin (the role, matchup,
+// zone, shot-percent, plan and dribble functions copied verbatim with the 6b21d6b model and game files); the same
+// harness over the fea74ed Kotlin reproduced every previous golden of this file.
 
 private typealias Court = TripleShotTeamCourtView
 private typealias Team = TripleShotTeamCourtView.Team
@@ -301,14 +309,15 @@ final class TeamCourtPart1Tests: XCTestCase {
     func testConfigureTwoOnTwoRolesScoresAndFormation() {
         let court = roster1()
         checkGoldens(court, [
-            ActorGolden(id: "H0", role: .POINT_GUARD, x: 834, y: 589, pg: 0x42aa2389, wing: 0x42a88a3e,
-                        interior: 0x428a7ae1, rebound: 0x3f3a1cad, threat: 0x3f3c01a4, pass: 0x3f60b780),
-            ActorGolden(id: "H1", role: .INTERIOR, x: 999, y: 424, pg: 0x4269f973, wing: 0x42858a3e,
-                        interior: 0x42ac3333, rebound: 0x3f51b08a, threat: 0x3f58793d, pass: 0x3f221965),
-            ActorGolden(id: "O0", role: .POINT_GUARD, x: 834, y: 524, pg: 0x42acae7e, wing: 0x42b00a3e,
-                        interior: 0x42ac5c29, rebound: 0x3f616f00, threat: 0x3f5eecbf, pass: 0x3f63bcd4),
-            ActorGolden(id: "O1", role: .WING, x: 1039, y: 469, pg: 0x42a70795, wing: 0x42a81eb7,
-                        interior: 0x42ad3d70, rebound: 0x3f6096bd, threat: 0x3f63f7cf, pass: 0x3f5e1b08),
+            // 6b21d6b: Flare (1.90 m) scores INTERIOR 88.74 against WING 84.28, more than the margin of 4.
+            ActorGolden(id: "H0", role: .POINT_GUARD, x: 834, y: 589, pg: 0x42ad9f3d, wing: 0x42a975c3,
+                        interior: 0x428bc28f, rebound: 0x3f3ebee0, threat: 0x3f3d70a5, pass: 0x3f65a1ca),
+            ActorGolden(id: "H1", role: .INTERIOR, x: 999, y: 424, pg: 0x426ad07d, wing: 0x428423d7,
+                        interior: 0x42a9cccd, rebound: 0x3f4fbe77, threat: 0x3f55c91c, pass: 0x3f221965),
+            ActorGolden(id: "O0", role: .POINT_GUARD, x: 834, y: 524, pg: 0x42ae0fc5, wing: 0x42b0b334,
+                        interior: 0x42a151ec, rebound: 0x3f4db22d, threat: 0x3f528f5c, pass: 0x3f63bcd4),
+            ActorGolden(id: "O1", role: .INTERIOR, x: 669, y: 402, pg: 0x42a35dcd, wing: 0x42a88f5b,
+                        interior: 0x42b17ae2, rebound: 0x3f614121, threat: 0x3f6594af, pass: 0x3f5930bd),
         ])
         XCTAssertTrue(actor(court, "H0").controlled)
         XCTAssertFalse(actor(court, "H1").controlled)
@@ -323,25 +332,26 @@ final class TeamCourtPart1Tests: XCTestCase {
         let court = makeCourt(teamSize: 3, humans: ["bob", "rooza", "unicorn_32"],
                               opponents: ["kyra", "ace_23", "buddy_23"])
         checkGoldens(court, [
-            ActorGolden(id: "H0", role: .WING, x: 629, y: 509, pg: 0x42798034, wing: 0x4275ae14,
-                        interior: 0x42608f5b, rebound: 0x3f164c2f, threat: 0x3f0fd220, pass: 0x3f21e4f8),
-            ActorGolden(id: "H1", role: .POINT_GUARD, x: 834, y: 589, pg: 0x42b735a7, wing: 0x42aa0000,
-                        interior: 0x428951ec, rebound: 0x3f428241, threat: 0x3f3ced91, pass: 0x3f70068d),
-            ActorGolden(id: "H2", role: .INTERIOR, x: 999, y: 424, pg: 0x42692234, wing: 0x4285cccd,
-                        interior: 0x42b1c28f, rebound: 0x3f591d14, threat: 0x3f5f1aa0, pass: 0x3f20346e),
-            ActorGolden(id: "O0", role: .INTERIOR, x: 669, y: 402, pg: 0x42a79687, wing: 0x42a53d70,
-                        interior: 0x42a43d71, rebound: 0x3f58db8d, threat: 0x3f551eb8, pass: 0x3f5ba5e4),
-            ActorGolden(id: "O1", role: .WING, x: 1039, y: 469, pg: 0x42b384ea, wing: 0x42b03334,
-                        interior: 0x42943d70, rebound: 0x3f491d14, threat: 0x3f4a71df, pass: 0x3f6cd9e8),
-            ActorGolden(id: "O2", role: .POINT_GUARD, x: 834, y: 524, pg: 0x42b86a7f, wing: 0x42a24cce,
-                        interior: 0x426dae14, rebound: 0x3f3096bb, threat: 0x3f25fd8c, pass: 0x3f6f9db2),
+            ActorGolden(id: "H0", role: .WING, x: 629, y: 509, pg: 0x427ab368, wing: 0x4271ae14,
+                        interior: 0x4256f5c3, rebound: 0x3f0fe5c9, threat: 0x3f0a71de, pass: 0x3f21e4f8),
+            ActorGolden(id: "H1", role: .POINT_GUARD, x: 834, y: 589, pg: 0x42b9bac6, wing: 0x42a1999a,
+                        interior: 0x4269ae14, rebound: 0x3f26c8b3, threat: 0x3f25fd8a, pass: 0x3f70068d),
+            ActorGolden(id: "H2", role: .INTERIOR, x: 999, y: 424, pg: 0x426cf93e, wing: 0x427eccce,
+                        interior: 0x429e3d70, rebound: 0x3f39a6b6, threat: 0x3f493dda, pass: 0x3f20346e),
+            ActorGolden(id: "O0", role: .INTERIOR, x: 669, y: 402, pg: 0x42a7d3f8, wing: 0x42a6570a,
+                        interior: 0x42a77ae1, rebound: 0x3f59a6b6, threat: 0x3f57a0fa, pass: 0x3f5ba5e4),
+            ActorGolden(id: "O1", role: .WING, x: 1039, y: 469, pg: 0x42b3f070, wing: 0x42aeccce,
+                        interior: 0x4293ae14, rebound: 0x3f49a026, threat: 0x3f4a29c8, pass: 0x3f6cd9e8),
+            ActorGolden(id: "O2", role: .POINT_GUARD, x: 834, y: 524, pg: 0x42ba1893, wing: 0x429cb334,
+                        interior: 0x4240e147, rebound: 0x3f0703af, threat: 0x3f0ce703, pass: 0x3f6f9db2),
         ])
     }
 
     func testRoleTiesKeepTheFirstMaximumAndTheWingInteriorMarginOfFour() {
-        // zephyr and kyra share the same ratings: the first one (H0) becomes the PG, the other one is a WING because
-        // its interior score (0x42a43d71) is not above wing (0x42a53d70) + 4.
-        let court = makeCourt(teamSize: 2, humans: ["zephyr", "kyra"], opponents: ["ace_23", "bob"])
+        // Two Gayas (kyra) share every rating: the first one (H0) becomes the PG, the other one is a WING because its
+        // interior score (0x42a77ae1, 83.74) is above wing (0x42a6570a, 83.17) but not by 4 (6b21d6b: zephyr and kyra
+        // no longer share their ratings).
+        let court = makeCourt(teamSize: 2, humans: ["kyra", "kyra"], opponents: ["ace_23", "bob"])
         XCTAssertEqual(court.actors.map { $0.role }, [.POINT_GUARD, .WING, .POINT_GUARD, .WING])
         XCTAssertEqual(court.actors.map { $0.x }, [834, 629, 834, 1039])
         XCTAssertEqual(court.actors.map { $0.y }, [589, 509, 524, 469])
@@ -390,8 +400,8 @@ final class TeamCourtPart1Tests: XCTestCase {
     }
 
     func testThreeOnThreeZoneRollUsesTheThreatCounts() {
-        // Roster 2: the human offense has one paint threat -> zoneChance 0.24 (JVM ZONE line); bob/rooza/unicorn_32
-        // have two paint threats and at most one shooter -> 0.42.
+        // Roster 2: the human offense has paint threats and two shooters -> zoneChance 0.24 (JVM ZONE line; 6b21d6b:
+        // three paint threats, two shooters); bob/rooza/unicorn_32 have two paint threats and at most one shooter -> 0.42.
         var sawZone = false
         var sawMan = false
         for seed in Int64(1)...Int64(40) {
@@ -502,7 +512,7 @@ final class TeamCourtPart1Tests: XCTestCase {
         actor(court, "O1").y = 700
         court.layout(0, 0, 1000, 2000)                       // e.g. a rotation during a question
         XCTAssertEqual([actor(court, "H0").x, actor(court, "H0").y], [834, 589])
-        XCTAssertEqual([actor(court, "O1").x, actor(court, "O1").y], [1039, 469])
+        XCTAssertEqual([actor(court, "O1").x, actor(court, "O1").y], [669, 402])   // 6b21d6b: Flare is the INTERIOR
         court.startPossession(team: .HUMAN)
         actor(court, "H1").x = 2000
         actor(court, "O0").x = 500
@@ -638,26 +648,37 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(court.possession, .HUMAN)
     }
 
-    func testDribbleRhythmUsesJavaHashCodeOffsets() {
+    func testDribbleRhythmFollowsTheRunningSpeedFromTheCatch() {
+        // Android 6b21d6b (30884dd, game/DribbleClock): the bounce starts in the hand when the ball is caught
+        // (possessionReceivedAt) and its rhythm follows the dribbler's own running speed, the computer's players too
+        // (the java hashCode offsets and the fixed 740 ms period are gone). (dribblePhase bits, dribbleBounce bits)
+        // every 32 ms from the catch at 1000 ms, standing and then running 12 source px (0.17 m) per frame, printed on
+        // the JVM by the 6b21d6b updateDribbleRhythm with game/DribbleClock.
         let court = Court()
-        // (id, now, dribblePhase bits, dribbleBounce bits) printed on the JVM.
-        let goldens: [(String, Int64, UInt32, UInt32)] = [
-            ("H0", 0, 0x3da60dd6, 0x413974b3), ("H0", 310, 0x3f000000, 0x42380000), ("H0", 680, 0, 0),
-            ("H0", 1_000_123, 0x3f19410a, 0x422f3bf5), ("H0", 987_654_321, 0x3da8d256, 0x413c7a5c),
-            ("H1", 0, 0x3da8d256, 0x413c7a5c), ("H1", 310, 0x3f005890, 0x4237ff93), ("H1", 680, 0x3ab11fd4, 0x3e47f97b),
-            ("H1", 1_000_123, 0x3f19999a, 0x422efe90), ("H1", 987_654_321, 0x3dab96d5, 0x413f7f27),
-            ("O0", 0, 0x3ebfa770, 0x4229d80f), ("O0", 310, 0x3f4b11fd, 0x41de9351), ("O0", 680, 0x3e9623fa, 0x421287af),
-            ("O0", 1_000_123, 0x3f645307, 0x417530d6), ("O0", 987_654_321, 0x3ec05890, 0x422a2496),
-            ("O2", 0, 0x3ec109b0, 0x422a7055), ("O2", 310, 0x3f4bc31d, 0x41dc143e), ("O2", 680, 0x3e97863a, 0x4213783b),
-            ("O2", 1_000_123, 0x3f650427, 0x416f4a2d), ("O2", 987_654_321, 0x3ec1bad0, 0x422abb49),
+        let standing: [(UInt32, UInt32)] = [
+            (0x00000000, 0x00000000), (0x3d5a740e, 0x40f57bce), (0x3dda740e, 0x41720bbe), (0x3e23d70a, 0x41b1490e),
+            (0x3e5a740e, 0x41e49518), (0x3e888889, 0x4208bd19), (0x3ea3d70b, 0x421b5b39), (0x3ebf258d, 0x42299f72),
+            (0x3eda740f, 0x42332376), (0x3ef5c291, 0x4237a30d),
         ]
-        for (id, now, phase, bounce) in goldens {
-            let a = Court.Actor(id: id, team: .HUMAN, characterId: "woman_dark",
-                                profile: TripleShotCharacterRoster.womanDark, x: 0, y: 0, hasBall: true)
-            court.updateDribbleRhythm(actor: a, now: now)
-            XCTAssertEqual(a.dribblePhase.bitPattern, phase, "\(id) \(now) phase")
-            XCTAssertEqual(a.dribbleBounce.bitPattern, bounce, "\(id) \(now) bounce")
-            XCTAssertEqual(a.dribbleHandSign, 1)
+        let running: [(UInt32, UInt32)] = [
+            (0x00000000, 0x00000000), (0x3d65043a, 0x41009dff), (0x3de9b53e, 0x41811f13), (0x3e32828d, 0x41bf9d62),
+            (0x3e71f282, 0x41f8c21d), (0x3e9974c9, 0x4214c37e), (0x3eba9694, 0x42278ff7), (0x3edc44b0, 0x42339867),
+            (0x3efe687c, 0x4237fdc1), (0x3f10773d, 0x423441a1),
+        ]
+        for (label, rows, step) in [("standing", standing, Float(0)), ("running", running, Float(12))] {
+            let a = Court.Actor(id: "H0", team: .HUMAN, characterId: "woman_dark",
+                                profile: TripleShotCharacterRoster.womanDark, x: 834, y: 600, hasBall: true)
+            a.possessionReceivedAt = 1000
+            var now: Int64 = 1000
+            for (i, (phase, bounce)) in rows.enumerated() {
+                court.updateDribbleRhythm(actor: a, now: now)
+                XCTAssertEqual(a.dribblePhase.bitPattern, phase, "\(label) \(i) phase")
+                XCTAssertEqual(a.dribbleBounce.bitPattern, bounce, "\(label) \(i) bounce")
+                XCTAssertEqual(a.dribbleHandSign, 1)
+                now += 32
+                a.x += step
+            }
+            XCTAssertEqual(a.dribbleClock.speedMps > 4, step > 0, label)
         }
         // Android 6c38131 (938db79): the hand is kept until a deliberate crossover; mirroring no longer sets it.
         let mirrored = Court.Actor(id: "H0", team: .HUMAN, characterId: "woman_dark",
@@ -706,13 +727,13 @@ final class TeamCourtPart1Tests: XCTestCase {
         // beyond + 6 and a dunk the free 72 + dunking * 0.25 + boost, both then through RimFinishRules, no contest here).
         let court = roster1()
         court.startPossession(team: .HUMAN)
-        let h0 = actor(court, "H0")   // woman_dark: inside 78, midRange 83, threePoint 86, dunking 72
+        let h0 = actor(court, "H0")   // woman_dark: inside 78, midRange 85 (6b21d6b), threePoint 86, dunking 72
         actor(court, "O0").x = 1350; actor(court, "O0").y = 260
         actor(court, "O1").x = 320; actor(court, "O1").y = 260
         // (y below the top hoop foot 304, metres, zone rating, JUMP_SHOT with boost 0 / 0.35)
         let cases: [(Float, Float, Int, Float, Float)] = [
             (354, 1.7, 78, 77.26, 80.06),     // inside 2.2 m: the inside rating
-            (404, 3.4, 83, 80.61, 83.41),     // inside the painted line: mid-range
+            (404, 3.4, 85, 81.95, 84.75),     // inside the painted line: mid-range (6b21d6b: midRange 85)
             (454, 5.1, 86, 82.62, 85.42),     // 0.30 m past the line: three, no heave penalty (fea74ed line 4.80)
         ]
         for (y, metres, zone, plain, boosted) in cases {
@@ -885,8 +906,9 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(court.looseBall, shot.released)
         XCTAssertEqual(shooter.hasBall, !shot.released)
     }
-    /// The steal roll is the first random draw after configure in 2v2 (no zone roll): seed 4 draws 0.033 (below the
-    /// 0.08 minimum chance, so it always succeeds) and seed 7 draws 0.958 (above the 0.58 maximum, so it always fails).
+    /// The steal roll is the first random draw after configure in 2v2 (no zone roll): seed 4 draws 0.033 and seed 7
+    /// draws 0.958. 6b21d6b (StealOdds): the chance is Maya's Stealing 74 against Nova's Ball handling 88, 0.65 x 0.29
+    /// = 0.1885, so seed 4 succeeds and seed 7 fails (the team chance is at most 0.65 x 0.95).
     /// 69f01a4 (e62a875): a tap from too far starts the run to the ball; the reach comes when the run is in range.
     private func stealScenario(seed: Int64) -> (Court, RecordingTeamListener, Court.Actor, Court.Actor) {
         let court = roster1(seed: seed)
@@ -927,13 +949,16 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(court.possession, .HUMAN)
         XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_steal_success))
         XCTAssertEqual(listener.statuses.last?.1, .HUMAN)
-        AndroidKitTestLoop.advance(millis: 230)
-        XCTAssertEqual(defender.motion, .DRIBBLE)             // giveBall's pose: the 380 ms reset does not apply
+        AndroidKitTestLoop.advance(millis: 370)
+        XCTAssertEqual(defender.motion, .DRIBBLE)             // giveBall's pose: the 520 ms reset does not apply
     }
 
-    func testFailedHumanStealResetsThePoseAfter380Ms() {
+    func testFailedHumanStealResetsThePoseAfterTheReachPicture() {
+        // 6b21d6b (game/StealReach): the reach picture stays up StealReach.POSE_MS (520 ms); the miss is still said at
+        // 380 ms.
         let (court, listener, handler, defender) = stealScenario(seed: 7)
-        AndroidKitTestLoop.advance(millis: 379)
+        XCTAssertEqual(StealReach.POSE_MS, 520)
+        AndroidKitTestLoop.advance(millis: 519)
         XCTAssertEqual(defender.motion, .STEAL)
         AndroidKitTestLoop.advance(millis: 1)
         XCTAssertEqual(defender.motion, .IDLE)
@@ -943,7 +968,7 @@ final class TeamCourtPart1Tests: XCTestCase {
         // 69f01a4: the miss is said at once, in the computer team's tone.
         XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_steal_miss))
         XCTAssertEqual(listener.statuses.last?.1, .OPPONENT)
-        court.attemptHumanDefensiveAction()                   // 650 ms cooldown since the attempt
+        court.attemptHumanDefensiveAction()                   // 650 ms cooldown since the attempt (520 ms ago)
         XCTAssertEqual(defender.motion, .IDLE)
         XCTAssertNil(court.stealChaseTargetId)
     }
@@ -1217,7 +1242,21 @@ final class TeamCourtPart1Tests: XCTestCase {
     }
 
     func testAFreePlayerUnderTheRimDunksAndAGuardedOneDoesNot() {
-        let court = roster1()
+        // 6b21d6b (game/DunkReach, PlayerBody): Maya (1.74 m, Jumping 85) reaches 3.08 m, short of the 3.20 m a dunk
+        // needs, so her free standing press under the rim is a one-hand finish (LAYUP); Comet (zephyr: 1.84 m,
+        // Jumping 95) reaches 3.44 m and dunks. Plans printed by the JVM harness over the 6b21d6b planShot.
+        let maya = roster1()
+        maya.practiceQuiet = true
+        maya.startPossession(team: .HUMAN)
+        let mayaHoop = maya.attackingHoop(team: .HUMAN)
+        for opponent in maya.actors.filter({ $0.team == .OPPONENT }) { opponent.x = 1350; opponent.y = 800 }
+        let m0 = actor(maya, "H0")
+        m0.x = mayaHoop.footX; m0.y = mayaHoop.footY + 35
+        XCTAssertEqual(maya.rimContest01(attacker: m0), 0)
+        XCTAssertEqual(maya.planShot(actor: m0, now: maya.gameTime()).finish, .LAYUP,
+                       "free and able (woman_dark 72/85), but her hand does not clear the rim: one hand near the basket")
+
+        let court = makeCourt(teamSize: 2, humans: ["zephyr", "coach_67"], opponents: ["nova", "flare"])
         court.practiceQuiet = true
         court.startPossession(team: .HUMAN)
         let h0 = actor(court, "H0")
@@ -1226,7 +1265,7 @@ final class TeamCourtPart1Tests: XCTestCase {
         h0.x = hoop.footX; h0.y = hoop.footY + 35             // 1.19 m from the rim, standing still
         XCTAssertEqual(court.rimContest01(attacker: h0), 0)
         XCTAssertEqual(court.planShot(actor: h0, now: court.gameTime()).finish, .DUNK,
-                       "free, able (woman_dark 72/78) and this close: a standing dunk")
+                       "free, able (zephyr 91/95), this close and tall enough: a standing dunk")
         // A defender between the shooter and the rim, close: not free, so a standing press is a jump shot.
         let o0 = actor(court, "O0")
         o0.x = hoop.footX; o0.y = hoop.footY + 20
@@ -1250,7 +1289,7 @@ final class TeamCourtPart1Tests: XCTestCase {
         let hoop = court.attackingHoop(team: .OPPONENT)
         for human in court.actors.filter({ $0.team == .HUMAN }) { human.x = 400; human.y = 300 }
         o0.x = hoop.footX; o0.y = hoop.footY - 30             // about 1 m from the bottom rim
-        XCTAssertTrue(court.aiWantsDunk(handler: o0, now: court.gameTime()), "nova 88/92 free under the rim")
+        XCTAssertTrue(court.aiWantsDunk(handler: o0, now: court.gameTime()), "nova 88/80 free under the rim")
         o0.y = hoop.footY - 200                               // 6.8 m out: not very close
         XCTAssertFalse(court.aiWantsDunk(handler: o0, now: court.gameTime()))
     }
@@ -1295,7 +1334,9 @@ final class TeamCourtPart1Tests: XCTestCase {
         AndroidKitTestLoop.advance(millis: passAt - court.gameTime())
         court.updateAlleyOops(now: court.gameTime())
         XCTAssertTrue(court.alleyCueOn)
-        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_alley_call, h1.profile.displayName))
+        // 6b21d6b (cbbbcf9): the name keeps its place in the sentence (PlayerNameText.isolate).
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_alley_call,
+                                                            PlayerNameText.isolate(name: h1.profile.displayName)))
         let markers = court.alleyMarkers(worldActors: court.actors.map { court.worldActor(actor: $0) })
         XCTAssertEqual(markers.count, 1)
         XCTAssertEqual(markers.first?.text, getString(R.string.minik_swish_team_alley_marker))

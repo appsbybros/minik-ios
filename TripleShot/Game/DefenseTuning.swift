@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of game/DefenseTuning.kt (Android f5bc7f9), statement by statement.
+// Port of game/DefenseTuning.kt (Android 6b21d6b; steal success left to StealOdds since d01feaf), statement by statement.
 // Kotlin `object DefenseTuning` -> an enum with static members; the nested data classes become structs whose
 // memberwise initialisers keep the Kotlin parameter names. Kotlin `Long` is Int64. Every function has the
 // labelled form (the Kotlin parameter names) and the positional form (Kotlin positional calls); a Kotlin call that
@@ -38,9 +38,12 @@ enum DefenseLevel: String, KotlinEnum {
  * TOUGH returns exactly the numbers the game used before levels existed (every scale is 1, every
  * extra is 0), so its behaviour and its existing tests are unchanged. On EASY and NORMAL the
  * defender's own ratings are spread further apart, so a strong defender keeps a visibly smaller
- * cushion and steals clearly more often than a weak one. A defender rated [REFERENCE_RATING] gets
+ * cushion and reaches clearly more often than a weak one. A defender rated [REFERENCE_RATING] gets
  * exactly the level's listed numbers. An easier level is never tighter than TOUGH for the same
  * defender, whatever the ratings.
+ *
+ * Whether a steal reach takes the ball is not a level number: it is the stealer's Stealing against
+ * the handler's Ball handling at every level (StealOdds, owner 2026-12-03).
  */
 enum DefenseTuning {
     /** Roughly the roster average for Defence (76) and Stealing (75). */
@@ -62,16 +65,6 @@ enum DefenseTuning {
     /// Kotlin positional call form `DefenseTuning.looseMultiplier(rating, spread)`.
     static func looseMultiplier(_ rating: Int, _ spread: Float) -> Float {
         return looseMultiplier(rating: rating, spread: spread)
-    }
-
-    /** Grows for stronger defenders, shrinks for weaker ones. Used for steal success. */
-    static func sharpMultiplier(rating: Int, spread: Float) -> Float {
-        return (1 - belowReference01(rating) * spread).coerceIn(0.3, 1.6)
-    }
-
-    /// Kotlin positional call form `DefenseTuning.sharpMultiplier(rating, spread)`.
-    static func sharpMultiplier(_ rating: Int, _ spread: Float) -> Float {
-        return sharpMultiplier(rating: rating, spread: spread)
     }
 
     // ---------------------------------------------------------------------------------------
@@ -251,14 +244,14 @@ enum DefenseTuning {
         let idlePressureScale: Float
         /** Multiplies how hard the on-ball defender hurries to his spot. */
         let urgencyScale: Float
-        /** Multiplies the wait between steal reaches for a defender rated [REFERENCE_RATING]. */
+        /**
+         * Multiplies the wait between steal reaches for a defender rated [REFERENCE_RATING]. Whether a reach takes the
+         * ball is the same at every level (Stealing against Ball handling, StealOdds; owner 2026-12-03), so an easier
+         * level reaches less often instead: EASY's and NORMAL's waits include their old success shares (0.35, 0.65).
+         */
         let stealRetryScale: Float
         /** How much the Stealing rating stretches the wait (0 = no extra spread). */
         let stealRetryRatingSpread: Float
-        /** Multiplies the steal success chance for a defender rated [REFERENCE_RATING]. */
-        let stealSuccessScale: Float
-        /** How much the Stealing rating spreads the success chance (0 = no extra spread). */
-        let stealSuccessRatingSpread: Float
         /** Multiplies the floor distance from which a defender may reach. */
         let stealReachScale: Float
         /** A standing human handler is double-teamed after this long; null = never. */
@@ -321,19 +314,6 @@ enum DefenseTuning {
             return stealRetryMs(stealRating: stealRating, toughRetryMs: toughRetryMs)
         }
 
-        /** Scales the original success chance; never higher than TOUGH. */
-        func stealSuccessChance(stealRating: Int, toughChance: Float) -> Float {
-            let scale =
-                (stealSuccessScale * DefenseTuning.sharpMultiplier(stealRating, stealSuccessRatingSpread))
-                    .coerceAtMost(1)
-            return scale == 1 ? toughChance : toughChance * scale
-        }
-
-        /// Kotlin positional call form `stealSuccessChance(stealRating, toughChance)`.
-        func stealSuccessChance(_ stealRating: Int, _ toughChance: Float) -> Float {
-            return stealSuccessChance(stealRating: stealRating, toughChance: toughChance)
-        }
-
         /** The original alley-oop block chance in percent, scaled for this level. */
         func alleyOopBlockPercent(toughPercent: Int) -> Int {
             return alleyOopBlockScale == 1 ? toughPercent
@@ -356,10 +336,8 @@ enum DefenseTuning {
                 gapRatingSpread: 1.0,         // Defence 45 -> x1.30, Defence 90 -> x0.85
                 idlePressureScale: 0.3,
                 urgencyScale: 0.75,
-                stealRetryScale: 2.6,         // about 2.5 s between reaches instead of 1 s
+                stealRetryScale: Float(2.6) / Float(0.35), // about 7 s between reaches instead of 1 s (was 2.6 s at 0.35 x the success)
                 stealRetryRatingSpread: 1.1,  // Stealing 45 -> x1.33, Stealing 90 -> x0.84
-                stealSuccessScale: 0.35,
-                stealSuccessRatingSpread: 0.9, // Stealing 45 -> x0.73, Stealing 90 -> x1.14
                 stealReachScale: 0.75,
                 doubleTeamAfterMs: nil,       // never double-teams
                 interceptionScale: 0.4,
@@ -374,10 +352,8 @@ enum DefenseTuning {
                 gapRatingSpread: 1.0,
                 idlePressureScale: 0.6,
                 urgencyScale: 0.9,
-                stealRetryScale: 1.6,
+                stealRetryScale: Float(1.6) / Float(0.65), // was 1.6 x the wait at 0.65 x the success
                 stealRetryRatingSpread: 1.1,
-                stealSuccessScale: 0.65,
-                stealSuccessRatingSpread: 0.9,
                 stealReachScale: 0.9,
                 doubleTeamAfterMs: 6500,
                 interceptionScale: 0.7,
@@ -395,8 +371,6 @@ enum DefenseTuning {
                 urgencyScale: 1,
                 stealRetryScale: 1,
                 stealRetryRatingSpread: 0,
-                stealSuccessScale: 1,
-                stealSuccessRatingSpread: 0,
                 stealReachScale: 1,
                 doubleTeamAfterMs: TEAM_TOUGH_DOUBLE_TEAM_MS,
                 interceptionScale: 1,

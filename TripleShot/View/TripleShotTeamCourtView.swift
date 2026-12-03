@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android fea74ed), PART 1: Kotlin lines 1-4266 at fea74ed (1-4007 at
-// 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
+// Port of view/TripleShotTeamCourtView.kt (Android 6b21d6b), PART 1: Kotlin lines 1-4389 at 6b21d6b (1-4266 at
+// fea74ed, 1-4007 at 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
 // Kotlin class (including the ones Kotlin declares after line 3939: lastSpeedLogAt L4907, leagueLabelColors L5336
 // and the premium* presentation timers and swishPlayedFor L5373-5375), the initialiser, every override of the whole
 // file (onDraw L5346 is a forwarding stub to `onDraw_impl` in part 2), the nested types of lines 1-3939 (incl.
@@ -63,6 +63,20 @@ import Foundation
 // - 33e7e87 / fa940d5 each basket's net reacts (game/NetReaction: netClocks, startBasketNetReaction) and
 //   netSettleRemainingMs tells the match how long the net still moves; 77106e2 / 1dd9986 every
 //   TripleShotCourtCatalog.teamCourtIds court plays on the same baskets (geometryProfile).
+// Ported up to Android 6b21d6b (from fea74ed), the owner's feedback of 2026-12-03:
+// - d01feaf real heights: the role and matchup scores weigh BasketballRatings.sizeRating (the old 0..100 height),
+//   rim finishes count heights and jumps (RimFinishRules.defenderContest01), the person's reach by StealOdds
+//   (TeamStealRules.humanStealChance), the drawn body for taps follows PlayerSize.characterScale (bodyOffsetPx);
+// - 30884dd / 2720e9a the bounce rhythm follows the running speed (Actor.dribbleClock, game/DribbleClock, from the
+//   catch and the end of a crossover), a dunk only when the hand clears the rim (planShot: game/DunkReach), the
+//   person's reach goes for the ball in the dribbling hand and its picture stays up StealReach.POSE_MS
+//   (stealReachBallDx);
+// - 9a6e3a4 / 857d370 computer defenders go up with a jump shooter and may block it at the release
+//   (jumpShotBlockers, maybeAiJumpShotBlocker, aiJumpShotBlocked: BlockRules), the person's block tap and the
+//   alley-oop block by reach and Blocking (BlockRules);
+// - 7a66b3d / 527f7de eight views: BasketballVisualMotion turns the camera's floor directions (cameraRightX/Z) and
+//   aims shooters at the basket at the real angle (faceNow aimAtBasket, aimTowardDeg, shotAimDeg);
+// - cbbbcf9 the alley-oop call isolates the name in its sentence (PlayerNameText.isolate).
 // Not ported (debug-QA only, DESIGN 3): `debugForceAlley` (always the release value, false), `debugScreenAt` and
 // `debugLogPositions` (screen points logged for adb tap scripts in debug builds).
 //
@@ -382,6 +396,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         var dunkFrameIndex: Int
         /** Fastest floor speed reached since the last speed log (metres per second). */
         var recentMaxMps: Float
+        /** The bounce rhythm, matched to this player's running speed (game/DribbleClock). */
+        let dribbleClock: DribbleClock
 
         /// Kotlin primary constructor with its defaults; `targetX`/`targetY` default to `x`/`y` (nil = default).
         init(
@@ -430,12 +446,14 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             screenHoldUntil: Int64 = 0,
             returnPassId: String? = nil,
             returnPassUntil: Int64 = 0,
-            visual: BasketballVisualMotion = BasketballVisualMotion(),
+            visual: BasketballVisualMotion = BasketballVisualMotion(
+                cameraRightX: TripleShotWorldMath.RIGHT_X, cameraRightZ: TripleShotWorldMath.RIGHT_Z),
             liftM: Float = 0,
             shot: ShotMotion? = nil,
             trail: MoveTrail = MoveTrail(),
             dunkFrameIndex: Int = -1,
-            recentMaxMps: Float = 0
+            recentMaxMps: Float = 0,
+            dribbleClock: DribbleClock = DribbleClock()
         ) {
             self.id = id
             self.team = team
@@ -492,6 +510,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             self.trail = trail
             self.dunkFrameIndex = dunkFrameIndex
             self.recentMaxMps = recentMaxMps
+            self.dribbleClock = dribbleClock
         }
 
         static func == (lhs: Actor, rhs: Actor) -> Bool {
@@ -1185,7 +1204,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         score = score + r.speed.toFloat() * 0.12
         score = score + r.offense.toFloat() * 0.10
         score = score + r.threePoint.toFloat() * 0.06
-        score = score - r.height.toFloat() * 0.03
+        score = score - r.sizeRating.toFloat() * 0.03
         return score
     }
 
@@ -1196,14 +1215,14 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         score = score + r.offense.toFloat() * 0.18
         score = score + r.agility.toFloat() * 0.14
         score = score + r.speed.toFloat() * 0.10
-        score = score + r.height.toFloat() * 0.10
+        score = score + r.sizeRating.toFloat() * 0.10
         score = score + r.ballHandling.toFloat() * 0.07
         return score
     }
 
     func interiorRoleScore(actor: Actor) -> Float {
         let r = actor.profile.ratings
-        var score: Float = r.height.toFloat() * 0.24
+        var score: Float = r.sizeRating.toFloat() * 0.24
         score = score + r.strength.toFloat() * 0.18
         score = score + r.inside.toFloat() * 0.20
         score = score + r.jumping.toFloat() * 0.16
@@ -1216,7 +1235,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     func reboundSkillProxy(actor: Actor) -> Float {
         let r = actor.profile.ratings
         var sum: Float = r.jumping.toFloat() * 0.33
-        sum = sum + r.height.toFloat() * 0.25
+        sum = sum + r.sizeRating.toFloat() * 0.25
         sum = sum + r.strength.toFloat() * 0.18
         sum = sum + r.inside.toFloat() * 0.10
         sum = sum + r.defense.toFloat() * 0.08
@@ -1362,7 +1381,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
 
     func interiorThreatScore(actor: Actor) -> Float {
         let r = actor.profile.ratings
-        var sum: Float = r.height.toFloat() * 0.21
+        var sum: Float = r.sizeRating.toFloat() * 0.21
         sum = sum + r.strength.toFloat() * 0.19
         sum = sum + r.inside.toFloat() * 0.22
         sum = sum + r.dunking.toFloat() * 0.14
@@ -1391,7 +1410,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             let c = candidate.profile.ratings
             let sizePenalty: Float
             if candidate.role == TeamRole.INTERIOR {
-                let heightGap: Float = abs(d.height - c.height).toFloat() * 0.75
+                let heightGap: Float = abs(d.sizeRating - c.sizeRating).toFloat() * 0.75
                 sizePenalty = heightGap + abs(d.strength - c.strength).toFloat() * 0.35
             } else {
                 let agilityGap: Float = abs(d.agility - c.agility).toFloat() * 0.32
@@ -2265,15 +2284,29 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         let plan = TeamShotPlanner.choose(toHoopXM: toX, toHoopZM: toZ, velXM: vx, velZM: vz, dunking: dunking,
                                           contest01: rimContest, jumping: jumping)
         let distM = khypot(toX, toZ)
-        let result: TeamShotPlanner.Plan
+        let chosen: TeamShotPlanner.Plan
         if (closeFinish && !plan.autoRelease) ||
             (!plan.autoRelease && TeamDunkRules.standingDunk(
                 distanceM: distM, ability: TeamDunkRules.ability(dunking: dunking, jumping: jumping),
                 rimContest01: rimContest)) {
-            result = TeamShotPlanner.closeFinish(toHoopXM: toX, toHoopZM: toZ, dunking: dunking, contest01: rimContest,
+            chosen = TeamShotPlanner.closeFinish(toHoopXM: toX, toHoopZM: toZ, dunking: dunking, contest01: rimContest,
                                                  jumping: jumping)
         } else {
-            result = plan
+            chosen = plan
+        }
+        // A take-off too far from the rim, or a jump too short for the height, finishes with one hand near the basket
+        // instead of a dunk (game/DunkReach with the real height and jump, game/PlayerBody).
+        let result: TeamShotPlanner.Plan
+        if chosen.finish != TeamShotPlanner.Finish.DUNK {
+            result = chosen
+        } else {
+            let takeOffM: Float = distM - chosen.steps.toFloat() * chosen.stepLengthM
+            let heightM = actor.profile.ratings.heightM
+            let can = DunkReach.canDunk(takeOffM: takeOffM, heightM: heightM, jumping: jumping)
+            ALog.i("TRIPLE_DUNK", "reach actor=\(actor.id) takeOffM=\(fmt2(value: takeOffM)) heightM=\(fmt2(value: heightM)) " +
+                "jumping=\(jumping) top=\(fmt2(value: PlayerBody.rimReachM(heightM: heightM, jumping: jumping))) can=\(can)")
+            result = can ? chosen : TeamShotPlanner.closeFinish(toHoopXM: toX, toHoopZM: toZ, dunking: 0, contest01: rimContest,
+                                                                jumping: 0)
         }
         if distM <= TeamShotPlanner.DUNK_RANGE_M {
             let speed = khypot(vx, vz)
@@ -2337,7 +2370,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         insideSum = insideSum + ratings.dunking.toFloat() * 0.18
         insideSum = insideSum + ratings.jumping.toFloat() * 0.12
         insideSum = insideSum + ratings.strength.toFloat() * 0.12
-        insideSum = insideSum + ratings.height.toFloat() * 0.08
+        insideSum = insideSum + ratings.sizeRating.toFloat() * 0.08
         insideSum = insideSum + ratings.offense.toFloat() * 0.12
         let insidePower: Float = insideSum / 100
         let finishRaw: Float = 63 + insidePower * 29 + 9
@@ -2360,8 +2393,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 let defenderToRim = TeamCourtMetres.distance(sourceDx: hoop.footX - d.x, sourceDy: hoop.footY - d.y)
                 return RimFinishRules.defenderContest01(
                     gapM: floorDistance(a: finisher, b: d), defenderToRimM: defenderToRim, finisherToRimM: finisherToRim,
-                    blocking: d.profile.ratings.blocking, height: d.profile.ratings.height,
-                    finisherHeight: finisher.profile.ratings.height)
+                    blocking: d.profile.ratings.blocking, defenderHeightM: d.profile.ratings.heightM,
+                    defenderJumping: d.profile.ratings.jumping, finisherHeightM: finisher.profile.ratings.heightM,
+                    finisherJumping: finisher.profile.ratings.jumping)
             }
         }
         return (raw * defenseAgainst(attacker: finisher).shotContestPenaltyScale).coerceIn(0, 1)
@@ -2503,10 +2537,29 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     }
 
     /** Turns the drawn body to [Actor.facing] at once (shots are committed actions), so hand sockets are right. */
-    func faceNow(actor: Actor, now: Int64) {
+    func faceNow(actor: Actor, now: Int64, aimAtBasket: Bool = false) {
         actor.visual.update(now: now, nextX: actor.x, nextY: actor.y, wantedFacing: actor.facing.ordinal,
                             sideFacing: TripleShotPlayerRenderer.Facing.SIDE.ordinal, wantedMirror: actor.mirror,
-                            committedAction: true)
+                            committedAction: true, aimAngleDeg: aimAtBasket ? shotAimDeg(actor: actor) : Float.nan,
+                            diagonals: BasketballDiagonalArt.hasDiagonals(characterId: actor.characterId))
+    }
+
+    /**
+     * The real direction to the basket a shooter faces (game/SpriteFacing angles), for the nearest of the eight views
+     * (owner 2026-12-03); NaN right under the basket, where the four-view choice stays.
+     */
+    func aimTowardDeg(actor: Actor, targetX: Float, targetY: Float) -> Float {
+        let (right, toward) = cameraDeltaM(dxM: TeamCourtMetres.metresX(sourceDx: targetX - actor.x),
+                                           dzM: TeamCourtMetres.metresZ(sourceDy: targetY - actor.y))
+        if khypot(right, toward) < 0.3 { return Float.nan }
+        return SpriteFacing.angleDeg(right: right, toward: toward)
+    }
+
+    func shotAimDeg(actor: Actor) -> Float {
+        let (toX, toZ) = hoopVectorM(actor: actor)
+        let (right, toward) = cameraDeltaM(dxM: toX, dzM: toZ)
+        if khypot(right, toward) < Self.SHOT_FACING_MIN_M { return Float.nan }
+        return SpriteFacing.angleDeg(right: right, toward: toward)
     }
 
     func chooseDunkFrame(actor: Actor) -> Int {
@@ -2533,7 +2586,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         actor.vx = 0
         actor.vy = 0
         actor.facing = shotFacing(actor: actor)
-        faceNow(actor: actor, now: now)
+        faceNow(actor: actor, now: now, aimAtBasket: true)
         actor.screenTargetId = nil
 
         let (toX, toZ) = hoopVectorM(actor: actor)
@@ -2638,6 +2691,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     /** Moves, lifts and poses one shooter along the planned shot, and releases the ball at the right moment. */
     func updateShotMotion(actor: Actor, now: Int64) {
         guard let m = actor.shot else { return }
+        maybeAiJumpShotBlocker(shooter: actor, m: m, now: now)
         // An alley-oop catcher slams at the top once the lob is in the hands; the person throws it by tapping.
         let autoRelease = !m.alleyOop || (m.caught && !actor.controlled)
         if !m.released && autoRelease {
@@ -2653,6 +2707,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         placeShooter(actor: actor, m: m, time: now)
 
         if now >= m.landAt {
+            jumpShotBlockers.removeValue(forKey: ObjectIdentifier(m))
             actor.shot = nil
             actor.liftM = 0
             actor.jumpPx = 0
@@ -2731,6 +2786,88 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         }
     }
 
+    /**
+     * Jump shots a computer defender went up to block (lead, 2026-12-03): the shot to his id, "" = nobody went up.
+     * Kotlin `java.util.IdentityHashMap<ShotMotion, String>`: keyed by the shot's identity; the entry keeps the shot
+     * alive like the Kotlin map's key reference, so an identity is never reused while it is listed.
+     */
+    var jumpShotBlockers: [ObjectIdentifier: (shot: ShotMotion, id: String)] = [:]
+
+    func isJumpShot(m: ShotMotion) -> Bool {
+        return !m.alleyOop && m.plan.finish != TeamShotPlanner.Finish.LAYUP && m.plan.finish != TeamShotPlanner.Finish.DUNK
+    }
+
+    /** How well [defender]'s highest hand gets up to [shooter]'s release (BlockRules); a fadeaway or drift takes it away. */
+    func jumpShotReach01(shooter: Actor, defender: Actor, finish: TeamShotPlanner.Finish) -> Float {
+        let reach = BlockRules.reach01(shooterHeightM: shooter.profile.ratings.heightM,
+                                       shooterJumping: shooter.profile.ratings.jumping,
+                                       defenderHeightM: defender.profile.ratings.heightM,
+                                       defenderJumping: defender.profile.ratings.jumping)
+        let scale: Float
+        switch finish {
+        case .FADEAWAY: scale = BlockRules.FADEAWAY_REACH_SCALE
+        case .DRIFT: scale = BlockRules.DRIFT_REACH_SCALE
+        default: scale = 1
+        }
+        return reach * scale
+    }
+
+    /**
+     * When a jump shooter leaves the floor, the computer defender best placed to block (close, in front, eager to
+     * block, at his level) may go up with him (BlockRules.goesUpChance). The person blocks with a tap instead.
+     */
+    func maybeAiJumpShotBlocker(shooter: Actor, m: ShotMotion, now: Int64) {
+        if now < m.jumpAt || m.released || !isJumpShot(m: m) || jumpShotBlockers[ObjectIdentifier(m)] != nil { return }
+        let (hx, hz) = hoopVectorM(actor: shooter)
+        let toHoop = khypot(hx, hz).coerceAtLeast(0.01)
+        var best: Actor? = nil
+        var bestUp: Float = 0
+        for d in actors {
+            if d.team == shooter.team || d.controlled || d.shot != nil || d.jumpUntil > now { continue }
+            let gap = floorDistance(a: shooter, b: d)
+            let forward: Float = (TeamCourtMetres.metresX(sourceDx: d.x - shooter.x) * hx +
+                TeamCourtMetres.metresZ(sourceDy: d.y - shooter.y) * hz) / toHoop
+            let up = BlockRules.goesUpChance(blockAggression: d.profile.tendencies.blockAggression,
+                                             closeness01: BlockRules.closeness01(gapM: gap),
+                                             position01: BlockRules.position01(forwardM: forward, gapM: gap),
+                                             levelScale: defenseFor(defender: d).shotContestPenaltyScale)
+            if up > bestUp { best = d; bestUp = up }
+        }
+        let blocker = best
+        let goes = blocker != nil && random.nextFloat() < bestUp
+        jumpShotBlockers[ObjectIdentifier(m)] = (shot: m, id: goes && blocker != nil ? blocker!.id : "")
+        if goes, let blocker = blocker {
+            blocker.facing = facingTowardActor(actor: blocker, target: shooter)
+            beginDefensiveJump(actor: blocker, motion: TripleShotPlayerRenderer.Motion.BLOCK)
+        }
+        ALog.i("TRIPLE_BLOCK", "jumpShot shooter=\(shooter.characterId) finish=\(m.plan.finish.name) " +
+            "defender=\(blocker?.characterId ?? "-") gapM=\(blocker.map { fmt2(value: floorDistance(a: shooter, b: $0)) } ?? "-") " +
+            "goesUp=\(fmt2(value: bestUp)) up=\(goes)")
+    }
+
+    /** At the release: a defender who went up and is still in the air may block it (BlockRules). True = blocked. */
+    func aiJumpShotBlocked(shooter: Actor, m: ShotMotion, now: Int64) -> Bool {
+        guard let id = jumpShotBlockers.removeValue(forKey: ObjectIdentifier(m))?.id else { return false }
+        guard let d = actors.first(where: { $0.id == id }) else { return false }
+        if d.jumpUntil <= now || floorDistance(a: shooter, b: d) > BlockRules.CONTEST_NO_GAP_M {
+            ALog.i("TRIPLE_BLOCK", "jumpShot release shooter=\(shooter.characterId) defender=\(d.characterId) late=true")
+            return false
+        }
+        let reach = jumpShotReach01(shooter: shooter, defender: d, finish: m.plan.finish)
+        let chance = BlockRules.jumpShotBlockChance(reach01: reach, blocking: d.profile.ratings.blocking)
+        let blocked = random.nextFloat() < chance
+        ALog.i("TRIPLE_BLOCK", "jumpShot release shooter=\(shooter.characterId) defender=\(d.characterId) " +
+            "finish=\(m.plan.finish.name) reach=\(fmt2(value: reach)) chance=\(fmt2(value: chance)) blocked=\(blocked)")
+        if !blocked { return false }
+        if pendingShotActor == shooter.id { pendingShotActor = nil }
+        let start = heldBallSourceFor(actor: shooter)
+        startLooseBallSource(sourceX: start.x, sourceY: start.y, vxSource: d.x < shooter.x ? 120 : -120, vySource: 130)
+        listener?.onStatus(message: context.getString(
+            d.team == Team.HUMAN ? R.string.minik_swish_team_block_success : R.string.minik_swish_team_opponent_block
+        ), team: d.team)
+        return true
+    }
+
     /** The ball leaves the hand now (timed by the finger, at the top, or at the landing if still held). */
     func releaseShotMotion(actor: Actor, m: ShotMotion) {
         m.released = true
@@ -2739,6 +2876,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             // The ball was taken away mid-shot (block, steal, dead ball): the body just lands.
             return
         }
+        // A computer defender who went up with the shooter may block the jump shot right at the release.
+        if aiJumpShotBlocked(shooter: actor, m: m, now: gameTime()) { return }
         let finish = m.plan.finish
         let now = gameTime()
         var timing: ShotRelease.Timing? = nil
@@ -3056,7 +3195,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 // Kotlin adds the debug-only `debugScreenAt` tap points in debug builds (not ported).
                 ALog.i("TRIPLE_ALLEY", "call open cutter=\(cutter.id) timingErrMs=\(err) flightMs=\(flightMs)")
                 listener?.onActionStatus(
-                    message: context.getString(R.string.minik_swish_team_alley_call, cutter.profile.displayName),
+                    message: context.getString(R.string.minik_swish_team_alley_call,
+                                               PlayerNameText.isolate(name: cutter.profile.displayName)),
                     team: Team.HUMAN)
             }
             return
@@ -3110,9 +3250,16 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                  errZ: errZ, onIntercepted: { [self] in abortShotMotion(actor: catcher) }, onArrive: { [self] in
             if caught && catcher.shot === m && !m.released && possession == catcher.team {
                 let defender = nearestDefender(actor: catcher, maxSource: 130)
-                let blocked = defender.map {
-                    $0.profile.ratings.blocking + $0.profile.ratings.jumping > 125 &&
-                        random.nextInt(100) < defenseFor(defender: $0).alleyOopBlockPercent(toughPercent: 28)
+                // The catcher finishes at the top of his jump; only a defender whose hand gets up there can block it.
+                let blocked = defender.map { (it: Actor) -> Bool in
+                    let reach = BlockRules.reach01(shooterHeightM: catcher.profile.ratings.heightM,
+                                                   shooterJumping: catcher.profile.ratings.jumping,
+                                                   defenderHeightM: it.profile.ratings.heightM,
+                                                   defenderJumping: it.profile.ratings.jumping,
+                                                   jumpShare: BlockRules.RIM_FINISH_JUMP_SHARE)
+                    let percent = (BlockRules.blockChance(reach01: reach, blocking: it.profile.ratings.blocking,
+                                                          maxChance: BlockRules.ALLEY_OOP_MAX_CHANCE) * 100 + 0.5).toInt()
+                    return random.nextInt(100) < defenseFor(defender: it).alleyOopBlockPercent(toughPercent: percent)
                 } == true
                 if blocked, let defender = defender {
                     m.released = true
@@ -3742,11 +3889,13 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
      */
     func bodyOffsetPx(actor: Actor, x: Float, y: Float) -> (first: Float, second: APointF)? {
         let p = worldActor(actor: actor).position
+        // Each character is drawn at its own height (game/PlayerSize), so is its body for taps.
+        let size = PlayerSize.characterScale(characterId: actor.characterId)
         guard let feet = gpuWorld.project(p: p) else { return nil }
-        guard let head = gpuWorld.project(p: CourtPoint(x: p.x, y: p.y + Self.BODY_HEIGHT_M, z: p.z)) else { return nil }
-        guard let side = gpuWorld.project(p: CourtPoint(x: p.x + Self.BODY_HALF_WIDTH_M * TripleShotWorldMath.RIGHT_X,
-                                                        y: p.y + Self.BODY_HEIGHT_M * 0.5,
-                                                        z: p.z + Self.BODY_HALF_WIDTH_M * TripleShotWorldMath.RIGHT_Z))
+        guard let head = gpuWorld.project(p: CourtPoint(x: p.x, y: p.y + Self.BODY_HEIGHT_M * size, z: p.z)) else { return nil }
+        guard let side = gpuWorld.project(p: CourtPoint(x: p.x + Self.BODY_HALF_WIDTH_M * size * TripleShotWorldMath.RIGHT_X,
+                                                        y: p.y + Self.BODY_HEIGHT_M * size * 0.5,
+                                                        z: p.z + Self.BODY_HALF_WIDTH_M * size * TripleShotWorldMath.RIGHT_Z))
         else { return nil }
         let midX: Float = (feet.first + head.first) * 0.5
         let midY: Float = (feet.second + head.second) * 0.5
@@ -4142,13 +4291,18 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             defender.facing = facingTowardActor(actor: defender, target: handler)
             beginDefensiveJump(actor: defender, motion: TripleShotPlayerRenderer.Motion.BLOCK)
             if floorDistance(a: defender, b: handler) <= 1.3 {
-                // `(blocking * .40f + jumping * .25f + height * .15f - shooterHeight * .20f) / 100f`, left to right.
-                var block: Float = defender.profile.ratings.blocking.toFloat() * 0.40
-                block = block + defender.profile.ratings.jumping.toFloat() * 0.25
-                block = block + defender.profile.ratings.height.toFloat() * 0.15
-                block = block - handler.profile.ratings.height.toFloat() * 0.20
-                block = block / 100
-                if random.nextFloat() < block.coerceIn(0.05, 0.35) {
+                // The defender's highest hand against where the shooter lets the ball go, and his Blocking (BlockRules).
+                let atRim = shooting.plan.finish == TeamShotPlanner.Finish.LAYUP || shooting.plan.finish == TeamShotPlanner.Finish.DUNK
+                let reach = BlockRules.reach01(shooterHeightM: handler.profile.ratings.heightM,
+                                               shooterJumping: handler.profile.ratings.jumping,
+                                               defenderHeightM: defender.profile.ratings.heightM,
+                                               defenderJumping: defender.profile.ratings.jumping,
+                                               jumpShare: atRim ? BlockRules.RIM_FINISH_JUMP_SHARE : BlockRules.JUMP_SHOT_JUMP_SHARE)
+                let block = BlockRules.blockChance(reach01: reach, blocking: defender.profile.ratings.blocking)
+                let blocked = random.nextFloat() < block
+                ALog.i("TRIPLE_BLOCK", "tap defender=\(defender.characterId) shooter=\(handler.characterId) " +
+                    "atRim=\(atRim) reach=\(fmt2(value: reach)) chance=\(fmt2(value: block)) blocked=\(blocked)")
+                if blocked {
                     shooting.released = true
                     if pendingShotActor == handler.id { pendingShotActor = nil }
                     let start = heldBallSourceFor(actor: handler)
@@ -4179,7 +4333,11 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         // Lock the steal pose toward the ACTUAL ball handler before the committed action starts.
         // That prevents a front-facing steal sprite when the live ball is behind the defender.
         // Side pictures face right; mirrored they reach to the left (as the camera sees the two players).
-        lookAtPoint(actor: defender, targetX: handler.x, targetY: handler.y)
+        // Owner 2026-12-03 ("has to try"): the reach goes for the ball in the dribbling hand, not the body's middle.
+        let ballSource = heldBallSourceFor(actor: handler)
+        lookAtPoint(actor: defender, targetX: ballSource.x, targetY: handler.y)
+        stealReachBallDx = cameraDeltaM(dxM: TeamCourtMetres.metresX(sourceDx: ballSource.x - defender.x),
+                                        dzM: TeamCourtMetres.metresZ(sourceDy: handler.y - defender.y)).first
         defender.lastStealAttempt = now
         defender.motion = TripleShotPlayerRenderer.Motion.STEAL
         defender.actionLockUntil = now + 360
@@ -4198,15 +4356,13 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         }
         listener?.onActionStatus(message: context.getString(R.string.minik_swish_team_steal_attempt), team: Team.HUMAN)
 
-        let chance = TeamStealRules.humanStealChance(
-            stealing: defender.profile.ratings.stealing, agility: defender.profile.ratings.agility,
-            handlerBallHandling: handler.profile.ratings.ballHandling, handlerAgility: handler.profile.ratings.agility
-        )
+        let chance = TeamStealRules.humanStealChance(stealing: defender.profile.ratings.stealing,
+                                                     handlerBallHandling: handler.profile.ratings.ballHandling)
         let success = random.nextFloat() < chance
         ALog.i(
             "TRIPLE_STEAL",
             "reach defender=\(defender.id) handler=\(handler.id) gapM=\(fmt2(value: gap)) lungeM=\(fmt2(value: lunge)) " +
-                "chance=\(fmt2(value: chance)) success=\(success)"
+                "stealer=\(defender.characterId) holder=\(handler.characterId) chance=\(fmt2(value: chance)) success=\(success)"
         )
         if success {
             // Let the reach frame actually appear before ownership changes. Instant giveBall()
@@ -4229,14 +4385,18 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 }
             }, delay: 380)
         }
+        // The reach picture stays up long enough to be seen (game/StealReach); the outcome above is unchanged.
         postAction(action: {
             if defender.motion == TripleShotPlayerRenderer.Motion.STEAL {
                 defender.motion = defender.hasBall ? TripleShotPlayerRenderer.Motion.DRIBBLE
                     : TripleShotPlayerRenderer.Motion.IDLE
                 defender.actionLockUntil = 0
             }
-        }, delay: 380)
+        }, delay: StealReach.POSE_MS)
     }
+
+    /** Floor metres from the person's reaching defender to the ball, sideways (for the reach picture's mirror). */
+    var stealReachBallDx: Float = 0
 
     func cancelStealChase() {
         stealChaseTargetId = nil
@@ -4551,10 +4711,11 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             return
         }
 
-        let phaseOffset: Int64 = abs(Int64(actor.id.javaHashCode)) % Self.TEAM_DRIBBLE_PERIOD_MS
-        // After a crossover the next bounce starts from the hand that caught it, not from wherever the clock was.
-        let zero: Int64 = actor.crossAt >= 0 ? actor.crossAt &+ Self.CROSSOVER_MS : -phaseOffset
-        actor.dribblePhase = DribbleBall.phase01(nowMs: now, zeroMs: zero, periodMs: Self.TEAM_DRIBBLE_PERIOD_MS)
+        // Owner 2026-12-03: the bounce rhythm follows the player's own running speed (game/DribbleClock), the computer's
+        // players too. After a crossover, and when the ball is caught, the next bounce starts from the hand.
+        let restartAt: Int64 = max(actor.crossAt &+ Self.CROSSOVER_MS, actor.possessionReceivedAt)
+        actor.dribblePhase = actor.dribbleClock.update(nowMs: now, xM: TeamCourtMetres.metresX(sourceDx: actor.x),
+                                                       zM: TeamCourtMetres.metresZ(sourceDy: actor.y), restartAtMs: restartAt)
         actor.dribbleBounce =
             abs(ksin(actor.dribblePhase * PI_F)) * Self.TEAM_DRIBBLE_AMPLITUDE_DP
         // Keep the chosen hand until a deliberate crossover; facing must not swap it every frame.
@@ -4726,7 +4887,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         insideSum = insideSum + ratings.dunking.toFloat() * 0.18
         insideSum = insideSum + ratings.jumping.toFloat() * 0.12
         insideSum = insideSum + ratings.strength.toFloat() * 0.12
-        insideSum = insideSum + ratings.height.toFloat() * 0.08
+        insideSum = insideSum + ratings.sizeRating.toFloat() * 0.08
         insideSum = insideSum + ratings.offense.toFloat() * 0.12
         let insidePower: Float = insideSum / 100
 

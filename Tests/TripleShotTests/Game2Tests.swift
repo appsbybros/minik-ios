@@ -269,13 +269,15 @@ final class Game2Tests: XCTestCase {
 
     // MARK: - Bot identity (L3387-3407)
 
+    /// Android 6b21d6b (cbbbcf9): the bot's name is isolated for the sentences it goes into (PlayerNameText: FSI U+2068
+    /// ... PDI U+2069), in both languages.
     func testCurrentBotProfileNameAndGenderedStrings() {
         let kyra = makeFragment(makeConfig(botMatch: true, botCharacterId: TripleShotCharacterRoster.ID_KYRA))
-        XCTAssertEqual(kyra.currentBotDisplayName(), "Gaya")
+        XCTAssertEqual(kyra.currentBotDisplayName(), "\u{2068}Gaya\u{2069}")
         XCTAssertEqual(kyra.currentBotGenderedString(maleRes: "m", femaleRes: "f", neutralRes: "n"), "f")
 
         let bob = makeFragment(makeConfig(botMatch: true, botCharacterId: TripleShotCharacterRoster.ID_BOB))
-        XCTAssertEqual(bob.currentBotDisplayName(), "BOB")
+        XCTAssertEqual(bob.currentBotDisplayName(), "\u{2068}BOB\u{2069}")
         XCTAssertEqual(bob.currentBotGenderedString(maleRes: "m", femaleRes: "f", neutralRes: "n"), "m")
 
         // An unknown id falls back to BOB (male); `neutralRes` defaults to `maleRes`.
@@ -493,7 +495,7 @@ final class Game2Tests: XCTestCase {
             fragment.horseReadableAttemptFeedback(actor: .BOT, answerCorrect: true, made: true, correctAnswerText: "x",
                                                   resolution: bot).aw_plain,
             // values/strings_horse_gender.xml (Android f5bc7f9: plural, "אתם צריכים").
-            "\u{2713} תשובה נכונה\nהתשובה הנכונה: x\n\u{2713} סל!\nGaya קבעה חיוב. עכשיו אתם צריכים לעמוד בו.\n"
+            "\u{2713} תשובה נכונה\nהתשובה הנכונה: x\n\u{2713} סל!\n\u{2068}Gaya\u{2069} קבעה חיוב. עכשיו אתם צריכים לעמוד בו.\n"
                 + "לחצו בכל מקום כדי להמשיך"
         )
 
@@ -502,12 +504,12 @@ final class Game2Tests: XCTestCase {
         humanWins.winner = .HUMAN
         let over = HorseGameEngine.Resolution(type: .GAME_OVER, actor: .BOT, answerCorrect: false, made: true,
                                               penaltyAdded: true, state: humanWins)
-        XCTAssertEqual(fragment.horseResolutionLongText(actor: .BOT, resolution: over), "ניצחתם את Gaya בחיובים! \u{1F3C6}")
+        XCTAssertEqual(fragment.horseResolutionLongText(actor: .BOT, resolution: over), "ניצחתם את \u{2068}Gaya\u{2069} בחיובים! \u{1F3C6}")
         var botWins = state
         botWins.winner = .BOT
         let lost = HorseGameEngine.Resolution(type: .GAME_OVER, actor: .HUMAN, answerCorrect: false, made: false,
                                               penaltyAdded: true, state: botWins)
-        XCTAssertEqual(fragment.horseResolutionLongText(actor: .HUMAN, resolution: lost), "Gaya ניצחה")
+        XCTAssertEqual(fragment.horseResolutionLongText(actor: .HUMAN, resolution: lost), "\u{2068}Gaya\u{2069} ניצחה")
     }
 
     // MARK: - Practice / Challenge feedback (L2697-2746)
@@ -600,7 +602,7 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(challenge.timeText.text, "\u{23F1} 0")
         XCTAssertEqual(challenge.scoreText.text, "You 0")
         XCTAssertEqual(challenge.botScoreText.visibility, AView.VISIBLE)
-        XCTAssertEqual(challenge.botScoreText.text, "Gaya 0")
+        XCTAssertEqual(challenge.botScoreText.text, "\u{2068}Gaya\u{2069} 0")
         XCTAssertEqual(challenge.ballsText.visibility, AView.GONE)
 
         let quirk = makeAttachedFragment(makeConfig(gameType: .HORSE, limitMode: .BALLS_ONLY, ballLimit: Int(Int32.max)))
@@ -621,7 +623,7 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(horse.scoreText.text, "You\nHORSE 0/5")
         XCTAssertEqual(horse.scoreText.contentDescription, "You 0/5")
         XCTAssertEqual(horse.botScoreText.visibility, AView.VISIBLE)
-        XCTAssertEqual(horse.botScoreText.text, "Gaya\nHORSE 0/5")
+        XCTAssertEqual(horse.botScoreText.text, "\u{2068}Gaya\u{2069}\nHORSE 0/5")
         XCTAssertEqual(horse.botScoreText.maxLines, Int(Int32.max))
         XCTAssertEqual(horse.streakText.text, "turn")
         XCTAssertEqual(horse.ballsText.visibility, AView.GONE)
@@ -639,7 +641,7 @@ final class Game2Tests: XCTestCase {
         live.latestLivePlayers = [LivePlayerState(uid: "other-player", name: " ")]
         live.liveHorseState = LiveHorseState(currentPlayerUid: "other-player")
         live.updateHud()
-        XCTAssertEqual(live.streakText.text, "Player's turn")
+        XCTAssertEqual(live.streakText.text, "\u{2068}Player\u{2069}'s turn")
         XCTAssertEqual(live.scoreText.text, "You 0/5")
         live.liveHorseState = LiveHorseState(currentPlayerUid: "other-player", winnerUid: "other-player")
         live.updateHud()
@@ -697,9 +699,11 @@ final class Game2Tests: XCTestCase {
             LivePlayerState(uid: "e", name: "Eli", score: 1)
         ]
         fragment.renderLiveResult()
-        // Equal scores keep the listener order, with me (appended last) after the others.
+        // Equal scores keep the listener order, with me (appended last) after the others. Android 6b21d6b (cbbbcf9):
+        // every name is isolated (FSI U+2068 ... PDI U+2069).
         XCTAssertEqual(fragment.resultRankText.text,
-                       "1. Cy \u{2014} 12   \u{2022}   2. Player \u{2014} 9   \u{2022}   3. Me \u{2014} 9   \u{2022}   4. Ada \u{2014} 5")
+                       "1. \u{2068}Cy\u{2069} \u{2014} 12   \u{2022}   2. \u{2068}Player\u{2069} \u{2014} 9   \u{2022}   " +
+                       "3. \u{2068}Me\u{2069} \u{2014} 9   \u{2022}   4. \u{2068}Ada\u{2069} \u{2014} 5")
 
         let solo = makeFragment(makeConfig(roomId: nil))
         solo.resultRankText = ATextView()

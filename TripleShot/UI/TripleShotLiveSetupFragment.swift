@@ -1,9 +1,12 @@
 import Foundation
 
-/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android 8720cf8), statement by statement (spec 19 §4.3 and
+/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android 6b21d6b), statement by statement (spec 19 §4.3 and
 /// §4.6.3, room calls spec 05 §4.6), plus `res/layout/fragment_triple_shot_live_setup.xml` built in code
 /// (`TripleShotLiveSetupLayout`, registered for `R.layout.fragment_triple_shot_live_setup`). Android 8720cf8
 /// (f18906f): a failed room action shows OnlineProblemText's short message, never Firebase's own text.
+/// Android 6b21d6b (d01feaf, cbbbcf9): the selected character's line adds its real height (CharacterHeightText) and
+/// isolates its name, the room's player list isolates every name (PlayerNameText), and the OVR counts Jumping where it
+/// counted the old Height rating.
 ///
 /// Image-first LIVE room creation screen. The screen owns the complete host flow: mode selection, character
 /// selection, room creation, lobby state and starting the match. Placeholder portraits are deliberately isolated
@@ -268,11 +271,12 @@ final class TripleShotLiveSetupFragment: AFragment {
 
         selectedCharacterInfo.text = getString(
             R.string.triple_shot_live_setup_character_stats,
-            profile.displayName,
+            PlayerNameText.isolate(name: profile.displayName),
             profile.ratings.inside,
             profile.ratings.midRange,
             profile.ratings.threePoint,
-            profile.ratings.speed
+            profile.ratings.speed,
+            CharacterHeightText.label(context: requireContext(), heightM: profile.ratings.heightM)
         )
     }
 
@@ -388,7 +392,7 @@ final class TripleShotLiveSetupFragment: AFragment {
         let names = players
             .prefix(4)
             .map { player in
-                player.name.kotlinIsBlank ? getString(R.string.triple_shot_live_setup_player_fallback) : player.name
+                PlayerNameText.isolate(name: player.name.kotlinIsBlank ? getString(R.string.triple_shot_live_setup_player_fallback) : player.name)
             }
 
         roomPlayersText.text = names.isEmpty
@@ -474,7 +478,7 @@ final class TripleShotLiveSetupFragment: AFragment {
     func overall(profile: TripleShotCharacterProfile) -> Int {
         let r = profile.ratings
         let sum: Int = r.inside + r.midRange + r.threePoint + r.speed + r.strength +
-            r.height + r.blocking + r.stealing + r.ballHandling
+            r.jumping + r.blocking + r.stealing + r.ballHandling
         return sum / 9
     }
 

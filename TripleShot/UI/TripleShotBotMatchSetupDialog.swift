@@ -1,6 +1,10 @@
 import Foundation
 
-// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame fea74ed), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Port of ui/TripleShotBotMatchSetupDialog.kt (TripleShotGame 6b21d6b), spec 19 sections 4.1, 4.5, 4.6.1, 7 and 8.
+// Android 6b21d6b (d01feaf, 93514e5): a team slot's picker is the same character window as Choose player / Choose
+// opponent (TripleShotCharacterPickerDialog, every quality and the height, titled by the slot), not the old strip of
+// tiles; the Player / Opponent sections show the real height under the name (CharacterHeightText), and their physical
+// line names Jumping where it named Height (speed, strength, jumping, weight).
 // Android fea74ed (77106e2): in a team game the court buttons are TripleShotCourtCatalog.teamCourtIds (the four magical
 // courts too), and an unplayable court falls back to TripleShotCourtCatalog.TEAM_DEFAULT_ID.
 // Android 8720cf8 (8bb700d): a quick second tap on "Play a bot" no longer opens a second setup window under the first
@@ -23,7 +27,8 @@ import Foundation
 // isAuthoredReady, teamSelectionPool, assignUniqueRoster, randomizeTeams, ensureSlots and selectedIdsExcept (Kotlin
 // names), plus five pieces cut out of view code so the parity tests can run them: the `onOrientationChanged` body of
 // the OrientationEventListener object, the court rules of refreshPresentation (`normalizeCourt`,
-// `courtButtonVisibility`), the choice list of showProfilePicker (`profilePickerChoices`) and the checks + result of
+// `courtButtonVisibility`), the choice list of showProfilePicker (`profilePickerChoices`: its `required`, `used` and
+// `selectable` statements) and the checks + result of
 // the Start listener (`startSelection`).
 // Every call happens at the Kotlin statement position; view building stays in `show` in Kotlin order.
 //
@@ -31,8 +36,8 @@ import Foundation
 // Game mode, 8.1); 2 x 2 / 3 x 3 re-randomise every slot including your own (8.2); the same character on both sides is
 // allowed in Shooting / HORSE (8.3); BOB can fill your own Game slot (8.4); the court survives mode changes and
 // normalises to Sunset Pulse (8.5); the physical orientation comes from the raw accelerometer through
-// AOrientationEventListener, never from UIDevice.orientation (8.6); the "Choose player" strip is forced LTR and
-// scrolled to x = 0 (8.7); names clip without ellipsis (8.9); the dialog height is fixed (8.11).
+// AOrientationEventListener, never from UIDevice.orientation (8.6); names clip without ellipsis (8.9); the dialog
+// height is fixed (8.11).
 //
 // iOS: Android's Back key cancels this dialog and its "Choose player" popup; both have a Cancel button and close on a
 // tap outside (as on Android), so no extra on-screen control is added. `pool.shuffled()` (Kotlin: unseeded
@@ -665,6 +670,11 @@ enum TripleShotBotMatchSetupDialog {
             return card
         }
 
+        /**
+         * The picker for one team slot: the same character window as Choose player / Choose opponent, with every
+         * quality and the height (owner 2026-12-03: "The person's own character picker should show all the
+         * qualities"). Characters already in the match are left out.
+         */
         func showProfilePicker(
             title: String,
             current: TripleShotCharacterProfile,
@@ -672,71 +682,15 @@ enum TripleShotBotMatchSetupDialog {
         ) {
             let selectable = state.profilePickerChoices(current: current)
             if selectable.isEmpty { return }
-
-            // The popup is often opened on a narrow portrait phone and Hebrew makes a
-            // HorizontalScrollView start from the RTL edge. In the previous picker that combination
-            // left the first/last card visibly clipped. Keep the card strip LTR (names still use the
-            // locale), add real edge padding, and use a slightly more compact card only inside this
-            // popup. The selected team cards themselves keep their larger size.
-            let pickerChoiceWidthDp: Int
-            if pickerScreenWidthDp < 350 {
-                pickerChoiceWidthDp = 68
-            } else if pickerScreenWidthDp < 410 {
-                pickerChoiceWidthDp = 74
-            } else {
-                pickerChoiceWidthDp = 82
-            }
-            let pickerChoiceHeightDp = pickerChoiceWidthDp <= 68 ? 106 : 114
-            let pickerScroll = AHorizontalScrollView()
-            pickerScroll.isHorizontalScrollBarEnabled = false
-            pickerScroll.overScrollMode = AView.OVER_SCROLL_NEVER
-            pickerScroll.clipToPadding = false
-            pickerScroll.isFillViewport = false
-            pickerScroll.layoutDirection = AView.LAYOUT_DIRECTION_LTR
-            pickerScroll.setPadding(dp(v: 16), dp(v: 2), dp(v: 16), dp(v: 2))
-            let pickerRow = ALinearLayout()
-            pickerRow.orientation = ALinearLayout.HORIZONTAL
-            pickerRow.gravity = AGravity.CENTER_VERTICAL
-            pickerRow.layoutDirection = AView.LAYOUT_DIRECTION_LTR
-            pickerRow.setPadding(dp(v: 2), dp(v: 6), dp(v: 2), dp(v: 6))
-            pickerScroll.addView(
-                pickerRow,
-                AViewGroup.LayoutParams(AViewGroup.LayoutParams.WRAP_CONTENT, AViewGroup.LayoutParams.WRAP_CONTENT)
+            TripleShotCharacterPickerDialog.show(
+                fragment: fragment,
+                mode: TripleShotCharacterPickerDialog.Mode.HUMAN,
+                profiles: selectable,
+                currentId: current.id,
+                canSelect: { _ in true },
+                title: title,
+                onSelected: onPick
             )
-
-            let picker =
-                AMaterialAlertDialogBuilder(context)
-                    .setTitle(title)
-                    .setView(pickerScroll)
-                    .setNegativeButton(res: android.R.string.cancel, nil)
-                    .create()
-
-            for profile in selectable {
-                let choice = playerSlot(
-                    profile: profile,
-                    accent: AColor.parseColor("#7A5AB5"),
-                    slotWidthDp: pickerChoiceWidthDp,
-                    slotHeightDp: pickerChoiceHeightDp,
-                    onClick: { [weak picker] in
-                        onPick(profile)
-                        picker?.dismiss()
-                    }
-                )
-                let choiceParams = ALinearLayout.LayoutParams(dp(v: pickerChoiceWidthDp), dp(v: pickerChoiceHeightDp))
-                choiceParams.marginStart = dp(v: 4)
-                choiceParams.marginEnd = dp(v: 4)
-                pickerRow.addView(choice, choiceParams)
-            }
-            picker.show()
-            let pickerWindow: AWindow? = picker.window
-            if let window = pickerWindow {
-                let maxWidth = dp(v: 520)
-                let desired = (context.resources.displayMetrics.widthPixels.toFloat() * Float(0.98)).toInt()
-                window.setLayout(min(desired, maxWidth), AViewGroup.LayoutParams.WRAP_CONTENT)
-            }
-            // Explicitly start at a clean card boundary instead of the RTL end-position Android may
-            // restore for a newly created HorizontalScrollView.
-            pickerScroll.post { pickerScroll.scrollTo(0, 0) }
         }
 
         func addTeamRoster(
@@ -1047,6 +1001,8 @@ enum TripleShotBotMatchSetupDialog {
         private var selected: TripleShotCharacterProfile
         private let heroImage = AImageView()
         private let nameText = ATextView()
+        /** The real height, under the name (owner 2026-12-03). */
+        private let heightText = ATextView()
         private let archetypeText = ATextView()
         private let availabilityText = ATextView()
         private let statsOne = ATextView()
@@ -1103,6 +1059,10 @@ enum TripleShotBotMatchSetupDialog {
             nameText.textSize = 19
             nameText.setTypeface(nameText.typeface, ATypeface.BOLD)
             nameText.setTextColor(AColor.parseColor("#162932"))
+            heightText.textSize = 12
+            heightText.setTypeface(heightText.typeface, ATypeface.BOLD)
+            heightText.setTextColor(AColor.parseColor("#34464F"))
+            heightText.setPadding(0, dp(v: 1), 0, 0)
             archetypeText.textSize = 12
             archetypeText.setTextColor(AColor.parseColor("#56666F"))
             archetypeText.setPadding(0, dp(v: 2), 0, dp(v: 4))
@@ -1115,6 +1075,7 @@ enum TripleShotBotMatchSetupDialog {
             }
             nameText.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
             textColumn.addView(nameText)
+            textColumn.addView(heightText)
             textColumn.addView(archetypeText)
             textColumn.addView(availabilityText)
             textColumn.addView(statsOne)
@@ -1174,13 +1135,15 @@ enum TripleShotBotMatchSetupDialog {
         private func refresh(fragment: AFragment, accent: Int) {
             if let res = TripleShotCharacterVisualCatalog.previewResId(characterId: selected.id) { heroImage.setImageResource(res) }
             nameText.text = selected.displayName
+            heightText.text = CharacterHeightText.label(context: fragment.requireContext(), heightM: selected.ratings.heightM)
             archetypeText.text = TripleShotBotMatchSetupDialog.archetypeLabel(fragment: fragment, archetype: selected.archetype)
             let selectable = canSelect(selected)
             availabilityText.text = fragment.getString(selectable ? R.string.minik_swish_character_ready : R.string.minik_swish_character_art_pending)
             availabilityText.setTextColor(AColor.parseColor(selectable ? "#0B7B68" : "#9B5C12"))
             let r = selected.ratings
             statsOne.text = fragment.getString(R.string.minik_swish_character_stats_compact_shooting, r.inside, r.midRange, r.threePoint)
-            statsTwo.text = fragment.getString(R.string.minik_swish_character_stats_v207_physical, r.speed, r.strength, r.height, r.weight, r.jumping)
+            // Jumping takes Height's old place (the height is under the name).
+            statsTwo.text = fragment.getString(R.string.minik_swish_character_stats_v207_physical, r.speed, r.strength, r.jumping, r.weight)
             statsThree.text = fragment.getString(R.string.minik_swish_character_stats_v207_creation, r.ballHandling, r.offense, r.agility)
             statsFour.text = fragment.getString(R.string.minik_swish_character_stats_v207_defense, r.defense, r.stealing, r.blocking)
             for (id, card) in rosterCards {

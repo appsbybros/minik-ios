@@ -6,9 +6,11 @@ import XCTest
 // (spec 19 §4.3, §4.6.3, §7) and ui/TripleShotLeaderboardFragment.kt + ui/TripleShotLeaderboardAdapter.kt with
 // res/layout/fragment_triple_shot_leaderboard.xml and item_triple_shot_leaderboard.xml (spec 25 §4.2, §7.2).
 //
-// - OVR golden values: spec 19 §7 (Maya 74, Rooza 75, Mia Essence Skies 85, Uni 32 73, Coach 67 74, Comet 81,
-//   Gaya 81, Kyra 81, FLARE 82, Ace 23 78, Buddy 23 70; BOB 59), recomputed from the Kotlin ratings of
-//   model/TripleShotCharacters.kt.
+// - OVR golden values: Android 6b21d6b (d01feaf) counts Jumping where spec 19 §7 counted Height, over the owner's new
+//   ratings (Maya 77, Rooza 78, Mia Essence Skies 85, Dunkicorn 70, Coach 67 73, Comet 85, Gaya 86, Kyra 84, FLARE 84,
+//   Ace 23 81, Buddy 23 73; BOB 59), recomputed from the Kotlin ratings of model/TripleShotCharacters.kt (6b21d6b).
+// - The selected character's line (6b21d6b): the isolated name (PlayerNameText), the four ratings and the height
+//   (CharacterHeightText), `statsLine`.
 // - Leaderboard rows: the Kotlin string templates of TripleShotLeaderboardAdapter.onBindViewHolder.
 // - Layouts: the XML ids, texts and the attributes the code relies on, read like the Android inflater reads them.
 // - Hosted Live setup (no Firebase call happens before Create): the SETUP state of spec 19 §4.3.2 after
@@ -86,8 +88,17 @@ final class LiveTests: XCTestCase {
             "woman_dark", "rooza", "nova", "unicorn_32", "coach_67", "zephyr", "kyra", "kyra_original", "flare",
             "ace_23", "buddy_23",
         ])
-        XCTAssertEqual(profiles.map { fragment.overall(profile: $0) }, [74, 75, 85, 73, 74, 81, 81, 81, 82, 78, 70])
+        XCTAssertEqual(profiles.map { fragment.overall(profile: $0) }, [77, 78, 85, 70, 73, 85, 86, 84, 84, 81, 73])
         XCTAssertEqual(fragment.overall(profile: TripleShotCharacterRoster.find(id: "bob")!), 59)
+    }
+
+    /// renderSelectedCharacterInfo's text for `profile` (Android 6b21d6b: `%1$s · %6$s · Inside %2$d · ...`).
+    private func statsLine(_ profile: TripleShotCharacterProfile) -> String {
+        return AFormat.format(
+            ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
+            [PlayerNameText.isolate(name: profile.displayName), profile.ratings.inside, profile.ratings.midRange,
+             profile.ratings.threePoint, profile.ratings.speed,
+             CharacterHeightText.label(context: AApplication.shared, heightM: profile.ratings.heightM)])
     }
 
     func testPlaceholderDrawablesFollowTheKotlinWhen() {
@@ -308,12 +319,11 @@ final class LiveTests: XCTestCase {
                     : AResources.getString(R.string.triple_shot_live_setup_coming_soon))
             }
 
-            // renderSelectedCharacterInfo: name, inside, mid-range, three-point, speed.
+            // renderSelectedCharacterInfo: isolated name, inside, mid-range, three-point, speed, height.
             let selectedProfile = TripleShotCharacterRoster.find(id: selectedId)!
-            XCTAssertEqual(find(root, R.id.selectedCharacterInfo, ATextView.self)?.text, AFormat.format(
-                ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
-                [selectedProfile.displayName, selectedProfile.ratings.inside, selectedProfile.ratings.midRange,
-                 selectedProfile.ratings.threePoint, selectedProfile.ratings.speed]))
+            XCTAssertEqual(find(root, R.id.selectedCharacterInfo, ATextView.self)?.text, statsLine(selectedProfile))
+            XCTAssertTrue(find(root, R.id.selectedCharacterInfo, ATextView.self)!.text.contains(
+                CharacterHeightText.label(context: AApplication.shared, heightM: selectedProfile.ratings.heightM)))
         }
     }
 
@@ -355,10 +365,7 @@ final class LiveTests: XCTestCase {
                     XCTAssertEqual((row.getChildAt(index) as? ACardView)?.strokeWidth, liveDp(1), profiles[index].id)
                 }
                 let bob = TripleShotCharacterRoster.find(id: "bob")!
-                XCTAssertEqual(info.text, AFormat.format(
-                    ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
-                    [bob.displayName, bob.ratings.inside, bob.ratings.midRange, bob.ratings.threePoint,
-                     bob.ratings.speed]))
+                XCTAssertEqual(info.text, statsLine(bob))
             }
 
             // A tap on a ready card selects and persists it, and rebuilds the whole row.
@@ -374,10 +381,7 @@ final class LiveTests: XCTestCase {
             XCTAssertEqual(newCard.strokeWidth, liveDp(3))
             XCTAssertEqual(newCard.cardBackgroundColor.defaultColor, AColor.parseColor("#F2FFFC"))
             let nova = profiles[index]
-            XCTAssertEqual(info.text, AFormat.format(
-                ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
-                [nova.displayName, nova.ratings.inside, nova.ratings.midRange, nova.ratings.threePoint,
-                 nova.ratings.speed]))
+            XCTAssertEqual(info.text, statsLine(nova))
         }
     }
 

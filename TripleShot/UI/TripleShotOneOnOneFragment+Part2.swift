@@ -1,7 +1,11 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android fea74ed), part 2 of 2: lines 1634-3389 (1634-3359 at 8720cf8,
-// 1634-3358 at 2ba5512) (spec 16-one2). Android fea74ed (524804f, 780d8e7): a ball knocked out of a dribble is a steal,
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 6b21d6b), part 2 of 2: lines 1636-3383 (1634-3389 at fea74ed,
+// 1634-3359 at 8720cf8, 1634-3358 at 2ba5512) (spec 16-one2). Android 6b21d6b (d01feaf, cbbbcf9): a name in a sentence
+// is isolated in both languages (`bidiSafeName` = model/PlayerNameText.isolate, also inside the bot's score line); the
+// dunk ability counts the size score (`ratings.sizeRating`) where it counted the old height rating; the block rating
+// is the Blocking rating alone (height and jumping count as reach in the court, BlockRules); the court also gets the
+// real heights. Android fea74ed (524804f, 780d8e7): a ball knocked out of a dribble is a steal,
 // not a rebound (TripleShotCourtView.oneOnOneLastLooseBallStealerHuman picks the steal / ball-back messages);
 // fa940d5: after a basket the possession question card opens once the net has finished moving
 // (TripleShotCourtView.netSettleRemainingMs). Android 8720cf8 (36bb507): a pull-back that is not a finite number is no pull-back
@@ -1331,17 +1335,9 @@ extension TripleShotOneOnOneFragment {
         return language == "he" || language == "iw" || language == "ar"
     }
 
-    /**
-     * Keep an English/Latin character name stable inside an RTL sentence without renaming the
-     * actual roster identity. LRI/PDI are invisible Unicode direction isolates.
-     */
+    /** A name inside a sentence, in both languages ([PlayerNameText]). */
     func bidiSafeName(raw: String) -> String {
-        // `raw.any { it in 'A'..'Z' || it in 'a'..'z' }` over UTF-16 units.
-        if isRtlUi() && raw.utf16.contains(where: { ($0 >= 0x41 && $0 <= 0x5A) || ($0 >= 0x61 && $0 <= 0x7A) }) {
-            return Self.ONE2_LRI + raw + Self.ONE2_PDI
-        } else {
-            return raw
-        }
+        return PlayerNameText.isolate(name: raw)
     }
 
     /**
@@ -1354,9 +1350,9 @@ extension TripleShotOneOnOneFragment {
 
     func formatBotScoreText(name: String, score: Int) -> String {
         if isRtlUi() {
-            return Self.ONE2_LRI + name + " \u{00B7} " + String(score) + Self.ONE2_PDI
+            return Self.ONE2_LRI + bidiSafeName(raw: name) + " \u{00B7} " + String(score) + Self.ONE2_PDI
         } else {
-            return name + " \u{00B7} " + String(score)
+            return bidiSafeName(raw: name) + " \u{00B7} " + String(score)
         }
     }
 
@@ -1572,8 +1568,8 @@ extension TripleShotOneOnOneFragment {
             humanStrengthRating: humanProfile.ratings.strength,
             botSpeedRating: botProfile.ratings.speed,
             humanSpeedRating: humanProfile.ratings.speed,
-            botHeightRating: botProfile.ratings.height,
-            humanHeightRating: humanProfile.ratings.height,
+            botHeightRating: botProfile.ratings.sizeRating,
+            humanHeightRating: humanProfile.ratings.sizeRating,
             botBallHandlingRating: botProfile.ratings.ballHandling,
             humanBallHandlingRating: humanProfile.ratings.ballHandling,
             botDefenseRating: botProfile.ratings.defense,
@@ -1586,7 +1582,9 @@ extension TripleShotOneOnOneFragment {
             humanWeightRating: humanProfile.ratings.weight,
             botJumpRating: botProfile.ratings.jumping,
             humanJumpRating: humanProfile.ratings.jumping,
-            defenseLevel: defenseLevel
+            defenseLevel: defenseLevel,
+            botHeightM: botProfile.ratings.heightM,
+            humanHeightM: humanProfile.ratings.heightM
         )
         syncSensorForControlMode()
         takeHumanPossession(showMessage: true)
@@ -1607,23 +1605,21 @@ extension TripleShotOneOnOneFragment {
     }
 
     func effectiveDunkAbility(profile: TripleShotCharacterProfile) -> Int {
-        // `(dunking * 0.70f + jumping * 0.20f + height * 0.10f).toInt().coerceIn(0, 100)`, Float, left to right.
+        // `(dunking * 0.70f + jumping * 0.20f + sizeRating * 0.10f).toInt().coerceIn(0, 100)`, Float, left to right.
         var ability = profile.ratings.dunking.toFloat() * Float(0.70)
         ability = ability + profile.ratings.jumping.toFloat() * Float(0.20)
-        ability = ability + profile.ratings.height.toFloat() * Float(0.10)
+        ability = ability + profile.ratings.sizeRating.toFloat() * Float(0.10)
         return ability
             .toInt()
             .coerceIn(0, 100)
     }
 
+    /**
+     * The Blocking rating. Height and Jumping are no longer mixed in: they count as real reach in the court
+     * (BlockRules, owner 2026-12-03), so they would count twice.
+     */
     func effectiveBlock(profile: TripleShotCharacterProfile) -> Int {
-        // `(blocking * 0.60f + height * 0.22f + jumping * 0.18f).toInt().coerceIn(0, 100)`, Float, left to right.
-        var block = profile.ratings.blocking.toFloat() * Float(0.60)
-        block = block + profile.ratings.height.toFloat() * Float(0.22)
-        block = block + profile.ratings.jumping.toFloat() * Float(0.18)
-        return block
-            .toInt()
-            .coerceIn(0, 100)
+        return profile.ratings.blocking.coerceIn(0, 100)
     }
 
     // L3132-3162 applyHumanShootingRating: no caller (the old rating-scaled error model), not ported.

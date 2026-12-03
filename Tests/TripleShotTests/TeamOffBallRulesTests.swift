@@ -1,7 +1,8 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test app/src/test/.../game/TeamOffBallRulesTest.kt (Android fea74ed): the same cases,
+// Port of the Android unit test app/src/test/.../game/TeamOffBallRulesTest.kt (Android 6b21d6b; d01feaf: the guard's
+// size is BasketballRatings.sizeRating): the same cases,
 // numbers and tolerances. Kotlin `Random(seed)` is `KotlinRandom(seed: Int)` (bit-exact XorWow) and every draw is
 // made in the Kotlin order (the player, the guard, then the pressure / screen draws, then the choice); `x in a..b` on
 // Float/Long is `a <= x && x <= b`; `Move.values()` is `Move.allCases`; `FloatArray.sum()` is a Float
@@ -50,7 +51,7 @@ final class TeamOffBallRulesTest: XCTestCase {
         for _ in 0..<n {
             let r = roster[random.nextInt(roster.count)].ratings
             let guardRatings = roster[random.nextInt(roster.count)].ratings
-            let g = TeamOffBallRules.Guard(guardRatings.height, guardRatings.agility)
+            let g = TeamOffBallRules.Guard(guardRatings.sizeRating, guardRatings.agility)
             let s = TeamOffBallRules.shares(r: r, guard: g, canScreen: true, handlerPressured: random.nextBoolean())
             counts[TeamOffBallRules.choose(s, random.nextFloat()).ordinal] += 1
         }
@@ -105,14 +106,14 @@ final class TeamOffBallRulesTest: XCTestCase {
     }
 
     func testAPlayerTallerThanHisGuardPostsUpMore() {
-        let r = ratings(TripleShotCharacterRoster.ID_NOVA) // height 88
+        let r = ratings(TripleShotCharacterRoster.ID_NOVA) // 1.78 m: size 73
         let shortGuard = TeamOffBallRules.Guard(height: 38, agility: 99)
         let tallGuard = TeamOffBallRules.Guard(height: 89, agility: 57)
         XCTAssertTrue(share(r, .POST_UP, shortGuard) > share(r, .POST_UP, tallGuard) + 0.05)
     }
 
     func testAMidRangeShooterGoesToTheElbowMoreThanAnInsidePlayer() {
-        let r = BasketballRatings(inside: 60, midRange: 92, threePoint: 62, speed: 70, strength: 55, height: 60,
+        let r = BasketballRatings(inside: 60, midRange: 92, threePoint: 62, speed: 70, strength: 55, heightM: 1.68,
                                   blocking: 40, stealing: 50, ballHandling: 70, agility: 65, offense: 75)
         XCTAssertTrue(share(r, .ELBOW) > 2 * share(insidePlayer, .ELBOW))
         XCTAssertTrue(share(r, .ELBOW) > share(r, .SPOT_UP))

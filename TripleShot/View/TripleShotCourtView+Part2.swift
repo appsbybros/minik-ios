@@ -1,6 +1,6 @@
 // TripleShotCourtView+Part2.swift
 //
-// Port of android view/TripleShotCourtView.kt (Android fea74ed) lines 2771-5806 (2779-5770 at 8720cf8,
+// Port of android view/TripleShotCourtView.kt (Android 6b21d6b) lines 2834-5927 (2771-5806 at fea74ed, 2779-5770 at 8720cf8,
 // 2775-5766 at 2ba5512, 2752-5740 at 69f01a4, 2746-5725 at 8cbb29e; the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's) (spec 09-court2). 2ba5512
 // (856864a): a crossover and a spin start the person's hand switch through the floor (humanSwitchHands). 69f01a4 (a3f8ec2, 7dcf388): the dunk's
 // net swish and rim sounds, a loose ball that moves with ReboundPhysics against the solid 1-on-1 basket, and a bot that
@@ -15,6 +15,12 @@
 // pulls the net through NetReaction (33e7e87); a steal knocks the ball toward the stealer's side in court metres
 // (game/StealKnock) and the player who lost the dribble may take it back only after StealKnock's delay
 // (oneOnOneLooseBallStealerHuman, oneOnOneLastLooseBallStealerHuman, logOneOnOneLooseBall; 524804f).
+// 6b21d6b: a dunk needs the hand over the rim from the take-off with the player's real height and jump
+// (oneOnOneCanDunkFrom, game/DunkReach; the person's planned dunk falls back to the plan without it; 30884dd); every
+// steal hand is a Stealing-75 hand and whether it takes the ball is Stealing against Ball handling (StealOdds,
+// ONE_ON_ONE_STEAL_HAND_SKILL01; d01feaf); reaches for the ball and blocks grow with the real height (PlayerBody.forHeight,
+// oneOnOneBlockReach01 and BlockRules.handRadiusScale; d01feaf, fe5d8f1); the jump scale is PlayerBody.jumpScale; the
+// person's steal lunges toward the drawn ball for StealReach.POSE_MS (oneOnOneHumanStealVisualOffset, 2720e9a).
 //
 // Rules (DESIGN 2.9 / 2.10): this file is an extension only. Every stored property lives in part 1
 // (TripleShotCourtView.swift) under its Kotlin name; companion constants are static members declared by the part
@@ -24,12 +30,14 @@
 
 import Foundation
 
-/// Re-entrancy depth of the 1v1 steal lunge offsets (spec 09 §8.8 / §10.3). Android's
+/// Re-entrancy depth of the 1v1 steal lunge offsets (spec 09 §8.8 / §10.3). Until fea74ed Android's
 /// humanRendererState -> oneOnOneHumanStealVisualOffset -> heldBotBallPosition -> botRendererState ->
 /// oneOnOneBotStealVisualOffset -> heldBallPosition -> humanRendererState chain only terminates because the two steal
 /// reaches can never be active at the same time (possession protections outlast the 310 ms reach). While one lunge
 /// is being computed, a nested lunge of either side reports no offset, which is exactly what it reports in every
 /// state Android can reach; it only turns the unreachable both-reaches-active case from a stack overflow into (0, 0).
+/// Since 6b21d6b the person's lunge reads the drawn ball (botShotPresentation.held), so the chain ends there; the
+/// guard is kept on the bot's lunge only, where it can no longer trigger.
 @MainActor private var court2StealLungeDepth = 0
 
 extension TripleShotCourtView {
@@ -138,7 +146,9 @@ extension TripleShotCourtView {
         if distance <= Self.ONE_ON_ONE_BOT_FINISH_RANGE_M &&
             laneOpen &&
             contest <= OneOnOneShotPlan.DUNK_MAX_CONTEST &&
-            dunkAbility >= OneOnOneShotPlan.DUNK_MIN_ABILITY {
+            dunkAbility >= OneOnOneShotPlan.DUNK_MIN_ABILITY &&
+            // Too far from the rim or too short a reach: a one-hand finish near the basket (game/DunkReach).
+            oneOnOneCanDunkFrom(human: false, takeOffM: distance) {
             return .DUNK
         }
         if distance <= Self.ONE_ON_ONE_BOT_CONTESTED_LAYUP_M { return .LAYUP }
@@ -963,16 +973,36 @@ extension TripleShotCourtView {
             "humanPlan run=\(javaString(run.x)),\(javaString(run.y)) speed=\(javaString(khypot(run.x, run.y))) " +
                 "laneOpen=\(laneOpen) contest=\(javaString(contest)) dunkAbility=\(dunkAbility)"
         )
-        return OneOnOneShotPlan.plan(
-            dx: feet.x - hoop.x,
-            dz: feet.z - hoop.z,
-            vx: run.x,
-            vz: run.y,
-            speedCapMps: OneOnOneShotPlan.runSpeedCapMps(speedRating: oneOnOneHumanSpeedRating),
-            dunkAbility: dunkAbility,
-            laneOpen: laneOpen,
-            contest01: contest
-        )
+        func plan(_ ability: Int) -> OneOnOneShotPlan.Plan {
+            return OneOnOneShotPlan.plan(
+                dx: feet.x - hoop.x,
+                dz: feet.z - hoop.z,
+                vx: run.x,
+                vz: run.y,
+                speedCapMps: OneOnOneShotPlan.runSpeedCapMps(speedRating: oneOnOneHumanSpeedRating),
+                dunkAbility: ability,
+                laneOpen: laneOpen,
+                contest01: contest
+            )
+        }
+        let wanted = plan(dunkAbility)
+        if wanted.kind != OneOnOneShotPlan.Kind.DUNK { return wanted }
+        // A take-off too far from the rim, or a jump too short for the height, finishes with one hand near the basket
+        // instead (game/DunkReach, owner 2026-12-03).
+        let takeOffM = khypot(feet.x - hoop.x, feet.z - hoop.z) - khypot(wanted.approachX, wanted.approachZ)
+        if oneOnOneCanDunkFrom(human: true, takeOffM: takeOffM) { return wanted }
+        return plan(0)
+    }
+
+    /** game/DunkReach with the player's real height and jump (game/PlayerBody.rimReachM). */
+    func oneOnOneCanDunkFrom(human: Bool, takeOffM: Float) -> Bool {
+        let heightM = human ? oneOnOneHumanHeightM : oneOnOneBotHeightM
+        let jumping = human ? oneOnOneHumanJumpRating : oneOnOneBotJumpRating
+        let can = DunkReach.canDunk(takeOffM: takeOffM, heightM: heightM, jumping: jumping)
+        ALog.i("TRIPLE_PLAY", "dunkReach human=\(human) takeOffM=\(javaString(takeOffM)) heightM=\(javaString(heightM)) " +
+            "jumping=\(jumping) top=\(javaString(PlayerBody.rimReachM(heightM: heightM, jumping: jumping))) " +
+            "maxTakeOff=\(javaString(DunkReach.maxTakeOffM(jumping: jumping))) can=\(can)")
+        return can
     }
 
     func startOneOnOneJump(human: Bool, startNanos: Int64, airMs: Int64, multiplier: Float) {
@@ -1198,7 +1228,8 @@ extension TripleShotCourtView {
         if ASystem.nanoTime() >= oneOnOneHumanBlockUntilNanos { return false }
         let feet = oneOnOneFeetWorld(human: true)
         let lift = oneOnOneHumanJumpOffsetPx() / density * 0.012
-        let reachTop = lift + Self.ONE_ON_ONE_STANDING_REACH_M + Float(oneOnOneHumanHeightRating.coerceIn(0, 100)) * 0.004
+        // The old reach of a height-75 player (+0.30 m), grown or shrunk with the real height (PlayerBody).
+        let reachTop = lift + PlayerBody.forHeight(referenceM: Self.ONE_ON_ONE_STANDING_REACH_M + 0.30, heightM: oneOnOneHumanHeightM)
         let horizontal = khypot(ball.x - feet.x, ball.z - feet.z)
         return horizontal <= Self.ONE_ON_ONE_DUNK_BLOCK_REACH_M && ball.y <= reachTop + 0.15
     }
@@ -1743,6 +1774,8 @@ extension TripleShotCourtView {
             now + Self.ONE_ON_ONE_STEAL_COOLDOWN_MS * 1_000_000
         oneOnOneHumanStealStartedAtNanos = now
         oneOnOneHumanStealUntilNanos = now + Self.ONE_ON_ONE_STEAL_REACH_MS * 1_000_000
+        oneOnOneHumanStealPoseUntilNanos = now + StealReach.POSE_MS * 1_000_000
+        ALog.i("TRIPLE_PLAY", "steal human pose start")
         oneOnOneHumanStealResolvePosted = true
         invalidate()
 
@@ -1755,21 +1788,23 @@ extension TripleShotCourtView {
 
             let liveBall = heldBotBallPosition()
             let reachHand = oneOnOneHumanStealHandPoint()
-            let effectiveSteal =
-                ((Float(oneOnOneHumanStealRating) * 0.80 + Float(oneOnOneHumanAgilityRating) * 0.20) -
-                    Float(oneOnOneBotBallHandlingRating - 50) * 0.34)
-                    .coerceIn(8, 100)
             let nearSide =
                 oneOnOneBallOnDefenderSide(defenderX: playerX, handlerX: botX, ballX: liveBall.x)
             let sideScale: Float = nearSide ? 1 : 0.64
-            let reach = dp(v: (17 + 18 * (effectiveSteal / 100)) * sideScale)
+            // The hand must really meet the ball (the same hand for everyone, a Stealing-75 hand of before); whether it
+            // then takes it is the person's Stealing against the bot's Ball handling (StealOdds, owner 2026-12-03).
+            let reach = dp(v: (17 + 18 * Self.ONE_ON_ONE_STEAL_HAND_SKILL01) * sideScale)
             let dx = liveBall.x - reachHand.x
             let dy = liveBall.y - reachHand.y
+            let hit = dx * dx + dy * dy <= reach * reach
+            let odds = StealOdds.contactChance(stealing: oneOnOneHumanStealRating, ballHandling: oneOnOneBotBallHandlingRating)
+            let taken = hit && KotlinRandom.Default.nextFloat() < odds
             ALog.i(
                 "TRIPLE_PLAY",
-                "steal human reach hit=\(dx * dx + dy * dy <= reach * reach) handToBallDp=\(AFormat.format("%.1f", ksqrt(dx * dx + dy * dy) / density)) reachDp=\(AFormat.format("%.1f", reach / density))"
+                "steal human reach hit=\(hit) handToBallDp=\(AFormat.format("%.1f", ksqrt(dx * dx + dy * dy) / density)) reachDp=\(AFormat.format("%.1f", reach / density))" +
+                    " stealing=\(oneOnOneHumanStealRating) handling=\(oneOnOneBotBallHandlingRating) odds=\(AFormat.format("%.2f", odds)) taken=\(taken)"
             )
-            if dx * dx + dy * dy <= reach * reach {
+            if taken {
                 botMoveAnimator?.cancel()
                 startOneOnOneStealDeflection(
                     liveBall: liveBall,
@@ -2240,22 +2275,24 @@ extension TripleShotCourtView {
 
             let liveBall = heldBallPosition()
             let reachHand = oneOnOneBotStealHandPoint()
-            let effectiveSteal =
-                ((Float(oneOnOneBotStealRating) * 0.80 + Float(oneOnOneBotAgilityRating) * 0.20) -
-                    Float(oneOnOneHumanBallHandlingRating - 50) * 0.34)
-                    .coerceIn(8, 100)
             let nearSide =
                 oneOnOneBallOnDefenderSide(defenderX: botX, handlerX: playerX, ballX: liveBall.x)
             let sideScale: Float = nearSide ? 1 : 0.62
+            // How close the bot gets is the level's (stealReachScale); whether a hand that meets the ball takes it is
+            // only the bot's Stealing against the person's Ball handling, at every level (StealOdds, owner 2026-12-03).
             let reach =
-                dp(v: (16 + 18 * (effectiveSteal / 100)) * sideScale * oneOnOneDefense.stealReachScale)
+                dp(v: (16 + 18 * Self.ONE_ON_ONE_STEAL_HAND_SKILL01) * sideScale * oneOnOneDefense.stealReachScale)
             let rdx = liveBall.x - reachHand.x
             let rdy = liveBall.y - reachHand.y
+            let hit = rdx * rdx + rdy * rdy <= reach * reach
+            let odds = StealOdds.contactChance(stealing: oneOnOneBotStealRating, ballHandling: oneOnOneHumanBallHandlingRating)
+            let taken = hit && KotlinRandom.Default.nextFloat() < odds
             ALog.i(
                 "TRIPLE_PLAY",
-                "steal bot reach hit=\(rdx * rdx + rdy * rdy <= reach * reach) handToBallDp=\(AFormat.format("%.1f", ksqrt(rdx * rdx + rdy * rdy) / density)) reachDp=\(AFormat.format("%.1f", reach / density)) level=\(oneOnOneDefense.level.name)"
+                "steal bot reach hit=\(hit) handToBallDp=\(AFormat.format("%.1f", ksqrt(rdx * rdx + rdy * rdy) / density)) reachDp=\(AFormat.format("%.1f", reach / density)) level=\(oneOnOneDefense.level.name)" +
+                    " stealing=\(oneOnOneBotStealRating) handling=\(oneOnOneHumanBallHandlingRating) odds=\(AFormat.format("%.2f", odds)) taken=\(taken)"
             )
-            if rdx * rdx + rdy * rdy <= reach * reach {
+            if taken {
                 playerMoveAnimator?.cancel()
                 startOneOnOneStealDeflection(
                     liveBall: liveBall,
@@ -2340,7 +2377,8 @@ extension TripleShotCourtView {
 
     func claimOneOnOneLooseBall(human: Bool) {
         if !oneOnOneEnabled || !oneOnOneLooseBallActive { return }
-        logOneOnOneLooseBall(event: "loose claim by=\(human ? "human" : "bot")")
+        logOneOnOneLooseBall(event: "loose claim by=\(human ? "human" : "bot") humanHeightM=\(javaString(oneOnOneHumanHeightM)) humanJump=\(oneOnOneHumanJumpRating)" +
+            " botHeightM=\(javaString(oneOnOneBotHeightM)) botJump=\(oneOnOneBotJumpRating)")
         stopOneOnOneLooseBall()
         let now = ASystem.nanoTime()
         if human {
@@ -2438,7 +2476,10 @@ extension TripleShotCourtView {
         let horizontal = khypot(ball.x - foot.x, ball.z - foot.z)
         let jumping = now < (human ? oneOnOneHumanJumpUntilNanos : oneOnOneBotJumpUntilNanos)
         let jump = (human ? oneOnOneHumanJumpOffsetPx(now: now) : oneOnOneBotJumpOffsetPx(now: now)) / density * Float(0.012)
-        let reachHeight: Float = jumping ? Float(2.1) + jump : Float(1.45)
+        // Standing reach grows with the player's height, the jump with Jumping (PlayerBody, owner 2026-12-03).
+        let heightM = human ? oneOnOneHumanHeightM : oneOnOneBotHeightM
+        let reachHeight: Float = jumping ? PlayerBody.forHeight(referenceM: Self.ONE_ON_ONE_STANDING_GRAB_M, heightM: heightM) + jump
+            : PlayerBody.forHeight(referenceM: Self.ONE_ON_ONE_GROUND_REACH_M, heightM: heightM)
         if ball.y > reachHeight || horizontal > StealKnock.GRAB_RADIUS_M { return nil }
         if oneOnOneLooseBallAgeSeconds < Self.ONE_ON_ONE_GROUND_PICKUP_MIN_AGE_SECONDS { return nil }
         // After a steal knock the player who lost the dribble reacts later than the stealer.
@@ -2458,8 +2499,9 @@ extension TripleShotCourtView {
         // Run to where the ball will first be low enough to take (it bounces on), not to where it is now.
         let botSpeedMps = Float(3.2) + oneOnOneBotSpeedRating.toFloat() * Float(0.018)
         let botFeet = oneOnOneFeetWorld(human: false)
+        let botGrabM = PlayerBody.forHeight(referenceM: Self.ONE_ON_ONE_STANDING_GRAB_M, heightM: oneOnOneBotHeightM)
         let logical = logicalGround(p: loose.interceptPoint(feetX: botFeet.x, feetZ: botFeet.z, speedMps: botSpeedMps,
-                                                            reachM: Self.ONE_ON_ONE_STANDING_GRAB_M))
+                                                            reachM: botGrabM))
         let targetFootX = logical.x
         let targetFootY = logical.y
 
@@ -2477,8 +2519,8 @@ extension TripleShotCourtView {
         let falling = (worldLooseBall?.velocity.y ?? 0) <= 0.6
         let maxJumpM = dp(v: Self.ONE_ON_ONE_JUMP_HEIGHT_DP) * Self.ONE_ON_ONE_REBOUND_JUMP_MULTIPLIER *
             oneOnOneJumpRatingScale(rating: oneOnOneBotJumpRating) / density * 0.012
-        let inReach = worldBall.y > Self.ONE_ON_ONE_GROUND_REACH_M &&
-            worldBall.y <= Self.ONE_ON_ONE_STANDING_GRAB_M + maxJumpM + 0.35
+        let inReach = worldBall.y > PlayerBody.forHeight(referenceM: Self.ONE_ON_ONE_GROUND_REACH_M, heightM: oneOnOneBotHeightM) &&
+            worldBall.y <= botGrabM + maxJumpM + 0.35
         let rested = now >= oneOnOneBotJumpUntilNanos + Self.ONE_ON_ONE_REBOUND_JUMP_COOLDOWN_MS * 1_000_000
         if falling && inReach && horizontal <= Self.ONE_ON_ONE_REBOUND_JUMP_RANGE_M && rested {
             oneOnOneBotJumpStartedAtNanos = now
@@ -2517,23 +2559,25 @@ extension TripleShotCourtView {
         )
     }
 
+    /**
+     * The visible lunge of the person's steal (game/StealReach, owner 2026-12-03: "has to try"): the body moves toward the
+     * ball on the floor, sideways and in depth. Returns (screen x offset, feet y offset); presentation only.
+     * (6b21d6b: it reads the ball as drawn, botShotPresentation.held, no longer the bot's renderer state, so it needs no
+     * re-entrancy guard.)
+     */
     func oneOnOneHumanStealVisualOffset() -> APointF {
         let now = ASystem.nanoTime()
-        if now >= oneOnOneHumanStealUntilNanos || oneOnOneHumanStealStartedAtNanos <= 0 {
+        if now >= oneOnOneHumanStealPoseUntilNanos || oneOnOneHumanStealStartedAtNanos <= 0 || width <= 0 {
             return APointF(0, 0)
         }
-        // Re-entrancy guard, see court2StealLungeDepth (never triggers in a state Android can reach).
-        if court2StealLungeDepth > 0 { return APointF(0, 0) }
-        court2StealLungeDepth += 1
-        defer { court2StealLungeDepth -= 1 }
-        let total = (oneOnOneHumanStealUntilNanos - oneOnOneHumanStealStartedAtNanos).coerceAtLeast(1)
+        let total = (oneOnOneHumanStealPoseUntilNanos - oneOnOneHumanStealStartedAtNanos).coerceAtLeast(1)
         let p = (Float(now - oneOnOneHumanStealStartedAtNanos) / Float(total)).coerceIn(0, 1)
-        let reachT = Float(sin(Double(p) * Double.pi)).coerceAtLeast(0)
-        let ball = heldBotBallPosition()
-        return APointF(
-            (ball.x - playerX) * 0.13 * reachT,
-            (ball.y - (playerFootY - dp(v: 72))) * 0.05 * reachT
-        )
+        let feet = worldGround(x: playerX, y: playerFootY)
+        // The ball as it is drawn (in the dribbling hand, or loose).
+        let target = (oneOnOneLooseBallActive ? worldLooseBall?.position : nil) ?? botShotPresentation.held
+        let (dx, dz) = StealReach.lungeM(dx: target.x - feet.x, dz: target.z - feet.z, t01: p)
+        let t = backgroundTransform()
+        return APointF(dx / 0.014 * t.scaleX, dz / 0.017 * t.scaleY)
     }
 
     func oneOnOneHumanJumpOffsetPx(now: Int64 = ASystem.nanoTime()) -> Float {
@@ -2546,10 +2590,12 @@ extension TripleShotCourtView {
             oneOnOneBotJumpHeightMultiplier * oneOnOneJumpRatingScale(rating: oneOnOneBotJumpRating)
     }
 
-    /** 50 = neutral. Jump is real reach/vertical, not just animation scale. */
+    /**
+     * How high this player jumps against the court's normal jump: the Jumping rating's real vertical jump
+     * (PlayerBody.jumpScale, owner 2026-12-03: 65 -> 0.76, 75 -> 1, 95 -> 1.71). Jump is real reach, not only the picture.
+     */
     func oneOnOneJumpRatingScale(rating: Int) -> Float {
-        let delta = Float(rating.coerceIn(0, 100) - 50) / 50
-        return delta >= 0 ? 1 + delta * 0.30 : 1 + delta * 0.22
+        return PlayerBody.jumpScale(jumping: rating)
     }
 
     func oneOnOneJumpOffsetPx(now: Int64, started: Int64, until: Int64) -> Float {
@@ -2604,6 +2650,10 @@ extension TripleShotCourtView {
             dp(v: (43 + 22 * (Float(oneOnOneBotBlockRating) / 100)) * oneOnOneDefense.contestWindowScale)
 
         if (forward >= 0 && forward <= maxForward) && lateral <= maxLateral {
+            let reach = oneOnOneBlockReach01(shooterHuman: true)
+            ALog.i("TRIPLE_BLOCK", "bot contest reach01=\(AFormat.format("%.2f", reach)) handScale=\(AFormat.format("%.2f", BlockRules.handRadiusScale(reach01: reach)))" +
+                " shooterHeightM=\(javaString(oneOnOneHumanHeightM)) shooterJump=\(oneOnOneHumanJumpRating) defenderHeightM=\(javaString(oneOnOneBotHeightM))" +
+                " defenderJump=\(oneOnOneBotJumpRating) blocking=\(oneOnOneBotBlockRating)")
             oneOnOneBotContestActive = true
             botPullBack = 0.62
             botBallVisible = false
@@ -2635,6 +2685,24 @@ extension TripleShotCourtView {
         return APointF(botX + dx / len * reach, shoulderY + dy / len * reach)
     }
 
+    /**
+     * How well the defender's highest hand gets up to where this shooter lets the ball go: heights and jumps in metres
+     * (BlockRules, owner 2026-12-03). A layup or dunk is let go at the top of the whole jump.
+     */
+    func oneOnOneBlockReach01(shooterHuman: Bool) -> Float {
+        let finish = shooterHuman ? oneOnOneHumanActiveFinish : oneOnOneBotActiveFinish
+        let share = finish == OneOnOneDriveFinish.JUMPER ? BlockRules.JUMP_SHOT_JUMP_SHARE : BlockRules.RIM_FINISH_JUMP_SHARE
+        let reach: Float
+        if shooterHuman {
+            reach = BlockRules.reach01(shooterHeightM: oneOnOneHumanHeightM, shooterJumping: oneOnOneHumanJumpRating,
+                                       defenderHeightM: oneOnOneBotHeightM, defenderJumping: oneOnOneBotJumpRating, jumpShare: share)
+        } else {
+            reach = BlockRules.reach01(shooterHeightM: oneOnOneBotHeightM, shooterJumping: oneOnOneBotJumpRating,
+                                       defenderHeightM: oneOnOneHumanHeightM, defenderJumping: oneOnOneHumanJumpRating, jumpShare: share)
+        }
+        return reach
+    }
+
     // MARK: - Shot-block physics hooks (Kotlin 5145-5243), called per physics sub-step
 
     func applyOneOnOneBotBlockToHumanShot(
@@ -2650,7 +2718,9 @@ extension TripleShotCourtView {
 
         let ball = humanShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale())
         let handWorld = releaseSocket(human: false, motion: TripleShotPlayerRenderer.Motion.BLOCK)
-        let reachMetres = Float(0.38) + Float(0.12) * (oneOnOneBotBlockRating.toFloat() / Float(100))
+        // A short, low-jumping defender's hand hardly gets up to a tall, high-jumping shooter's release (BlockRules).
+        let reachMetres = (Float(0.38) + Float(0.12) * (oneOnOneBotBlockRating.toFloat() / Float(100))) *
+            BlockRules.handRadiusScale(reach01: oneOnOneBlockReach01(shooterHuman: true))
         let distance = ksqrt((ball.x - handWorld.x) * (ball.x - handWorld.x) + (ball.y - handWorld.y) * (ball.y - handWorld.y) +
                              (ball.z - handWorld.z) * (ball.z - handWorld.z))
         if distance > reachMetres { return }
@@ -2658,6 +2728,7 @@ extension TripleShotCourtView {
         if reflectBallFromDefenderHand(state: state, handX: hand.0, handY: hand.1,
                                        collisionRadius: reachMetres * geometry.ballRadius / Float(0.21)) {
             oneOnOneHumanShotBlocked = true
+            ALog.i("TRIPLE_BLOCK", "bot blocked the person's shot")
             oneOnOneBotContestActive = false
             botPullBack = 0
             kickBlockedBallAwayFromHoop(state: state, geometry: geometry, strength: 0.72)
@@ -2680,7 +2751,8 @@ extension TripleShotCourtView {
 
         let ball = botShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale())
         let handWorld = releaseSocket(human: true, motion: TripleShotPlayerRenderer.Motion.BLOCK)
-        let reachMetres = Float(0.38) + Float(0.12) * (oneOnOneHumanBlockRating.toFloat() / Float(100))
+        let reachMetres = (Float(0.38) + Float(0.12) * (oneOnOneHumanBlockRating.toFloat() / Float(100))) *
+            BlockRules.handRadiusScale(reach01: oneOnOneBlockReach01(shooterHuman: false))
         let distance = ksqrt((ball.x - handWorld.x) * (ball.x - handWorld.x) + (ball.y - handWorld.y) * (ball.y - handWorld.y) +
                              (ball.z - handWorld.z) * (ball.z - handWorld.z))
         if distance > reachMetres { return }

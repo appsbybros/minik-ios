@@ -1,7 +1,8 @@
 import Foundation
 
-/// Port of `ui/TripleShotGameFragment.kt` (Android fea74ed), part 1: Kotlin lines 1-1959 at fea74ed (1-1952 at
-/// 2ba5512 / 8720cf8) (DESIGN 2.9).
+/// Port of `ui/TripleShotGameFragment.kt` (Android 6b21d6b), part 1: Kotlin lines 1-1959 at 6b21d6b and fea74ed
+/// (1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b (cbbbcf9): Live HORSE names in sentences (the current
+/// player, the winner, the final penalty list) are isolated (model/PlayerNameText).
 ///
 /// This file declares the class, ALL stored properties of the whole Kotlin class (L89-230 and the tutorial
 /// placement state of L2806-2823), every override of the
@@ -1338,11 +1339,11 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         if state.turnNumber == liveHorseLastHandledTurn { return }
         liveHorseLastHandledTurn = state.turnNumber
 
-        let currentName =
+        let currentName = PlayerNameText.isolate(name:
             latestLivePlayers
                 .first { $0.uid == state.currentPlayerUid }
                 .map { $0.name.kotlinIsBlank ? "Player" : $0.name }
-                ?? "Player"
+                ?? "Player")
 
         if state.currentPlayerUid != myUid {
             horseWaitingForSpot = false
@@ -1590,11 +1591,11 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         handler.removeCallbacks(clockRunnable)
 
         let myUid = firebase.currentUid() ?? ""
-        let winnerName =
+        let winnerName = PlayerNameText.isolate(name:
             latestLivePlayers
                 .first { $0.uid == state.winnerUid }
                 .map { $0.name.kotlinIsBlank ? "Player" : $0.name }
-                ?? "Player"
+                ?? "Player")
 
         resultOverlay.visibility = AView.GONE
         resultScoreText.text =
@@ -1608,7 +1609,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             state.playerOrder.compactMap { (uid: String) -> (name: String, penalties: Int)? in
                 guard let player = latestLivePlayers.first(where: { $0.uid == uid }) else { return nil }
                 let penalties = state.penalties[uid] ?? 0
-                return (name: player.name.kotlinIsBlank ? "Player" : player.name, penalties: penalties)
+                return (name: PlayerNameText.isolate(name: player.name.kotlinIsBlank ? "Player" : player.name), penalties: penalties)
             }
 
         resultStatsText.text =

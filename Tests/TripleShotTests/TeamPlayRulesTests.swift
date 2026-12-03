@@ -1,7 +1,8 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test app/src/test/.../game/TeamPlayRulesTest.kt (Android 69f01a4): the same cases,
+// Port of the Android unit test app/src/test/.../game/TeamPlayRulesTest.kt (Android 6b21d6b; d01feaf: the person's
+// steal is StealOdds): the same cases,
 // numbers and tolerances. Kotlin `x in a..b` on Float is `a <= x && x <= b`; a Kotlin destructured Pair is a Swift
 // tuple.
 
@@ -245,15 +246,10 @@ final class TeamPlayRulesTest: XCTestCase {
         XCTAssertTrue(!AlleyOopRules.airThrowIsAlleyOop(2.5))
     }
 
-    func testStealOddsAreTheSameRatingRuleAsBefore() {
-        // Old formula: ((stealing*0.48 + agility*0.25) - (handling*0.48 + handlerAgility*0.12) + 30) / 100, 8%..58%.
-        let chance = TeamStealRules.humanStealChance(stealing: 86, agility: 90, handlerBallHandling: 88,
-                                                     handlerAgility: 91)
-        let steal: Float = 86 * 0.48 + 90 * 0.25
-        let protect: Float = 88 * 0.48 + 91 * 0.12
-        let expected: Float = (steal - protect + 30) / 100
-        XCTAssertEqual(expected, chance, accuracy: 0.0001)
-        XCTAssertEqual(0.58, TeamStealRules.humanStealChance(100, 100, 0, 0), accuracy: 0.0001)
-        XCTAssertEqual(0.08, TeamStealRules.humanStealChance(0, 0, 100, 100), accuracy: 0.0001)
+    func testThePersonsStealIsTheSameRuleAsTheComputers() {
+        // Stealing against Ball handling only (StealOdds), for the person exactly as for the computer.
+        XCTAssertEqual(StealOdds.teamReachChance(88, 92), TeamStealRules.humanStealChance(stealing: 88, handlerBallHandling: 92),
+                       accuracy: 0)
+        XCTAssertTrue(TeamStealRules.humanStealChance(88, 64) > 2 * TeamStealRules.humanStealChance(88, 94) - 0.01)
     }
 }

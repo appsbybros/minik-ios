@@ -1,7 +1,10 @@
 import Foundation
 
-// Port of ui/TripleShotGameFragment.kt (Android fea74ed), lines 1960-4170 (1953-4142 at 2ba5512 / 8720cf8): part 2
-// of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member order kept.
+// Port of ui/TripleShotGameFragment.kt (Android 6b21d6b), lines 1960-4171 (1960-4170 at fea74ed, 1953-4142 at 2ba5512 /
+// 8720cf8): part 2 of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
+// order kept. 6b21d6b (cbbbcf9): every player's and bot's name put into a sentence or a score line is isolated
+// (model/PlayerNameText): `currentBotDisplayName`, the bot's live name, the result lines, the Live HORSE turn line,
+// the live ranking and the opponents' score lines.
 // fea74ed (fa940d5, fea74ed): `afterNetSettles` runs the answer review of a made basket once the net has finished
 // moving (TripleShotCourtView.netSettleRemainingMs, game/NetReaction): the local HORSE resolution (the made-basket
 // celebration now starts at once) and the bot match's bot shot wait for it, like part 1's own shot and Live HORSE.
@@ -1521,12 +1524,13 @@ extension TripleShotGameFragment {
                     streak = liveHorseText(hebrew: "התור שלכם", english: "Your turn")
                 } else {
                     let currentPlayer = latestLivePlayers.first(where: { $0.uid == state.currentPlayerUid })
-                    let name: String
+                    let rawName: String
                     if let currentPlayer {
-                        name = currentPlayer.name.kotlinIsBlank ? "Player" : currentPlayer.name
+                        rawName = currentPlayer.name.kotlinIsBlank ? "Player" : currentPlayer.name
                     } else {
-                        name = "Player"
+                        rawName = "Player"
                     }
+                    let name = PlayerNameText.isolate(name: rawName)
                     streak = liveHorseText(hebrew: "התור של \(name)", english: "\(name)'s turn")
                 }
             } else {
@@ -1581,8 +1585,9 @@ extension TripleShotGameFragment {
         let botScoreLine: String
         if config.isBotMatch {
             let botName: String
+            // `botState?.name?.takeIf { it.isNotBlank() }?.let { PlayerNameText.isolate(it) } ?: currentBotDisplayName()`
             if let botState {
-                botName = botState.name.kotlinIsBlank ? currentBotDisplayName() : botState.name
+                botName = !botState.name.kotlinIsBlank ? PlayerNameText.isolate(name: botState.name) : currentBotDisplayName()
             } else {
                 botName = currentBotDisplayName()
             }
@@ -1701,28 +1706,28 @@ extension TripleShotGameFragment {
                 "\n\n" +
                 getString(
                     R.string.minik_swish_opponent_score_line,
-                    botState.name,
+                    PlayerNameText.isolate(name: botState.name),
                     botState.score
                 )
 
             if scoring.totalScore > botState.score {
                 resultRankText.text = getString(
                     R.string.minik_swish_character_bot_result_win,
-                    botState.name,
+                    PlayerNameText.isolate(name: botState.name),
                     scoring.totalScore,
                     botState.score
                 )
             } else if scoring.totalScore < botState.score {
                 resultRankText.text = getString(
                     R.string.minik_swish_character_bot_result_loss,
-                    botState.name,
+                    PlayerNameText.isolate(name: botState.name),
                     scoring.totalScore,
                     botState.score
                 )
             } else {
                 resultRankText.text = getString(
                     R.string.minik_swish_character_bot_result_tie,
-                    botState.name,
+                    PlayerNameText.isolate(name: botState.name),
                     scoring.totalScore
                 )
             }
@@ -1831,7 +1836,7 @@ extension TripleShotGameFragment {
 
         resultRankText.text =
             merged.enumerated().map { index, player in
-                "\(index + 1). \(player.name.kotlinIsBlank ? "Player" : player.name) \u{2014} \(player.score)"
+                "\(index + 1). \(PlayerNameText.isolate(name: player.name.kotlinIsBlank ? "Player" : player.name)) \u{2014} \(player.score)"
             }.joined(separator: "   \u{2022}   ")
     }
 
@@ -1845,11 +1850,12 @@ extension TripleShotGameFragment {
             ?? TripleShotCharacterRoster.bob
     }
 
+    /** The bot's name, isolated for the sentences it goes into ([PlayerNameText]). */
     func currentBotDisplayName() -> String {
         if let name = botOpponent?.snapshot().name, !name.kotlinIsBlank {
-            return name
+            return PlayerNameText.isolate(name: name)
         }
-        return currentBotProfile().displayName
+        return PlayerNameText.isolate(name: currentBotProfile().displayName)
     }
 
     /// Kotlin `neutralRes: Int = maleRes`: `nil` stands for "the male resource".
@@ -2029,7 +2035,7 @@ extension TripleShotGameFragment {
             scoreLine.text =
                 getString(
                     R.string.minik_swish_opponent_score_line,
-                    p.name,
+                    PlayerNameText.isolate(name: p.name),
                     p.score
                 )
 

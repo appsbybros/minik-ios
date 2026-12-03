@@ -1,13 +1,17 @@
 import Foundation
 
-// Port of view/BasketballSpriteCompletion.kt (Android fea74ed; 4b3a52a: Rooza's raised-arm and Coach's release
-// heights; 091a554: picture heights, round 3), statement by statement (spec 07 §3.2, §4.1.1,
+// Port of view/BasketballSpriteCompletion.kt (Android 6b21d6b; 4b3a52a: Rooza's raised-arm and Coach's release
+// heights; 091a554: picture heights, round 3; 70b7a4d: Dunkicorn's second side running step and Mia's front and side
+// follow-throughs measured at game size), statement by statement (spec 07 §3.2, §4.1.1,
 // §4.1.2, §6.3.1). The 24-pose tables are transcribed literally (same order, same Float literals); `frame()` computes
 // the socket as `w * x`, `h * y` in Float at run time like Kotlin.
 
 /**
  * Generated bindings; source/crops/pivots are in art/basketball-20261006/manifest.json. The last number is the drawn
  * height in dp; some were set from measurements of the drawn body on 2026-12-02 (see TripleShotCharacterVisualCatalog).
+ * 2026-12-03 (measured at game size against the standing and running pictures): Dunkicorn's second side running step
+ * (unicorn_32_08) 200 -> 177 like his first step (same crop, it pulsed 13% bigger), Mia's front and side follow-throughs
+ * (nova_15, nova_17) 225 -> 205 (shorts, legs and shoes 10-12% bigger than standing).
  */
 enum BasketballSpriteCompletion {
     private static func frame(res: ADrawableRes, w: Float, h: Float, x: Float, y: Float, height: Float) -> CharacterSpriteFrame {
@@ -123,7 +127,7 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_unicorn_32_05, w: 165, h: 250, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_unicorn_32_06, w: 164, h: 241, x: 0.74, y: 0.55, height: 200),
             frame(res: R.drawable.basket_unicorn_32_07, w: 210, h: 227, x: 0.74, y: 0.55, height: 177),
-            frame(res: R.drawable.basket_unicorn_32_08, w: 198, h: 227, x: 0.74, y: 0.55, height: 200),
+            frame(res: R.drawable.basket_unicorn_32_08, w: 198, h: 227, x: 0.74, y: 0.55, height: 177),
             frame(res: R.drawable.basket_unicorn_32_09, w: 197, h: 228, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_unicorn_32_10, w: 209, h: 231, x: 0.51, y: 0.58, height: 177),
             frame(res: R.drawable.basket_unicorn_32_11, w: 185, h: 232, x: 0.83, y: 0.45, height: 177),
@@ -234,9 +238,9 @@ enum BasketballSpriteCompletion {
             frame(res: R.drawable.basket_nova_12, w: 111, h: 275, x: 0.5, y: 0.055, height: 237),
             frame(res: R.drawable.basket_nova_13, w: 108, h: 273, x: 0.5, y: 0.055, height: 237),
             frame(res: R.drawable.basket_nova_14, w: 66, h: 275, x: 0.69, y: 0.055, height: 237),
-            frame(res: R.drawable.basket_nova_15, w: 112, h: 281, x: 0.28, y: 0.035, height: 225),
+            frame(res: R.drawable.basket_nova_15, w: 112, h: 281, x: 0.28, y: 0.035, height: 205),
             frame(res: R.drawable.basket_nova_16, w: 118, h: 288, x: 0.68, y: 0.035, height: 225),
-            frame(res: R.drawable.basket_nova_17, w: 114, h: 283, x: 0.68, y: 0.035, height: 225),
+            frame(res: R.drawable.basket_nova_17, w: 114, h: 283, x: 0.68, y: 0.035, height: 205),
             frame(res: R.drawable.basket_nova_18, w: 221, h: 193, x: 0.68, y: 0.035, height: 168),
             frame(res: R.drawable.basket_nova_19, w: 207, h: 193, x: 0.68, y: 0.035, height: 168),
             frame(res: R.drawable.basket_nova_20, w: 229, h: 197, x: 0.68, y: 0.035, height: 168),

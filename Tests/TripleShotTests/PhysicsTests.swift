@@ -78,7 +78,9 @@ final class BasketballMovementTest: XCTestCase {
     }
 }
 
-// MARK: - BasketballVisualMotionTest.kt (Android fea74ed: facing ints are the renderer's Facing ordinals)
+// MARK: - BasketballVisualMotionTest.kt (Android 6b21d6b: facing ints are the renderer's Facing ordinals; 7a66b3d /
+// 527f7de: eight views with diagonals = true. Kotlin's named `diagonals = true` / `aimAngleDeg = x` are the positional
+// form with the Kotlin default NaN for the aim.)
 
 /** Facing ordinals as the renderer's Facing enum: BACK = 0, SIDE = 1, FRONT = 2. */
 final class BasketballVisualMotionTest: XCTestCase {
@@ -126,6 +128,54 @@ final class BasketballVisualMotionTest: XCTestCase {
         }
         XCTAssertEqual(seen.map { $0.0 }, [side, front, side])
         XCTAssertEqual(seen.map { $0.1 }, [true, false, false])
+    }
+
+    func testWithThreeQuarterPicturesADiagonalRunShowsTheDiagonalAndKeepsTheFourViewPicture() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, side, side, false, false, Float.nan, true)
+        // Running right and toward the camera at the same speed (metres): 135 degrees as the camera sees it.
+        for i in 1...40 { v.update(Int64(i) * 20, Float(i) * 3.4, Float(i) * 1.4, side, side, false, false, Float.nan, true) }
+        XCTAssertEqual(SpriteFacing.View8.TOWARD_RIGHT, v.view8)
+        XCTAssertEqual(side, v.facing); XCTAssertFalse(v.mirror)
+    }
+
+    func testAShotAimFacesTheBasketAtTheNearestEighthAtOnce() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, back, side, false, false, Float.nan, true)
+        v.update(16, 0, 0, back, side, false, true, 320, true)
+        XCTAssertEqual(SpriteFacing.View8.AWAY_LEFT, v.view8); XCTAssertEqual(back, v.facing)
+    }
+
+    func testWithoutThreeQuarterPicturesNothingChanges() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, side, side, false, false)
+        for i in 1...40 { v.update(Int64(i) * 20, Float(i) * 3.4, Float(i) * 1.4, side, side, false, false, 135) }
+        XCTAssertEqual(SpriteFacing.View8.RIGHT, v.view8); XCTAssertEqual(side, v.facing)
+    }
+
+    func testADefenderSlidingSidewaysWhileFacingTheBallKeepsFacingIt() {
+        // Facing the camera (the game turned the defender to the ball) while sliding along the court: 123 degrees on screen.
+        let v = BasketballVisualMotion(cameraRightX: 0.8351647, cameraRightZ: -0.55)
+        v.update(0, 0, 0, front, side, false, false, Float.nan, true)
+        for i in 1...40 {
+            v.update(Int64(i) * 20, Float(i) * 3, 0, front, side, false, false, Float.nan, true)
+            XCTAssertEqual(SpriteFacing.View8.TOWARD, v.view8, "\(i)")
+        }
+    }
+
+    func testAShortStopKeepsTheDiagonal() {
+        let v = BasketballVisualMotion(); v.update(0, 0, 0, side, side, false, false, Float.nan, true)
+        for i in 1...40 { v.update(Int64(i) * 20, Float(i) * 3.4, Float(i) * 1.4, side, side, false, false, Float.nan, true) }
+        XCTAssertEqual(SpriteFacing.View8.TOWARD_RIGHT, v.view8)
+        // Kotlin `40*3.4f`: an Int times a Float.
+        for i in 41...50 { v.update(Int64(i) * 20, 40 * Float(3.4), 40 * Float(1.4), side, side, false, false, Float.nan, true) }
+        XCTAssertEqual(SpriteFacing.View8.TOWARD_RIGHT, v.view8)
+    }
+
+    func testTheCameraTurnIsAppliedToTheRun() {
+        // A camera turned like the game's (right = 0.835, -0.55): a run straight along source x is not straight right.
+        let v = BasketballVisualMotion(cameraRightX: 0.8351647, cameraRightZ: -0.55)
+        v.update(0, 0, 0, side, side, false, false, Float.nan, true)
+        for i in 1...40 { v.update(Int64(i) * 20, Float(i) * 3, 0, side, side, false, false, Float.nan, true) }
+        // dx along the floor -> toward = 0.55 * dx: about 123 degrees, the front three-quarter view.
+        XCTAssertEqual(SpriteFacing.View8.TOWARD_RIGHT, v.view8)
     }
 }
 
