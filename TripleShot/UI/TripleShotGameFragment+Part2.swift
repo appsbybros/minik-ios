@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of ui/TripleShotGameFragment.kt (Android 6b21d6b), lines 1960-4171 (1960-4170 at fea74ed, 1953-4142 at 2ba5512 /
-// 8720cf8): part 2 of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
+// Port of ui/TripleShotGameFragment.kt (Android b0a04a9), lines 1974-4281 (1960-4171 at 6b21d6b, 1960-4170 at fea74ed,
+// 1953-4142 at 2ba5512 / 8720cf8): part 2 of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
 // order kept. 6b21d6b (cbbbcf9): every player's and bot's name put into a sentence or a score line is isolated
 // (model/PlayerNameText): `currentBotDisplayName`, the bot's live name, the result lines, the Live HORSE turn line,
 // the live ranking and the opponents' score lines.
@@ -10,7 +10,7 @@ import Foundation
 // celebration now starts at once) and the bot match's bot shot wait for it, like part 1's own shot and Live HORSE.
 //
 // - Only methods, the nested `TutorialStep` enum (Kotlin L62-68) and `LiveTurnEvent` enum (L75-87), the nested
-//   `TutorialFit` class (L2818, assigned to this part) and the companion object live here. Every stored property of
+//   `TutorialFit` class (L2894 at b0a04a9, assigned to this part) and the companion object live here. Every stored property of
 //   the Kotlin class is declared by part 1 (TripleShotGameFragment.swift).
 //   Kotlin `private` members are internal (split class). Companion constants are `static let` members, read as
 //   `TripleShotGameFragment.NAME` from instance code.
@@ -24,6 +24,13 @@ import Foundation
 // - Android 2ba5512: `horseScoreLabel` shows the whole name, then HorseMarks (letters in English, dots in Hebrew);
 //   `qaHorseMarks` (debug launch extra "qaHorseMarks") is not ported (DESIGN 3: no debug launch extras on iOS) and
 //   returns the real count, the release behaviour.
+// - b0a04a9 (6aeefb4, f7aaf84, 357bf6f, c25a68f): HORSE's own shot-style window (`showHorseShotChoice`) is gone: its
+//   choice is in the "How to shoot" window, `showControlsHelp` (ui/ShootingControlsWindow), which also changes the
+//   controls (the sensors follow at once), holds a local game's clock while it is open and starts free practice's
+//   first guide when it closes. `updateAnswerSpotBand` gives the court the band its answer spots must show in
+//   (TripleShotCourtView.setAnswerSpotBand). The guide's panel stands at the bottom on a tall screen, with a question
+//   and while aiming (`bottomPanelCap`, TutorialPanelPlacement.bottomPanelHeight, TUTORIAL_MIN_COURT_DP), and its
+//   aim / pull / throw / free-play pages have touch-only texts when phone motion is off (`sensor.motionEnabled`).
 // - No iOS-only control here: the exit control that replaces Android's system Back in every mode and phase
 //   (spec 14 sections 8.22 and 10 Q6) is part 1's HUD exit button (`IOS_EXIT_BUTTON_ID`, DESIGN 12.3).
 
@@ -788,17 +795,89 @@ extension TripleShotGameFragment {
         }
     }
 
-    func showHorseShotChoice() {
-        let he = ["he", "iw"].contains(resources.configuration.locales[0].language)
-        let prefs = requireContext().getSharedPreferences("basketball_controls", 0)
-        let options = he ? ["זריקה עם קשת עזר", "זריקת קפיצה \u{2014} בלי קשת עזר"] : ["Shot with aiming arc", "Jump shot \u{2014} no aiming arc"]
-        AAppCompatAlertDialog.Builder(requireContext())
-            .setTitle(he ? "איך תרצו לזרוק?" : "Choose your shot")
-            .setSingleChoiceItems(options, prefs.getBoolean("horseJump", false) ? 1 : 0) { [weak self] dialog, index in
-                prefs.edit().putBoolean("horseJump", index == 1).apply(); self?.courtView.setHorseJumpShot(enabled: index == 1); dialog.dismiss()
+    /**
+     * The part of the court the answer spots must show in, so every letter can be read and tapped (owner 2026-12-04:
+     * "Answer spots must always be fully on screen and readable"): below the score bar and the question card, above
+     * the exit button and the live players' strip, with room for the letter. The court view's camera frames the
+     * spots inside it while an answer can be chosen.
+     */
+    func updateAnswerSpotBand() {
+        if !isAdded || courtView == nil || courtView.height <= 0 { return }
+        let offset = Float(courtView.top) + courtView.translationY
+        var top = Float(Swift.max(topHud.bottom, isQuestionUiShown() ? questionCard.bottom : 0))
+        var bottom = Float(courtView.bottom)
+        // The step-by-step guide's panel at the bottom: the players, the answer spots and the ball stay above it.
+        var framePlayers = false
+        if tutorialCard != nil && tutorialCard.visibility == AView.VISIBLE && tutorialCard.height > 0 &&
+            tutorialDockEdge == TutorialPanelPlacement.Edge.BOTTOM {
+            bottom = kmin(bottom, Float(tutorialCard.top))
+            framePlayers = true
+        }
+        // `persistentExit?.takeIf { it.visibility == View.VISIBLE && it.height > 0 }?.let { ... }`
+        if let exit = persistentExit, exit.visibility == AView.VISIBLE && exit.height > 0 {
+            bottom = kmin(bottom, Float(exit.top))
+        }
+        if opponentsScroll != nil && opponentsScroll.visibility == AView.VISIBLE && opponentsScroll.height > 0 {
+            bottom = kmin(bottom, Float(opponentsScroll.top))
+        }
+        top += Float(dp(v: TripleShotGameFragment.ANSWER_SPOT_LETTER_ROOM_DP))
+        bottom -= Float(dp(v: TripleShotGameFragment.ANSWER_SPOT_BOTTOM_GAP_DP))
+        courtView.setAnswerSpotBand(top - offset, bottom - offset, framePlayers)
+    }
+
+    // Kotlin L2676-2681: `controlsWindowAtStart`, `tutorialAfterControls`, `controlsWindowShowing` and
+    // `clockHeldForControls` are stored properties, declared in part 1.
+
+    /**
+     * "How to shoot" (game/ShootingControls, owner 2026-12-04): how to aim, build the arc and shoot by touch, what phone
+     * motion adds, HORSE's spot and shot style, and the way to change the controls. A local game's clock waits while
+     * it is open; a live room's clock is shared and cannot.
+     */
+    func showControlsHelp() {
+        if !isAdded || ended || controlsWindowShowing { return }
+        let context = requireContext()
+        controlsWindowShowing = true
+        if !config.isMultiplayer && !isAnyHorseMode() && config.limitMode != GameLimitMode.BALLS_ONLY && !clockHeldForControls {
+            handler.removeCallbacks(clockRunnable)
+            clockHeldForControls = true
+        }
+        let horseStyle: ShootingControlsWindow.HorseStyle?
+        if isAnyHorseMode() {
+            horseStyle = ShootingControlsWindow.HorseStyle(jump: ShootingControlsWindow.horseJump(context: context)) { [weak self] jump in
+                context.getSharedPreferences("basketball_controls", 0).edit().putBoolean(HorseShotChoice.PREF_JUMP, jump).apply()
+                if let self = self, self.courtView != nil { self.courtView.setHorseJumpShot(enabled: jump) }
             }
-            .setNeutralButton(he ? "איך משחקים" : "How to play") { [weak self] _, _ in self?.startTutorial(replay: true) }
-            .setNegativeButton(he ? "חזרה למשחק" : "Back to game", nil).show()
+        } else {
+            horseStyle = nil
+        }
+        ShootingControlsWindow.showHelp(
+            context: context,
+            horse: isAnyHorseMode(),
+            horseStyle: horseStyle,
+            // The step-by-step guide the old "?" opened stays one tap away, in every shooting game.
+            stepByStep: { [weak self] in
+                guard let self = self else { return }
+                self.tutorialAfterControls = false
+                self.startTutorial(replay: true)
+            },
+            onMethodChanged: { [weak self] method in
+                guard let self = self else { return }
+                if self.sensor != nil { self.sensor.setMotionEnabled(ShootingControls.usesMotion(method)) }
+                if self.tutorialActive { self.updateTutorialUi() } // its pages speak of the phone only when phone motion is on
+            },
+            onClosed: { [weak self] in
+                guard let self = self else { return }
+                self.controlsWindowShowing = false
+                if self.clockHeldForControls {
+                    self.clockHeldForControls = false
+                    if self.isAdded && !self.ended { self.handler.postDelayed(self.clockRunnable, 1000) }
+                }
+                if self.tutorialAfterControls && self.isAdded && !self.ended {
+                    self.tutorialAfterControls = false
+                    self.startTutorial(replay: false)
+                }
+            }
+        )
     }
 
     func addChallengeExitLink() {
@@ -1066,16 +1145,33 @@ extension TripleShotGameFragment {
             )
             cap = Swift.max(bottomLimit - (topHud.bottom + dp(v: 46)), tutorialFit(width: estimatedWidth).minimum)
         } else if questionUp {
-            tutorialDockEdge = nil
-            topToBottom = R.id.questionCard
-            topMargin = dp(v: 8)
+            // At the bottom, above the exit button; the camera keeps the players and the answer spots between the
+            // question card and the panel (updateAnswerSpotBand). It used to hang under the question card, over the
+            // player's legs and an answer spot (owner 2026-12-04).
+            tutorialDockEdge = TutorialPanelPlacement.Edge.BOTTOM
             startToStart = parent
             endToEnd = parent
             marginStart = dp(v: 14)
             marginEnd = dp(v: 14)
             bottomToBottom = parent
             bottomMargin = contentBottom - bottomLimit
-            cap = tutorialCap(space: bottomLimit - (questionCard.bottom + dp(v: 8)), fit: tutorialFit(width: fullWidth))
+            cap = bottomPanelCap(free: TutorialPanelPlacement.Box(contentLeft, questionCard.bottom + dp(v: 8), contentRight, bottomLimit),
+                                 width: fullWidth)
+        } else if !wide {
+            // Aiming and shooting on a tall screen: the same place, the court framed above it.
+            tutorialDockEdge = TutorialPanelPlacement.Edge.BOTTOM
+            // `root.findViewById<View>(R.id.shotStyleButton)?.takeIf { it.visibility == View.VISIBLE }?.bottom ?: 0`
+            let shotStyleButton: AView? = root.findViewById(R.id.shotStyleButton)
+            let shotStyleBottom = shotStyleButton != nil && shotStyleButton!.visibility == AView.VISIBLE ? shotStyleButton!.bottom : 0
+            startToStart = parent
+            endToEnd = parent
+            marginStart = dp(v: 14)
+            marginEnd = dp(v: 14)
+            bottomToBottom = parent
+            bottomMargin = contentBottom - bottomLimit
+            cap = bottomPanelCap(free: TutorialPanelPlacement.Box(contentLeft, Swift.max(topHud.bottom, shotStyleBottom) + dp(v: 6),
+                                                                  contentRight, bottomLimit),
+                                 width: fullWidth)
         } else {
             // `root.findViewById<View>(R.id.shotStyleButton)?.takeIf { it.visibility == View.VISIBLE }?.bottom ?: 0`
             let shotStyleButton: AView? = root.findViewById(R.id.shotStyleButton)
@@ -1174,6 +1270,14 @@ extension TripleShotGameFragment {
             tutorialCard.layoutParams = panel
         }
         tutorialCard.maxHeightPx = cap
+    }
+
+    /** The height cap of the panel at the bottom of [free] (TutorialPanelPlacement.bottomPanelHeight); 0 when the page fits. */
+    func bottomPanelCap(free: TutorialPanelPlacement.Box, width: Int) -> Int {
+        let fit = tutorialFit(width: width)
+        let height = TutorialPanelPlacement.bottomPanelHeight(free: free, natural: fit.natural, minimum: fit.minimum,
+                                                              minCourt: dp(v: TripleShotGameFragment.TUTORIAL_MIN_COURT_DP))
+        return fit.natural <= height ? 0 : height
     }
 
     /** No cap when the page fits; otherwise the space, but never less than the title, two lines and the buttons. */
@@ -2149,14 +2253,24 @@ extension TripleShotGameFragment {
                 )
             ]
 
+        // The pages speak of the phone only when phone motion is on (game/ShootingControls, Android b0a04a9).
+        let motion = sensor.motionEnabled
         let title: AStringRes
         let body: AStringRes
         switch step {
         case .CHOOSE_ANSWER: title = R.string.minik_swish_tutorial_choose_title; body = R.string.minik_swish_tutorial_choose_body
-        case .AIM: title = R.string.minik_swish_tutorial_aim_title; body = R.string.minik_swish_tutorial_aim_body
-        case .PULL_BACK: title = R.string.minik_swish_tutorial_pull_title; body = R.string.minik_swish_tutorial_pull_body
-        case .THROW: title = R.string.minik_swish_tutorial_throw_title; body = R.string.minik_swish_tutorial_throw_body
-        case .FREE_PLAY: title = R.string.minik_swish_tutorial_free_title; body = R.string.minik_swish_tutorial_free_body
+        case .AIM:
+            title = R.string.minik_swish_tutorial_aim_title
+            body = motion ? R.string.minik_swish_tutorial_aim_body : R.string.minik_swish_tutorial_aim_body_touch
+        case .PULL_BACK:
+            title = R.string.minik_swish_tutorial_pull_title
+            body = motion ? R.string.minik_swish_tutorial_pull_body : R.string.minik_swish_tutorial_pull_body_touch
+        case .THROW:
+            title = R.string.minik_swish_tutorial_throw_title
+            body = motion ? R.string.minik_swish_tutorial_throw_body : R.string.minik_swish_tutorial_throw_body_touch
+        case .FREE_PLAY:
+            title = R.string.minik_swish_tutorial_free_title
+            body = motion ? R.string.minik_swish_tutorial_free_body : R.string.minik_swish_tutorial_free_body_touch
         }
         tutorialTitle.setText(res: title)
         tutorialBody.setText(res: body)
@@ -2238,6 +2352,11 @@ extension TripleShotGameFragment {
     static let ARG_BALL_LIMIT = "ball_limit"
     static let ARG_TIME_LIMIT_SECONDS = "time_limit_seconds"
 
+    /** Above an answer spot's floor point: its letter (14dp) and a gap below the question card. */
+    static let ANSWER_SPOT_LETTER_ROOM_DP = 26
+    /** Between an answer spot's point and the exit button: the spot's ring and a gap. */
+    static let ANSWER_SPOT_BOTTOM_GAP_DP = 14
+
     static let TUTORIAL_PREFS =
         "minik_swish_tutorial"
 
@@ -2262,6 +2381,8 @@ extension TripleShotGameFragment {
     /** Clear space between the docked tutorial panel and the player, basket, ball path or answer spots. */
     static let TUTORIAL_DOCK_GAP_DP = 10
     static let TUTORIAL_MIN_SIDE_WIDTH_DP = 220
+    /** The court keeps at least this much height between the question card and the guide's panel. */
+    static let TUTORIAL_MIN_COURT_DP = 230
     static let TUTORIAL_MAX_SIDE_WIDTH_DP = 360
     /** The bottom exit button (52dp tall, 20dp above the bottom edge) plus a little air. */
     static let EXIT_BUTTON_BAND_DP = 78

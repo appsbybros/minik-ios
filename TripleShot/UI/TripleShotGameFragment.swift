@@ -1,11 +1,20 @@
 import Foundation
 
-/// Port of `ui/TripleShotGameFragment.kt` (Android 6b21d6b), part 1: Kotlin lines 1-1959 at 6b21d6b and fea74ed
-/// (1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b (cbbbcf9): Live HORSE names in sentences (the current
-/// player, the winner, the final penalty list) are isolated (model/PlayerNameText).
+/// Port of `ui/TripleShotGameFragment.kt` (Android b0a04a9), part 1: Kotlin lines 1-1973 at b0a04a9 (1-1959 at 6b21d6b
+/// and fea74ed, 1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b (cbbbcf9): Live HORSE names in sentences
+/// (the current player, the winner, the final penalty list) are isolated (model/PlayerNameText).
 ///
-/// This file declares the class, ALL stored properties of the whole Kotlin class (L89-230 and the tutorial
-/// placement state of L2806-2823), every override of the
+/// Android b0a04a9 (6aeefb4, bc12c16, f7aaf84, 357bf6f, c25a68f): the faint "?" is the "How to shoot" button (icon and
+/// words, layout below) that opens the controls window (`showControlsHelp`, ui/ShootingControlsWindow) in every
+/// shooting game, HORSE and live HORSE included; the window opens by itself the first time each shooting game is played
+/// (ShootingControls.showAtStart; HORSE's own shot-style window that used to open by itself is in it now), and free
+/// practice's first step-by-step guide waits until it is closed; the sensors follow the Controls choice
+/// (`sensor.setMotionEnabled`); a global layout listener keeps the answer spots between the question card and the exit
+/// button (`updateAnswerSpotBand`, part 2). The layout: the topic title 17 sp and not cut to one line, the help button a
+/// white pill with the triple_help icon, the guide's Back and Next real buttons, the result's Home a real pink button.
+///
+/// This file declares the class, ALL stored properties of the whole Kotlin class (L89-230, the controls window state
+/// of L2676-2681 and the tutorial placement state of L2883-2900 at b0a04a9), every override of the
 /// whole Kotlin file (DESIGN 2.10: `onDestroyView` forwards to `onDestroyView_impl` of part 2) and translates, in
 /// Kotlin order, every member of L232-1959: config from the arguments, insets, court / sensor wiring, court touch
 /// routing, the question / answer flow, the sensor listener, knowledge recording, `performShot`, the Live HORSE
@@ -13,8 +22,8 @@ import Foundation
 /// `res/layout/fragment_triple_shot_game.xml` in code (`TripleShotGameLayout`, registered for
 /// `R.layout.fragment_triple_shot_game`), with the same ids, attributes and params as the XML.
 ///
-/// Part 2 (Kotlin L1960-4170, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
-/// nested `TutorialStep` (Kotlin L62-68), `LiveTurnEvent` (L75-87) and `TutorialFit` (L2818), and the companion
+/// Part 2 (Kotlin L1974-4281 at b0a04a9, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
+/// nested `TutorialStep` (Kotlin L62-68), `LiveTurnEvent` (L75-87) and `TutorialFit` (L2894 at b0a04a9), and the companion
 /// constants and `newInstance` as statics.
 ///
 /// Android 2ba5512 (whole questions, owner 2026-12-02): questions, answers, HORSE messages and score-bar names are
@@ -90,8 +99,17 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
     var feedbackShowing = false
     var feedbackContinueAction: (() -> Void)? = nil
     var feedbackTapOverlay: AView? = nil
-    /// Kotlin `private var persistentExit: Button?` (declared before addChallengeExitLink, L2598).
+    /// Kotlin `private var persistentExit: Button?` (declared before addChallengeExitLink, L2724 at b0a04a9).
     var persistentExit: AButton? = nil
+
+    // The controls window state (Android b0a04a9, declared by Kotlin before showControlsHelp, L2676-2681).
+
+    /** The controls window opens by itself at this game's start (ShootingControls.showAtStart). */
+    var controlsWindowAtStart = false
+    /** Free practice's first step-by-step guide starts once the controls window that opened by itself is closed. */
+    var tutorialAfterControls = false
+    var controlsWindowShowing = false
+    var clockHeldForControls = false
     var ended = false
     var secondsLeft = 90
     /// Write-only on Android (spec 13 §8.23); kept as it is.
@@ -135,7 +153,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
     var opponentsScroll: AHorizontalScrollView!
     var opponentsContainer: ALinearLayout!
 
-    // Tutorial panel placement state (declared by Kotlin before placeTutorialCard, f5bc7f9 L2789-2806).
+    // Tutorial panel placement state (declared by Kotlin before placeTutorialCard, L2883-2900 at b0a04a9).
 
     /** Whether [placeTutorialCard] last put the panel beside the question card. */
     var tutorialPlacedWide = false
@@ -435,6 +453,9 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             }
         })
 
+        // Answer spots stay between the question card and the exit button (owner 2026-12-04).
+        view.viewTreeObserver.addOnGlobalLayoutListener(AOnGlobalLayoutListener { [weak self] in self?.updateAnswerSpotBand() })
+
         opponentsScroll =
             TripleShotGameFragment.game1RequireView(view, R.id.opponentsScroll, AHorizontalScrollView.self)
         opponentsContainer =
@@ -464,6 +485,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 context: requireContext(),
                 listener: self
             )
+        // Touch only, or touch and phone motion (Settings and the "How to shoot" window, game/ShootingControls).
+        sensor.setMotionEnabled(ShootingControls.usesMotion(ShootingControlsWindow.method(context: requireContext())))
 
         /*
          * Touch and sensors are intentionally active together.
@@ -604,23 +627,30 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
             }
         }
 
-        tutorialHelpButton.setOnClickListener { [weak self] _ in
-            guard let self else { return }
-            if isAnyHorseMode() { showHorseShotChoice() } else { startTutorial(replay: true) }
-        }
+        // "How to shoot" (it was a faint "?", owner 2026-12-04): the controls window, in every shooting game.
+        tutorialHelpButton.iconTint = nil
+        tutorialHelpButton.setOnClickListener { [weak self] _ in self?.showControlsHelp() }
         if isAnyHorseMode() {
             let controls = requireContext().getSharedPreferences("basketball_controls", 0)
             let jump = controls.getBoolean(HorseShotChoice.PREF_JUMP, false)
             courtView.setHorseJumpShot(enabled: jump)
-            // The remembered shot style is asked for by itself only once; the "?" button opens it any time after.
-            let ask = HorseShotChoice.askAtStart(controls.contains(HorseShotChoice.PREF_JUMP), controls.getBoolean(HorseShotChoice.PREF_ASKED, false))
-            if savedInstanceState == nil && ask {
-                view.post { [weak self] in
-                    guard let self else { return }
-                    if isAdded && !ended {
-                        controls.edit().putBoolean(HorseShotChoice.PREF_ASKED, true).apply()
-                        showHorseShotChoice()
+        }
+        // The first time each shooting game is played, its controls are explained by themselves (HORSE's window also
+        // holds its shot style, which used to open by itself at the first HORSE game).
+        let controlsGame = ShootingControls.gameFor(isPracticeMode(), isAnyHorseMode(), config.isMultiplayer)
+        controlsWindowAtStart =
+            savedInstanceState == nil &&
+                ShootingControls.showAtStart(controlsGame, ShootingControlsWindow.seenGames(context: requireContext()))
+        if controlsWindowAtStart {
+            view.post { [weak self] in
+                guard let self else { return }
+                if isAdded && !ended {
+                    ShootingControlsWindow.markSeen(context: requireContext(), game: controlsGame)
+                    if isAnyHorseMode() {
+                        requireContext().getSharedPreferences("basketball_controls", 0).edit()
+                            .putBoolean(HorseShotChoice.PREF_ASKED, true).apply()
                     }
+                    showControlsHelp()
                 }
             }
         }
@@ -684,13 +714,11 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         }
 
         if isLiveHorseMode() {
-            tutorialHelpButton.visibility = AView.GONE
             hideTutorialCard()
             startLiveHorseMatch()
             updateHud()
             restoreUiLayering()
         } else if isBotHorseMode() {
-            tutorialHelpButton.visibility = AView.GONE
             hideTutorialCard()
             startHorseMatch()
             updateHud()
@@ -706,7 +734,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                     false
                 )
             {
-                startTutorial(replay: false)
+                // After the controls window when it opens by itself (showControlsHelp starts it as it closes).
+                if controlsWindowAtStart { tutorialAfterControls = true } else { startTutorial(replay: false) }
             } else {
                 hideTutorialCard()
             }
@@ -2170,23 +2199,31 @@ enum TripleShotGameLayout {
         questionCardParams.matchConstraintPercentWidth = 0.58
         questionCardParams.matchConstraintDefaultWidth = AConstraintLayout.LayoutParams.MATCH_CONSTRAINT_PERCENT
 
-        //   <LinearLayout match x 34dp gravity center_vertical horizontal>
+        // Owner 2026-12-04 (bb9): the topic title as big as the old "?" or bigger, and a help button that says what it
+        // opens ("How to shoot", the controls window).
+        //   <LinearLayout match x wrap minHeight 42dp paddingTop 2dp paddingBottom 3dp gravity center_vertical
+        //    horizontal>
         let header = ALinearLayout()
+        header.minimumHeight = px(42)
+        header.setPadding(0, px(2), 0, px(3))
         header.gravity = AGravity.CENTER_VERTICAL
         header.orientation = ALinearLayout.HORIZONTAL
-        header.layoutParams = ALinearLayout.LayoutParams(MATCH, px(34))
+        header.layoutParams = ALinearLayout.LayoutParams(MATCH, WRAP)
 
-        //     <TripleShotButton @+id/tutorialHelpButton style OutlinedButton 32dp x 32dp insetTop/Bottom 0 minWidth 0
-        //      minHeight 0 padding 0 text "?" contentDescription allCaps false #087E70 16sp bold backgroundTint
-        //      #28FFFFFF cornerRadius 11dp strokeColor #DFFFFFFF strokeWidth 1dp>
-        let help = TripleShotButton(style: .OUTLINED)
+        //     <TripleShotButton @+id/tutorialHelpButton style UnelevatedButton wrap x 38dp insetTop/Bottom 0
+        //      minWidth 0 minHeight 0 paddingStart 7dp paddingEnd 12dp paddingTop/Bottom 0
+        //      text/contentDescription @string/minik_swish_controls_help_button maxLines 1 allCaps false #174575 13sp bold
+        //      icon @drawable/triple_help iconGravity textStart iconPadding 5dp iconSize 24dp backgroundTint #FFFFFF
+        //      cornerRadius 19dp>
+        let help = TripleShotButton(style: .UNELEVATED)
         help.viewId = R.id.tutorialHelpButton
-        help.layoutParams = ALinearLayout.LayoutParams(px(32), px(32))
-        help.setText(res: R.string.minik_swish_tutorial_help_symbol)
-        help.contentDescription = getString(R.string.minik_swish_tutorial_help_description)
+        help.layoutParams = ALinearLayout.LayoutParams(WRAP, px(38))
+        help.setText(res: R.string.minik_swish_controls_help_button)
+        help.contentDescription = getString(R.string.minik_swish_controls_help_button)
+        help.setMaxLines(1)
         help.setAllCaps(false)
-        help.setTextColor(AColor.parseColor("#087E70"))
-        help.applyXmlTextSize(16)
+        help.setTextColor(AColor.parseColor("#174575"))
+        help.applyXmlTextSize(13)
         bold(help)
         help.minWidth = 0
         help.minimumWidth = 0
@@ -2194,25 +2231,26 @@ enum TripleShotGameLayout {
         help.minimumHeight = 0
         help.setInsetTop(0)
         help.setInsetBottom(0)
-        help.setCornerRadius(px(11))
-        help.setStrokeColor(AColorStateList.valueOf(AColor.parseColor("#DFFFFFFF")))
-        help.setStrokeWidth(px(1))
-        help.setBackgroundTintList(AColorStateList.valueOf(AColor.parseColor("#28FFFFFF")))
-        help.applyXmlPadding(0, 0, 0, 0)
+        help.setIconResource(R.drawable.triple_help)
+        help.setIconGravity(AButton.ICON_GRAVITY_TEXT_START)
+        help.setIconPadding(px(5))
+        help.setIconSize(px(24))
+        help.setCornerRadius(px(19))
+        help.setBackgroundTintList(AColorStateList.valueOf(AColor.parseColor("#FFFFFF")))
+        help.applyXmlPaddingRelative(px(7), 0, px(12), 0)
         header.addView(help)
 
-        //     <OutlinedTextView @+id/categoryText 0dp x wrap marginStart 5dp weight 1 gravity center_vertical
-        //      maxLines 1 #7042B8 locale 11sp bold>
+        //     <OutlinedTextView @+id/categoryText 0dp x wrap marginStart 9dp weight 1 gravity center_vertical|start
+        //      #7042B8 locale 17sp bold>
         let categoryText = OutlinedTextView()
         categoryText.viewId = R.id.categoryText
-        categoryText.gravity = AGravity.CENTER_VERTICAL
-        categoryText.maxLines = 1
+        categoryText.gravity = AGravity.CENTER_VERTICAL | AGravity.START
         categoryText.setTextColor(AColor.parseColor("#7042B8"))
         categoryText.textDirection = AView.TEXT_DIRECTION_LOCALE
-        categoryText.applyXmlTextSize(11)
+        categoryText.applyXmlTextSize(17)
         bold(categoryText)
         let categoryParams = ALinearLayout.LayoutParams(0, WRAP, 1)
-        categoryParams.marginStart = px(5)
+        categoryParams.marginStart = px(9)
         categoryText.layoutParams = categoryParams
         header.addView(categoryText)
         questionCard.addView(header)
@@ -2432,25 +2470,35 @@ enum TripleShotGameLayout {
         tutorialButtonsParams.topMargin = px(4)
         tutorialButtons.layoutParams = tutorialButtonsParams
 
-        //       <TripleShotButton @+id/tutorialPrevButton / @+id/tutorialNextButton style TextButton 0dp x 40dp
-        //        weight 1 insetTop/Bottom 0 minWidth/minHeight 0 allCaps false @color/triple_shot_green>
-        func tutorialTextButton(_ id: String, _ text: AStringRes) -> TripleShotButton {
-            let button = TripleShotButton(style: .TEXT)
+        // Back and Next are real buttons, not green text (owner, 2026-12-04, of the results' Home: "kinda strange that
+        // the 'Home' is not a button but a link").
+        //       <TripleShotButton @+id/tutorialPrevButton 0dp x 40dp weight 1 marginEnd 4dp insetTop/Bottom 0
+        //        minWidth/minHeight 0 @string/minik_swish_tutorial_previous allCaps false backgroundTint #B8D9FF
+        //        cornerRadius 14dp>
+        //       <TripleShotButton @+id/tutorialNextButton 0dp x 40dp weight 1 marginStart 4dp insetTop/Bottom 0
+        //        minWidth/minHeight 0 @string/minik_swish_tutorial_next allCaps false #FFFFFF
+        //        backgroundTint @color/triple_shot_green cornerRadius 14dp>
+        func tutorialNavButton(_ id: String, _ text: AStringRes, next: Bool) -> TripleShotButton {
+            let button = TripleShotButton()
             button.viewId = id
-            button.layoutParams = ALinearLayout.LayoutParams(0, px(40), 1)
+            let params = ALinearLayout.LayoutParams(0, px(40), 1)
+            if next { params.marginStart = px(4) } else { params.marginEnd = px(4) }
+            button.layoutParams = params
             button.setText(res: text)
             button.setAllCaps(false)
-            button.setTextColor(R.color.triple_shot_green)
+            if next { button.setTextColor(AColor.parseColor("#FFFFFF")) }
             button.minWidth = 0
             button.minimumWidth = 0
             button.minHeight = 0
             button.minimumHeight = 0
             button.setInsetTop(0)
             button.setInsetBottom(0)
+            button.setCornerRadius(px(14))
+            button.setBackgroundTintList(AColorStateList.valueOf(next ? R.color.triple_shot_green : AColor.parseColor("#B8D9FF")))
             return button
         }
-        tutorialButtons.addView(tutorialTextButton(R.id.tutorialPrevButton, R.string.minik_swish_tutorial_previous))
-        tutorialButtons.addView(tutorialTextButton(R.id.tutorialNextButton, R.string.minik_swish_tutorial_next))
+        tutorialButtons.addView(tutorialNavButton(R.id.tutorialPrevButton, R.string.minik_swish_tutorial_previous, next: false))
+        tutorialButtons.addView(tutorialNavButton(R.id.tutorialNextButton, R.string.minik_swish_tutorial_next, next: true))
         tutorialColumn.addView(tutorialButtons)
 
         //     <TripleShotButton @+id/tutorialDismissButton style TextButton wrap x 36dp layout_gravity
@@ -2584,14 +2632,17 @@ enum TripleShotGameLayout {
         againButton.layoutParams = ALinearLayout.LayoutParams(0, px(50), 1)
         resultButtons.addView(againButton)
 
-        //           <TripleShotButton @+id/resultHomeButton style OutlinedButton 0dp x 50dp marginStart 8dp weight 1
-        //            text triple_shot_home allCaps false cornerRadius 17dp strokeColor triple_shot_green>
-        let homeButton = TripleShotButton(style: .OUTLINED)
+        // A real button, like Home in the 1-on-1 and team results (owner, 2026-12-04: "kinda strange that the 'Home' is
+        // not a button but a link"). An outlined button has no fill, so the sky style drew it as bare text.
+        //           <TripleShotButton @+id/resultHomeButton 0dp x 50dp marginStart 8dp weight 1 text triple_shot_home
+        //            allCaps false #FFFFFF backgroundTint #E91E63 cornerRadius 17dp>
+        let homeButton = TripleShotButton()
         homeButton.viewId = R.id.resultHomeButton
         homeButton.setText(res: R.string.triple_shot_home)
         homeButton.setAllCaps(false)
+        homeButton.setTextColor(AColor.parseColor("#FFFFFF"))
         homeButton.setCornerRadius(px(17))
-        homeButton.setStrokeColor(AColorStateList.valueOf(R.color.triple_shot_green))
+        homeButton.setBackgroundTintList(AColorStateList.valueOf(AColor.parseColor("#E91E63")))
         let homeParams = ALinearLayout.LayoutParams(0, px(50), 1)
         homeParams.marginStart = px(8)
         homeButton.layoutParams = homeParams

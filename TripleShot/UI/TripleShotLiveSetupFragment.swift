@@ -1,6 +1,6 @@
 import Foundation
 
-/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android 6b21d6b), statement by statement (spec 19 §4.3 and
+/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android b0a04a9), statement by statement (spec 19 §4.3 and
 /// §4.6.3, room calls spec 05 §4.6), plus `res/layout/fragment_triple_shot_live_setup.xml` built in code
 /// (`TripleShotLiveSetupLayout`, registered for `R.layout.fragment_triple_shot_live_setup`). Android 8720cf8
 /// (f18906f): a failed room action shows OnlineProblemText's short message, never Firebase's own text.
@@ -24,10 +24,13 @@ import Foundation
 /// The Kotlin-private `playerName`, `selection`, `placeholderDrawable` and `overall` are internal so the
 /// parity tests can check them.
 ///
-/// iOS-only (spec 19 §4.6.3: "iOS keeps the safe area"): the layout's ScrollView adds the system-bar and
-/// display-cutout insets to its XML padding, so the scrolling content (including the close X that TripleShotControls
-/// places at its top) starts below the status bar / Dynamic Island while the court background and its scrim still
-/// fill the whole screen. No on-screen control is added: the screen's own back button (the X after
+/// Android b0a04a9 (0b49e58, d0459c5): the page's ScrollView (`liveSetupScroll`) ends above the system navigation and
+/// keeps clear of a side cutout (`keepInsideSystemBars(scroll, top: false)`, ui/SystemBarRoom); its top stays the
+/// XML's, since the X row that TripleShotControls places there keeps itself below the status bar (keepInCorner clamps
+/// it to the window's safe area). "Close room" is a real pink button, not an outlined one. On iOS the insets are the
+/// safe area's (AInsets.swift), so this replaces the iOS-only safe-area listener the layout had before (it also added
+/// the status bar on top, the large empty band above the title Android's change avoids). The court background and its
+/// scrim still fill the whole screen. No on-screen control is added: the screen's own back button (the X after
 /// TripleShotControls) already runs `leaveSetup()`, which is what the kept OnBackPressedCallback runs.
 final class TripleShotLiveSetupFragment: AFragment {
 
@@ -89,6 +92,9 @@ final class TripleShotLiveSetupFragment: AFragment {
 
     override func onViewCreated(_ view: AView, _ savedInstanceState: ABundle?) {
         super.onViewCreated(view, savedInstanceState)
+        // The page ends above the system navigation (lead, 2026-12-04). Its top already starts with the X row, which
+        // keeps itself below the status bar; adding the bar there too left a large empty band above the title.
+        keepInsideSystemBars(TripleShotLiveSetupFragment.liveSetupRequireView(view, R.id.liveSetupScroll, AView.self), top: false)
 
         shootingModeCard = TripleShotLiveSetupFragment.liveSetupRequireView(view, R.id.shootingModeCard, ACardView.self)
         horseModeCard = TripleShotLiveSetupFragment.liveSetupRequireView(view, R.id.horseModeCard, ACardView.self)
@@ -592,27 +598,14 @@ enum TripleShotLiveSetupLayout {
         scrim.setBackgroundColor(AColor.parseColor("#4D0B1820"))
         root.addView(scrim, AFrameLayout.LayoutParams(MATCH, MATCH))
 
-        // <ScrollView match x match clipToPadding false fillViewport true paddingStart 14dp paddingTop 18dp
-        //  paddingEnd 14dp paddingBottom 20dp>
+        // Its bottom padding gets the navigation's room on top (keepInsideSystemBars).
+        // <ScrollView @+id/liveSetupScroll match x match clipToPadding false fillViewport true paddingStart 14dp
+        //  paddingTop 18dp paddingEnd 14dp paddingBottom 20dp>
         let scroll = AScrollView()
+        scroll.viewId = R.id.liveSetupScroll
         scroll.clipToPadding = false
         scroll.isFillViewport = true
         scroll.setPaddingRelative(px(14), px(18), px(14), px(20))
-        // iOS-only (spec 19 §4.6.3, "iOS keeps the safe area"): the XML padding plus the safe-area insets. The XML
-        // start and end paddings are equal, so the physical form is the same in both layout directions.
-        let paddingSide = px(14)
-        let paddingTop = px(18)
-        let paddingBottom = px(20)
-        AViewCompat.setOnApplyWindowInsetsListener(scroll) { v, insets in
-            let safe = insets.getInsets(AWindowInsetsCompat.systemBars() | AWindowInsetsCompat.displayCutout())
-            v.setPadding(
-                paddingSide + safe.left,
-                paddingTop + safe.top,
-                paddingSide + safe.right,
-                paddingBottom + safe.bottom
-            )
-            return insets
-        }
 
         //   <LinearLayout match x wrap gravity center_horizontal vertical>
         let column = ALinearLayout()
@@ -905,15 +898,17 @@ enum TripleShotLiveSetupLayout {
         startParams.topMargin = px(16)
         lobby.addView(startButton, startParams)
 
-        //         <TripleShotButton @+id/closeLiveRoomButton style OutlinedButton match x 48dp marginTop 8dp text
-        //          @string/triple_shot_live_setup_close textAllCaps false #7B3A32 cornerRadius 18dp strokeColor #B86A5C>
-        let closeButton = TripleShotButton(style: .OUTLINED)
+        // A real button (an outlined one has no fill, so the sky style drew it as bare text), pink like the game's other
+        // leave and cancel buttons (owner, 2026-12-04, of Home as a link).
+        //         <TripleShotButton @+id/closeLiveRoomButton match x 48dp marginTop 8dp text
+        //          @string/triple_shot_live_setup_close textAllCaps false #FFFFFF backgroundTint #E91E63 cornerRadius 18dp>
+        let closeButton = TripleShotButton()
         closeButton.viewId = R.id.closeLiveRoomButton
         closeButton.setText(res: R.string.triple_shot_live_setup_close)
         closeButton.setAllCaps(false)
-        closeButton.setTextColor(AColor.parseColor("#7B3A32"))
+        closeButton.setTextColor(AColor.parseColor("#FFFFFF"))
+        closeButton.setBackgroundTintList(AColorStateList.valueOf(AColor.parseColor("#E91E63")))
         closeButton.setCornerRadius(px(18))
-        closeButton.setStrokeColor(AColorStateList.valueOf(AColor.parseColor("#B86A5C")))
         let closeParams = ALinearLayout.LayoutParams(MATCH, px(48))
         closeParams.topMargin = px(8)
         lobby.addView(closeButton, closeParams)

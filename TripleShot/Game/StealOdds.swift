@@ -1,8 +1,10 @@
 import Foundation
 
-// Port of game/StealOdds.kt (Android 6b21d6b; new in d01feaf), statement by statement. Kotlin `object StealOdds` -> an
-// enum with static members (`const val` -> `static let`). Every function has the labelled form (the Kotlin parameter
-// names) and the positional form. Float maths in the Kotlin operation order; `Int * Float` converts the Int first.
+// Port of game/StealOdds.kt (Android b0a04a9; new in d01feaf; 780eaf2: the person's reaches by the Defender level,
+// c8a39a6 / 08c9ab5: the computer's reaches by the level), statement by statement (Kotlin lines 1-77). Kotlin
+// `object StealOdds` -> an enum with static members (`const val` -> `static let`); a `when` over DefenseLevel is an
+// exhaustive `switch`. Every function has the labelled form (the Kotlin parameter names) and the positional form.
+// Float maths in the Kotlin operation order; `Int * Float` converts the Int first.
 
 /**
  * Steals (owner, 2026-12-03): "ball handling makes it harder to steal. The one trying to steal depends on the
@@ -42,11 +44,64 @@ enum StealOdds {
         return TEAM_REACH_SHARE * contactChance(stealing: stealing, ballHandling: ballHandling)
     }
 
+    /**
+     * The person's reaches against the computer's dribble (owner 2026-12-04: "I couldn't steal"; the lead: a decent
+     * stealer on Normal gets a steal now and then, Tough stays hard, ratings stay meaningful): the share of the
+     * person's reaches that get a hand on the ball, by the Defender level - the computer's dribblers protect the
+     * ball better at Tough. Normal is the team games' share of before ([TEAM_REACH_SHARE]).
+     */
+    static func personReachShare(level: DefenseLevel) -> Float {
+        switch level {
+        case .EASY: return 0.85
+        case .NORMAL: return TEAM_REACH_SHARE
+        case .TOUGH: return 0.45
+        }
+    }
+
+    /** Chance that one of the person's reaches takes the computer's ball: the level's share, then the ratings. */
+    static func personReachChance(stealing: Int, ballHandling: Int, level: DefenseLevel) -> Float {
+        return personReachShare(level: level) * contactChance(stealing: stealing, ballHandling: ballHandling)
+    }
+
+    /**
+     * The computer's reaches against the person's team (lead 2026-12-04: "make it symmetric"; Buddy against Flare stole
+     * 6 times in a short 2x2 on Normal): the share of them that get a hand on the ball, by the Defender level, then the
+     * ratings decide as for the person. The computer reaches by itself whenever it is close (every 1-2.5 s by the
+     * level), many times more often than a person taps, so its share per reach is smaller than the person's.
+     * Set from emulator measurements (2x2 Flare and Maya against Buddy and Coach 67, and 1-on-1 Flare against Buddy)
+     * for the lead's aims: the computer steals on under 10 % of the person's possessions on Easy, about 10-20 % on
+     * Normal and 25-35 % on Tough. Easy also reaches least often and from closest (DefenseTuning).
+     */
+    static func computerReachShare(level: DefenseLevel) -> Float {
+        switch level {
+        case .EASY: return COMPUTER_SHARE_EASY
+        case .NORMAL: return COMPUTER_SHARE_NORMAL
+        case .TOUGH: return COMPUTER_SHARE_TOUGH
+        }
+    }
+
+    static let COMPUTER_SHARE_EASY: Float = 0.08
+    static let COMPUTER_SHARE_NORMAL: Float = 0.10
+    static let COMPUTER_SHARE_TOUGH: Float = 0.14
+
+    /** Chance that one of the computer's reaches takes the person's team's ball: the level's share, then the ratings. */
+    static func computerReachChance(stealing: Int, ballHandling: Int, level: DefenseLevel) -> Float {
+        return computerReachShare(level: level) * contactChance(stealing: stealing, ballHandling: ballHandling)
+    }
+
     // Kotlin positional call forms.
     static func contactChance(_ stealing: Int, _ ballHandling: Int) -> Float {
         return contactChance(stealing: stealing, ballHandling: ballHandling)
     }
     static func teamReachChance(_ stealing: Int, _ ballHandling: Int) -> Float {
         return teamReachChance(stealing: stealing, ballHandling: ballHandling)
+    }
+    static func personReachShare(_ level: DefenseLevel) -> Float { return personReachShare(level: level) }
+    static func personReachChance(_ stealing: Int, _ ballHandling: Int, _ level: DefenseLevel) -> Float {
+        return personReachChance(stealing: stealing, ballHandling: ballHandling, level: level)
+    }
+    static func computerReachShare(_ level: DefenseLevel) -> Float { return computerReachShare(level: level) }
+    static func computerReachChance(_ stealing: Int, _ ballHandling: Int, _ level: DefenseLevel) -> Float {
+        return computerReachChance(stealing: stealing, ballHandling: ballHandling, level: level)
     }
 }

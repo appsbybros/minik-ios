@@ -60,6 +60,7 @@ final class ResourcesTests: XCTestCase {
         let howTo = AResources.text(R.string.minik_swish_team_intro_how_to, language: "en")
         // Android 69f01a4: passing near a teammate, the alley-oop call and pass-and-cut, and tap-to-steal.
         // Android fea74ed (90221c6, 1da9deb): the double tap is give and go, with its own paragraph.
+        // Android b0a04a9 (7bcead3): the steal paragraph says a second tap reaches again and what decides a reach.
         XCTAssertEqual(howTo,
                        "Move: swipe the court.\nPass: tap a teammate, or near one (nearer to them than to the basket). The closer "
                        + "your tap is to the teammate, the more accurate the pass; a sloppy pass can be stolen or go out of "
@@ -78,8 +79,9 @@ final class ResourcesTests: XCTestCase {
                        + "dribbling, takes a good shot or, in 3v3, passes to the third teammate. Tap the teammate with the ball "
                        + "to get it back at once.\nScreen: hold a teammate.\n"
                        + "Steal: on defense, tap the ball or the player holding it. Your player runs to the ball and reaches for "
-                       + "it as soon as it is close enough (a swipe takes the control back). Against a shooter in the air the "
-                       + "tap is a block. Tap a teammate to switch defender.\n"
+                       + "it as soon as it is close enough (a swipe takes the control back); tap again to reach again. A reach "
+                       + "takes the ball more often the better your player's Stealing is against the dribbler's Ball handle. "
+                       + "Against a shooter in the air the tap is a block. Tap a teammate to switch defender.\n"
                        + "Shoot before the 24-second shot clock expires.\n"
                        + "Change hands: swipe left-right-left. Repeat quickly for a behind-the-back crossover.\n"
                        + "Spin: draw a small circle while dribbling. Quick repeats help, but a guard can still stay with you.\n"
@@ -122,9 +124,11 @@ final class ResourcesTests: XCTestCase {
         // minik_swish_character_agility / _defense / _dunk / _height_value / _jump / _offense / _stats_more / _weight,
         // minik_swish_choose_teammate_character, the My progress graphs and sub-subjects minik_swish_progress_*_sub_subjects /
         // _sub_subjects / _trend_caption / _trend_empty_point / _trend_point / _without_sub_subject, and
-        // minik_swish_team_block_success / minik_swish_team_opponent_block).
-        XCTAssertEqual(AResources.hebrew.strings.count, 592)
-        XCTAssertEqual(AResources.english.strings.count, 592)
+        // minik_swish_team_block_success / minik_swish_team_opponent_block). Android b0a04a9: + 36 (the shooting controls
+        // window and choice, minik_swish_controls_* (29), the touch-only guide pages minik_swish_tutorial_*_body_touch
+        // (4), and the 1-on-1 defence messages minik_swish_one_on_one_defense_hint / _steal_around_body / _steal_kept).
+        XCTAssertEqual(AResources.hebrew.strings.count, 628)
+        XCTAssertEqual(AResources.english.strings.count, 628)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -388,7 +392,8 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(android.R.attr.progressBarStyleHorizontal, 16842872)
         XCTAssertEqual(android.R.attr.state_pressed, 16842919)
         XCTAssertEqual(android.R.layout.simple_spinner_item, "android:simple_spinner_item")
-        XCTAssertEqual(AResourceIndex.id.count, 127)
+        // Android b0a04a9: + liveSetupScroll (fragment_triple_shot_live_setup.xml).
+        XCTAssertEqual(AResourceIndex.id.count, 128)
         XCTAssertEqual(AResourceIndex.xmlDrawables, ["triple_help", "triple_pause", "triple_play", "triple_shot_answer_idle",
                                                      "triple_shot_answer_selected", "triple_shot_feedback_panel", "triple_shot_panel"])
     }
@@ -540,12 +545,14 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "6b21d6b")
+        XCTAssertEqual(android["commit"] as? String, "b0a04a9")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
         // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures. Android
-        // 6b21d6b: 309 new player pictures (three-quarter, shooting-form and drawn left-side pictures).
-        XCTAssertEqual(files.count, 1163)   // 1038 images + 17 raw + 108 question banks (22 + 86 topic banks)
+        // 6b21d6b: 309 new player pictures (three-quarter, shooting-form and drawn left-side pictures). Android b0a04a9:
+        // 29 spread-wing pictures (basket_kyra_wings_*, basket_zephyr_wings_*); Comet's redrawn pictures replace theirs.
+        XCTAssertEqual(files.count, 1192)   // 1067 images + 17 raw + 108 question banks (22 + 86 topic banks)
+        XCTAssertEqual(files.keys.filter { $0.hasPrefix("drawable") }.count, 1067)
         // Android's Ogg Vorbis raw files are bundled as CAF/ALAC conversions (AVAudioFile cannot read Ogg).
         let converted = try XCTUnwrap(manifest["converted"] as? [String: [String: String]])
         XCTAssertEqual(converted.count, 13)

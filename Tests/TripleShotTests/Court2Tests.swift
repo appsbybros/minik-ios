@@ -598,8 +598,9 @@ final class Court2Tests: XCTestCase {
             court.oneOnOneHumanCrossoverUntilNanos = 0
             court.playerX = 500
             court.playerFootY = 1500
-            court.botX = 500 + court.dp(v: court.oneOnOneBodyRadiusDp(human: true) + court.oneOnOneBodyRadiusDp(human: false))
-            court.botFootY = 1500
+            // Android b0a04a9 (c7c30ae): the bodies touch at their contact distance on the floor, in world metres.
+            let feet = court.oneOnOneFeetWorld(human: true)
+            court.setOneOnOneFeetWorld(human: false, x: feet.x + court.oneOnOneContactDistanceM(), z: feet.z)
             XCTAssertTrue(court.isOneOnOneHumanInBodyContact(), label)
             XCTAssertTrue(court.oneOnOneHumanSpin(directionSign: -1), label)
             // 6c38131: the spin is a BasketballMoves.SpinSeries draw (Random.Default). A success opens the spin window
@@ -693,9 +694,9 @@ final class Court2Tests: XCTestCase {
         court.shotGuidesVisible = false
         court.playerX = 500
         court.playerFootY = 1500
-        let distance = (court.oneOnOneBodyRadiusDp(human: true) + court.oneOnOneBodyRadiusDp(human: false)) * court.density
-        court.botX = 500 + distance
-        court.botFootY = 1500
+        // Android b0a04a9 (c7c30ae): in contact at the bodies' contact distance on the floor (world metres).
+        let feet = court.oneOnOneFeetWorld(human: true)
+        court.setOneOnOneFeetWorld(human: false, x: feet.x + court.oneOnOneContactDistanceM(), z: feet.z)
         let startX = court.playerX
         let startY = court.playerFootY
 
@@ -709,6 +710,39 @@ final class Court2Tests: XCTestCase {
 
         AndroidKitTestLoop.advance(millis: 400)
         XCTAssertFalse(court.playerMoveAnimator?.isRunning == true)
+    }
+
+    /// Android b0a04a9 (c7c30ae): 1-on-1 bodies are judged on the floor in world metres by real height and build
+    /// (game/PlayerBody.contactRadiusM); in contact up to 1.04 of the contact distance; the push keeps the feet that far
+    /// apart, the person moving his share of the overlap.
+    func testOneOnOneBodyContactIsInFloorMetres() {
+        let court = TripleShotCourtView()
+        court.oneOnOneEnabled = true
+        court.botEnabled = true
+        court.oneOnOneHumanHeightM = 1.28
+        court.oneOnOneBotHeightM = 1.84
+        court.oneOnOneHumanStrengthRating = 40
+        court.oneOnOneHumanWeightRating = 30
+        court.oneOnOneBotStrengthRating = 80
+        court.oneOnOneBotWeightRating = 90
+        let contact = PlayerBody.contactRadiusM(heightM: 1.28, strength: 40, weight: 30) +
+            PlayerBody.contactRadiusM(heightM: 1.84, strength: 80, weight: 90)
+        XCTAssertEqual(court.oneOnOneContactDistanceM(), contact)
+        // The person 4 m in front of the basket, well inside the 1-on-1 floor (no clamp moves the feet).
+        let hoop = court.worldHoop()
+        court.setOneOnOneFeetWorld(human: true, x: hoop.x, z: hoop.z + 4)
+        let feet = court.oneOnOneFeetWorld(human: true)
+        court.setOneOnOneFeetWorld(human: false, x: feet.x + contact * 1.03, z: feet.z)
+        XCTAssertTrue(court.isOneOnOneHumanInBodyContact())
+        court.setOneOnOneFeetWorld(human: false, x: feet.x + contact * 1.05, z: feet.z)
+        XCTAssertFalse(court.isOneOnOneHumanInBodyContact())
+        // Overlapping feet are pushed apart to the contact distance, the person moving 0.3 of the overlap.
+        court.setOneOnOneFeetWorld(human: false, x: feet.x + contact * 0.5, z: feet.z)
+        court.separateOneOnOneBodies(minDistanceM: contact, humanShare: 0.3, fallbackX: -1)
+        let me = court.oneOnOneFeetWorld(human: true)
+        let bot = court.oneOnOneFeetWorld(human: false)
+        XCTAssertEqual(khypot(me.x - bot.x, me.z - bot.z), contact, accuracy: 0.002)
+        XCTAssertEqual(me.x, feet.x - contact * 0.5 * 0.3, accuracy: 0.002)
     }
 
     func testSpinNeedsBodyContactAndNoAim() {

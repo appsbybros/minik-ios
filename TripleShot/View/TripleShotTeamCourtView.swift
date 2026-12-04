@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 6b21d6b), PART 1: Kotlin lines 1-4389 at 6b21d6b (1-4266 at
-// fea74ed, 1-4007 at 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
+// Port of view/TripleShotTeamCourtView.kt (Android b0a04a9), PART 1: Kotlin lines 1-4454 at b0a04a9 (1-4389 at 6b21d6b,
+// 1-4266 at fea74ed, 1-4007 at 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
 // Kotlin class (including the ones Kotlin declares after line 3939: lastSpeedLogAt L4907, leagueLabelColors L5336
 // and the premium* presentation timers and swishPlayedFor L5373-5375), the initialiser, every override of the whole
 // file (onDraw L5346 is a forwarding stub to `onDraw_impl` in part 2), the nested types of lines 1-3939 (incl.
@@ -11,6 +11,11 @@ import Foundation
 // giveBall, the loose ball and rebound physics, updateCamera, transform, dp) is an extension.
 // The `L...` line numbers in the comments and MARKs below are the Kotlin line numbers of the earlier port (8cbb29e);
 // the code is the 69f01a4 code.
+// Ported up to Android b0a04a9 (from 6b21d6b): a defensive tap on the ball or on the dribbler steals even where a
+// computer teammate's body is in front (TouchPick.onHandler, isDefensiveTap, tapOnOpponentHandler; 66bd3b9); a tap
+// while the arm is still out reaches again as soon as it is back (defensiveTapQueued, TeamStealRules.RETRY_MS;
+// 7bcead3); the person's reach takes the ball by the Defender level's share (TeamStealRules.humanStealChance with
+// `defenseLevel`; 780eaf2). Debug-build tap logs (logDefensiveTapDown) are debug-QA only and not ported.
 // Ported up to Android f5bc7f9 (from 6c38131): defender levels (151bb6a: DefenseTuning for the OPPONENT's defenders,
 // TOUGH for the human's AI teammates), the jump starting on the press with layups, dunks, fadeaways and drifts
 // planned in floor metres (82eb337, TeamShotMechanics), the release meter callbacks and the release result (41e575c),
@@ -738,6 +743,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
      * the ball. These hold the run toward the handler and the short lunge of the reach (TeamStealRules).
      */
     var stealChaseTargetId: String? = nil
+    /** A tap that came while the arm was still out (TeamStealRules.RETRY_MS) reaches again once it is back. */
+    var defensiveTapQueued = false
     var stealChaseStartedAt: Int64 = 0
     var stealChaseStepAt: Int64 = 0
     var stealLungeActorId: String? = nil
@@ -783,12 +790,14 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         var ball: Bool
         var team: Team?
         var possessionAt: Int64
+        var onHandler: Bool
 
-        init(actorId: String?, ball: Bool, team: Team?, possessionAt: Int64) {
+        init(actorId: String?, ball: Bool, team: Team?, possessionAt: Int64, onHandler: Bool = false) {
             self.actorId = actorId
             self.ball = ball
             self.team = team
             self.possessionAt = possessionAt
+            self.onHandler = onHandler
         }
     }
 
@@ -802,6 +811,30 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     func pickedActor(e: AMotionEvent) -> Actor? {
         guard let id = touchPick(e: e)?.actorId else { return nil }
         return actors.first(where: { $0.id == id })
+    }
+
+    /**
+     * A tap while the other team has the ball goes for the ball (steal, or block against a shooter): on court space, on
+     * an opponent, on the person's own player, and on the ball or the dribbler even where a computer teammate's body
+     * overlaps them (owner 2026-12-04: "I tried to tap the ball, but couldn't"; on 2026-12-04 one tap in five on the
+     * ball or the dribbler in 3x3 switched to the teammate standing in front instead). Any other tap on a computer
+     * teammate switches to him.
+     */
+    func isDefensiveTap(e: AMotionEvent) -> Bool {
+        guard let pick = touchPick(e: e) else { return false }
+        if possession != Team.OPPONENT { return false }
+        let actor = pickedActor(e: e)
+        return pick.ball || pick.onHandler || actor?.team != Team.HUMAN || actor?.controlled == true
+    }
+
+    /**
+     * Whether a press lands on the drawn body of the other team's ball handler (the same box as [actorAt]). In a crowd a
+     * computer teammate often stands in front of the dribbler; a tap on the dribbler is still meant as a steal.
+     */
+    func tapOnOpponentHandler(x: Float, y: Float) -> Bool {
+        guard let handler = currentBallHandler(), handler.team != Team.HUMAN else { return false }
+        guard let bounds = gpuWorld.actorBounds(actor: worldActor(actor: handler)) else { return false }
+        return abs(x - bounds.centerX()) <= bounds.width() * 0.5 + dp(v: 8) && abs(y - bounds.centerY()) <= bounds.height() * 0.5 + dp(v: 8)
     }
 
     /// Kotlin `GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() { ... })`; the anonymous
@@ -825,11 +858,14 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             // tap on the visible ball still wins; nearby empty space keeps its generous radius.
             let ball = v.tapHitsLiveBall(x: e.x, y: e.y, radiusDp: actor?.team == Team.HUMAN ? 14 : 38)
             v.touchPicks[e.downTime] = TouchPick(actorId: actor?.id, ball: ball, team: v.possession,
-                                                 possessionAt: v.possessionStartedAt)
+                                                 possessionAt: v.possessionStartedAt,
+                                                 onHandler: v.possession == Team.OPPONENT && v.tapOnOpponentHandler(x: e.x, y: e.y))
             while v.touchPicks.count > 4 {
                 let oldest = v.touchPicks.keys.first!
                 v.touchPicks.remove(oldest)
             }
+            // Kotlin `if (BuildConfig.DEBUG && possession == Team.OPPONENT) logDefensiveTapDown(...)`: debug-QA only (the
+            // hit areas against the drawn ball, read from adb logs), not ported, like debugLogPositions.
             return true
         }
 
@@ -837,8 +873,12 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             guard let v = view else { return false }
             // Defense does not need to wait for a possible alley-oop double tap.
             // Reach while the player is in range at release, not 300ms later.
-            if v.possession == Team.OPPONENT && v.touchPick(e: e) != nil &&
-                (v.pickedActor(e: e)?.team != Team.HUMAN || v.pickedActor(e: e)?.controlled == true) {
+            #if DEBUG
+            if v.possession == Team.OPPONENT {
+                ALog.i("TRIPLE_STEAL", "tap up pick=\(v.touchPick(e: e) != nil) actor=\(v.pickedActor(e: e)?.id ?? "null")")
+            }
+            #endif
+            if v.isDefensiveTap(e: e) {
                 v.attemptHumanDefensiveAction()
                 return true
             }
@@ -852,12 +892,16 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
              *   tap court space / opponent / controlled player -> nearby steal or block
              *   tap a HUMAN teammate -> switch control
              */
-            if v.possession == Team.OPPONENT && v.touchPick(e: e) != nil &&
-                (v.pickedActor(e: e)?.team != Team.HUMAN || v.pickedActor(e: e)?.controlled == true) {
+            if v.isDefensiveTap(e: e) {
                 return true
             }
 
             let actor = v.pickedActor(e: e)
+            #if DEBUG
+            if v.possession == Team.OPPONENT {
+                ALog.i("TRIPLE_STEAL", "tap confirmed actor=\(actor?.id ?? "null") pick=\(v.touchPick(e: e) != nil) -> \(actor != nil ? "actorTap" : "none")")
+            }
+            #endif
             if let actor = actor {
                 v.handleActorTap(actor: actor)
             }
@@ -870,8 +914,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             guard let v = view else { return true }
             // A defensive double-tap should not swallow a valid steal just because Android suppresses
             // onSingleTapConfirmed when it recognizes the second tap.
-            if v.possession == Team.OPPONENT && v.touchPick(e: e) != nil &&
-                (v.pickedActor(e: e)?.team != Team.HUMAN || v.pickedActor(e: e)?.controlled == true) {
+            if v.isDefensiveTap(e: e) {
                 v.attemptHumanDefensiveAction()
                 return true
             }
@@ -4262,9 +4305,25 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         // A second tap while already running to the ball just keeps the run going.
         if stealChaseTargetId != nil && !ballInFlight && currentBallHandler()?.team == Team.OPPONENT {
             stealChaseStartedAt = gameTime()
+            ALog.i("TRIPLE_STEAL", "tap keeps the run going")
             return
         }
-        if gameTime() - defender.lastStealAttempt < TeamStealRules.RETRY_MS { return }
+        let armBackInMs = TeamStealRules.RETRY_MS - (gameTime() - defender.lastStealAttempt)
+        if armBackInMs > 0 {
+            // The tap is not lost (owner 2026-12-04: "I tried to tap the ball, but couldn't"): the next reach comes as
+            // soon as the arm is back, if this is still the same possession.
+            ALog.i("TRIPLE_STEAL", "tap waits \(armBackInMs) ms for the arm")
+            if !defensiveTapQueued {
+                defensiveTapQueued = true
+                let at = possessionStartedAt
+                postAction(action: { [weak self] in
+                    guard let self = self else { return }
+                    self.defensiveTapQueued = false
+                    if self.possession == Team.OPPONENT && self.possessionStartedAt == at { self.attemptHumanDefensiveAction() }
+                }, delay: armBackInMs)
+            }
+            return
+        }
 
         if ballInFlight && ballVisible && possession == Team.OPPONENT {
             let ground = TripleShotWorldCoordinates.team(sourceX: defender.x, sourceY: defender.y)
@@ -4283,8 +4342,12 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             return
         }
 
-        guard let handler = currentBallHandler() else { return }
-        if handler.team != Team.OPPONENT { return }
+        guard let handler = currentBallHandler(), handler.team == Team.OPPONENT else {
+            let current = currentBallHandler()
+            ALog.i("TRIPLE_STEAL", "tap ignored: handler=\(current?.id ?? "null") possession=\(possession?.name ?? "null") " +
+                "flight=\(ballInFlight) loose=\(looseBall)")
+            return
+        }
         if let shooting = handler.shot, !shooting.released {
             // A shooter on the way up can only be blocked, never stripped.
             defender.lastStealAttempt = gameTime()
@@ -4357,12 +4420,13 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         listener?.onActionStatus(message: context.getString(R.string.minik_swish_team_steal_attempt), team: Team.HUMAN)
 
         let chance = TeamStealRules.humanStealChance(stealing: defender.profile.ratings.stealing,
-                                                     handlerBallHandling: handler.profile.ratings.ballHandling)
+                                                     handlerBallHandling: handler.profile.ratings.ballHandling,
+                                                     level: defenseLevel)
         let success = random.nextFloat() < chance
         ALog.i(
             "TRIPLE_STEAL",
             "reach defender=\(defender.id) handler=\(handler.id) gapM=\(fmt2(value: gap)) lungeM=\(fmt2(value: lunge)) " +
-                "stealer=\(defender.characterId) holder=\(handler.characterId) chance=\(fmt2(value: chance)) success=\(success)"
+                "stealer=\(defender.characterId) holder=\(handler.characterId) level=\(defenseLevel.name) chance=\(fmt2(value: chance)) success=\(success)"
         )
         if success {
             // Let the reach frame actually appear before ownership changes. Instant giveBall()

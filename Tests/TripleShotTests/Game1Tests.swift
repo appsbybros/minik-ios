@@ -326,14 +326,35 @@ final class Game1Tests: XCTestCase {
         XCTAssertEqual(questionColumn.orientation, ALinearLayout.VERTICAL)
         XCTAssertEqual(questionColumn.children.map { $0.viewId ?? "" },
                        [R.id.questionText, R.id.horseMoveHelpDismissText, R.id.answerStrip, R.id.feedbackText])
+        // Android b0a04a9 (6aeefb4): a header row at least 42dp tall, the "How to shoot" pill and a 17sp topic title.
+        let header = try XCTUnwrap(questionCard.children.first as? ALinearLayout)
+        XCTAssertEqual(header.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(header.minimumHeight, px(42))
+        XCTAssertEqual(header.paddingTop, px(2))
+        XCTAssertEqual(header.paddingBottom, px(3))
         let help: AButton = try XCTUnwrap(root.findViewById(R.id.tutorialHelpButton))
-        XCTAssertEqual(help.layoutParams?.width, px(32))
-        XCTAssertEqual(help.layoutParams?.height, px(32))
+        XCTAssertTrue(header.children.first === help)
+        XCTAssertEqual(help.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(help.layoutParams?.height, px(38))
         XCTAssertEqual(help.paddingTop, 0)
-        XCTAssertEqual(help.paddingLeft, 0)
-        XCTAssertEqual(help.text, getString(R.string.minik_swish_tutorial_help_symbol))
-        XCTAssertEqual(help.contentDescription, getString(R.string.minik_swish_tutorial_help_description))
-        XCTAssertTrue((root.findViewById(R.id.categoryText) as AView?) is OutlinedTextView)
+        XCTAssertEqual(help.paddingBottom, 0)
+        XCTAssertEqual(help.paddingStart, px(7))
+        XCTAssertEqual(help.paddingEnd, px(12))
+        XCTAssertEqual(help.text, getString(R.string.minik_swish_controls_help_button))
+        XCTAssertEqual(help.contentDescription, getString(R.string.minik_swish_controls_help_button))
+        XCTAssertEqual(help.maxLines, 1)
+        XCTAssertEqual(help.textSize, spPx(13))
+        XCTAssertEqual(help.currentTextColor, AColor.parseColor("#174575"))
+        XCTAssertNotNil(help.icon)
+        XCTAssertEqual(help.iconGravity, AButton.ICON_GRAVITY_TEXT_START)
+        XCTAssertEqual(help.iconSize, px(24))
+        XCTAssertEqual(help.iconPadding, px(5))
+        let categoryText: ATextView = try XCTUnwrap(root.findViewById(R.id.categoryText))
+        XCTAssertTrue(categoryText is OutlinedTextView)
+        XCTAssertEqual(categoryText.textSize, spPx(17))
+        XCTAssertEqual(categoryText.gravity, AGravity.CENTER_VERTICAL | AGravity.START)
+        XCTAssertEqual(categoryText.maxLines, Int(Int32.max))
+        XCTAssertEqual((categoryText.layoutParams as? ALinearLayout.LayoutParams)?.marginStart, px(9))
         let questionText: ATextView = try XCTUnwrap(root.findViewById(R.id.questionText))
         XCTAssertTrue(questionText is OutlinedTextView)
         // Android 2ba5512: the whole question (no maxLines, no ellipsize).
@@ -396,6 +417,14 @@ final class Game1Tests: XCTestCase {
         for id in [R.id.tutorialPrevButton, R.id.tutorialNextButton, R.id.tutorialDismissButton] {
             XCTAssertTrue((root.findViewById(id) as AView?) is TripleShotButton, id)
         }
+        // Android b0a04a9 (d0459c5): Back and Next are filled buttons (pale blue, green with white letters).
+        let tutorialPrev: AButton = try XCTUnwrap(root.findViewById(R.id.tutorialPrevButton))
+        let tutorialNext: AButton = try XCTUnwrap(root.findViewById(R.id.tutorialNextButton))
+        XCTAssertEqual(tutorialPrev.buttonStyle, AButton.Style.FILLED)
+        XCTAssertEqual(tutorialNext.buttonStyle, AButton.Style.FILLED)
+        XCTAssertEqual((tutorialPrev.layoutParams as? ALinearLayout.LayoutParams)?.marginEnd, px(4))
+        XCTAssertEqual((tutorialNext.layoutParams as? ALinearLayout.LayoutParams)?.marginStart, px(4))
+        XCTAssertEqual(tutorialNext.currentTextColor, AColor.WHITE)
 
         // Result overlay.
         let resultOverlay: AFrameLayout = try XCTUnwrap(root.findViewById(R.id.resultOverlay))
@@ -412,6 +441,10 @@ final class Game1Tests: XCTestCase {
         for id in [R.id.resultLeaderboardButton, R.id.resultAgainButton, R.id.resultHomeButton] {
             XCTAssertTrue((root.findViewById(id) as AView?) is TripleShotButton, id)
         }
+        // Android b0a04a9 (741624a): the result's Home is a filled pink button, not an outlined (bare-text) one.
+        let resultHome: AButton = try XCTUnwrap(root.findViewById(R.id.resultHomeButton))
+        XCTAssertEqual(resultHome.buttonStyle, AButton.Style.FILLED)
+        XCTAssertEqual(resultHome.currentTextColor, AColor.WHITE)
         let leaderboard: AButton = try XCTUnwrap(root.findViewById(R.id.resultLeaderboardButton))
         XCTAssertEqual(leaderboard.layoutParams?.height, px(52))
 

@@ -1,7 +1,12 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 6b21d6b), LINES 4390-6792 at 6b21d6b (4267-6568 at fea74ed,
-// 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by statement (spec 12-team2). 6b21d6b (see part 1's header):
+// Port of view/TripleShotTeamCourtView.kt (Android b0a04a9), LINES 4455-6930 at b0a04a9 (4390-6792 at 6b21d6b,
+// 4267-6568 at fea74ed, 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by statement (spec 12-team2).
+// b0a04a9: a computer reach against the person's team takes the ball by the level's share
+// (StealOdds.computerReachChance, c8a39a6); players without the ball keep TeamSpacing.GAP_M from their teammates round
+// the basket (spacedFromTeammates for the spacing target, the pop after a screen, the drift, the outside spots and the
+// pop-out of a V-cut; moveToSpotAndWait's `spread`; 66bd3b9, 1fd5ccf). The debug-only spacing tags (debugHelperId,
+// offBallPlanTag) feed debugLogPositions, which is not ported. 6b21d6b (see part 1's header):
 // the defence score, the off-ball guard and the post-up step weigh sizeRating; a computer reach takes the ball by
 // StealOdds.teamReachChance; defenders box out their man while a shot is up (game/BoxOut); rebounds by each player's
 // reach and jump (reboundReachM, jumpAirMs, PlayerBody); the contest counts the defender's reach (BlockRules); the
@@ -570,15 +575,19 @@ extension TripleShotTeamCourtView {
         defender.motion = TripleShotPlayerRenderer.Motion.STEAL
         defender.actionLockUntil = now + 390
 
-        // Whether the reach takes the ball: the defender's Stealing against the handler's Ball handling, the same at
-        // every level (StealOdds, owner 2026-12-03); the level only changed how often and from how close he reached.
+        // Whether the reach takes the ball: the defender's Stealing against the handler's Ball handling (StealOdds, owner
+        // 2026-12-03). Against the person's team the Defender level also sets how well the ball is protected, the
+        // mirror of the person's own reaches (StealOdds.computerReachShare, lead 2026-12-04).
+        let reachChance: Float = handler.team == Team.HUMAN
+            ? StealOdds.computerReachChance(stealing: defender.profile.ratings.stealing,
+                                            ballHandling: handler.profile.ratings.ballHandling, level: defenseLevel)
+            : StealOdds.teamReachChance(stealing: defender.profile.ratings.stealing,
+                                        ballHandling: handler.profile.ratings.ballHandling)
         let chance: Float =
-            StealOdds.teamReachChance(stealing: defender.profile.ratings.stealing,
-                                      ballHandling: handler.profile.ratings.ballHandling) *
-            TeamDefenseLevels.stealScale(defenderIsComputer: true, ballIsComputers: !handler.controlled)
+            reachChance * TeamDefenseLevels.stealScale(defenderIsComputer: true, ballIsComputers: !handler.controlled)
         let success = random.nextFloat() < chance
         ALog.i("TRIPLE_STEAL", "ai reach defender=\(defender.characterId) handler=\(handler.characterId) " +
-            "person=\(handler.controlled) level=\(tuning.level.name) stealing=\(defender.profile.ratings.stealing) " +
+            "handlerTeam=\(handler.team.name) person=\(handler.controlled) level=\(tuning.level.name) stealing=\(defender.profile.ratings.stealing) " +
             "handling=\(handler.profile.ratings.ballHandling) chance=\(fmt2(value: chance)) success=\(success)")
 
         if success {
@@ -822,7 +831,7 @@ extension TripleShotTeamCourtView {
     func runOffBallPlan(actor: Actor, handler: Actor, now: Int64) {
         // No set plays while the ball is still being brought up, or right after the possession started.
         if now - possessionStartedAt < Self.TEAM_OFF_BALL_SETUP_GRACE_MS || metresToHoop(actor: handler) > Self.OFF_BALL_FRONT_COURT_M {
-            let target = offBallSpacingTarget(actor: actor, handler: handler)
+            let target = spacedFromTeammates(actor: actor, target: offBallSpacingTarget(actor: actor, handler: handler))
             moveAiToward(actor: actor, tx: target.x, ty: target.y, speedScale: 0.54)
             return
         }
@@ -842,12 +851,17 @@ extension TripleShotTeamCourtView {
                 plan.x2 = p.x
                 plan.y2 = p.y
             }
-            moveAiToward(actor: actor, tx: plan.x2, ty: plan.y2, speedScale: 0.8)
+            // The pop after the screen gets free of the crowd at the ball (TeamSpacing).
+            let pop = spacedFromTeammates(actor: actor, target: APointF(plan.x2, plan.y2))
+            moveAiToward(actor: actor, tx: pop.x, ty: pop.y, speedScale: 0.8)
         case .DRIFT:
-            moveAiToward(actor: actor, tx: plan.x, ty: plan.y, speedScale: 0.45)
+            let drift = spacedFromTeammates(actor: actor, target: APointF(plan.x, plan.y))
+            moveAiToward(actor: actor, tx: drift.x, ty: drift.y, speedScale: 0.45)
         case .SPOT_UP, .ELBOW, .POST_UP:
+            // A post-up goes close on purpose; the outside spots keep their room.
             moveToSpotAndWait(actor: actor, plan: plan, now: now,
-                              speed: plan.move == TeamOffBallRules.Move.POST_UP ? 0.7 : 0.88)
+                              speed: plan.move == TeamOffBallRules.Move.POST_UP ? 0.7 : 0.88,
+                              spread: plan.move != TeamOffBallRules.Move.POST_UP)
         case .V_CUT:
             if plan.phase == 0 {
                 moveAiToward(actor: actor, tx: plan.x, ty: plan.y, speedScale: 0.9)
@@ -857,14 +871,24 @@ extension TripleShotTeamCourtView {
                     changeVCutDirection(actor: actor, plan: plan, now: now)
                 }
             } else {
-                moveToSpotAndWait(actor: actor, plan: plan, now: now, speed: 1, useSecond: true)
+                // The pop-out keeps its room; a back-door cut into the post goes close on purpose.
+                moveToSpotAndWait(actor: actor, plan: plan, now: now, speed: 1, useSecond: true, spread: !plan.reverse)
             }
         }
     }
 
-    func moveToSpotAndWait(actor: Actor, plan: OffBallPlan, now: Int64, speed: Float, useSecond: Bool = false) {
-        let tx = useSecond ? plan.x2 : plan.x
-        let ty = useSecond ? plan.y2 : plan.y
+    func moveToSpotAndWait(
+        actor: Actor,
+        plan: OffBallPlan,
+        now: Int64,
+        speed: Float,
+        useSecond: Bool = false,
+        spread: Bool = false
+    ) {
+        let spot = APointF(useSecond ? plan.x2 : plan.x, useSecond ? plan.y2 : plan.y)
+        let target = spread ? spacedFromTeammates(actor: actor, target: spot) : spot
+        let tx = target.x
+        let ty = target.y
         if !plan.arrived && TeamCourtMetres.distance(sourceDx: tx - actor.x, sourceDy: ty - actor.y) <= TeamOffBallRules.ARRIVED_M {
             plan.arrived = true
             plan.until = min(plan.until, now + TeamOffBallRules.HOLD_AT_SPOT_MS)
@@ -901,6 +925,32 @@ extension TripleShotTeamCourtView {
         }
         ALog.i("TRIPLE_OFFBALL", "vcutTurn actor=\(actor.id) team=\(actor.team.name) reverse=\(plan.reverse) " +
             "guard=\(guardian?.id ?? "null") lagMs=\(lag)")
+    }
+
+    /**
+     * Spacing (owner 2026-12-04: "6 players on the same 2-3 meters ... They should try to get free for a throw"): the
+     * spot a player without the ball goes to, moved so it keeps TeamSpacing.GAP_M from every teammate, the ball handler
+     * included. Screens, cuts and post-ups do not use it (they go close on purpose). Both teams.
+     */
+    func spacedFromTeammates(actor: Actor, target: APointF) -> APointF {
+        if !TeamSpacing.ENABLED { return target }
+        let mates = actors.filter { $0.team == actor.team && $0.id != actor.id }
+        if mates.isEmpty { return target }
+        var others = [Float](repeating: 0, count: mates.count * 2)
+        for (i, mate) in mates.enumerated() {
+            others[i * 2] = TeamCourtMetres.metresX(sourceDx: mate.x)
+            others[i * 2 + 1] = TeamCourtMetres.metresZ(sourceDy: mate.y)
+        }
+        // Slide along the ring round the basket this team attacks, inside the court (TeamSpacing.spreadAroundBasket).
+        let hoop = attackingHoop(team: actor.team)
+        let spread = TeamSpacing.spreadAroundBasket(
+            targetX: TeamCourtMetres.metresX(sourceDx: target.x), targetZ: TeamCourtMetres.metresZ(sourceDy: target.y), othersXZ: others,
+            hoopX: TeamCourtMetres.metresX(sourceDx: hoop.footX), hoopZ: TeamCourtMetres.metresZ(sourceDy: hoop.footY),
+            minX: TeamCourtMetres.metresX(sourceDx: playableMinX()), maxX: TeamCourtMetres.metresX(sourceDx: playableMaxX()),
+            minZ: TeamCourtMetres.metresZ(sourceDy: Self.SOURCE_PLAY_MIN_Y), maxZ: TeamCourtMetres.metresZ(sourceDy: Self.SOURCE_PLAY_MAX_Y)
+        )
+        return clampPointToPlayable(point: APointF(TeamCourtMetres.sourceX(metresDx: spread.first),
+                                                   TeamCourtMetres.sourceY(metresDz: spread.second)))
     }
 
     /** One decision (TeamOffBallRules): what this player does for the next few seconds. */

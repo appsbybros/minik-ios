@@ -3,7 +3,7 @@ import Metal
 import QuartzCore
 import simd
 
-// Port of view/TripleShotPremiumRenderer.kt (Android 6b21d6b), statement by statement (spec 06 sections 3.4,
+// Port of view/TripleShotPremiumRenderer.kt (Android b0a04a9), statement by statement (spec 06 sections 3.4,
 // 4.1-4.10, 4.13, 7, 8 and 9.3). The GLSurfaceView.Renderer becomes a Metal renderer driven from the main thread:
 // TripleShotGpuWorldView calls `onSurfaceCreated` / `onSurfaceChanged` / `onDrawFrame` from AChoreographer's
 // post-traversal phase (after the court views submitted this vsync's snapshot), so everything that was @Volatile or
@@ -53,6 +53,9 @@ import simd
 // (30884dd, 2720e9a); pictures drawn facing left are flipped the other way (`flip`, Sprite.drawnLeft), characters with
 // writing draw their own left-side pictures (BasketballLeftArt.instead) and never flip their front and back pictures
 // (Sprite.unflipped, 9936142); the three-quarter pictures (7a66b3d) have their own facing angles.
+// b0a04a9: a flipped picture is drawn about its mirrored anchor so the feet stay on the player's spot (drawnAnchorX,
+// ac2206a); a winged player is tapped on the body (actorBounds uses BasketballSpreadWings.bodyBox01, ac2206a); the
+// camera's eye is readable (cameraEye, 5964af7); a ball fades with its `alpha` (game/ShotAftermath, 6aeefb4).
 
 /** Consumes immutable presentation state. Never advances physics, possession, AI or scores. */
 final class TripleShotPremiumRenderer {
@@ -85,6 +88,14 @@ final class TripleShotPremiumRenderer {
     /** Whether the picture is drawn flipped: the state's mirror, turned round for a picture drawn facing left. */
     private func flip(_ state: TripleShotPlayerRenderer.State, _ s: Sprite?) -> Bool {
         return s?.unflipped != true && state.mirrorX != (s?.drawnLeft == true)
+    }
+    /**
+     * Where the feet are across the drawn picture: a flipped picture has its anchor mirrored too, so the feet stay on the
+     * player's spot (the ball and the hands are already mirrored round the anchor). It matters for pictures whose feet are
+     * off the middle, like the side spread-wing pictures (view/BasketballSpreadWings) with the wings behind the back.
+     */
+    private func drawnAnchorX(_ state: TripleShotPlayerRenderer.State, _ s: Sprite) -> Float {
+        return flip(state, s) ? 1 - s.anchorX : s.anchorX
     }
     private let selector = TripleShotPlayerRenderer(context: nil)
     private let density = AResources.density
@@ -179,14 +190,23 @@ final class TripleShotPremiumRenderer {
         guard let it = cameraFrame else { return nil }
         return TripleShotWorldMath.project(m: it.matrix, p: point, width: it.width, height: it.height)
     }
+    /** Where the lens is now (read-only; its starting place before the first frame). */
+    func cameraEye() -> CourtPoint { return camera.eye }
     func actorBounds(actor: TripleShotWorldActor) -> ARectF? {
         guard let s = sprite(actor: actor) else { return nil }
-        let left: Float = -s.width * s.anchorX
-        let top: Float = actor.position.y + s.height * s.anchorY
+        // Owner 2026-12-04: a winged player in the air is tapped on the body, not on the spread wings.
+        let box: ARectF? = s.frame.flatMap { BasketballSpreadWings.bodyBox01(resId: $0.resId) }
+        let flipped = flip(actor.state, s)
+        let x0: Float = box == nil ? 0 : (flipped ? 1 - box!.right : box!.left)
+        let x1: Float = box == nil ? 1 : (flipped ? 1 - box!.left : box!.right)
+        let anchor = drawnAnchorX(actor.state, s)
+        let left: Float = s.width * (x0 - anchor); let right: Float = s.width * (x1 - anchor)
+        let top: Float = actor.position.y + s.height * (s.anchorY - (box?.top ?? 0))
+        let bottom: Float = actor.position.y + s.height * (s.anchorY - (box?.bottom ?? 1))
         guard let a = project(point: CourtPoint(x: actor.position.x + left * TripleShotWorldMath.RIGHT_X, y: top,
                                                 z: actor.position.z + left * TripleShotWorldMath.RIGHT_Z)) else { return nil }
-        guard let b = project(point: CourtPoint(x: actor.position.x + (left + s.width) * TripleShotWorldMath.RIGHT_X, y: top - s.height,
-                                                z: actor.position.z + (left + s.width) * TripleShotWorldMath.RIGHT_Z)) else { return nil }
+        guard let b = project(point: CourtPoint(x: actor.position.x + right * TripleShotWorldMath.RIGHT_X, y: bottom,
+                                                z: actor.position.z + right * TripleShotWorldMath.RIGHT_Z)) else { return nil }
         return ARectF(kmin(a.first, b.first), kmin(a.second, b.second), kmax(a.first, b.first), kmax(a.second, b.second))
     }
     func screenGround(x: Float, y: Float) -> CourtPoint? {
@@ -528,7 +548,7 @@ final class TripleShotPremiumRenderer {
             }
         }
         for b in scene.balls.filter({ $0.owner == nil }) {
-            horizontal(x: b.position.x, y: 0.023, z: b.position.z, w: 0.4, d: 0.29); draw(mesh: quad, r: 0.01, g: 0.02, b: 0.05, a: 0.4 / (1 + b.position.y * 0.35), mode: 3)
+            horizontal(x: b.position.x, y: 0.023, z: b.position.z, w: 0.4, d: 0.29); draw(mesh: quad, r: 0.01, g: 0.02, b: 0.05, a: 0.4 * b.alpha / (1 + b.position.y * 0.35), mode: 3)
         }
         glDepthMaskOn = true; missing = 0
         for p in scene.guides { billboard(x: p.x, top: p.y + 0.045, z: p.z, w: 0.09, h: 0.09, anchor: 0.5); draw(mesh: quad, r: 1, g: 0.85, b: 0.30, a: 0.8, mode: 3) }
@@ -539,7 +559,7 @@ final class TripleShotPremiumRenderer {
             let r = s!.region
             let left = flip(a.state, s) ? r.u1 : r.u0; let right = flip(a.state, s) ? r.u0 : r.u1
             billboard(x: a.position.x, top: a.position.y + s!.height * s!.anchorY, z: a.position.z, w: s!.width, h: s!.height,
-                      anchor: s!.anchorX, u0: left, u1: right, v0: r.v0, v1: r.v1)
+                      anchor: drawnAnchorX(a.state, s!), u0: left, u1: right, v0: r.v0, v1: r.v1)
             pullTowardEye(dunkPull(a, scene))
             draw(mesh: quad, r: 1, g: 1, b: 1, a: 1, mode: 1, texture: tex)
         }
@@ -553,17 +573,17 @@ final class TripleShotPremiumRenderer {
             // obeys depth, so it never appears painted on top of a face or the basket.
             glDepthTest = false; glDepthMaskOn = false
             billboard(x: p.x, top: p.y + radius * 1.45, z: p.z, w: radius * 2.9, h: radius * 2.9, anchor: 0.5)
-            draw(mesh: quad, r: 1, g: 0.73, b: 0.12, a: 0.22, mode: 4)
+            draw(mesh: quad, r: 1, g: 0.73, b: 0.12, a: 0.22 * ball.alpha, mode: 4)
             glDepthTest = true; glDepthMaskOn = true
             billboard(x: p.x, top: p.y + radius, z: p.z, w: radius * 2, h: radius * 2, anchor: 0.5)
             uniforms.spin = ball.rotation * PI_F / 180
-            draw(mesh: quad, r: 1, g: 1, b: 1, a: 1, mode: 5, texture: tex)
+            draw(mesh: quad, r: 1, g: 1, b: 1, a: ball.alpha, mode: 5, texture: tex)
             // A ball in flight or loose stays faintly visible behind a body, so it can be followed. A held or dribbled
             // ball behind a body is hidden like a real one (owner 2026-12-03: "you can see the basketball half
             // transparent" when it went behind the dribbler); the locator ring above still marks where it is.
             if a == nil {
                 glDepthMaskOn = false; glDepthFuncGreater = true
-                draw(mesh: quad, r: 0.65, g: 0.65, b: 0.65, a: 0.65, mode: 5, texture: tex)
+                draw(mesh: quad, r: 0.65, g: 0.65, b: 0.65, a: 0.65 * ball.alpha, mode: 5, texture: tex)
                 glDepthFuncGreater = false; glDepthMaskOn = true
             }
         }

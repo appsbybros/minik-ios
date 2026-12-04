@@ -1,9 +1,9 @@
 import Foundation
 
-// Port of game/PlayerBody.kt (Android 6b21d6b; new in d01feaf), statement by statement. Kotlin `object PlayerBody` ->
-// an enum with static members (`const val` -> `static let`). Every function has the labelled form (the Kotlin
-// parameter names) and the positional form. Float maths in the Kotlin operation order; `Int / Float` converts the Int
-// first.
+// Port of game/PlayerBody.kt (Android b0a04a9; new in d01feaf; c7c30ae: the 1-on-1 contact radius in court metres),
+// statement by statement (Kotlin lines 1-88). Kotlin `object PlayerBody` -> an enum with static members
+// (`const val` -> `static let`). Every function has the labelled form (the Kotlin parameter names) and the positional
+// form. Float maths in the Kotlin operation order; `Int / Float` and `Int * Float` convert the Int first.
 
 /**
  * Height and jump in metres (owner, 2026-12-03): "Rooza should be shorter but can go up with his jump"; height and
@@ -71,6 +71,24 @@ enum PlayerBody {
      */
     static func forHeight(referenceM: Float, heightM: Float) -> Float { return referenceM * heightM / REFERENCE_HEIGHT_M }
 
+    /**
+     * The radius of a player's body on the floor for contact in 1-on-1, in the court's world metres (lead 2026-12-04:
+     * a short player's hand must be able to reach the ball while the bodies still never overlap). The old contact was
+     * measured on the screen from rating numbers and held every pair about 1.2-1.4 m apart, so Buddy's hand (1.15 m)
+     * never got to a dribble. Now it follows the real height like the drawn picture, a little wider for a heavier,
+     * stronger build: [CONTACT_RADIUS_REFERENCE_M] for a [REFERENCE_HEIGHT_M] player of average build, the same
+     * 0.88 m between two such players as the team court's bodies (TeamStealRules.BODY_GAP_M). Buddy 0.32 m,
+     * Maya 0.45 m, Flare 0.52 m.
+     */
+    static let CONTACT_RADIUS_REFERENCE_M: Float = 0.44
+
+    static func contactRadiusM(heightM: Float, strength: Int, weight: Int) -> Float {
+        let strengthPart: Float = Float(strength.coerceIn(0, 100)) * 0.4
+        let weightPart: Float = Float(weight.coerceIn(0, 100)) * 0.6
+        let build01: Float = (strengthPart + weightPart) / 100
+        return CONTACT_RADIUS_REFERENCE_M * (heightM / REFERENCE_HEIGHT_M) * (0.9 + 0.2 * build01)
+    }
+
     /** How far the feet leave the floor in a full jump, in the court's world metres. */
     static func jumpLiftWorldM(jumping: Int) -> Float { return verticalJumpM(jumping: jumping) * WORLD_PER_REAL }
 
@@ -86,6 +104,9 @@ enum PlayerBody {
     static func aboveRimM(_ heightM: Float, _ jumping: Int) -> Float { return aboveRimM(heightM: heightM, jumping: jumping) }
     static func forHeight(_ referenceM: Float, _ heightM: Float) -> Float {
         return forHeight(referenceM: referenceM, heightM: heightM)
+    }
+    static func contactRadiusM(_ heightM: Float, _ strength: Int, _ weight: Int) -> Float {
+        return contactRadiusM(heightM: heightM, strength: strength, weight: weight)
     }
     static func jumpLiftWorldM(_ jumping: Int) -> Float { return jumpLiftWorldM(jumping: jumping) }
     static func jumpScale(_ jumping: Int) -> Float { return jumpScale(jumping: jumping) }

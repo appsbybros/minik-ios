@@ -1,8 +1,9 @@
 import Foundation
 
-// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame fea74ed; a3f8ec2 added teamSourceX / teamSourceY, the
-// inverse of `team`, for the rebound physics; 33e7e87 replaced `netSway` with `nets`, each basket's NetReaction pose),
-// statement by statement.
+// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame b0a04a9; a3f8ec2 added teamSourceX / teamSourceY, the
+// inverse of `team`, for the rebound physics; 33e7e87 replaced `netSway` with `nets`, each basket's NetReaction pose;
+// 6aeefb4 / bc12c16 added the ball's `alpha` (game/ShotAftermath); f7aaf84 added `framed` / `framedTop` /
+// `framedBottom`, the answer spots the camera keeps on screen (game/FrameFit)), statement by statement.
 // Spec 06 sections 3.1 and 7. Units are presentation metres (X right, Y up, Z toward the camera).
 // Kotlin data classes become structs with `var` properties (so `copy(x = ...)` can be written as a mutated copy).
 // Only `CourtPoint` is compared by value on Android (`hoopKey != scene.hoops` in the renderer), so it alone gets
@@ -86,19 +87,23 @@ struct TripleShotWorldBall {
     var owner: String?
     var rotation: Float
     var inFront: Bool
+    /** 1 = drawn fully; less while a shot's ball fades out after it has settled (game/ShotAftermath). */
+    var alpha: Float
 
     init(
         position: CourtPoint,
         resource: ADrawableRes,
         owner: String? = nil,
         rotation: Float = 0,
-        inFront: Bool = true
+        inFront: Bool = true,
+        alpha: Float = 1
     ) {
         self.position = position
         self.resource = resource
         self.owner = owner
         self.rotation = rotation
         self.inFront = inFront
+        self.alpha = alpha
     }
 }
 
@@ -128,6 +133,13 @@ struct TripleShotWorldSnapshot {
     /** Each basket's net shape (game/NetReaction), in the order of [hoops]; a missing entry is a net at rest. */
     var nets: [NetReaction.Pose]
     var activeHoopIndex: Int
+    /**
+     * Points the camera keeps inside the screen band [framedTop]..[framedBottom] (fractions of the height from the top):
+     * the shooting games' answer spots while they can be chosen (game/FrameFit). Empty in every other view.
+     */
+    var framed: [CourtPoint]
+    var framedTop: Float
+    var framedBottom: Float
 
     init(
         timeNanos: Int64,
@@ -141,7 +153,10 @@ struct TripleShotWorldSnapshot {
         guides: [CourtPoint] = [],
         rimShake: Float = 0,
         nets: [NetReaction.Pose] = [],
-        activeHoopIndex: Int = 0
+        activeHoopIndex: Int = 0,
+        framed: [CourtPoint] = [],
+        framedTop: Float = 0,
+        framedBottom: Float = 1
     ) {
         self.timeNanos = timeNanos
         self.courtId = courtId
@@ -155,6 +170,9 @@ struct TripleShotWorldSnapshot {
         self.rimShake = rimShake
         self.nets = nets
         self.activeHoopIndex = activeHoopIndex
+        self.framed = framed
+        self.framedTop = framedTop
+        self.framedBottom = framedBottom
     }
 }
 

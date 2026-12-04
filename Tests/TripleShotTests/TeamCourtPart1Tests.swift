@@ -907,8 +907,9 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(shooter.hasBall, !shot.released)
     }
     /// The steal roll is the first random draw after configure in 2v2 (no zone roll): seed 4 draws 0.033 and seed 7
-    /// draws 0.958. 6b21d6b (StealOdds): the chance is Maya's Stealing 74 against Nova's Ball handling 88, 0.65 x 0.29
-    /// = 0.1885, so seed 4 succeeds and seed 7 fails (the team chance is at most 0.65 x 0.95).
+    /// draws 0.958. 6b21d6b (StealOdds): the chance is Maya's Stealing 74 against Nova's Ball handling 88, 0.29 times
+    /// the reach share; b0a04a9 (780eaf2): the share is the Defender level's (StealOdds.personReachShare: 0.85 Easy, 0.65
+    /// Normal, 0.45 Tough), at most 0.85 x 0.29 = 0.2465, so seed 4 succeeds and seed 7 fails at every level.
     /// 69f01a4 (e62a875): a tap from too far starts the run to the ball; the reach comes when the run is in range.
     private func stealScenario(seed: Int64) -> (Court, RecordingTeamListener, Court.Actor, Court.Actor) {
         let court = roster1(seed: seed)
@@ -971,6 +972,43 @@ final class TeamCourtPart1Tests: XCTestCase {
         court.attemptHumanDefensiveAction()                   // 650 ms cooldown since the attempt (520 ms ago)
         XCTAssertEqual(defender.motion, .IDLE)
         XCTAssertNil(court.stealChaseTargetId)
+        // b0a04a9 (7bcead3): the tap is not lost; the reach comes as soon as the arm is back (130 ms later).
+        XCTAssertTrue(court.defensiveTapQueued)
+        court.attemptHumanDefensiveAction()                   // a second early tap queues nothing more
+        XCTAssertTrue(court.defensiveTapQueued)
+        AndroidKitTestLoop.advance(millis: 130)
+        XCTAssertFalse(court.defensiveTapQueued)
+        XCTAssertEqual(defender.motion, .STEAL)
+        XCTAssertEqual(defender.lastStealAttempt, court.gameTime())
+    }
+
+    /// b0a04a9 (66bd3b9): on defense a tap on the ball or on the dribbler's drawn body steals even where a computer
+    /// teammate's body is in front; any other tap on a computer teammate switches to him; nothing on offense.
+    func testADefensiveTapOnTheDribblerStealsThroughATeammate() {
+        let court = roster1()
+        court.startPossession(team: .OPPONENT)
+        let event = touch(AMotionEvent.ACTION_UP, 777, 50, 50)
+        func pick(_ actorId: String?, ball: Bool, onHandler: Bool) {
+            court.touchPicks[777] = Court.TouchPick(actorId: actorId, ball: ball, team: court.possession,
+                                                     possessionAt: court.possessionStartedAt, onHandler: onHandler)
+        }
+        pick("H1", ball: false, onHandler: false)
+        XCTAssertFalse(court.isDefensiveTap(e: event), "a computer teammate: switch to him")
+        pick("H1", ball: false, onHandler: true)
+        XCTAssertTrue(court.isDefensiveTap(e: event), "on the dribbler behind the teammate")
+        pick("H1", ball: true, onHandler: false)
+        XCTAssertTrue(court.isDefensiveTap(e: event), "on the ball behind the teammate")
+        pick("H0", ball: false, onHandler: false)
+        XCTAssertTrue(court.isDefensiveTap(e: event), "on the person's own player")
+        pick(nil, ball: false, onHandler: false)
+        XCTAssertTrue(court.isDefensiveTap(e: event), "on court space")
+        pick("O1", ball: false, onHandler: false)
+        XCTAssertTrue(court.isDefensiveTap(e: event), "on an opponent")
+        court.startPossession(team: .HUMAN)
+        pick(nil, ball: true, onHandler: true)
+        XCTAssertFalse(court.isDefensiveTap(e: event), "not on defense")
+        court.touchPicks.remove(777)
+        XCTAssertFalse(court.isDefensiveTap(e: event), "no pick from the press")
     }
 
     func testAFarTapRunsTheDefenderToTheBallAndTheRunGivesUpInTime() {
@@ -1120,6 +1158,7 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertNil(pick.actorId)
         XCTAssertNil(pick.team)
         XCTAssertEqual(pick.possessionAt, 0)
+        XCTAssertFalse(pick.onHandler, "b0a04a9: only a press on the other team's dribbler")
         // A pick is valid only for the possession it was taken in.
         let event = touch(AMotionEvent.ACTION_UP, downs[4], 50, 50)
         XCTAssertNotNil(court.touchPick(e: event))

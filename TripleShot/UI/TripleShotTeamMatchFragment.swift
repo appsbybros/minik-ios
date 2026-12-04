@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 6b21d6b), statement by statement (spec 17-teamfrag).
+// Port of `ui/TripleShotTeamMatchFragment.kt` (Android b0a04a9), statement by statement (spec 17-teamfrag).
+// b0a04a9 (c8a39a6): the HUD, pause and help buttons keep clear of a side display cutout in landscape too (the insets
+// listener reads systemBars | displayCutout; on iOS the cutout is the notch side of the safe area, AInsets.swift).
 // 6b21d6b (d44b16d, cbbbcf9): the pause and help windows say "Exit game" ("יציאה מהמשחק") instead of an X beside
 // Resume (TripleShotControls gives that button its red face, room beside its words and centred letters); a name in a
 // sentence is isolated in both languages (`bidiSafeName` = model/PlayerNameText.isolate), the league score lines too.
@@ -922,7 +924,8 @@ final class TripleShotTeamMatchFragment: AFragment {
         // reuse stale portrait/landscape margins.
         AViewCompat.setOnApplyWindowInsetsListener(root) { [weak self] _, insets in
             guard let self = self else { return insets }
-            let bars = insets.getInsets(AWindowInsetsCompat.systemBars())
+            // The display cutout too: in landscape a side cutout must not cover the HUD or the pause and help buttons.
+            let bars = insets.getInsets(AWindowInsetsCompat.systemBars() | AWindowInsetsCompat.displayCutout())
             let nowLandscape = self.resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
             let tipBaseTop = self.dp(v: nowLandscape ? 64 : 80)
             let shotBaseTop = self.dp(v: nowLandscape ? Self.SHOT_CARD_TOP_LANDSCAPE_DP : Self.SHOT_CARD_TOP_PORTRAIT_DP)

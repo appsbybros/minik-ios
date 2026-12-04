@@ -1,6 +1,7 @@
 import Foundation
 
-/// Port of `ui/TripleShotControls.kt` (Android 6b21d6b), statement by statement.
+/// Port of `ui/TripleShotControls.kt` (Android b0a04a9), statement by statement. Android b0a04a9 (f971eaa): every text
+/// field the restyler meets also gets `FieldInk.centre` (its hint and text in the middle of the white field).
 ///
 /// Local navigation styling, including dynamically opened dialogs and older XML screens.
 /// Swift API: the Kotlin parameter names are the labels (DESIGN 2.1); the unlabelled forms forward to them.
@@ -68,6 +69,7 @@ enum TripleShotControls {
             if let edit = view as? AEditText {
                 edit.gravity = AGravity.START | AGravity.CENTER_VERTICAL
                 edit.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
+                FieldInk.centre(edit)
             }
             if let button = view as? AButton {
                 // The app's buttons are never in capitals; window buttons (AlertDialog, MaterialAlertDialog) are by

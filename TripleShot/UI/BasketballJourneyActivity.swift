@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/BasketballJourneyActivity.kt (Android 6b21d6b), statement by statement (spec 25 sections 4.3,
+// Port of ui/BasketballJourneyActivity.kt (Android b0a04a9), statement by statement (spec 25 sections 4.3,
 // 4.4, 6.2, 7.3, 8.1-8.11): the Daily Court Journey (brief, list, game, result pages) and the app's Settings page, every
 // view built in code as in Kotlin, the game page driving an embedded TripleShotTeamCourtView in practice mode.
 //
@@ -35,6 +35,9 @@ import Foundation
 //   press to jump for the lob, tap again in the air to slam it).
 // - 6b21d6b (3c89b7f): the card (Settings, the journey pages) has a 14 dp top margin like its sides, and its X keeps
 //   equal top and end margins inside it (TripleShotControls.keepInCorner, ClosePlacement).
+// - b0a04a9 (6aeefb4): Settings has "Shooting controls" under Game sounds (ShootingControlsWindow.showChooser) and a
+//   line saying the controls now and what they apply to; it is rewritten when a new choice is saved. (Kotlin's local
+//   `fun showControls()` is a closure that holds the activity and the line weakly.)
 
 final class BasketballJourneyActivity: AActivity {
     // Kotlin: `getSharedPreferences(if (qa) "basketball_journey_qa" else "basketball_journey", 0)`.
@@ -398,6 +401,20 @@ final class BasketballJourneyActivity: AActivity {
         sounds.minHeight = dp(v: 56); sounds.isChecked = prefs.getBoolean("sound", true)
         sounds.setOnCheckedChangeListener { [weak self] _, on in self?.prefs.edit().putBoolean("sound", on).apply(); BasketballSoundscape.refresh() }
         body.addView(sounds)
+        // How the shooting games are controlled (owner 2026-12-04: "it should be changeable from settings").
+        let controlsNow = label(s: "", size: 15); controlsNow.gravity = AGravity.START | AGravity.CENTER_VERTICAL
+        controlsNow.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START; controlsNow.setPadding(dp(v: 4), dp(v: 4), dp(v: 4), dp(v: 2))
+        let showControls: () -> Void = { [weak self, weak controlsNow] in
+            guard let self = self, let controlsNow = controlsNow else { return }
+            controlsNow.text = self.getString(R.string.minik_swish_controls_settings_now,
+                                              ShootingControlsWindow.methodName(context: self, method: ShootingControlsWindow.method(context: self)))
+                + "\n" + self.getString(R.string.minik_swish_controls_choose_body)
+        }
+        action(body: body, s: getString(R.string.minik_swish_controls_choose_title)) { [weak self] in
+            guard let self = self else { return }
+            ShootingControlsWindow.showChooser(context: self, onChosen: { _ in showControls() })
+        }
+        showControls(); body.addView(controlsNow)
         action(body: body, s: tr(en: "Rate this app", hebrew: "דירוג האפליקציה")) { [weak self] in
             self?.adult(action: { [weak self] in
                 guard let self = self else { return }

@@ -1,7 +1,10 @@
 import Foundation
 
-// Port of sensor/TripleShotSensorController.kt (Android 8720cf8; unchanged from snapshot dd722e5 up to 2ba5512),
-// statement by statement (spec 20). Android 8720cf8 (36bb507, 7f44fd6): the rotation event's angles come from
+// Port of sensor/TripleShotSensorController.kt (Android b0a04a9; unchanged from snapshot dd722e5 up to 2ba5512),
+// statement by statement (spec 20). Android 6aeefb4 (the shooting games' Controls choice, game/ShootingControls):
+// `motionEnabled` / `setMotionEnabled` (touch only: the sensors are not even listened to, also switched in the middle of
+// a game), `start()` registers the sensors through `registerSensors()` only while motion is on, and `onSensorChanged`
+// ignores events while it is off. Android 8720cf8 (36bb507, 7f44fd6): the rotation event's angles come from
 // game/DeviceTilt (DeviceTilt.swift) instead of SensorManager.getRotationMatrixFromVector + getOrientation (NaN with
 // the phone upright), angle differences, movement axes and the aim go through DeviceTilt's NaN-safe helpers (the
 // private movementAxis / normalizeDeg are gone), a gyroscope event without a finite first value is skipped, and DEBUG
@@ -104,6 +107,14 @@ final class TripleShotSensorController: ASensorEventListener {
     private var touchMaxPullBack: Float = 0
     private var velocityTracker: AVelocityTracker? = nil
 
+    /**
+     * False when the player chose touch only (game/ShootingControls, owner 2026-12-04): the phone's tilt and flick are
+     * then ignored and the sensors are not even listened to. Touch always works.
+     */
+    private(set) var motionEnabled: Bool = true
+
+    private var started = false
+
     /// `TripleShotSensorController(context, listener)`. The context is only used for
     /// `context.getSystemService(Context.SENSOR_SERVICE) as SensorManager`, which is `ASensorManager.shared`.
     convenience init(context: Any?, listener: Listener) {
@@ -126,7 +137,38 @@ final class TripleShotSensorController: ASensorEventListener {
             sensorManager.getDefaultSensor(ASensor.TYPE_GYROSCOPE)
     }
 
+    /** Turns phone motion on or off, also in the middle of a game (the controls window). */
+    func setMotionEnabled(enabled: Bool) {
+        if motionEnabled == enabled { return }
+        motionEnabled = enabled
+        if !started { return }
+        if enabled {
+            calibrateOrientation()
+            registerSensors()
+        } else {
+            manager.unregisterListener(self)
+            sensorAim = 0
+            resetSensorPullOnly()
+            if !touchActive && (phase == ShotPhase.ARMED || phase == ShotPhase.RELEASING) {
+                changePhase(ShotPhase.AIMING)
+                listener?.onPullBackChanged(normalizedPullBack: 0, armed: false)
+            }
+            if movementEnabled { listener?.onMovementChanged(horizontal: 0, vertical: 0) }
+            emitCombinedAim()
+        }
+    }
+
+    /// Kotlin positional call form `sensor.setMotionEnabled(enabled)`.
+    func setMotionEnabled(_ enabled: Bool) {
+        setMotionEnabled(enabled: enabled)
+    }
+
     func start() {
+        started = true
+        if motionEnabled { registerSensors() }
+    }
+
+    private func registerSensors() {
         listener?.onSensorAvailability(
             hasRotation: rotationSensor != nil,
             hasGyro: gyro != nil
@@ -150,6 +192,7 @@ final class TripleShotSensorController: ASensorEventListener {
     }
 
     func stop() {
+        started = false
         manager.unregisterListener(self)
         recycleVelocityTracker()
         touchActive = false
@@ -432,6 +475,7 @@ final class TripleShotSensorController: ASensorEventListener {
     }
 
     func onSensorChanged(_ event: ASensorEvent) {
+        if !motionEnabled { return }
         switch event.sensor.type {
         case ASensor.TYPE_GAME_ROTATION_VECTOR,
              ASensor.TYPE_ROTATION_VECTOR:
@@ -456,7 +500,7 @@ final class TripleShotSensorController: ASensorEventListener {
         handleRotation(rollDeg: roll, pitchDeg: pitch)
     }
 
-    /// The rest of Kotlin handleRotation (L426-534), from the device roll and pitch in degrees. Internal so tests can
+    /// The rest of Kotlin handleRotation (L463-571), from the device roll and pitch in degrees. Internal so tests can
     /// feed exact angles.
     func handleRotation(rollDeg roll: Float, pitchDeg pitch: Float) {
         if baseRollDeg.isNaN || basePitchDeg.isNaN {

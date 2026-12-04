@@ -10,6 +10,13 @@ import UIKit
 // onResume, onPause, onStop). The supported interface orientations are the top activity's requestedOrientation
 // (AActivityHost.orientationMask, portrait at launch like the manifest).
 //
+// Android b0a04a9 (2951792) gives TripleShotDemoActivity `android:windowSoftInputMode="adjustResize"`. Under Android's
+// edge-to-edge (targetSdk 36) that does not shrink the window: the keyboard arrives as the ime window inset, and the
+// screens keep their own content above it (Home's menu: SafeBottom.menu; the league page: SafeBottom.keyboardBeyond),
+// so a tapped field scrolls into sight (ScrollView.onSizeChanged / requestChildFocus). AndroidKit's activity window
+// already works that way on iOS: AViewRoot neither pans nor resizes it and reports the keyboard's overlap of the
+// window as the ime inset (AInsets.swift), so the entry needs no extra attribute here.
+//
 // Info.plist: the app runs with scenes when the target declares UIApplicationSceneManifest (the scene delegate class
 // comes from application(_:configurationForConnecting:options:), so the manifest needs no UISceneConfigurations);
 // without the key it falls back to an app-delegate window with the same lifecycle. Firebase (AFirebaseApp) and the
@@ -28,7 +35,8 @@ enum TripleShotApp {
 
     /// Registers the manifest entries of the app's activities (by class name).
     static func registerManifest() {
-        // <activity android:name=".TripleShotDemoActivity" android:screenOrientation="portrait" android:configChanges=...>
+        // <activity android:name=".TripleShotDemoActivity" android:screenOrientation="portrait"
+        //  android:windowSoftInputMode="adjustResize" android:configChanges=...> (adjustResize: see the file comment)
         AActivity.manifest["TripleShotDemoActivity"] = AActivityManifestEntry(
             screenOrientation: AActivityInfo.SCREEN_ORIENTATION_PORTRAIT, configChanges: handledConfigChanges,
             label: nil)

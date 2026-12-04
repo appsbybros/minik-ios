@@ -1,7 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 6b21d6b), part 2 of 2: lines 1636-3383 (1634-3389 at fea74ed,
-// 1634-3359 at 8720cf8, 1634-3358 at 2ba5512) (spec 16-one2). Android 6b21d6b (d01feaf, cbbbcf9): a name in a sentence
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android b0a04a9), part 2 of 2: lines 1658-3416 (1636-3383 at 6b21d6b,
+// 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358 at 2ba5512) (spec 16-one2). Android b0a04a9 (7bcead3): the
+// first two times the computer has the ball in a match, the status line says how to defend
+// (minik_swish_one_on_one_defense_hint, DEFENSE_HINT_TIMES; the counter `defenseHintsShown` is a stored property of
+// part 1). Android 6b21d6b (d01feaf, cbbbcf9): a name in a sentence
 // is isolated in both languages (`bidiSafeName` = model/PlayerNameText.isolate, also inside the bot's score line); the
 // dunk ability counts the size score (`ratings.sizeRating`) where it counted the old height rating; the block rating
 // is the Blocking rating alone (height and jumping count as reach in the court, BlockRules); the court also gets the
@@ -415,9 +418,18 @@ extension TripleShotOneOnOneFragment {
         handler.postDelayed({ [weak self] in
             guard let self = self else { return }
             if !self.isAdded || self.ended || serial != self.botPossessionSerial || self.humanHasBall { return }
+            // The first two times the computer has the ball, say how to defend (owner 2026-12-04: "I couldn't steal.
+            // Not sure maybe how to do it.").
+            if self.defenseHintsShown < TripleShotOneOnOneFragment.DEFENSE_HINT_TIMES {
+                self.defenseHintsShown += 1
+                self.statusText.text = self.getString(R.string.minik_swish_one_on_one_defense_hint,
+                                                      self.bidiSafeName(raw: self.botProfile.displayName))
+            }
             self.startBotAttack(serial: serial)
         }, Self.BOT_POSSESSION_SETTLE_MS)
     }
+
+    // Kotlin L2042-2043 `private var defenseHintsShown = 0`: a stored property, declared in part 1.
 
     func startBotAttack(serial: Int64) {
         if ended || serial != botPossessionSerial || humanHasBall || reboundActive { return }
@@ -1745,6 +1757,8 @@ extension TripleShotOneOnOneFragment {
 
     static let TAP_MAX_DURATION_MS: Int64 = 190
     static let TAP_MOVE_SLOP_DP: Float = 9
+    /** The defence hint shows on the computer's first possessions of a match only. */
+    static let DEFENSE_HINT_TIMES = 2
     static let PRESS_TO_AIM_CANCEL_SLOP_DP: Float = 13
     static let PRESS_TO_AIM_START_MS: Int64 = 210
     static let DOUBLE_TAP_MAX_GAP_MS: Int64 = 285

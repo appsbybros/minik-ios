@@ -1,6 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotLeagueFragment.kt` (Android 6b21d6b), statement by statement (spec 17-teamfrag 4.14).
+// Port of `ui/TripleShotLeagueFragment.kt` (Android b0a04a9), statement by statement (spec 17-teamfrag 4.14).
+// Android b0a04a9 (2951792): while the keyboard is open the page ends above it (the root's bottom margin is
+// SafeBottom.keyboardBeyond), so the tapped team-name field scrolls into sight. On iOS the ime insets are the keyboard's
+// overlap of the window (AViewRoot), which the activity window does not pan or resize (Android's adjustResize under
+// edge-to-edge).
 // Android 6b21d6b (d01feaf, cbbbcf9, 9a6e3a4): each roster character shows its real height under the name
 // (CharacterHeightText); Jump takes Height's old place in the quality list; the stars are model/RatingStars (stars on a
 // scale where 85 and 95 differ, then the number); a teammate slot's picker is titled "Choose teammate"; team names
@@ -53,7 +57,13 @@ final class TripleShotLeagueFragment: AFragment {
         let scroll = AScrollView(); scroll.isFillViewport = true; scroll.setBackgroundColor(argbInt(0xff101d34))
         AViewCompat.setOnApplyWindowInsetsListener(scroll) { v, insets in
             let bars = insets.getInsetsIgnoringVisibility(AWindowInsetsCompat.systemBars() | AWindowInsetsCompat.displayCutout())
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom); return insets
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            // The open keyboard: the page ends above it, so the tapped team-name field scrolls into sight (lead, 2026-12-04).
+            if let p = v.layoutParams as? AViewGroup.MarginLayoutParams {
+                let extra = SafeBottom.keyboardBeyond(bars.bottom, insets.getInsets(AWindowInsetsCompat.ime()).bottom)
+                if p.bottomMargin != extra { p.bottomMargin = extra; v.layoutParams = p }
+            }
+            return insets
         }
         let frame = FamilyReadingPanel(); scroll.addView(frame)
         body = ALinearLayout(); body.orientation = ALinearLayout.VERTICAL; body.setPadding(dp(n: 18), dp(n: 16), dp(n: 18), dp(n: 30))

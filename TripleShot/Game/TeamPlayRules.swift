@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of game/TeamPlayRules.kt (Android 6b21d6b, new in 7509fd9 / e62a875 / ebe77d5 / 8aa3529 / 0260a47; d01feaf: the
-// human's steal chance is StealOdds),
+// Port of game/TeamPlayRules.kt (Android b0a04a9, new in 7509fd9 / e62a875 / ebe77d5 / 8aa3529 / 0260a47; d01feaf: the
+// human's steal chance is StealOdds; 780eaf2: it takes the Defender level, StealOdds.personReachChance),
 // statement by statement: TeamStealRules, TeamPassRules, PassLookRules, TeamDunkRules and AlleyOopRules.
 // Kotlin `object`s are Swift enums with static members; the Kotlin parameter names are the labels (DESIGN 2.1), and
 // every function also has its Kotlin positional call form. `enum class` = `String, KotlinEnum` enums. A Kotlin
@@ -93,11 +93,13 @@ enum TeamStealRules {
     }
 
     /**
-     * Success chance of the human's reach: the same rule as the computer's reaches (StealOdds, owner 2026-12-03),
-     * the person's character's Stealing against the handler's Ball handling.
+     * Success chance of the human's reach: the person's character's Stealing against the handler's Ball handling
+     * (StealOdds, owner 2026-12-03), with the share of reaches that get a hand on the ball set by the Defender level
+     * (StealOdds.personReachShare: Normal as before, Tough harder, Easy easier).
      */
-    static func humanStealChance(stealing: Int, handlerBallHandling: Int) -> Float {
-        return StealOdds.teamReachChance(stealing, handlerBallHandling)
+    static func humanStealChance(stealing: Int, handlerBallHandling: Int,
+                                 level: DefenseLevel = DefenseLevel.NORMAL) -> Float {
+        return StealOdds.personReachChance(stealing, handlerBallHandling, level)
     }
 
     /// Kotlin positional call forms.
@@ -108,8 +110,9 @@ enum TeamStealRules {
         return runDirection(toTargetXM: toTargetXM, toTargetZM: toTargetZM, obstaclesXZ: obstaclesXZ)
     }
     static func lungeM(_ distanceM: Float) -> Float { return lungeM(distanceM: distanceM) }
-    static func humanStealChance(_ stealing: Int, _ handlerBallHandling: Int) -> Float {
-        return humanStealChance(stealing: stealing, handlerBallHandling: handlerBallHandling)
+    static func humanStealChance(_ stealing: Int, _ handlerBallHandling: Int,
+                                 _ level: DefenseLevel = DefenseLevel.NORMAL) -> Float {
+        return humanStealChance(stealing: stealing, handlerBallHandling: handlerBallHandling, level: level)
     }
 }
 

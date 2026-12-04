@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of game/DefenseTuning.kt (Android 6b21d6b; steal success left to StealOdds since d01feaf), statement by statement.
+// Port of game/DefenseTuning.kt (Android b0a04a9; steal success left to StealOdds since d01feaf; c8a39a6: comment only),
+// statement by statement.
 // Kotlin `object DefenseTuning` -> an enum with static members; the nested data classes become structs whose
 // memberwise initialisers keep the Kotlin parameter names. Kotlin `Long` is Int64. Every function has the
 // labelled form (the Kotlin parameter names) and the positional form (Kotlin positional calls); a Kotlin call that
@@ -42,8 +43,9 @@ enum DefenseLevel: String, KotlinEnum {
  * exactly the level's listed numbers. An easier level is never tighter than TOUGH for the same
  * defender, whatever the ratings.
  *
- * Whether a steal reach takes the ball is not a level number: it is the stealer's Stealing against
- * the handler's Ball handling at every level (StealOdds, owner 2026-12-03).
+ * Whether a steal reach takes the ball is the stealer's Stealing against the handler's Ball handling at
+ * every level (StealOdds, owner 2026-12-03), after the level's share of reaches that get a hand on the
+ * ball (StealOdds.personReachShare / computerReachShare, 2026-12-04).
  */
 enum DefenseTuning {
     /** Roughly the roster average for Defence (76) and Stealing (75). */

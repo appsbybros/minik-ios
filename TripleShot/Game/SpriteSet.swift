@@ -1,14 +1,15 @@
 import Foundation
 
-// Port of game/SpriteSet.kt (Android 6b21d6b; new in 7a66b3d, DRAWN_LEFT_PICTURES in 9936142). Kotlin
-// `object SpriteSet` -> an enum with static members (`const val` -> `static let`).
+// Port of game/SpriteSet.kt (Android b0a04a9; new in 7a66b3d, DRAWN_LEFT_PICTURES in 9936142, SPREAD_WINGS_IN_AIR in
+// c5ff414), Kotlin lines 1-42. Kotlin `object SpriteSet` -> an enum with static members (`const val` -> `static let`).
 
 /**
- * The two switches for the player pictures added on 2026-12-03 (owner: "let's try with the diagonal pictures ... If not,
- * just leave yourself a way back so we can delete them if not good").
+ * The switches for the player pictures added on 2026-12-03 and 2026-12-04 (owner: "let's try with the diagonal pictures
+ * ... If not, just leave yourself a way back so we can delete them if not good").
  *
  * All the new pictures are in res/drawable-nodpi as `basket_<character>_diag_*` and `basket_<character>_form_*`, and
- * their frame tables are in view/BasketballDiagonalArt.kt; nothing else refers to them.
+ * their frame tables are in view/BasketballDiagonalArt.kt; nothing else refers to them. The spread-wing pictures
+ * (`basket_<character>_wings_*`) are in view/BasketballSpreadWings.kt.
  */
 enum SpriteSet {
     /**
@@ -32,4 +33,13 @@ enum SpriteSet {
      * (view/BasketballLeftArt, files `*_left.webp`). false: those pictures are mirrored as before ("23" reads "ES").
      */
     static let DRAWN_LEFT_PICTURES: Bool = true
+
+    /**
+     * Gaya and Comet with their wings spread wide while they are in the air (owner 2026-12-04: "it would be cool to see
+     * ... Gaya or Comet in the air, with wings spread"): their block, rebound (also the alley-oop catch), dunk and
+     * jump-shot set and follow-through pictures, in every view they have, come from view/BasketballSpreadWings
+     * (files `basket_<character>_wings_*.webp`: the same pictures with the wings spread, the body the same size and in the
+     * same place). false: the pictures of before (Gaya's wings half closed, Comet's set and follow-through without wings).
+     */
+    static let SPREAD_WINGS_IN_AIR: Bool = true
 }

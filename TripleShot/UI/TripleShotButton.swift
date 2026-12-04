@@ -1,6 +1,7 @@
 import Foundation
 
-/// Port of `ui/TripleShotButton.kt` (Android f5bc7f9), statement by statement.
+/// Port of `ui/TripleShotButton.kt` (Android b0a04a9), statement by statement. Android b0a04a9 (f971eaa): `bodyHeight` is
+/// `internal` (FieldInk measures a field's letters with it): the global `bodyHeight(paint:label:)` below.
 ///
 /// TripleShot centres its lettering on the button face (see labelShift), not on the text box.
 /// Only the painted letters move; background, hit target and layout stay intact.
@@ -90,7 +91,18 @@ func letterMiddle(_ view: ATextView) -> Float? {
 
 /** Height of the letters' main body above the baseline: Hebrew letter height, capital/digit height, or x-height.
  * Thin strokes above or below it (ל, ק, descenders) are left out, as rule 1 allows.
- * (Kotlin `private fun bodyHeight`; Kotlin's Char tests run on UTF-16 units: `it in 'א'..'ת'`,
+ * (Kotlin `internal fun bodyHeight(paint, label)`, used by FieldInk too.) */
+func bodyHeight(paint: APaint, label: String) -> Float {
+    return tripleShotLetterBodyHeight(paint: paint, label: label)
+}
+
+/// Kotlin positional call form `bodyHeight(paint, label)`.
+func bodyHeight(_ paint: APaint, _ label: String) -> Float {
+    return tripleShotLetterBodyHeight(paint: paint, label: label)
+}
+
+/** The body of `bodyHeight` (the name letterMiddle has always called).
+ * (Kotlin `internal fun bodyHeight`; Kotlin's Char tests run on UTF-16 units: `it in 'א'..'ת'`,
  * `Char.isUpperCase()` = Character.isUpperCase (Lu or Other_Uppercase), `Char.isDigit()` = Nd.) */
 private func tripleShotLetterBodyHeight(paint: APaint, label: String) -> Float {
     let units = Array(label.utf16)

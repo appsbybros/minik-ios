@@ -1,6 +1,7 @@
 import Foundation
 
-/// Port of `ui/TutorialPanelPlacement.kt` (Android f5bc7f9), statement by statement.
+/// Port of `ui/TutorialPanelPlacement.kt` (Android b0a04a9), statement by statement. Android b0a04a9 (357bf6f):
+/// `bottomPanelHeight` and `courtAbove`, the guide's panel at the bottom of a tall screen.
 ///
 /// Kotlin `internal object` -> an enum with static members; the data classes are Hashable structs (`width` and
 /// `height` are computed); the memberwise / positional initialisers keep the Kotlin parameter order. The `needed`
@@ -57,6 +58,32 @@ enum TutorialPanelPlacement {
         init(_ edge: Edge, _ band: Box) {
             self.init(edge: edge, band: band)
         }
+    }
+
+    /**
+     * On a tall screen the panel stands at the bottom of [free], the space between the question card (or the score
+     * bar) and the bottom buttons, in every step of the guide (owner 2026-12-04: on page 1 it stood over the player's
+     * legs and an answer spot). The court's camera keeps the players, the answer spots and the ball above it.
+     * Its height is the page's [natural] height, but it leaves the court at least [minCourt]; it is never less than
+     * [minimum] (the title, two lines and the buttons; the text scrolls) unless [free] itself is smaller.
+     */
+    static func bottomPanelHeight(free: Box, natural: Int, minimum: Int, minCourt: Int) -> Int {
+        return min(natural, free.height - minCourt).coerceAtLeast(min(minimum, free.height)).coerceAtLeast(0)
+    }
+
+    /// Kotlin positional call form `TutorialPanelPlacement.bottomPanelHeight(free, natural, minimum, minCourt)`.
+    static func bottomPanelHeight(_ free: Box, _ natural: Int, _ minimum: Int, _ minCourt: Int) -> Int {
+        return bottomPanelHeight(free: free, natural: natural, minimum: minimum, minCourt: minCourt)
+    }
+
+    /** The part of [free] left for the court above a bottom panel [panelHeight] tall, [gap] apart. */
+    static func courtAbove(free: Box, panelHeight: Int, gap: Int) -> Box {
+        return Box(free.left, free.top, free.right, (free.bottom - panelHeight - gap).coerceAtLeast(free.top))
+    }
+
+    /// Kotlin positional call form `TutorialPanelPlacement.courtAbove(free, panelHeight, gap)`.
+    static func courtAbove(_ free: Box, _ panelHeight: Int, _ gap: Int) -> Box {
+        return courtAbove(free: free, panelHeight: panelHeight, gap: gap)
     }
 
     /**

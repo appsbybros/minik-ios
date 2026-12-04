@@ -16,7 +16,7 @@ import XCTest
 // - Hosted Live setup (no Firebase call happens before Create): the SETUP state of spec 19 §4.3.2 after
 //   onViewCreated, the mode / character taps and their styles (TripleShotLiveSetupFragment 155-253), the persisted
 //   character, and Back without a room (leaveSetup -> popBackStack), on AndroidKit's fake main thread.
-// - iOS-only safe area (spec 19 §4.6.3, spec 25 §8.4): the insets added to the XML padding / margins.
+// - System bars (Android b0a04a9, ui/SystemBarRoom; spec 25 §8.4): the insets added to the XML padding / margins.
 
 /// An activity whose content view is one FrameLayout with id "container" (TripleShotDemoActivity's layout shape).
 private final class LiveTestActivity: AActivity {
@@ -205,29 +205,50 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(find(root, R.id.liveRoomCodeText, ATextView.self)?.letterSpacing, Float(0.12))
     }
 
-    func testLiveSetupScrollAddsTheSafeAreaToTheXmlPadding() {
+    func testLiveSetupScrollKeepsInsideTheSystemBarsBelowItsXmlTop() {
+        // Android b0a04a9 (0b49e58): onViewCreated runs keepInsideSystemBars(liveSetupScroll, top = false); the layout
+        // itself keeps the XML padding.
         let root = TripleShotLiveSetupLayout.build()
         let scroll = (root as! AViewGroup).getChildAt(2) as! AScrollView
+        XCTAssertEqual(scroll.viewId, R.id.liveSetupScroll)
         XCTAssertEqual(scroll.paddingStart, px(14))
         XCTAssertEqual(scroll.paddingTop, px(18))
         XCTAssertEqual(scroll.paddingEnd, px(14))
         XCTAssertEqual(scroll.paddingBottom, px(20))
+        root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
+            left: 0, top: 177, right: 0, bottom: 102, statusBarVisible: true, imeBottom: 0))
+        XCTAssertEqual(scroll.paddingTop, px(18))
+        XCTAssertEqual(scroll.paddingBottom, px(20))
 
-        // Portrait: status bar on top, home indicator at the bottom.
+        keepInsideSystemBars(scroll, top: false)
+        // Portrait: status bar on top (the X row keeps itself below it), home indicator at the bottom.
         root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
             left: 0, top: 177, right: 0, bottom: 102, statusBarVisible: true, imeBottom: 0))
         XCTAssertEqual(scroll.paddingLeft, px(14))
-        XCTAssertEqual(scroll.paddingTop, px(18) + 177)
+        XCTAssertEqual(scroll.paddingTop, px(18))
         XCTAssertEqual(scroll.paddingRight, px(14))
         XCTAssertEqual(scroll.paddingBottom, px(20) + 102)
 
-        // A landscape notch: the cutout sides are added to the XML padding, never accumulated.
+        // A landscape notch: the cutout sides are added to the XML padding, never accumulated; the keyboard is not.
         root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
-            left: 141, top: 0, right: 141, bottom: 63, statusBarVisible: false, imeBottom: 0))
+            left: 141, top: 0, right: 141, bottom: 63, statusBarVisible: false, imeBottom: 300))
         XCTAssertEqual(scroll.paddingLeft, px(14) + 141)
         XCTAssertEqual(scroll.paddingTop, px(18))
         XCTAssertEqual(scroll.paddingRight, px(14) + 141)
         XCTAssertEqual(scroll.paddingBottom, px(20) + 63)
+    }
+
+    func testAPageKeptInsideTheSystemBarsGetsTheStatusBarOnTopOfItsOwnPadding() {
+        // ui/SystemBarRoom with top = true (Cloud practice's column): SafeTop.page on top, SafeBottom.decorations below.
+        let page = ALinearLayout()
+        page.setPadding(10, 20, 30, 40)
+        keepInsideSystemBars(page)
+        _ = page.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
+            left: 0, top: 177, right: 0, bottom: 102, statusBarVisible: true, imeBottom: 0))
+        XCTAssertEqual(page.paddingLeft, 10)
+        XCTAssertEqual(page.paddingTop, 20 + 177)
+        XCTAssertEqual(page.paddingRight, 30)
+        XCTAssertEqual(page.paddingBottom, 40 + 102)
     }
 
     // MARK: - Live setup: hosted fragment (SETUP state, taps, Back without a room)

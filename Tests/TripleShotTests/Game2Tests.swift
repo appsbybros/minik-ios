@@ -163,6 +163,10 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(F.TUTORIAL_DOCK_REFRESH_MS, 400)
         XCTAssertEqual(F.TUTORIAL_DOCK_GAP_DP, 10)
         XCTAssertEqual(F.TUTORIAL_MIN_SIDE_WIDTH_DP, 220)
+        // Android b0a04a9 (f7aaf84, 357bf6f): answer spots kept on screen, the guide's panel at the bottom.
+        XCTAssertEqual(F.ANSWER_SPOT_LETTER_ROOM_DP, 26)
+        XCTAssertEqual(F.ANSWER_SPOT_BOTTOM_GAP_DP, 14)
+        XCTAssertEqual(F.TUTORIAL_MIN_COURT_DP, 230)
         XCTAssertEqual(F.TUTORIAL_MAX_SIDE_WIDTH_DP, 360)
         XCTAssertEqual(F.EXIT_BUTTON_BAND_DP, 78)
         XCTAssertEqual(F.HORSE_END_CELEBRATION_MS, 2800)
@@ -322,6 +326,8 @@ final class Game2Tests: XCTestCase {
         fragment.tutorialBody = ATextView()
         fragment.tutorialPrevButton = AButton()
         fragment.tutorialNextButton = AButton()
+        // Android b0a04a9: the pages read the controls choice (sensor.motionEnabled; touch and motion by default).
+        fragment.sensor = TripleShotSensorController(context: nil, listener: fragment)
         fragment.tutorialCard.visibility = AView.GONE
 
         fragment.startTutorial(replay: false)
@@ -337,6 +343,13 @@ final class Game2Tests: XCTestCase {
 
         fragment.unlockTutorialStep(step: .AIM)
         XCTAssertEqual(fragment.tutorialTitle.text, AResources.getString(R.string.minik_swish_tutorial_aim_title))
+        XCTAssertEqual(fragment.tutorialBody.text, AResources.getString(R.string.minik_swish_tutorial_aim_body))
+        // Touch only (the Controls choice): the same page without the phone's tilt.
+        fragment.sensor.setMotionEnabled(false)
+        fragment.updateTutorialUi()
+        XCTAssertEqual(fragment.tutorialBody.text, AResources.getString(R.string.minik_swish_tutorial_aim_body_touch))
+        fragment.sensor.setMotionEnabled(true)
+        fragment.updateTutorialUi()
         XCTAssertTrue(fragment.tutorialPrevButton.isEnabled)
         XCTAssertEqual(fragment.tutorialPrevButton.getAlpha(), Float(1))
         XCTAssertFalse(fragment.tutorialNextButton.isEnabled)

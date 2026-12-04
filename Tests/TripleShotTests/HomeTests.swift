@@ -5,6 +5,8 @@ import XCTest
 // ui/TripleShotHomeFragment.kt and the layouts activity_triple_shot_demo.xml, fragment_triple_shot_host.xml,
 // fragment_triple_shot_home.xml.
 //
+// - Android b0a04a9: the header and the menu keep out of the system bars and above the keyboard
+//   (keepHomeAboveSystemBars), the players and the ball stand above the navigation (homeBottomInset).
 // - Ball and characters: golden vectors from a JVM oracle that runs the Kotlin statements of installAndStartHomeBall
 //   (L393-480, the frame body verbatim, the clock replaced by a fixed 60 Hz schedule: frame k at
 //   180 ms + k * 16 666 667 ns, install at 0; for Android f5bc7f9's played-time clock the ball vectors were
@@ -399,6 +401,11 @@ final class HomeTests: XCTestCase {
         let nameInput: AEditText = try XCTUnwrap(root.findViewById(R.id.playerNameInput))
         XCTAssertTrue(nameInput is ATextInputEditText)
         XCTAssertTrue(nameInput.parentGroup?.parentGroup is ATextInputLayout)
+        // Android b0a04a9 (f971eaa): the field draws its own hint (no floating label, no box of the layout's own).
+        let nameLayout = try XCTUnwrap(nameInput.parentGroup?.parentGroup as? ATextInputLayout)
+        XCTAssertFalse(nameLayout.isHintEnabled)
+        XCTAssertEqual(nameLayout.boxBackgroundMode, ATextInputLayout.BOX_BACKGROUND_NONE)
+        XCTAssertEqual(nameInput.hint, AResources.getString(R.string.triple_shot_name_hint))
         XCTAssertEqual(nameInput.imeOptions, AEditorInfo.IME_ACTION_DONE)
         XCTAssertTrue(nameInput.isSingleLine)
         XCTAssertEqual((nameInput.filters.first as? ALengthFilter)?.max, 18)
@@ -428,6 +435,10 @@ final class HomeTests: XCTestCase {
         let codeInput: AEditText = try XCTUnwrap(root.findViewById(R.id.roomCodeInput))
         XCTAssertEqual(codeInput.inputType & AInputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, AInputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)
         XCTAssertEqual((codeInput.filters.first as? ALengthFilter)?.max, 6)
+        let codeLayout = try XCTUnwrap(codeInput.parentGroup?.parentGroup as? ATextInputLayout)
+        XCTAssertFalse(codeLayout.isHintEnabled)
+        XCTAssertEqual(codeLayout.boxBackgroundMode, ATextInputLayout.BOX_BACKGROUND_NONE)
+        XCTAssertEqual(codeInput.hint, AResources.getString(R.string.triple_shot_room_code_hint))
         let join: AButton = try XCTUnwrap(root.findViewById(R.id.joinRoomButton))
         XCTAssertEqual(join.layoutParams?.height, px(52))
         XCTAssertEqual(join.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
@@ -472,38 +483,64 @@ final class HomeTests: XCTestCase {
         XCTAssertEqual(icon.intrinsicHeight, side)
     }
 
-    // MARK: - iOS-only safe area (spec 18 §4.4.3 / §10.4, §4.4.9)
+    // MARK: - System bars and keyboard (Android b0a04a9: keepHomeAboveSystemBars, SafeTop, SafeBottom)
 
-    func testHomeKeepsItsHeaderAndColumnOutOfTheIosSystemBars() throws {
+    func testHomeKeepsItsHeaderAndMenuOutOfTheSystemBarsAndAboveTheKeyboard() throws {
         let px = { (dp: Float) -> Int in ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_DIP, dp) }
         let pt = { (points: Float) -> Int in (points * AResources.displayMetrics.density).roundToInt() }
+        let density = AResources.displayMetrics.density
+        // The fragment's own dp(): (value * density + 0.5).toInt().
+        let dp = { (value: Int) -> Int in (Float(value) * density + Float(0.5)).toInt() }
         let root = try XCTUnwrap(TripleShotHomeLayout.build() as? AConstraintLayout)
         let header: ALinearLayout = try XCTUnwrap(root.findViewById(R.id.homeFixedHeader))
         let scroll: AScrollView = try XCTUnwrap(root.findViewById(R.id.homeScroll))
         let scrollParams = try XCTUnwrap(scroll.layoutParams as? AConstraintLayout.LayoutParams)
+        // The layout alone keeps the XML: no insets listener of its own since Android b0a04a9.
         XCTAssertEqual(header.paddingTop, px(34))
         XCTAssertEqual(scrollParams.bottomMargin, 0)
+
+        var decorations: [Int] = []
+        TripleShotHomeFragment.keepAboveSystemBars(root: root, density: density) { decorations.append($0) }
 
         // A Dynamic Island iPhone in portrait: a 59 pt status bar and a 34 pt home indicator.
         _ = root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
             left: 0, top: pt(59), right: 0, bottom: pt(34), statusBarVisible: true, imeBottom: 0))
-        XCTAssertEqual(header.paddingTop, pt(59) + px(8))
+        XCTAssertEqual(header.paddingTop, max(dp(34), pt(59) + dp(10)))
         XCTAssertEqual(header.paddingBottom, px(8))
         XCTAssertEqual(header.paddingStart, px(20))
         XCTAssertEqual(header.paddingEnd, px(20))
         XCTAssertEqual(scrollParams.bottomMargin, pt(34))
-        XCTAssertEqual(scrollParams.leftMargin, 0)
-        XCTAssertEqual(scrollParams.rightMargin, 0)
+        XCTAssertEqual(decorations.last, pt(34))
 
-        // The keyboard is not avoided (Android 15+ edge-to-edge does not resize the Home for the IME either).
+        // The open keyboard: the menu ends above it (the keyboard's height already counts the home indicator); the
+        // players and the ball stay above the home indicator only.
         _ = root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
             left: 0, top: pt(59), right: 0, bottom: pt(34), statusBarVisible: true, imeBottom: pt(300)))
-        XCTAssertEqual(scrollParams.bottomMargin, pt(34))
+        XCTAssertEqual(scrollParams.bottomMargin, pt(300))
+        XCTAssertEqual(decorations.last, pt(34))
 
-        // A 20 pt status bar without a home indicator (iPhone SE) keeps Android's 34 dp and the full-height column.
+        // A 20 pt status bar without a home indicator (iPhone SE) keeps the designed 34 dp and the full-height menu.
         _ = root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
             left: 0, top: pt(20), right: 0, bottom: 0, statusBarVisible: true, imeBottom: 0))
-        XCTAssertEqual(header.paddingTop, px(34))
+        XCTAssertEqual(header.paddingTop, max(dp(34), pt(20) + dp(10)))
         XCTAssertEqual(scrollParams.bottomMargin, 0)
+        XCTAssertEqual(decorations.last, 0)
+    }
+
+    func testThePlayersAndTheBallStandAboveTheNavigation() {
+        // Android b0a04a9 (2951792): placeCharacters and the ball's floor take homeBottomInset off the root's height.
+        let maya = TripleShotHomeFragment.mayaFrame(rootWidth: 1080, rootHeight: 1920, drawable: nil, density: 2.625)
+        let mayaRaised = TripleShotHomeFragment.mayaFrame(rootWidth: 1080, rootHeight: 1920, drawable: nil, density: 2.625,
+                                                          bottomInset: 126)
+        XCTAssertEqual(mayaRaised.height, maya.height)
+        XCTAssertEqual(mayaRaised.y, maya.y - 126, accuracy: 0.01)
+        let guest = TripleShotHomeFragment.guestFrame(rootWidth: 1080, rootHeight: 1920, drawable: nil, density: 2.625)
+        let guestRaised = TripleShotHomeFragment.guestFrame(rootWidth: 1080, rootHeight: 1920, drawable: nil, density: 2.625,
+                                                            bottomInset: 126)
+        XCTAssertEqual(guestRaised.y, guest.y - 126, accuracy: 0.01)
+        var motion = TripleShotHomeBallMotion(rootWidth: 1080, rootHeight: 1920, size: 142, density: 2.625, nowNs: 0)
+        XCTAssertEqual(motion.floorY, Float(1920 - 142))
+        motion.bottomInset = 126
+        XCTAssertEqual(motion.floorY, Float(1920 - 126 - 142))
     }
 }

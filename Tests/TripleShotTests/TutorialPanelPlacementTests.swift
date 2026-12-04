@@ -1,7 +1,8 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test ui/TutorialPanelPlacementTest.kt (Android f5bc7f9): the same cases and numbers.
+// Port of the Android unit test ui/TutorialPanelPlacementTest.kt (Android b0a04a9; 357bf6f adds the bottom panel's
+// height and the court above it): the same cases and numbers.
 
 final class TutorialPanelPlacementTests: XCTestCase {
     private typealias Box = TutorialPanelPlacement.Box
@@ -84,5 +85,22 @@ final class TutorialPanelPlacementTests: XCTestCase {
         let dock = choose(action: .some(nil))
         XCTAssertEqual(Edge.BOTTOM, dock.edge)
         XCTAssertEqual(portraitSafe, dock.band)
+    }
+
+    func testOnATallScreenThePanelStandsAtTheBottomAndLeavesTheCourtItsRoom() {
+        // Under the question card (bottom 1032) down to above the exit button (2112).
+        let free = Box(0, 1032, 1080, 2112)
+        // A short page keeps its height.
+        XCTAssertEqual(TutorialPanelPlacement.bottomPanelHeight(free: free, natural: 450, minimum: 360, minCourt: 600), 450)
+        // A long page leaves the court 600 px; its text scrolls.
+        XCTAssertEqual(TutorialPanelPlacement.bottomPanelHeight(free: free, natural: 900, minimum: 360, minCourt: 600), 480)
+        // Never below the title, two lines and the buttons.
+        XCTAssertEqual(TutorialPanelPlacement.bottomPanelHeight(free: Box(0, 1500, 1080, 2112), natural: 900, minimum: 360,
+                                                                minCourt: 600), 360)
+        // ...unless the whole space is smaller.
+        XCTAssertEqual(TutorialPanelPlacement.bottomPanelHeight(free: Box(0, 1912, 1080, 2112), natural: 900, minimum: 360,
+                                                                minCourt: 600), 200)
+        let court = TutorialPanelPlacement.courtAbove(free: free, panelHeight: 480, gap: 20)
+        XCTAssertEqual(court, Box(0, 1032, 1080, 1612))
     }
 }

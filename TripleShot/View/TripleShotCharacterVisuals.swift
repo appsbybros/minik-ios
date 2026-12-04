@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of view/TripleShotCharacterVisuals.kt (Android 6b21d6b), statement by statement (spec 07 §3.1, §4.1).
+// Port of view/TripleShotCharacterVisuals.kt (Android b0a04a9), statement by statement (spec 07 §3.1, §4.1).
+// b0a04a9 (b9f70d8, 3276ae1): picture heights, round 4 (every picture more than 7% off the standing picture of its view
+// set to the standing scale); ac2206a: Comet's wrong pictures redrawn (new anchors, ball points and heights); c5ff414:
+// `find` passes every set through BasketballSpreadWings.apply (Gaya and Comet spread their wings in the air).
 // 6b21d6b (7a66b3d, 70b7a4d): a frame may name the shooting palm (palmSourceX/Y), a set may carry three-quarter views
 // (CharacterDiagonalPoses / CharacterDiagonalSprites, `diagonals`), `find` adds them through BasketballDiagonalArt.apply,
 // and Maya's front and side shooting pictures are drawn 10% bigger (MAYA_SHOT_LOW_DP / MAYA_SHOT_SET_DP).
@@ -197,6 +200,16 @@ enum TripleShotCharacterVisualCatalog {
      * were 10-16% too big (the crops are shorter than a standing one but were stretched to the same height), the dunk
      * pictures of Maya, Mia, Coach 67 and Comet 11-26% too big, Mia's jump/rebound pictures 11% small (the alley-oop
      * jump in the video), and a few sitting, celebrating and shooting pictures. Only heights changed; no art changed.
+     *
+     * Round 4 (owner 2026-12-04: "Ace 23 ... and Buddy ... maybe his picture and Ace 23's picture are big pictures, in
+     * comparison to their other pictures. That needs to be checked for all the players"): every picture of every
+     * character and action (also the three-quarter and left-side pictures) against the standing picture of the same
+     * view, at the drawn size: the head (SIFT features of the standing head found in the picture) and the whole picture
+     * (SIFT against every other picture of the same view, solved together), the doubtful ones by eye. The pictures more
+     * than 7% off got the standing scale here and in BasketballSpriteCompletion, BasketballSupplement,
+     * BasketballFeedbackArt and BasketballDiagonalArt (about 160 pictures: most jump, block, rebound, dunk, set-point
+     * and celebrate/bench pictures were drawn 8-30% small, several running and steal pictures 8-25% big). Only heights
+     * changed; no art changed.
      */
 
     private static let SHOT_LOW_HEIGHT_DP: Float = 181
@@ -551,13 +564,13 @@ enum TripleShotCharacterVisualCatalog {
         loser: CharacterSpriteFrame(
             resId: R.drawable.woman_dark_front_sitting_sad,
             anchorX01: 0.50,
-            targetHeightDp: 132
+            targetHeightDp: 113.3
         ),
 
         spectator: CharacterSpriteFrame(
             resId: R.drawable.woman_dark_front_sitting,
             anchorX01: 0.50,
-            targetHeightDp: 164
+            targetHeightDp: 144.7
         )
     )
 
@@ -624,7 +637,7 @@ enum TripleShotCharacterVisualCatalog {
                 anchorX01: 0.50,
                 ballSourceX: 389.3,
                 ballSourceY: 238.5,
-                targetHeightDp: SHOT_MID_HEIGHT_DP
+                targetHeightDp: 205.2
             ),
             set: CharacterSpriteFrame(
                 resId: R.drawable.nova_shot_side_set,
@@ -641,14 +654,14 @@ enum TripleShotCharacterVisualCatalog {
                 anchorX01: 0.50,
                 ballSourceX: 196.8,
                 ballSourceY: 425.6,
-                targetHeightDp: SHOT_LOW_HEIGHT_DP
+                targetHeightDp: 199.6
             ),
             mid: CharacterSpriteFrame(
                 resId: R.drawable.nova_shot_front_mid,
                 anchorX01: 0.50,
                 ballSourceX: 188.4,
                 ballSourceY: 189.2,
-                targetHeightDp: SHOT_MID_HEIGHT_DP
+                targetHeightDp: 208.7
             ),
             set: CharacterSpriteFrame(
                 resId: R.drawable.nova_shot_front_set,
@@ -673,13 +686,13 @@ enum TripleShotCharacterVisualCatalog {
         // 2026-12-02 screenshot. The side frames already matched.
         block: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.nova_block_back, anchorX01: 0.50, targetHeightDp: 236),
-            side: CharacterSpriteFrame(resId: R.drawable.nova_block_side, anchorX01: 0.50, targetHeightDp: 208),
-            front: CharacterSpriteFrame(resId: R.drawable.nova_block_front, anchorX01: 0.50, targetHeightDp: 215)
+            side: CharacterSpriteFrame(resId: R.drawable.nova_block_side, anchorX01: 0.50, targetHeightDp: 218.9),
+            front: CharacterSpriteFrame(resId: R.drawable.nova_block_front, anchorX01: 0.50, targetHeightDp: 228.9)
         ),
         rebound: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.nova_rebound_back, anchorX01: 0.50, targetHeightDp: 207),
             side: CharacterSpriteFrame(resId: R.drawable.nova_rebound_side, anchorX01: 0.50, targetHeightDp: 228),
-            front: CharacterSpriteFrame(resId: R.drawable.nova_rebound_front, anchorX01: 0.50, targetHeightDp: 246)
+            front: CharacterSpriteFrame(resId: R.drawable.nova_rebound_front, anchorX01: 0.50, targetHeightDp: 259.3)
         ),
         dunks: [
             CharacterDunkSprite(
@@ -688,7 +701,7 @@ enum TripleShotCharacterVisualCatalog {
                     anchorX01: 0.50,
                     ballSourceX: 488.0,
                     ballSourceY: 52.5,
-                    targetHeightDp: 230
+                    targetHeightDp: 213
                 ),
                 facing: TripleShotPlayerRenderer.Facing.BACK,
                 preferredSpeed01: 0.94,
@@ -718,7 +731,7 @@ enum TripleShotCharacterVisualCatalog {
                     anchorX01: 0.50,
                     ballSourceX: 348.1,
                     ballSourceY: 36.2,
-                    targetHeightDp: 234
+                    targetHeightDp: 213.5
                 ),
                 facing: TripleShotPlayerRenderer.Facing.BACK,
                 preferredSpeed01: 0.76,
@@ -733,7 +746,7 @@ enum TripleShotCharacterVisualCatalog {
                     anchorX01: 0.50,
                     ballSourceX: 325.4,
                     ballSourceY: 41.9,
-                    targetHeightDp: 201
+                    targetHeightDp: 218.8
                 ),
                 facing: TripleShotPlayerRenderer.Facing.FRONT,
                 preferredSpeed01: 0.84,
@@ -748,7 +761,7 @@ enum TripleShotCharacterVisualCatalog {
                     anchorX01: 0.50,
                     ballSourceX: 284.0,
                     ballSourceY: 31.4,
-                    targetHeightDp: 206
+                    targetHeightDp: 223.8
                 ),
                 facing: TripleShotPlayerRenderer.Facing.FRONT,
                 preferredSpeed01: 0.75,
@@ -763,7 +776,7 @@ enum TripleShotCharacterVisualCatalog {
                     anchorX01: 0.50,
                     ballSourceX: 606.5,
                     ballSourceY: 57.1,
-                    targetHeightDp: 208
+                    targetHeightDp: 231.7
                 ),
                 facing: TripleShotPlayerRenderer.Facing.FRONT,
                 preferredSpeed01: 0.96,
@@ -778,7 +791,7 @@ enum TripleShotCharacterVisualCatalog {
                     anchorX01: 0.50,
                     ballSourceX: 486.7,
                     ballSourceY: 54.6,
-                    targetHeightDp: 194
+                    targetHeightDp: 207.5
                 ),
                 facing: TripleShotPlayerRenderer.Facing.SIDE,
                 preferredSpeed01: 0.72,
@@ -793,7 +806,7 @@ enum TripleShotCharacterVisualCatalog {
                     anchorX01: 0.50,
                     ballSourceX: 448.6,
                     ballSourceY: 105.0,
-                    targetHeightDp: 194
+                    targetHeightDp: 214.4
                 ),
                 facing: TripleShotPlayerRenderer.Facing.SIDE,
                 preferredSpeed01: 0.80,
@@ -808,7 +821,7 @@ enum TripleShotCharacterVisualCatalog {
                     anchorX01: 0.50,
                     ballSourceX: 404.5,
                     ballSourceY: 35.8,
-                    targetHeightDp: 232
+                    targetHeightDp: 247.5
                 ),
                 facing: TripleShotPlayerRenderer.Facing.SIDE,
                 preferredSpeed01: 0.86,
@@ -865,19 +878,19 @@ enum TripleShotCharacterVisualCatalog {
             release: CharacterSpriteFrame(resId: R.drawable.coach_67_front_throw, anchorX01: 0.50)
         ),
         steal: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.coach_67_steal_back, anchorX01: 0.50, targetHeightDp: 198),
+            back: CharacterSpriteFrame(resId: R.drawable.coach_67_steal_back, anchorX01: 0.50, targetHeightDp: 174.7),
             side: CharacterSpriteFrame(resId: R.drawable.coach_67_steal_side, anchorX01: 0.50, targetHeightDp: 178),
-            front: CharacterSpriteFrame(resId: R.drawable.coach_67_steal_front, anchorX01: 0.50, anchorY01: 0.98, targetHeightDp: 195)
+            front: CharacterSpriteFrame(resId: R.drawable.coach_67_steal_front, anchorX01: 0.50, anchorY01: 0.98, targetHeightDp: 181.1)
         ),
         block: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.coach_67_block_back, anchorX01: 0.50, targetHeightDp: 228),
-            side: CharacterSpriteFrame(resId: R.drawable.coach_67_block_side, anchorX01: 0.50, targetHeightDp: 228),
-            front: CharacterSpriteFrame(resId: R.drawable.coach_67_block_front, anchorX01: 0.50, targetHeightDp: 213)
+            side: CharacterSpriteFrame(resId: R.drawable.coach_67_block_side, anchorX01: 0.50, targetHeightDp: 258.3),
+            front: CharacterSpriteFrame(resId: R.drawable.coach_67_block_front, anchorX01: 0.50, targetHeightDp: 230.4)
         ),
         rebound: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.coach_67_rebound_back, anchorX01: 0.50, targetHeightDp: 229),
-            side: CharacterSpriteFrame(resId: R.drawable.coach_67_rebound_side, anchorX01: 0.50, targetHeightDp: 228),
-            front: CharacterSpriteFrame(resId: R.drawable.coach_67_rebound_front, anchorX01: 0.50, targetHeightDp: 230)
+            side: CharacterSpriteFrame(resId: R.drawable.coach_67_rebound_side, anchorX01: 0.50, targetHeightDp: 260.9),
+            front: CharacterSpriteFrame(resId: R.drawable.coach_67_rebound_front, anchorX01: 0.50, targetHeightDp: 267.4)
         ),
         dunks: [
             CharacterDunkSprite(
@@ -905,13 +918,13 @@ enum TripleShotCharacterVisualCatalog {
                 contactLiftDp: 5, contactOutwardDp: 0, playerInFrontOfHoop: false
             ),
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.coach_67_dunk_front_two_hand_hang, anchorX01: 0.50, ballSourceX: 165.0, ballSourceY: 20.4, targetHeightDp: 195),
+                frame: CharacterSpriteFrame(resId: R.drawable.coach_67_dunk_front_two_hand_hang, anchorX01: 0.50, ballSourceX: 165.0, ballSourceY: 20.4, targetHeightDp: 217.4),
                 facing: TripleShotPlayerRenderer.Facing.FRONT,
                 preferredSpeed01: 0.75, weight: 0.92,
                 contactLiftDp: 14, contactOutwardDp: 4, playerInFrontOfHoop: true
             ),
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.coach_67_dunk_front_statue, anchorX01: 0.50, ballSourceX: 277.7, ballSourceY: 38.5, targetHeightDp: 232),
+                frame: CharacterSpriteFrame(resId: R.drawable.coach_67_dunk_front_statue, anchorX01: 0.50, ballSourceX: 277.7, ballSourceY: 38.5, targetHeightDp: 261.9),
                 facing: TripleShotPlayerRenderer.Facing.FRONT,
                 preferredSpeed01: 0.96, weight: 1.18,
                 contactLiftDp: 6, contactOutwardDp: 2, playerInFrontOfHoop: false
@@ -929,25 +942,33 @@ enum TripleShotCharacterVisualCatalog {
                 contactLiftDp: 22, contactOutwardDp: 15, playerInFrontOfHoop: true
             ),
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.coach_67_dunk_side_two_hand_hang, anchorX01: 0.50, ballSourceX: 230.3, ballSourceY: 26.0, targetHeightDp: 205),
+                frame: CharacterSpriteFrame(resId: R.drawable.coach_67_dunk_side_two_hand_hang, anchorX01: 0.50, ballSourceX: 230.3, ballSourceY: 26.0, targetHeightDp: 216.9),
                 facing: TripleShotPlayerRenderer.Facing.SIDE,
                 preferredSpeed01: 0.86, weight: 1.05,
                 contactLiftDp: 19, contactOutwardDp: 13, playerInFrontOfHoop: true
             ),
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.coach_67_dunk_side_statue, anchorX01: 0.50, ballSourceX: 291.7, ballSourceY: 36.8, targetHeightDp: 232),
+                frame: CharacterSpriteFrame(resId: R.drawable.coach_67_dunk_side_statue, anchorX01: 0.50, ballSourceX: 291.7, ballSourceY: 36.8, targetHeightDp: 250.7),
                 facing: TripleShotPlayerRenderer.Facing.SIDE,
                 preferredSpeed01: 0.98, weight: 1.22,
                 contactLiftDp: 7, contactOutwardDp: 4, playerInFrontOfHoop: false
             )
         ],
-        winner: CharacterSpriteFrame(resId: R.drawable.coach_67_front_celebrate, anchorX01: 0.50),
+        winner: CharacterSpriteFrame(resId: R.drawable.coach_67_front_celebrate, anchorX01: 0.50, targetHeightDp: 205.6),
         loser: CharacterSpriteFrame(resId: R.drawable.coach_67_front_sitting_sad, anchorX01: 0.50),
         spectator: CharacterSpriteFrame(resId: R.drawable.coach_67_front_sitting, anchorX01: 0.50),
         // Kotlin passes it first (named): the frame expression has no side effects.
         playfulHold: CharacterSpriteFrame(resId: R.drawable.coach_67_shot_back_low, ballSourceX: 163.8, ballSourceY: 173.4, targetHeightDp: 181)
     )
 
+    /*
+     * Comet (2026-12-04, pictures of the wrong character, view or pose replaced with Codex from his own pictures, sized
+     * to his standing pictures by eye): the back follow-through showed another character (now his own back follow-through,
+     * basket_zephyr_16), the celebration was seen from behind, the bench pictures were flying poses, the front block and the
+     * side statue dunk were sitting poses, the back one-hand and two-hand-hang dunks and the front two-hand-power dunk faced
+     * the wrong way, the rebound front/back/side pictures were a back, a front and a back view (now front, back and a new
+     * side). Old pictures in git history (main before 2026-12-04 evening).
+     */
     static let zephyr = CharacterSpriteSet(
         characterId: TripleShotCharacterRoster.ID_ZEPHYR,
         referenceHeightPx: 322,
@@ -958,7 +979,7 @@ enum TripleShotCharacterVisualCatalog {
             low: CharacterSpriteFrame(resId: R.drawable.zephyr_shot_back_low, anchorX01: 0.50, ballSourceX: 172.8, ballSourceY: 155.3, targetHeightDp: 181),
             mid: CharacterSpriteFrame(resId: R.drawable.zephyr_shot_back_mid, anchorX01: 0.50, ballSourceX: 166.5, ballSourceY: 49.6, targetHeightDp: 181),
             set: CharacterSpriteFrame(resId: R.drawable.zephyr_shot_back_set, anchorX01: 0.50, ballSourceX: 168.3, ballSourceY: 26.2, targetHeightDp: 200),
-            release: CharacterSpriteFrame(resId: R.drawable.zephyr_back_after_throw, anchorX01: 0.50, targetHeightDp: 175)
+            release: CharacterSpriteFrame(resId: R.drawable.zephyr_back_after_throw, anchorX01: 0.50, targetHeightDp: 225)
         ),
         shotSide: CharacterShotSprites(
             low: CharacterSpriteFrame(resId: R.drawable.zephyr_shot_side_low, anchorX01: 0.50, ballSourceX: 254.6, ballSourceY: 155.3, targetHeightDp: 181),
@@ -981,34 +1002,34 @@ enum TripleShotCharacterVisualCatalog {
         block: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.zephyr_block_back, anchorX01: 0.50, targetHeightDp: 203),
             side: CharacterSpriteFrame(resId: R.drawable.zephyr_block_side, anchorX01: 0.50, targetHeightDp: 208),
-            front: CharacterSpriteFrame(resId: R.drawable.zephyr_block_front, anchorX01: 0.50, targetHeightDp: 170)
+            front: CharacterSpriteFrame(resId: R.drawable.zephyr_block_front, anchorX01: 0.4826, targetHeightDp: 265)
         ),
         rebound: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.zephyr_rebound_back, anchorX01: 0.50, targetHeightDp: 225),
-            side: CharacterSpriteFrame(resId: R.drawable.zephyr_rebound_side, anchorX01: 0.50, targetHeightDp: 206),
-            front: CharacterSpriteFrame(resId: R.drawable.zephyr_rebound_front, anchorX01: 0.50, targetHeightDp: 183)
+            back: CharacterSpriteFrame(resId: R.drawable.zephyr_rebound_back, anchorX01: 0.50, targetHeightDp: 206),
+            side: CharacterSpriteFrame(resId: R.drawable.zephyr_rebound_side, anchorX01: 0.591, targetHeightDp: 270),
+            front: CharacterSpriteFrame(resId: R.drawable.zephyr_rebound_front, anchorX01: 0.50, targetHeightDp: 225)
         ),
         dunks: [
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_back_one_hand, anchorX01: 0.50, ballSourceX: 234.8, ballSourceY: 21.8, targetHeightDp: 230),
+                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_back_one_hand, anchorX01: 0.4691, ballSourceX: 299.3, ballSourceY: 29.8, targetHeightDp: 310),
                 facing: TripleShotPlayerRenderer.Facing.BACK,
                 preferredSpeed01: 0.94, weight: 1.20,
                 contactLiftDp: 6, contactOutwardDp: 0, playerInFrontOfHoop: false
             ),
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_back_two_hand_power, anchorX01: 0.50, ballSourceX: 239.5, ballSourceY: 21.9, targetHeightDp: 232),
+                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_back_two_hand_power, anchorX01: 0.50, ballSourceX: 239.5, ballSourceY: 21.9, targetHeightDp: 217.5),
                 facing: TripleShotPlayerRenderer.Facing.BACK,
                 preferredSpeed01: 0.84, weight: 1.05,
                 contactLiftDp: 18, contactOutwardDp: 2, playerInFrontOfHoop: true
             ),
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_back_two_hand_hang, anchorX01: 0.50, ballSourceX: 250.1, ballSourceY: 18.3, targetHeightDp: 234),
+                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_back_two_hand_hang, anchorX01: 0.4756, ballSourceX: 210.6, ballSourceY: 29.2, targetHeightDp: 315),
                 facing: TripleShotPlayerRenderer.Facing.BACK,
                 preferredSpeed01: 0.76, weight: 0.92,
                 contactLiftDp: 20, contactOutwardDp: 4, playerInFrontOfHoop: true
             ),
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_front_two_hand_power, anchorX01: 0.50, ballSourceX: 235.2, ballSourceY: 21.0, targetHeightDp: 185),
+                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_front_two_hand_power, anchorX01: 0.4922, ballSourceX: 334.9, ballSourceY: 32.3, targetHeightDp: 255),
                 facing: TripleShotPlayerRenderer.Facing.FRONT,
                 preferredSpeed01: 0.84, weight: 1.05,
                 contactLiftDp: 5, contactOutwardDp: 0, playerInFrontOfHoop: false
@@ -1044,15 +1065,15 @@ enum TripleShotCharacterVisualCatalog {
                 contactLiftDp: 19, contactOutwardDp: 13, playerInFrontOfHoop: true
             ),
             CharacterDunkSprite(
-                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_side_statue, anchorX01: 0.50, ballSourceX: 280.9, ballSourceY: 25.1, targetHeightDp: 165),
+                frame: CharacterSpriteFrame(resId: R.drawable.zephyr_dunk_side_statue, anchorX01: 0.5692, ballSourceX: 388.3, ballSourceY: 37.9, targetHeightDp: 260),
                 facing: TripleShotPlayerRenderer.Facing.SIDE,
                 preferredSpeed01: 0.98, weight: 1.22,
                 contactLiftDp: 7, contactOutwardDp: 4, playerInFrontOfHoop: false
             )
         ],
-        winner: CharacterSpriteFrame(resId: R.drawable.zephyr_front_celebrate, anchorX01: 0.50, targetHeightDp: 205),
-        loser: CharacterSpriteFrame(resId: R.drawable.zephyr_front_sitting_sad, anchorX01: 0.50),
-        spectator: CharacterSpriteFrame(resId: R.drawable.zephyr_front_sitting, anchorX01: 0.50)
+        winner: CharacterSpriteFrame(resId: R.drawable.zephyr_front_celebrate, anchorX01: 0.4723, targetHeightDp: 235),
+        loser: CharacterSpriteFrame(resId: R.drawable.zephyr_front_sitting_sad, anchorX01: 0.50, targetHeightDp: 186),
+        spectator: CharacterSpriteFrame(resId: R.drawable.zephyr_front_sitting, anchorX01: 0.50, targetHeightDp: 171)
     )
 
     static let flare = CharacterSpriteSet(
@@ -1065,7 +1086,7 @@ enum TripleShotCharacterVisualCatalog {
             low: CharacterSpriteFrame(resId: R.drawable.flare_shot_back_low, anchorX01: 0.50, ballSourceX: 132.7, ballSourceY: 130.3, targetHeightDp: 181),
             mid: CharacterSpriteFrame(resId: R.drawable.flare_shot_back_mid, anchorX01: 0.50, ballSourceX: 120.5, ballSourceY: 54.9, targetHeightDp: 181),
             set: CharacterSpriteFrame(resId: R.drawable.flare_shot_back_set, anchorX01: 0.50, ballSourceX: 100.2, ballSourceY: 24.5, targetHeightDp: 200),
-            release: CharacterSpriteFrame(resId: R.drawable.flare_back_after_throw, anchorX01: 0.50)
+            release: CharacterSpriteFrame(resId: R.drawable.flare_back_after_throw, anchorX01: 0.50, targetHeightDp: 233.5)
         ),
         shotSide: CharacterShotSprites(
             low: CharacterSpriteFrame(resId: R.drawable.flare_shot_side_low, anchorX01: 0.50, ballSourceX: 194.8, ballSourceY: 149.4, targetHeightDp: 210),
@@ -1083,7 +1104,7 @@ enum TripleShotCharacterVisualCatalog {
             back: CharacterSpriteFrame(resId: R.drawable.flare_steal_back, anchorX01: 0.50, targetHeightDp: 178),
             side: CharacterSpriteFrame(resId: R.drawable.flare_steal_side, anchorX01: 0.50, targetHeightDp: 153),
             // The copied front height drew Flare's front reach a third smaller than Flare standing.
-            front: CharacterSpriteFrame(resId: R.drawable.flare_steal_front, anchorX01: 0.50, targetHeightDp: 165)
+            front: CharacterSpriteFrame(resId: R.drawable.flare_steal_front, anchorX01: 0.50, targetHeightDp: 150)
         ),
         // Maya's block/rebound heights, copied here, drew Flare 11-23% smaller than Flare standing (measured on the
         // drawn body area against Maya's same poses, whose crops share one pixel scale).
@@ -1093,9 +1114,9 @@ enum TripleShotCharacterVisualCatalog {
             front: CharacterSpriteFrame(resId: R.drawable.flare_block_front, anchorX01: 0.50, targetHeightDp: 221)
         ),
         rebound: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.flare_rebound_back, anchorX01: 0.50, targetHeightDp: 191),
+            back: CharacterSpriteFrame(resId: R.drawable.flare_rebound_back, anchorX01: 0.50, targetHeightDp: 242.6),
             side: CharacterSpriteFrame(resId: R.drawable.flare_rebound_side, anchorX01: 0.50, targetHeightDp: 259),
-            front: CharacterSpriteFrame(resId: R.drawable.flare_rebound_front, anchorX01: 0.50, targetHeightDp: 258)
+            front: CharacterSpriteFrame(resId: R.drawable.flare_rebound_front, anchorX01: 0.50, targetHeightDp: 279)
         ),
         dunks: [
             CharacterDunkSprite(
@@ -1162,8 +1183,8 @@ enum TripleShotCharacterVisualCatalog {
         // These three pictures are larger crops than Flare's standing ones, so the shared reference scale drew them
         // about twice Flare's size (a sitting Flare 3.4 m tall, also when he falls in a team game).
         winner: CharacterSpriteFrame(resId: R.drawable.flare_front_celebrate, anchorX01: 0.50, targetHeightDp: 160),
-        loser: CharacterSpriteFrame(resId: R.drawable.flare_front_sitting_sad, anchorX01: 0.50, targetHeightDp: 162),
-        spectator: CharacterSpriteFrame(resId: R.drawable.flare_front_sitting, anchorX01: 0.50, targetHeightDp: 160)
+        loser: CharacterSpriteFrame(resId: R.drawable.flare_front_sitting_sad, anchorX01: 0.50, targetHeightDp: 139.7),
+        spectator: CharacterSpriteFrame(resId: R.drawable.flare_front_sitting, anchorX01: 0.50, targetHeightDp: 139.1)
     )
 
     private static let previewDrawables: [String: ADrawableRes] = [
@@ -1206,7 +1227,8 @@ enum TripleShotCharacterVisualCatalog {
         return completed
     }()
 
-    /// The Kotlin `find` body for one non-null id (inside `BasketballDiagonalArt.apply(it) { ... }`, see `resolvedSets`):
+    /// The Kotlin `find` body for one non-null id (inside `BasketballSpreadWings.apply(it, BasketballDiagonalArt.apply(it) { ... })`,
+    /// see `resolvedSets`):
     /// `if (it == "kyra_original") BasketballFeedbackArt.kyra else completedSets[it]
     ///  ?: BasketballSpriteCompletion.find(it)?.let(BasketballFeedbackArt::folded)`.
     private static func compose(_ it: String) -> CharacterSpriteSet? {
@@ -1220,13 +1242,15 @@ enum TripleShotCharacterVisualCatalog {
     }
 
     /// Every set the Kotlin `find` can return, composed once:
-    /// `characterId?.let { BasketballDiagonalArt.apply(it) { <compose(it)> } }`. That expression yields a set only for
+    /// `characterId?.let { BasketballSpreadWings.apply(it, BasketballDiagonalArt.apply(it) { <compose(it)> }) }`
+    /// (b0a04a9). That expression yields a set only for
     /// "kyra_original", the `sets` keys and the BasketballSpriteCompletion pack ids; every other id gives null
     /// there and is absent here.
     private static let resolvedSets: [String: CharacterSpriteSet] = {
         var resolved: [String: CharacterSpriteSet] = [:]
         for id in ["kyra_original"] + sets.keys + BasketballSpriteCompletion.packIds where resolved[id] == nil {
-            if let set = BasketballDiagonalArt.apply(characterId: id, base: { compose(id) }) {
+            if let set = BasketballSpreadWings.apply(characterId: id,
+                                                     set: BasketballDiagonalArt.apply(characterId: id, base: { compose(id) })) {
                 resolved[id] = set
             }
         }

@@ -1,7 +1,17 @@
 import UIKit
 
-/// Port of `ui/TripleShotHomeFragment.kt` (Android 6b21d6b), statement by statement (spec 18 §3.3, §4.3-§4.11,
+/// Port of `ui/TripleShotHomeFragment.kt` (Android b0a04a9), statement by statement (spec 18 §3.3, §4.3-§4.11,
 /// spec 22 §4.5 for the menu sections).
+///
+/// Android b0a04a9 (741624a, 2951792, 0b49e58, d0459c5, f971eaa): each section's title and + / − are centred on the
+/// section's face (MenuInk.centreHeading) and the "More below" arrow on its words (MenuInk.centreMoreBelow);
+/// Information, sources & privacy is a button like Settings beside it (no FamilyMenu.link, not bold); the name and room
+/// code fields draw their own hint (layout: no floating label, no box; FieldInk centres it). `keepHomeAboveSystemBars`:
+/// the menu (with its "More below" strip) ends above the system navigation and the open keyboard
+/// (SafeBottom.menu), the players and the resting ball stand above the navigation (SafeBottom.decorations,
+/// `homeBottomInset`) and the title keeps 34 dp from the top or goes 10 dp below a taller status bar or cutout
+/// (SafeTop.heading). On iOS AViewRoot gives those insets from the safe area (status bar = its top, navigation = the
+/// home indicator's band) and the keyboard's overlap (ime), AInsets.swift.
 ///
 /// Android 6b21d6b (cbbbcf9, 832ae1e): the room's player names are isolated (model/PlayerNameText), and the
 /// Information window's buttons are not in capitals.
@@ -38,12 +48,12 @@ import UIKit
 /// its own setting ("selected_topics_all"), so topics added by later versions are chosen too; a choice saved by an older
 /// version is saved again once with it. The home title is two lines since a4b022c (layout: centred, 30sp, 0.92 spacing).
 ///
-/// iOS-only additions. (1) DESIGN 2.8 / 12.3, spec 18 §4.2.6 / §10.1: a guest waiting in a joined Live lobby leaves it on
+/// iOS-only addition (DESIGN 2.8 / 12.3, spec 18 §4.2.6 / §10.1): a guest waiting in a joined Live lobby leaves it on
 /// Android only with the system Back key (`waitingRoomBackCallback`), which iOS does not have. The room panel therefore
 /// gets one extra control, `IOS_LEAVE_ROOM_BUTTON_ID` ("Leave room" / "יציאה מהחדר", 48 dp, below the players line),
-/// which runs that callback exactly as Back would while it is enabled. (2) Spec 18 §4.4.3 / §10.4 and §4.4.9: the header
-/// and the scroll column (with its "More below" row) keep out of the taller iOS status bar and the home indicator
-/// (`TripleShotHomeLayout.applySafeArea`); the scenery and the decorations still cover the whole screen, as on Android.
+/// which runs that callback exactly as Back would while it is enabled. (The iOS-only safe-area listener of the layout,
+/// `applySafeArea`, is gone since Android b0a04a9: Android's own `keepHomeAboveSystemBars` keeps the header and the menu
+/// out of the system bars now, and the port runs it.)
 ///
 /// Skipped: the debug-only paths (none in this file besides the shell's), Cloud practice's activity and so its
 /// `startScreenOnce` listener (unreachable: its button stays in the removed card and `TripleShotDelivery.enabled` is
@@ -83,6 +93,9 @@ final class TripleShotHomeFragment: AFragment {
     private var homeMayaView: AImageView? = nil
     private var homeGuestCharacterView: AImageView? = nil
     private var homeBallFrame: ARunnable? = nil
+    /** Pixels kept free under the players and the resting ball: the system navigation (SafeBottom.decorations). */
+    private var homeBottomInset = 0
+    private var homePlaceCharacters: (() -> Void)? = nil
 
     private var prefs: ASharedPreferences!
 
@@ -313,6 +326,8 @@ final class TripleShotHomeFragment: AFragment {
             let body = FamilyMenu.section(parent: home, title: he ? heb : en, expanded: expanded, color: color)
             (body.parentGroup!.background as? FamilySkyDrawable)?
                 .setFaceGradient([argbInt(0xffd4e7f1), argbInt(0xffe5e8e5), argbInt(0xffdce5ef)])
+            // Title and + / − centred on the section's face, measured on the letters (owner, 2026-12-04).
+            if let heading = body.parentGroup!.getChildAt(0) as? ALinearLayout { MenuInk.centreHeading(heading) }
             return body
         }
         let oldActionCard = homeRequireView(view, R.id.practiceButton, AView.self).parentGroup!.parentGroup!
@@ -362,8 +377,62 @@ final class TripleShotHomeFragment: AFragment {
         let advanced = section(en: "Advanced", heb: "מתקדם", expanded: false, color: FamilyMenu.ADVANCED)
         move(v: settings, to: advanced, color: FamilyMenu.ADVANCED)
         let info = homeRequireView(view, R.id.infoPrivacyButton, ATextView.self)
-        move(v: info, to: advanced, color: FamilyMenu.ADVANCED); FamilyMenu.link(t: info)
+        // A button like Settings beside it, not a text link (owner, 2026-12-04, of the results window's Home: "kinda
+        // strange that the 'Home' is not a button but a link").
+        move(v: info, to: advanced, color: FamilyMenu.ADVANCED)
+        info.paint.isFakeBoldText = false // the old footer link's bold (strengthenHomeFooter); Settings is not bold
         oldActionCard.parentGroup?.removeView(oldActionCard)
+        // FamilyMenu wraps the menu's scroll view in its "More below" strip on a post; this runs after it.
+        home.post { [weak view] in
+            if let frame = (view?.findViewById(R.id.homeScroll) as AView?)?.parentGroup as? FamilyMoreFrame {
+                MenuInk.centreMoreBelow(frame)
+            }
+        }
+        keepHomeAboveSystemBars(root: view)
+    }
+
+    /**
+     * The menu (with its "More below" strip) ends above the system navigation, 3-button bar or gesture handle, and
+     * above the keyboard while it is open, so a tapped field scrolls into sight; the players and the resting ball
+     * stand above the navigation (lead, 2026-12-04). The court picture still fills the whole screen. The title sits
+     * below the real status bar or camera cutout (SafeTop).
+     */
+    private func keepHomeAboveSystemBars(root: AView) {
+        TripleShotHomeFragment.keepAboveSystemBars(root: root, density: resources.displayMetrics.density) { [weak self] decorations in
+            guard let self = self else { return }
+            if decorations != self.homeBottomInset { self.homeBottomInset = decorations; self.homePlaceCharacters?() }
+        }
+    }
+
+    /// The body of `keepHomeAboveSystemBars` (Kotlin L316-339 at b0a04a9), statement by statement, with the fragment's
+    /// `dp()` at `density` and its `homeBottomInset` / `homePlaceCharacters` step as `decorations` (called with
+    /// `SafeBottom.decorations(navigation, cutout)` where Kotlin compares and stores it), so the parity tests can run it
+    /// on the built layout (no behaviour change). The listener reaches the root through its own argument (the same view
+    /// it is set on), so the root does not retain itself.
+    static func keepAboveSystemBars(root: AView, density: Float, decorations: @escaping (Int) -> Void) {
+        func dp(_ value: Int) -> Int { return (Float(value) * density + Float(0.5)).toInt() }
+        AViewCompat.setOnApplyWindowInsetsListener(root) { root, insets in
+            let navigation = insets.getInsets(AWindowInsetsCompat.navigationBars()).bottom
+            let cutout = insets.getInsets(AWindowInsetsCompat.displayCutout()).bottom
+            let keyboard = insets.getInsets(AWindowInsetsCompat.ime()).bottom
+            // FamilyMenu moves the scroll view into its "More below" frame with these same layout params.
+            let scroll: AView? = root.findViewById(R.id.homeScroll)
+            let frame: AView? = scroll?.parentGroup as? FamilyMoreFrame
+            let menu: AView? = frame ?? scroll
+            if let menu = menu, let params = menu.layoutParams as? AViewGroup.MarginLayoutParams {
+                let bottom = SafeBottom.menu(navigation, cutout, keyboard)
+                if params.bottomMargin != bottom { params.bottomMargin = bottom; menu.layoutParams = params }
+            }
+            decorations(SafeBottom.decorations(navigation, cutout))
+            // The title keeps its designed 34 dp from the top and goes 10 dp below a taller status bar or camera cutout.
+            if let header: AView = root.findViewById(R.id.homeFixedHeader) {
+                let top = SafeTop.heading(dp(34), insets.getInsets(AWindowInsetsCompat.statusBars()).top,
+                                          insets.getInsets(AWindowInsetsCompat.displayCutout()).top, dp(10))
+                if header.paddingTop != top { header.setPadding(header.paddingLeft, top, header.paddingRight, header.paddingBottom) }
+            }
+            return insets
+        }
+        AViewCompat.requestApplyInsets(root)
     }
 
     /**
@@ -442,7 +511,8 @@ final class TripleShotHomeFragment: AFragment {
             let density = self.resources.displayMetrics.density
 
             let mayaPlacement = TripleShotHomeFragment.mayaFrame(
-                rootWidth: root.width, rootHeight: root.height, drawable: maya.drawable, density: density
+                rootWidth: root.width, rootHeight: root.height, drawable: maya.drawable, density: density,
+                bottomInset: self.homeBottomInset
             )
             let mayaParams = maya.layoutParams!
             mayaParams.width = mayaPlacement.width
@@ -454,7 +524,8 @@ final class TripleShotHomeFragment: AFragment {
             // Smaller mascot on the opposite side. Its lower body deliberately sits behind the
             // ball's usual resting area, so the ball can partially obscure it as requested.
             let guestPlacement = TripleShotHomeFragment.guestFrame(
-                rootWidth: root.width, rootHeight: root.height, drawable: guest.drawable, density: density
+                rootWidth: root.width, rootHeight: root.height, drawable: guest.drawable, density: density,
+                bottomInset: self.homeBottomInset
             )
             let guestParams = guest.layoutParams!
             guestParams.width = guestPlacement.width
@@ -463,6 +534,7 @@ final class TripleShotHomeFragment: AFragment {
             guest.x = guestPlacement.x
             guest.y = guestPlacement.y
         }
+        homePlaceCharacters = { placeCharacters() }
         root.post { placeCharacters() }
         root.addOnLayoutChangeListener(AOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom in
             if right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop { placeCharacters() }
@@ -507,6 +579,8 @@ final class TripleShotHomeFragment: AFragment {
             if !self.isAdded || ball.parentGroup !== root { return }
 
             let now = ASystem.nanoTime()
+            // The floor is above the system navigation, read every frame: the insets can arrive after the ball starts.
+            motion.bottomInset = self.homeBottomInset
             let step = motion.frame(now: now)
 
             ball.x = step.x
@@ -1381,6 +1455,7 @@ final class TripleShotHomeFragment: AFragment {
         homeBallView = nil
         homeMayaView = nil
         homeGuestCharacterView = nil
+        homePlaceCharacters = nil
         stopRoomListeners()
         waitingRoomBackCallback = nil
         super.onDestroyView()
@@ -1503,10 +1578,12 @@ final class TripleShotHomeFragment: AFragment {
         var y: Float
     }
 
-    /// Maya (`triple_shot_home_maya`), Kotlin L337-356: height `clamp(0.225·H, dp(135), dp(180))`, the drawable's
-    /// intrinsic aspect (0.58 without one), width `max(trunc(h·aspect), dp(96))`, 30 % of her width off the right
-    /// edge, 1 dp above the bottom. `dp` is the fragment's rounded `dp()` at `density`.
-    static func mayaFrame(rootWidth: Int, rootHeight: Int, drawable: ADrawable?, density: Float) -> CharacterFrame {
+    /// Maya (`triple_shot_home_maya`), Kotlin L414-433 at b0a04a9 (L337-356 at 6b21d6b): height
+    /// `clamp(0.225·H, dp(135), dp(180))`, the drawable's intrinsic aspect (0.58 without one), width `max(trunc(h·aspect), dp(96))`, 30 % of her width off the right
+    /// edge, 1 dp above the bottom, which is `bottomInset` (Android b0a04a9: `homeBottomInset`, the system navigation)
+    /// above the root's bottom. `dp` is the fragment's rounded `dp()` at `density`.
+    static func mayaFrame(rootWidth: Int, rootHeight: Int, drawable: ADrawable?, density: Float,
+                          bottomInset: Int = 0) -> CharacterFrame {
         func dp(_ value: Int) -> Int { return (Float(value) * density + Float(0.5)).toInt() }
         let mayaHeight = (Float(rootHeight) * Float(0.225))
             .coerceIn(Float(dp(135)), Float(dp(180)))
@@ -1523,14 +1600,15 @@ final class TripleShotHomeFragment: AFragment {
         let width = mayaWidth.toInt().coerceAtLeast(dp(96))
         let height = mayaHeight.toInt()
         let x = (Float(rootWidth) - Float(width) * Float(0.70)).coerceAtLeast(0)
-        let y = (Float(rootHeight) - mayaHeight - Float(dp(1))).coerceAtLeast(0)
+        let y = (Float(rootHeight - bottomInset) - mayaHeight - Float(dp(1))).coerceAtLeast(0)
         return CharacterFrame(width: width, height: height, x: x, y: y)
     }
 
-    /// The guest (`triple_shot_home_unicorn32`), Kotlin L360-379: height `clamp(0.155·H, dp(92), dp(125))`, aspect
-    /// (0.82 without a drawable), width `max(trunc(h·aspect), dp(70))`, x `max(-0.22·h·aspect, -dp(24))`, 1 dp above
-    /// the bottom.
-    static func guestFrame(rootWidth: Int, rootHeight: Int, drawable: ADrawable?, density: Float) -> CharacterFrame {
+    /// The guest (`triple_shot_home_unicorn32`), Kotlin L437-456 at b0a04a9 (L360-379 at 6b21d6b): height
+    /// `clamp(0.155·H, dp(92), dp(125))`, aspect (0.82 without a drawable), width `max(trunc(h·aspect), dp(70))`, x `max(-0.22·h·aspect, -dp(24))`, 1 dp above
+    /// the bottom (`bottomInset` above the root's bottom).
+    static func guestFrame(rootWidth: Int, rootHeight: Int, drawable: ADrawable?, density: Float,
+                           bottomInset: Int = 0) -> CharacterFrame {
         func dp(_ value: Int) -> Int { return (Float(value) * density + Float(0.5)).toInt() }
         let guestHeight = (Float(rootHeight) * Float(0.155))
             .coerceIn(Float(dp(92)), Float(dp(125)))
@@ -1547,7 +1625,7 @@ final class TripleShotHomeFragment: AFragment {
         let width = guestWidth.toInt().coerceAtLeast(dp(70))
         let height = guestHeight.toInt()
         let x = (-guestWidth * Float(0.22)).coerceAtLeast(-Float(dp(24)))
-        let y = (Float(rootHeight) - guestHeight - Float(dp(1))).coerceAtLeast(0)
+        let y = (Float(rootHeight - bottomInset) - guestHeight - Float(dp(1))).coerceAtLeast(0)
         return CharacterFrame(width: width, height: height, x: x, y: y)
     }
 }
@@ -1563,7 +1641,13 @@ final class TripleShotHomeFragment: AFragment {
 struct TripleShotHomeBallMotion {
     let size: Int
     let density: Float
-    let floorY: Float
+    let rootHeight: Int
+    /// Android b0a04a9 (2951792): `homeBottomInset`, the system navigation's room under the ball; the fragment sets it
+    /// before every frame (Kotlin reads it in `floorY()` each time).
+    var bottomInset: Int
+    /// Kotlin `fun floorY() = (root.height - homeBottomInset - size).coerceAtLeast(0).toFloat()`: read every frame,
+    /// since the insets can arrive after the ball starts.
+    var floorY: Float { return (rootHeight - bottomInset - size).coerceAtLeast(0).toFloat() }
     let maxX: Float
     var x: Float
     var y: Float
@@ -1593,12 +1677,12 @@ struct TripleShotHomeBallMotion {
 
     /// Kotlin L410-419 for a root of `rootWidth` x `rootHeight` px, a ball of `size` px and `nowNs` =
     /// `System.nanoTime()` at install (taken before the 180 ms delay).
-    init(rootWidth: Int, rootHeight: Int, size: Int, density: Float, nowNs: Int64) {
+    init(rootWidth: Int, rootHeight: Int, size: Int, density: Float, nowNs: Int64, bottomInset: Int = 0) {
         self.size = size
         self.density = density
-        let floorY = (rootHeight - size).coerceAtLeast(0).toFloat()
+        self.rootHeight = rootHeight
+        self.bottomInset = bottomInset
         let maxX = (rootWidth - size).coerceAtLeast(0).toFloat()
-        self.floorY = floorY
         self.maxX = maxX
 
         x = (Float(rootWidth) * Float(0.76) - Float(size) * Float(0.5)).coerceIn(0, maxX)
@@ -1714,8 +1798,8 @@ private func homeSetBackgroundTintList(_ view: AView, _ tint: AColorStateList?) 
 /// inflater (`rInflateChildren` before `parent.addView`). `TripleShotHomeFragment.onViewCreated` then re-organizes the
 /// tree exactly like Android.
 ///
-/// iOS-only additions: the "Leave room" control in the room panel (`TripleShotHomeFragment.IOS_LEAVE_ROOM_BUTTON_ID`) and
-/// the safe-area listener of the root (`applySafeArea`).
+/// iOS-only addition: the "Leave room" control in the room panel (`TripleShotHomeFragment.IOS_LEAVE_ROOM_BUTTON_ID`).
+/// Android b0a04a9 (f971eaa): the name and room code fields have their own hint, no floating label and no box.
 enum TripleShotHomeLayout {
 
     /// `getDimensionPixelSize` of an XML `Ndp`.
@@ -1870,42 +1954,10 @@ enum TripleShotHomeLayout {
         scrollParams.topToBottom = R.id.homeFixedHeader
         root.addView(scroll, scrollParams)
 
-        applySafeArea(root: root, header: header, scrollParams: scrollParams)
+        // (Until Android b0a04a9 an iOS-only safe-area listener went here; the fragment's keepHomeAboveSystemBars, ported
+        // from Android, keeps the header and the menu out of the system bars now.)
 
         return root
-    }
-
-    /// iOS-only (spec 18 §4.4.3 / §10.4 and §4.4.9; the other screens of the port keep the safe area the same way).
-    /// Android 15+ draws this Home edge-to-edge and handles no insets: the title box starts 34 dp below the physical top,
-    /// just under a 24-32 dp status bar, and the "More below" row ends at the physical bottom. An iPhone's status bar is
-    /// 44-62 pt tall around the notch or the Dynamic Island (which would cover the top of the centred title) and its home
-    /// indicator takes 34 pt, so the root's insets listener sets the header's top padding to
-    /// `max(34 dp, status bar + 8 dp)` (Android's 34 dp wherever the status bar is at most 26 dp: iPhone SE, iPads) and
-    /// ends the column above the home indicator: the bottom margin goes into the scroll view's ConstraintLayout params,
-    /// which the FamilyMoreFrame that `FamilyMenu.section` wraps around the scroll view takes over (the same params
-    /// object), so it applies before and after the wrap. The side insets (zero in the portrait Home) are kept clear on
-    /// both sides. Unchanged, as on Android: the scenery, the decorations and the ball (the whole screen) and the
-    /// keyboard, which is not avoided (Android 15+ edge-to-edge does not resize the Home for the IME either).
-    private static func applySafeArea(root: AConstraintLayout, header: ALinearLayout,
-                                      scrollParams: AConstraintLayout.LayoutParams) {
-        let headerSide = px(20)
-        let headerTop = px(34)
-        let headerBottom = px(8)
-        let statusGap = px(8)
-        AViewCompat.setOnApplyWindowInsetsListener(root) { [weak header] v, insets in
-            let safe = insets.getInsets(AWindowInsetsCompat.systemBars() | AWindowInsetsCompat.displayCutout())
-            let side = max(safe.left, safe.right)
-            header?.setPaddingRelative(headerSide + side, max(headerTop, safe.top + statusGap), headerSide + side,
-                                       headerBottom)
-            if scrollParams.leftMargin != side || scrollParams.rightMargin != side
-                || scrollParams.bottomMargin != safe.bottom {
-                scrollParams.leftMargin = side
-                scrollParams.rightMargin = side
-                scrollParams.bottomMargin = safe.bottom
-                v.requestLayout()
-            }
-            return insets
-        }
     }
 
     /// The old main card (removed by onViewCreated after its controls moved into the sections).
@@ -1927,12 +1979,18 @@ enum TripleShotHomeLayout {
         body.orientation = ALinearLayout.VERTICAL
         body.setPadding(px(16), px(16), px(16), px(16))
 
-        //     <TextInputLayout match x wrap hint @string/triple_shot_name_hint>
-        //       <TextInputEditText @+id/playerNameInput match x wrap imeOptions actionDone maxLength 18 singleLine>
+        //     <TextInputLayout match x wrap boxBackgroundMode none hintEnabled false>
+        //       <TextInputEditText @+id/playerNameInput match x wrap hint @string/triple_shot_name_hint
+        //        imeOptions actionDone maxLength 18 singleLine>
+        // Android b0a04a9 (f971eaa): the field draws its own hint, in the middle of the field (FieldInk); the floating
+        // label sat the hint above the middle. "Name:" above the field names it. No box of the layout's own: it would
+        // replace the game's white field face.
         let nameLayout = ATextInputLayout()
-        nameLayout.setHint(res: R.string.triple_shot_name_hint)
+        nameLayout.setBoxBackgroundMode(ATextInputLayout.BOX_BACKGROUND_NONE)
+        nameLayout.setHintEnabled(false)
         let nameInput = ATextInputEditText()
         nameInput.viewId = R.id.playerNameInput
+        nameInput.setHint(res: R.string.triple_shot_name_hint)
         nameInput.setImeOptions(AEditorInfo.IME_ACTION_DONE)
         nameInput.applyXmlSingleLine(true)
         nameInput.setFilters([ALengthFilter(18)])
@@ -2039,12 +2097,16 @@ enum TripleShotHomeLayout {
         joinRow.gravity = AGravity.CENTER_VERTICAL
         joinRow.orientation = ALinearLayout.HORIZONTAL
 
-        //       <TextInputLayout 0dp x wrap weight 1 hint @string/triple_shot_room_code_hint>
-        //         <TextInputEditText @+id/roomCodeInput match x wrap inputType textCapCharacters maxLength 6 singleLine>
+        //       <TextInputLayout 0dp x wrap weight 1 boxBackgroundMode none hintEnabled false>
+        //         <TextInputEditText @+id/roomCodeInput match x wrap hint @string/triple_shot_room_code_hint
+        //          inputType textCapCharacters maxLength 6 singleLine>
+        // Android b0a04a9 (f971eaa): its own hint, in the middle of the field (FieldInk).
         let codeLayout = ATextInputLayout()
-        codeLayout.setHint(res: R.string.triple_shot_room_code_hint)
+        codeLayout.setBoxBackgroundMode(ATextInputLayout.BOX_BACKGROUND_NONE)
+        codeLayout.setHintEnabled(false)
         let codeInput = ATextInputEditText()
         codeInput.viewId = R.id.roomCodeInput
+        codeInput.setHint(res: R.string.triple_shot_room_code_hint)
         codeInput.setInputType(AInputType.TYPE_CLASS_TEXT | AInputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)
         codeInput.applyXmlSingleLine(true)
         codeInput.setFilters([ALengthFilter(6)])

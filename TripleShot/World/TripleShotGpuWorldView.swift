@@ -3,7 +3,7 @@ import Metal
 import QuartzCore
 import UIKit
 
-// Port of view/TripleShotGpuWorldView.kt (Android 6b21d6b; 58296b9: the name labels sit PlayerSize.scaledM(2.65) above
+// Port of view/TripleShotGpuWorldView.kt (Android b0a04a9; 5964af7: `cameraEye()` and the host's `worldFramed()`; 58296b9: the name labels sit PlayerSize.scaledM(2.65) above
 // the feet; d01feaf: that height follows the character's real height, PlayerSize.characterScale), statement by statement (spec 06 sections 3.5, 4.1-4.4, 4.11, 8 and 9.3): TripleShotSpriteRegion, TripleShotPreparedTexture, TripleShotGpuWorldView and
 // TripleShotWorldHostView. The texture work of `decode` / `prepareActor` lives in TripleShotTextureFactory.swift.
 // Matches Android 69f01a4: bd01803 added the host view's read-only `gameplayScreenBounds()` (TripleShotGameplayBounds
@@ -153,6 +153,7 @@ final class TripleShotGpuWorldView: AView, TripleShotWorldSink {
         latest = snapshot; premiumRenderer.submit(scene: snapshot); prepare(scene: snapshot)
     }
     func project(p: CourtPoint) -> (first: Float, second: Float)? { return premiumRenderer.project(point: p) }
+    func cameraEye() -> CourtPoint { return premiumRenderer.cameraEye() }
     func actorSocket(actor: TripleShotWorldActor, inFront: Bool = true) -> CourtPoint { return premiumRenderer.socket(actor: actor, inFront: inFront) }
     func screenGround(x: Float, y: Float) -> CourtPoint? { return premiumRenderer.screenGround(x: x, y: y) }
     func actorBounds(actor: TripleShotWorldActor) -> ARectF? { return premiumRenderer.actorBounds(actor: actor) }
@@ -322,6 +323,11 @@ class TripleShotWorldHostView: AFrameLayout {
     }()
     private let loading = AProgressBar()
     func whenWorldReady(action: @escaping () -> Void) { if gpuWorld.isWorldReady() { post(action) } else { readyCallbacks.append(action) } }
+    /** True once the 3D court has drawn a framed picture (its camera then stands where it will look from). */
+    func worldFramed() -> Bool { return worldFramedForTests || gpuWorld.isWorldReady() }
+    /// iOS parity tests only (never set by the app): a court view that is never attached draws no frame, so its world
+    /// is never framed; the tests of the answer-spot choice (prepareAnswerSpots) set this to run it like a shown court.
+    var worldFramedForTests = false
     /**
      * Where the last frame drew the players, the basket, the ball, the guides and the answer spots (plus room for
      * the ball's arc above the board), in this view's pixels. Null until the world has been framed. Read-only.

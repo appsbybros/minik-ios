@@ -1,7 +1,12 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 6b21d6b), part 1 of 2: lines 1-1635 (1-1633 at fea74ed)
-// (spec 15-one1). Android 6b21d6b (d01feaf): the court gets each player's size score (`ratings.sizeRating`, from the
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android b0a04a9), part 1 of 2: lines 1-1657 (1-1635 at 6b21d6b, 1-1633
+// at fea74ed) (spec 15-one1). Android b0a04a9 (7bcead3, 4d89240, c8a39a6): every defensive tap is answered on the
+// status line (`setOneOnOneStealEventListener`: reaching, running to the ball, knocked loose, touched but kept, short,
+// blocked by the body, gave up); a tap without the ball runs for it and reaches when close enough
+// (`courtView.oneOnOneHumanStealTap()`), and a finger that starts moving steers again (`cancelOneOnOneStealChase`). The
+// stored property `defenseHintsShown` (Kotlin L2043) is declared here with the others.
+// Android 6b21d6b (d01feaf): the court gets each player's size score (`ratings.sizeRating`, from the
 // real height) where it took the old 0..100 height rating, and the real heights (`botHeightM`, `humanHeightM`).
 //
 // This file declares the class (DESIGN 2.9 / 2.10): every stored property of the whole Kotlin class, the nested
@@ -107,6 +112,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     var lastTouchX: Float = 0
     var lastTouchY: Float = 0
     var botPossessionSerial: Int64 = 0
+    /** How many times this match already showed how to defend (minik_swish_one_on_one_defense_hint). Kotlin L2043. */
+    var defenseHintsShown = 0
     var botShotSearchAttempts = 0
     var botConsecutiveMisses = 0
     // Carries the attack's chosen left/right finishing channel into the layup/dunk gather.
@@ -458,6 +465,36 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
                 }
             }
         }
+        // Every defensive tap is answered on the status line (owner 2026-12-04: "I couldn't steal ... I tried to tap the
+        // ball"): reaching, running to the ball, the ball knocked loose, touched but kept, short, or blocked by the body.
+        // (The explicit label: the court view also has the positional form, so a trailing closure would be ambiguous.)
+        courtView.setOneOnOneStealEventListener(listener: { [weak self] event in
+            guard let self = self else { return }
+            self.handler.post { [weak self] in
+                guard let self = self else { return }
+                if !self.isAdded || self.ended || self.humanHasBall { return }
+                let name = self.bidiSafeName(raw: self.botProfile.displayName)
+                switch event {
+                case TripleShotCourtView.OneOnOneStealEvent.REACH:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_reach)
+                case TripleShotCourtView.OneOnOneStealEvent.RUN:
+                    self.statusText.text = self.getString(R.string.minik_swish_team_steal_chase)
+                case TripleShotCourtView.OneOnOneStealEvent.KNOCKED:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_loose)
+                case TripleShotCourtView.OneOnOneStealEvent.KEPT:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_kept, name)
+                case TripleShotCourtView.OneOnOneStealEvent.SHORT:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_miss)
+                case TripleShotCourtView.OneOnOneStealEvent.AROUND_BODY:
+                    self.statusText.text = self.getString(R.string.minik_swish_one_on_one_steal_around_body, name)
+                case TripleShotCourtView.OneOnOneStealEvent.GAVE_UP:
+                    self.statusText.text = self.getString(R.string.minik_swish_team_steal_gave_up)
+                }
+                if event == TripleShotCourtView.OneOnOneStealEvent.KNOCKED {
+                    _ = self.courtView.performHapticFeedback(AHapticFeedbackConstants.LONG_PRESS)
+                }
+            }
+        })
         let homeButton: AButton = view.findViewById(R.id.oneOnOneHomeButton)!
         homeButton.setOnClickListener { [weak self] _ in self?.leaveToHome() }
         let againButton: AButton = view.findViewById(R.id.oneOnOneAgainButton)!
@@ -499,6 +536,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             courtView.setOnTouchListener(nil)
             courtView.setOneOnOneAutomaticBallStateListener(listener: nil)
             courtView.setOneOnOneBlockEventListener(listener: nil)
+            courtView.setOneOnOneStealEventListener(listener: nil)
             courtView.setOneOnOneEnabled(enabled: false)
         }
         super.onDestroyView()
@@ -601,7 +639,11 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             let totalFromDownY = y - tapDownY
             let totalFromDownDistance =
                 ksqrt(totalFromDownX * totalFromDownX + totalFromDownY * totalFromDownY)
-            if totalFromDownDistance > dp(value: Self.TAP_MOVE_SLOP_DP) { tapMoved = true }
+            if totalFromDownDistance > dp(value: Self.TAP_MOVE_SLOP_DP) && !tapMoved {
+                tapMoved = true
+                // A swipe steers the player again: an automatic run to the ball stops.
+                courtView.cancelOneOnOneStealChase()
+            }
 
             if controlMode == ControlMode.ROTATE {
                 // In ROTATE mode the screen finger is action-only. The actual movement comes
@@ -1442,9 +1484,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
                 statusText.setText(res: R.string.minik_swish_one_on_one_rebound_jump)
             }
         } else if !humanHasBall {
-            if courtView.oneOnOneHumanStealAttempt() {
-                statusText.setText(res: R.string.minik_swish_one_on_one_steal_reach)
-            }
+            // Reach now, or run to the ball and reach when close enough; the court view reports what happened.
+            _ = courtView.oneOnOneHumanStealTap()
         }
     }
 

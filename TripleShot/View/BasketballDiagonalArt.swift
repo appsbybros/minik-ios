@@ -1,7 +1,8 @@
 import Foundation
 
-// Port of view/BasketballDiagonalArt.kt (Android 6b21d6b; new in 7a66b3d, every character's pictures in d7e3888 ..
-// 92455a7, sizes in 70b7a4d, 07a6bdd, 1c80e73, the left shorts in 90c18b7), statement by statement.
+// Port of view/BasketballDiagonalArt.kt (Android b0a04a9; new in 7a66b3d, every character's pictures in d7e3888 ..
+// 92455a7, sizes in 70b7a4d, 07a6bdd, 1c80e73, the left shorts in 90c18b7, round-4 heights in b9f70d8 / 3276ae1),
+// statement by statement.
 // Kotlin `object BasketballDiagonalArt` -> an enum with static members. Drawable ids are their Android resource names
 // (R.drawable.x is a String); `FloatArray` is `[Float]` and `RectF` is ARectF, with the same Float literals in the same
 // order. The `by lazy` tables are static lets built once; the Kotlin `private val hands` table is `handTable` here (a
@@ -23,6 +24,8 @@ import Foundation
  *
  * Each shooting frame names the ball's middle (ballSourceX/Y), the middle of the shooting palm (palmSourceX/Y) and the
  * hand in front of the ball (ballForegroundRect01), in source pixels / fractions like the other frame tables.
+ * The heights (the fourth number) of the pictures more than 7% off the standing picture of their view were set to the
+ * standing scale on 2026-12-04 (round 4, see TripleShotCharacterVisualCatalog).
  *
  * Way back: game/SpriteSet (DIAGONAL_VIEWS, NEW_SHOT_FORM). To delete the pictures: this file, its two calls
  * (TripleShotCharacterVisualCatalog.find and TripleShotHandSockets.hands), the State.diagonal field and the files
@@ -43,11 +46,11 @@ enum BasketballDiagonalArt {
         front: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_nova_diag_front_idle, 124, 339, 199.1, 0.5, ball: [0.954, 0.529]),
             run: [
-                f(R.drawable.basket_nova_diag_front_run1, 224, 320, 188.2, 0.5, ball: [0.791, 0.376]),
-                f(R.drawable.basket_nova_diag_front_run2, 154, 326, 192, 0.5, ball: [0.671, 0.506])],
+                f(R.drawable.basket_nova_diag_front_run1, 224, 320, 175, 0.5, ball: [0.791, 0.376]),
+                f(R.drawable.basket_nova_diag_front_run2, 154, 326, 178.6, 0.5, ball: [0.671, 0.506])],
             shot: CharacterShotSprites(
-                low: f(R.drawable.basket_nova_diag_front_low, 166, 330, 194, 0.5, ball: [0.7584, 0.4652], foreground: ARectF(0.5964, 0.4152, 0.9277, 0.5364)),
-                mid: f(R.drawable.basket_nova_diag_front_low, 166, 330, 194, 0.5, ball: [0.7584, 0.4652], foreground: ARectF(0.5964, 0.4152, 0.9277, 0.5364)),
+                low: f(R.drawable.basket_nova_diag_front_low, 166, 330, 179.6, 0.5, ball: [0.7584, 0.4652], foreground: ARectF(0.5964, 0.4152, 0.9277, 0.5364)),
+                mid: f(R.drawable.basket_nova_diag_front_low, 166, 330, 179.6, 0.5, ball: [0.7584, 0.4652], foreground: ARectF(0.5964, 0.4152, 0.9277, 0.5364)),
                 set: f(R.drawable.basket_nova_diag_front_set, 112, 350, 205.9, 0.5, ball: [0.2289, 0.0594], palm: [0.2487, 0.1425], foreground: ARectF(0.125, 0.0629, 0.4732, 0.1486)),
                 release: f(R.drawable.basket_nova_diag_front_release, 138, 349, 205.2, 0.5, ball: [0.7853, 0.03]))),
         back: CharacterDiagonalPoses(
@@ -105,8 +108,8 @@ enum BasketballDiagonalArt {
         front: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_woman_dark_diag_front_idle, 134, 327, 192.2, 0.5, ball: [0.858, 0.541]),
             run: [
-                f(R.drawable.basket_woman_dark_diag_front_run1, 286, 314, 184.9, 0.5, ball: [0.816, 0.435]),
-                f(R.drawable.basket_woman_dark_diag_front_run2, 298, 312, 183.6, 0.5, ball: [0.728, 0.383])],
+                f(R.drawable.basket_woman_dark_diag_front_run1, 286, 314, 161.6, 0.5, ball: [0.816, 0.435]),
+                f(R.drawable.basket_woman_dark_diag_front_run2, 298, 312, 159.7, 0.5, ball: [0.728, 0.383])],
             shot: CharacterShotSprites(
                 low: f(R.drawable.basket_woman_dark_diag_front_low, 124, 306, 180, 0.5, ball: [0.7837, 0.4864], foreground: ARectF(0.6048, 0.4346, 0.9758, 0.5523)),
                 mid: f(R.drawable.basket_woman_dark_diag_front_low, 124, 306, 180, 0.5, ball: [0.7837, 0.4864], foreground: ARectF(0.6048, 0.4346, 0.9758, 0.5523)),
@@ -115,11 +118,11 @@ enum BasketballDiagonalArt {
         back: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_woman_dark_diag_back_idle, 136, 339, 199.6, 0.5, ball: [0.963, 0.526]),
             run: [
-                f(R.drawable.basket_woman_dark_diag_back_run1, 294, 321, 188.9, 0.5, ball: [0.735, 0.754]),
-                f(R.drawable.basket_woman_dark_diag_back_run2, 266, 334, 196.6, 0.5, ball: [0.714, 0.753])],
+                f(R.drawable.basket_woman_dark_diag_back_run1, 294, 321, 168.7, 0.5, ball: [0.735, 0.754]),
+                f(R.drawable.basket_woman_dark_diag_back_run2, 266, 334, 177, 0.5, ball: [0.714, 0.753])],
             shot: CharacterShotSprites(
-                low: f(R.drawable.basket_woman_dark_diag_back_low, 190, 312, 183.4, 0.5, ball: [0.8714, 0.4244], foreground: ARectF(0.7474, 0.3494, 1, 0.5032)),
-                mid: f(R.drawable.basket_woman_dark_diag_back_low, 190, 312, 183.4, 0.5, ball: [0.8714, 0.4244], foreground: ARectF(0.7474, 0.3494, 1, 0.5032)),
+                low: f(R.drawable.basket_woman_dark_diag_back_low, 190, 312, 171.2, 0.5, ball: [0.8714, 0.4244], foreground: ARectF(0.7474, 0.3494, 1, 0.5032)),
+                mid: f(R.drawable.basket_woman_dark_diag_back_low, 190, 312, 171.2, 0.5, ball: [0.8714, 0.4244], foreground: ARectF(0.7474, 0.3494, 1, 0.5032)),
                 set: f(R.drawable.basket_woman_dark_diag_back_set, 170, 336, 197.5, 0.5, ball: [0.8337, 0.07], palm: [0.8385, 0.1594], foreground: ARectF(0.6706, 0.0387, 0.9471, 0.1637)),
                 release: f(R.drawable.basket_woman_dark_diag_back_release, 162, 339, 199.2, 0.5, ball: [0.8765, 0.03]))))
         d["rooza"] = CharacterDiagonalSprites(
@@ -211,10 +214,10 @@ enum BasketballDiagonalArt {
                 f(R.drawable.basket_zephyr_diag_front_run1, 168, 325, 191, 0.5, ball: [0.964, 0.406]),
                 f(R.drawable.basket_zephyr_diag_front_run2, 186, 321, 189, 0.5, ball: [0.803, 0.415])],
             shot: CharacterShotSprites(
-                low: f(R.drawable.basket_zephyr_diag_front_low, 176, 329, 193.8, 0.5, ball: [0.6947, 0.5404], foreground: ARectF(0.5284, 0.462, 0.8693, 0.617)),
-                mid: f(R.drawable.basket_zephyr_diag_front_low, 176, 329, 193.8, 0.5, ball: [0.6947, 0.5404], foreground: ARectF(0.5284, 0.462, 0.8693, 0.617)),
+                low: f(R.drawable.basket_zephyr_diag_front_low, 176, 329, 175.2, 0.5, ball: [0.6947, 0.5404], foreground: ARectF(0.5284, 0.462, 0.8693, 0.617)),
+                mid: f(R.drawable.basket_zephyr_diag_front_low, 176, 329, 175.2, 0.5, ball: [0.6947, 0.5404], foreground: ARectF(0.5284, 0.462, 0.8693, 0.617)),
                 set: f(R.drawable.basket_zephyr_diag_front_set, 164, 390, 229.3, 0.5, ball: [0.6438, 0.0558], palm: [0.6144, 0.1304], foreground: ARectF(0.4939, 0.0462, 0.8049, 0.1359)),
-                release: f(R.drawable.basket_zephyr_diag_front_release, 144, 379, 222.9, 0.5, ball: [0.1831, 0.03])),
+                release: f(R.drawable.basket_zephyr_diag_front_release, 144, 379, 243.6, 0.5, ball: [0.1831, 0.03])),
             dribble: f(R.drawable.basket_zephyr_diag_front_dribble, 186, 334, 196.6, 0.5, ball: [0.965, 0.553])),
         back: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_zephyr_diag_back_idle, 130, 342, 201, 0.5, ball: [0.955, 0.586]),
@@ -225,8 +228,8 @@ enum BasketballDiagonalArt {
                 low: f(R.drawable.basket_zephyr_diag_back_low, 196, 306, 179.8, 0.5, ball: [0.8657, 0.4767], foreground: ARectF(0.7347, 0.3987, 1, 0.5621)),
                 mid: f(R.drawable.basket_zephyr_diag_back_low, 196, 306, 179.8, 0.5, ball: [0.8657, 0.4767], foreground: ARectF(0.7347, 0.3987, 1, 0.5621)),
                 set: f(R.drawable.basket_zephyr_diag_back_set, 166, 391, 229.8, 0.5, ball: [0.8418, 0.0617], palm: [0.8237, 0.1373], foreground: ARectF(0.6807, 0.0435, 0.9518, 0.1432)),
-                release: f(R.drawable.basket_zephyr_diag_back_release, 162, 351, 206.6, 0.5, ball: [0.8641, 0.03])),
-            dribble: f(R.drawable.basket_zephyr_diag_back_dribble, 204, 298, 175.5, 0.5, ball: [0.96, 0.5])))
+                release: f(R.drawable.basket_zephyr_diag_back_release, 162, 351, 219.4, 0.5, ball: [0.8641, 0.03])),
+            dribble: f(R.drawable.basket_zephyr_diag_back_dribble, 204, 298, 191.8, 0.5, ball: [0.96, 0.5])))
         d["kyra"] = CharacterDiagonalSprites(
         front: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_kyra_diag_front_idle, 156, 341, 200.8, 0.5, ball: [0.951, 0.544]),
@@ -237,8 +240,8 @@ enum BasketballDiagonalArt {
                 low: f(R.drawable.basket_kyra_diag_front_low, 184, 328, 193.1, 0.5, ball: [0.6577, 0.4857], foreground: ARectF(0.5054, 0.4543, 0.8152, 0.5671)),
                 mid: f(R.drawable.basket_kyra_diag_front_low, 184, 328, 193.1, 0.5, ball: [0.6577, 0.4857], foreground: ARectF(0.5054, 0.4543, 0.8152, 0.5671)),
                 set: f(R.drawable.basket_kyra_diag_front_set, 168, 389, 228.5, 0.5, ball: [0.6773, 0.0577], palm: [0.6566, 0.1337], foreground: ARectF(0.5357, 0.0591, 0.8393, 0.1388)),
-                release: f(R.drawable.basket_kyra_diag_front_release, 150, 383, 225.1, 0.5, ball: [0.3822, 0.03])),
-            dribble: f(R.drawable.basket_kyra_diag_front_dribble, 256, 297, 174.4, 0.5, ball: [0.962, 0.512])),
+                release: f(R.drawable.basket_kyra_diag_front_release, 150, 383, 238.5, 0.5, ball: [0.3822, 0.03])),
+            dribble: f(R.drawable.basket_kyra_diag_front_dribble, 256, 297, 158.3, 0.5, ball: [0.962, 0.512])),
         back: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_kyra_diag_back_idle, 150, 341, 200.4, 0.5, ball: [0.957, 0.532]),
             run: [
@@ -248,8 +251,8 @@ enum BasketballDiagonalArt {
                 low: f(R.drawable.basket_kyra_diag_back_low, 182, 317, 186.7, 0.5, ball: [0.8888, 0.4255], foreground: ARectF(0.7912, 0.3785, 0.989, 0.4858)),
                 mid: f(R.drawable.basket_kyra_diag_back_low, 182, 317, 186.7, 0.5, ball: [0.8888, 0.4255], foreground: ARectF(0.7912, 0.3785, 0.989, 0.4858)),
                 set: f(R.drawable.basket_kyra_diag_back_set, 142, 344, 202.5, 0.5, ball: [0.8372, 0.0392], palm: [0.8394, 0.1169], foreground: ARectF(0.6901, 0.0581, 0.9648, 0.1221)),
-                release: f(R.drawable.basket_kyra_diag_back_release, 160, 349, 205.5, 0.5, ball: [0.873, 0.03])),
-            dribble: f(R.drawable.basket_kyra_diag_back_dribble, 214, 278, 163.5, 0.5, ball: [0.961, 0.597])))
+                release: f(R.drawable.basket_kyra_diag_back_release, 160, 349, 222.5, 0.5, ball: [0.873, 0.03])),
+            dribble: f(R.drawable.basket_kyra_diag_back_dribble, 214, 278, 177.3, 0.5, ball: [0.961, 0.597])))
         d["kyra_original"] = CharacterDiagonalSprites(
         front: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_kyra_original_diag_front_idle, 142, 342, 201.4, 0.5, ball: [0.893, 0.53]),
@@ -267,20 +270,20 @@ enum BasketballDiagonalArt {
                 f(R.drawable.basket_kyra_original_diag_back_run1, 182, 333, 196.1, 0.5, ball: [0.789, 0.753]),
                 f(R.drawable.basket_kyra_original_diag_back_run2, 156, 334, 196.7, 0.5, ball: [0.893, 0.463])],
             shot: CharacterShotSprites(
-                low: f(R.drawable.basket_kyra_original_diag_back_low, 180, 306, 179.9, 0.5, ball: [0.8434, 0.4507], foreground: ARectF(0.7056, 0.3693, 0.9833, 0.5359)),
-                mid: f(R.drawable.basket_kyra_original_diag_back_low, 180, 306, 179.9, 0.5, ball: [0.8434, 0.4507], foreground: ARectF(0.7056, 0.3693, 0.9833, 0.5359)),
+                low: f(R.drawable.basket_kyra_original_diag_back_low, 180, 306, 166.7, 0.5, ball: [0.8434, 0.4507], foreground: ARectF(0.7056, 0.3693, 0.9833, 0.5359)),
+                mid: f(R.drawable.basket_kyra_original_diag_back_low, 180, 306, 166.7, 0.5, ball: [0.8434, 0.4507], foreground: ARectF(0.7056, 0.3693, 0.9833, 0.5359)),
                 set: f(R.drawable.basket_kyra_original_diag_back_set, 154, 347, 203.9, 0.5, ball: [0.7914, 0.056], palm: [0.8316, 0.1368], foreground: ARectF(0.6364, 0.0605, 0.9286, 0.1441)),
                 release: f(R.drawable.basket_kyra_original_diag_back_release, 146, 345, 202.7, 0.5, ball: [0.8486, 0.03]))))
         d["flare"] = CharacterDiagonalSprites(
         front: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_flare_diag_front_idle, 120, 328, 193, 0.5, ball: [0.92, 0.57]),
             run: [
-                f(R.drawable.basket_flare_diag_front_run1, 298, 279, 164.1, 0.5, ball: [0.759, 0.412]),
-                f(R.drawable.basket_flare_diag_front_run2, 284, 273, 160.8, 0.5, ball: [0.671, 0.392])],
+                f(R.drawable.basket_flare_diag_front_run1, 298, 279, 155.9, 0.5, ball: [0.759, 0.412]),
+                f(R.drawable.basket_flare_diag_front_run2, 284, 273, 152.8, 0.5, ball: [0.671, 0.392])],
             shot: CharacterShotSprites(
-                low: f(R.drawable.basket_flare_diag_front_low, 222, 293, 172.4, 0.5, ball: [0.585, 0.5081], foreground: ARectF(0.4685, 0.4334, 0.7072, 0.5904)),
-                mid: f(R.drawable.basket_flare_diag_front_low, 222, 293, 172.4, 0.5, ball: [0.585, 0.5081], foreground: ARectF(0.4685, 0.4334, 0.7072, 0.5904)),
-                set: f(R.drawable.basket_flare_diag_front_set, 172, 393, 231.1, 0.5, ball: [0.6827, 0.0615], palm: [0.6712, 0.1386], foreground: ARectF(0.5291, 0.0483, 0.8488, 0.1425)),
+                low: f(R.drawable.basket_flare_diag_front_low, 222, 293, 160.8, 0.5, ball: [0.585, 0.5081], foreground: ARectF(0.4685, 0.4334, 0.7072, 0.5904)),
+                mid: f(R.drawable.basket_flare_diag_front_low, 222, 293, 160.8, 0.5, ball: [0.585, 0.5081], foreground: ARectF(0.4685, 0.4334, 0.7072, 0.5904)),
+                set: f(R.drawable.basket_flare_diag_front_set, 172, 393, 212.8, 0.5, ball: [0.6827, 0.0615], palm: [0.6712, 0.1386], foreground: ARectF(0.5291, 0.0483, 0.8488, 0.1425)),
                 release: f(R.drawable.basket_flare_diag_front_release, 152, 385, 226.4, 0.5, ball: [0.1689, 0.03]))),
         back: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_flare_diag_back_idle, 174, 339, 199.4, 0.5, ball: [0.959, 0.571]),
@@ -288,8 +291,8 @@ enum BasketballDiagonalArt {
                 f(R.drawable.basket_flare_diag_back_run1, 198, 317, 186.7, 0.5, ball: [0.899, 0.373]),
                 f(R.drawable.basket_flare_diag_back_run2, 182, 320, 188.4, 0.5, ball: [0.943, 0.451])],
             shot: CharacterShotSprites(
-                low: f(R.drawable.basket_flare_diag_back_low, 224, 333, 196.1, 0.5, ball: [0.82, 0.4834], foreground: ARectF(0.6875, 0.3964, 0.9509, 0.5736)),
-                mid: f(R.drawable.basket_flare_diag_back_low, 224, 333, 196.1, 0.5, ball: [0.82, 0.4834], foreground: ARectF(0.6875, 0.3964, 0.9509, 0.5736)),
+                low: f(R.drawable.basket_flare_diag_back_low, 224, 333, 177.3, 0.5, ball: [0.82, 0.4834], foreground: ARectF(0.6875, 0.3964, 0.9509, 0.5736)),
+                mid: f(R.drawable.basket_flare_diag_back_low, 224, 333, 177.3, 0.5, ball: [0.82, 0.4834], foreground: ARectF(0.6875, 0.3964, 0.9509, 0.5736)),
                 set: f(R.drawable.basket_flare_diag_back_set, 192, 344, 202.5, 0.5, ball: [0.8714, 0.0547], palm: [0.861, 0.1373], foreground: ARectF(0.8021, 0.1017, 0.9583, 0.1424)),
                 release: f(R.drawable.basket_flare_diag_back_release, 212, 374, 219.9, 0.5, ball: [0.8745, 0.03]))))
         d["ace_23"] = CharacterDiagonalSprites(
@@ -342,8 +345,8 @@ enum BasketballDiagonalArt {
             shot: CharacterShotSprites(
                 low: f(R.drawable.basket_buddy_23_diag_front_low, 234, 340, 200, 0.5, ball: [0.6164, 0.6453], foreground: ARectF(0.4744, 0.5676, 0.765, 0.7441)),
                 mid: f(R.drawable.basket_buddy_23_diag_front_low, 234, 340, 200, 0.5, ball: [0.6164, 0.6453], foreground: ARectF(0.4744, 0.5676, 0.765, 0.7441)),
-                set: f(R.drawable.basket_buddy_23_diag_front_set, 200, 336, 197.4, 0.5, ball: [0.7722, 0.0945], palm: [0.7617, 0.1921], foreground: ARectF(0.67, 0.0744, 0.94, 0.1964)),
-                release: f(R.drawable.basket_buddy_23_diag_front_release, 214, 339, 199.3, 0.5, ball: [0.4283, 0.03]))),
+                set: f(R.drawable.basket_buddy_23_diag_front_set, 200, 336, 215.3, 0.5, ball: [0.7722, 0.0945], palm: [0.7617, 0.1921], foreground: ARectF(0.67, 0.0744, 0.94, 0.1964)),
+                release: f(R.drawable.basket_buddy_23_diag_front_release, 214, 339, 216.9, 0.5, ball: [0.4283, 0.03]))),
         back: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_buddy_23_diag_back_idle, 210, 340, 200, 0.5, ball: [0.82, 0.54]),
             run: [
@@ -362,8 +365,8 @@ enum BasketballDiagonalArt {
             shot: CharacterShotSprites(
                 low: f(R.drawable.basket_buddy_23_diag_front_left_low, 230, 340, 200.3, 0.5, ball: [0.3717, 0.6466], foreground: ARectF(0.2261, 0.5647, 0.5217, 0.7471)),
                 mid: f(R.drawable.basket_buddy_23_diag_front_left_low, 230, 340, 200.3, 0.5, ball: [0.3717, 0.6466], foreground: ARectF(0.2261, 0.5647, 0.5217, 0.7471)),
-                set: f(R.drawable.basket_buddy_23_diag_front_left_set, 198, 336, 197.5, 0.5, ball: [0.2203, 0.0955], palm: [0.2333, 0.1931], foreground: ARectF(0.0556, 0.0982, 0.3384, 0.1994)),
-                release: f(R.drawable.basket_buddy_23_diag_front_left_release, 210, 339, 199.4, 0.5, ball: [0.5555, 0.03]))),
+                set: f(R.drawable.basket_buddy_23_diag_front_left_set, 198, 336, 216.8, 0.5, ball: [0.2203, 0.0955], palm: [0.2333, 0.1931], foreground: ARectF(0.0556, 0.0982, 0.3384, 0.1994)),
+                release: f(R.drawable.basket_buddy_23_diag_front_left_release, 210, 339, 216.3, 0.5, ball: [0.5555, 0.03]))),
         backLeft: CharacterDiagonalPoses(
             idle: f(R.drawable.basket_buddy_23_diag_back_left_idle, 194, 341, 200.7, 0.5, ball: [0.79, 0.58]),
             run: [
@@ -402,13 +405,13 @@ enum BasketballDiagonalArt {
     private static let shotForm: [String: [CharacterSpriteFrame]] = {
         var d: [String: [CharacterSpriteFrame]] = [:]
         d["nova"] = [
-            f(R.drawable.basket_nova_form_front_set, 126, 345, 203.1, 0.5, ball: [0.3404, 0.0517], palm: [0.3357, 0.1336]),
-            f(R.drawable.basket_nova_form_side_set, 178, 361, 212.3, 0.5, ball: [0.8574, 0.0589], palm: [0.8332, 0.1393], foreground: ARectF(0.7472, 0.1053, 0.9213, 0.144)),
+            f(R.drawable.basket_nova_form_front_set, 126, 345, 260.3, 0.5, ball: [0.3404, 0.0517], palm: [0.3357, 0.1336]),
+            f(R.drawable.basket_nova_form_side_set, 178, 361, 238.3, 0.5, ball: [0.8574, 0.0589], palm: [0.8332, 0.1393], foreground: ARectF(0.7472, 0.1053, 0.9213, 0.144)),
             f(R.drawable.basket_nova_form_back_set, 88, 334, 196.6, 0.5, ball: [0.7339, 0.047], palm: [0.7361, 0.1293], foreground: ARectF(0.4773, 0.0599, 0.9545, 0.1347))]
         d["unicorn_32"] = [
             f(R.drawable.basket_unicorn_32_form_front_set, 272, 391, 230, 0.5, ball: [0.355, 0.1084], palm: [0.3241, 0.1913], foreground: ARectF(0.2757, 0.0614, 0.5037, 0.1969)),
             f(R.drawable.basket_unicorn_32_form_side_set, 200, 374, 220, 0.5, ball: [0.7744, 0.0955], palm: [0.7369, 0.1827], foreground: ARectF(0.65, 0.1364, 0.885, 0.1898)),
-            f(R.drawable.basket_unicorn_32_form_back_set, 218, 374, 220, 0.5, ball: [0.6309, 0.1027], palm: [0.6559, 0.191], foreground: ARectF(0.4633, 0.0882, 0.7661, 0.1952))]
+            f(R.drawable.basket_unicorn_32_form_back_set, 218, 374, 235, 0.5, ball: [0.6309, 0.1027], palm: [0.6559, 0.191], foreground: ARectF(0.4633, 0.0882, 0.7661, 0.1952))]
         d["woman_dark"] = [
             f(R.drawable.basket_woman_dark_form_front_set, 152, 384, 225.7, 0.5, ball: [0.3615, 0.0511], palm: [0.3357, 0.1253], foreground: ARectF(0.3092, 0.0312, 0.5263, 0.1302)),
             f(R.drawable.basket_woman_dark_form_side_set, 182, 383, 225, 0.5, ball: [0.755, 0.0542], palm: [0.7464, 0.1302], foreground: ARectF(0.6319, 0.0496, 0.9011, 0.1358)),
@@ -418,12 +421,12 @@ enum BasketballDiagonalArt {
             f(R.drawable.basket_rooza_form_side_set, 214, 353, 207.6, 0.5, ball: [0.6787, 0.0626], palm: [0.674, 0.1463], foreground: ARectF(0.5561, 0.0425, 0.785, 0.1501)),
             f(R.drawable.basket_rooza_form_back_set, 176, 360, 211.9, 0.5, ball: [0.6066, 0.0645], palm: [0.6577, 0.1437], foreground: ARectF(0.4602, 0.0472, 0.75, 0.1306))]
         d["coach_67"] = [
-            f(R.drawable.basket_coach_67_form_front_set, 186, 379, 223, 0.5, ball: [0.3772, 0.0633], palm: [0.3414, 0.141], foreground: ARectF(0.3763, 0.0396, 0.5269, 0.1478)),
+            f(R.drawable.basket_coach_67_form_front_set, 186, 379, 252.9, 0.5, ball: [0.3772, 0.0633], palm: [0.3414, 0.141], foreground: ARectF(0.3763, 0.0396, 0.5269, 0.1478)),
             f(R.drawable.basket_coach_67_form_side_set, 206, 350, 205.9, 0.5, ball: [0.833, 0.0741], palm: [0.8202, 0.1583], foreground: ARectF(0.7136, 0.06, 0.966, 0.1629)),
             f(R.drawable.basket_coach_67_form_back_set, 196, 374, 219.8, 0.5, ball: [0.6052, 0.0555], palm: [0.6496, 0.13], foreground: ARectF(0.4796, 0.0401, 0.6071, 0.1364))]
         d["zephyr"] = [
             f(R.drawable.basket_zephyr_form_front_set, 142, 366, 215.5, 0.5, ball: [0.396, 0.0465], palm: [0.3748, 0.1223], foreground: ARectF(0.3592, 0.0383, 0.5634, 0.1284)),
-            f(R.drawable.basket_zephyr_form_side_set, 130, 366, 215.4, 0.5, ball: [0.7915, 0.0449], palm: [0.7523, 0.1192], foreground: ARectF(0.6077, 0.0656, 0.8308, 0.1257)),
+            f(R.drawable.basket_zephyr_form_side_set, 130, 366, 230.1, 0.5, ball: [0.7915, 0.0449], palm: [0.7523, 0.1192], foreground: ARectF(0.6077, 0.0656, 0.8308, 0.1257)),
             f(R.drawable.basket_zephyr_form_back_set, 114, 373, 219.4, 0.5, ball: [0.5964, 0.0767], palm: [0.6806, 0.1579], foreground: ARectF(0.3333, 0.0509, 0.8509, 0.1635))]
         d["kyra"] = [
             f(R.drawable.basket_kyra_form_front_set, 202, 375, 220.5, 0.5, ball: [0.3874, 0.0601], palm: [0.3495, 0.1369], foreground: ARectF(0.3515, 0.032, 0.5198, 0.144)),
@@ -434,19 +437,19 @@ enum BasketballDiagonalArt {
             f(R.drawable.basket_kyra_original_form_side_set, 126, 349, 205.6, 0.5, ball: [0.7807, 0.0476], palm: [0.7464, 0.1261], foreground: ARectF(0.5952, 0.063, 0.8571, 0.1318)),
             f(R.drawable.basket_kyra_original_form_back_set, 176, 356, 209.5, 0.5, ball: [0.6212, 0.0465], palm: [0.6518, 0.1229], foreground: ARectF(0.5, 0.0478, 0.7386, 0.1292))]
         d["flare"] = [
-            f(R.drawable.basket_flare_form_front_set, 220, 361, 212.4, 0.5, ball: [0.3979, 0.0503], palm: [0.3592, 0.1249], foreground: ARectF(0.35, 0.0388, 0.5045, 0.133)),
+            f(R.drawable.basket_flare_form_front_set, 220, 361, 223.2, 0.5, ball: [0.3979, 0.0503], palm: [0.3592, 0.1249], foreground: ARectF(0.35, 0.0388, 0.5045, 0.133)),
             f(R.drawable.basket_flare_form_side_set, 212, 367, 215.8, 0.5, ball: [0.8825, 0.0563], palm: [0.8849, 0.1357], foreground: ARectF(0.7642, 0.0463, 0.9858, 0.1417)),
-            f(R.drawable.basket_flare_form_back_set, 182, 329, 193.4, 0.5, ball: [0.5959, 0.0506], palm: [0.6281, 0.1332], foreground: ARectF(0.478, 0.0395, 0.7198, 0.1398))]
+            f(R.drawable.basket_flare_form_back_set, 182, 329, 242, 0.5, ball: [0.5959, 0.0506], palm: [0.6281, 0.1332], foreground: ARectF(0.478, 0.0395, 0.7198, 0.1398))]
         d["ace_23"] = [
-            f(R.drawable.basket_ace_23_form_front_set, 202, 350, 206, 0.5, ball: [0.3648, 0.0921], palm: [0.3583, 0.1863]),
+            f(R.drawable.basket_ace_23_form_front_set, 202, 350, 231.6, 0.5, ball: [0.3648, 0.0921], palm: [0.3583, 0.1863]),
             f(R.drawable.basket_ace_23_form_side_set, 168, 408, 240, 0.5, ball: [0.6959, 0.0812], palm: [0.6505, 0.1608], foreground: ARectF(0.5536, 0.1201, 0.7679, 0.1667)),
-            f(R.drawable.basket_ace_23_form_back_set, 186, 346, 203.8, 0.5, ball: [0.6618, 0.0864], palm: [0.7042, 0.1762], foreground: ARectF(0.4946, 0.0607, 0.8172, 0.1821))]
+            f(R.drawable.basket_ace_23_form_back_set, 186, 346, 225.7, 0.5, ball: [0.6618, 0.0864], palm: [0.7042, 0.1762], foreground: ARectF(0.4946, 0.0607, 0.8172, 0.1821))]
         d["buddy_23"] = [
-            f(R.drawable.basket_buddy_23_form_front_set, 218, 416, 245, 0.5, ball: [0.3277, 0.0948], palm: [0.3132, 0.1749]),
+            f(R.drawable.basket_buddy_23_form_front_set, 218, 416, 267.7, 0.5, ball: [0.3277, 0.0948], palm: [0.3132, 0.1749]),
             f(R.drawable.basket_buddy_23_form_side_set, 258, 369, 216.9, 0.5, ball: [0.7998, 0.0823], palm: [0.7903, 0.17], foreground: ARectF(0.6744, 0.0786, 0.8837, 0.1734)),
-            f(R.drawable.basket_buddy_23_form_back_set, 200, 361, 212.6, 0.5, ball: [0.6902, 0.0714], palm: [0.7379, 0.1526], foreground: ARectF(0.55, 0.0554, 0.83, 0.1607))]
+            f(R.drawable.basket_buddy_23_form_back_set, 200, 361, 241.2, 0.5, ball: [0.6902, 0.0714], palm: [0.7379, 0.1526], foreground: ARectF(0.55, 0.0554, 0.83, 0.1607))]
         d["bob"] = [
-            f(R.drawable.basket_bob_form_front_set, 122, 312, 183.7, 0.5, ball: [0.3591, 0.066], palm: [0.3256, 0.1584], foreground: ARectF(0.2459, 0.0417, 0.5738, 0.1635)),
+            f(R.drawable.basket_bob_form_front_set, 122, 312, 215.2, 0.5, ball: [0.3591, 0.066], palm: [0.3256, 0.1584], foreground: ARectF(0.2459, 0.0417, 0.5738, 0.1635)),
             f(R.drawable.basket_bob_form_side_set, 138, 349, 205.5, 0.5, ball: [0.6932, 0.0608], palm: [0.662, 0.144], foreground: ARectF(0.5, 0.0516, 0.8116, 0.149)),
             f(R.drawable.basket_bob_form_back_set, 128, 306, 180.3, 0.5, ball: [0.6319, 0.0715], palm: [0.6604, 0.1659], foreground: ARectF(0.4375, 0.049, 0.8125, 0.1732))]
         return d
