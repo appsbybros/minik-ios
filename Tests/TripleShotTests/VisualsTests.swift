@@ -590,7 +590,7 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
 
     /// The iOS catalog is composed once; Android's `find()` re-composes six sets on every call. Re-running the
     /// Kotlin `find` expression with the public pieces must give the same sets.
-    func testPrecomputedCatalogEqualsThePerCallComposition() {
+    func testPrecomputedCatalogEqualsThePerCallComposition() throws {
         let hand: [String: CharacterSpriteSet] = [
             TripleShotCharacterVisualCatalog.womanDark.characterId: TripleShotCharacterVisualCatalog.womanDark,
             TripleShotCharacterVisualCatalog.miaEssenceSkies.characterId: TripleShotCharacterVisualCatalog.miaEssenceSkies,
@@ -615,18 +615,35 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
             guard let it = id, var expected = base, let found = found else { continue }
             // Android 6b21d6b: `find` also runs BasketballDiagonalArt.apply, which (with game/SpriteSet's switches on)
             // puts in the new shooting set pictures and the three-quarter views and leaves every other slot alone.
-            XCTAssertEqual("basket_\(it)_form_front_set", found.shotFront.set.resId, it)
-            XCTAssertEqual("basket_\(it)_form_side_set", found.shotSide.set.resId, it)
-            XCTAssertEqual("basket_\(it)_form_back_set", found.shotBack.set.resId, it)
-            XCTAssertNotNil(found.diagonals, it)
-            XCTAssertNil(expected.diagonals, it)
-            expected.shotFront.set = found.shotFront.set
-            expected.shotSide.set = found.shotSide.set
-            expected.shotBack.set = found.shotBack.set
-            expected.diagonals = found.diagonals
-            XCTAssertEqual(expected, found, it)
             // apply keeps the set it finished (Kotlin `finished`): a second call does not compose again.
-            XCTAssertEqual(found, BasketballDiagonalArt.apply(characterId: it, base: { nil }), it)
+            let beforeWings = try XCTUnwrap(BasketballDiagonalArt.apply(characterId: it, base: { nil }), it)
+            XCTAssertEqual("basket_\(it)_form_front_set", beforeWings.shotFront.set.resId, it)
+            XCTAssertEqual("basket_\(it)_form_side_set", beforeWings.shotSide.set.resId, it)
+            XCTAssertEqual("basket_\(it)_form_back_set", beforeWings.shotBack.set.resId, it)
+            XCTAssertNotNil(beforeWings.diagonals, it)
+            XCTAssertNil(expected.diagonals, it)
+            expected.shotFront.set = beforeWings.shotFront.set
+            expected.shotSide.set = beforeWings.shotSide.set
+            expected.shotBack.set = beforeWings.shotBack.set
+            expected.diagonals = beforeWings.diagonals
+            XCTAssertEqual(expected, beforeWings, it)
+            // Android b0a04a9 (c5ff414): `find` is BasketballSpreadWings.apply(it, BasketballDiagonalArt.apply(it) { ... }).
+            // With SpriteSet.SPREAD_WINGS_IN_AIR on, only Gaya ("kyra") and Comet ("zephyr") change: their airborne
+            // pictures, the shooting form's set pictures among them, are the spread-wing copies; every other set is the
+            // one BasketballDiagonalArt.apply gave.
+            XCTAssertEqual(found, BasketballSpreadWings.apply(characterId: it, set: beforeWings), it)
+            if it == "kyra" || it == "zephyr" {
+                XCTAssertNotEqual(found, beforeWings, it)
+                XCTAssertEqual("basket_\(it)_wings_set_front", found.shotFront.set.resId, it)
+                XCTAssertEqual("basket_\(it)_wings_set_side", found.shotSide.set.resId, it)
+                XCTAssertEqual("basket_\(it)_wings_set_back", found.shotBack.set.resId, it)
+                XCTAssertEqual(beforeWings.idleFront, found.idleFront, it)
+                XCTAssertEqual(beforeWings.steal, found.steal, it)
+                XCTAssertEqual(beforeWings.locomotion, found.locomotion, it)
+                XCTAssertEqual(beforeWings.winner, found.winner, it)
+            } else {
+                XCTAssertEqual(found, beforeWings, it)
+            }
         }
         XCTAssertNil(BasketballDiagonalArt.apply(characterId: "mia_angel", base: { nil }))
     }

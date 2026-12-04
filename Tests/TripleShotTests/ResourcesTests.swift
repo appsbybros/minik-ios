@@ -478,7 +478,9 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("drawable-sizes.json"))
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: [String: Any]])
         // Android 6b21d6b: + 309 player pictures (208 three-quarter, 36 shooting-form and 65 drawn left-side pictures).
-        XCTAssertEqual(json.count, 1038)
+        // Android b0a04a9: + 29 spread-wing pictures of Gaya and Comet (basket_*_wings_*, view/BasketballSpreadWings;
+        // Comet's redrawn pictures replace files of the same names).
+        XCTAssertEqual(json.count, 1067)
         XCTAssertEqual(AResources.drawables.count, json.count)
         for (name, entry) in json {
             let size = AResources.drawablePixelSize(name)
