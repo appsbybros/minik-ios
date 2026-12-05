@@ -1,7 +1,18 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android b0a04a9), LINES 4455-6930 at b0a04a9 (4390-6792 at 6b21d6b,
-// 4267-6568 at fea74ed, 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by statement (spec 12-team2).
+// Port of view/TripleShotTeamCourtView.kt (Android 111205e), LINES 4500-7038 at 111205e (4455-6930 at b0a04a9,
+// 4390-6792 at 6b21d6b, 4267-6568 at fea74ed, 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by statement
+// (spec 12-team2).
+// 111205e (see part 1's header): 982b3c9 real-basketball spacing for both teams after each player's own move
+// (keepTeamSpacing: attackers keep TeamSpacing.GAP_M, every defender but the handler's own guard stays outside
+// TeamSpacing.HANDLER_ROOM_M) and help defenders sag toward the paint and the ball in floor metres
+// (TeamSpacing.offBallDefenderSpot in updateAiDefender); cf2dcd8 / a864c05 the screener runs to
+// TeamOffBallRules.screenSpot beside the guard, flat out while farther than SCREEN_SPRINT_FROM_M, has
+// screenReachMs for the run, and the screen is set when screenTouches (floor metres) instead of the screen ellipse;
+// the "screen start" / "screen gaveUp" TRIPLE_OFFBALL logs (ALog, DEBUG builds only); a268ead one screen at a time
+// per team (decideOffBallMove's canScreen is TeamOffBallRules.mayScreen, the later of two screeners yields by
+// keepsScreen, screenOverAt is stamped when the screen is set, giveBall clears every screen at a change of possession
+// and the catcher's own). The debug position tags SCREEN / SCREEN_OUT belong to offBallPlanTag (not ported).
 // b0a04a9: a computer reach against the person's team takes the ball by the level's share
 // (StealOdds.computerReachChance, c8a39a6); players without the ball keep TeamSpacing.GAP_M from their teammates round
 // the basket (spacedFromTeammates for the spacing target, the pop after a screen, the drift, the outside spots and the
@@ -194,7 +205,11 @@ extension TripleShotTeamCourtView {
         let helperId: String? =
             activeDefenseScheme == .MAN_TO_MAN ? chooseHelpDefender(assignments: assignments, handler: handler, now: now)
             : nil
+        // Kotlin `debugHelperId = helperId`: the debug-only spacing tag, not ported (see the header).
 
+        let handlersGuardId: String? = (handler?.hasBall == true ? handler : nil).flatMap { h in
+            activeDefenseScheme == .ZONE ? zoneOnBallDefenderId(handler: h) : primaryDefenderFor(offense: h)?.id
+        }
         for actor in actors {
             if possession != liveOffense { return }
             if actor.controlled || actor.hasBall { continue }
@@ -205,6 +220,43 @@ extension TripleShotTeamCourtView {
                 guard let assigned = assignments[actor.id] else { continue }
                 updateAiDefender(defender: actor, assigned: assigned, handler: handler, helping: helperId == actor.id,
                                  now: now)
+            }
+            if let handler = handler, handler.hasBall {
+                keepTeamSpacing(actor: actor, handler: handler, handlersGuardId: handlersGuardId, now: now)
+            }
+        }
+    }
+
+    /**
+     * Real-basketball spacing after each player's own move (lead 2026-12-04; the store pictures had another player within
+     * 2.5-3 m of the action in 67 of 75 steal moments). An attacker without the ball who is not screening, cutting or
+     * posting up keeps TeamSpacing.GAP_M from the handler and his teammates (sliding round the basket to a corner, wing,
+     * the top or the short corner); every defender but the handler's own guard stays outside TeamSpacing.HANDLER_ROOM_M
+     * of the handler, so help defence sags toward the paint without crowding the ball. Both teams.
+     */
+    func keepTeamSpacing(actor: Actor, handler: Actor, handlersGuardId: String?, now: Int64) {
+        if !TeamSpacing.ENABLED || actor.controlled || actor.hasBall || actor.shot != nil { return }
+        if actor.team == handler.team {
+            if actor.screenTargetId != nil || actor.cutUntil > now || actor.id == alleyRunId { return }
+            let plan = livePlan(actor: actor, now: now)
+            if plan?.move == TeamOffBallRules.Move.POST_UP { return }
+            if let plan = plan, plan.move == TeamOffBallRules.Move.V_CUT && (plan.phase == 0 || plan.reverse) { return }
+            let spot = spacedFromTeammates(actor: actor, target: APointF(actor.targetX, actor.targetY))
+            if spot.x != actor.targetX || spot.y != actor.targetY {
+                moveAiToward(actor: actor, tx: spot.x, ty: spot.y, speedScale: actor.travelScale)
+            }
+        } else {
+            if actor.id == handlersGuardId { return }
+            let hoop = attackingHoop(team: handler.team)
+            let (x, z) = TeamSpacing.outsideHandlerRoom(
+                TeamCourtMetres.metresX(actor.targetX), TeamCourtMetres.metresZ(actor.targetY),
+                TeamCourtMetres.metresX(handler.x), TeamCourtMetres.metresZ(handler.y),
+                TeamCourtMetres.metresX(hoop.footX), TeamCourtMetres.metresZ(hoop.footY)
+            )
+            let sx = TeamCourtMetres.sourceX(x)
+            let sy = TeamCourtMetres.sourceY(z)
+            if sx != actor.targetX || sy != actor.targetY {
+                moveAiToward(actor: actor, tx: sx, ty: sy, speedScale: actor.travelScale)
             }
         }
     }
@@ -427,17 +479,19 @@ extension TripleShotTeamCourtView {
             }
         }
 
-        let hoopDx = protectedHoop.footX - assigned.x
-        let hoopDy = protectedHoop.footY - assigned.y
-        let hoopLen = ksqrt(hoopDx * hoopDx + hoopDy * hoopDy).coerceAtLeast(1)
         let shooterThreat: Float =
             max(assigned.profile.ratings.midRange, assigned.profile.ratings.threePoint).toFloat() / 100
-        // Off-ball denial distance also lives in screen dp. Source-space gaps expand with camera zoom
-        // and were pushing defenders so far away that they disappeared from the active half court.
-        let gapDp: Float = (70 - shooterThreat * 16).coerceIn(50, 70)
-        let gapSource = dp(v: gapDp) / transform().scaleX.coerceAtLeast(0.001)
-        var targetX = assigned.x + hoopDx / hoopLen * gapSource
-        var targetY = assigned.y + hoopDy / hoopLen * gapSource
+        // Off the ball the defender sags toward the paint and the ball, in floor metres, more against a poor shooter
+        // (TeamSpacing.offBallDefenderSpot, lead 2026-12-04; the old screen-dp denial stood 0.9 m off the man).
+        let ballSource: Actor = (handler?.hasBall == true ? handler : nil) ?? assigned
+        let shooter01: Float = ((shooterThreat - 0.6) / 0.35).coerceIn(0, 1)
+        let (sagX, sagZ) = TeamSpacing.offBallDefenderSpot(
+            TeamCourtMetres.metresX(assigned.x), TeamCourtMetres.metresZ(assigned.y),
+            TeamCourtMetres.metresX(protectedHoop.footX), TeamCourtMetres.metresZ(protectedHoop.footY),
+            TeamCourtMetres.metresX(ballSource.x), TeamCourtMetres.metresZ(ballSource.y), shooter01
+        )
+        var targetX = TeamCourtMetres.sourceX(sagX)
+        var targetY = TeamCourtMetres.sourceY(sagZ)
 
         // One helper only. The helper still keeps a foot in its own matchup so an ordinary drive does
         // not collapse all three defenders into the same pixel.
@@ -636,9 +690,21 @@ extension TripleShotTeamCourtView {
         // A screen decided off the ball (TeamOffBallRules) that could not be set in time is given up.
         if let p = offBallPlans[actor.id] {
             if p.move == TeamOffBallRules.Move.SCREEN && p.phase == 0 && now >= p.until && actor.screenTargetId != nil {
+                let target = actors.first(where: { $0.id == actor.screenTargetId })
+                let toTargetM: String = target.map { fmt2(value: floorDistance(a: actor, b: $0)) } ?? "null"
+                let targetHasBall: String = target.map { String($0.hasBall) } ?? "null"
+                ALog.i("TRIPLE_OFFBALL", "screen gaveUp actor=\(actor.id) team=\(actor.team.name) " +
+                    "toTargetM=\(toTargetM) targetHasBall=\(targetHasBall)")
                 actor.screenTargetId = nil
                 actor.screenPlantedAt = 0
             }
+        }
+        // One screen at a time (TeamOffBallRules.keepsScreen): two on the way at once (after a pass, a restored game),
+        // the later one stops and decides another move on the next frame.
+        if actor.screenTargetId != nil &&
+            !TeamOffBallRules.keepsScreen(me: mateScreen(a: actor), mates: mateScreens(actor: actor), now: now) {
+            yieldScreen(actor: actor, reason: "mate")
+            return
         }
         if let screenTargetId = actor.screenTargetId {
             let foundTarget = actors.first(where: { $0.id == screenTargetId })
@@ -647,20 +713,27 @@ extension TripleShotTeamCourtView {
             } else if let target = foundTarget {
                 let defender = actors.filter({ $0.team != target.team }).kMinBy { floorDistance(a: target, b: $0) }
                 if let defender = defender {
-                    let tx = (target.x + defender.x) * 0.5
-                    let ty = (target.y + defender.y) * 0.5
-                    moveAiToward(actor: actor, tx: tx, ty: ty, speedScale: 0.78)
-                    let a = viewPoint(actor: actor); let d = viewPoint(actor: defender)
-                    let contactX = dp(v: collisionHalfWidthDp(actor: actor) + collisionHalfWidthDp(actor: defender))
-                    let contactY = dp(v: collisionHalfDepthDp(actor: actor) + collisionHalfDepthDp(actor: defender))
-                    let bodyGap = kpow(abs(a.x - d.x) / contactX, 4) + kpow(abs(a.y - d.y) / contactY, 4)
-                    if bodyGap <= 1.55 {
+                    // Shoulder to shoulder beside the guard, on the screener's side (TeamOffBallRules.screenSpot); from
+                    // far away (real spacing) the screener hurries.
+                    let (spotX, spotZ) = TeamOffBallRules.screenSpot(
+                        TeamCourtMetres.metresX(defender.x), TeamCourtMetres.metresZ(defender.y),
+                        TeamCourtMetres.metresX(target.x), TeamCourtMetres.metresZ(target.y),
+                        TeamCourtMetres.metresX(actor.x), TeamCourtMetres.metresZ(actor.y)
+                    )
+                    let tx = TeamCourtMetres.sourceX(spotX)
+                    let ty = TeamCourtMetres.sourceY(spotZ)
+                    let far = TeamCourtMetres.distance(tx - actor.x, ty - actor.y) > TeamOffBallRules.SCREEN_SPRINT_FROM_M
+                    moveAiToward(actor: actor, tx: tx, ty: ty, speedScale: far ? 1 : 0.78)
+                    // Set when the screener's body touches the guard's, judged on the floor in metres (the old test
+                    // was an ellipse on the screen, which a screener beside the guard in depth never met).
+                    if TeamOffBallRules.screenTouches(floorDistance(a: actor, b: defender)) {
                         if actor.screenPlantedAt == 0 { actor.screenPlantedAt = now }
                         actor.travelScale = 0
                         actor.motion = TripleShotPlayerRenderer.Motion.IDLE
                         if now - actor.screenPlantedAt < 180 { return }
                         // A planted screen is brief physical obstruction, not a moving stun.
-                        actor.screenHoldUntil = now + 650
+                        actor.screenHoldUntil = now + TeamOffBallRules.SCREEN_HOLD_MS
+                        actor.screenOverAt = TeamOffBallRules.screenOverAt(now)
                         actor.screenPlantedAt = 0
                         let success = random.nextFloat() < BasketballMoves.screenChance(defense: defender.profile.ratings.defense)
                         if success { defender.screenedUntil = now + 1100 + random.nextInt(501).toLong() }
@@ -958,8 +1031,9 @@ extension TripleShotTeamCourtView {
         let mates = actors.filter { $0.team == actor.team && $0.id != actor.id }
         let handlerGuard = primaryDefenderFor(offense: handler) ?? nearestDefender(actor: handler, maxSource: 1000)
         let pressured = handlerGuard.map { floorDistance(a: handler, b: $0) < TeamOffBallRules.PRESSURED_M } == true
-        let screenComing = mates.contains(where: { $0.screenTargetId == handler.id })
-        let canScreen = now >= actor.screenCooldownUntil && !screenComing
+        // One screen at a time per team (owner 2026-12-04): not while a teammate is on his way to one or still in one.
+        let canScreen = TeamOffBallRules.mayScreen(now: now, ownCooldownUntil: actor.screenCooldownUntil,
+                                                   mates: mateScreens(actor: actor))
         // In 3x3 the two players without the ball never both drift, nor both go into the post.
         // (Kotlin `mutableSetOf`: insertion order kept for the log.)
         var excludedOrder: [TeamOffBallRules.Move] = []
@@ -982,10 +1056,13 @@ extension TripleShotTeamCourtView {
         var spot: TeamOffBallRules.Spot? = nil
         switch move {
         case .SCREEN:
-            actor.screenTargetId = handler.id
+            startScreenRun(actor: actor, targetId: handler.id, now: now)
             actor.actionLockUntil = now + 950
-            plan = OffBallPlan(move: move, possessionAt: possessionStartedAt, until: now + TeamOffBallRules.SCREEN_REACH_MS,
+            plan = OffBallPlan(move: move, possessionAt: possessionStartedAt,
+                               until: now + TeamOffBallRules.screenReachMs(floorDistance(a: actor, b: handler)),
                                x: actor.x, y: actor.y)
+            ALog.i("TRIPLE_OFFBALL", "screen start actor=\(actor.id) team=\(actor.team.name) " +
+                "toHandlerM=\(fmt2(value: floorDistance(a: actor, b: handler)))")
         case .DRIFT:
             // Sideways from the usual spacing spot, away from the nearest teammate.
             let base = offBallSpacingTarget(actor: actor, handler: handler)
@@ -1686,6 +1763,8 @@ extension TripleShotTeamCourtView {
         if previousTeam != actor.team || fromRebound {
             offBallPlans.removeAll()
             catchMoves.removeAll()
+            // Screens of the last possession end with it (a stale one restarted at the next and made a second screener).
+            for it in actors { it.screenTargetId = nil; it.screenPlantedAt = 0; it.screenOverAt = 0 }
         } else if let plan = plan, plan.possessionAt == possessionStartedAt {
             catchMoves[actor.id] = CatchMove(move: plan.move, at: now)
         }
@@ -1693,6 +1772,9 @@ extension TripleShotTeamCourtView {
         if actor.team != .HUMAN || actor.controlled || fromRebound { giveAndGoSince = 0 }
         for it in actors { it.hasBall = false }
         actor.hasBall = true
+        // A screener who catches the ball screens nobody (his old target stayed and he ran a screen after his pass).
+        actor.screenTargetId = nil
+        actor.screenPlantedAt = 0
         dribbleHold.ballCaught()
         actor.motion = TripleShotPlayerRenderer.Motion.DRIBBLE
         actor.facing = facingTowardAttackingHoop(actor: actor)

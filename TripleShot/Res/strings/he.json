@@ -1,7 +1,7 @@
 {
  "language": "he",
  "source": "values",
- "commit": "b0a04a9",
+ "commit": "111205e",
  "strings": {
   "app_name": "קולעים ולומדים",
   "daily_court_journey": "אתגר יומי",
@@ -523,6 +523,7 @@
   "minik_swish_team_role_wing": "כנף / גארד שני",
   "minik_swish_team_score_format": "אנחנו %1$d • %2$d הם",
   "minik_swish_team_screen_set": "חסימה בדרך — נסו להשתמש בה",
+  "minik_swish_team_screen_wait": "כבר יש חסימה — אפשר לבקש עוד אחת בעוד רגע",
   "minik_swish_team_shot_hint": "החזיקו כדי לעלות לזריקה • שחררו כדי לזרוק",
   "minik_swish_team_size_title": "כמה על כמה?",
   "minik_swish_team_slot_opponent": "מהיריבים %1$d",

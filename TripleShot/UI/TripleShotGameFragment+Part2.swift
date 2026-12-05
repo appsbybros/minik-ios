@@ -1,16 +1,19 @@
 import Foundation
 
-// Port of ui/TripleShotGameFragment.kt (Android b0a04a9), lines 1974-4281 (1960-4171 at 6b21d6b, 1960-4170 at fea74ed,
-// 1953-4142 at 2ba5512 / 8720cf8): part 2 of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
+// Port of ui/TripleShotGameFragment.kt (Android 111205e), lines 1978-4286 (1974-4281 at b0a04a9, 1960-4171 at 6b21d6b,
+// 1960-4170 at fea74ed, 1953-4142 at 2ba5512 / 8720cf8): part 2 of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
 // order kept. 6b21d6b (cbbbcf9): every player's and bot's name put into a sentence or a score line is isolated
 // (model/PlayerNameText): `currentBotDisplayName`, the bot's live name, the result lines, the Live HORSE turn line,
 // the live ranking and the opponents' score lines.
 // fea74ed (fa940d5, fea74ed): `afterNetSettles` runs the answer review of a made basket once the net has finished
 // moving (TripleShotCourtView.netSettleRemainingMs, game/NetReaction): the local HORSE resolution (the made-basket
 // celebration now starts at once) and the bot match's bot shot wait for it, like part 1's own shot and Live HORSE.
+// 111205e (9b10934): the bot match's name-and-score cell (`updateHud`) is ui/ScoreCell: the name (isolated by
+// model/ScoreCellText, no longer here) and the score share a line only when both fit the cell at HUD_TEXT_SP,
+// otherwise the score gets a line of its own, so a long name never has the score among its words.
 //
 // - Only methods, the nested `TutorialStep` enum (Kotlin L62-68) and `LiveTurnEvent` enum (L75-87), the nested
-//   `TutorialFit` class (L2894 at b0a04a9, assigned to this part) and the companion object live here. Every stored property of
+//   `TutorialFit` class (L2898 at 111205e, assigned to this part) and the companion object live here. Every stored property of
 //   the Kotlin class is declared by part 1 (TripleShotGameFragment.swift).
 //   Kotlin `private` members are internal (split class). Companion constants are `static let` members, read as
 //   `TripleShotGameFragment.NAME` from instance code.
@@ -83,7 +86,7 @@ extension TripleShotGameFragment {
         }
     }
 
-    /// Kotlin `private class TutorialFit(val natural: Int, val minimum: Int)` (L2801).
+    /// Kotlin `private class TutorialFit(val natural: Int, val minimum: Int)` (L2898 at 111205e).
     final class TutorialFit {
         let natural: Int
         let minimum: Int
@@ -825,7 +828,7 @@ extension TripleShotGameFragment {
         courtView.setAnswerSpotBand(top - offset, bottom - offset, framePlayers)
     }
 
-    // Kotlin L2676-2681: `controlsWindowAtStart`, `tutorialAfterControls`, `controlsWindowShowing` and
+    // Kotlin L2680-2685 (at 111205e): `controlsWindowAtStart`, `tutorialAfterControls`, `controlsWindowShowing` and
     // `clockHeldForControls` are stored properties, declared in part 1.
 
     /**
@@ -1688,14 +1691,16 @@ extension TripleShotGameFragment {
         // The whole bot name (owner, 2026-12-02): a long one wraps to a second line of the bar, never "Mia Ess…".
         let botScoreLine: String
         if config.isBotMatch {
+            // The score on a line of its own when the name and score do not fit on one (screenshots 2026-12-04:
+            // Hebrew showed "Mia Essence / 0 Skies"); the name is isolated ([ScoreCell]).
             let botName: String
-            // `botState?.name?.takeIf { it.isNotBlank() }?.let { PlayerNameText.isolate(it) } ?: currentBotDisplayName()`
+            // `botState?.name?.takeIf { it.isNotBlank() } ?: currentBotDisplayName()`
             if let botState {
-                botName = !botState.name.kotlinIsBlank ? PlayerNameText.isolate(name: botState.name) : currentBotDisplayName()
+                botName = !botState.name.kotlinIsBlank ? botState.name : currentBotDisplayName()
             } else {
                 botName = currentBotDisplayName()
             }
-            botScoreLine = "\(botName) \(botState?.score ?? 0)"
+            botScoreLine = ScoreCell.text(botScoreText, botName, "\(botState?.score ?? 0)", sp: TripleShotGameFragment.HUD_TEXT_SP)
         } else {
             botScoreLine = ""
         }
@@ -2307,7 +2312,7 @@ extension TripleShotGameFragment {
             .roundToInt()
     }
 
-    /// Body of `override fun onDestroyView()` (Kotlin L3763); part 1 declares the `override` stub.
+    /// Body of `override fun onDestroyView()` (Kotlin L4135 at 111205e); part 1 declares the `override` stub.
     func onDestroyView_impl() {
         handler.removeCallbacksAndMessages(nil)
 
@@ -2334,7 +2339,7 @@ extension TripleShotGameFragment {
         super.onDestroyView()
     }
 
-    // MARK: - companion object (Kotlin L3788-3885)
+    // MARK: - companion object (Kotlin L4161-4285 at 111205e)
 
     static let STATION_TAP_SLOP_DP = 18
     static let HORSE_MOVE_TAP_SLOP_DP = 10

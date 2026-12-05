@@ -618,6 +618,16 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(challenge.botScoreText.text, "\u{2068}Gaya\u{2069} 0")
         XCTAssertEqual(challenge.ballsText.visibility, AView.GONE)
 
+        // Android 111205e (9b10934, ui/ScoreCell): a cell too narrow for "name score" at HUD_TEXT_SP puts the score on a
+        // line of its own, never among the name's words.
+        let narrow = makeAttachedFragment(makeConfig(botMatch: true, botCharacterId: TripleShotCharacterRoster.ID_KYRA))
+        installHud(narrow)
+        narrow.botScoreText.measure(AMeasureSpec.makeMeasureSpec(20, AMeasureSpec.EXACTLY),
+                                    AMeasureSpec.makeMeasureSpec(0, AMeasureSpec.UNSPECIFIED))
+        narrow.botScoreText.layout(0, 0, narrow.botScoreText.measuredWidth, narrow.botScoreText.measuredHeight)
+        narrow.updateHud()
+        XCTAssertEqual(narrow.botScoreText.text, "\u{2068}Gaya\u{2069}\n0")
+
         let quirk = makeAttachedFragment(makeConfig(gameType: .HORSE, limitMode: .BALLS_ONLY, ballLimit: Int(Int32.max)))
         installHud(quirk)
         quirk.updateHud()

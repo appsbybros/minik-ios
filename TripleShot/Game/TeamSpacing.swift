@@ -1,7 +1,8 @@
 import Foundation
 
-// Port of game/TeamSpacing.kt (Android b0a04a9; new in 7bcead3, 66bd3b9: crowded spots slide round the basket, 1fd5ccf:
-// only that ring rule is left), statement by statement (Kotlin lines 1-96).
+// Port of game/TeamSpacing.kt (Android 111205e; new in 7bcead3, 66bd3b9: crowded spots slide round the basket, 1fd5ccf:
+// only that ring rule is left; 982b3c9: GAP_M 4.6, HANDLER_ROOM_M, the sag of help defence (offBallDefenderSpot) and
+// outsideHandlerRoom), statement by statement (Kotlin lines 1-162).
 // - Kotlin `object TeamSpacing` -> an enum with static members (`const val` -> `static let`). Every function has the
 //   labelled form (the Kotlin parameter names) and the positional form, with the Kotlin defaults (`gapM = GAP_M`).
 //   `FloatArray` is `[Float]`; a Kotlin `Pair<Float, Float>` result is a `(first: Float, second: Float)` tuple (as
@@ -27,8 +28,76 @@ enum TeamSpacing {
     /** One-line switch: false leaves every off-ball spot where the off-ball rules put it. */
     static let ENABLED: Bool = true
 
-    /** Room a player without the ball keeps from a teammate or his ball handler (floor metres). */
-    static let GAP_M: Float = 3.5
+    /**
+     * Room a player without the ball keeps from a teammate or his ball handler (floor metres). Lead 2026-12-04 (store
+     * pictures: 67 of 75 steal moments had another player within 2.5-3 m): real-basketball spacing, off-ball attackers
+     * about 4.5-5 m from the handler and from each other (corners, wings, top, the short corner).
+     */
+    static let GAP_M: Float = 4.6
+
+    /**
+     * Only the ball handler's own guard (and a screener while he screens) comes this close to the handler; help
+     * defenders sag toward the paint but stop at this circle (floor metres).
+     */
+    static let HANDLER_ROOM_M: Float = 2.0
+
+    /** An off-ball defender sags this far off his man against a poor shooter, and this little against a sharpshooter. */
+    static let SAG_MAX_M: Float = 2.0
+    static let SAG_MIN_M: Float = 1.2
+    /** The sag points this much toward the ball and the rest toward the basket ("ball-you-man"). */
+    static let SAG_TOWARD_BALL: Float = 0.35
+
+    /**
+     * Where a defender guarding a man without the ball stands (lead 2026-12-04: help defenders sag toward the paint):
+     * off his man at ([manX], [manZ]), [SAG_MIN_M]..[SAG_MAX_M] by the man's shooting ([shooter01], 0..1, best of
+     * mid-range and three), toward a point between the basket ([hoopX], [hoopZ]) and the ball ([ballX], [ballZ]).
+     * The old denial stood 0.9 m off the man, so every pair stood on top of each other in the pictures. (x, z).
+     */
+    static func offBallDefenderSpot(
+        manX: Float, manZ: Float, hoopX: Float, hoopZ: Float, ballX: Float, ballZ: Float, shooter01: Float
+    ) -> (first: Float, second: Float) {
+        func unit(_ x: Float, _ z: Float) -> (first: Float, second: Float) {
+            let l = khypot(x, z)
+            return l < 0.001 ? (first: 0, second: 0) : (first: x / l, second: z / l)
+        }
+        let (hx, hz) = unit(hoopX - manX, hoopZ - manZ)
+        let (bx, bz) = unit(ballX - manX, ballZ - manZ)
+        let mixX: Float = hx * (1 - SAG_TOWARD_BALL) + bx * SAG_TOWARD_BALL
+        let mixZ: Float = hz * (1 - SAG_TOWARD_BALL) + bz * SAG_TOWARD_BALL
+        var (dx, dz) = unit(mixX, mixZ)
+        if dx == 0 && dz == 0 { dx = hx; dz = hz }
+        let sag: Float = SAG_MAX_M - (SAG_MAX_M - SAG_MIN_M) * shooter01.coerceIn(0, 1)
+        return (first: manX + dx * sag, second: manZ + dz * sag)
+    }
+
+    /**
+     * Where a defender other than the handler's guard goes instead of ([targetX], [targetZ]): outside [roomM] of the
+     * ball handler at ([handlerX], [handlerZ]). A spot inside is moved out along the line from the handler; a spot
+     * right on the handler goes toward ([awayX], [awayZ]) (for example the basket, where help defence sags). (x, z).
+     */
+    static func outsideHandlerRoom(
+        targetX: Float,
+        targetZ: Float,
+        handlerX: Float,
+        handlerZ: Float,
+        awayX: Float,
+        awayZ: Float,
+        roomM: Float = TeamSpacing.HANDLER_ROOM_M
+    ) -> (first: Float, second: Float) {
+        var dx: Float = targetX - handlerX
+        var dz: Float = targetZ - handlerZ
+        var d = khypot(dx, dz)
+        if d >= roomM { return (first: targetX, second: targetZ) }
+        if d < 0.05 {
+            dx = awayX - handlerX
+            dz = awayZ - handlerZ
+            d = khypot(dx, dz)
+            if d < 0.001 {
+                dx = 0; dz = 1; d = 1
+            }
+        }
+        return (first: handlerX + dx / d * roomM, second: handlerZ + dz / d * roomM)
+    }
 
     /** Steps (degrees) and the largest turn when a crowded spot slides along its ring round the basket. */
     static let TURN_STEP_DEG: Float = 10
@@ -117,5 +186,16 @@ enum TeamSpacing {
     }
     static func crowded(_ x: Float, _ z: Float, _ othersXZ: [Float], _ gapM: Float = TeamSpacing.GAP_M) -> Bool {
         return crowded(x: x, z: z, othersXZ: othersXZ, gapM: gapM)
+    }
+    static func offBallDefenderSpot(_ manX: Float, _ manZ: Float, _ hoopX: Float, _ hoopZ: Float, _ ballX: Float,
+                                    _ ballZ: Float, _ shooter01: Float) -> (first: Float, second: Float) {
+        return offBallDefenderSpot(manX: manX, manZ: manZ, hoopX: hoopX, hoopZ: hoopZ, ballX: ballX, ballZ: ballZ,
+                                   shooter01: shooter01)
+    }
+    static func outsideHandlerRoom(_ targetX: Float, _ targetZ: Float, _ handlerX: Float, _ handlerZ: Float,
+                                   _ awayX: Float, _ awayZ: Float,
+                                   _ roomM: Float = TeamSpacing.HANDLER_ROOM_M) -> (first: Float, second: Float) {
+        return outsideHandlerRoom(targetX: targetX, targetZ: targetZ, handlerX: handlerX, handlerZ: handlerZ,
+                                  awayX: awayX, awayZ: awayZ, roomM: roomM)
     }
 }

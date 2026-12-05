@@ -32,6 +32,9 @@ import XCTest
 // name (PlayerNameText). Those goldens were printed by a JVM harness over the 6b21d6b Kotlin (the role, matchup,
 // zone, shot-percent, plan and dribble functions copied verbatim with the 6b21d6b model and game files); the same
 // harness over the fea74ed Kotlin reproduced every previous golden of this file.
+// Android 111205e (a268ead, one screen at a time per team): the person's long press on a teammate takes over from a
+// computer teammate on his way to a screen and is refused with R.string.minik_swish_team_screen_wait while a teammate's
+// screen is set and not over (commandScreen); every actor keeps screenStartedAt / screenOverAt in the runtime state.
 
 private typealias Court = TripleShotTeamCourtView
 private typealias Team = TripleShotTeamCourtView.Team
@@ -165,6 +168,9 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertFalse(a.hasBall)
         XCTAssertFalse(a.controlled)
         XCTAssertNil(a.screenTargetId)
+        // 111205e (a268ead): not on the way to a screen, no screen set.
+        XCTAssertEqual(a.screenStartedAt, 0)
+        XCTAssertEqual(a.screenOverAt, 0)
         XCTAssertNil(a.returnPassId)
         XCTAssertEqual(a.boost01, 0)
         // f5bc7f9 fields: feet on the floor, no shot, no dunk frame chosen.
@@ -1168,22 +1174,42 @@ final class TeamCourtPart1Tests: XCTestCase {
 
     // MARK: - Ball actions
 
+    /// Android 111205e (a268ead, one screen at a time): the person's long press takes over from a computer teammate
+    /// still on his way to a screen (he gives way), and while a teammate's screen is set and not over it is refused with
+    /// R.string.minik_swish_team_screen_wait.
     func testCommandScreenAllowsOneScreenerOnTheHandler() {
         let court = roster2()
         let listener = RecordingTeamListener()
         court.setListener(listener: listener)
         court.startPossession(team: .HUMAN)
         let h0 = actor(court, "H0"), h1 = actor(court, "H1"), h2 = actor(court, "H2")
+        let now = court.gameTime()
+        // A computer teammate on his way gives way to the one the person asked for.
         h1.screenTargetId = "H0"
+        h1.screenStartedAt = now - 100
+        court.commandScreen(screener: h2, ballHandler: h0)
+        XCTAssertNil(h1.screenTargetId)
+        XCTAssertEqual(h2.screenTargetId, "H0")
+        XCTAssertEqual(h2.screenStartedAt, now)
+        XCTAssertEqual(h2.screenPlantedAt, 0)
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_screen_set))
+        XCTAssertEqual(listener.statuses.last?.1, .HUMAN)
+        // A teammate's screen that is set and not over: the person is told to ask again in a moment.
+        h2.screenTargetId = nil
+        h1.screenOverAt = TeamOffBallRules.screenOverAt(now)
+        court.requestedPracticeScreens.add("H2")
         let statusCount = listener.statuses.count
         court.commandScreen(screener: h2, ballHandler: h0)
         XCTAssertNil(h2.screenTargetId)
-        XCTAssertEqual(listener.statuses.count, statusCount)
-        h1.screenTargetId = nil
+        XCTAssertFalse(court.requestedPracticeScreens.contains("H2"))
+        XCTAssertEqual(listener.statuses.count, statusCount + 1)
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_screen_wait))
+        XCTAssertEqual(listener.statuses.last?.1, .HUMAN)
+        // Once that screen is over, the long press works again.
+        h1.screenOverAt = now
         court.commandScreen(screener: h2, ballHandler: h0)
         XCTAssertEqual(h2.screenTargetId, "H0")
         XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_screen_set))
-        XCTAssertEqual(listener.statuses.last?.1, .HUMAN)
         court.commandScreen(screener: h0, ballHandler: h0)   // the handler cannot screen for itself
         XCTAssertNil(h0.screenTargetId)
     }
@@ -1506,6 +1532,7 @@ final class TeamCourtPart1Tests: XCTestCase {
         court.startPossession(team: .OPPONENT)
         let o1 = actor(court, "O1")
         o1.x = 700; o1.y = 500; o1.boost01 = 0.2; o1.screenTargetId = "O0"; o1.motion = .WALK
+        o1.screenStartedAt = 4321; o1.screenOverAt = 8765      // 111205e (a268ead): saved with the game
         court.setControlled(id: "H2")
         court.ballInFlight = true
         court.premiumFlightBall = CourtPoint(x: 1.5, y: 2.0, z: -3.0)
@@ -1517,6 +1544,7 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(saved.getStringArrayList("assignmentKeys"), court.defensiveAssignments.keys)
 
         o1.x = 1000; o1.y = 300; o1.boost01 = 0; o1.screenTargetId = nil; o1.motion = .IDLE
+        o1.screenStartedAt = 0; o1.screenOverAt = 0
         court.possession = .HUMAN
         court.defensiveAssignments.clear()
         XCTAssertTrue(court.restoreRuntimeState(state: saved))
@@ -1524,6 +1552,8 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual(o1.y, 500)
         XCTAssertEqual(o1.boost01, 0.2)
         XCTAssertEqual(o1.screenTargetId, "O0")
+        XCTAssertEqual(o1.screenStartedAt, 4321)
+        XCTAssertEqual(o1.screenOverAt, 8765)
         XCTAssertEqual(o1.motion, .WALK)
         XCTAssertEqual(court.possession, .OPPONENT)
         XCTAssertEqual(court.activeHumanActorId, "H2")

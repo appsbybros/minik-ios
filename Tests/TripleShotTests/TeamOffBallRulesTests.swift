@@ -1,8 +1,8 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test app/src/test/.../game/TeamOffBallRulesTest.kt (Android 6b21d6b; d01feaf: the guard's
-// size is BasketballRatings.sizeRating): the same cases,
+// Port of the Android unit test app/src/test/.../game/TeamOffBallRulesTest.kt (Android 111205e; d01feaf: the guard's
+// size is BasketballRatings.sizeRating; a268ead: one 3v3 decision in four cannot screen): the same cases,
 // numbers and tolerances. Kotlin `Random(seed)` is `KotlinRandom(seed: Int)` (bit-exact XorWow) and every draw is
 // made in the Kotlin order (the player, the guard, then the pressure / screen draws, then the choice); `x in a..b` on
 // Float/Long is `a <= x && x <= b`; `Move.values()` is `Move.allCases`; `FloatArray.sum()` is a Float
@@ -67,7 +67,7 @@ final class TeamOffBallRulesTest: XCTestCase {
     }
 
     func testInThreeOnThreeTheScreensKeepTheirShareAlthoughSomeDecisionsCannotScreen() {
-        // About one 3v3 decision in five cannot screen: the other teammate is already going to screen the ball.
+        // About one 3v3 decision in four cannot screen: the other teammate is on his way to a screen or still in one.
         let random = KotlinRandom(seed: 1202 as Int)
         let roster = TripleShotCharacterRoster.all
         var screens = 0
@@ -75,7 +75,7 @@ final class TeamOffBallRulesTest: XCTestCase {
         let n = 20000
         for _ in 0..<n {
             let r = roster[random.nextInt(roster.count)].ratings
-            let canScreen = random.nextFloat() >= 0.2
+            let canScreen = random.nextFloat() >= 0.25
             let pressured = random.nextFloat() < 0.8
             let s = TeamOffBallRules.shares(r: r, guard: averageGuard, canScreen: canScreen,
                                             handlerPressured: pressured, threeOnThree: true)

@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of `ui/TripleShotTeamMatchFragment.kt` (Android b0a04a9), statement by statement (spec 17-teamfrag).
+// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 111205e), statement by statement (spec 17-teamfrag).
+// 111205e (9b10934): the league score lines are ui/ScoreCell: a team name and its score share a line only when both
+// fit the 215 dp score text (its maxWidth, now set before the text is chosen), otherwise the score gets a line of its
+// own, never among the name's words.
 // b0a04a9 (c8a39a6): the HUD, pause and help buttons keep clear of a side display cutout in landscape too (the insets
 // listener reads systemBars | displayCutout; on iOS the cutout is the notch side of the safe area, AInsets.swift).
 // 6b21d6b (d44b16d, cbbbcf9): the pause and help windows say "Exit game" ("יציאה מהמשחק") instead of an X beside
@@ -2033,12 +2036,14 @@ final class TripleShotTeamMatchFragment: AFragment {
 
     private func updateScore() {
         let c = config
+        if c?.leagueSeasonId.isEmpty == false { scoreText.maxLines = Int(Int32.max); scoreText.maxWidth = dp(v: 215) }
+        // A team name too long for one line gets its score on the next line, never among its words (ScoreCell).
         if let c = c, !c.leagueSeasonId.isEmpty {
-            scoreText.text = "\(bidiSafeName(raw: c.teamName))  \(humanScore)\n\(bidiSafeName(raw: c.opponentTeamName))  \(opponentScore)"
+            scoreText.text = ScoreCell.text(scoreText, c.teamName, "\(humanScore)", "  ") + "\n" +
+                ScoreCell.text(scoreText, c.opponentTeamName, "\(opponentScore)", "  ")
         } else {
             scoreText.text = getString(R.string.minik_swish_team_score_format, humanScore, opponentScore)
         }
-        if c?.leagueSeasonId.isEmpty == false { scoreText.maxLines = Int(Int32.max); scoreText.maxWidth = dp(v: 215) }
     }
 
     private func showResult() {

@@ -1,17 +1,17 @@
 {
  "android": {
   "repository": "TripleShotGame",
-  "commit": "b0a04a9",
+  "commit": "111205e",
   "res": "app/src/main/res",
   "assets": "app/src/main/assets"
  },
  "framework": "android.R values of the Android SDK platforms/android-36 (data/res, android.jar), kept in this script (FRAMEWORK)",
  "generated": {
-  "R.swift": "9d356e9292655f2aaa1cffb2bed123d48b16246c28439ef52c989aaf82029151",
+  "R.swift": "1928a17a837a2578b224ba18fc7893402ce526f2e2dd52d1f5f832a4f5091b52",
   "drawable-sizes.json": "f1d18c78b8a782c61cd9d2f125e422199fb5d0ab0ec0010186d612eb015460bd",
   "strings/android.json": "e27e92313584016fa91b343fcf4c380266647a4474951316cabb5f3558821f76",
-  "strings/en.json": "69ae4b7ddfe631ab3f4dba7f439709281514b76784f24b4e48379fb6e729f745",
-  "strings/he.json": "7dddee6750d6ace8068920aa8ccdf555f49d2f511a05899f3743868e56bc3291"
+  "strings/en.json": "c69a456d307d09ede7033e4454b5ca61f10c5ac8f5764192a8dd048ddd684476",
+  "strings/he.json": "09a6e9ef710b7873b81bb0c9c0c57a89625aff3ef3ce75447a6080f6dcbe51db"
  },
  "sources": {
   "app/src/main/res/drawable/triple_help.xml": "260e75c04c1e54dbb529d8f1bed9c296941d0bc8c2b402daa15572de2182b612",
@@ -63,7 +63,7 @@
   "app/src/main/res/values-en/strings_progress.xml": "ce86dc905bacfe9261dec17141638fc71aefe266668070bc2d0eb2dca6a88f60",
   "app/src/main/res/values-en/strings_shooting_controls.xml": "f2e8da33c4277ecc34a47642c3c79a0d6dfb7dc558c7bf6bec03df795468df4c",
   "app/src/main/res/values-en/strings_shot_release.xml": "9f6a30ed044a8e879535d94047c0d89117dc67a9d4cd0e6558c8506b0ea72adb",
-  "app/src/main/res/values-en/strings_team.xml": "c6d12f19f107cc35616dd755e47cebae2fceeba55d24c7f6664dbcf0a99f821f",
+  "app/src/main/res/values-en/strings_team.xml": "9e308728846eb09652b167e811de795a64d9de176b553b7c2c454c44b21398f4",
   "app/src/main/res/values-en/strings_team_play.xml": "4699bf196832685fb6d72dd65b25e8fecba4b8554dd7e746002de0fc387568d7",
   "app/src/main/res/values-en/strings_team_tactics.xml": "5dba80a9b0629577d1a46f3b4fc6a1a31cf5da3096c8a9a0aeec4044d9603399",
   "app/src/main/res/values/colors.xml": "55e753319ce9c339ab5afd87e4fce6175834602675dce5fba8512a0afb07f610",
@@ -85,7 +85,7 @@
   "app/src/main/res/values/strings_progress.xml": "1af8251f226e1b6f61511ff94405e272d36edb663aaba484d8d878812df4f140",
   "app/src/main/res/values/strings_shooting_controls.xml": "35d17d020a492afb2444f5c3fcf0154f8b962e6c351f4739c6abc58dfce79b7a",
   "app/src/main/res/values/strings_shot_release.xml": "3d0d3d92512efd1e46f070617d0dfe19f078435eb1b4cd4b9d1cc02c15f2970b",
-  "app/src/main/res/values/strings_team.xml": "3aa6d693bcf8408381069b00d9b2eb63a64bc4f3103fd8ff4cf01cb43cd1edf6",
+  "app/src/main/res/values/strings_team.xml": "f91fa8b794e4e84061b944ff6997af3b912c02681760d59e451a6a3dbbedd153",
   "app/src/main/res/values/strings_team_play.xml": "b0ca21b5460621b74334fc86945dd13bce7d4aa20b2d3ad6376604ede8014ea9",
   "app/src/main/res/values/strings_team_tactics.xml": "e435670d9bc6fdcf65c3994501268e80d5f0d904996b9c049e822cd3f2b9dd20",
   "app/src/main/res/values/themes.xml": "3e5b10a91f9be58b122a0a9b25a34600c62d0e498a77aea5d0367c4c1004092d"

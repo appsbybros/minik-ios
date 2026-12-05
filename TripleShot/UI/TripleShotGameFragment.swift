@@ -1,8 +1,11 @@
 import Foundation
 
-/// Port of `ui/TripleShotGameFragment.kt` (Android b0a04a9), part 1: Kotlin lines 1-1973 at b0a04a9 (1-1959 at 6b21d6b
-/// and fea74ed, 1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b (cbbbcf9): Live HORSE names in sentences
-/// (the current player, the winner, the final penalty list) are isolated (model/PlayerNameText).
+/// Port of `ui/TripleShotGameFragment.kt` (Android 111205e), part 1: Kotlin lines 1-1977 at 111205e (1-1973 at b0a04a9,
+/// 1-1959 at 6b21d6b and fea74ed, 1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b (cbbbcf9): Live HORSE
+/// names in sentences (the current player, the winner, the final penalty list) are isolated (model/PlayerNameText).
+///
+/// Android 111205e (9b10934): the bot's name-and-score cell (`botScoreText`) chooses one or two lines by its width
+/// (ui/ScoreCell, part 2's `updateHud`), so a layout-change listener shows the HUD again once that width changes.
 ///
 /// Android b0a04a9 (6aeefb4, bc12c16, f7aaf84, 357bf6f, c25a68f): the faint "?" is the "How to shoot" button (icon and
 /// words, layout below) that opens the controls window (`showControlsHelp`, ui/ShootingControlsWindow) in every
@@ -14,16 +17,16 @@ import Foundation
 /// white pill with the triple_help icon, the guide's Back and Next real buttons, the result's Home a real pink button.
 ///
 /// This file declares the class, ALL stored properties of the whole Kotlin class (L89-230, the controls window state
-/// of L2676-2681 and the tutorial placement state of L2883-2900 at b0a04a9), every override of the
+/// of L2680-2685 and the tutorial placement state of L2887-2904 at 111205e), every override of the
 /// whole Kotlin file (DESIGN 2.10: `onDestroyView` forwards to `onDestroyView_impl` of part 2) and translates, in
-/// Kotlin order, every member of L232-1959: config from the arguments, insets, court / sensor wiring, court touch
+/// Kotlin order, every member of L232-1977: config from the arguments, insets, court / sensor wiring, court touch
 /// routing, the question / answer flow, the sensor listener, knowledge recording, `performShot`, the Live HORSE
 /// dispatcher and the local HORSE turn loop up to the bot's choices. It also builds the view tree of
 /// `res/layout/fragment_triple_shot_game.xml` in code (`TripleShotGameLayout`, registered for
 /// `R.layout.fragment_triple_shot_game`), with the same ids, attributes and params as the XML.
 ///
-/// Part 2 (Kotlin L1974-4281 at b0a04a9, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
-/// nested `TutorialStep` (Kotlin L62-68), `LiveTurnEvent` (L75-87) and `TutorialFit` (L2894 at b0a04a9), and the companion
+/// Part 2 (Kotlin L1978-4286 at 111205e, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
+/// nested `TutorialStep` (Kotlin L62-68), `LiveTurnEvent` (L75-87) and `TutorialFit` (L2898 at 111205e), and the companion
 /// constants and `newInstance` as statics.
 ///
 /// Android 2ba5512 (whole questions, owner 2026-12-02): questions, answers, HORSE messages and score-bar names are
@@ -99,10 +102,10 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
     var feedbackShowing = false
     var feedbackContinueAction: (() -> Void)? = nil
     var feedbackTapOverlay: AView? = nil
-    /// Kotlin `private var persistentExit: Button?` (declared before addChallengeExitLink, L2724 at b0a04a9).
+    /// Kotlin `private var persistentExit: Button?` (declared before addChallengeExitLink, L2728 at 111205e).
     var persistentExit: AButton? = nil
 
-    // The controls window state (Android b0a04a9, declared by Kotlin before showControlsHelp, L2676-2681).
+    // The controls window state (Android b0a04a9, declared by Kotlin before showControlsHelp, L2680-2685 at 111205e).
 
     /** The controls window opens by itself at this game's start (ShootingControls.showAtStart). */
     var controlsWindowAtStart = false
@@ -153,7 +156,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
     var opponentsScroll: AHorizontalScrollView!
     var opponentsContainer: ALinearLayout!
 
-    // Tutorial panel placement state (declared by Kotlin before placeTutorialCard, L2883-2900 at b0a04a9).
+    // Tutorial panel placement state (declared by Kotlin before placeTutorialCard, L2887-2904 at 111205e).
 
     /** Whether [placeTutorialCard] last put the panel beside the question card. */
     var tutorialPlacedWide = false
@@ -399,6 +402,15 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         botScoreText = TripleShotGameFragment.game1RequireView(view, R.id.botScoreText, ATextView.self)
         // Android 2ba5512 removed the score cells' layout listener (the short-name refit): WholeText refits the whole
         // name on every width change instead.
+        // The name-and-score cell chooses one or two lines by its width (ScoreCell): show it again once that is known.
+        botScoreText.addOnLayoutChangeListener(AOnLayoutChangeListener { [weak self] cell, left, _, right, _, oldLeft, _, oldRight, _ in
+            if right - left != oldRight - oldLeft {
+                cell.post { [weak self] in
+                    guard let self else { return }
+                    if self.isAdded && self.view != nil { self.updateHud() }
+                }
+            }
+        })
 
         questionText = TripleShotGameFragment.game1RequireView(view, R.id.questionText, ATextView.self)
         let hebrewUi = ["he", "iw"].contains(resources.configuration.locales[0].language)

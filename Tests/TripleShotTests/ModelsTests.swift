@@ -1110,7 +1110,7 @@ private enum TSModelsGolden {
         "bob|BOB|MALE|ADAPTIVE_TRAINER|adaptive=true|human=false|bot=true|R=60,60,60,68,55,45,52,58,64,45,58,66,60,55,62|h=1.56|T=null,50,45,48,45|Q=68,58,18|shoot=60,60,60|ovr=59|league=61",
         "woman_dark|Maya|FEMALE|SHARPSHOOTER|adaptive=false|human=true|bot=true|R=78,85,86,84,62,68,48,74,92,72,66,87,88,60,85|h=1.74|T=THREE_POINT,62,68,38,58|Q=74,63,14|shoot=78,85,86|ovr=77|league=78",
         "rooza|Rooza|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=76,82,79,95,58,18,43,88,94,78,68,97,91,52,95|h=1.34|T=MID_RANGE,88,84,35,78|Q=52,94,58|shoot=76,82,79|ovr=78|league=80",
-        "nova|Mia Essence Skies|FEMALE|BALANCED|adaptive=false|human=true|bot=true|R=86,93,88,91,82,73,79,82,88,88,86,91,89,82,80|h=1.78|T=MID_RANGE,74,74,72,66|Q=91,88,6|shoot=86,93,88|ovr=85|league=89",
+        "nova|Mia|FEMALE|BALANCED|adaptive=false|human=true|bot=true|R=86,93,88,91,82,73,79,82,88,88,86,91,89,82,80|h=1.78|T=MID_RANGE,74,74,72,66|Q=91,88,6|shoot=86,93,88|ovr=85|league=89",
         "unicorn_32|Dunkicorn|MALE|BIG|adaptive=false|human=true|bot=true|R=92,72,58,62,94,57,92,45,58,86,91,57,74,96,65|h=1.66|T=INSIDE,84,32,96,48|Q=84,34,8|shoot=92,72,58|ovr=70|league=79",
         "coach_67|Coach 67|MALE|BIG|adaptive=false|human=true|bot=true|R=90,75,64,55,97,78,86,52,64,80,93,50,72,98,75|h=1.82|T=INSIDE,79,38,88,42|Q=78,47,10|shoot=90,75,64|ovr=73|league=78",
         "zephyr|Comet|MALE|SLASHER|adaptive=false|human=true|bot=true|R=84,86,85,92,76,80,76,86,85,91,85,90,84,72,95|h=1.84|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=84,86,85|ovr=85|league=86",

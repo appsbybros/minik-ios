@@ -1,7 +1,10 @@
 import Foundation
 
-// Port of game/TeamOffBallRules.kt (Android 6b21d6b, new in 90221c6; 4b59d71, bf28bdf, bfd07e6; d01feaf: the size
-// rating instead of the old height rating), statement by statement.
+// Port of game/TeamOffBallRules.kt (Android 111205e, Kotlin lines 1-411; new in 90221c6; 4b59d71, bf28bdf, bfd07e6;
+// d01feaf: the size rating instead of the old height rating; cf2dcd8: screenSpot, screenReachMs and the sprint from
+// SCREEN_SPRINT_FROM_M; a864c05: screenTouches; a268ead: one screen at a time per team, MateScreen, screenSlotFree,
+// mayScreen, keepsScreen, screenOverAt, SCREEN_HOLD_MS / SCREEN_CLEAR_MS, THREE_ON_THREE_SCREEN_EXTRA 0.10), statement
+// by statement.
 // Kotlin `object`s are Swift enums with static members; the Kotlin parameter names are the labels (DESIGN 2.1), and
 // every function also has its Kotlin positional call form. `enum class` = `String, KotlinEnum` enums (`Spot`'s
 // constructor value is a computed property), `data class Guard` is a struct, `FloatArray` is `[Float]`, `Set<Move>`
@@ -10,7 +13,9 @@ import Foundation
 // Numbers: Float maths in the Kotlin operation order (long expressions are split into sequential Float statements,
 // never reassociated); `Int * Float`, `Int / Float`, `Int - Float` and `Long * Float` convert the integer first;
 // kotlin.math.hypot on Float goes through khypot; `sin`/`cos(Math.toRadians(x.toDouble())).toFloat()` are computed in
-// Double; `FloatArray.sum()` adds in index order in Float.
+// Double; `FloatArray.sum()` adds in index order in Float. A Kotlin `Pair<Float, Float>` result is a
+// `(first: Float, second: Float)` tuple (as TeamSpacing); `data class MateScreen` is a struct; Kotlin's String `<`
+// (compareTo, UTF-16 unit order) is `javaPrecedes`; `maxOf` on Long is `max` on Int64.
 
 /**
  * What a player without the ball does while a teammate has it (owner, 2026-12-02): "when I have the ball I expect my
@@ -45,10 +50,11 @@ enum TeamOffBallRules {
     /** ... and when his guard is close ([PRESSURED_M]). */
     static let SCREEN_SHARE_PRESSURED: Float = 0.38
     /**
-     * In 3v3 about one decision in five cannot screen (the other teammate is already on his way to screen the ball),
-     * so a possible screen is this much more likely there: the screens still make 30-40 % of all the decisions.
+     * In 3v3 about one decision in four cannot screen (the other teammate is on his way to a screen or still in one:
+     * one screen at a time, [screenSlotFree]), so a possible screen is this much more likely there: the screens still
+     * make 30-40 % of all the decisions.
      */
-    static let THREE_ON_THREE_SCREEN_EXTRA: Float = 0.07
+    static let THREE_ON_THREE_SCREEN_EXTRA: Float = 0.10
     /** Share of the decisions that only drift sideways and wait. */
     static let DRIFT_SHARE: Float = 0.13
     /** A ball handler whose guard is this close (floor metres) is pressured. */
@@ -102,7 +108,8 @@ enum TeamOffBallRules {
 
     /**
      * The chance of each [Move] (indexed by ordinal, summing to 1) for one decision. [canScreen]: a screen for the
-     * ball handler is possible now (nobody else is already going, the handler is in the front court).
+     * ball handler is possible now ([mayScreen]: no teammate is on his way to a screen or still in one, the handler is
+     * in the front court).
      * [excluded]: moves a teammate is already making that must not be doubled (two drifting, two in the post).
      * The screen and drift shares stay fixed; what they cannot use goes to the style moves. [threeOnThree]: see
      * [THREE_ON_THREE_SCREEN_EXTRA].
@@ -334,6 +341,116 @@ enum TeamOffBallRules {
     /** A screen that has not been set by then is given up. */
     static let SCREEN_REACH_MS: Int64 = 3800
     /**
+     * With real spacing the screener starts 4.6 m or more from the ball (lead 2026-12-04: planted screens fell from
+     * about half the screen decisions to a quarter in 2x2): the run gets this long to set up plus the time to run
+     * there at [SCREEN_RUN_MPS] (a screener hurries), and never less than [SCREEN_REACH_MS].
+     */
+    static let SCREEN_SETUP_MS: Int64 = 1600
+    static let SCREEN_RUN_MPS: Float = 3.6
+    /** A screener this far away runs flat out; closer in he walks into the screen. */
+    static let SCREEN_SPRINT_FROM_M: Float = 2.5
+
+    static func screenReachMs(distanceM: Float) -> Int64 {
+        let runMs: Float = distanceM.coerceAtLeast(0) / SCREEN_RUN_MPS * 1000
+        return max(SCREEN_REACH_MS, SCREEN_SETUP_MS + runMs.toLong())
+    }
+
+    /** The screener stands this far from the guard's middle (the two bodies touching, floor metres). */
+    static let SCREEN_CONTACT_M: Float = 0.85
+    /** The screen is set once the screener's feet are this close to the guard's (contact, with a little give). */
+    static let SCREEN_SET_M: Float = 1.25
+
+    static func screenTouches(screenerToGuardM: Float) -> Bool { return screenerToGuardM <= SCREEN_SET_M }
+    /** ...and this much forward along the guard's line to the handler, so the guard runs into him. */
+    static let SCREEN_FORWARD_M: Float = 0.15
+
+    /**
+     * Where a screener plants: shoulder to shoulder beside the handler's guard at ([guardX], [guardZ]), on the
+     * screener's own side of the line from the guard to the handler ([handlerX], [handlerZ]). The old spot was the
+     * middle between the guard and the handler, inside both bodies, so a screener coming from far away was held 2 m
+     * off and never touched the guard (2026-12-04: 3 of 14 screen runs in a 2x2 stopped there). Floor metres, (x, z).
+     */
+    static func screenSpot(
+        guardX: Float, guardZ: Float, handlerX: Float, handlerZ: Float, screenerX: Float, screenerZ: Float
+    ) -> (first: Float, second: Float) {
+        var ux: Float = handlerX - guardX
+        var uz: Float = handlerZ - guardZ
+        let l = khypot(ux, uz)
+        if l < 0.001 { ux = 0; uz = 1 } else { ux /= l; uz /= l }
+        let px: Float = -uz
+        let pz: Float = ux
+        let sideX: Float = (screenerX - guardX) * px
+        let sideZ: Float = (screenerZ - guardZ) * pz
+        let side: Float = sideX + sideZ >= 0 ? 1 : -1
+        let x: Float = guardX + px * side * SCREEN_CONTACT_M + ux * SCREEN_FORWARD_M
+        let z: Float = guardZ + pz * side * SCREEN_CONTACT_M + uz * SCREEN_FORWARD_M
+        return (first: x, second: z)
+    }
+
+    // ---- One screen at a time (owner 2026-12-04 evening: screens on the ball handler's guard, "and not the 2 other
+    // players at the same time") ----
+
+    /** A set screen holds the guard this long; the screener stands still. */
+    static let SCREEN_HOLD_MS: Int64 = 650
+    /**
+     * ...and then needs this long to step out of the way (a pop or a roll), so a teammate's next screen comes only
+     * after this one is over. Without it the second player started the moment the first one set his screen
+     * (2026-12-04 logs: 0.1-1.7 s later) and both stood at the same guard.
+     */
+    static let SCREEN_CLEAR_MS: Int64 = 1000
+
+    /** When a screen set at [setAt] is over: the hold, then the step out of the way. */
+    static func screenOverAt(setAt: Int64) -> Int64 { return setAt + SCREEN_HOLD_MS + SCREEN_CLEAR_MS }
+
+    /**
+     * One teammate's screen. [onTheWaySince]: when he started for a screen he has not set yet (0 = not on the way);
+     * [overAt]: when the screen he set is over ([screenOverAt]; 0 = none). The ball handler is never anybody's mate
+     * here: he screens nobody.
+     */
+    struct MateScreen: Hashable {
+        let id: String
+        let onTheWaySince: Int64
+        let overAt: Int64
+
+        init(id: String, onTheWaySince: Int64, overAt: Int64) {
+            self.id = id
+            self.onTheWaySince = onTheWaySince
+            self.overAt = overAt
+        }
+
+        /// Kotlin positional constructor form `MateScreen(id, onTheWaySince, overAt)`.
+        init(_ id: String, _ onTheWaySince: Int64, _ overAt: Int64) {
+            self.init(id: id, onTheWaySince: onTheWaySince, overAt: overAt)
+        }
+
+        func busy(now: Int64) -> Bool { return onTheWaySince > 0 || now < overAt }
+
+        /// Kotlin positional call form `busy(now)`.
+        func busy(_ now: Int64) -> Bool { return busy(now: now) }
+    }
+
+    /** No teammate is on the way to a screen or still in one: a new screen may start. Both teams. */
+    static func screenSlotFree(mates: [MateScreen], now: Int64) -> Bool { return !mates.contains(where: { $0.busy(now: now) }) }
+
+    /** A player may choose a screen when his own last screen is behind him ([ownCooldownUntil]) and the slot is free. */
+    static func mayScreen(now: Int64, ownCooldownUntil: Int64, mates: [MateScreen]) -> Bool {
+        return now >= ownCooldownUntil && screenSlotFree(mates: mates, now: now)
+    }
+
+    /**
+     * Two teammates on the way at once (after a pass, a restored game): who keeps the screen. A teammate's screen that
+     * is set and not over wins; otherwise the one who started first, then the smaller id, so exactly one keeps it.
+     */
+    static func keepsScreen(me: MateScreen, mates: [MateScreen], now: Int64) -> Bool {
+        return !mates.contains(where: { m in
+            now < m.overAt ||
+                (m.onTheWaySince > 0 &&
+                    (m.onTheWaySince < me.onTheWaySince ||
+                        (m.onTheWaySince == me.onTheWaySince && m.id.javaPrecedes(me.id))))
+        })
+    }
+
+    /**
      * After the screen (a roll to the basket or a pop to a spot) the next decision comes this much later - after the
      * screener may screen again (the view's 2.2 s screen cooldown), so screens keep their share of the decisions.
      */
@@ -440,6 +557,21 @@ enum TeamOffBallRules {
         return postCutOpen(guardGapM: guardGapM, guardToRimM: guardToRimM, playerToRimM: playerToRimM)
     }
     static func driftMs(_ random01: Float) -> Int64 { return driftMs(random01: random01) }
+    static func screenReachMs(_ distanceM: Float) -> Int64 { return screenReachMs(distanceM: distanceM) }
+    static func screenTouches(_ screenerToGuardM: Float) -> Bool { return screenTouches(screenerToGuardM: screenerToGuardM) }
+    static func screenSpot(_ guardX: Float, _ guardZ: Float, _ handlerX: Float, _ handlerZ: Float, _ screenerX: Float,
+                           _ screenerZ: Float) -> (first: Float, second: Float) {
+        return screenSpot(guardX: guardX, guardZ: guardZ, handlerX: handlerX, handlerZ: handlerZ, screenerX: screenerX,
+                          screenerZ: screenerZ)
+    }
+    static func screenOverAt(_ setAt: Int64) -> Int64 { return screenOverAt(setAt: setAt) }
+    static func screenSlotFree(_ mates: [MateScreen], _ now: Int64) -> Bool { return screenSlotFree(mates: mates, now: now) }
+    static func mayScreen(_ now: Int64, _ ownCooldownUntil: Int64, _ mates: [MateScreen]) -> Bool {
+        return mayScreen(now: now, ownCooldownUntil: ownCooldownUntil, mates: mates)
+    }
+    static func keepsScreen(_ me: MateScreen, _ mates: [MateScreen], _ now: Int64) -> Bool {
+        return keepsScreen(me: me, mates: mates, now: now)
+    }
     static func catchShot(_ move: Move, _ distM: Float, _ lineM: Float, _ open01: Float, _ r: BasketballRatings,
                           _ clockSecondsLeft: Float?, _ rimFree: Bool = true) -> CatchShot {
         return catchShot(move: move, distM: distM, lineM: lineM, open01: open01, r: r,

@@ -42,6 +42,12 @@ import UIKit
 // chance (Jumping 75). The values marked "6b21d6b" were printed by a JVM harness over the 6b21d6b Kotlin (the
 // functions copied verbatim with the 6b21d6b model and game files); the same harness over the fea74ed Kotlin gave the
 // previous values.
+//
+// Android 111205e: a screener runs to TeamOffBallRules.screenSpot beside the guard (flat out from farther than
+// SCREEN_SPRINT_FROM_M), gets screenReachMs for the run, sets the screen when the bodies touch on the floor
+// (screenTouches) and stamps screenOverAt; one screen at a time per team (the later of two screeners gives way, giveBall
+// clears the catcher's screen and every screen at a change of possession). The expected spots below are the
+// TeamOffBallRules.screenSpot arithmetic on the placed players (0.85 m beside the guard, 0.15 m forward).
 
 private typealias Court = TripleShotTeamCourtView
 private typealias CourtActor = TripleShotTeamCourtView.Actor
@@ -684,6 +690,9 @@ final class TeamCourtPart2Tests: XCTestCase {
             XCTAssertEqual(h1.screenPlantedAt, t0, "contact plants the screen")
             XCTAssertEqual(h1.travelScale, 0)
             XCTAssertEqual(h1.motion, Motion.IDLE)
+            // 111205e: the spot beside the guard (834 - 0.85 m, 500 + 0.15 m); the bodies already touch on the floor.
+            XCTAssertEqual(h1.targetX, 834 - 0.85 / 0.014, accuracy: 0.01)
+            XCTAssertEqual(h1.targetY, 500 + 0.15 / 0.034, accuracy: 0.01)
             court.updateOffBallOffense(actor: h1, handler: h0, now: t0 + 179)
             XCTAssertEqual(h1.screenTargetId, "H0", "not fired before 180 ms")
             court.updateOffBallOffense(actor: h1, handler: h0, now: t0 + 180)
@@ -696,6 +705,8 @@ final class TeamCourtPart2Tests: XCTestCase {
             }
             XCTAssertEqual(h1.screenCooldownUntil - t0, 2380)
             XCTAssertEqual(h1.screenHoldUntil - t0, 830, "screener holds 650 ms")
+            XCTAssertEqual(h1.screenOverAt - t0, 180 + TeamOffBallRules.SCREEN_HOLD_MS + TeamOffBallRules.SCREEN_CLEAR_MS,
+                           "a teammate's next screen waits for the hold and the step out of the way")
             XCTAssertEqual(h1.cutUntil, 0, "seed \(seed): a roll waits 650 ms")
             XCTAssertEqual(court.random.nextInt(), nextIntAfter(seed: seed, draws: success ? 3 : 2),
                            "seed \(seed): screen, freeze (on success) and roll draws")
@@ -719,6 +730,53 @@ final class TeamCourtPart2Tests: XCTestCase {
                 XCTAssertEqual(h1.screenHoldUntil - t0, 830)
             }
         }
+    }
+
+    /// Android 111205e (a268ead): of two teammates on the way to a screen the later one gives way (his screen plan is
+    /// dropped); the one who keeps it runs flat out to the spot beside the guard from far away (cf2dcd8). A catch ends
+    /// the catcher's own screen run, and a change of possession ends every screen.
+    func testTheLaterOfTwoScreenersGivesWayAndTheFirstRunsFlatOut() {
+        let court = makeCourt([MAYA, "coach_67", MAYA], [MAYA, MAYA, MAYA])
+        court.possession = .HUMAN
+        let h0 = actor(court, "H0")
+        h0.hasBall = true
+        place(court, "H0", 834, 560); place(court, "H1", 500, 700); place(court, "H2", 1200, 700)
+        place(court, "O0", 834, 500); place(court, "O1", 400, 300); place(court, "O2", 1300, 805)
+        let h1 = actor(court, "H1"), h2 = actor(court, "H2")
+        let t = court.gameTime()
+        h1.screenTargetId = "H0"; h1.screenStartedAt = t - 500
+        h2.screenTargetId = "H0"; h2.screenStartedAt = t - 200
+        let h2Plan = Court.OffBallPlan(move: .SCREEN, possessionAt: court.possessionStartedAt, until: t + 3800,
+                                       x: 1200, y: 700)
+        court.offBallPlans["H2"] = h2Plan
+        let h2Target = (h2.targetX, h2.targetY)
+        court.updateOffBallOffense(actor: h2, handler: h0, now: t)
+        XCTAssertNil(h2.screenTargetId, "the later screener gives way")
+        XCTAssertNil(court.offBallPlans["H2"], "and decides another move next")
+        XCTAssertEqual(h2.targetX, h2Target.0)
+        XCTAssertEqual(h2.targetY, h2Target.1)
+
+        court.updateOffBallOffense(actor: h1, handler: h0, now: t)
+        XCTAssertEqual(h1.screenTargetId, "H0", "the first one keeps his screen")
+        // The guard O0 stands between H0 and the basket; H1 comes from the left of that line, so he plants on its
+        // left: (834 - 0.85 m, 500 + 0.15 m), 7.7 m away: flat out.
+        XCTAssertEqual(h1.targetX, 834 - 0.85 / 0.014, accuracy: 0.01)
+        XCTAssertEqual(h1.targetY, 500 + 0.15 / 0.034, accuracy: 0.01)
+        XCTAssertEqual(h1.travelScale, 1)
+        XCTAssertEqual(h1.screenPlantedAt, 0, "8 m from the guard: no contact yet")
+
+        // A catch ends the catcher's own screen run (a teammate's run goes on).
+        h2.screenTargetId = "H0"
+        h1.screenOverAt = t + 1000
+        court.giveBall(actor: h1, switchControl: false)
+        XCTAssertNil(h1.screenTargetId)
+        XCTAssertEqual(h2.screenTargetId, "H0")
+        XCTAssertEqual(h1.screenOverAt, t + 1000)
+        // The other team's ball: every screen of the last possession ends.
+        court.giveBall(actor: actor(court, "O1"))
+        XCTAssertNil(h2.screenTargetId)
+        XCTAssertEqual(h1.screenOverAt, 0)
+        XCTAssertEqual(h2.screenPlantedAt, 0)
     }
 
     // MARK: - Jumps (spec 12 §4.14)
@@ -990,7 +1048,11 @@ final class TeamCourtPart2Tests: XCTestCase {
             XCTAssertEqual(court.random.nextInt(), reference.nextInt(), "seed \(seed): the move's draws only")
             if expected == .SCREEN {
                 XCTAssertEqual(h1.screenTargetId, "H0", "seed \(seed)")
+                XCTAssertEqual(h1.screenStartedAt, now, "seed \(seed)")
                 XCTAssertEqual(h1.actionLockUntil, now + 950, "seed \(seed)")
+                // 111205e (cf2dcd8): time for the run (2.3 m here: still the 3.8 s minimum).
+                XCTAssertEqual(plan.until, now + TeamOffBallRules.screenReachMs(court.floorDistance(a: h1, b: h0)),
+                               "seed \(seed)")
                 XCTAssertEqual(plan.until, now + TeamOffBallRules.SCREEN_REACH_MS, "seed \(seed)")
             } else {
                 XCTAssertNil(h1.screenTargetId, "seed \(seed)")

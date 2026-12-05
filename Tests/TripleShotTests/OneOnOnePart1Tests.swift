@@ -151,7 +151,7 @@ final class OneOnOnePart1Tests: XCTestCase {
 
     // MARK: Bot pump-fake read
 
-    /// Spec 15 section 7.4 bite table: Maya vs Mia Essence Skies, seed 31337.
+    /// Spec 15 section 7.4 bite table: Maya vs Mia (id "nova"), seed 31337.
     func testBotBiteSpecTable() {
         let rows: [(Int64, [Bool], Bool)] = [
             (0, [], true), (0, [true], true), (0, [false], true), (0, [true, true], false),

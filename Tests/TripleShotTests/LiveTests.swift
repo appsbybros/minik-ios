@@ -7,7 +7,7 @@ import XCTest
 // res/layout/fragment_triple_shot_leaderboard.xml and item_triple_shot_leaderboard.xml (spec 25 §4.2, §7.2).
 //
 // - OVR golden values: Android 6b21d6b (d01feaf) counts Jumping where spec 19 §7 counted Height, over the owner's new
-//   ratings (Maya 77, Rooza 78, Mia Essence Skies 85, Dunkicorn 70, Coach 67 73, Comet 85, Gaya 86, Kyra 84, FLARE 84,
+//   ratings (Maya 77, Rooza 78, Mia 85, Dunkicorn 70, Coach 67 73, Comet 85, Gaya 86, Kyra 84, FLARE 84,
 //   Ace 23 81, Buddy 23 73; BOB 59), recomputed from the Kotlin ratings of model/TripleShotCharacters.kt (6b21d6b).
 // - The selected character's line (6b21d6b): the isolated name (PlayerNameText), the four ratings and the height
 //   (CharacterHeightText), `statsLine`.

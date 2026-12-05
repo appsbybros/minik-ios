@@ -1,7 +1,7 @@
 {
  "language": "en",
  "source": "values-en, then values",
- "commit": "b0a04a9",
+ "commit": "111205e",
  "strings": {
   "app_name": "Shoot & Learn",
   "daily_court_journey": "Daily court journey",
@@ -523,6 +523,7 @@
   "minik_swish_team_role_wing": "Wing / second guard",
   "minik_swish_team_score_format": "Us %1$d • %2$d Them",
   "minik_swish_team_screen_set": "Screen coming — use it",
+  "minik_swish_team_screen_wait": "A screen is already on — ask for another in a moment",
   "minik_swish_team_shot_hint": "Hold to rise into the shot • release to shoot",
   "minik_swish_team_size_title": "How many per side?",
   "minik_swish_team_slot_opponent": "Opponent %1$d",

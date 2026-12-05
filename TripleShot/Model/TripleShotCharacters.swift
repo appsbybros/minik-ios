@@ -1,8 +1,8 @@
 import Foundation
 
-// Port of model/TripleShotCharacters.kt (TripleShotGame 6b21d6b: character 32 is "Dunkicorn" since 69f01a4; real
-// heights in metres, the jumping rating, the owner's 2026-12-03 ratings and Kyra apart from Gaya since d01feaf). Spec 01
-// section 7.3.
+// Port of model/TripleShotCharacters.kt (TripleShotGame 111205e: character 32 is "Dunkicorn" since 69f01a4; real
+// heights in metres, the jumping rating, the owner's 2026-12-03 ratings and Kyra apart from Gaya since d01feaf; the
+// "nova" character is just "Mia" since cf1fc93). Spec 01 section 7.3.
 
 /**
  * Basketball ability ratings shared by human-controlled characters and character bots.
@@ -399,8 +399,8 @@ enum TripleShotCharacterRoster {
     static let nova = TripleShotCharacterProfile(
         id: ID_NOVA,
         // Keep the stable internal id "nova" for saved configs/Firebase compatibility.
-        // The actual roster character using that slot is Mia Essence Skies.
-        displayName: "Mia Essence Skies",
+        // The actual roster character using that slot is Mia (owner, 2026-12-04: "Call her just Mia").
+        displayName: "Mia",
         gender: .FEMALE,
         ratings: BasketballRatings(
             inside: 86,

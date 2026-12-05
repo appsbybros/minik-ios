@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/TripleShotProgressFragment.kt (Android 6b21d6b), statement by statement (spec 25 sections 4.1,
+// Port of ui/TripleShotProgressFragment.kt (Android 111205e), statement by statement (spec 25 sections 4.1,
 // 6.1, 7.1, 8.1-8.8). res/layout/fragment_triple_shot_progress.xml is built in code by
 // `TripleShotProgressFragment.Layout` (same tree, ids, attributes and layout params) and registered with
 // ALayoutInflater, so `Fragment(R.layout.fragment_triple_shot_progress)` inflates it like Android.
@@ -24,6 +24,12 @@ import Foundation
 // `addScoreRows`, whose title starts at the screen's start side (TEXT_ALIGNMENT_VIEW_START). The open/close row's
 // `?android:attr/selectableItemBackground` (a ripple, transparent at rest) is not set: AndroidKit draws no ripples
 // (DESIGN), so the row keeps no background, its resting look.
+//
+// Android 111205e (9b10934): each saved question reads in its own language's direction (model/QuestionDirection),
+// whatever the screen's language: a question with a Hebrew letter right to left with its code runs isolated, any other
+// left to right, from its start edge (TEXT_ALIGNMENT_TEXT_START); an answer inside "Your answer: ..." is isolated in
+// its own direction (`QuestionDirection.inSentence`). The screen's own lines (the answer lines and the date / game
+// footer) go the app language's way (`screenTextDirection`), not the device default locale's (TEXT_DIRECTION_LOCALE).
 //
 // Quirks kept (spec 4.1.5): `dashboard` is written and never read; a correct attempt whose stored answer texts differ
 // also shows the correct-answer line; an unknown category key is shown raw; the history date uses the device time
@@ -473,9 +479,13 @@ final class TripleShotProgressFragment: AFragment {
         promptText.setTypeface(promptText.typeface, ATypeface.BOLD)
         promptText.setTextColor(AColor.parseColor("#1B2B32"))
         promptText.setPadding(0, dp(value: 8), 0, 0)
-        promptText.textDirection = AView.TEXT_DIRECTION_LOCALE
-        // `QuestionBidi.forDisplay(attempt.prompt.ifBlank { attempt.questionId }, rtlUi())`, whole (Android 2ba5512).
-        WholeText.question(promptText, QuestionBidi.forDisplay(attempt.prompt.kotlinIsBlank ? attempt.questionId : attempt.prompt, rtlUi()), 17)
+        // The question in its own language's direction, from its start edge, whatever the screen's language
+        // (screenshots 2026-12-04: a Hebrew question in the English screen read "INCLUDE (name)" before its Hebrew).
+        // Kotlin `attempt.prompt.ifBlank { attempt.questionId }`.
+        let prompt = attempt.prompt.kotlinIsBlank ? attempt.questionId : attempt.prompt
+        promptText.textDirection = QuestionDirection.isRtl(prompt) ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR
+        promptText.textAlignment = AView.TEXT_ALIGNMENT_TEXT_START
+        WholeText.question(promptText, QuestionDirection.display(prompt), 17)
         body.addView(promptText)
 
         addAnswerLine(parent: body, label: getString(R.string.minik_swish_progress_your_answer), value: attempt.selectedAnswer, positive: attempt.correct)
@@ -494,7 +504,7 @@ final class TripleShotProgressFragment: AFragment {
         footer.text = [date, gameTypeLabel(saved: attempt.gameType)]
             .filter { !$0.kotlinIsBlank }
             .joined(separator: " \u{2022} ")
-        footer.textDirection = AView.TEXT_DIRECTION_LOCALE
+        footer.textDirection = screenTextDirection()
         footer.textSize = 10
         footer.setTextColor(AColor.parseColor("#7B888D"))
         footer.setPadding(0, dp(value: 8), 0, 0)
@@ -521,16 +531,21 @@ final class TripleShotProgressFragment: AFragment {
         return getString(label)
     }
 
-    /** Saved attempts are shown with code and Latin runs isolated, like the quiz screens (older saves have none). */
+    /** The screen's language direction for its own lines, from the app's language rather than the device default. */
+    private func screenTextDirection() -> Int { return rtlUi() ? AView.TEXT_DIRECTION_RTL : AView.TEXT_DIRECTION_LTR }
+
+    /** A Hebrew screen (the charts' direction). Saved questions and answers take their own (QuestionDirection). */
     private func rtlUi() -> Bool { return ["he", "iw"].contains(resources.configuration.locales[0].language) }
 
     private func addAnswerLine(parent: ALinearLayout, label: String, value: String, positive: Bool) {
         let line = ATextView()
         line.setTextColor(AColor.parseColor(positive ? "#246B59" : "#9C4B47"))
         line.setPadding(0, dp(value: 7), 0, 0)
-        line.textDirection = AView.TEXT_DIRECTION_LOCALE
-        // `"$label: ${QuestionBidi.forDisplay(value.ifBlank { "—" }, rtlUi())}"`, whole (Android 2ba5512).
-        WholeText.question(line, "\(label): \(QuestionBidi.forDisplay(value.kotlinIsBlank ? "\u{2014}" : value, rtlUi()))", 14)
+        // The line goes the screen language's way (its language, not the device's default one); the answer is
+        // isolated in its own direction inside it (QuestionDirection).
+        line.textDirection = screenTextDirection()
+        // `"$label: ${QuestionDirection.inSentence(value.ifBlank { "\u{2014}" })}"`, whole (Android 2ba5512).
+        WholeText.question(line, "\(label): \(QuestionDirection.inSentence(value.kotlinIsBlank ? "\u{2014}" : value))", 14)
         parent.addView(line)
     }
 

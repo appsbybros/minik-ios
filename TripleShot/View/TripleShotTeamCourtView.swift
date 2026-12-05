@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android b0a04a9), PART 1: Kotlin lines 1-4454 at b0a04a9 (1-4389 at 6b21d6b,
-// 1-4266 at fea74ed, 1-4007 at 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
+// Port of view/TripleShotTeamCourtView.kt (Android 111205e), PART 1: Kotlin lines 1-4499 at 111205e (1-4454 at b0a04a9,
+// 1-4389 at 6b21d6b, 1-4266 at fea74ed, 1-4007 at 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
 // Kotlin class (including the ones Kotlin declares after line 3939: lastSpeedLogAt L4907, leagueLabelColors L5336
 // and the premium* presentation timers and swishPlayedFor L5373-5375), the initialiser, every override of the whole
 // file (onDraw L5346 is a forwarding stub to `onDraw_impl` in part 2), the nested types of lines 1-3939 (incl.
@@ -11,6 +11,14 @@ import Foundation
 // giveBall, the loose ball and rebound physics, updateCamera, transform, dp) is an extension.
 // The `L...` line numbers in the comments and MARKs below are the Kotlin line numbers of the earlier port (8cbb29e);
 // the code is the 69f01a4 code.
+// Ported up to Android 111205e (from b0a04a9), the team movement work of 2026-12-04 (game/TeamOffBallRules,
+// game/TeamSpacing; part 2 has the spacing, the screen run and the off-ball decision): a268ead one screen at a time
+// per team: Actor.screenStartedAt / screenOverAt (saved and restored with the game), cleared with every new
+// possession; commandScreen (the person's long press) is refused with R.string.minik_swish_team_screen_wait while a
+// teammate's screen is set and not over, and otherwise takes over from a computer teammate on his way (yieldScreen);
+// mateScreen / mateScreens / startScreenRun feed TeamOffBallRules.mayScreen and keepsScreen; an alley-oop catcher
+// screens nobody. The debug check debugCheckOneScreen (the "twoScreens" TRIPLE_OFFBALL line, stored flag
+// debugTwoScreens) runs in DEBUG builds only (`#if DEBUG` in aiRunnable); debugLogPositions and its tags stay unported.
 // Ported up to Android b0a04a9 (from 6b21d6b): a defensive tap on the ball or on the dribbler steals even where a
 // computer teammate's body is in front (TouchPick.onHandler, isDefensiveTap, tapOnOpponentHandler; 66bd3b9); a tap
 // while the arm is still out reaches again as soon as it is back (defensiveTapQueued, TeamStealRules.RETRY_MS;
@@ -390,6 +398,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         var travelScale: Float
         var screenPlantedAt: Int64
         var screenHoldUntil: Int64
+        /** On the way to a screen since (with [screenTargetId]); one screen at a time per team (TeamOffBallRules). */
+        var screenStartedAt: Int64
+        /** The screen this player set is over (TeamOffBallRules.screenOverAt); a teammate's next screen waits for it. */
+        var screenOverAt: Int64
         var returnPassId: String?
         var returnPassUntil: Int64
         let visual: BasketballVisualMotion
@@ -449,6 +461,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             travelScale: Float = 0,
             screenPlantedAt: Int64 = 0,
             screenHoldUntil: Int64 = 0,
+            screenStartedAt: Int64 = 0,
+            screenOverAt: Int64 = 0,
             returnPassId: String? = nil,
             returnPassUntil: Int64 = 0,
             visual: BasketballVisualMotion = BasketballVisualMotion(
@@ -507,6 +521,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             self.travelScale = travelScale
             self.screenPlantedAt = screenPlantedAt
             self.screenHoldUntil = screenHoldUntil
+            self.screenStartedAt = screenStartedAt
+            self.screenOverAt = screenOverAt
             self.returnPassId = returnPassId
             self.returnPassUntil = returnPassUntil
             self.visual = visual
@@ -954,7 +970,11 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         self.updateActors(now: now)
         if self.looseBall { self.updateLooseBall(now: now) }
         self.refreshLiveFacing(now: now)
-        // Kotlin `if (BuildConfig.DEBUG) debugLogPositions(now)`: debug-QA only (adb tap scripts), not ported.
+        // Kotlin `if (BuildConfig.DEBUG) { debugLogPositions(now); debugCheckOneScreen(now) }`: debugLogPositions is
+        // debug-QA only (adb tap scripts), not ported; the one-screen check logs in DEBUG builds only.
+        #if DEBUG
+        self.debugCheckOneScreen(now: now)
+        #endif
         self.invalidate()
         self.postDelayed(runnable, TripleShotTeamCourtView.TEAM_FRAME_MS)
     })
@@ -980,6 +1000,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     // (Kotlin `HashMap`s, only read, set, removed and cleared; OffBallPlan / CatchMove are declared in part 2).
     var offBallPlans: [String: OffBallPlan] = [:]
     var catchMoves: [String: CatchMove] = [:]
+    /** 111205e L3628 (a268ead): debug, two players of the team with the ball screening at once was logged. */
+    var debugTwoScreens: Bool = false
     /** The give and go started at this moment (the person's pass was caught by a computer teammate); 0 = none. */
     var giveAndGoSince: Int64 = 0
     /** The catch (possessionReceivedAt) already judged for an open early jumper, per player (OpenShotRules). */
@@ -1614,6 +1636,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             b.putLong(k + "jumpUntil", actor.jumpUntil)
             b.putLong(k + "screenedUntil", actor.screenedUntil)
             b.putString(k + "screenTargetId", actor.screenTargetId)
+            b.putLong(k + "screenStartedAt", actor.screenStartedAt)
+            b.putLong(k + "screenOverAt", actor.screenOverAt)
             b.putFloat(k + "boost01", actor.boost01)
             b.putLong(k + "cutUntil", actor.cutUntil)
             b.putLong(k + "lastAiDecision", actor.lastAiDecision)
@@ -1664,6 +1688,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             actor.jumpUntil = state.getLong(k + "jumpUntil", 0)
             actor.screenedUntil = state.getLong(k + "screenedUntil", 0)
             actor.screenTargetId = state.getString(k + "screenTargetId")
+            actor.screenStartedAt = state.getLong(k + "screenStartedAt", 0)
+            actor.screenOverAt = state.getLong(k + "screenOverAt", 0)
             actor.boost01 = state.getFloat(k + "boost01", 0)
             actor.cutUntil = state.getLong(k + "cutUntil", 0)
             actor.lastAiDecision = state.getLong(k + "lastAiDecision", 0)
@@ -1810,6 +1836,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             actor.returnPassId = nil
             actor.screenPlantedAt = 0
             actor.screenHoldUntil = 0
+            actor.screenOverAt = 0
         }
         possession = team
         requestedPracticeScreens.clear()
@@ -3318,6 +3345,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                                                                   rimContest01: rimContest01(attacker: catcher))
                     for actor in actors { actor.hasBall = false }
                     catcher.hasBall = true
+                    catcher.screenTargetId = nil
                     dribbleHold.ballCaught()
                     possession = catcher.team
                     trackedHandlerId = catcher.id
@@ -3638,6 +3666,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                     m.caught = true
                     for actor in actors { actor.hasBall = false }
                     me.hasBall = true
+                    me.screenTargetId = nil
                     dribbleHold.ballCaught()
                     possession = Team.HUMAN
                     trackedHandlerId = me.id
@@ -4239,19 +4268,61 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
 
     func commandScreen(screener: Actor, ballHandler: Actor) {
         if screener.team != ballHandler.team || screener.id == ballHandler.id { return }
-
-        // One active screen on the ball handler is enough. Without this guard a human long-press
-        // could stack a second screener on top of an AI-planned screen and recreate the same
-        // bunching/collision problem we are removing from team spacing.
-        let screenAlreadyComing = actors.contains(where: {
-            $0.id != screener.id &&
-                $0.team == ballHandler.team &&
-                $0.screenTargetId == ballHandler.id
-        })
-        if screenAlreadyComing { return }
-
-        screener.screenTargetId = ballHandler.id
+        let now = gameTime()
+        // One screen at a time (TeamOffBallRules): while a teammate's screen is set and not over, the person is told to
+        // ask again in a moment. A computer teammate still on his way gives way to the one the person asked for.
+        if mateScreens(actor: screener).contains(where: { now < $0.overAt }) {
+            requestedPracticeScreens.remove(screener.id)
+            listener?.onStatus(message: context.getString(R.string.minik_swish_team_screen_wait), team: screener.team)
+            return
+        }
+        for other in actors.filter({ $0.team == screener.team && $0.id != screener.id && !$0.hasBall && $0.screenTargetId != nil }) {
+            yieldScreen(actor: other, reason: "command")
+        }
+        startScreenRun(actor: screener, targetId: ballHandler.id, now: now)
         listener?.onStatus(message: context.getString(R.string.minik_swish_team_screen_set), team: screener.team)
+    }
+
+    /** A teammate's screen for TeamOffBallRules (one screen at a time): on the way, or set and not over yet. */
+    func mateScreen(a: Actor) -> TeamOffBallRules.MateScreen {
+        return TeamOffBallRules.MateScreen(id: a.id,
+                                           onTheWaySince: a.screenTargetId != nil ? a.screenStartedAt.coerceAtLeast(1) : 0,
+                                           overAt: a.screenOverAt)
+    }
+
+    /** The screens of [actor]'s teammates without the ball (the ball handler screens nobody). */
+    func mateScreens(actor: Actor) -> [TeamOffBallRules.MateScreen] {
+        return actors.filter { $0.team == actor.team && $0.id != actor.id && !$0.hasBall }.map { mateScreen(a: $0) }
+    }
+
+    func startScreenRun(actor: Actor, targetId: String, now: Int64) {
+        actor.screenTargetId = targetId
+        actor.screenStartedAt = now
+        actor.screenPlantedAt = 0
+    }
+
+    /** A second screener on the way stops and makes another off-ball move (his next decision cannot screen). */
+    func yieldScreen(actor: Actor, reason: String) {
+        ALog.i("TRIPLE_OFFBALL", "screen yield actor=\(actor.id) team=\(actor.team.name) reason=\(reason)")
+        actor.screenTargetId = nil
+        actor.screenPlantedAt = 0
+        if offBallPlans[actor.id]?.move == TeamOffBallRules.Move.SCREEN { offBallPlans.removeValue(forKey: actor.id) }
+    }
+
+    /**
+     * Debug: two players of the team with the ball on the way to a screen or in one at the same moment (must not happen).
+     * Kotlin calls it under `BuildConfig.DEBUG` (aiRunnable): `#if DEBUG` there; `debugTwoScreens` is stored in part 1's
+     * property block.
+     */
+    func debugCheckOneScreen(now: Int64) {
+        guard let offense = possession else { return }
+        let busy = actors.filter { $0.team == offense && !$0.hasBall && mateScreen(a: $0).busy(now: now) }
+        let two = busy.count >= 2
+        if two && !debugTwoScreens {
+            ALog.i("TRIPLE_OFFBALL", "twoScreens team=\(offense.name) " +
+                busy.map { "\($0.id):\($0.screenTargetId != nil ? "onTheWay" : "set")" }.joined(separator: " "))
+        }
+        debugTwoScreens = two
     }
 
     func tapHitsLiveBall(x: Float, y: Float, radiusDp: Float = 38) -> Bool {

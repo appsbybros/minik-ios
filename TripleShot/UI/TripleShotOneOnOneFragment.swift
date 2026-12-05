@@ -1,7 +1,9 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android b0a04a9), part 1 of 2: lines 1-1657 (1-1635 at 6b21d6b, 1-1633
-// at fea74ed) (spec 15-one1). Android b0a04a9 (7bcead3, 4d89240, c8a39a6): every defensive tap is answered on the
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 111205e), part 1 of 2: lines 1-1661 (1-1657 at b0a04a9, 1-1635
+// at 6b21d6b, 1-1633 at fea74ed) (spec 15-one1). Android 111205e (9b10934): the bot's score cell chooses one or two
+// lines by its width (ui/ScoreCell, part 2's `formatBotScoreText`), so a layout-change listener shows the HUD again
+// once that width changes. Android b0a04a9 (7bcead3, 4d89240, c8a39a6): every defensive tap is answered on the
 // status line (`setOneOnOneStealEventListener`: reaching, running to the ball, knocked loose, touched but kept, short,
 // blocked by the body, gave up); a tap without the ball runs for it and reaches when close enough
 // (`courtView.oneOnOneHumanStealTap()`), and a finger that starts moving steers again (`cancelOneOnOneStealChase`). The
@@ -14,7 +16,7 @@ import Foundation
 // (lifecycle wiring, the touch router, two-finger and press-and-hold gathers, the live-dribble pump fake, the shot
 // press (jump shot, layup, dunk, fadeaway from the run), the release timing and release meter, the big % card, the
 // shot-chance model, the seeded make/miss translation, the bot's fake/jump reads, the dribble-move detectors).
-// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1636-3383) holds the ball-state handler, the sensor listener
+// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1662-3419 at 111205e) holds the ball-state handler, the sensor listener
 // methods, the human release, the bot AI, the possession questions, the HUD, the end of
 // the game, the rating helpers and the companion object (all constants, `newInstance`).
 //
@@ -320,6 +322,15 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
 
         humanScoreText = view.findViewById(R.id.oneOnOneHumanScore)
         botScoreText = view.findViewById(R.id.oneOnOneBotScore)
+        // Name and score choose one or two lines by the cell's width (ScoreCell): show them again once it is known.
+        botScoreText.addOnLayoutChangeListener(AOnLayoutChangeListener { [weak self] cell, left, _, right, _, oldLeft, _, oldRight, _ in
+            if right - left != oldRight - oldLeft {
+                cell.post { [weak self] in
+                    guard let self = self else { return }
+                    if self.isAdded && self.view != nil { self.updateHud() }
+                }
+            }
+        })
         possessionText = view.findViewById(R.id.oneOnOnePossession)
         statusText = view.findViewById(R.id.oneOnOneStatus)
         shotMeterCard = view.findViewById(R.id.oneOnOneShotMeterCard)

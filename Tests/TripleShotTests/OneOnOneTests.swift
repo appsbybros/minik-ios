@@ -18,7 +18,8 @@ import XCTest
 // exclusion sets, draw counts), botQuizDelayMs, botQuizRetryDelayMs, botQuestionCorrectDeadlineMs, the race
 // schedule as scheduleBotQuestionAttempt drives those helpers (choice before delay from one generator, wrong picks
 // excluded), forceBotRaceResolutionIfDeadlinePassed (fake clock), the gendered string choice, isRtlUi,
-// bidiSafeName, formatBotScoreText and bidiSafeQuestionPrompt (since Android bd01803 it hands the prompt to
+// bidiSafeName, formatBotScoreText (since Android 111205e / 9b10934 through ui/ScoreCell: the score on a line of its
+// own in a cell too narrow for the whole line) and bidiSafeQuestionPrompt (since Android bd01803 it hands the prompt to
 // QuestionBidi.forDisplay; QuestionBidi itself is tested with the model).
 // Constants added by Android f5bc7f9 (ARG_TOPICS, ARG_DEFENSE_LEVEL, the release meter, the % card, the fadeaway and
 // the bot's attack budget) and MIN_SHOT_CHANCE_PERCENT 5 are pinned from the f5bc7f9 source.
@@ -604,9 +605,11 @@ final class OneOnOneTests: XCTestCase {
 
     /// Android 6b21d6b (cbbbcf9): `bidiSafeName(raw) = PlayerNameText.isolate(raw)`: a first-strong isolate (FSI U+2068
     /// ... PDI U+2069) around every non-empty name in every language, unchanged when the name is already isolated as a
-    /// whole; the bot's score line isolates the name, and in RTL the whole line too (LRI ... PDI).
+    /// whole; the bot's score line isolates the name, and in RTL the whole line too (LRI ... PDI). Android 111205e
+    /// (9b10934): the line is ScoreCell's; a cell whose width is not known yet gets the one-line form.
     func testBidiSafeNameAndBotScoreLine() {
         let fragment = makeAttachedFragment()
+        fragment.botScoreText = ATextView()
         let lri = OneOnOneTests.LRI
         let pdi = OneOnOneTests.PDI
         let fsi = "\u{2068}"
@@ -636,6 +639,38 @@ final class OneOnOneTests: XCTestCase {
         setLanguage("fr")
         XCTAssertEqual(fragment.bidiSafeName(raw: "Maya"), fsi + "Maya" + pdi)
         XCTAssertEqual(fragment.formatBotScoreText(name: "Maya", score: 3), fsi + "Maya" + pdi + " \u{00B7} 3")
+    }
+
+    /// Android 111205e (9b10934, ui/ScoreCell): "name \u{00B7} score" stays on one line while it fits the cell's width at
+    /// the cell's own size; otherwise the score goes on a line of its own (never among the name's words) and the RTL
+    /// line is not isolated as a whole. The long name is the one of Android's ScoreCellTextTest.
+    func testBotScoreLinePutsTheScoreOnItsOwnLineWhenTheCellIsTooNarrow() {
+        let fragment = makeAttachedFragment()
+        let cell = ATextView()
+        fragment.botScoreText = cell
+        let lri = OneOnOneTests.LRI
+        let pdi = OneOnOneTests.PDI
+        let fsi = "\u{2068}"
+        let name = "Mia Essence Skies"
+        let oneLineWidth = Int(APaint(cell.paint).measureText(ScoreCellText.oneLine(name, "0", " \u{00B7} ")))
+        XCTAssertGreaterThan(oneLineWidth, 20)
+        let padding = cell.compoundPaddingLeft + cell.compoundPaddingRight
+        func layOut(_ width: Int) {
+            cell.measure(AMeasureSpec.makeMeasureSpec(width + padding, AMeasureSpec.EXACTLY),
+                         AMeasureSpec.makeMeasureSpec(0, AMeasureSpec.UNSPECIFIED))
+            cell.layout(0, 0, cell.measuredWidth, cell.measuredHeight)
+        }
+
+        setLanguage("he")
+        layOut(oneLineWidth)   // exactly as wide as the line: it fits
+        XCTAssertEqual(fragment.formatBotScoreText(name: name, score: 0), lri + fsi + name + pdi + " \u{00B7} 0" + pdi)
+        layOut(oneLineWidth - 10)
+        XCTAssertEqual(fragment.formatBotScoreText(name: name, score: 0), fsi + name + pdi + "\n0")
+
+        setLanguage("en")
+        XCTAssertEqual(fragment.formatBotScoreText(name: name, score: 0), fsi + name + pdi + "\n0")
+        layOut(oneLineWidth + 10)
+        XCTAssertEqual(fragment.formatBotScoreText(name: name, score: 0), fsi + name + pdi + " \u{00B7} 0")
     }
 
     /// Android bd01803: `bidiSafeQuestionPrompt(raw) = QuestionBidi.forDisplay(raw, isRtlUi())`.

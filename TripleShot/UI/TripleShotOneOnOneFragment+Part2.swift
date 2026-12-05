@@ -1,7 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android b0a04a9), part 2 of 2: lines 1658-3416 (1636-3383 at 6b21d6b,
-// 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358 at 2ba5512) (spec 16-one2). Android b0a04a9 (7bcead3): the
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 111205e), part 2 of 2: lines 1662-3419 (1658-3416 at b0a04a9,
+// 1636-3383 at 6b21d6b, 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358 at 2ba5512) (spec 16-one2). Android
+// 111205e (9b10934): the bot's score line (`formatBotScoreText`) is ui/ScoreCell: "name \u{00B7} score" on one line
+// when it fits the cell (in a right-to-left screen still isolated as a whole), otherwise the isolated name and the
+// score on a line of its own. Android b0a04a9 (7bcead3): the
 // first two times the computer has the ball in a match, the status line says how to defend
 // (minik_swish_one_on_one_defense_hint, DEFENSE_HINT_TIMES; the counter `defenseHintsShown` is a stored property of
 // part 1). Android 6b21d6b (d01feaf, cbbbcf9): a name in a sentence
@@ -1338,7 +1341,7 @@ extension TripleShotOneOnOneFragment {
         }
     }
 
-    // MARK: - Bidi and gendered strings (L2878-2924)
+    // MARK: - Bidi and gendered strings (L2963-3000 at 111205e)
 
     func isRtlUi() -> Bool {
         // `(ConfigurationCompat.getLocales(resources.configuration)[0] ?: Locale.getDefault()).language.orEmpty()`
@@ -1360,12 +1363,11 @@ extension TripleShotOneOnOneFragment {
         return QuestionBidi.forDisplay(text: raw, rtl: isRtlUi())
     }
 
+    /** "name \u{00B7} score", or the name with the score on its own line when that does not fit ([ScoreCell]). */
     func formatBotScoreText(name: String, score: Int) -> String {
-        if isRtlUi() {
-            return Self.ONE2_LRI + bidiSafeName(raw: name) + " \u{00B7} " + String(score) + Self.ONE2_PDI
-        } else {
-            return bidiSafeName(raw: name) + " \u{00B7} " + String(score)
-        }
+        let text = ScoreCell.text(botScoreText, name, "\(score)", " \u{00B7} ")
+        // Kotlin `'\n' !in text`.
+        return isRtlUi() && !text.utf16.contains(0x0A) ? Self.ONE2_LRI + text + Self.ONE2_PDI : text
     }
 
     /// Kotlin `neutralRes: Int = maleRes`: nil stands for "not passed" (a Swift default cannot read another parameter).
@@ -1395,7 +1397,7 @@ extension TripleShotOneOnOneFragment {
         )
     }
 
-    // MARK: - HUD (L2926-2998)
+    // MARK: - HUD (L3002-3074 at 111205e)
 
     func updateHud() {
         humanScoreText.text = getString(

@@ -124,7 +124,7 @@ final class DialogsTests: XCTestCase {
         // Android 6b21d6b (d01feaf): OVR = (inside + midRange + threePoint + speed + strength + jumping + blocking +
         // stealing + ballHandling) / 9 (Jumping where Height was), over the owner's new ratings (Kyra and Gaya apart).
         let expected: [(id: String, name: String, ovr: Int)] = [
-            ("bob", "BOB", 59), ("woman_dark", "Maya", 77), ("rooza", "Rooza", 78), ("nova", "Mia Essence Skies", 85),
+            ("bob", "BOB", 59), ("woman_dark", "Maya", 77), ("rooza", "Rooza", 78), ("nova", "Mia", 85),
             ("unicorn_32", "Dunkicorn", 70), ("coach_67", "Coach 67", 73), ("zephyr", "Comet", 85), ("kyra", "Gaya", 86),
             ("kyra_original", "Kyra", 84), ("flare", "FLARE", 84), ("ace_23", "Ace 23", 81), ("buddy_23", "Buddy 23", 73)
         ]
