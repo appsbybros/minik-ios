@@ -1,8 +1,10 @@
 import Foundation
 
-// Port of model/QuestionTopics.kt (Android 69f01a4), statement by statement. Android cfa656a / fd25703 / 22118f6 added
+// Port of model/QuestionTopics.kt (Android 35474fa), statement by statement. Android cfa656a / fd25703 / 22118f6 added
 // Bagrut's seven new topics, Psychometric and SAT, the home button names of topics that share a name
-// (`buttonLabelFor`), `listsTopics`, `choosesAll` and the saved "every topic" setting of `savedSelection`.
+// (`buttonLabelFor`), `listsTopics`, `choosesAll` and the saved "every topic" setting of `savedSelection`. Android
+// 3f61e74 / 57034b1 added the "New AI fields" heading under Programming (ProgrammingGroup.AI_JOBS, the last heading)
+// and its seven topics after "AI coding tools", each with its own bank and saved level.
 // - Kotlin `object QuestionTopicCatalog` -> an enum with static members; `data class QuestionTopic` -> a Hashable struct
 //   (the data-class equality and hash of every property); `data class Selection` -> a Hashable struct.
 // - Kotlin `Set<String>` / `Set<QuestionCategory>` are insertion-ordered KLinkedSets (LinkedHashSet / `toSet()`), compared
@@ -25,6 +27,7 @@ enum ProgrammingGroup: String, KotlinEnum {
     case SCRIPTS
     case GAMES
     case GENERAL
+    case AI_JOBS
 
     private var hebrewLabel: String {
         switch self {
@@ -34,6 +37,7 @@ enum ProgrammingGroup: String, KotlinEnum {
         case .SCRIPTS: return "סקריפטים"
         case .GAMES: return "משחקים"
         case .GENERAL: return "כללי"
+        case .AI_JOBS: return "תחומי בינה מלאכותית חדשים"
         }
     }
 
@@ -45,6 +49,7 @@ enum ProgrammingGroup: String, KotlinEnum {
         case .SCRIPTS: return "Scripts"
         case .GAMES: return "Games"
         case .GENERAL: return "General"
+        case .AI_JOBS: return "New AI fields"
         }
     }
 
@@ -237,6 +242,15 @@ enum QuestionTopicCatalog {
         prog("prog_blender", "Blender", .GAMES),
         prog("prog_basics", "Programming basics & interviews", .GENERAL, hebrew: "יסודות תכנות וראיונות"),
         prog("prog_ai_coding", "AI coding tools", .GENERAL, hebrew: "כלי AI לתכנות"),
+        // The new AI fields (owner, 2026-12-05): each is a topic of its own, "they are big professions", named as a
+        // field rather than a job title. The keys keep their first names, so saved choices and progress stay valid.
+        prog("prog_aijob_orchestrator", "AI orchestration", .AI_JOBS, hebrew: "תזמור סוכני AI"),
+        prog("prog_aijob_guardian", "AI control and evals", .AI_JOBS, hebrew: "בקרה והערכה של AI"),
+        prog("prog_aijob_inference_economics", "Token economics", .AI_JOBS, hebrew: "כלכלת טוקנים"),
+        prog("prog_aijob_physical_ai", "Physical AI", .AI_JOBS, hebrew: "בינה מלאכותית פיזית"),
+        prog("prog_aijob_loop_engineer", "Agent loops", .AI_JOBS, hebrew: "לולאות סוכנים (Loop)"),
+        prog("prog_aijob_gtm_engineer", "GTM engineering", .AI_JOBS, hebrew: "הנדסת GTM"),
+        prog("prog_aijob_fde", "Forward deployed engineering", .AI_JOBS, hebrew: "הנדסת FDE"),
         sci("sci_physics", "Physics", "פיזיקה"),
         sci("sci_chemistry", "Chemistry", "כימיה"),
         sci("sci_biology", "Biology", "ביולוגיה"),

@@ -3,7 +3,9 @@ import Metal
 import QuartzCore
 import UIKit
 
-// Port of view/TripleShotGpuWorldView.kt (Android b0a04a9; 5964af7: `cameraEye()` and the host's `worldFramed()`; 58296b9: the name labels sit PlayerSize.scaledM(2.65) above
+// Port of view/TripleShotGpuWorldView.kt (Android 35474fa; 521cb6c: `actorSocket(actor, inFront, blockDecision)`, where a
+// 1-on-1 block is decided; 65d8661: the answer letters drawn with game/AnswerLetterLook (drawAnswerLetter: a thin dark
+// outline with a soft shadow, then the white letter); 5964af7: `cameraEye()` and the host's `worldFramed()`; 58296b9: the name labels sit PlayerSize.scaledM(2.65) above
 // the feet; d01feaf: that height follows the character's real height, PlayerSize.characterScale), statement by statement (spec 06 sections 3.5, 4.1-4.4, 4.11, 8 and 9.3): TripleShotSpriteRegion, TripleShotPreparedTexture, TripleShotGpuWorldView and
 // TripleShotWorldHostView. The texture work of `decode` / `prepareActor` lives in TripleShotTextureFactory.swift.
 // Matches Android 69f01a4: bd01803 added the host view's read-only `gameplayScreenBounds()` (TripleShotGameplayBounds
@@ -154,14 +156,18 @@ final class TripleShotGpuWorldView: AView, TripleShotWorldSink {
     }
     func project(p: CourtPoint) -> (first: Float, second: Float)? { return premiumRenderer.project(point: p) }
     func cameraEye() -> CourtPoint { return premiumRenderer.cameraEye() }
-    func actorSocket(actor: TripleShotWorldActor, inFront: Bool = true) -> CourtPoint { return premiumRenderer.socket(actor: actor, inFront: inFront) }
+    func actorSocket(actor: TripleShotWorldActor, inFront: Bool = true, blockDecision: Bool = false) -> CourtPoint {
+        return premiumRenderer.socket(actor: actor, inFront: inFront, blockDecision: blockDecision)
+    }
     func screenGround(x: Float, y: Float) -> CourtPoint? { return premiumRenderer.screenGround(x: x, y: y) }
     func actorBounds(actor: TripleShotWorldActor) -> ARectF? { return premiumRenderer.actorBounds(actor: actor) }
     func isWorldReady() -> Bool { return premiumRenderer.ready }
 
     // Kotlin positional call forms (`gpuWorld.project(p)`, `gpuWorld.actorSocket(actor, inFront)`, ...).
     func project(_ p: CourtPoint) -> (first: Float, second: Float)? { return project(p: p) }
-    func actorSocket(_ actor: TripleShotWorldActor, _ inFront: Bool = true) -> CourtPoint { return actorSocket(actor: actor, inFront: inFront) }
+    func actorSocket(_ actor: TripleShotWorldActor, _ inFront: Bool = true, _ blockDecision: Bool = false) -> CourtPoint {
+        return actorSocket(actor: actor, inFront: inFront, blockDecision: blockDecision)
+    }
     func screenGround(_ x: Float, _ y: Float) -> CourtPoint? { return screenGround(x: x, y: y) }
     func actorBounds(_ actor: TripleShotWorldActor) -> ARectF? { return actorBounds(actor: actor) }
 
@@ -304,7 +310,13 @@ private final class TripleShotWorldOverlayView: AView {
         host.textPaint.color = AColor.WHITE
         host.textPaint.textSize = AResources.density * 14
         for marker in scene.markers {
-            if let p = host.gpuWorld.project(p: marker.position) { canvas.drawText(marker.text, p.first, p.second, host.textPaint) }
+            if let p = host.gpuWorld.project(p: marker.position) {
+                if marker.answerLetter {
+                    host.drawAnswerLetter(canvas: canvas, text: marker.text, x: p.first, y: p.second)
+                } else {
+                    canvas.drawText(marker.text, p.first, p.second, host.textPaint)
+                }
+            }
         }
     }
 }
@@ -353,6 +365,27 @@ class TripleShotWorldHostView: AFrameLayout {
         return paint
     }()
     private let overlay = TripleShotWorldOverlayView()
+    // Answer letters (game/AnswerLetterLook): a thin dark outline with a soft shadow under it, then the white letter.
+    private let letterOutlinePaint: APaint = {
+        let paint = APaint(APaint.ANTI_ALIAS_FLAG)
+        paint.textAlign = APaint.Align.CENTER; paint.typeface = ATypeface.DEFAULT_BOLD
+        paint.style = APaint.Style.STROKE; paint.strokeJoin = APaint.Join.ROUND; paint.color = AnswerLetterLook.OUTLINE_ARGB
+        paint.setShadowLayer(3, 0, 2, AColor.BLACK)
+        return paint
+    }()
+    private let letterFillPaint: APaint = {
+        let paint = APaint(APaint.ANTI_ALIAS_FLAG)
+        paint.textAlign = APaint.Align.CENTER; paint.typeface = ATypeface.DEFAULT_BOLD
+        paint.color = AnswerLetterLook.FILL_ARGB
+        return paint
+    }()
+    fileprivate func drawAnswerLetter(canvas: ACanvas, text: String, x: Float, y: Float) {
+        let density = resources.displayMetrics.density
+        let size = AnswerLetterLook.textSizePx(density: density)
+        letterOutlinePaint.textSize = size; letterOutlinePaint.strokeWidth = AnswerLetterLook.outlineWidthPx(density: density)
+        letterFillPaint.textSize = size
+        canvas.drawText(text, x, y, letterOutlinePaint); canvas.drawText(text, x, y, letterFillPaint)
+    }
 
     override init() {
         super.init()

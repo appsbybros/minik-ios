@@ -1,8 +1,11 @@
 import Foundation
 
-// Port of view/TripleShotCourtView.kt (Android b0a04a9), lines 6365-9091 (5928-8593 at 6b21d6b, 5807-8431 at fea74ed, 5771-8390 at 8720cf8,
+// Port of view/TripleShotCourtView.kt (Android 35474fa), lines 6457-9188 (6365-9091 at b0a04a9 and 111205e, 5928-8593 at 6b21d6b, 5807-8431 at fea74ed, 5771-8390 at 8720cf8,
 // 5767-8386 at 2ba5512, 5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
-// the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's). b0a04a9: the snapshot carries the balls
+// the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's).
+// 35474fa: the 1-on-1 balls of the snapshot are drawn through blockDrawn (game/BlockBallDrawing, 0497a72), a new shot
+// resets its block drawing, and the answer letters are markers with answerLetter (game/AnswerLetterLook, 65d8661).
+// b0a04a9: the snapshot carries the balls
 // still settling after their shot (with their alpha, game/ShotAftermath) and the answer spots the camera frames between
 // the question card and the exit button (framed / framedTop / framedBottom, game/FrameFit), plus the players while the
 // guide's panel stands at the bottom; a finished solo shot hands its ball to the settling balls; getting the shared ball
@@ -151,6 +154,7 @@ extension TripleShotCourtView {
         }
 
         physicsState = state
+        humanShotBlockDrawing.reset(); humanShotBlockClockNanos = ASystem.nanoTime()
         physicsGeometry = geometry
         ballX = state.x
         ballY = state.y
@@ -253,10 +257,13 @@ extension TripleShotCourtView {
             let dunkBall: CourtPoint? = oneOnOneHumanDunkActive && !oneOnOneLooseBallActive ? oneOnOneHumanDunkBallWorld : nil
             let position: CourtPoint
             if shotFrameRunning, let state = state, let geometry = geometry {
-                position = humanShotPresentation.sample(
-                    state: state, geometry: geometry, hoop: hoop, verticalScale: Float(3.35) / (608 * t.scaleY))
+                // A blocked shot meets the drawn raised hand, and the ball it becomes eases back onto its real path (drawing only).
+                position = blockDrawn(humanShotPresentation.sample(
+                    state: state, geometry: geometry, hoop: hoop, verticalScale: Float(3.35) / (608 * t.scaleY)),
+                    (first: humanShotBlockDrawing, second: false))
             } else if oneOnOneLooseBallActive {
-                position = worldLooseBall?.position ?? humanShotPresentation.held
+                position = blockDrawn(worldLooseBall?.position ?? humanShotPresentation.held,
+                                      (first: humanShotBlockDrawing, second: false), (first: botShotBlockDrawing, second: true))
             } else if let dunkBall = dunkBall {
                 position = dunkBall
             } else {
@@ -298,8 +305,9 @@ extension TripleShotCourtView {
                 let dunkBall: CourtPoint? = oneOnOneBotDunkActive ? oneOnOneBotDunkBallWorld : nil
                 let position: CourtPoint
                 if botShotFrameRunning, let state = state, let geometry = geometry {
-                    position = botShotPresentation.sample(
-                        state: state, geometry: geometry, hoop: hoop, verticalScale: Float(3.35) / (608 * t.scaleY))
+                    position = blockDrawn(botShotPresentation.sample(
+                        state: state, geometry: geometry, hoop: hoop, verticalScale: Float(3.35) / (608 * t.scaleY)),
+                        (first: botShotBlockDrawing, second: true))
                 } else if let dunkBall = dunkBall {
                     position = dunkBall
                 } else {
@@ -373,7 +381,8 @@ extension TripleShotCourtView {
                 // Hebrew letters from U+05D0 (alef), A B C D otherwise; the device locale decides, as on Android.
                 let base = ["he", "iw"].contains(resources.configuration.locales[0].language) ? 0x05D0 : 0x41
                 let letter = String(Character(UnicodeScalar(UInt32(base + index))!))
-                markers.append(TripleShotWorldMarker(position: ground(p.x, p.y, 0.03), text: letter, selected: index == selectedStation))
+                markers.append(TripleShotWorldMarker(position: ground(p.x, p.y, 0.03), text: letter, selected: index == selectedStation,
+                                                     answerLetter: true))
             }
         }
         // Answer spots that can still be chosen stay on screen, between the question card and the exit button.

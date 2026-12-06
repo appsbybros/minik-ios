@@ -1,8 +1,14 @@
 import Foundation
 
-/// Port of `ui/TripleShotGameFragment.kt` (Android 111205e), part 1: Kotlin lines 1-1977 at 111205e (1-1973 at b0a04a9,
-/// 1-1959 at 6b21d6b and fea74ed, 1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b (cbbbcf9): Live HORSE
-/// names in sentences (the current player, the winner, the final penalty list) are isolated (model/PlayerNameText).
+/// Port of `ui/TripleShotGameFragment.kt` (Android 35474fa), part 1: Kotlin lines 1-1984 at 35474fa (1-1977 at 111205e,
+/// 1-1973 at b0a04a9, 1-1959 at 6b21d6b and fea74ed, 1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b
+/// (cbbbcf9): Live HORSE names in sentences (the current player, the winner, the final penalty list) are isolated
+/// (model/PlayerNameText).
+///
+/// Android 35474fa (d1b80ca): the person's own Shooting Challenge result waits for a tap in every mode
+/// (game/TurnResultFlow): against the computer that tap starts the computer player's turn (`runBotResponse`, part 2)
+/// instead of a 260 ms timer, and the answer review shows under the person's result against the computer too
+/// (`showQuestionUi`). Debug builds log each turn (TRIPLE_MSG humanTurn, ALog.i under `#if DEBUG`).
 ///
 /// Android 111205e (9b10934): the bot's name-and-score cell (`botScoreText`) chooses one or two lines by its width
 /// (ui/ScoreCell, part 2's `updateHud`), so a layout-change listener shows the HUD again once that width changes.
@@ -16,17 +22,17 @@ import Foundation
 /// button (`updateAnswerSpotBand`, part 2). The layout: the topic title 17 sp and not cut to one line, the help button a
 /// white pill with the triple_help icon, the guide's Back and Next real buttons, the result's Home a real pink button.
 ///
-/// This file declares the class, ALL stored properties of the whole Kotlin class (L89-230, the controls window state
-/// of L2680-2685 and the tutorial placement state of L2887-2904 at 111205e), every override of the
+/// This file declares the class, ALL stored properties of the whole Kotlin class (L93-234, the controls window state
+/// of L2710-2715 and the tutorial placement state of L2918-2935 at 35474fa), every override of the
 /// whole Kotlin file (DESIGN 2.10: `onDestroyView` forwards to `onDestroyView_impl` of part 2) and translates, in
-/// Kotlin order, every member of L232-1977: config from the arguments, insets, court / sensor wiring, court touch
+/// Kotlin order, every member of L236-1984: config from the arguments, insets, court / sensor wiring, court touch
 /// routing, the question / answer flow, the sensor listener, knowledge recording, `performShot`, the Live HORSE
 /// dispatcher and the local HORSE turn loop up to the bot's choices. It also builds the view tree of
 /// `res/layout/fragment_triple_shot_game.xml` in code (`TripleShotGameLayout`, registered for
 /// `R.layout.fragment_triple_shot_game`), with the same ids, attributes and params as the XML.
 ///
-/// Part 2 (Kotlin L1978-4286 at 111205e, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
-/// nested `TutorialStep` (Kotlin L62-68), `LiveTurnEvent` (L75-87) and `TutorialFit` (L2898 at 111205e), and the companion
+/// Part 2 (Kotlin L1985-4316 at 35474fa, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
+/// nested `TutorialStep` (Kotlin L66-72), `LiveTurnEvent` (L79-91) and `TutorialFit` (L2929 at 35474fa), and the companion
 /// constants and `newInstance` as statics.
 ///
 /// Android 2ba5512 (whole questions, owner 2026-12-02): questions, answers, HORSE messages and score-bar names are
@@ -1229,9 +1235,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 )
 
                 restoreUiLayering()
-                if !config.isBotMatch {
-                    showQuestionUi()
-                }
+                // The answer review under the person's result, against the computer too: the result now waits for a tap.
+                showQuestionUi()
                 updateHud()
 
                 feedbackShowing = true
@@ -1251,6 +1256,14 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                     question: q,
                     selectedIndex: selectedAnswerIndex
                 )
+                // QA: the person's own turn, for comparison with the computer player's (TRIPLE_MSG botTurn).
+                #if DEBUG
+                ALog.i(
+                    "TRIPLE_MSG",
+                    "humanTurn quality=\(chosen.qualityPercent) made=\(outcome.made) kind=\(shotResult.kind) " +
+                        "points=\(delta.totalPoints) total=\(scoring.totalScore) text=\(feedbackText.text.components(separatedBy: "\n").first ?? "")"
+                )
+                #endif
 
                 publishLiveState(
                     quality: chosen.qualityPercent,
@@ -1261,17 +1274,15 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                     step: TutorialStep.FREE_PLAY
                 )
 
-                if config.isBotMatch {
-                    // The visible bot reacts to the player's completed flight, then takes its own
-                    // real physics shot before the next question begins. Solo stays on the exact
-                    // same 1.25-second feedback path it used before bot rendering was added.
-                    handler.postDelayed({ [weak self] in
+                // The person's result stays until they tap, in every mode (TurnResultFlow, 2026-12-05): against
+                // the computer it vanished after 260 ms, when the computer player's turn began, though it says "Tap anywhere
+                // to continue". Against the computer that tap starts the computer's turn; the question's turns are not over
+                // yet, so shotInProgress stays set until the computer's result.
+                if TurnResultFlow.afterPersonResult(config.isBotMatch) == TurnResultFlow.Next.COMPUTER_TURN {
+                    waitForTapToContinue { [weak self] in
                         guard let self else { return }
-                        if !isAdded || ended {
-                            return
-                        }
-                        runBotResponse(question: q)
-                    }, TripleShotGameFragment.BOT_RESPONSE_DELAY_MS)
+                        if isAdded && !ended { runBotResponse(question: q) }
+                    }
                 } else {
                     shotInProgress = false
                     waitForTapToContinue { [weak self] in

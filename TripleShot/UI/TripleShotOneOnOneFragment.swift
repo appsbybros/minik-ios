@@ -1,13 +1,15 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 111205e), part 1 of 2: lines 1-1661 (1-1657 at b0a04a9, 1-1635
-// at 6b21d6b, 1-1633 at fea74ed) (spec 15-one1). Android 111205e (9b10934): the bot's score cell chooses one or two
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 35474fa), part 1 of 2: lines 1-1663 (1-1661 at 111205e, 1-1657 at
+// b0a04a9, 1-1635 at 6b21d6b, 1-1633 at fea74ed) (spec 15-one1). Android 35474fa (0497a72): "Exit game" in the question
+// box asks first (part 2's `confirmLeaveGame`, the stored `leaveDialog` of Kotlin L3183 is declared here), and
+// `onDestroyView` closes that window. Android 111205e (9b10934): the bot's score cell chooses one or two
 // lines by its width (ui/ScoreCell, part 2's `formatBotScoreText`), so a layout-change listener shows the HUD again
 // once that width changes. Android b0a04a9 (7bcead3, 4d89240, c8a39a6): every defensive tap is answered on the
 // status line (`setOneOnOneStealEventListener`: reaching, running to the ball, knocked loose, touched but kept, short,
 // blocked by the body, gave up); a tap without the ball runs for it and reaches when close enough
 // (`courtView.oneOnOneHumanStealTap()`), and a finger that starts moving steers again (`cancelOneOnOneStealChase`). The
-// stored property `defenseHintsShown` (Kotlin L2043) is declared here with the others.
+// stored property `defenseHintsShown` (Kotlin L2049 at 35474fa) is declared here with the others.
 // Android 6b21d6b (d01feaf): the court gets each player's size score (`ratings.sizeRating`, from the
 // real height) where it took the old 0..100 height rating, and the real heights (`botHeightM`, `humanHeightM`).
 //
@@ -114,8 +116,10 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     var lastTouchX: Float = 0
     var lastTouchY: Float = 0
     var botPossessionSerial: Int64 = 0
-    /** How many times this match already showed how to defend (minik_swish_one_on_one_defense_hint). Kotlin L2043. */
+    /** How many times this match already showed how to defend (minik_swish_one_on_one_defense_hint). Kotlin L2049. */
     var defenseHintsShown = 0
+    /** The "Exit game?" window of the question box while it is open (Kotlin L3183, `confirmLeaveGame`, part 2). */
+    var leaveDialog: AAlertDialog? = nil
     var botShotSearchAttempts = 0
     var botConsecutiveMisses = 0
     // Carries the attack's chosen left/right finishing channel into the layup/dunk gather.
@@ -359,7 +363,7 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         questionContinueButton = view.findViewById(R.id.oneOnOneQuestionContinue)
         questionContinueButton.setOnClickListener { [weak self] _ in self?.continueAfterPossessionQuestion() }
         let questionExitButton: AButton = view.findViewById(R.id.oneOnOneQuestionExit)!
-        questionExitButton.setOnClickListener { [weak self] _ in self?.leaveToHome() }
+        questionExitButton.setOnClickListener { [weak self] _ in self?.confirmLeaveGame() }
         let answer1: AButton = view.findViewById(R.id.oneOnOneQuestionAnswer1)!
         let answer2: AButton = view.findViewById(R.id.oneOnOneQuestionAnswer2)!
         let answer3: AButton = view.findViewById(R.id.oneOnOneQuestionAnswer3)!
@@ -532,6 +536,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     }
 
     override func onDestroyView() {
+        leaveDialog?.dismiss()
+        leaveDialog = nil
         stopShotMeterUpdates(hide: true)
         quickShotGeneration += 1
         quickShotActive = false

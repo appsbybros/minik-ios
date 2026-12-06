@@ -35,7 +35,10 @@ import simd
 // over the b0a04a9 Kotlin, its replica's actorBounds updated (a flipped picture about its mirrored anchor, drawnAnchorX;
 // a picture with spread wings by its body box, BasketballSpreadWings.bodyBox01): the round-4 heights, Comet's redrawn
 // pictures and Gaya's and Comet's spread-wing pictures (their atlases grow to 2560 and 2944 px, within the 4096 px
-// budget). The older harness described next compiles the
+// budget). Regenerated for Android 35474fa by that harness over the 35474fa Kotlin (the 111205e Kotlin reproduced every
+// previous row): the block pictures with one hand higher (270341b, view/BasketballBlockArt) replace the old block
+// pictures in the atlases of Dunkicorn, Ace 23, Buddy 23, Rooza, BOB, Kyra and Gaya (Kyra's grows to 1664 px); no
+// `actors` case draws a block, so those rows are unchanged. The older harness described next compiles the
 // Kotlin: TripleShotWorldMath.kt, TripleShotWorldSnapshot.kt,
 // TripleShotAtmosphereRenderer.kt, TripleShotPlayerRenderer.kt, the character catalog and BasketballFeedbackArt, and
 // replicates statement by statement the parts of TripleShotPremiumRenderer.kt / TripleShotGpuWorldView.kt that need GL
@@ -150,7 +153,7 @@ private enum RendererGolden {
     coach_67 88 83 2944
     zephyr 62 60 2944
     kyra 55 53 2560
-    kyra_original 50 48 1536
+    kyra_original 50 48 1664
     flare 57 55 2048
     ace_23 77 73 2304
     buddy_23 76 72 2560
@@ -177,11 +180,11 @@ private enum RendererGolden {
     bob basket_bob_19 446 326 196 190 196 190
     bob basket_bob_20 646 326 193 192 193 192
     bob basket_bob_18 843 326 206 197 206 197
-    bob basket_bob_extra_04 1053 326 162 320 168 332
-    bob basket_bob_extra_05 1219 326 170 320 175 330
-    bob basket_bob_extra_03 1393 326 164 320 172 335
-    bob basket_bob_extra_07 1561 326 165 320 172 334
-    bob basket_bob_extra_08 1730 326 141 320 144 327
+    bob basket_bob_highblock_back 1053 326 186 320 297 512
+    bob basket_bob_highblock_side 1243 326 172 320 260 484
+    bob basket_bob_highblock_front 1419 326 206 320 313 486
+    bob basket_bob_extra_07 1629 326 165 320 172 334
+    bob basket_bob_extra_08 1798 326 141 320 144 327
     bob basket_bob_extra_06 2 650 178 320 187 336
     bob basket_bob_21 184 650 146 237 146 237
     bob basket_bob_22 334 650 129 239 129 239
@@ -280,19 +283,19 @@ private enum RendererGolden {
     rooza basket_rooza_19 1057 326 186 207 186 207
     rooza basket_rooza_20 1247 326 189 212 189 212
     rooza basket_rooza_18 1440 326 195 205 195 205
-    rooza basket_rooza_extra_04 1639 326 256 320 257 321
-    rooza basket_rooza_extra_05 2 650 210 320 211 321
-    rooza basket_rooza_extra_03 216 650 240 320 263 350
-    rooza basket_rooza_extra_07 460 650 187 320 198 339
-    rooza basket_rooza_extra_08 651 650 178 320 195 351
-    rooza basket_rooza_extra_06 833 650 186 320 197 339
-    rooza basket_rooza_21 1023 650 141 236 141 236
-    rooza basket_rooza_22 1168 650 129 248 129 248
-    rooza basket_rooza_23 1301 650 139 234 139 234
-    rooza basket_rooza_02 1444 650 134 247 134 247
-    rooza basket_rooza_05 1582 650 106 248 106 248
-    rooza basket_rooza_07 1692 650 184 236 184 236
-    rooza basket_rooza_03 1880 650 116 249 116 249
+    rooza basket_rooza_highblock_back 1639 326 208 320 355 546
+    rooza basket_rooza_highblock_side 2 650 217 320 303 446
+    rooza basket_rooza_highblock_front 223 650 199 320 347 559
+    rooza basket_rooza_extra_07 426 650 187 320 198 339
+    rooza basket_rooza_extra_08 617 650 178 320 195 351
+    rooza basket_rooza_extra_06 799 650 186 320 197 339
+    rooza basket_rooza_21 989 650 141 236 141 236
+    rooza basket_rooza_22 1134 650 129 248 129 248
+    rooza basket_rooza_23 1267 650 139 234 139 234
+    rooza basket_rooza_02 1410 650 134 247 134 247
+    rooza basket_rooza_05 1548 650 106 248 106 248
+    rooza basket_rooza_07 1658 650 184 236 184 236
+    rooza basket_rooza_03 1846 650 116 249 116 249
     rooza basket_rooza_06 2 974 109 241 109 241
     rooza basket_rooza_08 115 974 193 236 193 236
     rooza basket_rooza_04 312 974 110 250 110 250
@@ -326,12 +329,12 @@ private enum RendererGolden {
     rooza basket_rooza_17_left 200 1946 147 240 147 240
     rooza basket_rooza_20_left 351 1946 189 212 189 212
     rooza basket_rooza_18_left 544 1946 195 205 195 205
-    rooza basket_rooza_extra_05_left 743 1946 210 320 211 321
-    rooza basket_rooza_extra_08_left 957 1946 178 320 195 351
-    rooza basket_rooza_23_left 1139 1946 139 234 139 234
-    rooza basket_rooza_02_left 1282 1946 134 247 134 247
-    rooza basket_rooza_07_left 1420 1946 184 236 184 236
-    rooza basket_rooza_08_left 1608 1946 193 236 193 236
+    rooza basket_rooza_highblock_side_left 743 1946 217 320 303 446
+    rooza basket_rooza_extra_08_left 964 1946 178 320 195 351
+    rooza basket_rooza_23_left 1146 1946 139 234 139 234
+    rooza basket_rooza_02_left 1289 1946 134 247 134 247
+    rooza basket_rooza_07_left 1427 1946 184 236 184 236
+    rooza basket_rooza_08_left 1615 1946 193 236 193 236
     nova nova_idle_back 2 2 135 320 381 900
     nova nova_idle_front 141 2 223 320 627 900
     nova nova_winner 368 2 172 320 483 900
@@ -407,15 +410,15 @@ private enum RendererGolden {
     unicorn_32 basket_unicorn_32_19 1425 326 232 199 232 199
     unicorn_32 basket_unicorn_32_20 1661 326 227 206 227 206
     unicorn_32 basket_unicorn_32_18 2 650 229 206 229 206
-    unicorn_32 basket_unicorn_32_extra_04 235 650 214 320 219 328
-    unicorn_32 basket_unicorn_32_extra_05 453 650 178 320 191 344
-    unicorn_32 basket_unicorn_32_extra_03 635 650 240 320 252 336
-    unicorn_32 basket_unicorn_32_extra_07 879 650 190 320 199 335
-    unicorn_32 basket_unicorn_32_extra_08 1073 650 198 320 220 356
-    unicorn_32 basket_unicorn_32_extra_06 1275 650 176 320 189 344
-    unicorn_32 basket_unicorn_32_21 1455 650 167 241 167 241
-    unicorn_32 basket_unicorn_32_22 1626 650 172 226 172 226
-    unicorn_32 basket_unicorn_32_23 1802 650 153 242 153 242
+    unicorn_32 basket_unicorn_32_highblock_back 235 650 201 320 341 544
+    unicorn_32 basket_unicorn_32_highblock_side 440 650 202 320 282 447
+    unicorn_32 basket_unicorn_32_highblock_front 646 650 239 320 372 499
+    unicorn_32 basket_unicorn_32_extra_07 889 650 190 320 199 335
+    unicorn_32 basket_unicorn_32_extra_08 1083 650 198 320 220 356
+    unicorn_32 basket_unicorn_32_extra_06 1285 650 176 320 189 344
+    unicorn_32 basket_unicorn_32_21 1465 650 167 241 167 241
+    unicorn_32 basket_unicorn_32_22 1636 650 172 226 172 226
+    unicorn_32 basket_unicorn_32_23 1812 650 153 242 153 242
     unicorn_32 basket_unicorn_32_02 2 974 140 252 140 252
     unicorn_32 basket_unicorn_32_05 146 974 165 250 165 250
     unicorn_32 basket_unicorn_32_07 315 974 210 227 210 227
@@ -453,12 +456,12 @@ private enum RendererGolden {
     unicorn_32 basket_unicorn_32_17_left 1514 1946 152 262 152 262
     unicorn_32 basket_unicorn_32_19_left 1670 1946 232 199 232 199
     unicorn_32 basket_unicorn_32_20_left 2 2270 227 206 227 206
-    unicorn_32 basket_unicorn_32_extra_05_left 233 2270 178 320 191 344
-    unicorn_32 basket_unicorn_32_extra_08_left 415 2270 198 320 220 356
-    unicorn_32 basket_unicorn_32_23_left 617 2270 153 242 153 242
-    unicorn_32 basket_unicorn_32_02_left 774 2270 140 252 140 252
-    unicorn_32 basket_unicorn_32_07_left 918 2270 210 227 210 227
-    unicorn_32 basket_unicorn_32_08_left 1132 2270 198 227 198 227
+    unicorn_32 basket_unicorn_32_highblock_side_left 233 2270 202 320 282 447
+    unicorn_32 basket_unicorn_32_extra_08_left 439 2270 198 320 220 356
+    unicorn_32 basket_unicorn_32_23_left 641 2270 153 242 153 242
+    unicorn_32 basket_unicorn_32_02_left 798 2270 140 252 140 252
+    unicorn_32 basket_unicorn_32_07_left 942 2270 210 227 210 227
+    unicorn_32 basket_unicorn_32_08_left 1156 2270 198 227 198 227
     coach_67 coach_67_back_standing 2 2 169 320 252 477
     coach_67 coach_67_front_defense 175 2 244 320 329 431
     coach_67 coach_67_front_celebrate 423 2 196 320 283 462
@@ -622,39 +625,39 @@ private enum RendererGolden {
     kyra basket_gaya_ground_19 778 650 256 222 256 222
     kyra basket_gaya_ground_20 1038 650 256 222 256 222
     kyra basket_gaya_ground_18 1298 650 256 222 256 222
-    kyra basket_kyra_wings_block_back 1558 650 384 256 640 427
-    kyra basket_kyra_wings_block_side 2 931 281 320 459 522
-    kyra basket_kyra_wings_block_front 287 931 384 248 646 417
-    kyra basket_kyra_wings_rebound_back 675 931 384 258 605 406
-    kyra basket_kyra_wings_rebound_side 1063 931 258 320 441 546
-    kyra basket_kyra_wings_rebound_front 1325 931 384 220 750 430
-    kyra basket_kyra_wings_dunk_front 2 1255 384 262 597 407
-    kyra basket_kyra_wings_dunk_back 390 1255 384 264 657 451
-    kyra basket_kyra_wings_dunk_side 778 1255 299 320 482 516
-    kyra basket_gaya_ground_22 1081 1255 256 222 256 222
-    kyra basket_gaya_ground_23 1341 1255 256 222 256 222
-    kyra basket_gaya_ground_21 1601 1255 256 222 256 222
-    kyra basket_gaya_ground_02 2 1579 256 277 256 277
-    kyra basket_gaya_ground_05 262 1579 256 277 256 277
-    kyra basket_gaya_ground_07 522 1579 256 251 256 251
-    kyra basket_gaya_ground_03 782 1579 256 277 256 277
-    kyra basket_gaya_ground_06 1042 1579 256 251 256 251
-    kyra basket_gaya_ground_08 1302 1579 256 251 256 251
-    kyra basket_gaya_ground_04 1562 1579 256 277 256 277
-    kyra basket_kyra_diag_front_idle 1822 1579 146 320 156 341
-    kyra basket_kyra_diag_front_run1 2 1903 172 320 178 331
-    kyra basket_kyra_diag_front_run2 178 1903 172 320 178 332
-    kyra basket_kyra_diag_front_low 354 1903 180 320 184 328
-    kyra basket_kyra_wings_dset_front 538 1903 384 253 711 469
-    kyra basket_kyra_wings_drel_front 926 1903 384 267 731 509
-    kyra basket_kyra_diag_front_dribble 1314 1903 256 297 256 297
-    kyra basket_kyra_diag_back_idle 1574 1903 141 320 150 341
-    kyra basket_kyra_diag_back_run1 1719 1903 178 320 184 330
-    kyra basket_kyra_diag_back_run2 2 2227 181 320 188 333
-    kyra basket_kyra_diag_back_low 187 2227 182 317 182 317
-    kyra basket_kyra_wings_dset_back 373 2227 384 240 773 484
-    kyra basket_kyra_wings_drel_back 761 2227 384 266 704 487
-    kyra basket_kyra_diag_back_dribble 1149 2227 214 278 214 278
+    kyra basket_kyra_wings_highblock_back 1558 650 384 279 664 483
+    kyra basket_kyra_wings_highblock_side 2 933 297 320 489 526
+    kyra basket_kyra_wings_highblock_front 303 933 384 281 687 502
+    kyra basket_kyra_wings_rebound_back 691 933 384 258 605 406
+    kyra basket_kyra_wings_rebound_side 1079 933 258 320 441 546
+    kyra basket_kyra_wings_rebound_front 1341 933 384 220 750 430
+    kyra basket_kyra_wings_dunk_front 2 1257 384 262 597 407
+    kyra basket_kyra_wings_dunk_back 390 1257 384 264 657 451
+    kyra basket_kyra_wings_dunk_side 778 1257 299 320 482 516
+    kyra basket_gaya_ground_22 1081 1257 256 222 256 222
+    kyra basket_gaya_ground_23 1341 1257 256 222 256 222
+    kyra basket_gaya_ground_21 1601 1257 256 222 256 222
+    kyra basket_gaya_ground_02 2 1581 256 277 256 277
+    kyra basket_gaya_ground_05 262 1581 256 277 256 277
+    kyra basket_gaya_ground_07 522 1581 256 251 256 251
+    kyra basket_gaya_ground_03 782 1581 256 277 256 277
+    kyra basket_gaya_ground_06 1042 1581 256 251 256 251
+    kyra basket_gaya_ground_08 1302 1581 256 251 256 251
+    kyra basket_gaya_ground_04 1562 1581 256 277 256 277
+    kyra basket_kyra_diag_front_idle 1822 1581 146 320 156 341
+    kyra basket_kyra_diag_front_run1 2 1905 172 320 178 331
+    kyra basket_kyra_diag_front_run2 178 1905 172 320 178 332
+    kyra basket_kyra_diag_front_low 354 1905 180 320 184 328
+    kyra basket_kyra_wings_dset_front 538 1905 384 253 711 469
+    kyra basket_kyra_wings_drel_front 926 1905 384 267 731 509
+    kyra basket_kyra_diag_front_dribble 1314 1905 256 297 256 297
+    kyra basket_kyra_diag_back_idle 1574 1905 141 320 150 341
+    kyra basket_kyra_diag_back_run1 1719 1905 178 320 184 330
+    kyra basket_kyra_diag_back_run2 2 2229 181 320 188 333
+    kyra basket_kyra_diag_back_low 187 2229 182 317 182 317
+    kyra basket_kyra_wings_dset_back 373 2229 384 240 773 484
+    kyra basket_kyra_wings_drel_back 761 2229 384 266 704 487
+    kyra basket_kyra_diag_back_dribble 1149 2229 214 278 214 278
     kyra_original basket_kyra_original_01 2 2 209 225 209 225
     kyra_original basket_kyra_original_00 215 2 209 225 209 225
     kyra_original basket_kyra_original_33 428 2 209 185 209 185
@@ -675,34 +678,34 @@ private enum RendererGolden {
     kyra_original basket_kyra_original_19 1570 326 209 212 209 212
     kyra_original basket_kyra_original_20 1783 326 209 212 209 212
     kyra_original basket_kyra_original_18 2 650 209 212 209 212
-    kyra_original basket_kyra_original_28 215 650 209 195 209 195
-    kyra_original basket_kyra_original_29 428 650 209 195 209 195
-    kyra_original basket_kyra_original_27 641 650 209 195 209 195
-    kyra_original basket_kyra_original_31 854 650 209 185 209 185
-    kyra_original basket_kyra_original_32 1067 650 209 185 209 185
-    kyra_original basket_kyra_original_30 1280 650 209 185 209 185
-    kyra_original basket_kyra_original_21 1493 650 209 212 209 212
-    kyra_original basket_kyra_original_22 1706 650 209 212 209 212
-    kyra_original basket_kyra_original_23 2 866 209 212 209 212
-    kyra_original basket_kyra_original_02 215 866 209 225 209 225
-    kyra_original basket_kyra_original_05 428 866 209 225 209 225
-    kyra_original basket_kyra_original_07 641 866 209 202 209 202
-    kyra_original basket_kyra_original_03 854 866 209 225 209 225
-    kyra_original basket_kyra_original_06 1067 866 209 202 209 202
-    kyra_original basket_kyra_original_08 1280 866 209 202 209 202
-    kyra_original basket_kyra_original_04 1493 866 209 225 209 225
-    kyra_original basket_kyra_original_diag_front_idle 1706 866 133 320 142 342
-    kyra_original basket_kyra_original_diag_front_run1 1843 866 173 320 178 329
-    kyra_original basket_kyra_original_diag_front_run2 2 1190 164 320 170 331
-    kyra_original basket_kyra_original_diag_front_low 170 1190 160 289 160 289
-    kyra_original basket_kyra_original_diag_front_set 334 1190 120 320 152 405
-    kyra_original basket_kyra_original_diag_front_release 458 1190 123 320 150 390
-    kyra_original basket_kyra_original_diag_back_idle 585 1190 133 320 142 341
-    kyra_original basket_kyra_original_diag_back_run1 722 1190 175 320 182 333
-    kyra_original basket_kyra_original_diag_back_run2 901 1190 149 320 156 334
-    kyra_original basket_kyra_original_diag_back_low 1054 1190 180 306 180 306
-    kyra_original basket_kyra_original_diag_back_set 1238 1190 142 320 154 347
-    kyra_original basket_kyra_original_diag_back_release 1384 1190 135 320 146 345
+    kyra_original basket_kyra_original_highblock_back 215 650 188 320 245 416
+    kyra_original basket_kyra_original_highblock_side 407 650 153 320 191 400
+    kyra_original basket_kyra_original_highblock_front 564 650 222 320 263 379
+    kyra_original basket_kyra_original_31 790 650 209 185 209 185
+    kyra_original basket_kyra_original_32 1003 650 209 185 209 185
+    kyra_original basket_kyra_original_30 1216 650 209 185 209 185
+    kyra_original basket_kyra_original_21 1429 650 209 212 209 212
+    kyra_original basket_kyra_original_22 1642 650 209 212 209 212
+    kyra_original basket_kyra_original_23 2 974 209 212 209 212
+    kyra_original basket_kyra_original_02 215 974 209 225 209 225
+    kyra_original basket_kyra_original_05 428 974 209 225 209 225
+    kyra_original basket_kyra_original_07 641 974 209 202 209 202
+    kyra_original basket_kyra_original_03 854 974 209 225 209 225
+    kyra_original basket_kyra_original_06 1067 974 209 202 209 202
+    kyra_original basket_kyra_original_08 1280 974 209 202 209 202
+    kyra_original basket_kyra_original_04 1493 974 209 225 209 225
+    kyra_original basket_kyra_original_diag_front_idle 1706 974 133 320 142 342
+    kyra_original basket_kyra_original_diag_front_run1 1843 974 173 320 178 329
+    kyra_original basket_kyra_original_diag_front_run2 2 1298 164 320 170 331
+    kyra_original basket_kyra_original_diag_front_low 170 1298 160 289 160 289
+    kyra_original basket_kyra_original_diag_front_set 334 1298 120 320 152 405
+    kyra_original basket_kyra_original_diag_front_release 458 1298 123 320 150 390
+    kyra_original basket_kyra_original_diag_back_idle 585 1298 133 320 142 341
+    kyra_original basket_kyra_original_diag_back_run1 722 1298 175 320 182 333
+    kyra_original basket_kyra_original_diag_back_run2 901 1298 149 320 156 334
+    kyra_original basket_kyra_original_diag_back_low 1054 1298 180 306 180 306
+    kyra_original basket_kyra_original_diag_back_set 1238 1298 142 320 154 347
+    kyra_original basket_kyra_original_diag_back_release 1384 1298 135 320 146 345
     flare flare_back_standing 2 2 191 320 220 368
     flare flare_front_defense 197 2 282 320 289 328
     flare flare_front_celebrate 483 2 232 320 436 601
@@ -778,59 +781,59 @@ private enum RendererGolden {
     ace_23 basket_ace_23_19 843 326 220 202 220 202
     ace_23 basket_ace_23_20 1067 326 215 202 215 202
     ace_23 basket_ace_23_18 1286 326 198 202 198 202
-    ace_23 basket_ace_23_extra_04 1488 326 171 320 185 346
-    ace_23 basket_ace_23_extra_05 1663 326 160 320 175 351
-    ace_23 basket_ace_23_extra_03 1827 326 195 320 207 340
-    ace_23 basket_ace_23_extra_07 2 650 188 320 200 340
-    ace_23 basket_ace_23_extra_08 194 650 175 320 191 349
-    ace_23 basket_ace_23_extra_06 373 650 194 320 206 340
-    ace_23 basket_ace_23_21 571 650 160 249 160 249
-    ace_23 basket_ace_23_22 735 650 145 256 145 256
-    ace_23 basket_ace_23_23 884 650 153 246 153 246
-    ace_23 basket_ace_23_02 1041 650 77 261 77 261
-    ace_23 basket_ace_23_05 1122 650 126 262 126 262
-    ace_23 basket_ace_23_07 1252 650 170 230 170 230
-    ace_23 basket_ace_23_03 1426 650 121 263 121 263
-    ace_23 basket_ace_23_06 1551 650 119 236 119 236
-    ace_23 basket_ace_23_08 1674 650 182 229 182 229
-    ace_23 basket_ace_23_04 1860 650 119 263 119 263
-    ace_23 basket_ace_23_diag_front_idle 2 974 154 320 170 353
-    ace_23 basket_ace_23_diag_front_run1 160 974 223 320 224 322
-    ace_23 basket_ace_23_diag_front_run2 387 974 244 317 244 317
-    ace_23 basket_ace_23_diag_front_low 635 974 183 320 202 354
-    ace_23 basket_ace_23_diag_front_set 822 974 154 320 188 391
-    ace_23 basket_ace_23_diag_front_release 980 974 145 320 174 385
-    ace_23 basket_ace_23_diag_back_idle 1129 974 167 320 184 353
-    ace_23 basket_ace_23_diag_back_run1 1300 974 199 320 206 331
-    ace_23 basket_ace_23_diag_back_run2 1503 974 172 320 178 331
-    ace_23 basket_ace_23_diag_back_low 1679 974 227 320 232 327
-    ace_23 basket_ace_23_diag_back_set 2 1298 188 320 226 385
-    ace_23 basket_ace_23_diag_back_release 194 1298 179 320 208 372
-    ace_23 basket_ace_23_diag_front_left_idle 377 1298 150 320 166 354
-    ace_23 basket_ace_23_diag_front_left_run1 531 1298 223 320 224 322
-    ace_23 basket_ace_23_diag_front_left_run2 758 1298 242 318 242 318
-    ace_23 basket_ace_23_diag_front_left_low 1004 1298 174 320 194 356
-    ace_23 basket_ace_23_diag_front_left_set 1182 1298 141 320 174 394
-    ace_23 basket_ace_23_diag_front_left_release 1327 1298 141 320 170 386
-    ace_23 basket_ace_23_diag_back_left_idle 1472 1298 160 320 176 353
-    ace_23 basket_ace_23_diag_back_left_run1 1636 1298 190 320 196 330
-    ace_23 basket_ace_23_diag_back_left_run2 1830 1298 187 320 194 332
-    ace_23 basket_ace_23_diag_back_left_low 2 1622 221 320 226 327
-    ace_23 basket_ace_23_diag_back_left_set 227 1622 173 320 208 385
-    ace_23 basket_ace_23_diag_back_left_release 404 1622 175 320 204 373
-    ace_23 basket_ace_23_11_left 583 1622 132 229 132 229
-    ace_23 basket_ace_23_extra_02_left 719 1622 174 320 188 346
-    ace_23 basket_ace_23_form_side_set_left 897 1622 132 320 168 408
-    ace_23 basket_ace_23_17_left 1033 1622 122 269 122 269
-    ace_23 basket_ace_23_19_left 1159 1622 220 202 220 202
-    ace_23 basket_ace_23_20_left 1383 1622 215 202 215 202
-    ace_23 basket_ace_23_18_left 1602 1622 198 202 198 202
-    ace_23 basket_ace_23_extra_05_left 1804 1622 160 320 175 351
-    ace_23 basket_ace_23_extra_08_left 2 1946 175 320 191 349
-    ace_23 basket_ace_23_23_left 181 1946 153 246 153 246
-    ace_23 basket_ace_23_02_left 338 1946 77 261 77 261
-    ace_23 basket_ace_23_07_left 419 1946 170 230 170 230
-    ace_23 basket_ace_23_08_left 593 1946 182 229 182 229
+    ace_23 basket_ace_23_highblock_back 1488 326 202 320 313 496
+    ace_23 basket_ace_23_highblock_side 1694 326 195 320 274 450
+    ace_23 basket_ace_23_highblock_front 2 650 211 320 306 464
+    ace_23 basket_ace_23_extra_07 217 650 188 320 200 340
+    ace_23 basket_ace_23_extra_08 409 650 175 320 191 349
+    ace_23 basket_ace_23_extra_06 588 650 194 320 206 340
+    ace_23 basket_ace_23_21 786 650 160 249 160 249
+    ace_23 basket_ace_23_22 950 650 145 256 145 256
+    ace_23 basket_ace_23_23 1099 650 153 246 153 246
+    ace_23 basket_ace_23_02 1256 650 77 261 77 261
+    ace_23 basket_ace_23_05 1337 650 126 262 126 262
+    ace_23 basket_ace_23_07 1467 650 170 230 170 230
+    ace_23 basket_ace_23_03 1641 650 121 263 121 263
+    ace_23 basket_ace_23_06 1766 650 119 236 119 236
+    ace_23 basket_ace_23_08 2 974 182 229 182 229
+    ace_23 basket_ace_23_04 188 974 119 263 119 263
+    ace_23 basket_ace_23_diag_front_idle 311 974 154 320 170 353
+    ace_23 basket_ace_23_diag_front_run1 469 974 223 320 224 322
+    ace_23 basket_ace_23_diag_front_run2 696 974 244 317 244 317
+    ace_23 basket_ace_23_diag_front_low 944 974 183 320 202 354
+    ace_23 basket_ace_23_diag_front_set 1131 974 154 320 188 391
+    ace_23 basket_ace_23_diag_front_release 1289 974 145 320 174 385
+    ace_23 basket_ace_23_diag_back_idle 1438 974 167 320 184 353
+    ace_23 basket_ace_23_diag_back_run1 1609 974 199 320 206 331
+    ace_23 basket_ace_23_diag_back_run2 1812 974 172 320 178 331
+    ace_23 basket_ace_23_diag_back_low 2 1298 227 320 232 327
+    ace_23 basket_ace_23_diag_back_set 233 1298 188 320 226 385
+    ace_23 basket_ace_23_diag_back_release 425 1298 179 320 208 372
+    ace_23 basket_ace_23_diag_front_left_idle 608 1298 150 320 166 354
+    ace_23 basket_ace_23_diag_front_left_run1 762 1298 223 320 224 322
+    ace_23 basket_ace_23_diag_front_left_run2 989 1298 242 318 242 318
+    ace_23 basket_ace_23_diag_front_left_low 1235 1298 174 320 194 356
+    ace_23 basket_ace_23_diag_front_left_set 1413 1298 141 320 174 394
+    ace_23 basket_ace_23_diag_front_left_release 1558 1298 141 320 170 386
+    ace_23 basket_ace_23_diag_back_left_idle 1703 1298 160 320 176 353
+    ace_23 basket_ace_23_diag_back_left_run1 2 1622 190 320 196 330
+    ace_23 basket_ace_23_diag_back_left_run2 196 1622 187 320 194 332
+    ace_23 basket_ace_23_diag_back_left_low 387 1622 221 320 226 327
+    ace_23 basket_ace_23_diag_back_left_set 612 1622 173 320 208 385
+    ace_23 basket_ace_23_diag_back_left_release 789 1622 175 320 204 373
+    ace_23 basket_ace_23_11_left 968 1622 132 229 132 229
+    ace_23 basket_ace_23_extra_02_left 1104 1622 174 320 188 346
+    ace_23 basket_ace_23_form_side_set_left 1282 1622 132 320 168 408
+    ace_23 basket_ace_23_17_left 1418 1622 122 269 122 269
+    ace_23 basket_ace_23_19_left 1544 1622 220 202 220 202
+    ace_23 basket_ace_23_20_left 1768 1622 215 202 215 202
+    ace_23 basket_ace_23_18_left 2 1946 198 202 198 202
+    ace_23 basket_ace_23_highblock_side_left 204 1946 195 320 274 450
+    ace_23 basket_ace_23_extra_08_left 403 1946 175 320 191 349
+    ace_23 basket_ace_23_23_left 582 1946 153 246 153 246
+    ace_23 basket_ace_23_02_left 739 1946 77 261 77 261
+    ace_23 basket_ace_23_07_left 820 1946 170 230 170 230
+    ace_23 basket_ace_23_08_left 994 1946 182 229 182 229
     buddy_23 basket_buddy_23_01 2 2 139 247 139 247
     buddy_23 basket_buddy_23_00 145 2 180 246 180 246
     buddy_23 basket_buddy_23_extra_09 329 2 208 315 208 315
@@ -851,18 +854,18 @@ private enum RendererGolden {
     buddy_23 basket_buddy_23_19 1099 326 233 201 233 201
     buddy_23 basket_buddy_23_20 1336 326 244 199 244 199
     buddy_23 basket_buddy_23_18 1584 326 213 203 213 203
-    buddy_23 basket_buddy_23_extra_04 1801 326 177 320 184 332
-    buddy_23 basket_buddy_23_extra_05 2 650 165 320 173 335
-    buddy_23 basket_buddy_23_extra_03 171 650 202 320 208 330
-    buddy_23 basket_buddy_23_extra_07 377 650 190 320 197 332
-    buddy_23 basket_buddy_23_extra_08 571 650 178 320 184 331
-    buddy_23 basket_buddy_23_extra_06 753 650 180 320 186 331
-    buddy_23 basket_buddy_23_21 937 650 141 239 141 239
-    buddy_23 basket_buddy_23_22 1082 650 158 233 158 233
-    buddy_23 basket_buddy_23_23 1244 650 171 235 171 235
-    buddy_23 basket_buddy_23_02 1419 650 180 248 180 248
-    buddy_23 basket_buddy_23_05 1603 650 138 251 138 251
-    buddy_23 basket_buddy_23_07 1745 650 199 224 199 224
+    buddy_23 basket_buddy_23_highblock_back 1801 326 207 320 333 514
+    buddy_23 basket_buddy_23_highblock_side 2 650 172 320 260 485
+    buddy_23 basket_buddy_23_highblock_front 178 650 227 320 367 517
+    buddy_23 basket_buddy_23_extra_07 409 650 190 320 197 332
+    buddy_23 basket_buddy_23_extra_08 603 650 178 320 184 331
+    buddy_23 basket_buddy_23_extra_06 785 650 180 320 186 331
+    buddy_23 basket_buddy_23_21 969 650 141 239 141 239
+    buddy_23 basket_buddy_23_22 1114 650 158 233 158 233
+    buddy_23 basket_buddy_23_23 1276 650 171 235 171 235
+    buddy_23 basket_buddy_23_02 1451 650 180 248 180 248
+    buddy_23 basket_buddy_23_05 1635 650 138 251 138 251
+    buddy_23 basket_buddy_23_07 1777 650 199 224 199 224
     buddy_23 basket_buddy_23_03 2 974 141 243 141 243
     buddy_23 basket_buddy_23_06 147 974 136 232 136 232
     buddy_23 basket_buddy_23_08 287 974 197 223 197 223
@@ -897,8 +900,8 @@ private enum RendererGolden {
     buddy_23 basket_buddy_23_19_left 974 1946 233 201 233 201
     buddy_23 basket_buddy_23_20_left 1211 1946 244 199 244 199
     buddy_23 basket_buddy_23_18_left 1459 1946 213 203 213 203
-    buddy_23 basket_buddy_23_extra_05_left 1676 1946 165 320 173 335
-    buddy_23 basket_buddy_23_extra_08_left 1845 1946 178 320 184 331
+    buddy_23 basket_buddy_23_highblock_side_left 1676 1946 172 320 260 485
+    buddy_23 basket_buddy_23_extra_08_left 1852 1946 178 320 184 331
     buddy_23 basket_buddy_23_23_left 2 2270 171 235 171 235
     buddy_23 basket_buddy_23_02_left 177 2270 180 248 180 248
     buddy_23 basket_buddy_23_07_left 361 2270 199 224 199 224

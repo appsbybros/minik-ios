@@ -42,6 +42,13 @@ import XCTest
 //    BasketballSpreadWings.apply, so their block, rebound, dunk, set-point and follow-through slots, three-quarter shot
 //    frames and held rows show the basket_*_wings_* pictures). New catalog rows: WINGBOX, the body box of every picture
 //    with spread wings (BasketballSpreadWings.bodyBox01); the drawables list has the 29 spread-wing pictures.
+//    Regenerated for Android 35474fa by that harness over the 35474fa Kotlin (plus view/BasketballBlockArt; the stub R
+//    from the 35474fa drawable-sizes.json); the same harness over the 111205e Kotlin reproduced every previous row bit
+//    for bit. 270341b gave Dunkicorn, Ace 23, Buddy 23, Rooza, BOB, Kyra and Gaya block pictures with one hand higher
+//    (game/SpriteSet.ONE_HAND_HIGHER_BLOCKS, `find` passes every set through BasketballBlockArt.apply): their block SLOT
+//    rows, their RAW catalog digests, the LEFT rows of the four side pictures with writing, their BLOCK held and VIEW rows
+//    are the new ones, Gaya's three spread-wing block pictures have WINGBOX rows, and the drawables list has the 28 new
+//    pictures (the old block pictures stay: the switch brings them back and a 1-on-1 block is still decided at them).
 //    Floats are compared by bit pattern
 //    (`%08x` of floatToRawIntBits). Covered: the fully resolved catalog of the 12 roster ids (every slot: drawable,
 //    anchors, socket, display height, foreground rect), digests of the raw tables (including the frames that the
@@ -528,7 +535,8 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
             let name = String(line.split(separator: " ")[0])
             if !wingRows.contains(name) { XCTAssertNil(BasketballSpreadWings.bodyBox01(resId: name), name) }
         }
-        XCTAssertEqual(49, wingRows.count)
+        // Android 35474fa (270341b): + Gaya's three block pictures with one hand higher and her wings spread.
+        XCTAssertEqual(52, wingRows.count)
         // Every left-side picture of the atlas lists has its row, in the atlas order; every frame with a hand-table entry
         // has its HAND row.
         var allFrames: [CharacterSpriteFrame] = []
@@ -627,11 +635,21 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
             expected.shotBack.set = beforeWings.shotBack.set
             expected.diagonals = beforeWings.diagonals
             XCTAssertEqual(expected, beforeWings, it)
-            // Android b0a04a9 (c5ff414): `find` is BasketballSpreadWings.apply(it, BasketballDiagonalArt.apply(it) { ... }).
-            // With SpriteSet.SPREAD_WINGS_IN_AIR on, only Gaya ("kyra") and Comet ("zephyr") change: their airborne
-            // pictures, the shooting form's set pictures among them, are the spread-wing copies; every other set is the
-            // one BasketballDiagonalArt.apply gave.
-            XCTAssertEqual(found, BasketballSpreadWings.apply(characterId: it, set: beforeWings), it)
+            // Android 35474fa (270341b): BasketballBlockArt.apply (game/SpriteSet.ONE_HAND_HIGHER_BLOCKS on) comes between
+            // them and changes only the block pictures of Dunkicorn, Ace 23, Buddy 23, Rooza, BOB, Kyra and Gaya; it keeps
+            // the set it finished (Kotlin `finished`), like the other two.
+            let withBlocks = try XCTUnwrap(BasketballBlockArt.apply(characterId: it, set: beforeWings), it)
+            var expectedBlocks = beforeWings
+            if let block = BasketballBlockArt.block(characterId: it) {
+                XCTAssertNotEqual(beforeWings.block, block, it)
+                expectedBlocks.block = block
+            }
+            XCTAssertEqual(expectedBlocks, withBlocks, it)
+            // Android b0a04a9 (c5ff414): `find` is BasketballSpreadWings.apply(it, BasketballBlockArt.apply(it,
+            // BasketballDiagonalArt.apply(it) { ... })) since 35474fa. With SpriteSet.SPREAD_WINGS_IN_AIR on, only Gaya ("kyra")
+            // and Comet ("zephyr") change: their airborne pictures, the shooting form's set pictures and Gaya's new block
+            // pictures among them, are the spread-wing copies; every other set is the one BasketballBlockArt.apply gave.
+            XCTAssertEqual(found, BasketballSpreadWings.apply(characterId: it, set: withBlocks), it)
             if it == "kyra" || it == "zephyr" {
                 XCTAssertNotEqual(found, beforeWings, it)
                 XCTAssertEqual("basket_\(it)_wings_set_front", found.shotFront.set.resId, it)
@@ -641,8 +659,15 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
                 XCTAssertEqual(beforeWings.steal, found.steal, it)
                 XCTAssertEqual(beforeWings.locomotion, found.locomotion, it)
                 XCTAssertEqual(beforeWings.winner, found.winner, it)
+                if it == "kyra" {
+                    XCTAssertEqual("basket_kyra_wings_highblock_front", found.block?.front.resId, it)
+                    XCTAssertEqual("basket_kyra_wings_highblock_back", found.block?.back.resId, it)
+                    XCTAssertEqual("basket_kyra_wings_highblock_side", found.block?.side.resId, it)
+                } else {
+                    XCTAssertEqual(withBlocks.block, found.block, it)
+                }
             } else {
-                XCTAssertEqual(found, beforeWings, it)
+                XCTAssertEqual(found, withBlocks, it)
             }
         }
         XCTAssertNil(BasketballDiagonalArt.apply(characterId: "mia_angel", base: { nil }))
@@ -708,8 +733,8 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
 
     /// Every drawable the catalog files reference (TripleShotCharacterVisuals, BasketballSpriteCompletion,
     /// BasketballSupplement, BasketballFeedbackArt, since Android 6b21d6b BasketballDiagonalArt and BasketballLeftArt, and
-    /// since b0a04a9 BasketballSpreadWings: 944 names) is a drawable-nodpi image of this pixel size, and the Swift tables
-    /// reference exactly these names.
+    /// since b0a04a9 BasketballSpreadWings, since 35474fa BasketballBlockArt: 972 names) is a drawable-nodpi image of this
+    /// pixel size, and the Swift tables reference exactly these names.
     func testEveryReferencedDrawableIsADrawableNodpiImage() {
         var expected: [String: (Int, Int)] = [:]
         for line in visualsDrawables.split(separator: "\n") {
@@ -790,6 +815,16 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
             if let beforeWings = BasketballDiagonalArt.apply(characterId: id, base: { nil }) {
                 add(beforeWings)
                 for frame in TripleShotTextureFactory.spriteFrames(set: beforeWings, id: id) { reachable.insert(frame.resId) }
+                // Android 35474fa (270341b, 521cb6c): with game/SpriteSet.ONE_HAND_HIGHER_BLOCKS on, BasketballBlockArt.apply
+                // puts in the block pictures with one hand higher (Gaya's before her wings are spread too); the old block
+                // pictures stay in the tables (the switch brings them back) and still decide a 1-on-1 block
+                // (BasketballBlockArt.decidedBy, Gaya's with their wings spread), so count both.
+                if let withBlocks = BasketballBlockArt.apply(characterId: id, set: beforeWings) { add(withBlocks) }
+            }
+            if let block = TripleShotCharacterVisualCatalog.find(characterId: id)!.block {
+                for frame in [block.front, block.back, block.side] {
+                    if let old = BasketballBlockArt.decidedBy(frame: frame) { reachable.insert(old.resId) }
+                }
             }
         }
         let previews: Set<String> = ["character_preview_bob", "character_preview_rooza", "character_preview_nova",
@@ -1136,9 +1171,11 @@ final class TripleShotPlayerRendererTests: XCTestCase {
         // Composition order: Gaya's shot MID comes from the folded-wing art, her block/winner from the supplement.
         // Android b0a04a9 (c5ff414, SpriteSet.SPREAD_WINGS_IN_AIR): then BasketballSpreadWings swaps the airborne
         // pictures for their spread-wing copies; the set before the wings is the one BasketballDiagonalArt.apply keeps.
+        // Android 35474fa (270341b): her block pictures are the ones with one hand higher (BasketballBlockArt), with their
+        // own spread-wing copies.
         let gaya = TripleShotCharacterVisualCatalog.find(characterId: "kyra")!
         XCTAssertEqual("basket_gaya_ground_12", gaya.shotFront.mid.resId)
-        XCTAssertEqual("basket_kyra_wings_block_front", gaya.block?.front.resId)
+        XCTAssertEqual("basket_kyra_wings_highblock_front", gaya.block?.front.resId)
         XCTAssertEqual("basket_kyra_extra_09", gaya.winner.resId)
         XCTAssertEqual("basket_kyra_wings_release_front", gaya.shotFront.release?.resId)
         let gayaBeforeWings = BasketballDiagonalArt.apply(characterId: "kyra", base: { nil })!
@@ -1288,10 +1325,10 @@ final class TripleShotPlayerRendererTests: XCTestCase {
 
 // MARK: - Golden data (generated by work/t-visuals/gen_tests.py from golden.txt)
 
-private let VISUALS_CATALOG_ROWS = 1337
+private let VISUALS_CATALOG_ROWS = 1340
 private let VISUALS_RAW_ROWS = 31
 private let VISUALS_HELD_ROWS = 2064
-private let VISUALS_DRAWABLE_COUNT = 944
+private let VISUALS_DRAWABLE_COUNT = 972
 private let VISUALS_VIEW_ROWS = 1667
 
 /// TripleShotShotPresentation golden rows (harness `presentation()`).
@@ -1382,18 +1419,18 @@ RAW|completion|coach_67|753c3d36b4014aa7|37
 RAW|completion|zephyr|9cf7fd96b19946f1|37
 RAW|completion|flare|1201038fdc1d29db|37
 RAW|feedback|kyra|5b035c5932739dcc|37
-RAW|catalog|bob|564fe3821596bbf4|55
+RAW|catalog|bob|18ecd16fa254a191|55
 RAW|catalog|woman_dark|434d61df1970905a|62
-RAW|catalog|rooza|13c3f9a4004bb3bf|69
+RAW|catalog|rooza|81d8910926536e90|69
 RAW|catalog|nova|2e53e036a2298e48|62
-RAW|catalog|unicorn_32|72fef0054e2fb58d|69
+RAW|catalog|unicorn_32|61d8c060a830e926|69
 RAW|catalog|coach_67|12322403aaaf718a|76
 RAW|catalog|zephyr|f438c766f1cde4c|62
-RAW|catalog|kyra|6066215ceb23364d|55
-RAW|catalog|kyra_original|88e572da2db35fc6|55
+RAW|catalog|kyra|5f9a5c3f40c83aa9|55
+RAW|catalog|kyra_original|c9846aac3b98a8d9|55
 RAW|catalog|flare|ab415728e2706f7|62
-RAW|catalog|ace_23|1a7534a723ebb8d4|69
-RAW|catalog|buddy_23|56ec3a35d859bc6b|69
+RAW|catalog|ace_23|e09036e3e6bb965a|69
+RAW|catalog|buddy_23|86811129421c57fd|69
 RAW|fnv-check|abc|e71fa2190541574b|1
 RAW|nulls|true|true|true
 """
@@ -1421,9 +1458,9 @@ SLOT|bob|shotFront.release|basket_bob_15,3f000000,3f800000,4208a3d7,4111999a,434
 SLOT|bob|steal.back|basket_bob_19,3f000000,3f800000,430547ae,40d4cccd,4313d70a,-
 SLOT|bob|steal.side|basket_bob_20,3f000000,3f800000,43033d71,40d70a3e,4313d70a,-
 SLOT|bob|steal.front|basket_bob_18,3f000000,3f800000,430c147b,40dca3d7,4313d70a,-
-SLOT|bob|block.back|basket_bob_extra_04,3f000000,3f800000,42b8cccd,41547ae1,4335b333,-
-SLOT|bob|block.side|basket_bob_extra_05,3f000000,3f800000,42c08000,41533333,4344cccd,-
-SLOT|bob|block.front|basket_bob_extra_03,3f000000,3f800000,42bd3333,41566666,4334999a,-
+SLOT|bob|block.back|basket_bob_highblock_back,3f1c49ba,3f7e7d56,4382e71b,41d566cf,43536666,-
+SLOT|bob|block.side|basket_bob_highblock_side,3eff559b,3f7e69ad,4358c9bb,41c3ec57,43588000,-
+SLOT|bob|block.front|basket_bob_highblock_front,3f252bd4,3f7e69ad,4389cc5a,41c4bb99,43478000,-
 SLOT|bob|rebound.back|basket_bob_extra_07,3f000000,3f800000,42bd3333,4155c28f,4332999a,-
 SLOT|bob|rebound.side|basket_bob_extra_08,3f000000,3f800000,429e6666,415147ae,433b4ccd,-
 SLOT|bob|rebound.front|basket_bob_extra_06,3f000000,3f800000,42cdb333,41570a3d,433b0000,-
@@ -1510,9 +1547,9 @@ SLOT|rooza|shotFront.release|basket_rooza_15,3f000000,3f800000,421ccccd,410a51ec
 SLOT|rooza|steal.back|basket_rooza_19,3f000000,3f800000,42fcf5c3,40e7d70a,4330b333,-
 SLOT|rooza|steal.side|basket_rooza_20,3f000000,3f800000,4300851f,40ed70a4,43280000,-
 SLOT|rooza|steal.front|basket_rooza_18,3f000000,3f800000,4304999a,40e5999a,43280000,-
-SLOT|rooza|block.back|basket_rooza_extra_04,3f000000,3f800000,430d599a,414d70a4,43408000,-
-SLOT|rooza|block.side|basket_rooza_extra_05,3f000000,3f800000,42e8199a,414d70a4,43526666,-
-SLOT|rooza|block.front|basket_rooza_extra_03,3f000000,3f800000,4310a666,41600000,434ecccd,-
+SLOT|rooza|block.back|basket_rooza_highblock_back,3f127bb3,3f7e978d,439dd9cb,41da6667,436ee666,-
+SLOT|rooza|block.side|basket_rooza_highblock_side,3efcd35b,3f7f6fd2,43868c12,41b65326,43554ccd,-
+SLOT|rooza|block.front|basket_rooza_highblock_front,3f0f5c29,3f7f1412,4397be3c,41e64ed9,4383599a,-
 SLOT|rooza|rebound.back|basket_rooza_extra_07,3f000000,3f800000,42d9cccd,4158f5c3,4354e666,-
 SLOT|rooza|rebound.side|basket_rooza_extra_08,3f000000,3f800000,42d68000,4160a3d7,4350b333,-
 SLOT|rooza|rebound.front|basket_rooza_extra_06,3f000000,3f800000,42d8b333,4158f5c3,4356199a,-
@@ -1599,9 +1636,9 @@ SLOT|unicorn_32|shotFront.release|basket_unicorn_32_15,3f000000,3f800000,4230f5c
 SLOT|unicorn_32|steal.back|basket_unicorn_32_19,3f000000,3f800000,431dc28f,40dee148,43280000,-
 SLOT|unicorn_32|steal.side|basket_unicorn_32_20,3f000000,3f800000,431a5c29,40e6b852,43280000,-
 SLOT|unicorn_32|steal.front|basket_unicorn_32_18,3f000000,3f800000,431bb852,40e6b852,43280000,-
-SLOT|unicorn_32|block.back|basket_unicorn_32_extra_04,3f000000,3f800000,42f0e666,4151eb85,437d6666,-
-SLOT|unicorn_32|block.side|basket_unicorn_32_extra_05,3f000000,3f800000,42d2199a,415c28f6,436d0000,-
-SLOT|unicorn_32|block.front|basket_unicorn_32_extra_03,3f000000,3f800000,430a999a,41570a3d,43730000,-
+SLOT|unicorn_32|block.back|basket_unicorn_32_highblock_back,3f0d0e56,3f7e1b09,439598c1,41d9999a,439ca666,-
+SLOT|unicorn_32|block.side|basket_unicorn_32_highblock_side,3efad42c,3f7ed917,43749b57,41b66041,4370cccd,-
+SLOT|unicorn_32|block.front|basket_unicorn_32_highblock_front,3f18c7e3,3f7df3b6,43a4e859,41c8cc2f,4389cccd,-
 SLOT|unicorn_32|rebound.back|basket_unicorn_32_extra_07,3f000000,3f800000,42dae666,41566666,437a8000,-
 SLOT|unicorn_32|rebound.side|basket_unicorn_32_extra_08,3f000000,3f800000,42f20000,4163d70a,436d0000,-
 SLOT|unicorn_32|rebound.front|basket_unicorn_32_extra_06,3f000000,3f800000,42cfe666,415c28f6,436d0000,-
@@ -1736,9 +1773,9 @@ SLOT|kyra|shotFront.release|basket_kyra_wings_release_front,3f00068e,3f7d9e84,43
 SLOT|kyra|steal.back|basket_gaya_ground_19,3f000000,3f6c6541,43000000,42e6e148,4327e666,-
 SLOT|kyra|steal.side|basket_gaya_ground_20,3f000000,3f6fdb4d,43333333,42e6e148,431d3333,-
 SLOT|kyra|steal.front|basket_gaya_ground_18,3f000000,3f6eb3bc,43000000,42e6e148,43282e98,-
-SLOT|kyra|block.back|basket_kyra_wings_block_back,3f000d1b,3f7e353f,43a55811,42200a23,43536666,-
-SLOT|kyra|block.side|basket_kyra_wings_block_side,3f485879,3f7e8a72,43b872fb,4306fd3c,439aa666,-
-SLOT|kyra|block.front|basket_kyra_wings_block_front,3f002de0,3f7e2824,43a6f56d,41efdbc1,4386d99a,-
+SLOT|kyra|block.back|basket_kyra_wings_highblock_back,3effe5c9,3f7d4fdf,43c07e5d,41cb3f14,4368199a,-
+SLOT|kyra|block.side|basket_kyra_wings_highblock_side,3f3c91d1,3f7e0ded,43e5e742,42fe9581,439bd99a,-
+SLOT|kyra|block.front|basket_kyra_wings_highblock_front,3effd8ae,3f7d5cfb,43cd841b,41ca680a,4399d99a,-
 SLOT|kyra|rebound.back|basket_kyra_wings_rebound_back,3efff2e5,3f7e1b09,439c73f8,419801a3,4370999a,-
 SLOT|kyra|rebound.side|basket_kyra_wings_rebound_side,3f48e8a7,3f7e2196,43b19738,431e032d,4391599a,-
 SLOT|kyra|rebound.front|basket_kyra_wings_rebound_front,3efff2e5,3f7e353f,43c0a333,422c0000,4384e666,-
@@ -1777,9 +1814,9 @@ SLOT|kyra_original|shotFront.release|basket_kyra_original_15,3f000000,3f7ee8d1,4
 SLOT|kyra_original|steal.back|basket_kyra_original_19,3f000000,3f66a401,42d10000,42dc7ae1,43334ccd,-
 SLOT|kyra_original|steal.side|basket_kyra_original_20,3f000000,3f6a4357,43124ccd,42dc7ae1,43453581,-
 SLOT|kyra_original|steal.front|basket_kyra_original_18,3f000000,3f656f54,42d10000,42dc7ae1,4330199a,-
-SLOT|kyra_original|block.back|basket_kyra_original_28,3f000000,3f76cf42,42d10000,42cacccd,435c6666,-
-SLOT|kyra_original|block.side|basket_kyra_original_29,3f000000,3f800000,43124ccd,42cacccd,43730000,-
-SLOT|kyra_original|block.front|basket_kyra_original_27,3f000000,3f6c4ef9,42d10000,42cacccd,435c4ccd,-
+SLOT|kyra_original|block.back|basket_kyra_original_highblock_back,3f36dc5d,3f7b15b5,435881aa,41ab0f27,436b199a,-
+SLOT|kyra_original|block.side|basket_kyra_original_highblock_side,3f3ba5e3,3f7b851f,4328e6bc,41a570a4,43793333,-
+SLOT|kyra_original|block.front|basket_kyra_original_highblock_front,3f16e2eb,3f7d4952,436c3347,419da9fc,4356199a,-
 SLOT|kyra_original|rebound.back|basket_kyra_original_31,3f000000,3f791490,42d10000,42c06666,432c17cf,-
 SLOT|kyra_original|rebound.side|basket_kyra_original_32,3f000000,3f791490,43124ccd,42c06666,43554ccd,-
 SLOT|kyra_original|rebound.front|basket_kyra_original_30,3f000000,3f74ee39,42d10000,42c06666,4343cccd,-
@@ -1866,9 +1903,9 @@ SLOT|ace_23|shotFront.release|basket_ace_23_15,3f000000,3f800000,420f5c29,410ae1
 SLOT|ace_23|steal.back|basket_ace_23_19,3f000000,3f800000,4315999a,40e23d71,43280000,-
 SLOT|ace_23|steal.side|basket_ace_23_20,3f000000,3f800000,43123333,40e23d71,43280000,-
 SLOT|ace_23|steal.front|basket_ace_23_18,3f000000,3f800000,4306a3d7,40e23d71,431bb333,-
-SLOT|ace_23|block.back|basket_ace_23_extra_04,3f000000,3f800000,42cb8000,415d70a4,436b999a,-
-SLOT|ace_23|block.side|basket_ace_23_extra_05,3f000000,3f800000,42c08000,4160a3d7,436d0000,-
-SLOT|ace_23|block.front|basket_ace_23_extra_03,3f000000,3f800000,42e3b333,4159999a,436d0000,-
+SLOT|ace_23|block.back|basket_ace_23_highblock_back,3f1978d5,3f7e76c9,4388a7e3,41c7fcb9,4384cccd,-
+SLOT|ace_23|block.side|basket_ace_23_highblock_side,3ed295ea,3f7e48e9,4374998d,41bf28f6,43726666,-
+SLOT|ace_23|block.front|basket_ace_23_highblock_front,3f1ab9f5,3f7e5604,4381b2b7,41c4bc6a,4379e666,-
 SLOT|ace_23|rebound.back|basket_ace_23_extra_07,3f000000,3f800000,42dc0000,4159999a,43560000,-
 SLOT|ace_23|rebound.side|basket_ace_23_extra_08,3f000000,3f800000,42d2199a,415f5c29,43550000,-
 SLOT|ace_23|rebound.front|basket_ace_23_extra_06,3f000000,3f800000,42e2999a,4159999a,436d0000,-
@@ -1907,9 +1944,9 @@ SLOT|buddy_23|shotFront.release|basket_buddy_23_15,3f000000,3f800000,421deb85,41
 SLOT|buddy_23|steal.back|basket_buddy_23_19,3f000000,3f800000,431e70a4,40e11eb8,43280000,-
 SLOT|buddy_23|steal.side|basket_buddy_23_20,3f000000,3f800000,4325eb85,40dee148,43280000,-
 SLOT|buddy_23|steal.front|basket_buddy_23_18,3f000000,3f800000,4310d70a,40e35c29,43280000,-
-SLOT|buddy_23|block.back|basket_buddy_23_extra_04,3f000000,3f800000,42ca6666,41547ae1,436d0000,-
-SLOT|buddy_23|block.side|basket_buddy_23_extra_05,3f000000,3f800000,42be4ccd,41566666,437b6666,-
-SLOT|buddy_23|block.front|basket_buddy_23_extra_03,3f000000,3f800000,42e4cccd,41533333,437d3333,-
+SLOT|buddy_23|block.back|basket_buddy_23_highblock_back,3f0eecc0,3f7e83e4,43925a7f,41ce6c23,438a7333,-
+SLOT|buddy_23|block.side|basket_buddy_23_highblock_side,3ee9930c,3f7de69b,43630189,41c3f0a4,438a8ccd,-
+SLOT|buddy_23|block.front|basket_buddy_23_highblock_front,3f1c01a3,3f7e075f,439b181e,41d7126f,4394c000,-
 SLOT|buddy_23|rebound.back|basket_buddy_23_extra_07,3f000000,3f800000,42d8b333,41547ae1,436d0000,-
 SLOT|buddy_23|rebound.side|basket_buddy_23_extra_08,3f000000,3f800000,42ca6666,4153d70a,437ce666,-
 SLOT|buddy_23|rebound.front|basket_buddy_23_extra_06,3f000000,3f800000,42cc999a,4153d70a,436d0000,-
@@ -2308,7 +2345,7 @@ LEFT|rooza|basket_rooza_form_side_set|basket_rooza_form_side_set_left,3f000000,3
 LEFT|rooza|basket_rooza_17|basket_rooza_17_left,3f000000,3f800000,423c28f6,41066666,4351199a,-|-|-
 LEFT|rooza|basket_rooza_20|basket_rooza_20_left,3f000000,3f800000,4271eb84,40ed70a4,43280000,-|-|-
 LEFT|rooza|basket_rooza_18|basket_rooza_18_left,3f000000,3f800000,42799998,40e5999a,43280000,-|-|-
-LEFT|rooza|basket_rooza_extra_05|basket_rooza_extra_05_left,3f000000,3f800000,42bde666,414d70a4,43526666,-|-|-
+LEFT|rooza|basket_rooza_highblock_side|basket_rooza_highblock_side_left,3f019652,3f7f6fd2,42079f70,41b65326,43554ccd,-|-|-
 LEFT|rooza|basket_rooza_extra_08|basket_rooza_extra_08_left,3f000000,3f800000,42af8000,4160a3d7,4350b333,-|-|-
 LEFT|rooza|basket_rooza_23|basket_rooza_23_left,3f000000,3f800000,4231eb84,41030a3d,4355199a,-|-|-
 LEFT|rooza|basket_rooza_02|basket_rooza_02_left,3f000000,3f800000,420b5c28,4307d99a,43480000,-|3ec28f5c:3f266666:3f0ccccd:3f2b851f|-
@@ -2336,7 +2373,7 @@ LEFT|unicorn_32|basket_unicorn_32_form_side_set|basket_unicorn_32_form_side_set_
 LEFT|unicorn_32|basket_unicorn_32_17|basket_unicorn_32_17_left,3f000000,3f800000,42428f5c,4112b852,43524ccd,-|-|-
 LEFT|unicorn_32|basket_unicorn_32_19|basket_unicorn_32_19_left,3f000000,3f800000,42947ae2,40dee148,43280000,-|-|-
 LEFT|unicorn_32|basket_unicorn_32_20|basket_unicorn_32_20_left,3f000000,3f800000,429147ae,40e6b852,43280000,-|-|-
-LEFT|unicorn_32|basket_unicorn_32_extra_05|basket_unicorn_32_extra_05_left,3f000000,3f800000,42abe666,415c28f6,436d0000,-|-|-
+LEFT|unicorn_32|basket_unicorn_32_highblock_side|basket_unicorn_32_highblock_side_left,3f0295ea,3f7ed917,421592a4,41b66041,4370cccd,-|-|-
 LEFT|unicorn_32|basket_unicorn_32_extra_08|basket_unicorn_32_extra_08_left,3f000000,3f800000,42c60000,4163d70a,436d0000,-|-|-
 LEFT|unicorn_32|basket_unicorn_32_23|basket_unicorn_32_23_left,3f000000,3f800000,4243d70a,4107851f,43570000,-|-|-
 LEFT|unicorn_32|basket_unicorn_32_02|basket_unicorn_32_02_left,3f000000,3f800000,4211999a,430a999a,43480000,-|3ec28f5c:3f28f5c3:3f0ccccd:3f333333|-
@@ -2381,7 +2418,7 @@ LEFT|ace_23|basket_ace_23_17|basket_ace_23_17_left,3f000000,3f800000,421c28f6,41
 LEFT|ace_23|basket_ace_23_19|basket_ace_23_19_left,3f000000,3f800000,428ccccc,40e23d71,43280000,-|-|-
 LEFT|ace_23|basket_ace_23_20|basket_ace_23_20_left,3f000000,3f800000,4289999a,40e23d71,43280000,-|-|-
 LEFT|ace_23|basket_ace_23_18|basket_ace_23_18_left,3f000000,3f800000,427d70a4,40e23d71,431bb333,-|-|-
-LEFT|ace_23|basket_ace_23_extra_05|basket_ace_23_extra_05_left,3f000000,3f800000,429d8000,4160a3d7,436d0000,-|-|-
+LEFT|ace_23|basket_ace_23_highblock_side|basket_ace_23_highblock_side_left,3f16b50b,3f7e48e9,41eb3398,41bf28f6,43726666,-|-|-
 LEFT|ace_23|basket_ace_23_extra_08|basket_ace_23_extra_08_left,3f000000,3f800000,42abe666,415f5c29,43550000,-|-|-
 LEFT|ace_23|basket_ace_23_23|basket_ace_23_23_left,3f000000,3f800000,4243d70a,4109c28f,43570000,-|-|-
 LEFT|ace_23|basket_ace_23_02|basket_ace_23_02_left,3f000000,3f800000,41a028f6,430f8ccd,43570000,-|3ec28f5c:3f19999a:3f19999a:3f2147ae|-
@@ -2409,7 +2446,7 @@ LEFT|buddy_23|basket_buddy_23_17|basket_buddy_23_17_left,3f000000,3f800000,424b8
 LEFT|buddy_23|basket_buddy_23_19|basket_buddy_23_19_left,3f000000,3f800000,42951eb8,40e11eb8,43280000,-|-|-
 LEFT|buddy_23|basket_buddy_23_20|basket_buddy_23_20_left,3f000000,3f800000,429c28f6,40dee148,43280000,-|-|-
 LEFT|buddy_23|basket_buddy_23_18|basket_buddy_23_18_left,3f000000,3f800000,428851ec,40e35c29,43280000,-|-|-
-LEFT|buddy_23|basket_buddy_23_extra_05|basket_buddy_23_extra_05_left,3f000000,3f800000,429bb333,41566666,437b6666,-|-|-
+LEFT|buddy_23|basket_buddy_23_highblock_side|basket_buddy_23_highblock_side_left,3f0b367a,3f7de69b,4203f9dc,41c3f0a4,438a8ccd,-|-|-
 LEFT|buddy_23|basket_buddy_23_extra_08|basket_buddy_23_extra_08_left,3f000000,3f800000,42a5999a,4153d70a,437ce666,-|-|-
 LEFT|buddy_23|basket_buddy_23_23|basket_buddy_23_23_left,3f000000,3f800000,425ae148,4103999a,43570000,-|-|-
 LEFT|buddy_23|basket_buddy_23_02|basket_buddy_23_02_left,3f000000,3f800000,423b3334,43086667,43480000,-|3ec28f5c:3f19999a:3f0ccccd:3f1eb852|-
@@ -2700,6 +2737,9 @@ WINGBOX|basket_kyra_wings_dset_front|3ebe76c9:3bd1b717:3f28bac7:3f7ee632
 WINGBOX|basket_kyra_wings_dunk_back|3ea46738:3c11d14e:3f1e2196:3f7db8bb
 WINGBOX|basket_kyra_wings_dunk_front|3ea58794:3bf27bb3:3f1e69ad:3f7e1b09
 WINGBOX|basket_kyra_wings_dunk_side|3ec3e426:3bbe0ded:3f591d15:3f7e83e4
+WINGBOX|basket_kyra_wings_highblock_back|3ead4fdf:3bcb295f:3f2793de:3f7e69ad
+WINGBOX|basket_kyra_wings_highblock_front|3eb318fc:3bc49ba6:3f2b089a:3f7ef9db
+WINGBOX|basket_kyra_wings_highblock_side|3f016f00:3bbac711:3f79374c:3f7e8a72
 WINGBOX|basket_kyra_wings_rebound_back|3eb4af4f:3bf27bb3:3f29096c:3f7ebee0
 WINGBOX|basket_kyra_wings_rebound_front|3eb837b5:3be56042:3f2318fc:3f7e353f
 WINGBOX|basket_kyra_wings_rebound_side|3f0c5d64:3b727bb3:3f800000:3f7f0d84
@@ -2760,9 +2800,9 @@ private let visualsHeldGolden = """
 1 bob STEAL BACK > basket_bob_19 4403d7e9 443d6f58 443c251f
 1 bob STEAL SIDE > basket_bob_20 4403ab20 443d6f58 443c251f
 1 bob STEAL FRONT > basket_bob_18 4403efdd 443d6f58 443c251f
-1 bob BLOCK BACK > basket_bob_extra_04 43fc4ac6 44358412 4433b43d
-1 bob BLOCK SIDE > basket_bob_extra_05 43fc9a08 4431e6f5 442ff095
-1 bob BLOCK FRONT > basket_bob_extra_03 43fc4fc3 4435c776 4433fa70
+1 bob BLOCK BACK > basket_bob_highblock_back 440548d4 442f5b54 442c9c70
+1 bob BLOCK SIDE > basket_bob_highblock_side 4406b72a 442e1826 442b5d07
+1 bob BLOCK FRONT > basket_bob_highblock_front 44048961 44321770 442f9336
 1 bob REBOUND BACK > basket_bob_extra_07 43fc4af6 443641fe 44347a13
 1 bob REBOUND SIDE > basket_bob_extra_08 43fc0e61 44342cfb 44324edb
 1 bob REBOUND FRONT > basket_bob_extra_06 43fc982f 44343f5c 44326200
@@ -2832,9 +2872,9 @@ private let visualsHeldGolden = """
 1 rooza STEAL BACK > basket_rooza_19 440326b8 443c4c9b 443af7d7
 1 rooza STEAL SIDE > basket_rooza_20 4402cd74 443e1b33 443cd736
 1 rooza STEAL FRONT > basket_rooza_18 440330f2 443e1b33 443cd736
-1 rooza BLOCK BACK > basket_rooza_extra_04 43fd5133 44393988 44379143
-1 rooza BLOCK SIDE > basket_rooza_extra_05 43fcfa09 443586b2 4433b6f9
-1 rooza BLOCK FRONT > basket_rooza_extra_03 43fd583a 4436451e 44347d55
+1 rooza BLOCK BACK > basket_rooza_highblock_back 440799ef 44306f31 442ddd06
+1 rooza BLOCK SIDE > basket_rooza_highblock_side 44094c4d 4435899c 4433310a
+1 rooza BLOCK FRONT > basket_rooza_highblock_front 44080ac0 442b92cd 4428a95a
 1 rooza REBOUND BACK > basket_rooza_extra_07 43fcad29 44350274 44332d39
 1 rooza REBOUND SIDE > basket_rooza_extra_08 43fc7edb 4435e09d 443414a4
 1 rooza REBOUND FRONT > basket_rooza_extra_06 43fcad8b 4434c2fa 4432eb1a
@@ -2904,9 +2944,9 @@ private let visualsHeldGolden = """
 1 unicorn_32 STEAL BACK > basket_unicorn_32_19 440645e1 44365b9e 4434cfb0
 1 unicorn_32 STEAL SIDE > basket_unicorn_32_20 4405c3cb 44365b9d 4434cfaf
 1 unicorn_32 STEAL FRONT > basket_unicorn_32_18 4405d790 44365b9d 4434cfaf
-1 unicorn_32 BLOCK BACK > basket_unicorn_32_extra_04 43fe7340 442103c4 441e5942
-1 unicorn_32 BLOCK SIDE > basket_unicorn_32_extra_05 43fd7610 442527e4 4422a98e
-1 unicorn_32 BLOCK FRONT > basket_unicorn_32_extra_03 43fecb30 4423a40c 4421158c
+1 unicorn_32 BLOCK BACK > basket_unicorn_32_highblock_back 440ddc44 441352cc 440f33fe
+1 unicorn_32 BLOCK SIDE > basket_unicorn_32_highblock_side 440c1582 44252d93 4421f2a5
+1 unicorn_32 BLOCK FRONT > basket_unicorn_32_highblock_front 440ca93e 441cbc53 441916e1
 1 unicorn_32 REBOUND BACK > basket_unicorn_32_extra_07 43fde9fa 4421bf3b 441f1c88
 1 unicorn_32 REBOUND SIDE > basket_unicorn_32_extra_08 43fdda32 442527e4 4422a98e
 1 unicorn_32 REBOUND FRONT > basket_unicorn_32_extra_06 43fd6cc9 442527e4 4422a98e
@@ -3012,9 +3052,9 @@ private let visualsHeldGolden = """
 1 kyra STEAL BACK > basket_gaya_ground_19 43fa0000 445012a5 443a4109
 1 kyra STEAL SIDE > basket_gaya_ground_20 44060f74 44509ed4 443c312f
 1 kyra STEAL FRONT > basket_gaya_ground_18 43fa0000 444faa6b 4439cf6e
-1 kyra BLOCK BACK > basket_kyra_wings_block_back 43fc9cf2 44317d6a 442c8a2b
-1 kyra BLOCK SIDE > basket_kyra_wings_block_side 43fcde44 44282228 4414250c
-1 kyra BLOCK FRONT > basket_kyra_wings_block_front 43fd620a 4422ee84 441e15ee
+1 kyra BLOCK BACK > basket_kyra_wings_highblock_back 44036110 442aa827 44279b1b
+1 kyra BLOCK SIDE > basket_kyra_wings_highblock_side 440bc04f 44268c0f 4413b244
+1 kyra BLOCK FRONT > basket_kyra_wings_highblock_front 44076047 4418c585 4414e560
 1 kyra REBOUND BACK > basket_kyra_wings_rebound_back 43fd19a1 442821ae 4425514e
 1 kyra REBOUND SIDE > basket_kyra_wings_rebound_side 43fc6ae2 442de82c 4418e1f8
 1 kyra REBOUND FRONT > basket_kyra_wings_rebound_front 43fd329a 4425aeb9 441f0a3e
@@ -3048,9 +3088,9 @@ private let visualsHeldGolden = """
 1 kyra_original STEAL BACK > basket_kyra_original_19 43fa0000 4450ca63 443aa9fc
 1 kyra_original STEAL SIDE > basket_kyra_original_20 44063a50 444e8262 44362c34
 1 kyra_original STEAL FRONT > basket_kyra_original_18 43fa0000 445146d7 443b8b88
-1 kyra_original BLOCK BACK > basket_kyra_original_28 43fa0000 4449c57b 442e92a8
-1 kyra_original BLOCK SIDE > basket_kyra_original_29 44095c99 444551ba 442754ee
-1 kyra_original BLOCK FRONT > basket_kyra_original_27 43fa0000 444bed30 4430bd86
+1 kyra_original BLOCK BACK > basket_kyra_original_highblock_back 440290fb 442d2545 442a471e
+1 kyra_original BLOCK SIDE > basket_kyra_original_highblock_side 440145c8 4429f3ee 4426e534
+1 kyra_original BLOCK FRONT > basket_kyra_original_highblock_front 4407e261 44315ef5 442eba94
 1 kyra_original REBOUND BACK > basket_kyra_original_31 43fa0000 444e8018 4439435f
 1 kyra_original REBOUND SIDE > basket_kyra_original_32 44086ff7 444a121a 442fbf94
 1 kyra_original REBOUND FRONT > basket_kyra_original_30 43fa0000 444cb484 44348ada
@@ -3120,9 +3160,9 @@ private let visualsHeldGolden = """
 1 ace_23 STEAL BACK > basket_ace_23_19 440506ba 44397dab 44380ed4
 1 ace_23 STEAL SIDE > basket_ace_23_20 4404d807 44397dab 44380ed4
 1 ace_23 STEAL FRONT > basket_ace_23_18 4403b1dc 443c6230 443b0e34
-1 ace_23 BLOCK BACK > basket_ace_23_extra_04 43fd11e8 4429e15a 44279568
-1 ace_23 BLOCK SIDE > basket_ace_23_extra_05 43fce131 44298d80 44273e10
-1 ace_23 BLOCK FRONT > basket_ace_23_extra_03 43fd8434 44298d80 44273e10
+1 ace_23 BLOCK BACK > basket_ace_23_highblock_back 44082dfa 4423ec54 4420a930
+1 ace_23 BLOCK SIDE > basket_ace_23_highblock_side 440e50cb 44297584 4426527e
+1 ace_23 BLOCK FRONT > basket_ace_23_highblock_front 4406c592 4427b8e9 44247e9a
 1 ace_23 REBOUND BACK > basket_ace_23_extra_07 43fd115a 442eef06 442cd8fc
 1 ace_23 REBOUND SIDE > basket_ace_23_extra_08 43fcd742 442f2aec 442d1760
 1 ace_23 REBOUND FRONT > basket_ace_23_extra_06 43fd7fda 44298d80 44273e10
@@ -3156,9 +3196,9 @@ private let visualsHeldGolden = """
 1 buddy_23 STEAL BACK > basket_buddy_23_19 4403b83d 4441ec35 4440cba8
 1 buddy_23 STEAL SIDE > basket_buddy_23_20 44041b8e 4441ec35 4440cba8
 1 buddy_23 STEAL FRONT > basket_buddy_23_18 44031516 4441ec35 4440cba8
-1 buddy_23 BLOCK BACK > basket_buddy_23_extra_04 43fc8493 443562cd 44339196
-1 buddy_23 BLOCK SIDE > basket_buddy_23_extra_05 43fc7d1c 4432bc6a 4430ceee
-1 buddy_23 BLOCK FRONT > basket_buddy_23_extra_03 43fd0f2d 4432679d 44307699
+1 buddy_23 BLOCK BACK > basket_buddy_23_highblock_back 44080741 442ee482 442c3a5e
+1 buddy_23 BLOCK SIDE > basket_buddy_23_highblock_side 4408df1d 442efff5 442c513f
+1 buddy_23 BLOCK FRONT > basket_buddy_23_highblock_front 44068bbb 442b6039 4428690e
 1 buddy_23 REBOUND BACK > basket_buddy_23_extra_07 43fcb21e 443562cd 44339196
 1 buddy_23 REBOUND SIDE > basket_buddy_23_extra_08 43fcb1e6 443275bf 44308552
 1 buddy_23 REBOUND FRONT > basket_buddy_23_extra_06 43fc8d8d 443562cd 44339196
@@ -4080,9 +4120,9 @@ private let visualsHeldGolden = """
 2 kyra STEAL BACK x=731.25 y=1802.5 vs=1.1 > basket_gaya_ground_19 4436d000 44ceb14e 44b6b123
 2 kyra STEAL SIDE x=731.25 y=1802.5 vs=1.1 > basket_gaya_ground_20 444abecd 44cf4b83 44b8d2e7
 2 kyra STEAL FRONT x=731.25 y=1802.5 vs=1.1 > basket_gaya_ground_18 4436d000 44ce3ea9 44b6342c
-2 kyra BLOCK BACK x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_block_back 4439afd6 44ad0d28 44a79b2f
-2 kyra BLOCK SIDE x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_block_side 4439f7b0 44a2c25f 448cc58d
-2 kyra BLOCK FRONT x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_block_front 443a88a5 449d0991 4497b4ec
+2 kyra BLOCK BACK x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_highblock_back 4444d8bc 44a588f8 44a22dd1
+2 kyra BLOCK SIDE x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_highblock_side 445743e0 44a103a9 448c474a
+2 kyra BLOCK FRONT x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_highblock_front 444da3d0 4491dc78 448d991c
 2 kyra REBOUND BACK x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_rebound_back 443a38fe 44a2c1d9 449fa970
 2 kyra REBOUND SIDE x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_rebound_side 443978c4 44a91c30 4491fbc4
 2 kyra REBOUND FRONT x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_rebound_front 443a5476 44a01031 4498c1aa
@@ -4188,9 +4228,9 @@ private let visualsHeldGolden = """
 3 kyra STEAL BACK x=731.25 y=1802.5 vs=1.1 > basket_gaya_ground_19 4436d000 44c561f6 44a161b5
 3 kyra STEAL SIDE x=731.25 y=1802.5 vs=1.1 > basket_gaya_ground_20 4454b634 44c64944 44a4945a
 3 kyra STEAL FRONT x=731.25 y=1802.5 vs=1.1 > basket_gaya_ground_18 4436d000 44c4b5fe 44a0a642
-3 kyra BLOCK BACK x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_block_back 443b1fc1 4492ebbb 448ac0c6
-3 kyra BLOCK SIDE x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_block_side 443b8b88 44837b8e 444500a6
-3 kyra BLOCK FRONT x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_block_front 443c64f7 4475ccb3 4465cec5
+3 kyra BLOCK BACK x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_highblock_back 444bdd1b 4487a573 44829cb9
+3 kyra BLOCK SIDE x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_highblock_side 44677dd1 4480dd7f 444385e1
+3 kyra BLOCK FRONT x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_highblock_front 44590db8 44544569 44477b56
 3 kyra REBOUND BACK x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_rebound_back 443bed7c 44837ac4 447dac4d
 3 kyra REBOUND SIDE x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_rebound_side 443acd26 448d0249 4454a34d
 3 kyra REBOUND FRONT x=731.25 y=1802.5 vs=1.1 > basket_kyra_wings_rebound_front 443c16b1 447ee093 4468f4fe
@@ -5468,8 +5508,8 @@ VIEW|bob|AWAY|RELEASE|0|NONE|SIDE|true|basket_bob_17
 VIEW|bob|AWAY|RELEASE|1|NONE|SIDE|true|basket_bob_17
 VIEW|bob|AWAY|STEAL|0|NONE|SIDE|true|basket_bob_20
 VIEW|bob|AWAY|STEAL|1|NONE|SIDE|true|basket_bob_20
-VIEW|bob|AWAY|BLOCK|0|NONE|SIDE|true|basket_bob_extra_05
-VIEW|bob|AWAY|BLOCK|1|NONE|SIDE|true|basket_bob_extra_05
+VIEW|bob|AWAY|BLOCK|0|NONE|SIDE|true|basket_bob_highblock_side
+VIEW|bob|AWAY|BLOCK|1|NONE|SIDE|true|basket_bob_highblock_side
 VIEW|bob|AWAY_RIGHT|IDLE|0|BACK|BACK|false|basket_bob_diag_back_idle
 VIEW|bob|AWAY_RIGHT|IDLE|1|BACK|BACK|false|basket_bob_diag_back_run2
 VIEW|bob|AWAY_RIGHT|DRIBBLE|0|BACK|BACK|false|basket_bob_diag_back_idle
@@ -5484,8 +5524,8 @@ VIEW|bob|AWAY_RIGHT|RELEASE|0|BACK|BACK|false|basket_bob_diag_back_release
 VIEW|bob|AWAY_RIGHT|RELEASE|1|BACK|BACK|false|basket_bob_diag_back_release
 VIEW|bob|AWAY_RIGHT|STEAL|0|NONE|SIDE|true|basket_bob_20
 VIEW|bob|AWAY_RIGHT|STEAL|1|NONE|SIDE|true|basket_bob_20
-VIEW|bob|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_bob_extra_05
-VIEW|bob|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_bob_extra_05
+VIEW|bob|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_bob_highblock_side
+VIEW|bob|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_bob_highblock_side
 VIEW|bob|RIGHT|IDLE|0|NONE|SIDE|true|basket_bob_02
 VIEW|bob|RIGHT|IDLE|1|NONE|SIDE|true|basket_bob_08
 VIEW|bob|RIGHT|DRIBBLE|0|NONE|SIDE|true|basket_bob_02
@@ -5500,8 +5540,8 @@ VIEW|bob|RIGHT|RELEASE|0|NONE|SIDE|true|basket_bob_17
 VIEW|bob|RIGHT|RELEASE|1|NONE|SIDE|true|basket_bob_17
 VIEW|bob|RIGHT|STEAL|0|NONE|SIDE|true|basket_bob_20
 VIEW|bob|RIGHT|STEAL|1|NONE|SIDE|true|basket_bob_20
-VIEW|bob|RIGHT|BLOCK|0|NONE|SIDE|true|basket_bob_extra_05
-VIEW|bob|RIGHT|BLOCK|1|NONE|SIDE|true|basket_bob_extra_05
+VIEW|bob|RIGHT|BLOCK|0|NONE|SIDE|true|basket_bob_highblock_side
+VIEW|bob|RIGHT|BLOCK|1|NONE|SIDE|true|basket_bob_highblock_side
 VIEW|bob|TOWARD_RIGHT|IDLE|0|FRONT|FRONT|false|basket_bob_diag_front_idle
 VIEW|bob|TOWARD_RIGHT|IDLE|1|FRONT|FRONT|false|basket_bob_diag_front_run2
 VIEW|bob|TOWARD_RIGHT|DRIBBLE|0|FRONT|FRONT|false|basket_bob_diag_front_idle
@@ -5516,8 +5556,8 @@ VIEW|bob|TOWARD_RIGHT|RELEASE|0|FRONT|FRONT|false|basket_bob_diag_front_release
 VIEW|bob|TOWARD_RIGHT|RELEASE|1|FRONT|FRONT|false|basket_bob_diag_front_release
 VIEW|bob|TOWARD_RIGHT|STEAL|0|NONE|SIDE|true|basket_bob_20
 VIEW|bob|TOWARD_RIGHT|STEAL|1|NONE|SIDE|true|basket_bob_20
-VIEW|bob|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_bob_extra_05
-VIEW|bob|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_bob_extra_05
+VIEW|bob|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_bob_highblock_side
+VIEW|bob|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_bob_highblock_side
 VIEW|bob|TOWARD|IDLE|0|NONE|SIDE|true|basket_bob_02
 VIEW|bob|TOWARD|IDLE|1|NONE|SIDE|true|basket_bob_08
 VIEW|bob|TOWARD|DRIBBLE|0|NONE|SIDE|true|basket_bob_02
@@ -5532,8 +5572,8 @@ VIEW|bob|TOWARD|RELEASE|0|NONE|SIDE|true|basket_bob_17
 VIEW|bob|TOWARD|RELEASE|1|NONE|SIDE|true|basket_bob_17
 VIEW|bob|TOWARD|STEAL|0|NONE|SIDE|true|basket_bob_20
 VIEW|bob|TOWARD|STEAL|1|NONE|SIDE|true|basket_bob_20
-VIEW|bob|TOWARD|BLOCK|0|NONE|SIDE|true|basket_bob_extra_05
-VIEW|bob|TOWARD|BLOCK|1|NONE|SIDE|true|basket_bob_extra_05
+VIEW|bob|TOWARD|BLOCK|0|NONE|SIDE|true|basket_bob_highblock_side
+VIEW|bob|TOWARD|BLOCK|1|NONE|SIDE|true|basket_bob_highblock_side
 VIEW|bob|TOWARD_LEFT|IDLE|0|FRONT|FRONT|true|basket_bob_diag_front_idle
 VIEW|bob|TOWARD_LEFT|IDLE|1|FRONT|FRONT|true|basket_bob_diag_front_run2
 VIEW|bob|TOWARD_LEFT|DRIBBLE|0|FRONT|FRONT|true|basket_bob_diag_front_idle
@@ -5548,8 +5588,8 @@ VIEW|bob|TOWARD_LEFT|RELEASE|0|FRONT|FRONT|true|basket_bob_diag_front_release
 VIEW|bob|TOWARD_LEFT|RELEASE|1|FRONT|FRONT|true|basket_bob_diag_front_release
 VIEW|bob|TOWARD_LEFT|STEAL|0|NONE|SIDE|true|basket_bob_20
 VIEW|bob|TOWARD_LEFT|STEAL|1|NONE|SIDE|true|basket_bob_20
-VIEW|bob|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_bob_extra_05
-VIEW|bob|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_bob_extra_05
+VIEW|bob|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_bob_highblock_side
+VIEW|bob|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_bob_highblock_side
 VIEW|bob|LEFT|IDLE|0|NONE|SIDE|true|basket_bob_02
 VIEW|bob|LEFT|IDLE|1|NONE|SIDE|true|basket_bob_08
 VIEW|bob|LEFT|DRIBBLE|0|NONE|SIDE|true|basket_bob_02
@@ -5564,8 +5604,8 @@ VIEW|bob|LEFT|RELEASE|0|NONE|SIDE|true|basket_bob_17
 VIEW|bob|LEFT|RELEASE|1|NONE|SIDE|true|basket_bob_17
 VIEW|bob|LEFT|STEAL|0|NONE|SIDE|true|basket_bob_20
 VIEW|bob|LEFT|STEAL|1|NONE|SIDE|true|basket_bob_20
-VIEW|bob|LEFT|BLOCK|0|NONE|SIDE|true|basket_bob_extra_05
-VIEW|bob|LEFT|BLOCK|1|NONE|SIDE|true|basket_bob_extra_05
+VIEW|bob|LEFT|BLOCK|0|NONE|SIDE|true|basket_bob_highblock_side
+VIEW|bob|LEFT|BLOCK|1|NONE|SIDE|true|basket_bob_highblock_side
 VIEW|bob|AWAY_LEFT|IDLE|0|BACK|BACK|true|basket_bob_diag_back_idle
 VIEW|bob|AWAY_LEFT|IDLE|1|BACK|BACK|true|basket_bob_diag_back_run2
 VIEW|bob|AWAY_LEFT|DRIBBLE|0|BACK|BACK|true|basket_bob_diag_back_idle
@@ -5580,8 +5620,8 @@ VIEW|bob|AWAY_LEFT|RELEASE|0|BACK|BACK|true|basket_bob_diag_back_release
 VIEW|bob|AWAY_LEFT|RELEASE|1|BACK|BACK|true|basket_bob_diag_back_release
 VIEW|bob|AWAY_LEFT|STEAL|0|NONE|SIDE|true|basket_bob_20
 VIEW|bob|AWAY_LEFT|STEAL|1|NONE|SIDE|true|basket_bob_20
-VIEW|bob|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_bob_extra_05
-VIEW|bob|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_bob_extra_05
+VIEW|bob|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_bob_highblock_side
+VIEW|bob|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_bob_highblock_side
 VIEW|rooza|AWAY|IDLE|0|NONE|SIDE|true|basket_rooza_02
 VIEW|rooza|AWAY|IDLE|1|NONE|SIDE|true|basket_rooza_08
 VIEW|rooza|AWAY|DRIBBLE|0|NONE|SIDE|true|basket_rooza_02
@@ -5596,8 +5636,8 @@ VIEW|rooza|AWAY|RELEASE|0|NONE|SIDE|true|basket_rooza_17
 VIEW|rooza|AWAY|RELEASE|1|NONE|SIDE|true|basket_rooza_17
 VIEW|rooza|AWAY|STEAL|0|NONE|SIDE|true|basket_rooza_20
 VIEW|rooza|AWAY|STEAL|1|NONE|SIDE|true|basket_rooza_20
-VIEW|rooza|AWAY|BLOCK|0|NONE|SIDE|true|basket_rooza_extra_05
-VIEW|rooza|AWAY|BLOCK|1|NONE|SIDE|true|basket_rooza_extra_05
+VIEW|rooza|AWAY|BLOCK|0|NONE|SIDE|true|basket_rooza_highblock_side
+VIEW|rooza|AWAY|BLOCK|1|NONE|SIDE|true|basket_rooza_highblock_side
 VIEW|rooza|AWAY_RIGHT|IDLE|0|BACK|BACK|false|basket_rooza_diag_back_idle
 VIEW|rooza|AWAY_RIGHT|IDLE|1|BACK|BACK|false|basket_rooza_diag_back_run2
 VIEW|rooza|AWAY_RIGHT|DRIBBLE|0|BACK|BACK|false|basket_rooza_diag_back_idle
@@ -5612,8 +5652,8 @@ VIEW|rooza|AWAY_RIGHT|RELEASE|0|BACK|BACK|false|basket_rooza_diag_back_release
 VIEW|rooza|AWAY_RIGHT|RELEASE|1|BACK|BACK|false|basket_rooza_diag_back_release
 VIEW|rooza|AWAY_RIGHT|STEAL|0|NONE|SIDE|true|basket_rooza_20
 VIEW|rooza|AWAY_RIGHT|STEAL|1|NONE|SIDE|true|basket_rooza_20
-VIEW|rooza|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_rooza_extra_05
-VIEW|rooza|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_rooza_extra_05
+VIEW|rooza|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_rooza_highblock_side
+VIEW|rooza|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_rooza_highblock_side
 VIEW|rooza|RIGHT|IDLE|0|NONE|SIDE|true|basket_rooza_02
 VIEW|rooza|RIGHT|IDLE|1|NONE|SIDE|true|basket_rooza_08
 VIEW|rooza|RIGHT|DRIBBLE|0|NONE|SIDE|true|basket_rooza_02
@@ -5628,8 +5668,8 @@ VIEW|rooza|RIGHT|RELEASE|0|NONE|SIDE|true|basket_rooza_17
 VIEW|rooza|RIGHT|RELEASE|1|NONE|SIDE|true|basket_rooza_17
 VIEW|rooza|RIGHT|STEAL|0|NONE|SIDE|true|basket_rooza_20
 VIEW|rooza|RIGHT|STEAL|1|NONE|SIDE|true|basket_rooza_20
-VIEW|rooza|RIGHT|BLOCK|0|NONE|SIDE|true|basket_rooza_extra_05
-VIEW|rooza|RIGHT|BLOCK|1|NONE|SIDE|true|basket_rooza_extra_05
+VIEW|rooza|RIGHT|BLOCK|0|NONE|SIDE|true|basket_rooza_highblock_side
+VIEW|rooza|RIGHT|BLOCK|1|NONE|SIDE|true|basket_rooza_highblock_side
 VIEW|rooza|TOWARD_RIGHT|IDLE|0|FRONT|FRONT|false|basket_rooza_diag_front_idle
 VIEW|rooza|TOWARD_RIGHT|IDLE|1|FRONT|FRONT|false|basket_rooza_diag_front_run2
 VIEW|rooza|TOWARD_RIGHT|DRIBBLE|0|FRONT|FRONT|false|basket_rooza_diag_front_idle
@@ -5644,8 +5684,8 @@ VIEW|rooza|TOWARD_RIGHT|RELEASE|0|FRONT|FRONT|false|basket_rooza_diag_front_rele
 VIEW|rooza|TOWARD_RIGHT|RELEASE|1|FRONT|FRONT|false|basket_rooza_diag_front_release
 VIEW|rooza|TOWARD_RIGHT|STEAL|0|NONE|SIDE|true|basket_rooza_20
 VIEW|rooza|TOWARD_RIGHT|STEAL|1|NONE|SIDE|true|basket_rooza_20
-VIEW|rooza|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_rooza_extra_05
-VIEW|rooza|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_rooza_extra_05
+VIEW|rooza|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_rooza_highblock_side
+VIEW|rooza|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_rooza_highblock_side
 VIEW|rooza|TOWARD|IDLE|0|NONE|SIDE|true|basket_rooza_02
 VIEW|rooza|TOWARD|IDLE|1|NONE|SIDE|true|basket_rooza_08
 VIEW|rooza|TOWARD|DRIBBLE|0|NONE|SIDE|true|basket_rooza_02
@@ -5660,8 +5700,8 @@ VIEW|rooza|TOWARD|RELEASE|0|NONE|SIDE|true|basket_rooza_17
 VIEW|rooza|TOWARD|RELEASE|1|NONE|SIDE|true|basket_rooza_17
 VIEW|rooza|TOWARD|STEAL|0|NONE|SIDE|true|basket_rooza_20
 VIEW|rooza|TOWARD|STEAL|1|NONE|SIDE|true|basket_rooza_20
-VIEW|rooza|TOWARD|BLOCK|0|NONE|SIDE|true|basket_rooza_extra_05
-VIEW|rooza|TOWARD|BLOCK|1|NONE|SIDE|true|basket_rooza_extra_05
+VIEW|rooza|TOWARD|BLOCK|0|NONE|SIDE|true|basket_rooza_highblock_side
+VIEW|rooza|TOWARD|BLOCK|1|NONE|SIDE|true|basket_rooza_highblock_side
 VIEW|rooza|TOWARD_LEFT|IDLE|0|FRONT_LEFT|FRONT|false|basket_rooza_diag_front_left_idle
 VIEW|rooza|TOWARD_LEFT|IDLE|1|FRONT_LEFT|FRONT|false|basket_rooza_diag_front_left_run2
 VIEW|rooza|TOWARD_LEFT|DRIBBLE|0|FRONT_LEFT|FRONT|false|basket_rooza_diag_front_left_idle
@@ -5676,8 +5716,8 @@ VIEW|rooza|TOWARD_LEFT|RELEASE|0|FRONT_LEFT|FRONT|false|basket_rooza_diag_front_
 VIEW|rooza|TOWARD_LEFT|RELEASE|1|FRONT_LEFT|FRONT|false|basket_rooza_diag_front_left_release
 VIEW|rooza|TOWARD_LEFT|STEAL|0|NONE|SIDE|true|basket_rooza_20
 VIEW|rooza|TOWARD_LEFT|STEAL|1|NONE|SIDE|true|basket_rooza_20
-VIEW|rooza|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_rooza_extra_05
-VIEW|rooza|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_rooza_extra_05
+VIEW|rooza|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_rooza_highblock_side
+VIEW|rooza|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_rooza_highblock_side
 VIEW|rooza|LEFT|IDLE|0|NONE|SIDE|true|basket_rooza_02
 VIEW|rooza|LEFT|IDLE|1|NONE|SIDE|true|basket_rooza_08
 VIEW|rooza|LEFT|DRIBBLE|0|NONE|SIDE|true|basket_rooza_02
@@ -5692,8 +5732,8 @@ VIEW|rooza|LEFT|RELEASE|0|NONE|SIDE|true|basket_rooza_17
 VIEW|rooza|LEFT|RELEASE|1|NONE|SIDE|true|basket_rooza_17
 VIEW|rooza|LEFT|STEAL|0|NONE|SIDE|true|basket_rooza_20
 VIEW|rooza|LEFT|STEAL|1|NONE|SIDE|true|basket_rooza_20
-VIEW|rooza|LEFT|BLOCK|0|NONE|SIDE|true|basket_rooza_extra_05
-VIEW|rooza|LEFT|BLOCK|1|NONE|SIDE|true|basket_rooza_extra_05
+VIEW|rooza|LEFT|BLOCK|0|NONE|SIDE|true|basket_rooza_highblock_side
+VIEW|rooza|LEFT|BLOCK|1|NONE|SIDE|true|basket_rooza_highblock_side
 VIEW|rooza|AWAY_LEFT|IDLE|0|BACK_LEFT|BACK|false|basket_rooza_diag_back_left_idle
 VIEW|rooza|AWAY_LEFT|IDLE|1|BACK_LEFT|BACK|false|basket_rooza_diag_back_left_run2
 VIEW|rooza|AWAY_LEFT|DRIBBLE|0|BACK_LEFT|BACK|false|basket_rooza_diag_back_left_idle
@@ -5708,8 +5748,8 @@ VIEW|rooza|AWAY_LEFT|RELEASE|0|BACK_LEFT|BACK|false|basket_rooza_diag_back_left_
 VIEW|rooza|AWAY_LEFT|RELEASE|1|BACK_LEFT|BACK|false|basket_rooza_diag_back_left_release
 VIEW|rooza|AWAY_LEFT|STEAL|0|NONE|SIDE|true|basket_rooza_20
 VIEW|rooza|AWAY_LEFT|STEAL|1|NONE|SIDE|true|basket_rooza_20
-VIEW|rooza|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_rooza_extra_05
-VIEW|rooza|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_rooza_extra_05
+VIEW|rooza|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_rooza_highblock_side
+VIEW|rooza|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_rooza_highblock_side
 VIEW|unicorn_32|AWAY|IDLE|0|NONE|SIDE|true|basket_unicorn_32_02
 VIEW|unicorn_32|AWAY|IDLE|1|NONE|SIDE|true|basket_unicorn_32_08
 VIEW|unicorn_32|AWAY|DRIBBLE|0|NONE|SIDE|true|basket_unicorn_32_02
@@ -5724,8 +5764,8 @@ VIEW|unicorn_32|AWAY|RELEASE|0|NONE|SIDE|true|basket_unicorn_32_17
 VIEW|unicorn_32|AWAY|RELEASE|1|NONE|SIDE|true|basket_unicorn_32_17
 VIEW|unicorn_32|AWAY|STEAL|0|NONE|SIDE|true|basket_unicorn_32_20
 VIEW|unicorn_32|AWAY|STEAL|1|NONE|SIDE|true|basket_unicorn_32_20
-VIEW|unicorn_32|AWAY|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_extra_05
-VIEW|unicorn_32|AWAY|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_extra_05
+VIEW|unicorn_32|AWAY|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_highblock_side
+VIEW|unicorn_32|AWAY|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_highblock_side
 VIEW|unicorn_32|AWAY_RIGHT|IDLE|0|BACK|BACK|false|basket_unicorn_32_diag_back_idle
 VIEW|unicorn_32|AWAY_RIGHT|IDLE|1|BACK|BACK|false|basket_unicorn_32_diag_back_run2
 VIEW|unicorn_32|AWAY_RIGHT|DRIBBLE|0|BACK|BACK|false|basket_unicorn_32_diag_back_idle
@@ -5740,8 +5780,8 @@ VIEW|unicorn_32|AWAY_RIGHT|RELEASE|0|BACK|BACK|false|basket_unicorn_32_diag_back
 VIEW|unicorn_32|AWAY_RIGHT|RELEASE|1|BACK|BACK|false|basket_unicorn_32_diag_back_release
 VIEW|unicorn_32|AWAY_RIGHT|STEAL|0|NONE|SIDE|true|basket_unicorn_32_20
 VIEW|unicorn_32|AWAY_RIGHT|STEAL|1|NONE|SIDE|true|basket_unicorn_32_20
-VIEW|unicorn_32|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_extra_05
-VIEW|unicorn_32|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_extra_05
+VIEW|unicorn_32|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_highblock_side
+VIEW|unicorn_32|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_highblock_side
 VIEW|unicorn_32|RIGHT|IDLE|0|NONE|SIDE|true|basket_unicorn_32_02
 VIEW|unicorn_32|RIGHT|IDLE|1|NONE|SIDE|true|basket_unicorn_32_08
 VIEW|unicorn_32|RIGHT|DRIBBLE|0|NONE|SIDE|true|basket_unicorn_32_02
@@ -5756,8 +5796,8 @@ VIEW|unicorn_32|RIGHT|RELEASE|0|NONE|SIDE|true|basket_unicorn_32_17
 VIEW|unicorn_32|RIGHT|RELEASE|1|NONE|SIDE|true|basket_unicorn_32_17
 VIEW|unicorn_32|RIGHT|STEAL|0|NONE|SIDE|true|basket_unicorn_32_20
 VIEW|unicorn_32|RIGHT|STEAL|1|NONE|SIDE|true|basket_unicorn_32_20
-VIEW|unicorn_32|RIGHT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_extra_05
-VIEW|unicorn_32|RIGHT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_extra_05
+VIEW|unicorn_32|RIGHT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_highblock_side
+VIEW|unicorn_32|RIGHT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_highblock_side
 VIEW|unicorn_32|TOWARD_RIGHT|IDLE|0|FRONT|FRONT|false|basket_unicorn_32_diag_front_idle
 VIEW|unicorn_32|TOWARD_RIGHT|IDLE|1|FRONT|FRONT|false|basket_unicorn_32_diag_front_run2
 VIEW|unicorn_32|TOWARD_RIGHT|DRIBBLE|0|FRONT|FRONT|false|basket_unicorn_32_diag_front_idle
@@ -5772,8 +5812,8 @@ VIEW|unicorn_32|TOWARD_RIGHT|RELEASE|0|FRONT|FRONT|false|basket_unicorn_32_diag_
 VIEW|unicorn_32|TOWARD_RIGHT|RELEASE|1|FRONT|FRONT|false|basket_unicorn_32_diag_front_release
 VIEW|unicorn_32|TOWARD_RIGHT|STEAL|0|NONE|SIDE|true|basket_unicorn_32_20
 VIEW|unicorn_32|TOWARD_RIGHT|STEAL|1|NONE|SIDE|true|basket_unicorn_32_20
-VIEW|unicorn_32|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_extra_05
-VIEW|unicorn_32|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_extra_05
+VIEW|unicorn_32|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_highblock_side
+VIEW|unicorn_32|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_highblock_side
 VIEW|unicorn_32|TOWARD|IDLE|0|NONE|SIDE|true|basket_unicorn_32_02
 VIEW|unicorn_32|TOWARD|IDLE|1|NONE|SIDE|true|basket_unicorn_32_08
 VIEW|unicorn_32|TOWARD|DRIBBLE|0|NONE|SIDE|true|basket_unicorn_32_02
@@ -5788,8 +5828,8 @@ VIEW|unicorn_32|TOWARD|RELEASE|0|NONE|SIDE|true|basket_unicorn_32_17
 VIEW|unicorn_32|TOWARD|RELEASE|1|NONE|SIDE|true|basket_unicorn_32_17
 VIEW|unicorn_32|TOWARD|STEAL|0|NONE|SIDE|true|basket_unicorn_32_20
 VIEW|unicorn_32|TOWARD|STEAL|1|NONE|SIDE|true|basket_unicorn_32_20
-VIEW|unicorn_32|TOWARD|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_extra_05
-VIEW|unicorn_32|TOWARD|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_extra_05
+VIEW|unicorn_32|TOWARD|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_highblock_side
+VIEW|unicorn_32|TOWARD|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_highblock_side
 VIEW|unicorn_32|TOWARD_LEFT|IDLE|0|FRONT_LEFT|FRONT|false|basket_unicorn_32_diag_front_left_idle
 VIEW|unicorn_32|TOWARD_LEFT|IDLE|1|FRONT_LEFT|FRONT|false|basket_unicorn_32_diag_front_left_run2
 VIEW|unicorn_32|TOWARD_LEFT|DRIBBLE|0|FRONT_LEFT|FRONT|false|basket_unicorn_32_diag_front_left_idle
@@ -5804,8 +5844,8 @@ VIEW|unicorn_32|TOWARD_LEFT|RELEASE|0|FRONT_LEFT|FRONT|false|basket_unicorn_32_d
 VIEW|unicorn_32|TOWARD_LEFT|RELEASE|1|FRONT_LEFT|FRONT|false|basket_unicorn_32_diag_front_left_release
 VIEW|unicorn_32|TOWARD_LEFT|STEAL|0|NONE|SIDE|true|basket_unicorn_32_20
 VIEW|unicorn_32|TOWARD_LEFT|STEAL|1|NONE|SIDE|true|basket_unicorn_32_20
-VIEW|unicorn_32|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_extra_05
-VIEW|unicorn_32|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_extra_05
+VIEW|unicorn_32|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_highblock_side
+VIEW|unicorn_32|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_highblock_side
 VIEW|unicorn_32|LEFT|IDLE|0|NONE|SIDE|true|basket_unicorn_32_02
 VIEW|unicorn_32|LEFT|IDLE|1|NONE|SIDE|true|basket_unicorn_32_08
 VIEW|unicorn_32|LEFT|DRIBBLE|0|NONE|SIDE|true|basket_unicorn_32_02
@@ -5820,8 +5860,8 @@ VIEW|unicorn_32|LEFT|RELEASE|0|NONE|SIDE|true|basket_unicorn_32_17
 VIEW|unicorn_32|LEFT|RELEASE|1|NONE|SIDE|true|basket_unicorn_32_17
 VIEW|unicorn_32|LEFT|STEAL|0|NONE|SIDE|true|basket_unicorn_32_20
 VIEW|unicorn_32|LEFT|STEAL|1|NONE|SIDE|true|basket_unicorn_32_20
-VIEW|unicorn_32|LEFT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_extra_05
-VIEW|unicorn_32|LEFT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_extra_05
+VIEW|unicorn_32|LEFT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_highblock_side
+VIEW|unicorn_32|LEFT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_highblock_side
 VIEW|unicorn_32|AWAY_LEFT|IDLE|0|BACK_LEFT|BACK|false|basket_unicorn_32_diag_back_left_idle
 VIEW|unicorn_32|AWAY_LEFT|IDLE|1|BACK_LEFT|BACK|false|basket_unicorn_32_diag_back_left_run2
 VIEW|unicorn_32|AWAY_LEFT|DRIBBLE|0|BACK_LEFT|BACK|false|basket_unicorn_32_diag_back_left_idle
@@ -5836,8 +5876,8 @@ VIEW|unicorn_32|AWAY_LEFT|RELEASE|0|BACK_LEFT|BACK|false|basket_unicorn_32_diag_
 VIEW|unicorn_32|AWAY_LEFT|RELEASE|1|BACK_LEFT|BACK|false|basket_unicorn_32_diag_back_left_release
 VIEW|unicorn_32|AWAY_LEFT|STEAL|0|NONE|SIDE|true|basket_unicorn_32_20
 VIEW|unicorn_32|AWAY_LEFT|STEAL|1|NONE|SIDE|true|basket_unicorn_32_20
-VIEW|unicorn_32|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_extra_05
-VIEW|unicorn_32|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_extra_05
+VIEW|unicorn_32|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_unicorn_32_highblock_side
+VIEW|unicorn_32|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_unicorn_32_highblock_side
 VIEW|kyra|AWAY|IDLE|0|NONE|SIDE|true|basket_gaya_ground_02
 VIEW|kyra|AWAY|IDLE|1|NONE|SIDE|true|basket_gaya_ground_08
 VIEW|kyra|AWAY|DRIBBLE|0|NONE|SIDE|true|basket_gaya_ground_23
@@ -5852,8 +5892,8 @@ VIEW|kyra|AWAY|RELEASE|0|NONE|SIDE|true|basket_kyra_wings_release_side
 VIEW|kyra|AWAY|RELEASE|1|NONE|SIDE|true|basket_kyra_wings_release_side
 VIEW|kyra|AWAY|STEAL|0|NONE|SIDE|true|basket_gaya_ground_20
 VIEW|kyra|AWAY|STEAL|1|NONE|SIDE|true|basket_gaya_ground_20
-VIEW|kyra|AWAY|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_block_side
-VIEW|kyra|AWAY|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_block_side
+VIEW|kyra|AWAY|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_highblock_side
+VIEW|kyra|AWAY|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_highblock_side
 VIEW|kyra|AWAY_RIGHT|IDLE|0|BACK|BACK|false|basket_kyra_diag_back_idle
 VIEW|kyra|AWAY_RIGHT|IDLE|1|BACK|BACK|false|basket_kyra_diag_back_run2
 VIEW|kyra|AWAY_RIGHT|DRIBBLE|0|BACK|BACK|false|basket_kyra_diag_back_dribble
@@ -5868,8 +5908,8 @@ VIEW|kyra|AWAY_RIGHT|RELEASE|0|BACK|BACK|false|basket_kyra_wings_drel_back
 VIEW|kyra|AWAY_RIGHT|RELEASE|1|BACK|BACK|false|basket_kyra_wings_drel_back
 VIEW|kyra|AWAY_RIGHT|STEAL|0|NONE|SIDE|true|basket_gaya_ground_20
 VIEW|kyra|AWAY_RIGHT|STEAL|1|NONE|SIDE|true|basket_gaya_ground_20
-VIEW|kyra|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_block_side
-VIEW|kyra|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_block_side
+VIEW|kyra|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_highblock_side
+VIEW|kyra|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_highblock_side
 VIEW|kyra|RIGHT|IDLE|0|NONE|SIDE|true|basket_gaya_ground_02
 VIEW|kyra|RIGHT|IDLE|1|NONE|SIDE|true|basket_gaya_ground_08
 VIEW|kyra|RIGHT|DRIBBLE|0|NONE|SIDE|true|basket_gaya_ground_23
@@ -5884,8 +5924,8 @@ VIEW|kyra|RIGHT|RELEASE|0|NONE|SIDE|true|basket_kyra_wings_release_side
 VIEW|kyra|RIGHT|RELEASE|1|NONE|SIDE|true|basket_kyra_wings_release_side
 VIEW|kyra|RIGHT|STEAL|0|NONE|SIDE|true|basket_gaya_ground_20
 VIEW|kyra|RIGHT|STEAL|1|NONE|SIDE|true|basket_gaya_ground_20
-VIEW|kyra|RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_block_side
-VIEW|kyra|RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_block_side
+VIEW|kyra|RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_highblock_side
+VIEW|kyra|RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_highblock_side
 VIEW|kyra|TOWARD_RIGHT|IDLE|0|FRONT|FRONT|false|basket_kyra_diag_front_idle
 VIEW|kyra|TOWARD_RIGHT|IDLE|1|FRONT|FRONT|false|basket_kyra_diag_front_run2
 VIEW|kyra|TOWARD_RIGHT|DRIBBLE|0|FRONT|FRONT|false|basket_kyra_diag_front_dribble
@@ -5900,8 +5940,8 @@ VIEW|kyra|TOWARD_RIGHT|RELEASE|0|FRONT|FRONT|false|basket_kyra_wings_drel_front
 VIEW|kyra|TOWARD_RIGHT|RELEASE|1|FRONT|FRONT|false|basket_kyra_wings_drel_front
 VIEW|kyra|TOWARD_RIGHT|STEAL|0|NONE|SIDE|true|basket_gaya_ground_20
 VIEW|kyra|TOWARD_RIGHT|STEAL|1|NONE|SIDE|true|basket_gaya_ground_20
-VIEW|kyra|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_block_side
-VIEW|kyra|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_block_side
+VIEW|kyra|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_highblock_side
+VIEW|kyra|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_highblock_side
 VIEW|kyra|TOWARD|IDLE|0|NONE|SIDE|true|basket_gaya_ground_02
 VIEW|kyra|TOWARD|IDLE|1|NONE|SIDE|true|basket_gaya_ground_08
 VIEW|kyra|TOWARD|DRIBBLE|0|NONE|SIDE|true|basket_gaya_ground_23
@@ -5916,8 +5956,8 @@ VIEW|kyra|TOWARD|RELEASE|0|NONE|SIDE|true|basket_kyra_wings_release_side
 VIEW|kyra|TOWARD|RELEASE|1|NONE|SIDE|true|basket_kyra_wings_release_side
 VIEW|kyra|TOWARD|STEAL|0|NONE|SIDE|true|basket_gaya_ground_20
 VIEW|kyra|TOWARD|STEAL|1|NONE|SIDE|true|basket_gaya_ground_20
-VIEW|kyra|TOWARD|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_block_side
-VIEW|kyra|TOWARD|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_block_side
+VIEW|kyra|TOWARD|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_highblock_side
+VIEW|kyra|TOWARD|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_highblock_side
 VIEW|kyra|TOWARD_LEFT|IDLE|0|FRONT|FRONT|true|basket_kyra_diag_front_idle
 VIEW|kyra|TOWARD_LEFT|IDLE|1|FRONT|FRONT|true|basket_kyra_diag_front_run2
 VIEW|kyra|TOWARD_LEFT|DRIBBLE|0|FRONT|FRONT|true|basket_kyra_diag_front_dribble
@@ -5932,8 +5972,8 @@ VIEW|kyra|TOWARD_LEFT|RELEASE|0|FRONT|FRONT|true|basket_kyra_wings_drel_front
 VIEW|kyra|TOWARD_LEFT|RELEASE|1|FRONT|FRONT|true|basket_kyra_wings_drel_front
 VIEW|kyra|TOWARD_LEFT|STEAL|0|NONE|SIDE|true|basket_gaya_ground_20
 VIEW|kyra|TOWARD_LEFT|STEAL|1|NONE|SIDE|true|basket_gaya_ground_20
-VIEW|kyra|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_block_side
-VIEW|kyra|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_block_side
+VIEW|kyra|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_highblock_side
+VIEW|kyra|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_highblock_side
 VIEW|kyra|LEFT|IDLE|0|NONE|SIDE|true|basket_gaya_ground_02
 VIEW|kyra|LEFT|IDLE|1|NONE|SIDE|true|basket_gaya_ground_08
 VIEW|kyra|LEFT|DRIBBLE|0|NONE|SIDE|true|basket_gaya_ground_23
@@ -5948,8 +5988,8 @@ VIEW|kyra|LEFT|RELEASE|0|NONE|SIDE|true|basket_kyra_wings_release_side
 VIEW|kyra|LEFT|RELEASE|1|NONE|SIDE|true|basket_kyra_wings_release_side
 VIEW|kyra|LEFT|STEAL|0|NONE|SIDE|true|basket_gaya_ground_20
 VIEW|kyra|LEFT|STEAL|1|NONE|SIDE|true|basket_gaya_ground_20
-VIEW|kyra|LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_block_side
-VIEW|kyra|LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_block_side
+VIEW|kyra|LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_highblock_side
+VIEW|kyra|LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_highblock_side
 VIEW|kyra|AWAY_LEFT|IDLE|0|BACK|BACK|true|basket_kyra_diag_back_idle
 VIEW|kyra|AWAY_LEFT|IDLE|1|BACK|BACK|true|basket_kyra_diag_back_run2
 VIEW|kyra|AWAY_LEFT|DRIBBLE|0|BACK|BACK|true|basket_kyra_diag_back_dribble
@@ -5964,8 +6004,8 @@ VIEW|kyra|AWAY_LEFT|RELEASE|0|BACK|BACK|true|basket_kyra_wings_drel_back
 VIEW|kyra|AWAY_LEFT|RELEASE|1|BACK|BACK|true|basket_kyra_wings_drel_back
 VIEW|kyra|AWAY_LEFT|STEAL|0|NONE|SIDE|true|basket_gaya_ground_20
 VIEW|kyra|AWAY_LEFT|STEAL|1|NONE|SIDE|true|basket_gaya_ground_20
-VIEW|kyra|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_block_side
-VIEW|kyra|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_block_side
+VIEW|kyra|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_wings_highblock_side
+VIEW|kyra|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_wings_highblock_side
 VIEW|ace_23|AWAY|IDLE|0|NONE|SIDE|true|basket_ace_23_02
 VIEW|ace_23|AWAY|IDLE|1|NONE|SIDE|true|basket_ace_23_08
 VIEW|ace_23|AWAY|DRIBBLE|0|NONE|SIDE|true|basket_ace_23_02
@@ -5980,8 +6020,8 @@ VIEW|ace_23|AWAY|RELEASE|0|NONE|SIDE|true|basket_ace_23_17
 VIEW|ace_23|AWAY|RELEASE|1|NONE|SIDE|true|basket_ace_23_17
 VIEW|ace_23|AWAY|STEAL|0|NONE|SIDE|true|basket_ace_23_20
 VIEW|ace_23|AWAY|STEAL|1|NONE|SIDE|true|basket_ace_23_20
-VIEW|ace_23|AWAY|BLOCK|0|NONE|SIDE|true|basket_ace_23_extra_05
-VIEW|ace_23|AWAY|BLOCK|1|NONE|SIDE|true|basket_ace_23_extra_05
+VIEW|ace_23|AWAY|BLOCK|0|NONE|SIDE|true|basket_ace_23_highblock_side
+VIEW|ace_23|AWAY|BLOCK|1|NONE|SIDE|true|basket_ace_23_highblock_side
 VIEW|ace_23|AWAY_RIGHT|IDLE|0|BACK|BACK|false|basket_ace_23_diag_back_idle
 VIEW|ace_23|AWAY_RIGHT|IDLE|1|BACK|BACK|false|basket_ace_23_diag_back_run2
 VIEW|ace_23|AWAY_RIGHT|DRIBBLE|0|BACK|BACK|false|basket_ace_23_diag_back_idle
@@ -5996,8 +6036,8 @@ VIEW|ace_23|AWAY_RIGHT|RELEASE|0|BACK|BACK|false|basket_ace_23_diag_back_release
 VIEW|ace_23|AWAY_RIGHT|RELEASE|1|BACK|BACK|false|basket_ace_23_diag_back_release
 VIEW|ace_23|AWAY_RIGHT|STEAL|0|NONE|SIDE|true|basket_ace_23_20
 VIEW|ace_23|AWAY_RIGHT|STEAL|1|NONE|SIDE|true|basket_ace_23_20
-VIEW|ace_23|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_ace_23_extra_05
-VIEW|ace_23|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_ace_23_extra_05
+VIEW|ace_23|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_ace_23_highblock_side
+VIEW|ace_23|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_ace_23_highblock_side
 VIEW|ace_23|RIGHT|IDLE|0|NONE|SIDE|true|basket_ace_23_02
 VIEW|ace_23|RIGHT|IDLE|1|NONE|SIDE|true|basket_ace_23_08
 VIEW|ace_23|RIGHT|DRIBBLE|0|NONE|SIDE|true|basket_ace_23_02
@@ -6012,8 +6052,8 @@ VIEW|ace_23|RIGHT|RELEASE|0|NONE|SIDE|true|basket_ace_23_17
 VIEW|ace_23|RIGHT|RELEASE|1|NONE|SIDE|true|basket_ace_23_17
 VIEW|ace_23|RIGHT|STEAL|0|NONE|SIDE|true|basket_ace_23_20
 VIEW|ace_23|RIGHT|STEAL|1|NONE|SIDE|true|basket_ace_23_20
-VIEW|ace_23|RIGHT|BLOCK|0|NONE|SIDE|true|basket_ace_23_extra_05
-VIEW|ace_23|RIGHT|BLOCK|1|NONE|SIDE|true|basket_ace_23_extra_05
+VIEW|ace_23|RIGHT|BLOCK|0|NONE|SIDE|true|basket_ace_23_highblock_side
+VIEW|ace_23|RIGHT|BLOCK|1|NONE|SIDE|true|basket_ace_23_highblock_side
 VIEW|ace_23|TOWARD_RIGHT|IDLE|0|FRONT|FRONT|false|basket_ace_23_diag_front_idle
 VIEW|ace_23|TOWARD_RIGHT|IDLE|1|FRONT|FRONT|false|basket_ace_23_diag_front_run2
 VIEW|ace_23|TOWARD_RIGHT|DRIBBLE|0|FRONT|FRONT|false|basket_ace_23_diag_front_idle
@@ -6028,8 +6068,8 @@ VIEW|ace_23|TOWARD_RIGHT|RELEASE|0|FRONT|FRONT|false|basket_ace_23_diag_front_re
 VIEW|ace_23|TOWARD_RIGHT|RELEASE|1|FRONT|FRONT|false|basket_ace_23_diag_front_release
 VIEW|ace_23|TOWARD_RIGHT|STEAL|0|NONE|SIDE|true|basket_ace_23_20
 VIEW|ace_23|TOWARD_RIGHT|STEAL|1|NONE|SIDE|true|basket_ace_23_20
-VIEW|ace_23|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_ace_23_extra_05
-VIEW|ace_23|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_ace_23_extra_05
+VIEW|ace_23|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_ace_23_highblock_side
+VIEW|ace_23|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_ace_23_highblock_side
 VIEW|ace_23|TOWARD|IDLE|0|NONE|SIDE|true|basket_ace_23_02
 VIEW|ace_23|TOWARD|IDLE|1|NONE|SIDE|true|basket_ace_23_08
 VIEW|ace_23|TOWARD|DRIBBLE|0|NONE|SIDE|true|basket_ace_23_02
@@ -6044,8 +6084,8 @@ VIEW|ace_23|TOWARD|RELEASE|0|NONE|SIDE|true|basket_ace_23_17
 VIEW|ace_23|TOWARD|RELEASE|1|NONE|SIDE|true|basket_ace_23_17
 VIEW|ace_23|TOWARD|STEAL|0|NONE|SIDE|true|basket_ace_23_20
 VIEW|ace_23|TOWARD|STEAL|1|NONE|SIDE|true|basket_ace_23_20
-VIEW|ace_23|TOWARD|BLOCK|0|NONE|SIDE|true|basket_ace_23_extra_05
-VIEW|ace_23|TOWARD|BLOCK|1|NONE|SIDE|true|basket_ace_23_extra_05
+VIEW|ace_23|TOWARD|BLOCK|0|NONE|SIDE|true|basket_ace_23_highblock_side
+VIEW|ace_23|TOWARD|BLOCK|1|NONE|SIDE|true|basket_ace_23_highblock_side
 VIEW|ace_23|TOWARD_LEFT|IDLE|0|FRONT_LEFT|FRONT|false|basket_ace_23_diag_front_left_idle
 VIEW|ace_23|TOWARD_LEFT|IDLE|1|FRONT_LEFT|FRONT|false|basket_ace_23_diag_front_left_run2
 VIEW|ace_23|TOWARD_LEFT|DRIBBLE|0|FRONT_LEFT|FRONT|false|basket_ace_23_diag_front_left_idle
@@ -6060,8 +6100,8 @@ VIEW|ace_23|TOWARD_LEFT|RELEASE|0|FRONT_LEFT|FRONT|false|basket_ace_23_diag_fron
 VIEW|ace_23|TOWARD_LEFT|RELEASE|1|FRONT_LEFT|FRONT|false|basket_ace_23_diag_front_left_release
 VIEW|ace_23|TOWARD_LEFT|STEAL|0|NONE|SIDE|true|basket_ace_23_20
 VIEW|ace_23|TOWARD_LEFT|STEAL|1|NONE|SIDE|true|basket_ace_23_20
-VIEW|ace_23|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_ace_23_extra_05
-VIEW|ace_23|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_ace_23_extra_05
+VIEW|ace_23|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_ace_23_highblock_side
+VIEW|ace_23|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_ace_23_highblock_side
 VIEW|ace_23|LEFT|IDLE|0|NONE|SIDE|true|basket_ace_23_02
 VIEW|ace_23|LEFT|IDLE|1|NONE|SIDE|true|basket_ace_23_08
 VIEW|ace_23|LEFT|DRIBBLE|0|NONE|SIDE|true|basket_ace_23_02
@@ -6076,8 +6116,8 @@ VIEW|ace_23|LEFT|RELEASE|0|NONE|SIDE|true|basket_ace_23_17
 VIEW|ace_23|LEFT|RELEASE|1|NONE|SIDE|true|basket_ace_23_17
 VIEW|ace_23|LEFT|STEAL|0|NONE|SIDE|true|basket_ace_23_20
 VIEW|ace_23|LEFT|STEAL|1|NONE|SIDE|true|basket_ace_23_20
-VIEW|ace_23|LEFT|BLOCK|0|NONE|SIDE|true|basket_ace_23_extra_05
-VIEW|ace_23|LEFT|BLOCK|1|NONE|SIDE|true|basket_ace_23_extra_05
+VIEW|ace_23|LEFT|BLOCK|0|NONE|SIDE|true|basket_ace_23_highblock_side
+VIEW|ace_23|LEFT|BLOCK|1|NONE|SIDE|true|basket_ace_23_highblock_side
 VIEW|ace_23|AWAY_LEFT|IDLE|0|BACK_LEFT|BACK|false|basket_ace_23_diag_back_left_idle
 VIEW|ace_23|AWAY_LEFT|IDLE|1|BACK_LEFT|BACK|false|basket_ace_23_diag_back_left_run2
 VIEW|ace_23|AWAY_LEFT|DRIBBLE|0|BACK_LEFT|BACK|false|basket_ace_23_diag_back_left_idle
@@ -6092,8 +6132,8 @@ VIEW|ace_23|AWAY_LEFT|RELEASE|0|BACK_LEFT|BACK|false|basket_ace_23_diag_back_lef
 VIEW|ace_23|AWAY_LEFT|RELEASE|1|BACK_LEFT|BACK|false|basket_ace_23_diag_back_left_release
 VIEW|ace_23|AWAY_LEFT|STEAL|0|NONE|SIDE|true|basket_ace_23_20
 VIEW|ace_23|AWAY_LEFT|STEAL|1|NONE|SIDE|true|basket_ace_23_20
-VIEW|ace_23|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_ace_23_extra_05
-VIEW|ace_23|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_ace_23_extra_05
+VIEW|ace_23|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_ace_23_highblock_side
+VIEW|ace_23|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_ace_23_highblock_side
 VIEW|buddy_23|AWAY|IDLE|0|NONE|SIDE|true|basket_buddy_23_02
 VIEW|buddy_23|AWAY|IDLE|1|NONE|SIDE|true|basket_buddy_23_08
 VIEW|buddy_23|AWAY|DRIBBLE|0|NONE|SIDE|true|basket_buddy_23_02
@@ -6108,8 +6148,8 @@ VIEW|buddy_23|AWAY|RELEASE|0|NONE|SIDE|true|basket_buddy_23_17
 VIEW|buddy_23|AWAY|RELEASE|1|NONE|SIDE|true|basket_buddy_23_17
 VIEW|buddy_23|AWAY|STEAL|0|NONE|SIDE|true|basket_buddy_23_20
 VIEW|buddy_23|AWAY|STEAL|1|NONE|SIDE|true|basket_buddy_23_20
-VIEW|buddy_23|AWAY|BLOCK|0|NONE|SIDE|true|basket_buddy_23_extra_05
-VIEW|buddy_23|AWAY|BLOCK|1|NONE|SIDE|true|basket_buddy_23_extra_05
+VIEW|buddy_23|AWAY|BLOCK|0|NONE|SIDE|true|basket_buddy_23_highblock_side
+VIEW|buddy_23|AWAY|BLOCK|1|NONE|SIDE|true|basket_buddy_23_highblock_side
 VIEW|buddy_23|AWAY_RIGHT|IDLE|0|BACK|BACK|false|basket_buddy_23_diag_back_idle
 VIEW|buddy_23|AWAY_RIGHT|IDLE|1|BACK|BACK|false|basket_buddy_23_diag_back_run2
 VIEW|buddy_23|AWAY_RIGHT|DRIBBLE|0|BACK|BACK|false|basket_buddy_23_diag_back_idle
@@ -6124,8 +6164,8 @@ VIEW|buddy_23|AWAY_RIGHT|RELEASE|0|BACK|BACK|false|basket_buddy_23_diag_back_rel
 VIEW|buddy_23|AWAY_RIGHT|RELEASE|1|BACK|BACK|false|basket_buddy_23_diag_back_release
 VIEW|buddy_23|AWAY_RIGHT|STEAL|0|NONE|SIDE|true|basket_buddy_23_20
 VIEW|buddy_23|AWAY_RIGHT|STEAL|1|NONE|SIDE|true|basket_buddy_23_20
-VIEW|buddy_23|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_extra_05
-VIEW|buddy_23|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_extra_05
+VIEW|buddy_23|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_highblock_side
+VIEW|buddy_23|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_highblock_side
 VIEW|buddy_23|RIGHT|IDLE|0|NONE|SIDE|true|basket_buddy_23_02
 VIEW|buddy_23|RIGHT|IDLE|1|NONE|SIDE|true|basket_buddy_23_08
 VIEW|buddy_23|RIGHT|DRIBBLE|0|NONE|SIDE|true|basket_buddy_23_02
@@ -6140,8 +6180,8 @@ VIEW|buddy_23|RIGHT|RELEASE|0|NONE|SIDE|true|basket_buddy_23_17
 VIEW|buddy_23|RIGHT|RELEASE|1|NONE|SIDE|true|basket_buddy_23_17
 VIEW|buddy_23|RIGHT|STEAL|0|NONE|SIDE|true|basket_buddy_23_20
 VIEW|buddy_23|RIGHT|STEAL|1|NONE|SIDE|true|basket_buddy_23_20
-VIEW|buddy_23|RIGHT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_extra_05
-VIEW|buddy_23|RIGHT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_extra_05
+VIEW|buddy_23|RIGHT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_highblock_side
+VIEW|buddy_23|RIGHT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_highblock_side
 VIEW|buddy_23|TOWARD_RIGHT|IDLE|0|FRONT|FRONT|false|basket_buddy_23_diag_front_idle
 VIEW|buddy_23|TOWARD_RIGHT|IDLE|1|FRONT|FRONT|false|basket_buddy_23_diag_front_run2
 VIEW|buddy_23|TOWARD_RIGHT|DRIBBLE|0|FRONT|FRONT|false|basket_buddy_23_diag_front_idle
@@ -6156,8 +6196,8 @@ VIEW|buddy_23|TOWARD_RIGHT|RELEASE|0|FRONT|FRONT|false|basket_buddy_23_diag_fron
 VIEW|buddy_23|TOWARD_RIGHT|RELEASE|1|FRONT|FRONT|false|basket_buddy_23_diag_front_release
 VIEW|buddy_23|TOWARD_RIGHT|STEAL|0|NONE|SIDE|true|basket_buddy_23_20
 VIEW|buddy_23|TOWARD_RIGHT|STEAL|1|NONE|SIDE|true|basket_buddy_23_20
-VIEW|buddy_23|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_extra_05
-VIEW|buddy_23|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_extra_05
+VIEW|buddy_23|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_highblock_side
+VIEW|buddy_23|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_highblock_side
 VIEW|buddy_23|TOWARD|IDLE|0|NONE|SIDE|true|basket_buddy_23_02
 VIEW|buddy_23|TOWARD|IDLE|1|NONE|SIDE|true|basket_buddy_23_08
 VIEW|buddy_23|TOWARD|DRIBBLE|0|NONE|SIDE|true|basket_buddy_23_02
@@ -6172,8 +6212,8 @@ VIEW|buddy_23|TOWARD|RELEASE|0|NONE|SIDE|true|basket_buddy_23_17
 VIEW|buddy_23|TOWARD|RELEASE|1|NONE|SIDE|true|basket_buddy_23_17
 VIEW|buddy_23|TOWARD|STEAL|0|NONE|SIDE|true|basket_buddy_23_20
 VIEW|buddy_23|TOWARD|STEAL|1|NONE|SIDE|true|basket_buddy_23_20
-VIEW|buddy_23|TOWARD|BLOCK|0|NONE|SIDE|true|basket_buddy_23_extra_05
-VIEW|buddy_23|TOWARD|BLOCK|1|NONE|SIDE|true|basket_buddy_23_extra_05
+VIEW|buddy_23|TOWARD|BLOCK|0|NONE|SIDE|true|basket_buddy_23_highblock_side
+VIEW|buddy_23|TOWARD|BLOCK|1|NONE|SIDE|true|basket_buddy_23_highblock_side
 VIEW|buddy_23|TOWARD_LEFT|IDLE|0|FRONT_LEFT|FRONT|false|basket_buddy_23_diag_front_left_idle
 VIEW|buddy_23|TOWARD_LEFT|IDLE|1|FRONT_LEFT|FRONT|false|basket_buddy_23_diag_front_left_run2
 VIEW|buddy_23|TOWARD_LEFT|DRIBBLE|0|FRONT_LEFT|FRONT|false|basket_buddy_23_diag_front_left_idle
@@ -6188,8 +6228,8 @@ VIEW|buddy_23|TOWARD_LEFT|RELEASE|0|FRONT_LEFT|FRONT|false|basket_buddy_23_diag_
 VIEW|buddy_23|TOWARD_LEFT|RELEASE|1|FRONT_LEFT|FRONT|false|basket_buddy_23_diag_front_left_release
 VIEW|buddy_23|TOWARD_LEFT|STEAL|0|NONE|SIDE|true|basket_buddy_23_20
 VIEW|buddy_23|TOWARD_LEFT|STEAL|1|NONE|SIDE|true|basket_buddy_23_20
-VIEW|buddy_23|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_extra_05
-VIEW|buddy_23|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_extra_05
+VIEW|buddy_23|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_highblock_side
+VIEW|buddy_23|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_highblock_side
 VIEW|buddy_23|LEFT|IDLE|0|NONE|SIDE|true|basket_buddy_23_02
 VIEW|buddy_23|LEFT|IDLE|1|NONE|SIDE|true|basket_buddy_23_08
 VIEW|buddy_23|LEFT|DRIBBLE|0|NONE|SIDE|true|basket_buddy_23_02
@@ -6204,8 +6244,8 @@ VIEW|buddy_23|LEFT|RELEASE|0|NONE|SIDE|true|basket_buddy_23_17
 VIEW|buddy_23|LEFT|RELEASE|1|NONE|SIDE|true|basket_buddy_23_17
 VIEW|buddy_23|LEFT|STEAL|0|NONE|SIDE|true|basket_buddy_23_20
 VIEW|buddy_23|LEFT|STEAL|1|NONE|SIDE|true|basket_buddy_23_20
-VIEW|buddy_23|LEFT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_extra_05
-VIEW|buddy_23|LEFT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_extra_05
+VIEW|buddy_23|LEFT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_highblock_side
+VIEW|buddy_23|LEFT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_highblock_side
 VIEW|buddy_23|AWAY_LEFT|IDLE|0|BACK_LEFT|BACK|false|basket_buddy_23_diag_back_left_idle
 VIEW|buddy_23|AWAY_LEFT|IDLE|1|BACK_LEFT|BACK|false|basket_buddy_23_diag_back_left_run2
 VIEW|buddy_23|AWAY_LEFT|DRIBBLE|0|BACK_LEFT|BACK|false|basket_buddy_23_diag_back_left_idle
@@ -6220,8 +6260,8 @@ VIEW|buddy_23|AWAY_LEFT|RELEASE|0|BACK_LEFT|BACK|false|basket_buddy_23_diag_back
 VIEW|buddy_23|AWAY_LEFT|RELEASE|1|BACK_LEFT|BACK|false|basket_buddy_23_diag_back_left_release
 VIEW|buddy_23|AWAY_LEFT|STEAL|0|NONE|SIDE|true|basket_buddy_23_20
 VIEW|buddy_23|AWAY_LEFT|STEAL|1|NONE|SIDE|true|basket_buddy_23_20
-VIEW|buddy_23|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_extra_05
-VIEW|buddy_23|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_extra_05
+VIEW|buddy_23|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_buddy_23_highblock_side
+VIEW|buddy_23|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_buddy_23_highblock_side
 VIEW|kyra_original|AWAY|IDLE|0|NONE|SIDE|true|basket_kyra_original_02
 VIEW|kyra_original|AWAY|IDLE|1|NONE|SIDE|true|basket_kyra_original_08
 VIEW|kyra_original|AWAY|DRIBBLE|0|NONE|SIDE|true|basket_kyra_original_02
@@ -6236,8 +6276,8 @@ VIEW|kyra_original|AWAY|RELEASE|0|NONE|SIDE|true|basket_kyra_original_17
 VIEW|kyra_original|AWAY|RELEASE|1|NONE|SIDE|true|basket_kyra_original_17
 VIEW|kyra_original|AWAY|STEAL|0|NONE|SIDE|true|basket_kyra_original_20
 VIEW|kyra_original|AWAY|STEAL|1|NONE|SIDE|true|basket_kyra_original_20
-VIEW|kyra_original|AWAY|BLOCK|0|NONE|SIDE|true|basket_kyra_original_29
-VIEW|kyra_original|AWAY|BLOCK|1|NONE|SIDE|true|basket_kyra_original_29
+VIEW|kyra_original|AWAY|BLOCK|0|NONE|SIDE|true|basket_kyra_original_highblock_side
+VIEW|kyra_original|AWAY|BLOCK|1|NONE|SIDE|true|basket_kyra_original_highblock_side
 VIEW|kyra_original|AWAY_RIGHT|IDLE|0|BACK|BACK|false|basket_kyra_original_diag_back_idle
 VIEW|kyra_original|AWAY_RIGHT|IDLE|1|BACK|BACK|false|basket_kyra_original_diag_back_run2
 VIEW|kyra_original|AWAY_RIGHT|DRIBBLE|0|BACK|BACK|false|basket_kyra_original_diag_back_idle
@@ -6252,8 +6292,8 @@ VIEW|kyra_original|AWAY_RIGHT|RELEASE|0|BACK|BACK|false|basket_kyra_original_dia
 VIEW|kyra_original|AWAY_RIGHT|RELEASE|1|BACK|BACK|false|basket_kyra_original_diag_back_release
 VIEW|kyra_original|AWAY_RIGHT|STEAL|0|NONE|SIDE|true|basket_kyra_original_20
 VIEW|kyra_original|AWAY_RIGHT|STEAL|1|NONE|SIDE|true|basket_kyra_original_20
-VIEW|kyra_original|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_29
-VIEW|kyra_original|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_29
+VIEW|kyra_original|AWAY_RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_highblock_side
+VIEW|kyra_original|AWAY_RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_highblock_side
 VIEW|kyra_original|RIGHT|IDLE|0|NONE|SIDE|true|basket_kyra_original_02
 VIEW|kyra_original|RIGHT|IDLE|1|NONE|SIDE|true|basket_kyra_original_08
 VIEW|kyra_original|RIGHT|DRIBBLE|0|NONE|SIDE|true|basket_kyra_original_02
@@ -6268,8 +6308,8 @@ VIEW|kyra_original|RIGHT|RELEASE|0|NONE|SIDE|true|basket_kyra_original_17
 VIEW|kyra_original|RIGHT|RELEASE|1|NONE|SIDE|true|basket_kyra_original_17
 VIEW|kyra_original|RIGHT|STEAL|0|NONE|SIDE|true|basket_kyra_original_20
 VIEW|kyra_original|RIGHT|STEAL|1|NONE|SIDE|true|basket_kyra_original_20
-VIEW|kyra_original|RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_29
-VIEW|kyra_original|RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_29
+VIEW|kyra_original|RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_highblock_side
+VIEW|kyra_original|RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_highblock_side
 VIEW|kyra_original|TOWARD_RIGHT|IDLE|0|FRONT|FRONT|false|basket_kyra_original_diag_front_idle
 VIEW|kyra_original|TOWARD_RIGHT|IDLE|1|FRONT|FRONT|false|basket_kyra_original_diag_front_run2
 VIEW|kyra_original|TOWARD_RIGHT|DRIBBLE|0|FRONT|FRONT|false|basket_kyra_original_diag_front_idle
@@ -6284,8 +6324,8 @@ VIEW|kyra_original|TOWARD_RIGHT|RELEASE|0|FRONT|FRONT|false|basket_kyra_original
 VIEW|kyra_original|TOWARD_RIGHT|RELEASE|1|FRONT|FRONT|false|basket_kyra_original_diag_front_release
 VIEW|kyra_original|TOWARD_RIGHT|STEAL|0|NONE|SIDE|true|basket_kyra_original_20
 VIEW|kyra_original|TOWARD_RIGHT|STEAL|1|NONE|SIDE|true|basket_kyra_original_20
-VIEW|kyra_original|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_29
-VIEW|kyra_original|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_29
+VIEW|kyra_original|TOWARD_RIGHT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_highblock_side
+VIEW|kyra_original|TOWARD_RIGHT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_highblock_side
 VIEW|kyra_original|TOWARD|IDLE|0|NONE|SIDE|true|basket_kyra_original_02
 VIEW|kyra_original|TOWARD|IDLE|1|NONE|SIDE|true|basket_kyra_original_08
 VIEW|kyra_original|TOWARD|DRIBBLE|0|NONE|SIDE|true|basket_kyra_original_02
@@ -6300,8 +6340,8 @@ VIEW|kyra_original|TOWARD|RELEASE|0|NONE|SIDE|true|basket_kyra_original_17
 VIEW|kyra_original|TOWARD|RELEASE|1|NONE|SIDE|true|basket_kyra_original_17
 VIEW|kyra_original|TOWARD|STEAL|0|NONE|SIDE|true|basket_kyra_original_20
 VIEW|kyra_original|TOWARD|STEAL|1|NONE|SIDE|true|basket_kyra_original_20
-VIEW|kyra_original|TOWARD|BLOCK|0|NONE|SIDE|true|basket_kyra_original_29
-VIEW|kyra_original|TOWARD|BLOCK|1|NONE|SIDE|true|basket_kyra_original_29
+VIEW|kyra_original|TOWARD|BLOCK|0|NONE|SIDE|true|basket_kyra_original_highblock_side
+VIEW|kyra_original|TOWARD|BLOCK|1|NONE|SIDE|true|basket_kyra_original_highblock_side
 VIEW|kyra_original|TOWARD_LEFT|IDLE|0|FRONT|FRONT|true|basket_kyra_original_diag_front_idle
 VIEW|kyra_original|TOWARD_LEFT|IDLE|1|FRONT|FRONT|true|basket_kyra_original_diag_front_run2
 VIEW|kyra_original|TOWARD_LEFT|DRIBBLE|0|FRONT|FRONT|true|basket_kyra_original_diag_front_idle
@@ -6316,8 +6356,8 @@ VIEW|kyra_original|TOWARD_LEFT|RELEASE|0|FRONT|FRONT|true|basket_kyra_original_d
 VIEW|kyra_original|TOWARD_LEFT|RELEASE|1|FRONT|FRONT|true|basket_kyra_original_diag_front_release
 VIEW|kyra_original|TOWARD_LEFT|STEAL|0|NONE|SIDE|true|basket_kyra_original_20
 VIEW|kyra_original|TOWARD_LEFT|STEAL|1|NONE|SIDE|true|basket_kyra_original_20
-VIEW|kyra_original|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_29
-VIEW|kyra_original|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_29
+VIEW|kyra_original|TOWARD_LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_highblock_side
+VIEW|kyra_original|TOWARD_LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_highblock_side
 VIEW|kyra_original|LEFT|IDLE|0|NONE|SIDE|true|basket_kyra_original_02
 VIEW|kyra_original|LEFT|IDLE|1|NONE|SIDE|true|basket_kyra_original_08
 VIEW|kyra_original|LEFT|DRIBBLE|0|NONE|SIDE|true|basket_kyra_original_02
@@ -6332,8 +6372,8 @@ VIEW|kyra_original|LEFT|RELEASE|0|NONE|SIDE|true|basket_kyra_original_17
 VIEW|kyra_original|LEFT|RELEASE|1|NONE|SIDE|true|basket_kyra_original_17
 VIEW|kyra_original|LEFT|STEAL|0|NONE|SIDE|true|basket_kyra_original_20
 VIEW|kyra_original|LEFT|STEAL|1|NONE|SIDE|true|basket_kyra_original_20
-VIEW|kyra_original|LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_29
-VIEW|kyra_original|LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_29
+VIEW|kyra_original|LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_highblock_side
+VIEW|kyra_original|LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_highblock_side
 VIEW|kyra_original|AWAY_LEFT|IDLE|0|BACK|BACK|true|basket_kyra_original_diag_back_idle
 VIEW|kyra_original|AWAY_LEFT|IDLE|1|BACK|BACK|true|basket_kyra_original_diag_back_run2
 VIEW|kyra_original|AWAY_LEFT|DRIBBLE|0|BACK|BACK|true|basket_kyra_original_diag_back_idle
@@ -6348,8 +6388,8 @@ VIEW|kyra_original|AWAY_LEFT|RELEASE|0|BACK|BACK|true|basket_kyra_original_diag_
 VIEW|kyra_original|AWAY_LEFT|RELEASE|1|BACK|BACK|true|basket_kyra_original_diag_back_release
 VIEW|kyra_original|AWAY_LEFT|STEAL|0|NONE|SIDE|true|basket_kyra_original_20
 VIEW|kyra_original|AWAY_LEFT|STEAL|1|NONE|SIDE|true|basket_kyra_original_20
-VIEW|kyra_original|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_29
-VIEW|kyra_original|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_29
+VIEW|kyra_original|AWAY_LEFT|BLOCK|0|NONE|SIDE|true|basket_kyra_original_highblock_side
+VIEW|kyra_original|AWAY_LEFT|BLOCK|1|NONE|SIDE|true|basket_kyra_original_highblock_side
 VIEW|minik|AWAY|IDLE|0|NONE|SIDE|true|-
 VIEW|minik|AWAY|IDLE|1|NONE|SIDE|true|-
 VIEW|minik|AWAY|DRIBBLE|0|NONE|SIDE|true|-
@@ -6483,7 +6523,7 @@ VIEWX|winner|NONE|BACK|false
 VIEWX|playful|NONE|BACK|false
 """
 
-/// The 944 drawables referenced by the catalog files: `name width height` (drawable-nodpi pixels).
+/// The 972 drawables referenced by the catalog files: `name width height` (drawable-nodpi pixels).
 private let visualsDrawables = """
 woman_dark_back_standing 237 498
 woman_dark_front_defense 264 461
@@ -7429,4 +7469,32 @@ basket_zephyr_wings_dset_front 761 484
 basket_zephyr_wings_dset_back 695 454
 basket_zephyr_wings_drel_front 631 489
 basket_zephyr_wings_drel_back 527 405
+basket_ace_23_highblock_back 313 496
+basket_ace_23_highblock_front 306 464
+basket_ace_23_highblock_side 274 450
+basket_ace_23_highblock_side_left 274 450
+basket_bob_highblock_back 297 512
+basket_bob_highblock_front 313 486
+basket_bob_highblock_side 260 484
+basket_buddy_23_highblock_back 333 514
+basket_buddy_23_highblock_front 367 517
+basket_buddy_23_highblock_side 260 485
+basket_buddy_23_highblock_side_left 260 485
+basket_kyra_highblock_back 318 529
+basket_kyra_highblock_front 275 490
+basket_kyra_highblock_side 235 449
+basket_kyra_original_highblock_back 245 416
+basket_kyra_original_highblock_front 263 379
+basket_kyra_original_highblock_side 191 400
+basket_kyra_wings_highblock_back 664 483
+basket_kyra_wings_highblock_front 687 502
+basket_kyra_wings_highblock_side 489 526
+basket_rooza_highblock_back 355 546
+basket_rooza_highblock_front 347 559
+basket_rooza_highblock_side 303 446
+basket_rooza_highblock_side_left 303 446
+basket_unicorn_32_highblock_back 341 544
+basket_unicorn_32_highblock_front 372 499
+basket_unicorn_32_highblock_side 282 447
+basket_unicorn_32_highblock_side_left 282 447
 """

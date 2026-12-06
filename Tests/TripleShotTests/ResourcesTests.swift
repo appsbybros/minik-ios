@@ -127,9 +127,14 @@ final class ResourcesTests: XCTestCase {
         // minik_swish_team_block_success / minik_swish_team_opponent_block). Android b0a04a9: + 36 (the shooting controls
         // window and choice, minik_swish_controls_* (29), the touch-only guide pages minik_swish_tutorial_*_body_touch
         // (4), and the 1-on-1 defence messages minik_swish_one_on_one_defense_hint / _steal_around_body / _steal_kept).
-        // Android 111205e: + 1 (minik_swish_team_screen_wait, one screen at a time).
-        XCTAssertEqual(AResources.hebrew.strings.count, 629)
-        XCTAssertEqual(AResources.english.strings.count, 629)
+        // Android 111205e: + 1 (minik_swish_team_screen_wait, one screen at a time). Android 4c1646c (app/src/main as
+        // 35474fa): + 12. The "1 answer" forms minik_swish_progress_answers_one / _correct_one / _trend_point_one and
+        // triple_shot_live_setup_rules_one; the computer's turn messages minik_swish_feedback_bot_points / _bot_points_one /
+        // _correct_highlighted / _named_bot_missed_answer_points / _named_bot_missed_no_points / _named_bot_scored /
+        // _named_bot_scored_wrong_answer in place of _named_bot_made / _named_bot_missed; the 1-on-1 leave window
+        // minik_swish_one_on_one_leave_title / _leave_message / _leave_stay.
+        XCTAssertEqual(AResources.hebrew.strings.count, 641)
+        XCTAssertEqual(AResources.english.strings.count, 641)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -480,8 +485,10 @@ final class ResourcesTests: XCTestCase {
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: [String: Any]])
         // Android 6b21d6b: + 309 player pictures (208 three-quarter, 36 shooting-form and 65 drawn left-side pictures).
         // Android b0a04a9: + 29 spread-wing pictures of Gaya and Comet (basket_*_wings_*, view/BasketballSpreadWings;
-        // Comet's redrawn pictures replace files of the same names).
-        XCTAssertEqual(json.count, 1067)
+        // Comet's redrawn pictures replace files of the same names). Android 35474fa: + 28 block pictures with one hand
+        // higher (basket_*_highblock_*, view/BasketballBlockArt) and - 10 live_character_* placeholders (Create Live room
+        // shows the real character pictures).
+        XCTAssertEqual(json.count, 1085)
         XCTAssertEqual(AResources.drawables.count, json.count)
         for (name, entry) in json {
             let size = AResources.drawablePixelSize(name)
@@ -548,14 +555,16 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "111205e")
+        XCTAssertEqual(android["commit"] as? String, "4c1646c")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
         // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures. Android
         // 6b21d6b: 309 new player pictures (three-quarter, shooting-form and drawn left-side pictures). Android b0a04a9:
         // 29 spread-wing pictures (basket_kyra_wings_*, basket_zephyr_wings_*); Comet's redrawn pictures replace theirs.
-        XCTAssertEqual(files.count, 1192)   // 1067 images + 17 raw + 108 question banks (22 + 86 topic banks)
-        XCTAssertEqual(files.keys.filter { $0.hasPrefix("drawable") }.count, 1067)
+        // Android 35474fa: + 28 one-hand-higher block pictures, - 10 live_character_* placeholders, and the 7 New AI
+        // fields topic banks in each language.
+        XCTAssertEqual(files.count, 1224)   // 1085 images + 17 raw + 122 question banks (22 + 100 topic banks)
+        XCTAssertEqual(files.keys.filter { $0.hasPrefix("drawable") }.count, 1085)
         // Android's Ogg Vorbis raw files are bundled as CAF/ALAC conversions (AVAudioFile cannot read Ogg).
         let converted = try XCTUnwrap(manifest["converted"] as? [String: [String: String]])
         XCTAssertEqual(converted.count, 13)
@@ -563,9 +572,11 @@ final class ResourcesTests: XCTestCase {
         XCTAssertTrue(converted.keys.allSatisfy { files[$0] != nil && $0.hasSuffix(".caf") })
         XCTAssertEqual(converted["raw/basket_net_swish.caf"]?["source"], "app/src/main/res/raw/basket_net_swish.ogg")
         XCTAssertNil(files["raw/basket_swish.wav"])
-        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/") }.count, 108)
-        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/topics/") }.count, 43)
-        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/en/topics/") }.count, 43)
+        // Android 3f61e74 / e2d7da8 / 57034b1 (4c1646c): + 7 topic banks in each language, the "New AI fields"
+        // Programming topics prog_aijob_* (model/QuestionTopics): 22 + 100 topic banks.
+        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/") }.count, 122)
+        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/topics/") }.count, 50)
+        XCTAssertEqual(files.keys.filter { $0.hasPrefix("assets/question_banks/en/topics/") }.count, 50)
         let generated = try XCTUnwrap(manifest["generated"] as? [String: String])
         XCTAssertEqual(generated.keys.sorted(),
                        ["R.swift", "drawable-sizes.json", "strings/android.json", "strings/en.json", "strings/he.json"])

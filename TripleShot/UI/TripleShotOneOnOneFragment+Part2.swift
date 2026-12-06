@@ -1,8 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 111205e), part 2 of 2: lines 1662-3419 (1658-3416 at b0a04a9,
-// 1636-3383 at 6b21d6b, 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358 at 2ba5512) (spec 16-one2). Android
-// 111205e (9b10934): the bot's score line (`formatBotScoreText`) is ui/ScoreCell: "name \u{00B7} score" on one line
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 35474fa), part 2 of 2: lines 1664-3441 (1662-3419 at 111205e,
+// 1658-3416 at b0a04a9, 1636-3383 at 6b21d6b, 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358 at 2ba5512) (spec
+// 16-one2). Android 35474fa (0497a72): "Exit game" in the possession question box asks first (`confirmLeaveGame`: the
+// team pause window's kind, staying is the default; Back and a tap beside it keep playing), and `leaveToHome` closes
+// that window. Android 111205e (9b10934): the bot's score line (`formatBotScoreText`) is ui/ScoreCell: "name \u{00B7} score" on one line
 // when it fits the cell (in a right-to-left screen still isolated as a whole), otherwise the isolated name and the
 // score on a line of its own. Android b0a04a9 (7bcead3): the
 // first two times the computer has the ball in a match, the status line says how to defend
@@ -1604,7 +1606,25 @@ extension TripleShotOneOnOneFragment {
         takeHumanPossession(showMessage: true)
     }
 
+    /**
+     * Exit game in the question box asks first, and staying is the default (lead 2026-12-06): once you answer, "Got it \u{2014}
+     * continue game" appears where Exit game was, so a quick second tap left the game at once. The same kind of window as
+     * the team game's pause (keep playing, or Exit game); Back and tapping beside it keep playing too.
+     */
+    func confirmLeaveGame() {
+        if ended { leaveToHome(); return }
+        if leaveDialog?.isShowing == true { return }
+        leaveDialog = AAppCompatAlertDialog.Builder(requireContext())
+            .setTitle(res: R.string.minik_swish_one_on_one_leave_title)
+            .setMessage(res: R.string.minik_swish_one_on_one_leave_message)
+            .setPositiveButton(res: R.string.minik_swish_one_on_one_leave_stay, nil)
+            .setNegativeButton(res: R.string.minik_swish_one_on_one_exit_game) { [weak self] _, _ in self?.leaveToHome() }
+            .show()
+    }
+
     func leaveToHome() {
+        leaveDialog?.dismiss()
+        leaveDialog = nil
         ended = true
         phase = Phase.GAME_OVER
         stopBotAttack()

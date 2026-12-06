@@ -1,10 +1,11 @@
 import Foundation
 
-// Port of game/TeamOffBallRules.kt (Android 111205e, Kotlin lines 1-411; new in 90221c6; 4b59d71, bf28bdf, bfd07e6;
+// Port of game/TeamOffBallRules.kt (Android 35474fa, Kotlin lines 1-430; new in 90221c6; 4b59d71, bf28bdf, bfd07e6;
 // d01feaf: the size rating instead of the old height rating; cf2dcd8: screenSpot, screenReachMs and the sprint from
 // SCREEN_SPRINT_FROM_M; a864c05: screenTouches; a268ead: one screen at a time per team, MateScreen, screenSlotFree,
-// mayScreen, keepsScreen, screenOverAt, SCREEN_HOLD_MS / SCREEN_CLEAR_MS, THREE_ON_THREE_SCREEN_EXTRA 0.10), statement
-// by statement.
+// mayScreen, keepsScreen, screenOverAt, SCREEN_HOLD_MS / SCREEN_CLEAR_MS, THREE_ON_THREE_SCREEN_EXTRA 0.10; f081296:
+// keepsScreenTarget, a screen only for the ball handler; bb21382: askedScreenWaits, a long press waits during the
+// pressed teammate's own set screen too), statement by statement.
 // Kotlin `object`s are Swift enums with static members; the Kotlin parameter names are the labels (DESIGN 2.1), and
 // every function also has its Kotlin positional call form. `enum class` = `String, KotlinEnum` enums (`Spot`'s
 // constructor value is a computed property), `data class Guard` is a struct, `FloatArray` is `[Float]`, `Set<Move>`
@@ -451,6 +452,27 @@ enum TeamOffBallRules {
     }
 
     /**
+     * A screen is for the guard of the player WITH the ball (owner): a screener on his way keeps going only while the
+     * player he screens for ([targetId]) is still the ball handler ([ballHandlerId]; null = nobody holds it). Once that
+     * player has passed, the screener drops the screen at once and decides another move, which may be a screen for
+     * the new ball handler (one at a time, [mayScreen]). Before, he followed the passer on his cut into the paint
+     * (2026-12-05, 3x3: 7 of 60 screens set within 3 m of the basket, most of them on a cutter).
+     */
+    static func keepsScreenTarget(targetId: String, ballHandlerId: String?) -> Bool {
+        return ballHandlerId != nil && targetId == ballHandlerId
+    }
+
+    /**
+     * The player asks a teammate for a screen (a long press): it waits - "A screen is already on" - while a screen on
+     * his team is set and not over, a teammate's ([mates]) or the pressed teammate's own ([own], until its
+     * [MateScreen.overAt]). Before, in 2x2 a press during his own set screen started it again (2026-12-05). A press
+     * while he is still on his way to a screen does not wait: he goes on.
+     */
+    static func askedScreenWaits(own: MateScreen, mates: [MateScreen], now: Int64) -> Bool {
+        return now < own.overAt || mates.contains(where: { now < $0.overAt })
+    }
+
+    /**
      * After the screen (a roll to the basket or a pop to a spot) the next decision comes this much later - after the
      * screener may screen again (the view's 2.2 s screen cooldown), so screens keep their share of the decisions.
      */
@@ -571,6 +593,12 @@ enum TeamOffBallRules {
     }
     static func keepsScreen(_ me: MateScreen, _ mates: [MateScreen], _ now: Int64) -> Bool {
         return keepsScreen(me: me, mates: mates, now: now)
+    }
+    static func keepsScreenTarget(_ targetId: String, _ ballHandlerId: String?) -> Bool {
+        return keepsScreenTarget(targetId: targetId, ballHandlerId: ballHandlerId)
+    }
+    static func askedScreenWaits(_ own: MateScreen, _ mates: [MateScreen], _ now: Int64) -> Bool {
+        return askedScreenWaits(own: own, mates: mates, now: now)
     }
     static func catchShot(_ move: Move, _ distM: Float, _ lineM: Float, _ open01: Float, _ r: BasketballRatings,
                           _ clockSecondsLeft: Float?, _ rimFree: Bool = true) -> CatchShot {

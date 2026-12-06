@@ -1,16 +1,23 @@
 import Foundation
 
-/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android b0a04a9), statement by statement (spec 19 §4.3 and
+/// Port of `ui/TripleShotLiveSetupFragment.kt` (Android 35474fa), statement by statement (spec 19 §4.3 and
 /// §4.6.3, room calls spec 05 §4.6), plus `res/layout/fragment_triple_shot_live_setup.xml` built in code
 /// (`TripleShotLiveSetupLayout`, registered for `R.layout.fragment_triple_shot_live_setup`). Android 8720cf8
 /// (f18906f): a failed room action shows OnlineProblemText's short message, never Firebase's own text.
 /// Android 6b21d6b (d01feaf, cbbbcf9): the selected character's line adds its real height (CharacterHeightText) and
 /// isolates its name, the room's player list isolates every name (PlayerNameText), and the OVR counts Jumping where it
 /// counted the old Height rating.
+/// Android 35474fa (d1b80ca, d1323d4, fee4748): each character card shows the picture every other character list
+/// shows (`characterPicture`, view/TripleShotCharacterVisualCatalog.previewResId), the whole figure (FIT_CENTER) and
+/// the character's name as its content description; the placeholder portraits (the old per-character `when` over the
+/// ten live_character_* pictures) are gone. The selected character's line keeps each item on one line (the name and the
+/// height through model/NoBreakText, the string's labels already use U+00A0), and the rules line says
+/// `triple_shot_live_setup_rules_one` for exactly one topic (model/CountText).
 ///
 /// Image-first LIVE room creation screen. The screen owns the complete host flow: mode selection, character
-/// selection, room creation, lobby state and starting the match. Placeholder portraits are deliberately isolated
-/// behind stable drawable names so real artwork can be dropped in later without changing this Fragment.
+/// selection, room creation, lobby state and starting the match.
+/// Each character card shows the same picture as the other character lists
+/// ([TripleShotCharacterVisualCatalog.previewResId], see [characterPicture]).
 ///
 /// The flow states of spec 19 §4.3.2 are, exactly as on Android, the fields below (no extra state object):
 /// SETUP = `currentRoomCode == nil` with the setup section shown; CREATING = create button disabled while
@@ -21,8 +28,7 @@ import Foundation
 /// Swift notes: argument labels are the Kotlin parameter names (DESIGN 2.1); units are Android pixels (DESIGN 2.5).
 /// Closures kept by views, the back dispatcher and Firebase capture `self` weakly and re-check `isAdded` like the
 /// Kotlin lambdas (a released fragment behaves as a not-added one).
-/// The Kotlin-private `playerName`, `selection`, `placeholderDrawable` and `overall` are internal so the
-/// parity tests can check them.
+/// The Kotlin-private `playerName`, `selection` and `overall` are internal so the parity tests can check them.
 ///
 /// Android b0a04a9 (0b49e58, d0459c5): the page's ScrollView (`liveSetupScroll`) ends above the system navigation and
 /// keeps clear of a side cutout (`keepInsideSystemBars(scroll, top: false)`, ui/SystemBarRoom); its top stays the
@@ -229,8 +235,9 @@ final class TripleShotLiveSetupFragment: AFragment {
         content.setPadding(dp(value: 7))
 
         let image = AImageView()
-        image.setImageResource(placeholderDrawable(characterId: profile.id))
-        image.scaleType = AImageView.ScaleType.CENTER_CROP
+        if let picture = TripleShotLiveSetupFragment.characterPicture(characterId: profile.id) { image.setImageResource(picture) }
+        image.scaleType = AImageView.ScaleType.FIT_CENTER // the whole figure, as in the other character lists
+        image.contentDescription = profile.displayName
         image.layoutParams = ALinearLayout.LayoutParams(dp(value: 82), dp(value: 82))
 
         let name = ATextView()
@@ -275,14 +282,16 @@ final class TripleShotLiveSetupFragment: AFragment {
         let profile = TripleShotCharacterRoster.find(id: selectedCharacterId)
             ?? TripleShotCharacterRoster.womanDark
 
+        // Each item stays on one line (NoBreakText; the string's labels use U+00A0): a long line wraps only between
+        // items, never inside "Speed 62", "Coach 67" or "Height 5\u{2032}5\u{2033}".
         selectedCharacterInfo.text = getString(
             R.string.triple_shot_live_setup_character_stats,
-            PlayerNameText.isolate(name: profile.displayName),
+            PlayerNameText.isolate(name: NoBreakText.keepTogether(text: profile.displayName)),
             profile.ratings.inside,
             profile.ratings.midRange,
             profile.ratings.threePoint,
             profile.ratings.speed,
-            CharacterHeightText.label(context: requireContext(), heightM: profile.ratings.heightM)
+            NoBreakText.keepTogether(text: CharacterHeightText.label(context: requireContext(), heightM: profile.ratings.heightM))
         )
     }
 
@@ -296,11 +305,14 @@ final class TripleShotLiveSetupFragment: AFragment {
                 : R.string.triple_shot_live_setup_shooting_title
         )
 
-        rulesSummary.text = getString(
-            R.string.triple_shot_live_setup_rules,
-            modeName,
-            selection.keys.count
-        )
+        // "1 topic" / "\u{05E0}\u{05D5}\u{05E9}\u{05D0} \u{05D0}\u{05D7}\u{05D3}" for exactly one (owner, 2026-12-05: no
+        // "1 answers"-style counts).
+        let topicCount = selection.keys.count
+        if CountText.form(topicCount) == CountText.Form.ONE {
+            rulesSummary.text = getString(R.string.triple_shot_live_setup_rules_one, modeName)
+        } else {
+            rulesSummary.text = getString(R.string.triple_shot_live_setup_rules, modeName, topicCount)
+        }
     }
 
     private func createRoom() {
@@ -465,21 +477,6 @@ final class TripleShotLiveSetupFragment: AFragment {
         roomPlayersHandle = nil
     }
 
-    /// Kotlin `private fun placeholderDrawable(characterId: String): Int` (internal for the parity tests).
-    func placeholderDrawable(characterId: String) -> ADrawableRes {
-        switch characterId {
-        case TripleShotCharacterRoster.ID_ROOZA: return R.drawable.live_character_rooza
-        case TripleShotCharacterRoster.ID_NOVA: return R.drawable.live_character_nova
-        case TripleShotCharacterRoster.ID_UNICORN_32: return R.drawable.live_character_unicorn32
-        case TripleShotCharacterRoster.ID_COACH_67: return R.drawable.live_character_coach67
-        case TripleShotCharacterRoster.ID_KYRA: return R.drawable.live_character_kyra
-        case TripleShotCharacterRoster.ID_ZEPHYR: return R.drawable.live_character_zephyr
-        case TripleShotCharacterRoster.ID_ACE_23: return R.drawable.live_character_ace23
-        case TripleShotCharacterRoster.ID_BUDDY_23: return R.drawable.live_character_buddy23
-        default: return R.drawable.live_character_maya
-        }
-    }
-
     /// Kotlin `private fun overall(profile)`: the integer mean of the nine visible ratings (internal for the tests).
     func overall(profile: TripleShotCharacterProfile) -> Int {
         let r = profile.ratings
@@ -514,6 +511,21 @@ final class TripleShotLiveSetupFragment: AFragment {
     }
 
     // MARK: - companion object
+
+    /**
+     * The picture on a character card: the one every other character list shows (the character picker, the game
+     * against the computer, the league). This screen had its own table of placeholder portraits, where Maya, Rooza,
+     * Dunkicorn, Coach 67, Ace 23 and Buddy 23 were a coloured ring with "M", "R", "32", "67", "23" or "B"
+     * (live_character_*.webp, since deleted), and Flare and Kyra fell back to Maya's "M" (found 2026-12-05).
+     */
+    static func characterPicture(characterId: String) -> ADrawableRes? {
+        return TripleShotCharacterVisualCatalog.previewResId(characterId: characterId)
+    }
+
+    /// Kotlin positional call form `TripleShotLiveSetupFragment.characterPicture(characterId)`.
+    static func characterPicture(_ characterId: String) -> ADrawableRes? {
+        return characterPicture(characterId: characterId)
+    }
 
     private static let ARG_PLAYER_NAME = "player_name"
     private static let ARG_CATEGORIES = "categories"

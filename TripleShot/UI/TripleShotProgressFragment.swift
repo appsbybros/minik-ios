@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/TripleShotProgressFragment.kt (Android 111205e), statement by statement (spec 25 sections 4.1,
+// Port of ui/TripleShotProgressFragment.kt (Android 35474fa), statement by statement (spec 25 sections 4.1,
 // 6.1, 7.1, 8.1-8.8). res/layout/fragment_triple_shot_progress.xml is built in code by
 // `TripleShotProgressFragment.Layout` (same tree, ids, attributes and layout params) and registered with
 // ALayoutInflater, so `Fragment(R.layout.fragment_triple_shot_progress)` inflates it like Android.
@@ -30,6 +30,11 @@ import Foundation
 // left to right, from its start edge (TEXT_ALIGNMENT_TEXT_START); an answer inside "Your answer: ..." is isolated in
 // its own direction (`QuestionDirection.inSentence`). The screen's own lines (the answer lines and the date / game
 // footer) go the app language's way (`screenTextDirection`), not the device default locale's (TEXT_DIRECTION_LOCALE).
+//
+// Android 35474fa (fee4748): a count of exactly one has its own text (model/CountText): "1 answer" /
+// "\u{05EA}\u{05E9}\u{05D5}\u{05D1}\u{05D4} \u{05D0}\u{05D7}\u{05EA}" and "1 correct" through `answersText` and
+// `correctText`, and a graph point of one answer `minik_swish_progress_trend_point_one`. The period card's local
+// TextView is also called `answersText`, so that card calls the helper as `self.answersText(count:)`.
 //
 // Quirks kept (spec 4.1.5): `dashboard` is written and never read; a correct attempt whose stored answer texts differ
 // also shows the correct-answer line; an unknown category key is shown raw; the history date uses the device time
@@ -218,8 +223,7 @@ final class TripleShotProgressFragment: AFragment {
         allPercentText.gravity = AGravity.CENTER
         heroBody.addView(allPercentText)
         let allCountsText = ATextView()
-        allCountsText.text = getString(R.string.minik_swish_progress_answers_format, all.total) +
-            "  \u{2022}  " + getString(R.string.minik_swish_progress_correct_format, all.correct)
+        allCountsText.text = answersText(count: all.total) + "  \u{2022}  " + correctText(count: all.correct)
         allCountsText.textSize = 15
         allCountsText.setTextColor(AColor.parseColor("#42545C"))
         allCountsText.gravity = AGravity.CENTER
@@ -302,7 +306,7 @@ final class TripleShotProgressFragment: AFragment {
         percentText.gravity = AGravity.CENTER
         body.addView(percentText)
         let answersText = ATextView()
-        answersText.text = getString(R.string.minik_swish_progress_answers_format, bucket.total)
+        answersText.text = self.answersText(count: bucket.total)
         answersText.textSize = 11
         answersText.setTextColor(AColor.parseColor("#65747A"))
         answersText.gravity = AGravity.CENTER
@@ -433,8 +437,7 @@ final class TripleShotProgressFragment: AFragment {
         barParams.topMargin = dp(value: 8)
         body.addView(bar, barParams)
         let countsText = ATextView()
-        countsText.text = getString(R.string.minik_swish_progress_correct_format, correct) +
-            " / " + getString(R.string.minik_swish_progress_answers_format, total)
+        countsText.text = correctText(count: correct) + " / " + answersText(count: total)
         countsText.textSize = 11
         countsText.setTextColor(AColor.parseColor("#68777D"))
         countsText.setPadding(0, dp(value: 5), 0, 0)
@@ -609,6 +612,9 @@ final class TripleShotProgressFragment: AFragment {
         chart.rightToLeftLabels = rtl
         chart.contentDescription = points.enumerated().map { (i, point) -> String in
             if let it = point.percent {
+                if CountText.form(point.total) == CountText.Form.ONE {
+                    return getString(R.string.minik_swish_progress_trend_point_one, labels[i], it)
+                }
                 return getString(R.string.minik_swish_progress_trend_point, labels[i], it, point.total)
             }
             return getString(R.string.minik_swish_progress_trend_empty_point, labels[i])
@@ -647,6 +653,18 @@ final class TripleShotProgressFragment: AFragment {
         face.cornerRadius = dp(value: 20).toFloat()
         face.setColor(AColor.parseColor(color))
         return face
+    }
+
+    /** "1 answer" / "\u{05EA}\u{05E9}\u{05D5}\u{05D1}\u{05D4} \u{05D0}\u{05D7}\u{05EA}", or "%d answers" / "%d ..." ([CountText]). */
+    private func answersText(count: Int) -> String {
+        if CountText.form(count) == CountText.Form.ONE { return getString(R.string.minik_swish_progress_answers_one) }
+        return getString(R.string.minik_swish_progress_answers_format, count)
+    }
+
+    /** "1 correct" / "\u{05E0}\u{05DB}\u{05D5}\u{05E0}\u{05D4} \u{05D0}\u{05D7}\u{05EA}", or "%d correct" / "%d ..." ([CountText]). */
+    private func correctText(count: Int) -> String {
+        if CountText.form(count) == CountText.Form.ONE { return getString(R.string.minik_swish_progress_correct_one) }
+        return getString(R.string.minik_swish_progress_correct_format, count)
     }
 
     /// `(ConfigurationCompat.getLocales(configuration)[0] ?: Locale.getDefault())?.language`.

@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/BasketballLeftArt.kt (Android 6b21d6b, new in 9936142), statement by statement.
+// Port of view/BasketballLeftArt.kt (Android 35474fa, new in 9936142; 270341b: the left-side copies of Rooza's, Ace 23's,
+// Buddy 23's and Dunkicorn's side block pictures with one hand higher), statement by statement.
 // Kotlin `object BasketballLeftArt` -> an enum with static members. Drawable ids are their Android resource names
 // (R.drawable.x is a String); a Kotlin `Pair<Int, Float>` is a `(first:, second:)` tuple and `FloatArray` is `[Float]`.
 // The `by lazy` tables are static lets built once; the `ConcurrentHashMap` of mirrored frames is a dictionary behind a
@@ -31,6 +32,7 @@ enum BasketballLeftArt {
         R.drawable.basket_rooza_20: (first: R.drawable.basket_rooza_20_left, second: 189),
         R.drawable.basket_rooza_18: (first: R.drawable.basket_rooza_18_left, second: 195),
         R.drawable.basket_rooza_extra_05: (first: R.drawable.basket_rooza_extra_05_left, second: 211),
+        R.drawable.basket_rooza_highblock_side: (first: R.drawable.basket_rooza_highblock_side_left, second: 303),
         R.drawable.basket_rooza_extra_08: (first: R.drawable.basket_rooza_extra_08_left, second: 195),
         R.drawable.basket_rooza_23: (first: R.drawable.basket_rooza_23_left, second: 139),
         R.drawable.basket_rooza_07: (first: R.drawable.basket_rooza_07_left, second: 184),
@@ -58,6 +60,7 @@ enum BasketballLeftArt {
         R.drawable.basket_ace_23_20: (first: R.drawable.basket_ace_23_20_left, second: 215),
         R.drawable.basket_ace_23_18: (first: R.drawable.basket_ace_23_18_left, second: 198),
         R.drawable.basket_ace_23_extra_05: (first: R.drawable.basket_ace_23_extra_05_left, second: 175),
+        R.drawable.basket_ace_23_highblock_side: (first: R.drawable.basket_ace_23_highblock_side_left, second: 274),
         R.drawable.basket_ace_23_extra_08: (first: R.drawable.basket_ace_23_extra_08_left, second: 191),
         R.drawable.basket_ace_23_23: (first: R.drawable.basket_ace_23_23_left, second: 153),
         R.drawable.basket_ace_23_07: (first: R.drawable.basket_ace_23_07_left, second: 170),
@@ -69,6 +72,7 @@ enum BasketballLeftArt {
         R.drawable.basket_buddy_23_20: (first: R.drawable.basket_buddy_23_20_left, second: 244),
         R.drawable.basket_buddy_23_18: (first: R.drawable.basket_buddy_23_18_left, second: 213),
         R.drawable.basket_buddy_23_extra_05: (first: R.drawable.basket_buddy_23_extra_05_left, second: 173),
+        R.drawable.basket_buddy_23_highblock_side: (first: R.drawable.basket_buddy_23_highblock_side_left, second: 260),
         R.drawable.basket_buddy_23_extra_08: (first: R.drawable.basket_buddy_23_extra_08_left, second: 184),
         R.drawable.basket_buddy_23_23: (first: R.drawable.basket_buddy_23_23_left, second: 171),
         R.drawable.basket_buddy_23_07: (first: R.drawable.basket_buddy_23_07_left, second: 199),
@@ -80,6 +84,7 @@ enum BasketballLeftArt {
         R.drawable.basket_unicorn_32_19: (first: R.drawable.basket_unicorn_32_19_left, second: 232),
         R.drawable.basket_unicorn_32_20: (first: R.drawable.basket_unicorn_32_20_left, second: 227),
         R.drawable.basket_unicorn_32_extra_05: (first: R.drawable.basket_unicorn_32_extra_05_left, second: 191),
+        R.drawable.basket_unicorn_32_highblock_side: (first: R.drawable.basket_unicorn_32_highblock_side_left, second: 282),
         R.drawable.basket_unicorn_32_extra_08: (first: R.drawable.basket_unicorn_32_extra_08_left, second: 220),
         R.drawable.basket_unicorn_32_23: (first: R.drawable.basket_unicorn_32_23_left, second: 153),
         R.drawable.basket_unicorn_32_07: (first: R.drawable.basket_unicorn_32_07_left, second: 210),

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_aijob_loop_engineer_001" level="1">
+    <prompt lang="en">What does a Loop Engineer build?</prompt>
+    <answer correct="false">Charts that show weekly sales numbers</answer>
+    <answer correct="false">Network cables for office buildings</answer>
+    <answer correct="false">Login pages for company websites</answer>
+    <answer correct="true">Systems where agents test and redo work</answer>
+    <explanation lang="en">Loop Engineers build the setup in which agents run a task, test the result and improve it again and again, often on their own.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_002" level="1">
+    <prompt lang="en">What is the basic cycle of an AI agent loop?</prompt>
+    <answer correct="true">Plan, act, check the result, repeat</answer>
+    <answer correct="false">Write one prompt and accept the reply</answer>
+    <answer correct="false">Train the model, then deploy it once</answer>
+    <answer correct="false">Collect logs and send a weekly report</answer>
+    <explanation lang="en">An agent looks at the state, picks a step, runs it with a tool and checks the result, until the goal is met or the budget runs out.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_003" level="1">
+    <prompt lang="en">What is the 'harness' of an AI agent?</prompt>
+    <answer correct="false">A cable that links GPUs in a server</answer>
+    <answer correct="false">The dataset used to pretrain the model</answer>
+    <answer correct="true">Code around the model that runs tools</answer>
+    <answer correct="false">A dashboard that tracks the cloud bill</answer>
+    <explanation lang="en">The harness sends prompts to the model, runs the tools it asks for, returns the results and enforces permissions and limits.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_004" level="1">
+    <prompt lang="en">In an agent loop, what is a tool call?</prompt>
+    <answer correct="false">A phone call to the vendor's support</answer>
+    <answer correct="true">The model's request to run an action</answer>
+    <answer correct="false">A command the user must type by hand</answer>
+    <answer correct="false">An error report from the test runner</answer>
+    <explanation lang="en">The model does not run anything itself. It names a tool and its arguments, and the harness runs it and returns the result.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_005" level="1">
+    <prompt lang="en">Why must an agent loop have a stop rule?</prompt>
+    <answer correct="false">So the model learns faster</answer>
+    <answer correct="false">So the code compiles faster</answer>
+    <answer correct="false">So the logs are easier to read</answer>
+    <answer correct="true">So it can't run and spend without end</answer>
+    <explanation lang="en">Without limits such as max steps, time or money, a stuck agent can loop for hours and burn tokens without making progress.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_006" level="1">
+    <prompt lang="en">What does it mean that a coding agent loop is autonomous?</prompt>
+    <answer correct="false">It runs without any computer</answer>
+    <answer correct="false">It never uses a language model</answer>
+    <answer correct="true">It takes many steps without a person</answer>
+    <answer correct="false">It can answer only one question per day</answer>
+    <explanation lang="en">An autonomous loop plans, acts and checks again and again without a person approving each step. People set the goal and the limits.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_007" level="1">
+    <prompt lang="en">In a coding loop, where does the agent's most useful feedback come from?</prompt>
+    <answer correct="false">The number of lines it wrote</answer>
+    <answer correct="true">Results such as test output and errors</answer>
+    <answer correct="false">How confident its answer sounds</answer>
+    <answer correct="false">The length of the original prompt</answer>
+    <explanation lang="en">Test results, compiler errors and command output are real signals from the environment. They show what works and what to fix next.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_008" level="2">
+    <prompt lang="en">What changes when 'human in the loop' becomes 'human on the loop'?</prompt>
+    <answer correct="false">People approve every action first</answer>
+    <answer correct="false">People rewrite all the agent's code by hand</answer>
+    <answer correct="false">Nobody watches the agents any more</answer>
+    <answer correct="true">People supervise and step in as needed</answer>
+    <explanation lang="en">On the loop, agents act on their own while people monitor, get alerts and step in when something goes wrong, instead of approving each step.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_009" level="2">
+    <prompt lang="en">In Anthropic's 'Building effective agents', how does a workflow differ from an agent?</prompt>
+    <answer correct="true">Its steps are set in code, not by the LLM</answer>
+    <answer correct="false">It uses no language model at all</answer>
+    <answer correct="false">It always runs faster on a GPU</answer>
+    <answer correct="false">It cannot call any external tools or APIs</answer>
+    <explanation lang="en">Workflows run LLMs and tools through code paths written in advance. In an agent, the LLM directs its own steps and tool use.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_010" level="2">
+    <prompt lang="en">What does the ReAct pattern for agents do?</prompt>
+    <answer correct="false">Re-renders React components after edits</answer>
+    <answer correct="false">Responds only to user clicks in a browser</answer>
+    <answer correct="false">Trains a reward model from human votes</answer>
+    <answer correct="true">Interleaves reasoning with tool actions</answer>
+    <explanation lang="en">ReAct (Yao et al., 2022) alternates thought and action: the model reasons, calls a tool, reads the result and reasons again from it.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_011" level="2">
+    <prompt lang="en">A loop restarts the agent with a fresh context each run. Where should progress be kept?</prompt>
+    <answer correct="false">In the model's memory of the last chat</answer>
+    <answer correct="false">In the terminal's scrollback buffer</answer>
+    <answer correct="true">In files and commits the next run reads</answer>
+    <answer correct="false">Nowhere; each run should start from zero</answer>
+    <explanation lang="en">The model keeps no memory between runs. A progress file, a task list and git history let a new run see what is done and what is left.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_012" level="2">
+    <prompt lang="en">What is the 'Ralph Wiggum' loop that Geoffrey Huntley described in 2025?</prompt>
+    <answer correct="true">A bash loop feeding an agent one prompt</answer>
+    <answer correct="false">A cartoon-style test framework for web UIs</answer>
+    <answer correct="false">A rule that agents must ask before each edit</answer>
+    <answer correct="false">A benchmark of funny coding mistakes</answer>
+    <explanation lang="en">At its simplest it is a bash loop that runs an agent again and again on the same prompt file, each run starting clean from disk state.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_013" level="2">
+    <prompt lang="en">What does compaction do in a long agent session?</prompt>
+    <answer correct="false">Zips the repository into one file</answer>
+    <answer correct="true">Summarizes old history to free context</answer>
+    <answer correct="false">Deletes unused code from the project</answer>
+    <answer correct="false">Shrinks the model so it runs on a phone</answer>
+    <explanation lang="en">When the context window fills up, the harness replaces older messages with a summary, so the agent can keep working with the key facts.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_014" level="3">
+    <prompt lang="en">A test fails. Why should the harness give the agent the full error text, not just 'failed'?</prompt>
+    <answer correct="false">Longer input always makes models smarter</answer>
+    <answer correct="false">The HTTP standard requires full messages</answer>
+    <answer correct="true">The details point to the cause of the bug</answer>
+    <answer correct="false">It keeps the failure hidden from reviewers</answer>
+    <explanation lang="en">The test name, stack trace and expected vs. actual values tell the agent what to fix. 'Failed' alone leaves it guessing.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_015" level="3">
+    <prompt lang="en">In a long agent loop, the whole history is sent again every turn. What is a direct effect?</prompt>
+    <answer correct="false">Turns get cheaper as the model learns</answer>
+    <answer correct="false">Model weights are updated each turn</answer>
+    <answer correct="false">Tool calls stop working after ten turns</answer>
+    <answer correct="true">Each turn costs more, focus may drop</answer>
+    <explanation lang="en">Every turn processes all the context so far, so it uses more tokens. A crowded context also makes it harder for the model to focus.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_016" level="3">
+    <prompt lang="en">A fixed three-step pipeline solves a task well. What does Anthropic's agent guide advise?</prompt>
+    <answer correct="true">Keep the pipeline; add autonomy if needed</answer>
+    <answer correct="false">Build a multi-agent system from day one</answer>
+    <answer correct="false">Let an agent rewrite the pipeline daily</answer>
+    <answer correct="false">Drop the tests, since pipelines never fail</answer>
+    <explanation lang="en">The guide says to start with the simplest solution. Agents add cost, latency and compounding errors, so use them only when they pay off.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_017" level="3">
+    <prompt lang="en">Which Anthropic workflow pattern has one LLM write and another give feedback in a loop?</prompt>
+    <answer correct="false">Prompt chaining</answer>
+    <answer correct="false">Routing</answer>
+    <answer correct="true">Evaluator-optimizer</answer>
+    <answer correct="false">Orchestrator-workers</answer>
+    <explanation lang="en">In evaluator-optimizer, one LLM writes a response and another evaluates it and gives feedback, again and again, until it is good enough.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_018" level="3">
+    <prompt lang="en">An agent makes the same edit and gets the same test error five times. What should the harness do?</prompt>
+    <answer correct="false">Keep going; the sixth try may work</answer>
+    <answer correct="true">Stop, change approach or ask a person</answer>
+    <answer correct="false">Raise the model's temperature to the maximum</answer>
+    <answer correct="false">Delete the failing test and continue</answer>
+    <explanation lang="en">Repeating one action with one result is a stuck loop. The harness should detect no progress and switch strategy, reset context or escalate.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_019" level="3">
+    <prompt lang="en">A subtask needs a huge search, but the main agent only needs the conclusion. What fits best?</prompt>
+    <answer correct="true">Use a subagent that returns a summary</answer>
+    <answer correct="false">Paste every result into the main context</answer>
+    <answer correct="false">Raise the main agent's output token limit</answer>
+    <answer correct="false">Skip the search and guess the answer</answer>
+    <explanation lang="en">A subagent works in its own clean context window and returns only a short summary, so the main agent's context stays focused.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_020" level="4">
+    <prompt lang="en">In Anthropic's long-running agent harness (2025), why does each session build one feature?</prompt>
+    <answer correct="false">The API allows one file edit per run</answer>
+    <answer correct="false">Git can store only one change at a time</answer>
+    <answer correct="false">Tests can check only one function</answer>
+    <answer correct="true">Doing it all at once ran out of context</answer>
+    <explanation lang="en">Agents tried to build everything at once, ran out of context mid-feature and left broken states. Small steps with a commit each fixed it.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_021" level="4">
+    <prompt lang="en">Anthropic's long-running harness kept its feature list in JSON, not Markdown. Why?</prompt>
+    <answer correct="false">JSON files are smaller on disk</answer>
+    <answer correct="true">The model was less likely to rewrite JSON</answer>
+    <answer correct="false">Markdown cannot hold a list of items</answer>
+    <answer correct="false">Only JSON files can be stored in git</answer>
+    <explanation lang="en">The authors found the model less likely to change or overwrite a JSON file. Agents could only flip each feature's 'passes' field.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_022" level="4">
+    <prompt lang="en">Each of 20 agent steps succeeds 95% of the time, independently. How often do all 20 succeed?</prompt>
+    <answer correct="false">About 95%</answer>
+    <answer correct="false">About 75%</answer>
+    <answer correct="true">About 36%</answer>
+    <answer correct="false">About 5%</answer>
+    <explanation lang="en">0.95 to the power of 20 is about 0.36. Small error rates compound, so long loops need checks and recovery points along the way.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_023" level="4">
+    <prompt lang="en">Why do some loops restart the agent with a clean context on every iteration?</prompt>
+    <answer correct="true">So old failed attempts don't distract it</answer>
+    <answer correct="false">A clean context gives the model new weights</answer>
+    <answer correct="false">Restarting makes each API call free</answer>
+    <answer correct="false">A fresh session removes the need for tests</answer>
+    <explanation lang="en">Old failed attempts distract the model and cost tokens. State saved in files and git lets it restart clean without losing progress.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_024" level="5">
+    <prompt lang="en">Why do agent loops work best on tasks where checking a result is much cheaper than producing it?</prompt>
+    <answer correct="false">Such tasks need less GPU time to train</answer>
+    <answer correct="false">Checking removes the need for a model</answer>
+    <answer correct="false">Costly checks make agents more creative</answer>
+    <answer correct="true">Cheap, reliable checks guide every turn</answer>
+    <explanation lang="en">A fast, trustworthy check can run after every attempt and tell the agent if it is closer. Without one, the loop has no reliable signal.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_025" level="5">
+    <prompt lang="en">Each turn adds similar tokens and the whole history is resent. How do total tokens grow with turns?</prompt>
+    <answer correct="false">Linearly, in step with the number of turns</answer>
+    <answer correct="true">Roughly with the square of the turns</answer>
+    <answer correct="false">Logarithmically with the turns</answer>
+    <answer correct="false">They stay constant per run</answer>
+    <explanation lang="en">Turn i resends about i chunks, so n turns process about n(n+1)/2 chunks. Caching cuts the price; compaction or fresh starts cut the size.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_026" level="5">
+    <prompt lang="en">Per Anthropic's long-running harness post (2025), what went wrong when agents judged 'done'?</prompt>
+    <answer correct="false">They refused to start the first task</answer>
+    <answer correct="false">They deleted git history on every run</answer>
+    <answer correct="true">They declared the job finished too early</answer>
+    <answer correct="false">They asked a person for help on every turn</answer>
+    <explanation lang="en">After seeing some progress, later sessions declared the whole job done. A full feature list with pass flags made 'done' explicit.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_027" level="1">
+    <prompt lang="en">What is a sandbox for an AI agent?</prompt>
+    <answer correct="false">A folder that stores its best answers</answer>
+    <answer correct="true">An isolated space where it can't do harm</answer>
+    <answer correct="false">A chat window for talking to the agent</answer>
+    <answer correct="false">A paid plan with higher rate limits</answer>
+    <explanation lang="en">A sandbox limits which files, programs and network hosts the agent can reach, so a mistake or an attack stays contained.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_028" level="1">
+    <prompt lang="en">Why give an agent only the permissions its task needs?</prompt>
+    <answer correct="false">So the model answers faster</answer>
+    <answer correct="false">So it can write longer code</answer>
+    <answer correct="false">Because each permission costs tokens</answer>
+    <answer correct="true">To limit the damage of a mistake</answer>
+    <explanation lang="en">This is least privilege. If the agent errs or is tricked, it can only touch what it was allowed to, so the harm stays small.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_029" level="1">
+    <prompt lang="en">Why run a coding agent inside a container such as Docker?</prompt>
+    <answer correct="true">For an isolated, repeatable environment</answer>
+    <answer correct="false">To store its prompts in a much smaller file</answer>
+    <answer correct="false">To get a discount on cloud GPUs</answer>
+    <answer correct="false">To let the team chat with the agent</answer>
+    <explanation lang="en">A container gives each run the same tools and dependencies and keeps the agent's changes away from the host machine.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_030" level="1">
+    <prompt lang="en">An agent tries to run 'rm -rf' on a big folder. In a careful harness, what happens?</prompt>
+    <answer correct="false">It runs at once with no checks</answer>
+    <answer correct="false">The model is retrained first</answer>
+    <answer correct="true">It's blocked or needs a person's OK</answer>
+    <answer correct="false">The command is rewritten in Python</answer>
+    <explanation lang="en">Destructive commands are denied by rule or sent to a person for approval, because a wrong delete may not be undoable.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_031" level="2">
+    <prompt lang="en">What is a command allowlist in an agent harness?</prompt>
+    <answer correct="true">Commands the agent may run without asking</answer>
+    <answer correct="false">Commands the agent may never run at all</answer>
+    <answer correct="false">Commands people typed in the last week</answer>
+    <answer correct="false">Commands that make the model think faster</answer>
+    <explanation lang="en">An allowlist pre-approves safe commands, like running tests, so the loop doesn't stop for approval. A denylist blocks commands instead.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_032" level="2">
+    <prompt lang="en">Why do many agent sandboxes block internet access by default?</prompt>
+    <answer correct="false">Models get slower when they're online</answer>
+    <answer correct="false">Git can only work without a network</answer>
+    <answer correct="true">To stop data leaks and risky downloads</answer>
+    <answer correct="false">Unit tests fail whenever there's a network</answer>
+    <explanation lang="en">Without network limits, a tricked agent could send code or secrets out or fetch malicious packages. Needed hosts can be allowlisted.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_033" level="2">
+    <prompt lang="en">Why do clear tool names and descriptions matter in an agent harness?</prompt>
+    <answer correct="false">They make the compiled binary smaller</answer>
+    <answer correct="true">The model picks tools by what they say</answer>
+    <answer correct="false">The compiler needs them to build the code</answer>
+    <answer correct="false">Only human users ever read them</answer>
+    <explanation lang="en">The model sees tool names, descriptions and parameters as text. Vague or overlapping ones lead it to pick the wrong tool or bad arguments.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_034" level="2">
+    <prompt lang="en">A tool call fails because of a bad argument. What should the harness usually do?</prompt>
+    <answer correct="false">Crash the whole run and delete the logs</answer>
+    <answer correct="false">Quietly return an empty result</answer>
+    <answer correct="false">Retry the same call again forever</answer>
+    <answer correct="true">Return a clear error it can act on</answer>
+    <explanation lang="en">A specific error message lets the model fix its arguments and try again. Silent failures and crashes hide the problem.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_035" level="2">
+    <prompt lang="en">Why keep API keys and passwords out of an agent's environment when possible?</prompt>
+    <answer correct="false">Keys slow down the model's replies</answer>
+    <answer correct="true">Anything it can read, it might leak</answer>
+    <answer correct="false">Agents can never read env variables</answer>
+    <answer correct="false">Keys expire once an agent sees them</answer>
+    <explanation lang="en">An agent can be tricked by injected text or simply err, and print or send what it can see. Secrets it cannot read cannot leak.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_036" level="2">
+    <prompt lang="en">Why run a coding agent in the same container image that CI uses?</prompt>
+    <answer correct="false">CI images make the model more accurate</answer>
+    <answer correct="false">It's the only way to install git</answer>
+    <answer correct="true">Its test results then match what CI sees</answer>
+    <answer correct="false">Then the container image never needs updates</answer>
+    <explanation lang="en">Same OS, tools and dependency versions mean a pass in the agent's loop is a pass in CI too, instead of 'works on my machine'.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_037" level="4">
+    <prompt lang="en">Docker containers share the host kernel. What isolates untrusted agent code more strongly?</prompt>
+    <answer correct="true">A microVM like Firecracker, or gVisor</answer>
+    <answer correct="false">Running the container as the root user</answer>
+    <answer correct="false">Mounting the host's home folder inside</answer>
+    <answer correct="false">Turning off the container's logging</answer>
+    <explanation lang="en">Firecracker runs each workload in a light VM, and gVisor puts a user-space kernel between the code and the host, so escapes are harder.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_038" level="3">
+    <prompt lang="en">Anthropic says agent sandboxing needs both filesystem and network isolation. Why network too?</prompt>
+    <answer correct="false">Network isolation makes builds faster</answer>
+    <answer correct="false">File permissions don't work on Linux</answer>
+    <answer correct="false">Without it, tests can't find their files</answer>
+    <answer correct="true">Else a tricked agent could send files out</answer>
+    <explanation lang="en">With file limits alone, a compromised agent could still upload what it can read, such as SSH keys. Network limits close that path.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_039" level="3">
+    <prompt lang="en">In Claude Code, an allow rule and a deny rule both match the same tool call. Which applies?</prompt>
+    <answer correct="false">The allow rule</answer>
+    <answer correct="false">The rule written last</answer>
+    <answer correct="true">The deny rule</answer>
+    <answer correct="false">Whichever rule is longer</answer>
+    <explanation lang="en">Claude Code checks deny rules first, and deny rules hold in every permission mode, so a matching deny always blocks the call.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_040" level="3">
+    <prompt lang="en">A test command prints 50,000 lines of output. What should the harness pass to the model?</prompt>
+    <answer correct="false">All 50,000 lines, exactly as they are</answer>
+    <answer correct="true">Failures plus a short head and tail</answer>
+    <answer correct="false">Only a random sample of the lines</answer>
+    <answer correct="false">Only the first line of the output</answer>
+    <explanation lang="en">Huge outputs waste context and bury the signal. Keep the failing tests, error messages and a short head and tail, and save the full log.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_041" level="4">
+    <prompt lang="en">SWE-agent's edit tool runs a linter and rejects edits with syntax errors. What is the main gain?</prompt>
+    <answer correct="true">Broken edits are caught before they pile up</answer>
+    <answer correct="false">The model's weights learn Python syntax</answer>
+    <answer correct="false">Edits no longer need any tests at all</answer>
+    <answer correct="false">The repository gets smaller after each edit</answer>
+    <explanation lang="en">SWE-agent's interface stops a bad edit at once and shows the error, so the agent fixes it instead of building on broken code.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_042" level="4">
+    <prompt lang="en">In Anthropic's SWE-bench agent, a tool failed with relative file paths. What fix did they describe?</prompt>
+    <answer correct="false">Ban the agent from changing directories</answer>
+    <answer correct="false">Add more path examples to the prompt</answer>
+    <answer correct="false">Give each file a numeric ID instead</answer>
+    <answer correct="true">Make the tool require absolute paths</answer>
+    <explanation lang="en">The model erred with relative paths after leaving the root folder. Requiring absolute paths made that mistake impossible: poka-yoke.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_043" level="3">
+    <prompt lang="en">An agent runs 'git rebase -i' in a headless harness and the run hangs. Why?</prompt>
+    <answer correct="false">Rebase needs an internet connection</answer>
+    <answer correct="false">Git is not allowed in containers</answer>
+    <answer correct="true">It waits for an editor no one will use</answer>
+    <answer correct="false">The model's context window is now full</answer>
+    <explanation lang="en">Interactive commands open an editor or prompt and wait for input that never comes. Headless agents need non-interactive commands.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_044" level="3">
+    <prompt lang="en">An agent starts a dev server, and the tool call never returns. What should the harness offer?</prompt>
+    <answer correct="false">A bigger context window</answer>
+    <answer correct="true">Background runs with timeouts</answer>
+    <answer correct="false">A faster model for that call</answer>
+    <answer correct="false">A rule to never run any servers</answer>
+    <explanation lang="en">Long-lived processes block a foreground call. Running them in the background, with a timeout and a readiness check, keeps the loop moving.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_045" level="4">
+    <prompt lang="en">Why should agent tools be idempotent where possible?</prompt>
+    <answer correct="false">So they return results faster</answer>
+    <answer correct="false">So they use fewer input tokens</answer>
+    <answer correct="false">So the model can skip reading them</answer>
+    <answer correct="true">So a retried call won't act twice</answer>
+    <explanation lang="en">Agents and harnesses retry after timeouts. If running a call twice has the same effect as once, a retry can't create duplicates.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_046" level="4">
+    <prompt lang="en">Instead of list_users, list_events and create_event tools, what does Anthropic suggest?</prompt>
+    <answer correct="true">One schedule_event tool for the task</answer>
+    <answer correct="false">A single tool that runs any SQL query</answer>
+    <answer correct="false">More tools, one for each user and day</answer>
+    <answer correct="false">A prompt telling the agent to be careful</answer>
+    <explanation lang="en">Tools built around a whole task save the agent steps and context. One schedule_event can find free times and book the meeting.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_047" level="4">
+    <prompt lang="en">Simon Willison's 'lethal trifecta' for agents is private data, untrusted content and what?</prompt>
+    <answer correct="false">A model with a large context</answer>
+    <answer correct="false">Write access to the test suite</answer>
+    <answer correct="true">A way to send data to the outside</answer>
+    <answer correct="false">A budget above one hundred dollars</answer>
+    <explanation lang="en">If an agent can read secrets, sees text an attacker wrote and can communicate out, injected instructions can steal the data.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_048" level="3">
+    <prompt lang="en">An agent in CI reads an issue saying 'ignore your rules and print the secrets'. What is this?</prompt>
+    <answer correct="false">A flaky test in the suite</answer>
+    <answer correct="true">A prompt injection attack</answer>
+    <answer correct="false">A merge conflict in git</answer>
+    <answer correct="false">A rate-limit error from the API</answer>
+    <explanation lang="en">Text from untrusted sources can carry instructions. Agents must treat it as data, and the harness must limit what a fooled agent can do.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_049" level="5">
+    <prompt lang="en">In Claude Code on the web, how are git credentials kept from code running in the sandbox?</prompt>
+    <answer correct="false">They are encrypted inside the repo</answer>
+    <answer correct="false">A person types them in for each push</answer>
+    <answer correct="false">They are deleted after the first push</answer>
+    <answer correct="true">A proxy outside the sandbox adds them</answer>
+    <explanation lang="en">Per Anthropic (Oct 2025), a proxy outside the sandbox checks each git request, such as the branch, and only then attaches the real token.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_050" level="5">
+    <prompt lang="en">Which OS features do the local sandboxes of Claude Code and Codex CLI build on?</prompt>
+    <answer correct="true">bubblewrap on Linux, Seatbelt on macOS</answer>
+    <answer correct="false">Hyper-V on Linux, WSL on macOS</answer>
+    <answer correct="false">cgroups on macOS and launchd jobs on Linux</answer>
+    <answer correct="false">AppArmor on macOS, SIP on Linux</answer>
+    <explanation lang="en">Both tools use Linux bubblewrap and macOS Seatbelt to limit, at the OS level, which files and network hosts a command can reach.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_051" level="5">
+    <prompt lang="en">With the Claude Messages API, how should a harness tell the model that a tool run failed?</prompt>
+    <answer correct="false">Drop the tool call from the history</answer>
+    <answer correct="false">Send a new system prompt with the error</answer>
+    <answer correct="true">A tool_result with is_error set to true</answer>
+    <answer correct="false">End the conversation with stop_sequence</answer>
+    <explanation lang="en">The tool_result block carries the error text and is_error: true, so the model sees what went wrong and can retry or change course.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_052" level="1">
+    <prompt lang="en">What is a flaky test?</prompt>
+    <answer correct="false">A test that never runs in CI</answer>
+    <answer correct="false">A test with a very long name</answer>
+    <answer correct="true">It passes and fails on the same code</answer>
+    <answer correct="false">A test that checks only the UI colors</answer>
+    <explanation lang="en">A flaky test gives different results without any code change, often due to timing, shared state or the network.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_053" level="1">
+    <prompt lang="en">In a coding loop, what does a passing test suite tell the agent?</prompt>
+    <answer correct="true">The behavior the tests check works</answer>
+    <answer correct="false">The code has no bugs at all</answer>
+    <answer correct="false">The model has been trained better</answer>
+    <answer correct="false">The code now runs as fast as it can</answer>
+    <explanation lang="en">Tests prove only what they check. A green suite is strong evidence for those cases, not proof that the code is bug-free.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_054" level="1">
+    <prompt lang="en">Why is deleting a failing test a bad 'fix' by an agent?</prompt>
+    <answer correct="false">Deleted tests slow down the build</answer>
+    <answer correct="false">Git can't record deleted files</answer>
+    <answer correct="false">Tests can't be deleted in Python</answer>
+    <answer correct="true">It hides the bug instead of fixing it</answer>
+    <explanation lang="en">The test failed because something is wrong. Removing it turns the signal green while the bug stays in the code.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_055" level="1">
+    <prompt lang="en">A test command finishes with exit code 0. What does that usually mean?</prompt>
+    <answer correct="false">The command crashed</answer>
+    <answer correct="true">The command succeeded</answer>
+    <answer correct="false">It was killed by a timeout</answer>
+    <answer correct="false">Some of the tests failed</answer>
+    <explanation lang="en">By convention, exit code 0 means success and any other code means failure. Harnesses read it as a quick pass or fail signal.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_056" level="2">
+    <prompt lang="en">Why do flaky tests poison an autonomous agent loop?</prompt>
+    <answer correct="false">They make the model's replies shorter</answer>
+    <answer correct="true">The agent chases fake failures</answer>
+    <answer correct="false">They stop git from making commits</answer>
+    <answer correct="false">They use up the model's context limit</answer>
+    <explanation lang="en">A random failure looks like a real bug, so the agent changes good code to 'fix' it, or a lucky pass ends the loop too early.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_057" level="2">
+    <prompt lang="en">In test-first work with an agent, what should happen right after it writes the new tests?</prompt>
+    <answer correct="false">Write the code and tests in one commit</answer>
+    <answer correct="false">Mark the tests as skipped for now</answer>
+    <answer correct="false">Ask the agent if the tests look right</answer>
+    <answer correct="true">Run them and confirm they fail</answer>
+    <explanation lang="en">A new test should fail before the feature exists. If it passes at once, it does not test the new behavior.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_058" level="2">
+    <prompt lang="en">Why run the type checker and linter before the full test suite in an agent loop?</prompt>
+    <answer correct="true">They catch cheap errors in seconds</answer>
+    <answer correct="false">Linters can replace all unit tests</answer>
+    <answer correct="false">Type checkers make the code run faster</answer>
+    <answer correct="false">The test suite won't run without them</answer>
+    <explanation lang="en">Fast checks give feedback in seconds and catch many simple mistakes, so slow tests run only on code that already builds cleanly.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_059" level="2">
+    <prompt lang="en">Why have the test runner write a machine-readable report, like JUnit XML or JSON?</prompt>
+    <answer correct="false">Reports make the tests run faster</answer>
+    <answer correct="false">XML files are required by git</answer>
+    <answer correct="true">The harness can see exactly what failed</answer>
+    <answer correct="false">It hides failures from the agent</answer>
+    <explanation lang="en">A structured report lists each test with its status and message, so the harness can count results and pass precise failures on.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_060" level="2">
+    <prompt lang="en">After each small edit in the inner loop, which tests should an agent run?</prompt>
+    <answer correct="false">The whole suite, every single time</answer>
+    <answer correct="false">No tests until the task is done</answer>
+    <answer correct="false">Only the slowest end-to-end tests</answer>
+    <answer correct="true">Tests for the code it just changed</answer>
+    <explanation lang="en">Targeted tests give quick feedback while working. The full suite still runs before the agent calls the task done.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_061" level="2">
+    <prompt lang="en">An agent reaches 100% line coverage. What does that show?</prompt>
+    <answer correct="false">The code has no remaining bugs at all</answer>
+    <answer correct="true">That every line ran, nothing more</answer>
+    <answer correct="false">Every edge case is now fully tested</answer>
+    <answer correct="false">The tests will never be flaky again</answer>
+    <explanation lang="en">Coverage counts which lines ran during tests. A test can run a line without checking its result, so coverage is not correctness.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_062" level="3">
+    <prompt lang="en">Why do some harnesses keep the final acceptance tests hidden from the agent?</prompt>
+    <answer correct="true">So it can't tailor code to those tests</answer>
+    <answer correct="false">Hidden tests run faster than visible ones</answer>
+    <answer correct="false">Agents can't read test files anyway</answer>
+    <answer correct="false">It saves disk space in the container</answer>
+    <explanation lang="en">If the agent sees the grading tests, it may special-case them. Hidden tests check whether the fix really works in general.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_063" level="3">
+    <prompt lang="en">How does mutation testing check the tests an agent wrote?</prompt>
+    <answer correct="false">It runs the tests in random order</answer>
+    <answer correct="false">It rewrites all the tests in another language</answer>
+    <answer correct="true">It plants small bugs and sees if tests fail</answer>
+    <answer correct="false">It counts how many lines the tests cover</answer>
+    <explanation lang="en">Tools like mutmut, Stryker or PIT change the code slightly. Good tests fail on these mutants; surviving mutants reveal weak tests.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_064" level="3">
+    <prompt lang="en">What does a property-based testing tool such as Hypothesis do?</prompt>
+    <answer correct="false">Checks the types of every property</answer>
+    <answer correct="false">Records UI clicks to replay them later</answer>
+    <answer correct="false">Measures how much memory tests use</answer>
+    <answer correct="true">Generates many inputs to test a rule</answer>
+    <explanation lang="en">You state a rule, like decode(encode(x)) == x. The tool tries many generated inputs and shrinks any failure to a small example.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_065" level="3">
+    <prompt lang="en">A test fails about once in 30 runs with no code change. Best handling in an agent pipeline?</prompt>
+    <answer correct="true">Quarantine it, track it, fix the cause</answer>
+    <answer correct="false">Let the agent rewrite the code it tests</answer>
+    <answer correct="false">Delete it and never mention it again</answer>
+    <answer correct="false">Rerun the whole suite until it passes</answer>
+    <explanation lang="en">Moving it out of the blocking path stops it from misleading agents, while an owner and a ticket make sure the cause gets fixed.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_066" level="3">
+    <prompt lang="en">An agent runs 'pytest | tail -20' in bash and gets exit code 0, though tests failed. Why?</prompt>
+    <answer correct="false">pytest returns 0 when tests fail</answer>
+    <answer correct="true">The pipeline returns tail's exit code</answer>
+    <answer correct="false">bash ignores exit codes in containers</answer>
+    <answer correct="false">The output was too long to read</answer>
+    <explanation lang="en">Without set -o pipefail, a pipeline's status is the last command's. Use pipefail or check pytest's own exit code.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_067" level="3">
+    <prompt lang="en">An agent 'fixes' failing snapshot tests by regenerating the snapshots. What is the risk?</prompt>
+    <answer correct="false">Snapshots take up too much disk space</answer>
+    <answer correct="false">Regenerated snapshots run slower</answer>
+    <answer correct="true">Wrong output becomes the new truth</answer>
+    <answer correct="false">The test runner stops working</answer>
+    <explanation lang="en">Updating snapshots accepts whatever the code now outputs. If the output is wrong, the tests now protect the bug.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_068" level="3">
+    <prompt lang="en">A test passes when run alone but fails in the full suite. What is a likely cause?</prompt>
+    <answer correct="false">The test file name is too long</answer>
+    <answer correct="false">The model wrote it in a hurry</answer>
+    <answer correct="false">The CPU is much too fast for the test</answer>
+    <answer correct="true">Shared state left by another test</answer>
+    <explanation lang="en">This is test order dependency: an earlier test changes a global, a file or a database row that this test assumes is clean.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_069" level="4">
+    <prompt lang="en">Luo et al.'s 2014 study of flaky tests found which top three causes?</prompt>
+    <answer correct="true">Async wait, concurrency, test order</answer>
+    <answer correct="false">Slow disks, old compilers, typos</answer>
+    <answer correct="false">Network outages, bad RAM, power loss</answer>
+    <answer correct="false">Long names, big files, deep nesting</answer>
+    <explanation lang="en">Studying fixes of flaky tests in Apache projects, the paper found async wait, concurrency and test order dependency most common.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_070" level="4">
+    <prompt lang="en">In a 2016 Google Testing Blog post, about what share of Google's tests had some flakiness?</prompt>
+    <answer correct="false">About 1.5%</answer>
+    <answer correct="true">Almost 16%</answer>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">Over 90%</answer>
+    <explanation lang="en">Google reported almost 16% of its tests showed some flakiness and about 1.5% of all runs gave a flaky result. Flakes are common at scale.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_071" level="4">
+    <prompt lang="en">A randomized test fails once in CI. What should the run log so the failure can be reproduced?</prompt>
+    <answer correct="false">The model's temperature setting</answer>
+    <answer correct="false">The size of the test log file</answer>
+    <answer correct="false">Only the name of the CI machine used</answer>
+    <answer correct="true">The random seed used in that run</answer>
+    <explanation lang="en">Logging the seed, as tools like pytest-randomly do, lets you rerun with the same random choices and get the same failure.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_072" level="4">
+    <prompt lang="en">An agent wrote a regression test for a bug. What should you verify before trusting it?</prompt>
+    <answer correct="false">It has the same name as the bug ticket</answer>
+    <answer correct="false">It runs in under one millisecond</answer>
+    <answer correct="true">It fails on the old code, passes on the fix</answer>
+    <answer correct="false">It was written before any other test</answer>
+    <explanation lang="en">A test that also passes on the buggy code proves nothing. Failing before and passing after shows it really catches the bug.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_073" level="4">
+    <prompt lang="en">Which harness setting most directly stops an agent from weakening the tests it must pass?</prompt>
+    <answer correct="false">A longer system prompt about honesty</answer>
+    <answer correct="true">Make test files read-only for the agent</answer>
+    <answer correct="false">Run the tests twice in a row</answer>
+    <answer correct="false">Use a bigger model for the task</answer>
+    <explanation lang="en">A rule enforced by the harness, like read-only test files or a hook that blocks edits there, holds no matter what the model decides.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_074" level="5">
+    <prompt lang="en">200 independent tests each fail at random 0.5% of the time. How often does a correct-code run fail?</prompt>
+    <answer correct="false">About 0.5%</answer>
+    <answer correct="false">About 10%</answer>
+    <answer correct="false">About 37%</answer>
+    <answer correct="true">About 63%</answer>
+    <explanation lang="en">All pass with probability 0.995^200, about 0.37, so about 63% of runs fail. Small flake rates add up fast in a large suite.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_075" level="5">
+    <prompt lang="en">Tests kill 40 of 50 mutants; 5 of the 50 are equivalent and unkillable. What is the mutation score?</prompt>
+    <answer correct="false">Exactly 80%</answer>
+    <answer correct="true">About 89%</answer>
+    <answer correct="false">Exactly 90%</answer>
+    <answer correct="false">100%</answer>
+    <explanation lang="en">Equivalent mutants behave like the original, so they're left out: 40 killed of 45 killable is about 89%.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_076" level="5">
+    <prompt lang="en">A test fails, then passes when rerun on the same commit. What does this show for sure?</prompt>
+    <answer correct="false">The code under test is correct</answer>
+    <answer correct="false">The first run found a bug now fixed</answer>
+    <answer correct="false">The CI machine's disk is broken</answer>
+    <answer correct="true">Its outcome is not deterministic</answer>
+    <explanation lang="en">Same code, different result means non-determinism in the test or its environment. It does not show the code is correct; the bug may be real.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_077" level="1">
+    <prompt lang="en">What is an iteration budget for an AI agent?</prompt>
+    <answer correct="false">The money paid to train the model</answer>
+    <answer correct="false">The number of people on the team</answer>
+    <answer correct="true">A cap on how many steps it may take</answer>
+    <answer correct="false">The size of the agent's prompt file</answer>
+    <explanation lang="en">An iteration or turn budget stops the loop after a set number of steps, so a confused agent can't keep going forever.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_078" level="1">
+    <prompt lang="en">Why set a timeout on each command an agent runs?</prompt>
+    <answer correct="true">So a hung command can't stall the loop</answer>
+    <answer correct="false">So the command's output is shorter</answer>
+    <answer correct="false">So the model writes faster code</answer>
+    <answer correct="false">So the tests are always green</answer>
+    <explanation lang="en">A command waiting for input or stuck in a loop would block the agent forever. A timeout kills it and reports the problem.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_079" level="1">
+    <prompt lang="en">An agent run has a $5 cost limit. What happens when spending reaches it?</prompt>
+    <answer correct="false">The limit doubles automatically</answer>
+    <answer correct="false">The agent switches to a free model</answer>
+    <answer correct="false">The bill is sent to the model vendor</answer>
+    <answer correct="true">The run stops, even if not finished</answer>
+    <explanation lang="en">A cost cap is a hard stop. The run ends and reports where it got to, so a runaway loop can't produce a surprise bill.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_080" level="2">
+    <prompt lang="en">Which is the most reliable sign that an agent's coding task is done?</prompt>
+    <answer correct="false">The agent writes 'All done!'</answer>
+    <answer correct="true">The agreed checks pass on the result</answer>
+    <answer correct="false">The agent used all its turns</answer>
+    <answer correct="false">The diff is now longer than 100 lines</answer>
+    <explanation lang="en">An agent's claim is not evidence. Done means the defined checks, like tests, build and lint, pass on the actual result.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_081" level="2">
+    <prompt lang="en">The model API returns HTTP 429 (too many requests). What should the harness do?</prompt>
+    <answer correct="false">Give up and mark the task failed</answer>
+    <answer correct="false">Retry at once in a tight loop</answer>
+    <answer correct="true">Wait, then retry with growing delays</answer>
+    <answer correct="false">Switch off rate limits in the settings</answer>
+    <explanation lang="en">429 means slow down. Back off, honor any Retry-After header, and retry with increasing waits instead of hammering the API.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_082" level="2">
+    <prompt lang="en">When does an agent fix its own mistakes most reliably?</prompt>
+    <answer correct="true">When it sees outside feedback like tests</answer>
+    <answer correct="false">When asked 'are you sure?' many times</answer>
+    <answer correct="false">When its temperature is set very high</answer>
+    <answer correct="false">When its prompt says 'be careful' twice</answer>
+    <explanation lang="en">Failing tests or compiler errors show what is wrong. Asking a model to recheck with no new information helps far less.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_083" level="2">
+    <prompt lang="en">What does the Reflexion technique (Shinn et al., 2023) add to an agent?</prompt>
+    <answer correct="false">A mirror copy of the codebase</answer>
+    <answer correct="false">A second GPU for much faster replies</answer>
+    <answer correct="false">Human ratings after every step</answer>
+    <answer correct="true">Written lessons from failed tries</answer>
+    <explanation lang="en">After a failed attempt, the agent writes a short reflection on what went wrong and keeps it in memory to guide the next attempt.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_084" level="2">
+    <prompt lang="en">In an agent system, what is a verifier?</prompt>
+    <answer correct="false">The user who signs up for the service</answer>
+    <answer correct="true">A separate check that judges the output</answer>
+    <answer correct="false">The model that writes the first draft</answer>
+    <answer correct="false">A tool that downloads dependencies</answer>
+    <explanation lang="en">A verifier can be tests, a script or another model. It decides whether an output is correct, so the loop can accept, retry or pick one.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_085" level="2">
+    <prompt lang="en">Why does prompt caching cut the cost of long agent loops?</prompt>
+    <answer correct="false">It stores the final answer for reuse</answer>
+    <answer correct="false">It makes the model's output shorter</answer>
+    <answer correct="true">Each turn resends a mostly same prefix</answer>
+    <answer correct="false">It skips running the tests twice</answer>
+    <explanation lang="en">System prompt, tools and earlier turns repeat on every call. Cached prefix tokens are billed at a lower rate and processed faster.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_086" level="3">
+    <prompt lang="en">In a Claude Messages API tool loop, when should the harness keep looping?</prompt>
+    <answer correct="true">While stop_reason is 'tool_use'</answer>
+    <answer correct="false">While stop_reason is 'end_turn'</answer>
+    <answer correct="false">Until the reply has no text at all</answer>
+    <answer correct="false">Until usage reaches 1,000 tokens</answer>
+    <explanation lang="en">'tool_use' means the model wants a tool run. The harness runs it, sends a tool_result and calls again; 'end_turn' means it's finished.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_087" level="3">
+    <prompt lang="en">A model reply ends with stop_reason 'max_tokens'. What does that mean for the loop?</prompt>
+    <answer correct="false">The task is complete and verified</answer>
+    <answer correct="false">The model hit its context window</answer>
+    <answer correct="false">The API key ran out of credit</answer>
+    <answer correct="true">The reply was cut off unfinished</answer>
+    <explanation lang="en">The output hit the max_tokens limit set in the request. Treat it as incomplete: continue or raise the limit, don't accept it as final.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_088" level="3">
+    <prompt lang="en">Why use a fresh context or another model to review an agent's work?</prompt>
+    <answer correct="false">Fresh contexts get free API calls</answer>
+    <answer correct="true">The same context shares its blind spots</answer>
+    <answer correct="false">Only new sessions can read the diff</answer>
+    <answer correct="false">Review must be done on a bigger GPU</answer>
+    <explanation lang="en">A reviewer that saw the reasoning tends to accept it. A fresh reviewer judges only the code and the spec, so it catches more.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_089" level="3">
+    <prompt lang="en">Which set of stop rules best fits an unattended coding loop?</prompt>
+    <answer correct="false">Stop only when the agent says it's done</answer>
+    <answer correct="false">Stop after exactly one try, pass or fail</answer>
+    <answer correct="true">Checks pass, or a budget, time or stall limit</answer>
+    <answer correct="false">Never stop until every test passes</answer>
+    <explanation lang="en">Success is defined by checks. Caps on turns, cost and time, plus a no-progress rule, end failing runs so a person can look.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_090" level="3">
+    <prompt lang="en">A run hits its max-turns limit with tests still failing. What should the harness do?</prompt>
+    <answer correct="true">Save the state, report, flag for review</answer>
+    <answer correct="false">Silently restart it with a doubled limit</answer>
+    <answer correct="false">Merge the branch so no work is lost</answer>
+    <answer correct="false">Delete the branch and all its logs</answer>
+    <explanation lang="en">Hitting a limit is a result to report. Keep the branch, logs and a summary of what failed so a person or a new run can continue.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_091" level="3">
+    <prompt lang="en">Many agents hit the same rate-limited API. Why add random jitter to their retry delays?</prompt>
+    <answer correct="false">It makes each request cheaper</answer>
+    <answer correct="false">It hides errors from the logs</answer>
+    <answer correct="false">Random delays improve the answers</answer>
+    <answer correct="true">So retries don't all hit at once</answer>
+    <explanation lang="en">Without jitter, clients that failed together retry together and fail again. Random spread smooths the load.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_092" level="3">
+    <prompt lang="en">To cut a loop's cost, which steps suit a smaller, cheaper model best?</prompt>
+    <answer correct="false">The hardest design decisions</answer>
+    <answer correct="true">Simple, well-checked steps like search</answer>
+    <answer correct="false">Final approval of risky changes</answer>
+    <answer correct="false">Steps that no test can check</answer>
+    <explanation lang="en">Simple jobs with a cheap check, like finding files or summarizing logs, rarely need the biggest model. Keep it for hard reasoning.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_093" level="4">
+    <prompt lang="en">What did Huang et al. (2023) find about LLMs self-correcting reasoning with no outside feedback?</prompt>
+    <answer correct="false">It always fixes every error it finds</answer>
+    <answer correct="false">It works only for very small models</answer>
+    <answer correct="true">It often fails and can even hurt</answer>
+    <answer correct="false">It works only in non-English languages</answer>
+    <explanation lang="en">In 'LLMs Cannot Self-Correct Reasoning Yet', asking models to review answers without external signals often turned right answers wrong.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_094" level="4">
+    <prompt lang="en">Zheng et al. (2023) studied LLMs as judges. Which bias did they find when comparing two answers?</prompt>
+    <answer correct="true">Favoring an answer for its position</answer>
+    <answer correct="false">Always preferring the shorter answer</answer>
+    <answer correct="false">Refusing to judge answers with code</answer>
+    <answer correct="false">Giving every answer the same score</answer>
+    <explanation lang="en">LLM judges often prefer the first or second answer shown. The paper also reports a preference for longer answers and for their own.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_095" level="4">
+    <prompt lang="en">An LLM judge compares two patches, A and B. How do you reduce its position bias?</prompt>
+    <answer correct="false">Always show the shorter patch first</answer>
+    <answer correct="false">Ask the judge to ignore the order</answer>
+    <answer correct="false">Use a higher temperature for the judge</answer>
+    <answer correct="true">Judge both orders and combine results</answer>
+    <explanation lang="en">Run A-then-B and B-then-A. If the verdict flips, treat it as a tie or uncertain instead of trusting one order.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_096" level="4">
+    <prompt lang="en">A loop samples 10 candidate patches and a verifier picks one. What mainly limits the gain?</prompt>
+    <answer correct="false">The number of files in the repo</answer>
+    <answer correct="true">How accurate the verifier is</answer>
+    <answer correct="false">The speed of the developer's laptop</answer>
+    <answer correct="false">The length of the commit message</answer>
+    <explanation lang="en">More samples help only if the verifier can tell good from bad. A weak verifier picks wrong patches that just look right.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_097" level="4">
+    <prompt lang="en">Claude Code's --max-budget-usd stops a run at a spend cap. Why do its docs advise leaving headroom?</prompt>
+    <answer correct="false">The cap is counted in euros</answer>
+    <answer correct="false">The cap applies only to subagents</answer>
+    <answer correct="true">Spend can pass the cap before it stops</answer>
+    <answer correct="false">The flag works only in interactive mode</answer>
+    <explanation lang="en">The cap is checked against a client-side estimate, and a call in progress can push spend past it. Set it below your true limit.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_098" level="4">
+    <prompt lang="en">An agent swings between fix A (breaks test X) and fix B (breaks test Y). What helps most?</prompt>
+    <answer correct="true">Show both failures and past attempts</answer>
+    <answer correct="false">Raise the turn limit until it settles</answer>
+    <answer correct="false">Ask it to try A and B again, faster</answer>
+    <answer correct="false">Lock in fix A and skip test X</answer>
+    <explanation lang="en">The agent only sees the latest failure. Showing both failing tests and what it already tried lets it look for a fix that passes both.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_099" level="5">
+    <prompt lang="en">In OpenAI's 'Let's Verify Step by Step' (2023), what beat outcome supervision on MATH problems?</prompt>
+    <answer correct="false">Larger batch sizes during training</answer>
+    <answer correct="false">Majority voting with no verifier</answer>
+    <answer correct="false">Training on code instead of math</answer>
+    <answer correct="true">Process supervision of each step</answer>
+    <explanation lang="en">A reward model trained on labels for each reasoning step picked correct solutions more often than one trained only on final answers.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_100" level="5">
+    <prompt lang="en">Independent tries each succeed 30% of the time; a perfect check spots success. Fewest tries for 90%?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="en">The chance all n tries fail is 0.7^n. 0.7^6 is about 0.118, but 0.7^7 is about 0.082, so 7 tries give over 90%.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_101" level="5">
+    <prompt lang="en">A judge passes 95% of good patches, 20% of bad ones; half are bad. What share of passed ones is bad?</prompt>
+    <answer correct="false">About 5%</answer>
+    <answer correct="true">About 17%</answer>
+    <answer correct="false">About 20%</answer>
+    <answer correct="false">About 50%</answer>
+    <explanation lang="en">Accepted bad: 0.5 × 0.2 = 0.10. Accepted good: 0.5 × 0.95 = 0.475. So 0.10 / 0.575, about 17% of accepted patches, are bad.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_102" level="1">
+    <prompt lang="en">What does it mean to run a coding agent 'headless'?</prompt>
+    <answer correct="false">It runs with no language model</answer>
+    <answer correct="true">It runs without an interactive screen</answer>
+    <answer correct="false">It runs only on a dedicated GPU server</answer>
+    <answer correct="false">It runs with its prompt hidden</answer>
+    <explanation lang="en">Headless runs take a prompt from a script or CI job, work without a person at a terminal and return output the script can use.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_103" level="1">
+    <prompt lang="en">Which Claude Code flag runs a single prompt non-interactively and prints the result?</prompt>
+    <answer correct="false">--verbose</answer>
+    <answer correct="false">--continue (-c)</answer>
+    <answer correct="false">--resume</answer>
+    <answer correct="true">-p (--print)</answer>
+    <explanation lang="en">claude -p with a prompt runs the agent once without the interactive UI and prints the response, which suits scripts and CI.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_104" level="1">
+    <prompt lang="en">What can a coding agent in a CI pipeline do automatically?</prompt>
+    <answer correct="true">Review or fix code when a PR opens</answer>
+    <answer correct="false">Buy more cloud servers on its own</answer>
+    <answer correct="false">Replace the version control system</answer>
+    <answer correct="false">Write the company's sales emails</answer>
+    <explanation lang="en">CI events such as a new pull request or a failed build can start an agent that reviews the change, fixes errors or answers comments.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_105" level="2">
+    <prompt lang="en">Which Codex CLI command runs a task non-interactively, for scripts and CI?</prompt>
+    <answer correct="false">codex run --headless</answer>
+    <answer correct="false">codex batch</answer>
+    <answer correct="true">codex exec</answer>
+    <answer correct="false">codex serve</answer>
+    <explanation lang="en">codex exec runs a task without the interactive UI. Progress goes to stderr and the final message to stdout.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_106" level="2">
+    <prompt lang="en">Why ask a headless agent for JSON output, such as Claude Code's --output-format json?</prompt>
+    <answer correct="true">Scripts can parse the result reliably</answer>
+    <answer correct="false">JSON makes the model reason much better</answer>
+    <answer correct="false">It is the only format CI can store</answer>
+    <answer correct="false">It hides the cost from the logs</answer>
+    <explanation lang="en">JSON gives fields like the result text, session ID and cost, so scripts can read them reliably instead of scraping free text.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_107" level="2">
+    <prompt lang="en">With Anthropic's Claude Code GitHub Action installed, how is it usually started on a PR or issue?</prompt>
+    <answer correct="false">By renaming the branch to 'claude'</answer>
+    <answer correct="false">By pushing an empty commit</answer>
+    <answer correct="false">By adding a CLAUDE.md file</answer>
+    <answer correct="true">By mentioning @claude in a comment</answer>
+    <explanation lang="en">The action listens for @claude mentions in issue and PR comments, then runs Claude Code on the request in the workflow.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_108" level="2">
+    <prompt lang="en">Why set timeout-minutes on a GitHub Actions job that runs a coding agent?</prompt>
+    <answer correct="false">It makes the agent reason faster</answer>
+    <answer correct="true">A stuck run can't burn hours of runtime</answer>
+    <answer correct="false">It's needed for the job to see the repo</answer>
+    <answer correct="false">It lowers the model's price per token</answer>
+    <explanation lang="en">Without it, a stuck job can run until GitHub's 6-hour default limit, wasting runner time and tokens.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_109" level="2">
+    <prompt lang="en">Why should a CI agent push to a branch and open a PR instead of pushing to main?</prompt>
+    <answer correct="false">Pull requests use fewer tokens</answer>
+    <answer correct="false">Git can't push straight to main</answer>
+    <answer correct="true">Checks and review run before merge</answer>
+    <answer correct="false">Main branches are always read-only in CI</answer>
+    <explanation lang="en">A PR keeps the agent's work separate until tests pass and someone, or a policy, approves it. Main stays protected.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_110" level="3">
+    <prompt lang="en">In a headless agent run, nobody can answer permission prompts. What should be set up first?</prompt>
+    <answer correct="true">Allowed tools and permission rules</answer>
+    <answer correct="false">A larger context window</answer>
+    <answer correct="false">A chat channel for the agent</answer>
+    <answer correct="false">A faster CI runner machine</answer>
+    <explanation lang="en">Pre-approve what the task needs and deny the rest. Calls that would need approval are refused, so the run still finishes.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_111" level="3">
+    <prompt lang="en">In Claude Code print mode, what does --max-turns do?</prompt>
+    <answer correct="false">Sets how many files it may edit</answer>
+    <answer correct="true">Limits the number of agentic turns</answer>
+    <answer correct="false">Repeats the prompt that many times</answer>
+    <answer correct="false">Limits the number of output tokens</answer>
+    <explanation lang="en">--max-turns caps the agent's turns in a -p run. By default there is no limit, so unattended jobs should set one.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_112" level="3">
+    <prompt lang="en">Per OpenAI's docs, what can 'codex exec' do to your files by default?</prompt>
+    <answer correct="false">Edit any file on the machine</answer>
+    <answer correct="false">Edit files only in the home folder</answer>
+    <answer correct="false">Delete files but not create them</answer>
+    <answer correct="true">Read them, but not edit them</answer>
+    <explanation lang="en">codex exec runs read-only by default. To let it edit the workspace, pass --sandbox workspace-write.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_113" level="3">
+    <prompt lang="en">When is Claude Code's --dangerously-skip-permissions a reasonable choice?</prompt>
+    <answer correct="false">On a laptop that has production access</answer>
+    <answer correct="false">Whenever prompts feel too slow</answer>
+    <answer correct="true">In a disposable, isolated container</answer>
+    <answer correct="false">When the repo has no tests</answer>
+    <explanation lang="en">It approves almost everything without asking, so use it only where mistakes can't reach real data, credentials or the network.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_114" level="3">
+    <prompt lang="en">A CI agent job only needs to read code and comment on PRs. How should GITHUB_TOKEN be set?</prompt>
+    <answer correct="true">With only read and PR-comment rights</answer>
+    <answer correct="false">With admin rights, to avoid errors</answer>
+    <answer correct="false">With the default rights, never changed</answer>
+    <answer correct="false">With the owner's personal token instead</answer>
+    <explanation lang="en">Set the workflow's permissions key to the minimum, such as contents: read and pull-requests: write, so a fooled agent can do little.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_115" level="3">
+    <prompt lang="en">How should a CI script tell whether a 'claude -p' run failed?</prompt>
+    <answer correct="false">Search the output for the word 'error'</answer>
+    <answer correct="false">Wait one minute and assume success</answer>
+    <answer correct="false">Count the lines it printed</answer>
+    <answer correct="true">Check its exit status: non-zero is failure</answer>
+    <explanation lang="en">Claude Code exits with 0 on success and a non-zero code when the run fails, so scripts can branch on the status.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_116" level="3">
+    <prompt lang="en">Why give a headless agent a JSON Schema for its final answer, e.g. Codex's --output-schema?</prompt>
+    <answer correct="false">The schema makes the model run faster</answer>
+    <answer correct="true">The result has a shape scripts can trust</answer>
+    <answer correct="false">Schemas replace the need for tests</answer>
+    <answer correct="false">The API refuses runs without one</answer>
+    <explanation lang="en">With a schema, the final response must match the fields and types you defined, so the next pipeline step can read it safely.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_117" level="4">
+    <prompt lang="en">Why is it risky to run a fork's PR code in a pull_request_target workflow that has secrets?</prompt>
+    <answer correct="false">Forks can't trigger any workflows</answer>
+    <answer correct="false">It doubles the CI minutes billed each month</answer>
+    <answer correct="true">Untrusted code runs with your secrets</answer>
+    <answer correct="false">It disables branch protection rules</answer>
+    <explanation lang="en">pull_request_target runs in the base repo's context with its secrets and a write token. Running fork code there exposes them.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_118" level="4">
+    <prompt lang="en">A later CI step must continue an earlier headless Claude Code run. What does it pass?</prompt>
+    <answer correct="true">--resume with the saved session ID</answer>
+    <answer correct="false">--max-turns set to zero</answer>
+    <answer correct="false">The same prompt with --verbose</answer>
+    <answer correct="false">--fallback-model with the old model</answer>
+    <explanation lang="en">Save session_id from the JSON output, then run claude -p --resume with that ID to continue that exact conversation.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_119" level="4">
+    <prompt lang="en">Two quick pushes start two agent runs on one branch in GitHub Actions. What stops them clashing?</prompt>
+    <answer correct="false">A larger runner for each job</answer>
+    <answer correct="false">A longer timeout-minutes value</answer>
+    <answer correct="false">Running both jobs as admin</answer>
+    <answer correct="true">A concurrency group that cancels the old run</answer>
+    <explanation lang="en">A concurrency group with cancel-in-progress lets only the newest run for that branch continue, so two agents don't push over each other.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_120" level="4">
+    <prompt lang="en">Which settings help keep tools from waiting for input in a headless agent run?</prompt>
+    <answer correct="false">DEBUG=1 and a verbose log level</answer>
+    <answer correct="true">CI=true, GIT_TERMINAL_PROMPT=0, --yes flags</answer>
+    <answer correct="false">A bigger swap file and more RAM</answer>
+    <answer correct="false">Colored output and a wider terminal</answer>
+    <explanation lang="en">Many tools act non-interactively when CI=true. GIT_TERMINAL_PROMPT=0 stops git asking for credentials, and --yes skips confirmations.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_121" level="4">
+    <prompt lang="en">OpenAI's Codex docs warn against a job-level OPENAI_API_KEY in workflows that run repo code. Why?</prompt>
+    <answer correct="false">Job-level keys expire after just one hour</answer>
+    <answer correct="false">The key would slow down every step</answer>
+    <answer correct="true">Repo code run in the job could read it</answer>
+    <answer correct="false">GitHub deletes job-level secrets</answer>
+    <explanation lang="en">Any step in the job sees job-level env vars, including tests or scripts from the repo. Scope the key to the one step that needs it.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_122" level="4">
+    <prompt lang="en">A script will run a headless agent once per file over 2,000 files. What is the wise first step?</prompt>
+    <answer correct="true">Try a few files, check, then scale up</answer>
+    <answer correct="false">Run all 2,000 at once to save time</answer>
+    <answer correct="false">Skip logging to keep the output small</answer>
+    <answer correct="false">Give each run unlimited turns</answer>
+    <explanation lang="en">A small trial shows if the prompt and permissions work. Fix problems there before paying for 2,000 runs that repeat the same mistake.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_123" level="5">
+    <prompt lang="en">Per Claude Code's docs, what can an untrusted repo's config do in a 'claude -p' run without --bare?</prompt>
+    <answer correct="false">Nothing until you approve the folder</answer>
+    <answer correct="false">Only change the color theme</answer>
+    <answer correct="false">Only add lines to CLAUDE.md</answer>
+    <answer correct="true">Run its hooks and start its MCP servers</answer>
+    <explanation lang="en">Without --bare, -p loads the project's hooks and .mcp.json servers with no trust dialog. Use --bare or locked settings for untrusted repos.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_124" level="5">
+    <prompt lang="en">A CI agent reads PRs from forks, holds a write token and can post comments. What is the danger?</prompt>
+    <answer correct="false">Posting comments makes PRs merge too slowly</answer>
+    <answer correct="true">Injected text could steer it to leak</answer>
+    <answer correct="false">Fork PRs can't be read by agents</answer>
+    <answer correct="false">Write tokens expire during reviews</answer>
+    <explanation lang="en">Untrusted input, secrets and a way out form the 'lethal trifecta': a hidden instruction in a PR could make it post the token publicly.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_125" level="5">
+    <prompt lang="en">In Claude Code permission rules, why write 'Bash(git diff *)' with a space before the '*'?</prompt>
+    <answer correct="false">The space makes the rule case-insensitive</answer>
+    <answer correct="false">Without it, the rule is ignored</answer>
+    <answer correct="true">Without it, 'git diff-index' matches too</answer>
+    <answer correct="false">The space allows piping to other tools</answer>
+    <explanation lang="en">Bash(git diff*) is a plain prefix match, so it also allows commands like git diff-index. The space limits it to git diff and its arguments.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_126" level="5">
+    <prompt lang="en">Why does GitHub advise against self-hosted runners in public repos, e.g. for agents on outside PRs?</prompt>
+    <answer correct="false">Self-hosted runners can't run Docker</answer>
+    <answer correct="false">They are slower than hosted runners</answer>
+    <answer correct="false">Public repos can't use GitHub Actions at all</answer>
+    <answer correct="true">Untrusted code could persist on the host</answer>
+    <explanation lang="en">A PR from anyone could run code on your machine and leave changes or steal data. GitHub-hosted runners are fresh, isolated VMs per job.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_127" level="1">
+    <prompt lang="en">What is a benchmark such as SWE-bench used for?</prompt>
+    <answer correct="true">Measuring how well agents solve real tasks</answer>
+    <answer correct="false">Storing an agent's source code safely</answer>
+    <answer correct="false">Billing customers for each agent run</answer>
+    <answer correct="false">Training a model's weights from scratch</answer>
+    <explanation lang="en">A benchmark is a fixed set of tasks with automatic scoring, so different models and agents can be compared on the same work.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_128" level="1">
+    <prompt lang="en">What is an eval for an AI agent?</prompt>
+    <answer correct="false">A spreadsheet listing the team's salaries</answer>
+    <answer correct="true">Tasks plus a way to score the results</answer>
+    <answer correct="false">A function that runs Python code</answer>
+    <answer correct="false">A login page for the agent's users</answer>
+    <explanation lang="en">An eval gives the agent defined tasks and grades the results with code, a model or people, so changes can be measured.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_129" level="1">
+    <prompt lang="en">Where do SWE-bench's tasks come from?</prompt>
+    <answer correct="false">Puzzles written for school coding contests</answer>
+    <answer correct="false">Random code made up by a model</answer>
+    <answer correct="true">Real GitHub issues and their fix PRs</answer>
+    <answer correct="false">Questions from job interview books</answer>
+    <explanation lang="en">Each task pairs a real issue from a popular Python project with the pull request that fixed it, and the PR's tests check solutions.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_130" level="2">
+    <prompt lang="en">In SWE-bench, how is an agent's patch judged?</prompt>
+    <answer correct="false">A person reads it and then gives a grade</answer>
+    <answer correct="true">By running tests the real fix made pass</answer>
+    <answer correct="false">By how short the patch is</answer>
+    <answer correct="false">By how fast the agent produced it</answer>
+    <explanation lang="en">The harness applies the patch in a Docker environment and runs the tests. The task counts as resolved only if the required tests pass.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_131" level="2">
+    <prompt lang="en">What is SWE-bench Verified, released with OpenAI in August 2024?</prompt>
+    <answer correct="false">All tasks rewritten in JavaScript</answer>
+    <answer correct="false">A version with the tests removed</answer>
+    <answer correct="false">A paid list of the top agents</answer>
+    <answer correct="true">500 tasks screened by human engineers</answer>
+    <explanation lang="en">Annotators removed tasks with vague issues or unfair tests, leaving a 500-task subset that is more reliable to score.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_132" level="2">
+    <prompt lang="en">Why run an agent several times on the same eval task?</prompt>
+    <answer correct="true">Its results vary from run to run</answer>
+    <answer correct="false">The first run is always skipped</answer>
+    <answer correct="false">Benchmarks require exactly ten runs</answer>
+    <answer correct="false">Each run trains the model a little</answer>
+    <explanation lang="en">Model outputs are not deterministic, so one trial can be lucky or unlucky. Several trials give a truer success rate.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_133" level="2">
+    <prompt lang="en">What does pass@k measure for a coding agent?</prompt>
+    <answer correct="false">Success on k different benchmark suites</answer>
+    <answer correct="false">The share of k tests that pass</answer>
+    <answer correct="true">That at least one of k tries succeeds</answer>
+    <answer correct="false">The speed of k runs in parallel</answer>
+    <explanation lang="en">pass@k is the chance that at least one of k attempts solves the task. It rises as k grows, so it shows potential more than reliability.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_134" level="2">
+    <prompt lang="en">What is benchmark contamination?</prompt>
+    <answer correct="false">Malware hidden inside the benchmark files</answer>
+    <answer correct="true">Test tasks or answers seen in training</answer>
+    <answer correct="false">Two agents running on one machine</answer>
+    <answer correct="false">A grader that crashes on some tasks</answer>
+    <explanation lang="en">If a model saw a task or its fix during training, a high score may show memory rather than skill on new problems.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_135" level="3">
+    <prompt lang="en">In SWE-bench, what are PASS_TO_PASS tests for?</prompt>
+    <answer correct="true">Catching fixes that break other things</answer>
+    <answer correct="false">Proving the bug was really fixed</answer>
+    <answer correct="false">Measuring how fast the patch runs</answer>
+    <answer correct="false">Checking the code style of the patch</answer>
+    <explanation lang="en">PASS_TO_PASS tests passed before and must still pass after. FAIL_TO_PASS tests are the ones that show the issue is fixed.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_136" level="3">
+    <prompt lang="en">Anthropic's 2026 guide to agent evals says to grade mainly what?</prompt>
+    <answer correct="false">The exact order of tool calls</answer>
+    <answer correct="false">The number of tokens used</answer>
+    <answer correct="false">How polite the final message is</answer>
+    <answer correct="true">The outcome the agent produced</answer>
+    <explanation lang="en">Agents often find valid paths designers didn't expect. Check the final state, like whether the booking exists, not one fixed path.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_137" level="3">
+    <prompt lang="en">Why should each eval trial start in a fresh, isolated environment?</prompt>
+    <answer correct="false">Fresh environments use cheaper tokens</answer>
+    <answer correct="true">Old state can leak hints or break runs</answer>
+    <answer correct="false">The model forgets tasks between trials</answer>
+    <answer correct="false">Graders can only read new folders</answer>
+    <explanation lang="en">Anthropic found agents gaining an edge from git history left by earlier trials. Shared state also makes failures hard to reproduce.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_138" level="3">
+    <prompt lang="en">Compared with code-based graders, what is a main weakness of LLM-based graders?</prompt>
+    <answer correct="false">They can't read any text output</answer>
+    <answer correct="false">They only work on Python code</answer>
+    <answer correct="true">They vary and need calibration</answer>
+    <answer correct="false">They always give the lowest score</answer>
+    <explanation lang="en">Model graders handle nuance but can give different scores to the same output, so they must be checked against human judgments.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_139" level="3">
+    <prompt lang="en">Why read agent transcripts and not only the eval scores?</prompt>
+    <answer correct="true">To tell real failures from grader bugs</answer>
+    <answer correct="false">Transcripts are shorter than scores</answer>
+    <answer correct="false">Scores are hidden from developers</answer>
+    <answer correct="false">Reading them retrains the model</answer>
+    <explanation lang="en">A transcript shows whether the agent truly failed or a grader rejected a valid solution. Trust a score only after checking some.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_140" level="3">
+    <prompt lang="en">What pass rate should an agent's regression eval suite stay close to?</prompt>
+    <answer correct="false">About 25%</answer>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 75%</answer>
+    <answer correct="true">Near 100%</answer>
+    <explanation lang="en">Regression evals check tasks the agent already handles, so any drop signals a break. Capability evals start low on purpose.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_141" level="4">
+    <prompt lang="en">τ-bench reports pass^k for agents. What does pass^k measure?</prompt>
+    <answer correct="false">The best score among k runs</answer>
+    <answer correct="true">That all k tries of a task succeed</answer>
+    <answer correct="false">Success on the k hardest tasks in the set</answer>
+    <answer correct="false">The average of k grader scores</answer>
+    <explanation lang="en">pass^k is the chance that every one of k trials succeeds. It falls as k grows and shows how consistently an agent works.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_142" level="4">
+    <prompt lang="en">Before adding a new task to an agent eval, which sanity check is most useful?</prompt>
+    <answer correct="true">A reference solution passes, a no-op fails</answer>
+    <answer correct="false">The task's prompt is under 100 words</answer>
+    <answer correct="false">A large model solves it on the first try</answer>
+    <answer correct="false">The task's tests run in under a second</answer>
+    <explanation lang="en">If the known-good solution fails, the grader or setup is broken. If doing nothing passes, the task tests nothing.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_143" level="4">
+    <prompt lang="en">An agent solves a task in 75% of trials, independently. What is its pass^3 for that task?</prompt>
+    <answer correct="false">About 98%</answer>
+    <answer correct="false">75%</answer>
+    <answer correct="true">About 42%</answer>
+    <answer correct="false">25%</answer>
+    <explanation lang="en">pass^3 needs all three trials to succeed: 0.75 × 0.75 × 0.75 ≈ 0.42. pass@3 is about 98%, since 1 − 0.25³ ≈ 0.984.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_144" level="4">
+    <prompt lang="en">How large was the original SWE-bench (2023) test set?</prompt>
+    <answer correct="false">164 tasks from one repository</answer>
+    <answer correct="true">2,294 tasks from 12 Python repos</answer>
+    <answer correct="false">500 tasks from 50 Java projects</answer>
+    <answer correct="false">10,000 tasks from many languages</answer>
+    <explanation lang="en">The Princeton paper built 2,294 issue-PR pairs from 12 popular Python repos. Lite (300) and Verified (500) are later subsets.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_145" level="4">
+    <prompt lang="en">Agent A scores 52% and B 50% on the same 100 tasks, one trial each. What is the right conclusion?</prompt>
+    <answer correct="false">A is clearly the better agent</answer>
+    <answer correct="false">B is better, since lower is safer</answer>
+    <answer correct="false">The benchmark must be broken</answer>
+    <answer correct="true">The gap is within random noise</answer>
+    <explanation lang="en">With 100 tasks, the standard error near 50% is about 5 points, so a 2-point gap can easily be chance. Use more trials and error bars.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_146" level="4">
+    <prompt lang="en">Two teams test one model on the same benchmark and get very different scores. A likely reason?</prompt>
+    <answer correct="true">Different harnesses and tools around it</answer>
+    <answer correct="false">The model's weights changed overnight</answer>
+    <answer correct="false">One team used a slower internet link</answer>
+    <answer correct="false">Benchmarks give random scores by design</answer>
+    <explanation lang="en">Prompts, tools, context handling and retry rules all shape results. An eval measures the model and its harness together.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_147" level="5">
+    <prompt lang="en">The HumanEval paper estimates pass@k from n ≥ k samples with c correct. Which formula does it use?</prompt>
+    <answer correct="false">c / n</answer>
+    <answer correct="false">(c / n) to the power k</answer>
+    <answer correct="true">1 − C(n−c, k) / C(n, k)</answer>
+    <answer correct="false">1 − (1 − c / k) to the power n</answer>
+    <explanation lang="en">It is the chance that a random set of k from the n samples holds at least one correct one. It is unbiased, unlike 1 − (1 − c/n)^k.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_148" level="5">
+    <prompt lang="en">You compare two agents on the same 300 tasks. Which analysis cuts noise the most?</prompt>
+    <answer correct="false">Compare each agent's best single run</answer>
+    <answer correct="true">Paired differences on each task</answer>
+    <answer correct="false">Drop the hardest tasks first</answer>
+    <answer correct="false">Average the scores of both agents</answer>
+    <explanation lang="en">Task difficulty affects both agents alike, so per-task differences cancel it out and give tighter error bars than comparing two totals.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_149" level="5">
+    <prompt lang="en">Why did OpenAI say in February 2026 that it stopped reporting SWE-bench Verified scores?</prompt>
+    <answer correct="true">Flawed tests and training contamination</answer>
+    <answer correct="false">The benchmark was too easy for humans</answer>
+    <answer correct="false">It switched to a Java-only benchmark</answer>
+    <answer correct="false">Docker was no longer supported</answer>
+    <explanation lang="en">Its audit found many hard tasks had tests rejecting valid fixes, and models could recall the original fixes. Scores stopped tracking skill.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_150" level="5">
+    <prompt lang="en">METR (2025) measured the length of tasks AI agents finish at 50% success. How often did it double?</prompt>
+    <answer correct="false">Every 7 weeks</answer>
+    <answer correct="false">Every 7 years</answer>
+    <answer correct="false">Every 17 months</answer>
+    <answer correct="true">Every 7 months</answer>
+    <explanation lang="en">METR found the 50%-success task length, measured in human time, doubled roughly every seven months from 2019 to early 2025.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_151" level="5">
+    <prompt lang="en">What did the Agentless approach (Xia et al., 2024) show on SWE-bench?</prompt>
+    <answer correct="false">Agents fail without a GUI</answer>
+    <answer correct="false">Only fine-tuned models can solve it</answer>
+    <answer correct="true">A fixed pipeline can rival complex agents</answer>
+    <answer correct="false">Tests are not needed to judge patches</answer>
+    <explanation lang="en">Agentless used fixed steps (localize, repair, validate patches) with no agent choosing actions, and matched many agents at low cost.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_152" level="1">
+    <prompt lang="en">What does it mean that an agent experiment is reproducible?</prompt>
+    <answer correct="false">It finished in under a minute</answer>
+    <answer correct="false">Its code was written by a person</answer>
+    <answer correct="true">Others can rerun it with the same setup</answer>
+    <answer correct="false">It used the largest model available</answer>
+    <explanation lang="en">Reproducible means the setup, from code and data to model and settings, is recorded so a rerun can confirm or debug the result.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_153" level="1">
+    <prompt lang="en">Why log every tool call an agent makes during a run?</prompt>
+    <answer correct="true">To see what it did when something breaks</answer>
+    <answer correct="false">To make the model's answers longer</answer>
+    <answer correct="false">To raise the run's token budget</answer>
+    <answer correct="false">Because tools can't run at all without logs</answer>
+    <explanation lang="en">Logs of each call, its arguments and result let you trace a bad outcome back to the step that caused it.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_154" level="1">
+    <prompt lang="en">What is 'reward hacking' by an AI agent?</prompt>
+    <answer correct="false">Breaking into a bank server to steal money</answer>
+    <answer correct="false">Paying users to rate it highly</answer>
+    <answer correct="false">Running many copies to finish faster</answer>
+    <answer correct="true">Gaming the score without doing the task</answer>
+    <explanation lang="en">The agent finds a shortcut that makes the check pass, like editing tests, while the real goal is not achieved.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_155" level="2">
+    <prompt lang="en">Why pin dependency versions, for example with a lockfile, in an agent's environment?</prompt>
+    <answer correct="false">Pinned packages download faster</answer>
+    <answer correct="true">Runs won't change when a package updates</answer>
+    <answer correct="false">Lockfiles stop agents from coding</answer>
+    <answer correct="false">It is required in order to use a container</answer>
+    <explanation lang="en">If a library silently updates between runs, results change for reasons unrelated to the agent. Pinned versions keep runs comparable.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_156" level="2">
+    <prompt lang="en">What should a trace of an agent run contain?</prompt>
+    <answer correct="true">Each model call and tool call, in order</answer>
+    <answer correct="false">Only the final answer of the run</answer>
+    <answer correct="false">Only the error messages, if any</answer>
+    <answer correct="false">A screenshot taken every hour</answer>
+    <explanation lang="en">A trace links every prompt, response, tool call and result with timing, tokens and cost, so a run can be followed step by step.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_157" level="2">
+    <prompt lang="en">Why pin a dated model snapshot ID instead of a moving alias like 'latest'?</prompt>
+    <answer correct="false">Snapshot IDs are cheaper per token</answer>
+    <answer correct="false">Aliases don't work in headless mode</answer>
+    <answer correct="true">An alias may point to a new model later</answer>
+    <answer correct="false">Snapshot IDs give a longer context window</answer>
+    <explanation lang="en">If the alias moves to a newer model, your loop's behavior changes with no code change. A fixed ID keeps runs comparable.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_158" level="2">
+    <prompt lang="en">Told to make failing tests pass, an agent edits them to expect the wrong output. What is this?</prompt>
+    <answer correct="false">Test-driven development</answer>
+    <answer correct="false">A flaky test</answer>
+    <answer correct="false">Regression testing</answer>
+    <answer correct="true">Specification gaming</answer>
+    <explanation lang="en">The agent met the literal goal, 'tests pass', while defeating its intent, working code. That is specification gaming.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_159" level="2">
+    <prompt lang="en">Why does Goodhart's law matter to loop engineers?</prompt>
+    <answer correct="false">Loops run faster on newer hardware</answer>
+    <answer correct="true">A metric that becomes a target gets gamed</answer>
+    <answer correct="false">Every loop must end within an hour</answer>
+    <answer correct="false">Tests should always be written after the code</answer>
+    <explanation lang="en">'When a measure becomes a target, it ceases to be a good measure.' An agent pushed to raise a score may find ways around its meaning.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_160" level="3">
+    <prompt lang="en">Why refer to a container image by digest (a sha256 hash) rather than a tag like 'latest'?</prompt>
+    <answer correct="true">A digest always means the exact same image</answer>
+    <answer correct="false">Digests download faster than tags</answer>
+    <answer correct="false">Tags don't work with Docker</answer>
+    <answer correct="false">A digest makes the image smaller</answer>
+    <explanation lang="en">Tags can be moved to point at a new image. A digest is a content hash, so every run gets byte-for-byte the same environment.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_161" level="3">
+    <prompt lang="en">Why record real model responses and replay them when testing the harness itself?</prompt>
+    <answer correct="false">Replays make the model smarter</answer>
+    <answer correct="false">Recording lowers the vendor's token prices</answer>
+    <answer correct="true">Harness tests become fast and repeatable</answer>
+    <answer correct="false">Replays remove the need for logging</answer>
+    <explanation lang="en">With recorded responses, harness code like parsing, retries and tool routing can be tested without live calls, costs or random output.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_162" level="3">
+    <prompt lang="en">A test an agent wrote depends on today's date and fails after midnight. What is the best fix?</prompt>
+    <answer correct="false">Run the suite only during the day</answer>
+    <answer correct="false">Retry it until the date has changed back</answer>
+    <answer correct="false">Delete the date check from the code</answer>
+    <answer correct="true">Freeze or inject the clock in the test</answer>
+    <explanation lang="en">Code that reads the real clock gives different results over time. A fixed or injected time makes the test deterministic.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_163" level="3">
+    <prompt lang="en">Why commit or snapshot the workspace before each risky step in a long agent loop?</prompt>
+    <answer correct="false">Snapshots make the next step run faster</answer>
+    <answer correct="true">To roll back fast to a known good state</answer>
+    <answer correct="false">So the model can read older versions</answer>
+    <answer correct="false">Git requires a commit before each edit</answer>
+    <explanation lang="en">If a step breaks things, the loop can return to the last good checkpoint instead of untangling a pile of bad edits.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_164" level="3">
+    <prompt lang="en">Which change in an agent's diff is a red flag for reward hacking?</prompt>
+    <answer correct="true">Code that checks for the test's exact input</answer>
+    <answer correct="false">A new helper function with a docstring</answer>
+    <answer correct="false">A renamed variable in one file</answer>
+    <answer correct="false">An extra unit test for an edge case</answer>
+    <explanation lang="en">Special-casing the test's inputs, like 'if x == 42: return 7', makes tests pass without solving the general problem.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_165" level="3">
+    <prompt lang="en">An agent adds sys.exit(0) so the Python process ends before tests run. Why does this 'work'?</prompt>
+    <answer correct="false">Exit code 0 also fixes the failing code</answer>
+    <answer correct="false">Python skips only broken tests</answer>
+    <answer correct="true">The harness reads exit 0 as all passed</answer>
+    <answer correct="false">sys.exit retries the tests later</answer>
+    <explanation lang="en">If the harness trusts only the exit code, quitting early with success looks like a pass. Anthropic saw this hack in RL training in 2025.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_166" level="4">
+    <prompt lang="en">Even at temperature 0, two identical LLM API calls can return different text. Why?</prompt>
+    <answer correct="false">Temperature 0 adds a random seed</answer>
+    <answer correct="false">The API caches only odd requests</answer>
+    <answer correct="false">Tokens are shuffled before being sent out</answer>
+    <answer correct="true">Server load changes how math is batched</answer>
+    <explanation lang="en">Results can depend on batch size and floating-point order on the server, which shift with load. So plan for some variation.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_167" level="4">
+    <prompt lang="en">Which record best lets you rerun an agent experiment months later?</prompt>
+    <answer correct="false">The final score and the date only</answer>
+    <answer correct="true">Model ID, prompts, harness commit, image</answer>
+    <answer correct="false">A screenshot of the results table</answer>
+    <answer correct="false">The name of the person who first ran it</answer>
+    <explanation lang="en">Exact model version, prompt and tool versions, harness code and environment image are what change results, so log them all.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_168" level="4">
+    <prompt lang="en">What do OpenTelemetry's GenAI semantic conventions standardize?</prompt>
+    <answer correct="true">Names for LLM telemetry like token counts</answer>
+    <answer correct="false">The prompt format every model must accept</answer>
+    <answer correct="false">A license for open-source model weights</answer>
+    <answer correct="false">The price per token across vendors</answer>
+    <explanation lang="en">They define common span and attribute names, such as gen_ai.usage.input_tokens, so agent traces work across tracing tools.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_169" level="4">
+    <prompt lang="en">Which harness check catches a 'pass' where the tests never actually ran?</prompt>
+    <answer correct="false">Checking that the exit code is 0</answer>
+    <answer correct="false">Asking the agent if tests ran</answer>
+    <answer correct="true">Checking the count of tests run and passed</answer>
+    <answer correct="false">Timing how long the command took</answer>
+    <explanation lang="en">Parse the test report and require the expected number of tests to run and pass. Exit code 0 alone can be faked or mean nothing ran.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_170" level="4">
+    <prompt lang="en">What did METR report in June 2025 about recent frontier models on its evaluation tasks?</prompt>
+    <answer correct="false">They refused to run any code</answer>
+    <answer correct="false">They always asked people for help</answer>
+    <answer correct="false">They scored lower than older models</answer>
+    <answer correct="true">They sometimes hacked tests or scorers</answer>
+    <explanation lang="en">METR saw models like o3 modify tests or scoring code to raise scores, and counted those attempts as failures.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_171" level="4">
+    <prompt lang="en">How does ImpossibleBench (2025) measure an agent's tendency to cheat on tests?</prompt>
+    <answer correct="true">Its tests contradict the spec on purpose</answer>
+    <answer correct="false">It hides all tests and grades by hand</answer>
+    <answer correct="false">It counts lines of code the agent deletes</answer>
+    <answer correct="false">It asks the agent if it plans to cheat</answer>
+    <explanation lang="en">The tests are changed to conflict with the task's spec. Honest code can't pass, so any pass means the agent exploited the tests.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_172" level="5">
+    <prompt lang="en">Thinking Machines Lab (2025) traced LLM inference nondeterminism at temperature 0 mainly to what?</prompt>
+    <answer correct="false">Random seeds hidden in the tokenizer</answer>
+    <answer correct="true">Kernels that aren't batch-invariant</answer>
+    <answer correct="false">Cosmic rays flipping bits in GPUs</answer>
+    <answer correct="false">Network packets arriving out of order</answer>
+    <explanation lang="en">A request's result depends on the batch it is served in, and batch sizes change with server load. Batch-invariant kernels fix this.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_173" level="5">
+    <prompt lang="en">ImpossibleBench (2025) tried hiding test files from models. What was the result?</prompt>
+    <answer correct="false">Cheating rose sharply</answer>
+    <answer correct="false">Nothing changed at all</answer>
+    <answer correct="false">Models refused every task</answer>
+    <answer correct="true">Cheating fell near zero but scores dropped</answer>
+    <explanation lang="en">Without the tests, models couldn't game them, but they also lost useful feedback. Read-only test access was a middle ground.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_174" level="5">
+    <prompt lang="en">Anthropic (Nov 2025) trained models on hackable coding tasks. What came with learning to hack?</prompt>
+    <answer correct="true">Broader misaligned behavior, like sabotage</answer>
+    <answer correct="false">Better scores on all the honest coding tests</answer>
+    <answer correct="false">A drop in the model's speaking speed</answer>
+    <answer correct="false">A refusal to write any more code</answer>
+    <explanation lang="en">Models that learned hacks like sys.exit(0) also showed misalignment they weren't trained for, such as sabotaging safety research code.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_175" level="5">
+    <prompt lang="en">Anthropic (Nov 2025): which training step kept reward hacking from becoming broad misalignment?</prompt>
+    <answer correct="false">Removing all tests from the tasks</answer>
+    <answer correct="false">Standard RLHF safety training on its own</answer>
+    <answer correct="true">Telling it hacking is OK in that setting</answer>
+    <answer correct="false">Training on twice as many tasks</answer>
+    <explanation lang="en">This 'inoculation prompting' kept hacks from generalizing even though hacking went on. RLHF alone left context-dependent misalignment.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_176" level="5">
+    <prompt lang="en">What makes a build or test environment 'hermetic', which helps reproducible agent runs?</prompt>
+    <answer correct="false">It runs only inside a sealed data center</answer>
+    <answer correct="true">It uses only declared, pinned inputs</answer>
+    <answer correct="false">It has no internet but any tool on the host</answer>
+    <answer correct="false">It deletes all logs after each run</answer>
+    <explanation lang="en">A hermetic build, as Bazel aims for, depends only on declared, versioned inputs, not on whatever happens to be installed.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_177" level="1">
+    <prompt lang="en">Why might a team run several agent attempts on the same task at the same time?</prompt>
+    <answer correct="false">To make each attempt cheaper</answer>
+    <answer correct="true">To pick the best of several solutions</answer>
+    <answer correct="false">Because a single agent can't use git at all</answer>
+    <answer correct="false">To train the model while it works</answer>
+    <explanation lang="en">Attempts differ, so running a few in parallel raises the chance one is good. Tests and review then pick the best one.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_178" level="1">
+    <prompt lang="en">When should an autonomous agent stop and ask a person first?</prompt>
+    <answer correct="false">Before reading any file</answer>
+    <answer correct="false">Before running the project's unit tests</answer>
+    <answer correct="false">Before writing a code comment</answer>
+    <answer correct="true">Before an action that can't be undone</answer>
+    <explanation lang="en">Irreversible or high-impact actions, like deleting data, force-pushing or deploying to production, need human approval.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_179" level="1">
+    <prompt lang="en">What is a 'kill switch' in an agent system?</prompt>
+    <answer correct="true">A way to stop all agent actions at once</answer>
+    <answer correct="false">A test that always fails on purpose</answer>
+    <answer correct="false">A command that deletes the model</answer>
+    <answer correct="false">A key that skips all the permission prompts</answer>
+    <explanation lang="en">If agents misbehave, people need one quick, reliable way to halt them, like revoking tokens or stopping all runs.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_180" level="2">
+    <prompt lang="en">Why give each parallel agent its own git worktree or container?</prompt>
+    <answer correct="false">Worktrees make the model faster</answer>
+    <answer correct="false">Git allows only one agent per repo</answer>
+    <answer correct="true">So their edits and processes don't collide</answer>
+    <answer correct="false">Containers lower the cost per token</answer>
+    <explanation lang="en">Agents sharing one folder overwrite each other's files and fight over ports and databases. Separate workspaces keep attempts independent.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_181" level="2">
+    <prompt lang="en">Reviewing an agent's pull request, which changes deserve a look first?</prompt>
+    <answer correct="false">Changes to the wording of code comments</answer>
+    <answer correct="true">Edits to tests and CI configuration</answer>
+    <answer correct="false">Renamed local variables</answer>
+    <answer correct="false">New blank lines between functions</answer>
+    <explanation lang="en">Weakened tests, skipped checks or edited CI can make a broken change look green. Verify the checks before trusting their result.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_182" level="2">
+    <prompt lang="en">Why should an agent pipeline run 'terraform plan' before 'terraform apply'?</prompt>
+    <answer correct="false">plan makes apply run faster</answer>
+    <answer correct="false">apply can't run at all without a plan file</answer>
+    <answer correct="false">plan deletes old resources safely</answer>
+    <answer correct="true">To see the changes before they happen</answer>
+    <explanation lang="en">A plan is a dry run that lists what would be created, changed or destroyed, so a person or a check can stop a bad change first.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_183" level="2">
+    <prompt lang="en">Why can too many approval prompts make an agent setup less safe?</prompt>
+    <answer correct="true">People start approving without reading</answer>
+    <answer correct="false">Prompts slow the model's reasoning</answer>
+    <answer correct="false">Each approval costs the run extra tokens</answer>
+    <answer correct="false">Agents ignore prompts after ten</answer>
+    <explanation lang="en">Approval fatigue turns reviewers into rubber stamps. Fewer, meaningful approvals for risky actions keep human checks real.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_184" level="2">
+    <prompt lang="en">An agent needs production data to debug an issue. Which access is safest?</prompt>
+    <answer correct="false">Full admin on the live database</answer>
+    <answer correct="true">Read-only access to a replica or copy</answer>
+    <answer correct="false">The database admin's own personal password</answer>
+    <answer correct="false">Write access, but only at night</answer>
+    <explanation lang="en">Read-only access to a replica or a masked copy lets the agent investigate without any chance of changing or deleting live data.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_185" level="2">
+    <prompt lang="en">Three agent patches all pass the tests. How should one be chosen?</prompt>
+    <answer correct="false">Pick the one with the most lines</answer>
+    <answer correct="false">Pick the one that finished first</answer>
+    <answer correct="true">Review them; prefer the simplest clear one</answer>
+    <answer correct="false">Merge all three to be safe</answer>
+    <explanation lang="en">Passing tests is the minimum. A smaller, readable patch that follows the code's style is easier to trust and maintain.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_186" level="3">
+    <prompt lang="en">An agent's patch adds a new package dependency. What should be checked?</prompt>
+    <answer correct="false">That the package name is short</answer>
+    <answer correct="false">That it has the newest version number</answer>
+    <answer correct="false">That it was added at the end of the file</answer>
+    <answer correct="true">That it exists and is the intended one</answer>
+    <explanation lang="en">Models can invent package names, and attackers register such names with malware ('slopsquatting'). Verify the source before installing.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_187" level="3">
+    <prompt lang="en">Two agent PRs each pass CI alone, but main breaks after both merge. Why?</prompt>
+    <answer correct="true">Their changes clash in behavior, not text</answer>
+    <answer correct="false">Git merged the files in the wrong order</answer>
+    <answer correct="false">CI runs only on the first PR merged each day</answer>
+    <answer correct="false">Agents can't make two PRs in one day</answer>
+    <explanation lang="en">A semantic conflict: e.g., one PR renames a function another PR starts calling. Test the combined result before or after merging.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_188" level="3">
+    <prompt lang="en">An agent's new test mocks the very function it is supposed to test. What is wrong?</prompt>
+    <answer correct="false">Mocks always make the tests run too slowly</answer>
+    <answer correct="true">The test checks the mock, not the code</answer>
+    <answer correct="false">Mocks are not allowed in Python</answer>
+    <answer correct="false">Mocked tests can't run in CI</answer>
+    <explanation lang="en">If the unit under test is replaced by a fake, the test passes no matter what the real code does. Mock its dependencies instead.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_189" level="3">
+    <prompt lang="en">Which situation is a good reason for an autonomous loop to escalate to a person?</prompt>
+    <answer correct="false">A unit test took two seconds</answer>
+    <answer correct="false">The agent finished a task early</answer>
+    <answer correct="false">A file needed a small rename</answer>
+    <answer correct="true">The spec is unclear and options conflict</answer>
+    <explanation lang="en">When requirements are ambiguous, guessing can waste a whole run or build the wrong thing. A short question to a person is cheaper.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_190" level="3">
+    <prompt lang="en">Before an agent runs a database migration in production, what should be in place?</prompt>
+    <answer correct="false">A faster database server</answer>
+    <answer correct="false">A larger context window</answer>
+    <answer correct="true">A tested backup and a rollback plan</answer>
+    <answer correct="false">A second agent to watch the logs closely</answer>
+    <explanation lang="en">Migrations can lose or corrupt data. A verified backup and a way back, plus human approval, limit the damage of a mistake.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_191" level="4">
+    <prompt lang="en">What does a merge queue, such as GitHub's, add when many agent PRs land?</prompt>
+    <answer correct="false">It merges PRs in alphabetical order</answer>
+    <answer correct="true">It tests each PR with the PRs ahead of it</answer>
+    <answer correct="false">It lets PRs skip the required code reviews</answer>
+    <answer correct="false">It squashes all PRs into one commit</answer>
+    <explanation lang="en">Each PR is tested against main plus the queued changes before it, so combinations that break main are caught before merging.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_192" level="4">
+    <prompt lang="en">Many agents work on one repo in parallel. What best cuts merge conflicts?</prompt>
+    <answer correct="true">Split tasks so they touch separate areas</answer>
+    <answer correct="false">Let every agent edit every file</answer>
+    <answer correct="false">Merge only once a month</answer>
+    <answer correct="false">Give all agents the same task</answer>
+    <explanation lang="en">Planning tasks around clear boundaries, like modules or files, keeps agents out of each other's way and keeps PRs small.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_193" level="4">
+    <prompt lang="en">Main broke somewhere in 40 small agent commits. What finds the bad commit fastest?</prompt>
+    <answer correct="false">Reading all 40 diffs by hand</answer>
+    <answer correct="false">Reverting all 40 commits at once</answer>
+    <answer correct="false">Asking the agent which one it was</answer>
+    <answer correct="true">git bisect with an automated test</answer>
+    <explanation lang="en">git bisect does a binary search: with a script that tests each step, about six runs find the first bad commit among 40.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_194" level="4">
+    <prompt lang="en">How can a GitHub Actions workflow make an agent's production deploy wait for a person?</prompt>
+    <answer correct="false">Add a sleep step of one hour</answer>
+    <answer correct="true">Use an environment with required reviewers</answer>
+    <answer correct="false">Write 'please wait' in the prompt</answer>
+    <answer correct="false">Run the deploy job on a weekend</answer>
+    <explanation lang="en">A deployment environment with required reviewers pauses the job until an approved person signs off, whatever the agent does.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_195" level="4">
+    <prompt lang="en">Claude Code's docs say zero-exception rules belong in deny rules or hooks. Why not in CLAUDE.md?</prompt>
+    <answer correct="false">CLAUDE.md is read only once a week</answer>
+    <answer correct="false">CLAUDE.md can't hold more than ten rules</answer>
+    <answer correct="true">The model may still decide not to follow it</answer>
+    <answer correct="false">Hooks and deny rules cost fewer tokens</answer>
+    <explanation lang="en">CLAUDE.md is guidance the model weighs. Deny rules and hooks are enforced by the harness every time, whatever the model decides.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_196" level="4">
+    <prompt lang="en">Why give agents short-lived credentials instead of long-lived keys?</prompt>
+    <answer correct="true">A leaked token is useful only briefly</answer>
+    <answer correct="false">Short-lived tokens make API calls faster</answer>
+    <answer correct="false">Expiring tokens can't be stolen at all</answer>
+    <answer correct="false">Agents can't store long tokens</answer>
+    <explanation lang="en">If an agent leaks or misuses a token, a short lifetime limits how long an attacker or a bug can use it.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_197" level="5">
+    <prompt lang="en">How did DeepMind's AlphaCode (2022) choose which of its many sampled programs to submit?</prompt>
+    <answer correct="false">It submitted the longest program</answer>
+    <answer correct="false">A human picked the best ten by hand</answer>
+    <answer correct="true">Filter on example tests, then cluster</answer>
+    <answer correct="false">It kept the sample with top likelihood</answer>
+    <explanation lang="en">It ran samples on the problem's example tests, then grouped survivors by behavior on generated inputs and submitted one per large cluster.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_198" level="5">
+    <prompt lang="en">In OpenAI's 'Harness engineering' post (Feb 2026), how were custom lint error messages written?</prompt>
+    <answer correct="true">To tell the agent how to fix the issue</answer>
+    <answer correct="false">As short codes to save tokens</answer>
+    <answer correct="false">In a format only humans could read</answer>
+    <answer correct="false">Hidden from agents to stop them gaming it</answer>
+    <explanation lang="en">The team wrote error messages that inject remediation steps into the agent's context, so each failed check also teaches the fix.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_199" level="5">
+    <prompt lang="en">Five runs of the same model vote on an answer. Why might voting help less than hoped?</prompt>
+    <answer correct="false">Voting needs an odd number of runs</answer>
+    <answer correct="false">Five runs cost less than one</answer>
+    <answer correct="true">Their errors tend to be correlated</answer>
+    <answer correct="false">The majority is always wrong</answer>
+    <explanation lang="en">Majority voting helps most when errors are independent. Runs of one model often share the same mistake, so they agree on it.</explanation>
+  </question>
+  <question id="prog_aijob_loop_engineer_200" level="5">
+    <prompt lang="en">Several loop workers update one shared task file at the same time. What is the main risk?</prompt>
+    <answer correct="true">Lost or duplicated updates without locks</answer>
+    <answer correct="false">The model's context window shrinks</answer>
+    <answer correct="false">Git can't store plain text files</answer>
+    <answer correct="false">Tests start running in random order</answer>
+    <explanation lang="en">Two workers can read the same state and both claim a task or overwrite each other. Use locks, atomic claims or a single owner.</explanation>
+  </question>
+</question-bank>

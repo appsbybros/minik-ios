@@ -1,15 +1,17 @@
 import Foundation
 
-// Port of game/SpriteSet.kt (Android b0a04a9; new in 7a66b3d, DRAWN_LEFT_PICTURES in 9936142, SPREAD_WINGS_IN_AIR in
-// c5ff414), Kotlin lines 1-42. Kotlin `object SpriteSet` -> an enum with static members (`const val` -> `static let`).
+// Port of game/SpriteSet.kt (Android 35474fa; new in 7a66b3d, DRAWN_LEFT_PICTURES in 9936142, SPREAD_WINGS_IN_AIR in
+// c5ff414, ONE_HAND_HIGHER_BLOCKS in 270341b), Kotlin lines 1-54. Kotlin `object SpriteSet` -> an enum with static
+// members (`const val` -> `static let`).
 
 /**
- * The switches for the player pictures added on 2026-12-03 and 2026-12-04 (owner: "let's try with the diagonal pictures
- * ... If not, just leave yourself a way back so we can delete them if not good").
+ * The switches for the player pictures added on 2026-12-03, 2026-12-04 and 2026-12-05 (owner: "let's try with the diagonal
+ * pictures ... If not, just leave yourself a way back so we can delete them if not good").
  *
  * All the new pictures are in res/drawable-nodpi as `basket_<character>_diag_*` and `basket_<character>_form_*`, and
  * their frame tables are in view/BasketballDiagonalArt.kt; nothing else refers to them. The spread-wing pictures
- * (`basket_<character>_wings_*`) are in view/BasketballSpreadWings.kt.
+ * (`basket_<character>_wings_*`) are in view/BasketballSpreadWings.kt, the block pictures with one hand higher
+ * (`basket_<character>_highblock_*`) in view/BasketballBlockArt.kt.
  */
 enum SpriteSet {
     /**
@@ -42,4 +44,15 @@ enum SpriteSet {
      * same place). false: the pictures of before (Gaya's wings half closed, Comet's set and follow-through without wings).
      */
     static let SPREAD_WINGS_IN_AIR: Bool = true
+
+    /**
+     * Blocks with one hand reaching higher (owner 2026-12-05, about Dunkicorn's block: "not look like he's trying to
+     * catch the ball, but like with one hand higher to try and block the shot"). Dunkicorn, Ace 23, Buddy 23, BOB, Rooza,
+     * Kyra and Gaya blocked with both arms up side by side; their block pictures in the front, back and side views (and
+     * the drawn left-side copies of the side pictures with a number or a word) now reach up with one open hand while the
+     * other arm is lower (view/BasketballBlockArt, files `basket_<character>_highblock_*`; Gaya's with spread wings
+     * `basket_kyra_wings_highblock_*`). The body keeps the size and place of the old block picture; the ball point (the
+     * hand a 1-on-1 block meets the ball with) is the high hand. false: the pictures of before (both arms up).
+     */
+    static let ONE_HAND_HIGHER_BLOCKS: Bool = true
 }

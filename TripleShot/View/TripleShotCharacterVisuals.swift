@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of view/TripleShotCharacterVisuals.kt (Android b0a04a9), statement by statement (spec 07 §3.1, §4.1).
+// Port of view/TripleShotCharacterVisuals.kt (Android 35474fa), statement by statement (spec 07 §3.1, §4.1).
+// 35474fa (270341b): `find` passes every set through BasketballBlockArt.apply before BasketballSpreadWings.apply
+// (Dunkicorn, Ace 23, Buddy 23, BOB, Rooza, Kyra and Gaya block with one hand reaching higher).
 // b0a04a9 (b9f70d8, 3276ae1): picture heights, round 4 (every picture more than 7% off the standing picture of its view
 // set to the standing scale); ac2206a: Comet's wrong pictures redrawn (new anchors, ball points and heights); c5ff414:
 // `find` passes every set through BasketballSpreadWings.apply (Gaya and Comet spread their wings in the air).
@@ -1227,8 +1229,9 @@ enum TripleShotCharacterVisualCatalog {
         return completed
     }()
 
-    /// The Kotlin `find` body for one non-null id (inside `BasketballSpreadWings.apply(it, BasketballDiagonalArt.apply(it) { ... })`,
-    /// see `resolvedSets`):
+    /// The Kotlin `find` body for one non-null id (inside
+    /// `BasketballSpreadWings.apply(it, BasketballBlockArt.apply(it, BasketballDiagonalArt.apply(it) { ... }))`, see
+    /// `resolvedSets`):
     /// `if (it == "kyra_original") BasketballFeedbackArt.kyra else completedSets[it]
     ///  ?: BasketballSpriteCompletion.find(it)?.let(BasketballFeedbackArt::folded)`.
     private static func compose(_ it: String) -> CharacterSpriteSet? {
@@ -1242,15 +1245,16 @@ enum TripleShotCharacterVisualCatalog {
     }
 
     /// Every set the Kotlin `find` can return, composed once:
-    /// `characterId?.let { BasketballSpreadWings.apply(it, BasketballDiagonalArt.apply(it) { <compose(it)> }) }`
-    /// (b0a04a9). That expression yields a set only for
+    /// `characterId?.let { BasketballSpreadWings.apply(it, BasketballBlockArt.apply(it, BasketballDiagonalArt.apply(it) {
+    /// <compose(it)> })) }` (35474fa). That expression yields a set only for
     /// "kyra_original", the `sets` keys and the BasketballSpriteCompletion pack ids; every other id gives null
     /// there and is absent here.
     private static let resolvedSets: [String: CharacterSpriteSet] = {
         var resolved: [String: CharacterSpriteSet] = [:]
         for id in ["kyra_original"] + sets.keys + BasketballSpriteCompletion.packIds where resolved[id] == nil {
+            let diagonal = BasketballDiagonalArt.apply(characterId: id, base: { compose(id) })
             if let set = BasketballSpreadWings.apply(characterId: id,
-                                                     set: BasketballDiagonalArt.apply(characterId: id, base: { compose(id) })) {
+                                                     set: BasketballBlockArt.apply(characterId: id, set: diagonal)) {
                 resolved[id] = set
             }
         }

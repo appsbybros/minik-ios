@@ -1,8 +1,9 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test model/QuestionTopicCatalogTest.kt (Android 69f01a4: Bagrut's topics, Psychometric, SAT,
-// the "every topic" setting, the exam button names, 200 questions in every packaged bank): the same cases and numbers.
+// Port of the Android unit test model/QuestionTopicCatalogTest.kt (Android 35474fa: Bagrut's topics, Psychometric, SAT,
+// the "every topic" setting, the exam button names, 200 questions in every packaged bank; 3f61e74 / 57034b1: the
+// "New AI fields" heading under Programming with its seven topics): the same cases and numbers.
 // `File("src/main/assets", path).isFile` is AResources.assetExists(path) (the app's Res/assets folder, synced from
 // Android's assets), and `File(assets, "question_banks/topics").listFiles()` is AResources.listAssets. Kotlin sets are
 // KLinkedSets (compared as sets); `setOf(...)` of subjects is compared as a Swift Set.
@@ -19,6 +20,8 @@ final class QuestionTopicCatalogTests: XCTestCase {
                               "bagrut_bible", "bagrut_history", "bagrut_civics", "bagrut_geography"]
     private let psychometricKeys = ["psy_verbal", "psy_quantitative", "psy_english"]
     private let satKeys = ["sat_math", "sat_reading_writing"]
+    private let aiJobKeys = ["prog_aijob_orchestrator", "prog_aijob_guardian", "prog_aijob_inference_economics",
+                             "prog_aijob_physical_ai", "prog_aijob_loop_engineer", "prog_aijob_gtm_engineer", "prog_aijob_fde"]
 
     /** Subjects' banks from before topics existed (not under topics/): they always ship. */
     private var oneBankKeys: [String] {
@@ -31,7 +34,7 @@ final class QuestionTopicCatalogTests: XCTestCase {
     func testKeysAreUniqueAndEveryTopicHasItsOwnSavedLevel() {
         XCTAssertEqual(Catalog.all.count, Catalog.allKeys.count)
         XCTAssertEqual(Catalog.all.count, Set(Catalog.all.map { $0.difficultyKey }).count)
-        XCTAssertEqual(24, programmingKeys.count)
+        XCTAssertEqual(31, programmingKeys.count)
         XCTAssertEqual(
             ["sci_physics", "sci_chemistry", "sci_biology", "sci_astronomy", "sci_physics_paradoxes",
              "sci_math_paradoxes", "sci_thought_paradoxes"],
@@ -124,6 +127,7 @@ final class QuestionTopicCatalogTests: XCTestCase {
         XCTAssertEqual(["prog_python", "prog_bash"], group(.SCRIPTS))
         XCTAssertEqual(["prog_unity", "prog_threejs", "prog_blender"], group(.GAMES))
         XCTAssertEqual(["prog_basics", "prog_ai_coding"], group(.GENERAL))
+        XCTAssertEqual(aiJobKeys, group(.AI_JOBS))
         for topic in Catalog.all {
             XCTAssertEqual(topic.category == .PROGRAMMING, !topic.groups.isEmpty, topic.key)
         }
@@ -139,12 +143,68 @@ final class QuestionTopicCatalogTests: XCTestCase {
         XCTAssertEqual("Programming basics & interviews", Catalog.find("prog_basics")!.labelFor("en"))
         XCTAssertEqual("יסודות תכנות וראיונות", Catalog.find("prog_basics")!.labelFor("he"))
         XCTAssertEqual("C#", Catalog.find("prog_csharp")!.labelFor("he"))
+        XCTAssertEqual("New AI fields", ProgrammingGroup.AI_JOBS.labelFor("en"))
+        XCTAssertEqual("תחומי בינה מלאכותית חדשים", ProgrammingGroup.AI_JOBS.labelFor("he"))
+        XCTAssertEqual(
+            ["AI orchestration", "AI control and evals", "Token economics", "Physical AI", "Agent loops",
+             "GTM engineering", "Forward deployed engineering"],
+            aiJobKeys.map { Catalog.find($0)!.labelFor("en") }
+        )
+        XCTAssertEqual(
+            ["תזמור סוכני AI", "בקרה והערכה של AI", "כלכלת טוקנים", "בינה מלאכותית פיזית",
+             "לולאות סוכנים (Loop)", "הנדסת GTM", "הנדסת FDE"],
+            aiJobKeys.map { Catalog.find($0)!.labelFor("he") }
+        )
         XCTAssertEqual("פרדוקסים של מחשבה", Catalog.find("sci_thought_paradoxes")!.labelFor("he"))
         for topic in Catalog.all {
             // Kotlin `Regex("[֐-׿]").containsMatchIn(...)`.
             XCTAssertFalse(topic.labelFor("en").unicodeScalars.contains { (0x0590...0x05FF).contains($0.value) }, topic.key)
             XCTAssertFalse(topic.labelFor("he").kotlinIsBlank, topic.key)
         }
+    }
+
+    /**
+     * Owner, 2026-12-05: the new AI fields, each a Programming topic of its own under its own heading, after
+     * "AI coding tools".
+     */
+    func testEachNewAiJobIsItsOwnProgrammingTopicUnderItsOwnHeading() {
+        let jobs = aiJobKeys.map { Catalog.find($0)! }   // Kotlin `topics(*aiJobKeys.toTypedArray())`
+        let programming = QuestionCategory.PROGRAMMING
+        XCTAssertEqual(ProgrammingGroup.AI_JOBS, ProgrammingGroup.allCases.last)
+        XCTAssertEqual(
+            Catalog.all.firstIndex(of: Catalog.find("prog_ai_coding")!)! + 1,
+            Catalog.all.firstIndex(of: jobs.first!)!
+        )
+        for job in jobs {
+            XCTAssertEqual(programming, job.category, job.key)
+            XCTAssertEqual([ProgrammingGroup.AI_JOBS], job.groups, job.key)
+            XCTAssertEqual("question_banks/topics/\(job.key).xml", job.hebrewAsset)
+            XCTAssertEqual("question_banks/en/topics/\(job.key).xml", job.englishAsset)
+            XCTAssertEqual(job.key, job.difficultyKey, job.key)
+            // My progress finds each role from its question ids (no key is the start of another).
+            XCTAssertEqual(job.key, ProgressTopics.topicOf("\(job.key)_007", programming)?.key, job.key)
+        }
+        XCTAssertEqual("prog_ai_coding", ProgressTopics.topicOf("prog_ai_coding_007", programming)?.key)
+        // Players who chose every topic, or the whole of Programming, get them; a saved list of single topics does not.
+        let everyOld = Catalog.savedSelection(keysBeforeAllSetting, nil, nil)
+        XCTAssertTrue(aiJobKeys.allSatisfy { everyOld.contains($0) })
+        let everyTopic = Catalog.savedSelection(["prog_java"], nil, true)
+        XCTAssertTrue(aiJobKeys.allSatisfy { everyTopic.contains($0) })
+        let wholeProgramming = Catalog.savedSelection(nil, ["PROGRAMMING"], nil)
+        XCTAssertTrue(aiJobKeys.allSatisfy { wholeProgramming.contains($0) })
+        let single = Catalog.savedSelection(["prog_ai_coding"], nil, false)
+        XCTAssertTrue(single.elements.allSatisfy { !aiJobKeys.contains($0) })
+        // Online rooms carry them as topic keys under the Programming subject.
+        let room = Catalog.selectionOf(["prog_aijob_fde", "prog_aijob_guardian"], ["PROGRAMMING"])
+        XCTAssertEqual(keys("prog_aijob_guardian", "prog_aijob_fde"), room.keys)
+        XCTAssertEqual(Set([programming]), Set(room.categories.elements))
+        // Chosen alone, the home button names the roles.
+        let finishedKeys = finished
+        let available = Catalog.all.filter { finishedKeys.contains($0.key) }
+        XCTAssertEqual(
+            ["Agent loops", "GTM engineering"],
+            Catalog.summaryNames(keys("prog_aijob_gtm_engineer", "prog_aijob_loop_engineer"), available, "en")
+        )
     }
 
     func testFirstRunAfterTheUpdateTurnsSavedSubjectsIntoTheirTopics() {

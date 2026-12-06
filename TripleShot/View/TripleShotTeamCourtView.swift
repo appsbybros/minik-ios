@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 111205e), PART 1: Kotlin lines 1-4499 at 111205e (1-4454 at b0a04a9,
+// Port of view/TripleShotTeamCourtView.kt (Android 35474fa), PART 1: Kotlin lines 1-4505 at 35474fa (1-4499 at 111205e, 1-4454 at b0a04a9,
 // 1-4389 at 6b21d6b, 1-4266 at fea74ed, 1-4007 at 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
 // Kotlin class (including the ones Kotlin declares after line 3939: lastSpeedLogAt L4907, leagueLabelColors L5336
 // and the premium* presentation timers and swishPlayedFor L5373-5375), the initialiser, every override of the whole
@@ -11,6 +11,13 @@ import Foundation
 // giveBall, the loose ball and rebound physics, updateCamera, transform, dp) is an extension.
 // The `L...` line numbers in the comments and MARKs below are the Kotlin line numbers of the earlier port (8cbb29e);
 // the code is the 69f01a4 code.
+// Ported up to Android 35474fa (from 111205e): a blocker faces the shooter (or the ball in the air) from take-off to
+// landing (Actor.blockFacing, game/BlockFacing; part 2 beginBlockJump and refreshLiveFacing, 521cb6c) at the jump-shot
+// block, the alley-oop block, the person's block of a pass in the air and of a shooter on the way up (and part 2's pump
+// fake), and another tap while the person's blocker is in the air no longer turns him (stopControlledMovement); a long
+// press waits during the pressed teammate's own set screen too (commandScreen, TeamOffBallRules.askedScreenWaits,
+// bb21382); yieldScreen also drops a screen whose ball handler passed (part 2 updateOffBallOffense,
+// TeamOffBallRules.keepsScreenTarget, f081296).
 // Ported up to Android 111205e (from b0a04a9), the team movement work of 2026-12-04 (game/TeamOffBallRules,
 // game/TeamSpacing; part 2 has the spacing, the screen run and the off-ball decision): a268ead one screen at a time
 // per team: Actor.screenStartedAt / screenOverAt (saved and restored with the game), cleared with every new
@@ -415,6 +422,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         var recentMaxMps: Float
         /** The bounce rhythm, matched to this player's running speed (game/DribbleClock). */
         let dribbleClock: DribbleClock
+        /** The view a block jump took off with, kept until the landing (game/BlockFacing). */
+        let blockFacing: BlockFacing.Lock
 
         /// Kotlin primary constructor with its defaults; `targetX`/`targetY` default to `x`/`y` (nil = default).
         init(
@@ -472,7 +481,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             trail: MoveTrail = MoveTrail(),
             dunkFrameIndex: Int = -1,
             recentMaxMps: Float = 0,
-            dribbleClock: DribbleClock = DribbleClock()
+            dribbleClock: DribbleClock = DribbleClock(),
+            blockFacing: BlockFacing.Lock = BlockFacing.Lock()
         ) {
             self.id = id
             self.team = team
@@ -532,6 +542,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             self.dunkFrameIndex = dunkFrameIndex
             self.recentMaxMps = recentMaxMps
             self.dribbleClock = dribbleClock
+            self.blockFacing = blockFacing
         }
 
         static func == (lhs: Actor, rhs: Actor) -> Bool {
@@ -2907,8 +2918,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         let goes = blocker != nil && random.nextFloat() < bestUp
         jumpShotBlockers[ObjectIdentifier(m)] = (shot: m, id: goes && blocker != nil ? blocker!.id : "")
         if goes, let blocker = blocker {
-            blocker.facing = facingTowardActor(actor: blocker, target: shooter)
-            beginDefensiveJump(actor: blocker, motion: TripleShotPlayerRenderer.Motion.BLOCK)
+            beginBlockJump(actor: blocker, targetX: shooter.x, targetY: shooter.y)
         }
         ALog.i("TRIPLE_BLOCK", "jumpShot shooter=\(shooter.characterId) finish=\(m.plan.finish.name) " +
             "defender=\(blocker?.characterId ?? "-") gapM=\(blocker.map { fmt2(value: floorDistance(a: shooter, b: $0)) } ?? "-") " +
@@ -3333,7 +3343,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 } == true
                 if blocked, let defender = defender {
                     m.released = true
-                    beginDefensiveJump(actor: defender, motion: TripleShotPlayerRenderer.Motion.BLOCK)
+                    beginBlockJump(actor: defender, targetX: catcher.x, targetY: catcher.y)
                     let hoop = attackingHoop(team: catcher.team)
                     ALog.i("TRIPLE_ALLEY", "blocked by=\(defender.id)")
                     startLooseBallSource(sourceX: hoop.footX, sourceY: hoop.footY + towardCenterSign(hoop: hoop) * 40,
@@ -4269,9 +4279,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     func commandScreen(screener: Actor, ballHandler: Actor) {
         if screener.team != ballHandler.team || screener.id == ballHandler.id { return }
         let now = gameTime()
-        // One screen at a time (TeamOffBallRules): while a teammate's screen is set and not over, the person is told to
-        // ask again in a moment. A computer teammate still on his way gives way to the one the person asked for.
-        if mateScreens(actor: screener).contains(where: { now < $0.overAt }) {
+        // One screen at a time (TeamOffBallRules.askedScreenWaits): while a screen is set and not over - a teammate's or
+        // the pressed teammate's own - the person is told to ask again in a moment. A computer teammate still on his
+        // way gives way to the one the person asked for.
+        if TeamOffBallRules.askedScreenWaits(own: mateScreen(a: screener), mates: mateScreens(actor: screener), now: now) {
             requestedPracticeScreens.remove(screener.id)
             listener?.onStatus(message: context.getString(R.string.minik_swish_team_screen_wait), team: screener.team)
             return
@@ -4301,7 +4312,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         actor.screenPlantedAt = 0
     }
 
-    /** A second screener on the way stops and makes another off-ball move (his next decision cannot screen). */
+    /**
+     * A screener on the way stops and makes another off-ball move: a second screener (his next decision cannot screen
+     * while the other one is busy), or one whose ball handler has passed (he may screen for the new one).
+     */
     func yieldScreen(actor: Actor, reason: String) {
         ALog.i("TRIPLE_OFFBALL", "screen yield actor=\(actor.id) team=\(actor.team.name) reason=\(reason)")
         actor.screenTargetId = nil
@@ -4401,8 +4415,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             let d = khypot(ground.x - premiumFlightBall.x, ground.z - premiumFlightBall.z)
             let p = viewPoint(actor: defender)
             defender.lastStealAttempt = gameTime()
-            defender.facing = facingTowardPoint(actor: defender, targetX: ballSourceX, targetY: ballSourceY)
-            beginDefensiveJump(actor: defender, motion: TripleShotPlayerRenderer.Motion.BLOCK)
+            beginBlockJump(actor: defender, targetX: ballSourceX, targetY: ballSourceY)
             if d < 1.65 && premiumFlightBall.y < 3.8 {
                 cancelBallAnimator()
                 ballInFlight = false
@@ -4422,8 +4435,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         if let shooting = handler.shot, !shooting.released {
             // A shooter on the way up can only be blocked, never stripped.
             defender.lastStealAttempt = gameTime()
-            defender.facing = facingTowardActor(actor: defender, target: handler)
-            beginDefensiveJump(actor: defender, motion: TripleShotPlayerRenderer.Motion.BLOCK)
+            beginBlockJump(actor: defender, targetX: handler.x, targetY: handler.y)
             if floorDistance(a: defender, b: handler) <= 1.3 {
                 // The defender's highest hand against where the shooter lets the ball go, and his Blocking (BlockRules).
                 let atRim = shooting.plan.finish == TeamShotPlanner.Finish.LAYUP || shooting.plan.finish == TeamShotPlanner.Finish.DUNK
@@ -4739,6 +4751,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     func stopControlledMovement() {
         guard let actor = actors.first(where: { $0.id == activeHumanActorId }) else { return }
         if actor.shot != nil { return }
+        // Another tap while the person's blocker is in the air no longer turns him and ends the block picture before he
+        // lands (game/BlockFacing; seen 2026-12-05: Buddy's side block became the standing picture mid-jump).
+        if actor.motion == TripleShotPlayerRenderer.Motion.BLOCK && gameTime() < actor.jumpUntil { return }
         actor.vx = 0
         actor.vy = 0
         actor.facing = basketballFacing(actor: actor, moveDx: 0, moveDy: 0)

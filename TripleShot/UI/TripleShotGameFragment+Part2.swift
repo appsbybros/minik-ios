@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of ui/TripleShotGameFragment.kt (Android 111205e), lines 1978-4286 (1974-4281 at b0a04a9, 1960-4171 at 6b21d6b,
-// 1960-4170 at fea74ed, 1953-4142 at 2ba5512 / 8720cf8): part 2 of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
+// Port of ui/TripleShotGameFragment.kt (Android 35474fa), lines 1985-4316 (1978-4286 at 111205e, 1974-4281 at b0a04a9,
+// 1960-4171 at 6b21d6b, 1960-4170 at fea74ed, 1953-4142 at 2ba5512 / 8720cf8): part 2 of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
 // order kept. 6b21d6b (cbbbcf9): every player's and bot's name put into a sentence or a score line is isolated
 // (model/PlayerNameText): `currentBotDisplayName`, the bot's live name, the result lines, the Live HORSE turn line,
 // the live ranking and the opponents' score lines.
@@ -11,13 +11,20 @@ import Foundation
 // 111205e (9b10934): the bot match's name-and-score cell (`updateHud`) is ui/ScoreCell: the name (isolated by
 // model/ScoreCellText, no longer here) and the score share a line only when both fit the cell at HUD_TEXT_SP,
 // otherwise the score gets a line of its own, so a long name never has the score among its words.
+// 35474fa (7706cc6, d1b80ca, d1323d4): the computer player's result says what its turn earned and why
+// (game/BotTurnMessage: scored, still scored for the basket only after a wrong answer, missed with the answer's points,
+// missed with none), with the turn's points ("1 point" by model/CountText) and the "correct answer is highlighted" line;
+// the bot's turn now starts from the tap on the person's result (part 1, game/TurnResultFlow), so the companion's
+// 260 ms bot response delay is gone. The person's result line isolates its answer, shot and points parts
+// (model/ResultLineText), so Hebrew reads them right to left in order. Debug builds log the bot's turn (TRIPLE_MSG
+// botTurn, ALog.i under `#if DEBUG`).
 //
-// - Only methods, the nested `TutorialStep` enum (Kotlin L62-68) and `LiveTurnEvent` enum (L75-87), the nested
-//   `TutorialFit` class (L2898 at 111205e, assigned to this part) and the companion object live here. Every stored property of
+// - Only methods, the nested `TutorialStep` enum (Kotlin L66-72) and `LiveTurnEvent` enum (L79-91), the nested
+//   `TutorialFit` class (L2929 at 35474fa, assigned to this part) and the companion object live here. Every stored property of
 //   the Kotlin class is declared by part 1 (TripleShotGameFragment.swift).
 //   Kotlin `private` members are internal (split class). Companion constants are `static let` members, read as
 //   `TripleShotGameFragment.NAME` from instance code.
-// - `override fun onDestroyView()` (Kotlin L4026) is `onDestroyView_impl()`; part 1 declares the forwarding
+// - `override fun onDestroyView()` (Kotlin L4166 at 35474fa) is `onDestroyView_impl()`; part 1 declares the forwarding
 //   `override` stub (DESIGN 2.10).
 // - Argument labels are the Kotlin parameter names (DESIGN 2.1).
 // - Closures kept by views, the Handler, the court, the bot or Firebase capture `self` weakly (Android's GC
@@ -709,6 +716,7 @@ extension TripleShotGameFragment {
                 // The answer review opens over the basket: it waits until the net has finished moving.
                 self.afterNetSettles(made: shotResult.outcome.made) { [weak self] in
                     guard let self else { return }
+                    let botScoreBefore = bot.snapshot().score
                     bot.recordShot(
                         turn: turn,
                         made: shotResult.outcome.made
@@ -751,17 +759,41 @@ extension TripleShotGameFragment {
                             correctAnswer
                         )
                     }
-                    let shotLine: String
-                    if shotResult.outcome.made {
-                        shotLine = self.getString(R.string.minik_swish_feedback_named_bot_made, botName)
+                    // What this turn earned and why (BotTurnMessage, owner 2026-12-05): "answered incorrectly" and
+                    // then "scored" read as a contradiction, though a basket after a wrong answer counts for the
+                    // person too, for the basket only.
+                    let turnPoints = botState.score - botScoreBefore
+                    let pointsText: String
+                    if CountText.form(turnPoints) == CountText.Form.ONE {
+                        pointsText = self.getString(R.string.minik_swish_feedback_bot_points_one)
                     } else {
-                        shotLine = self.getString(R.string.minik_swish_feedback_named_bot_missed, botName)
+                        pointsText = self.getString(R.string.minik_swish_feedback_bot_points, turnPoints)
                     }
+                    let shotLine: String
+                    switch BotTurnMessage.shotLine(turn.answerQualityPercent, shotResult.outcome.made) {
+                    case BotTurnMessage.ShotLine.MADE:
+                        shotLine = self.getString(R.string.minik_swish_feedback_named_bot_scored, botName, pointsText)
+                    case BotTurnMessage.ShotLine.MADE_AFTER_WRONG_ANSWER:
+                        shotLine = self.getString(R.string.minik_swish_feedback_named_bot_scored_wrong_answer, botName, pointsText)
+                    case BotTurnMessage.ShotLine.MISSED_ANSWER_POINTS:
+                        shotLine = self.getString(R.string.minik_swish_feedback_named_bot_missed_answer_points, botName, pointsText)
+                    case BotTurnMessage.ShotLine.MISSED_NO_POINTS:
+                        shotLine = self.getString(R.string.minik_swish_feedback_named_bot_missed_no_points, botName)
+                    }
+                    let highlightLine = self.getString(R.string.minik_swish_feedback_correct_highlighted)
 
                     self.feedbackText.visibility = AView.VISIBLE
                     self.feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
                     self.feedbackText.text =
-                        "\(answerLine)\n\(shotLine)\n\n\(self.tapToContinueHint())"
+                        "\(answerLine)\n\(shotLine)\n\(highlightLine)\n\n\(self.tapToContinueHint())"
+                    // QA: which turn the computer player's message describes, and what the turn really scored.
+                    #if DEBUG
+                    ALog.i(
+                        "TRIPLE_MSG",
+                        "botTurn quality=\(turn.answerQualityPercent) made=\(shotResult.outcome.made) kind=\(shotResult.kind) " +
+                            "points=\(turnPoints) total=\(botState.score) text=\(answerLine) | \(shotLine)"
+                    )
+                    #endif
 
                     self.waitForTapToContinue { [weak self] in
                         guard let self else { return }
@@ -955,7 +987,8 @@ extension TripleShotGameFragment {
         }
 
         let pointsPart = getString(R.string.minik_swish_feedback_points, points)
-        return "\(answerPart)   \(shotPart)   \(pointsPart)\n\(q.explanation)\n\n\(tapToContinueHint())"
+        // Each part isolated, so in Hebrew they read right to left in order and "\u{1F9E0} x2" stays together (ResultLineText).
+        return "\(ResultLineText.line(answerPart, shotPart, pointsPart))\n\(q.explanation)\n\n\(tapToContinueHint())"
     }
 
     func publishLiveShotGesture(
@@ -2376,7 +2409,6 @@ extension TripleShotGameFragment {
     static let UI_FADE_SHOT_MS: Int64 = 110
     static let UI_FADE_IN_MS: Int64 = 170
 
-    static let BOT_RESPONSE_DELAY_MS: Int64 = 260
     static let HORSE_BOT_THINK_DELAY_MS: Int64 = 620
     static let QUESTION_CARD_WIDTH_PERCENT: Float = 0.90
     /** Question card width on a wide screen while the tutorial panel stands beside it. */

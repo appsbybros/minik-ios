@@ -3,7 +3,7 @@ import Metal
 import QuartzCore
 import simd
 
-// Port of view/TripleShotPremiumRenderer.kt (Android b0a04a9), statement by statement (spec 06 sections 3.4,
+// Port of view/TripleShotPremiumRenderer.kt (Android 35474fa), statement by statement (spec 06 sections 3.4,
 // 4.1-4.10, 4.13, 7, 8 and 9.3). The GLSurfaceView.Renderer becomes a Metal renderer driven from the main thread:
 // TripleShotGpuWorldView calls `onSurfaceCreated` / `onSurfaceChanged` / `onDrawFrame` from AChoreographer's
 // post-traversal phase (after the court views submitted this vsync's snapshot), so everything that was @Volatile or
@@ -56,6 +56,9 @@ import simd
 // b0a04a9: a flipped picture is drawn about its mirrored anchor so the feet stay on the player's spot (drawnAnchorX,
 // ac2206a); a winged player is tapped on the body (actorBounds uses BasketballSpreadWings.bodyBox01, ac2206a); the
 // camera's eye is readable (cameraEye, 5964af7); a ball fades with its `alpha` (game/ShotAftermath, 6aeefb4).
+// 35474fa (521cb6c): `socket(actor, inFront, blockDecision)` gives the point a 1-on-1 block is decided at: `sprite` then
+// uses the old block picture (view/BasketballBlockArt.decidedBy), whose region is its own size
+// (BasketballBlockArt.oldRegion, it is not in the atlas).
 
 /** Consumes immutable presentation state. Never advances physics, possession, AI or scores. */
 final class TripleShotPremiumRenderer {
@@ -231,7 +234,7 @@ final class TripleShotPremiumRenderer {
         return CourtPoint(x: near[0] + (far[0] - near[0]) * t, y: 0, z: near[2] + (far[2] - near[2]) * t)
     }
 
-    private func sprite(actor: TripleShotWorldActor) -> Sprite? {
+    private func sprite(actor: TripleShotWorldActor, blockDecision: Bool = false) -> Sprite? {
         let key = "actor:\(actor.state.characterId ?? "bob")"
         guard let regions = spriteRegions[key] else { return nil }
         let resolvedFrame = selector.worldFrame(state: actor.state)
@@ -244,13 +247,20 @@ final class TripleShotPremiumRenderer {
                               drawnLeft: false, unflipped: false)
             }
         }
-        let set = resolved.first, picture = resolved.second
+        let set = resolved.first, shown = resolved.second
+        // A 1-on-1 block is decided at the old block picture's point, as before the pictures with one hand higher
+        // (view/BasketballBlockArt.decidedBy, lead 2026-12-05); that picture is not in the atlas, only its size is needed.
+        let old: CharacterSpriteFrame? = blockDecision ? BasketballBlockArt.decidedBy(frame: shown) : nil
+        let picture = old ?? shown
+        func regionOf(_ resId: ADrawableRes) -> TripleShotSpriteRegion? {
+            return regions[resId] ?? (old != nil ? BasketballBlockArt.oldRegion(resId: resId) : nil)
+        }
         // Characters with writing (view/BasketballLeftArt): a mirrored picture is drawn from its own left-side file.
         let leftSide: CharacterSpriteFrame? = BasketballLeftArt.instead(
             frame: picture, flipped: actor.state.mirrorX != TripleShotHandSockets.drawnFacingLeft(resId: picture.resId)
-        ).flatMap { regions[$0.resId] != nil ? $0 : nil }
+        ).flatMap { regionOf($0.resId) != nil ? $0 : nil }
         let frame = leftSide ?? picture
-        guard let region = regions[frame.resId] else { return nil }
+        guard let region = regionOf(frame.resId) else { return nil }
         // Owner 2026-12-02: every player a little bigger next to the ball (game/PlayerSize).
         let h: Float = PlayerSize.pictureHeightM(heightDp: frame.targetHeightDp
             ?? (region.sourceHeight.toFloat() / set.referenceHeightPx * set.referenceHeightDp)) * bodyScale
@@ -259,8 +269,9 @@ final class TripleShotPremiumRenderer {
                       drawnLeft: leftSide != nil || TripleShotHandSockets.drawnFacingLeft(resId: frame.resId),
                       unflipped: leftSide == nil && BasketballLeftArt.keepUnflipped(state: actor.state))
     }
-    func socket(actor: TripleShotWorldActor, inFront: Bool = true) -> CourtPoint {
-        let s = sprite(actor: actor)
+    /** [blockDecision]: where a 1-on-1 block is decided, the old block picture's ball point ([sprite]); else where the ball is drawn. */
+    func socket(actor: TripleShotWorldActor, inFront: Bool = true, blockDecision: Bool = false) -> CourtPoint {
+        let s = sprite(actor: actor, blockDecision: blockDecision)
         let state = actor.state
         let bodyScale: Float = PlayerSize.characterScale(characterId: state.characterId)
         var x: Float

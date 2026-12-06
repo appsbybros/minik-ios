@@ -17,6 +17,10 @@ import XCTest
 //   onViewCreated, the mode / character taps and their styles (TripleShotLiveSetupFragment 155-253), the persisted
 //   character, and Back without a room (leaveSetup -> popBackStack), on AndroidKit's fake main thread.
 // - System bars (Android b0a04a9, ui/SystemBarRoom; spec 25 §8.4): the insets added to the XML padding / margins.
+// - Android 35474fa (d1323d4 / fee4748): the stats line keeps the name and the height together (NoBreakText), each
+//   card shows the character's own picture, whole (`characterPicture`, FIT_CENTER; the live_character_* placeholder
+//   portraits and `placeholderDrawable` are gone, see LiveSetupCharacterPictureTests), a one-point leaderboard row
+//   says "pt", and a one-topic rules summary has its own text (CountTextTests).
 
 /// An activity whose content view is one FrameLayout with id "container" (TripleShotDemoActivity's layout shape).
 private final class LiveTestActivity: AActivity {
@@ -92,35 +96,21 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(fragment.overall(profile: TripleShotCharacterRoster.find(id: "bob")!), 59)
     }
 
-    /// renderSelectedCharacterInfo's text for `profile` (Android 6b21d6b: `%1$s · %6$s · Inside %2$d · ...`).
+    /// renderSelectedCharacterInfo's text for `profile` (Android 6b21d6b: `%1$s · %6$s · Inside %2$d · ...`; 35474fa:
+    /// the name and the height with no-break spaces, NoBreakText).
     private func statsLine(_ profile: TripleShotCharacterProfile) -> String {
         return AFormat.format(
             ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
-            [PlayerNameText.isolate(name: profile.displayName), profile.ratings.inside, profile.ratings.midRange,
-             profile.ratings.threePoint, profile.ratings.speed,
-             CharacterHeightText.label(context: AApplication.shared, heightM: profile.ratings.heightM)])
+            [PlayerNameText.isolate(name: NoBreakText.keepTogether(text: profile.displayName)), profile.ratings.inside,
+             profile.ratings.midRange, profile.ratings.threePoint, profile.ratings.speed,
+             NoBreakText.keepTogether(text: CharacterHeightText.label(context: AApplication.shared, heightM: profile.ratings.heightM))])
     }
 
-    func testPlaceholderDrawablesFollowTheKotlinWhen() {
-        let fragment = TripleShotLiveSetupFragment()
-        let expected: [(String, ADrawableRes)] = [
-            ("woman_dark", R.drawable.live_character_maya),
-            ("rooza", R.drawable.live_character_rooza),
-            ("nova", R.drawable.live_character_nova),
-            ("unicorn_32", R.drawable.live_character_unicorn32),
-            ("coach_67", R.drawable.live_character_coach67),
-            ("zephyr", R.drawable.live_character_zephyr),
-            ("kyra", R.drawable.live_character_kyra),
-            // `else` branch: the original Kyra, FLARE and BOB show Maya's placeholder (spec 19 §4.6.3).
-            ("kyra_original", R.drawable.live_character_maya),
-            ("flare", R.drawable.live_character_maya),
-            ("ace_23", R.drawable.live_character_ace23),
-            ("buddy_23", R.drawable.live_character_buddy23),
-            ("bob", R.drawable.live_character_maya),
-            ("", R.drawable.live_character_maya),
-        ]
-        for (id, drawable) in expected {
-            XCTAssertEqual(fragment.placeholderDrawable(characterId: id), drawable, id)
+    /// Android 35474fa (d1323d4): the card picture is the character's preview, the one the other character lists show.
+    func testCardPicturesAreTheCharacterPreviews() {
+        for id in TripleShotCharacterRoster.humanSelectable().map({ $0.id }) + ["bob"] {
+            XCTAssertEqual(TripleShotLiveSetupFragment.characterPicture(characterId: id),
+                           TripleShotCharacterVisualCatalog.previewResId(characterId: id), id)
         }
     }
 
@@ -318,7 +308,8 @@ final class LiveTests: XCTestCase {
                 XCTAssertEqual(params?.height, liveDp(154), profile.id)
                 XCTAssertEqual(params?.marginEnd, liveDp(9), profile.id)
 
-                // content: image 82 x 82 centre-crop, name (fake bold 12.5 sp), "OVR n" / "Coming soon".
+                // content: image 82 x 82, the whole figure (35474fa: FIT_CENTER), name (fake bold 12.5 sp), "OVR n" /
+                // "Coming soon".
                 guard let content = card.getChildAt(0) as? ALinearLayout, content.childCount == 3 else {
                     XCTFail("card \(index) content")
                     continue
@@ -326,7 +317,8 @@ final class LiveTests: XCTestCase {
                 XCTAssertEqual(content.orientation, ALinearLayout.VERTICAL)
                 XCTAssertEqual(content.paddingTop, liveDp(7))
                 let image = content.getChildAt(0) as? AImageView
-                XCTAssertEqual(image?.scaleType, AImageView.ScaleType.CENTER_CROP)
+                XCTAssertEqual(image?.scaleType, AImageView.ScaleType.FIT_CENTER)
+                XCTAssertEqual(image?.contentDescription, profile.displayName, profile.id)
                 XCTAssertEqual(image?.layoutParams?.width, liveDp(82))
                 let name = content.getChildAt(1) as? ATextView
                 XCTAssertEqual(name?.text, profile.displayName)
@@ -454,11 +446,15 @@ final class LiveTests: XCTestCase {
     }
 
     func testLeaderboardRowsUseTheKotlinTemplates() {
-        withDeviceLanguage("he") { leaderboardRows(player: "\u{05E9}\u{05D7}\u{05E7}\u{05DF}", points: "\u{05E0}\u{05E7}\u{05F3}") }
-        withDeviceLanguage("en") { leaderboardRows(player: "Player", points: "pts") }
+        withDeviceLanguage("he") {
+            leaderboardRows(player: "\u{05E9}\u{05D7}\u{05E7}\u{05DF}", points: "\u{05E0}\u{05E7}\u{05F3}",
+                            onePoint: "\u{05E0}\u{05E7}\u{05F3}")
+        }
+        // Android 35474fa (fee4748): exactly one point is "1 pt" in English (model/CountText).
+        withDeviceLanguage("en") { leaderboardRows(player: "Player", points: "pts", onePoint: "pt") }
     }
 
-    private func leaderboardRows(player: String, points: String) {
+    private func leaderboardRows(player: String, points: String, onePoint: String) {
         let adapter = TripleShotLeaderboardAdapter()
         XCTAssertTrue(ALayoutInflater.isRegistered(R.layout.item_triple_shot_leaderboard))
         let parent = AFrameLayout()
@@ -491,6 +487,15 @@ final class LiveTests: XCTestCase {
         adapter.submit(newItems: [first, second], mode: TripleShotLeaderboardAdapter.SortMode.SHOOTING_STREAK)
         adapter.onBindViewHolder(holder, 1)
         XCTAssertEqual(holder.stats.text, "\u{1F3C0} 12\n7 \(points)")
+
+        var third = LeaderboardEntry()
+        third.name = "Kyra"
+        third.bestScore = 1
+        third.bestShootingStreak = 1
+        third.bestKnowledgeStreak = 0
+        adapter.submit(newItems: [third], mode: TripleShotLeaderboardAdapter.SortMode.SCORE)
+        adapter.onBindViewHolder(holder, 0)
+        XCTAssertEqual(holder.stats.text, "1 \(onePoint)\n\u{1F3C0} 1  \u{2022}  \u{1F9E0} 0")
     }
 
     func testLeaderboardItemLayoutHasTheXmlTree() {

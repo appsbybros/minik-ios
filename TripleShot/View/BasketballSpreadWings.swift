@@ -1,7 +1,8 @@
 import Foundation
 
-// Port of view/BasketballSpreadWings.kt (Android b0a04a9, new in c5ff414; ac2206a: the body tap box), statement by
-// statement. Kotlin `object BasketballSpreadWings` -> an enum with static members. Drawable ids are their Android
+// Port of view/BasketballSpreadWings.kt (Android 35474fa, new in c5ff414; ac2206a: the body tap box; 270341b: the body
+// boxes of Gaya's block pictures with one hand higher and `wings` asks BasketballBlockArt.spreadWings for them; 521cb6c:
+// `spreadOf`), statement by statement. Kotlin `object BasketballSpreadWings` -> an enum with static members. Drawable ids are their Android
 // resource names (R.drawable.x is a String); `FloatArray` is `[Float]` and `RectF` is ARectF, with the same Float
 // literals in the same order. The two `by lazy` maps are static lets built once and are named `spreadTable` and
 // `bodyTable` here (a stored property and a method may not share the name `spread` in Swift); the three private
@@ -102,6 +103,9 @@ enum BasketballSpreadWings {
         d[R.drawable.basket_kyra_wings_block_back] = ARectF(0.3472, 0.007, 0.6441, 0.9953)
         d[R.drawable.basket_kyra_wings_block_front] = ARectF(0.3706, 0.0072, 0.6512, 0.9952)
         d[R.drawable.basket_kyra_wings_block_side] = ARectF(0.5393, 0.0057, 1, 0.9943)
+        d[R.drawable.basket_kyra_wings_highblock_front] = ARectF(0.3498, 0.006, 0.6681, 0.996)
+        d[R.drawable.basket_kyra_wings_highblock_back] = ARectF(0.3385, 0.0062, 0.6546, 0.9938)
+        d[R.drawable.basket_kyra_wings_highblock_side] = ARectF(0.5056, 0.0057, 0.9735, 0.9943)
         d[R.drawable.basket_kyra_wings_drel_back] = ARectF(0.3038, 0.0062, 0.6051, 0.9959)
         d[R.drawable.basket_kyra_wings_drel_front] = ARectF(0.3551, 0.0059, 0.6579, 0.9941)
         d[R.drawable.basket_kyra_wings_dset_back] = ARectF(0.359, 0.0062, 0.6316, 0.9959)
@@ -159,9 +163,13 @@ enum BasketballSpreadWings {
         return done
     }
 
+    // Gaya's block pictures with one hand higher (view/BasketballBlockArt) have their own spread-wing copies.
     private static func wings(frame: CharacterSpriteFrame) -> CharacterSpriteFrame {
-        return spreadTable[frame.resId] ?? frame
+        return spreadTable[frame.resId] ?? BasketballBlockArt.spreadWings(resId: frame.resId) ?? frame
     }
+
+    /** [frame] with its wings spread (the frame itself when it has no such copy). */
+    static func spreadOf(frame: CharacterSpriteFrame) -> CharacterSpriteFrame { return wings(frame: frame) }
 
     private static func wings(shot: CharacterShotSprites) -> CharacterShotSprites {
         // Kotlin `shot.copy(set = wings(shot.set), release = shot.release?.let { wings(it) })`.
@@ -208,6 +216,7 @@ enum BasketballSpreadWings {
 
     // Kotlin positional call forms.
     static func bodyBox01(_ resId: ADrawableRes) -> ARectF? { return bodyBox01(resId: resId) }
+    static func spreadOf(_ frame: CharacterSpriteFrame) -> CharacterSpriteFrame { return spreadOf(frame: frame) }
     static func apply(_ characterId: String, _ set: CharacterSpriteSet?) -> CharacterSpriteSet? {
         return apply(characterId: characterId, set: set)
     }

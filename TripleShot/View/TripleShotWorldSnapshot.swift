@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame b0a04a9; a3f8ec2 added teamSourceX / teamSourceY, the
+// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame 35474fa; 65d8661 added TripleShotWorldMarker.answerLetter (the
+// answer letters drawn bigger and outlined, game/AnswerLetterLook); a3f8ec2 added teamSourceX / teamSourceY, the
 // inverse of `team`, for the rebound physics; 33e7e87 replaced `netSway` with `nets`, each basket's NetReaction pose;
 // 6aeefb4 / bc12c16 added the ball's `alpha` (game/ShotAftermath); f7aaf84 added `framed` / `framedTop` /
 // `framedBottom`, the answer spots the camera keeps on screen (game/FrameFit)), statement by statement.
@@ -107,15 +108,18 @@ struct TripleShotWorldBall {
     }
 }
 
+/** [answerLetter]: a shooting game's answer letter (A-D / א-ד), drawn bigger and outlined (game/AnswerLetterLook). */
 struct TripleShotWorldMarker {
     var position: CourtPoint
     var text: String
     var selected: Bool
+    var answerLetter: Bool
 
-    init(position: CourtPoint, text: String, selected: Bool) {
+    init(position: CourtPoint, text: String, selected: Bool, answerLetter: Bool = false) {
         self.position = position
         self.text = text
         self.selected = selected
+        self.answerLetter = answerLetter
     }
 }
 

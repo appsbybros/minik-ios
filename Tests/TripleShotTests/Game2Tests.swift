@@ -11,6 +11,9 @@ import XCTest
 // - "Attached" fragments get a bare host activity (`mHost` / `mAdded`), which is all `isAdded`, `resources` and
 //   `getString` need. The device language of the inline he/en pairs is `AConfiguration.current`, the string table
 //   is `AResources.languageOverride`; both are restored after each test.
+// - Android 35474fa: the 260 ms bot response delay constant is gone (d1b80ca: the tap on the person's result starts the
+//   computer's turn, TurnResultFlowTests), and buildFeedback isolates each part of the result line (d1323d4,
+//   ResultLineText): "\u{2068}answer\u{2069}   \u{2068}shot\u{2069}   \u{2068}points\u{2069}".
 
 final class Game2Tests: XCTestCase {
 
@@ -156,7 +159,6 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(F.UI_FADE_AIM_MS, 170)
         XCTAssertEqual(F.UI_FADE_SHOT_MS, 110)
         XCTAssertEqual(F.UI_FADE_IN_MS, 170)
-        XCTAssertEqual(F.BOT_RESPONSE_DELAY_MS, 260)
         XCTAssertEqual(F.HORSE_BOT_THINK_DELAY_MS, 620)
         XCTAssertEqual(F.QUESTION_CARD_WIDTH_PERCENT, Float(0.90))
         XCTAssertEqual(F.WIDE_QUESTION_CARD_WIDTH_PERCENT, Float(0.56))
@@ -531,18 +533,22 @@ final class Game2Tests: XCTestCase {
         setLanguage("en")
         let fragment = makeAttachedFragment(makeConfig())
         let q = reviewQuestion()
+        // Each part is a first-strong isolate (FSI U+2068 ... PDI U+2069), the parts three spaces apart (ResultLineText).
         XCTAssertEqual(
             fragment.buildFeedback(q: q, quality: 100, shotResult: shot(.RIM_IN, made: true), points: 9, multiplier: 2),
-            "\u{2705} Correct \u{2022} \u{1F9E0} x2   \u{1F3C0} Rim and in!   +9\nWater is H2O.\n\nTap anywhere to continue"
+            "\u{2068}\u{2705} Correct \u{2022} \u{1F9E0} x2\u{2069}   \u{2068}\u{1F3C0} Rim and in!\u{2069}   \u{2068}+9\u{2069}\n" +
+                "Water is H2O.\n\nTap anywhere to continue"
         )
         XCTAssertEqual(
             fragment.buildFeedback(q: q, quality: 50, shotResult: shot(.SWISH, made: true), points: 3, multiplier: 1),
-            "\u{1F7E1} Partially correct (50%)   \u{1F3C0} SWISH!   +3\nWater is H2O.\n\nTap anywhere to continue"
+            "\u{2068}\u{1F7E1} Partially correct (50%)\u{2069}   \u{2068}\u{1F3C0} SWISH!\u{2069}   \u{2068}+3\u{2069}\n" +
+                "Water is H2O.\n\nTap anywhere to continue"
         )
         // Wrong: the first answer with the highest quality ("Water", not "Steam").
         XCTAssertEqual(
             fragment.buildFeedback(q: q, quality: 0, shotResult: shot(.INVALID_BELOW, made: false), points: 0, multiplier: 1),
-            "\u{274C} Incorrect \u{2022} Correct: Water   \u{1F3C0} No basket \u{2014} the ball entered from below   +0\n" +
+            "\u{2068}\u{274C} Incorrect \u{2022} Correct: Water\u{2069}   " +
+                "\u{2068}\u{1F3C0} No basket \u{2014} the ball entered from below\u{2069}   \u{2068}+0\u{2069}\n" +
                 "Water is H2O.\n\nTap anywhere to continue"
         )
         setLanguage("he")

@@ -1,8 +1,12 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 111205e), LINES 4500-7038 at 111205e (4455-6930 at b0a04a9,
-// 4390-6792 at 6b21d6b, 4267-6568 at fea74ed, 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by statement
-// (spec 12-team2).
+// Port of view/TripleShotTeamCourtView.kt (Android 35474fa), LINES 4506-7067 at 35474fa (4500-7038 at 111205e, 4455-6930
+// at b0a04a9, 4390-6792 at 6b21d6b, 4267-6568 at fea74ed, 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by
+// statement (spec 12-team2).
+// 35474fa (see part 1's header): beginBlockJump turns a blocker to the shooter at take-off (game/BlockFacing, 521cb6c)
+// and refreshLiveFacing keeps that view until he lands; the pump fake's defender jumps with it; updateOffBallOffense
+// drops a screen whose ball handler has passed (TeamOffBallRules.keepsScreenTarget, yieldScreen "passed", f081296),
+// so a set screen no longer sends a player without the ball on a cut.
 // 111205e (see part 1's header): 982b3c9 real-basketball spacing for both teams after each player's own move
 // (keepTeamSpacing: attackers keep TeamSpacing.GAP_M, every defender but the handler's own guard stays outside
 // TeamSpacing.HANDLER_ROOM_M) and help defenders sag toward the paint and the ball in floor metres
@@ -83,7 +87,7 @@ extension TripleShotTeamCourtView {
         let fakeRead: Float =
             (defender.profile.ratings.defense.toFloat() * 0.42 + defender.profile.ratings.agility.toFloat() * 0.32) / 100
         if random.nextFloat() < (0.52 - fakeRead * 0.22).coerceIn(0.18, 0.48) {
-            beginDefensiveJump(actor: defender, motion: TripleShotPlayerRenderer.Motion.BLOCK)
+            beginBlockJump(actor: defender, targetX: handler.x, targetY: handler.y)
             defender.screenedUntil = max(defender.screenedUntil, now + 420)
         }
         postAction(action: { [self] in
@@ -687,6 +691,14 @@ extension TripleShotTeamCourtView {
     func updateOffBallOffense(actor: Actor, handler: Actor?, now: Int64) {
         guard let handler = handler else { return }
 
+        // A screen is for the player with the ball (TeamOffBallRules.keepsScreenTarget): once he has passed, the
+        // screener drops it and decides another move on the next frame.
+        if let screenTargetId = actor.screenTargetId,
+           !TeamOffBallRules.keepsScreenTarget(targetId: screenTargetId, ballHandlerId: handler.id) {
+            requestedPracticeScreens.remove(actor.id)
+            yieldScreen(actor: actor, reason: "passed")
+            return
+        }
         // A screen decided off the ball (TeamOffBallRules) that could not be set in time is given up.
         if let p = offBallPlans[actor.id] {
             if p.move == TeamOffBallRules.Move.SCREEN && p.phase == 0 && now >= p.until && actor.screenTargetId != nil {
@@ -759,12 +771,9 @@ extension TripleShotTeamCourtView {
                                 actor.profile.ratings.agility.toFloat() * 0.18 +
                                 actor.profile.ratings.offense.toFloat() * 0.18 +
                                 actor.profile.ratings.jumping.toFloat() * 0.12) / 100
-                        if !target.hasBall {
-                            // Off-ball screen: the freed teammate cuts first, while the screener can
-                            // still roll on a later decision if the possession remains live.
-                            beginCut(actor: target, now: now)
-                            maybeStartAlleyRun(cutter: target, now: now)
-                        } else if random.nextFloat() < (0.34 + rollSkill * 0.34).coerceIn(0.36, 0.70) {
+                        // The screen is always for the ball handler (keepsScreenTarget above): there is no off-ball
+                        // screen that sends its target on a cut any more.
+                        if random.nextFloat() < (0.34 + rollSkill * 0.34).coerceIn(0.36, 0.70) {
                             postAction(action: { [self] in
                                 if possession != nil && actors.contains(actor) {
                                     beginCut(actor: actor, now: gameTime())
@@ -1890,6 +1899,21 @@ extension TripleShotTeamCourtView {
         return (raw * (0.55 + defense * 0.45) * size).coerceIn(0, 1)
     }
 
+    /**
+     * A block jump facing the shooter (or the ball in the air) at [targetX], [targetY] as the camera sees him, from take-off
+     * to landing (game/BlockFacing, lead 2026-12-05): a side picture's raised hand reaches toward him.
+     */
+    func beginBlockJump(actor: Actor, targetX: Float, targetY: Float) {
+        let (right, toward) = cameraDeltaM(dxM: TeamCourtMetres.metresX(sourceDx: targetX - actor.x),
+                                           dzM: TeamCourtMetres.metresZ(sourceDy: targetY - actor.y))
+        let view = BlockFacing.view(rightM: right, towardM: toward, current: spriteView(actor: actor))
+        actor.facing = applySpriteView(actor: actor, view: view)
+        beginDefensiveJump(actor: actor, motion: TripleShotPlayerRenderer.Motion.BLOCK)
+        actor.blockFacing.start(view: view, jumpStartedMs: actor.jumpStarted, landsAtMs: actor.jumpUntil)
+        ALog.i("TRIPLE_BLOCK", "block jump by=\(actor.id) \(actor.characterId) view=\(view.name) " +
+            "shooterRightM=\(fmt2(value: right)) towardM=\(fmt2(value: toward)) landsInMs=\(actor.jumpUntil &- actor.jumpStarted)")
+    }
+
     func beginDefensiveJump(actor: Actor, motion: TripleShotPlayerRenderer.Motion) {
         actor.motion = motion
         beginActorJump(actor: actor, contested: true)
@@ -2601,6 +2625,11 @@ extension TripleShotTeamCourtView {
             }
             if !committed {
                 actor.facing = basketballFacing(actor: actor, moveDx: actor.vx, moveDy: actor.vy)
+            }
+            // A blocker keeps the view he took off with until he lands, whatever else turned him (game/BlockFacing).
+            if actor.motion == TripleShotPlayerRenderer.Motion.BLOCK,
+               let it = actor.blockFacing.view(nowMs: now, jumpStartedMs: actor.jumpStarted) {
+                actor.facing = applySpriteView(actor: actor, view: it)
             }
             let shooting = actor.motion == TripleShotPlayerRenderer.Motion.SHOT_LOW ||
                 actor.motion == TripleShotPlayerRenderer.Motion.SHOT_MID ||

@@ -1,7 +1,8 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test app/src/test/.../game/OneScreenAtATimeTest.kt (Android 111205e, new in a268ead): the
+// Port of the Android unit test app/src/test/.../game/OneScreenAtATimeTest.kt (Android 35474fa, new in a268ead; f081296 and
+// bb21382 added aScreenerDropsHisScreenWhenThePlayerHeScreensForPasses and aScreenAskedForWaitsWhileAnyScreenOfTheTeamIsSetAndNotOver): the
 // same cases, numbers and draws. The Kotlin helper `mate(id, onTheWaySince = 0L, overAt = 0L)` keeps its defaults;
 // a Kotlin call that mixes positional and named arguments uses the fully labelled Swift form. Kotlin `Random(seed)` is
 // `KotlinRandom(seed: Int)` (bit-exact XorWow) and every draw is made in the Kotlin order (the game length, the two
@@ -59,6 +60,47 @@ final class OneScreenAtATimeTests: XCTestCase {
         XCTAssertTrue(TeamOffBallRules.keepsScreen(second, [setScreen], 2000))
         // A teammate doing something else does not matter.
         XCTAssertTrue(TeamOffBallRules.keepsScreen(second, [mate("H0")], 1000))
+    }
+
+    /** Owner 2026-12-05: a screen is for the guard of the player WITH the ball; the screener does not follow a cutter. */
+    func testAScreenerDropsHisScreenWhenThePlayerHeScreensForPasses() {
+        // H2 runs to screen for H1, who has the ball: he goes on.
+        XCTAssertTrue(TeamOffBallRules.keepsScreenTarget("H1", "H1"))
+        // H1 passes to H3 (who caught it): H2 drops the screen at once instead of following H1 to the basket.
+        XCTAssertFalse(TeamOffBallRules.keepsScreenTarget("H1", "H3"))
+        // Nobody holds the ball (a pass or a shot in the air): nobody to screen for.
+        XCTAssertFalse(TeamOffBallRules.keepsScreenTarget("H1", nil))
+
+        // After the drop H2 is on his way to nothing, so he may screen for the new ball handler H3 straight away
+        // (his own cooldown starts only at a screen he sets)...
+        let passer = mate("H1")
+        XCTAssertTrue(TeamOffBallRules.mayScreen(now: 5000, ownCooldownUntil: 0, mates: [passer]))
+        // ...and H1, now without the ball, may not while H2 is on his way to H3's guard.
+        let h2OnTheWay = mate("H2", onTheWaySince: 5000)
+        XCTAssertFalse(TeamOffBallRules.mayScreen(now: 5100, ownCooldownUntil: 0, mates: [h2OnTheWay]))
+        // A screen H2 had already set for H1 still keeps the slot until it is over: one screen at a time.
+        let setScreen = mate("H2", overAt: TeamOffBallRules.screenOverAt(4800))
+        XCTAssertFalse(TeamOffBallRules.mayScreen(now: 5000, ownCooldownUntil: 0, mates: [setScreen]))
+        XCTAssertTrue(TeamOffBallRules.mayScreen(now: TeamOffBallRules.screenOverAt(4800), ownCooldownUntil: 0, mates: [setScreen]))
+    }
+
+    /** Owner 2026-12-05: in 2x2 a long press on the teammate during his own set screen started it again. */
+    func testAScreenAskedForWaitsWhileAnyScreenOfTheTeamIsSetAndNotOver() {
+        let setAt: Int64 = 3000
+        let over = TeamOffBallRules.screenOverAt(setAt)
+        // 2x2: the pressed teammate's own set screen - he holds the guard, then steps out of the way - waits.
+        let ownSet = mate("H2", overAt: over)
+        XCTAssertTrue(TeamOffBallRules.askedScreenWaits(ownSet, [], setAt))
+        XCTAssertTrue(TeamOffBallRules.askedScreenWaits(ownSet, [], setAt + TeamOffBallRules.SCREEN_HOLD_MS))
+        XCTAssertTrue(TeamOffBallRules.askedScreenWaits(ownSet, [], over - 1))
+        XCTAssertFalse(TeamOffBallRules.askedScreenWaits(ownSet, [], over))
+        // He is still on his way (not set yet): no wait, he goes on as before.
+        XCTAssertFalse(TeamOffBallRules.askedScreenWaits(mate("H2", onTheWaySince: 2500), [], 3000))
+        // Nobody screening: no wait.
+        XCTAssertFalse(TeamOffBallRules.askedScreenWaits(mate("H2"), [], 3000))
+        // 3x3 as before: another teammate's set screen waits; another teammate only on his way does not (he gives way).
+        XCTAssertTrue(TeamOffBallRules.askedScreenWaits(mate("H2"), [mate("H3", overAt: over)], setAt + 100))
+        XCTAssertFalse(TeamOffBallRules.askedScreenWaits(mate("H2"), [mate("H3", onTheWaySince: 2500)], 3000))
     }
 
     /**
