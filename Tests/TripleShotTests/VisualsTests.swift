@@ -48,7 +48,11 @@ import XCTest
 //    (game/SpriteSet.ONE_HAND_HIGHER_BLOCKS, `find` passes every set through BasketballBlockArt.apply): their block SLOT
 //    rows, their RAW catalog digests, the LEFT rows of the four side pictures with writing, their BLOCK held and VIEW rows
 //    are the new ones, Gaya's three spread-wing block pictures have WINGBOX rows, and the drawables list has the 28 new
-//    pictures (the old block pictures stay: the switch brings them back and a 1-on-1 block is still decided at them).
+//    pictures (the old block pictures stay: the switch brings them back).
+//    Regenerated for Android 890dd28 by the same harness over the 890dd28 Kotlin (the 35474fa Kotlin reproduced every
+//    previous row bit for bit): Maya's, Mia's, Coach 67's, Comet's and Flare's block pictures got the middle of their
+//    high hand as ball point, so their block SLOT rows, their RAW digests, Coach 67's side block LEFT row, Maya's BLOCK
+//    held rows and the maya-block-front-legacy SPEC row are the new ones; the drawables list is unchanged (972 names).
 //    Floats are compared by bit pattern
 //    (`%08x` of floatToRawIntBits). Covered: the fully resolved catalog of the 12 roster ids (every slot: drawable,
 //    anchors, socket, display height, foreground rect), digests of the raw tables (including the frames that the
@@ -815,15 +819,17 @@ final class TripleShotCharacterVisualCatalogTests: XCTestCase {
             if let beforeWings = BasketballDiagonalArt.apply(characterId: id, base: { nil }) {
                 add(beforeWings)
                 for frame in TripleShotTextureFactory.spriteFrames(set: beforeWings, id: id) { reachable.insert(frame.resId) }
-                // Android 35474fa (270341b, 521cb6c): with game/SpriteSet.ONE_HAND_HIGHER_BLOCKS on, BasketballBlockArt.apply
-                // puts in the block pictures with one hand higher (Gaya's before her wings are spread too); the old block
-                // pictures stay in the tables (the switch brings them back) and still decide a 1-on-1 block
-                // (BasketballBlockArt.decidedBy, Gaya's with their wings spread), so count both.
+                // Android 35474fa (270341b): with game/SpriteSet.ONE_HAND_HIGHER_BLOCKS on, BasketballBlockArt.apply puts
+                // in the block pictures with one hand higher (Gaya's before her wings are spread too); the old block
+                // pictures stay in the tables (the switch brings them back, Gaya's with their wings spread by
+                // BasketballSpreadWings), so count both. Android 890dd28 removed BasketballBlockArt.decidedBy, which
+                // reached the old spread-wing copies (basket_kyra_wings_block_*) until then: they are reached here as
+                // the switch brings them back, through BasketballSpreadWings.spreadOf.
                 if let withBlocks = BasketballBlockArt.apply(characterId: id, set: beforeWings) { add(withBlocks) }
-            }
-            if let block = TripleShotCharacterVisualCatalog.find(characterId: id)!.block {
-                for frame in [block.front, block.back, block.side] {
-                    if let old = BasketballBlockArt.decidedBy(frame: frame) { reachable.insert(old.resId) }
+                if BasketballBlockArt.block(characterId: id) != nil, let old = beforeWings.block {
+                    for frame in [old.front, old.back, old.side] {
+                        reachable.insert(BasketballSpreadWings.spreadOf(frame: frame).resId)
+                    }
                 }
             }
         }
@@ -1395,18 +1401,18 @@ SPEC|bob-set-front|basket_bob_form_front_set|433c2d58|43c7c980|188.17712|399.574
 SPEC|gaya-dribble-front-025|basket_gaya_ground_21|43990000|4422c75e|306.0|651.1151
 SPEC|gaya-dribble-front-075|basket_gaya_ground_21|43930000|4422c75e|294.0|651.1151
 SPEC|mia-fast-dribble-back|basket_nova_06|43c18000|443d98e7|387.0|758.3891
-SPEC|maya-block-front-legacy|woman_dark_block_front|4401cccd|44534000|519.2|845.0
+SPEC|maya-block-front-legacy|woman_dark_block_front|44099925|442db18b|550.3929|694.7741
 SPEC|maya-dunk-side-7|woman_dark_dunk_side_reverse_gather|4407e4bf|442ffaa3|543.57416|703.9162
 SPEC|granny-no-id|-|42e00000|43818000|112.0|259.0
 """
 
 /// Raw-table digests: `RAW|source|name|fnv1a64(setEncoding)|lines`.
 private let visualsRawGolden = """
-RAW|hand|womanDark|9e5f6198ee2f5a49|38
-RAW|hand|miaEssenceSkies|c71b674b20fb6e1f|38
-RAW|hand|coach67|1e9b6225ed42104a|38
-RAW|hand|zephyr|a8d4b30cf7c86e73|38
-RAW|hand|flare|84756e5edccc6561|38
+RAW|hand|womanDark|bfe763fb3e3850c0|38
+RAW|hand|miaEssenceSkies|a2dc50bac8f35576|38
+RAW|hand|coach67|c36ee6f3200b8201|38
+RAW|hand|zephyr|54567b699ee12fd4|38
+RAW|hand|flare|68e6b960694da9de|38
 RAW|completion|buddy_23|95888b645efefe3b|37
 RAW|completion|ace_23|2a9c71030042f908|37
 RAW|completion|rooza|a8d25c60e8c27b3d|37
@@ -1420,15 +1426,15 @@ RAW|completion|zephyr|9cf7fd96b19946f1|37
 RAW|completion|flare|1201038fdc1d29db|37
 RAW|feedback|kyra|5b035c5932739dcc|37
 RAW|catalog|bob|18ecd16fa254a191|55
-RAW|catalog|woman_dark|434d61df1970905a|62
+RAW|catalog|woman_dark|4b37b0e9f4277f23|62
 RAW|catalog|rooza|81d8910926536e90|69
-RAW|catalog|nova|2e53e036a2298e48|62
+RAW|catalog|nova|4b888946e72c7009|62
 RAW|catalog|unicorn_32|61d8c060a830e926|69
-RAW|catalog|coach_67|12322403aaaf718a|76
-RAW|catalog|zephyr|f438c766f1cde4c|62
+RAW|catalog|coach_67|c54b4fe5e6576539|76
+RAW|catalog|zephyr|1c9840acc7420525|62
 RAW|catalog|kyra|5f9a5c3f40c83aa9|55
 RAW|catalog|kyra_original|c9846aac3b98a8d9|55
-RAW|catalog|flare|ab415728e2706f7|62
+RAW|catalog|flare|87c3e2ae1644c788|62
 RAW|catalog|ace_23|e09036e3e6bb965a|69
 RAW|catalog|buddy_23|86811129421c57fd|69
 RAW|fnv-check|abc|e71fa2190541574b|1
@@ -1499,9 +1505,9 @@ SLOT|woman_dark|shotFront.release|basket_woman_dark_15,3f000000,3f800000,41eb333
 SLOT|woman_dark|steal.back|woman_dark_steal_back,3f000000,3f800000,-,-,431b0000,-
 SLOT|woman_dark|steal.side|woman_dark_steal_side,3f000000,3f800000,-,-,43190000,-
 SLOT|woman_dark|steal.front|woman_dark_steal_front,3f000000,3f8ae148,-,-,430e0000,-
-SLOT|woman_dark|block.back|woman_dark_block_back,3f000000,3f800000,-,-,434b0000,-
-SLOT|woman_dark|block.side|woman_dark_block_side,3f000000,3f800000,-,-,43660000,-
-SLOT|woman_dark|block.front|woman_dark_block_front,3f000000,3f800000,-,-,43480000,-
+SLOT|woman_dark|block.back|woman_dark_block_back,3f000000,3f800000,43450000,41bd999a,434b0000,-
+SLOT|woman_dark|block.side|woman_dark_block_side,3f000000,3f800000,43454ccd,41a9999a,43660000,-
+SLOT|woman_dark|block.front|woman_dark_block_front,3f000000,3f800000,4331999a,419f3333,43480000,-
 SLOT|woman_dark|rebound.back|woman_dark_rebound_back,3f000000,3f800000,-,-,43550000,-
 SLOT|woman_dark|rebound.side|woman_dark_rebound_side,3f000000,3f800000,-,-,434e0000,-
 SLOT|woman_dark|rebound.front|woman_dark_rebound_front,3f000000,3f800000,-,-,435e0000,-
@@ -1588,9 +1594,9 @@ SLOT|nova|shotFront.release|basket_nova_15,3f000000,3f800000,41fae148,411d5c29,4
 SLOT|nova|steal.back|nova_steal_back,3f000000,3f800000,-,-,43020000,-
 SLOT|nova|steal.side|nova_steal_side,3f000000,3f800000,-,-,43080000,-
 SLOT|nova|steal.front|nova_steal_front,3f000000,3f800000,-,-,43110000,-
-SLOT|nova|block.back|nova_block_back,3f000000,3f800000,-,-,436c0000,-
-SLOT|nova|block.side|nova_block_side,3f000000,3f800000,-,-,435ae666,-
-SLOT|nova|block.front|nova_block_front,3f000000,3f800000,-,-,4364e666,-
+SLOT|nova|block.back|nova_block_back,3f000000,3f800000,4403e000,423ccccd,436c0000,-
+SLOT|nova|block.side|nova_block_side,3f000000,3f800000,441ba666,423b3333,435ae666,-
+SLOT|nova|block.front|nova_block_front,3f000000,3f800000,43dc3333,42380000,4364e666,-
 SLOT|nova|rebound.back|nova_rebound_back,3f000000,3f800000,-,-,434f0000,-
 SLOT|nova|rebound.side|nova_rebound_side,3f000000,3f800000,-,-,43640000,-
 SLOT|nova|rebound.front|nova_rebound_front,3f000000,3f800000,-,-,4381a666,-
@@ -1677,9 +1683,9 @@ SLOT|coach_67|shotFront.release|basket_coach_67_15,3f000000,3f800000,423b0a3d,41
 SLOT|coach_67|steal.back|coach_67_steal_back,3f000000,3f800000,-,-,432eb333,-
 SLOT|coach_67|steal.side|coach_67_steal_side,3f000000,3f800000,-,-,43320000,-
 SLOT|coach_67|steal.front|coach_67_steal_front,3f000000,3f7ae148,-,-,4335199a,-
-SLOT|coach_67|block.back|coach_67_block_back,3f000000,3f800000,-,-,43640000,-
-SLOT|coach_67|block.side|coach_67_block_side,3f000000,3f800000,-,-,43812666,-
-SLOT|coach_67|block.front|coach_67_block_front,3f000000,3f800000,-,-,43666666,-
+SLOT|coach_67|block.back|coach_67_block_back,3f000000,3f800000,43630000,41fe6666,43640000,-
+SLOT|coach_67|block.side|coach_67_block_side,3f000000,3f800000,437c3333,41d40000,43812666,-
+SLOT|coach_67|block.front|coach_67_block_front,3f000000,3f800000,437c0000,41f8cccd,43666666,-
 SLOT|coach_67|rebound.back|coach_67_rebound_back,3f000000,3f800000,-,-,43650000,-
 SLOT|coach_67|rebound.side|coach_67_rebound_side,3f000000,3f800000,-,-,43827333,-
 SLOT|coach_67|rebound.front|coach_67_rebound_front,3f000000,3f800000,-,-,4385b333,-
@@ -1725,9 +1731,9 @@ SLOT|zephyr|shotFront.release|basket_zephyr_wings_release_front,3effd8ae,3f7ebee
 SLOT|zephyr|steal.back|basket_comet_ground_19,3f000000,3f5b2f45,42d00000,431b7ae1,43570000,-
 SLOT|zephyr|steal.side|basket_comet_ground_20,3f000000,3f62085b,4311999a,431b7ae1,43520000,-
 SLOT|zephyr|steal.front|basket_comet_ground_18,3f000000,3f5a53b9,42d00000,431b7ae1,4344b604,-
-SLOT|zephyr|block.back|zephyr_block_back,3f000000,3f800000,-,-,434b0000,-
-SLOT|zephyr|block.side|zephyr_block_side,3f000000,3f800000,-,-,43500000,-
-SLOT|zephyr|block.front|zephyr_block_front,3ef71759,3f800000,-,-,43848000,-
+SLOT|zephyr|block.back|zephyr_block_back,3f000000,3f800000,4388c000,41df3333,434b0000,-
+SLOT|zephyr|block.side|zephyr_block_side,3f000000,3f800000,4383a666,41de6666,43500000,-
+SLOT|zephyr|block.front|zephyr_block_front,3ef71759,3f800000,430a4ccd,41b00000,43848000,-
 SLOT|zephyr|rebound.back|zephyr_rebound_back,3f000000,3f800000,-,-,434e0000,-
 SLOT|zephyr|rebound.side|zephyr_rebound_side,3f174bc7,3f800000,-,-,43870000,-
 SLOT|zephyr|rebound.front|zephyr_rebound_front,3f000000,3f800000,-,-,43610000,-
@@ -1855,9 +1861,9 @@ SLOT|flare|shotFront.release|basket_flare_15,3f000000,3f800000,42368f5c,4113d70a
 SLOT|flare|steal.back|flare_steal_back,3f000000,3f800000,-,-,43320000,-
 SLOT|flare|steal.side|flare_steal_side,3f000000,3f800000,-,-,43190000,-
 SLOT|flare|steal.front|flare_steal_front,3f000000,3f800000,-,-,43160000,-
-SLOT|flare|block.back|flare_block_back,3f000000,3f800000,-,-,43780000,-
-SLOT|flare|block.side|flare_block_side,3f000000,3f800000,-,-,43808000,-
-SLOT|flare|block.front|flare_block_front,3f000000,3f800000,-,-,435d0000,-
+SLOT|flare|block.back|flare_block_back,3f000000,3f800000,43334ccd,41e40000,43780000,-
+SLOT|flare|block.side|flare_block_side,3f000000,3f800000,4347199a,41d73333,43808000,-
+SLOT|flare|block.front|flare_block_front,3f000000,3f800000,43558000,41db3333,435d0000,-
 SLOT|flare|rebound.back|flare_rebound_back,3f000000,3f800000,-,-,4372999a,-
 SLOT|flare|rebound.side|flare_rebound_side,3f000000,3f800000,-,-,43818000,-
 SLOT|flare|rebound.front|flare_rebound_front,3f000000,3f800000,-,-,438b8000,-
@@ -2266,7 +2272,7 @@ LEFT|coach_67|basket_coach_67_17|basket_coach_67_17_left,3f000000,3f800000,422f5
 LEFT|coach_67|coach_67_steal_back|coach_67_steal_back_left,3f000000,3f800000,-,-,432eb333,-|-|-
 LEFT|coach_67|coach_67_steal_side|coach_67_steal_side_left,3f000000,3f800000,-,-,43320000,-|-|-
 LEFT|coach_67|coach_67_steal_front|coach_67_steal_front_left,3f000000,3f7ae148,-,-,4335199a,-|-|-
-LEFT|coach_67|coach_67_block_side|coach_67_block_side_left,3f000000,3f800000,-,-,43812666,-|-|-
+LEFT|coach_67|coach_67_block_side|coach_67_block_side_left,3f000000,3f800000,42133334,41d40000,43812666,-|-|-
 LEFT|coach_67|coach_67_rebound_side|coach_67_rebound_side_left,3f000000,3f800000,-,-,43827333,-|-|-
 LEFT|coach_67|coach_67_dunk_side_two_hand_gather|coach_67_dunk_side_two_hand_gather_left,3f000000,3f800000,423b9998,42086666,43620000,-|-|-
 LEFT|coach_67|coach_67_dunk_side_reverse_gather|coach_67_dunk_side_reverse_gather_left,3f000000,3f800000,42813334,4277999a,43640000,-|-|-
@@ -2836,9 +2842,9 @@ private let visualsHeldGolden = """
 1 woman_dark STEAL BACK > woman_dark_steal_back 4401cccd 44596000 4436c3f9
 1 woman_dark STEAL SIDE > woman_dark_steal_side 4401cccd 44596000 44374f7c
 1 woman_dark STEAL FRONT > woman_dark_steal_front 4401cccd 44596000 443704d8
-1 woman_dark BLOCK BACK > woman_dark_block_back 4401cccd 44596000 4429afbc
-1 woman_dark BLOCK SIDE > woman_dark_block_side 4401cccd 44596000 44225459
-1 woman_dark BLOCK FRONT > woman_dark_block_front 4401cccd 44596000 442a8100
+1 woman_dark BLOCK BACK > woman_dark_block_back 4408e1d6 442cec5f 4429afbc
+1 woman_dark BLOCK SIDE > woman_dark_block_side 440a1392 442585f5 44225459
+1 woman_dark BLOCK FRONT > woman_dark_block_front 44099925 442db18b 442a8100
 1 woman_dark REBOUND BACK > woman_dark_rebound_back 4401cccd 44596000 4426f62f
 1 woman_dark REBOUND SIDE > woman_dark_rebound_side 4401cccd 44596000 4428de78
 1 woman_dark REBOUND FRONT > woman_dark_rebound_front 4401cccd 44596000 44248264
@@ -2908,9 +2914,9 @@ private let visualsHeldGolden = """
 1 nova STEAL BACK > nova_steal_back 4401cccd 44596000 44404788
 1 nova STEAL SIDE > nova_steal_side 4401cccd 44596000 443ec4ec
 1 nova STEAL FRONT > nova_steal_front 4401cccd 44596000 443c8104
-1 nova BLOCK BACK > nova_block_back 4401cccd 44596000 4425997c
-1 nova BLOCK SIDE > nova_block_side 4401cccd 44596000 4429e750
-1 nova BLOCK FRONT > nova_block_front 4401cccd 44596000 442762f8
+1 nova BLOCK BACK > nova_block_back 440cbdba 4428b6fb 4425997c
+1 nova BLOCK SIDE > nova_block_side 440e83b9 442cc4c2 4429e750
+1 nova BLOCK FRONT > nova_block_front 44091fda 442a54cf 442762f8
 1 nova REBOUND BACK > nova_rebound_back 4401cccd 44596000 442ce615
 1 nova REBOUND SIDE > nova_rebound_side 4401cccd 44596000 44279cf6
 1 nova REBOUND FRONT > nova_rebound_front 4401cccd 44596000 441fbc2a
@@ -2980,9 +2986,9 @@ private let visualsHeldGolden = """
 1 coach_67 STEAL BACK > coach_67_steal_back 4401cccd 44596000 442feb68
 1 coach_67 STEAL SIDE > coach_67_steal_side 4401cccd 44596000 442efe12
 1 coach_67 STEAL FRONT > coach_67_steal_front 4401cccd 44596000 442f239c
-1 coach_67 BLOCK BACK > coach_67_block_back 4401cccd 44596000 4420f205
-1 coach_67 BLOCK SIDE > coach_67_block_side 4401cccd 44596000 44186ed1
-1 coach_67 BLOCK FRONT > coach_67_block_front 4401cccd 44596000 44204569
+1 coach_67 BLOCK BACK > coach_67_block_back 44093c04 442504ee 4420f205
+1 coach_67 BLOCK SIDE > coach_67_block_side 440c79e8 441c3da9 44186ed1
+1 coach_67 BLOCK FRONT > coach_67_block_front 440c16dc 4424a82b 44204569
 1 coach_67 REBOUND BACK > coach_67_rebound_back 4401cccd 44596000 4420aa1a
 1 coach_67 REBOUND SIDE > coach_67_rebound_side 4401cccd 44596000 4417b3d2
 1 coach_67 REBOUND FRONT > coach_67_rebound_front 4401cccd 44596000 4415e056
@@ -3016,9 +3022,9 @@ private let visualsHeldGolden = """
 1 zephyr STEAL BACK > basket_comet_ground_19 43fa0000 444e2cca 44310eb5
 1 zephyr STEAL SIDE > basket_comet_ground_20 44049c06 444d2654 4430b598
 1 zephyr STEAL FRONT > basket_comet_ground_18 43fa0000 444ff2ac 44354eac
-1 zephyr BLOCK BACK > zephyr_block_back 4401cccd 44596000 442c214d
-1 zephyr BLOCK SIDE > zephyr_block_side 4401cccd 44596000 442ad3f0
-1 zephyr BLOCK FRONT > zephyr_block_front 4401cccd 44596000 441bfb8e
+1 zephyr BLOCK BACK > zephyr_block_back 440d1d2f 442fd87b 442c214d
+1 zephyr BLOCK SIDE > zephyr_block_side 440c5085 442e6585 442ad3f0
+1 zephyr BLOCK FRONT > zephyr_block_front 43e9214a 441f6efa 441bfb8e
 1 zephyr REBOUND BACK > zephyr_rebound_back 4401cccd 44596000 442b5948
 1 zephyr REBOUND SIDE > zephyr_rebound_side 4401cccd 44596000 441aae30
 1 zephyr REBOUND FRONT > zephyr_rebound_front 4401cccd 44596000 4426667d
@@ -3124,9 +3130,9 @@ private let visualsHeldGolden = """
 1 flare STEAL BACK > flare_steal_back 4401cccd 44596000 442e7c4c
 1 flare STEAL SIDE > flare_steal_side 4401cccd 44596000 4435948c
 1 flare STEAL FRONT > flare_steal_front 4401cccd 44596000 44366e7f
-1 flare BLOCK BACK > flare_block_back 4401cccd 44596000 441a9ecb
-1 flare BLOCK SIDE > flare_block_side 4401cccd 44596000 441810f2
-1 flare BLOCK FRONT > flare_block_front 4401cccd 44596000 44224858
+1 flare BLOCK BACK > flare_block_back 440bedad 4420453f 441a9ecb
+1 flare BLOCK SIDE > flare_block_side 440e717f 441d8417 441810f2
+1 flare BLOCK FRONT > flare_block_front 440dc2bc 4427387f 44224858
 1 flare REBOUND BACK > flare_rebound_back 4401cccd 44596000 441c271a
 1 flare REBOUND SIDE > flare_rebound_side 4401cccd 44596000 44177fa4
 1 flare REBOUND FRONT > flare_rebound_front 4401cccd 44596000 4411d2a4
@@ -4084,9 +4090,9 @@ private let visualsHeldGolden = """
 2 woman_dark STEAL BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_steal_back 4440699a 44d6a000 44b2dac6
 2 woman_dark STEAL SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_steal_side 4440699a 44d6a000 44b3743c
 2 woman_dark STEAL FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_steal_front 4440699a 44d6a000 44b32222
-2 woman_dark BLOCK BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_block_back 4440699a 44d6a000 44a477b5
-2 woman_dark BLOCK SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_block_side 4440699a 44d6a000 449c5ffc
-2 woman_dark BLOCK FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_block_front 4440699a 44d6a000 44a55de6
+2 woman_dark BLOCK BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_block_back 4450f40a 44a80735 44a477b5
+2 woman_dark BLOCK SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_block_side 445394a8 449fe35b 449c5ffc
+2 woman_dark BLOCK FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_block_front 44528751 44a8e019 44a55de6
 2 woman_dark REBOUND BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_rebound_back 4440699a 44d6a000 44a17867
 2 woman_dark REBOUND SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_rebound_side 4440699a 44d6a000 44a39184
 2 woman_dark REBOUND FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_rebound_front 4440699a 44d6a000 449ec5d4
@@ -4192,9 +4198,9 @@ private let visualsHeldGolden = """
 3 woman_dark STEAL BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_steal_back 44453666 44cfc000 449ba028
 3 woman_dark STEAL SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_steal_side 44453666 44cfc000 449c8659
 3 woman_dark STEAL FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_steal_front 44453666 44cfc000 449c0b32
-3 woman_dark BLOCK BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_block_back 44453666 44cfc000 44860b90
-3 woman_dark BLOCK SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_block_side 44453666 44cfc000 4473cff4
-3 woman_dark BLOCK FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_block_front 44453666 44cfc000 448764d9
+3 woman_dark BLOCK BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_block_back 445e060e 448b62d1 44860b90
+3 woman_dark BLOCK SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_block_side 4461f6fb 447e5a10 4473cff4
+3 woman_dark BLOCK FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_block_front 446062f9 448ca825 448764d9
 3 woman_dark REBOUND BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_rebound_back 44453666 44cfc000 44818c9a
 3 woman_dark REBOUND SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_rebound_side 44453666 44cfc000 4484b246
 3 woman_dark REBOUND FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_rebound_front 44453666 44cfc000 447b017c

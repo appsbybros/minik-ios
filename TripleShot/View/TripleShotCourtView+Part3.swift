@@ -1,8 +1,10 @@
 import Foundation
 
-// Port of view/TripleShotCourtView.kt (Android 35474fa), lines 6457-9188 (6365-9091 at b0a04a9 and 111205e, 5928-8593 at 6b21d6b, 5807-8431 at fea74ed, 5771-8390 at 8720cf8,
+// Port of view/TripleShotCourtView.kt (Android 890dd28), lines 6488-9221 (6457-9188 at 35474fa, 6365-9091 at b0a04a9 and 111205e, 5928-8593 at 6b21d6b, 5807-8431 at fea74ed, 5771-8390 at 8720cf8,
 // 5767-8386 at 2ba5512, 5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
 // the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's).
+// 890dd28: the person's 1-on-1 release is logged (part 2's logOneOnOneRelease, debug builds), and ONE_ON_ONE_JUMP_MS is
+// BlockHand.JUMP_MS, the block jump that decides 1-on-1 blocks.
 // 35474fa: the 1-on-1 balls of the snapshot are drawn through blockDrawn (game/BlockBallDrawing, 0497a72), a new shot
 // resets its block drawing, and the answer letters are markers with answerLetter (game/AnswerLetterLook, 65d8661).
 // b0a04a9: the snapshot carries the balls
@@ -113,6 +115,7 @@ extension TripleShotCourtView {
         shotMadeAtSeconds = nil
 
         let socket: CourtPoint? = oneOnOneEnabled ? releaseSocket(human: true, motion: releaseMotion) : nil
+        if let socket = socket { logOneOnOneRelease(human: true, socket: socket) }
         let base = buildPhysicsGeometry()
         let geometry = socket != nil
             ? TripleShotRadialShot.geometry(base: base, release: socket!, hoop: worldHoop(), scale: worldVerticalScale())
@@ -2626,7 +2629,8 @@ extension TripleShotCourtView {
     static let ONE_ON_ONE_STEAL_REACH_MS: Int64 = 310
     static let ONE_ON_ONE_STEAL_CONTACT_DELAY_MS: Int64 = 150
 
-    static let ONE_ON_ONE_JUMP_MS: Int64 = 470
+    /** Also the block jump that decides 1-on-1 blocks (game/BlockHand). */
+    static let ONE_ON_ONE_JUMP_MS: Int64 = BlockHand.JUMP_MS
     static let ONE_ON_ONE_ESCAPE_JUMP_MS: Int64 = 430
     static let ONE_ON_ONE_JUMP_HEIGHT_DP: Float = 27
     // Rebound jumps are deliberately theatrical in 1v1: the race for a high ball should read

@@ -335,8 +335,9 @@ final class LiveTests: XCTestCase {
             // renderSelectedCharacterInfo: isolated name, inside, mid-range, three-point, speed, height.
             let selectedProfile = TripleShotCharacterRoster.find(id: selectedId)!
             XCTAssertEqual(find(root, R.id.selectedCharacterInfo, ATextView.self)?.text, statsLine(selectedProfile))
-            XCTAssertTrue(find(root, R.id.selectedCharacterInfo, ATextView.self)!.text.contains(
-                CharacterHeightText.label(context: AApplication.shared, heightM: selectedProfile.ratings.heightM)))
+            // Android 35474fa (d1323d4): the height is kept on one line with no-break spaces (NoBreakText).
+            XCTAssertTrue(find(root, R.id.selectedCharacterInfo, ATextView.self)!.text.contains(NoBreakText.keepTogether(
+                text: CharacterHeightText.label(context: AApplication.shared, heightM: selectedProfile.ratings.heightM))))
         }
     }
 

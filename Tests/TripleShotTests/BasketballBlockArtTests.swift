@@ -1,8 +1,9 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test view/BasketballBlockArtTest.kt (Android 35474fa; new in 270341b, the deciding-point cases
-// in 521cb6c): the same cases and numbers.
+// Port of the Android unit test view/BasketballBlockArtTest.kt (Android 890dd28; new in 270341b): the same cases and
+// numbers. 890dd28 removed the deciding-point cases of 521cb6c (blocksAreDecidedAsWithTheOldPictures,
+// theSameShotsAreBlocked and their helpers): a 1-on-1 block is decided by game/BlockHand (BlockHandTests).
 // iOS differences, all in how the test reads the pictures, none in what it checks:
 // - A drawable id is its Android resource name (R.drawable.x is a String), so `name(resId)` is the id itself and
 //   "R.drawable has a field with this name" is `AResources.drawableExists`.
@@ -10,15 +11,10 @@ import XCTest
 //   has the same synced files and their pixel sizes in TripleShot/Res/drawable-sizes.json (AResources.drawablePixelSize;
 //   VisualsTests.testEveryReferencedDrawableIsADrawableNodpiImage checks that table against every file's real pixels with
 //   ImageIO), so `size` reads the table and fails for a picture that has no file.
-// - `assertSame` on the set is `XCTAssertEqual` (CharacterSpriteSet is a value type here); Kotlin's `Pair`s are tuples;
-//   `kotlin.math.sqrt` on Float is `ksqrt`; `String.format` is AFormat.format with the US locale; Float maths in the Kotlin
-//   operation order.
+// - `assertSame` on the set is `XCTAssertEqual` (CharacterSpriteSet is a value type here); Kotlin's `Pair`s are tuples.
 
 /** The block pictures with one hand higher (owner 2026-12-05, view/BasketballBlockArt, game/SpriteSet.ONE_HAND_HIGHER_BLOCKS). */
 final class BasketballBlockArtTests: XCTestCase {
-
-    private let BLOCKER_LIFT_M: Float = 0.8
-    private let REACH_M: Float = 0.45
 
     /** The characters that blocked with both arms straight up side by side. */
     private let remade = ["unicorn_32", "ace_23", "buddy_23", "rooza", "bob", "kyra_original", "kyra"]
@@ -159,156 +155,6 @@ final class BasketballBlockArtTests: XCTestCase {
             XCTAssertEqual(Float(size(side.resId).first) - side.ballSourceX!, left.ballSourceX!, accuracy: 0.01)
             XCTAssertEqual(side.targetHeightDp, left.targetHeightDp)
         }
-    }
-
-    /**
-     * The ball point the world renderer finds for [frame] (TripleShotPremiumRenderer.sprite and socket, a block picture):
-     * metres to the screen's right of the feet, up, and toward the camera; [size] gives a picture's pixels. A mirrored
-     * picture with writing is drawn from its left-side file (BasketballLeftArt). Front and back block pictures are never
-     * mirrored (game/BlockFacing; 1-on-1 mirrors only the side view).
-     */
-    private func point(_ id: String, _ frame: CharacterSpriteFrame, _ mirrored: Bool, _ inFront: Bool,
-                       _ size: (ADrawableRes) -> (first: Int, second: Int)) -> [Float] {
-        let left = BasketballLeftArt.instead(frame: frame, flipped: mirrored != TripleShotHandSockets.drawnFacingLeft(resId: frame.resId))
-        let f = left ?? frame
-        let (w, h) = size(f.resId)
-        let height = PlayerSize.pictureHeightM(heightDp: f.targetHeightDp!) * PlayerSize.characterScale(characterId: id)
-        let width = height * Float(w) / Float(h)
-        var x = (f.ballSourceX! / Float(w) - f.anchorX01) * width
-        var y = (f.anchorY01 - f.ballSourceY! / Float(h)) * height
-        if let it = TripleShotHandSockets.shotBall(resId: f.resId) { x = (it[0] - f.anchorX01) * width; y = (f.anchorY01 - it[1]) * height }
-        if mirrored != (left != nil || TripleShotHandSockets.drawnFacingLeft(resId: f.resId)) { x = -x }
-        return [x, y, inFront ? Float(0.2) : Float(-0.2)]
-    }
-
-    /** The old picture's region size, as the renderer takes it for the deciding point. */
-    private func oldRegionSize(_ r: ADrawableRes) -> (first: Int, second: Int) {
-        let region = BasketballBlockArt.oldRegion(resId: r)!
-        return (first: region.sourceWidth, second: region.sourceHeight)
-    }
-
-    /** Every way a 1-on-1 player shows a block picture: (view, mirrored). */
-    private let shownBlocks: [(first: String, second: Bool)] =
-        [(first: "front", second: false), (first: "back", second: false), (first: "side", second: false), (first: "side", second: true)]
-
-    private func pick(_ a: CharacterDirectionalActionSprites, _ view: String) -> CharacterSpriteFrame {
-        switch view {
-        case "front": return a.front
-        case "back": return a.back
-        default: return a.side
-        }
-    }
-
-    /** Gaya's block pictures are drawn with her wings spread (BasketballSpreadWings), with [wings] on. */
-    private func drawn(_ id: String, _ frame: CharacterSpriteFrame, _ wings: Bool, new: Bool) -> CharacterSpriteFrame {
-        if id != "kyra" || !wings { return frame }
-        return new ? BasketballBlockArt.spreadWings(resId: frame.resId)! : BasketballSpreadWings.spreadOf(frame: frame)
-    }
-
-    func testBlocksAreDecidedAsWithTheOldPictures() {
-        // Lead 2026-12-05: "1-on-1 block odds must not change. The owner asked only for the look." With the switch on, the
-        // block is decided at the point the old picture gave (same picture numbers, same size): exactly the old point.
-        var checked = 0
-        for id in remade { for wings in [true, false] { for (view, mirrored) in shownBlocks {
-            let old = drawn(id, pick(base(id).block!, view), wings, new: false)
-            let new = drawn(id, pick(newBlock(id), view), wings, new: true)
-            let decided = BasketballBlockArt.decidedBy(frame: new)
-            XCTAssertEqual(old, decided, "\(id) \(view) wings=\(wings)")
-            guard let decidedFrame = decided else { continue }
-            let left = BasketballLeftArt.instead(frame: decidedFrame, flipped: mirrored)
-            for res in [decidedFrame.resId, left?.resId].compactMap({ $0 }) {
-                let region = BasketballBlockArt.oldRegion(resId: res)
-                XCTAssertNotNil(region, name(res))
-                guard let region = region else { continue }
-                XCTAssertEqual(size(res).first, region.sourceWidth, name(res))
-                XCTAssertEqual(size(res).second, region.sourceHeight, name(res))
-            }
-            let inFront = view != "back"
-            let before = point(id, old, mirrored, inFront, size)
-            let after = point(id, decidedFrame, mirrored, inFront, oldRegionSize)
-            XCTAssertEqual(before, after, "\(id) \(view) mirrored=\(mirrored) wings=\(wings)")
-            checked += 1
-        } } }
-        XCTAssertEqual(7 * 2 * 4, checked)
-        // Old pictures and other characters' pictures are decided where they are drawn.
-        for id in remade {
-            for view in ["front", "back", "side"] { XCTAssertNil(BasketballBlockArt.decidedBy(frame: pick(base(id).block!, view))) }
-        }
-        for id in ownBlocks {
-            for view in ["front", "back", "side"] {
-                guard let own = BasketballSpriteCompletion.find(id: id)?.block else { continue }
-                XCTAssertNil(BasketballBlockArt.decidedBy(frame: pick(own, view)), id)
-            }
-        }
-    }
-
-    /**
-     * How often a 1-on-1 block meets the ball: a fixed set of shots past a blocker at the top of his jump (the blocker
-     * [BLOCKER_LIFT_M] up, the shooter 0.9 to 1.8 m in front of him, the ball let go 3.0 or 3.6 m up, three arcs, 0.8 m to
-     * either side of him in 0.1 m steps, toward a rim 4.5 m behind him), each blocked when the ball's centre passes
-     * within [REACH_M] of the deciding point (TripleShotCourtView.applyOneOnOneBotBlockToHumanShot). The shots blocked
-     * with the old pictures and with the new ones (switch on) are the same shots; with the high hand deciding (095ca1f)
-     * they were not.
-     */
-    func testTheSameShotsAreBlocked() {
-        var report = ""
-        var changedBefore = 0
-        for id in remade {
-            var shots = 0; var blockedOld = 0; var blockedHighHand = 0; var blockedNow = 0; var differentHighHand = 0
-            for (view, mirrored) in shownBlocks {
-                let old = drawn(id, pick(base(id).block!, view), SpriteSet.SPREAD_WINGS_IN_AIR, new: false)
-                let new = drawn(id, pick(newBlock(id), view), SpriteSet.SPREAD_WINGS_IN_AIR, new: true)
-                let inFront = view != "back"
-                let oldPoint = point(id, old, mirrored, inFront, size)
-                let highHand = point(id, new, mirrored, inFront, size)
-                let nowPoint = point(id, BasketballBlockArt.decidedBy(frame: new)!, mirrored, inFront, oldRegionSize)
-                // The shooter's side: toward the camera for the front picture, away for the back, the side picture's facing.
-                let toShooter: [Float]
-                switch view {
-                case "front": toShooter = [0, 0, 1]
-                case "back": toShooter = [0, 0, -1]
-                default: toShooter = [mirrored ? -1 : 1, 0, 0]
-                }
-                let across: [Float] = [toShooter[2], 0, -toShooter[0]]
-                for gap in [Float(0.9), 1.2, 1.5, 1.8] { for release in [Float(3.0), 3.6] { for arc in [Float(1.2), 1.8, 2.4] {
-                    for k in -8...8 {
-                        let side = Float(k) * Float(0.1)
-                        var start: [Float] = (0..<3).map { toShooter[$0] * gap + across[$0] * side }
-                        start[1] = release
-                        var rim: [Float] = (0..<3).map { -toShooter[$0] * Float(4.5) }
-                        rim[1] = 3.35
-                        func blocked(_ hand: [Float]) -> Bool {
-                            let h: [Float] = [hand[0], hand[1] + BLOCKER_LIFT_M, hand[2]]
-                            var t: Float = 0
-                            while t <= 1 {
-                                var b: [Float] = (0..<3).map { start[$0] + (rim[$0] - start[$0]) * t }
-                                b[1] += 4 * arc * t * (1 - t)
-                                let d = ksqrt((b[0] - h[0]) * (b[0] - h[0]) + (b[1] - h[1]) * (b[1] - h[1]) + (b[2] - h[2]) * (b[2] - h[2]))
-                                if d <= REACH_M { return true }
-                                t += 0.002
-                            }
-                            return false
-                        }
-                        let o = blocked(oldPoint); let hh = blocked(highHand); let n = blocked(nowPoint)
-                        shots += 1
-                        if o { blockedOld += 1 }
-                        if hh { blockedHighHand += 1 }
-                        if n { blockedNow += 1 }
-                        if hh != o { differentHighHand += 1 }
-                        XCTAssertEqual(o, n, "\(id) \(view) mirrored=\(mirrored) gap=\(gap) release=\(release) arc=\(arc) side=\(side)")
-                    }
-                } } }
-            }
-            changedBefore += differentHighHand
-            report += AFormat.format(ALocale.US,
-                "%-13s shots=%d blocked: old pictures %d (%.1f%%), high hand deciding %d (%.1f%%, %d shots decided differently), now %d (%.1f%%)\n",
-                id, shots, blockedOld, Float(100) * Float(blockedOld) / Float(shots), blockedHighHand,
-                Float(100) * Float(blockedHighHand) / Float(shots), differentHighHand, blockedNow,
-                Float(100) * Float(blockedNow) / Float(shots))
-        }
-        print(report)
-        // The test can tell: deciding at the drawn high hand changed which shots were blocked.
-        XCTAssertTrue(changedBefore > 0, report)
     }
 
     func testGayaKeepsHerWings() {

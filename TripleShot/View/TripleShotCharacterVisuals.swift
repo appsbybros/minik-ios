@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of view/TripleShotCharacterVisuals.kt (Android 35474fa), statement by statement (spec 07 §3.1, §4.1).
+// Port of view/TripleShotCharacterVisuals.kt (Android 890dd28), statement by statement (spec 07 §3.1, §4.1).
+// 890dd28: Maya's, Mia's, Coach 67's, Comet's and Flare's block pictures get the middle of their high hand as ball point,
+// so the drawn ball meets the raised hand at a 1-on-1 block (drawing only; game/BlockHand decides the block).
 // 35474fa (270341b): `find` passes every set through BasketballBlockArt.apply before BasketballSpreadWings.apply
 // (Dunkicorn, Ace 23, Buddy 23, BOB, Rooza, Kyra and Gaya block with one hand reaching higher).
 // b0a04a9 (b9f70d8, 3276ae1): picture heights, round 4 (every picture more than 7% off the standing picture of its view
@@ -366,20 +368,27 @@ enum TripleShotCharacterVisualCatalog {
         // heights therefore distort Maya's anatomy. These targets keep ~0.50dp per source pixel,
         // so head/shoe/torso scale stays consistent while crouched/tucked poses remain naturally
         // shorter on screen.
+        // The ball point is the middle of the high hand (2026-12-06): the drawn ball meets it at a 1-on-1 block (BasketballBlockArt).
         block: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_block_back,
                 anchorX01: 0.50,
+                ballSourceX: 197.0,
+                ballSourceY: 23.7,
                 targetHeightDp: 203
             ),
             side: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_block_side,
                 anchorX01: 0.50,
+                ballSourceX: 197.3,
+                ballSourceY: 21.2,
                 targetHeightDp: 230
             ),
             front: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_block_front,
                 anchorX01: 0.50,
+                ballSourceX: 177.6,
+                ballSourceY: 19.9,
                 targetHeightDp: 200
             )
         ),
@@ -686,10 +695,11 @@ enum TripleShotCharacterVisualCatalog {
         // face and body area against her standing and running frames), front block, back block and both front/back
         // rebounds came out 14-21% smaller than Mia herself; the back rebound is the small Mia in the owner's
         // 2026-12-02 screenshot. The side frames already matched.
+        // The ball point is the middle of the high hand (2026-12-06): the drawn ball meets it at a 1-on-1 block (BasketballBlockArt).
         block: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.nova_block_back, anchorX01: 0.50, targetHeightDp: 236),
-            side: CharacterSpriteFrame(resId: R.drawable.nova_block_side, anchorX01: 0.50, targetHeightDp: 218.9),
-            front: CharacterSpriteFrame(resId: R.drawable.nova_block_front, anchorX01: 0.50, targetHeightDp: 228.9)
+            back: CharacterSpriteFrame(resId: R.drawable.nova_block_back, anchorX01: 0.50, ballSourceX: 527.5, ballSourceY: 47.2, targetHeightDp: 236),
+            side: CharacterSpriteFrame(resId: R.drawable.nova_block_side, anchorX01: 0.50, ballSourceX: 622.6, ballSourceY: 46.8, targetHeightDp: 218.9),
+            front: CharacterSpriteFrame(resId: R.drawable.nova_block_front, anchorX01: 0.50, ballSourceX: 440.4, ballSourceY: 46.0, targetHeightDp: 228.9)
         ),
         rebound: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.nova_rebound_back, anchorX01: 0.50, targetHeightDp: 207),
@@ -884,10 +894,11 @@ enum TripleShotCharacterVisualCatalog {
             side: CharacterSpriteFrame(resId: R.drawable.coach_67_steal_side, anchorX01: 0.50, targetHeightDp: 178),
             front: CharacterSpriteFrame(resId: R.drawable.coach_67_steal_front, anchorX01: 0.50, anchorY01: 0.98, targetHeightDp: 181.1)
         ),
+        // The ball point is the middle of the high hand (2026-12-06): the drawn ball meets it at a 1-on-1 block (BasketballBlockArt).
         block: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.coach_67_block_back, anchorX01: 0.50, targetHeightDp: 228),
-            side: CharacterSpriteFrame(resId: R.drawable.coach_67_block_side, anchorX01: 0.50, targetHeightDp: 258.3),
-            front: CharacterSpriteFrame(resId: R.drawable.coach_67_block_front, anchorX01: 0.50, targetHeightDp: 230.4)
+            back: CharacterSpriteFrame(resId: R.drawable.coach_67_block_back, anchorX01: 0.50, ballSourceX: 227.0, ballSourceY: 31.8, targetHeightDp: 228),
+            side: CharacterSpriteFrame(resId: R.drawable.coach_67_block_side, anchorX01: 0.50, ballSourceX: 252.2, ballSourceY: 26.5, targetHeightDp: 258.3),
+            front: CharacterSpriteFrame(resId: R.drawable.coach_67_block_front, anchorX01: 0.50, ballSourceX: 252.0, ballSourceY: 31.1, targetHeightDp: 230.4)
         ),
         rebound: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.coach_67_rebound_back, anchorX01: 0.50, targetHeightDp: 229),
@@ -1001,10 +1012,11 @@ enum TripleShotCharacterVisualCatalog {
             side: CharacterSpriteFrame(resId: R.drawable.zephyr_steal_side, anchorX01: 0.50, targetHeightDp: 175),
             front: CharacterSpriteFrame(resId: R.drawable.zephyr_steal_front, anchorX01: 0.50, targetHeightDp: 190)
         ),
+        // The ball point is the middle of the high hand (2026-12-06): the drawn ball meets it at a 1-on-1 block (BasketballBlockArt).
         block: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.zephyr_block_back, anchorX01: 0.50, targetHeightDp: 203),
-            side: CharacterSpriteFrame(resId: R.drawable.zephyr_block_side, anchorX01: 0.50, targetHeightDp: 208),
-            front: CharacterSpriteFrame(resId: R.drawable.zephyr_block_front, anchorX01: 0.4826, targetHeightDp: 265)
+            back: CharacterSpriteFrame(resId: R.drawable.zephyr_block_back, anchorX01: 0.50, ballSourceX: 273.5, ballSourceY: 27.9, targetHeightDp: 203),
+            side: CharacterSpriteFrame(resId: R.drawable.zephyr_block_side, anchorX01: 0.50, ballSourceX: 263.3, ballSourceY: 27.8, targetHeightDp: 208),
+            front: CharacterSpriteFrame(resId: R.drawable.zephyr_block_front, anchorX01: 0.4826, ballSourceX: 138.3, ballSourceY: 22.0, targetHeightDp: 265)
         ),
         rebound: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.zephyr_rebound_back, anchorX01: 0.50, targetHeightDp: 206),
@@ -1110,10 +1122,11 @@ enum TripleShotCharacterVisualCatalog {
         ),
         // Maya's block/rebound heights, copied here, drew Flare 11-23% smaller than Flare standing (measured on the
         // drawn body area against Maya's same poses, whose crops share one pixel scale).
+        // The ball point is the middle of the high hand (2026-12-06): the drawn ball meets it at a 1-on-1 block (BasketballBlockArt).
         block: CharacterDirectionalActionSprites(
-            back: CharacterSpriteFrame(resId: R.drawable.flare_block_back, anchorX01: 0.50, targetHeightDp: 248),
-            side: CharacterSpriteFrame(resId: R.drawable.flare_block_side, anchorX01: 0.50, targetHeightDp: 257),
-            front: CharacterSpriteFrame(resId: R.drawable.flare_block_front, anchorX01: 0.50, targetHeightDp: 221)
+            back: CharacterSpriteFrame(resId: R.drawable.flare_block_back, anchorX01: 0.50, ballSourceX: 179.3, ballSourceY: 28.5, targetHeightDp: 248),
+            side: CharacterSpriteFrame(resId: R.drawable.flare_block_side, anchorX01: 0.50, ballSourceX: 199.1, ballSourceY: 26.9, targetHeightDp: 257),
+            front: CharacterSpriteFrame(resId: R.drawable.flare_block_front, anchorX01: 0.50, ballSourceX: 213.5, ballSourceY: 27.4, targetHeightDp: 221)
         ),
         rebound: CharacterDirectionalActionSprites(
             back: CharacterSpriteFrame(resId: R.drawable.flare_rebound_back, anchorX01: 0.50, targetHeightDp: 242.6),

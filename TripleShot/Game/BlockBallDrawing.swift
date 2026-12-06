@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of game/BlockBallDrawing.kt (Android 35474fa; new in 0497a72), statement by statement.
+// Port of game/BlockBallDrawing.kt (Android 890dd28; new in 0497a72; 890dd28 changed only its comment: a 1-on-1 block is
+// decided by game/BlockHand), statement by statement.
 // Kotlin `class BlockBallDrawing` -> a final class; its private `enum class Mode` is a private enum; the companion's
 // `const val`s and `smooth` are static members. A Kotlin `FloatArray(3)` is a three-element `[Float]` (a new array for
 // every `offset`, as Kotlin returns a new FloatArray); `fill(0f)` sets the three elements to 0. Float maths in the Kotlin
@@ -11,11 +12,12 @@ import Foundation
  * and bounce away from it; it should not hit the face 0.3-0.9 m (Kyra ~1.5 m) below the hand. The odds stay exactly as they
  * are now ... Choose the smoothest way with no visible jump or teleport").
  *
- * A 1-on-1 block is still decided at the old block picture's ball point (view/BasketballBlockArt.decidedBy), which lies
- * below or beside the raised hand that is drawn. So the ball is drawn a little away from where it really flies: as a block
- * nears, the drawn ball eases toward the drawn hand and is in it at the contact; then, as it bounces away, it eases back onto
- * its real path. The real ball, and so every decision (block, bounce, loose ball, rebound), is untouched: this only says how
- * far from the real ball to draw it, as an offset in metres (x, y, z of the court).
+ * A 1-on-1 block is decided at the blocker's hand from his height, jump and Blocking (game/BlockHand, owner 2026-12-06),
+ * which lies near, but not exactly at, the raised hand that is drawn (each picture's hand is where the artist put it). So
+ * the ball is drawn a little away from where it really flies: as a block nears, the drawn ball eases toward the drawn hand
+ * and is in it at the contact; then, as it bounces away, it eases back onto its real path. The real ball, and so every
+ * decision (block, bounce, loose ball, rebound), is untouched: this only says how far from the real ball to draw it, as an
+ * offset in metres (x, y, z of the court).
  *
  * The caller looks ahead (at most [EASE_IN_S]) for the coming contact and calls [expect] every frame while it sees one,
  * [expectNone] when it no longer does, [contact] when the block happens and [reset] when a new shot starts.

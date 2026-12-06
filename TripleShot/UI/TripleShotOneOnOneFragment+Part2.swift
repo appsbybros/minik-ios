@@ -1,8 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 35474fa), part 2 of 2: lines 1664-3441 (1662-3419 at 111205e,
-// 1658-3416 at b0a04a9, 1636-3383 at 6b21d6b, 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358 at 2ba5512) (spec
-// 16-one2). Android 35474fa (0497a72): "Exit game" in the possession question box asks first (`confirmLeaveGame`: the
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 828407f), part 2 of 2: lines 1665-3443 (1664-3441 at 35474fa,
+// 1662-3419 at 111205e, 1658-3416 at b0a04a9, 1636-3383 at 6b21d6b, 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358
+// at 2ba5512) (spec 16-one2). Android 828407f: the phone's Back (on iOS the exit control) opens `confirmLeaveGame` too,
+// during play and while the question box is open; after the game it goes home. Android 35474fa (0497a72): "Exit game"
+// in the possession question box asks first (`confirmLeaveGame`: the
 // team pause window's kind, staying is the default; Back and a tap beside it keep playing), and `leaveToHome` closes
 // that window. Android 111205e (9b10934): the bot's score line (`formatBotScoreText`) is ui/ScoreCell: "name \u{00B7} score" on one line
 // when it fits the cell (in a right-to-left screen still isolated as a whole), otherwise the isolated name and the
@@ -1609,7 +1611,8 @@ extension TripleShotOneOnOneFragment {
     /**
      * Exit game in the question box asks first, and staying is the default (lead 2026-12-06): once you answer, "Got it \u{2014}
      * continue game" appears where Exit game was, so a quick second tap left the game at once. The same kind of window as
-     * the team game's pause (keep playing, or Exit game); Back and tapping beside it keep playing too.
+     * the team game's pause (keep playing, or Exit game); Back and tapping beside it keep playing too. The phone's Back
+     * opens it as well, during play and while the question box is open (owner 2026-12-06); after the game it goes home.
      */
     func confirmLeaveGame() {
         if ended { leaveToHome(); return }

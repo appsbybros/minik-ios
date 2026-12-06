@@ -1,15 +1,14 @@
 import Foundation
 
-// Port of view/BasketballBlockArt.kt (Android 35474fa; new in 270341b, decidedBy / oldSizes / oldRegion and the spread-wing
-// lookup in 521cb6c), statement by statement.
+// Port of view/BasketballBlockArt.kt (Android 890dd28; new in 270341b), statement by statement. 890dd28 removed the
+// old-picture decision (decidedBy, oldSizes, oldRegion and the `replaced` map, added in 521cb6c): a 1-on-1 block is now
+// decided by game/BlockHand.
 // Kotlin `object BasketballBlockArt` -> an enum with static members. Drawable ids are their Android resource names
-// (R.drawable.x is a String); a Kotlin `Pair<Int, Float>` / `Pair<Int, Int>` is a `(first:, second:)` tuple. The
-// `by lazy` maps are static lets built once (`blocks` and `wings` statement by statement in a closure); the two
-// `ConcurrentHashMap`s (`finished`, `replaced`) are dictionaries behind one lock, and `apply` keeps Kotlin's
-// `getOrPut` (the set is made outside the lock; a racing first result wins, as ConcurrentMap.getOrPut). `set.copy(block =
-// block)` is a mutated copy. `wings.entries.firstOrNull { ... }` looks for the one entry with that picture (each new
-// picture is in the map once, so the dictionary's order does not matter). Every function has the labelled form (the
-// Kotlin parameter names) and the positional form, with the Kotlin defaults.
+// (R.drawable.x is a String); a Kotlin `Pair<Int, Float>` is a `(first:, second:)` tuple. The `by lazy` maps are static
+// lets built once (`blocks` and `wings` statement by statement in a closure); the `ConcurrentHashMap` `finished` is a
+// dictionary behind a lock, and `apply` keeps Kotlin's `getOrPut` (the set is made outside the lock; a racing first
+// result wins, as ConcurrentMap.getOrPut). `set.copy(block = block)` is a mutated copy. Every function has the labelled
+// form (the Kotlin parameter names) and the positional form, with the Kotlin defaults.
 
 /**
  * Block pictures with one hand reaching higher (owner 2026-12-05, about the website picture where Dunkicorn jumps to
@@ -19,17 +18,19 @@ import Foundation
  * Dunkicorn, Ace 23, Buddy 23, BOB and Rooza blocked with their `basket_<id>_extra_03/04/05` pictures (front, back, side;
  * BasketballSupplement), Gaya with `basket_kyra_extra_03/04/05` (and their spread-wing copies `basket_kyra_wings_block_*`)
  * and Kyra with `basket_kyra_original_27/28/29` (BasketballFeedbackArt): both arms straight up side by side, like catching
- * or cheering. Maya, Mia, Coach 67, Comet and Flare already block with one arm higher and keep their pictures.
+ * or cheering. Maya, Mia, Coach 67, Comet and Flare already block with one arm higher and keep their pictures; the middle
+ * of their high hand is those pictures' ball point (TripleShotCharacterVisuals, measured 2026-12-06).
  *
  * Each new picture was made with Codex from the old block picture: one arm stretched up as high as it reaches with the
  * open hand toward the ball (in the front and back views the arm on the picture's right, in the side view the arm toward
  * the shooter), the other arm lower and out for balance; face, clothes, number, legs and body as before. It was fitted
  * back onto the old picture's body (SIFT features, similarity transform), so the body keeps exactly its drawn size and
  * place: the feet anchor is the old picture's anchor and the px per dp is the old picture's ([madeFrom]). The ball point
- * is the middle of the high hand, for drawing only: a 1-on-1 block is still decided at the old picture's ball point
- * ([decidedBy], lead 2026-12-05: "1-on-1 block odds must not change. The owner asked only for the look"). Blocks are
- * drawn in the four views only (the three-quarter views have no block pictures). The side pictures with a number or a
- * word have drawn left-side copies (BasketballLeftArt); Gaya's have spread-wing copies (BasketballSpreadWings).
+ * is the middle of the high hand, for drawing only: the drawn ball meets it at a 1-on-1 block (game/BlockBallDrawing).
+ * Whether, when and where a 1-on-1 block happens comes from the blocker's height, Jumping and Blocking (game/BlockHand,
+ * owner 2026-12-06), no longer from any picture (until then from the old picture's ball point). Blocks are drawn in the
+ * four views only (the three-quarter views have no block pictures). The side pictures with a number or a word have drawn
+ * left-side copies (BasketballLeftArt); Gaya's have spread-wing copies (BasketballSpreadWings).
  *
  * Way back: game/SpriteSet.ONE_HAND_HIGHER_BLOCKS. To delete: this file, its calls in TripleShotCharacterVisualCatalog.find
  * and BasketballSpreadWings.wings, its entries in BasketballLeftArt.left and BasketballSpreadWings.body, and
@@ -127,12 +128,9 @@ enum BasketballBlockArt {
         return wings[resId]
     }
 
-    /// Kotlin `ConcurrentHashMap`s `finished` and `replaced`, behind one lock.
+    /// Kotlin `ConcurrentHashMap` `finished`, behind a lock.
     private static let lock = NSLock()
     nonisolated(unsafe) private static var finished: [String: CharacterSpriteSet] = [:]
-
-    /** Each new picture -> the old block picture it replaced in its character's pictures ([apply]). */
-    nonisolated(unsafe) private static var replaced: [ADrawableRes: CharacterSpriteFrame] = [:]
 
     /** [set] ([characterId]'s pictures) with the block pictures that reach up with one hand, as [enabled] allows. */
     static func apply(characterId: String, set: CharacterSpriteSet?,
@@ -144,11 +142,6 @@ enum BasketballBlockArt {
         let known = finished[characterId]
         lock.unlock()
         if let known = known { return known }
-        lock.lock()
-        if let old = set.block {
-            replaced[block.front.resId] = old.front; replaced[block.back.resId] = old.back; replaced[block.side.resId] = old.side
-        }
-        lock.unlock()
         var done = set
         done.block = block
         lock.lock()
@@ -161,63 +154,6 @@ enum BasketballBlockArt {
         return done
     }
 
-    /** One entry of `replaced`, read under the lock. */
-    private static func replacedFrame(_ resId: ADrawableRes) -> CharacterSpriteFrame? {
-        lock.lock()
-        defer { lock.unlock() }
-        return replaced[resId]
-    }
-
-    /**
-     * The old block picture whose ball point still decides a 1-on-1 block when [frame], a new picture (or Gaya's spread-wing
-     * copy of one), is drawn; null for any other picture. The high hand is 0.3 to 0.8 m (world) beside and up to 0.7 m above
-     * the old point (Kyra's 1.4 m above, her old point was at the chest), so deciding there changed how often blocks happen
-     * (TripleShotPremiumRenderer.socket with blockDecision, BasketballBlockArtTest.blocksAreDecidedAsWithTheOldPictures).
-     */
-    static func decidedBy(frame: CharacterSpriteFrame) -> CharacterSpriteFrame? {
-        if let old = replacedFrame(frame.resId) { return old }
-        guard let entry = wings.first(where: { $0.value.resId == frame.resId }) else { return nil }
-        return replacedFrame(entry.key).map { BasketballSpreadWings.spreadOf(frame: $0) }
-    }
-
-    /** The old block pictures' sizes in pixels (they are no longer in the characters' texture atlases). */
-    private static let oldSizes: [ADrawableRes: (first: Int, second: Int)] = [
-        R.drawable.basket_unicorn_32_extra_03: (first: 252, second: 336),
-        R.drawable.basket_unicorn_32_extra_04: (first: 219, second: 328),
-        R.drawable.basket_unicorn_32_extra_05: (first: 191, second: 344),
-        R.drawable.basket_unicorn_32_extra_05_left: (first: 191, second: 344),
-        R.drawable.basket_ace_23_extra_03: (first: 207, second: 340),
-        R.drawable.basket_ace_23_extra_04: (first: 185, second: 346),
-        R.drawable.basket_ace_23_extra_05: (first: 175, second: 351),
-        R.drawable.basket_ace_23_extra_05_left: (first: 175, second: 351),
-        R.drawable.basket_buddy_23_extra_03: (first: 208, second: 330),
-        R.drawable.basket_buddy_23_extra_04: (first: 184, second: 332),
-        R.drawable.basket_buddy_23_extra_05: (first: 173, second: 335),
-        R.drawable.basket_buddy_23_extra_05_left: (first: 173, second: 335),
-        R.drawable.basket_rooza_extra_03: (first: 263, second: 350),
-        R.drawable.basket_rooza_extra_04: (first: 257, second: 321),
-        R.drawable.basket_rooza_extra_05: (first: 211, second: 321),
-        R.drawable.basket_rooza_extra_05_left: (first: 211, second: 321),
-        R.drawable.basket_bob_extra_03: (first: 172, second: 335),
-        R.drawable.basket_bob_extra_04: (first: 168, second: 332),
-        R.drawable.basket_bob_extra_05: (first: 175, second: 330),
-        R.drawable.basket_kyra_extra_03: (first: 188, second: 360),
-        R.drawable.basket_kyra_extra_04: (first: 191, second: 360),
-        R.drawable.basket_kyra_extra_05: (first: 175, second: 360),
-        R.drawable.basket_kyra_original_27: (first: 209, second: 195),
-        R.drawable.basket_kyra_original_28: (first: 209, second: 195),
-        R.drawable.basket_kyra_original_29: (first: 209, second: 195),
-        R.drawable.basket_kyra_wings_block_front: (first: 646, second: 417),
-        R.drawable.basket_kyra_wings_block_back: (first: 640, second: 427),
-        R.drawable.basket_kyra_wings_block_side: (first: 459, second: 522)
-    ]
-
-    /** An old block picture (or its left-side copy) as an atlas region of its own size, for [decidedBy]'s point; else null. */
-    static func oldRegion(resId: ADrawableRes) -> TripleShotSpriteRegion? {
-        guard let size = oldSizes[resId] else { return nil }
-        return TripleShotSpriteRegion(0, 0, 0, 0, size.first, size.second)
-    }
-
     // Kotlin positional call forms.
     static func block(_ characterId: String?) -> CharacterDirectionalActionSprites? { return block(characterId: characterId) }
     static func spreadWings(_ resId: ADrawableRes) -> CharacterSpriteFrame? { return spreadWings(resId: resId) }
@@ -225,6 +161,4 @@ enum BasketballBlockArt {
                       _ enabled: Bool = SpriteSet.ONE_HAND_HIGHER_BLOCKS) -> CharacterSpriteSet? {
         return apply(characterId: characterId, set: set, enabled: enabled)
     }
-    static func decidedBy(_ frame: CharacterSpriteFrame) -> CharacterSpriteFrame? { return decidedBy(frame: frame) }
-    static func oldRegion(_ resId: ADrawableRes) -> TripleShotSpriteRegion? { return oldRegion(resId: resId) }
 }

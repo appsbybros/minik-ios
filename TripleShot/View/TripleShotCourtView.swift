@@ -1,14 +1,15 @@
 import Foundation
 import UIKit
 
-// Port of view/TripleShotCourtView.kt (TripleShotGame 35474fa; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
-// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-3137 at 35474fa (1-3130 at b0a04a9 and 111205e,
-// 1-2833 at 6b21d6b, 1-2770 at fea74ed, 1-2778 at 8720cf8, 1-2774 at 2ba5512, 1-2751 at 69f01a4, 1-2745 at 8cbb29e)
-// (spec 08-court1).
+// Port of view/TripleShotCourtView.kt (TripleShotGame 890dd28; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
+// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-3137 at 890dd28 and 35474fa (1-3130 at b0a04a9 and
+// 111205e, 1-2833 at 6b21d6b, 1-2770 at fea74ed, 1-2778 at 8720cf8, 1-2774 at 2ba5512, 1-2751 at 69f01a4, 1-2745 at
+// 8cbb29e) (spec 08-court1).
+// 890dd28: releaseSocket is only where the ball is drawn again (its `blockDecision`, the old block picture's ball point of
+// 521cb6c, is gone): a 1-on-1 block is decided by game/BlockHand (part 2's oneOnOneBlockHandWorld).
 // 35474fa: a blocked 1-on-1 shot is drawn meeting the drawn raised hand (game/BlockBallDrawing, 0497a72): the stored
 // humanShotBlockDrawing / botShotBlockDrawing and their clocks, and each shot frame looks ahead for the coming block
-// (lookAheadForBlock, part 2); releaseSocket can give the point a 1-on-1 block is decided at, the old block picture's
-// ball point (blockDecision, view/BasketballBlockArt.decidedBy, 521cb6c).
+// (lookAheadForBlock, part 2).
 // b0a04a9: a shot's ball goes on after the flight in the shooting games (SettlingBall / settlingBalls, game/ShotAftermath:
 // a basket's ball leaves the net slowed, a missed side-section flight ends early with soloMissIsOver, the ball bounces
 // and rolls with ReboundPhysics, fades once settled and is drawn with its alpha; 6aeefb4, bc12c16), also a live
@@ -1943,7 +1944,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
 
     func worldVerticalScale() -> Float { Float(3.35) / (Float(608) * backgroundTransform().scaleY) }
 
-    func releaseSocket(human: Bool, motion: TripleShotPlayerRenderer.Motion? = nil, blockDecision: Bool = false) -> CourtPoint {
+    func releaseSocket(human: Bool, motion: TripleShotPlayerRenderer.Motion? = nil) -> CourtPoint {
         let raw = human ? humanRendererState() : botRendererState()
         var state = raw
         if let motion = motion { state.motion = motion }
@@ -1952,8 +1953,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         var lifted = ground
         lifted.y = (foot - state.footY) / density * Float(0.012)
         let actor = TripleShotWorldActor(id: human ? "human" : "bot", position: lifted, state: state)
-        return gpuWorld.actorSocket(actor: actor, inFront: state.facing != TripleShotPlayerRenderer.Facing.BACK,
-                                    blockDecision: blockDecision)
+        return gpuWorld.actorSocket(actor: actor, inFront: state.facing != TripleShotPlayerRenderer.Facing.BACK)
     }
 
     func limitedGroundMove(x: Float, y: Float, tx: Float, ty: Float, limit: Float) -> APointF {

@@ -1,6 +1,6 @@
 // TripleShotCourtView+Part2.swift
 //
-// Port of android view/TripleShotCourtView.kt (Android 35474fa) lines 3138-6456 (3131-6364 at b0a04a9 and 111205e, 2834-5927 at 6b21d6b, 2771-5806 at fea74ed, 2779-5770 at 8720cf8,
+// Port of android view/TripleShotCourtView.kt (Android 890dd28) lines 3138-6487 (3138-6456 at 35474fa, 3131-6364 at b0a04a9 and 111205e, 2834-5927 at 6b21d6b, 2771-5806 at fea74ed, 2779-5770 at 8720cf8,
 // 2775-5766 at 2ba5512, 2752-5740 at 69f01a4, 2746-5725 at 8cbb29e; the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's) (spec 09-court2). 2ba5512
 // (856864a): a crossover and a spin start the person's hand switch through the floor (humanSwitchHands). 69f01a4 (a3f8ec2, 7dcf388): the dunk's
 // net swish and rim sounds, a loose ball that moves with ReboundPhysics against the solid 1-on-1 basket, and a bot that
@@ -9,9 +9,13 @@
 // escapes, the floor-metre shot plans (jump shots, layups, fadeaways) and the world-space dunk of both players,
 // defender positioning by defender level, body collisions, box-out, steals, blocks, loose ball, rebounds), the
 // local-bot / Shooting Challenge turn helpers, and the human and bot shot launchers (animateBotShot, setStation,
-// animateShot). 35474fa: a 1-on-1 block is decided at the old block picture's ball point (releaseSocket with
-// blockDecision, 521cb6c); the drawn ball meets the drawn raised hand (blockContact, blockDrawingClockS, blockDrawn,
-// lookAheadForBlock; game/BlockBallDrawing, 0497a72), and a new shot resets its block drawing.
+// animateShot). 890dd28: a 1-on-1 block, the person's and the computer's alike, is decided at the blocker's raised hand
+// from his height, jump and Blocking (game/BlockHand: oneOnOneBlockHandWorld, oneOnOneBlockTouchWorldM,
+// oneOnOneJumpProgress01), no longer at the old block picture's ball point (35474fa's releaseSocket with blockDecision,
+// 521cb6c) nor with oneOnOneBlockReach01 / BlockRules.handRadiusScale (both gone); the TRIPLE_BLOCK log says the floor gap,
+// the hand's top and its touch radius, and each 1-on-1 release (logOneOnOneRelease, debug builds). 35474fa: the drawn
+// ball meets the drawn raised hand (blockContact, blockDrawingClockS, blockDrawn, lookAheadForBlock;
+// game/BlockBallDrawing, 0497a72), and a new shot resets its block drawing.
 // fea74ed: the dunk's body stays in front of the ring and the ball rises in front of the rim, over it, then is pushed
 // across and down (game/DunkPath feetAtContact / takeOffShift / plan / glide01 / push01, 6a25958, c46650b); a dunk
 // pulls the net through NetReaction (33e7e87); a steal knocks the ball toward the stealer's side in court metres
@@ -21,7 +25,7 @@
 // (oneOnOneCanDunkFrom, game/DunkReach; the person's planned dunk falls back to the plan without it; 30884dd); every
 // steal hand is a Stealing-75 hand and whether it takes the ball is Stealing against Ball handling (StealOdds,
 // ONE_ON_ONE_STEAL_HAND_SKILL01; d01feaf); reaches for the ball and blocks grow with the real height (PlayerBody.forHeight,
-// oneOnOneBlockReach01 and BlockRules.handRadiusScale; d01feaf, fe5d8f1); the jump scale is PlayerBody.jumpScale; the
+// oneOnOneBlockReach01 and BlockRules.handRadiusScale; d01feaf, fe5d8f1; replaced by game/BlockHand in 890dd28); the jump scale is PlayerBody.jumpScale; the
 // person's steal lunges toward the drawn ball for StealReach.POSE_MS (oneOnOneHumanStealVisualOffset, 2720e9a).
 // b0a04a9: a defensive tap in 1-on-1 reaches at once or runs for the ball and reaches as soon as it is close enough
 // (oneOnOneHumanStealTap, stepOneOnOneStealChase, cancelOneOnOneStealChase), every tap gets an OneOnOneStealEvent for
@@ -2816,10 +2820,14 @@ extension TripleShotCourtView {
             dp(v: (43 + 22 * (Float(oneOnOneBotBlockRating) / 100)) * oneOnOneDefense.contestWindowScale)
 
         if (forward >= 0 && forward <= maxForward) && lateral <= maxLateral {
-            let reach = oneOnOneBlockReach01(shooterHuman: true)
-            ALog.i("TRIPLE_BLOCK", "bot contest reach01=\(AFormat.format("%.2f", reach)) handScale=\(AFormat.format("%.2f", BlockRules.handRadiusScale(reach01: reach)))" +
-                " shooterHeightM=\(javaString(oneOnOneHumanHeightM)) shooterJump=\(oneOnOneHumanJumpRating) defenderHeightM=\(javaString(oneOnOneBotHeightM))" +
-                " defenderJump=\(oneOnOneBotJumpRating) blocking=\(oneOnOneBotBlockRating)")
+            let feet = oneOnOneFeetWorld(human: false)
+            let shooter = oneOnOneFeetWorld(human: true)
+            var contest = "bot contest gapM=\(AFormat.format(ALocale.US, "%.2f", khypot(shooter.x - feet.x, shooter.z - feet.z)))"
+            contest += " handTopM=\(AFormat.format(ALocale.US, "%.2f", BlockHand.handHeightM(heightM: oneOnOneBotHeightM, jumping: oneOnOneBotJumpRating, progress01: 0.5)))"
+            contest += " touchM=\(AFormat.format(ALocale.US, "%.2f", BlockHand.touchRadiusM(blocking: oneOnOneBotBlockRating)))"
+            contest += " shooterHeightM=\(javaString(oneOnOneHumanHeightM)) shooterJump=\(oneOnOneHumanJumpRating)"
+            contest += " defenderHeightM=\(javaString(oneOnOneBotHeightM)) defenderJump=\(oneOnOneBotJumpRating) blocking=\(oneOnOneBotBlockRating)"
+            ALog.i("TRIPLE_BLOCK", contest)
             oneOnOneBotContestActive = true
             botPullBack = 0.62
             botBallVisible = false
@@ -2852,21 +2860,54 @@ extension TripleShotCourtView {
     }
 
     /**
-     * How well the defender's highest hand gets up to where this shooter lets the ball go: heights and jumps in metres
-     * (BlockRules, owner 2026-12-03). A layup or dunk is let go at the top of the whole jump.
+     * Where the raised hand of the 1-on-1 blocker ([blockerHuman]: the person) is at [atNanos] for a ball [ballY] high, in
+     * the court's world metres: from his height, his jump at that moment and the way to the shooter, brought down to the
+     * ball as far as his shoulders (game/BlockHand, owner 2026-12-06: height and ratings decide, not the picture). It
+     * decides every 1-on-1 block, the person's and the computer's alike.
      */
-    func oneOnOneBlockReach01(shooterHuman: Bool) -> Float {
-        let finish = shooterHuman ? oneOnOneHumanActiveFinish : oneOnOneBotActiveFinish
-        let share = finish == OneOnOneDriveFinish.JUMPER ? BlockRules.JUMP_SHOT_JUMP_SHARE : BlockRules.RIM_FINISH_JUMP_SHARE
-        let reach: Float
-        if shooterHuman {
-            reach = BlockRules.reach01(shooterHeightM: oneOnOneHumanHeightM, shooterJumping: oneOnOneHumanJumpRating,
-                                       defenderHeightM: oneOnOneBotHeightM, defenderJumping: oneOnOneBotJumpRating, jumpShare: share)
-        } else {
-            reach = BlockRules.reach01(shooterHeightM: oneOnOneBotHeightM, shooterJumping: oneOnOneBotJumpRating,
-                                       defenderHeightM: oneOnOneHumanHeightM, defenderJumping: oneOnOneHumanJumpRating, jumpShare: share)
-        }
-        return reach
+    func oneOnOneBlockHandWorld(blockerHuman: Bool, atNanos: Int64, ballY: Float) -> CourtPoint {
+        let feet = oneOnOneFeetWorld(human: blockerHuman)
+        let shooter = oneOnOneFeetWorld(human: !blockerHuman)
+        let progress: Float = blockerHuman
+            ? oneOnOneJumpProgress01(now: atNanos, started: oneOnOneHumanJumpStartedAtNanos, until: oneOnOneHumanJumpUntilNanos)
+            : oneOnOneJumpProgress01(now: atNanos, started: oneOnOneBotJumpStartedAtNanos, until: oneOnOneBotJumpUntilNanos)
+        let o = BlockHand.worldOffsetM(heightM: blockerHuman ? oneOnOneHumanHeightM : oneOnOneBotHeightM,
+                                       jumping: blockerHuman ? oneOnOneHumanJumpRating : oneOnOneBotJumpRating,
+                                       progress01: progress, towardX: shooter.x - feet.x, towardZ: shooter.z - feet.z,
+                                       ballWorldY: ballY)
+        return CourtPoint(x: feet.x + o[0], y: o[1], z: feet.z + o[2])
+    }
+
+    /**
+     * For the log: where a 1-on-1 shot ([human]: the person's) leaves the hand, its height in world metres and in body metres
+     * (/ BlockHand.WORLD_PER_REAL) beside BlockRules.releaseHeightM, and the floor gap to the other player (debug builds;
+     * measured 2026-12-06 for OneOnOneBlockShots.DRAWN_RELEASE_SHARE).
+     */
+    func logOneOnOneRelease(human: Bool, socket: CourtPoint) {
+        // Kotlin `if (!BuildConfig.DEBUG) return`: the Swift DEBUG build flag.
+        #if DEBUG
+        let heightM = human ? oneOnOneHumanHeightM : oneOnOneBotHeightM
+        let jumping = human ? oneOnOneHumanJumpRating : oneOnOneBotJumpRating
+        let me = oneOnOneFeetWorld(human: human); let other = oneOnOneFeetWorld(human: !human)
+        let hoop = worldHoop()
+        var line = "release \(human ? "person" : "bot") yM=\(AFormat.format(ALocale.US, "%.2f", socket.y))"
+        line += " bodyM=\(AFormat.format(ALocale.US, "%.2f", socket.y / BlockHand.WORLD_PER_REAL))"
+        line += " ruleM=\(AFormat.format(ALocale.US, "%.2f", BlockRules.releaseHeightM(heightM: heightM, jumping: jumping)))"
+        line += " heightM=\(javaString(heightM)) jumping=\(jumping) gapM=\(AFormat.format(ALocale.US, "%.2f", khypot(other.x - me.x, other.z - me.z)))"
+        line += " hoopM=\(AFormat.format(ALocale.US, "%.2f", khypot(hoop.x - me.x, hoop.z - me.z)))"
+        ALog.i("TRIPLE_BLOCK", line)
+        #endif
+    }
+
+    /** How far from the middle of the blocker's hand the ball's centre is still touched, world metres (game/BlockHand). */
+    func oneOnOneBlockTouchWorldM(blockerHuman: Bool) -> Float {
+        return BlockHand.touchRadiusWorldM(blocking: blockerHuman ? oneOnOneHumanBlockRating : oneOnOneBotBlockRating)
+    }
+
+    /** How far through a 1-on-1 jump that started at [started] and lands at [until] the player is at [now] (0 on the floor). */
+    func oneOnOneJumpProgress01(now: Int64, started: Int64, until: Int64) -> Float {
+        if started <= 0 || until <= started || now <= started || now >= until { return 0 }
+        return Float(now &- started) / Float(until &- started)
     }
 
     // MARK: - Shot-block physics hooks (Kotlin 5145-5243), called per physics sub-step
@@ -2883,12 +2924,10 @@ extension TripleShotCourtView {
         }
 
         let ball = humanShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale())
-        // Whether, when and where the ball meets the block: the old block picture's ball point, not the drawn high hand
-        // (view/BasketballBlockArt.decidedBy, lead 2026-12-05: "1-on-1 block odds must not change").
-        let handWorld = releaseSocket(human: false, motion: TripleShotPlayerRenderer.Motion.BLOCK, blockDecision: true)
-        // A short, low-jumping defender's hand hardly gets up to a tall, high-jumping shooter's release (BlockRules).
-        let reachMetres = (Float(0.38) + Float(0.12) * (oneOnOneBotBlockRating.toFloat() / Float(100))) *
-            BlockRules.handRadiusScale(reach01: oneOnOneBlockReach01(shooterHuman: true))
+        // Whether, when and where the ball meets the block: the computer's raised hand from its height, jump and Blocking
+        // (game/BlockHand, owner 2026-12-06), not a picture.
+        let handWorld = oneOnOneBlockHandWorld(blockerHuman: false, atNanos: ASystem.nanoTime(), ballY: ball.y)
+        let reachMetres = oneOnOneBlockTouchWorldM(blockerHuman: false)
         let distance = ksqrt((ball.x - handWorld.x) * (ball.x - handWorld.x) + (ball.y - handWorld.y) * (ball.y - handWorld.y) +
                              (ball.z - handWorld.z) * (ball.z - handWorld.z))
         if distance > reachMetres { return }
@@ -2919,10 +2958,9 @@ extension TripleShotCourtView {
         }
 
         let ball = botShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale())
-        // Decided at the old block picture's ball point, like the computer's block above.
-        let handWorld = releaseSocket(human: true, motion: TripleShotPlayerRenderer.Motion.BLOCK, blockDecision: true)
-        let reachMetres = (Float(0.38) + Float(0.12) * (oneOnOneHumanBlockRating.toFloat() / Float(100))) *
-            BlockRules.handRadiusScale(reach01: oneOnOneBlockReach01(shooterHuman: false))
+        // The person's raised hand, by the same rule as the computer's block above.
+        let handWorld = oneOnOneBlockHandWorld(blockerHuman: true, atNanos: ASystem.nanoTime(), ballY: ball.y)
+        let reachMetres = oneOnOneBlockTouchWorldM(blockerHuman: true)
         let distance = ksqrt((ball.x - handWorld.x) * (ball.x - handWorld.x) + (ball.y - handWorld.y) * (ball.y - handWorld.y) +
                              (ball.z - handWorld.z) * (ball.z - handWorld.z))
         if distance > reachMetres { return }
@@ -2941,8 +2979,8 @@ extension TripleShotCourtView {
 
     /**
      * A block just happened ([human]: the person blocked): the drawn ball bounces from the drawn (high) hand
-     * (game/BlockBallDrawing, drawing only). For the log: how far the real ball is from the point that decided the block
-     * and from the drawn hand, and the drawn ball from the drawn hand, in metres.
+     * (game/BlockBallDrawing, drawing only). For the log: how far the real ball is from the hand that decided the block
+     * (game/BlockHand) and from the drawn hand, and the drawn ball from the drawn hand, in metres.
      */
     func blockContact(human: Bool, ball: CourtPoint, decided: CourtPoint) -> String {
         let drawn = releaseSocket(human: human, motion: TripleShotPlayerRenderer.Motion.BLOCK)
@@ -2955,7 +2993,11 @@ extension TripleShotCourtView {
             return AFormat.format(ALocale.US, "%.2f",
                                   ksqrt((a.x - p.x) * (a.x - p.x) + (a.y - p.y) * (a.y - p.y) + (a.z - p.z) * (a.z - p.z)))
         }
-        return "ballToDecidingPointM=\(d(ball, decided)) ballToDrawnHandM=\(d(ball, drawn)) drawnBallToDrawnHandM=\(d(shown, drawn))"
+        var line = "ballToHandM=\(d(ball, decided)) handToDrawnHandM=\(d(decided, drawn)) ballToDrawnHandM=\(d(ball, drawn))"
+        line += " drawnBallToDrawnHandM=\(d(shown, drawn))"
+        line += " handM=\(AFormat.format(ALocale.US, "%.2f,%.2f,%.2f", decided.x, decided.y, decided.z))"
+        line += " drawnHandM=\(AFormat.format(ALocale.US, "%.2f,%.2f,%.2f", drawn.x, drawn.y, drawn.z))"
+        return line
     }
 
     /** Seconds on the clock of the block drawing of the shot that [blockerHuman] (the person, or the computer) contests. */
@@ -2974,9 +3016,9 @@ extension TripleShotCourtView {
 
     /**
      * Drawing only (game/BlockBallDrawing, lead 2026-12-06): looks up to BlockBallDrawing.EASE_IN_S ahead for the moment
-     * this 1-on-1 shot will be blocked, with the same test as the block itself (the ball within reach of the old block
-     * picture's ball point, then touching it on the shot's plane; the blocker's hands rise or fall on the jump's curve), so
-     * the drawn ball can ease into the drawn raised hand by then. The shot itself is a copy: nothing real changes.
+     * this 1-on-1 shot will be blocked, with the same test as the block itself (the ball within reach of the blocker's
+     * hand, game/BlockHand, which rises and falls with his jump; then touching it on the shot's plane), so the drawn ball
+     * can ease into the drawn raised hand by then. The shot itself is a copy: nothing real changes.
      */
     func lookAheadForBlock(blockerHuman: Bool, state: TripleShotPhysics.ShotState, geometry: TripleShotPhysics.Geometry) {
         let drawing = blockerHuman ? botShotBlockDrawing : humanShotBlockDrawing
@@ -2987,9 +3029,7 @@ extension TripleShotCourtView {
             : !oneOnOneHumanShotBlocked && oneOnOneBotContestActive
         if !contestOpen || state.elapsedSeconds > Self.ONE_ON_ONE_BLOCK_COLLISION_MAX_SECONDS { drawing.expectNone(nowS: nowS); return }
         let presentation = blockerHuman ? botShotPresentation : humanShotPresentation
-        let blockRating = blockerHuman ? oneOnOneHumanBlockRating : oneOnOneBotBlockRating
-        let reachMetres = (Float(0.38) + Float(0.12) * (blockRating.toFloat() / Float(100))) *
-            BlockRules.handRadiusScale(reach01: oneOnOneBlockReach01(shooterHuman: !blockerHuman))
+        let reachMetres = oneOnOneBlockTouchWorldM(blockerHuman: blockerHuman)
         let raw = blockerHuman ? humanRendererState() : botRendererState()
         var pose = raw
         pose.motion = TripleShotPlayerRenderer.Motion.BLOCK
@@ -2998,7 +3038,6 @@ extension TripleShotCourtView {
         lifted.y = (foot - pose.footY) / density * Float(0.012)
         let actor = TripleShotWorldActor(id: blockerHuman ? "human" : "bot", position: lifted, state: pose)
         let inFront = pose.facing != TripleShotPlayerRenderer.Facing.BACK
-        let decides = gpuWorld.actorSocket(actor: actor, inFront: inFront, blockDecision: true)
         let drawn = gpuWorld.actorSocket(actor: actor, inFront: inFront)
         let hoop = worldHoop(); let scale = worldVerticalScale()
         let radius = reachMetres * geometry.ballRadius / Float(0.21)
@@ -3009,16 +3048,17 @@ extension TripleShotCourtView {
             aheadS += Self.MAX_PHYSICS_SUBSTEP_SECONDS
             let at = now &+ (aheadS * Float(1e9)).toLong()
             if ahead.elapsedSeconds > Self.ONE_ON_ONE_BLOCK_COLLISION_MAX_SECONDS || at > until { break }
-            let liftPx: Float = blockerHuman ? oneOnOneHumanJumpOffsetPx(now: at) - oneOnOneHumanJumpOffsetPx(now: now)
-                : oneOnOneBotJumpOffsetPx(now: at) - oneOnOneBotJumpOffsetPx(now: now)
-            let lift = liftPx * Self.ONE_ON_ONE_BLOCK_RENDER_EXTRA_MULTIPLIER / density * Float(0.012)
-            let hand = CourtPoint(x: decides.x, y: decides.y + lift, z: decides.z)
             let ball = presentation.peek(state: ahead, geometry: geometry, hoop: hoop, verticalScale: scale)
+            let hand = oneOnOneBlockHandWorld(blockerHuman: blockerHuman, atNanos: at, ballY: ball.y)
             let dx = ball.x - hand.x; let dy = ball.y - hand.y; let dz = ball.z - hand.z
             if dx * dx + dy * dy + dz * dz > reachMetres * reachMetres { continue }
             let plane = presentation.planePoint(point: hand, geometry: geometry, hoop: hoop, scale: scale)
             let px = ahead.x - plane.0; let py = ahead.y - plane.1
             if px * px + py * py > radius * radius { continue }
+            // The drawn hand rises or falls with the drawn jump until then.
+            let liftPx: Float = blockerHuman ? oneOnOneHumanJumpOffsetPx(now: at) - oneOnOneHumanJumpOffsetPx(now: now)
+                : oneOnOneBotJumpOffsetPx(now: at) - oneOnOneBotJumpOffsetPx(now: now)
+            let lift = liftPx * Self.ONE_ON_ONE_BLOCK_RENDER_EXTRA_MULTIPLIER / density * Float(0.012)
             drawing.expect(nowS: nowS, inS: aheadS, toX: drawn.x - ball.x, toY: drawn.y + lift - ball.y, toZ: drawn.z - ball.z)
             return
         }
@@ -3444,6 +3484,7 @@ extension TripleShotCourtView {
                 botPullBack = releasePull
                 let rawStart = heldBotBallPosition()
                 let socket: CourtPoint? = oneOnOneEnabled ? releaseSocket(human: false) : nil
+                if let socket = socket { logOneOnOneRelease(human: false, socket: socket) }
                 let base = buildPhysicsGeometry()
                 let geometry = socket != nil
                     ? TripleShotRadialShot.geometry(base: base, release: socket!, hoop: worldHoop(), scale: worldVerticalScale())

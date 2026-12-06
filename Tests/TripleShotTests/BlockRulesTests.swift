@@ -1,9 +1,10 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test BlockRulesTest.kt (Android 6b21d6b, new in d01feaf, computer blocks in 9a6e3a4 /
-// 857d370, app/src/test/.../game): the same cases and numbers. JUnit `assertEquals(expected, actual, delta)` is
-// XCTAssertEqual with that accuracy; `x in a..b` is two comparisons.
+// Port of the Android unit test BlockRulesTest.kt (Android 890dd28, new in d01feaf, computer blocks in 9a6e3a4 /
+// 857d370, app/src/test/.../game; 890dd28 dropped the handRadiusScale check with the function): the same cases and
+// numbers. JUnit `assertEquals(expected, actual, delta)` is XCTAssertEqual with that accuracy; `x in a..b` is two
+// comparisons.
 
 final class BlockRulesTests: XCTestCase {
     private func r(_ id: String) -> BasketballRatings { return TripleShotCharacterRoster.find(id)!.ratings }
@@ -48,7 +49,6 @@ final class BlockRulesTests: XCTestCase {
         let shot = BlockRules.reach01(1.73, 75, 1.73, 75)
         let rim = BlockRules.reach01(1.73, 75, 1.73, 75, BlockRules.RIM_FINISH_JUMP_SHARE)
         XCTAssertTrue(within(shot, 0.8, 0.95) && within(rim, 0.55, 0.7), "\(shot) \(rim)")
-        XCTAssertEqual(1, BlockRules.handRadiusScale(shot), accuracy: 0.08)
     }
 
     func testTheRimContestSizeStaysInItsOldRange() {

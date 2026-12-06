@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of game/BlockRules.kt (Android 6b21d6b; new in d01feaf, computer blocks of jump shots in 9a6e3a4, rarer in
-// 857d370), statement by statement. Kotlin `object BlockRules` -> an enum with static members (`const val` ->
+// Port of game/BlockRules.kt (Android 890dd28; new in d01feaf, computer blocks of jump shots in 9a6e3a4, rarer in
+// 857d370; 890dd28 removed `handRadiusScale`: the 1-on-1 hand is game/BlockHand's), statement by statement. Kotlin `object BlockRules` -> an enum with static members (`const val` ->
 // `static let`). Every function has the labelled form (the Kotlin parameter names) and the positional form, with the
 // Kotlin default arguments on both. Float maths in the Kotlin operation order (long expressions are split into
 // sequential Float statements, never reassociated); `Float * Int` converts the Int first.
@@ -89,12 +89,6 @@ enum BlockRules {
         let skill: Float = 0.5 + 0.5 * Float(blocking.coerceIn(0, 100)) / 100
         return (0.3 + 0.9 * reach01.coerceIn(0, 1) * skill).coerceIn(0.3, 1.2)
     }
-
-    /**
-     * The 1-on-1 defender's hand is a ball-vs-hand collision; this scales its radius. 0 when the hand cannot get to
-     * the ball, 1 for two equal players, up to 1.15.
-     */
-    static func handRadiusScale(reach01: Float) -> Float { return (reach01.coerceIn(0, 1) * 1.15).coerceAtMost(1.15) }
 
     // -----------------------------------------------------------------------------------------------
     // Computer defenders against jump shots in team games (lead, 2026-12-03). The same reach rule both
@@ -185,7 +179,6 @@ enum BlockRules {
     static func rimContestSize(_ reach01: Float, _ blocking: Int) -> Float {
         return rimContestSize(reach01: reach01, blocking: blocking)
     }
-    static func handRadiusScale(_ reach01: Float) -> Float { return handRadiusScale(reach01: reach01) }
     static func closeness01(_ gapM: Float) -> Float { return closeness01(gapM: gapM) }
     static func position01(_ forwardM: Float, _ gapM: Float) -> Float { return position01(forwardM: forwardM, gapM: gapM) }
     static func goesUpChance(_ blockAggression: Int, _ closeness01: Float, _ position01: Float, _ levelScale: Float) -> Float {

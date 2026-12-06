@@ -1,7 +1,9 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 35474fa), part 1 of 2: lines 1-1663 (1-1661 at 111205e, 1-1657 at
-// b0a04a9, 1-1635 at 6b21d6b, 1-1633 at fea74ed) (spec 15-one1). Android 35474fa (0497a72): "Exit game" in the question
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 828407f), part 1 of 2: lines 1-1664 (1-1663 at 35474fa, 1-1661 at
+// 111205e, 1-1657 at b0a04a9, 1-1635 at 6b21d6b, 1-1633 at fea74ed) (spec 15-one1). Android 828407f: Back opens the same
+// "Leave the game?" window as Exit game (`confirmLeaveGame`) instead of leaving at once, and so does the iOS-only exit
+// control, which runs Back; after the game Back still goes home. Android 35474fa (0497a72): "Exit game" in the question
 // box asks first (part 2's `confirmLeaveGame`, the stored `leaveDialog` of Kotlin L3183 is declared here), and
 // `onDestroyView` closes that window. Android 111205e (9b10934): the bot's score cell chooses one or two
 // lines by its width (ui/ScoreCell, part 2's `formatBotScoreText`), so a layout-change listener shows the HUD again
@@ -374,13 +376,15 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             QaTapLog.watch("1v1", index, button)
         }
 
+        // Back asks first, like Exit game (owner 2026-12-06: "Yes let it ask"); Back again closes the window and play goes on.
         requireActivity().onBackPressedDispatcher.addCallback(
             viewLifecycleOwner,
-            AOnBackPressedCallback(true) { [weak self] _ in self?.leaveToHome() }
+            AOnBackPressedCallback(true) { [weak self] _ in self?.confirmLeaveGame() }
         )
         // iOS has no system Back (DESIGN 2.8 / 12.3, spec 15 section 10.2). The iOS-only exit control of the layout
-        // runs the activity's Back dispatch, i.e. the callback above: leaveToHome() at once, without confirmation,
-        // exactly what Android's Back key / edge swipe does on this screen.
+        // runs the activity's Back dispatch, i.e. the callback above: it opens the "Leave the game?" window, exactly what
+        // Android's Back key / edge swipe does on this screen (828407f). While that window shows, Back goes to the window
+        // first (AActivity.onBackPressed), which closes it and play goes on, as on Android.
         let iosExitControl: AView? = view.findViewById(TripleShotOneOnOneLayouts.IOS_EXIT_CONTROL_ID)
         iosExitControl?.setOnClickListener { [weak self] _ in self?.activity?.onBackPressed() }
 
