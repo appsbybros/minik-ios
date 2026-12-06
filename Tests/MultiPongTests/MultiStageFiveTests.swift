@@ -73,8 +73,12 @@ final class MultiStageFiveTests: XCTestCase {
             XCTAssertTrue(g.card(false).message.contains(row?.1[column] ?? "?"), language)
             let tour = CrossTutorial(players: 4, control: .beginner, names: ["You"])
             let template = MPTextCatalog.rows.first { $0.0.hasPrefix("Tap {0}'s side of the table {1} to serve there.") }?.1[column] ?? "?"
-            let opening = String(template[..<(template.range(of: "{0}")?.lowerBound ?? template.endIndex)])
-            XCTAssertTrue(tour.card(false).message.contains(opening), "\(language): \(tour.card(false).message)")
+            // Every fixed part of the template is in the card. The Hindi template starts with {0}: its opening is empty, and
+            // contains("") is false.
+            let parts = template.components(separatedBy: "{0}").flatMap { $0.components(separatedBy: "{1}") }.filter { !$0.isEmpty }
+            XCTAssertFalse(parts.isEmpty, language)
+            let message = tour.card(false).message
+            for part in parts { XCTAssertTrue(message.contains(part), "\(language): \(message)") }
         }
     }
 
@@ -87,6 +91,14 @@ final class MultiStageFiveTests: XCTestCase {
         preferences.crossGuideSeen = true
         let controller = MPController(experience: .full, preferences: preferences, repository: MPLocalRepository(defaults: store), onClose: { _ in })
         controller.openCross(learn: false, seed: 7)
+        // Android 0b03418 `ControlChoice.DEFAULT` (v36 report items 5 and 10): with nothing stored the level is Starter, so the
+        // help is the Starter line (0a88c47 CrossActivity.showHelp).
+        controller.showCrossHelp()
+        let starter = try XCTUnwrap(controller.crossHelp?.message)
+        XCTAssertEqual("Keep the ball on the table and send it to another player's colored arm. Move into reach, then tap or swipe when the ball comes close to aim. Starter gives you a longer return window.", starter)
+        controller.closeCrossHelp()
+        // Beginner keeps the court-tap wording.
+        preferences.control = .beginner
         controller.showCrossHelp()
         let message = try XCTUnwrap(controller.crossHelp?.message)
         XCTAssertEqual("Keep the ball on the table and send it to another player's colored arm. Serve: tap another player’s court to aim there, or tap your side and drag left or right. Return: move your paddle into the ball's path; it hits automatically.", message)
@@ -138,29 +150,33 @@ final class MultiStageFiveTests: XCTestCase {
         XCTAssertEqual("Drag left or right. The paddle hits automatically.", CrossPracticeGuide.tip(CrossPractice(step: try step(.returning)), false))
     }
 
-    /// Android c93e760 / d376d64 / dd94c09 CrossJourneyActivity: the brief, HUD and Help name the controls ("Controls: Beginner"); a
-    /// practice's HUD keeps four portrait lines, a team match's three; the fraction is isolated with no-break spaces (651245f).
+    /// Android c93e760 / d376d64 / dd94c09 CrossJourneyActivity: the brief, HUD and Help name the controls; a practice's HUD keeps
+    /// four portrait lines, a team match's three; the fraction is isolated with no-break spaces (651245f). Android 0b03418 (v36):
+    /// the app-wide level is Starter when nothing is stored. Android cd336d3 (owner's reports 11 and 21.2): the title, then the
+    /// explanation, then the controls / progress / lives line.
     @MainActor
     func testJourneyNamesTheControlsAndKeepsItsHudLines() throws {
         let (store, suite) = try defaults()
         defer { store.removePersistentDomain(forName: suite) }
         let preferences = MPPreferences(store)
         let model = CrossJourneyModel(page: .brief, players: 4, preferences: preferences, hebrew: false, audio: MPAudio(), onClose: {}, onOnlineTeams: { _ in })
-        XCTAssertEqual("Controls: Beginner", model.controls())
-        XCTAssertEqual("רמת השליטה: מתחילים", CrossJourneyModel(page: .brief, players: 4, preferences: preferences, hebrew: true, audio: MPAudio(), onClose: {}, onOnlineTeams: { _ in }).controls())
+        XCTAssertEqual("Controls: Starter", model.controls())
+        XCTAssertEqual("רמת השליטה: נינוחה", CrossJourneyModel(page: .brief, players: 4, preferences: preferences, hebrew: true, audio: MPAudio(), onClose: {}, onOnlineTeams: { _ in }).controls())
         let aim = try step(.aim)
         model.startJourney(aim)
         XCTAssertEqual(4, model.hudLines)
         let goal = try XCTUnwrap(model.practice?.goal)
-        XCTAssertEqual("Controls: Beginner · \u{2066}\u{2066}0\u{00a0}/\u{00a0}\(goal)\u{2069} · ♥ 3\u{2069}", model.hudScore)
+        XCTAssertEqual("Controls: Starter", model.hudControls)
+        XCTAssertEqual("\u{2066}0\u{00a0}/\u{00a0}\(goal)\u{2069} · ♥ 3", model.hudScore)
         XCTAssertEqual("Tap the gold target to start the next ball.", model.hudTip)
-        XCTAssertEqual(model.hudTitle + "\n" + (model.hudScore ?? "") + "\n" + model.hudTip, model.hud)
+        XCTAssertEqual(model.hudTitle + "\n" + model.hudTip + "\n" + (model.hudControls ?? "") + " · \u{2066}" + (model.hudScore ?? "") + "\u{2069}", model.hud)
         model.showHelp()
-        XCTAssertEqual("Controls: Beginner\n\n" + CrossPracticeGuide.instruction(CrossJourney.stages[aim], false), model.help)
+        XCTAssertEqual("Controls: Starter\n\n" + CrossPracticeGuide.instruction(CrossJourney.stages[aim], false, .starter), model.help)
         model.closeHelp()
         model.startTeamMatch(seed: 3)
         XCTAssertEqual(3, model.hudLines)
         XCTAssertNil(model.hudScore)
+        XCTAssertNil(model.hudControls)
         XCTAssertEqual("Team match", model.hudTitle)
         XCTAssertEqual("Tap an opponent’s side to serve", model.hudTip, "the learner serves first in a team match")
         model.back()
@@ -223,18 +239,22 @@ final class MultiStageFiveTests: XCTestCase {
         MPText.configure("es")
         XCTAssertEqual("Mesa 2", MPText.t("Table 2", "שולחן 2", false))
         XCTAssertEqual("Desempate por el 2.º puesto", MPText.t("Tie-break for 2nd place", "שובר שוויון על המקום השני", false))
-        XCTAssertEqual("La pelota tocó la red", MPText.t("Ball hit the net", "הכדור פגע ברשת", false), "not the catalog's {0} hit the net template")
-        XCTAssertEqual("Juego por equipos: prepara un remate", CrossText.setTitle(false))
+        // Android aefb7b4 (v36) replaced the team rally's "Ball hit the net" / "Your team's point" lines with catalog phrases, so
+        // their iOS-only rows are gone (RallyMessagesTests pins the new lines).
+        // Android 0a88c47 has its own row for the team set's title (AppTextLanguages1206), which replaces the iOS-only one.
+        XCTAssertEqual("Juego en equipo: prepara un remate", CrossText.setTitle(false))
         let starter = CrossTutorial(players: 4, control: .starter, names: ["You"])
         starter.next(); starter.next()
-        XCTAssertTrue(starter.card(false).message.hasSuffix("Inicial te da más tiempo para devolverla."), starter.card(false).message)
+        // Android 0b03418 reworded the Starter return hint ("... when the ball comes close to aim ..."); its Spanish is now the
+        // Android catalog row (v36), no longer the iOS-only translation of the old text.
+        XCTAssertTrue(starter.card(false).message.hasSuffix("Con el nivel Relajado tienes más tiempo para devolverla."), starter.card(false).message)
         MPText.configure("nl")
         XCTAssertEqual("Tafel 3", MPText.t("Table 3", "שולחן 3", false))
-        XCTAssertEqual("Punt voor jouw team", MPText.t("Your team's point", "נקודה לקבוצה שלכם", false))
         MPText.configure("ar")
         XCTAssertEqual("أُلغيت", MPText.t("Cancelled", "בוטל", false))
         MPText.configure("hi")
-        XCTAssertEqual("(✓ – आगे जाएँगे)", MPText.t("(✓ – through)", "(✓ – עלו)", false))
+        // Android 0a88c47's catalog has its own Hindi for this text now ("आगे गए").
+        XCTAssertEqual("(✓ – आगे गए)", MPText.t("(✓ – through)", "(✓ – עלו)", false))
         // Android's own rows are unchanged: a catalog text still shows Android's translation.
         XCTAssertEqual(MPTextCatalog.rows.first { $0.0 == "Final duel" }?.1[2], MPText.t("Final duel", "קרב גמר", false))
         MPText.configure("he")

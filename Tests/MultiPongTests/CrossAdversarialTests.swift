@@ -434,8 +434,9 @@ final class CrossAdversarialTests: XCTestCase {
         XCTAssertEqual([CrossRallyKind.missed], localEvents.rallies().map { $0.kind })
     }
 
-    // Kotlin: aFaultAtZeroByAnySeatLeavesTheScoreboardAloneButEndsTheRally
-    func testAFaultAtZeroByAnySeatLeavesTheScoreboardAloneButEndsTheRally() throws {
+    /// A seat at 0 loses nothing for its own error; a bad return still gives the sender (here the server) its point.
+    // Kotlin: aFaultAtZeroByAnySeatCostsThatSeatNothingButEndsTheRally
+    func testAFaultAtZeroByAnySeatCostsThatSeatNothingButEndsTheRally() throws {
         for g in tables {
             for seat in g.seats {
                 for kind in [CrossRallyKind.net, .out, .ownSide, .badServe] {
@@ -469,10 +470,12 @@ final class CrossAdversarialTests: XCTestCase {
                     XCTAssertEqual(kind, outcome.kind, label)
                     XCTAssertEqual(seat, outcome.faultOwner, label)
                     XCTAssertNil(outcome.receiver, label)
+                    let after: [Int] = kind == .badServe ? scores : scores.enumerated().map { $0.offset == server ? $0.element + 1 : $0.element }
                     XCTAssertTrue(outcome.floored, label)
-                    XCTAssertTrue(outcome.deltas.allSatisfy { $0 == 0 }, label)
-                    XCTAssertEqual(scores, outcome.scoresAfter, label)
-                    XCTAssertEqual(scores, r.scores, label)
+                    XCTAssertEqual(0, outcome.deltas[seat], label)
+                    XCTAssertEqual(zip(after, scores).map { $0 - $1 }, outcome.deltas, label)
+                    XCTAssertEqual(after, outcome.scoresAfter, label)
+                    XCTAssertEqual(after, r.scores, label)
                     XCTAssertEqual(1, outcome.rallyId)
                     XCTAssertEqual(g.wrap(server + 1), outcome.nextServer)
                     XCTAssertNil(outcome.winner)
@@ -1414,6 +1417,8 @@ final class CrossAdversarialTests: XCTestCase {
         private var scores: [Int]
         private var rally: Int
         private var striker = -1
+        /// Who hit the ball the current striker returned (-1 for the serve).
+        private var sender = -1
         private var serving = false
         private var bounces = 0
         private var legal: Int? = nil
@@ -1472,6 +1477,7 @@ final class CrossAdversarialTests: XCTestCase {
                 rally = e.referee.rallyId
                 XCTAssertEqual(crossMod(e.referee.firstServer + e.referee.ralliesPlayed, n), e.referee.server, "the serve rotates every rally")
                 striker = -1
+                sender = -1
                 serving = false
                 bounces = 0
                 legal = nil
@@ -1491,6 +1497,7 @@ final class CrossAdversarialTests: XCTestCase {
                 XCTAssertEqual(e.referee.server, seat, "only the server serves")
                 XCTAssertEqual(-1, striker, "one serve per rally")
                 striker = seat
+                sender = -1
                 serving = true
                 bounces = 0
                 legal = nil
@@ -1501,6 +1508,7 @@ final class CrossAdversarialTests: XCTestCase {
             XCTAssertEqual(serving ? 2 : 1, bounces, "contact only right after the legal bounce")
             XCTAssertEqual(legal, seat, "only the responsible receiver strikes")
             XCTAssertNotEqual(striker, seat)
+            sender = striker
             striker = seat
             serving = false
             bounces = 0
@@ -1541,14 +1549,26 @@ final class CrossAdversarialTests: XCTestCase {
                 return
             }
             var expected = Array(repeating: 0, count: n)
-            if o.kind == .missed { expected[o.striker] = 1 }
+            // The point goes to the striker of a missed ball, or to the sender of a ball returned badly; a bad serve gives none.
+            let gainer: Int?
+            switch o.kind {
+            case .missed:
+                gainer = o.striker
+            case .badServe:
+                gainer = nil
+            case .net, .out, .ownSide:
+                XCTAssertTrue(sender >= 0, "\(o)")
+                // Kotlin indexes with -1 here (an exception after the failed check); Swift skips it instead of crashing.
+                gainer = sender >= 0 ? sender : nil
+            }
+            if let gainer { expected[gainer] = 1 }
             if scores[loser] > 0 { expected[loser] = -1 }
             XCTAssertEqual(expected, o.deltas, "\(o)")
             XCTAssertEqual(scores[loser] == 0, o.floored, "\(o)")
             let after = zip(scores, o.deltas).map { $0 + $1 }
             XCTAssertEqual(after, o.scoresAfter, "\(o)")
-            let won = o.kind == .missed && after[o.striker] >= target
-            let expectedWinner: Int? = won ? o.striker : nil
+            let won: Bool = gainer.map { after[$0] >= target } ?? false
+            let expectedWinner: Int? = won ? gainer : nil
             XCTAssertEqual(expectedWinner, o.winner, "\(o)")
             XCTAssertEqual(crossMod(e.referee.firstServer + o.rallyId, n), o.nextServer, "\(o)")
             scores = after
@@ -1587,7 +1607,7 @@ final class CrossAdversarialTests: XCTestCase {
     func testAnAuthorityReopenedOverAndOverStillFinishesTheMatchByTheRules() throws {
         for players in 3...4 {
             let lineup = houseLineup(Array(["kyra", "mia", "june", "gaya"].prefix(players)))
-            var e = CrossEngine(seats: lineup, control: .beginner, target: 4, seed: Int64(77 + players))
+            var e = CrossEngine(seats: lineup, control: .beginner, target: 6, seed: Int64(77 + players))
             var random = MPKotlinRandom(intSeed: Int32(players))
             var outcomes: [CrossRallyOutcome] = []
             var victories = 0
@@ -1618,7 +1638,7 @@ final class CrossAdversarialTests: XCTestCase {
                     // A new process with its own random streams adopts the last checkpoint, sometimes on every substep.
                     next = random.nextIndex(4) == 0 ? 1 : 1 + random.nextIndex(600)
                     let state = e.exportState()
-                    e = CrossEngine(seats: lineup, control: .beginner, target: 4, seed: Int64(1000 + swaps))
+                    e = CrossEngine(seats: lineup, control: .beginner, target: 6, seed: Int64(1000 + swaps))
                     swaps += 1
                     try e.restoreState(state)
                     XCTAssertEqual(state.referee, e.referee.exportState())
@@ -1635,7 +1655,7 @@ final class CrossAdversarialTests: XCTestCase {
             }
             XCTAssertEqual(e.referee.scores, totals)
             if let winner = e.referee.winner {
-                XCTAssertEqual(4, e.referee.score(winner))
+                XCTAssertEqual(6, e.referee.score(winner))
             } else {
                 XCTFail("\(players) players: no winner")
             }

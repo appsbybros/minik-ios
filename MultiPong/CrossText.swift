@@ -1,8 +1,60 @@
 import Foundation
 
-/// Android cross/CrossText.kt (MinikCrossPong 5c1aa4d; working tree on 828c6fc, 2026-10-04): status and rally explanations from the local
-/// seat's point of view (EN/HE verbatim, gender-neutral Hebrew plural; Spanish, Arabic, Hindi and Dutch through `MPText`).
+/// Android cross/CrossText.kt (MinikCrossPong 5c1aa4d; working tree on 828c6fc, 2026-10-04; v36 round aefb7b4, 0b03418, 21237ac
+/// and ef36941): status and rally explanations from the local seat's point of view (EN/HE verbatim, gender-neutral Hebrew plural;
+/// Spanish, Arabic, Hindi and Dutch through `MPText`).
 enum CrossText {
+    /// Android ef36941 `teamName`: one team's players as a single name, in every interface language: "Flare and Mia", "Flare y Mia",
+    /// "Flare و Mia", Hebrew "you and Mia". The joining word is the catalog's " and ". Hebrew writes its ו on the next name, with a
+    /// maqaf only before a name that does not start with a Hebrew letter (like "ב־DNA" in the Academy's punctuation rules); Arabic
+    /// writes و on a name in Arabic letters; Spanish says "e" before an i sound ("Mia e Isabel"). Each name is isolated in the
+    /// reader's direction (`MPMatchText.inText`, as on the score cards), so a name in the other writing direction never moves the
+    /// joining word or the order. Names may arrive already isolated (online play).
+    static func teamName(_ names: [String], hebrew he: Bool = MPText.language == "he") -> String {
+        let and = MPText.t(" and ", " ו־", he)
+        let language = he ? "he" : MPText.language
+        var text = ""
+        for (i, name) in names.enumerated() {
+            if i > 0 {
+                // Android `filterNot { Character.getType(it) == Character.FORMAT }`: isolates and marks do not count as letters.
+                var plain = String.UnicodeScalarView()
+                plain.append(contentsOf: name.unicodeScalars.filter { $0.properties.generalCategory != .format })
+                text += join(and, String(plain), language)
+            }
+            text += MPMatchText.inText(name, rtl: he || MPText.rtl)
+        }
+        return text
+    }
+    private static func join(_ and: String, _ next: String, _ language: String) -> String {
+        guard let first = next.unicodeScalars.first else { return and }
+        switch language {
+        case "he":
+            // Hebrew letters alef to tav (U+05D0 to U+05EA): the ו joins without the maqaf.
+            guard (0x05D0...0x05EA).contains(first.value) else { return and }
+            var scalars = and.unicodeScalars
+            if scalars.last == "\u{05BE}" { scalars.removeLast() }
+            return String(scalars)
+        case "ar":
+            // Android Character.UnicodeBlock.ARABIC (U+0600 to U+06FF): و joins the next word (trimEnd).
+            guard (0x0600...0x06FF).contains(first.value) else { return and }
+            var scalars = and.unicodeScalars
+            while let last = scalars.last, last.properties.isWhitespace { scalars.removeLast() }
+            return String(scalars)
+        case "es":
+            let w = Array(next.lowercased().unicodeScalars)
+            let at = w.count >= 2 && w[0] == "h" && (w[1] == "i" || w[1] == "\u{ED}") ? 1 : 0
+            let i: Unicode.Scalar? = at < w.count ? w[at] : nil
+            let after: Unicode.Scalar? = at + 1 < w.count ? w[at + 1] : nil
+            let vowels = Set("aeiou\u{E1}\u{E9}\u{F3}\u{FA}".unicodeScalars)
+            var isSound = i == "\u{ED}"
+            if i == "i" {
+                if let after { isSound = !vowels.contains(after) } else { isSound = true }
+            }
+            return isSound ? and.replacingOccurrences(of: " y ", with: " e ") : and
+        default:
+            return and
+        }
+    }
     // ---- team play (Android CrossText, 5c1aa4d) ----
     static func setTitle(_ he: Bool) -> String { MPText.t("Team play: set up a smash", "משחק קבוצתי: מכינים הנחתה", he) }
     static func setButton(_ he: Bool) -> String { MPText.t("Set up teammate", "הרמה לחבר", he) }
@@ -18,6 +70,21 @@ enum CrossText {
         if e.setArmed { return MPText.t("Set ready! Meet the ball to lift it to your teammate", "ההרמה מוכנה! פגשו את הכדור כדי להרים לחבר", he) }
         return MPText.t("Double-tap near the ball to set up your teammate's smash", "הקישו פעמיים ליד הכדור להרמה לחבר שינחית", he)
     }
+    /// Android 0b03418 `teamPlayTip`: team games at the app-wide level: what to do while the ball is in play. `beginner` is the
+    /// screen's own Beginner text.
+    static func teamPlayTip(_ e: CrossEngine, _ he: Bool, beginner: String) -> String {
+        switch e.control {
+        case .beginner: return beginner
+        case .pro: return MPText.t("Swipe through the ball toward a player", "החליקו דרך הכדור לעבר שחקן", he)
+        case .starter, .standard:
+            return MPText.t("Choose your target. Move to the ball and tap when it comes close.", "בחרו יעד. זוזו אל הכדור והקישו כשהוא מתקרב.", he)
+        }
+    }
+    /// Android 0b03418 `teamServeTip`: the team serve hint: `tap` for the tapping levels, a swipe through the ball at Pro.
+    static func teamServeTip(_ e: CrossEngine, _ he: Bool, tap: String) -> String {
+        if e.control == .pro { return MPText.t("Your serve: swipe up through the ball toward a player", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן", he) }
+        return tap
+    }
     /// Android 971e958 `receivingSetTip`: while the teammate's high pass comes to the local player, wait for its bounce; once it
     /// has bounced (receivable), swipe up through it to smash. Replaces "Swipe now to smash!" on the journey and team courts.
     static func receivingSetTip(_ e: CrossEngine, _ he: Bool) -> String {
@@ -26,63 +93,126 @@ enum CrossText {
         }
         return MPText.t("Your teammate is setting for you. Wait for the bounce.", "חבר הקבוצה מרים לכם. חכו לקפיצה בצד שלכם.", he)
     }
-    /// Why the rally ended and which team scored. Android shows English or Hebrew only; iOS (stage 5, owner decision) shows its
-    /// own translations in the other languages (MPTextIOS).
-    static func teamOutcome(_ e: CrossEngine, local: Int, _ he: Bool) -> String? {
+    /// Android aefb7b4 `teamOutcome`: team games: who missed or erred, then which team scored (owner report v36 item 21.3: a house
+    /// player's miss must never look like a point handed to the wrong team). `names` are by seat; nil (a screen that does not pass
+    /// them yet) uses the engine's seat names.
+    static func teamOutcome(_ e: CrossEngine, local: Int, names: [String]? = nil, _ he: Bool) -> String? {
         if e.referee.phase != .resolved { return nil }
         guard let o = e.referee.lastOutcome else { return nil }
-        func tr(_ en: String, _ h: String) -> String { MPText.t(en, h, he) }
-        let why: String
-        switch o.kind {
-        case .net: why = tr("Ball hit the net", "הכדור פגע ברשת")
-        case .out: why = tr("Ball went out", "הכדור יצא מחוץ לשולחן")
-        case .badServe: why = tr("Serve fault", "הגשה לא חוקית")
-        case .ownSide: why = tr("Ball returned to the striker's side", "הכדור חזר לצד החובט")
-        case .missed: why = tr("Ball was not returned", "הכדור לא הוחזר")
-        }
+        let why = reason(o, names: names ?? e.seats.map { $0.name }, local: local, hebrew: he)
         guard let scored = e.geometry.seats.first(where: { $0 < o.deltas.count && o.deltas[$0] > 0 }) else { return why }
-        let point = e.teams?.same(scored, local) == true ? tr("Your team's point", "נקודה לקבוצה שלכם") : tr("Other team's point", "נקודה לקבוצה היריבה")
-        return why + " · " + point
+        let point = e.teams?.same(scored, local) == true ? phrase("your team {0}", "הקבוצה שלכם {0}", he, signed(1, hebrew: he))
+            : phrase("the other team {0}", "הקבוצה היריבה {0}", he, signed(1, hebrew: he))
+        return why + ": " + point
+    }
+    /// Android aefb7b4 `finishedStatus`: a finished fixture (owner report v36, lead follow-up): never "Saving result…" over the
+    /// deciding rally. An elimination table that ends with two left says who went out (and, with `duelNext`, that the final duel
+    /// follows); any other finished fixture keeps the deciding point's message. nil when there is nothing to say.
+    static func finishedStatus(_ m: CrossMatch, names: [String], last: CrossRallyOutcome?, hebrew he: Bool, duelNext: Bool) -> String? {
+        if !m.finished { return nil }
+        if m.goal == .topTwo {
+            guard let gone = m.eliminated.last else { return nil }
+            let head = gone == m.localSeat ? phrase("You are out!", "יצאתם מהמשחק!", he)
+                : phrase("{0} is out!", "{0} מחוץ למשחק!", he, name(names, gone))
+            if duelNext { return head + " " + phrase("Final duel next: first to {0} wins.", "עכשיו קרב גמר: הראשון ל־{0} מנצח.", he, "\(m.target)") }
+            return head
+        }
+        guard let o = last else { return nil }
+        return outcome(o, names: m.active.map { name(names, $0) }, local: m.engine.localSeat, hebrew: he, classic: m.engine.scoring == .classic)
     }
 
     private static func name(_ names: [String], _ seat: Int?) -> String {
         guard let seat, seat >= 0, seat < names.count else { return "?" }
         return names[seat]
     }
-    static func outcome(_ o: CrossRallyOutcome, names: [String], local: Int?, hebrew he: Bool) -> String {
-        MPText.t(outcomeRaw(o, names: names, local: local, hebrew: he))
+    /// Android aefb7b4 `phrase`: a catalog phrase with {0}, {1} filled in: Hebrew from `he`, other languages from the catalog's own
+    /// column for this exact key (never a fuzzy template match, so "You missed {0}'s shot" cannot be read as "{0} missed {1}'s shot").
+    private static func phrase(_ key: String, _ he: String, _ hebrew: Bool, _ args: String...) -> String {
+        var text = hebrew ? he : (MPText.translated(key, MPText.language) ?? key)
+        for (i, value) in args.enumerated() { text = text.replacingOccurrences(of: "{\(i)}", with: value) }
+        return text
     }
-    private static func outcomeRaw(_ o: CrossRallyOutcome, names: [String], local: Int?, hebrew he: Bool) -> String {
+    private static func delta(_ o: CrossRallyOutcome, _ seat: Int) -> Int { seat >= 0 && seat < o.deltas.count ? o.deltas[seat] : 0 }
+    /// Android aefb7b4 `outcome`: the rally explanation shown in the status line. `classic`: the two-player game (the elimination
+    /// final duel), where every error gives the opponent the point and nobody loses one; otherwise the 3/4-player rules (owner
+    /// report v36 item 1): a missed ball or a bad return gives the sender +1 and costs the player who failed -1 (not below 0); a
+    /// bad serve only costs the server.
+    static func outcome(_ o: CrossRallyOutcome, names: [String], local: Int?, hebrew he: Bool, classic: Bool = false) -> String {
         func n(_ seat: Int?) -> String { name(names, seat) }
+        // Elimination: who is out (or who reached the target), then the point won on that rally, if any.
+        let firstGain = o.deltas.indices.first { o.deltas[$0] > 0 }
+        let won = firstGain.map { " · \(n($0)) \(signed(1, hebrew: he))" } ?? ""
         if let out = o.eliminated {
             let why = o.kind == .missed ? MPText.t("missed at 0", "החמצה ב־0", he) : MPText.t("error at 0", "טעות ב־0", he)
-            return MPText.t("\(n(out)) dropped below zero and is out! (\(why))", "\(n(out)) מתחת לאפס ומחוץ למשחק! (\(why))", he)
+            let head = out == local ? phrase("You dropped below zero and are out! ({0})", "ירדתם מתחת לאפס ויצאתם מהמשחק! ({0})", he, why)
+                : MPText.t("\(n(out)) dropped below zero and is out! (\(why))", "\(n(out)) מתחת לאפס ומחוץ למשחק! (\(why))", he)
+            return head + won
         }
         if let t = o.targetReached {
             let reached = t >= 0 && t < o.scoresAfter.count ? o.scoresAfter[t] : 0
+            if t == local {
+                return phrase("You reached {0}! The player with the fewest points is out", "הגעתם ל־{0}! מי שיש לו/ה הכי מעט נקודות יוצא/ת", he, "\(reached)")
+            }
             return MPText.t("\(n(t)) reached \(reached)! The player with the fewest points is out", "\(n(t)) הגיע/ה ל־\(reached)! מי שיש לו/ה הכי מעט נקודות יוצא/ת", he)
         }
-        let s = o.striker, r = o.receiver
-        let owner = o.faultOwner ?? s
-        let zero = MPText.t(" (already at 0 — no change)", " (כבר ב־0, ללא שינוי)", he)
-        let change = o.floored ? zero : ": −1"
+        let loser = o.loser ?? o.striker
+        let why = reason(o, names: names, local: local, hebrew: he)
+        // Android: ", ", or the Arabic comma in Arabic.
+        let comma = !he && MPText.language == "ar" ? "\u{060C} " : ", "
+        guard let gainer = firstGain else {
+            // A bad serve (3/4 players) or a forgiven error at 0: nobody gains.
+            return why + (o.floored ? MPText.t(" (already at 0 — no change)", " (כבר ב־0, ללא שינוי)", he) : ": " + signed(-1, hebrew: he))
+        }
+        let gain = "\(n(gainer)) \(signed(1, hebrew: he))"
+        if classic { return why + ": " + gain }
+        let lost: String
+        if delta(o, loser) < 0 { lost = "\(n(loser)) \(signed(-1, hebrew: he))" }
+        else if loser == local { lost = phrase("You stay at 0", "אתם נשארים ב־0", he) }
+        else { lost = phrase("{0} stays at 0", "{0} נשאר/ת ב־0", he, n(loser)) }
+        return why + ": " + gain + comma + lost
+    }
+    /// Android aefb7b4 `signed`: "+1" / "−1". In Hebrew and Arabic text a left-to-right mark keeps the sign on the left of the
+    /// digit; without it the bidi algorithm draws "1+" and "1−" (seen on the Pixel 3 in the v36 round).
+    static func signed(_ delta: Int, hebrew he: Bool) -> String {
+        (he || MPText.rtl ? "\u{200E}" : "") + (delta < 0 ? "\u{2212}" : "+") + String(abs(delta))
+    }
+    /// Android aefb7b4 `reason`: what happened, without the points: who missed whose ball, or whose shot or serve was the error.
+    private static func reason(_ o: CrossRallyOutcome, names: [String], local: Int?, hebrew he: Bool) -> String {
+        func n(_ seat: Int?) -> String { name(names, seat) }
+        let owner = o.faultOwner ?? o.striker
+        let mine = owner == local
         switch o.kind {
         case .missed:
-            let index = r ?? -1
-            let delta = index >= 0 && index < o.deltas.count ? o.deltas[index] : 0
-            let lost = delta < 0 ? "−1" : MPText.t("stays 0", "נשאר/ת 0", he)
-            if he { return "החמצה של \(n(r)) מול \(n(s)): \(n(s)) +1, \(n(r)) \(lost)" }
-            if MPText.language == "en" { return "\(n(r)) missed \(s == local ? "your" : n(s) + "'s") shot: \(n(s)) +1, \(n(r)) \(lost)" }
-            return MPText.t("\(n(r)) missed: \(n(s)) +1, \(n(r)) \(lost)")
-        case .net: return MPText.t("\(n(owner)) hit the net", "פגיעה ברשת של \(n(owner))", he) + change
-        case .out: return MPText.t("\(n(owner)): the ball landed out", owner == local ? "הכדור שלכם יצא מהשולחן" : "הכדור של \(n(owner)) יצא מהשולחן", he) + change
-        case .ownSide: return MPText.t("\(n(owner)): the ball landed on their own side", owner == local ? "הכדור שלכם נחת בצד שלכם" : "הכדור של \(n(owner)) נחת בצד של \(n(owner))", he) + change
-        case .badServe: return MPText.t("\(n(owner)): the serve was not legal", "הגשה לא חוקית של \(n(owner))", he) + change
+            let r = o.receiver, s = o.striker
+            if r == local { return phrase("You missed {0}'s shot", "החמצתם את החבטה של {0}", he, n(s)) }
+            if s == local { return phrase("{0} missed your shot", "החמצה של {0} מול החבטה שלכם", he, n(r)) }
+            return phrase("{0} missed {1}'s shot", "החמצה של {0} מול {1}", he, n(r), n(s))
+        case .net: return mine ? phrase("You hit the net", "פגעתם ברשת", he) : phrase("{0} hit the net", "פגיעה ברשת של {0}", he, n(owner))
+        case .out:
+            return mine ? phrase("Your shot landed out", "הכדור שלכם יצא מהשולחן", he) : phrase("{0}'s shot landed out", "הכדור של {0} יצא מהשולחן", he, n(owner))
+        case .ownSide:
+            return mine ? phrase("Your shot landed on your own side", "הכדור שלכם נחת בצד שלכם", he)
+                : phrase("{0}'s shot landed on their own side", "הכדור של {0} נחת בצד של {0}", he, n(owner))
+        case .badServe:
+            return mine ? phrase("Your serve was not legal", "ההגשה שלכם לא חוקית", he) : phrase("{0}'s serve was not legal", "הגשה לא חוקית של {0}", he, n(owner))
         }
     }
+    /// Android aefb7b4 `inFlight`: while a ball flies toward no legal receiver yet known (a forecast fault, a peer before its first
+    /// forecast), the status names the shot in the air instead of the old generic "Rally" (owner report v36 item 18.2).
+    static func inFlight(_ e: CrossEngine, names: [String], hebrew he: Bool) -> String {
+        inFlight(striker: e.referee.striker, local: e.localSeat, serve: e.referee.hits == 0, names: names, hebrew: he)
+    }
+    static func inFlight(striker: Int, local: Int?, serve: Bool, names: [String], hebrew he: Bool) -> String {
+        if striker == local {
+            return serve ? phrase("Your serve is on its way", "ההגשה שלכם בדרך", he) : phrase("Your shot is on its way", "החבטה שלכם בדרך", he)
+        }
+        let who = name(names, striker)
+        return serve ? phrase("{0}'s serve is on its way", "ההגשה של {0} בדרך", he, who) : phrase("{0}'s shot is on its way", "החבטה של {0} בדרך", he, who)
+    }
     /// Whole-fixture status: eliminations, the table change, spectating and the final duel; else the rally status. `names` are in
-    /// fixture (roster) order.
-    static func matchStatus(_ m: CrossMatch, names: [String], last: CrossRallyOutcome?, hebrew he: Bool) -> String {
+    /// fixture (roster) order. Android aefb7b4 `finalDuel`: this match is a final duel fixture of its own (a friendly elimination
+    /// table's last two, opened right after the table): it says so until its first point (owner report v36 item 18.2).
+    static func matchStatus(_ m: CrossMatch, names: [String], last: CrossRallyOutcome?, hebrew he: Bool, finalDuel: Bool = false) -> String {
         func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
         let left = m.active.count
         if m.transition != nil {
@@ -100,7 +230,7 @@ enum CrossText {
         if m.localOut && !m.finished { return tr("You are out. Watching the rest of the match.", "יצאתם מהמשחק. צופים בהמשך.") }
         let stageNames = m.active.map { name(names, $0) }
         let base = status(m.engine, names: stageNames, last: last, hebrew: he)
-        if m.duel && m.engine.referee.ralliesPlayed == 0 && m.engine.referee.phase == .awaitingServe {
+        if m.engine.referee.ralliesPlayed == 0 && (m.duel && m.engine.referee.phase == .awaitingServe || finalDuel && m.active.count == 2) {
             return tr("Final duel: \(stageNames.joined(separator: " vs ")). First to \(m.target)!", "קרב גמר: \(stageNames.joined(separator: " מול ")). הראשון ל־\(m.target)!") + "\n" + base
         }
         if m.pending { return base + " \u{00b7} " + tr("Tie for the fewest points: play on!", "תיקו בתחתית: ממשיכים לשחק!") }
@@ -109,28 +239,46 @@ enum CrossText {
         }
         return base
     }
+    /// Android 21237ac `serveHint`: with two players (final duel, tie-break) there is one opponent and the drag places the ball
+    /// across that player's half (CrossAimMap), so the hint never offers a choice of player (final QA of the v36 round).
+    static func serveHint(_ control: CrossControl, players: Int, hebrew he: Bool) -> String {
+        func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
+        let duel = players == 2
+        if control == .pro && duel { return tr("Your serve: swipe up through the ball toward your opponent", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר היריב") }
+        if control == .pro { return tr("Your serve: swipe up through the ball toward a player", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן") }
+        if duel { return tr("Your serve: tap your side. Drag sideways to aim left or right", "ההגשה שלכם: הקישו בצד שלכם. גררו הצידה כדי לכוון ימינה או שמאלה") }
+        return tr("Your serve: tap your side. Drag sideways to choose who gets it", "ההגשה שלכם: הקישו בצד שלכם. גררו הצידה כדי לבחור למי")
+    }
+    /// Android 21237ac `returnHint`: with two players nothing chooses a player (the 🎯 always marks the one opponent).
+    static func returnHint(_ control: CrossControl, players: Int, hebrew he: Bool) -> String {
+        func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
+        let duel = players == 2
+        switch control {
+        case .beginner:
+            if duel { return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to aim", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לכוון") }
+            return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to choose who gets it (🎯)", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לבחור למי (🎯)")
+        // Android b0cdeb3 / 0b03418.
+        case .starter:
+            return tr("Move into reach, then tap or swipe when the ball comes close to aim. Starter gives you a longer return window.", "זזים אל הכדור, וכשהכדור מתקרב מקישים או מחליקים כדי לכוון. בשליטה נינוחה יש יותר זמן להחזרה.")
+        case .standard: return tr("Tap as the ball reaches your paddle; drag sideways to aim", "הקישו כשהכדור מגיע למחבט; גררו הצידה לכיוון")
+        case .pro:
+            if duel { return tr("Swipe through the ball toward your opponent", "החליקו דרך הכדור לעבר היריב") }
+            return tr("Swipe through the ball toward a player", "החליקו דרך הכדור לעבר שחקן")
+        }
+    }
     static func status(_ e: CrossEngine, names: [String], last: CrossRallyOutcome?, hebrew he: Bool) -> String {
         func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
         if e.paused { return tr("Paused — tap ▶ to continue", "מושהה — הקישו ▶ כדי להמשיך") }
         let ref = e.referee
         switch e.status {
-        case .yourServe:
-            if e.control == .pro { return tr("Your serve: swipe up through the ball toward a player", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן") }
-            return tr("Your serve: tap your side. Drag sideways to choose who gets it", "ההגשה שלכם: הקישו בצד שלכם. גררו הצידה כדי לבחור למי")
+        case .yourServe: return serveHint(e.control, players: e.players, hebrew: he)
         case .otherServe: return tr("\(name(names, ref.server)) is serving", "הגשה: \(name(names, ref.server))")
         case .incoming: return tr("The ball is coming to you!", "הכדור בדרך אליכם!")
-        case .yourReturn:
-            switch e.control {
-            case .beginner: return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to choose who gets it (🎯)", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לבחור למי (🎯)")
-            // Android b0cdeb3.
-            case .starter: return tr("Move into reach, then tap or swipe early to aim. Starter gives you a longer return window.", "זזים אל הכדור, ואז מקישים או מחליקים מוקדם כדי לכוון. בשליטה נינוחה יש יותר זמן להחזרה.")
-            case .standard: return tr("Tap as the ball reaches your paddle; drag sideways to aim", "הקישו כשהכדור מגיע למחבט; גררו הצידה לכיוון")
-            case .pro: return tr("Swipe through the ball toward a player", "החליקו דרך הכדור לעבר שחקן")
-            }
+        case .yourReturn: return returnHint(e.control, players: e.players, hebrew: he)
         case .inPlay:
             if let receiver = e.predictedReceiver { return tr("Ball to \(name(names, receiver))", "הכדור אצל \(name(names, receiver))") }
-            return tr("Rally", "ראלי")
-        case .point: return last.map { outcome($0, names: names, local: e.localSeat, hebrew: he) } ?? ""
+            return inFlight(e, names: names, hebrew: he)
+        case .point: return last.map { outcome($0, names: names, local: e.localSeat, hebrew: he, classic: e.scoring == .classic) } ?? ""
         case .youWon: return tr("You win! 🎉", "ניצחתם! 🎉")
         case .matchOver: return tr("\(name(names, ref.winner ?? 0)) wins the match", "ניצחון ל־\(name(names, ref.winner ?? 0))")
         case .practiceDone: return ""

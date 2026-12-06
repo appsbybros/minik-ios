@@ -23,18 +23,62 @@ enum CrossPracticeGuide {
     private static func t15(_ he: Bool) -> String { MPText.t("Wait for your teammate's high pass.", "חכו למסירה הגבוהה של חבר הקבוצה.", he) }
     private static func t16(_ he: Bool) -> String { MPText.t("Tap your teammate's court, then meet the ball.", "הקישו על הצד של חבר הקבוצה ואז פגשו את הכדור.", he) }
     /// Android `instruction`: the stage brief, the Help card (after the controls line) and the Learn lessons.
-    static func instruction(_ s: CrossStage, _ he: Bool) -> String {
+    // Android 0b03418: the same lessons at the other control levels (v36 report item 10: the daily challenge uses the app-wide
+    // level).
+    private static func meet(_ he: Bool, _ c: CrossControl) -> String {
+        switch c {
+        case .beginner: return t0(he)
+        case .pro: return MPText.t("Move your paddle into the ball's path, then swipe up through the ball to return it.", "הזיזו את המחבט למסלול הכדור, ואז החליקו למעלה דרך הכדור כדי להחזיר אותו.", he)
+        case .starter, .standard: return MPText.t("Drag your player left or right to meet the ball, then tap when it comes close to return it.", "גררו את הדמות ימינה או שמאלה כדי לפגוש את הכדור, ואז הקישו כשהוא מתקרב כדי להחזיר אותו.", he)
+        }
+    }
+    private static func toSpot(_ he: Bool, _ c: CrossControl) -> String {
+        if c == .beginner { return t3(he) }
+        return MPText.t("Your return goes toward your selected spot. A hit on the target counts.", "ההחזרה שלכם הולכת לכיוון הנקודה שבחרתם. פגיעה במטרה נחשבת.", he)
+    }
+    private static func hitTip(_ he: Bool, _ c: CrossControl) -> String {
+        switch c {
+        case .beginner: return t14(he)
+        case .pro: return MPText.t("Swipe up through the ball when it reaches you.", "החליקו למעלה דרך הכדור כשהוא מגיע אליכם.", he)
+        case .starter, .standard: return MPText.t("Drag left or right, then tap when the ball is close.", "גררו ימינה או שמאלה, ואז הקישו כשהכדור קרוב.", he)
+        }
+    }
+    // Team stages at the app-wide level too (v36 follow-up): Starter and Standard tap to return, Pro swipes through the ball.
+    private static func pass(_ he: Bool, _ c: CrossControl) -> String {
+        switch c {
+        case .beginner: return t8(he)
+        case .pro: return MPText.t("Swipe up through the ball toward your teammate's court to pass it. One teammate pass is allowed before returning to an opponent.", "החליקו למעלה דרך הכדור לעבר הצד של חבר הקבוצה כדי למסור. מותרת מסירה אחת לחבר לפני שמחזירים ליריב.", he)
+        case .starter, .standard: return MPText.t("Tap your teammate's court, then drag left or right to meet the ball and tap when it comes close to pass it. One teammate pass is allowed before returning to an opponent.", "הקישו על הצד של חבר הקבוצה, ואז גררו ימינה או שמאלה כדי לפגוש את הכדור והקישו כשהוא מתקרב כדי למסור. מותרת מסירה אחת לחבר לפני שמחזירים ליריב.", he)
+        }
+    }
+    private static func paint(_ he: Bool, _ c: CrossControl) -> String {
+        switch c {
+        case .beginner: return t11(he)
+        case .pro: return MPText.t("Swipe up through the ball toward an opponent's court. Returns paint; serves do not. Cover more territory in 90 seconds and make at least three returns yourself.", "החליקו למעלה דרך הכדור לעבר הצד של יריב. החזרות צובעות; הגשות לא. כסו יותר שטח בתוך 90 שניות והחזירו לפחות שלושה כדורים בעצמכם.", he)
+        case .starter, .standard: return MPText.t("Tap opponents' courts to aim, drag left or right to meet the ball, then tap when it comes close. Returns paint; serves do not. Cover more territory in 90 seconds and make at least three returns yourself.", "הקישו על צדדי היריבים כדי לכוון, גררו ימינה או שמאלה כדי לפגוש את הכדור, ואז הקישו כשהוא מתקרב. החזרות צובעות; הגשות לא. כסו יותר שטח בתוך 90 שניות והחזירו לפחות שלושה כדורים בעצמכם.", he)
+        }
+    }
+    private static func serve(_ he: Bool, _ c: CrossControl) -> String {
+        if c == .pro { return MPText.t("Swipe up through the ball toward the highlighted court to serve. The ball must bounce on your side, then on the highlighted court.", "החליקו למעלה דרך הכדור לעבר הצד המודגש כדי להגיש. הכדור צריך לקפוץ בצד שלכם ואז בצד המודגש.", he) }
+        return t7(he)
+    }
+    /// Android 0b03418 `serveTip`: the serving stage's short tip: `tap` (the tapping levels' text) or Pro's swipe.
+    static func serveTip(_ he: Bool, _ c: CrossControl, tap: String) -> String {
+        if c == .pro { return MPText.t("Swipe up through the ball toward the highlighted court.", "החליקו למעלה דרך הכדור לעבר הצד המודגש.", he) }
+        return tap
+    }
+    static func instruction(_ s: CrossStage, _ he: Bool, _ c: CrossControl = .beginner) -> String {
         switch s.skill {
-        case .serve: return t7(he)
-        case .returning, .defend: return t0(he) + "\n\n" + t1(he)
-        case .aim: return t2(he) + "\n\n" + t3(he)
-        case .backhand: return t2(he) + "\n\n" + t5(he) + " " + t3(he)
-        case .forehand: return t2(he) + "\n\n" + t6(he) + " " + t3(he)
-        case .shape: return t4(he) + "\n\n" + t2(he) + " " + t3(he)
-        case .pass: return t8(he)
+        case .serve: return serve(he, c)
+        case .returning, .defend: return meet(he, c) + "\n\n" + t1(he)
+        case .aim: return t2(he) + "\n\n" + toSpot(he, c)
+        case .backhand: return t2(he) + "\n\n" + t5(he) + " " + toSpot(he, c)
+        case .forehand: return t2(he) + "\n\n" + t6(he) + " " + toSpot(he, c)
+        case .shape: return t4(he) + "\n\n" + t2(he) + " " + toSpot(he, c)
+        case .pass: return pass(he, c)
         case .set: return t9(he)
         case .smash: return t10(he)
-        case .paint: return t11(he)
+        case .paint: return paint(he, c)
         }
     }
     /// Android `tip`: the live tip of a practice. An aiming lesson asks for the gold target until one is chosen (the feeder waits,
@@ -43,9 +87,11 @@ enum CrossPracticeGuide {
         if p.stage.aimed { return p.engine.selectedAim == nil ? t12(he) : t13(he) }
         switch p.stage.skill {
         case .pass: return t16(he)
-        case .set: return CrossText.setTip(p.engine, he) ?? t14(he)
+        case .set:
+            if let tip = CrossText.setTip(p.engine, he) { return tip }
+            return p.control == .beginner ? t14(he) : MPText.t("Drag your player into the ball's path.", "גררו את הדמות למסלול הכדור.", he)
         case .smash: return t15(he)
-        default: return t14(he)
+        default: return hitTip(he, p.control)
         }
     }
 }

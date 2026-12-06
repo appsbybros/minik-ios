@@ -36,11 +36,22 @@ extension ModernPongView {
         if MPRules.canDelete(s, actor: model.userID) { return t("The tournament and its matches will be deleted for everyone.", "הטורניר והמשחקים שלו יימחקו עבור כולם.") }
         return t("Your completed results stay. Your unfinished matches are cancelled.", "התוצאות שהושלמו נשמרות. המשחקים שלכם שטרם הסתיימו מבוטלים.")
     }
-    /// Android renderRoom intro card: the room's title, the code to copy, its control level and game type.
+    /// Android renderRoom intro card: the room's title, the code to copy, its control level and game type. Android cd336d3
+    /// PongAlignedBlock (owner's report 8.4): the heading (19, bold) and the "Controls" (15) / "Game type" (16) lines are one block
+    /// that shares one start edge (the left edge in LTR, the right edge in RTL), as wide as its widest line and centred in the
+    /// card; the Copy code button keeps the full width.
     private func roomIntro(_ s: MPSession) -> some View {
-        card(MPStyle.mint) {
-            // Android 47ad0c9: a tournament that no longer takes players does not show its join code.
-            Text(s.kind == .tournament && !MPRules.acceptsNewPlayer(s) ? t("Tournament", "טורניר") : roomTitle(s)).font(.title3.bold()).multilineTextAlignment(.center)
+        // Android 47ad0c9: a tournament that no longer takes players does not show its join code.
+        let title = s.kind == .tournament && !MPRules.acceptsNewPlayer(s) ? t("Tournament", "טורניר") : roomTitle(s)
+        let controls = t("Controls: ", "רמת השליטה: ") + MPControlChoice.title(s.difficulty, hebrew: he)
+        let type: String? = s.tableSize > 2 ? gameTypeLine(s) : nil
+        let lines: [(String, CGFloat, Bool)] = [(title, 19, true), (controls, 15, false)] + (type.map { [($0, 16, false)] } ?? [])
+        let widest = lines.map { line -> CGFloat in
+            let font = UIFont.systemFont(ofSize: UIFontMetrics.default.scaledValue(for: line.1), weight: line.2 ? .bold : .regular)
+            return ceil((line.0 as NSString).size(withAttributes: [.font: font]).width) + 2
+        }.max() ?? 0
+        return card(MPStyle.mint) {
+            blockLine(title, size: 19, bold: true, widest: widest)
             if model.online && MPRules.acceptsNewPlayer(s) {
                 Button { UIPasteboard.general.string = s.code; copied = true } label: {
                     Label(t("Copy code", "העתקת הקוד") + " · " + s.code, systemImage: "doc.on.doc").font(.headline).frame(maxWidth: .infinity, minHeight: 56)
@@ -48,9 +59,16 @@ extension ModernPongView {
                     .padding(.top, MPSpacing.actionTop - gap) // Android 63466d8
                 if copied { Text(t("Code copied", "הקוד הועתק")).font(.callout) }
             }
-            Text(t("Controls: ", "רמת השליטה: ") + MPControlChoice.title(s.difficulty, hebrew: he)).font(.callout).multilineTextAlignment(.center)
-            if s.tableSize > 2 { Text(gameTypeLine(s)).font(.callout).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading) }
+            blockLine(controls, size: 15, widest: widest)
+            if let type { blockLine(type, size: 16, widest: widest) }
         }
+    }
+    /// One line of Android PongAlignedBlock: as wide as the block's widest line (or the card, when narrower), its text at the
+    /// block's start edge, the block centred.
+    private func blockLine(_ value: String, size: CGFloat, bold: Bool = false, widest: CGFloat) -> some View {
+        Text(value).font(.system(size: UIFontMetrics.default.scaledValue(for: size), weight: bold ? .bold : .regular))
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: widest, alignment: .leading).frame(maxWidth: .infinity)
     }
     private func gameTypeLine(_ s: MPSession) -> String {
         var line = t("Game type: ", "סוג המשחק: ") + s.gameMode.title(he)
@@ -87,6 +105,7 @@ extension ModernPongView {
                             VStack(spacing: 6) {
                                 playerPicture(p).frame(width: 74, height: 80)
                                 Text(p.name(hebrew: he)).font(.headline).lineLimit(1).minimumScaleFactor(0.55).multilineTextAlignment(.center)
+                                    .padding(.horizontal, 4) // Android 84008a8
                                 if id == model.userID { Text(t("You", "אתם")).font(.caption) }
                                 else if p.bot == nil && !s.connected(id) { Text(t("Offline", "לא מחובר")).font(.caption) }
                             }.frame(maxWidth: .infinity)
@@ -94,7 +113,15 @@ extension ModernPongView {
                     }
                 }
                 let current = fixtures.first(where: { !$0.terminal }) ?? fixtures.last
-                if let current {
+                let table = s.gameMode == .elimination ? fixtures.first(where: { !MPRules.isDuel($0) && MPRules.eliminates(s, $0) }) : nil
+                if let current, let table {
+                    // Android cd336d3 (owner's report 19): below the first row, each stage reached so far as pictures with scores
+                    // (no names repeated): the three who went on, then the two finalists. They replace the finished table's name
+                    // lines.
+                    ForEach(Array(model.stageRows(s).enumerated()), id: \.offset) { item in stageRow(s, item.element) }
+                    ForEach(fixtures.filter { $0.terminal && $0.id != current.id && $0.id != table.id && !MPRules.isDuel($0) }) { matchRow(s, $0, controls: false, showPair: true) }
+                    matchRow(s, current, controls: true, showPair: false)
+                } else if let current {
                     // The finished table stays visible above its final duel.
                     ForEach(fixtures.filter { $0.terminal && $0.id != current.id }) { matchRow(s, $0, controls: false, showPair: true) }
                     matchRow(s, current, controls: true, showPair: current.players.count < s.participants.count)
@@ -103,10 +130,12 @@ extension ModernPongView {
                            "שתפו את הקוד עם חבר או חברה והמתינו להצטרפותם, או בחרו שחקן בית למטה. לאחר שהחבר או החברה הצטרפו, או שבחרתם שחקן בית, לחצו על התחלה."))
                         .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                     if s.host == model.userID && s.participants.count < s.capacity {
+                        // Android 0b03418 `picturedCharacters`: no house player who looks like someone already at the table.
+                        let pictured = MPRules.picturedCharacters(s)
                         Text(t("Opponent", "היריב שלכם")).font(.title3.bold())
-                        housePicker(excluded: [])
+                        housePicker(excluded: pictured)
                         action(t("Start", "התחלה"), color: MPStyle.mint) {
-                            let chosen = pickedPlayer(excluded: [])
+                            let chosen = pickedPlayer(excluded: pictured)
                             Task { await model.addFriendlyHouse(chosen) }
                         }.padding(.top, MPSpacing.actionTop - gap) // Android 63466d8
                     }
@@ -116,18 +145,47 @@ extension ModernPongView {
         }
     }
     /// Android 5c1aa4d: "Save for later" once a match has started; Finish (or Cancel, for a game that never started) removes it.
+    /// Android 84008a8 `leaveFriendly` (lead QA 1206): the host closes the room for everybody (asked first when other people are in
+    /// it); a guest only leaves.
     @ViewBuilder private func friendlyExit(_ s: MPSession) -> some View {
         let started = s.matches.values.contains { $0.phase == .playing || $0.phase == .finished }
         // Android 63466d8: 16 pt above each (after a fixture card or an action).
         if started { action(t("Save for later", "שמירה להמשך"), color: MPStyle.mint) { model.saveForLater() }.padding(.top, MPSpacing.actionTop) }
-        action(started ? t("Finish", "סיום") : t("Cancel", "ביטול"), color: MPStyle.pink) { Task { await model.leave(delete: true) } }
+        action(started ? t("Finish", "סיום") : t("Cancel", "ביטול"), color: MPStyle.pink) { Task { await model.leaveFriendly() } }
             .foregroundStyle(.white).padding(.top, MPSpacing.actionTop)
+    }
+    /// Android cd336d3 `paintStages`: one stage of a friendly elimination table: its players' pictures (64 × 70) with their scores
+    /// (21, bold) under them, on a light lilac row (241, 236, 255; corner 14) 8 pt below the row above. The cells are as wide as
+    /// the first row's, centred, so the rows narrow from four to three to two.
+    private func stageRow(_ s: MPSession, _ row: MPStageRow) -> some View {
+        GeometryReader { geo in
+            let cell = geo.size.width / CGFloat(max(1, s.tableSize))
+            HStack(spacing: 0) {
+                ForEach(Array(row.players.enumerated()), id: \.offset) { item in
+                    if let p = s.participants[item.element] {
+                        let score = item.offset < row.scores.count ? row.scores[item.offset] : 0
+                        VStack(spacing: 0) {
+                            playerPicture(p).frame(width: 64, height: 70).accessibilityHidden(true)
+                            Text(String(score)).font(.system(size: 21, weight: .bold)).foregroundStyle(MPStyle.ink).accessibilityHidden(true)
+                        }
+                        .frame(width: cell)
+                        .accessibilityElement(children: .ignore).accessibilityLabel(p.name(hebrew: he) + ": " + String(score))
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .frame(height: 70 + 28)
+        .padding(.top, 6).padding(.bottom, 4)
+        .background(Color(red: 241 / 255, green: 236 / 255, blue: 1), in: RoundedRectangle(cornerRadius: 14))
+        .padding(.top, 8 - gap)
     }
     /// Android seatLobby (1fc4bc2): the seats clockwise from the host's (shown as 1), free seats, house players and seat changes
     /// before the start; a lineup restored from the last table of this size waits for Start.
     private func seatLobby(_ s: MPSession) -> some View {
         let seating = s.seating()
-        let used = Set(s.participants.values.compactMap { $0.bot?.characterId })
+        // Android 0b03418 `picturedCharacters`: every character already pictured at the table (house players and people).
+        let used = MPRules.picturedCharacters(s)
         return card {
             Text(s.tableSize == 4 ? t("Cross table · 4 seats", "שולחן לארבעה · 4 מקומות") : t("Y table · 3 seats", "שולחן Y · 3 מקומות")).font(.title3.bold())
             Text(t("You sit nearest the camera. The other seats go clockwise.", "אתם יושבים קרוב למצלמה. שאר המקומות מסודרים עם כיוון השעון."))
@@ -160,7 +218,9 @@ extension ModernPongView {
             Text("\(label)").font(.title3.bold()).frame(width: 32)
             if let uid, let p = s.participants[uid] {
                 playerPicture(p).frame(width: 56, height: 64)
-                Text(p.name(hebrew: he) + seatNote(s, uid, p)).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
+                // Android 84008a8: the name is isolated in the reader's direction before its note.
+                Text(MPMatchText.inText(p.name(hebrew: he)) + seatNote(s, uid, p)).font(.headline).multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 if p.bot != nil && s.host == model.userID {
                     Button(t("Remove", "הסרה")) { Task { await model.removeHouse(uid) } }.font(.callout.bold()).padding(10)
                         .background(MPStyle.lilac, in: RoundedRectangle(cornerRadius: 12))
@@ -210,7 +270,7 @@ extension ModernPongView {
         let winner = s.knockout ? MPKnockout.winner(s) : MPRules.standings(s).first?.id
         if let id = winner, let champion = s.participants[id] {
             card(MPStyle.rose) {
-                Text(t("Winner: ", "המנצח: ") + champion.name(hebrew: he)).font(.system(size: 24, weight: .bold)).multilineTextAlignment(.center)
+                Text(t("Winner: ", "המנצח: ") + MPMatchText.inText(champion.name(hebrew: he))).font(.system(size: 24, weight: .bold)).multilineTextAlignment(.center)
                 playerPicture(champion).frame(width: 130, height: 140)
             }
         }
@@ -367,12 +427,13 @@ extension ModernPongView {
     /// Android b0cdeb3 PlayActivity.matchRow: a table whose final duel is still open names its finalists; otherwise the winner the
     /// fixture finally produces (the duel's winner for such a table).
     private func finishedLine(_ s: MPSession, _ m: MPFixture) -> String {
-        if m.goal == .topTwo { return t("Going through: ", "עולים: ") + m.placement.prefix(2).map { s.participants[$0]?.name(hebrew: he) ?? "?" }.joined(separator: ", ") }
+        // Android 84008a8: each name is isolated in the reader's direction (`MatchText.inText`).
+        if m.goal == .topTwo { return t("Going through: ", "עולים: ") + m.placement.prefix(2).map { name(s, $0) }.joined(separator: ", ") }
         let winner = MPRules.finalWinner(s, m)
         if MPRules.needsDuel(s, m) && winner == nil {
-            return t("Finalists: ", "העולים לגמר: ") + m.placement.prefix(2).map { s.participants[$0]?.name(hebrew: he) ?? "?" }.joined(separator: ", ")
+            return t("Finalists: ", "העולים לגמר: ") + m.placement.prefix(2).map { name(s, $0) }.joined(separator: ", ")
         }
-        return t("Winner: ", "המנצח: ") + (winner.flatMap { s.participants[$0]?.name(hebrew: he) } ?? "?")
+        return t("Winner: ", "המנצח: ") + MPMatchText.inText(winner.flatMap { s.participants[$0]?.name(hebrew: he) } ?? "?")
     }
     /// `inTable`: the controls sit in a tournament table card (Android a6c0b9a), 8 pt above and below each action; in a fixture
     /// row (8 pt spacing) an action is 16 pt below the text above it (Android 63466d8).
@@ -396,7 +457,7 @@ extension ModernPongView {
         } else {
             let humans = m.players.filter { s.human($0) }
             if !humans.isEmpty && humans.allSatisfy({ m.ready[$0] == true }) { Text(readyLine(s, m, humans: humans, pair: pair)).multilineTextAlignment(.center) }
-            let readyNames = m.players.filter { m.ready[$0] == true }.compactMap { s.participants[$0]?.name(hebrew: he) }.joined(separator: ", ")
+            let readyNames = m.players.filter { m.ready[$0] == true }.compactMap { s.participants[$0]?.name(hebrew: he) }.map { MPMatchText.inText($0) }.joined(separator: ", ")
             Text(t("Ready: ", "מוכנים: ") + (readyNames.isEmpty ? t("Not yet", "עדיין לא") : readyNames)).multilineTextAlignment(.center)
             let mineReady = m.ready[model.userID] == true
             action(mineReady ? t("Cancel Ready", "ביטול מוכנות") : (s.kind == .friendly ? t("Start", "התחלה") : t("I'm Ready", "אני מוכן")),
@@ -407,7 +468,7 @@ extension ModernPongView {
     private func readyLine(_ s: MPSession, _ m: MPFixture, humans: [String], pair: Bool) -> String {
         let away = humans.filter { !s.connected($0) }
         if !away.isEmpty {
-            let names = away.map { s.participants[$0]?.name(hebrew: he) ?? "?" }.joined(separator: ", ")
+            let names = away.map { name(s, $0) }.joined(separator: ", ")
             return (pair ? t("Both are Ready. Waiting for ", "שניכם מוכנים. ממתינים לחיבור של ") : t("Everyone is Ready. Waiting for ", "כולם מוכנים. ממתינים לחיבור של ")) + names
         }
         if s.matches.values.contains(where: { other in other.id != m.id && other.phase == .playing && humans.contains(where: other.contains) }) {
@@ -493,7 +554,8 @@ extension ModernPongView {
         case .waiting, .ready: return t("Not started", "טרם התחיל")
         }
     }
-    private func name(_ s: MPSession, _ id: String) -> String { s.participants[id]?.name(hebrew: he) ?? "?" }
+    /// Android 84008a8: a player's name inside a sentence ("Bye: ", "Winner: ", "Ready: "), isolated in the reader's direction.
+    private func name(_ s: MPSession, _ id: String) -> String { MPMatchText.inText(s.participants[id]?.name(hebrew: he) ?? "?") }
     /// Android PlayActivity.standings: placement points (or win points for pairs), wins, losses, started, finished, remaining.
     func standings(_ s: MPSession) -> some View {
         card {
@@ -518,7 +580,7 @@ extension ModernPongView {
         return HStack(spacing: 0) {
             HStack(spacing: 4) {
                 if let p { playerPicture(p).frame(width: 44, height: 52) }
-                Text((p?.name(hebrew: he) ?? "?") + (s.departed[row.id] == true ? t(" · Left", " · עזב/ה") : "")).font(.callout.bold()).lineLimit(2)
+                Text(MPMatchText.inText(p?.name(hebrew: he) ?? "?") + (s.departed[row.id] == true ? t(" · Left", " · עזב/ה") : "")).font(.callout.bold()).lineLimit(2)
             }.frame(width: 156)
             ForEach(values.indices, id: \.self) { i in Text(String(values[i])).frame(width: 76) }
         }
@@ -579,7 +641,8 @@ extension ModernPongView {
         settingsPlayers = model.preferences.crossPlayers
         settingsTarget = model.preferences.crossTarget
         settingsControl = model.preferences.control
-        settingsOpponents = Array(model.preferences.crossOpponents.prefix(3))
+        // Android 0b03418 `opponents(3)`: never the player's own character.
+        settingsOpponents = CrossHouse.opponents(saved: model.preferences.crossOpponentsSaved, me: model.myCharacter, count: 3)
         showCrossSettings = true
     }
     /// Android CrossActivity: the local match, its status line, the guide's cards and the result, in the match layout.
@@ -616,9 +679,16 @@ extension ModernPongView {
         if tourCard.phase == .info && tourCard.teamPractice {
             actions.append(MPXGuideAction(title: MPText.journey("Learn team play"), fill: MPXGuideStyle.blueFill) { model.tourTeamPractice() })
         }
+        // Android 0b03418: the first card chooses the control difficulty (v36 report items 5 and 10), the one app-wide value, with
+        // every level explained; a change rebuilds the tour for the new level.
+        let chooser: AnyView? = tourCard.chooser
+            ? AnyView(MPXControlSelector(preferences: model.preferences, hebrew: he, ink: Color(red: 35 / 255, green: 57 / 255, blue: 76 / 255),
+                                         titleSize: 17, explainAll: true) { _ in model.tourControlChanged() })
+            : nil
         return MPXGuideCard(title: tourCard.title, message: tourCard.message, actions: actions,
                             back: tourCard.canGoBack ? MPXGuideAction(title: t("Back", "חזרה"), fill: MPXGuideStyle.backFill, ink: .white) { model.tourBack() } : nil,
-                            next: tourCard.canGoNext ? MPXGuideAction(title: t("Next", "הבא"), fill: MPXGuideStyle.nextFill) { model.tourNext() } : nil) { model.exitLearning() }
+                            next: tourCard.canGoNext ? MPXGuideAction(title: t("Next", "הבא"), fill: MPXGuideStyle.nextFill) { model.tourNext() } : nil,
+                            extra: chooser) { model.exitLearning() }
     }
     /// Android 47ad0c9 CrossActivity.showResult: names in seat colours, a pink Menu first and Play again (green #83DFAD, 5375378);
     /// no "not saved" note.
@@ -667,10 +737,11 @@ extension ModernPongView {
             .toolbar { ToolbarItem(placement: .topBarLeading) { backButton { showCrossSettings = false } } }
         }
     }
-    /// One house-player slot; choosing a character used by another slot swaps the two.
+    /// One house-player slot; choosing a character used by another slot swaps the two. Android 0b03418 BotPicker `excluded`: the
+    /// player's own character is not offered (no "Kyra vs Kyra").
     private func opponentMenu(_ slot: Int) -> some View {
         Menu {
-            ForEach(MPRoster.all) { player in
+            ForEach(MPRoster.all.filter { $0.id != model.myCharacter }) { player in
                 Button(player.name(hebrew: he)) {
                     var chosen = settingsOpponents
                     if let other = chosen.firstIndex(of: player.id), other != slot { chosen[other] = chosen[slot] }
@@ -744,7 +815,8 @@ struct MPXTournamentTable: View {
         let id = match.players[seat]
         let p = session.participants[id]
         let bot = p?.bot?.characterId ?? "", own = p?.identity.characterId ?? ""
-        let character = !bot.isEmpty ? bot : (!own.isEmpty ? own : "miniko")
+        // Android cd336d3 TournamentTableCard: a player without a character is pictured as Flare (ProfileAvatar.DEFAULT).
+        let character = !bot.isEmpty ? bot : (!own.isEmpty ? own : MPProfileAvatar.defaultCharacter)
         return VStack(spacing: 2) {
             MPXPortrait(character: character).frame(height: 64)
             Text((through.contains(id) ? "✓ " : "") + (p?.name(hebrew: hebrew) ?? "?")).font(.system(size: 15, weight: .bold))

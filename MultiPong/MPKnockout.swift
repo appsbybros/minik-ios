@@ -399,7 +399,7 @@ enum MPCompletionText {
 }
 
 /// Android `ControlChoice.title`: the room's control level (wire 4/1/0/3; an older 2 is Standard). Android b0cdeb3 restored
-/// Starter (1).
+/// Starter (1). Android 0b03418: one app-wide level, default Starter.
 enum MPControlChoice {
     /// Android b0cdeb3 PlayActivity / CrossActivity `controlValues`: the order of the control pickers.
     static let values = [4, 1, 0, 3]
@@ -411,11 +411,42 @@ enum MPControlChoice {
         default: return MPText.t("Beginner", "מתחילים", he)
         }
     }
+    /// Android `ControlChoice.normalize`: 0 or 2 Standard, 1 Starter, 3 Pro, anything else Beginner (4).
+    static func normalize(_ value: Int) -> Int {
+        switch value {
+        case 0, 2: return 0
+        case 1: return 1
+        case 3: return 3
+        default: return 4
+        }
+    }
+    /// Android 0b03418 `ORDER`: every selector lists the levels in this order: Beginner, Starter, Standard, Pro.
+    static let order = [4, 1, 0, 3]
+    /// Android `DEFAULT`: the app-wide default is the second option (Starter), not Beginner (owner, v36 report items 5 and 10).
+    static let defaultValue = order[1]
+    /// Android `stored`: the stored global value, or `defaultValue` when none was ever stored.
+    static func stored(_ saved: Int?) -> Int { normalize(saved ?? defaultValue) }
+    static func position(_ value: Int) -> Int { max(0, order.firstIndex(of: normalize(value)) ?? -1) }
+    static func at(_ position: Int) -> Int { order[min(max(position, 0), order.count - 1)] }
+    /// Android `explanation` (R.string.control_*_only): the one-paragraph explanation of a level, in the app language
+    /// (`MPText.issue`'s six-language rows, Hebrew included).
+    static func explanation(_ value: Int) -> String {
+        switch normalize(value) {
+        case 1: return MPText.issue("Starter: move into reach, then tap or swipe to aim. You have a longer window to return the ball.")
+        case 0: return MPText.issue("Standard: move into position, then tap or swipe to return. Faster swipes add power.")
+        case 3: return MPText.issue("Pro: use a well-timed swipe to control direction and power.")
+        default: return MPText.issue("Beginner: move your paddle to the ball for an automatic return. Swipe left or right to choose a target.")
+        }
+    }
 }
 
 /// Android `MatchText`: canonical player/score order even when a nickname has the opposite direction.
 enum MPMatchText {
     private static func name(_ value: String) -> String { "\u{2068}" + value + "\u{2069}" }
+    /// Android 84008a8 `inText`: a player name inside a sentence of the reader's language, isolated in the reader's direction, so
+    /// the name keeps the order it was written in and never mixes with the words around it. (First-strong isolation would lay a
+    /// Latin name followed by Hebrew words out left to right, so a Hebrew reader would meet the Hebrew words first.)
+    static func inText(_ value: String, rtl: Bool = MPText.rtl) -> String { (rtl ? "\u{2067}" : "\u{2066}") + value + "\u{2069}" }
     static func ordered(_ value: String) -> String { "\u{2066}" + value + "\u{2069}" }
     static func score(_ a: Int, _ b: Int) -> String { ordered("\(a) : \(b)") }
     static func pair(_ a: String, _ b: String) -> String { ordered(name(a) + " ↔ " + name(b)) }

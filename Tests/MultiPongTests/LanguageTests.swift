@@ -88,7 +88,9 @@ final class LanguageTests: XCTestCase {
     func testLanguagesFollowAndroid() {
         XCTAssertEqual(MPText.languages, Set(["en", "he", "es", "ar", "hi", "nl"]))
         XCTAssertEqual(["es", "ar", "hi", "nl"], MPText.columns)
-        XCTAssertEqual(820, MPText.keys.count)
+        // Android 0a88c47: AppText.kt and its four row files (AppTextLanguages1206, AppTextRulesV36, AppTextCameraV36,
+        // AppTextFriendlyExit1206) hold 1136 rows, all in MPTextCatalog.swift.
+        XCTAssertEqual(1136, MPText.keys.count)
         XCTAssertEqual(MPText.keys.count, Set(MPText.keys).count)
         XCTAssertEqual("en", MPText.normalize("")); XCTAssertEqual("he", MPText.normalize("he-IL")); XCTAssertEqual("es", MPText.normalize("ES"))
         // iOS tags may use an underscore ("hi_IN"); only the language part counts, as for "hi-IN".
@@ -109,8 +111,7 @@ final class LanguageTests: XCTestCase {
         XCTAssertEqual(" · אתם", MPText.t(" · you", " · אתם", true))
     }
 
-    // iOS: the ported game texts pass through the catalog call by call, as the Android working tree does; Hebrew is unchanged
-    // and the texts Android leaves out of the catalog stay English.
+    // iOS: the ported game texts pass through the catalog call by call, as the Android working tree does; Hebrew is unchanged.
     func testGameTextsUseTheCatalog() {
         MPText.configure("es")
         XCTAssertEqual("Final", MPKnockout.stage(players: 2, hebrew: false))
@@ -123,7 +124,8 @@ final class LanguageTests: XCTestCase {
         XCTAssertEqual("שובר שוויון על המקום האחרון: הנקודה הראשונה מכריעה מי עולה.", MPKnockout.tiebreakStatus(hebrew: true))
         XCTAssertEqual("Duelo final", MPMatchText.duelTitle(hebrew: false))
         XCTAssertEqual("Eliminación directa", MPTournamentFormat.knockout.title(false))
-        XCTAssertEqual("Elimination", MPGameMode.elimination.title(false))
+        // Android PongModels.kt GameMode.title reads the catalog row "Elimination" (AppText.kt, since 7254ab2).
+        XCTAssertEqual("Eliminación", MPGameMode.elimination.title(false))
         XCTAssertEqual("הדחה", MPGameMode.elimination.title(true))
     }
 
@@ -136,12 +138,14 @@ final class LanguageTests: XCTestCase {
         // Android 47ad0c9: the guide opens on the serve lesson (no introduction card); its text fills the catalog template.
         let receiver = tour.names[tour.lesson.expected ?? 0]
         XCTAssertEqual("Saque", card.title)
-        XCTAssertEqual("Controles: Principiante (cámbialos en Ajustes ⚙)\n\nToca tu lado de la mesa y arrastra hacia \(receiver) a tu derecha antes de levantar el dedo. La pelota bota una vez en tu lado y luego en el suyo.",
+        // Android d0bed3b: tap the receiver's side to serve there (the catalog row "Tap {0}'s side of the table {1} to serve there…").
+        XCTAssertEqual("Controles: Principiante (cámbialos en Ajustes ⚙)\n\nToca el lado de \(receiver), a tu derecha, para sacar allí. También puedes tocar tu lado y arrastrar hacia ese jugador. La pelota bota una vez en tu lado y luego en el suyo.",
                        card.message)
         // 5c1aa4d: the guide says "Multiplayer Ping Pong" and adds a team card before scoring (7 cards at a 4-player table).
         XCTAssertEqual("1/7 · Principiante · Cómo jugar", tour.statusText(false))
         MPText.configure("en")
-        XCTAssertTrue(tour.card(false).message.hasPrefix("Controls: Beginner (change it in Settings ⚙)\n\nTap your side of the table"))
+        XCTAssertTrue(tour.card(false).message.hasPrefix("Controls: Beginner (change it in Settings ⚙)\n\nTap \(receiver)'s side of the table on your right to serve there."),
+                      tour.card(false).message)
         XCTAssertTrue(tour.card(true).message.hasPrefix("רמת שליטה: מתחילים (אפשר לשנות בהגדרות ⚙)\n\n"))
     }
 }
