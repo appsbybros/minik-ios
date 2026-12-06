@@ -498,8 +498,7 @@ final class MPEngine {
             if !awaitingServe && point.y < 0.5 { return }
             tapStart = point; tapAim = 0; tapAge = 0; tapVelocity = .zero
             if awaitingServe { queueServe(MPShots.serve(point, side: .child, tuning: tuning)) }
-            // Android 0b03418: only once the ball is close for the level (tapClose), not as soon as it crosses y .60.
-            else if flight.map({ !$0.resolved && $0.striker == .minik && tapClose($0) }) == true {
+            else if childReturnOpen || flight.map({ !$0.resolved && $0.striker == .minik && $0.position.y >= 0.60 }) == true {
                 // Android 5375378: a tap may prepare shortly before the legal bounce, at a depth of 0.78...0.96; actual contact still
                 // requires the receiver's turn and the normal spatial reach.
                 let target = MPPoint(point.x, point.y.mpClamp(0.78, 0.96))
@@ -523,25 +522,11 @@ final class MPEngine {
         if !playable || awaitingServe || pendingServe != nil || !point.strikeZone { return }
         restingPaddle = point; restingHeight = 0; paddle = point
     }
-    /// Android fcfd6b2 `canAimReturn`: Standard (tap control without automatic contact), an incoming ball close for the level
-    /// (Android 0b03418 `tapClose`) within the sideways tap tolerance of the resting paddle: a sideways gesture aims instead of
-    /// moving the player.
+    /// Android fcfd6b2 `canAimReturn`: Standard (tap control without automatic contact), an incoming ball from depth 0.60 within the
+    /// sideways tap tolerance of the resting paddle: a sideways gesture aims instead of moving the player.
     func canAimReturn() -> Bool {
         playable && !level.pro && !automaticContact && !awaitingServe &&
-            flight.map { !$0.resolved && $0.striker == .minik && tapClose($0) && abs(restingPaddle.x - $0.position.x) <= tuning.tapSpatialTolerance } == true
-    }
-    /// Android 0b03418 `tapClose` (v36 report 18.4): a tap or an aiming drag starts a return only once the ball is close for the
-    /// level (in time or distance to the contact line, or bounced and due soon), not as soon as it crosses the net at y .60.
-    /// Android EASY (iOS `.medium`) is Starter; every other tapping level uses Standard's window.
-    private func tapClose(_ f: MPFlight) -> Bool {
-        CrossTiming.classicArmable(level == .medium ? .starter : .standard, y: f.position.y, vy: f.velocity.y, bounced: childReturnOpen)
-    }
-    /// Android 2039041 `aimOver`: as `CrossEngine.aimOver`: the opponent's ball has gone (returned, missed or the point over) and
-    /// the swing has finished, so the same drag moves the player again (v36 report item 6.1).
-    var aimOver: Bool {
-        guard !childStroke.active else { return false }
-        guard let f = flight else { return true }
-        return f.resolved || f.striker != .minik
+            flight.map { !$0.resolved && $0.striker == .minik && $0.position.y >= 0.60 && abs(restingPaddle.x - $0.position.x) <= tuning.tapSpatialTolerance } == true
     }
     /// Android fcfd6b2 `aimReturn`: binds the return once (a tap at the resting paddle); `displacement` (table widths) aims it and
     /// the fastest `movement` (table units/s) sets its speed. Aiming never moves the player.

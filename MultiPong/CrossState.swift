@@ -73,8 +73,7 @@ struct CrossWireBox: Equatable {
 /// Authoritative match state for checkpoints (protocol 2): referee, ball, phase timers (point delay, house serve delay), the
 /// pending remote-receiver grace, the last strike (peers animate it once) and every seat's racket motion. 5c1aa4d adds the team
 /// rally ("localTeam", team tables only), the practice aim and placed paddle (journeys only) and the shared reception pace
-/// (always written, empty when unused; absent in old checkpoints). v36 aefb7b4 adds the house players' target counts
-/// ("houseTargets", `CrossHouseTargets`, per seat; absent in older checkpoints) and the referee's "sender".
+/// (always written, empty when unused; absent in old checkpoints).
 struct CrossState: Equatable {
     static let protocolVersion = 2
     var referee: CrossRefereeState
@@ -88,8 +87,6 @@ struct CrossState: Equatable {
     var practiceAim: MPPoint? = nil
     var paddlePlaced = false
     var reception = CrossWireBox()
-    /// `CrossHouseTargets` counts per seat (owner report v36 item 21.5); nil in older checkpoints.
-    var houseTargets: [Int]? = nil
     func wire() -> MPWire {
         var w: MPWire = ["reception": reception.value, "protocol": CrossState.protocolVersion, "referee": referee.wire(), "ball": ball.wire(),
                          "motions": motions.map { $0.wire() }]
@@ -99,7 +96,6 @@ struct CrossState: Equatable {
         if let strike { w["strike"] = strike.wire() }
         if let team { w["localTeam"] = team.wire() }
         if let practiceAim { w["practiceAim"] = CrossWire.point(practiceAim); w["paddlePlaced"] = paddlePlaced }
-        if let houseTargets { w["houseTargets"] = houseTargets }
         return w
     }
     static func read(_ w: MPWire) throws -> CrossState {
@@ -110,15 +106,12 @@ struct CrossState: Equatable {
         var team: CrossTeamFlight?
         if !teamWire.isEmpty { team = try CrossTeamFlight.read(teamWire) }
         let reception = try CrossReception.canonical(MPCodec.map(w["reception"]))
-        // Android `w["houseTargets"]?.let(::ints)`: present (even empty) → a list; absent → nil.
-        var houseTargets: [Int]?
-        if let raw = w["houseTargets"], !(raw is NSNull) { houseTargets = CrossWire.ints(raw) }
         return CrossState(referee: referee, ball: CrossBallState.read(MPCodec.map(w["ball"])),
                           pointDelay: CrossWire.optional(w, "pointDelay"), serveDelay: CrossWire.optional(w, "serveDelay"), grace: CrossWire.optional(w, "grace"),
                           strike: strikeWire.isEmpty ? nil : CrossStrike.read(strikeWire),
                           motions: CrossWire.entries(w["motions"]).map { CrossMotionState.read(MPCodec.map($0)) },
                           team: team, practiceAim: aimWire.isEmpty ? nil : CrossWire.vector(aimWire), paddlePlaced: CrossWire.flag(w, "paddlePlaced"),
-                          reception: CrossWireBox(reception), houseTargets: houseTargets)
+                          reception: CrossWireBox(reception))
     }
 }
 
@@ -164,7 +157,6 @@ extension CrossRefereeState {
         if let winner { w["winner"] = winner }
         if let receiver { w["receiver"] = receiver }
         if let lastOutcome { w["lastOutcome"] = lastOutcome.wire() }
-        if let sender { w["sender"] = sender }
         return w
     }
     static func read(_ w: MPWire) throws -> CrossRefereeState {
@@ -176,6 +168,6 @@ extension CrossRefereeState {
                                  ralliesPlayed: CrossWire.int(w, "ralliesPlayed"), winner: CrossWire.seat(w, "winner"), phase: phase,
                                  striker: CrossWire.int(w, "striker"), receiver: CrossWire.seat(w, "receiver"), hits: CrossWire.int(w, "hits"),
                                  pointsWon: CrossWire.ints(w["pointsWon"]), faults: CrossWire.ints(w["faults"]), misses: CrossWire.ints(w["misses"]),
-                                 lastOutcome: outcome, sender: CrossWire.seat(w, "sender"))
+                                 lastOutcome: outcome)
     }
 }

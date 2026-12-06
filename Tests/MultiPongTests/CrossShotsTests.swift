@@ -254,24 +254,8 @@ final class CrossShotsTests: XCTestCase {
         }
         let tapped = CrossShots.tapServe(g, starter, server: 1, start: g.home(1), tap: g.fromLocal(1, 0.1, 0.8), second: second, pace: 0.88)
         assertNear(g.fromLocal(1, 0.1, 0.8), tapped.first, 1e-12)
-        // Without a tap on the own arm the first bounce lies on the way to the receiver (owner report v36 item 21.6):
-        // straight ahead for the opposite player, toward the side for a neighbour.
-        let central = CrossShots.tapServe(g, starter, server: 1, start: g.home(1), tap: nil, second: g.fromLocal(3, 0, 0.8), pace: 0.88)
+        let central = CrossShots.tapServe(g, starter, server: 1, start: g.home(1), tap: nil, second: second, pace: 0.88)
         assertNear(g.fromLocal(1, 0, 0.78), central.first, 1e-12)
-        let straight = CrossShots.tapServe(g, starter, server: 1, start: g.home(1), tap: nil, second: second, pace: 0.88)
-        XCTAssertEqual(0.0, CrossShots.turn(g.home(1), straight.first, second), accuracy: 1e-9)
-        let receivers: [MPPoint] = [second, g.fromLocal(0, 0.2, 0.85), g.fromLocal(3, -0.3, 0.9)]
-        for to in receivers {
-            let aims: [MPPoint?] = [nil, to]
-            for tap in aims {
-                let first = CrossShots.tapServe(g, starter, server: 1, start: g.home(1), tap: tap, second: to, pace: 0.88).first
-                XCTAssertEqual(0.78, g.toLocal(1, first).v, accuracy: 1e-12)
-                XCTAssertTrue(g.inServeZone(1, first))
-                // Straight on, or as nearly as the tap area (|u| <= .30) allows.
-                let bend: Double = abs(CrossShots.turn(g.home(1), first, to))
-                XCTAssertTrue(bend <= 6 * Double.pi / 180, "\(String(describing: tap)) to \(to): \(bend)")
-            }
-        }
     }
 
     // Kotlin: swipeServeRejectsWeakOrBackwardSwipesAndDrivesTheRebound

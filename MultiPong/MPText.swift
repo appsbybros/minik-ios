@@ -111,17 +111,6 @@ enum MPText {
         guard let column = columns.firstIndex(of: normalize(lang)), let row = table[key] else { return nil }
         return row[column]
     }
-    /// Android `AppText.covers` (v36 language round, 4792d6a): true when `t` has an es/ar/hi/nl text for `en`: an Android row, an
-    /// iOS-only row (MPTextIOS), a `{n}` template of either, a padded row or a " · " label. LanguageCoverageTests and
-    /// Scripts/audit-multi-pong.py (`check_screens_v36`) use the same lookup.
-    static func covers(_ en: String) -> Bool {
-        if table[en] != nil || iosTable[en] != nil { return true }
-        if templates.contains(where: { $0.fill(en, column: 0) != nil }) || iosTemplates.contains(where: { $0.fill(en, column: 0) != nil }) { return true }
-        let core = en.trimmingCharacters(in: .whitespacesAndNewlines)
-        if core != en && table[core] != nil { return true }
-        let dot = " · "
-        return en.hasPrefix(dot) && covers(String(en.dropFirst(dot.count)))
-    }
     /// Android `AppText.keys`: every English key, in catalog order.
     static var keys: [String] { MPTextCatalog.rows.map { $0.0 } }
 

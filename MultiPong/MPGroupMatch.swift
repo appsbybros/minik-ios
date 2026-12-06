@@ -5,16 +5,14 @@ import Foundation
 // seed / room code and creation time.
 
 /// House-only 3/4-player fixture under the cross scoring rules (CROSS_DESIGN §3), deterministic from the seed. Every rally ends
-/// exactly once: a bad serve costs the server one point, floored at zero; a missed ball, or a return that faults (net, out), gives
-/// the player who sent that ball one point and costs the responsible player one, floored at zero (Android aefb7b4, owner report
-/// v36 item 1). The serve rotates every rally from seat `seed mod n`; the
+/// exactly once: a fault (net, out, bad serve) costs that player one point, floored at zero; a missed return gives the striker
+/// one point and costs the responsible receiver one, floored at zero. The serve rotates every rally from seat `seed mod n`; the
 /// first player to reach the target wins at once. Each house player's strength weights how often a player faults and how often
 /// they return a ball.
 enum MPTableSimulation {
-    /// One simulated rally for rule checks: a fault by `striker`, or `receiver` missed `striker`'s ball. `sender` (Android aefb7b4):
-    /// whose ball the faulting `striker` was returning (nil for a bad serve), who scores that fault.
+    /// One simulated rally for rule checks: a fault by `striker`, or `receiver` missed `striker`'s ball.
     struct Rally: Equatable {
-        var server: Int; var striker: Int; var receiver: Int?; var fault: Bool; var before: [Int]; var after: [Int]; var sender: Int? = nil
+        var server: Int; var striker: Int; var receiver: Int?; var fault: Bool; var before: [Int]; var after: [Int]
     }
     /// Safety bound only; past it the current leader converts the remaining points as missed returns.
     static let maxRallies = 5000
@@ -40,29 +38,26 @@ enum MPTableSimulation {
         var server = Int(crossMod(seed, Int64(n))), rallies = 0
         while !scores.contains(where: { $0 >= goal }) {
             let before = scores
-            var striker = server, sender: Int?, receiver: Int?, fault = false, hits = 0
+            var striker = server, receiver: Int?, fault = false, hits = 0
             if rallies >= maxRallies { striker = ranking()[0]; receiver = (striker + 1) % n }
             else {
                 while true {
                     if rng.nextDouble() < faultChance(skill[striker]) { fault = true; break }
                     let next = (striker + 1 + rng.nextIndex(n - 1)) % n
                     if hits >= maxHits || rng.nextDouble() >= returnChance(skill[next], skill[striker]) { receiver = next; break }
-                    sender = striker; striker = next; hits += 1
+                    striker = next; hits += 1
                 }
             }
-            if fault {
-                scores[striker] = max(0, scores[striker] - 1); faults[striker] += 1
-                if let s = sender { scores[s] += 1; won[s] += 1 }
-            }
+            if fault { scores[striker] = max(0, scores[striker] - 1); faults[striker] += 1 }
             else if let r = receiver { scores[striker] += 1; won[striker] += 1; scores[r] = max(0, scores[r] - 1) }
-            trace?(Rally(server: server, striker: striker, receiver: receiver, fault: fault, before: before, after: scores, sender: fault ? sender : nil))
+            trace?(Rally(server: server, striker: striker, receiver: receiver, fault: fault, before: before, after: scores))
             rallies += 1; server = (server + 1) % n
         }
         return MPTableResult(scores: scores, placement: ranking().map { players[$0] })
     }
 
-    /// One ELIMINATION rally: the seats still in before it, who won a point (`scorer`: the striker of a missed ball, or the sender of
-    /// a return that faulted; none for a bad serve) and who lost one (`loser`: a fault's striker or the receiver who missed), every score before and after it (a player who is out keeps the
+    /// One ELIMINATION rally: the seats still in before it, who won a point (`scorer`: the striker of a missed return) and who lost
+    /// one (`loser`: a fault's striker or the receiver who missed), every score before and after it (a player who is out keeps the
     /// score they went out with), who went out on it, and whether the seats left restarted from 0.
     struct Step: Equatable {
         var alive: [Int]; var scorer: Int?; var loser: Int; var before: [Int]; var after: [Int]; var out: Int?; var reset: Bool
@@ -90,7 +85,7 @@ enum MPTableSimulation {
         while alive.count > 2 {
             if !alive.contains(server) { server = nextSeat(server) }
             let before = scores, seated = alive
-            var striker = server, sender: Int?, receiver: Int?, fault = false, hits = 0
+            var striker = server, receiver: Int?, fault = false, hits = 0
             if rallies >= maxRallies {
                 // Safety bound only: the leader wins a point off the lowest score.
                 let order = alive.sorted { scores[$0] != scores[$1] ? scores[$0] > scores[$1] : $0 < $1 }
@@ -101,12 +96,11 @@ enum MPTableSimulation {
                     let others = alive.filter { $0 != striker }
                     let next = others[rng.nextIndex(others.count)]
                     if hits >= maxHits || rng.nextDouble() >= returnChance(skill[next], skill[striker]) { receiver = next; break }
-                    sender = striker; striker = next; hits += 1
+                    striker = next; hits += 1
                 }
             }
             let loser = fault ? striker : (receiver ?? striker)
-            let scorer = fault ? sender : striker
-            if let scorer { scores[scorer] = min(goal, scores[scorer] + 1) }
+            if !fault { scores[striker] = min(goal, scores[striker] + 1) }
             var gone: Int?
             if scores[loser] == 0 { gone = loser } else { scores[loser] -= 1 }
             let stage = decider || alive.contains { scores[$0] >= goal }
@@ -124,7 +118,7 @@ enum MPTableSimulation {
                 // A new stage starts from 0; the two survivors keep the last stage's scores.
                 if alive.count > 2 && stage { for p in alive { scores[p] = 0 }; reset = true }
             }
-            trace?(Step(alive: seated, scorer: scorer, loser: loser, before: before, after: scores, out: gone, reset: reset))
+            trace?(Step(alive: seated, scorer: fault ? nil : striker, loser: loser, before: before, after: scores, out: gone, reset: reset))
             rallies += 1; server = nextSeat(server)
         }
         let survivors = alive.sorted { scores[$0] != scores[$1] ? scores[$0] > scores[$1] : $0 < $1 }

@@ -6,8 +6,7 @@ import XCTest
 // CrossSingleTapTest, CrossAimingRegressionTest, TutorialTapAndRestTest (all but its navigation test, stage 5),
 // TeamLearningRegressionTest and CrossPracticeTest.aimingWaitsForDeliberateChoiceAndResumesAfterRestore, plus the checkpoint
 // rules of the loose ball between phones. Kotlin seeds `kotlin.random.Random(seed)` for the classic engine; MPEngine draws from
-// its own MPRandom(seed:), so those games are other seeded games checked by the same rules. v36 (MinikCrossPong 0a88c47): the
-// CrossSingleTapTest and TeamLearningRegressionTest changes and the full-width footwork default (CrossStance.anchorRight).
+// its own MPRandom(seed:), so those games are other seeded games checked by the same rules.
 final class MultiStageThreeTests: XCTestCase {
     private let starter = MPTuning.values(.easy)
 
@@ -188,8 +187,7 @@ final class MultiStageThreeTests: XCTestCase {
         for cancel in [false, true] {
             let e = standardTable()
             e.approaching(from: 2, to: 0, v: 0.8)
-            // The earliest tap the level accepts (v36 report 18.4: not while the ball is still far away).
-            e.play(3.0) { e.canAimReturn() }
+            e.play(3.0) { e.geometry.toLocal(0, e.ballPosition).v >= 0.67 }
             e.touch(e.geometry.fromLocal(0, 0, 0.84)); e.endTouch(cancelled: cancel)
             let events = e.drainEvents() + e.play(0.7)
             XCTAssertEqual(cancel ? 0 : 1, events.contacts(0).count)
@@ -406,9 +404,8 @@ final class MultiStageThreeTests: XCTestCase {
     // Kotlin: teamAndDailyFootworkReachRightWithoutChangingStrikeBoundary
     func testTeamAndDailyFootworkReachRightWithoutChangingStrikeBoundary() throws {
         let e = game(); e.incoming(from: 1, to: 0)
-        XCTAssertEqual(CrossStance.anchorRight, e.localFootworkRight, accuracy: 1e-12)
-        // The body may stand CrossStance.BODY right of centre (the anchor is the forehand racket, HAND further right).
-        let at = e.geometry.fromLocal(0, CrossStance.anchorRight, 1.1); e.moveOnly(at)
+        XCTAssertEqual(CrossGeometry.strikeHalf + 0.50, e.localFootworkRight, accuracy: 1e-12)
+        let at = e.geometry.fromLocal(0, 1.1, 1.1); e.moveOnly(at)
         XCTAssertEqual(at, e.restingPaddle); XCTAssertFalse(e.geometry.inStrikeZone(0, at))
         var state = e.exportState()
         state.team = CrossTeamFlight(members: e.teams!.seats, setReceiver: 0, friendlyHits: 1)
@@ -429,13 +426,12 @@ final class MultiStageThreeTests: XCTestCase {
         XCTAssertFalse(events.contacts(2).isEmpty, "Real partner contact: height=\(high) time=\(elapsed) state=\(e.ballState)")
         XCTAssertEqual(1, e.teamFlight?.smashes)
     }
-    /// Android 0b03418 (v36 item 6.1) default: every court, learning courts and the daily practice included, lets the forehand
-    /// anchor walk to `CrossStance.anchorRight`, so the body reaches the arm's right edge (was the strike zone's edge, or 0.50
-    /// further right on a learning court with a character).
+    /// Android 971e958 default: a learning court's local player with a character walks 0.50 further right; others keep the strike
+    /// zone's edge.
     func testFootworkReachDefaults() {
-        XCTAssertEqual(CrossStance.anchorRight, CrossEngine(seats: localTable("minik", "kyra"), control: .beginner, target: 7, seed: 1).localFootworkRight)
-        XCTAssertEqual(CrossStance.anchorRight, CrossEngine(seats: localTable("minik", "kyra"), control: .beginner, target: 7, seed: 1, tapTargets: true).localFootworkRight)
-        XCTAssertEqual(CrossStance.anchorRight, CrossPractice(step: 2).engine.localFootworkRight, accuracy: 1e-12)
+        XCTAssertEqual(CrossGeometry.strikeHalf, CrossEngine(seats: localTable("minik", "kyra"), control: .beginner, target: 7, seed: 1).localFootworkRight)
+        XCTAssertEqual(CrossGeometry.strikeHalf, CrossEngine(seats: localTable("minik", "kyra"), control: .beginner, target: 7, seed: 1, tapTargets: true).localFootworkRight)
+        XCTAssertEqual(CrossGeometry.strikeHalf + 0.50, CrossPractice(step: 2).engine.localFootworkRight, accuracy: 1e-12)
     }
 
     // ---- Kotlin CrossPracticeTest (c93e760) ----

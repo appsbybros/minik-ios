@@ -133,9 +133,8 @@ struct MPXResultCard: View {
     private func panel(wide: Bool) -> some View {
         VStack(spacing: 0) {
             line("★  " + MPResultWords.scores(), size: wide ? 14 : 16, color: FamilyKit.color(Self.gold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
-            // Android cd336d3 (owner's report 17.1): the winner's heading is a celebratory blue, sky to royal from top to bottom
-            // (#2F8FE8 → #1450B0, base #1F6FD1), with a 3.2 pt white sticker rim, readable on the light card and a dark court alike.
-            heading(title, size: wide ? 22 : 26).frame(maxWidth: .infinity)
+            // Android 47ad0c9: the headline is pink; d376d64: darkened until it reads on the dimmed court.
+            line(title, size: wide ? 22 : 26, color: FamilyKit.color(Self.readable(0xffff5ba6))).multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 .padding(.top, 6).padding(.bottom, wide ? 8 : 16)
             ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                 let accent = FamilyKit.color(Self.accents[index % Self.accents.count])
@@ -168,27 +167,6 @@ struct MPXResultCard: View {
         .padding(.horizontal, 20).padding(.vertical, wide ? 12 : 22)
     }
 
-    /// Android cd336d3 result heading: the gradient letters over a white outline (eight offset copies of the text, 3.2 pt out).
-    private func heading(_ value: String, size: CGFloat) -> some View {
-        let letters = Text(value).font(.system(size: size, weight: .bold)).multilineTextAlignment(.center)
-        let rim: CGFloat = 3.2
-        return ZStack {
-            ForEach(0..<8, id: \.self) { i in
-                let angle = Double(i) * Double.pi / 4
-                letters.foregroundStyle(Color.white).offset(x: rim * CGFloat(cos(angle)), y: rim * CGFloat(sin(angle)))
-            }
-            letters.foregroundStyle(LinearGradient(colors: [FamilyKit.color(MPXResultCard.headingTop), FamilyKit.color(MPXResultCard.headingBottom)],
-                                                   startPoint: .top, endPoint: .bottom))
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(.horizontal, rim)
-        .accessibilityElement(children: .ignore).accessibilityLabel(value).accessibilityAddTraits(.isHeader)
-    }
-    /// Android cd336d3 heading colours: the base blue and the gradient's top and bottom.
-    static let headingBase: UInt32 = 0xff1f6fd1
-    static let headingTop: UInt32 = 0xff2f8fe8
-    static let headingBottom: UInt32 = 0xff1450b0
-
     /// Android d376d64: solid lettering without a shadow.
     private func line(_ value: String, size: CGFloat, color: Color = FamilyKit.color(MPXResultCard.ink), bold: Bool = true) -> some View {
         Text(value).font(.system(size: size, weight: bold ? .bold : .regular)).foregroundStyle(color)
@@ -201,11 +179,10 @@ struct MPXResultCard: View {
             closed = true
             action.close()
         } label: {
-            // Android 6fcb446 PongButton: word labels one size larger (18 → 19). Android cd336d3 / 84008a8 (owner's report 17.2):
-            // PongSpacing.DIALOG_BUTTON_DP, 56 like every dialog button; the letters' ink on the face's middle.
-            MPButtonLabel(action.title, size: 19, weight: .bold).foregroundStyle(color == MPXResultCard.pink ? Color.white : FamilyKit.color(0xff17384d))
-                .padding(.vertical, 6)
-                .frame(maxWidth: .infinity, minHeight: MPSpacing.dialogButton)
+            // Android 6fcb446 PongButton: word labels one size larger (18 → 19).
+            Text(action.title).font(.system(size: 19, weight: .bold)).foregroundStyle(color == MPXResultCard.pink ? Color.white : FamilyKit.color(0xff17384d))
+                .multilineTextAlignment(.center).padding(.horizontal, 12).padding(.vertical, 6)
+                .frame(maxWidth: .infinity, minHeight: 48)
         }
         .buttonStyle(FamilyKit.SkyButtonStyle(color: color, cornerRadius: 16))
     }

@@ -2,8 +2,7 @@ import XCTest
 @testable import MinikMultiPingPong
 
 // Android app/src/test/.../cross/CrossTeamTest.kt, CrossSetGestureRegressionTest.kt, CrossNetworkTeamsTest.kt,
-// CrossTeamPaceRegressionTest.kt, ReceptionAssistTest.kt and TeamLineupTest.kt (MinikCrossPong 5c1aa4d; 0a88c47 for the v36
-// Beginner contact at the planned point).
+// CrossTeamPaceRegressionTest.kt, ReceptionAssistTest.kt and TeamLineupTest.kt (MinikCrossPong 5c1aa4d).
 
 private func team(_ n: Int = 4) -> CrossTeams { CrossTeams(n == 4 ? [0, 1, 0, 1] : [0, 1, 0])! }
 private func hasBounce(_ events: [CrossEvent], owner: Int) -> Bool {
@@ -114,12 +113,8 @@ final class CrossTeamTests: XCTestCase {
         e.onEvent = { heard.append($0) }
         e.incoming(from: 1, to: 0)
         e.touch(e.ballPosition, down: false)
-        // Beginner meets the ball at its planned contact near the end of the arm, a moment later.
-        var drained: [CrossEvent] = []
-        var t = 0.0
-        while t < 1.5 && !drained.contains(where: { if case .contact = $0 { return true }; return false }) {
-            e.advance(CrossEngine.step); drained += e.drainEvents(); t += CrossEngine.step
-        }
+        e.advance(0.02)
+        let drained = e.drainEvents()
         XCTAssertTrue(drained.contains { if case .contact = $0 { return true }; return false })
         XCTAssertEqual(drained, heard)
         XCTAssertTrue(e.drainEvents().isEmpty)
@@ -179,7 +174,7 @@ final class CrossTeamTests: XCTestCase {
         let e = CrossEngine(seats: localTable("minik", "gaya", "june"), control: .beginner, target: 7, seed: 15)
         e.incoming(from: 1, to: 0)
         e.touch(e.ballPosition, down: false)
-        e.play(1.5) { e.localStrike() != nil }
+        e.play(0.02)
         guard let strike = e.localStrike() else { return XCTFail("no strike") }
         XCTAssertNil(strike.wire()["raised"])
         XCTAssertEqual(strike, CrossStrike.read(strike.wire()))
@@ -247,25 +242,6 @@ final class CrossReceptionTests: XCTestCase {
         a.slow[1] = false
         for _ in 0..<240 { _ = a.advance(1.0 / 120, seat: 1, eta: 0) }
         XCTAssertEqual(1.0, a.scale, accuracy: 0.0001); XCTAssertEqual(1.0, a.strength)
-    }
-    // Kotlin: assistanceIsCompleteBeforeTheBallArrives (MinikCrossPong e7fb968)
-    func testAssistanceIsCompleteBeforeTheBallArrives() {
-        XCTAssertEqual(0.0, CrossReception.strengthFor(1.3), accuracy: 0)
-        XCTAssertEqual(1.0, CrossReception.strengthFor(0.40), accuracy: 1e-9)
-        XCTAssertEqual(1.0, CrossReception.strengthFor(0.1), accuracy: 0)
-        XCTAssertEqual(1.0, CrossReception.strengthFor(-0.05), accuracy: 0)
-        XCTAssertEqual(0.0, CrossReception.strengthFor(-0.2), accuracy: 0)
-        XCTAssertEqual(0.0, CrossReception.strengthFor(Double.nan), accuracy: 0)
-        var previous = 0.0
-        for i in stride(from: 125, through: 40, by: -1) {
-            let s = CrossReception.strengthFor(Double(i) / 100)
-            XCTAssertGreaterThanOrEqual(s, previous); previous = s
-        }
-        // Half a second before contact the slow motion is already most of the way in.
-        let a = CrossReception(); a.enabled = true; a.slow[0] = true
-        var eta = 1.25
-        while eta > 0.5 { _ = a.advance(1.0 / 120, seat: 0, eta: eta); eta -= a.scale / 120 }
-        XCTAssertLessThan(a.scale, 0.75)
     }
     // Kotlin: peerUsesAuthorityScaleRegardlessOfLocalSettings
     func testPeerUsesAuthorityScaleRegardlessOfLocalSettings() throws {

@@ -146,14 +146,12 @@ final class MultiPongIOSFixesTests: XCTestCase {
         XCTAssertEqual("להישאר", MPText.t("Stay", "להישאר", true), "Hebrew stays the call site's text")
     }
 
-    /// The texts the stage-4 report named, the online team room, the knockout texts and the template leaks. Android 4c4a339 (v36
-    /// languages) gave most of them catalog rows, so these are Android's translations now ("Quedarme", the Dutch invitation's
-    /// "vul de kamercode in", the Arabic " و ").
+    /// The texts the stage-4 report named, the online team room, the knockout texts and the template leaks.
     @MainActor
     func testNamedScreensShowTheirTranslations() throws {
         MPText.configure("es")
         XCTAssertEqual("Salir sin guardar", MPText.t("Exit without saving", "יציאה ללא שמירה", false))
-        XCTAssertEqual("Quedarme", MPText.t("Stay", "להישאר", false))
+        XCTAssertEqual("Quedarse", MPText.t("Stay", "להישאר", false))
         XCTAssertEqual("Dos jugadores usan la mesa clásica.", MPText.t("Two players use the classic table.", "שני שחקנים משחקים בשולחן הקלאסי.", false))
         XCTAssertEqual("Ver a todos los jugadores", MPText.t("Fit all players", "כל השחקנים במסך", false), "not the {0} players template")
         XCTAssertEqual("Jugando ahora", MPText.t("Playing now", "משחקים עכשיו", false), "not the Playing {0} template")
@@ -167,10 +165,10 @@ final class MultiPongIOSFixesTests: XCTestCase {
         MPText.configure("nl")
         XCTAssertEqual("Kamercode: ", teams.tr("Room code: ", "קוד החדר: "))
         XCTAssertTrue(teams.tr("Join my Multiplayer Ping Pong team table! Open the app, choose Online team game, then enter room code: AB2CD3", "-")
-            .hasSuffix("vul de kamercode in: AB2CD3"))
+            .hasSuffix("voer de kamercode in: AB2CD3"))
         MPText.configure("ar")
         XCTAssertEqual("البقاء", MPText.t("Stay", "להישאר", false))
-        XCTAssertEqual("مينيك و كيرا", ["مينيك", "كيرا"].joined(separator: MPText.t(" and ", " ו־", false)))
+        XCTAssertEqual("مينيك وكيرا", ["مينيك", "كيرا"].joined(separator: MPText.t(" and ", " ו־", false)))
         MPText.configure("hi")
         XCTAssertEqual("आप फ़ाइनल में पहुँच गए!", MPText.t("You reached the final!", "העפלת לגמר!", false))
         MPText.configure("he")
