@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_typescript_001" level="1">
+    <prompt lang="en">What is TypeScript?</prompt>
+    <answer correct="false">A library of ready-made UI components</answer>
+    <answer correct="true">JavaScript with static types added</answer>
+    <answer correct="false">A faster engine for running JavaScript</answer>
+    <answer correct="false">A language browsers run instead of JS</answer>
+    <explanation lang="en">TypeScript is a superset of JavaScript that adds static types. They are checked before running, and the code compiles to plain JavaScript.</explanation>
+  </question>
+  <question id="prog_typescript_002" level="1">
+    <prompt lang="en">Which file extension do TypeScript source files usually have?</prompt>
+    <answer correct="false">.tsc</answer>
+    <answer correct="false">.ty</answer>
+    <answer correct="false">.jst</answer>
+    <answer correct="true">.ts</answer>
+    <explanation lang="en">TypeScript source files are saved with the .ts extension, which tells editors and the compiler to type-check them.</explanation>
+  </question>
+  <question id="prog_typescript_003" level="1">
+    <prompt lang="en">What does the tsc command do?</prompt>
+    <answer correct="false">Runs the project's unit tests</answer>
+    <answer correct="false">Formats the code style</answer>
+    <answer correct="true">Compiles TypeScript into JavaScript</answer>
+    <answer correct="false">Installs the project's npm dependencies</answer>
+    <explanation lang="en">tsc is the TypeScript compiler: it checks the types and writes JavaScript files that browsers and Node.js can run.</explanation>
+  </question>
+  <question id="prog_typescript_004" level="1">
+    <prompt lang="en">When does TypeScript report a type error?</prompt>
+    <answer correct="false">Only when that line runs</answer>
+    <answer correct="false">Only after the app is deployed</answer>
+    <answer correct="true">At compile time, before it runs</answer>
+    <answer correct="false">Never, it only warns at runtime</answer>
+    <explanation lang="en">Type checking happens at compile time (and live in the editor), so mistakes show up before the program ever runs.</explanation>
+  </question>
+  <question id="prog_typescript_005" level="1">
+    <prompt lang="en">What happens to type annotations when tsc compiles a file?</prompt>
+    <answer correct="false">They become runtime checks</answer>
+    <answer correct="false">They are kept as comments</answer>
+    <answer correct="false">They are sent to the browser as metadata</answer>
+    <answer correct="true">They are removed from the JS output</answer>
+    <explanation lang="en">Types are erased: the output is plain JavaScript, so types cannot be checked or read while the program runs.</explanation>
+  </question>
+  <question id="prog_typescript_006" level="1">
+    <prompt lang="en">Which line declares a number variable with a type annotation?</prompt>
+    <answer correct="false">let age = number 30;</answer>
+    <answer correct="false">let number age = 30;</answer>
+    <answer correct="false">let age&lt;number&gt; = 30;</answer>
+    <answer correct="true">let age: number = 30;</answer>
+    <explanation lang="en">The type comes after the name and a colon: name: type. The same syntax works for variables, parameters and properties.</explanation>
+  </question>
+  <question id="prog_typescript_007" level="1">
+    <prompt lang="en">Which type describes text values such as "hello"?</prompt>
+    <answer correct="true">string</answer>
+    <answer correct="false">text</answer>
+    <answer correct="false">char</answer>
+    <answer correct="false">chars</answer>
+    <explanation lang="en">string is the type for all text. TypeScript has no separate char type: a single letter is also a string.</explanation>
+  </question>
+  <question id="prog_typescript_008" level="1">
+    <prompt lang="en">Which type allows only the values true and false?</prompt>
+    <answer correct="true">boolean</answer>
+    <answer correct="false">bool</answer>
+    <answer correct="false">bit</answer>
+    <answer correct="false">truthy</answer>
+    <explanation lang="en">boolean has exactly two values, true and false. The name bool does not exist in TypeScript.</explanation>
+  </question>
+  <question id="prog_typescript_009" level="1">
+    <prompt lang="en">Which type covers both 42 and 3.14?</prompt>
+    <answer correct="false">int</answer>
+    <answer correct="true">number</answer>
+    <answer correct="false">float</answer>
+    <answer correct="false">decimal</answer>
+    <explanation lang="en">Like JavaScript, TypeScript has one number type for integers and fractions. Very large integers use bigint.</explanation>
+  </question>
+  <question id="prog_typescript_010" level="1">
+    <prompt lang="en">How is the type "array of numbers" written?</prompt>
+    <answer correct="true">number[]</answer>
+    <answer correct="false">{number}</answer>
+    <answer correct="false">number()</answer>
+    <answer correct="false">array number</answer>
+    <explanation lang="en">Adding [] after a type makes it an array of that type, so number[] holds only numbers.</explanation>
+  </question>
+  <question id="prog_typescript_011" level="1">
+    <prompt lang="en">Which type means the same as string[]?</prompt>
+    <answer correct="true">Array&lt;string&gt;</answer>
+    <answer correct="false">Array(string)</answer>
+    <answer correct="false">string&lt;Array&gt;</answer>
+    <answer correct="false">[...string]</answer>
+    <explanation lang="en">Array&lt;string&gt; is the generic form of string[]. Both describe an array whose elements are all strings.</explanation>
+  </question>
+  <question id="prog_typescript_012" level="1">
+    <prompt lang="en">let x = 5; x = "hi"; What does tsc say?</prompt>
+    <answer correct="false">Nothing, x is now "hi"</answer>
+    <answer correct="false">Nothing, x becomes NaN</answer>
+    <answer correct="false">Only a warning, and x stays 5</answer>
+    <answer correct="true">Error: string is not assignable to number</answer>
+    <explanation lang="en">x was inferred as number from its first value, so assigning a string to it later is a type error.</explanation>
+  </question>
+  <question id="prog_typescript_013" level="1">
+    <prompt lang="en">What is type inference?</prompt>
+    <answer correct="false">Writing an explicit type for every variable</answer>
+    <answer correct="true">Working out a type from the code itself</answer>
+    <answer correct="false">Checking types while the code runs</answer>
+    <answer correct="false">Converting values between types</answer>
+    <explanation lang="en">In let n = 1 the type number is inferred from the value, so many type annotations can be left out.</explanation>
+  </question>
+  <question id="prog_typescript_014" level="1">
+    <prompt lang="en">Which function header makes name a string parameter?</prompt>
+    <answer correct="false">function greet(string name)</answer>
+    <answer correct="false">function greet(name = string)</answer>
+    <answer correct="true">function greet(name: string)</answer>
+    <answer correct="false">function greet(name is string)</answer>
+    <explanation lang="en">Parameters are annotated like variables, with a colon and the type after the name.</explanation>
+  </question>
+  <question id="prog_typescript_015" level="1">
+    <prompt lang="en">In function add(a: number, b: number): number, what is the last number?</prompt>
+    <answer correct="false">The type of a third parameter</answer>
+    <answer correct="false">A default value for b</answer>
+    <answer correct="false">The number of parameters</answer>
+    <answer correct="true">The return type</answer>
+    <explanation lang="en">A type after the parameter list is the return type, and TypeScript checks that every return matches it.</explanation>
+  </question>
+  <question id="prog_typescript_016" level="1">
+    <prompt lang="en">What does the any type do?</prompt>
+    <answer correct="false">Allows only numbers and strings</answer>
+    <answer correct="true">Turns off type checking for that value</answer>
+    <answer correct="false">Makes the value a constant</answer>
+    <answer correct="false">Removes the value from the JavaScript output</answer>
+    <explanation lang="en">Anything can be done with an any value without errors, so mistakes slip through. It is best kept to a minimum.</explanation>
+  </question>
+  <question id="prog_typescript_017" level="1">
+    <prompt lang="en">Which return type fits a function that returns nothing?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="true">void</answer>
+    <answer correct="false">none</answer>
+    <explanation lang="en">void marks a function whose result is not meant to be used, such as one that only logs or changes state.</explanation>
+  </question>
+  <question id="prog_typescript_018" level="1">
+    <prompt lang="en">What does the ? in function f(x?: number) mean?</prompt>
+    <answer correct="true">f can be called without x</answer>
+    <answer correct="false">x can only be null</answer>
+    <answer correct="false">x is a number or a string</answer>
+    <answer correct="false">x must always be passed</answer>
+    <explanation lang="en">An optional parameter can be left out. Inside the function its type is number | undefined.</explanation>
+  </question>
+  <question id="prog_typescript_019" level="1">
+    <prompt lang="en">In the type { name?: string }, what does the ? mean?</prompt>
+    <answer correct="false">name must always be set</answer>
+    <answer correct="true">The object may have no name property</answer>
+    <answer correct="false">name is always null</answer>
+    <answer correct="false">name cannot be changed after it is set</answer>
+    <explanation lang="en">An optional property can be missing, so both {} and { name: "Dana" } fit the type.</explanation>
+  </question>
+  <question id="prog_typescript_020" level="1">
+    <prompt lang="en">What does interface User { name: string } describe?</prompt>
+    <answer correct="false">A class with code that runs</answer>
+    <answer correct="false">A database table</answer>
+    <answer correct="true">The shape a User object must have</answer>
+    <answer correct="false">A check that runs on each User at runtime</answer>
+    <explanation lang="en">An interface names an object shape: here, every User must have a name of type string. It produces no JavaScript.</explanation>
+  </question>
+  <question id="prog_typescript_021" level="1">
+    <prompt lang="en">Which keyword fills the blank? ___ ID = string | number;</prompt>
+    <answer correct="false">interface</answer>
+    <answer correct="false">let</answer>
+    <answer correct="true">type</answer>
+    <answer correct="false">enum</answer>
+    <explanation lang="en">type creates a type alias, a name for any type, including unions. An interface cannot be a union.</explanation>
+  </question>
+  <question id="prog_typescript_022" level="1">
+    <prompt lang="en">What does the type string | number mean?</prompt>
+    <answer correct="false">A value that is both at once</answer>
+    <answer correct="true">Either a string or a number</answer>
+    <answer correct="false">A string that holds a number</answer>
+    <answer correct="false">An array of strings and numbers</answer>
+    <explanation lang="en">The | builds a union type: the value can be any one of the listed types.</explanation>
+  </question>
+  <question id="prog_typescript_023" level="1">
+    <prompt lang="en">What is the usual name of a TypeScript project's config file?</prompt>
+    <answer correct="true">tsconfig.json</answer>
+    <answer correct="false">typescript.config</answer>
+    <answer correct="false">package.ts</answer>
+    <answer correct="false">ts.json</answer>
+    <explanation lang="en">tsc looks for tsconfig.json, which lists the files to compile and the compiler options.</explanation>
+  </question>
+  <question id="prog_typescript_024" level="1">
+    <prompt lang="en">Which command creates a starter tsconfig.json?</prompt>
+    <answer correct="true">tsc --init</answer>
+    <answer correct="false">tsc --new</answer>
+    <answer correct="false">npm init ts</answer>
+    <answer correct="false">tsc config</answer>
+    <explanation lang="en">tsc --init writes a tsconfig.json with common options, ready to edit.</explanation>
+  </question>
+  <question id="prog_typescript_025" level="1">
+    <prompt lang="en">Which npm package installs the official tsc compiler?</prompt>
+    <answer correct="false">ts-compiler</answer>
+    <answer correct="false">@types/tsc</answer>
+    <answer correct="false">typescript-cli</answer>
+    <answer correct="true">typescript</answer>
+    <explanation lang="en">Installing the typescript package (often with npm install -D typescript) provides the tsc command.</explanation>
+  </question>
+  <question id="prog_typescript_026" level="1">
+    <prompt lang="en">Which company created TypeScript and still maintains it?</prompt>
+    <answer correct="true">Microsoft</answer>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Meta</answer>
+    <answer correct="false">Mozilla</answer>
+    <explanation lang="en">Microsoft released TypeScript in 2012 and keeps developing it as an open-source project.</explanation>
+  </question>
+  <question id="prog_typescript_027" level="1">
+    <prompt lang="en">Which type says an object has a string name and a number age?</prompt>
+    <answer correct="false">{ name = string, age = number }</answer>
+    <answer correct="true">{ name: string; age: number }</answer>
+    <answer correct="false">(name: string, age: number)</answer>
+    <answer correct="false">[name: string, age: number]</answer>
+    <explanation lang="en">An object type lists properties as name: type, separated by ; or ,. Square brackets would make a tuple.</explanation>
+  </question>
+  <question id="prog_typescript_028" level="1">
+    <prompt lang="en">What does readonly id: number mean in an object type?</prompt>
+    <answer correct="false">id is hidden from code outside the class</answer>
+    <answer correct="false">id may be missing</answer>
+    <answer correct="true">id cannot be reassigned after creation</answer>
+    <answer correct="false">id is always 0</answer>
+    <explanation lang="en">readonly makes TypeScript reject later assignments like obj.id = 2. It is a compile-time check only.</explanation>
+  </question>
+  <question id="prog_typescript_029" level="1">
+    <prompt lang="en">What does the tuple type [string, number] describe?</prompt>
+    <answer correct="false">Any mix of strings and numbers, in any order</answer>
+    <answer correct="false">An object with two properties</answer>
+    <answer correct="true">Exactly two items: a string, then a number</answer>
+    <answer correct="false">A function with two parameters</answer>
+    <explanation lang="en">A tuple is an array with a fixed length and a known type at each position, such as ["age", 30].</explanation>
+  </question>
+  <question id="prog_typescript_030" level="1">
+    <prompt lang="en">let dir: "left" | "right"; Which assignment compiles?</prompt>
+    <answer correct="false">dir = "up";</answer>
+    <answer correct="true">dir = "left";</answer>
+    <answer correct="false">dir = "Left";</answer>
+    <answer correct="false">dir = 1;</answer>
+    <explanation lang="en">A union of string literals allows only those exact strings. Case matters, so "Left" is rejected.</explanation>
+  </question>
+  <question id="prog_typescript_031" level="1">
+    <prompt lang="en">enum Color { Red, Green, Blue } What is the value of Color.Green?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">"Green"</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">Numeric enum members count up from 0 by default, so Red is 0, Green is 1 and Blue is 2.</explanation>
+  </question>
+  <question id="prog_typescript_032" level="1">
+    <prompt lang="en">What does tsc report for: const names: string[] = []; names.push(5);?</prompt>
+    <answer correct="false">Nothing, 5 is added</answer>
+    <answer correct="true">An error: 5 is not a string</answer>
+    <answer correct="false">Nothing, "5" is added as text</answer>
+    <answer correct="false">Only a runtime warning</answer>
+    <explanation lang="en">push on a string[] accepts only strings, so passing the number 5 is a type error.</explanation>
+  </question>
+  <question id="prog_typescript_033" level="1">
+    <prompt lang="en">In let x: number, what is the : number part called?</prompt>
+    <answer correct="false">A type assertion</answer>
+    <answer correct="false">A decorator</answer>
+    <answer correct="false">A type cast</answer>
+    <answer correct="true">A type annotation</answer>
+    <explanation lang="en">An annotation states a type explicitly. An assertion such as value as T is different: it overrides what the compiler infers.</explanation>
+  </question>
+  <question id="prog_typescript_034" level="1">
+    <prompt lang="en">Which type means "takes a number and returns a string"?</prompt>
+    <answer correct="false">number -&gt; string</answer>
+    <answer correct="false">function&lt;number, string&gt;</answer>
+    <answer correct="true">(n: number) =&gt; string</answer>
+    <answer correct="false">(n: string) =&gt; number</answer>
+    <explanation lang="en">A function type lists the parameters in parentheses, followed by =&gt; and the return type.</explanation>
+  </question>
+  <question id="prog_typescript_035" level="1">
+    <prompt lang="en">What is a main benefit of TypeScript?</prompt>
+    <answer correct="false">The compiled code runs faster in browsers</answer>
+    <answer correct="true">Type errors are caught before running</answer>
+    <answer correct="false">Tests are no longer needed</answer>
+    <answer correct="false">JavaScript gets real threads</answer>
+    <explanation lang="en">Types catch many bugs early and power editor features like autocomplete and safe renaming. The output runs at the same speed.</explanation>
+  </question>
+  <question id="prog_typescript_036" level="1">
+    <prompt lang="en">let flag = true; Which type is inferred for flag?</prompt>
+    <answer correct="true">boolean</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">any</answer>
+    <answer correct="false">unknown</answer>
+    <explanation lang="en">A let variable can change later, so the type true is widened to boolean. With const it would stay true.</explanation>
+  </question>
+  <question id="prog_typescript_037" level="1">
+    <prompt lang="en">What does tsc --watch do?</prompt>
+    <answer correct="false">Shows the compiler version</answer>
+    <answer correct="false">Compiles once and exits</answer>
+    <answer correct="true">Recompiles whenever a file changes</answer>
+    <answer correct="false">Runs the compiled code after each build</answer>
+    <explanation lang="en">In watch mode tsc keeps running and recompiles changed files, so errors show up as soon as a file is saved.</explanation>
+  </question>
+  <question id="prog_typescript_038" level="1">
+    <prompt lang="en">What does a .tsx file contain?</prompt>
+    <answer correct="false">Only type declarations</answer>
+    <answer correct="false">Compiler settings</answer>
+    <answer correct="false">TypeScript unit tests</answer>
+    <answer correct="true">TypeScript code with JSX</answer>
+    <explanation lang="en">The .tsx extension enables JSX syntax, as used in React components, together with TypeScript types.</explanation>
+  </question>
+  <question id="prog_typescript_039" level="1">
+    <prompt lang="en">By default, which file does tsc create from app.ts?</prompt>
+    <answer correct="false">app.exe</answer>
+    <answer correct="true">app.js</answer>
+    <answer correct="false">app.min.js</answer>
+    <answer correct="false">app.class</answer>
+    <explanation lang="en">tsc writes app.js next to the source file, unless outDir sends the output to another folder.</explanation>
+  </question>
+  <question id="prog_typescript_040" level="1">
+    <prompt lang="en">Which type lets a variable hold a number or null?</prompt>
+    <answer correct="false">number?</answer>
+    <answer correct="false">nullable&lt;number&gt;</answer>
+    <answer correct="false">number &amp; null</answer>
+    <answer correct="true">number | null</answer>
+    <explanation lang="en">A union with null allows the missing value explicitly. &amp; would need both at once, which is impossible.</explanation>
+  </question>
+  <question id="prog_typescript_041" level="2">
+    <prompt lang="en">What is the main difference between unknown and any?</prompt>
+    <answer correct="false">unknown can hold only objects</answer>
+    <answer correct="true">unknown must be narrowed before use</answer>
+    <answer correct="false">any is checked at runtime</answer>
+    <answer correct="false">unknown is erased at compile time, any is not</answer>
+    <explanation lang="en">Both accept any value, but unknown allows no operations until a check like typeof proves its type. any allows everything.</explanation>
+  </question>
+  <question id="prog_typescript_042" level="2">
+    <prompt lang="en">let v: unknown = "hi"; v.toUpperCase(); What does tsc report?</prompt>
+    <answer correct="false">Nothing, it returns "HI"</answer>
+    <answer correct="false">Nothing, it returns undefined</answer>
+    <answer correct="false">Only a warning about using unknown</answer>
+    <answer correct="true">An error: v is of type unknown</answer>
+    <explanation lang="en">v is declared unknown, so the assigned value does not change its type. Calling a method needs a typeof check first.</explanation>
+  </question>
+  <question id="prog_typescript_043" level="2">
+    <prompt lang="en">Which return type fits a function that always throws and never returns?</prompt>
+    <answer correct="false">void</answer>
+    <answer correct="true">never</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="en">never means the function never finishes normally. void means it finishes but its result is not used.</explanation>
+  </question>
+  <question id="prog_typescript_044" level="2">
+    <prompt lang="en">const greeting = "hi"; Which type is inferred for greeting?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">String</answer>
+    <answer correct="true">"hi"</answer>
+    <answer correct="false">any</answer>
+    <explanation lang="en">A const can never change, so it keeps the literal type "hi". With let it would widen to string.</explanation>
+  </question>
+  <question id="prog_typescript_045" level="2">
+    <prompt lang="en">With strictNullChecks on, what happens with let s: string = null;?</prompt>
+    <answer correct="false">s becomes ""</answer>
+    <answer correct="true">Error: null is not assignable to string</answer>
+    <answer correct="false">s becomes "null"</answer>
+    <answer correct="false">It compiles, because null fits every type</answer>
+    <explanation lang="en">Under strictNullChecks, null and undefined are separate types, so a variable needs string | null to accept null.</explanation>
+  </question>
+  <question id="prog_typescript_046" level="2">
+    <prompt lang="en">interface User { name?: string } What is the type of user.name?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">string | null</answer>
+    <answer correct="false">any</answer>
+    <answer correct="true">string | undefined</answer>
+    <explanation lang="en">Reading an optional property may give undefined, so its type is string | undefined.</explanation>
+  </question>
+  <question id="prog_typescript_047" level="2">
+    <prompt lang="en">Under noImplicitAny, why does function f(x) { return x; } fail?</prompt>
+    <answer correct="true">x implicitly has the type any</answer>
+    <answer correct="false">f is missing an explicit return type</answer>
+    <answer correct="false">f never uses x</answer>
+    <answer correct="false">f must be exported</answer>
+    <explanation lang="en">With nothing to infer from, x would silently become any. noImplicitAny reports that, so a type must be written.</explanation>
+  </question>
+  <question id="prog_typescript_048" level="2">
+    <prompt lang="en">In f(x: string | number), what is x inside if (typeof x === "string") { }?</prompt>
+    <answer correct="false">string | number</answer>
+    <answer correct="false">number</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="true">string</answer>
+    <explanation lang="en">A typeof check narrows the type, so inside that block x is treated as a string and string methods are allowed.</explanation>
+  </question>
+  <question id="prog_typescript_049" level="2">
+    <prompt lang="en">function f(x = 10) { } What is true about x?</prompt>
+    <answer correct="false">x is any, and it must always be passed</answer>
+    <answer correct="false">x has the type 10</answer>
+    <answer correct="true">x is a number and may be left out</answer>
+    <answer correct="false">x is number | string</answer>
+    <explanation lang="en">A default value makes the parameter optional, and its type, number, is inferred from that default.</explanation>
+  </question>
+  <question id="prog_typescript_050" level="2">
+    <prompt lang="en">How does interface Admin build on interface User?</prompt>
+    <answer correct="true">interface Admin extends User { }</answer>
+    <answer correct="false">interface Admin implements User { }</answer>
+    <answer correct="false">interface Admin : User { }</answer>
+    <answer correct="false">interface Admin = User &amp; { }</answer>
+    <explanation lang="en">extends gives Admin all of User's members, and Admin can then add members of its own.</explanation>
+  </question>
+  <question id="prog_typescript_051" level="2">
+    <prompt lang="en">type A = { a: string } &amp; { b: number }; What must a value of type A have?</prompt>
+    <answer correct="false">Either a or b</answer>
+    <answer correct="true">Both a and b</answer>
+    <answer correct="false">Only a</answer>
+    <answer correct="false">Nothing, &amp; makes it empty</answer>
+    <explanation lang="en">&amp; builds an intersection type: a value must satisfy both object types, so it needs both a and b.</explanation>
+  </question>
+  <question id="prog_typescript_052" level="2">
+    <prompt lang="en">Why does x.toUpperCase() fail when x: string | number?</prompt>
+    <answer correct="false">Unions cannot be used in parameters</answer>
+    <answer correct="true">number has no toUpperCase method</answer>
+    <answer correct="false">toUpperCase needs an any value</answer>
+    <answer correct="false">Strings have no methods in TypeScript</answer>
+    <explanation lang="en">On a union, only members shared by all its types are allowed. Narrow first, for example with typeof x === "string".</explanation>
+  </question>
+  <question id="prog_typescript_053" level="2">
+    <prompt lang="en">const names: readonly string[] = ["a"]; Which line is a compile error?</prompt>
+    <answer correct="true">names.push("b");</answer>
+    <answer correct="false">names.map(n =&gt; n);</answer>
+    <answer correct="false">names.length;</answer>
+    <answer correct="false">names[0];</answer>
+    <explanation lang="en">A readonly array type has no mutating methods like push, but reading and map still work.</explanation>
+  </question>
+  <question id="prog_typescript_054" level="2">
+    <prompt lang="en">What does the type string | number[] mean?</prompt>
+    <answer correct="false">An array of strings or numbers</answer>
+    <answer correct="false">An array that starts with a string</answer>
+    <answer correct="false">A string that lists numbers</answer>
+    <answer correct="true">A string, or an array of numbers</answer>
+    <explanation lang="en">[] binds tighter than |, so this is string or number[]. An array holding both is written (string | number)[].</explanation>
+  </question>
+  <question id="prog_typescript_055" level="2">
+    <prompt lang="en">Which return type is inferred for async function f() { return 1; }?</prompt>
+    <answer correct="false">number</answer>
+    <answer correct="true">Promise&lt;number&gt;</answer>
+    <answer correct="false">Promise&lt;any&gt;</answer>
+    <answer correct="false">void</answer>
+    <explanation lang="en">An async function always returns a Promise, so returning 1 gives the type Promise&lt;number&gt;.</explanation>
+  </question>
+  <question id="prog_typescript_056" level="2">
+    <prompt lang="en">In function identity&lt;T&gt;(x: T): T, what is T?</prompt>
+    <answer correct="true">A type parameter set at each call</answer>
+    <answer correct="false">A variable holding a type at runtime</answer>
+    <answer correct="false">A fixed alias for any</answer>
+    <answer correct="false">The name of a class</answer>
+    <explanation lang="en">T is a generic type parameter: each call fills it in from the argument, and the return type follows it.</explanation>
+  </question>
+  <question id="prog_typescript_057" level="2">
+    <prompt lang="en">Which can be declared twice with the same name, the two merging into one?</prompt>
+    <answer correct="false">A type alias</answer>
+    <answer correct="false">A const variable</answer>
+    <answer correct="false">A let variable</answer>
+    <answer correct="true">An interface</answer>
+    <explanation lang="en">Interfaces support declaration merging: their members are combined. A second type alias with the same name is an error.</explanation>
+  </question>
+  <question id="prog_typescript_058" level="2">
+    <prompt lang="en">What does the ! do in el!.focus()?</prompt>
+    <answer correct="false">Converts el to a boolean</answer>
+    <answer correct="true">Tells TypeScript el is not null or undefined</answer>
+    <answer correct="false">Checks el at runtime</answer>
+    <answer correct="false">Makes focus() optional</answer>
+    <explanation lang="en">The non-null assertion removes null and undefined from the type. It adds no check, so a wrong guess still crashes.</explanation>
+  </question>
+  <question id="prog_typescript_059" level="2">
+    <prompt lang="en">What does value as string do?</prompt>
+    <answer correct="false">Converts value to a string at runtime</answer>
+    <answer correct="false">Throws at runtime if value is not a string</answer>
+    <answer correct="true">Makes the compiler treat value as a string</answer>
+    <answer correct="false">Creates a copy of value</answer>
+    <explanation lang="en">A type assertion only changes what the compiler assumes. It is erased, so nothing is converted or checked at runtime.</explanation>
+  </question>
+  <question id="prog_typescript_060" level="2">
+    <prompt lang="en">What does Partial&lt;User&gt; produce?</prompt>
+    <answer correct="true">User with every property optional</answer>
+    <answer correct="false">User with every property readonly</answer>
+    <answer correct="false">User without its methods</answer>
+    <answer correct="false">Half of User's properties</answer>
+    <explanation lang="en">Partial adds ? to every property, which suits update functions that receive only the changed fields.</explanation>
+  </question>
+  <question id="prog_typescript_061" level="2">
+    <prompt lang="en">What does Record&lt;string, number&gt; describe?</prompt>
+    <answer correct="false">An array of numbers</answer>
+    <answer correct="true">An object with string keys and number values</answer>
+    <answer correct="false">A Map object</answer>
+    <answer correct="false">A tuple [string, number]</answer>
+    <explanation lang="en">Record&lt;K, V&gt; is an object type whose keys are K and whose values are all V, such as { apples: 3, pears: 5 }.</explanation>
+  </question>
+  <question id="prog_typescript_062" level="2">
+    <prompt lang="en">What does Pick&lt;User, "name" | "email"&gt; produce?</prompt>
+    <answer correct="false">User without name and email</answer>
+    <answer correct="false">A union of the two property types</answer>
+    <answer correct="true">A type with only name and email</answer>
+    <answer correct="false">User with name and email optional</answer>
+    <explanation lang="en">Pick keeps only the listed keys, each with its original type.</explanation>
+  </question>
+  <question id="prog_typescript_063" level="2">
+    <prompt lang="en">What does Omit&lt;User, "password"&gt; produce?</prompt>
+    <answer correct="false">Only the password property</answer>
+    <answer correct="false">User with password optional</answer>
+    <answer correct="true">Every User property except password</answer>
+    <answer correct="false">User with password's type set to never</answer>
+    <explanation lang="en">Omit builds a new type from all properties except the listed keys, for example a safe public version of a type.</explanation>
+  </question>
+  <question id="prog_typescript_064" level="2">
+    <prompt lang="en">What does Readonly&lt;User&gt; do?</prompt>
+    <answer correct="false">Freezes the object at runtime</answer>
+    <answer correct="false">Makes User's methods private</answer>
+    <answer correct="false">Removes optional properties</answer>
+    <answer correct="true">Marks every property readonly</answer>
+    <explanation lang="en">Readonly blocks reassigning properties at compile time only. Object.freeze is the runtime equivalent.</explanation>
+  </question>
+  <question id="prog_typescript_065" level="2">
+    <prompt lang="en">enum Dir { Up = "UP", Down = "DOWN" } What is Dir.Up at runtime?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">"UP"</answer>
+    <answer correct="false">"Up"</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="en">In a string enum each member holds the string it was given, which also keeps logs and stored values readable.</explanation>
+  </question>
+  <question id="prog_typescript_066" level="2">
+    <prompt lang="en">What does private on a class property do in TypeScript?</prompt>
+    <answer correct="true">Blocks access from outside the class</answer>
+    <answer correct="false">Encrypts the stored value</answer>
+    <answer correct="false">Makes the property static</answer>
+    <answer correct="false">Hides the property from JSON.stringify</answer>
+    <explanation lang="en">private makes outside access a compile error. The check is erased, so the property still exists at runtime.</explanation>
+  </question>
+  <question id="prog_typescript_067" level="2">
+    <prompt lang="en">What does class Dog implements Animal do?</prompt>
+    <answer correct="false">Copies Animal's code into Dog</answer>
+    <answer correct="false">Creates an Animal object inside each Dog</answer>
+    <answer correct="false">Makes Dog an abstract class</answer>
+    <answer correct="true">Checks that Dog matches Animal's shape</answer>
+    <explanation lang="en">implements only checks that the class has every member the interface requires. Unlike extends, it inherits no code.</explanation>
+  </question>
+  <question id="prog_typescript_068" level="2">
+    <prompt lang="en">What does { [key: string]: number } describe?</prompt>
+    <answer correct="false">An array indexed by strings</answer>
+    <answer correct="true">Objects where any string key holds a number</answer>
+    <answer correct="false">An object with one key named key</answer>
+    <answer correct="false">A tuple of a string and a number</answer>
+    <explanation lang="en">This is an index signature: it allows any number of string keys, each holding a number. The name key is only a label.</explanation>
+  </question>
+  <question id="prog_typescript_069" level="2">
+    <prompt lang="en">What does the target option in tsconfig.json control?</prompt>
+    <answer correct="false">Which files are compiled</answer>
+    <answer correct="false">Which folder the output files are written to</answer>
+    <answer correct="false">Which browser runs the tests</answer>
+    <answer correct="true">Which JavaScript version the output uses</answer>
+    <explanation lang="en">target, such as ES2022, decides which syntax tsc keeps and which newer syntax it rewrites into older forms.</explanation>
+  </question>
+  <question id="prog_typescript_070" level="2">
+    <prompt lang="en">What does outDir in tsconfig.json set?</prompt>
+    <answer correct="true">The folder for the compiled .js files</answer>
+    <answer correct="false">The folder of the source files</answer>
+    <answer correct="false">The folder for the installed npm packages</answer>
+    <answer correct="false">The folder for test reports</answer>
+    <explanation lang="en">outDir keeps the compiled output, often in dist or build, apart from the .ts sources.</explanation>
+  </question>
+  <question id="prog_typescript_071" level="2">
+    <prompt lang="en">What does noEmit: true do?</prompt>
+    <answer correct="false">Hides all error messages</answer>
+    <answer correct="false">Skips type checking</answer>
+    <answer correct="false">Deletes old output files before each build</answer>
+    <answer correct="true">Type-checks without writing output files</answer>
+    <explanation lang="en">noEmit is common when a tool such as Vite or esbuild produces the JavaScript and tsc only checks types.</explanation>
+  </question>
+  <question id="prog_typescript_072" level="2">
+    <prompt lang="en">What does strict: true in tsconfig.json do?</prompt>
+    <answer correct="false">Compiles only files named *.strict.ts</answer>
+    <answer correct="false">Turns every error into a crash</answer>
+    <answer correct="false">Bans the any type entirely</answer>
+    <answer correct="true">Turns on a family of stricter checks</answer>
+    <explanation lang="en">strict enables options such as strictNullChecks and noImplicitAny together. Each can still be turned off on its own.</explanation>
+  </question>
+  <question id="prog_typescript_073" level="2">
+    <prompt lang="en">const arr = [1, "a"]; Which type is inferred for arr?</prompt>
+    <answer correct="false">[number, string]</answer>
+    <answer correct="true">(string | number)[]</answer>
+    <answer correct="false">any[]</answer>
+    <answer correct="false">number[]</answer>
+    <explanation lang="en">An array literal is inferred as an array of the union of its element types, not a tuple. as const would make a readonly tuple.</explanation>
+  </question>
+  <question id="prog_typescript_074" level="2">
+    <prompt lang="en">type Fn = (x: number) =&gt; string; Which function can be assigned to Fn?</prompt>
+    <answer correct="true">(x) =&gt; String(x)</answer>
+    <answer correct="false">(x: string) =&gt; x</answer>
+    <answer correct="false">() =&gt; 5</answer>
+    <answer correct="false">(x: number) =&gt; x * 2</answer>
+    <explanation lang="en">Here x gets the type number from Fn, and String(x) returns a string. The others take a string or return a number.</explanation>
+  </question>
+  <question id="prog_typescript_075" level="2">
+    <prompt lang="en">Which function header is a compile error?</prompt>
+    <answer correct="true">function f(a?: number, b: number)</answer>
+    <answer correct="false">function f(a: number, b?: number)</answer>
+    <answer correct="false">function f(a: number, b = 1)</answer>
+    <answer correct="false">function f(a = 1, b?: number)</answer>
+    <explanation lang="en">A required parameter cannot follow an optional one, because arguments are matched to parameters by position.</explanation>
+  </question>
+  <question id="prog_typescript_076" level="2">
+    <prompt lang="en">How is a rest parameter typed that takes any count of numbers?</prompt>
+    <answer correct="false">...nums: number</answer>
+    <answer correct="false">nums...: number[]</answer>
+    <answer correct="false">*nums: number</answer>
+    <answer correct="true">...nums: number[]</answer>
+    <explanation lang="en">A rest parameter collects the remaining arguments into an array, so its type is an array type like number[].</explanation>
+  </question>
+  <question id="prog_typescript_077" level="2">
+    <prompt lang="en">Which type should a numeric parameter usually use?</prompt>
+    <answer correct="true">number</answer>
+    <answer correct="false">Number</answer>
+    <answer correct="false">Numeric</answer>
+    <answer correct="false">Object</answer>
+    <explanation lang="en">Lowercase number is the primitive type. Number is the type of the wrapper object and is almost never the right choice.</explanation>
+  </question>
+  <question id="prog_typescript_078" level="2">
+    <prompt lang="en">How is a callback parameter typed that gets a string and returns nothing?</prompt>
+    <answer correct="false">cb: function(string)</answer>
+    <answer correct="false">cb: Function&lt;string&gt;</answer>
+    <answer correct="false">cb: (void) =&gt; string</answer>
+    <answer correct="true">cb: (s: string) =&gt; void</answer>
+    <explanation lang="en">A function type names its parameters and return type, so the callback is called with a string and its result is ignored.</explanation>
+  </question>
+  <question id="prog_typescript_079" level="2">
+    <prompt lang="en">const n = [1, 2, 3].find(x =&gt; x &gt; 1); What is the type of n?</prompt>
+    <answer correct="false">number</answer>
+    <answer correct="true">number | undefined</answer>
+    <answer correct="false">number[]</answer>
+    <answer correct="false">boolean</answer>
+    <explanation lang="en">find returns undefined when nothing matches, so the result must be checked before it is used as a number.</explanation>
+  </question>
+  <question id="prog_typescript_080" level="2">
+    <prompt lang="en">Under strict, why does document.getElementById("app").innerHTML = "" fail?</prompt>
+    <answer correct="false">innerHTML is read-only</answer>
+    <answer correct="false">IDs must start with #</answer>
+    <answer correct="true">The element may be null</answer>
+    <answer correct="false">The DOM has no types</answer>
+    <explanation lang="en">getElementById returns HTMLElement | null, since the element may not exist. Check that it is not null first.</explanation>
+  </question>
+  <question id="prog_typescript_081" level="3">
+    <prompt lang="en">type S = {k: "a"; x: number} | {k: "b"; y: string}; What is allowed in if (s.k === "a") { }?</prompt>
+    <answer correct="false">Only s.y</answer>
+    <answer correct="true">Reading s.x</answer>
+    <answer correct="false">Both s.x and s.y</answer>
+    <answer correct="false">Nothing, s is never</answer>
+    <explanation lang="en">k is a discriminant: checking it narrows s to the member whose k is "a", which has x but not y.</explanation>
+  </question>
+  <question id="prog_typescript_082" level="3">
+    <prompt lang="en">What does the return type x is string add to function isStr(x: unknown)?</prompt>
+    <answer correct="false">It converts x to a string</answer>
+    <answer correct="false">It makes the function return a string</answer>
+    <answer correct="true">A true result narrows x to string</answer>
+    <answer correct="false">It throws when x is not a string</answer>
+    <explanation lang="en">A type predicate makes the function a type guard: after if (isStr(v)), the type of v is string.</explanation>
+  </question>
+  <question id="prog_typescript_083" level="3">
+    <prompt lang="en">pet: Fish | Bird, and only Fish has swim. What is pet inside if ("swim" in pet)?</prompt>
+    <answer correct="false">Bird</answer>
+    <answer correct="true">Fish</answer>
+    <answer correct="false">Fish | Bird</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">The in operator narrows a union to the members that have that property, here Fish.</explanation>
+  </question>
+  <question id="prog_typescript_084" level="3">
+    <prompt lang="en">In catch (e), which check lets e.message be read safely?</prompt>
+    <answer correct="false">typeof e === "error"</answer>
+    <answer correct="false">e !== undefined</answer>
+    <answer correct="true">e instanceof Error</answer>
+    <answer correct="false">e is Error</answer>
+    <explanation lang="en">instanceof narrows to the class type, so inside the check e is an Error and has message. typeof never returns "error".</explanation>
+  </question>
+  <question id="prog_typescript_085" level="3">
+    <prompt lang="en">Why write const check: never = shape; in a switch's default case?</prompt>
+    <answer correct="true">So missing cases become compile errors</answer>
+    <answer correct="false">To make the switch statement run faster</answer>
+    <answer correct="false">To free shape from memory</answer>
+    <answer correct="false">To turn shape into never at runtime</answer>
+    <explanation lang="en">If every case is handled, shape is never in default. A new unhandled member is not assignable to never, so tsc reports it.</explanation>
+  </question>
+  <question id="prog_typescript_086" level="3">
+    <prompt lang="en">f has overloads f(x: string) and f(x: number), and an implementation f(x: any). What is f(true)?</prompt>
+    <answer correct="false">Allowed, since it matches f(x: any)</answer>
+    <answer correct="true">A compile error: no overload matches</answer>
+    <answer correct="false">Allowed, true becomes 1</answer>
+    <answer correct="false">Allowed, but its return type is never</answer>
+    <explanation lang="en">Callers see only the overload signatures. The implementation signature is hidden, so a boolean matches none of them.</explanation>
+  </question>
+  <question id="prog_typescript_087" level="3">
+    <prompt lang="en">function len&lt;T extends { length: number }&gt;(x: T) Which call fails?</prompt>
+    <answer correct="false">len("abc")</answer>
+    <answer correct="false">len([1, 2])</answer>
+    <answer correct="true">len(10)</answer>
+    <answer correct="false">len({ length: 3 })</answer>
+    <explanation lang="en">extends sets a constraint: T must have a numeric length. Strings, arrays and that object do, but a number does not.</explanation>
+  </question>
+  <question id="prog_typescript_088" level="3">
+    <prompt lang="en">type Box&lt;T = string&gt; = { value: T }; What is the plain type Box?</prompt>
+    <answer correct="true">{ value: string }</answer>
+    <answer correct="false">{ value: unknown }</answer>
+    <answer correct="false">{ value: any }</answer>
+    <answer correct="false">An error: T is missing</answer>
+    <explanation lang="en">= string gives the type parameter a default, which is used when no type argument is written.</explanation>
+  </question>
+  <question id="prog_typescript_089" level="3">
+    <prompt lang="en">get&lt;T, K extends keyof T&gt;(o: T, k: K): T[K]. What does get({ a: 1 }, "b") give?</prompt>
+    <answer correct="false">undefined, with no error</answer>
+    <answer correct="true">A compile error: "b" is not a key</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">The type never</answer>
+    <explanation lang="en">K extends keyof T limits k to the object's keys, here only "a", and T[K] gives the matching value type.</explanation>
+  </question>
+  <question id="prog_typescript_090" level="3">
+    <prompt lang="en">type User = { name: string; age: number }; What is User["age"]?</prompt>
+    <answer correct="true">number</answer>
+    <answer correct="false">"age"</answer>
+    <answer correct="false">string | number</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="en">An indexed access type looks up the type of a property, just like reading a property from a value.</explanation>
+  </question>
+  <question id="prog_typescript_091" level="3">
+    <prompt lang="en">const config = { port: 80 }; type C = typeof config; What is C?</prompt>
+    <answer correct="false">"object"</answer>
+    <answer correct="false">{ port: 80 }</answer>
+    <answer correct="true">{ port: number }</answer>
+    <answer correct="false">any</answer>
+    <explanation lang="en">typeof in a type position reads a value's type. The property is mutable, so 80 widens to number.</explanation>
+  </question>
+  <question id="prog_typescript_092" level="3">
+    <prompt lang="en">const dirs = ["up", "down"] as const; What is the type of dirs?</prompt>
+    <answer correct="true">readonly ["up", "down"]</answer>
+    <answer correct="false">string[]</answer>
+    <answer correct="false">("up" | "down")[]</answer>
+    <answer correct="false">[string, string]</answer>
+    <explanation lang="en">as const makes the array a readonly tuple and keeps each element's literal type instead of widening to string.</explanation>
+  </question>
+  <question id="prog_typescript_093" level="3">
+    <prompt lang="en">How does const c = {...} satisfies T differ from const c: T = {...}?</prompt>
+    <answer correct="false">It skips the check against T</answer>
+    <answer correct="true">It checks T but keeps the inferred type</answer>
+    <answer correct="false">It converts the value to type T at runtime</answer>
+    <answer correct="false">It works only on arrays</answer>
+    <explanation lang="en">satisfies reports values that do not fit T, yet c keeps its own narrower inferred type, such as its exact keys.</explanation>
+  </question>
+  <question id="prog_typescript_094" level="3">
+    <prompt lang="en">interface P { x: number } const p: P = { x: 1, y: 2 }; What happens?</prompt>
+    <answer correct="false">It compiles, and y is dropped</answer>
+    <answer correct="true">Error: y is not a known property</answer>
+    <answer correct="false">It compiles, and p has x and y</answer>
+    <answer correct="false">Error: x must be a string</answer>
+    <explanation lang="en">An object literal assigned straight to a type gets an excess property check, which catches extra keys that are often typos.</explanation>
+  </question>
+  <question id="prog_typescript_095" level="3">
+    <prompt lang="en">interface A { name: string } class B { name = "b" } Why does const a: A = new B(); compile?</prompt>
+    <answer correct="false">B secretly implements A</answer>
+    <answer correct="false">Classes can be assigned to any interface</answer>
+    <answer correct="true">TypeScript compares shapes, not names</answer>
+    <answer correct="false">new turns B into any</answer>
+    <explanation lang="en">TypeScript uses structural typing: B has every member A requires, so it is compatible even without implements.</explanation>
+  </question>
+  <question id="prog_typescript_096" level="3">
+    <prompt lang="en">interface A { x: string } interface B extends A { x: number } What happens?</prompt>
+    <answer correct="false">x becomes the union string | number</answer>
+    <answer correct="false">x becomes never</answer>
+    <answer correct="false">B's x silently replaces A's x</answer>
+    <answer correct="true">Error: B incorrectly extends A</answer>
+    <explanation lang="en">An extending interface may narrow a property's type but not swap it for an unrelated one. With &amp; the property would become never.</explanation>
+  </question>
+  <question id="prog_typescript_097" level="3">
+    <prompt lang="en">abstract class Shape { abstract area(): number } What does new Shape() do?</prompt>
+    <answer correct="true">A compile error: Shape is abstract</answer>
+    <answer correct="false">Creates a Shape with area undefined</answer>
+    <answer correct="false">Creates a Shape that throws on area()</answer>
+    <answer correct="false">Returns null</answer>
+    <explanation lang="en">An abstract class is only a base: subclasses must implement area, and only they can be instantiated.</explanation>
+  </question>
+  <question id="prog_typescript_098" level="3">
+    <prompt lang="en">Where can a protected class member be used?</prompt>
+    <answer correct="false">Only in the file that declares the class</answer>
+    <answer correct="true">In the class and its subclasses</answer>
+    <answer correct="false">Anywhere, but read-only</answer>
+    <answer correct="false">Only in static methods</answer>
+    <explanation lang="en">protected is like private, but subclasses can also access the member. Outside code still cannot.</explanation>
+  </question>
+  <question id="prog_typescript_099" level="3">
+    <prompt lang="en">What does constructor(private name: string) {} do?</prompt>
+    <answer correct="false">Only types the parameter</answer>
+    <answer correct="true">Declares this.name and assigns the argument</answer>
+    <answer correct="false">Makes the constructor private</answer>
+    <answer correct="false">Creates a static name property on the class</answer>
+    <explanation lang="en">A modifier on a constructor parameter makes it a parameter property: the field is declared and assigned automatically.</explanation>
+  </question>
+  <question id="prog_typescript_100" level="3">
+    <prompt lang="en">enum E { A } What is E[0] at runtime?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">"A"</answer>
+    <answer correct="false">"E"</answer>
+    <explanation lang="en">Numeric enums get a reverse mapping, from value back to name, so E[0] is "A". String enums do not.</explanation>
+  </question>
+  <question id="prog_typescript_101" level="3">
+    <prompt lang="en">Which of these produces JavaScript code in the output?</prompt>
+    <answer correct="false">type Color = "red" | "green"</answer>
+    <answer correct="true">enum Color { Red, Green }</answer>
+    <answer correct="false">interface Color { name: string }</answer>
+    <answer correct="false">import type { Color } from "./c"</answer>
+    <explanation lang="en">An enum compiles to a real object. A union of string literals gives the same checks and is erased completely.</explanation>
+  </question>
+  <question id="prog_typescript_102" level="3">
+    <prompt lang="en">What is special about import type { User } from "./user"?</prompt>
+    <answer correct="false">It loads user.ts twice</answer>
+    <answer correct="true">It is always removed from the output</answer>
+    <answer correct="false">It makes User a runtime value</answer>
+    <answer correct="false">It works only in .d.ts files</answer>
+    <explanation lang="en">A type-only import can be used only as a type and is always erased, so it never loads the module at runtime.</explanation>
+  </question>
+  <question id="prog_typescript_103" level="3">
+    <prompt lang="en">function f() { return { id: 1 }; } What is ReturnType&lt;typeof f&gt;?</prompt>
+    <answer correct="true">{ id: number }</answer>
+    <answer correct="false">() =&gt; { id: number }</answer>
+    <answer correct="false">{ id: 1 }</answer>
+    <answer correct="false">Promise&lt;{ id: number }&gt;</answer>
+    <explanation lang="en">ReturnType takes a function type, here typeof f, and gives its return type. The mutable property widens 1 to number.</explanation>
+  </question>
+  <question id="prog_typescript_104" level="3">
+    <prompt lang="en">function f(a: string, b: number) {} What is Parameters&lt;typeof f&gt;?</prompt>
+    <answer correct="false">{ a: string; b: number }</answer>
+    <answer correct="false">string | number</answer>
+    <answer correct="false">(string | number)[]</answer>
+    <answer correct="true">[a: string, b: number]</answer>
+    <explanation lang="en">Parameters gives a tuple of the parameter types, in order. It is handy for wrappers that pass arguments through.</explanation>
+  </question>
+  <question id="prog_typescript_105" level="3">
+    <prompt lang="en">What is NonNullable&lt;string | null | undefined&gt;?</prompt>
+    <answer correct="false">string | null</answer>
+    <answer correct="true">string</answer>
+    <answer correct="false">never</answer>
+    <answer correct="false">string | undefined</answer>
+    <explanation lang="en">NonNullable removes null and undefined from a type and leaves the rest of the union.</explanation>
+  </question>
+  <question id="prog_typescript_106" level="3">
+    <prompt lang="en">What is Required&lt;{ a?: number }&gt;?</prompt>
+    <answer correct="true">{ a: number }</answer>
+    <answer correct="false">{ a: number | undefined }</answer>
+    <answer correct="false">{ a?: number }</answer>
+    <answer correct="false">{ readonly a: number }</answer>
+    <explanation lang="en">Required removes the ? from every property, so each one must be present. It is the opposite of Partial.</explanation>
+  </question>
+  <question id="prog_typescript_107" level="3">
+    <prompt lang="en">Which value matches the type [string, number?]?</prompt>
+    <answer correct="false">[1]</answer>
+    <answer correct="false">["a", "b"]</answer>
+    <answer correct="false">["a", 1, 2]</answer>
+    <answer correct="true">["a"]</answer>
+    <explanation lang="en">The ? marks an optional tuple element, so the tuple has one or two items: a string, then maybe a number.</explanation>
+  </question>
+  <question id="prog_typescript_108" level="3">
+    <prompt lang="en">Which value matches the type [string, ...number[]]?</prompt>
+    <answer correct="true">["a", 1, 2, 3]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">["a", "b"]</answer>
+    <answer correct="false">[]</answer>
+    <explanation lang="en">A rest element allows any number of numbers after the required first string, including none.</explanation>
+  </question>
+  <question id="prog_typescript_109" level="3">
+    <prompt lang="en">s: string | undefined. Besides undefined, which value of s skips the block if (s) { }?</prompt>
+    <answer correct="false">" " (one space)</answer>
+    <answer correct="false">"0"</answer>
+    <answer correct="false">"false"</answer>
+    <answer correct="true">"" (empty string)</answer>
+    <explanation lang="en">Truthiness narrowing removes undefined, but the empty string is falsy too, so it also skips the block.</explanation>
+  </question>
+  <question id="prog_typescript_110" level="3">
+    <prompt lang="en">Why is "hello" as number a compile error?</prompt>
+    <answer correct="true">string and number do not overlap</answer>
+    <answer correct="false">as works only on objects</answer>
+    <answer correct="false">Strings cannot be numbers at runtime</answer>
+    <answer correct="false">Assertions need the ! operator</answer>
+    <explanation lang="en">TypeScript rejects assertions between unrelated types as a likely mistake. Going through unknown first forces it.</explanation>
+  </question>
+  <question id="prog_typescript_111" level="3">
+    <prompt lang="en">What does the module option in tsconfig.json decide?</prompt>
+    <answer correct="false">Which npm packages are installed</answer>
+    <answer correct="true">Which module format the output JS uses</answer>
+    <answer correct="false">How many files are compiled together</answer>
+    <answer correct="false">Which folder holds the project's modules</answer>
+    <explanation lang="en">module chooses how import and export are written in the output, for example as ES modules or CommonJS require calls.</explanation>
+  </question>
+  <question id="prog_typescript_112" level="3">
+    <prompt lang="en">What does declare const VERSION: string; do?</prompt>
+    <answer correct="false">Creates VERSION with the value ""</answer>
+    <answer correct="true">Tells TypeScript VERSION exists elsewhere</answer>
+    <answer correct="false">Makes VERSION a read-only global</answer>
+    <answer correct="false">Imports VERSION from the package.json file</answer>
+    <explanation lang="en">declare describes something that exists at runtime, such as a value injected by a build tool. It emits no code.</explanation>
+  </question>
+  <question id="prog_typescript_113" level="3">
+    <prompt lang="en">What does a .d.ts file contain?</prompt>
+    <answer correct="false">Compiled JavaScript</answer>
+    <answer correct="false">Unit tests for types</answer>
+    <answer correct="false">Compiler settings</answer>
+    <answer correct="true">Type declarations without implementations</answer>
+    <explanation lang="en">A declaration file describes the types of JavaScript code, so editors and tsc can check how it is used. It emits nothing.</explanation>
+  </question>
+  <question id="prog_typescript_114" level="3">
+    <prompt lang="en">What does installing @types/lodash add to a project?</prompt>
+    <answer correct="false">A faster build of lodash</answer>
+    <answer correct="false">A TypeScript rewrite of lodash</answer>
+    <answer correct="false">Lint rules for lodash</answer>
+    <answer correct="true">Type declarations for lodash</answer>
+    <explanation lang="en">@types packages come from DefinitelyTyped and hold .d.ts files for JavaScript libraries that ship without types.</explanation>
+  </question>
+  <question id="prog_typescript_115" level="3">
+    <prompt lang="en">type Ev = `on${"Click" | "Hover"}`; What is Ev?</prompt>
+    <answer correct="true">"onClick" | "onHover"</answer>
+    <answer correct="false">"onClick | Hover"</answer>
+    <answer correct="false">string</answer>
+    <answer correct="false">"on"</answer>
+    <explanation lang="en">A template literal type fills each union member into the pattern, giving a union of the resulting strings.</explanation>
+  </question>
+  <question id="prog_typescript_116" level="3">
+    <prompt lang="en">type Flags&lt;T&gt; = { [K in keyof T]: boolean }; What is Flags&lt;{ a: string; b: number }&gt;?</prompt>
+    <answer correct="false">{ a: string; b: number }</answer>
+    <answer correct="false">boolean[]</answer>
+    <answer correct="false">{ [key: string]: boolean }</answer>
+    <answer correct="true">{ a: boolean; b: boolean }</answer>
+    <explanation lang="en">A mapped type loops over keyof T and builds a property for each key, here all of type boolean.</explanation>
+  </question>
+  <question id="prog_typescript_117" level="3">
+    <prompt lang="en">type IsStr&lt;T&gt; = T extends string ? "yes" : "no"; What is IsStr&lt;"hi"&gt;?</prompt>
+    <answer correct="true">"yes"</answer>
+    <answer correct="false">"no"</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">"yes" | "no"</answer>
+    <explanation lang="en">A conditional type picks a branch by assignability: "hi" is assignable to string, so the result is "yes".</explanation>
+  </question>
+  <question id="prog_typescript_118" level="3">
+    <prompt lang="en">What is keyof { a: number; b: string }?</prompt>
+    <answer correct="false">number | string</answer>
+    <answer correct="false">["a", "b"]</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">"a" | "b"</answer>
+    <explanation lang="en">keyof gives a union of an object type's keys as literal types, which is useful for typing property names.</explanation>
+  </question>
+  <question id="prog_typescript_119" level="3">
+    <prompt lang="en">By default, does tsc write .js files when there are type errors?</prompt>
+    <answer correct="false">Only when run with --watch</answer>
+    <answer correct="false">Only for files without errors</answer>
+    <answer correct="false">No, it never emits when there are errors</answer>
+    <answer correct="true">Yes, unless noEmitOnError is set</answer>
+    <explanation lang="en">Type errors do not block output by default, since types do not change the JavaScript. noEmitOnError makes them block it.</explanation>
+  </question>
+  <question id="prog_typescript_120" level="3">
+    <prompt lang="en">a: { b: string } | undefined. What is the type of a?.b?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="true">string | undefined</answer>
+    <answer correct="false">string | null</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="en">Optional chaining gives undefined when a is missing, so undefined is added to the property's type.</explanation>
+  </question>
+  <question id="prog_typescript_121" level="4">
+    <prompt lang="en">type Elem&lt;T&gt; = T extends (infer U)[] ? U : never; What is Elem&lt;string[]&gt;?</prompt>
+    <answer correct="false">string[]</answer>
+    <answer correct="true">string</answer>
+    <answer correct="false">never</answer>
+    <answer correct="false">unknown</answer>
+    <explanation lang="en">infer U declares a type variable inside the extends check. Matching string[] against U[] captures U as string.</explanation>
+  </question>
+  <question id="prog_typescript_122" level="4">
+    <prompt lang="en">type ToArr&lt;T&gt; = T extends any ? T[] : never; What is ToArr&lt;string | number&gt;?</prompt>
+    <answer correct="true">string[] | number[]</answer>
+    <answer correct="false">(string | number)[]</answer>
+    <answer correct="false">never</answer>
+    <answer correct="false">any[]</answer>
+    <explanation lang="en">A conditional type on a bare type parameter distributes over unions: each member is mapped separately.</explanation>
+  </question>
+  <question id="prog_typescript_123" level="4">
+    <prompt lang="en">How is a conditional type stopped from distributing over a union?</prompt>
+    <answer correct="true">Wrap both sides: [T] extends [U]</answer>
+    <answer correct="false">Add readonly before T</answer>
+    <answer correct="false">Give T a default value</answer>
+    <answer correct="false">Write the union in quotes</answer>
+    <explanation lang="en">Distribution only happens when the checked type is a bare type parameter. Wrapping it in a one-element tuple turns it off.</explanation>
+  </question>
+  <question id="prog_typescript_124" level="4">
+    <prompt lang="en">type Mutable&lt;T&gt; = { -readonly [K in keyof T]: T[K] }; What does it do?</prompt>
+    <answer correct="false">Makes every property readonly</answer>
+    <answer correct="true">Removes readonly from every property</answer>
+    <answer correct="false">Deletes all properties</answer>
+    <answer correct="false">Removes the ? from every optional property</answer>
+    <explanation lang="en">A minus before a modifier in a mapped type removes it. The ? can be removed the same way, which is how Required works.</explanation>
+  </question>
+  <question id="prog_typescript_125" level="4">
+    <prompt lang="en">T = { name: string }. What is { [K in keyof T as `get${Capitalize&lt;K &amp; string&gt;}`]: () =&gt; T[K] }?</prompt>
+    <answer correct="true">{ getName: () =&gt; string }</answer>
+    <answer correct="false">{ name: () =&gt; string }</answer>
+    <answer correct="false">{ getname: string }</answer>
+    <answer correct="false">{ get: string }</answer>
+    <explanation lang="en">as in a mapped type renames each key. Capitalize turns name into Name, so the new key is getName.</explanation>
+  </question>
+  <question id="prog_typescript_126" level="4">
+    <prompt lang="en">What is Uppercase&lt;"hi"&gt;?</prompt>
+    <answer correct="true">"HI"</answer>
+    <answer correct="false">"Hi"</answer>
+    <answer correct="false">string</answer>
+    <answer correct="false">"hi"</answer>
+    <explanation lang="en">Uppercase is a built-in string manipulation type. Lowercase, Capitalize and Uncapitalize work the same way.</explanation>
+  </question>
+  <question id="prog_typescript_127" level="4">
+    <prompt lang="en">How many members does the type `${"a" | "b"}-${"x" | "y"}` have?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">4</answer>
+    <explanation lang="en">Unions in a template literal type combine in every possible way: a-x, a-y, b-x and b-y.</explanation>
+  </question>
+  <question id="prog_typescript_128" level="4">
+    <prompt lang="en">What is keyof any?</prompt>
+    <answer correct="false">never</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">string | number | symbol</answer>
+    <answer correct="false">unknown</answer>
+    <explanation lang="en">Object keys can be strings, numbers or symbols, so keyof any is their union, the same as the built-in PropertyKey.</explanation>
+  </question>
+  <question id="prog_typescript_129" level="4">
+    <prompt lang="en">What is keyof { [k: string]: boolean }?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="true">string | number</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">A string index signature also allows numeric keys, because JavaScript turns obj[1] into obj["1"].</explanation>
+  </question>
+  <question id="prog_typescript_130" level="4">
+    <prompt lang="en">function check(v: unknown): asserts v is string. What is the type of v after check(v);?</prompt>
+    <answer correct="true">string</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">An assertion function throws unless the condition holds, so the code after the call can treat v as a string.</explanation>
+  </question>
+  <question id="prog_typescript_131" level="4">
+    <prompt lang="en">function assert(c: unknown): asserts c. What does assert(x !== null) give the code after it?</prompt>
+    <answer correct="false">x becomes unknown</answer>
+    <answer correct="false">x becomes boolean</answer>
+    <answer correct="false">Nothing, it only acts at runtime</answer>
+    <answer correct="true">x is narrowed to exclude null</answer>
+    <explanation lang="en">asserts c tells TypeScript that the condition passed in is true after the call, so it narrows just like an if would.</explanation>
+  </question>
+  <question id="prog_typescript_132" level="4">
+    <prompt lang="en">Why does a fluent method use the return type this, as in set(): this?</prompt>
+    <answer correct="false">It makes the method static</answer>
+    <answer correct="true">Subclasses keep their own type in chains</answer>
+    <answer correct="false">It stops subclasses overriding the method</answer>
+    <answer correct="false">It returns a copy of the object</answer>
+    <explanation lang="en">The this type is the type of the object the method is called on, so a subclass's own methods stay available along the chain.</explanation>
+  </question>
+  <question id="prog_typescript_133" level="4">
+    <prompt lang="en">const r: readonly string[] = ["a"]; const m: string[] = r; What happens?</prompt>
+    <answer correct="false">It compiles, m and r share the array</answer>
+    <answer correct="false">It compiles, but m is a copy</answer>
+    <answer correct="true">Error: readonly cannot go to mutable</answer>
+    <answer correct="false">Error: string[] cannot hold "a"</answer>
+    <explanation lang="en">Otherwise m.push could change a readonly array. The other direction, string[] to readonly string[], is allowed.</explanation>
+  </question>
+  <question id="prog_typescript_134" level="4">
+    <prompt lang="en">type T = [string, number]; What is T["length"]?</prompt>
+    <answer correct="false">number</answer>
+    <answer correct="false">string | number</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">A tuple's length is a literal type, because its number of elements is fixed. A plain array's length is number.</explanation>
+  </question>
+  <question id="prog_typescript_135" level="4">
+    <prompt lang="en">const o = { a: 1 } as const; What is the type of o?</prompt>
+    <answer correct="false">{ a: number }</answer>
+    <answer correct="false">{ a: 1 }</answer>
+    <answer correct="false">readonly [1]</answer>
+    <answer correct="true">{ readonly a: 1 }</answer>
+    <explanation lang="en">On an object, as const makes every property readonly and keeps literal types, deeply through nested objects.</explanation>
+  </question>
+  <question id="prog_typescript_136" level="4">
+    <prompt lang="en">const roles = ["admin", "user"] as const; What is typeof roles[number]?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="true">"admin" | "user"</answer>
+    <answer correct="false">readonly string[]</answer>
+    <answer correct="false">number</answer>
+    <explanation lang="en">Indexing a tuple type with number gives the union of its element types, a common way to derive a union from a list.</explanation>
+  </question>
+  <question id="prog_typescript_137" level="4">
+    <prompt lang="en">const routes = { home: "/" } satisfies Record&lt;string, string&gt;; What is routes.blog?</prompt>
+    <answer correct="true">A compile error: no property blog</answer>
+    <answer correct="false">string</answer>
+    <answer correct="false">string | undefined</answer>
+    <answer correct="false">any</answer>
+    <explanation lang="en">satisfies keeps the inferred type { home: string }, so an unknown key is an error. With an annotation, any key would be allowed.</explanation>
+  </question>
+  <question id="prog_typescript_138" level="4">
+    <prompt lang="en">What does declare global { interface Window { app: App } } do?</prompt>
+    <answer correct="false">Creates window.app when the page loads</answer>
+    <answer correct="true">Adds app to the global Window type</answer>
+    <answer correct="false">Replaces the whole Window type</answer>
+    <answer correct="false">Declares a new global class</answer>
+    <explanation lang="en">Inside a module, declare global reaches the global scope, and interface merging adds app to the existing Window.</explanation>
+  </question>
+  <question id="prog_typescript_139" level="4">
+    <prompt lang="en">In class C { @logged greet() {} }, what is @logged?</prompt>
+    <answer correct="false">A comment for documentation tools</answer>
+    <answer correct="false">A type annotation on greet</answer>
+    <answer correct="true">A decorator that can wrap or change greet</answer>
+    <answer correct="false">An access modifier like private</answer>
+    <explanation lang="en">A decorator is a function applied with @ to a class or one of its members. TypeScript 5.0 and later support standard decorators.</explanation>
+  </question>
+  <question id="prog_typescript_140" level="4">
+    <prompt lang="en">How does TypeScript's private x differ from JavaScript's #x?</prompt>
+    <answer correct="false">private is faster at runtime</answer>
+    <answer correct="false">#x works only in .d.ts files</answer>
+    <answer correct="true">private is only a compile-time check</answer>
+    <answer correct="false">#x can be read from outside the class</answer>
+    <explanation lang="en">private is erased, so obj["x"] still works at runtime. #x is a real private field that the engine enforces.</explanation>
+  </question>
+  <question id="prog_typescript_141" level="4">
+    <prompt lang="en">With noImplicitOverride, what if a subclass method replaces a base method without override?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">The base method runs instead</answer>
+    <answer correct="false">Both methods run</answer>
+    <answer correct="false">The method becomes static</answer>
+    <explanation lang="en">Every override must be marked with override, and that keyword also errors when the base method no longer exists.</explanation>
+  </question>
+  <question id="prog_typescript_142" level="4">
+    <prompt lang="en">type Cb = (a: number, b: number) =&gt; void; Why does const f: Cb = (a) =&gt; {}; compile?</prompt>
+    <answer correct="false">b defaults to undefined</answer>
+    <answer correct="false">void accepts any function</answer>
+    <answer correct="false">Cb's second parameter is optional</answer>
+    <answer correct="true">A function may ignore extra arguments</answer>
+    <explanation lang="en">A function with fewer parameters is safe to use, since JavaScript ignores extra arguments. That is why arr.forEach(x =&gt; ...) works.</explanation>
+  </question>
+  <question id="prog_typescript_143" level="4">
+    <prompt lang="en">interface P { x: number } const e = { x: 1, y: 2 }; const p: P = e; What happens?</prompt>
+    <answer correct="false">Error: y is not in P</answer>
+    <answer correct="false">Error: e must be declared with type P</answer>
+    <answer correct="true">It compiles, extra keys are fine here</answer>
+    <answer correct="false">It compiles, and y is removed</answer>
+    <explanation lang="en">Excess property checks apply only to fresh object literals. A variable is checked by shape, and extra keys are fine.</explanation>
+  </question>
+  <question id="prog_typescript_144" level="4">
+    <prompt lang="en">Under strictNullChecks, which value cannot be assigned to the type {}?</prompt>
+    <answer correct="false">""</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">[]</answer>
+    <explanation lang="en">{} means any value that is not null or undefined, primitives included. Only null and undefined are left out.</explanation>
+  </question>
+  <question id="prog_typescript_145" level="4">
+    <prompt lang="en">What is the type string &amp; number?</prompt>
+    <answer correct="true">never</answer>
+    <answer correct="false">string | number</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="false">any</answer>
+    <explanation lang="en">No value is both a string and a number, so the intersection is empty: never.</explanation>
+  </question>
+  <question id="prog_typescript_146" level="4">
+    <prompt lang="en">What is Awaited&lt;Promise&lt;Promise&lt;string&gt;&gt;&gt;?</prompt>
+    <answer correct="false">Promise&lt;string&gt;</answer>
+    <answer correct="false">Promise&lt;Promise&lt;string&gt;&gt;</answer>
+    <answer correct="true">string</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">Awaited unwraps promises recursively, matching how await flattens nested promises at runtime.</explanation>
+  </question>
+  <question id="prog_typescript_147" level="4">
+    <prompt lang="en">What is InstanceType&lt;typeof Date&gt;?</prompt>
+    <answer correct="false">typeof Date</answer>
+    <answer correct="false">() =&gt; Date</answer>
+    <answer correct="false">number</answer>
+    <answer correct="true">Date</answer>
+    <explanation lang="en">typeof Date is the constructor's type, and InstanceType gives the type of the objects it creates with new.</explanation>
+  </question>
+  <question id="prog_typescript_148" level="4">
+    <prompt lang="en">What is Extract&lt;"a" | "b" | 1, string&gt;?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">"a" | "b"</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">Extract keeps only the union members that are assignable to string, so 1 is dropped.</explanation>
+  </question>
+  <question id="prog_typescript_149" level="4">
+    <prompt lang="en">How does Exclude&lt;T, U&gt; differ from Omit&lt;T, K&gt;?</prompt>
+    <answer correct="true">Exclude filters unions, Omit removes keys</answer>
+    <answer correct="false">They are the same utility</answer>
+    <answer correct="false">Exclude works only on numbers</answer>
+    <answer correct="false">Omit filters unions, Exclude removes keys</answer>
+    <explanation lang="en">Exclude&lt;"a" | "b", "a"&gt; gives "b". Omit builds an object type without some properties, using Exclude on keyof T inside.</explanation>
+  </question>
+  <question id="prog_typescript_150" level="4">
+    <prompt lang="en">type First&lt;S&gt; = S extends `${infer F}-${string}` ? F : never; What is First&lt;"ab-cd-ef"&gt;?</prompt>
+    <answer correct="false">"ab-cd"</answer>
+    <answer correct="false">"ef"</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">"ab"</answer>
+    <explanation lang="en">infer F captures the shortest text before the first dash, so F is "ab" and the rest matches string.</explanation>
+  </question>
+  <question id="prog_typescript_151" level="4">
+    <prompt lang="en">Why use a branded type like type UserId = string &amp; { __brand: "UserId" }?</prompt>
+    <answer correct="false">It speeds up string comparison</answer>
+    <answer correct="false">It stores the brand on the string at runtime</answer>
+    <answer correct="false">It makes the string read-only</answer>
+    <answer correct="true">So plain strings can't pass as a UserId</answer>
+    <explanation lang="en">Structural typing treats all strings alike. The fake brand property makes UserId distinct, so only checked or cast values fit.</explanation>
+  </question>
+  <question id="prog_typescript_152" level="4">
+    <prompt lang="en">With noUncheckedIndexedAccess, what is the type of arr[0] for arr: string[]?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">any</answer>
+    <answer correct="true">string | undefined</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">The flag adds undefined to index reads, since an index may be out of range. The value must be checked before use.</explanation>
+  </question>
+  <question id="prog_typescript_153" level="4">
+    <prompt lang="en">Under strict, what is the type of e in try { } catch (e) { }?</prompt>
+    <answer correct="true">unknown</answer>
+    <answer correct="false">Error</answer>
+    <answer correct="false">any</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">useUnknownInCatchVariables, part of strict, types e as unknown, since anything can be thrown, not just Error objects.</explanation>
+  </question>
+  <question id="prog_typescript_154" level="4">
+    <prompt lang="en">Why does class A { name: string; } fail under strict?</prompt>
+    <answer correct="true">name is never set in the constructor</answer>
+    <answer correct="false">Classes need an explicit constructor</answer>
+    <answer correct="false">string fields must be readonly</answer>
+    <answer correct="false">name is a reserved word</answer>
+    <explanation lang="en">strictPropertyInitialization requires each field to be set in its declaration or the constructor, or marked with ! or ?.</explanation>
+  </question>
+  <question id="prog_typescript_155" level="4">
+    <prompt lang="en">With isolatedModules, why must a re-exported type use export type?</prompt>
+    <answer correct="false">Types are slower to export</answer>
+    <answer correct="false">export type also exports the runtime value</answer>
+    <answer correct="true">A one-file compiler can't tell it's a type</answer>
+    <answer correct="false">Interfaces cannot be exported</answer>
+    <explanation lang="en">Tools like esbuild compile each file alone. Without type they would keep the export, which fails at runtime as no such value exists.</explanation>
+  </question>
+  <question id="prog_typescript_156" level="4">
+    <prompt lang="en">What does the lib option in tsconfig.json control?</prompt>
+    <answer correct="false">Which npm libraries are bundled with the app</answer>
+    <answer correct="true">Which built-in API types exist, like DOM</answer>
+    <answer correct="false">Where library code is written</answer>
+    <answer correct="false">Which libraries are tree-shaken</answer>
+    <explanation lang="en">lib picks the built-in declaration files, such as ES2022 or DOM. Without DOM, names like document are unknown.</explanation>
+  </question>
+  <question id="prog_typescript_157" level="4">
+    <prompt lang="en">Does tsc add polyfills, such as for Array.prototype.at, when targeting older JavaScript?</prompt>
+    <answer correct="false">Yes, for every missing method</answer>
+    <answer correct="false">Yes, if lib includes the API</answer>
+    <answer correct="false">Only for browsers, not Node.js</answer>
+    <answer correct="true">No, it only rewrites syntax</answer>
+    <explanation lang="en">target changes syntax such as classes or ?. but adds no runtime APIs. Missing methods need a polyfill library.</explanation>
+  </question>
+  <question id="prog_typescript_158" level="4">
+    <prompt lang="en">What does declaration: true in tsconfig.json add to the output?</prompt>
+    <answer correct="false">Source maps</answer>
+    <answer correct="false">A list of declared variables</answer>
+    <answer correct="true">.d.ts files next to the .js files</answer>
+    <answer correct="false">Comments for each declaration</answer>
+    <explanation lang="en">Libraries publish these declaration files so that TypeScript users get types for the compiled JavaScript.</explanation>
+  </question>
+  <question id="prog_typescript_159" level="4">
+    <prompt lang="en">Why does x instanceof User fail with "'User' only refers to a type"?</prompt>
+    <answer correct="false">x must be declared with let, not const</answer>
+    <answer correct="false">instanceof needs a string</answer>
+    <answer correct="false">User must be exported</answer>
+    <answer correct="true">User is an interface, gone at runtime</answer>
+    <explanation lang="en">instanceof needs a constructor that exists at runtime. Use a class, or check the shape with a type guard instead.</explanation>
+  </question>
+  <question id="prog_typescript_160" level="4">
+    <prompt lang="en">Why can const name = "x"; in a .ts file with no import or export give "Cannot redeclare"?</prompt>
+    <answer correct="true">It's a global script, and the DOM has name</answer>
+    <answer correct="false">const cannot hold strings</answer>
+    <answer correct="false">name is a reserved word</answer>
+    <answer correct="false">Each file may declare only one const</answer>
+    <explanation lang="en">Without import or export, a file is a script whose top-level names are global. Adding export {} makes it a module.</explanation>
+  </question>
+  <question id="prog_typescript_161" level="5">
+    <prompt lang="en">Why does Object.keys(obj) return string[] and not (keyof typeof obj)[]?</prompt>
+    <answer correct="false">Keys are converted to numbers</answer>
+    <answer correct="true">Objects may have more keys than their type</answer>
+    <answer correct="false">keyof works only on interfaces</answer>
+    <answer correct="false">Object.keys has no types</answer>
+    <explanation lang="en">Structural typing lets an object with extra properties match a type, so promising only the known keys would be unsafe.</explanation>
+  </question>
+  <question id="prog_typescript_162" level="5">
+    <prompt lang="en">Which return type is inferred for function fail() { throw new Error("x"); }?</prompt>
+    <answer correct="false">never</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">Error</answer>
+    <answer correct="true">void</answer>
+    <explanation lang="en">Function declarations infer void here for backward compatibility. An arrow function that only throws infers never.</explanation>
+  </question>
+  <question id="prog_typescript_163" level="5">
+    <prompt lang="en">any can be assigned to almost every type. Which type is the exception?</prompt>
+    <answer correct="true">never</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="false">object</answer>
+    <answer correct="false">string</answer>
+    <explanation lang="en">No value belongs to never, so even any cannot be assigned to it. This keeps exhaustiveness checks reliable.</explanation>
+  </question>
+  <question id="prog_typescript_164" level="5">
+    <prompt lang="en">Under strictFunctionTypes, which parameters are still checked bivariantly?</prompt>
+    <answer correct="false">Parameters of arrow functions</answer>
+    <answer correct="true">Parameters in method syntax, like m(x)</answer>
+    <answer correct="false">Parameters of function-type properties</answer>
+    <answer correct="false">Parameters of function declarations</answer>
+    <explanation lang="en">Methods stay bivariant so common cases like arrays keep working. Writing m: (x: T) =&gt; void instead gets the strict check.</explanation>
+  </question>
+  <question id="prog_typescript_165" level="5">
+    <prompt lang="en">const s: string[] = []; const u: (string | number)[] = s; u.push(1); Why does it compile?</prompt>
+    <answer correct="true">Arrays are treated covariantly, unsoundly</answer>
+    <answer correct="false">push accepts any argument</answer>
+    <answer correct="false">u is a copy of s</answer>
+    <answer correct="false">The number is converted to a string</answer>
+    <explanation lang="en">TypeScript lets string[] be used as (string | number)[] for convenience, so s now holds a number. This hole is by design.</explanation>
+  </question>
+  <question id="prog_typescript_166" level="5">
+    <prompt lang="en">type A = { a: 1; b: 2 }; type B = { b: 3; c: 4 }; What is keyof (A | B)?</prompt>
+    <answer correct="false">"a" | "b" | "c"</answer>
+    <answer correct="false">never</answer>
+    <answer correct="false">"a" | "c"</answer>
+    <answer correct="true">"b"</answer>
+    <explanation lang="en">A value of type A | B is only sure to have keys found in both types, so keyof a union gives the shared keys.</explanation>
+  </question>
+  <question id="prog_typescript_167" level="5">
+    <prompt lang="en">type F&lt;T&gt; = T extends string ? 1 : 0; What is F&lt;never&gt;?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">never</answer>
+    <answer correct="false">1 | 0</answer>
+    <explanation lang="en">never is the empty union. A distributive conditional type maps over zero members, so the result is never.</explanation>
+  </question>
+  <question id="prog_typescript_168" level="5">
+    <prompt lang="en">Since TypeScript 5.5, what is the type of [1, null, 2].filter(x =&gt; x !== null)?</prompt>
+    <answer correct="false">(number | null)[]</answer>
+    <answer correct="false">any[]</answer>
+    <answer correct="true">number[]</answer>
+    <answer correct="false">null[]</answer>
+    <explanation lang="en">TypeScript 5.5 infers that the arrow function is a type predicate, so filter narrows the result to number[].</explanation>
+  </question>
+  <question id="prog_typescript_169" level="5">
+    <prompt lang="en">f&lt;T extends string&gt;(vals: T[], def: NoInfer&lt;T&gt;). What does f(["a", "b"], "c") give?</prompt>
+    <answer correct="true">An error: "c" is not "a" | "b"</answer>
+    <answer correct="false">T is "a" | "b" | "c"</answer>
+    <answer correct="false">T is string</answer>
+    <answer correct="false">def becomes never</answer>
+    <explanation lang="en">NoInfer, added in TypeScript 5.4, stops def from shaping T. T comes only from vals, so "c" is rejected.</explanation>
+  </question>
+  <question id="prog_typescript_170" level="5">
+    <prompt lang="en">function f&lt;const T&gt;(x: T): T; What is the type of f(["a", "b"])?</prompt>
+    <answer correct="false">string[]</answer>
+    <answer correct="false">[string, string]</answer>
+    <answer correct="false">("a" | "b")[]</answer>
+    <answer correct="true">readonly ["a", "b"]</answer>
+    <explanation lang="en">A const type parameter, added in TypeScript 5.0, infers the type as if the argument were written with as const.</explanation>
+  </question>
+  <question id="prog_typescript_171" level="5">
+    <prompt lang="en">What does using res = getRes(); do when its block ends?</prompt>
+    <answer correct="false">Deletes res from memory</answer>
+    <answer correct="false">Calls res.close() if it exists</answer>
+    <answer correct="true">Calls res[Symbol.dispose]()</answer>
+    <answer correct="false">Awaits res</answer>
+    <explanation lang="en">using, supported since TypeScript 5.2, disposes of the resource automatically when the block exits, even after an exception.</explanation>
+  </question>
+  <question id="prog_typescript_172" level="5">
+    <prompt lang="en">Under verbatimModuleSyntax, why is import { User } from "./types" an error if User is a type?</prompt>
+    <answer correct="false">Types cannot be imported from .ts files</answer>
+    <answer correct="false">Named imports are not allowed</answer>
+    <answer correct="true">Imports without type stay in the output</answer>
+    <answer correct="false">User must be a default export</answer>
+    <explanation lang="en">The flag keeps every import without the type modifier exactly as written, so types need import type to be dropped.</explanation>
+  </question>
+  <question id="prog_typescript_173" level="5">
+    <prompt lang="en">Which line is an error under erasableSyntaxOnly (TypeScript 5.8)?</prompt>
+    <answer correct="false">type Id = string;</answer>
+    <answer correct="true">enum Color { Red }</answer>
+    <answer correct="false">interface P { x: number }</answer>
+    <answer correct="false">let n: number = 1;</answer>
+    <explanation lang="en">The flag allows only syntax that can simply be deleted, as in Node.js type stripping. An enum generates runtime code.</explanation>
+  </question>
+  <question id="prog_typescript_174" level="5">
+    <prompt lang="en">What does const enum change compared to a regular enum?</prompt>
+    <answer correct="false">Its members cannot be read</answer>
+    <answer correct="false">It makes its members readonly</answer>
+    <answer correct="false">It allows only string values</answer>
+    <answer correct="true">Uses are inlined as plain values</answer>
+    <explanation lang="en">tsc replaces each use, such as E.B, with its value. That needs whole-program info, so file-by-file tools struggle with it.</explanation>
+  </question>
+  <question id="prog_typescript_175" level="5">
+    <prompt lang="en">Why must a file that augments with declare module "lib" { } have an import or export?</prompt>
+    <answer correct="false">Otherwise tsc skips the file</answer>
+    <answer correct="false">Otherwise the library loads twice</answer>
+    <answer correct="false">Otherwise the file must be named index.d.ts</answer>
+    <answer correct="true">Otherwise it replaces the module's types</answer>
+    <explanation lang="en">In a script file, declare module "lib" declares a whole new module that hides the real one, so the real exports vanish.</explanation>
+  </question>
+  <question id="prog_typescript_176" level="5">
+    <prompt lang="en">What usually causes "Type instantiation is excessively deep and possibly infinite"?</prompt>
+    <answer correct="false">A file that is too long</answer>
+    <answer correct="false">Too many npm packages</answer>
+    <answer correct="true">A recursive type that nests too deeply</answer>
+    <answer correct="false">A loop that runs forever</answer>
+    <explanation lang="en">The compiler limits how deeply it expands types. Recursive conditional or mapped types often hit the limit and need a simpler design.</explanation>
+  </question>
+  <question id="prog_typescript_177" level="5">
+    <prompt lang="en">Why is function f&lt;T extends string&gt;(): T { return "a"; } an error?</prompt>
+    <answer correct="false">Generic functions cannot return strings</answer>
+    <answer correct="false">T needs a default value</answer>
+    <answer correct="true">T could be another string, like "b"</answer>
+    <answer correct="false">Return types cannot be T</answer>
+    <explanation lang="en">The caller chooses T, so f&lt;"b"&gt;() would promise "b" but get "a". tsc warns that T could be another subtype of string.</explanation>
+  </question>
+  <question id="prog_typescript_178" level="5">
+    <prompt lang="en">With exactOptionalPropertyTypes, can { a: undefined } be assigned to { a?: number }?</prompt>
+    <answer correct="true">No, a may be missing but not undefined</answer>
+    <answer correct="false">Yes, ? always allows undefined</answer>
+    <answer correct="false">Yes, but only in strict mode</answer>
+    <answer correct="false">No, optional props cannot be set</answer>
+    <explanation lang="en">The flag separates a missing key from one set to undefined. To allow both, write a?: number | undefined.</explanation>
+  </question>
+  <question id="prog_typescript_179" level="5">
+    <prompt lang="en">const x: { a: number | undefined } = {}; What happens?</prompt>
+    <answer correct="false">It compiles, a is undefined</answer>
+    <answer correct="true">Error: property a is missing</answer>
+    <answer correct="false">It compiles, a is removed</answer>
+    <answer correct="false">Error: undefined is not a number</answer>
+    <explanation lang="en">A property typed with | undefined is still required: the key must be written, even as a: undefined. Only ? makes it optional.</explanation>
+  </question>
+  <question id="prog_typescript_180" level="5">
+    <prompt lang="en">x: string[] | null. What is x inside if (typeof x === "object") { }?</prompt>
+    <answer correct="false">string[]</answer>
+    <answer correct="true">string[] | null</answer>
+    <answer correct="false">object</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">typeof null is "object" in JavaScript, so this check does not remove null. Test x !== null instead.</explanation>
+  </question>
+  <question id="prog_typescript_181" level="5">
+    <prompt lang="en">const s = { kind: "circle", r: 1 }; Why does draw(s) fail if draw takes a union keyed by kind?</prompt>
+    <answer correct="false">r should be a string</answer>
+    <answer correct="false">Objects can't be union members</answer>
+    <answer correct="true">s.kind was widened to string</answer>
+    <answer correct="false">draw needs a type argument</answer>
+    <explanation lang="en">Object properties are mutable, so "circle" widens to string and no longer matches a literal kind. as const or a type annotation fixes it.</explanation>
+  </question>
+  <question id="prog_typescript_182" level="5">
+    <prompt lang="en">Why does const f: () =&gt; void = () =&gt; 42; compile?</prompt>
+    <answer correct="false">42 is converted to undefined</answer>
+    <answer correct="true">A void function type ignores the result</answer>
+    <answer correct="false">void is an alias for any</answer>
+    <answer correct="false">Arrow functions skip return type checks</answer>
+    <explanation lang="en">A void function type means the result is ignored, so forEach(x =&gt; list.push(x)) works even though push returns a number.</explanation>
+  </question>
+  <question id="prog_typescript_183" level="5">
+    <prompt lang="en">interface D { [k: string]: number; name: string } What happens?</prompt>
+    <answer correct="false">name becomes a number</answer>
+    <answer correct="false">The index signature is ignored</answer>
+    <answer correct="true">Error: name must fit the number index</answer>
+    <answer correct="false">name becomes optional</answer>
+    <explanation lang="en">Every named property must be assignable to the string index type. Using number | string as the index type fixes it.</explanation>
+  </question>
+  <question id="prog_typescript_184" level="5">
+    <prompt lang="en">In which order should function overloads usually be written?</prompt>
+    <answer correct="false">Alphabetically by parameter name</answer>
+    <answer correct="false">Order does not matter</answer>
+    <answer correct="false">Most general first</answer>
+    <answer correct="true">Most specific first</answer>
+    <explanation lang="en">TypeScript picks the first overload that matches a call, so a general one written first would hide the specific ones.</explanation>
+  </question>
+  <question id="prog_typescript_185" level="5">
+    <prompt lang="en">What does the ! in let count!: number; tell TypeScript?</prompt>
+    <answer correct="false">count can never be zero</answer>
+    <answer correct="true">count will be assigned before it is read</answer>
+    <answer correct="false">count is a constant</answer>
+    <answer correct="false">count may hold null until it is assigned</answer>
+    <explanation lang="en">A definite assignment assertion turns off the used-before-assigned check, for values set in ways tsc cannot follow.</explanation>
+  </question>
+  <question id="prog_typescript_186" level="5">
+    <prompt lang="en">function f(this: HTMLElement, e: Event) {} How many arguments does a call pass?</prompt>
+    <answer correct="false">Two: the element and the event</answer>
+    <answer correct="false">Zero, both are injected</answer>
+    <answer correct="false">It depends on target</answer>
+    <answer correct="true">One, the event</answer>
+    <explanation lang="en">A this parameter only types this inside the function. It is erased, so callers pass only e.</explanation>
+  </question>
+  <question id="prog_typescript_187" level="5">
+    <prompt lang="en">In f(x: string | number), does const ok = typeof x === "string"; if (ok) x.trim(); compile?</prompt>
+    <answer correct="false">No, the check must be written inside the if</answer>
+    <answer correct="false">Only if ok is typed boolean</answer>
+    <answer correct="false">No, trim needs any</answer>
+    <answer correct="true">Yes, TypeScript follows the saved check</answer>
+    <explanation lang="en">Since TypeScript 4.4, a check stored in a const narrows when that const is tested, as long as x is not reassigned.</explanation>
+  </question>
+  <question id="prog_typescript_188" level="5">
+    <prompt lang="en">f: ((a: string) =&gt; void) | ((a: number) =&gt; void). What does f("x") give?</prompt>
+    <answer correct="false">A call to the string version</answer>
+    <answer correct="false">It compiles, a is string | number</answer>
+    <answer correct="true">An error: the parameter is never</answer>
+    <answer correct="false">A call to both functions</answer>
+    <explanation lang="en">TypeScript cannot know which function f holds, so the argument must suit both: string &amp; number, which is never.</explanation>
+  </question>
+  <question id="prog_typescript_189" level="5">
+    <prompt lang="en">What does { [K in keyof T]: T[K] } do with T's optional and readonly modifiers?</prompt>
+    <answer correct="false">Removes both</answer>
+    <answer correct="false">Removes only readonly</answer>
+    <answer correct="true">Keeps both</answer>
+    <answer correct="false">Makes everything optional</answer>
+    <explanation lang="en">A mapped type over keyof T is homomorphic: it copies each property's modifiers unless they are changed explicitly.</explanation>
+  </question>
+  <question id="prog_typescript_190" level="5">
+    <prompt lang="en">interface I { m(x: number): void } class C implements I { m(x) {} } What is x?</prompt>
+    <answer correct="false">number, from I</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="false">never</answer>
+    <answer correct="true">Implicitly any, an error under strict</answer>
+    <explanation lang="en">implements only checks the class after the fact. It does not type the class's parameters, so x needs its own type.</explanation>
+  </question>
+  <question id="prog_typescript_191" level="5">
+    <prompt lang="en">class A { private x = 1 } class B { private x = 1 } Can a B be assigned to a variable of type A?</prompt>
+    <answer correct="false">Yes, because the two shapes are identical</answer>
+    <answer correct="false">Yes, if both are exported</answer>
+    <answer correct="false">Only if x is public in B</answer>
+    <answer correct="true">No, their private members differ</answer>
+    <explanation lang="en">Private and protected members only match when they come from the same declaration, which makes such classes nominal.</explanation>
+  </question>
+  <question id="prog_typescript_192" level="5">
+    <prompt lang="en">type N&lt;S&gt; = S extends `${infer X extends number}` ? X : never; What is N&lt;"42"&gt;?</prompt>
+    <answer correct="false">"42"</answer>
+    <answer correct="false">number</answer>
+    <answer correct="true">42</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">infer X extends number (TypeScript 4.7+) parses the matched text as a number literal type, so "42" becomes 42.</explanation>
+  </question>
+  <question id="prog_typescript_193" level="5">
+    <prompt lang="en">interface O { a?: number; b?: string } const v = { c: 1 }; const o: O = v; Result?</prompt>
+    <answer correct="true">Error: no properties in common with O</answer>
+    <answer correct="false">It compiles, since all of O is optional</answer>
+    <answer correct="false">It compiles, c is dropped</answer>
+    <answer correct="false">Error: a is missing</answer>
+    <explanation lang="en">A type whose properties are all optional is a weak type, and TypeScript rejects a value that shares none of them.</explanation>
+  </question>
+  <question id="prog_typescript_194" level="5">
+    <prompt lang="en">Which value can be assigned to {} but not to object?</prompt>
+    <answer correct="false">[]</answer>
+    <answer correct="false">{ a: 1 }</answer>
+    <answer correct="true">"text"</answer>
+    <answer correct="false">() =&gt; 1</answer>
+    <explanation lang="en">object means any non-primitive value. {} also accepts primitives such as strings and numbers.</explanation>
+  </question>
+  <question id="prog_typescript_195" level="5">
+    <prompt lang="en">With module: nodenext, how should an ES module file import ./util.ts by default?</prompt>
+    <answer correct="true">import { f } from "./util.js";</answer>
+    <answer correct="false">import { f } from "./util";</answer>
+    <answer correct="false">import { f } from "./util.ts";</answer>
+    <answer correct="false">import { f } from "util";</answer>
+    <explanation lang="en">Node.js needs full file paths in ES modules, and the output file is util.js, so the import names .js. ./util.ts needs extra flags.</explanation>
+  </question>
+  <question id="prog_typescript_196" level="5">
+    <prompt lang="en">Does the paths option in tsconfig.json rewrite import paths in the emitted JavaScript?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Yes, when outDir is set</answer>
+    <answer correct="false">Only in .d.ts files</answer>
+    <answer correct="true">No, it only affects module lookup</answer>
+    <explanation lang="en">paths tells tsc where to find modules for checking. The bundler or runtime must be set up to resolve the same aliases.</explanation>
+  </question>
+  <question id="prog_typescript_197" level="5">
+    <prompt lang="en">o: object. Inside if ("name" in o) { }, what is the type of o.name?</prompt>
+    <answer correct="false">any</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">unknown</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="en">Since TypeScript 4.9, in narrows o to object &amp; Record&lt;"name", unknown&gt;, so the property exists but its type is unknown.</explanation>
+  </question>
+  <question id="prog_typescript_198" level="5">
+    <prompt lang="en">Which decorator kind still needs experimentalDecorators, as standard decorators lack it?</prompt>
+    <answer correct="false">Class decorators</answer>
+    <answer correct="false">Method decorators</answer>
+    <answer correct="true">Parameter decorators</answer>
+    <answer correct="false">Getter decorators</answer>
+    <explanation lang="en">TypeScript 5.0 decorators follow the TC39 standard, which has no parameter decorators. Frameworks that use them need the legacy flag.</explanation>
+  </question>
+  <question id="prog_typescript_199" level="5">
+    <prompt lang="en">In TypeScript 5 standard decorators, what is a method decorator's second argument?</prompt>
+    <answer correct="true">A context object with kind and name</answer>
+    <answer correct="false">The property descriptor</answer>
+    <answer correct="false">The class prototype</answer>
+    <answer correct="false">The method's parameter types</answer>
+    <explanation lang="en">Standard decorators receive (value, context). The legacy experimentalDecorators style received (target, key, descriptor).</explanation>
+  </question>
+  <question id="prog_typescript_200" level="5">
+    <prompt lang="en">What does declare module "*.svg" { const url: string; export default url; } allow?</prompt>
+    <answer correct="true">Importing .svg files, typed as string</answer>
+    <answer correct="false">Compiling SVG files to JavaScript</answer>
+    <answer correct="false">Checking SVG markup for errors</answer>
+    <answer correct="false">Inlining every SVG into the bundle</answer>
+    <explanation lang="en">A wildcard module declaration types every matching import, here for a bundler that turns asset imports into URLs.</explanation>
+  </question>
+</question-bank>

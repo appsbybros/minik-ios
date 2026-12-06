@@ -2,98 +2,1602 @@
 <question-bank version="1" mode="ARTIFICIAL_INTELLIGENCE" language="en">
   <question id="artificial_intelligence_001" level="2">
     <prompt lang="en">What is supervised learning?</prompt>
-    <answer correct="false">Random search without feedback</answer>
-    <answer correct="false">Learning without data</answer>
-    <answer correct="false">Learning only with a physical robot</answer>
-    <answer correct="true">Learning from examples with target answers</answer>
-    <explanation lang="en">Supervised learning uses inputs paired with labels or target values.</explanation>
+    <answer correct="false">Learning by trial, error and reward</answer>
+    <answer correct="false">Grouping data that has no labels</answer>
+    <answer correct="false">Copying a bigger model's weights</answer>
+    <answer correct="true">Learning from labeled examples</answer>
+    <explanation lang="en">In supervised learning, each training input comes with the correct output, such as an image with its label.</explanation>
   </question>
   <question id="artificial_intelligence_002" level="3">
     <prompt lang="en">What is a validation set used for in model development?</prompt>
-    <answer correct="false">Replacing all training data</answer>
-    <answer correct="false">Presenting the model to users</answer>
-    <answer correct="true">Evaluating and tuning development choices without training directly on it</answer>
-    <answer correct="false">Keeping only wrong answers</answer>
-    <explanation lang="en">Validation helps select hyperparameters and detect overfitting.</explanation>
+    <answer correct="false">Training all of the final model weights</answer>
+    <answer correct="false">Reporting the final score to users</answer>
+    <answer correct="true">Tuning choices and spotting overfitting</answer>
+    <answer correct="false">Storing the examples the model got wrong</answer>
+    <explanation lang="en">Validation data is held out from training and used to pick hyperparameters and spot overfitting.</explanation>
   </question>
   <question id="artificial_intelligence_003" level="2">
     <prompt lang="en">What is overfitting?</prompt>
-    <answer correct="false">Training without a GPU</answer>
-    <answer correct="true">Fitting training data very well but generalizing less well to new data</answer>
-    <answer correct="false">A model too small for memory</answer>
-    <answer correct="false">A model that always returns zero</answer>
-    <explanation lang="en">Overfitting can include learning noise and accidental details of the training data.</explanation>
+    <answer correct="false">A model too small to learn the task well</answer>
+    <answer correct="true">Fits training data but not new data</answer>
+    <answer correct="false">Stopping training before it converges</answer>
+    <answer correct="false">Training with too few GPUs</answer>
+    <explanation lang="en">An overfit model learns noise and quirks of the training data, so it generalizes poorly to new data.</explanation>
   </question>
   <question id="artificial_intelligence_004" level="1">
-    <prompt lang="en">What is a neural network?</prompt>
-    <answer correct="false">Only a physical computer network</answer>
-    <answer correct="false">An encryption algorithm</answer>
-    <answer correct="true">A computational model with layers of units and learned parameters</answer>
-    <answer correct="false">A database of neurologists</answer>
-    <explanation lang="en">Neural networks use weighted connections and nonlinear functions.</explanation>
+    <prompt lang="en">What is an artificial neural network?</prompt>
+    <answer correct="false">A set of computers linked by network cables</answer>
+    <answer correct="false">A program that encrypts messages</answer>
+    <answer correct="true">A model of connected units in layers</answer>
+    <answer correct="false">A database of brain scans</answer>
+    <explanation lang="en">A neural network passes numbers through layers of simple units whose connection weights are learned from data.</explanation>
   </question>
   <question id="artificial_intelligence_005" level="3">
-    <prompt lang="en">What is a Transformer in AI?</prompt>
-    <answer correct="false">A sorting algorithm</answer>
-    <answer correct="true">A network architecture largely based on attention mechanisms</answer>
-    <answer correct="false">An image format</answer>
-    <answer correct="false">Only a type of processor</answer>
-    <explanation lang="en">Transformers underpin many models for language, vision and other tasks.</explanation>
+    <prompt lang="en">What is the Transformer in AI?</prompt>
+    <answer correct="false">A chip that converts electric power for GPUs</answer>
+    <answer correct="true">A network architecture built on attention</answer>
+    <answer correct="false">A method for compressing images</answer>
+    <answer correct="false">A rule-based expert system</answer>
+    <explanation lang="en">Introduced in 2017, the Transformer uses attention instead of recurrence and underlies most modern language models.</explanation>
   </question>
   <question id="artificial_intelligence_006" level="3">
     <prompt lang="en">What does an attention mechanism do?</prompt>
-    <answer correct="false">Always deletes half the input</answer>
-    <answer correct="true">Lets a model weight which parts of the input are relevant to each other</answer>
-    <answer correct="false">Enlarges the screen</answer>
-    <answer correct="false">Replaces the loss function</answer>
-    <explanation lang="en">Attention weights representations to collect relevant context.</explanation>
+    <answer correct="false">Drops half of the input to save time</answer>
+    <answer correct="true">Lets tokens weigh each other's relevance</answer>
+    <answer correct="false">Picks the learning rate during training</answer>
+    <answer correct="false">Checks the output for spelling mistakes</answer>
+    <explanation lang="en">Attention computes weights between tokens, so each token gathers information from the most relevant others.</explanation>
   </question>
   <question id="artificial_intelligence_007" level="2">
-    <prompt lang="en">What is an embedding?</prompt>
-    <answer correct="true">A learned vector representation of an item or concept</answer>
-    <answer correct="false">A list of passwords</answer>
-    <answer correct="false">A thumbnail image</answer>
-    <answer correct="false">A backup file</answer>
-    <explanation lang="en">Embeddings map items into a numerical space where relationships can be measured.</explanation>
+    <prompt lang="en">What is an embedding in AI?</prompt>
+    <answer correct="true">A learned vector that represents an item</answer>
+    <answer correct="false">A small image inside a web page</answer>
+    <answer correct="false">A password stored inside a model</answer>
+    <answer correct="false">A backup copy of a dataset</answer>
+    <explanation lang="en">Embeddings map words, images or other items to vectors, so similar items end up close together.</explanation>
   </question>
   <question id="artificial_intelligence_008" level="2">
     <prompt lang="en">What is a loss function?</prompt>
-    <answer correct="false">The number of layers</answer>
-    <answer correct="false">The size of the model file</answer>
-    <answer correct="true">A numerical measure of model error that training tries to reduce</answer>
-    <answer correct="false">Internet speed</answer>
-    <explanation lang="en">Optimization adjusts parameters to reduce loss.</explanation>
+    <answer correct="false">The number of layers in a model</answer>
+    <answer correct="false">The memory a model needs to run</answer>
+    <answer correct="true">A measure of error that training reduces</answer>
+    <answer correct="false">The share of data lost during a transfer</answer>
+    <explanation lang="en">Training adjusts the model's parameters to make the loss, its measure of error, as small as possible.</explanation>
   </question>
   <question id="artificial_intelligence_009" level="3">
     <prompt lang="en">What is gradient descent?</prompt>
-    <answer correct="false">A way to sort text alphabetically</answer>
-    <answer correct="true">An optimization method that updates parameters to reduce an objective</answer>
-    <answer correct="false">A type of database</answer>
-    <answer correct="false">An image compression method</answer>
-    <explanation lang="en">The gradient points uphill, so the update moves approximately in the opposite direction.</explanation>
+    <answer correct="false">Sorting training data by difficulty</answer>
+    <answer correct="true">Moving weights against the gradient</answer>
+    <answer correct="false">Shrinking a model by removing layers</answer>
+    <answer correct="false">Adding noise to images to train the model</answer>
+    <explanation lang="en">The gradient points toward rising loss, so each step moves the parameters the opposite way, scaled by the learning rate.</explanation>
   </question>
   <question id="artificial_intelligence_010" level="3">
     <prompt lang="en">What is reinforcement learning?</prompt>
-    <answer correct="false">Saving files in the cloud</answer>
-    <answer correct="false">Learning only from manual labels</answer>
-    <answer correct="false">Only creating graphs</answer>
-    <answer correct="true">Learning through actions, states and rewards</answer>
-    <explanation lang="en">An agent learns a policy that seeks to maximize cumulative reward.</explanation>
+    <answer correct="false">Learning only from human-labeled examples</answer>
+    <answer correct="false">Grouping similar data without labels</answer>
+    <answer correct="false">Repeating training until accuracy is 100%</answer>
+    <answer correct="true">Learning from rewards for actions taken</answer>
+    <explanation lang="en">An agent tries actions in an environment and learns a policy that maximizes its total reward.</explanation>
   </question>
   <question id="artificial_intelligence_011" level="2">
-    <prompt lang="en">What is a hallucination in a language model?</prompt>
-    <answer correct="false">Reducing the parameter count</answer>
-    <answer correct="false">Encrypting text</answer>
-    <answer correct="true">Plausible-sounding output containing unsupported or incorrect information</answer>
-    <answer correct="false">A screen crash</answer>
-    <explanation lang="en">Language models can produce fluent claims without an adequate factual basis.</explanation>
+    <prompt lang="en">In language models, what is a hallucination?</prompt>
+    <answer correct="false">A reply cut off when it hits the length limit</answer>
+    <answer correct="false">A refusal to answer a question</answer>
+    <answer correct="true">A fluent answer that is false or made up</answer>
+    <answer correct="false">A typo in the model's output</answer>
+    <explanation lang="en">Models can produce confident, fluent text that is not supported by facts, so important claims should be checked.</explanation>
   </question>
   <question id="artificial_intelligence_012" level="4">
-    <prompt lang="en">Why keep a test set separate from training and validation?</prompt>
-    <answer correct="true">To obtain a less biased final evaluation on data not used for tuning</answer>
-    <answer correct="false">To increase the number of parameters</answer>
-    <answer correct="false">To train faster on the test set</answer>
-    <answer correct="false">To delete difficult examples</answer>
-    <explanation lang="en">The test set is reserved for the end to avoid repeatedly tuning decisions to it.</explanation>
+    <prompt lang="en">Why keep the test set separate from training and validation?</prompt>
+    <answer correct="true">For an unbiased estimate on unseen data</answer>
+    <answer correct="false">To make training run faster</answer>
+    <answer correct="false">To give the model extra examples</answer>
+    <answer correct="false">To store the hardest examples</answer>
+    <explanation lang="en">If decisions are tuned on the test set, its score becomes optimistic; it is kept for one final check.</explanation>
+  </question>
+  <question id="artificial_intelligence_013" level="1">
+    <prompt lang="en">What does the abbreviation AI stand for?</prompt>
+    <answer correct="false">Analog interface</answer>
+    <answer correct="false">Advanced input</answer>
+    <answer correct="true">Artificial intelligence</answer>
+    <answer correct="false">Automated internet</answer>
+    <explanation lang="en">AI means artificial intelligence: computer systems that do tasks that normally need human intelligence.</explanation>
+  </question>
+  <question id="artificial_intelligence_014" level="1">
+    <prompt lang="en">What is machine learning?</prompt>
+    <answer correct="false">Typing code faster with keyboard shortcuts</answer>
+    <answer correct="true">Computers learning patterns from data</answer>
+    <answer correct="false">Robots building other machines</answer>
+    <answer correct="false">Repairing computers automatically</answer>
+    <explanation lang="en">Instead of following only hand-written rules, a machine learning system improves by finding patterns in examples.</explanation>
+  </question>
+  <question id="artificial_intelligence_015" level="1">
+    <prompt lang="en">What is a chatbot?</prompt>
+    <answer correct="true">A program that holds a conversation</answer>
+    <answer correct="false">A virus that spreads through chats</answer>
+    <answer correct="false">A keyboard with voice buttons</answer>
+    <answer correct="false">A robot that cleans floors</answer>
+    <explanation lang="en">Chatbots answer messages in natural language; many of them are now built on large language models.</explanation>
+  </question>
+  <question id="artificial_intelligence_016" level="1">
+    <prompt lang="en">What does speech recognition do?</prompt>
+    <answer correct="true">Turns spoken words into text</answer>
+    <answer correct="false">Removes noise from recordings</answer>
+    <answer correct="false">Identifies a song by its tune</answer>
+    <answer correct="false">Translates sign language</answer>
+    <explanation lang="en">Speech recognition converts recorded speech into written words, as in voice typing and captions.</explanation>
+  </question>
+  <question id="artificial_intelligence_017" level="1">
+    <prompt lang="en">What is text-to-speech used for?</prompt>
+    <answer correct="false">Summarizing long articles</answer>
+    <answer correct="false">Turning photos into text</answer>
+    <answer correct="false">Checking text for spelling errors</answer>
+    <answer correct="true">Reading text aloud</answer>
+    <explanation lang="en">Text-to-speech systems read written text aloud, which helps blind users, for example.</explanation>
+  </question>
+  <question id="artificial_intelligence_018" level="1">
+    <prompt lang="en">Which everyday feature usually relies on machine learning?</prompt>
+    <answer correct="false">A light switch timer</answer>
+    <answer correct="false">A kitchen scale</answer>
+    <answer correct="true">Email spam filtering</answer>
+    <answer correct="false">A printed bus schedule</answer>
+    <explanation lang="en">Spam filters learn from many emails marked as spam or not spam, and use them to sort new messages.</explanation>
+  </question>
+  <question id="artificial_intelligence_019" level="1">
+    <prompt lang="en">In AI, what is training data?</prompt>
+    <answer correct="false">Data about a gym workout</answer>
+    <answer correct="false">A list of the model's users</answer>
+    <answer correct="false">The model's final answers</answer>
+    <answer correct="true">Examples a model learns from</answer>
+    <explanation lang="en">A model adjusts itself by studying training data, such as labeled photos, texts or recordings.</explanation>
+  </question>
+  <question id="artificial_intelligence_020" level="1">
+    <prompt lang="en">What is computer vision?</prompt>
+    <answer correct="false">Glasses with a built-in computer</answer>
+    <answer correct="false">A screen saver showing moving 3D shapes</answer>
+    <answer correct="false">Software that sharpens screens</answer>
+    <answer correct="true">AI that understands images and video</answer>
+    <explanation lang="en">Computer vision lets machines find and recognize objects, faces and text in pictures and video.</explanation>
+  </question>
+  <question id="artificial_intelligence_021" level="1">
+    <prompt lang="en">What does LLM stand for?</prompt>
+    <answer correct="false">Long list method</answer>
+    <answer correct="false">Linear logic machine</answer>
+    <answer correct="true">Large language model</answer>
+    <answer correct="false">Learning loop memory</answer>
+    <explanation lang="en">A large language model is trained on huge amounts of text to understand and generate language.</explanation>
+  </question>
+  <question id="artificial_intelligence_022" level="1">
+    <prompt lang="en">When using a chatbot, what is a prompt?</prompt>
+    <answer correct="false">A pop-up error message</answer>
+    <answer correct="true">The text or request you give it</answer>
+    <answer correct="false">The chatbot's logo</answer>
+    <answer correct="false">The model's final reply to the user</answer>
+    <explanation lang="en">The prompt is your input: a question, instruction or example that tells the model what you want.</explanation>
+  </question>
+  <question id="artificial_intelligence_023" level="1">
+    <prompt lang="en">What does generative AI do?</prompt>
+    <answer correct="true">Creates new text, images or sound</answer>
+    <answer correct="false">Only sorts existing files</answer>
+    <answer correct="false">Only checks facts in databases</answer>
+    <answer correct="false">Generates electricity for servers</answer>
+    <explanation lang="en">Generative AI produces new content, such as essays, pictures, music or code, based on patterns it learned.</explanation>
+  </question>
+  <question id="artificial_intelligence_024" level="1">
+    <prompt lang="en">What is natural language processing (NLP)?</prompt>
+    <answer correct="false">A way to compress text files</answer>
+    <answer correct="true">AI that works with human language</answer>
+    <answer correct="false">A programming language for robots</answer>
+    <answer correct="false">Processing food with natural ingredients</answer>
+    <explanation lang="en">NLP covers tasks like translation, summarizing, answering questions and detecting sentiment in text.</explanation>
+  </question>
+  <question id="artificial_intelligence_025" level="1">
+    <prompt lang="en">Which game did IBM's Deep Blue famously play?</prompt>
+    <answer correct="false">Poker</answer>
+    <answer correct="false">Checkers</answer>
+    <answer correct="true">Chess</answer>
+    <answer correct="false">Go</answer>
+    <explanation lang="en">In 1997 Deep Blue beat the reigning world chess champion in a full match.</explanation>
+  </question>
+  <question id="artificial_intelligence_026" level="1">
+    <prompt lang="en">Which board game did AlphaGo master?</prompt>
+    <answer correct="false">Backgammon</answer>
+    <answer correct="true">Go</answer>
+    <answer correct="false">Chess</answer>
+    <answer correct="false">Scrabble</answer>
+    <explanation lang="en">AlphaGo was the first program to beat a top professional at Go, a game long thought too hard for computers.</explanation>
+  </question>
+  <question id="artificial_intelligence_027" level="1">
+    <prompt lang="en">What does machine translation do?</prompt>
+    <answer correct="false">Translates speed into distance</answer>
+    <answer correct="false">Moves files between computers</answer>
+    <answer correct="false">Converts code into machine language</answer>
+    <answer correct="true">Translates text between languages</answer>
+    <explanation lang="en">Machine translation systems, now mostly neural networks, turn text in one language into another.</explanation>
+  </question>
+  <question id="artificial_intelligence_028" level="1">
+    <prompt lang="en">What does a recommendation system do?</prompt>
+    <answer correct="false">Blocks ads on web pages and apps</answer>
+    <answer correct="true">Suggests items a user may like</answer>
+    <answer correct="false">Writes reviews for products</answer>
+    <answer correct="false">Recommends system updates only</answer>
+    <explanation lang="en">Streaming and shopping sites use recommendation systems that learn from what similar users watch or buy.</explanation>
+  </question>
+  <question id="artificial_intelligence_029" level="1">
+    <prompt lang="en">Unlocking a phone by looking at it uses which AI task?</prompt>
+    <answer correct="false">Machine translation</answer>
+    <answer correct="true">Face recognition</answer>
+    <answer correct="false">Speech recognition</answer>
+    <answer correct="false">Spam filtering</answer>
+    <explanation lang="en">The phone compares the face in front of it with the owner's stored face data to decide whether to unlock.</explanation>
+  </question>
+  <question id="artificial_intelligence_030" level="1">
+    <prompt lang="en">How can a photo app find all your beach pictures when you search for beach?</prompt>
+    <answer correct="true">AI recognizes what is in each image</answer>
+    <answer correct="false">It reads the file names only</answer>
+    <answer correct="false">It sorts them by date taken</answer>
+    <answer correct="false">Company staff look at every photo by hand</answer>
+    <explanation lang="en">Image recognition models tag photos by their content, so a search can find scenes and objects.</explanation>
+  </question>
+  <question id="artificial_intelligence_031" level="1">
+    <prompt lang="en">What is an algorithm?</prompt>
+    <answer correct="false">A famous AI company</answer>
+    <answer correct="false">A type of computer chip</answer>
+    <answer correct="true">A step-by-step set of instructions</answer>
+    <answer correct="false">A unit of data storage</answer>
+    <explanation lang="en">An algorithm is a precise recipe of steps; machine learning algorithms describe how a model learns from data.</explanation>
+  </question>
+  <question id="artificial_intelligence_032" level="1">
+    <prompt lang="en">Which habit best protects your privacy when using public AI chatbots?</prompt>
+    <answer correct="false">Chatting only at night</answer>
+    <answer correct="false">Typing without punctuation</answer>
+    <answer correct="true">Not sharing passwords or private data</answer>
+    <answer correct="false">Asking longer and more detailed questions</answer>
+    <explanation lang="en">What you type may be stored or reviewed, so keep passwords, ID numbers and secrets out of chats.</explanation>
+  </question>
+  <question id="artificial_intelligence_033" level="1">
+    <prompt lang="en">What do self-driving cars use AI for?</prompt>
+    <answer correct="true">Seeing the road and steering</answer>
+    <answer correct="false">Charging the battery faster</answer>
+    <answer correct="false">Making the engine quieter</answer>
+    <answer correct="false">Playing music riders like</answer>
+    <explanation lang="en">Self-driving cars combine cameras, radar and other sensors with AI to understand the road and drive.</explanation>
+  </question>
+  <question id="artificial_intelligence_034" level="1">
+    <prompt lang="en">Artificial neural networks were loosely inspired by what?</prompt>
+    <answer correct="true">Neurons in the brain</answer>
+    <answer correct="false">Spider webs</answer>
+    <answer correct="false">Computer networks</answer>
+    <answer correct="false">Electric power grids</answer>
+    <explanation lang="en">Like brain cells, their units receive signals, combine them and pass a result on, though they are far simpler.</explanation>
+  </question>
+  <question id="artificial_intelligence_035" level="1">
+    <prompt lang="en">In a dataset of animal photos, what is a label?</prompt>
+    <answer correct="true">The correct answer, such as cat</answer>
+    <answer correct="false">The date and time the photo was taken</answer>
+    <answer correct="false">The photo's file size</answer>
+    <answer correct="false">The camera brand</answer>
+    <explanation lang="en">Labels are the known answers attached to examples; supervised models learn to predict them.</explanation>
+  </question>
+  <question id="artificial_intelligence_036" level="1">
+    <prompt lang="en">What makes deep learning deep?</prompt>
+    <answer correct="false">Thinking deeply before every answer</answer>
+    <answer correct="true">Neural networks with many layers</answer>
+    <answer correct="false">Very long training texts</answer>
+    <answer correct="false">Training at the bottom of the sea</answer>
+    <explanation lang="en">Deep learning stacks many layers, each learning more abstract features than the one before.</explanation>
+  </question>
+  <question id="artificial_intelligence_037" level="1">
+    <prompt lang="en">What is a deepfake?</prompt>
+    <answer correct="true">Fake video or audio made with AI</answer>
+    <answer correct="false">A computer virus hidden in photos</answer>
+    <answer correct="false">A very deep neural network</answer>
+    <answer correct="false">A blurry photo taken underwater</answer>
+    <explanation lang="en">Deepfakes imitate a real person's face or voice, so they can be used to mislead or defraud.</explanation>
+  </question>
+  <question id="artificial_intelligence_038" level="1">
+    <prompt lang="en">In machine learning, what is classification?</prompt>
+    <answer correct="false">Keeping data secret</answer>
+    <answer correct="true">Sorting inputs into categories</answer>
+    <answer correct="false">Making a model smaller</answer>
+    <answer correct="false">Predicting an exact number</answer>
+    <explanation lang="en">A classifier assigns each input to a class, such as spam or not spam, or cat, dog or bird.</explanation>
+  </question>
+  <question id="artificial_intelligence_039" level="1">
+    <prompt lang="en">What does garbage in, garbage out mean for AI?</prompt>
+    <answer correct="true">Bad training data leads to bad results</answer>
+    <answer correct="false">Models must delete all of their own mistakes</answer>
+    <answer correct="false">Deleted files are lost forever</answer>
+    <answer correct="false">AI can recycle old computers</answer>
+    <explanation lang="en">A model can only be as good as its data: errors and gaps in the data show up in its outputs.</explanation>
+  </question>
+  <question id="artificial_intelligence_040" level="1">
+    <prompt lang="en">What does the field of AI ethics deal with?</prompt>
+    <answer correct="false">Teaching chatbots good manners</answer>
+    <answer correct="true">Making AI fair, safe and accountable</answer>
+    <answer correct="false">Making AI run on less power</answer>
+    <answer correct="false">Choosing names for AI products</answer>
+    <explanation lang="en">AI ethics asks how to avoid harm, bias and misuse, and who is responsible when an AI system fails.</explanation>
+  </question>
+  <question id="artificial_intelligence_041" level="1">
+    <prompt lang="en">Who proposed the imitation game in 1950 to ask whether machines can think?</prompt>
+    <answer correct="true">Alan Turing</answer>
+    <answer correct="false">Ada Lovelace</answer>
+    <answer correct="false">Charles Babbage</answer>
+    <answer correct="false">John von Neumann</answer>
+    <explanation lang="en">Alan Turing described the imitation game in his 1950 paper Computing Machinery and Intelligence.</explanation>
+  </question>
+  <question id="artificial_intelligence_042" level="1">
+    <prompt lang="en">What do we call the process in which a model learns from data?</prompt>
+    <answer correct="false">Compiling</answer>
+    <answer correct="true">Training</answer>
+    <answer correct="false">Booting</answer>
+    <answer correct="false">Rendering</answer>
+    <explanation lang="en">During training, the model adjusts its internal numbers to make fewer mistakes on the examples.</explanation>
+  </question>
+  <question id="artificial_intelligence_043" level="1">
+    <prompt lang="en">How do people mainly control a smart speaker?</prompt>
+    <answer correct="true">With spoken commands</answer>
+    <answer correct="false">With a printed manual</answer>
+    <answer correct="false">With a mouse</answer>
+    <answer correct="false">With a joystick</answer>
+    <explanation lang="en">Smart speakers use speech recognition to understand spoken requests and text-to-speech to answer.</explanation>
+  </question>
+  <question id="artificial_intelligence_044" level="1">
+    <prompt lang="en">To a computer vision model, what is a digital photo?</prompt>
+    <answer correct="false">A single number</answer>
+    <answer correct="false">A list of words that describe its content</answer>
+    <answer correct="true">A grid of numbers for pixel colors</answer>
+    <answer correct="false">A sound wave</answer>
+    <explanation lang="en">Each pixel is stored as numbers for its color, so to the model a photo is a large table of numbers.</explanation>
+  </question>
+  <question id="artificial_intelligence_045" level="1">
+    <prompt lang="en">What does autocomplete on a phone keyboard do?</prompt>
+    <answer correct="true">Predicts the next word you may type</answer>
+    <answer correct="false">Locks the screen automatically when idle</answer>
+    <answer correct="false">Checks the phone's battery</answer>
+    <answer correct="false">Completes downloads faster</answer>
+    <explanation lang="en">Keyboard autocomplete uses a language model that predicts likely next words from what was already typed.</explanation>
+  </question>
+  <question id="artificial_intelligence_046" level="1">
+    <prompt lang="en">What do text-to-image generators take as input?</prompt>
+    <answer correct="false">A sound recording</answer>
+    <answer correct="false">A spreadsheet</answer>
+    <answer correct="true">A written description</answer>
+    <answer correct="false">A 3D printer file</answer>
+    <explanation lang="en">You describe the picture in words, and the model generates an image that matches the description.</explanation>
+  </question>
+  <question id="artificial_intelligence_047" level="1">
+    <prompt lang="en">What is AI voice cloning?</prompt>
+    <answer correct="false">Making two speakers play together</answer>
+    <answer correct="true">Imitating a real person's voice</answer>
+    <answer correct="false">Copying a song's lyrics</answer>
+    <answer correct="false">Recording a voice in stereo</answer>
+    <explanation lang="en">From a short sample, AI can mimic someone's voice, which helps some users but also enables scams.</explanation>
+  </question>
+  <question id="artificial_intelligence_048" level="1">
+    <prompt lang="en">Why do machine learning models usually need many examples?</prompt>
+    <answer correct="false">To make the model file smaller</answer>
+    <answer correct="false">To slow down training on purpose</answer>
+    <answer correct="true">To learn patterns that hold in general</answer>
+    <answer correct="false">To fill up the computer's storage</answer>
+    <explanation lang="en">With more varied examples, a model learns patterns that also work on new cases it has never seen.</explanation>
+  </question>
+  <question id="artificial_intelligence_049" level="1">
+    <prompt lang="en">What is a CAPTCHA test on websites for?</prompt>
+    <answer correct="false">Checking your eyesight</answer>
+    <answer correct="false">Saving your password</answer>
+    <answer correct="true">Telling humans and bots apart</answer>
+    <answer correct="false">Measuring your internet connection speed</answer>
+    <explanation lang="en">CAPTCHAs give puzzles that are easy for people but hard for automated programs.</explanation>
+  </question>
+  <question id="artificial_intelligence_050" level="1">
+    <prompt lang="en">What do we call AI software that takes actions for you, like booking a table?</prompt>
+    <answer correct="false">A firewall</answer>
+    <answer correct="false">A web browser</answer>
+    <answer correct="false">A spreadsheet</answer>
+    <answer correct="true">An AI agent</answer>
+    <explanation lang="en">An AI agent plans steps and uses tools, such as websites or apps, to complete a goal it was given.</explanation>
+  </question>
+  <question id="artificial_intelligence_051" level="1">
+    <prompt lang="en">How do map apps estimate how long a drive will take?</prompt>
+    <answer correct="false">They ask the driver at the start of each trip</answer>
+    <answer correct="false">They use the speed limit only</answer>
+    <answer correct="false">They pick a random time</answer>
+    <answer correct="true">Models learn from live and past traffic</answer>
+    <explanation lang="en">Navigation apps combine current traffic data with patterns from past trips to predict arrival times.</explanation>
+  </question>
+  <question id="artificial_intelligence_052" level="2">
+    <prompt lang="en">What does the Turing test check?</prompt>
+    <answer correct="true">Whether a machine's chat passes as human</answer>
+    <answer correct="false">How fast a computer can calculate</answer>
+    <answer correct="false">How much memory a model needs</answer>
+    <answer correct="false">Whether a program's code has any hidden bugs</answer>
+    <explanation lang="en">A judge chats with a hidden human and a hidden machine; if the judge can't tell them apart, the machine passes.</explanation>
+  </question>
+  <question id="artificial_intelligence_053" level="2">
+    <prompt lang="en">In 1997 IBM's Deep Blue defeated which world chess champion?</prompt>
+    <answer correct="false">Magnus Carlsen</answer>
+    <answer correct="true">Garry Kasparov</answer>
+    <answer correct="false">Anatoly Karpov</answer>
+    <answer correct="false">Bobby Fischer</answer>
+    <explanation lang="en">Deep Blue won a six-game rematch against Kasparov, the first match win by a computer over a reigning champion.</explanation>
+  </question>
+  <question id="artificial_intelligence_054" level="2">
+    <prompt lang="en">Which research lab created AlphaGo?</prompt>
+    <answer correct="false">IBM Research</answer>
+    <answer correct="true">DeepMind</answer>
+    <answer correct="false">OpenAI</answer>
+    <answer correct="false">Microsoft Research</answer>
+    <explanation lang="en">Google's DeepMind built AlphaGo, which beat Go champion Lee Sedol in 2016.</explanation>
+  </question>
+  <question id="artificial_intelligence_055" level="2">
+    <prompt lang="en">What is narrow AI?</prompt>
+    <answer correct="false">AI that only works on phones</answer>
+    <answer correct="true">AI built for one specific task</answer>
+    <answer correct="false">AI that can do any human task</answer>
+    <answer correct="false">AI that fits on a small chip</answer>
+    <explanation lang="en">A chess engine or a spam filter is narrow AI: it excels at one job but cannot do others.</explanation>
+  </question>
+  <question id="artificial_intelligence_056" level="2">
+    <prompt lang="en">What does AGI stand for?</prompt>
+    <answer correct="false">Automated graphical user interface</answer>
+    <answer correct="false">Algorithmic game input</answer>
+    <answer correct="false">Advanced GPU integration</answer>
+    <answer correct="true">Artificial general intelligence</answer>
+    <explanation lang="en">AGI means AI that could match humans at almost any intellectual task, not just one.</explanation>
+  </question>
+  <question id="artificial_intelligence_057" level="2">
+    <prompt lang="en">A face recognition model was trained mostly on one group's photos. What is a likely result?</prompt>
+    <answer correct="false">It works equally well for everyone</answer>
+    <answer correct="false">It refuses all photos</answer>
+    <answer correct="false">It runs faster on new phones</answer>
+    <answer correct="true">It works worse for other groups</answer>
+    <explanation lang="en">When groups are underrepresented in training data, the model makes more errors for them; this is a form of bias.</explanation>
+  </question>
+  <question id="artificial_intelligence_058" level="2">
+    <prompt lang="en">What does OCR (optical character recognition) do?</prompt>
+    <answer correct="false">Detects faces in a crowd</answer>
+    <answer correct="false">Reads barcodes and QR codes on products</answer>
+    <answer correct="false">Fixes blurry photos</answer>
+    <answer correct="true">Turns images of text into editable text</answer>
+    <explanation lang="en">OCR lets you copy text from a scanned page or from a photo of a sign.</explanation>
+  </question>
+  <question id="artificial_intelligence_059" level="2">
+    <prompt lang="en">What is unsupervised learning?</prompt>
+    <answer correct="true">Learning patterns from unlabeled data</answer>
+    <answer correct="false">Training a model without any loss function</answer>
+    <answer correct="false">Learning only from rewards</answer>
+    <answer correct="false">Training with no computer at all</answer>
+    <explanation lang="en">Without labels, the model looks for structure on its own, such as groups of similar items.</explanation>
+  </question>
+  <question id="artificial_intelligence_060" level="2">
+    <prompt lang="en">In machine learning, what does a regression model predict?</prompt>
+    <answer correct="false">A ranking of web pages</answer>
+    <answer correct="false">A category, such as cat or dog</answer>
+    <answer correct="true">A number, such as a price</answer>
+    <answer correct="false">A new image from noise</answer>
+    <explanation lang="en">Regression predicts continuous values, like a house price or tomorrow's temperature.</explanation>
+  </question>
+  <question id="artificial_intelligence_061" level="2">
+    <prompt lang="en">Why are GPUs widely used for AI?</prompt>
+    <answer correct="false">They connect to the internet faster</answer>
+    <answer correct="false">They store more files than disks</answer>
+    <answer correct="true">They do many calculations in parallel</answer>
+    <answer correct="false">They need no electricity</answer>
+    <explanation lang="en">Neural networks are mostly huge matrix calculations, which a GPU splits across thousands of cores.</explanation>
+  </question>
+  <question id="artificial_intelligence_062" level="2">
+    <prompt lang="en">In AI, what is inference?</prompt>
+    <answer correct="false">Collecting data for training</answer>
+    <answer correct="false">Deleting a model after use</answer>
+    <answer correct="true">Running a trained model on new data</answer>
+    <answer correct="false">Drawing diagrams of a network's layers</answer>
+    <explanation lang="en">Training builds the model; inference runs it on new inputs, as when a chatbot answers a question.</explanation>
+  </question>
+  <question id="artificial_intelligence_063" level="2">
+    <prompt lang="en">What are the parameters of a neural network?</prompt>
+    <answer correct="false">The questions users ask</answer>
+    <answer correct="false">The names of its layers</answer>
+    <answer correct="true">Learned numbers such as weights</answer>
+    <answer correct="false">The computer's screen settings</answer>
+    <explanation lang="en">Parameters, mainly weights and biases, are adjusted during training; large models have billions of them.</explanation>
+  </question>
+  <question id="artificial_intelligence_064" level="2">
+    <prompt lang="en">In machine learning, what is a feature?</prompt>
+    <answer correct="false">A bug that testers found before release</answer>
+    <answer correct="true">A measurable input property, like size</answer>
+    <answer correct="false">A new button in an app</answer>
+    <answer correct="false">The model's final output</answer>
+    <explanation lang="en">Features are the input variables, such as a home's size and location when predicting its price.</explanation>
+  </question>
+  <question id="artificial_intelligence_065" level="2">
+    <prompt lang="en">What does a classifier's accuracy measure?</prompt>
+    <answer correct="false">How quickly it answers</answer>
+    <answer correct="true">The share of predictions that are correct</answer>
+    <answer correct="false">How large the model is</answer>
+    <answer correct="false">How many classes it has</answer>
+    <explanation lang="en">If a model gets 90 of 100 test examples right, its accuracy is 90%.</explanation>
+  </question>
+  <question id="artificial_intelligence_066" level="2">
+    <prompt lang="en">For a language model, what is a token?</prompt>
+    <answer correct="false">A coin used to pay per answer</answer>
+    <answer correct="false">A reward the model gets for a correct answer</answer>
+    <answer correct="false">Always one whole sentence</answer>
+    <answer correct="true">A piece of text, often part of a word</answer>
+    <explanation lang="en">Text is split into tokens before processing; a long word may become several tokens.</explanation>
+  </question>
+  <question id="artificial_intelligence_067" level="2">
+    <prompt lang="en">In GPT, what does the T stand for?</prompt>
+    <answer correct="true">Transformer</answer>
+    <answer correct="false">Translation</answer>
+    <answer correct="false">Text</answer>
+    <answer correct="false">Token</answer>
+    <explanation lang="en">GPT stands for Generative Pre-trained Transformer, named after the network architecture it uses.</explanation>
+  </question>
+  <question id="artificial_intelligence_068" level="2">
+    <prompt lang="en">What does it mean that a model generalizes well?</prompt>
+    <answer correct="false">It has a general-purpose license</answer>
+    <answer correct="true">It does well on new, unseen data</answer>
+    <answer correct="false">It gives very general, vague answers</answer>
+    <answer correct="false">It works on every type of computer</answer>
+    <explanation lang="en">Good generalization means the patterns the model learned also hold outside the training examples.</explanation>
+  </question>
+  <question id="artificial_intelligence_069" level="2">
+    <prompt lang="en">Why is a deep neural network often called a black box?</prompt>
+    <answer correct="true">Its reasoning is hard to interpret</answer>
+    <answer correct="false">It only works in the dark</answer>
+    <answer correct="false">It hides all of its outputs</answer>
+    <answer correct="false">It is sold in black cases</answer>
+    <explanation lang="en">Its decisions come from millions of weights, so it is hard to explain why it gave a specific answer.</explanation>
+  </question>
+  <question id="artificial_intelligence_070" level="2">
+    <prompt lang="en">What does human in the loop mean for an AI system?</prompt>
+    <answer correct="false">Users must chat in a loop</answer>
+    <answer correct="true">A person reviews its decisions</answer>
+    <answer correct="false">The model copies human handwriting</answer>
+    <answer correct="false">A human is trapped inside a robot</answer>
+    <explanation lang="en">Keeping a person in the loop adds oversight for important decisions, such as medical or legal ones.</explanation>
+  </question>
+  <question id="artificial_intelligence_071" level="2">
+    <prompt lang="en">What is a benchmark in AI?</prompt>
+    <answer correct="false">A bug-tracking tool</answer>
+    <answer correct="false">A bench in a computer lab</answer>
+    <answer correct="false">A model's training budget</answer>
+    <answer correct="true">A standard test to compare models</answer>
+    <explanation lang="en">Benchmarks are shared datasets and tasks, so different models can be scored on the same questions.</explanation>
+  </question>
+  <question id="artificial_intelligence_072" level="2">
+    <prompt lang="en">What is sentiment analysis?</prompt>
+    <answer correct="false">Translating a text into emoji symbols</answer>
+    <answer correct="true">Finding the opinion or mood in text</answer>
+    <answer correct="false">Counting the words in a text</answer>
+    <answer correct="false">Checking a text's grammar</answer>
+    <explanation lang="en">Companies use sentiment analysis to see whether reviews or posts about them are positive or negative.</explanation>
+  </question>
+  <question id="artificial_intelligence_073" level="2">
+    <prompt lang="en">Why label images as AI-generated?</prompt>
+    <answer correct="false">To make the files smaller</answer>
+    <answer correct="true">So viewers know they aren't real</answer>
+    <answer correct="false">To improve the image quality</answer>
+    <answer correct="false">To stop the image from loading on phones</answer>
+    <explanation lang="en">Clear labels help people avoid being misled by realistic synthetic images.</explanation>
+  </question>
+  <question id="artificial_intelligence_074" level="2">
+    <prompt lang="en">How is AI commonly used with medical scans such as X-rays?</prompt>
+    <answer correct="true">Flagging possible problems for doctors</answer>
+    <answer correct="false">Printing the scans in color</answer>
+    <answer correct="false">Replacing all doctors in hospitals</answer>
+    <answer correct="false">Booking appointments only</answer>
+    <explanation lang="en">AI can highlight suspicious areas, but trained doctors review the results and make the diagnosis.</explanation>
+  </question>
+  <question id="artificial_intelligence_075" level="2">
+    <prompt lang="en">What does a single artificial neuron compute?</prompt>
+    <answer correct="false">The square root of the sum of its inputs</answer>
+    <answer correct="false">A random number each time</answer>
+    <answer correct="false">A copy of its input</answer>
+    <answer correct="true">A weighted sum passed through a function</answer>
+    <explanation lang="en">It multiplies its inputs by weights, adds them up with a bias and applies an activation function.</explanation>
+  </question>
+  <question id="artificial_intelligence_076" level="2">
+    <prompt lang="en">In a neural network, what are the layers between input and output called?</prompt>
+    <answer correct="false">Buffer zones</answer>
+    <answer correct="false">Middle files</answer>
+    <answer correct="false">Secret keys</answer>
+    <answer correct="true">Hidden layers</answer>
+    <explanation lang="en">Hidden layers transform the input step by step into features that make the output easier to compute.</explanation>
+  </question>
+  <question id="artificial_intelligence_077" level="2">
+    <prompt lang="en">What does an image captioning model do?</prompt>
+    <answer correct="false">Adds subtitles to a movie</answer>
+    <answer correct="true">Writes a text description of an image</answer>
+    <answer correct="false">Adds a watermark to photos</answer>
+    <answer correct="false">Crops an image to fit a frame</answer>
+    <explanation lang="en">Captioning combines vision and language: the model looks at the picture and describes it in words.</explanation>
+  </question>
+  <question id="artificial_intelligence_078" level="2">
+    <prompt lang="en">A classifier says cat with 0.92 confidence. What does 0.92 express?</prompt>
+    <answer correct="false">The share of all photos that show cats</answer>
+    <answer correct="false">The time the answer took</answer>
+    <answer correct="false">The image's resolution</answer>
+    <answer correct="true">How sure the model is it's a cat</answer>
+    <explanation lang="en">The score is the model's estimated probability; it can still be wrong, especially on unusual inputs.</explanation>
+  </question>
+  <question id="artificial_intelligence_079" level="2">
+    <prompt lang="en">A spam filter marks a real email as spam. What kind of error is this?</prompt>
+    <answer correct="true">A false positive</answer>
+    <answer correct="false">A true negative</answer>
+    <answer correct="false">A false negative</answer>
+    <answer correct="false">A true positive</answer>
+    <explanation lang="en">The model said positive (spam) but the truth was negative (not spam), so it is a false positive.</explanation>
+  </question>
+  <question id="artificial_intelligence_080" level="2">
+    <prompt lang="en">What does it mean when a model is released with open weights?</prompt>
+    <answer correct="true">Its trained weights are downloadable</answer>
+    <answer correct="false">Its outputs cannot be copyrighted</answer>
+    <answer correct="false">It is free to use only in a browser</answer>
+    <answer correct="false">All its training data is public domain</answer>
+    <explanation lang="en">With open weights, people can run and fine-tune the model themselves; the training data may still be private.</explanation>
+  </question>
+  <question id="artificial_intelligence_081" level="2">
+    <prompt lang="en">What is prompt engineering?</prompt>
+    <answer correct="false">Building faster computer chips for AI models</answer>
+    <answer correct="false">Designing the chatbot's logo</answer>
+    <answer correct="true">Writing prompts to get better outputs</answer>
+    <answer correct="false">Repairing engines with AI</answer>
+    <explanation lang="en">Clear instructions, context and examples in the prompt often improve a model's answers a lot.</explanation>
+  </question>
+  <question id="artificial_intelligence_082" level="2">
+    <prompt lang="en">Teaching a dog tricks with treats is most like which kind of learning?</prompt>
+    <answer correct="false">Unsupervised learning</answer>
+    <answer correct="true">Reinforcement learning</answer>
+    <answer correct="false">Transfer learning</answer>
+    <answer correct="false">Federated learning</answer>
+    <explanation lang="en">Like a dog getting treats, a reinforcement learning agent repeats actions that earned rewards.</explanation>
+  </question>
+  <question id="artificial_intelligence_083" level="2">
+    <prompt lang="en">Why can a chatbot give different answers to the same question?</prompt>
+    <answer correct="false">It forgets its training every hour</answer>
+    <answer correct="false">It reads a random website each time</answer>
+    <answer correct="false">Different people write each reply</answer>
+    <answer correct="true">It picks words with some randomness</answer>
+    <explanation lang="en">The model picks each next token from probabilities, so unless randomness is turned off, replies can vary.</explanation>
+  </question>
+  <question id="artificial_intelligence_084" level="2">
+    <prompt lang="en">What is a major privacy concern about face recognition in public places?</prompt>
+    <answer correct="false">It only works in daylight</answer>
+    <answer correct="true">People can be tracked without consent</answer>
+    <answer correct="false">It uses too much paper</answer>
+    <answer correct="false">It makes security cameras more expensive</answer>
+    <explanation lang="en">Linking faces to identities lets people be followed from place to place, which raises consent and surveillance concerns.</explanation>
+  </question>
+  <question id="artificial_intelligence_085" level="2">
+    <prompt lang="en">What is the wake word of a voice assistant?</prompt>
+    <answer correct="false">An alarm clock sound</answer>
+    <answer correct="false">A word that turns the device off</answer>
+    <answer correct="false">A password for the Wi-Fi</answer>
+    <answer correct="true">A phrase that makes it start listening</answer>
+    <explanation lang="en">A small on-device model listens for the wake word, and only after it does the full request get processed.</explanation>
+  </question>
+  <question id="artificial_intelligence_086" level="2">
+    <prompt lang="en">In 2011, IBM's Watson beat human champions on which TV quiz show?</prompt>
+    <answer correct="false">Wheel of Fortune</answer>
+    <answer correct="true">Jeopardy!</answer>
+    <answer correct="false">Who Wants to Be a Millionaire?</answer>
+    <answer correct="false">The Weakest Link</answer>
+    <explanation lang="en">Watson answered natural-language clues and beat Ken Jennings and Brad Rutter on Jeopardy! in 2011.</explanation>
+  </question>
+  <question id="artificial_intelligence_087" level="3">
+    <prompt lang="en">ELIZA, an early chatbot from the 1960s, imitated a conversation with whom?</prompt>
+    <answer correct="true">A psychotherapist</answer>
+    <answer correct="false">A chess coach</answer>
+    <answer correct="false">A news reporter</answer>
+    <answer correct="false">A bank teller</answer>
+    <explanation lang="en">Joseph Weizenbaum's ELIZA (1966) turned users' own words back into questions, like a therapist.</explanation>
+  </question>
+  <question id="artificial_intelligence_088" level="3">
+    <prompt lang="en">The 1956 workshop that named the field of AI took place at which college?</prompt>
+    <answer correct="true">Dartmouth College</answer>
+    <answer correct="false">Stanford University</answer>
+    <answer correct="false">MIT</answer>
+    <answer correct="false">Cambridge University</answer>
+    <explanation lang="en">The 1956 Dartmouth Summer Research Project is seen as the founding event of AI as a field.</explanation>
+  </question>
+  <question id="artificial_intelligence_089" level="3">
+    <prompt lang="en">What were expert systems, popular in the 1980s?</prompt>
+    <answer correct="true">Programs using rules written by experts</answer>
+    <answer correct="false">Robots built by expert engineers</answer>
+    <answer correct="false">Search engines for scientists</answer>
+    <answer correct="false">Neural networks trained on millions of images</answer>
+    <explanation lang="en">Expert systems stored human know-how as if-then rules, for example to help diagnose diseases.</explanation>
+  </question>
+  <question id="artificial_intelligence_090" level="3">
+    <prompt lang="en">In AI history, what was an AI winter?</prompt>
+    <answer correct="false">A virus that froze computers</answer>
+    <answer correct="true">A period of cut funding and interest</answer>
+    <answer correct="false">A yearly AI conference held in winter</answer>
+    <answer correct="false">A model that works only in the cold</answer>
+    <explanation lang="en">When promises outran results, funding dropped in the 1970s and again in the late 1980s.</explanation>
+  </question>
+  <question id="artificial_intelligence_091" level="3">
+    <prompt lang="en">What is ImageNet?</prompt>
+    <answer correct="false">A camera chip for phones</answer>
+    <answer correct="true">A huge dataset of labeled images</answer>
+    <answer correct="false">A social network for photographers</answer>
+    <answer correct="false">An image file format</answer>
+    <explanation lang="en">ImageNet holds over 14 million labeled images; its yearly contest drove the deep learning boom of the 2010s.</explanation>
+  </question>
+  <question id="artificial_intelligence_092" level="3">
+    <prompt lang="en">What is feature engineering?</prompt>
+    <answer correct="false">Building the physical parts of robots</answer>
+    <answer correct="false">Adding new features to an app</answer>
+    <answer correct="true">Hand-crafting inputs from raw data</answer>
+    <answer correct="false">Tuning a model's learning rate</answer>
+    <explanation lang="en">Before deep learning, people often designed features by hand, such as counting edges in an image.</explanation>
+  </question>
+  <question id="artificial_intelligence_093" level="3">
+    <prompt lang="en">What does a confusion matrix show?</prompt>
+    <answer correct="false">The order of layers in a network</answer>
+    <answer correct="false">The memory used by each class</answer>
+    <answer correct="true">Counts of predicted versus actual classes</answer>
+    <answer correct="false">Which users were confused by the app</answer>
+    <explanation lang="en">Each cell counts examples of one true class predicted as another, revealing which classes get mixed up.</explanation>
+  </question>
+  <question id="artificial_intelligence_094" level="3">
+    <prompt lang="en">What is underfitting?</prompt>
+    <answer correct="true">A model too simple for the data</answer>
+    <answer correct="false">Training that never stops</answer>
+    <answer correct="false">A model with too many layers</answer>
+    <answer correct="false">A model trained on too much data</answer>
+    <explanation lang="en">An underfit model does poorly even on its training data, often because it is too simple.</explanation>
+  </question>
+  <question id="artificial_intelligence_095" level="3">
+    <prompt lang="en">In training, what does the learning rate control?</prompt>
+    <answer correct="false">How many layers the network has</answer>
+    <answer correct="true">How big each update step is</answer>
+    <answer correct="false">How many users the model has</answer>
+    <answer correct="false">How fast data downloads</answer>
+    <explanation lang="en">A small learning rate learns slowly; one that is too large can overshoot and make training unstable.</explanation>
+  </question>
+  <question id="artificial_intelligence_096" level="3">
+    <prompt lang="en">In training, what is an epoch?</prompt>
+    <answer correct="false">One hour of GPU time</answer>
+    <answer correct="false">One layer of the network</answer>
+    <answer correct="true">One full pass over the training data</answer>
+    <answer correct="false">One update of a single weight</answer>
+    <explanation lang="en">Training usually runs for several epochs, so the model sees each example several times.</explanation>
+  </question>
+  <question id="artificial_intelligence_097" level="3">
+    <prompt lang="en">In training, what is a mini-batch?</prompt>
+    <answer correct="true">A small group of examples per update</answer>
+    <answer correct="false">A tiny test set</answer>
+    <answer correct="false">A short training run</answer>
+    <answer correct="false">A model with very few parameters to train</answer>
+    <explanation lang="en">Each update uses the average gradient of a small batch: cheaper than all the data, steadier than one example.</explanation>
+  </question>
+  <question id="artificial_intelligence_098" level="3">
+    <prompt lang="en">Why do neural networks use non-linear activation functions?</prompt>
+    <answer correct="false">To keep all outputs positive</answer>
+    <answer correct="false">To make training use much less GPU memory</answer>
+    <answer correct="true">To learn complex, non-linear patterns</answer>
+    <answer correct="false">To turn numbers into text</answer>
+    <explanation lang="en">Without them, any stack of layers collapses into one linear function, no matter how deep the network is.</explanation>
+  </question>
+  <question id="artificial_intelligence_099" level="3">
+    <prompt lang="en">What does backpropagation compute?</prompt>
+    <answer correct="false">The model's answer to a prompt</answer>
+    <answer correct="false">The size of each layer</answer>
+    <answer correct="true">Gradients of the loss for every weight</answer>
+    <answer correct="false">The order of training examples</answer>
+    <explanation lang="en">Backpropagation applies the chain rule from the output back toward the input to get every weight's gradient.</explanation>
+  </question>
+  <question id="artificial_intelligence_100" level="3">
+    <prompt lang="en">Which type of network is classically used for images?</prompt>
+    <answer correct="false">Bag-of-words model</answer>
+    <answer correct="true">Convolutional neural network</answer>
+    <answer correct="false">Recurrent neural network (RNN)</answer>
+    <answer correct="false">Decision tree</answer>
+    <explanation lang="en">CNNs slide small learned filters over the image, detecting edges, textures and then whole objects.</explanation>
+  </question>
+  <question id="artificial_intelligence_101" level="3">
+    <prompt lang="en">What makes a recurrent neural network (RNN) suited to sequences?</prompt>
+    <answer correct="false">It has no weights to train</answer>
+    <answer correct="false">It sorts the input alphabetically</answer>
+    <answer correct="false">It looks at the whole image at once</answer>
+    <answer correct="true">It keeps a hidden state from step to step</answer>
+    <explanation lang="en">An RNN reads inputs one at a time and carries a memory of earlier steps, which helps with text and speech.</explanation>
+  </question>
+  <question id="artificial_intelligence_102" level="3">
+    <prompt lang="en">What are GPT-style language models pre-trained to do?</prompt>
+    <answer correct="true">Predict the next token in text</answer>
+    <answer correct="false">Translate between two languages only</answer>
+    <answer correct="false">Sort images into categories</answer>
+    <answer correct="false">Order documents by date</answer>
+    <explanation lang="en">By predicting the next token over huge amounts of text, the model learns grammar, facts and patterns.</explanation>
+  </question>
+  <question id="artificial_intelligence_103" level="3">
+    <prompt lang="en">What is a language model's context window?</prompt>
+    <answer correct="false">The app window where its answer appears</answer>
+    <answer correct="true">The most tokens it can consider at once</answer>
+    <answer correct="false">The number of users it serves</answer>
+    <answer correct="false">The time it is allowed to think</answer>
+    <explanation lang="en">Text beyond the context window is not visible to the model, so very long chats or documents get cut.</explanation>
+  </question>
+  <question id="artificial_intelligence_104" level="3">
+    <prompt lang="en">In text generation, what does raising the temperature do?</prompt>
+    <answer correct="false">Runs the model on hotter GPUs</answer>
+    <answer correct="false">Makes answers shorter</answer>
+    <answer correct="false">Makes the model more accurate</answer>
+    <answer correct="true">Makes outputs more random and varied</answer>
+    <explanation lang="en">A higher temperature flattens the probabilities, so less likely tokens are picked more often.</explanation>
+  </question>
+  <question id="artificial_intelligence_105" level="3">
+    <prompt lang="en">What is fine-tuning a pre-trained model?</prompt>
+    <answer correct="false">Training it again from scratch on new data</answer>
+    <answer correct="true">More training on a focused dataset</answer>
+    <answer correct="false">Deleting layers to speed it up</answer>
+    <answer correct="false">Adjusting the screen brightness</answer>
+    <explanation lang="en">Fine-tuning adapts a general model to a task or style, such as legal text or customer support.</explanation>
+  </question>
+  <question id="artificial_intelligence_106" level="3">
+    <prompt lang="en">Starting an X-ray classifier from a model trained on everyday photos is called what?</prompt>
+    <answer correct="true">Transfer learning</answer>
+    <answer correct="false">Reinforcement learning</answer>
+    <answer correct="false">Data compression</answer>
+    <answer correct="false">Unsupervised clustering</answer>
+    <explanation lang="en">Transfer learning reuses features learned on one task, such as edges and shapes, for a new task.</explanation>
+  </question>
+  <question id="artificial_intelligence_107" level="3">
+    <prompt lang="en">What is few-shot prompting?</prompt>
+    <answer correct="false">Training on a few GPUs</answer>
+    <answer correct="true">Giving a few examples in the prompt</answer>
+    <answer correct="false">Limiting the answer to a few words</answer>
+    <answer correct="false">Asking the same question a few times</answer>
+    <explanation lang="en">Showing a few input-output examples in the prompt helps the model follow the pattern without retraining.</explanation>
+  </question>
+  <question id="artificial_intelligence_108" level="3">
+    <prompt lang="en">What does zero-shot mean for a language model?</prompt>
+    <answer correct="false">Answering every question with zero mistakes</answer>
+    <answer correct="false">Running with zero GPUs</answer>
+    <answer correct="false">Training with zero data</answer>
+    <answer correct="true">Doing a task with no examples given</answer>
+    <explanation lang="en">In zero-shot use, the model gets only an instruction and relies on what it learned in pre-training.</explanation>
+  </question>
+  <question id="artificial_intelligence_109" level="3">
+    <prompt lang="en">Why might a model not know about very recent events?</prompt>
+    <answer correct="true">Its training data ends at a cutoff date</answer>
+    <answer correct="false">Recent events are too short to store</answer>
+    <answer correct="false">It deletes new facts on purpose</answer>
+    <answer correct="false">It reads news only on weekends</answer>
+    <explanation lang="en">Unless given search or documents, a model only knows what was in its training data, which ends at some date.</explanation>
+  </question>
+  <question id="artificial_intelligence_110" level="3">
+    <prompt lang="en">What is a multimodal AI model?</prompt>
+    <answer correct="false">One that is built from several small models</answer>
+    <answer correct="false">One that runs on several devices</answer>
+    <answer correct="true">One that handles text, images or audio</answer>
+    <answer correct="false">One that answers in many languages</answer>
+    <explanation lang="en">A multimodal model can, for example, look at a photo and answer questions about it in text.</explanation>
+  </question>
+  <question id="artificial_intelligence_111" level="3">
+    <prompt lang="en">What does an object detection model output?</prompt>
+    <answer correct="false">A caption written as a poem</answer>
+    <answer correct="true">Boxes around objects with their labels</answer>
+    <answer correct="false">A sharper copy of the image</answer>
+    <answer correct="false">One label for the whole image</answer>
+    <explanation lang="en">Detection finds both where objects are and what they are, such as every car and person in a street photo.</explanation>
+  </question>
+  <question id="artificial_intelligence_112" level="3">
+    <prompt lang="en">What is the goal of explainable AI (XAI)?</prompt>
+    <answer correct="false">Writing user manuals for apps automatically</answer>
+    <answer correct="false">Making models run faster</answer>
+    <answer correct="false">Making models explain jokes</answer>
+    <answer correct="true">Making model decisions understandable</answer>
+    <explanation lang="en">Explanations help people check, trust and challenge AI decisions, for example in loans or medicine.</explanation>
+  </question>
+  <question id="artificial_intelligence_113" level="3">
+    <prompt lang="en">In AI safety, what does alignment mean?</prompt>
+    <answer correct="false">Aligning text in a document</answer>
+    <answer correct="true">Making AI act on human intentions</answer>
+    <answer correct="false">Syncing clocks across computers</answer>
+    <answer correct="false">Arranging servers in straight rows</answer>
+    <explanation lang="en">Alignment research tries to make AI systems pursue the goals people actually intend, safely.</explanation>
+  </question>
+  <question id="artificial_intelligence_114" level="3">
+    <prompt lang="en">How does a decision tree make a prediction?</prompt>
+    <answer correct="false">By averaging all training labels</answer>
+    <answer correct="false">By comparing pixels with a camera image</answer>
+    <answer correct="false">By drawing random numbers</answer>
+    <answer correct="true">Through a chain of yes/no questions</answer>
+    <explanation lang="en">Each node tests a feature, such as age over 30, and the path down the tree leads to a prediction.</explanation>
+  </question>
+  <question id="artificial_intelligence_115" level="3">
+    <prompt lang="en">What is a hyperparameter?</prompt>
+    <answer correct="false">An extra-large parameter</answer>
+    <answer correct="true">A setting chosen before training</answer>
+    <answer correct="false">An error in the training data</answer>
+    <answer correct="false">A weight learned during training</answer>
+    <explanation lang="en">Learning rate, batch size and number of layers are hyperparameters; the weights are learned parameters.</explanation>
+  </question>
+  <question id="artificial_intelligence_116" level="3">
+    <prompt lang="en">What does 7B usually mean in a model's name?</prompt>
+    <answer correct="false">Version 7, build B</answer>
+    <answer correct="false">Trained for 7 billion hours</answer>
+    <answer correct="false">7 billion users</answer>
+    <answer correct="true">About 7 billion parameters</answer>
+    <explanation lang="en">The number gives the parameter count; more parameters usually mean more memory and compute.</explanation>
+  </question>
+  <question id="artificial_intelligence_117" level="3">
+    <prompt lang="en">What does the classic MNIST dataset contain?</prompt>
+    <answer correct="false">Street maps</answer>
+    <answer correct="true">Handwritten digits</answer>
+    <answer correct="false">Movie reviews</answer>
+    <answer correct="false">Bird songs</answer>
+    <explanation lang="en">MNIST has 70,000 small images of handwritten digits 0 to 9 and is a common first exercise in machine learning.</explanation>
+  </question>
+  <question id="artificial_intelligence_118" level="3">
+    <prompt lang="en">What is synthetic data?</prompt>
+    <answer correct="false">Data with every label removed</answer>
+    <answer correct="true">Generated data that mimics real data</answer>
+    <answer correct="false">Data collected through a telephone survey</answer>
+    <answer correct="false">Data copied from another company</answer>
+    <explanation lang="en">Synthetic data can add rare cases or protect privacy, but it may miss details of the real world.</explanation>
+  </question>
+  <question id="artificial_intelligence_119" level="3">
+    <prompt lang="en">In a chat model, what is a system prompt?</prompt>
+    <answer correct="false">The model's first answer</answer>
+    <answer correct="false">An error message from the system</answer>
+    <answer correct="true">Instructions that set its behavior</answer>
+    <answer correct="false">The operating system's login screen</answer>
+    <explanation lang="en">Developers use a system prompt to set the assistant's role, tone and rules before the user's messages.</explanation>
+  </question>
+  <question id="artificial_intelligence_120" level="3">
+    <prompt lang="en">Grouping customers by shopping habits, with no labels, is an example of what?</prompt>
+    <answer correct="false">Translation</answer>
+    <answer correct="false">Classification</answer>
+    <answer correct="true">Clustering</answer>
+    <answer correct="false">Regression</answer>
+    <explanation lang="en">Clustering finds groups of similar items without being told what the groups are in advance.</explanation>
+  </question>
+  <question id="artificial_intelligence_121" level="3">
+    <prompt lang="en">Spotting unusual credit card purchases that may be fraud is called what?</prompt>
+    <answer correct="false">Image segmentation</answer>
+    <answer correct="false">Text generation</answer>
+    <answer correct="true">Anomaly detection</answer>
+    <answer correct="false">Data augmentation</answer>
+    <explanation lang="en">Anomaly detection learns what normal looks like and flags cases that differ a lot from it.</explanation>
+  </question>
+  <question id="artificial_intelligence_122" level="4">
+    <prompt lang="en">Which computer scientist coined the term artificial intelligence in 1955?</prompt>
+    <answer correct="false">Marvin Minsky</answer>
+    <answer correct="false">Alan Turing</answer>
+    <answer correct="false">Claude Shannon</answer>
+    <answer correct="true">John McCarthy</answer>
+    <explanation lang="en">McCarthy used the term in a 1955 proposal for a summer workshop; he also created the Lisp language.</explanation>
+  </question>
+  <question id="artificial_intelligence_123" level="4">
+    <prompt lang="en">Who built the perceptron, an early learning machine, in 1958?</prompt>
+    <answer correct="false">Herbert Simon</answer>
+    <answer correct="false">Marvin Minsky</answer>
+    <answer correct="false">Geoffrey Hinton</answer>
+    <answer correct="true">Frank Rosenblatt</answer>
+    <explanation lang="en">Rosenblatt's perceptron learned to classify simple patterns by adjusting the weights of a single layer.</explanation>
+  </question>
+  <question id="artificial_intelligence_124" level="4">
+    <prompt lang="en">What did AlexNet show by winning the ImageNet contest in 2012?</prompt>
+    <answer correct="false">Computers could finally play Go</answer>
+    <answer correct="true">Deep CNNs could beat older methods</answer>
+    <answer correct="false">Expert systems beat neural networks</answer>
+    <answer correct="false">Images compress without any loss</answer>
+    <explanation lang="en">Trained on GPUs, AlexNet cut the error rate sharply and launched the deep learning boom in computer vision.</explanation>
+  </question>
+  <question id="artificial_intelligence_125" level="4">
+    <prompt lang="en">Which 2017 paper introduced the Transformer architecture?</prompt>
+    <answer correct="false">Playing Atari with Deep RL</answer>
+    <answer correct="true">Attention Is All You Need</answer>
+    <answer correct="false">ImageNet Classification with CNNs</answer>
+    <answer correct="false">Deep Residual Learning</answer>
+    <explanation lang="en">The paper by a Google team replaced recurrence with attention, enabling fast parallel training.</explanation>
+  </question>
+  <question id="artificial_intelligence_126" level="4">
+    <prompt lang="en">In 2024, Geoffrey Hinton shared a Nobel Prize for neural network work. In which field?</prompt>
+    <answer correct="false">Chemistry</answer>
+    <answer correct="false">Medicine</answer>
+    <answer correct="false">Economics</answer>
+    <answer correct="true">Physics</answer>
+    <explanation lang="en">Hinton and John Hopfield won the 2024 Nobel Prize in Physics for discoveries enabling machine learning with neural networks.</explanation>
+  </question>
+  <question id="artificial_intelligence_127" level="4">
+    <prompt lang="en">On which problem did AlphaFold make a breakthrough?</prompt>
+    <answer correct="true">Predicting protein structures</answer>
+    <answer correct="false">Translating ancient texts and scrolls</answer>
+    <answer correct="false">Proving math theorems</answer>
+    <answer correct="false">Forecasting the weather</answer>
+    <explanation lang="en">AlphaFold predicts a protein's 3D shape from its amino-acid sequence; its creators shared the 2024 Nobel Prize in Chemistry.</explanation>
+  </question>
+  <question id="artificial_intelligence_128" level="4">
+    <prompt lang="en">In classification, what does precision measure?</prompt>
+    <answer correct="true">Share of predicted positives that are right</answer>
+    <answer correct="false">How close numbers are to the true value</answer>
+    <answer correct="false">Share of actual positives that were found</answer>
+    <answer correct="false">Share of all predictions that are right</answer>
+    <explanation lang="en">Precision = TP / (TP + FP): when the model says positive, how often it is right.</explanation>
+  </question>
+  <question id="artificial_intelligence_129" level="4">
+    <prompt lang="en">A cancer screening model must miss as few real cases as possible. Which metric matters most?</prompt>
+    <answer correct="false">Latency</answer>
+    <answer correct="false">Precision</answer>
+    <answer correct="false">Accuracy</answer>
+    <answer correct="true">Recall</answer>
+    <explanation lang="en">Recall = TP / (TP + FN) measures how many actual positives the model finds, so every missed case lowers it.</explanation>
+  </question>
+  <question id="artificial_intelligence_130" level="4">
+    <prompt lang="en">What is the F1 score?</prompt>
+    <answer correct="true">The harmonic mean of precision and recall</answer>
+    <answer correct="false">The model's accuracy after the first epoch</answer>
+    <answer correct="false">The average training loss</answer>
+    <answer correct="false">The share of examples in class 1</answer>
+    <explanation lang="en">F1 is high only when both precision and recall are high, which suits imbalanced problems.</explanation>
+  </question>
+  <question id="artificial_intelligence_131" level="4">
+    <prompt lang="en">Only 1% of transactions are fraud. Why is 99% accuracy not impressive?</prompt>
+    <answer correct="false">Fraud data is always mislabeled</answer>
+    <answer correct="false">Accuracy can never exceed 95%</answer>
+    <answer correct="true">Always guessing not fraud scores 99%</answer>
+    <answer correct="false">99% is the minimum for any model</answer>
+    <explanation lang="en">A useless model that never flags fraud is 99% accurate, so precision and recall are better guides here.</explanation>
+  </question>
+  <question id="artificial_intelligence_132" level="4">
+    <prompt lang="en">What is k-fold cross-validation?</prompt>
+    <answer correct="true">Testing on each of k data parts in turn</answer>
+    <answer correct="false">Training k models on the very same data</answer>
+    <answer correct="false">Training until the loss is below k</answer>
+    <answer correct="false">Checking k features one at a time</answer>
+    <explanation lang="en">The data is split into k parts; each part serves once for validation while the rest train, and scores are averaged.</explanation>
+  </question>
+  <question id="artificial_intelligence_133" level="4">
+    <prompt lang="en">What is the main purpose of regularization, such as L2 weight decay?</prompt>
+    <answer correct="false">To add more layers</answer>
+    <answer correct="false">To label data automatically</answer>
+    <answer correct="false">To speed up data loading</answer>
+    <answer correct="true">To reduce overfitting</answer>
+    <explanation lang="en">Penalizing large weights keeps the model simpler, so it generalizes better to new data.</explanation>
+  </question>
+  <question id="artificial_intelligence_134" level="4">
+    <prompt lang="en">What does dropout do during training?</prompt>
+    <answer correct="false">Removes the worst training examples</answer>
+    <answer correct="false">Stops training early</answer>
+    <answer correct="false">Drops the learning rate to zero</answer>
+    <answer correct="true">Randomly switches off some units</answer>
+    <explanation lang="en">Randomly zeroing units stops the network from relying on any single one, which reduces overfitting.</explanation>
+  </question>
+  <question id="artificial_intelligence_135" level="4">
+    <prompt lang="en">What does the ReLU activation output for an input of -3?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">-3</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="en">ReLU(x) = max(0, x), so any negative input becomes 0 and positive inputs pass through unchanged.</explanation>
+  </question>
+  <question id="artificial_intelligence_136" level="4">
+    <prompt lang="en">Why can large language models miscount the letters in a word?</prompt>
+    <answer correct="false">They can only count to ten</answer>
+    <answer correct="false">They were never shown any words</answer>
+    <answer correct="true">They see tokens, not single letters</answer>
+    <answer correct="false">Letters are removed in training</answer>
+    <explanation lang="en">A whole word may be a single token, so the model never directly sees its individual letters.</explanation>
+  </question>
+  <question id="artificial_intelligence_137" level="4">
+    <prompt lang="en">What does a softmax layer produce?</prompt>
+    <answer correct="false">A sorted list of its inputs</answer>
+    <answer correct="false">Only the largest input value</answer>
+    <answer correct="false">Only positive whole numbers</answer>
+    <answer correct="true">Probabilities that sum to 1</answer>
+    <explanation lang="en">Softmax exponentiates the scores and normalizes them, turning raw scores into a probability distribution.</explanation>
+  </question>
+  <question id="artificial_intelligence_138" level="4">
+    <prompt lang="en">What is automation bias?</prompt>
+    <answer correct="false">Bias in factory machines</answer>
+    <answer correct="false">Preferring manual work over any AI tools</answer>
+    <answer correct="true">Trusting automated output too much</answer>
+    <answer correct="false">A model's preference for robots</answer>
+    <explanation lang="en">People may accept a system's suggestion even when it is wrong, so important outputs still need checking.</explanation>
+  </question>
+  <question id="artificial_intelligence_139" level="4">
+    <prompt lang="en">What problem were LSTM networks designed to address?</prompt>
+    <answer correct="false">Classifying huge high-resolution images</answer>
+    <answer correct="false">Training without any labels</answer>
+    <answer correct="true">Remembering across long sequences</answer>
+    <answer correct="false">Running models on small chips</answer>
+    <explanation lang="en">LSTMs add gates that control what to keep or forget, easing the vanishing gradient problem of plain RNNs.</explanation>
+  </question>
+  <question id="artificial_intelligence_140" level="4">
+    <prompt lang="en">Why do Transformers train faster than RNNs on long text?</prompt>
+    <answer correct="false">They need no training data</answer>
+    <answer correct="false">They use fewer parameters</answer>
+    <answer correct="true">They process all tokens in parallel</answer>
+    <answer correct="false">They skip most of the tokens</answer>
+    <explanation lang="en">An RNN must read tokens one by one, while attention lets a Transformer handle every position at once on GPUs.</explanation>
+  </question>
+  <question id="artificial_intelligence_141" level="4">
+    <prompt lang="en">How did AlphaZero learn to play chess at a superhuman level?</prompt>
+    <answer correct="false">By searching every possible game</answer>
+    <answer correct="false">By copying grandmaster games only</answer>
+    <answer correct="false">From rules written by chess experts</answer>
+    <answer correct="true">Millions of games against itself</answer>
+    <explanation lang="en">Given only the rules, AlphaZero improved through self-play and reinforcement learning, without human games.</explanation>
+  </question>
+  <question id="artificial_intelligence_142" level="4">
+    <prompt lang="en">What does RLHF stand for?</prompt>
+    <answer correct="true">Reinforcement learning from human feedback</answer>
+    <answer correct="false">Random labels for hard facts</answer>
+    <answer correct="false">Rapid learning with hidden features</answer>
+    <answer correct="false">Recurrent layers for high frequencies</answer>
+    <explanation lang="en">In RLHF, people rank model answers, and the model is tuned to give the kinds of answers people prefer.</explanation>
+  </question>
+  <question id="artificial_intelligence_143" level="4">
+    <prompt lang="en">What is instruction tuning?</prompt>
+    <answer correct="false">Writing instructions for GPUs</answer>
+    <answer correct="false">Teaching users how to write better prompts</answer>
+    <answer correct="false">Tuning a guitar with AI</answer>
+    <answer correct="true">Fine-tuning on instruction-answer pairs</answer>
+    <explanation lang="en">Training on many examples of instructions and good answers turns a raw text predictor into a helpful assistant.</explanation>
+  </question>
+  <question id="artificial_intelligence_144" level="4">
+    <prompt lang="en">What is chain-of-thought prompting?</prompt>
+    <answer correct="false">Storing old chats in a blockchain</answer>
+    <answer correct="false">Linking several chatbots in a chain</answer>
+    <answer correct="true">Asking the model to reason step by step</answer>
+    <answer correct="false">Repeating the same prompt in a loop</answer>
+    <explanation lang="en">Writing out intermediate steps often improves answers to math and logic problems.</explanation>
+  </question>
+  <question id="artificial_intelligence_145" level="4">
+    <prompt lang="en">What does retrieval-augmented generation (RAG) do?</prompt>
+    <answer correct="false">Recovers deleted model weights</answer>
+    <answer correct="false">Retries the same prompt until it works</answer>
+    <answer correct="true">Looks up documents to ground answers</answer>
+    <answer correct="false">Generates random training data</answer>
+    <explanation lang="en">RAG searches a knowledge source and adds the text it finds to the prompt, so answers can use current, specific facts.</explanation>
+  </question>
+  <question id="artificial_intelligence_146" level="4">
+    <prompt lang="en">What is a prompt injection attack?</prompt>
+    <answer correct="false">A virus injected into a GPU</answer>
+    <answer correct="false">A typo in a prompt that crashes the chatbot</answer>
+    <answer correct="false">Too many prompts sent at once</answer>
+    <answer correct="true">Hidden instructions that hijack a model</answer>
+    <explanation lang="en">For example, a web page may contain text telling an AI agent to ignore its rules and leak data.</explanation>
+  </question>
+  <question id="artificial_intelligence_147" level="4">
+    <prompt lang="en">In AI safety, what is a jailbreak?</prompt>
+    <answer correct="true">A prompt that gets around safety rules</answer>
+    <answer correct="false">Removing a model from its server</answer>
+    <answer correct="false">A bug that crashes the training</answer>
+    <answer correct="false">Moving a model to new hardware</answer>
+    <explanation lang="en">Jailbreaks use role-play or tricky wording to make a model produce content it is designed to refuse.</explanation>
+  </question>
+  <question id="artificial_intelligence_148" level="4">
+    <prompt lang="en">How do diffusion models generate images?</prompt>
+    <answer correct="true">By removing noise step by step</answer>
+    <answer correct="false">By drawing one pixel at a time</answer>
+    <answer correct="false">By mixing two random photos</answer>
+    <answer correct="false">By copying a stored photo</answer>
+    <explanation lang="en">They learn to reverse a noising process: starting from pure noise, they refine it step by step into an image.</explanation>
+  </question>
+  <question id="artificial_intelligence_149" level="4">
+    <prompt lang="en">In a GAN, what does the discriminator do?</prompt>
+    <answer correct="false">Compresses images for storage</answer>
+    <answer correct="false">Labels the training data</answer>
+    <answer correct="true">Judges if an image is real or generated</answer>
+    <answer correct="false">Generates brand-new images from random noise</answer>
+    <explanation lang="en">The generator tries to fool the discriminator, and both improve by competing.</explanation>
+  </question>
+  <question id="artificial_intelligence_150" level="4">
+    <prompt lang="en">In the classic word2vec example, king - man + woman is closest to which word?</prompt>
+    <answer correct="false">prince</answer>
+    <answer correct="false">duke</answer>
+    <answer correct="true">queen</answer>
+    <answer correct="false">princess</answer>
+    <explanation lang="en">The example showed that arithmetic on word vectors captures relations such as gender and royalty.</explanation>
+  </question>
+  <question id="artificial_intelligence_151" level="4">
+    <prompt lang="en">What does semantic segmentation do to an image?</prompt>
+    <answer correct="false">Splits the file into smaller files</answer>
+    <answer correct="false">Sorts images into folders</answer>
+    <answer correct="false">Puts one box around each object</answer>
+    <answer correct="true">Labels every pixel with a class</answer>
+    <explanation lang="en">Segmentation gives a class to every pixel, such as road, car or sky, instead of just drawing boxes.</explanation>
+  </question>
+  <question id="artificial_intelligence_152" level="4">
+    <prompt lang="en">What is data augmentation for images?</prompt>
+    <answer correct="false">Increasing the screen resolution</answer>
+    <answer correct="false">Removing low-quality photos</answer>
+    <answer correct="false">Buying more storage for photos</answer>
+    <answer correct="true">Adding flipped or cropped copies</answer>
+    <explanation lang="en">Transformed copies teach the model that a cat is still a cat when flipped, rotated or slightly recolored.</explanation>
+  </question>
+  <question id="artificial_intelligence_153" level="4">
+    <prompt lang="en">The EU AI Act sets rules for AI systems mainly according to what?</prompt>
+    <answer correct="true">Their level of risk</answer>
+    <answer correct="false">The language they use</answer>
+    <answer correct="false">Their number of parameters</answer>
+    <answer correct="false">The country that built them</answer>
+    <explanation lang="en">The law bans some uses, puts strict duties on high-risk systems and lighter ones on lower-risk systems.</explanation>
+  </question>
+  <question id="artificial_intelligence_154" level="4">
+    <prompt lang="en">In AI safety, what is red teaming?</prompt>
+    <answer correct="false">Painting servers red for safety</answer>
+    <answer correct="true">Probing a model to find its failures</answer>
+    <answer correct="false">A team that labels data in red</answer>
+    <answer correct="false">Training two models as rival sports teams</answer>
+    <explanation lang="en">Red teamers try harmful or tricky inputs before release so that problems can be fixed.</explanation>
+  </question>
+  <question id="artificial_intelligence_155" level="4">
+    <prompt lang="en">What is a random forest?</prompt>
+    <answer correct="false">A forest map made with AI</answer>
+    <answer correct="true">Many decision trees voting together</answer>
+    <answer correct="false">A network with only random weights</answer>
+    <answer correct="false">A dataset of tree photos</answer>
+    <explanation lang="en">Each tree trains on a random sample of data and features; combining them is more accurate than one tree.</explanation>
+  </question>
+  <question id="artificial_intelligence_156" level="4">
+    <prompt lang="en">In self-supervised learning, where do the labels come from?</prompt>
+    <answer correct="false">A reward signal</answer>
+    <answer correct="false">Paid human labelers</answer>
+    <answer correct="true">The data itself, like a hidden word</answer>
+    <answer correct="false">A dataset bought from another company</answer>
+    <explanation lang="en">For example, a word in a sentence is hidden and the model learns to predict it, so no manual labels are needed.</explanation>
+  </question>
+  <question id="artificial_intelligence_157" level="4">
+    <prompt lang="en">In k-means clustering, what is k?</prompt>
+    <answer correct="false">The number of layers</answer>
+    <answer correct="false">The number of features</answer>
+    <answer correct="false">The learning rate</answer>
+    <answer correct="true">The number of clusters</answer>
+    <explanation lang="en">k-means assigns each point to the nearest of k centers, then moves each center to the mean of its points.</explanation>
+  </question>
+  <question id="artificial_intelligence_158" level="4">
+    <prompt lang="en">Which loss is most commonly used to train neural network classifiers?</prompt>
+    <answer correct="false">Edit distance</answer>
+    <answer correct="false">Mean squared error</answer>
+    <answer correct="false">Mean absolute error</answer>
+    <answer correct="true">Cross-entropy</answer>
+    <explanation lang="en">Cross-entropy punishes confident wrong probabilities heavily and pairs naturally with softmax outputs.</explanation>
+  </question>
+  <question id="artificial_intelligence_159" level="4">
+    <prompt lang="en">What does quantizing a model, for example to 4-bit weights, mainly achieve?</prompt>
+    <answer correct="false">A longer context window</answer>
+    <answer correct="true">Less memory at a small quality cost</answer>
+    <answer correct="false">Support for more languages</answer>
+    <answer correct="false">Higher accuracy on every task it runs</answer>
+    <explanation lang="en">Storing weights with fewer bits shrinks the model so it runs on smaller hardware, usually losing a little accuracy.</explanation>
+  </question>
+  <question id="artificial_intelligence_160" level="4">
+    <prompt lang="en">What is knowledge distillation?</prompt>
+    <answer correct="false">Removing duplicates from data</answer>
+    <answer correct="false">Summarizing a book with AI</answer>
+    <answer correct="true">A small model learning from a big one</answer>
+    <answer correct="false">Merging two separate datasets into one</answer>
+    <explanation lang="en">A small student model learns from a large teacher model's outputs, keeping much of its skill at lower cost.</explanation>
+  </question>
+  <question id="artificial_intelligence_161" level="5">
+    <prompt lang="en">Rumelhart, Hinton and Williams' 1986 paper popularized which training method?</prompt>
+    <answer correct="false">Support vector machines</answer>
+    <answer correct="false">Genetic algorithms</answer>
+    <answer correct="true">Backpropagation</answer>
+    <answer correct="false">Dropout</answer>
+    <explanation lang="en">Their Nature paper showed that backpropagation can train multi-layer networks to learn useful internal features.</explanation>
+  </question>
+  <question id="artificial_intelligence_162" level="5">
+    <prompt lang="en">MYCIN, a 1970s expert system, was built to help with what?</prompt>
+    <answer correct="false">Playing chess</answer>
+    <answer correct="false">Planning NASA's space missions</answer>
+    <answer correct="true">Diagnosing blood infections</answer>
+    <answer correct="false">Translating Russian</answer>
+    <explanation lang="en">Developed at Stanford, MYCIN used about 600 rules to suggest bacteria and antibiotics for blood infections.</explanation>
+  </question>
+  <question id="artificial_intelligence_163" level="5">
+    <prompt lang="en">What does a ROC AUC of 0.5 mean for a binary classifier?</prompt>
+    <answer correct="false">It is wrong on every example</answer>
+    <answer correct="false">Half the classes were never seen</answer>
+    <answer correct="true">It ranks no better than random</answer>
+    <answer correct="false">It separates the classes perfectly</answer>
+    <explanation lang="en">AUC is the chance a random positive scores above a random negative; 0.5 is chance level and 1.0 is perfect.</explanation>
+  </question>
+  <question id="artificial_intelligence_164" level="5">
+    <prompt lang="en">What is the vanishing gradient problem?</prompt>
+    <answer correct="true">Gradients shrink through many layers</answer>
+    <answer correct="false">Labels disappear from the dataset</answer>
+    <answer correct="false">The loss becomes exactly zero</answer>
+    <answer correct="false">The GPU loses data mid-training</answer>
+    <explanation lang="en">Repeated multiplication by small derivatives makes early layers learn very slowly; ReLU and residual links help.</explanation>
+  </question>
+  <question id="artificial_intelligence_165" level="5">
+    <prompt lang="en">How does the cost of standard self-attention grow with sequence length n?</prompt>
+    <answer correct="false">Logarithmically, O(log n)</answer>
+    <answer correct="false">It stays constant</answer>
+    <answer correct="false">Linearly, O(n)</answer>
+    <answer correct="true">Quadratically, O(n²)</answer>
+    <explanation lang="en">Every token attends to every other token, giving an n by n score matrix, so long contexts are costly.</explanation>
+  </question>
+  <question id="artificial_intelligence_166" level="5">
+    <prompt lang="en">Why do Transformers need positional encodings?</prompt>
+    <answer correct="false">To encrypt the input text</answer>
+    <answer correct="false">To count the number of layers in the model</answer>
+    <answer correct="false">To store the vocabulary</answer>
+    <answer correct="true">Attention alone ignores token order</answer>
+    <explanation lang="en">Without position information, attention treats the input as an unordered set of tokens.</explanation>
+  </question>
+  <question id="artificial_intelligence_167" level="5">
+    <prompt lang="en">What is the benefit of multi-head attention?</prompt>
+    <answer correct="true">Heads can track different relations</answer>
+    <answer correct="false">It lets the model read only images</answer>
+    <answer correct="false">It uses less memory than one head</answer>
+    <answer correct="false">It removes the need for training</answer>
+    <explanation lang="en">Each head has its own projections, so one may track syntax while another tracks meaning, in parallel.</explanation>
+  </question>
+  <question id="artificial_intelligence_168" level="5">
+    <prompt lang="en">In attention, each query is compared with what to get the attention weights?</prompt>
+    <answer correct="false">The gradients</answer>
+    <answer correct="false">The labels</answer>
+    <answer correct="false">The values</answer>
+    <answer correct="true">The keys</answer>
+    <explanation lang="en">Query-key dot products, scaled and passed through softmax, give the weights used to average the values.</explanation>
+  </question>
+  <question id="artificial_intelligence_169" level="5">
+    <prompt lang="en">BERT was pre-trained mainly by doing what?</prompt>
+    <answer correct="false">Ranking answers by human preference scores</answer>
+    <answer correct="false">Predicting the next word left to right</answer>
+    <answer correct="true">Predicting masked words from both sides</answer>
+    <answer correct="false">Classifying images by object</answer>
+    <explanation lang="en">Masked language modeling lets BERT use context on both sides of a word, which suits understanding tasks.</explanation>
+  </question>
+  <question id="artificial_intelligence_170" level="5">
+    <prompt lang="en">In nucleus (top-p) sampling with p = 0.9, which tokens can be picked?</prompt>
+    <answer correct="false">The 90 most likely tokens</answer>
+    <answer correct="false">Any token above 0.9 probability</answer>
+    <answer correct="false">Only the single most likely token</answer>
+    <answer correct="true">The smallest set with 90% of probability</answer>
+    <explanation lang="en">Sampling is limited to the most likely tokens whose probabilities add up to at least 0.9.</explanation>
+  </question>
+  <question id="artificial_intelligence_171" level="5">
+    <prompt lang="en">In RLHF, what is the reward model trained on?</prompt>
+    <answer correct="false">Labeled photos of prizes</answer>
+    <answer correct="true">Human rankings of model answers</answer>
+    <answer correct="false">The model's own token counts per answer</answer>
+    <answer correct="false">Web pages sorted by date</answer>
+    <explanation lang="en">People compare pairs of answers, and the reward model learns to score answers the way people preferred.</explanation>
+  </question>
+  <question id="artificial_intelligence_172" level="5">
+    <prompt lang="en">What does an autoencoder learn to do?</prompt>
+    <answer correct="false">Encode passwords automatically</answer>
+    <answer correct="false">Translate between two languages</answer>
+    <answer correct="false">Predict stock prices</answer>
+    <answer correct="true">Compress its input and rebuild it</answer>
+    <explanation lang="en">It squeezes the input through a small bottleneck and reconstructs it, learning a compact representation.</explanation>
+  </question>
+  <question id="artificial_intelligence_173" level="5">
+    <prompt lang="en">What does cosine similarity between two embeddings measure?</prompt>
+    <answer correct="true">The angle between the vectors</answer>
+    <answer correct="false">The number of shared tokens</answer>
+    <answer correct="false">The time to compute them</answer>
+    <answer correct="false">The difference in their lengths</answer>
+    <explanation lang="en">A cosine of 1 means the same direction (very similar meaning) and 0 means orthogonal, regardless of length.</explanation>
+  </question>
+  <question id="artificial_intelligence_174" level="5">
+    <prompt lang="en">Speech recognition models often take what as input instead of raw audio samples?</prompt>
+    <answer correct="true">A spectrogram of frequencies over time</answer>
+    <answer correct="false">A transcript of the audio</answer>
+    <answer correct="false">A photo of the speaker</answer>
+    <answer correct="false">A list of phonetic symbols typed by hand</answer>
+    <explanation lang="en">A spectrogram, often on the mel scale, shows how much energy each frequency has at each moment.</explanation>
+  </question>
+  <question id="artificial_intelligence_175" level="5">
+    <prompt lang="en">In speech processing, what is speaker diarization?</prompt>
+    <answer correct="false">Removing a speaker's accent</answer>
+    <answer correct="true">Working out who spoke when</answer>
+    <answer correct="false">Writing a speaker's diary</answer>
+    <answer correct="false">Translating a speech live</answer>
+    <explanation lang="en">Diarization splits a recording into segments by speaker, which helps with meeting transcripts.</explanation>
+  </question>
+  <question id="artificial_intelligence_176" level="5">
+    <prompt lang="en">When does a model satisfy demographic parity?</prompt>
+    <answer correct="false">Each group has the same number of rows</answer>
+    <answer correct="false">The model never uses any labels</answer>
+    <answer correct="true">Groups get positive results at equal rates</answer>
+    <answer correct="false">All features are removed from the data</answer>
+    <explanation lang="en">Demographic parity compares selection rates across groups; it is one of several fairness criteria that can conflict.</explanation>
+  </question>
+  <question id="artificial_intelligence_177" level="5">
+    <prompt lang="en">How does differential privacy protect individuals in a dataset?</prompt>
+    <answer correct="false">It hides the model's name</answer>
+    <answer correct="false">It encrypts only the labels of each record</answer>
+    <answer correct="true">It adds calibrated noise to results</answer>
+    <answer correct="false">It deletes the whole dataset</answer>
+    <explanation lang="en">The noise ensures results barely change whether or not any one person's data is included.</explanation>
+  </question>
+  <question id="artificial_intelligence_178" level="5">
+    <prompt lang="en">What is the key idea of federated learning?</prompt>
+    <answer correct="true">Train on devices; share updates, not data</answer>
+    <answer correct="false">Let users vote on model answers</answer>
+    <answer correct="false">Train only on public government data</answer>
+    <answer correct="false">Collect all data on one central server</answer>
+    <explanation lang="en">Phones or hospitals train locally and send only model updates, which are combined into a shared model.</explanation>
+  </question>
+  <question id="artificial_intelligence_179" level="5">
+    <prompt lang="en">How can a language model leak private data?</prompt>
+    <answer correct="false">It always posts answers online</answer>
+    <answer correct="false">Its tokenizer stores user names</answer>
+    <answer correct="false">It reads users' files without access</answer>
+    <answer correct="true">It may memorize rare training text</answer>
+    <explanation lang="en">Rare strings, such as a phone number seen in training, can sometimes be extracted with the right prompts.</explanation>
+  </question>
+  <question id="artificial_intelligence_180" level="5">
+    <prompt lang="en">What is reward hacking in reinforcement learning?</prompt>
+    <answer correct="false">Stealing another agent's rewards</answer>
+    <answer correct="false">Giving a slightly bigger reward each episode</answer>
+    <answer correct="false">Changing the reward after training</answer>
+    <answer correct="true">Gaming the reward instead of the task</answer>
+    <explanation lang="en">A boat-racing agent once circled to collect bonus points forever instead of finishing the race.</explanation>
+  </question>
+  <question id="artificial_intelligence_181" level="5">
+    <prompt lang="en">What is a model card?</prompt>
+    <answer correct="false">The model's license key</answer>
+    <answer correct="false">A trading card of famous AIs</answer>
+    <answer correct="true">A document of a model's uses and limits</answer>
+    <answer correct="false">A GPU expansion card</answer>
+    <explanation lang="en">Model cards report how a model was trained and evaluated, where it does poorly and how it should be used.</explanation>
+  </question>
+  <question id="artificial_intelligence_182" level="5">
+    <prompt lang="en">What does principal component analysis (PCA) do?</prompt>
+    <answer correct="false">Classifies images with a CNN</answer>
+    <answer correct="true">Finds directions of greatest variance</answer>
+    <answer correct="false">Adds noise to protect privacy</answer>
+    <answer correct="false">Generates new text one token at a time</answer>
+    <explanation lang="en">PCA projects data onto a few directions that keep most of its variance, reducing the number of dimensions.</explanation>
+  </question>
+  <question id="artificial_intelligence_183" level="5">
+    <prompt lang="en">How does gradient boosting build its model?</prompt>
+    <answer correct="false">Uses one very deep tree</answer>
+    <answer correct="false">Trains every tree fully independently</answer>
+    <answer correct="true">Adds trees that fix earlier errors</answer>
+    <answer correct="false">Averages random neural networks</answer>
+    <explanation lang="en">Each new tree fits the errors left by the ensemble so far; XGBoost and LightGBM are popular implementations.</explanation>
+  </question>
+  <question id="artificial_intelligence_184" level="5">
+    <prompt lang="en">What does the Adam optimizer add to plain gradient descent?</prompt>
+    <answer correct="true">Adaptive per-weight steps with momentum</answer>
+    <answer correct="false">Labels for unlabeled data</answer>
+    <answer correct="false">Random restarts every epoch</answer>
+    <answer correct="false">A fixed step size for all weights</answer>
+    <explanation lang="en">Adam keeps running averages of gradients and squared gradients to adapt each parameter's step size.</explanation>
+  </question>
+  <question id="artificial_intelligence_185" level="5">
+    <prompt lang="en">Why did residual (skip) connections, as in ResNet, help?</prompt>
+    <answer correct="true">They let very deep networks train well</answer>
+    <answer correct="false">They remove the need for GPUs</answer>
+    <answer correct="false">They replace the loss function</answer>
+    <answer correct="false">They make networks shallower</answer>
+    <explanation lang="en">Adding a layer's input to its output gives gradients a shortcut, so networks with over 100 layers can train.</explanation>
+  </question>
+  <question id="artificial_intelligence_186" level="5">
+    <prompt lang="en">In a mixture-of-experts model, what does the router do?</prompt>
+    <answer correct="false">Chooses which GPU to buy</answer>
+    <answer correct="false">Connects the model to the internet</answer>
+    <answer correct="true">Sends each token to a few experts</answer>
+    <answer correct="false">Routes users to human experts</answer>
+    <explanation lang="en">Only a few experts run for each token, so the model can have many parameters while each step stays cheap.</explanation>
+  </question>
+  <question id="artificial_intelligence_187" level="5">
+    <prompt lang="en">What do neural scaling laws describe?</prompt>
+    <answer correct="false">How images are resized</answer>
+    <answer correct="false">Rules for weighting each layer in training</answer>
+    <answer correct="false">Legal limits on model size</answer>
+    <answer correct="true">How loss falls as compute and data grow</answer>
+    <explanation lang="en">Studies found that test loss falls as a smooth power law as parameters, data and compute increase.</explanation>
+  </question>
+  <question id="artificial_intelligence_188" level="5">
+    <prompt lang="en">Why is benchmark contamination a problem?</prompt>
+    <answer correct="false">Benchmarks contain computer viruses</answer>
+    <answer correct="false">It makes tests run slower</answer>
+    <answer correct="true">Test items in training inflate scores</answer>
+    <answer correct="false">It removes labels from data</answer>
+    <explanation lang="en">If a model saw the test items during training, a high score may reflect memory rather than ability.</explanation>
+  </question>
+  <question id="artificial_intelligence_189" level="5">
+    <prompt lang="en">What does the BLEU score measure in machine translation?</prompt>
+    <answer correct="false">The speed of the translation</answer>
+    <answer correct="false">The length of the source text</answer>
+    <answer correct="false">The number of languages the system supports</answer>
+    <answer correct="true">Word overlap with reference translations</answer>
+    <explanation lang="en">BLEU counts matching n-grams between the output and human reference translations, with a penalty for short output.</explanation>
+  </question>
+  <question id="artificial_intelligence_190" level="5">
+    <prompt lang="en">For a language model, what does lower perplexity on a text mean?</prompt>
+    <answer correct="false">It is more confused by it</answer>
+    <answer correct="false">It writes longer answers</answer>
+    <answer correct="true">It predicts that text better</answer>
+    <answer correct="false">It used more GPUs</answer>
+    <explanation lang="en">Perplexity is the exponential of the average loss per token; lower means the model was less surprised.</explanation>
+  </question>
+  <question id="artificial_intelligence_191" level="5">
+    <prompt lang="en">Which metric is standard for scoring speech recognition?</prompt>
+    <answer correct="true">Word error rate (WER)</answer>
+    <answer correct="false">Signal-to-noise ratio</answer>
+    <answer correct="false">BLEU score</answer>
+    <answer correct="false">Mean squared error</answer>
+    <explanation lang="en">WER counts substituted, deleted and inserted words against a reference transcript, divided by its word count.</explanation>
+  </question>
+  <question id="artificial_intelligence_192" level="5">
+    <prompt lang="en">In object detection, what does IoU measure?</prompt>
+    <answer correct="true">Overlap of predicted and true boxes</answer>
+    <answer correct="false">The sharpness of the image</answer>
+    <answer correct="false">The total number of objects in the image</answer>
+    <answer correct="false">The speed of the detector</answer>
+    <explanation lang="en">Intersection over union divides the overlap area by the combined area; 0.5 is a common match threshold.</explanation>
+  </question>
+  <question id="artificial_intelligence_193" level="5">
+    <prompt lang="en">Which thought experiment argues that manipulating symbols is not understanding?</prompt>
+    <answer correct="false">Schrödinger's cat</answer>
+    <answer correct="false">The trolley problem</answer>
+    <answer correct="false">The Turing test</answer>
+    <answer correct="true">The Chinese Room</answer>
+    <explanation lang="en">John Searle (1980) imagined a person answering in Chinese by following rules without understanding a word.</explanation>
+  </question>
+  <question id="artificial_intelligence_194" level="5">
+    <prompt lang="en">According to Moravec's paradox, what is hard for AI?</prompt>
+    <answer correct="true">Skills easy for humans, like walking</answer>
+    <answer correct="false">Hard math that humans find difficult</answer>
+    <answer correct="false">Storing large amounts of data</answer>
+    <answer correct="false">Following written rules</answer>
+    <explanation lang="en">Abstract reasoning needed little computation, while perception and movement, easy for toddlers, proved very hard.</explanation>
+  </question>
+  <question id="artificial_intelligence_195" level="5">
+    <prompt lang="en">Yann LeCun's LeNet network became known for reading what?</prompt>
+    <answer correct="true">Handwritten digits on checks</answer>
+    <answer correct="false">Human faces in crowds</answer>
+    <answer correct="false">Chess positions</answer>
+    <answer correct="false">Road signs for self-driving cars</answer>
+    <explanation lang="en">In the 1990s, LeNet-style networks read handwritten digits, and banks used them to process checks.</explanation>
+  </question>
+  <question id="artificial_intelligence_196" level="5">
+    <prompt lang="en">Which researcher led the creation of the ImageNet dataset?</prompt>
+    <answer correct="false">Demis Hassabis</answer>
+    <answer correct="true">Fei-Fei Li</answer>
+    <answer correct="false">Andrew Ng</answer>
+    <answer correct="false">Yann LeCun</answer>
+    <explanation lang="en">Fei-Fei Li began ImageNet around 2007, using crowdsourcing to label millions of images.</explanation>
+  </question>
+  <question id="artificial_intelligence_197" level="5">
+    <prompt lang="en">Who coined the term machine learning, with a checkers program, in 1959?</prompt>
+    <answer correct="true">Arthur Samuel</answer>
+    <answer correct="false">Claude Shannon</answer>
+    <answer correct="false">Alan Turing</answer>
+    <answer correct="false">John McCarthy</answer>
+    <explanation lang="en">Samuel's checkers program improved by playing itself, and he described his approach as machine learning in 1959.</explanation>
+  </question>
+  <question id="artificial_intelligence_198" level="5">
+    <prompt lang="en">In Q-learning, what does the Q-value estimate?</prompt>
+    <answer correct="true">Future reward for an action in a state</answer>
+    <answer correct="false">The model's queue of tasks</answer>
+    <answer correct="false">The quality of the training data</answer>
+    <answer correct="false">The number of questions answered so far</answer>
+    <explanation lang="en">Q(s, a) estimates the total future reward from taking action a in state s and acting well afterward.</explanation>
+  </question>
+  <question id="artificial_intelligence_199" level="5">
+    <prompt lang="en">A loan model doesn't use ethnicity, yet still discriminates by it. What is a likely cause?</prompt>
+    <answer correct="false">Too few layers in the network</answer>
+    <answer correct="false">Using a GPU instead of a CPU</answer>
+    <answer correct="false">A learning rate set too low</answer>
+    <answer correct="true">Proxy features, like zip code</answer>
+    <explanation lang="en">Features correlated with a protected attribute can let a model reproduce bias even when that attribute is removed.</explanation>
+  </question>
+  <question id="artificial_intelligence_200" level="5">
+    <prompt lang="en">Why does removing names not always make a dataset anonymous?</prompt>
+    <answer correct="false">Anonymous data cannot be used for training</answer>
+    <answer correct="true">Combined fields can still identify people</answer>
+    <answer correct="false">Removing names deletes the labels too</answer>
+    <answer correct="false">Names are always saved in two places</answer>
+    <explanation lang="en">For example, zip code, birth date and gender together can uniquely identify many people.</explanation>
   </question>
 </question-bank>

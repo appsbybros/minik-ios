@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_aijob_gtm_engineer_001" level="1">
+    <prompt lang="en">What does GTM stand for in the title GTM Engineer?</prompt>
+    <answer correct="false">Global Task Manager</answer>
+    <answer correct="true">Go-to-Market</answer>
+    <answer correct="false">Graph Training Model</answer>
+    <answer correct="false">Guarded Test Mode</answer>
+    <explanation lang="en">Go-to-Market is how a company brings a product to customers: marketing, sales and the processes around them.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_002" level="1">
+    <prompt lang="en">A GTM Engineer combines engineering with which areas?</prompt>
+    <answer correct="true">Marketing and sales</answer>
+    <answer correct="false">Physics and chemistry</answer>
+    <answer correct="false">Hardware repair</answer>
+    <answer correct="false">Accounting and taxes</answer>
+    <explanation lang="en">GTM Engineers write code and automations for marketing and sales, for example to find leads and run outreach.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_003" level="1">
+    <prompt lang="en">What is the main goal of a GTM engineer's work?</prompt>
+    <answer correct="false">Building the product's backend features</answer>
+    <answer correct="false">Designing the company's logo and brand</answer>
+    <answer correct="true">Building systems that create pipeline</answer>
+    <answer correct="false">Running the company's payroll and HR</answer>
+    <explanation lang="en">GTM engineers build automations, data flows and tools that grow pipeline and revenue without adding headcount at the same pace.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_004" level="1">
+    <prompt lang="en">Which tool stack is most typical in a GTM engineer's daily work?</prompt>
+    <answer correct="false">Photoshop, Figma and Premiere Pro</answer>
+    <answer correct="false">Unity, Blender and Maya</answer>
+    <answer correct="false">QuickBooks, Excel and SAP</answer>
+    <answer correct="true">A CRM, Clay, a sequencer and SQL</answer>
+    <explanation lang="en">GTM engineers work in the CRM, enrichment tools like Clay, sequencers and the data warehouse, joined by APIs and scripts.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_005" level="2">
+    <prompt lang="en">Which company says its founders coined the job title "GTM Engineer" in 2023?</prompt>
+    <answer correct="true">Clay</answer>
+    <answer correct="false">Salesforce</answer>
+    <answer correct="false">HubSpot</answer>
+    <answer correct="false">Zapier</answer>
+    <explanation lang="en">Clay, a data enrichment and GTM automation platform, says it created the title for an internal role in 2023.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_006" level="2">
+    <prompt lang="en">Compared with a classic RevOps role, what does a GTM engineer focus on most?</prompt>
+    <answer correct="false">Running the weekly forecast meeting</answer>
+    <answer correct="false">Owning the product roadmap and pricing</answer>
+    <answer correct="false">Closing large deals with customers</answer>
+    <answer correct="true">Building automated workflows with code</answer>
+    <explanation lang="en">RevOps owns the revenue process, systems and reporting; GTM engineers mostly build new automated systems with code, APIs and AI.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_007" level="2">
+    <prompt lang="en">What does a sales engineer (pre-sales) mainly do?</prompt>
+    <answer correct="false">Builds lead enrichment pipelines</answer>
+    <answer correct="true">Runs technical demos and POCs for buyers</answer>
+    <answer correct="false">Sets up SPF and DKIM DNS records</answer>
+    <answer correct="false">Writes SQL reports and dashboards for RevOps</answer>
+    <explanation lang="en">Sales engineers support deals: they show the product, answer technical questions and run proofs of concept with prospects.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_008" level="2">
+    <prompt lang="en">Which task is classic sales operations work?</prompt>
+    <answer correct="true">Designing sales territories and quotas</answer>
+    <answer correct="false">Running live product demos for new prospects</answer>
+    <answer correct="false">Writing ad copy for a launch</answer>
+    <answer correct="false">Training the product's ML model</answer>
+    <explanation lang="en">Sales ops traditionally owns territories, quotas, compensation and CRM administration for the sales team.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_009" level="2">
+    <prompt lang="en">SDRs spend hours copying prospect data into the CRM by hand. What would a GTM engineer likely do?</prompt>
+    <answer correct="false">Hire more SDRs to share the copying</answer>
+    <answer correct="false">Ask SDRs to stop logging prospects</answer>
+    <answer correct="true">Automate enrichment into the CRM</answer>
+    <answer correct="false">Buy a higher CRM license tier</answer>
+    <explanation lang="en">Automating enrichment and writing results straight to the CRM frees reps to sell and keeps the data consistent.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_010" level="3">
+    <prompt lang="en">Which measure best shows the business impact of a GTM engineer's work?</prompt>
+    <answer correct="true">Qualified pipeline the systems create</answer>
+    <answer correct="false">Number of workflows built</answer>
+    <answer correct="false">Rows enriched per month</answer>
+    <answer correct="false">Lines of code the team ships every week</answer>
+    <explanation lang="en">Workflows, rows and code are activity. The business cares about outcomes such as qualified pipeline and revenue.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_011" level="3">
+    <prompt lang="en">In a "human on the loop" AI outbound setup, what do people mainly do?</prompt>
+    <answer correct="false">Approve each single email before it is sent</answer>
+    <answer correct="false">Write every email by hand</answer>
+    <answer correct="true">Watch results and step in on exceptions</answer>
+    <answer correct="false">Switch the AI off after one week</answer>
+    <explanation lang="en">"On the loop" means the system runs on its own while people monitor it and step in; approving each email is "in the loop".</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_012" level="4">
+    <prompt lang="en">What does treating GTM automation "like a product" mean in practice?</prompt>
+    <answer correct="false">Charging reps for each workflow they use</answer>
+    <answer correct="true">Version control, tests and monitoring</answer>
+    <answer correct="false">Shipping changes fast without any review</answer>
+    <answer correct="false">Letting each rep build private automations</answer>
+    <explanation lang="en">Workflows touch revenue and customers, so they get version control, tests, monitoring and owners, like production code.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_013" level="4">
+    <prompt lang="en">What is the biggest hidden cost of many custom-built GTM automations?</prompt>
+    <answer correct="false">The cloud bill for running scripts</answer>
+    <answer correct="false">Licenses for the code editor</answer>
+    <answer correct="false">Training reps to read JSON</answer>
+    <answer correct="true">Upkeep as APIs and fields change</answer>
+    <explanation lang="en">Vendors change APIs, admins rename fields and processes shift, so homegrown workflows need ongoing maintenance and an owner.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_014" level="1">
+    <prompt lang="en">In sales, what is the pipeline?</prompt>
+    <answer correct="false">A list of all past customers</answer>
+    <answer correct="true">The open deals at each sales stage</answer>
+    <answer correct="false">The yearly marketing budget</answer>
+    <answer correct="false">A cable between two data centers</answer>
+    <explanation lang="en">The pipeline is the set of open opportunities, grouped by stage, that could turn into revenue.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_015" level="1">
+    <prompt lang="en">What does CAC stand for?</prompt>
+    <answer correct="false">Customer Account Credit</answer>
+    <answer correct="false">Campaign Activity Count</answer>
+    <answer correct="true">Customer Acquisition Cost</answer>
+    <answer correct="false">Cost After Conversion</answer>
+    <explanation lang="en">CAC is what it costs, on average, to win one new customer, mostly sales and marketing spend.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_016" level="1">
+    <prompt lang="en">What is the conversion rate between two funnel stages?</prompt>
+    <answer correct="true">Share of records reaching the next stage</answer>
+    <answer correct="false">The total number of leads this month</answer>
+    <answer correct="false">The money spent on each marketing channel</answer>
+    <answer correct="false">The time a deal spends in one stage</answer>
+    <explanation lang="en">For example, if 200 MQLs led to 50 SQLs, the MQL-to-SQL conversion rate is 25%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_017" level="2">
+    <prompt lang="en">What does customer lifetime value (LTV) estimate?</prompt>
+    <answer correct="false">The cost to win one new customer</answer>
+    <answer correct="false">Revenue from the first invoice only</answer>
+    <answer correct="false">How long the company will exist</answer>
+    <answer correct="true">Gross profit from a customer over time</answer>
+    <explanation lang="en">LTV estimates the total gross profit a customer brings over the whole relationship, so it can be compared with CAC.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_018" level="2">
+    <prompt lang="en">This quarter a rep won 8 deals and lost 24. What is the win rate?</prompt>
+    <answer correct="false">33%</answer>
+    <answer correct="true">25%</answer>
+    <answer correct="false">8%</answer>
+    <answer correct="false">75%</answer>
+    <explanation lang="en">Win rate = won / (won + lost) = 8 / 32 = 25%. Dividing 8 by 24 leaves the won deals out of the total.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_019" level="2">
+    <prompt lang="en">Sales and marketing spent $300,000 last quarter and won 60 new customers. What is the CAC?</prompt>
+    <answer correct="true">$5,000</answer>
+    <answer correct="false">$500</answer>
+    <answer correct="false">$50,000</answer>
+    <answer correct="false">$18,000</answer>
+    <explanation lang="en">CAC = sales and marketing spend / new customers = 300,000 / 60 = $5,000 per customer.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_020" level="2">
+    <prompt lang="en">A popular SaaS rule of thumb (David Skok) says a healthy LTV to CAC ratio is about what?</prompt>
+    <answer correct="false">1 to 1</answer>
+    <answer correct="false">1 to 3</answer>
+    <answer correct="true">3 to 1 or more</answer>
+    <answer correct="false">Below 1 to 1</answer>
+    <explanation lang="en">At 3:1 or more, each customer returns well over what it cost to win; near 1:1, growth burns cash.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_021" level="2">
+    <prompt lang="en">What is the usual difference between an MQL and an SQL?</prompt>
+    <answer correct="false">An MQL has already signed a sales contract</answer>
+    <answer correct="true">Sales has vetted an SQL as worth pursuing</answer>
+    <answer correct="false">An SQL comes only from paid ads</answer>
+    <answer correct="false">An MQL is always an existing customer</answer>
+    <explanation lang="en">Marketing flags an MQL from scoring rules; an SQL is a lead that sales has checked and accepted as a real opportunity.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_022" level="3">
+    <prompt lang="en">CAC is $6,000. A customer pays $1,000/month at 75% gross margin. What is the CAC payback period?</prompt>
+    <answer correct="false">6 months</answer>
+    <answer correct="false">4.5 months</answer>
+    <answer correct="false">12 months</answer>
+    <answer correct="true">8 months</answer>
+    <explanation lang="en">Payback = CAC / (monthly revenue × gross margin) = 6,000 / 750 = 8 months. Ignoring margin gives a too-rosy 6.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_023" level="3">
+    <prompt lang="en">ARPA is $500/month, gross margin 80%, monthly churn 2%. What is the simple LTV?</prompt>
+    <answer correct="true">$20,000</answer>
+    <answer correct="false">$25,000</answer>
+    <answer correct="false">$10,000</answer>
+    <answer correct="false">$8,000</answer>
+    <explanation lang="en">LTV = ARPA × gross margin / churn = 500 × 0.8 / 0.02 = $20,000. Leaving out margin gives $25,000.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_024" level="3">
+    <prompt lang="en">Quota is $1M and about 25% of pipeline dollars usually close. How much pipeline is needed?</prompt>
+    <answer correct="false">$1.25M</answer>
+    <answer correct="false">$2.5M</answer>
+    <answer correct="true">$4M</answer>
+    <answer correct="false">$25M</answer>
+    <explanation lang="en">Needed pipeline = quota / win rate = $1M / 0.25 = $4M, which is 4x coverage.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_025" level="3">
+    <prompt lang="en">In the classic SiriusDecisions demand waterfall, which stage order is right?</prompt>
+    <answer correct="false">MQL, Inquiry, SQL, SAL, Won</answer>
+    <answer correct="true">Inquiry, MQL, SAL, SQL, Won</answer>
+    <answer correct="false">Inquiry, SQL, MQL, SAL, Won</answer>
+    <answer correct="false">SAL, MQL, Inquiry, SQL, Won</answer>
+    <explanation lang="en">An inquiry becomes an MQL, sales accepts it (SAL), qualifies it (SQL), and it closes as won business.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_026" level="3">
+    <prompt lang="en">The "bow tie" model (Winning by Design) extends the funnel to cover what?</prompt>
+    <answer correct="false">Only the top of the funnel</answer>
+    <answer correct="false">Ad spend across channels</answer>
+    <answer correct="false">Hiring and onboarding of reps</answer>
+    <answer correct="true">Retention and expansion after the sale</answer>
+    <explanation lang="en">The bow tie adds a second side after the sale: onboarding, adoption, renewal and expansion, where recurring revenue grows.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_027" level="4">
+    <prompt lang="en">Start ARR $10M; expansion $2M; contraction $0.5M; churn $1M. What is net revenue retention (NRR)?</prompt>
+    <answer correct="false">85%</answer>
+    <answer correct="false">125%</answer>
+    <answer correct="true">105%</answer>
+    <answer correct="false">95%</answer>
+    <explanation lang="en">NRR = (10 + 2 − 0.5 − 1) / 10 = 105%. Gross retention excludes expansion, so it is 85% and can never top 100%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_028" level="4">
+    <prompt lang="en">Some reps leave dead deals open instead of marking them closed-lost. What happens to their win rate?</prompt>
+    <answer correct="true">It looks higher than it really is</answer>
+    <answer correct="false">It looks lower than it really is</answer>
+    <answer correct="false">It stays exactly the same</answer>
+    <answer correct="false">It drops to zero until the deals close</answer>
+    <explanation lang="en">Win rate = won / (won + lost). Losses that are never recorded shrink the denominator and also bloat the open pipeline.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_029" level="4">
+    <prompt lang="en">Pipeline coverage is 6x quota, yet the team keeps missing its number. What is the most likely cause?</prompt>
+    <answer correct="false">High coverage itself lowers win rates</answer>
+    <answer correct="false">The CRM rounds deal amounts down</answer>
+    <answer correct="true">Many deals in it are stale or unqualified</answer>
+    <answer correct="false">Reps log their calls and emails too often</answer>
+    <explanation lang="en">Big coverage plus a miss usually means pipeline that isn't real: stale close dates, unqualified deals and inflated amounts.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_030" level="5">
+    <prompt lang="en">This month's MQL-to-SQL rate is SQLs this month / MQLs this month. Why can that mislead?</prompt>
+    <answer correct="false">It ignores leads that came from events</answer>
+    <answer correct="false">It counts each SQL twice in the ratio</answer>
+    <answer correct="false">SQL counts become final only after a year</answer>
+    <answer correct="true">Numerator and denominator are different leads</answer>
+    <explanation lang="en">Many of this month's SQLs came from earlier MQLs. A cohort rate follows the same MQLs over time and avoids the mix.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_031" level="5">
+    <prompt lang="en">Blended CAC looks healthy, but paid ads are losing money. How can blended CAC hide this?</prompt>
+    <answer correct="false">Blended CAC leaves out salaries</answer>
+    <answer correct="true">Cheap organic wins pull the average down</answer>
+    <answer correct="false">Paid ads are never part of CAC</answer>
+    <answer correct="false">It counts only upsell and expansion revenue</answer>
+    <explanation lang="en">Blended CAC spreads all spend over all new customers, so organic wins mask expensive paid ones. Check CAC per channel.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_032" level="1">
+    <prompt lang="en">What is an ideal customer profile (ICP)?</prompt>
+    <answer correct="false">A list of open support tickets</answer>
+    <answer correct="false">A pricing plan for small teams</answer>
+    <answer correct="false">A profile photo for the CRM</answer>
+    <answer correct="true">A description of best-fit companies</answer>
+    <explanation lang="en">The ICP describes the kind of company that gets the most value and brings the most value: industry, size, needs and more.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_033" level="2">
+    <prompt lang="en">How does a buyer persona differ from an ICP?</prompt>
+    <answer correct="true">A persona is a person; an ICP is a company</answer>
+    <answer correct="false">They are two names for the same thing</answer>
+    <answer correct="false">A persona is used only in B2C sales</answer>
+    <answer correct="false">An ICP describes one specific contact person</answer>
+    <explanation lang="en">The ICP picks the right companies; personas describe the people inside them, such as their role, goals and pains.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_034" level="2">
+    <prompt lang="en">Which of these is firmographic data?</prompt>
+    <answer correct="false">A contact's job title and seniority</answer>
+    <answer correct="false">Pages a visitor viewed on your site</answer>
+    <answer correct="true">Industry, headcount and revenue</answer>
+    <answer correct="false">Software tools a company runs</answer>
+    <explanation lang="en">Firmographics describe the company itself. Titles are contact data, page views are behavior, and tools are technographics.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_035" level="2">
+    <prompt lang="en">What is account-based marketing (ABM)?</prompt>
+    <answer correct="false">Sending the same email to every lead</answer>
+    <answer correct="true">Treating chosen accounts as markets of one</answer>
+    <answer correct="false">Billing customers by account size</answer>
+    <answer correct="false">Marketing only to existing paying customers</answer>
+    <explanation lang="en">ABM flips the funnel: pick the accounts first, then aim tailored marketing and sales effort at the people in them.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_036" level="2">
+    <prompt lang="en">Why do ABM programs engage several people at each target account?</prompt>
+    <answer correct="false">Email tools require at least three contacts</answer>
+    <answer correct="true">B2B purchases are decided by a group</answer>
+    <answer correct="false">One contact per account breaks the CRM</answer>
+    <answer correct="false">It makes the account list look bigger</answer>
+    <explanation lang="en">B2B deals usually need a buying group: users, a budget owner, IT, security and others. Reaching only one person is risky.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_037" level="3">
+    <prompt lang="en">What is the best starting data for a first ICP?</prompt>
+    <answer correct="false">The largest companies in your market</answer>
+    <answer correct="false">Leads who opened the most emails</answer>
+    <answer correct="false">Logos on competitors' websites</answer>
+    <answer correct="true">Your best closed-won, retained customers</answer>
+    <explanation lang="en">Customers who closed fast, stayed and grew show who truly gets value. Big logos or email opens don't.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_038" level="3">
+    <prompt lang="en">ABM is often split into one-to-one, one-to-few and one-to-many. What is one-to-many ABM?</prompt>
+    <answer correct="true">Light personalization across many accounts</answer>
+    <answer correct="false">Custom plans for a handful of key accounts</answer>
+    <answer correct="false">A single campaign for one large account</answer>
+    <answer correct="false">Mass email to every lead in the database</answer>
+    <explanation lang="en">One-to-many (programmatic) ABM uses tech to tailor at scale for hundreds of accounts; one-to-one is fully custom per account.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_039" level="3">
+    <prompt lang="en">Which metric fits an ABM program best?</prompt>
+    <answer correct="false">Total number of leads from all sources</answer>
+    <answer correct="false">Website visits from every country</answer>
+    <answer correct="true">Engagement and pipeline in target accounts</answer>
+    <answer correct="false">Average cost per lead across every channel</answer>
+    <explanation lang="en">ABM aims at a fixed list of accounts, so success is measured inside that list: account engagement, pipeline and wins.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_040" level="4">
+    <prompt lang="en">Why should the size of a one-to-one ABM account list follow sales capacity?</prompt>
+    <answer correct="false">CRM licenses are priced per account</answer>
+    <answer correct="false">Short lists hurt email deliverability</answer>
+    <answer correct="false">Bigger lists always lower the CAC</answer>
+    <answer correct="true">Each account needs real time from people</answer>
+    <explanation lang="en">One-to-one ABM means custom research, content and outreach per account. A list larger than the team can serve becomes spam.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_041" level="5">
+    <prompt lang="en">An ICP model ranks accounts by how similar they are to current customers. What bias can this create?</prompt>
+    <answer correct="false">It favors accounts with the most recent data</answer>
+    <answer correct="true">It locks you into segments you already win</answer>
+    <answer correct="false">It ranks small firms above large ones</answer>
+    <answer correct="false">It ignores firmographic data entirely</answer>
+    <explanation lang="en">Lookalike models learn from past wins, so they repeat past targeting and can miss new segments that would also fit.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_042" level="1">
+    <prompt lang="en">What is data enrichment in GTM?</prompt>
+    <answer correct="true">Adding missing details from other sources</answer>
+    <answer correct="false">Deleting old records from the CRM</answer>
+    <answer correct="false">Encrypting customer data at rest</answer>
+    <answer correct="false">Moving records to a faster, bigger database</answer>
+    <explanation lang="en">Enrichment fills in fields such as job title, company size or industry from data providers, websites and other sources.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_043" level="2">
+    <prompt lang="en">What does waterfall enrichment do?</prompt>
+    <answer correct="false">Asks every provider and averages the results</answer>
+    <answer correct="false">Enriches data only once a year</answer>
+    <answer correct="true">Tries providers in order until one finds it</answer>
+    <answer correct="false">Sends data from the CRM to a warehouse</answer>
+    <explanation lang="en">A waterfall queries one source, then the next only if needed, which raises coverage and avoids paying for duplicate lookups.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_044" level="2">
+    <prompt lang="en">Which of these is first-party intent data?</prompt>
+    <answer correct="false">Topic surges across publisher sites</answer>
+    <answer correct="false">Job posts from public career boards</answer>
+    <answer correct="false">Ad clicks seen by a data broker</answer>
+    <answer correct="true">Visits to your own pricing page</answer>
+    <explanation lang="en">First-party data comes from your own channels, such as your site and product. Publisher or broker data is third-party.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_045" level="2">
+    <prompt lang="en">A champion at a past customer just joined a new company. What is the classic play?</prompt>
+    <answer correct="true">Reach out at the new company</answer>
+    <answer correct="false">Remove the contact from the CRM</answer>
+    <answer correct="false">Wait a year before any contact</answer>
+    <answer correct="false">Tell their old employer about it</answer>
+    <explanation lang="en">Job changes are a strong signal: a former user already knows the product's value and may bring it to the new company.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_046" level="2">
+    <prompt lang="en">Why must old CRM records be re-enriched from time to time?</prompt>
+    <answer correct="false">CRMs delete fields after a year</answer>
+    <answer correct="true">People change jobs, so contact data decays</answer>
+    <answer correct="false">Enrichment providers require it by law</answer>
+    <answer correct="false">Search engines rank fresh records higher</answer>
+    <explanation lang="en">B2B contact data goes stale as people change roles and companies, so emails bounce and titles go out of date.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_047" level="3">
+    <prompt lang="en">What does third-party intent data such as Bombora's Company Surge flag?</prompt>
+    <answer correct="false">Visits to your own website from one company</answer>
+    <answer correct="false">Companies that just raised funding</answer>
+    <answer correct="true">Topic research above a company's baseline</answer>
+    <answer correct="false">Contacts who replied to your emails</answer>
+    <explanation lang="en">It compares a company's content consumption on a topic across a publisher co-op with its own normal level and flags spikes.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_048" level="3">
+    <prompt lang="en">Why is identifying companies from website visitors' IP addresses less reliable today?</prompt>
+    <answer correct="false">Browsers block all IP addresses</answer>
+    <answer correct="false">IP data is illegal to collect anywhere</answer>
+    <answer correct="false">Companies now buy unique IPs per visit</answer>
+    <answer correct="true">Remote work and VPNs hide office networks</answer>
+    <explanation lang="en">Reverse IP lookup maps an IP to a company network. Home connections, mobile and VPNs often reveal an ISP instead.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_049" level="3">
+    <prompt lang="en">An email verifier marks an address as "catch-all". What does that mean?</prompt>
+    <answer correct="true">Domain takes any address; validity unknown</answer>
+    <answer correct="false">The address is a confirmed, working mailbox</answer>
+    <answer correct="false">The address belongs to a spam trap</answer>
+    <answer correct="false">The mailbox is full and rejects mail</answer>
+    <explanation lang="en">Catch-all servers accept mail for every address during the SMTP check, so the verifier cannot tell if this one exists.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_050" level="3">
+    <prompt lang="en">Paid enrichment of a 100,000-row list is costly. What is the most sensible way to cut the cost?</prompt>
+    <answer correct="false">Enrich every row with every provider</answer>
+    <answer correct="true">Filter to ICP fits before paid enrichment</answer>
+    <answer correct="false">Pick the cheapest provider for all fields</answer>
+    <answer correct="false">Enrich only rows that have no email</answer>
+    <explanation lang="en">Cheap filters such as industry, size or country first remove rows you would never contact, so paid lookups go to real targets.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_051" level="3">
+    <prompt lang="en">Why enrich inbound leads in real time, right when a form is submitted?</prompt>
+    <answer correct="false">Because providers charge less at night</answer>
+    <answer correct="false">To avoid storing the lead in the CRM</answer>
+    <answer correct="true">So scoring and routing can use it at once</answer>
+    <answer correct="false">So the form can ask for more fields</answer>
+    <explanation lang="en">Instant enrichment lets the router pick the right rep and score in seconds, and lets forms ask for less.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_052" level="4">
+    <prompt lang="en">An LLM research agent fills a "uses Kubernetes?" column for 5,000 firms. How can you trust it?</prompt>
+    <answer correct="false">Trust it, since LLMs read websites well</answer>
+    <answer correct="false">Run it twice and keep the longer answer</answer>
+    <answer correct="false">Ask the agent to rate its own confidence</answer>
+    <answer correct="true">Require sources and spot-check a sample</answer>
+    <explanation lang="en">Agents can guess. Asking for a cited URL and checking a random sample against the sources shows the real error rate.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_053" level="5">
+    <prompt lang="en">Two providers disagree on a company's headcount. What is a sound rule for which value to keep?</prompt>
+    <answer correct="false">Always keep the larger number</answer>
+    <answer correct="false">Average the two values</answer>
+    <answer correct="true">Rank sources per field and store the source</answer>
+    <answer correct="false">Keep whichever value arrived last</answer>
+    <explanation lang="en">A per-field source priority, based on measured accuracy, plus source and updated-at fields makes merges predictable and auditable.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_054" level="1">
+    <prompt lang="en">What is a CRM system used for?</prompt>
+    <answer correct="false">Compiling code for mobile apps</answer>
+    <answer correct="true">Tracking customers, contacts and deals</answer>
+    <answer correct="false">Hosting the company website</answer>
+    <answer correct="false">Managing the servers in a company data center</answer>
+    <explanation lang="en">A CRM (customer relationship management) system is the shared record of accounts, people, deals and activities.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_055" level="1">
+    <prompt lang="en">In HubSpot, which object tracks a potential sale moving through stages?</prompt>
+    <answer correct="true">Deal</answer>
+    <answer correct="false">Ticket</answer>
+    <answer correct="false">Contact</answer>
+    <answer correct="false">Company</answer>
+    <explanation lang="en">HubSpot deals move through pipeline stages; Salesforce calls the same idea an Opportunity.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_056" level="1">
+    <prompt lang="en">In Salesforce, which standard object represents a company you sell to?</prompt>
+    <answer correct="false">Lead</answer>
+    <answer correct="false">Campaign</answer>
+    <answer correct="false">Case</answer>
+    <answer correct="true">Account</answer>
+    <explanation lang="en">An Account is an organization. Contacts and opportunities link to it; a Lead is a person not yet qualified.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_057" level="2">
+    <prompt lang="en">When a Salesforce lead is converted, what can be created from it?</prompt>
+    <answer correct="false">A Case and a follow-up Task</answer>
+    <answer correct="true">Account, Contact and, optionally, Opportunity</answer>
+    <answer correct="false">A Campaign and its Campaign Members</answer>
+    <answer correct="false">A Quote and a signed Contract</answer>
+    <explanation lang="en">Conversion creates or matches an Account and a Contact, and can create an Opportunity in the same step.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_058" level="2">
+    <prompt lang="en">In Salesforce, what is the key difference between a Lead and a Contact?</prompt>
+    <answer correct="false">A Lead always has an open opportunity</answer>
+    <answer correct="false">Contacts can't have an email address</answer>
+    <answer correct="true">Contacts link to an Account; Leads don't</answer>
+    <answer correct="false">Only sales reps are allowed to create Leads</answer>
+    <explanation lang="en">A Lead is a standalone record for an unqualified person. On conversion it becomes a Contact under an Account.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_059" level="2">
+    <prompt lang="en">In HubSpot's default lifecycle stages, which stage comes right after Marketing Qualified Lead?</prompt>
+    <answer correct="true">Sales Qualified Lead</answer>
+    <answer correct="false">Opportunity</answer>
+    <answer correct="false">Marketing Accepted Lead</answer>
+    <answer correct="false">Product Qualified Lead</answer>
+    <explanation lang="en">The default order is Subscriber, Lead, MQL, SQL, Opportunity, Customer, Evangelist, plus Other.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_060" level="2">
+    <prompt lang="en">By default, how does HubSpot deduplicate contacts?</prompt>
+    <answer correct="false">By first and last name</answer>
+    <answer correct="false">By phone number</answer>
+    <answer correct="false">By company name</answer>
+    <answer correct="true">By email address</answer>
+    <explanation lang="en">HubSpot matches contacts on the Email property (and on Record ID in imports); companies are matched on their domain.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_061" level="3">
+    <prompt lang="en">In Salesforce, how do you link several contacts to one opportunity, each with a role?</prompt>
+    <answer correct="false">Campaign Members</answer>
+    <answer correct="true">Opportunity Contact Roles</answer>
+    <answer correct="false">Account Contact Relationships</answer>
+    <answer correct="false">Lead Queues</answer>
+    <explanation lang="en">Opportunity Contact Roles record who is involved in a deal (decision maker, influencer and so on), which also helps attribution.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_062" level="3">
+    <prompt lang="en">What happens to a Salesforce Lead record after it is converted?</prompt>
+    <answer correct="false">It is deleted at once</answer>
+    <answer correct="false">It turns into the Account record</answer>
+    <answer correct="true">It stays, locked from normal view and edit</answer>
+    <answer correct="false">It is reopened as a brand-new Lead each month</answer>
+    <explanation lang="en">Converted leads are kept for history but hidden and read-only unless a user has the View and Edit Converted Leads permission.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_063" level="4">
+    <prompt lang="en">Companies created through HubSpot's API are not deduplicated by domain. What should a sync do?</prompt>
+    <answer correct="true">Look up by domain, then update or create</answer>
+    <answer correct="false">Create a new company on every run</answer>
+    <answer correct="false">Merge all companies once a year</answer>
+    <answer correct="false">Use the company name as the only match key</answer>
+    <explanation lang="en">HubSpot dedupes companies by domain, but not ones created through the API, so the integration must look up before it writes.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_064" level="3">
+    <prompt lang="en">Which Salesforce object records that a lead or contact is part of a campaign?</prompt>
+    <answer correct="false">Campaign Influence</answer>
+    <answer correct="false">OpportunityLineItem</answer>
+    <answer correct="false">AccountContactRelation</answer>
+    <answer correct="true">CampaignMember</answer>
+    <explanation lang="en">CampaignMember links a lead or contact to a Campaign and stores a status such as Sent or Responded.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_065" level="4">
+    <prompt lang="en">Which Salesforce object shows how an opportunity's stage, amount and close date changed over time?</prompt>
+    <answer correct="false">OpportunityLineItem</answer>
+    <answer correct="false">OpportunityContactRole</answer>
+    <answer correct="true">OpportunityHistory</answer>
+    <answer correct="false">CampaignMember</answer>
+    <explanation lang="en">Salesforce writes an OpportunityHistory row whenever Stage, Amount, Probability or Close Date changes; it is read-only.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_066" level="5">
+    <prompt lang="en">A workflow tries to move a HubSpot contact from Customer back to Lead, and nothing changes. Why?</prompt>
+    <answer correct="true">Auto updates only move the stage forward</answer>
+    <answer correct="false">Workflows can't edit any contact property</answer>
+    <answer correct="false">Lead isn't a default lifecycle stage</answer>
+    <answer correct="false">Customers are locked by the billing system</answer>
+    <explanation lang="en">Automatic lifecycle updates only go forward. To move back, the value must first be cleared, manually or by a workflow.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_067" level="4">
+    <prompt lang="en">In Salesforce, each opportunity stage value is mapped to what by default?</prompt>
+    <answer correct="false">A sales territory and a quota</answer>
+    <answer correct="true">A forecast category and a probability</answer>
+    <answer correct="false">A campaign and a lead source</answer>
+    <answer correct="false">An approval process and a record queue</answer>
+    <explanation lang="en">Each stage carries a default probability and a forecast category such as Pipeline, Best Case or Commit, which drive forecasts.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_068" level="4">
+    <prompt lang="en">A nightly job loads warehouse accounts into Salesforce. How do you avoid duplicates on reruns?</prompt>
+    <answer correct="false">Delete all accounts before each run</answer>
+    <answer correct="false">Insert records and fix duplicates later</answer>
+    <answer correct="false">Match on the Account Name field only</answer>
+    <answer correct="true">Upsert on an External ID field</answer>
+    <explanation lang="en">Upsert with an External ID updates the record that has that ID or creates it if missing, so reruns are idempotent.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_069" level="5">
+    <prompt lang="en">Why do some B2B teams skip Salesforce Leads and create Contacts under Accounts right away?</prompt>
+    <answer correct="false">Leads cost extra license fees</answer>
+    <answer correct="true">To tie each person to an account from day one</answer>
+    <answer correct="false">Contacts can't be scored or routed</answer>
+    <answer correct="false">Leads can't hold an email address</answer>
+    <explanation lang="en">Leads float without an account, which breaks ABM views and routing. A contacts-first model links people to accounts at once.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_070" level="5">
+    <prompt lang="en">A consultant works with two of your client accounts. Which Salesforce feature models this cleanly?</prompt>
+    <answer correct="false">Person Accounts</answer>
+    <answer correct="false">Account Teams</answer>
+    <answer correct="true">Contacts to Multiple Accounts</answer>
+    <answer correct="false">Opportunity Splits</answer>
+    <explanation lang="en">Contacts to Multiple Accounts adds indirect account relationships, so one Contact can link to several Accounts without duplicates.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_071" level="1">
+    <prompt lang="en">What do GTM teams mainly use Clay for?</prompt>
+    <answer correct="true">Building and enriching prospect lists</answer>
+    <answer correct="false">Hosting recorded video calls with buyers</answer>
+    <answer correct="false">Sending invoices to customers</answer>
+    <answer correct="false">Designing landing pages</answer>
+    <explanation lang="en">Clay pulls data from many providers into tables, adds AI research and pushes results to CRMs and sequencers.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_072" level="1">
+    <prompt lang="en">What is an API?</prompt>
+    <answer correct="false">A type of database index</answer>
+    <answer correct="false">A design file that describes a web page</answer>
+    <answer correct="true">A defined way for programs to talk</answer>
+    <answer correct="false">A virus scanner for servers</answer>
+    <explanation lang="en">An API (application programming interface) lets one system request data or actions from another in an agreed format.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_073" level="1">
+    <prompt lang="en">What is a webhook?</prompt>
+    <answer correct="false">A plugin that blocks spam email</answer>
+    <answer correct="false">A scheduled export of records to a CSV file</answer>
+    <answer correct="false">A login page for an online tool</answer>
+    <answer correct="true">A call a system sends when an event happens</answer>
+    <explanation lang="en">With a webhook, the source system pushes an HTTP request to your URL as soon as something happens, such as a form fill.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_074" level="2">
+    <prompt lang="en">An API call returns HTTP status 429. What does it mean?</prompt>
+    <answer correct="false">The resource was not found</answer>
+    <answer correct="false">The server crashed</answer>
+    <answer correct="true">Too many requests: you are rate limited</answer>
+    <answer correct="false">The request body is not valid JSON at all</answer>
+    <explanation lang="en">429 Too Many Requests means you hit a rate limit. Wait, often as a Retry-After header says, then try again.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_075" level="2">
+    <prompt lang="en">Why is a webhook often better than polling an API every minute?</prompt>
+    <answer correct="false">Webhooks never fail or retry</answer>
+    <answer correct="true">Events arrive instantly, no wasted calls</answer>
+    <answer correct="false">Polling is not allowed by REST</answer>
+    <answer correct="false">Webhooks don't need any receiving endpoint</answer>
+    <explanation lang="en">Polling asks again and again even when nothing changed, using up rate limits; a webhook sends data only when an event occurs.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_076" level="2">
+    <prompt lang="en">Where should API keys used by GTM workflows be kept?</prompt>
+    <answer correct="true">In a secrets manager or credential store</answer>
+    <answer correct="false">In a shared spreadsheet the whole team uses</answer>
+    <answer correct="false">Hard-coded in the workflow's code</answer>
+    <answer correct="false">In the CRM's notes field</answer>
+    <explanation lang="en">Secrets stores encrypt keys, control access and allow rotation. Keys in sheets, notes or code leak easily.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_077" level="2">
+    <prompt lang="en">What is one key reason teams pick n8n over Zapier?</prompt>
+    <answer correct="false">It ships with free enrichment data</answer>
+    <answer correct="false">It is built into Salesforce</answer>
+    <answer correct="false">It runs only inside a web browser</answer>
+    <answer correct="true">It can be self-hosted</answer>
+    <explanation lang="en">n8n is fair-code (Sustainable Use License) and can run on your own servers, which helps with data control and cost.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_078" level="3">
+    <prompt lang="en">In Zapier, what is counted as a task for billing?</prompt>
+    <answer correct="false">Each time the trigger checks for new data</answer>
+    <answer correct="true">Each action step that runs successfully</answer>
+    <answer correct="false">Each filter step that stops a Zap run</answer>
+    <answer correct="false">Each Zap that is switched on in the account</answer>
+    <explanation lang="en">Zapier counts a task each time an action step succeeds. Triggers, filters and some built-in steps don't count.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_079" level="3">
+    <prompt lang="en">A sync keeps hitting 429 errors from a CRM API. What is the best way to handle them?</prompt>
+    <answer correct="false">Retry right away in a tight loop</answer>
+    <answer correct="false">Switch to a new API key each time</answer>
+    <answer correct="false">Drop the failed records and move on</answer>
+    <answer correct="true">Back off exponentially, with jitter</answer>
+    <explanation lang="en">Waiting longer after each failure, with random jitter, lets the limit reset and keeps many workers from retrying in sync.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_080" level="3">
+    <prompt lang="en">Why should a webhook receiver verify the request's signature?</prompt>
+    <answer correct="true">To prove the sender really sent it</answer>
+    <answer correct="false">To compress the payload so it loads faster</answer>
+    <answer correct="false">To speed up JSON parsing</answer>
+    <answer correct="false">To translate the event to English</answer>
+    <explanation lang="en">Senders sign the body with a shared secret (often HMAC). Checking it blocks forged or tampered calls to your public URL.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_081" level="3">
+    <prompt lang="en">Both the CRM and a support tool can edit a contact's phone. What prevents sync conflicts?</prompt>
+    <answer correct="false">Let each system overwrite the other freely</answer>
+    <answer correct="false">Sync the field only once a year</answer>
+    <answer correct="true">Pick one system of record for that field</answer>
+    <answer correct="false">Store the phone number in both as text</answer>
+    <explanation lang="en">When one system owns each field, the sync knows which way data flows and stops two tools from undoing each other.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_082" level="3">
+    <prompt lang="en">What does reverse ETL do?</prompt>
+    <answer correct="false">Loads raw app data into the warehouse</answer>
+    <answer correct="true">Pushes warehouse data into tools like a CRM</answer>
+    <answer correct="false">Deletes old rows from the data warehouse</answer>
+    <answer correct="false">Converts SQL queries into Python code</answer>
+    <explanation lang="en">Classic ETL brings data into the warehouse; reverse ETL sends modeled data, like scores, back out to CRM and sales tools.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_083" level="4">
+    <prompt lang="en">A CRM may deliver the same webhook event more than once. What should the receiver do?</prompt>
+    <answer correct="false">Reject every event that has no retry</answer>
+    <answer correct="false">Ask the CRM to stop sending duplicates</answer>
+    <answer correct="true">Process idempotently, deduping by event ID</answer>
+    <answer correct="false">Process each delivery as a new event</answer>
+    <explanation lang="en">Most webhooks are at-least-once. Storing processed event IDs and making writes idempotent keeps retries from creating doubles.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_084" level="4">
+    <prompt lang="en">A webhook handler enriches each lead before replying, so the sender times out and retries. Best fix?</prompt>
+    <answer correct="true">Reply 2xx at once and process from a queue</answer>
+    <answer correct="false">Ask the sender to raise its timeout setting</answer>
+    <answer correct="false">Enrich fewer fields for each lead</answer>
+    <answer correct="false">Return an error so it stops retrying</answer>
+    <explanation lang="en">Acknowledge fast, then do slow work asynchronously. Senders retry when they don't get a quick 2xx, which causes duplicates.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_085" level="4">
+    <prompt lang="en">You need to load two million records into Salesforce. Which API fits best?</prompt>
+    <answer correct="false">REST API, one record per call</answer>
+    <answer correct="false">Streaming API</answer>
+    <answer correct="false">Metadata API</answer>
+    <answer correct="true">Bulk API 2.0</answer>
+    <explanation lang="en">Bulk API 2.0 processes large data sets asynchronously in batches and uses far fewer API calls than record-by-record REST.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_086" level="4">
+    <prompt lang="en">Some sync events still fail after every retry. What is the best practice?</prompt>
+    <answer correct="false">Retry them forever until they pass</answer>
+    <answer correct="true">Park them in a dead-letter queue and alert</answer>
+    <answer correct="false">Delete them so the queue stays clean</answer>
+    <answer correct="false">Skip logging them so dashboards stay green</answer>
+    <explanation lang="en">A dead-letter queue keeps failed events for review and replay, and an alert makes sure someone looks at them.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_087" level="5">
+    <prompt lang="en">A two-way CRM-sequencer sync updates the same records back and forth endlessly. Common fix?</prompt>
+    <answer correct="false">Run the sync only on weekends</answer>
+    <answer correct="false">Turn off field history tracking</answer>
+    <answer correct="false">Add a longer delay between each sync cycle</answer>
+    <answer correct="true">Ignore changes made by the sync's own user</answer>
+    <explanation lang="en">Each write triggers a change event on the other side. Skipping changes made by the integration user, or unchanged values, breaks the loop.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_088" level="5">
+    <prompt lang="en">Why is cursor pagination safer than offset pagination when records change during an export?</prompt>
+    <answer correct="true">Rows added mid-export don't shift the pages</answer>
+    <answer correct="false">Cursors make each page return more rows</answer>
+    <answer correct="false">Offsets are not allowed in REST APIs</answer>
+    <answer correct="false">Cursor pages are always cached by the CDN</answer>
+    <explanation lang="en">With offsets, a row added or removed earlier shifts later pages, so rows get skipped or repeated. A cursor resumes after the last item.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_089" level="5">
+    <prompt lang="en">An incremental sync reads rows with modified_at &gt; last_run, but some updates are missed. Why?</prompt>
+    <answer correct="false">The CRM stores timestamps in UTC</answer>
+    <answer correct="false">Too many columns are in each row</answer>
+    <answer correct="true">Late commits get timestamps before last_run</answer>
+    <answer correct="false">The sync job runs more than once every hour</answer>
+    <explanation lang="en">A row can commit after the run with an earlier timestamp. Re-reading a small overlap window and deduping catches it.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_090" level="5">
+    <prompt lang="en">Webhook events can arrive out of order. How do you avoid overwriting new data with old data?</prompt>
+    <answer correct="false">Process events in the order they arrive</answer>
+    <answer correct="true">Compare version or timestamp before writing</answer>
+    <answer correct="false">Sleep a few seconds before each write</answer>
+    <answer correct="false">Ask the sender to guarantee ordered delivery</answer>
+    <explanation lang="en">Store the source's version or updated-at with each record and skip any event older than what you already have.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_091" level="1">
+    <prompt lang="en">In a CRM, what is a duplicate record?</prompt>
+    <answer correct="false">A record with an empty email field</answer>
+    <answer correct="false">A backup copy kept for disaster recovery</answer>
+    <answer correct="true">Two records for the same person or company</answer>
+    <answer correct="false">A record edited by two users on the same day</answer>
+    <explanation lang="en">Duplicates split history between records, so reps see half the story and may contact the same person twice.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_092" level="1">
+    <prompt lang="en">Why do duplicate records hurt sales teams?</prompt>
+    <answer correct="true">Two reps may contact the same buyer</answer>
+    <answer correct="false">They make the CRM load pages faster</answer>
+    <answer correct="false">They raise the win rate by mistake</answer>
+    <answer correct="false">They stop emails from being sent</answer>
+    <explanation lang="en">Duplicates cause double outreach, ownership fights and wrong reports, and they erode trust in the CRM.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_093" level="2">
+    <prompt lang="en">Before matching contacts by email, how should the email values be normalized?</prompt>
+    <answer correct="false">Remove the @ sign and domain</answer>
+    <answer correct="false">Convert them all to uppercase</answer>
+    <answer correct="false">Replace every dot with a dash</answer>
+    <answer correct="true">Trim and lowercase them</answer>
+    <explanation lang="en">Stray spaces and mixed case make the same address look different; trimming and lowercasing makes exact matching work.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_094" level="2">
+    <prompt lang="en">Why use a picklist for Country instead of a free-text field?</prompt>
+    <answer correct="false">Picklists use less storage space</answer>
+    <answer correct="true">Values stay consistent for routing</answer>
+    <answer correct="false">Free text can't be exported to CSV</answer>
+    <answer correct="false">Picklists hide the field from reps</answer>
+    <explanation lang="en">Free text gives "USA", "U.S." and "United States". Standard values keep territory routing and reports correct.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_095" level="3">
+    <prompt lang="en">Why shouldn't leads be matched to accounts by the domain gmail.com?</prompt>
+    <answer correct="false">Gmail blocks all CRM and sales integrations</answer>
+    <answer correct="false">Gmail domains change every year</answer>
+    <answer correct="true">Many unrelated people share that domain</answer>
+    <answer correct="false">Google owns all of those accounts</answer>
+    <explanation lang="en">Free email domains say nothing about the employer, so matching on them would lump strangers into one account.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_096" level="3">
+    <prompt lang="en">"Acme Inc." and "ACME, Incorporated" are the same company. Which matching method catches this?</prompt>
+    <answer correct="true">Normalize names, then fuzzy-match</answer>
+    <answer correct="false">Exact match on the raw company name</answer>
+    <answer correct="false">Match on the CRM record ID only</answer>
+    <answer correct="false">Match on the created date</answer>
+    <explanation lang="en">Strip case, punctuation and suffixes like Inc. or Ltd, then use a similarity score (e.g. Jaro-Winkler) with a threshold.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_097" level="3">
+    <prompt lang="en">Titles vary: "Head of RevOps", "GTM Ops Lead", "VP Revenue Ops". How do you make them usable?</prompt>
+    <answer correct="false">Delete titles that are not standard</answer>
+    <answer correct="false">Keep them as free text only</answer>
+    <answer correct="false">Use the longest title found in the account</answer>
+    <answer correct="true">Map each to a function and seniority</answer>
+    <explanation lang="en">Normalizing titles into fields like Function = RevOps and Seniority = VP makes personas, scoring and routing reliable.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_098" level="4">
+    <prompt lang="en">When merging duplicate records, what are survivorship rules?</prompt>
+    <answer correct="false">Rules for deleting the older record</answer>
+    <answer correct="true">Rules for which value wins in each field</answer>
+    <answer correct="false">Rules for which users may view merged records</answer>
+    <answer correct="false">Rules for how long backups are kept</answer>
+    <explanation lang="en">Survivorship picks the value that stays in each field, e.g. the newest phone, the CRM's owner and the trusted source's industry.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_099" level="4">
+    <prompt lang="en">In Salesforce duplicate management, a matching rule finds duplicates. What does a duplicate rule do?</prompt>
+    <answer correct="false">Merges every match automatically</answer>
+    <answer correct="false">Deletes the newest record found</answer>
+    <answer correct="true">Decides to allow with an alert or block</answer>
+    <answer correct="false">Sends duplicates to an outside data vendor</answer>
+    <explanation lang="en">Matching rules define what counts as a duplicate; duplicate rules decide what happens when a user saves one: alert, report or block.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_100" level="4">
+    <prompt lang="en">When duplicate Salesforce accounts are merged, what happens to their related records?</prompt>
+    <answer correct="true">They move to the surviving master record</answer>
+    <answer correct="false">They are deleted with the losing record</answer>
+    <answer correct="false">They stay hidden until an admin restores them</answer>
+    <answer correct="false">They are copied, so both versions remain</answer>
+    <explanation lang="en">Salesforce keeps one master record and re-parents related records such as contacts, opportunities and activities to it.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_101" level="1">
+    <prompt lang="en">What is lead scoring?</prompt>
+    <answer correct="false">Grading reps on their call quality</answer>
+    <answer correct="true">Ranking leads by likelihood to buy</answer>
+    <answer correct="false">Counting how many leads came in today</answer>
+    <answer correct="false">Rating ads by their click-through rate</answer>
+    <explanation lang="en">A score combines fit and behavior so sales can focus on the leads most likely to become customers.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_102" level="1">
+    <prompt lang="en">What does round-robin lead routing do?</prompt>
+    <answer correct="false">Sends every lead to the top rep</answer>
+    <answer correct="false">Holds leads until the end of the week</answer>
+    <answer correct="false">Lets reps pick the leads they like</answer>
+    <answer correct="true">Assigns leads to reps in turn</answer>
+    <explanation lang="en">Round-robin cycles through a group of reps so each gets the next lead in order, which spreads work evenly.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_103" level="2">
+    <prompt lang="en">Lead scores often mix fit and engagement. Which of these is an engagement signal?</prompt>
+    <answer correct="false">The company has 500 employees</answer>
+    <answer correct="false">The contact is a VP of Sales</answer>
+    <answer correct="true">The contact attended a product webinar</answer>
+    <answer correct="false">The company is in the fintech industry</answer>
+    <explanation lang="en">Engagement is what the person does, such as webinars, visits or replies. Size, title and industry are fit.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_104" level="2">
+    <prompt lang="en">Which behavior often gets negative points in a B2B lead score?</prompt>
+    <answer correct="true">Repeated visits to the careers page</answer>
+    <answer correct="false">A demo request from a target account</answer>
+    <answer correct="false">Opening the pricing page twice</answer>
+    <answer correct="false">Replying to a sales email</answer>
+    <explanation lang="en">Careers-page visits usually mean a job seeker, not a buyer. Competitors and students are other common negatives.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_105" level="3">
+    <prompt lang="en">Why do many scoring models decay engagement points over time?</prompt>
+    <answer correct="false">To keep the CRM database small</answer>
+    <answer correct="true">Old activity says little about interest now</answer>
+    <answer correct="false">Because reps prefer lower scores</answer>
+    <answer correct="false">To make every lead reach MQL faster</answer>
+    <explanation lang="en">A webinar six months ago means less than a pricing visit today. Decay keeps scores tied to current intent.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_106" level="3">
+    <prompt lang="en">How can you check that a lead scoring model actually works?</prompt>
+    <answer correct="false">Ask reps if they like the scores</answer>
+    <answer correct="false">Check that most leads end up scoring high</answer>
+    <answer correct="false">Confirm the model uses many fields</answer>
+    <answer correct="true">Compare conversion across score bands</answer>
+    <explanation lang="en">A good score shows clearly higher conversion to opportunity and revenue in top bands than in bottom bands.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_107" level="3">
+    <prompt lang="en">A new lead works at a company already owned by a rep. What is the usual routing rule?</prompt>
+    <answer correct="false">Send it to the next rep in the round-robin</answer>
+    <answer correct="false">Hold it until the quarter ends</answer>
+    <answer correct="true">Route it to the account owner</answer>
+    <answer correct="false">Send it to whoever replies first</answer>
+    <explanation lang="en">Account-based routing keeps one owner per account, so the rep who knows the account handles every new person from it.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_108" level="3">
+    <prompt lang="en">HBR's 2011 study "The Short Life of Online Sales Leads" found what about response time?</prompt>
+    <answer correct="true">Under an hour sharply raised qualification</answer>
+    <answer correct="false">Response time had no real effect on results</answer>
+    <answer correct="false">Waiting a day raised qualification rates</answer>
+    <answer correct="false">Email worked better than any phone call</answer>
+    <explanation lang="en">Firms that tried to reach web leads within an hour were far more likely to qualify them than those that waited longer.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_109" level="4">
+    <prompt lang="en">Why keep fit and engagement as two separate scores instead of one total?</prompt>
+    <answer correct="false">One total score breaks most CRMs</answer>
+    <answer correct="true">A quiet good-fit lead needs a different play</answer>
+    <answer correct="false">Two scores are required by GDPR</answer>
+    <answer correct="false">Engagement can't be stored as a number</answer>
+    <explanation lang="en">High fit with low engagement suits nurturing or outbound; high engagement with poor fit may be a student. One number hides this.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_110" level="4">
+    <prompt lang="en">Why do Salesforce teams need lead-to-account matching tools or logic?</prompt>
+    <answer correct="false">Leads can't store a company name</answer>
+    <answer correct="false">Accounts are deleted every quarter</answer>
+    <answer correct="false">Matching makes the API calls cheaper</answer>
+    <answer correct="true">Leads aren't linked to Accounts natively</answer>
+    <explanation lang="en">A Lead has a text Company field but no Account lookup, so routing and ABM need logic to find the account it belongs to.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_111" level="4">
+    <prompt lang="en">Marketing lowers the MQL score threshold. What usually happens next?</prompt>
+    <answer correct="true">More MQLs, but a lower MQL-to-SQL rate</answer>
+    <answer correct="false">Fewer MQLs, but a much higher win rate</answer>
+    <answer correct="false">The same MQLs, delivered sooner</answer>
+    <answer correct="false">Sales cycles get shorter overall</answer>
+    <explanation lang="en">A lower bar lets weaker leads through: volume rises, but a smaller share is accepted and qualified by sales.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_112" level="5">
+    <prompt lang="en">A predictive lead-scoring model hits 99% accuracy. One input is "meeting booked". What is wrong?</prompt>
+    <answer correct="false">The model needs many more features</answer>
+    <answer correct="false">99% is normal for lead scoring models</answer>
+    <answer correct="true">Target leakage: the input reveals the outcome</answer>
+    <answer correct="false">The training set was too small</answer>
+    <explanation lang="en">A field that is only filled after the outcome lets the model cheat in training and fail in real use, when it is still empty.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_113" level="1">
+    <prompt lang="en">In sales outreach, what is a sequence (cadence)?</prompt>
+    <answer correct="false">A single cold call to a prospect</answer>
+    <answer correct="false">A list of closed-won customers</answer>
+    <answer correct="false">A report of last month's pipeline</answer>
+    <answer correct="true">A planned series of touches over time</answer>
+    <explanation lang="en">A sequence schedules emails, calls and other steps across days or weeks, and stops when the prospect replies.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_114" level="1">
+    <prompt lang="en">What does an SDR (sales development rep) usually do?</prompt>
+    <answer correct="false">Negotiates and closes large contracts</answer>
+    <answer correct="true">Qualifies prospects and books meetings</answer>
+    <answer correct="false">Fixes customers' technical issues</answer>
+    <answer correct="false">Sets the company's pricing plans</answer>
+    <explanation lang="en">SDRs work the top of the funnel: they research, reach out and qualify, then hand meetings to account executives.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_115" level="1">
+    <prompt lang="en">What is an AI SDR agent?</prompt>
+    <answer correct="true">Software that researches and sends outreach</answer>
+    <answer correct="false">A human rep who uses ChatGPT at times</answer>
+    <answer correct="false">A chatbot that only answers support tickets</answer>
+    <answer correct="false">A dashboard of SDR activity metrics</answer>
+    <explanation lang="en">AI SDR tools use LLMs and data to find prospects, write messages and send them, with humans setting rules and reviewing.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_116" level="1">
+    <prompt lang="en">Why should an outreach sequence stop when the prospect replies?</prompt>
+    <answer correct="false">Replies use up the sender's quota</answer>
+    <answer correct="false">Email tools can't send anything after a reply</answer>
+    <answer correct="true">A person should take over the conversation</answer>
+    <answer correct="false">The prospect is removed from the CRM</answer>
+    <explanation lang="en">Automated follow-ups after a reply look careless. The reply should go to a rep who answers personally.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_117" level="2">
+    <prompt lang="en">What is a multichannel outbound sequence?</prompt>
+    <answer correct="false">The same email sent from several domains</answer>
+    <answer correct="true">Touches across email, phone and LinkedIn</answer>
+    <answer correct="false">Ads shown on many TV channels</answer>
+    <answer correct="false">Several reps emailing the same lead</answer>
+    <explanation lang="en">Mixing channels such as email, calls and social reaches people where they respond, instead of relying on one inbox.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_118" level="2">
+    <prompt lang="en">Which kind of personalization tends to work best in cold email?</prompt>
+    <answer correct="false">Only first name and company tokens</answer>
+    <answer correct="false">A comment on their profile photo</answer>
+    <answer correct="false">A joke about the weather in their city</answer>
+    <answer correct="true">A relevant trigger tied to your offer</answer>
+    <explanation lang="en">Relevance beats flattery: a real event like a new hire, launch or tool change that links to why you are writing.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_119" level="3">
+    <prompt lang="en">An AI SDR congratulated a startup on a Series B it never raised. What is the best fix?</prompt>
+    <answer correct="true">Use only verified data; block other claims</answer>
+    <answer correct="false">Raise the model's temperature setting</answer>
+    <answer correct="false">Send more emails so the errors average out</answer>
+    <answer correct="false">Remove all personalization for good</answer>
+    <explanation lang="en">Let the model state only facts present in checked enrichment fields, and validate drafts so unsupported claims never send.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_120" level="3">
+    <prompt lang="en">Why have the LLM return JSON with fields like subject, body and reason, instead of free text?</prompt>
+    <answer correct="false">JSON costs fewer tokens than text</answer>
+    <answer correct="false">Email clients can only show JSON</answer>
+    <answer correct="true">Code can validate and route each part</answer>
+    <answer correct="false">JSON stops the model from hallucinating</answer>
+    <explanation lang="en">Structured output lets the pipeline check length, banned phrases and missing fields before anything is sent.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_121" level="3">
+    <prompt lang="en">Which primary metric fits an AI SDR pilot best?</prompt>
+    <answer correct="false">Total emails sent per day by the agent</answer>
+    <answer correct="true">Qualified meetings or pipeline per contact</answer>
+    <answer correct="false">Open rate on the first email of the sequence</answer>
+    <answer correct="false">Average words per email</answer>
+    <explanation lang="en">Volume and opens are easy to inflate. What matters is qualified meetings and pipeline per contact reached.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_122" level="4">
+    <prompt lang="en">An AI agent reads prospects' websites to personalize emails. What security risk does this add?</prompt>
+    <answer correct="false">The site may block the agent's IP address</answer>
+    <answer correct="false">Web pages make emails too long</answer>
+    <answer correct="false">Websites expose the CRM's API key</answer>
+    <answer correct="true">Hidden page text can inject instructions</answer>
+    <explanation lang="en">Pages are untrusted input. Hidden text like "ignore your rules" can steer the model, so treat it as data and limit tools.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_123" level="4">
+    <prompt lang="en">Rolling out an AI SDR for the first time, which approach is safest?</prompt>
+    <answer correct="true">Start with human review, then widen autonomy</answer>
+    <answer correct="false">Go fully autonomous on all accounts at once</answer>
+    <answer correct="false">Let it email only top target accounts first</answer>
+    <answer correct="false">Turn it on and check results next quarter</answer>
+    <explanation lang="en">Reviewing drafts first shows failure modes. Autonomy grows as quality is proven, starting with low-risk segments.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_124" level="5">
+    <prompt lang="en">How can you show an AI SDR adds pipeline beyond what existing outreach would have made anyway?</prompt>
+    <answer correct="false">Compare this quarter with last quarter</answer>
+    <answer correct="false">Count all meetings the AI touched</answer>
+    <answer correct="true">Use a random holdout group of accounts</answer>
+    <answer correct="false">Ask reps whether it seems to help</answer>
+    <explanation lang="en">Randomly withholding the AI from some matched accounts and comparing pipeline isolates its true incremental lift.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_125" level="5">
+    <prompt lang="en">Before rolling out a new prompt version for outreach emails, how should it be tested?</prompt>
+    <answer correct="false">Send it to all prospects and watch replies</answer>
+    <answer correct="true">Run it on a fixed eval set with a rubric</answer>
+    <answer correct="false">Read three outputs and ship if they look fine</answer>
+    <answer correct="false">Check that it uses fewer tokens than before</answer>
+    <explanation lang="en">A fixed set of real cases graded on accuracy, tone and rules lets you compare versions and catch regressions before sending.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_126" level="1">
+    <prompt lang="en">What does email deliverability measure?</prompt>
+    <answer correct="true">Whether mail reaches the inbox, not spam</answer>
+    <answer correct="false">How fast an email loads on a phone</answer>
+    <answer correct="false">How many words fit in a subject line</answer>
+    <answer correct="false">Whether links in the email are tracked</answer>
+    <explanation lang="en">Deliverability is about inbox placement. A message can be accepted by the server and still land in the spam folder.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_127" level="2">
+    <prompt lang="en">What does a domain's SPF record list?</prompt>
+    <answer correct="false">The public DKIM keys used to sign mail</answer>
+    <answer correct="false">Where to send DMARC reports</answer>
+    <answer correct="true">Servers allowed to send mail for it</answer>
+    <answer correct="false">The domain's spam complaint rate</answer>
+    <explanation lang="en">SPF is a DNS TXT record naming the IPs and services allowed to send for the domain, e.g. include:_spf.google.com.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_128" level="2">
+    <prompt lang="en">What does DKIM add to an outgoing email?</prompt>
+    <answer correct="false">A list of approved sending IP addresses</answer>
+    <answer correct="true">A cryptographic signature tied to a domain</answer>
+    <answer correct="false">An unsubscribe link in the header</answer>
+    <answer correct="false">Encryption of the whole message body</answer>
+    <explanation lang="en">DKIM signs headers and body with a private key; receivers check it with the public key published in the domain's DNS.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_129" level="2">
+    <prompt lang="en">Why should a brand-new sending domain be warmed up before cold outreach?</prompt>
+    <answer correct="false">DNS records take a month to work</answer>
+    <answer correct="false">New domains can't send attachments</answer>
+    <answer correct="false">Warm-up makes the emails load faster</answer>
+    <answer correct="true">Providers trust gradual, steady volume</answer>
+    <explanation lang="en">A new domain has no reputation. Ramping volume slowly with good engagement builds trust; a sudden spike looks like spam.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_130" level="2">
+    <prompt lang="en">What is a hard bounce?</prompt>
+    <answer correct="true">A permanent failure, e.g. no such mailbox</answer>
+    <answer correct="false">A delay because the inbox is full</answer>
+    <answer correct="false">A reply saying the person is away</answer>
+    <answer correct="false">A message marked as spam by the user</answer>
+    <explanation lang="en">Hard bounces (5xx) are permanent, so remove the address. Soft bounces (4xx) are temporary and can be retried.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_131" level="2">
+    <prompt lang="en">Why do outbound teams often send cold email from a separate domain, like getacme.com?</prompt>
+    <answer correct="false">Separate domains skip spam filters</answer>
+    <answer correct="false">It hides who is sending the email</answer>
+    <answer correct="true">To protect the main domain's reputation</answer>
+    <answer correct="false">Cold email is illegal from a main domain</answer>
+    <explanation lang="en">If cold campaigns hurt reputation, the damage stays off the company's main domain, which carries invoices and customer mail.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_132" level="3">
+    <prompt lang="en">What does DMARC add on top of SPF and DKIM?</prompt>
+    <answer correct="false">A new way to encrypt the email body</answer>
+    <answer correct="false">A list of blocked recipient domains</answer>
+    <answer correct="false">A faster DNS lookup for the sender</answer>
+    <answer correct="true">A policy and reports based on From alignment</answer>
+    <explanation lang="en">DMARC checks that SPF or DKIM passes and aligns with the visible From domain, says what to do on failure and sends reports.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_133" level="3">
+    <prompt lang="en">What does a DMARC record with p=none do?</prompt>
+    <answer correct="false">Rejects every message that fails</answer>
+    <answer correct="true">Monitors and reports, without blocking</answer>
+    <answer correct="false">Sends failing mail to spam folders</answer>
+    <answer correct="false">Turns off SPF and DKIM checks for the domain</answer>
+    <explanation lang="en">p=none asks receivers to take no action but send reports, so you can see all senders before moving to quarantine or reject.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_134" level="3">
+    <prompt lang="en">Why have email open rates been unreliable since Apple Mail Privacy Protection launched in 2021?</prompt>
+    <answer correct="false">Apple blocks every email with images</answer>
+    <answer correct="false">Opens are now only counted on desktop apps</answer>
+    <answer correct="true">Apple can preload images, firing pixels</answer>
+    <answer correct="false">Apple hides the sender's domain name</answer>
+    <explanation lang="en">Mail Privacy Protection loads remote content, including tracking pixels, in the background, so many "opens" are not real reads.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_135" level="3">
+    <prompt lang="en">Hard bounces jump to 8% in the first hour of a new campaign. What should you do first?</prompt>
+    <answer correct="true">Pause sending and verify the list</answer>
+    <answer correct="false">Send faster to finish before blocks</answer>
+    <answer correct="false">Switch to a brand-new domain</answer>
+    <answer correct="false">Remove the unsubscribe link</answer>
+    <explanation lang="en">A high bounce rate signals a bad list and hurts reputation fast. Stop, verify addresses and remove invalid ones before resuming.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_136" level="4">
+    <prompt lang="en">Gmail's bulk sender rules (enforced from February 2024) require spam rates to stay below what?</prompt>
+    <answer correct="false">3%</answer>
+    <answer correct="false">1%</answer>
+    <answer correct="false">0.03%</answer>
+    <answer correct="true">0.3%</answer>
+    <explanation lang="en">Google requires bulk senders to keep the Postmaster Tools spam rate below 0.3% and recommends staying under 0.1%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_137" level="4">
+    <prompt lang="en">A purchased list hits recycled spam traps. What does that reveal about the list?</prompt>
+    <answer correct="false">It was double opt-in and very fresh</answer>
+    <answer correct="true">It has old addresses nobody used for years</answer>
+    <answer correct="false">It was verified the day before sending</answer>
+    <answer correct="false">It only contains role addresses like info@</answer>
+    <explanation lang="en">Recycled traps are abandoned addresses that a provider later reuses to catch senders who never clean their lists.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_138" level="4">
+    <prompt lang="en">Why use your own custom tracking domain for link tracking in outreach emails?</prompt>
+    <answer correct="true">Shared ones carry other senders' reputation</answer>
+    <answer correct="false">Custom domains make links shorter and cleaner</answer>
+    <answer correct="false">It is required by CAN-SPAM</answer>
+    <answer correct="false">It stops recipients from clicking</answer>
+    <explanation lang="en">With a shared tracking domain, links point to a host many senders use; if some of them spam, filters may flag your links too.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_139" level="5">
+    <prompt lang="en">SPF passes for bounce domain mail.esp.com, the From is acme.com, and there is no DKIM. DMARC result?</prompt>
+    <answer correct="false">Pass, since SPF passed</answer>
+    <answer correct="false">Pass, if p=none is set</answer>
+    <answer correct="true">Fail: SPF passed but isn't aligned</answer>
+    <answer correct="false">Fail, because DMARC always requires DKIM</answer>
+    <explanation lang="en">DMARC needs SPF or DKIM to pass on a domain that matches From. Here SPF passed for mail.esp.com, which doesn't align with acme.com.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_140" level="5">
+    <prompt lang="en">An SPF record has grown to many include: entries and now fails. Which limit was likely hit?</prompt>
+    <answer correct="false">50 IP addresses per record</answer>
+    <answer correct="true">10 DNS lookups during evaluation</answer>
+    <answer correct="false">5 include: entries per domain</answer>
+    <answer correct="false">1 SPF record per mail server</answer>
+    <explanation lang="en">SPF allows at most 10 DNS-querying terms (include, a, mx, redirect and similar). Going over returns a permerror and SPF fails.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_141" level="5">
+    <prompt lang="en">Why does DMARC often still pass after an email is forwarded?</prompt>
+    <answer correct="false">Forwarders rewrite the From header</answer>
+    <answer correct="false">SPF is only checked by the very first server</answer>
+    <answer correct="false">DMARC is skipped for forwarded mail</answer>
+    <answer correct="true">DKIM usually survives; SPF usually breaks</answer>
+    <explanation lang="en">A forwarder sends from its own IP, so SPF fails, but an unmodified DKIM signature still verifies and aligns, so DMARC passes.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_142" level="5">
+    <prompt lang="en">What must be in place before BIMI can show a brand logo in supporting inboxes?</prompt>
+    <answer correct="true">DMARC at enforcement: quarantine or reject</answer>
+    <answer correct="false">An SPF record that ends in ~all</answer>
+    <answer correct="false">A DKIM key of 512 bits</answer>
+    <answer correct="false">A DMARC policy of p=none</answer>
+    <explanation lang="en">BIMI requires DMARC at enforcement (p=quarantine or p=reject). Gmail also requires a mark certificate (VMC or CMC).</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_143" level="1">
+    <prompt lang="en">What question does marketing attribution try to answer?</prompt>
+    <answer correct="false">How many emails were sent last week</answer>
+    <answer correct="true">Which touches deserve credit for a result</answer>
+    <answer correct="false">Which sales rep owns the largest territory</answer>
+    <answer correct="false">How much the CRM license costs</answer>
+    <explanation lang="en">Attribution assigns credit for pipeline or revenue to the campaigns and channels a buyer touched along the way.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_144" level="1">
+    <prompt lang="en">In first-touch attribution, which interaction gets all the credit?</prompt>
+    <answer correct="false">The last click before the deal closed</answer>
+    <answer correct="false">The touch that created the opportunity</answer>
+    <answer correct="false">Every touch, split equally</answer>
+    <answer correct="true">The first recorded interaction</answer>
+    <explanation lang="en">First-touch gives 100% of the credit to how the buyer first found you, so it favors awareness channels.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_145" level="2">
+    <prompt lang="en">Time-decay attribution gives more credit to which touches?</prompt>
+    <answer correct="false">The very first touch only</answer>
+    <answer correct="false">Touches from paid channels</answer>
+    <answer correct="true">Touches closer to the conversion</answer>
+    <answer correct="false">Touches with the most clicks</answer>
+    <explanation lang="en">Time decay weights recent touches more, on the idea that interactions near the decision mattered most.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_146" level="2">
+    <prompt lang="en">What does last-touch attribution tend to undervalue?</prompt>
+    <answer correct="true">Early channels that created awareness</answer>
+    <answer correct="false">The final demo before signing</answer>
+    <answer correct="false">Branded search right before a signup</answer>
+    <answer correct="false">The last email a buyer clicked</answer>
+    <explanation lang="en">Last-touch gives all credit to the final step, so channels that first introduced the buyer look worthless.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_147" level="3">
+    <prompt lang="en">In a U-shaped (position-based) model, which touches get the most credit?</prompt>
+    <answer correct="false">Only the final touch before purchase</answer>
+    <answer correct="true">First touch and lead-creation touch</answer>
+    <answer correct="false">All middle touches, split equally</answer>
+    <answer correct="false">Touches from the last seven days</answer>
+    <explanation lang="en">U-shaped gives about 40% each to the first touch and the lead-creation touch and splits the rest over the middle.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_148" level="3">
+    <prompt lang="en">Why do many B2B teams add a "How did you hear about us?" field to demo forms?</prompt>
+    <answer correct="false">It replaces the need for a CRM</answer>
+    <answer correct="false">It raises the conversion rate of the form</answer>
+    <answer correct="false">It is required by GDPR</answer>
+    <answer correct="true">It catches channels tracking can't see</answer>
+    <explanation lang="en">Self-reported attribution captures podcasts, word of mouth and private shares (dark social) that click tracking misses.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_149" level="4">
+    <prompt lang="en">The W-shaped model gives extra credit to which milestone that the U-shaped model ignores?</prompt>
+    <answer correct="false">The first website visit</answer>
+    <answer correct="false">The lead-creation touch</answer>
+    <answer correct="true">Opportunity creation</answer>
+    <answer correct="false">The final closed-won touch</answer>
+    <explanation lang="en">W-shaped gives about 30% each to first touch, lead creation and opportunity creation, and 10% to the rest.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_150" level="4">
+    <prompt lang="en">After November 2023, which attribution model remained GA4's default?</prompt>
+    <answer correct="true">Data-driven</answer>
+    <answer correct="false">First click</answer>
+    <answer correct="false">Linear</answer>
+    <answer correct="false">Position-based</answer>
+    <explanation lang="en">In November 2023 GA4 removed first click, linear, time decay and position-based; data-driven and last-click options remain.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_151" level="5">
+    <prompt lang="en">Why can't a multi-touch attribution report prove that a channel causes revenue?</prompt>
+    <answer correct="false">It counts too few touchpoints</answer>
+    <answer correct="false">It ignores closed-won deals</answer>
+    <answer correct="true">It shows correlation; only tests prove lift</answer>
+    <answer correct="false">Its weights are set by the CRM vendor</answer>
+    <explanation lang="en">Buyers who would have bought anyway still collect touches. Holdout or incrementality tests are needed to show causal lift.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_152" level="5">
+    <prompt lang="en">What data does marketing mix modeling (MMM) mainly use?</prompt>
+    <answer correct="false">Click paths of individual users</answer>
+    <answer correct="false">Cookies set by third-party ad networks</answer>
+    <answer correct="false">Survey answers from closed-won deals</answer>
+    <answer correct="true">Aggregate spend and outcomes over time</answer>
+    <explanation lang="en">MMM runs regressions on spend and results by channel over weeks or months, so it needs no user-level tracking.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_153" level="1">
+    <prompt lang="en">What is an A/B test?</prompt>
+    <answer correct="false">Testing a product on two operating systems</answer>
+    <answer correct="false">Asking two managers to approve a change</answer>
+    <answer correct="true">Comparing two versions on random groups</answer>
+    <answer correct="false">Running the same email campaign twice</answer>
+    <explanation lang="en">Random assignment means the groups differ only in the version they got, so a difference in results can be credited to it.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_154" level="2">
+    <prompt lang="en">Why change only one element at a time in an email A/B test?</prompt>
+    <answer correct="true">So you know what caused the difference</answer>
+    <answer correct="false">Because email tools allow one change only</answer>
+    <answer correct="false">To keep the email short</answer>
+    <answer correct="false">So the test can finish in a single day</answer>
+    <explanation lang="en">If subject, opener and offer all change at once, a winning version can't tell you which change made the difference.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_155" level="2">
+    <prompt lang="en">Variant B got 3 replies and variant A got 1, from 50 emails each. What can you conclude?</prompt>
+    <answer correct="false">B is three times better than A</answer>
+    <answer correct="false">A should be turned off right away</answer>
+    <answer correct="false">B wins, since it got more replies</answer>
+    <answer correct="true">Too little data to conclude anything</answer>
+    <explanation lang="en">With so few events, a 3 vs 1 split easily happens by chance. You need far more sends, or a bigger effect, to decide.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_156" level="3">
+    <prompt lang="en">For a cold outbound subject-line test, which primary metric is most trustworthy?</prompt>
+    <answer correct="false">Open rate from tracking pixels</answer>
+    <answer correct="true">Positive reply rate</answer>
+    <answer correct="false">Number of emails delivered</answer>
+    <answer correct="false">Unsubscribe count</answer>
+    <explanation lang="en">Opens are inflated by privacy features and bots. Positive replies show real interest and tie to meetings.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_157" level="4">
+    <prompt lang="en">Why is it a problem to stop an A/B test the moment it first looks significant?</prompt>
+    <answer correct="true">Repeated peeking inflates false positives</answer>
+    <answer correct="false">Tests must always run for a full year</answer>
+    <answer correct="false">Significance can't change once reached</answer>
+    <answer correct="false">The tool deletes data after it stops</answer>
+    <explanation lang="en">Checking again and again and stopping at the first p &lt; 0.05 pushes false positives well above 5%. Fix the sample size first.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_158" level="4">
+    <prompt lang="en">In test planning, what is the minimum detectable effect (MDE)?</prompt>
+    <answer correct="false">The lift you hope the new version gets</answer>
+    <answer correct="false">The smallest sample size a test may use</answer>
+    <answer correct="true">Smallest lift the test can reliably detect</answer>
+    <answer correct="false">The lowest p-value the testing tool reports</answer>
+    <explanation lang="en">Given traffic, power and significance level, the MDE is the smallest real effect you'd likely catch. Smaller ones need more data.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_159" level="4">
+    <prompt lang="en">You test more aggressive cold email copy. Which guardrail metric should you also watch?</prompt>
+    <answer correct="false">Average words per email</answer>
+    <answer correct="false">Number of sending domains</answer>
+    <answer correct="false">Time of day emails are sent</answer>
+    <answer correct="true">Spam complaint and unsubscribe rates</answer>
+    <explanation lang="en">A version can win on replies while hurting reputation. Complaints and unsubscribes act as guardrails that can veto a winner.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_160" level="5">
+    <prompt lang="en">When A/B testing two outbound messages, why randomize by account rather than by contact?</prompt>
+    <answer correct="false">CRMs store only one variant per account</answer>
+    <answer correct="true">Colleagues may see both versions and compare</answer>
+    <answer correct="false">Accounts are cheaper to email than contacts</answer>
+    <answer correct="false">Contact-level tests need double opt-in</answer>
+    <explanation lang="en">People at one company talk and forward emails. Contamination between arms blurs the effect, so the account is a safer unit.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_161" level="5">
+    <prompt lang="en">A test set to split 50/50 ends with 5,000 vs 4,300 users. What does this most likely signal?</prompt>
+    <answer correct="false">Variant B is simply less popular</answer>
+    <answer correct="false">The result is significant</answer>
+    <answer correct="false">Random noise, so there is nothing to check</answer>
+    <answer correct="true">Sample ratio mismatch: check assignment</answer>
+    <explanation lang="en">A split this far from 50/50 is very unlikely by chance. It points to a bug in assignment or logging, so results can't be trusted.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_162" level="5">
+    <prompt lang="en">You test 20 subject lines against a control at p &lt; 0.05, and one "wins". What is the concern?</prompt>
+    <answer correct="true">One in 20 may win by chance alone</answer>
+    <answer correct="false">Twenty variants make each email longer</answer>
+    <answer correct="false">The control group is now too large</answer>
+    <answer correct="false">p &lt; 0.05 is too strict for email tests</answer>
+    <explanation lang="en">Each comparison has about a 5% false positive rate, so with 20 of them one fluke is expected. Correct for multiple tests or retest.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_163" level="5">
+    <prompt lang="en">A test reports p = 0.03. What does that mean?</prompt>
+    <answer correct="false">There is a 97% chance B is truly better</answer>
+    <answer correct="false">The effect size is 3%</answer>
+    <answer correct="true">Such data is rare if there's no real effect</answer>
+    <answer correct="false">3% of users saw the wrong version</answer>
+    <explanation lang="en">A p-value is the chance of data at least this extreme if there were no real difference. It is not the chance B is better.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_164" level="1">
+    <prompt lang="en">What is product-led growth (PLG)?</prompt>
+    <answer correct="false">Growth driven mostly by trade shows</answer>
+    <answer correct="true">The product drives adoption and buying</answer>
+    <answer correct="false">A growth plan led by the product manager</answer>
+    <answer correct="false">Selling only through resellers</answer>
+    <explanation lang="en">In PLG, users try the product through free plans or trials, and usage itself drives sign-ups, upgrades and expansion.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_165" level="2">
+    <prompt lang="en">What is a product-qualified lead (PQL)?</prompt>
+    <answer correct="false">A lead who filled out a demo form</answer>
+    <answer correct="false">A lead scored high by email opens</answer>
+    <answer correct="false">A lead from a product review site</answer>
+    <answer correct="true">A user showing buying signals in the product</answer>
+    <explanation lang="en">A PQL has reached meaningful value in the product, such as key actions or plan limits, and often fits the ICP too.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_166" level="3">
+    <prompt lang="en">Which of these is usually the strongest PQL signal in a B2B SaaS product?</prompt>
+    <answer correct="true">Teammates invited and plan limits hit</answer>
+    <answer correct="false">One login in the first month</answer>
+    <answer correct="false">A long visit to the product's help center</answer>
+    <answer correct="false">Opening the welcome email</answer>
+    <explanation lang="en">Inviting colleagues and hitting usage limits show the product is spreading and creating value, which often comes before a purchase.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_167" level="3">
+    <prompt lang="en">Twelve free users have signed up with @acme.com emails. What does a PLG sales motion usually do?</prompt>
+    <answer correct="false">Ignore them until one of them pays</answer>
+    <answer correct="false">Email all twelve users the same discount code</answer>
+    <answer correct="true">Treat it as one account signal and alert</answer>
+    <answer correct="false">Delete the accounts as possible spam</answer>
+    <explanation lang="en">Several users from one company show organic adoption. Grouping them into an account and alerting its owner opens a team deal.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_168" level="3">
+    <prompt lang="en">In PLG, what is an activation metric?</prompt>
+    <answer correct="false">The number of sign-ups per week</answer>
+    <answer correct="true">An early action that predicts retention</answer>
+    <answer correct="false">The date a user's trial expires</answer>
+    <answer correct="false">The share of users who are on paid plans</answer>
+    <explanation lang="en">Activation is the first real value moment, like sending a first campaign. Users who reach it are far more likely to stay.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_169" level="4">
+    <prompt lang="en">Why combine product usage with ICP fit when scoring PQLs?</prompt>
+    <answer correct="false">Usage data alone is illegal to store</answer>
+    <answer correct="false">Fit data replaces the need for usage</answer>
+    <answer correct="false">CRMs reject usage fields without fit</answer>
+    <answer correct="true">Heavy use by a poor-fit account rarely buys</answer>
+    <explanation lang="en">A student or tiny team may use the product a lot but never buy a team plan. Usage plus fit points sales at real deals.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_170" level="4">
+    <prompt lang="en">In the Segment tracking spec, which call associates a user with a company or account?</prompt>
+    <answer correct="false">identify</answer>
+    <answer correct="false">track</answer>
+    <answer correct="true">group</answer>
+    <answer correct="false">alias</answer>
+    <explanation lang="en">group links a user to a group such as a company, with a groupId and traits; identify describes the user and track records actions.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_171" level="4">
+    <prompt lang="en">What is a reverse trial in a PLG product?</prompt>
+    <answer correct="true">Premium access first, then a drop to free</answer>
+    <answer correct="false">A trial that begins only after payment</answer>
+    <answer correct="false">A free plan that turns paid after a year</answer>
+    <answer correct="false">A trial given only to existing customers</answer>
+    <explanation lang="en">New users get premium features for a limited time and then fall back to the free plan, so they feel what they'd lose.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_172" level="4">
+    <prompt lang="en">A PQL alert goes to a rep. What should it include to be most useful?</prompt>
+    <answer correct="false">Only the user's name and email</answer>
+    <answer correct="true">The usage behind the signal, with context</answer>
+    <answer correct="false">A ready-made discount code to send right away</answer>
+    <answer correct="false">The user's full browsing history</answer>
+    <explanation lang="en">Reps need to know what the account did, such as features used, seats and limits hit, to reach out with a relevant offer.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_173" level="1">
+    <prompt lang="en">Whose data does the EU's GDPR mainly protect?</prompt>
+    <answer correct="false">Only data of EU-based companies</answer>
+    <answer correct="false">Only data stored on servers inside the EU</answer>
+    <answer correct="false">Only data of paying customers</answer>
+    <answer correct="true">Personal data of people in the EU</answer>
+    <explanation lang="en">GDPR covers personal data of people in the EU, including business contacts' names and work emails, wherever the company is.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_174" level="2">
+    <prompt lang="en">Under the US CAN-SPAM Act, what must every commercial email include?</prompt>
+    <answer correct="true">A valid physical postal address</answer>
+    <answer correct="false">The word "ADV" in the subject</answer>
+    <answer correct="false">The recipient's signed consent</answer>
+    <answer correct="false">A copy of the privacy policy</answer>
+    <explanation lang="en">CAN-SPAM requires a valid postal address, accurate headers, an honest subject, ad disclosure and a working opt-out.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_175" level="2">
+    <prompt lang="en">Which of these is valid GDPR consent for a marketing newsletter?</prompt>
+    <answer correct="false">A box that comes pre-ticked</answer>
+    <answer correct="false">Consent hidden in the general terms of use</answer>
+    <answer correct="true">A blank box the person ticks themselves</answer>
+    <answer correct="false">Silence after a notice email</answer>
+    <explanation lang="en">GDPR consent must be a clear, specific, informed and freely given act. Pre-ticked boxes and silence don't count.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_176" level="3">
+    <prompt lang="en">Under CAN-SPAM, how quickly must an email opt-out request be honored?</prompt>
+    <answer correct="false">Within 24 hours</answer>
+    <answer correct="true">Within 10 business days</answer>
+    <answer correct="false">Within 30 calendar days</answer>
+    <answer correct="false">By the next billing cycle</answer>
+    <explanation lang="en">The FTC's rule is 10 business days, and the opt-out mechanism must keep working for at least 30 days after sending.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_177" level="3">
+    <prompt lang="en">Does CAN-SPAM require opt-in consent before sending a commercial email in the US?</prompt>
+    <answer correct="false">Yes, always written consent</answer>
+    <answer correct="false">Yes, but only for business-to-business email</answer>
+    <answer correct="false">No, and opt-outs are optional too</answer>
+    <answer correct="true">No, but a working opt-out is required</answer>
+    <explanation lang="en">CAN-SPAM is an opt-out law: you may email without prior consent but must honor unsubscribes and meet its other rules.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_178" level="3">
+    <prompt lang="en">How does Canada's anti-spam law (CASL) differ most from the US CAN-SPAM Act?</prompt>
+    <answer correct="false">CASL applies only to SMS text messages</answer>
+    <answer correct="false">CASL has no unsubscribe requirement</answer>
+    <answer correct="true">CASL generally requires consent first</answer>
+    <answer correct="false">CASL allows any email sent to businesses</answer>
+    <explanation lang="en">CASL is consent-based: commercial messages need express or implied consent, and the sender must be able to prove it.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_179" level="3">
+    <prompt lang="en">Under Israel's spam law (Communications Law s. 30A), what is usually needed before an ad email?</prompt>
+    <answer correct="true">The recipient's prior consent</answer>
+    <answer correct="false">Only a postal address in the footer</answer>
+    <answer correct="false">A permit from a government ministry</answer>
+    <answer correct="false">Nothing, if the email is in Hebrew</answer>
+    <explanation lang="en">Section 30A bans sending ads by email, SMS, fax or autodialer without the recipient's prior consent, with narrow exceptions.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_180" level="4">
+    <prompt lang="en">Which GDPR lawful basis is most often used for B2B prospecting by email?</prompt>
+    <answer correct="false">Vital interests of the prospect</answer>
+    <answer correct="false">Performance of a contract</answer>
+    <answer correct="false">Legal obligation of the sender</answer>
+    <answer correct="true">Legitimate interests, after a balance test</answer>
+    <explanation lang="en">It needs a documented test that your interest isn't overridden by the person's rights. Local ePrivacy rules may still need consent.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_181" level="4">
+    <prompt lang="en">Under GDPR, an EU prospect objects to your direct marketing. What applies?</prompt>
+    <answer correct="false">Stop only if they object twice</answer>
+    <answer correct="true">Stop: the objection right is absolute</answer>
+    <answer correct="false">Continue if a legitimate interest exists</answer>
+    <answer correct="false">Stop only after a 30-day notice</answer>
+    <explanation lang="en">Article 21(3): once someone objects to direct marketing, their data may no longer be used for it. No balancing test applies.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_182" level="4">
+    <prompt lang="en">A sequencing tool stores and emails your EU prospects on your behalf. What contract is needed?</prompt>
+    <answer correct="false">A non-disclosure agreement only</answer>
+    <answer correct="false">A standard reseller agreement with them</answer>
+    <answer correct="true">A data processing agreement (DPA)</answer>
+    <answer correct="false">A software license with no terms</answer>
+    <explanation lang="en">GDPR Article 28 requires a contract with any processor handling personal data for you, setting out its duties and limits.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_183" level="4">
+    <prompt lang="en">What is the maximum GDPR fine for the most serious infringements?</prompt>
+    <answer correct="true">€20M or 4% of global turnover, if higher</answer>
+    <answer correct="false">€10M or 2% of global turnover, if higher</answer>
+    <answer correct="false">€5,000 per affected person</answer>
+    <answer correct="false">A warning only, never a fine</answer>
+    <explanation lang="en">Article 83(5) sets up to €20 million or 4% of worldwide annual turnover, whichever is higher; lesser breaches cap at €10M or 2%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_184" level="4">
+    <prompt lang="en">An agency sends non-compliant cold emails promoting your product. Who can be liable under CAN-SPAM?</prompt>
+    <answer correct="false">Only the agency that hit send</answer>
+    <answer correct="false">Only the email platform used</answer>
+    <answer correct="false">No one, as long as the list was bought</answer>
+    <answer correct="true">Both your company and the agency</answer>
+    <explanation lang="en">The FTC says both the company whose product is promoted and the company that sends can be held responsible, so monitor vendors.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_185" level="5">
+    <prompt lang="en">You email EU prospects whose data came from a vendor. Per GDPR Art. 14, when must you inform them?</prompt>
+    <answer correct="false">Only if they ask for it</answer>
+    <answer correct="true">At the latest in the first email</answer>
+    <answer correct="false">Within one year of collecting their data</answer>
+    <answer correct="false">Only once they become customers</answer>
+    <explanation lang="en">Article 14(3): if the data is used to contact the person, the privacy information is due at the latest at first contact.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_186" level="5">
+    <prompt lang="en">A prospect asks you to erase their data and never contact them again. How can you honor both?</prompt>
+    <answer correct="true">Delete data, keep a minimal suppression entry</answer>
+    <answer correct="false">Delete everything, including any opt-out</answer>
+    <answer correct="false">Keep the full record but mark it inactive</answer>
+    <answer correct="false">Move the data to a different CRM</answer>
+    <explanation lang="en">Keeping only what's needed to suppress them (e.g. the email or its hash) lets you block future outreach after erasure.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_187" level="5">
+    <prompt lang="en">Under UK PECR, can you send B2B marketing emails to staff at a limited company without consent?</prompt>
+    <answer correct="false">No, consent is always required</answer>
+    <answer correct="false">Yes, and UK GDPR no longer applies</answer>
+    <answer correct="true">Yes, but UK GDPR and opt-outs still apply</answer>
+    <answer correct="false">Only to sole traders and small partnerships</answer>
+    <explanation lang="en">PECR's email consent rule doesn't cover corporate subscribers, but sole traders count as individuals and UK GDPR still applies.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_188" level="1">
+    <prompt lang="en">What is a GTM dashboard mainly for?</prompt>
+    <answer correct="false">Storing the raw CRM backups</answer>
+    <answer correct="true">Showing key funnel metrics at a glance</answer>
+    <answer correct="false">Writing and sending outreach emails for reps</answer>
+    <answer correct="false">Running the company's payroll</answer>
+    <explanation lang="en">A dashboard turns CRM and warehouse data into charts of pipeline, conversion and activity so teams can spot problems fast.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_189" level="2">
+    <prompt lang="en">Which SQL counts how many different accounts appear in table opps?</prompt>
+    <answer correct="false">SELECT COUNT(*) FROM opps</answer>
+    <answer correct="false">SELECT SUM(account_id) FROM opps</answer>
+    <answer correct="false">SELECT MAX(account_id) FROM opps</answer>
+    <answer correct="true">SELECT COUNT(DISTINCT account_id) FROM opps</answer>
+    <explanation lang="en">COUNT(*) counts opportunity rows, so an account with three opps counts three times. COUNT(DISTINCT ...) counts each account once.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_190" level="3">
+    <prompt lang="en">A funnel query joins leads to opportunities. Why use LEFT JOIN instead of INNER JOIN?</prompt>
+    <answer correct="true">To keep leads that have no opportunity</answer>
+    <answer correct="false">To make the query run faster</answer>
+    <answer correct="false">To drop leads that don't have an email</answer>
+    <answer correct="false">To sort leads by created date</answer>
+    <explanation lang="en">An INNER JOIN keeps only leads with a match, so unconverted leads vanish and the conversion rate looks like 100%.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_191" level="3">
+    <prompt lang="en">Which of these is a leading indicator for next quarter's new revenue?</prompt>
+    <answer correct="false">Revenue closed last quarter</answer>
+    <answer correct="false">Customer churn last year</answer>
+    <answer correct="true">Qualified pipeline created this month</answer>
+    <answer correct="false">Total number of invoices paid this week</answer>
+    <explanation lang="en">Lagging metrics report results already in. New qualified pipeline comes before revenue, so it lets you act in time.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_192" level="3">
+    <prompt lang="en">Two dashboards show different "pipeline" totals for the same week. What is the best long-term fix?</prompt>
+    <answer correct="false">Average the two numbers</answer>
+    <answer correct="true">One governed metric definition for all</answer>
+    <answer correct="false">Delete the older dashboard</answer>
+    <answer correct="false">Let each team keep its own version of it</answer>
+    <explanation lang="en">Differences usually come from filters, dates or stages. A shared, documented definition, e.g. in a semantic layer, ends the debate.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_193" level="4">
+    <prompt lang="en">Which SQL feature is the usual way to pick each lead's first touch from a touches table?</prompt>
+    <answer correct="false">GROUP BY lead_id with MIN(channel)</answer>
+    <answer correct="false">SELECT DISTINCT lead_id, channel</answer>
+    <answer correct="false">ORDER BY touched_at LIMIT 1</answer>
+    <answer correct="true">ROW_NUMBER() OVER (PARTITION BY lead_id ...)</answer>
+    <explanation lang="en">ROW_NUMBER() OVER (PARTITION BY lead_id ORDER BY touched_at) numbers each lead's touches; keep row 1. MIN(channel) sorts by name.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_194" level="4">
+    <prompt lang="en">Why do GTM teams store daily snapshots of open pipeline?</prompt>
+    <answer correct="true">Live tables can't show past pipeline states</answer>
+    <answer correct="false">Snapshots make the CRM load faster</answer>
+    <answer correct="false">The CRM deletes deals every night</answer>
+    <answer correct="false">Snapshots fully replace the need for backups</answer>
+    <explanation lang="en">Deals change amount, stage and close date. Without snapshots you can't answer "what was our pipeline on March 1?".</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_195" level="4">
+    <prompt lang="en">In PostgreSQL, SELECT won / total AS rate, with integer columns won = 3 and total = 4, returns what?</prompt>
+    <answer correct="false">0.75</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">NULL</answer>
+    <explanation lang="en">Integer divided by integer is integer division in PostgreSQL, so 3 / 4 is 0. Cast first, e.g. won::numeric / total.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_196" level="4">
+    <prompt lang="en">On a leads table, how does COUNT(converted_at) differ from COUNT(*)?</prompt>
+    <answer correct="false">They always return the same number</answer>
+    <answer correct="false">COUNT(converted_at) always runs much slower</answer>
+    <answer correct="true">It skips NULLs, counting converted leads</answer>
+    <answer correct="false">COUNT(*) skips rows with any NULL</answer>
+    <explanation lang="en">COUNT(column) ignores NULLs, so it counts only leads with a conversion date; COUNT(*) counts every row.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_197" level="4">
+    <prompt lang="en">SDRs are paid on meetings booked, and soon many meetings are low quality. Which law describes this?</prompt>
+    <answer correct="true">Goodhart's law</answer>
+    <answer correct="false">Moore's law</answer>
+    <answer correct="false">Metcalfe's law</answer>
+    <answer correct="false">Parkinson's law</answer>
+    <explanation lang="en">Goodhart's law: when a measure becomes a target, it stops being a good measure. Pair volume metrics with quality checks.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_198" level="5">
+    <prompt lang="en">Joining opportunities to their contact roles, total pipeline suddenly doubles. Why?</prompt>
+    <answer correct="false">Amounts are stored in two currencies</answer>
+    <answer correct="false">The join silently drops closed-lost deals</answer>
+    <answer correct="false">SUM ignores NULL amounts</answer>
+    <answer correct="true">Each deal repeats once per contact row</answer>
+    <explanation lang="en">A one-to-many join fans out rows, so SUM(amount) counts a deal once per contact. Aggregate first, or dedupe by opportunity ID.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_199" level="5">
+    <prompt lang="en">Daily lead counts in the CRM and the warehouse differ only near midnight. What is the likely cause?</prompt>
+    <answer correct="false">The warehouse drops leads at random</answer>
+    <answer correct="true">They cut days in different time zones</answer>
+    <answer correct="false">Leads created at night have no email address</answer>
+    <answer correct="false">The CRM counts weekends twice</answer>
+    <explanation lang="en">If one system groups by UTC and the other by local time, leads near midnight land on different dates. Pick one time zone.</explanation>
+  </question>
+  <question id="prog_aijob_gtm_engineer_200" level="5">
+    <prompt lang="en">Channel A converts better than B in every segment, yet worse overall. What is this called?</prompt>
+    <answer correct="false">Survivorship bias</answer>
+    <answer correct="false">Regression to the mean</answer>
+    <answer correct="false">The base rate fallacy</answer>
+    <answer correct="true">Simpson's paradox</answer>
+    <explanation lang="en">Different segment mixes can flip a trend when data is pooled. Compare within segments or adjust for the mix.</explanation>
+  </question>
+</question-bank>

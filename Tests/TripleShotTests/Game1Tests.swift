@@ -183,22 +183,39 @@ final class Game1Tests: XCTestCase {
         )
         XCTAssertEqual(f.horseAvailableCategories(), [QuestionCategory.SCIENCE, QuestionCategory.AI, QuestionCategory.MATH])
 
+        // Android f5bc7f9: no subjects means the picker's subjects (Astronomy and Paradox are Science topics now);
+        // Android 69f01a4 adds Psychometric and SAT after Bagrut.
         f.config = TripleShotGameConfig(playerName: "P", selectedCategories: KLinkedSet<QuestionCategory>())
-        XCTAssertEqual(f.horseAvailableCategories(), Array(QuestionCategory.allCases))
+        XCTAssertEqual(f.horseAvailableCategories(), [
+            QuestionCategory.GENERAL_KNOWLEDGE, QuestionCategory.PROGRAMMING, QuestionCategory.SCIENCE, QuestionCategory.AI,
+            QuestionCategory.HISTORY, QuestionCategory.ENGLISH, QuestionCategory.KIDS_ARITHMETIC, QuestionCategory.MATH,
+            QuestionCategory.MATRICULATION_MATH, QuestionCategory.PSYCHOMETRIC, QuestionCategory.SAT,
+        ])
     }
 
     // MARK: - Texts (L675-695, L1541-1549)
 
     func testHorsePenaltyDisplay() {
-        let f = TripleShotGameFragment()
-        XCTAssertEqual(f.horsePenaltyDisplay(count: -3), "\u{2014}")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 0), "\u{2014}")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 1), "H")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 2), "HO")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 3), "HOR")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 4), "HORS")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 5), "HORSE")
-        XCTAssertEqual(f.horsePenaltyDisplay(count: 9), "HORSE")
+        // Android 2ba5512 (HorseMarks.result): English keeps the earned H-O-R-S-E letters ("—" for none); Hebrew
+        // ("חיובים") shows five dots that fill one by one.
+        let f = fragmentWithHost()
+        if configurationIsHebrew() {
+            let empty = "\u{25CB}", filled = "\u{25CF}"
+            XCTAssertEqual(f.horsePenaltyDisplay(count: -3), String(repeating: empty, count: 5))
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 0), String(repeating: empty, count: 5))
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 2), filled + filled + empty + empty + empty)
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 5), String(repeating: filled, count: 5))
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 9), String(repeating: filled, count: 5))
+        } else {
+            XCTAssertEqual(f.horsePenaltyDisplay(count: -3), "\u{2014}")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 0), "\u{2014}")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 1), "H")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 2), "HO")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 3), "HOR")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 4), "HORS")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 5), "HORSE")
+            XCTAssertEqual(f.horsePenaltyDisplay(count: 9), "HORSE")
+        }
     }
 
     func testLiveHorseTextFollowsTheConfigurationLanguage() {
@@ -252,7 +269,9 @@ final class Game1Tests: XCTestCase {
         let topHud: ALinearLayout = try XCTUnwrap(root.findViewById(R.id.topHud))
         let hudParams = try XCTUnwrap(topHud.layoutParams as? AConstraintLayout.LayoutParams)
         XCTAssertEqual(hudParams.width, 0)
-        XCTAssertEqual(hudParams.height, px(38))   // 6c38131 (1ddda77): 30 -> 38 dp
+        // 6c38131 (1ddda77): 30 -> 38 dp; Android 2ba5512: wrap_content with minHeight 38dp (a long name adds a line).
+        XCTAssertEqual(hudParams.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(topHud.minimumHeight, px(38))
         XCTAssertEqual(hudParams.marginStart, px(6))
         XCTAssertEqual(hudParams.topMargin, px(5))
         XCTAssertEqual(hudParams.startToStart, AConstraintLayout.LayoutParams.PARENT_ID)
@@ -269,7 +288,9 @@ final class Game1Tests: XCTestCase {
         XCTAssertEqual(timeText.currentTextColor, AColor.parseColor("#142129"))
         let botScoreText: ATextView = try XCTUnwrap(root.findViewById(R.id.botScoreText))
         XCTAssertEqual(botScoreText.visibility, AView.GONE)
-        XCTAssertEqual(botScoreText.ellipsize, ATextUtils.TruncateAt.MIDDLE)
+        // Android 2ba5512: no singleLine / ellipsize / maxLines (the whole bot name).
+        XCTAssertNil(botScoreText.ellipsize)
+        XCTAssertEqual(botScoreText.maxLines, Int(Int32.max))
         XCTAssertEqual(botScoreText.currentTextColor, AColor.parseColor("#6B3EB4"))
         let ballsText: ATextView = try XCTUnwrap(root.findViewById(R.id.ballsText))
         XCTAssertEqual(ballsText.visibility, AView.GONE)
@@ -287,21 +308,58 @@ final class Game1Tests: XCTestCase {
         XCTAssertEqual(cardParams.leftMargin, px(7))
         XCTAssertEqual(cardParams.topMargin, px(3))
         XCTAssertEqual(cardParams.topToBottom, R.id.topHud)
+        // Android 2ba5512: the card stops 80dp above the bottom; past that its content scrolls (questionScroll).
+        XCTAssertEqual(cardParams.bottomMargin, px(80))
+        XCTAssertEqual(cardParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertTrue(cardParams.constrainedHeight)
+        XCTAssertEqual(cardParams.verticalBias, 0)
         XCTAssertEqual(questionCard.elevation, dimen(6))
-        XCTAssertEqual(questionCard.children.count, 5)
-        XCTAssertEqual(questionCard.children.dropFirst().map { $0.viewId ?? "" },
+        XCTAssertEqual(questionCard.children.count, 2)
+        XCTAssertEqual(questionCard.children.dropFirst().map { $0.viewId ?? "" }, [R.id.questionScroll])
+        let questionScroll: AScrollView = try XCTUnwrap(root.findViewById(R.id.questionScroll))
+        XCTAssertFalse(questionScroll.isFillViewport)
+        XCTAssertEqual(questionScroll.overScrollMode, AView.OVER_SCROLL_NEVER)
+        XCTAssertEqual(questionScroll.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(questionScroll.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        let questionColumn = try XCTUnwrap(questionScroll.children.first as? ALinearLayout)
+        XCTAssertEqual(questionScroll.children.count, 1)
+        XCTAssertEqual(questionColumn.orientation, ALinearLayout.VERTICAL)
+        XCTAssertEqual(questionColumn.children.map { $0.viewId ?? "" },
                        [R.id.questionText, R.id.horseMoveHelpDismissText, R.id.answerStrip, R.id.feedbackText])
+        // Android b0a04a9 (6aeefb4): a header row at least 42dp tall, the "How to shoot" pill and a 17sp topic title.
+        let header = try XCTUnwrap(questionCard.children.first as? ALinearLayout)
+        XCTAssertEqual(header.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(header.minimumHeight, px(42))
+        XCTAssertEqual(header.paddingTop, px(2))
+        XCTAssertEqual(header.paddingBottom, px(3))
         let help: AButton = try XCTUnwrap(root.findViewById(R.id.tutorialHelpButton))
-        XCTAssertEqual(help.layoutParams?.width, px(32))
-        XCTAssertEqual(help.layoutParams?.height, px(32))
+        XCTAssertTrue(header.children.first === help)
+        XCTAssertEqual(help.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(help.layoutParams?.height, px(38))
         XCTAssertEqual(help.paddingTop, 0)
-        XCTAssertEqual(help.paddingLeft, 0)
-        XCTAssertEqual(help.text, getString(R.string.minik_swish_tutorial_help_symbol))
-        XCTAssertEqual(help.contentDescription, getString(R.string.minik_swish_tutorial_help_description))
-        XCTAssertTrue((root.findViewById(R.id.categoryText) as AView?) is OutlinedTextView)
+        XCTAssertEqual(help.paddingBottom, 0)
+        XCTAssertEqual(help.paddingStart, px(7))
+        XCTAssertEqual(help.paddingEnd, px(12))
+        XCTAssertEqual(help.text, getString(R.string.minik_swish_controls_help_button))
+        XCTAssertEqual(help.contentDescription, getString(R.string.minik_swish_controls_help_button))
+        XCTAssertEqual(help.maxLines, 1)
+        XCTAssertEqual(help.textSize, spPx(13))
+        XCTAssertEqual(help.currentTextColor, AColor.parseColor("#174575"))
+        XCTAssertNotNil(help.icon)
+        XCTAssertEqual(help.iconGravity, AButton.ICON_GRAVITY_TEXT_START)
+        XCTAssertEqual(help.iconSize, px(24))
+        XCTAssertEqual(help.iconPadding, px(5))
+        let categoryText: ATextView = try XCTUnwrap(root.findViewById(R.id.categoryText))
+        XCTAssertTrue(categoryText is OutlinedTextView)
+        XCTAssertEqual(categoryText.textSize, spPx(17))
+        XCTAssertEqual(categoryText.gravity, AGravity.CENTER_VERTICAL | AGravity.START)
+        XCTAssertEqual(categoryText.maxLines, Int(Int32.max))
+        XCTAssertEqual((categoryText.layoutParams as? ALinearLayout.LayoutParams)?.marginStart, px(9))
         let questionText: ATextView = try XCTUnwrap(root.findViewById(R.id.questionText))
         XCTAssertTrue(questionText is OutlinedTextView)
-        XCTAssertEqual(questionText.maxLines, 4)
+        // Android 2ba5512: the whole question (no maxLines, no ellipsize).
+        XCTAssertEqual(questionText.maxLines, Int(Int32.max))
+        XCTAssertNil(questionText.ellipsize)
         XCTAssertEqual(questionText.textSize, spPx(15.5))
         XCTAssertFalse(questionText.includeFontPadding)
         XCTAssertEqual(questionText.lineSpacingExtra, Float(px(1)))
@@ -310,7 +368,7 @@ final class Game1Tests: XCTestCase {
         let feedbackText: ATextView = try XCTUnwrap(root.findViewById(R.id.feedbackText))
         XCTAssertTrue(feedbackText is OutlinedTextView)
         XCTAssertEqual(feedbackText.visibility, AView.GONE)
-        XCTAssertEqual(feedbackText.maxLines, 8)
+        XCTAssertEqual(feedbackText.maxLines, Int(Int32.max))
         XCTAssertEqual(feedbackText.textSize, spPx(16))
         XCTAssertEqual((feedbackText.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(4))
 
@@ -322,13 +380,34 @@ final class Game1Tests: XCTestCase {
         XCTAssertTrue(opponentsScroll.isFillViewport)
         XCTAssertNotNil(root.findViewById(R.id.opponentsContainer) as ALinearLayout?)
 
-        // Tutorial card.
-        let tutorialCard: ACardView = try XCTUnwrap(root.findViewById(R.id.tutorialCard))
+        // Tutorial card (Android f5bc7f9: a TutorialPanelCard under the question card, its body in a ScrollView).
+        let tutorialCard: TutorialPanelCard = try XCTUnwrap(root.findViewById(R.id.tutorialCard))
         XCTAssertEqual(tutorialCard.visibility, AView.GONE)
+        XCTAssertEqual(tutorialCard.maxHeightPx, 0)
         let tutorialParams = try XCTUnwrap(tutorialCard.layoutParams as? AConstraintLayout.LayoutParams)
-        XCTAssertEqual(tutorialParams.verticalBias, 0.43)
+        XCTAssertEqual(tutorialParams.width, 0)
+        XCTAssertEqual(tutorialParams.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(tutorialParams.topToBottom, R.id.questionCard)
+        XCTAssertEqual(tutorialParams.topToTop, AConstraintLayout.LayoutParams.UNSET)
+        XCTAssertEqual(tutorialParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(tutorialParams.startToStart, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(tutorialParams.endToEnd, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(tutorialParams.verticalBias, 0)
         XCTAssertEqual(tutorialParams.matchConstraintMaxWidth, px(620))
         XCTAssertEqual(tutorialParams.marginStart, px(14))
+        XCTAssertEqual(tutorialParams.marginEnd, px(14))
+        XCTAssertEqual(tutorialParams.topMargin, px(8))
+        XCTAssertEqual(tutorialParams.bottomMargin, px(8))
+        let tutorialBodyScroll: AScrollView = try XCTUnwrap(root.findViewById(R.id.tutorialBodyScroll))
+        let bodyScrollParams = try XCTUnwrap(tutorialBodyScroll.layoutParams as? ALinearLayout.LayoutParams)
+        XCTAssertEqual(bodyScrollParams.height, 0)
+        XCTAssertEqual(bodyScrollParams.weight, 1)
+        XCTAssertEqual(bodyScrollParams.topMargin, px(4))
+        XCTAssertFalse(tutorialBodyScroll.isFillViewport)
+        // android:requiresFadingEdge="vertical" android:fadingEdgeLength="18dp"
+        XCTAssertEqual((tutorialBodyScroll as? AFadingEdgeScrollView)?.fadingEdgeLengthPx, px(18))
+        let tutorialBodyView: ATextView = try XCTUnwrap(root.findViewById(R.id.tutorialBody))
+        XCTAssertTrue(tutorialBodyView.parentGroup === tutorialBodyScroll)
         XCTAssertEqual(tutorialCard.radius, dimen(18))
         XCTAssertEqual(tutorialCard.cardElevation, dimen(4))
         XCTAssertEqual(tutorialCard.strokeWidth, px(2))
@@ -338,6 +417,14 @@ final class Game1Tests: XCTestCase {
         for id in [R.id.tutorialPrevButton, R.id.tutorialNextButton, R.id.tutorialDismissButton] {
             XCTAssertTrue((root.findViewById(id) as AView?) is TripleShotButton, id)
         }
+        // Android b0a04a9 (d0459c5): Back and Next are filled buttons (pale blue, green with white letters).
+        let tutorialPrev: AButton = try XCTUnwrap(root.findViewById(R.id.tutorialPrevButton))
+        let tutorialNext: AButton = try XCTUnwrap(root.findViewById(R.id.tutorialNextButton))
+        XCTAssertEqual(tutorialPrev.buttonStyle, AButton.Style.FILLED)
+        XCTAssertEqual(tutorialNext.buttonStyle, AButton.Style.FILLED)
+        XCTAssertEqual((tutorialPrev.layoutParams as? ALinearLayout.LayoutParams)?.marginEnd, px(4))
+        XCTAssertEqual((tutorialNext.layoutParams as? ALinearLayout.LayoutParams)?.marginStart, px(4))
+        XCTAssertEqual(tutorialNext.currentTextColor, AColor.WHITE)
 
         // Result overlay.
         let resultOverlay: AFrameLayout = try XCTUnwrap(root.findViewById(R.id.resultOverlay))
@@ -354,6 +441,10 @@ final class Game1Tests: XCTestCase {
         for id in [R.id.resultLeaderboardButton, R.id.resultAgainButton, R.id.resultHomeButton] {
             XCTAssertTrue((root.findViewById(id) as AView?) is TripleShotButton, id)
         }
+        // Android b0a04a9 (741624a): the result's Home is a filled pink button, not an outlined (bare-text) one.
+        let resultHome: AButton = try XCTUnwrap(root.findViewById(R.id.resultHomeButton))
+        XCTAssertEqual(resultHome.buttonStyle, AButton.Style.FILLED)
+        XCTAssertEqual(resultHome.currentTextColor, AColor.WHITE)
         let leaderboard: AButton = try XCTUnwrap(root.findViewById(R.id.resultLeaderboardButton))
         XCTAssertEqual(leaderboard.layoutParams?.height, px(52))
 

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_javascript_001" level="1">
+    <prompt lang="he">איזו מילת מפתח מגדירה משתנה שאי אפשר להציב בו ערך חדש?</prompt>
+    <answer correct="false">let</answer>
+    <answer correct="false">var</answer>
+    <answer correct="false">static</answer>
+    <answer correct="true">const</answer>
+    <explanation lang="he">משתנה const מקבל ערך בהגדרה, ואי אפשר להציב בו ערך אחר בהמשך.</explanation>
+  </question>
+  <question id="prog_javascript_002" level="1">
+    <prompt lang="he">מה עושה console.log("Hi")?</prompt>
+    <answer correct="true">מדפיס את Hi לקונסולה</answer>
+    <answer correct="false">מציג את Hi בחלון קופץ</answer>
+    <answer correct="false">שומר את Hi בקובץ</answer>
+    <answer correct="false">מוחק את הטקסט Hi</answer>
+    <explanation lang="he">console.log כותב ערכים לקונסולת המפתחים, ולכן זה הכלי הנפוץ ביותר לבדיקת קוד.</explanation>
+  </question>
+  <question id="prog_javascript_003" level="1">
+    <prompt lang="he">באילו תווים מתחילה הערה של שורה אחת?</prompt>
+    <answer correct="false">%</answer>
+    <answer correct="true">//</answer>
+    <answer correct="false">--</answer>
+    <answer correct="false">**</answer>
+    <explanation lang="he">כל מה שאחרי // עד סוף השורה הוא הערה שהמנוע מתעלם ממנה. הערה של כמה שורות נכתבת בין /* ל-*/.</explanation>
+  </question>
+  <question id="prog_javascript_004" level="1">
+    <prompt lang="he">מה מחזיר typeof "hello"?</prompt>
+    <answer correct="false">"text"</answer>
+    <answer correct="false">"char"</answer>
+    <answer correct="true">"string"</answer>
+    <answer correct="false">"word"</answer>
+    <explanation lang="he">ערך טקסט בתוך מירכאות הוא מחרוזת (string), ולכן typeof מחזיר "string".</explanation>
+  </question>
+  <question id="prog_javascript_005" level="1">
+    <prompt lang="he">איזו מילת מפתח מגדירה משתנה בתוך בלוק שאפשר לשנות את ערכו בהמשך?</prompt>
+    <answer correct="false">const</answer>
+    <answer correct="true">let</answer>
+    <answer correct="false">function</answer>
+    <answer correct="false">return</answer>
+    <explanation lang="he">let יוצר משתנה שקיים רק בתוך הבלוק { } שלו, ואפשר להציב בו ערכים חדשים.</explanation>
+  </question>
+  <question id="prog_javascript_006" level="1">
+    <prompt lang="he">מה הערך של 2 + 3 * 4?</prompt>
+    <answer correct="false">20</answer>
+    <answer correct="false">24</answer>
+    <answer correct="true">14</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="he">כפל קודם לחיבור: 3 * 4 = 12, ואז 2 + 12 = 14.</explanation>
+  </question>
+  <question id="prog_javascript_007" level="1">
+    <prompt lang="he">מה התוצאה של "5" + 3?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="true">"53"</answer>
+    <answer correct="false">NaN</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">כשאחד הצדדים של + הוא מחרוזת, JavaScript מחברת את הערכים כטקסט, ולכן התוצאה "53".</explanation>
+  </question>
+  <question id="prog_javascript_008" level="1">
+    <prompt lang="he">מה יודפס? let x; console.log(x);</prompt>
+    <answer correct="true">undefined</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">""</answer>
+    <explanation lang="he">משתנה שהוגדר בלי ערך מכיל undefined עד שמציבים בו ערך.</explanation>
+  </question>
+  <question id="prog_javascript_009" level="1">
+    <prompt lang="he">איזו שורה יוצרת מערך עם המספרים 1, 2 ו-3?</prompt>
+    <answer correct="false">const a = (1, 2, 3);</answer>
+    <answer correct="false">const a = {1, 2, 3};</answer>
+    <answer correct="true">const a = [1, 2, 3];</answer>
+    <answer correct="false">const a = &lt;1, 2, 3&gt;;</answer>
+    <explanation lang="he">סוגריים מרובעים יוצרים מערך. סוגריים עגולים עם פסיקים מחזירים רק את הערך האחרון, 3.</explanation>
+  </question>
+  <question id="prog_javascript_010" level="1">
+    <prompt lang="he">מה האינדקס של האיבר הראשון במערך?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">-1</answer>
+    <answer correct="false">תלוי במערך</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="he">הספירה במערכים מתחילה מאפס: האיבר הראשון באינדקס 0, השני באינדקס 1 וכן הלאה.</explanation>
+  </question>
+  <question id="prog_javascript_011" level="1">
+    <prompt lang="he">מה מחזיר [10, 20, 30].length?</prompt>
+    <answer correct="false">30</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">60</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">length הוא מספר האיברים במערך, וכאן יש שלושה איברים.</explanation>
+  </question>
+  <question id="prog_javascript_012" level="1">
+    <prompt lang="he">מה בודק האופרטור ===?</prompt>
+    <answer correct="true">שהערך והטיפוס זהים</answer>
+    <answer correct="false">רק שהערכים נראים דומים</answer>
+    <answer correct="false">שמשתנה קיים</answer>
+    <answer correct="false">שהוצב ערך במשתנה</answer>
+    <explanation lang="he">=== הוא שוויון קפדני: הוא לא ממיר טיפוסים, ולכן 5 === "5" הוא false.</explanation>
+  </question>
+  <question id="prog_javascript_013" level="1">
+    <prompt lang="he">איזו מילת מפתח מגדירה פונקציה?</prompt>
+    <answer correct="false">def</answer>
+    <answer correct="true">function</answer>
+    <answer correct="false">func</answer>
+    <answer correct="false">method</answer>
+    <explanation lang="he">function sayHi() { } מגדיר פונקציה. def ו-func שייכות לשפות אחרות.</explanation>
+  </question>
+  <question id="prog_javascript_014" level="1">
+    <prompt lang="he">מה מחזיר ["a", "b", "c"][1]?</prompt>
+    <answer correct="false">"a"</answer>
+    <answer correct="false">"c"</answer>
+    <answer correct="true">"b"</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">האינדקסים מתחילים מ-0, ולכן אינדקס 1 הוא האיבר השני, "b".</explanation>
+  </question>
+  <question id="prog_javascript_015" level="1">
+    <prompt lang="he">איזה מהערכים הבאים הוא ערך בוליאני?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">"true"</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">"yes"</answer>
+    <explanation lang="he">ערך בוליאני הוא רק true או false, בלי מירכאות. "true" במירכאות הוא מחרוזת.</explanation>
+  </question>
+  <question id="prog_javascript_016" level="1">
+    <prompt lang="he">מה התוצאה של true &amp;&amp; false?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">"truefalse"</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">&amp;&amp; (וגם) מחזיר true רק כששני הצדדים true, ולכן התוצאה false.</explanation>
+  </question>
+  <question id="prog_javascript_017" level="1">
+    <prompt lang="he">מה מחזיר !true?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="he">! הוא אופרטור השלילה: הוא הופך true ל-false ו-false ל-true.</explanation>
+  </question>
+  <question id="prog_javascript_018" level="1">
+    <prompt lang="he">איזו לולאה ממשיכה לרוץ כל עוד התנאי שלה מתקיים?</prompt>
+    <answer correct="true">while</answer>
+    <answer correct="false">if</answer>
+    <answer correct="false">switch</answer>
+    <answer correct="false">return</answer>
+    <explanation lang="he">while (condition) { } מריץ את הבלוק שוב ושוב עד שהתנאי נהיה false.</explanation>
+  </question>
+  <question id="prog_javascript_019" level="1">
+    <prompt lang="he">const name = "Noa"; מה הערך של `Hi ${name}`?</prompt>
+    <answer correct="false">"Hi ${name}"</answer>
+    <answer correct="false">"Hi name"</answer>
+    <answer correct="true">"Hi Noa"</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">מחרוזת בין גרשיים הפוכים (backticks) היא template literal, ו-${...} משבץ בה את ערך הביטוי.</explanation>
+  </question>
+  <question id="prog_javascript_020" level="1">
+    <prompt lang="he">מה מחזיר Math.max(3, 7, 5)?</prompt>
+    <answer correct="true">7</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">15</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="he">Math.max מחזיר את המספר הגדול ביותר מבין אלה שהועברו אליו.</explanation>
+  </question>
+  <question id="prog_javascript_021" level="1">
+    <prompt lang="he">מה הערך של 10 % 3?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">0.3</answer>
+    <answer correct="false">30</answer>
+    <explanation lang="he">% מחזיר את השארית של חילוק: 10 לחלק ל-3 זה 3 ושארית 1.</explanation>
+  </question>
+  <question id="prog_javascript_022" level="1">
+    <prompt lang="he">איזו מתודה מוסיפה איבר לסוף מערך?</prompt>
+    <answer correct="false">pop</answer>
+    <answer correct="false">shift</answer>
+    <answer correct="false">add</answer>
+    <answer correct="true">push</answer>
+    <explanation lang="he">push מוסיפה איבר אחד או יותר לסוף המערך ומחזירה את האורך החדש.</explanation>
+  </question>
+  <question id="prog_javascript_023" level="1">
+    <prompt lang="he">מה מחזיר "JavaScript".length?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">9</answer>
+    <answer correct="false">11</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">length סופר את התווים במחרוזת, וב-JavaScript יש 10 תווים.</explanation>
+  </question>
+  <question id="prog_javascript_024" level="1">
+    <prompt lang="he">איזו פקודה מחזירה ערך מפונקציה?</prompt>
+    <answer correct="false">break</answer>
+    <answer correct="true">return</answer>
+    <answer correct="false">output</answer>
+    <answer correct="false">send</answer>
+    <explanation lang="he">return מסיים את הפונקציה ומעביר את הערך לקוד שקרא לה.</explanation>
+  </question>
+  <question id="prog_javascript_025" level="1">
+    <prompt lang="he">באיזו תגית HTML מוסיפים JavaScript לדף אינטרנט?</prompt>
+    <answer correct="false">&lt;js&gt;</answer>
+    <answer correct="false">&lt;code&gt;</answer>
+    <answer correct="false">&lt;link&gt;</answer>
+    <answer correct="true">&lt;script&gt;</answer>
+    <explanation lang="he">את הקוד כותבים בתוך &lt;script&gt;, או טוענים קובץ עם &lt;script src="app.js"&gt;.</explanation>
+  </question>
+  <question id="prog_javascript_026" level="1">
+    <prompt lang="he">const user = { name: "Dana" }; איך ניגשים למאפיין name?</prompt>
+    <answer correct="true">user.name</answer>
+    <answer correct="false">user-&gt;name</answer>
+    <answer correct="false">user(name)</answer>
+    <answer correct="false">user::name</answer>
+    <explanation lang="he">גישה למאפיין נעשית בסימון נקודה. גם user["name"] עובד.</explanation>
+  </question>
+  <question id="prog_javascript_027" level="1">
+    <prompt lang="he">מה מחזיר "abc".toUpperCase()?</prompt>
+    <answer correct="false">"Abc"</answer>
+    <answer correct="false">"abc"</answer>
+    <answer correct="false">"aBC"</answer>
+    <answer correct="true">"ABC"</answer>
+    <explanation lang="he">toUpperCase מחזירה מחרוזת חדשה שבה כל האותיות גדולות.</explanation>
+  </question>
+  <question id="prog_javascript_028" level="1">
+    <prompt lang="he">let x = 5; x++; מה הערך של x עכשיו?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">"5+"</answer>
+    <explanation lang="he">++ מוסיף 1 למשתנה, ולכן x נהיה 6.</explanation>
+  </question>
+  <question id="prog_javascript_029" level="1">
+    <prompt lang="he">let s = 10; s += 5; מה הערך של s עכשיו?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">"105"</answer>
+    <answer correct="true">15</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">s += 5 הוא קיצור של s = s + 5, ולכן s נהיה 15.</explanation>
+  </question>
+  <question id="prog_javascript_030" level="1">
+    <prompt lang="he">מה מחזיר typeof 42?</prompt>
+    <answer correct="false">"integer"</answer>
+    <answer correct="false">"int"</answer>
+    <answer correct="false">"digit"</answer>
+    <answer correct="true">"number"</answer>
+    <explanation lang="he">ב-JavaScript יש טיפוס מספר אחד גם למספרים שלמים וגם לעשרוניים: "number".</explanation>
+  </question>
+  <question id="prog_javascript_031" level="1">
+    <prompt lang="he">מה מחזיר Number("abc")?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">"abc"</answer>
+    <answer correct="true">NaN</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">"abc" אינו מספר תקין, ולכן ההמרה מחזירה NaN, כלומר Not a Number.</explanation>
+  </question>
+  <question id="prog_javascript_032" level="1">
+    <prompt lang="he">איזו מתודה מסירה את האיבר האחרון ממערך?</prompt>
+    <answer correct="false">push</answer>
+    <answer correct="false">shift</answer>
+    <answer correct="true">pop</answer>
+    <answer correct="false">slice</answer>
+    <explanation lang="he">pop מסירה את האיבר האחרון ומחזירה אותו. shift מסירה את הראשון.</explanation>
+  </question>
+  <question id="prog_javascript_033" level="1">
+    <prompt lang="he">האם JavaScript ו-Java הן אותה שפה?</prompt>
+    <answer correct="true">לא, אלה שתי שפות שונות</answer>
+    <answer correct="false">כן, JavaScript זה קיצור של Java</answer>
+    <answer correct="false">כן, אבל בדפדפן</answer>
+    <answer correct="false">לא, Java רצה רק בדפדפן</answer>
+    <explanation lang="he">למרות השמות הדומים, אלה שפות נפרדות עם תכנון ושימושים שונים.</explanation>
+  </question>
+  <question id="prog_javascript_034" level="1">
+    <prompt lang="he">מה מחזיר ["a", "b"].join("-")?</prompt>
+    <answer correct="false">["a-b"]</answer>
+    <answer correct="false">"ab"</answer>
+    <answer correct="true">"a-b"</answer>
+    <answer correct="false">"-a-b-"</answer>
+    <explanation lang="he">join בונה מחרוזת אחת מהאיברים, עם המפריד שהועבר ביניהם.</explanation>
+  </question>
+  <question id="prog_javascript_035" level="1">
+    <prompt lang="he">כמה פעמים זה רץ? for (let i = 0; i &lt; 3; i++) { }</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">לנצח</answer>
+    <explanation lang="he">i מקבל את הערכים 0, 1 ו-2. כש-i מגיע ל-3 התנאי i &lt; 3 כבר לא מתקיים, והלולאה נעצרת.</explanation>
+  </question>
+  <question id="prog_javascript_036" level="1">
+    <prompt lang="he">מה עושה alert("Hi") בדפדפן?</prompt>
+    <answer correct="false">כותב את Hi לקונסולה</answer>
+    <answer correct="false">שולח את Hi לשרת</answer>
+    <answer correct="false">מוסיף את Hi לכותרת הדף</answer>
+    <answer correct="true">מציג חלון קופץ עם Hi</answer>
+    <explanation lang="he">alert פותח חלונית קטנה עם ההודעה ומחכה עד שסוגרים אותה.</explanation>
+  </question>
+  <question id="prog_javascript_037" level="1">
+    <prompt lang="he">איזה כלי מאפשר להריץ JavaScript מחוץ לדפדפן, למשל בשרת?</prompt>
+    <answer correct="true">Node.js</answer>
+    <answer correct="false">HTML</answer>
+    <answer correct="false">CSS</answer>
+    <answer correct="false">JSON</answer>
+    <explanation lang="he">Node.js היא סביבת ריצה שמריצה JavaScript במחשבים ובשרתים, לא רק בדפי אינטרנט.</explanation>
+  </question>
+  <question id="prog_javascript_038" level="1">
+    <prompt lang="he">מה מחזיר parseInt("42px")?</prompt>
+    <answer correct="false">NaN</answer>
+    <answer correct="false">"42px"</answer>
+    <answer correct="true">42</answer>
+    <answer correct="false">"42"</answer>
+    <explanation lang="he">parseInt קורא ספרות מתחילת המחרוזת ועוצר בתו הראשון שאינו ספרה, ולכן מחזיר 42.</explanation>
+  </question>
+  <question id="prog_javascript_039" level="1">
+    <prompt lang="he">באיזה טווח נמצא הערך שמחזיר Math.random()?</prompt>
+    <answer correct="false">מספרים שלמים בין 1 ל-10</answer>
+    <answer correct="true">0 ומעלה, אבל פחות מ-1</answer>
+    <answer correct="false">בין מינוס 1 ל-1</answer>
+    <answer correct="false">כל מספר שהוא</answer>
+    <explanation lang="he">Math.random מחזיר מספר עשרוני שהוא לפחות 0 ותמיד קטן מ-1.</explanation>
+  </question>
+  <question id="prog_javascript_040" level="1">
+    <prompt lang="he">האם myName ו-myname הם אותו משתנה?</prompt>
+    <answer correct="true">לא, גודל האותיות משנה</answer>
+    <answer correct="false">כן, גודל האותיות לא משנה</answer>
+    <answer correct="false">רק בתוך פונקציות</answer>
+    <answer correct="false">רק אם הוגדרו עם var</answer>
+    <explanation lang="he">JavaScript מבחינה בין אותיות גדולות לקטנות, ולכן אלה שני שמות נפרדים.</explanation>
+  </question>
+  <question id="prog_javascript_041" level="2">
+    <prompt lang="he">איזה מהערכים הבאים הוא falsy?</prompt>
+    <answer correct="false">"0"</answer>
+    <answer correct="false">[]</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">"false"</answer>
+    <explanation lang="he">0 הוא falsy. מחרוזות לא ריקות כמו "0" ו-"false" וכל מערך, גם [], הם truthy.</explanation>
+  </question>
+  <question id="prog_javascript_042" level="2">
+    <prompt lang="he">מה מחזיר typeof null?</prompt>
+    <answer correct="false">"null"</answer>
+    <answer correct="false">"undefined"</answer>
+    <answer correct="false">"empty"</answer>
+    <answer correct="true">"object"</answer>
+    <explanation lang="he">זה באג מפורסם מהגרסאות הראשונות של השפה שנשמר לתאימות: typeof null מחזיר "object".</explanation>
+  </question>
+  <question id="prog_javascript_043" level="2">
+    <prompt lang="he">איזו בדיקה מגלה בוודאות אם הערך v הוא מערך?</prompt>
+    <answer correct="false">typeof v === "array"</answer>
+    <answer correct="true">Array.isArray(v)</answer>
+    <answer correct="false">v.length &gt; 0</answer>
+    <answer correct="false">v == []</answer>
+    <explanation lang="he">typeof מחזיר "object" עבור מערכים, ואילו Array.isArray(v) מחזיר true רק למערכים אמיתיים.</explanation>
+  </question>
+  <question id="prog_javascript_044" level="2">
+    <prompt lang="he">מה התוצאה של "5" == 5?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">== ממיר את המחרוזת למספר לפני ההשוואה, ולכן התוצאה true. עם === התוצאה הייתה false.</explanation>
+  </question>
+  <question id="prog_javascript_045" level="2">
+    <prompt lang="he">מה מחזיר [1, 2, 3].map(x =&gt; x * 2)?</prompt>
+    <answer correct="true">[2, 4, 6]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">[2]</answer>
+    <explanation lang="he">map מפעילה את הפונקציה על כל איבר ומחזירה מערך חדש של התוצאות.</explanation>
+  </question>
+  <question id="prog_javascript_046" level="2">
+    <prompt lang="he">מה מחזיר [1, 2, 3, 4].filter(n =&gt; n % 2 === 0)?</prompt>
+    <answer correct="false">[1, 3]</answer>
+    <answer correct="true">[2, 4]</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">[false, true, false, true]</answer>
+    <explanation lang="he">filter משאירה רק את האיברים שעבורם הפונקציה מחזירה true: המספרים הזוגיים 2 ו-4.</explanation>
+  </question>
+  <question id="prog_javascript_047" level="2">
+    <prompt lang="he">const add = (a, b) =&gt; a + b; מה מחזיר add(2, 3)?</prompt>
+    <answer correct="false">"23"</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">פונקציית חץ בלי סוגריים מסולסלים מחזירה את הביטוי שלה אוטומטית, ולכן a + b נותן 5.</explanation>
+  </question>
+  <question id="prog_javascript_048" level="2">
+    <prompt lang="he">function f(a = 1) { return a; } מה מחזיר f()?</prompt>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">a = 1 הוא ערך ברירת מחדל לפרמטר, והוא נכנס לתוקף כשהארגומנט חסר (undefined).</explanation>
+  </question>
+  <question id="prog_javascript_049" level="2">
+    <prompt lang="he">מה מחזיר "hello".slice(1, 3)?</prompt>
+    <answer correct="false">"hel"</answer>
+    <answer correct="true">"el"</answer>
+    <answer correct="false">"ell"</answer>
+    <answer correct="false">"he"</answer>
+    <explanation lang="he">slice(1, 3) לוקחת תווים מאינדקס 1 ועד אינדקס 3, לא כולל: "e" ו-"l".</explanation>
+  </question>
+  <question id="prog_javascript_050" level="2">
+    <prompt lang="he">מה מחזיר "a,b,c".split(",")?</prompt>
+    <answer correct="false">"abc"</answer>
+    <answer correct="true">["a", "b", "c"]</answer>
+    <answer correct="false">["a,b,c"]</answer>
+    <answer correct="false">["a", ",", "b", ",", "c"]</answer>
+    <explanation lang="he">split חותכת את המחרוזת בכל פסיק ומחזירה מערך של החלקים.</explanation>
+  </question>
+  <question id="prog_javascript_051" level="2">
+    <prompt lang="he">מה מחזיר [3, 1, 2].includes(2)?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">-1</answer>
+    <explanation lang="he">includes מחזירה true אם הערך נמצא במערך, ו-false אם לא.</explanation>
+  </question>
+  <question id="prog_javascript_052" level="2">
+    <prompt lang="he">מה מחזיר ["x", "y"].indexOf("z")?</prompt>
+    <answer correct="true">-1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">indexOf מחזירה את המיקום של הערך, או מינוס 1 כשהערך לא נמצא במערך.</explanation>
+  </question>
+  <question id="prog_javascript_053" level="2">
+    <prompt lang="he">מה מחזיר Object.keys({ a: 1, b: 2 })?</prompt>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[["a", 1], ["b", 2]]</answer>
+    <answer correct="true">["a", "b"]</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">Object.keys מחזירה מערך של שמות המאפיינים של האובייקט. Object.values הייתה מחזירה [1, 2].</explanation>
+  </question>
+  <question id="prog_javascript_054" level="2">
+    <prompt lang="he">מה מחזיר JSON.stringify({ a: 1 })?</prompt>
+    <answer correct="false">האובייקט { a: 1 }</answer>
+    <answer correct="true">המחרוזת {"a":1}</answer>
+    <answer correct="false">המחרוזת [object Object]</answer>
+    <answer correct="false">המחרוזת a=1</answer>
+    <explanation lang="he">JSON.stringify הופכת ערך לטקסט JSON. המפתחות מקבלים מירכאות כפולות ולא נוספים רווחים.</explanation>
+  </question>
+  <question id="prog_javascript_055" level="2">
+    <prompt lang="he">מה מחזיר JSON.parse('{"n":5}').n?</prompt>
+    <answer correct="false">"5"</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">"n"</answer>
+    <explanation lang="he">JSON.parse הופכת טקסט JSON בחזרה לאובייקט, ולכן המאפיין n הוא המספר 5.</explanation>
+  </question>
+  <question id="prog_javascript_056" level="2">
+    <prompt lang="he">מה מחזיר [...[1, 2], 3]?</prompt>
+    <answer correct="false">[[1, 2], 3]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[3, 1, 2]</answer>
+    <answer correct="true">[1, 2, 3]</answer>
+    <explanation lang="he">תחביר הפריסה (spread) ... פורס את איברי המערך הפנימי לתוך המערך החדש.</explanation>
+  </question>
+  <question id="prog_javascript_057" level="2">
+    <prompt lang="he">const [a, b] = [10, 20]; מה הערך של a?</prompt>
+    <answer correct="false">[10, 20]</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">פירוק מערך (destructuring) מציב איברים לפי המיקום: a מקבל את הראשון ו-b את השני.</explanation>
+  </question>
+  <question id="prog_javascript_058" level="2">
+    <prompt lang="he">const { y } = { x: 1, y: 2 }; מה הערך של y?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">{ y: 2 }</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">פירוק אובייקט בוחר מאפיינים לפי השם ולא לפי המיקום, ולכן y מקבל את הערך 2.</explanation>
+  </question>
+  <question id="prog_javascript_059" level="2">
+    <prompt lang="he">ב-switch, מה קורה אם ב-case שהתאים אין break?</prompt>
+    <answer correct="false">ה-switch מתחיל מחדש</answer>
+    <answer correct="false">נזרקת SyntaxError</answer>
+    <answer correct="true">הביצוע ממשיך ל-case הבא</answer>
+    <answer correct="false">רק default רץ</answer>
+    <explanation lang="he">בלי break הקוד ממשיך אל ה-case הבאים, עד break או עד סוף ה-switch.</explanation>
+  </question>
+  <question id="prog_javascript_060" level="2">
+    <prompt lang="he">לשם מה משתמשים ב-try...catch?</prompt>
+    <answer correct="false">כדי לחזור על קוד עד שיצליח</answer>
+    <answer correct="false">כדי למדוד מהירות קוד</answer>
+    <answer correct="false">כדי להגדיר משתנים פרטיים</answer>
+    <answer correct="true">כדי לטפל בשגיאות בלי קריסה</answer>
+    <explanation lang="he">אם קוד בתוך try זורק שגיאה, הביצוע עובר ל-catch, ושם אפשר לטפל בה.</explanation>
+  </question>
+  <question id="prog_javascript_061" level="2">
+    <prompt lang="he">מה עושה setTimeout(fn, 1000)?</prompt>
+    <answer correct="false">מריץ את fn כל שנייה</answer>
+    <answer correct="false">עוצר את כל הקוד לשנייה</answer>
+    <answer correct="false">מריץ את fn אלף פעמים</answer>
+    <answer correct="true">מריץ את fn פעם אחת אחרי כשנייה</answer>
+    <explanation lang="he">setTimeout מתזמן את fn לריצה אחת אחרי 1000 מילישניות לפחות, בלי לעצור את שאר הקוד.</explanation>
+  </question>
+  <question id="prog_javascript_062" level="2">
+    <prompt lang="he">איזו פונקציה עוצרת טיימר שהופעל עם setInterval?</prompt>
+    <answer correct="true">clearInterval</answer>
+    <answer correct="false">stopInterval</answer>
+    <answer correct="false">setInterval(null)</answer>
+    <answer correct="false">removeTimer</answer>
+    <explanation lang="he">setInterval מחזיר מזהה. העברת המזהה ל-clearInterval עוצרת את הקריאות החוזרות.</explanation>
+  </question>
+  <question id="prog_javascript_063" level="2">
+    <prompt lang="he">מה מחזיר document.getElementById("title") כשהאלמנט קיים?</prompt>
+    <answer correct="true">את האלמנט שה-id שלו "title"</answer>
+    <answer correct="false">את הטקסט שבתוך האלמנט</answer>
+    <answer correct="false">מערך של כל האלמנטים</answer>
+    <answer correct="false">true</answer>
+    <explanation lang="he">הוא מחזיר את אלמנט ה-DOM שה-id שלו הוא "title", או null אם אין אלמנט כזה.</explanation>
+  </question>
+  <question id="prog_javascript_064" level="2">
+    <prompt lang="he">איזו שורה מריצה את fn כשלוחצים על הכפתור btn?</prompt>
+    <answer correct="false">btn.click = fn;</answer>
+    <answer correct="false">btn.on("click", fn);</answer>
+    <answer correct="false">btn.listen(fn);</answer>
+    <answer correct="true">btn.addEventListener("click", fn);</answer>
+    <explanation lang="he">addEventListener רושם את fn כמאזין שנקרא בכל פעם שמתרחש אירוע click.</explanation>
+  </question>
+  <question id="prog_javascript_065" level="2">
+    <prompt lang="he">מה הטווח (scope) של משתנה שהוגדר עם var?</prompt>
+    <answer correct="false">טווח בלוק, כמו let</answer>
+    <answer correct="false">הוא תמיד גלובלי</answer>
+    <answer correct="true">טווח פונקציה</answer>
+    <answer correct="false">רק השורה הנוכחית</answer>
+    <explanation lang="he">var מתעלם מבלוקים { } כמו if ו-for. הוא שייך לכל הפונקציה שמכילה אותו, או לטווח הגלובלי מחוץ לפונקציה.</explanation>
+  </question>
+  <question id="prog_javascript_066" level="2">
+    <prompt lang="he">const x = 10; מה הערך של x &gt; 5 ? "big" : "small"?</prompt>
+    <answer correct="false">"small"</answer>
+    <answer correct="true">"big"</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">אופרטור התנאי (ternary) מחזיר את מה שאחרי ? כשהתנאי מתקיים, ואת מה שאחרי : כשלא.</explanation>
+  </question>
+  <question id="prog_javascript_067" level="2">
+    <prompt lang="he">מה מחזיר 0.1 + 0.2 === 0.3?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">NaN</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">0.3</answer>
+    <explanation lang="he">שברים עשרוניים נשמרים בבינארי, ולכן 0.1 + 0.2 הוא 0.30000000000000004 ולא בדיוק 0.3.</explanation>
+  </question>
+  <question id="prog_javascript_068" level="2">
+    <prompt lang="he">מה מחזיר Number("12") + 1?</prompt>
+    <answer correct="false">"121"</answer>
+    <answer correct="false">"13"</answer>
+    <answer correct="false">NaN</answer>
+    <answer correct="true">13</answer>
+    <explanation lang="he">Number("12") ממיר קודם את המחרוזת למספר 12, ולכן + מחבר מספרים: 13.</explanation>
+  </question>
+  <question id="prog_javascript_069" level="2">
+    <prompt lang="he">מה ידפיס for (const v of ["a", "b"]) console.log(v)?</prompt>
+    <answer correct="true">a ואז b</answer>
+    <answer correct="false">0 ואז 1</answer>
+    <answer correct="false">["a", "b"] פעם אחת</answer>
+    <answer correct="false">כלום</answer>
+    <explanation lang="he">for...of עובר על הערכים של מבנה איטרבילי כמו מערך, ולא על האינדקסים.</explanation>
+  </question>
+  <question id="prog_javascript_070" level="2">
+    <prompt lang="he">על מה עוברת לולאת for...in באובייקט רגיל?</prompt>
+    <answer correct="false">על הערכים שלו</answer>
+    <answer correct="true">על שמות המאפיינים (המפתחות)</answer>
+    <answer correct="false">רק על המתודות שלו</answer>
+    <answer correct="false">רק על ה-prototype שלו</answer>
+    <explanation lang="he">for (const key in obj) עוברת על שמות המאפיינים הניתנים למנייה. לערכים יש Object.values.</explanation>
+  </question>
+  <question id="prog_javascript_071" level="2">
+    <prompt lang="he">מה מחזיר Math.floor(4.7)?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">4.7</answer>
+    <answer correct="false">4.5</answer>
+    <explanation lang="he">Math.floor מעגלת כלפי מטה למספר השלם הקרוב. Math.round(4.7) הייתה מחזירה 5.</explanation>
+  </question>
+  <question id="prog_javascript_072" level="2">
+    <prompt lang="he">מה מחזיר (3.14159).toFixed(2)?</prompt>
+    <answer correct="false">המספר 3.14</answer>
+    <answer correct="false">המספר 3.15</answer>
+    <answer correct="true">המחרוזת "3.14"</answer>
+    <answer correct="false">המחרוזת "3.1"</answer>
+    <explanation lang="he">toFixed מעגלת למספר הספרות שאחרי הנקודה ומחזירה את התוצאה כמחרוזת.</explanation>
+  </question>
+  <question id="prog_javascript_073" level="2">
+    <prompt lang="he">let s = "cat"; s.toUpperCase(); מה הערך של s עכשיו?</prompt>
+    <answer correct="true">"cat"</answer>
+    <answer correct="false">"CAT"</answer>
+    <answer correct="false">"Cat"</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">מחרוזות אינן ניתנות לשינוי. toUpperCase מחזירה מחרוזת חדשה, ו-s לא משתנה אלא אם מציבים בו מחדש.</explanation>
+  </question>
+  <question id="prog_javascript_074" level="2">
+    <prompt lang="he">const a = [1]; const b = a; b.push(2); מה הערך של a.length?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="he">b = a מעתיק את ההפניה ולא את המערך, ולכן שני השמות מצביעים על אותו מערך.</explanation>
+  </question>
+  <question id="prog_javascript_075" level="2">
+    <prompt lang="he">const obj = { n: 1 }; obj.n = 2; מה קורה?</prompt>
+    <answer correct="false">TypeError כי obj הוא const</answer>
+    <answer correct="true">obj.n נהיה 2</answer>
+    <answer correct="false">obj.n נשאר 1</answer>
+    <answer correct="false">obj נהיה 2</answer>
+    <explanation lang="he">const מונע הצבה מחדש למשתנה, אבל לא מונע שינוי של האובייקט שהוא מצביע עליו.</explanation>
+  </question>
+  <question id="prog_javascript_076" level="2">
+    <prompt lang="he">איזו מתודה מחזירה את האיבר הראשון שעומד בתנאי?</prompt>
+    <answer correct="false">filter</answer>
+    <answer correct="false">some</answer>
+    <answer correct="true">find</answer>
+    <answer correct="false">indexOf</answer>
+    <explanation lang="he">find מחזירה את האיבר הראשון שעבורו הפונקציה מחזירה true, או undefined אם אין כזה.</explanation>
+  </question>
+  <question id="prog_javascript_077" level="2">
+    <prompt lang="he">const user = {}; מה הערך של user.address?.city?</prompt>
+    <answer correct="true">undefined</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">""</answer>
+    <explanation lang="he">?. עוצר ומחזיר undefined כשהערך שלפניו הוא null או undefined, במקום לזרוק שגיאה.</explanation>
+  </question>
+  <question id="prog_javascript_078" level="2">
+    <prompt lang="he">מה מחזיר 0 ?? 5?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">?? מחליף רק null או undefined. 0 אינו אחד מהם ולכן נשאר. (0 || 5 היה מחזיר 5.)</explanation>
+  </question>
+  <question id="prog_javascript_079" level="2">
+    <prompt lang="he">למה משמש npm בעיקר?</prompt>
+    <answer correct="false">להרצת JavaScript בדפדפן</answer>
+    <answer correct="false">לעיצוב דפי HTML</answer>
+    <answer correct="false">להידור JavaScript לקוד מכונה</answer>
+    <answer correct="true">להתקנה ולניהול של חבילות</answer>
+    <explanation lang="he">npm הוא מנהל החבילות שמגיע עם Node.js. הוא מתקין ספריות ומריץ סקריפטים מ-package.json.</explanation>
+  </question>
+  <question id="prog_javascript_080" level="2">
+    <prompt lang="he">מה זה ה-DOM?</prompt>
+    <answer correct="false">ספריית JavaScript</answer>
+    <answer correct="false">מסד נתונים בתוך הדפדפן</answer>
+    <answer correct="false">שרת של דפי אינטרנט</answer>
+    <answer correct="true">עץ של אובייקטים שמייצג את הדף</answer>
+    <explanation lang="he">ה-DOM (Document Object Model) מייצג את דף ה-HTML כאובייקטים, וכך JavaScript יכולה לקרוא ולעדכן אותו.</explanation>
+  </question>
+  <question id="prog_javascript_081" level="3">
+    <prompt lang="he">מה זה closure?</prompt>
+    <answer correct="true">פונקציה שזוכרת את הטווח החיצוני שלה</answer>
+    <answer correct="false">פונקציה שסיימה לרוץ</answer>
+    <answer correct="false">פונקציה בלי פרמטרים</answer>
+    <answer correct="false">אובייקט שאי אפשר לשנות</answer>
+    <explanation lang="he">closure שומר גישה למשתני הטווח שבו נוצר, גם אחרי שהפונקציה החיצונית סיימה לרוץ.</explanation>
+  </question>
+  <question id="prog_javascript_082" level="3">
+    <prompt lang="he">מה מחזיר [1, 2, 3, 4].reduce((a, b) =&gt; a + b, 0)?</prompt>
+    <answer correct="false">[1, 3, 6, 10]</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">24</answer>
+    <explanation lang="he">reduce מעביר צובר לאורך המערך: 0+1+2+3+4 = 10. המערך [1, 3, 6, 10] הוא סכום מצטבר, לא מה ש-reduce מחזיר.</explanation>
+  </question>
+  <question id="prog_javascript_083" level="3">
+    <prompt lang="he">const o = { n: 1, f() { return this.n; } }; מה מחזיר o.f()?</prompt>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">הפונקציה f</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">TypeError</answer>
+    <explanation lang="he">כשקוראים לפונקציה בצורה o.f(), ה-this הוא האובייקט שלפני הנקודה, ולכן this.n הוא 1.</explanation>
+  </question>
+  <question id="prog_javascript_084" level="3">
+    <prompt lang="he">איך נקבע this בתוך פונקציית חץ?</prompt>
+    <answer correct="true">נלקח מהטווח שמסביב</answer>
+    <answer correct="false">הוא תמיד האובייקט הגלובלי</answer>
+    <answer correct="false">הוא פונקציית החץ עצמה</answer>
+    <answer correct="false">נקבע מחדש בכל קריאה לפי הקורא</answer>
+    <explanation lang="he">לפונקציית חץ אין this משלה. היא משתמשת ב-this של הקוד שמסביבה, ו-call או bind לא משנים אותו.</explanation>
+  </question>
+  <question id="prog_javascript_085" level="3">
+    <prompt lang="he">מה מחזיר fn.bind(obj)?</prompt>
+    <answer correct="false">את התוצאה של הקריאה ל-fn</answer>
+    <answer correct="false">את obj עם fn בתוכו</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">פונקציה חדשה שה-this שלה הוא obj</answer>
+    <explanation lang="he">bind לא קוראת ל-fn. היא מחזירה פונקציה חדשה שתמיד רצה עם this ששווה ל-obj.</explanation>
+  </question>
+  <question id="prog_javascript_086" level="3">
+    <prompt lang="he">במה apply שונה מ-call?</prompt>
+    <answer correct="false">apply מחזירה פונקציה חדשה</answer>
+    <answer correct="false">apply לא יכולה לקבוע את this</answer>
+    <answer correct="true">apply מקבלת את הארגומנטים במערך</answer>
+    <answer correct="false">apply מריצה את הפונקציה מאוחר יותר</answer>
+    <explanation lang="he">שתיהן קוראות ל-fn מיד עם this נתון. call מקבלת ארגומנטים אחד-אחד, ו-apply מקבלת אותם במערך.</explanation>
+  </question>
+  <question id="prog_javascript_087" level="3">
+    <prompt lang="he">מהם שלושת המצבים של Promise?</prompt>
+    <answer correct="false">started, running, stopped</answer>
+    <answer correct="true">pending, fulfilled, rejected</answer>
+    <answer correct="false">waiting, done, failed</answer>
+    <answer correct="false">open, closed, error</answer>
+    <explanation lang="he">Promise מתחיל במצב pending ומוכרע פעם אחת בלבד: fulfilled עם ערך או rejected עם סיבה.</explanation>
+  </question>
+  <question id="prog_javascript_088" level="3">
+    <prompt lang="he">מה עושה Promise.all אם אחד ה-Promises שלו נדחה?</prompt>
+    <answer correct="true">נדחה מיד עם אותה סיבה</answer>
+    <answer correct="false">מחכה ומחזיר את כל התוצאות בכל זאת</answer>
+    <answer correct="false">מדלג עליו ומחזיר את השאר</answer>
+    <answer correct="false">מנסה שוב את ה-Promise שנדחה</answer>
+    <explanation lang="he">Promise.all מתממש רק כשכל ה-Promises מתממשים. הדחייה הראשונה דוחה את כל התוצאה.</explanation>
+  </question>
+  <question id="prog_javascript_089" level="3">
+    <prompt lang="he">מה פונקציית async מחזירה תמיד?</prompt>
+    <answer correct="false">את הערך שהיא מחזירה, ישירות</answer>
+    <answer correct="true">Promise</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">פונקציית callback</answer>
+    <explanation lang="he">פונקציית async עוטפת את התוצאה ב-Promise: ערך מוחזר מממש אותו, ושגיאה שנזרקת דוחה אותו.</explanation>
+  </question>
+  <question id="prog_javascript_090" level="3">
+    <prompt lang="he">מה יודפס? console.log(a); var a = 1;</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">ReferenceError</answer>
+    <answer correct="true">undefined</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">הצהרות var מורמות (hoisting) לראש הטווח ומקבלות undefined. ההצבה = 1 קורית רק בשורה שלה.</explanation>
+  </question>
+  <question id="prog_javascript_091" level="3">
+    <prompt lang="he">מה קורה כאן? console.log(b); let b = 1;</prompt>
+    <answer correct="false">מודפס undefined</answer>
+    <answer correct="false">מודפס 1</answer>
+    <answer correct="false">מודפס null</answer>
+    <answer correct="true">נזרקת ReferenceError</answer>
+    <explanation lang="he">גם let מורם, אבל הוא נמצא ב-TDZ (Temporal Dead Zone) עד שהשורה שלו רצה, וקריאה מוקדמת זורקת שגיאה.</explanation>
+  </question>
+  <question id="prog_javascript_092" level="3">
+    <prompt lang="he">sayHi(); function sayHi() { console.log("hi"); } מה קורה?</prompt>
+    <answer correct="false">ReferenceError</answer>
+    <answer correct="true">מודפס hi</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="false">לא קורה כלום</answer>
+    <explanation lang="he">הצהרות function מורמות יחד עם הגוף שלהן, ולכן אפשר לקרוא להן עוד לפני השורה שבה הן כתובות.</explanation>
+  </question>
+  <question id="prog_javascript_093" level="3">
+    <prompt lang="he">for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log(i)); מה יודפס?</prompt>
+    <answer correct="false">0 1 2</answer>
+    <answer correct="true">3 3 3</answer>
+    <answer correct="false">0 0 0</answer>
+    <answer correct="false">1 2 3</answer>
+    <explanation lang="he">var יוצר i אחד משותף. הקריאות רצות אחרי הלולאה, כש-i כבר 3. עם let היה מודפס 0 1 2.</explanation>
+  </question>
+  <question id="prog_javascript_094" level="3">
+    <prompt lang="he">const o = { get x() { return 5; } }; מה הערך של o.x?</prompt>
+    <answer correct="false">הפונקציה x</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">TypeError</answer>
+    <explanation lang="he">get מגדיר getter: קריאת o.x מריצה את הפונקציה ומחזירה את התוצאה, בלי סוגריים.</explanation>
+  </question>
+  <question id="prog_javascript_095" level="3">
+    <prompt lang="he">מה מחזיר [10, 1, 2].sort()?</prompt>
+    <answer correct="false">[1, 2, 10]</answer>
+    <answer correct="false">[10, 2, 1]</answer>
+    <answer correct="false">[2, 1, 10]</answer>
+    <answer correct="true">[1, 10, 2]</answer>
+    <explanation lang="he">בלי פונקציית השוואה, sort משווה את הערכים כמחרוזות, ו-"10" בא לפני "2".</explanation>
+  </question>
+  <question id="prog_javascript_096" level="3">
+    <prompt lang="he">איזו פונקציית השוואה ממיינת מספרים מהקטן לגדול?</prompt>
+    <answer correct="true">(a, b) =&gt; a - b</answer>
+    <answer correct="false">(a, b) =&gt; b - a</answer>
+    <answer correct="false">(a, b) =&gt; a &gt; b</answer>
+    <answer correct="false">(a, b) =&gt; a + b</answer>
+    <explanation lang="he">תוצאה שלילית מציבה את a קודם ותוצאה חיובית את b, ולכן a - b נותן סדר עולה.</explanation>
+  </question>
+  <question id="prog_javascript_097" level="3">
+    <prompt lang="he">מה מחזיר [1, 2, 3].every(n =&gt; n &gt; 0)?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">[true, true, true]</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">every מחזירה true רק אם הפונקציה מחזירה true לכל האיברים. ל-some מספיק איבר אחד.</explanation>
+  </question>
+  <question id="prog_javascript_098" level="3">
+    <prompt lang="he">מה אחד היתרונות המרכזיים של Map על פני אובייקט רגיל?</prompt>
+    <answer correct="false">הוא תמיד מהיר יותר ליצירה</answer>
+    <answer correct="false">אפשר לשמור אותו עם JSON.stringify</answer>
+    <answer correct="false">אין לו מגבלת גודל</answer>
+    <answer correct="true">המפתחות יכולים להיות מכל טיפוס</answer>
+    <explanation lang="he">מפתחות של אובייקט הופכים למחרוזות או ל-symbols, אבל מפתח של Map יכול להיות כל ערך, כולל אובייקטים ופונקציות.</explanation>
+  </question>
+  <question id="prog_javascript_099" level="3">
+    <prompt lang="he">מה הערך של new Set([1, 1, 2, 2, 3]).size?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">Set שומר רק ערכים ייחודיים, ולכן הכפילויות נעלמות ונשארים שלושה ערכים.</explanation>
+  </question>
+  <question id="prog_javascript_100" level="3">
+    <prompt lang="he">מה התוצאה של { ...{ a: 1, b: 1 }, ...{ a: 2 } }?</prompt>
+    <answer correct="false">{ a: 1, b: 1 }</answer>
+    <answer correct="true">{ a: 2, b: 1 }</answer>
+    <answer correct="false">{ a: 2 }</answer>
+    <answer correct="false">{ a: [1, 2], b: 1 }</answer>
+    <explanation lang="he">spread מעתיק מאפיינים לפי הסדר, ולכן מאפיין מאוחר עם אותו שם דורס את הקודם.</explanation>
+  </question>
+  <question id="prog_javascript_101" level="3">
+    <prompt lang="he">function f(...args) { return args.length; } מה מחזיר f(1, 2, 3)?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <explanation lang="he">...args הוא פרמטר rest שאוסף את כל הארגומנטים למערך אמיתי, כאן [1, 2, 3].</explanation>
+  </question>
+  <question id="prog_javascript_102" level="3">
+    <prompt lang="he">מה עושה מילת המפתח new בקריאה ל-constructor?</prompt>
+    <answer correct="true">יוצרת אובייקט ומריצה עליו את ה-constructor</answer>
+    <answer correct="false">מעתיקה אובייקט קיים</answer>
+    <answer correct="false">מאיצה את הריצה של פונקציה</answer>
+    <answer correct="false">מגדירה משתנה חדש</answer>
+    <explanation lang="he">new יוצרת אובייקט ריק שמקושר ל-prototype, מריצה את ה-constructor עם this שמצביע עליו, ומחזירה אותו.</explanation>
+  </question>
+  <question id="prog_javascript_103" level="3">
+    <prompt lang="he">ב-constructor של מחלקה יורשת, מה חייב לקרות לפני שימוש ב-this?</prompt>
+    <answer correct="true">קריאה ל-super()</answer>
+    <answer correct="false">קריאה ל-this.init()</answer>
+    <answer correct="false">הגדרת this עם let</answer>
+    <answer correct="false">שום דבר, this כבר מוכן</answer>
+    <explanation lang="he">במחלקה שעושה extends, ה-this לא קיים עד ש-super() רצה, ושימוש מוקדם בו זורק ReferenceError.</explanation>
+  </question>
+  <question id="prog_javascript_104" level="3">
+    <prompt lang="he">במה splice שונה מ-slice במערכים?</prompt>
+    <answer correct="false">splice עובדת רק על מחרוזות</answer>
+    <answer correct="true">splice משנה את המערך המקורי</answer>
+    <answer correct="false">splice תמיד מחזירה מחרוזת</answer>
+    <answer correct="false">splice מעתיקה את המערך לעומק</answer>
+    <explanation lang="he">splice מוחקת או מוסיפה איברים במערך עצמו. slice מחזירה עותק של חלק ממנו ולא משנה אותו.</explanation>
+  </question>
+  <question id="prog_javascript_105" level="3">
+    <prompt lang="he">מה מחזיר [1, [2, [3]]].flat()?</prompt>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">[1, [2, [3]]]</answer>
+    <answer correct="true">[1, 2, [3]]</answer>
+    <answer correct="false">[[1, 2, 3]]</answer>
+    <explanation lang="he">flat() משטחת רמה אחת כברירת מחדל. flat(Infinity) הייתה משטחת הכל ל-[1, 2, 3].</explanation>
+  </question>
+  <question id="prog_javascript_106" level="3">
+    <prompt lang="he">מה מחזיר /^\d+$/.test("123")?</prompt>
+    <answer correct="false">"123"</answer>
+    <answer correct="false">["123"]</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">^ ו-$ מעגנים את ההתחלה והסוף, ו-\d+ פירושו ספרה אחת או יותר. כל המחרוזת ספרות, ולכן true.</explanation>
+  </question>
+  <question id="prog_javascript_107" level="3">
+    <prompt lang="he">מה מחזיר "a-b-c".replace("-", "+")?</prompt>
+    <answer correct="true">"a+b-c"</answer>
+    <answer correct="false">"a+b+c"</answer>
+    <answer correct="false">"a-b-c"</answer>
+    <answer correct="false">"abc"</answer>
+    <explanation lang="he">replace עם תבנית מחרוזת מחליפה רק את המופע הראשון. replaceAll או ביטוי /-/g מחליפים את כולם.</explanation>
+  </question>
+  <question id="prog_javascript_108" level="3">
+    <prompt lang="he">מה זה event bubbling?</prompt>
+    <answer correct="false">אירוע שמופעל פעמיים ברצף</answer>
+    <answer correct="false">איחוד של אירועים רבים לאחד</answer>
+    <answer correct="false">מעבר מה-window מטה עד אלמנט היעד</answer>
+    <answer correct="true">מעבר מאלמנט היעד מעלה אל ההורים שלו</answer>
+    <explanation lang="he">אחרי שאלמנט היעד מטפל באירוע, האירוע מבעבע מעלה דרך כל אלמנט הורה. stopPropagation() עוצרת אותו.</explanation>
+  </question>
+  <question id="prog_javascript_109" level="3">
+    <prompt lang="he">מה זה event delegation?</prompt>
+    <answer correct="true">מאזין אחד בהורה מטפל באירועי הילדים</answer>
+    <answer correct="false">העברת אירוע ל-Web Worker</answer>
+    <answer correct="false">העתקת מאזינים לאלמנטים חדשים</answer>
+    <answer correct="false">הרצת מאזינים בסדר קבוע</answer>
+    <explanation lang="he">בזכות ה-bubbling, מאזין אחד בהורה יכול לבדוק את event.target ולשרת ילדים רבים, גם כאלה שנוספו אחר כך.</explanation>
+  </question>
+  <question id="prog_javascript_110" level="3">
+    <prompt lang="he">במאזין submit של טופס, מה עושה event.preventDefault()?</prompt>
+    <answer correct="false">מסירה את הטופס מהדף</answer>
+    <answer correct="true">מונעת את השליחה הרגילה של הדפדפן</answer>
+    <answer correct="false">עוצרת מאזינים אחרים על הטופס</answer>
+    <answer correct="false">מוחקת את כל שדות הטופס</answer>
+    <explanation lang="he">preventDefault מבטלת את הפעולה המובנית, כאן שליחה וטעינה מחדש של הדף, כדי שהקוד יטפל בטופס בעצמו.</explanation>
+  </question>
+  <question id="prog_javascript_111" level="3">
+    <prompt lang="he">const res = await fetch(url); איך מקבלים את גוף ה-JSON כאובייקט?</prompt>
+    <answer correct="false">res.body</answer>
+    <answer correct="true">await res.json()</answer>
+    <answer correct="false">JSON.parse(res)</answer>
+    <answer correct="false">res.data</answer>
+    <explanation lang="he">fetch מחזירה אובייקט Response, והמתודה res.json() קוראת את הגוף ומחזירה Promise של האובייקט המפוענח.</explanation>
+  </question>
+  <question id="prog_javascript_112" level="3">
+    <prompt lang="he">localStorage.setItem("n", 5); מה מחזיר localStorage.getItem("n")?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">null</answer>
+    <answer correct="true">"5"</answer>
+    <explanation lang="he">localStorage שומר רק מחרוזות, ולכן המספר נשמר כ-"5". אובייקטים צריך לשמור עם JSON.stringify.</explanation>
+  </question>
+  <question id="prog_javascript_113" level="3">
+    <prompt lang="he">מה ידפיס Promise.resolve(1).then(x =&gt; x + 1).then(console.log)?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">אובייקט Promise</answer>
+    <explanation lang="he">כל then מקבל את הערך שהחזיר ה-then הקודם: 1 הופך ל-2, וה-then האחרון מדפיס 2.</explanation>
+  </question>
+  <question id="prog_javascript_114" level="3">
+    <prompt lang="he">בתוך פונקציית async, איך תופסים await שנדחה?</prompt>
+    <answer correct="false">מוסיפים ארגומנט שני ל-await</answer>
+    <answer correct="true">עוטפים את ה-await ב-try...catch</answer>
+    <answer correct="false">אי אפשר לתפוס דחייה שם</answer>
+    <answer correct="false">קוראים ל-await.catch()</answer>
+    <explanation lang="he">Promise שנדחה גורם ל-await לזרוק שגיאה, ולכן try...catch רגיל סביבו מטפל בה.</explanation>
+  </question>
+  <question id="prog_javascript_115" level="3">
+    <prompt lang="he">const o = Object.freeze({ inner: { n: 1 } }); o.inner.n = 2; מה הערך של o.inner.n?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">TypeError</answer>
+    <explanation lang="he">Object.freeze הוא רדוד: o עצמו מוקפא, אבל האובייקט הפנימי עדיין ניתן לשינוי.</explanation>
+  </question>
+  <question id="prog_javascript_116" level="3">
+    <prompt lang="he">איזו פונקציה מובנית יוצרת עותק עמוק של אובייקט?</prompt>
+    <answer correct="false">Object.assign</answer>
+    <answer correct="true">structuredClone</answer>
+    <answer correct="false">Object.freeze</answer>
+    <answer correct="false">Array.from</answer>
+    <explanation lang="he">structuredClone מעתיקה גם אובייקטים מקוננים. Object.assign ו-spread מעתיקים רק את הרמה העליונה.</explanation>
+  </question>
+  <question id="prog_javascript_117" level="3">
+    <prompt lang="he">כדי להציג בדף טקסט שהמשתמשים הקלידו, מה הכי בטוח מפני XSS?</prompt>
+    <answer correct="true">el.textContent = text</answer>
+    <answer correct="false">el.innerHTML = text</answer>
+    <answer correct="false">document.write(text)</answer>
+    <answer correct="false">el.outerHTML = text</answer>
+    <explanation lang="he">textContent מכניס טקסט רגיל, כך שתגיות בו לא מופעלות. innerHTML מפענח HTML ועלול להריץ קוד שהוחדר.</explanation>
+  </question>
+  <question id="prog_javascript_118" level="3">
+    <prompt lang="he">מה מחזיר typeof NaN?</prompt>
+    <answer correct="false">"NaN"</answer>
+    <answer correct="false">"undefined"</answer>
+    <answer correct="true">"number"</answer>
+    <answer correct="false">"object"</answer>
+    <explanation lang="he">NaN הוא ערך מיוחד מטיפוס number, התוצאה של חישוב לא תקין כמו 0 / 0.</explanation>
+  </question>
+  <question id="prog_javascript_119" level="3">
+    <prompt lang="he">האם אפשר לעצור לולאת forEach באמצע עם break?</prompt>
+    <answer correct="false">כן, כמו בכל לולאה</answer>
+    <answer correct="false">כן, אבל רק עם return</answer>
+    <answer correct="false">רק ב-strict mode</answer>
+    <answer correct="true">לא, צריך for...of או some</answer>
+    <explanation lang="he">break בתוך ה-callback של forEach הוא SyntaxError, ו-return רק מדלג על איבר אחד. for...of תומך ב-break.</explanation>
+  </question>
+  <question id="prog_javascript_120" level="3">
+    <prompt lang="he">מה עושה המאפיין defer ב-&lt;script src="app.js"&gt;?</prompt>
+    <answer correct="false">מריץ את הסקריפט לפני ה-HTML</answer>
+    <answer correct="false">טוען את הסקריפט רק בלחיצה</answer>
+    <answer correct="false">מריץ את הסקריפט ב-Web Worker</answer>
+    <answer correct="true">מריץ אותו אחרי פענוח ה-HTML</answer>
+    <explanation lang="he">סקריפט עם defer יורד במקביל ורץ, לפי הסדר, אחרי שפענוח הדף מסתיים ולפני DOMContentLoaded.</explanation>
+  </question>
+  <question id="prog_javascript_121" level="4">
+    <prompt lang="he">סדר ההדפסה? log(1); setTimeout(() =&gt; log(2)); Promise.resolve().then(() =&gt; log(3)); log(4)</prompt>
+    <answer correct="true">1 4 3 2</answer>
+    <answer correct="false">1 2 3 4</answer>
+    <answer correct="false">1 4 2 3</answer>
+    <answer correct="false">1 3 4 2</answer>
+    <explanation lang="he">קודם רץ הקוד הסינכרוני (1 ו-4), אחריו ה-microtask של then (3), ורק אז הטיימר (2). log הוא console.log.</explanation>
+  </question>
+  <question id="prog_javascript_122" level="4">
+    <prompt lang="he">async function f() { log(1); await null; log(2); } f(); log(3); מה סדר ההדפסה?</prompt>
+    <answer correct="false">1 2 3</answer>
+    <answer correct="false">3 1 2</answer>
+    <answer correct="false">2 1 3</answer>
+    <answer correct="true">1 3 2</answer>
+    <explanation lang="he">f רצה באופן סינכרוני עד ה-await ומדפיסה 1. ה-await משחרר את הביצוע, מודפס 3, ואז f ממשיכה כ-microtask ומדפיסה 2.</explanation>
+  </question>
+  <question id="prog_javascript_123" level="4">
+    <prompt lang="he">מה מחזיר Object.getPrototypeOf([]) === Array.prototype?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">TypeError</answer>
+    <explanation lang="he">כל מערך מקושר ל-Array.prototype, ושם נמצאות מתודות כמו map ו-push.</explanation>
+  </question>
+  <question id="prog_javascript_124" level="4">
+    <prompt lang="he">כשמאפיין לא נמצא על אובייקט, מה JavaScript עושה?</prompt>
+    <answer correct="false">זורקת ReferenceError</answer>
+    <answer correct="false">יוצרת אותו עם הערך null</answer>
+    <answer correct="true">מחפשת אותו בשרשרת ה-prototype</answer>
+    <answer correct="false">מחפשת אותו בטווח הגלובלי</answer>
+    <explanation lang="he">החיפוש עובר לאורך שרשרת ה-prototype. אם אף אובייקט בשרשרת לא מכיל אותו, התוצאה undefined.</explanation>
+  </question>
+  <question id="prog_javascript_125" level="4">
+    <prompt lang="he">מה מיוחד ב-Object.create(null)?</prompt>
+    <answer correct="false">הוא מחזיר null</answer>
+    <answer correct="false">הוא יוצר אובייקט מוקפא</answer>
+    <answer correct="false">הוא יוצר מערך ריק</answer>
+    <answer correct="true">הוא יוצר אובייקט בלי prototype</answer>
+    <explanation lang="he">האובייקט לא יורש כלום, אפילו לא toString, ולכן הוא מילון נקי בלי מפתחות שעברו בירושה.</explanation>
+  </question>
+  <question id="prog_javascript_126" level="4">
+    <prompt lang="he">function* g() { yield 1; yield 2; } const it = g(); מה מחזיר it.next()?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">{ value: 1, done: false }</answer>
+    <answer correct="false">{ value: 1, done: true }</answer>
+    <answer correct="false">[1, 2]</answer>
+    <explanation lang="he">next() מריצה את ה-generator עד ה-yield הראשון ומחזירה אובייקט עם הערך ועם done: false.</explanation>
+  </question>
+  <question id="prog_javascript_127" level="4">
+    <prompt lang="he">מה הופך אובייקט לכזה שאפשר להשתמש בו ב-for...of וב-[...obj]?</prompt>
+    <answer correct="true">מתודה [Symbol.iterator]</answer>
+    <answer correct="false">מאפיין length</answer>
+    <answer correct="false">מתודה forEach</answer>
+    <answer correct="false">יצירה שלו עם new</answer>
+    <explanation lang="he">for...of ו-spread קוראים ל-obj[Symbol.iterator]() כדי לקבל איטרטור עם מתודת next().</explanation>
+  </question>
+  <question id="prog_javascript_128" level="4">
+    <prompt lang="he">איזו שורה מייבאת את ה-default export מהקובץ math.js?</prompt>
+    <answer correct="false">import { default } from "./math.js";</answer>
+    <answer correct="false">import * from "./math.js";</answer>
+    <answer correct="false">require default "./math.js";</answer>
+    <answer correct="true">import math from "./math.js";</answer>
+    <explanation lang="he">ייבוא של default export נכתב בלי סוגריים מסולסלים ואפשר לתת לו כל שם. ייבוא של named exports דורש { }.</explanation>
+  </question>
+  <question id="prog_javascript_129" level="4">
+    <prompt lang="he">מה נכון לגבי קוד בתוך ES module?</prompt>
+    <answer correct="false">המשתנים ברמה העליונה שלו הופכים לגלובליים</answer>
+    <answer correct="false">אפשר להשתמש בו ב-require כברירת מחדל</answer>
+    <answer correct="false">הוא רץ מחדש בכל import</answer>
+    <answer correct="true">הוא תמיד רץ ב-strict mode</answer>
+    <explanation lang="he">מודולים רצים ב-strict mode אוטומטית, יש להם טווח עליון משלהם, והם רצים פעם אחת בלבד גם אם מייבאים אותם הרבה פעמים.</explanation>
+  </question>
+  <question id="prog_javascript_130" level="4">
+    <prompt lang="he">מה היתרון העיקרי של WeakMap על פני Map?</prompt>
+    <answer correct="false">מהיר יותר לעבור עליו</answer>
+    <answer correct="true">המפתחות שלו לא מונעים garbage collection</answer>
+    <answer correct="false">הוא מקבל מפתחות מחרוזת</answer>
+    <answer correct="false">הוא שומר את המפתחות ממוינים</answer>
+    <explanation lang="he">אם אובייקט שמשמש מפתח ב-WeakMap לא מוחזק בשום מקום אחר, אפשר לפנות אותו ואת הערך שלו. Map משאיר אותו בזיכרון.</explanation>
+  </question>
+  <question id="prog_javascript_131" level="4">
+    <prompt lang="he">מה התוצאה של [] + []?</prompt>
+    <answer correct="false">[]</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">"" (מחרוזת ריקה)</answer>
+    <explanation lang="he">+ ממיר את שני המערכים למחרוזות. מערך ריק הופך ל-"", ו-"" + "" הוא "".</explanation>
+  </question>
+  <question id="prog_javascript_132" level="4">
+    <prompt lang="he">מה התוצאה של [] + {}?</prompt>
+    <answer correct="false">{}</answer>
+    <answer correct="true">"[object Object]"</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="he">[] הופך ל-"" ו-{} הופך ל-"[object Object]", ולכן + מחבר אותם ל-"[object Object]".</explanation>
+  </question>
+  <question id="prog_javascript_133" level="4">
+    <prompt lang="he">מה מחזיר [] == false?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">== ממיר את שני הצדדים למספרים: [] הופך ל-"" ואז ל-0, ו-false הופך ל-0. לכן 0 == 0 הוא true.</explanation>
+  </question>
+  <question id="prog_javascript_134" level="4">
+    <prompt lang="he">איזו בדיקה מחזירה true רק כש-x הוא NaN?</prompt>
+    <answer correct="false">x === NaN</answer>
+    <answer correct="false">x == NaN</answer>
+    <answer correct="false">typeof x === "NaN"</answer>
+    <answer correct="true">Number.isNaN(x)</answer>
+    <explanation lang="he">NaN לא שווה לשום דבר, אפילו לא לעצמו, ולכן x === NaN תמיד false, ואילו Number.isNaN בודקת זאת ישירות.</explanation>
+  </question>
+  <question id="prog_javascript_135" level="4">
+    <prompt lang="he">מה מחזיר Object.is(-0, 0)?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">Object.is דומה ל-===, אבל מבחין בין 0 למינוס 0 ומחשיב NaN כשווה ל-NaN.</explanation>
+  </question>
+  <question id="prog_javascript_136" level="4">
+    <prompt lang="he">מה מחזיר Symbol("id") === Symbol("id")?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="false">"id"</answer>
+    <explanation lang="he">כל קריאה ל-Symbol() יוצרת ערך ייחודי חדש, והטקסט הוא רק תיאור. כדי לשתף symbol משתמשים ב-Symbol.for.</explanation>
+  </question>
+  <question id="prog_javascript_137" level="4">
+    <prompt lang="he">למה משמש Proxy?</prompt>
+    <answer correct="false">שליחת בקשות דרך שרת</answer>
+    <answer correct="false">יצירת עותק עמוק של אובייקט</answer>
+    <answer correct="false">האצת הגישה למאפיינים</answer>
+    <answer correct="true">יירוט פעולות על אובייקט</answer>
+    <explanation lang="he">new Proxy(target, handler) מאפשר למלכודות (traps) כמו get ו-set להריץ קוד משלהן כשמשתמשים באובייקט.</explanation>
+  </question>
+  <question id="prog_javascript_138" level="4">
+    <prompt lang="he">מה מחזיר Promise.allSettled כשחלק מה-Promises נדחים?</prompt>
+    <answer correct="true">רשימה של כל התוצאות עם הסטטוס של כל אחת</answer>
+    <answer correct="false">דחייה עם השגיאה הראשונה</answer>
+    <answer correct="false">רק את הערכים שהתממשו</answer>
+    <answer correct="false">את ה-Promise הראשון שהוכרע</answer>
+    <explanation lang="he">allSettled מחכה לכל ה-Promises ולעולם לא נדחה. כל תוצאה היא { status, value } או { status, reason }.</explanation>
+  </question>
+  <question id="prog_javascript_139" level="4">
+    <prompt lang="he">מה עושה Promise.any כשכל ה-Promises שלו נדחים?</prompt>
+    <answer correct="true">נדחה עם AggregateError</answer>
+    <answer correct="false">מתממש עם undefined</answer>
+    <answer correct="false">מתממש עם מערך ריק</answer>
+    <answer correct="false">נדחה עם השגיאה הראשונה</answer>
+    <explanation lang="he">any מתממש עם הערך הראשון שהתממש. רק כשכולם נדחים הוא נדחה, עם AggregateError.</explanation>
+  </question>
+  <question id="prog_javascript_140" level="4">
+    <prompt lang="he">בקובץ סקריפט, מה עושה new A().#n מחוץ ל-class A { #n = 1 }?</prompt>
+    <answer correct="false">מחזיר 1</answer>
+    <answer correct="false">מחזיר undefined</answer>
+    <answer correct="false">זורק TypeError בזמן ריצה</answer>
+    <answer correct="true">זו SyntaxError</answer>
+    <explanation lang="he">#n הוא שדה פרטי. התייחסות אליו מחוץ לגוף המחלקה היא SyntaxError כבר בפענוח, ולא שגיאת זמן ריצה.</explanation>
+  </question>
+  <question id="prog_javascript_141" level="4">
+    <prompt lang="he">class A { static make() { return 1; } } איך קוראים ל-make?</prompt>
+    <answer correct="false">new A().make()</answer>
+    <answer correct="false">A.prototype.make()</answer>
+    <answer correct="true">A.make()</answer>
+    <answer correct="false">make()</answer>
+    <explanation lang="he">מתודות static שייכות למחלקה עצמה ולא למופעים שלה, ולכן קוראים להן A.make().</explanation>
+  </question>
+  <question id="prog_javascript_142" level="4">
+    <prompt lang="he">let a = 1; a &amp;&amp;= 5; מה הערך של a עכשיו?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="he">&amp;&amp;= מציב רק כשהמשתנה truthy. 1 הוא truthy, ולכן a נהיה 5. ההפך הוא ||=, שמציב רק כשהערך falsy.</explanation>
+  </question>
+  <question id="prog_javascript_143" level="4">
+    <prompt lang="he">מה עושה await fetch(url) כשהשרת עונה 404?</prompt>
+    <answer correct="false">זורק TypeError</answer>
+    <answer correct="false">מחזיר null</answer>
+    <answer correct="true">מחזיר Response שה-ok שלו false</answer>
+    <answer correct="false">שולח את הבקשה שוב</answer>
+    <explanation lang="he">fetch נדחה רק בכשל רשת. שגיאות HTTP עדיין מתממשות, ולכן צריך לבדוק את res.ok או את res.status.</explanation>
+  </question>
+  <question id="prog_javascript_144" level="4">
+    <prompt lang="he">const a = [1, 2, 3]; a.length = 1; מה הערך של a עכשיו?</prompt>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="true">[1]</answer>
+    <answer correct="false">[3]</answer>
+    <explanation lang="he">אפשר לכתוב ל-length של מערך. הקטנה שלו מוחקת את האיברים שמעבר לאורך החדש.</explanation>
+  </question>
+  <question id="prog_javascript_145" level="4">
+    <prompt lang="he">מה עושה עטיפת debounce לפונקציה?</prompt>
+    <answer correct="false">מריצה אותה בכל אירוע, מהר יותר</answer>
+    <answer correct="true">מריצה אותה רק כשהקריאות נעצרות לזמן מה</answer>
+    <answer correct="false">מריצה אותה ב-thread ברקע</answer>
+    <answer correct="false">שומרת את התוצאות שלה לפי הארגומנטים</answer>
+    <explanation lang="he">debounce מחכה עד שהאירועים נרגעים, למשל בהקלדה, ורק אז מריץ פעם אחת. כך נחסכת עבודה מיותרת באירועים מהירים.</explanation>
+  </question>
+  <question id="prog_javascript_146" level="4">
+    <prompt lang="he">מה מחזיר import("./chart.js")?</prompt>
+    <answer correct="false">את אובייקט המודול, באופן סינכרוני</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">Promise של אובייקט המודול</answer>
+    <answer correct="false">SyntaxError מחוץ למודולים</answer>
+    <explanation lang="he">import() דינמי טוען מודול לפי הצורך ומחזיר Promise, וזה שימושי לפיצול קוד (code splitting).</explanation>
+  </question>
+  <question id="prog_javascript_147" level="4">
+    <prompt lang="he">const fs = require("fs"); באיזו מערכת מודולים זה משתמש?</prompt>
+    <answer correct="true">CommonJS</answer>
+    <answer correct="false">ES modules</answer>
+    <answer correct="false">Web Workers</answer>
+    <answer correct="false">Import maps</answer>
+    <explanation lang="he">require ו-module.exports שייכים ל-CommonJS, המערכת המקורית של Node, ואילו ES modules משתמשים ב-import ו-export.</explanation>
+  </question>
+  <question id="prog_javascript_148" level="4">
+    <prompt lang="he">מה עושה tree shaking ב-bundler?</prompt>
+    <answer correct="true">מסיר exports שאף אחד לא משתמש בהם</answer>
+    <answer correct="false">ממיין קבצים בעץ התיקיות</answer>
+    <answer correct="false">מקצר שמות משתנים</answer>
+    <answer correct="false">בודק שגיאות בעץ ה-DOM</answer>
+    <explanation lang="he">bundlers מנתחים פקודות import ו-export סטטיות ומשמיטים מהחבילה הסופית קוד שלא נמצא בשימוש.</explanation>
+  </question>
+  <question id="prog_javascript_149" level="4">
+    <prompt lang="he">למה eval(userInput) מסוכן?</prompt>
+    <answer correct="false">הוא עובד רק בדפדפנים ישנים</answer>
+    <answer correct="false">הוא תמיד זורק שגיאה ב-strict mode</answer>
+    <answer correct="true">הוא מריץ כל קוד שהמשתמש שולח</answer>
+    <answer correct="false">הוא הופך את הקלט ל-JSON</answer>
+    <explanation lang="he">eval מריץ מחרוזת כקוד עם גישה לטווח המקומי, כך שקלט של תוקף הופך לקוד של תוקף.</explanation>
+  </question>
+  <question id="prog_javascript_150" level="4">
+    <prompt lang="he">מה קורה כשמחשבים 1n + 1?</prompt>
+    <answer correct="false">מוחזר 2n</answer>
+    <answer correct="true">נזרקת TypeError</answer>
+    <answer correct="false">מוחזר 2</answer>
+    <answer correct="false">מוחזר "1n1"</answer>
+    <explanation lang="he">אי אפשר לערבב BigInt ו-Number בחישוב. צריך להמיר קודם: 1n + BigInt(1) הוא 2n.</explanation>
+  </question>
+  <question id="prog_javascript_151" level="4">
+    <prompt lang="he">מה מחזיר typeof notDeclaredAnywhere אם השם הזה מעולם לא הוגדר?</prompt>
+    <answer correct="false">זורק ReferenceError</answer>
+    <answer correct="false">"null"</answer>
+    <answer correct="false">"object"</answer>
+    <answer correct="true">"undefined"</answer>
+    <explanation lang="he">typeof לא זורק שגיאה על שם שמעולם לא הוגדר, אלא מחזיר "undefined".</explanation>
+  </question>
+  <question id="prog_javascript_152" level="4">
+    <prompt lang="he">מה מחזיר [1, 2, 3].at(-1)?</prompt>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">-1</answer>
+    <explanation lang="he">at מקבלת אינדקסים שליליים שנספרים מהסוף, ולכן מינוס 1 הוא האיבר האחרון.</explanation>
+  </question>
+  <question id="prog_javascript_153" level="4">
+    <prompt lang="he">ב-package.json, אילו גרסאות מתיר "^1.4.2"?</prompt>
+    <answer correct="true">מ-1.4.2 ועד 2.0.0, לא כולל</answer>
+    <answer correct="false">רק בדיוק 1.4.2</answer>
+    <answer correct="false">כל גרסה שהיא</answer>
+    <answer correct="false">מ-1.4.2 ועד 1.5.0, לא כולל</answer>
+    <explanation lang="he">^ מתיר עדכוני minor ו-patch בתוך גרסה ראשית 1. עם ~1.4.2 היו מותרים רק עדכוני 1.4.x.</explanation>
+  </question>
+  <question id="prog_javascript_154" level="4">
+    <prompt lang="he">מה מחזיר JSON.stringify({ a: undefined, b: 1 })?</prompt>
+    <answer correct="false">המחרוזת {"a":undefined,"b":1}</answer>
+    <answer correct="false">המחרוזת {"a":null,"b":1}</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="true">המחרוזת {"b":1}</answer>
+    <explanation lang="he">ב-JSON אין undefined. מאפיינים שערכם undefined, פונקציה או symbol מושמטים מאובייקטים.</explanation>
+  </question>
+  <question id="prog_javascript_155" level="4">
+    <prompt lang="he">איזה API הכי מתאים לקוד אנימציה חלקה שרץ לפני כל ציור מחדש של המסך?</prompt>
+    <answer correct="false">setInterval(fn, 16)</answer>
+    <answer correct="false">setTimeout(fn, 0)</answer>
+    <answer correct="false">queueMicrotask(fn)</answer>
+    <answer correct="true">requestAnimationFrame(fn)</answer>
+    <explanation lang="he">requestAnimationFrame מריץ את fn ממש לפני שהדפדפן מצייר את הפריים הבא, ונעצר בלשוניות מוסתרות.</explanation>
+  </question>
+  <question id="prog_javascript_156" level="4">
+    <prompt lang="he">מה Web Workers מאפשרים לדף לעשות?</prompt>
+    <answer correct="false">לשתף משתנים ישירות עם הדף</answer>
+    <answer correct="true">להריץ סקריפטים ב-thread ברקע</answer>
+    <answer correct="false">לשנות את ה-DOM מכמה threads</answer>
+    <answer correct="false">להריץ קוד בשרת</answer>
+    <explanation lang="he">worker רץ ב-thread משלו בלי גישה ל-DOM, ומתקשר עם הדף באמצעות postMessage.</explanation>
+  </question>
+  <question id="prog_javascript_157" level="4">
+    <prompt lang="he">מה קורה עם [...{ a: 1 }]?</prompt>
+    <answer correct="true">TypeError: האובייקט אינו איטרבילי</answer>
+    <answer correct="false">מוחזר [1]</answer>
+    <answer correct="false">מוחזר ["a"]</answer>
+    <answer correct="false">מוחזר [{ a: 1 }]</answer>
+    <explanation lang="he">spread לתוך מערך דורש אובייקט איטרבילי, ולאובייקט רגיל אין Symbol.iterator. פריסה לתוך אובייקט, {...obj}, היא דבר אחר.</explanation>
+  </question>
+  <question id="prog_javascript_158" level="4">
+    <prompt lang="he">const { a = 5 } = { a: null }; מה הערך של a?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="he">ערך ברירת מחדל בפירוק חל רק כשהערך undefined, ו-null הוא ערך של ממש, ולכן a הוא null.</explanation>
+  </question>
+  <question id="prog_javascript_159" level="4">
+    <prompt lang="he">מה התוצאה של null + 1?</prompt>
+    <answer correct="false">NaN</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">"null1"</answer>
+    <answer correct="false">TypeError</answer>
+    <explanation lang="he">בחישוב, null מומר ל-0 ולכן null + 1 הוא 1, ואילו undefined מומר ל-NaN ולכן undefined + 1 הוא NaN.</explanation>
+  </question>
+  <question id="prog_javascript_160" level="4">
+    <prompt lang="he">במאזין שמוגדר על רשימה, הלחיצה פוגעת בפריט. מה זה event.currentTarget?</prompt>
+    <answer correct="false">הפריט שעליו לחצו</answer>
+    <answer correct="false">ה-window</answer>
+    <answer correct="false">ה-document</answer>
+    <answer correct="true">הרשימה, שעליה מוגדר המאזין</answer>
+    <explanation lang="he">event.target הוא האלמנט שעליו לחצו, ו-currentTarget הוא האלמנט שהמאזין שלו רץ כרגע.</explanation>
+  </question>
+  <question id="prog_javascript_161" level="5">
+    <prompt lang="he">מה מחזיר ["1", "2", "3"].map(parseInt)?</prompt>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">["1", "2", "3"]</answer>
+    <answer correct="true">[1, NaN, NaN]</answer>
+    <answer correct="false">[NaN, NaN, NaN]</answer>
+    <explanation lang="he">map מעבירה (value, index), ולכן parseInt מקבלת בסיס 0, 1 ו-2. בסיס 1 אינו חוקי, ו-"3" אינו ספרה בינארית.</explanation>
+  </question>
+  <question id="prog_javascript_162" level="5">
+    <prompt lang="he">סדר ההדפסה? setTimeout(()=&gt;log(1)); queueMicrotask(()=&gt;{ log(2); setTimeout(()=&gt;log(3)) }); log(4)</prompt>
+    <answer correct="true">4 2 1 3</answer>
+    <answer correct="false">4 1 2 3</answer>
+    <answer correct="false">2 4 1 3</answer>
+    <answer correct="false">4 2 3 1</answer>
+    <explanation lang="he">קודם 4 הסינכרוני, אחריו ה-microtask מדפיס 2 ומתזמן את טיימר 3 אחרי טיימר 1, שתוזמן לפניו.</explanation>
+  </question>
+  <question id="prog_javascript_163" level="5">
+    <prompt lang="he">new Promise(r =&gt; { log(1); r(); }).then(() =&gt; log(2)); log(3); מה סדר ההדפסה?</prompt>
+    <answer correct="false">1 2 3</answer>
+    <answer correct="false">3 1 2</answer>
+    <answer correct="true">1 3 2</answer>
+    <answer correct="false">2 1 3</answer>
+    <explanation lang="he">ה-executor רץ באופן סינכרוני בתוך new Promise, ולכן 1 מודפס מיד. ה-callback של then הוא microtask.</explanation>
+  </question>
+  <question id="prog_javascript_164" level="5">
+    <prompt lang="he">מה מחזיר typeof class {}?</prompt>
+    <answer correct="true">"function"</answer>
+    <answer correct="false">"class"</answer>
+    <answer correct="false">"object"</answer>
+    <answer correct="false">"undefined"</answer>
+    <explanation lang="he">מחלקות הן פונקציות מיוחדות מאחורי הקלעים: class היא פונקציית constructor עם כללים מחמירים יותר.</explanation>
+  </question>
+  <question id="prog_javascript_165" level="5">
+    <prompt lang="he">"use strict"; function f() { return this; } מה מחזיר f()?</prompt>
+    <answer correct="true">undefined</answer>
+    <answer correct="false">globalThis</answer>
+    <answer correct="false">הפונקציה f</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">ב-strict mode, קריאה רגילה לפונקציה לא קובעת את this לאובייקט הגלובלי, ולכן הוא נשאר undefined.</explanation>
+  </question>
+  <question id="prog_javascript_166" level="5">
+    <prompt lang="he">const A = () =&gt; {}; מה קורה עם new A()?</prompt>
+    <answer correct="false">מוחזר אובייקט ריק</answer>
+    <answer correct="false">מוחזר undefined</answer>
+    <answer correct="true">נזרקת TypeError</answer>
+    <answer correct="false">מוחזרת הפונקציה A</answer>
+    <explanation lang="he">לפונקציות חץ אין [[Construct]] ואין prototype, ולכן אי אפשר להשתמש בהן עם new.</explanation>
+  </question>
+  <question id="prog_javascript_167" level="5">
+    <prompt lang="he">מה התוצאה של [...(function* () { yield* [1, 2]; yield 3; })()]?</prompt>
+    <answer correct="false">[[1, 2], 3]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">[3]</answer>
+    <explanation lang="he">yield* מעביר את השליטה לאיטרבילי אחר ומניב את ערכיו אחד-אחד, ואז yield 3 מוסיף את האחרון.</explanation>
+  </question>
+  <question id="prog_javascript_168" level="5">
+    <prompt lang="he">function* g() { const x = yield; yield x * 2 } const it = g(); it.next(); מהו it.next(5).value?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="he">ה-next() הראשון עוצר ב-yield, ו-next(5) ממשיך את הריצה: 5 הופך לערך של ביטוי ה-yield, ולכן x * 2 = 10.</explanation>
+  </question>
+  <question id="prog_javascript_169" level="5">
+    <prompt lang="he">מה מחזיר Object.keys({ b: 1, 2: 1, a: 1, 1: 1 })?</prompt>
+    <answer correct="false">["b", "2", "a", "1"]</answer>
+    <answer correct="false">["1", "2", "a", "b"]</answer>
+    <answer correct="true">["1", "2", "b", "a"]</answer>
+    <answer correct="false">["a", "b", "1", "2"]</answer>
+    <explanation lang="he">מפתחות שהם מספרים שלמים באים ראשונים בסדר עולה, ואחריהם מפתחות המחרוזת לפי סדר ההוספה.</explanation>
+  </question>
+  <question id="prog_javascript_170" level="5">
+    <prompt lang="he">const o = { valueOf() { return 42; } }; מה הערך של o + 1?</prompt>
+    <answer correct="false">"[object Object]1"</answer>
+    <answer correct="true">43</answer>
+    <answer correct="false">NaN</answer>
+    <answer correct="false">"421"</answer>
+    <explanation lang="he">+ ממיר קודם את האובייקט לערך פרימיטיבי. בלי Symbol.toPrimitive מנסים קודם את valueOf, שמחזירה 42.</explanation>
+  </question>
+  <question id="prog_javascript_171" level="5">
+    <prompt lang="he">מה קורה עם "id: " + Symbol("x")?</prompt>
+    <answer correct="true">נזרקת TypeError</answer>
+    <answer correct="false">מוחזר "id: Symbol(x)"</answer>
+    <answer correct="false">מוחזר "id: x"</answer>
+    <answer correct="false">מוחזר "id: undefined"</answer>
+    <explanation lang="he">אי אפשר להמיר symbol למחרוזת באופן מרומז. המרה מפורשת עם String(sym) או sym.description עובדת.</explanation>
+  </question>
+  <question id="prog_javascript_172" level="5">
+    <prompt lang="he">למה ל-WeakMap אין keys(), אין size ואין תמיכה ב-for...of?</prompt>
+    <answer correct="false">כדי לחסוך זיכרון במפות קטנות</answer>
+    <answer correct="true">רשומות יכולות להיעלם בכל ריצה של GC</answer>
+    <answer correct="false">כי המפתחות שלו הם symbols פרטיים</answer>
+    <answer correct="false">רק לצורך תאימות לדפדפנים ישנים</answer>
+    <explanation lang="he">רשימת הרשומות הייתה חושפת מתי רץ ה-garbage collection, שאינו דטרמיניסטי, ולכן זה לא מותר.</explanation>
+  </question>
+  <question id="prog_javascript_173" level="5">
+    <prompt lang="he">Object.defineProperty(o, "x", { value: 1 }); מה נכון לגבי x כברירת מחדל?</prompt>
+    <answer correct="false">אפשר לכתוב אליו והוא מופיע במנייה</answer>
+    <answer correct="true">הוא לקריאה בלבד ולא מופיע במנייה</answer>
+    <answer correct="false">הוא מופיע במנייה אבל לקריאה בלבד</answer>
+    <answer correct="false">אפשר למחוק אותו בכל רגע</answer>
+    <explanation lang="he">דגלים שלא צוינו ב-defineProperty מקבלים ברירת מחדל false, כך ש-writable, enumerable ו-configurable כולם false.</explanation>
+  </question>
+  <question id="prog_javascript_174" level="5">
+    <prompt lang="he">מאז ES2019, מה המפרט מבטיח לגבי Array.prototype.sort?</prompt>
+    <answer correct="false">שהוא משתמש ב-quicksort</answer>
+    <answer correct="false">שהוא רץ בזמן ליניארי</answer>
+    <answer correct="false">שהוא אף פעם לא משנה את המערך</answer>
+    <answer correct="true">שהוא יציב: איברים שווים שומרים על סדרם</answer>
+    <explanation lang="he">מיון יציב שומר על הסדר המקורי של איברים שההשוואה קובעת שהם שווים, וכך זה בכל מנוע מודרני.</explanation>
+  </question>
+  <question id="prog_javascript_175" level="5">
+    <prompt lang="he">למה new Array(3).map(() =&gt; 0) לא נותן [0, 0, 0]?</prompt>
+    <answer correct="false">map צריכה פרמטר של אינדקס</answer>
+    <answer correct="false">new Array(3) יוצר [3]</answer>
+    <answer correct="true">map מדלגת על המקומות הריקים</answer>
+    <answer correct="false">פונקציית חץ לא יכולה להחזיר 0</answer>
+    <explanation lang="he">ל-new Array(3) יש length 3 אבל אין בו איברים. map מדלגת על חורים, ולכן התוצאה עדיין 3 מקומות ריקים.</explanation>
+  </question>
+  <question id="prog_javascript_176" level="5">
+    <prompt lang="he">const p = Promise.resolve(1); מה מחזיר Promise.resolve(p) === p?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="true">true</answer>
+    <explanation lang="he">כשהארגומנט כבר Promise מקורי מאותו constructor, הפונקציה Promise.resolve מחזירה אותו כמו שהוא.</explanation>
+  </question>
+  <question id="prog_javascript_177" level="5">
+    <prompt lang="he">באיזה this משתמשת הפונקציה f.bind({ v: 1 }).bind({ v: 2 })?</prompt>
+    <answer correct="true">{ v: 1 }</answer>
+    <answer correct="false">{ v: 2 }</answer>
+    <answer correct="false">globalThis</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">ה-this של פונקציה שעברה bind קבוע לתמיד. bind שני יכול להוסיף ארגומנטים, אבל לא לשנות את this.</explanation>
+  </question>
+  <question id="prog_javascript_178" level="5">
+    <prompt lang="he">למה מתייחס arguments בתוך פונקציית חץ?</prompt>
+    <answer correct="true">ל-arguments של הפונקציה הרגילה שעוטפת אותה</answer>
+    <answer correct="false">לארגומנטים של פונקציית החץ עצמה</answer>
+    <answer correct="false">תמיד למערך ריק</answer>
+    <answer correct="false">תמיד ל-undefined</answer>
+    <explanation lang="he">לפונקציות חץ אין אובייקט arguments משלהן. במקומו משתמשים בפרמטר rest כמו (...args).</explanation>
+  </question>
+  <question id="prog_javascript_179" level="5">
+    <prompt lang="he">מה מחזיר Object.groupBy([1, 2, 3], n =&gt; n % 2 ? "odd" : "even")?</prompt>
+    <answer correct="false">{ odd: 2, even: 1 }</answer>
+    <answer correct="true">{ odd: [1, 3], even: [2] }</answer>
+    <answer correct="false">[[1, 3], [2]]</answer>
+    <answer correct="false">Map ממפתחות למערכים</answer>
+    <explanation lang="he">Object.groupBy (מ-ES2024) מכניס כל פריט למערך תחת המפתח שה-callback מחזיר. Map.groupBy מחזיר Map.</explanation>
+  </question>
+  <question id="prog_javascript_180" level="5">
+    <prompt lang="he">const a = [3, 1, 2]; const b = a.toSorted(); מה הערך של a עכשיו?</prompt>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">[3, 1, 2]</answer>
+    <answer correct="false">[]</answer>
+    <explanation lang="he">toSorted (מ-ES2023) מחזירה עותק ממוין ולא נוגעת במקור, בניגוד ל-sort שממיינת במקום.</explanation>
+  </question>
+  <question id="prog_javascript_181" level="5">
+    <prompt lang="he">מה עושה structuredClone({ f() {} })?</prompt>
+    <answer correct="false">מעתיק את האובייקט כולל f</answer>
+    <answer correct="false">מעתיק את האובייקט בלי f</answer>
+    <answer correct="false">מחזיר undefined</answer>
+    <answer correct="true">זורק DataCloneError</answer>
+    <explanation lang="he">אי אפשר לשכפל פונקציות ב-structured clone, ולכן structuredClone זורקת DOMException בשם DataCloneError.</explanation>
+  </question>
+  <question id="prog_javascript_182" level="5">
+    <prompt lang="he">מה מחזיר JSON.stringify({ toJSON() { return "hi"; } })?</prompt>
+    <answer correct="false">המחרוזת {}</answer>
+    <answer correct="false">המחרוזת {"toJSON":"hi"}</answer>
+    <answer correct="false">TypeError</answer>
+    <answer correct="true">הטקסט "hi", כולל המירכאות</answer>
+    <explanation lang="he">אם לערך יש מתודת toJSON, הפונקציה JSON.stringify ממירה את מה שהמתודה מחזירה במקומו, כאן את המחרוזת "hi".</explanation>
+  </question>
+  <question id="prog_javascript_183" level="5">
+    <prompt lang="he">מה זה prototype pollution?</prompt>
+    <answer correct="false">יותר מדי אובייקטים שמאטים את ה-GC</answer>
+    <answer correct="true">מפתחות כמו __proto__ שמשנים את כל האובייקטים</answer>
+    <answer correct="false">שימוש ב-prototypes במקום במחלקות</answer>
+    <answer correct="false">דליפת זיכרון ב-closures</answer>
+    <explanation lang="he">מיזוג JSON לא מהימן יכול לקבוע מאפיינים דרך __proto__, ואז הם מופיעים בכל אובייקט. יש לסנן מפתחות או להשתמש ב-Map.</explanation>
+  </question>
+  <question id="prog_javascript_184" level="5">
+    <prompt lang="he">ב-ES modules, אם המודול המייצא משנה אחר כך משתנה let שמיוצא, מה רואה המודול המייבא?</prompt>
+    <answer correct="true">את הערך החדש: ייבוא הוא live binding</answer>
+    <answer correct="false">את הערך הישן: ייבוא הוא העתק</answer>
+    <answer correct="false">TypeError בכל קריאה</answer>
+    <answer correct="false">undefined עד שמייבאים מחדש</answer>
+    <explanation lang="he">ייבוא הוא תצוגה חיה לקריאה בלבד של משתני המודול המייצא: עדכונים נראים מיד, אבל המייבא לא יכול להציב בהם.</explanation>
+  </question>
+  <question id="prog_javascript_185" level="5">
+    <prompt lang="he">מה מחזיר Math.min() כשקוראים לו בלי ארגומנטים?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">Infinity</answer>
+    <answer correct="false">-Infinity</answer>
+    <explanation lang="he">Infinity הוא נקודת ההתחלה לחיפוש מינימום, כי כל מספר קטן ממנו. Math.max() מחזיר מינוס Infinity.</explanation>
+  </question>
+  <question id="prog_javascript_186" level="5">
+    <prompt lang="he">מה התוצאה של 3 &gt; 2 &gt; 1?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">TypeError</answer>
+    <explanation lang="he">החישוב משמאל לימין: 3 &gt; 2 הוא true, ואז true &gt; 1 הופך ל-1 &gt; 1, וזה false.</explanation>
+  </question>
+  <question id="prog_javascript_187" level="5">
+    <prompt lang="he">מה מחזיר typeof typeof 1?</prompt>
+    <answer correct="true">"string"</answer>
+    <answer correct="false">"number"</answer>
+    <answer correct="false">"typeof"</answer>
+    <answer correct="false">"undefined"</answer>
+    <explanation lang="he">typeof 1 הוא המחרוזת "number", ו-typeof של כל מחרוזת הוא "string".</explanation>
+  </question>
+  <question id="prog_javascript_188" level="5">
+    <prompt lang="he">const a = Array(2).fill([]); a[0].push(1); מה הערך של a[1]?</prompt>
+    <answer correct="false">[]</answer>
+    <answer correct="true">[1]</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">fill מכניס את אותו אובייקט מערך לכל המקומות, ולכן שינוי של a[0] משנה גם את a[1].</explanation>
+  </question>
+  <question id="prog_javascript_189" level="5">
+    <prompt lang="he">const r = /a/g; r.test("a"); מה מחזירה קריאה שנייה ל-r.test("a")?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">עם הדגל g המתודה test שומרת את lastIndex. הקריאה השנייה מתחילה מאינדקס 1, לא מוצאת כלום ומאפסת אותו ל-0.</explanation>
+  </question>
+  <question id="prog_javascript_190" level="5">
+    <prompt lang="he">מה מחזירים [NaN].indexOf(NaN) ו-[NaN].includes(NaN)?</prompt>
+    <answer correct="false">0, true</answer>
+    <answer correct="false">-1, false</answer>
+    <answer correct="true">-1, true</answer>
+    <answer correct="false">0, false</answer>
+    <explanation lang="he">indexOf משווה עם ===, ו-NaN לא שווה ל-NaN. includes משתמשת ב-SameValueZero, שמחשיבה NaN כשווה ל-NaN.</explanation>
+  </question>
+  <question id="prog_javascript_191" level="5">
+    <prompt lang="he">function f(a, b = 2, c) {} מה הערך של f.length?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="he">length סופר פרמטרים רק עד הפרמטר הראשון שיש לו ערך ברירת מחדל (או עד פרמטר rest).</explanation>
+  </question>
+  <question id="prog_javascript_192" level="5">
+    <prompt lang="he">var f = 1; function f() {} מה הערך של typeof f אחרי שהקוד רץ?</prompt>
+    <answer correct="false">"function"</answer>
+    <answer correct="false">"undefined"</answer>
+    <answer correct="true">"number"</answer>
+    <answer correct="false">"object"</answer>
+    <explanation lang="he">שתי ההצהרות מורמות והפונקציה נקבעת קודם, אבל ההצבה f = 1 רצה אחר כך ודורסת אותה.</explanation>
+  </question>
+  <question id="prog_javascript_193" level="5">
+    <prompt lang="he">function f() { try { return 1; } finally { return 2; } } מה מחזיר f()?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">[1, 2]</answer>
+    <explanation lang="he">finally תמיד רץ, ו-return בתוכו מחליף את הערך שהוחזר מ-try.</explanation>
+  </question>
+  <question id="prog_javascript_194" level="5">
+    <prompt lang="he">arr.forEach(async x =&gt; { await save(x); }); log("done"); מתי יודפס done?</prompt>
+    <answer correct="false">אחרי שכל השמירות הסתיימו</answer>
+    <answer correct="false">אחרי שהשמירה הראשונה הסתיימה</answer>
+    <answer correct="false">אף פעם, forEach זורק שגיאה</answer>
+    <answer correct="true">לפני שהשמירות הסתיימו</answer>
+    <explanation lang="he">forEach מתעלמת מה-Promises שה-callback מחזיר. צריך for...of עם await, או await Promise.all(arr.map(...)).</explanation>
+  </question>
+  <question id="prog_javascript_195" level="5">
+    <prompt lang="he">למה לולאה שמשנה el.style.width ואז קוראת את el.offsetWidth איטית?</prompt>
+    <answer correct="true">כל קריאה מאלצת חישוב layout מחדש</answer>
+    <answer correct="false">offsetWidth מבצע קריאת רשת</answer>
+    <answer correct="false">כתיבות ל-style הן אסינכרוניות</answer>
+    <answer correct="false">היא חוסמת את תור ה-microtasks</answer>
+    <explanation lang="he">קריאת מידות אחרי שינוי סגנון מאלצת reflow סינכרוני. עדיף לרכז את כל הקריאות, ואחריהן את כל הכתיבות.</explanation>
+  </question>
+  <question id="prog_javascript_196" level="5">
+    <prompt lang="he">מה עושה הדגל HttpOnly בעוגייה (cookie)?</prompt>
+    <answer correct="true">מסתיר אותה מ-document.cookie</answer>
+    <answer correct="false">שולח אותה רק ב-HTTP ולא ב-HTTPS</answer>
+    <answer correct="false">מוחק אותה כשסוגרים את הלשונית</answer>
+    <answer correct="false">מאפשר רק לבקשות GET לשלוח אותה</answer>
+    <explanation lang="he">JavaScript לא יכולה לקרוא עוגייה עם HttpOnly, ולכן סקריפט XSS לא יכול לגנוב אותה. הדגל ל-HTTPS בלבד הוא Secure.</explanation>
+  </question>
+  <question id="prog_javascript_197" level="5">
+    <prompt lang="he">איך כותרת Content-Security-Policy עוזרת נגד XSS?</prompt>
+    <answer correct="false">היא מצפינה את ה-JavaScript של הדף</answer>
+    <answer correct="false">היא מסתירה עוגיות מסקריפטים</answer>
+    <answer correct="false">היא חוסמת את כל בקשות הרשת</answer>
+    <answer correct="true">היא מגבילה מאיפה מותר לטעון סקריפטים</answer>
+    <explanation lang="he">CSP מגדירה לדפדפן מאילו מקורות מותר להריץ סקריפטים ויכולה לחסום סקריפטים מוטמעים, כך שקוד שהוחדר לא ירוץ.</explanation>
+  </question>
+  <question id="prog_javascript_198" level="5">
+    <prompt lang="he">מה התוצאה של Number.MAX_SAFE_INTEGER + 2? (הערך של MAX_SAFE_INTEGER הוא 9007199254740991)</prompt>
+    <answer correct="false">9007199254740993</answer>
+    <answer correct="false">Infinity</answer>
+    <answer correct="false">RangeError</answer>
+    <answer correct="true">9007199254740992</answer>
+    <explanation lang="he">מעל 2^53 פחות 1 לא כל מספר שלם ניתן לייצוג ב-double, ולכן 2^53 + 1 מעוגל ל-2^53. עם BigInt זה לא קורה.</explanation>
+  </question>
+  <question id="prog_javascript_199" level="5">
+    <prompt lang="he">איך אפשר לבטל בקשת fetch שנמצאת באמצע?</prompt>
+    <answer correct="false">לקרוא ל-fetch.cancel()</answer>
+    <answer correct="false">להציב null בתגובה</answer>
+    <answer correct="true">להעביר ל-fetch את ה-signal של AbortController</answer>
+    <answer correct="false">לקרוא ל-clearTimeout על ה-Promise</answer>
+    <explanation lang="he">fetch(url, { signal }) יחד עם controller.abort() מבטלים את הבקשה, וה-Promise של fetch נדחה עם AbortError.</explanation>
+  </question>
+  <question id="prog_javascript_200" level="5">
+    <prompt lang="he">ב-Node.js מגרסה 15 ומעלה, מה קורה כברירת מחדל כש-Promise נדחה ואין מי שמטפל בדחייה?</prompt>
+    <answer correct="false">כלום, מתעלמים מזה</answer>
+    <answer correct="true">התהליך נסגר עם שגיאה</answer>
+    <answer correct="false">Node מנסה את ה-Promise שוב</answer>
+    <answer correct="false">רק נרשמת אזהרה ביומן</answer>
+    <explanation lang="he">מאז Node 15 ברירת המחדל היא throw: דחייה שלא טופלה הופכת לחריגה שלא נתפסה, והתהליך נסגר.</explanation>
+  </question>
+</question-bank>

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_sql_001" level="1">
+    <prompt lang="en">What does SQL stand for?</prompt>
+    <answer correct="false">Simple Query Logic</answer>
+    <answer correct="false">Sequential Query Layer</answer>
+    <answer correct="true">Structured Query Language</answer>
+    <answer correct="false">Standard Quick Lookup</answer>
+    <explanation lang="en">SQL is the Structured Query Language, the standard language for working with relational databases.</explanation>
+  </question>
+  <question id="prog_sql_002" level="1">
+    <prompt lang="en">How is data organized in a relational database?</prompt>
+    <answer correct="false">In one long text document</answer>
+    <answer correct="true">In tables made of rows and columns</answer>
+    <answer correct="false">In a tree of nested folders</answer>
+    <answer correct="false">In one list of key-value pairs</answer>
+    <explanation lang="en">A relational database stores data in tables. Each row is a record and each column holds one kind of value.</explanation>
+  </question>
+  <question id="prog_sql_003" level="1">
+    <prompt lang="en">In a customers table, what does one row usually represent?</prompt>
+    <answer correct="true">One customer record</answer>
+    <answer correct="false">One kind of data field</answer>
+    <answer correct="false">The name of the table</answer>
+    <answer correct="false">A list of all the columns</answer>
+    <explanation lang="en">Each row is one record, here one customer, with a value for each of the table's columns.</explanation>
+  </question>
+  <question id="prog_sql_004" level="1">
+    <prompt lang="en">What does a column in a table describe?</prompt>
+    <answer correct="false">One complete record of the table</answer>
+    <answer correct="true">One attribute that every row has</answer>
+    <answer correct="false">The order in which rows are stored</answer>
+    <answer correct="false">A copy of another table's data</answer>
+    <explanation lang="en">A column is one attribute, such as email or price, with a name and a data type shared by all rows.</explanation>
+  </question>
+  <question id="prog_sql_005" level="1">
+    <prompt lang="en">Which SQL statement reads data from a table?</prompt>
+    <answer correct="false">READ</answer>
+    <answer correct="false">RETRIEVE</answer>
+    <answer correct="true">SELECT</answer>
+    <answer correct="false">GET</answer>
+    <explanation lang="en">SELECT retrieves rows and columns from one or more tables and returns them as a result set.</explanation>
+  </question>
+  <question id="prog_sql_006" level="1">
+    <prompt lang="en">What does SELECT * FROM products return?</prompt>
+    <answer correct="true">Every column of every row</answer>
+    <answer correct="false">Only the first row of the table</answer>
+    <answer correct="false">Only the names of the columns</answer>
+    <answer correct="false">The total number of rows</answer>
+    <explanation lang="en">* means all columns. Without a WHERE clause, every row of products is returned.</explanation>
+  </question>
+  <question id="prog_sql_007" level="1">
+    <prompt lang="en">Which clause keeps only the rows that match a condition?</prompt>
+    <answer correct="false">ORDER BY</answer>
+    <answer correct="false">GROUP BY</answer>
+    <answer correct="false">FROM</answer>
+    <answer correct="true">WHERE</answer>
+    <explanation lang="en">WHERE tests each row against a condition and keeps only the rows for which it is true.</explanation>
+  </question>
+  <question id="prog_sql_008" level="1">
+    <prompt lang="en">Which clause sorts the result rows?</prompt>
+    <answer correct="false">SORT</answer>
+    <answer correct="false">WHERE</answer>
+    <answer correct="false">GROUP BY</answer>
+    <answer correct="true">ORDER BY</answer>
+    <explanation lang="en">ORDER BY sorts the result by one or more columns or expressions.</explanation>
+  </question>
+  <question id="prog_sql_009" level="1">
+    <prompt lang="en">With ORDER BY price and no ASC or DESC, how are the rows sorted?</prompt>
+    <answer correct="true">Ascending, smallest price first</answer>
+    <answer correct="false">Descending, largest price first</answer>
+    <answer correct="false">In random order</answer>
+    <answer correct="false">In the order they were inserted</answer>
+    <explanation lang="en">ASC (ascending) is the default sort direction. Add DESC to sort from largest to smallest.</explanation>
+  </question>
+  <question id="prog_sql_010" level="1">
+    <prompt lang="en">In SQL, what is a query?</prompt>
+    <answer correct="false">A table that stores results</answer>
+    <answer correct="true">A request to read or change data</answer>
+    <answer correct="false">A backup copy of the database</answer>
+    <answer correct="false">A list of the database's users</answer>
+    <explanation lang="en">A query is a statement sent to the database, such as a SELECT that reads rows or an UPDATE that changes them.</explanation>
+  </question>
+  <question id="prog_sql_011" level="1">
+    <prompt lang="en">What does SELECT DISTINCT city FROM customers return?</prompt>
+    <answer correct="false">Every city, including repeats</answer>
+    <answer correct="true">Each city only once</answer>
+    <answer correct="false">Only cities that appear once</answer>
+    <answer correct="false">The number of cities</answer>
+    <explanation lang="en">DISTINCT removes duplicate rows from the result, so each city appears once.</explanation>
+  </question>
+  <question id="prog_sql_012" level="1">
+    <prompt lang="en">Which statement adds new rows to a table?</prompt>
+    <answer correct="false">ADD</answer>
+    <answer correct="false">UPDATE</answer>
+    <answer correct="false">CREATE</answer>
+    <answer correct="true">INSERT</answer>
+    <explanation lang="en">INSERT INTO table (columns) VALUES (...) adds new rows. UPDATE changes rows that already exist.</explanation>
+  </question>
+  <question id="prog_sql_013" level="1">
+    <prompt lang="en">Which statement changes values in rows that already exist?</prompt>
+    <answer correct="false">ALTER</answer>
+    <answer correct="false">INSERT</answer>
+    <answer correct="true">UPDATE</answer>
+    <answer correct="false">MODIFY</answer>
+    <explanation lang="en">UPDATE table SET column = value WHERE ... changes existing rows. ALTER changes the table's structure.</explanation>
+  </question>
+  <question id="prog_sql_014" level="1">
+    <prompt lang="en">Which keyword keeps a row when at least one of two conditions is true?</prompt>
+    <answer correct="false">AND</answer>
+    <answer correct="false">NOT</answer>
+    <answer correct="false">BOTH</answer>
+    <answer correct="true">OR</answer>
+    <explanation lang="en">OR is true when either condition is true, or both. AND needs both, and NOT reverses a condition.</explanation>
+  </question>
+  <question id="prog_sql_015" level="1">
+    <prompt lang="en">Which statement makes a new table?</prompt>
+    <answer correct="false">NEW TABLE</answer>
+    <answer correct="false">DEFINE TABLE</answer>
+    <answer correct="true">CREATE TABLE</answer>
+    <answer correct="false">MAKE TABLE</answer>
+    <explanation lang="en">CREATE TABLE names the table and lists its columns with their data types and constraints.</explanation>
+  </question>
+  <question id="prog_sql_016" level="1">
+    <prompt lang="en">What does SELECT COUNT(*) FROM orders return?</prompt>
+    <answer correct="false">The total of all order amounts</answer>
+    <answer correct="true">The count of all rows in orders</answer>
+    <answer correct="false">The number of columns</answer>
+    <answer correct="false">The largest order id</answer>
+    <explanation lang="en">COUNT(*) counts rows. Here it counts every row in the orders table.</explanation>
+  </question>
+  <question id="prog_sql_017" level="1">
+    <prompt lang="en">Which function returns the largest value in a column?</prompt>
+    <answer correct="false">TOP()</answer>
+    <answer correct="false">BIG()</answer>
+    <answer correct="true">MAX()</answer>
+    <answer correct="false">HIGH()</answer>
+    <explanation lang="en">MAX returns the largest value and MIN the smallest. Both skip NULL values.</explanation>
+  </question>
+  <question id="prog_sql_018" level="1">
+    <prompt lang="en">Which function returns the average of a numeric column?</prompt>
+    <answer correct="false">MEAN()</answer>
+    <answer correct="false">MID()</answer>
+    <answer correct="false">MEDIAN()</answer>
+    <answer correct="true">AVG()</answer>
+    <explanation lang="en">AVG adds up the non-NULL values and divides by how many there are.</explanation>
+  </question>
+  <question id="prog_sql_019" level="1">
+    <prompt lang="en">Which function adds up all the values of a column?</prompt>
+    <answer correct="false">ADD()</answer>
+    <answer correct="false">PLUS()</answer>
+    <answer correct="false">COUNT()</answer>
+    <answer correct="true">SUM()</answer>
+    <explanation lang="en">SUM adds the values of a column. COUNT counts rows instead of adding values.</explanation>
+  </question>
+  <question id="prog_sql_020" level="1">
+    <prompt lang="en">In standard SQL, how is the text value Tel Aviv written?</prompt>
+    <answer correct="false">(Tel Aviv)</answer>
+    <answer correct="true">'Tel Aviv'</answer>
+    <answer correct="false">[Tel Aviv]</answer>
+    <answer correct="false">{Tel Aviv}</answer>
+    <explanation lang="en">Text literals go in single quotes. Double quotes are for identifiers such as column names.</explanation>
+  </question>
+  <question id="prog_sql_021" level="1">
+    <prompt lang="en">In standard SQL, which characters start a one-line comment?</prompt>
+    <answer correct="false">//</answer>
+    <answer correct="false">%</answer>
+    <answer correct="true">--</answer>
+    <answer correct="false">;</answer>
+    <explanation lang="en">-- starts a comment that runs to the end of the line. Comments written as /* ... */ can span several lines.</explanation>
+  </question>
+  <question id="prog_sql_022" level="1">
+    <prompt lang="en">Which operator means "not equal to" in standard SQL?</prompt>
+    <answer correct="false">=/=</answer>
+    <answer correct="true">&lt;&gt;</answer>
+    <answer correct="false">=!</answer>
+    <answer correct="false">~=</answer>
+    <explanation lang="en">&lt;&gt; is the standard not-equal operator. Most databases also accept != as a synonym.</explanation>
+  </question>
+  <question id="prog_sql_023" level="1">
+    <prompt lang="en">What does NULL mean in SQL?</prompt>
+    <answer correct="false">The number zero in a column</answer>
+    <answer correct="false">A text value with no characters</answer>
+    <answer correct="false">A deleted row in the table</answer>
+    <answer correct="true">A value that is missing or unknown</answer>
+    <explanation lang="en">NULL marks a value that is missing or unknown. It is not 0 and not an empty string.</explanation>
+  </question>
+  <question id="prog_sql_024" level="1">
+    <prompt lang="en">How do you find the rows where phone has no value (NULL)?</prompt>
+    <answer correct="false">WHERE phone = NULL</answer>
+    <answer correct="false">WHERE phone == NULL</answer>
+    <answer correct="false">WHERE phone = ''</answer>
+    <answer correct="true">WHERE phone IS NULL</answer>
+    <explanation lang="en">Comparing with = NULL never gives true. IS NULL is the test for a missing value.</explanation>
+  </question>
+  <question id="prog_sql_025" level="1">
+    <prompt lang="en">Which rows does WHERE name LIKE 'A%' match?</prompt>
+    <answer correct="false">Names that end with A</answer>
+    <answer correct="false">Names that are exactly A%</answer>
+    <answer correct="false">Names that contain no A</answer>
+    <answer correct="true">Names whose first letter is A</answer>
+    <explanation lang="en">In LIKE, % stands for any run of characters, even none, so 'A%' matches names that start with A.</explanation>
+  </question>
+  <question id="prog_sql_026" level="1">
+    <prompt lang="en">In LIKE, which wildcard matches exactly one character?</prompt>
+    <answer correct="false">%</answer>
+    <answer correct="false">*</answer>
+    <answer correct="true">_</answer>
+    <answer correct="false">?</answer>
+    <explanation lang="en">_ matches exactly one character and % any number of them, so 'c_t' matches cat but not cart.</explanation>
+  </question>
+  <question id="prog_sql_027" level="1">
+    <prompt lang="en">What does WHERE id IN (1, 2, 3) do?</prompt>
+    <answer correct="true">Keeps rows whose id is 1, 2 or 3</answer>
+    <answer correct="false">Keeps rows whose id is not 1, 2 or 3</answer>
+    <answer correct="false">Inserts rows with ids 1, 2 and 3</answer>
+    <answer correct="false">Keeps only the first three rows</answer>
+    <explanation lang="en">IN checks whether a value equals any value in the list. It is a short way to write id = 1 OR id = 2 OR id = 3.</explanation>
+  </question>
+  <question id="prog_sql_028" level="1">
+    <prompt lang="en">What is the main job of a primary key?</prompt>
+    <answer correct="false">To sort the table</answer>
+    <answer correct="false">To encrypt the table's data</answer>
+    <answer correct="false">To link to another database</answer>
+    <answer correct="true">To identify each row uniquely</answer>
+    <explanation lang="en">A primary key's values are unique and never NULL, so each value points to exactly one row.</explanation>
+  </question>
+  <question id="prog_sql_029" level="1">
+    <prompt lang="en">orders.customer_id refers to customers.id. What is customer_id?</prompt>
+    <answer correct="false">The primary key of orders</answer>
+    <answer correct="true">A foreign key to the customers table</answer>
+    <answer correct="false">A copy of the customers table</answer>
+    <answer correct="false">An alias for customers</answer>
+    <explanation lang="en">A foreign key holds values of another table's key, linking each order to the customer who placed it.</explanation>
+  </question>
+  <question id="prog_sql_030" level="1">
+    <prompt lang="en">What does AS do in SELECT price * 2 AS double_price?</prompt>
+    <answer correct="false">Converts the type of the value</answer>
+    <answer correct="false">Creates a new column in the table</answer>
+    <answer correct="false">Saves the result in a variable</answer>
+    <answer correct="true">Names the result column</answer>
+    <explanation lang="en">AS gives an alias, a temporary name for a column or table that lasts only for that query.</explanation>
+  </question>
+  <question id="prog_sql_031" level="1">
+    <prompt lang="en">In SELECT name FROM users, what does FROM tell the database?</prompt>
+    <answer correct="false">Which column to show</answer>
+    <answer correct="false">How to sort the rows</answer>
+    <answer correct="true">Which table to read from</answer>
+    <answer correct="false">Which rows to keep</answer>
+    <explanation lang="en">FROM names the table, or the joined tables, that the query reads its rows from.</explanation>
+  </question>
+  <question id="prog_sql_032" level="1">
+    <prompt lang="en">Are SQL keywords such as SELECT case-sensitive?</prompt>
+    <answer correct="false">Yes, they must be uppercase</answer>
+    <answer correct="false">Yes, they must be lowercase</answer>
+    <answer correct="true">No, select equals SELECT</answer>
+    <answer correct="false">Only inside a WHERE clause</answer>
+    <explanation lang="en">Keywords are not case-sensitive. Writing them in uppercase is only a convention that helps readability.</explanation>
+  </question>
+  <question id="prog_sql_033" level="1">
+    <prompt lang="en">Which rows does WHERE age &gt; 18 AND city = 'Haifa' keep?</prompt>
+    <answer correct="true">Rows where both conditions are true</answer>
+    <answer correct="false">Rows where either condition is true</answer>
+    <answer correct="false">Rows where neither is true</answer>
+    <answer correct="false">All rows, sorted by age</answer>
+    <explanation lang="en">AND needs both conditions to be true, so a row with age = 30 and city = 'Eilat' is left out.</explanation>
+  </question>
+  <question id="prog_sql_034" level="1">
+    <prompt lang="en">In PostgreSQL, MySQL and SQLite, which clause returns at most 10 rows?</prompt>
+    <answer correct="true">LIMIT 10</answer>
+    <answer correct="false">TOP 10</answer>
+    <answer correct="false">FIRST 10</answer>
+    <answer correct="false">ROWS 10</answer>
+    <explanation lang="en">LIMIT 10 at the end of the query caps the result at 10 rows. SQL Server uses TOP instead.</explanation>
+  </question>
+  <question id="prog_sql_035" level="1">
+    <prompt lang="en">What does a JOIN do in a query?</prompt>
+    <answer correct="false">Merges two databases into one</answer>
+    <answer correct="false">Copies one table into another</answer>
+    <answer correct="false">Adds a column to a table</answer>
+    <answer correct="true">Combines rows of related tables</answer>
+    <explanation lang="en">A JOIN matches rows from two tables using a condition, such as orders.customer_id = customers.id.</explanation>
+  </question>
+  <question id="prog_sql_036" level="1">
+    <prompt lang="en">Which of these is a relational database system?</prompt>
+    <answer correct="true">PostgreSQL</answer>
+    <answer correct="false">MongoDB</answer>
+    <answer correct="false">Redis</answer>
+    <answer correct="false">Elasticsearch</answer>
+    <explanation lang="en">PostgreSQL stores data in tables and uses SQL. MongoDB is a document store and Redis is a key-value store.</explanation>
+  </question>
+  <question id="prog_sql_037" level="1">
+    <prompt lang="en">What does a column's data type, such as INTEGER, decide?</prompt>
+    <answer correct="false">How the column is sorted</answer>
+    <answer correct="false">Which users may read the column</answer>
+    <answer correct="false">The column's position</answer>
+    <answer correct="true">What kind of values it holds</answer>
+    <explanation lang="en">The type says which values fit, such as whole numbers for INTEGER, and how the database stores them.</explanation>
+  </question>
+  <question id="prog_sql_038" level="1">
+    <prompt lang="en">Which rows does WHERE price &gt;= 100 keep?</prompt>
+    <answer correct="true">Rows with a price of 100 or more</answer>
+    <answer correct="false">Rows with price above 100 only</answer>
+    <answer correct="false">Rows with price below 100</answer>
+    <answer correct="false">Rows with price exactly 100</answer>
+    <explanation lang="en">&gt;= means greater than or equal to, so a price of exactly 100 is kept as well.</explanation>
+  </question>
+  <question id="prog_sql_039" level="1">
+    <prompt lang="en">Which character usually ends an SQL statement?</prompt>
+    <answer correct="false">.</answer>
+    <answer correct="false">:</answer>
+    <answer correct="true">;</answer>
+    <answer correct="false">!</answer>
+    <explanation lang="en">A semicolon ends a statement, which lets you run several statements one after another.</explanation>
+  </question>
+  <question id="prog_sql_040" level="1">
+    <prompt lang="en">What does SELECT name, email FROM users return?</prompt>
+    <answer correct="false">Only users that have an email</answer>
+    <answer correct="false">Every column of the users table</answer>
+    <answer correct="false">Only the first user's details</answer>
+    <answer correct="true">Name and email for each user</answer>
+    <explanation lang="en">The SELECT list picks columns. With no WHERE, you get those two columns for every row.</explanation>
+  </question>
+  <question id="prog_sql_041" level="2">
+    <prompt lang="en">Does WHERE price BETWEEN 10 AND 20 include 10 and 20?</prompt>
+    <answer correct="false">No, it excludes both ends</answer>
+    <answer correct="false">Only 10 is included</answer>
+    <answer correct="false">Only 20 is included</answer>
+    <answer correct="true">Yes, both are included</answer>
+    <explanation lang="en">BETWEEN is inclusive: it means price &gt;= 10 AND price &lt;= 20.</explanation>
+  </question>
+  <question id="prog_sql_042" level="2">
+    <prompt lang="en">What does GROUP BY country do in a query with COUNT(*)?</prompt>
+    <answer correct="false">Sorts the rows by country</answer>
+    <answer correct="false">Removes the country column</answer>
+    <answer correct="false">Keeps one country only</answer>
+    <answer correct="true">Counts rows per country</answer>
+    <explanation lang="en">GROUP BY puts rows with the same country in one group, and COUNT(*) is computed once per group.</explanation>
+  </question>
+  <question id="prog_sql_043" level="2">
+    <prompt lang="en">Which clause filters groups after GROUP BY, for example by COUNT(*) &gt; 5?</prompt>
+    <answer correct="true">HAVING</answer>
+    <answer correct="false">WHERE</answer>
+    <answer correct="false">ON</answer>
+    <answer correct="false">LIMIT</answer>
+    <explanation lang="en">WHERE filters rows before grouping. HAVING filters the groups afterwards and can use aggregates.</explanation>
+  </question>
+  <question id="prog_sql_044" level="2">
+    <prompt lang="en">Which rows does an INNER JOIN return?</prompt>
+    <answer correct="true">Only rows with a match in both tables</answer>
+    <answer correct="false">Every row of the left table</answer>
+    <answer correct="false">Every row from both tables</answer>
+    <answer correct="false">Rows with no match on either side</answer>
+    <explanation lang="en">INNER JOIN keeps only the row pairs that satisfy the join condition. Rows without a partner are left out.</explanation>
+  </question>
+  <question id="prog_sql_045" level="2">
+    <prompt lang="en">In customers LEFT JOIN orders, what happens to a customer with no orders?</prompt>
+    <answer correct="true">It shows with NULL order columns</answer>
+    <answer correct="false">It is left out of the result</answer>
+    <answer correct="false">It shows with order values of 0</answer>
+    <answer correct="false">It moves to the last row</answer>
+    <explanation lang="en">LEFT JOIN keeps every row of the left table. When nothing matches, the right side's columns are NULL.</explanation>
+  </question>
+  <question id="prog_sql_046" level="2">
+    <prompt lang="en">What is the difference between UNION and UNION ALL?</prompt>
+    <answer correct="false">UNION ALL removes duplicates</answer>
+    <answer correct="false">UNION works only on one table</answer>
+    <answer correct="false">UNION ALL sorts the result</answer>
+    <answer correct="true">Only UNION removes duplicate rows</answer>
+    <explanation lang="en">Both stack the results of two queries. UNION then removes duplicate rows, while UNION ALL keeps them all.</explanation>
+  </question>
+  <question id="prog_sql_047" level="2">
+    <prompt lang="en">What happens after UPDATE products SET price = 0; with no WHERE?</prompt>
+    <answer correct="false">Only the first row changes</answer>
+    <answer correct="false">The database rejects it</answer>
+    <answer correct="false">Nothing changes</answer>
+    <answer correct="true">Every row's price becomes 0</answer>
+    <explanation lang="en">Without WHERE, UPDATE changes every row in the table. Always check the WHERE before running it.</explanation>
+  </question>
+  <question id="prog_sql_048" level="2">
+    <prompt lang="en">What is the difference between DELETE FROM t and DROP TABLE t?</prompt>
+    <answer correct="true">DELETE removes rows, DROP the table</answer>
+    <answer correct="false">DROP removes rows, DELETE the table</answer>
+    <answer correct="false">DELETE removes the table and its rows</answer>
+    <answer correct="false">They do exactly the same thing</answer>
+    <explanation lang="en">DELETE without WHERE removes all rows but keeps the empty table. DROP TABLE removes the table itself.</explanation>
+  </question>
+  <question id="prog_sql_049" level="2">
+    <prompt lang="en">What does INSERT INTO t (a, b) VALUES (1, 'x'), (2, 'y') do?</prompt>
+    <answer correct="false">Adds one row with four values</answer>
+    <answer correct="true">Adds two new rows to t</answer>
+    <answer correct="false">Updates rows 1 and 2</answer>
+    <answer correct="false">Creates columns a and b</answer>
+    <explanation lang="en">Each list in parentheses after VALUES is one row, so this inserts two rows in one statement.</explanation>
+  </question>
+  <question id="prog_sql_050" level="2">
+    <prompt lang="en">What does a NOT NULL constraint do?</prompt>
+    <answer correct="true">Forbids NULL values in the column</answer>
+    <answer correct="false">Replaces missing values with zero</answer>
+    <answer correct="false">Hides NULLs in query results</answer>
+    <answer correct="false">Makes every value in it unique</answer>
+    <explanation lang="en">With NOT NULL, any INSERT or UPDATE that leaves the column without a value fails with an error.</explanation>
+  </question>
+  <question id="prog_sql_051" level="2">
+    <prompt lang="en">What does a UNIQUE constraint on email do?</prompt>
+    <answer correct="false">Makes email the table's primary key</answer>
+    <answer correct="true">Blocks two rows with the same email</answer>
+    <answer correct="false">Keeps the rows sorted by email</answer>
+    <answer correct="false">Requires every email to be lowercase</answer>
+    <explanation lang="en">UNIQUE rejects any INSERT or UPDATE that would give two rows the same email value.</explanation>
+  </question>
+  <question id="prog_sql_052" level="2">
+    <prompt lang="en">What does DEFAULT 0 on a column do?</prompt>
+    <answer correct="false">Changes every existing value to 0</answer>
+    <answer correct="true">Gives 0 when INSERT skips the column</answer>
+    <answer correct="false">Allows no value other than 0 there</answer>
+    <answer correct="false">Turns every NULL in the column into 0</answer>
+    <explanation lang="en">A DEFAULT is used when an INSERT gives no value for the column. It does not change values already stored.</explanation>
+  </question>
+  <question id="prog_sql_053" level="2">
+    <prompt lang="en">What does COALESCE(phone, 'none') return when phone is NULL?</prompt>
+    <answer correct="false">NULL</answer>
+    <answer correct="true">'none'</answer>
+    <answer correct="false">An empty string</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">COALESCE returns its first argument that is not NULL, so a missing phone becomes 'none'.</explanation>
+  </question>
+  <question id="prog_sql_054" level="2">
+    <prompt lang="en">What does REPLACE('a-b-c', '-', '+') return?</prompt>
+    <answer correct="true">'a+b+c'</answer>
+    <answer correct="false">'a+b-c'</answer>
+    <answer correct="false">'abc'</answer>
+    <answer correct="false">'a-b-c'</answer>
+    <explanation lang="en">REPLACE swaps every occurrence of the second string for the third one, not just the first occurrence.</explanation>
+  </question>
+  <question id="prog_sql_055" level="2">
+    <prompt lang="en">In PostgreSQL, which clause returns rows 21 to 30 of a sorted result?</prompt>
+    <answer correct="false">LIMIT 20 OFFSET 10</answer>
+    <answer correct="false">LIMIT 30 OFFSET 20</answer>
+    <answer correct="false">LIMIT 21, 30</answer>
+    <answer correct="true">LIMIT 10 OFFSET 20</answer>
+    <explanation lang="en">OFFSET 20 skips the first 20 rows and LIMIT 10 returns the next 10, which are rows 21 to 30.</explanation>
+  </question>
+  <question id="prog_sql_056" level="2">
+    <prompt lang="en">In SQL Server, how do you get only the first 5 rows?</prompt>
+    <answer correct="false">SELECT * FROM t LIMIT 5</answer>
+    <answer correct="true">SELECT TOP 5 * FROM t</answer>
+    <answer correct="false">SELECT FIRST 5 * FROM t</answer>
+    <answer correct="false">SELECT * FROM t ROWS 5</answer>
+    <explanation lang="en">SQL Server uses TOP n right after SELECT. It also supports the standard OFFSET ... FETCH form.</explanation>
+  </question>
+  <question id="prog_sql_057" level="2">
+    <prompt lang="en">What is the SQL standard way to return only the first 10 rows?</prompt>
+    <answer correct="false">LIMIT 10</answer>
+    <answer correct="false">TOP 10</answer>
+    <answer correct="true">FETCH FIRST 10 ROWS ONLY</answer>
+    <answer correct="false">WHERE ROWNUM &lt;= 10</answer>
+    <explanation lang="en">FETCH FIRST n ROWS ONLY is the SQL standard form. LIMIT and TOP are extensions of particular products.</explanation>
+  </question>
+  <question id="prog_sql_058" level="2">
+    <prompt lang="en">What does AVG(score) return for the values 10, NULL and 20?</prompt>
+    <answer correct="true">15</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">Aggregates skip NULLs, so AVG works on 10 and 20 only: (10 + 20) / 2 = 15.</explanation>
+  </question>
+  <question id="prog_sql_059" level="2">
+    <prompt lang="en">What does SELECT COUNT(DISTINCT city) FROM customers return?</prompt>
+    <answer correct="false">The number of customer rows</answer>
+    <answer correct="false">The city that appears most often</answer>
+    <answer correct="true">How many different cities appear</answer>
+    <answer correct="false">Each city name once, as a list</answer>
+    <explanation lang="en">COUNT(DISTINCT city) counts each different non-NULL city once and returns a single number.</explanation>
+  </question>
+  <question id="prog_sql_060" level="2">
+    <prompt lang="en">In PostgreSQL and SQLite, what does 'ab' || 'cd' return?</prompt>
+    <answer correct="true">'abcd'</answer>
+    <answer correct="false">TRUE</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">|| is the standard string concatenation operator. In MySQL it means OR by default, so use CONCAT() there.</explanation>
+  </question>
+  <question id="prog_sql_061" level="2">
+    <prompt lang="en">What does SUBSTRING('database', 1, 4) return?</prompt>
+    <answer correct="false">'atab'</answer>
+    <answer correct="false">'base'</answer>
+    <answer correct="true">'data'</answer>
+    <answer correct="false">'datab'</answer>
+    <explanation lang="en">Positions in SQL strings start at 1, so this takes 4 characters starting with the first one: 'data'.</explanation>
+  </question>
+  <question id="prog_sql_062" level="2">
+    <prompt lang="en">What is the main reason to add an index to a column?</prompt>
+    <answer correct="false">To save disk space</answer>
+    <answer correct="false">To make inserts faster</answer>
+    <answer correct="false">To enforce a data type</answer>
+    <answer correct="true">To find matching rows faster</answer>
+    <explanation lang="en">An index lets the database find matching rows without reading the whole table, like the index of a book.</explanation>
+  </question>
+  <question id="prog_sql_063" level="2">
+    <prompt lang="en">Inside a transaction, what does ROLLBACK do?</prompt>
+    <answer correct="true">Undoes the transaction's changes</answer>
+    <answer correct="false">Saves the changes permanently</answer>
+    <answer correct="false">Restores the latest database backup</answer>
+    <answer correct="false">Runs the last statement again</answer>
+    <explanation lang="en">ROLLBACK cancels every change made in the transaction. COMMIT is the one that makes them permanent.</explanation>
+  </question>
+  <question id="prog_sql_064" level="2">
+    <prompt lang="en">Which statement makes a transaction's changes permanent?</prompt>
+    <answer correct="true">COMMIT</answer>
+    <answer correct="false">SAVE</answer>
+    <answer correct="false">PERSIST</answer>
+    <answer correct="false">PUSH</answer>
+    <explanation lang="en">COMMIT ends the transaction and makes its changes permanent and visible to other sessions.</explanation>
+  </question>
+  <question id="prog_sql_065" level="2">
+    <prompt lang="en">What is a view in SQL?</prompt>
+    <answer correct="false">A read-only copy of a table on disk</answer>
+    <answer correct="false">A screenshot of query results</answer>
+    <answer correct="true">A saved query used like a table</answer>
+    <answer correct="false">A backup of the database</answer>
+    <explanation lang="en">A view stores a SELECT statement, not data. Each query on the view runs that SELECT again.</explanation>
+  </question>
+  <question id="prog_sql_066" level="2">
+    <prompt lang="en">What is SQL injection?</prompt>
+    <answer correct="false">A fast way to load data in bulk</answer>
+    <answer correct="true">Input that gets run as SQL code</answer>
+    <answer correct="false">Adding indexes while queries run</answer>
+    <answer correct="false">Copying data between two servers</answer>
+    <explanation lang="en">When input is pasted into the SQL text, an attacker can add SQL of their own, such as ' OR '1'='1.</explanation>
+  </question>
+  <question id="prog_sql_067" level="2">
+    <prompt lang="en">What is the standard defense against SQL injection?</prompt>
+    <answer correct="false">Hiding the password</answer>
+    <answer correct="false">Removing quotes from input</answer>
+    <answer correct="false">Running queries at night</answer>
+    <answer correct="true">Using parameterized queries</answer>
+    <explanation lang="en">With placeholders such as ? or $1, input is sent separately as data and is never parsed as SQL.</explanation>
+  </question>
+  <question id="prog_sql_068" level="2">
+    <prompt lang="en">A 3-row table is CROSS JOINed with a 4-row table. How many rows result?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">24</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="en">CROSS JOIN pairs every row of one table with every row of the other: 3 × 4 = 12.</explanation>
+  </question>
+  <question id="prog_sql_069" level="2">
+    <prompt lang="en">employees.manager_id points to employees.id. What lists each employee with the manager's name?</prompt>
+    <answer correct="false">A UNION of two queries</answer>
+    <answer correct="false">A GROUP BY on manager_id</answer>
+    <answer correct="false">An index on manager_id</answer>
+    <answer correct="true">A self join on employees</answer>
+    <explanation lang="en">A self join joins a table to itself with two aliases, e.g. employees e JOIN employees m ON e.manager_id = m.id.</explanation>
+  </question>
+  <question id="prog_sql_070" level="2">
+    <prompt lang="en">What is a subquery?</prompt>
+    <answer correct="false">A query saved for later</answer>
+    <answer correct="true">A SELECT inside another statement</answer>
+    <answer correct="false">A query that runs on a backup copy</answer>
+    <answer correct="false">A slow query found by EXPLAIN</answer>
+    <explanation lang="en">A subquery is a SELECT nested in another statement, e.g. WHERE id IN (SELECT customer_id FROM orders).</explanation>
+  </question>
+  <question id="prog_sql_071" level="2">
+    <prompt lang="en">What does ORDER BY last_name, first_name do?</prompt>
+    <answer correct="false">Sorts by first_name only</answer>
+    <answer correct="false">Sorts each column separately</answer>
+    <answer correct="false">Sorts by first_name, then last_name</answer>
+    <answer correct="true">Sorts by last_name, then first_name</answer>
+    <explanation lang="en">Rows are sorted by last_name. first_name only decides the order among rows with the same last_name.</explanation>
+  </question>
+  <question id="prog_sql_072" level="2">
+    <prompt lang="en">What does a CASE expression do?</prompt>
+    <answer correct="false">Changes text to upper or lowercase</answer>
+    <answer correct="true">Picks a value by testing conditions</answer>
+    <answer correct="false">Starts and ends a transaction block</answer>
+    <answer correct="false">Repeats a statement for every row</answer>
+    <explanation lang="en">CASE WHEN cond THEN value ... ELSE other END returns the value of the first condition that is true.</explanation>
+  </question>
+  <question id="prog_sql_073" level="2">
+    <prompt lang="en">Which of these is a DDL statement?</prompt>
+    <answer correct="false">SELECT</answer>
+    <answer correct="false">INSERT</answer>
+    <answer correct="true">CREATE TABLE</answer>
+    <answer correct="false">UPDATE</answer>
+    <explanation lang="en">DDL (Data Definition Language) defines structure with CREATE, ALTER and DROP. INSERT and UPDATE change data.</explanation>
+  </question>
+  <question id="prog_sql_074" level="2">
+    <prompt lang="en">What does ALTER TABLE users ADD COLUMN age INT do?</prompt>
+    <answer correct="true">Adds a column named age to users</answer>
+    <answer correct="false">Adds a row with an age value</answer>
+    <answer correct="false">Creates a new table named age</answer>
+    <answer correct="false">Adds 1 to each user's age</answer>
+    <explanation lang="en">ALTER TABLE changes an existing table's structure. Existing rows get NULL in the new column unless a DEFAULT is set.</explanation>
+  </question>
+  <question id="prog_sql_075" level="2">
+    <prompt lang="en">In PostgreSQL, can a primary key column contain NULL?</prompt>
+    <answer correct="false">Yes, in one row only</answer>
+    <answer correct="false">Yes, in any number of rows</answer>
+    <answer correct="true">No, it is always NOT NULL</answer>
+    <answer correct="false">Only if the key is text</answer>
+    <explanation lang="en">A primary key implies UNIQUE and NOT NULL. Odd fact: SQLite allows NULLs in some primary keys for legacy reasons.</explanation>
+  </question>
+  <question id="prog_sql_076" level="2">
+    <prompt lang="en">With a foreign key from orders.customer_id to customers, what if the customer doesn't exist?</prompt>
+    <answer correct="false">The customer is created automatically</answer>
+    <answer correct="false">The order is saved with a warning</answer>
+    <answer correct="true">The INSERT fails with an error</answer>
+    <answer correct="false">customer_id is set to NULL</answer>
+    <explanation lang="en">A foreign key protects referential integrity: a row cannot point to a parent row that does not exist.</explanation>
+  </question>
+  <question id="prog_sql_077" level="2">
+    <prompt lang="en">Which standard SQL expression gives today's date?</prompt>
+    <answer correct="false">TODAY()</answer>
+    <answer correct="false">DATE_TODAY()</answer>
+    <answer correct="true">CURRENT_DATE</answer>
+    <answer correct="false">THIS_DAY</answer>
+    <explanation lang="en">CURRENT_DATE is the standard way, and PostgreSQL, MySQL and SQLite all support it.</explanation>
+  </question>
+  <question id="prog_sql_078" level="2">
+    <prompt lang="en">In SELECT name, price FROM products ORDER BY 2, what does ORDER BY 2 mean?</prompt>
+    <answer correct="true">Sort by price, the 2nd column</answer>
+    <answer correct="false">Return only the first 2 rows</answer>
+    <answer correct="false">Sort by name, then by price</answer>
+    <answer correct="false">Sort every row by the number 2</answer>
+    <explanation lang="en">A number in ORDER BY refers to a position in the SELECT list, so 2 means price. Column names are clearer to read.</explanation>
+  </question>
+  <question id="prog_sql_079" level="2">
+    <prompt lang="en">Why is SQL called a declarative language?</prompt>
+    <answer correct="true">You say what result you want, not how</answer>
+    <answer correct="false">You must declare every variable first</answer>
+    <answer correct="false">It runs statements line by line</answer>
+    <answer correct="false">It only declares tables</answer>
+    <explanation lang="en">You describe the rows you want, and the database's query planner decides how to find them.</explanation>
+  </question>
+  <question id="prog_sql_080" level="2">
+    <prompt lang="en">What does MIN(name) return for 'pear', 'apple' and 'fig'?</prompt>
+    <answer correct="false">'pear'</answer>
+    <answer correct="true">'apple'</answer>
+    <answer correct="false">'fig'</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">On text, MIN and MAX use alphabetical order (the collation), so 'apple' comes first.</explanation>
+  </question>
+  <question id="prog_sql_081" level="3">
+    <prompt lang="en">In PostgreSQL, what does SELECT NULL = NULL return?</prompt>
+    <answer correct="false">TRUE</answer>
+    <answer correct="true">NULL</answer>
+    <answer correct="false">FALSE</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">Any comparison with NULL is unknown, which SQL shows as NULL. Use IS NULL to test for NULL.</explanation>
+  </question>
+  <question id="prog_sql_082" level="3">
+    <prompt lang="en">Table t has x values 1, NULL and 3. What does SELECT COUNT(*), COUNT(x) FROM t return?</prompt>
+    <answer correct="false">3, 3</answer>
+    <answer correct="true">3, 2</answer>
+    <answer correct="false">2, 2</answer>
+    <answer correct="false">2, 3</answer>
+    <explanation lang="en">COUNT(*) counts all rows, while COUNT(x) counts only the rows where x is not NULL.</explanation>
+  </question>
+  <question id="prog_sql_083" level="3">
+    <prompt lang="en">What does 2 NOT IN (1, NULL, 3) evaluate to?</prompt>
+    <answer correct="false">TRUE</answer>
+    <answer correct="true">NULL</answer>
+    <answer correct="false">FALSE</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">It means 2 &lt;&gt; 1 AND 2 &lt;&gt; NULL AND 2 &lt;&gt; 3. The NULL part is unknown, so the whole result is NULL.</explanation>
+  </question>
+  <question id="prog_sql_084" level="3">
+    <prompt lang="en">In which logical order are these clauses evaluated?</prompt>
+    <answer correct="false">SELECT, FROM, WHERE, GROUP BY</answer>
+    <answer correct="true">FROM, WHERE, GROUP BY, SELECT</answer>
+    <answer correct="false">WHERE, FROM, SELECT, GROUP BY</answer>
+    <answer correct="false">FROM, GROUP BY, WHERE, SELECT</answer>
+    <explanation lang="en">Logically, FROM builds the rows, WHERE filters them, GROUP BY groups them, and only then SELECT computes the output.</explanation>
+  </question>
+  <question id="prog_sql_085" level="3">
+    <prompt lang="en">Why does SELECT price * 2 AS p FROM t WHERE p &gt; 10 fail in PostgreSQL?</prompt>
+    <answer correct="false">p is a reserved word in PostgreSQL</answer>
+    <answer correct="true">WHERE runs before SELECT defines p</answer>
+    <answer correct="false">Aliases must be written in quotes</answer>
+    <answer correct="false">WHERE cannot use math on columns</answer>
+    <explanation lang="en">WHERE is evaluated before the SELECT list, so the alias p does not exist yet. Repeat the expression instead.</explanation>
+  </question>
+  <question id="prog_sql_086" level="3">
+    <prompt lang="en">Can ORDER BY use a column alias defined in the SELECT list?</prompt>
+    <answer correct="true">Yes, ORDER BY runs after SELECT</answer>
+    <answer correct="false">No, they can be used only in WHERE</answer>
+    <answer correct="false">No, aliases work only in GROUP BY</answer>
+    <answer correct="false">Only when the query has DISTINCT</answer>
+    <explanation lang="en">ORDER BY is evaluated after the SELECT list, so it can refer to aliases, as in ORDER BY total DESC.</explanation>
+  </question>
+  <question id="prog_sql_087" level="3">
+    <prompt lang="en">What does ROW_NUMBER() OVER (ORDER BY score DESC) give each row?</prompt>
+    <answer correct="false">Its position in the table on disk</answer>
+    <answer correct="false">The number of rows with that score</answer>
+    <answer correct="true">A unique number by score, starting at 1</answer>
+    <answer correct="false">The same number for equal scores</answer>
+    <explanation lang="en">ROW_NUMBER numbers the rows 1, 2, 3 and so on in the window's order. Even ties get different numbers.</explanation>
+  </question>
+  <question id="prog_sql_088" level="3">
+    <prompt lang="en">Scores 10, 20, 20, 30 are sorted ascending. What RANK and DENSE_RANK does 30 get?</prompt>
+    <answer correct="false">RANK 3, DENSE_RANK 4</answer>
+    <answer correct="false">RANK 3, DENSE_RANK 3</answer>
+    <answer correct="false">RANK 4, DENSE_RANK 4</answer>
+    <answer correct="true">RANK 4, DENSE_RANK 3</answer>
+    <explanation lang="en">Both give the two 20s rank 2. RANK then skips to 4, while DENSE_RANK continues with 3.</explanation>
+  </question>
+  <question id="prog_sql_089" level="3">
+    <prompt lang="en">What does LAG(price) OVER (ORDER BY day) return?</prompt>
+    <answer correct="false">The next row's price</answer>
+    <answer correct="false">The lowest price so far</answer>
+    <answer correct="true">The previous row's price</answer>
+    <answer correct="false">The day's average price</answer>
+    <explanation lang="en">LAG looks one row back in the window's order, and LEAD looks forward. On the first row, LAG returns NULL.</explanation>
+  </question>
+  <question id="prog_sql_090" level="3">
+    <prompt lang="en">What does PARTITION BY dept do in SUM(salary) OVER (PARTITION BY dept)?</prompt>
+    <answer correct="true">Computes the sum separately per dept</answer>
+    <answer correct="false">Splits the table into files per dept</answer>
+    <answer correct="false">Keeps one row per dept</answer>
+    <answer correct="false">Sorts the rows by dept</answer>
+    <explanation lang="en">Each row gets the total salary of its own department, and unlike GROUP BY, every row is kept.</explanation>
+  </question>
+  <question id="prog_sql_091" level="3">
+    <prompt lang="en">Which window expression gives a running total of amount by date?</prompt>
+    <answer correct="false">SUM(amount) GROUP BY date</answer>
+    <answer correct="true">SUM(amount) OVER (ORDER BY date)</answer>
+    <answer correct="false">COUNT(amount) OVER (date)</answer>
+    <answer correct="false">SUM(amount) OVER (PARTITION BY date)</answer>
+    <explanation lang="en">With ORDER BY inside OVER, SUM adds up all rows from the first one up to the current row.</explanation>
+  </question>
+  <question id="prog_sql_092" level="3">
+    <prompt lang="en">What does WITH big AS (SELECT ...) SELECT * FROM big define?</prompt>
+    <answer correct="false">A table saved on disk</answer>
+    <answer correct="true">A named subquery, called a CTE</answer>
+    <answer correct="false">A permanent view</answer>
+    <answer correct="false">A stored procedure named big</answer>
+    <explanation lang="en">A CTE (Common Table Expression) names a subquery that exists only while that one statement runs.</explanation>
+  </question>
+  <question id="prog_sql_093" level="3">
+    <prompt lang="en">When is WHERE EXISTS (subquery) true?</prompt>
+    <answer correct="false">When the subquery returns no NULLs</answer>
+    <answer correct="false">When the subquery returns TRUE</answer>
+    <answer correct="false">When the subquery has one column</answer>
+    <answer correct="true">When the subquery returns any row</answer>
+    <explanation lang="en">EXISTS only checks whether at least one row comes back. The values in that row do not matter.</explanation>
+  </question>
+  <question id="prog_sql_094" level="3">
+    <prompt lang="en">What makes a subquery correlated?</prompt>
+    <answer correct="false">It returns exactly one single value</answer>
+    <answer correct="false">It uses an aggregate such as MAX</answer>
+    <answer correct="true">It uses the outer query's columns</answer>
+    <answer correct="false">It is written in the FROM clause</answer>
+    <explanation lang="en">A correlated subquery uses values from the current outer row, so logically it runs once per outer row.</explanation>
+  </question>
+  <question id="prog_sql_095" level="3">
+    <prompt lang="en">What does a FULL OUTER JOIN return?</prompt>
+    <answer correct="false">Only the rows that match</answer>
+    <answer correct="true">Every row from both tables</answer>
+    <answer correct="false">All left rows and their matches</answer>
+    <answer correct="false">Every pair of rows from both</answer>
+    <explanation lang="en">FULL JOIN keeps unmatched rows from both tables, filling the missing side with NULLs. MySQL lacks it.</explanation>
+  </question>
+  <question id="prog_sql_096" level="3">
+    <prompt lang="en">A RIGHT JOIN B returns the same rows as which join?</prompt>
+    <answer correct="false">A LEFT JOIN B</answer>
+    <answer correct="false">A INNER JOIN B</answer>
+    <answer correct="true">B LEFT JOIN A</answer>
+    <answer correct="false">B CROSS JOIN A</answer>
+    <explanation lang="en">RIGHT JOIN keeps all rows of the right table. Swapping the tables and using LEFT JOIN gives the same rows.</explanation>
+  </question>
+  <question id="prog_sql_097" level="3">
+    <prompt lang="en">What does query1 INTERSECT query2 return?</prompt>
+    <answer correct="false">Rows found in either query</answer>
+    <answer correct="false">Rows in query1 but not query2</answer>
+    <answer correct="true">Rows that appear in both</answer>
+    <answer correct="false">Every pair of rows from the two</answer>
+    <explanation lang="en">INTERSECT keeps only rows returned by both queries. Like UNION, it removes duplicates unless ALL is used.</explanation>
+  </question>
+  <question id="prog_sql_098" level="3">
+    <prompt lang="en">Query A returns 1, 2, 3 and query B returns 2, 3, 4. What does A EXCEPT B return?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2, 3</answer>
+    <answer correct="false">1, 4</answer>
+    <explanation lang="en">EXCEPT returns the rows of the first query that are not in the second, so only 1 remains.</explanation>
+  </question>
+  <question id="prog_sql_099" level="3">
+    <prompt lang="en">Why write total / NULLIF(count, 0)?</prompt>
+    <answer correct="true">To avoid dividing by zero</answer>
+    <answer correct="false">To round the result</answer>
+    <answer correct="false">To turn NULL into 0</answer>
+    <answer correct="false">To count the non-NULL rows</answer>
+    <explanation lang="en">NULLIF returns NULL when its two arguments are equal. Dividing by NULL gives NULL instead of an error.</explanation>
+  </question>
+  <question id="prog_sql_100" level="3">
+    <prompt lang="en">What does ON DELETE CASCADE on a foreign key do?</prompt>
+    <answer correct="false">Blocks deleting a parent with children</answer>
+    <answer correct="true">Deletes child rows with their parent</answer>
+    <answer correct="false">Sets the children's key to NULL</answer>
+    <answer correct="false">Deletes the parent with its last child</answer>
+    <explanation lang="en">When a parent row is deleted, CASCADE also deletes the rows that reference it. SET NULL would clear their key.</explanation>
+  </question>
+  <question id="prog_sql_101" level="3">
+    <prompt lang="en">What does CHECK (quantity &gt; 0) on a column do?</prompt>
+    <answer correct="false">Counts how many rows are above 0</answer>
+    <answer correct="false">Turns negative values into 0</answer>
+    <answer correct="true">Rejects values failing the test</answer>
+    <answer correct="false">Hides rows that have quantity 0</answer>
+    <explanation lang="en">A CHECK constraint makes an INSERT or UPDATE fail when its condition is false, so quantity must be positive.</explanation>
+  </question>
+  <question id="prog_sql_102" level="3">
+    <prompt lang="en">What does First Normal Form (1NF) require?</prompt>
+    <answer correct="false">Each table has at least one foreign key</answer>
+    <answer correct="true">Each column holds one atomic value</answer>
+    <answer correct="false">No column depends on another column</answer>
+    <answer correct="false">Every column has its own index</answer>
+    <explanation lang="en">1NF forbids lists or repeating groups inside one column, such as tags = 'red,blue'. Store one value per row instead.</explanation>
+  </question>
+  <question id="prog_sql_103" level="3">
+    <prompt lang="en">The key is (order_id, product_id), and product_name depends only on product_id. What does it break?</prompt>
+    <answer correct="true">2NF: no partial key dependencies</answer>
+    <answer correct="false">1NF: one value per column</answer>
+    <answer correct="false">3NF: no transitive dependencies</answer>
+    <answer correct="false">Entity integrity: no NULL keys</answer>
+    <explanation lang="en">2NF requires every non-key column to depend on the whole key. Move product_name to a products table.</explanation>
+  </question>
+  <question id="prog_sql_104" level="3">
+    <prompt lang="en">In employees(id, dept_id, dept_name), dept_name depends on dept_id. What does that break?</prompt>
+    <answer correct="false">1NF: one value per column</answer>
+    <answer correct="false">2NF: no partial key dependencies</answer>
+    <answer correct="false">Entity integrity: no NULL keys</answer>
+    <answer correct="true">3NF: no transitive dependencies</answer>
+    <explanation lang="en">3NF forbids non-key columns that depend on other non-key columns: id → dept_id → dept_name.</explanation>
+  </question>
+  <question id="prog_sql_105" level="3">
+    <prompt lang="en">What is denormalization?</prompt>
+    <answer correct="false">Removing all foreign keys</answer>
+    <answer correct="false">Splitting up big tables</answer>
+    <answer correct="false">Deleting duplicate rows</answer>
+    <answer correct="true">Adding redundancy for faster reads</answer>
+    <explanation lang="en">Denormalizing stores some data twice, such as a total on orders, to avoid joins. The cost is keeping the copies in sync.</explanation>
+  </question>
+  <question id="prog_sql_106" level="3">
+    <prompt lang="en">What is a downside of adding many indexes to a table?</prompt>
+    <answer correct="false">SELECTs return wrong rows</answer>
+    <answer correct="true">INSERTs and UPDATEs get slower</answer>
+    <answer correct="false">The table can no longer be joined</answer>
+    <answer correct="false">Primary keys stop working</answer>
+    <explanation lang="en">Every index must be updated on each insert, update and delete, and each one also takes storage.</explanation>
+  </question>
+  <question id="prog_sql_107" level="3">
+    <prompt lang="en">What does EXPLAIN in front of a query show?</prompt>
+    <answer correct="false">The rows the query would return</answer>
+    <answer correct="false">Help text for each SQL keyword</answer>
+    <answer correct="true">The execution plan the database will use</answer>
+    <answer correct="false">The errors the query caused before</answer>
+    <explanation lang="en">EXPLAIN shows the execution plan, such as which indexes and join methods will be used and their estimated cost.</explanation>
+  </question>
+  <question id="prog_sql_108" level="3">
+    <prompt lang="en">In ACID, what does Atomicity mean?</prompt>
+    <answer correct="true">A transaction runs fully or not at all</answer>
+    <answer correct="false">Each row is stored on its own</answer>
+    <answer correct="false">Data is split into atoms</answer>
+    <answer correct="false">Committed data survives crashes</answer>
+    <explanation lang="en">Atomicity means a transaction's changes are applied completely or not at all, never halfway.</explanation>
+  </question>
+  <question id="prog_sql_109" level="3">
+    <prompt lang="en">In ACID, what does Durability mean?</prompt>
+    <answer correct="false">Running queries never time out</answer>
+    <answer correct="true">Committed changes survive a system crash</answer>
+    <answer correct="false">Hardware is built to last for years</answer>
+    <answer correct="false">Tables cannot be dropped by mistake</answer>
+    <explanation lang="en">Once COMMIT returns, the changes are safely stored, usually in a log, and survive a crash or power loss.</explanation>
+  </question>
+  <question id="prog_sql_110" level="3">
+    <prompt lang="en">What is a dirty read?</prompt>
+    <answer correct="false">Reading a table that has no index</answer>
+    <answer correct="false">Reading rows that are full of NULLs</answer>
+    <answer correct="true">Reading changes not yet committed</answer>
+    <answer correct="false">Reading text with broken encoding</answer>
+    <explanation lang="en">A dirty read sees another transaction's changes before it commits. If that one rolls back, the data never existed.</explanation>
+  </question>
+  <question id="prog_sql_111" level="3">
+    <prompt lang="en">In PostgreSQL and SQLite, which clause turns an INSERT into an upsert?</prompt>
+    <answer correct="false">ON DUPLICATE KEY UPDATE</answer>
+    <answer correct="true">ON CONFLICT ... DO UPDATE</answer>
+    <answer correct="false">IF EXISTS UPDATE</answer>
+    <answer correct="false">WHEN MATCHED UPDATE</answer>
+    <explanation lang="en">INSERT ... ON CONFLICT (key) DO UPDATE SET ... updates the existing row instead of failing on a duplicate key.</explanation>
+  </question>
+  <question id="prog_sql_112" level="3">
+    <prompt lang="en">Which clause does MySQL use for an upsert with INSERT?</prompt>
+    <answer correct="true">ON DUPLICATE KEY UPDATE</answer>
+    <answer correct="false">ON CONFLICT DO UPDATE</answer>
+    <answer correct="false">WHEN MATCHED THEN UPDATE</answer>
+    <answer correct="false">UPSERT INTO</answer>
+    <explanation lang="en">INSERT ... ON DUPLICATE KEY UPDATE col = ... changes the existing row when a primary or unique key would repeat.</explanation>
+  </question>
+  <question id="prog_sql_113" level="3">
+    <prompt lang="en">Which statement does SQL Server use to insert or update rows in one go?</prompt>
+    <answer correct="false">UPSERT</answer>
+    <answer correct="false">REPLACE</answer>
+    <answer correct="true">MERGE</answer>
+    <answer correct="false">COMBINE</answer>
+    <explanation lang="en">MERGE matches source rows to a target: WHEN MATCHED THEN UPDATE, WHEN NOT MATCHED THEN INSERT.</explanation>
+  </question>
+  <question id="prog_sql_114" level="3">
+    <prompt lang="en">In PostgreSQL, what does SELECT 7 / 2 return?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.50</answer>
+    <explanation lang="en">Dividing two integers gives an integer, with the fraction dropped. Write 7 / 2.0 to get 3.5.</explanation>
+  </question>
+  <question id="prog_sql_115" level="3">
+    <prompt lang="en">a LEFT JOIN b ON ... WHERE b.status = 'paid'. What happens to a rows with no match in b?</prompt>
+    <answer correct="true">They drop out, like an inner join</answer>
+    <answer correct="false">They stay, with NULL in b's columns</answer>
+    <answer correct="false">They stay, with status set to 'paid'</answer>
+    <answer correct="false">The query fails with an error</answer>
+    <explanation lang="en">Unmatched rows have NULL status, and NULL = 'paid' is not true. Put the filter in the ON clause to keep them.</explanation>
+  </question>
+  <question id="prog_sql_116" level="3">
+    <prompt lang="en">Which query finds emails that appear more than once in users?</prompt>
+    <answer correct="true">GROUP BY email HAVING COUNT(*) &gt; 1</answer>
+    <answer correct="false">WHERE COUNT(email) &gt; 1</answer>
+    <answer correct="false">SELECT DISTINCT email</answer>
+    <answer correct="false">ORDER BY email HAVING COUNT(*) &gt; 1</answer>
+    <explanation lang="en">Group by email and keep the groups with more than one row. WHERE cannot use COUNT, so HAVING is needed.</explanation>
+  </question>
+  <question id="prog_sql_117" level="3">
+    <prompt lang="en">In PostgreSQL, what is wrong with SELECT dept, name, COUNT(*) FROM emp GROUP BY dept?</prompt>
+    <answer correct="false">COUNT(*) needs a column inside it</answer>
+    <answer correct="true">name is not grouped or aggregated</answer>
+    <answer correct="false">GROUP BY must be written before FROM</answer>
+    <answer correct="false">dept must be listed last</answer>
+    <explanation lang="en">Each group has many names, so PostgreSQL rejects it. SQLite allows it and picks a name from some row.</explanation>
+  </question>
+  <question id="prog_sql_118" level="3">
+    <prompt lang="en">What does WITH RECURSIVE let a query do?</prompt>
+    <answer correct="true">Walk hierarchies such as org charts</answer>
+    <answer correct="false">Run the same query in parallel</answer>
+    <answer correct="false">Run a query on a fixed timer</answer>
+    <answer correct="false">Call a stored procedure</answer>
+    <explanation lang="en">A recursive CTE refers to itself: an anchor query starts it, and the recursive part adds rows until it returns none.</explanation>
+  </question>
+  <question id="prog_sql_119" level="3">
+    <prompt lang="en">How does a materialized view differ from a regular view?</prompt>
+    <answer correct="false">It cannot be queried</answer>
+    <answer correct="true">It stores the result rows</answer>
+    <answer correct="false">It always shows live data</answer>
+    <answer correct="false">It can only hold one row</answer>
+    <explanation lang="en">A materialized view saves the query's result, so reads are fast, but the data is stale until it is refreshed.</explanation>
+  </question>
+  <question id="prog_sql_120" level="3">
+    <prompt lang="en">What is a trigger?</prompt>
+    <answer correct="false">A query that runs on a schedule</answer>
+    <answer correct="false">An index that updates itself</answer>
+    <answer correct="true">Code run on INSERT, UPDATE or DELETE</answer>
+    <answer correct="false">An alert for slow queries</answer>
+    <explanation lang="en">A trigger is attached to a table and runs automatically before or after rows are inserted, updated or deleted.</explanation>
+  </question>
+  <question id="prog_sql_121" level="4">
+    <prompt lang="en">With an index on (last_name, first_name), which filter is it best suited for?</prompt>
+    <answer correct="false">WHERE first_name = 'Dana'</answer>
+    <answer correct="true">WHERE last_name = 'Cohen'</answer>
+    <answer correct="false">WHERE first_name LIKE '%a'</answer>
+    <answer correct="false">WHERE first_name &lt;&gt; 'Dana'</answer>
+    <explanation lang="en">A composite index is sorted by its first column, then by the second. Filters on the leading column use it directly.</explanation>
+  </question>
+  <question id="prog_sql_122" level="4">
+    <prompt lang="en">email has a plain B-tree index. Why might WHERE LOWER(email) = 'a@b.com' not use it?</prompt>
+    <answer correct="false">LOWER is not allowed in WHERE</answer>
+    <answer correct="false">The index only works with ORDER BY</answer>
+    <answer correct="true">It holds email, not LOWER(email)</answer>
+    <answer correct="false">Text columns can't be indexed</answer>
+    <explanation lang="en">Applying a function to the column hides it from a plain index. Index the expression LOWER(email) instead.</explanation>
+  </question>
+  <question id="prog_sql_123" level="4">
+    <prompt lang="en">Why can't a B-tree index on name speed up WHERE name LIKE '%son'?</prompt>
+    <answer correct="false">LIKE can never use any index</answer>
+    <answer correct="false">A leading % is a syntax error</answer>
+    <answer correct="true">The value's start is unknown</answer>
+    <answer correct="false">The index stores names in reverse</answer>
+    <explanation lang="en">A B-tree is ordered from the first character. A leading % gives no prefix to look up, unlike 'abc%'.</explanation>
+  </question>
+  <question id="prog_sql_124" level="4">
+    <prompt lang="en">What is a covering index for a query?</prompt>
+    <answer correct="false">One on every column of the table</answer>
+    <answer correct="true">One with all the columns it reads</answer>
+    <answer correct="false">One that includes the primary key</answer>
+    <answer correct="false">One shared by two different tables</answer>
+    <explanation lang="en">When the index holds every column the query reads, the database can answer from the index without visiting the table.</explanation>
+  </question>
+  <question id="prog_sql_125" level="4">
+    <prompt lang="en">What is a non-repeatable read?</prompt>
+    <answer correct="false">Reading data before it is committed</answer>
+    <answer correct="false">A query that fails when retried</answer>
+    <answer correct="true">A row changing between two reads</answer>
+    <answer correct="false">New rows showing up in a range query</answer>
+    <explanation lang="en">Within one transaction the same row is read twice and has changed, because another transaction committed an update in between.</explanation>
+  </question>
+  <question id="prog_sql_126" level="4">
+    <prompt lang="en">What is a phantom read?</prompt>
+    <answer correct="false">Reading a row that was rolled back</answer>
+    <answer correct="true">A re-run query that returns new rows</answer>
+    <answer correct="false">A row with an invisible column</answer>
+    <answer correct="false">A deadlock between two readers</answer>
+    <explanation lang="en">A transaction repeats a query with a condition and sees new rows that another transaction inserted and committed.</explanation>
+  </question>
+  <question id="prog_sql_127" level="4">
+    <prompt lang="en">What do most databases do when they detect a deadlock?</prompt>
+    <answer correct="false">Let both wait forever for each other</answer>
+    <answer correct="false">Restart the database server</answer>
+    <answer correct="true">Roll back one of the transactions</answer>
+    <answer correct="false">Commit both transactions</answer>
+    <explanation lang="en">In a deadlock, two transactions each wait for the other's lock. The database aborts one so the other can go on.</explanation>
+  </question>
+  <question id="prog_sql_128" level="4">
+    <prompt lang="en">What does the SERIALIZABLE isolation level guarantee?</prompt>
+    <answer correct="false">Transactions really run one at a time</answer>
+    <answer correct="false">No locks are ever taken</answer>
+    <answer correct="false">Reads never see committed data</answer>
+    <answer correct="true">Results as if run one after another</answer>
+    <explanation lang="en">SERIALIZABLE is the strictest level: concurrent transactions behave as if they ran in some serial order.</explanation>
+  </question>
+  <question id="prog_sql_129" level="4">
+    <prompt lang="en">What is PostgreSQL's default transaction isolation level?</prompt>
+    <answer correct="false">READ UNCOMMITTED</answer>
+    <answer correct="false">REPEATABLE READ</answer>
+    <answer correct="false">SERIALIZABLE</answer>
+    <answer correct="true">READ COMMITTED</answer>
+    <explanation lang="en">PostgreSQL defaults to READ COMMITTED: each statement sees the data committed before it began.</explanation>
+  </question>
+  <question id="prog_sql_130" level="4">
+    <prompt lang="en">What is the default isolation level of MySQL's InnoDB engine?</prompt>
+    <answer correct="true">REPEATABLE READ</answer>
+    <answer correct="false">READ COMMITTED</answer>
+    <answer correct="false">READ UNCOMMITTED</answer>
+    <answer correct="false">SERIALIZABLE</answer>
+    <explanation lang="en">InnoDB defaults to REPEATABLE READ, so a transaction keeps seeing the snapshot taken at its first read.</explanation>
+  </question>
+  <question id="prog_sql_131" level="4">
+    <prompt lang="en">In PostgreSQL, what does SELECT ... FOR UPDATE do?</prompt>
+    <answer correct="false">Changes every row that it selects at once</answer>
+    <answer correct="true">Locks its rows until the transaction ends</answer>
+    <answer correct="false">Copies the rows into a temporary table</answer>
+    <answer correct="false">Re-runs the query after each update</answer>
+    <explanation lang="en">FOR UPDATE locks the rows it returns, so other transactions can't change them before this one commits.</explanation>
+  </question>
+  <question id="prog_sql_132" level="4">
+    <prompt lang="en">An ORM loads 100 posts, then each post's author one at a time. How many queries run?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">101</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="en">This is the N+1 problem: 1 query for the posts plus 100 more, one for each author.</explanation>
+  </question>
+  <question id="prog_sql_133" level="4">
+    <prompt lang="en">What is a common fix for the N+1 query problem in an ORM?</prompt>
+    <answer correct="true">Eager loading with a JOIN or IN query</answer>
+    <answer correct="false">Adding one more index on every table</answer>
+    <answer correct="false">Running the many queries in parallel</answer>
+    <answer correct="false">Caching only the first query</answer>
+    <explanation lang="en">Eager loading fetches all the authors at once, with a JOIN or one WHERE id IN (...) query, so 101 queries become 1 or 2.</explanation>
+  </question>
+  <question id="prog_sql_134" level="4">
+    <prompt lang="en">Can a placeholder such as ? stand for a table name in a prepared statement?</prompt>
+    <answer correct="true">No, they can only stand for values</answer>
+    <answer correct="false">Yes, for any identifier or value</answer>
+    <answer correct="false">Yes, but only inside SELECT</answer>
+    <answer correct="false">Only for tables, not for columns</answer>
+    <explanation lang="en">Parameters carry data values only. Table and column names must come from a fixed allow-list in your code.</explanation>
+  </question>
+  <question id="prog_sql_135" level="4">
+    <prompt lang="en">Why is NOT EXISTS often safer than NOT IN with a subquery?</prompt>
+    <answer correct="false">NOT EXISTS always runs faster</answer>
+    <answer correct="true">A subquery NULL doesn't break it</answer>
+    <answer correct="false">NOT IN isn't in standard SQL</answer>
+    <answer correct="false">NOT EXISTS ignores the WHERE</answer>
+    <explanation lang="en">If the subquery returns a NULL, NOT IN yields no rows at all. NOT EXISTS just checks for matching rows.</explanation>
+  </question>
+  <question id="prog_sql_136" level="4">
+    <prompt lang="en">Which query lists the customers who have no orders?</prompt>
+    <answer correct="false">INNER JOIN orders, WHERE o.id IS NULL</answer>
+    <answer correct="false">LEFT JOIN orders, WHERE o.id = 0</answer>
+    <answer correct="true">LEFT JOIN orders, WHERE o.id IS NULL</answer>
+    <answer correct="false">CROSS JOIN orders, WHERE o.id IS NULL</answer>
+    <explanation lang="en">LEFT JOIN keeps customers without orders and fills o's columns with NULL. Keeping only those rows is an anti-join.</explanation>
+  </question>
+  <question id="prog_sql_137" level="4">
+    <prompt lang="en">customers c LEFT JOIN orders o, GROUP BY c.id. Which gives 0 for customers with no orders?</prompt>
+    <answer correct="false">COUNT(*)</answer>
+    <answer correct="true">COUNT(o.id)</answer>
+    <answer correct="false">SUM(c.id)</answer>
+    <answer correct="false">COUNT(c.id)</answer>
+    <explanation lang="en">The unmatched row is still one row, so COUNT(*) gives 1. COUNT(o.id) skips the NULL and gives 0.</explanation>
+  </question>
+  <question id="prog_sql_138" level="4">
+    <prompt lang="en">What does LAG(x, 1, 0) OVER (ORDER BY d) return on the first row?</prompt>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">The first row's own x</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="en">The second argument is how many rows back to look, and the third is the default used when no such row exists.</explanation>
+  </question>
+  <question id="prog_sql_139" level="4">
+    <prompt lang="en">How do you get the 3 highest-paid employees in each department?</prompt>
+    <answer correct="true">ROW_NUMBER() per dept, then rn &lt;= 3</answer>
+    <answer correct="false">GROUP BY dept with LIMIT 3</answer>
+    <answer correct="false">ORDER BY salary DESC LIMIT 3</answer>
+    <answer correct="false">MAX(salary) HAVING COUNT(*) = 3</answer>
+    <explanation lang="en">Number rows with ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) in a subquery, then keep rn &lt;= 3.</explanation>
+  </question>
+  <question id="prog_sql_140" level="4">
+    <prompt lang="en">Why does WHERE ROW_NUMBER() OVER (ORDER BY x) &lt;= 3 fail?</prompt>
+    <answer correct="false">ROW_NUMBER needs PARTITION BY</answer>
+    <answer correct="true">Window functions run after WHERE</answer>
+    <answer correct="false">WHERE can't compare numbers</answer>
+    <answer correct="false">OVER may only appear inside a view</answer>
+    <explanation lang="en">Window functions are computed after WHERE, GROUP BY and HAVING. Filter on them in an outer query or a CTE.</explanation>
+  </question>
+  <question id="prog_sql_141" level="4">
+    <prompt lang="en">What does CASE WHEN x &gt; 10 THEN 'big' END return when x is 5?</prompt>
+    <answer correct="false">'small'</answer>
+    <answer correct="false">''</answer>
+    <answer correct="true">NULL</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">With no ELSE branch, a CASE in which no condition is true returns NULL.</explanation>
+  </question>
+  <question id="prog_sql_142" level="4">
+    <prompt lang="en">In a GROUP BY query, which expression counts only the rows with status 'paid'?</prompt>
+    <answer correct="false">COUNT(status = 'paid')</answer>
+    <answer correct="false">COUNT(*) HAVING status = 'paid'</answer>
+    <answer correct="false">COUNT(CASE WHEN status &lt;&gt; 'paid' THEN 1 END)</answer>
+    <answer correct="true">COUNT(CASE WHEN status = 'paid' THEN 1 END)</answer>
+    <explanation lang="en">CASE gives 1 for paid rows and NULL for others, and COUNT skips NULLs. COUNT(status = 'paid') counts every non-NULL status.</explanation>
+  </question>
+  <question id="prog_sql_143" level="4">
+    <prompt lang="en">In MySQL, what does SELECT 1 / 2 return?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="true">0.5000</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">In MySQL, / always keeps the fraction and gives 0.5000. Use DIV for integer division. PostgreSQL and SQLite give 0.</explanation>
+  </question>
+  <question id="prog_sql_144" level="4">
+    <prompt lang="en">Which PostgreSQL operator performs a case-insensitive LIKE?</prompt>
+    <answer correct="false">LIKE ANY</answer>
+    <answer correct="false">SIMILAR TO</answer>
+    <answer correct="false">~~</answer>
+    <answer correct="true">ILIKE</answer>
+    <explanation lang="en">ILIKE works like LIKE but ignores case. In PostgreSQL, plain LIKE is case-sensitive.</explanation>
+  </question>
+  <question id="prog_sql_145" level="4">
+    <prompt lang="en">What does LIKE '%!%%' ESCAPE '!' match?</prompt>
+    <answer correct="true">Text that contains a literal % sign</answer>
+    <answer correct="false">Text that contains the pair !%</answer>
+    <answer correct="false">Text that ends with an ! mark</answer>
+    <answer correct="false">Any text, since % matches all</answer>
+    <explanation lang="en">ESCAPE '!' makes the character after ! literal, so !% is a real % sign between two wildcards.</explanation>
+  </question>
+  <question id="prog_sql_146" level="4">
+    <prompt lang="en">created_at is a timestamp. Why can BETWEEN '2024-01-01' AND '2024-01-31' miss rows?</prompt>
+    <answer correct="false">BETWEEN excludes both end dates</answer>
+    <answer correct="true">It stops at Jan 31 00:00:00</answer>
+    <answer correct="false">Dates must be written as numbers</answer>
+    <answer correct="false">BETWEEN doesn't work with dates</answer>
+    <explanation lang="en">The end value means midnight at the start of Jan 31. Use created_at &gt;= '2024-01-01' AND created_at &lt; '2024-02-01'.</explanation>
+  </question>
+  <question id="prog_sql_147" level="4">
+    <prompt lang="en">x is 3. Is WHERE x BETWEEN 5 AND 1 true?</prompt>
+    <answer correct="false">Yes, the bounds are swapped</answer>
+    <answer correct="false">Yes, 3 lies between 1 and 5</answer>
+    <answer correct="false">It raises an error</answer>
+    <answer correct="true">No: x &gt;= 5 AND x &lt;= 1</answer>
+    <explanation lang="en">BETWEEN a AND b means x &gt;= a AND x &lt;= b, so a reversed range is always false. PostgreSQL has BETWEEN SYMMETRIC.</explanation>
+  </question>
+  <question id="prog_sql_148" level="4">
+    <prompt lang="en">Why does SELECT a, b FROM t1 UNION SELECT c FROM t2 fail?</prompt>
+    <answer correct="false">UNION needs an ORDER BY</answer>
+    <answer correct="false">The column names differ</answer>
+    <answer correct="true">The column counts differ</answer>
+    <answer correct="false">UNION works on one table only</answer>
+    <explanation lang="en">Each query in a UNION must return the same number of columns with compatible types. The names may differ.</explanation>
+  </question>
+  <question id="prog_sql_149" level="4">
+    <prompt lang="en">In PostgreSQL, which clause makes an INSERT return the new row's generated id?</prompt>
+    <answer correct="false">OUTPUT id</answer>
+    <answer correct="true">RETURNING id</answer>
+    <answer correct="false">SELECT LAST id</answer>
+    <answer correct="false">WITH id</answer>
+    <explanation lang="en">INSERT ... RETURNING id gives back the new row's values. SQLite also supports it, and SQL Server uses OUTPUT.</explanation>
+  </question>
+  <question id="prog_sql_150" level="4">
+    <prompt lang="en">How does TRUNCATE TABLE t differ from DELETE FROM t?</prompt>
+    <answer correct="true">It empties the table fast, with no WHERE</answer>
+    <answer correct="false">It deletes the table and its definition</answer>
+    <answer correct="false">It deletes only rows that have NULLs</answer>
+    <answer correct="false">It moves the rows to an archive table</answer>
+    <explanation lang="en">TRUNCATE removes every row in one fast operation instead of row by row. It can't filter, and the table stays.</explanation>
+  </question>
+  <question id="prog_sql_151" level="4">
+    <prompt lang="en">What does ROLLBACK TO SAVEPOINT s do?</prompt>
+    <answer correct="false">Ends the whole transaction</answer>
+    <answer correct="false">Deletes the savepoint and commits</answer>
+    <answer correct="true">Undoes only the work done after s</answer>
+    <answer correct="false">Restores the database from a backup</answer>
+    <explanation lang="en">A savepoint marks a point inside a transaction. Rolling back to it undoes later work, and the transaction stays open.</explanation>
+  </question>
+  <question id="prog_sql_152" level="4">
+    <prompt lang="en">In PostgreSQL, how does EXPLAIN ANALYZE differ from EXPLAIN?</prompt>
+    <answer correct="false">It only checks the query's syntax</answer>
+    <answer correct="true">It runs the query and shows real times</answer>
+    <answer correct="false">It rewrites the query to run faster</answer>
+    <answer correct="false">It shows the plan for every table</answer>
+    <explanation lang="en">EXPLAIN ANALYZE really executes the query, so an UPDATE inside it changes data. Wrap it in a transaction to be safe.</explanation>
+  </question>
+  <question id="prog_sql_153" level="4">
+    <prompt lang="en">A PostgreSQL plan shows Seq Scan on orders. What does that mean?</prompt>
+    <answer correct="true">It reads every row of the table</answer>
+    <answer correct="false">It reads rows through an index</answer>
+    <answer correct="false">It sorts the table by its sequence</answer>
+    <answer correct="false">It scans only the most recent rows</answer>
+    <explanation lang="en">A sequential scan reads every row of the table. On a large table with a selective filter, it often means an index is missing.</explanation>
+  </question>
+  <question id="prog_sql_154" level="4">
+    <prompt lang="en">In PostgreSQL, how does a materialized view get new data?</prompt>
+    <answer correct="false">Automatically on every write</answer>
+    <answer correct="false">Each time it is queried</answer>
+    <answer correct="true">With REFRESH MATERIALIZED VIEW</answer>
+    <answer correct="false">Only by dropping and recreating it</answer>
+    <explanation lang="en">PostgreSQL stores the result once and only updates it when you run REFRESH MATERIALIZED VIEW.</explanation>
+  </question>
+  <question id="prog_sql_155" level="4">
+    <prompt lang="en">In a PostgreSQL row-level UPDATE trigger, what are OLD and NEW?</prompt>
+    <answer correct="false">The old and new table names</answer>
+    <answer correct="true">The row before and after the change</answer>
+    <answer correct="false">The table's previous and next rows</answer>
+    <answer correct="false">Old and new versions of the trigger</answer>
+    <explanation lang="en">OLD holds the row's values before the UPDATE and NEW the values after it. A BEFORE trigger can even change NEW.</explanation>
+  </question>
+  <question id="prog_sql_156" level="4">
+    <prompt lang="en">Which can be called inside a SELECT, as in SELECT f(x) FROM t?</prompt>
+    <answer correct="false">A stored procedure</answer>
+    <answer correct="false">An AFTER INSERT trigger</answer>
+    <answer correct="true">A user-defined function</answer>
+    <answer correct="false">A transaction savepoint</answer>
+    <explanation lang="en">Functions return a value and can appear in expressions. Procedures are run on their own with CALL or EXEC.</explanation>
+  </question>
+  <question id="prog_sql_157" level="4">
+    <prompt lang="en">How is a many-to-many link between students and courses usually stored?</prompt>
+    <answer correct="false">A course_ids list column in students</answer>
+    <answer correct="false">A foreign key in each table to the other</answer>
+    <answer correct="false">One table holding both students and courses</answer>
+    <answer correct="true">A junction table with both foreign keys</answer>
+    <explanation lang="en">A junction table such as enrollments(student_id, course_id) holds one row per pair, often with a composite key.</explanation>
+  </question>
+  <question id="prog_sql_158" level="4">
+    <prompt lang="en">What is a typical trade-off of a document database such as MongoDB versus SQL?</prompt>
+    <answer correct="true">Flexible schema, but weaker joins</answer>
+    <answer correct="false">Strict schema, and no index support</answer>
+    <answer correct="false">Joins are faster, but no queries</answer>
+    <answer correct="false">SQL syntax, but no transactions</answer>
+    <explanation lang="en">Documents can hold nested data without a fixed schema, but relations across collections are harder than SQL joins.</explanation>
+  </question>
+  <question id="prog_sql_159" level="4">
+    <prompt lang="en">Which queries can a B-tree index help with, but a hash index cannot?</prompt>
+    <answer correct="false">Equality tests, such as id = 5</answer>
+    <answer correct="false">Lookups by primary key</answer>
+    <answer correct="true">Range tests, such as price &gt; 100</answer>
+    <answer correct="false">Counting rows in a table</answer>
+    <explanation lang="en">A B-tree keeps keys sorted, so it serves ranges and ORDER BY. A hash index supports equality lookups only.</explanation>
+  </question>
+  <question id="prog_sql_160" level="4">
+    <prompt lang="en">In PostgreSQL or MySQL, which type suits money amounts such as 19.99 best?</prompt>
+    <answer correct="false">FLOAT</answer>
+    <answer correct="false">DOUBLE</answer>
+    <answer correct="true">DECIMAL(10, 2)</answer>
+    <answer correct="false">VARCHAR(10)</answer>
+    <explanation lang="en">DECIMAL (NUMERIC) stores exact decimal digits. FLOAT and DOUBLE are binary and can't hold 0.1 exactly.</explanation>
+  </question>
+  <question id="prog_sql_161" level="5">
+    <prompt lang="en">x is 10, 20, 20, 30. What is SUM(x) OVER (ORDER BY x) on the first row with 20?</prompt>
+    <answer correct="false">30</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">80</answer>
+    <answer correct="true">50</answer>
+    <explanation lang="en">The default frame is RANGE up to the current row, which includes all ties, so both 20s get 50. With ROWS it would be 30.</explanation>
+  </question>
+  <question id="prog_sql_162" level="5">
+    <prompt lang="en">Why does LAST_VALUE(x) OVER (ORDER BY d) often return the current row's x?</prompt>
+    <answer correct="false">LAST_VALUE ignores the ORDER BY</answer>
+    <answer correct="false">It reads the table in reverse</answer>
+    <answer correct="false">ORDER BY d sorts descending</answer>
+    <answer correct="true">The default frame stops at this row</answer>
+    <explanation lang="en">With ORDER BY, the frame runs only up to the current row. Add ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING.</explanation>
+  </question>
+  <question id="prog_sql_163" level="5">
+    <prompt lang="en">Table t is empty. How many rows does SELECT COUNT(*) FROM t GROUP BY x return?</prompt>
+    <answer correct="true">No rows</answer>
+    <answer correct="false">One row with 0</answer>
+    <answer correct="false">One row with NULL</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">With GROUP BY there is one output row per group, and an empty table has no groups. Without GROUP BY you get 0.</explanation>
+  </question>
+  <question id="prog_sql_164" level="5">
+    <prompt lang="en">Table t is empty. What does SELECT SUM(x) FROM t return?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">No rows</answer>
+    <answer correct="true">NULL</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">Without GROUP BY an aggregate returns one row. SUM of no values is NULL, so write COALESCE(SUM(x), 0) to get 0.</explanation>
+  </question>
+  <question id="prog_sql_165" level="5">
+    <prompt lang="en">price has CHECK (price &gt; 0) and no NOT NULL. What happens when NULL is inserted?</prompt>
+    <answer correct="false">The CHECK rejects it</answer>
+    <answer correct="false">NULL is turned into 0</answer>
+    <answer correct="true">The row is accepted</answer>
+    <answer correct="false">The CHECK is dropped</answer>
+    <explanation lang="en">A CHECK fails only when its condition is false. NULL &gt; 0 is unknown, so the row passes. Add NOT NULL to block it.</explanation>
+  </question>
+  <question id="prog_sql_166" level="5">
+    <prompt lang="en">In PostgreSQL, by default, how many rows with a NULL email can a UNIQUE(email) column hold?</prompt>
+    <answer correct="false">Only one</answer>
+    <answer correct="true">Any number</answer>
+    <answer correct="false">None</answer>
+    <answer correct="false">Two at most</answer>
+    <explanation lang="en">NULLs are not equal to each other, so they don't clash. SQL Server's UNIQUE constraint allows only one NULL.</explanation>
+  </question>
+  <question id="prog_sql_167" level="5">
+    <prompt lang="en">In SQLite, why might a FOREIGN KEY fail to stop an orphan row?</prompt>
+    <answer correct="false">SQLite has no FOREIGN KEY syntax</answer>
+    <answer correct="false">It only checks at COMMIT</answer>
+    <answer correct="false">It works only on INTEGER columns</answer>
+    <answer correct="true">Enforcement is off by default</answer>
+    <explanation lang="en">For backward compatibility, SQLite checks foreign keys only after PRAGMA foreign_keys = ON on each connection.</explanation>
+  </question>
+  <question id="prog_sql_168" level="5">
+    <prompt lang="en">In SQL's three-valued logic, what is NULL AND FALSE?</prompt>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">TRUE</answer>
+    <answer correct="true">FALSE</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">FALSE AND anything is FALSE, so the unknown side doesn't matter. NULL AND TRUE, however, is NULL.</explanation>
+  </question>
+  <question id="prog_sql_169" level="5">
+    <prompt lang="en">In PostgreSQL, what does a IS NOT DISTINCT FROM b do?</prompt>
+    <answer correct="false">Same as a &lt;&gt; b, but faster</answer>
+    <answer correct="false">Checks that a and b are different</answer>
+    <answer correct="false">Compares whole rows, not values</answer>
+    <answer correct="true">Equality where two NULLs count as equal</answer>
+    <explanation lang="en">It is a NULL-safe equality: NULL vs NULL gives TRUE and NULL vs 1 gives FALSE, never NULL. MySQL writes it &lt;=&gt;.</explanation>
+  </question>
+  <question id="prog_sql_170" level="5">
+    <prompt lang="en">In MySQL, what does CONCAT('a', NULL, 'b') return?</prompt>
+    <answer correct="false">'ab'</answer>
+    <answer correct="false">'aNULLb'</answer>
+    <answer correct="false">'a b'</answer>
+    <answer correct="true">NULL</answer>
+    <explanation lang="en">MySQL's CONCAT returns NULL if any argument is NULL. PostgreSQL's CONCAT skips NULLs and gives 'ab'.</explanation>
+  </question>
+  <question id="prog_sql_171" level="5">
+    <prompt lang="en">In PostgreSQL, what do you get after SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED?</prompt>
+    <answer correct="false">Dirty reads of uncommitted rows</answer>
+    <answer correct="false">An error: level not supported</answer>
+    <answer correct="false">SERIALIZABLE behavior</answer>
+    <answer correct="true">READ COMMITTED behavior</answer>
+    <explanation lang="en">PostgreSQL accepts the setting but treats it as READ COMMITTED, so dirty reads never happen there.</explanation>
+  </question>
+  <question id="prog_sql_172" level="5">
+    <prompt lang="en">Two transactions both read stock = 10, then each writes 9 and commits. What is this anomaly?</prompt>
+    <answer correct="false">Dirty read</answer>
+    <answer correct="false">Phantom read</answer>
+    <answer correct="false">Deadlock</answer>
+    <answer correct="true">Lost update</answer>
+    <explanation lang="en">One decrement overwrote the other, so stock is 9 instead of 8. Use UPDATE ... SET stock = stock - 1 or row locks.</explanation>
+  </question>
+  <question id="prog_sql_173" level="5">
+    <prompt lang="en">In PostgreSQL, a plain SELECT reads a row that another transaction is updating. What happens?</prompt>
+    <answer correct="false">The reader waits for the commit</answer>
+    <answer correct="false">The reader gets a conflict error</answer>
+    <answer correct="true">It sees the last committed version</answer>
+    <answer correct="false">The writer waits for the reader</answer>
+    <explanation lang="en">MVCC keeps old row versions, so readers see a consistent snapshot. Readers don't block writers, and writers don't block readers.</explanation>
+  </question>
+  <question id="prog_sql_174" level="5">
+    <prompt lang="en">What is a standard way to reduce deadlocks between transactions?</prompt>
+    <answer correct="false">Add an index to every single column</answer>
+    <answer correct="false">Use READ UNCOMMITTED in every session</answer>
+    <answer correct="false">Never commit inside a transaction</answer>
+    <answer correct="true">Always lock rows in one fixed order</answer>
+    <explanation lang="en">If every transaction takes its locks in the same order, such as by id, no two can wait on each other in a cycle.</explanation>
+  </question>
+  <question id="prog_sql_175" level="5">
+    <prompt lang="en">Deep pages with OFFSET 100000 are slow. What is the usual fix?</prompt>
+    <answer correct="true">WHERE id &gt; last_seen_id ORDER BY id</answer>
+    <answer correct="false">Several smaller OFFSET steps instead</answer>
+    <answer correct="false">SELECT DISTINCT before LIMIT</answer>
+    <answer correct="false">ORDER BY RANDOM() LIMIT 20</answer>
+    <explanation lang="en">OFFSET still reads and discards all the skipped rows. Keyset pagination seeks straight to the last seen key in the index.</explanation>
+  </question>
+  <question id="prog_sql_176" level="5">
+    <prompt lang="en">What does optimistic locking with a version column do?</prompt>
+    <answer correct="false">Locks the table before every read</answer>
+    <answer correct="false">Retries every query three times</answer>
+    <answer correct="false">Lets the database pick a lock level</answer>
+    <answer correct="true">Updates only if version is unchanged</answer>
+    <explanation lang="en">No lock is held while the user works. UPDATE ... WHERE id = ? AND version = ? changes 0 rows if someone else saved first.</explanation>
+  </question>
+  <question id="prog_sql_177" level="5">
+    <prompt lang="en">In MySQL's InnoDB, how are a table's rows physically organized?</prompt>
+    <answer correct="false">In insertion order, in a heap</answer>
+    <answer correct="false">Sorted by the newest index</answer>
+    <answer correct="false">In random order on disk</answer>
+    <answer correct="true">Clustered by the primary key</answer>
+    <explanation lang="en">InnoDB stores rows inside the primary key's B-tree, so secondary indexes point to rows by their primary key value.</explanation>
+  </question>
+  <question id="prog_sql_178" level="5">
+    <prompt lang="en">In PostgreSQL, what is CREATE INDEX ... WHERE status = 'open'?</prompt>
+    <answer correct="false">An index that is checked twice</answer>
+    <answer correct="false">A rule blocking other statuses</answer>
+    <answer correct="false">An index used only by views</answer>
+    <answer correct="true">A partial index on matching rows</answer>
+    <explanation lang="en">A partial index covers only the rows matching its WHERE, so it is small and fast for queries on open rows.</explanation>
+  </question>
+  <question id="prog_sql_179" level="5">
+    <prompt lang="en">95% of rows have is_active = true. Why may the planner skip its index for that filter?</prompt>
+    <answer correct="true">Reading the whole table is cheaper</answer>
+    <answer correct="false">Boolean columns can't be indexed</answer>
+    <answer correct="false">The index is used only for false</answer>
+    <answer correct="false">Indexes work only on unique columns</answer>
+    <explanation lang="en">When a filter matches most rows, index lookups cost more than one sequential pass. Indexes pay off for selective filters.</explanation>
+  </question>
+  <question id="prog_sql_180" level="5">
+    <prompt lang="en">In PostgreSQL, what does INCLUDE (name) do in CREATE INDEX ON users (email) INCLUDE (name)?</prompt>
+    <answer correct="false">A second key column to sort by</answer>
+    <answer correct="false">A check that name is unique</answer>
+    <answer correct="true">name, stored as a non-key column</answer>
+    <answer correct="false">A foreign key to the name table</answer>
+    <explanation lang="en">INCLUDE stores name in the index leaves without sorting by it, so lookups by email can be index-only scans.</explanation>
+  </question>
+  <question id="prog_sql_181" level="5">
+    <prompt lang="en">Why can queries pick bad plans after a big bulk load until ANALYZE runs?</prompt>
+    <answer correct="false">The indexes were dropped</answer>
+    <answer correct="false">The new rows are still only in memory</answer>
+    <answer correct="true">The planner's statistics are stale</answer>
+    <answer correct="false">The tables are locked</answer>
+    <explanation lang="en">The planner estimates row counts from stored statistics. ANALYZE refreshes them so the estimates match the new data.</explanation>
+  </question>
+  <question id="prog_sql_182" level="5">
+    <prompt lang="en">In PostgreSQL, does adding a FOREIGN KEY create an index on the referencing column?</prompt>
+    <answer correct="false">Yes, a B-tree index every time</answer>
+    <answer correct="true">No, it must be created by hand</answer>
+    <answer correct="false">Only with ON DELETE CASCADE</answer>
+    <answer correct="false">Yes, but only for small tables</answer>
+    <explanation lang="en">PostgreSQL needs an index only on the referenced key. Without one on the child column, joins and parent deletes are slow. MySQL adds it.</explanation>
+  </question>
+  <question id="prog_sql_183" level="5">
+    <prompt lang="en">In PostgreSQL, an INSERT takes id 7 from a sequence and rolls back. What does the next INSERT get?</prompt>
+    <answer correct="false">7 again, due to the rollback</answer>
+    <answer correct="true">8, the number 7 is not reused</answer>
+    <answer correct="false">1, the sequence restarts</answer>
+    <answer correct="false">An error until a reset</answer>
+    <explanation lang="en">Sequence values are never rolled back, so that concurrent inserts don't wait for each other. Gaps in ids are normal.</explanation>
+  </question>
+  <question id="prog_sql_184" level="5">
+    <prompt lang="en">In INSERT ... ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, what is EXCLUDED?</prompt>
+    <answer correct="true">The new row that failed to insert</answer>
+    <answer correct="false">The row already in the table</answer>
+    <answer correct="false">Rows deleted by the statement</answer>
+    <answer correct="false">Columns left out of the INSERT</answer>
+    <explanation lang="en">EXCLUDED holds the proposed row. Writing name = EXCLUDED.name copies the new value into the existing row.</explanation>
+  </question>
+  <question id="prog_sql_185" level="5">
+    <prompt lang="en">In MySQL, what does REPLACE INTO do when the primary key already exists?</prompt>
+    <answer correct="true">Deletes the old row, then inserts</answer>
+    <answer correct="false">Updates only the changed columns</answer>
+    <answer correct="false">Ignores the new row silently</answer>
+    <answer correct="false">Fails with a duplicate key error</answer>
+    <explanation lang="en">REPLACE deletes the conflicting row and inserts a new one, which fires delete triggers and can cascade deletes.</explanation>
+  </question>
+  <question id="prog_sql_186" level="5">
+    <prompt lang="en">In PostgreSQL, what does SELECT COUNT(*) FROM t HAVING COUNT(*) &gt; 5 do?</prompt>
+    <answer correct="false">Fails: HAVING needs GROUP BY</answer>
+    <answer correct="false">Filters every row of t by its count</answer>
+    <answer correct="true">Treats the table as one group</answer>
+    <answer correct="false">Returns one row per value</answer>
+    <explanation lang="en">Without GROUP BY the whole table is one group. The query returns one row if t has more than 5 rows, else none.</explanation>
+  </question>
+  <question id="prog_sql_187" level="5">
+    <prompt lang="en">A query has LIMIT 10 but no ORDER BY. Which rows come back?</prompt>
+    <answer correct="true">Any 10 rows; the order isn't defined</answer>
+    <answer correct="false">The 10 rows that were inserted first</answer>
+    <answer correct="false">The 10 rows with the lowest id</answer>
+    <answer correct="false">The 10 rows most recently read</answer>
+    <explanation lang="en">Without ORDER BY, SQL promises no order. The rows may change with the plan, parallel scans or updates.</explanation>
+  </question>
+  <question id="prog_sql_188" level="5">
+    <prompt lang="en">In PostgreSQL or SQL Server, what does GROUP BY ROLLUP (year, month) add?</prompt>
+    <answer correct="true">Subtotals per year and a grand total</answer>
+    <answer correct="false">A row per month, even empty ones</answer>
+    <answer correct="false">Rows sorted by year, then month</answer>
+    <answer correct="false">A running total down the rows</answer>
+    <explanation lang="en">ROLLUP adds rows grouped by year only and one row grouped by nothing, with NULL in the rolled-up columns.</explanation>
+  </question>
+  <question id="prog_sql_189" level="5">
+    <prompt lang="en">What does AVG(x) OVER (ORDER BY d ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) compute?</prompt>
+    <answer correct="false">The average of the whole table</answer>
+    <answer correct="false">The average of every second row</answer>
+    <answer correct="false">The average of the 2 previous rows</answer>
+    <answer correct="true">A moving average of up to 3 rows</answer>
+    <explanation lang="en">The frame holds the current row and the two before it, so each row gets the average of up to three rows.</explanation>
+  </question>
+  <question id="prog_sql_190" level="5">
+    <prompt lang="en">In SQLite, 'hello' is inserted into an INTEGER column of a regular table. What happens?</prompt>
+    <answer correct="true">It is stored as text</answer>
+    <answer correct="false">It fails with a type error</answer>
+    <answer correct="false">It is stored as 0</answer>
+    <answer correct="false">It is stored as NULL</answer>
+    <explanation lang="en">SQLite uses type affinity: it converts values when it can and otherwise keeps them as they are. STRICT tables reject this.</explanation>
+  </question>
+  <question id="prog_sql_191" level="5">
+    <prompt lang="en">In SQL Server, what does LEN('abc   ') return (the string ends in three spaces)?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">LEN ignores trailing spaces, so it returns 3. DATALENGTH counts bytes, spaces included.</explanation>
+  </question>
+  <question id="prog_sql_192" level="5">
+    <prompt lang="en">In SQLite, what does SELECT 10 / 0 return?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="false">Infinity</answer>
+    <answer correct="true">NULL</answer>
+    <explanation lang="en">SQLite returns NULL for division by zero. PostgreSQL and SQL Server raise a division-by-zero error instead.</explanation>
+  </question>
+  <question id="prog_sql_193" level="5">
+    <prompt lang="en">How many transactions can write to one SQLite database at the same moment?</prompt>
+    <answer correct="false">One per table</answer>
+    <answer correct="true">Only one</answer>
+    <answer correct="false">One per CPU core</answer>
+    <answer correct="false">Any number</answer>
+    <explanation lang="en">SQLite allows one writer per database at a time. In WAL mode, readers continue during the write, but writes queue up.</explanation>
+  </question>
+  <question id="prog_sql_194" level="5">
+    <prompt lang="en">What does PostgreSQL's REPEATABLE READ prevent that the SQL standard still allows at that level?</prompt>
+    <answer correct="false">Dirty reads</answer>
+    <answer correct="false">Non-repeatable reads</answer>
+    <answer correct="true">Phantom reads</answer>
+    <answer correct="false">Deadlocks</answer>
+    <explanation lang="en">PostgreSQL's REPEATABLE READ uses one snapshot for the whole transaction, so new rows from others never appear.</explanation>
+  </question>
+  <question id="prog_sql_195" level="5">
+    <prompt lang="en">What does WITH CHECK OPTION do on a view defined with WHERE region = 'EU'?</prompt>
+    <answer correct="true">Blocks writes that leave region 'EU'</answer>
+    <answer correct="false">Re-checks the view's SQL on each read</answer>
+    <answer correct="false">Hides rows with a NULL region</answer>
+    <answer correct="false">Adds an index on region</answer>
+    <explanation lang="en">Through the view, an INSERT or UPDATE must produce rows the view would show, so no one can write region = 'US' through it.</explanation>
+  </question>
+  <question id="prog_sql_196" level="5">
+    <prompt lang="en">In PostgreSQL, where do NULLs appear with ORDER BY x ASC?</prompt>
+    <answer correct="true">Last, as if larger than any value</answer>
+    <answer correct="false">First, as if smaller than any value</answer>
+    <answer correct="false">Randomly mixed among the values</answer>
+    <answer correct="false">They are left out of the result</answer>
+    <explanation lang="en">PostgreSQL sorts NULLs as larger than all values. MySQL, SQLite and SQL Server put them first. Add NULLS FIRST to change it.</explanation>
+  </question>
+  <question id="prog_sql_197" level="5">
+    <prompt lang="en">What does Boyce-Codd Normal Form (BCNF) require?</prompt>
+    <answer correct="false">Every table has its own surrogate key</answer>
+    <answer correct="true">Every determinant is a candidate key</answer>
+    <answer correct="false">No column may ever be NULL</answer>
+    <answer correct="false">Each table has at most five columns</answer>
+    <explanation lang="en">In BCNF, for every dependency X → Y, X must be a candidate key. It is a stricter version of 3NF.</explanation>
+  </question>
+  <question id="prog_sql_198" level="5">
+    <prompt lang="en">In SQLite, what does 'abc' LIKE 'ABC' return by default?</prompt>
+    <answer correct="false">0, since LIKE is case-sensitive</answer>
+    <answer correct="false">NULL</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">1, LIKE ignores ASCII case</answer>
+    <explanation lang="en">SQLite's LIKE ignores case for ASCII letters by default, while = is case-sensitive. PostgreSQL's LIKE is case-sensitive.</explanation>
+  </question>
+  <question id="prog_sql_199" level="5">
+    <prompt lang="en">In PostgreSQL, what happens if a scalar subquery in SELECT returns two rows?</prompt>
+    <answer correct="false">It uses the first row</answer>
+    <answer correct="false">It returns NULL</answer>
+    <answer correct="true">The query fails with an error</answer>
+    <answer correct="false">The outer query returns two rows</answer>
+    <explanation lang="en">A scalar subquery must return at most one row, or PostgreSQL raises an error. SQLite quietly uses the first row.</explanation>
+  </question>
+  <question id="prog_sql_200" level="5">
+    <prompt lang="en">Many NoSQL stores offer eventual consistency. What does that mean?</prompt>
+    <answer correct="true">Replicas converge once writes stop</answer>
+    <answer correct="false">Every read sees the latest write</answer>
+    <answer correct="false">Data is checked once a day</answer>
+    <answer correct="false">Transactions are fully ACID</answer>
+    <explanation lang="en">Reads may briefly return stale data from a replica, but if no new writes arrive, all copies converge to the same value.</explanation>
+  </question>
+</question-bank>

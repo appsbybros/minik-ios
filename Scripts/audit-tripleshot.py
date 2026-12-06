@@ -181,7 +181,49 @@ def android_facts(android):
         label = re.search(r'android:label="([^"]*)"', application.group(0)) if application else None
         if label:
             facts["label"] = label.group(1)
+            reference = re.fullmatch(r"@string/(\w+)", facts["label"])
+            if reference:
+                # android:label="@string/app_name" (Android 69f01a4): a name per language. The Info.plist carries the
+                # default resources' (Hebrew) name, each language's InfoPlist.strings its own.
+                facts["labels"] = {language: android_string(android, folder, reference.group(1))
+                                   for language, folder in LABEL_FOLDERS}
+                facts["label"] = facts["labels"]["he"]
     return facts
+
+
+# The iOS localizations and the Android resource folders their texts come from (res/values is Hebrew).
+LABEL_FOLDERS = [("he", "values"), ("en", "values-en")]
+
+
+def android_string(android, folder, name):
+    """The text of <string name="name"> in app/src/main/res/<folder>/*.xml (XML entities resolved), or None."""
+    import xml.etree.ElementTree as ElementTree
+    res = os.path.join(android, "app", "src", "main", "res", folder)
+    if not os.path.isdir(res):
+        return None
+    for file in sorted(os.listdir(res)):
+        if not file.endswith(".xml"):
+            continue
+        try:
+            root = ElementTree.parse(os.path.join(res, file)).getroot()
+        except ElementTree.ParseError:
+            continue
+        for element in root.iter("string"):
+            if element.get("name") == name:
+                return "".join(element.itertext())
+    return None
+
+
+def strings_file(rel):
+    """The "key" = "value"; pairs of an old-style .strings file (UTF-8 or UTF-16), with \\" and \\\\ unescaped."""
+    data = read_bytes(rel)
+    text = data.decode("utf-16") if data[:2] in (b"\xff\xfe", b"\xfe\xff") else data.decode("utf-8-sig")
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+
+    def unescape(s):
+        return re.sub(r'\\(["\\])', r"\1", s)
+    return {unescape(k): unescape(v) for k, v in
+            re.findall(r'"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', text)}
 
 
 def loose_resources():
@@ -261,6 +303,12 @@ def check_project(android):
         c.require(properties.get(key) == value, "Info.plist %s is %r, expected %r" % (key, properties.get(key), value))
     for key in sorted(set(properties) - set(want)):
         c.note("extra Info.plist key " + key)
+    # A localized android:label: the home-screen name in each language is the Android app_name of that language.
+    for language, name in sorted((facts.get("labels") or {}).items()):
+        rel = "TripleShot/%s.lproj/InfoPlist.strings" % language
+        if c.require(os.path.isfile(path(rel)), rel + " is missing (the home-screen name in that language)"):
+            got = strings_file(rel).get("CFBundleDisplayName")
+            c.require(name is not None and got == name, "%s CFBundleDisplayName is %r, expected %r" % (rel, got, name))
 
     settings = (target.get("settings") or {}).get("base") or {}
     want = {
@@ -332,7 +380,13 @@ def check_ci():
     c = Check("ci")
     compile_check = read_text(".github/workflows/ios-compile-check.yml")
     loop = re.search(r"for SCHEME in ([^;\n]+); do", compile_check)
-    c.require(loop and APP in loop.group(1).split(), "ios-compile-check.yml does not compile " + APP)
+    schemes = loop.group(1).split() if loop else []
+    # The loop may read the app list from ALL_SCHEMES ("${ONLY_SCHEMES:-$ALL_SCHEMES}": the "schemes" input, or
+    # every app when it is empty).
+    every = re.search(r'ALL_SCHEMES="([^"]*)"', compile_check)
+    if loop and "ALL_SCHEMES" in loop.group(1) and every:
+        schemes = every.group(1).split()
+    c.require(APP in schemes, "ios-compile-check.yml does not compile " + APP)
     c.require(re.search(r"\b%s\) TESTS=%s ;;" % (APP, TESTS), compile_check), "ios-compile-check.yml does not map %s to %s" % (APP, TESTS))
     c.require('[ "$SCHEME" = "%s" ]' % APP in compile_check, "ios-compile-check.yml does not run " + TESTS)
     for name in ("ios-compile-check.yml", "testflight.yml"):

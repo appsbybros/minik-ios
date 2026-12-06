@@ -1,12 +1,36 @@
 import Foundation
 
-// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 6c38131), statement by statement (spec 17-teamfrag).
+// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 111205e), statement by statement (spec 17-teamfrag).
+// 111205e (9b10934): the league score lines are ui/ScoreCell: a team name and its score share a line only when both
+// fit the 215 dp score text (its maxWidth, now set before the text is chosen), otherwise the score gets a line of its
+// own, never among the name's words.
+// b0a04a9 (c8a39a6): the HUD, pause and help buttons keep clear of a side display cutout in landscape too (the insets
+// listener reads systemBars | displayCutout; on iOS the cutout is the notch side of the safe area, AInsets.swift).
+// 6b21d6b (d44b16d, cbbbcf9): the pause and help windows say "Exit game" ("יציאה מהמשחק") instead of an X beside
+// Resume (TripleShotControls gives that button its red face, room beside its words and centred letters); a name in a
+// sentence is isolated in both languages (`bidiSafeName` = model/PlayerNameText.isolate), the league score lines too.
+// fea74ed (fa940d5): after a basket the next possession (and its question) waits at least 720 ms and until the net of
+// the basket has finished moving (`court.netSettleRemainingMs()`, game/NetReaction).
+// 2ba5512 additions (whole questions, owner 2026-12-02): the possession question and its answers are shown whole
+// (WholeText at questionPromptSp / questionAnswerSp) and step down together, to three quarters at most, before each
+// frame while the card is taller than its room (stepQuestionDownToRoom, QuestionTextFit.heightScale); only past that
+// the card scrolls. Each new question starts the scroll at the top with any fling stopped (QuestionScroll); the
+// right answer is scrolled to at once; the HUD, status, tip and hint lines have no line limit; help, pause and exit
+// move to the top end corner in landscape and a tall portrait question is lowered below them; QaTapLog logs answer
+// taps in DEBUG builds.
+// 69f01a4 additions (from 8cbb29e): `onActionStatus` (e62a875 / 7509fd9): a message about something happening right
+// now (a steal reach, an alley-oop call) is shown at once and the queued messages follow it; the debug-only
+// TRIPLE_STATUS log of every status (ALog, DEBUG builds only).
+// f5bc7f9 additions (from 6c38131): sub-subject topics and the defender level in the arguments (bd01803, 151bb6a);
+// the game clock passed to the court for the computer's last-seconds shots (82eb337); the release meter card and the
+// big release result card that slides clear of the basket (41e575c, 04b5e70, 4562b00: the meter fills from the right
+// in Hebrew); the in-match loading cover and the start piano and whistle only when play really starts (41e575c).
 //
 // The whole view tree is built in code exactly as the Kotlin builds it (no XML), so the global restylers that the
 // activity installs (FamilySkyUi.watch, FamilyFormStyle, FamilyButtonAlignment, TripleShotControls.watch) produce the
 // same effective look as on the Android device (sky faces with 18 dp corners, lettering rule of TripleShotButton).
 //
-// Kept as on Android (spec 17 section 8): the review never auto-advances; the 720 ms dead-ball timer is not
+// Kept as on Android (spec 17 section 8): the review never auto-advances; the dead-ball timer is not
 // pause-aware; the tools come back over the result after a winning basket (8.5); the stale status after "Play again"
 // (8.9); the league score loses its second line after a rotation (8.3); the result card width is computed once in
 // buildUi (8.10); the shot clock text persists between possessions (8.4); questions have no timeout and `elapsed` may
@@ -45,9 +69,23 @@ final class TripleShotTeamMatchFragment: AFragment {
     private var possessionText: ATextView!
     private var statusText: ATextView!
     private var statusExitLink: ATextView!
+    /** Shown while a jump shot is held: "let go at the top" and a meter with the perfect window. */
     private var shotCard: ACardView!
-    private var shotPercent: ATextView!
-    private var shotBar: AProgressBar!
+    private var shotHint: ATextView!
+    private var shotMeter: ReleaseMeterView!
+    /** Shown when the ball leaves the hand: the big make chance and the timing (or layup / dunk). */
+    private var releaseCard: ACardView!
+    private var releaseFinish: ATextView!
+    private var releasePercent: ATextView!
+    private var releaseWord: ATextView!
+    private lazy var hideReleaseCard: ARunnable = ARunnable { [weak self] in self?.fadeOutReleaseCard() }
+    /** Spinner + "Loading the court..." while the 3D court is still being prepared. */
+    private var loadingOverlay: ALinearLayout!
+    /** The start piano and whistle have played and the first live possession began (owner: only then). */
+    private var realPlayStarted = false
+    /** Piano then whistle waiting to finish before the first possession. */
+    private var startSoundRunning = false
+    private var pendingRealPlay: (() -> Void)? = nil
     private var questionCard: ACardView!
     private var questionScroll: AScrollView!
     private var questionTitleText: ATextView!
@@ -156,7 +194,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         }
     }
 
-    // MARK: - Lifecycle (TM:136-302)
+    // MARK: - Lifecycle (TM:160-401)
 
     override func onCreate(_ savedInstanceState: ABundle?) {
         super.onCreate(savedInstanceState)
@@ -165,12 +203,14 @@ final class TripleShotTeamMatchFragment: AFragment {
         TripleShotQuestionRepository.initialize(context: requireContext())
 
         let a = requireArguments()
-        // `getStringArrayList(...).orEmpty().mapNotNull { runCatching { QuestionCategory.valueOf(it) }.getOrNull() }.toSet()`
-        let categories = KLinkedSet((a.getStringArrayList(Self.ARG_CATEGORIES) ?? []).compactMap { QuestionCategory.named($0) })
+        // No subjects means a match without questions (the league); topic keys narrow the subjects.
+        // (KLinkedSet(...) keeps the config's insertion-ordered set type whatever collection the catalog returns.)
+        let categories = KLinkedSet(QuestionTopicCatalog.parseCategories(names: a.getStringArrayList(Self.ARG_CATEGORIES)))
         config = TripleShotGameConfig(
             playerName: a.getString(Self.ARG_NAME) ?? "",
             gameType: GameType.TEAM_MATCH,
             selectedCategories: categories,
+            selectedTopicKeys: QuestionTopicCatalog.knownKeys(keys: a.getStringArrayList(Self.ARG_TOPICS)),
             botMatch: true,
             playerCharacterId: a.getString(Self.ARG_PLAYER_ID) ?? TripleShotCharacterRoster.ID_WOMAN_DARK,
             botCharacterId: a.getString(Self.ARG_PRIMARY_OPPONENT) ?? TripleShotCharacterRoster.ID_WOMAN_DARK,
@@ -188,15 +228,17 @@ final class TripleShotTeamMatchFragment: AFragment {
             teamName: a.getString("league_team_name", ""),
             opponentTeamName: a.getString("league_opponent_name", ""),
             teamColor: a.getInt("league_team_color", argbInt(0xff76d8ff)),
-            opponentTeamColor: a.getInt("league_opponent_color", argbInt(0xffffb779))
+            opponentTeamColor: a.getInt("league_opponent_color", argbInt(0xffffb779)),
+            // Arguments saved before defender levels existed have no value and read as NORMAL.
+            defenseLevel: DefenseLevel.fromName(name: a.getString(Self.ARG_DEFENSE_LEVEL))
         )
         let c = config!
-        questionsEnabled = !c.selectedCategories.isEmpty
+        questionsEnabled = !c.selectedTopics.isEmpty
         questions =
             questionsEnabled
-                ? TripleShotQuestionRepository.shuffled(
+                ? TripleShotQuestionRepository.shuffledTopics(
                     seed: c.seed ^ 0x5445414D,
-                    categories: c.selectedCategories
+                    topics: c.selectedTopics
                 )
                 : AdaptiveQuestionList.emptyList()
         if let state = savedInstanceState {
@@ -229,6 +271,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         configureTeamEdgeToEdge()
         let c = config!
         court.setCourtStyle(style: TripleShotCourtCatalog.find(id: c.courtId))
+        court.defenseLevel = c.defenseLevel
         court.configure(
             teamSize: c.teamSize,
             humanCharacterId: c.playerCharacterId,
@@ -251,6 +294,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         updateScore()
         let saved = restoredInstanceState
         liveMillis = saved?.getLong("liveMillis", 0) ?? 0
+        realPlayStarted = saved?.getBoolean(Self.STATE_REAL_PLAY_STARTED, false) ?? false
         trumpetCadence.restore(s: saved?.getLongArray("trumpetCadence"))
         let restoredCourt =
             saved?.getBundle(Self.STATE_COURT_RUNTIME).map { state -> Bool in
@@ -270,6 +314,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         super.onSaveInstanceState(outState)
         outState.putLongArray("trumpetCadence", trumpetCadence.snapshot())
         outState.putLong("liveMillis", liveMillis)
+        outState.putBoolean(Self.STATE_REAL_PLAY_STARTED, realPlayStarted || startSoundRunning)
         outState.putString("answerReviewWinner", reviewWinner?.name)
         outState.putInt("answerReviewChoice", reviewChoice)
         // Kotlin putInt(resource id): the String-backed AStringRes is stored under the same key.
@@ -309,12 +354,13 @@ final class TripleShotTeamMatchFragment: AFragment {
         super.onDestroyView()
     }
 
-    // MARK: - Restore after recreation (TM:345-444; never reached on iOS, see the file header)
+    // MARK: - Restore after recreation (TM:403-530; never reached on iOS, see the file header)
 
     private func restoreUiAfterRecreation(state: ABundle) {
         introOverlay.visibility = AView.GONE
         resultOverlay.visibility = AView.GONE
         shotCard.visibility = AView.GONE
+        releaseCard.visibility = AView.GONE
         tacticalTipCard.visibility = AView.GONE
         questionCard.visibility = AView.GONE
         questionHintCard.visibility = AView.GONE
@@ -367,9 +413,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         exitButton.visibility = AView.GONE
         questionLocked = false
         reviewWinner = nil; reviewChoice = -1; reviewFeedbackRes = ""
-        questionPrompt.text = q.prompt
+        WholeText.question(questionPrompt, q.prompt, questionPromptSp())
         questionFeedback.setText(res: R.string.minik_swish_team_question_hint)
-        questionScroll.scrollTo(0, 0)
+        QuestionScroll.newQuestion(questionScroll)
         questionAnswers.removeAllViews()
         questionShownAt = ASystemClock.elapsedRealtime()
 
@@ -378,10 +424,8 @@ final class TripleShotTeamMatchFragment: AFragment {
 
         for (index, answer) in q.answers.enumerated() {
             let button = TripleShotButton()
-            button.text = answer.text
             button.isAllCaps = false
-            button.textSize =
-                resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE ? 13 : 14
+            WholeText.question(button, answer.text, questionAnswerSp())
             button.minHeight = dp(v: 42)
             button.cornerRadius = dp(v: 14)
             button.backgroundTintList = AColorStateList.valueOf(AColor.parseColor("#F9FFFFFF"))
@@ -395,7 +439,9 @@ final class TripleShotTeamMatchFragment: AFragment {
             )
             lp.topMargin = dp(v: index == 0 ? 4 : 5)
             questionAnswers.addView(button, lp)
+            QaTapLog.watch("team", index, button)
         }
+        fitQuestionToRoom()
         rootLayout.post { [weak self] in self?.positionQuestionFooter() }
     }
 
@@ -406,6 +452,11 @@ final class TripleShotTeamMatchFragment: AFragment {
     override func onResume() {
         super.onResume()
         if court != nil { court.setMatchPaused(paused: controlsPaused) }
+        // The start piano was cut off by going to the background: start the game now that we are back.
+        if let action = pendingRealPlay {
+            pendingRealPlay = nil
+            _ = handler.post { action() }
+        }
     }
     private func pauseOrHelp(help: Bool) {
         if ended { return }
@@ -416,7 +467,8 @@ final class TripleShotTeamMatchFragment: AFragment {
             .setTitle(help ? (isRtlLocale() ? "איך משחקים" : "How to play") : (isRtlLocale() ? "המשחק מושהה" : "Game paused"))
             .setMessage(help ? getString(R.string.minik_swish_team_intro_how_to) : isRtlLocale() ? "המשחק והשעון מחכים לכם." : "The game and clock are waiting for you.")
             .setPositiveButton(isRtlLocale() ? "ממשיכים" : "Resume", nil)
-            .setNegativeButton(isRtlLocale() ? "יציאה" : "Exit") { [weak self] _, _ in self?.leaveToHome() }.create()
+            // A labelled button, not an X beside Resume (2026-12-03: an X in the button row read as "close the window").
+            .setNegativeButton(isRtlLocale() ? "יציאה מהמשחק" : "Exit game") { [weak self] _, _ in self?.leaveToHome() }.create()
         dialog.setOnDismissListener { [weak self] _ in
             guard let self = self else { return }
             if self.questionCard.visibility == AView.VISIBLE { self.questionShownAt += ASystemClock.elapsedRealtime() - pauseStarted }
@@ -425,7 +477,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         dialog.show()
     }
 
-    // MARK: - View tree (TM:471-953)
+    // MARK: - View tree (TM:532-1084)
 
     private func buildUi() -> AView {
         let landscape = resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
@@ -463,7 +515,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         scoreText.gravity = localeGravity
         scoreText.textDirection = AView.TEXT_DIRECTION_LOCALE
         scoreText.maxWidth = dp(v: landscape ? 185 : 215)
-        scoreText.maxLines = 2
+        scoreText.maxLines = Int(Int32.max) // whole names and scores (owner, 2026-12-02: nothing cut)
         hudBody.addView(scoreText, ALinearLayout.LayoutParams(AViewGroup.LayoutParams.WRAP_CONTENT, AViewGroup.LayoutParams.WRAP_CONTENT))
 
         // Kept only as a compatibility field for older saved-state code. Possession is conveyed by
@@ -476,7 +528,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         statusText.textSize = 11.5
         statusText.setTextColor(AColor.parseColor("#52656C"))
         statusText.gravity = localeGravity
-        statusText.maxLines = 3
+        statusText.maxLines = Int(Int32.max)
         statusText.textDirection = AView.TEXT_DIRECTION_LOCALE
         statusText.visibility = AView.GONE
         statusText.maxWidth = dp(v: landscape ? 190 : 215)
@@ -542,7 +594,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         tacticalTipText.setTextColor(AColor.parseColor("#23434A"))
         tacticalTipText.gravity = AGravity.CENTER
         tacticalTipText.setPadding(dp(v: 12), dp(v: 8), dp(v: 12), dp(v: 8))
-        tacticalTipText.maxLines = 3
+        tacticalTipText.maxLines = Int(Int32.max)
         tacticalTipText.textDirection = AView.TEXT_DIRECTION_LOCALE
         tacticalTipCard.addView(tacticalTipText)
         let tipLp = AFrameLayout.LayoutParams(
@@ -558,29 +610,74 @@ final class TripleShotTeamMatchFragment: AFragment {
         shotCard = ACardView()
         shotCard.radius = Float(dp(v: 18))
         shotCard.setCardBackgroundColor(AColor.parseColor("#F5FFFFFF"))
+        shotCard.cardElevation = Float(dp(v: 4))
         shotCard.visibility = AView.GONE
+        shotCard.setTag("shot-release-meter")
         let shotBody = ALinearLayout()
         shotBody.orientation = ALinearLayout.VERTICAL
         shotBody.gravity = AGravity.CENTER
-        shotBody.setPadding(dp(v: 14), dp(v: 8), dp(v: 14), dp(v: 8))
+        shotBody.setPadding(dp(v: 16), dp(v: 10), dp(v: 16), dp(v: 12))
         shotCard.addView(shotBody)
-        shotPercent = ATextView()
-        shotPercent.textSize = 16
-        shotPercent.setTypeface(shotPercent.typeface, ATypeface.BOLD)
-        shotPercent.setTextColor(AColor.parseColor("#172A32"))
-        shotPercent.gravity = AGravity.CENTER
-        // `ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal)`
-        shotBar = AProgressBar(style: .HORIZONTAL)
-        shotBar.max = 100
-        shotBar.progressTintList = AColorStateList.valueOf(AColor.parseColor("#0B8B78"))
-        shotBar.progressBackgroundTintList = AColorStateList.valueOf(AColor.parseColor("#D9E8E4"))
-        shotBody.addView(shotPercent)
-        let shotBarLp = ALinearLayout.LayoutParams(dp(v: 180), dp(v: 8))
-        shotBarLp.topMargin = dp(v: 4)
-        shotBody.addView(shotBar, shotBarLp)
+        shotHint = ATextView()
+        shotHint.text = getString(R.string.minik_swish_release_hint)
+        shotHint.textSize = 16
+        shotHint.setTypeface(shotHint.typeface, ATypeface.BOLD)
+        shotHint.setTextColor(AColor.parseColor("#172A32"))
+        shotHint.gravity = AGravity.CENTER
+        shotHint.includeFontPadding = false
+        shotHint.textDirection = AView.TEXT_DIRECTION_LOCALE
+        shotMeter = ReleaseMeterView()
+        shotBody.addView(shotHint)
+        let shotMeterLp = ALinearLayout.LayoutParams(dp(v: 230), dp(v: 18))
+        shotMeterLp.topMargin = dp(v: 9)
+        shotBody.addView(shotMeter, shotMeterLp)
         let shotLp = AFrameLayout.LayoutParams(AViewGroup.LayoutParams.WRAP_CONTENT, AViewGroup.LayoutParams.WRAP_CONTENT, AGravity.TOP | AGravity.CENTER_HORIZONTAL)
-        shotLp.topMargin = dp(v: landscape ? 94 : 126)
+        shotLp.topMargin = dp(v: landscape ? Self.SHOT_CARD_TOP_LANDSCAPE_DP : Self.SHOT_CARD_TOP_PORTRAIT_DP)
         root.addView(shotCard, shotLp)
+
+        releaseCard = ACardView()
+        releaseCard.radius = Float(dp(v: 20))
+        releaseCard.setCardBackgroundColor(AColor.parseColor("#F7FFFFFF"))
+        releaseCard.cardElevation = Float(dp(v: 5))
+        releaseCard.visibility = AView.GONE
+        releaseCard.setTag("shot-release-result")
+        let releaseBody = ALinearLayout()
+        releaseBody.orientation = ALinearLayout.VERTICAL
+        releaseBody.gravity = AGravity.CENTER
+        releaseBody.setPadding(dp(v: 26), dp(v: 5), dp(v: 26), dp(v: 12))
+        releaseBody.minimumWidth = dp(v: 150)
+        releaseCard.addView(releaseBody)
+        releaseFinish = ATextView()
+        releaseFinish.textSize = 15
+        releaseFinish.setTypeface(releaseFinish.typeface, ATypeface.BOLD)
+        releaseFinish.setTextColor(AColor.parseColor("#6A3FB0"))
+        releaseFinish.gravity = AGravity.CENTER
+        releaseFinish.includeFontPadding = false
+        releaseFinish.textDirection = AView.TEXT_DIRECTION_LOCALE
+        releaseFinish.visibility = AView.GONE
+        releasePercent = ATextView()
+        releasePercent.textSize = 38
+        releasePercent.setTypeface(releasePercent.typeface, ATypeface.BOLD)
+        releasePercent.setTextColor(AColor.parseColor("#172A32"))
+        releasePercent.gravity = AGravity.CENTER
+        releasePercent.includeFontPadding = false
+        releasePercent.textDirection = AView.TEXT_DIRECTION_LTR
+        releaseWord = ATextView()
+        releaseWord.textSize = 18
+        releaseWord.setTypeface(releaseWord.typeface, ATypeface.BOLD)
+        releaseWord.gravity = AGravity.CENTER
+        releaseWord.includeFontPadding = false
+        releaseWord.textDirection = AView.TEXT_DIRECTION_LOCALE
+        let releaseFinishLp = ALinearLayout.LayoutParams(-2, -2)
+        releaseFinishLp.bottomMargin = dp(v: 4)
+        releaseBody.addView(releaseFinish, releaseFinishLp)
+        releaseBody.addView(releasePercent, ALinearLayout.LayoutParams(-2, -2))
+        let releaseWordLp = ALinearLayout.LayoutParams(-2, -2)
+        releaseWordLp.topMargin = dp(v: 5)
+        releaseBody.addView(releaseWord, releaseWordLp)
+        let releaseLp = AFrameLayout.LayoutParams(AViewGroup.LayoutParams.WRAP_CONTENT, AViewGroup.LayoutParams.WRAP_CONTENT, AGravity.TOP | AGravity.CENTER_HORIZONTAL)
+        releaseLp.topMargin = dp(v: landscape ? Self.SHOT_CARD_TOP_LANDSCAPE_DP : Self.SHOT_CARD_TOP_PORTRAIT_DP)
+        root.addView(releaseCard, releaseLp)
 
         questionCard = buildQuestionCard()
         let questionLp = AFrameLayout.LayoutParams(
@@ -613,7 +710,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         questionFeedback.textSize = landscape ? 12 : 13.8
         questionFeedback.setTextColor(AColor.parseColor("#52656C"))
         questionFeedback.gravity = AGravity.CENTER
-        questionFeedback.maxLines = landscape ? 1 : 2
+        questionFeedback.maxLines = Int(Int32.max)
         questionFeedback.setPadding(dp(v: 12), dp(v: 7), dp(v: 12), dp(v: 7))
         questionHintCard.addView(questionFeedback)
 
@@ -659,6 +756,30 @@ final class TripleShotTeamMatchFragment: AFragment {
                 self.positionQuestionFooter()
             }
         })
+
+        loadingOverlay = ALinearLayout()
+        loadingOverlay.orientation = ALinearLayout.VERTICAL
+        loadingOverlay.gravity = AGravity.CENTER
+        loadingOverlay.setBackgroundColor(AColor.parseColor("#FF101724"))
+        loadingOverlay.isClickable = true
+        loadingOverlay.isFocusable = true
+        loadingOverlay.visibility = AView.GONE
+        loadingOverlay.setTag("team-loading")
+        let loadingSpinner = AProgressBar()
+        loadingSpinner.indeterminateTintList = AColorStateList.valueOf(AColor.parseColor("#7FF5D6"))
+        loadingOverlay.addView(loadingSpinner, ALinearLayout.LayoutParams(dp(v: 52), dp(v: 52)))
+        let loadingText = ATextView()
+        loadingText.text = getString(R.string.minik_swish_loading_match)
+        loadingText.textSize = 18
+        loadingText.setTypeface(loadingText.typeface, ATypeface.BOLD)
+        loadingText.setTextColor(AColor.WHITE)
+        loadingText.gravity = AGravity.CENTER
+        loadingText.includeFontPadding = false
+        loadingText.textDirection = AView.TEXT_DIRECTION_LOCALE
+        let loadingTextLp = ALinearLayout.LayoutParams(-2, -2)
+        loadingTextLp.topMargin = dp(v: 16)
+        loadingOverlay.addView(loadingText, loadingTextLp)
+        root.addView(loadingOverlay, AFrameLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.MATCH_PARENT))
 
         introOverlay = AFrameLayout()
         introOverlay.setBackgroundColor(AColor.parseColor("#99000000"))
@@ -725,20 +846,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         startButton.cornerRadius = dp(v: 16)
         startButton.backgroundTintList = AColorStateList.valueOf(AColor.parseColor("#087E69")); startButton.setTextColor(AColor.WHITE)
         startButton.textSize = 19
-        startButton.setOnClickListener { [weak self, weak startButton] _ in
-            guard let self = self else { return }
-            BasketballSoundscape.scene(activity: self.requireActivity(), value: BasketballSoundscape.Scene.COURT)
-            startButton?.isEnabled = false
-            BasketballSoundscape.trumpet(activity: self.requireActivity(), reason: "team-start") { [weak self] completed in
-                startButton?.isEnabled = true
-                guard let self = self else { return }
-                if completed && self.isAdded && self.isResumed && self.view != nil {
-                    BasketballSoundscape.effect(context: self.requireContext(), kind: BasketballSoundscape.Effect.WHISTLE)
-                    self.introOverlay.visibility = AView.GONE
-                    self.beginPossessionFlow(defaultTeam: TripleShotTeamCourtView.Team.HUMAN)
-                }
-            }
-        }
+        startButton.setOnClickListener { [weak self] button in self?.onIntroStart(button: button) }
         let startLp = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, dp(v: 56))
         startLp.topMargin = dp(v: 12); startLp.bottomMargin = dp(v: 16); startLp.marginStart = dp(v: 20); startLp.marginEnd = dp(v: 20)
         introShell.addView(startButton, startLp)
@@ -819,10 +927,11 @@ final class TripleShotTeamMatchFragment: AFragment {
         // reuse stale portrait/landscape margins.
         AViewCompat.setOnApplyWindowInsetsListener(root) { [weak self] _, insets in
             guard let self = self else { return insets }
-            let bars = insets.getInsets(AWindowInsetsCompat.systemBars())
+            // The display cutout too: in landscape a side cutout must not cover the HUD or the pause and help buttons.
+            let bars = insets.getInsets(AWindowInsetsCompat.systemBars() | AWindowInsetsCompat.displayCutout())
             let nowLandscape = self.resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
             let tipBaseTop = self.dp(v: nowLandscape ? 64 : 80)
-            let shotBaseTop = self.dp(v: nowLandscape ? 94 : 126)
+            let shotBaseTop = self.dp(v: nowLandscape ? Self.SHOT_CARD_TOP_LANDSCAPE_DP : Self.SHOT_CARD_TOP_PORTRAIT_DP)
             self.lastSystemTopInset = bars.top
             self.lastSystemBottomInset = bars.bottom
             let toolsParams = self.breakTools.layoutParams as! AFrameLayout.LayoutParams
@@ -847,6 +956,10 @@ final class TripleShotTeamMatchFragment: AFragment {
                 lp.topMargin = shotBaseTop + bars.top
                 self.shotCard.layoutParams = lp
             }
+            if let lp = self.releaseCard.layoutParams as? AFrameLayout.LayoutParams {
+                lp.topMargin = shotBaseTop + bars.top
+                self.releaseCard.layoutParams = lp
+            }
             self.rootLayout.post { [weak self] in self?.positionQuestionFooter() }
             return insets
         }
@@ -854,6 +967,69 @@ final class TripleShotTeamMatchFragment: AFragment {
         AViewCompat.requestApplyInsets(root)
 
         return root
+    }
+
+    private func isLandscapeNow() -> Bool {
+        return resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
+    }
+
+    /** 1, or less while the whole question and its answers need the room ([fitQuestionToRoom]). */
+    private var questionScale: Float = 1
+
+    /** The question card's room (its height limit, last measured) and the room [questionScale] was fitted to. */
+    private var questionRoom = 0
+    private var fittedRoom = -1
+
+    /** The possession question's sizes; a long word or code run steps them down further ([WholeText]). */
+    private func questionPromptSp() -> Float {
+        return (isLandscapeNow() ? Float(18) : Float(19)) * questionScale
+    }
+
+    private func questionAnswerSp() -> Float {
+        return (isLandscapeNow() ? Float(13) : Float(14)) * questionScale
+    }
+
+    private func applyQuestionScale() {
+        WholeText.show(questionPrompt, questionPrompt.text, questionPromptSp())
+        for i in kuntil(0, questionAnswers.childCount) {
+            // Kotlin `(getChildAt(i) as? MaterialButton)?.let { ... }`
+            if let it = questionAnswers.getChildAt(i) as? AButton, it.isMaterialButton {
+                WholeText.show(it, it.text, questionAnswerSp())
+                it.minHeight = dp(v: (Float(42) * questionScale).roundToInt())
+            }
+        }
+    }
+
+    /** A new question or a new orientation starts again from the normal sizes; [stepQuestionDownToRoom] follows. */
+    private func fitQuestionToRoom() {
+        if questionScroll == nil { return }
+        questionScale = 1
+        applyQuestionScale()
+    }
+
+    /**
+     * The whole question and every answer, without scrolling where possible (owner, 2026-12-02). Checked before
+     * each frame is drawn: when the card's content is taller than its room (landscape, small phones) the texts step
+     * down, to three quarters at most ([QuestionTextFit.heightScale]), and that frame waits for the smaller layout,
+     * so the player never sees the larger card. Only past the minimum does the card scroll.
+     */
+    private func stepQuestionDownToRoom() -> Bool {
+        if questionCard == nil || questionCard.visibility != AView.VISIBLE { return true }
+        // The room changed (a rotation, a resized window): a step down made for the old room no longer applies.
+        if questionRoom != fittedRoom {
+            fittedRoom = questionRoom
+            if questionScale < 1 {
+                questionScale = 1
+                applyQuestionScale()
+                return false
+            }
+        }
+        let content = questionScroll.getChildAt(0)?.height ?? 0
+        let next = QuestionTextFit.heightScale(content, questionScroll.height, questionScale)
+        if next >= questionScale - Float(0.01) { return true }
+        questionScale = next
+        applyQuestionScale()
+        return false
     }
 
     private func buildQuestionCard() -> ACardView {
@@ -869,8 +1045,11 @@ final class TripleShotTeamMatchFragment: AFragment {
         // Kotlin `object : ScrollView(context) { override fun onMeasure(...) }`: the height-capped question scroll.
         let scroll = TeamQuestionScrollView()
         scroll.fragment = self
-        scroll.isFillViewport = false; scroll.addView(body)
+        scroll.isFillViewport = false; QuestionScroll.prepare(scroll); scroll.addView(body)
         questionScroll = scroll
+        questionScroll.viewTreeObserver.addOnPreDrawListener(AOnPreDrawListener { [weak self] in
+            self?.stepQuestionDownToRoom() ?? true
+        })
         questionScroll.addOnLayoutChangeListener(AOnLayoutChangeListener { [weak self] _, l, t, r, b, ol, ot, or, ob in
             if l != ol || t != ot || r != or || b != ob { self?.revealCorrectAnswer() }
         })
@@ -896,7 +1075,8 @@ final class TripleShotTeamMatchFragment: AFragment {
     }
 
     /// The anonymous `ScrollView` of `buildQuestionCard`: every measure pass caps its height at
-    /// `max(145 dp, screen - top inset - bottom inset - (landscape 165 : portrait 240) dp)`.
+    /// `max(145 dp, screen - top inset - bottom inset - (landscape 120 : portrait 240) dp)` and records the cap as
+    /// the question's room (`questionRoom`, Android 2ba5512).
     private final class TeamQuestionScrollView: AScrollView {
         weak var fragment: TripleShotTeamMatchFragment?
 
@@ -909,13 +1089,16 @@ final class TripleShotTeamMatchFragment: AFragment {
             // fragment's.
             let landscape = resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
             let screen = f.rootLayout.height > 0 ? f.rootLayout.height : resources.displayMetrics.heightPixels
-            let cap = (screen - f.lastSystemTopInset - f.lastSystemBottomInset - f.dp(v: landscape ? 165 : 240)).coerceAtLeast(f.dp(v: 145))
+            // Landscape keeps room for the card's top margin and the hint line under it (about 80dp, plus air),
+            // so four answers fit on a phone without scrolling (owner, 2026-12-02: the whole question).
+            let cap = (screen - f.lastSystemTopInset - f.lastSystemBottomInset - f.dp(v: landscape ? 120 : 240)).coerceAtLeast(f.dp(v: 145))
             let limit = min(cap, AMeasureSpec.getSize(heightMeasureSpec))
+            f.questionRoom = limit
             super.onMeasure(widthMeasureSpec, AMeasureSpec.makeMeasureSpec(limit, AMeasureSpec.AT_MOST))
         }
     }
 
-    // MARK: - Rotation and per-orientation layout (TM:955-1166)
+    // MARK: - Rotation and per-orientation layout (TM:1086-1304)
 
     /**
      * Reflows the SAME live match when Android rotates the device. TeamCourtView stores all
@@ -995,9 +1178,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         statusExitLink.gravity = AGravity.CENTER
         hudCard.minimumWidth = dp(v: landscape ? 118 : 145)
         scoreText.maxWidth = dp(v: landscape ? 185 : 215)
-        scoreText.maxLines = landscape ? 2 : 1
+        scoreText.maxLines = Int(Int32.max)
         statusText.maxWidth = dp(v: landscape ? 190 : 215)
-        statusText.maxLines = landscape ? 4 : 3
+        statusText.maxLines = Int(Int32.max)
         if let lp = scoreText.layoutParams as? ALinearLayout.LayoutParams {
             lp.gravity = landscape ? localeGravity : AGravity.CENTER_HORIZONTAL
             scoreText.layoutParams = lp
@@ -1020,9 +1203,24 @@ final class TripleShotTeamMatchFragment: AFragment {
             tacticalTipCard.layoutParams = lp
         }
 
+        // Help, pause and exit never cover the question (2026-12-02: in landscape they sat on its title). Landscape
+        // puts the question at the top on the start side, so the buttons go to the top on the end side (the court).
+        if let lp = breakTools.layoutParams as? AFrameLayout.LayoutParams {
+            lp.gravity = AGravity.TOP | (landscape ? AGravity.END : AGravity.CENTER_HORIZONTAL)
+            lp.marginStart = landscape ? dp(v: 14) : 0
+            lp.marginEnd = landscape ? dp(v: 14) : 0
+            breakTools.layoutParams = lp
+        }
+
         if let lp = shotCard.layoutParams as? AFrameLayout.LayoutParams {
             lp.gravity = AGravity.TOP | AGravity.CENTER_HORIZONTAL
+            lp.topMargin = lastSystemTopInset + dp(v: landscape ? Self.SHOT_CARD_TOP_LANDSCAPE_DP : Self.SHOT_CARD_TOP_PORTRAIT_DP)
             shotCard.layoutParams = lp
+        }
+        if let lp = releaseCard.layoutParams as? AFrameLayout.LayoutParams {
+            lp.gravity = AGravity.TOP | AGravity.CENTER_HORIZONTAL
+            lp.topMargin = lastSystemTopInset + dp(v: landscape ? Self.SHOT_CARD_TOP_LANDSCAPE_DP : Self.SHOT_CARD_TOP_PORTRAIT_DP)
+            releaseCard.layoutParams = lp
         }
 
         if let lp = questionCard.layoutParams as? AFrameLayout.LayoutParams {
@@ -1035,16 +1233,13 @@ final class TripleShotTeamMatchFragment: AFragment {
         }
         questionCard.translationY = landscape ? 0 : -Float(dp(v: 44))
         questionTitleText.textSize = landscape ? 12 : 13
-        questionPrompt.textSize = landscape ? 18 : 19
+        // The whole question and answers at this orientation's sizes, stepped down if the card needs the room.
+        fitQuestionToRoom()
 
         configureQuestionFooterForOrientation(landscape: landscape)
         exitButton.textSize = 16
         questionFeedback.textSize = landscape ? 12 : 14.4
-        questionFeedback.maxLines = 4
-        for i in kuntil(0, questionAnswers.childCount) {
-            // Kotlin `as? MaterialButton`
-            if let b = questionAnswers.getChildAt(i) as? AButton, b.isMaterialButton { b.textSize = landscape ? 13 : 14 }
-        }
+        questionFeedback.maxLines = Int(Int32.max)
 
         if let lp = introCard.layoutParams as? AFrameLayout.LayoutParams {
             lp.width = min(dp(v: 600), resources.displayMetrics.widthPixels - dp(v: 44))
@@ -1131,6 +1326,14 @@ final class TripleShotTeamMatchFragment: AFragment {
 
         questionFooterRow.post { [weak self] in
             guard let self = self else { return }
+            // A tall portrait question is lowered rather than slide under help, pause and exit.
+            if !landscape && self.breakTools.visibility == AView.VISIBLE && self.breakTools.bottom > 0 {
+                let lowest = self.breakTools.bottom + self.dp(v: 8)
+                // Kotlin `questionCard.top + questionCard.translationY < lowest`: Int + Float, compared in Float.
+                if Float(self.questionCard.top) + self.questionCard.translationY < Float(lowest) {
+                    self.questionCard.translationY = Float(lowest - self.questionCard.top)
+                }
+            }
             let rowHeight = self.questionFooterRow.height.coerceAtLeast(self.dp(v: landscape ? 36 : 44))
             let visualCardBottom = self.questionCard.bottom + self.questionCard.translationY.toInt()
             guard let updated = self.questionFooterRow.layoutParams as? AFrameLayout.LayoutParams else { return }
@@ -1169,7 +1372,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         }
     }
 
-    // MARK: - Intro and status line (TM:1168-1352)
+    // MARK: - Intro and status line (TM:1306-1493)
 
     private func showTeamIntro() {
         clockText.visibility = AView.GONE
@@ -1196,6 +1399,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         if questionsEnabled { exitButton.visibility = AView.GONE }
         questionFooterRow.visibility = AView.GONE
         shotCard.visibility = AView.GONE
+        handler.removeCallbacks(hideReleaseCard)
+        releaseCard.visibility = AView.GONE
+        loadingOverlay.visibility = AView.GONE
         tacticalTipCard.visibility = AView.GONE
         introOverlay.alpha = 1
         introOverlay.visibility = AView.VISIBLE
@@ -1358,15 +1564,228 @@ final class TripleShotTeamMatchFragment: AFragment {
         return getString(res)
     }
 
+    /** A name inside a sentence, in both languages ([PlayerNameText]). */
     private func bidiSafeName(raw: String) -> String {
-        let language = (AConfigurationCompat.getLocales(resources.configuration)[0] ?? ALocale.getDefault()).language
-        let rtl = language == "he" || language == "iw" || language == "ar"
-        // `raw.any { it in 'A'..'Z' || it in 'a'..'z' }` over UTF-16 chars.
-        let latin = raw.utf16.contains { ($0 >= 0x41 && $0 <= 0x5A) || ($0 >= 0x61 && $0 <= 0x7A) }
-        return rtl && latin ? "\u{2066}\(raw)\u{2069}" : raw
+        return PlayerNameText.isolate(name: raw)
     }
 
-    // MARK: - Possession flow, race and answers (TM:1354-1571)
+    // MARK: - Start of play, loading cover and shot release cards (TM:1495-1682)
+
+    /**
+     * Intro "Start game". Owner (2026-11-30): something must happen at once - the intro closes, a spinner shows
+     * while the court is still loading - and the start piano and whistle wait for the real start of play,
+     * after the first question. Without questions (the league) the real play starts right after the intro.
+     */
+    private func onIntroStart(button: AView) {
+        BasketballSoundscape.scene(activity: requireActivity(), value: BasketballSoundscape.Scene.COURT)
+        button.isEnabled = false
+        introOverlay.visibility = AView.GONE
+        let ready = court.isWorldReadyNow()
+        if !ready { showLoading(show: true) }
+        ALog.i("TRIPLE_AUDIO", "team intro start worldReady=\(ready) questions=\(questionsEnabled)")
+        court.whenWorldReady(action: { [weak self, weak button] in
+            guard let self = self else { return }
+            if !self.isAdded || self.view == nil || self.ended { return }
+            self.showLoading(show: false)
+            button?.isEnabled = true
+            if self.questionsEnabled && !self.questions.isEmpty && !self.realPlayStarted {
+                self.beginPossessionFlow(defaultTeam: TripleShotTeamCourtView.Team.HUMAN)
+            } else {
+                self.startRealPlay(team: TripleShotTeamCourtView.Team.HUMAN)
+            }
+        })
+    }
+
+    private func showLoading(show: Bool) {
+        if loadingOverlay == nil { return }
+        loadingOverlay.visibility = show ? AView.VISIBLE : AView.GONE
+        if show { loadingOverlay.bringToFront() }
+    }
+
+    /** Start piano, then the whistle, then the first live possession. Later possessions start at once. */
+    private func startRealPlay(team: TripleShotTeamCourtView.Team) {
+        if startSoundRunning { return }
+        if realPlayStarted {
+            launchFirstPossession(team: team)
+            return
+        }
+        startSoundRunning = true
+        let begin: () -> Void = { [weak self] in
+            guard let self = self else { return }
+            self.startSoundRunning = false
+            if !self.ended && self.isAdded && self.view != nil {
+                self.realPlayStarted = true
+                BasketballSoundscape.effect(context: self.requireContext(), kind: BasketballSoundscape.Effect.WHISTLE)
+                ALog.i("TRIPLE_AUDIO", "team whistle; live play starts team=\(team.name)")
+                self.launchFirstPossession(team: team)
+            }
+        }
+        // Pause / exit stay reachable while the piano plays.
+        showBreakTools(persistent: true)
+        ALog.i("TRIPLE_AUDIO", "team start piano before the first possession")
+        _ = BasketballSoundscape.trumpet(activity: requireActivity(), reason: "team-start") { [weak self] completed in
+            guard let self = self else { return }
+            if completed || self.isResumed { begin() } else { self.pendingRealPlay = begin }
+        }
+    }
+
+    private func launchFirstPossession(team: TripleShotTeamCourtView.Team) {
+        if questionsEnabled && !questions.isEmpty {
+            showBreakTools()
+            court.startPossession(team: team, restartFromOwnBaseline: pendingBaselineRestart)
+            pendingBaselineRestart = false
+        } else {
+            beginPossessionFlow(defaultTeam: team)
+        }
+    }
+
+    private func showReleaseResult(
+        percent: Int,
+        timing: ShotRelease.Timing?,
+        finish: TeamShotPlanner.Finish
+    ) {
+        let green = AColor.parseColor("#0B8A4B")
+        let amber = AColor.parseColor("#B4690E")
+        let red = AColor.parseColor("#C62828")
+        releasePercent.text = getString(R.string.minik_swish_release_percent, percent)
+        // Kotlin uses the resource id 0 for "no finish word"; AStringRes is String-backed, so nil here.
+        let finishWord: AStringRes?
+        switch finish {
+        case .LAYUP: finishWord = R.string.minik_swish_finish_layup
+        case .DUNK: finishWord = R.string.minik_swish_finish_dunk
+        case .FADEAWAY: finishWord = R.string.minik_swish_finish_fadeaway
+        default: finishWord = nil
+        }
+        if let timing = timing {
+            releaseFinish.visibility = finishWord != nil ? AView.VISIBLE : AView.GONE
+            if let finishWord = finishWord { releaseFinish.setText(res: finishWord) }
+            let word: AStringRes
+            let color: Int
+            switch timing {
+            case .PERFECT: word = R.string.minik_swish_release_perfect; color = green
+            case .EARLY: word = R.string.minik_swish_release_early; color = amber
+            case .LATE: word = R.string.minik_swish_release_late; color = amber
+            case .TOO_EARLY: word = R.string.minik_swish_release_too_early; color = red
+            case .TOO_LATE: word = R.string.minik_swish_release_too_late; color = red
+            }
+            releaseWord.setText(res: word)
+            releaseWord.setTextColor(color)
+        } else {
+            // Layups and dunks release by themselves: the finish is the word under the percentage.
+            releaseFinish.visibility = AView.GONE
+            releaseWord.text = finishWord.map { getString($0) } ?? ""
+            releaseWord.setTextColor(AColor.parseColor("#0B6F63"))
+        }
+        handler.removeCallbacks(hideReleaseCard)
+        releaseCard.animate().cancel()
+        releaseCard.alpha = 0
+        releaseCard.scaleX = 0.86
+        releaseCard.scaleY = 0.86
+        releaseCard.visibility = AView.VISIBLE
+        releaseCard.bringToFront()
+        keepClearOfBasket(card: releaseCard)
+        releaseCard.animate().alpha(1).scaleX(1).scaleY(1).setDuration(140).start()
+        // Stays up while the ball flies (about 1-1.35 s), then fades.
+        _ = handler.postDelayed(hideReleaseCard, Self.RELEASE_RESULT_VISIBLE_MS)
+    }
+
+    /**
+     * The shot cards sit at the top centre, but never over the basket the player shoots at: when the
+     * backboard is under that spot (the camera turns), the card slides sideways away from it.
+     */
+    private func keepClearOfBasket(card: AView) {
+        card.translationX = 0
+        _ = card.post { [weak self, weak card] in
+            guard let self = self, let card = card else { return }
+            if !self.isAdded || card.visibility != AView.VISIBLE { return }
+            guard let basket = self.court.humanBasketScreenBounds() else { return }
+            let gap = self.dp(v: 14).toFloat()
+            let left = card.left.toFloat()
+            let right = card.right.toFloat()
+            let overlapsVertically = card.top.toFloat() < basket.bottom + gap && card.bottom.toFloat() > basket.top - gap
+            let overlapsHorizontally = left < basket.right + gap && right > basket.left - gap
+            if !overlapsVertically || !overlapsHorizontally { return }
+            let margin = self.dp(v: 8).toFloat()
+            let width = self.rootLayout.width.toFloat()
+            let shiftLeft = (basket.left - gap) - right
+            let shiftRight = (basket.right + gap) - left
+            if basket.centerX() >= width / 2 && left + shiftLeft >= margin {
+                card.translationX = shiftLeft
+            } else if basket.centerX() < width / 2 && right + shiftRight <= width - margin {
+                card.translationX = shiftRight
+            } else if left + shiftLeft >= margin {
+                card.translationX = shiftLeft
+            } else {
+                card.translationX = (width - margin - right).coerceAtLeast(margin - left)
+            }
+        }
+    }
+
+    private func fadeOutReleaseCard() {
+        if releaseCard == nil { return }
+        releaseCard.animate().alpha(0).setDuration(260).withEndAction { [weak self] in
+            self?.releaseCard.visibility = AView.GONE
+        }.start()
+    }
+
+    /** The release meter: a bar that fills from the press to the landing, with the perfect window in green. */
+    fileprivate final class ReleaseMeterView: AView {
+        private var progress: Float = 0
+        private var bandStart: Float = 0
+        private var bandEnd: Float = 0
+        private let density: Float = AResources.density
+        private let track: APaint = {
+            let paint = APaint(APaint.ANTI_ALIAS_FLAG); paint.color = AColor.parseColor("#D3DEDC"); return paint
+        }()
+        private let band: APaint = {
+            let paint = APaint(APaint.ANTI_ALIAS_FLAG); paint.color = AColor.parseColor("#22B36A"); return paint
+        }()
+        private let fill: APaint = {
+            let paint = APaint(APaint.ANTI_ALIAS_FLAG); paint.color = AColor.parseColor("#8C0B5F56"); return paint
+        }()
+        private let marker: APaint = {
+            let paint = APaint(APaint.ANTI_ALIAS_FLAG); paint.color = AColor.WHITE; return paint
+        }()
+        private lazy var outline: APaint = {
+            let paint = APaint(APaint.ANTI_ALIAS_FLAG)
+            paint.style = APaint.Style.STROKE; paint.strokeWidth = 1.6 * density; paint.color = AColor.parseColor("#172A32")
+            return paint
+        }()
+        private let rect = ARectF()
+
+        func update(progress01: Float, start01: Float, end01: Float) {
+            progress = progress01.coerceIn(0, 1); bandStart = start01; bandEnd = end01; invalidate()
+        }
+
+        override func onDraw(_ canvas: ACanvas) {
+            // Hebrew reads right to left: the meter fills from the right.
+            if layoutDirection == AView.LAYOUT_DIRECTION_RTL { canvas.scale(-1, 1, width.toFloat() / 2, 0) }
+            let inset: Float = 3 * density
+            let top = inset
+            let bottom = height.toFloat() - inset
+            let left = inset
+            let right = width.toFloat() - inset
+            let radius = (bottom - top) / 2
+            let w = right - left
+            rect.set(left, top, right, bottom)
+            canvas.drawRoundRect(rect, radius, radius, track)
+            rect.set(left + w * bandStart, top, left + w * bandEnd, bottom)
+            canvas.drawRect(rect, band)
+            _ = canvas.save()
+            _ = canvas.clipRect(left, top, left + w * progress, bottom)
+            rect.set(left, top, right, bottom)
+            canvas.drawRoundRect(rect, radius, radius, fill)
+            canvas.restore()
+            rect.set(left, top, right, bottom)
+            canvas.drawRoundRect(rect, radius, radius, outline)
+            let x = left + w * progress
+            rect.set(x - 2.5 * density, 0, x + 2.5 * density, height.toFloat())
+            canvas.drawRoundRect(rect, 2 * density, 2 * density, marker)
+            canvas.drawRoundRect(rect, 2 * density, 2 * density, outline)
+        }
+    }
+
+    // MARK: - Possession flow, race and answers (TM:1684-1906)
 
     private func beginPossessionFlow(
         defaultTeam: TripleShotTeamCourtView.Team,
@@ -1410,9 +1829,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         pendingQuestionDefaultTeam = defaultTeam
         let q = nextQuestion()
         activeQuestionPosition = ((questionIndex - 1) % questions.count + questions.count) % questions.count
-        questionPrompt.text = q.prompt
+        WholeText.question(questionPrompt, q.prompt, questionPromptSp())
         questionFeedback.setText(res: R.string.minik_swish_team_question_hint)
-        questionScroll.scrollTo(0, 0)
+        QuestionScroll.newQuestion(questionScroll)
         questionAnswers.removeAllViews()
         questionShownAt = ASystemClock.elapsedRealtime()
         possessionSerial += 1
@@ -1420,9 +1839,8 @@ final class TripleShotTeamMatchFragment: AFragment {
 
         for (index, answer) in q.answers.enumerated() {
             let button = TripleShotButton()
-            button.text = answer.text
             button.isAllCaps = false
-            button.textSize = resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE ? 13 : 14
+            WholeText.question(button, answer.text, questionAnswerSp())
             button.minHeight = dp(v: 42)
             button.cornerRadius = dp(v: 14)
             button.backgroundTintList = AColorStateList.valueOf(AColor.parseColor("#F9FFFFFF"))
@@ -1433,7 +1851,10 @@ final class TripleShotTeamMatchFragment: AFragment {
             let lp = ALinearLayout.LayoutParams(AViewGroup.LayoutParams.MATCH_PARENT, AViewGroup.LayoutParams.WRAP_CONTENT)
             lp.topMargin = dp(v: index == 0 ? 4 : 5)
             questionAnswers.addView(button, lp)
+            QaTapLog.watch("team", index, button)
         }
+        fitQuestionToRoom()
+        QaTapLog.questionShown("team", kuntil(0, questionAnswers.childCount).map { questionAnswers.getChildAt($0)! })
         rootLayout.post { [weak self] in self?.positionQuestionFooter() }
     }
 
@@ -1486,6 +1907,7 @@ final class TripleShotTeamMatchFragment: AFragment {
     }
 
     private func submitAnswer(q: TripleShotQuestion, index: Int) {
+        QaTapLog.log("team answer \(index) click locked=\(questionLocked)")
         if questionLocked { return }
         guard let chosen = q.answers.getOrNull(index) else { return }
         questionLocked = true
@@ -1555,7 +1977,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         correct.post { [weak self] in
             guard let self = self else { return }
             if self.reviewWinner != nil && correct.isAttachedToWindow {
-                correct.requestRectangleOnScreen(ARect(0, 0, correct.width, correct.height), false)
+                correct.requestRectangleOnScreen(ARect(0, 0, correct.width, correct.height), true) // at once: an animation cut off by hiding the card would take the next tap
             }
         }
     }
@@ -1574,7 +1996,7 @@ final class TripleShotTeamMatchFragment: AFragment {
             b.backgroundTintList = AColorStateList.valueOf(
                 correct ? argbInt(0xff16824a) : i == reviewChoice ? argbInt(0xffb43b42) : argbInt(0xffedf2f5)
             )
-            b.text = (correct ? "\u{2713}  " : i == reviewChoice ? "\u{00D7}  " : "") + q.answers[i].text
+            WholeText.question(b, (correct ? "\u{2713}  " : i == reviewChoice ? "\u{00D7}  " : "") + q.answers[i].text, questionAnswerSp())
         }
         revealCorrectAnswer()
         questionFeedback.setText(res: reviewFeedbackRes)
@@ -1594,6 +2016,11 @@ final class TripleShotTeamMatchFragment: AFragment {
         hudCard.visibility = AView.VISIBLE
         activeQuestionPosition = -1; pendingQuestionDefaultTeam = nil
         showBreakTools()
+        if !realPlayStarted {
+            // The first question is answered: now the game really starts - piano, whistle, play.
+            startRealPlay(team: winner)
+            return
+        }
         court.startPossession(team: winner, restartFromOwnBaseline: pendingBaselineRestart)
         pendingBaselineRestart = false
     }
@@ -1605,16 +2032,18 @@ final class TripleShotTeamMatchFragment: AFragment {
         return q
     }
 
-    // MARK: - Score, result, league persistence, navigation (TM:1573-1663)
+    // MARK: - Score, result, league persistence, navigation (TM:1908-2008)
 
     private func updateScore() {
         let c = config
+        if c?.leagueSeasonId.isEmpty == false { scoreText.maxLines = Int(Int32.max); scoreText.maxWidth = dp(v: 215) }
+        // A team name too long for one line gets its score on the next line, never among its words (ScoreCell).
         if let c = c, !c.leagueSeasonId.isEmpty {
-            scoreText.text = "\(c.teamName)  \(humanScore)\n\(c.opponentTeamName)  \(opponentScore)"
+            scoreText.text = ScoreCell.text(scoreText, c.teamName, "\(humanScore)", "  ") + "\n" +
+                ScoreCell.text(scoreText, c.opponentTeamName, "\(opponentScore)", "  ")
         } else {
             scoreText.text = getString(R.string.minik_swish_team_score_format, humanScore, opponentScore)
         }
-        if c?.leagueSeasonId.isEmpty == false { scoreText.maxLines = 4; scoreText.maxWidth = dp(v: 215) }
     }
 
     private func showResult() {
@@ -1631,6 +2060,8 @@ final class TripleShotTeamMatchFragment: AFragment {
         if questionsEnabled { exitButton.visibility = AView.GONE }
         questionFooterRow.visibility = AView.GONE
         shotCard.visibility = AView.GONE
+        handler.removeCallbacks(hideReleaseCard)
+        releaseCard.visibility = AView.GONE
         resultTitle.text = getString(humanScore > opponentScore ? R.string.minik_swish_team_you_win : R.string.minik_swish_team_you_lose) + "\n\u{2066}\(humanScore) \u{2013} \(opponentScore)\u{2069}"
         handler.removeCallbacks(hideTools); breakTools.visibility = AView.INVISIBLE
         if let card = resultOverlay.getChildAt(0) as? ACardView {
@@ -1666,6 +2097,9 @@ final class TripleShotTeamMatchFragment: AFragment {
         humanScore = 0
         opponentScore = 0
         liveMillis = 0
+        realPlayStarted = false
+        startSoundRunning = false
+        pendingRealPlay = nil
         trumpetCadence.reset()
         hudCard.visibility = AView.VISIBLE
         resultOverlay.visibility = AView.GONE
@@ -1763,7 +2197,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         }
     }
 
-    // MARK: - Companion (TM:1665-1717)
+    // MARK: - Companion (TM:2010-2071)
 
     private static let WIN_SCORE = 11
     private static let STATUS_NOTICE_MIN_MS: Int64 = 3000
@@ -1771,6 +2205,7 @@ final class TripleShotTeamMatchFragment: AFragment {
     private static let TACTICAL_TIP_VISIBLE_MS: Int64 = 2700
     private static let ARG_NAME = "team_name"
     private static let ARG_CATEGORIES = "team_categories"
+    private static let ARG_TOPICS = "team_topics"
     private static let ARG_PLAYER_ID = "team_player_id"
     private static let ARG_PRIMARY_OPPONENT = "team_primary_opponent"
     private static let ARG_TEAM_SIZE = "team_size"
@@ -1779,6 +2214,7 @@ final class TripleShotTeamMatchFragment: AFragment {
     private static let ARG_GAME_ORIENTATION = "team_game_orientation"
     private static let ARG_COURT_ID = "team_court_id"
     private static let ARG_SEED = "team_seed"
+    private static let ARG_DEFENSE_LEVEL = "team_defense_level"
 
     private static let STATE_COURT_RUNTIME = "team_state_court_runtime"
     private static let STATE_HUMAN_SCORE = "team_state_human_score"
@@ -1793,12 +2229,19 @@ final class TripleShotTeamMatchFragment: AFragment {
     private static let STATE_INTRO_VISIBLE = "team_state_intro_visible"
     private static let STATE_QUESTION_VISIBLE = "team_state_question_visible"
     private static let STATE_RESULT_VISIBLE = "team_state_result_visible"
+    private static let STATE_REAL_PLAY_STARTED = "team_state_real_play_started"
+    /** The release meter and the release result sit here, under the top buttons, clear of the shooter. */
+    private static let SHOT_CARD_TOP_PORTRAIT_DP = 118
+    private static let SHOT_CARD_TOP_LANDSCAPE_DP = 62
+    private static let RELEASE_RESULT_VISIBLE_MS: Int64 = 1700
 
     static func newInstance(config: TripleShotGameConfig) -> TripleShotTeamMatchFragment {
         let fragment = TripleShotTeamMatchFragment()
         let arguments = ABundle()
         arguments.putString(ARG_NAME, config.playerName)
         arguments.putStringArrayList(ARG_CATEGORIES, config.selectedCategories.map { $0.name })
+        // Kotlin `ArrayList(config.selectedTopicKeys.sorted())`: String natural order (UTF-16 code units).
+        arguments.putStringArrayList(ARG_TOPICS, config.selectedTopicKeys.sorted { $0.javaPrecedes($1) })
         arguments.putString(ARG_PLAYER_ID, config.playerCharacterId)
         arguments.putString(ARG_PRIMARY_OPPONENT, config.opponentCharacterIds.first ?? config.botCharacterId)
         arguments.putInt(ARG_TEAM_SIZE, config.teamSize)
@@ -1807,6 +2250,7 @@ final class TripleShotTeamMatchFragment: AFragment {
         arguments.putString(ARG_GAME_ORIENTATION, config.gameOrientation.name)
         arguments.putString(ARG_COURT_ID, config.courtId)
         arguments.putLong(ARG_SEED, config.seed)
+        arguments.putString(ARG_DEFENSE_LEVEL, config.defenseLevel.name)
         arguments.putInt("match_seconds", config.timeLimitSeconds)
         arguments.putString("league_season", config.leagueSeasonId)
         arguments.putString("league_fixture", config.leagueFixtureKey)
@@ -1824,12 +2268,22 @@ final class TripleShotTeamMatchFragment: AFragment {
     }
 }
 
-// MARK: - Court listener (Kotlin `court.setListener(object : TripleShotTeamCourtView.Listener { ... })`, TM:214-282)
+// MARK: - Court listener (Kotlin `court.setListener(object : TripleShotTeamCourtView.Listener { ... })`, TM:241-342)
 
 extension TripleShotTeamMatchFragment: TripleShotTeamCourtView.Listener {
     func onLiveTime(milliseconds: Int64) {
         if ended || !isResumed { return }
         liveMillis += milliseconds
+        // The computer may shoot from anywhere only when a clock is about to run out; the league game
+        // clock counts too (not in a tie after the time, when the next basket wins).
+        let gameClockLeft: Float?
+        if matchDuration > 0 {
+            let left: Float = (Int64(matchDuration) * 1000 - liveMillis).toFloat() / 1000
+            gameClockLeft = left > 0 ? left : nil
+        } else {
+            gameClockLeft = nil
+        }
+        court.setGameClockLeft(seconds: gameClockLeft)
         if matchDuration > 0 && liveMillis >= Int64(matchDuration) * 1000 && humanScore != opponentScore { showResult() }
     }
     func onShotClock(seconds: Int) {
@@ -1865,6 +2319,8 @@ extension TripleShotTeamMatchFragment: TripleShotTeamCourtView.Listener {
     }
 
     func onStatus(message: String, team: TripleShotTeamCourtView.Team?) {
+        // Kotlin `if (BuildConfig.DEBUG) Log.d(...)`: ALog writes in DEBUG builds only.
+        ALog.d("TRIPLE_STATUS", "\(team?.name ?? "null") \(message)")
         let tone: StatusTone
         switch team {
         case .HUMAN?: tone = StatusTone.HUMAN
@@ -1874,24 +2330,61 @@ extension TripleShotTeamMatchFragment: TripleShotTeamCourtView.Listener {
         enqueueStatus(text: message, tone: tone)
     }
 
-    func onShotQuality(percent: Int, visible: Bool) {
-        shotCard.visibility = visible ? AView.VISIBLE : AView.GONE
-        if visible {
-            shotPercent.text = ["he", "iw"].contains(resources.configuration.locales[0].language) ? "סיכוי לקליעה: \(percent)%" : "Shot chance: \(percent)%"
-            shotBar.progress = percent
+    func onActionStatus(message: String, team: TripleShotTeamCourtView.Team?) {
+        ALog.d("TRIPLE_STATUS", "now \(team?.name ?? "null") \(message)")
+        if statusText == nil || ended { return }
+        // Something happening right now: show it at once; older queued messages follow it.
+        let tone: StatusTone
+        switch team {
+        case .HUMAN?: tone = StatusTone.HUMAN
+        case .OPPONENT?: tone = StatusTone.OPPONENT
+        case nil: tone = StatusTone.NEUTRAL
         }
+        showStatusNotice(notice: StatusNotice(text: message, tone: tone))
+    }
+
+    func onShotQuality(percent: Int, visible: Bool) {
+        // The chance is no longer shown before the throw (owner, 2026-11-30): see onShotMeter.
+        if !visible { shotCard.visibility = AView.GONE }
+    }
+
+    func onShotMeter(progress01: Float, perfectStart01: Float, perfectEnd01: Float, visible: Bool) {
+        if !visible || ended { shotCard.visibility = AView.GONE; return }
+        if shotCard.visibility != AView.VISIBLE {
+            handler.removeCallbacks(hideReleaseCard)
+            releaseCard.animate().cancel()
+            releaseCard.visibility = AView.GONE
+            shotCard.visibility = AView.VISIBLE
+            shotCard.bringToFront()
+            keepClearOfBasket(card: shotCard)
+        }
+        shotMeter.update(progress01: progress01, start01: perfectStart01, end01: perfectEnd01)
+    }
+
+    func onShotReleased(percent: Int, timing: ShotRelease.Timing?, finish: TeamShotPlanner.Finish) {
+        if ended { return }
+        shotCard.visibility = AView.GONE
+        showReleaseResult(percent: percent, timing: timing, finish: finish)
+    }
+
+    func onShotFeedbackCleared() {
+        handler.removeCallbacks(hideReleaseCard)
+        if releaseCard != nil { releaseCard.animate().cancel(); releaseCard.visibility = AView.GONE }
+        if shotCard != nil { shotCard.visibility = AView.GONE }
     }
 
     func onDeadBall(defaultNextTeam: TripleShotTeamCourtView.Team) {
         showBreakTools(persistent: questionsEnabled)
         if !ended {
             pendingDeadBallTeam = defaultNextTeam
+            // After a basket the question waits until the net has finished moving, so it never hides the
+            // ball going through (owner, 2026-12-03); the scored ball and the score message keep playing.
             handler.postDelayed({ [weak self] in
                 guard let self = self else { return }
                 guard let next = self.pendingDeadBallTeam else { return }
                 self.pendingDeadBallTeam = nil
                 self.beginPossessionFlow(defaultTeam: next, restartFromOwnBaseline: self.pendingBaselineRestart)
-            }, 720)
+            }, max(Int64(720), court.netSettleRemainingMs()))
         }
     }
 

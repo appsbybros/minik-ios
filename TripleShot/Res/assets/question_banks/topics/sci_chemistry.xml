@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="he">
+  <question id="sci_chemistry_001" level="1">
+    <prompt lang="he">איזה מצב צבירה מקבל את צורת הכלי אבל שומר על נפח קבוע?</prompt>
+    <answer correct="false">מוצק</answer>
+    <answer correct="true">נוזל</answer>
+    <answer correct="false">גז</answer>
+    <answer correct="false">פלזמה</answer>
+    <explanation lang="he">החלקיקים בנוזל קרובים זה לזה אבל יכולים לזוז, ולכן הנוזל זורם ומקבל את צורת הכלי בלי לשנות נפח.</explanation>
+  </question>
+  <question id="sci_chemistry_002" level="1">
+    <prompt lang="he">באיזה מצב צבירה החלקיקים רחוקים זה מזה יותר מכול?</prompt>
+    <answer correct="false">מוצק</answer>
+    <answer correct="false">נוזל</answer>
+    <answer correct="true">גז</answer>
+    <answer correct="false">המרחק זהה בכל המצבים</answer>
+    <explanation lang="he">בגז החלקיקים נעים בחופשיות ורחוקים מאוד זה מזה, ולכן גז ממלא כל כלי ואפשר לדחוס אותו.</explanation>
+  </question>
+  <question id="sci_chemistry_003" level="1">
+    <prompt lang="he">איך נקרא המעבר ממוצק לנוזל?</prompt>
+    <answer correct="true">התכה</answer>
+    <answer correct="false">קפיאה</answer>
+    <answer correct="false">עיבוי</answer>
+    <answer correct="false">אידוי</answer>
+    <explanation lang="he">בהתכה החלקיקים מקבלים מספיק אנרגיה כדי לעזוב את המקומות הקבועים שלהם, כמו קרח שהופך למים.</explanation>
+  </question>
+  <question id="sci_chemistry_004" level="1">
+    <prompt lang="he">אחרי מקלחת חמה נוצרות טיפות מים על מראה קרה. איך נקרא התהליך?</prompt>
+    <answer correct="true">עיבוי</answer>
+    <answer correct="false">התכה</answer>
+    <answer correct="false">המראה</answer>
+    <answer correct="false">רתיחה</answer>
+    <explanation lang="he">אדי מים חמים פוגשים את המראה הקרה, מתקררים וחוזרים להיות נוזל. המעבר מגז לנוזל נקרא עיבוי.</explanation>
+  </question>
+  <question id="sci_chemistry_005" level="1">
+    <prompt lang="he">באיזו טמפרטורה קופאים מים טהורים בלחץ אוויר רגיל?</prompt>
+    <answer correct="false">10 °C</answer>
+    <answer correct="false">32 °C</answer>
+    <answer correct="false">100 °C</answer>
+    <answer correct="true">0 °C</answer>
+    <explanation lang="he">מים טהורים קופאים ב-0 °C בלחץ של אטמוספרה אחת. 32 היא נקודת הקפיאה שלהם בסולם פרנהייט.</explanation>
+  </question>
+  <question id="sci_chemistry_006" level="1">
+    <prompt lang="he">מהי הנוסחה הכימית של מים?</prompt>
+    <answer correct="false">HO2</answer>
+    <answer correct="false">H2O2</answer>
+    <answer correct="true">H2O</answer>
+    <answer correct="false">OH</answer>
+    <explanation lang="he">מולקולת מים בנויה משני אטומי מימן ואטום חמצן אחד. H2O2 היא מי חמצן, תרכובת אחרת.</explanation>
+  </question>
+  <question id="sci_chemistry_007" level="1">
+    <prompt lang="he">מה שמה של התרכובת CO2?</prompt>
+    <answer correct="true">פחמן דו-חמצני</answer>
+    <answer correct="false">פחמן חד-חמצני</answer>
+    <answer correct="false">סידן חמצני</answer>
+    <answer correct="false">קובלט דו-חמצני</answer>
+    <explanation lang="he">C הוא פחמן, ו-O2 פירושו שני אטומי חמצן, ולכן זה פחמן דו-חמצני. פחמן חד-חמצני הוא CO.</explanation>
+  </question>
+  <question id="sci_chemistry_008" level="1">
+    <prompt lang="he">לאיזה יסוד יש הסמל הכימי Na?</prompt>
+    <answer correct="false">חנקן</answer>
+    <answer correct="false">ניקל</answer>
+    <answer correct="false">ניאון</answer>
+    <answer correct="true">נתרן</answer>
+    <explanation lang="he">הסמל Na בא מהשם הלטיני natrium. לחנקן הסמל N, לניקל Ni ולניאון Ne.</explanation>
+  </question>
+  <question id="sci_chemistry_009" level="1">
+    <prompt lang="he">לאיזה יסוד יש הסמל הכימי Fe?</prompt>
+    <answer correct="false">פלואור</answer>
+    <answer correct="false">עופרת</answer>
+    <answer correct="true">ברזל</answer>
+    <answer correct="false">פרנציום</answer>
+    <explanation lang="he">Fe בא מהמילה הלטינית ferrum, ברזל. לפלואור הסמל F ולעופרת Pb.</explanation>
+  </question>
+  <question id="sci_chemistry_010" level="1">
+    <prompt lang="he">לאיזה יסוד יש הסמל הכימי Au?</prompt>
+    <answer correct="false">כסף</answer>
+    <answer correct="false">אלומיניום</answer>
+    <answer correct="true">זהב</answer>
+    <answer correct="false">ארגון</answer>
+    <explanation lang="he">Au בא מהמילה הלטינית aurum, זהב. לכסף הסמל Ag ולאלומיניום Al.</explanation>
+  </question>
+  <question id="sci_chemistry_011" level="1">
+    <prompt lang="he">איזה יסוד הוא הקל ביותר מכל היסודות?</prompt>
+    <answer correct="false">הליום</answer>
+    <answer correct="false">חמצן</answer>
+    <answer correct="false">פחמן</answer>
+    <answer correct="true">מימן</answer>
+    <explanation lang="he">למימן מספר אטומי 1: באטום שלו יש פרוטון אחד בלבד, ולכן הוא היסוד הקל ביותר.</explanation>
+  </question>
+  <question id="sci_chemistry_012" level="1">
+    <prompt lang="he">לאיזה חלקיק באטום אין מטען חשמלי?</prompt>
+    <answer correct="false">פרוטון</answer>
+    <answer correct="false">אלקטרון</answer>
+    <answer correct="true">נייטרון</answer>
+    <answer correct="false">גרעין</answer>
+    <explanation lang="he">לפרוטון מטען חיובי ולאלקטרון מטען שלילי. הנייטרון ניטרלי, כפי שמרמז שמו.</explanation>
+  </question>
+  <question id="sci_chemistry_013" level="1">
+    <prompt lang="he">אילו חלקיקים נמצאים בגרעין של אטום?</prompt>
+    <answer correct="false">אלקטרונים בלבד</answer>
+    <answer correct="true">פרוטונים ונייטרונים</answer>
+    <answer correct="false">אלקטרונים ופרוטונים</answer>
+    <answer correct="false">נייטרונים ואלקטרונים</answer>
+    <explanation lang="he">הגרעין הקטן שבמרכז האטום בנוי מפרוטונים ונייטרונים, והאלקטרונים נמצאים סביבו.</explanation>
+  </question>
+  <question id="sci_chemistry_014" level="1">
+    <prompt lang="he">מה מציין המספר האטומי של יסוד?</prompt>
+    <answer correct="false">את מספר הנייטרונים</answer>
+    <answer correct="false">את המסה שלו בגרמים</answer>
+    <answer correct="true">את מספר הפרוטונים</answer>
+    <answer correct="false">את מספר המולקולות</answer>
+    <explanation lang="he">המספר האטומי הוא מספר הפרוטונים בגרעין, והוא קובע איזה יסוד זה. לכל אטום פחמן יש 6 פרוטונים.</explanation>
+  </question>
+  <question id="sci_chemistry_015" level="1">
+    <prompt lang="he">איזה מהבאים הוא תערובת?</prompt>
+    <answer correct="true">מי מלח</answer>
+    <answer correct="false">מים טהורים</answer>
+    <answer correct="false">גז חמצן</answer>
+    <answer correct="false">מלח בישול</answer>
+    <explanation lang="he">במי מלח יש שני חומרים, מים ומלח, שמעורבבים בלי ליצור חומר חדש.</explanation>
+  </question>
+  <question id="sci_chemistry_016" level="1">
+    <prompt lang="he">איזה מהבאים הוא יסוד כימי?</prompt>
+    <answer correct="false">מים</answer>
+    <answer correct="true">נחושת</answer>
+    <answer correct="false">מלח</answer>
+    <answer correct="false">סוכר</answer>
+    <explanation lang="he">נחושת בנויה מסוג אחד בלבד של אטומים. מים, מלח וסוכר הם תרכובות של כמה יסודות.</explanation>
+  </question>
+  <question id="sci_chemistry_017" level="1">
+    <prompt lang="he">איזה מהבאים הוא תרכובת?</prompt>
+    <answer correct="true">מים</answer>
+    <answer correct="false">חמצן</answer>
+    <answer correct="false">ברזל</answer>
+    <answer correct="false">אוויר</answer>
+    <explanation lang="he">מים הם תרכובת: מימן וחמצן קשורים בהם כימית ביחס קבוע. אוויר הוא תערובת של גזים.</explanation>
+  </question>
+  <question id="sci_chemistry_018" level="1">
+    <prompt lang="he">מהי הדרך הפשוטה ביותר להפריד חול ממים?</prompt>
+    <answer correct="false">מגנט</answer>
+    <answer correct="false">זיקוק</answer>
+    <answer correct="true">סינון</answer>
+    <answer correct="false">כרומטוגרפיה</answer>
+    <explanation lang="he">החול לא מתמוסס במים, ולכן נייר סינון עוצר את גרגרי החול ומעביר את המים.</explanation>
+  </question>
+  <question id="sci_chemistry_019" level="1">
+    <prompt lang="he">איך אפשר לקבל בחזרה את המלח ממי מלח?</prompt>
+    <answer correct="false">בסינון דרך נייר</answer>
+    <answer correct="true">באידוי המים</answer>
+    <answer correct="false">בהקפאת התמיסה</answer>
+    <answer correct="false">בניעור חזק</answer>
+    <explanation lang="he">המלח מומס ולכן עובר דרך מסנן. כשהמים מתאדים, המלח נשאר בכלי כגבישים.</explanation>
+  </question>
+  <question id="sci_chemistry_020" level="1">
+    <prompt lang="he">איזה נוזל ביתי הוא חומצה?</prompt>
+    <answer correct="false">מי סבון</answer>
+    <answer correct="false">נוזל לפתיחת סתימות</answer>
+    <answer correct="false">מים מזוקקים</answer>
+    <answer correct="true">חומץ</answer>
+    <explanation lang="he">בחומץ יש חומצה אצטית, שנותנת לו טעם חמוץ. מי סבון ונוזל לפתיחת סתימות הם בסיסיים.</explanation>
+  </question>
+  <question id="sci_chemistry_021" level="1">
+    <prompt lang="he">כשמערבבים סודה לשתייה עם חומץ נוצרות בועות. איזה גז יש בהן?</prompt>
+    <answer correct="true">פחמן דו-חמצני</answer>
+    <answer correct="false">חמצן</answer>
+    <answer correct="false">מימן</answer>
+    <answer correct="false">חנקן</answer>
+    <explanation lang="he">סודה לשתייה מגיבה עם החומצה שבחומץ ומשחררת פחמן דו-חמצני, הגז שיוצר את הבועות.</explanation>
+  </question>
+  <question id="sci_chemistry_022" level="1">
+    <prompt lang="he">איזו מתכת מעלה חלודה כשהיא נשארת באוויר לח?</prompt>
+    <answer correct="true">ברזל</answer>
+    <answer correct="false">זהב</answer>
+    <answer correct="false">פלטינה</answer>
+    <answer correct="false">כסף</answer>
+    <explanation lang="he">חלודה היא תחמוצת ברזל שנוצרת כשברזל מגיב עם חמצן ומים. זהב ופלטינה כמעט לא מגיבים.</explanation>
+  </question>
+  <question id="sci_chemistry_023" level="1">
+    <prompt lang="he">לאיזו קבוצת יסודות שייכים הליום, ניאון וארגון?</prompt>
+    <answer correct="false">הלוגנים</answer>
+    <answer correct="false">מתכות אלקליות</answer>
+    <answer correct="false">מתכות למחצה</answer>
+    <answer correct="true">גזים אצילים</answer>
+    <explanation lang="he">הגזים האצילים נמצאים בטור האחרון של הטבלה המחזורית וכמעט אינם מגיבים עם חומרים אחרים.</explanation>
+  </question>
+  <question id="sci_chemistry_024" level="1">
+    <prompt lang="he">יהלום וגרפיט בנויים שניהם מאיזה יסוד?</prompt>
+    <answer correct="false">צורן</answer>
+    <answer correct="true">פחמן</answer>
+    <answer correct="false">גופרית</answer>
+    <answer correct="false">בורון</answer>
+    <explanation lang="he">יהלום וגרפיט הם שתי צורות של פחמן טהור. ההבדל ביניהם הוא רק בסידור האטומים.</explanation>
+  </question>
+  <question id="sci_chemistry_025" level="1">
+    <prompt lang="he">איזו מתכת נוזלית בטמפרטורת החדר?</prompt>
+    <answer correct="true">כספית</answer>
+    <answer correct="false">ברזל</answer>
+    <answer correct="false">נחושת</answer>
+    <answer correct="false">אלומיניום</answer>
+    <explanation lang="he">כספית היא המתכת הנפוצה היחידה שנוזלית בטמפרטורת החדר. נקודת ההתכה שלה היא בערך מינוס 39 °C.</explanation>
+  </question>
+  <question id="sci_chemistry_026" level="1">
+    <prompt lang="he">מהי מולקולה?</prompt>
+    <answer correct="false">מרכז האטום</answer>
+    <answer correct="false">אטום שאיבד אלקטרון</answer>
+    <answer correct="true">שני אטומים או יותר הקשורים יחד</answer>
+    <answer correct="false">תערובת של שני נוזלים שונים זה מזה</answer>
+    <explanation lang="he">מולקולה היא קבוצה של אטומים הקשורים בקשרים כימיים, כמו שני אטומי מימן ואטום חמצן במולקולת מים.</explanation>
+  </question>
+  <question id="sci_chemistry_027" level="1">
+    <prompt lang="he">מה מגן על העיניים בעבודה עם חומרים כימיים במעבדה?</prompt>
+    <answer correct="true">משקפי מגן</answer>
+    <answer correct="false">משקפי שמש</answer>
+    <answer correct="false">משקפי קריאה</answer>
+    <answer correct="false">מסכת נייר</answer>
+    <explanation lang="he">משקפי מגן סוגרים את העיניים גם מהצדדים ועוצרים התזות של נוזלים. משקפיים רגילים לא מגינים מהצד.</explanation>
+  </question>
+  <question id="sci_chemistry_028" level="1">
+    <prompt lang="he">איזה מהבאים הוא שינוי כימי?</prompt>
+    <answer correct="false">התכת חמאה</answer>
+    <answer correct="true">שריפת נייר</answer>
+    <answer correct="false">קריעת נייר</answer>
+    <answer correct="false">המסת סוכר במים</answer>
+    <explanation lang="he">בשריפה הנייר מגיב עם חמצן ונוצרים חומרים חדשים כמו פחמן דו-חמצני ואפר. השאר הם שינויים פיזיקליים.</explanation>
+  </question>
+  <question id="sci_chemistry_029" level="1">
+    <prompt lang="he">מה השם הכימי של מלח בישול?</prompt>
+    <answer correct="false">סידן פחמתי</answer>
+    <answer correct="false">אשלגן יודי</answer>
+    <answer correct="true">נתרן כלורי</answer>
+    <answer correct="false">נתרן חנקתי</answer>
+    <explanation lang="he">מלח בישול הוא נתרן כלורי, NaCl: יוני נתרן ויוני כלור המסודרים בגביש.</explanation>
+  </question>
+  <question id="sci_chemistry_030" level="1">
+    <prompt lang="he">איזה גז גורם לבלונים של מסיבות לרחף באוויר?</prompt>
+    <answer correct="true">הליום</answer>
+    <answer correct="false">חמצן</answer>
+    <answer correct="false">פחמן דו-חמצני</answer>
+    <answer correct="false">כלור</answer>
+    <explanation lang="he">הליום קל בהרבה מאוויר ואינו נדלק, ולכן ממלאים בו בלונים.</explanation>
+  </question>
+  <question id="sci_chemistry_031" level="1">
+    <prompt lang="he">מהו החלקיק הקטן ביותר של יסוד שעדיין נחשב לאותו יסוד?</prompt>
+    <answer correct="false">מולקולה</answer>
+    <answer correct="false">גביש</answer>
+    <answer correct="true">אטום</answer>
+    <answer correct="false">גרגר</answer>
+    <explanation lang="he">כל יסוד בנוי מסוג אחד של אטומים. אטום זהב יחיד הוא עדיין זהב, אבל הפרוטונים שבו לבדם אינם זהב.</explanation>
+  </question>
+  <question id="sci_chemistry_032" level="1">
+    <prompt lang="he">ה-pH של תמיסה הוא 3. איזו תמיסה זו?</prompt>
+    <answer correct="true">חומצית</answer>
+    <answer correct="false">ניטרלית</answer>
+    <answer correct="false">בסיסית</answer>
+    <answer correct="false">אי אפשר לדעת לפי pH</answer>
+    <explanation lang="he">pH נמוך מ-7 מציין תמיסה חומצית. ככל שה-pH נמוך יותר, התמיסה חומצית יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_033" level="1">
+    <prompt lang="he">איזו תכונה אופיינית למתכות?</prompt>
+    <answer correct="false">הן נשברות בקלות כמו זכוכית</answer>
+    <answer correct="false">הן חוסמות חום וחשמל</answer>
+    <answer correct="true">הן מוליכות חשמל היטב</answer>
+    <answer correct="false">רובן גזים בטמפרטורת החדר</answer>
+    <explanation lang="he">במתכות יש אלקטרונים שנעים בחופשיות בין האטומים, ולכן הן מוליכות היטב חשמל וחום.</explanation>
+  </question>
+  <question id="sci_chemistry_034" level="1">
+    <prompt lang="he">מי פרסם ב-1869 טבלה מחזורית מוקדמת ומפורסמת?</prompt>
+    <answer correct="false">מארי קירי</answer>
+    <answer correct="true">דמיטרי מנדלייב</answer>
+    <answer correct="false">אנטואן לבואזיה</answer>
+    <answer correct="false">ג'ון דלטון</answer>
+    <explanation lang="he">מנדלייב סידר את היסודות לפי מסה ותכונות, והשאיר מקומות ריקים ליסודות שעוד לא התגלו.</explanation>
+  </question>
+  <question id="sci_chemistry_035" level="1">
+    <prompt lang="he">איזה גז מהאוויר דרוש לאש כדי להמשיך לבעור?</prompt>
+    <answer correct="true">חמצן</answer>
+    <answer correct="false">חנקן</answer>
+    <answer correct="false">ארגון</answer>
+    <answer correct="false">הליום</answer>
+    <explanation lang="he">בעירה היא תגובה מהירה עם חמצן. כשמכסים להבה ומונעים ממנה חמצן, היא כבה.</explanation>
+  </question>
+  <question id="sci_chemistry_036" level="1">
+    <prompt lang="he">מה נוצר כשסוכר מתמוסס לגמרי במים?</prompt>
+    <answer correct="false">יסוד חדש</answer>
+    <answer correct="false">תרכובת טהורה</answer>
+    <answer correct="false">סגסוגת מתכתית</answer>
+    <answer correct="true">תמיסה</answer>
+    <explanation lang="he">תמיסה היא תערובת אחידה: מולקולות הסוכר מתפזרות בין מולקולות המים ואינן נראות עוד.</explanation>
+  </question>
+  <question id="sci_chemistry_037" level="1">
+    <prompt lang="he">כמה אטומים יש במולקולה אחת של H2O?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="he">שני אטומי מימן (H2) ואטום חמצן אחד (O), כלומר שלושה אטומים בסך הכול.</explanation>
+  </question>
+  <question id="sci_chemistry_038" level="1">
+    <prompt lang="he">איזה מהיסודות האלה הוא מתכת?</prompt>
+    <answer correct="false">גופרית</answer>
+    <answer correct="true">אלומיניום</answer>
+    <answer correct="false">זרחן</answer>
+    <answer correct="false">פחמן</answer>
+    <explanation lang="he">אלומיניום הוא מתכת: מבריק, מוליך חשמל וקל לעיצוב. גופרית, זרחן ופחמן הם אל-מתכות.</explanation>
+  </question>
+  <question id="sci_chemistry_039" level="1">
+    <prompt lang="he">מה קורה בדרך כלל לאוויר בבלון כשמחממים אותו?</prompt>
+    <answer correct="true">הוא מתפשט</answer>
+    <answer correct="false">הוא מתכווץ</answer>
+    <answer correct="false">הוא הופך לנוזל</answer>
+    <answer correct="false">המסה שלו קטנה</answer>
+    <explanation lang="he">בחימום החלקיקים נעים מהר יותר ודוחפים חזק יותר את דופן הבלון, ולכן הגז תופס נפח גדול יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_040" level="1">
+    <prompt lang="he">איך נקראים החומרים שמהם מתחילה תגובה כימית?</prompt>
+    <answer correct="false">תוצרים</answer>
+    <answer correct="false">זרזים</answer>
+    <answer correct="false">ממסים</answer>
+    <answer correct="true">מגיבים</answer>
+    <explanation lang="he">במשוואה כימית המגיבים כתובים משמאל לחץ והתוצרים מימינו. בתגובה האטומים שלהם מתארגנים מחדש.</explanation>
+  </question>
+  <question id="sci_chemistry_041" level="2">
+    <prompt lang="he">קרח יבש הופך ישירות ממוצק לגז. איך נקרא התהליך?</prompt>
+    <answer correct="false">אידוי</answer>
+    <answer correct="false">עיבוי</answer>
+    <answer correct="true">המראה</answer>
+    <answer correct="false">התכה</answer>
+    <explanation lang="he">המראה היא מעבר ישיר ממוצק לגז בלי שלב נוזלי. קרח יבש הוא פחמן דו-חמצני מוצק.</explanation>
+  </question>
+  <question id="sci_chemistry_042" level="2">
+    <prompt lang="he">מהו הסמל הכימי של אשלגן?</prompt>
+    <answer correct="false">P</answer>
+    <answer correct="true">K</answer>
+    <answer correct="false">Po</answer>
+    <answer correct="false">Pt</answer>
+    <explanation lang="he">K בא מהשם הלטיני kalium. P הוא זרחן, Po הוא פולוניום ו-Pt היא פלטינה.</explanation>
+  </question>
+  <question id="sci_chemistry_043" level="2">
+    <prompt lang="he">לאיזה יסוד יש הסמל Pb?</prompt>
+    <answer correct="false">פלטינה</answer>
+    <answer correct="true">עופרת</answer>
+    <answer correct="false">פלדיום</answer>
+    <answer correct="false">זרחן</answer>
+    <explanation lang="he">Pb בא מהמילה הלטינית plumbum, עופרת. ממנה באה גם המילה האנגלית plumber, כי פעם צינורות היו עשויים עופרת.</explanation>
+  </question>
+  <question id="sci_chemistry_044" level="2">
+    <prompt lang="he">מהו מספר המסה של אטום?</prompt>
+    <answer correct="false">מספר האלקטרונים בו</answer>
+    <answer correct="false">פרוטונים פחות נייטרונים</answer>
+    <answer correct="true">פרוטונים ועוד נייטרונים</answer>
+    <answer correct="false">מספר הפרוטונים בו</answer>
+    <explanation lang="he">מספר המסה סופר את כל החלקיקים בגרעין. לפחמן-12 יש 6 פרוטונים ו-6 נייטרונים.</explanation>
+  </question>
+  <question id="sci_chemistry_045" level="2">
+    <prompt lang="he">במה שונים זה מזה שני איזוטופים של אותו יסוד?</prompt>
+    <answer correct="false">במספר הפרוטונים</answer>
+    <answer correct="true">במספר הנייטרונים</answer>
+    <answer correct="false">בסמל הכימי</answer>
+    <answer correct="false">במספר האטומי</answer>
+    <explanation lang="he">לאיזוטופים אותו מספר פרוטונים ולכן הם אותו יסוד, אבל מספר הנייטרונים ומספר המסה שלהם שונים.</explanation>
+  </question>
+  <question id="sci_chemistry_046" level="2">
+    <prompt lang="he">באטום ניטרלי, מספר האלקטרונים שווה למספר של מה?</prompt>
+    <answer correct="true">פרוטונים</answer>
+    <answer correct="false">נייטרונים</answer>
+    <answer correct="false">חלקיקי הגרעין</answer>
+    <answer correct="false">איזוטופים</answer>
+    <explanation lang="he">המטען השלילי של האלקטרונים מאזן בדיוק את המטען החיובי של הפרוטונים, ולכן לאטום אין מטען.</explanation>
+  </question>
+  <question id="sci_chemistry_047" level="2">
+    <prompt lang="he">לאיזו משפחה שייכים ליתיום, נתרן ואשלגן?</prompt>
+    <answer correct="false">הלוגנים</answer>
+    <answer correct="false">גזים אצילים</answer>
+    <answer correct="true">מתכות אלקליות</answer>
+    <answer correct="false">מתכות מעבר</answer>
+    <explanation lang="he">המתכות האלקליות שבטור הראשון רכות ופעילות מאוד. הן מגיבות עם מים ויוצרות תמיסה בסיסית.</explanation>
+  </question>
+  <question id="sci_chemistry_048" level="2">
+    <prompt lang="he">איך נקראים פלואור, כלור, ברום ויוד?</prompt>
+    <answer correct="false">גזים אצילים</answer>
+    <answer correct="true">הלוגנים</answer>
+    <answer correct="false">מתכות אלקליות עפרוריות</answer>
+    <answer correct="false">מתכות למחצה</answer>
+    <explanation lang="he">ההלוגנים נמצאים בטור 17. יש להם שבעה אלקטרוני ערכיות, והם אל-מתכות פעילות מאוד.</explanation>
+  </question>
+  <question id="sci_chemistry_049" level="2">
+    <prompt lang="he">איך נקראות השורות האופקיות בטבלה המחזורית?</prompt>
+    <answer correct="true">מחזורים</answer>
+    <answer correct="false">טורים</answer>
+    <answer correct="false">משפחות</answer>
+    <answer correct="false">גושים</answer>
+    <explanation lang="he">השורות נקראות מחזורים. מספר המחזור של יסוד הוא מספר רמות האנרגיה שבהן יש לאטומים שלו אלקטרונים.</explanation>
+  </question>
+  <question id="sci_chemistry_050" level="2">
+    <prompt lang="he">למה יסודות באותו טור מגיבים בדרכים דומות?</prompt>
+    <answer correct="false">אותה מסה אטומית</answer>
+    <answer correct="false">אותו מספר של רמות אנרגיה מאוכלסות</answer>
+    <answer correct="false">אותה נקודת התכה</answer>
+    <answer correct="true">אותו מספר של אלקטרוני ערכיות</answer>
+    <explanation lang="he">התכונות הכימיות נקבעות בעיקר לפי אלקטרוני הערכיות, וליסודות באותו טור יש אותו מספר אלקטרונים כאלה.</explanation>
+  </question>
+  <question id="sci_chemistry_051" level="2">
+    <prompt lang="he">מהו יון?</prompt>
+    <answer correct="false">אטום בלי נייטרונים</answer>
+    <answer correct="true">אטום שקיבל או מסר אלקטרונים</answer>
+    <answer correct="false">מולקולה של שני אטומים זהים</answer>
+    <answer correct="false">חלקיק שקיים רק במתכות</answer>
+    <explanation lang="he">כשאטום מוסר אלקטרונים הוא הופך ליון חיובי, וכשהוא מקבל אלקטרונים הוא הופך ליון שלילי.</explanation>
+  </question>
+  <question id="sci_chemistry_052" level="2">
+    <prompt lang="he">מה מחזיק שני אטומים יחד בקשר קוולנטי?</prompt>
+    <answer correct="false">משיכה בין יונים מנוגדים</answer>
+    <answer correct="false">ים של אלקטרונים חופשיים</answer>
+    <answer correct="false">כוח מגנטי</answer>
+    <answer correct="true">זוג אלקטרונים משותף</answer>
+    <explanation lang="he">בקשר קוולנטי שני אטומים, בדרך כלל של אל-מתכות, חולקים זוג אלקטרונים ששני הגרעינים נמשכים אליו.</explanation>
+  </question>
+  <question id="sci_chemistry_053" level="2">
+    <prompt lang="he">איך נוצר קשר יוני בין מתכת לאל-מתכת?</prompt>
+    <answer correct="true">המתכת מוסרת אלקטרונים לאל-מתכת</answer>
+    <answer correct="false">שני האטומים חולקים אלקטרונים בשווה</answer>
+    <answer correct="false">האל-מתכת מוסרת פרוטונים למתכת</answer>
+    <answer correct="false">שני האטומים מאבדים נייטרונים</answer>
+    <explanation lang="he">המתכת מוסרת אלקטרונים ונעשית יון חיובי, האל-מתכת מקבלת אותם ונעשית יון שלילי, והיונים נמשכים זה לזה.</explanation>
+  </question>
+  <question id="sci_chemistry_054" level="2">
+    <prompt lang="he">באיזו שיטה מפרידים את הצבענים השונים שבדיו?</prompt>
+    <answer correct="false">סינון</answer>
+    <answer correct="true">כרומטוגרפיה</answer>
+    <answer correct="false">זיקוק</answer>
+    <answer correct="false">שיקוע</answer>
+    <explanation lang="he">בכרומטוגרפיה כל צבען נע עם הממס לאורך הנייר במהירות אחרת, ולכן הצבעים נפרדים לפסים.</explanation>
+  </question>
+  <question id="sci_chemistry_055" level="2">
+    <prompt lang="he">איזו שיטת הפרדה מבוססת על הבדלים בנקודות הרתיחה?</prompt>
+    <answer correct="false">סינון</answer>
+    <answer correct="false">כרומטוגרפיה</answer>
+    <answer correct="false">ניפוי</answer>
+    <answer correct="true">זיקוק</answer>
+    <explanation lang="he">בזיקוק מחממים את התערובת, הרכיב שרותח ראשון מתאדה, והאדים שלו מתקררים ומתעבים בכלי אחר.</explanation>
+  </question>
+  <question id="sci_chemistry_056" level="2">
+    <prompt lang="he">איזה מוצר ביתי הוא בסיסי?</prompt>
+    <answer correct="true">אקונומיקה</answer>
+    <answer correct="false">מיץ לימון</answer>
+    <answer correct="false">חומץ</answer>
+    <answer correct="false">קולה</answer>
+    <explanation lang="he">לאקונומיקה pH מעל 11, ולכן היא בסיסית. מיץ לימון, חומץ וקולה הם חומציים.</explanation>
+  </question>
+  <question id="sci_chemistry_057" level="2">
+    <prompt lang="he">חומצה מגיבה עם בסיס. מהם התוצרים הרגילים?</prompt>
+    <answer correct="false">מימן וחמצן</answer>
+    <answer correct="false">מתכת וגז</answer>
+    <answer correct="true">מלח ומים</answer>
+    <answer correct="false">פחמן דו-חמצני בלבד</answer>
+    <explanation lang="he">בתגובת סתירה יוני המימן של החומצה ויוני ההידרוקסיד של הבסיס יוצרים מים, ונשאר מלח.</explanation>
+  </question>
+  <question id="sci_chemistry_058" level="2">
+    <prompt lang="he">מה קורה לנייר לקמוס כחול בחומצה?</prompt>
+    <answer correct="false">נשאר כחול</answer>
+    <answer correct="false">הופך לירוק</answer>
+    <answer correct="false">הופך לשקוף</answer>
+    <answer correct="true">הופך לאדום</answer>
+    <explanation lang="he">לקמוס הוא אינדיקטור שצבעו אדום בחומצה וכחול בבסיס, ולכן נייר כחול שהאדים מעיד על חומצה.</explanation>
+  </question>
+  <question id="sci_chemistry_059" level="2">
+    <prompt lang="he">שקית קירור מיידית מתקררת כשמפעילים אותה. איזה סוג תהליך זה?</prompt>
+    <answer correct="false">אקסותרמי</answer>
+    <answer correct="false">בעירה</answer>
+    <answer correct="true">אנדותרמי</answer>
+    <answer correct="false">רדיואקטיבי</answer>
+    <explanation lang="he">תהליך אנדותרמי סופג חום מהסביבה, ולכן השקית והעור שנוגע בה מתקררים.</explanation>
+  </question>
+  <question id="sci_chemistry_060" level="2">
+    <prompt lang="he">מתאן נשרף בשלמות בחמצן. מהם התוצרים?</prompt>
+    <answer correct="true">פחמן דו-חמצני ומים</answer>
+    <answer correct="false">פחמן ומימן</answer>
+    <answer correct="false">חמצן ומימן</answer>
+    <answer correct="false">מתנול ומים</answer>
+    <explanation lang="he">בבעירה מלאה של פחמימן, הפחמן הופך לפחמן דו-חמצני והמימן הופך למים.</explanation>
+  </question>
+  <question id="sci_chemistry_061" level="2">
+    <prompt lang="he">מה עושה זרז בתגובה כימית?</prompt>
+    <answer correct="false">הוא מתכלה כדלק</answer>
+    <answer correct="false">הוא עוצר את התגובה</answer>
+    <answer correct="false">הוא משנה את התוצרים</answer>
+    <answer correct="true">הוא מאיץ אותה ואינו מתכלה</answer>
+    <explanation lang="he">זרז מאיץ את התגובה ובסופה נשאר ללא שינוי, ולכן כמות קטנה ממנו יכולה לשמש שוב ושוב.</explanation>
+  </question>
+  <question id="sci_chemistry_062" level="2">
+    <prompt lang="he">למה מזון מתקלקל לאט יותר במקרר?</prompt>
+    <answer correct="false">באוויר קר אין חמצן בכלל</answer>
+    <answer correct="false">החושך שבפנים עוצר כל ריקבון</answer>
+    <answer correct="false">הקור הורג את כל החיידקים</answer>
+    <answer correct="true">טמפרטורה נמוכה מאטה תגובות</answer>
+    <explanation lang="he">בטמפרטורה נמוכה החלקיקים נעים לאט יותר ומתנגשים פחות, ולכן התגובות שמקלקלות את המזון איטיות יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_063" level="2">
+    <prompt lang="he">איזה גז הוא הרכיב העיקרי של גז טבעי?</prompt>
+    <answer correct="false">פרופאן</answer>
+    <answer correct="false">בוטאן</answer>
+    <answer correct="true">מתאן</answer>
+    <answer correct="false">מימן</answer>
+    <explanation lang="he">גז טבעי הוא בעיקר מתאן, CH4, הפחמימן הפשוט ביותר. גז הבישול שבבלונים הוא בעיקר פרופאן ובוטאן.</explanation>
+  </question>
+  <question id="sci_chemistry_064" level="2">
+    <prompt lang="he">כימיה אורגנית עוסקת בעיקר בתרכובות של איזה יסוד?</prompt>
+    <answer correct="false">חמצן</answer>
+    <answer correct="true">פחמן</answer>
+    <answer correct="false">חנקן</answer>
+    <answer correct="false">צורן</answer>
+    <explanation lang="he">פחמן יוצר ארבעה קשרים ושרשראות ארוכות, ולכן יש מיליוני תרכובות פחמן, כולל רוב המולקולות שבגוף.</explanation>
+  </question>
+  <question id="sci_chemistry_065" level="2">
+    <prompt lang="he">מהו פולימר?</prompt>
+    <answer correct="true">שרשרת ארוכה של יחידות חוזרות</answer>
+    <answer correct="false">אטום יחיד וכבד מאוד</answer>
+    <answer correct="false">תערובת של שתי מתכות</answer>
+    <answer correct="false">גז של מולקולות קטנות</answer>
+    <explanation lang="he">פולימר בנוי מאלפי מונומרים שקשורים זה לזה בשרשרת. פלסטיק, ניילון וחלבונים הם פולימרים.</explanation>
+  </question>
+  <question id="sci_chemistry_066" level="2">
+    <prompt lang="he">אילו שני דברים חייבים להיות כדי שברזל יחליד?</prompt>
+    <answer correct="false">מלח ואור שמש</answer>
+    <answer correct="true">חמצן ומים</answer>
+    <answer correct="false">חום וחנקן</answer>
+    <answer correct="false">פחמן ואור</answer>
+    <explanation lang="he">החלדה היא תגובה של ברזל עם חמצן ומים. מלח רק מאיץ אותה, ולכן מכוניות ליד הים מחלידות מהר יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_067" level="2">
+    <prompt lang="he">מספר אבוגדרו שווה למספר החלקיקים במה?</prompt>
+    <answer correct="false">גרם אחד של חומר</answer>
+    <answer correct="false">ליטר אחד של חומר</answer>
+    <answer correct="false">קילוגרם אחד של חומר</answer>
+    <answer correct="true">מול אחד של חומר</answer>
+    <explanation lang="he">מול הוא כמות של כ-6.02 כפול 10 בחזקת 23 חלקיקים. זה מספר אבוגדרו, והוא זהה לכל חומר.</explanation>
+  </question>
+  <question id="sci_chemistry_068" level="2">
+    <prompt lang="he">מהי המסה המולרית של מים, H2O? (H = 1, O = 16)</prompt>
+    <answer correct="false">16 g/mol</answer>
+    <answer correct="true">18 g/mol</answer>
+    <answer correct="false">17 g/mol</answer>
+    <answer correct="false">34 g/mol</answer>
+    <explanation lang="he">שני אטומי מימן ואטום חמצן אחד: 1 + 1 + 16 = 18 גרם למול.</explanation>
+  </question>
+  <question id="sci_chemistry_069" level="2">
+    <prompt lang="he">מאזנים את המשוואה _H2 + O2 → 2H2O. איזה מספר בא במקום הקו?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="he">בתוצרים, 2H2O, יש 4 אטומי מימן, ולכן במגיבים צריך 2 מולקולות H2.</explanation>
+  </question>
+  <question id="sci_chemistry_070" level="2">
+    <prompt lang="he">אילו שני יסודות גילו מארי ופייר קירי?</prompt>
+    <answer correct="false">אורניום ותוריום</answer>
+    <answer correct="true">פולוניום ורדיום</answer>
+    <answer correct="false">הליום וניאון</answer>
+    <answer correct="false">פרנציום ואסטטין</answer>
+    <explanation lang="he">בני הזוג קירי גילו ב-1898 את הפולוניום, שנקרא על שם פולין, ואת הרדיום.</explanation>
+  </question>
+  <question id="sci_chemistry_071" level="2">
+    <prompt lang="he">בכלי סגור, איך משתנה המסה הכוללת במהלך תגובה כימית?</prompt>
+    <answer correct="false">היא גדלה</answer>
+    <answer correct="false">היא קטנה</answer>
+    <answer correct="false">היא מוכפלת</answer>
+    <answer correct="true">היא נשארת זהה</answer>
+    <explanation lang="he">לפי חוק שימור המסה, שניסח לבואזיה, אטומים אינם נוצרים ואינם נעלמים בתגובה, הם רק מתחברים מחדש.</explanation>
+  </question>
+  <question id="sci_chemistry_072" level="2">
+    <prompt lang="he">למה גזים אצילים כמעט אינם מגיבים?</prompt>
+    <answer correct="false">הם כבדים מאוד</answer>
+    <answer correct="false">אין להם אלקטרונים</answer>
+    <answer correct="false">הם תמיד נוזליים</answer>
+    <answer correct="true">רמת האנרגיה החיצונית מלאה</answer>
+    <explanation lang="he">לגזים האצילים יש רמת אנרגיה חיצונית מלאה, בדרך כלל שמונה אלקטרונים, ולכן אין להם נטייה למסור או לקבל אלקטרונים.</explanation>
+  </question>
+  <question id="sci_chemistry_073" level="2">
+    <prompt lang="he">מעבירים זרם חשמלי במים כדי לפרק אותם. אילו גזים נוצרים?</prompt>
+    <answer correct="false">חמצן וחנקן</answer>
+    <answer correct="true">מימן וחמצן</answer>
+    <answer correct="false">פחמן דו-חמצני ומימן</answer>
+    <answer correct="false">כלור וחמצן</answer>
+    <explanation lang="he">באלקטרוליזה של מים נוצרים מימן וחמצן ביחס נפחים של 2 ל-1, בהתאם לנוסחה H2O.</explanation>
+  </question>
+  <question id="sci_chemistry_074" level="2">
+    <prompt lang="he">מהי הדרך הבטוחה להריח חומר במעבדה?</prompt>
+    <answer correct="false">לרחרח ישר מתוך הבקבוק</answer>
+    <answer correct="false">לטעום קודם טיפה קטנה</answer>
+    <answer correct="true">לנפנף ביד את האדים לכיוון האף</answer>
+    <answer correct="false">לחמם אותו כדי לחזק את הריח</answer>
+    <explanation lang="he">מנפנפים ביד מעל הכלי כך שרק מעט אדים מגיעים לאף. רחרוח ישיר עלול לגרום לשאיפה של כמות מזיקה.</explanation>
+  </question>
+  <question id="sci_chemistry_075" level="2">
+    <prompt lang="he">פלדה היא בעיקר ברזל עם כמות קטנה של איזה יסוד?</prompt>
+    <answer correct="false">נחושת</answer>
+    <answer correct="true">פחמן</answer>
+    <answer correct="false">בדיל</answer>
+    <answer correct="false">זהב</answer>
+    <explanation lang="he">פלדה היא סגסוגת של ברזל עם עד כ-2% פחמן, שהופך אותה לחזקה וקשה יותר מברזל טהור.</explanation>
+  </question>
+  <question id="sci_chemistry_076" level="2">
+    <prompt lang="he">פחמימנים הם תרכובות שבנויות רק מאילו יסודות?</prompt>
+    <answer correct="false">פחמן וחמצן</answer>
+    <answer correct="true">פחמן ומימן</answer>
+    <answer correct="false">מימן וחמצן</answer>
+    <answer correct="false">פחמן וחנקן</answer>
+    <explanation lang="he">פחמימנים בנויים רק מפחמן ומימן, כמו מתאן ופרופאן. רוב הדלקים שמופקים מנפט הם פחמימנים.</explanation>
+  </question>
+  <question id="sci_chemistry_077" level="2">
+    <prompt lang="he">חלבונים בנויים משרשראות ארוכות של מה?</prompt>
+    <answer correct="false">חומצות שומן</answer>
+    <answer correct="false">סוכרים פשוטים</answer>
+    <answer correct="false">נוקלאוטידים</answer>
+    <answer correct="true">חומצות אמינו</answer>
+    <explanation lang="he">חלבון הוא שרשרת של חומצות אמינו שקשורות בקשרים פפטידיים. ביצורים חיים יש 20 סוגים עיקריים שלהן.</explanation>
+  </question>
+  <question id="sci_chemistry_078" level="2">
+    <prompt lang="he">במי מלח, מהו הממס?</prompt>
+    <answer correct="false">המלח</answer>
+    <answer correct="false">יוני הנתרן</answer>
+    <answer correct="false">יוני הכלוריד</answer>
+    <answer correct="true">המים</answer>
+    <explanation lang="he">הממס הוא החומר שבו מתמוסס החומר האחר, ובדרך כלל יש ממנו יותר. המלח הוא המומס.</explanation>
+  </question>
+  <question id="sci_chemistry_079" level="2">
+    <prompt lang="he">איזה יסוד הוא מתכת למחצה שמשמש בשבבי מחשב?</prompt>
+    <answer correct="false">נתרן</answer>
+    <answer correct="true">צורן</answer>
+    <answer correct="false">גופרית</answer>
+    <answer correct="false">ברזל</answer>
+    <explanation lang="he">צורן (סיליקון) הוא מתכת למחצה: יש לו תכונות של מתכת ושל אל-מתכת, והוא מוליך למחצה.</explanation>
+  </question>
+  <question id="sci_chemistry_080" level="2">
+    <prompt lang="he">כמה אלקטרונים יכולים להיות לכל היותר ברמת האנרגיה הראשונה?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">18</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="he">ברמה הראשונה יש רק אורביטל s אחד, ולכן היא מתמלאת בשני אלקטרונים. הרמה השנייה מקבלת עד 8.</explanation>
+  </question>
+  <question id="sci_chemistry_081" level="3">
+    <prompt lang="he">לאטום יש סידור אלקטרונים 2,8,7. איזה יסוד זה?</prompt>
+    <answer correct="false">פלואור</answer>
+    <answer correct="true">כלור</answer>
+    <answer correct="false">ארגון</answer>
+    <answer correct="false">גופרית</answer>
+    <explanation lang="he">2 + 8 + 7 = 17 אלקטרונים, ולכן המספר האטומי הוא 17: כלור. שבעה אלקטרוני ערכיות מתאימים להלוגן.</explanation>
+  </question>
+  <question id="sci_chemistry_082" level="3">
+    <prompt lang="he">איך משתנה הרדיוס האטומי כשיורדים בטור של הטבלה המחזורית?</prompt>
+    <answer correct="true">הוא גדל</answer>
+    <answer correct="false">הוא קטן</answer>
+    <answer correct="false">הוא לא משתנה</answer>
+    <answer correct="false">קודם קטן ואז גדל</answer>
+    <explanation lang="he">בכל שורה למטה נוספת רמת אנרגיה, ולכן האלקטרונים החיצוניים רחוקים יותר מהגרעין והאטום גדול יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_083" level="3">
+    <prompt lang="he">לאיזה יסוד יש האלקטרושליליות הגבוהה ביותר?</prompt>
+    <answer correct="true">פלואור</answer>
+    <answer correct="false">חמצן</answer>
+    <answer correct="false">כלור</answer>
+    <answer correct="false">צזיום</answer>
+    <explanation lang="he">פלואור הוא האלקטרושלילי ביותר: האטום שלו קטן, ומטען הגרעין האפקטיבי שלו מושך אלקטרונים בחוזקה.</explanation>
+  </question>
+  <question id="sci_chemistry_084" level="3">
+    <prompt lang="he">לאורך מחזור משמאל לימין, מה קורה בדרך כלל לאנרגיית היינון הראשונה?</prompt>
+    <answer correct="false">קטנה</answer>
+    <answer correct="true">גדלה</answer>
+    <answer correct="false">לא משתנה</answer>
+    <answer correct="false">יורדת לאפס</answer>
+    <explanation lang="he">מטען הגרעין גדל לאורך המחזור ורמת האנרגיה נשארת אותה רמה, ולכן קשה יותר להוציא אלקטרון.</explanation>
+  </question>
+  <question id="sci_chemistry_085" level="3">
+    <prompt lang="he">כמה נייטרונים יש באטום פחמן-14?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">14</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">7</answer>
+    <explanation lang="he">מספר המסה הוא 14 ולפחמן 6 פרוטונים, ולכן יש בו 14 פחות 6, כלומר 8 נייטרונים.</explanation>
+  </question>
+  <question id="sci_chemistry_086" level="3">
+    <prompt lang="he">כמה אלקטרונים מוסר אטום מגנזיום כדי ליצור את היון הרגיל שלו?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="he">למגנזיום שני אלקטרוני ערכיות (2,8,2). הוא מוסר את שניהם ונעשה יון עם מטען חיובי של 2.</explanation>
+  </question>
+  <question id="sci_chemistry_087" level="3">
+    <prompt lang="he">איך צריך למהול חומצה מרוכזת?</prompt>
+    <answer correct="false">לשפוך מים מהר לתוך החומצה</answer>
+    <answer correct="true">להוסיף את החומצה לאט להרבה מים</answer>
+    <answer correct="false">לערבב את שתיהן בבקבוק סגור</answer>
+    <answer correct="false">לחמם את החומצה ואז להוסיף מים</answer>
+    <explanation lang="he">המהילה משחררת הרבה חום. כשמוסיפים חומצה לאט לכמות גדולה של מים, החום מתפזר והנוזל לא ניתז.</explanation>
+  </question>
+  <question id="sci_chemistry_088" level="3">
+    <prompt lang="he">מהי הנוסחה של תחמוצת אלומיניום?</prompt>
+    <answer correct="false">AlO</answer>
+    <answer correct="true">Al2O3</answer>
+    <answer correct="false">Al3O2</answer>
+    <answer correct="false">AlO2</answer>
+    <explanation lang="he">ליון האלומיניום מטען חיובי 3 וליון החמצן מטען שלילי 2. שני יוני אלומיניום ושלושה יוני חמצן מאזנים זה את זה.</explanation>
+  </question>
+  <question id="sci_chemistry_089" level="3">
+    <prompt lang="he">מה שמה של התרכובת Fe2O3?</prompt>
+    <answer correct="false">תחמוצת ברזל (II)</answer>
+    <answer correct="false">תריאוקסיד ברזל</answer>
+    <answer correct="true">תחמוצת ברזל (III)</answer>
+    <answer correct="false">תחמוצת דו-ברזל</answer>
+    <explanation lang="he">שלושה יוני חמצן נושאים יחד מטען שלילי 6, ולכן כל אחד משני יוני הברזל נושא מטען חיובי 3. הספרה הרומית מציינת זאת.</explanation>
+  </question>
+  <question id="sci_chemistry_090" level="3">
+    <prompt lang="he">מה שמה של H2SO4?</prompt>
+    <answer correct="false">חומצה הידרוכלורית</answer>
+    <answer correct="false">חומצה חנקתית</answer>
+    <answer correct="true">חומצה גופרתית</answer>
+    <answer correct="false">חומצה זרחתית</answer>
+    <explanation lang="he">H2SO4 היא חומצה גופרתית, חומצה חזקה ואחד החומרים שמיוצרים בכמות הגדולה ביותר בתעשייה. HCl היא חומצה הידרוכלורית.</explanation>
+  </question>
+  <question id="sci_chemistry_091" level="3">
+    <prompt lang="he">מהי הנוסחה הכימית של אמוניה?</prompt>
+    <answer correct="true">NH3</answer>
+    <answer correct="false">NH4</answer>
+    <answer correct="false">N2H</answer>
+    <answer correct="false">HNO3</answer>
+    <explanation lang="he">באמוניה אטום חנקן אחד קשור לשלושה אטומי מימן. HNO3 היא חומצה חנקתית.</explanation>
+  </question>
+  <question id="sci_chemistry_092" level="3">
+    <prompt lang="he">מהי הצורה המרחבית של מולקולת מים?</prompt>
+    <answer correct="false">קווית</answer>
+    <answer correct="true">זוויתית</answer>
+    <answer correct="false">ריבועית</answer>
+    <answer correct="false">טטראהדרית</answer>
+    <explanation lang="he">לחמצן שני זוגות אלקטרונים לא קושרים שדוחפים את קשרי ה-O-H זה לעבר זה, ולכן המולקולה זוויתית, בזווית של כ-104.5 מעלות.</explanation>
+  </question>
+  <question id="sci_chemistry_093" level="3">
+    <prompt lang="he">למה מים רותחים בטמפרטורה גבוהה בהרבה מ-H2S?</prompt>
+    <answer correct="false">המולקולות שלהם כבדות יותר</answer>
+    <answer correct="false">יש בהם קשרים יוניים</answer>
+    <answer correct="false">המולקולות שלהם לא קוטביות</answer>
+    <answer correct="true">קשרי מימן בין המולקולות</answer>
+    <explanation lang="he">בין מולקולות מים נוצרים קשרי מימן חזקים, וצריך אנרגיה רבה כדי לנתק אותם. בין מולקולות H2S כמעט אין קשרים כאלה.</explanation>
+  </question>
+  <question id="sci_chemistry_094" level="3">
+    <prompt lang="he">איזה תיאור מתאים לקשר מתכתי?</prompt>
+    <answer correct="true">יונים חיוביים בים של אלקטרונים חופשיים</answer>
+    <answer correct="false">זוגות אלקטרונים שחולקים שני אטומים</answer>
+    <answer correct="false">יונים מנוגדים במטען בתוך גביש</answer>
+    <answer correct="false">משיכה חלשה בין מולקולות ניטרליות</answer>
+    <explanation lang="he">בקשר מתכתי האלקטרונים החיצוניים נעים בחופשיות בין יונים חיוביים. זה מסביר למה מתכות מוליכות ומתכופפות בלי להישבר.</explanation>
+  </question>
+  <question id="sci_chemistry_095" level="3">
+    <prompt lang="he">מהי הנוסחה הכימית של סודה לשתייה (נתרן דו-פחמתי)?</prompt>
+    <answer correct="true">NaHCO3</answer>
+    <answer correct="false">Na2CO3</answer>
+    <answer correct="false">NaOH</answer>
+    <answer correct="false">CaCO3</answer>
+    <explanation lang="he">סודה לשתייה היא NaHCO3. Na2CO3 היא סודה לכביסה, ו-CaCO3 היא אבן גיר או גיר.</explanation>
+  </question>
+  <question id="sci_chemistry_096" level="3">
+    <prompt lang="he">כמה מול יש ב-36 g של מים? (H2O = 18 g/mol)</prompt>
+    <answer correct="false">0.5 mol</answer>
+    <answer correct="false">1 mol</answer>
+    <answer correct="false">18 mol</answer>
+    <answer correct="true">2 mol</answer>
+    <explanation lang="he">מספר המולים הוא המסה חלקי המסה המולרית: 36 חלקי 18 שווה 2 מול.</explanation>
+  </question>
+  <question id="sci_chemistry_097" level="3">
+    <prompt lang="he">מהי המסה של 0.5 מול NaCl? (Na = 23, Cl = 35.5)</prompt>
+    <answer correct="false">58.5 g</answer>
+    <answer correct="false">117 g</answer>
+    <answer correct="true">29.25 g</answer>
+    <answer correct="false">17.75 g</answer>
+    <explanation lang="he">המסה המולרית של NaCl היא 23 + 35.5 = 58.5 g/mol, ולכן 0.5 מול שוקלים 29.25 גרם.</explanation>
+  </question>
+  <question id="sci_chemistry_098" level="3">
+    <prompt lang="he">ממיסים 0.1 מול סוכר ומכינים 250 mL תמיסה. מהו הריכוז שלה?</prompt>
+    <answer correct="true">0.4 M</answer>
+    <answer correct="false">0.025 M</answer>
+    <answer correct="false">2.5 M</answer>
+    <answer correct="false">0.1 M</answer>
+    <explanation lang="he">ריכוז מולרי הוא מולים חלקי ליטרים: 0.1 מול חלקי 0.25 ליטר שווה 0.4 מול לליטר, כלומר 0.4 M.</explanation>
+  </question>
+  <question id="sci_chemistry_099" level="3">
+    <prompt lang="he">מאיזה סוג היא התגובה 2H2O2 → 2H2O + O2?</prompt>
+    <answer correct="false">סינתזה</answer>
+    <answer correct="false">בעירה</answer>
+    <answer correct="true">פירוק</answer>
+    <answer correct="false">החלפה</answer>
+    <explanation lang="he">חומר אחד מתפרק לשני חומרים פשוטים יותר, ולכן זו תגובת פירוק. כך מי חמצן מתפרקים למים ולחמצן.</explanation>
+  </question>
+  <question id="sci_chemistry_100" level="3">
+    <prompt lang="he">מאיזה סוג היא התגובה Zn + CuSO4 → ZnSO4 + Cu?</prompt>
+    <answer correct="false">פירוק</answer>
+    <answer correct="false">סינתזה</answer>
+    <answer correct="false">בעירה</answer>
+    <answer correct="true">החלפה יחידה</answer>
+    <explanation lang="he">אבץ פעיל יותר מנחושת, ולכן הוא תופס את מקומה בתרכובת ונחושת מתכתית משתחררת. זו החלפה יחידה.</explanation>
+  </question>
+  <question id="sci_chemistry_101" level="3">
+    <prompt lang="he">מהו חמצון בכימיה?</prompt>
+    <answer correct="false">קבלת אלקטרונים</answer>
+    <answer correct="false">קבלת פרוטונים</answer>
+    <answer correct="true">מסירת אלקטרונים</answer>
+    <answer correct="false">איבוד נייטרונים</answer>
+    <explanation lang="he">חמצון הוא מסירת אלקטרונים וחיזור הוא קבלת אלקטרונים. שני התהליכים קורים תמיד יחד, בתגובות חמצון-חיזור.</explanation>
+  </question>
+  <question id="sci_chemistry_102" level="3">
+    <prompt lang="he">בתגובה Mg + 2HCl → MgCl2 + H2, איזה חומר מתחמצן?</prompt>
+    <answer correct="true">Mg</answer>
+    <answer correct="false">HCl</answer>
+    <answer correct="false">MgCl2</answer>
+    <answer correct="false">H2</answer>
+    <explanation lang="he">המגנזיום מוסר שני אלקטרונים והופך ליון חיובי, ולכן הוא מתחמצן. יוני המימן מקבלים אלקטרונים ומתחזרים.</explanation>
+  </question>
+  <question id="sci_chemistry_103" level="3">
+    <prompt lang="he">איזו מהחומצות האלה היא חומצה חלשה?</prompt>
+    <answer correct="false">חומצה הידרוכלורית</answer>
+    <answer correct="true">חומצה אצטית</answer>
+    <answer correct="false">חומצה חנקתית</answer>
+    <answer correct="false">חומצה גופרתית</answer>
+    <explanation lang="he">חומצה אצטית, שנמצאת בחומץ, מתיוננת במים רק באופן חלקי. שלוש האחרות הן חומצות חזקות שמתיוננות כמעט לגמרי.</explanation>
+  </question>
+  <question id="sci_chemistry_104" level="3">
+    <prompt lang="he">פי כמה גדול ריכוז יוני המימן בתמיסה עם pH 3 לעומת תמיסה עם pH 5?</prompt>
+    <answer correct="true">100</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">1000</answer>
+    <explanation lang="he">כל יחידת pH היא פי 10 בריכוז יוני המימן. הפרש של 2 יחידות הוא פי 10 כפול 10, כלומר פי 100.</explanation>
+  </question>
+  <question id="sci_chemistry_105" level="3">
+    <prompt lang="he">באיזה צבע פנולפתלאין בתמיסה בסיסית?</prompt>
+    <answer correct="false">חסר צבע</answer>
+    <answer correct="false">צהוב</answer>
+    <answer correct="false">כחול</answer>
+    <answer correct="true">ורוד</answer>
+    <explanation lang="he">פנולפתלאין חסר צבע בתמיסה חומצית או ניטרלית, והופך לוורוד כשה-pH עולה מעל כ-8.2.</explanation>
+  </question>
+  <question id="sci_chemistry_106" level="3">
+    <prompt lang="he">איזה מלח נוצר כשחומצה חנקתית, HNO3, מגיבה עם KOH?</prompt>
+    <answer correct="false">KCl</answer>
+    <answer correct="false">K2SO4</answer>
+    <answer correct="true">KNO3</answer>
+    <answer correct="false">NH4NO3</answer>
+    <explanation lang="he">בתגובת סתירה האשלגן מהבסיס והחנקה מהחומצה יוצרים את המלח KNO3, ונוצרים גם מים.</explanation>
+  </question>
+  <question id="sci_chemistry_107" level="3">
+    <prompt lang="he">למה משקה מוגז פתוח מאבד את הגז מהר יותר כשהוא חם?</prompt>
+    <answer correct="false">החום הופך את ה-CO2 לסוכר</answer>
+    <answer correct="false">מים חמים מחזיקים יותר גז</answer>
+    <answer correct="false">החום הופך את הגז לכבד יותר</answer>
+    <answer correct="true">גזים מתמוססים פחות בחום</answer>
+    <explanation lang="he">המסיסות של גזים בנוזלים קטנה כשהטמפרטורה עולה, ולכן ה-CO2 בורח ממשקה חם מהר יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_108" level="3">
+    <prompt lang="he">איך זרז מאיץ תגובה?</prompt>
+    <answer correct="false">הוא מעלה את הטמפרטורה</answer>
+    <answer correct="false">הוא מוסיף אנרגיה לתוצרים</answer>
+    <answer correct="true">הוא מוריד את אנרגיית השפעול</answer>
+    <answer correct="false">הוא מוסיף עוד מגיבים</answer>
+    <explanation lang="he">זרז מציע מסלול תגובה אחר עם אנרגיית שפעול נמוכה יותר, ולכן יותר התנגשויות מצליחות בכל שנייה.</explanation>
+  </question>
+  <question id="sci_chemistry_109" level="3">
+    <prompt lang="he">איך נקראת האנרגיה המינימלית שחלקיקים מתנגשים צריכים כדי להגיב?</prompt>
+    <answer correct="true">אנרגיית שפעול</answer>
+    <answer correct="false">אנרגיית קשר</answer>
+    <answer correct="false">אנרגיה קינטית</answer>
+    <answer correct="false">אנרגיית יינון</answer>
+    <explanation lang="he">רק התנגשויות עם אנרגיה של לפחות אנרגיית השפעול מובילות לתגובה. לכן חימום, שמגביר את האנרגיה, מאיץ תגובות.</explanation>
+  </question>
+  <question id="sci_chemistry_110" level="3">
+    <prompt lang="he">בטמפרטורה קבועה מכפילים את הלחץ על גז. מה קורה לנפח שלו?</prompt>
+    <answer correct="false">הוא גדל פי 2</answer>
+    <answer correct="false">הוא לא משתנה</answer>
+    <answer correct="true">הוא קטן פי 2</answer>
+    <answer correct="false">הוא גדל פי 4</answer>
+    <explanation lang="he">לפי חוק בויל, בטמפרטורה קבועה מכפלת הלחץ בנפח קבועה. כשהלחץ גדל פי 2, הנפח קטן פי 2.</explanation>
+  </question>
+  <question id="sci_chemistry_111" level="3">
+    <prompt lang="he">לפי חוק שארל, בלחץ קבוע נפח הגז עומד ביחס ישר למה?</prompt>
+    <answer correct="true">לטמפרטורה המוחלטת שלו</answer>
+    <answer correct="false">למסה שלו בלבד</answer>
+    <answer correct="false">לטמפרטורה שלו ב-°C</answer>
+    <answer correct="false">לצפיפות שלו</answer>
+    <explanation lang="he">הנפח עומד ביחס ישר לטמפרטורה בקלווין. ב-0 °C הנפח אינו אפס, ולכן סולם צלזיוס לא מתאים כאן.</explanation>
+  </question>
+  <question id="sci_chemistry_112" level="3">
+    <prompt lang="he">מהי הטמפרטורה 25 °C בסולם קלווין (בעיגול)?</prompt>
+    <answer correct="false">248 K</answer>
+    <answer correct="true">298 K</answer>
+    <answer correct="false">273 K</answer>
+    <answer correct="false">325 K</answer>
+    <explanation lang="he">מוסיפים 273.15 לטמפרטורה בצלזיוס: 25 + 273.15 = 298.15, כלומר בערך 298 K.</explanation>
+  </question>
+  <question id="sci_chemistry_113" level="3">
+    <prompt lang="he">מה יש בכל האלקנים, כמו אתן (אתילן)?</prompt>
+    <answer correct="false">רק קשרים יחידים בין פחמנים</answer>
+    <answer correct="false">לפחות אטום חמצן אחד</answer>
+    <answer correct="true">לפחות קשר כפול אחד C=C</answer>
+    <answer correct="false">טבעת של שישה אטומי פחמן</answer>
+    <explanation lang="he">אלקנים הם פחמימנים עם קשר כפול בין שני פחמנים, ונוסחתם הכללית CnH2n. באלקאנים יש רק קשרים יחידים.</explanation>
+  </question>
+  <question id="sci_chemistry_114" level="3">
+    <prompt lang="he">איזו קבוצה פונקציונלית הופכת תרכובת לכוהל?</prompt>
+    <answer correct="false">קבוצה קרבוקסילית, COOH</answer>
+    <answer correct="true">קבוצת הידרוקסיל, OH</answer>
+    <answer correct="false">קבוצה אלדהידית, CHO</answer>
+    <answer correct="false">קבוצת אמינו, NH2</answer>
+    <explanation lang="he">בכוהל יש קבוצת OH שקשורה לאטום פחמן, כמו באתנול, C2H5OH, הכוהל שבמשקאות.</explanation>
+  </question>
+  <question id="sci_chemistry_115" level="3">
+    <prompt lang="he">אילו שני סוגי תרכובות מגיבים ויוצרים אסטר?</prompt>
+    <answer correct="false">אלקאן ומים</answer>
+    <answer correct="false">שני אלקנים</answer>
+    <answer correct="false">מתכת וחומצה</answer>
+    <answer correct="true">כוהל וחומצה קרבוקסילית</answer>
+    <explanation lang="he">כוהל וחומצה קרבוקסילית מגיבים ויוצרים אסטר ומים. לאסטרים רבים יש ריח של פירות.</explanation>
+  </question>
+  <question id="sci_chemistry_116" level="3">
+    <prompt lang="he">מהי הנוסחה הכללית של האלקאנים?</prompt>
+    <answer correct="false">CnH2n</answer>
+    <answer correct="true">CnH2n+2</answer>
+    <answer correct="false">CnH2n-2</answer>
+    <answer correct="false">CnHn</answer>
+    <explanation lang="he">באלקאנים יש רק קשרים יחידים, ולכל n אטומי פחמן יש 2n+2 אטומי מימן, למשל CH4 ו-C2H6.</explanation>
+  </question>
+  <question id="sci_chemistry_117" level="3">
+    <prompt lang="he">פוליאתילן, פלסטיק נפוץ, עשוי מאיזה מונומר?</prompt>
+    <answer correct="false">מתאן</answer>
+    <answer correct="true">אתילן</answer>
+    <answer correct="false">פרופאן</answer>
+    <answer correct="false">אתנול</answer>
+    <explanation lang="he">בפילמור נפתחים הקשרים הכפולים של מולקולות האתילן, ואלפי מולקולות מתחברות לשרשרת אחת ארוכה.</explanation>
+  </question>
+  <question id="sci_chemistry_118" level="3">
+    <prompt lang="he">באלקטרוליזה, לאיזו אלקטרודה נעים היונים החיוביים?</prompt>
+    <answer correct="false">לאנודה</answer>
+    <answer correct="false">לאלקטרודה החיובית</answer>
+    <answer correct="true">לקתודה</answer>
+    <answer correct="false">לאלקטרודה שיש בה יותר מתכת</answer>
+    <explanation lang="he">יונים חיוביים (קטיונים) נמשכים לקתודה השלילית ומקבלים בה אלקטרונים, כלומר מתחזרים.</explanation>
+  </question>
+  <question id="sci_chemistry_119" level="3">
+    <prompt lang="he">איזה חלק מדגימה רדיואקטיבית נשאר אחרי שני זמני מחצית חיים?</prompt>
+    <answer correct="true">25%</answer>
+    <answer correct="false">50%</answer>
+    <answer correct="false">0%</answer>
+    <answer correct="false">75%</answer>
+    <explanation lang="he">אחרי זמן מחצית חיים אחד נשאר 50%, ואחרי השני נשארת מחצית מזה, כלומר 25%.</explanation>
+  </question>
+  <question id="sci_chemistry_120" level="3">
+    <prompt lang="he">מהו חלקיק אלפא?</prompt>
+    <answer correct="false">אלקטרון</answer>
+    <answer correct="true">גרעין של הליום</answer>
+    <answer correct="false">פוטון בעל אנרגיה גבוהה</answer>
+    <answer correct="false">נייטרון בודד</answer>
+    <explanation lang="he">חלקיק אלפא הוא שני פרוטונים ושני נייטרונים, כלומר גרעין הליום. דף נייר יכול לעצור אותו.</explanation>
+  </question>
+  <question id="sci_chemistry_121" level="4">
+    <prompt lang="he">כמה אלקטרונים לכל היותר יכולים להיות בתת-רמה d?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">14</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">בתת-רמה d יש חמישה אורביטלים, ובכל אורביטל עד שני אלקטרונים, ולכן היא מכילה עד 10.</explanation>
+  </question>
+  <question id="sci_chemistry_122" level="4">
+    <prompt lang="he">לפי סדר המילוי הרגיל, איזו תת-רמה מתמלאת מיד אחרי 4s?</prompt>
+    <answer correct="false">4p</answer>
+    <answer correct="false">4d</answer>
+    <answer correct="false">3p</answer>
+    <answer correct="true">3d</answer>
+    <explanation lang="he">האנרגיה של 3d קרובה לזו של 4s וגבוהה ממנה מעט, ולכן אחרי 4s מתמלאת 3d. כאן מתחילות מתכות המעבר.</explanation>
+  </question>
+  <question id="sci_chemistry_123" level="4">
+    <prompt lang="he">באיזה יסוד יש קפיצה גדולה מאוד בין אנרגיית היינון הראשונה לשנייה?</prompt>
+    <answer correct="false">מגנזיום</answer>
+    <answer correct="false">אלומיניום</answer>
+    <answer correct="false">פחמן</answer>
+    <answer correct="true">נתרן</answer>
+    <explanation lang="he">לנתרן אלקטרון ערכיות אחד. האלקטרון השני יוצא מרמה פנימית מלאה וקרובה לגרעין, ולכן דרושה לו אנרגיה רבה בהרבה.</explanation>
+  </question>
+  <question id="sci_chemistry_124" level="4">
+    <prompt lang="he">מהי הזווית H-C-H במתאן, CH4?</prompt>
+    <answer correct="false">90°</answer>
+    <answer correct="false">104.5°</answer>
+    <answer correct="true">109.5°</answer>
+    <answer correct="false">180°</answer>
+    <explanation lang="he">ארבעת זוגות האלקטרונים הקושרים מתרחקים זה מזה ככל האפשר ויוצרים טטראהדר עם זוויות של 109.5 מעלות.</explanation>
+  </question>
+  <question id="sci_chemistry_125" level="4">
+    <prompt lang="he">מהי הצורה המרחבית של מולקולת אמוניה, NH3?</prompt>
+    <answer correct="false">משולש מישורי</answer>
+    <answer correct="false">קווית</answer>
+    <answer correct="true">פירמידה משולשת</answer>
+    <answer correct="false">זוויתית</answer>
+    <explanation lang="he">לחנקן שלושה קשרים וזוג אלקטרונים לא קושר אחד. הזוג הלא קושר דוחף את הקשרים למטה ויוצר פירמידה.</explanation>
+  </question>
+  <question id="sci_chemistry_126" level="4">
+    <prompt lang="he">למה מולקולת CO2 אינה קוטבית, אף שהקשרים C=O בה קוטביים?</prompt>
+    <answer correct="true">הצורה הקווית מבטלת את הדו-קטבים</answer>
+    <answer correct="false">ל-C ול-O אותה אלקטרושליליות</answer>
+    <answer correct="false">הקשרים בה יוניים ולא קוולנטיים</answer>
+    <answer correct="false">למולקולה צורה זוויתית</answer>
+    <explanation lang="he">שני קשרי C=O מכוונים בדיוק לכיוונים מנוגדים, ולכן הדו-קטבים שלהם מבטלים זה את זה.</explanation>
+  </question>
+  <question id="sci_chemistry_127" level="4">
+    <prompt lang="he">מאילו קשרים בנוי קשר משולש?</prompt>
+    <answer correct="true">קשר סיגמה אחד ושני קשרי פאי</answer>
+    <answer correct="false">שלושה קשרי סיגמה</answer>
+    <answer correct="false">שני קשרי סיגמה וקשר פאי אחד</answer>
+    <answer correct="false">שלושה קשרי פאי</answer>
+    <explanation lang="he">הקשר הראשון בין שני אטומים הוא תמיד סיגמה. שני הנוספים נוצרים מחפיפה צדדית ונקראים פאי, כמו ב-N2.</explanation>
+  </question>
+  <question id="sci_chemistry_128" level="4">
+    <prompt lang="he">מהי דרגת החמצון של המנגן ב-KMnO4?</prompt>
+    <answer correct="false">פלוס 2</answer>
+    <answer correct="false">פלוס 4</answer>
+    <answer correct="false">פלוס 5</answer>
+    <answer correct="true">פלוס 7</answer>
+    <explanation lang="he">לאשלגן דרגת חמצון פלוס 1 ולכל חמצן מינוס 2. כדי שסכום הדרגות יהיה אפס, למנגן צריכה להיות דרגה פלוס 7.</explanation>
+  </question>
+  <question id="sci_chemistry_129" level="4">
+    <prompt lang="he">בתגובה 2Na + Cl2 → 2NaCl, מהו המחמצן?</prompt>
+    <answer correct="false">הנתרן, כי הוא מוסר אלקטרונים</answer>
+    <answer correct="true">הכלור, כי הוא מקבל אלקטרונים</answer>
+    <answer correct="false">הנתרן, כי הוא מקבל אלקטרונים</answer>
+    <answer correct="false">הכלור, כי הוא מוסר אלקטרונים</answer>
+    <explanation lang="he">המחמצן הוא החומר שמקבל אלקטרונים ומתחזר. הכלור לוקח אלקטרונים מהנתרן, וכך גורם לחמצון שלו.</explanation>
+  </question>
+  <question id="sci_chemistry_130" level="4">
+    <prompt lang="he">4 g של H2 נשרפים בעודף O2 לפי 2H2 + O2 → 2H2O. איזו מסה של מים נוצרת?</prompt>
+    <answer correct="false">18 g</answer>
+    <answer correct="false">4 g</answer>
+    <answer correct="true">36 g</answer>
+    <answer correct="false">72 g</answer>
+    <explanation lang="he">4 g של H2 הם 2 מול. לפי המשוואה נוצרים 2 מול מים, וכל מול שוקל 18 g, כלומר 36 g.</explanation>
+  </question>
+  <question id="sci_chemistry_131" level="4">
+    <prompt lang="he">מהו אחוז המסה של פחמן ב-CO2? (C = 12, O = 16)</prompt>
+    <answer correct="true">27.3%</answer>
+    <answer correct="false">33.3%</answer>
+    <answer correct="false">50.0%</answer>
+    <answer correct="false">42.9%</answer>
+    <explanation lang="he">המסה המולרית היא 12 + 32 = 44 g/mol, והפחמן הוא 12 מתוכם: 12 חלקי 44 הם 27.3%.</explanation>
+  </question>
+  <question id="sci_chemistry_132" level="4">
+    <prompt lang="he">מהי הנוסחה האמפירית של גלוקוז, C6H12O6?</prompt>
+    <answer correct="false">C6H12O6</answer>
+    <answer correct="false">C2H4O2</answer>
+    <answer correct="true">CH2O</answer>
+    <answer correct="false">CHO</answer>
+    <explanation lang="he">הנוסחה האמפירית היא היחס השלם הפשוט ביותר בין האטומים. מחלקים 6:12:6 ב-6 ומקבלים 1:2:1, כלומר CH2O.</explanation>
+  </question>
+  <question id="sci_chemistry_133" level="4">
+    <prompt lang="he">איזה נפח תופסים 2 מול של גז אידיאלי ב-0 °C ו-1 atm?</prompt>
+    <answer correct="false">22.4 L</answer>
+    <answer correct="false">11.2 L</answer>
+    <answer correct="false">24.0 L</answer>
+    <answer correct="true">44.8 L</answer>
+    <explanation lang="he">בתנאים אלה מול אחד של גז אידיאלי תופס 22.4 ליטר, ולכן 2 מול תופסים 44.8 ליטר.</explanation>
+  </question>
+  <question id="sci_chemistry_134" level="4">
+    <prompt lang="he">מחממים גז במכל קשיח וסגור מ-300 K ל-600 K. מה קורה ללחץ?</prompt>
+    <answer correct="false">קטן פי 2</answer>
+    <answer correct="false">לא משתנה</answer>
+    <answer correct="false">גדל פי 4</answer>
+    <answer correct="true">גדל פי 2</answer>
+    <explanation lang="he">בנפח קבוע הלחץ עומד ביחס ישר לטמפרטורה המוחלטת. הטמפרטורה בקלווין הוכפלה, ולכן גם הלחץ הוכפל.</explanation>
+  </question>
+  <question id="sci_chemistry_135" level="4">
+    <prompt lang="he">מהו ה-pH של תמיסת HCl בריכוז 0.01 M?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">0.01</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="he">HCl היא חומצה חזקה שמתיוננת לגמרי, ולכן ריכוז יוני המימן הוא 0.01, כלומר 10 בחזקת מינוס 2, וה-pH הוא 2.</explanation>
+  </question>
+  <question id="sci_chemistry_136" level="4">
+    <prompt lang="he">לפי התאוריה של ברנסטד-לורי, מהי חומצה?</prompt>
+    <answer correct="false">תורמת זוג אלקטרונים</answer>
+    <answer correct="true">תורמת פרוטונים</answer>
+    <answer correct="false">תורמת יוני הידרוקסיד</answer>
+    <answer correct="false">מקבלת פרוטונים</answer>
+    <explanation lang="he">חומצה לפי ברנסטד-לורי מוסרת פרוטון, כלומר יון מימן, לחומר אחר. הבסיס הוא החומר שמקבל אותו.</explanation>
+  </question>
+  <question id="sci_chemistry_137" level="4">
+    <prompt lang="he">איך משפיעה העלאת הלחץ על שיווי המשקל N2 + 3H2 ⇌ 2NH3?</prompt>
+    <answer correct="false">מזיזה אותו לכיוון N2</answer>
+    <answer correct="false">אין לה השפעה</answer>
+    <answer correct="true">מזיזה אותו לכיוון NH3</answer>
+    <answer correct="false">עוצרת את התגובה</answer>
+    <explanation lang="he">לפי עקרון לה שטלייה, לחץ גבוה מעדיף את הצד עם פחות מולים של גז: 2 מול NH3 לעומת 4 מול מגיבים.</explanation>
+  </question>
+  <question id="sci_chemistry_138" level="4">
+    <prompt lang="he">התגובה הישירה בשיווי משקל היא אקסותרמית. מה עושה חימום של התערובת?</prompt>
+    <answer correct="false">מזיז את שיווי המשקל לתוצרים</answer>
+    <answer correct="true">מזיז את שיווי המשקל למגיבים</answer>
+    <answer correct="false">אין לו השפעה על התערובת</answer>
+    <answer correct="false">עוצר את התגובה הישירה</answer>
+    <explanation lang="he">חימום מעדיף את הכיוון שסופג חום. התגובה ההפוכה אנדותרמית, ולכן שיווי המשקל זז לכיוון המגיבים.</explanation>
+  </question>
+  <question id="sci_chemistry_139" level="4">
+    <prompt lang="he">מה עושה הוספת זרז למערכת בשיווי משקל?</prompt>
+    <answer correct="false">מזיזה אותה לכיוון התוצרים</answer>
+    <answer correct="false">מזיזה אותה לכיוון המגיבים</answer>
+    <answer correct="false">מגדילה את קבוע שיווי המשקל</answer>
+    <answer correct="true">לא משנה את מצב שיווי המשקל</answer>
+    <explanation lang="he">זרז מאיץ את התגובה הישירה ואת ההפוכה באותה מידה. הוא מקצר את הזמן עד שיווי המשקל אבל לא משנה אותו.</explanation>
+  </question>
+  <question id="sci_chemistry_140" level="4">
+    <prompt lang="he">איזו טענה נכונה בשיווי משקל כימי?</prompt>
+    <answer correct="true">קצב התגובה הישירה שווה לקצב ההפוכה</answer>
+    <answer correct="false">כל התגובות נעצרו</answer>
+    <answer correct="false">כמויות המגיבים והתוצרים שוות</answer>
+    <answer correct="false">רק התגובה הישירה ממשיכה</answer>
+    <explanation lang="he">שיווי משקל הוא דינמי: שתי התגובות ממשיכות באותו קצב, ולכן הריכוזים קבועים, אבל לא בהכרח שווים.</explanation>
+  </question>
+  <question id="sci_chemistry_141" level="4">
+    <prompt lang="he">בתא דלק מימני, מהו התוצר הכימי היחיד?</prompt>
+    <answer correct="false">פחמן דו-חמצני</answer>
+    <answer correct="false">מי חמצן</answer>
+    <answer correct="false">אוזון</answer>
+    <answer correct="true">מים</answer>
+    <explanation lang="he">בתא דלק מימן מגיב עם חמצן ומפיק חשמל ומים בלבד, בלי פליטה של פחמן דו-חמצני.</explanation>
+  </question>
+  <question id="sci_chemistry_142" level="4">
+    <prompt lang="he">מה קובע חוק הס לגבי שינוי האנתלפיה של תגובה?</prompt>
+    <answer correct="false">הוא תלוי בזרז שמשתמשים בו</answer>
+    <answer correct="false">הוא תמיד שלילי</answer>
+    <answer correct="true">הוא אינו תלוי במסלול התגובה</answer>
+    <answer correct="false">הוא שווה לאנרגיית השפעול</answer>
+    <explanation lang="he">אנתלפיה היא פונקציית מצב, ולכן ΔH הכולל זהה בין אם התגובה עוברת בשלב אחד ובין אם בכמה שלבים.</explanation>
+  </question>
+  <question id="sci_chemistry_143" level="4">
+    <prompt lang="he">איזו תרכובת היא איזומר מבנה של בוטאן, C4H10?</prompt>
+    <answer correct="false">פרופאן</answer>
+    <answer correct="true">2-מתילפרופאן</answer>
+    <answer correct="false">פנטאן</answer>
+    <answer correct="false">ציקלובוטאן</answer>
+    <explanation lang="he">ל-2-מתילפרופאן אותה נוסחה מולקולרית, C4H10, אבל השלד שלו מסועף. נוסחה זהה ומבנה שונה הם איזומרים.</explanation>
+  </question>
+  <question id="sci_chemistry_144" level="4">
+    <prompt lang="he">איזו בדיקה פשוטה מבחינה בין אלקן לאלקאן?</prompt>
+    <answer correct="false">נייר לקמוס מאדים</answer>
+    <answer correct="false">החומר מתמוסס במים</answer>
+    <answer correct="true">מי ברום מאבדים את צבעם</answer>
+    <answer correct="false">קיסם לוחש נדלק מחדש</answer>
+    <explanation lang="he">הקשר הכפול באלקן מגיב בסיפוח עם ברום, והצבע הכתום של מי הברום נעלם. אלקאן לא מגיב כך בחושך.</explanation>
+  </question>
+  <question id="sci_chemistry_145" level="4">
+    <prompt lang="he">אתנול מחומצן עד הסוף בדיכרומט בסביבה חומצית. מהו התוצר?</prompt>
+    <answer correct="false">אתאן</answer>
+    <answer correct="true">חומצה אצטית</answer>
+    <answer correct="false">אצטאלדהיד</answer>
+    <answer correct="false">אתן</answer>
+    <explanation lang="he">כוהל ראשוני מתחמצן קודם לאלדהיד, ובחמצון מלא ממשיך לחומצה קרבוקסילית. אתנול הופך לחומצה אצטית.</explanation>
+  </question>
+  <question id="sci_chemistry_146" level="4">
+    <prompt lang="he">כששתי חומצות אמינו מתחברות בקשר פפטידי, איזו מולקולה קטנה משתחררת?</prompt>
+    <answer correct="true">מים</answer>
+    <answer correct="false">פחמן דו-חמצני</answer>
+    <answer correct="false">אמוניה</answer>
+    <answer correct="false">חמצן</answer>
+    <explanation lang="he">זו תגובת קונדנסציה: OH מקבוצת החומצה ו-H מקבוצת האמין יוצאים יחד כמולקולת מים.</explanation>
+  </question>
+  <question id="sci_chemistry_147" level="4">
+    <prompt lang="he">ממה בנויה מולקולת שומן טיפוסית (טריגליצריד)?</prompt>
+    <answer correct="false">גלוקוז ופרוקטוז</answer>
+    <answer correct="false">חומצות אמינו ומים</answer>
+    <answer correct="true">גליצרול ושלוש חומצות שומן</answer>
+    <answer correct="false">נוקלאוטידים ופוספט</answer>
+    <explanation lang="he">טריגליצריד נוצר כששלוש חומצות שומן נקשרות בקשרי אסטר לשלוש קבוצות ה-OH של הגליצרול.</explanation>
+  </question>
+  <question id="sci_chemistry_148" level="4">
+    <prompt lang="he">ב-DNA, אילו בסיסים מזדווגים זה עם זה?</prompt>
+    <answer correct="false">A עם G, ו-C עם T</answer>
+    <answer correct="false">A עם C, ו-G עם T</answer>
+    <answer correct="false">A עם U, ו-C עם G</answer>
+    <answer correct="true">A עם T, ו-C עם G</answer>
+    <explanation lang="he">אדנין (A) מזדווג עם תימין (T) בשני קשרי מימן, וגואנין (G) מזדווג עם ציטוזין (C) בשלושה קשרי מימן.</explanation>
+  </question>
+  <question id="sci_chemistry_149" level="4">
+    <prompt lang="he">מחממים שומן עם נתרן הידרוקסידי. אילו שני תוצרים נוצרים?</prompt>
+    <answer correct="false">סוכר ומלח</answer>
+    <answer correct="true">סבון וגליצרול</answer>
+    <answer correct="false">חלבון ומים</answer>
+    <answer correct="false">אסטר וכוהל</answer>
+    <explanation lang="he">זו תגובת סאפוניפיקציה: קשרי האסטר בשומן נשברים ונוצרים מלחי נתרן של חומצות שומן, כלומר סבון, וגליצרול.</explanation>
+  </question>
+  <question id="sci_chemistry_150" level="4">
+    <prompt lang="he">בתא גלווני, כמו סוללה, איפה מתרחש החמצון?</prompt>
+    <answer correct="false">בקתודה</answer>
+    <answer correct="false">בגשר המלח</answer>
+    <answer correct="false">בתיל החיצוני</answer>
+    <answer correct="true">באנודה</answer>
+    <explanation lang="he">באנודה מתרחש חמצון והיא משחררת אלקטרונים לתיל, ובקתודה מתרחש חיזור. כך בכל תא אלקטרוכימי.</explanation>
+  </question>
+  <question id="sci_chemistry_151" level="4">
+    <prompt lang="he">באלקטרוליזה של NaCl מותך, מה נוצר בקתודה?</prompt>
+    <answer correct="true">מתכת נתרן</answer>
+    <answer correct="false">גז כלור</answer>
+    <answer correct="false">גז מימן</answer>
+    <answer correct="false">גז חמצן</answer>
+    <explanation lang="he">בהיתוך אין מים, ולכן יוני הנתרן מקבלים אלקטרונים בקתודה והופכים למתכת, ובאנודה יוני הכלוריד יוצרים גז כלור.</explanation>
+  </question>
+  <question id="sci_chemistry_152" level="4">
+    <prompt lang="he">למה ציפוי אבץ מגן על ברזל מחלודה גם כשהוא נשרט?</prompt>
+    <answer correct="false">אבץ פעיל פחות מברזל</answer>
+    <answer correct="true">האבץ מתחמצן במקום הברזל</answer>
+    <answer correct="false">האבץ הופך את הברזל למגנטי</answer>
+    <answer correct="false">האבץ סופג את כל המים</answer>
+    <explanation lang="he">אבץ פעיל יותר מברזל, ולכן הוא מוסר אלקטרונים ומתחמצן ראשון. זו הגנה בעזרת מתכת מקריבה.</explanation>
+  </question>
+  <question id="sci_chemistry_153" level="4">
+    <prompt lang="he">בדעיכת בטא מינוס, מה קורה למספר האטומי?</prompt>
+    <answer correct="true">גדל ב-1</answer>
+    <answer correct="false">קטן ב-1</answer>
+    <answer correct="false">קטן ב-2</answer>
+    <answer correct="false">לא משתנה</answer>
+    <explanation lang="he">נייטרון בגרעין הופך לפרוטון ופולט אלקטרון. יש פרוטון אחד יותר, ומספר המסה לא משתנה.</explanation>
+  </question>
+  <question id="sci_chemistry_154" level="4">
+    <prompt lang="he">איזו תגובה משחימה טוסט ובשר צלוי?</prompt>
+    <answer correct="false">סאפוניפיקציה</answer>
+    <answer correct="false">תסיסה</answer>
+    <answer correct="false">אלקטרוליזה</answer>
+    <answer correct="true">תגובת מייאר</answer>
+    <explanation lang="he">בתגובת מייאר חומצות אמינו מגיבות עם סוכרים בחום גבוה ויוצרות חומרים חומים עם טעם וריח של צלייה.</explanation>
+  </question>
+  <question id="sci_chemistry_155" level="4">
+    <prompt lang="he">אנטואן לבואזיה הפריך איזו תאוריה ישנה על בעירה?</prompt>
+    <answer correct="false">התאוריה האטומית</answer>
+    <answer correct="false">תאוריית כוח החיים</answer>
+    <answer correct="true">תאוריית הפלוגיסטון</answer>
+    <answer correct="false">תאוריית הקלוריק</answer>
+    <explanation lang="he">לפי תורת הפלוגיסטון חומר בוער משחרר חומר בשם פלוגיסטון. לבואזיה הראה שבבעירה החומר מתחבר עם חמצן.</explanation>
+  </question>
+  <question id="sci_chemistry_156" level="4">
+    <prompt lang="he">מארי קירי זכתה בפרסי נובל בשני תחומים. באילו?</prompt>
+    <answer correct="true">פיזיקה וכימיה</answer>
+    <answer correct="false">כימיה ורפואה</answer>
+    <answer correct="false">פיזיקה ושלום</answer>
+    <answer correct="false">כימיה ושלום</answer>
+    <explanation lang="he">קירי זכתה בפרס נובל לפיזיקה ב-1903 ובפרס נובל לכימיה ב-1911. היא האדם היחיד שזכה בשני מדעים שונים.</explanation>
+  </question>
+  <question id="sci_chemistry_157" level="4">
+    <prompt lang="he">בכלור יש 75% כלור-35 ו-25% כלור-37. מהי המסה האטומית הממוצעת שלו?</prompt>
+    <answer correct="false">36.0</answer>
+    <answer correct="false">35.0</answer>
+    <answer correct="true">35.5</answer>
+    <answer correct="false">36.5</answer>
+    <explanation lang="he">ממוצע משוקלל: 0.75 כפול 35 ועוד 0.25 כפול 37 שווה 26.25 ועוד 9.25, כלומר 35.5.</explanation>
+  </question>
+  <question id="sci_chemistry_158" level="4">
+    <prompt lang="he">למה גרפיט מוליך חשמל ויהלום לא?</prompt>
+    <answer correct="false">בגרפיט יש אטומי מתכת</answer>
+    <answer correct="false">ביהלום אין אלקטרונים</answer>
+    <answer correct="false">גרפיט הוא גביש נוזלי</answer>
+    <answer correct="true">בגרפיט יש אלקטרונים חופשיים לנוע</answer>
+    <explanation lang="he">בגרפיט כל פחמן קשור רק לשלושה אחרים, והאלקטרון הרביעי נע בחופשיות לאורך השכבות. ביהלום כל ארבעת האלקטרונים קושרים.</explanation>
+  </question>
+  <question id="sci_chemistry_159" level="4">
+    <prompt lang="he">איך פוגעים CFCs (פריאונים) בשכבת האוזון?</prompt>
+    <answer correct="false">הם סופגים את כל קרינת ה-UV</answer>
+    <answer correct="false">הם מקררים את הסטרטוספרה</answer>
+    <answer correct="false">הם מגיבים עם החנקן</answer>
+    <answer correct="true">הם משחררים אטומי כלור</answer>
+    <explanation lang="he">קרינת UV מפרקת את ה-CFCs בסטרטוספרה ומשחררת אטומי כלור. כל אטום כלור מזרז פירוק של אלפי מולקולות אוזון.</explanation>
+  </question>
+  <question id="sci_chemistry_160" level="4">
+    <prompt lang="he">למה נקודות הרתיחה של הגזים האצילים עולות מהליום ועד ראדון?</prompt>
+    <answer correct="true">כוחות לונדון (פיזור) חזקים יותר</answer>
+    <answer correct="false">קשרי מימן חזקים יותר</answer>
+    <answer correct="false">יותר קשרים קוולנטיים לכל אטום</answer>
+    <answer correct="false">אלקטרושליליות גבוהה יותר</answer>
+    <explanation lang="he">באטומים גדולים יש יותר אלקטרונים, וקל לעוות את הענן שלהם, ולכן כוחות לונדון ביניהם חזקים יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_161" level="5">
+    <prompt lang="he">מהו מבנה האלקטרונים של תת-הרמות החיצוניות של נחושת במצב היסוד?</prompt>
+    <answer correct="false">3d9 4s2</answer>
+    <answer correct="false">3d10 4s2</answer>
+    <answer correct="false">3d8 4s2 4p1</answer>
+    <answer correct="true">3d10 4s1</answer>
+    <explanation lang="he">תת-רמה 3d מלאה יציבה במיוחד, ולכן אלקטרון אחד עובר מ-4s ל-3d ומתקבל 3d10 4s1 במקום 3d9 4s2.</explanation>
+  </question>
+  <question id="sci_chemistry_162" level="5">
+    <prompt lang="he">כמה אלקטרונים לא מזווגים יש באטום ברזל במצב היסוד?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">4</answer>
+    <explanation lang="he">לברזל 3d6: לפי כלל הונד חמישה אלקטרונים נכנסים כל אחד לאורביטל משלו, והשישי מזדווג. נשארים 4 לא מזווגים.</explanation>
+  </question>
+  <question id="sci_chemistry_163" level="5">
+    <prompt lang="he">כמה אורביטלים יש בתת-רמה f?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">14</answer>
+    <explanation lang="he">ל-f המספר הקוונטי l = 3, ולכן יש 2l + 1 = 7 אורביטלים, שמכילים יחד עד 14 אלקטרונים.</explanation>
+  </question>
+  <question id="sci_chemistry_164" level="5">
+    <prompt lang="he">מהו סדר הקשר של כל קשר O-O באוזון, O3?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">1.5</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="he">לאוזון שני מבני רזוננס, ובכל אחד קשר יחיד וקשר כפול. בממוצע כל קשר הוא 1.5, ושני הקשרים שווים באורכם.</explanation>
+  </question>
+  <question id="sci_chemistry_165" level="5">
+    <prompt lang="he">איזו תכונה של O2 מוסברת בתורת האורביטלים המולקולריים אבל לא במבנה לואיס פשוט?</prompt>
+    <answer correct="false">נקודת הרתיחה הגבוהה שלו</answer>
+    <answer correct="false">הקשר המשולש שבו</answer>
+    <answer correct="false">האופי היוני שלו</answer>
+    <answer correct="true">היותו פראמגנטי</answer>
+    <explanation lang="he">בתורת האורביטלים המולקולריים יש ל-O2 שני אלקטרונים לא מזווגים באורביטלי π*, ולכן חמצן נוזלי נמשך למגנט.</explanation>
+  </question>
+  <question id="sci_chemistry_166" level="5">
+    <prompt lang="he">מהי הצורה המרחבית של XeF4?</prompt>
+    <answer correct="false">טטראהדרית</answer>
+    <answer correct="true">ריבועית מישורית</answer>
+    <answer correct="false">נדנדה</answer>
+    <answer correct="false">פירמידה ריבועית</answer>
+    <explanation lang="he">לקסנון ארבעה קשרים ושני זוגות לא קושרים. הזוגות תופסים צדדים מנוגדים של אוקטהדר, והפלואורים נשארים בריבוע.</explanation>
+  </question>
+  <question id="sci_chemistry_167" level="5">
+    <prompt lang="he">מהי הצורה המרחבית של SF4?</prompt>
+    <answer correct="true">נדנדה</answer>
+    <answer correct="false">טטראהדרית</answer>
+    <answer correct="false">ריבועית מישורית</answer>
+    <answer correct="false">פירמידה משולשת</answer>
+    <explanation lang="he">לגופרית ארבעה קשרים וזוג לא קושר אחד. הזוג תופס מקום במישור המשולש של דו-פירמידה, והצורה מזכירה נדנדה.</explanation>
+  </question>
+  <question id="sci_chemistry_168" level="5">
+    <prompt lang="he">למה אנרגיית הסריג של MgO גבוהה בהרבה מזו של NaCl?</prompt>
+    <answer correct="false">יוני הנתרן קטנים מיוני המגנזיום</answer>
+    <answer correct="false">ב-MgO יש קשרים קוולנטיים</answer>
+    <answer correct="false">MgO הוא מתכת ולא מלח</answer>
+    <answer correct="true">ליונים שלו מטען כפול מזה של NaCl</answer>
+    <explanation lang="he">המשיכה בין יונים גדלה עם מכפלת המטענים: 2 כפול 2 ב-MgO לעומת 1 כפול 1 ב-NaCl, והיונים ב-MgO גם קטנים יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_169" level="5">
+    <prompt lang="he">המסיסות המולרית של CaF2 היא s. מהו ה-Ksp שלו במונחי s?</prompt>
+    <answer correct="false">s²</answer>
+    <answer correct="false">2s³</answer>
+    <answer correct="true">4s³</answer>
+    <answer correct="false">27s⁴</answer>
+    <explanation lang="he">CaF2 מתפרק ליון סידן אחד ולשני יוני פלואוריד: Ksp = s × (2s)² = 4s³.</explanation>
+  </question>
+  <question id="sci_chemistry_170" level="5">
+    <prompt lang="he">בבופר יש ריכוזים שווים של חומצה חלשה ושל הבסיס המצומד שלה. מהו ה-pH?</prompt>
+    <answer correct="true">שווה ל-pKa של החומצה</answer>
+    <answer correct="false">בדיוק 7</answer>
+    <answer correct="false">14 פחות ה-pKa</answer>
+    <answer correct="false">חצי מה-pKa</answer>
+    <explanation lang="he">לפי משוואת הנדרסון-הסלבלך, pH = pKa + log של היחס בין הבסיס לחומצה. כשהם שווים הלוג הוא אפס, ו-pH = pKa.</explanation>
+  </question>
+  <question id="sci_chemistry_171" level="5">
+    <prompt lang="he">מהו בקירוב ה-pH של חומצה אצטית בריכוז 0.1 M (pKa = 4.74)?</prompt>
+    <answer correct="false">1.0</answer>
+    <answer correct="false">4.7</answer>
+    <answer correct="false">3.7</answer>
+    <answer correct="true">2.9</answer>
+    <explanation lang="he">לחומצה חלשה pH ≈ ½(pKa − log C) = ½(4.74 + 1) ≈ 2.87, כלומר בערך 2.9.</explanation>
+  </question>
+  <question id="sci_chemistry_172" level="5">
+    <prompt lang="he">תגובה היא מסדר שני ביחס ל-A. פי כמה גדל הקצב כשמכפילים את הריכוז של A?</prompt>
+    <answer correct="false">פי 2</answer>
+    <answer correct="false">פי 8</answer>
+    <answer correct="true">פי 4</answer>
+    <answer correct="false">פי 16</answer>
+    <explanation lang="he">בסדר שני הקצב הוא k[A]², ולכן הכפלת הריכוז מגדילה את הקצב פי 2² = 4.</explanation>
+  </question>
+  <question id="sci_chemistry_173" level="5">
+    <prompt lang="he">מה מיוחד בזמן מחצית החיים של תגובה מסדר ראשון?</prompt>
+    <answer correct="true">הוא אינו תלוי בכמות ההתחלתית</answer>
+    <answer correct="false">הוא מוכפל בכל מחצית חיים</answer>
+    <answer correct="false">הוא זהה בכל התגובות</answer>
+    <answer correct="false">הוא גדל עם הריכוז</answer>
+    <explanation lang="he">בתגובה מסדר ראשון t½ = ln2 / k. הוא תלוי רק בקבוע הקצב, ולכן זהה בכל ריכוז התחלתי, כמו בדעיכה רדיואקטיבית.</explanation>
+  </question>
+  <question id="sci_chemistry_174" level="5">
+    <prompt lang="he">במשוואת ארניוס k = A·e^(-Ea/RT), מהו A?</prompt>
+    <answer correct="false">אנרגיית השפעול</answer>
+    <answer correct="true">הגורם הקדם-מעריכי</answer>
+    <answer correct="false">הטמפרטורה המוחלטת</answer>
+    <answer correct="false">קבוע הגזים</answer>
+    <explanation lang="he">A הוא הגורם הקדם-מעריכי, או גורם התדירות. הוא משקף כמה פעמים מולקולות מתנגשות בכיוון המתאים.</explanation>
+  </question>
+  <question id="sci_chemistry_175" level="5">
+    <prompt lang="he">לתגובה ΔH &gt; 0 ו-ΔS &gt; 0. מתי היא ספונטנית?</prompt>
+    <answer correct="false">בכל טמפרטורה</answer>
+    <answer correct="true">רק בטמפרטורות גבוהות</answer>
+    <answer correct="false">רק בטמפרטורות נמוכות</answer>
+    <answer correct="false">אף פעם</answer>
+    <explanation lang="he">ΔG = ΔH − TΔS. כש-ΔS חיובי, בטמפרטורה גבוהה מספיק האיבר TΔS גובר על ΔH, ו-ΔG נעשה שלילי.</explanation>
+  </question>
+  <question id="sci_chemistry_176" level="5">
+    <prompt lang="he">אם קבוע שיווי המשקל K של תגובה גדול מ-1, מה הסימן של ΔG°?</prompt>
+    <answer correct="true">שלילי</answer>
+    <answer correct="false">חיובי</answer>
+    <answer correct="false">אפס</answer>
+    <answer correct="false">אי אפשר לדעת</answer>
+    <explanation lang="he">ΔG° = −RT ln K. כש-K גדול מ-1, ln K חיובי, ולכן ΔG° שלילי והתוצרים מועדפים.</explanation>
+  </question>
+  <question id="sci_chemistry_177" level="5">
+    <prompt lang="he">פוטנציאל החיזור התקני של נחושת הוא 0.34 V ושל אבץ מינוס 0.76 V. מהו E° של תא אבץ-נחושת?</prompt>
+    <answer correct="false">0.42 V</answer>
+    <answer correct="true">1.10 V</answer>
+    <answer correct="false">מינוס 1.10 V</answer>
+    <answer correct="false">0.76 V</answer>
+    <explanation lang="he">E° של התא הוא E° בקתודה פחות E° באנודה: 0.34 פחות מינוס 0.76, כלומר 1.10 V. הנחושת מתחזרת והאבץ מתחמצן.</explanation>
+  </question>
+  <question id="sci_chemistry_178" level="5">
+    <prompt lang="he">זרם של 9.65 A עובר 1000 שניות בתמיסת CuSO4. כמה נחושת שוקעת?</prompt>
+    <answer correct="false">0.1 mol</answer>
+    <answer correct="false">0.2 mol</answer>
+    <answer correct="true">0.05 mol</answer>
+    <answer correct="false">0.025 mol</answer>
+    <explanation lang="he">המטען הוא 9650 C, כלומר 0.1 מול אלקטרונים (F ≈ 96,500 C למול). כל יון נחושת צריך 2 אלקטרונים, ולכן שוקעים 0.05 מול.</explanation>
+  </question>
+  <question id="sci_chemistry_179" level="5">
+    <prompt lang="he">מה הופך אטום פחמן למרכז כירלי?</prompt>
+    <answer correct="false">יש לו קשר כפול</answer>
+    <answer correct="false">הוא נמצא בטבעת</answer>
+    <answer correct="false">יש לו זוג לא קושר</answer>
+    <answer correct="true">ארבע קבוצות שונות קשורות אליו</answer>
+    <explanation lang="he">פחמן עם ארבע קבוצות שונות אינו זהה לתמונת המראה שלו, ולכן יש לו שני אננטיומרים, כמו יד ימין ויד שמאל.</explanation>
+  </question>
+  <question id="sci_chemistry_180" level="5">
+    <prompt lang="he">מה קורה למבנה המרחבי של פחמן כירלי בתגובת SN2?</prompt>
+    <answer correct="false">הוא נשמר</answer>
+    <answer correct="true">הוא מתהפך</answer>
+    <answer correct="false">נוצרת תערובת רצמית</answer>
+    <answer correct="false">הוא נעשה מישורי לצמיתות</answer>
+    <explanation lang="he">הנוקלאופיל תוקף מהצד שמול הקבוצה העוזבת, והמבנה מתהפך כמו מטרייה ברוח. זה נקרא היפוך ולדן.</explanation>
+  </question>
+  <question id="sci_chemistry_181" level="5">
+    <prompt lang="he">HBr מתחבר לפרופן (פרופילן) בלי נוכחות פרוקסידים. מהו התוצר העיקרי?</prompt>
+    <answer correct="false">1-ברומופרופאן</answer>
+    <answer correct="false">פרופאן</answer>
+    <answer correct="true">2-ברומופרופאן</answer>
+    <answer correct="false">1,2-דיברומופרופאן</answer>
+    <explanation lang="he">לפי כלל מרקובניקוב המימן נקשר לפחמן שיש עליו יותר מימנים והברום לפחמן האמצעי, דרך קרבוקטיון משני יציב יותר.</explanation>
+  </question>
+  <question id="sci_chemistry_182" level="5">
+    <prompt lang="he">לפי כלל הוקל, כמה אלקטרוני π צריכים להיות בטבעת מישורית כדי שתהיה ארומטית?</prompt>
+    <answer correct="false">4n</answer>
+    <answer correct="false">2n</answer>
+    <answer correct="false">4n + 1</answer>
+    <answer correct="true">4n + 2</answer>
+    <explanation lang="he">טבעת מישורית ומצומדת עם 4n + 2 אלקטרוני π היא ארומטית. לבנזן יש 6, כלומר n = 1.</explanation>
+  </question>
+  <question id="sci_chemistry_183" level="5">
+    <prompt lang="he">למה בנזן עובר בדרך כלל התמרה ולא סיפוח?</prompt>
+    <answer correct="false">אין בו אלקטרוני π</answer>
+    <answer correct="false">סיפוח מהיר מדי</answer>
+    <answer correct="true">התמרה שומרת על הטבעת ארומטית</answer>
+    <answer correct="false">הוא לא יכול להגיב עם ברום</answer>
+    <explanation lang="he">בהתמרה מוחלף אטום מימן והמערכת הארומטית היציבה נשמרת. סיפוח היה הורס את הארומטיות, וזה דורש אנרגיה רבה.</explanation>
+  </question>
+  <question id="sci_chemistry_184" level="5">
+    <prompt lang="he">מגיב גריניאר מגיב עם קטון, ואחר כך מוסיפים חומצה. מה נוצר?</prompt>
+    <answer correct="false">כוהל ראשוני</answer>
+    <answer correct="false">חומצה קרבוקסילית</answer>
+    <answer correct="false">אלדהיד</answer>
+    <answer correct="true">כוהל שלישוני</answer>
+    <explanation lang="he">קבוצת ה-R של מגיב גריניאר נקשרת לפחמן הקרבונילי. בקטון כבר יש עליו שתי קבוצות R, ולכן מתקבל כוהל שלישוני.</explanation>
+  </question>
+  <question id="sci_chemistry_185" level="5">
+    <prompt lang="he">איזה סוג כוהל אינו מתחמצן בדיכרומט בסביבה חומצית?</prompt>
+    <answer correct="false">כוהל ראשוני</answer>
+    <answer correct="false">כוהל שניוני</answer>
+    <answer correct="false">מתנול</answer>
+    <answer correct="true">כוהל שלישוני</answer>
+    <explanation lang="he">בכוהל שלישוני אין אטום מימן על הפחמן שנושא את ה-OH, ולכן אי אפשר ליצור קשר C=O בלי לשבור קשר C-C.</explanation>
+  </question>
+  <question id="sci_chemistry_186" level="5">
+    <prompt lang="he">אילו קשרים מחזיקים את צורת סליל האלפא בחלבון?</prompt>
+    <answer correct="false">גשרי די-סולפיד</answer>
+    <answer correct="true">קשרי מימן לאורך השלד</answer>
+    <answer correct="false">קשרים יוניים בין שיירים</answer>
+    <answer correct="false">קשרים פפטידיים</answer>
+    <explanation lang="he">בסליל אלפא קבוצת C=O של כל חומצת אמינו יוצרת קשר מימן עם קבוצת N-H שנמצאת ארבע חומצות אמינו הלאה.</explanation>
+  </question>
+  <question id="sci_chemistry_187" level="5">
+    <prompt lang="he">בקינטיקה של מיכאליס-מנטן, למה שווה Km?</prompt>
+    <answer correct="false">קצב התגובה המרבי</answer>
+    <answer correct="false">ריכוז האנזים</answer>
+    <answer correct="true">ריכוז המצע שבו הקצב חצי מ-Vmax</answer>
+    <answer correct="false">הקצב כשאין מצע</answer>
+    <explanation lang="he">Km הוא ריכוז המצע שבו קצב התגובה מגיע למחצית הקצב המרבי. Km נמוך מעיד בדרך כלל על קישור חזק של המצע.</explanation>
+  </question>
+  <question id="sci_chemistry_188" level="5">
+    <prompt lang="he">מה קורה למספר האטומי בפליטת פוזיטרון (דעיכת בטא פלוס)?</prompt>
+    <answer correct="false">גדל ב-1</answer>
+    <answer correct="false">קטן ב-2</answer>
+    <answer correct="true">קטן ב-1</answer>
+    <answer correct="false">לא משתנה</answer>
+    <explanation lang="he">בגרעין פרוטון הופך לנייטרון ופולט פוזיטרון, ולכן המספר האטומי קטן ב-1 ומספר המסה לא משתנה.</explanation>
+  </question>
+  <question id="sci_chemistry_189" level="5">
+    <prompt lang="he">איזה יסוד מילא את המקום שמנדלייב קרא לו אקה-סיליקון?</prompt>
+    <answer correct="false">גליום</answer>
+    <answer correct="false">סקנדיום</answer>
+    <answer correct="false">בדיל</answer>
+    <answer correct="true">גרמניום</answer>
+    <explanation lang="he">מנדלייב חזה ב-1871 את תכונות האקה-סיליקון. גרמניום, שהתגלה ב-1886, התאים לתחזית כמעט בדיוק.</explanation>
+  </question>
+  <question id="sci_chemistry_190" level="5">
+    <prompt lang="he">איזה מהיונים האיזואלקטרוניים האלה הוא הקטן ביותר?</prompt>
+    <answer correct="true">יון מגנזיום</answer>
+    <answer correct="false">יון נתרן</answer>
+    <answer correct="false">יון פלואוריד</answer>
+    <answer correct="false">יון אוקסיד (חמצן)</answer>
+    <explanation lang="he">בכל ארבעת היונים יש 10 אלקטרונים. למגנזיום הכי הרבה פרוטונים, 12, ולכן הוא מושך את ענן האלקטרונים הכי חזק.</explanation>
+  </question>
+  <question id="sci_chemistry_191" level="5">
+    <prompt lang="he">מהי חומצת לואיס?</prompt>
+    <answer correct="false">תורמת פרוטונים</answer>
+    <answer correct="false">חומר שמעלה את ה-pH</answer>
+    <answer correct="false">תורמת זוג אלקטרונים</answer>
+    <answer correct="true">מקבלת זוג אלקטרונים</answer>
+    <explanation lang="he">חומצת לואיס מקבלת זוג אלקטרונים, כמו BF3 שמקבל את הזוג הלא קושר של אמוניה. בסיס לואיס תורם את הזוג.</explanation>
+  </question>
+  <question id="sci_chemistry_192" level="5">
+    <prompt lang="he">לאיזו תמיסה מימית בריכוז 1 mol/kg יש נקודת הרתיחה הגבוהה ביותר?</prompt>
+    <answer correct="false">גלוקוז</answer>
+    <answer correct="false">סוכרוז</answer>
+    <answer correct="false">NaCl</answer>
+    <answer correct="true">CaCl2</answer>
+    <explanation lang="he">העלאת נקודת הרתיחה תלויה במספר החלקיקים המומסים. CaCl2 מתפרק לשלושה יונים, NaCl לשניים, והסוכרים לא מתפרקים.</explanation>
+  </question>
+  <question id="sci_chemistry_193" level="5">
+    <prompt lang="he">באילו תנאים גז אמיתי סוטה הכי הרבה מהתנהגות של גז אידיאלי?</prompt>
+    <answer correct="true">לחץ גבוה וטמפרטורה נמוכה</answer>
+    <answer correct="false">לחץ נמוך וטמפרטורה גבוהה</answer>
+    <answer correct="false">לחץ נמוך וטמפרטורה נמוכה</answer>
+    <answer correct="false">לחץ גבוה וטמפרטורה גבוהה</answer>
+    <explanation lang="he">בלחץ גבוה הנפח של המולקולות עצמן חשוב, ובטמפרטורה נמוכה המשיכה ביניהן משמעותית. המודל האידיאלי מזניח את שניהם.</explanation>
+  </question>
+  <question id="sci_chemistry_194" level="5">
+    <prompt lang="he">מוסיפים ארגון לשיווי משקל של גזים בנפח קבוע. מה קורה?</prompt>
+    <answer correct="true">שיווי המשקל לא זז</answer>
+    <answer correct="false">הוא זז לצד עם פחות מולים של גז</answer>
+    <answer correct="false">הוא זז לצד עם יותר מולים של גז</answer>
+    <answer correct="false">קבוע שיווי המשקל גדל</answer>
+    <explanation lang="he">הלחץ הכולל עולה, אבל הריכוזים והלחצים החלקיים של הגזים המגיבים לא משתנים, ולכן שיווי המשקל לא זז.</explanation>
+  </question>
+  <question id="sci_chemistry_195" level="5">
+    <prompt lang="he">מוסיפים NaCl לתמיסה רוויה של AgCl. מה קורה למסיסות של AgCl?</prompt>
+    <answer correct="false">היא גדלה</answer>
+    <answer correct="true">היא קטנה</answer>
+    <answer correct="false">היא לא משתנה</answer>
+    <answer correct="false">קודם גדלה ואז קטנה</answer>
+    <explanation lang="he">זו השפעת היון המשותף: יוני הכלוריד הנוספים מזיזים את שיווי המשקל של AgCl לכיוון המוצק, ופחות AgCl מתמוסס.</explanation>
+  </question>
+  <question id="sci_chemistry_196" level="5">
+    <prompt lang="he">למה אנרגיית היינון הראשונה של חמצן נמוכה מזו של חנקן?</prompt>
+    <answer correct="false">לחמצן פחות פרוטונים</answer>
+    <answer correct="true">אלקטרונים מזווגים ב-2p דוחים זה את זה</answer>
+    <answer correct="false">אטום החמצן גדול יותר</answer>
+    <answer correct="false">האלקטרון החיצוני שלו נמצא באורביטל 3s</answer>
+    <explanation lang="he">בחנקן יש אלקטרון אחד בכל אורביטל 2p. בחמצן יש אורביטל אחד עם זוג, והדחייה בתוכו מקלה על הוצאת אלקטרון.</explanation>
+  </question>
+  <question id="sci_chemistry_197" level="5">
+    <prompt lang="he">באלקטרוליזה של תמיסת NaCl מרוכזת (מי מלח), מה נוצר בקתודה?</prompt>
+    <answer correct="false">מתכת נתרן</answer>
+    <answer correct="false">גז כלור</answer>
+    <answer correct="true">גז מימן</answer>
+    <answer correct="false">גז חמצן</answer>
+    <explanation lang="he">בתמיסה מימית קל יותר לחזר מים מאשר יוני נתרן, ולכן בקתודה משתחרר גז מימן ונוצרים יוני הידרוקסיד.</explanation>
+  </question>
+  <question id="sci_chemistry_198" level="5">
+    <prompt lang="he">איזה נפח של H2SO4 בריכוז 0.05 M סותר 25 mL של NaOH בריכוז 0.1 M?</prompt>
+    <answer correct="true">25 mL</answer>
+    <answer correct="false">50 mL</answer>
+    <answer correct="false">12.5 mL</answer>
+    <answer correct="false">100 mL</answer>
+    <explanation lang="he">ב-NaOH יש 2.5 מילימול. כל מולקולת H2SO4 מוסרת שני פרוטונים, ולכן דרושים 1.25 מילימול: 1.25 חלקי 0.05 = 25 mL.</explanation>
+  </question>
+  <question id="sci_chemistry_199" level="5">
+    <prompt lang="he">מהי ההכלאה של כל אטום פחמן באתן (אתילן), C2H4?</prompt>
+    <answer correct="true">sp2</answer>
+    <answer correct="false">sp</answer>
+    <answer correct="false">sp3</answer>
+    <answer correct="false">sp3d</answer>
+    <explanation lang="he">כל פחמן קשור לשלושה אטומים ואין לו זוגות לא קושרים, ולכן הוא sp2 בזוויות של כ-120 מעלות. האורביטל p שנשאר יוצר את קשר הפאי.</explanation>
+  </question>
+  <question id="sci_chemistry_200" level="5">
+    <prompt lang="he">איזה עיקרון קובע שאין באטום שני אלקטרונים עם אותם ארבעה מספרים קוונטיים?</prompt>
+    <answer correct="false">כלל הונד</answer>
+    <answer correct="false">עקרון הבנייה (אופבאו)</answer>
+    <answer correct="true">עקרון האיסור של פאולי</answer>
+    <answer correct="false">עקרון אי-הוודאות של הייזנברג</answer>
+    <explanation lang="he">לפי עקרון האיסור של פאולי, באורביטל אחד יכולים להיות לכל היותר שני אלקטרונים, והספינים שלהם הפוכים.</explanation>
+  </question>
+</question-bank>

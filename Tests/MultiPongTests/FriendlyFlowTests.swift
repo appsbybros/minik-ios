@@ -39,8 +39,9 @@ final class FriendlyFlowTests: XCTestCase {
         XCTAssertThrowsError(try MPRules.join(active, MPIdentity(id: "c", name: "C")))
     }
 
-    // Kotlin: eitherHumanCanFinishAtEveryFriendlyPhaseButOutsidersCannot
-    func testEitherHumanCanFinishAtEveryFriendlyPhaseButOutsidersCannot() throws {
+    // Lead QA 1206: only the host closes a friendly room for everyone; a guest only leaves it.
+    // Kotlin: onlyTheHostCanCloseAtEveryFriendlyPhase
+    func testOnlyTheHostCanCloseAtEveryFriendlyPhase() throws {
         let full = try MPRules.join(room(), MPIdentity(id: "b", name: "B"))
         let active = try MPRules.start(full, actor: "a")
         let phases: [MPMatchPhase] = [.waiting, .ready, .playing, .finished, .cancelled]
@@ -52,7 +53,7 @@ final class FriendlyFlowTests: XCTestCase {
                 return record
             }
             XCTAssertTrue(MPRules.canFinishFriendly(s, actor: "a"), "\(phase)")
-            XCTAssertTrue(MPRules.canFinishFriendly(s, actor: "b"), "\(phase)")
+            XCTAssertFalse(MPRules.canFinishFriendly(s, actor: "b"), "\(phase)")
             XCTAssertFalse(MPRules.canFinishFriendly(s, actor: "outsider"), "\(phase)")
             var tournament = s
             tournament.kind = .tournament

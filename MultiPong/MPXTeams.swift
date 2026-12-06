@@ -1,5 +1,13 @@
 import SwiftUI
 
+/// Android 21237ac CrossOnlineTeamsActivity.showEnd: the finished online team match's result card (MatchResultDialog): the title,
+/// the two teams' rows (winning team first, in their seat colours) and whether this phone's team won (confetti).
+struct CrossTeamsEnd: Equatable {
+    let title: String
+    let rows: [MPXResultRow]
+    let won: Bool
+}
+
 /// One place of the team lobby (Android LobbyPlayer).
 struct MPXLobbyPlayer: Identifiable {
     var seat: Int
@@ -27,6 +35,10 @@ struct MPXLobbyPlayer: Identifiable {
     @Published var help = false
     @Published var shareText: String?
     @Published private(set) var revision = 0
+    /// Android 21237ac `endDialog`: the result card of the finished match, shown on every phone after the deciding point's tail.
+    @Published private(set) var end: CrossTeamsEnd?
+    /// Android `endSeenAt`: when this phone first saw the finished room with its result (uptime ms; 0 = not yet).
+    private var endSeenAt: Int64 = 0
     /// Android `cross/close_camera` (a9140c3), shared with the other cross courts; off by default.
     @Published var actionCamera: Bool { didSet { preferences.crossCloseCamera = actionCamera; court?.fullScreen = actionCamera } }
     private(set) var link: CrossTeamRoom?
@@ -89,15 +101,27 @@ struct MPXLobbyPlayer: Identifiable {
             // render() runs at 50 Hz during play: publish only real changes, so the view isn't rebuilt every frame.
             if page != .game { page = .game }
             let next: String
-            if let outcome = CrossText.teamOutcome(game, local: r.localSeat, hebrew) { next = outcome }
+            // Android cd336d3: the team outcome names the players as the court does.
+            if let outcome = CrossText.teamOutcome(game, local: r.localSeat, names: court?.names, hebrew) { next = outcome }
             else if r.phase == "finished" { next = tr("Match complete", "המשחק הסתיים") }
             else if r.waiting { next = tr("Waiting for every player to return", "ממתינים שכל השחקנים יחזרו") }
             // Android 971e958: wait for the teammate's high pass to bounce, then swipe up through it (catalog languages).
             else if game.receivingSet { next = CrossText.receivingSetTip(game, hebrew) }
-            else if game.referee.mayServe(r.localSeat) { next = tr("Tap another court to serve", "הקישו על שולחן אחר להגשה") }
-            else { next = CrossText.setTip(game, hebrew) ?? tr("Move your paddle to the ball", "הזיזו את המחבט לכדור") }
+            // Android 0b03418: the serve and play hints at the room's control level (Pro swipes; Beginner meets the ball).
+            else if game.referee.mayServe(r.localSeat) { next = CrossText.teamServeTip(game, hebrew, tap: tr("Tap another court to serve", "הקישו על שולחן אחר להגשה")) }
+            else { next = CrossText.setTip(game, hebrew) ?? CrossText.teamPlayTip(game, hebrew, beginner: tr("Move your paddle to the ball", "הזיזו את המחבט לכדור")) }
             if hint != next { hint = next }
             court?.acceptsInput = !r.waiting && r.phase == "playing"
+            // Android 21237ac (final QA of the v36 round): the end of the match: after the deciding point's tail, the result card on
+            // every phone.
+            if r.phase == "finished" && r.result != nil && endSeenAt == 0 {
+                endSeenAt = MPController.uptime
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(nanoseconds: UInt64(CrossTeamRoomEnd.tailMs) * 1_000_000)
+                    self?.render()
+                }
+            }
+            if end == nil && CrossTeamRoomEnd.resultDue(r.phase, score: r.result, seenAt: endSeenAt, now: MPController.uptime) { showEnd(r) }
             return
         }
         if r.phase == "lobby" { leaveCourt(); page = .lobby; revision += 1 }
@@ -109,12 +133,45 @@ struct MPXLobbyPlayer: Identifiable {
         scene.playCue = { [weak self] cue in self?.audio.play(cue.sound) }
         // The room's own clock runs the match; the court only draws it and takes input.
         scene.step = { _ in }
-        scene.names = game.seats.map { r.nameAt($0.index, hebrew: hebrew) }
+        // Android 84008a8: each name isolated in the reader's direction (`MatchText.inText`).
+        scene.names = game.seats.map { MPMatchText.inText(r.nameAt($0.index, hebrew: hebrew)) }
         scene.fullScreen = actionCamera
         court = scene
         scene.setActive(foreground)
     }
     private func leaveCourt() { court?.setActive(false); court = nil }
+    /// Android 21237ac `showEnd`: the title ("You won" or the winning team), each team's row with its score, and confetti for a win.
+    private func showEnd(_ r: CrossTeamRoom) {
+        guard let score = r.result, let g = r.game, let teams = g.teams, r.localSeat >= 0, r.localSeat < teams.seats.count else { return }
+        let localTeam = teams.seats[r.localSeat]
+        // Android ef36941: the team's names joined in the player's language (`CrossText.teamName`).
+        func name(_ team: Int) -> String {
+            CrossText.teamName(g.seats.filter { $0.index < teams.seats.count && teams.seats[$0.index] == team }.map { r.nameAt($0.index, hebrew: hebrew) }, hebrew: hebrew)
+        }
+        let won = score.winningTeam == localTeam
+        let title = won ? MPResultWords.youWon() : MPResultWords.winner(name(score.winningTeam))
+        let rows = CrossTeamRoomEnd.rows(score, localTeam: localTeam).map {
+            MPXResultRow(name: name($0.team), score: $0.score, winner: $0.won, color: MPXSeatColor.argb($0.team))
+        }
+        end = CrossTeamsEnd(title: title, rows: rows, won: won)
+    }
+    /// Android 21237ac `leaveFinished`: leaves the finished room for the previous screen.
+    func leaveFinished() {
+        end = nil
+        link?.leaveFinished(); link = nil
+        close()
+    }
+    /// Android 21237ac `playAgain`: a finished room cannot restart (CrossTeamRoomEnd): the host opens a new room of the same size, a
+    /// guest goes to the team-room page to enter its code.
+    func playAgain() {
+        guard let r = link else { return }
+        let stored = CrossWire.text(r.meta, "mode")
+        let size = stored.isEmpty ? mode : stored
+        let opens = CrossTeamRoomEnd.rematchOpensRoom(host: r.host)
+        end = nil; endSeenAt = 0
+        r.leaveFinished(); link = nil; leaveCourt(); mode = size
+        if opens { connect { $0.createFlexible(mode: size) } } else { setup() }
+    }
     var room: CrossTeamRoom? { link }
     /// The two team columns, the local player's team first.
     var groups: [[MPXLobbyPlayer]] {
@@ -142,6 +199,12 @@ struct MPXLobbyPlayer: Identifiable {
     }
     func current(_ seat: Int) -> String { link?.lineup.map { seat < $0.slots.count ? $0.slots[seat] : CrossLineup.empty } ?? CrossLineup.empty }
     func choose(_ seat: Int, _ value: String) { picker = nil; link?.chooseSlot(seat, value) }
+    /// Android 0b03418: the characters already pictured in the room's other places; no house player repeats one (no "Flare vs
+    /// Flare").
+    func pictured(except seat: Int) -> Set<String> {
+        guard let r = link else { return [] }
+        return Set((0..<r.capacity).filter { $0 != seat && r.occupied($0) }.map { r.characterAt($0) })
+    }
     func start() { link?.start() }
     func copyCode() {
         guard let value = link?.code else { return }
@@ -156,9 +219,12 @@ struct MPXLobbyPlayer: Identifiable {
 
     // ---- navigation ---------------------------------------------------------------------------------------------------------------
     /// Android navigateBack: no room closes the screen; a lobby is cancelled; a started match asks first (nobody replaces you).
+    /// Android 21237ac: after the end, Back leaves at once (`CrossTeamRoomEnd.leavesAtOnce`).
     func back() {
         guard let r = link else { close(); return }
-        if r.phase == "lobby" { cancelRoom() } else { confirmLeave = true }
+        if r.phase == "lobby" { cancelRoom() }
+        else if CrossTeamRoomEnd.leavesAtOnce(r.phase) { leaveFinished() }
+        else { confirmLeave = true }
     }
     func cancelRoom() {
         if cancelling { return }
@@ -188,11 +254,19 @@ struct MPXLobbyPlayer: Identifiable {
 @MainActor struct MPXTeamsView: View {
     @ObservedObject var model: CrossTeamsModel
     @State private var hint: String?
+    @ScaledMetric private var codeSize: CGFloat = 20
     private func tr(_ en: String, _ he: String) -> String { model.tr(en, he) }
     var body: some View {
         ZStack {
             MPXSunsetBackground().ignoresSafeArea()
             if model.page == .game { game } else { page }
+            // Android 21237ac: the finished match's result card over the court; Play again (green) and Menu (pink, first).
+            if let end = model.end {
+                MPXResultCard(title: end.title, rows: end.rows,
+                              primary: .init(title: tr("Play again", "לשחק שוב"), color: 0xff83dfad) { model.playAgain() },
+                              secondary: .init(title: tr("Menu", "תפריט"), color: MPXResultCard.pink) { model.leaveFinished() })
+                if end.won { MPVictoryConfetti().allowsHitTesting(false) }
+            }
             if let text = model.notice ?? hint {
                 VStack { Spacer(); Text(text).font(.callout.bold()).foregroundStyle(.white).multilineTextAlignment(.center).padding(12)
                     .background(Color.black.opacity(0.75), in: Capsule()).padding(.bottom, 36) }
@@ -227,7 +301,8 @@ struct MPXLobbyPlayer: Identifiable {
     private var page: some View {
         VStack(spacing: 0) {
             ZStack {
-                Text(title).font(.system(size: 22, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center).padding(.horizontal, 58)
+                // Android cd336d3: the page title is 24 (was 22).
+                Text(title).font(.system(size: 24, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center).padding(.horizontal, 58)
                 HStack {
                     Button { model.back() } label: {
                         Image(systemName: MPText.rtl ? "arrow.right" : "arrow.left").font(.system(size: 27, weight: .heavy)).frame(width: 48, height: 48)
@@ -259,10 +334,11 @@ struct MPXLobbyPlayer: Identifiable {
     private func text(_ value: String, _ size: CGFloat = 18) -> some View {
         Text(value).font(.system(size: size, weight: .bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.vertical, 8).padding(.horizontal, 4)
     }
-    /// Android e7f3f27: PongSpacing.ACTION_TOP_DP (16) above every action (was 20); 6fcb446 PongButton: labels 17 → 18.
+    /// Android e7f3f27: PongSpacing.ACTION_TOP_DP (16) above every action (was 20); 6fcb446 PongButton: labels 17 → 18. Android
+    /// 84008a8 `fitsOneLine`: one line while it fits (shrinking to 85 %), the letters' ink on the face's middle (UI rule 1).
     private func button(_ title: String, accent: Bool = false, fill: Color? = nil, ink: Color = MPXMenu.deepInk, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).font(.system(size: 18, weight: .semibold)).foregroundStyle(ink).multilineTextAlignment(.center)
+            MPButtonLabel(title, size: 18, weight: .semibold).foregroundStyle(ink)
                 .frame(maxWidth: .infinity, minHeight: 52).padding(.horizontal, 12)
                 .background(fill ?? (accent ? MPXMenu.gold : MPXMenu.cyan), in: RoundedRectangle(cornerRadius: 20))
         }.buttonStyle(.plain).padding(.top, MPSpacing.actionTop)
@@ -275,8 +351,13 @@ struct MPXLobbyPlayer: Identifiable {
         }.pickerStyle(.segmented)
         button(tr("Create team room", "יצירת חדר קבוצתי"), accent: true) { model.create() }
         MPXDivider()
-        TextField(tr("Room code", "קוד החדר"), text: Binding(get: { model.code }, set: { model.code = String($0.uppercased().prefix(6)) }))
-            .textInputAutocapitalization(.characters).autocorrectionDisabled().font(.title3.bold()).multilineTextAlignment(.center)
+        // Android 95fd3e6 PongCodeField: a left-to-right code field in any language; the hint (or the typed code) has its ink on the
+        // field's middle; in a right-to-left language the empty field's hint starts on the right.
+        let placeholder = tr("Room code", "קוד החדר")
+        TextField(placeholder, text: Binding(get: { model.code }, set: { model.code = String($0.uppercased().prefix(6)) }))
+            .textInputAutocapitalization(.characters).autocorrectionDisabled().font(.system(size: codeSize, weight: .bold))
+            .multilineTextAlignment(MPCodeField.alignment(empty: model.code.isEmpty, rtl: MPText.rtl))
+            .offset(y: MPTextInk.offset(model.code.isEmpty ? placeholder : model.code, font: UIFont.systemFont(ofSize: codeSize, weight: .bold)))
             .foregroundStyle(MPXMenu.deepInk).padding(12).frame(minHeight: 52)
             .background(Color.white, in: RoundedRectangle(cornerRadius: 12)).overlay(RoundedRectangle(cornerRadius: 12).stroke(Color(white: 0.75)))
             // Android e7f3f27: no space below the code field; Join keeps its own 16 pt above.
@@ -358,7 +439,9 @@ struct MPXLobbyPlayer: Identifiable {
                     }
                     Text(tr("House players", "שחקני הבית")).font(.system(size: 19, weight: .bold))
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 12) {
-                        ForEach(MPRoster.all.filter { "b:" + $0.id != current }) { bot in
+                        // Android 0b03418: no house player who looks like someone in the room's other places.
+                        let pictured = model.pictured(except: seat)
+                        ForEach(MPRoster.all.filter { "b:" + $0.id != current && !pictured.contains($0.id) }) { bot in
                             Button { model.choose(seat, "b:" + bot.id) } label: {
                                 VStack { MPXPortrait(character: bot.id).frame(height: 96); Text(bot.name(hebrew: model.hebrew)).font(.system(size: 14, weight: .bold)).foregroundStyle(MPXMenu.deepInk) }
                                     .padding(6).frame(maxWidth: .infinity).background(Color(red: 0xe5 / 255, green: 0xf7 / 255, blue: 0xf1 / 255), in: RoundedRectangle(cornerRadius: 18))
@@ -388,9 +471,9 @@ struct MPXLobbyPlayer: Identifiable {
         } status: { wide in
             VStack(spacing: 2) {
                 Text(tr("Team match", "משחק קבוצתי")).font(.system(size: 20, weight: .bold)).environment(\.layoutDirection, .leftToRight)
-                // Android 1fc4bc2: the hint follows the reading direction's start edge (the title stays centred).
-                Text(model.hint).font(.system(size: 15, weight: .bold)).multilineTextAlignment(.leading).lineLimit(wide ? 12 : 4)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                // Android cd336d3 (owner's report 21.2): the explanation is centred under the "Team match" heading.
+                Text(model.hint).font(.system(size: 15, weight: .bold)).multilineTextAlignment(.center).lineLimit(wide ? 12 : 4)
+                    .frame(maxWidth: .infinity, alignment: .center)
             }
             .foregroundStyle(.white).frame(maxWidth: .infinity).padding(.horizontal, 8).padding(.vertical, 6)
             .background(MPXMenu.hud, in: RoundedRectangle(cornerRadius: 14)).padding(.horizontal, 4)

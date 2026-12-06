@@ -3,7 +3,7 @@ import Metal
 import QuartzCore
 import simd
 
-// Port of view/TripleShotPremiumRenderer.kt (TripleShotGame 6c38131), statement by statement (spec 06 sections 3.4,
+// Port of view/TripleShotPremiumRenderer.kt (Android 890dd28), statement by statement (spec 06 sections 3.4,
 // 4.1-4.10, 4.13, 7, 8 and 9.3). The GLSurfaceView.Renderer becomes a Metal renderer driven from the main thread:
 // TripleShotGpuWorldView calls `onSurfaceCreated` / `onSurfaceChanged` / `onDrawFrame` from AChoreographer's
 // post-traversal phase (after the court views submitted this vsync's snapshot), so everything that was @Volatile or
@@ -30,6 +30,34 @@ import simd
 // Android PIXELS (the surface size in px), DESIGN section 9. android.opengl.Matrix.invertM/multiplyMV are ported
 // exactly (Float maths in the AOSP order). Diagnostics (frame-gap histogram, TRIPLE_GPU/TRIPLE_PLAY/TRIPLE_TEXTURE
 // logs) are kept; glGetError -> the previous command buffer's error, glGetString -> the Metal device name.
+// f5bc7f9 (ec35c84): my team's rings are modes 11 (teammates, deep teal) and 12 (me, thicker mint), and team games
+// draw a bobbing mode-10 arrow (MARKER_WIDTH x MARKER_HEIGHT) over the controlled player, depth test off.
+// 2ba5512: `socket` puts a dribbled ball at the bottom of the dribbling hand of the picture on screen at the top of
+// every bounce (TripleShotHandSockets, game/DribbleBall), crossovers carry it through the floor to the other hand
+// (ac5edd6, 856864a); the floor calibration of every court, the 1-on-1 near-end limit (uFloorEnd) and the ground
+// colour of the four magical courts (uGround, drawn with the court picture bound for its sky) come from
+// TripleShotCourtFloorCalibration (1954eb9, ba178d9, 45f3262).
+// fea74ed: players drawn PlayerSize.WORLD_SCALE bigger with their shadows and fallback sockets (58296b9); each basket's
+// net drawn after the balls in its own NetReaction pose, a free ball inside it pushing the cords out (drawNets,
+// uNetCenter / uNetPose / uNetBall, 33e7e87); a dunker coming at the rim from the camera's side drawn in front of the
+// rim, its quad and ball scaled about the lens (dunkPull, pullTowardEye, pullPoint, 6a25958); the floor laid like a
+// real court around the baskets (uTeamCourt / uTeamPaint / uTeamSide / uTeamApron: game/TeamCourtFloor,
+// game/OneOnOneCourtFloor, 1dd9986).
+// 6b21d6b: each character drawn at its real height (PlayerSize.characterScale: sprites, shadows, fallback sockets and
+// the redrawn hand, d01feaf); a held ball sits on the shooting palm of the new shooting pictures (ShotForm.ballOnPalm)
+// or at the measured point of three of Dunkicorn's shot pictures (TripleShotHandSockets.shotBall), a dribbled ball goes
+// round the body in its own front/back direction (bodyFacingDeg, game/DribbleMoves) at the rhythm's lead
+// (game/DribbleRhythm) and rides the dribbling hand (game/DribbleHand), which is redrawn over the ball and moved down
+// with it (drawDribbleHand); a held or dribbled ball behind a body is hidden (only a free ball keeps its faint
+// see-through pass); a side dunker is drawn in front of the net unless clearly behind the rim (DUNK_BEHIND_RIM_M)
+// (30884dd, 2720e9a); pictures drawn facing left are flipped the other way (`flip`, Sprite.drawnLeft), characters with
+// writing draw their own left-side pictures (BasketballLeftArt.instead) and never flip their front and back pictures
+// (Sprite.unflipped, 9936142); the three-quarter pictures (7a66b3d) have their own facing angles.
+// b0a04a9: a flipped picture is drawn about its mirrored anchor so the feet stay on the player's spot (drawnAnchorX,
+// ac2206a); a winged player is tapped on the body (actorBounds uses BasketballSpreadWings.bodyBox01, ac2206a); the
+// camera's eye is readable (cameraEye, 5964af7); a ball fades with its `alpha` (game/ShotAftermath, 6aeefb4).
+// 890dd28: `socket` is only where the ball is drawn; a 1-on-1 block is decided by game/BlockHand (the old block picture's
+// point, `blockDecision` from 35474fa / 521cb6c, is gone).
 
 /** Consumes immutable presentation state. Never advances physics, possession, AI or scores. */
 final class TripleShotPremiumRenderer {
@@ -44,6 +72,11 @@ final class TripleShotPremiumRenderer {
         let width: Int
         let height: Int
     }
+    /**
+     * [drawnLeft]: a side picture drawn facing left (TripleShotHandSockets.drawnFacingLeft, or a left-side picture of a
+     * character with writing, view/BasketballLeftArt), flipped to face right. [unflipped]: never drawn flipped (a front or
+     * back picture with writing). (Kotlin defaults false: every construction here passes both.)
+     */
     private struct Sprite {
         let frame: CharacterSpriteFrame?
         let region: TripleShotSpriteRegion
@@ -51,6 +84,20 @@ final class TripleShotPremiumRenderer {
         let height: Float
         let anchorX: Float
         let anchorY: Float
+        let drawnLeft: Bool
+        let unflipped: Bool
+    }
+    /** Whether the picture is drawn flipped: the state's mirror, turned round for a picture drawn facing left. */
+    private func flip(_ state: TripleShotPlayerRenderer.State, _ s: Sprite?) -> Bool {
+        return s?.unflipped != true && state.mirrorX != (s?.drawnLeft == true)
+    }
+    /**
+     * Where the feet are across the drawn picture: a flipped picture has its anchor mirrored too, so the feet stay on the
+     * player's spot (the ball and the hands are already mirrored round the anchor). It matters for pictures whose feet are
+     * off the middle, like the side spread-wing pictures (view/BasketballSpreadWings) with the wings behind the back.
+     */
+    private func drawnAnchorX(_ state: TripleShotPlayerRenderer.State, _ s: Sprite) -> Float {
+        return flip(state, s) ? 1 - s.anchorX : s.anchorX
     }
     private let selector = TripleShotPlayerRenderer(context: nil)
     private let density = AResources.density
@@ -145,14 +192,23 @@ final class TripleShotPremiumRenderer {
         guard let it = cameraFrame else { return nil }
         return TripleShotWorldMath.project(m: it.matrix, p: point, width: it.width, height: it.height)
     }
+    /** Where the lens is now (read-only; its starting place before the first frame). */
+    func cameraEye() -> CourtPoint { return camera.eye }
     func actorBounds(actor: TripleShotWorldActor) -> ARectF? {
         guard let s = sprite(actor: actor) else { return nil }
-        let left: Float = -s.width * s.anchorX
-        let top: Float = actor.position.y + s.height * s.anchorY
+        // Owner 2026-12-04: a winged player in the air is tapped on the body, not on the spread wings.
+        let box: ARectF? = s.frame.flatMap { BasketballSpreadWings.bodyBox01(resId: $0.resId) }
+        let flipped = flip(actor.state, s)
+        let x0: Float = box == nil ? 0 : (flipped ? 1 - box!.right : box!.left)
+        let x1: Float = box == nil ? 1 : (flipped ? 1 - box!.left : box!.right)
+        let anchor = drawnAnchorX(actor.state, s)
+        let left: Float = s.width * (x0 - anchor); let right: Float = s.width * (x1 - anchor)
+        let top: Float = actor.position.y + s.height * (s.anchorY - (box?.top ?? 0))
+        let bottom: Float = actor.position.y + s.height * (s.anchorY - (box?.bottom ?? 1))
         guard let a = project(point: CourtPoint(x: actor.position.x + left * TripleShotWorldMath.RIGHT_X, y: top,
                                                 z: actor.position.z + left * TripleShotWorldMath.RIGHT_Z)) else { return nil }
-        guard let b = project(point: CourtPoint(x: actor.position.x + (left + s.width) * TripleShotWorldMath.RIGHT_X, y: top - s.height,
-                                                z: actor.position.z + (left + s.width) * TripleShotWorldMath.RIGHT_Z)) else { return nil }
+        guard let b = project(point: CourtPoint(x: actor.position.x + right * TripleShotWorldMath.RIGHT_X, y: bottom,
+                                                z: actor.position.z + right * TripleShotWorldMath.RIGHT_Z)) else { return nil }
         return ARectF(kmin(a.first, b.first), kmin(a.second, b.second), kmax(a.first, b.first), kmax(a.second, b.second))
     }
     func screenGround(x: Float, y: Float) -> CourtPoint? {
@@ -180,54 +236,182 @@ final class TripleShotPremiumRenderer {
     private func sprite(actor: TripleShotWorldActor) -> Sprite? {
         let key = "actor:\(actor.state.characterId ?? "bob")"
         guard let regions = spriteRegions[key] else { return nil }
-        guard let resolved = selector.worldFrame(state: actor.state) else {
-            return regions[TripleShotPreparedTexture.VECTOR_REGION].map { Sprite(frame: nil, region: $0, width: 2.45, height: 2.45, anchorX: 0.5, anchorY: 0.9375) }
+        let resolvedFrame = selector.worldFrame(state: actor.state)
+        // Owner 2026-12-03: each character at its real height (game/PlayerSize.characterScale), every frame alike.
+        let bodyScale: Float = PlayerSize.characterScale(characterId: actor.state.characterId)
+        guard let resolved = resolvedFrame else {
+            return regions[TripleShotPreparedTexture.VECTOR_REGION].map { region -> Sprite in
+                let size = PlayerSize.scaledM(authoredM: 2.45, characterScale: bodyScale)
+                return Sprite(frame: nil, region: region, width: size, height: size, anchorX: 0.5, anchorY: 0.9375,
+                              drawnLeft: false, unflipped: false)
+            }
         }
-        let set = resolved.first, frame = resolved.second
+        let set = resolved.first, picture = resolved.second
+        // Characters with writing (view/BasketballLeftArt): a mirrored picture is drawn from its own left-side file.
+        let leftSide: CharacterSpriteFrame? = BasketballLeftArt.instead(
+            frame: picture, flipped: actor.state.mirrorX != TripleShotHandSockets.drawnFacingLeft(resId: picture.resId)
+        ).flatMap { regions[$0.resId] != nil ? $0 : nil }
+        let frame = leftSide ?? picture
         guard let region = regions[frame.resId] else { return nil }
-        let h: Float
-        if let targetHeightDp = frame.targetHeightDp {
-            h = targetHeightDp * 0.012
-        } else {
-            h = region.sourceHeight.toFloat() / set.referenceHeightPx * set.referenceHeightDp * 0.012
-        }
+        // Owner 2026-12-02: every player a little bigger next to the ball (game/PlayerSize).
+        let h: Float = PlayerSize.pictureHeightM(heightDp: frame.targetHeightDp
+            ?? (region.sourceHeight.toFloat() / set.referenceHeightPx * set.referenceHeightDp)) * bodyScale
         return Sprite(frame: frame, region: region, width: h * region.sourceWidth.toFloat() / region.sourceHeight.toFloat(), height: h,
-                      anchorX: frame.anchorX01, anchorY: frame.anchorY01)
+                      anchorX: frame.anchorX01, anchorY: frame.anchorY01,
+                      drawnLeft: leftSide != nil || TripleShotHandSockets.drawnFacingLeft(resId: frame.resId),
+                      unflipped: leftSide == nil && BasketballLeftArt.keepUnflipped(state: actor.state))
     }
+    /** Where the ball is drawn on [actor] (a 1-on-1 block is decided by game/BlockHand, not here). */
     func socket(actor: TripleShotWorldActor, inFront: Bool = true) -> CourtPoint {
         let s = sprite(actor: actor)
         let state = actor.state
+        let bodyScale: Float = PlayerSize.characterScale(characterId: state.characterId)
         var x: Float
         if let s = s, let frame = s.frame, frame.hasBallAnchor {
             x = (frame.ballSourceX! / s.region.sourceWidth.toFloat() - s.anchorX) * s.width
         } else {
-            x = 0.22
+            x = PlayerSize.scaledM(authoredM: 0.22, characterScale: bodyScale)
         }
         var y: Float
         if let s = s, let frame = s.frame, frame.hasBallAnchor {
             y = (s.anchorY - frame.ballSourceY! / s.region.sourceHeight.toFloat()) * s.height
         } else {
-            y = 1.25
+            y = PlayerSize.scaledM(authoredM: 1.25, characterScale: bodyScale)
         }
-        if state.mirrorX { x = -x }
-        if state.motion == TripleShotPlayerRenderer.Motion.DRIBBLE {
-            let phase = state.dribblePhase01.coerceIn(0, 1)
-            // One hand, one floor bounce. Do not cross the body on every frame/cycle.
-            x = abs(x).coerceAtLeast(0.60) * state.dribbleHandSign
-            let hand = y.coerceIn(0.95, 1.55)
-            let bounce = abs(ksin(phase * PI_F))
-            y = hand - (hand - 0.24) * bounce
-        } else if state.motion == TripleShotPlayerRenderer.Motion.IDLE && state.dribbleHandSign < 0 { x = -x }
+        // A shot picture whose ball point missed the hands: the ball sits in the palm instead (TripleShotHandSockets).
+        if let s = s, let frame = s.frame, let it = TripleShotHandSockets.shotBall(resId: frame.resId) {
+            x = (it[0] - s.anchorX) * s.width; y = (s.anchorY - it[1]) * s.height
+        }
+        // The new shooting pictures name the palm (view/BasketballDiagonalArt): the ball rests on it (game/ShotForm).
+        if let s = s, let palmFrame = s.frame, palmFrame.hasBallAnchor,
+           let palmSourceX = palmFrame.palmSourceX, let palmSourceY = palmFrame.palmSourceY {
+            let px: Float = (palmSourceX / s.region.sourceWidth.toFloat() - s.anchorX) * s.width
+            let py: Float = (s.anchorY - palmSourceY / s.region.sourceHeight.toFloat()) * s.height
+            let (bx, by) = ShotForm.ballOnPalm(palmX: px, palmY: py, ballX: x, ballY: y, radius: DribbleBall.RADIUS_M)
+            x = bx; y = by
+        }
+        if flip(state, s) { x = -x }
+        let crossing = state.crossoverProgress >= 0 && state.crossoverProgress <= Float(0.999)
         var depth: Float = inFront ? 0.20 : -0.20
-        if state.crossoverProgress >= 0 && state.crossoverProgress <= Float(0.999) {
-            let t = state.crossoverProgress; let radius = abs(x).coerceAtLeast(0.62)
-            x = radius * (state.crossoverFrom + (state.dribbleHandSign - state.crossoverFrom) * t)
-            y = Float(0.24) + Float(1.02) * abs(2 * t - 1)
-            if state.crossoverBehind { depth = Float(-0.46) * ksin(t * PI_F) }
-        }
+        if state.motion == TripleShotPlayerRenderer.Motion.DRIBBLE || crossing {
+            // The ball meets the bottom of the dribbling hand of the picture on screen at the top of every bounce
+            // (owner 2026-12-02: "the ball never touches their hands"); the bounce maths is game/DribbleBall.
+            let holdX = x; let holdY = y
+            func hand(_ sign: Float) -> (first: Float, second: Float) {
+                guard let h = handPoint(s, state, sign), let sp = s else {
+                    let signUnit: Float = sign < 0 ? -1 : 1
+                    return (first: abs(holdX).coerceAtLeast(PlayerSize.scaledM(authoredM: 0.60, characterScale: bodyScale)) * signUnit,
+                            second: holdY.coerceIn(PlayerSize.scaledM(authoredM: 0.95, characterScale: bodyScale),
+                                                   PlayerSize.scaledM(authoredM: 1.55, characterScale: bodyScale))
+                                + DribbleBall.RADIUS_M * (1 - DribbleBall.HAND_OVERLAP))
+                }
+                let mirror: Float = flip(state, sp) ? -1 : 1
+                return (first: (h.first - sp.anchorX) * sp.width * mirror, second: (sp.anchorY - h.second) * sp.height)
+            }
+            // Owner 2026-12-03: the ball goes round the body, never through it. Its path is worked out in the body's
+            // own front/back direction (game/DribbleMoves): a crossover passes in front of the body, a behind-the-back
+            // behind it, whichever way the body faces the camera.
+            let facingDeg = bodyFacingDeg(state)
+            if crossing {
+                // Crossover / behind the back: one bounce from one hand, through the floor, into the other.
+                let t = state.crossoverProgress
+                let from = hand(state.crossoverFrom); let to = hand(state.dribbleHandSign)
+                let side = DribbleBall.crossLateral01(t: t); let height = DribbleBall.height01(phase01: t)
+                let ahead = aheadM(height)
+                let (ox, oz) = DribbleMoves.cameraOffset(facingDeg: facingDeg,
+                                                         aheadM: DribbleMoves.switchAheadM(t01: t, behind: state.crossoverBehind, aheadM: ahead),
+                                                         nearM: ahead)
+                x = from.first + (to.first - from.first) * side + ox
+                depth = oz
+                y = DribbleBall.centreM(handBottomM: from.second + (to.second - from.second) * side, height01: height)
+                    + DribbleBall.cameraLiftM(depthM: depth, height01: height)
+            } else {
+                // The hand rides the ball down and back up (game/DribbleHand); a runner's bounce lands further ahead.
+                let height = DribbleBall.height01(phase01: state.dribblePhase01)
+                let dribbling = hand(state.dribbleHandSign)
+                let ahead = aheadM(height)
+                let (ox, oz) = DribbleMoves.cameraOffset(facingDeg: facingDeg,
+                                                         aheadM: ahead + DribbleRhythm.leadM(speedMps: state.dribbleSpeedMps, height01: height),
+                                                         nearM: ahead)
+                x = dribbling.first + ox
+                depth = oz
+                y = DribbleHand.ballCentreM(handBottomM: dribbling.second, phase01: state.dribblePhase01)
+                    + DribbleBall.cameraLiftM(depthM: depth, height01: height)
+            }
+        } else if state.motion == TripleShotPlayerRenderer.Motion.IDLE && state.dribbleHandSign < 0 { x = -x }
         return CourtPoint(x: actor.position.x + x * TripleShotWorldMath.RIGHT_X - depth * TripleShotWorldMath.RIGHT_Z,
                           y: actor.position.y + y,
                           z: actor.position.z + x * TripleShotWorldMath.RIGHT_Z + depth * TripleShotWorldMath.RIGHT_X)
+    }
+    /**
+     * The direction the drawn body faces as the camera sees the floor: 0 = back to the camera, 90 = to the screen's
+     * right, 180 = facing the camera, 270 = to the left (game/DribbleMoves). A new view (for example a diagonal
+     * picture) adds its angle here.
+     */
+    private func bodyFacingDeg(_ state: TripleShotPlayerRenderer.State) -> Float {
+        switch state.diagonal {
+        // Three-quarter pictures (view/BasketballDiagonalArt): drawn facing right, mirrored for the left, or drawn left.
+        case .FRONT: return state.mirrorX ? 225 : 135
+        case .BACK: return state.mirrorX ? 315 : 45
+        case .FRONT_LEFT: return 225
+        case .BACK_LEFT: return 315
+        case .NONE:
+            switch state.facing {
+            case .BACK: return 0
+            case .FRONT: return 180
+            case .SIDE: return state.mirrorX ? 270 : 90
+            }
+        }
+    }
+    /** How far in front of the body a dribbled ball is: close in the hand, a little more at the floor (DribbleBall). */
+    private func aheadM(_ height01: Float) -> Float {
+        return DribbleBall.FLOOR_DEPTH_M + (DribbleBall.HAND_DEPTH_M - DribbleBall.FLOOR_DEPTH_M) * height01.coerceIn(0, 1)
+    }
+    /**
+     * The bottom of the picture's hand on the screen side [sign] (+1 right, -1 left), as fractions of the unmirrored
+     * picture (TripleShotHandSockets), or null when the picture has no measured hands.
+     */
+    private func handPoint(_ s: Sprite?, _ state: TripleShotPlayerRenderer.State, _ sign: Float) -> (first: Float, second: Float)? {
+        guard let s = s, let frame = s.frame else { return nil }
+        guard let hands = TripleShotHandSockets.hands(resId: frame.resId) else { return nil }
+        let mirror: Float = flip(state, s) ? -1 : 1
+        let firstX: Float = (hands[0] - s.anchorX) * mirror; let secondX: Float = (hands[2] - s.anchorX) * mirror
+        if DribbleBall.handOnSide(firstX: firstX, secondX: secondX, sign: sign) == 0 {
+            return (first: hands[0], second: hands[1])
+        }
+        return (first: hands[2], second: hands[3])
+    }
+    /**
+     * The dribbling hand drawn over the ball and moved down with it (owner 2026-12-03: "the hand and especially the palm
+     * should move a bit with the dribbling and the ball should touch the hand"). The picture's forearm and hand are
+     * redrawn stretched down by game/DribbleHand.dropM, a little nearer the camera than the ball, so the palm is on the
+     * ball while it pushes and catches it.
+     */
+    private func drawDribbleHand(_ a: TripleShotWorldActor, _ tex: Texture, _ s: Sprite) {
+        let state = a.state
+        if state.motion != TripleShotPlayerRenderer.Motion.DRIBBLE || (state.crossoverProgress >= 0 && state.crossoverProgress <= Float(0.999)) { return }
+        guard let hand = handPoint(s, state, state.dribbleHandSign) else { return }
+        let drop = DribbleHand.dropM(phase01: state.dribblePhase01)
+        let r = s.region
+        // Hand sizes follow the character's real-height scale (game/PlayerSize.characterScale).
+        let body: Float = PlayerSize.characterScale(characterId: state.characterId)
+        let halfW: Float = TripleShotPremiumRenderer.HAND_OVERLAY_WIDTH_M * body / 2 / s.width
+        let left: Float = (hand.first - halfW).coerceIn(0, 1); let right: Float = (hand.first + halfW).coerceIn(0, 1)
+        let top: Float = (hand.second - TripleShotPremiumRenderer.HAND_OVERLAY_HEIGHT_M * body / s.height).coerceIn(0, 1)
+        let bottom: Float = (hand.second + TripleShotPremiumRenderer.HAND_OVERLAY_BELOW_M * body / s.height).coerceIn(0, 1)
+        if right <= left || bottom <= top { return }
+        let localLeft: Float = (left - s.anchorX) * s.width
+        let w: Float = (right - left) * s.width
+        let offset: Float = flip(state, s) ? -localLeft - w : localLeft
+        let cx: Float = a.position.x + offset * TripleShotWorldMath.RIGHT_X
+        let cz: Float = a.position.z + offset * TripleShotWorldMath.RIGHT_Z
+        let u0: Float = r.u0 + (r.u1 - r.u0) * left; let u1: Float = r.u0 + (r.u1 - r.u0) * right
+        billboard(x: cx, top: a.position.y + (s.anchorY - top) * s.height, z: cz, w: w, h: (bottom - top) * s.height + drop, anchor: 0,
+                  u0: flip(state, s) ? u1 : u0, u1: flip(state, s) ? u0 : u1, v0: r.v0 + (r.v1 - r.v0) * top, v1: r.v0 + (r.v1 - r.v0) * bottom)
+        let e = camera.eye
+        let d: Float = khypot(a.position.x - e.x, a.position.z - e.z).coerceAtLeast(1)
+        pullTowardEye((d - TripleShotPremiumRenderer.HAND_OVERLAY_PULL_M) / d)
+        draw(mesh: quad, r: 1, g: 1, b: 1, a: 1, mode: 1, texture: tex)
     }
 
     /// GLSurfaceView.Renderer.onSurfaceCreated: called by TripleShotGpuWorldView on the first frame after every attach
@@ -296,11 +480,22 @@ final class TripleShotPremiumRenderer {
         cameraFrame = CameraFrame(matrix: camera.viewProjection, width: width, height: height)
         uniforms.time = (now % 100_000_000_000).toFloat() / 1e9
         uniforms.flex = SIMD2<Float>(0, 0)
-        let forest = scene.courtId == "enchanted_forest" || ["skyforge_peaks", "frostline", "rain_break", "midnight_arena"].contains(scene.courtId)
+        let forest = TripleShotCourtFloorCalibration.usesForestArt(courtId: scene.courtId)
         uniforms.court = forest ? 1 : 0
         uniforms.team = scene.teamSize > 1 ? 1 : 0
-        if scene.courtId == "neon_falls" { uniforms.floorPhoto = SIMD4<Float>(0.430, 0.658, 0.356, 0.497) }
-        else { uniforms.floorPhoto = SIMD4<Float>(0.325, 0.594, 0.326, 0.490) }
+        let photo = TripleShotCourtFloorCalibration.floorPhoto(courtId: scene.courtId)
+        uniforms.floorPhoto = SIMD4<Float>(photo.baselineWidth, photo.nearWidth, photo.baselineV, photo.nearV)
+        uniforms.floorEnd = photo.nearLimitT
+        // 2x2 / 3x3: the painted court laid around the baskets (game/TeamCourtFloor).
+        let paint = TripleShotCourtFloorCalibration.teamPaint(courtId: scene.courtId)
+        uniforms.teamCourt = SIMD4<Float>(TeamCourtFloor.RING_M, TeamCourtFloor.END_LINE_M, TeamCourtFloor.SIDELINE_M,
+                                          TeamCourtFloor.LINE_KEEP_M)
+        uniforms.teamPaint = SIMD4<Float>(paint.endLineDz, paint.ringDz, paint.halfLineDz, paint.ringX)
+        uniforms.teamSide = SIMD4<Float>(paint.sidelineX, paint.sidelineXAtHalfLine, 0, 0)
+        uniforms.teamApron = SIMD4<Float>(TeamCourtFloor.APRON_START_M, TeamCourtFloor.APRON_FADE_M,
+                                          TeamCourtFloor.APRON_SAMPLE_BEHIND_M, 0)
+        let groundColor = TripleShotCourtFloorCalibration.ground(courtId: scene.courtId)
+        uniforms.ground = SIMD4<Float>(groundColor?.red ?? 0, groundColor?.green ?? 0, groundColor?.blue ?? 0, groundColor != nil ? 1 : 0)
         let hoop = scene.hoops.first ?? CourtPoint(x: 0, y: 3.35, z: -7)
         uniforms.hoop = SIMD2<Float>(hoop.x, hoop.z)
         let bg = textures["court:\(scene.courtId)"]
@@ -311,7 +506,7 @@ final class TripleShotPremiumRenderer {
         }
         // The scenery's soft lower edge must reveal ground, not a stretched sky column.
         // Transparent scenery also must not prevent that ground from passing depth later.
-        draw(mesh: ground, r: 0.11, g: 0.12, b: 0.18, a: 1, mode: 7)
+        draw(mesh: ground, r: 0.11, g: 0.12, b: 0.18, a: 1, mode: 7, texture: bg)
         if let bg = bg {
             glDepthMaskOn = false
             // A distant vertical scenery plane, with no baked basketball equipment in its crop.
@@ -334,21 +529,29 @@ final class TripleShotPremiumRenderer {
             draw(mesh: basket.trim, r: 0.76, g: 0.89, b: 0.95, a: 1, mode: 0)
             uniforms.flex = SIMD2<Float>(scene.rimShake, 0)
             draw(mesh: basket.rims, r: 1, g: 0.29, b: 0.055, a: 1, mode: 0)
-            uniforms.flex = SIMD2<Float>(scene.rimShake, scene.netSway)
-            draw(mesh: basket.nets, r: 0.94, g: 0.96, b: 1, a: 1, mode: 0)
             uniforms.flex = SIMD2<Float>(0, 0)
         }
         glDepthMaskOn = false
         for a in scene.actors {
-            horizontal(x: a.position.x, y: 0.015, z: a.position.z, w: 1.35, d: 0.78)
+            let shadowScale: Float = PlayerSize.characterScale(characterId: a.state.characterId)
+            horizontal(x: a.position.x, y: 0.015, z: a.position.z, w: PlayerSize.scaledM(authoredM: 1.35, characterScale: shadowScale),
+                       d: PlayerSize.scaledM(authoredM: 0.78, characterScale: shadowScale))
             draw(mesh: quad, r: 0.018, g: 0.02, b: 0.045, a: 0.52 / (1 + a.position.y), mode: 3)
-            if a.controlled || a.team == 1 {
-                horizontal(x: a.position.x, y: 0.022, z: a.position.z, w: 1.45, d: 0.98)
-                draw(mesh: quad, r: 0.10, g: 0.95, b: 0.68, a: a.controlled ? 0.88 : 0.32, mode: 4)
+            // Owner (2026-11-30): teammates' circles darker and more noticeable; mine different again.
+            // Teammates: a solid deep-teal ring with a dark edge, readable on the bright neon floors and the
+            // dark sunset floor alike. Me: a wider, thicker, bright mint ring (plus the arrow over my head).
+            if a.team == 1 {
+                if a.controlled {
+                    horizontal(x: a.position.x, y: 0.022, z: a.position.z, w: 1.70, d: 1.15)
+                    draw(mesh: quad, r: 0.42, g: 1, b: 0.82, a: 1, mode: 12)
+                } else {
+                    horizontal(x: a.position.x, y: 0.022, z: a.position.z, w: 1.45, d: 0.98)
+                    draw(mesh: quad, r: 0, g: 0.55, b: 0.50, a: 1, mode: 11)
+                }
             }
         }
         for b in scene.balls.filter({ $0.owner == nil }) {
-            horizontal(x: b.position.x, y: 0.023, z: b.position.z, w: 0.4, d: 0.29); draw(mesh: quad, r: 0.01, g: 0.02, b: 0.05, a: 0.4 / (1 + b.position.y * 0.35), mode: 3)
+            horizontal(x: b.position.x, y: 0.023, z: b.position.z, w: 0.4, d: 0.29); draw(mesh: quad, r: 0.01, g: 0.02, b: 0.05, a: 0.4 * b.alpha / (1 + b.position.y * 0.35), mode: 3)
         }
         glDepthMaskOn = true; missing = 0
         for p in scene.guides { billboard(x: p.x, top: p.y + 0.045, z: p.z, w: 0.09, h: 0.09, anchor: 0.5); draw(mesh: quad, r: 1, g: 0.85, b: 0.30, a: 0.8, mode: 3) }
@@ -357,28 +560,49 @@ final class TripleShotPremiumRenderer {
             let s = sprite(actor: a)
             if tex == nil || s == nil { missing += 1; continue }
             let r = s!.region
-            let left = a.state.mirrorX ? r.u1 : r.u0; let right = a.state.mirrorX ? r.u0 : r.u1
+            let left = flip(a.state, s) ? r.u1 : r.u0; let right = flip(a.state, s) ? r.u0 : r.u1
             billboard(x: a.position.x, top: a.position.y + s!.height * s!.anchorY, z: a.position.z, w: s!.width, h: s!.height,
-                      anchor: s!.anchorX, u0: left, u1: right, v0: r.v0, v1: r.v1)
+                      anchor: drawnAnchorX(a.state, s!), u0: left, u1: right, v0: r.v0, v1: r.v1)
+            pullTowardEye(dunkPull(a, scene))
             draw(mesh: quad, r: 1, g: 1, b: 1, a: 1, mode: 1, texture: tex)
         }
         for ball in scene.balls {
             let a = ball.owner.flatMap { owner in scene.actors.first { $0.id == owner } }
-            let p = a == nil ? ball.position : socket(actor: a!, inFront: ball.inFront)
+            // A dunker's ball moves nearer with the dunker's picture (same place on the screen, see dunkPull).
+            let p = a == nil ? ball.position : pullPoint(socket(actor: a!, inFront: ball.inFront), dunkPull(a!, scene))
             guard let tex = textures["ball:\(ball.resource)"] else { missing += 1; continue }
             let radius: Float = 0.26
             // A subtle locator stays visible through an occluding defender; the real ball still
             // obeys depth, so it never appears painted on top of a face or the basket.
             glDepthTest = false; glDepthMaskOn = false
             billboard(x: p.x, top: p.y + radius * 1.45, z: p.z, w: radius * 2.9, h: radius * 2.9, anchor: 0.5)
-            draw(mesh: quad, r: 1, g: 0.73, b: 0.12, a: 0.22, mode: 4)
+            draw(mesh: quad, r: 1, g: 0.73, b: 0.12, a: 0.22 * ball.alpha, mode: 4)
             glDepthTest = true; glDepthMaskOn = true
             billboard(x: p.x, top: p.y + radius, z: p.z, w: radius * 2, h: radius * 2, anchor: 0.5)
             uniforms.spin = ball.rotation * PI_F / 180
-            draw(mesh: quad, r: 1, g: 1, b: 1, a: 1, mode: 5, texture: tex)
-            glDepthMaskOn = false; glDepthFuncGreater = true
-            draw(mesh: quad, r: 0.65, g: 0.65, b: 0.65, a: 0.65, mode: 5, texture: tex)
-            glDepthFuncGreater = false; glDepthMaskOn = true
+            draw(mesh: quad, r: 1, g: 1, b: 1, a: ball.alpha, mode: 5, texture: tex)
+            // A ball in flight or loose stays faintly visible behind a body, so it can be followed. A held or dribbled
+            // ball behind a body is hidden like a real one (owner 2026-12-03: "you can see the basketball half
+            // transparent" when it went behind the dribbler); the locator ring above still marks where it is.
+            if a == nil {
+                glDepthMaskOn = false; glDepthFuncGreater = true
+                draw(mesh: quad, r: 0.65, g: 0.65, b: 0.65, a: 0.65 * ball.alpha, mode: 5, texture: tex)
+                glDepthFuncGreater = false; glDepthMaskOn = true
+            }
+        }
+        // After the balls, so a ball's see-through pass never fades the cords in front of it.
+        if let basket = basket { drawNets(scene, basket) }
+        // Team games: a bobbing arrow over the player I control, drawn on top so it is never hidden.
+        if scene.teamSize > 1, let a = scene.actors.first(where: { $0.controlled && $0.team == 1 }) {
+            let s = sprite(actor: a)
+            let head: Float = a.position.y + (s.map { $0.height * $0.anchorY } ?? 2.3)
+            let phase: Float = (now % 10_000_000_000).toFloat() / 1e9 * 2 * PI_F * 1.1
+            let bob: Float = ksin(phase) * 0.07
+            glDepthTest = false; glDepthMaskOn = false
+            billboard(x: a.position.x, top: head + 0.14 + bob + TripleShotPremiumRenderer.MARKER_HEIGHT, z: a.position.z,
+                      w: TripleShotPremiumRenderer.MARKER_WIDTH, h: TripleShotPremiumRenderer.MARKER_HEIGHT, anchor: 0.5)
+            draw(mesh: quad, r: 0.42, g: 1, b: 0.82, a: 1, mode: 10)
+            glDepthTest = true; glDepthMaskOn = true
         }
         // Preserve the source pack's explicit fingertip mask as a small physical layer.
         for a in scene.actors {
@@ -386,13 +610,19 @@ final class TripleShotPremiumRenderer {
             guard let s = sprite(actor: a) else { continue }; guard let mask = s.frame?.ballForegroundRect01 else { continue }
             guard let tex = textures["actor:\(a.state.characterId ?? "null")"] else { continue }; let r = s.region
             let localLeft: Float = (mask.left - s.anchorX) * s.width
-            let offset: Float = a.state.mirrorX ? -localLeft - mask.width() * s.width : localLeft
+            let offset: Float = flip(a.state, s) ? -localLeft - mask.width() * s.width : localLeft
             let centerX: Float = a.position.x + offset * TripleShotWorldMath.RIGHT_X - 0.24 * TripleShotWorldMath.RIGHT_Z
             let centerZ: Float = a.position.z + offset * TripleShotWorldMath.RIGHT_Z + 0.24 * TripleShotWorldMath.RIGHT_X
             let u0: Float = r.u0 + (r.u1 - r.u0) * mask.left; let u1: Float = r.u0 + (r.u1 - r.u0) * mask.right
             billboard(x: centerX, top: a.position.y + (s.anchorY - mask.top) * s.height, z: centerZ, w: mask.width() * s.width, h: mask.height() * s.height, anchor: 0,
-                      u0: a.state.mirrorX ? u1 : u0, u1: a.state.mirrorX ? u0 : u1, v0: r.v0 + (r.v1 - r.v0) * mask.top, v1: r.v0 + (r.v1 - r.v0) * mask.bottom)
+                      u0: flip(a.state, s) ? u1 : u0, u1: flip(a.state, s) ? u0 : u1, v0: r.v0 + (r.v1 - r.v0) * mask.top, v1: r.v0 + (r.v1 - r.v0) * mask.bottom)
             draw(mesh: quad, r: 1, g: 1, b: 1, a: 1, mode: 1, texture: tex)
+        }
+        for a in scene.actors {
+            if !scene.balls.contains(where: { $0.owner == a.id }) { continue }
+            guard let s = sprite(actor: a) else { continue }
+            guard let tex = textures["actor:\(a.state.characterId ?? "bob")"] else { continue }
+            drawDribbleHand(a, tex, s)
         }
         // Glass is the only translucent physical surface. Test against actor/ball/rim depth.
         glDepthMaskOn = false
@@ -416,6 +646,72 @@ final class TripleShotPremiumRenderer {
             ALog.i("TRIPLE_PLAY", "actors=" + scene.actors.map { a in "\(a.id):\(a.state.motion.name)@\(javaString(a.position.x)),\(javaString(a.position.z)):heightPx=\(actorBounds(actor: a).map { javaString($0.height()) } ?? "null")" }.joined(separator: ", ")
                 + " ball=" + scene.balls.map { "\($0.owner ?? "null"):\($0.position)" }.joined(separator: ", "))
         }
+    }
+    /**
+     * Each basket's net in its NetReaction pose (owner 2026-12-02: the net must clearly move when the ball goes
+     * through). A free ball inside a net pushes its cords out (NetReaction.ballWeight), so it is seen inside it.
+     */
+    private func drawNets(_ scene: TripleShotWorldSnapshot, _ basket: TripleShotBasketMeshes) {
+        uniforms.flex = SIMD2<Float>(scene.rimShake, 0)
+        for (index, mesh) in basket.nets.enumerated() {
+            guard let hoop = scene.hoops.getOrNull(index) else { continue }
+            let pose = scene.nets.getOrNull(index) ?? NetReaction.Pose.REST
+            let ball = scene.balls.filter { $0.owner == nil }.kMinBy { abs($0.position.x - hoop.x) + abs($0.position.z - hoop.z) }
+            let ballY: Float = ball != nil ? ball!.position.y - hoop.y : 0
+            let weight: Float = ball != nil
+                ? NetReaction.ballWeight(ballX: ball!.position.x - hoop.x, ballY: ballY, ballZ: ball!.position.z - hoop.z,
+                                         stretch: pose.stretch)
+                : 0
+            uniforms.netCenter = SIMD4<Float>(hoop.x, hoop.y, hoop.z, 1)
+            uniforms.netPose = SIMD4<Float>(pose.swingX, pose.swingZ, pose.stretch, pose.squeeze)
+            uniforms.netBall = SIMD4<Float>(ballY, NetReaction.BULGE_RADIUS_M, NetReaction.BULGE_REACH_M, weight)
+            draw(mesh: mesh, r: 0.94, g: 0.96, b: 1, a: 1, mode: 0)
+        }
+        uniforms.netCenter = SIMD4<Float>(0, 0, 0, 0)
+        uniforms.flex = SIMD2<Float>(0, 0)
+    }
+    /**
+     * A dunker coming at the rim from the camera's side is drawn in front of the rim and the net (owner 2026-12-02:
+     * "it takes the hands up through the basket ring"). The flat picture stands at the feet; near the rim that plane
+     * cuts through the ring, so the near half of the rim was drawn over the arms and they seemed to come up inside it.
+     * The picture's quad is moved toward the lens along the lens's own rays (a scaling about the eye), so it looks
+     * exactly the same on the screen but is nearer than the front of the ring; the ball in its hands moves with it.
+     * Returns that scaling (1 = not moved). A dunker on the far side of the rim keeps its place behind it.
+     */
+    private func dunkPull(_ a: TripleShotWorldActor, _ scene: TripleShotWorldSnapshot) -> Float {
+        if a.state.motion != TripleShotPlayerRenderer.Motion.DUNK { return 1 }
+        guard let hoop = scene.hoops.kMinBy({ ($0.x - a.position.x) * ($0.x - a.position.x)
+            + ($0.z - a.position.z) * ($0.z - a.position.z) }) else { return 1 }
+        // Toward the camera on the floor.
+        let cx: Float = -TripleShotWorldMath.RIGHT_Z; let cz: Float = TripleShotWorldMath.RIGHT_X
+        let feet: Float = a.position.x * cx + a.position.z * cz
+        let rimFront: Float = hoop.x * cx + hoop.z * cz + TripleShotPremiumRenderer.DUNK_RIM_FRONT_M
+        // Owner 2026-12-03: "in 1-on-1 dunks the dunker's head passes through the net". A dunker coming in from the
+        // side has his feet level with the middle of the rim as the camera sees it (the camera is turned), so his
+        // picture stood inside the net and its near cords crossed his face. Only a dunker clearly behind the rim
+        // stays behind the rim and the net.
+        if feet <= hoop.x * cx + hoop.z * cz - TripleShotPremiumRenderer.DUNK_BEHIND_RIM_M || feet >= rimFront { return 1 }
+        let e = camera.eye
+        let distance: Float = e.x * cx + e.z * cz - feet
+        if distance <= rimFront - feet + 0.05 { return 1 }
+        return (distance - (rimFront - feet)) / distance
+    }
+    /** Scales the quad about the lens: the same picture on the screen, nearer by the factor [k]. */
+    private func pullTowardEye(_ k: Float) {
+        if k >= 1 { return }
+        let e = camera.eye
+        for i in kuntil(0, 6) {
+            let o = i * 8
+            quad.vertices[o] = e.x + (quad.vertices[o] - e.x) * k
+            quad.vertices[o + 1] = e.y + (quad.vertices[o + 1] - e.y) * k
+            quad.vertices[o + 2] = e.z + (quad.vertices[o + 2] - e.z) * k
+        }
+        // Kotlin `quadBuffer.position(0)`: the quad is always read from index 0 at draw time here.
+    }
+    private func pullPoint(_ p: CourtPoint, _ k: Float) -> CourtPoint {
+        if k >= 1 { return p }
+        let e = camera.eye
+        return CourtPoint(x: e.x + (p.x - e.x) * k, y: e.y + (p.y - e.y) * k, z: e.z + (p.z - e.z) * k)
     }
     /// Kotlin `quadBuffer.put(...)` x 8 at the buffer position (`quadBuffer.clear()` resets it to 0).
     private func putVertex(_ index: inout Int, _ px: Float, _ py: Float, _ pz: Float, _ u: Float, _ v: Float,
@@ -481,6 +777,19 @@ final class TripleShotPremiumRenderer {
         let placeholder: MTLTexture?
         let sampleCount: Int
     }
+
+    /** Size of the "this is me" arrow over the controlled player in team games, in metres. */
+    static let MARKER_WIDTH: Float = 0.66
+    static let MARKER_HEIGHT: Float = 0.56
+    /** The front of the drawn ring (radius .55 m) plus the thickness of the tube and a little room. */
+    static let DUNK_RIM_FRONT_M: Float = 0.66
+    /** A dunker's feet this far behind the middle of the rim (as the camera sees it) keep the rim in front of him. */
+    static let DUNK_BEHIND_RIM_M: Float = 0.30
+    /** The redrawn dribbling hand: width, forearm above the hand's bottom, a little below it, and how much nearer. */
+    static let HAND_OVERLAY_WIDTH_M: Float = 0.26
+    static let HAND_OVERLAY_HEIGHT_M: Float = 0.30
+    static let HAND_OVERLAY_BELOW_M: Float = 0.03
+    static let HAND_OVERLAY_PULL_M: Float = 0.40
 
     /// Made once (by the first renderer) and shared: the Metal library is compiled at run time, as in Android's
     /// glCompileShader.

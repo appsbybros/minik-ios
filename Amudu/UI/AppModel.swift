@@ -366,7 +366,13 @@ struct ShareText: Identifiable {
 
     /// Android `speak(s, english, queued)`: nothing is spoken without a voice for the app language.
     private func speak(_ s: String, english: Bool = false, queued: Bool = false) {
-        if speechReady { audio.speak(s, english: english, queued: queued) }
+        guard speechReady else { return }
+        if !english && SpokenNames.isHebrewMinik(s) {
+            audio.stopSpeech()
+            stopCalls.playMinikName()
+            return
+        }
+        audio.speak(s, english: english, queued: queued)
     }
 
     // MARK: Dialogs (Android `GameDialogBuilder` + `SpudDialogStyle`)

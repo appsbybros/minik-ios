@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_html_001" level="1">
+    <prompt lang="he">מה פירוש ראשי התיבות HTML?</prompt>
+    <answer correct="false">HyperText Machine Language</answer>
+    <answer correct="true">HyperText Markup Language</answer>
+    <answer correct="false">High Tech Modern Language</answer>
+    <answer correct="false">Hyperlink Text Management Language</answer>
+    <explanation lang="he">HTML הוא HyperText Markup Language: שפת סימון לבניית דפי אינטרנט שמקושרים זה לזה (hypertext).</explanation>
+  </question>
+  <question id="prog_html_002" level="1">
+    <prompt lang="he">איזה סוג של שפה היא HTML?</prompt>
+    <answer correct="false">שפת תכנות</answer>
+    <answer correct="true">שפת סימון</answer>
+    <answer correct="false">שפת עיצוב</answer>
+    <answer correct="false">שפת שאילתות למסדי נתונים</answer>
+    <explanation lang="he">HTML מתארת את המבנה והמשמעות של התוכן בעזרת תגיות. אין בה משתנים או לולאות כמו בשפת תכנות.</explanation>
+  </question>
+  <question id="prog_html_003" level="1">
+    <prompt lang="he">באיזו שפה קובעים בדרך כלל צבעים וגופנים לדף HTML?</prompt>
+    <answer correct="false">SQL</answer>
+    <answer correct="false">Python</answer>
+    <answer correct="true">CSS</answer>
+    <answer correct="false">XML</answer>
+    <explanation lang="he">HTML קובעת את המבנה, CSS קובעת את המראה, ו-JavaScript מוסיפה התנהגות.</explanation>
+  </question>
+  <question id="prog_html_004" level="1">
+    <prompt lang="he">מה השורה הראשונה במסמך HTML מודרני?</prompt>
+    <answer correct="false">&lt;html5&gt;</answer>
+    <answer correct="true">&lt;!DOCTYPE html&gt;</answer>
+    <answer correct="false">&lt;?xml version="1.0"?&gt;</answer>
+    <answer correct="false">&lt;!DOCTYPE HTML5&gt;</answer>
+    <explanation lang="he">&lt;!DOCTYPE html&gt; אומר לדפדפן להציג את הדף במצב התקנים (standards mode). אין בו מספר גרסה.</explanation>
+  </question>
+  <question id="prog_html_005" level="1">
+    <prompt lang="he">איזה אלמנט עוטף את כל מסמך ה-HTML?</prompt>
+    <answer correct="true">&lt;html&gt;</answer>
+    <answer correct="false">&lt;body&gt;</answer>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="false">&lt;document&gt;</answer>
+    <explanation lang="he">&lt;html&gt; הוא אלמנט השורש, ובתוכו &lt;head&gt; ואחריו &lt;body&gt;.</explanation>
+  </question>
+  <question id="prog_html_006" level="1">
+    <prompt lang="he">באיזה אלמנט נמצא התוכן שמוצג בדף?</prompt>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="false">&lt;meta&gt;</answer>
+    <answer correct="true">&lt;body&gt;</answer>
+    <answer correct="false">&lt;title&gt;</answer>
+    <explanation lang="he">כל מה שרואים בדף, כמו טקסט, תמונות וטפסים, נמצא בתוך &lt;body&gt;.</explanation>
+  </question>
+  <question id="prog_html_007" level="1">
+    <prompt lang="he">מה מכיל בעיקר החלק &lt;head&gt;?</prompt>
+    <answer correct="false">את הבאנר בראש הדף</answer>
+    <answer correct="false">את הטקסט הראשי של הדף</answer>
+    <answer correct="false">את הקישורים בתחתית הדף</answer>
+    <answer correct="true">מידע על הדף</answer>
+    <explanation lang="he">ב-&lt;head&gt; יש מטא-דאטה: כותרת הדף, הקידוד, קישורים לקובצי CSS ועוד. רוב המידע הזה לא מוצג בדף עצמו.</explanation>
+  </question>
+  <question id="prog_html_008" level="1">
+    <prompt lang="he">איפה מופיע הטקסט של &lt;title&gt;?</prompt>
+    <answer correct="true">בלשונית של הדפדפן</answer>
+    <answer correct="false">ככותרת גדולה בדף</answer>
+    <answer correct="false">בתחתית הדף</answer>
+    <answer correct="false">רק בקוד המקור של הדף</answer>
+    <explanation lang="he">הטקסט של &lt;title&gt; מוצג בלשונית, בהיסטוריה ובסימניות. כדי להציג כותרת בתוך הדף משתמשים ב-&lt;h1&gt;.</explanation>
+  </question>
+  <question id="prog_html_009" level="1">
+    <prompt lang="he">איזו תגית יוצרת את הכותרת הראשית והחשובה ביותר?</prompt>
+    <answer correct="false">&lt;h6&gt;</answer>
+    <answer correct="true">&lt;h1&gt;</answer>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="false">&lt;heading&gt;</answer>
+    <explanation lang="he">&lt;h1&gt; היא הכותרת הראשית של הדף. &lt;head&gt; הוא חלק אחר לגמרי במסמך, שלא מוצג בדף.</explanation>
+  </question>
+  <question id="prog_html_010" level="1">
+    <prompt lang="he">כמה רמות של כותרות יש ב-HTML?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="he">יש שש רמות, מ-&lt;h1&gt; (החשובה ביותר) ועד &lt;h6&gt;. אין ב-HTML תגית &lt;h7&gt;.</explanation>
+  </question>
+  <question id="prog_html_011" level="1">
+    <prompt lang="he">איזו תגית יוצרת פסקה?</prompt>
+    <answer correct="false">&lt;para&gt;</answer>
+    <answer correct="false">&lt;text&gt;</answer>
+    <answer correct="true">&lt;p&gt;</answer>
+    <answer correct="false">&lt;pg&gt;</answer>
+    <explanation lang="he">&lt;p&gt; מסמן פסקה. הדפדפן מוסיף רווח מעליה ומתחתיה כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_html_012" level="1">
+    <prompt lang="he">איזו תגית יוצרת קישור לחיץ לדף אחר?</prompt>
+    <answer correct="false">&lt;link&gt;</answer>
+    <answer correct="false">&lt;href&gt;</answer>
+    <answer correct="false">&lt;url&gt;</answer>
+    <answer correct="true">&lt;a&gt;</answer>
+    <explanation lang="he">&lt;a&gt; (anchor) יוצר קישור. &lt;link&gt; נמצא ב-&lt;head&gt;, מחבר משאבים כמו קובצי CSS ולא מוצג בדף.</explanation>
+  </question>
+  <question id="prog_html_013" level="1">
+    <prompt lang="he">איזו תכונה קובעת לאן קישור מוביל?</prompt>
+    <answer correct="false">src</answer>
+    <answer correct="true">href</answer>
+    <answer correct="false">to</answer>
+    <answer correct="false">link</answer>
+    <explanation lang="he">&lt;a href="https://example.com"&gt; מוביל לכתובת שב-href. התכונה src משמשת לקבצים שמוטמעים בדף, כמו תמונות.</explanation>
+  </question>
+  <question id="prog_html_014" level="1">
+    <prompt lang="he">איזו תגית מציגה תמונה?</prompt>
+    <answer correct="false">&lt;image&gt;</answer>
+    <answer correct="false">&lt;pic&gt;</answer>
+    <answer correct="false">&lt;src&gt;</answer>
+    <answer correct="true">&lt;img&gt;</answer>
+    <explanation lang="he">&lt;img src="cat.jpg" alt="חתול"&gt; מציג תמונה. זה אלמנט ריק (void), בלי תגית סגירה.</explanation>
+  </question>
+  <question id="prog_html_015" level="1">
+    <prompt lang="he">איזו תכונה של &lt;img&gt; נותנת את הנתיב לקובץ התמונה?</prompt>
+    <answer correct="false">href</answer>
+    <answer correct="true">src</answer>
+    <answer correct="false">file</answer>
+    <answer correct="false">path</answer>
+    <explanation lang="he">src (קיצור של source) מכיל את הכתובת של קובץ התמונה, מלאה או יחסית לדף.</explanation>
+  </question>
+  <question id="prog_html_016" level="1">
+    <prompt lang="he">בשביל מה התכונה alt של &lt;img&gt;?</prompt>
+    <answer correct="false">קביעת הרוחב והגובה של התמונה</answer>
+    <answer correct="false">הוספת מסגרת לתמונה</answer>
+    <answer correct="true">טקסט שמתאר את התמונה</answer>
+    <answer correct="false">הפיכת התמונה לקישור</answer>
+    <explanation lang="he">קוראי מסך מקריאים את alt, והוא מוצג כשהתמונה לא נטענת. גם מנועי חיפוש נעזרים בו.</explanation>
+  </question>
+  <question id="prog_html_017" level="1">
+    <prompt lang="he">איך כותבים הערה ב-HTML?</prompt>
+    <answer correct="true">&lt;!-- note --&gt;</answer>
+    <answer correct="false">// note</answer>
+    <answer correct="false">/* note */</answer>
+    <answer correct="false"># note</answer>
+    <explanation lang="he">הערה נכתבת בין &lt;!-- לבין --&gt;. הדפדפן לא מציג אותה, אבל היא נשארת בקוד המקור.</explanation>
+  </question>
+  <question id="prog_html_018" level="1">
+    <prompt lang="he">איזו תגית יוצרת רשימה עם תבליטים?</prompt>
+    <answer correct="false">&lt;ol&gt;</answer>
+    <answer correct="false">&lt;list&gt;</answer>
+    <answer correct="true">&lt;ul&gt;</answer>
+    <answer correct="false">&lt;dl&gt;</answer>
+    <explanation lang="he">&lt;ul&gt; (unordered list) היא רשימה לא ממוספרת, שבה כל פריט מסומן בתבליט.</explanation>
+  </question>
+  <question id="prog_html_019" level="1">
+    <prompt lang="he">איזו תגית יוצרת רשימה ממוספרת?</prompt>
+    <answer correct="false">&lt;ul&gt;</answer>
+    <answer correct="true">&lt;ol&gt;</answer>
+    <answer correct="false">&lt;nl&gt;</answer>
+    <answer correct="false">&lt;num&gt;</answer>
+    <explanation lang="he">&lt;ol&gt; (ordered list) ממספרת את הפריטים לפי הסדר: 1, 2, 3 וכן הלאה.</explanation>
+  </question>
+  <question id="prog_html_020" level="1">
+    <prompt lang="he">איזו תגית מסמנת כל פריט בתוך &lt;ul&gt; או &lt;ol&gt;?</prompt>
+    <answer correct="false">&lt;item&gt;</answer>
+    <answer correct="true">&lt;li&gt;</answer>
+    <answer correct="false">&lt;i&gt;</answer>
+    <answer correct="false">&lt;lt&gt;</answer>
+    <explanation lang="he">כל פריט ברשימה נכתב בתוך &lt;li&gt; (list item), גם ברשימה עם תבליטים וגם ברשימה ממוספרת.</explanation>
+  </question>
+  <question id="prog_html_021" level="1">
+    <prompt lang="he">איזו תגית מוסיפה ירידת שורה בתוך טקסט?</prompt>
+    <answer correct="true">&lt;br&gt;</answer>
+    <answer correct="false">&lt;lb&gt;</answer>
+    <answer correct="false">&lt;break&gt;</answer>
+    <answer correct="false">&lt;nl&gt;</answer>
+    <explanation lang="he">&lt;br&gt; שובר את השורה במקום שבו הוא נמצא, למשל בכתובת או בשיר. אין לו תגית סגירה.</explanation>
+  </question>
+  <question id="prog_html_022" level="1">
+    <prompt lang="he">איזו תגית יוצרת מעבר נושא, שמוצג כקו אופקי?</prompt>
+    <answer correct="false">&lt;line&gt;</answer>
+    <answer correct="false">&lt;br&gt;</answer>
+    <answer correct="true">&lt;hr&gt;</answer>
+    <answer correct="false">&lt;hl&gt;</answer>
+    <explanation lang="he">&lt;hr&gt; מסמן מעבר בין נושאים בתוך הטקסט, והדפדפן מציג אותו כקו אופקי.</explanation>
+  </question>
+  <question id="prog_html_023" level="1">
+    <prompt lang="he">איזו תגית מסמנת טקסט כחשוב מאוד (מודגש כברירת מחדל)?</prompt>
+    <answer correct="true">&lt;strong&gt;</answer>
+    <answer correct="false">&lt;bold&gt;</answer>
+    <answer correct="false">&lt;heavy&gt;</answer>
+    <answer correct="false">&lt;imp&gt;</answer>
+    <explanation lang="he">&lt;strong&gt; מסמן חשיבות של התוכן, ולא רק מראה מודגש. אין ב-HTML תגית בשם &lt;bold&gt;.</explanation>
+  </question>
+  <question id="prog_html_024" level="1">
+    <prompt lang="he">איזו תגית מסמנת מילה שמדגישים בה את הטון, כמו בדיבור (נטוי כברירת מחדל)?</prompt>
+    <answer correct="false">&lt;italic&gt;</answer>
+    <answer correct="false">&lt;it&gt;</answer>
+    <answer correct="false">&lt;emph&gt;</answer>
+    <answer correct="true">&lt;em&gt;</answer>
+    <explanation lang="he">&lt;em&gt; (emphasis) מסמן מילה שמדגישים בה את הטון, כמו בדיבור. אין ב-HTML תגית בשם &lt;italic&gt;.</explanation>
+  </question>
+  <question id="prog_html_025" level="1">
+    <prompt lang="he">איזו תגית יוצרת שורה בטבלה?</prompt>
+    <answer correct="false">&lt;td&gt;</answer>
+    <answer correct="false">&lt;th&gt;</answer>
+    <answer correct="false">&lt;row&gt;</answer>
+    <answer correct="true">&lt;tr&gt;</answer>
+    <explanation lang="he">&lt;tr&gt; (table row) הוא שורה אחת, והתאים של השורה נכתבים בתוכו.</explanation>
+  </question>
+  <question id="prog_html_026" level="1">
+    <prompt lang="he">איזו תגית יוצרת תא נתונים רגיל בשורה של טבלה?</prompt>
+    <answer correct="false">&lt;tc&gt;</answer>
+    <answer correct="false">&lt;cell&gt;</answer>
+    <answer correct="false">&lt;tr&gt;</answer>
+    <answer correct="true">&lt;td&gt;</answer>
+    <explanation lang="he">&lt;td&gt; (table data) הוא תא נתונים, והוא נכתב בתוך &lt;tr&gt;.</explanation>
+  </question>
+  <question id="prog_html_027" level="1">
+    <prompt lang="he">איזו תגית יוצרת כפתור לחיץ?</prompt>
+    <answer correct="true">&lt;button&gt;</answer>
+    <answer correct="false">&lt;btn&gt;</answer>
+    <answer correct="false">&lt;click&gt;</answer>
+    <answer correct="false">&lt;press&gt;</answer>
+    <explanation lang="he">&lt;button&gt; יוצר כפתור שאפשר ללחוץ עליו בעכבר, במגע או במקלדת.</explanation>
+  </question>
+  <question id="prog_html_028" level="1">
+    <prompt lang="he">איזו תגית יוצרת תיבת טקסט לכמה שורות?</prompt>
+    <answer correct="false">&lt;input type="lines"&gt;</answer>
+    <answer correct="false">&lt;text&gt;</answer>
+    <answer correct="false">&lt;multiline&gt;</answer>
+    <answer correct="true">&lt;textarea&gt;</answer>
+    <explanation lang="he">&lt;textarea&gt; מאפשר להקליד טקסט ארוך עם ירידות שורה. &lt;input type="text"&gt; הוא שורה אחת בלבד.</explanation>
+  </question>
+  <question id="prog_html_029" level="1">
+    <prompt lang="he">איזו תגית יוצרת רשימה נפתחת של אפשרויות?</prompt>
+    <answer correct="false">&lt;dropdown&gt;</answer>
+    <answer correct="false">&lt;option&gt;</answer>
+    <answer correct="false">&lt;list&gt;</answer>
+    <answer correct="true">&lt;select&gt;</answer>
+    <explanation lang="he">&lt;select&gt; מכיל אלמנטים מסוג &lt;option&gt;, וכל אחד מהם הוא אפשרות אחת ברשימה.</explanation>
+  </question>
+  <question id="prog_html_030" level="1">
+    <prompt lang="he">איזה סוג של input מסתיר את התווים בזמן ההקלדה?</prompt>
+    <answer correct="true">password</answer>
+    <answer correct="false">hidden</answer>
+    <answer correct="false">secret</answer>
+    <answer correct="false">private</answer>
+    <explanation lang="he">&lt;input type="password"&gt; מציג נקודות במקום התווים, כדי שמי שעומדים ליד לא יוכלו לקרוא את הסיסמה.</explanation>
+  </question>
+  <question id="prog_html_031" level="1">
+    <prompt lang="he">איזה סוג של input יוצר תיבה שאפשר לסמן ולבטל את הסימון שלה?</prompt>
+    <answer correct="true">checkbox</answer>
+    <answer correct="false">check</answer>
+    <answer correct="false">tick</answer>
+    <answer correct="false">toggle</answer>
+    <explanation lang="he">&lt;input type="checkbox"&gt; מאפשר לסמן או לבטל כל תיבה בנפרד, בלי קשר לתיבות האחרות.</explanation>
+  </question>
+  <question id="prog_html_032" level="1">
+    <prompt lang="he">איזו תגית מנגנת וידאו בתוך הדף?</prompt>
+    <answer correct="true">&lt;video&gt;</answer>
+    <answer correct="false">&lt;movie&gt;</answer>
+    <answer correct="false">&lt;media&gt;</answer>
+    <answer correct="false">&lt;mp4&gt;</answer>
+    <explanation lang="he">&lt;video src="clip.mp4"&gt; מטמיע וידאו בדף, בלי צורך בתוסף חיצוני.</explanation>
+  </question>
+  <question id="prog_html_033" level="1">
+    <prompt lang="he">איזו תגית מנגנת צליל, כמו מוזיקה או פודקאסט?</prompt>
+    <answer correct="true">&lt;audio&gt;</answer>
+    <answer correct="false">&lt;sound&gt;</answer>
+    <answer correct="false">&lt;music&gt;</answer>
+    <answer correct="false">&lt;mp3&gt;</answer>
+    <explanation lang="he">&lt;audio src="song.mp3"&gt; מטמיע קובץ שמע בדף, כמו ש-&lt;video&gt; מטמיע וידאו.</explanation>
+  </question>
+  <question id="prog_html_034" level="1">
+    <prompt lang="he">מהי תגית הסגירה של פסקה?</prompt>
+    <answer correct="false">&lt;p/&gt;</answer>
+    <answer correct="false">&lt;\p&gt;</answer>
+    <answer correct="false">&lt;!p&gt;</answer>
+    <answer correct="true">&lt;/p&gt;</answer>
+    <explanation lang="he">תגית סגירה זהה לתגית הפתיחה, עם / לפני השם: &lt;p&gt; פותח את הפסקה ו-&lt;/p&gt; סוגר אותה.</explanation>
+  </question>
+  <question id="prog_html_035" level="1">
+    <prompt lang="he">בין אילו תווים כותבים תגית HTML?</prompt>
+    <answer correct="false">( )</answer>
+    <answer correct="true">&lt; &gt;</answer>
+    <answer correct="false">[ ]</answer>
+    <answer correct="false">{ }</answer>
+    <explanation lang="he">כל תגית נכתבת בין סוגריים משולשים (זוויתיים), למשל &lt;p&gt; או &lt;img&gt;.</explanation>
+  </question>
+  <question id="prog_html_036" level="1">
+    <prompt lang="he">איזו תכונה נותנת לאלמנט שם שחייב להיות ייחודי בדף?</prompt>
+    <answer correct="false">class</answer>
+    <answer correct="false">name</answer>
+    <answer correct="true">id</answer>
+    <answer correct="false">key</answer>
+    <explanation lang="he">ערך של id מופיע פעם אחת בלבד בדף, ולכן CSS, JavaScript וקישורים יכולים למצוא בעזרתו אלמנט מסוים.</explanation>
+  </question>
+  <question id="prog_html_037" level="1">
+    <prompt lang="he">איזו תכונה מכניסה כמה אלמנטים לאותה קבוצה לצורך CSS?</prompt>
+    <answer correct="false">id</answer>
+    <answer correct="false">group</answer>
+    <answer correct="true">class</answer>
+    <answer correct="false">style</answer>
+    <explanation lang="he">אותו class יכול להופיע על הרבה אלמנטים, ובורר כמו .card ב-CSS מעצב את כולם בבת אחת.</explanation>
+  </question>
+  <question id="prog_html_038" level="1">
+    <prompt lang="he">איזו סיומת קובץ יש בדרך כלל לדפי HTML?</prompt>
+    <answer correct="false">.css</answer>
+    <answer correct="false">.js</answer>
+    <answer correct="true">.html</answer>
+    <answer correct="false">.txt</answer>
+    <explanation lang="he">דפי HTML נשמרים בדרך כלל עם הסיומת .html (לפעמים .htm). דף הבית של אתר נקרא בדרך כלל index.html.</explanation>
+  </question>
+  <question id="prog_html_039" level="1">
+    <prompt lang="he">באיזו שורה התגיות מקוננות נכון?</prompt>
+    <answer correct="false">&lt;p&gt;&lt;em&gt;Hi&lt;/p&gt;&lt;/em&gt;</answer>
+    <answer correct="false">&lt;em&gt;&lt;p&gt;Hi&lt;/em&gt;&lt;/p&gt;</answer>
+    <answer correct="false">&lt;p&gt;&lt;/em&gt;Hi&lt;em&gt;&lt;/p&gt;</answer>
+    <answer correct="true">&lt;p&gt;&lt;em&gt;Hi&lt;/em&gt;&lt;/p&gt;</answer>
+    <explanation lang="he">התגית שנפתחה אחרונה נסגרת ראשונה: &lt;em&gt; נפתח בתוך &lt;p&gt;, ולכן הוא נסגר לפני &lt;/p&gt;.</explanation>
+  </question>
+  <question id="prog_html_040" level="1">
+    <prompt lang="he">איזו תגית היא מיכל כללי לקיבוץ גושים של תוכן?</prompt>
+    <answer correct="false">&lt;span&gt;</answer>
+    <answer correct="true">&lt;div&gt;</answer>
+    <answer correct="false">&lt;box&gt;</answer>
+    <answer correct="false">&lt;group&gt;</answer>
+    <explanation lang="he">&lt;div&gt; הוא מיכל בלוק בלי משמעות מיוחדת. כשיש אלמנט עם משמעות שמתאים, כמו &lt;nav&gt; או &lt;article&gt;, עדיף להשתמש בו.</explanation>
+  </question>
+  <question id="prog_html_041" level="2">
+    <prompt lang="he">באיזה קידוד תווים צריך להשתמש בדף HTML חדש?</prompt>
+    <answer correct="true">UTF-8</answer>
+    <answer correct="false">ASCII</answer>
+    <answer correct="false">ISO-8859-8</answer>
+    <answer correct="false">UTF-16</answer>
+    <explanation lang="he">התקן דורש UTF-8, שמכסה את כל השפות, כולל עברית. מצהירים עליו ב-&lt;meta charset="utf-8"&gt;.</explanation>
+  </question>
+  <question id="prog_html_042" level="2">
+    <prompt lang="he">בשביל מה משמש בעיקר &lt;meta name="viewport" content="width=device-width"&gt;?</prompt>
+    <answer correct="false">הסתרת הדף ממנועי חיפוש</answer>
+    <answer correct="false">קביעת צבע הרקע של הדף</answer>
+    <answer correct="true">התאמת הדף למסכי טלפון</answer>
+    <answer correct="false">טעינה מהירה יותר של הדף</answer>
+    <explanation lang="he">בלי התגית, דפדפנים בטלפון מציגים את הדף ברוחב של מסך מחשב ומקטינים אותו. width=device-width מתאים אותו למסך.</explanation>
+  </question>
+  <question id="prog_html_043" level="2">
+    <prompt lang="he">איזו תכונה של &lt;html&gt; מודיעה לדפדפנים ולקוראי מסך באיזו שפה הדף כתוב?</prompt>
+    <answer correct="false">language</answer>
+    <answer correct="false">locale</answer>
+    <answer correct="true">lang</answer>
+    <answer correct="false">dir</answer>
+    <explanation lang="he">&lt;html lang="he"&gt; עוזר לקוראי מסך לבחור הגייה נכונה, ולדפדפן לבחור גופנים, תרגום וחלוקה להברות.</explanation>
+  </question>
+  <question id="prog_html_044" level="2">
+    <prompt lang="he">איזו תכונה גורמת לדף בעברית לזרום מימין לשמאל?</prompt>
+    <answer correct="false">align="right"</answer>
+    <answer correct="true">dir="rtl"</answer>
+    <answer correct="false">lang="rtl"</answer>
+    <answer correct="false">flow="right"</answer>
+    <explanation lang="he">&lt;html dir="rtl" lang="he"&gt; קובע כיוון כתיבה מימין לשמאל. lang קובע רק את השפה, לא את הכיוון.</explanation>
+  </question>
+  <question id="prog_html_045" level="2">
+    <prompt lang="he">בשביל מה משמש בעיקר &lt;meta name="description"&gt;?</prompt>
+    <answer correct="false">טקסט שמוצג בראש הדף</answer>
+    <answer correct="false">טקסט חלופי לכל התמונות</answer>
+    <answer correct="false">הערה שמיועדת לקריאה של מפתחים אחרים</answer>
+    <answer correct="true">תקציר שתוצאות חיפוש עשויות להציג</answer>
+    <explanation lang="he">מנועי חיפוש מציגים לעיתים קרובות את התיאור הזה מתחת לכותרת בתוצאות. הוא לא מוצג בדף עצמו.</explanation>
+  </question>
+  <question id="prog_html_046" level="2">
+    <prompt lang="he">למה כדאי שהכותרות יופיעו לפי הסדר: h1, אחריה h2, ואחריה h3?</prompt>
+    <answer correct="false">דפדפנים דוחים דפים שמדלגים על רמות</answer>
+    <answer correct="false">הדף נטען מהר יותר</answer>
+    <answer correct="false">רק h1 עד h3 ניתנות לעיצוב</answer>
+    <answer correct="true">זה יוצר מבנה ברור למשתמשים ולחיפוש</answer>
+    <explanation lang="he">משתמשי קוראי מסך מנווטים לפי כותרות, ומנועי חיפוש לומדים מהן את מבנה הדף. את גודל הטקסט קובעים ב-CSS.</explanation>
+  </question>
+  <question id="prog_html_047" level="2">
+    <prompt lang="he">איזו תכונה גורמת לקישור להיפתח בלשונית חדשה?</prompt>
+    <answer correct="false">new="tab"</answer>
+    <answer correct="false">rel="new"</answer>
+    <answer correct="false">href="_new"</answer>
+    <answer correct="true">target="_blank"</answer>
+    <explanation lang="he">target="_blank" פותח את היעד בלשונית חדשה, או בחלון חדש, לפי הגדרות הדפדפן.</explanation>
+  </question>
+  <question id="prog_html_048" level="2">
+    <prompt lang="he">איזה href פותח את אפליקציית הדואר של הגולשים עם הודעה חדשה?</prompt>
+    <answer correct="false">email:noa@example.com</answer>
+    <answer correct="false">send:noa@example.com</answer>
+    <answer correct="false">@noa@example.com</answer>
+    <answer correct="true">mailto:noa@example.com</answer>
+    <explanation lang="he">קישור mailto: פותח הודעת דואר חדשה לכתובת שאחריו. באופן דומה, קישור tel: מחייג למספר טלפון.</explanation>
+  </question>
+  <question id="prog_html_049" level="2">
+    <prompt lang="he">מה עושה &lt;a href="#contact"&gt; כשלוחצים עליו?</prompt>
+    <answer correct="true">קופץ לאלמנט עם id="contact"</answer>
+    <answer correct="false">פותח את הדף contact.html</answer>
+    <answer correct="false">שולח הודעה לאנשי הקשר</answer>
+    <answer correct="false">קופץ לאלמנט עם class="contact"</answer>
+    <explanation lang="he"># בתחילת ה-href מפנה למזהה בתוך אותו דף, והדפדפן גולל אל האלמנט שה-id שלו הוא contact.</explanation>
+  </question>
+  <question id="prog_html_050" level="2">
+    <prompt lang="he">בדף https://example.com/blog/post.html, לאן מוביל href="about.html"?</prompt>
+    <answer correct="false">https://example.com/about.html</answer>
+    <answer correct="true">https://example.com/blog/about.html</answer>
+    <answer correct="false">https://about.html</answer>
+    <answer correct="false">https://example.com/post.html/about.html</answer>
+    <explanation lang="he">כתובת יחסית בלי / בהתחלה נפתרת ביחס לתיקייה של הדף הנוכחי, כאן /blog/. הכתובת /about.html הייתה מובילה לשורש האתר.</explanation>
+  </question>
+  <question id="prog_html_051" level="2">
+    <prompt lang="he">&lt;label for="email"&gt; מחובר לאיזה שדה?</prompt>
+    <answer correct="false">השדה עם name="email"</answer>
+    <answer correct="false">השדה עם type="email"</answer>
+    <answer correct="true">השדה עם id="email"</answer>
+    <answer correct="false">השדה הבא בטופס</answer>
+    <explanation lang="he">for מתאים ל-id של השדה. כך קוראי מסך מקריאים את התווית, ולחיצה עליה מעבירה את הפוקוס לשדה.</explanation>
+  </question>
+  <question id="prog_html_052" level="2">
+    <prompt lang="he">איזו תכונה מונעת שליחה של טופס כל עוד שדה מסוים ריק?</prompt>
+    <answer correct="false">needed</answer>
+    <answer correct="false">validate</answer>
+    <answer correct="false">mandatory</answer>
+    <answer correct="true">required</answer>
+    <explanation lang="he">שדה עם required חייב לקבל ערך. הדפדפן עוצר את השליחה ומציג הודעה ליד השדה.</explanation>
+  </question>
+  <question id="prog_html_053" level="2">
+    <prompt lang="he">איזה אלמנט מתאים ליחידת תוכן עצמאית, כמו פוסט בבלוג או כתבה בחדשות?</prompt>
+    <answer correct="true">&lt;article&gt;</answer>
+    <answer correct="false">&lt;section&gt;</answer>
+    <answer correct="false">&lt;aside&gt;</answer>
+    <answer correct="false">&lt;div&gt;</answer>
+    <explanation lang="he">&lt;article&gt; הוא תוכן שעומד בפני עצמו ושאפשר להפיץ בנפרד, כמו פוסט, כתבה או תגובה. בדרך כלל יש לו כותרת משלו.</explanation>
+  </question>
+  <question id="prog_html_054" level="2">
+    <prompt lang="he">איזה סוג של input גורם לדפדפן לבדוק שהוקלדה כתובת דואר תקינה?</prompt>
+    <answer correct="false">text</answer>
+    <answer correct="false">mail</answer>
+    <answer correct="false">address</answer>
+    <answer correct="true">email</answer>
+    <explanation lang="he">type="email" בודק שיש לערך מבנה של כתובת, כמו name@site, ובטלפונים מוצגת מקלדת עם @.</explanation>
+  </question>
+  <question id="prog_html_055" level="2">
+    <prompt lang="he">מה סוג ברירת המחדל של &lt;button&gt; בתוך &lt;form&gt;?</prompt>
+    <answer correct="false">button</answer>
+    <answer correct="false">reset</answer>
+    <answer correct="false">none</answer>
+    <answer correct="true">submit</answer>
+    <explanation lang="he">כפתור בלי type שולח את הטופס. לכפתור שרק מריץ JavaScript כותבים type="button".</explanation>
+  </question>
+  <question id="prog_html_056" level="2">
+    <prompt lang="he">באיזו שיטת HTTP משתמש &lt;form&gt; כשלא מוגדר לו method?</prompt>
+    <answer correct="false">POST</answer>
+    <answer correct="true">GET</answer>
+    <answer correct="false">PUT</answer>
+    <answer correct="false">FETCH</answer>
+    <explanation lang="he">ברירת המחדל היא GET. לשליחה של נתונים רגישים או ארוכים מגדירים method="post".</explanation>
+  </question>
+  <question id="prog_html_057" level="2">
+    <prompt lang="he">מה קובעת התכונה action של &lt;form&gt;?</prompt>
+    <answer correct="false">את ה-JavaScript שירוץ בשליחה</answer>
+    <answer correct="true">את הכתובת שאליה נשלחים הנתונים</answer>
+    <answer correct="false">את הטקסט על כפתור השליחה</answer>
+    <answer correct="false">את השיטה, GET או POST</answer>
+    <explanation lang="he">action היא כתובת ה-URL שמקבלת את הנתונים. בלי action הטופס נשלח לכתובת של הדף הנוכחי.</explanation>
+  </question>
+  <question id="prog_html_058" level="2">
+    <prompt lang="he">מה גורם לקבוצת כפתורי רדיו לאפשר בחירה אחת בלבד?</prompt>
+    <answer correct="false">הצבה שלהם בתוך &lt;div&gt; אחד</answer>
+    <answer correct="true">מתן אותו name לכולם</answer>
+    <answer correct="false">מתן אותו id לכולם</answer>
+    <answer correct="false">הוספת התכונה single</answer>
+    <explanation lang="he">כפתורי radio עם אותו name הם קבוצה אחת, ובחירה באחד מבטלת את האחרים. ערך של id חייב להיות ייחודי.</explanation>
+  </question>
+  <question id="prog_html_059" level="2">
+    <prompt lang="he">איזו תכונה גורמת לתיבת סימון להיות מסומנת כבר בטעינה?</prompt>
+    <answer correct="true">checked</answer>
+    <answer correct="false">selected</answer>
+    <answer correct="false">on</answer>
+    <answer correct="false">active</answer>
+    <explanation lang="he">&lt;input type="checkbox" checked&gt; מסומן מראש. ב-&lt;option&gt; משתמשים במקום זה בתכונה selected.</explanation>
+  </question>
+  <question id="prog_html_060" level="2">
+    <prompt lang="he">איזו תכונה מציגה כפתורי ניגון, השהיה ועוצמת קול ב-&lt;video&gt;?</prompt>
+    <answer correct="true">controls</answer>
+    <answer correct="false">buttons</answer>
+    <answer correct="false">player</answer>
+    <answer correct="false">toolbar</answer>
+    <explanation lang="he">בלי controls אין לווידאו כפתורים, וצריך לשלוט בו ב-JavaScript. אותה תכונה עובדת גם ב-&lt;audio&gt;.</explanation>
+  </question>
+  <question id="prog_html_061" level="2">
+    <prompt lang="he">איזו תגית יוצרת תא כותרת בטבלה?</prompt>
+    <answer correct="false">&lt;td&gt;</answer>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="false">&lt;thead&gt;</answer>
+    <answer correct="true">&lt;th&gt;</answer>
+    <explanation lang="he">&lt;th&gt; הוא תא כותרת של עמודה או של שורה. הדפדפן מדגיש וממרכז אותו, וקוראי מסך מקשרים אותו לתאים.</explanation>
+  </question>
+  <question id="prog_html_062" level="2">
+    <prompt lang="he">איזו תכונה גורמת לתא בטבלה להתפרס על פני שתי עמודות?</prompt>
+    <answer correct="false">rowspan="2"</answer>
+    <answer correct="false">span="2"</answer>
+    <answer correct="true">colspan="2"</answer>
+    <answer correct="false">cols="2"</answer>
+    <explanation lang="he">colspan קובע על פני כמה עמודות התא מתפרס, ו-rowspan קובע על פני כמה שורות.</explanation>
+  </question>
+  <question id="prog_html_063" level="2">
+    <prompt lang="he">בשביל מה צריך להשתמש בטבלאות HTML?</prompt>
+    <answer correct="false">פריסה של הדף כולו</answer>
+    <answer correct="false">הצבת תמונות זו לצד זו</answer>
+    <answer correct="true">נתונים בשורות ובעמודות</answer>
+    <answer correct="false">מירכוז טקסט</answer>
+    <explanation lang="he">טבלה נועדה לנתונים טבלאיים, וקוראי מסך מקריאים אותה ככזו. את פריסת הדף בונים ב-CSS, למשל עם Grid ו-Flexbox.</explanation>
+  </question>
+  <question id="prog_html_064" level="2">
+    <prompt lang="he">איזה אלמנט מיועד לקבוצה של קישורי ניווט ראשיים?</prompt>
+    <answer correct="false">&lt;menu&gt;</answer>
+    <answer correct="true">&lt;nav&gt;</answer>
+    <answer correct="false">&lt;links&gt;</answer>
+    <answer correct="false">&lt;header&gt;</answer>
+    <explanation lang="he">&lt;nav&gt; מסמן אזור ניווט, וקוראי מסך מאפשרים לקפוץ אליו ישירות. לא כל קבוצת קישורים צריכה &lt;nav&gt;.</explanation>
+  </question>
+  <question id="prog_html_065" level="2">
+    <prompt lang="he">איזה אלמנט מכיל בדרך כלל זכויות יוצרים וקישורי יצירת קשר בסוף הדף?</prompt>
+    <answer correct="true">&lt;footer&gt;</answer>
+    <answer correct="false">&lt;bottom&gt;</answer>
+    <answer correct="false">&lt;aside&gt;</answer>
+    <answer correct="false">&lt;end&gt;</answer>
+    <explanation lang="he">&lt;footer&gt; הוא החלק הסוגר של דף או של מקטע, עם פרטים כמו מחבר, זכויות יוצרים וקישורים קשורים.</explanation>
+  </question>
+  <question id="prog_html_066" level="2">
+    <prompt lang="he">איזה אלמנט מכיל את אזור הפתיחה של דף, כמו הלוגו ושם האתר?</prompt>
+    <answer correct="false">&lt;head&gt;</answer>
+    <answer correct="true">&lt;header&gt;</answer>
+    <answer correct="false">&lt;top&gt;</answer>
+    <answer correct="false">&lt;h1&gt;</answer>
+    <explanation lang="he">&lt;header&gt; מוצג בדף ומכיל תוכן פתיחה. אין לבלבל אותו עם &lt;head&gt;, שמכיל מטא-דאטה שלא מוצגת.</explanation>
+  </question>
+  <question id="prog_html_067" level="2">
+    <prompt lang="he">איזה אלמנט מתאים לסרגל צד שקשור רק בעקיפין לתוכן הראשי?</prompt>
+    <answer correct="true">&lt;aside&gt;</answer>
+    <answer correct="false">&lt;side&gt;</answer>
+    <answer correct="false">&lt;section&gt;</answer>
+    <answer correct="false">&lt;sidebar&gt;</answer>
+    <explanation lang="he">&lt;aside&gt; מסמן תוכן משני, כמו סרגל צד, קישורים קשורים או מודעות. אין ב-HTML אלמנט בשם &lt;sidebar&gt;.</explanation>
+  </question>
+  <question id="prog_html_068" level="2">
+    <prompt lang="he">איזה אלמנט נותן כיתוב ל-&lt;figure&gt;?</prompt>
+    <answer correct="true">&lt;figcaption&gt;</answer>
+    <answer correct="false">&lt;caption&gt;</answer>
+    <answer correct="false">&lt;legend&gt;</answer>
+    <answer correct="false">&lt;label&gt;</answer>
+    <explanation lang="he">&lt;figcaption&gt; הוא הכיתוב של &lt;figure&gt;, שיכול להכיל תמונה, תרשים או קטע קוד. &lt;caption&gt; משמש לטבלאות.</explanation>
+  </question>
+  <question id="prog_html_069" level="2">
+    <prompt lang="he">איזה קוד מציג את התו &amp; (אמפרסנד) כטקסט?</prompt>
+    <answer correct="false">\&amp;</answer>
+    <answer correct="true">&amp;amp;</answer>
+    <answer correct="false">&amp;ampersand;</answer>
+    <answer correct="false">&amp;a;</answer>
+    <explanation lang="he">&amp;amp; היא הפניית התו (character reference) של &amp;. כך הדפדפן לא מנסה לקרוא את מה שאחרי &amp; כהפניה אחרת.</explanation>
+  </question>
+  <question id="prog_html_070" level="2">
+    <prompt lang="he">מה מכניס &amp;nbsp;?</prompt>
+    <answer correct="true">רווח שלא נשבר לשורה חדשה</answer>
+    <answer correct="false">פסקה חדשה</answer>
+    <answer correct="false">טאב</answer>
+    <answer correct="false">כלום, זו הערה בשביל המפתחים</answer>
+    <explanation lang="he">&amp;nbsp; הוא רווח בלתי שביר: המילים משני צדיו יישארו תמיד באותה שורה, כמו מספר והיחידה שלו.</explanation>
+  </question>
+  <question id="prog_html_071" level="2">
+    <prompt lang="he">איך הדפדפן מציג חמישה רווחים ברצף בתוך טקסט רגיל בפסקה?</prompt>
+    <answer correct="false">כחמישה רווחים</answer>
+    <answer correct="false">כירידת שורה</answer>
+    <answer correct="true">כרווח אחד</answer>
+    <answer correct="false">בכלל לא מציג אותם</answer>
+    <explanation lang="he">רצף של רווחים, טאבים וירידות שורה מתכווץ לרווח אחד, ולכן העימוד של קוד המקור לא משפיע על הטקסט שמוצג.</explanation>
+  </question>
+  <question id="prog_html_072" level="2">
+    <prompt lang="he">איזה אלמנט שומר בדיוק על הרווחים וירידות השורה שבטקסט שלו?</prompt>
+    <answer correct="false">&lt;p&gt;</answer>
+    <answer correct="false">&lt;code&gt;</answer>
+    <answer correct="false">&lt;span&gt;</answer>
+    <answer correct="true">&lt;pre&gt;</answer>
+    <explanation lang="he">&lt;pre&gt; מציג טקסט שעבר עימוד מראש, בגופן ברוחב קבוע. הוא נפוץ לקוד, ולרוב עוטף אלמנט &lt;code&gt;.</explanation>
+  </question>
+  <question id="prog_html_073" level="2">
+    <prompt lang="he">לאיזה מהאלמנטים הבאים אף פעם אין תגית סגירה?</prompt>
+    <answer correct="false">&lt;textarea&gt;</answer>
+    <answer correct="false">&lt;select&gt;</answer>
+    <answer correct="true">&lt;input&gt;</answer>
+    <answer correct="false">&lt;button&gt;</answer>
+    <explanation lang="he">&lt;input&gt; הוא אלמנט ריק (void), כמו &lt;img&gt; ו-&lt;br&gt;. אין לו תוכן, ולכן אין לו תגית סגירה.</explanation>
+  </question>
+  <question id="prog_html_074" level="2">
+    <prompt lang="he">איזה אלמנט הוא inline כברירת מחדל, ונשאר בתוך שורת הטקסט?</prompt>
+    <answer correct="false">&lt;div&gt;</answer>
+    <answer correct="false">&lt;p&gt;</answer>
+    <answer correct="false">&lt;section&gt;</answer>
+    <answer correct="true">&lt;span&gt;</answer>
+    <explanation lang="he">&lt;span&gt; נשאר באותה שורה ולא מתחיל שורה חדשה. &lt;div&gt;, &lt;p&gt; ו-&lt;section&gt; הם אלמנטי בלוק.</explanation>
+  </question>
+  <question id="prog_html_075" level="2">
+    <prompt lang="he">איזה &lt;link&gt; קובע את הסמל הקטן שמוצג בלשונית של הדפדפן?</prompt>
+    <answer correct="false">&lt;link rel="image"&gt;</answer>
+    <answer correct="false">&lt;link rel="logo"&gt;</answer>
+    <answer correct="true">&lt;link rel="icon"&gt;</answer>
+    <answer correct="false">&lt;link rel="tab"&gt;</answer>
+    <explanation lang="he">&lt;link rel="icon" href="favicon.png"&gt; מגדיר את ה-favicon, שמופיע בלשונית ובסימניות.</explanation>
+  </question>
+  <question id="prog_html_076" level="2">
+    <prompt lang="he">איך נותנים לאלמנט גם את המחלקה btn וגם את המחלקה primary?</prompt>
+    <answer correct="false">class="btn, primary"</answer>
+    <answer correct="false">class="btn" class="primary"</answer>
+    <answer correct="true">class="btn primary"</answer>
+    <answer correct="false">class="btn+primary"</answer>
+    <explanation lang="he">class מקבל רשימה של שמות שמופרדים ברווחים. אם התכונה כתובה פעמיים, הדפדפן מתעלם מהפעם השנייה.</explanation>
+  </question>
+  <question id="prog_html_077" level="2">
+    <prompt lang="he">איזו מהבאות היא תכונת נתונים מותאמת אישית תקינה ב-HTML?</prompt>
+    <answer correct="false">user-id="7"</answer>
+    <answer correct="false">x-user-id="7"</answer>
+    <answer correct="true">data-user-id="7"</answer>
+    <answer correct="false">_userId="7"</answer>
+    <explanation lang="he">תכונות מותאמות אישית מתחילות ב-data-. הן שומרות מידע בשביל סקריפטים בלי לפגוע בתקינות הדף.</explanation>
+  </question>
+  <question id="prog_html_078" level="2">
+    <prompt lang="he">מה עושה התכונה hidden לאלמנט?</prompt>
+    <answer correct="false">הופכת אותו לשקוף אבל שומרת את המקום שלו</answer>
+    <answer correct="true">גורמת לכך שלא יוצג בכלל</answer>
+    <answer correct="false">מסתירה אותו רק בטלפונים</answer>
+    <answer correct="false">מוחקת אותו מקובץ ה-HTML</answer>
+    <explanation lang="he">אלמנט עם hidden לא מוצג ולא תופס מקום, וגם קוראי מסך מתעלמים ממנו. הוא עדיין קיים ב-DOM.</explanation>
+  </question>
+  <question id="prog_html_079" level="2">
+    <prompt lang="he">מה מציגה בדרך כלל התכונה title של אלמנט במחשב?</prompt>
+    <answer correct="false">את כותרת הדף בלשונית</answer>
+    <answer correct="true">חלונית עזר כשהעכבר עומד עליו</answer>
+    <answer correct="false">כותרת מעל האלמנט</answer>
+    <answer correct="false">תווית שרק מנועי חיפוש קוראים</answer>
+    <explanation lang="he">title מציג טקסט קטן כשהעכבר עומד מעל האלמנט. במסכי מגע ובמקלדת לרוב לא רואים אותו, ולכן אין לסמוך רק עליו.</explanation>
+  </question>
+  <question id="prog_html_080" level="2">
+    <prompt lang="he">איזו שורה טוענת קובץ CSS חיצוני?</prompt>
+    <answer correct="true">&lt;link rel="stylesheet" href="s.css"&gt;</answer>
+    <answer correct="false">&lt;style rel="stylesheet" src="s.css"&gt;</answer>
+    <answer correct="false">&lt;css href="s.css"&gt;</answer>
+    <answer correct="false">&lt;script href="s.css"&gt;</answer>
+    <explanation lang="he">&lt;link rel="stylesheet"&gt; ב-&lt;head&gt; טוען קובץ CSS. האלמנט &lt;style&gt; משמש ל-CSS שכתוב בתוך הדף עצמו.</explanation>
+  </question>
+  <question id="prog_html_081" level="3">
+    <prompt lang="he">ב-srcset="a.jpg 480w, b.jpg 960w", מה המשמעות של 480w?</prompt>
+    <answer correct="false">להציג את a.jpg ברוחב 480 פיקסלים</answer>
+    <answer correct="false">להשתמש ב-a.jpg במסכים ברוחב 480px ומעלה</answer>
+    <answer correct="true">הקובץ a.jpg הוא ברוחב 480 פיקסלים</answer>
+    <answer correct="false">לטעון את a.jpg תוך 480 אלפיות שנייה</answer>
+    <explanation lang="he">מתאר w מודיע לדפדפן מה הרוחב האמיתי של כל קובץ, והדפדפן בוחר את המתאים לפי sizes ולפי צפיפות המסך.</explanation>
+  </question>
+  <question id="prog_html_082" level="3">
+    <prompt lang="he">מה מודיעה התכונה sizes של &lt;img&gt; לדפדפן?</prompt>
+    <answer correct="false">את גודל כל קובץ תמונה ב-KB</answer>
+    <answer correct="false">את הגדלים המותרים להגדלה</answer>
+    <answer correct="true">באיזה רוחב התמונה תוצג</answer>
+    <answer correct="false">את הגובה הטבעי של התמונה</answer>
+    <explanation lang="he">sizes מתאר את רוחב התצוגה, למשל 100vw במסך צר. בעזרתו הדפדפן בוחר קובץ מ-srcset עוד לפני שה-CSS נטען.</explanation>
+  </question>
+  <question id="prog_html_083" level="3">
+    <prompt lang="he">מה עושה loading="lazy" ב-&lt;img&gt;?</prompt>
+    <answer correct="false">טוען את התמונה באיכות נמוכה יותר</answer>
+    <answer correct="false">טוען את התמונה אחרי כל הסקריפטים</answer>
+    <answer correct="false">מציג סמל טעינה עד שהיא נטענת</answer>
+    <answer correct="true">מחכה עד שהתמונה קרובה למסך</answer>
+    <explanation lang="he">הדפדפן דוחה את הטעינה של תמונות רחוקות עד שגוללים לקראתן, וכך חוסך נתונים ומאיץ את הטעינה הראשונית.</explanation>
+  </question>
+  <question id="prog_html_084" level="3">
+    <prompt lang="he">איזה אלמנט מאפשר לדפדפן לבחור קובץ תמונה לפי media query או לפי פורמט?</prompt>
+    <answer correct="false">&lt;figure&gt;</answer>
+    <answer correct="false">&lt;canvas&gt;</answer>
+    <answer correct="true">&lt;picture&gt;</answer>
+    <answer correct="false">&lt;gallery&gt;</answer>
+    <explanation lang="he">&lt;picture&gt; מכיל כמה &lt;source&gt; עם media או type, והדפדפן בוחר את הראשון שמתאים, למשל AVIF כשהוא נתמך.</explanation>
+  </question>
+  <question id="prog_html_085" level="3">
+    <prompt lang="he">ב-srcset="logo.png 1x, logo-2x.png 2x", מתי נבחר logo-2x.png?</prompt>
+    <answer correct="true">במסכים בצפיפות גבוהה</answer>
+    <answer correct="false">כשלוחצים על התמונה</answer>
+    <answer correct="false">כשמקטינים את התצוגה של הדף</answer>
+    <answer correct="false">בחיבורים איטיים</answer>
+    <explanation lang="he">מתאר x מתאים לצפיפות הפיקסלים: במסך עם 2 פיקסלים פיזיים לכל פיקסל CSS, הקובץ החד יותר נראה טוב יותר.</explanation>
+  </question>
+  <question id="prog_html_086" level="3">
+    <prompt lang="he">מה מונע rel="noopener" בקישור עם target="_blank"?</prompt>
+    <answer correct="false">את פתיחת הקישור בכלל</answer>
+    <answer correct="false">את שמירת הדף</answer>
+    <answer correct="false">את המעקב של מנועי חיפוש אחרי הקישור</answer>
+    <answer correct="true">את הגישה של הדף החדש ל-window.opener</answer>
+    <explanation lang="he">בלי noopener, הדף שנפתח יכול להגיע לדף המקורי דרך window.opener ולהעביר אותו לכתובת אחרת, למשל לדף פישינג.</explanation>
+  </question>
+  <question id="prog_html_087" level="3">
+    <prompt lang="he">איזה אלמנט נותן כיתוב לקבוצת שדות ב-&lt;fieldset&gt;?</prompt>
+    <answer correct="false">&lt;label&gt;</answer>
+    <answer correct="true">&lt;legend&gt;</answer>
+    <answer correct="false">&lt;caption&gt;</answer>
+    <answer correct="false">&lt;title&gt;</answer>
+    <explanation lang="he">&lt;fieldset&gt; מקבץ שדות קשורים, כמו כפתורי הרדיו של שאלה אחת, ו-&lt;legend&gt; הוא הכותרת שקוראי מסך מקריאים לקבוצה.</explanation>
+  </question>
+  <question id="prog_html_088" level="3">
+    <prompt lang="he">מה עושה &lt;iframe&gt;?</prompt>
+    <answer correct="false">מצייר מסגרת דקורטיבית סביב התוכן</answer>
+    <answer correct="false">טוען סקריפט ברקע</answer>
+    <answer correct="false">מחלק את החלון למסגרות</answer>
+    <answer correct="true">מציג דף אינטרנט אחר בתוך הדף</answer>
+    <explanation lang="he">&lt;iframe src="..."&gt; מטמיע מסמך שלם בתוך הדף, למשל מפה או סרטון. לכל iframe יש חלון ו-DOM משלו.</explanation>
+  </question>
+  <question id="prog_html_089" level="3">
+    <prompt lang="he">מה אומר scope="col" ב-&lt;th&gt;?</prompt>
+    <answer correct="false">התא מתפרס על כל העמודות</answer>
+    <answer correct="true">זו הכותרת של העמודה שלו</answer>
+    <answer correct="false">אפשר למיין את העמודה</answer>
+    <answer correct="false">לעמודה יש רוחב קבוע</answer>
+    <explanation lang="he">scope מודיע לקוראי מסך לאילו תאים הכותרת שייכת: col לעמודה שמתחתיה, ו-row לשורה שלצידה.</explanation>
+  </question>
+  <question id="prog_html_090" level="3">
+    <prompt lang="he">איזה אלמנט מקבץ את שורות הכותרת של טבלה?</prompt>
+    <answer correct="false">&lt;th&gt;</answer>
+    <answer correct="false">&lt;header&gt;</answer>
+    <answer correct="true">&lt;thead&gt;</answer>
+    <answer correct="false">&lt;caption&gt;</answer>
+    <explanation lang="he">&lt;thead&gt;, &lt;tbody&gt; ו-&lt;tfoot&gt; מחלקים טבלה לראש, לגוף ולתחתית. בהדפסה, ה-&lt;thead&gt; יכול לחזור בכל עמוד.</explanation>
+  </question>
+  <question id="prog_html_091" level="3">
+    <prompt lang="he">איזה ערך מותר להקליד בשדה עם pattern="[0-9]{5}"?</prompt>
+    <answer correct="true">בדיוק חמש ספרות</answer>
+    <answer correct="false">לפחות חמש ספרות</answer>
+    <answer correct="false">חמש ספרות במקום כלשהו בערך</answer>
+    <answer correct="false">כל מספר עד 99999</answer>
+    <explanation lang="he">pattern הוא ביטוי רגולרי שחייב להתאים לכל הערך, מההתחלה ועד הסוף, ולכן 123456 לא עובר.</explanation>
+  </question>
+  <question id="prog_html_092" level="3">
+    <prompt lang="he">מה מקבלים המשתמשים מ-&lt;datalist&gt; שמחובר ל-&lt;input list="..."&gt;?</prompt>
+    <answer correct="false">רשימה שהערך חייב להיות ממנה</answer>
+    <answer correct="false">טבלה של הנתונים שנשלחו</answer>
+    <answer correct="true">הצעות, ועדיין מותר כל ערך</answer>
+    <answer correct="false">רשימה של סיסמאות שמורות</answer>
+    <explanation lang="he">&lt;datalist&gt; מציע ערכים בזמן ההקלדה, אבל בניגוד ל-&lt;select&gt; אפשר להקליד גם ערך שלא נמצא ברשימה.</explanation>
+  </question>
+  <question id="prog_html_093" level="3">
+    <prompt lang="he">לשדה בטופס יש id אבל אין name. מה קורה לערך שלו בשליחה?</prompt>
+    <answer correct="false">הוא נשלח לפי ה-id</answer>
+    <answer correct="false">הוא נשלח עם מפתח ריק</answer>
+    <answer correct="false">הטופס מסרב להישלח</answer>
+    <answer correct="true">הוא לא נשלח בכלל</answer>
+    <explanation lang="he">רק שדות עם name נשלחים, והשם משמש כמפתח, כמו email=... ה-id משמש ל-label, ל-CSS ול-JavaScript.</explanation>
+  </question>
+  <question id="prog_html_094" level="3">
+    <prompt lang="he">איפה טופס עם method="get" שם את הנתונים שלו?</prompt>
+    <answer correct="true">במחרוזת השאילתה של ה-URL</answer>
+    <answer correct="false">בגוף הבקשה</answer>
+    <answer correct="false">בעוגייה</answer>
+    <answer correct="false">באחסון המקומי של הדף</answer>
+    <explanation lang="he">ב-GET הנתונים מופיעים בכתובת, כמו ?q=html, ולכן אפשר לשמור או לשתף אותה. ב-POST הם נשלחים בגוף הבקשה.</explanation>
+  </question>
+  <question id="prog_html_095" level="3">
+    <prompt lang="he">באיזה enctype חייב להשתמש טופס POST כדי להעלות קבצים?</prompt>
+    <answer correct="true">multipart/form-data</answer>
+    <answer correct="false">application/json</answer>
+    <answer correct="false">text/plain</answer>
+    <answer correct="false">application/x-www-form-urlencoded</answer>
+    <explanation lang="he">ברירת המחדל, application/x-www-form-urlencoded, שולחת רק את שם הקובץ. multipart/form-data שולח את התוכן שלו.</explanation>
+  </question>
+  <question id="prog_html_096" level="3">
+    <prompt lang="he">מה עושה accept="image/*" ב-&lt;input type="file"&gt;?</prompt>
+    <answer correct="false">חוסם העלאה של סוגי קבצים אחרים</answer>
+    <answer correct="false">ממיר את הקובץ לתמונה</answer>
+    <answer correct="false">מקטין תמונות לפני ההעלאה</answer>
+    <answer correct="true">מציע קובצי תמונה בחלון הבחירה</answer>
+    <explanation lang="he">accept רק מסנן את חלון בחירת הקבצים, ואפשר לעקוף אותו. השרת צריך לבדוק בעצמו את סוג הקובץ.</explanation>
+  </question>
+  <question id="prog_html_097" level="3">
+    <prompt lang="he">חוץ מהתכונה for, איך עוד אפשר לחבר &lt;label&gt; לשדה שלו?</prompt>
+    <answer correct="false">לתת לשניהם אותו class</answer>
+    <answer correct="false">למקם את התווית מיד אחרי השדה</answer>
+    <answer correct="true">לשים את השדה בתוך התווית</answer>
+    <answer correct="false">לתת לתווית name</answer>
+    <explanation lang="he">&lt;label&gt;שם &lt;input&gt;&lt;/label&gt; יוצר חיבור מרומז בלי for ובלי id, וגם אז לחיצה על הטקסט מפעילה את השדה.</explanation>
+  </question>
+  <question id="prog_html_098" level="3">
+    <prompt lang="he">מה עושה התכונה defer ב-&lt;script src&gt;?</prompt>
+    <answer correct="false">מריצה אותו רק אחרי לחיצה</answer>
+    <answer correct="true">מריצה אותו אחרי הפענוח, לפי הסדר בדף</answer>
+    <answer correct="false">מריצה אותו מיד ברגע שההורדה שלו מסתיימת</answer>
+    <answer correct="false">מדלגת עליו בחיבור איטי</answer>
+    <explanation lang="he">סקריפט עם defer יורד במקביל לפענוח הדף, ורץ רק כשכל ה-HTML פוענח, לפי סדר ההופעה בדף.</explanation>
+  </question>
+  <question id="prog_html_099" level="3">
+    <prompt lang="he">מה עושה &lt;script src&gt; רגיל ב-&lt;head&gt; לפענוח הדף?</prompt>
+    <answer correct="false">כלום, סקריפטים תמיד נטענים בסוף</answer>
+    <answer correct="false">גורם לפענוח לרוץ במקביל</answer>
+    <answer correct="true">עוצר את הפענוח עד שהוא נטען ורץ</answer>
+    <answer correct="false">מבטל את הפענוח אם הסקריפט נכשל</answer>
+    <explanation lang="he">סקריפט רגיל חוסם את הפענוח, כי הוא עלול לשנות את הדף. לכן מוסיפים לו defer או שמים אותו בסוף ה-body.</explanation>
+  </question>
+  <question id="prog_html_100" level="3">
+    <prompt lang="he">מה קורה כשבדף אין &lt;!DOCTYPE html&gt;?</prompt>
+    <answer correct="true">הדפדפן עובר למצב quirks</answer>
+    <answer correct="false">הדף לא נטען</answer>
+    <answer correct="false">הדפדפן מתייחס אליו כ-XML</answer>
+    <answer correct="false">שום דבר לא משתנה</answer>
+    <explanation lang="he">בלי doctype הדפדפן מחקה באגים של דפדפנים ישנים (quirks mode), ולכן CSS, למשל של גודל קופסאות, מתנהג אחרת.</explanation>
+  </question>
+  <question id="prog_html_101" level="3">
+    <prompt lang="he">מה הדפדפן עושה עם HTML לא תקין, למשל &lt;/div&gt; חסר?</prompt>
+    <answer correct="false">מציג דף שגיאה</answer>
+    <answer correct="true">מתקן אותו לפי כללי התקן</answer>
+    <answer correct="false">מציג את הקוד כטקסט</answer>
+    <answer correct="false">מפסיק את התצוגה בשגיאה הראשונה שנמצאת</answer>
+    <explanation lang="he">התקן מגדיר בדיוק איך לפענח גם HTML שגוי, ולכן כל הדפדפנים בונים ממנו את אותו עץ DOM.</explanation>
+  </question>
+  <question id="prog_html_102" level="3">
+    <prompt lang="he">איזה כלי בודק את הקוד של דף מול תקן HTML?</prompt>
+    <answer correct="false">Prettier</answer>
+    <answer correct="false">npm audit</answer>
+    <answer correct="false">חלונית Network בדפדפן</answer>
+    <answer correct="true">W3C Nu HTML Checker</answer>
+    <explanation lang="he">ה-Nu HTML Checker בכתובת validator.w3.org/nu מוצא תגיות שלא נסגרו, תכונות לא חוקיות וקינון שגוי.</explanation>
+  </question>
+  <question id="prog_html_103" level="3">
+    <prompt lang="he">איזה גוף מתחזק את HTML Living Standard?</prompt>
+    <answer correct="true">WHATWG</answer>
+    <answer correct="false">ECMA International</answer>
+    <answer correct="false">IETF</answer>
+    <answer correct="false">ISO</answer>
+    <explanation lang="he">WHATWG, שבו חברות Apple, Google, Microsoft ו-Mozilla, מתחזק את HTML. ארגון ECMA מתחזק את JavaScript.</explanation>
+  </question>
+  <question id="prog_html_104" level="3">
+    <prompt lang="he">איזה מספר גרסה יש לתקן HTML הנוכחי?</prompt>
+    <answer correct="false">HTML 5.3</answer>
+    <answer correct="true">אין, הוא מתעדכן כל הזמן</answer>
+    <answer correct="false">HTML 6, הגרסה הראשית הנוכחית</answer>
+    <answer correct="false">HTML 2026</answer>
+    <explanation lang="he">HTML הוא Living Standard: התקן מתעדכן ברציפות, ולכן גם ה-doctype הוא פשוט &lt;!DOCTYPE html&gt;.</explanation>
+  </question>
+  <question id="prog_html_105" level="3">
+    <prompt lang="he">טקסט בעברית מופיע כג'יבריש כמו ×©×œ×•×. מה בדרך כלל הסיבה?</prompt>
+    <answer correct="false">גופן עברי שחסר במכשיר של המשתמשים</answer>
+    <answer correct="true">הטקסט פוענח בקידוד הלא נכון</answer>
+    <answer correct="false">קובץ CSS פגום</answer>
+    <answer correct="false">חסר dir="rtl"</answer>
+    <explanation lang="he">בתים של UTF-8 פוענחו כקידוד אחר, כמו windows-1252. הצהרה על utf-8 ושמירת הקובץ ב-UTF-8 פותרות את זה.</explanation>
+  </question>
+  <question id="prog_html_106" level="3">
+    <prompt lang="he">למה כותבים &amp;lt; במקום &lt; בטקסט של דף?</prompt>
+    <answer correct="false">כדי שהטקסט יהיה קטן יותר</answer>
+    <answer correct="true">כדי שלא ייקרא כתחילת תגית</answer>
+    <answer correct="false">זו הדרך היחידה לכתוב מתמטיקה</answer>
+    <answer correct="false">מנועי חיפוש דורשים את זה</answer>
+    <explanation lang="he">התו &lt; פותח תגית, ולכן כדי להציג אותו כטקסט כותבים &amp;lt; (קיצור של less than).</explanation>
+  </question>
+  <question id="prog_html_107" level="3">
+    <prompt lang="he">מה מוצג בדף במקום &amp;#65;?</prompt>
+    <answer correct="false">65</answer>
+    <answer correct="false">#65</answer>
+    <answer correct="false">הסימן ©</answer>
+    <answer correct="true">האות A</answer>
+    <explanation lang="he">&amp;#65; היא הפניה מספרית לתו לפי קוד ה-Unicode שלו בבסיס עשר, ו-65 הוא A. אפשר גם בבסיס 16: &amp;#x41;.</explanation>
+  </question>
+  <question id="prog_html_108" level="3">
+    <prompt lang="he">מתי עדיף להשתמש ב-&lt;section&gt; ולא ב-&lt;div&gt;?</prompt>
+    <answer correct="false">בכל פעם שחלק בדף צריך עיצוב CSS משלו</answer>
+    <answer correct="true">לחלק בנושא מסוים שיש לו כותרת</answer>
+    <answer correct="false">לכל אלמנט שיש לו class</answer>
+    <answer correct="false">רק לתחתית הדף</answer>
+    <explanation lang="he">&lt;section&gt; הוא חלק במסמך שעוסק בנושא אחד, ובדרך כלל יש לו כותרת. לעטיפה שנועדה רק לעיצוב, &lt;div&gt; מתאים יותר.</explanation>
+  </question>
+  <question id="prog_html_109" level="3">
+    <prompt lang="he">כמה אלמנטי &lt;main&gt; גלויים מותרים בדף?</prompt>
+    <answer correct="true">אחד</answer>
+    <answer correct="false">אחד לכל section</answer>
+    <answer correct="false">כמה שרוצים</answer>
+    <answer correct="false">אף אחד, הוא מיושן</answer>
+    <explanation lang="he">&lt;main&gt; מסמן את התוכן הראשי והייחודי של הדף. מותר רק &lt;main&gt; אחד שלא מוסתר עם hidden.</explanation>
+  </question>
+  <question id="prog_html_110" level="3">
+    <prompt lang="he">בשביל מה התכונה datetime ב-&lt;time datetime="2026-05-01"&gt;?</prompt>
+    <answer correct="true">תאריך שמכונות יכולות לקרוא</answer>
+    <answer correct="false">הצגה של שעון חי</answer>
+    <answer correct="false">עיצוב התאריך לתצוגה</answer>
+    <answer correct="false">קביעת תאריך התפוגה של הדף</answer>
+    <explanation lang="he">הטקסט שמוצג יכול להיות "1 במאי", ו-datetime נותן לסקריפטים ולמנועי חיפוש את התאריך המדויק.</explanation>
+  </question>
+  <question id="prog_html_111" level="3">
+    <prompt lang="he">מתי צריך להשתמש ב-&lt;button&gt; ולא בקישור?</prompt>
+    <answer correct="false">כשהטקסט ארוך</answer>
+    <answer correct="false">כשהוא פותח דף אחר באותו אתר</answer>
+    <answer correct="true">לפעולה, ולא למעבר לכתובת</answer>
+    <answer correct="false">רק בתוך &lt;nav&gt;</answer>
+    <explanation lang="he">קישור מוביל לכתובת, וכפתור מבצע פעולה, כמו פתיחת תפריט. קוראי מסך ומקלדות מתייחסים לכל אחד מהם אחרת.</explanation>
+  </question>
+  <question id="prog_html_112" level="3">
+    <prompt lang="he">מה עושה &lt;button type="reset"&gt; בטופס?</prompt>
+    <answer correct="true">מחזיר כל שדה לערך ההתחלתי שלו</answer>
+    <answer correct="false">מנקה את המטמון של הדפדפן</answer>
+    <answer correct="false">טוען את הדף מחדש</answer>
+    <answer correct="false">שולח את הטופס שוב עם אותם נתונים</answer>
+    <explanation lang="he">reset מחזיר את השדות לערכים שהיו בטעינה. קל ללחוץ עליו בטעות ולאבד עבודה, ולכן משתמשים בו לעיתים רחוקות.</explanation>
+  </question>
+  <question id="prog_html_113" level="3">
+    <prompt lang="he">איזו תכונה גלובלית מאפשרת למשתמשים לערוך את הטקסט של אלמנט במקום?</prompt>
+    <answer correct="false">editable</answer>
+    <answer correct="false">draggable</answer>
+    <answer correct="true">contenteditable</answer>
+    <answer correct="false">spellcheck</answer>
+    <explanation lang="he">contenteditable="true" הופך כל אלמנט לניתן לעריכה. תכונות גלובליות, כמו id, class ו-lang, מתאימות לכל אלמנט.</explanation>
+  </question>
+  <question id="prog_html_114" level="3">
+    <prompt lang="he">מה עושה tabindex="0" ל-&lt;div&gt;?</prompt>
+    <answer correct="false">מוציא אותו מהדף</answer>
+    <answer correct="false">מציב אותו ראשון בסדר ה-Tab</answer>
+    <answer correct="false">משבית אותו</answer>
+    <answer correct="true">מאפשר להגיע אליו ב-Tab, לפי סדר הדף</answer>
+    <explanation lang="he">tabindex="0" מכניס אלמנט שבדרך כלל לא מקבל פוקוס לסדר המעבר הרגיל במקלדת, במקום שבו הוא מופיע בדף.</explanation>
+  </question>
+  <question id="prog_html_115" level="3">
+    <prompt lang="he">בשביל מה משמש בעיקר &lt;canvas&gt;?</prompt>
+    <answer correct="false">הצגה של תמונת רקע</answer>
+    <answer correct="false">הטמעה של דף אחר</answer>
+    <answer correct="false">פריסה של טקסט בעמודות</answer>
+    <answer correct="true">ציור גרפיקה בעזרת JavaScript</answer>
+    <explanation lang="he">&lt;canvas&gt; הוא משטח ציור של פיקסלים. מציירים עליו בקוד, למשל עם canvas.getContext("2d"), למשחקים ולגרפים.</explanation>
+  </question>
+  <question id="prog_html_116" level="3">
+    <prompt lang="he">למה לוגו ב-&lt;svg&gt; שמוטמע בדף נשאר חד בכל רמת זום?</prompt>
+    <answer correct="true">הוא בנוי מצורות וקטוריות</answer>
+    <answer correct="false">הרזולוציה שלו תמיד גבוהה מאוד</answer>
+    <answer correct="false">הדפדפן מחדד אותו</answer>
+    <answer correct="false">הוא מצויר על &lt;canvas&gt;</answer>
+    <explanation lang="he">SVG מתאר צורות כמו &lt;circle&gt; ו-&lt;path&gt; באופן מתמטי, ולא כפיקסלים, ולכן הדפדפן מצייר אותן מחדש בכל גודל.</explanation>
+  </question>
+  <question id="prog_html_117" level="3">
+    <prompt lang="he">בתוך &lt;details&gt;, איזה אלמנט הוא התווית הגלויה שפותחת אותו?</prompt>
+    <answer correct="false">&lt;legend&gt;</answer>
+    <answer correct="false">&lt;label&gt;</answer>
+    <answer correct="true">&lt;summary&gt;</answer>
+    <answer correct="false">&lt;caption&gt;</answer>
+    <explanation lang="he">&lt;details&gt; יוצר אזור שנפתח ונסגר בלי JavaScript. ה-&lt;summary&gt; מוצג תמיד, ושאר התוכן מוצג רק כשהאזור פתוח.</explanation>
+  </question>
+  <question id="prog_html_118" level="3">
+    <prompt lang="he">איפה צריך למקם רשימה שמקוננת בתוך &lt;ul&gt;?</prompt>
+    <answer correct="false">ישירות בתוך ה-&lt;ul&gt;</answer>
+    <answer correct="true">בתוך אחד מפריטי ה-&lt;li&gt;</answer>
+    <answer correct="false">אחרי ה-&lt;/ul&gt; הסוגר</answer>
+    <answer correct="false">בתוך &lt;div&gt; שבתוך ה-&lt;ul&gt;</answer>
+    <explanation lang="he">הילדים הישירים של &lt;ul&gt; הם רק &lt;li&gt; (ו-script או template). תת-רשימה נכתבת בתוך ה-&lt;li&gt; שהיא שייכת אליו.</explanation>
+  </question>
+  <question id="prog_html_119" level="3">
+    <prompt lang="he">האם התכונה required מונעת מנתונים ריקים להגיע לשרת?</prompt>
+    <answer correct="false">כן, דפדפנים תמיד אוכפים אותה</answer>
+    <answer correct="true">לא, גם השרת צריך לבדוק</answer>
+    <answer correct="false">כן, אם הטופס משתמש ב-POST</answer>
+    <answer correct="false">רק ב-HTTPS</answer>
+    <explanation lang="he">בדיקות בדפדפן נועדו לנוחות. אפשר לעקוף אותן בכלי פיתוח או בשליחה ישירה, ולכן השרת חייב לבדוק כל קלט.</explanation>
+  </question>
+  <question id="prog_html_120" level="3">
+    <prompt lang="he">מה זה ה-DOM?</prompt>
+    <answer correct="false">רשימה של קובצי האתר</answer>
+    <answer correct="false">פורמט לשמירת דפי אינטרנט</answer>
+    <answer correct="false">לוח ההגדרות של הדפדפן</answer>
+    <answer correct="true">הדף כעץ של אובייקטים</answer>
+    <explanation lang="he">הדפדפן מפענח את ה-HTML לעץ של צמתים (Document Object Model), ו-JavaScript קורא ומשנה את העץ הזה.</explanation>
+  </question>
+  <question id="prog_html_121" level="4">
+    <prompt lang="he">מה מוסיף rel="noreferrer" מעבר ל-noopener?</prompt>
+    <answer correct="false">מסתיר את הקישור ממנועי חיפוש</answer>
+    <answer correct="false">פותח את הקישור בחלון פרטי</answer>
+    <answer correct="true">לא שולח את כותרת Referer</answer>
+    <answer correct="false">חוסם עוגיות בדף החדש</answer>
+    <explanation lang="he">noreferrer מונע מהאתר שבצד השני לדעת מאיזה דף הגיעו אליו, והוא כולל בתוכו גם את ההתנהגות של noopener.</explanation>
+  </question>
+  <question id="prog_html_122" level="4">
+    <prompt lang="he">מה ההבדל בין שדה disabled לשדה readonly כששולחים טופס?</prompt>
+    <answer correct="false">אף אחד מהם לא נשלח</answer>
+    <answer correct="true">רק שדות readonly נשלחים</answer>
+    <answer correct="false">רק שדות disabled נשלחים</answer>
+    <answer correct="false">שניהם נשלחים</answer>
+    <explanation lang="he">שדה readonly אי אפשר לערוך, אבל הוא מקבל פוקוס והערך שלו נשלח. שדה disabled לא מקבל פוקוס ולא נשלח.</explanation>
+  </question>
+  <question id="prog_html_123" level="4">
+    <prompt lang="he">מה עושה &lt;input disabled="false"&gt;?</prompt>
+    <answer correct="true">השדה מושבת</answer>
+    <answer correct="false">השדה פעיל</answer>
+    <answer correct="false">זו שגיאת תחביר</answer>
+    <answer correct="false">רק התווית מושבתת</answer>
+    <explanation lang="he">disabled היא תכונה בוליאנית: עצם הנוכחות שלה פירושה true, בלי קשר לערך. כדי להפעיל את השדה צריך להסיר אותה.</explanation>
+  </question>
+  <question id="prog_html_124" level="4">
+    <prompt lang="he">מה נכון לגבי כמה קובצי &lt;script async&gt;?</prompt>
+    <answer correct="false">הם רצים אחרי שהדף נטען כולו</answer>
+    <answer correct="false">הם רצים לפי סדר ההופעה</answer>
+    <answer correct="false">הם רצים רק כשגוללים</answer>
+    <answer correct="true">כל אחד רץ כשהוא מוכן, בכל סדר</answer>
+    <explanation lang="he">async מוריד במקביל ומריץ את הקובץ מיד כשהוא מוכן, גם באמצע הפענוח. זה מתאים לסקריפטים עצמאיים, כמו כלי סטטיסטיקה.</explanation>
+  </question>
+  <question id="prog_html_125" level="4">
+    <prompt lang="he">מתי רץ &lt;script type="module" src="app.js"&gt; כברירת מחדל?</prompt>
+    <answer correct="true">אחרי הפענוח, כמו defer</answer>
+    <answer correct="false">מיד, וחוסם את הפענוח</answer>
+    <answer correct="false">רק כשסקריפט אחר מייבא אותו</answer>
+    <answer correct="false">אחרי שכל התמונות נטענו</answer>
+    <explanation lang="he">סקריפטים מסוג module נדחים כברירת מחדל, ולכן אין צורך ב-defer. אפשר להוסיף async כדי שירוצו מיד כשהם מוכנים.</explanation>
+  </question>
+  <question id="prog_html_126" level="4">
+    <prompt lang="he">מה עושה &lt;link rel="preload" href="f.woff2" as="font" crossorigin&gt;?</prompt>
+    <answer correct="false">מחיל את הגופן על כל הדף</answer>
+    <answer correct="false">טוען את הגופן אחרי שהדף נטען</answer>
+    <answer correct="true">מוריד את הגופן מוקדם, בלי להחיל אותו</answer>
+    <answer correct="false">מתקין את הגופן במכשיר</answer>
+    <explanation lang="he">preload מתחיל להוריד משאב חשוב לפני שהדפדפן מגלה אותו ב-CSS. התכונה as נדרשת כדי לתעדף ולשמור אותו נכון.</explanation>
+  </question>
+  <question id="prog_html_127" level="4">
+    <prompt lang="he">מה עושה תכונת sandbox ריקה ב-&lt;iframe&gt;?</prompt>
+    <answer correct="true">מחילה כל הגבלה, כמו חסימת סקריפטים</answer>
+    <answer correct="false">מסירה את כל ההגבלות</answer>
+    <answer correct="false">מסתירה את המסגרת עד שכל התוכן שלה נטען</answer>
+    <answer correct="false">חוסמת רק חלונות קופצים</answer>
+    <explanation lang="he">sandbox ריק חוסם סקריפטים, טפסים וחלונות קופצים, ונותן למסגרת מקור (origin) ייחודי. ערך כמו allow-scripts מתיר הגבלה אחת.</explanation>
+  </question>
+  <question id="prog_html_128" level="4">
+    <prompt lang="he">באיזה פורמט של קובץ כתוביות דפדפנים תומכים ב-&lt;track&gt;?</prompt>
+    <answer correct="true">WebVTT (.vtt)</answer>
+    <answer correct="false">SubRip (.srt)</answer>
+    <answer correct="false">Plain text (.txt)</answer>
+    <answer correct="false">JSON (.json)</answer>
+    <explanation lang="he">&lt;track src="he.vtt" kind="subtitles" srclang="he"&gt; טוען קובץ WebVTT. קובצי .srt צריך להמיר קודם.</explanation>
+  </question>
+  <question id="prog_html_129" level="4">
+    <prompt lang="he">מה מוצג בדף עבור &lt;!-- a &lt;!-- b --&gt; c --&gt;?</prompt>
+    <answer correct="false">כלום</answer>
+    <answer correct="false">a b c</answer>
+    <answer correct="false">b</answer>
+    <answer correct="true">c --&gt;</answer>
+    <explanation lang="he">אי אפשר לקנן הערות: הרצף --&gt; הראשון סוגר את ההערה, ולכן c --&gt; שאחריו מוצג בדף כטקסט רגיל.</explanation>
+  </question>
+  <question id="prog_html_130" level="4">
+    <prompt lang="he">מה קובע viewBox="0 0 100 100" ב-&lt;svg&gt;?</prompt>
+    <answer correct="false">הגודל של ה-SVG בדף בפיקסלים</answer>
+    <answer correct="true">מערכת צירים פנימית שמותאמת לגודל</answer>
+    <answer correct="false">האזור הגלוי של הדף</answer>
+    <answer correct="false">עובי המסגרת של ה-SVG</answer>
+    <explanation lang="he">viewBox מגדיר שטח ציור של 100 על 100 יחידות, שמותאם לכל width ו-height. כך אותו SVG מתאים לכל גודל.</explanation>
+  </question>
+  <question id="prog_html_131" level="4">
+    <prompt lang="he">איזו מתודה פותחת &lt;dialog&gt; כחלון מודאלי שחוסם את שאר הדף?</prompt>
+    <answer correct="false">dialog.open()</answer>
+    <answer correct="false">dialog.show()</answer>
+    <answer correct="false">dialog.modal()</answer>
+    <answer correct="true">dialog.showModal()</answer>
+    <explanation lang="he">showModal() מציג את הדיאלוג מעל הכול, משבית את שאר הדף, ו-Esc סוגר אותו. show() פותח אותו בלי לחסום.</explanation>
+  </question>
+  <question id="prog_html_132" level="4">
+    <prompt lang="he">מה קורה לתוכן של &lt;template&gt; כשהדף נטען?</prompt>
+    <answer correct="false">הוא מוצג בסוף הדף</answer>
+    <answer correct="false">הוא מוצג אחרי שהסקריפטים רצים</answer>
+    <answer correct="true">הוא מפוענח, אבל לא מוצג ולא מורץ</answer>
+    <answer correct="false">המפענח מתעלם ממנו</answer>
+    <explanation lang="he">התוכן של &lt;template&gt; מפוענח, אבל תמונות לא נטענות וסקריפטים לא רצים, עד ש-JavaScript משכפל אותו לתוך הדף.</explanation>
+  </question>
+  <question id="prog_html_133" level="4">
+    <prompt lang="he">מהו הכלל הראשון של ARIA?</prompt>
+    <answer correct="false">להוסיף role לכל אלמנט</answer>
+    <answer correct="true">להשתמש באלמנט HTML מובנה כשיש כזה</answer>
+    <answer correct="false">לשים aria-label על כל אחת מהתמונות בדף</answer>
+    <answer correct="false">להשתמש ב-ARIA במקום טקסט alt</answer>
+    <explanation lang="he">אלמנט כמו &lt;button&gt; כבר מגיע עם תפקיד, פוקוס ותמיכה במקלדת. ARIA רק משנה את מה שקוראי מסך מדווחים, ולא את ההתנהגות.</explanation>
+  </question>
+  <question id="prog_html_134" level="4">
+    <prompt lang="he">חוץ מ-role="button", מה עוד צריך &lt;div&gt; שאפשר ללחוץ עליו?</prompt>
+    <answer correct="false">שום דבר נוסף</answer>
+    <answer correct="true">tabindex="0" וטיפול ב-Enter וב-Space</answer>
+    <answer correct="false">תכונת title וגם סמן עכבר מסוג pointer</answer>
+    <answer correct="false">aria-hidden="true"</answer>
+    <explanation lang="he">role רק מודיע לקוראי מסך שזה כפתור. צריך גם לאפשר פוקוס ולהגיב למקלדת, ולכן פשוט יותר להשתמש ב-&lt;button&gt;.</explanation>
+  </question>
+  <question id="prog_html_135" level="4">
+    <prompt lang="he">מה עושה tabindex עם הערך מינוס 1?</prompt>
+    <answer correct="false">מציב את האלמנט אחרון בסדר ה-Tab</answer>
+    <answer correct="false">משבית את האלמנט</answer>
+    <answer correct="false">מסתיר את האלמנט</answer>
+    <answer correct="true">מאפשר פוקוס מסקריפט, אבל לא ב-Tab</answer>
+    <explanation lang="he">tabindex עם הערך מינוס 1 מוציא את האלמנט מסדר ה-Tab, אבל element.focus() עדיין עובד, למשל על כותרת של חלון שנפתח.</explanation>
+  </question>
+  <question id="prog_html_136" level="4">
+    <prompt lang="he">מה עושה aria-labelledby="t1"?</prompt>
+    <answer correct="true">משתמש בטקסט של האלמנט t1 כשם</answer>
+    <answer correct="false">מציג חלונית עזר מהאלמנט t1</answer>
+    <answer correct="false">מקשר את האלמנט לטופס t1</answer>
+    <answer correct="false">מסתיר את t1 מקוראי מסך</answer>
+    <explanation lang="he">התכונה מצביעה על id של אלמנט אחר, והטקסט שלו הופך לשם הנגיש. כך, למשל, דיאלוג מקבל את השם של הכותרת שלו.</explanation>
+  </question>
+  <question id="prog_html_137" level="4">
+    <prompt lang="he">מה עושה aria-hidden="true" לאלמנט?</prompt>
+    <answer correct="false">מסתיר אותו מכולם</answer>
+    <answer correct="true">מסתיר אותו רק מטכנולוגיות מסייעות</answer>
+    <answer correct="false">מונע לחיצה עליו</answer>
+    <answer correct="false">מוחק אותו מה-DOM</answer>
+    <explanation lang="he">האלמנט נשאר גלוי על המסך, אבל קוראי מסך מתעלמים ממנו. זה מתאים לאייקון קישוטי ליד טקסט שכבר אומר את אותו הדבר.</explanation>
+  </question>
+  <question id="prog_html_138" level="4">
+    <prompt lang="he">קישור מכיל רק תמונת לוגו. מה צריך להיות ב-alt של התמונה?</prompt>
+    <answer correct="false">"logo.png"</answer>
+    <answer correct="false">"תמונת לוגו"</answer>
+    <answer correct="true">לאן הקישור מוביל, למשל "דף הבית"</answer>
+    <answer correct="false">כלום, alt="", כי זו תמונה דקורטיבית בלבד</answer>
+    <explanation lang="he">כאן ה-alt הוא השם של הקישור. alt ריק ישאיר קישור בלי שם, וקוראי מסך עלולים להקריא במקומו את הכתובת.</explanation>
+  </question>
+  <question id="prog_html_139" level="4">
+    <prompt lang="he">מה משנה inputmode="numeric" בשדה טקסט?</prompt>
+    <answer correct="false">דוחה אותיות</answer>
+    <answer correct="false">הופך את השדה למחוון</answer>
+    <answer correct="true">מציג מקלדת מספרים בטלפונים</answer>
+    <answer correct="false">מעצב את המספר עם פסיקים</answer>
+    <explanation lang="he">inputmode רק בוחר את המקלדת שעל המסך ולא בודק את הקלט. זה מתאים לקוד אימות, שבו type="number" לא מתאים.</explanation>
+  </question>
+  <question id="prog_html_140" level="4">
+    <prompt lang="he">האם &lt;input type="tel"&gt; בודק את הפורמט של מספר הטלפון?</prompt>
+    <answer correct="false">כן, לפי המדינה של המשתמשים</answer>
+    <answer correct="false">כן, הוא מתיר רק ספרות</answer>
+    <answer correct="true">לא, אבל טלפונים מציגים לוח חיוג</answer>
+    <answer correct="false">לא, והוא מתנהג כמו סיסמה</answer>
+    <explanation lang="he">מספרי טלפון שונים בכל מדינה, ולכן tel לא בודק פורמט. אפשר להוסיף pattern כדי לדרוש מבנה מסוים.</explanation>
+  </question>
+  <question id="prog_html_141" level="4">
+    <prompt lang="he">מה עושה novalidate ב-&lt;form&gt;?</prompt>
+    <answer correct="false">מסיר את required מכל השדות</answer>
+    <answer correct="true">מדלג על הבדיקות המובנות בשליחה</answer>
+    <answer correct="false">מונע את שליחת הטופס</answer>
+    <answer correct="false">מכבה מילוי אוטומטי</answer>
+    <explanation lang="he">עם novalidate הטופס נשלח בלי הבדיקות של required, pattern ו-type, וכך JavaScript יכול להציג הודעות שגיאה מותאמות.</explanation>
+  </question>
+  <question id="prog_html_142" level="4">
+    <prompt lang="he">איזה קינון אסור ב-HTML?</prompt>
+    <answer correct="true">&lt;a&gt; בתוך &lt;a&gt; אחר</answer>
+    <answer correct="false">&lt;p&gt; בתוך &lt;div&gt;</answer>
+    <answer correct="false">&lt;span&gt; בתוך &lt;p&gt;</answer>
+    <answer correct="false">&lt;img&gt; בתוך &lt;a&gt;</answer>
+    <explanation lang="he">קישור בתוך קישור אסור. המפענח סוגר את הקישור הראשון כשהשני נפתח, ולכן שניהם יוצאים זה לצד זה.</explanation>
+  </question>
+  <question id="prog_html_143" level="4">
+    <prompt lang="he">האם &lt;a&gt; יכול לעטוף כרטיס &lt;div&gt; שלם ב-HTML תקין?</prompt>
+    <answer correct="true">כן, אם אין בפנים תוכן אינטראקטיבי</answer>
+    <answer correct="false">לא, &lt;a&gt; יכול להכיל רק טקסט</answer>
+    <answer correct="false">רק עם display: block</answer>
+    <answer correct="false">רק ב-XHTML</answer>
+    <explanation lang="he">למודל התוכן של &lt;a&gt; קוראים transparent: מותר בו מה שמותר בהורה שלו. לכן בתוך &lt;div&gt; הוא יכול לעטוף בלוקים.</explanation>
+  </question>
+  <question id="prog_html_144" level="4">
+    <prompt lang="he">בדף HTML, מה עושה הלוכסן ב-&lt;br /&gt;?</prompt>
+    <answer correct="false">סוגר את האלמנט</answer>
+    <answer correct="true">כלום, הוא מותר ומתעלמים ממנו</answer>
+    <answer correct="false">הופך את הדף ל-XHTML</answer>
+    <answer correct="false">גורם לשגיאת פענוח</answer>
+    <explanation lang="he">באלמנטים ריקים מותר לכתוב /&gt; כמו ב-XML, אבל זה לא משנה דבר. אלמנט ריק ממילא לא צריך תגית סגירה.</explanation>
+  </question>
+  <question id="prog_html_145" level="4">
+    <prompt lang="he">מה בעצם קובע אם אלמנט מוצג כבלוק או כ-inline?</prompt>
+    <answer correct="false">שם התגית בלבד</answer>
+    <answer correct="false">הסדר של האלמנטים בדף</answer>
+    <answer correct="true">ערך ה-display שלו ב-CSS</answer>
+    <answer correct="false">ה-doctype</answer>
+    <explanation lang="he">לכל אלמנט יש ערך display מגיליון הסגנונות של הדפדפן, למשל block ל-&lt;div&gt;, וכל CSS יכול לשנות אותו.</explanation>
+  </question>
+  <question id="prog_html_146" level="4">
+    <prompt lang="he">באיזה שם אפשר להשתמש לאלמנט מותאם אישית (custom element)?</prompt>
+    <answer correct="false">&lt;mycard&gt;</answer>
+    <answer correct="true">&lt;my-card&gt;</answer>
+    <answer correct="false">&lt;MyCard&gt;</answer>
+    <answer correct="false">&lt;card_1&gt;</answer>
+    <explanation lang="he">שם של custom element חייב להכיל מקף ולהתחיל באות קטנה. כך הוא אף פעם לא יתנגש באלמנט HTML עתידי.</explanation>
+  </question>
+  <question id="prog_html_147" level="4">
+    <prompt lang="he">איזה ילד חייב להיות ב-&lt;picture&gt; כדי שתוצג תמונה כלשהי?</prompt>
+    <answer correct="false">&lt;source&gt;</answer>
+    <answer correct="false">&lt;figure&gt;</answer>
+    <answer correct="true">&lt;img&gt;</answer>
+    <answer correct="false">&lt;canvas&gt;</answer>
+    <explanation lang="he">ה-&lt;img&gt; הוא זה שמציג את התמונה בפועל. אלמנטי &lt;source&gt; רק מציעים לו קבצים חלופיים, ואת alt כותבים על ה-&lt;img&gt;.</explanation>
+  </question>
+  <question id="prog_html_148" level="4">
+    <prompt lang="he">sizes="(max-width: 600px) 100vw, 50vw". מה רוחב התמונה ב-viewport ברוחב 800px?</prompt>
+    <answer correct="false">800px</answer>
+    <answer correct="false">600px</answer>
+    <answer correct="false">100px</answer>
+    <answer correct="true">400px</answer>
+    <explanation lang="he">800px לא עומד בתנאי max-width: 600px, ולכן חל הערך הבא, 50vw: חצי מ-800px, כלומר 400px.</explanation>
+  </question>
+  <question id="prog_html_149" level="4">
+    <prompt lang="he">למה לא כדאי להוסיף loading="lazy" לתמונה הראשית בראש הדף?</prompt>
+    <answer correct="false">תמונות עצלות אף פעם לא נשמרות במטמון</answer>
+    <answer correct="false">זה ישבור את טקסט ה-alt שלה</answer>
+    <answer correct="false">טעינה עצלה דורשת JavaScript</answer>
+    <answer correct="true">זה מעכב את התמונה החשובה ביותר</answer>
+    <explanation lang="he">הדפדפן מחכה לפריסה לפני שהוא טוען תמונה עצלה, וכך התמונה הגדולה הראשונה (LCP) מופיעה מאוחר יותר.</explanation>
+  </question>
+  <question id="prog_html_150" level="4">
+    <prompt lang="he">איזו תכונה צריכה להיות בכל &lt;iframe&gt; בשביל משתמשי קוראי מסך?</prompt>
+    <answer correct="true">title</answer>
+    <answer correct="false">alt</answer>
+    <answer correct="false">name</answer>
+    <answer correct="false">label</answer>
+    <explanation lang="he">קוראי מסך מקריאים את ה-title כדי לתאר את המסגרת, למשל "מפת הסניף". ל-&lt;iframe&gt; אין תכונת alt.</explanation>
+  </question>
+  <question id="prog_html_151" level="4">
+    <prompt lang="he">למה מתייחס document.documentElement בדף HTML?</prompt>
+    <answer correct="false">לאלמנט &lt;body&gt;</answer>
+    <answer correct="false">לאלמנט &lt;head&gt;</answer>
+    <answer correct="false">ל-doctype</answer>
+    <answer correct="true">לאלמנט &lt;html&gt;</answer>
+    <explanation lang="he">documentElement הוא אלמנט השורש של עץ ה-DOM, כלומר &lt;html&gt;. ל-&lt;head&gt; ול-&lt;body&gt; ניגשים דרך document.head ו-document.body.</explanation>
+  </question>
+  <question id="prog_html_152" level="4">
+    <prompt lang="he">לשני אלמנטים יש id="x". מה מחזיר getElementById("x")?</prompt>
+    <answer correct="true">את הראשון בדף</answer>
+    <answer correct="false">את האחרון בדף</answer>
+    <answer correct="false">רשימה של שניהם</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">id כפול הופך את הדף ללא תקין, ובכל זאת הדפדפן מחזיר את הראשון לפי סדר המסמך. אל השני לא מגיעים בדרך הזו.</explanation>
+  </question>
+  <question id="prog_html_153" level="4">
+    <prompt lang="he">עבור &lt;div data-user-id="7"&gt;, איזה קוד קורא את הערך?</prompt>
+    <answer correct="false">el.data.userId</answer>
+    <answer correct="false">el.dataset["user-id"]</answer>
+    <answer correct="true">el.dataset.userId</answer>
+    <answer correct="false">el.userId</answer>
+    <explanation lang="he">dataset ממיר את השם שאחרי data- ל-camelCase: user-id הופך ל-userId. הערך תמיד מחרוזת, כאן "7".</explanation>
+  </question>
+  <question id="prog_html_154" level="4">
+    <prompt lang="he">מתי מופעל האירוע DOMContentLoaded?</prompt>
+    <answer correct="false">אחרי שכל התמונות וקובצי העיצוב נטענו</answer>
+    <answer correct="false">לפני שה-HTML מפוענח</answer>
+    <answer correct="false">כשגוללים בפעם הראשונה</answer>
+    <answer correct="true">אחרי הפענוח, בלי לחכות לתמונות</answer>
+    <explanation lang="he">האירוע מופעל כשה-HTML פוענח וסקריפטי defer רצו. האירוע load מחכה גם לתמונות, לגופנים ולשאר המשאבים.</explanation>
+  </question>
+  <question id="prog_html_155" level="4">
+    <prompt lang="he">בדף אין תגיות &lt;head&gt; ו-&lt;body&gt;. מה יש ב-DOM שלו?</prompt>
+    <answer correct="false">רק האלמנטים שנכתבו</answer>
+    <answer correct="false">צומת שגיאה</answer>
+    <answer correct="true">בכל זאת אלמנטי html, head ו-body</answer>
+    <answer correct="false">רק אלמנט body</answer>
+    <explanation lang="he">התגיות של html, head ו-body אופציונליות. המפענח יוצר את האלמנטים האלה בעצמו ומכניס כל תוכן למקום המתאים.</explanation>
+  </question>
+  <question id="prog_html_156" level="4">
+    <prompt lang="he">איפה צריך למקם &lt;caption&gt; בתוך &lt;table&gt;?</prompt>
+    <answer correct="false">אחרי השורה האחרונה</answer>
+    <answer correct="true">כילד הראשון של הטבלה</answer>
+    <answer correct="false">בתוך ה-&lt;thead&gt;</answer>
+    <answer correct="false">בכל מקום בתוך &lt;td&gt;</answer>
+    <explanation lang="he">&lt;caption&gt; נותן לטבלה כותרת, וקוראי מסך מקריאים אותה לפני הנתונים. הוא חייב לבוא מיד אחרי &lt;table&gt;.</explanation>
+  </question>
+  <question id="prog_html_157" level="4">
+    <prompt lang="he">בשביל מה התוכן שבין &lt;canvas&gt; לבין &lt;/canvas&gt;?</prompt>
+    <answer correct="false">פקודות ציור עבור הקנבס</answer>
+    <answer correct="true">חלופה כשהקנבס לא זמין</answer>
+    <answer correct="false">כיתוב שמוצג מתחת לציור</answer>
+    <answer correct="false">כלום, תמיד מתעלמים ממנו</answer>
+    <explanation lang="he">התוכן הזה מוצג כשאין תמיכה בקנבס או כשסקריפטים כבויים. אפשר לשים בו תיאור טקסטואלי של מה שמצויר.</explanation>
+  </question>
+  <question id="prog_html_158" level="4">
+    <prompt lang="he">בשביל מה משמש בדרך כלל &lt;script type="application/ld+json"&gt;?</prompt>
+    <answer correct="true">נתונים מובנים בשביל מנועי חיפוש</answer>
+    <answer correct="false">טעינת קובץ JSON לתוך משתנה</answer>
+    <answer correct="false">הרצה מהירה יותר של JavaScript</answer>
+    <answer correct="false">שמירת הגדרות משתמש</answer>
+    <explanation lang="he">הדפדפן לא מריץ סוג כזה. מנועי חיפוש קוראים ממנו פרטים לפי schema.org, כמו מחיר או דירוג, להצגה עשירה בתוצאות.</explanation>
+  </question>
+  <question id="prog_html_159" level="4">
+    <prompt lang="he">מה טופס שולח עבור תיבת סימון שלא סומנה?</prompt>
+    <answer correct="false">את השם שלה עם הערך "off"</answer>
+    <answer correct="false">את השם שלה עם הערך "false"</answer>
+    <answer correct="false">את השם שלה עם ערך ריק</answer>
+    <answer correct="true">שום דבר</answer>
+    <explanation lang="he">רק תיבות מסומנות נשלחות. השרת צריך להבין שחוסר בשדה פירושו "לא מסומן".</explanation>
+  </question>
+  <question id="prog_html_160" level="4">
+    <prompt lang="he">מה &lt;link rel="canonical" href="..."&gt; אומר למנועי חיפוש?</prompt>
+    <answer correct="false">לא לאנדקס את הדף</answer>
+    <answer correct="false">באיזו שפה הדף כתוב</answer>
+    <answer correct="false">איפה הסמל של הדף</answer>
+    <answer correct="true">מהי הכתובת המועדפת מבין כפילויות</answer>
+    <explanation lang="he">כשאותו תוכן זמין בכמה כתובות, למשל עם פרמטרים, canonical מציין את הכתובת שצריכה להופיע בתוצאות החיפוש.</explanation>
+  </question>
+  <question id="prog_html_161" level="5">
+    <prompt lang="he">מה קורה כשלכמה אלמנטי &lt;details&gt; יש אותו name?</prompt>
+    <answer correct="false">כולם נפתחים ונסגרים יחד</answer>
+    <answer correct="true">רק אחד מהם יכול להיות פתוח בכל רגע</answer>
+    <answer correct="false">רק הראשון מוצג</answer>
+    <answer correct="false">הדף נכשל בבדיקת התקינות</answer>
+    <explanation lang="he">name יוצר אקורדיון בלעדי: פתיחה של אחד סוגרת את האחרים בקבוצה, בלי שורת JavaScript אחת.</explanation>
+  </question>
+  <question id="prog_html_162" level="5">
+    <prompt lang="he">בתוך &lt;dialog&gt;, מה קורה כששולחים &lt;form method="dialog"&gt;?</prompt>
+    <answer correct="false">נתוני הטופס נשלחים אל השרת בשיטת POST</answer>
+    <answer correct="false">הדף נטען מחדש</answer>
+    <answer correct="true">הדיאלוג נסגר ו-returnValue מתעדכן</answer>
+    <answer correct="false">נפתח דיאלוג נוסף</answer>
+    <explanation lang="he">שום דבר לא נשלח לשרת. הדיאלוג נסגר, ו-returnValue מקבל את ה-value של הכפתור שנלחץ, כמו "ok".</explanation>
+  </question>
+  <question id="prog_html_163" level="5">
+    <prompt lang="he">איזה סוג אובייקט מחזיר template.content?</prompt>
+    <answer correct="true">DocumentFragment</answer>
+    <answer correct="false">מחרוזת HTML</answer>
+    <answer correct="false">HTMLCollection</answer>
+    <answer correct="false">ShadowRoot</answer>
+    <explanation lang="he">content הוא DocumentFragment ששייך למסמך לא פעיל. משכפלים אותו ב-content.cloneNode(true) ומוסיפים את העותק לדף.</explanation>
+  </question>
+  <question id="prog_html_164" level="5">
+    <prompt lang="he">בתוך shadow tree, מה מסמן אלמנט &lt;slot&gt;?</prompt>
+    <answer correct="false">איפה מותר לסקריפטים לרוץ</answer>
+    <answer correct="false">מקום שמור לתמונה</answer>
+    <answer correct="true">איפה מוצגים הילדים של אלמנט המארח</answer>
+    <answer correct="false">את סוף ה-shadow tree</answer>
+    <explanation lang="he">ה-&lt;slot&gt; הוא המקום בתוך הרכיב שבו מוצגים הילדים הרגילים (light DOM) של אלמנט המארח (host).</explanation>
+  </question>
+  <question id="prog_html_165" level="5">
+    <prompt lang="he">איך שולחים אלמנט ילד ל-&lt;slot name="title"&gt; של רכיב?</prompt>
+    <answer correct="false">נותנים לו id="title"</answer>
+    <answer correct="false">נותנים לו name="title"</answer>
+    <answer correct="false">מציבים אותו כילד הראשון</answer>
+    <answer correct="true">נותנים לו slot="title"</answer>
+    <explanation lang="he">התכונה הגלובלית slot משייכת ילד ל-slot עם אותו שם. ילדים בלי התכונה מגיעים ל-&lt;slot&gt; שאין לו name.</explanation>
+  </question>
+  <question id="prog_html_166" level="5">
+    <prompt lang="he">מה עושה &lt;template shadowrootmode="open"&gt; בזמן פענוח הדף?</prompt>
+    <answer correct="false">יוצר תבנית מוסתרת לסקריפטים</answer>
+    <answer correct="false">פותח את התבנית בחלון חדש</answer>
+    <answer correct="true">מצמיד shadow root לאלמנט ההורה</answer>
+    <answer correct="false">הופך את התבנית לגלויה</answer>
+    <explanation lang="he">זה shadow DOM הצהרתי: המפענח מצמיד את התוכן כ-shadow root לאלמנט ההורה בלי JavaScript, וזה מתאים לרינדור בשרת.</explanation>
+  </question>
+  <question id="prog_html_167" level="5">
+    <prompt lang="he">למה sandbox="allow-scripts allow-same-origin" מסוכן במסגרת מאותו מקור?</prompt>
+    <answer correct="true">הסקריפטים שלה יכולים להסיר את ה-sandbox</answer>
+    <answer correct="false">זה חוסם את כל הסקריפטים של המסגרת</answer>
+    <answer correct="false">המסגרת נטענת פעמיים</answer>
+    <answer correct="false">זה מכבה את HTTPS</answer>
+    <explanation lang="he">עם שתי ההרשאות, קוד במסגרת יכול לגשת לדף ההורה, להסיר את התכונה sandbox ולטעון את עצמו מחדש בלי הגבלות.</explanation>
+  </question>
+  <question id="prog_html_168" level="5">
+    <prompt lang="he">מה הגודל של &lt;canvas&gt; בלי התכונות width ו-height?</prompt>
+    <answer correct="false">0 על 0</answer>
+    <answer correct="false">100 על 100</answer>
+    <answer correct="true">300 על 150</answer>
+    <answer correct="false">הגודל של ההורה שלו</answer>
+    <explanation lang="he">לפי התקן, ברירת המחדל היא 300 פיקסלים ברוחב ו-150 פיקסלים בגובה, גם לשטח הציור וגם לגודל התצוגה.</explanation>
+  </question>
+  <question id="prog_html_169" level="5">
+    <prompt lang="he">לקנבס יש width="300", אבל ב-CSS הוא width: 600px. איך הציור נראה?</prompt>
+    <answer correct="false">חד, עם יותר פיקסלים</answer>
+    <answer correct="false">חתוך ב-300px</answer>
+    <answer correct="true">מתוח ומטושטש</answer>
+    <answer correct="false">חוזר על עצמו פעמיים</answer>
+    <explanation lang="he">width ו-height קובעים את מספר הפיקסלים בשטח הציור, ו-CSS רק מותח אותם. כדי לקבל ציור חד, מגדילים את התכונה width.</explanation>
+  </question>
+  <question id="prog_html_170" level="5">
+    <prompt lang="he">במה &lt;track kind="captions"&gt; שונה מ-kind="subtitles"?</prompt>
+    <answer correct="false">captions תמיד באנגלית</answer>
+    <answer correct="false">אי אפשר לכבות captions</answer>
+    <answer correct="true">captions מתארות גם צלילים</answer>
+    <answer correct="false">captions מוצגות מעל הווידאו</answer>
+    <explanation lang="he">subtitles מציגות את הדיבור למי ששומעים אבל לא מבינים. captions מיועדות לחירשים ולכבדי שמיעה, וכוללות גם צלילים כמו [דפיקה].</explanation>
+  </question>
+  <question id="prog_html_171" level="5">
+    <prompt lang="he">&lt;script src="a.js"&gt;alert(1)&lt;/script&gt;. מה רץ?</prompt>
+    <answer correct="false">alert(1) ואחריו a.js</answer>
+    <answer correct="false">a.js ואחריו alert(1)</answer>
+    <answer correct="false">רק alert(1)</answer>
+    <answer correct="true">רק a.js</answer>
+    <explanation lang="he">כשיש src, הדפדפן מריץ רק את הקובץ ומתעלם מהקוד שבין התגיות. לקוד נוסף צריך &lt;script&gt; נפרד.</explanation>
+  </question>
+  <question id="prog_html_172" level="5">
+    <prompt lang="he">מה מגדיר &lt;script type="importmap"&gt;?</prompt>
+    <answer correct="false">אילו סקריפטים נטענים ראשונים</answer>
+    <answer correct="false">רשימת polyfills להתקנה</answer>
+    <answer correct="false">את סדר קובצי ה-CSS</answer>
+    <answer correct="true">כתובות לשמות מודולים בלי נתיב</answer>
+    <explanation lang="he">importmap ממפה שמות כמו "lodash" לכתובות URL, וכך import "lodash" עובד בדפדפן בלי bundler.</explanation>
+  </question>
+  <question id="prog_html_173" level="5">
+    <prompt lang="he">מה עושה &lt;script nomodule src="old.js"&gt;?</prompt>
+    <answer correct="true">רץ רק בדפדפנים שלא תומכים במודולים</answer>
+    <answer correct="false">רץ רק בתוך מודולים</answer>
+    <answer correct="false">הופך מודול לסקריפט רגיל</answer>
+    <answer correct="false">מונע ממודולים אחרים לייבא אותו</answer>
+    <explanation lang="he">דפדפנים שמכירים type="module" מדלגים על סקריפטים עם nomodule. כך נתנו בעבר קוד חלופי לדפדפנים ישנים.</explanation>
+  </question>
+  <question id="prog_html_174" level="5">
+    <prompt lang="he">מה עושה integrity="sha384-..." ב-&lt;script&gt; שנטען מ-CDN?</prompt>
+    <answer correct="false">מאיץ את ההורדה</answer>
+    <answer correct="false">מצפין את הקובץ</answer>
+    <answer correct="false">שומר את הקובץ במטמון הדפדפן לתמיד</answer>
+    <answer correct="true">חוסם את הקובץ אם ה-hash שלו שונה</answer>
+    <explanation lang="he">זה Subresource Integrity: הדפדפן מחשב את ה-hash של הקובץ ולא מריץ אותו אם הוא לא תואם, למשל אחרי פריצה ל-CDN.</explanation>
+  </question>
+  <question id="prog_html_175" level="5">
+    <prompt lang="he">מה &lt;link rel="alternate" hreflang="he" href="..."&gt; אומר למנועי חיפוש?</prompt>
+    <answer correct="false">לתרגם את הדף לעברית</answer>
+    <answer correct="true">בכתובת הזו יש גרסה בעברית של הדף</answer>
+    <answer correct="false">יש להציג את הדף מימין לשמאל</answer>
+    <answer correct="false">יש להפנות לשם דוברי עברית</answer>
+    <explanation lang="he">hreflang מקשר בין גרסאות של אותו דף בשפות שונות, וכך מנועי חיפוש מציגים למשתמשים את הגרסה בשפה שלהם.</explanation>
+  </question>
+  <question id="prog_html_176" level="5">
+    <prompt lang="he">טופס GET שולח את q עם הערך "a b". איך זה נראה ב-URL?</prompt>
+    <answer correct="false">?q=a b</answer>
+    <answer correct="false">?q=a_b</answer>
+    <answer correct="true">?q=a+b</answer>
+    <answer correct="false">?q="a b"</answer>
+    <explanation lang="he">טפסים מקודדים בפורמט application/x-www-form-urlencoded, שבו רווח הופך ל-+ ותווים מיוחדים לצורה כמו %26.</explanation>
+  </question>
+  <question id="prog_html_177" level="5">
+    <prompt lang="he">תיבת סימון בשם agree מסומנת, ואין לה תכונת value. מה נשלח?</prompt>
+    <answer correct="false">agree=true</answer>
+    <answer correct="true">agree=on</answer>
+    <answer correct="false">agree=1</answer>
+    <answer correct="false">agree=</answer>
+    <explanation lang="he">ערך ברירת המחדל של checkbox הוא "on". כדי לשלוח ערך אחר, כמו yes, מגדירים value="yes".</explanation>
+  </question>
+  <question id="prog_html_178" level="5">
+    <prompt lang="he">בדף HTML (לא XHTML), מה יוצר &lt;div /&gt;?</prompt>
+    <answer correct="false">div ריק וסגור</answer>
+    <answer correct="false">כלום, המפענח משמיט אותו</answer>
+    <answer correct="false">אלמנט ריק (void)</answer>
+    <answer correct="true">div שנשאר פתוח</answer>
+    <explanation lang="he">ב-HTML מתעלמים מה-/ שבסוף תגית פתיחה של אלמנט שאינו void, ולכן התוכן שאחריה נכנס לתוך ה-div עד שהוא נסגר.</explanation>
+  </question>
+  <question id="prog_html_179" level="5">
+    <prompt lang="he">איזו תגית סגירה מותר להשמיט ב-HTML תקין?</prompt>
+    <answer correct="false">&lt;/div&gt;</answer>
+    <answer correct="false">&lt;/span&gt;</answer>
+    <answer correct="true">&lt;/li&gt;</answer>
+    <answer correct="false">&lt;/a&gt;</answer>
+    <explanation lang="he">התקן מתיר להשמיט את &lt;/li&gt; לפני &lt;li&gt; נוסף או בסוף הרשימה. גם &lt;/p&gt;, &lt;/td&gt; ו-&lt;/tr&gt; ניתנות להשמטה במקרים מסוימים.</explanation>
+  </question>
+  <question id="prog_html_180" level="5">
+    <prompt lang="he">איזה סוג תוכן מותר בתוך אלמנט &lt;p&gt;?</prompt>
+    <answer correct="true">רק phrasing content</answer>
+    <answer correct="false">כל flow content</answer>
+    <answer correct="false">רק metadata content</answer>
+    <answer correct="false">sectioning content</answer>
+    <explanation lang="he">&lt;p&gt; מכיל רק תוכן ברמת המשפט, כמו טקסט, &lt;a&gt;, &lt;em&gt; ו-&lt;img&gt;. לכן &lt;div&gt;, &lt;ul&gt; או &lt;h2&gt; בתוך &lt;p&gt; אינם תקינים.</explanation>
+  </question>
+  <question id="prog_html_181" level="5">
+    <prompt lang="he">&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;. מה ה-DOM מכניס בין table לבין tr?</prompt>
+    <answer correct="false">כלום</answer>
+    <answer correct="true">אלמנט &lt;tbody&gt;</answer>
+    <answer correct="false">אלמנט &lt;thead&gt;</answer>
+    <answer correct="false">צומת טקסט</answer>
+    <explanation lang="he">המפענח מוסיף &lt;tbody&gt; אוטומטית סביב שורות שנכתבו ישירות בטבלה. לכן בורר CSS כמו table &gt; tr לא ימצא אותן.</explanation>
+  </question>
+  <question id="prog_html_182" level="5">
+    <prompt lang="he">איך המפענח מטפל ב-&lt;p&gt;A&lt;div&gt;B&lt;/div&gt;&lt;/p&gt;?</prompt>
+    <answer correct="true">סוגר את ה-&lt;p&gt; לפני ה-&lt;div&gt;</answer>
+    <answer correct="false">משאיר את ה-&lt;div&gt; בתוך ה-&lt;p&gt;</answer>
+    <answer correct="false">משמיט את ה-&lt;div&gt;</answer>
+    <answer correct="false">מפסיק לפענח את הדף</answer>
+    <explanation lang="he">&lt;div&gt; לא יכול להיות בתוך &lt;p&gt;, ולכן ה-&lt;p&gt; נסגר לפניו. ה-&lt;/p&gt; שנשאר בסוף יוצר עוד &lt;p&gt; ריק.</explanation>
+  </question>
+  <question id="prog_html_183" level="5">
+    <prompt lang="he">איפה בקובץ חייבת להופיע &lt;meta charset="utf-8"&gt;?</prompt>
+    <answer correct="false">בכל מקום ב-&lt;head&gt;</answer>
+    <answer correct="false">מיד אחרי &lt;/title&gt;</answer>
+    <answer correct="false">בכל מקום לפני &lt;/html&gt;</answer>
+    <answer correct="true">בתוך 1024 הבתים הראשונים</answer>
+    <explanation lang="he">הדפדפן סורק רק את 1024 הבתים הראשונים כדי לגלות את הקידוד, ולכן שמים את התגית בראש ה-&lt;head&gt;, לפני &lt;title&gt;.</explanation>
+  </question>
+  <question id="prog_html_184" level="5">
+    <prompt lang="he">כשאין BOM, מה גובר על &lt;meta charset&gt; בבחירת הקידוד?</prompt>
+    <answer correct="false">התכונה lang</answer>
+    <answer correct="false">שם הקובץ</answer>
+    <answer correct="true">ה-charset בכותרת Content-Type של HTTP</answer>
+    <answer correct="false">פריסת המקלדת שמוגדרת במכשיר של המשתמשים</answer>
+    <explanation lang="he">הסדר הוא BOM, אחריו ה-charset שהשרת שולח ב-Content-Type, ורק בסוף &lt;meta charset&gt;.</explanation>
+  </question>
+  <question id="prog_html_185" level="5">
+    <prompt lang="he">בתוך אלמנט &lt;script&gt;, איך מתייחסים לטקסט &amp;lt;?</prompt>
+    <answer correct="false">כתו &lt;</answer>
+    <answer correct="true">כארבעת התווים &amp;lt;</answer>
+    <answer correct="false">כשגיאת תחביר ב-HTML</answer>
+    <answer correct="false">כמחרוזת ריקה</answer>
+    <explanation lang="he">&lt;script&gt; ו-&lt;style&gt; הם אלמנטי raw text: הפניות תווים לא מפוענחות בהם, ולכן JavaScript מקבל את &amp;lt; כמו שהוא.</explanation>
+  </question>
+  <question id="prog_html_186" level="5">
+    <prompt lang="he">בשדה &lt;input value="a"&gt; הערך שונה ל-"b" בהקלדה. מה מחזיר input.getAttribute("value")?</prompt>
+    <answer correct="true">"a"</answer>
+    <answer correct="false">"b"</answer>
+    <answer correct="false">"ab"</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">התכונה value היא רק ערך ההתחלה. ההקלדה משנה את המאפיין input.value, שיחזיר "b", והתכונה נשארת "a".</explanation>
+  </question>
+  <question id="prog_html_187" level="5">
+    <prompt lang="he">לפי התקן הנוכחי, מה target="_blank" גורר בקישור כברירת מחדל?</prompt>
+    <answer correct="true">rel="noopener"</answer>
+    <answer correct="false">rel="nofollow"</answer>
+    <answer correct="false">rel="opener"</answer>
+    <answer correct="false">rel="external"</answer>
+    <explanation lang="he">דפדפנים מודרניים מתייחסים ל-_blank כאילו נכתב rel="noopener". כדי לשמור על window.opener צריך לכתוב rel="opener" במפורש.</explanation>
+  </question>
+  <question id="prog_html_188" level="5">
+    <prompt lang="he">מהו אלמנט &lt;a&gt; שאין לו תכונת href?</prompt>
+    <answer correct="false">קישור לדף הנוכחי</answer>
+    <answer correct="false">קישור שמוביל לדף הבית של האתר</answer>
+    <answer correct="false">אלמנט לא תקין</answer>
+    <answer correct="true">שומר מקום שלא מקבל פוקוס</answer>
+    <explanation lang="he">&lt;a&gt; בלי href מסמן מקום שבו היה יכול להיות קישור, למשל הדף הנוכחי בתפריט. כברירת מחדל אי אפשר להגיע אליו ב-Tab.</explanation>
+  </question>
+  <question id="prog_html_189" level="5">
+    <prompt lang="he">מה מכילה התכונה headers ב-&lt;td&gt;?</prompt>
+    <answer correct="false">את הטקסט של כותרת העמודה</answer>
+    <answer correct="true">את ה-id של תאי הכותרת שלו</answer>
+    <answer correct="false">את מספר שורות הכותרת</answer>
+    <answer correct="false">CSS לשורת הכותרת</answer>
+    <explanation lang="he">בטבלאות מורכבות, שבהן scope לא מספיק, headers מפרטת את ה-id של כל תאי &lt;th&gt; שחלים על התא, מופרדים ברווחים.</explanation>
+  </question>
+  <question id="prog_html_190" level="5">
+    <prompt lang="he">איזה אלמנט מסמן את אזור החיפוש באתר כציון דרך (landmark) של חיפוש?</prompt>
+    <answer correct="false">&lt;form role="find"&gt;</answer>
+    <answer correct="false">&lt;nav&gt;</answer>
+    <answer correct="true">&lt;search&gt;</answer>
+    <answer correct="false">&lt;input type="search"&gt;</answer>
+    <explanation lang="he">&lt;search&gt; נוסף לתקן ב-2023 ומקבל את התפקיד search. אפשר לעטוף בו טופס חיפוש או אזור של מסננים.</explanation>
+  </question>
+  <question id="prog_html_191" level="5">
+    <prompt lang="he">מה עושה התכונה inert לאלמנט ולצאצאים שלו?</prompt>
+    <answer correct="true">חוסמת פוקוס, לחיצות וקוראי מסך</answer>
+    <answer correct="false">מסתירה אותם מהתצוגה</answer>
+    <answer correct="false">הופכת אותם לשדות לקריאה בלבד</answer>
+    <answer correct="false">עוצרת את האנימציות שלהם ב-CSS</answer>
+    <explanation lang="he">אזור inert נשאר גלוי, אבל אי אפשר ללחוץ עליו, להגיע אליו ב-Tab או לקרוא אותו בקורא מסך. זה שימושי מאחורי חלונית פתוחה.</explanation>
+  </question>
+  <question id="prog_html_192" level="5">
+    <prompt lang="he">&lt;button popovertarget="m"&gt; ו-&lt;div popover id="m"&gt;. מה עושה הכפתור?</prompt>
+    <answer correct="false">כלום בלי JavaScript</answer>
+    <answer correct="false">פותח את m בחלון חדש</answer>
+    <answer correct="false">שולח את הטופס</answer>
+    <answer correct="true">פותח וסוגר את m כ-popover</answer>
+    <explanation lang="he">התכונה popover הופכת אלמנט לחלונית צפה בשכבה העליונה. popovertarget מחבר אליה כפתור, ולחיצה בחוץ או Esc סוגרות אותה.</explanation>
+  </question>
+  <question id="prog_html_193" level="5">
+    <prompt lang="he">מה מאפשר hidden="until-found" לתוכן מוסתר?</prompt>
+    <answer correct="true">חיפוש בדף יכול לחשוף אותו</answer>
+    <answer correct="false">רק מנועי חיפוש רואים אותו</answer>
+    <answer correct="false">הוא מופיע אחרי זמן קצוב</answer>
+    <answer correct="false">הוא מוצג בהדפסה</answer>
+    <explanation lang="he">התוכן מוסתר, אבל חיפוש בדף או קישור לעוגן שבתוכו חושפים אותו ומסירים את hidden. זה מתאים לאקורדיונים.</explanation>
+  </question>
+  <question id="prog_html_194" level="5">
+    <prompt lang="he">מה עושה fetchpriority="high" ב-&lt;img&gt;?</prompt>
+    <answer correct="false">טוען את התמונה באיכות גבוהה יותר</answer>
+    <answer correct="true">רומז שכדאי להוריד אותה מוקדם</answer>
+    <answer correct="false">מכריח אותה להיטען לפני ה-HTML</answer>
+    <answer correct="false">מבטל טעינה עצלה בכל הדף</answer>
+    <explanation lang="he">זה רק רמז לדפדפן להקדים את ההורדה של המשאב לפני משאבים אחרים. הוא שימושי לתמונה הראשית שבראש הדף.</explanation>
+  </question>
+  <question id="prog_html_195" level="5">
+    <prompt lang="he">מה עושה input.setCustomValidity("")?</prompt>
+    <answer correct="false">מסמן את השדה כלא תקין</answer>
+    <answer correct="false">מוחק את הערך של השדה</answer>
+    <answer correct="false">מכבה את כל הבדיקות</answer>
+    <answer correct="true">מנקה את הודעת השגיאה המותאמת</answer>
+    <explanation lang="he">מחרוזת לא ריקה מסמנת את השדה כלא תקין עם ההודעה הזו. מחרוזת ריקה מסירה אותה, ובדיקות כמו required ממשיכות לפעול.</explanation>
+  </question>
+  <question id="prog_html_196" level="5">
+    <prompt lang="he">איזה תפקיד landmark מקבל &lt;header&gt; שנמצא ישירות בתוך &lt;body&gt;?</prompt>
+    <answer correct="false">navigation</answer>
+    <answer correct="true">banner</answer>
+    <answer correct="false">heading</answer>
+    <answer correct="false">region</answer>
+    <explanation lang="he">ה-&lt;header&gt; של הדף כולו הוא landmark מסוג banner. &lt;header&gt; בתוך &lt;article&gt; או &lt;section&gt; לא נחשב ל-banner.</explanation>
+  </question>
+  <question id="prog_html_197" level="5">
+    <prompt lang="he">מה עושה aria-live="polite" באזור של הודעות סטטוס?</prompt>
+    <answer correct="false">מסתיר אותו עד שהוא משתנה</answer>
+    <answer correct="true">קוראי מסך מכריזים על שינויים כשהם פנויים</answer>
+    <answer correct="false">משנה אותו כל כמה שניות</answer>
+    <answer correct="false">מבקש רשות מהמשתמשים לפני כל עדכון של התוכן</answer>
+    <explanation lang="he">תוכן שמתעדכן בלי רענון, כמו "נשמר", מוקרא בלי להפריע להקראה הנוכחית. הערך assertive קוטע אותה מיד.</explanation>
+  </question>
+  <question id="prog_html_198" level="5">
+    <prompt lang="he">ממה קוראי מסך קוראים את הדף?</prompt>
+    <answer correct="false">מקובץ ה-HTML הגולמי</answer>
+    <answer correct="true">מעץ הנגישות</answer>
+    <answer correct="false">מכללי ה-CSS</answer>
+    <answer correct="false">מצילום מסך של הדף</answer>
+    <explanation lang="he">הדפדפן בונה מה-DOM ומה-CSS עץ נגישות, עם תפקיד, שם ומצב לכל רכיב, וקוראי המסך קוראים ממנו.</explanation>
+  </question>
+  <question id="prog_html_199" level="5">
+    <prompt lang="he">מה עושה form="signup" ב-&lt;input&gt; שנמצא מחוץ לכל טופס?</prompt>
+    <answer correct="false">מעתיק את העיצוב של הטופס</answer>
+    <answer correct="false">יוצר טופס חדש בשם signup</answer>
+    <answer correct="false">כלום, השדה חייב להיות בפנים</answer>
+    <answer correct="true">משייך אותו לטופס עם id="signup"</answer>
+    <explanation lang="he">התכונה form מקבלת id של טופס, והשדה נשלח איתו כאילו היה בתוכו. כך אפשר למקם שדה או כפתור בכל מקום בדף.</explanation>
+  </question>
+  <question id="prog_html_200" level="5">
+    <prompt lang="he">מה אומרת התכונה translate="no" על אלמנט?</prompt>
+    <answer correct="true">אין לתרגם את הטקסט שלו</answer>
+    <answer correct="false">אסור לתרגם את הדף כולו</answer>
+    <answer correct="false">האלמנט כתוב באנגלית</answer>
+    <answer correct="false">אי אפשר להעתיק את הטקסט שלו</answer>
+    <explanation lang="he">כלי תרגום, כמו התרגום המובנה בדפדפן, משאירים את הטקסט הזה כמו שהוא. זה מתאים לשמות של מותגים ולקוד.</explanation>
+  </question>
+</question-bank>

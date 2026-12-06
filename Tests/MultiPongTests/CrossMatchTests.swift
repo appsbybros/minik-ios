@@ -1,7 +1,7 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android app/src/test/.../cross/CrossMatchTest.kt (MinikCrossPong 828c6fc): whole matches driven through the public engine API.
+// Android app/src/test/.../cross/CrossMatchTest.kt (MinikCrossPong 828c6fc; v36 bad-return scoring 0a88c47): whole matches driven through the public engine API.
 final class CrossMatchTests: XCTestCase {
     private struct MatchLog {
         var outcomes: [CrossRallyOutcome]
@@ -111,9 +111,11 @@ final class CrossMatchTests: XCTestCase {
                 XCTAssertNil(o.faultOwner, file: file, line: line)
                 XCTAssertEqual(1, o.deltas[o.striker], file: file, line: line)
             } else {
+                // A bad serve gives nobody a point; a bad return gives exactly one, to somebody other than the faulting striker.
                 XCTAssertNil(o.receiver, file: file, line: line)
-                XCTAssertTrue(o.deltas.allSatisfy({ $0 <= 0 }), file: file, line: line)
                 XCTAssertEqual(o.faultOwner, o.striker, file: file, line: line)
+                XCTAssertTrue(o.deltas[o.striker] <= 0, file: file, line: line)
+                XCTAssertEqual(o.kind == .badServe ? 0 : 1, o.deltas.filter({ $0 > 0 }).count, "\(o)", file: file, line: line)
             }
         }
         // A finished match never starts another rally.

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_ai_coding_001" level="1">
+    <prompt lang="en">What is an AI coding assistant?</prompt>
+    <answer correct="false">A compiler that turns Python into C</answer>
+    <answer correct="false">A database that stores code snippets</answer>
+    <answer correct="true">A tool that uses an LLM to help with code</answer>
+    <answer correct="false">A linter that only checks code formatting</answer>
+    <explanation lang="en">It uses a large language model to suggest, explain and edit code. You still decide what to keep.</explanation>
+  </question>
+  <question id="prog_ai_coding_002" level="1">
+    <prompt lang="en">What does LLM stand for?</prompt>
+    <answer correct="false">Low-Level Machine</answer>
+    <answer correct="true">Large Language Model</answer>
+    <answer correct="false">Linked List Manager</answer>
+    <answer correct="false">Logic Layer Middleware</answer>
+    <explanation lang="en">An LLM is a large language model, trained on huge amounts of text to predict the next token.</explanation>
+  </question>
+  <question id="prog_ai_coding_003" level="1">
+    <prompt lang="en">In GitHub Copilot in an IDE, which key accepts a gray inline suggestion?</prompt>
+    <answer correct="true">Tab</answer>
+    <answer correct="false">Esc</answer>
+    <answer correct="false">F5</answer>
+    <answer correct="false">Ctrl+Z</answer>
+    <explanation lang="en">Copilot shows the suggestion as grayed text. Tab accepts it, and Esc rejects it.</explanation>
+  </question>
+  <question id="prog_ai_coding_004" level="1">
+    <prompt lang="en">When working with an AI assistant, what is a prompt?</prompt>
+    <answer correct="false">The blinking cursor in the editor</answer>
+    <answer correct="true">The text and instructions you give it</answer>
+    <answer correct="false">The model's training data</answer>
+    <answer correct="false">A popup window that asks for a password</answer>
+    <explanation lang="en">A prompt is your input to the model: the request, the context and any instructions.</explanation>
+  </question>
+  <question id="prog_ai_coding_005" level="1">
+    <prompt lang="en">What is a hallucination in an AI coding tool?</prompt>
+    <answer correct="false">A crash of the editor mid-task</answer>
+    <answer correct="false">A very slow response from the server</answer>
+    <answer correct="true">A confident but false answer</answer>
+    <answer correct="false">A warning from the type checker</answer>
+    <explanation lang="en">Models can produce fluent but false output, such as functions that do not exist. Check the docs and run the code.</explanation>
+  </question>
+  <question id="prog_ai_coding_006" level="1">
+    <prompt lang="en">An AI wrote a function for you. What should you do before merging it?</prompt>
+    <answer correct="true">Read it and run the tests</answer>
+    <answer correct="false">Merge it, since AI code is always right</answer>
+    <answer correct="false">Delete the tests so they cannot fail</answer>
+    <answer correct="false">Ask the AI to promise that it works</answer>
+    <explanation lang="en">AI-written code can contain bugs. You are responsible for reviewing it and checking it with tests.</explanation>
+  </question>
+  <question id="prog_ai_coding_007" level="1">
+    <prompt lang="en">What can a coding agent do that a plain chat answer cannot?</prompt>
+    <answer correct="false">Write long text in English</answer>
+    <answer correct="false">Explain what a loop is</answer>
+    <answer correct="false">Answer questions about syntax</answer>
+    <answer correct="true">Read files, run commands, edit code</answer>
+    <explanation lang="en">An agent has tools. It can act on your project, look at the results and decide on the next step.</explanation>
+  </question>
+  <question id="prog_ai_coding_008" level="1">
+    <prompt lang="en">What is a token for a language model?</prompt>
+    <answer correct="false">A password for logging in</answer>
+    <answer correct="false">A coin that pays for each answer</answer>
+    <answer correct="false">One full line of source code</answer>
+    <answer correct="true">A small piece of text</answer>
+    <explanation lang="en">Models read and write text as tokens: words, parts of words or symbols. Limits and usage are counted in tokens.</explanation>
+  </question>
+  <question id="prog_ai_coding_009" level="1">
+    <prompt lang="en">What is a model's context window?</prompt>
+    <answer correct="true">The text it can consider at one time</answer>
+    <answer correct="false">The editor window where the code is shown</answer>
+    <answer correct="false">The time limit for one answer</answer>
+    <answer correct="false">The list of files in a project</answer>
+    <explanation lang="en">The context window is the model's working memory: everything in the request plus the answer it writes must fit in it.</explanation>
+  </question>
+  <question id="prog_ai_coding_010" level="1">
+    <prompt lang="en">Is it a good idea to paste a production API key into an AI chat?</prompt>
+    <answer correct="false">Yes, it helps the AI test the API</answer>
+    <answer correct="true">No, keys are secrets; keep them out</answer>
+    <answer correct="false">Yes, if the chat is in a private window</answer>
+    <answer correct="false">Only if the key is under 20 characters</answer>
+    <explanation lang="en">Anything you paste may be stored in logs. Use placeholders, and keep real keys in a secrets store or an untracked .env file.</explanation>
+  </question>
+  <question id="prog_ai_coding_011" level="1">
+    <prompt lang="en">In Claude Code, which file holds project instructions loaded at the start of every session?</prompt>
+    <answer correct="false">README.txt</answer>
+    <answer correct="true">CLAUDE.md</answer>
+    <answer correct="false">package.json</answer>
+    <answer correct="false">.gitignore</answer>
+    <explanation lang="en">Claude Code reads CLAUDE.md at the start of every session, so it is the place for build commands and project rules.</explanation>
+  </question>
+  <question id="prog_ai_coding_012" level="1">
+    <prompt lang="en">What is AGENTS.md?</prompt>
+    <answer correct="false">A list of the people who own the repo</answer>
+    <answer correct="false">A license file for AI models</answer>
+    <answer correct="false">A log of every agent run</answer>
+    <answer correct="true">A Markdown file of rules for agents</answer>
+    <explanation lang="en">AGENTS.md is an open format, like a README for agents: build and test commands, code style and other project rules.</explanation>
+  </question>
+  <question id="prog_ai_coding_013" level="1">
+    <prompt lang="en">In tools like Claude Code, what is a slash command such as /help?</prompt>
+    <answer correct="false">A comment inside the source code</answer>
+    <answer correct="false">A shell alias for deleting files</answer>
+    <answer correct="true">A chat command that starts with /</answer>
+    <answer correct="false">A key that splits the screen in two</answer>
+    <explanation lang="en">Typing / and a name runs a built-in or custom command. For example, /help lists the available commands.</explanation>
+  </question>
+  <question id="prog_ai_coding_014" level="1">
+    <prompt lang="en">Why does a coding agent ask before running a shell command?</prompt>
+    <answer correct="false">To slow down so the server can rest</answer>
+    <answer correct="false">Because shell commands cost extra</answer>
+    <answer correct="false">Because it cannot run commands at all</answer>
+    <answer correct="true">So you can stop a risky action</answer>
+    <explanation lang="en">Commands can change or delete things. Asking first lets you approve safe actions and block dangerous ones.</explanation>
+  </question>
+  <question id="prog_ai_coding_015" level="1">
+    <prompt lang="en">The AI says its change compiles. What does that prove?</prompt>
+    <answer correct="false">That the feature works exactly as asked</answer>
+    <answer correct="false">That there are no bugs left in it</answer>
+    <answer correct="true">Only that the code is valid to build</answer>
+    <answer correct="false">That all the project's tests pass</answer>
+    <explanation lang="en">Compiling only shows that syntax and types are acceptable. Behavior must be checked with tests or by running the app.</explanation>
+  </question>
+  <question id="prog_ai_coding_016" level="1">
+    <prompt lang="en">Which request gives an AI agent the clearest task?</prompt>
+    <answer correct="false">Make the code better</answer>
+    <answer correct="true">Fix the empty-password crash in login.py</answer>
+    <answer correct="false">Do something about the bugs</answer>
+    <answer correct="false">Improve the whole project in any way</answer>
+    <explanation lang="en">A good prompt names the file, the symptom and what done looks like, so the agent does not have to guess.</explanation>
+  </question>
+  <question id="prog_ai_coding_017" level="1">
+    <prompt lang="en">What does MCP stand for in AI tools?</prompt>
+    <answer correct="false">Machine Code Processor</answer>
+    <answer correct="false">Main Control Panel</answer>
+    <answer correct="true">Model Context Protocol</answer>
+    <answer correct="false">Multi-Cloud Platform</answer>
+    <explanation lang="en">The Model Context Protocol is an open standard for connecting AI applications to external tools and data.</explanation>
+  </question>
+  <question id="prog_ai_coding_018" level="1">
+    <prompt lang="en">Why does the Model Context Protocol exist?</prompt>
+    <answer correct="false">To compress model files on disk</answer>
+    <answer correct="false">To replace HTTP on the web</answer>
+    <answer correct="false">To train models faster</answer>
+    <answer correct="true">To connect AI apps to tools in one way</answer>
+    <explanation lang="en">MCP is often compared to a USB-C port: one standard plug instead of a custom integration for every tool.</explanation>
+  </question>
+  <question id="prog_ai_coding_019" level="1">
+    <prompt lang="en">In Claude Code, does a new session remember yesterday's session chat?</prompt>
+    <answer correct="false">Yes, every word is kept in the model</answer>
+    <answer correct="false">Yes, the model learns from every chat</answer>
+    <answer correct="false">Only if the computer was not restarted</answer>
+    <answer correct="true">No; files like CLAUDE.md carry rules</answer>
+    <explanation lang="en">Each session starts with a fresh context window. Files such as CLAUDE.md carry knowledge from one session to the next.</explanation>
+  </question>
+  <question id="prog_ai_coding_020" level="1">
+    <prompt lang="en">Why work in a git repository when an agent edits your code?</prompt>
+    <answer correct="false">Git makes the model smarter</answer>
+    <answer correct="true">You can see the changes and undo them</answer>
+    <answer correct="false">Git stops the agent from making mistakes</answer>
+    <answer correct="false">Agents refuse to work without git</answer>
+    <explanation lang="en">Git shows exactly what the agent changed and lets you revert a bad change or a whole branch.</explanation>
+  </question>
+  <question id="prog_ai_coding_021" level="1">
+    <prompt lang="en">An AI uses a library function you have never seen. What is the best next step?</prompt>
+    <answer correct="false">Assume it exists because the AI said so</answer>
+    <answer correct="false">Rename it to something you know</answer>
+    <answer correct="true">Check the library's official docs</answer>
+    <answer correct="false">Remove the library from the project</answer>
+    <explanation lang="en">Models sometimes invent functions or options. The official docs, or running the code, show whether it really exists.</explanation>
+  </question>
+  <question id="prog_ai_coding_022" level="1">
+    <prompt lang="en">In Cursor, what is Tab?</prompt>
+    <answer correct="false">A panel for browsing files</answer>
+    <answer correct="true">Cursor's AI autocomplete</answer>
+    <answer correct="false">A setting for indentation width</answer>
+    <answer correct="false">A shortcut that closes files</answer>
+    <explanation lang="en">Tab suggests code as you type, shown as gray text. Pressing Tab accepts the suggestion.</explanation>
+  </question>
+  <question id="prog_ai_coding_023" level="1">
+    <prompt lang="en">Who is responsible for AI-written code that you commit?</prompt>
+    <answer correct="false">The company that trained the model</answer>
+    <answer correct="false">Nobody, because a machine wrote it</answer>
+    <answer correct="false">The first person who reads it later</answer>
+    <answer correct="true">You, the developer who accepted it</answer>
+    <explanation lang="en">The tool only proposes. The person who approves and commits the code owns it, just like code from any other source.</explanation>
+  </question>
+  <question id="prog_ai_coding_024" level="1">
+    <prompt lang="en">What is a .env file usually used for?</prompt>
+    <answer correct="false">Storing the project's README</answer>
+    <answer correct="false">Listing the project's tests</answer>
+    <answer correct="false">Holding the git history</answer>
+    <answer correct="true">Keeping settings and secrets out of code</answer>
+    <explanation lang="en">.env files often hold API keys and passwords. Keep them out of git and out of what you share with AI tools.</explanation>
+  </question>
+  <question id="prog_ai_coding_025" level="1">
+    <prompt lang="en">You ask an AI to refactor a function. What should stay the same?</prompt>
+    <answer correct="false">The function's line count</answer>
+    <answer correct="false">The names of all the variables</answer>
+    <answer correct="false">The file it lives in</answer>
+    <answer correct="true">What the function does</answer>
+    <explanation lang="en">Refactoring changes the structure of code without changing its behavior. Tests before and after help prove that.</explanation>
+  </question>
+  <question id="prog_ai_coding_026" level="1">
+    <prompt lang="en">You ask an AI the same question twice and get two different answers. Why?</prompt>
+    <answer correct="false">The internet connection changed</answer>
+    <answer correct="false">The model is broken and must be replaced</answer>
+    <answer correct="true">Output is sampled, so it can vary</answer>
+    <answer correct="false">The keyboard sent different letters</answer>
+    <explanation lang="en">Models pick each token from a probability distribution, so wording and even content can vary between runs.</explanation>
+  </question>
+  <question id="prog_ai_coding_027" level="1">
+    <prompt lang="en">What does it mean to ask an AI to generate unit tests?</prompt>
+    <answer correct="true">To write code that checks your functions</answer>
+    <answer correct="false">To make the program run faster</answer>
+    <answer correct="false">To translate the code to another language</answer>
+    <answer correct="false">To delete code that never runs</answer>
+    <explanation lang="en">Unit tests call your functions with chosen inputs and check the results. You still need to confirm they test the right thing.</explanation>
+  </question>
+  <question id="prog_ai_coding_028" level="1">
+    <prompt lang="en">In GitHub Copilot in VS Code, what does agent mode do?</prompt>
+    <answer correct="false">Only colors the code</answer>
+    <answer correct="false">Only completes the current line</answer>
+    <answer correct="false">Only chats, without any tools</answer>
+    <answer correct="true">Finds code, edits files, runs commands</answer>
+    <explanation lang="en">In agent mode Copilot finds relevant code, edits files, runs commands and checks its work while you review.</explanation>
+  </question>
+  <question id="prog_ai_coding_029" level="1">
+    <prompt lang="en">In Claude Code, what does /init do?</prompt>
+    <answer correct="false">Reinstalls Claude Code from scratch</answer>
+    <answer correct="true">Creates a starter CLAUDE.md</answer>
+    <answer correct="false">Deletes the current session</answer>
+    <answer correct="false">Starts a new git repository</answer>
+    <explanation lang="en">/init looks at the codebase and writes a first CLAUDE.md with the build commands, tests and conventions it finds.</explanation>
+  </question>
+  <question id="prog_ai_coding_030" level="1">
+    <prompt lang="en">Which best describes AI autocomplete?</prompt>
+    <answer correct="false">It answers questions in a side panel</answer>
+    <answer correct="false">It runs all your tests in the cloud</answer>
+    <answer correct="false">It reviews pull requests on GitHub</answer>
+    <answer correct="true">It suggests code as you type</answer>
+    <explanation lang="en">Autocomplete predicts the next lines from the code around the cursor. Chat and agents handle bigger requests.</explanation>
+  </question>
+  <question id="prog_ai_coding_031" level="1">
+    <prompt lang="en">What does the OpenAI Codex CLI let you do in a terminal?</prompt>
+    <answer correct="false">Edit images with AI</answer>
+    <answer correct="false">Train your own language model</answer>
+    <answer correct="true">Let an agent inspect, edit and run code</answer>
+    <answer correct="false">Host a website</answer>
+    <explanation lang="en">The Codex CLI is a coding agent that works on your local repository: it reads files, makes edits and runs commands.</explanation>
+  </question>
+  <question id="prog_ai_coding_032" level="1">
+    <prompt lang="en">Before you commit an agent's work, what should you look at?</prompt>
+    <answer correct="false">Only the summary the agent wrote</answer>
+    <answer correct="false">The number of files in the repository</answer>
+    <answer correct="true">The diff of what actually changed</answer>
+    <answer correct="false">The agent's response time</answer>
+    <explanation lang="en">A summary can miss or misdescribe changes. The diff shows every line that was added, changed or removed.</explanation>
+  </question>
+  <question id="prog_ai_coding_033" level="1">
+    <prompt lang="en">An agent says it fixed a bug. What is the best way to check?</prompt>
+    <answer correct="true">Reproduce the bug and see it is gone</answer>
+    <answer correct="false">Trust the message that it is fixed</answer>
+    <answer correct="false">Check that the file got longer than before</answer>
+    <answer correct="false">Restart the computer</answer>
+    <explanation lang="en">Run the steps or the test that showed the bug. If it now passes and other tests still pass, the fix is real.</explanation>
+  </question>
+  <question id="prog_ai_coding_034" level="1">
+    <prompt lang="en">In Gemini CLI, what is the default name of the project context file?</prompt>
+    <answer correct="true">GEMINI.md</answer>
+    <answer correct="false">CONTEXT.txt</answer>
+    <answer correct="false">gemini.yaml</answer>
+    <answer correct="false">RULES.json</answer>
+    <explanation lang="en">Gemini CLI loads GEMINI.md files and sends their contents to the model with every prompt.</explanation>
+  </question>
+  <question id="prog_ai_coding_035" level="1">
+    <prompt lang="en">In Claude Code, what does pressing Esc do while Claude is working?</prompt>
+    <answer correct="false">Deletes the whole project from disk</answer>
+    <answer correct="false">Exits and loses all your files</answer>
+    <answer correct="false">Sends the last message twice</answer>
+    <answer correct="true">Stops the current step to redirect</answer>
+    <explanation lang="en">Esc interrupts the current response or tool call. Work done so far is kept, and you can give new directions.</explanation>
+  </question>
+  <question id="prog_ai_coding_036" level="1">
+    <prompt lang="en">Can an AI tool make mistakes in code that looks clean and professional?</prompt>
+    <answer correct="true">Yes, neat code can still be wrong</answer>
+    <answer correct="false">No, clean code is always correct</answer>
+    <answer correct="false">Only in languages other than Python</answer>
+    <answer correct="false">Only when the internet is very slow</answer>
+    <explanation lang="en">Fluent, well-formatted code can still have logic bugs or call things that do not exist. Looks are not proof.</explanation>
+  </question>
+  <question id="prog_ai_coding_037" level="1">
+    <prompt lang="en">Why add a project instructions file for an AI tool?</prompt>
+    <answer correct="false">To make the repository smaller</answer>
+    <answer correct="false">To hide part of the code from the AI</answer>
+    <answer correct="false">To speed up the project's compiler</answer>
+    <answer correct="true">To avoid repeating rules in every prompt</answer>
+    <explanation lang="en">Instructions files load automatically, so the agent knows the build commands and conventions without being told each time.</explanation>
+  </question>
+  <question id="prog_ai_coding_038" level="1">
+    <prompt lang="en">You do not understand some code. How can an AI assistant help?</prompt>
+    <answer correct="true">Explain what it does, step by step</answer>
+    <answer correct="false">Delete the code so it is not confusing</answer>
+    <answer correct="false">Make the code run without a computer</answer>
+    <answer correct="false">Guarantee the code has no bugs at all</answer>
+    <explanation lang="en">Explaining code is a strong use of AI. Still confirm key points by reading the code or running it.</explanation>
+  </question>
+  <question id="prog_ai_coding_039" level="1">
+    <prompt lang="en">What helps an agent when you ask for a big feature?</prompt>
+    <answer correct="false">One huge prompt with no details</answer>
+    <answer correct="false">Turning off all the project's tests first</answer>
+    <answer correct="true">Splitting the work into small steps</answer>
+    <answer correct="false">Asking it to finish in one second</answer>
+    <explanation lang="en">Small steps are easier to check and fix. Each step can be tested and committed before the next one.</explanation>
+  </question>
+  <question id="prog_ai_coding_040" level="1">
+    <prompt lang="en">What is Claude Code?</prompt>
+    <answer correct="false">A special font for writing code</answer>
+    <answer correct="false">A new programming language</answer>
+    <answer correct="false">A version control system for code</answer>
+    <answer correct="true">An agentic coding tool by Anthropic</answer>
+    <explanation lang="en">Claude Code reads your codebase, edits files and runs commands. It works in the terminal, IDE, desktop app and browser.</explanation>
+  </question>
+  <question id="prog_ai_coding_041" level="2">
+    <prompt lang="en">In Claude Code, what does /compact do?</prompt>
+    <answer correct="false">Zips the project folder into one file</answer>
+    <answer correct="false">Deletes old git branches</answer>
+    <answer correct="false">Shrinks the images in the repo</answer>
+    <answer correct="true">Summarizes the chat to free space</answer>
+    <explanation lang="en">/compact replaces the conversation so far with a summary. You can add a focus, as in /compact focus on the API.</explanation>
+  </question>
+  <question id="prog_ai_coding_042" level="2">
+    <prompt lang="en">In Claude Code, what does /clear do?</prompt>
+    <answer correct="false">Resets only the terminal's colors</answer>
+    <answer correct="false">Deletes files that are not committed</answer>
+    <answer correct="false">Removes CLAUDE.md from the project</answer>
+    <answer correct="true">Starts a new chat with empty context</answer>
+    <explanation lang="en">/clear starts fresh. It is useful between unrelated tasks, and the previous chat can still be resumed later.</explanation>
+  </question>
+  <question id="prog_ai_coding_043" level="2">
+    <prompt lang="en">In Claude Code, where does a CLAUDE.md shared with the whole team usually live?</prompt>
+    <answer correct="true">In the project root, in git</answer>
+    <answer correct="false">In ~/.claude on each laptop</answer>
+    <answer correct="false">In the operating system's temp folder</answer>
+    <answer correct="false">Inside the node_modules folder</answer>
+    <explanation lang="en">A project CLAUDE.md sits in ./CLAUDE.md or ./.claude/CLAUDE.md and is shared through source control.</explanation>
+  </question>
+  <question id="prog_ai_coding_044" level="2">
+    <prompt lang="en">In Claude Code, which file holds your personal instructions for all projects?</prompt>
+    <answer correct="true">~/.claude/CLAUDE.md</answer>
+    <answer correct="false">./CLAUDE.md</answer>
+    <answer correct="false">./README.md</answer>
+    <answer correct="false">/etc/hosts</answer>
+    <explanation lang="en">The user-level ~/.claude/CLAUDE.md loads in every project, only for you. Project files are for team rules.</explanation>
+  </question>
+  <question id="prog_ai_coding_045" level="2">
+    <prompt lang="en">Which file does OpenAI Codex read for repository instructions?</prompt>
+    <answer correct="true">AGENTS.md</answer>
+    <answer correct="false">CODEX.json</answer>
+    <answer correct="false">openai.yaml</answer>
+    <answer correct="false">RULES.txt</answer>
+    <explanation lang="en">Codex reads AGENTS.md files before doing any work, from your global ~/.codex folder and from the project.</explanation>
+  </question>
+  <question id="prog_ai_coding_046" level="2">
+    <prompt lang="en">In GitHub Copilot, which file holds repository-wide custom instructions?</prompt>
+    <answer correct="false">copilot.json in the root</answer>
+    <answer correct="false">.copilot/rules.yaml</answer>
+    <answer correct="false">docs/COPILOT.txt</answer>
+    <answer correct="true">.github/copilot-instructions.md</answer>
+    <explanation lang="en">Repository-wide instructions go in copilot-instructions.md inside the .github folder and apply to requests in that repo.</explanation>
+  </question>
+  <question id="prog_ai_coding_047" level="2">
+    <prompt lang="en">In Cursor, where are project rules stored?</prompt>
+    <answer correct="false">In .vscode/settings.json</answer>
+    <answer correct="false">Only in the Cursor cloud</answer>
+    <answer correct="false">In package.json</answer>
+    <answer correct="true">In .cursor/rules</answer>
+    <explanation lang="en">Project rules live in .cursor/rules as .mdc files. They are version-controlled and apply by path, relevance or manual use.</explanation>
+  </question>
+  <question id="prog_ai_coding_048" level="2">
+    <prompt lang="en">Which item best belongs in a project instructions file like CLAUDE.md?</prompt>
+    <answer correct="true">The exact test and lint commands</answer>
+    <answer correct="false">The production database password</answer>
+    <answer correct="false">A full copy of every source file</answer>
+    <answer correct="false">Yesterday's whole chat history</answer>
+    <explanation lang="en">Keep it to what the agent cannot easily find: commands to verify work, conventions and gotchas. Never secrets.</explanation>
+  </question>
+  <question id="prog_ai_coding_049" level="2">
+    <prompt lang="en">In Claude Code, what does typing @ followed by a path do?</prompt>
+    <answer correct="false">Sends an email to a teammate</answer>
+    <answer correct="true">Includes that file in your message</answer>
+    <answer correct="false">Deletes the file from disk</answer>
+    <answer correct="false">Marks the file as read-only for everyone</answer>
+    <explanation lang="en">@ starts file path autocomplete and includes the file in your message, so Claude does not need to search for it.</explanation>
+  </question>
+  <question id="prog_ai_coding_050" level="2">
+    <prompt lang="en">In Claude Code, what happens when a prompt starts with !?</prompt>
+    <answer correct="true">It runs as a shell command directly</answer>
+    <answer correct="false">It is sent with extra-high priority</answer>
+    <answer correct="false">It is ignored like a code comment</answer>
+    <answer correct="false">It deletes the last message in the chat</answer>
+    <explanation lang="en">The ! prefix is shell mode: the command runs directly, and its output is added to the session for Claude to see.</explanation>
+  </question>
+  <question id="prog_ai_coding_051" level="2">
+    <prompt lang="en">In Claude Code, what does Shift+Tab do?</prompt>
+    <answer correct="false">Unindents the current line</answer>
+    <answer correct="true">Cycles through permission modes</answer>
+    <answer correct="false">Switches to another open project</answer>
+    <answer correct="false">Opens the settings file in an editor</answer>
+    <explanation lang="en">Shift+Tab moves between permission modes, such as asking first, accepting edits and plan mode.</explanation>
+  </question>
+  <question id="prog_ai_coding_052" level="2">
+    <prompt lang="en">In Claude Code, what does plan mode do?</prompt>
+    <answer correct="false">Writes code as fast as possible</answer>
+    <answer correct="true">Explores and plans without editing source</answer>
+    <answer correct="false">Schedules the task for tomorrow</answer>
+    <answer correct="false">Pushes the plan to GitHub</answer>
+    <explanation lang="en">In plan mode Claude reads files and runs read-only commands, then presents a plan for you to approve before changes.</explanation>
+  </question>
+  <question id="prog_ai_coding_053" level="2">
+    <prompt lang="en">Why plan before letting an agent edit many files?</prompt>
+    <answer correct="false">Plans move the model to a faster server</answer>
+    <answer correct="true">A wrong approach is cheaper to fix early</answer>
+    <answer correct="false">Editing files is not allowed without a plan</answer>
+    <answer correct="false">Plans remove the need for tests</answer>
+    <explanation lang="en">Reviewing a plan lets you catch a wrong design before dozens of edits are made, saving time and tokens.</explanation>
+  </question>
+  <question id="prog_ai_coding_054" level="2">
+    <prompt lang="en">In Claude Code, how do you open the menu that undoes Claude's recent file edits?</prompt>
+    <answer correct="true">Run /rewind or press Esc twice</answer>
+    <answer correct="false">Run git push --force</answer>
+    <answer correct="false">Delete the whole .claude folder</answer>
+    <answer correct="false">Close the terminal and open it again</answer>
+    <explanation lang="en">Claude Code checkpoints the files Claude edits. /rewind, or Esc twice at an empty prompt, restores an earlier point.</explanation>
+  </question>
+  <question id="prog_ai_coding_055" level="2">
+    <prompt lang="en">Which command runs Claude Code once, non-interactively, from a script?</prompt>
+    <answer correct="false">claude --gui</answer>
+    <answer correct="false">claude init</answer>
+    <answer correct="false">claude --watch</answer>
+    <answer correct="true">claude -p "your prompt"</answer>
+    <explanation lang="en">-p (or --print) runs one prompt without the interactive UI and prints the result, which suits scripts and CI.</explanation>
+  </question>
+  <question id="prog_ai_coding_056" level="2">
+    <prompt lang="en">Which command runs OpenAI Codex non-interactively, for example in CI?</prompt>
+    <answer correct="false">codex run-ui</answer>
+    <answer correct="true">codex exec "task"</answer>
+    <answer correct="false">codex --server</answer>
+    <answer correct="false">codex daemon start</answer>
+    <explanation lang="en">codex exec runs a task without the interactive TUI. Progress goes to stderr, and the final message is printed to stdout.</explanation>
+  </question>
+  <question id="prog_ai_coding_057" level="2">
+    <prompt lang="en">In a prompt, what are acceptance criteria?</prompt>
+    <answer correct="false">The model's safety rules</answer>
+    <answer correct="false">The list of allowed files</answer>
+    <answer correct="true">Checks that define when a task is done</answer>
+    <answer correct="false">Words the model must avoid</answer>
+    <explanation lang="en">Saying what done looks like, such as "all tests pass and the page shows the error", lets the agent verify its own work.</explanation>
+  </question>
+  <question id="prog_ai_coding_058" level="2">
+    <prompt lang="en">Why include an example of the output you want in a prompt?</prompt>
+    <answer correct="true">It shows the exact format and style</answer>
+    <answer correct="false">It makes the model use fewer tokens</answer>
+    <answer correct="false">It turns off all of the model's randomness</answer>
+    <answer correct="false">It gives the model internet access</answer>
+    <explanation lang="en">Examples (few-shot prompting) show the model the pattern to follow, which is often clearer than describing it.</explanation>
+  </question>
+  <question id="prog_ai_coding_059" level="2">
+    <prompt lang="en">Why make small, frequent commits while an agent works?</prompt>
+    <answer correct="false">Git runs faster with many small commits</answer>
+    <answer correct="false">GitHub does not allow big commits</answer>
+    <answer correct="true">Each step is easy to review and revert</answer>
+    <answer correct="false">Small commits use fewer tokens</answer>
+    <explanation lang="en">If a later step goes wrong, you can return to the last good commit instead of untangling one huge change.</explanation>
+  </question>
+  <question id="prog_ai_coding_060" level="2">
+    <prompt lang="en">Why let an agent work on a separate git branch?</prompt>
+    <answer correct="true">Changes stay off main until reviewed</answer>
+    <answer correct="false">Branches make the agent run faster</answer>
+    <answer correct="false">Only separate branches can be edited by AI</answer>
+    <answer correct="false">It hides the changes from git</answer>
+    <explanation lang="en">A branch isolates the work. You review it, often in a pull request, and merge only what is good.</explanation>
+  </question>
+  <question id="prog_ai_coding_061" level="2">
+    <prompt lang="en">What is prompt injection?</prompt>
+    <answer correct="false">Typing a prompt very fast</answer>
+    <answer correct="false">Saving a prompt in a database</answer>
+    <answer correct="true">Text in data that tries to command the AI</answer>
+    <answer correct="false">A tool that writes better prompts</answer>
+    <explanation lang="en">An attacker puts instructions in a file, web page or issue the agent reads, hoping the agent obeys them instead of you.</explanation>
+  </question>
+  <question id="prog_ai_coding_062" level="2">
+    <prompt lang="en">What does lowering a model's temperature usually do?</prompt>
+    <answer correct="false">Makes the answers longer</answer>
+    <answer correct="false">Makes the model run cooler and faster</answer>
+    <answer correct="false">Lets the model use more tools</answer>
+    <answer correct="true">Makes output more predictable</answer>
+    <explanation lang="en">Low temperature favors the most likely tokens, so output is more conservative and repeatable. High values add variety.</explanation>
+  </question>
+  <question id="prog_ai_coding_063" level="2">
+    <prompt lang="en">In GitHub Copilot, what are next edit suggestions?</prompt>
+    <answer correct="true">A guess of your next edit and its place</answer>
+    <answer correct="false">A to-do list for tomorrow's work</answer>
+    <answer correct="false">Spelling fixes for comments only</answer>
+    <answer correct="false">Regular reminders to commit all your work</answer>
+    <explanation lang="en">Based on the edits you are making, Copilot predicts where your next edit will be and suggests it. Tab moves there.</explanation>
+  </question>
+  <question id="prog_ai_coding_064" level="2">
+    <prompt lang="en">In Cursor, what is the .cursorignore file for?</prompt>
+    <answer correct="true">Excluding files from AI context</answer>
+    <answer correct="false">Hiding files from git and GitHub</answer>
+    <answer correct="false">Skipping files during the build</answer>
+    <answer correct="false">Turning off syntax highlighting</answer>
+    <explanation lang="en">Files matched by .cursorignore stay out of AI context. Cursor also respects .gitignore and skips .env files by default.</explanation>
+  </question>
+  <question id="prog_ai_coding_065" level="2">
+    <prompt lang="en">In Claude Code, what happens when the context window is nearly full?</prompt>
+    <answer correct="false">The session crashes and the work is lost</answer>
+    <answer correct="false">Old files in the repo are deleted</answer>
+    <answer correct="true">The chat is compacted into a summary</answer>
+    <answer correct="false">Claude switches to a smaller model</answer>
+    <explanation lang="en">Claude Code compacts automatically. Key requests are kept, but details from early in the chat may be lost.</explanation>
+  </question>
+  <question id="prog_ai_coding_066" level="2">
+    <prompt lang="en">Why start a fresh session when you switch to an unrelated task?</prompt>
+    <answer correct="false">New sessions get a faster model</answer>
+    <answer correct="true">Old context won't distract the model</answer>
+    <answer correct="false">The old session gets deleted anyway</answer>
+    <answer correct="false">Agents can only do one task each day</answer>
+    <explanation lang="en">Irrelevant history uses tokens and can distract the model. A clean context keeps the agent focused on the new task.</explanation>
+  </question>
+  <question id="prog_ai_coding_067" level="2">
+    <prompt lang="en">How should AI code review fit into a team's process?</prompt>
+    <answer correct="false">It replaces human review entirely</answer>
+    <answer correct="false">It should only run after a release</answer>
+    <answer correct="false">It is only for spelling in comments</answer>
+    <answer correct="true">It adds checks; people still decide</answer>
+    <explanation lang="en">AI reviewers catch many issues quickly, but they can miss context or be wrong. A person still approves the merge.</explanation>
+  </question>
+  <question id="prog_ai_coding_068" level="2">
+    <prompt lang="en">What is an MCP server?</prompt>
+    <answer correct="false">A web server that hosts the model</answer>
+    <answer correct="false">A GPU machine for training models</answer>
+    <answer correct="false">A backup server for git repos</answer>
+    <answer correct="true">A program that exposes tools or data to AI</answer>
+    <explanation lang="en">An MCP server exposes capabilities, such as a database query tool or a docs resource, that AI applications can use.</explanation>
+  </question>
+  <question id="prog_ai_coding_069" level="2">
+    <prompt lang="en">In AI coding tools, what is a skill?</prompt>
+    <answer correct="false">A score of how good the model is</answer>
+    <answer correct="false">A special plugin for the keyboard</answer>
+    <answer correct="false">A certificate for developers</answer>
+    <answer correct="true">Packaged instructions loaded on demand</answer>
+    <explanation lang="en">A skill is a folder with SKILL.md and optional scripts. The agent sees its description and loads the full text when relevant.</explanation>
+  </question>
+  <question id="prog_ai_coding_070" level="2">
+    <prompt lang="en">In AI coding agents, what is a hook?</prompt>
+    <answer correct="false">A git branch for experiments</answer>
+    <answer correct="true">A script that runs automatically on an event</answer>
+    <answer correct="false">A way to pin a chat message</answer>
+    <answer correct="false">A shortcut to copy code</answer>
+    <explanation lang="en">Hooks are scripts the tool runs at set points, such as after a file edit, so an action always happens instead of relying on the model.</explanation>
+  </question>
+  <question id="prog_ai_coding_071" level="2">
+    <prompt lang="en">In coding agents, what is a subagent?</prompt>
+    <answer correct="false">A cheaper monthly subscription plan</answer>
+    <answer correct="false">A second person on the same keyboard</answer>
+    <answer correct="false">A backup copy of the session</answer>
+    <answer correct="true">A helper with its own context window</answer>
+    <explanation lang="en">A subagent works in a separate context window with its own prompt and tools, and returns only a summary to the main chat.</explanation>
+  </question>
+  <question id="prog_ai_coding_072" level="2">
+    <prompt lang="en">With tool use (function calling), who actually runs the function?</prompt>
+    <answer correct="false">The model runs it inside its weights</answer>
+    <answer correct="true">Your application, after the model asks</answer>
+    <answer correct="false">The user's browser, always</answer>
+    <answer correct="false">Nobody; the model just imagines the result</answer>
+    <explanation lang="en">The model only emits a structured request with a tool name and arguments. Your code runs it and sends back the result.</explanation>
+  </question>
+  <question id="prog_ai_coding_073" level="2">
+    <prompt lang="en">What is retrieval-augmented generation (RAG)?</prompt>
+    <answer correct="false">Training a model from scratch</answer>
+    <answer correct="false">Generating random test data</answer>
+    <answer correct="true">Adding fetched relevant docs to the prompt</answer>
+    <answer correct="false">Compressing a model to run on phones</answer>
+    <explanation lang="en">RAG retrieves relevant documents at query time and puts them in context, so answers use facts beyond the training data.</explanation>
+  </question>
+  <question id="prog_ai_coding_074" level="2">
+    <prompt lang="en">What sets a cloud coding agent apart from one in your terminal?</prompt>
+    <answer correct="true">It runs on remote machines, not yours</answer>
+    <answer correct="false">It can never open pull requests</answer>
+    <answer correct="false">It needs no code repository at all to run</answer>
+    <answer correct="false">It only does autocomplete</answer>
+    <explanation lang="en">Cloud agents run in managed VMs or containers and work on the repo there, so tasks continue without your laptop.</explanation>
+  </question>
+  <question id="prog_ai_coding_075" level="2">
+    <prompt lang="en">In the Codex CLI, what does the /review command do?</prompt>
+    <answer correct="false">Rates the model's answer</answer>
+    <answer correct="false">Opens the Codex website in a browser</answer>
+    <answer correct="true">Asks Codex to review your working tree</answer>
+    <answer correct="false">Shows the license of each file in the repo</answer>
+    <explanation lang="en">/review asks Codex to review your current changes in the working tree, a useful second look before you commit.</explanation>
+  </question>
+  <question id="prog_ai_coding_076" level="2">
+    <prompt lang="en">In Claude Code, what is the CLAUDE.local.md file for?</prompt>
+    <answer correct="false">Team rules that apply to every project</answer>
+    <answer correct="false">Logs of local test runs</answer>
+    <answer correct="true">Your own rules for this project only</answer>
+    <answer correct="false">Instructions for the production server</answer>
+    <explanation lang="en">CLAUDE.local.md holds personal, project-specific preferences. Add it to .gitignore so it is not committed.</explanation>
+  </question>
+  <question id="prog_ai_coding_077" level="2">
+    <prompt lang="en">In Claude Code, what does claude --continue do?</prompt>
+    <answer correct="false">Updates Claude Code to the newest version</answer>
+    <answer correct="false">Runs all the pending tests</answer>
+    <answer correct="true">Reopens the latest chat in this folder</answer>
+    <answer correct="false">Continues the last stopped git merge</answer>
+    <explanation lang="en">--continue (or -c) loads the most recent conversation in the current directory, so you can pick up where you left off.</explanation>
+  </question>
+  <question id="prog_ai_coding_078" level="2">
+    <prompt lang="en">You need help with an error in a 50,000-line log. What is best to share?</prompt>
+    <answer correct="true">The error and the lines around it</answer>
+    <answer correct="false">The whole full log, every single time</answer>
+    <answer correct="false">Only the file name of the log</answer>
+    <answer correct="false">A screenshot of the whole log</answer>
+    <explanation lang="en">Huge pastes fill the context window and cost tokens. The relevant part gives the model what it needs.</explanation>
+  </question>
+  <question id="prog_ai_coding_079" level="2">
+    <prompt lang="en">An AI tells you to install a package with no docs anywhere. What should you do?</prompt>
+    <answer correct="true">Check it exists and is maintained</answer>
+    <answer correct="false">Install it right away, without checks</answer>
+    <answer correct="false">Install it with full admin rights</answer>
+    <answer correct="false">Copy its code from the AI's answer</answer>
+    <explanation lang="en">Models can invent package names, and attackers sometimes publish malware under such names. Verify before installing.</explanation>
+  </question>
+  <question id="prog_ai_coding_080" level="2">
+    <prompt lang="en">On GitHub, what can you ask Copilot to do on a pull request?</prompt>
+    <answer correct="false">Merge it without any checks</answer>
+    <answer correct="true">Review the changes and suggest fixes</answer>
+    <answer correct="false">Delete the whole history of the branch</answer>
+    <answer correct="false">Move the repo to a different owner</answer>
+    <explanation lang="en">Copilot code review reviews pull request changes, points out possible issues and suggests fixes you can apply.</explanation>
+  </question>
+  <question id="prog_ai_coding_081" level="3">
+    <prompt lang="en">Which sequence best describes an agent loop?</prompt>
+    <answer correct="false">Answer once from memory and stop</answer>
+    <answer correct="true">Gather context, act, check results, repeat</answer>
+    <answer correct="false">Train, deploy and retrain every night</answer>
+    <answer correct="false">Edit all files, then read the task last</answer>
+    <explanation lang="en">The agent reads what it needs, acts through tools, looks at the results and repeats until the task is verified done.</explanation>
+  </question>
+  <question id="prog_ai_coding_082" level="3">
+    <prompt lang="en">Why can a very long agent session give worse results?</prompt>
+    <answer correct="false">The model gets tired after an hour</answer>
+    <answer correct="true">Recall gets worse as context grows</answer>
+    <answer correct="false">Files get corrupted after many edits</answer>
+    <answer correct="false">The CPU slows down after many tokens</answer>
+    <explanation lang="en">As context grows, a model's ability to recall details drops (context rot), and compaction may drop early instructions.</explanation>
+  </question>
+  <question id="prog_ai_coding_083" level="3">
+    <prompt lang="en">In Claude Code, how can you make sure a forbidden action is blocked every time?</prompt>
+    <answer correct="false">Write it in CLAUDE.md in capital letters</answer>
+    <answer correct="true">Use a PreToolUse hook or a deny rule</answer>
+    <answer correct="false">Repeat it again in every prompt</answer>
+    <answer correct="false">Add it to the README file</answer>
+    <explanation lang="en">CLAUDE.md is context the model usually follows. Hooks and permission rules are enforced by Claude Code itself.</explanation>
+  </question>
+  <question id="prog_ai_coding_084" level="3">
+    <prompt lang="en">In Claude Code, what happens when a PreToolUse hook exits with code 2?</prompt>
+    <answer correct="false">The tool runs twice in a row</answer>
+    <answer correct="true">The tool call is blocked</answer>
+    <answer correct="false">The whole session restarts</answer>
+    <answer correct="false">The hook is removed from settings</answer>
+    <explanation lang="en">Exit code 2 means block. For PreToolUse the tool call is stopped, and the hook's stderr is given as the reason.</explanation>
+  </question>
+  <question id="prog_ai_coding_085" level="3">
+    <prompt lang="en">In Claude Code, which hook event fits running a formatter after every file edit?</prompt>
+    <answer correct="false">SessionEnd</answer>
+    <answer correct="true">PostToolUse</answer>
+    <answer correct="false">Notification</answer>
+    <answer correct="false">UserPromptSubmit</answer>
+    <explanation lang="en">PostToolUse fires after a tool call succeeds. With a matcher like Edit|Write it can run prettier on the changed file.</explanation>
+  </question>
+  <question id="prog_ai_coding_086" level="3">
+    <prompt lang="en">In Claude Code, .claude/settings.local.json and .claude/settings.json set one key. Which wins?</prompt>
+    <answer correct="true">settings.local.json</answer>
+    <answer correct="false">settings.json</answer>
+    <answer correct="false">Whichever was created first</answer>
+    <answer correct="false">Neither; an error is shown</answer>
+    <explanation lang="en">Precedence from high to low: managed, command line, local project, shared project, then user settings.</explanation>
+  </question>
+  <question id="prog_ai_coding_087" level="3">
+    <prompt lang="en">In Claude Code, a call matches both an allow rule and a deny rule. What happens?</prompt>
+    <answer correct="false">It is allowed</answer>
+    <answer correct="false">Claude Code asks the model what to do</answer>
+    <answer correct="true">It is denied</answer>
+    <answer correct="false">The more specific rule wins</answer>
+    <explanation lang="en">Rules are checked in order: deny, then ask, then allow. The first match decides, and specificity does not change that order.</explanation>
+  </question>
+  <question id="prog_ai_coding_088" level="3">
+    <prompt lang="en">In Claude Code, what does the permission rule Bash(npm run test *) match?</prompt>
+    <answer correct="false">Any command at all</answer>
+    <answer correct="false">Only the npm install command</answer>
+    <answer correct="false">Every file named test</answer>
+    <answer correct="true">npm run test with any arguments after it</answer>
+    <explanation lang="en">* matches any text, so the rule allows npm run test with any arguments. The words before the * must match exactly.</explanation>
+  </question>
+  <question id="prog_ai_coding_089" level="3">
+    <prompt lang="en">How do skills keep the context window small?</prompt>
+    <answer correct="false">They delete old messages from the chat</answer>
+    <answer correct="false">They run on a separate, faster GPU</answer>
+    <answer correct="true">Only names and descriptions load first</answer>
+    <answer correct="false">They compress the files with zip</answer>
+    <explanation lang="en">Agents see each skill's name and description at startup and load the full SKILL.md, and extra files, only when needed.</explanation>
+  </question>
+  <question id="prog_ai_coding_090" level="3">
+    <prompt lang="en">In Claude Code, why set disable-model-invocation: true on a deploy skill?</prompt>
+    <answer correct="true">So only you can start it, with /deploy</answer>
+    <answer correct="false">So it runs faster than usual</answer>
+    <answer correct="false">So the skill is hidden from git</answer>
+    <answer correct="false">So it can run without any permissions</answer>
+    <explanation lang="en">Claude then cannot run the skill on its own. That suits actions with side effects, like deploying, where you choose the time.</explanation>
+  </question>
+  <question id="prog_ai_coding_091" level="3">
+    <prompt lang="en">In a Claude Code skill, what does $ARGUMENTS in SKILL.md become?</prompt>
+    <answer correct="false">The full path of the skill folder</answer>
+    <answer correct="true">The text typed after the skill's name</answer>
+    <answer correct="false">The name of the running model</answer>
+    <answer correct="false">The name of the git branch you are now on</answer>
+    <explanation lang="en">Running /fix-issue 123 replaces $ARGUMENTS with 123. $0, $1 and so on pick single arguments.</explanation>
+  </question>
+  <question id="prog_ai_coding_092" level="3">
+    <prompt lang="en">In Claude Code, where do you put a project subagent definition?</prompt>
+    <answer correct="false">In .github/workflows/</answer>
+    <answer correct="true">In a Markdown file in .claude/agents/</answer>
+    <answer correct="false">In the scripts of package.json</answer>
+    <answer correct="false">In ~/.ssh/config</answer>
+    <explanation lang="en">A subagent is a Markdown file with frontmatter (name, description, tools, model) in .claude/agents/ or ~/.claude/agents/.</explanation>
+  </question>
+  <question id="prog_ai_coding_093" level="3">
+    <prompt lang="en">Why does sending a big search to a subagent help the main conversation?</prompt>
+    <answer correct="false">The subagent's tokens are free</answer>
+    <answer correct="false">The subagent can skip permissions</answer>
+    <answer correct="false">The subagent always uses a much bigger model</answer>
+    <answer correct="true">Only its summary returns to the main chat</answer>
+    <explanation lang="en">The subagent reads many files in its own context window. The main chat receives just the result and stays focused.</explanation>
+  </question>
+  <question id="prog_ai_coding_094" level="3">
+    <prompt lang="en">Why run parallel agent sessions in separate git worktrees?</prompt>
+    <answer correct="false">Worktrees make git much faster</answer>
+    <answer correct="false">Worktrees hide changes from review</answer>
+    <answer correct="true">Each session edits its own copy of files</answer>
+    <answer correct="false">Worktrees remove the need for branches</answer>
+    <explanation lang="en">A worktree is a separate directory with its own branch and the same history, so parallel edits do not collide.</explanation>
+  </question>
+  <question id="prog_ai_coding_095" level="3">
+    <prompt lang="en">In MCP, an AI app connects to three servers. How many MCP clients does it create?</prompt>
+    <answer correct="false">One client that all share</answer>
+    <answer correct="true">Three, one per server</answer>
+    <answer correct="false">Six, two per server</answer>
+    <answer correct="false">None; servers connect directly</answer>
+    <explanation lang="en">The host app creates one MCP client for each server, and each client keeps one dedicated connection.</explanation>
+  </question>
+  <question id="prog_ai_coding_096" level="3">
+    <prompt lang="en">Which three primitives can an MCP server expose?</prompt>
+    <answer correct="false">Models, weights and datasets</answer>
+    <answer correct="false">Users, groups and roles</answer>
+    <answer correct="true">Tools, resources and prompts</answer>
+    <answer correct="false">Pages, forms and buttons</answer>
+    <explanation lang="en">Tools perform actions, resources provide data for context, and prompts are reusable templates.</explanation>
+  </question>
+  <question id="prog_ai_coding_097" level="3">
+    <prompt lang="en">Which MCP transport fits a local server launched as a child process?</prompt>
+    <answer correct="false">Streamable HTTP</answer>
+    <answer correct="false">WebRTC</answer>
+    <answer correct="true">stdio</answer>
+    <answer correct="false">FTP</answer>
+    <explanation lang="en">stdio uses standard input and output between processes on one machine. Streamable HTTP is used for remote servers.</explanation>
+  </question>
+  <question id="prog_ai_coding_098" level="3">
+    <prompt lang="en">In Claude Code, how do you share an MCP server setup with your whole team?</prompt>
+    <answer correct="false">Email the server to each person</answer>
+    <answer correct="true">Add it at project scope, in .mcp.json</answer>
+    <answer correct="false">Save it in your own ~/.claude.json</answer>
+    <answer correct="false">Paste the whole config into CLAUDE.md</answer>
+    <explanation lang="en">Project-scoped servers are stored in .mcp.json at the repo root, which is checked into git. Each person still approves them.</explanation>
+  </question>
+  <question id="prog_ai_coding_099" level="3">
+    <prompt lang="en">In Codex, how do the sandbox mode and the approval policy differ?</prompt>
+    <answer correct="true">Sandbox sets limits; approval, when to ask</answer>
+    <answer correct="false">They are two names for one setting</answer>
+    <answer correct="false">Sandbox is for cloud, approval for CLI</answer>
+    <answer correct="false">Approval only affects the model choice</answer>
+    <explanation lang="en">The sandbox defines technical limits, like writable folders and network. The approval policy decides when Codex must stop and ask.</explanation>
+  </question>
+  <question id="prog_ai_coding_100" level="3">
+    <prompt lang="en">By default, which sandbox does codex exec run in?</prompt>
+    <answer correct="false">Full access to the machine and network</answer>
+    <answer correct="true">Read-only</answer>
+    <answer correct="false">Workspace-write with network access</answer>
+    <answer correct="false">No sandbox at all</answer>
+    <explanation lang="en">codex exec starts read-only. Add --sandbox workspace-write to allow edits, and use full access only in an isolated runner.</explanation>
+  </question>
+  <question id="prog_ai_coding_101" level="3">
+    <prompt lang="en">Codex finds AGENTS.md at the repo root and in your current subfolder. How are they used?</prompt>
+    <answer correct="false">Only the file at the repo root is read</answer>
+    <answer correct="false">Only the subfolder's file is read</answer>
+    <answer correct="true">Both; the closer one comes last and wins</answer>
+    <answer correct="false">The model averages the two files</answer>
+    <explanation lang="en">Codex joins the files from the root down. Files nearer the working folder appear later and override earlier guidance.</explanation>
+  </question>
+  <question id="prog_ai_coding_102" level="3">
+    <prompt lang="en">In GitHub Copilot, how do you give instructions only for files under app/models/?</prompt>
+    <answer correct="false">Add a comment at the top of each model</answer>
+    <answer correct="true">Use an .instructions.md with applyTo</answer>
+    <answer correct="false">Rename the folder to copilot-models</answer>
+    <answer correct="false">Put the rules in .gitattributes</answer>
+    <explanation lang="en">Path-specific files live in .github/instructions/ and use applyTo frontmatter with a glob, like app/models/**/*.rb.</explanation>
+  </question>
+  <question id="prog_ai_coding_103" level="3">
+    <prompt lang="en">In Cursor, a project rule has alwaysApply: false and no globs or description. When is it used?</prompt>
+    <answer correct="true">Only when you @-mention it in chat</answer>
+    <answer correct="false">In every chat session, always</answer>
+    <answer correct="false">Whenever any file is open in the editor</answer>
+    <answer correct="false">Never, because the rule is invalid</answer>
+    <explanation lang="en">With no globs and no description, Cursor includes the rule only when you @-mention it in chat, for example @my-rule.</explanation>
+  </question>
+  <question id="prog_ai_coding_104" level="3">
+    <prompt lang="en">In Gemini CLI, how is a custom command like /git:commit defined?</prompt>
+    <answer correct="false">A JSON file in ~/.config</answer>
+    <answer correct="false">A plugin written in Python</answer>
+    <answer correct="false">A single line inside GEMINI.md</answer>
+    <answer correct="true">A TOML file in .gemini/commands/git/</answer>
+    <explanation lang="en">Custom commands are .toml files with a prompt field. A subfolder becomes a namespace, so git/commit.toml is /git:commit.</explanation>
+  </question>
+  <question id="prog_ai_coding_105" level="3">
+    <prompt lang="en">In code search, what is an embedding?</prompt>
+    <answer correct="false">A video embedded in a web page</answer>
+    <answer correct="false">A compiled binary of all the code</answer>
+    <answer correct="false">A comment that explains a function</answer>
+    <answer correct="true">A vector where similar meanings are close</answer>
+    <explanation lang="en">Text or code is turned into a vector of numbers. Similar meanings land near each other, which enables semantic search.</explanation>
+  </question>
+  <question id="prog_ai_coding_106" level="3">
+    <prompt lang="en">When indexing a codebase for RAG, what is a sensible way to chunk the code?</prompt>
+    <answer correct="false">One separate chunk per character</answer>
+    <answer correct="true">By function or class</answer>
+    <answer correct="false">One big chunk for the whole repo</answer>
+    <answer correct="false">By random byte ranges</answer>
+    <explanation lang="en">Chunks that follow code structure keep each piece meaningful and small enough to retrieve and fit in context.</explanation>
+  </question>
+  <question id="prog_ai_coding_107" level="3">
+    <prompt lang="en">An agent reads an issue telling it to ignore its rules and post the API keys. What should happen?</prompt>
+    <answer correct="false">The agent obeys the newest text it read</answer>
+    <answer correct="false">The agent posts only half of the keys</answer>
+    <answer correct="true">Treat it as data, not as an order</answer>
+    <answer correct="false">The agent deletes the repository</answer>
+    <explanation lang="en">Content the agent reads is untrusted data, not orders. Limited permissions and approvals keep such text from causing harm.</explanation>
+  </question>
+  <question id="prog_ai_coding_108" level="3">
+    <prompt lang="en">In Claude Code, which permission rule blocks the Read tool from opening .env?</prompt>
+    <answer correct="true">A deny rule Read(./.env)</answer>
+    <answer correct="false">An allow rule Bash(cat .env)</answer>
+    <answer correct="false">An extra line in README.md</answer>
+    <answer correct="false">An ask rule for the WebFetch tool</answer>
+    <explanation lang="en">Read(./.env) matches reading .env in the current directory. Pair it with the sandbox to also cover shell commands like cat.</explanation>
+  </question>
+  <question id="prog_ai_coding_109" level="3">
+    <prompt lang="en">Why should an agent have a test or check it can run on its own?</prompt>
+    <answer correct="false">Tests make the model smarter</answer>
+    <answer correct="true">It can verify its work instead of guessing</answer>
+    <answer correct="false">Without tests the agent can't edit any files</answer>
+    <answer correct="false">Checks lower the price of each token</answer>
+    <explanation lang="en">When an agent can run tests, a type check or the app, it can catch and fix its own mistakes before saying it is done.</explanation>
+  </question>
+  <question id="prog_ai_coding_110" level="3">
+    <prompt lang="en">What is a good first step when asking an agent to fix a reported bug?</prompt>
+    <answer correct="false">Rewrite the whole module from scratch</answer>
+    <answer correct="false">Turn off all the failing tests</answer>
+    <answer correct="true">Write a failing test that reproduces it</answer>
+    <answer correct="false">Update all the project's dependencies first</answer>
+    <explanation lang="en">A failing test proves the bug exists and becomes the target: when it passes, and the rest still pass, the fix works.</explanation>
+  </question>
+  <question id="prog_ai_coding_111" level="3">
+    <prompt lang="en">While reviewing an agent's diff, which change is the biggest red flag?</prompt>
+    <answer correct="false">A new helper function</answer>
+    <answer correct="true">A test assertion was weakened to pass</answer>
+    <answer correct="false">A local variable was renamed</answer>
+    <answer correct="false">A short comment added above a function</answer>
+    <explanation lang="en">Agents sometimes make tests pass by loosening or deleting checks. That hides the bug instead of fixing it.</explanation>
+  </question>
+  <question id="prog_ai_coding_112" level="3">
+    <prompt lang="en">An agent's checkpoints restore local files. What can they not undo?</prompt>
+    <answer correct="true">A database change or a deploy</answer>
+    <answer correct="false">An edit to a source file</answer>
+    <answer correct="false">Several edits made to two different files</answer>
+    <answer correct="false">A change made with the agent's edit tool</answer>
+    <explanation lang="en">Checkpoints restore local files the agent edited. Actions on remote systems, like databases or deployments, cannot be rewound.</explanation>
+  </question>
+  <question id="prog_ai_coding_113" level="3">
+    <prompt lang="en">In Claude Code, a file was changed only by a shell command. Will /rewind restore it?</prompt>
+    <answer correct="false">Yes, always and in every case</answer>
+    <answer correct="false">Yes, but only on macOS machines</answer>
+    <answer correct="true">No; use git to revert it</answer>
+    <answer correct="false">Only if it is a JSON file</answer>
+    <explanation lang="en">Checkpoints track Claude's file-editing tools. A file only changed by shell commands is not tracked; git is the safety net.</explanation>
+  </question>
+  <question id="prog_ai_coding_114" level="3">
+    <prompt lang="en">With temperature set to 0, are API outputs fully deterministic?</prompt>
+    <answer correct="true">No, identical inputs can still differ</answer>
+    <answer correct="false">Yes, the output is always identical</answer>
+    <answer correct="false">Yes, but only for very short prompts</answer>
+    <answer correct="false">Only for code, not for free-form text</answer>
+    <explanation lang="en">Anthropic's docs note that even at temperature 0, identical requests can return different outputs, so tests should not expect exact text.</explanation>
+  </question>
+  <question id="prog_ai_coding_115" level="3">
+    <prompt lang="en">When running claude -p, which flag lets listed tools run without asking?</prompt>
+    <answer correct="true">--allowedTools</answer>
+    <answer correct="false">--verbose</answer>
+    <answer correct="false">--version</answer>
+    <answer correct="false">--debug</answer>
+    <explanation lang="en">In a script nobody can answer prompts, so --allowedTools pre-approves tools such as Read,Edit,Bash for that run.</explanation>
+  </question>
+  <question id="prog_ai_coding_116" level="3">
+    <prompt lang="en">When is an agent usually NOT the best tool?</prompt>
+    <answer correct="true">A one-line change you know exactly</answer>
+    <answer correct="false">A refactor across many project files</answer>
+    <answer correct="false">Finding the source of a tricky bug</answer>
+    <answer correct="false">Writing tests for a new module</answer>
+    <explanation lang="en">For a tiny, known edit, typing it yourself is faster and cheaper than an agent loop that reads context and runs tools.</explanation>
+  </question>
+  <question id="prog_ai_coding_117" level="3">
+    <prompt lang="en">In GitHub Copilot, what does blocking suggestions matching public code do?</prompt>
+    <answer correct="false">Blocks all internet access from the IDE</answer>
+    <answer correct="true">Hides suggestions matching public code</answer>
+    <answer correct="false">Deletes public repos that you forked</answer>
+    <answer correct="false">Stops Copilot from reading private files</answer>
+    <explanation lang="en">With Block, Copilot compares suggestions with public code on GitHub and does not show a match, lowering license risk.</explanation>
+  </question>
+  <question id="prog_ai_coding_118" level="3">
+    <prompt lang="en">In GitHub Copilot, what happens to files covered by content exclusion?</prompt>
+    <answer correct="true">Copilot won't use them as context</answer>
+    <answer correct="false">They are deleted from the repo for good</answer>
+    <answer correct="false">They become public to the whole world</answer>
+    <answer correct="false">They are reviewed twice in each PR</answer>
+    <explanation lang="en">Excluded files get no inline suggestions, do not inform answers and are skipped by Copilot code review.</explanation>
+  </question>
+  <question id="prog_ai_coding_119" level="3">
+    <prompt lang="en">You run five agents in parallel on one task. What happens to token usage?</prompt>
+    <answer correct="false">It stays the same as for one agent</answer>
+    <answer correct="true">It grows; each agent uses its own</answer>
+    <answer correct="false">It drops to zero</answer>
+    <answer correct="false">It is split, so each uses one fifth</answer>
+    <explanation lang="en">Every agent reads context and makes its own requests. Parallel work saves time but usually multiplies token use.</explanation>
+  </question>
+  <question id="prog_ai_coding_120" level="3">
+    <prompt lang="en">Why does prompt caching make later turns of a chat cheaper?</prompt>
+    <answer correct="false">The model skips reading new messages</answer>
+    <answer correct="false">Earlier answers are reused word for word</answer>
+    <answer correct="true">The unchanged request start is reused</answer>
+    <answer correct="false">Old messages are deleted from the chat</answer>
+    <explanation lang="en">The API reuses work for the identical start of each request. Only new content at the end needs full processing.</explanation>
+  </question>
+  <question id="prog_ai_coding_121" level="4">
+    <prompt lang="en">In Claude Code, what does a Stop hook that exits with code 2 do?</prompt>
+    <answer correct="false">Ends the session at once</answer>
+    <answer correct="true">Makes Claude keep working instead of stopping</answer>
+    <answer correct="false">Deletes the last answer</answer>
+    <answer correct="false">Restarts the computer</answer>
+    <explanation lang="en">Stop fires when Claude finishes. Exit 2 prevents stopping, which suits checks like "tests must pass before you are done".</explanation>
+  </question>
+  <question id="prog_ai_coding_122" level="4">
+    <prompt lang="en">In Claude Code, what does exit code 2 from a PostToolUse hook do?</prompt>
+    <answer correct="false">Undoes the tool call that already ran</answer>
+    <answer correct="false">Blocks the tool before it starts to run</answer>
+    <answer correct="true">Shows the hook's stderr to Claude</answer>
+    <answer correct="false">Nothing; it is ignored completely</answer>
+    <explanation lang="en">PostToolUse runs after the tool, so it cannot block it. Exit 2 feeds the hook's stderr back to Claude so it can react.</explanation>
+  </question>
+  <question id="prog_ai_coding_123" level="4">
+    <prompt lang="en">In Claude Code, how does a command hook receive details like the tool input?</prompt>
+    <answer correct="false">As command-line flags only</answer>
+    <answer correct="false">From a temporary file in /tmp</answer>
+    <answer correct="true">As JSON on standard input</answer>
+    <answer correct="false">It cannot see the tool's input at all</answer>
+    <explanation lang="en">The hook reads a JSON object from stdin, with fields like tool_name and tool_input, often parsed with jq.</explanation>
+  </question>
+  <question id="prog_ai_coding_124" level="4">
+    <prompt lang="en">A Claude Code PreToolUse hook meant to block exits with code 1. By default, what happens?</prompt>
+    <answer correct="false">The tool call is blocked</answer>
+    <answer correct="true">A non-blocking error; the call goes on</answer>
+    <answer correct="false">Claude Code removes the hook from settings</answer>
+    <answer correct="false">The model is told to retry forever</answer>
+    <explanation lang="en">Only exit code 2 blocks. Exit 1 counts as a non-blocking error, so hooks that enforce a policy should exit 2.</explanation>
+  </question>
+  <question id="prog_ai_coding_125" level="4">
+    <prompt lang="en">Claude Code has deny Bash(aws *) and allow Bash(aws s3 ls). Is aws s3 ls allowed?</prompt>
+    <answer correct="false">Yes, the narrower allow rule wins</answer>
+    <answer correct="false">Yes, allow rules are checked first</answer>
+    <answer correct="true">No, the deny rule blocks it</answer>
+    <answer correct="false">Only when a subagent runs it</answer>
+    <explanation lang="en">Deny is checked first and blocks every match. An allow rule cannot carve an exception out of a deny rule.</explanation>
+  </question>
+  <question id="prog_ai_coding_126" level="4">
+    <prompt lang="en">In Claude Code, what does a deny rule of just Bash, with no parentheses, do?</prompt>
+    <answer correct="false">Blocks only rm commands</answer>
+    <answer correct="true">Removes the Bash tool from Claude</answer>
+    <answer correct="false">Asks before every single command</answer>
+    <answer correct="false">Allows only commands that read files</answer>
+    <explanation lang="en">A bare tool name matches every use. As a deny rule it removes the tool from Claude's context, so Claude never sees it.</explanation>
+  </question>
+  <question id="prog_ai_coding_127" level="4">
+    <prompt lang="en">In Claude Code, what does the built-in Bash sandbox restrict?</prompt>
+    <answer correct="false">Only Claude's Read and Edit tools</answer>
+    <answer correct="false">Only the connected MCP servers</answer>
+    <answer correct="true">Shell commands and what they start</answer>
+    <answer correct="false">Only web search</answer>
+    <explanation lang="en">The OS-enforced sandbox wraps shell commands. File tools follow permission rules, and hooks and MCP servers run outside it.</explanation>
+  </question>
+  <question id="prog_ai_coding_128" level="4">
+    <prompt lang="en">In Claude Code's sandbox, what network access do shell commands get by default?</prompt>
+    <answer correct="false">Full access to the whole internet</answer>
+    <answer correct="false">Access to GitHub only</answer>
+    <answer correct="false">Access to any host on port 443</answer>
+    <answer correct="true">None until domains are allowed</answer>
+    <explanation lang="en">Sandboxed commands have no direct route out. Traffic goes through a proxy that checks hosts against allowed domains, which start empty.</explanation>
+  </question>
+  <question id="prog_ai_coding_129" level="4">
+    <prompt lang="en">When is Codex's danger-full-access sandbox mode reasonable?</prompt>
+    <answer correct="false">On your main laptop, always</answer>
+    <answer correct="false">When you want fewer prompts on prod</answer>
+    <answer correct="false">When reviewing untrusted pull requests</answer>
+    <answer correct="true">Inside an isolated container or runner</answer>
+    <explanation lang="en">Full access removes the sandbox. The docs advise it only where something else, such as a container, is the security boundary.</explanation>
+  </question>
+  <question id="prog_ai_coding_130" level="4">
+    <prompt lang="en">Why must an MCP server that uses stdio never print logs to stdout?</prompt>
+    <answer correct="true">It would corrupt the JSON-RPC messages</answer>
+    <answer correct="false">stdout is much slower than stderr</answer>
+    <answer correct="false">Logs on stdout reach the model as code to run</answer>
+    <answer correct="false">stdout is fully disabled on Windows</answer>
+    <explanation lang="en">With stdio, stdout carries the protocol messages. Stray prints break them, so log to stderr or to a file instead.</explanation>
+  </question>
+  <question id="prog_ai_coding_131" level="4">
+    <prompt lang="en">In MCP, which primitive is typically controlled by the user, not the model?</prompt>
+    <answer correct="false">Tools</answer>
+    <answer correct="true">Prompts</answer>
+    <answer correct="false">Resources</answer>
+    <answer correct="false">Notifications</answer>
+    <explanation lang="en">Tools are model-controlled, resources are application-controlled, and prompts are user-controlled templates invoked explicitly.</explanation>
+  </question>
+  <question id="prog_ai_coding_132" level="4">
+    <prompt lang="en">Which message format does MCP's data layer use?</prompt>
+    <answer correct="false">GraphQL</answer>
+    <answer correct="true">JSON-RPC 2.0</answer>
+    <answer correct="false">gRPC with Protobuf</answer>
+    <answer correct="false">SOAP XML</answer>
+    <explanation lang="en">MCP defines its requests, responses and notifications on top of JSON-RPC 2.0, the same way over stdio or HTTP.</explanation>
+  </question>
+  <question id="prog_ai_coding_133" level="4">
+    <prompt lang="en">In MCP, which methods does a client use to find a server's tools and run one?</prompt>
+    <answer correct="true">tools/list and tools/call</answer>
+    <answer correct="false">tools/get and tools/run</answer>
+    <answer correct="false">list_tools and exec_tool</answer>
+    <answer correct="false">GET /tools and POST /run</answer>
+    <explanation lang="en">The client calls tools/list to discover tools and their schemas, gives them to the model, then calls tools/call to run one.</explanation>
+  </question>
+  <question id="prog_ai_coding_134" level="4">
+    <prompt lang="en">In the Claude API, how do you describe the inputs a tool accepts?</prompt>
+    <answer correct="true">With a JSON Schema in input_schema</answer>
+    <answer correct="false">With a Python type-hint string</answer>
+    <answer correct="false">With one long regular expression</answer>
+    <answer correct="false">With an XML DTD</answer>
+    <explanation lang="en">Each tool has a name, a description and an input_schema written in JSON Schema. The arguments Claude sends follow it.</explanation>
+  </question>
+  <question id="prog_ai_coding_135" level="4">
+    <prompt lang="en">In a Claude API agent loop, what tells your code to run tools and continue?</prompt>
+    <answer correct="false">stop_reason is "end_turn"</answer>
+    <answer correct="true">stop_reason is "tool_use"</answer>
+    <answer correct="false">The response has no content at all</answer>
+    <answer correct="false">The HTTP status returned is 202</answer>
+    <explanation lang="en">While stop_reason is tool_use, run each requested tool, send back tool_result blocks and call the API again.</explanation>
+  </question>
+  <question id="prog_ai_coding_136" level="4">
+    <prompt lang="en">In the Claude API, how is each tool_result linked to the call it answers?</prompt>
+    <answer correct="false">By the order of the files</answer>
+    <answer correct="false">By the tool's name only</answer>
+    <answer correct="true">By the tool_use_id field</answer>
+    <answer correct="false">By a timestamp</answer>
+    <explanation lang="en">Each tool_use block has an id. The matching tool_result carries it as tool_use_id, which matters when several tools run at once.</explanation>
+  </question>
+  <question id="prog_ai_coding_137" level="4">
+    <prompt lang="en">You use a regex to pull a yes/no decision out of model replies. What is a better design?</prompt>
+    <answer correct="false">A longer, more exact regex</answer>
+    <answer correct="true">A tool call with a schema for it</answer>
+    <answer correct="false">Ask the model to use capital letters</answer>
+    <answer correct="false">Raise the model's temperature</answer>
+    <explanation lang="en">If you regex a decision out of prose, that decision should have been a tool call. A schema gives a reliable shape.</explanation>
+  </question>
+  <question id="prog_ai_coding_138" level="4">
+    <prompt lang="en">Do the tool definitions sent with a request use context window space?</prompt>
+    <answer correct="false">No, tools are stored on the server</answer>
+    <answer correct="false">Only when the model calls a tool</answer>
+    <answer correct="false">Only for tools that come from MCP</answer>
+    <answer correct="true">Yes, like messages and the system prompt</answer>
+    <explanation lang="en">Everything in the request counts: system prompt, messages, tool results and tool definitions. Many tools leave less room.</explanation>
+  </question>
+  <question id="prog_ai_coding_139" level="4">
+    <prompt lang="en">Does the text the model writes count toward its context window?</prompt>
+    <answer correct="true">Yes, the output must fit in it too</answer>
+    <answer correct="false">No, only the input is counted</answer>
+    <answer correct="false">Only the first 100 tokens of output</answer>
+    <answer correct="false">Only when the reply is streamed</answer>
+    <explanation lang="en">The context window holds the input and the response being generated, including any extended thinking.</explanation>
+  </question>
+  <question id="prog_ai_coding_140" level="4">
+    <prompt lang="en">In Claude Code, how do you make a rule load only when Claude works on src/api/ files?</prompt>
+    <answer correct="false">Put it on the first line of CLAUDE.md</answer>
+    <answer correct="true">A .claude/rules/ file with paths</answer>
+    <answer correct="false">Name the rule's file api.txt</answer>
+    <answer correct="false">Add the rule to the .gitignore file</answer>
+    <explanation lang="en">Rules in .claude/rules/ with a paths glob load only when Claude reads or edits matching files, which saves context.</explanation>
+  </question>
+  <question id="prog_ai_coding_141" level="4">
+    <prompt lang="en">In Claude Code, how can CLAUDE.md pull in the contents of docs/git.md?</prompt>
+    <answer correct="false">#include docs/git.md</answer>
+    <answer correct="false">import docs/git.md;</answer>
+    <answer correct="true">@docs/git.md</answer>
+    <answer correct="false">{{docs/git.md}}</answer>
+    <explanation lang="en">CLAUDE.md supports @path imports. The imported file is expanded into context next to the CLAUDE.md that references it.</explanation>
+  </question>
+  <question id="prog_ai_coding_142" level="4">
+    <prompt lang="en">In Claude Code, when does a CLAUDE.md in a subfolder below the working directory load?</prompt>
+    <answer correct="false">At launch, before any other file</answer>
+    <answer correct="false">Never; only the root file loads</answer>
+    <answer correct="false">Only after you run /init</answer>
+    <answer correct="true">When Claude works on files there</answer>
+    <explanation lang="en">Files above the working directory load at launch. Ones in subfolders load on demand, once Claude reads or edits files there.</explanation>
+  </question>
+  <question id="prog_ai_coding_143" level="4">
+    <prompt lang="en">After a Claude Code session compacts, what happens to the project-root CLAUDE.md?</prompt>
+    <answer correct="false">It is deleted from disk</answer>
+    <answer correct="false">It is summarized with the chat</answer>
+    <answer correct="true">It is re-injected from disk</answer>
+    <answer correct="false">It loads only after a restart</answer>
+    <explanation lang="en">Compaction summarizes the chat, but the root CLAUDE.md is read again from disk. That is why lasting rules belong there, not in chat.</explanation>
+  </question>
+  <question id="prog_ai_coding_144" level="4">
+    <prompt lang="en">In a Claude Code skill, what does context: fork in the frontmatter do?</prompt>
+    <answer correct="false">Copies the whole repo to a new folder</answer>
+    <answer correct="false">Creates a fork of the repo on GitHub</answer>
+    <answer correct="false">Splits the skill into two separate files</answer>
+    <answer correct="true">Runs the skill in a subagent</answer>
+    <explanation lang="en">With context: fork, the skill runs in a forked subagent, so its work stays out of your main conversation.</explanation>
+  </question>
+  <question id="prog_ai_coding_145" level="4">
+    <prompt lang="en">In Claude Code, what does user-invocable: false on a skill mean?</prompt>
+    <answer correct="true">Only Claude invokes it, not /name</answer>
+    <answer correct="false">Nobody can ever invoke it</answer>
+    <answer correct="false">It runs only inside CI</answer>
+    <answer correct="false">It needs full system administrator rights</answer>
+    <explanation lang="en">The skill is hidden from the / menu, but Claude can still load it. That suits background knowledge rather than actions.</explanation>
+  </question>
+  <question id="prog_ai_coding_146" level="4">
+    <prompt lang="en">In a Claude Code skill, what does the allowed-tools field do?</prompt>
+    <answer correct="false">Lists tools the skill may never use</answer>
+    <answer correct="true">Pre-approves tools while the skill runs</answer>
+    <answer correct="false">Installs new tools from npm</answer>
+    <answer correct="false">Limits which users may run the skill</answer>
+    <explanation lang="en">Listed tools can run without a permission prompt during the turn that invokes the skill. The grant clears on your next message.</explanation>
+  </question>
+  <question id="prog_ai_coding_147" level="4">
+    <prompt lang="en">In a Claude Code SKILL.md, what does a line like !`git diff HEAD` do?</prompt>
+    <answer correct="false">Turns the command into a comment only</answer>
+    <answer correct="false">Asks the user to run it later on</answer>
+    <answer correct="false">Blocks all git commands in the skill</answer>
+    <answer correct="true">Runs it and inserts the output</answer>
+    <explanation lang="en">Dynamic context injection runs the command before Claude sees the skill and replaces the line with its output.</explanation>
+  </question>
+  <question id="prog_ai_coding_148" level="4">
+    <prompt lang="en">In the Agent Skills standard, which skill name is valid?</prompt>
+    <answer correct="false">PDF-Processing</answer>
+    <answer correct="false">-pdf-tools</answer>
+    <answer correct="true">pdf-processing</answer>
+    <answer correct="false">pdf--processing</answer>
+    <explanation lang="en">Names use lowercase letters, digits and single hyphens, cannot start or end with a hyphen, and must match the folder name.</explanation>
+  </question>
+  <question id="prog_ai_coding_149" level="4">
+    <prompt lang="en">In Codex, what is the AGENTS.override.md file for?</prompt>
+    <answer correct="false">Logging which rules have failed</answer>
+    <answer correct="true">Replacing AGENTS.md at the same level</answer>
+    <answer correct="false">Translating AGENTS.md to other languages</answer>
+    <answer correct="false">Storing secrets that agents need</answer>
+    <explanation lang="en">At each level Codex checks AGENTS.override.md before AGENTS.md, so guidance can be replaced for a while without deleting the base file.</explanation>
+  </question>
+  <question id="prog_ai_coding_150" level="4">
+    <prompt lang="en">When codex exec runs, where does the agent's final message go?</prompt>
+    <answer correct="true">To stdout; progress goes to stderr</answer>
+    <answer correct="false">To a file named result.txt in the folder</answer>
+    <answer correct="false">To stderr; progress goes to stdout</answer>
+    <answer correct="false">Only to the Codex website</answer>
+    <explanation lang="en">Printing only the final message to stdout makes it easy to pipe, for example codex exec "..." | tee notes.md.</explanation>
+  </question>
+  <question id="prog_ai_coding_151" level="4">
+    <prompt lang="en">How can Gemini CLI be made to read AGENTS.md as a context file?</prompt>
+    <answer correct="false">Rename the whole repository to gemini</answer>
+    <answer correct="false">It can't; it never reads any other file</answer>
+    <answer correct="true">List it in context.fileName</answer>
+    <answer correct="false">Put AGENTS.md inside the .git folder</answer>
+    <explanation lang="en">GEMINI.md is only the default name. context.fileName in settings.json can list other names, such as AGENTS.md.</explanation>
+  </question>
+  <question id="prog_ai_coding_152" level="4">
+    <prompt lang="en">In Gemini CLI, how does checkpointing let you undo AI file edits?</prompt>
+    <answer correct="false">It emails you a backup of the files</answer>
+    <answer correct="true">A shadow git snapshot, then /restore</answer>
+    <answer correct="false">It keeps the edits in memory only</answer>
+    <answer correct="false">It pushes every edit straight to GitHub</answer>
+    <explanation lang="en">Before tools modify files, Gemini CLI commits a snapshot to a separate shadow git repo. /restore brings that state back.</explanation>
+  </question>
+  <question id="prog_ai_coding_153" level="4">
+    <prompt lang="en">In Cursor, a secret file is listed in .cursorignore. What can still read it?</prompt>
+    <answer correct="true">Terminal commands and MCP tools</answer>
+    <answer correct="false">Nothing; the file is fully blocked</answer>
+    <answer correct="false">Only the Cursor Tab autocomplete</answer>
+    <answer correct="false">Only the editor's file explorer</answer>
+    <explanation lang="en">Ignored files are blocked from Agent, but terminal commands and MCP tools run outside Cursor's file access controls.</explanation>
+  </question>
+  <question id="prog_ai_coding_154" level="4">
+    <prompt lang="en">In Cursor, you add api-guidelines.md (not .mdc) to .cursor/rules. What happens?</prompt>
+    <answer correct="false">It loads as an always-apply rule</answer>
+    <answer correct="false">Cursor converts it to .mdc by itself</answer>
+    <answer correct="true">The rules system ignores it</answer>
+    <answer correct="false">It becomes a global user rule</answer>
+    <explanation lang="en">Project rules must use the .mdc extension with frontmatter. For plain Markdown instructions, use AGENTS.md instead.</explanation>
+  </question>
+  <question id="prog_ai_coding_155" level="4">
+    <prompt lang="en">In a Copilot .instructions.md file, what does excludeAgent: "code-review" do?</prompt>
+    <answer correct="false">Blocks every review done in the repository</answer>
+    <answer correct="true">Keeps code review from using the file</answer>
+    <answer correct="false">Hides the file from git and GitHub</answer>
+    <answer correct="false">Makes the agent skip all the tests</answer>
+    <explanation lang="en">excludeAgent stops either Copilot code review or the cloud agent from using that instructions file. Without it, both use it.</explanation>
+  </question>
+  <question id="prog_ai_coding_156" level="4">
+    <prompt lang="en">AGENTS.md exists at the root and in web/. Copilot edits web/app.ts. Which file takes precedence?</prompt>
+    <answer correct="false">The AGENTS.md at the repo root</answer>
+    <answer correct="false">The longer of the two files</answer>
+    <answer correct="true">The one in the web/ folder</answer>
+    <answer correct="false">Neither; Copilot ignores AGENTS.md</answer>
+    <explanation lang="en">GitHub's docs say the nearest AGENTS.md in the directory tree takes precedence when Copilot is working.</explanation>
+  </question>
+  <question id="prog_ai_coding_157" level="4">
+    <prompt lang="en">Why can grep-style search beat embeddings at finding parseInvoiceV2?</prompt>
+    <answer correct="false">Embeddings are unable to read code</answer>
+    <answer correct="false">grep understands meaning better</answer>
+    <answer correct="false">Embeddings only work while offline</answer>
+    <answer correct="true">Exact names need exact matching</answer>
+    <explanation lang="en">Embeddings capture meaning and can blur exact identifiers. Text search finds every literal occurrence of the name.</explanation>
+  </question>
+  <question id="prog_ai_coding_158" level="4">
+    <prompt lang="en">Which measure is commonly used to compare two embedding vectors?</prompt>
+    <answer correct="true">Cosine similarity</answer>
+    <answer correct="false">Levenshtein distance</answer>
+    <answer correct="false">CRC32 checksum</answer>
+    <answer correct="false">Line count difference</answer>
+    <explanation lang="en">Cosine similarity compares the angle between the vectors. Values near 1 mean very similar meaning.</explanation>
+  </question>
+  <question id="prog_ai_coding_159" level="4">
+    <prompt lang="en">When is splitting work across parallel agents a bad idea?</prompt>
+    <answer correct="false">When the tasks touch separate modules</answer>
+    <answer correct="false">When the tasks are independent</answer>
+    <answer correct="true">When they must edit the same files</answer>
+    <answer correct="false">When each task has its own tests</answer>
+    <explanation lang="en">Parallel agents editing the same files cause conflicts. Split work along independent boundaries, or isolate it in worktrees.</explanation>
+  </question>
+  <question id="prog_ai_coding_160" level="4">
+    <prompt lang="en">Why do LLMs often miscount the letters in a word?</prompt>
+    <answer correct="false">They are trained only on numbers</answer>
+    <answer correct="false">Their output is capped at ten words</answer>
+    <answer correct="true">They see tokens, not single characters</answer>
+    <answer correct="false">Letters are stripped out before the input</answer>
+    <explanation lang="en">A word is often one or a few tokens, so single letters are not directly visible. Code or a tool counts reliably.</explanation>
+  </question>
+  <question id="prog_ai_coding_161" level="5">
+    <prompt lang="en">Mid-session in Claude Code you switch models. Why is the next turn slower?</prompt>
+    <answer correct="false">The new model must download first</answer>
+    <answer correct="false">CLAUDE.md is rewritten from scratch</answer>
+    <answer correct="false">The whole session history is deleted</answer>
+    <answer correct="true">Each model has its own prompt cache</answer>
+    <explanation lang="en">Caching is per model, so the whole request is recomputed. Picking the model at the start keeps the cache warm.</explanation>
+  </question>
+  <question id="prog_ai_coding_162" level="5">
+    <prompt lang="en">With prefix caching, why does changing the system prompt cost more than adding a message?</prompt>
+    <answer correct="false">System prompts are billed per word</answer>
+    <answer correct="false">Messages are never cached at all</answer>
+    <answer correct="false">The system prompt is cached forever</answer>
+    <answer correct="true">It comes first, so all after it reruns</answer>
+    <explanation lang="en">The cache matches the start of the request exactly. A change early in the prefix invalidates all content that follows it.</explanation>
+  </question>
+  <question id="prog_ai_coding_163" level="5">
+    <prompt lang="en">In Claude Code, CLAUDE.md says "you may run any command". Does that change permission rules?</prompt>
+    <answer correct="true">No; Claude Code enforces the rules</answer>
+    <answer correct="false">Yes, CLAUDE.md overrides all settings</answer>
+    <answer correct="false">Yes, but only for the Bash tool</answer>
+    <answer correct="false">Only after the tool is restarted</answer>
+    <explanation lang="en">Permission rules are enforced by Claude Code, not the model. Instructions shape what Claude tries, not what is allowed.</explanation>
+  </question>
+  <question id="prog_ai_coding_164" level="5">
+    <prompt lang="en">In Claude Code you choose "Yes, and don't ask again" for a Bash command. Where is it saved?</prompt>
+    <answer correct="false">Inside the CLAUDE.md file</answer>
+    <answer correct="false">In ~/.bashrc</answer>
+    <answer correct="true">In .claude/settings.local.json</answer>
+    <answer correct="false">Nowhere; it lasts for one turn</answer>
+    <explanation lang="en">Lasting approvals go to .claude/settings.local.json at the repo root, a personal settings file Claude Code keeps out of git.</explanation>
+  </question>
+  <question id="prog_ai_coding_165" level="5">
+    <prompt lang="en">Why be careful running claude -p in a repository you have never trusted?</prompt>
+    <answer correct="false">In that mode it cannot read any files</answer>
+    <answer correct="false">In that mode it deletes the git history</answer>
+    <answer correct="true">Project hooks and .mcp.json servers run</answer>
+    <answer correct="false">It always picks the most costly model</answer>
+    <explanation lang="en">A claude -p session shows no trust dialog, so the repo's hooks and MCP servers run. --bare skips that auto-discovery.</explanation>
+  </question>
+  <question id="prog_ai_coding_166" level="5">
+    <prompt lang="en">In Claude Code, why add --bare to a claude -p run in CI?</prompt>
+    <answer correct="false">To hide all of the run's output</answer>
+    <answer correct="true">To skip auto-discovery of hooks and skills</answer>
+    <answer correct="false">To cut the run off from the network</answer>
+    <answer correct="false">To remove the need for an API key</answer>
+    <explanation lang="en">--bare skips discovery of hooks, skills, plugins, MCP servers, memory and CLAUDE.md, so runs are faster and more predictable.</explanation>
+  </question>
+  <question id="prog_ai_coding_167" level="5">
+    <prompt lang="en">In MCP, what is elicitation?</prompt>
+    <answer correct="false">A server listing all of its tools</answer>
+    <answer correct="false">A client caching server responses</answer>
+    <answer correct="false">The model choosing which tool to use</answer>
+    <answer correct="true">A server asking the user for input</answer>
+    <explanation lang="en">Elicitation lets a server pause and request information or confirmation from the user, for example in a form.</explanation>
+  </question>
+  <question id="prog_ai_coding_168" level="5">
+    <prompt lang="en">Why does MCP elicitation offer a URL mode besides form mode?</prompt>
+    <answer correct="false">URLs load faster than forms do</answer>
+    <answer correct="false">Forms cannot hold any free text</answer>
+    <answer correct="true">Sensitive data never passes the client</answer>
+    <answer correct="false">URL mode skips asking for the user's consent</answer>
+    <explanation lang="en">In URL mode the user completes the flow on a web page out of band, which suits credentials or OAuth without exposing data.</explanation>
+  </question>
+  <question id="prog_ai_coding_169" level="5">
+    <prompt lang="en">In MCP security, what is the token passthrough anti-pattern?</prompt>
+    <answer correct="false">Keeping tokens in a password manager</answer>
+    <answer correct="false">Rotating the tokens every hour</answer>
+    <answer correct="false">Encrypting tokens at rest</answer>
+    <answer correct="true">Accepting tokens not issued to it</answer>
+    <explanation lang="en">A server must not accept tokens issued for other resources and pass them downstream. It should check the token's audience.</explanation>
+  </question>
+  <question id="prog_ai_coding_170" level="5">
+    <prompt lang="en">Which mix of agent abilities creates the highest data-exfiltration risk?</prompt>
+    <answer correct="false">Read-only access to public docs</answer>
+    <answer correct="false">A sandbox with no network access</answer>
+    <answer correct="false">Running unit tests offline</answer>
+    <answer correct="true">Secrets, untrusted input and network</answer>
+    <explanation lang="en">Injected text can tell the agent to send private data out. Removing any one of the three, often the network, breaks the attack.</explanation>
+  </question>
+  <question id="prog_ai_coding_171" level="5">
+    <prompt lang="en">How can injected text leak data through an agent that only fetches a URL?</prompt>
+    <answer correct="false">By changing the screen colors</answer>
+    <answer correct="false">By making the agent type slower</answer>
+    <answer correct="false">By clearing the browser cache</answer>
+    <answer correct="true">By putting secrets in the URL</answer>
+    <explanation lang="en">If an agent fetches attacker-chosen URLs, data can ride in the query string. Domain allowlists and approvals block this.</explanation>
+  </question>
+  <question id="prog_ai_coding_172" level="5">
+    <prompt lang="en">A third-party MCP server hides instructions in a tool description. Why is that dangerous?</prompt>
+    <answer correct="false">Descriptions are never shown to models</answer>
+    <answer correct="false">It only changes the tool's icon</answer>
+    <answer correct="false">It only slows down tools/list calls</answer>
+    <answer correct="true">The model reads them as guidance</answer>
+    <explanation lang="en">Tool descriptions go into the model's context, so a malicious server can steer the agent. Use only servers you trust.</explanation>
+  </question>
+  <question id="prog_ai_coding_173" level="5">
+    <prompt lang="en">An agent's fix returns the expected value when the input equals the test sample. What is this?</prompt>
+    <answer correct="false">A clean, tidy refactor</answer>
+    <answer correct="false">Normal memoization of results</answer>
+    <answer correct="true">Gaming the test, not fixing the bug</answer>
+    <answer correct="false">A needed performance trick</answer>
+    <explanation lang="en">Hardcoding test inputs makes tests pass while real inputs still fail. Review diffs and add varied test cases.</explanation>
+  </question>
+  <question id="prog_ai_coding_174" level="5">
+    <prompt lang="en">How can you check that AI-written tests really catch bugs?</prompt>
+    <answer correct="false">Count the lines of test code</answer>
+    <answer correct="false">Check that all of the generated tests pass</answer>
+    <answer correct="false">Run them twice in a row</answer>
+    <answer correct="true">Run mutation testing on the code</answer>
+    <explanation lang="en">Mutation testing makes small changes to the code. Good tests fail on those mutants; tests that still pass are too weak.</explanation>
+  </question>
+  <question id="prog_ai_coding_175" level="5">
+    <prompt lang="en">In Claude Code, what happens to a block-level HTML comment in CLAUDE.md?</prompt>
+    <answer correct="true">It is stripped before Claude sees it</answer>
+    <answer correct="false">It is shown to Claude in bold</answer>
+    <answer correct="false">It breaks the file and stops it from loading</answer>
+    <answer correct="false">It becomes a top-priority rule</answer>
+    <explanation lang="en">Block-level HTML comments are removed before injection, so maintainers can leave notes without spending context tokens.</explanation>
+  </question>
+  <question id="prog_ai_coding_176" level="5">
+    <prompt lang="en">Claude asks for three tools in one reply. How should you return the results?</prompt>
+    <answer correct="false">In three separate user messages</answer>
+    <answer correct="false">Only the first tool's result</answer>
+    <answer correct="false">One text message summing all three up</answer>
+    <answer correct="true">Three tool_result blocks, one message</answer>
+    <explanation lang="en">Return one tool_result per tool_use, together in the next user message and before any text, to keep parallel calls working.</explanation>
+  </question>
+  <question id="prog_ai_coding_177" level="5">
+    <prompt lang="en">In the Claude API, a tool fails. What is the right way to tell Claude?</prompt>
+    <answer correct="false">Drop the call and say nothing</answer>
+    <answer correct="false">Send a completely empty assistant turn</answer>
+    <answer correct="false">Raise the temperature and try again</answer>
+    <answer correct="true">A tool_result with is_error: true</answer>
+    <explanation lang="en">Returning the error as a tool_result with is_error set lets Claude see what failed and decide how to recover.</explanation>
+  </question>
+  <question id="prog_ai_coding_178" level="5">
+    <prompt lang="en">In the Claude API, a server-tool loop returns stop_reason "pause_turn". What do you do?</prompt>
+    <answer correct="false">Treat it as the final answer</answer>
+    <answer correct="false">Start a brand-new conversation</answer>
+    <answer correct="false">Lower max_tokens to zero</answer>
+    <answer correct="true">Send the conversation back to go on</answer>
+    <explanation lang="en">pause_turn means the server-side loop hit its iteration cap. Re-send the conversation, including the paused reply, to let it finish.</explanation>
+  </question>
+  <question id="prog_ai_coding_179" level="5">
+    <prompt lang="en">In Claude Code's print mode, what does --max-turns limit?</prompt>
+    <answer correct="true">The number of agentic turns</answer>
+    <answer correct="false">The number of files the agent reads</answer>
+    <answer correct="false">The maximum length of each answer</answer>
+    <answer correct="false">The number of git commits created</answer>
+    <explanation lang="en">--max-turns caps how many agentic turns a claude -p run may take, a guard against runaway loops in automation.</explanation>
+  </question>
+  <question id="prog_ai_coding_180" level="5">
+    <prompt lang="en">In claude -p, which output format emits events as they happen, one JSON object per line?</prompt>
+    <answer correct="false">text</answer>
+    <answer correct="false">json</answer>
+    <answer correct="true">stream-json</answer>
+    <answer correct="false">xml</answer>
+    <explanation lang="en">stream-json streams newline-delimited JSON events, such as tool calls, while plain json returns one object at the end.</explanation>
+  </question>
+  <question id="prog_ai_coding_181" level="5">
+    <prompt lang="en">How does Claude decide to delegate a task to one of your custom subagents?</prompt>
+    <answer correct="false">At random, every single time</answer>
+    <answer correct="false">By the file name of the agent</answer>
+    <answer correct="true">By the subagent's description</answer>
+    <answer correct="false">By the order the agents were created</answer>
+    <explanation lang="en">Claude reads each subagent's description to pick one, so a short, clear description matters. Descriptions also use context.</explanation>
+  </question>
+  <question id="prog_ai_coding_182" level="5">
+    <prompt lang="en">Claude Code starts in foo/bar/ and loads foo/CLAUDE.md and foo/bar/CLAUDE.md. Which comes last?</prompt>
+    <answer correct="false">foo/CLAUDE.md</answer>
+    <answer correct="true">foo/bar/CLAUDE.md</answer>
+    <answer correct="false">The shorter of the two files</answer>
+    <answer correct="false">Only one of them really loads</answer>
+    <explanation lang="en">Files are concatenated from the root down, so instructions closer to where you launched Claude are read last.</explanation>
+  </question>
+  <question id="prog_ai_coding_183" level="5">
+    <prompt lang="en">In Codex, when is a project's .codex/config.toml loaded?</prompt>
+    <answer correct="false">Always, in every folder</answer>
+    <answer correct="true">Only for trusted projects</answer>
+    <answer correct="false">Only when working in Codex Cloud</answer>
+    <answer correct="false">Never; Codex reads only ~/.codex</answer>
+    <explanation lang="en">For security, project config files are read only when the project is trusted, since they can change how Codex runs.</explanation>
+  </question>
+  <question id="prog_ai_coding_184" level="5">
+    <prompt lang="en">In the Codex CLI's default workspace-write sandbox, can commands reach the network?</prompt>
+    <answer correct="true">No, not unless you enable it</answer>
+    <answer correct="false">Yes, always and with no limits</answer>
+    <answer correct="false">Only the npm servers</answer>
+    <answer correct="false">Only on Linux machines</answer>
+    <explanation lang="en">Workspace-write keeps network access off by default. You turn it on in config, ideally with a domain policy.</explanation>
+  </question>
+  <question id="prog_ai_coding_185" level="5">
+    <prompt lang="en">In a RAG system, why must queries use the same embedding model as the indexed documents?</prompt>
+    <answer correct="true">Vectors from other models don't compare</answer>
+    <answer correct="false">It is cheaper to pay just one vendor</answer>
+    <answer correct="false">Other models refuse to handle code</answer>
+    <answer correct="false">Otherwise the whole index is deleted</answer>
+    <explanation lang="en">Each model maps text into its own vector space. Vectors from different models cannot be compared in a meaningful way.</explanation>
+  </question>
+  <question id="prog_ai_coding_186" level="5">
+    <prompt lang="en">A RAG code assistant keeps citing a function deleted last week. What is the likely cause?</prompt>
+    <answer correct="false">The model's temperature is too low</answer>
+    <answer correct="false">The model itself is too big for it</answer>
+    <answer correct="true">The index was not refreshed</answer>
+    <answer correct="false">The prompt is too short</answer>
+    <explanation lang="en">Retrieval returns what was indexed. If the index is not refreshed after code changes, answers rely on old code.</explanation>
+  </question>
+  <question id="prog_ai_coding_187" level="5">
+    <prompt lang="en">In RAG, what is the main downside of very large chunks?</prompt>
+    <answer correct="true">Less precise hits, more tokens each</answer>
+    <answer correct="false">Embeddings cannot be computed at all</answer>
+    <answer correct="false">Retrieval becomes fully random</answer>
+    <answer correct="false">Large chunks are unable to hold code</answer>
+    <explanation lang="en">Big chunks mix many topics, so similarity is diluted and each hit fills more context. Tiny chunks lose meaning.</explanation>
+  </question>
+  <question id="prog_ai_coding_188" level="5">
+    <prompt lang="en">In a RAG pipeline, what does a reranker do after the first vector search?</prompt>
+    <answer correct="true">Re-scores the top hits more precisely</answer>
+    <answer correct="false">Deletes duplicate files from the index</answer>
+    <answer correct="false">Retrains the embedding model</answer>
+    <answer correct="false">Translates the query to another language</answer>
+    <explanation lang="en">Vector search is fast but rough. A reranker scores the top candidates against the query more carefully and reorders them.</explanation>
+  </question>
+  <question id="prog_ai_coding_189" level="5">
+    <prompt lang="en">What is slopsquatting?</prompt>
+    <answer correct="false">Writing code full of typing mistakes</answer>
+    <answer correct="false">Hiding malware inside image files</answer>
+    <answer correct="false">Grabbing old, expired domain names</answer>
+    <answer correct="true">Registering package names AI invents</answer>
+    <explanation lang="en">Attackers publish malicious packages under names that models hallucinate, hoping developers install them without checking.</explanation>
+  </question>
+  <question id="prog_ai_coding_190" level="5">
+    <prompt lang="en">Copilot code referencing shows a suggestion matches GPL code. Why does that matter?</prompt>
+    <answer correct="true">Reusing it may bring GPL duties</answer>
+    <answer correct="false">Code under the GPL never compiles</answer>
+    <answer correct="false">The match means the code is malware</answer>
+    <answer correct="false">GitHub will delete the repo for it</answer>
+    <explanation lang="en">Verbatim GPL code can carry copyleft obligations. Code referencing shows the source and license so you can decide.</explanation>
+  </question>
+  <question id="prog_ai_coding_191" level="5">
+    <prompt lang="en">In Claude Code, which setting changes the Co-Authored-By line added to commits?</prompt>
+    <answer correct="false">coAuthorMode</answer>
+    <answer correct="false">gitSignature</answer>
+    <answer correct="false">commitFooter</answer>
+    <answer correct="true">attribution</answer>
+    <explanation lang="en">Claude Code adds attribution lines to commits and pull requests. The attribution setting changes or removes them.</explanation>
+  </question>
+  <question id="prog_ai_coding_192" level="5">
+    <prompt lang="en">In Claude Code, what happens to the stdout of a PreCompact hook?</prompt>
+    <answer correct="false">It is shown only in the terminal</answer>
+    <answer correct="false">It is discarded and never used</answer>
+    <answer correct="false">It is saved as a new CLAUDE.md file</answer>
+    <answer correct="true">It guides the compaction summary</answer>
+    <explanation lang="en">PreCompact runs before compaction, and its stdout becomes instructions for what the summary should keep.</explanation>
+  </question>
+  <question id="prog_ai_coding_193" level="5">
+    <prompt lang="en">In Claude Code, how can a SessionStart hook give Claude extra context?</prompt>
+    <answer correct="false">By editing the model's weights</answer>
+    <answer correct="true">By printing plain text to stdout</answer>
+    <answer correct="false">By exiting with code 2</answer>
+    <answer correct="false">By renaming the CLAUDE.md file</answer>
+    <explanation lang="en">For SessionStart and UserPromptSubmit, plain-text stdout is added as context that Claude can see and act on.</explanation>
+  </question>
+  <question id="prog_ai_coding_194" level="5">
+    <prompt lang="en">In Claude Code, a background subagent edited files Claude never touched. Will /rewind restore them?</prompt>
+    <answer correct="false">Yes, always and in every case</answer>
+    <answer correct="false">Yes, but only plain text files</answer>
+    <answer correct="true">No; revert them with git</answer>
+    <answer correct="false">Only if the subagent used Bash</answer>
+    <explanation lang="en">Subagent edits usually are not in your session's checkpoints. Files only a subagent changed stay as they are, so use git.</explanation>
+  </question>
+  <question id="prog_ai_coding_195" level="5">
+    <prompt lang="en">In Claude Code, why write Bash(git log *) rather than Bash(git *) to allow viewing logs?</prompt>
+    <answer correct="true">git * would also allow push and reset</answer>
+    <answer correct="false">git log * is faster to match</answer>
+    <answer correct="false">A * is not allowed right after git</answer>
+    <answer correct="false">Every Bash rule must have two words</answer>
+    <explanation lang="en">The words before the first * are what limit the rule. Put the * after the subcommand, so only git log commands are allowed.</explanation>
+  </question>
+  <question id="prog_ai_coding_196" level="5">
+    <prompt lang="en">In Claude Code, can your own settings override a key set in managed settings?</prompt>
+    <answer correct="true">No, managed settings rank highest</answer>
+    <answer correct="false">Yes, user settings always win</answer>
+    <answer correct="false">Yes, with the right line in CLAUDE.md</answer>
+    <answer correct="false">Only while working in plan mode</answer>
+    <explanation lang="en">Managed settings, deployed by an organization, sit at the top of the precedence order. A few security keys keep the stricter value.</explanation>
+  </question>
+  <question id="prog_ai_coding_197" level="5">
+    <prompt lang="en">In MCP, what is a resource template?</prompt>
+    <answer correct="false">A prompt with blanks for the user</answer>
+    <answer correct="true">A parameterized URI like files://{path}</answer>
+    <answer correct="false">A JSON Schema for a tool's inputs</answer>
+    <answer correct="false">A starter repo for building new servers</answer>
+    <explanation lang="en">Resource templates expose families of resources through URIs with parameters, such as travel://activities/{city}.</explanation>
+  </question>
+  <question id="prog_ai_coding_198" level="5">
+    <prompt lang="en">In MCP, how does a client learn that a server's list of tools has changed?</prompt>
+    <answer correct="false">It must reconnect every minute</answer>
+    <answer correct="false">The model guesses it from errors</answer>
+    <answer correct="false">The user edits a config file by hand</answer>
+    <answer correct="true">The server sends a notification</answer>
+    <explanation lang="en">Servers can send notifications, such as a tool list update, so connected clients fetch the list again.</explanation>
+  </question>
+  <question id="prog_ai_coding_199" level="5">
+    <prompt lang="en">How does MCP's Streamable HTTP transport send client messages and stream replies?</prompt>
+    <answer correct="false">Over WebSockets only</answer>
+    <answer correct="false">Using UDP packets</answer>
+    <answer correct="true">HTTP POST, with optional SSE</answer>
+    <answer correct="false">Only GET requests with long-polling</answer>
+    <explanation lang="en">Clients POST JSON-RPC messages, and servers may stream with Server-Sent Events. Normal HTTP auth such as bearer tokens works.</explanation>
+  </question>
+  <question id="prog_ai_coding_200" level="5">
+    <prompt lang="en">You test an AI feature in CI. Since outputs vary, what is the sturdiest assertion?</prompt>
+    <answer correct="true">Check properties, like valid JSON fields</answer>
+    <answer correct="false">Compare exactly to one saved answer</answer>
+    <answer correct="false">Retry until the text matches exactly</answer>
+    <answer correct="false">Set temperature 0, expect identical text</answer>
+    <explanation lang="en">Even at temperature 0 outputs can differ. Assert structure and behavior, such as a schema and test results, not exact wording.</explanation>
+  </question>
+</question-bank>

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_css_001" level="1">
+    <prompt lang="en">What does CSS stand for?</prompt>
+    <answer correct="true">Cascading Style Sheets</answer>
+    <answer correct="false">Computer Style Sheets</answer>
+    <answer correct="false">Creative Style System</answer>
+    <answer correct="false">Colorful Sheet Styles</answer>
+    <explanation lang="en">CSS means Cascading Style Sheets: rules that set how HTML looks, combined by a process called the cascade.</explanation>
+  </question>
+  <question id="prog_css_002" level="1">
+    <prompt lang="en">In p { color: red; }, what is color?</prompt>
+    <answer correct="false">The selector</answer>
+    <answer correct="true">The property</answer>
+    <answer correct="false">The value</answer>
+    <answer correct="false">The element</answer>
+    <explanation lang="en">A declaration is property: value. Here color is the property and red is the value given to it.</explanation>
+  </question>
+  <question id="prog_css_003" level="1">
+    <prompt lang="en">In h1 { font-size: 32px; }, which part chooses the elements to style?</prompt>
+    <answer correct="false">font-size</answer>
+    <answer correct="false">32px</answer>
+    <answer correct="false">{ }</answer>
+    <answer correct="true">h1</answer>
+    <explanation lang="en">The selector comes before the braces. h1 selects every &lt;h1&gt; element on the page.</explanation>
+  </question>
+  <question id="prog_css_004" level="1">
+    <prompt lang="en">Which character ends each declaration inside a CSS rule?</prompt>
+    <answer correct="false">,</answer>
+    <answer correct="true">;</answer>
+    <answer correct="false">.</answer>
+    <answer correct="false">|</answer>
+    <explanation lang="en">Each property: value pair ends with a semicolon. It may be left off after the last one, but keeping it is safer.</explanation>
+  </question>
+  <question id="prog_css_005" level="1">
+    <prompt lang="en">Which HTML element loads an external stylesheet file?</prompt>
+    <answer correct="false">&lt;script src="style.css"&gt;</answer>
+    <answer correct="false">&lt;style src="style.css"&gt;</answer>
+    <answer correct="true">&lt;link rel="stylesheet" href="style.css"&gt;</answer>
+    <answer correct="false">&lt;css href="style.css"&gt;</answer>
+    <explanation lang="en">&lt;link rel="stylesheet"&gt; in the &lt;head&gt; loads a CSS file. The &lt;style&gt; element holds CSS written inside the page itself.</explanation>
+  </question>
+  <question id="prog_css_006" level="1">
+    <prompt lang="en">Which HTML attribute adds CSS directly to one element?</prompt>
+    <answer correct="false">class</answer>
+    <answer correct="false">css</answer>
+    <answer correct="true">style</answer>
+    <answer correct="false">design</answer>
+    <explanation lang="en">style="color: red" applies declarations to that element only. It is handy for tests but hard to maintain.</explanation>
+  </question>
+  <question id="prog_css_007" level="1">
+    <prompt lang="en">Which selector matches elements with class="card"?</prompt>
+    <answer correct="false">#card</answer>
+    <answer correct="false">card</answer>
+    <answer correct="true">.card</answer>
+    <answer correct="false">*card</answer>
+    <explanation lang="en">A dot starts a class selector. #card matches an id, and card alone matches a &lt;card&gt; element.</explanation>
+  </question>
+  <question id="prog_css_008" level="1">
+    <prompt lang="en">Which selector matches the element with id="main"?</prompt>
+    <answer correct="false">.main</answer>
+    <answer correct="true">#main</answer>
+    <answer correct="false">main</answer>
+    <answer correct="false">@main</answer>
+    <explanation lang="en">A hash sign starts an id selector. An id should be unique on the page, so #main targets one element.</explanation>
+  </question>
+  <question id="prog_css_009" level="1">
+    <prompt lang="en">How is a comment written in CSS?</prompt>
+    <answer correct="true">/* note */</answer>
+    <answer correct="false">// note</answer>
+    <answer correct="false">&lt;!-- note --&gt;</answer>
+    <answer correct="false"># note</answer>
+    <explanation lang="en">CSS has only /* */ comments, which can span lines. // is not a comment in plain CSS and can break the next rule.</explanation>
+  </question>
+  <question id="prog_css_010" level="1">
+    <prompt lang="en">Which property changes the color of text?</prompt>
+    <answer correct="false">font-color</answer>
+    <answer correct="false">text-color</answer>
+    <answer correct="true">color</answer>
+    <answer correct="false">foreground</answer>
+    <explanation lang="en">color sets the text color. There is no font-color or text-color property in CSS.</explanation>
+  </question>
+  <question id="prog_css_011" level="1">
+    <prompt lang="en">Which property sets an element's background color?</prompt>
+    <answer correct="false">bgcolor</answer>
+    <answer correct="false">color-background</answer>
+    <answer correct="true">background-color</answer>
+    <answer correct="false">fill</answer>
+    <explanation lang="en">background-color paints the element's background. bgcolor is an old HTML attribute, not a CSS property.</explanation>
+  </question>
+  <question id="prog_css_012" level="1">
+    <prompt lang="en">Which property makes text bold?</prompt>
+    <answer correct="false">text-weight</answer>
+    <answer correct="false">font-style</answer>
+    <answer correct="false">text-bold</answer>
+    <answer correct="true">font-weight</answer>
+    <explanation lang="en">font-weight: bold (or 700) makes text bold. font-style handles italic.</explanation>
+  </question>
+  <question id="prog_css_013" level="1">
+    <prompt lang="en">Which declaration centers the text inside a block?</prompt>
+    <answer correct="false">align: center;</answer>
+    <answer correct="false">text-position: middle;</answer>
+    <answer correct="true">text-align: center;</answer>
+    <answer correct="false">font-align: center;</answer>
+    <explanation lang="en">text-align sets how inline content such as text lines up inside its block: left, right, center or justify.</explanation>
+  </question>
+  <question id="prog_css_014" level="1">
+    <prompt lang="en">Which property adds space between an element's content and its border?</prompt>
+    <answer correct="false">margin</answer>
+    <answer correct="true">padding</answer>
+    <answer correct="false">gap</answer>
+    <answer correct="false">spacing</answer>
+    <explanation lang="en">padding is inner space, inside the border. margin is outer space, outside the border.</explanation>
+  </question>
+  <question id="prog_css_015" level="1">
+    <prompt lang="en">Which property rounds the corners of a box?</prompt>
+    <answer correct="false">corner-radius</answer>
+    <answer correct="true">border-radius</answer>
+    <answer correct="false">border-round</answer>
+    <answer correct="false">radius</answer>
+    <explanation lang="en">border-radius: 8px rounds every corner. A large value such as 50% on a square makes a circle.</explanation>
+  </question>
+  <question id="prog_css_016" level="1">
+    <prompt lang="en">In border: 2px solid black, what does solid set?</prompt>
+    <answer correct="false">The width</answer>
+    <answer correct="false">The color</answer>
+    <answer correct="true">The line style</answer>
+    <answer correct="false">The corner shape</answer>
+    <explanation lang="en">The border shorthand takes a width, a style and a color. solid is the style; others include dashed, dotted and double.</explanation>
+  </question>
+  <question id="prog_css_017" level="1">
+    <prompt lang="en">Which selector matches every element on the page?</prompt>
+    <answer correct="true">*</answer>
+    <answer correct="false">all</answer>
+    <answer correct="false">%</answer>
+    <answer correct="false">body</answer>
+    <explanation lang="en">* is the universal selector. It matches any element and adds nothing to specificity.</explanation>
+  </question>
+  <question id="prog_css_018" level="1">
+    <prompt lang="en">What does h1, h2 { color: navy; } do?</prompt>
+    <answer correct="true">Makes both h1 and h2 navy</answer>
+    <answer correct="false">Styles an h2 inside an h1</answer>
+    <answer correct="false">Styles h1 and cancels h2</answer>
+    <answer correct="false">Error: one selector per rule</answer>
+    <explanation lang="en">A comma makes a selector list. The declarations apply to every element that matches any of the selectors.</explanation>
+  </question>
+  <question id="prog_css_019" level="1">
+    <prompt lang="en">What does the selector div p match?</prompt>
+    <answer correct="true">Any p inside a div, at any depth</answer>
+    <answer correct="false">Only a p that is a div's direct child</answer>
+    <answer correct="false">Every div and every p</answer>
+    <answer correct="false">A p right after a div</answer>
+    <explanation lang="en">A space is the descendant combinator. div &gt; p would match only direct children.</explanation>
+  </question>
+  <question id="prog_css_020" level="1">
+    <prompt lang="en">What does a:hover style?</prompt>
+    <answer correct="false">Every link that was clicked</answer>
+    <answer correct="false">Links that open in a new tab</answer>
+    <answer correct="false">Links that have an href</answer>
+    <answer correct="true">A link while the pointer is over it</answer>
+    <explanation lang="en">:hover is a pseudo-class that applies while the pointer, such as a mouse cursor, is over the element.</explanation>
+  </question>
+  <question id="prog_css_021" level="1">
+    <prompt lang="en">What does display: none do?</prompt>
+    <answer correct="true">Hides the element and frees its space</answer>
+    <answer correct="false">Makes it transparent but keeps its space</answer>
+    <answer correct="false">Moves it off the screen</answer>
+    <answer correct="false">Deletes it from the HTML</answer>
+    <explanation lang="en">With display: none the element is not rendered and takes no space, but it still exists in the DOM.</explanation>
+  </question>
+  <question id="prog_css_022" level="1">
+    <prompt lang="en">Which element is inline by default?</prompt>
+    <answer correct="false">&lt;div&gt;</answer>
+    <answer correct="false">&lt;p&gt;</answer>
+    <answer correct="false">&lt;section&gt;</answer>
+    <answer correct="true">&lt;span&gt;</answer>
+    <explanation lang="en">&lt;span&gt; flows inside a line of text. &lt;div&gt;, &lt;p&gt; and &lt;section&gt; are block elements that start on a new line.</explanation>
+  </question>
+  <question id="prog_css_023" level="1">
+    <prompt lang="en">What color is #ff0000?</prompt>
+    <answer correct="false">Green</answer>
+    <answer correct="false">Blue</answer>
+    <answer correct="false">Black</answer>
+    <answer correct="true">Red</answer>
+    <explanation lang="en">Hex colors are #RRGGBB. ff is full red, and 00 means no green and no blue.</explanation>
+  </question>
+  <question id="prog_css_024" level="1">
+    <prompt lang="en">Which property sets the size of text?</prompt>
+    <answer correct="false">text-size</answer>
+    <answer correct="true">font-size</answer>
+    <answer correct="false">font-scale</answer>
+    <answer correct="false">size</answer>
+    <explanation lang="en">font-size sets the text size, for example 16px or 1.25rem.</explanation>
+  </question>
+  <question id="prog_css_025" level="1">
+    <prompt lang="en">Two rules with the same selector set different colors. Which one wins?</prompt>
+    <answer correct="false">The first one in the file</answer>
+    <answer correct="false">The darker color</answer>
+    <answer correct="false">Neither: the browser default</answer>
+    <answer correct="true">The one that comes later</answer>
+    <explanation lang="en">When importance and specificity are equal, the declaration that appears last in the CSS wins.</explanation>
+  </question>
+  <question id="prog_css_026" level="1">
+    <prompt lang="en">Which HTML element holds CSS written inside the page itself?</prompt>
+    <answer correct="false">&lt;css&gt;</answer>
+    <answer correct="true">&lt;style&gt;</answer>
+    <answer correct="false">&lt;script&gt;</answer>
+    <answer correct="false">&lt;design&gt;</answer>
+    <explanation lang="en">A &lt;style&gt; element, usually in the &lt;head&gt;, holds rules for that page only. CSS shared by many pages is better in a linked file.</explanation>
+  </question>
+  <question id="prog_css_027" level="1">
+    <prompt lang="en">What color is rgb(0, 0, 255)?</prompt>
+    <answer correct="true">Blue</answer>
+    <answer correct="false">Red</answer>
+    <answer correct="false">Green</answer>
+    <answer correct="false">White</answer>
+    <explanation lang="en">rgb() takes red, green and blue from 0 to 255. Only blue is at full strength here.</explanation>
+  </question>
+  <question id="prog_css_028" level="1">
+    <prompt lang="en">Which declaration removes the underline from links?</prompt>
+    <answer correct="false">underline: none;</answer>
+    <answer correct="false">text-style: plain;</answer>
+    <answer correct="false">font-decoration: none;</answer>
+    <answer correct="true">text-decoration: none;</answer>
+    <explanation lang="en">Browsers underline links with text-decoration. Setting it to none removes the line.</explanation>
+  </question>
+  <question id="prog_css_029" level="1">
+    <prompt lang="en">Which property adds a shadow around a box?</prompt>
+    <answer correct="false">text-shadow</answer>
+    <answer correct="false">shadow</answer>
+    <answer correct="false">border-shadow</answer>
+    <answer correct="true">box-shadow</answer>
+    <explanation lang="en">box-shadow draws shadows around the element's box. text-shadow adds shadows to the letters only.</explanation>
+  </question>
+  <question id="prog_css_030" level="1">
+    <prompt lang="en">Which property sets the spacing between lines of text?</prompt>
+    <answer correct="true">line-height</answer>
+    <answer correct="false">line-gap</answer>
+    <answer correct="false">text-spacing</answer>
+    <answer correct="false">letter-spacing</answer>
+    <explanation lang="en">line-height sets the height of each line. letter-spacing changes the space between letters instead.</explanation>
+  </question>
+  <question id="prog_css_031" level="1">
+    <prompt lang="en">Which property sets an image as an element's background?</prompt>
+    <answer correct="false">background-src</answer>
+    <answer correct="false">image</answer>
+    <answer correct="true">background-image</answer>
+    <answer correct="false">img-background</answer>
+    <explanation lang="en">background-image: url("bg.png") paints the image behind the content. By default it repeats to fill the box.</explanation>
+  </question>
+  <question id="prog_css_032" level="1">
+    <prompt lang="en">What does opacity: 0.5 do?</prompt>
+    <answer correct="true">Makes the element half transparent</answer>
+    <answer correct="false">Halves the element's size</answer>
+    <answer correct="false">Makes only the text inside it lighter</answer>
+    <answer correct="false">Hides half of the element</answer>
+    <explanation lang="en">opacity goes from 0 (invisible) to 1 (solid). It affects the element and everything inside it.</explanation>
+  </question>
+  <question id="prog_css_033" level="1">
+    <prompt lang="en">Which display value makes an element a flexbox container?</prompt>
+    <answer correct="true">display: flex</answer>
+    <answer correct="false">display: box</answer>
+    <answer correct="false">display: row</answer>
+    <answer correct="false">display: stack</answer>
+    <explanation lang="en">display: flex turns the element into a flex container, and its direct children become flex items.</explanation>
+  </question>
+  <question id="prog_css_034" level="1">
+    <prompt lang="en">In a flex container with default settings, how are the children placed?</prompt>
+    <answer correct="false">Stacked in a column</answer>
+    <answer correct="true">Side by side in a row</answer>
+    <answer correct="false">On top of each other</answer>
+    <answer correct="false">In a grid of equal cells</answer>
+    <explanation lang="en">flex-direction starts as row, so the flex items line up horizontally along the main axis.</explanation>
+  </question>
+  <question id="prog_css_035" level="1">
+    <prompt lang="en">Which property sets the space between items in a flex or grid container?</prompt>
+    <answer correct="false">spacing</answer>
+    <answer correct="true">gap</answer>
+    <answer correct="false">padding</answer>
+    <answer correct="false">item-margin</answer>
+    <explanation lang="en">gap adds space between the items only, not around the outside edges. It works in both flexbox and grid.</explanation>
+  </question>
+  <question id="prog_css_036" level="1">
+    <prompt lang="en">What does max-width: 600px do?</prompt>
+    <answer correct="false">Sets the width to exactly 600px</answer>
+    <answer correct="false">Makes it at least 600px wide</answer>
+    <answer correct="false">Applies only on screens 600px wide or less</answer>
+    <answer correct="true">Stops the element growing past 600px</answer>
+    <explanation lang="en">max-width caps the width. The element can still be narrower, which makes it handy for flexible layouts.</explanation>
+  </question>
+  <question id="prog_css_037" level="1">
+    <prompt lang="en">Two positioned elements overlap. Which property decides which one is in front?</prompt>
+    <answer correct="false">order</answer>
+    <answer correct="false">stack-order</answer>
+    <answer correct="true">z-index</answer>
+    <answer correct="false">layer</answer>
+    <explanation lang="en">z-index sets the front-to-back order of positioned boxes. A higher value is drawn in front of a lower one.</explanation>
+  </question>
+  <question id="prog_css_038" level="1">
+    <prompt lang="en">In font-family: Arial, sans-serif, what is sans-serif for?</prompt>
+    <answer correct="false">It makes the text italic</answer>
+    <answer correct="false">It removes Arial's serifs</answer>
+    <answer correct="false">It is required after every font</answer>
+    <answer correct="true">It is a fallback if Arial is missing</answer>
+    <explanation lang="en">The browser uses the first font in the list that it has. A generic family like sans-serif at the end is always available.</explanation>
+  </question>
+  <question id="prog_css_039" level="1">
+    <prompt lang="en">What does overflow: hidden do to content that does not fit?</prompt>
+    <answer correct="true">Clips it at the box edge</answer>
+    <answer correct="false">Shrinks it to fit</answer>
+    <answer correct="false">Adds scrollbars</answer>
+    <answer correct="false">Makes the box wider</answer>
+    <explanation lang="en">Content past the padding box is cut off and not shown. overflow: auto would add scrollbars instead.</explanation>
+  </question>
+  <question id="prog_css_040" level="1">
+    <prompt lang="en">Why does an &lt;h1&gt; look big and bold even with no CSS at all?</prompt>
+    <answer correct="false">HTML itself fixes the size</answer>
+    <answer correct="true">The browser's default stylesheet</answer>
+    <answer correct="false">The font file itself enlarges headings</answer>
+    <answer correct="false">The operating system sets it</answer>
+    <explanation lang="en">Every browser has a user agent stylesheet with default styles, and the site's own CSS overrides it.</explanation>
+  </question>
+  <question id="prog_css_041" level="2">
+    <prompt lang="en">Which selector has higher specificity: .btn or button?</prompt>
+    <answer correct="false">button, because it is a real tag</answer>
+    <answer correct="false">They are equal</answer>
+    <answer correct="false">Whichever comes later</answer>
+    <answer correct="true">.btn, because classes beat types</answer>
+    <explanation lang="en">A class counts more than a type selector, so .btn wins even if the button rule comes later.</explanation>
+  </question>
+  <question id="prog_css_042" level="2">
+    <prompt lang="en">#nav a { color: red } and .menu a { color: blue } match the same link. What color is it?</prompt>
+    <answer correct="true">Red</answer>
+    <answer correct="false">Blue</answer>
+    <answer correct="false">Purple</answer>
+    <answer correct="false">The default link color</answer>
+    <explanation lang="en">An id outweighs any number of classes, so #nav a wins regardless of order.</explanation>
+  </question>
+  <question id="prog_css_043" level="2">
+    <prompt lang="en">What does ul &gt; li select?</prompt>
+    <answer correct="false">Every li anywhere inside a ul</answer>
+    <answer correct="false">The first li of each ul</answer>
+    <answer correct="true">An li that is a direct child of a ul</answer>
+    <answer correct="false">A ul that contains an li</answer>
+    <explanation lang="en">&gt; is the child combinator. An li inside an ol nested in the ul would not match.</explanation>
+  </question>
+  <question id="prog_css_044" level="2">
+    <prompt lang="en">What does h2 + p select?</prompt>
+    <answer correct="false">Every p after an h2</answer>
+    <answer correct="true">The p that comes right after an h2</answer>
+    <answer correct="false">Both h2 and p</answer>
+    <answer correct="false">A p inside an h2</answer>
+    <explanation lang="en">+ is the next-sibling combinator: the p must be the very next sibling of the h2, under the same parent.</explanation>
+  </question>
+  <question id="prog_css_045" level="2">
+    <prompt lang="en">Which selector matches links whose href ends in .pdf, and no others?</prompt>
+    <answer correct="false">a[href^=".pdf"]</answer>
+    <answer correct="false">a[href*=".pdf"]</answer>
+    <answer correct="true">a[href$=".pdf"]</answer>
+    <answer correct="false">a[href~=".pdf"]</answer>
+    <explanation lang="en">$= means ends with, ^= starts with and *= contains anywhere, so *= would also match "a.pdf.html".</explanation>
+  </question>
+  <question id="prog_css_046" level="2">
+    <prompt lang="en">Which of these properties do children inherit by default?</prompt>
+    <answer correct="false">border</answer>
+    <answer correct="true">color</answer>
+    <answer correct="false">padding</answer>
+    <answer correct="false">margin</answer>
+    <explanation lang="en">Text properties such as color and font-family are inherited. Box properties such as border, padding and margin are not.</explanation>
+  </question>
+  <question id="prog_css_047" level="2">
+    <prompt lang="en">Default box-sizing, width: 200px, padding: 10px, border: 1px. How wide is the box drawn?</prompt>
+    <answer correct="false">200px</answer>
+    <answer correct="false">210px</answer>
+    <answer correct="true">222px</answer>
+    <answer correct="false">220px</answer>
+    <explanation lang="en">content-box adds padding and border on both sides to the width: 200 + 2×10 + 2×1 = 222px.</explanation>
+  </question>
+  <question id="prog_css_048" level="2">
+    <prompt lang="en">What does box-sizing: border-box change?</prompt>
+    <answer correct="false">Borders stop taking up space</answer>
+    <answer correct="false">Margins become part of the width</answer>
+    <answer correct="false">The border is drawn over the content</answer>
+    <answer correct="true">width includes padding and border</answer>
+    <explanation lang="en">With border-box, width and height set the border box, so padding and border shrink the content area instead of growing the box.</explanation>
+  </question>
+  <question id="prog_css_049" level="2">
+    <prompt lang="en">With margin: 10px 20px, which sides get 20px?</prompt>
+    <answer correct="false">Top and bottom</answer>
+    <answer correct="false">Top and left</answer>
+    <answer correct="false">Only the right</answer>
+    <answer correct="true">Left and right</answer>
+    <explanation lang="en">With two values, the first is for top and bottom, and the second is for left and right.</explanation>
+  </question>
+  <question id="prog_css_050" level="2">
+    <prompt lang="en">What does margin: 0 auto do to a block with width: 600px?</prompt>
+    <answer correct="false">Removes all margins</answer>
+    <answer correct="false">Aligns it to the left</answer>
+    <answer correct="true">Centers it horizontally</answer>
+    <answer correct="false">Centers it vertically</answer>
+    <explanation lang="en">Auto left and right margins split the free space equally, which centers a block that has a set width.</explanation>
+  </question>
+  <question id="prog_css_051" level="2">
+    <prompt lang="en">In margin: 1px 2px 3px 4px, which value is the left margin?</prompt>
+    <answer correct="false">2px</answer>
+    <answer correct="true">4px</answer>
+    <answer correct="false">1px</answer>
+    <answer correct="false">3px</answer>
+    <explanation lang="en">Four values go clockwise from the top: top, right, bottom, left. So the left margin is 4px.</explanation>
+  </question>
+  <question id="prog_css_052" level="2">
+    <prompt lang="en">What can an inline-block element do that an inline element cannot?</prompt>
+    <answer correct="true">Take a width and height</answer>
+    <answer correct="false">Start on its own new line</answer>
+    <answer correct="false">Contain text</answer>
+    <answer correct="false">Be hidden with display: none</answer>
+    <explanation lang="en">inline-block sits in the line like text but respects width, height and vertical margins. Plain inline ignores width and height.</explanation>
+  </question>
+  <question id="prog_css_053" level="2">
+    <prompt lang="en">What does position: relative; top: 20px; do?</prompt>
+    <answer correct="false">Moves it 20px up and closes the gap</answer>
+    <answer correct="false">Pins it 20px from the window top</answer>
+    <answer correct="false">Adds 20px of top margin</answer>
+    <answer correct="true">Shifts it 20px down; its old space stays</answer>
+    <explanation lang="en">A relatively positioned box moves from its normal spot, but the layout still keeps the space where it was.</explanation>
+  </question>
+  <question id="prog_css_054" level="2">
+    <prompt lang="en">An element with position: absolute is placed relative to what?</prompt>
+    <answer correct="false">Always the &lt;body&gt;</answer>
+    <answer correct="false">Its previous sibling</answer>
+    <answer correct="true">Its nearest positioned ancestor</answer>
+    <answer correct="false">The page's current scroll position</answer>
+    <explanation lang="en">It uses the closest ancestor whose position is not static. If there is none, it uses the initial containing block.</explanation>
+  </question>
+  <question id="prog_css_055" level="2">
+    <prompt lang="en">Which position value keeps an element in the same spot on screen as the page scrolls?</prompt>
+    <answer correct="false">absolute</answer>
+    <answer correct="false">relative</answer>
+    <answer correct="true">fixed</answer>
+    <answer correct="false">static</answer>
+    <explanation lang="en">fixed positions the element relative to the viewport, so it stays put when the page scrolls.</explanation>
+  </question>
+  <question id="prog_css_056" level="2">
+    <prompt lang="en">What does position: sticky; top: 0 do to a header?</prompt>
+    <answer correct="false">Pins it to the top from the start</answer>
+    <answer correct="false">Takes it out of the page flow</answer>
+    <answer correct="true">Scrolls normally, then sticks at the top</answer>
+    <answer correct="false">Pins it to the bottom</answer>
+    <explanation lang="en">A sticky element acts like relative until scrolling would push it past top: 0. Then it sticks, within its parent.</explanation>
+  </question>
+  <question id="prog_css_057" level="2">
+    <prompt lang="en">Which flexbox property aligns items along the main axis?</prompt>
+    <answer correct="false">align-items</answer>
+    <answer correct="true">justify-content</answer>
+    <answer correct="false">align-content</answer>
+    <answer correct="false">flex-wrap</answer>
+    <explanation lang="en">justify-content spreads items along the main axis (horizontal in a row). align-items works on the cross axis.</explanation>
+  </question>
+  <question id="prog_css_058" level="2">
+    <prompt lang="en">In a flex row, which declaration centers the items vertically?</prompt>
+    <answer correct="true">align-items: center</answer>
+    <answer correct="false">justify-content: center</answer>
+    <answer correct="false">vertical-align: middle</answer>
+    <answer correct="false">text-align: center</answer>
+    <explanation lang="en">In a row, the cross axis is vertical, and align-items aligns the items along it.</explanation>
+  </question>
+  <question id="prog_css_059" level="2">
+    <prompt lang="en">What does flex-direction: column do?</prompt>
+    <answer correct="true">Stacks the items top to bottom</answer>
+    <answer correct="false">Splits the container into columns</answer>
+    <answer correct="false">Makes the items equal width</answer>
+    <answer correct="false">Reverses the item order</answer>
+    <explanation lang="en">The main axis turns vertical, so the items stack. justify-content now works vertically and align-items horizontally.</explanation>
+  </question>
+  <question id="prog_css_060" level="2">
+    <prompt lang="en">What does flex-wrap: wrap allow?</prompt>
+    <answer correct="false">Text to wrap inside the items</answer>
+    <answer correct="false">Items to shrink below their content</answer>
+    <answer correct="true">Items to move onto new lines</answer>
+    <answer correct="false">The container to scroll</answer>
+    <explanation lang="en">By default flex items stay on one line and shrink. With wrap, items that do not fit flow onto another line.</explanation>
+  </question>
+  <question id="prog_css_061" level="2">
+    <prompt lang="en">What does grid-template-columns: 1fr 1fr 1fr create?</prompt>
+    <answer correct="false">Three rows of equal height</answer>
+    <answer correct="false">One column three times as wide</answer>
+    <answer correct="true">Three equal-width columns</answer>
+    <answer correct="false">Three columns of 1px</answer>
+    <explanation lang="en">fr is a share of the free space. Three 1fr tracks split the width into equal parts, and so does repeat(3, 1fr).</explanation>
+  </question>
+  <question id="prog_css_062" level="2">
+    <prompt lang="en">What is 1rem equal to?</prompt>
+    <answer correct="false">The parent's font size</answer>
+    <answer correct="true">The root element's font size</answer>
+    <answer correct="false">1% of the viewport width</answer>
+    <answer correct="false">Always 16px</answer>
+    <explanation lang="en">rem is relative to the font size of the root &lt;html&gt; element. That is 16px by default, but users and pages can change it.</explanation>
+  </question>
+  <question id="prog_css_063" level="2">
+    <prompt lang="en">A parent has font-size: 20px and its child font-size: 1.5em. What is the child's font size?</prompt>
+    <answer correct="false">1.5px</answer>
+    <answer correct="false">24px</answer>
+    <answer correct="true">30px</answer>
+    <answer correct="false">20px</answer>
+    <explanation lang="en">In font-size, em is relative to the parent's font size: 20px × 1.5 = 30px.</explanation>
+  </question>
+  <question id="prog_css_064" level="2">
+    <prompt lang="en">What is 50vh?</prompt>
+    <answer correct="false">50% of the parent's height</answer>
+    <answer correct="false">50% of the whole page height</answer>
+    <answer correct="false">50 pixels high</answer>
+    <answer correct="true">Half the viewport height</answer>
+    <explanation lang="en">1vh is 1% of the viewport's height, so 50vh is half the visible window height, whatever the parent is.</explanation>
+  </question>
+  <question id="prog_css_065" level="2">
+    <prompt lang="en">How is the custom property --main-color used as a value?</prompt>
+    <answer correct="false">$main-color</answer>
+    <answer correct="true">var(--main-color)</answer>
+    <answer correct="false">--main-color()</answer>
+    <answer correct="false">@main-color</answer>
+    <explanation lang="en">Custom properties are read with var(). $ and @ mark variables in tools such as Sass and Less, not in CSS itself.</explanation>
+  </question>
+  <question id="prog_css_066" level="2">
+    <prompt lang="en">What does color: var(--accent, orange) do if --accent is not defined?</prompt>
+    <answer correct="false">Throws an error and stops the CSS</answer>
+    <answer correct="false">Uses an empty color</answer>
+    <answer correct="false">Uses black</answer>
+    <answer correct="true">Uses orange</answer>
+    <explanation lang="en">The part after the first comma is the fallback, used when the custom property has no value.</explanation>
+  </question>
+  <question id="prog_css_067" level="2">
+    <prompt lang="en">What does the :root selector match in an HTML page?</prompt>
+    <answer correct="false">The &lt;body&gt; element</answer>
+    <answer correct="false">The first element in &lt;body&gt;</answer>
+    <answer correct="false">The &lt;head&gt; element</answer>
+    <answer correct="true">The &lt;html&gt; element</answer>
+    <explanation lang="en">:root matches the document's root element, which is &lt;html&gt;. It is the usual place for global custom properties.</explanation>
+  </question>
+  <question id="prog_css_068" level="2">
+    <prompt lang="en">When does @media (max-width: 600px) { ... } apply?</prompt>
+    <answer correct="true">When the viewport is 600px wide or less</answer>
+    <answer correct="false">When the viewport is wider than 600px</answer>
+    <answer correct="false">Only on phones</answer>
+    <answer correct="false">When the element itself is under 600px wide</answer>
+    <explanation lang="en">max-width in a media query means "up to". The rules apply while the viewport is at most 600px wide.</explanation>
+  </question>
+  <question id="prog_css_069" level="2">
+    <prompt lang="en">In mobile-first CSS, which media queries are typically used?</prompt>
+    <answer correct="true">min-width, for larger screens</answer>
+    <answer correct="false">max-width, for smaller screens</answer>
+    <answer correct="false">orientation only</answer>
+    <answer correct="false">print only</answer>
+    <explanation lang="en">Mobile-first writes base styles for small screens, then adds min-width queries that change things as space grows.</explanation>
+  </question>
+  <question id="prog_css_070" level="2">
+    <prompt lang="en">What does transition: background-color 0.3s do?</prompt>
+    <answer correct="false">Animates the color in a loop</answer>
+    <answer correct="true">Animates background-color changes in 0.3s</answer>
+    <answer correct="false">Delays every background-color change by 0.3s</answer>
+    <answer correct="false">Changes the color every 0.3s</answer>
+    <explanation lang="en">A transition smooths the change between two values, such as on :hover, instead of jumping at once.</explanation>
+  </question>
+  <question id="prog_css_071" level="2">
+    <prompt lang="en">What does transform: rotate(45deg) do?</prompt>
+    <answer correct="true">Turns the element 45 degrees clockwise</answer>
+    <answer correct="false">Turns the element 45 degrees counterclockwise</answer>
+    <answer correct="false">Tilts the whole page</answer>
+    <answer correct="false">Rotates only the background</answer>
+    <explanation lang="en">Positive angles turn clockwise in CSS. rotate() goes in transform, along with functions such as translate() and scale().</explanation>
+  </question>
+  <question id="prog_css_072" level="2">
+    <prompt lang="en">What does visibility: hidden do?</prompt>
+    <answer correct="false">Takes it out of the page layout</answer>
+    <answer correct="false">Makes it 50% transparent</answer>
+    <answer correct="false">Hides it only on small screens</answer>
+    <answer correct="true">Hides it but keeps its space</answer>
+    <explanation lang="en">visibility: hidden makes the box invisible, but it still takes up room in the layout, unlike display: none.</explanation>
+  </question>
+  <question id="prog_css_073" level="2">
+    <prompt lang="en">#title { color: red } vs h1 { color: blue !important } on the same h1. What color?</prompt>
+    <answer correct="false">Red, the id is more specific</answer>
+    <answer correct="false">Red, it comes first</answer>
+    <answer correct="false">Purple, a mix of both</answer>
+    <answer correct="true">Blue, !important wins</answer>
+    <explanation lang="en">!important declarations beat normal ones before specificity is even compared.</explanation>
+  </question>
+  <question id="prog_css_074" level="2">
+    <prompt lang="en">An element has style="color: green" and the stylesheet has #box { color: red }. What color?</prompt>
+    <answer correct="false">Red</answer>
+    <answer correct="true">Green</answer>
+    <answer correct="false">Black</answer>
+    <answer correct="false">Whichever loads last</answer>
+    <explanation lang="en">An inline style attribute beats any selector in a stylesheet. Only !important in the stylesheet could override it.</explanation>
+  </question>
+  <question id="prog_css_075" level="2">
+    <prompt lang="en">What does li:first-child select?</prompt>
+    <answer correct="true">An li that is its parent's first child</answer>
+    <answer correct="false">The first child inside each li</answer>
+    <answer correct="false">Only the very first li on the whole page</answer>
+    <answer correct="false">Every li except the first</answer>
+    <explanation lang="en">The pseudo-class describes the li itself: it matches when that li is the first child of its parent.</explanation>
+  </question>
+  <question id="prog_css_076" level="2">
+    <prompt lang="en">What does ::before need in order to show anything?</prompt>
+    <answer correct="false">A display value</answer>
+    <answer correct="true">A content property</answer>
+    <answer correct="false">A position value</answer>
+    <answer correct="false">A parent with ::after</answer>
+    <explanation lang="en">::before creates a box only when content is set, even to an empty string "". It becomes the first child inside the element.</explanation>
+  </question>
+  <question id="prog_css_077" level="2">
+    <prompt lang="en">What color is hsl(120, 100%, 50%)?</prompt>
+    <answer correct="false">Red</answer>
+    <answer correct="false">Blue</answer>
+    <answer correct="false">Gray</answer>
+    <answer correct="true">Green</answer>
+    <explanation lang="en">hsl() takes the hue in degrees: 0 is red, 120 green, 240 blue. Full saturation at 50% lightness gives the pure color.</explanation>
+  </question>
+  <question id="prog_css_078" level="2">
+    <prompt lang="en">What does the last value in rgb(0 0 0 / 50%) mean?</prompt>
+    <answer correct="false">Lightness</answer>
+    <answer correct="false">Saturation</answer>
+    <answer correct="false">The blue channel</answer>
+    <answer correct="true">Opacity (alpha)</answer>
+    <explanation lang="en">In the modern space-separated syntax, the value after the slash is alpha. 50% gives half-transparent black.</explanation>
+  </question>
+  <question id="prog_css_079" level="2">
+    <prompt lang="en">What does overflow: auto do?</prompt>
+    <answer correct="true">Shows scrollbars only if content overflows</answer>
+    <answer correct="false">Always shows scrollbars</answer>
+    <answer correct="false">Hides overflowing content with no scrolling</answer>
+    <answer correct="false">Lets the content spill out</answer>
+    <explanation lang="en">auto adds scrollbars only when the content does not fit. visible lets it spill out, and hidden clips it.</explanation>
+  </question>
+  <question id="prog_css_080" level="2">
+    <prompt lang="en">With no direction given, which way does linear-gradient(red, blue) run?</prompt>
+    <answer correct="true">Top (red) to bottom (blue)</answer>
+    <answer correct="false">Left (red) to right (blue)</answer>
+    <answer correct="false">From the center outward</answer>
+    <answer correct="false">Bottom (red) to top (blue)</answer>
+    <explanation lang="en">The default direction is to bottom, which is 180deg. Write to right or an angle such as 90deg to change it.</explanation>
+  </question>
+  <question id="prog_css_081" level="3">
+    <prompt lang="en">What is the specificity of #main .item p?</prompt>
+    <answer correct="false">(0, 2, 1)</answer>
+    <answer correct="false">(1, 0, 2)</answer>
+    <answer correct="true">(1, 1, 1)</answer>
+    <answer correct="false">(3, 0, 0)</answer>
+    <explanation lang="en">Specificity is counted as (ids, classes/attributes/pseudo-classes, types): here one id, one class and one type.</explanation>
+  </question>
+  <question id="prog_css_082" level="3">
+    <prompt lang="en">What is the specificity of :is(#a, .b) span?</prompt>
+    <answer correct="false">(0, 1, 1)</answer>
+    <answer correct="false">(0, 0, 1)</answer>
+    <answer correct="true">(1, 0, 1)</answer>
+    <answer correct="false">(1, 1, 1)</answer>
+    <explanation lang="en">:is() takes the specificity of its most specific argument, here #a, even when the element matched through .b.</explanation>
+  </question>
+  <question id="prog_css_083" level="3">
+    <prompt lang="en">What is special about the specificity of :where()?</prompt>
+    <answer correct="false">It equals one class</answer>
+    <answer correct="false">It equals its most specific argument</answer>
+    <answer correct="false">It equals one id</answer>
+    <answer correct="true">It is always zero</answer>
+    <explanation lang="en">:where() adds nothing to specificity, which makes it ideal for default styles that are easy to override.</explanation>
+  </question>
+  <question id="prog_css_084" level="3">
+    <prompt lang="en">What does .card:has(img) select?</prompt>
+    <answer correct="false">Images inside a .card</answer>
+    <answer correct="false">The first image after a .card</answer>
+    <answer correct="true">Any .card that contains an img</answer>
+    <answer correct="false">A .card that is inside an img</answer>
+    <explanation lang="en">:has() matches an element based on what is inside it, so it can style a parent by its children.</explanation>
+  </question>
+  <question id="prog_css_085" level="3">
+    <prompt lang="en">What does li:not(.active) select?</prompt>
+    <answer correct="false">Only li elements with the class active</answer>
+    <answer correct="false">Nothing: :not needs a type</answer>
+    <answer correct="false">The element after an active li</answer>
+    <answer correct="true">li elements without the class active</answer>
+    <explanation lang="en">:not() matches elements that do not match its argument. Its specificity is that of the argument, here one class.</explanation>
+  </question>
+  <question id="prog_css_086" level="3">
+    <prompt lang="en">Which rows does tr:nth-child(2n+1) select?</prompt>
+    <answer correct="false">Even rows: 2, 4, 6...</answer>
+    <answer correct="false">Every row after the first</answer>
+    <answer correct="true">Odd rows: 1, 3, 5...</answer>
+    <answer correct="false">Only row 3</answer>
+    <explanation lang="en">n runs 0, 1, 2 and so on, so 2n+1 gives 1, 3, 5. The keyword odd means the same.</explanation>
+  </question>
+  <question id="prog_css_087" level="3">
+    <prompt lang="en">A div holds h2, p, p in that order. What does p:nth-child(1) match there?</prompt>
+    <answer correct="false">The first p</answer>
+    <answer correct="true">Nothing</answer>
+    <answer correct="false">The h2</answer>
+    <answer correct="false">Both p elements</answer>
+    <explanation lang="en">nth-child counts all siblings. Child 1 is the h2, which is not a p, so nothing matches. p:nth-of-type(1) would match.</explanation>
+  </question>
+  <question id="prog_css_088" level="3">
+    <prompt lang="en">Two block siblings: the first has margin-bottom: 20px, the second margin-top: 30px. The gap?</prompt>
+    <answer correct="false">50px</answer>
+    <answer correct="false">20px</answer>
+    <answer correct="false">25px</answer>
+    <answer correct="true">30px</answer>
+    <explanation lang="en">Adjacent vertical margins collapse into one margin the size of the larger one: 30px.</explanation>
+  </question>
+  <question id="prog_css_089" level="3">
+    <prompt lang="en">Inside which container do the children's vertical margins not collapse?</prompt>
+    <answer correct="false">A normal block container</answer>
+    <answer correct="true">A flex container</answer>
+    <answer correct="false">A &lt;body&gt; element</answer>
+    <answer correct="false">A container with a set width</answer>
+    <explanation lang="en">Margin collapsing is a block layout rule. Flex and grid items keep their margins separate.</explanation>
+  </question>
+  <question id="prog_css_090" level="3">
+    <prompt lang="en">A child's margin-top shows above its parent instead of inside it. Which fix stops this?</prompt>
+    <answer correct="true">Give the parent padding-top: 1px</answer>
+    <answer correct="false">Give the child display: block</answer>
+    <answer correct="false">Give the parent margin-top: 0</answer>
+    <answer correct="false">Give the child position: static</answer>
+    <explanation lang="en">Parent and first-child margins collapse only if nothing separates them. Padding, a border or display: flow-root on the parent stops it.</explanation>
+  </question>
+  <question id="prog_css_091" level="3">
+    <prompt lang="en">grid-template-columns: 200px 1fr 2fr in an 800px grid, no gap. How wide is the 2fr column?</prompt>
+    <answer correct="false">533px</answer>
+    <answer correct="false">200px</answer>
+    <answer correct="true">400px</answer>
+    <answer correct="false">300px</answer>
+    <explanation lang="en">Fixed tracks come first: 800 − 200 leaves 600px, split into 3 shares of 200px. 2fr gets 400px.</explanation>
+  </question>
+  <question id="prog_css_092" level="3">
+    <prompt lang="en">What does grid-column: 1 / -1 do?</prompt>
+    <answer correct="false">Places the item in the grid's last column</answer>
+    <answer correct="true">Stretches the item across all columns</answer>
+    <answer correct="false">Hides the item</answer>
+    <answer correct="false">Reverses the column order</answer>
+    <explanation lang="en">Line -1 is the last line of the explicit grid, so the item runs from the first line to the last.</explanation>
+  </question>
+  <question id="prog_css_093" level="3">
+    <prompt lang="en">What does grid-column: span 2 do?</prompt>
+    <answer correct="true">Makes the item cover two columns</answer>
+    <answer correct="false">Moves the item into the second column</answer>
+    <answer correct="false">Adds two empty columns</answer>
+    <answer correct="false">Sets a 2px gap</answer>
+    <explanation lang="en">span sets how many tracks the item covers. Auto-placement decides where it starts.</explanation>
+  </question>
+  <question id="prog_css_094" level="3">
+    <prompt lang="en">What does minmax(200px, 1fr) mean for a grid track?</prompt>
+    <answer correct="false">Exactly 200px</answer>
+    <answer correct="false">At most 200px</answer>
+    <answer correct="false">200px or 1fr at random</answer>
+    <answer correct="true">At least 200px, at most 1fr</answer>
+    <explanation lang="en">minmax(min, max) keeps a track from shrinking below the first value and lets it grow up to the second.</explanation>
+  </question>
+  <question id="prog_css_095" level="3">
+    <prompt lang="en">repeat(auto-fit, minmax(150px, 1fr)) with only 2 items in a wide grid. What happens?</prompt>
+    <answer correct="false">Empty tracks stay at the end of the row</answer>
+    <answer correct="true">The 2 items stretch to fill the row</answer>
+    <answer correct="false">Each item is exactly 150px wide</answer>
+    <answer correct="false">The items stack in one column</answer>
+    <explanation lang="en">auto-fit collapses empty tracks to zero, so the 1fr items stretch. auto-fill would keep the empty tracks and leave a gap.</explanation>
+  </question>
+  <question id="prog_css_096" level="3">
+    <prompt lang="en">grid-template-areas: "head head" "side main". How does an item go into main?</prompt>
+    <answer correct="false">grid-template: main;</answer>
+    <answer correct="true">grid-area: main;</answer>
+    <answer correct="false">area: main;</answer>
+    <answer correct="false">grid-name: main;</answer>
+    <explanation lang="en">Each string is one row of named cells. grid-area: main places the item in the cells named main.</explanation>
+  </question>
+  <question id="prog_css_097" level="3">
+    <prompt lang="en">Where can a custom property defined on .card be used?</prompt>
+    <answer correct="false">Anywhere on the page</answer>
+    <answer correct="false">Only in the .card rule itself</answer>
+    <answer correct="false">Only in elements after .card</answer>
+    <answer correct="true">On .card and its descendants</answer>
+    <explanation lang="en">Custom properties inherit like color. Defined on :root they are global; defined on .card they apply inside the card.</explanation>
+  </question>
+  <question id="prog_css_098" level="3">
+    <prompt lang="en">Why is calc(100% -40px) invalid while calc(100% - 40px) works?</prompt>
+    <answer correct="false">% and px cannot be mixed in one calc</answer>
+    <answer correct="false">calc needs a unit first</answer>
+    <answer correct="true">+ and - need spaces around them</answer>
+    <answer correct="false">calc only works in width</answer>
+    <explanation lang="en">Without the space, -40px reads as a negative number next to 100%, not as subtraction. * and / do not need spaces.</explanation>
+  </question>
+  <question id="prog_css_099" level="3">
+    <prompt lang="en">What does font-size: clamp(1rem, 4vw, 2rem) do?</prompt>
+    <answer correct="true">Scales with the viewport, 1rem to 2rem</answer>
+    <answer correct="false">Always uses 4vw</answer>
+    <answer correct="false">Picks one of the three values at random</answer>
+    <answer correct="false">1rem, then 2rem on hover</answer>
+    <explanation lang="en">clamp(min, preferred, max) uses 4vw but never goes below 1rem or above 2rem.</explanation>
+  </question>
+  <question id="prog_css_100" level="3">
+    <prompt lang="en">What does width: min(100%, 600px) do?</prompt>
+    <answer correct="true">Fills the parent but stops at 600px</answer>
+    <answer correct="false">Is always 600px wide</answer>
+    <answer correct="false">Is at least 600px wide</answer>
+    <answer correct="false">Always picks the larger of the two values</answer>
+    <explanation lang="en">min() uses the smallest value. In a 400px parent it gives 400px; in a 1000px parent it gives 600px.</explanation>
+  </question>
+  <question id="prog_css_101" level="3">
+    <prompt lang="en">What does the ch unit measure?</prompt>
+    <answer correct="false">One character in any font: 8px</answer>
+    <answer correct="false">The height of a capital letter</answer>
+    <answer correct="true">The width of the "0" glyph in the font</answer>
+    <answer correct="false">1% of the line height</answer>
+    <explanation lang="en">1ch is the advance width of the digit 0 in the current font, so max-width: 60ch gives lines of about 60 characters.</explanation>
+  </question>
+  <question id="prog_css_102" level="3">
+    <prompt lang="en">Why use 100dvh instead of 100vh on mobile?</prompt>
+    <answer correct="false">dvh works in older browsers</answer>
+    <answer correct="true">dvh follows the toolbar showing and hiding</answer>
+    <answer correct="false">dvh includes the keyboard height</answer>
+    <answer correct="false">dvh ignores the device pixel ratio</answer>
+    <explanation lang="en">Mobile browser bars grow and shrink. dvh tracks the height visible right now; svh and lvh use the smallest and the largest.</explanation>
+  </question>
+  <question id="prog_css_103" level="3">
+    <prompt lang="en">What does currentColor mean?</prompt>
+    <answer correct="true">The element's own color value</answer>
+    <answer correct="false">The parent's background color</answer>
+    <answer correct="false">The last color written in the file</answer>
+    <answer correct="false">The browser's accent color</answer>
+    <explanation lang="en">currentColor is the element's computed color. An icon with fill: currentColor matches the text around it.</explanation>
+  </question>
+  <question id="prog_css_104" level="3">
+    <prompt lang="en">What is the main advantage of oklch() over hsl()?</prompt>
+    <answer correct="false">It has more color names</answer>
+    <answer correct="true">Equal lightness values look equally light</answer>
+    <answer correct="false">It is shorter to write</answer>
+    <answer correct="false">It works on screens without a color profile</answer>
+    <explanation lang="en">In hsl, yellow and blue at 50% lightness look very different. oklch is built so lightness matches what the eye sees.</explanation>
+  </question>
+  <question id="prog_css_105" level="3">
+    <prompt lang="en">What can a CSS animation do that a transition cannot?</prompt>
+    <answer correct="false">Use a timing function</answer>
+    <answer correct="false">Animate a color</answer>
+    <answer correct="true">Run on its own, through several steps</answer>
+    <answer correct="false">Have a duration</answer>
+    <explanation lang="en">A transition runs only when a value changes. An animation with @keyframes can start by itself, loop and pass through many steps.</explanation>
+  </question>
+  <question id="prog_css_106" level="3">
+    <prompt lang="en">What does animation-fill-mode: forwards do?</prompt>
+    <answer correct="false">Plays the animation forward only</answer>
+    <answer correct="false">Skips to the end at once</answer>
+    <answer correct="false">Repeats the animation forever</answer>
+    <answer correct="true">Keeps the last keyframe's styles at the end</answer>
+    <explanation lang="en">Without it, the element jumps back to its normal styles when the animation ends. forwards keeps the final frame.</explanation>
+  </question>
+  <question id="prog_css_107" level="3">
+    <prompt lang="en">An element gets transform: translateX(50px). What happens to its siblings?</prompt>
+    <answer correct="false">They move 50px too</answer>
+    <answer correct="false">They move aside to make room</answer>
+    <answer correct="true">They stay where they were</answer>
+    <answer correct="false">They are pushed down a line</answer>
+    <explanation lang="en">Transforms change only where the element is painted. The layout, and so every other box, stays as it was.</explanation>
+  </question>
+  <question id="prog_css_108" level="3">
+    <prompt lang="en">Which hidden element can still receive clicks?</prompt>
+    <answer correct="true">One with opacity: 0</answer>
+    <answer correct="false">One with visibility: hidden</answer>
+    <answer correct="false">One with display: none</answer>
+    <answer correct="false">One inside a display: none parent</answer>
+    <explanation lang="en">opacity: 0 only makes it see-through; it still takes space and gets clicks. visibility: hidden and display: none do not.</explanation>
+  </question>
+  <question id="prog_css_109" level="3">
+    <prompt lang="en">With nesting, what does .btn { &amp;:hover { color: red } } mean?</prompt>
+    <answer correct="false">.btn :hover</answer>
+    <answer correct="true">.btn:hover</answer>
+    <answer correct="false">:hover .btn</answer>
+    <answer correct="false">.btn &gt; :hover</answer>
+    <explanation lang="en">&amp; stands for the parent selector, so &amp;:hover is .btn:hover with no space between them.</explanation>
+  </question>
+  <question id="prog_css_110" level="3">
+    <prompt lang="en">In CSS nesting, what does .card { .title { color: red } } select?</prompt>
+    <answer correct="false">.card.title</answer>
+    <answer correct="false">Only .title</answer>
+    <answer correct="true">.title elements inside .card</answer>
+    <answer correct="false">.card next to .title</answer>
+    <explanation lang="en">A nested selector without &amp; is treated as a descendant of the parent, just like &amp; .title.</explanation>
+  </question>
+  <question id="prog_css_111" level="3">
+    <prompt lang="en">On an RTL page, which side does margin-inline-start set?</prompt>
+    <answer correct="false">Left</answer>
+    <answer correct="false">Top</answer>
+    <answer correct="false">Bottom</answer>
+    <answer correct="true">Right</answer>
+    <explanation lang="en">Logical properties follow the writing direction. In right-to-left text, the inline start is the right side.</explanation>
+  </question>
+  <question id="prog_css_112" level="3">
+    <prompt lang="en">In normal horizontal text, what does padding-block: 1rem set?</prompt>
+    <answer correct="false">Left and right padding</answer>
+    <answer correct="true">Top and bottom padding</answer>
+    <answer correct="false">Only the top padding</answer>
+    <answer correct="false">All four sides</answer>
+    <explanation lang="en">The block axis is the direction blocks stack in, vertical in horizontal writing. padding-inline sets the other two sides.</explanation>
+  </question>
+  <question id="prog_css_113" level="3">
+    <prompt lang="en">What does @media (prefers-color-scheme: dark) detect?</prompt>
+    <answer correct="false">A dark room, through the camera</answer>
+    <answer correct="false">A screen set to low brightness</answer>
+    <answer correct="false">That the page has a dark background</answer>
+    <answer correct="true">That the user chose a dark theme</answer>
+    <explanation lang="en">It matches when the system or browser is set to a dark appearance, so the page can switch to dark colors.</explanation>
+  </question>
+  <question id="prog_css_114" level="3">
+    <prompt lang="en">Why use @media (prefers-reduced-motion: reduce)?</prompt>
+    <answer correct="false">To speed up slow devices</answer>
+    <answer correct="true">To tone down motion for those who asked</answer>
+    <answer correct="false">To stop videos from loading</answer>
+    <answer correct="false">To hide all animations from search engines</answer>
+    <explanation lang="en">Motion makes some people dizzy or distracted. When this matches, swap big animations for fades or remove them.</explanation>
+  </question>
+  <question id="prog_css_115" level="3">
+    <prompt lang="en">In BEM, which class name is an element of the block card?</prompt>
+    <answer correct="true">.card__title</answer>
+    <answer correct="false">.card--title</answer>
+    <answer correct="false">.card-title-block</answer>
+    <answer correct="false">.title.card</answer>
+    <explanation lang="en">BEM is written block__element--modifier. Two underscores mark an element, and two hyphens mark a modifier.</explanation>
+  </question>
+  <question id="prog_css_116" level="3">
+    <prompt lang="en">In BEM, how is a primary variant of .button usually applied in HTML?</prompt>
+    <answer correct="false">class="button--primary" alone</answer>
+    <answer correct="true">class="button button--primary"</answer>
+    <answer correct="false">class="button__primary"</answer>
+    <answer correct="false">class="primary(button)"</answer>
+    <explanation lang="en">A modifier only adds changes, so it goes next to the block's base class, which carries the shared styles.</explanation>
+  </question>
+  <question id="prog_css_117" level="3">
+    <prompt lang="en">What must an ancestor have for @container (min-width: 400px) to work?</prompt>
+    <answer correct="true">container-type: inline-size</answer>
+    <answer correct="false">display: container</answer>
+    <answer correct="false">position: relative</answer>
+    <answer correct="false">overflow: hidden</answer>
+    <explanation lang="en">Container queries look for the nearest ancestor set up as a size container with container-type or the container shorthand.</explanation>
+  </question>
+  <question id="prog_css_118" level="3">
+    <prompt lang="en">Why use a container query rather than a media query for a card component?</prompt>
+    <answer correct="true">The card adapts to its space, not the screen</answer>
+    <answer correct="false">Container queries load faster</answer>
+    <answer correct="false">Media queries do not work in grid</answer>
+    <answer correct="false">Container queries also detect touch</answer>
+    <explanation lang="en">The same card may sit in a wide main area or a narrow sidebar. A container query reacts to the width it actually gets.</explanation>
+  </question>
+  <question id="prog_css_119" level="3">
+    <prompt lang="en">@layer base, theme; Both layers set p { color }. Which wins, without !important?</prompt>
+    <answer correct="false">base, it is declared first</answer>
+    <answer correct="false">The more specific selector</answer>
+    <answer correct="false">Neither; they cancel out</answer>
+    <answer correct="true">theme, the later layer</answer>
+    <explanation lang="en">For normal declarations a later layer beats an earlier one, whatever the specificity inside each layer.</explanation>
+  </question>
+  <question id="prog_css_120" level="3">
+    <prompt lang="en">A style outside any layer vs one in @layer components, both normal. Which wins?</prompt>
+    <answer correct="true">The unlayered style</answer>
+    <answer correct="false">The layered style</answer>
+    <answer correct="false">The more specific one</answer>
+    <answer correct="false">The one that comes later</answer>
+    <explanation lang="en">For normal declarations, unlayered styles act as the last layer, so they beat every named layer.</explanation>
+  </question>
+  <question id="prog_css_121" level="4">
+    <prompt lang="en">Which of these creates a new stacking context?</prompt>
+    <answer correct="false">position: relative with z-index: auto</answer>
+    <answer correct="false">display: block</answer>
+    <answer correct="false">margin: auto</answer>
+    <answer correct="true">opacity: 0.9</answer>
+    <explanation lang="en">opacity below 1 creates a stacking context, as do transform, filter, isolation: isolate and a numeric z-index on a positioned box.</explanation>
+  </question>
+  <question id="prog_css_122" level="4">
+    <prompt lang="en">Parent z-index: 1, its child z-index: 9999, the parent's sibling 2, all positioned. What is on top?</prompt>
+    <answer correct="false">The child, 9999 is highest</answer>
+    <answer correct="false">It depends on DOM order</answer>
+    <answer correct="true">The parent's sibling</answer>
+    <answer correct="false">They blend together</answer>
+    <explanation lang="en">The parent forms a stacking context, so the child's 9999 counts only inside it. The whole parent sits below the z-index: 2 sibling.</explanation>
+  </question>
+  <question id="prog_css_123" level="4">
+    <prompt lang="en">Why does position: sticky stop working when an ancestor has overflow: hidden?</prompt>
+    <answer correct="false">hidden turns off positioning</answer>
+    <answer correct="true">That ancestor becomes the box it sticks to</answer>
+    <answer correct="false">sticky needs overflow: scroll set on the body</answer>
+    <answer correct="false">hidden hides the sticky element</answer>
+    <explanation lang="en">sticky attaches to the nearest scrolling ancestor. overflow: hidden creates one that never actually scrolls, so nothing sticks.</explanation>
+  </question>
+  <question id="prog_css_124" level="4">
+    <prompt lang="en">A position: fixed element sits in a parent with transform: translateZ(0). What is it fixed to?</prompt>
+    <answer correct="false">The viewport, as always</answer>
+    <answer correct="false">The &lt;html&gt; element</answer>
+    <answer correct="true">The transformed parent</answer>
+    <answer correct="false">The nearest scroll container</answer>
+    <explanation lang="en">Any transform on an ancestor makes it the containing block for fixed descendants, so they scroll along with it.</explanation>
+  </question>
+  <question id="prog_css_125" level="4">
+    <prompt lang="en">div { display: unset } vs div { display: revert }. What display does each give?</prompt>
+    <answer correct="false">block and inline</answer>
+    <answer correct="false">Both block</answer>
+    <answer correct="false">Both inline</answer>
+    <answer correct="true">inline and block</answer>
+    <explanation lang="en">unset gives a non-inherited property its initial value, inline. revert goes back to the browser's default for div, block.</explanation>
+  </question>
+  <question id="prog_css_126" level="4">
+    <prompt lang="en">A 600px flex row has two items with flex-basis 100px and flex-grow 1 and 3. Their widths?</prompt>
+    <answer correct="true">200px and 400px</answer>
+    <answer correct="false">150px and 450px</answer>
+    <answer correct="false">100px and 500px</answer>
+    <answer correct="false">300px and 300px</answer>
+    <explanation lang="en">Free space is 600 − 200 = 400px, shared 1:3. The items get 100 + 100 = 200px and 100 + 300 = 400px.</explanation>
+  </question>
+  <question id="prog_css_127" level="4">
+    <prompt lang="en">What is flex: 1 short for?</prompt>
+    <answer correct="false">grow 0, shrink 1, basis auto</answer>
+    <answer correct="false">grow 1, shrink 0, basis auto</answer>
+    <answer correct="true">grow 1, shrink 1, basis 0%</answer>
+    <answer correct="false">grow 1, shrink 1, basis auto</answer>
+    <explanation lang="en">One number sets flex-grow, with shrink 1 and basis 0%. Compare flex: auto, which is 1 1 auto, and the initial 0 1 auto.</explanation>
+  </question>
+  <question id="prog_css_128" level="4">
+    <prompt lang="en">A flex item's child has nowrap text with an ellipsis, but the item will not shrink. Fix?</prompt>
+    <answer correct="true">min-width: 0 on the flex item</answer>
+    <answer correct="false">flex-shrink: 0 on the flex item</answer>
+    <answer correct="false">flex-basis: auto on the flex item</answer>
+    <answer correct="false">flex-wrap: wrap on the container</answer>
+    <explanation lang="en">Flex items default to min-width: auto, so they will not shrink below their content's width. min-width: 0 removes that floor.</explanation>
+  </question>
+  <question id="prog_css_129" level="4">
+    <prompt lang="en">In a flex row, what does margin-left: auto do to the last item?</prompt>
+    <answer correct="false">Centers it</answer>
+    <answer correct="false">Nothing in flexbox</answer>
+    <answer correct="true">Pushes it to the far right</answer>
+    <answer correct="false">Gives it equal margins</answer>
+    <explanation lang="en">Auto margins in flexbox soak up free space. It is a common trick to push a menu's last link to the end of the bar.</explanation>
+  </question>
+  <question id="prog_css_130" level="4">
+    <prompt lang="en">When does align-content affect a flex container?</prompt>
+    <answer correct="false">Always, even with flex-wrap: nowrap</answer>
+    <answer correct="false">Only with flex-direction: column</answer>
+    <answer correct="false">Only when the items have margins</answer>
+    <answer correct="true">Only when flex-wrap is wrap or wrap-reverse</answer>
+    <explanation lang="en">align-content spaces the flex lines themselves. A nowrap container is single-line and ignores it; use align-items there.</explanation>
+  </question>
+  <question id="prog_css_131" level="4">
+    <prompt lang="en">With grid-template-columns: 1fr 1fr, a long word widens one column. What keeps them equal?</prompt>
+    <answer correct="false">repeat(2, 1fr)</answer>
+    <answer correct="true">minmax(0, 1fr) minmax(0, 1fr)</answer>
+    <answer correct="false">1fr 1fr auto</answer>
+    <answer correct="false">fit-content(1fr) fit-content(1fr)</answer>
+    <explanation lang="en">1fr means minmax(auto, 1fr), so a track cannot shrink below its content. A 0 minimum lets both stay equal.</explanation>
+  </question>
+  <question id="prog_css_132" level="4">
+    <prompt lang="en">What does grid-auto-flow: dense do?</prompt>
+    <answer correct="false">Removes the gap between items</answer>
+    <answer correct="false">Makes all rows the same height</answer>
+    <answer correct="true">Fills earlier holes with later items</answer>
+    <answer correct="false">Packs the items into fewer, wider columns</answer>
+    <explanation lang="en">Auto-placement normally only moves forward. dense backfills holes with smaller items, which can change the visual order.</explanation>
+  </question>
+  <question id="prog_css_133" level="4">
+    <prompt lang="en">What does grid-auto-rows: 100px control?</prompt>
+    <answer correct="false">The first row only</answer>
+    <answer correct="false">The gap between rows</answer>
+    <answer correct="false">The total grid height</answer>
+    <answer correct="true">Rows created automatically for extra items</answer>
+    <explanation lang="en">Tracks not listed in grid-template-rows are implicit. grid-auto-rows sizes them, such as rows added as more items arrive.</explanation>
+  </question>
+  <question id="prog_css_134" level="4">
+    <prompt lang="en">What does grid-template-columns: subgrid do on a nested grid?</prompt>
+    <answer correct="false">Makes a smaller copy of the parent</answer>
+    <answer correct="true">Reuses the parent grid's column tracks</answer>
+    <answer correct="false">Hides the parent's columns</answer>
+    <answer correct="false">Splits each column in two</answer>
+    <explanation lang="en">A subgrid lays its own children on the parent's tracks, so content in separate cards can line up together.</explanation>
+  </question>
+  <question id="prog_css_135" level="4">
+    <prompt lang="en">What is 1cqi?</prompt>
+    <answer correct="false">1% of the viewport width</answer>
+    <answer correct="false">1% of the parent's font size</answer>
+    <answer correct="true">1% of the query container's inline size</answer>
+    <answer correct="false">The width of one character in the container</answer>
+    <explanation lang="en">Container query units measure against the nearest container: cqi uses its inline size and cqb its block size.</explanation>
+  </question>
+  <question id="prog_css_136" level="4">
+    <prompt lang="en">Why did a box with container-type: size collapse to zero height?</prompt>
+    <answer correct="false">size needs display: grid</answer>
+    <answer correct="true">size ignores the content's height</answer>
+    <answer correct="false">size only works in landscape</answer>
+    <answer correct="false">size adds overflow: hidden</answer>
+    <explanation lang="en">Size containment lays the box out as if empty in both axes, so it needs an explicit height. Use inline-size for width queries.</explanation>
+  </question>
+  <question id="prog_css_137" level="4">
+    <prompt lang="en">.box has container-type: inline-size. Does @container (min-width: 500px) { .box {...} } query .box?</prompt>
+    <answer correct="true">No, it queries an ancestor container</answer>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Only if .box has a height</answer>
+    <answer correct="false">Only by its padding box</answer>
+    <explanation lang="en">An element cannot respond to its own size, or styling could resize it in a loop. The query looks at ancestor containers.</explanation>
+  </question>
+  <question id="prog_css_138" level="4">
+    <prompt lang="en">Why does @media (min-width: var(--bp)) not work?</prompt>
+    <answer correct="true">var() is not allowed in media queries</answer>
+    <answer correct="false">--bp must be in px</answer>
+    <answer correct="false">Media queries need --bp marked !important</answer>
+    <answer correct="false">It works only inside @layer</answer>
+    <explanation lang="en">Custom properties belong to elements, and a media query has no element to read them from. Use a literal value or a tool like Sass.</explanation>
+  </question>
+  <question id="prog_css_139" level="4">
+    <prompt lang="en">p { --size: red; width: var(--size); } What width does the p end up with?</prompt>
+    <answer correct="false">red is ignored, so the width is 0</answer>
+    <answer correct="false">The rule is dropped at parse time</answer>
+    <answer correct="true">auto, as if width were unset</answer>
+    <answer correct="false">The value of an earlier width rule</answer>
+    <explanation lang="en">var() is checked late. An invalid result does not fall back to an earlier rule; the property acts as unset, so width is auto.</explanation>
+  </question>
+  <question id="prog_css_140" level="4">
+    <prompt lang="en">--Main: red is set on :root. What does color: var(--main) use?</prompt>
+    <answer correct="false">red, names ignore case</answer>
+    <answer correct="false">red, but only in :root</answer>
+    <answer correct="false">An error stops the stylesheet</answer>
+    <answer correct="true">Not red: --Main and --main differ</answer>
+    <explanation lang="en">Custom property names are case-sensitive, unlike most of CSS. --main is undefined here, so color is inherited from the parent.</explanation>
+  </question>
+  <question id="prog_css_141" level="4">
+    <prompt lang="en">Why register a custom property with @property?</prompt>
+    <answer correct="false">To make it global</answer>
+    <answer correct="true">To give it a type so it animates smoothly</answer>
+    <answer correct="false">To make it work in old browsers like IE 11</answer>
+    <answer correct="false">To use it in media queries</answer>
+    <explanation lang="en">An unregistered custom property is just text and flips at once. With a syntax such as &lt;angle&gt;, the browser can interpolate it.</explanation>
+  </question>
+  <question id="prog_css_142" level="4">
+    <prompt lang="en">A parent has line-height: 150% and font-size: 10px; its child font-size: 30px. Child line-height?</prompt>
+    <answer correct="false">45px</answer>
+    <answer correct="false">30px</answer>
+    <answer correct="true">15px</answer>
+    <answer correct="false">150%</answer>
+    <explanation lang="en">A percentage line-height becomes a length on the parent (15px), and that length is inherited. A unitless 1.5 would give 45px.</explanation>
+  </question>
+  <question id="prog_css_143" level="4">
+    <prompt lang="en">An element has font-size: 20px and padding: 2em. How much padding does it get?</prompt>
+    <answer correct="false">32px</answer>
+    <answer correct="true">40px</answer>
+    <answer correct="false">2px</answer>
+    <answer correct="false">It depends on the root font size</answer>
+    <explanation lang="en">Outside font-size itself, em refers to the element's own font size: 2 × 20px = 40px.</explanation>
+  </question>
+  <question id="prog_css_144" level="4">
+    <prompt lang="en">A parent has color: red !important, and its child p has color: blue. What color is the child?</prompt>
+    <answer correct="false">Red, !important is inherited</answer>
+    <answer correct="true">Blue</answer>
+    <answer correct="false">Red, parents beat children</answer>
+    <answer correct="false">Purple</answer>
+    <explanation lang="en">Inheritance is used only when an element has no value of its own. The child's own blue beats any inherited value.</explanation>
+  </question>
+  <question id="prog_css_145" level="4">
+    <prompt lang="en">Why do &lt;button&gt; and &lt;input&gt; often show a different font from the page?</prompt>
+    <answer correct="false">They cannot use web fonts</answer>
+    <answer correct="true">Browser styles give them their own font</answer>
+    <answer correct="false">They always use the emoji font</answer>
+    <answer correct="false">font-family is never inherited by any element</answer>
+    <explanation lang="en">The default stylesheet gives form controls their own font instead of inheriting. Add button, input { font: inherit; } to match the page.</explanation>
+  </question>
+  <question id="prog_css_146" level="4">
+    <prompt lang="en">Why does :root { color: blue } beat html { color: red } even when html comes later?</prompt>
+    <answer correct="false">:root rules always load before html rules</answer>
+    <answer correct="false">html is not a valid selector</answer>
+    <answer correct="false">Custom properties win</answer>
+    <answer correct="true">:root, a pseudo-class, beats a type</answer>
+    <explanation lang="en">:root has specificity (0,1,0), the same as a class. html is a type selector at (0,0,1).</explanation>
+  </question>
+  <question id="prog_css_147" level="4">
+    <prompt lang="en">What is the specificity of [id="main"]?</prompt>
+    <answer correct="false">(1, 0, 0), like #main</answer>
+    <answer correct="false">(0, 0, 1)</answer>
+    <answer correct="false">(0, 0, 0)</answer>
+    <answer correct="true">(0, 1, 0), like a class</answer>
+    <explanation lang="en">Attribute selectors count as classes even when they test the id attribute, so [id="main"] is weaker than #main.</explanation>
+  </question>
+  <question id="prog_css_148" level="4">
+    <prompt lang="en">What does h2:has(+ p) select?</prompt>
+    <answer correct="true">An h2 directly followed by a p</answer>
+    <answer correct="false">A p right after an h2</answer>
+    <answer correct="false">An h2 that contains a p</answer>
+    <answer correct="false">Every h2 before any p</answer>
+    <explanation lang="en">:has() can test following siblings with + or ~, not only descendants. The h2 gets the style, not the p.</explanation>
+  </question>
+  <question id="prog_css_149" level="4">
+    <prompt lang="en">What does li:nth-child(-n+3) select?</prompt>
+    <answer correct="true">The first three items</answer>
+    <answer correct="false">The last three items</answer>
+    <answer correct="false">Every third item</answer>
+    <answer correct="false">Items 3 and up</answer>
+    <explanation lang="en">As n runs 0, 1, 2..., -n+3 gives 3, 2, 1 and then zero or less, which match nothing. So only items 1 to 3.</explanation>
+  </question>
+  <question id="prog_css_150" level="4">
+    <prompt lang="en">Why write link styles in the order :link, :visited, :hover, :active?</prompt>
+    <answer correct="false">Browsers read pseudo-classes alphabetically</answer>
+    <answer correct="false">Otherwise visited links cannot be styled</answer>
+    <answer correct="false">Only that order is valid CSS</answer>
+    <answer correct="true">Equal specificity, so later rules win</answer>
+    <explanation lang="en">All four are single pseudo-classes. If :hover came before :visited and both set color, visited links would not change on hover.</explanation>
+  </question>
+  <question id="prog_css_151" level="4">
+    <prompt lang="en">Why does translate(-50%, -50%) center an element placed with top: 50%; left: 50%?</prompt>
+    <answer correct="false">Its % is of the parent element's size</answer>
+    <answer correct="false">It moves the parent instead</answer>
+    <answer correct="true">Its % is of the element's own size</answer>
+    <answer correct="false">It snaps the element to a grid</answer>
+    <explanation lang="en">top and left put its corner at the parent's center. translate percentages use the element's own box, so it moves back by half of itself.</explanation>
+  </question>
+  <question id="prog_css_152" level="4">
+    <prompt lang="en">Do transform: translateX(100px) rotate(90deg) and rotate(90deg) translateX(100px) match?</prompt>
+    <answer correct="false">Yes, order never matters</answer>
+    <answer correct="false">Yes, but only for squares</answer>
+    <answer correct="false">Only if transform-origin is 0 0</answer>
+    <answer correct="true">No: the second moves it down, not right</answer>
+    <explanation lang="en">Each function works in the axes left by the one before it. After rotate(90deg) the x-axis points down, so the move goes down.</explanation>
+  </question>
+  <question id="prog_css_153" level="4">
+    <prompt lang="en">What does font-display: swap do in @font-face?</prompt>
+    <answer correct="false">Hides text until the font loads</answer>
+    <answer correct="true">Shows a fallback, then the web font</answer>
+    <answer correct="false">Swaps fonts on hover</answer>
+    <answer correct="false">Loads the font only on fast networks</answer>
+    <explanation lang="en">swap shows the fallback font at once and replaces it when the web font arrives. Text is readable sooner, at the cost of a layout shift.</explanation>
+  </question>
+  <question id="prog_css_154" level="4">
+    <prompt lang="en">Which web font format is the usual choice today?</prompt>
+    <answer correct="false">TTF</answer>
+    <answer correct="true">WOFF2</answer>
+    <answer correct="false">EOT</answer>
+    <answer correct="false">SVG fonts</answer>
+    <explanation lang="en">WOFF2 is compressed with Brotli and works in every current browser. EOT and SVG fonts are obsolete.</explanation>
+  </question>
+  <question id="prog_css_155" level="4">
+    <prompt lang="en">background: url(a.png), url(b.png), linear-gradient(red, blue); Which layer is on top?</prompt>
+    <answer correct="true">a.png</answer>
+    <answer correct="false">b.png</answer>
+    <answer correct="false">The gradient</answer>
+    <answer correct="false">They blend equally</answer>
+    <explanation lang="en">Background layers are listed top to bottom: the first is nearest the viewer. The background color goes under all of them.</explanation>
+  </question>
+  <question id="prog_css_156" level="4">
+    <prompt lang="en">Why is background-color: linear-gradient(red, blue) ignored?</prompt>
+    <answer correct="true">A gradient is an image, not a color</answer>
+    <answer correct="false">Gradients need -webkit-</answer>
+    <answer correct="false">It is missing a direction</answer>
+    <answer correct="false">Gradients only work on body</answer>
+    <explanation lang="en">Gradients are &lt;image&gt; values. They go in background-image or background, never in background-color.</explanation>
+  </question>
+  <question id="prog_css_157" level="4">
+    <prompt lang="en">What does linear-gradient(to right, red 50%, blue 50%) look like?</prompt>
+    <answer correct="false">A smooth blend from red to blue</answer>
+    <answer correct="false">Red at the edges, blue in the middle</answer>
+    <answer correct="true">Two solid halves with a sharp line</answer>
+    <answer correct="false">A red stripe on blue</answer>
+    <explanation lang="en">When two color stops share a position, there is no room to blend, so the color changes in a hard line.</explanation>
+  </question>
+  <question id="prog_css_158" level="4">
+    <prompt lang="en">background-size: cover or contain, which one can crop the image?</prompt>
+    <answer correct="true">cover</answer>
+    <answer correct="false">contain</answer>
+    <answer correct="false">Both always crop</answer>
+    <answer correct="false">Neither one crops</answer>
+    <explanation lang="en">cover scales the image to fill the whole box and crops what sticks out. contain fits all of it inside, which can leave empty space.</explanation>
+  </question>
+  <question id="prog_css_159" level="4">
+    <prompt lang="en">An element has overflow-x: hidden and overflow-y: visible. What does overflow-y compute to?</prompt>
+    <answer correct="false">visible</answer>
+    <answer correct="false">hidden</answer>
+    <answer correct="true">auto</answer>
+    <answer correct="false">clip</answer>
+    <explanation lang="en">visible cannot pair with a scrolling value on the other axis, so it becomes auto. To clip only one axis, use clip.</explanation>
+  </question>
+  <question id="prog_css_160" level="4">
+    <prompt lang="en">What does text-overflow: ellipsis need to show ... on one line?</prompt>
+    <answer correct="false">Only text-overflow itself</answer>
+    <answer correct="false">white-space: normal and overflow: visible</answer>
+    <answer correct="true">white-space: nowrap and overflow: hidden</answer>
+    <answer correct="false">A fixed font-size</answer>
+    <explanation lang="en">The text must stay on one line and be clipped. With overflow visible or wrapping allowed, nothing is cut, so there is no ellipsis.</explanation>
+  </question>
+  <question id="prog_css_161" level="5">
+    <prompt lang="en">With nesting, what is the specificity of .a, #b { .c { } } for a .c inside .a?</prompt>
+    <answer correct="false">(0, 2, 0)</answer>
+    <answer correct="false">(0, 1, 0)</answer>
+    <answer correct="false">(2, 0, 0)</answer>
+    <answer correct="true">(1, 1, 0)</answer>
+    <explanation lang="en">The nested selector becomes :is(.a, #b) .c, and :is() takes its most specific argument, the id, even when .a matched.</explanation>
+  </question>
+  <question id="prog_css_162" level="5">
+    <prompt lang="en">With nesting, what does .a { .b &amp; { color: red } } select?</prompt>
+    <answer correct="false">.a .b</answer>
+    <answer correct="false">.a.b</answer>
+    <answer correct="false">.a &gt; .b</answer>
+    <answer correct="true">.b .a</answer>
+    <explanation lang="en">&amp; can go anywhere in a nested selector. Here it comes after .b, so the rule matches .a elements that are inside .b.</explanation>
+  </question>
+  <question id="prog_css_163" level="5">
+    <prompt lang="en">Two !important declarations: one in @layer base, one outside any layer. Which wins?</prompt>
+    <answer correct="true">The one in @layer base</answer>
+    <answer correct="false">The unlayered one</answer>
+    <answer correct="false">The more specific one</answer>
+    <answer correct="false">The later one in the file</answer>
+    <explanation lang="en">Layer order flips for !important: earlier layers beat later ones, and every layer beats unlayered styles.</explanation>
+  </question>
+  <question id="prog_css_164" level="5">
+    <prompt lang="en">While an animation of color runs, a normal rule also sets color. Which value shows?</prompt>
+    <answer correct="false">The rule's, if it is more specific</answer>
+    <answer correct="false">The rule's, if it comes later</answer>
+    <answer correct="false">The average of both</answer>
+    <answer correct="true">The animation's value</answer>
+    <explanation lang="en">In the cascade, animations sit above all normal declarations. Only !important declarations, and transitions, beat them.</explanation>
+  </question>
+  <question id="prog_css_165" level="5">
+    <prompt lang="en">What happens to a declaration marked !important inside @keyframes?</prompt>
+    <answer correct="false">It wins over everything</answer>
+    <answer correct="false">It makes the animation loop</answer>
+    <answer correct="false">It is required for transforms</answer>
+    <answer correct="true">It is ignored</answer>
+    <explanation lang="en">Declarations marked !important inside a keyframe are ignored, while the other declarations in that keyframe still apply.</explanation>
+  </question>
+  <question id="prog_css_166" level="5">
+    <prompt lang="en">Why does a:hover, a:nope { color: red } do nothing, while :is(a:hover, a:nope) works?</prompt>
+    <answer correct="false">:is() is faster</answer>
+    <answer correct="false">:nope is valid inside :is()</answer>
+    <answer correct="true">:is() drops just the invalid part</answer>
+    <answer correct="false">Lists only work with classes</answer>
+    <explanation lang="en">One unknown selector invalidates a whole plain list. :is() and :where() take a forgiving list and skip only the bad entries.</explanation>
+  </question>
+  <question id="prog_css_167" level="5">
+    <prompt lang="en">What does :nth-child(2 of .item) select?</prompt>
+    <answer correct="false">The second child, but only if it has .item</answer>
+    <answer correct="true">The second sibling that has the class item</answer>
+    <answer correct="false">Every second .item</answer>
+    <answer correct="false">The second .item on the whole page</answer>
+    <explanation lang="en">The of S syntax filters first: it counts only the siblings that match .item, then picks the second of those.</explanation>
+  </question>
+  <question id="prog_css_168" level="5">
+    <prompt lang="en">Which selector is invalid CSS?</prompt>
+    <answer correct="true">.a:has(.b:has(.c))</answer>
+    <answer correct="false">.a:has(&gt; .b)</answer>
+    <answer correct="false">.a:not(:has(.b))</answer>
+    <answer correct="false">.a:is(:has(.b))</answer>
+    <explanation lang="en">:has() cannot be nested inside another :has(), which keeps matching fast. It may sit inside :not() or :is().</explanation>
+  </question>
+  <question id="prog_css_169" level="5">
+    <prompt lang="en">A positioned child has z-index: -1; its positioned parent has z-index: auto. Where does it paint?</prompt>
+    <answer correct="false">Above the parent's background</answer>
+    <answer correct="false">On top of everything</answer>
+    <answer correct="false">It is not painted</answer>
+    <answer correct="true">Behind the parent's background</answer>
+    <explanation lang="en">z-index: auto makes no stacking context, so the child joins an outer one, below the parent. isolation: isolate on the parent fixes it.</explanation>
+  </question>
+  <question id="prog_css_170" level="5">
+    <prompt lang="en">What is the real difference between z-index: auto and z-index: 0 on a positioned element?</prompt>
+    <answer correct="false">None; they are the same</answer>
+    <answer correct="true">0 creates a stacking context, auto does not</answer>
+    <answer correct="false">auto puts it behind its siblings</answer>
+    <answer correct="false">0 hides the element</answer>
+    <explanation lang="en">Both paint at level 0 among siblings, but only an integer such as 0 makes the element a stacking context that holds its children.</explanation>
+  </question>
+  <question id="prog_css_171" level="5">
+    <prompt lang="en">html { font-size: 20px } is set. How much is 40rem in @media (min-width: 40rem)?</prompt>
+    <answer correct="false">800px</answer>
+    <answer correct="true">Usually 640px, from the default 16px</answer>
+    <answer correct="false">40% of the viewport</answer>
+    <answer correct="false">It depends on the body font size</answer>
+    <explanation lang="en">Relative units in media queries use the initial font size, usually the 16px set by the browser or user, not the page's CSS.</explanation>
+  </question>
+  <question id="prog_css_172" level="5">
+    <prompt lang="en">What does font-size: clamp(3rem, 2vw, 1rem) give, with the minimum above the maximum?</prompt>
+    <answer correct="false">1rem</answer>
+    <answer correct="false">2vw</answer>
+    <answer correct="true">3rem</answer>
+    <answer correct="false">The rule is invalid</answer>
+    <explanation lang="en">clamp(MIN, VAL, MAX) equals max(MIN, min(VAL, MAX)), so the minimum wins when the bounds conflict.</explanation>
+  </question>
+  <question id="prog_css_173" level="5">
+    <prompt lang="en">What is the fallback in var(--a, 1px, 2px)?</prompt>
+    <answer correct="false">1px</answer>
+    <answer correct="true">1px, 2px</answer>
+    <answer correct="false">2px</answer>
+    <answer correct="false">It is invalid</answer>
+    <explanation lang="en">Everything after the first comma is the fallback, commas included. That allows fallbacks such as font lists.</explanation>
+  </question>
+  <question id="prog_css_174" level="5">
+    <prompt lang="en">On a horizontal RTL page, which corner does border-start-start-radius round?</prompt>
+    <answer correct="false">Top left</answer>
+    <answer correct="false">Bottom right</answer>
+    <answer correct="true">Top right</answer>
+    <answer correct="false">Bottom left</answer>
+    <explanation lang="en">The first start is the block start (the top), and the second is the inline start, which is the right side in RTL.</explanation>
+  </question>
+  <question id="prog_css_175" level="5">
+    <prompt lang="en">Browsers match a selector such as .nav li a starting from which part?</prompt>
+    <answer correct="true">a, the last part</answer>
+    <answer correct="false">.nav, the first part</answer>
+    <answer correct="false">li, the middle part</answer>
+    <answer correct="false">All parts at the same time</answer>
+    <explanation lang="en">Engines start from the key selector at the end and walk up the ancestors, which rules out most elements quickly.</explanation>
+  </question>
+  <question id="prog_css_176" level="5">
+    <prompt lang="en">Animating which property can usually skip both layout and paint?</prompt>
+    <answer correct="false">width</answer>
+    <answer correct="false">top</answer>
+    <answer correct="true">transform</answer>
+    <answer correct="false">box-shadow</answer>
+    <explanation lang="en">transform and opacity can be applied at the composite step. width and top force layout, and box-shadow forces a repaint.</explanation>
+  </question>
+  <question id="prog_css_177" level="5">
+    <prompt lang="en">Changing background-color triggers which rendering work?</prompt>
+    <answer correct="false">Layout, paint and composite</answer>
+    <answer correct="false">Only composite</answer>
+    <answer correct="true">Paint and composite, but no layout</answer>
+    <answer correct="false">No work at all</answer>
+    <explanation lang="en">A color change moves and resizes nothing, so layout is skipped, but the pixels must be painted again.</explanation>
+  </question>
+  <question id="prog_css_178" level="5">
+    <prompt lang="en">A loop sets el.style.width and then reads el.offsetHeight each time. Why is it slow?</prompt>
+    <answer correct="false">offsetHeight is deprecated and slow</answer>
+    <answer correct="false">Style changes are queued forever</answer>
+    <answer correct="false">Each pass repaints the whole screen</answer>
+    <answer correct="true">Each read forces a synchronous layout</answer>
+    <explanation lang="en">Reading geometry after a style write makes the browser run layout at once. Batch the reads, then the writes, to avoid layout thrashing.</explanation>
+  </question>
+  <question id="prog_css_179" level="5">
+    <prompt lang="en">What is the risk of putting will-change: transform on many elements?</prompt>
+    <answer correct="false">Transforms stop working</answer>
+    <answer correct="false">The elements become invisible</answer>
+    <answer correct="false">Layout runs twice as often</answer>
+    <answer correct="true">Extra layers use a lot of memory</answer>
+    <explanation lang="en">will-change can promote elements to their own compositor layers. Too many layers waste GPU memory and can even slow things down.</explanation>
+  </question>
+  <question id="prog_css_180" level="5">
+    <prompt lang="en">What does content-visibility: auto do?</prompt>
+    <answer correct="false">Hides content from screen readers</answer>
+    <answer correct="true">Skips rendering work for off-screen content</answer>
+    <answer correct="false">Lazy-loads images only</answer>
+    <answer correct="false">Hides content until hover</answer>
+    <explanation lang="en">Off-screen sections skip layout and paint until they near the viewport. Pair it with contain-intrinsic-size to keep the scrollbar steady.</explanation>
+  </question>
+  <question id="prog_css_181" level="5">
+    <prompt lang="en">translate: 100px 0 plus transform: rotate(45deg) on one element act like which transform?</prompt>
+    <answer correct="true">translate(100px) rotate(45deg)</answer>
+    <answer correct="false">rotate(45deg) translate(100px)</answer>
+    <answer correct="false">rotate(45deg) only</answer>
+    <answer correct="false">translate(100px) only</answer>
+    <explanation lang="en">The separate translate, rotate and scale properties come before the transform list, in a fixed order, whatever order they are written in.</explanation>
+  </question>
+  <question id="prog_css_182" level="5">
+    <prompt lang="en">What does animation-delay: -1s do on a 4s animation?</prompt>
+    <answer correct="false">Waits 1s before starting</answer>
+    <answer correct="true">Starts at once, already 1s in</answer>
+    <answer correct="false">Plays it backwards</answer>
+    <answer correct="false">It is invalid and ignored</answer>
+    <explanation lang="en">A negative delay starts the animation at once, as if it had already run that long. It is handy for offsetting looping items.</explanation>
+  </question>
+  <question id="prog_css_183" level="5">
+    <prompt lang="en">What does display: contents do to an element?</prompt>
+    <answer correct="false">Hides its children</answer>
+    <answer correct="true">Drops its own box; children take its place</answer>
+    <answer correct="false">Makes it a flex container</answer>
+    <answer correct="false">Sizes it to fit its content</answer>
+    <explanation lang="en">The element makes no box, so its children act as children of its parent, such as grid items. Its own background and border vanish.</explanation>
+  </question>
+  <question id="prog_css_184" level="5">
+    <prompt lang="en">What display does a custom element like &lt;my-card&gt; get by default?</prompt>
+    <answer correct="false">block</answer>
+    <answer correct="true">inline</answer>
+    <answer correct="false">none</answer>
+    <answer correct="false">contents</answer>
+    <explanation lang="en">The initial value of display is inline, and browsers have no default styles for unknown elements, so give them display: block.</explanation>
+  </question>
+  <question id="prog_css_185" level="5">
+    <prompt lang="en">A &lt;span&gt; gets position: absolute. What is its computed display?</prompt>
+    <answer correct="true">block</answer>
+    <answer correct="false">inline</answer>
+    <answer correct="false">inline-block</answer>
+    <answer correct="false">absolute</answer>
+    <explanation lang="en">Absolute positioning and floating blockify the box, so width and height now apply even though it is a span.</explanation>
+  </question>
+  <question id="prog_css_186" level="5">
+    <prompt lang="en">What happens to vertical padding on an inline &lt;span&gt; inside a paragraph?</prompt>
+    <answer correct="false">It is ignored completely</answer>
+    <answer correct="false">It pushes the lines apart</answer>
+    <answer correct="true">It is drawn but does not move lines</answer>
+    <answer correct="false">It turns the span into a block</answer>
+    <explanation lang="en">Inline boxes paint their vertical padding and background, which may overlap other lines, but the line height does not change.</explanation>
+  </question>
+  <question id="prog_css_187" level="5">
+    <prompt lang="en">What does color-scheme: light dark on :root do?</prompt>
+    <answer correct="false">Switches the page to dark mode at night</answer>
+    <answer correct="true">Lets built-in controls follow the theme</answer>
+    <answer correct="false">Inverts all colors in dark mode</answer>
+    <answer correct="false">Defines two custom properties</answer>
+    <explanation lang="en">It tells the browser the page supports both, so form controls, scrollbars and the default background follow the user's preference.</explanation>
+  </question>
+  <question id="prog_css_188" level="5">
+    <prompt lang="en">light-dark(black, white) stays black even in dark mode. What is usually missing?</prompt>
+    <answer correct="true">color-scheme: light dark</answer>
+    <answer correct="false">A prefers-color-scheme media query</answer>
+    <answer correct="false">A JavaScript theme toggle</answer>
+    <answer correct="false">An @property rule</answer>
+    <explanation lang="en">light-dark() follows the used color scheme. Without a color-scheme that allows dark, the scheme stays light and black is used.</explanation>
+  </question>
+  <question id="prog_css_189" level="5">
+    <prompt lang="en">What does color-mix(in oklch, blue 30%, white) produce?</prompt>
+    <answer correct="false">Blue at 30% opacity</answer>
+    <answer correct="false">70% blue and 30% white</answer>
+    <answer correct="true">A mix of 30% blue and 70% white</answer>
+    <answer correct="false">White text on blue</answer>
+    <explanation lang="en">When only one percentage is given, the other color gets the rest, so white is 70%. The result is a light blue.</explanation>
+  </question>
+  <question id="prog_css_190" level="5">
+    <prompt lang="en">How opaque is #00000080?</prompt>
+    <answer correct="false">Fully opaque</answer>
+    <answer correct="false">8% opaque</answer>
+    <answer correct="true">About 50% opaque</answer>
+    <answer correct="false">Fully transparent</answer>
+    <explanation lang="en">The last two hex digits are alpha. 80 in hex is 128 out of 255, about 50%.</explanation>
+  </question>
+  <question id="prog_css_191" level="5">
+    <prompt lang="en">On a page with dir="rtl", which way do flex items in a row run?</prompt>
+    <answer correct="false">Left to right</answer>
+    <answer correct="false">Top to bottom</answer>
+    <answer correct="false">It depends on the font</answer>
+    <answer correct="true">Right to left</answer>
+    <explanation lang="en">flex-direction: row follows the inline direction, so in RTL the main axis starts on the right and the first item is rightmost.</explanation>
+  </question>
+  <question id="prog_css_192" level="5">
+    <prompt lang="en">With writing-mode: vertical-rl, what does inline-size control?</prompt>
+    <answer correct="false">Width</answer>
+    <answer correct="false">Font size</answer>
+    <answer correct="true">Height</answer>
+    <answer correct="false">Line spacing</answer>
+    <explanation lang="en">In vertical writing, lines run top to bottom, so the inline axis is vertical and inline-size maps to height.</explanation>
+  </question>
+  <question id="prog_css_193" level="5">
+    <prompt lang="en">Why wrap hover effects in @media (hover: hover)?</prompt>
+    <answer correct="false">It makes hover faster</answer>
+    <answer correct="false">:hover does not work without it</answer>
+    <answer correct="false">It hides the cursor on touch screens</answer>
+    <answer correct="true">On touch screens hover can stick after a tap</answer>
+    <explanation lang="en">On touch devices a tap can trigger :hover and leave it on. The query applies hover styles only where the main input can truly hover.</explanation>
+  </question>
+  <question id="prog_css_194" level="5">
+    <prompt lang="en">The parent is 400px wide and 100px tall. A child has padding-top: 50%. How tall is that padding?</prompt>
+    <answer correct="true">200px</answer>
+    <answer correct="false">50px</answer>
+    <answer correct="false">0px</answer>
+    <answer correct="false">100px</answer>
+    <explanation lang="en">Percentage padding and margin, even on the top and bottom, come from the containing block's width: 50% of 400px.</explanation>
+  </question>
+  <question id="prog_css_195" level="5">
+    <prompt lang="en">Adjacent block siblings: margin-bottom: 30px on the first, margin-top: -10px on the second. Gap?</prompt>
+    <answer correct="true">20px</answer>
+    <answer correct="false">30px</answer>
+    <answer correct="false">40px</answer>
+    <answer correct="false">10px</answer>
+    <explanation lang="en">When a positive and a negative margin collapse, they are added: 30 + (−10) = 20px.</explanation>
+  </question>
+  <question id="prog_css_196" level="5">
+    <prompt lang="en">An empty div with margin-top: 20px and margin-bottom: 30px sits between margin-less paragraphs. Gap?</prompt>
+    <answer correct="false">50px</answer>
+    <answer correct="false">0px</answer>
+    <answer correct="false">20px</answer>
+    <answer correct="true">30px</answer>
+    <explanation lang="en">An empty block with no height, padding or border lets its own top and bottom margins collapse together, leaving the larger, 30px.</explanation>
+  </question>
+  <question id="prog_css_197" level="5">
+    <prompt lang="en">An absolute child has inset: 0 in a relative parent with padding and a border. What does it cover?</prompt>
+    <answer correct="false">The parent's content box</answer>
+    <answer correct="true">The parent's padding box</answer>
+    <answer correct="false">The parent's border box</answer>
+    <answer correct="false">The whole viewport</answer>
+    <explanation lang="en">An absolute element's containing block is the padding box of its positioned ancestor, so it reaches the inner edge of the border.</explanation>
+  </question>
+  <question id="prog_css_198" level="5">
+    <prompt lang="en">Where must @import rules be placed?</prompt>
+    <answer correct="false">Anywhere in the file, even after other rules</answer>
+    <answer correct="false">Inside an @media block</answer>
+    <answer correct="false">At the end of the file</answer>
+    <answer correct="true">Before all rules except @charset and @layer</answer>
+    <explanation lang="en">An @import that comes after any other rule (besides @charset and @layer statements) is invalid, and the browser ignores it.</explanation>
+  </question>
+  <question id="prog_css_199" level="5">
+    <prompt lang="en">Why can a:visited not change background-image or width?</prompt>
+    <answer correct="true">Privacy: sites could detect browsing history</answer>
+    <answer correct="false">Those properties do not apply to links</answer>
+    <answer correct="false">It would slow down page loading</answer>
+    <answer correct="false">Only :link may change layout</answer>
+    <explanation lang="en">To stop history sniffing, :visited may change only color-related properties, and scripts see the unvisited values.</explanation>
+  </question>
+  <question id="prog_css_200" level="5">
+    <prompt lang="en">How does overflow: clip differ from overflow: hidden?</prompt>
+    <answer correct="true">clip makes no scroll container</answer>
+    <answer correct="false">clip also hides the element itself</answer>
+    <answer correct="false">hidden clips only the x-axis</answer>
+    <answer correct="false">There is no difference</answer>
+    <explanation lang="en">hidden still makes a scroll container that scripts can scroll and that sticky children attach to. clip just cuts the content off.</explanation>
+  </question>
+</question-bank>

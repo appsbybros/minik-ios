@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_unity_001" level="1">
+    <prompt lang="he">באיזו שפה כותבים סקריפטים ב-Unity?</prompt>
+    <answer correct="false">Lua</answer>
+    <answer correct="false">GDScript</answer>
+    <answer correct="false">Swift</answer>
+    <answer correct="true">C#</answer>
+    <explanation lang="he">סקריפטים ב-Unity נכתבים ב-C#. השפה GDScript שייכת ל-Godot, ו-Lua נפוצה במנועים אחרים.</explanation>
+  </question>
+  <question id="prog_unity_002" level="1">
+    <prompt lang="he">איזה חלון מציג את כל ה-GameObjects שבסצנה הפתוחה?</prompt>
+    <answer correct="false">Project</answer>
+    <answer correct="false">Inspector</answer>
+    <answer correct="true">Hierarchy</answer>
+    <answer correct="false">Console</answer>
+    <explanation lang="he">חלון ה-Hierarchy מציג את ה-GameObjects של הסצנה כעץ של הורים וילדים. חלון ה-Project מציג את קובצי הנכסים.</explanation>
+  </question>
+  <question id="prog_unity_003" level="1">
+    <prompt lang="he">איזה חלון מציג את הרכיבים של ה-GameObject הנבחר ומאפשר לערוך אותם?</prompt>
+    <answer correct="false">Hierarchy</answer>
+    <answer correct="false">Console</answer>
+    <answer correct="true">Inspector</answer>
+    <answer correct="false">Scene view</answer>
+    <explanation lang="he">ה-Inspector מציג את כל הרכיבים של האובייקט הנבחר ואת השדות שלהם, ואפשר לערוך אותם שם.</explanation>
+  </question>
+  <question id="prog_unity_004" level="1">
+    <prompt lang="he">איפה מופיעות הודעות של Debug.Log ושגיאות של סקריפטים?</prompt>
+    <answer correct="false">ב-Inspector</answer>
+    <answer correct="true">ב-Console</answer>
+    <answer correct="false">ב-Hierarchy</answer>
+    <answer correct="false">ב-Game view</answer>
+    <explanation lang="he">חלון ה-Console מציג פלט של Debug.Log, אזהרות ושגיאות, כולל שגיאות קומפילציה.</explanation>
+  </question>
+  <question id="prog_unity_005" level="1">
+    <prompt lang="he">איזה חלון מציג את מה שהשחקנים יראו דרך המצלמה?</prompt>
+    <answer correct="false">Scene view</answer>
+    <answer correct="false">חלון ה-Project</answer>
+    <answer correct="true">Game view</answer>
+    <answer correct="false">Hierarchy</answer>
+    <explanation lang="he">ה-Game view מציג את התמונה מהמצלמות שבסצנה. ה-Scene view משמש להזזה ולעריכה חופשית של אובייקטים.</explanation>
+  </question>
+  <question id="prog_unity_006" level="1">
+    <prompt lang="he">משנים ערך ב-Inspector בזמן Play mode. מה יקרה לו ביציאה מ-Play mode?</prompt>
+    <answer correct="false">הוא יישמר בסצנה</answer>
+    <answer correct="true">הוא יחזור לערך הקודם</answer>
+    <answer correct="false">הוא יישמר ב-prefab</answer>
+    <answer correct="false">Unity תשאל אם לשמור אותו</answer>
+    <explanation lang="he">רוב השינויים בסצנה בזמן Play mode זמניים ומתבטלים ביציאה. כדי לשמור ערך אפשר להעתיק את הרכיב ולהדביק את ערכיו אחרי היציאה.</explanation>
+  </question>
+  <question id="prog_unity_007" level="1">
+    <prompt lang="he">איזה רכיב יש לכל GameObject?</prompt>
+    <answer correct="true">Transform</answer>
+    <answer correct="false">Rigidbody</answer>
+    <answer correct="false">Collider</answer>
+    <answer correct="false">MeshRenderer</answer>
+    <explanation lang="he">לכל GameObject יש Transform (או RectTransform ב-UI) ששומר את המיקום, הסיבוב וקנה המידה שלו.</explanation>
+  </question>
+  <question id="prog_unity_008" level="1">
+    <prompt lang="he">מאיזו מחלקה סקריפט צריך לרשת כדי שאפשר יהיה להוסיף אותו ל-GameObject כרכיב?</prompt>
+    <answer correct="false">ScriptableObject</answer>
+    <answer correct="false">EditorWindow</answer>
+    <answer correct="true">MonoBehaviour</answer>
+    <answer correct="false">System.Object</answer>
+    <explanation lang="he">סקריפטים שמוסיפים ל-GameObjects יורשים מ-MonoBehaviour. המחלקה ScriptableObject משמשת לנכסי נתונים, ו-EditorWindow לכלים בעורך.</explanation>
+  </question>
+  <question id="prog_unity_009" level="1">
+    <prompt lang="he">איזו מתודה Unity מפעילה פעם אחת בכל פריים?</prompt>
+    <answer correct="true">Update</answer>
+    <answer correct="false">Start</answer>
+    <answer correct="false">Awake</answer>
+    <answer correct="false">OnEnable</answer>
+    <explanation lang="he">Update רצה פעם אחת בכל פריים כל עוד הרכיב פעיל. Start ו-Awake רצות פעם אחת בלבד.</explanation>
+  </question>
+  <question id="prog_unity_010" level="1">
+    <prompt lang="he">איזו קריאה מדפיסה הודעה לחלון ה-Console?</prompt>
+    <answer correct="false">Console.Print("Hi")</answer>
+    <answer correct="false">Screen.Log("Hi")</answer>
+    <answer correct="false">Editor.Write("Hi")</answer>
+    <answer correct="true">Debug.Log("Hi")</answer>
+    <explanation lang="he">Debug.Log כותבת הודעה ל-Console, ו-Debug.LogWarning ו-Debug.LogError מוסיפות אזהרות ושגיאות.</explanation>
+  </question>
+  <question id="prog_unity_011" level="1">
+    <prompt lang="he">מה זה prefab?</prompt>
+    <answer correct="true">נכס של GameObject לשימוש חוזר</answer>
+    <answer correct="false">סצנה שנטענת לפני כל האחרות</answer>
+    <answer correct="false">סקריפט שרץ תמיד לפני Start</answer>
+    <answer correct="false">טקסטורה שמיועדת ל-UI</answer>
+    <explanation lang="he">ב-prefab נשמר GameObject עם הרכיבים והילדים שלו כנכס, ואפשר למקם או ליצור ממנו עותקים רבים.</explanation>
+  </question>
+  <question id="prog_unity_012" level="1">
+    <prompt lang="he">איזו סיומת יש לקובץ סצנה של Unity?</prompt>
+    <answer correct="false">.scene</answer>
+    <answer correct="true">.unity</answer>
+    <answer correct="false">.prefab</answer>
+    <answer correct="false">.asset</answer>
+    <explanation lang="he">סצנות נשמרות בקובצי .unity. ל-prefabs יש סיומת .prefab, ול-ScriptableObjects ולנכסים רבים אחרים יש .asset.</explanation>
+  </question>
+  <question id="prog_unity_013" level="1">
+    <prompt lang="he">איזה רכיב גורם ל-GameObject ליפול בגלל כוח הכבידה?</prompt>
+    <answer correct="false">Collider</answer>
+    <answer correct="false">Transform</answer>
+    <answer correct="false">Animator</answer>
+    <answer correct="true">Rigidbody</answer>
+    <explanation lang="he">Rigidbody מעביר את האובייקט לשליטת מנוע הפיזיקה, וכך כבידה וכוחות מזיזים אותו. Collider רק נותן לו צורה.</explanation>
+  </question>
+  <question id="prog_unity_014" level="1">
+    <prompt lang="he">איזה רכיב נותן ל-GameObject צורה שמשמשת להתנגשויות פיזיקליות?</prompt>
+    <answer correct="true">Collider</answer>
+    <answer correct="false">MeshFilter</answer>
+    <answer correct="false">Light</answer>
+    <answer correct="false">AudioSource</answer>
+    <explanation lang="he">רכיבי Collider כמו BoxCollider ו-SphereCollider מגדירים את הצורה להתנגשויות. הם לא נראים במשחק.</explanation>
+  </question>
+  <question id="prog_unity_015" level="1">
+    <prompt lang="he">איזה רכיב מנגן קליפ קול בסצנה?</prompt>
+    <answer correct="false">AudioListener</answer>
+    <answer correct="true">AudioSource</answer>
+    <answer correct="false">AudioMixer</answer>
+    <answer correct="false">AudioClip</answer>
+    <explanation lang="he">AudioSource מנגן AudioClip. ה-AudioListener, שנמצא לרוב על המצלמה, הוא האוזניים ששומעות אותו.</explanation>
+  </question>
+  <question id="prog_unity_016" level="1">
+    <prompt lang="he">איזה רכיב משמש כאוזניים של הסצנה, ולרוב נמצא על המצלמה הראשית?</prompt>
+    <answer correct="false">AudioSource</answer>
+    <answer correct="true">AudioListener</answer>
+    <answer correct="false">AudioReverbZone</answer>
+    <answer correct="false">Microphone</answer>
+    <explanation lang="he">AudioListener קולט את הקול מרכיבי AudioSource ומשמיע אותו ברמקולים. בסצנה צריך להיות אחד בלבד.</explanation>
+  </question>
+  <question id="prog_unity_017" level="1">
+    <prompt lang="he">איזו מתודה יוצרת עותק של prefab בזמן שהמשחק רץ?</prompt>
+    <answer correct="false">Create(prefab)</answer>
+    <answer correct="false">Clone(prefab)</answer>
+    <answer correct="false">Spawn(prefab)</answer>
+    <answer correct="true">Instantiate(prefab)</answer>
+    <explanation lang="he">Instantiate יוצרת עותק של prefab או של GameObject בסצנה ומחזירה את האובייקט החדש.</explanation>
+  </question>
+  <question id="prog_unity_018" level="1">
+    <prompt lang="he">איזו קריאה מסירה GameObject מהסצנה בזמן שהמשחק רץ?</prompt>
+    <answer correct="false">Remove(gameObject)</answer>
+    <answer correct="false">Delete(gameObject)</answer>
+    <answer correct="false">Kill(gameObject)</answer>
+    <answer correct="true">Destroy(gameObject)</answer>
+    <explanation lang="he">Destroy מסירה GameObject או רכיב. האובייקט מוסר מאוחר יותר באותו פריים, ולא מיד.</explanation>
+  </question>
+  <question id="prog_unity_019" level="1">
+    <prompt lang="he">איזה ציר מצביע כלפי מעלה ב-Unity כברירת מחדל?</prompt>
+    <answer correct="false">X</answer>
+    <answer correct="false">Z</answer>
+    <answer correct="true">Y</answer>
+    <answer correct="false">W</answer>
+    <explanation lang="he">ב-Unity הציר Y מצביע למעלה, Z קדימה ו-X ימינה, במערכת צירים שמאלית.</explanation>
+  </question>
+  <question id="prog_unity_020" level="1">
+    <prompt lang="he">למה שווה Vector3.zero?</prompt>
+    <answer correct="true">(0, 0, 0)</answer>
+    <answer correct="false">(1, 1, 1)</answer>
+    <answer correct="false">(0, 1, 0)</answer>
+    <answer correct="false">(0, 0, 1)</answer>
+    <explanation lang="he">Vector3.zero הוא (0, 0, 0). לעומתו, Vector3.one הוא (1, 1, 1) ו-Vector3.up הוא (0, 1, 0).</explanation>
+  </question>
+  <question id="prog_unity_021" level="1">
+    <prompt lang="he">איזו מתודה רצה פעם אחת, ממש לפני ה-Update הראשון של הרכיב?</prompt>
+    <answer correct="true">Start</answer>
+    <answer correct="false">Update</answer>
+    <answer correct="false">LateUpdate</answer>
+    <answer correct="false">OnGUI</answer>
+    <explanation lang="he">Start רצה פעם אחת לפני ה-Update הראשון של האובייקט, אחרי שה-Awake שלו כבר רץ.</explanation>
+  </question>
+  <question id="prog_unity_022" level="1">
+    <prompt lang="he">איזה כלי מתקין גרסאות של ה-Editor ופותח פרויקטים עם הגרסה הנכונה?</prompt>
+    <answer correct="false">Package Manager</answer>
+    <answer correct="true">Unity Hub</answer>
+    <answer correct="false">Asset Store</answer>
+    <answer correct="false">Unity Cloud</answer>
+    <explanation lang="he">Unity Hub מתקין גרסאות Editor ומודולים, ויוצר ופותח פרויקטים עם הגרסה המתאימה.</explanation>
+  </question>
+  <question id="prog_unity_023" level="1">
+    <prompt lang="he">איפה מוסיפים ומעדכנים חבילות כמו Cinemachine או Input System?</prompt>
+    <answer correct="false">Unity Hub</answer>
+    <answer correct="false">חלון ה-Lighting</answer>
+    <answer correct="false">Project Settings</answer>
+    <answer correct="true">Package Manager</answer>
+    <explanation lang="he">חלון ה-Package Manager מוסיף, מעדכן ומסיר חבילות כמו Cinemachine, ה-Input System ו-URP.</explanation>
+  </question>
+  <question id="prog_unity_024" level="1">
+    <prompt lang="he">ל-MonoBehaviour יש שדה public int. איפה אפשר לשנות את הערך שלו בלי קוד?</prompt>
+    <answer correct="false">ב-Console</answer>
+    <answer correct="false">ב-Hierarchy</answer>
+    <answer correct="true">ב-Inspector</answer>
+    <answer correct="false">בחלון ה-Project</answer>
+    <explanation lang="he">Unity שומרת שדות public ומציגה אותם ב-Inspector, כך שלכל מופע יכול להיות ערך משלו.</explanation>
+  </question>
+  <question id="prog_unity_025" level="1">
+    <prompt lang="he">מה עושה gameObject.SetActive(false)?</prompt>
+    <answer correct="true">מכבה את האובייקט ומסתירה אותו</answer>
+    <answer correct="false">מוחקת את האובייקט לתמיד</answer>
+    <answer correct="false">מקפיאה רק את הפיזיקה שלו</answer>
+    <answer correct="false">מסתירה אותו ו-Update ממשיכה לרוץ</answer>
+    <explanation lang="he">אובייקט לא פעיל לא מוצג, והרכיבים שלו מפסיקים לקבל קריאות Update. הקריאה SetActive(true) מחזירה אותו.</explanation>
+  </question>
+  <question id="prog_unity_026" level="1">
+    <prompt lang="he">באיזה חלון גוררים אובייקטים עם העכבר כדי לבנות שלב?</prompt>
+    <answer correct="true">Scene view</answer>
+    <answer correct="false">Game view</answer>
+    <answer correct="false">Console</answer>
+    <answer correct="false">Inspector</answer>
+    <explanation lang="he">ה-Scene view הוא חלון העריכה: בוחרים בו אובייקטים ומזיזים, מסובבים ומשנים את גודלם בעזרת הכלים.</explanation>
+  </question>
+  <question id="prog_unity_027" level="1">
+    <prompt lang="he">איזה חלון מציג את כל קובצי הנכסים של הפרויקט, כמו סקריפטים וטקסטורות?</prompt>
+    <answer correct="false">Hierarchy</answer>
+    <answer correct="true">Project</answer>
+    <answer correct="false">Inspector</answer>
+    <answer correct="false">Scene view</answer>
+    <explanation lang="he">חלון ה-Project מציג את הקבצים שבתיקיית Assets ואת החבילות. ה-Hierarchy מציג רק אובייקטים בסצנות פתוחות.</explanation>
+  </question>
+  <question id="prog_unity_028" level="1">
+    <prompt lang="he">אילו ערכים שומר רכיב Transform?</prompt>
+    <answer correct="false">מסה, גרר וכבידה</answer>
+    <answer correct="true">מיקום, סיבוב וקנה מידה</answer>
+    <answer correct="false">צבע, טקסטורה ו-shader</answer>
+    <answer correct="false">עוצמה, גובה צליל וקליפ</answer>
+    <explanation lang="he">Transform שומר מיקום, סיבוב וקנה מידה, וגם את הקשר בין אובייקט להורה ולילדים שלו.</explanation>
+  </question>
+  <question id="prog_unity_029" level="1">
+    <prompt lang="he">גוררים ב-Hierarchy את האובייקט B אל האובייקט A. מה קורה?</prompt>
+    <answer correct="false">B נמחק</answer>
+    <answer correct="false">B מתמזג לתוך A</answer>
+    <answer correct="false">A הופך לילד של B</answer>
+    <answer correct="true">B הופך לאובייקט ילד של A</answer>
+    <explanation lang="he">B הופך לילד של A. ילד זז, מסתובב ומשנה גודל יחד עם ההורה שלו.</explanation>
+  </question>
+  <question id="prog_unity_030" level="1">
+    <prompt lang="he">איזה רכיב מצייר תמונה דו-ממדית (sprite) בתוך הסצנה?</prompt>
+    <answer correct="false">MeshFilter</answer>
+    <answer correct="false">Image2D</answer>
+    <answer correct="true">SpriteRenderer</answer>
+    <answer correct="false">Canvas</answer>
+    <explanation lang="he">SpriteRenderer מצייר sprite בעולם המשחק. בממשק המשתמש, הרכיב Image שעל Canvas מציג sprites.</explanation>
+  </question>
+  <question id="prog_unity_031" level="1">
+    <prompt lang="he">אילו שני רכיבים נדרשים כדי להציג רשת (mesh) של מודל תלת-ממדי?</prompt>
+    <answer correct="false">Rigidbody + MeshCollider</answer>
+    <answer correct="false">Animator + Avatar</answer>
+    <answer correct="true">MeshFilter + MeshRenderer</answer>
+    <answer correct="false">AudioSource + Light</answer>
+    <explanation lang="he">MeshFilter מחזיק את נתוני הרשת, ו-MeshRenderer מצייר אותה עם החומרים שלה. צריך את שניהם כדי לראות את המודל.</explanation>
+  </question>
+  <question id="prog_unity_032" level="1">
+    <prompt lang="he">למה משמש material?</prompt>
+    <answer correct="false">לשמירת ההגדרות של סקריפט</answer>
+    <answer correct="false">להגדרת צורה להתנגשויות</answer>
+    <answer correct="false">להפעלת תנועה מוקלטת</answer>
+    <answer correct="true">לקביעת המראה של משטח</answer>
+    <explanation lang="he">חומר (material) משלב shader עם הגדרות כמו צבע וטקסטורות, וקובע איך מצויר המשטח של mesh.</explanation>
+  </question>
+  <question id="prog_unity_033" level="1">
+    <prompt lang="he">איזו פקודה יוצרת GameObject שיש לו רק Transform, ומשמש לרוב כתיקייה?</prompt>
+    <answer correct="true">Create Empty</answer>
+    <answer correct="false">Create Folder</answer>
+    <answer correct="false">Create Prefab</answer>
+    <answer correct="false">Create Group</answer>
+    <explanation lang="he">ל-GameObject ריק יש רק Transform. הוא נוח כהורה לקיבוץ אובייקטים או כנקודת הופעה.</explanation>
+  </question>
+  <question id="prog_unity_034" level="1">
+    <prompt lang="he">לפי המוסכמה של Unity, יחידה אחת בעולם שווה בערך ל...?</prompt>
+    <answer correct="false">סנטימטר אחד</answer>
+    <answer correct="false">פיקסל אחד</answer>
+    <answer correct="true">מטר אחד</answer>
+    <answer correct="false">רגל אחת</answer>
+    <explanation lang="he">לפי המוסכמה יחידה אחת היא מטר. כוח הכבידה המוגדר מראש הוא מינוס 9.81 בציר Y, כמו על פני כדור הארץ.</explanation>
+  </question>
+  <question id="prog_unity_035" level="1">
+    <prompt lang="he">בתוך MonoBehaviour, למה מתייחס gameObject?</prompt>
+    <answer correct="false">למצלמה הראשית של הסצנה</answer>
+    <answer correct="true">לאובייקט שהסקריפט מחובר אליו</answer>
+    <answer correct="false">לאובייקט הראשון בסצנה</answer>
+    <answer correct="false">ל-prefab הראשי של הפרויקט</answer>
+    <explanation lang="he">gameObject הוא ה-GameObject שהרכיב מחובר אליו, ו-transform הוא ה-Transform של אותו אובייקט.</explanation>
+  </question>
+  <question id="prog_unity_036" level="1">
+    <prompt lang="he">איזו תכונה מחזירה את המצלמה שמסומנת בתג MainCamera?</prompt>
+    <answer correct="false">Camera.first</answer>
+    <answer correct="false">Camera.active</answer>
+    <answer correct="true">Camera.main</answer>
+    <answer correct="false">Camera.player</answer>
+    <explanation lang="he">Camera.main מחזירה את המצלמה הפעילה הראשונה עם התג MainCamera, התג שכבר יש למצלמה בסצנה חדשה.</explanation>
+  </question>
+  <question id="prog_unity_037" level="1">
+    <prompt lang="he">מה זה tag ב-Unity?</prompt>
+    <answer correct="true">תווית שמזהה GameObjects</answer>
+    <answer correct="false">הערה שמצורפת לסקריפט</answer>
+    <answer correct="false">גרסה שמורה של prefab</answer>
+    <answer correct="false">תיקייה בתוך ה-Project</answer>
+    <explanation lang="he">תג כמו Player או Enemy מסמן GameObjects כדי שהקוד יזהה אותם, למשל עם CompareTag("Player").</explanation>
+  </question>
+  <question id="prog_unity_038" level="1">
+    <prompt lang="he">יש שגיאת קומפילציה בסקריפט, ולוחצים על Play. מה קורה?</prompt>
+    <answer correct="false">Unity מדלגת על הסקריפט</answer>
+    <answer correct="true">לא נכנסים ל-Play mode</answer>
+    <answer correct="false">המשחק רץ כרגיל</answer>
+    <answer correct="false">Unity מוחקת את הסקריפט</answer>
+    <explanation lang="he">צריך לתקן את כל שגיאות הקומפילציה לפני שנכנסים ל-Play mode. Unity מציגה אותן ב-Console.</explanation>
+  </question>
+  <question id="prog_unity_039" level="1">
+    <prompt lang="he">איזה רכיב הוא הבחירה המקובלת לטקסט חד ב-UGUI?</prompt>
+    <answer correct="false">GUIText</answer>
+    <answer correct="false">TextLabel</answer>
+    <answer correct="true">TextMeshPro</answer>
+    <answer correct="false">FontRenderer</answer>
+    <explanation lang="he">TextMeshPro מצייר טקסט חד בכל גודל בעזרת גופני SDF, והוא רכיב הטקסט הסטנדרטי ב-UGUI.</explanation>
+  </question>
+  <question id="prog_unity_040" level="1">
+    <prompt lang="he">איפה קונים או מורידים מודלים, כלים וצלילים מוכנים שאחרים יצרו?</prompt>
+    <answer correct="true">Asset Store</answer>
+    <answer correct="false">Unity Hub</answer>
+    <answer correct="false">Unity Cloud</answer>
+    <answer correct="false">Project Settings</answer>
+    <explanation lang="he">ב-Asset Store יש נכסים בחינם ובתשלום. אחרי שמקבלים אותם, מייבאים אותם לפרויקט דרך ה-Package Manager.</explanation>
+  </question>
+  <question id="prog_unity_041" level="2">
+    <prompt lang="he">מה מחזיר Time.deltaTime?</prompt>
+    <answer correct="true">שניות מאז הפריים הקודם</answer>
+    <answer correct="false">פריימים מתחילת המשחק</answer>
+    <answer correct="false">שניות מתחילת המשחק</answer>
+    <answer correct="false">אלפיות שנייה לצעד פיזיקה</answer>
+    <explanation lang="he">deltaTime הוא הזמן בשניות שלקח הפריים הקודם. הכפלת מהירות בו נותנת אותה תנועה בכל קצב פריימים.</explanation>
+  </question>
+  <question id="prog_unity_042" level="2">
+    <prompt lang="he">ב-Update, איזו שורה מזיזה את x ב-5 יחידות לשנייה בכל קצב פריימים?</prompt>
+    <answer correct="false">x += 5;</answer>
+    <answer correct="true">x += 5 * Time.deltaTime;</answer>
+    <answer correct="false">x += 5 / Time.deltaTime;</answer>
+    <answer correct="false">x += 5 * Time.frameCount;</answer>
+    <explanation lang="he">צעדים של 5 * deltaTime בכל פריים מצטברים ל-5 בשנייה. עם x += 5 בלבד האובייקט זז מהר יותר במחשבים מהירים.</explanation>
+  </question>
+  <question id="prog_unity_043" level="2">
+    <prompt lang="he">מה עושה [SerializeField] על שדה private?</prompt>
+    <answer correct="false">הופך את השדה ל-public לסקריפטים אחרים</answer>
+    <answer correct="false">שומר את השדה ב-PlayerPrefs</answer>
+    <answer correct="false">הופך את השדה לקריאה בלבד</answer>
+    <answer correct="true">מציג ושומר אותו ב-Inspector</answer>
+    <explanation lang="he">[SerializeField] גורם ל-Unity לשמור שדה private, כך שהוא מופיע ב-Inspector ועדיין נשאר private בקוד.</explanation>
+  </question>
+  <question id="prog_unity_044" level="2">
+    <prompt lang="he">מה מחזירה GetComponent&lt;Rigidbody&gt;() כשאין לאובייקט Rigidbody?</prompt>
+    <answer correct="false">Rigidbody חדש</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">נזרקת חריגה</answer>
+    <answer correct="false">את ה-Rigidbody של ההורה</answer>
+    <explanation lang="he">GetComponent מחזירה null כשהרכיב חסר. היא לא מוסיפה רכיב ולא מחפשת אצל ההורים.</explanation>
+  </question>
+  <question id="prog_unity_045" level="2">
+    <prompt lang="he">למה עדיף לקרוא ל-GetComponent פעם אחת ב-Awake ולשמור את התוצאה, ולא בכל Update?</prompt>
+    <answer correct="false">אי אפשר לקרוא לה ב-Update</answer>
+    <answer correct="false">התוצאה משתנה בכל פריים</answer>
+    <answer correct="false">ב-Awake היא בטוחה לתהליכונים</answer>
+    <answer correct="true">חיפוש חוזר מבזבז זמן CPU</answer>
+    <explanation lang="he">ל-GetComponent יש עלות. שמירת ההפניה בשדה פעם אחת חוסכת את אותו חיפוש בכל פריים.</explanation>
+  </question>
+  <question id="prog_unity_046" level="2">
+    <prompt lang="he">באיזו מתודה כדאי לשים קוד פיזיקה כמו AddForce כדי לקבל תוצאות יציבות?</prompt>
+    <answer correct="false">Update</answer>
+    <answer correct="false">LateUpdate</answer>
+    <answer correct="false">OnGUI</answer>
+    <answer correct="true">FixedUpdate</answer>
+    <explanation lang="he">FixedUpdate רצה בקצב הקבוע של הפיזיקה, בתיאום עם מנוע הפיזיקה, ולכן כוחות פועלים אותו דבר בכל קצב פריימים.</explanation>
+  </question>
+  <question id="prog_unity_047" level="2">
+    <prompt lang="he">איזו מתודה רצה אחרי כל קריאות Update בפריים, ומתאימה למצלמה שעוקבת אחרי שחקן?</prompt>
+    <answer correct="false">FixedUpdate</answer>
+    <answer correct="false">Start</answer>
+    <answer correct="true">LateUpdate</answer>
+    <answer correct="false">OnEnable</answer>
+    <explanation lang="he">LateUpdate רצה אחרי כל ה-Update, כך שהמצלמה עוקבת אחרי מטרה שכבר זזה בפריים הזה.</explanation>
+  </question>
+  <question id="prog_unity_048" level="2">
+    <prompt lang="he">איך מפעילים את ה-coroutine שמוגדר כ-IEnumerator Fade()?</prompt>
+    <answer correct="false">Fade();</answer>
+    <answer correct="true">StartCoroutine(Fade());</answer>
+    <answer correct="false">Coroutine.Start(Fade());</answer>
+    <answer correct="false">Fade().MoveNextAll();</answer>
+    <explanation lang="he">coroutine רץ רק כשמעבירים אותו ל-StartCoroutine. קריאה ל-Fade() לבד רק יוצרת את האיטרטור ולא מריצה ממנו כלום.</explanation>
+  </question>
+  <question id="prog_unity_049" level="2">
+    <prompt lang="he">בתוך coroutine, מה עושה yield return new WaitForSeconds(2)?</prompt>
+    <answer correct="true">משהה את ה-coroutine ל-2 שניות</answer>
+    <answer correct="false">מקפיא את כל המשחק ל-2 שניות</answer>
+    <answer correct="false">מריץ את ה-coroutine פעמיים</answer>
+    <answer correct="false">מדלג על 2 הפריימים הבאים</answer>
+    <explanation lang="he">רק ה-coroutine מחכה, ושאר המשחק ממשיך לרוץ. אחר כך הוא ממשיך מהשורה שאחרי ה-yield.</explanation>
+  </question>
+  <question id="prog_unity_050" level="2">
+    <prompt lang="he">בתוך coroutine, מה עושה yield return null?</prompt>
+    <answer correct="false">מסיים את ה-coroutine לתמיד</answer>
+    <answer correct="false">זורק חריגת null</answer>
+    <answer correct="false">מחכה שנייה אחת</answer>
+    <answer correct="true">מחכה עד הפריים הבא</answer>
+    <explanation lang="he">yield return null משהה את ה-coroutine וממשיך אותו בפריים הבא. זו הדרך הפשוטה להריץ לולאה פעם בפריים.</explanation>
+  </question>
+  <question id="prog_unity_051" level="2">
+    <prompt lang="he">איזו קריאה טוענת את הסצנה בשם Level2?</prompt>
+    <answer correct="false">SceneManager.Open("Level2")</answer>
+    <answer correct="false">Application.LoadScene("Level2")</answer>
+    <answer correct="true">SceneManager.LoadScene("Level2")</answer>
+    <answer correct="false">GameObject.LoadScene("Level2")</answer>
+    <explanation lang="he">SceneManager.LoadScene, ממרחב השמות UnityEngine.SceneManagement, טוענת סצנה לפי שם או לפי אינדקס ב-build.</explanation>
+  </question>
+  <question id="prog_unity_052" level="2">
+    <prompt lang="he">מה חייב להתקיים בסצנה כדי ש-SceneManager.LoadScene יטען אותה ב-build?</prompt>
+    <answer correct="false">שהיא תהיה פתוחה כרגע ב-Editor</answer>
+    <answer correct="false">שהיא תישמר בתיקיית Resources</answer>
+    <answer correct="true">שתופיע ברשימת הסצנות ל-build</answer>
+    <answer correct="false">שתהיה בה מצלמה עם התג MainCamera</answer>
+    <explanation lang="he">רק סצנות שנוספו לרשימת הסצנות של ה-build (ב-Unity 6, בחלון Build Profiles) נארזות ב-build ואפשר לטעון אותן.</explanation>
+  </question>
+  <question id="prog_unity_053" level="2">
+    <prompt lang="he">מה עושה Destroy(gameObject, 3f)?</prompt>
+    <answer correct="true">משמידה אותו אחרי 3 שניות</answer>
+    <answer correct="false">משמידה אותו אחרי 3 פריימים</answer>
+    <answer correct="false">משמידה אותו ו-3 עותקים שלו</answer>
+    <answer correct="false">מסתירה אותו ל-3 שניות בלבד</answer>
+    <explanation lang="he">הפרמטר השני הוא השהיה בשניות. האובייקט מוסר אחרי שהזמן הזה עובר.</explanation>
+  </question>
+  <question id="prog_unity_054" level="2">
+    <prompt lang="he">מה המשמעות של Quaternion.identity?</prompt>
+    <answer correct="false">סיבוב של 90 מעלות</answer>
+    <answer correct="false">סיבוב אקראי</answer>
+    <answer correct="false">סיבוב לא תקין</answer>
+    <answer correct="true">אין סיבוב בכלל</answer>
+    <explanation lang="he">Quaternion.identity הוא הערך שמייצג היעדר סיבוב, ומעבירים אותו הרבה ל-Instantiate כדי ליצור אובייקטים לא מסובבים.</explanation>
+  </question>
+  <question id="prog_unity_055" level="2">
+    <prompt lang="he">מה זה localPosition של GameObject שהוא ילד?</prompt>
+    <answer correct="false">המיקום שלו בקואורדינטות העולם</answer>
+    <answer correct="true">המיקום שלו ביחס להורה</answer>
+    <answer correct="false">המיקום שלו על המסך בפיקסלים</answer>
+    <answer correct="false">המיקום שלו כשהמשחק התחיל</answer>
+    <explanation lang="he">localPosition נמדד ביחס למיקום ולסיבוב של ההורה. position הוא תמיד בקואורדינטות העולם.</explanation>
+  </question>
+  <question id="prog_unity_056" level="2">
+    <prompt lang="he">ב-Input Manager הישן, איזו מתודה מחזירה true רק בפריים שבו המקש נלחץ?</prompt>
+    <answer correct="true">Input.GetKeyDown</answer>
+    <answer correct="false">Input.GetKey</answer>
+    <answer correct="false">Input.GetKeyUp</answer>
+    <answer correct="false">Input.GetAxis</answer>
+    <explanation lang="he">GetKeyDown מחזירה true בפריים אחד כשהמקש נלחץ, GetKey בכל פריים שבו הוא מוחזק, ו-GetKeyUp כשהוא משתחרר.</explanation>
+  </question>
+  <question id="prog_unity_057" level="2">
+    <prompt lang="he">בחבילת Input System, מה ממפה מקשים, גיימפדים ומגע לפעולות במשחק?</prompt>
+    <answer correct="true">Input Actions</answer>
+    <answer correct="false">Input Axes</answer>
+    <answer correct="false">Key Tables</answer>
+    <answer correct="false">Control Maps</answer>
+    <explanation lang="he">ה-Input System מגדיר פעולות כמו Jump או Move ומקשר אותן להתקנים, לרוב בנכס Input Actions. צירים (Axes) שייכים למערכת הישנה.</explanation>
+  </question>
+  <question id="prog_unity_058" level="2">
+    <prompt lang="he">איזו קריאה דוחפת את ה-Rigidbody rb דרך מנוע הפיזיקה?</prompt>
+    <answer correct="false">rb.Push(Vector3.up)</answer>
+    <answer correct="false">rb.Throw(Vector3.up)</answer>
+    <answer correct="true">rb.AddForce(Vector3.up)</answer>
+    <answer correct="false">rb.ApplyPush(Vector3.up)</answer>
+    <explanation lang="he">AddForce מפעילה כוח שמנוע הפיזיקה הופך לתנועה, בהתחשב במסה של הגוף.</explanation>
+  </question>
+  <question id="prog_unity_059" level="2">
+    <prompt lang="he">איזו תיבת סימון ב-Collider מאפשרת לעבור דרכו ועדיין מדווחת על החפיפה?</prompt>
+    <answer correct="false">Is Kinematic</answer>
+    <answer correct="true">Is Trigger</answer>
+    <answer correct="false">Convex</answer>
+    <answer correct="false">Use Gravity</answer>
+    <explanation lang="he">Collider שהוא trigger לא חוסם דבר. הוא מדווח על חפיפות דרך OnTriggerEnter, OnTriggerStay ו-OnTriggerExit.</explanation>
+  </question>
+  <question id="prog_unity_060" level="2">
+    <prompt lang="he">איזו חתימת מתודה מקבלת חפיפה עם trigger בתלת-ממד?</prompt>
+    <answer correct="false">void OnCollisionEnter(Collider other)</answer>
+    <answer correct="false">void OnTriggerHit(Collider other)</answer>
+    <answer correct="true">void OnTriggerEnter(Collider other)</answer>
+    <answer correct="false">void OnTriggerEnter(Collision c)</answer>
+    <explanation lang="he">OnTriggerEnter מקבלת את ה-Collider השני. OnCollisionEnter מקבלת אובייקט Collision עם פרטי המגע.</explanation>
+  </question>
+  <question id="prog_unity_061" level="2">
+    <prompt lang="he">מה עושה Physics.Raycast?</prompt>
+    <answer correct="true">שולחת קרן ומדווחת על פגיעה</answer>
+    <answer correct="false">מציירת לייזר ב-Game view</answer>
+    <answer correct="false">מזיזה אובייקט בקו ישר</answer>
+    <answer correct="false">מאירה אובייקטים בכיוון אחד</answer>
+    <explanation lang="he">Physics.Raycast בודקת קרן מול colliders ומחזירה true אם פגעה, ופרמטר out RaycastHit נותן את הפרטים.</explanation>
+  </question>
+  <question id="prog_unity_062" level="2">
+    <prompt lang="he">למה משמש הרכיב Animator?</prompt>
+    <answer correct="false">הקלטת וידאו של המשחק</answer>
+    <answer correct="false">הזזת אובייקטים בפיזיקה</answer>
+    <answer correct="false">בניית מודלים תלת-ממדיים</answer>
+    <answer correct="true">הפעלת מצבי אנימציה</answer>
+    <explanation lang="he">ה-Animator מריץ Animator Controller: מכונת מצבים של קליפי אנימציה, עם מעברים שנשלטים על ידי פרמטרים.</explanation>
+  </question>
+  <question id="prog_unity_063" level="2">
+    <prompt lang="he">איזו קריאה מפעילה את פרמטר ה-trigger בשם Jump ב-Animator?</prompt>
+    <answer correct="false">animator.ResetTrigger("Jump")</answer>
+    <answer correct="true">animator.SetTrigger("Jump")</answer>
+    <answer correct="false">animator.Fire("Jump")</answer>
+    <answer correct="false">animator.Trigger("Jump")</answer>
+    <explanation lang="he">SetTrigger מדליקה פרמטר trigger, שמפעיל מעבר פעם אחת ואז מתאפס מעצמו. ResetTrigger מנקה אותו.</explanation>
+  </question>
+  <question id="prog_unity_064" level="2">
+    <prompt lang="he">באיזה מצב רינדור של Canvas ה-UI מצויר מעל הכול, בלי צורך במצלמה?</prompt>
+    <answer correct="false">Screen Space - Camera</answer>
+    <answer correct="false">World Space</answer>
+    <answer correct="false">Camera Stack</answer>
+    <answer correct="true">Screen Space - Overlay</answer>
+    <explanation lang="he">Overlay מצייר את ה-UI על כל המסך אחרי הסצנה. Screen Space - Camera ו-World Space צריכים מצלמה.</explanation>
+  </question>
+  <question id="prog_unity_065" level="2">
+    <prompt lang="he">איזה אובייקט בסצנה נדרש כדי שכפתורי UI יקבלו לחיצות?</prompt>
+    <answer correct="false">AudioListener</answer>
+    <answer correct="false">InputManager</answer>
+    <answer correct="true">EventSystem</answer>
+    <answer correct="false">UIController</answer>
+    <explanation lang="he">ה-EventSystem שולח אירועי מצביע ומקלדת לרכיבי ה-UI. בלעדיו כפתורים לא מגיבים ללחיצות.</explanation>
+  </question>
+  <question id="prog_unity_066" level="2">
+    <prompt lang="he">איזו שורה גורמת לכפתור ה-UGUI בשם btn להריץ את OnPlay() בלחיצה?</prompt>
+    <answer correct="true">btn.onClick.AddListener(OnPlay);</answer>
+    <answer correct="false">btn.onClick.Invoke(OnPlay);</answer>
+    <answer correct="false">btn.onPress.AddListener(OnPlay);</answer>
+    <answer correct="false">btn.AddClickListener(OnPlay);</answer>
+    <explanation lang="he">לכפתור UGUI יש onClick, שהוא UnityEvent. AddListener רושמת מתודה, ואילו Invoke מפעילה את האירוע.</explanation>
+  </question>
+  <question id="prog_unity_067" level="2">
+    <prompt lang="he">על מה שולטים העוגנים (anchors) של RectTransform?</prompt>
+    <answer correct="false">איזו מצלמה מציירת את הרכיב</answer>
+    <answer correct="false">באיזה סדר הרכיבים מצוירים</answer>
+    <answer correct="false">איזה מגע יכול ללחוץ עליו</answer>
+    <answer correct="true">המיקום שלו כשההורה משנה גודל</answer>
+    <explanation lang="he">העוגנים מצמידים את הקצוות או המרכז של רכיב לנקודות בהורה, כך שהפריסה מתאימה את עצמה לגדלי מסך שונים.</explanation>
+  </question>
+  <question id="prog_unity_068" level="2">
+    <prompt lang="he">מה זה prefab variant?</prompt>
+    <answer correct="false">prefab שהועתק לפלטפורמה אחרת</answer>
+    <answer correct="true">prefab שיורש מ-prefab אחר</answer>
+    <answer correct="false">prefab עם ערכים אקראיים בהתחלה</answer>
+    <answer correct="false">prefab שנשמר בפורמט ישן</answer>
+    <explanation lang="he">variant יורש הכול מה-prefab הבסיסי ושומר רק את השינויים שלו. שינויים בבסיס ממשיכים לעבור אליו.</explanation>
+  </question>
+  <question id="prog_unity_069" level="2">
+    <prompt lang="he">איך מעבירים את השינויים שנעשו במופע של prefab אל נכס ה-prefab עצמו?</prompt>
+    <answer correct="false">File &gt; Save Project</answer>
+    <answer correct="false">Edit &gt; Duplicate</answer>
+    <answer correct="true">Overrides &gt; Apply All</answer>
+    <answer correct="false">Overrides &gt; Revert All</answer>
+    <explanation lang="he">תפריט Overrides ב-Inspector מציג את השינויים של המופע. Apply All כותב אותם ל-prefab, ו-Revert All מבטל אותם.</explanation>
+  </question>
+  <question id="prog_unity_070" level="2">
+    <prompt lang="he">למה משמש ScriptableObject בעיקר?</prompt>
+    <answer correct="false">הרצת קוד בכל פריים על GameObjects</answer>
+    <answer correct="false">רינדור sprites בסצנה דו-ממדית</answer>
+    <answer correct="false">זיהוי פגיעות בין colliders</answer>
+    <answer correct="true">שמירת נתונים משותפים כנכס</answer>
+    <explanation lang="he">ScriptableObject הוא מכל נתונים שנשמר כנכס. אובייקטים רבים יכולים להפנות אליו, למשל להגדרות של נשק או של שלב.</explanation>
+  </question>
+  <question id="prog_unity_071" level="2">
+    <prompt lang="he">איזה attribute מוסיף טיפוס של ScriptableObject לתפריט Assets &gt; Create?</prompt>
+    <answer correct="false">[RequireComponent]</answer>
+    <answer correct="true">[CreateAssetMenu]</answer>
+    <answer correct="false">[AddComponentMenu]</answer>
+    <answer correct="false">[SerializeField]</answer>
+    <explanation lang="he">[CreateAssetMenu] מאפשר ליצור נכסים חדשים מטיפוס ה-ScriptableObject הזה מתוך התפריט Assets &gt; Create.</explanation>
+  </question>
+  <question id="prog_unity_072" level="2">
+    <prompt lang="he">למה חייבים לשמור קובצי .meta בניהול הגרסאות יחד עם הנכסים?</prompt>
+    <answer correct="false">הם מאיצים את ה-commits ב-Git</answer>
+    <answer correct="false">הם שומרים את התאורה האפויה של הסצנה</answer>
+    <answer correct="false">הם שומרים את פריסת החלונות של ה-Editor</answer>
+    <answer correct="true">הם מכילים GUID והגדרות ייבוא</answer>
+    <explanation lang="he">Unity מקשרת בין נכסים לפי ה-GUID שבקובץ ה-.meta. אובדן הקובץ שובר כל הפניה לאותו נכס.</explanation>
+  </question>
+  <question id="prog_unity_073" level="2">
+    <prompt lang="he">ל-MonoBehaviour יש public static int score. האם הוא יופיע ב-Inspector?</prompt>
+    <answer correct="false">כן, כמו כל שדה public</answer>
+    <answer correct="true">לא, Unity מתעלמת מ-static</answer>
+    <answer correct="false">רק בזמן Play mode</answer>
+    <answer correct="false">כן, אם המחלקה מסומנת [Serializable]</answer>
+    <explanation lang="he">Unity שומרת רק שדות של מופע. שדות static, const ו-readonly לא נשמרים ולא מוצגים ב-Inspector.</explanation>
+  </question>
+  <question id="prog_unity_074" level="2">
+    <prompt lang="he">האם BoxCollider2D יכול להתנגש ב-BoxCollider תלת-ממדי?</prompt>
+    <answer correct="true">לא, עולמות ה-2D וה-3D נפרדים</answer>
+    <answer correct="false">כן, כשלשניהם יש Rigidbody</answer>
+    <answer correct="false">כן, אבל רק בצירים X ו-Y</answer>
+    <answer correct="false">כן, אם הם באותה שכבה</answer>
+    <explanation lang="he">הפיזיקה הדו-ממדית (Box2D) והתלת-ממדית (PhysX) הן עולמות נפרדים. colliders דו-ממדיים פוגשים רק colliders דו-ממדיים.</explanation>
+  </question>
+  <question id="prog_unity_075" level="2">
+    <prompt lang="he">איזו הודעה רצה כשאובייקט עם Rigidbody2D פוגע ב-collider דו-ממדי שאינו trigger?</prompt>
+    <answer correct="false">OnCollisionEnter</answer>
+    <answer correct="false">OnTriggerEnter2D</answer>
+    <answer correct="true">OnCollisionEnter2D</answer>
+    <answer correct="false">OnContact2D</answer>
+    <explanation lang="he">ב-2D משתמשים בגרסאות עם הסיומת 2D, כמו OnCollisionEnter2D(Collision2D). הגרסה התלת-ממדית לא תיקרא.</explanation>
+  </question>
+  <question id="prog_unity_076" level="2">
+    <prompt lang="he">איזו מתודה של Debug כותבת ל-Console הודעת שגיאה אדומה?</prompt>
+    <answer correct="false">Debug.LogWarning</answer>
+    <answer correct="false">Debug.DrawLine</answer>
+    <answer correct="false">Debug.Break</answer>
+    <answer correct="true">Debug.LogError</answer>
+    <explanation lang="he">Debug.LogError רושמת שגיאה ו-LogWarning אזהרה צהובה. DrawLine מציירת ב-Scene view, ו-Break משהה את ה-Editor.</explanation>
+  </question>
+  <question id="prog_unity_077" level="2">
+    <prompt lang="he">מה עושה DontDestroyOnLoad(gameObject)?</prompt>
+    <answer correct="false">גורם לקריאות Destroy עליו להיכשל</answer>
+    <answer correct="false">שומר אותו בדיסק כשהמשחק נסגר</answer>
+    <answer correct="false">טוען אותו מחדש בכל סצנה חדשה</answer>
+    <answer correct="true">משאיר אותו כשנטענת סצנה חדשה</answer>
+    <explanation lang="he">האובייקט עובר לסצנה מיוחדת שלא נפרקת, ולכן הוא שורד את SceneManager.LoadScene. עדיין אפשר להשמיד אותו עם Destroy.</explanation>
+  </question>
+  <question id="prog_unity_078" level="2">
+    <prompt lang="he">איזו הטלה של מצלמה מקובלת במשחקי 2D?</prompt>
+    <answer correct="false">Perspective</answer>
+    <answer correct="true">Orthographic</answer>
+    <answer correct="false">Fisheye</answer>
+    <answer correct="false">Panoramic</answer>
+    <explanation lang="he">בהטלה אורתוגרפית אין פרספקטיבה: אובייקטים שומרים על גודלם בכל מרחק, וזה מתאים למשחקי 2D.</explanation>
+  </question>
+  <question id="prog_unity_079" level="2">
+    <prompt lang="he">מה עושה האפשרות Error Pause בחלון ה-Console?</prompt>
+    <answer correct="false">מסתירה את כל השגיאות ברשימה</answer>
+    <answer correct="false">מונעת רישום של שגיאות</answer>
+    <answer correct="true">משהה את המשחק בכל שגיאה שנרשמת</answer>
+    <answer correct="false">עוצרת את ה-build אחרי שגיאה</answer>
+    <explanation lang="he">כש-Error Pause פעיל, ה-Editor משהה את Play mode ברגע שנרשמת שגיאה, למשל חריגה, ומקפיא את המצב לבדיקה.</explanation>
+  </question>
+  <question id="prog_unity_080" level="2">
+    <prompt lang="he">ב-Scene view, אילו מקשים בוחרים את כלי ההזזה, הסיבוב וקנה המידה?</prompt>
+    <answer correct="false">M, R ו-S</answer>
+    <answer correct="false">1, 2 ו-3</answer>
+    <answer correct="true">W, E ו-R</answer>
+    <answer correct="false">A, S ו-D</answer>
+    <explanation lang="he">W הוא כלי ההזזה, E כלי הסיבוב ו-R כלי קנה המידה. Q הוא כלי היד ו-T כלי ה-Rect.</explanation>
+  </question>
+  <question id="prog_unity_081" level="3">
+    <prompt lang="he">באיזה סדר רצות המתודות האלה בסקריפט אחד על GameObject פעיל?</prompt>
+    <answer correct="false">Start, Awake, OnEnable</answer>
+    <answer correct="false">OnEnable, Awake, Start</answer>
+    <answer correct="false">Awake, Start, OnEnable</answer>
+    <answer correct="true">Awake, OnEnable, Start</answer>
+    <explanation lang="he">Awake רצה ראשונה, אחריה OnEnable כשהרכיב נעשה פעיל, ו-Start ממש לפני ה-Update הראשון.</explanation>
+  </question>
+  <question id="prog_unity_082" level="3">
+    <prompt lang="he">כמה פעמים FixedUpdate יכולה לרוץ בפריים אחד?</prompt>
+    <answer correct="false">תמיד בדיוק פעם אחת בפריים</answer>
+    <answer correct="false">פעם אחת בכל פריים שני</answer>
+    <answer correct="false">פעם בפריים, אף פעם לא אפס</answer>
+    <answer correct="true">אפס, אחת או כמה פעמים</answer>
+    <explanation lang="he">FixedUpdate שומרת על קצב קבוע. בפריים איטי היא רצה כמה פעמים כדי להדביק את הקצב, ובפריים מהיר אולי בכלל לא.</explanation>
+  </question>
+  <question id="prog_unity_083" level="3">
+    <prompt lang="he">מה ערך ברירת המחדל של Fixed Timestep (כלומר Time.fixedDeltaTime)?</prompt>
+    <answer correct="true">0.02 שניות (50 Hz)</answer>
+    <answer correct="false">0.016 שניות (60 Hz)</answer>
+    <answer correct="false">0.033 שניות (30 Hz)</answer>
+    <answer correct="false">0.01 שניות (100 Hz)</answer>
+    <explanation lang="he">כברירת מחדל הפיזיקה מתקדמת כל 0.02 שניות, 50 פעמים בשנייה. הערך נקבע ב-Project Settings &gt; Time.</explanation>
+  </question>
+  <question id="prog_unity_084" level="3">
+    <prompt lang="he">איזה זוג מתודות הוא המקום המקובל להירשם לאירועים ולבטל את ההרשמה?</prompt>
+    <answer correct="false">Awake / Start</answer>
+    <answer correct="false">Update / LateUpdate</answer>
+    <answer correct="false">Start / OnApplicationQuit</answer>
+    <answer correct="true">OnEnable / OnDisable</answer>
+    <explanation lang="he">OnEnable ו-OnDisable רצות בכל פעם שהרכיב מופעל או מכובה, כך שההאזנה תואמת את מצב הרכיב.</explanation>
+  </question>
+  <question id="prog_unity_085" level="3">
+    <prompt lang="he">אחרי קריאה ל-Destroy(obj), מתי האובייקט מוסר בפועל?</prompt>
+    <answer correct="true">בסוף לולאת ה-Update הנוכחית</answer>
+    <answer correct="false">מיד, עוד לפני שהשורה הבאה רצה</answer>
+    <answer correct="false">רק כשנטענת הסצנה הבאה</answer>
+    <answer correct="false">כשמנגנון איסוף הזבל רץ</answer>
+    <explanation lang="he">Destroy נדחית: האובייקט מוסר אחרי לולאת ה-Update הנוכחית ולפני הרינדור. DestroyImmediate מוחקת מיד.</explanation>
+  </question>
+  <question id="prog_unity_086" level="3">
+    <prompt lang="he">למה כדאי להימנע מקריאה ל-GameObject.Find("Boss") בתוך Update?</prompt>
+    <answer correct="false">היא עובדת רק ב-Editor</answer>
+    <answer correct="false">היא מחזירה null ב-build</answer>
+    <answer correct="true">היא סורקת את הסצנה בכל קריאה</answer>
+    <answer correct="false">היא יוצרת Boss חדש בכל פעם</answer>
+    <explanation lang="he">Find עוברת על האובייקטים הפעילים ומשווה שמות בכל קריאה. עדיף למצוא פעם אחת ב-Start, או לקבל הפניה, ולשמור אותה.</explanation>
+  </question>
+  <question id="prog_unity_087" level="3">
+    <prompt lang="he">למה להשתמש ב-object pool לקליעים?</prompt>
+    <answer correct="false">קליעים ב-pool מתעלמים מפגיעות</answer>
+    <answer correct="false">הוא גורם לקליעים לטוס ישר</answer>
+    <answer correct="false">הוא שומר על המהירות של הקליעים</answer>
+    <answer correct="true">חוסך את עלות Instantiate/Destroy</answer>
+    <explanation lang="he">יצירה והשמדה של אובייקטים רבים עולות זמן CPU ויוצרות זבל. pool מכבה אובייקטים ומשתמש בהם שוב אחר כך.</explanation>
+  </question>
+  <question id="prog_unity_088" level="3">
+    <prompt lang="he">ממה WaitForSecondsRealtime לא מושפע, בניגוד ל-WaitForSeconds?</prompt>
+    <answer correct="false">מקצב הפריימים</answer>
+    <answer correct="true">מ-Time.timeScale</answer>
+    <answer correct="false">מהפוקוס של האפליקציה</answer>
+    <answer correct="false">מעדכוני הפיזיקה</answer>
+    <explanation lang="he">WaitForSeconds משתמש בזמן שמוכפל ב-timeScale, ולכן נתקע כש-timeScale הוא 0. WaitForSecondsRealtime מחכה בזמן אמיתי.</explanation>
+  </question>
+  <question id="prog_unity_089" level="3">
+    <prompt lang="he">כש-Time.timeScale = 0, מה מהבאים ממשיך להיקרא בכל פריים?</prompt>
+    <answer correct="true">Update</answer>
+    <answer correct="false">FixedUpdate</answer>
+    <answer correct="false">coroutines שמחכים ב-WaitForSeconds</answer>
+    <answer correct="false">OnCollisionStay</answer>
+    <explanation lang="he">timeScale 0 עוצר את FixedUpdate, את הפיזיקה ואת WaitForSeconds, אבל Update ממשיכה לרוץ עם deltaTime של 0.</explanation>
+  </question>
+  <question id="prog_unity_090" level="3">
+    <prompt lang="he">שני אובייקטים עם colliders, אחד מהם trigger, חופפים. מה עוד צריך כדי ש-OnTriggerEnter יופעל?</prompt>
+    <answer correct="false">Rigidbody על שניהם</answer>
+    <answer correct="false">תג זהה על שני האובייקטים</answer>
+    <answer correct="true">Rigidbody על אחד מהם לפחות</answer>
+    <answer correct="false">כלום, הוא מופעל מעצמו</answer>
+    <explanation lang="he">אירועי trigger דורשים Rigidbody (גם kinematic מתאים) על אחד האובייקטים לפחות. שני colliders סטטיים לא מדווחים על חפיפה.</explanation>
+  </question>
+  <question id="prog_unity_091" level="3">
+    <prompt lang="he">כדי ש-OnCollisionEnter יופעל (בלי triggers), מה חייב להיות לאחד משני האובייקטים לפחות?</prompt>
+    <answer correct="true">Rigidbody שאינו kinematic</answer>
+    <answer correct="false">רק Rigidbody שהוא kinematic</answer>
+    <answer correct="false">collider שמוגדר כ-trigger</answer>
+    <answer correct="false">CharacterController</answer>
+    <explanation lang="he">הודעות התנגשות דורשות Rigidbody דינמי (לא kinematic) בצד אחד לפחות. ל-triggers יש את OnTriggerEnter.</explanation>
+  </question>
+  <question id="prog_unity_092" level="3">
+    <prompt lang="he">איפה אפשר לקבוע שהשכבה Bullet לעולם לא תתנגש בשכבה Player?</prompt>
+    <answer correct="false">ברשימת התגים של ה-Tag Manager</answer>
+    <answer correct="false">ב-Culling Mask של המצלמה</answer>
+    <answer correct="true">ב-Layer Collision Matrix</answer>
+    <answer correct="false">ב-Constraints של ה-Rigidbody</answer>
+    <explanation lang="he">ב-Project Settings &gt; Physics יש Layer Collision Matrix, ושם קובעים לכל זוג שכבות אם הן מתנגשות.</explanation>
+  </question>
+  <question id="prog_unity_093" level="3">
+    <prompt lang="he">איזה int הוא מסכת השכבות שבוחרת רק את שכבה 8?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="true">1 &lt;&lt; 8</answer>
+    <answer correct="false">1 &gt;&gt; 8</answer>
+    <answer correct="false">8 &lt;&lt; 1</answer>
+    <explanation lang="he">LayerMask הוא שדה ביטים: ביט n מייצג את שכבה n, ולכן 1 &lt;&lt; 8 בוחר רק את שכבה 8. LayerMask.GetMask בונה מסכה לפי שמות.</explanation>
+  </question>
+  <question id="prog_unity_094" level="3">
+    <prompt lang="he">איזו בעיה פותר interpolation של Rigidbody?</prompt>
+    <answer correct="false">אובייקטים שעוברים דרך קירות דקים</answer>
+    <answer correct="true">ריצוד בין צעדי הפיזיקה</answer>
+    <answer correct="false">מסה שגויה לאובייקטים מוגדלים</answer>
+    <answer correct="false">התנגשויות שלא מדווחות</answer>
+    <explanation lang="he">הפיזיקה רצה בקצב משלה. interpolation מחליק את המיקום המוצג בין הצעדים, בלי לשנות את הסימולציה עצמה.</explanation>
+  </question>
+  <question id="prog_unity_095" level="3">
+    <prompt lang="he">קליע מהיר עובר לפעמים דרך קירות דקים. איזו הגדרה של Rigidbody עוזרת?</prompt>
+    <answer correct="true">זיהוי התנגשויות Continuous</answer>
+    <answer correct="false">זיהוי התנגשויות Discrete</answer>
+    <answer correct="false">Interpolation במצב Extrapolate</answer>
+    <answer correct="false">מסה גבוהה יותר ל-Rigidbody</answer>
+    <explanation lang="he">זיהוי Discrete בודק רק בכל צעד, ולכן עצמים מהירים יכולים לדלג דרך קיר. Continuous בודק גם את התנועה שבין הצעדים.</explanation>
+  </question>
+  <question id="prog_unity_096" level="3">
+    <prompt lang="he">Destroy(enemy) רצה בפריים הקודם, אבל שדה עדיין מחזיק אותו. מה מחזיר enemy == null?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">NullReferenceException</answer>
+    <answer correct="false">MissingReferenceException</answer>
+    <answer correct="true">true</answer>
+    <explanation lang="he">Unity דורסת את == לאובייקטים שלה, ולכן אובייקט מושמד נחשב שווה ל-null, אף שההפניה ב-C# עצמה אינה null.</explanation>
+  </question>
+  <question id="prog_unity_097" level="3">
+    <prompt lang="he">איזה מטיפוסי השדות האלה ה-serializer של Unity לא מציג ב-Inspector?</prompt>
+    <answer correct="false">List&lt;Vector3&gt;</answer>
+    <answer correct="true">Dictionary&lt;int, int&gt;</answer>
+    <answer correct="false">Color[]</answer>
+    <answer correct="false">GameObject</answer>
+    <explanation lang="he">ה-serializer של Unity לא תומך ב-Dictionary. רשימות ומערכים של טיפוסים נתמכים, כמו List&lt;Vector3&gt; ו-Color[], כן עובדים.</explanation>
+  </question>
+  <question id="prog_unity_098" level="3">
+    <prompt lang="he">איזה attribute על המחלקה Stats מאפשר לשדה public מטיפוס Stats להופיע ב-Inspector?</prompt>
+    <answer correct="true">[System.Serializable]</answer>
+    <answer correct="false">[ExecuteInEditMode]</answer>
+    <answer correct="false">[RequireComponent]</answer>
+    <answer correct="false">[DisallowMultipleComponent]</answer>
+    <explanation lang="he">מחלקה או struct מותאמים אישית צריכים את [System.Serializable] כדי ש-Unity תשמור אותם בתוך הרכיב.</explanation>
+  </question>
+  <question id="prog_unity_099" level="3">
+    <prompt lang="he">מהי הדרך הנכונה ליצור רכיב Enemy על ה-GameObject בשם go בזמן ריצה?</prompt>
+    <answer correct="false">go.Add(new Enemy())</answer>
+    <answer correct="true">go.AddComponent&lt;Enemy&gt;()</answer>
+    <answer correct="false">go.components.Add(new Enemy())</answer>
+    <answer correct="false">new Enemy(go)</answer>
+    <explanation lang="he">רכיבי MonoBehaviour נוצרים רק עם AddComponent. יצירה עם new נותנת אובייקט פגום ש-Unity לא מנהלת, ומופיעה אזהרה.</explanation>
+  </question>
+  <question id="prog_unity_100" level="3">
+    <prompt lang="he">למה Transform שומר סיבוב כ-Quaternion ולא כזוויות אוילר?</prompt>
+    <answer correct="false">הוא תופס פחות זיכרון מ-3 מספרים</answer>
+    <answer correct="false">כרטיסי מסך קוראים רק קווטרניונים</answer>
+    <answer correct="true">הוא מונע gimbal lock</answer>
+    <answer correct="false">הוא שומר זוויות במעלות שלמות</answer>
+    <explanation lang="he">בקווטרניונים אין gimbal lock, והמעבר בין סיבובים חלק. ה-Inspector מציג זוויות אוילר רק לנוחות.</explanation>
+  </question>
+  <question id="prog_unity_101" level="3">
+    <prompt lang="he">איזו קריאה יוצרת סיבוב של 90 מעלות סביב ציר Y?</prompt>
+    <answer correct="false">new Quaternion(0, 90, 0, 0)</answer>
+    <answer correct="false">Quaternion.Euler(90, 0, 0)</answer>
+    <answer correct="false">Quaternion.Angle(0, 90, 0)</answer>
+    <answer correct="true">Quaternion.Euler(0, 90, 0)</answer>
+    <explanation lang="he">Quaternion.Euler מקבלת זוויות במעלות סביב X, Y ו-Z. הרכיבים x, y, z, w של קווטרניון אינם זוויות.</explanation>
+  </question>
+  <question id="prog_unity_102" level="3">
+    <prompt lang="he">מה עושה transform.Rotate(0, 90 * Time.deltaTime, 0) בתוך Update?</prompt>
+    <answer correct="false">מסתובב 90 מעלות פעם אחת ונעצר</answer>
+    <answer correct="false">פונה לזווית 90 בכל פריים מחדש</answer>
+    <answer correct="false">מסתובב 90 מעלות בכל פריים סביב X</answer>
+    <answer correct="true">מסתובב 90 מעלות בשנייה סביב Y</answer>
+    <explanation lang="he">Rotate מוסיפה לסיבוב הנוכחי בכל קריאה. בהכפלה ב-deltaTime הצעדים מצטברים ל-90 מעלות בכל שנייה.</explanation>
+  </question>
+  <question id="prog_unity_103" level="3">
+    <prompt lang="he">קנה המידה של ההורה הוא (2, 2, 2) וה-localScale של הילד הוא (1, 1, 1). באיזה גודל הילד ייראה?</prompt>
+    <answer correct="false">בגודל הרגיל שלו</answer>
+    <answer correct="false">בחצי מהגודל הרגיל</answer>
+    <answer correct="true">פי 2 מהגודל הרגיל</answer>
+    <answer correct="false">פי 4 מהגודל הרגיל</answer>
+    <explanation lang="he">קנה מידה מוכפל לאורך ההיררכיה, ולכן קנה המידה של הילד בעולם (lossyScale) הוא 2. קנה המידה של ילד יחסי להורה.</explanation>
+  </question>
+  <question id="prog_unity_104" level="3">
+    <prompt lang="he">איזה מצב של Canvas Scaler גורם ל-UI לגדול ולקטון לפי רזולוציית המסך?</prompt>
+    <answer correct="true">Scale With Screen Size</answer>
+    <answer correct="false">Constant Pixel Size</answer>
+    <answer correct="false">Constant Physical Size</answer>
+    <answer correct="false">Expand To Fit</answer>
+    <explanation lang="he">Scale With Screen Size משנה את גודל ה-UI לפי רזולוציית ייחוס. Constant Pixel Size שומר על גודל קבוע בפיקסלים.</explanation>
+  </question>
+  <question id="prog_unity_105" level="3">
+    <prompt lang="he">איזה רכיב על Canvas מאפשר לרכיבי ה-UI שלו לקבל לחיצות?</prompt>
+    <answer correct="false">Canvas Group</answer>
+    <answer correct="false">Physics Raycaster</answer>
+    <answer correct="false">Layout Element</answer>
+    <answer correct="true">Graphic Raycaster</answer>
+    <explanation lang="he">ה-Graphic Raycaster מוצא אילו רכיבי UI נמצאים מתחת למצביע ומעביר זאת ל-EventSystem. Physics Raycaster משמש לאובייקטים תלת-ממדיים.</explanation>
+  </question>
+  <question id="prog_unity_106" level="3">
+    <prompt lang="he">בתוך Canvas אחד, איזה רכיב UI מצויר מעל האחרים?</prompt>
+    <answer correct="false">זה שנמצא גבוה יותר ב-Hierarchy</answer>
+    <answer correct="true">זה שנמצא נמוך יותר ב-Hierarchy</answer>
+    <answer correct="false">זה שערך ה-Z שלו גדול יותר</answer>
+    <answer correct="false">זה שנוצר ראשון</answer>
+    <explanation lang="he">בתוך Canvas, אחים מצוירים לפי הסדר ב-Hierarchy, ולכן הילד האחרון מצויר אחרון ומופיע מעל.</explanation>
+  </question>
+  <question id="prog_unity_107" level="3">
+    <prompt lang="he">אילו שני סוגי קבצים מתארים פריסה ועיצוב ב-UI Toolkit?</prompt>
+    <answer correct="false">XAML ו-CSS</answer>
+    <answer correct="true">UXML ו-USS</answer>
+    <answer correct="false">HTML ו-SCSS</answer>
+    <answer correct="false">JSON ו-USS</answer>
+    <explanation lang="he">UI Toolkit בונה ממשק מקובצי UXML ומעצב אותו ב-USS, שפה שדומה ל-CSS. רכיב UIDocument מציג אותו בסצנה.</explanation>
+  </question>
+  <question id="prog_unity_108" level="3">
+    <prompt lang="he">מה המשמעות של Has Exit Time במעבר של Animator?</prompt>
+    <answer correct="false">מופעל רק כשמדליקים trigger</answer>
+    <answer correct="false">יוצא ממכונת המצבים בסוף</answer>
+    <answer correct="false">מנגן קודם את הקליפ לאחור</answer>
+    <answer correct="true">מחכה לנקודה מסוימת בקליפ</answer>
+    <explanation lang="he">עם Has Exit Time המעבר יכול להתחיל רק אחרי שהקליפ מגיע לזמן היציאה (נקודה יחסית), בנוסף לתנאים שהוגדרו.</explanation>
+  </question>
+  <question id="prog_unity_109" level="3">
+    <prompt lang="he">מה עושה Apply Root Motion ב-Animator?</prompt>
+    <answer correct="false">מזיז את המצלמה עם עצם השורש</answer>
+    <answer correct="false">מצמיד את הדמות לקרקע</answer>
+    <answer correct="false">מנגן אנימציות רק על השורש</answer>
+    <answer correct="true">נותן לאנימציה להזיז את האובייקט</answer>
+    <explanation lang="he">עם root motion, התנועה שהוקלטה בקליפ, כמו הצעד קדימה בהליכה, מזיזה את ה-Transform של ה-GameObject.</explanation>
+  </question>
+  <question id="prog_unity_110" level="3">
+    <prompt lang="he">למה משמש Blend Tree?</prompt>
+    <answer correct="true">מיזוג קליפים לפי פרמטר</answer>
+    <answer correct="false">איחוד כמה meshes לאחד</answer>
+    <answer correct="false">אפיית תאורה לתוך טקסטורה</answer>
+    <answer correct="false">מיון רכיבי UI לפי עומק</answer>
+    <explanation lang="he">Blend Tree ממזג קליפים כמו עמידה, הליכה וריצה לפי פרמטרים כמו Speed, כך שהתנועה משתנה בצורה חלקה.</explanation>
+  </question>
+  <question id="prog_unity_111" level="3">
+    <prompt lang="he">מה קורה כשמגדירים את Spatial Blend של AudioSource ל-1 (תלת-ממד)?</prompt>
+    <answer correct="false">הקליפ מתנגן רק במערכת סראונד</answer>
+    <answer correct="false">הקליפ חוזר על עצמו לנצח</answer>
+    <answer correct="true">העוצמה והכיוון תלויים במיקום</answer>
+    <answer correct="false">הצליל לא תלוי במאזין</answer>
+    <explanation lang="he">צליל תלת-ממדי נחלש עם המרחק ועובר בין הרמקולים לפי הכיוון ביחס ל-AudioListener. בערך 0 (2D) הוא נשמע זהה בכל מקום.</explanation>
+  </question>
+  <question id="prog_unity_112" level="3">
+    <prompt lang="he">מה נכון לגבי אור במצב Baked בזמן ריצה?</prompt>
+    <answer correct="false">הוא מטיל צללים חיים בכל פריים</answer>
+    <answer correct="false">הוא מאיר ישירות אובייקטים שזזים</answer>
+    <answer correct="true">האור שלו מגיע מ-lightmaps</answer>
+    <answer correct="false">אפשר לשנות את צבעו ב-Play mode</answer>
+    <explanation lang="he">תאורה אפויה מחושבת מראש ב-Editor לתוך lightmaps. היא זולה בזמן ריצה, אבל לא משתנה ולא מאירה ישירות אובייקטים שזזים.</explanation>
+  </question>
+  <question id="prog_unity_113" level="3">
+    <prompt lang="he">איזה ForceMode נותן דחיפה מיידית שמתחשבת במסה של הגוף?</prompt>
+    <answer correct="true">Impulse</answer>
+    <answer correct="false">VelocityChange</answer>
+    <answer correct="false">Acceleration</answer>
+    <answer correct="false">Force</answer>
+    <explanation lang="he">Impulse היא דחיפה מיידית שתלויה במסה. VelocityChange מתעלם מהמסה, ו-Force ו-Acceleration פועלים לאורך זמן.</explanation>
+  </question>
+  <question id="prog_unity_114" level="3">
+    <prompt lang="he">ב-Unity 6, איזה חלון קובע את פלטפורמת היעד ואת רשימת הסצנות ל-build?</prompt>
+    <answer correct="false">Package Manager</answer>
+    <answer correct="true">Build Profiles</answer>
+    <answer correct="false">Project Settings &gt; Editor</answer>
+    <answer correct="false">עמוד ה-Installs ב-Unity Hub</answer>
+    <explanation lang="he">ב-Unity 6 החלון Build Profiles מחליף את Build Settings, ושומר את הפלטפורמה, את רשימת הסצנות ואת הגדרות ה-build.</explanation>
+  </question>
+  <question id="prog_unity_115" level="3">
+    <prompt lang="he">מה עושה Unpack Prefab למופע של prefab בסצנה?</prompt>
+    <answer correct="true">הופך אותו ל-GameObjects רגילים</answer>
+    <answer correct="false">מוחק את נכס ה-prefab</answer>
+    <answer correct="false">פותח אותו ב-Prefab Mode</answer>
+    <answer correct="false">מפצל אותו לקובץ לכל ילד</answer>
+    <explanation lang="he">Unpack מנתק את הקשר ל-prefab: האובייקטים נשארים בסצנה, אבל שינויים ב-prefab כבר לא יגיעו אליהם.</explanation>
+  </question>
+  <question id="prog_unity_116" level="3">
+    <prompt lang="he">איזה render pipeline מכוון למחשבים ולקונסולות חזקים, ולא למובייל?</prompt>
+    <answer correct="false">URP</answer>
+    <answer correct="false">Built-in</answer>
+    <answer correct="true">HDRP</answer>
+    <answer correct="false">SRP Core</answer>
+    <explanation lang="he">HDRP מכוון לגרפיקה מתקדמת במחשבים ובקונסולות חזקים. URP מתאים לטווח רחב של פלטפורמות, כולל מובייל.</explanation>
+  </question>
+  <question id="prog_unity_117" level="3">
+    <prompt lang="he">מה זה Shader Graph?</prompt>
+    <answer correct="false">תרשים של זמני GPU לכל מעבר</answer>
+    <answer correct="true">עורך צמתים ליצירת shaders</answer>
+    <answer correct="false">כלי שאופה lightmaps</answer>
+    <answer correct="false">רשימה של שגיאות קומפילציה ב-shaders</answer>
+    <explanation lang="he">Shader Graph מאפשר לבנות shaders מחיבור של צמתים ויזואליים, בלי לכתוב קוד shader ביד.</explanation>
+  </question>
+  <question id="prog_unity_118" level="3">
+    <prompt lang="he">איזה רכיב Cinemachine צריך על המצלמה של Unity עצמה?</prompt>
+    <answer correct="false">CinemachineTarget</answer>
+    <answer correct="true">CinemachineBrain</answer>
+    <answer correct="false">CameraFollow</answer>
+    <answer correct="false">PhysicsRaycaster</answer>
+    <explanation lang="he">ה-CinemachineBrain שעל המצלמה האמיתית מפעיל את מצלמת Cinemachine הפעילה ומבצע מעברים חלקים בין מצלמות.</explanation>
+  </question>
+  <question id="prog_unity_119" level="3">
+    <prompt lang="he">איזה חלון מראה כמה זמן CPU כל סקריפט לוקח בפריים?</prompt>
+    <answer correct="false">Console</answer>
+    <answer correct="false">Frame Debugger</answer>
+    <answer correct="true">Profiler</answer>
+    <answer correct="false">Inspector</answer>
+    <explanation lang="he">ה-Profiler מודד זמני CPU ו-GPU, זיכרון ועוד בכל פריים. ה-Frame Debugger מציג את קריאות הציור אחת אחרי השנייה.</explanation>
+  </question>
+  <question id="prog_unity_120" level="3">
+    <prompt lang="he">איזו תיקייה בפרויקט לא צריך לשמור בניהול הגרסאות?</prompt>
+    <answer correct="false">Assets</answer>
+    <answer correct="false">ProjectSettings</answer>
+    <answer correct="true">Library</answer>
+    <answer correct="false">Packages</answer>
+    <explanation lang="he">Library היא מטמון מקומי ש-Unity בונה מחדש מ-Assets. התיקיות Assets, Packages ו-ProjectSettings מגדירות את הפרויקט ונשמרות.</explanation>
+  </question>
+  <question id="prog_unity_121" level="4">
+    <prompt lang="he">רכיב מכובה על GameObject פעיל. איזו מהמתודות שלו עדיין רצה בטעינה?</prompt>
+    <answer correct="true">Awake</answer>
+    <answer correct="false">Start</answer>
+    <answer correct="false">Update</answer>
+    <answer correct="false">OnEnable</answer>
+    <explanation lang="he">Awake נקראת גם לרכיב מכובה, כל עוד ה-GameObject פעיל. Start, OnEnable ו-Update מחכות עד שהרכיב יופעל.</explanation>
+  </question>
+  <question id="prog_unity_122" level="4">
+    <prompt lang="he">מה מחזיר Time.deltaTime כשקוראים אותו בתוך FixedUpdate?</prompt>
+    <answer correct="false">את זמן הפריים האחרון שצויר</answer>
+    <answer correct="false">תמיד 0</answer>
+    <answer correct="false">את הזמן מאז ההפעלה</answer>
+    <answer correct="true">את Time.fixedDeltaTime</answer>
+    <explanation lang="he">בתוך FixedUpdate, Unity גורמת ל-deltaTime להחזיר את fixedDeltaTime, כך שאותו קוד עובד בשתי המתודות.</explanation>
+  </question>
+  <question id="prog_unity_123" level="4">
+    <prompt lang="he">האם GameObject.Find יכולה להחזיר GameObject לא פעיל?</prompt>
+    <answer correct="true">לא, רק אובייקטים פעילים</answer>
+    <answer correct="false">כן, כל אובייקט בסצנה</answer>
+    <answer correct="false">כן, אם יש לו תג מתאים</answer>
+    <answer correct="false">רק ב-build, לא ב-Editor</answer>
+    <explanation lang="he">GameObject.Find מחזירה רק GameObjects פעילים, ולכן אי אפשר למצוא כך אובייקט שמתחיל כבוי.</explanation>
+  </question>
+  <question id="prog_unity_124" level="4">
+    <prompt lang="he">מה עושה [HideInInspector] על שדה public int?</prompt>
+    <answer correct="false">מונע מ-Unity לשמור אותו</answer>
+    <answer correct="true">מסתיר אותו, אבל הוא עדיין נשמר</answer>
+    <answer correct="false">הופך אותו ל-private לסקריפטים אחרים</answer>
+    <answer correct="false">מציג אותו רק ב-Play mode</answer>
+    <explanation lang="he">[HideInInspector] רק מסתיר את השדה, ו-Unity ממשיכה לשמור את ערכו. מה שמונע שמירה הוא [NonSerialized].</explanation>
+  </question>
+  <question id="prog_unity_125" level="4">
+    <prompt lang="he">איזו קריאה ממירה נקודה מהמרחב המקומי של אובייקט למרחב העולם?</prompt>
+    <answer correct="false">transform.InverseTransformPoint(p)</answer>
+    <answer correct="true">transform.TransformPoint(p)</answer>
+    <answer correct="false">transform.LocalToWorld(p)</answer>
+    <answer correct="false">transform.ToWorld(p)</answer>
+    <explanation lang="he">TransformPoint מפעילה את המיקום, הסיבוב וקנה המידה כדי לעבור ממקומי לעולם. InverseTransformPoint עושה את ההפך.</explanation>
+  </question>
+  <question id="prog_unity_126" level="4">
+    <prompt lang="he">coroutine רץ, ו-enabled של הסקריפט משתנה ל-false. מה קורה ל-coroutine?</prompt>
+    <answer correct="false">הוא נעצר לתמיד</answer>
+    <answer correct="true">הוא ממשיך לרוץ</answer>
+    <answer correct="false">הוא מושהה עד שהסקריפט יופעל</answer>
+    <answer correct="false">הוא מתחיל מחדש מההתחלה</answer>
+    <explanation lang="he">כיבוי MonoBehaviour לא עוצר את ה-coroutines שלו. כיבוי ה-GameObject או השמדת הסקריפט כן עוצרים אותם.</explanation>
+  </question>
+  <question id="prog_unity_127" level="4">
+    <prompt lang="he">enemy הושמד. למה enemy?.TakeHit() עדיין קוראת ל-TakeHit()?</prompt>
+    <answer correct="true">?. עוקף את == הדרוס של Unity</answer>
+    <answer correct="false">?. אסור ב-C# של Unity</answer>
+    <answer correct="false">?. עובד רק על structs</answer>
+    <answer correct="false">?. רץ בתהליכון אחר</answer>
+    <explanation lang="he">?. ו-?? בודקים את ההפניה האמיתית ב-C# ועוקפים את == המיוחד של Unity, ולכן אובייקט מושמד לא נחשב null.</explanation>
+  </question>
+  <question id="prog_unity_128" level="4">
+    <prompt lang="he">StartCoroutine(Fade()) רץ. למה StopCoroutine(Fade()) לא עוצרת אותו?</prompt>
+    <answer correct="false">StopCoroutine עובדת רק עם מחרוזות</answer>
+    <answer correct="false">אי אפשר לעצור coroutines בכלל</answer>
+    <answer correct="false">היא עוצרת רק ב-yield הבא</answer>
+    <answer correct="true">Fade() יוצרת איטרטור חדש</answer>
+    <explanation lang="he">כל קריאה ל-Fade() יוצרת IEnumerator חדש. שומרים את ה-Coroutine ש-StartCoroutine מחזירה ומעבירים אותו ל-StopCoroutine.</explanation>
+  </question>
+  <question id="prog_unity_129" level="4">
+    <prompt lang="he">ב-Unity 6, איזו שורה מחכה פריים אחד בתוך מתודה async?</prompt>
+    <answer correct="false">await Task.Yield(Frame.Next);</answer>
+    <answer correct="false">await Awaitable.WaitFrameAsync(1);</answer>
+    <answer correct="false">yield return Awaitable.Next;</answer>
+    <answer correct="true">await Awaitable.NextFrameAsync();</answer>
+    <explanation lang="he">Awaitable.NextFrameAsync ממשיכה בפריים הבא. ב-Unity 6 יש גם WaitForSecondsAsync, FixedUpdateAsync ו-EndOfFrameAsync.</explanation>
+  </question>
+  <question id="prog_unity_130" level="4">
+    <prompt lang="he">אחרי await Awaitable.BackgroundThreadAsync(), למה לחזור לתהליכון הראשי לפני שימוש ב-transform?</prompt>
+    <answer correct="false">תהליכוני רקע איטיים בהרבה</answer>
+    <answer correct="false">ה-Transforms נעולים בזמן Update</answer>
+    <answer correct="true">רוב ה-API של Unity עובד רק בו</answer>
+    <answer correct="false">מנגנון ה-GC רץ רק בו</answer>
+    <explanation lang="he">רוב ה-API של UnityEngine, כולל Transform, חייב לרוץ בתהליכון הראשי. await Awaitable.MainThreadAsync() מחזיר אליו.</explanation>
+  </question>
+  <question id="prog_unity_131" level="4">
+    <prompt lang="he">ב-Unity 6, איזה token של MonoBehaviour מבוטל כשהאובייקט מושמד?</prompt>
+    <answer correct="false">exitCancellationToken</answer>
+    <answer correct="false">disableToken</answer>
+    <answer correct="false">lifetimeToken</answer>
+    <answer correct="true">destroyCancellationToken</answer>
+    <explanation lang="he">MonoBehaviour.destroyCancellationToken מבוטל בהשמדת האובייקט, כך שקוד async יכול לעצור ולא לגעת באובייקט מת.</explanation>
+  </question>
+  <question id="prog_unity_132" level="4">
+    <prompt lang="he">ב-Unity 6, מה השם החדש של Rigidbody.velocity?</prompt>
+    <answer correct="false">moveVelocity</answer>
+    <answer correct="true">linearVelocity</answer>
+    <answer correct="false">worldVelocity</answer>
+    <answer correct="false">currentVelocity</answer>
+    <explanation lang="he">Unity 6 שינתה את Rigidbody.velocity ל-linearVelocity, ואת drag ו-angularDrag ל-linearDamping ו-angularDamping.</explanation>
+  </question>
+  <question id="prog_unity_133" level="4">
+    <prompt lang="he">למה עדיף go.CompareTag("Enemy") על פני go.tag == "Enemy"?</prompt>
+    <answer correct="false">היא בודקת גם את השכבה</answer>
+    <answer correct="false">היא מתעלמת מאותיות גדולות</answer>
+    <answer correct="false">היא עובדת רק על אובייקטים כבויים</answer>
+    <answer correct="true">היא לא מקצה מחרוזת חדשה</answer>
+    <explanation lang="he">קריאת go.tag יוצרת מחרוזת חדשה בכל פעם. CompareTag משווה את התג בלי ההקצאה הזו.</explanation>
+  </question>
+  <question id="prog_unity_134" level="4">
+    <prompt lang="he">איזו שורה בתוך Update יוצרת זבל ל-GC בכל פריים?</prompt>
+    <answer correct="true">label.text = "Score: " + score;</answer>
+    <answer correct="false">score += 1;</answer>
+    <answer correct="false">pos.x += speed * Time.deltaTime;</answer>
+    <answer correct="false">rb.AddForce(Vector3.up);</answer>
+    <explanation lang="he">שרשור מחרוזות בונה מחרוזת חדשה בכל פריים, וה-GC צריך לנקות אותה. עדיף לעדכן את הטקסט רק כשהניקוד משתנה.</explanation>
+  </question>
+  <question id="prog_unity_135" level="4">
+    <prompt lang="he">במודול ה-CPU של ה-Profiler, איזו עמודה מראה כמה זיכרון קריאה הקצתה?</prompt>
+    <answer correct="true">GC Alloc</answer>
+    <answer correct="false">Self ms</answer>
+    <answer correct="false">Calls</answer>
+    <answer correct="false">Total</answer>
+    <explanation lang="he">GC Alloc מציגה את הזיכרון המנוהל שכל קריאה הקצתה בפריים. הקצאות קבועות ב-Update מובילות לקפיצות של ה-GC.</explanation>
+  </question>
+  <question id="prog_unity_136" level="4">
+    <prompt lang="he">כדי לחבר את ה-Profiler למשחק שרץ בטלפון, איזו אפשרות build נדרשת?</prompt>
+    <answer correct="false">Compressed Build</answer>
+    <answer correct="false">Strip Engine Code</answer>
+    <answer correct="false">Server Build</answer>
+    <answer correct="true">Development Build</answer>
+    <explanation lang="he">ה-Profiler יכול להתחבר רק ל-build שנבנה כ-Development Build. האפשרות Autoconnect Profiler מחברת אותו כבר בהפעלה.</explanation>
+  </question>
+  <question id="prog_unity_137" level="4">
+    <prompt lang="he">ל-Rigidbody שאינו kinematic יש MeshCollider. מה חייב להיות מופעל ב-collider הזה?</prompt>
+    <answer correct="false">Is Trigger</answer>
+    <answer correct="false">Provides Contacts</answer>
+    <answer correct="true">Convex</answer>
+    <answer correct="false">Use Gravity</answer>
+    <explanation lang="he">Rigidbody דינמי תומך רק ב-MeshCollider קמור (Convex). MeshCollider לא קמור מיועד לאובייקטים סטטיים או kinematic.</explanation>
+  </question>
+  <question id="prog_unity_138" level="4">
+    <prompt lang="he">מהי דרך זולה לתת ל-Rigidbody אחד צורת התנגשות מורכבת?</prompt>
+    <answer correct="false">MeshCollider גדול אחד לא קמור</answer>
+    <answer correct="false">collider קטן על כל קודקוד</answer>
+    <answer correct="true">colliders פשוטים על הילדים</answer>
+    <answer correct="false">trigger אחד סביב כל המודל</answer>
+    <explanation lang="he">colliders על אובייקטים ילדים מתחברים ל-collider מורכב של ה-Rigidbody שבהורה. צורות פשוטות זולות בהרבה מ-meshes.</explanation>
+  </question>
+  <question id="prog_unity_139" level="4">
+    <prompt lang="he">Rigidbody שהוא kinematic נע לתוך Rigidbody דינמי. מה קורה?</prompt>
+    <answer correct="false">שניהם נעצרים מיד</answer>
+    <answer correct="true">הדינמי נדחף הצידה</answer>
+    <answer correct="false">הם עוברים זה דרך זה</answer>
+    <answer correct="false">ה-kinematic נהדף לאחור</answer>
+    <explanation lang="he">גופים kinematic לא מושפעים מכוחות, אבל הם דוחפים גופים דינמיים כאילו המסה שלהם אינסופית. מזיזים אותם עם MovePosition.</explanation>
+  </question>
+  <question id="prog_unity_140" level="4">
+    <prompt lang="he">האם GetComponentInChildren&lt;T&gt;() בודקת גם את ה-GameObject שעליו היא נקראת?</prompt>
+    <answer correct="true">כן, קודם את האובייקט עצמו</answer>
+    <answer correct="false">לא, רק את הילדים</answer>
+    <answer correct="false">לא, רק את הילדים הישירים</answer>
+    <answer correct="false">רק אם אין לו ילדים</answer>
+    <explanation lang="he">GetComponentInChildren בודקת קודם את האובייקט עצמו ואחר כך את הילדים לעומק. ילדים לא פעילים מדולגים כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_unity_141" level="4">
+    <prompt lang="he">מה עושה [RequireComponent(typeof(Rigidbody))] על סקריפט?</prompt>
+    <answer correct="false">זורק חריגה אם אין Rigidbody</answer>
+    <answer correct="true">מוסיף Rigidbody יחד עם הסקריפט</answer>
+    <answer correct="false">הופך את ה-Rigidbody ל-kinematic</answer>
+    <answer correct="false">מחפש Rigidbody אצל ההורים</answer>
+    <explanation lang="he">הוספת הסקריפט מוסיפה גם את הרכיב הנדרש, וה-Editor לא מאפשר להסיר אותו כל עוד הסקריפט קיים.</explanation>
+  </question>
+  <question id="prog_unity_142" level="4">
+    <prompt lang="he">bulletPrefab הוא שדה מטיפוס Bullet. מה מחזירה Instantiate(bulletPrefab)?</prompt>
+    <answer correct="false">את ה-Bullet שעל נכס ה-prefab</answer>
+    <answer correct="false">את ה-GameObject של העותק</answer>
+    <answer correct="true">את ה-Bullet שעל העותק החדש</answer>
+    <answer correct="false">את ה-Transform של העותק</answer>
+    <explanation lang="he">Instantiate משכפלת את כל ה-GameObject ומחזירה את אותו טיפוס שקיבלה: כאן, רכיב ה-Bullet של העותק.</explanation>
+  </question>
+  <question id="prog_unity_143" level="4">
+    <prompt lang="he">המהירות ב-prefab הבסיסי משתנה מ-5 ל-8. ב-variant היא נדרסה ל-6. מה המהירות ב-variant?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">14</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="he">override ב-variant גובר על הבסיס. מאפיינים שה-variant לא דרס ממשיכים לקבל את הערכים החדשים של הבסיס.</explanation>
+  </question>
+  <question id="prog_unity_144" level="4">
+    <prompt lang="he">ב-Editor משנים ערך ב-ScriptableObject בזמן Play mode. מה קורה ביציאה?</prompt>
+    <answer correct="true">השינוי נשאר בנכס</answer>
+    <answer correct="false">הוא חוזר אחורה כמו בסצנה</answer>
+    <answer correct="false">Unity שואלת אם לשמור</answer>
+    <answer correct="false">הנכס נמחק</answer>
+    <explanation lang="he">ScriptableObject הוא נכס, ולכן שינויים בזמן Play mode נשארים ב-Editor. ב-build השינויים נעלמים כשהמשחק נסגר.</explanation>
+  </question>
+  <question id="prog_unity_145" level="4">
+    <prompt lang="he">איך גורמים ל-Awake של סקריפט אחד לרוץ לפני ה-Awake של סקריפט אחר?</prompt>
+    <answer correct="true">בהגדרות Script Execution Order</answer>
+    <answer correct="false">נותנים לו שם שמופיע ראשון באלף-בית</answer>
+    <answer correct="false">שמים אותו גבוה יותר ב-Hierarchy</answer>
+    <answer correct="false">מוסיפים אותו לאובייקט ראשון</answer>
+    <explanation lang="he">Project Settings &gt; Script Execution Order, או [DefaultExecutionOrder(-100)], קובעים את הסדר. הסדר ב-Hierarchy לא מובטח.</explanation>
+  </question>
+  <question id="prog_unity_146" level="4">
+    <prompt lang="he">למה לשים סקריפט שמשתמש ב-namespace UnityEditor בתיקייה בשם Editor?</prompt>
+    <answer correct="false">הוא רץ מהר יותר ב-Editor</answer>
+    <answer correct="false">הוא נטען לפני סקריפטים אחרים</answer>
+    <answer correct="false">Git לא רואה אותו</answer>
+    <answer correct="true">הוא לא נכלל ב-builds של המשחק</answer>
+    <explanation lang="he">סקריפטים בתיקיות Editor נכנסים ל-assemblies של העורך בלבד, כך שקוד UnityEditor לא שובר את ה-build.</explanation>
+  </question>
+  <question id="prog_unity_147" level="4">
+    <prompt lang="he">ב-Input System, באיזה אירוע של InputAction מטפלים בדרך כלל בלחיצה על כפתור?</prompt>
+    <answer correct="false">canceled</answer>
+    <answer correct="false">released</answer>
+    <answer correct="true">performed</answer>
+    <answer correct="false">onPress</answer>
+    <explanation lang="he">פעולה מעלה את האירועים started, performed ו-canceled. בכפתור פשוט, performed מופעל כשהכפתור נלחץ.</explanation>
+  </question>
+  <question id="prog_unity_148" level="4">
+    <prompt lang="he">איפה מעבירים פרויקט בין ה-Input Manager הישן ל-Input System?</prompt>
+    <answer correct="false">Package Manager: Input mode</answer>
+    <answer correct="false">Preferences: Input Device</answer>
+    <answer correct="true">Player &gt; Active Input Handling</answer>
+    <answer correct="false">Build Profiles: Input backend</answer>
+    <explanation lang="he">ב-Project Settings &gt; Player יש Active Input Handling: Input Manager (Old), Input System Package (New) או Both.</explanation>
+  </question>
+  <question id="prog_unity_149" level="4">
+    <prompt lang="he">ב-Input Manager הישן, במה GetAxisRaw("Horizontal") שונה מ-GetAxis?</prompt>
+    <answer correct="false">היא מחזירה מעלות ולא יחידות</answer>
+    <answer correct="true">בלי החלקה: מינוס 1, 0 או 1</answer>
+    <answer correct="false">היא מתעלמת לגמרי מגיימפדים</answer>
+    <answer correct="false">היא קוראת את העכבר ולא את המקשים</answer>
+    <explanation lang="he">GetAxis מחליקה את קלט המקלדת בהדרגה בטווח שבין מינוס 1 ל-1. GetAxisRaw מחזירה את הערך הגולמי, ומקשים נותנים מינוס 1, 0 או 1.</explanation>
+  </question>
+  <question id="prog_unity_150" level="4">
+    <prompt lang="he">מה קורה בפעם הראשונה שסקריפט קורא את renderer.material?</prompt>
+    <answer correct="false">משתנה הנכס המשותף לכולם</answer>
+    <answer correct="true">נוצר עותק עבור ה-renderer הזה</answer>
+    <answer correct="false">הוא מחזיר null עד שמגדירים</answer>
+    <answer correct="false">ה-shader נטען מחדש</answer>
+    <explanation lang="he">renderer.material משכפל את החומר עבור ה-renderer הזה, כך ששינויים לא משפיעים על אחרים. sharedMaterial משנה את הנכס עצמו.</explanation>
+  </question>
+  <question id="prog_unity_151" level="4">
+    <prompt lang="he">איך אובייקטים שזזים מקבלים את התאורה האפויה של הסצנה?</prompt>
+    <answer correct="false">ישירות מה-lightmaps</answer>
+    <answer correct="false">רק מ-Reflection Probes</answer>
+    <answer correct="false">רק מאורות בזמן אמת</answer>
+    <answer correct="true">מ-Light Probes</answer>
+    <explanation lang="he">Light Probes שומרים אור אפוי בנקודות במרחב, ואובייקטים שזזים דוגמים מהם. ה-lightmaps מכסים רק אובייקטים סטטיים.</explanation>
+  </question>
+  <question id="prog_unity_152" level="4">
+    <prompt lang="he">אחרי מעבר של פרויקט ל-URP, חומרים של Built-in נצבעים במג'נטה. למה?</prompt>
+    <answer correct="true">ה-shaders שלהם לא רצים ב-URP</answer>
+    <answer correct="false">URP דורש טקסטורות גדולות</answer>
+    <answer correct="false">התאורה בסצנה לא נאפתה</answer>
+    <answer correct="false">ה-meshes איבדו את ה-UVs שלהם</answer>
+    <explanation lang="he">מג'נטה מסמן shader שלא יכול לרוץ ב-pipeline הנוכחי. צריך להמיר את החומרים או להחליף אותם ב-shaders של URP.</explanation>
+  </question>
+  <question id="prog_unity_153" level="4">
+    <prompt lang="he">לשתי מצלמות Cinemachine פעילות יש עדיפויות (priority) שונות. איזו מהן תופעל?</prompt>
+    <answer correct="true">זו עם העדיפות הגבוהה יותר</answer>
+    <answer correct="false">זו שנוצרה ראשונה</answer>
+    <answer correct="false">זו שקרובה יותר לשחקן</answer>
+    <answer correct="false">זו שנמוכה יותר ב-Hierarchy</answer>
+    <explanation lang="he">ה-CinemachineBrain מציג את מצלמת Cinemachine הפעילה בעלת העדיפות הגבוהה ביותר, ועושה מעבר חלק כשהיא מתחלפת.</explanation>
+  </question>
+  <question id="prog_unity_154" level="4">
+    <prompt lang="he">נכס נטען עם Addressables.LoadAssetAsync. מה משחרר אותו בסיום?</prompt>
+    <answer correct="false">Destroy(handle)</answer>
+    <answer correct="false">Resources.UnloadAsset(handle)</answer>
+    <answer correct="true">Addressables.Release(handle)</answer>
+    <answer correct="false">GC.Collect()</answer>
+    <explanation lang="he">Addressables סופרת הפניות. שחרור ה-handle מאפשר לה לפרוק את הנכס ואת ה-bundle שלו כשאף אחד כבר לא משתמש בהם.</explanation>
+  </question>
+  <question id="prog_unity_155" level="4">
+    <prompt lang="he">מה החיסרון בהכנסת נכסים רבים לתיקיית Resources?</prompt>
+    <answer correct="true">כולם נכנסים ל-build, גם בלי שימוש</answer>
+    <answer correct="false">אי אפשר לטעון אותם מקוד</answer>
+    <answer correct="false">אפשר לטעון אותם רק ב-Editor</answer>
+    <answer correct="false">הם לא יכולים להכיל prefabs</answer>
+    <explanation lang="he">כל מה שב-Resources נארז ב-build ומקבל אינדקס בהפעלה. Addressables טוענת רק את מה שצריך.</explanation>
+  </question>
+  <question id="prog_unity_156" level="4">
+    <prompt lang="he">למה פרויקטים של צוות משאירים את Asset Serialization על Force Text, ברירת המחדל?</prompt>
+    <answer correct="false">ה-builds קטנים יותר במובייל</answer>
+    <answer correct="true">אפשר להשוות ולמזג סצנות</answer>
+    <answer correct="false">הנכסים מיובאים מהר יותר</answer>
+    <answer correct="false">הסקריפטים מתקמפלים מהר יותר</answer>
+    <explanation lang="he">Force Text שומר סצנות, prefabs ונכסים כטקסט YAML, כך שמערכת ניהול הגרסאות יכולה להציג הבדלים ולמזג שינויים.</explanation>
+  </question>
+  <question id="prog_unity_157" level="4">
+    <prompt lang="he">ה-GameObject של רכיב פעיל ומופעל מושמד. מה רץ קודם?</prompt>
+    <answer correct="false">OnDestroy ואז OnDisable</answer>
+    <answer correct="false">רק OnDestroy</answer>
+    <answer correct="false">רק OnDisable</answer>
+    <answer correct="true">OnDisable ואז OnDestroy</answer>
+    <explanation lang="he">באובייקט פעיל, ההשמדה מכבה קודם את הרכיב, ולכן OnDisable רצה לפני OnDestroy.</explanation>
+  </question>
+  <question id="prog_unity_158" level="4">
+    <prompt lang="he">איך דמות מנגנת קליפ של ירי בזמן שהרגליים ממשיכות לרוץ?</prompt>
+    <answer correct="false">שני רכיבי Animator על אותו אובייקט</answer>
+    <answer correct="true">שכבה עם Avatar Mask לפלג הגוף העליון</answer>
+    <answer correct="false">Blend Tree של קליפי ירי וריצה</answer>
+    <answer correct="false">root motion לזרועות בלבד</answer>
+    <explanation lang="he">שכבה נוספת ב-Animator עם Avatar Mask מנגנת את הירי על פלג הגוף העליון, בזמן ששכבת הבסיס ממשיכה בריצה.</explanation>
+  </question>
+  <question id="prog_unity_159" level="4">
+    <prompt lang="he">איזה Load Type של AudioClip מתאים למוזיקת רקע ארוכה?</prompt>
+    <answer correct="true">Streaming</answer>
+    <answer correct="false">Decompress On Load</answer>
+    <answer correct="false">Compressed In Memory</answer>
+    <answer correct="false">Preload Only</answer>
+    <explanation lang="he">Streaming מפענח את המוזיקה מהדיסק בזמן הניגון ומשתמש במעט זיכרון. Decompress On Load מתאים לאפקטים קצרים ותכופים.</explanation>
+  </question>
+  <question id="prog_unity_160" level="4">
+    <prompt lang="he">על מה occlusion culling מדלג ברינדור?</prompt>
+    <answer correct="true">אובייקטים שמוסתרים מאחורי אחרים</answer>
+    <answer correct="false">אובייקטים מחוץ לשדה הראייה</answer>
+    <answer correct="false">אובייקטים בלי Collider</answer>
+    <answer correct="false">אובייקטים רחוקים מה-AudioListener</answer>
+    <explanation lang="he">frustum culling מדלג על מה שמחוץ לשדה הראייה. occlusion culling, מנתונים אפויים, מדלג גם על מה שמוסתר מאחורי קירות.</explanation>
+  </question>
+  <question id="prog_unity_161" level="5">
+    <prompt lang="he">ב-Unity 6, למה לא לחכות (await) פעמיים לאותו מופע של Awaitable?</prompt>
+    <answer correct="false">ה-await השני תמיד נתקע</answer>
+    <answer correct="false">כל המתנה מדליפה תהליכון</answer>
+    <answer correct="true">המופעים ממוחזרים דרך pool</answer>
+    <answer correct="false">הקומפיילר אוסר על כך</answer>
+    <explanation lang="he">Unity שומרת מופעי Awaitable ב-pool כדי לחסוך הקצאות, ולכן אחרי שמופע הסתיים קוד אחר עשוי להשתמש בו.</explanation>
+  </question>
+  <question id="prog_unity_162" level="5">
+    <prompt lang="he">למה FindAnyObjectByType&lt;T&gt;() מהירה יותר מ-FindFirstObjectByType&lt;T&gt;()?</prompt>
+    <answer correct="true">היא רשאית להחזיר כל התאמה</answer>
+    <answer correct="false">היא מחפשת רק בסצנה הפעילה</answer>
+    <answer correct="false">היא קוראת מטמון שנבנה בטעינה</answer>
+    <answer correct="false">היא רצה בתהליכון רקע</answer>
+    <explanation lang="he">FindFirstObjectByType חייבת למצוא את ההתאמה הראשונה. FindAnyObjectByType רשאית להחזיר כל התאמה, ולכן יכולה לעבוד פחות.</explanation>
+  </question>
+  <question id="prog_unity_163" level="5">
+    <prompt lang="he">כברירת מחדל, האם Physics.Raycast יכולה לפגוע ב-colliders שהם triggers?</prompt>
+    <answer correct="false">לא, על triggers תמיד מדלגים</answer>
+    <answer correct="true">כן, Queries Hit Triggers פעיל</answer>
+    <answer correct="false">רק בשכבה Ignore Raycast</answer>
+    <answer correct="false">רק עם RaycastAll</answer>
+    <explanation lang="he">ההגדרה Queries Hit Triggers פעילה כברירת מחדל. כדי לדלג על triggers בבדיקה אחת מעבירים QueryTriggerInteraction.Ignore.</explanation>
+  </question>
+  <question id="prog_unity_164" level="5">
+    <prompt lang="he">קרן מתחילה בתוך box collider. האם Physics.Raycast תדווח על הקופסה?</prompt>
+    <answer correct="false">כן, במרחק 0</answer>
+    <answer correct="false">כן, בצד הרחוק של הקופסה</answer>
+    <answer correct="true">לא, היא לא מזהה אותה</answer>
+    <answer correct="false">רק אם הקופסה היא trigger</answer>
+    <explanation lang="he">Raycast לא מזהה colliders שנקודת ההתחלה של הקרן נמצאת בתוכם. מתחילים את הקרן מבחוץ, או משתמשים בבדיקת חפיפה.</explanation>
+  </question>
+  <question id="prog_unity_165" level="5">
+    <prompt lang="he">ב-Editor, מה היתרון של TryGetComponent על פני GetComponent?</prompt>
+    <answer correct="false">היא מחפשת גם באובייקטים ילדים</answer>
+    <answer correct="true">אין הקצאה כשהרכיב חסר</answer>
+    <answer correct="false">היא מוסיפה את הרכיב אם הוא חסר</answer>
+    <answer correct="false">רק היא בטוחה לתהליכונים</answer>
+    <explanation lang="he">ב-Editor, GetComponent מקצה אובייקט null מזויף כשהרכיב חסר, כדי לתת הודעת שגיאה מפורטת. TryGetComponent לא מקצה.</explanation>
+  </question>
+  <question id="prog_unity_166" level="5">
+    <prompt lang="he">מיד אחרי ש-Instantiate(prefab) מחזירה, אילו מתודות כבר רצו על העותק הפעיל?</prompt>
+    <answer correct="false">Awake, OnEnable ו-Start</answer>
+    <answer correct="false">רק הבנאי</answer>
+    <answer correct="false">אף אחת עדיין</answer>
+    <answer correct="true">Awake ו-OnEnable</answer>
+    <explanation lang="he">Awake ו-OnEnable רצות בתוך Instantiate. Start נדחית עד ממש לפני ה-Update הראשון של העותק.</explanation>
+  </question>
+  <question id="prog_unity_167" level="5">
+    <prompt lang="he">איך אפשר להציג ב-Inspector את ה-auto-property בשם public int Hp { get; private set; }?</prompt>
+    <answer correct="false">[SerializeField] על ה-getter</answer>
+    <answer correct="false">[Serializable] על ה-property</answer>
+    <answer correct="false">להפוך את ה-setter ל-public</answer>
+    <answer correct="true">[field: SerializeField] עליו</answer>
+    <explanation lang="he">[field: SerializeField] מכוון לשדה הגיבוי שהקומפיילר יוצר, ו-Unity שומרת אותו כמו כל שדה private.</explanation>
+  </question>
+  <question id="prog_unity_168" level="5">
+    <prompt lang="he">List&lt;Weapon&gt; מכילה Sword, תת-מחלקה של Weapon, מחלקה רגילה עם [Serializable]. מה נשמר?</prompt>
+    <answer correct="false">ה-Sword עם כל השדות שלו</answer>
+    <answer correct="false">שום דבר</answer>
+    <answer correct="true">רק השדות של Weapon</answer>
+    <answer correct="false">רשומה של null</answer>
+    <explanation lang="he">מחלקות רגילות נשמרות inline לפי הטיפוס המוצהר של השדה, ולכן נשמרים רק השדות של Weapon. [SerializeReference] שומר את ה-Sword.</explanation>
+  </question>
+  <question id="prog_unity_169" level="5">
+    <prompt lang="he">שדה מטיפוס מחלקה רגילה עם [Serializable] הוא null. מה יש בו אחרי ש-Unity שומרת וטוענת אותו?</prompt>
+    <answer correct="false">הוא נשאר null, כמו שהוגדר</answer>
+    <answer correct="false">Unity רושמת שגיאה</answer>
+    <answer correct="false">השדה נמחק</answer>
+    <answer correct="true">אובייקט חדש עם ערכי ברירת מחדל</answer>
+    <explanation lang="he">serialization מסוג inline לא יכולה לייצג null, ולכן Unity יוצרת אובייקט עם ערכי ברירת מחדל. [SerializeReference] תומך ב-null.</explanation>
+  </question>
+  <question id="prog_unity_170" level="5">
+    <prompt lang="he">כש-domain reload כבוי בהגדרות Enter Play Mode, מה הסקריפטים צריכים לאפס בעצמם?</prompt>
+    <answer correct="false">שדות שנשמרים ב-serialization</answer>
+    <answer correct="false">דריסות של prefabs</answer>
+    <answer correct="true">שדות static</answer>
+    <answer correct="false">תאורת הסצנה</answer>
+    <explanation lang="he">בלי domain reload, ערכי static שומרים את המצב מההרצה הקודמת. מאפסים אותם, למשל עם [RuntimeInitializeOnLoadMethod].</explanation>
+  </question>
+  <question id="prog_unity_171" level="5">
+    <prompt lang="he">ה-code stripping של IL2CPP מסיר מחלקה שמשמשת רק דרך reflection. מה ישמור עליה?</prompt>
+    <answer correct="false">בנאי public</answer>
+    <answer correct="false">הגדרה שלה כ-static</answer>
+    <answer correct="true">קובץ link.xml או [Preserve]</answer>
+    <answer correct="false">עותק שלה בתיקיית Resources</answer>
+    <explanation lang="he">managed code stripping לא רואה שימושים דרך reflection. [Preserve] או רשומה ב-link.xml אומרים ל-linker לשמור את הקוד.</explanation>
+  </question>
+  <question id="prog_unity_172" level="5">
+    <prompt lang="he">בלולאת הפריים, מתי ממשיך coroutine שמחכה ב-yield return null?</prompt>
+    <answer correct="false">לפני FixedUpdate הבא</answer>
+    <answer correct="true">אחרי Update ולפני LateUpdate</answer>
+    <answer correct="false">מיד אחרי רינדור הפריים</answer>
+    <answer correct="false">לפני Update, בפריים הבא</answer>
+    <explanation lang="he">coroutines שמחכים ל-null ממשיכים בפריים הבא, אחרי כל קריאות Update ולפני LateUpdate.</explanation>
+  </question>
+  <question id="prog_unity_173" level="5">
+    <prompt lang="he">מתי בתוך הפריים נקראות הודעות OnCollisionEnter?</prompt>
+    <answer correct="false">בין Update ל-LateUpdate</answer>
+    <answer correct="true">אחרי צעד הפיזיקה הפנימי</answer>
+    <answer correct="false">אחרי הרינדור, בסוף הפריים</answer>
+    <answer correct="false">ממש לפני כל קריאה ל-Update</answer>
+    <explanation lang="he">בכל צעד קבוע רצה FixedUpdate, אחריה סימולציית הפיזיקה, ואז הודעות ה-trigger וההתנגשות. זה יכול לקרות כמה פעמים בפריים.</explanation>
+  </question>
+  <question id="prog_unity_174" level="5">
+    <prompt lang="he">מה ה-SRP Batcher מאיץ בעיקר?</prompt>
+    <answer correct="true">את עלות ה-CPU בהכנת draw calls</answer>
+    <answer correct="false">את הצללת ה-GPU לאובייקטים שקופים</answer>
+    <answer correct="false">את אפיית ה-lightmaps ב-Editor</answer>
+    <answer correct="false">את טעינת נתוני הטקסטורות</answer>
+    <explanation lang="he">הוא שומר את נתוני החומרים במאגרים קבועים ב-GPU, כך שציורים עם אותו variant של shader דורשים הרבה פחות הכנה ב-CPU.</explanation>
+  </question>
+  <question id="prog_unity_175" level="5">
+    <prompt lang="he">איך נותנים צבעים שונים ל-renderers רבים בלי ליצור עותקים של החומר?</prompt>
+    <answer correct="false">renderer.material על כל אחד</answer>
+    <answer correct="false">shader חדש לכל צבע</answer>
+    <answer correct="false">שינוי sharedMaterial בכל פריים</answer>
+    <answer correct="true">MaterialPropertyBlock לכל renderer</answer>
+    <explanation lang="he">SetPropertyBlock דורס ערכים כמו צבע לכל renderer, בזמן שכולם ממשיכים לחלוק את אותו חומר.</explanation>
+  </question>
+  <question id="prog_unity_176" level="5">
+    <prompt lang="he">למה הרבה keywords ב-shaders עלולים להפוך את ה-builds לאיטיים וגדולים?</prompt>
+    <answer correct="true">כל צירוף keywords הוא variant חדש</answer>
+    <answer correct="false">keywords מכבים GPU instancing</answer>
+    <answer correct="false">כל keyword מכפיל את גודל ה-mesh</answer>
+    <answer correct="false">keywords מכריחים את ה-pipeline של Built-in</answer>
+    <explanation lang="he">ה-variants מוכפלים: n מתגים בלתי תלויים יכולים לתת 2 בחזקת n גרסאות מקומפלות. הסרת variants שלא בשימוש מקצרת את ה-build.</explanation>
+  </question>
+  <question id="prog_unity_177" level="5">
+    <prompt lang="he">סקריפט על האובייקט של ה-Animator מממש את OnAnimatorMove. מה קורה ל-root motion?</prompt>
+    <answer correct="false">הוא מופעל פעמיים בכל פריים</answer>
+    <answer correct="false">הוא כבוי ואי אפשר להשתמש בו</answer>
+    <answer correct="false">הוא מזיז רק את המצלמה</answer>
+    <answer correct="true">הסקריפט צריך להפעיל אותו בעצמו</answer>
+    <explanation lang="he">עם OnAnimatorMove ה-Animator מפסיק להפעיל root motion וקורא למתודה, והסקריפט משתמש ב-animator.deltaPosition כרצונו.</explanation>
+  </question>
+  <question id="prog_unity_178" level="5">
+    <prompt lang="he">מה משנה ה-garbage collector האינקרמנטלי של Unity?</prompt>
+    <answer correct="true">מפזר את ה-GC על כמה פריימים</answer>
+    <answer correct="false">מבטל את הצורך להימנע מזבל</answer>
+    <answer correct="false">אוסף זבל רק בטעינת סצנות</answer>
+    <answer correct="false">משחרר גם זיכרון native</answer>
+    <explanation lang="he">GC אינקרמנטלי מחלק את האיסוף לפרוסות על פני פריימים ומקטין קפיצות. עדיין הפתרון העיקרי הוא להקצות פחות.</explanation>
+  </question>
+  <question id="prog_unity_179" level="5">
+    <prompt lang="he">job משתמש ב-NativeArray שנוצר עם Allocator.TempJob. מה הקוד חייב לעשות?</prompt>
+    <answer correct="false">כלום, ה-GC ישחרר אותו</answer>
+    <answer correct="true">לשחרר אותו עם Dispose בסיום ה-job</answer>
+    <answer correct="false">להשאיר אותו חי לכל אורך המשחק</answer>
+    <answer correct="false">להעתיק אותו קודם ל-List</answer>
+    <explanation lang="he">מכלים native הם זיכרון לא מנוהל, וה-GC לא אוסף אותם. חייבים לקרוא ל-Dispose, אחרת Unity מדווחת על דליפה.</explanation>
+  </question>
+  <question id="prog_unity_180" level="5">
+    <prompt lang="he">ב-Editor, שני jobs מתוזמנים כותבים לאותו NativeArray בלי תלות ביניהם. מה קורה?</prompt>
+    <answer correct="true">מערכת הבטיחות זורקת שגיאה</answer>
+    <answer correct="false">Unity ממזגת בשקט את שתי התוצאות</answer>
+    <answer correct="false">ה-job השני מדולג</answer>
+    <answer correct="false">זה עובד, כי jobs נועלים מערכים</answer>
+    <explanation lang="he">מערכת הבטיחות של ה-Job System מזהה את ההתנגשות וזורקת InvalidOperationException. אחד ה-jobs צריך להיות תלוי בשני.</explanation>
+  </question>
+  <question id="prog_unity_181" level="5">
+    <prompt lang="he">בחבילת Entities של Unity, איך כותבים בדרך כלל נתוני רכיב פשוטים?</prompt>
+    <answer correct="false">class Speed : MonoBehaviour</answer>
+    <answer correct="true">struct Speed : IComponentData</answer>
+    <answer correct="false">class Speed : ScriptableObject</answer>
+    <answer correct="false">interface ISpeed : IEntity</answer>
+    <explanation lang="he">ב-ECS רכיבים הם בדרך כלל struct שמממש IComponentData ומכיל רק נתונים. הלוגיקה נמצאת ב-systems.</explanation>
+  </question>
+  <question id="prog_unity_182" level="5">
+    <prompt lang="he">למה להעביר פס חיים שמשתנה בכל פריים ל-Canvas נפרד משלו?</prompt>
+    <answer correct="false">כל Canvas מצויר בתהליכון משלו</answer>
+    <answer correct="false">Canvas נוסף מדלג על חישובי פריסה</answer>
+    <answer correct="true">שינוי בונה מחדש רק את ה-Canvas הזה</answer>
+    <answer correct="false">כך הפס מצויר מעל העולם התלת-ממדי</answer>
+    <explanation lang="he">שינוי ברכיב UI גורם לבנייה מחדש של ה-Canvas שמכיל אותו. הפרדת רכיבים דינמיים חוסכת בנייה מחדש של כל ה-UI.</explanation>
+  </question>
+  <question id="prog_unity_183" level="5">
+    <prompt lang="he">transform.eulerAngles = new Vector3(-10, 0, 0); איזה ערך יוחזר בקריאת eulerAngles.x?</prompt>
+    <answer correct="false">מינוס 10 בדיוק</answer>
+    <answer correct="false">בערך 10</answer>
+    <answer correct="true">בערך 350</answer>
+    <answer correct="false">בערך 170</answer>
+    <explanation lang="he">eulerAngles מחושב מחדש מהקווטרניון ומוחזר בטווח 0 עד 360, ולכן מינוס 10 נקרא בחזרה כ-350 בערך.</explanation>
+  </question>
+  <question id="prog_unity_184" level="5">
+    <prompt lang="he">למה ילד מסובב עלול להיראות מעוות תחת הורה עם קנה מידה (2, 1, 1)?</prompt>
+    <answer correct="false">זוויות אוילר מאבדות דיוק</answer>
+    <answer correct="true">קנה מידה לא אחיד בהורה מעקם אותו</answer>
+    <answer correct="false">הנורמלים של ה-mesh של הילד מתהפכים</answer>
+    <answer correct="false">lossyScale הוא לקריאה בלבד</answer>
+    <explanation lang="he">ילד מסובב תחת קנה מידה לא אחיד לא ניתן לתיאור בקנה מידה משלו, ולכן הוא נראה מעוקם. עדיף לשמור על קנה מידה אחיד בהורים.</explanation>
+  </question>
+  <question id="prog_unity_185" level="5">
+    <prompt lang="he">איזה כלי שמגיע עם Unity עוזר למזג קונפליקטים בקובצי סצנות ו-prefabs?</prompt>
+    <answer correct="false">Unity Hub Merge</answer>
+    <answer correct="false">ה-Package Manager</answer>
+    <answer correct="true">UnityYAMLMerge (Smart Merge)</answer>
+    <answer correct="false">SceneDiff.exe</answer>
+    <explanation lang="he">UnityYAMLMerge, שנקרא גם Smart Merge, מבין את מבנה ה-YAML של Unity וממזג סצנות ו-prefabs טוב יותר ממיזוג טקסט רגיל.</explanation>
+  </question>
+  <question id="prog_unity_186" level="5">
+    <prompt lang="he">למה מודל עשוי להזדקק להפעלת Generate Lightmap UVs בייבוא?</prompt>
+    <answer correct="false">בלי זה הטקסטורות לא חוזרות</answer>
+    <answer correct="false">בלי זה המודל לא מטיל צל</answer>
+    <answer correct="false">אורות בזמן אמת יתעלמו ממנו</answer>
+    <answer correct="true">תאורה אפויה צריכה UVs בלי חפיפות</answer>
+    <explanation lang="he">lightmaps דורשים ערוץ UV שאין בו חלקים חופפים. האפשרות יוצרת ערוץ כזה (UV2) אם למודל אין אחד משלו.</explanation>
+  </question>
+  <question id="prog_unity_187" level="5">
+    <prompt lang="he">איזו קריאת raycast ממלאת מערך שמעבירים לה, בלי הקצאה חדשה?</prompt>
+    <answer correct="false">Physics.RaycastAll</answer>
+    <answer correct="true">Physics.RaycastNonAlloc</answer>
+    <answer correct="false">Physics.ComputePenetration</answer>
+    <answer correct="false">Physics.Linecast</answer>
+    <explanation lang="he">RaycastNonAlloc כותבת את הפגיעות למערך RaycastHit[] שמשתמשים בו שוב. RaycastAll מחזירה מערך חדש בכל קריאה.</explanation>
+  </question>
+  <question id="prog_unity_188" level="5">
+    <prompt lang="he">מה JsonUtility.ToJson לא יכולה לקבל כארגומנט ברמה העליונה?</prompt>
+    <answer correct="false">מחלקה עם [Serializable]</answer>
+    <answer correct="true">מערך int[]</answer>
+    <answer correct="false">MonoBehaviour</answer>
+    <answer correct="false">ScriptableObject</answer>
+    <explanation lang="he">JsonUtility שומרת אובייקטים, ולא מערכים או טיפוסים פרימיטיביים ברמה העליונה. עוטפים את המערך בשדה של מחלקה עם [Serializable].</explanation>
+  </question>
+  <question id="prog_unity_189" level="5">
+    <prompt lang="he">איזה scripting backend ממיר את ה-IL של C# ל-C++ לפני בניית קוד native?</prompt>
+    <answer correct="false">Mono</answer>
+    <answer correct="false">Burst</answer>
+    <answer correct="true">IL2CPP</answer>
+    <answer correct="false">Roslyn</answer>
+    <explanation lang="he">IL2CPP ממיר את ה-IL המקומפל ל-C++ ובונה ממנו קוד native. זה ה-backend שמשמש ל-builds של iOS ו-WebGL.</explanation>
+  </question>
+  <question id="prog_unity_190" level="5">
+    <prompt lang="he">רכיב נשמר בסצנה עם speed = 5. בקוד, ערך ההתחלה של השדה משתנה ל-10. מה יוצג ב-Inspector?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">שגיאה</answer>
+    <answer correct="true">עדיין 5</answer>
+    <explanation lang="he">הערך ששמור בסצנה גובר. ערך ההתחלה בקוד הוא רק ברירת המחדל לרכיבים חדשים או אחרי Reset.</explanation>
+  </question>
+  <question id="prog_unity_191" level="5">
+    <prompt lang="he">מה נשאר ללא שינוי ב-transform.SetParent(newParent, false)?</prompt>
+    <answer correct="false">המיקום והסיבוב בעולם</answer>
+    <answer correct="false">הקשר להורה הקודם</answer>
+    <answer correct="true">המיקום והסיבוב המקומיים</answer>
+    <answer correct="false">רק קנה המידה בעולם</answer>
+    <explanation lang="he">עם false נשמרים הערכים המקומיים, ולכן האובייקט קופץ לאותו מיקום יחסי תחת ההורה החדש. עם true נשמר המיקום בעולם.</explanation>
+  </question>
+  <question id="prog_unity_192" level="5">
+    <prompt lang="he">מה היתרון העיקרי של חלוקת סקריפטים בעזרת קובצי Assembly Definition?</prompt>
+    <answer correct="false">הסקריפטים רצים מהר יותר</answer>
+    <answer correct="false">סצנות נטענות ברקע</answer>
+    <answer correct="false">ה-builds יכולים לוותר על IL2CPP</answer>
+    <answer correct="true">פחות סקריפטים מתקמפלים בכל שינוי</answer>
+    <explanation lang="he">הקוד מחולק ל-assemblies נפרדים, ולכן שינוי באחד מהם מקמפל מחדש רק אותו ואת אלה שתלויים בו.</explanation>
+  </question>
+  <question id="prog_unity_193" level="5">
+    <prompt lang="he">למה לשמור פעם אחת את Animator.StringToHash("Speed") ולהעביר את ה-int ל-SetFloat?</prompt>
+    <answer correct="true">מזהה int חוסך גיבוב של המחרוזת</answer>
+    <answer correct="false">גיבוב מתעלם מאותיות גדולות</answer>
+    <answer correct="false">מחרוזות לא עובדות ב-build</answer>
+    <answer correct="false">הוא גם מוסיף את הפרמטר</answer>
+    <explanation lang="he">SetFloat("Speed", v) מגבב את השם בכל קריאה. שמירת ה-int מ-StringToHash והעברתו חוסכות את העבודה הזו.</explanation>
+  </question>
+  <question id="prog_unity_194" level="5">
+    <prompt lang="he">איזו שכבה מובנית לא נכללת במסכת השכבות של Physics.Raycast כברירת מחדל?</prompt>
+    <answer correct="false">UI</answer>
+    <answer correct="false">Water</answer>
+    <answer correct="false">TransparentFX</answer>
+    <answer correct="true">Ignore Raycast</answer>
+    <explanation lang="he">Physics.DefaultRaycastLayers כוללת את כל השכבות חוץ מ-Ignore Raycast, ולכן מדלגים על אובייקטים בה אלא אם מסכה כוללת אותה.</explanation>
+  </question>
+  <question id="prog_unity_195" level="5">
+    <prompt lang="he">מה נדרש כדי ש-static batching יאחד אובייקטים?</prompt>
+    <answer correct="false">אובייקטים עם אותו mesh בלבד</answer>
+    <answer correct="false">Rigidbody על כל אובייקט</answer>
+    <answer correct="true">אובייקטים סטטיים עם חומר משותף</answer>
+    <answer correct="false">כל האובייקטים בשכבה Default</answer>
+    <explanation lang="he">static batching מאחד meshes של אובייקטים שמסומנים Batching Static וחולקים חומר, ומפחית draw calls במחיר של זיכרון.</explanation>
+  </question>
+  <question id="prog_unity_196" level="5">
+    <prompt lang="he">מה עושה הקומפיילר Burst?</prompt>
+    <answer correct="false">אורז נכסים ל-bundles קטנים</answer>
+    <answer correct="true">מקמפל jobs לקוד native מהיר</answer>
+    <answer correct="false">מקמפל shaders לכל GPU</answer>
+    <answer correct="false">דוחס טקסטורות על כמה ליבות</answer>
+    <explanation lang="he">Burst משתמש ב-LLVM כדי להפוך תת-קבוצה של C#, בעיקר jobs ו-systems, לקוד native ממוטב מאוד.</explanation>
+  </question>
+  <question id="prog_unity_197" level="5">
+    <prompt lang="he">ב-ECS של Unity, מה זה entity?</prompt>
+    <answer correct="false">MonoBehaviour ששומר נתונים</answer>
+    <answer correct="false">prefab בתוך subscene</answer>
+    <answer correct="true">מזהה שמקבץ רכיבים</answer>
+    <answer correct="false">system שמריץ jobs</answer>
+    <explanation lang="he">entity הוא רק מזהה. הנתונים שלו נמצאים ברכיבים, והלוגיקה שמעבדת אותם נמצאת ב-systems.</explanation>
+  </question>
+  <question id="prog_unity_198" level="5">
+    <prompt lang="he">מה נותן transform.rotation * Vector3.forward?</prompt>
+    <answer correct="false">את הסיבוב במעלות</answer>
+    <answer correct="false">סיבוב משולב</answer>
+    <answer correct="false">את ציר ה-forward במרחב המקומי</answer>
+    <answer correct="true">את הכיוון הקדמי של האובייקט</answer>
+    <explanation lang="he">הכפלת קווטרניון בווקטור מסובבת את הווקטור, ולכן התוצאה שווה ל-transform.forward במרחב העולם.</explanation>
+  </question>
+  <question id="prog_unity_199" level="5">
+    <prompt lang="he">מה ה-attribute [ExecuteAlways] עושה ל-MonoBehaviour?</prompt>
+    <answer correct="true">מריץ את ה-callbacks שלו גם ב-Edit mode</answer>
+    <answer correct="false">משאיר אותו רץ גם כשהוא כבוי</answer>
+    <answer correct="false">מריץ אותו בכל פלטפורמה</answer>
+    <answer correct="false">מריץ את ה-Update שלו בקצב קבוע</answer>
+    <explanation lang="he">[ExecuteAlways] גורם לפונקציות האירועים של הסקריפט, כמו Update, לרוץ גם בזמן עריכה ולא רק ב-Play mode.</explanation>
+  </question>
+  <question id="prog_unity_200" level="5">
+    <prompt lang="he">איזה קובץ מפרט את החבילות שהפרויקט תלוי בהן ואת הגרסאות שלהן?</prompt>
+    <answer correct="true">Packages/manifest.json</answer>
+    <answer correct="false">ProjectSettings/packages.asset</answer>
+    <answer correct="false">Assets/packages.config</answer>
+    <answer correct="false">Library/packages.lock</answer>
+    <explanation lang="he">Packages/manifest.json מפרט כל חבילה וגרסה, ו-packages-lock.json רושם את הגרסאות שנפתרו בפועל.</explanation>
+  </question>
+</question-bank>

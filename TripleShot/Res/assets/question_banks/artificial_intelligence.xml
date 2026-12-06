@@ -1,99 +1,1603 @@
 <?xml version='1.0' encoding='utf-8'?>
 <question-bank version="1" mode="ARTIFICIAL_INTELLIGENCE" language="he">
   <question id="artificial_intelligence_001" level="2">
-    <prompt lang="he">מהו 'למידה מפוקחת' (Supervised Learning)?</prompt>
-    <answer correct="false">חיפוש אקראי ללא משוב</answer>
-    <answer correct="false">למידה ללא נתונים</answer>
-    <answer correct="false">למידה רק באמצעות רובוט פיזי</answer>
-    <answer correct="true">למידה מדוגמאות שבהן מצורפת תשובת יעד</answer>
-    <explanation lang="he">בלמידה מפוקחת המודל לומד קלטים יחד עם תוויות או ערכי יעד.</explanation>
+    <prompt lang="he">מהי למידה מפוקחת (supervised learning)?</prompt>
+    <answer correct="false">למידה מניסוי, טעייה ותגמול</answer>
+    <answer correct="false">קיבוץ נתונים שאין להם תוויות</answer>
+    <answer correct="false">העתקת המשקלים של מודל גדול יותר</answer>
+    <answer correct="true">למידה מדוגמאות מתויגות</answer>
+    <explanation lang="he">בלמידה מפוקחת כל קלט באימון מגיע עם הפלט הנכון, למשל תמונה עם התווית שלה.</explanation>
   </question>
   <question id="artificial_intelligence_002" level="3">
-    <prompt lang="he">מהי מטרת קבוצת Validation באימון מודל?</prompt>
-    <answer correct="false">להחליף את כל נתוני האימון</answer>
-    <answer correct="false">להציג את המודל למשתמשים</answer>
-    <answer correct="true">להעריך ולכוון בחירות במהלך הפיתוח בלי לאמן עליה ישירות</answer>
-    <answer correct="false">לשמור רק תשובות שגויות</answer>
-    <explanation lang="he">Validation עוזר לבחור היפר-פרמטרים ולזהות overfitting.</explanation>
+    <prompt lang="he">למה משמשת קבוצת validation בפיתוח מודל?</prompt>
+    <answer correct="false">לאימון המשקלים הסופיים של המודל כולו</answer>
+    <answer correct="false">לדיווח הציון הסופי למשתמשים</answer>
+    <answer correct="true">לכוונון הגדרות ולזיהוי התאמת יתר</answer>
+    <answer correct="false">לשמירת הדוגמאות שהמודל טעה בהן</answer>
+    <explanation lang="he">נתוני validation מוחזקים מחוץ לאימון ומשמשים לבחירת היפר-פרמטרים ולזיהוי התאמת יתר.</explanation>
   </question>
   <question id="artificial_intelligence_003" level="2">
-    <prompt lang="he">מהו Overfitting?</prompt>
-    <answer correct="false">אימון ללא GPU</answer>
-    <answer correct="true">מצב שבו מודל מתאים מאוד לנתוני האימון אך מכליל פחות טוב לנתונים חדשים</answer>
-    <answer correct="false">מודל קטן מדי לזיכרון</answer>
-    <answer correct="false">מודל שמחזיר תמיד אפס</answer>
-    <explanation lang="he">התאמת יתר מתרחשת כשהמודל לומד גם רעש ופרטים מקריים של האימון.</explanation>
+    <prompt lang="he">מהי התאמת יתר (overfitting)?</prompt>
+    <answer correct="false">מודל קטן מדי מכדי ללמוד את המשימה כראוי</answer>
+    <answer correct="true">התאמה לנתוני האימון אך לא לנתונים חדשים</answer>
+    <answer correct="false">עצירת האימון לפני שהוא מתכנס</answer>
+    <answer correct="false">אימון עם מעט מדי מעבדים גרפיים</answer>
+    <explanation lang="he">מודל שמתאים יותר מדי לנתוני האימון לומד גם רעש ופרטים מקריים, ולכן מכליל רע לנתונים חדשים.</explanation>
   </question>
   <question id="artificial_intelligence_004" level="1">
-    <prompt lang="he">מהי רשת נוירונים?</prompt>
-    <answer correct="false">רשת מחשבים פיזית בלבד</answer>
-    <answer correct="false">אלגוריתם הצפנה</answer>
-    <answer correct="true">מודל חישובי המורכב משכבות של יחידות ופרמטרים נלמדים</answer>
-    <answer correct="false">מאגר נתונים של נוירולוגים</answer>
-    <explanation lang="he">רשתות נוירונים משתמשות בחיבורים משוקללים ובפונקציות לא-ליניאריות.</explanation>
+    <prompt lang="he">מהי רשת נוירונים מלאכותית?</prompt>
+    <answer correct="false">קבוצת מחשבים שמחוברים זה לזה בכבלי רשת</answer>
+    <answer correct="false">תוכנה שמצפינה הודעות</answer>
+    <answer correct="true">מודל של יחידות מחוברות בשכבות</answer>
+    <answer correct="false">מאגר של סריקות מוח</answer>
+    <explanation lang="he">רשת נוירונים מעבירה מספרים דרך שכבות של יחידות פשוטות, שמשקלי החיבורים ביניהן נלמדים מנתונים.</explanation>
   </question>
   <question id="artificial_intelligence_005" level="3">
-    <prompt lang="he">מהו Transformer בהקשר של AI?</prompt>
-    <answer correct="false">אלגוריתם מיון</answer>
-    <answer correct="true">ארכיטקטורת רשת המבוססת במידה רבה על מנגנוני Attention</answer>
-    <answer correct="false">פורמט תמונה</answer>
-    <answer correct="false">סוג מעבד בלבד</answer>
-    <explanation lang="he">Transformers הפכו בסיס למודלים רבים בשפה, ראייה ועוד.</explanation>
+    <prompt lang="he">מהו ה-Transformer בבינה מלאכותית?</prompt>
+    <answer correct="false">שבב שממיר ומספק חשמל לכרטיסים גרפיים</answer>
+    <answer correct="true">ארכיטקטורת רשת המבוססת על attention</answer>
+    <answer correct="false">שיטה לדחיסת תמונות</answer>
+    <answer correct="false">מערכת מומחה מבוססת חוקים</answer>
+    <explanation lang="he">ה-Transformer, שהוצג ב-2017, משתמש ב-attention במקום בעיבוד סדרתי, ועליו מבוססים רוב מודלי השפה המודרניים.</explanation>
   </question>
   <question id="artificial_intelligence_006" level="3">
-    <prompt lang="he">מה עושה מנגנון Attention?</prompt>
-    <answer correct="false">מוחק תמיד חצי מהקלט</answer>
-    <answer correct="true">מאפשר למודל לשקלל אילו חלקים מהקלט רלוונטיים זה לזה</answer>
-    <answer correct="false">מגדיל את המסך</answer>
-    <answer correct="false">מחליף את פונקציית ההפסד</answer>
-    <explanation lang="he">Attention מחשב משקלים בין ייצוגים כדי לאסוף הקשר רלוונטי.</explanation>
+    <prompt lang="he">מה עושה מנגנון attention?</prompt>
+    <answer correct="false">משמיט חצי מהקלט כדי לחסוך זמן</answer>
+    <answer correct="true">מאפשר לכל טוקן להתמקד בטוקנים הרלוונטיים לו</answer>
+    <answer correct="false">בוחר את קצב הלמידה במהלך האימון</answer>
+    <answer correct="false">בודק את כל הפלט כדי לאתר שגיאות כתיב</answer>
+    <explanation lang="he">מנגנון attention מחשב משקלים בין טוקנים, וכך כל טוקן אוסף מידע מהטוקנים הרלוונטיים ביותר עבורו.</explanation>
   </question>
   <question id="artificial_intelligence_007" level="2">
-    <prompt lang="he">מהו Embedding?</prompt>
-    <answer correct="true">ייצוג וקטורי נלמד של פריט או מושג</answer>
-    <answer correct="false">רשימת סיסמאות</answer>
-    <answer correct="false">תמונה ממוזערת</answer>
-    <answer correct="false">קובץ גיבוי</answer>
-    <explanation lang="he">Embeddings ממפים פריטים למרחב מספרי שבו ניתן למדוד קשרים.</explanation>
+    <prompt lang="he">מהו embedding בבינה מלאכותית?</prompt>
+    <answer correct="true">וקטור נלמד שמייצג פריט</answer>
+    <answer correct="false">תמונה קטנה בתוך דף אינטרנט</answer>
+    <answer correct="false">סיסמה השמורה בתוך מודל</answer>
+    <answer correct="false">עותק גיבוי של מאגר נתונים</answer>
+    <explanation lang="he">ייצוגי embedding ממפים מילים, תמונות ופריטים אחרים לווקטורים, כך שפריטים דומים קרובים זה לזה.</explanation>
   </question>
   <question id="artificial_intelligence_008" level="2">
-    <prompt lang="he">מהי פונקציית Loss?</prompt>
-    <answer correct="false">מספר השכבות</answer>
-    <answer correct="false">גודל קובץ המודל</answer>
-    <answer correct="true">מדד מספרי לשגיאת המודל שעל האימון לנסות לצמצם</answer>
-    <answer correct="false">מהירות האינטרנט</answer>
-    <explanation lang="he">האופטימיזציה משנה פרמטרים כדי להפחית Loss.</explanation>
+    <prompt lang="he">מהי פונקציית הפסד (loss function)?</prompt>
+    <answer correct="false">מספר השכבות במודל</answer>
+    <answer correct="false">כמות הזיכרון שהמודל צריך</answer>
+    <answer correct="true">מדד שגיאה שהאימון מנסה להקטין</answer>
+    <answer correct="false">החלק מהנתונים שאבד במהלך ההעברה</answer>
+    <explanation lang="he">האימון משנה את הפרמטרים של המודל כדי להקטין ככל האפשר את ההפסד, מדד השגיאה שלו.</explanation>
   </question>
   <question id="artificial_intelligence_009" level="3">
-    <prompt lang="he">מהו Gradient Descent?</prompt>
-    <answer correct="false">דרך למיין טקסט אלפביתית</answer>
-    <answer correct="true">שיטת אופטימיזציה שמעדכנת פרמטרים בכיוון שמפחית את פונקציית המטרה</answer>
-    <answer correct="false">סוג של מסד נתונים</answer>
-    <answer correct="false">שיטת דחיסת תמונות</answer>
-    <explanation lang="he">הגרדיאנט מצביע על כיוון העלייה ולכן נעים בקירוב בכיוון ההפוך.</explanation>
+    <prompt lang="he">מהו gradient descent (מורד הגרדיאנט)?</prompt>
+    <answer correct="false">מיון נתוני האימון לפי קושי</answer>
+    <answer correct="true">הזזת המשקלים נגד כיוון הגרדיאנט של ההפסד</answer>
+    <answer correct="false">הקטנת מודל על ידי הסרת שכבות</answer>
+    <answer correct="false">הוספת רעש לתמונות לצורך אימון המודל</answer>
+    <explanation lang="he">הגרדיאנט מצביע לכיוון שבו ההפסד עולה, ולכן כל צעד מזיז את הפרמטרים לכיוון ההפוך, בגודל קצב הלמידה.</explanation>
   </question>
   <question id="artificial_intelligence_010" level="3">
-    <prompt lang="he">מהו Reinforcement Learning?</prompt>
-    <answer correct="false">שמירת קבצים בענן</answer>
-    <answer correct="false">למידה רק מתוויות ידניות</answer>
-    <answer correct="false">יצירת גרפים בלבד</answer>
-    <answer correct="true">למידה באמצעות פעולות, מצבים ותגמולים</answer>
-    <explanation lang="he">סוכן לומד מדיניות שמנסה למקסם תגמול מצטבר.</explanation>
+    <prompt lang="he">מהי למידת חיזוק (reinforcement learning)?</prompt>
+    <answer correct="false">למידה רק מדוגמאות שתויגו בידי אדם</answer>
+    <answer correct="false">קיבוץ נתונים דומים בלי תוויות</answer>
+    <answer correct="false">חזרה על האימון עד דיוק של 100%</answer>
+    <answer correct="true">למידה מתגמולים על פעולות שננקטו</answer>
+    <explanation lang="he">סוכן מנסה פעולות בסביבה ולומד מדיניות שממקסמת את סך התגמול שהוא מקבל.</explanation>
   </question>
   <question id="artificial_intelligence_011" level="2">
-    <prompt lang="he">מהי Hallucination במודל שפה?</prompt>
-    <answer correct="false">הקטנת מספר הפרמטרים</answer>
-    <answer correct="false">הצפנת הטקסט</answer>
-    <answer correct="true">פלט שנשמע סביר אך כולל מידע לא מבוסס או שגוי</answer>
-    <answer correct="false">קריסת המסך</answer>
-    <explanation lang="he">מודלי שפה יכולים לייצר טענה שוטפת גם כשאין לה בסיס מתאים.</explanation>
+    <prompt lang="he">מהי הזיה (hallucination) במודל שפה?</prompt>
+    <answer correct="false">תשובה שנקטעה כשהגיעה למגבלת האורך</answer>
+    <answer correct="false">סירוב לענות על שאלה</answer>
+    <answer correct="true">תשובה רהוטה שהיא שגויה או מומצאת</answer>
+    <answer correct="false">שגיאת הקלדה בפלט של המודל</answer>
+    <explanation lang="he">מודלים יכולים לייצר טקסט רהוט ובטוח בעצמו שאין לו בסיס עובדתי, ולכן כדאי לבדוק טענות חשובות.</explanation>
   </question>
   <question id="artificial_intelligence_012" level="4">
-    <prompt lang="he">למה מפרידים Test set מקבוצת האימון וה-Validation?</prompt>
-    <answer correct="true">כדי לקבל הערכה פחות מוטה של הביצועים הסופיים על נתונים שלא שימשו לכוונון</answer>
-    <answer correct="false">כדי להגדיל את מספר הפרמטרים</answer>
-    <answer correct="false">כדי שהמודל ילמד מהר יותר מה-Test</answer>
-    <answer correct="false">כדי למחוק דוגמאות קשות</answer>
-    <explanation lang="he">Test נשמר לסוף כדי שלא נכוון החלטות אליו שוב ושוב.</explanation>
+    <prompt lang="he">למה מפרידים את קבוצת הבדיקה (test) מקבוצות האימון וה-validation?</prompt>
+    <answer correct="true">לאומדן לא מוטה על נתונים שלא נראו</answer>
+    <answer correct="false">כדי שהאימון ירוץ מהר יותר</answer>
+    <answer correct="false">כדי לתת למודל דוגמאות נוספות</answer>
+    <answer correct="false">כדי לשמור את הדוגמאות הקשות ביותר</answer>
+    <explanation lang="he">כשמכוונים החלטות לפי קבוצת הבדיקה, הציון שלה הופך לאופטימי מדי; לכן שומרים אותה לבדיקה סופית אחת.</explanation>
+  </question>
+  <question id="artificial_intelligence_013" level="1">
+    <prompt lang="he">מה פירוש הקיצור AI?</prompt>
+    <answer correct="false">ממשק אנלוגי</answer>
+    <answer correct="false">קלט מתקדם</answer>
+    <answer correct="true">בינה מלאכותית</answer>
+    <answer correct="false">אינטרנט אוטומטי</answer>
+    <explanation lang="he">הקיצור AI פירושו בינה מלאכותית: מערכות מחשב שמבצעות משימות שבדרך כלל דורשות אינטליגנציה אנושית.</explanation>
+  </question>
+  <question id="artificial_intelligence_014" level="1">
+    <prompt lang="he">מהי למידת מכונה?</prompt>
+    <answer correct="false">כתיבת קוד מהירה בעזרת קיצורי מקשים</answer>
+    <answer correct="true">מחשבים שלומדים דפוסים מנתונים</answer>
+    <answer correct="false">רובוטים שבונים מכונות אחרות</answer>
+    <answer correct="false">תיקון אוטומטי של מחשבים</answer>
+    <explanation lang="he">במקום לפעול רק לפי חוקים שנכתבו ביד, מערכת למידת מכונה משתפרת בזכות דפוסים שהיא מוצאת בדוגמאות.</explanation>
+  </question>
+  <question id="artificial_intelligence_015" level="1">
+    <prompt lang="he">מהו צ'טבוט?</prompt>
+    <answer correct="true">תוכנה שמנהלת שיחה</answer>
+    <answer correct="false">וירוס שמתפשט בצ'טים</answer>
+    <answer correct="false">מקלדת עם כפתורי קול</answer>
+    <answer correct="false">רובוט שמנקה רצפות</answer>
+    <explanation lang="he">צ'טבוטים עונים להודעות בשפה טבעית; רבים מהם מבוססים היום על מודלי שפה גדולים.</explanation>
+  </question>
+  <question id="artificial_intelligence_016" level="1">
+    <prompt lang="he">מה עושה זיהוי דיבור?</prompt>
+    <answer correct="true">הופך מילים מדוברות לטקסט</answer>
+    <answer correct="false">מסיר רעשים מהקלטות</answer>
+    <answer correct="false">מזהה שיר לפי המנגינה</answer>
+    <answer correct="false">מתרגם שפת סימנים</answer>
+    <explanation lang="he">זיהוי דיבור ממיר הקלטה של דיבור למילים כתובות, למשל בהקלדה קולית ובכתוביות.</explanation>
+  </question>
+  <question id="artificial_intelligence_017" level="1">
+    <prompt lang="he">לאיזו מטרה משמשת המרת טקסט לדיבור (text-to-speech)?</prompt>
+    <answer correct="false">סיכום כתבות ארוכות</answer>
+    <answer correct="false">הפיכת תמונות לטקסט</answer>
+    <answer correct="false">בדיקת איות בטקסט</answer>
+    <answer correct="true">הקראת טקסט בקול</answer>
+    <explanation lang="he">מערכות המרת טקסט לדיבור מקריאות טקסט כתוב בקול, ומסייעות למשל לאנשים עיוורים.</explanation>
+  </question>
+  <question id="artificial_intelligence_018" level="1">
+    <prompt lang="he">איזו תכונה יומיומית נשענת בדרך כלל על למידת מכונה?</prompt>
+    <answer correct="false">שעון שבת למתג אור</answer>
+    <answer correct="false">משקל מטבח</answer>
+    <answer correct="true">סינון דואר זבל</answer>
+    <answer correct="false">לוח זמנים מודפס של אוטובוס</answer>
+    <explanation lang="he">מסנני ספאם לומדים מהודעות רבות שסומנו כספאם או כתקינות, וממיינים בעזרתן הודעות חדשות.</explanation>
+  </question>
+  <question id="artificial_intelligence_019" level="1">
+    <prompt lang="he">מהם נתוני אימון בבינה מלאכותית?</prompt>
+    <answer correct="false">נתונים על אימון בחדר כושר</answer>
+    <answer correct="false">רשימת המשתמשים של המודל</answer>
+    <answer correct="false">התשובות הסופיות של המודל</answer>
+    <answer correct="true">דוגמאות שהמודל לומד מהן</answer>
+    <explanation lang="he">מודל מתאים את עצמו על ידי לימוד נתוני האימון, כמו תמונות מתויגות, טקסטים או הקלטות.</explanation>
+  </question>
+  <question id="artificial_intelligence_020" level="1">
+    <prompt lang="he">מהי ראייה ממוחשבת?</prompt>
+    <answer correct="false">משקפיים עם מחשב מובנה</answer>
+    <answer correct="false">שומר מסך שמציג צורות תלת-ממדיות זזות</answer>
+    <answer correct="false">תוכנה שמחדדת מסכים</answer>
+    <answer correct="true">בינה מלאכותית שמבינה תמונות ווידאו</answer>
+    <explanation lang="he">ראייה ממוחשבת מאפשרת למכונות לאתר ולזהות עצמים, פנים וטקסט בתמונות ובווידאו.</explanation>
+  </question>
+  <question id="artificial_intelligence_021" level="1">
+    <prompt lang="he">מה פירוש הקיצור LLM?</prompt>
+    <answer correct="false">שיטת רשימה ארוכה</answer>
+    <answer correct="false">מכונת לוגיקה ליניארית</answer>
+    <answer correct="true">מודל שפה גדול</answer>
+    <answer correct="false">זיכרון לולאת למידה</answer>
+    <explanation lang="he">מודל שפה גדול מאומן על כמויות עצומות של טקסט כדי להבין שפה ולייצר אותה.</explanation>
+  </question>
+  <question id="artificial_intelligence_022" level="1">
+    <prompt lang="he">בשימוש בצ'טבוט, מהו פרומפט (prompt)?</prompt>
+    <answer correct="false">הודעת שגיאה קופצת</answer>
+    <answer correct="true">הטקסט או הבקשה שנותנים לו</answer>
+    <answer correct="false">הלוגו של הצ'טבוט</answer>
+    <answer correct="false">התשובה הסופית של המודל למשתמש</answer>
+    <explanation lang="he">הפרומפט הוא הקלט: שאלה, הוראה או דוגמה שמסבירים למודל מה רוצים ממנו.</explanation>
+  </question>
+  <question id="artificial_intelligence_023" level="1">
+    <prompt lang="he">מה עושה בינה מלאכותית יוצרת (generative AI)?</prompt>
+    <answer correct="true">יוצרת טקסט, תמונות או צלילים חדשים</answer>
+    <answer correct="false">רק ממיינת קבצים קיימים</answer>
+    <answer correct="false">רק בודקת עובדות במאגרי מידע</answer>
+    <answer correct="false">מייצרת חשמל לשרתים</answer>
+    <explanation lang="he">בינה מלאכותית יוצרת מפיקה תוכן חדש, כמו חיבורים, תמונות, מוזיקה או קוד, על סמך דפוסים שלמדה.</explanation>
+  </question>
+  <question id="artificial_intelligence_024" level="1">
+    <prompt lang="he">מהו עיבוד שפה טבעית (NLP)?</prompt>
+    <answer correct="false">שיטה לדחיסת קובצי טקסט</answer>
+    <answer correct="true">בינה מלאכותית שעובדת עם שפה אנושית</answer>
+    <answer correct="false">שפת תכנות לרובוטים</answer>
+    <answer correct="false">עיבוד מזון ממרכיבים טבעיים</answer>
+    <explanation lang="he">עיבוד שפה טבעית כולל משימות כמו תרגום, סיכום, מענה על שאלות וזיהוי רגשות בטקסט.</explanation>
+  </question>
+  <question id="artificial_intelligence_025" level="1">
+    <prompt lang="he">באיזה משחק התפרסם המחשב Deep Blue של IBM?</prompt>
+    <answer correct="false">פוקר</answer>
+    <answer correct="false">דמקה</answer>
+    <answer correct="true">שחמט</answer>
+    <answer correct="false">גו</answer>
+    <explanation lang="he">ב-1997 ניצח Deep Blue את אלוף העולם המכהן בשחמט בסדרת משחקים מלאה.</explanation>
+  </question>
+  <question id="artificial_intelligence_026" level="1">
+    <prompt lang="he">באיזה משחק לוח הצטיינה התוכנה AlphaGo?</prompt>
+    <answer correct="false">שש-בש</answer>
+    <answer correct="true">גו</answer>
+    <answer correct="false">שחמט</answer>
+    <answer correct="false">שבץ נא</answer>
+    <explanation lang="he">התוכנה AlphaGo הייתה הראשונה שניצחה שחקן מקצועי בכיר בגו, משחק שנחשב קשה מדי למחשבים.</explanation>
+  </question>
+  <question id="artificial_intelligence_027" level="1">
+    <prompt lang="he">מה עושה תרגום מכונה?</prompt>
+    <answer correct="false">ממיר מהירות למרחק</answer>
+    <answer correct="false">מעביר קבצים בין מחשבים</answer>
+    <answer correct="false">הופך קוד לשפת מכונה</answer>
+    <answer correct="true">מתרגם טקסט משפה לשפה</answer>
+    <explanation lang="he">מערכות תרגום מכונה, כיום בעיקר רשתות נוירונים, הופכות טקסט בשפה אחת לטקסט בשפה אחרת.</explanation>
+  </question>
+  <question id="artificial_intelligence_028" level="1">
+    <prompt lang="he">מה עושה מערכת המלצות?</prompt>
+    <answer correct="false">חוסמת פרסומות בדפי אינטרנט ובאפליקציות</answer>
+    <answer correct="true">מציעה פריטים שעשויים לעניין את המשתמש</answer>
+    <answer correct="false">כותבת ביקורות על מוצרים</answer>
+    <answer correct="false">ממליצה רק על עדכוני מערכת</answer>
+    <explanation lang="he">אתרי סטרימינג וקניות משתמשים במערכות המלצות שלומדות ממה שמשתמשים דומים צופים בו או קונים.</explanation>
+  </question>
+  <question id="artificial_intelligence_029" level="1">
+    <prompt lang="he">פתיחת טלפון במבט נשענת על איזו משימת בינה מלאכותית?</prompt>
+    <answer correct="false">תרגום מכונה</answer>
+    <answer correct="true">זיהוי פנים</answer>
+    <answer correct="false">זיהוי דיבור</answer>
+    <answer correct="false">סינון דואר זבל</answer>
+    <explanation lang="he">הטלפון משווה את הפנים שמולו לנתוני הפנים השמורים של הבעלים כדי להחליט אם לפתוח.</explanation>
+  </question>
+  <question id="artificial_intelligence_030" level="1">
+    <prompt lang="he">איך אפליקציית תמונות מוצאת את כל תמונות החוף כשמחפשים "חוף"?</prompt>
+    <answer correct="true">בינה מלאכותית מזהה מה יש בכל תמונה</answer>
+    <answer correct="false">היא קוראת רק את שמות הקבצים</answer>
+    <answer correct="false">היא ממיינת אותן לפי תאריך</answer>
+    <answer correct="false">עובדי החברה בודקים כל תמונה בעצמם ביד</answer>
+    <explanation lang="he">מודלים לזיהוי תמונות מתייגים תמונות לפי תוכנן, ולכן חיפוש יכול למצוא נופים וחפצים.</explanation>
+  </question>
+  <question id="artificial_intelligence_031" level="1">
+    <prompt lang="he">מהו אלגוריתם?</prompt>
+    <answer correct="false">חברת בינה מלאכותית מפורסמת</answer>
+    <answer correct="false">סוג של שבב מחשב</answer>
+    <answer correct="true">סדרת הוראות שלב אחר שלב</answer>
+    <answer correct="false">יחידה לאחסון נתונים</answer>
+    <explanation lang="he">אלגוריתם הוא מתכון מדויק של צעדים; אלגוריתמים של למידת מכונה מתארים איך מודל לומד מנתונים.</explanation>
+  </question>
+  <question id="artificial_intelligence_032" level="1">
+    <prompt lang="he">איזה הרגל מגן הכי טוב על הפרטיות בשימוש בצ'טבוטים ציבוריים?</prompt>
+    <answer correct="false">לשוחח רק בלילה</answer>
+    <answer correct="false">להקליד בלי סימני פיסוק</answer>
+    <answer correct="true">לא לשתף סיסמאות ומידע פרטי</answer>
+    <answer correct="false">לשאול שאלות ארוכות ומפורטות יותר</answer>
+    <explanation lang="he">מה שמקלידים עשוי להישמר או להיבדק, ולכן לא כדאי לשתף סיסמאות, מספרי זהות וסודות.</explanation>
+  </question>
+  <question id="artificial_intelligence_033" level="1">
+    <prompt lang="he">לאיזו מטרה מכוניות אוטונומיות משתמשות בבינה מלאכותית?</prompt>
+    <answer correct="true">לראות את הכביש ולקבל החלטות נהיגה</answer>
+    <answer correct="false">לטעון את הסוללה מהר יותר</answer>
+    <answer correct="false">להשקיט את המנוע</answer>
+    <answer correct="false">לנגן מוזיקה שהנוסעים אוהבים</answer>
+    <explanation lang="he">מכוניות אוטונומיות משלבות מצלמות, רדאר וחיישנים אחרים עם בינה מלאכותית כדי להבין את הדרך ולנהוג.</explanation>
+  </question>
+  <question id="artificial_intelligence_034" level="1">
+    <prompt lang="he">רשתות נוירונים מלאכותיות קיבלו השראה כללית ממה?</prompt>
+    <answer correct="true">תאי העצב במוח</answer>
+    <answer correct="false">קורי עכביש</answer>
+    <answer correct="false">רשתות מחשבים</answer>
+    <answer correct="false">רשתות חשמל</answer>
+    <explanation lang="he">כמו תאי עצב, היחידות שלהן מקבלות אותות, משלבות אותם ומעבירות תוצאה הלאה, אם כי הן פשוטות בהרבה.</explanation>
+  </question>
+  <question id="artificial_intelligence_035" level="1">
+    <prompt lang="he">במאגר תמונות של בעלי חיים, מהי תווית (label)?</prompt>
+    <answer correct="true">התשובה הנכונה, למשל חתול</answer>
+    <answer correct="false">התאריך והשעה שבהם צולמה התמונה</answer>
+    <answer correct="false">גודל הקובץ של התמונה</answer>
+    <answer correct="false">מותג המצלמה</answer>
+    <explanation lang="he">תוויות הן התשובות הידועות המצורפות לדוגמאות; מודלים בלמידה מפוקחת לומדים לחזות אותן.</explanation>
+  </question>
+  <question id="artificial_intelligence_036" level="1">
+    <prompt lang="he">מה הופך למידה עמוקה ל"עמוקה"?</prompt>
+    <answer correct="false">חשיבה מעמיקה לפני כל תשובה ותשובה</answer>
+    <answer correct="true">רשתות נוירונים עם שכבות רבות</answer>
+    <answer correct="false">טקסטים ארוכים מאוד לאימון</answer>
+    <answer correct="false">אימון בעומק הים</answer>
+    <explanation lang="he">למידה עמוקה בונה שכבות רבות זו על זו, וכל שכבה לומדת מאפיינים מופשטים יותר מקודמתה.</explanation>
+  </question>
+  <question id="artificial_intelligence_037" level="1">
+    <prompt lang="he">מהו דיפפייק (deepfake)?</prompt>
+    <answer correct="true">סרטון או הקלטה מזויפים שנוצרו ב-AI</answer>
+    <answer correct="false">וירוס מחשב המוסתר בתמונות</answer>
+    <answer correct="false">רשת נוירונים עמוקה מאוד</answer>
+    <answer correct="false">תמונה מטושטשת שצולמה מתחת למים</answer>
+    <explanation lang="he">דיפפייק מחקה פנים או קול של אדם אמיתי, ולכן אפשר להשתמש בו להטעיה או להונאה.</explanation>
+  </question>
+  <question id="artificial_intelligence_038" level="1">
+    <prompt lang="he">מהו סיווג (classification) בלמידת מכונה?</prompt>
+    <answer correct="false">שמירה על סודיות הנתונים</answer>
+    <answer correct="true">שיוך קלטים לקטגוריות</answer>
+    <answer correct="false">הקטנת מודל</answer>
+    <answer correct="false">חיזוי של מספר מדויק</answer>
+    <explanation lang="he">מסווג משייך כל קלט למחלקה, למשל ספאם או לא ספאם, או חתול, כלב או ציפור.</explanation>
+  </question>
+  <question id="artificial_intelligence_039" level="1">
+    <prompt lang="he">מה המשמעות של "זבל נכנס, זבל יוצא" בבינה מלאכותית?</prompt>
+    <answer correct="true">נתוני אימון גרועים מובילים לתוצאות גרועות</answer>
+    <answer correct="false">מודלים חייבים למחוק בעצמם את כל שגיאותיהם</answer>
+    <answer correct="false">קבצים שנמחקו אובדים לתמיד</answer>
+    <answer correct="false">בינה מלאכותית יכולה למחזר מחשבים ישנים</answer>
+    <explanation lang="he">מודל טוב רק כמו הנתונים שלו: שגיאות ופערים בנתונים מופיעים גם בתוצאות.</explanation>
+  </question>
+  <question id="artificial_intelligence_040" level="1">
+    <prompt lang="he">במה עוסק תחום האתיקה של בינה מלאכותית?</prompt>
+    <answer correct="false">בלימוד נימוסים לצ'טבוטים</answer>
+    <answer correct="true">בהפיכת AI להוגנת, בטוחה ואחראית</answer>
+    <answer correct="false">בהרצת AI על פחות חשמל</answer>
+    <answer correct="false">בבחירת שמות למוצרי AI</answer>
+    <explanation lang="he">האתיקה של בינה מלאכותית שואלת איך למנוע נזק, הטיה ושימוש לרעה, ומי אחראי כשמערכת נכשלת.</explanation>
+  </question>
+  <question id="artificial_intelligence_041" level="1">
+    <prompt lang="he">מי הציע ב-1950 את "משחק החיקוי" כדי לבדוק אם מכונות יכולות לחשוב?</prompt>
+    <answer correct="true">אלן טיורינג</answer>
+    <answer correct="false">עדה לאבלייס</answer>
+    <answer correct="false">צ'ארלס בבג'</answer>
+    <answer correct="false">ג'ון פון נוימן</answer>
+    <explanation lang="he">אלן טיורינג תיאר את משחק החיקוי במאמרו מ-1950, Computing Machinery and Intelligence.</explanation>
+  </question>
+  <question id="artificial_intelligence_042" level="1">
+    <prompt lang="he">איך נקרא התהליך שבו מודל לומד מנתונים?</prompt>
+    <answer correct="false">הידור</answer>
+    <answer correct="true">אימון</answer>
+    <answer correct="false">אתחול</answer>
+    <answer correct="false">רינדור</answer>
+    <explanation lang="he">באימון המודל משנה את המספרים הפנימיים שלו כדי לטעות פחות בדוגמאות.</explanation>
+  </question>
+  <question id="artificial_intelligence_043" level="1">
+    <prompt lang="he">איך שולטים בעיקר ברמקול חכם?</prompt>
+    <answer correct="true">בפקודות קוליות</answer>
+    <answer correct="false">בחוברת הוראות מודפסת</answer>
+    <answer correct="false">בעכבר</answer>
+    <answer correct="false">בג'ויסטיק</answer>
+    <explanation lang="he">רמקולים חכמים מזהים בקשות מדוברות בעזרת זיהוי דיבור ועונים בעזרת המרת טקסט לדיבור.</explanation>
+  </question>
+  <question id="artificial_intelligence_044" level="1">
+    <prompt lang="he">מהי תמונה דיגיטלית בעיני מודל ראייה ממוחשבת?</prompt>
+    <answer correct="false">מספר אחד בלבד</answer>
+    <answer correct="false">רשימת מילים שמתארות את מה שיש בה</answer>
+    <answer correct="true">טבלה של מספרים לצבעי הפיקסלים</answer>
+    <answer correct="false">גל קול</answer>
+    <explanation lang="he">כל פיקסל נשמר כמספרים שמייצגים את צבעו, ולכן תמונה היא טבלה גדולה של מספרים.</explanation>
+  </question>
+  <question id="artificial_intelligence_045" level="1">
+    <prompt lang="he">מה עושה ההשלמה האוטומטית במקלדת הטלפון?</prompt>
+    <answer correct="true">חוזה את המילה הבאה שסביר שתוקלד</answer>
+    <answer correct="false">נועלת את המסך אוטומטית כשלא משתמשים בו</answer>
+    <answer correct="false">בודקת את הסוללה של הטלפון</answer>
+    <answer correct="false">משלימה הורדות מהר יותר</answer>
+    <explanation lang="he">השלמה אוטומטית במקלדת נשענת על מודל שפה שחוזה מילים סבירות על סמך מה שכבר הוקלד.</explanation>
+  </question>
+  <question id="artificial_intelligence_046" level="1">
+    <prompt lang="he">מה מקבלים מחוללי תמונות מטקסט כקלט?</prompt>
+    <answer correct="false">הקלטת קול</answer>
+    <answer correct="false">גיליון אלקטרוני</answer>
+    <answer correct="true">תיאור כתוב</answer>
+    <answer correct="false">קובץ למדפסת תלת-ממד</answer>
+    <explanation lang="he">מתארים במילים את התמונה הרצויה, והמודל מייצר תמונה שמתאימה לתיאור.</explanation>
+  </question>
+  <question id="artificial_intelligence_047" level="1">
+    <prompt lang="he">מהו שיבוט קול בבינה מלאכותית?</prompt>
+    <answer correct="false">השמעה משותפת בשני רמקולים</answer>
+    <answer correct="true">חיקוי הקול של אדם אמיתי</answer>
+    <answer correct="false">העתקת המילים של שיר</answer>
+    <answer correct="false">הקלטת קול בסטריאו</answer>
+    <explanation lang="he">מדגימה קצרה בינה מלאכותית יכולה לחקות קול של אדם; זה מועיל לחלק מהמשתמשים אך מאפשר גם הונאות.</explanation>
+  </question>
+  <question id="artificial_intelligence_048" level="1">
+    <prompt lang="he">למה מודלים של למידת מכונה צריכים בדרך כלל דוגמאות רבות?</prompt>
+    <answer correct="false">כדי להקטין את קובץ המודל</answer>
+    <answer correct="false">כדי להאט את האימון בכוונה</answer>
+    <answer correct="true">כדי ללמוד דפוסים כלליים</answer>
+    <answer correct="false">כדי למלא את האחסון של המחשב</answer>
+    <explanation lang="he">בזכות דוגמאות רבות ומגוונות המודל לומד דפוסים שעובדים גם על מקרים חדשים שלא ראה.</explanation>
+  </question>
+  <question id="artificial_intelligence_049" level="1">
+    <prompt lang="he">מה מטרת מבחן CAPTCHA באתרי אינטרנט?</prompt>
+    <answer correct="false">לבדוק את הראייה</answer>
+    <answer correct="false">לשמור את הסיסמה</answer>
+    <answer correct="true">להבדיל בין בני אדם לבוטים</answer>
+    <answer correct="false">למדוד את מהירות חיבור האינטרנט</answer>
+    <explanation lang="he">מבחני CAPTCHA מציגים חידות שקלות לאנשים אך קשות לתוכנות אוטומטיות.</explanation>
+  </question>
+  <question id="artificial_intelligence_050" level="1">
+    <prompt lang="he">איך נקראת תוכנת AI שמבצעת פעולות עבור המשתמש, כמו הזמנת שולחן?</prompt>
+    <answer correct="false">חומת אש</answer>
+    <answer correct="false">דפדפן אינטרנט</answer>
+    <answer correct="false">גיליון אלקטרוני</answer>
+    <answer correct="true">סוכן AI</answer>
+    <explanation lang="he">סוכן AI מתכנן צעדים ומשתמש בכלים, כמו אתרים או אפליקציות, כדי להשלים מטרה שקיבל.</explanation>
+  </question>
+  <question id="artificial_intelligence_051" level="1">
+    <prompt lang="he">איך אפליקציות ניווט מעריכות כמה זמן תימשך נסיעה?</prompt>
+    <answer correct="false">הן שואלות את הנוהגים בתחילת כל נסיעה</answer>
+    <answer correct="false">הן מתבססות רק על המהירות המותרת</answer>
+    <answer correct="false">הן בוחרות זמן אקראי</answer>
+    <answer correct="true">מודלים לומדים מתנועה עכשווית ומעבר</answer>
+    <explanation lang="he">אפליקציות ניווט משלבות נתוני תנועה עדכניים עם דפוסים מנסיעות קודמות כדי לחזות זמן הגעה.</explanation>
+  </question>
+  <question id="artificial_intelligence_052" level="2">
+    <prompt lang="he">מה בודק מבחן טיורינג?</prompt>
+    <answer correct="true">אם שיחה עם מכונה נשמעת אנושית</answer>
+    <answer correct="false">את מהירות החישוב של מחשב</answer>
+    <answer correct="false">כמה זיכרון מודל צריך</answer>
+    <answer correct="false">אם יש באגים נסתרים בקוד של תוכנה</answer>
+    <explanation lang="he">במבחן, שופט משוחח עם אדם ועם מכונה בלי לראות אותם; אם אי אפשר להבחין ביניהם, המכונה עוברת.</explanation>
+  </question>
+  <question id="artificial_intelligence_053" level="2">
+    <prompt lang="he">את איזה אלוף עולם בשחמט ניצח Deep Blue של IBM ב-1997?</prompt>
+    <answer correct="false">מגנוס קרלסן</answer>
+    <answer correct="true">גארי קספרוב</answer>
+    <answer correct="false">אנטולי קרפוב</answer>
+    <answer correct="false">בובי פישר</answer>
+    <explanation lang="he">המחשב ניצח את קספרוב בסדרת גומלין של שישה משחקים: ניצחון ראשון של מחשב על אלוף מכהן בסדרה מלאה.</explanation>
+  </question>
+  <question id="artificial_intelligence_054" level="2">
+    <prompt lang="he">איזו מעבדת מחקר פיתחה את AlphaGo?</prompt>
+    <answer correct="false">IBM Research</answer>
+    <answer correct="true">DeepMind</answer>
+    <answer correct="false">OpenAI</answer>
+    <answer correct="false">Microsoft Research</answer>
+    <explanation lang="he">מעבדת DeepMind של גוגל פיתחה את AlphaGo, שניצחה ב-2016 את אלוף הגו לי סה-דול.</explanation>
+  </question>
+  <question id="artificial_intelligence_055" level="2">
+    <prompt lang="he">מהי בינה מלאכותית צרה (narrow AI)?</prompt>
+    <answer correct="false">בינה מלאכותית שעובדת רק בטלפונים</answer>
+    <answer correct="true">בינה מלאכותית למשימה ספציפית אחת</answer>
+    <answer correct="false">בינה מלאכותית שמבצעת כל משימה אנושית</answer>
+    <answer correct="false">בינה מלאכותית שנכנסת לשבב קטן</answer>
+    <explanation lang="he">מנוע שחמט או מסנן ספאם הם דוגמאות: הם מצטיינים במשימה אחת ולא יכולים לבצע אחרות.</explanation>
+  </question>
+  <question id="artificial_intelligence_056" level="2">
+    <prompt lang="he">מה פירוש הקיצור AGI?</prompt>
+    <answer correct="false">ממשק משתמש גרפי אוטומטי</answer>
+    <answer correct="false">קלט משחק אלגוריתמי</answer>
+    <answer correct="false">שילוב מתקדם של GPU</answer>
+    <answer correct="true">בינה מלאכותית כללית</answer>
+    <explanation lang="he">בינה מלאכותית כללית היא AI שתשתווה לבני אדם כמעט בכל משימה אינטלקטואלית, ולא רק באחת.</explanation>
+  </question>
+  <question id="artificial_intelligence_057" level="2">
+    <prompt lang="he">מודל לזיהוי פנים אומן בעיקר על תמונות של קבוצה אחת. מה התוצאה הסבירה?</prompt>
+    <answer correct="false">הוא יעבוד טוב באותה מידה על כולם</answer>
+    <answer correct="false">הוא ידחה את כל התמונות</answer>
+    <answer correct="false">הוא ירוץ מהר יותר בטלפונים חדשים</answer>
+    <answer correct="true">הוא יעבוד פחות טוב על קבוצות אחרות</answer>
+    <explanation lang="he">כשקבוצות מיוצגות חסר בנתוני האימון, המודל טועה יותר לגביהן; זו צורה של הטיה.</explanation>
+  </question>
+  <question id="artificial_intelligence_058" level="2">
+    <prompt lang="he">מה עושה OCR (זיהוי תווים אופטי)?</prompt>
+    <answer correct="false">מזהה פנים בקהל</answer>
+    <answer correct="false">קורא ברקודים וקודי QR שמודפסים על מוצרים</answer>
+    <answer correct="false">מתקן תמונות מטושטשות</answer>
+    <answer correct="true">הופך תמונה של טקסט לטקסט שניתן לערוך</answer>
+    <explanation lang="he">בעזרת OCR אפשר להעתיק טקסט מדף סרוק או מתמונה של שלט.</explanation>
+  </question>
+  <question id="artificial_intelligence_059" level="2">
+    <prompt lang="he">מהי למידה בלתי מפוקחת (unsupervised learning)?</prompt>
+    <answer correct="true">למידת דפוסים מנתונים ללא תוויות</answer>
+    <answer correct="false">אימון מודל בלי שום פונקציית הפסד מוגדרת</answer>
+    <answer correct="false">למידה רק מתגמולים</answer>
+    <answer correct="false">אימון בלי מחשב בכלל</answer>
+    <explanation lang="he">בלי תוויות, המודל מחפש מבנה בעצמו, למשל קבוצות של פריטים דומים.</explanation>
+  </question>
+  <question id="artificial_intelligence_060" level="2">
+    <prompt lang="he">בלמידת מכונה, מה חוזה מודל רגרסיה?</prompt>
+    <answer correct="false">דירוג של דפי אינטרנט</answer>
+    <answer correct="false">קטגוריה, למשל חתול או כלב</answer>
+    <answer correct="true">מספר, למשל מחיר</answer>
+    <answer correct="false">תמונה חדשה מתוך רעש</answer>
+    <explanation lang="he">רגרסיה חוזה ערכים רציפים, כמו מחיר דירה או הטמפרטורה מחר.</explanation>
+  </question>
+  <question id="artificial_intelligence_061" level="2">
+    <prompt lang="he">למה משתמשים במעבדים גרפיים (GPU) לבינה מלאכותית?</prompt>
+    <answer correct="false">הם מתחברים לאינטרנט מהר יותר</answer>
+    <answer correct="false">הם שומרים יותר קבצים מדיסקים</answer>
+    <answer correct="true">הם מבצעים חישובים רבים במקביל</answer>
+    <answer correct="false">הם לא צריכים חשמל</answer>
+    <explanation lang="he">רשתות נוירונים הן בעיקר חישובי מטריצות עצומים, ומעבד גרפי מפצל אותם בין אלפי ליבות.</explanation>
+  </question>
+  <question id="artificial_intelligence_062" level="2">
+    <prompt lang="he">מהי הסקה (inference) בבינה מלאכותית?</prompt>
+    <answer correct="false">איסוף נתונים לאימון</answer>
+    <answer correct="false">מחיקת מודל אחרי השימוש</answer>
+    <answer correct="true">שימוש במודל מאומן כדי לחזות תוצאות</answer>
+    <answer correct="false">שרטוט תרשימים של השכבות ברשת נוירונים</answer>
+    <explanation lang="he">האימון בונה את המודל; ההסקה מריצה אותו על קלטים חדשים, למשל כשצ'טבוט עונה לשאלה.</explanation>
+  </question>
+  <question id="artificial_intelligence_063" level="2">
+    <prompt lang="he">מהם הפרמטרים של רשת נוירונים?</prompt>
+    <answer correct="false">השאלות שהמשתמשים שואלים</answer>
+    <answer correct="false">השמות של השכבות</answer>
+    <answer correct="true">מספרים נלמדים, כמו משקלים</answer>
+    <answer correct="false">הגדרות המסך של המחשב</answer>
+    <explanation lang="he">פרמטרים, בעיקר משקלים והטיות, משתנים במהלך האימון; במודלים גדולים יש מיליארדים מהם.</explanation>
+  </question>
+  <question id="artificial_intelligence_064" level="2">
+    <prompt lang="he">מהו מאפיין (feature) בלמידת מכונה?</prompt>
+    <answer correct="false">באג שהבודקים מצאו לפני השחרור</answer>
+    <answer correct="true">תכונה מדידה של הקלט, כמו גודל</answer>
+    <answer correct="false">כפתור חדש באפליקציה</answer>
+    <answer correct="false">הפלט הסופי של המודל</answer>
+    <explanation lang="he">מאפיינים הם משתני הקלט, למשל גודל ומיקום של דירה כשחוזים את מחירה.</explanation>
+  </question>
+  <question id="artificial_intelligence_065" level="2">
+    <prompt lang="he">מה מודד הדיוק (accuracy) של מסווג?</prompt>
+    <answer correct="false">כמה מהר הוא עונה</answer>
+    <answer correct="true">שיעור התחזיות הנכונות</answer>
+    <answer correct="false">כמה גדול המודל</answer>
+    <answer correct="false">כמה מחלקות יש לו</answer>
+    <explanation lang="he">אם מודל צודק ב-90 מתוך 100 דוגמאות בדיקה, הדיוק שלו הוא 90%.</explanation>
+  </question>
+  <question id="artificial_intelligence_066" level="2">
+    <prompt lang="he">מהו טוקן (token) עבור מודל שפה?</prompt>
+    <answer correct="false">מטבע לתשלום על כל תשובה</answer>
+    <answer correct="false">תגמול שהמודל מקבל על כל תשובה נכונה</answer>
+    <answer correct="false">תמיד משפט שלם אחד</answer>
+    <answer correct="true">קטע טקסט, לעיתים קרובות חלק ממילה</answer>
+    <explanation lang="he">הטקסט מפוצל לטוקנים לפני העיבוד; מילה ארוכה עשויה להפוך לכמה טוקנים.</explanation>
+  </question>
+  <question id="artificial_intelligence_067" level="2">
+    <prompt lang="he">מה מציינת האות T בשם GPT?</prompt>
+    <answer correct="true">Transformer</answer>
+    <answer correct="false">Translation</answer>
+    <answer correct="false">Text</answer>
+    <answer correct="false">Token</answer>
+    <explanation lang="he">השם GPT הוא קיצור של Generative Pre-trained Transformer, על שם ארכיטקטורת הרשת.</explanation>
+  </question>
+  <question id="artificial_intelligence_068" level="2">
+    <prompt lang="he">מה המשמעות של מודל ש"מכליל היטב"?</prompt>
+    <answer correct="false">יש לו רישיון שימוש כללי</answer>
+    <answer correct="true">הוא מצליח גם על נתונים חדשים שלא ראה</answer>
+    <answer correct="false">הוא נותן תשובות כלליות ומעורפלות</answer>
+    <answer correct="false">הוא עובד על כל סוג של מחשב</answer>
+    <explanation lang="he">הכללה טובה פירושה שהדפוסים שהמודל למד נכונים גם מחוץ לדוגמאות האימון.</explanation>
+  </question>
+  <question id="artificial_intelligence_069" level="2">
+    <prompt lang="he">למה רשת נוירונים עמוקה מכונה לעיתים "קופסה שחורה"?</prompt>
+    <answer correct="true">קשה להבין איך היא מגיעה להחלטות</answer>
+    <answer correct="false">היא עובדת רק בחושך</answer>
+    <answer correct="false">היא מסתירה את כל הפלטים שלה</answer>
+    <answer correct="false">היא נמכרת בקופסאות שחורות</answer>
+    <explanation lang="he">ההחלטות שלה נובעות ממיליוני משקלים, ולכן קשה להסביר למה נתנה תשובה מסוימת.</explanation>
+  </question>
+  <question id="artificial_intelligence_070" level="2">
+    <prompt lang="he">מה פירוש "אדם בלולאה" (human in the loop) במערכת AI?</prompt>
+    <answer correct="false">המשתמשים חייבים לשוחח בלולאה</answer>
+    <answer correct="true">אדם בודק את החלטות המערכת</answer>
+    <answer correct="false">המודל מעתיק כתב יד אנושי</answer>
+    <answer correct="false">אדם לכוד בתוך רובוט</answer>
+    <explanation lang="he">שילוב אדם בתהליך מוסיף פיקוח על החלטות חשובות, למשל רפואיות או משפטיות.</explanation>
+  </question>
+  <question id="artificial_intelligence_071" level="2">
+    <prompt lang="he">מהו בנצ'מרק (benchmark) בבינה מלאכותית?</prompt>
+    <answer correct="false">כלי למעקב אחרי באגים</answer>
+    <answer correct="false">ספסל במעבדת מחשבים</answer>
+    <answer correct="false">תקציב האימון של מודל</answer>
+    <answer correct="true">מבחן סטנדרטי להשוואה בין מודלים</answer>
+    <explanation lang="he">בנצ'מרקים הם מאגרי נתונים ומשימות משותפים, כך שאפשר לתת ציון למודלים שונים על אותן שאלות.</explanation>
+  </question>
+  <question id="artificial_intelligence_072" level="2">
+    <prompt lang="he">מהו ניתוח סנטימנט?</prompt>
+    <answer correct="false">תרגום טקסט לסמלי אימוג'י צבעוניים</answer>
+    <answer correct="true">זיהוי הדעה או מצב הרוח בטקסט</answer>
+    <answer correct="false">ספירת המילים בטקסט</answer>
+    <answer correct="false">בדיקת הדקדוק של טקסט</answer>
+    <explanation lang="he">חברות משתמשות בניתוח סנטימנט כדי לדעת אם ביקורות ופוסטים עליהן חיוביים או שליליים.</explanation>
+  </question>
+  <question id="artificial_intelligence_073" level="2">
+    <prompt lang="he">למה מסמנים תמונות כ"נוצרו בבינה מלאכותית"?</prompt>
+    <answer correct="false">כדי להקטין את הקבצים</answer>
+    <answer correct="true">כדי שהצופים ידעו שאינן אמיתיות</answer>
+    <answer correct="false">כדי לשפר את איכות התמונה</answer>
+    <answer correct="false">כדי למנוע את טעינת התמונה בטלפונים</answer>
+    <explanation lang="he">סימון ברור עוזר לאנשים לא להיות מוטעים על ידי תמונות סינתטיות מציאותיות.</explanation>
+  </question>
+  <question id="artificial_intelligence_074" level="2">
+    <prompt lang="he">איך משתמשים לעיתים קרובות בבינה מלאכותית בסריקות רפואיות כמו צילומי רנטגן?</prompt>
+    <answer correct="true">מסמנים בעיות אפשריות לבדיקת רופאים</answer>
+    <answer correct="false">מדפיסים את הסריקות בצבע</answer>
+    <answer correct="false">מחליפים את כל הרופאים בבתי חולים</answer>
+    <answer correct="false">רק קובעים תורים</answer>
+    <explanation lang="he">בינה מלאכותית יכולה להדגיש אזורים חשודים, אבל רופאים מוסמכים בודקים את התוצאות וקובעים את האבחנה.</explanation>
+  </question>
+  <question id="artificial_intelligence_075" level="2">
+    <prompt lang="he">מה מחשב נוירון מלאכותי בודד?</prompt>
+    <answer correct="false">השורש הריבועי של סכום הקלטים שלו</answer>
+    <answer correct="false">מספר אקראי בכל פעם</answer>
+    <answer correct="false">העתק של הקלט שלו</answer>
+    <answer correct="true">סכום משוקלל שעובר דרך פונקציה</answer>
+    <explanation lang="he">הוא מכפיל קלטים במשקלים, מחבר אותם עם הטיה (bias) ומפעיל פונקציית אקטיבציה.</explanation>
+  </question>
+  <question id="artificial_intelligence_076" level="2">
+    <prompt lang="he">ברשת נוירונים, איך נקראות השכבות שבין הקלט לפלט?</prompt>
+    <answer correct="false">אזורי חיץ</answer>
+    <answer correct="false">קבצי ביניים</answer>
+    <answer correct="false">מפתחות סודיים</answer>
+    <answer correct="true">שכבות נסתרות</answer>
+    <explanation lang="he">השכבות הנסתרות הופכות את הקלט צעד אחר צעד למאפיינים שמקלים לחשב את הפלט.</explanation>
+  </question>
+  <question id="artificial_intelligence_077" level="2">
+    <prompt lang="he">מה עושה מודל לתיאור תמונות (image captioning)?</prompt>
+    <answer correct="false">מוסיף כתוביות לסרט</answer>
+    <answer correct="true">כותב תיאור טקסטואלי של תמונה</answer>
+    <answer correct="false">מוסיף סימן מים לתמונות</answer>
+    <answer correct="false">חותך תמונה כדי שתתאים למסגרת</answer>
+    <explanation lang="he">תיאור תמונות משלב ראייה ושפה: המודל מתבונן בתמונה ומתאר אותה במילים.</explanation>
+  </question>
+  <question id="artificial_intelligence_078" level="2">
+    <prompt lang="he">מסווג עונה "חתול" עם ביטחון של 0.92. מה מבטא המספר?</prompt>
+    <answer correct="false">שיעור התמונות בעולם שמופיעים בהן חתולים</answer>
+    <answer correct="false">הזמן שלקח לענות</answer>
+    <answer correct="false">הרזולוציה של התמונה</answer>
+    <answer correct="true">עד כמה המודל בטוח שזה חתול</answer>
+    <explanation lang="he">הציון הוא ההסתברות שהמודל מעריך; הוא עדיין יכול לטעות, במיוחד בקלטים חריגים.</explanation>
+  </question>
+  <question id="artificial_intelligence_079" level="2">
+    <prompt lang="he">מסנן ספאם מסמן הודעה אמיתית כספאם. איזו שגיאה זו?</prompt>
+    <answer correct="true">חיובי כוזב (false positive)</answer>
+    <answer correct="false">שלילי אמיתי (true negative)</answer>
+    <answer correct="false">שלילי כוזב (false negative)</answer>
+    <answer correct="false">חיובי אמיתי (true positive)</answer>
+    <explanation lang="he">המודל קבע "חיובי" (ספאם) אבל האמת הייתה "שלילי" (לא ספאם), ולכן זהו חיובי כוזב.</explanation>
+  </question>
+  <question id="artificial_intelligence_080" level="2">
+    <prompt lang="he">מה המשמעות של מודל שפורסם עם משקלים פתוחים (open weights)?</prompt>
+    <answer correct="true">אפשר להוריד את המשקלים המאומנים</answer>
+    <answer correct="false">אי אפשר לטעון לזכויות יוצרים על פלטיו</answer>
+    <answer correct="false">השימוש בו חינמי רק בדפדפן</answer>
+    <answer correct="false">כל נתוני האימון שלו בנחלת הכלל</answer>
+    <explanation lang="he">עם משקלים פתוחים אפשר להריץ את המודל ולכוונן אותו באופן עצמאי; נתוני האימון עדיין יכולים להיות פרטיים.</explanation>
+  </question>
+  <question id="artificial_intelligence_081" level="2">
+    <prompt lang="he">מהי הנדסת פרומפטים?</prompt>
+    <answer correct="false">בניית שבבי מחשב מהירים יותר עבור מודלי שפה</answer>
+    <answer correct="false">עיצוב הלוגו של הצ'טבוט</answer>
+    <answer correct="true">ניסוח פרומפטים כדי לקבל פלטים טובים יותר</answer>
+    <answer correct="false">תיקון מנועים בעזרת בינה מלאכותית</answer>
+    <explanation lang="he">הוראות ברורות, הקשר ודוגמאות בפרומפט משפרים לעיתים קרובות מאוד את תשובות המודל.</explanation>
+  </question>
+  <question id="artificial_intelligence_082" level="2">
+    <prompt lang="he">אילוף כלב בעזרת חטיפים דומה ביותר לאיזה סוג למידה?</prompt>
+    <answer correct="false">למידה בלתי מפוקחת</answer>
+    <answer correct="true">למידת חיזוק</answer>
+    <answer correct="false">למידת העברה</answer>
+    <answer correct="false">למידה מבוזרת</answer>
+    <explanation lang="he">כמו כלב שמקבל חטיף, סוכן בלמידת חיזוק חוזר על פעולות שזיכו אותו בתגמול.</explanation>
+  </question>
+  <question id="artificial_intelligence_083" level="2">
+    <prompt lang="he">למה צ'טבוט יכול לתת תשובות שונות לאותה שאלה?</prompt>
+    <answer correct="false">הוא שוכח את האימון שלו כל שעה</answer>
+    <answer correct="false">הוא קורא בכל פעם אתר אקראי</answer>
+    <answer correct="false">אנשים שונים כותבים כל תשובה</answer>
+    <answer correct="true">הוא בוחר מילים עם מידה של אקראיות</answer>
+    <explanation lang="he">המודל בוחר כל טוקן הבא לפי הסתברויות, ולכן אם האקראיות לא כובתה, התשובות יכולות להשתנות.</explanation>
+  </question>
+  <question id="artificial_intelligence_084" level="2">
+    <prompt lang="he">מהו חשש מרכזי לפרטיות מזיהוי פנים במקומות ציבוריים?</prompt>
+    <answer correct="false">זה עובד רק באור יום</answer>
+    <answer correct="true">אפשר לעקוב אחרי אנשים בלי הסכמתם</answer>
+    <answer correct="false">זה צורך יותר מדי נייר</answer>
+    <answer correct="false">זה מייקר מאוד את מצלמות האבטחה בעיר</answer>
+    <explanation lang="he">קישור פנים לזהות מאפשר לעקוב אחרי אנשים ממקום למקום, ומעורר שאלות של הסכמה ומעקב.</explanation>
+  </question>
+  <question id="artificial_intelligence_085" level="2">
+    <prompt lang="he">מהי "מילת הפעלה" (wake word) של עוזר קולי?</prompt>
+    <answer correct="false">צליל של שעון מעורר</answer>
+    <answer correct="false">מילה שמכבה את המכשיר</answer>
+    <answer correct="false">סיסמה לרשת ה-Wi-Fi</answer>
+    <answer correct="true">ביטוי שגורם למכשיר להתחיל להאזין</answer>
+    <explanation lang="he">מודל קטן במכשיר מאזין למילת ההפעלה, ובעקבותיה מתחיל עיבוד הבקשה המלאה.</explanation>
+  </question>
+  <question id="artificial_intelligence_086" level="2">
+    <prompt lang="he">ב-2011 ניצח Watson של IBM אלופים אנושיים באיזו תוכנית טלוויזיה?</prompt>
+    <answer correct="false">גלגל המזל</answer>
+    <answer correct="true">ג'פרדי!</answer>
+    <answer correct="false">מי רוצה להיות מיליונר?</answer>
+    <answer correct="false">החוליה החלשה</answer>
+    <explanation lang="he">ווטסון ענה על רמזים בשפה טבעית וניצח את קן ג'נינגס ובראד ראטר בג'פרדי ב-2011.</explanation>
+  </question>
+  <question id="artificial_intelligence_087" level="3">
+    <prompt lang="he">הצ'טבוט המוקדם ELIZA, משנות ה-60, חיקה שיחה עם מי?</prompt>
+    <answer correct="true">פסיכותרפיסט</answer>
+    <answer correct="false">מאמן שחמט</answer>
+    <answer correct="false">כתב חדשות</answer>
+    <answer correct="false">פקיד בנק</answer>
+    <explanation lang="he">התוכנה של ג'וזף וייצנבאום (1966) החזירה למשתמשים את דבריהם בצורת שאלות, כמו מטפל.</explanation>
+  </question>
+  <question id="artificial_intelligence_088" level="3">
+    <prompt lang="he">הסדנה של 1956 שבה קיבל התחום את השם "בינה מלאכותית" נערכה באיזה מוסד?</prompt>
+    <answer correct="true">קולג' דארטמות'</answer>
+    <answer correct="false">אוניברסיטת סטנפורד</answer>
+    <answer correct="false">המכון הטכנולוגי של מסצ'וסטס</answer>
+    <answer correct="false">אוניברסיטת קיימברידג'</answer>
+    <explanation lang="he">פרויקט המחקר הקיצי בדארטמות' ב-1956 נחשב לאירוע המכונן של הבינה המלאכותית כתחום.</explanation>
+  </question>
+  <question id="artificial_intelligence_089" level="3">
+    <prompt lang="he">מה היו מערכות מומחה, שהיו פופולריות בשנות ה-80?</prompt>
+    <answer correct="true">תוכנות שמפעילות חוקים שכתבו מומחים</answer>
+    <answer correct="false">רובוטים שבנו מהנדסים מומחים</answer>
+    <answer correct="false">מנועי חיפוש למדענים</answer>
+    <answer correct="false">רשתות נוירונים שאומנו על מיליוני תמונות</answer>
+    <explanation lang="he">מערכות מומחה שמרו ידע אנושי כחוקי "אם-אז", למשל כדי לסייע באבחון מחלות.</explanation>
+  </question>
+  <question id="artificial_intelligence_090" level="3">
+    <prompt lang="he">בהיסטוריה של הבינה המלאכותית, מה היה "חורף AI"?</prompt>
+    <answer correct="false">וירוס שהקפיא מחשבים</answer>
+    <answer correct="true">תקופה של קיצוץ במימון ובעניין</answer>
+    <answer correct="false">כנס AI שנתי שנערך בחורף</answer>
+    <answer correct="false">מודל שעובד רק בקור</answer>
+    <explanation lang="he">כשההבטחות עלו על התוצאות, המימון ירד בשנות ה-70 ושוב בסוף שנות ה-80.</explanation>
+  </question>
+  <question id="artificial_intelligence_091" level="3">
+    <prompt lang="he">מהו ImageNet?</prompt>
+    <answer correct="false">שבב מצלמה לטלפונים</answer>
+    <answer correct="true">מאגר עצום של תמונות מתויגות</answer>
+    <answer correct="false">רשת חברתית לצלמים</answer>
+    <answer correct="false">פורמט של קובצי תמונה</answer>
+    <explanation lang="he">במאגר יש יותר מ-14 מיליון תמונות מתויגות; התחרות השנתית שלו הניעה את פריחת הלמידה העמוקה בשנות ה-2010.</explanation>
+  </question>
+  <question id="artificial_intelligence_092" level="3">
+    <prompt lang="he">מהי הנדסת מאפיינים (feature engineering)?</prompt>
+    <answer correct="false">בניית החלקים הפיזיים של רובוטים</answer>
+    <answer correct="false">הוספת פיצ'רים חדשים לאפליקציה</answer>
+    <answer correct="true">בניית קלטים מנתונים גולמיים ביד</answer>
+    <answer correct="false">כוונון קצב הלמידה של מודל</answer>
+    <explanation lang="he">לפני הלמידה העמוקה מאפיינים תוכננו לעיתים קרובות ביד, למשל ספירת קצוות בתמונה.</explanation>
+  </question>
+  <question id="artificial_intelligence_093" level="3">
+    <prompt lang="he">מה מציגה מטריצת בלבול (confusion matrix)?</prompt>
+    <answer correct="false">את סדר השכבות ברשת</answer>
+    <answer correct="false">את הזיכרון שכל מחלקה צורכת</answer>
+    <answer correct="true">ספירה של מחלקות חזויות מול אמיתיות</answer>
+    <answer correct="false">אילו משתמשים התבלבלו באפליקציה</answer>
+    <explanation lang="he">כל תא סופר דוגמאות ממחלקה אמיתית אחת שנחזו כמחלקה אחרת, וכך רואים אילו מחלקות מתבלבלות.</explanation>
+  </question>
+  <question id="artificial_intelligence_094" level="3">
+    <prompt lang="he">מהי התאמת חסר (underfitting)?</prompt>
+    <answer correct="true">מודל פשוט מדי עבור הנתונים</answer>
+    <answer correct="false">אימון שאינו נעצר לעולם</answer>
+    <answer correct="false">מודל עם יותר מדי שכבות</answer>
+    <answer correct="false">מודל שאומן על יותר מדי נתונים</answer>
+    <explanation lang="he">מודל בהתאמת חסר מצליח רע אפילו על נתוני האימון, לרוב משום שהוא פשוט מדי.</explanation>
+  </question>
+  <question id="artificial_intelligence_095" level="3">
+    <prompt lang="he">באימון, על מה שולט קצב הלמידה (learning rate)?</prompt>
+    <answer correct="false">על מספר השכבות ברשת</answer>
+    <answer correct="true">על גודל כל צעד עדכון</answer>
+    <answer correct="false">על מספר המשתמשים במודל</answer>
+    <answer correct="false">על מהירות הורדת הנתונים</answer>
+    <explanation lang="he">קצב למידה קטן לומד לאט; קצב גדול מדי עלול לדלג מעבר למטרה ולערער את האימון.</explanation>
+  </question>
+  <question id="artificial_intelligence_096" level="3">
+    <prompt lang="he">באימון, מהו אפוק (epoch)?</prompt>
+    <answer correct="false">שעה אחת של זמן GPU</answer>
+    <answer correct="false">שכבה אחת ברשת</answer>
+    <answer correct="true">מעבר מלא אחד על כל נתוני האימון</answer>
+    <answer correct="false">עדכון אחד של משקל בודד</answer>
+    <explanation lang="he">אימון נמשך בדרך כלל כמה אפוקים, כך שהמודל רואה כל דוגמה כמה פעמים.</explanation>
+  </question>
+  <question id="artificial_intelligence_097" level="3">
+    <prompt lang="he">מהו מיני-באץ' (mini-batch) באימון?</prompt>
+    <answer correct="true">קבוצה קטנה של דוגמאות לכל עדכון</answer>
+    <answer correct="false">קבוצת בדיקה זעירה</answer>
+    <answer correct="false">הרצת אימון קצרה</answer>
+    <answer correct="false">מודל קטן עם מעט מאוד פרמטרים לאימון</answer>
+    <explanation lang="he">כל עדכון משתמש בגרדיאנט הממוצע של קבוצה קטנה: זול יותר מכל הנתונים ויציב יותר מדוגמה אחת.</explanation>
+  </question>
+  <question id="artificial_intelligence_098" level="3">
+    <prompt lang="he">למה רשתות נוירונים משתמשות בפונקציות אקטיבציה לא ליניאריות?</prompt>
+    <answer correct="false">כדי שכל הפלטים יהיו חיוביים</answer>
+    <answer correct="false">כדי שהאימון יצרוך הרבה פחות זיכרון גרפי</answer>
+    <answer correct="true">כדי ללמוד דפוסים מורכבים ולא ליניאריים</answer>
+    <answer correct="false">כדי להפוך מספרים לטקסט</answer>
+    <explanation lang="he">בלעדיהן, שכבות רבות מצטמצמות לפונקציה ליניארית אחת, לא משנה כמה הרשת עמוקה.</explanation>
+  </question>
+  <question id="artificial_intelligence_099" level="3">
+    <prompt lang="he">מה מחשב אלגוריתם backpropagation (התפשטות לאחור)?</prompt>
+    <answer correct="false">את התשובה של המודל לפרומפט</answer>
+    <answer correct="false">את הגודל של כל שכבה</answer>
+    <answer correct="true">את הגרדיאנטים של ההפסד לכל משקל</answer>
+    <answer correct="false">את סדר דוגמאות האימון</answer>
+    <explanation lang="he">התפשטות לאחור מפעילה את כלל השרשרת מהפלט חזרה לקלט, ומחשבת את הגרדיאנט של כל משקל.</explanation>
+  </question>
+  <question id="artificial_intelligence_100" level="3">
+    <prompt lang="he">איזה סוג רשת משמש באופן קלאסי לעיבוד תמונות?</prompt>
+    <answer correct="false">מודל שק מילים</answer>
+    <answer correct="true">רשת קונבולוציה (CNN)</answer>
+    <answer correct="false">רשת נוירונים חוזרת (RNN)</answer>
+    <answer correct="false">עץ החלטה</answer>
+    <explanation lang="he">רשתות CNN מעבירות מסננים קטנים ונלמדים על פני התמונה ומזהות קצוות, מרקמים ואחר כך עצמים שלמים.</explanation>
+  </question>
+  <question id="artificial_intelligence_101" level="3">
+    <prompt lang="he">מה הופך רשת חוזרת (RNN) למתאימה לרצפים?</prompt>
+    <answer correct="false">אין לה משקלים לאמן</answer>
+    <answer correct="false">היא ממיינת את הקלט לפי האלף-בית</answer>
+    <answer correct="false">היא מסתכלת על כל התמונה בבת אחת</answer>
+    <answer correct="true">היא שומרת מצב פנימי מצעד לצעד</answer>
+    <explanation lang="he">רשת RNN קוראת קלט אחד בכל פעם ונושאת זיכרון של הצעדים הקודמים, מה שמועיל לטקסט ולדיבור.</explanation>
+  </question>
+  <question id="artificial_intelligence_102" level="3">
+    <prompt lang="he">על איזו משימה מאומנים מראש מודלי שפה בסגנון GPT?</prompt>
+    <answer correct="true">חיזוי הטוקן הבא בטקסט</answer>
+    <answer correct="false">תרגום בין שתי שפות בלבד</answer>
+    <answer correct="false">סיווג תמונות לקטגוריות</answer>
+    <answer correct="false">מיון מסמכים לפי תאריך</answer>
+    <explanation lang="he">מחיזוי הטוקן הבא על כמויות עצומות של טקסט המודל לומד דקדוק, עובדות ודפוסים.</explanation>
+  </question>
+  <question id="artificial_intelligence_103" level="3">
+    <prompt lang="he">מהו חלון ההקשר (context window) של מודל שפה?</prompt>
+    <answer correct="false">חלון האפליקציה שבו מופיעה התשובה שלו</answer>
+    <answer correct="true">מספר הטוקנים המרבי שהוא שוקל בבת אחת</answer>
+    <answer correct="false">מספר המשתמשים שהוא משרת</answer>
+    <answer correct="false">הזמן שמותר לו לחשוב</answer>
+    <explanation lang="he">טקסט שחורג מחלון ההקשר אינו נראה למודל, ולכן שיחות או מסמכים ארוכים מאוד נחתכים.</explanation>
+  </question>
+  <question id="artificial_intelligence_104" level="3">
+    <prompt lang="he">ביצירת טקסט, מה עושה העלאת הטמפרטורה (temperature)?</prompt>
+    <answer correct="false">מריצה את המודל על מעבדים חמים יותר</answer>
+    <answer correct="false">מקצרת את התשובות</answer>
+    <answer correct="false">הופכת את המודל למדויק יותר</answer>
+    <answer correct="true">הופכת את הפלט לאקראי ומגוון יותר</answer>
+    <explanation lang="he">טמפרטורה גבוהה משטחת את ההסתברויות, ולכן טוקנים פחות סבירים נבחרים לעיתים קרובות יותר.</explanation>
+  </question>
+  <question id="artificial_intelligence_105" level="3">
+    <prompt lang="he">מהו כוונון עדין (fine-tuning) של מודל שאומן מראש?</prompt>
+    <answer correct="false">אימון מחדש מאפס על נתונים חדשים לגמרי</answer>
+    <answer correct="true">אימון נוסף על מאגר נתונים קטן וממוקד</answer>
+    <answer correct="false">מחיקת שכבות כדי להאיץ אותו</answer>
+    <answer correct="false">כוונון בהירות המסך</answer>
+    <explanation lang="he">כוונון עדין מתאים מודל כללי למשימה או לסגנון, למשל טקסט משפטי או שירות לקוחות.</explanation>
+  </question>
+  <question id="artificial_intelligence_106" level="3">
+    <prompt lang="he">איך נקרא שימוש במודל שאומן על תמונות יומיומיות כבסיס למסווג צילומי רנטגן?</prompt>
+    <answer correct="true">למידת העברה</answer>
+    <answer correct="false">למידת חיזוק</answer>
+    <answer correct="false">דחיסת נתונים</answer>
+    <answer correct="false">קיבוץ בלתי מפוקח</answer>
+    <explanation lang="he">למידת העברה משתמשת מחדש במאפיינים שנלמדו במשימה אחת, כמו קצוות וצורות, לטובת משימה חדשה.</explanation>
+  </question>
+  <question id="artificial_intelligence_107" level="3">
+    <prompt lang="he">מהו פרומפט few-shot?</prompt>
+    <answer correct="false">אימון על כמה מעבדים גרפיים</answer>
+    <answer correct="true">פרומפט שכולל כמה דוגמאות פתורות</answer>
+    <answer correct="false">הגבלת התשובה לכמה מילים</answer>
+    <answer correct="false">שאילת אותה שאלה כמה פעמים</answer>
+    <explanation lang="he">הצגת כמה דוגמאות של קלט ופלט בפרומפט עוזרת למודל לחקות את התבנית בלי אימון נוסף.</explanation>
+  </question>
+  <question id="artificial_intelligence_108" level="3">
+    <prompt lang="he">מה פירוש zero-shot עבור מודל שפה?</prompt>
+    <answer correct="false">מענה על כל שאלה ושאלה בלי שום טעות</answer>
+    <answer correct="false">שימוש בלי מעבדים גרפיים</answer>
+    <answer correct="false">אימון ללא נתונים</answer>
+    <answer correct="true">ביצוע משימה בלי שקיבל דוגמאות</answer>
+    <explanation lang="he">בשימוש zero-shot המודל מקבל רק הוראה ונשען על מה שלמד באימון המקדים.</explanation>
+  </question>
+  <question id="artificial_intelligence_109" level="3">
+    <prompt lang="he">למה מודל עשוי לא לדעת על אירועים עדכניים מאוד?</prompt>
+    <answer correct="true">נתוני האימון שלו מסתיימים בתאריך מסוים</answer>
+    <answer correct="false">אירועים עדכניים קצרים מכדי להישמר</answer>
+    <answer correct="false">הוא מוחק עובדות חדשות בכוונה</answer>
+    <answer correct="false">הוא קורא חדשות רק בסופי שבוע</answer>
+    <explanation lang="he">אם לא מספקים לו חיפוש או מסמכים, מודל יודע רק את מה שהיה בנתוני האימון, שמסתיימים בתאריך מסוים.</explanation>
+  </question>
+  <question id="artificial_intelligence_110" level="3">
+    <prompt lang="he">מהו מודל AI רב-אופני (multimodal)?</prompt>
+    <answer correct="false">מודל שבנוי מכמה מודלים קטנים שחוברו יחד</answer>
+    <answer correct="false">מודל שרץ על כמה מכשירים</answer>
+    <answer correct="true">מודל שמטפל בטקסט, בתמונות או בשמע</answer>
+    <answer correct="false">מודל שעונה בשפות רבות</answer>
+    <explanation lang="he">מודל רב-אופני יכול, למשל, לקרוא תמונה ולענות עליה בטקסט.</explanation>
+  </question>
+  <question id="artificial_intelligence_111" level="3">
+    <prompt lang="he">מה מפיק מודל לזיהוי עצמים (object detection)?</prompt>
+    <answer correct="false">כיתוב לתמונה בצורת שיר</answer>
+    <answer correct="true">מסגרות סביב עצמים עם התוויות שלהם</answer>
+    <answer correct="false">עותק חד יותר של התמונה</answer>
+    <answer correct="false">תווית אחת לכל התמונה</answer>
+    <explanation lang="he">זיהוי עצמים מוצא גם היכן העצמים נמצאים וגם מה הם, למשל כל מכונית וכל אדם בתמונת רחוב.</explanation>
+  </question>
+  <question id="artificial_intelligence_112" level="3">
+    <prompt lang="he">מהי המטרה של בינה מלאכותית מוסברת (XAI)?</prompt>
+    <answer correct="false">לכתוב מדריכי משתמש לאפליקציות באופן אוטומטי</answer>
+    <answer correct="false">להאיץ את המודלים</answer>
+    <answer correct="false">לגרום למודלים להסביר בדיחות</answer>
+    <answer correct="true">להפוך את החלטות המודל למובנות</answer>
+    <explanation lang="he">הסברים עוזרים לבדוק החלטות של AI, לסמוך עליהן ולערער עליהן, למשל בהלוואות או ברפואה.</explanation>
+  </question>
+  <question id="artificial_intelligence_113" level="3">
+    <prompt lang="he">בבטיחות AI, מה פירוש יישור (alignment)?</prompt>
+    <answer correct="false">יישור טקסט במסמך</answer>
+    <answer correct="true">התאמת פעולות ה-AI לכוונות בני אדם</answer>
+    <answer correct="false">סנכרון שעונים בין מחשבים</answer>
+    <answer correct="false">סידור שרתים בשורות ישרות</answer>
+    <explanation lang="he">מחקר היישור מנסה לוודא שמערכות AI ירדפו אחרי המטרות שאנשים באמת מתכוונים אליהן, בבטחה.</explanation>
+  </question>
+  <question id="artificial_intelligence_114" level="3">
+    <prompt lang="he">איך עץ החלטה מגיע לתחזית?</prompt>
+    <answer correct="false">בממוצע של כל תוויות האימון</answer>
+    <answer correct="false">בהשוואת פיקסלים לתמונה ממצלמה</answer>
+    <answer correct="false">בהגרלת מספרים אקראיים</answer>
+    <answer correct="true">באמצעות שרשרת של שאלות כן/לא</answer>
+    <explanation lang="he">כל צומת בודק מאפיין, למשל גיל מעל 30, והמסלול במורד העץ מוביל לתחזית.</explanation>
+  </question>
+  <question id="artificial_intelligence_115" level="3">
+    <prompt lang="he">מהו היפר-פרמטר?</prompt>
+    <answer correct="false">פרמטר גדול במיוחד</answer>
+    <answer correct="true">הגדרה שנבחרת לפני האימון</answer>
+    <answer correct="false">שגיאה בנתוני האימון</answer>
+    <answer correct="false">משקל שנלמד במהלך האימון</answer>
+    <explanation lang="he">קצב הלמידה, גודל המנה ומספר השכבות הם היפר-פרמטרים; המשקלים הם פרמטרים נלמדים.</explanation>
+  </question>
+  <question id="artificial_intelligence_116" level="3">
+    <prompt lang="he">מה מציין בדרך כלל "7B" בשם של מודל?</prompt>
+    <answer correct="false">גרסה 7, מהדורה B</answer>
+    <answer correct="false">אימון במשך 7 מיליארד שעות</answer>
+    <answer correct="false">7 מיליארד משתמשים</answer>
+    <answer correct="true">כ-7 מיליארד פרמטרים</answer>
+    <explanation lang="he">המספר מציין את כמות הפרמטרים; יותר פרמטרים פירושם בדרך כלל יותר זיכרון וחישוב.</explanation>
+  </question>
+  <question id="artificial_intelligence_117" level="3">
+    <prompt lang="he">מה מכיל מאגר הנתונים הקלאסי MNIST?</prompt>
+    <answer correct="false">מפות רחובות</answer>
+    <answer correct="true">ספרות בכתב יד</answer>
+    <answer correct="false">ביקורות על סרטים</answer>
+    <answer correct="false">שירת ציפורים</answer>
+    <explanation lang="he">ב-MNIST יש 70,000 תמונות קטנות של הספרות 0 עד 9 בכתב יד, והוא תרגיל ראשון נפוץ בלמידת מכונה.</explanation>
+  </question>
+  <question id="artificial_intelligence_118" level="3">
+    <prompt lang="he">מהם נתונים סינתטיים?</prompt>
+    <answer correct="false">נתונים שכל התוויות הוסרו מהם</answer>
+    <answer correct="true">נתונים מחוללים שמחקים נתונים אמיתיים</answer>
+    <answer correct="false">נתונים שנאספו בסקר טלפוני בקרב לקוחות</answer>
+    <answer correct="false">נתונים שהועתקו מחברה אחרת</answer>
+    <explanation lang="he">נתונים סינתטיים יכולים להוסיף מקרים נדירים או להגן על פרטיות, אך עלולים לפספס פרטים מהעולם האמיתי.</explanation>
+  </question>
+  <question id="artificial_intelligence_119" level="3">
+    <prompt lang="he">במודל צ'ט, מהו פרומפט מערכת (system prompt)?</prompt>
+    <answer correct="false">התשובה הראשונה של המודל</answer>
+    <answer correct="false">הודעת שגיאה של המערכת</answer>
+    <answer correct="true">הוראות שקובעות את התנהגות המודל</answer>
+    <answer correct="false">מסך הכניסה של מערכת ההפעלה במחשב</answer>
+    <explanation lang="he">מפתחים משתמשים בפרומפט מערכת כדי לקבוע את תפקיד העוזר, הטון והכללים, לפני הודעות המשתמש.</explanation>
+  </question>
+  <question id="artificial_intelligence_120" level="3">
+    <prompt lang="he">חלוקת לקוחות לקבוצות לפי הרגלי קנייה, בלי תוויות, היא דוגמה למה?</prompt>
+    <answer correct="false">תרגום</answer>
+    <answer correct="false">סיווג</answer>
+    <answer correct="true">אשכול (clustering)</answer>
+    <answer correct="false">רגרסיה</answer>
+    <explanation lang="he">אלגוריתמי אשכול מוצאים קבוצות של פריטים דומים בלי שאומרים להם מראש מהן הקבוצות.</explanation>
+  </question>
+  <question id="artificial_intelligence_121" level="3">
+    <prompt lang="he">איך נקרא איתור רכישות באשראי שאינן דומות להרגלים הרגילים ועשויות להעיד על הונאה?</prompt>
+    <answer correct="false">פילוח תמונה</answer>
+    <answer correct="false">יצירת טקסט</answer>
+    <answer correct="true">זיהוי חריגות</answer>
+    <answer correct="false">הרחבת נתונים</answer>
+    <explanation lang="he">זיהוי חריגות לומד איך נראה מצב רגיל ומסמן מקרים ששונים ממנו מאוד.</explanation>
+  </question>
+  <question id="artificial_intelligence_122" level="4">
+    <prompt lang="he">איזה מדען מחשב טבע ב-1955 את המונח "בינה מלאכותית"?</prompt>
+    <answer correct="false">מרווין מינסקי</answer>
+    <answer correct="false">אלן טיורינג</answer>
+    <answer correct="false">קלוד שאנון</answer>
+    <answer correct="true">ג'ון מקארתי</answer>
+    <explanation lang="he">מקארתי השתמש במונח בהצעה לסדנת קיץ שנכתבה ב-1955; הוא גם יצר את שפת התכנות Lisp.</explanation>
+  </question>
+  <question id="artificial_intelligence_123" level="4">
+    <prompt lang="he">מי בנה ב-1958 את הפרספטרון, מכונה לומדת מוקדמת?</prompt>
+    <answer correct="false">הרברט סיימון</answer>
+    <answer correct="false">מרווין מינסקי</answer>
+    <answer correct="false">ג'פרי הינטון</answer>
+    <answer correct="true">פרנק רוזנבלט</answer>
+    <explanation lang="he">הפרספטרון של רוזנבלט למד לסווג תבניות פשוטות על ידי שינוי המשקלים של שכבה אחת.</explanation>
+  </question>
+  <question id="artificial_intelligence_124" level="4">
+    <prompt lang="he">מה הראתה AlexNet כשניצחה בתחרות ImageNet ב-2012?</prompt>
+    <answer correct="false">שמחשבים יכולים סוף סוף לשחק גו</answer>
+    <answer correct="true">שרשתות CNN עמוקות עוקפות שיטות ישנות</answer>
+    <answer correct="false">שמערכות מומחה עדיפות על רשתות נוירונים</answer>
+    <answer correct="false">שאפשר לדחוס תמונות בלי איבוד מידע</answer>
+    <explanation lang="he">הרשת, שאומנה על מעבדים גרפיים, הורידה בחדות את שיעור השגיאה והציתה את פריחת הלמידה העמוקה בראייה ממוחשבת.</explanation>
+  </question>
+  <question id="artificial_intelligence_125" level="4">
+    <prompt lang="he">איזה מאמר מ-2017 הציג את ארכיטקטורת ה-Transformer?</prompt>
+    <answer correct="false">Playing Atari with Deep RL</answer>
+    <answer correct="true">Attention Is All You Need</answer>
+    <answer correct="false">ImageNet Classification with CNNs</answer>
+    <answer correct="false">Deep Residual Learning</answer>
+    <explanation lang="he">המאמר של צוות מגוגל החליף את העיבוד הסדרתי ב-attention ואפשר אימון מקבילי ומהיר.</explanation>
+  </question>
+  <question id="artificial_intelligence_126" level="4">
+    <prompt lang="he">ב-2024 חלק ג'פרי הינטון פרס נובל על עבודתו ברשתות נוירונים. באיזה תחום?</prompt>
+    <answer correct="false">כימיה</answer>
+    <answer correct="false">רפואה</answer>
+    <answer correct="false">כלכלה</answer>
+    <answer correct="true">פיזיקה</answer>
+    <explanation lang="he">הינטון וג'ון הופפילד זכו בפרס נובל לפיזיקה לשנת 2024 על תגליות יסוד שאפשרו למידת מכונה ברשתות נוירונים.</explanation>
+  </question>
+  <question id="artificial_intelligence_127" level="4">
+    <prompt lang="he">באיזו בעיה חוללה AlphaFold פריצת דרך?</prompt>
+    <answer correct="true">חיזוי המבנה של חלבונים</answer>
+    <answer correct="false">תרגום טקסטים ומגילות עתיקים</answer>
+    <answer correct="false">הוכחת משפטים מתמטיים</answer>
+    <answer correct="false">חיזוי מזג האוויר</answer>
+    <explanation lang="he">המערכת חוזה את המבנה התלת-ממדי של חלבון מרצף חומצות האמינו שלו; יוצריה זכו בנובל לכימיה ב-2024.</explanation>
+  </question>
+  <question id="artificial_intelligence_128" level="4">
+    <prompt lang="he">בסיווג, מה מודד מדד precision?</prompt>
+    <answer correct="true">כמה מהתחזיות החיוביות נכונות באמת</answer>
+    <answer correct="false">עד כמה מספרים קרובים לערך האמיתי</answer>
+    <answer correct="false">כמה מהמקרים החיוביים האמיתיים נמצאו</answer>
+    <answer correct="false">כמה מכל התחזיות נכונות</answer>
+    <explanation lang="he">הנוסחה היא TP / (TP + FP): כשהמודל אומר "חיובי", באיזו תדירות הוא צודק.</explanation>
+  </question>
+  <question id="artificial_intelligence_129" level="4">
+    <prompt lang="he">מודל לסינון סרטן צריך לפספס כמה שפחות מקרים אמיתיים. איזה מדד חשוב כאן ביותר?</prompt>
+    <answer correct="false">זמן תגובה (latency)</answer>
+    <answer correct="false">דיוק חיובי (precision)</answer>
+    <answer correct="false">דיוק כולל (accuracy)</answer>
+    <answer correct="true">רגישות (recall)</answer>
+    <explanation lang="he">הנוסחה TP / (TP + FN) מודדת כמה מהמקרים החיוביים האמיתיים המודל מוצא, ולכן כל פספוס מוריד אותה.</explanation>
+  </question>
+  <question id="artificial_intelligence_130" level="4">
+    <prompt lang="he">מהו מדד F1?</prompt>
+    <answer correct="true">הממוצע ההרמוני של precision ו-recall</answer>
+    <answer correct="false">הדיוק של המודל מיד אחרי האפוק הראשון</answer>
+    <answer correct="false">ההפסד הממוצע באימון</answer>
+    <answer correct="false">שיעור הדוגמאות במחלקה 1</answer>
+    <explanation lang="he">ציון F1 גבוה רק כאשר גם precision וגם recall גבוהים, ולכן הוא מתאים לבעיות לא מאוזנות.</explanation>
+  </question>
+  <question id="artificial_intelligence_131" level="4">
+    <prompt lang="he">רק 1% מהעסקאות הן הונאה. למה דיוק של 99% אינו מרשים?</prompt>
+    <answer correct="false">נתוני הונאה תמיד מתויגים לא נכון</answer>
+    <answer correct="false">דיוק לא יכול לעבור 95%</answer>
+    <answer correct="true">ניחוש קבוע של "לא הונאה" משיג 99%</answer>
+    <answer correct="false">99% הוא המינימום לכל מודל</answer>
+    <explanation lang="he">מודל חסר תועלת שלעולם לא מסמן הונאה מגיע לדיוק של 99%, ולכן precision ו-recall מתאימים יותר כאן.</explanation>
+  </question>
+  <question id="artificial_intelligence_132" level="4">
+    <prompt lang="he">מהו אימות צולב (cross-validation) בשיטת k-fold?</prompt>
+    <answer correct="true">בדיקה על כל אחד מ-k חלקי הנתונים בתורו</answer>
+    <answer correct="false">אימון k מודלים שונים על אותם נתונים בדיוק</answer>
+    <answer correct="false">אימון חוזר עד שההפסד קטן מ-k</answer>
+    <answer correct="false">בדיקת k מאפיינים אחד אחרי השני</answer>
+    <explanation lang="he">הנתונים מחולקים ל-k חלקים; כל חלק משמש פעם אחת לאימות והשאר לאימון, והציונים מחושבים בממוצע.</explanation>
+  </question>
+  <question id="artificial_intelligence_133" level="4">
+    <prompt lang="he">מהי המטרה העיקרית של רגולריזציה, כמו weight decay מסוג L2?</prompt>
+    <answer correct="false">להוסיף שכבות</answer>
+    <answer correct="false">לתייג נתונים אוטומטית</answer>
+    <answer correct="false">להאיץ את טעינת הנתונים</answer>
+    <answer correct="true">להפחית התאמת יתר</answer>
+    <explanation lang="he">קנס על משקלים גדולים שומר על מודל פשוט יותר, ולכן הוא מכליל טוב יותר לנתונים חדשים.</explanation>
+  </question>
+  <question id="artificial_intelligence_134" level="4">
+    <prompt lang="he">מה עושה dropout במהלך האימון?</prompt>
+    <answer correct="false">מסיר את דוגמאות האימון הגרועות</answer>
+    <answer correct="false">עוצר את האימון מוקדם</answer>
+    <answer correct="false">מוריד את קצב הלמידה לאפס</answer>
+    <answer correct="true">מכבה באופן אקראי חלק מהיחידות</answer>
+    <explanation lang="he">כיבוי אקראי של יחידות מונע מהרשת להישען על יחידה אחת, וכך מפחית התאמת יתר.</explanation>
+  </question>
+  <question id="artificial_intelligence_135" level="4">
+    <prompt lang="he">מה מחזירה פונקציית האקטיבציה ReLU עבור קלט של מינוס 3?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">מינוס 3</answer>
+    <answer correct="true">0</answer>
+    <explanation lang="he">הפונקציה היא max(0, x), ולכן כל קלט שלילי הופך ל-0 וקלט חיובי עובר כמו שהוא.</explanation>
+  </question>
+  <question id="artificial_intelligence_136" level="4">
+    <prompt lang="he">למה מודלי שפה גדולים עלולים לטעות בספירת האותיות במילה?</prompt>
+    <answer correct="false">הם יודעים לספור רק עד עשר</answer>
+    <answer correct="false">מעולם לא הראו להם מילים</answer>
+    <answer correct="true">הם רואים טוקנים ולא אותיות בודדות</answer>
+    <answer correct="false">האותיות מוסרות באימון</answer>
+    <explanation lang="he">מילה שלמה עשויה להיות טוקן אחד, כך שהמודל לא רואה ישירות את האותיות שלה.</explanation>
+  </question>
+  <question id="artificial_intelligence_137" level="4">
+    <prompt lang="he">מה מפיקה שכבת softmax?</prompt>
+    <answer correct="false">רשימה ממוינת של הקלטים</answer>
+    <answer correct="false">רק את ערך הקלט הגדול ביותר</answer>
+    <answer correct="false">רק מספרים שלמים חיוביים</answer>
+    <answer correct="true">הסתברויות שסכומן 1</answer>
+    <explanation lang="he">הפונקציה מעלה כל ציון באקספוננט ומנרמלת, וכך הופכת ציונים גולמיים להתפלגות הסתברויות.</explanation>
+  </question>
+  <question id="artificial_intelligence_138" level="4">
+    <prompt lang="he">מהי הטיית אוטומציה (automation bias)?</prompt>
+    <answer correct="false">הטיה במכונות של מפעלים</answer>
+    <answer correct="false">העדפת עבודה ידנית על פני כל כלי AI</answer>
+    <answer correct="true">אמון מופרז בפלט של מערכת אוטומטית</answer>
+    <answer correct="false">העדפה של מודל לרובוטים</answer>
+    <explanation lang="he">אנשים עלולים לקבל הצעה של מערכת גם כשהיא שגויה, ולכן עדיין צריך לבדוק פלטים חשובים.</explanation>
+  </question>
+  <question id="artificial_intelligence_139" level="4">
+    <prompt lang="he">לאיזו בעיה תוכננו רשתות LSTM?</prompt>
+    <answer correct="false">סיווג תמונות ענקיות ברזולוציה גבוהה</answer>
+    <answer correct="false">אימון בלי שום תוויות</answer>
+    <answer correct="true">שמירת מידע לאורך רצפים ארוכים</answer>
+    <answer correct="false">הרצת מודלים על שבבים קטנים</answer>
+    <explanation lang="he">רשתות LSTM מוסיפות שערים שקובעים מה לשמור ומה לשכוח, ומקלות על בעיית הגרדיאנט הנעלם של RNN רגילה.</explanation>
+  </question>
+  <question id="artificial_intelligence_140" level="4">
+    <prompt lang="he">למה רשתות Transformer מתאמנות מהר יותר מ-RNN על טקסט ארוך?</prompt>
+    <answer correct="false">הן לא צריכות נתוני אימון</answer>
+    <answer correct="false">יש להן פחות פרמטרים</answer>
+    <answer correct="true">הן מעבדות את כל הטוקנים במקביל</answer>
+    <answer correct="false">הן מדלגות על רוב הטוקנים</answer>
+    <explanation lang="he">רשת RNN חייבת לקרוא טוקן אחרי טוקן, ואילו attention מאפשר ל-Transformer לטפל בכל המיקומים בבת אחת.</explanation>
+  </question>
+  <question id="artificial_intelligence_141" level="4">
+    <prompt lang="he">איך למדה AlphaZero לשחק שחמט ברמה על-אנושית?</prompt>
+    <answer correct="false">בחיפוש בכל המשחקים האפשריים</answer>
+    <answer correct="false">בהעתקת משחקי רבי-אמנים בלבד</answer>
+    <answer correct="false">מחוקים שכתבו מומחי שחמט</answer>
+    <answer correct="true">במיליוני משחקים נגד עצמה</answer>
+    <explanation lang="he">כשקיבלה רק את החוקים, AlphaZero השתפרה במשחק עצמי ובלמידת חיזוק, בלי משחקים של בני אדם.</explanation>
+  </question>
+  <question id="artificial_intelligence_142" level="4">
+    <prompt lang="he">מה פירוש הקיצור RLHF?</prompt>
+    <answer correct="true">למידת חיזוק ממשוב אנושי</answer>
+    <answer correct="false">תוויות אקראיות לעובדות קשות</answer>
+    <answer correct="false">למידה מהירה עם מאפיינים נסתרים</answer>
+    <answer correct="false">שכבות חוזרות לתדרים גבוהים</answer>
+    <explanation lang="he">בשיטה זו אנשים מדרגים תשובות של המודל, והמודל מכוונן לתת תשובות מהסוג שאנשים מעדיפים.</explanation>
+  </question>
+  <question id="artificial_intelligence_143" level="4">
+    <prompt lang="he">מהו כוונון להוראות (instruction tuning)?</prompt>
+    <answer correct="false">כתיבת הוראות למעבדים גרפיים</answer>
+    <answer correct="false">הדרכת משתמשים בכתיבת פרומפטים טובים יותר</answer>
+    <answer correct="false">כיוון גיטרה בעזרת AI</answer>
+    <answer correct="true">כוונון על דוגמאות של הוראה ותשובה</answer>
+    <explanation lang="he">אימון על דוגמאות רבות של הוראות ותשובות טובות הופך מודל שחוזה טקסט לעוזר מועיל.</explanation>
+  </question>
+  <question id="artificial_intelligence_144" level="4">
+    <prompt lang="he">מהו פרומפט שרשרת מחשבה (chain-of-thought)?</prompt>
+    <answer correct="false">שמירת שיחות ישנות בבלוקצ'יין</answer>
+    <answer correct="false">חיבור כמה צ'טבוטים בשרשרת</answer>
+    <answer correct="true">בקשה מהמודל לחשוב שלב אחר שלב</answer>
+    <answer correct="false">חזרה על אותו פרומפט בלולאה</answer>
+    <explanation lang="he">כתיבת שלבי ביניים משפרת לעיתים קרובות תשובות בבעיות מתמטיקה והיגיון.</explanation>
+  </question>
+  <question id="artificial_intelligence_145" level="4">
+    <prompt lang="he">מה עושה יצירה מועשרת באחזור (RAG)?</prompt>
+    <answer correct="false">משחזרת משקלים שנמחקו</answer>
+    <answer correct="false">מנסה את אותו פרומפט שוב ושוב עד שיצליח</answer>
+    <answer correct="true">שולפת מסמכים רלוונטיים כבסיס לתשובות</answer>
+    <answer correct="false">מייצרת נתוני אימון אקראיים</answer>
+    <explanation lang="he">השיטה מחפשת במקור ידע ומוסיפה את הטקסט שנמצא לפרומפט, כך שהתשובות נשענות על עובדות עדכניות וספציפיות.</explanation>
+  </question>
+  <question id="artificial_intelligence_146" level="4">
+    <prompt lang="he">מהי מתקפת הזרקת פרומפט (prompt injection)?</prompt>
+    <answer correct="false">וירוס שמוזרק למעבד גרפי</answer>
+    <answer correct="false">שגיאת הקלדה בפרומפט שמקריסה את הצ'טבוט</answer>
+    <answer correct="false">שליחת יותר מדי פרומפטים בבת אחת</answer>
+    <answer correct="true">הוראות מוסתרות בתוכן שמשתלטות על מודל</answer>
+    <explanation lang="he">למשל, דף אינטרנט יכול להכיל טקסט שמורה לסוכן AI להתעלם מהכללים שלו ולהדליף מידע.</explanation>
+  </question>
+  <question id="artificial_intelligence_147" level="4">
+    <prompt lang="he">בבטיחות AI, מהו jailbreak?</prompt>
+    <answer correct="true">פרומפט שעוקף את כללי הבטיחות</answer>
+    <answer correct="false">הוצאת מודל מהשרת שלו</answer>
+    <answer correct="false">באג שמקריס את האימון</answer>
+    <answer correct="false">העברת מודל לחומרה חדשה</answer>
+    <explanation lang="he">פריצות כאלה משתמשות במשחק תפקידים או בניסוח מתוחכם כדי לגרום למודל לייצר תוכן שהוא אמור לסרב לו.</explanation>
+  </question>
+  <question id="artificial_intelligence_148" level="4">
+    <prompt lang="he">איך מודלי דיפוזיה מייצרים תמונות?</prompt>
+    <answer correct="true">בהסרת רעש שלב אחר שלב</answer>
+    <answer correct="false">בציור פיקסל אחד בכל פעם מלמעלה</answer>
+    <answer correct="false">בערבוב של שתי תמונות אקראיות</answer>
+    <answer correct="false">בהעתקת תמונה שמורה</answer>
+    <explanation lang="he">הם לומדים להפוך תהליך שמוסיף רעש: מתחילים מרעש טהור ומזקקים אותו בהדרגה לתמונה.</explanation>
+  </question>
+  <question id="artificial_intelligence_149" level="4">
+    <prompt lang="he">ברשת GAN, מה תפקידו של המבחין (discriminator)?</prompt>
+    <answer correct="false">לדחוס תמונות לאחסון</answer>
+    <answer correct="false">לתייג את נתוני האימון</answer>
+    <answer correct="true">לקבוע אם תמונה אמיתית או מחוללת</answer>
+    <answer correct="false">לייצר תמונות חדשות לגמרי מרעש אקראי</answer>
+    <explanation lang="he">המחולל מנסה להטעות את המבחין, ושניהם משתפרים מתוך התחרות ביניהם.</explanation>
+  </question>
+  <question id="artificial_intelligence_150" level="4">
+    <prompt lang="he">בדוגמה הקלאסית של word2vec, הווקטור king פחות man ועוד woman קרוב ביותר לאיזו מילה?</prompt>
+    <answer correct="false">prince</answer>
+    <answer correct="false">duke</answer>
+    <answer correct="true">queen</answer>
+    <answer correct="false">princess</answer>
+    <explanation lang="he">הדוגמה הראתה שחשבון וקטורים של מילים לוכד יחסים כמו מגדר ומלוכה.</explanation>
+  </question>
+  <question id="artificial_intelligence_151" level="4">
+    <prompt lang="he">מה עושה פילוח סמנטי (semantic segmentation) לתמונה?</prompt>
+    <answer correct="false">מפצל את הקובץ לקבצים קטנים</answer>
+    <answer correct="false">ממיין תמונות לתיקיות</answer>
+    <answer correct="false">שם מסגרת אחת סביב כל עצם</answer>
+    <answer correct="true">מתייג כל פיקסל לפי מחלקה</answer>
+    <explanation lang="he">פילוח נותן מחלקה לכל פיקסל, כמו כביש, מכונית או שמיים, במקום רק לצייר מסגרות.</explanation>
+  </question>
+  <question id="artificial_intelligence_152" level="4">
+    <prompt lang="he">מהי הרחבת נתונים (data augmentation) בתמונות?</prompt>
+    <answer correct="false">הגדלת רזולוציית המסך</answer>
+    <answer correct="false">הסרת תמונות באיכות נמוכה</answer>
+    <answer correct="false">קניית אחסון נוסף לתמונות</answer>
+    <answer correct="true">הוספת עותקים הפוכים או חתוכים לאימון</answer>
+    <explanation lang="he">עותקים שעברו שינוי מלמדים את המודל שחתול נשאר חתול גם כשהוא הפוך, מסובב או בצבע מעט שונה.</explanation>
+  </question>
+  <question id="artificial_intelligence_153" level="4">
+    <prompt lang="he">חוק ה-AI של האיחוד האירופי (AI Act) קובע כללים למערכות בעיקר לפי מה?</prompt>
+    <answer correct="true">רמת הסיכון שלהן</answer>
+    <answer correct="false">השפה שבה הן משתמשות</answer>
+    <answer correct="false">מספר הפרמטרים שלהן</answer>
+    <answer correct="false">המדינה שבה פותחו</answer>
+    <explanation lang="he">החוק אוסר שימושים מסוימים, מטיל חובות מחמירות על מערכות בסיכון גבוה וחובות קלות יותר על מערכות בסיכון נמוך.</explanation>
+  </question>
+  <question id="artificial_intelligence_154" level="4">
+    <prompt lang="he">בבטיחות AI, מהו "צוות אדום" (red teaming)?</prompt>
+    <answer correct="false">צביעת שרתים באדום לבטיחות</answer>
+    <answer correct="true">בדיקת מודל בכוונה כדי למצוא כשלים</answer>
+    <answer correct="false">צוות שמתייג נתונים באדום</answer>
+    <answer correct="false">אימון שני מודלים כקבוצות ספורט יריבות</answer>
+    <explanation lang="he">הצוות מנסה קלטים מזיקים או מתוחכמים לפני השחרור, כדי שאפשר יהיה לתקן את הבעיות.</explanation>
+  </question>
+  <question id="artificial_intelligence_155" level="4">
+    <prompt lang="he">מהו יער אקראי (random forest)?</prompt>
+    <answer correct="false">מפת יער שנוצרה בבינה מלאכותית</answer>
+    <answer correct="true">עצי החלטה רבים שקולותיהם משולבים</answer>
+    <answer correct="false">רשת עם משקלים אקראיים בלבד</answer>
+    <answer correct="false">מאגר תמונות של עצים</answer>
+    <explanation lang="he">כל עץ מתאמן על מדגם אקראי של נתונים ומאפיינים; השילוב מדויק יותר מעץ בודד.</explanation>
+  </question>
+  <question id="artificial_intelligence_156" level="4">
+    <prompt lang="he">בלמידה בפיקוח עצמי (self-supervised), מאין מגיעות התוויות?</prompt>
+    <answer correct="false">מאות תגמול</answer>
+    <answer correct="false">ממתייגים אנושיים בתשלום</answer>
+    <answer correct="true">מהנתונים עצמם, כמו מילה מוסתרת</answer>
+    <answer correct="false">ממאגר נתונים שנרכש מחברה אחרת בתשלום</answer>
+    <explanation lang="he">למשל, מסתירים מילה במשפט והמודל לומד לחזות אותה, כך שאין צורך בתיוג ידני.</explanation>
+  </question>
+  <question id="artificial_intelligence_157" level="4">
+    <prompt lang="he">באלגוריתם k-means, מה מייצג k?</prompt>
+    <answer correct="false">את מספר השכבות</answer>
+    <answer correct="false">את מספר המאפיינים</answer>
+    <answer correct="false">את קצב הלמידה</answer>
+    <answer correct="true">את מספר האשכולות</answer>
+    <explanation lang="he">האלגוריתם משייך כל נקודה למרכז הקרוב מבין k מרכזים, ואז מזיז כל מרכז לממוצע הנקודות שלו.</explanation>
+  </question>
+  <question id="artificial_intelligence_158" level="4">
+    <prompt lang="he">באיזו פונקציית הפסד משתמשים לרוב לאימון מסווגים מבוססי רשתות נוירונים?</prompt>
+    <answer correct="false">מרחק עריכה</answer>
+    <answer correct="false">שגיאה ריבועית ממוצעת</answer>
+    <answer correct="false">שגיאה מוחלטת ממוצעת</answer>
+    <answer correct="true">אנטרופיה צולבת (cross-entropy)</answer>
+    <explanation lang="he">אנטרופיה צולבת מענישה בחומרה הסתברויות בטוחות ושגויות, ומשתלבת באופן טבעי עם softmax.</explanation>
+  </question>
+  <question id="artificial_intelligence_159" level="4">
+    <prompt lang="he">מה משיגה בעיקר קוונטיזציה של מודל, למשל למשקלים של 4 ביט?</prompt>
+    <answer correct="false">חלון הקשר ארוך יותר</answer>
+    <answer correct="true">פחות זיכרון, במחיר קטן באיכות</answer>
+    <answer correct="false">תמיכה בשפות נוספות</answer>
+    <answer correct="false">דיוק גבוה יותר בכל משימה שהוא מריץ</answer>
+    <explanation lang="he">שמירת משקלים בפחות ביטים מקטינה את המודל ומאפשרת להריץ אותו על חומרה קטנה, לרוב במחיר ירידה קלה בדיוק.</explanation>
+  </question>
+  <question id="artificial_intelligence_160" level="4">
+    <prompt lang="he">מהו זיקוק ידע (knowledge distillation)?</prompt>
+    <answer correct="false">הסרת כפילויות מנתונים</answer>
+    <answer correct="false">סיכום ספר בעזרת AI</answer>
+    <answer correct="true">אימון מודל קטן לחקות מודל גדול</answer>
+    <answer correct="false">מיזוג שני מאגרי נתונים נפרדים לאחד</answer>
+    <explanation lang="he">מודל ה"תלמיד" הקטן לומד מהפלטים של מודל ה"מורה" הגדול ושומר על חלק ניכר מיכולותיו בעלות נמוכה יותר.</explanation>
+  </question>
+  <question id="artificial_intelligence_161" level="5">
+    <prompt lang="he">מאמר מ-1986 של רומלהרט, הינטון וויליאמס הפך לפופולרית איזו שיטת אימון?</prompt>
+    <answer correct="false">מכונות וקטורים תומכים</answer>
+    <answer correct="false">אלגוריתמים גנטיים</answer>
+    <answer correct="true">התפשטות לאחור (backpropagation)</answer>
+    <answer correct="false">השמטה (dropout)</answer>
+    <explanation lang="he">המאמר ב-Nature הראה שהתפשטות לאחור מאמנת רשתות רב-שכבתיות ללמוד ייצוגים פנימיים שימושיים.</explanation>
+  </question>
+  <question id="artificial_intelligence_162" level="5">
+    <prompt lang="he">מערכת המומחה MYCIN משנות ה-70 נבנתה כדי לסייע במה?</prompt>
+    <answer correct="false">משחק שחמט</answer>
+    <answer correct="false">תכנון משימות חלל של סוכנות החלל</answer>
+    <answer correct="true">אבחון זיהומים בדם</answer>
+    <answer correct="false">תרגום מרוסית</answer>
+    <explanation lang="he">המערכת פותחה בסטנפורד והשתמשה בכ-600 חוקים כדי להציע חיידקים ואנטיביוטיקה לזיהומים בדם.</explanation>
+  </question>
+  <question id="artificial_intelligence_163" level="5">
+    <prompt lang="he">מה המשמעות של ROC AUC של 0.5 במסווג בינארי?</prompt>
+    <answer correct="false">הוא טועה בכל דוגמה</answer>
+    <answer correct="false">חצי מהמחלקות מעולם לא נראו</answer>
+    <answer correct="true">הדירוג שלו לא טוב מניחוש אקראי</answer>
+    <answer correct="false">הפרדה מושלמת בין המחלקות</answer>
+    <explanation lang="he">המדד הוא הסיכוי שדוגמה חיובית אקראית תקבל ציון גבוה מדוגמה שלילית אקראית; 0.5 הוא מקרי ו-1.0 מושלם.</explanation>
+  </question>
+  <question id="artificial_intelligence_164" level="5">
+    <prompt lang="he">מהי בעיית הגרדיאנט הנעלם (vanishing gradient)?</prompt>
+    <answer correct="true">הגרדיאנטים מתכווצים לאורך שכבות רבות</answer>
+    <answer correct="false">התוויות נעלמות ממאגר הנתונים</answer>
+    <answer correct="false">ההפסד הופך לאפס בדיוק</answer>
+    <answer correct="false">המעבד הגרפי מאבד נתונים באמצע האימון</answer>
+    <explanation lang="he">הכפלה חוזרת בנגזרות קטנות גורמת לשכבות המוקדמות ללמוד לאט מאוד; ReLU וחיבורים שיוריים עוזרים.</explanation>
+  </question>
+  <question id="artificial_intelligence_165" level="5">
+    <prompt lang="he">איך גדלה העלות של self-attention רגיל ביחס לאורך הרצף n?</prompt>
+    <answer correct="false">לוגריתמית, O(log n)</answer>
+    <answer correct="false">היא נשארת קבועה</answer>
+    <answer correct="false">ליניארית, O(n)</answer>
+    <answer correct="true">ריבועית, O(n²)</answer>
+    <explanation lang="he">כל טוקן מתייחס לכל טוקן אחר, ונוצרת מטריצת ציונים בגודל n על n; לכן הקשרים ארוכים יקרים.</explanation>
+  </question>
+  <question id="artificial_intelligence_166" level="5">
+    <prompt lang="he">למה רשתות Transformer צריכות קידוד מיקום (positional encoding)?</prompt>
+    <answer correct="false">כדי להצפין את טקסט הקלט</answer>
+    <answer correct="false">כדי לספור את מספר השכבות במודל כולו</answer>
+    <answer correct="false">כדי לשמור את אוצר המילים</answer>
+    <answer correct="true">מנגנון attention לבדו מתעלם מהסדר</answer>
+    <explanation lang="he">בלי מידע על מיקום, מנגנון ה-attention מתייחס לקלט כאל קבוצה של טוקנים ללא סדר.</explanation>
+  </question>
+  <question id="artificial_intelligence_167" level="5">
+    <prompt lang="he">מה היתרון של multi-head attention?</prompt>
+    <answer correct="true">ראשים שונים לומדים קשרים שונים</answer>
+    <answer correct="false">הוא מאפשר למודל לקרוא רק תמונות</answer>
+    <answer correct="false">הוא צורך פחות זיכרון מראש אחד</answer>
+    <answer correct="false">הוא מבטל את הצורך באימון</answer>
+    <explanation lang="he">לכל ראש יש הטלות משלו, כך שראש אחד יכול לעקוב אחרי תחביר ואחר אחרי משמעות, במקביל.</explanation>
+  </question>
+  <question id="artificial_intelligence_168" level="5">
+    <prompt lang="he">ב-attention, כל שאילתה (query) מושווית למה כדי לקבל את משקלי הקשב?</prompt>
+    <answer correct="false">לגרדיאנטים</answer>
+    <answer correct="false">לתוויות</answer>
+    <answer correct="false">לערכים (values)</answer>
+    <answer correct="true">למפתחות (keys)</answer>
+    <explanation lang="he">מכפלות סקלריות של שאילתות ומפתחות, אחרי נרמול ו-softmax, נותנות את המשקלים לממוצע של הערכים.</explanation>
+  </question>
+  <question id="artificial_intelligence_169" level="5">
+    <prompt lang="he">על איזו משימה אומן מראש המודל BERT בעיקר?</prompt>
+    <answer correct="false">דירוג תשובות לפי ציוני העדפה של אנשים</answer>
+    <answer correct="false">חיזוי המילה הבאה ברצף</answer>
+    <answer correct="true">חיזוי מילים מוסתרות משני הצדדים</answer>
+    <answer correct="false">סיווג תמונות לפי עצמים</answer>
+    <explanation lang="he">מודל שפה ממוסך מאפשר ל-BERT להשתמש בהקשר משני צידי המילה, מה שמתאים למשימות הבנה.</explanation>
+  </question>
+  <question id="artificial_intelligence_170" level="5">
+    <prompt lang="he">בדגימת top-p עם p = 0.9, אילו טוקנים יכולים להיבחר?</prompt>
+    <answer correct="false">90 הטוקנים הסבירים ביותר</answer>
+    <answer correct="false">כל טוקן שהסתברותו מעל 0.9</answer>
+    <answer correct="false">רק הטוקן הסביר ביותר</answer>
+    <answer correct="true">הקבוצה הקטנה שמכסה 90% מההסתברות</answer>
+    <explanation lang="he">הבחירה מוגבלת לטוקנים הסבירים ביותר שסכום ההסתברויות שלהם מגיע לפחות ל-0.9.</explanation>
+  </question>
+  <question id="artificial_intelligence_171" level="5">
+    <prompt lang="he">ב-RLHF, על מה מאומן מודל התגמול (reward model)?</prompt>
+    <answer correct="false">על תמונות מתויגות של פרסים</answer>
+    <answer correct="true">על דירוגים אנושיים של תשובות המודל</answer>
+    <answer correct="false">על ספירת הטוקנים בכל תשובה של המודל עצמו</answer>
+    <answer correct="false">על דפי אינטרנט ממוינים לפי תאריך</answer>
+    <explanation lang="he">אנשים משווים זוגות של תשובות, ומודל התגמול לומד לתת ציונים לתשובות כפי שאנשים העדיפו.</explanation>
+  </question>
+  <question id="artificial_intelligence_172" level="5">
+    <prompt lang="he">מה לומד לעשות מקודד אוטומטי (autoencoder)?</prompt>
+    <answer correct="false">להצפין סיסמאות אוטומטית</answer>
+    <answer correct="false">לתרגם בין שתי שפות</answer>
+    <answer correct="false">לחזות מחירי מניות</answer>
+    <answer correct="true">לדחוס את הקלט ולשחזר אותו</answer>
+    <explanation lang="he">הוא מעביר את הקלט דרך צוואר בקבוק קטן ומשחזר אותו, וכך לומד ייצוג תמציתי.</explanation>
+  </question>
+  <question id="artificial_intelligence_173" level="5">
+    <prompt lang="he">מה מודד דמיון קוסינוס בין שני וקטורי embedding?</prompt>
+    <answer correct="true">את הזווית בין הווקטורים</answer>
+    <answer correct="false">את מספר הטוקנים המשותפים</answer>
+    <answer correct="false">את זמן החישוב שלהם</answer>
+    <answer correct="false">את ההפרש באורכם</answer>
+    <explanation lang="he">קוסינוס של 1 פירושו אותו כיוון (משמעות דומה מאוד), ו-0 פירושו ניצבות, בלי קשר לאורך הווקטורים.</explanation>
+  </question>
+  <question id="artificial_intelligence_174" level="5">
+    <prompt lang="he">מה מקבלים לעיתים קרובות מודלים לזיהוי דיבור כקלט, במקום דגימות שמע גולמיות?</prompt>
+    <answer correct="true">ספקטרוגרמה של תדרים לאורך זמן</answer>
+    <answer correct="false">תמליל של ההקלטה</answer>
+    <answer correct="false">תמונה של הדובר</answer>
+    <answer correct="false">רשימת סימנים פונטיים שהוקלדו ביד</answer>
+    <explanation lang="he">ספקטרוגרמה, לרוב בסולם מל, מראה כמה אנרגיה יש בכל תדר בכל רגע.</explanation>
+  </question>
+  <question id="artificial_intelligence_175" level="5">
+    <prompt lang="he">בעיבוד דיבור, מהי משימת speaker diarization?</prompt>
+    <answer correct="false">הסרת המבטא של הדובר</answer>
+    <answer correct="true">קביעה מי דיבר ומתי</answer>
+    <answer correct="false">כתיבת יומן של הדובר</answer>
+    <answer correct="false">תרגום נאום בזמן אמת</answer>
+    <explanation lang="he">המשימה מחלקת הקלטה לקטעים לפי דובר, מה שמועיל בתמלול פגישות.</explanation>
+  </question>
+  <question id="artificial_intelligence_176" level="5">
+    <prompt lang="he">מתי מודל מקיים שוויון דמוגרפי (demographic parity)?</prompt>
+    <answer correct="false">כשבכל קבוצה אותו מספר שורות</answer>
+    <answer correct="false">כשהמודל אינו משתמש בתוויות</answer>
+    <answer correct="true">כשקבוצות מקבלות תוצאה חיובית בשיעור שווה</answer>
+    <answer correct="false">כשכל המאפיינים הוסרו מהנתונים</answer>
+    <explanation lang="he">המדד משווה את שיעורי הבחירה בין קבוצות; זה אחד מכמה קריטריונים של הוגנות, שעלולים להתנגש זה בזה.</explanation>
+  </question>
+  <question id="artificial_intelligence_177" level="5">
+    <prompt lang="he">איך פרטיות דיפרנציאלית מגינה על אנשים במאגר נתונים?</prompt>
+    <answer correct="false">מסתירה את שם המודל</answer>
+    <answer correct="false">מצפינה רק את התוויות של כל רשומה</answer>
+    <answer correct="true">מוסיפה רעש מכויל לתוצאות</answer>
+    <answer correct="false">מוחקת את כל המאגר</answer>
+    <explanation lang="he">הרעש מבטיח שהתוצאות כמעט לא משתנות, בין אם הנתונים של אדם מסוים כלולים ובין אם לא.</explanation>
+  </question>
+  <question id="artificial_intelligence_178" level="5">
+    <prompt lang="he">מהו הרעיון המרכזי בלמידה מבוזרת (federated learning)?</prompt>
+    <answer correct="true">אימון במכשירים ושיתוף עדכונים, לא נתונים</answer>
+    <answer correct="false">הצבעת משתמשים על תשובות המודל</answer>
+    <answer correct="false">אימון רק על נתונים ציבוריים של ממשלות</answer>
+    <answer correct="false">איסוף כל הנתונים בשרת מרכזי אחד</answer>
+    <explanation lang="he">טלפונים או בתי חולים מתאמנים מקומית ושולחים רק עדכוני מודל, שמשולבים למודל משותף.</explanation>
+  </question>
+  <question id="artificial_intelligence_179" level="5">
+    <prompt lang="he">איך מודל שפה עלול להדליף מידע פרטי?</prompt>
+    <answer correct="false">הוא תמיד מפרסם תשובות ברשת</answer>
+    <answer correct="false">הטוקנייזר שלו שומר שמות משתמשים</answer>
+    <answer correct="false">הוא קורא קבצים של משתמשים בלי הרשאה</answer>
+    <answer correct="true">הוא עשוי לשנן טקסט נדיר מהאימון</answer>
+    <explanation lang="he">מחרוזות נדירות, כמו מספר טלפון שהופיע באימון, ניתנות לעיתים לחילוץ בעזרת פרומפטים מתאימים.</explanation>
+  </question>
+  <question id="artificial_intelligence_180" level="5">
+    <prompt lang="he">מהו reward hacking בלמידת חיזוק?</prompt>
+    <answer correct="false">גניבת תגמולים מסוכן אחר</answer>
+    <answer correct="false">מתן תגמול גדול מעט יותר בכל סבב של המשחק</answer>
+    <answer correct="false">שינוי התגמול אחרי האימון</answer>
+    <answer correct="true">ניצול התגמול במקום ביצוע המשימה</answer>
+    <explanation lang="he">סוכן במשחק מרוץ סירות הסתובב במעגלים כדי לצבור נקודות בונוס במקום לסיים את המרוץ.</explanation>
+  </question>
+  <question id="artificial_intelligence_181" level="5">
+    <prompt lang="he">מהו כרטיס מודל (model card)?</prompt>
+    <answer correct="false">מפתח הרישיון של המודל</answer>
+    <answer correct="false">קלף אספנות של מודלים מפורסמים</answer>
+    <answer correct="true">מסמך שמתאר שימושים ומגבלות של מודל</answer>
+    <answer correct="false">כרטיס הרחבה של GPU</answer>
+    <explanation lang="he">כרטיסי מודל מתארים איך המודל אומן והוערך, היכן הוא חלש ואיך צריך להשתמש בו.</explanation>
+  </question>
+  <question id="artificial_intelligence_182" level="5">
+    <prompt lang="he">מה עושה ניתוח רכיבים עיקריים (PCA)?</prompt>
+    <answer correct="false">מסווג תמונות בעזרת CNN</answer>
+    <answer correct="true">מוצא את כיווני השונות הגדולה ביותר</answer>
+    <answer correct="false">מוסיף רעש כדי להגן על פרטיות</answer>
+    <answer correct="false">מייצר טקסט חדש, טוקן אחר טוקן, ברצף</answer>
+    <explanation lang="he">השיטה מטילה את הנתונים על כמה כיוונים ששומרים על רוב השונות, וכך מצמצמת את מספר הממדים.</explanation>
+  </question>
+  <question id="artificial_intelligence_183" level="5">
+    <prompt lang="he">איך gradient boosting בונה את המודל שלו?</prompt>
+    <answer correct="false">משתמש בעץ אחד עמוק מאוד</answer>
+    <answer correct="false">מאמן את כל העצים באופן עצמאי לגמרי</answer>
+    <answer correct="true">מוסיף עצים שמתקנים שגיאות קודמות</answer>
+    <answer correct="false">ממצע רשתות נוירונים אקראיות</answer>
+    <explanation lang="he">כל עץ חדש מותאם לשגיאות שנותרו בצבר עד כה; XGBoost ו-LightGBM הן מימושים נפוצים.</explanation>
+  </question>
+  <question id="artificial_intelligence_184" level="5">
+    <prompt lang="he">מה מוסיפה שיטת האופטימיזציה Adam על gradient descent רגיל?</prompt>
+    <answer correct="true">צעדים מותאמים לכל משקל בעזרת מומנטום</answer>
+    <answer correct="false">תוויות לנתונים לא מתויגים</answer>
+    <answer correct="false">אתחול אקראי מחדש בכל אפוק</answer>
+    <answer correct="false">גודל צעד קבוע לכל המשקלים</answer>
+    <explanation lang="he">האלגוריתם שומר ממוצעים נעים של הגרדיאנטים ושל ריבועיהם, ומתאים לכל פרמטר את גודל הצעד שלו.</explanation>
+  </question>
+  <question id="artificial_intelligence_185" level="5">
+    <prompt lang="he">למה חיבורים שיוריים (skip connections), כמו ב-ResNet, עזרו?</prompt>
+    <answer correct="true">הם מאפשרים לאמן רשתות עמוקות מאוד</answer>
+    <answer correct="false">הם מבטלים את הצורך במעבדים גרפיים</answer>
+    <answer correct="false">הם מחליפים את פונקציית ההפסד</answer>
+    <answer correct="false">הם הופכים רשתות לרדודות יותר</answer>
+    <explanation lang="he">הוספת הקלט של שכבה לפלט שלה נותנת לגרדיאנטים קיצור דרך, וכך אפשר לאמן רשתות של יותר מ-100 שכבות.</explanation>
+  </question>
+  <question id="artificial_intelligence_186" level="5">
+    <prompt lang="he">במודל mixture-of-experts, מה עושה הנתב (router)?</prompt>
+    <answer correct="false">בוחר איזה מעבד גרפי לקנות</answer>
+    <answer correct="false">מחבר את המודל לאינטרנט</answer>
+    <answer correct="true">שולח כל טוקן לכמה תת-רשתות מומחות</answer>
+    <answer correct="false">מפנה משתמשים למומחים אנושיים בתחומם</answer>
+    <explanation lang="he">רק מומחים ספורים פועלים לכל טוקן, כך שלמודל יכולים להיות פרמטרים רבים בעוד כל צעד נשאר זול.</explanation>
+  </question>
+  <question id="artificial_intelligence_187" level="5">
+    <prompt lang="he">מה מתארים חוקי הגדילה (scaling laws) של רשתות נוירונים?</prompt>
+    <answer correct="false">איך משנים גודל של תמונות</answer>
+    <answer correct="false">כללים לשקלול של כל שכבה ושכבה במהלך האימון</answer>
+    <answer correct="false">מגבלות חוקיות על גודל מודלים</answer>
+    <answer correct="true">איך ההפסד יורד כשהחישוב והנתונים גדלים</answer>
+    <explanation lang="he">מחקרים מצאו שההפסד בבדיקה יורד לפי חוק חזקה חלק ככל שגדלים הפרמטרים, הנתונים והחישוב.</explanation>
+  </question>
+  <question id="artificial_intelligence_188" level="5">
+    <prompt lang="he">למה זיהום של בנצ'מרק (benchmark contamination) הוא בעיה?</prompt>
+    <answer correct="false">בנצ'מרקים מכילים וירוסי מחשב</answer>
+    <answer correct="false">זה מאט את הרצת המבחנים</answer>
+    <answer correct="true">שאלות מבחן בנתוני האימון מנפחות ציונים</answer>
+    <answer correct="false">זה מוחק תוויות מהנתונים</answer>
+    <explanation lang="he">אם המודל ראה את פריטי המבחן באימון, ציון גבוה עשוי לשקף זיכרון ולא יכולת.</explanation>
+  </question>
+  <question id="artificial_intelligence_189" level="5">
+    <prompt lang="he">מה מודד ציון BLEU בתרגום מכונה?</prompt>
+    <answer correct="false">את מהירות התרגום</answer>
+    <answer correct="false">את אורך טקסט המקור</answer>
+    <answer correct="false">את מספר השפות שהמערכת תומכת בהן</answer>
+    <answer correct="true">חפיפת מילים עם תרגומי ייחוס</answer>
+    <explanation lang="he">הציון סופר צירופי מילים (n-grams) תואמים בין הפלט לתרגומים אנושיים, עם קנס על פלט קצר מדי.</explanation>
+  </question>
+  <question id="artificial_intelligence_190" level="5">
+    <prompt lang="he">עבור מודל שפה, מה פירוש perplexity נמוך יותר על טקסט?</prompt>
+    <answer correct="false">הוא מבולבל ממנו יותר</answer>
+    <answer correct="false">הוא כותב תשובות ארוכות יותר</answer>
+    <answer correct="true">הוא חוזה את הטקסט טוב יותר</answer>
+    <answer correct="false">הוא השתמש ביותר מעבדים גרפיים</answer>
+    <explanation lang="he">המדד הוא האקספוננט של ההפסד הממוצע לטוקן; ערך נמוך פירושו שהמודל הופתע פחות מהטקסט.</explanation>
+  </question>
+  <question id="artificial_intelligence_191" level="5">
+    <prompt lang="he">איזה מדד מקובל להערכת זיהוי דיבור?</prompt>
+    <answer correct="true">שיעור שגיאות מילים (WER)</answer>
+    <answer correct="false">יחס אות לרעש</answer>
+    <answer correct="false">ציון BLEU</answer>
+    <answer correct="false">שגיאה ריבועית ממוצעת</answer>
+    <explanation lang="he">המדד סופר מילים שהוחלפו, נמחקו או נוספו לעומת תמליל ייחוס, ומחלק במספר המילים בו.</explanation>
+  </question>
+  <question id="artificial_intelligence_192" level="5">
+    <prompt lang="he">בזיהוי עצמים, מה מודד IoU?</prompt>
+    <answer correct="true">חפיפה בין מסגרת חזויה למסגרת אמיתית</answer>
+    <answer correct="false">את חדות התמונה</answer>
+    <answer correct="false">את המספר הכולל של העצמים שמופיעים בתמונה</answer>
+    <answer correct="false">את מהירות הגלאי</answer>
+    <explanation lang="he">המדד מחלק את שטח החפיפה בשטח האיחוד; 0.5 הוא סף נפוץ להתאמה.</explanation>
+  </question>
+  <question id="artificial_intelligence_193" level="5">
+    <prompt lang="he">איזה ניסוי מחשבתי טוען שמניפולציה של סמלים אינה הבנה?</prompt>
+    <answer correct="false">החתול של שרדינגר</answer>
+    <answer correct="false">בעיית הקרונית</answer>
+    <answer correct="false">מבחן טיורינג</answer>
+    <answer correct="true">החדר הסיני</answer>
+    <explanation lang="he">ג'ון סרל (1980) דמיין אדם שעונה בסינית לפי חוקים בלי להבין אף מילה.</explanation>
+  </question>
+  <question id="artificial_intelligence_194" level="5">
+    <prompt lang="he">לפי הפרדוקס של מורבק, מה קשה לבינה מלאכותית?</prompt>
+    <answer correct="true">כישורים קלים לבני אדם, כמו הליכה</answer>
+    <answer correct="false">מתמטיקה שקשה גם לבני אדם</answer>
+    <answer correct="false">אחסון כמויות גדולות של נתונים</answer>
+    <answer correct="false">ביצוע חוקים כתובים</answer>
+    <explanation lang="he">חשיבה מופשטת דרשה מעט חישוב, ואילו תפיסה ותנועה, שקלות לפעוטות, התבררו כקשות מאוד.</explanation>
+  </question>
+  <question id="artificial_intelligence_195" level="5">
+    <prompt lang="he">רשת LeNet של יאן לקון התפרסמה בזכות קריאה של מה?</prompt>
+    <answer correct="true">ספרות בכתב יד על צ'קים</answer>
+    <answer correct="false">פנים של אנשים בקהל</answer>
+    <answer correct="false">עמדות שחמט</answer>
+    <answer correct="false">תמרורים למכוניות אוטונומיות</answer>
+    <explanation lang="he">בשנות ה-90 רשתות בסגנון LeNet קראו ספרות בכתב יד, ובנקים השתמשו בהן לעיבוד צ'קים.</explanation>
+  </question>
+  <question id="artificial_intelligence_196" level="5">
+    <prompt lang="he">בהובלת מי נוצר מאגר הנתונים ImageNet?</prompt>
+    <answer correct="false">דמיס הסאביס</answer>
+    <answer correct="true">פיי-פיי לי</answer>
+    <answer correct="false">אנדרו אנג</answer>
+    <answer correct="false">יאן לקון</answer>
+    <explanation lang="he">פיי-פיי לי החלה לבנות את ImageNet בסביבות 2007, ונעזרה במיקור המונים כדי לתייג מיליוני תמונות.</explanation>
+  </question>
+  <question id="artificial_intelligence_197" level="5">
+    <prompt lang="he">מי טבע את המונח "למידת מכונה", בזכות תוכנת דמקה ב-1959?</prompt>
+    <answer correct="true">ארתור סמואל</answer>
+    <answer correct="false">קלוד שאנון</answer>
+    <answer correct="false">אלן טיורינג</answer>
+    <answer correct="false">ג'ון מקארתי</answer>
+    <explanation lang="he">תוכנת הדמקה של סמואל השתפרה במשחק נגד עצמה, והוא תיאר את גישתו כלמידת מכונה ב-1959.</explanation>
+  </question>
+  <question id="artificial_intelligence_198" level="5">
+    <prompt lang="he">בלמידת Q (Q-learning), מה מעריך ערך Q?</prompt>
+    <answer correct="true">תגמול עתידי על פעולה במצב מסוים</answer>
+    <answer correct="false">את תור המשימות של המודל</answer>
+    <answer correct="false">את איכות נתוני האימון</answer>
+    <answer correct="false">את מספר השאלות שהמודל ענה עליהן עד כה</answer>
+    <explanation lang="he">הערך Q(s, a) מעריך את סך התגמול העתידי מביצוע פעולה a במצב s והמשך התנהגות טובה.</explanation>
+  </question>
+  <question id="artificial_intelligence_199" level="5">
+    <prompt lang="he">מודל הלוואות אינו משתמש במוצא אתני, ובכל זאת מפלה לפיו. מה הסיבה הסבירה?</prompt>
+    <answer correct="false">מעט מדי שכבות ברשת</answer>
+    <answer correct="false">שימוש ב-GPU במקום במעבד רגיל</answer>
+    <answer correct="false">קצב למידה נמוך מדי</answer>
+    <answer correct="true">מאפיינים מתווכים (proxy), כמו מיקוד</answer>
+    <explanation lang="he">מאפיינים שמתואמים עם תכונה מוגנת יכולים לגרום למודל לשחזר הטיה גם כשהתכונה עצמה הוסרה.</explanation>
+  </question>
+  <question id="artificial_intelligence_200" level="5">
+    <prompt lang="he">למה הסרת שמות לא תמיד הופכת מאגר נתונים לאנונימי?</prompt>
+    <answer correct="false">אי אפשר לאמן מודלים על נתונים אנונימיים</answer>
+    <answer correct="true">שילוב שדות אחרים עדיין מזהה אנשים</answer>
+    <answer correct="false">הסרת שמות מוחקת גם את התוויות</answer>
+    <answer correct="false">שמות תמיד נשמרים בשני מקומות</answer>
+    <explanation lang="he">למשל, מיקוד, תאריך לידה ומגדר יחד יכולים לזהות אנשים רבים באופן ייחודי.</explanation>
   </question>
 </question-bank>

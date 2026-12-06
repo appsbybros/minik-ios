@@ -1,6 +1,6 @@
 import Foundation
 
-/// Port of `ui/TripleShotHostFragment.kt` (Android 6c38131), statement by statement (spec 18 §3.2, §4.2).
+/// Port of `ui/TripleShotHostFragment.kt` (Android f5bc7f9), statement by statement (spec 18 §3.2, §4.2).
 ///
 /// The navigator: one FrameLayout `tripleShotChildContainer` (its own view, `R.layout.fragment_triple_shot_host`, built
 /// in code by `TripleShotHostLayout`) whose child FragmentManager swaps Home, Live setup, the three game screens,
@@ -13,6 +13,11 @@ import Foundation
 /// Swift API: the Kotlin parameter names are the labels (DESIGN 2.1). The delayed retries capture the fragment
 /// strongly for their 35 ms, like the Kotlin lambdas; each one re-checks `isAdded` first, as on Android.
 /// `onDeviceConfigurationChanged` keeps its Kotlin role (forwarding in-process rotations to a visible team match).
+///
+/// f5bc7f9 (41e575c): Start shows a full-screen loading cover (spinner + "Loading the court...") at once; the game
+/// screen is committed after that frame (postOnAnimation + post) and the cover stays until the game's 3D court has
+/// every texture on the GPU (TripleShotWorldHostView.whenWorldReady), at most 15 s. Home and League hide it.
+/// bd01803: Live setup also carries the chosen sub-subject topic keys.
 final class TripleShotHostFragment: AFragment {
 
     /// Registers the Swift builder of `R.layout.fragment_triple_shot_host` once (ALayoutInflater).
@@ -34,6 +39,7 @@ final class TripleShotHostFragment: AFragment {
     }
 
     func showHome() {
+        hideMatchLoading()
         BasketballSoundscape.scene(activity: requireActivity(), value: .MENU)
         runWhenPortraitReady {
             self.childFragmentManager.beginTransaction()
@@ -43,11 +49,14 @@ final class TripleShotHostFragment: AFragment {
         }
     }
 
-    func showLiveSetup(
+    /// Kotlin `selectedTopicKeys: Set<String>`: any sequence of keys (a KLinkedSet or a Set), kept in its order.
+    func showLiveSetup<Keys: Sequence>(
         playerName: String,
         selectedCategories: KLinkedSet<QuestionCategory>,
+        selectedTopicKeys: Keys,
         playerCharacterId: String
-    ) {
+    ) where Keys.Element == String {
+        let topicKeys = KLinkedSet(selectedTopicKeys)
         runWhenPortraitReady {
             self.childFragmentManager.beginTransaction()
                 .replace(
@@ -55,6 +64,7 @@ final class TripleShotHostFragment: AFragment {
                     TripleShotLiveSetupFragment.newInstance(
                         playerName: playerName,
                         selectedCategories: selectedCategories,
+                        selectedTopicKeys: topicKeys,
                         playerCharacterId: playerCharacterId
                     )
                 )
@@ -64,6 +74,11 @@ final class TripleShotHostFragment: AFragment {
     }
 
     func startGame(config: TripleShotGameConfig) {
+        // Owner (2026-11-30): tapping Start must show something at once, not a frozen screen. Building the game
+        // screen blocks the main thread for a moment, so the loading cover is drawn first and the game screen
+        // is built right after that frame (the setup window closes meanwhile).
+        // The orientation requests below stay immediate; only the fragment commit waits for that frame.
+        showMatchLoading()
         BasketballSoundscape.scene(activity: requireActivity(), value: .COURT)
         let destination: AFragment
         switch config.gameType {
@@ -72,13 +87,22 @@ final class TripleShotHostFragment: AFragment {
         default: destination = TripleShotGameFragment.newInstance(config: config)
         }
 
-        func commitDestination() {
+        func commitNow() {
             if !isAdded { return }
             childFragmentManager.beginTransaction()
                 .replace(R.id.tripleShotChildContainer, destination)
                 .addToBackStack("game")
                 .commit()
             _ = childFragmentManager.executePendingTransactions()
+            hideMatchLoadingWhenReady(destination: destination)
+        }
+
+        func commitDestination() {
+            guard let host = view else {
+                commitNow()
+                return
+            }
+            host.postOnAnimation { _ = host.post { commitNow() } }
         }
 
         switch config.gameType {
@@ -137,6 +161,7 @@ final class TripleShotHostFragment: AFragment {
     }
 
     func showLeague() {
+        hideMatchLoading()
         BasketballSoundscape.scene(activity: requireActivity(), value: .MENU)
         childFragmentManager.popBackStack(nil, AFragmentManager.POP_BACK_STACK_INCLUSIVE)
         runWhenPortraitReady {
@@ -184,6 +209,81 @@ final class TripleShotHostFragment: AFragment {
         if !isAdded { return }
         if requireActivity().requestedOrientation != AActivityInfo.SCREEN_ORIENTATION_PORTRAIT {
             requireActivity().requestedOrientation = AActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        }
+    }
+
+    private var matchLoading: AView? = nil
+    /// Kotlin `Runnable { hideMatchLoading() }` (one instance, so removeCallbacks finds it).
+    private lazy var loadingTimeout: ARunnable = ARunnable { [weak self] in self?.hideMatchLoading() }
+
+    /** A spinner and "Loading the court..." over everything, from the Start tap until the court is drawn. */
+    private func showMatchLoading() {
+        guard let container = view as? AFrameLayout else { return }
+        let overlay: AView
+        if let existing = matchLoading {
+            overlay = existing
+        } else {
+            let density = resources.displayMetrics.density
+            let layout = ALinearLayout()
+            layout.orientation = ALinearLayout.VERTICAL
+            layout.gravity = AGravity.CENTER
+            layout.setBackgroundColor(AColor.parseColor("#FF101724"))
+            layout.isClickable = true
+            layout.isFocusable = true
+            layout.setTag("match-loading")
+            // Above the game screen that is added underneath it while it loads.
+            layout.translationZ = 64 * density
+            let spinner = AProgressBar()
+            spinner.indeterminateTintList = AColorStateList.valueOf(AColor.parseColor("#7FF5D6"))
+            let spinnerSize = (52 * density).toInt()
+            layout.addView(spinner, ALinearLayout.LayoutParams(spinnerSize, spinnerSize))
+            let label = ATextView()
+            label.text = getString(R.string.minik_swish_loading_match)
+            label.textSize = 18
+            label.setTypeface(label.typeface, ATypeface.BOLD)
+            label.setTextColor(AColor.WHITE)
+            label.gravity = AGravity.CENTER
+            label.includeFontPadding = false
+            label.textDirection = AView.TEXT_DIRECTION_LOCALE
+            let labelLp = ALinearLayout.LayoutParams(-2, -2)
+            labelLp.topMargin = (16 * density).toInt()
+            layout.addView(label, labelLp)
+            matchLoading = layout
+            container.addView(layout, AFrameLayout.LayoutParams(-1, -1))
+            overlay = layout
+        }
+        overlay.visibility = AView.VISIBLE
+        overlay.bringToFront()
+        _ = container.removeCallbacks(loadingTimeout)
+        // Never leave a blocking cover if the court cannot draw for some reason.
+        _ = container.postDelayed(loadingTimeout, 15_000)
+    }
+
+    func hideMatchLoading() {
+        matchLoading?.visibility = AView.GONE
+        _ = view?.removeCallbacks(loadingTimeout)
+    }
+
+    /** The cover stays until the game's 3D court has every texture on the GPU (or at once if it has none). */
+    private func hideMatchLoadingWhenReady(destination: AFragment) {
+        guard let root = destination.view else {
+            hideMatchLoading()
+            return
+        }
+        func findWorld(_ v: AView) -> TripleShotWorldHostView? {
+            if let world = v as? TripleShotWorldHostView { return world }
+            guard let g = v as? AViewGroup else { return nil }
+            for index in 0..<g.childCount {
+                if let child = g.getChildAt(index), let found = findWorld(child) { return found }
+            }
+            return nil
+        }
+        _ = root.post { [weak self] in
+            if let world = findWorld(root) {
+                world.whenWorldReady(action: { self?.hideMatchLoading() })
+            } else {
+                self?.hideMatchLoading()
+            }
         }
     }
 

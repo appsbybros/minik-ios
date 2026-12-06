@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_kotlin_001" level="1">
+    <prompt lang="he">איזו מילת מפתח מצהירה על משתנה שאי אפשר להציב בו ערך חדש?</prompt>
+    <answer correct="false">var</answer>
+    <answer correct="false">let</answer>
+    <answer correct="true">val</answer>
+    <answer correct="false">final</answer>
+    <explanation lang="he">val יוצר משתנה לקריאה בלבד, ו-var יוצר משתנה שאפשר להציב בו שוב. let ו-final אינן מצהירות על משתנים ב-Kotlin.</explanation>
+  </question>
+  <question id="prog_kotlin_002" level="1">
+    <prompt lang="he">איזו מילת מפתח מצהירה על משתנה שאפשר לשנות את ערכו בהמשך?</prompt>
+    <answer correct="true">var</answer>
+    <answer correct="false">val</answer>
+    <answer correct="false">mut</answer>
+    <answer correct="false">dyn</answer>
+    <explanation lang="he">במשתנה var אפשר להציב ערך חדש, למשל var count = 0 ואחר כך count = 1. ב-Kotlin אין mut או dyn.</explanation>
+  </question>
+  <question id="prog_kotlin_003" level="1">
+    <prompt lang="he">כותבים val x = 5 ובשורה הבאה x = 6. מה יקרה?</prompt>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">x יהיה 6</answer>
+    <answer correct="false">חריגה בזמן ריצה</answer>
+    <answer correct="false">x יישאר 5 בלי הודעה</answer>
+    <explanation lang="he">אי אפשר להציב ערך חדש במשתנה val. הקומפיילר עוצר עם השגיאה 'val' cannot be reassigned.</explanation>
+  </question>
+  <question id="prog_kotlin_004" level="1">
+    <prompt lang="he">איזו פונקציה רצה ראשונה כשמפעילים תוכנית Kotlin רגילה?</prompt>
+    <answer correct="false">start()</answer>
+    <answer correct="false">run()</answer>
+    <answer correct="false">init()</answer>
+    <answer correct="true">main()</answer>
+    <explanation lang="he">תוכנית Kotlin מתחילה בפונקציה main, למשל fun main() { println("Hi") }. אין צורך במחלקה שעוטפת אותה.</explanation>
+  </question>
+  <question id="prog_kotlin_005" level="1">
+    <prompt lang="he">באיזו מילת מפתח מתחילה הצהרה על פונקציה ב-Kotlin?</prompt>
+    <answer correct="false">function</answer>
+    <answer correct="false">def</answer>
+    <answer correct="true">fun</answer>
+    <answer correct="false">func</answer>
+    <explanation lang="he">פונקציות מוצהרות עם fun, למשל fun add(a: Int, b: Int): Int = a + b. המילה def שייכת ל-Python.</explanation>
+  </question>
+  <question id="prog_kotlin_006" level="1">
+    <prompt lang="he">איזו קריאה מדפיסה Hello ואחריו מעבר שורה?</prompt>
+    <answer correct="true">println("Hello")</answer>
+    <answer correct="false">print("Hello")</answer>
+    <answer correct="false">echo("Hello")</answer>
+    <answer correct="false">System.print("Hello")</answer>
+    <explanation lang="he">println מדפיסה את הערך ועוברת שורה, ו-print מדפיסה בלי מעבר שורה. שתיהן זמינות בלי import.</explanation>
+  </question>
+  <question id="prog_kotlin_007" level="1">
+    <prompt lang="he">val n = 42. איזה טיפוס הקומפיילר מסיק עבור n?</prompt>
+    <answer correct="true">Int</answer>
+    <answer correct="false">Long</answer>
+    <answer correct="false">Number</answer>
+    <answer correct="false">Short</answer>
+    <explanation lang="he">ליטרל שלם שנכנס בטווח של Int מקבל את הטיפוס Int. בשביל Long כותבים 42L.</explanation>
+  </question>
+  <question id="prog_kotlin_008" level="1">
+    <prompt lang="he">val d = 3.14. איזה טיפוס מקבל d?</prompt>
+    <answer correct="false">Float</answer>
+    <answer correct="false">Decimal</answer>
+    <answer correct="true">Double</answer>
+    <answer correct="false">Number</answer>
+    <explanation lang="he">ליטרל עם נקודה עשרונית הוא Double כברירת מחדל. כדי לקבל Float מוסיפים f, כמו 3.14f.</explanation>
+  </question>
+  <question id="prog_kotlin_009" level="1">
+    <prompt lang="he">val name = "Ana". מה מדפיס println("Hi, $name")?</prompt>
+    <answer correct="false">Hi, $name</answer>
+    <answer correct="false">Hi, name</answer>
+    <answer correct="false">Hi, "Ana"</answer>
+    <answer correct="true">Hi, Ana</answer>
+    <explanation lang="he">בתבנית מחרוזת, $name מוחלף בערך של המשתנה, ולכן מודפס Hi, Ana.</explanation>
+  </question>
+  <question id="prog_kotlin_010" level="1">
+    <prompt lang="he">מה מדפיס println("${2 + 3}")?</prompt>
+    <answer correct="false">2 + 3</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">${2 + 3}</answer>
+    <answer correct="false">23</answer>
+    <explanation lang="he">בתוך ${ } אפשר לשים כל ביטוי. הביטוי 2 + 3 מחושב, והתוצאה 5 נכנסת למחרוזת.</explanation>
+  </question>
+  <question id="prog_kotlin_011" level="1">
+    <prompt lang="he">האם משתנה מטיפוס String יכול להכיל null?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">רק אם הוא מוגדר עם var ולא עם val</answer>
+    <answer correct="false">רק בתוך מחלקה</answer>
+    <answer correct="true">לא, רק String? יכול להכיל null</answer>
+    <explanation lang="he">ב-Kotlin טיפוס רגיל אינו מקבל null. סימן השאלה, כמו ב-String?, הופך את הטיפוס ל-nullable.</explanation>
+  </question>
+  <question id="prog_kotlin_012" level="1">
+    <prompt lang="he">באילו תווים מתחילה הערה של שורה אחת ב-Kotlin?</prompt>
+    <answer correct="false">#</answer>
+    <answer correct="true">//</answer>
+    <answer correct="false">--</answer>
+    <answer correct="false">;</answer>
+    <explanation lang="he">כל מה שאחרי // ועד סוף השורה הוא הערה. הערה של כמה שורות נכתבת בין /* ל-*/.</explanation>
+  </question>
+  <question id="prog_kotlin_013" level="1">
+    <prompt lang="he">האם חובה לשים נקודה-פסיק בסוף כל פקודה ב-Kotlin?</prompt>
+    <answer correct="true">לא, היא אופציונלית</answer>
+    <answer correct="false">כן, אחרי כל פקודה</answer>
+    <answer correct="false">רק אחרי val ו-var</answer>
+    <answer correct="false">רק אחרי קריאה לפונקציה</answer>
+    <explanation lang="he">סוף השורה מסיים את הפקודה. נקודה-פסיק נדרשת רק כשכותבים כמה פקודות באותה שורה.</explanation>
+  </question>
+  <question id="prog_kotlin_014" level="1">
+    <prompt lang="he">val a = 7; val b = 2. מה הערך של a / b?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.0</answer>
+    <explanation lang="he">חילוק של שני Int נותן Int והשבר נחתך. כדי לקבל 3.5 אחד הצדדים צריך להיות Double, כמו 7 / 2.0.</explanation>
+  </question>
+  <question id="prog_kotlin_015" level="1">
+    <prompt lang="he">מה הערך של 7 % 3?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">2.33</answer>
+    <explanation lang="he">האופרטור % מחזיר את השארית של החילוק: 7 = 2 * 3 + 1, ולכן התוצאה 1.</explanation>
+  </question>
+  <question id="prog_kotlin_016" level="1">
+    <prompt lang="he">איך נקרא ב-Kotlin הטיפוס שמכיל רק true או false?</prompt>
+    <answer correct="true">Boolean</answer>
+    <answer correct="false">bool</answer>
+    <answer correct="false">Bool</answer>
+    <answer correct="false">Bit</answer>
+    <explanation lang="he">הטיפוס הלוגי הוא Boolean, עם אות גדולה כמו כל הטיפוסים ב-Kotlin. אין טיפוס בשם bool.</explanation>
+  </question>
+  <question id="prog_kotlin_017" level="1">
+    <prompt lang="he">מה מדפיס for (i in 1..3) print(i)?</prompt>
+    <answer correct="true">123</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">0123</answer>
+    <answer correct="false">1234</answer>
+    <explanation lang="he">הטווח 1..3 כולל את שני הקצוות, ולכן הלולאה עוברת על 1, 2 ו-3.</explanation>
+  </question>
+  <question id="prog_kotlin_018" level="1">
+    <prompt lang="he">איזו קריאה יוצרת רשימה לקריאה בלבד, שאין בה add?</prompt>
+    <answer correct="false">mutableListOf(1, 2)</answer>
+    <answer correct="true">listOf(1, 2)</answer>
+    <answer correct="false">arrayListOf(1, 2)</answer>
+    <answer correct="false">hashSetOf(1, 2)</answer>
+    <explanation lang="he">listOf מחזירה List, ממשק בלי פעולות שינוי. mutableListOf ו-arrayListOf מחזירות רשימות שאפשר לשנות.</explanation>
+  </question>
+  <question id="prog_kotlin_019" level="1">
+    <prompt lang="he">איך מקבלים את מספר הפריטים ברשימה בשם items?</prompt>
+    <answer correct="true">items.size</answer>
+    <answer correct="false">items.length</answer>
+    <answer correct="false">items.len</answer>
+    <answer correct="false">items.sizeOf</answer>
+    <explanation lang="he">לרשימות ב-Kotlin יש מאפיין size. length שייך למחרוזות, ול-List אין len.</explanation>
+  </question>
+  <question id="prog_kotlin_020" level="1">
+    <prompt lang="he">מה הערך של listOf("a", "b", "c")[1]?</prompt>
+    <answer correct="false">"a"</answer>
+    <answer correct="false">"c"</answer>
+    <answer correct="false">שגיאת אינדקס</answer>
+    <answer correct="true">"b"</answer>
+    <explanation lang="he">האינדקסים מתחילים מ-0, ולכן [1] מחזיר את האיבר השני, "b".</explanation>
+  </question>
+  <question id="prog_kotlin_021" level="1">
+    <prompt lang="he">מהו טיפוס ההחזרה של פונקציה שלא מחזירה ערך שימושי?</prompt>
+    <answer correct="false">void</answer>
+    <answer correct="true">Unit</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="false">Empty</answer>
+    <explanation lang="he">Unit מקביל ל-void ב-Java, ואפשר לא לכתוב אותו. Nothing מתאר פונקציה שלעולם לא מסתיימת כרגיל.</explanation>
+  </question>
+  <question id="prog_kotlin_022" level="1">
+    <prompt lang="he">fun add(a: Int, b: Int) = a + b. מה מחזירה add(2, 3)?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">23</answer>
+    <answer correct="false">"5"</answer>
+    <answer correct="false">שגיאת קומפילציה: אין return</answer>
+    <explanation lang="he">זו פונקציה בביטוי יחיד: הערך שאחרי = מוחזר, והטיפוס Int מוסק לבד.</explanation>
+  </question>
+  <question id="prog_kotlin_023" level="1">
+    <prompt lang="he">מה עושה האופרטור ?: (Elvis)?</prompt>
+    <answer correct="false">משווה בין שני ערכים</answer>
+    <answer correct="false">זורק חריגה אם הצד השמאלי הוא null</answer>
+    <answer correct="true">נותן ערך חלופי כשהצד השמאלי null</answer>
+    <answer correct="false">הופך טיפוס ל-nullable</answer>
+    <explanation lang="he">ב-a ?: b מתקבל a אם הוא לא null, ואחרת b. למשל name ?: "Guest".</explanation>
+  </question>
+  <question id="prog_kotlin_024" level="1">
+    <prompt lang="he">val s: String? = null. מה הערך של s?.length?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">NullPointerException</answer>
+    <answer correct="false">מחרוזת ריקה</answer>
+    <explanation lang="he">קריאה בטוחה ?. מחזירה null כשהאובייקט null, במקום לזרוק חריגה.</explanation>
+  </question>
+  <question id="prog_kotlin_025" level="1">
+    <prompt lang="he">מה הטיפוס של 'A', בגרשיים בודדים?</prompt>
+    <answer correct="false">String</answer>
+    <answer correct="false">Byte</answer>
+    <answer correct="true">Char</answer>
+    <answer correct="false">Int</answer>
+    <explanation lang="he">גרשיים בודדים יוצרים תו מטיפוס Char. מרכאות כפולות, כמו "A", יוצרות String.</explanation>
+  </question>
+  <question id="prog_kotlin_026" level="1">
+    <prompt lang="he">איזו חברה פיתחה את Kotlin?</prompt>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Oracle</answer>
+    <answer correct="true">JetBrains</answer>
+    <answer correct="false">Microsoft</answer>
+    <explanation lang="he">Kotlin פותחה ב-JetBrains, החברה של IntelliJ IDEA. Google תומכת בה רשמית לפיתוח Android.</explanation>
+  </question>
+  <question id="prog_kotlin_027" level="1">
+    <prompt lang="he">מהי סיומת הקובץ הרגילה של קוד מקור ב-Kotlin?</prompt>
+    <answer correct="false">.kotlin</answer>
+    <answer correct="false">.kn</answer>
+    <answer correct="false">.klin</answer>
+    <answer correct="true">.kt</answer>
+    <explanation lang="he">קובצי קוד נשמרים כ-.kt, למשל Main.kt. הסיומת .kts משמשת לסקריפטים, כמו build.gradle.kts.</explanation>
+  </question>
+  <question id="prog_kotlin_028" level="1">
+    <prompt lang="he">לאיזו פלטפורמה הכריזה Google ב-2019 על גישת Kotlin-first?</prompt>
+    <answer correct="false">iOS</answer>
+    <answer correct="true">Android</answer>
+    <answer correct="false">Windows</answer>
+    <answer correct="false">דפדפני אינטרנט</answer>
+    <explanation lang="he">ב-Google I/O 2019 הוכרזה Kotlin כשפה המועדפת לפיתוח אפליקציות Android.</explanation>
+  </question>
+  <question id="prog_kotlin_029" level="1">
+    <prompt lang="he">מה יוצר הליטרל 10L?</prompt>
+    <answer correct="false">Int</answer>
+    <answer correct="false">Double</answer>
+    <answer correct="true">Long</answer>
+    <answer correct="false">רשימה של 10 פריטים</answer>
+    <explanation lang="he">הסיומת L מסמנת מספר מטיפוס Long, שלם של 64 ביט. בלעדיה 10 הוא Int.</explanation>
+  </question>
+  <question id="prog_kotlin_030" level="1">
+    <prompt lang="he">איזה מהליטרלים הבאים הוא Float?</prompt>
+    <answer correct="false">2.5</answer>
+    <answer correct="false">2.5d</answer>
+    <answer correct="true">2.5f</answer>
+    <answer correct="false">2.5L</answer>
+    <explanation lang="he">הסיומת f יוצרת Float. 2.5 לבד הוא Double, וב-Kotlin אין סיומת d ואין ליטרל עשרוני עם L.</explanation>
+  </question>
+  <question id="prog_kotlin_031" level="1">
+    <prompt lang="he">var i = 0; while (i &lt; 3) i++. מה הערך של i אחרי הלולאה?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">הלולאה מגדילה את i כל עוד i &lt; 3. כש-i מגיע ל-3 התנאי נכשל והלולאה נעצרת.</explanation>
+  </question>
+  <question id="prog_kotlin_032" level="1">
+    <prompt lang="he">class Person(val name: String). איך יוצרים מופע של Person?</prompt>
+    <answer correct="false">new Person("Ana")</answer>
+    <answer correct="true">Person("Ana")</answer>
+    <answer correct="false">Person.new("Ana")</answer>
+    <answer correct="false">create Person("Ana")</answer>
+    <explanation lang="he">ב-Kotlin אין מילת מפתח new: קוראים לבנאי כמו לפונקציה, Person("Ana").</explanation>
+  </question>
+  <question id="prog_kotlin_033" level="1">
+    <prompt lang="he">מה מחזירה "Kotlin".uppercase()?</prompt>
+    <answer correct="false">"kotlin"</answer>
+    <answer correct="false">"Kotlin"</answer>
+    <answer correct="false">"K"</answer>
+    <answer correct="true">"KOTLIN"</answer>
+    <explanation lang="he">uppercase מחזירה מחרוזת חדשה באותיות גדולות. המחרוזת המקורית לא משתנה.</explanation>
+  </question>
+  <question id="prog_kotlin_034" level="1">
+    <prompt lang="he">מה מדפיס repeat(3) { print("x") }?</prompt>
+    <answer correct="false">x</answer>
+    <answer correct="false">xx</answer>
+    <answer correct="true">xxx</answer>
+    <answer correct="false">xxxx</answer>
+    <explanation lang="he">repeat(n) מריצה את הבלוק n פעמים, ולכן x מודפס שלוש פעמים ברצף.</explanation>
+  </question>
+  <question id="prog_kotlin_035" level="1">
+    <prompt lang="he">מה הערך של הביטוי 5 in 1..10?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">האופרטור in בודק שייכות לטווח. 5 נמצא בין 1 ל-10, ולכן התוצאה true.</explanation>
+  </question>
+  <question id="prog_kotlin_036" level="1">
+    <prompt lang="he">ב-mapOf("a" to 1), מה יוצר הביטוי "a" to 1?</prompt>
+    <answer correct="true">Pair</answer>
+    <answer correct="false">List</answer>
+    <answer correct="false">טווח</answer>
+    <answer correct="false">String</answer>
+    <explanation lang="he">to היא פונקציית infix שיוצרת Pair("a", 1). mapOf הופכת כל Pair לזוג של מפתח וערך.</explanation>
+  </question>
+  <question id="prog_kotlin_037" level="1">
+    <prompt lang="he">איזה אופרטור בודק אם לשתי מחרוזות יש אותו תוכן?</prompt>
+    <answer correct="false">=</answer>
+    <answer correct="false">===</answer>
+    <answer correct="false">equals=</answer>
+    <answer correct="true">==</answer>
+    <explanation lang="he">ב-Kotlin, == קורא ל-equals ומשווה תוכן. === בודק אם זה אותו אובייקט בזיכרון.</explanation>
+  </question>
+  <question id="prog_kotlin_038" level="1">
+    <prompt lang="he">val max = if (a &gt; b) a else b. מה ה-if מחזיר כאן?</prompt>
+    <answer correct="false">Unit, כמו פקודה רגילה</answer>
+    <answer correct="false">אי אפשר להשתמש בו כך</answer>
+    <answer correct="false">תמיד Boolean</answer>
+    <answer correct="true">את הערך של הענף שנבחר</answer>
+    <explanation lang="he">ב-Kotlin, if הוא ביטוי שמחזיר ערך. לכן אין בשפה אופרטור טרנרי כמו cond ? a : b.</explanation>
+  </question>
+  <question id="prog_kotlin_039" level="1">
+    <prompt lang="he">איזה מבנה ב-Kotlin מחליף את switch של Java?</prompt>
+    <answer correct="false">select</answer>
+    <answer correct="false">case</answer>
+    <answer correct="true">when</answer>
+    <answer correct="false">match</answer>
+    <explanation lang="he">when בודק ערך מול כמה ענפים, למשל when (x) { 1 -&gt; "one"; else -&gt; "other" }, ויכול גם להחזיר ערך.</explanation>
+  </question>
+  <question id="prog_kotlin_040" level="1">
+    <prompt lang="he">מה מייצר הקומפיילר של Kotlin כשהיעד הוא ה-JVM?</prompt>
+    <answer correct="false">קוד מקור של Java</answer>
+    <answer correct="false">קוד מכונה נייטיב עבור מעבד אחד בלבד</answer>
+    <answer correct="false">JavaScript</answer>
+    <answer correct="true">bytecode של JVM בקובצי .class</answer>
+    <explanation lang="he">Kotlin/JVM מתקמפלת ל-bytecode שרץ על ה-JVM, ולכן אפשר להשתמש בה ישירות בספריות Java.</explanation>
+  </question>
+  <question id="prog_kotlin_041" level="2">
+    <prompt lang="he">מה מדפיס for (i in 0 until 3) print(i)?</prompt>
+    <answer correct="true">012</answer>
+    <answer correct="false">0123</answer>
+    <answer correct="false">123</answer>
+    <answer correct="false">01</answer>
+    <explanation lang="he">until יוצר טווח בלי הקצה העליון, ולכן הלולאה עוברת על 0, 1 ו-2.</explanation>
+  </question>
+  <question id="prog_kotlin_042" level="2">
+    <prompt lang="he">איזה טווח זהה ל-0 until 5?</prompt>
+    <answer correct="false">0..5</answer>
+    <answer correct="false">1..5</answer>
+    <answer correct="false">0 downTo 5</answer>
+    <answer correct="true">0..&lt;5</answer>
+    <explanation lang="he">האופרטור ..&lt; יוצר טווח פתוח בקצה העליון, בדיוק כמו until: 0, 1, 2, 3, 4.</explanation>
+  </question>
+  <question id="prog_kotlin_043" level="2">
+    <prompt lang="he">מה מחזיר (1..10 step 3).toList()?</prompt>
+    <answer correct="false">[1, 4, 7]</answer>
+    <answer correct="true">[1, 4, 7, 10]</answer>
+    <answer correct="false">[3, 6, 9]</answer>
+    <answer correct="false">[1, 3, 5, 7, 9]</answer>
+    <explanation lang="he">step 3 מתחיל מ-1 ומדלג בשלושה: 1, 4, 7, 10. גם 10 נכלל, כי 1..10 כולל את הקצה.</explanation>
+  </question>
+  <question id="prog_kotlin_044" level="2">
+    <prompt lang="he">מה מדפיס for (i in 3 downTo 1) print(i)?</prompt>
+    <answer correct="false">123</answer>
+    <answer correct="false">32</answer>
+    <answer correct="false">3210</answer>
+    <answer correct="true">321</answer>
+    <explanation lang="he">downTo יוצר התקדמות יורדת שכוללת את שני הקצוות: 3, 2, 1.</explanation>
+  </question>
+  <question id="prog_kotlin_045" level="2">
+    <prompt lang="he">מה מדפיס for (i in 5..1) print(i)?</prompt>
+    <answer correct="false">54321</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">כלום</answer>
+    <explanation lang="he">הטווח 5..1 ריק, כי .. סופר רק כלפי מעלה. לספירה לאחור כותבים 5 downTo 1.</explanation>
+  </question>
+  <question id="prog_kotlin_046" level="2">
+    <prompt lang="he">fun greet(name: String = "you") = "Hi, $name". מה מחזירה greet()?</prompt>
+    <answer correct="false">"Hi, "</answer>
+    <answer correct="true">"Hi, you"</answer>
+    <answer correct="false">"Hi, null"</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">לפרמטר יש ערך ברירת מחדל, ולכן אפשר לקרוא בלי ארגומנט, ו-name מקבל "you".</explanation>
+  </question>
+  <question id="prog_kotlin_047" level="2">
+    <prompt lang="he">fun f(a: Int, b: Int) = a - b. מה מחזירה f(b = 1, a = 5)?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">מינוס 4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">בארגומנטים עם שם הסדר לא משנה: a הוא 5 ו-b הוא 1, ולכן 5 - 1 = 4.</explanation>
+  </question>
+  <question id="prog_kotlin_048" level="2">
+    <prompt lang="he">מה מחזירה "abc".toIntOrNull()?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">NumberFormatException</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">""</answer>
+    <explanation lang="he">toIntOrNull מחזירה null כשהטקסט אינו מספר. toInt() הייתה זורקת NumberFormatException.</explanation>
+  </question>
+  <question id="prog_kotlin_049" level="2">
+    <prompt lang="he">val i: Int = 5; val l: Long = i. מה יקרה?</prompt>
+    <answer correct="false">l יקבל 5L</answer>
+    <answer correct="true">שגיאת קומפילציה: אי-התאמה בטיפוס</answer>
+    <answer correct="false">ClassCastException בזמן ריצה</answer>
+    <answer correct="false">l יקבל 0</answer>
+    <explanation lang="he">ב-Kotlin אין המרה מרחיבה אוטומטית בין טיפוסים מספריים. צריך לכתוב במפורש i.toLong().</explanation>
+  </question>
+  <question id="prog_kotlin_050" level="2">
+    <prompt lang="he">val s: String? = null. מה קורה כשמריצים s!!.length?</prompt>
+    <answer correct="false">מוחזר null</answer>
+    <answer correct="true">נזרקת NullPointerException</answer>
+    <answer correct="false">מוחזר 0</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">האופרטור !! מבטיח לקומפיילר שהערך אינו null. אם הוא בכל זאת null, נזרקת NullPointerException.</explanation>
+  </question>
+  <question id="prog_kotlin_051" level="2">
+    <prompt lang="he">name הוא String?. מה עושה name?.let { println(it) } כש-name הוא null?</prompt>
+    <answer correct="true">לא עושה כלום</answer>
+    <answer correct="false">מדפיס null</answer>
+    <answer correct="false">זורק NullPointerException</answer>
+    <answer correct="false">מדפיס שורה ריקה</answer>
+    <explanation lang="he">הקריאה הבטוחה ?. מדלגת על let כשהערך null. כשיש ערך, הוא מגיע לבלוק בתור it.</explanation>
+  </question>
+  <question id="prog_kotlin_052" level="2">
+    <prompt lang="he">מה מחזיר listOf(1, 2, 3, 4).filter { it % 2 == 0 }?</prompt>
+    <answer correct="false">[1, 3]</answer>
+    <answer correct="false">[false, true, false, true]</answer>
+    <answer correct="true">[2, 4]</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">filter מחזירה רשימה חדשה רק עם האיברים שהתנאי מחזיר עבורם true, כאן המספרים הזוגיים.</explanation>
+  </question>
+  <question id="prog_kotlin_053" level="2">
+    <prompt lang="he">מה מחזיר listOf(1, 2, 3).map { it * 2 }?</prompt>
+    <answer correct="false">[1, 2, 3, 1, 2, 3]</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">[2, 3, 4]</answer>
+    <answer correct="true">[2, 4, 6]</answer>
+    <explanation lang="he">map מפעילה את הלמבדה על כל איבר. it הוא השם האוטומטי של הפרמטר היחיד, כאן כל מספר בתורו.</explanation>
+  </question>
+  <question id="prog_kotlin_054" level="2">
+    <prompt lang="he">למה אפשר לכתוב list.filter { it &gt; 2 } בלי סוגריים עגולים?</prompt>
+    <answer correct="false">filter היא מילת מפתח</answer>
+    <answer correct="true">למבדה אחרונה יכולה לבוא מחוץ ל-( )</answer>
+    <answer correct="false">סוגריים הם אופציונליים בכל קריאה לפונקציה</answer>
+    <answer correct="false">filter היא פונקציית infix</answer>
+    <explanation lang="he">כשהארגומנט האחרון הוא למבדה, כותבים אותה אחרי הסוגריים, ואם אין ארגומנטים אחרים אפשר להשמיט אותם.</explanation>
+  </question>
+  <question id="prog_kotlin_055" level="2">
+    <prompt lang="he">x = 7. מה מחזיר when (x) { in 1..5 -&gt; "low"; in 6..10 -&gt; "high"; else -&gt; "?" }?</prompt>
+    <answer correct="false">"low"</answer>
+    <answer correct="false">"?"</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">"high"</answer>
+    <explanation lang="he">ענף של when יכול לבדוק שייכות לטווח עם in. 7 נמצא ב-6..10, ולכן מוחזר "high".</explanation>
+  </question>
+  <question id="prog_kotlin_056" level="2">
+    <prompt lang="he">אילו פונקציות הקומפיילר מייצר עבור data class?</prompt>
+    <answer correct="false">רק toString()</answer>
+    <answer correct="false">רק getters ו-setters</answer>
+    <answer correct="true">equals, hashCode, toString, copy, componentN</answer>
+    <answer correct="false">clone() ו-finalize()</answer>
+    <explanation lang="he">הפונקציות נבנות מהמאפיינים שבבנאי הראשי, כך שאין צורך לכתוב אותן ידנית.</explanation>
+  </question>
+  <question id="prog_kotlin_057" level="2">
+    <prompt lang="he">data class User(val name: String, val age: Int). מה מדפיס println(User("Ana", 30))?</prompt>
+    <answer correct="false">User@1b6d3586</answer>
+    <answer correct="false">{name: Ana, age: 30}</answer>
+    <answer correct="true">User(name=Ana, age=30)</answer>
+    <answer correct="false">Ana 30</answer>
+    <explanation lang="he">ה-toString שנוצר ל-data class מציג את שם המחלקה ואת כל מאפייני הבנאי הראשי עם הערכים שלהם.</explanation>
+  </question>
+  <question id="prog_kotlin_058" level="2">
+    <prompt lang="he">u הוא מופע של data class User. איך יוצרים עותק שבו רק age שווה 31?</prompt>
+    <answer correct="true">u.copy(age = 31)</answer>
+    <answer correct="false">u.clone(age = 31)</answer>
+    <answer correct="false">User(u, age = 31)</answer>
+    <answer correct="false">u.with(age = 31)</answer>
+    <explanation lang="he">copy יוצרת אובייקט חדש עם אותם ערכים, ומשנה רק את המאפיינים שמועברים לה בשם.</explanation>
+  </question>
+  <question id="prog_kotlin_059" level="2">
+    <prompt lang="he">איך נקרא המבנה val (a, b) = Pair(1, 2)?</prompt>
+    <answer correct="false">אופרטור פיזור</answer>
+    <answer correct="false">המרה לטאפל</answer>
+    <answer correct="true">הצהרת פירוק (destructuring)</answer>
+    <answer correct="false">החזרה מרובה</answer>
+    <explanation lang="he">הצהרת פירוק קוראת ל-component1() ול-component2() ושמה את התוצאות ב-a וב-b.</explanation>
+  </question>
+  <question id="prog_kotlin_060" level="2">
+    <prompt lang="he">class Animal; class Dog : Animal(). למה הקוד לא מתקמפל?</prompt>
+    <answer correct="false">Dog חייבת להשתמש ב-override</answer>
+    <answer correct="false">Animal חייבת להיות abstract</answer>
+    <answer correct="false">ל-Dog צריך להיות בנאי משלו עם גוף</answer>
+    <answer correct="true">Animal היא final אם אין לה open</answer>
+    <explanation lang="he">מחלקות ב-Kotlin סגורות לירושה כברירת מחדל. כדי לרשת צריך להצהיר open class Animal.</explanation>
+  </question>
+  <question id="prog_kotlin_061" level="2">
+    <prompt lang="he">איזה משנה חובה לשים על פונקציה שמחליפה פונקציית open של מחלקת האב?</prompt>
+    <answer correct="true">override</answer>
+    <answer correct="false">open</answer>
+    <answer correct="false">super</answer>
+    <answer correct="false">@Override</answer>
+    <explanation lang="he">ב-Kotlin, override הוא מילת מפתח חובה, ובלעדיו יש שגיאת קומפילציה. @Override היא אנוטציה של Java.</explanation>
+  </question>
+  <question id="prog_kotlin_062" level="2">
+    <prompt lang="he">מה מצהיר הקוד object Logger { ... }?</prompt>
+    <answer correct="true">singleton עם מופע אחד בלבד</answer>
+    <answer correct="false">מחלקה שיוצרים ממנה מופעים עם Logger()</answer>
+    <answer correct="false">ממשק</answer>
+    <answer correct="false">data class</answer>
+    <explanation lang="he">הצהרת object יוצרת מחלקה ואת המופע היחיד שלה. ניגשים אליו בשם, למשל Logger.log("hi").</explanation>
+  </question>
+  <question id="prog_kotlin_063" level="2">
+    <prompt lang="he">class Car { companion object { fun create() = Car() } }. איך קוראים ל-create()?</prompt>
+    <answer correct="false">Car().create()</answer>
+    <answer correct="true">Car.create()</answer>
+    <answer correct="false">new Car.create()</answer>
+    <answer correct="false">Car-&gt;create()</answer>
+    <explanation lang="he">חברי companion object נקראים דרך שם המחלקה, בדומה ל-static ב-Java, בלי ליצור מופע.</explanation>
+  </question>
+  <question id="prog_kotlin_064" level="2">
+    <prompt lang="he">enum class Color { RED, GREEN, BLUE }. מה הערך של Color.GREEN.ordinal?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">"GREEN"</answer>
+    <explanation lang="he">ordinal הוא מיקום הקבוע בהצהרה, החל מ-0. RED הוא 0, ולכן GREEN הוא 1.</explanation>
+  </question>
+  <question id="prog_kotlin_065" level="2">
+    <prompt lang="he">מה מחזיר setOf(1, 2, 2, 3).size?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="he">קבוצה (Set) שומרת כל ערך פעם אחת בלבד, ולכן ה-2 הכפול נספר פעם אחת: 1, 2, 3.</explanation>
+  </question>
+  <question id="prog_kotlin_066" level="2">
+    <prompt lang="he">val m = mapOf("a" to 1). מה הערך של m["b"]?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">""</answer>
+    <answer correct="false">NoSuchElementException</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="he">גישה עם [ ] למפתח שלא קיים מחזירה null, ולכן הטיפוס שלה הוא Int?. הפונקציה getValue הייתה זורקת חריגה.</explanation>
+  </question>
+  <question id="prog_kotlin_067" level="2">
+    <prompt lang="he">איך עוברים בלולאה על המפתחות והערכים של Map בשם m?</prompt>
+    <answer correct="false">for (k, v in m)</answer>
+    <answer correct="false">m.each(k, v)</answer>
+    <answer correct="true">for ((k, v) in m)</answer>
+    <answer correct="false">for (k: v in m)</answer>
+    <explanation lang="he">כל רשומה במפה תומכת בפירוק, ולכן (k, v) בסוגריים מקבל את המפתח ואת הערך.</explanation>
+  </question>
+  <question id="prog_kotlin_068" level="2">
+    <prompt lang="he">איזו טענה נכונה לגבי ממשקים (interface) ב-Kotlin?</prompt>
+    <answer correct="false">הם שומרים מצב בשדות</answer>
+    <answer correct="true">למתודות יכול להיות גוף ברירת מחדל</answer>
+    <answer correct="false">מותרות בהם רק מתודות מופשטות</answer>
+    <answer correct="false">אסור להצהיר בהם על מאפיינים</answer>
+    <explanation lang="he">ממשק יכול לממש מתודות ולהצהיר על מאפיינים מופשטים, אבל אין לו backing fields לשמירת מצב.</explanation>
+  </question>
+  <question id="prog_kotlin_069" level="2">
+    <prompt lang="he">fun String.shout() = uppercase() + "!". מה מחזירה "hi".shout()?</prompt>
+    <answer correct="false">"hi!"</answer>
+    <answer correct="true">"HI!"</answer>
+    <answer correct="false">"Hi!"</answer>
+    <answer correct="false">שגיאת קומפילציה: String היא final</answer>
+    <explanation lang="he">פונקציית הרחבה מוסיפה פונקציה לטיפוס קיים בלי לרשת ממנו. בתוכה this הוא המחרוזת "hi".</explanation>
+  </question>
+  <question id="prog_kotlin_070" level="2">
+    <prompt lang="he">x מטיפוס Any. למה ב-if (x is String) println(x.length) אין צורך בהמרה?</prompt>
+    <answer correct="true">smart cast: אחרי הבדיקה x נחשב String</answer>
+    <answer correct="false">x הוא תמיד String</answer>
+    <answer correct="false">ל-Any יש length</answer>
+    <answer correct="false">is ממיר את x לצמיתות</answer>
+    <explanation lang="he">אחרי בדיקת is מוצלחת, הקומפיילר מתייחס ל-x כ-String בתוך הבלוק, כל עוד x לא יכול להשתנות.</explanation>
+  </question>
+  <question id="prog_kotlin_071" level="2">
+    <prompt lang="he">val x: Any = "hi". מה הערך של x as? Int?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">ClassCastException</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">"hi"</answer>
+    <explanation lang="he">as? היא המרה בטוחה: אם האובייקט אינו מהטיפוס המבוקש מתקבל null. as רגיל היה זורק ClassCastException.</explanation>
+  </question>
+  <question id="prog_kotlin_072" level="2">
+    <prompt lang="he">val n = try { "x".toInt() } catch (e: NumberFormatException) { 0 }. מה הערך של n?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">"x"</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">NumberFormatException שלא נתפסה</answer>
+    <explanation lang="he">try הוא ביטוי: הערך שלו הוא הערך של בלוק try, או של בלוק catch שתפס את החריגה.</explanation>
+  </question>
+  <question id="prog_kotlin_073" level="2">
+    <prompt lang="he">האם Kotlin מחייבת לתפוס חריגות כמו IOException או להצהיר עליהן?</prompt>
+    <answer correct="false">כן, כמו Java</answer>
+    <answer correct="false">רק בתוך פונקציות suspend ובקורוטינות</answer>
+    <answer correct="true">לא, אין ב-Kotlin חריגות checked</answer>
+    <answer correct="false">רק עבור IOException</answer>
+    <explanation lang="he">ב-Kotlin כל החריגות הן unchecked, ולכן אין throws בחתימה ואין חובה לתפוס. @Throws קיים רק למען Java.</explanation>
+  </question>
+  <question id="prog_kotlin_074" level="2">
+    <prompt lang="he">למה משמש lateinit var?</prompt>
+    <answer correct="true">var לא-nullable שמקבל ערך אחרי הבנייה</answer>
+    <answer correct="false">val שהערך שלו מחושב רק בשימוש הראשון בו</answer>
+    <answer correct="false">var שיכול להכיל null</answer>
+    <answer correct="false">קבוע בזמן קומפילציה</answer>
+    <explanation lang="he">lateinit מאפשר להצהיר על מאפיין לא-nullable בלי ערך התחלתי, למשל כשמסגרת או בדיקה מאתחלות אותו אחר כך.</explanation>
+  </question>
+  <question id="prog_kotlin_075" level="2">
+    <prompt lang="he">val x by lazy { compute() }. מתי compute() רצה?</prompt>
+    <answer correct="false">כשהאובייקט נוצר</answer>
+    <answer correct="false">בכל קריאה של x</answer>
+    <answer correct="false">בזמן קומפילציה</answer>
+    <answer correct="true">בפעם הראשונה ש-x נקרא</answer>
+    <explanation lang="he">lazy מריץ את הבלוק בגישה הראשונה, שומר את התוצאה, ובגישות הבאות מחזיר את הערך השמור.</explanation>
+  </question>
+  <question id="prog_kotlin_076" level="2">
+    <prompt lang="he">מה הנראות של פונקציה ברמה העליונה שלא כתוב לידה משנה נראות?</prompt>
+    <answer correct="false">private</answer>
+    <answer correct="true">public</answer>
+    <answer correct="false">internal</answer>
+    <answer correct="false">protected</answer>
+    <explanation lang="he">ב-Kotlin ברירת המחדל היא public. ב-Java ברירת המחדל היא נראות ברמת ה-package.</explanation>
+  </question>
+  <question id="prog_kotlin_077" level="2">
+    <prompt lang="he">מה פירוש המשנה internal?</prompt>
+    <answer correct="false">גלוי רק באותו קובץ</answer>
+    <answer correct="false">גלוי רק למחלקות יורשות</answer>
+    <answer correct="true">גלוי בכל מקום באותו מודול</answer>
+    <answer correct="false">גלוי רק באותה package</answer>
+    <explanation lang="he">internal חושף הצהרה לכל הקוד שמתקמפל יחד כמודול אחד, ולא לקוד שמחוץ למודול.</explanation>
+  </question>
+  <question id="prog_kotlin_078" level="2">
+    <prompt lang="he">fun sum(vararg n: Int) = n.sum(). מה מחזירה sum(1, 2, 3)?</prompt>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="he">vararg מאפשר להעביר כל מספר של ארגומנטים, ובתוך הפונקציה n הוא IntArray שהסכום שלו 6.</explanation>
+  </question>
+  <question id="prog_kotlin_079" level="2">
+    <prompt lang="he">מה מדפיס println("""C:\temp""")?</prompt>
+    <answer correct="true">C:\temp</answer>
+    <answer correct="false">C: ואחריו טאב ו-emp</answer>
+    <answer correct="false">C:temp</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">במחרוזת גולמית בין שלוש מרכאות אין תווי בריחה, ולכן \t נשאר לוכסן ואחריו האות t.</explanation>
+  </question>
+  <question id="prog_kotlin_080" level="2">
+    <prompt lang="he">val name = "Ana". מה מדפיס println("$name.length")?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">Ana3</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">Ana.length</answer>
+    <explanation lang="he">$name לוקח רק את שם המשתנה, ו-.length נשאר טקסט רגיל. כדי לקבל 3 כותבים ${name.length}.</explanation>
+  </question>
+  <question id="prog_kotlin_081" level="3">
+    <prompt lang="he">מה מחזיר StringBuilder().apply { append("a") }?</prompt>
+    <answer correct="false">את התוצאה של append</answer>
+    <answer correct="true">את ה-StringBuilder עצמו</answer>
+    <answer correct="false">Unit</answer>
+    <answer correct="false">את המחרוזת "a"</answer>
+    <explanation lang="he">apply מריצה את הבלוק עם האובייקט בתור this ומחזירה את האובייקט עצמו, ולכן היא נוחה להגדרת אובייקטים.</explanation>
+  </question>
+  <question id="prog_kotlin_082" level="3">
+    <prompt lang="he">איזו פונקציית scope מקבלת את האובייקט בתור it ומחזירה את אותו אובייקט?</prompt>
+    <answer correct="false">let</answer>
+    <answer correct="true">also</answer>
+    <answer correct="false">run</answer>
+    <answer correct="false">apply</answer>
+    <explanation lang="he">also מתאימה לפעולות צד כמו לוג: .also { println(it) }. גם let מקבלת it, אבל מחזירה את תוצאת הבלוק.</explanation>
+  </question>
+  <question id="prog_kotlin_083" level="3">
+    <prompt lang="he">באילו פונקציות scope ניגשים לאובייקט בתור this ולא בתור it?</prompt>
+    <answer correct="false">let ו-also</answer>
+    <answer correct="false">let ו-run</answer>
+    <answer correct="false">also ו-apply</answer>
+    <answer correct="true">run, with ו-apply</answer>
+    <explanation lang="he">ב-run, with ו-apply האובייקט הוא ה-receiver, כלומר this. ב-let וב-also הוא מגיע כפרמטר it.</explanation>
+  </question>
+  <question id="prog_kotlin_084" level="3">
+    <prompt lang="he">מה התוצאה של StringBuilder().apply { append("a") }.also { it.append("b") }.toString()?</prompt>
+    <answer correct="false">"a"</answer>
+    <answer correct="false">"b"</answer>
+    <answer correct="true">"ab"</answer>
+    <answer correct="false">"ba"</answer>
+    <explanation lang="he">גם apply וגם also מחזירות את אותו StringBuilder, ולכן שתי ההוספות נעשות עליו לפי הסדר: "ab".</explanation>
+  </question>
+  <question id="prog_kotlin_085" level="3">
+    <prompt lang="he">class T { init { print(1) }; val x = run { print(2) }; init { print(3) } }. מה מדפיס T()?</prompt>
+    <answer correct="false">132</answer>
+    <answer correct="false">312</answer>
+    <answer correct="true">123</answer>
+    <answer correct="false">13, ואת 2 רק כש-x נקרא</answer>
+    <explanation lang="he">בלוקי init ומאתחלי מאפיינים רצים לפי סדר הופעתם בגוף המחלקה, ולכן 1, אחר כך 2, ואז 3.</explanation>
+  </question>
+  <question id="prog_kotlin_086" level="3">
+    <prompt lang="he">למחלקה יש בנאי ראשי. מה כל בנאי משני חייב לעשות?</prompt>
+    <answer correct="false">לקרוא ישירות ל-super() ולדלג על הראשי</answer>
+    <answer correct="false">להיות מסומן private</answer>
+    <answer correct="true">להפנות לבנאי הראשי עם this(...)</answer>
+    <answer correct="false">להיות עם גוף ריק</answer>
+    <explanation lang="he">בנאי משני מפנה לבנאי הראשי, למשל constructor() : this(0). לכן בלוקי init תמיד רצים לפני גוף הבנאי המשני.</explanation>
+  </question>
+  <question id="prog_kotlin_087" level="3">
+    <prompt lang="he">class R(var w: Int) { val area get() = w * 2 }. מתי area מחושב?</prompt>
+    <answer correct="false">פעם אחת, ביצירת האובייקט</answer>
+    <answer correct="true">בכל פעם ש-area נקרא</answer>
+    <answer correct="false">רק בקריאה הראשונה</answer>
+    <answer correct="false">בזמן קומפילציה</answer>
+    <explanation lang="he">getter מותאם רץ בכל גישה ואין לו שדה שמור, ולכן אחרי שינוי של w הערך של area מתעדכן.</explanation>
+  </question>
+  <question id="prog_kotlin_088" level="3">
+    <prompt lang="he">בתוך setter כמו set(value) { field = value }, מה זה field?</prompt>
+    <answer correct="false">הפרמטר של ה-setter</answer>
+    <answer correct="false">המחלקה שמכילה את המאפיין</answer>
+    <answer correct="false">רק הערך הקודם</answer>
+    <answer correct="true">ה-backing field של המאפיין</answer>
+    <explanation lang="he">field הוא השם של השדה שמאחורי המאפיין. הצבה לשם המאפיין עצמו בתוך ה-setter הייתה קוראת לו שוב בלי סוף.</explanation>
+  </question>
+  <question id="prog_kotlin_089" level="3">
+    <prompt lang="he">var count = 0 ומתחתיו private set. מה המשמעות?</prompt>
+    <answer correct="false">count הוא קבוע</answer>
+    <answer correct="false">גם הקריאה וגם הכתיבה של count פרטיות</answer>
+    <answer correct="false">ה-setter נמחק</answer>
+    <answer correct="true">רק המחלקה עצמה יכולה להציב ב-count</answer>
+    <explanation lang="he">ה-getter נשאר public וה-setter פרטי, כך שקוד חיצוני יכול לקרוא את count אבל לא לשנות אותו.</explanation>
+  </question>
+  <question id="prog_kotlin_090" level="3">
+    <prompt lang="he">Shape הוא sealed interface עם Circle ו-Square. למה when (shape) יכול לוותר על else?</prompt>
+    <answer correct="false">when אף פעם לא צריך else</answer>
+    <answer correct="false">טיפוסי sealed הם enum</answer>
+    <answer correct="true">הקומפיילר מכיר את כל תת-הטיפוסים</answer>
+    <answer correct="false">מקרה חסר מחזיר null</answer>
+    <explanation lang="he">כל תת-הטיפוסים של sealed ידועים בזמן קומפילציה, ולכן הקומפיילר מוודא שכולם מכוסים. תת-טיפוס חדש ישבור את הבנייה.</explanation>
+  </question>
+  <question id="prog_kotlin_091" level="3">
+    <prompt lang="he">איזה טיפוס מתאר פונקציה שמקבלת שני Int ומחזירה Int?</prompt>
+    <answer correct="false">Int -&gt; Int -&gt; Int</answer>
+    <answer correct="true">(Int, Int) -&gt; Int</answer>
+    <answer correct="false">(Int, Int): Int</answer>
+    <answer correct="false">Lambda&lt;Int, Int, Int&gt;</answer>
+    <explanation lang="he">טיפוס פונקציה נכתב כפרמטרים בסוגריים, חץ וטיפוס החזרה, למשל val add: (Int, Int) -&gt; Int = { a, b -&gt; a + b }.</explanation>
+  </question>
+  <question id="prog_kotlin_092" level="3">
+    <prompt lang="he">fun isEven(n: Int) = n % 2 == 0. איזו קריאה מעבירה אותה ל-filter?</prompt>
+    <answer correct="false">filter(isEven)</answer>
+    <answer correct="true">filter(::isEven)</answer>
+    <answer correct="false">filter(&amp;isEven)</answer>
+    <answer correct="false">filter(isEven())</answer>
+    <explanation lang="he">האופרטור :: יוצר הפניה לפונקציה (function reference), שאפשר להעביר כמו למבדה.</explanation>
+  </question>
+  <question id="prog_kotlin_093" level="3">
+    <prompt lang="he">מה מחזיר listOf("apple", "avocado", "banana").groupBy { it.first() }?</prompt>
+    <answer correct="true">{a=[apple, avocado], b=[banana]}</answer>
+    <answer correct="false">[[apple, avocado], [banana]]</answer>
+    <answer correct="false">{a=2, b=1}</answer>
+    <answer correct="false">{apple=a, avocado=a, banana=b}</answer>
+    <explanation lang="he">groupBy בונה Map: המפתח הוא תוצאת הלמבדה, והערך הוא רשימת כל האיברים שקיבלו את המפתח הזה.</explanation>
+  </question>
+  <question id="prog_kotlin_094" level="3">
+    <prompt lang="he">מה מחזיר listOf("a", "bb").associateWith { it.length }?</prompt>
+    <answer correct="false">{1=a, 2=bb}</answer>
+    <answer correct="false">[(a, 1), (bb, 2)]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="true">{a=1, bb=2}</answer>
+    <explanation lang="he">associateWith משתמשת באיברים כמפתחות ובתוצאת הלמבדה כערכים. associateBy עושה את ההפך.</explanation>
+  </question>
+  <question id="prog_kotlin_095" level="3">
+    <prompt lang="he">מה מחזיר listOf(1, 2, 3).fold(10) { acc, x -&gt; acc + x }?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">16</answer>
+    <answer correct="false">60</answer>
+    <explanation lang="he">fold מתחיל מהערך ההתחלתי 10 ומוסיף אליו כל איבר לפי הסדר: 10 + 1 + 2 + 3 = 16.</explanation>
+  </question>
+  <question id="prog_kotlin_096" level="3">
+    <prompt lang="he">מה עושה emptyList&lt;Int&gt;().reduce { a, b -&gt; a + b }?</prompt>
+    <answer correct="true">זורק חריגה</answer>
+    <answer correct="false">מחזיר 0</answer>
+    <answer correct="false">מחזיר null</answer>
+    <answer correct="false">מחזיר רשימה ריקה</answer>
+    <explanation lang="he">reduce מתחיל מהאיבר הראשון, ולכן ברשימה ריקה נזרקת UnsupportedOperationException. fold עם ערך התחלתי לא נכשל.</explanation>
+  </question>
+  <question id="prog_kotlin_097" level="3">
+    <prompt lang="he">מה מחזיר listOf(1, 2, 3, 4, 5).partition { it &gt; 2 }?</prompt>
+    <answer correct="false">([1, 2], [3, 4, 5])</answer>
+    <answer correct="false">[3, 4, 5]</answer>
+    <answer correct="false">{true=[3, 4, 5], false=[1, 2]}</answer>
+    <answer correct="true">([3, 4, 5], [1, 2])</answer>
+    <explanation lang="he">partition מחזירה Pair: ברשימה הראשונה האיברים שעומדים בתנאי, ובשנייה כל השאר.</explanation>
+  </question>
+  <question id="prog_kotlin_098" level="3">
+    <prompt lang="he">למה שרשרת ארוכה של map ו-filter יכולה להיות מהירה יותר אחרי asSequence()?</prompt>
+    <answer correct="true">עצלה, בלי רשימות ביניים</answer>
+    <answer correct="false">סדרות רצות בכמה threads</answer>
+    <answer correct="false">סדרות נשמרות כמערכים</answer>
+    <answer correct="false">סדרות שומרות כל תוצאה במטמון</answer>
+    <explanation lang="he">ברשימה כל שלב יוצר רשימה חדשה. ב-Sequence כל איבר עובר את כל השרשרת בתורו, ואפשר לעצור מוקדם, למשל ב-first().</explanation>
+  </question>
+  <question id="prog_kotlin_099" level="3">
+    <prompt lang="he">val s = listOf(1, 2).asSequence().map { print(it); it }, ותו לא. מה מודפס?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">כלום</answer>
+    <answer correct="false">[1, 2]</answer>
+    <explanation lang="he">פעולות ביניים על Sequence הן עצלות ולא רצות עד שמופעלת פעולה סופית כמו toList() או first().</explanation>
+  </question>
+  <question id="prog_kotlin_100" level="3">
+    <prompt lang="he">val m = mutableListOf(1); val r: List&lt;Int&gt; = m; m.add(2). מה r עכשיו?</prompt>
+    <answer correct="false">[1]</answer>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">[2]</answer>
+    <explanation lang="he">List היא תצוגה לקריאה בלבד ולא רשימה שאי אפשר לשנות. r ו-m מצביעים על אותו אובייקט.</explanation>
+  </question>
+  <question id="prog_kotlin_101" level="3">
+    <prompt lang="he">val list = mutableListOf(1). אפשר לקרוא אחר כך ל-list.add(2)?</prompt>
+    <answer correct="false">לא, val הופך את הרשימה כולה לקבועה</answer>
+    <answer correct="false">רק אם משנים ל-var</answer>
+    <answer correct="false">רק דרך list.plus(2)</answer>
+    <answer correct="true">כן, val רק מונע הצבה מחדש של list</answer>
+    <explanation lang="he">val נועל את ההפניה ולא את האובייקט. הרשימה עצמה נשארת MutableList ואפשר להוסיף לה.</explanation>
+  </question>
+  <question id="prog_kotlin_102" level="3">
+    <prompt lang="he">מה הטיפוס של ביטוי throw, שבזכותו val x = s ?: throw Exception() מתקמפל?</prompt>
+    <answer correct="true">Nothing</answer>
+    <answer correct="false">Unit</answer>
+    <answer correct="false">Any</answer>
+    <answer correct="false">Exception</answer>
+    <explanation lang="he">Nothing הוא תת-טיפוס של כל טיפוס ואין לו ערכים, ולכן throw מתאים בכל מקום, ו-x מקבל את טיפוס s בלי ?.</explanation>
+  </question>
+  <question id="prog_kotlin_103" level="3">
+    <prompt lang="he">בהודעת קומפיילר מופיע String! עבור ערך שמתודת Java מחזירה. מה פירוש String!?</prompt>
+    <answer correct="false">String שאינו nullable</answer>
+    <answer correct="true">טיפוס פלטפורמה: לא ידוע אם nullable</answer>
+    <answer correct="false">String? שהוא nullable</answer>
+    <answer correct="false">String שמוחזר ממתודת Java שהוצאה משימוש</answer>
+    <explanation lang="he">ב-Java אין מידע על null, ולכן Kotlin מוותרת על הבדיקות. הקוד שקורא מחליט אם להתייחס לערך כ-String או כ-String?.</explanation>
+  </question>
+  <question id="prog_kotlin_104" level="3">
+    <prompt lang="he">במחלקה C יש fun hi(), ויש גם הרחבה fun C.hi() עם אותה חתימה. איזו מהן C().hi() מפעילה?</prompt>
+    <answer correct="false">את פונקציית ההרחבה</answer>
+    <answer correct="false">שגיאת קומפילציה: דו-משמעות</answer>
+    <answer correct="true">את פונקציית החבר (member)</answer>
+    <answer correct="false">את זו שהוצהרה אחרונה</answer>
+    <explanation lang="he">כשיש התנגשות, פונקציית החבר תמיד גוברת, ולכן הרחבה כזו לעולם לא תיקרא בצורה הזו.</explanation>
+  </question>
+  <question id="prog_kotlin_105" level="3">
+    <prompt lang="he">מה פונקציה צריכה כדי שיהיה אפשר לקרוא לה בצורה a name b, כמו 1 to 2?</prompt>
+    <answer correct="false">את המשנה operator</answer>
+    <answer correct="true">infix, פרמטר אחד, חבר או הרחבה</answer>
+    <answer correct="false">שני פרמטרים, והצהרה ברמה העליונה</answer>
+    <answer correct="false">טיפוס החזרה Pair</answer>
+    <explanation lang="he">פונקציית infix מסומנת infix, והיא חבר או הרחבה עם פרמטר יחיד, למשל infix fun Int.pow(e: Int): Int.</explanation>
+  </question>
+  <question id="prog_kotlin_106" level="3">
+    <prompt lang="he">data class V(val x: Int). איזו הצהרה גורמת ל-V(1) + V(2) להתקמפל?</prompt>
+    <answer correct="false">fun add(o: V) = V(x + o.x)</answer>
+    <answer correct="false">override fun plus(o: V) = V(x + o.x)</answer>
+    <answer correct="false">infix fun +(o: V) = V(x + o.x)</answer>
+    <answer correct="true">operator fun plus(o: V) = V(x + o.x)</answer>
+    <explanation lang="he">העמסת אופרטורים נעשית בפונקציה עם operator ושם קבוע: + קורא ל-plus, - ל-minus ו-* ל-times.</explanation>
+  </question>
+  <question id="prog_kotlin_107" level="3">
+    <prompt lang="he">איזה dispatcher מיועד לעבודה חוסמת כמו קריאת קבצים או רשת?</prompt>
+    <answer correct="true">Dispatchers.IO</answer>
+    <answer correct="false">Dispatchers.Default</answer>
+    <answer correct="false">Dispatchers.Main</answer>
+    <answer correct="false">Dispatchers.Unconfined</answer>
+    <explanation lang="he">IO משתמש במאגר threads גדול שמתאים לפעולות שממתינות. Default מיועד לחישובים כבדים, ו-Main ל-UI.</explanation>
+  </question>
+  <question id="prog_kotlin_108" level="3">
+    <prompt lang="he">מה עושה class Logged(b: Repo) : Repo by b?</prompt>
+    <answer correct="true">מעביר את חברי Repo לביצוע ב-b</answer>
+    <answer correct="false">הופך את Logged לתת-מחלקה של b</answer>
+    <answer correct="false">מעתיק את b לאובייקט חדש</answer>
+    <answer correct="false">הופך את b למאפיין lazy</answer>
+    <explanation lang="he">הקומפיילר מייצר את כל מתודות הממשק Repo כך שיקראו ל-b. צריך לדרוס רק את מה שרוצים לשנות.</explanation>
+  </question>
+  <question id="prog_kotlin_109" level="3">
+    <prompt lang="he">ב-fun &lt;T : Comparable&lt;T&gt;&gt; maxOf(a: T, b: T), מה עושה החלק : Comparable&lt;T&gt;?</prompt>
+    <answer correct="false">ממיר את a ו-b ל-Comparable</answer>
+    <answer correct="false">הופך את T ל-nullable</answer>
+    <answer correct="true">מתיר רק טיפוסי T שאפשר להשוות</answer>
+    <answer correct="false">מתיר ל-T להיות כל טיפוס</answer>
+    <explanation lang="he">זה חסם עליון (upper bound): רק טיפוסים שמממשים Comparable&lt;T&gt; מתקבלים, ולכן אפשר לכתוב בפנים a &gt; b.</explanation>
+  </question>
+  <question id="prog_kotlin_110" level="3">
+    <prompt lang="he">בתוך קורוטינה, מה עושה val text = withContext(Dispatchers.IO) { readFile() }?</prompt>
+    <answer correct="false">מתחיל עבודת רקע ומחזיר Job</answer>
+    <answer correct="false">חוסם את ה-thread הראשי עד הסיום</answer>
+    <answer correct="false">מעביר את כל האפליקציה ל-IO</answer>
+    <answer correct="true">מריץ ב-IO ומחזיר את התוצאה</answer>
+    <explanation lang="he">withContext משהה את הקורוטינה, מריץ את הבלוק ב-dispatcher אחר, וממשיך עם התוצאה בהקשר המקורי.</explanation>
+  </question>
+  <question id="prog_kotlin_111" level="3">
+    <prompt lang="he">מה הערך של '7'.code?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="true">55</answer>
+    <answer correct="false">"7"</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">code מחזיר את קוד ה-Unicode של התו, ו-'7' הוא 55. כדי לקבל את הספרה 7 משתמשים ב-'7'.digitToInt().</explanation>
+  </question>
+  <question id="prog_kotlin_112" level="3">
+    <prompt lang="he">מה התוצאה של Int.MAX_VALUE + 1?</prompt>
+    <answer correct="false">ArithmeticException</answer>
+    <answer correct="false">2147483648 מטיפוס Long</answer>
+    <answer correct="false">Int.MAX_VALUE</answer>
+    <answer correct="true">Int.MIN_VALUE</answer>
+    <explanation lang="he">חשבון Int גולש בשקט ומתחיל מהצד השני, ולכן התוצאה היא Int.MIN_VALUE, כלומר מינוס 2147483648.</explanation>
+  </question>
+  <question id="prog_kotlin_113" level="3">
+    <prompt lang="he">מה מדפיס listOf(1, 2, 3).forEach { if (it == 2) return@forEach; print(it) }?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">123</answer>
+    <answer correct="true">13</answer>
+    <answer correct="false">כלום</answer>
+    <explanation lang="he">return@forEach יוצא רק מהלמבדה של האיבר הנוכחי, בדומה ל-continue, ולכן רק 2 מדולג.</explanation>
+  </question>
+  <question id="prog_kotlin_114" level="3">
+    <prompt lang="he">מאיפה אפשר לקרוא לפונקציית suspend?</prompt>
+    <answer correct="false">מכל פונקציה</answer>
+    <answer correct="false">רק מ-main()</answer>
+    <answer correct="true">מקורוטינה או מפונקציית suspend</answer>
+    <answer correct="false">רק מתוך קוד שרץ בתוך Thread חדש</answer>
+    <explanation lang="he">פונקציית suspend יכולה להשהות את מי שקרא לה, ולכן רק קורוטינה או פונקציית suspend אחרת יכולות לקרוא לה.</explanation>
+  </question>
+  <question id="prog_kotlin_115" level="3">
+    <prompt lang="he">איזה בונה קורוטינות מחזיר תוצאה שמקבלים אחר כך עם await()?</prompt>
+    <answer correct="false">launch</answer>
+    <answer correct="true">async</answer>
+    <answer correct="false">runBlocking</answer>
+    <answer correct="false">delay</answer>
+    <explanation lang="he">async מחזיר Deferred&lt;T&gt;, ו-await() ממתין לתוצאה. launch מחזיר Job בלי ערך.</explanation>
+  </question>
+  <question id="prog_kotlin_116" level="3">
+    <prompt lang="he">במה שונה delay(1000) בתוך קורוטינה מ-Thread.sleep(1000)?</prompt>
+    <answer correct="true">delay משהה בלי לחסום את ה-thread</answer>
+    <answer correct="false">גם delay חוסם את ה-thread, בדיוק כמו sleep</answer>
+    <answer correct="false">delay עובד רק ב-thread הראשי</answer>
+    <answer correct="false">אין הבדל</answer>
+    <explanation lang="he">delay משהה רק את הקורוטינה, וה-thread פנוי להריץ קורוטינות אחרות. sleep חוסם את ה-thread כולו.</explanation>
+  </question>
+  <question id="prog_kotlin_117" level="3">
+    <prompt lang="he">val r = when (x) { 1 -&gt; "one" }, כש-x הוא Int. למה הקוד לא מתקמפל?</prompt>
+    <answer correct="false">when לא יכול להחזיר מחרוזות</answer>
+    <answer correct="false">עבור Int צריך בדיקות is</answer>
+    <answer correct="false">ענפים צריכים סוגריים מסולסלים</answer>
+    <answer correct="true">ביטוי when חייב לכסות כל מקרה</answer>
+    <explanation lang="he">when שמשמש כביטוי חייב להחזיר ערך לכל קלט. אי אפשר למנות את כל ערכי Int, ולכן צריך else.</explanation>
+  </question>
+  <question id="prog_kotlin_118" level="3">
+    <prompt lang="he">data class P(val x: Int). מה הערכים של P(1) == P(1) ושל P(1) === P(1)?</prompt>
+    <answer correct="false">true ו-true</answer>
+    <answer correct="false">false ו-false</answer>
+    <answer correct="true">true ו-false</answer>
+    <answer correct="false">false ו-true</answer>
+    <explanation lang="he">== קורא ל-equals, שב-data class משווה את המאפיינים. === בודק זהות, ואלה שני אובייקטים נפרדים.</explanation>
+  </question>
+  <question id="prog_kotlin_119" level="3">
+    <prompt lang="he">מה שם הקובץ של סקריפט בנייה של Gradle שכתוב ב-Kotlin DSL?</prompt>
+    <answer correct="false">build.gradle</answer>
+    <answer correct="false">build.kt</answer>
+    <answer correct="true">build.gradle.kts</answer>
+    <answer correct="false">gradle.build.kotlin</answer>
+    <explanation lang="he">הסיומת .kts מסמנת סקריפט Kotlin. build.gradle בלי הסיומת הזו נכתב ב-Groovy.</explanation>
+  </question>
+  <question id="prog_kotlin_120" level="3">
+    <prompt lang="he">ב-Jetpack Compose, איזו אנוטציה מסמנת פונקציה שמתארת ממשק משתמש?</prompt>
+    <answer correct="false">@UiFunction</answer>
+    <answer correct="false">@View</answer>
+    <answer correct="true">@Composable</answer>
+    <answer correct="false">@Render</answer>
+    <explanation lang="he">פונקציות @Composable מתארות את ה-UI לפי הנתונים, ואפשר לקרוא להן רק מפונקציות @Composable אחרות.</explanation>
+  </question>
+  <question id="prog_kotlin_121" level="4">
+    <prompt lang="he">open class A; class B : A(). fun A.n() = "A"; fun B.n() = "B". val x: A = B(). מה מחזירה x.n()?</prompt>
+    <answer correct="false">"B"</answer>
+    <answer correct="false">"AB"</answer>
+    <answer correct="false">שגיאת קומפילציה: קריאה דו-משמעית</answer>
+    <answer correct="true">"A"</answer>
+    <explanation lang="he">פונקציות הרחבה נבחרות סטטית לפי הטיפוס המוצהר של x, שהוא A, ולא לפי האובייקט בזמן ריצה.</explanation>
+  </question>
+  <question id="prog_kotlin_122" level="4">
+    <prompt lang="he">data class P(val x: Int) { var tag = "" }. לשני אובייקטי P(1) יש tag "a" ו-"b". האם הם ==?</prompt>
+    <answer correct="false">לא, tag שונה</answer>
+    <answer correct="true">כן, tag לא נכלל ב-equals</answer>
+    <answer correct="false">רק אם tag הוא val</answer>
+    <answer correct="false">הקוד לא מתקמפל</answer>
+    <explanation lang="he">equals, hashCode ו-toString שנוצרים משתמשים רק במאפייני הבנאי הראשי. מאפיין בגוף המחלקה לא נספר.</explanation>
+  </question>
+  <question id="prog_kotlin_123" level="4">
+    <prompt lang="he">מה עושה המשנה inline לפונקציה מסדר גבוה וללמבדה שלה?</prompt>
+    <answer correct="false">מריץ את הלמבדה בתוך thread חדש ברקע</answer>
+    <answer correct="false">הופך את הפונקציה לפרטית</answer>
+    <answer correct="false">שומר את תוצאת הלמבדה במטמון</answer>
+    <answer correct="true">מעתיק את הגוף והלמבדה למקום הקריאה</answer>
+    <explanation lang="he">הקוד מוכנס במקום הקריאה, ולכן לא נוצר אובייקט ללמבדה. זה גם מאפשר return מתוך הלמבדה ו-reified.</explanation>
+  </question>
+  <question id="prog_kotlin_124" level="4">
+    <prompt lang="he">fun f() { listOf(1, 2, 3).forEach { if (it == 2) return; print(it) }; print("!") }. מה מדפיסה f()?</prompt>
+    <answer correct="false">13!</answer>
+    <answer correct="false">1!</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">123!</answer>
+    <explanation lang="he">forEach היא inline, ולכן return בלי תווית יוצא מ-f עצמה. אחרי 1 הפונקציה מסתיימת, ו-! לא מודפס.</explanation>
+  </question>
+  <question id="prog_kotlin_125" level="4">
+    <prompt lang="he">למה מסמנים פרמטר למבדה של פונקציית inline כ-noinline?</prompt>
+    <answer correct="false">כדי שירוץ מהר יותר</answer>
+    <answer correct="true">כדי לשמור אותו או להעביר אותו כאובייקט</answer>
+    <answer correct="false">כדי לאפשר לו להחזיר ערך</answer>
+    <answer correct="false">כדי שירוץ פעם אחת בלבד</answer>
+    <explanation lang="he">למבדה שהוכנסה inline אינה אובייקט. noinline משאירה אותה אובייקט רגיל, שאפשר לשמור במשתנה או להעביר לפונקציה אחרת.</explanation>
+  </question>
+  <question id="prog_kotlin_126" level="4">
+    <prompt lang="he">מה crossinline על פרמטר למבדה אוסר?</prompt>
+    <answer correct="false">לקרוא ללמבדה פעמיים</answer>
+    <answer correct="true">return לא-מקומי מתוך הלמבדה</answer>
+    <answer correct="false">ללכוד משתנים מקומיים</answer>
+    <answer correct="false">להעביר למבדה עם פרמטרים</answer>
+    <explanation lang="he">crossinline נדרש כשהלמבדה רצה בהקשר אחר, למשל בתוך Runnable. return משם לא יכול לצאת מהפונקציה החיצונית.</explanation>
+  </question>
+  <question id="prog_kotlin_127" level="4">
+    <prompt lang="he">inline fun &lt;reified T&gt; isA(x: Any) = x is T. למה צריך כאן reified?</prompt>
+    <answer correct="false">כדי לאפשר ל-T להיות nullable</answer>
+    <answer correct="false">כדי שפונקציית ה-inline תרוץ מהר עוד יותר</answer>
+    <answer correct="true">כדי לשמור את הטיפוס האמיתי של T בקריאה</answer>
+    <answer correct="false">כדי לאפשר ל-T להיות טיפוס פרימיטיבי</answer>
+    <explanation lang="he">בזמן ריצה טיפוסים גנריים נמחקים. reified, שמותר רק ב-inline, מכניס את הטיפוס האמיתי בכל מקום קריאה.</explanation>
+  </question>
+  <question id="prog_kotlin_128" level="4">
+    <prompt lang="he">למה if (x is List&lt;String&gt;) לא מתקמפל כש-x הוא Any?</prompt>
+    <answer correct="true">ארגומנטי טיפוס נמחקים בזמן ריצה</answer>
+    <answer correct="false">List לא תומך ב-is</answer>
+    <answer correct="false">String היא final</answer>
+    <answer correct="false">x חייב להיות nullable</answer>
+    <explanation lang="he">ב-JVM לא נשמר בזמן ריצה איזה טיפוס יש בתוך הרשימה. אפשר לבדוק x is List&lt;*&gt; ואז לבדוק את האיברים.</explanation>
+  </question>
+  <question id="prog_kotlin_129" level="4">
+    <prompt lang="he">למה אפשר להעביר List&lt;String&gt; במקום שבו מצפים ל-List&lt;Any&gt;?</prompt>
+    <answer correct="false">Kotlin ממירה רשימות בזמן ריצה</answer>
+    <answer correct="false">Any הוא מקרה מיוחד</answer>
+    <answer correct="false">אי אפשר, זו שגיאת קומפילציה</answer>
+    <answer correct="true">List מוצהר כ-List&lt;out E&gt;</answer>
+    <explanation lang="he">out הופך את List ל-covariant: היא רק מוציאה E ולא מקבלת אותו, ולכן רשימת String היא גם רשימת Any בטוחה.</explanation>
+  </question>
+  <question id="prog_kotlin_130" level="4">
+    <prompt lang="he">למה אי אפשר להציב MutableList&lt;String&gt; במשתנה מטיפוס MutableList&lt;Any&gt;?</prompt>
+    <answer correct="false">MutableList היא final</answer>
+    <answer correct="false">Any לא יכול להיות ארגומנט טיפוס</answer>
+    <answer correct="true">היא invariant, אחרת אפשר היה להוסיף Int</answer>
+    <answer correct="false">אוספים שניתנים לשינוי אף פעם אינם גנריים</answer>
+    <explanation lang="he">אילו זה היה מותר, אפשר היה להוסיף Int דרך המשתנה החדש לרשימה שאמורה להכיל רק String.</explanation>
+  </question>
+  <question id="prog_kotlin_131" level="4">
+    <prompt lang="he">interface Sink&lt;in T&gt; { fun put(x: T) }. איזו הצבה (משתנה = ערך) מתקמפלת?</prompt>
+    <answer correct="true">Sink&lt;String&gt; = Sink&lt;Any&gt;</answer>
+    <answer correct="false">Sink&lt;Any&gt; = Sink&lt;String&gt;</answer>
+    <answer correct="false">שתיהן</answer>
+    <answer correct="false">אף אחת מהן</answer>
+    <explanation lang="he">in הופך את Sink ל-contravariant: מה שמקבל כל Any יכול לשמש גם כמקבל של String, אבל לא להפך.</explanation>
+  </question>
+  <question id="prog_kotlin_132" level="4">
+    <prompt lang="he">למה class Box&lt;out T&gt;(var value: T) לא מתקמפל?</prompt>
+    <answer correct="false">out אסור במחלקות</answer>
+    <answer correct="true">ה-setter של var מקבל T כקלט</answer>
+    <answer correct="false">ל-T חסר חסם עליון</answer>
+    <answer correct="false">מחלקה לא יכולה לקבל var גנרי</answer>
+    <explanation lang="he">טיפוס out מותר רק בעמדות פלט. ל-var יש setter שמקבל T, ולכן val value: T היה מתקמפל.</explanation>
+  </question>
+  <question id="prog_kotlin_133" level="4">
+    <prompt lang="he">ל-list יש טיפוס MutableList&lt;*&gt;. מה אפשר לעשות איתו?</prompt>
+    <answer correct="true">לקרוא איברים כ-Any?, אבל לא להוסיף</answer>
+    <answer correct="false">להוסיף כל ערך</answer>
+    <answer correct="false">כלום, אי אפשר להשתמש בו</answer>
+    <answer correct="false">לקרוא איברים כ-Any שאינו null</answer>
+    <explanation lang="he">* פירושו טיפוס לא ידוע. קריאה כ-Any? בטוחה, אבל הוספה אסורה כי אין דרך לדעת איזה טיפוס מותר.</explanation>
+  </question>
+  <question id="prog_kotlin_134" level="4">
+    <prompt lang="he">class H { var text: String? = null }. למה if (h.text != null) h.text.length לא מתקמפל?</prompt>
+    <answer correct="false">ל-text חסר lateinit</answer>
+    <answer correct="false">אי אפשר להשוות ל-null עם !=</answer>
+    <answer correct="false">length הוא פרטי</answer>
+    <answer correct="true">text הוא var שעלול להשתנות בינתיים</answer>
+    <explanation lang="he">קוד אחר יכול לשנות מאפיין var בין הבדיקה לשימוש, ולכן אין smart cast. פתרון: h.text?.let { it.length }.</explanation>
+  </question>
+  <question id="prog_kotlin_135" level="4">
+    <prompt lang="he">קוראים מאפיין lateinit var לפני שהוצב בו ערך. מה קורה?</prompt>
+    <answer correct="false">מוחזר null</answer>
+    <answer correct="false">מוחזר ערך ברירת מחדל ריק</answer>
+    <answer correct="true">UninitializedPropertyAccessException</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">הקומפיילר לא יכול לדעת מתי יוצב ערך, ולכן הבדיקה נעשית בזמן ריצה. אפשר לבדוק מראש עם ::prop.isInitialized.</explanation>
+  </question>
+  <question id="prog_kotlin_136" level="4">
+    <prompt lang="he">מה מדפיס runBlocking { launch { delay(100); print("A") }; print("B") }?</prompt>
+    <answer correct="true">BA</answer>
+    <answer correct="false">AB</answer>
+    <answer correct="false">B</answer>
+    <answer correct="false">A</answer>
+    <explanation lang="he">launch מתחיל קורוטינה ולא מחכה לה, ולכן B מודפס קודם. runBlocking מחכה לילדים שלו, ו-A מודפס אחרי ההשהיה.</explanation>
+  </question>
+  <question id="prog_kotlin_137" level="4">
+    <prompt lang="he">class Cfg(m: Map&lt;String, Any?&gt;) { val port: Int by m }. מאיפה port מקבל את הערך שלו?</prompt>
+    <answer correct="false">משדה בשם port</answer>
+    <answer correct="false">מהערך הראשון ב-m</answer>
+    <answer correct="false">מ-m.size</answer>
+    <answer correct="true">מ-m["port"]</answer>
+    <explanation lang="he">Map יכולה לשמש delegate למאפיין, ושם המאפיין הוא המפתח. זה נוח לקריאת JSON או הגדרות.</explanation>
+  </question>
+  <question id="prog_kotlin_138" level="4">
+    <prompt lang="he">var v by Delegates.observable(0) { _, old, new -&gt; print("$old-&gt;$new ") }. מה מדפיסים v = 1 ו-v = 5?</prompt>
+    <answer correct="false">0-&gt;5</answer>
+    <answer correct="true">0-&gt;1 1-&gt;5</answer>
+    <answer correct="false">1-&gt;5</answer>
+    <answer correct="false">כלום עד ש-v נקרא</answer>
+    <explanation lang="he">ה-callback של observable רץ אחרי כל הצבה ומקבל את הערך הישן ואת החדש: קודם 0-&gt;1 ואז 1-&gt;5.</explanation>
+  </question>
+  <question id="prog_kotlin_139" level="4">
+    <prompt lang="he">object O { init { print("init ") } }. מתי בלוק ה-init שלו רץ?</prompt>
+    <answer correct="false">כשהתוכנית מתחילה</answer>
+    <answer correct="false">בזמן קומפילציה</answer>
+    <answer correct="false">בכל שימוש ב-O</answer>
+    <answer correct="true">בפעם הראשונה שניגשים ל-O</answer>
+    <explanation lang="he">הצהרת object מאותחלת בעצלות ובאופן בטוח ל-threads, בגישה הראשונה, ופעם אחת בלבד.</explanation>
+  </question>
+  <question id="prog_kotlin_140" level="4">
+    <prompt lang="he">מה @JvmStatic על פונקציה ב-companion object נותן לקוד Java?</prompt>
+    <answer correct="false">עותק פרטי של הפונקציה</answer>
+    <answer correct="true">מתודה static אמיתית במחלקה</answer>
+    <answer correct="false">פונקציה בלי פרמטרים</answer>
+    <answer correct="false">קריאה מהירה יותר מ-Kotlin</answer>
+    <explanation lang="he">Java יכולה לקרוא ל-Svc.make() ישירות. בלי האנוטציה היא צריכה לכתוב Svc.Companion.make().</explanation>
+  </question>
+  <question id="prog_kotlin_141" level="4">
+    <prompt lang="he">@JvmOverloads fun f(a: Int = 1, b: Int = 2, c: Int = 3). כמה גרסאות של f רואה Java?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="he">נוצרות f(), f(a), f(a, b) ו-f(a, b, c): בכל פעם מושמט עוד פרמטר מהסוף, ולא כל הצירופים.</explanation>
+  </question>
+  <question id="prog_kotlin_142" level="4">
+    <prompt lang="he">בקובץ utils.kt יש פונקציה ברמה העליונה topLevel(). איך Java קוראת לה כברירת מחדל?</prompt>
+    <answer correct="false">utils.topLevel()</answer>
+    <answer correct="false">Utils.topLevel()</answer>
+    <answer correct="true">UtilsKt.topLevel()</answer>
+    <answer correct="false">Kotlin.topLevel()</answer>
+    <explanation lang="he">פונקציות ברמה העליונה נכנסות למחלקה בשם הקובץ עם הסיומת Kt, כמתודות static. אפשר לשנות את השם עם @file:JvmName.</explanation>
+  </question>
+  <question id="prog_kotlin_143" level="4">
+    <prompt lang="he">במחלקת Kotlin יש var isActive: Boolean. אילו מתודות רואה Java?</prompt>
+    <answer correct="false">getIsActive() ו-setIsActive()</answer>
+    <answer correct="true">isActive() ו-setActive()</answer>
+    <answer correct="false">רק isActive()</answer>
+    <answer correct="false">getActive() ו-setActive()</answer>
+    <explanation lang="he">במאפיין ששמו מתחיל ב-is, ה-getter שומר על השם וה-setter מחליף את is ב-set. למאפיין name יהיו getName ו-setName.</explanation>
+  </question>
+  <question id="prog_kotlin_144" level="4">
+    <prompt lang="he">למה להוסיף @Throws(IOException::class) לפונקציית Kotlin שנקראת מ-Java?</prompt>
+    <answer correct="false">Kotlin מחייבת זאת עבור IOException</answer>
+    <answer correct="false">היא תופסת את החריגה אוטומטית</answer>
+    <answer correct="false">היא הופכת את החריגה ל-Result</answer>
+    <answer correct="true">כדי שקוד Java יוכל לתפוס אותה כ-checked</answer>
+    <explanation lang="he">האנוטציה מוסיפה throws IOException לחתימה ב-bytecode. בלעדיה javac לא מרשה לתפוס IOException שלא הוצהרה.</explanation>
+  </question>
+  <question id="prog_kotlin_145" level="4">
+    <prompt lang="he">מה קורה ב-println(1 == "1")?</prompt>
+    <answer correct="false">מודפס false</answer>
+    <answer correct="true">שגיאת קומפילציה</answer>
+    <answer correct="false">מודפס true</answer>
+    <answer correct="false">ClassCastException</answer>
+    <explanation lang="he">הקומפיילר דוחה == בין טיפוסים שאין ביניהם קשר, כמו Int ו-String, כי התוצאה תמיד הייתה false.</explanation>
+  </question>
+  <question id="prog_kotlin_146" level="4">
+    <prompt lang="he">val b: Byte = 1; val c: Byte = b + b. מה יקרה?</prompt>
+    <answer correct="true">שגיאת קומפילציה: b + b הוא Int</answer>
+    <answer correct="false">c יהיה 2</answer>
+    <answer correct="false">חריגת גלישה</answer>
+    <answer correct="false">c יהיה 11</answer>
+    <explanation lang="he">חיבור של Byte או Short מחזיר Int, ו-Kotlin לא מצמצמת אוטומטית. צריך לכתוב (b + b).toByte().</explanation>
+  </question>
+  <question id="prog_kotlin_147" level="4">
+    <prompt lang="he">מה מחזיר arrayOf(1, 2) == arrayOf(1, 2)?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">תלוי ב-JVM</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="he">מערכים לא דורסים את equals, ולכן == משווה הפניות. כדי להשוות תוכן משתמשים ב-contentEquals.</explanation>
+  </question>
+  <question id="prog_kotlin_148" level="4">
+    <prompt lang="he">init של A מדפיס describe(). ב-B : A() יש val s = "B", override fun describe() = "s=$s". B() מדפיס?</prompt>
+    <answer correct="false">s=B</answer>
+    <answer correct="true">s=null</answer>
+    <answer correct="false">s=</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">הבנאי של A רץ לפני שהשדות של B מאותחלים, ולכן describe() של B רואה את s כ-null. לא כדאי לקרוא לפונקציות open מבנאי.</explanation>
+  </question>
+  <question id="prog_kotlin_149" level="4">
+    <prompt lang="he">class C : I, J, ובשני הממשקים יש מימוש ברירת מחדל ל-fun f(). מה C חייבת לעשות?</prompt>
+    <answer correct="true">לדרוס את f(), למשל עם super&lt;I&gt;.f()</answer>
+    <answer correct="false">כלום, I מופיע ראשון</answer>
+    <answer correct="false">כלום, זה לעולם לא יתקמפל</answer>
+    <answer correct="false">לשנות שם של אחד הממשקים</answer>
+    <explanation lang="he">שני מימושים שעוברים בירושה מתנגשים, ולכן C חייבת לדרוס. super&lt;I&gt;.f() ו-super&lt;J&gt;.f() בוחרים את המימוש הרצוי.</explanation>
+  </question>
+  <question id="prog_kotlin_150" level="4">
+    <prompt lang="he">abstract class Shape { abstract fun area(): Double }. האם צריך open על Shape או על area כדי לרשת?</prompt>
+    <answer correct="false">כן, על שניהם</answer>
+    <answer correct="false">רק על Shape</answer>
+    <answer correct="true">לא, abstract כבר כולל open</answer>
+    <answer correct="false">רק על area</answer>
+    <explanation lang="he">מחלקה ומתודה abstract פתוחות לירושה מעצמן. תת-מחלקה כותבת override fun area(), ואי אפשר ליצור מופע של Shape.</explanation>
+  </question>
+  <question id="prog_kotlin_151" level="4">
+    <prompt lang="he">מי יכול לראות חבר protected במחלקת Kotlin?</prompt>
+    <answer correct="false">כל הקוד באותה package</answer>
+    <answer correct="true">המחלקה והמחלקות שיורשות ממנה</answer>
+    <answer correct="false">כל המודול</answer>
+    <answer correct="false">רק המחלקה עצמה</answer>
+    <explanation lang="he">בניגוד ל-Java, protected ב-Kotlin לא נותן גישה לכל ה-package, אלא רק למחלקה ולתת-המחלקות שלה.</explanation>
+  </question>
+  <question id="prog_kotlin_152" level="4">
+    <prompt lang="he">בתוך coroutineScope { } קורוטינת ילד אחת זורקת חריגה. מה קורה לשאר הילדים?</prompt>
+    <answer correct="false">הם ממשיכים לרוץ</answer>
+    <answer correct="false">הם מתחילים מחדש</answer>
+    <answer correct="false">הם מסתיימים ואז החריגה נרשמת ביומן</answer>
+    <answer correct="true">הם מבוטלים, והחריגה עולה למעלה</answer>
+    <explanation lang="he">זה עיקרון ה-structured concurrency: כישלון של ילד מבטל את ה-scope ואת האחים. ב-supervisorScope האחים ממשיכים.</explanation>
+  </question>
+  <question id="prog_kotlin_153" level="4">
+    <prompt lang="he">קוראים ל-job.cancel() על קורוטינה שמריצה לולאה עמוסה בלי קריאות suspend. מה קורה?</prompt>
+    <answer correct="true">הלולאה ממשיכה עד שהיא מסתיימת</answer>
+    <answer correct="false">הלולאה נעצרת מיד</answer>
+    <answer correct="false">ה-thread נהרג</answer>
+    <answer correct="false">נזרקת חריגה בתוך הלולאה</answer>
+    <explanation lang="he">ביטול הוא שיתופי, והקוד צריך לבדוק אותו. בלולאה כזו בודקים isActive או קוראים ל-ensureActive() או ל-yield().</explanation>
+  </question>
+  <question id="prog_kotlin_154" level="4">
+    <prompt lang="he">מה מחזיר withTimeoutOrNull(50) { delay(100); 1 }?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">TimeoutCancellationException</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="he">הבלוק לא מסתיים תוך 50 מילישניות, ולכן הוא מבוטל ומוחזר null. withTimeout רגיל היה זורק חריגה.</explanation>
+  </question>
+  <question id="prog_kotlin_155" level="4">
+    <prompt lang="he">val f = flow { print("s"); emit(1) }. אוספים את f פעמיים. מה מודפס?</prompt>
+    <answer correct="false">s</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="true">ss</answer>
+    <answer correct="false">s ואז שגיאה</answer>
+    <explanation lang="he">Flow הוא קר: הקוד בתוך flow { } רץ מחדש בכל collect, ולא רץ בכלל לפני שמישהו אוסף.</explanation>
+  </question>
+  <question id="prog_kotlin_156" level="4">
+    <prompt lang="he">ב-flow.map { ... }.flowOn(Dispatchers.IO).collect { ... }, מה flowOn משנה?</prompt>
+    <answer correct="true">את ההקשר של השלבים שלפניו</answer>
+    <answer correct="false">את ההקשר של collect</answer>
+    <answer correct="false">את ה-dispatcher של כל האפליקציה</answer>
+    <answer correct="false">כלום, אלא אם ה-Flow חם</answer>
+    <explanation lang="he">flowOn משפיע רק על ה-upstream, השלבים שלפניו. collect ממשיך לרוץ בהקשר של הקורוטינה שאוספת.</explanation>
+  </question>
+  <question id="prog_kotlin_157" level="4">
+    <prompt lang="he">ב-Compose, state צריך לשרוד סיבוב מסך. במה להחליף את remember?</prompt>
+    <answer correct="false">remember עם מפתח</answer>
+    <answer correct="true">rememberSaveable</answer>
+    <answer correct="false">mutableStateOf לבד</answer>
+    <answer correct="false">derivedStateOf</answer>
+    <explanation lang="he">remember שומר ערך בין recompositions, אבל הוא אובד כשה-Activity נוצרת מחדש. rememberSaveable שומר אותו ב-saved state.</explanation>
+  </question>
+  <question id="prog_kotlin_158" level="4">
+    <prompt lang="he">ב-Compose, מה קורה ל-LaunchedEffect(userId) { load(userId) } כש-userId משתנה?</prompt>
+    <answer correct="true">הריצה הקודמת מבוטלת והבלוק מתחיל מחדש</answer>
+    <answer correct="false">כלום, הוא רץ רק פעם אחת</answer>
+    <answer correct="false">שתי הריצות ממשיכות לרוץ יחד, זו לצד זו</answer>
+    <answer correct="false">האפליקציה קורסת</answer>
+    <explanation lang="he">LaunchedEffect מריץ קורוטינה כשהוא נכנס ל-composition. שינוי במפתח מבטל אותה ומתחיל חדשה עם הערך החדש.</explanation>
+  </question>
+  <question id="prog_kotlin_159" level="4">
+    <prompt lang="he">ב-Kotlin Multiplatform, איזה זוג מילות מפתח מקשר בין הצהרה משותפת לקוד של כל פלטפורמה?</prompt>
+    <answer correct="true">expect / actual</answer>
+    <answer correct="false">abstract / override</answer>
+    <answer correct="false">extern / impl</answer>
+    <answer correct="false">header / source</answer>
+    <explanation lang="he">ב-commonMain כותבים expect fun now(): Long, ובכל source set של פלטפורמה כותבים actual fun now() משלה.</explanation>
+  </question>
+  <question id="prog_kotlin_160" level="4">
+    <prompt lang="he">ב-build.gradle.kts, איזו שורה מוסיפה תלות בספרייה בצורה נכונה?</prompt>
+    <answer correct="false">implementation 'g:a:1.0'</answer>
+    <answer correct="false">compile "g:a:1.0"</answer>
+    <answer correct="false">dependency(g:a:1.0)</answer>
+    <answer correct="true">implementation("g:a:1.0")</answer>
+    <explanation lang="he">ב-Kotlin DSL זו קריאה רגילה לפונקציה, עם סוגריים ומרכאות כפולות. גרשיים בודדים הם תחביר של Groovy.</explanation>
+  </question>
+  <question id="prog_kotlin_161" level="5">
+    <prompt lang="he">Derived(b) : Base by b דורסת את msg, ו-show() של b מדפיסה msg. איזה msg מדפיסה Derived(b).show()?</prompt>
+    <answer correct="false">ה-msg של Derived</answer>
+    <answer correct="true">ה-msg של b עצמו</answer>
+    <answer correct="false">את שניהם, אחד אחרי השני</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">show() מועברת ל-b, ו-b מכיר רק את החברים שלו. הדריסה ב-Derived לא משפיעה על קוד שרץ בתוך b.</explanation>
+  </question>
+  <question id="prog_kotlin_162" level="5">
+    <prompt lang="he">data class Pt(var x: Int). מכניסים p = Pt(1) ל-HashSet, ואז p.x = 2. מה מחזיר set.contains(p)?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">ConcurrentModificationException</answer>
+    <answer correct="false">שגיאת קומפילציה: var ב-data class</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="he">ה-hashCode תלוי ב-x, ולכן אחרי השינוי הקבוצה מחפשת לפי hash אחר ולא מוצאת את p. אין לשנות מפתחות בתוך HashSet.</explanation>
+  </question>
+  <question id="prog_kotlin_163" level="5">
+    <prompt lang="he">data class D(val a: IntArray). מה מחזיר D(intArrayOf(1)) == D(intArrayOf(1))?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">נזרקת חריגה</answer>
+    <explanation lang="he">ה-equals שנוצר משווה כל מאפיין עם equals, ובמערכים זו השוואת הפניות. לכן כדאי לדרוס את equals או להשתמש ב-List.</explanation>
+  </question>
+  <question id="prog_kotlin_164" level="5">
+    <prompt lang="he">val n = Double.NaN. מה הערכים של n == n ושל listOf(n).contains(n)?</prompt>
+    <answer correct="true">false ו-true</answer>
+    <answer correct="false">true ו-true</answer>
+    <answer correct="false">false ו-false</answer>
+    <answer correct="false">true ו-false</answer>
+    <explanation lang="he">כשהטיפוס הסטטי הוא Double, == פועל לפי IEEE 754 ו-NaN שונה מעצמו. contains משתמש ב-equals, ושם NaN שווה ל-NaN.</explanation>
+  </question>
+  <question id="prog_kotlin_165" level="5">
+    <prompt lang="he">val p: String = System.getProperty("missing"), ומתודת ה-Java מחזירה null. מה קורה?</prompt>
+    <answer correct="false">p מכיל null עד שמשתמשים בו</answer>
+    <answer correct="true">NullPointerException כבר בשורה הזו</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="false">p מקבל מחרוזת ריקה</answer>
+    <explanation lang="he">הצבה של ערך מטיפוס פלטפורמה בטיפוס לא-nullable מוסיפה בדיקת null, ולכן הכישלון מגיע מיד ולא בהמשך.</explanation>
+  </question>
+  <question id="prog_kotlin_166" level="5">
+    <prompt lang="he">קוד Java קורא לפונקציית Kotlin בשם strict(s: String) ומעביר null. מה קורה?</prompt>
+    <answer correct="true">NPE בכניסה לפונקציה, עם שם הפרמטר s</answer>
+    <answer correct="false">s.length מחזיר 0</answer>
+    <answer correct="false">s הופך למחרוזת "null"</answer>
+    <answer correct="false">הקומפיילר של Java דוחה את הקריאה</answer>
+    <explanation lang="he">Kotlin מוסיפה בתחילת פונקציות ציבוריות בדיקה לפרמטרים לא-nullable: Parameter specified as non-null is null.</explanation>
+  </question>
+  <question id="prog_kotlin_167" level="5">
+    <prompt lang="he">ב-JVM, מה הקומפיילר מוסיף לחתימה של פונקציית suspend?</prompt>
+    <answer correct="false">פרמטר Thread</answer>
+    <answer correct="false">משנה synchronized</answer>
+    <answer correct="true">פרמטר Continuation</answer>
+    <answer correct="false">טיפוס החזרה Future</answer>
+    <explanation lang="he">פונקציית suspend מתורגמת בסגנון continuation-passing: היא מקבלת Continuation ומחזירה Object, כדי שאפשר יהיה להשהות ולהמשיך.</explanation>
+  </question>
+  <question id="prog_kotlin_168" level="5">
+    <prompt lang="he">קורוטינה עוטפת delay() ב-try { } catch (e: Exception) { } ומבוטלת. מה הסיכון?</prompt>
+    <answer correct="true">היא בולעת את הביטול וממשיכה לרוץ</answer>
+    <answer correct="false">רק delay() מדולג, ושום דבר אחר לא קורה</answer>
+    <answer correct="false">בלוק ה-catch לעולם לא רץ</answer>
+    <answer correct="false">האפליקציה קורסת מיד</answer>
+    <explanation lang="he">ביטול מגיע כ-CancellationException, שהיא Exception. מי שתופס אותה צריך לזרוק אותה שוב, אחרת הקוד שאחריה ממשיך לרוץ.</explanation>
+  </question>
+  <question id="prog_kotlin_169" level="5">
+    <prompt lang="he">בלוק finally של קורוטינה שבוטלה קורא ל-delay(10) לפני ניקוי. מה קורה?</prompt>
+    <answer correct="false">ה-delay רץ כרגיל</answer>
+    <answer correct="false">האפליקציה נתקעת</answer>
+    <answer correct="false">הקורוטינה מתחילה מחדש</answer>
+    <answer correct="true">delay זורק; צריך NonCancellable</answer>
+    <explanation lang="he">בקורוטינה מבוטלת כל קריאת suspend זורקת מיד CancellationException. withContext(NonCancellable) { } מאפשר ניקוי שמשהה.</explanation>
+  </question>
+  <question id="prog_kotlin_170" level="5">
+    <prompt lang="he">coroutineScope { async { throw IllegalStateException() }; delay(100) }, בלי await(). מה התוצאה?</prompt>
+    <answer correct="false">החריגה הולכת לאיבוד</answer>
+    <answer correct="false">ההמתנה ל-await נמשכת לנצח</answer>
+    <answer correct="true">coroutineScope זורק IllegalStateException</answer>
+    <answer correct="false">נרשמת רק אזהרה ביומן</answer>
+    <explanation lang="he">כישלון של async מבטל גם את ההורה שלו, בלי קשר ל-await. החריגה עולה מ-coroutineScope ואפשר לתפוס אותה סביבו.</explanation>
+  </question>
+  <question id="prog_kotlin_171" level="5">
+    <prompt lang="he">CoroutineExceptionHandler מוגדר על launch של ילד בתוך coroutineScope { }. האם קריסה בילד מטופלת בו?</prompt>
+    <answer correct="false">כן, ה-handler תמיד רץ</answer>
+    <answer correct="false">רק אם הילד הוא async</answer>
+    <answer correct="false">רק ב-Dispatchers.IO</answer>
+    <answer correct="true">לא, החריגה עוברת להורה</answer>
+    <explanation lang="he">ילד מעביר את החריגה שלו להורה, ולכן handler בהקשר שלו לא נקרא. handler פועל בקורוטינות שורש שהתחילו עם launch.</explanation>
+  </question>
+  <question id="prog_kotlin_172" level="5">
+    <prompt lang="he">scope.launch(SupervisorJob()) { ... }, ובהמשך scope.cancel(). מה קורה לקורוטינה הזו?</prompt>
+    <answer correct="false">היא מבוטלת יחד עם ה-scope</answer>
+    <answer correct="false">היא מבוטלת רק אם נכשלה</answer>
+    <answer correct="true">ממשיכה לרוץ: היא לא ילד של ה-scope</answer>
+    <answer correct="false">היא מבטלת את שאר הילדים של ה-scope</answer>
+    <explanation lang="he">Job שמועבר לבונה הופך להורה של הקורוטינה החדשה, וכך הקשר ל-Job של ה-scope נשבר. זו טעות נפוצה.</explanation>
+  </question>
+  <question id="prog_kotlin_173" level="5">
+    <prompt lang="he">כברירת מחדל, בכמה threads יכול Dispatchers.IO להשתמש למשימות חוסמות?</prompt>
+    <answer correct="true">הגדול מבין 64 ומספר הליבות</answer>
+    <answer correct="false">בדיוק אחד</answer>
+    <answer correct="false">מספר ליבות המעבד</answer>
+    <answer correct="false">ללא הגבלה</answer>
+    <explanation lang="he">התיעוד של kotlinx.coroutines קובע מגבלה של 64 threads או מספר הליבות, הגדול מביניהם. Default מוגבל למספר הליבות.</explanation>
+  </question>
+  <question id="prog_kotlin_174" level="5">
+    <prompt lang="he">מה מדפיס runBlocking { launch { print(1) }; print(2); yield(); print(3) }?</prompt>
+    <answer correct="false">123</answer>
+    <answer correct="false">231</answer>
+    <answer correct="false">132</answer>
+    <answer correct="true">213</answer>
+    <explanation lang="he">runBlocking רץ על thread אחד. launch רק מתזמן, ולכן 2 ראשון. yield() מוותר על התור, 1 רץ, ואז 3.</explanation>
+  </question>
+  <question id="prog_kotlin_175" level="5">
+    <prompt lang="he">בתוך flow { } הקוד קורא ל-withContext(Dispatchers.IO) { emit(1) }. מה קורה באיסוף?</prompt>
+    <answer correct="false">זה עובד, ו-1 נפלט ב-IO</answer>
+    <answer correct="true">IllegalStateException: הפרת invariant</answer>
+    <answer correct="false">שום ערך לא נפלט</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <explanation lang="he">Flow חייב לפלוט ערכים באותו הקשר שבו אוספים אותו. כדי להריץ את ה-upstream ב-IO משתמשים ב-flowOn.</explanation>
+  </question>
+  <question id="prog_kotlin_176" level="5">
+    <prompt lang="he">flow { emit(1) }.catch { log(it) }.collect { throw IllegalStateException() }. האם catch תופס אותה?</prompt>
+    <answer correct="false">כן, catch תופס כל שגיאה בכל מקום ב-flow</answer>
+    <answer correct="true">לא, catch תופס רק שגיאות upstream</answer>
+    <answer correct="false">כן, אבל רק פעם אחת</answer>
+    <answer correct="false">הקוד לא מתקמפל</answer>
+    <explanation lang="he">האופרטור catch רואה רק חריגות מהשלבים שלפניו. חריגה בתוך collect יוצאת החוצה, ו-try סביב collect יכול לתפוס אותה.</explanation>
+  </question>
+  <question id="prog_kotlin_177" level="5">
+    <prompt lang="he">מה collectLatest עושה כשמגיע ערך חדש בזמן שהבלוק שלה עדיין רץ?</prompt>
+    <answer correct="false">מכניסה את הערך החדש לתור</answer>
+    <answer correct="false">זורקת את הערך החדש</answer>
+    <answer correct="true">מבטלת את הבלוק הרץ ומתחילה מחדש</answer>
+    <answer correct="false">מריצה את שני הבלוקים במקביל</answer>
+    <explanation lang="he">collectLatest מתאימה כשרק הערך העדכני חשוב, למשל חיפוש תוך כדי הקלדה: עבודה על ערך ישן מבוטלת.</explanation>
+  </question>
+  <question id="prog_kotlin_178" level="5">
+    <prompt lang="he">ל-MutableStateFlow(0) מחובר collector. מציבים value = 0, אחר כך value = 1 ושוב value = 1. מה נאסף?</prompt>
+    <answer correct="true">[0, 1]</answer>
+    <answer correct="false">[0, 0, 1, 1]</answer>
+    <answer correct="false">[0, 1, 1]</answer>
+    <answer correct="false">[1]</answer>
+    <explanation lang="he">StateFlow מתחיל מהערך הנוכחי ומדלג על הצבה של ערך ששווה לקודם, ולכן נאספים רק 0 ו-1.</explanation>
+  </question>
+  <question id="prog_kotlin_179" level="5">
+    <prompt lang="he">val ch = Channel&lt;Int&gt;() בלי קיבולת. מתי ch.send(1) חוזר?</prompt>
+    <answer correct="false">מיד, הערכים נשמרים בחוצץ</answer>
+    <answer correct="false">אף פעם, צריך קודם close()</answer>
+    <answer correct="true">כשקורוטינה אחרת מקבלת את הערך</answer>
+    <answer correct="false">אחרי פסק זמן של שנייה</answer>
+    <explanation lang="he">ערוץ ברירת מחדל הוא rendezvous בלי חוצץ: send מושהה עד ש-receive לוקח את הערך.</explanation>
+  </question>
+  <question id="prog_kotlin_180" level="5">
+    <prompt lang="he">פונקציית inline ציבורית קוראת לפונקציית עזר internal, והקוד לא מתקמפל. מה מתקן זאת?</prompt>
+    <answer correct="false">להפוך את פונקציית העזר ל-private</answer>
+    <answer correct="false">לסמן גם את פונקציית העזר inline</answer>
+    <answer correct="false">להוסיף noinline לקריאה</answer>
+    <answer correct="true">לסמן את פונקציית העזר @PublishedApi</answer>
+    <explanation lang="he">הגוף של inline ציבורית מועתק לקוד של מודולים אחרים, ולכן מותר לו להשתמש רק ב-API ציבורי. @PublishedApi internal מותר.</explanation>
+  </question>
+  <question id="prog_kotlin_181" level="5">
+    <prompt lang="he">למה val names: List&lt;String&gt; = emptyList&lt;Nothing&gt;() מתקמפל?</prompt>
+    <answer correct="false">Nothing מומר ל-String בזמן ריצה</answer>
+    <answer correct="false">emptyList מתעלמת לגמרי מארגומנט הטיפוס שלה</answer>
+    <answer correct="false">זה לא מתקמפל</answer>
+    <answer correct="true">List היא covariant ו-Nothing תת-טיפוס</answer>
+    <explanation lang="he">Nothing הוא תת-טיפוס של כל טיפוס, ו-List&lt;out E&gt; היא covariant, ולכן List&lt;Nothing&gt; היא תת-טיפוס של List&lt;String&gt;.</explanation>
+  </question>
+  <question id="prog_kotlin_182" level="5">
+    <prompt lang="he">ב-List&lt;out E&gt; יש בכל זאת contains(element: E). מה מאפשר זאת?</prompt>
+    <answer correct="true">@UnsafeVariance על הפרמטר</answer>
+    <answer correct="false">contains היא פונקציית הרחבה</answer>
+    <answer correct="false">E הוא reified</answer>
+    <answer correct="false">contains מוצהרת inline</answer>
+    <explanation lang="he">E בעמדת קלט סותר את out, אבל contains רק משווה ולא שומר. @UnsafeVariance משתיק את בדיקת ה-variance במקום הזה.</explanation>
+  </question>
+  <question id="prog_kotlin_183" level="5">
+    <prompt lang="he">איזה ערך פונקציה אפשר להציב ב-val f: (String) -&gt; Any?</prompt>
+    <answer correct="false">(Int) -&gt; Any</answer>
+    <answer correct="true">(Any) -&gt; String</answer>
+    <answer correct="false">(String, String) -&gt; Any</answer>
+    <answer correct="false">() -&gt; String</answer>
+    <explanation lang="he">טיפוסי פונקציה הם contravariant בפרמטרים ו-covariant בהחזרה: מה שמקבל Any מקבל גם String, ו-String הוא Any.</explanation>
+  </question>
+  <question id="prog_kotlin_184" level="5">
+    <prompt lang="he">@JvmInline value class Id(val raw: Int). מתי Id נארז לאובייקט בזמן ריצה?</prompt>
+    <answer correct="false">אף פעם</answer>
+    <answer correct="true">כשמשתמשים בו כטיפוס nullable או גנרי</answer>
+    <answer correct="false">בכל פעם שהוא נוצר</answer>
+    <answer correct="false">רק כשמדפיסים אותו</answer>
+    <explanation lang="he">בדרך כלל Id מיוצג כ-int פשוט. כ-Id?, בתוך List&lt;Id&gt; או כשמעבירים אותו כ-Any, נוצר אובייקט עוטף.</explanation>
+  </question>
+  <question id="prog_kotlin_185" level="5">
+    <prompt lang="he">למה fun send(e: Email), כש-Email הוא value class, מתקמפלת לשם כמו send-_GMNm7k?</prompt>
+    <answer correct="false">זה שלב הסוואה אקראי</answer>
+    <answer correct="true">ה-mangling מונע התנגשות עם send(String)</answer>
+    <answer correct="false">זה מסמן שהפונקציה הוצאה משימוש</answer>
+    <answer correct="false">זו פונקציית suspend</answer>
+    <explanation lang="he">ב-bytecode הפרמטר הוא String, ובלי שם מעורבל הייתה התנגשות עם send(String). השם גם מונע קריאה בטעות מ-Java.</explanation>
+  </question>
+  <question id="prog_kotlin_186" level="5">
+    <prompt lang="he">fun List&lt;String&gt;.total() ו-fun List&lt;Int&gt;.total() באותו קובץ לא מתקמפלות. למה?</prompt>
+    <answer correct="false">אי אפשר להעמיס פונקציות הרחבה</answer>
+    <answer correct="false">Int ו-String לא תואמים</answer>
+    <answer correct="false">total היא מילה שמורה</answer>
+    <answer correct="true">שתיהן הופכות ל-total(List) ב-JVM</answer>
+    <explanation lang="he">אחרי מחיקת הטיפוסים יש לשתיהן אותה חתימה ב-JVM. @JvmName("totalInts") על אחת מהן נותן לה שם אחר ב-bytecode.</explanation>
+  </question>
+  <question id="prog_kotlin_187" level="5">
+    <prompt lang="he">ב-companion object של Svc יש const val K = 3 ו-val V = 4. איך Java קוראת כל אחד מהם?</prompt>
+    <answer correct="true">Svc.K ו-Svc.Companion.getV()</answer>
+    <answer correct="false">Svc.getK() ו-Svc.getV()</answer>
+    <answer correct="false">Svc.K ו-Svc.V</answer>
+    <answer correct="false">Svc.Companion.K ו-Svc.V</answer>
+    <explanation lang="he">const הופך לשדה static final שהקומפיילר מטמיע בקוד. val רגיל נשאר מאחורי getter של Companion, אלא אם מוסיפים @JvmField.</explanation>
+  </question>
+  <question id="prog_kotlin_188" level="5">
+    <prompt lang="he">data class W(val list: MutableList&lt;Int&gt;). b = a.copy(); b.list.add(2). מה קורה ל-a.list?</prompt>
+    <answer correct="false">היא לא משתנה: copy היא העתקה עמוקה</answer>
+    <answer correct="false">שגיאת קומפילציה</answer>
+    <answer correct="true">גם בה יש 2: copy היא העתקה רדודה</answer>
+    <answer correct="false">היא מתרוקנת</answer>
+    <explanation lang="he">copy מעתיקה הפניות ולא את האובייקטים עצמם, ולכן a ו-b חולקים את אותה רשימה.</explanation>
+  </question>
+  <question id="prog_kotlin_189" level="5">
+    <prompt lang="he">מה מדפיס sequenceOf(1, 2).map { print("m$it "); it }.filter { print("f$it "); true }.toList()?</prompt>
+    <answer correct="true">m1 f1 m2 f2</answer>
+    <answer correct="false">m1 m2 f1 f2</answer>
+    <answer correct="false">f1 f2 m1 m2</answer>
+    <answer correct="false">כלום</answer>
+    <explanation lang="he">Sequence מעבירה כל איבר דרך כל השלבים לפני האיבר הבא. ברשימה רגילה map רץ על הכול, ורק אז filter.</explanation>
+  </question>
+  <question id="prog_kotlin_190" level="5">
+    <prompt lang="he">איך Kotlin מתרגמת את a == b כש-a עלול להיות null?</prompt>
+    <answer correct="false">a.equals(b), שעלול לזרוק NPE</answer>
+    <answer correct="true">a?.equals(b) ?: (b === null)</answer>
+    <answer correct="false">a === b</answer>
+    <answer correct="false">a.hashCode() == b.hashCode()</answer>
+    <explanation lang="he">== בטוח מול null: אם a הוא null, התוצאה true רק כש-b גם null. אחרת נקראת equals.</explanation>
+  </question>
+  <question id="prog_kotlin_191" level="5">
+    <prompt lang="he">איזה frontend של הקומפיילר הפך לברירת המחדל היציבה ב-Kotlin 2.0?</prompt>
+    <answer correct="false">K1</answer>
+    <answer correct="false">Kotlin/Native</answer>
+    <answer correct="false">KAPT</answer>
+    <answer correct="true">K2</answer>
+    <explanation lang="he">Kotlin 2.0 הפכה את K2 לברירת המחדל, עם קומפילציה מהירה יותר ומבנה אחד לכל הפלטפורמות. KAPT הוא כלי לעיבוד אנוטציות.</explanation>
+  </question>
+  <question id="prog_kotlin_192" level="5">
+    <prompt lang="he">החל מ-Kotlin 2.0, איזה Gradle plugin מפעיל את הקומפיילר של Compose?</prompt>
+    <answer correct="true">org.jetbrains.kotlin.plugin.compose</answer>
+    <answer correct="false">com.android.compose</answer>
+    <answer correct="false">androidx.compose.compiler</answer>
+    <answer correct="false">org.jetbrains.compose.runtime</answer>
+    <explanation lang="he">מ-Kotlin 2.0 הקומפיילר של Compose נמצא במאגר של Kotlin ומתעדכן יחד איתה, ומפעילים אותו דרך ה-plugin הזה.</explanation>
+  </question>
+  <question id="prog_kotlin_193" level="5">
+    <prompt lang="he">ב-composable יש var count by mutableStateOf(0) בלי remember. לחיצה מציבה count = 1. מה התוצאה?</prompt>
+    <answer correct="false">ה-UI מציג 1 מעכשיו והלאה</answer>
+    <answer correct="false">הלחיצה נבלעת ואין recomposition</answer>
+    <answer correct="true">count חוזר ל-0 ב-recomposition</answer>
+    <answer correct="false">האפליקציה קורסת</answer>
+    <explanation lang="he">השינוי גורם ל-recomposition, הפונקציה רצה שוב ויוצרת state חדש עם 0. remember שומר את אותו state בין הריצות.</explanation>
+  </question>
+  <question id="prog_kotlin_194" level="5">
+    <prompt lang="he">ב-Compose, למה לעטוף ערך ב-derivedStateOf, כמו listState.firstVisibleItemIndex &gt; 0?</prompt>
+    <answer correct="false">כדי לשמור אותו בסיבוב מסך</answer>
+    <answer correct="true">כדי לבצע recomposition רק כשהתוצאה משתנה</answer>
+    <answer correct="false">כדי להריץ אותו ב-thread ברקע</answer>
+    <answer correct="false">כדי להפוך אותו ל-Flow</answer>
+    <explanation lang="he">האינדקס משתנה בכל גלילה, אבל התנאי משתנה רק לעתים רחוקות. derivedStateOf מעדכן את הקוראים רק כשהתוצאה משתנה.</explanation>
+  </question>
+  <question id="prog_kotlin_195" level="5">
+    <prompt lang="he">ב-Kotlin Multiplatform, איך קוד Kotlin משותף רץ ב-iOS?</prompt>
+    <answer correct="false">בתוך JVM שנארז באפליקציה</answer>
+    <answer correct="false">הוא מומר לקוד מקור של Swift</answer>
+    <answer correct="false">קובצי ה-.kt מפוענחים ומורצים בזמן ריצה</answer>
+    <answer correct="true">Kotlin/Native מקמפל אותו לקוד נייטיב</answer>
+    <explanation lang="he">Kotlin/Native מקמפלת את הקוד ל-framework נייטיב של Apple, שקוד Swift ו-Objective-C יכול לקרוא לו.</explanation>
+  </question>
+  <question id="prog_kotlin_196" level="5">
+    <prompt lang="he">s הוא String?. למה if (!s.isNullOrEmpty()) println(s.length) מתקמפל בלי ?.?</prompt>
+    <answer correct="true">חוזה (contract) אומר לקומפיילר ש-s אינו null</answer>
+    <answer correct="false">isNullOrEmpty משנה את הטיפוס של s</answer>
+    <answer correct="false">length עובד גם על String?</answer>
+    <answer correct="false">הקומפיילר מנחש לפי גוף הפונקציה</answer>
+    <explanation lang="he">isNullOrEmpty מצהירה ב-contract: אם היא החזירה false, s אינו null. כך מתאפשר smart cast גם אחרי קריאה לפונקציה.</explanation>
+  </question>
+  <question id="prog_kotlin_197" level="5">
+    <prompt lang="he">למה val x: Int; run { x = 1 }; println(x) מתקמפל, למרות ש-x מוצב בתוך למבדה?</prompt>
+    <answer correct="false">למבדה תמיד רשאית להציב ב-val</answer>
+    <answer correct="false">x הוא בעצם var</answer>
+    <answer correct="false">run היא מילת מפתח ולא פונקציה</answer>
+    <answer correct="true">החוזה של run: הלמבדה רצה פעם אחת בדיוק</answer>
+    <explanation lang="he">run מצהירה callsInPlace(block, EXACTLY_ONCE), ולכן הקומפיילר יודע ש-x מאותחל פעם אחת בדיוק לפני השימוש.</explanation>
+  </question>
+  <question id="prog_kotlin_198" level="5">
+    <prompt lang="he">למה sequence { delay(10); yield(1) } לא מתקמפל?</prompt>
+    <answer correct="true">מותר בו לקרוא רק לפונקציות שלו, כמו yield</answer>
+    <answer correct="false">yield חייב לבוא ראשון</answer>
+    <answer correct="false">sequence צריך ארגומנט טיפוס</answer>
+    <answer correct="false">delay עובד רק ב-main</answer>
+    <explanation lang="he">הבלוק של sequence הוא suspend מוגבל (restricted): הוא יכול להשהות רק דרך yield ו-yieldAll, ולא עם delay או פונקציות suspend אחרות.</explanation>
+  </question>
+  <question id="prog_kotlin_199" level="5">
+    <prompt lang="he">למה עדיף Color.entries על Color.values() ב-Kotlin 1.9 ואילך?</prompt>
+    <answer correct="true">values() יוצרת מערך חדש בכל קריאה</answer>
+    <answer correct="false">entries כוללת קבועים שנמחקו</answer>
+    <answer correct="false">values() ממוינת לפי שם</answer>
+    <answer correct="false">entries עובדת רק במחלקות sealed</answer>
+    <explanation lang="he">entries מחזירה EnumEntries, רשימה קבועה שנוצרת פעם אחת. values() מחזירה עותק חדש של מערך בכל קריאה.</explanation>
+  </question>
+  <question id="prog_kotlin_200" level="5">
+    <prompt lang="he">ב-Android, מתי מבוטלות קורוטינות שהתחילו ב-viewModelScope?</prompt>
+    <answer correct="false">כשהמסך מסתובב</answer>
+    <answer correct="true">כשה-ViewModel מנוקה (cleared)</answer>
+    <answer correct="false">כשהאפליקציה עוברת לרקע</answer>
+    <answer correct="false">אף פעם, הן רצות עד הסוף</answer>
+    <explanation lang="he">viewModelScope קשור ל-ViewModel, ששורד סיבוב מסך. כשהוא מנוקה, ב-onCleared, כל הקורוטינות שלו מבוטלות.</explanation>
+  </question>
+</question-bank>

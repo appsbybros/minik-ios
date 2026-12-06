@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_unity_001" level="1">
+    <prompt lang="en">Which language are Unity scripts written in?</prompt>
+    <answer correct="false">Lua</answer>
+    <answer correct="false">GDScript</answer>
+    <answer correct="false">Swift</answer>
+    <answer correct="true">C#</answer>
+    <explanation lang="en">Unity scripts are written in C#. GDScript belongs to Godot, and Lua is used by other engines.</explanation>
+  </question>
+  <question id="prog_unity_002" level="1">
+    <prompt lang="en">Which window lists all GameObjects in the open scene?</prompt>
+    <answer correct="false">Project</answer>
+    <answer correct="false">Inspector</answer>
+    <answer correct="true">Hierarchy</answer>
+    <answer correct="false">Console</answer>
+    <explanation lang="en">The Hierarchy shows the scene's GameObjects as a tree of parents and children. The Project window shows asset files.</explanation>
+  </question>
+  <question id="prog_unity_003" level="1">
+    <prompt lang="en">Which window shows the selected GameObject's components and lets you edit them?</prompt>
+    <answer correct="false">Hierarchy</answer>
+    <answer correct="false">Console</answer>
+    <answer correct="true">Inspector</answer>
+    <answer correct="false">Scene view</answer>
+    <explanation lang="en">The Inspector lists every component of the selected object and its fields, which can be edited there.</explanation>
+  </question>
+  <question id="prog_unity_004" level="1">
+    <prompt lang="en">Where do Debug.Log messages and script errors appear?</prompt>
+    <answer correct="false">In the Inspector</answer>
+    <answer correct="true">In the Console</answer>
+    <answer correct="false">In the Hierarchy</answer>
+    <answer correct="false">In the Game view</answer>
+    <explanation lang="en">The Console window shows Debug.Log output, warnings and errors, including compile errors.</explanation>
+  </question>
+  <question id="prog_unity_005" level="1">
+    <prompt lang="en">Which view shows what players will see through the camera?</prompt>
+    <answer correct="false">Scene view</answer>
+    <answer correct="false">Project window</answer>
+    <answer correct="true">Game view</answer>
+    <answer correct="false">Hierarchy</answer>
+    <explanation lang="en">The Game view renders through the scene's cameras. The Scene view is for moving and editing objects freely.</explanation>
+  </question>
+  <question id="prog_unity_006" level="1">
+    <prompt lang="en">You change a value in the Inspector during Play mode. What happens to it when you exit?</prompt>
+    <answer correct="false">It is saved in the scene</answer>
+    <answer correct="true">It reverts to the old value</answer>
+    <answer correct="false">It is saved in the prefab</answer>
+    <answer correct="false">Unity asks whether to keep it</answer>
+    <explanation lang="en">Most scene changes made in Play mode are temporary and undone on exit. To keep one, copy the component and paste its values after.</explanation>
+  </question>
+  <question id="prog_unity_007" level="1">
+    <prompt lang="en">Which component does every GameObject have?</prompt>
+    <answer correct="true">Transform</answer>
+    <answer correct="false">Rigidbody</answer>
+    <answer correct="false">Collider</answer>
+    <answer correct="false">MeshRenderer</answer>
+    <explanation lang="en">Every GameObject has a Transform (or RectTransform for UI) that holds its position, rotation and scale.</explanation>
+  </question>
+  <question id="prog_unity_008" level="1">
+    <prompt lang="en">A script must inherit from which class to be added to a GameObject as a component?</prompt>
+    <answer correct="false">ScriptableObject</answer>
+    <answer correct="false">EditorWindow</answer>
+    <answer correct="true">MonoBehaviour</answer>
+    <answer correct="false">System.Object</answer>
+    <explanation lang="en">Scripts added to GameObjects inherit from MonoBehaviour. ScriptableObject is for data assets, EditorWindow for editor tools.</explanation>
+  </question>
+  <question id="prog_unity_009" level="1">
+    <prompt lang="en">Which method does Unity call once every frame?</prompt>
+    <answer correct="true">Update</answer>
+    <answer correct="false">Start</answer>
+    <answer correct="false">Awake</answer>
+    <answer correct="false">OnEnable</answer>
+    <explanation lang="en">Update runs once per frame while the component is enabled. Start and Awake run only once.</explanation>
+  </question>
+  <question id="prog_unity_010" level="1">
+    <prompt lang="en">Which call prints a message to the Console window?</prompt>
+    <answer correct="false">Console.Print("Hi")</answer>
+    <answer correct="false">Screen.Log("Hi")</answer>
+    <answer correct="false">Editor.Write("Hi")</answer>
+    <answer correct="true">Debug.Log("Hi")</answer>
+    <explanation lang="en">Debug.Log writes a message to the Console. Debug.LogWarning and Debug.LogError add warnings and errors.</explanation>
+  </question>
+  <question id="prog_unity_011" level="1">
+    <prompt lang="en">What is a prefab?</prompt>
+    <answer correct="true">A reusable GameObject asset</answer>
+    <answer correct="false">A scene that loads before others</answer>
+    <answer correct="false">A script that runs before Start</answer>
+    <answer correct="false">A texture made for the UI</answer>
+    <explanation lang="en">A prefab stores a GameObject with its components and children as an asset, so many copies can be placed or spawned.</explanation>
+  </question>
+  <question id="prog_unity_012" level="1">
+    <prompt lang="en">Which file extension does a Unity scene have?</prompt>
+    <answer correct="false">.scene</answer>
+    <answer correct="true">.unity</answer>
+    <answer correct="false">.prefab</answer>
+    <answer correct="false">.asset</answer>
+    <explanation lang="en">Scenes are saved as .unity files. Prefabs use .prefab, and ScriptableObjects and many other assets use .asset.</explanation>
+  </question>
+  <question id="prog_unity_013" level="1">
+    <prompt lang="en">Which component makes a GameObject fall under gravity?</prompt>
+    <answer correct="false">Collider</answer>
+    <answer correct="false">Transform</answer>
+    <answer correct="false">Animator</answer>
+    <answer correct="true">Rigidbody</answer>
+    <explanation lang="en">A Rigidbody puts the object under physics control, so gravity and forces move it. A Collider only gives it a shape.</explanation>
+  </question>
+  <question id="prog_unity_014" level="1">
+    <prompt lang="en">Which component gives a GameObject a shape for physical collisions?</prompt>
+    <answer correct="true">Collider</answer>
+    <answer correct="false">MeshFilter</answer>
+    <answer correct="false">Light</answer>
+    <answer correct="false">AudioSource</answer>
+    <explanation lang="en">Colliders such as BoxCollider and SphereCollider define the shape used for collisions. They are invisible in the game.</explanation>
+  </question>
+  <question id="prog_unity_015" level="1">
+    <prompt lang="en">Which component plays a sound clip in the scene?</prompt>
+    <answer correct="false">AudioListener</answer>
+    <answer correct="true">AudioSource</answer>
+    <answer correct="false">AudioMixer</answer>
+    <answer correct="false">AudioClip</answer>
+    <explanation lang="en">An AudioSource plays an AudioClip. The AudioListener, usually on the camera, acts as the ears that hear it.</explanation>
+  </question>
+  <question id="prog_unity_016" level="1">
+    <prompt lang="en">Which component acts as the scene's ears and usually sits on the main camera?</prompt>
+    <answer correct="false">AudioSource</answer>
+    <answer correct="true">AudioListener</answer>
+    <answer correct="false">AudioReverbZone</answer>
+    <answer correct="false">Microphone</answer>
+    <explanation lang="en">The AudioListener picks up sound from AudioSources and plays it through the speakers. A scene should have only one.</explanation>
+  </question>
+  <question id="prog_unity_017" level="1">
+    <prompt lang="en">Which method creates a copy of a prefab while the game runs?</prompt>
+    <answer correct="false">Create(prefab)</answer>
+    <answer correct="false">Clone(prefab)</answer>
+    <answer correct="false">Spawn(prefab)</answer>
+    <answer correct="true">Instantiate(prefab)</answer>
+    <explanation lang="en">Instantiate makes a copy of a prefab or GameObject in the scene and returns the new object.</explanation>
+  </question>
+  <question id="prog_unity_018" level="1">
+    <prompt lang="en">Which call removes a GameObject from the scene while the game runs?</prompt>
+    <answer correct="false">Remove(gameObject)</answer>
+    <answer correct="false">Delete(gameObject)</answer>
+    <answer correct="false">Kill(gameObject)</answer>
+    <answer correct="true">Destroy(gameObject)</answer>
+    <explanation lang="en">Destroy removes a GameObject or a component. The object is removed later in the same frame, not at once.</explanation>
+  </question>
+  <question id="prog_unity_019" level="1">
+    <prompt lang="en">Which axis points up in Unity by default?</prompt>
+    <answer correct="false">X</answer>
+    <answer correct="false">Z</answer>
+    <answer correct="true">Y</answer>
+    <answer correct="false">W</answer>
+    <explanation lang="en">Unity uses a left-handed system with Y up. Z points forward and X points right.</explanation>
+  </question>
+  <question id="prog_unity_020" level="1">
+    <prompt lang="en">What does Vector3.zero equal?</prompt>
+    <answer correct="true">(0, 0, 0)</answer>
+    <answer correct="false">(1, 1, 1)</answer>
+    <answer correct="false">(0, 1, 0)</answer>
+    <answer correct="false">(0, 0, 1)</answer>
+    <explanation lang="en">Vector3.zero is (0, 0, 0). Vector3.one is (1, 1, 1), Vector3.up is (0, 1, 0) and Vector3.forward is (0, 0, 1).</explanation>
+  </question>
+  <question id="prog_unity_021" level="1">
+    <prompt lang="en">Which method runs once, just before the component's first Update?</prompt>
+    <answer correct="true">Start</answer>
+    <answer correct="false">Update</answer>
+    <answer correct="false">LateUpdate</answer>
+    <answer correct="false">OnGUI</answer>
+    <explanation lang="en">Start runs once before the object's first Update, after its Awake has already run.</explanation>
+  </question>
+  <question id="prog_unity_022" level="1">
+    <prompt lang="en">Which tool installs Editor versions and opens projects with the right one?</prompt>
+    <answer correct="false">Package Manager</answer>
+    <answer correct="true">Unity Hub</answer>
+    <answer correct="false">Asset Store</answer>
+    <answer correct="false">Unity Cloud</answer>
+    <explanation lang="en">Unity Hub installs Editor versions and modules, and creates and opens projects with the matching version.</explanation>
+  </question>
+  <question id="prog_unity_023" level="1">
+    <prompt lang="en">Where do you add and update packages such as Cinemachine or the Input System?</prompt>
+    <answer correct="false">Unity Hub</answer>
+    <answer correct="false">Lighting window</answer>
+    <answer correct="false">Project Settings</answer>
+    <answer correct="true">Package Manager</answer>
+    <explanation lang="en">The Package Manager window adds, updates and removes packages such as Cinemachine, the Input System and URP.</explanation>
+  </question>
+  <question id="prog_unity_024" level="1">
+    <prompt lang="en">A MonoBehaviour has a public int field. Where can its value be changed without code?</prompt>
+    <answer correct="false">In the Console</answer>
+    <answer correct="false">In the Hierarchy</answer>
+    <answer correct="true">In the Inspector</answer>
+    <answer correct="false">In the Project window</answer>
+    <explanation lang="en">Unity serializes public fields and shows them in the Inspector, where each instance can have its own value.</explanation>
+  </question>
+  <question id="prog_unity_025" level="1">
+    <prompt lang="en">What does gameObject.SetActive(false) do?</prompt>
+    <answer correct="true">Turns the object off and hides it</answer>
+    <answer correct="false">Deletes the object for good</answer>
+    <answer correct="false">Freezes only its physics</answer>
+    <answer correct="false">Hides it, Update keeps running</answer>
+    <explanation lang="en">An inactive object isn't rendered, and its components stop getting Update calls. SetActive(true) turns it back on.</explanation>
+  </question>
+  <question id="prog_unity_026" level="1">
+    <prompt lang="en">In which view are objects dragged with the mouse while building a level?</prompt>
+    <answer correct="true">Scene view</answer>
+    <answer correct="false">Game view</answer>
+    <answer correct="false">Console</answer>
+    <answer correct="false">Inspector</answer>
+    <explanation lang="en">The Scene view is the editing view: select objects there and move, rotate and scale them with the tools.</explanation>
+  </question>
+  <question id="prog_unity_027" level="1">
+    <prompt lang="en">Which window shows all the project's asset files, such as scripts and textures?</prompt>
+    <answer correct="false">Hierarchy</answer>
+    <answer correct="true">Project</answer>
+    <answer correct="false">Inspector</answer>
+    <answer correct="false">Scene view</answer>
+    <explanation lang="en">The Project window shows the files in the Assets folder and the packages. The Hierarchy shows only objects in open scenes.</explanation>
+  </question>
+  <question id="prog_unity_028" level="1">
+    <prompt lang="en">Which values does a Transform hold?</prompt>
+    <answer correct="false">Mass, drag and gravity</answer>
+    <answer correct="true">Position, rotation, scale</answer>
+    <answer correct="false">Color, texture and shader</answer>
+    <answer correct="false">Volume, pitch and the clip</answer>
+    <explanation lang="en">Transform stores position, rotation and scale, plus the parent and child links between objects.</explanation>
+  </question>
+  <question id="prog_unity_029" level="1">
+    <prompt lang="en">In the Hierarchy, object B is dragged onto object A. What happens?</prompt>
+    <answer correct="false">B is deleted</answer>
+    <answer correct="false">B merges into A</answer>
+    <answer correct="false">A becomes B's child</answer>
+    <answer correct="true">B becomes a child of A</answer>
+    <explanation lang="en">B becomes a child of A. A child moves, rotates and scales together with its parent.</explanation>
+  </question>
+  <question id="prog_unity_030" level="1">
+    <prompt lang="en">Which component draws a 2D image (a sprite) in the scene?</prompt>
+    <answer correct="false">MeshFilter</answer>
+    <answer correct="false">Image2D</answer>
+    <answer correct="true">SpriteRenderer</answer>
+    <answer correct="false">Canvas</answer>
+    <explanation lang="en">SpriteRenderer draws a sprite in the game world. In the UI, the Image component on a Canvas shows sprites.</explanation>
+  </question>
+  <question id="prog_unity_031" level="1">
+    <prompt lang="en">Which two components are needed to show a 3D model's mesh?</prompt>
+    <answer correct="false">Rigidbody + MeshCollider</answer>
+    <answer correct="false">Animator + Avatar</answer>
+    <answer correct="true">MeshFilter + MeshRenderer</answer>
+    <answer correct="false">AudioSource + Light</answer>
+    <explanation lang="en">MeshFilter holds the mesh data and MeshRenderer draws it with its materials. Both are needed to see the model.</explanation>
+  </question>
+  <question id="prog_unity_032" level="1">
+    <prompt lang="en">What is a material used for?</prompt>
+    <answer correct="false">Holding a script's settings</answer>
+    <answer correct="false">Defining a collision shape</answer>
+    <answer correct="false">Playing a recorded motion</answer>
+    <answer correct="true">Deciding how a surface looks</answer>
+    <explanation lang="en">A material combines a shader with settings such as color and textures to decide how a mesh's surface is drawn.</explanation>
+  </question>
+  <question id="prog_unity_033" level="1">
+    <prompt lang="en">Which menu command creates a GameObject with only a Transform, often used as a folder?</prompt>
+    <answer correct="true">Create Empty</answer>
+    <answer correct="false">Create Folder</answer>
+    <answer correct="false">Create Prefab</answer>
+    <answer correct="false">Create Group</answer>
+    <explanation lang="en">An empty GameObject has only a Transform. It is handy as a parent for grouping objects or as a spawn point.</explanation>
+  </question>
+  <question id="prog_unity_034" level="1">
+    <prompt lang="en">By Unity's convention, one unit in the world equals about what?</prompt>
+    <answer correct="false">1 centimeter</answer>
+    <answer correct="false">1 pixel</answer>
+    <answer correct="true">1 meter</answer>
+    <answer correct="false">1 foot</answer>
+    <explanation lang="en">By convention 1 unit is 1 meter. The default gravity is -9.81 on the Y axis, as on Earth in meters per second squared.</explanation>
+  </question>
+  <question id="prog_unity_035" level="1">
+    <prompt lang="en">Inside a MonoBehaviour, what does gameObject refer to?</prompt>
+    <answer correct="false">The scene's main camera</answer>
+    <answer correct="true">The object this script is on</answer>
+    <answer correct="false">The first object in the scene</answer>
+    <answer correct="false">The project's main prefab</answer>
+    <explanation lang="en">gameObject is the GameObject the component is attached to, and transform is that object's Transform.</explanation>
+  </question>
+  <question id="prog_unity_036" level="1">
+    <prompt lang="en">Which property returns the camera tagged MainCamera?</prompt>
+    <answer correct="false">Camera.first</answer>
+    <answer correct="false">Camera.active</answer>
+    <answer correct="true">Camera.main</answer>
+    <answer correct="false">Camera.player</answer>
+    <explanation lang="en">Camera.main returns the first enabled camera tagged MainCamera, the tag a new scene's camera already has.</explanation>
+  </question>
+  <question id="prog_unity_037" level="1">
+    <prompt lang="en">What is a tag in Unity?</prompt>
+    <answer correct="true">A name label for GameObjects</answer>
+    <answer correct="false">A comment attached to a script</answer>
+    <answer correct="false">A saved version of a prefab</answer>
+    <answer correct="false">A folder inside the Project</answer>
+    <explanation lang="en">A tag such as Player or Enemy marks GameObjects so code can recognize them, e.g. with CompareTag("Player").</explanation>
+  </question>
+  <question id="prog_unity_038" level="1">
+    <prompt lang="en">A script has a compile error and Play is pressed. What happens?</prompt>
+    <answer correct="false">Unity skips that script</answer>
+    <answer correct="true">Unity won't enter Play mode</answer>
+    <answer correct="false">The game runs normally</answer>
+    <answer correct="false">Unity deletes the script</answer>
+    <explanation lang="en">All compile errors must be fixed before entering Play mode. Unity lists them in the Console.</explanation>
+  </question>
+  <question id="prog_unity_039" level="1">
+    <prompt lang="en">Which component is the usual choice for crisp text in UGUI?</prompt>
+    <answer correct="false">GUIText</answer>
+    <answer correct="false">TextLabel</answer>
+    <answer correct="true">TextMeshPro</answer>
+    <answer correct="false">FontRenderer</answer>
+    <explanation lang="en">TextMeshPro draws sharp text at any size using signed distance field fonts, and it is the standard text for UGUI.</explanation>
+  </question>
+  <question id="prog_unity_040" level="1">
+    <prompt lang="en">Where can you buy or download ready-made models, tools and sounds made by others?</prompt>
+    <answer correct="true">Asset Store</answer>
+    <answer correct="false">Unity Hub</answer>
+    <answer correct="false">Unity Cloud</answer>
+    <answer correct="false">Project Settings</answer>
+    <explanation lang="en">The Asset Store offers free and paid assets. Once acquired, they are imported into a project through the Package Manager.</explanation>
+  </question>
+  <question id="prog_unity_041" level="2">
+    <prompt lang="en">What does Time.deltaTime return?</prompt>
+    <answer correct="true">Seconds since the last frame</answer>
+    <answer correct="false">Frames since the game began</answer>
+    <answer correct="false">Seconds since the game began</answer>
+    <answer correct="false">Time per physics step</answer>
+    <explanation lang="en">deltaTime is the time in seconds the last frame took. Multiplying speeds by it gives the same motion at any frame rate.</explanation>
+  </question>
+  <question id="prog_unity_042" level="2">
+    <prompt lang="en">In Update, which line moves x by 5 units per second at any frame rate?</prompt>
+    <answer correct="false">x += 5;</answer>
+    <answer correct="true">x += 5 * Time.deltaTime;</answer>
+    <answer correct="false">x += 5 / Time.deltaTime;</answer>
+    <answer correct="false">x += 5 * Time.frameCount;</answer>
+    <explanation lang="en">Steps of 5 * deltaTime each frame add up to 5 per second. A plain x += 5 moves faster on faster machines.</explanation>
+  </question>
+  <question id="prog_unity_043" level="2">
+    <prompt lang="en">What does [SerializeField] do on a private field?</prompt>
+    <answer correct="false">Makes the field public to other scripts</answer>
+    <answer correct="false">Saves the field to PlayerPrefs</answer>
+    <answer correct="false">Makes the field read-only</answer>
+    <answer correct="true">Shows and saves it in the Inspector</answer>
+    <explanation lang="en">[SerializeField] makes Unity serialize a private field, so it shows in the Inspector while staying private in code.</explanation>
+  </question>
+  <question id="prog_unity_044" level="2">
+    <prompt lang="en">What does GetComponent&lt;Rigidbody&gt;() return when the object has no Rigidbody?</prompt>
+    <answer correct="false">A new Rigidbody</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">An exception is thrown</answer>
+    <answer correct="false">The parent's Rigidbody</answer>
+    <explanation lang="en">GetComponent returns null when the component is missing. It doesn't add one and doesn't search the parents.</explanation>
+  </question>
+  <question id="prog_unity_045" level="2">
+    <prompt lang="en">Why call GetComponent once in Awake and store the result instead of in every Update?</prompt>
+    <answer correct="false">Update can't call GetComponent</answer>
+    <answer correct="false">The result changes each frame</answer>
+    <answer correct="false">Awake makes it thread-safe</answer>
+    <answer correct="true">Repeated lookups waste CPU time</answer>
+    <explanation lang="en">GetComponent has a cost. Caching the reference in a field once avoids repeating the same lookup every frame.</explanation>
+  </question>
+  <question id="prog_unity_046" level="2">
+    <prompt lang="en">Which method should hold physics code like AddForce for steady results?</prompt>
+    <answer correct="false">Update</answer>
+    <answer correct="false">LateUpdate</answer>
+    <answer correct="false">OnGUI</answer>
+    <answer correct="true">FixedUpdate</answer>
+    <explanation lang="en">FixedUpdate runs at the fixed physics rate, in step with the physics engine, so forces act the same at any frame rate.</explanation>
+  </question>
+  <question id="prog_unity_047" level="2">
+    <prompt lang="en">Which method runs after all Update calls in a frame and suits a follow camera?</prompt>
+    <answer correct="false">FixedUpdate</answer>
+    <answer correct="false">Start</answer>
+    <answer correct="true">LateUpdate</answer>
+    <answer correct="false">OnEnable</answer>
+    <explanation lang="en">LateUpdate runs after every Update, so a camera can follow a target that has already moved this frame.</explanation>
+  </question>
+  <question id="prog_unity_048" level="2">
+    <prompt lang="en">How is the coroutine IEnumerator Fade() started?</prompt>
+    <answer correct="false">Fade();</answer>
+    <answer correct="true">StartCoroutine(Fade());</answer>
+    <answer correct="false">Coroutine.Start(Fade());</answer>
+    <answer correct="false">Fade().MoveNextAll();</answer>
+    <explanation lang="en">A coroutine runs only when passed to StartCoroutine. Calling Fade() alone just creates the iterator and runs none of it.</explanation>
+  </question>
+  <question id="prog_unity_049" level="2">
+    <prompt lang="en">Inside a coroutine, what does yield return new WaitForSeconds(2) do?</prompt>
+    <answer correct="true">Pauses this coroutine for 2 seconds</answer>
+    <answer correct="false">Freezes the game for 2 seconds</answer>
+    <answer correct="false">Runs the coroutine 2 times</answer>
+    <answer correct="false">Skips the next 2 frames</answer>
+    <explanation lang="en">Only the coroutine waits; the rest of the game keeps running. It then continues from the line after the yield.</explanation>
+  </question>
+  <question id="prog_unity_050" level="2">
+    <prompt lang="en">Inside a coroutine, what does yield return null do?</prompt>
+    <answer correct="false">Ends the coroutine for good</answer>
+    <answer correct="false">Throws a null exception</answer>
+    <answer correct="false">Waits for 1 second</answer>
+    <answer correct="true">Waits until the next frame</answer>
+    <explanation lang="en">yield return null pauses the coroutine and resumes it on the next frame. It's the simple way to loop once per frame.</explanation>
+  </question>
+  <question id="prog_unity_051" level="2">
+    <prompt lang="en">Which call loads the scene named Level2?</prompt>
+    <answer correct="false">SceneManager.Open("Level2")</answer>
+    <answer correct="false">Application.LoadScene("Level2")</answer>
+    <answer correct="true">SceneManager.LoadScene("Level2")</answer>
+    <answer correct="false">GameObject.LoadScene("Level2")</answer>
+    <explanation lang="en">SceneManager.LoadScene, from the UnityEngine.SceneManagement namespace, loads a scene by name or by build index.</explanation>
+  </question>
+  <question id="prog_unity_052" level="2">
+    <prompt lang="en">What must be true of a scene for SceneManager.LoadScene to load it in a build?</prompt>
+    <answer correct="false">It must be open in the Editor</answer>
+    <answer correct="false">It must sit in a Resources folder</answer>
+    <answer correct="true">It must be listed for the build</answer>
+    <answer correct="false">It must contain a Main Camera</answer>
+    <explanation lang="en">Only scenes added to the build's scene list (in Build Profiles in Unity 6) are packed into the player and can be loaded.</explanation>
+  </question>
+  <question id="prog_unity_053" level="2">
+    <prompt lang="en">What does Destroy(gameObject, 3f) do?</prompt>
+    <answer correct="true">Destroys it after 3 seconds</answer>
+    <answer correct="false">Destroys it after 3 frames</answer>
+    <answer correct="false">Destroys it and 3 of its copies</answer>
+    <answer correct="false">Hides it for 3 seconds only</answer>
+    <explanation lang="en">The second argument is a delay in seconds. The object is removed once that time has passed.</explanation>
+  </question>
+  <question id="prog_unity_054" level="2">
+    <prompt lang="en">What does Quaternion.identity mean?</prompt>
+    <answer correct="false">A rotation of 90 degrees</answer>
+    <answer correct="false">A random rotation</answer>
+    <answer correct="false">An invalid rotation</answer>
+    <answer correct="true">No rotation at all</answer>
+    <explanation lang="en">Quaternion.identity is the no-rotation value, often passed to Instantiate to spawn objects unrotated.</explanation>
+  </question>
+  <question id="prog_unity_055" level="2">
+    <prompt lang="en">What is the localPosition of a child GameObject?</prompt>
+    <answer correct="false">Its position in world coordinates</answer>
+    <answer correct="true">Its position relative to its parent</answer>
+    <answer correct="false">Its position on screen in pixels</answer>
+    <answer correct="false">Its position when the game started</answer>
+    <explanation lang="en">localPosition is measured from the parent's position and rotation. position is always in world space.</explanation>
+  </question>
+  <question id="prog_unity_056" level="2">
+    <prompt lang="en">In the legacy Input Manager, which method is true only in the frame a key goes down?</prompt>
+    <answer correct="true">Input.GetKeyDown</answer>
+    <answer correct="false">Input.GetKey</answer>
+    <answer correct="false">Input.GetKeyUp</answer>
+    <answer correct="false">Input.GetAxis</answer>
+    <explanation lang="en">GetKeyDown is true for one frame when the key is pressed, GetKey on every frame it's held, GetKeyUp when it's released.</explanation>
+  </question>
+  <question id="prog_unity_057" level="2">
+    <prompt lang="en">In the Input System package, what maps keys, gamepads and touch to game actions?</prompt>
+    <answer correct="true">Input Actions</answer>
+    <answer correct="false">Input Axes</answer>
+    <answer correct="false">Key Tables</answer>
+    <answer correct="false">Control Maps</answer>
+    <explanation lang="en">The Input System defines actions like Jump or Move and binds them to devices, often in an Input Actions asset. Axes are the old system.</explanation>
+  </question>
+  <question id="prog_unity_058" level="2">
+    <prompt lang="en">Which call pushes a Rigidbody rb through the physics engine?</prompt>
+    <answer correct="false">rb.Push(Vector3.up)</answer>
+    <answer correct="false">rb.Throw(Vector3.up)</answer>
+    <answer correct="true">rb.AddForce(Vector3.up)</answer>
+    <answer correct="false">rb.ApplyPush(Vector3.up)</answer>
+    <explanation lang="en">AddForce applies a force that the physics engine turns into motion, taking the body's mass into account.</explanation>
+  </question>
+  <question id="prog_unity_059" level="2">
+    <prompt lang="en">Which Collider checkbox lets objects pass through but still reports the overlap?</prompt>
+    <answer correct="false">Is Kinematic</answer>
+    <answer correct="true">Is Trigger</answer>
+    <answer correct="false">Convex</answer>
+    <answer correct="false">Use Gravity</answer>
+    <explanation lang="en">A trigger collider blocks nothing. It reports overlaps through OnTriggerEnter, OnTriggerStay and OnTriggerExit.</explanation>
+  </question>
+  <question id="prog_unity_060" level="2">
+    <prompt lang="en">Which method signature receives a 3D trigger overlap?</prompt>
+    <answer correct="false">void OnCollisionEnter(Collider other)</answer>
+    <answer correct="false">void OnTriggerHit(Collider other)</answer>
+    <answer correct="true">void OnTriggerEnter(Collider other)</answer>
+    <answer correct="false">void OnTriggerEnter(Collision c)</answer>
+    <explanation lang="en">OnTriggerEnter takes the other Collider. OnCollisionEnter takes a Collision object with the contact details.</explanation>
+  </question>
+  <question id="prog_unity_061" level="2">
+    <prompt lang="en">What does Physics.Raycast do?</prompt>
+    <answer correct="true">Casts a ray and reports what it hits</answer>
+    <answer correct="false">Draws a laser in the Game view</answer>
+    <answer correct="false">Moves an object in a straight line</answer>
+    <answer correct="false">Lights up objects in one direction</answer>
+    <explanation lang="en">Physics.Raycast tests a ray against colliders and returns true on a hit; an out RaycastHit gives the details.</explanation>
+  </question>
+  <question id="prog_unity_062" level="2">
+    <prompt lang="en">What is the Animator component used for?</prompt>
+    <answer correct="false">Recording gameplay video</answer>
+    <answer correct="false">Moving objects by physics</answer>
+    <answer correct="false">Modeling 3D meshes</answer>
+    <answer correct="true">Playing animation states</answer>
+    <explanation lang="en">The Animator runs an Animator Controller: a state machine of animation clips with transitions driven by parameters.</explanation>
+  </question>
+  <question id="prog_unity_063" level="2">
+    <prompt lang="en">Which call fires the Animator trigger parameter named Jump?</prompt>
+    <answer correct="false">animator.ResetTrigger("Jump")</answer>
+    <answer correct="true">animator.SetTrigger("Jump")</answer>
+    <answer correct="false">animator.Fire("Jump")</answer>
+    <answer correct="false">animator.Trigger("Jump")</answer>
+    <explanation lang="en">SetTrigger sets a trigger parameter, which fires a transition once and then resets itself. ResetTrigger clears it.</explanation>
+  </question>
+  <question id="prog_unity_064" level="2">
+    <prompt lang="en">Which Canvas render mode draws UI on top of everything without needing a camera?</prompt>
+    <answer correct="false">Screen Space - Camera</answer>
+    <answer correct="false">World Space</answer>
+    <answer correct="false">Camera Stack</answer>
+    <answer correct="true">Screen Space - Overlay</answer>
+    <explanation lang="en">Overlay draws the UI over the whole screen after the scene. Screen Space - Camera and World Space need a camera.</explanation>
+  </question>
+  <question id="prog_unity_065" level="2">
+    <prompt lang="en">Which scene object is needed for UI buttons to receive clicks?</prompt>
+    <answer correct="false">AudioListener</answer>
+    <answer correct="false">InputManager</answer>
+    <answer correct="true">EventSystem</answer>
+    <answer correct="false">UIController</answer>
+    <explanation lang="en">The EventSystem sends pointer and keyboard events to UI elements. Without one, buttons won't respond to clicks.</explanation>
+  </question>
+  <question id="prog_unity_066" level="2">
+    <prompt lang="en">Which line makes the UGUI Button btn run OnPlay() when clicked?</prompt>
+    <answer correct="true">btn.onClick.AddListener(OnPlay);</answer>
+    <answer correct="false">btn.onClick.Invoke(OnPlay);</answer>
+    <answer correct="false">btn.onPress.AddListener(OnPlay);</answer>
+    <answer correct="false">btn.AddClickListener(OnPlay);</answer>
+    <explanation lang="en">A UGUI Button exposes onClick, a UnityEvent. AddListener registers a method, while Invoke fires the event.</explanation>
+  </question>
+  <question id="prog_unity_067" level="2">
+    <prompt lang="en">What do the anchors of a RectTransform control?</prompt>
+    <answer correct="false">Which camera draws this element</answer>
+    <answer correct="false">The order in which elements are drawn</answer>
+    <answer correct="false">Which kind of touch can press it</answer>
+    <answer correct="true">Where it sits as the parent resizes</answer>
+    <explanation lang="en">Anchors pin an element's edges or center to points of its parent, so the layout adapts to different screen sizes.</explanation>
+  </question>
+  <question id="prog_unity_068" level="2">
+    <prompt lang="en">What is a prefab variant?</prompt>
+    <answer correct="false">A prefab copied for another platform</answer>
+    <answer correct="true">A prefab that inherits from another</answer>
+    <answer correct="false">A prefab with random start values</answer>
+    <answer correct="false">A prefab saved in an older format</answer>
+    <explanation lang="en">A variant inherits everything from its base prefab and stores only its own overrides. Base changes still flow into it.</explanation>
+  </question>
+  <question id="prog_unity_069" level="2">
+    <prompt lang="en">How are changes on a prefab instance pushed into the prefab asset?</prompt>
+    <answer correct="false">File &gt; Save Project</answer>
+    <answer correct="false">Edit &gt; Duplicate</answer>
+    <answer correct="true">Overrides &gt; Apply All</answer>
+    <answer correct="false">Overrides &gt; Revert All</answer>
+    <explanation lang="en">The Inspector's Overrides menu lists the instance's changes. Apply All writes them to the prefab; Revert All discards them.</explanation>
+  </question>
+  <question id="prog_unity_070" level="2">
+    <prompt lang="en">What is a ScriptableObject mainly used for?</prompt>
+    <answer correct="false">Running per-frame code on GameObjects</answer>
+    <answer correct="false">Rendering sprites in a 2D scene</answer>
+    <answer correct="false">Detecting hits between colliders</answer>
+    <answer correct="true">Storing shared data as an asset</answer>
+    <explanation lang="en">A ScriptableObject is a data container saved as an asset. Many objects can reference it, such as weapon or level settings.</explanation>
+  </question>
+  <question id="prog_unity_071" level="2">
+    <prompt lang="en">Which attribute adds a ScriptableObject type to the Assets &gt; Create menu?</prompt>
+    <answer correct="false">[RequireComponent]</answer>
+    <answer correct="true">[CreateAssetMenu]</answer>
+    <answer correct="false">[AddComponentMenu]</answer>
+    <answer correct="false">[SerializeField]</answer>
+    <explanation lang="en">[CreateAssetMenu] lets new assets of that ScriptableObject type be created from the Assets &gt; Create menu.</explanation>
+  </question>
+  <question id="prog_unity_072" level="2">
+    <prompt lang="en">Why must .meta files be committed to version control with their assets?</prompt>
+    <answer correct="false">They make Git commits run faster</answer>
+    <answer correct="false">They store the scene's baked lighting</answer>
+    <answer correct="false">They keep the Editor's window layout</answer>
+    <answer correct="true">They hold GUIDs and import settings</answer>
+    <explanation lang="en">Unity links assets by the GUID in each .meta file. Losing it breaks every reference to that asset.</explanation>
+  </question>
+  <question id="prog_unity_073" level="2">
+    <prompt lang="en">A MonoBehaviour has public static int score. Does it show in the Inspector?</prompt>
+    <answer correct="false">Yes, as for every public field</answer>
+    <answer correct="true">No; Unity skips static fields</answer>
+    <answer correct="false">Only while in Play mode</answer>
+    <answer correct="false">Yes, if the class is [Serializable]</answer>
+    <explanation lang="en">Unity serializes only instance fields. Static, const and readonly fields are never saved or shown in the Inspector.</explanation>
+  </question>
+  <question id="prog_unity_074" level="2">
+    <prompt lang="en">Can a BoxCollider2D collide with a 3D BoxCollider?</prompt>
+    <answer correct="true">No, 2D and 3D never interact</answer>
+    <answer correct="false">Yes, when both have a Rigidbody</answer>
+    <answer correct="false">Yes, but only along X and Y</answer>
+    <answer correct="false">Yes, if they share a layer</answer>
+    <explanation lang="en">2D physics (Box2D) and 3D physics (PhysX) are separate worlds. 2D colliders only touch other 2D colliders.</explanation>
+  </question>
+  <question id="prog_unity_075" level="2">
+    <prompt lang="en">Which message runs when a Rigidbody2D object hits a non-trigger 2D collider?</prompt>
+    <answer correct="false">OnCollisionEnter</answer>
+    <answer correct="false">OnTriggerEnter2D</answer>
+    <answer correct="true">OnCollisionEnter2D</answer>
+    <answer correct="false">OnContact2D</answer>
+    <explanation lang="en">2D physics uses the 2D versions, like OnCollisionEnter2D(Collision2D). The 3D OnCollisionEnter is never called.</explanation>
+  </question>
+  <question id="prog_unity_076" level="2">
+    <prompt lang="en">Which Debug method logs a red error message to the Console?</prompt>
+    <answer correct="false">Debug.LogWarning</answer>
+    <answer correct="false">Debug.DrawLine</answer>
+    <answer correct="false">Debug.Break</answer>
+    <answer correct="true">Debug.LogError</answer>
+    <explanation lang="en">Debug.LogError logs an error, LogWarning a yellow warning. DrawLine draws in the Scene view, and Break pauses the Editor.</explanation>
+  </question>
+  <question id="prog_unity_077" level="2">
+    <prompt lang="en">What does DontDestroyOnLoad(gameObject) do?</prompt>
+    <answer correct="false">Makes Destroy calls on it fail</answer>
+    <answer correct="false">Saves it to disk when the game quits</answer>
+    <answer correct="false">Loads it again in every new scene</answer>
+    <answer correct="true">Keeps it when a new scene loads</answer>
+    <explanation lang="en">The object moves to a special scene that isn't unloaded, so it survives SceneManager.LoadScene. Destroy still works on it.</explanation>
+  </question>
+  <question id="prog_unity_078" level="2">
+    <prompt lang="en">Which camera projection is usual for 2D games?</prompt>
+    <answer correct="false">Perspective</answer>
+    <answer correct="true">Orthographic</answer>
+    <answer correct="false">Fisheye</answer>
+    <answer correct="false">Panoramic</answer>
+    <explanation lang="en">Orthographic projection has no perspective: objects keep their size at any distance, which suits 2D games.</explanation>
+  </question>
+  <question id="prog_unity_079" level="2">
+    <prompt lang="en">What does Error Pause in the Console window do?</prompt>
+    <answer correct="false">Hides every error in the list</answer>
+    <answer correct="false">Stops errors from being logged</answer>
+    <answer correct="true">Pauses play on any logged error</answer>
+    <answer correct="false">Pauses the build on errors</answer>
+    <explanation lang="en">With Error Pause on, the Editor pauses Play mode as soon as an error, such as an exception, is logged, freezing the state.</explanation>
+  </question>
+  <question id="prog_unity_080" level="2">
+    <prompt lang="en">In the Scene view, which keys pick the Move, Rotate and Scale tools?</prompt>
+    <answer correct="false">M, R and S</answer>
+    <answer correct="false">1, 2 and 3</answer>
+    <answer correct="true">W, E and R</answer>
+    <answer correct="false">A, S and D</answer>
+    <explanation lang="en">W is the Move tool, E Rotate and R Scale. Q is the Hand tool and T the Rect tool.</explanation>
+  </question>
+  <question id="prog_unity_081" level="3">
+    <prompt lang="en">For one script on an active GameObject, which order do these run in?</prompt>
+    <answer correct="false">Start, Awake, OnEnable</answer>
+    <answer correct="false">OnEnable, Awake, Start</answer>
+    <answer correct="false">Awake, Start, OnEnable</answer>
+    <answer correct="true">Awake, OnEnable, Start</answer>
+    <explanation lang="en">Awake runs first, then OnEnable as the component becomes enabled, and Start just before the first Update.</explanation>
+  </question>
+  <question id="prog_unity_082" level="3">
+    <prompt lang="en">How many times can FixedUpdate run in a single rendered frame?</prompt>
+    <answer correct="false">Always exactly once per frame</answer>
+    <answer correct="false">Exactly once every second frame</answer>
+    <answer correct="false">Once per frame, never zero</answer>
+    <answer correct="true">Zero, one or several times</answer>
+    <explanation lang="en">FixedUpdate keeps a fixed rate. On a slow frame it runs several times to catch up; on a fast frame maybe not at all.</explanation>
+  </question>
+  <question id="prog_unity_083" level="3">
+    <prompt lang="en">What is the default Fixed Timestep (Time.fixedDeltaTime)?</prompt>
+    <answer correct="true">0.02 seconds (50 Hz)</answer>
+    <answer correct="false">0.016 seconds (60 Hz)</answer>
+    <answer correct="false">0.033 seconds (30 Hz)</answer>
+    <answer correct="false">0.01 seconds (100 Hz)</answer>
+    <explanation lang="en">By default physics steps every 0.02 seconds, 50 times a second. It is set in Project Settings &gt; Time.</explanation>
+  </question>
+  <question id="prog_unity_084" level="3">
+    <prompt lang="en">Which pair is the usual place to subscribe to and unsubscribe from events?</prompt>
+    <answer correct="false">Awake / Start</answer>
+    <answer correct="false">Update / LateUpdate</answer>
+    <answer correct="false">Start / OnApplicationQuit</answer>
+    <answer correct="true">OnEnable / OnDisable</answer>
+    <explanation lang="en">OnEnable and OnDisable run each time the component is turned on or off, so the listener matches its enabled state.</explanation>
+  </question>
+  <question id="prog_unity_085" level="3">
+    <prompt lang="en">After Destroy(obj) is called, when is the object actually removed?</prompt>
+    <answer correct="true">After the Update loop, this frame</answer>
+    <answer correct="false">At once, before the next line</answer>
+    <answer correct="false">Not until the next scene loads</answer>
+    <answer correct="false">When the garbage collector runs</answer>
+    <explanation lang="en">Destroy is deferred: the object is removed after the current Update loop but before rendering. DestroyImmediate is instant.</explanation>
+  </question>
+  <question id="prog_unity_086" level="3">
+    <prompt lang="en">Why avoid calling GameObject.Find("Boss") in Update?</prompt>
+    <answer correct="false">It works only in the Editor</answer>
+    <answer correct="false">It returns null in builds</answer>
+    <answer correct="true">It scans the scene on every call</answer>
+    <answer correct="false">It creates a new Boss each time</answer>
+    <explanation lang="en">Find walks the active objects and compares names on each call. Find once in Start, or get a reference passed in, and cache it.</explanation>
+  </question>
+  <question id="prog_unity_087" level="3">
+    <prompt lang="en">Why use an object pool for bullets?</prompt>
+    <answer correct="false">Pooled bullets ignore collisions</answer>
+    <answer correct="false">It makes bullets fly straight</answer>
+    <answer correct="false">It lets bullets keep their speed</answer>
+    <answer correct="true">Reuse cuts Instantiate/Destroy costs</answer>
+    <explanation lang="en">Creating and destroying many objects costs CPU and makes garbage. A pool deactivates objects and reuses them later.</explanation>
+  </question>
+  <question id="prog_unity_088" level="3">
+    <prompt lang="en">Unlike WaitForSeconds, WaitForSecondsRealtime is not affected by what?</prompt>
+    <answer correct="false">The frame rate</answer>
+    <answer correct="true">Time.timeScale</answer>
+    <answer correct="false">Application focus</answer>
+    <answer correct="false">Physics updates</answer>
+    <explanation lang="en">WaitForSeconds uses scaled time, so it stalls when timeScale is 0. WaitForSecondsRealtime waits in real time.</explanation>
+  </question>
+  <question id="prog_unity_089" level="3">
+    <prompt lang="en">With Time.timeScale = 0, which of these keeps being called every frame?</prompt>
+    <answer correct="true">Update</answer>
+    <answer correct="false">FixedUpdate</answer>
+    <answer correct="false">Coroutines in WaitForSeconds</answer>
+    <answer correct="false">OnCollisionStay</answer>
+    <explanation lang="en">timeScale 0 stops FixedUpdate, physics and WaitForSeconds, but Update still runs with a deltaTime of 0.</explanation>
+  </question>
+  <question id="prog_unity_090" level="3">
+    <prompt lang="en">Two objects with colliders, one a trigger, overlap. What else does OnTriggerEnter need?</prompt>
+    <answer correct="false">Rigidbodies on both objects</answer>
+    <answer correct="false">Matching tags on both objects</answer>
+    <answer correct="true">A Rigidbody on at least one</answer>
+    <answer correct="false">Nothing; it fires on its own</answer>
+    <explanation lang="en">Trigger events need a Rigidbody (kinematic is fine) on at least one object. Two static colliders never report overlaps.</explanation>
+  </question>
+  <question id="prog_unity_091" level="3">
+    <prompt lang="en">For OnCollisionEnter (no triggers), what must at least one of the two objects have?</prompt>
+    <answer correct="true">A non-kinematic Rigidbody</answer>
+    <answer correct="false">Only a kinematic Rigidbody</answer>
+    <answer correct="false">A collider set as a trigger</answer>
+    <answer correct="false">A CharacterController</answer>
+    <explanation lang="en">Collision messages need a dynamic (non-kinematic) Rigidbody on at least one side. Triggers use OnTriggerEnter instead.</explanation>
+  </question>
+  <question id="prog_unity_092" level="3">
+    <prompt lang="en">Where can the Bullet layer be set to never collide with the Player layer?</prompt>
+    <answer correct="false">The Tag Manager's tag list</answer>
+    <answer correct="false">The camera's Culling Mask</answer>
+    <answer correct="true">The Layer Collision Matrix</answer>
+    <answer correct="false">The Rigidbody's Constraints</answer>
+    <explanation lang="en">Project Settings &gt; Physics has the Layer Collision Matrix, where each pair of layers can be set to collide or not.</explanation>
+  </question>
+  <question id="prog_unity_093" level="3">
+    <prompt lang="en">Which int is the layer mask that selects only layer 8?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="true">1 &lt;&lt; 8</answer>
+    <answer correct="false">1 &gt;&gt; 8</answer>
+    <answer correct="false">8 &lt;&lt; 1</answer>
+    <explanation lang="en">A LayerMask is a bit field: bit n stands for layer n, so 1 &lt;&lt; 8 selects only layer 8. LayerMask.GetMask builds one by name.</explanation>
+  </question>
+  <question id="prog_unity_094" level="3">
+    <prompt lang="en">What does Rigidbody interpolation fix?</prompt>
+    <answer correct="false">Objects passing through thin walls</answer>
+    <answer correct="true">Jitter between physics steps</answer>
+    <answer correct="false">Wrong mass on scaled objects</answer>
+    <answer correct="false">Collisions not being reported</answer>
+    <explanation lang="en">Physics runs at its own rate. Interpolation smooths the drawn position between steps; it doesn't change the simulation.</explanation>
+  </question>
+  <question id="prog_unity_095" level="3">
+    <prompt lang="en">A fast bullet sometimes passes through thin walls. Which Rigidbody setting helps?</prompt>
+    <answer correct="true">Continuous collision detection</answer>
+    <answer correct="false">Discrete collision detection</answer>
+    <answer correct="false">Interpolation set to Extrapolate</answer>
+    <answer correct="false">A higher Rigidbody mass</answer>
+    <explanation lang="en">Discrete detection checks only at each step, so fast objects can tunnel. Continuous detection sweeps the motion between steps.</explanation>
+  </question>
+  <question id="prog_unity_096" level="3">
+    <prompt lang="en">Destroy(enemy) ran last frame, but a field still holds it. What does enemy == null return?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">A NullReferenceException</answer>
+    <answer correct="false">A MissingReferenceException</answer>
+    <answer correct="true">true</answer>
+    <explanation lang="en">Unity overloads == for its objects, so a destroyed object compares equal to null even though the C# reference isn't null.</explanation>
+  </question>
+  <question id="prog_unity_097" level="3">
+    <prompt lang="en">Which of these field types does Unity's serializer not show in the Inspector?</prompt>
+    <answer correct="false">List&lt;Vector3&gt;</answer>
+    <answer correct="true">Dictionary&lt;int, int&gt;</answer>
+    <answer correct="false">Color[]</answer>
+    <answer correct="false">GameObject</answer>
+    <explanation lang="en">Unity's serializer doesn't support dictionaries. Lists and arrays of supported types, like List&lt;Vector3&gt; and Color[], do work.</explanation>
+  </question>
+  <question id="prog_unity_098" level="3">
+    <prompt lang="en">Which attribute on class Stats lets a public Stats field show in the Inspector?</prompt>
+    <answer correct="true">[System.Serializable]</answer>
+    <answer correct="false">[ExecuteInEditMode]</answer>
+    <answer correct="false">[RequireComponent]</answer>
+    <answer correct="false">[DisallowMultipleComponent]</answer>
+    <explanation lang="en">A custom class or struct must be marked [System.Serializable] for Unity to serialize it inline inside a component.</explanation>
+  </question>
+  <question id="prog_unity_099" level="3">
+    <prompt lang="en">What is the right way to create an Enemy component on GameObject go at runtime?</prompt>
+    <answer correct="false">go.Add(new Enemy())</answer>
+    <answer correct="true">go.AddComponent&lt;Enemy&gt;()</answer>
+    <answer correct="false">go.components.Add(new Enemy())</answer>
+    <answer correct="false">new Enemy(go)</answer>
+    <explanation lang="en">MonoBehaviours must be created with AddComponent. Using new gives a broken object Unity doesn't manage, and logs a warning.</explanation>
+  </question>
+  <question id="prog_unity_100" level="3">
+    <prompt lang="en">Why does Transform store rotation as a Quaternion, not as Euler angles?</prompt>
+    <answer correct="false">It takes less memory than 3 floats</answer>
+    <answer correct="false">GPUs can only read quaternions</answer>
+    <answer correct="true">It avoids gimbal lock</answer>
+    <answer correct="false">It keeps angles in whole degrees</answer>
+    <explanation lang="en">Quaternions have no gimbal lock and interpolate smoothly. The Inspector shows Euler angles just for convenience.</explanation>
+  </question>
+  <question id="prog_unity_101" level="3">
+    <prompt lang="en">Which call makes a rotation of 90 degrees around the Y axis?</prompt>
+    <answer correct="false">new Quaternion(0, 90, 0, 0)</answer>
+    <answer correct="false">Quaternion.Euler(90, 0, 0)</answer>
+    <answer correct="false">Quaternion.Angle(0, 90, 0)</answer>
+    <answer correct="true">Quaternion.Euler(0, 90, 0)</answer>
+    <explanation lang="en">Quaternion.Euler takes angles in degrees around X, Y and Z. A quaternion's x, y, z and w are not angles.</explanation>
+  </question>
+  <question id="prog_unity_102" level="3">
+    <prompt lang="en">What does transform.Rotate(0, 90 * Time.deltaTime, 0) in Update do?</prompt>
+    <answer correct="false">Turns 90 degrees once, then stops</answer>
+    <answer correct="false">Faces 90 degrees each frame</answer>
+    <answer correct="false">Turns 90 degrees per frame around X</answer>
+    <answer correct="true">Spins 90 degrees a second around Y</answer>
+    <explanation lang="en">Rotate adds to the current rotation on each call. Scaled by deltaTime, the steps add up to 90 degrees every second.</explanation>
+  </question>
+  <question id="prog_unity_103" level="3">
+    <prompt lang="en">Parent scale is (2, 2, 2) and the child's localScale is (1, 1, 1). How big does the child look?</prompt>
+    <answer correct="false">Its normal size</answer>
+    <answer correct="false">Half its normal size</answer>
+    <answer correct="true">Twice its normal size</answer>
+    <answer correct="false">Four times its normal size</answer>
+    <explanation lang="en">Scale multiplies down the hierarchy, so the child's world scale (lossyScale) is 2. A child's scale is relative to its parent.</explanation>
+  </question>
+  <question id="prog_unity_104" level="3">
+    <prompt lang="en">Which Canvas Scaler mode makes the UI grow and shrink with the screen resolution?</prompt>
+    <answer correct="true">Scale With Screen Size</answer>
+    <answer correct="false">Constant Pixel Size</answer>
+    <answer correct="false">Constant Physical Size</answer>
+    <answer correct="false">Expand To Fit</answer>
+    <explanation lang="en">Scale With Screen Size scales the UI from a reference resolution. Constant Pixel Size keeps sizes fixed in pixels.</explanation>
+  </question>
+  <question id="prog_unity_105" level="3">
+    <prompt lang="en">Which component on a Canvas lets its UI elements receive clicks?</prompt>
+    <answer correct="false">Canvas Group</answer>
+    <answer correct="false">Physics Raycaster</answer>
+    <answer correct="false">Layout Element</answer>
+    <answer correct="true">Graphic Raycaster</answer>
+    <explanation lang="en">The Graphic Raycaster finds which UI graphics are under the pointer for the EventSystem. Physics Raycaster is for 3D objects.</explanation>
+  </question>
+  <question id="prog_unity_106" level="3">
+    <prompt lang="en">Inside one Canvas, which UI element is drawn on top?</prompt>
+    <answer correct="false">The one higher in the Hierarchy</answer>
+    <answer correct="true">The one lower in the Hierarchy</answer>
+    <answer correct="false">The one with the bigger Z</answer>
+    <answer correct="false">The one created first</answer>
+    <explanation lang="en">Within a Canvas, siblings draw in Hierarchy order, so the last child is drawn last and appears on top.</explanation>
+  </question>
+  <question id="prog_unity_107" level="3">
+    <prompt lang="en">Which two file types describe a UI Toolkit layout and its styles?</prompt>
+    <answer correct="false">XAML and CSS</answer>
+    <answer correct="true">UXML and USS</answer>
+    <answer correct="false">HTML and SCSS</answer>
+    <answer correct="false">JSON and USS</answer>
+    <explanation lang="en">UI Toolkit builds UI from UXML files and styles it with USS, a CSS-like language. A UIDocument shows it in a scene.</explanation>
+  </question>
+  <question id="prog_unity_108" level="3">
+    <prompt lang="en">What does Has Exit Time mean on an Animator transition?</prompt>
+    <answer correct="false">Fires only when a trigger is set</answer>
+    <answer correct="false">Exits the state machine at the end</answer>
+    <answer correct="false">Plays the clip backward first</answer>
+    <answer correct="true">Waits for a point in the clip</answer>
+    <explanation lang="en">With Has Exit Time, the transition can start only once the clip reaches its exit time (a normalized point), plus any conditions.</explanation>
+  </question>
+  <question id="prog_unity_109" level="3">
+    <prompt lang="en">What does Apply Root Motion on an Animator do?</prompt>
+    <answer correct="false">Moves the camera with the root</answer>
+    <answer correct="false">Locks the character to the ground</answer>
+    <answer correct="false">Plays animations on the root only</answer>
+    <answer correct="true">Lets the animation move the object</answer>
+    <explanation lang="en">With root motion, movement recorded in the clip, like a walk's forward step, moves the GameObject's Transform.</explanation>
+  </question>
+  <question id="prog_unity_110" level="3">
+    <prompt lang="en">What is a Blend Tree used for?</prompt>
+    <answer correct="true">Blending clips by a parameter</answer>
+    <answer correct="false">Merging several meshes into one</answer>
+    <answer correct="false">Baking lights into a texture</answer>
+    <answer correct="false">Sorting UI elements by depth</answer>
+    <explanation lang="en">A Blend Tree blends clips such as idle, walk and run by parameters like Speed, so the motion changes smoothly.</explanation>
+  </question>
+  <question id="prog_unity_111" level="3">
+    <prompt lang="en">What does setting an AudioSource's Spatial Blend to 1 (3D) do?</prompt>
+    <answer correct="false">The clip plays in surround only</answer>
+    <answer correct="false">The clip loops forever</answer>
+    <answer correct="true">Volume and pan depend on position</answer>
+    <answer correct="false">The sound ignores the listener</answer>
+    <explanation lang="en">A 3D sound fades with distance and pans by direction relative to the AudioListener. At 0 (2D) it sounds the same everywhere.</explanation>
+  </question>
+  <question id="prog_unity_112" level="3">
+    <prompt lang="en">What is true of a light set to Baked mode at runtime?</prompt>
+    <answer correct="false">It casts live shadows each frame</answer>
+    <answer correct="false">It lights moving objects directly</answer>
+    <answer correct="true">Its light comes from lightmaps</answer>
+    <answer correct="false">It can change color in Play mode</answer>
+    <explanation lang="en">Baked lighting is precomputed into lightmaps in the Editor. It is cheap at runtime but can't change or directly light moving objects.</explanation>
+  </question>
+  <question id="prog_unity_113" level="3">
+    <prompt lang="en">Which ForceMode gives an instant kick that takes the body's mass into account?</prompt>
+    <answer correct="true">Impulse</answer>
+    <answer correct="false">VelocityChange</answer>
+    <answer correct="false">Acceleration</answer>
+    <answer correct="false">Force</answer>
+    <explanation lang="en">Impulse is an instant push that uses mass. VelocityChange ignores mass; Force and Acceleration act over time.</explanation>
+  </question>
+  <question id="prog_unity_114" level="3">
+    <prompt lang="en">In Unity 6, which window sets the target platform and scene list for a build?</prompt>
+    <answer correct="false">Package Manager</answer>
+    <answer correct="true">Build Profiles</answer>
+    <answer correct="false">Project Settings &gt; Editor</answer>
+    <answer correct="false">Unity Hub's Installs page</answer>
+    <explanation lang="en">In Unity 6, Build Profiles replaces Build Settings and holds the platform, the scene list and the build options.</explanation>
+  </question>
+  <question id="prog_unity_115" level="3">
+    <prompt lang="en">What does Unpack Prefab do to a prefab instance in the scene?</prompt>
+    <answer correct="true">Turns it into plain GameObjects</answer>
+    <answer correct="false">Deletes the prefab asset</answer>
+    <answer correct="false">Opens it in Prefab Mode</answer>
+    <answer correct="false">Splits it into one file per child</answer>
+    <explanation lang="en">Unpacking cuts the link to the prefab: the objects stay in the scene, but later prefab changes no longer reach them.</explanation>
+  </question>
+  <question id="prog_unity_116" level="3">
+    <prompt lang="en">Which render pipeline targets high-end PCs and consoles rather than mobile?</prompt>
+    <answer correct="false">URP</answer>
+    <answer correct="false">Built-in</answer>
+    <answer correct="true">HDRP</answer>
+    <answer correct="false">SRP Core</answer>
+    <explanation lang="en">HDRP targets high-end graphics on powerful PCs and consoles. URP covers a wide range of platforms, mobile included.</explanation>
+  </question>
+  <question id="prog_unity_117" level="3">
+    <prompt lang="en">What is Shader Graph?</prompt>
+    <answer correct="false">A chart of GPU frame times per pass</answer>
+    <answer correct="true">A node editor for making shaders</answer>
+    <answer correct="false">A tool that bakes lightmaps</answer>
+    <answer correct="false">A list of shader compile errors</answer>
+    <explanation lang="en">Shader Graph builds shaders by connecting visual nodes, without writing shader code by hand.</explanation>
+  </question>
+  <question id="prog_unity_118" level="3">
+    <prompt lang="en">Which component does Cinemachine need on the Unity Camera itself?</prompt>
+    <answer correct="false">CinemachineTarget</answer>
+    <answer correct="true">CinemachineBrain</answer>
+    <answer correct="false">CameraFollow</answer>
+    <answer correct="false">PhysicsRaycaster</answer>
+    <explanation lang="en">The CinemachineBrain on the real camera applies the active Cinemachine camera and blends smoothly between cameras.</explanation>
+  </question>
+  <question id="prog_unity_119" level="3">
+    <prompt lang="en">Which window shows how much CPU time each script takes in a frame?</prompt>
+    <answer correct="false">Console</answer>
+    <answer correct="false">Frame Debugger</answer>
+    <answer correct="true">Profiler</answer>
+    <answer correct="false">Inspector</answer>
+    <explanation lang="en">The Profiler records CPU and GPU time, memory and more per frame. The Frame Debugger steps through draw calls instead.</explanation>
+  </question>
+  <question id="prog_unity_120" level="3">
+    <prompt lang="en">Which project folder should not be committed to version control?</prompt>
+    <answer correct="false">Assets</answer>
+    <answer correct="false">ProjectSettings</answer>
+    <answer correct="true">Library</answer>
+    <answer correct="false">Packages</answer>
+    <explanation lang="en">Library is a local cache Unity rebuilds from Assets. Assets, Packages and ProjectSettings define the project and are committed.</explanation>
+  </question>
+  <question id="prog_unity_121" level="4">
+    <prompt lang="en">A component is disabled on an active GameObject. Which of its methods still runs at load?</prompt>
+    <answer correct="true">Awake</answer>
+    <answer correct="false">Start</answer>
+    <answer correct="false">Update</answer>
+    <answer correct="false">OnEnable</answer>
+    <explanation lang="en">Awake is called even for a disabled component on an active GameObject. Start, OnEnable and Update wait until it's enabled.</explanation>
+  </question>
+  <question id="prog_unity_122" level="4">
+    <prompt lang="en">What does Time.deltaTime return when read inside FixedUpdate?</prompt>
+    <answer correct="false">The last rendered frame's time</answer>
+    <answer correct="false">Always 0</answer>
+    <answer correct="false">The time since startup</answer>
+    <answer correct="true">Time.fixedDeltaTime</answer>
+    <explanation lang="en">Inside FixedUpdate, Unity makes deltaTime return fixedDeltaTime, so the same code works in both methods.</explanation>
+  </question>
+  <question id="prog_unity_123" level="4">
+    <prompt lang="en">Can GameObject.Find return a GameObject that is inactive?</prompt>
+    <answer correct="true">No, it returns only active ones</answer>
+    <answer correct="false">Yes, any object in the scene</answer>
+    <answer correct="false">Yes, if it has a matching tag</answer>
+    <answer correct="false">Only in builds, not the Editor</answer>
+    <explanation lang="en">GameObject.Find returns only active GameObjects, so an object that starts deactivated can't be found this way.</explanation>
+  </question>
+  <question id="prog_unity_124" level="4">
+    <prompt lang="en">What does [HideInInspector] on a public int field do?</prompt>
+    <answer correct="false">Stops Unity from serializing it</answer>
+    <answer correct="true">Hides it, but it is still saved</answer>
+    <answer correct="false">Makes it private to other scripts</answer>
+    <answer correct="false">Shows it only in Play mode</answer>
+    <explanation lang="en">[HideInInspector] only hides the field; Unity still saves its value. [NonSerialized] is what stops serialization.</explanation>
+  </question>
+  <question id="prog_unity_125" level="4">
+    <prompt lang="en">Which call converts a point from an object's local space to world space?</prompt>
+    <answer correct="false">transform.InverseTransformPoint(p)</answer>
+    <answer correct="true">transform.TransformPoint(p)</answer>
+    <answer correct="false">transform.LocalToWorld(p)</answer>
+    <answer correct="false">transform.ToWorld(p)</answer>
+    <explanation lang="en">TransformPoint applies position, rotation and scale to go from local to world. InverseTransformPoint goes the other way.</explanation>
+  </question>
+  <question id="prog_unity_126" level="4">
+    <prompt lang="en">A coroutine is running, and the script's enabled is set to false. What happens to it?</prompt>
+    <answer correct="false">It stops for good</answer>
+    <answer correct="true">It keeps running</answer>
+    <answer correct="false">It pauses until re-enabled</answer>
+    <answer correct="false">It restarts from the top</answer>
+    <explanation lang="en">Disabling a MonoBehaviour doesn't stop its coroutines. Deactivating the GameObject or destroying the script does.</explanation>
+  </question>
+  <question id="prog_unity_127" level="4">
+    <prompt lang="en">enemy was destroyed. Why does enemy?.TakeHit() still call TakeHit()?</prompt>
+    <answer correct="true">?. ignores Unity's overloaded ==</answer>
+    <answer correct="false">?. is not allowed in Unity C#</answer>
+    <answer correct="false">?. only works on structs</answer>
+    <answer correct="false">?. runs on another thread</answer>
+    <explanation lang="en">?. and ?? check the real C# reference and skip Unity's custom == operator, so a destroyed object isn't treated as null.</explanation>
+  </question>
+  <question id="prog_unity_128" level="4">
+    <prompt lang="en">StartCoroutine(Fade()) is running. Why does StopCoroutine(Fade()) not stop it?</prompt>
+    <answer correct="false">StopCoroutine works only on strings</answer>
+    <answer correct="false">Coroutines can never be stopped</answer>
+    <answer correct="false">It only stops at the next yield</answer>
+    <answer correct="true">Fade() builds a new iterator</answer>
+    <explanation lang="en">Each Fade() call creates a new IEnumerator. Keep the Coroutine that StartCoroutine returns and pass that to StopCoroutine.</explanation>
+  </question>
+  <question id="prog_unity_129" level="4">
+    <prompt lang="en">In Unity 6, which line waits one frame inside an async method?</prompt>
+    <answer correct="false">await Task.Yield(Frame.Next);</answer>
+    <answer correct="false">await Awaitable.WaitFrameAsync(1);</answer>
+    <answer correct="false">yield return Awaitable.Next;</answer>
+    <answer correct="true">await Awaitable.NextFrameAsync();</answer>
+    <explanation lang="en">Awaitable.NextFrameAsync resumes on the next frame. Unity 6 also has WaitForSecondsAsync, FixedUpdateAsync and EndOfFrameAsync.</explanation>
+  </question>
+  <question id="prog_unity_130" level="4">
+    <prompt lang="en">After await Awaitable.BackgroundThreadAsync(), why go back to the main thread to use transform?</prompt>
+    <answer correct="false">Background threads run far slower</answer>
+    <answer correct="false">Transforms are locked during Update</answer>
+    <answer correct="true">Most Unity APIs only work there</answer>
+    <answer correct="false">The GC runs only on that thread</answer>
+    <explanation lang="en">Most UnityEngine APIs, Transform included, must be used on the main thread. await Awaitable.MainThreadAsync() returns there.</explanation>
+  </question>
+  <question id="prog_unity_131" level="4">
+    <prompt lang="en">In Unity 6, which MonoBehaviour token is canceled when the object is destroyed?</prompt>
+    <answer correct="false">exitCancellationToken</answer>
+    <answer correct="false">disableToken</answer>
+    <answer correct="false">lifetimeToken</answer>
+    <answer correct="true">destroyCancellationToken</answer>
+    <explanation lang="en">MonoBehaviour.destroyCancellationToken is canceled on destroy, so async code can stop instead of touching a dead object.</explanation>
+  </question>
+  <question id="prog_unity_132" level="4">
+    <prompt lang="en">In Unity 6, what is the new name of Rigidbody.velocity?</prompt>
+    <answer correct="false">moveVelocity</answer>
+    <answer correct="true">linearVelocity</answer>
+    <answer correct="false">worldVelocity</answer>
+    <answer correct="false">currentVelocity</answer>
+    <explanation lang="en">Unity 6 renamed Rigidbody.velocity to linearVelocity, and drag and angularDrag to linearDamping and angularDamping.</explanation>
+  </question>
+  <question id="prog_unity_133" level="4">
+    <prompt lang="en">Why is go.CompareTag("Enemy") preferred over go.tag == "Enemy"?</prompt>
+    <answer correct="false">It also checks the layer</answer>
+    <answer correct="false">It ignores letter case</answer>
+    <answer correct="false">It works on inactive objects only</answer>
+    <answer correct="true">It avoids allocating a string</answer>
+    <explanation lang="en">Reading go.tag allocates a new string every time. CompareTag compares the tag without that allocation.</explanation>
+  </question>
+  <question id="prog_unity_134" level="4">
+    <prompt lang="en">Which line in Update creates garbage for the GC every frame?</prompt>
+    <answer correct="true">label.text = "Score: " + score;</answer>
+    <answer correct="false">score += 1;</answer>
+    <answer correct="false">pos.x += speed * Time.deltaTime;</answer>
+    <answer correct="false">rb.AddForce(Vector3.up);</answer>
+    <explanation lang="en">String concatenation builds a new string every frame for the GC to clean up. Update the text only when the score changes.</explanation>
+  </question>
+  <question id="prog_unity_135" level="4">
+    <prompt lang="en">In the Profiler's CPU module, which column shows the memory a call allocated?</prompt>
+    <answer correct="true">GC Alloc</answer>
+    <answer correct="false">Self ms</answer>
+    <answer correct="false">Calls</answer>
+    <answer correct="false">Total</answer>
+    <explanation lang="en">GC Alloc shows the managed memory each call allocated in the frame. Steady allocations in Update lead to GC spikes.</explanation>
+  </question>
+  <question id="prog_unity_136" level="4">
+    <prompt lang="en">To connect the Profiler to a game running on a phone, which build option is needed?</prompt>
+    <answer correct="false">Compressed Build</answer>
+    <answer correct="false">Strip Engine Code</answer>
+    <answer correct="false">Server Build</answer>
+    <answer correct="true">Development Build</answer>
+    <explanation lang="en">The Profiler can connect only to a player built as a Development Build. Autoconnect Profiler links it right at startup.</explanation>
+  </question>
+  <question id="prog_unity_137" level="4">
+    <prompt lang="en">A non-kinematic Rigidbody has a MeshCollider. What must be enabled on that collider?</prompt>
+    <answer correct="false">Is Trigger</answer>
+    <answer correct="false">Provides Contacts</answer>
+    <answer correct="true">Convex</answer>
+    <answer correct="false">Use Gravity</answer>
+    <explanation lang="en">Dynamic Rigidbodies support only convex MeshColliders. Concave mesh colliders are for static or kinematic objects.</explanation>
+  </question>
+  <question id="prog_unity_138" level="4">
+    <prompt lang="en">What is a cheap way to give one Rigidbody a complex collision shape?</prompt>
+    <answer correct="false">One large concave MeshCollider</answer>
+    <answer correct="false">A tiny collider on every vertex</answer>
+    <answer correct="true">Primitive colliders on children</answer>
+    <answer correct="false">A trigger around the model</answer>
+    <explanation lang="en">Colliders on child objects combine into a compound collider for the parent's Rigidbody. Primitives cost far less than meshes.</explanation>
+  </question>
+  <question id="prog_unity_139" level="4">
+    <prompt lang="en">A kinematic Rigidbody moves into a dynamic one. What happens?</prompt>
+    <answer correct="false">Both stop at once</answer>
+    <answer correct="true">The dynamic one is pushed away</answer>
+    <answer correct="false">They pass through each other</answer>
+    <answer correct="false">The kinematic one bounces</answer>
+    <explanation lang="en">Kinematic bodies ignore forces but still push dynamic bodies, as if with infinite mass. Move them with MovePosition.</explanation>
+  </question>
+  <question id="prog_unity_140" level="4">
+    <prompt lang="en">Does GetComponentInChildren&lt;T&gt;() check the GameObject it is called on?</prompt>
+    <answer correct="true">Yes, it checks itself first</answer>
+    <answer correct="false">No, only its children</answer>
+    <answer correct="false">No, only the direct children</answer>
+    <answer correct="false">Only if it has no children</answer>
+    <explanation lang="en">GetComponentInChildren checks the object itself first, then its children depth-first. Inactive children are skipped by default.</explanation>
+  </question>
+  <question id="prog_unity_141" level="4">
+    <prompt lang="en">What does [RequireComponent(typeof(Rigidbody))] on a script do?</prompt>
+    <answer correct="false">Throws if no Rigidbody is found</answer>
+    <answer correct="true">Adds one when the script is added</answer>
+    <answer correct="false">Makes the Rigidbody kinematic</answer>
+    <answer correct="false">Searches the parents for a Rigidbody</answer>
+    <explanation lang="en">Adding the script adds the required component too, and the Editor blocks removing it while the script is there.</explanation>
+  </question>
+  <question id="prog_unity_142" level="4">
+    <prompt lang="en">bulletPrefab is a field of type Bullet. What does Instantiate(bulletPrefab) return?</prompt>
+    <answer correct="false">The Bullet on the prefab asset</answer>
+    <answer correct="false">The clone's GameObject</answer>
+    <answer correct="true">The Bullet on the new clone</answer>
+    <answer correct="false">The clone's Transform</answer>
+    <explanation lang="en">Instantiate clones the whole GameObject and returns the type it was given: here, the Bullet component of the copy.</explanation>
+  </question>
+  <question id="prog_unity_143" level="4">
+    <prompt lang="en">Base prefab speed goes from 5 to 8. A variant overrode speed to 6. What is the variant's speed?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">14</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="en">An override in the variant wins over the base. Properties the variant didn't override follow the base prefab's new values.</explanation>
+  </question>
+  <question id="prog_unity_144" level="4">
+    <prompt lang="en">In the Editor, a ScriptableObject's value is changed in Play mode. What happens on exit?</prompt>
+    <answer correct="true">The change stays saved in the asset</answer>
+    <answer correct="false">It reverts like scene objects</answer>
+    <answer correct="false">Unity asks whether to keep it</answer>
+    <answer correct="false">The asset gets deleted</answer>
+    <explanation lang="en">ScriptableObjects are assets, so Play mode changes persist in the Editor. In a build, changes are lost when the game closes.</explanation>
+  </question>
+  <question id="prog_unity_145" level="4">
+    <prompt lang="en">How can one script's Awake be made to run before another script's Awake?</prompt>
+    <answer correct="true">Script Execution Order settings</answer>
+    <answer correct="false">Name it alphabetically first</answer>
+    <answer correct="false">Place it higher in the Hierarchy view</answer>
+    <answer correct="false">Add it to the object first</answer>
+    <explanation lang="en">Project Settings &gt; Script Execution Order, or [DefaultExecutionOrder(-100)], sets the order. Hierarchy order isn't guaranteed.</explanation>
+  </question>
+  <question id="prog_unity_146" level="4">
+    <prompt lang="en">Why put a script that uses the UnityEditor namespace in a folder named Editor?</prompt>
+    <answer correct="false">It runs faster in the Editor</answer>
+    <answer correct="false">It loads before other scripts</answer>
+    <answer correct="false">It can't be seen by Git</answer>
+    <answer correct="true">It is left out of player builds</answer>
+    <explanation lang="en">Scripts in Editor folders go into editor-only assemblies, so UnityEditor code doesn't break the player build.</explanation>
+  </question>
+  <question id="prog_unity_147" level="4">
+    <prompt lang="en">In the Input System, which InputAction event usually handles a button press?</prompt>
+    <answer correct="false">canceled</answer>
+    <answer correct="false">released</answer>
+    <answer correct="true">performed</answer>
+    <answer correct="false">onPress</answer>
+    <explanation lang="en">An action raises started, performed and canceled. For a simple button, performed fires when it is pressed.</explanation>
+  </question>
+  <question id="prog_unity_148" level="4">
+    <prompt lang="en">Where is a project switched between the old Input Manager and the Input System?</prompt>
+    <answer correct="false">Package Manager: Input mode</answer>
+    <answer correct="false">Preferences: Input Device</answer>
+    <answer correct="true">Player &gt; Active Input Handling</answer>
+    <answer correct="false">Build Profiles: Input backend</answer>
+    <explanation lang="en">Project Settings &gt; Player has Active Input Handling: Input Manager (Old), Input System Package (New) or Both.</explanation>
+  </question>
+  <question id="prog_unity_149" level="4">
+    <prompt lang="en">In the old Input Manager, how does GetAxisRaw("Horizontal") differ from GetAxis?</prompt>
+    <answer correct="false">It returns degrees, not units</answer>
+    <answer correct="true">No smoothing: -1, 0 or 1 for keys</answer>
+    <answer correct="false">It ignores gamepads entirely</answer>
+    <answer correct="false">It reads the mouse, not the keys</answer>
+    <explanation lang="en">GetAxis smooths keyboard input toward -1..1 over time. GetAxisRaw returns the raw value, so keys give -1, 0 or 1.</explanation>
+  </question>
+  <question id="prog_unity_150" level="4">
+    <prompt lang="en">What happens the first time a script reads renderer.material?</prompt>
+    <answer correct="false">It changes the shared asset for all</answer>
+    <answer correct="true">It makes a copy for this renderer</answer>
+    <answer correct="false">It returns null until set</answer>
+    <answer correct="false">It reloads the shader</answer>
+    <explanation lang="en">renderer.material clones the material for that renderer, so changes don't affect others. sharedMaterial edits the asset itself.</explanation>
+  </question>
+  <question id="prog_unity_151" level="4">
+    <prompt lang="en">How do moving objects receive the scene's baked lighting?</prompt>
+    <answer correct="false">From the lightmaps directly</answer>
+    <answer correct="false">From Reflection Probes only</answer>
+    <answer correct="false">Only from realtime lights</answer>
+    <answer correct="true">From Light Probes</answer>
+    <explanation lang="en">Light Probes store baked light at points in space, and moving objects sample them. Lightmaps cover only static objects.</explanation>
+  </question>
+  <question id="prog_unity_152" level="4">
+    <prompt lang="en">After switching a project to URP, Built-in materials turn magenta. Why?</prompt>
+    <answer correct="true">Their shaders don't run in URP</answer>
+    <answer correct="false">URP needs bigger textures</answer>
+    <answer correct="false">The scene's lighting wasn't baked</answer>
+    <answer correct="false">The meshes lost their UVs</answer>
+    <explanation lang="en">Magenta means the shader can't run in the current pipeline. Built-in materials must be converted or switched to URP shaders.</explanation>
+  </question>
+  <question id="prog_unity_153" level="4">
+    <prompt lang="en">Two active Cinemachine cameras have different priorities. Which one goes live?</prompt>
+    <answer correct="true">The one with higher priority</answer>
+    <answer correct="false">The one created first</answer>
+    <answer correct="false">The one nearer the player</answer>
+    <answer correct="false">The one lower in the Hierarchy</answer>
+    <explanation lang="en">The CinemachineBrain shows the active Cinemachine camera with the highest priority and blends when that changes.</explanation>
+  </question>
+  <question id="prog_unity_154" level="4">
+    <prompt lang="en">An asset was loaded with Addressables.LoadAssetAsync. What frees it when done?</prompt>
+    <answer correct="false">Destroy(handle)</answer>
+    <answer correct="false">Resources.UnloadAsset(handle)</answer>
+    <answer correct="true">Addressables.Release(handle)</answer>
+    <answer correct="false">GC.Collect()</answer>
+    <explanation lang="en">Addressables counts references. Releasing the handle lets it unload the asset and its bundle once nothing else uses them.</explanation>
+  </question>
+  <question id="prog_unity_155" level="4">
+    <prompt lang="en">What is a drawback of putting many assets in a Resources folder?</prompt>
+    <answer correct="true">They're all built in, used or not</answer>
+    <answer correct="false">They can't be loaded from code</answer>
+    <answer correct="false">They can be loaded only in the Editor</answer>
+    <answer correct="false">They can't hold prefabs</answer>
+    <explanation lang="en">Everything in Resources is packed into the build and indexed at startup. Addressables load only what's needed.</explanation>
+  </question>
+  <question id="prog_unity_156" level="4">
+    <prompt lang="en">Why do team projects keep Asset Serialization set to Force Text, the default?</prompt>
+    <answer correct="false">Builds become smaller on mobile</answer>
+    <answer correct="true">Scenes can be diffed and merged</answer>
+    <answer correct="false">Assets import much faster</answer>
+    <answer correct="false">Scripts compile faster in CI</answer>
+    <explanation lang="en">Force Text saves scenes, prefabs and assets as YAML text, so version control can show diffs and merge changes.</explanation>
+  </question>
+  <question id="prog_unity_157" level="4">
+    <prompt lang="en">An active, enabled component's GameObject is destroyed. Which runs first?</prompt>
+    <answer correct="false">OnDestroy, then OnDisable</answer>
+    <answer correct="false">Only OnDestroy</answer>
+    <answer correct="false">Only OnDisable</answer>
+    <answer correct="true">OnDisable, then OnDestroy</answer>
+    <explanation lang="en">Destroying an active object disables the component first, so OnDisable runs before OnDestroy.</explanation>
+  </question>
+  <question id="prog_unity_158" level="4">
+    <prompt lang="en">How can a character play a shooting clip while its legs keep running?</prompt>
+    <answer correct="false">Two Animators on the same object</answer>
+    <answer correct="true">A layer with an upper-body Avatar Mask</answer>
+    <answer correct="false">A Blend Tree of shoot and run clips</answer>
+    <answer correct="false">Root motion on the arms only</answer>
+    <explanation lang="en">A second Animator layer with an Avatar Mask can play the shooting clip on the upper body while the base layer keeps running.</explanation>
+  </question>
+  <question id="prog_unity_159" level="4">
+    <prompt lang="en">Which AudioClip load type suits long background music?</prompt>
+    <answer correct="true">Streaming</answer>
+    <answer correct="false">Decompress On Load</answer>
+    <answer correct="false">Compressed In Memory</answer>
+    <answer correct="false">Preload Only</answer>
+    <explanation lang="en">Streaming decodes the music from disk while it plays, using little memory. Decompress On Load suits short, frequent effects.</explanation>
+  </question>
+  <question id="prog_unity_160" level="4">
+    <prompt lang="en">What does occlusion culling skip rendering?</prompt>
+    <answer correct="true">Objects hidden behind others</answer>
+    <answer correct="false">Objects outside the camera view</answer>
+    <answer correct="false">Objects without a Collider</answer>
+    <answer correct="false">Objects far from the AudioListener</answer>
+    <explanation lang="en">Frustum culling skips what is outside the view. Occlusion culling, from baked data, also skips objects hidden behind walls.</explanation>
+  </question>
+  <question id="prog_unity_161" level="5">
+    <prompt lang="en">In Unity 6, why should one Awaitable instance not be awaited twice?</prompt>
+    <answer correct="false">The second await always deadlocks</answer>
+    <answer correct="false">It leaks a thread each time</answer>
+    <answer correct="true">Instances are pooled and reused</answer>
+    <answer correct="false">The compiler forbids it</answer>
+    <explanation lang="en">Unity pools Awaitable objects to avoid allocations, so after one completes, other code may reuse the same instance.</explanation>
+  </question>
+  <question id="prog_unity_162" level="5">
+    <prompt lang="en">Why is FindAnyObjectByType&lt;T&gt;() faster than FindFirstObjectByType&lt;T&gt;()?</prompt>
+    <answer correct="true">It may return any match</answer>
+    <answer correct="false">It searches only the active scene</answer>
+    <answer correct="false">It reads a cache built at load</answer>
+    <answer correct="false">It runs on a worker thread</answer>
+    <explanation lang="en">FindFirstObjectByType must find the first match. FindAnyObjectByType may return any match, so it can do less work.</explanation>
+  </question>
+  <question id="prog_unity_163" level="5">
+    <prompt lang="en">By default, can Physics.Raycast hit trigger colliders?</prompt>
+    <answer correct="false">No, triggers are always skipped</answer>
+    <answer correct="true">Yes, Queries Hit Triggers is on</answer>
+    <answer correct="false">Only on the Ignore Raycast layer</answer>
+    <answer correct="false">Only with RaycastAll</answer>
+    <explanation lang="en">Queries Hit Triggers is on by default. Pass QueryTriggerInteraction.Ignore to a single raycast to skip triggers.</explanation>
+  </question>
+  <question id="prog_unity_164" level="5">
+    <prompt lang="en">A ray starts inside a box collider. Does Physics.Raycast report that box?</prompt>
+    <answer correct="false">Yes, at distance 0</answer>
+    <answer correct="false">Yes, at the far side of the box</answer>
+    <answer correct="true">No, it doesn't detect it</answer>
+    <answer correct="false">Only if the box is a trigger</answer>
+    <explanation lang="en">Raycasts don't detect colliders that contain the ray's origin. Start the ray outside, or use an overlap test.</explanation>
+  </question>
+  <question id="prog_unity_165" level="5">
+    <prompt lang="en">In the Editor, what advantage does TryGetComponent have over GetComponent?</prompt>
+    <answer correct="false">It searches child objects too</answer>
+    <answer correct="true">It doesn't allocate when missing</answer>
+    <answer correct="false">It adds the component if absent</answer>
+    <answer correct="false">It's the only thread-safe one</answer>
+    <explanation lang="en">In the Editor, GetComponent allocates a fake-null object when the component is missing, for a better error. TryGetComponent doesn't.</explanation>
+  </question>
+  <question id="prog_unity_166" level="5">
+    <prompt lang="en">Right after Instantiate(prefab) returns, which methods have already run on the active clone?</prompt>
+    <answer correct="false">Awake, OnEnable and Start</answer>
+    <answer correct="false">Only the constructor</answer>
+    <answer correct="false">None of them yet</answer>
+    <answer correct="true">Awake and OnEnable</answer>
+    <explanation lang="en">Awake and OnEnable run inside Instantiate. Start is delayed until just before the clone's first Update.</explanation>
+  </question>
+  <question id="prog_unity_167" level="5">
+    <prompt lang="en">How can the auto-property public int Hp { get; private set; } show in the Inspector?</prompt>
+    <answer correct="false">[SerializeField] on the getter</answer>
+    <answer correct="false">[Serializable] on the property</answer>
+    <answer correct="false">Make the setter public</answer>
+    <answer correct="true">[field: SerializeField] on it</answer>
+    <explanation lang="en">[field: SerializeField] targets the compiler-generated backing field, which Unity serializes like any private field.</explanation>
+  </question>
+  <question id="prog_unity_168" level="5">
+    <prompt lang="en">List&lt;Weapon&gt; holds a Sword, a subclass of the plain [Serializable] Weapon. What is saved?</prompt>
+    <answer correct="false">The Sword with all its fields</answer>
+    <answer correct="false">Nothing at all</answer>
+    <answer correct="true">Only the Weapon fields</answer>
+    <answer correct="false">A null entry</answer>
+    <explanation lang="en">Plain classes are serialized inline by the field's declared type, so only Weapon's fields survive. [SerializeReference] keeps the Sword.</explanation>
+  </question>
+  <question id="prog_unity_169" level="5">
+    <prompt lang="en">A field of a plain [Serializable] class is null. What does it hold after Unity saves and reloads it?</prompt>
+    <answer correct="false">It stays null, as it was set</answer>
+    <answer correct="false">Unity logs an error</answer>
+    <answer correct="false">The field is removed</answer>
+    <answer correct="true">A new object with default values</answer>
+    <explanation lang="en">Inline serialization can't store null, so Unity creates an object with default field values. [SerializeReference] supports null.</explanation>
+  </question>
+  <question id="prog_unity_170" level="5">
+    <prompt lang="en">With domain reload turned off in Enter Play Mode settings, what must scripts reset themselves?</prompt>
+    <answer correct="false">Serialized fields</answer>
+    <answer correct="false">Prefab overrides</answer>
+    <answer correct="true">Static fields</answer>
+    <answer correct="false">Scene lighting</answer>
+    <explanation lang="en">Without a domain reload, static values keep the last session's state. Reset them, e.g. with [RuntimeInitializeOnLoadMethod].</explanation>
+  </question>
+  <question id="prog_unity_171" level="5">
+    <prompt lang="en">IL2CPP code stripping removes a class used only through reflection. What keeps it?</prompt>
+    <answer correct="false">A public constructor</answer>
+    <answer correct="false">Marking it static</answer>
+    <answer correct="true">A link.xml file or [Preserve]</answer>
+    <answer correct="false">A copy in the Resources folder</answer>
+    <explanation lang="en">Managed code stripping can't see reflection-only uses. [Preserve] or a link.xml entry tells the linker to keep the code.</explanation>
+  </question>
+  <question id="prog_unity_172" level="5">
+    <prompt lang="en">In the frame loop, when does a coroutine waiting on yield return null resume?</prompt>
+    <answer correct="false">Before FixedUpdate, next frame</answer>
+    <answer correct="true">After Update, before LateUpdate</answer>
+    <answer correct="false">Right after rendering the frame</answer>
+    <answer correct="false">Before Update, next frame</answer>
+    <explanation lang="en">Coroutines waiting on null resume on the next frame, after all Update calls and before LateUpdate.</explanation>
+  </question>
+  <question id="prog_unity_173" level="5">
+    <prompt lang="en">When are OnCollisionEnter callbacks called within a frame?</prompt>
+    <answer correct="false">Between Update and LateUpdate</answer>
+    <answer correct="true">After the internal physics step</answer>
+    <answer correct="false">After rendering, at end of frame</answer>
+    <answer correct="false">Just before every Update call</answer>
+    <explanation lang="en">Each fixed step runs FixedUpdate, then the physics simulation, then trigger and collision callbacks, possibly several times a frame.</explanation>
+  </question>
+  <question id="prog_unity_174" level="5">
+    <prompt lang="en">What does the SRP Batcher mainly speed up?</prompt>
+    <answer correct="true">CPU cost of setting up draw calls</answer>
+    <answer correct="false">Shading of transparent objects</answer>
+    <answer correct="false">Lightmap baking in the Editor</answer>
+    <answer correct="false">Loading of texture data</answer>
+    <explanation lang="en">It keeps material data in persistent GPU buffers, so draws that use the same shader variant need far less CPU setup.</explanation>
+  </question>
+  <question id="prog_unity_175" level="5">
+    <prompt lang="en">How can many renderers get different colors without creating material copies?</prompt>
+    <answer correct="false">renderer.material on each one</answer>
+    <answer correct="false">A new shader for each color</answer>
+    <answer correct="false">Changing sharedMaterial each frame</answer>
+    <answer correct="true">MaterialPropertyBlock per renderer</answer>
+    <explanation lang="en">SetPropertyBlock overrides values like color per renderer, while every renderer keeps sharing one material.</explanation>
+  </question>
+  <question id="prog_unity_176" level="5">
+    <prompt lang="en">Why can many shader keywords make builds slow and large?</prompt>
+    <answer correct="true">Each keyword mix is a new variant</answer>
+    <answer correct="false">Keywords disable GPU instancing</answer>
+    <answer correct="false">Each keyword doubles the mesh size</answer>
+    <answer correct="false">Keywords force the Built-in pipeline</answer>
+    <explanation lang="en">Variants multiply: n independent on/off keywords can mean 2^n compiled versions. Stripping unused ones cuts build time.</explanation>
+  </question>
+  <question id="prog_unity_177" level="5">
+    <prompt lang="en">A script on the Animator's object implements OnAnimatorMove. What happens to root motion?</prompt>
+    <answer correct="false">It is applied twice per frame</answer>
+    <answer correct="false">It is turned off and can't be used</answer>
+    <answer correct="false">It moves only the camera</answer>
+    <answer correct="true">The script must apply it itself</answer>
+    <explanation lang="en">With OnAnimatorMove, the Animator stops applying root motion and calls it; the script uses animator.deltaPosition as it likes.</explanation>
+  </question>
+  <question id="prog_unity_178" level="5">
+    <prompt lang="en">What does Unity's incremental garbage collector change?</prompt>
+    <answer correct="true">It spreads GC work over frames</answer>
+    <answer correct="false">It removes the need to avoid garbage</answer>
+    <answer correct="false">It collects only on scene loads</answer>
+    <answer correct="false">It frees native memory too</answer>
+    <explanation lang="en">Incremental GC splits collection into slices across frames, reducing spikes. Allocating less is still the main cure.</explanation>
+  </question>
+  <question id="prog_unity_179" level="5">
+    <prompt lang="en">A job uses a NativeArray made with Allocator.TempJob. What must the code do?</prompt>
+    <answer correct="false">Nothing; the GC frees it</answer>
+    <answer correct="true">Dispose it after the job completes</answer>
+    <answer correct="false">Keep it alive for the whole game</answer>
+    <answer correct="false">Copy it into a List first</answer>
+    <explanation lang="en">Native containers are unmanaged memory, not garbage-collected. They must be disposed, or Unity reports a leak.</explanation>
+  </question>
+  <question id="prog_unity_180" level="5">
+    <prompt lang="en">In the Editor, two scheduled jobs write the same NativeArray with no dependency. What happens?</prompt>
+    <answer correct="true">The safety system throws an error</answer>
+    <answer correct="false">Unity merges both results</answer>
+    <answer correct="false">The second job is skipped</answer>
+    <answer correct="false">It works; jobs lock arrays</answer>
+    <explanation lang="en">The job safety system detects the conflict and throws an InvalidOperationException; one job must depend on the other.</explanation>
+  </question>
+  <question id="prog_unity_181" level="5">
+    <prompt lang="en">In Unity's Entities package, how is plain component data usually written?</prompt>
+    <answer correct="false">class Speed : MonoBehaviour</answer>
+    <answer correct="true">struct Speed : IComponentData</answer>
+    <answer correct="false">class Speed : ScriptableObject</answer>
+    <answer correct="false">interface ISpeed : IEntity</answer>
+    <explanation lang="en">In ECS, components are usually structs implementing IComponentData that hold only data. Logic lives in systems.</explanation>
+  </question>
+  <question id="prog_unity_182" level="5">
+    <prompt lang="en">Why move a health bar that changes every frame onto its own Canvas?</prompt>
+    <answer correct="false">Each Canvas renders on its own thread</answer>
+    <answer correct="false">Extra Canvases skip layout passes</answer>
+    <answer correct="true">A change rebuilds only that Canvas</answer>
+    <answer correct="false">It draws the bar over the 3D world</answer>
+    <explanation lang="en">A change to a UI element rebuilds the Canvas that holds it. Splitting off dynamic parts avoids rebuilding the whole UI.</explanation>
+  </question>
+  <question id="prog_unity_183" level="5">
+    <prompt lang="en">transform.eulerAngles = new Vector3(-10, 0, 0); What does eulerAngles.x read back?</prompt>
+    <answer correct="false">Exactly -10</answer>
+    <answer correct="false">About 10</answer>
+    <answer correct="true">About 350</answer>
+    <answer correct="false">About 170</answer>
+    <explanation lang="en">eulerAngles is recomputed from the quaternion and returned in the 0 to 360 range, so -10 reads back as about 350.</explanation>
+  </question>
+  <question id="prog_unity_184" level="5">
+    <prompt lang="en">Why can a rotated child look skewed under a parent scaled (2, 1, 1)?</prompt>
+    <answer correct="false">Euler angles lose precision</answer>
+    <answer correct="true">Non-uniform parent scale shears it</answer>
+    <answer correct="false">The child's mesh normals get flipped</answer>
+    <answer correct="false">lossyScale is read-only</answer>
+    <explanation lang="en">A rotated child under non-uniform scale can't be described by its own scale, so it looks sheared. Keep parent scales uniform.</explanation>
+  </question>
+  <question id="prog_unity_185" level="5">
+    <prompt lang="en">Which tool that ships with Unity helps merge conflicts in scene and prefab files?</prompt>
+    <answer correct="false">Unity Hub Merge</answer>
+    <answer correct="false">The Package Manager</answer>
+    <answer correct="true">UnityYAMLMerge (Smart Merge)</answer>
+    <answer correct="false">SceneDiff.exe</answer>
+    <explanation lang="en">UnityYAMLMerge, also called Smart Merge, understands Unity's YAML structure and merges scenes and prefabs better than a text merge.</explanation>
+  </question>
+  <question id="prog_unity_186" level="5">
+    <prompt lang="en">Why might a model need Generate Lightmap UVs turned on at import?</prompt>
+    <answer correct="false">Textures can't tile without it</answer>
+    <answer correct="false">The model won't cast shadows</answer>
+    <answer correct="false">Realtime lights ignore it otherwise</answer>
+    <answer correct="true">Baked GI needs non-overlapping UVs</answer>
+    <explanation lang="en">Lightmaps need a UV channel with no overlapping parts. This option creates one (UV2) if the model doesn't have its own.</explanation>
+  </question>
+  <question id="prog_unity_187" level="5">
+    <prompt lang="en">Which raycast call fills an array you pass in, avoiding a new allocation?</prompt>
+    <answer correct="false">Physics.RaycastAll</answer>
+    <answer correct="true">Physics.RaycastNonAlloc</answer>
+    <answer correct="false">Physics.ComputePenetration</answer>
+    <answer correct="false">Physics.Linecast</answer>
+    <explanation lang="en">RaycastNonAlloc writes hits into a RaycastHit[] you reuse. RaycastAll returns a new array on every call.</explanation>
+  </question>
+  <question id="prog_unity_188" level="5">
+    <prompt lang="en">Which can't JsonUtility.ToJson take as its top-level argument?</prompt>
+    <answer correct="false">A [Serializable] class</answer>
+    <answer correct="true">An int[] array</answer>
+    <answer correct="false">A MonoBehaviour</answer>
+    <answer correct="false">A ScriptableObject</answer>
+    <explanation lang="en">JsonUtility serializes objects, not top-level arrays or primitives. Wrap the array in a field of a [Serializable] class.</explanation>
+  </question>
+  <question id="prog_unity_189" level="5">
+    <prompt lang="en">Which scripting backend converts compiled C# IL into C++ before building native code?</prompt>
+    <answer correct="false">Mono</answer>
+    <answer correct="false">Burst</answer>
+    <answer correct="true">IL2CPP</answer>
+    <answer correct="false">Roslyn</answer>
+    <explanation lang="en">IL2CPP converts the compiled IL to C++ and builds native code from it. It is the backend used for iOS and WebGL builds.</explanation>
+  </question>
+  <question id="prog_unity_190" level="5">
+    <prompt lang="en">A component was saved in a scene with speed = 5. The code's initializer becomes 10. What shows?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">Still 5</answer>
+    <explanation lang="en">The value saved in the scene wins. The field initializer is only the default for new components or after Reset.</explanation>
+  </question>
+  <question id="prog_unity_191" level="5">
+    <prompt lang="en">What does transform.SetParent(newParent, false) keep unchanged?</prompt>
+    <answer correct="false">The world position and rotation</answer>
+    <answer correct="false">The link to the old parent</answer>
+    <answer correct="true">The local position and rotation</answer>
+    <answer correct="false">The world scale only</answer>
+    <explanation lang="en">With false, the local values are kept, so the object jumps to the same relative spot under its new parent. true keeps the world pose.</explanation>
+  </question>
+  <question id="prog_unity_192" level="5">
+    <prompt lang="en">What is a main benefit of splitting scripts with Assembly Definition files?</prompt>
+    <answer correct="false">Scripts run faster at runtime</answer>
+    <answer correct="false">Scenes load in the background</answer>
+    <answer correct="false">Builds can skip IL2CPP entirely</answer>
+    <answer correct="true">Fewer scripts recompile on edits</answer>
+    <explanation lang="en">Code is split into separate assemblies, so an edit recompiles only that assembly and the ones that depend on it.</explanation>
+  </question>
+  <question id="prog_unity_193" level="5">
+    <prompt lang="en">Why store Animator.StringToHash("Speed") once and pass that int to SetFloat?</prompt>
+    <answer correct="true">Int IDs skip hashing the string</answer>
+    <answer correct="false">Hashes make names case-insensitive</answer>
+    <answer correct="false">Strings can't be used in builds</answer>
+    <answer correct="false">It also adds the parameter</answer>
+    <explanation lang="en">SetFloat("Speed", v) hashes the name on each call. Caching the int from StringToHash and passing it skips that work.</explanation>
+  </question>
+  <question id="prog_unity_194" level="5">
+    <prompt lang="en">Which built-in layer is left out by Physics.Raycast's default layer mask?</prompt>
+    <answer correct="false">UI</answer>
+    <answer correct="false">Water</answer>
+    <answer correct="false">TransparentFX</answer>
+    <answer correct="true">Ignore Raycast</answer>
+    <explanation lang="en">Physics.DefaultRaycastLayers includes every layer except Ignore Raycast, so objects there are skipped unless a mask includes it.</explanation>
+  </question>
+  <question id="prog_unity_195" level="5">
+    <prompt lang="en">What does static batching need to combine objects?</prompt>
+    <answer correct="false">Objects with the same mesh only</answer>
+    <answer correct="false">A Rigidbody on every object</answer>
+    <answer correct="true">Static objects sharing a material</answer>
+    <answer correct="false">Objects on the Default layer</answer>
+    <explanation lang="en">Static batching combines meshes of objects marked Batching Static that share a material, cutting draw calls at a memory cost.</explanation>
+  </question>
+  <question id="prog_unity_196" level="5">
+    <prompt lang="en">What does the Burst compiler do?</prompt>
+    <answer correct="false">Packs assets into small bundles</answer>
+    <answer correct="true">Compiles jobs to fast native code</answer>
+    <answer correct="false">Compiles shaders for each GPU</answer>
+    <answer correct="false">Compresses textures faster</answer>
+    <explanation lang="en">Burst uses LLVM to turn a subset of C#, mainly jobs and systems, into highly optimized native code.</explanation>
+  </question>
+  <question id="prog_unity_197" level="5">
+    <prompt lang="en">In Unity's ECS, what is an entity?</prompt>
+    <answer correct="false">A MonoBehaviour that stores data</answer>
+    <answer correct="false">A prefab inside a subscene</answer>
+    <answer correct="true">An ID that groups components</answer>
+    <answer correct="false">A system that runs jobs</answer>
+    <explanation lang="en">An entity is just an identifier. Its data lives in components, and systems hold the logic that processes them.</explanation>
+  </question>
+  <question id="prog_unity_198" level="5">
+    <prompt lang="en">What does transform.rotation * Vector3.forward give?</prompt>
+    <answer correct="false">The rotation in degrees</answer>
+    <answer correct="false">A combined rotation</answer>
+    <answer correct="false">The forward axis in local space</answer>
+    <answer correct="true">The object's forward direction</answer>
+    <explanation lang="en">Multiplying a quaternion by a vector rotates the vector, so this equals transform.forward in world space.</explanation>
+  </question>
+  <question id="prog_unity_199" level="5">
+    <prompt lang="en">What does the [ExecuteAlways] attribute do to a MonoBehaviour?</prompt>
+    <answer correct="true">Runs its callbacks in Edit mode too</answer>
+    <answer correct="false">Keeps it running while disabled</answer>
+    <answer correct="false">Makes it run on every platform</answer>
+    <answer correct="false">Runs its Update at a fixed rate</answer>
+    <explanation lang="en">[ExecuteAlways] makes the script's event functions, like Update, run while editing as well as in Play mode.</explanation>
+  </question>
+  <question id="prog_unity_200" level="5">
+    <prompt lang="en">Which file lists a Unity project's package dependencies and their versions?</prompt>
+    <answer correct="true">Packages/manifest.json</answer>
+    <answer correct="false">ProjectSettings/packages.asset</answer>
+    <answer correct="false">Assets/packages.config</answer>
+    <answer correct="false">Library/packages.lock</answer>
+    <explanation lang="en">Packages/manifest.json lists each package and version, and packages-lock.json records the versions actually resolved.</explanation>
+  </question>
+</question-bank>

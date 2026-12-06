@@ -142,7 +142,11 @@ final class GroupMatchModelTests: XCTestCase {
             XCTAssertFalse(tournamentRoom(6, 1).grouped)
             XCTAssertEqual(2, tournamentRoom(1, 2).capacity)
             XCTAssertEqual(3, tournamentRoom(1, 3).capacity)
-            XCTAssertEqual(3, tournamentRoom(2, 4).capacity)
+            // Since bb8acda (Multi Ping Pong 32): two tournament players are always one classic pair, even with a 3/4 table
+            // size kept from an older setup; the grouped minimum no longer raises the count to three.
+            XCTAssertEqual(2, tournamentRoom(2, 4).capacity)
+            XCTAssertEqual(2, tournamentRoom(2, 4).tableSize)
+            XCTAssertFalse(tournamentRoom(2, 4).grouped)
             // User rule: a knockout at tables of 3 or 4 takes 3..32 players; classic pairs keep 2..9, a round robin 3..8.
             let knockout = format == .knockout
             XCTAssertEqual(knockout ? 9 : 8, tournamentRoom(12, 2).capacity)
@@ -453,6 +457,7 @@ final class GroupMatchModelTests: XCTestCase {
         var rallies = 0
         var faults = 0
         var floored = 0
+        var senders = 0
         let lineups: [[String]] = [["kyra", "minik", "moshiko"], ["flare", "gaya", "mia", "amber"]]
         for ids in lineups {
             for target in [3, 5, 7, 10, 11] {
@@ -478,11 +483,18 @@ final class GroupMatchModelTests: XCTestCase {
                         XCTAssertTrue(x.after.allSatisfy { $0 >= 0 })
                         let changed = (0..<n).filter { x.before[$0] != x.after[$0] }
                         if x.fault {
+                            // A bad serve costs only the server; a bad return also gives its sender a point (owner report v36 item 1).
                             XCTAssertNil(x.receiver)
                             fouls[x.striker] += 1
                             faults += 1
                             XCTAssertEqual(max(0, x.before[x.striker] - 1), x.after[x.striker])
-                            XCTAssertTrue(changed.allSatisfy { $0 == x.striker })
+                            XCTAssertTrue(changed.allSatisfy { $0 == x.striker || $0 == x.sender })
+                            if let sender = x.sender {
+                                XCTAssertNotEqual(x.striker, sender)
+                                XCTAssertEqual(x.before[sender] + 1, x.after[sender])
+                                won[sender] += 1
+                                senders += 1
+                            }
                             if x.before[x.striker] == 0 { floored += 1 }
                         } else {
                             let receiver = try XCTUnwrap(x.receiver)
@@ -496,7 +508,8 @@ final class GroupMatchModelTests: XCTestCase {
                     }
                     rallies += log.items.count
                     XCTAssertEqual(r.scores, log.items.last?.after)
-                    XCTAssertEqual(false, log.items.last?.fault)
+                    let last = try XCTUnwrap(log.items.last)
+                    XCTAssertTrue(!last.fault || last.sender != nil)   // the last point was won
                     let order = (0..<n).sorted { (a: Int, b: Int) -> Bool in
                         if r.scores[a] != r.scores[b] { return r.scores[a] > r.scores[b] }
                         if fouls[a] != fouls[b] { return fouls[a] < fouls[b] }
@@ -516,6 +529,7 @@ final class GroupMatchModelTests: XCTestCase {
         XCTAssertTrue(rallies > 1000)
         XCTAssertTrue(faults > 100)
         XCTAssertTrue(floored > 10, "a fault at zero leaves the score at zero")
+        XCTAssertTrue(senders > 50, "bad returns score for their sender: \(senders)")
     }
 
     // Kotlin: strongerHousePlayersWinMoreTablesWithoutCertainty

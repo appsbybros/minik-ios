@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotCourtMeshBuilder.kt (TripleShotGame dd722e5), statement by statement.
+// Port of view/TripleShotCourtMeshBuilder.kt (TripleShotGame fea74ed), statement by statement. fea74ed: one net mesh per
+// hoop (33e7e87, each net moves on its own) and the pole at ReboundPhysics.POLE_BEHIND_RIM (1dd9986).
 // Spec 06 sections 3.3, 4.9 and 7; vertex counts and bit-exact checksums in Tests/TripleShotTests/WorldMathTests.swift.
 // Interleaved triangles, 8 floats per vertex: x, y, z, u, v, nx, ny, nz (stride 32 bytes). The Kotlin direct
 // native-order FloatBuffer becomes a Swift `[Float]` (same values, same order). Float arithmetic follows the Kotlin
@@ -184,15 +185,18 @@ final class TripleShotBasketMeshes {
     let structure: TripleShotMesh
     let trim: TripleShotMesh
     let rims: TripleShotMesh
-    let nets: TripleShotMesh
+    /** One net per hoop, in the order of the hoops, so each can move on its own (game/NetReaction). */
+    let nets: [TripleShotMesh]
     let glass: TripleShotMesh
 
     init(hoops: [CourtPoint]) {
         let steel = TripleShotCourtMeshBuilder(); let white = TripleShotCourtMeshBuilder()
-        let orange = TripleShotCourtMeshBuilder(); let rope = TripleShotCourtMeshBuilder(); let pane = TripleShotCourtMeshBuilder()
+        let orange = TripleShotCourtMeshBuilder(); let pane = TripleShotCourtMeshBuilder()
+        var ropes: [TripleShotMesh] = []
         for hoop in hoops {
+            let rope = TripleShotCourtMeshBuilder()
             let x = hoop.x; let z = hoop.z; let side: Float = hoops.count > 1 && z > 0 ? 1 : -1
-            let boardZ = z + side * 0.67; let poleZ = z + side * 1.65
+            let boardZ = z + side * 0.67; let poleZ = z + side * ReboundPhysics.POLE_BEHIND_RIM
             steel.box(x: x, y: 0.18, z: poleZ, w: 0.95, h: 0.36, d: 1.2)
                 .tube(a: CourtPoint(x: x, y: 0.32, z: poleZ), b: CourtPoint(x: x, y: 3.7, z: poleZ), r: 0.13, sides: 12)
             steel.box(x: x, y: 0.97, z: poleZ, w: 0.32, h: 1.34, d: 0.34)
@@ -221,7 +225,8 @@ final class TripleShotBasketMeshes {
                 }
             }
             rope.ring(x: x, y: hoop.y - 0.75, z: z, radius: 0.295, wire: 0.012, segments: 32)
+            ropes.append(rope.build())
         }
-        structure = steel.build(); trim = white.build(); rims = orange.build(); nets = rope.build(); glass = pane.build()
+        structure = steel.build(); trim = white.build(); rims = orange.build(); nets = ropes; glass = pane.build()
     }
 }

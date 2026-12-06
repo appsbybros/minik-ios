@@ -217,7 +217,10 @@ struct MPXPortrait: View {
     private static var cache: [String: UIImage] = [:]
     static func image(_ id: String) -> UIImage? {
         if let known = cache[id] { return known }
-        guard !id.isEmpty, let value = MPXPoseAtlas.shared.portrait(id) else { return nil }
+        guard !id.isEmpty, let raw = MPXPoseAtlas.shared.portrait(id) else { return nil }
+        // Android cd336d3 BotPortrait (owner's report 8.1): a neighbouring atlas figure that reaches into this cell's lower edge
+        // (Mia: the top of a head between her feet) is cleared; only this character stays.
+        let value = MPPortraitCleanup.cleaned(raw)
         cache[id] = value
         return value
     }
@@ -345,7 +348,13 @@ struct MPXGuideCard: View {
     var actions: [MPXGuideAction] = []
     var back: MPXGuideAction? = nil
     var next: MPXGuideAction? = nil
+    /// Android 0b03418 / 84008a8 GuideDialog `extra`: an optional control under the text (the tutorial's control difficulty
+    /// selector); on a landscape screen it gets its own column beside the text (in the reader's direction), so it is never hidden
+    /// below the fold, and the card may be 760 wide instead of 430.
+    var extra: AnyView? = nil
     let close: () -> Void
+    @Environment(\.verticalSizeClass) private var verticalSize
+    private var side: Bool { extra != nil && verticalSize == .compact }
     var body: some View {
         VStack(spacing: 0) {
             ZStack(alignment: .topTrailing) {
@@ -355,9 +364,19 @@ struct MPXGuideCard: View {
                     Image("minik_close").resizable().scaledToFit().padding(10).frame(width: 48, height: 48)
                 }.buttonStyle(.plain).accessibilityLabel(MPText.t("Close", "סגירה", MPText.language == "he"))
             }
-            ViewThatFits(in: .vertical) {
-                content
-                ScrollView { content }
+            if side, let extra {
+                HStack(alignment: .top, spacing: 16) {
+                    ViewThatFits(in: .vertical) {
+                        content
+                        ScrollView { content }
+                    }.frame(maxWidth: .infinity)
+                    ScrollView { extra.padding(.vertical, 12).padding(.trailing, 8).padding(.leading, 2) }.frame(maxWidth: .infinity)
+                }
+            } else {
+                ViewThatFits(in: .vertical) {
+                    content
+                    ScrollView { content }
+                }
             }
             if back != nil || next != nil {
                 HStack(spacing: 12) {
@@ -367,7 +386,7 @@ struct MPXGuideCard: View {
             }
         }
         .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 16)
-        .frame(maxWidth: 430)
+        .frame(maxWidth: side ? 760 : 430)
         .background(Color(red: 1, green: 250 / 255, blue: 242 / 255), in: RoundedRectangle(cornerRadius: 24))
         .shadow(radius: 10).padding(12)
     }
@@ -375,15 +394,17 @@ struct MPXGuideCard: View {
         VStack(spacing: 16) {
             Text(message).font(.system(size: 18)).foregroundStyle(MPXGuideStyle.ink).lineSpacing(3).multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+            if !side, let extra { extra }
             ForEach(actions.indices, id: \.self) { button(actions[$0]) }
         }
         .padding(.horizontal, 2).padding(.vertical, 12)
     }
     private func button(_ item: MPXGuideAction) -> some View {
         Button(action: item.action) {
-            // Android 6fcb446 PongButton: word labels one size larger (16 → 17).
-            Text(item.title).font(.system(size: 17, weight: .bold)).foregroundStyle(item.ink).multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true).padding(12).frame(maxWidth: .infinity, minHeight: 52)
+            // Android 6fcb446 PongButton: word labels one size larger (16 → 17). Android 84008a8: DIALOG_BUTTON_DP 56; cd336d3: the
+            // letters' ink on the face's middle.
+            MPButtonLabel(item.title, size: 17, weight: .bold).foregroundStyle(item.ink)
+                .padding(.vertical, 12).frame(maxWidth: .infinity, minHeight: MPSpacing.dialogButton)
                 .background(item.fill, in: RoundedRectangle(cornerRadius: 14))
         }.buttonStyle(.plain)
     }

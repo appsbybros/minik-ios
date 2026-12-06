@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_threejs_001" level="1">
+    <prompt lang="he">מה זה three.js?</prompt>
+    <answer correct="false">ספריית CSS לכפתורים במראה תלת-ממדי</answer>
+    <answer correct="true">ספריית JavaScript לתלת-ממד בדפדפן</answer>
+    <answer correct="false">תוכנת מחשב למידול תלת-ממדי</answer>
+    <answer correct="false">תוסף דפדפן להרצת משחקי תלת-ממד</answer>
+    <explanation lang="he">three.js היא ספריית JavaScript בקוד פתוח שמציירת גרפיקה תלת-ממדית בדפי אינטרנט בעזרת WebGL או WebGPU.</explanation>
+  </question>
+  <question id="prog_threejs_002" level="1">
+    <prompt lang="he">אילו שלושה אובייקטים כל אפליקציית three.js צריכה כדי להציג משהו?</prompt>
+    <answer correct="false">Window, Canvas ו-Shader</answer>
+    <answer correct="false">Model, View, Controller</answer>
+    <answer correct="false">Light, Mesh ו-Texture</answer>
+    <answer correct="true">Scene, Camera ו-Renderer</answer>
+    <explanation lang="he">ה-Scene מחזיק את האובייקטים, ה-Camera קובעת את נקודת המבט, וה-Renderer מצייר את הסצנה מנקודת המבט הזו.</explanation>
+  </question>
+  <question id="prog_threejs_003" level="1">
+    <prompt lang="he">מה עושה renderer.render(scene, camera)?</prompt>
+    <answer correct="true">מצייר פריים אחד של הסצנה</answer>
+    <answer correct="false">מתחיל לולאת אנימציה אינסופית</answer>
+    <answer correct="false">טוען את הסצנה מקובץ</answer>
+    <answer correct="false">מוסיף את המצלמה לסצנה</answer>
+    <explanation lang="he">כל קריאה מציירת תמונה אחת של הסצנה כפי שהמצלמה רואה אותה. כדי להנפיש, קוראים לה שוב בכל פריים.</explanation>
+  </question>
+  <question id="prog_threejs_004" level="1">
+    <prompt lang="he">איפה WebGLRenderer מצייר את הסצנה בדף?</prompt>
+    <answer correct="true">על אלמנט &lt;canvas&gt;</answer>
+    <answer correct="false">בתוך אלמנט &lt;svg&gt;</answer>
+    <answer correct="false">על אלמנט &lt;video&gt;</answer>
+    <answer correct="false">בהרבה אלמנטים של &lt;div&gt;</answer>
+    <explanation lang="he">ה-Renderer מצייר לתוך canvas שזמין כ-renderer.domElement, ואותו מוסיפים לדף.</explanation>
+  </question>
+  <question id="prog_threejs_005" level="1">
+    <prompt lang="he">איזו מצלמה גורמת לעצמים רחוקים להיראות קטנים יותר, כמו בעין האנושית?</prompt>
+    <answer correct="false">OrthographicCamera</answer>
+    <answer correct="false">FlatCamera</answer>
+    <answer correct="false">IsometricCamera</answer>
+    <answer correct="true">PerspectiveCamera</answer>
+    <explanation lang="he">PerspectiveCamera משתמשת בהטלה פרספקטיבית, ולכן עצמים קטנים ככל שהם רחוקים. ב-OrthographicCamera הגודל לא משתנה.</explanation>
+  </question>
+  <question id="prog_threejs_006" level="1">
+    <prompt lang="he">משני אילו חלקים בנוי Mesh?</prompt>
+    <answer correct="false">סצנה ומצלמת רינדור</answer>
+    <answer correct="false">אור ומפת הצל שלו</answer>
+    <answer correct="true">גאומטריה וחומר</answer>
+    <answer correct="false">טקסטורה ו-canvas</answer>
+    <explanation lang="he">הגאומטריה קובעת את הצורה (קודקודים ומשולשים), והחומר קובע איך פני השטח נראים.</explanation>
+  </question>
+  <question id="prog_threejs_007" level="1">
+    <prompt lang="he">איזו גאומטריה יוצרת קובייה?</prompt>
+    <answer correct="false">CubeMesh</answer>
+    <answer correct="false">SquareGeometry</answer>
+    <answer correct="true">BoxGeometry</answer>
+    <answer correct="false">BlockGeometry</answer>
+    <explanation lang="he">new THREE.BoxGeometry(1, 1, 1) יוצר תיבה שהרוחב, הגובה והעומק שלה הם 1, כלומר קובייה.</explanation>
+  </question>
+  <question id="prog_threejs_008" level="1">
+    <prompt lang="he">איזה ציר מצביע כלפי מעלה כברירת מחדל ב-three.js?</prompt>
+    <answer correct="false">X</answer>
+    <answer correct="true">Y</answer>
+    <answer correct="false">Z</answer>
+    <answer correct="false">W</answer>
+    <explanation lang="he">ב-three.js ציר Y החיובי הוא למעלה. גם Object3D.DEFAULT_UP הוא (0, 1, 0).</explanation>
+  </question>
+  <question id="prog_threejs_009" level="1">
+    <prompt lang="he">באיזו יחידה נמדדים הערכים של mesh.rotation?</prompt>
+    <answer correct="true">רדיאנים</answer>
+    <answer correct="false">מעלות</answer>
+    <answer correct="false">סיבובים שלמים</answer>
+    <answer correct="false">גראדים</answer>
+    <explanation lang="he">זוויות הסיבוב הן ברדיאנים: Math.PI הוא חצי סיבוב ו-2 * Math.PI הוא סיבוב שלם.</explanation>
+  </question>
+  <question id="prog_threejs_010" level="1">
+    <prompt lang="he">איזו שורה מסובבת mesh ב-90 מעלות סביב ציר Y?</prompt>
+    <answer correct="true">mesh.rotation.y = Math.PI / 2</answer>
+    <answer correct="false">mesh.rotation.y = 90</answer>
+    <answer correct="false">mesh.rotate(0, 90, 0)</answer>
+    <answer correct="false">mesh.position.y = Math.PI</answer>
+    <explanation lang="he">90 מעלות הן רבע סיבוב, כלומר Math.PI / 2 רדיאנים. הערך 90 פירושו יותר מ-14 סיבובים שלמים.</explanation>
+  </question>
+  <question id="prog_threejs_011" level="1">
+    <prompt lang="he">איך מכניסים mesh לסצנה?</prompt>
+    <answer correct="false">scene.push(mesh)</answer>
+    <answer correct="false">mesh.render(scene)</answer>
+    <answer correct="false">scene.insert(mesh)</answer>
+    <answer correct="true">scene.add(mesh)</answer>
+    <explanation lang="he">add() הופך את ה-mesh לילד של הסצנה, ולכן ה-Renderer מצייר אותו.</explanation>
+  </question>
+  <question id="prog_threejs_012" level="1">
+    <prompt lang="he">איזה חומר מציג צבע אחיד ומתעלם מכל התאורה?</prompt>
+    <answer correct="false">MeshStandardMaterial</answer>
+    <answer correct="true">MeshBasicMaterial</answer>
+    <answer correct="false">MeshPhongMaterial</answer>
+    <answer correct="false">MeshLambertMaterial</answer>
+    <explanation lang="he">MeshBasicMaterial לא מושפע מתאורה: הוא מצייר את הצבע או הטקסטורה כמו שהם, ולכן נראה גם בלי אורות.</explanation>
+  </question>
+  <question id="prog_threejs_013" level="1">
+    <prompt lang="he">קובייה עם MeshStandardMaterial נמצאת בסצנה בלי אורות ובלי מפת סביבה. איך היא נראית?</prompt>
+    <answer correct="false">לבנה</answer>
+    <answer correct="false">בצבע הרגיל שלה</answer>
+    <answer correct="true">שחורה</answer>
+    <answer correct="false">שקופה</answer>
+    <explanation lang="he">MeshStandardMaterial מגיב לתאורה. כשאין אור שמגיע אליו, הוא לא מחזיר כלום ונראה שחור.</explanation>
+  </question>
+  <question id="prog_threejs_014" level="1">
+    <prompt lang="he">איזה מאפיין מזיז אובייקט בתוך הסצנה?</prompt>
+    <answer correct="true">position</answer>
+    <answer correct="false">place</answer>
+    <answer correct="false">offset</answer>
+    <answer correct="false">coords</answer>
+    <explanation lang="he">position הוא Vector3, ולכן mesh.position.set(1, 2, 3) או mesh.position.x = 1 מזיזים את האובייקט.</explanation>
+  </question>
+  <question id="prog_threejs_015" level="1">
+    <prompt lang="he">מה עושה mesh.scale.set(2, 2, 2)?</prompt>
+    <answer correct="false">מזיז אותו 2 יחידות בכל ציר</answer>
+    <answer correct="false">מסובב אותו פעמיים בכל ציר</answer>
+    <answer correct="true">מכפיל את גודלו בכל ציר</answer>
+    <answer correct="false">יוצר ממנו שני עותקים</answer>
+    <explanation lang="he">scale מכפיל את הגודל לאורך X, Y ו-Z. הערך 1 הוא הגודל המקורי.</explanation>
+  </question>
+  <question id="prog_threejs_016" level="1">
+    <prompt lang="he">מה הדרך המומלצת להריץ לולאת רינדור ב-three.js?</prompt>
+    <answer correct="false">setInterval(animate, 1000 / 60)</answer>
+    <answer correct="false">while (true) renderer.render()</answer>
+    <answer correct="false">scene.setRenderLoop(animate)</answer>
+    <answer correct="true">renderer.setAnimationLoop(animate)</answer>
+    <explanation lang="he">setAnimationLoop קורא לפונקציה לפני כל רענון מסך, כמו requestAnimationFrame. לולאת while הייתה תוקעת את הדף.</explanation>
+  </question>
+  <question id="prog_threejs_017" level="1">
+    <prompt lang="he">מה מציג wireframe: true בחומר?</prompt>
+    <answer correct="true">רק את קווי השוליים של המשולשים</answer>
+    <answer correct="false">את האובייקט במראה מתכתי ומבריק מאוד</answer>
+    <answer correct="false">תיבה מסביב לאובייקט</answer>
+    <answer correct="false">רק את הצל של האובייקט</answer>
+    <explanation lang="he">במצב wireframe החומר מצייר רק את קווי המשולשים, וזה עוזר לראות את מבנה הגאומטריה.</explanation>
+  </question>
+  <question id="prog_threejs_018" level="1">
+    <prompt lang="he">איזה אור מאיר את כל העצמים באותה מידה, בלי כיוון?</prompt>
+    <answer correct="false">DirectionalLight</answer>
+    <answer correct="false">SpotLight</answer>
+    <answer correct="true">AmbientLight</answer>
+    <answer correct="false">PointLight</answer>
+    <explanation lang="he">AmbientLight מוסיף אותה כמות אור לכל משטח. אין לו כיוון, ולכן הוא לא יוצר הדגשות או צללים.</explanation>
+  </question>
+  <question id="prog_threejs_019" level="1">
+    <prompt lang="he">איזה אור מתנהג כמו השמש, עם קרניים מקבילות?</prompt>
+    <answer correct="true">DirectionalLight</answer>
+    <answer correct="false">PointLight</answer>
+    <answer correct="false">HemisphereLight</answer>
+    <answer correct="false">AmbientLight</answer>
+    <explanation lang="he">DirectionalLight מאיר באותו כיוון בכל מקום, כאילו ממרחק עצום, ולכן כל הקרניים שלו מקבילות.</explanation>
+  </question>
+  <question id="prog_threejs_020" level="1">
+    <prompt lang="he">איזה אור דומה לנורה חשופה שמאירה לכל הכיוונים מנקודה אחת?</prompt>
+    <answer correct="false">SpotLight</answer>
+    <answer correct="false">DirectionalLight</answer>
+    <answer correct="false">AmbientLight</answer>
+    <answer correct="true">PointLight</answer>
+    <explanation lang="he">PointLight שולח אור מהמיקום שלו לכל הכיוונים, והאור נחלש עם המרחק.</explanation>
+  </question>
+  <question id="prog_threejs_021" level="1">
+    <prompt lang="he">איזה אור מאיר בצורת חרוט, כמו פנס?</prompt>
+    <answer correct="true">SpotLight</answer>
+    <answer correct="false">PointLight</answer>
+    <answer correct="false">ConeLight</answer>
+    <answer correct="false">FlashLight</answer>
+    <explanation lang="he">SpotLight מאיר מנקודה אחת לכיוון ה-target שלו, בתוך חרוט שהרוחב שלו נקבע ב-angle.</explanation>
+  </question>
+  <question id="prog_threejs_022" level="1">
+    <prompt lang="he">המצלמה וקובייה נמצאות שתיהן ב-(0, 0, 0) ושום דבר לא מוצג. מה התיקון הנפוץ?</prompt>
+    <answer correct="false">להוסיף WebGLRenderer שני</answer>
+    <answer correct="true">להציב camera.position.z = 5</answer>
+    <answer correct="false">להקטין את הקובייה ל-0.1</answer>
+    <answer correct="false">לסובב את המצלמה ב-Math.PI סביב Y</answer>
+    <explanation lang="he">מתוך הקובייה המצלמה רואה רק את הצד האחורי של הפאות, שלא מצויר. הרחקת המצלמה מציגה את הקובייה.</explanation>
+  </question>
+  <question id="prog_threejs_023" level="1">
+    <prompt lang="he">איזה loader טוען קובץ תמונה כטקסטורה?</prompt>
+    <answer correct="false">PhotoLoader</answer>
+    <answer correct="false">FileLoader</answer>
+    <answer correct="false">GLTFLoader</answer>
+    <answer correct="true">TextureLoader</answer>
+    <explanation lang="he">new THREE.TextureLoader().load('wood.jpg') מחזיר Texture שאפשר להשתמש בו בחומר.</explanation>
+  </question>
+  <question id="prog_threejs_024" level="1">
+    <prompt lang="he">איזה מאפיין של חומר מלביש תמונה על פני השטח?</prompt>
+    <answer correct="false">image</answer>
+    <answer correct="true">map</answer>
+    <answer correct="false">texture</answer>
+    <answer correct="false">skin</answer>
+    <explanation lang="he">המאפיין map מחזיק את טקסטורת הצבע, למשל new THREE.MeshStandardMaterial({ map: texture }).</explanation>
+  </question>
+  <question id="prog_threejs_025" level="1">
+    <prompt lang="he">באיזה פורמט קבצים three.js ממליצה להשתמש למודלים תלת-ממדיים?</prompt>
+    <answer correct="true">glTF (.gltf או .glb)</answer>
+    <answer correct="false">OBJ (.obj עם .mtl)</answer>
+    <answer correct="false">STL (.stl)</answer>
+    <answer correct="false">Blender (.blend)</answer>
+    <explanation lang="he">glTF הוא תקן פתוח שנבנה לתלת-ממד בזמן אמת, ו-GLTFLoader תומך ב-meshes, בחומרים ובאנימציות.</explanation>
+  </question>
+  <question id="prog_threejs_026" level="1">
+    <prompt lang="he">מה OrbitControls מאפשר למשתמשים לעשות?</prompt>
+    <answer correct="false">ללכת בסצנה בעזרת מקשי WASD</answer>
+    <answer correct="true">לסובב, לקרב ולהזיז סביב נקודת מטרה</answer>
+    <answer correct="false">לערוך קודקודים של mesh בגרירה</answer>
+    <answer correct="false">להקליט את מסלול המצלמה כקובץ וידאו</answer>
+    <explanation lang="he">OrbitControls מזיז את המצלמה סביב נקודת מטרה בעכבר או במגע: גרירה מסובבת, וגלגלת מקרבת ומרחיקה.</explanation>
+  </question>
+  <question id="prog_threejs_027" level="1">
+    <prompt lang="he">איזה אובייקט מקבץ כמה meshes כך שיזוזו יחד?</prompt>
+    <answer correct="true">THREE.Group</answer>
+    <answer correct="false">THREE.Array</answer>
+    <answer correct="false">THREE.Bundle</answer>
+    <answer correct="false">THREE.Layer</answer>
+    <explanation lang="he">Group הוא Object3D ריק. הילדים שלו עוקבים אחרי המיקום, הסיבוב וקנה המידה שלו.</explanation>
+  </question>
+  <question id="prog_threejs_028" level="1">
+    <prompt lang="he">איזה צבע הוא 0xff0000 בחומר?</prompt>
+    <answer correct="false">ירוק</answer>
+    <answer correct="false">כחול</answer>
+    <answer correct="false">לבן</answer>
+    <answer correct="true">אדום</answer>
+    <explanation lang="he">צבע הקסדצימלי נכתב 0xRRGGBB. ff הוא אדום מלא, והירוק והכחול הם 00.</explanation>
+  </question>
+  <question id="prog_threejs_029" level="1">
+    <prompt lang="he">איך נותנים לסצנה צבע רקע אחיד?</prompt>
+    <answer correct="false">scene.fillColor = new THREE.Color('red')</answer>
+    <answer correct="false">camera.bgColor = new THREE.Color('red')</answer>
+    <answer correct="false">renderer.bg = new THREE.Color('red')</answer>
+    <answer correct="true">scene.background = new THREE.Color('red')</answer>
+    <explanation lang="he">scene.background מקבל Color, טקסטורה או cube texture וממלא את החלקים הריקים בתמונה.</explanation>
+  </question>
+  <question id="prog_threejs_030" level="1">
+    <prompt lang="he">באיזה API של הדפדפן WebGLRenderer משתמש כדי לצייר בעזרת ה-GPU?</prompt>
+    <answer correct="false">Canvas 2D</answer>
+    <answer correct="true">WebGL</answer>
+    <answer correct="false">WebAssembly</answer>
+    <answer correct="false">Web Audio</answer>
+    <explanation lang="he">WebGL מאפשר ל-JavaScript להריץ shaders על ה-GPU בתוך canvas. three.js מסתירה את הקריאות הנמוכות שלו.</explanation>
+  </question>
+  <question id="prog_threejs_031" level="1">
+    <prompt lang="he">איזו צורה יוצרת PlaneGeometry?</prompt>
+    <answer correct="false">קובייה דקה</answer>
+    <answer correct="false">דיסקית עגולה ושטוחה</answer>
+    <answer correct="false">פירמידה</answer>
+    <answer correct="true">מלבן שטוח</answer>
+    <explanation lang="he">PlaneGeometry(width, height) הוא מלבן שטוח שבנוי ממשולשים. צורה עגולה ושטוחה היא CircleGeometry.</explanation>
+  </question>
+  <question id="prog_threejs_032" level="1">
+    <prompt lang="he">מה עושה הוספת ערפל (fog) לסצנה?</prompt>
+    <answer correct="true">מעמעם עצמים רחוקים לתוך צבע</answer>
+    <answer correct="false">מטשטש את כל התמונה</answer>
+    <answer correct="false">מוסיף עננים זזים בשמיים</answer>
+    <answer correct="false">הופך את כל העצמים לשקופים</answer>
+    <explanation lang="he">scene.fog = new THREE.Fog(color, near, far) מערבב את העצמים עם צבע הערפל ככל שהם רחוקים יותר.</explanation>
+  </question>
+  <question id="prog_threejs_033" level="1">
+    <prompt lang="he">איך מתקינים את three.js בפרויקט עם npm?</prompt>
+    <answer correct="false">npm install webgl-three</answer>
+    <answer correct="false">npm three install</answer>
+    <answer correct="true">npm install three</answer>
+    <answer correct="false">npm install @three/core</answer>
+    <explanation lang="he">שם החבילה הרשמית הוא three, ואחרי ההתקנה import * as THREE from 'three' טוען אותה.</explanation>
+  </question>
+  <question id="prog_threejs_034" level="1">
+    <prompt lang="he">איזו שורה מייבאת את כל three.js כאובייקט אחד?</prompt>
+    <answer correct="true">import * as THREE from 'three';</answer>
+    <answer correct="false">import THREE from 'three/all.js';</answer>
+    <answer correct="false">import { THREE } from 'three/core';</answer>
+    <answer correct="false">include THREE from 'three';</answer>
+    <explanation lang="he">ל-three אין default export, ולכן import * as THREE אוסף את כל ה-named exports לאובייקט THREE אחד.</explanation>
+  </question>
+  <question id="prog_threejs_035" level="1">
+    <prompt lang="he">מה קובע ה-fov של PerspectiveCamera?</prompt>
+    <answer correct="true">כמה רחבה זווית הראייה</answer>
+    <answer correct="false">עד כמה רחוק המצלמה רואה</answer>
+    <answer correct="false">כמה בהירה התמונה</answer>
+    <answer correct="false">כמה פריימים מוצגים בשנייה</answer>
+    <explanation lang="he">fov הוא שדה הראייה במעלות. ערך גדול יותר מראה יותר מהסצנה, כמו עדשה רחבה.</explanation>
+  </question>
+  <question id="prog_threejs_036" level="1">
+    <prompt lang="he">איזה helper מצייר את הצירים X, Y ו-Z כקווים צבעוניים?</prompt>
+    <answer correct="false">GridHelper</answer>
+    <answer correct="false">ArrowHelper</answer>
+    <answer correct="true">AxesHelper</answer>
+    <answer correct="false">BoxHelper</answer>
+    <explanation lang="he">AxesHelper מצייר את X באדום, את Y בירוק ואת Z בכחול, וכך קל לראות לאן דברים פונים.</explanation>
+  </question>
+  <question id="prog_threejs_037" level="1">
+    <prompt lang="he">מה עושה mesh.visible = false?</prompt>
+    <answer correct="false">מוחק אותו מהסצנה</answer>
+    <answer correct="false">משחרר את כל הזיכרון שלו ב-GPU</answer>
+    <answer correct="false">הופך אותו לשקוף למחצה</answer>
+    <answer correct="true">מסתיר אותו, והוא נשאר בסצנה</answer>
+    <explanation lang="he">אובייקט שאינו visible לא מצויר, וגם הילדים שלו לא, אבל הוא נשאר בעץ הסצנה.</explanation>
+  </question>
+  <question id="prog_threejs_038" level="1">
+    <prompt lang="he">מאיזו צורה בסיסית ה-GPU בונה משטחים תלת-ממדיים?</prompt>
+    <answer correct="false">מעגלים</answer>
+    <answer correct="false">מלבנים</answer>
+    <answer correct="false">קוביות</answer>
+    <answer correct="true">משולשים</answer>
+    <explanation lang="he">Meshes בנויים ממשולשים, כי כל שלוש נקודות נמצאות על מישור אחד, וה-GPU מצייר אותם מהר מאוד.</explanation>
+  </question>
+  <question id="prog_threejs_039" level="1">
+    <prompt lang="he">מהי טקסטורה ב-three.js?</prompt>
+    <answer correct="true">תמונה שמולבשת על משטח</answer>
+    <answer correct="false">רשימה של כל האורות בסצנה</answer>
+    <answer correct="false">סוג של עדשת מצלמה</answer>
+    <answer correct="false">הצורה של mesh</answer>
+    <explanation lang="he">Texture היא בדרך כלל תמונה שהחומר פורש על המשטח לפי קואורדינטות ה-UV של הגאומטריה.</explanation>
+  </question>
+  <question id="prog_threejs_040" level="1">
+    <prompt lang="he">איזו גאומטריה יוצרת כדור?</prompt>
+    <answer correct="false">BallGeometry</answer>
+    <answer correct="true">SphereGeometry</answer>
+    <answer correct="false">GlobeGeometry</answer>
+    <answer correct="false">RoundGeometry</answer>
+    <explanation lang="he">SphereGeometry(radius, widthSegments, heightSegments) בונה כדור. CircleGeometry היא דיסקית שטוחה.</explanation>
+  </question>
+  <question id="prog_threejs_041" level="2">
+    <prompt lang="he">PerspectiveCamera(75, w / h, 0.1, 1000): מה מייצג 0.1?</prompt>
+    <answer correct="true">מישור החיתוך הקרוב</answer>
+    <answer correct="false">יחס הרוחב-גובה של התצוגה</answer>
+    <answer correct="false">רמת הזום של המצלמה</answer>
+    <answer correct="false">מישור החיתוך הרחוק</answer>
+    <explanation lang="he">הפרמטרים הם fov, aspect, near ו-far. מה שקרוב יותר מ-near או רחוק יותר מ-far לא מצויר.</explanation>
+  </question>
+  <question id="prog_threejs_042" level="2">
+    <prompt lang="he">איזה ערך מעבירים בדרך כלל כ-aspect של המצלמה?</prompt>
+    <answer correct="false">height / width</answer>
+    <answer correct="false">ה-fov ברדיאנים</answer>
+    <answer correct="false">תמיד 1</answer>
+    <answer correct="true">width / height</answer>
+    <explanation lang="he">aspect הוא רוחב ה-canvas חלקי הגובה שלו. ערך שגוי מותח או מכווץ את התמונה.</explanation>
+  </question>
+  <question id="prog_threejs_043" level="2">
+    <prompt lang="he">אחרי שינוי של camera.aspect או של fov, למה צריך לקרוא?</prompt>
+    <answer correct="false">camera.updateMatrixWorld()</answer>
+    <answer correct="false">renderer.compile(scene)</answer>
+    <answer correct="true">camera.updateProjectionMatrix()</answer>
+    <answer correct="false">scene.updateMatrixWorld(true)</answer>
+    <explanation lang="he">מטריצת ההטלה נשמרת מראש. updateProjectionMatrix() בונה אותה מחדש מ-fov, aspect, near, far ו-zoom.</explanation>
+  </question>
+  <question id="prog_threejs_044" level="2">
+    <prompt lang="he">כשגודל החלון משתנה, מה עוד צריך לעדכן חוץ מהמצלמה?</prompt>
+    <answer correct="false">controls.resize(w, h)</answer>
+    <answer correct="false">camera.setSize(w, h)</answer>
+    <answer correct="false">scene.setSize(w, h)</answer>
+    <answer correct="true">renderer.setSize(w, h)</answer>
+    <explanation lang="he">renderer.setSize() משנה את גודל ה-canvas ואת חוצץ הציור שלו, כך שהתמונה ממשיכה למלא את החלון בחדות.</explanation>
+  </question>
+  <question id="prog_threejs_045" level="2">
+    <prompt lang="he">למה קוראים ל-renderer.setPixelRatio(window.devicePixelRatio)?</prompt>
+    <answer correct="false">כדי לרנדר מהר יותר בטלפונים</answer>
+    <answer correct="false">כדי לקבע את גודל ה-canvas</answer>
+    <answer correct="false">כדי לקבל צבעים נכונים במסכי HDR חדשים</answer>
+    <answer correct="true">כדי לקבל תמונה חדה במסכי high-DPI</answer>
+    <explanation lang="he">במסכי high-DPI כל פיקסל CSS מכיל כמה פיקסלים פיזיים. התאמת היחס מרנדרת יותר פיקסלים, והתמונה חדה.</explanation>
+  </question>
+  <question id="prog_threejs_046" level="2">
+    <prompt lang="he">באיזו מצלמה עצמים שומרים על אותו גודל בכל מרחק?</prompt>
+    <answer correct="false">PerspectiveCamera</answer>
+    <answer correct="false">ArrayCamera</answer>
+    <answer correct="true">OrthographicCamera</answer>
+    <answer correct="false">CubeCamera</answer>
+    <explanation lang="he">OrthographicCamera משתמשת בנפח צפייה בצורת תיבה ובהטלה מקבילה, ונפוצה ב-2D, ב-CAD ובמשחקים איזומטריים.</explanation>
+  </question>
+  <question id="prog_threejs_047" level="2">
+    <prompt lang="he">מאיפה מייבאים את OrbitControls?</prompt>
+    <answer correct="false">'three/src/controls/OrbitControls.js'</answer>
+    <answer correct="false">'three/core/OrbitControls.js'</answer>
+    <answer correct="false">'three/extra/controls/OrbitControls.js'</answer>
+    <answer correct="true">'three/addons/controls/OrbitControls.js'</answer>
+    <explanation lang="he">OrbitControls הוא addon ולא חלק מהליבה. הנתיב three/addons/ ממופה לתיקייה examples/jsm בחבילה.</explanation>
+  </question>
+  <question id="prog_threejs_048" level="2">
+    <prompt lang="he">הוגדר controls.enableDamping = true. מה צריך עכשיו בלולאת הרינדור?</prompt>
+    <answer correct="false">controls.dispose()</answer>
+    <answer correct="false">controls.reset()</answer>
+    <answer correct="false">controls.saveState()</answer>
+    <answer correct="true">controls.update()</answer>
+    <explanation lang="he">Damping ממשיך את התנועה אחרי שעוזבים את העכבר, ולכן OrbitControls צריך update() בכל פריים כדי להחיל אותו.</explanation>
+  </question>
+  <question id="prog_threejs_049" level="2">
+    <prompt lang="he">באיזה מודל תאורה משתמש MeshStandardMaterial?</prompt>
+    <answer correct="false">צבע אחיד בלי שום תאורה</answer>
+    <answer correct="false">Blinn-Phong עם shininess</answer>
+    <answer correct="true">PBR עם metalness ו-roughness</answer>
+    <answer correct="false">הצללה מצוירת עם מדרגות צבע</answer>
+    <explanation lang="he">MeshStandardMaterial מבוסס פיזיקה (PBR): metalness ו-roughness מתארים את המשטח כמו חומרים אמיתיים.</explanation>
+  </question>
+  <question id="prog_threejs_050" level="2">
+    <prompt lang="he">ב-MeshStandardMaterial, איזה ערך roughness נותן ברק חד כמו מראה?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0.5</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="he">roughness נע בין 0 (חלק, השתקפויות חדות) ל-1 (מט לגמרי). ברירת המחדל היא 1.</explanation>
+  </question>
+  <question id="prog_threejs_051" level="2">
+    <prompt lang="he">איך נראה MeshStandardMaterial עם metalness: 1?</prompt>
+    <answer correct="false">זכוכית</answer>
+    <answer correct="false">פלסטיק</answer>
+    <answer correct="false">גומי</answer>
+    <answer correct="true">מתכת</answer>
+    <explanation lang="he">metalness 1 מתנהג כמו מתכת: אין צבע מפוזר, והצבע שלו צובע את ההשתקפויות. 0 הוא חומר לא מתכתי.</explanation>
+  </question>
+  <question id="prog_threejs_052" level="2">
+    <prompt lang="he">איזה מאפיין של MeshPhongMaterial קובע עד כמה נקודת הברק שלו חדה?</prompt>
+    <answer correct="false">roughness</answer>
+    <answer correct="false">metalness</answer>
+    <answer correct="true">shininess</answer>
+    <answer correct="false">gloss</answer>
+    <explanation lang="he">Phong משתמש ב-shininess (ברירת מחדל 30) ובצבע specular. ערך גבוה יותר נותן נקודת ברק קטנה וחדה יותר.</explanation>
+  </question>
+  <question id="prog_threejs_053" level="2">
+    <prompt lang="he">איך MeshNormalMaterial צובע משטח?</prompt>
+    <answer correct="false">לפי האור שנופל עליו</answer>
+    <answer correct="true">לפי הכיוון שאליו הנורמלים פונים</answer>
+    <answer correct="false">לפי המרחק שלו מהמצלמה</answer>
+    <answer correct="false">בצבע אקראי לכל פאה</answer>
+    <explanation lang="he">הוא ממפה את X, Y, Z של הנורמל לאדום, ירוק וכחול. הוא מתעלם מתאורה, ולכן נוח לדיבאג.</explanation>
+  </question>
+  <question id="prog_threejs_054" level="2">
+    <prompt lang="he">מישור נעלם כשהמצלמה מסתכלת על הצד האחורי שלו. מה מתקן את זה?</prompt>
+    <answer correct="true">side: THREE.DoubleSide</answer>
+    <answer correct="false">transparent: true</answer>
+    <answer correct="false">depthTest: false</answer>
+    <answer correct="false">visible: true, opacity: 1</answer>
+    <explanation lang="he">כברירת מחדל חומרים מציירים רק את הצד הקדמי (FrontSide). DoubleSide מצייר את שני הצדדים של כל משולש.</explanation>
+  </question>
+  <question id="prog_threejs_055" level="2">
+    <prompt lang="he">לחומר יש opacity: 0.5 אבל הוא עדיין נראה אטום. מה חסר?</prompt>
+    <answer correct="false">alpha: 0.5</answer>
+    <answer correct="false">blending: THREE.NoBlending</answer>
+    <answer correct="true">transparent: true</answer>
+    <answer correct="false">visible: true</answer>
+    <explanation lang="he">opacity משפיע רק כש-transparent הוא true. אז three.js ממזג את האובייקט ומצייר אותו אחרי העצמים האטומים.</explanation>
+  </question>
+  <question id="prog_threejs_056" level="2">
+    <prompt lang="he">מה מספק HemisphereLight?</prompt>
+    <answer correct="false">חרוט של אור מנקודה אחת</answer>
+    <answer correct="false">קרניים מקבילות עם צללים חדים</answer>
+    <answer correct="true">צבע שמיים מלמעלה וצבע קרקע מלמטה</answer>
+    <answer correct="false">אור שיוצא ממלבן זוהר</answer>
+    <explanation lang="he">HemisphereLight מערבב צבע שמיים וצבע קרקע לפי הכיוון של המשטח. הוא זול ולא מטיל צללים.</explanation>
+  </question>
+  <question id="prog_threejs_057" level="2">
+    <prompt lang="he">איזה renderer של three.js יכול לצייר בעזרת WebGPU?</prompt>
+    <answer correct="false">WebGLRenderer</answer>
+    <answer correct="true">WebGPURenderer</answer>
+    <answer correct="false">CSS3DRenderer</answer>
+    <answer correct="false">SVGRenderer</answer>
+    <explanation lang="he">WebGPURenderer, שמיובא מ-three/webgpu, מיועד ל-WebGPU. WebGLRenderer הוא ה-renderer הוותיק של WebGL 2.</explanation>
+  </question>
+  <question id="prog_threejs_058" level="2">
+    <prompt lang="he">הצללים הופעלו ב-renderer, באור ובקופסה, אבל על הרצפה אין צל. מה חסר?</prompt>
+    <answer correct="false">floor.castShadow = true</answer>
+    <answer correct="false">light.shadow = true</answer>
+    <answer correct="true">floor.receiveShadow = true</answer>
+    <answer correct="false">renderer.shadows = true</answer>
+    <explanation lang="he">כל mesh צריך להצטרף: castShadow כדי להטיל צל, ו-receiveShadow כדי להציג צללים שנופלים עליו.</explanation>
+  </question>
+  <question id="prog_threejs_059" level="2">
+    <prompt lang="he">איזו שורה מפעילה צללים ב-WebGLRenderer?</prompt>
+    <answer correct="false">renderer.enableShadowMaps(true)</answer>
+    <answer correct="false">renderer.castShadow = true</answer>
+    <answer correct="true">renderer.shadowMap.enabled = true</answer>
+    <answer correct="false">renderer.shadowMap.autoUpdate = true</answer>
+    <explanation lang="he">מפות צל כבויות כברירת מחדל. אחרי ההפעלה, האורות וה-meshes עדיין צריכים castShadow ו-receiveShadow.</explanation>
+  </question>
+  <question id="prog_threejs_060" level="2">
+    <prompt lang="he">לאיזה כיוון פונה PlaneGeometry חדש?</prompt>
+    <answer correct="false">כלפי מעלה, שוכב לאורך Y החיובי</answer>
+    <answer correct="true">לכיוון Z החיובי, עומד זקוף</answer>
+    <answer correct="false">כלפי מטה, שוכב לאורך Y השלילי</answer>
+    <answer correct="false">לכיוון X החיובי, עומד הצידה</answer>
+    <explanation lang="he">PlaneGeometry נמצא במישור XY ופונה ל-Z החיובי. כדי ליצור רצפה מסובבים אותו ב-rotation.x = -Math.PI / 2.</explanation>
+  </question>
+  <question id="prog_threejs_061" level="2">
+    <prompt lang="he">ב-SphereGeometry(1, 32, 16), מה קובעים 32 ו-16?</prompt>
+    <answer correct="false">הרדיוס בקו המשווה ובקטבים</answer>
+    <answer correct="false">הצבעים של הקוטב הצפוני והדרומי</answer>
+    <answer correct="false">רוחב וגובה הטקסטורה בפיקסלים</answer>
+    <answer correct="true">מספר המקטעים (רמת החלקות)</answer>
+    <explanation lang="he">אלה widthSegments ו-heightSegments. יותר מקטעים פירושם יותר משולשים וכדור עגול יותר.</explanation>
+  </question>
+  <question id="prog_threejs_062" level="2">
+    <prompt lang="he">למה לסובב עם mesh.rotation.y += speed * delta ולא עם תוספת קבועה של 0.01 בכל פריים?</prompt>
+    <answer correct="false">זה שומר על זיכרון GPU נמוך יותר</answer>
+    <answer correct="false">זה מונע gimbal lock</answer>
+    <answer correct="true">אותה מהירות בכל קצב פריימים</answer>
+    <answer correct="false">זה מרנדר בצורה חדה יותר</answer>
+    <explanation lang="he">צעד קבוע בכל פריים רץ פי שניים מהר יותר ב-120Hz מאשר ב-60Hz. הכפלה ב-delta בשניות שומרת על קצב קבוע.</explanation>
+  </question>
+  <question id="prog_threejs_063" level="2">
+    <prompt lang="he">אחרי ש-GLTFLoader טוען מודל, מה מוסיפים בדרך כלל לסצנה?</prompt>
+    <answer correct="false">gltf.mesh</answer>
+    <answer correct="false">gltf.root</answer>
+    <answer correct="true">gltf.scene</answer>
+    <answer correct="false">gltf.node</answer>
+    <explanation lang="he">התוצאה מכילה את scene (קבוצה עם המודל), וגם scenes, animations, cameras ומידע asset.</explanation>
+  </question>
+  <question id="prog_threejs_064" level="2">
+    <prompt lang="he">מה ההבדל בין קובץ gltf לבין קובץ glb?</prompt>
+    <answer correct="false">glb היא גרסה ישנה יותר של הפורמט</answer>
+    <answer correct="false">glb מכיל רק את נתוני האנימציה</answer>
+    <answer correct="false">glb הוא פורמט תמונה דחוס</answer>
+    <answer correct="true">glb היא הגרסה הבינארית בקובץ אחד</answer>
+    <explanation lang="he">קובץ gltf הוא JSON שיכול להפנות לקובצי bin ולתמונות נפרדים. קובץ glb אורז JSON, חוצצים וטקסטורות בקובץ אחד.</explanation>
+  </question>
+  <question id="prog_threejs_065" level="2">
+    <prompt lang="he">טקסטורת צבע (JPEG) נראית דהויה. איזה colorSpace צריך להגדיר לה?</prompt>
+    <answer correct="false">THREE.NoColorSpace</answer>
+    <answer correct="false">THREE.LinearSRGBColorSpace</answer>
+    <answer correct="true">THREE.SRGBColorSpace</answer>
+    <answer correct="false">THREE.HDRColorSpace</answer>
+    <explanation lang="he">תמונות צבע כמו JPEG שמורות ב-sRGB. ההגדרה texture.colorSpace = THREE.SRGBColorSpace מאפשרת לפענח אותן נכון.</explanation>
+  </question>
+  <question id="prog_threejs_066" level="2">
+    <prompt lang="he">texture.repeat.set(4, 4) רק מותח את פיקסלי השוליים. מה עוד צריך?</prompt>
+    <answer correct="false">texture.flipY = false</answer>
+    <answer correct="true">wrapS ו-wrapT = RepeatWrapping</answer>
+    <answer correct="false">texture.colorSpace = SRGBColorSpace</answer>
+    <answer correct="false">magFilter = NearestFilter</answer>
+    <explanation lang="he">ברירת המחדל היא ClampToEdgeWrapping. RepeatWrapping ב-wrapS וב-wrapT גורם לתמונה לחזור על עצמה.</explanation>
+  </question>
+  <question id="prog_threejs_067" level="2">
+    <prompt lang="he">בשביל מה משתמשים בעיקר ב-Raycaster?</prompt>
+    <answer correct="false">מעקב אחר קרני אור ליצירת צללים</answer>
+    <answer correct="false">טעינת מודלים ב-worker נפרד</answer>
+    <answer correct="false">הצגת אלומות אור בתוך ערפל</answer>
+    <answer correct="true">בחירת עצמים שמתחת לעכבר</answer>
+    <explanation lang="he">Raycaster יורה קרן מהמצלמה דרך מיקום הסמן ומחזיר את העצמים שהיא פוגעת בהם.</explanation>
+  </question>
+  <question id="prog_threejs_068" level="2">
+    <prompt lang="he">raycaster.setFromCamera(pointer, camera): באיזה טווח צריכים להיות x ו-y של pointer?</prompt>
+    <answer correct="false">מ-0 עד 1 בשני הצירים</answer>
+    <answer correct="true">ממינוס 1 עד 1 בשני הצירים</answer>
+    <answer correct="false">פיקסלים מהפינה השמאלית העליונה</answer>
+    <answer correct="false">מ-0 עד 100 אחוז</answer>
+    <explanation lang="he">אלה קואורדינטות מנורמלות (NDC): ה-canvas משתרע ממינוס 1 עד 1, וציר y פונה למעלה, בניגוד לפיקסלים של המסך.</explanation>
+  </question>
+  <question id="prog_threejs_069" level="2">
+    <prompt lang="he">raycaster.intersectObjects(...) מחזיר מערך. מה נמצא באיבר [0]?</prompt>
+    <answer correct="false">העצם הראשון שנוסף</answer>
+    <answer correct="false">העצם הגדול ביותר</answer>
+    <answer correct="true">הפגיעה הקרובה ביותר</answer>
+    <answer correct="false">הפגיעה הרחוקה ביותר</answer>
+    <explanation lang="he">הפגיעות ממוינות לפי מרחק, מהקרובה ביותר. לכל אחת יש distance, point, face ו-object.</explanation>
+  </question>
+  <question id="prog_threejs_070" level="2">
+    <prompt lang="he">לאיזו מתודה של AnimationMixer צריך לקרוא בכל פריים?</prompt>
+    <answer correct="false">mixer.play(clipName)</answer>
+    <answer correct="true">mixer.update(delta)</answer>
+    <answer correct="false">mixer.render(scene)</answer>
+    <answer correct="false">mixer.tick(frameCount)</answer>
+    <explanation lang="he">update(delta) מקדם את כל הפעולות שלו ב-delta שניות. בלי זה האנימציות נשארות קפואות.</explanation>
+  </question>
+  <question id="prog_threejs_071" level="2">
+    <prompt lang="he">באיזו יחידה נמדד ה-delta של Clock.getDelta() או של Timer.getDelta()?</prompt>
+    <answer correct="false">אלפיות שנייה</answer>
+    <answer correct="false">פריימים</answer>
+    <answer correct="false">מיליוניות שנייה</answer>
+    <answer correct="true">שניות</answer>
+    <explanation lang="he">שתיהן מחזירות את הזמן מאז העדכון הקודם בשניות, היחידה ש-AnimationMixer.update() מצפה לה.</explanation>
+  </question>
+  <question id="prog_threejs_072" level="2">
+    <prompt lang="he">ילד במיקום (1, 0, 0) נוסף להורה במיקום (2, 0, 0). מה מיקום הילד בעולם?</prompt>
+    <answer correct="true">(3, 0, 0)</answer>
+    <answer correct="false">(1, 0, 0)</answer>
+    <answer correct="false">(2, 0, 0)</answer>
+    <answer correct="false">(-1, 0, 0)</answer>
+    <explanation lang="he">המיקום של ילד הוא יחסי להורה שלו, ולכן ההזזות מצטברות: 2 + 1 = 3 בציר X.</explanation>
+  </question>
+  <question id="prog_threejs_073" level="2">
+    <prompt lang="he">מה עושה mesh.lookAt(0, 0, 0)?</prompt>
+    <answer correct="false">מזיז את ה-mesh לראשית העולם</answer>
+    <answer correct="true">מסובב את ה-mesh כך שיפנה לראשית</answer>
+    <answer correct="false">מזיז את המצלמה אל ה-mesh</answer>
+    <answer correct="false">מקטין את ה-mesh לכיוון הראשית</answer>
+    <explanation lang="he">lookAt משנה רק את הסיבוב, כך שהאובייקט יפנה לנקודה הנתונה במרחב העולם. המיקום לא משתנה.</explanation>
+  </question>
+  <question id="prog_threejs_074" level="2">
+    <prompt lang="he">מה זה draw call?</prompt>
+    <answer correct="true">בקשה של ה-CPU מה-GPU לצייר</answer>
+    <answer correct="false">פריים אחד שמוצג על המסך</answer>
+    <answer correct="false">קודקוד אחד שנשלח ל-shader</answer>
+    <answer correct="false">טקסטורה אחת שעולה ל-GPU</answer>
+    <explanation lang="he">לכל draw call יש עלות ב-CPU, ולכן 1,000 meshes נפרדים עולים יותר מ-InstancedMesh אחד עם 1,000 מופעים.</explanation>
+  </question>
+  <question id="prog_threejs_075" level="2">
+    <prompt lang="he">איזו יכולת אין ב-three.js וצריך בשבילה ספרייה נוספת?</prompt>
+    <answer correct="false">טעינת מודלים בפורמט glTF</answer>
+    <answer correct="false">צללים</answer>
+    <answer correct="true">מנוע פיזיקה</answer>
+    <answer correct="false">אנימציית שלד</answer>
+    <explanation lang="he">three.js עוסקת רק בגרפיקה. להתנגשויות ולכבידה מוסיפים מנועים כמו Rapier או cannon-es.</explanation>
+  </question>
+  <question id="prog_threejs_076" level="2">
+    <prompt lang="he">מה מקבלת פונקציית ה-callback של setAnimationLoop כפרמטר ראשון?</prompt>
+    <answer correct="false">מספר הפריים מאז ההתחלה</answer>
+    <answer correct="false">זמן ה-delta בשניות</answer>
+    <answer correct="false">את ה-renderer שקרא לה</answer>
+    <answer correct="true">חותמת זמן באלפיות שנייה</answer>
+    <explanation lang="he">כמו requestAnimationFrame, היא מעבירה חותמת זמן באלפיות שנייה. ב-WebXR מגיע XRFrame כפרמטר שני.</explanation>
+  </question>
+  <question id="prog_threejs_077" level="2">
+    <prompt lang="he">איזה מאפיין של חומר גורם למשטח לזהור גם בלי שום אור?</prompt>
+    <answer correct="false">opacity</answer>
+    <answer correct="true">emissive</answer>
+    <answer correct="false">specular</answer>
+    <answer correct="false">reflectivity</answer>
+    <explanation lang="he">emissive מוסיף צבע משלו מעל התאורה. הוא לא מאיר עצמים אחרים.</explanation>
+  </question>
+  <question id="prog_threejs_078" level="2">
+    <prompt lang="he">מה המוסכמה הנפוצה ליחידת אורך אחת ב-three.js?</prompt>
+    <answer correct="false">פיקסל אחד</answer>
+    <answer correct="false">סנטימטר אחד</answer>
+    <answer correct="true">מטר אחד</answer>
+    <answer correct="false">אינץ' אחד</answer>
+    <explanation lang="he">היחידות שרירותיות, אבל התאורה הפיזיקלית ו-glTF מניחים מטרים, ולכן מקובל ש-1 יחידה = 1 מטר.</explanation>
+  </question>
+  <question id="prog_threejs_079" level="2">
+    <prompt lang="he">לאיזה כיוון מסתכלת PerspectiveCamera חדשה?</prompt>
+    <answer correct="false">ציר X החיובי</answer>
+    <answer correct="false">ציר Z החיובי</answer>
+    <answer correct="true">ציר Z השלילי</answer>
+    <answer correct="false">ציר Y השלילי</answer>
+    <explanation lang="he">מצלמות מסתכלות לאורך ציר Z השלילי המקומי שלהן, ולכן מצלמה ב-z = 5 רואה עצמים בראשית.</explanation>
+  </question>
+  <question id="prog_threejs_080" level="2">
+    <prompt lang="he">האם מערכת הצירים של three.js היא של יד שמאל או של יד ימין?</prompt>
+    <answer correct="false">יד שמאל</answer>
+    <answer correct="true">יד ימין</answer>
+    <answer correct="false">זה תלוי במצלמה</answer>
+    <answer correct="false">זה תלוי ב-renderer</answer>
+    <explanation lang="he">זו מערכת של יד ימין: כש-X ימינה ו-Y למעלה, ציר Z החיובי יוצא מהמסך לכיוון הצופה, כמו ב-OpenGL.</explanation>
+  </question>
+  <question id="prog_threejs_081" level="3">
+    <prompt lang="he">איך BufferGeometry שומר את נתוני הקודקודים שלו?</prompt>
+    <answer correct="false">כמערך רגיל של אובייקטי Vector3</answer>
+    <answer correct="true">כ-typed arrays בתוך BufferAttributes</answer>
+    <answer correct="false">כמערך של אובייקטי Face3</answer>
+    <answer correct="false">בפיקסלים של טקסטורה נסתרת</answer>
+    <explanation lang="he">כל attribute עוטף typed array כמו Float32Array, שעולה ישירות ל-GPU.</explanation>
+  </question>
+  <question id="prog_threejs_082" level="3">
+    <prompt lang="he">מה ה-itemSize של ה-attribute בשם 'uv' בגאומטריות המובנות?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="he">לכל קודקוד יש שתי קואורדינטות טקסטורה, u ו-v, ולכן itemSize הוא 2. ב-position וב-normal הוא 3.</explanation>
+  </question>
+  <question id="prog_threejs_083" level="3">
+    <prompt lang="he">מה נותן index buffer (geometry.setIndex)?</prompt>
+    <answer correct="true">משולשים יכולים לחלוק קודקודים</answer>
+    <answer correct="false">טעינה מהירה יותר של טקסטורות</answer>
+    <answer correct="false">מיון העצמים לפי עומק</answer>
+    <answer correct="false">שם לכל קודקוד</answer>
+    <explanation lang="he">ה-index מפרט אילו קודקודים יוצרים כל משולש, כך שקודקוד שמשמש כמה משולשים נשמר פעם אחת.</explanation>
+  </question>
+  <question id="prog_threejs_084" level="3">
+    <prompt lang="he">לשם מה משמשים בעיקר הנורמלים של הקודקודים?</prompt>
+    <answer correct="false">מיקום הטקסטורה</answer>
+    <answer correct="false">זיהוי התנגשויות</answer>
+    <answer correct="true">חישובי תאורה</answer>
+    <answer correct="false">מיון עצמים שקופים</answer>
+    <explanation lang="he">הנורמל מראה לאן המשטח פונה. חומרים מוארים משתמשים בו כדי לחשב כמה אור פוגע בכל נקודה.</explanation>
+  </question>
+  <question id="prog_threejs_085" level="3">
+    <prompt lang="he">אחרי שינוי ערכים ב-geometry.attributes.position.array, מה צריך לעשות?</prompt>
+    <answer correct="false">geometry.dispose()</answer>
+    <answer correct="false">mesh.updateMatrix()</answer>
+    <answer correct="false">mesh.needsUpdate = true</answer>
+    <answer correct="true">position.needsUpdate = true</answer>
+    <explanation lang="he">needsUpdate = true על ה-attribute אומר ל-three.js להעלות את החוצץ ששונה ל-GPU ברינדור הבא.</explanation>
+  </question>
+  <question id="prog_threejs_086" level="3">
+    <prompt lang="he">מה object.getWorldPosition() צריכה לקבל כפרמטר?</prompt>
+    <answer correct="false">כלום, היא מחזירה Vector3 חדש</answer>
+    <answer correct="true">Vector3 שאליו נכתבת התוצאה</answer>
+    <answer correct="false">את הסצנה של האובייקט</answer>
+    <answer correct="false">את המצלמה שממנה מודדים</answer>
+    <explanation lang="he">כמו מתודות רבות ב-three.js היא כותבת לתוך target, למשל getWorldPosition(new THREE.Vector3()), כדי לחסוך זבל בזיכרון.</explanation>
+  </question>
+  <question id="prog_threejs_087" level="3">
+    <prompt lang="he">למה להשתמש בקווטרניונים ולא בזוויות אוילר לסיבוב?</prompt>
+    <answer correct="true">אין gimbal lock והמעבר בין סיבובים חלק</answer>
+    <answer correct="false">הם תופסים פחות זיכרון משלוש זוויות</answer>
+    <answer correct="false">ה-GPU מקבל רק קווטרניונים</answer>
+    <answer correct="false">הם שומרים את הזוויות במעלות</answer>
+    <explanation lang="he">בזוויות אוילר אפשר לאבד ציר (gimbal lock). קווטרניונים נמנעים מזה ומאפשרים מעבר חלק בין שני סיבובים.</explanation>
+  </question>
+  <question id="prog_threejs_088" level="3">
+    <prompt lang="he">משנים את mesh.rotation.y. מה קורה ל-mesh.quaternion?</prompt>
+    <answer correct="true">מתעדכן לאותו סיבוב</answer>
+    <answer correct="false">נשאר כמו שהיה, הם נפרדים</answer>
+    <answer correct="false">מתאפס למצב בלי סיבוב</answer>
+    <answer correct="false">משמש רק מצלמות</answer>
+    <explanation lang="he">rotation ו-quaternion מקושרים: שינוי של אחד מהם מעדכן את השני אוטומטית.</explanation>
+  </question>
+  <question id="prog_threejs_089" level="3">
+    <prompt lang="he">מה עושה mesh.clone() עם הגאומטריה והחומר?</prompt>
+    <answer correct="false">מעתיק את שניהם לעומק</answer>
+    <answer correct="true">משתף אותם עם המקור</answer>
+    <answer correct="false">מעתיק רק את החומר</answer>
+    <answer correct="false">משאיר את העותק בלעדיהם</answer>
+    <explanation lang="he">clone() מעתיק את האובייקט ואת הטרנספורמציה שלו, אבל ה-mesh החדש מצביע על אותה גאומטריה ואותו חומר.</explanation>
+  </question>
+  <question id="prog_threejs_090" level="3">
+    <prompt lang="he">50 meshes חולקים חומר אחד. הקוד משנה את הצבע שלו לאדום. מה משתנה?</prompt>
+    <answer correct="false">רק ה-mesh הראשון</answer>
+    <answer correct="false">רק meshes שיתווספו אחר כך</answer>
+    <answer correct="true">כל 50 ה-meshes</answer>
+    <answer correct="false">שום דבר עד טעינה מחדש</answer>
+    <explanation lang="he">חומר משותף בהפניה, ולכן שינוי שלו משנה כל mesh שמשתמש בו.</explanation>
+  </question>
+  <question id="prog_threejs_091" level="3">
+    <prompt lang="he">הסרת mesh עם scene.remove(): מה קורה לזיכרון ה-GPU שלו?</prompt>
+    <answer correct="true">נשאר עד שקוראים ל-dispose()</answer>
+    <answer correct="false">משתחרר מיד יחד עם ה-mesh</answer>
+    <answer correct="false">משתחרר אוטומטית בפריים הבא</answer>
+    <answer correct="false">עובר לזיכרון של ה-CPU</answer>
+    <explanation lang="he">גאומטריות, חומרים וטקסטורות נשארים ב-GPU עד שקוראים ל-dispose() שלהם, גם אחרי ההסרה מהסצנה.</explanation>
+  </question>
+  <question id="prog_threejs_092" level="3">
+    <prompt lang="he">בשביל מה InstancedMesh?</prompt>
+    <answer correct="false">טעינת mesh בתוך web worker</answer>
+    <answer correct="false">החלפת רמות פירוט לפי מרחק</answer>
+    <answer correct="true">הרבה עותקים של mesh ב-draw call אחד</answer>
+    <answer correct="false">שיתוף mesh אחד בין שתי סצנות</answer>
+    <explanation lang="he">InstancedMesh מצייר את אותה גאומטריה ואותו חומר פעמים רבות, עם מטריצה לכל מופע, ב-draw call אחד.</explanation>
+  </question>
+  <question id="prog_threejs_093" level="3">
+    <prompt lang="he">אחרי instancedMesh.setMatrixAt(i, matrix) בתוך הלולאה, מה עוד צריך?</prompt>
+    <answer correct="true">instanceMatrix.needsUpdate = true</answer>
+    <answer correct="false">instancedMesh.updateMatrixWorld(true)</answer>
+    <answer correct="false">geometry.computeBoundingBox()</answer>
+    <answer correct="false">material.needsUpdate = true</answer>
+    <explanation lang="he">setMatrixAt כותב לחוצץ instanceMatrix, ו-needsUpdate = true מעלה אותו ל-GPU.</explanation>
+  </question>
+  <question id="prog_threejs_094" level="3">
+    <prompt lang="he">מה עושה THREE.LOD?</prompt>
+    <answer correct="false">טוען מודלים רק כשצריך אותם</answer>
+    <answer correct="true">מחליף למודל פשוט יותר כשהוא רחוק</answer>
+    <answer correct="false">מוריד את איכות הטקסטורות</answer>
+    <answer correct="false">נועל עצמים כך שלא יזוזו</answer>
+    <explanation lang="he">LOD (רמת פירוט) מחזיק גרסאות שנוספו ב-addLevel(object, distance) ומציג את המתאימה למרחק מהמצלמה.</explanation>
+  </question>
+  <question id="prog_threejs_095" level="3">
+    <prompt lang="he">מה זה frustum culling?</prompt>
+    <answer correct="false">חיתוך meshes לאורך המישור הקרוב</answer>
+    <answer correct="true">דילוג על עצמים שמחוץ לשדה הראייה</answer>
+    <answer correct="false">מחיקת משולשים לא נראים מקבצים</answer>
+    <answer correct="false">הסתרת עצמים שמאחורי עצמים אחרים</answer>
+    <explanation lang="he">לפני הציור three.js בודק את הכדור התוחם של כל עצם מול ה-frustum של המצלמה ומדלג על מה שבחוץ.</explanation>
+  </question>
+  <question id="prog_threejs_096" level="3">
+    <prompt lang="he">איזה שדה ב-renderer מראה כמה draw calls השתמש הפריים האחרון?</prompt>
+    <answer correct="false">renderer.info.memory.geometries</answer>
+    <answer correct="false">renderer.capabilities.maxCalls</answer>
+    <answer correct="true">renderer.info.render.calls</answer>
+    <answer correct="false">renderer.stats.drawCount</answer>
+    <explanation lang="he">ב-renderer.info.render יש calls, triangles, points ו-lines של הפריים האחרון. info.memory סופר משאבים.</explanation>
+  </question>
+  <question id="prog_threejs_097" level="3">
+    <prompt lang="he">בשביל מה משתמשים ב-Draco עם glTF?</prompt>
+    <answer correct="false">הצפנת קובץ המודל</answer>
+    <answer correct="false">צריבת תאורה לתוך טקסטורות</answer>
+    <answer correct="false">המרה מ-FBX ל-glTF</answer>
+    <answer correct="true">דחיסת הגאומטריה של המודל</answer>
+    <explanation lang="he">Draco מקטין מאוד את נתוני הקודקודים. GLTFLoader קורא אותו דרך DRACOLoader שמוגדר ב-setDRACOLoader().</explanation>
+  </question>
+  <question id="prog_threejs_098" level="3">
+    <prompt lang="he">importmap של three.js מ-CDN ממפה בדרך כלל אילו שני specifiers?</prompt>
+    <answer correct="false">'THREE' ו-'three/jsm'</answer>
+    <answer correct="false">'three.js' ו-'three/examples/'</answer>
+    <answer correct="false">'three' ו-'three/src/'</answer>
+    <answer correct="true">'three' ו-'three/addons/'</answer>
+    <explanation lang="he">'three' מצביע ל-build/three.module.js ו-'three/addons/' ל-examples/jsm/, כך שהייבוא עובד כמו עם npm.</explanation>
+  </question>
+  <question id="prog_threejs_099" level="3">
+    <prompt lang="he">mixer הוא AnimationMixer ו-clip = gltf.animations[0]. איזו שורה מנגנת אותו?</prompt>
+    <answer correct="false">mixer.update(clip, 0.016)</answer>
+    <answer correct="false">mixer.setClip(clip).start()</answer>
+    <answer correct="true">mixer.clipAction(clip).play()</answer>
+    <answer correct="false">new AnimationAction(clip).play()</answer>
+    <explanation lang="he">clipAction() מחזיר AnimationAction עבור הקליפ, ו-play() מפעיל אותו. אחר כך mixer.update(delta) מקדם אותו.</explanation>
+  </question>
+  <question id="prog_threejs_100" level="3">
+    <prompt lang="he">walk ו-run הם AnimationActions שמתנגנים. איזו קריאה ממזגת מ-walk ל-run תוך 0.5 שניות?</prompt>
+    <answer correct="true">walk.crossFadeTo(run, 0.5)</answer>
+    <answer correct="false">walk.stop(); run.reset()</answer>
+    <answer correct="false">mixer.blend(walk, run)</answer>
+    <answer correct="false">run.replace(walk, 0.5)</answer>
+    <explanation lang="he">crossFadeTo מעמעם את הפעולה הראשונה ומגביר את השנייה במשך מספר השניות שניתן, בלי קפיצה נראית.</explanation>
+  </question>
+  <question id="prog_threejs_101" level="3">
+    <prompt lang="he">פסים של צל שגוי מכסים משטחים מוארים (shadow acne). מה בדרך כלל מתקן זאת?</prompt>
+    <answer correct="true">כוונון של shadow.bias או normalBias</answer>
+    <answer correct="false">כיבוי receiveShadow בכל ה-meshes</answer>
+    <answer correct="false">הקטנת shadow.mapSize של האור</answer>
+    <answer correct="false">מעבר ל-MeshBasicMaterial</answer>
+    <explanation lang="he">Acne נוצר כשמשטח מטיל צל על עצמו בגלל דיוק העומק. bias קטן מזיז את בדיקת העומק ומונע זאת.</explanation>
+  </question>
+  <question id="prog_threejs_102" level="3">
+    <prompt lang="he">באיזה סוג מצלמה DirectionalLight משתמש עבור הצל שלו?</prompt>
+    <answer correct="false">PerspectiveCamera</answer>
+    <answer correct="true">OrthographicCamera</answer>
+    <answer correct="false">CubeCamera</answer>
+    <answer correct="false">ArrayCamera</answer>
+    <explanation lang="he">הקרניים שלו מקבילות, ולכן מצלמת הצל שלו אורתוגרפית. מגדירים לה left, right, top ו-bottom שיכסו את הסצנה.</explanation>
+  </question>
+  <question id="prog_threejs_103" level="3">
+    <prompt lang="he">איך הופכים את הצללים של DirectionalLight לחדים יותר?</prompt>
+    <answer correct="false">להעלות את shadow.bias לערך גבוה</answer>
+    <answer correct="false">להרחיק את האור הרבה יותר</answer>
+    <answer correct="false">להפעיל castShadow גם על הרצפה</answer>
+    <answer correct="true">mapSize גדול יותר ומצלמת צל צמודה</answer>
+    <explanation lang="he">הפיקסלים של מפת הצל נפרשים על השטח של מצלמת הצל. יותר פיקסלים או שטח קטן יותר נותנים צל חד יותר.</explanation>
+  </question>
+  <question id="prog_threejs_104" level="3">
+    <prompt lang="he">שינוי של directionalLight.target.position לא משפיע. למה?</prompt>
+    <answer correct="false">המיקום של ה-target הוא לקריאה בלבד</answer>
+    <answer correct="false">רק SpotLight משתמש ב-target</answer>
+    <answer correct="true">ה-target לא נוסף לסצנה</answer>
+    <answer correct="false">צריך לקרוא ל-lookAt() של האור במקום</answer>
+    <explanation lang="he">המטריצה העולמית של ה-target מתעדכנת רק אם הוא בסצנה, ולכן מוסיפים אותו עם scene.add(light.target).</explanation>
+  </question>
+  <question id="prog_threejs_105" level="3">
+    <prompt lang="he">מה זה mipmaps?</prompt>
+    <answer correct="false">טקסטורות ששומרות נתוני גובה של שטח</answer>
+    <answer correct="true">עותקים קטנים ומסוננים מראש של טקסטורה</answer>
+    <answer correct="false">מפות של המקומות שבהם נופל צל</answer>
+    <answer correct="false">רשימות של שמות קובצי טקסטורה</answer>
+    <explanation lang="he">כל רמת mipmap קטנה פי 2 מהקודמת. משטחים רחוקים דוגמים רמה קטנה, וזה מונע ריצוד.</explanation>
+  </question>
+  <question id="prog_threejs_106" level="3">
+    <prompt lang="he">טקסטורת pixel art נראית מטושטשת כשהיא מוגדלת. איזו הגדרה שומרת עליה חדה?</prompt>
+    <answer correct="false">texture.anisotropy = 16</answer>
+    <answer correct="false">colorSpace = SRGBColorSpace</answer>
+    <answer correct="false">texture.generateMipmaps = true</answer>
+    <answer correct="true">magFilter = THREE.NearestFilter</answer>
+    <explanation lang="he">magFilter קובע איך מגדילים. NearestFilter לוקח את הטקסל הקרוב במקום למזג, ולכן הפיקסלים נשארים חדים.</explanation>
+  </question>
+  <question id="prog_threejs_107" level="3">
+    <prompt lang="he">איזה colorSpace צריכה לשמור טקסטורה של normal map?</prompt>
+    <answer correct="false">THREE.SRGBColorSpace</answer>
+    <answer correct="false">אותו colorSpace כמו של מפת הצבע</answer>
+    <answer correct="false">מה שה-canvas משתמש בו</answer>
+    <answer correct="true">THREE.NoColorSpace (נתונים גולמיים)</answer>
+    <explanation lang="he">מפות normal, roughness ו-metalness מכילות נתונים ולא צבעים. פענוח שלהן כ-sRGB היה מעוות את הערכים.</explanation>
+  </question>
+  <question id="prog_threejs_108" level="3">
+    <prompt lang="he">מה עושה vertex shader?</prompt>
+    <answer correct="true">ממקם כל קודקוד על המסך</answer>
+    <answer correct="false">קובע את הצבע של כל פיקסל</answer>
+    <answer correct="false">טוען את המשולשים של המודל</answer>
+    <answer correct="false">ממיין עצמים לפי מרחק</answer>
+    <explanation lang="he">ה-vertex shader רץ פעם אחת לכל קודקוד וכותב את gl_Position. אחריו ה-fragment shader צובע כל פיקסל.</explanation>
+  </question>
+  <question id="prog_threejs_109" level="3">
+    <prompt lang="he">מה זה uniform ב-shader?</prompt>
+    <answer correct="true">ערך אחד שמשותף לכל ה-draw call</answer>
+    <answer correct="false">ערך שנשמר לכל קודקוד</answer>
+    <answer correct="false">ערך שעובר מה-vertex ל-fragment</answer>
+    <answer correct="false">קבוע שמובנה ב-GPU</answer>
+    <explanation lang="he">uniforms מוגדרים מ-JavaScript ונשארים זהים לכל הקודקודים והפיקסלים, למשל זמן או צבע.</explanation>
+  </question>
+  <question id="prog_threejs_110" level="3">
+    <prompt lang="he">איך מעדכנים בכל פריים את ה-uniform בשם uTime של ShaderMaterial?</prompt>
+    <answer correct="false">material.uTime = t</answer>
+    <answer correct="true">material.uniforms.uTime.value = t</answer>
+    <answer correct="false">material.setUniform('uTime', t)</answer>
+    <answer correct="false">shader.uTime = t; material.needsUpdate</answer>
+    <explanation lang="he">uniforms הם אובייקטים עם שדה value. מספיק לשנות את value, בלי needsUpdate ובלי קומפילציה מחדש.</explanation>
+  </question>
+  <question id="prog_threejs_111" level="3">
+    <prompt lang="he">מה עושה varying ב-shaders של GLSL?</prompt>
+    <answer correct="false">מחזיק ערך אחד שנקבע מקוד JavaScript</answer>
+    <answer correct="false">מאפשר ל-shader לשכתב את עצמו</answer>
+    <answer correct="false">שומר מספר אקראי לכל פיקסל</answer>
+    <answer correct="true">מעביר ל-fragment ערכים עם אינטרפולציה</answer>
+    <explanation lang="he">ה-vertex shader כותב varying לכל קודקוד, וה-GPU מבצע עליו אינטרפולציה לאורך המשולש עבור כל fragment.</explanation>
+  </question>
+  <question id="prog_threejs_112" level="3">
+    <prompt lang="he">עם EffectComposer, איזה pass בא בדרך כלל ראשון?</prompt>
+    <answer correct="true">RenderPass</answer>
+    <answer correct="false">OutputPass</answer>
+    <answer correct="false">UnrealBloomPass</answer>
+    <answer correct="false">ShaderPass</answer>
+    <explanation lang="he">RenderPass מצייר את הסצנה לחוצץ של ה-composer. אחריו באים האפקטים, ו-OutputPass בדרך כלל סוגר את השרשרת.</explanation>
+  </question>
+  <question id="prog_threejs_113" level="3">
+    <prompt lang="he">כש-EffectComposer מוגדר, למה קוראים בלולאת הרינדור?</prompt>
+    <answer correct="true">composer.render()</answer>
+    <answer correct="false">renderer.render(scene, camera)</answer>
+    <answer correct="false">renderer.renderComposer()</answer>
+    <answer correct="false">composer.update(scene)</answer>
+    <explanation lang="he">composer.render() מריץ את כל ה-passes, כולל רינדור הסצנה ב-RenderPass, ולכן לא קוראים ל-renderer.render().</explanation>
+  </question>
+  <question id="prog_threejs_114" level="3">
+    <prompt lang="he">בשביל מה tone mapping?</prompt>
+    <answer correct="false">גרימה לטקסטורות לחזור על פני משטח</answer>
+    <answer correct="false">הפיכת כל הצבעים לגווני אפור</answer>
+    <answer correct="false">מיון עצמים לפי צבע</answer>
+    <answer correct="true">התאמת ערכי HDR לטווח של המסך</answer>
+    <explanation lang="he">תאורה יכולה לעבור את 1.0. tone mapping, למשל renderer.toneMapping = THREE.ACESFilmicToneMapping, דוחס אותה לטווח.</explanation>
+  </question>
+  <question id="prog_threejs_115" level="3">
+    <prompt lang="he">מה עושה scene.environment?</prompt>
+    <answer correct="false">קובע את צבע הערפל בסצנה</answer>
+    <answer correct="true">נותן לחומרי PBR מפת סביבה</answer>
+    <answer correct="false">מצייר תמונת שמיים מאחורי הסצנה</answer>
+    <answer correct="false">מוסיף AmbientLight ברירת מחדל</answer>
+    <explanation lang="he">scene.environment משמש לתאורה ולהשתקפויות של כל MeshStandardMaterial ו-MeshPhysicalMaterial בסצנה.</explanation>
+  </question>
+  <question id="prog_threejs_116" level="3">
+    <prompt lang="he">model = gltf.scene לא מטיל צללים. איך מפעילים אותם בכל ה-meshes שלו?</prompt>
+    <answer correct="false">model.castShadow = model.receiveShadow = true</answer>
+    <answer correct="false">model.children.castShadow = true</answer>
+    <answer correct="false">model.setShadows({ cast: true, deep: true })</answer>
+    <answer correct="true">model.traverse(o =&gt; o.castShadow = true)</answer>
+    <explanation lang="he">castShadow מוגדר לכל mesh בנפרד ולא עובר לילדים. traverse() עובר על השורש ועל כל הצאצאים שלו.</explanation>
+  </question>
+  <question id="prog_threejs_117" level="3">
+    <prompt lang="he">מה מצייר האובייקט Points?</prompt>
+    <answer correct="true">נקודה או ספרייט בכל קודקוד</answer>
+    <answer correct="false">mesh של כדור קטן בכל קודקוד</answer>
+    <answer correct="false">קווים בין הקודקודים</answer>
+    <answer correct="false">תוויות עם מספרי הקודקודים</answer>
+    <explanation lang="he">Points מצייר כל קודקוד כנקודה מרובעת בגודל PointsMaterial.size, לעיתים עם טקסטורה בשביל חלקיקים.</explanation>
+  </question>
+  <question id="prog_threejs_118" level="3">
+    <prompt lang="he">מה מוסיף MeshPhysicalMaterial על MeshStandardMaterial?</prompt>
+    <answer correct="false">הטלת צללים מאורות נקודתיים</answer>
+    <answer correct="false">רינדור בלי תאורה למהירות</answer>
+    <answer correct="false">הצללה מצוירת עם פסי צבע</answer>
+    <answer correct="true">clearcoat, transmission ו-sheen</answer>
+    <explanation lang="he">MeshPhysicalMaterial מרחיב את Standard עם clearcoat, transmission (זכוכית), sheen, iridescence ועוד.</explanation>
+  </question>
+  <question id="prog_threejs_119" level="3">
+    <prompt lang="he">מה זה React Three Fiber?</prompt>
+    <answer correct="false">מנוע פיזיקה ל-React</answer>
+    <answer correct="false">fork של three.js ל-React</answer>
+    <answer correct="true">renderer של React עבור three.js</answer>
+    <answer correct="false">כלי להמרת מודלים ל-JSX</answer>
+    <explanation lang="he">R3F מאפשר לבנות סצנות three.js כרכיבי React. הוא משתמש ב-three.js עצמה ולא בעותק שלה.</explanation>
+  </question>
+  <question id="prog_threejs_120" level="3">
+    <prompt lang="he">ב-React Three Fiber, איזה hook מריץ קוד בכל פריים?</prompt>
+    <answer correct="true">useFrame</answer>
+    <answer correct="false">useEffect</answer>
+    <answer correct="false">useAnimation</answer>
+    <answer correct="false">useTick</answer>
+    <explanation lang="he">useFrame((state, delta) =&gt; {...}) רץ לפני כל רינדור בתוך &lt;Canvas&gt;, למשל כדי לסובב mesh דרך ref.</explanation>
+  </question>
+  <question id="prog_threejs_121" level="4">
+    <prompt lang="he">כמה קודקודים יש ל-new THREE.BoxGeometry()?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">36</answer>
+    <answer correct="true">24</answer>
+    <explanation lang="he">הפינות חוזרות בכל פאה, כי לכל פאה יש נורמל ו-UV משלה: 6 פאות × 4 = 24.</explanation>
+  </question>
+  <question id="prog_threejs_122" level="4">
+    <prompt lang="he">למה משתמשים לעיתים ב-BoxGeometry עם מערך של שישה חומרים?</prompt>
+    <answer correct="false">הוא חייב שישה כדי להיות מרונדר</answer>
+    <answer correct="false">כל חומר מקבל אור מצד אחר</answer>
+    <answer correct="false">הוא בונה בפנים שישה meshes נפרדים</answer>
+    <answer correct="true">יש לו שש groups, אחת לכל פאה</answer>
+    <explanation lang="he">ל-BoxGeometry יש שש groups, ולכן new Mesh(box, [m1, ..., m6]) נותן לכל פאה חומר משלה.</explanation>
+  </question>
+  <question id="prog_threejs_123" level="4">
+    <prompt lang="he">בתוך ES module, מה עושה mesh.position = new THREE.Vector3(1, 2, 3)?</prompt>
+    <answer correct="false">מזיז את ה-mesh ל-(1, 2, 3)</answer>
+    <answer correct="true">זורק TypeError</answer>
+    <answer correct="false">מזיז אותו בפריים הבא</answer>
+    <answer correct="false">לא עושה כלום, בשקט</answer>
+    <explanation lang="he">position הוא מאפיין לקריאה בלבד, ומודולים רצים ב-strict mode, ולכן ההצבה זורקת שגיאה. משתמשים ב-position.set().</explanation>
+  </question>
+  <question id="prog_threejs_124" level="4">
+    <prompt lang="he">מה ההבדל בין parent.add(obj) לבין parent.attach(obj)?</prompt>
+    <answer correct="false">attach() גם משכפל את obj</answer>
+    <answer correct="false">attach() עובד רק על Group</answer>
+    <answer correct="true">attach() שומר על מיקום העולם של obj</answer>
+    <answer correct="false">attach() גורם ל-obj להתעלם מההורה</answer>
+    <explanation lang="he">add() שומר את הערכים המקומיים, ולכן obj עלול לקפוץ. attach() מתאים אותם כך ש-obj נשאר באותו מקום בעולם.</explanation>
+  </question>
+  <question id="prog_threejs_125" level="4">
+    <prompt lang="he">obj הוא ילד של A. מה קורה אחרי B.add(obj)?</prompt>
+    <answer correct="false">obj הופך לילד גם של A וגם של B</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <answer correct="true">obj עוזב את A ועובר ל-B</answer>
+    <answer correct="false">B מקבל עותק של obj</answer>
+    <explanation lang="he">ל-Object3D יש הורה אחד בלבד. add() מסיר אותו קודם מההורה הקודם ואז מוסיף אותו להורה החדש.</explanation>
+  </question>
+  <question id="prog_threejs_126" level="4">
+    <prompt lang="he">לאובייקט הוגדר matrixAutoUpdate = false. מה צריך לעשות אחרי שמזיזים אותו?</prompt>
+    <answer correct="false">כלום, הוא מתעדכן לבד</answer>
+    <answer correct="true">לקרוא ל-object.updateMatrix()</answer>
+    <answer correct="false">לקרוא ל-renderer.compile()</answer>
+    <answer correct="false">להגדיר visible ל-false ואז ל-true</answer>
+    <explanation lang="he">כשהעדכון האוטומטי כבוי, המטריצה המקומית לא נבנית מחדש מ-position, rotation ו-scale עד שקוראים ל-updateMatrix().</explanation>
+  </question>
+  <question id="prog_threejs_127" level="4">
+    <prompt lang="he">מה ההבדל בין object.matrix לבין object.matrixWorld?</prompt>
+    <answer correct="true">טרנספורמציה מקומית מול עולמית</answer>
+    <answer correct="false">רק מיקום מול טרנספורמציה מלאה</answer>
+    <answer correct="false">מטריצה ל-CPU מול מטריצה ל-GPU</answer>
+    <answer correct="false">מרחב המצלמה מול מרחב המסך</answer>
+    <explanation lang="he">matrix יחסית להורה. matrixWorld משלבת את המטריצות של כל ההורים לטרנספורמציה במרחב העולם.</explanation>
+  </question>
+  <question id="prog_threejs_128" level="4">
+    <prompt lang="he">להורה שמסובב ב-Math.PI / 2 סביב Y יש ילד במיקום (1, 0, 0). מה מיקום הילד בעולם?</prompt>
+    <answer correct="false">(1, 0, 0)</answer>
+    <answer correct="false">(0, 0, 1)</answer>
+    <answer correct="true">(0, 0, -1)</answer>
+    <answer correct="false">(0, 1, 0)</answer>
+    <explanation lang="he">סיבוב חיובי סביב Y הוא נגד כיוון השעון במבט מלמעלה, ולכן X החיובי הופך ל-Z השלילי במערכת של יד ימין.</explanation>
+  </question>
+  <question id="prog_threejs_129" level="4">
+    <prompt lang="he">מה זה gimbal lock?</prompt>
+    <answer correct="false">באג ידוע בגרירת המצלמה ב-OrbitControls</answer>
+    <answer correct="true">איבוד ציר סיבוב כששני צירים מתיישרים</answer>
+    <answer correct="false">נעילת הסיבוב של אובייקט במקומו</answer>
+    <answer correct="false">מגבלה על מידת הזום של מצלמה</answer>
+    <explanation lang="he">בזוויות אוילר, סיבוב אמצעי של 90 מעלות יכול ליישר שני צירים, ואז אובדת דרגת חופש אחת.</explanation>
+  </question>
+  <question id="prog_threejs_130" level="4">
+    <prompt lang="he">מה משנה שינוי של rotation.order (למשל ל-'YXZ')?</prompt>
+    <answer correct="false">איזה מהצירים מצביע כלפי מעלה בסצנה</answer>
+    <answer correct="true">את סדר הפעלת הסיבובים על הצירים</answer>
+    <answer correct="false">את יחידת המידה של הזוויות</answer>
+    <answer correct="false">איזה ציר עובר שיקוף</answer>
+    <explanation lang="he">זוויות אוילר תלויות בסדר. 'YXZ' מסובב קודם סביב Y, וזה מתאים למצלמת FPS: קודם yaw ואז pitch.</explanation>
+  </question>
+  <question id="prog_threejs_131" level="4">
+    <prompt lang="he">ב-raycasting מול InstancedMesh, איך יודעים באיזה מופע הקרן פגעה?</prompt>
+    <answer correct="false">hit.object הוא mesh חדש לכל מופע</answer>
+    <answer correct="false">hit.faceIndex / 12</answer>
+    <answer correct="false">hit.uv.x</answer>
+    <answer correct="true">hit.instanceId</answer>
+    <explanation lang="he">כל פגיעה ב-InstancedMesh כוללת instanceId, האינדקס של המופע שנפגע.</explanation>
+  </question>
+  <question id="prog_threejs_132" level="4">
+    <prompt lang="he">למה צללים של PointLight יקרים יותר מצללים של SpotLight?</prompt>
+    <answer correct="true">הם מרנדרים שש תצוגות, cube map</answer>
+    <answer correct="false">הם דורשים ray tracing בזמן אמת</answer>
+    <answer correct="false">הם צריכים WebGLRenderer נוסף</answer>
+    <answer correct="false">הם מכבים frustum culling לכל העצמים</answer>
+    <explanation lang="he">PointLight מאיר לכל הכיוונים, ולכן מפת הצל שלו היא קובייה: הסצנה מצוירת לשישה כיוונים.</explanation>
+  </question>
+  <question id="prog_threejs_133" level="4">
+    <prompt lang="he">מה זה peter panning במפות צל?</prompt>
+    <answer correct="false">צללים שמרצדים בכל פעם שהמצלמה זזה</answer>
+    <answer correct="false">צללים שמצוירים בצבע שגוי</answer>
+    <answer correct="true">צל שמתנתק מהעצם בגלל bias גדול</answer>
+    <answer correct="false">צללים שעוקבים אחרי המצלמה</answer>
+    <explanation lang="he">bias גדול מעלים acne אבל מזיז את הצל, והעצם נראה מרחף. צריך לאזן בין bias ל-normalBias.</explanation>
+  </question>
+  <question id="prog_threejs_134" level="4">
+    <prompt lang="he">למה לטקסטורות ש-GLTFLoader טוען יש flipY = false?</prompt>
+    <answer correct="false">טקסטורות glTF תמיד ריבועיות</answer>
+    <answer correct="false">GLTFLoader הופך את ה-mesh במקום</answer>
+    <answer correct="true">ה-UV של glTF מתחיל משמאל למעלה</answer>
+    <answer correct="false">ה-GPU הופך אותן אוטומטית</answer>
+    <explanation lang="he">ב-glTF נקודת UV (0, 0) היא בפינה השמאלית העליונה של התמונה. גם טקסטורה שמחליפים ידנית במודל צריכה flipY = false.</explanation>
+  </question>
+  <question id="prog_threejs_135" level="4">
+    <prompt lang="he">מה ברירת המחדל של מרחב הצבע לעבודה ושל מרחב הצבע לפלט ב-three.js?</prompt>
+    <answer correct="false">sRGB ו-sRGB</answer>
+    <answer correct="false">לינארי ולינארי</answer>
+    <answer correct="false">Display P3 לעבודה ואז sRGB לפלט</answer>
+    <answer correct="true">Linear sRGB לעבודה ו-sRGB לפלט</answer>
+    <explanation lang="he">חישובי התאורה רצים ב-Linear sRGB, ה-workingColorSpace של ColorManagement, ו-renderer.outputColorSpace הוא SRGBColorSpace.</explanation>
+  </question>
+  <question id="prog_threejs_136" level="4">
+    <prompt lang="he">ב-WebGL 1, מה טקסטורה הייתה צריכה כדי להשתמש ב-mipmaps וב-RepeatWrapping?</prompt>
+    <answer correct="false">צורה ריבועית</answer>
+    <answer correct="true">מידות שהן חזקה של 2</answer>
+    <answer correct="false">פורמט JPEG</answer>
+    <answer correct="false">ערוץ alpha מובנה בתוך הקובץ</answer>
+    <explanation lang="he">WebGL 1 דרש מידות כמו 256 או 1024 ליכולות האלה. WebGL 2, ש-three.js דורשת היום, כבר לא דורש זאת.</explanation>
+  </question>
+  <question id="prog_threejs_137" level="4">
+    <prompt lang="he">למה להשתמש בטקסטורות KTX2 (Basis Universal) במקום PNG?</prompt>
+    <answer correct="true">הן נשארות דחוסות בזיכרון ה-GPU</answer>
+    <answer correct="false">הן מציגות יותר צבעים מ-PNG</answer>
+    <answer correct="false">הן נטענות בלי loader מיוחד</answer>
+    <answer correct="false">הן ללא אובדן מידע</answer>
+    <explanation lang="he">PNG מפוענח לפיקסלים גולמיים ב-GPU. KTX2 מומר לפורמטים של ה-GPU שנשארים דחוסים וחוסכים זיכרון וידאו.</explanation>
+  </question>
+  <question id="prog_threejs_138" level="4">
+    <prompt lang="he">מה ShaderMaterial נותן ש-RawShaderMaterial לא נותן?</prompt>
+    <answer correct="false">תמיכה ב-WebGPURenderer</answer>
+    <answer correct="false">צללים ותאורה שעובדים בלי שום הגדרה</answer>
+    <answer correct="false">קוד shader שמתקמפל מהר יותר</answer>
+    <answer correct="true">הגדרות מוכנות של uniforms מובנים</answer>
+    <explanation lang="he">ShaderMaterial מוסיף בתחילת הקוד הגדרות כמו projectionMatrix, modelViewMatrix ו-position. ה-Raw לא מוסיף כלום.</explanation>
+  </question>
+  <question id="prog_threejs_139" level="4">
+    <prompt lang="he">ב-vertex shader של ShaderMaterial, איזו מכפלה באה לפני vec4(position, 1.0)?</prompt>
+    <answer correct="false">modelViewMatrix * projectionMatrix</answer>
+    <answer correct="true">projectionMatrix * modelViewMatrix</answer>
+    <answer correct="false">viewMatrix * projectionMatrix</answer>
+    <answer correct="false">normalMatrix * modelMatrix</answer>
+    <explanation lang="he">modelViewMatrix מעביר את הקודקוד למרחב המצלמה, ואז projectionMatrix למרחב ה-clip עבור gl_Position.</explanation>
+  </question>
+  <question id="prog_threejs_140" level="4">
+    <prompt lang="he">בשביל מה משתמשים ב-material.onBeforeCompile?</prompt>
+    <answer correct="false">טעינה מראש של טקסטורות</answer>
+    <answer correct="false">תפיסת שגיאות שמגיעות ממהדר ה-GLSL</answer>
+    <answer correct="false">בדיקת תמיכה ב-WebGL</answer>
+    <answer correct="true">שינוי ה-shader של חומר מובנה</answer>
+    <explanation lang="he">היא מקבלת את ה-shader לפני הקומפילציה, וכך אפשר לשנות למשל את ה-GLSL של MeshStandardMaterial. זה עובד רק ב-WebGL.</explanation>
+  </question>
+  <question id="prog_threejs_141" level="4">
+    <prompt lang="he">איזה שינוי אחרי הרינדור הראשון דורש material.needsUpdate = true?</prompt>
+    <answer correct="true">הוספת map לחומר שלא היה לו</answer>
+    <answer correct="false">שינוי material.color</answer>
+    <answer correct="false">שינוי material.opacity</answer>
+    <answer correct="false">קביעת מיקום חדש ל-mesh בסצנה</answer>
+    <explanation lang="he">הוספת טקסטורה משנה את תוכנית ה-shader, ולכן החומר חייב להתקמפל מחדש. צבע ו-opacity הם uniforms.</explanation>
+  </question>
+  <question id="prog_threejs_142" level="4">
+    <prompt lang="he">ממה renderer.compile(scene, camera) עוזר להימנע?</prompt>
+    <answer correct="false">דליפות זיכרון מטקסטורות שכבר לא בשימוש</answer>
+    <answer correct="true">גמגום בקומפילציה הראשונה של shaders</answer>
+    <answer correct="false">שגיאות בגלל אורות חסרים</answer>
+    <answer correct="false">ציור עצמים שנמצאים מאחורי המצלמה</answer>
+    <explanation lang="he">compile() בונה את תוכניות ה-shader מראש, כך שהפריים הראשון שמציג חומר חדש לא נתקע.</explanation>
+  </question>
+  <question id="prog_threejs_143" level="4">
+    <prompt lang="he">מה זה TSL ב-three.js?</prompt>
+    <answer correct="false">ספרייה להזרמת טקסטורות</answer>
+    <answer correct="true">שפת nodes ב-JS לכתיבת shaders</answer>
+    <answer correct="false">פורמט קובץ JSON לשמירת סצנות שלמות</answer>
+    <answer correct="false">טיפוסי TypeScript ל-three.js</answer>
+    <explanation lang="he">Three.js Shading Language בונה shaders מפונקציות node ב-JavaScript ומקמפל אותם ל-WGSL או ל-GLSL.</explanation>
+  </question>
+  <question id="prog_threejs_144" level="4">
+    <prompt lang="he">מאיפה מייבאים את WebGPURenderer ואת פונקציות TSL?</prompt>
+    <answer correct="false">'three' ו-'three/addons'</answer>
+    <answer correct="false">'three/gpu' ו-'three/nodes'</answer>
+    <answer correct="true">'three/webgpu' ו-'three/tsl'</answer>
+    <answer correct="false">'three/addons/webgpu' ו-'three/glsl'</answer>
+    <explanation lang="he">חבילת npm מייצאת את three/webgpu (ה-renderer, חומרי node והליבה) ואת three/tsl (פונקציות ההצללה).</explanation>
+  </question>
+  <question id="prog_threejs_145" level="4">
+    <prompt lang="he">מה קורה כש-WebGPURenderer רץ בדפדפן בלי WebGPU?</prompt>
+    <answer correct="false">הוא זורק שגיאה</answer>
+    <answer correct="false">הוא מציג canvas ריק</answer>
+    <answer correct="true">הוא עובר ל-backend של WebGL 2</answer>
+    <answer correct="false">הוא מרנדר בתוכנה על ה-CPU באיטיות</answer>
+    <explanation lang="he">WebGPURenderer משתמש ב-WebGPU כשיש, ואחרת ב-backend של WebGL 2. ההגדרה forceWebGL: true בוחרת בו בכוונה.</explanation>
+  </question>
+  <question id="prog_threejs_146" level="4">
+    <prompt lang="he">איזה מהחומרים האלה WebGPURenderer לא תומך בו?</prompt>
+    <answer correct="false">MeshStandardMaterial</answer>
+    <answer correct="false">MeshBasicMaterial</answer>
+    <answer correct="false">MeshPhysicalMaterial</answer>
+    <answer correct="true">ShaderMaterial</answer>
+    <explanation lang="he">חומרים מובנים מומרים אוטומטית לחומרי node, אבל ShaderMaterial עם GLSL לא. shaders מותאמים כותבים שם ב-TSL.</explanation>
+  </question>
+  <question id="prog_threejs_147" level="4">
+    <prompt lang="he">עם WebGPURenderer, למה צריך לחכות (await) לפני קריאה ישירה ל-render()?</prompt>
+    <answer correct="false">renderer.compile()</answer>
+    <answer correct="false">navigator.gpu.requestAdapter()</answer>
+    <answer correct="true">renderer.init()</answer>
+    <answer correct="false">renderer.setAnimationLoop()</answer>
+    <explanation lang="he">התקן ה-WebGPU עולה באופן אסינכרוני. setAnimationLoop מחכה ל-init() בעצמו, וקריאה ישירה ל-render() צריכה אותו.</explanation>
+  </question>
+  <question id="prog_threejs_148" level="4">
+    <prompt lang="he">למה אפליקציות WebXR צריכות renderer.setAnimationLoop ולא requestAnimationFrame?</prompt>
+    <answer correct="false">הוא רץ מהר יותר בדפדפני מובייל</answer>
+    <answer correct="false">הוא נעצר גם בלשוניות ברקע</answer>
+    <answer correct="true">המשקפת מנהלת לולאת פריימים משלה</answer>
+    <answer correct="false">הוא מרנדר בדיוק 60 פריימים בשנייה</answer>
+    <explanation lang="he">בסשן XR, window.requestAnimationFrame לא מניע את המשקפת. setAnimationLoop עובר אוטומטית ללולאה של סשן ה-XR.</explanation>
+  </question>
+  <question id="prog_threejs_149" level="4">
+    <prompt lang="he">מה BatchedMesh יכול לעשות ש-InstancedMesh לא יכול?</prompt>
+    <answer correct="true">לאחד גאומטריות שונות ב-draw call אחד</answer>
+    <answer correct="false">לתת חומר שונה לכל אובייקט</answer>
+    <answer correct="false">להטיל ולקבל צללים בכל מופע ומופע בנפרד</answer>
+    <answer correct="false">לוותר על frustum culling למופעים</answer>
+    <explanation lang="he">InstancedMesh חוזר על גאומטריה אחת. BatchedMesh מחזיק כמה גאומטריות עם חומר אחד ב-draw call יחיד.</explanation>
+  </question>
+  <question id="prog_threejs_150" level="4">
+    <prompt lang="he">מה החיסרון של איחוד meshes סטטיים רבים לגאומטריה אחת?</prompt>
+    <answer correct="false">הם כבר לא יכולים לחלוק חומר אחד</answer>
+    <answer correct="true">חלקים לא זזים ולא עוברים culling לבד</answer>
+    <answer correct="false">ה-mesh המאוחד צריך יותר draw calls</answer>
+    <answer correct="false">הם כבר לא יכולים להטיל או לקבל צללים</answer>
+    <explanation lang="he">BufferGeometryUtils.mergeGeometries() חוסך draw calls, אבל התוצאה היא עצם אחד לצורך הזזה ו-culling.</explanation>
+  </question>
+  <question id="prog_threejs_151" level="4">
+    <prompt lang="he">למה כדאי להימנע מ-new THREE.Vector3() בתוך לולאת הרינדור?</prompt>
+    <answer correct="true">זה יוצר זבל ועצירות של GC</answer>
+    <answer correct="false">אי אפשר ליצור Vector3 אחרי האתחול</answer>
+    <answer correct="false">זה דולף זיכרון ב-GPU בכל פריים</answer>
+    <answer correct="false">זה מאפס את המצלמה</answer>
+    <explanation lang="he">אלפי אובייקטים קצרי חיים בשנייה גורמים ל-garbage collector לעצור. עדיף לשמור כמה וקטורים זמניים ולמחזר אותם.</explanation>
+  </question>
+  <question id="prog_threejs_152" level="4">
+    <prompt lang="he">האם material.dispose() משחרר גם את הטקסטורות של החומר?</prompt>
+    <answer correct="false">כן, את כל הטקסטורות שלו</answer>
+    <answer correct="false">רק את טקסטורת ה-map</answer>
+    <answer correct="true">לא, צריך גם texture.dispose()</answer>
+    <answer correct="false">רק אחרי שה-mesh יוצא מהסצנה</answer>
+    <explanation lang="he">טקסטורות יכולות להיות משותפות לכמה חומרים, ולכן material.dispose() לא משחרר אותן. קוראים ל-texture.dispose() בנפרד.</explanation>
+  </question>
+  <question id="prog_threejs_153" level="4">
+    <prompt lang="he">איך אפשר לבדוק דליפות זיכרון GPU באפליקציית three.js לאורך זמן?</prompt>
+    <answer correct="true">לעקוב אחרי renderer.info.memory</answer>
+    <answer correct="false">לקרוא ל-scene.clear() כל כמה פריימים</answer>
+    <answer correct="false">לבדוק רק את performance.memory</answer>
+    <answer correct="false">להפעיל preserveDrawingBuffer</answer>
+    <explanation lang="he">info.memory סופר גאומטריות וטקסטורות חיות. אם המספרים עולים כל הזמן כשעצמים נוספים ומוסרים, משהו לא שוחרר.</explanation>
+  </question>
+  <question id="prog_threejs_154" level="4">
+    <prompt lang="he">LineBasicMaterial({ linewidth: 5 }) עם WebGLRenderer: באיזה רוחב יצוירו הקווים?</prompt>
+    <answer correct="false">5 פיקסלים</answer>
+    <answer correct="false">5 יחידות עולם</answer>
+    <answer correct="false">5% מה-canvas</answer>
+    <answer correct="true">פיקסל אחד</answer>
+    <explanation lang="he">WebGL ו-WebGPU תמיד מציירים קווים ברוחב פיקסל אחד. לקווים עבים משתמשים ב-Line2 מה-addons.</explanation>
+  </question>
+  <question id="prog_threejs_155" level="4">
+    <prompt lang="he">בשביל מה משתמשים ב-CSS2DRenderer?</prompt>
+    <answer correct="false">ציור כל הסצנה בעזרת CSS בלבד</answer>
+    <answer correct="false">משחקי 2D שרצים בלי WebGL</answer>
+    <answer correct="true">תוויות HTML שעוקבות אחרי עצמים</answer>
+    <answer correct="false">עיצוב המסגרת של ה-canvas</answer>
+    <explanation lang="he">CSS2DRenderer ממקם אלמנטים של HTML מעל ה-canvas במיקום המסך של כל CSS2DObject, כך שהטקסט נשאר חד.</explanation>
+  </question>
+  <question id="prog_threejs_156" level="4">
+    <prompt lang="he">למה צריך לקבוע antialias בבנאי של WebGLRenderer ולא אחר כך?</prompt>
+    <answer correct="true">הוא נקבע כשה-context נוצר</answer>
+    <answer correct="false">הוא חייב להתאים ליחס הפיקסלים</answer>
+    <answer correct="false">שינוי מאוחר מוחק את כל הסצנה</answer>
+    <answer correct="false">רק EffectComposer קורא אותו</answer>
+    <explanation lang="he">antialias הוא מאפיין של ה-WebGL context, שנבחר כשה-context נוצר ואי אפשר לשנות אותו אחר כך.</explanation>
+  </question>
+  <question id="prog_threejs_157" level="4">
+    <prompt lang="he">איך נותנים לכל מופע של InstancedMesh צבע משלו?</prompt>
+    <answer correct="false">מערך עם חומר אחד לכל מופע</answer>
+    <answer correct="false">mesh.material.color[i] = color</answer>
+    <answer correct="false">mesh.instanceColors.push(color)</answer>
+    <answer correct="true">mesh.setColorAt(i, color)</answer>
+    <explanation lang="he">setColorAt() ממלא את החוצץ instanceColor, שמוכפל בצבע של החומר. אחרי השינויים מגדירים לו needsUpdate.</explanation>
+  </question>
+  <question id="prog_threejs_158" level="4">
+    <prompt lang="he">למה אפליקציות רבות קוראות ל-setPixelRatio(Math.min(devicePixelRatio, 2))?</prompt>
+    <answer correct="true">כדי לחסוך פיקסלים במסכי 3x</answer>
+    <answer correct="false">WebGL לא תומך ביחס שגבוה מ-2</answer>
+    <answer correct="false">כדי לשמור על טקסט קריא בדף</answer>
+    <answer correct="false">כדי להתאים לגודל ה-CSS</answer>
+    <explanation lang="he">יחס 3 מרנדר פי 2.25 פיקסלים מיחס 2 בלי שיפור נראה לעין, וזה עולה בזמן GPU ובסוללה.</explanation>
+  </question>
+  <question id="prog_threejs_159" level="4">
+    <prompt lang="he">למה הוספה של אורות רבים יכולה להאט חומרים רגילים של three.js?</prompt>
+    <answer correct="false">כל אור צריך draw call נפרד משלו</answer>
+    <answer correct="false">אורות מכבים את ה-frustum culling בסצנה</answer>
+    <answer correct="true">כל אור מוסיף עבודה בכל פיקסל מואר</answer>
+    <answer correct="false">אורות מכריחים מצב WebGL 1</answer>
+    <explanation lang="he">shaders מוארים עוברים על כל האורות בכל פיקסל, ולכן העלות גדלה עם מספר האורות. תאורה צרובה או מפות סביבה עוזרות.</explanation>
+  </question>
+  <question id="prog_threejs_160" level="4">
+    <prompt lang="he">באיזו שפת shaders משתמש WebGPU באופן מקורי?</prompt>
+    <answer correct="false">GLSL</answer>
+    <answer correct="true">WGSL</answer>
+    <answer correct="false">HLSL</answer>
+    <answer correct="false">TSL</answer>
+    <explanation lang="he">WebGPU מריץ WGSL. TSL מתקמפל ל-WGSL עבור WebGPU ול-GLSL עבור ה-backend של WebGL 2.</explanation>
+  </question>
+  <question id="prog_threejs_161" level="5">
+    <prompt lang="he">ב-THREE.Timer, שמחליף את Clock מאז r183, למה קוראים בכל פריים לפני getDelta()?</prompt>
+    <answer correct="false">timer.start()</answer>
+    <answer correct="false">timer.connect()</answer>
+    <answer correct="true">timer.update(timestamp)</answer>
+    <answer correct="false">timer.tick(frame)</answer>
+    <explanation lang="he">Timer מחשב את ה-delta רק ב-update(), ולכן getDelta() מחזיר אותו ערך עד העדכון הבא. connect() נקרא פעם אחת.</explanation>
+  </question>
+  <question id="prog_threejs_162" level="5">
+    <prompt lang="he">כמה קודקודים יש ל-SphereGeometry(1, 32, 16)?</prompt>
+    <answer correct="false">512</answer>
+    <answer correct="false">544</answer>
+    <answer correct="true">561</answer>
+    <answer correct="false">528</answer>
+    <explanation lang="he">הוא בונה רשת של (32 + 1) × (16 + 1) = 561 קודקודים. העמודה והשורה הנוספות חוזרות על התפר בשביל ה-UV.</explanation>
+  </question>
+  <question id="prog_threejs_163" level="5">
+    <prompt lang="he">האם Raycaster מדלג על עצמים שה-visible שלהם הוא false?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="true">לא, הוא עדיין בודק אותם</answer>
+    <answer correct="false">רק בעצמי Points</answer>
+    <answer correct="false">רק כש-recursive הוא true</answer>
+    <explanation lang="he">ה-Raycaster בודק layers ולא visible. מסננים את התוצאות או שמים עצמים מוסתרים ב-layer שה-raycaster לא בודק.</explanation>
+  </question>
+  <question id="prog_threejs_164" level="5">
+    <prompt lang="he">קוראים ל-obj.layers.set(1), ולמצלמה יש layers ברירת מחדל. מה קורה?</prompt>
+    <answer correct="false">המצלמה מציירת את obj</answer>
+    <answer correct="false">obj מצויר פעמיים</answer>
+    <answer correct="true">המצלמה לא מציירת את obj</answer>
+    <answer correct="false">obj מוצג בלי צל</answer>
+    <explanation lang="he">עצם מצויר רק אם הוא חולק layer עם המצלמה. מצלמות מתחילות ב-layer 0, ו-camera.layers.enable(1) מוסיף את 1.</explanation>
+  </question>
+  <question id="prog_threejs_165" level="5">
+    <prompt lang="he">מה טווח העומק (z) ב-NDC ב-WebGPU לעומת WebGL?</prompt>
+    <answer correct="false">בשניהם ממינוס 1 עד 1</answer>
+    <answer correct="true">WebGPU מ-0 עד 1, WebGL ממינוס 1 עד 1</answer>
+    <answer correct="false">WebGPU ממינוס 1 עד 1, WebGL מ-0 עד 1</answer>
+    <answer correct="false">בשניהם מ-0 עד 1</answer>
+    <explanation lang="he">עומק ה-clip ב-WebGPU הוא 0 עד 1, וב-WebGL ממינוס 1 עד 1. three.js בונה מטריצות הטלה לפי ה-coordinateSystem.</explanation>
+  </question>
+  <question id="prog_threejs_166" level="5">
+    <prompt lang="he">למה ערך near זעיר במצלמה, כמו 0.0001, יכול לגרום ל-z-fighting בעצמים רחוקים?</prompt>
+    <answer correct="false">המישור הקרוב חותך עצמים רחוקים</answer>
+    <answer correct="false">ה-GPU מעגל את near לאפס ונכשל</answer>
+    <answer correct="false">הערפל נכבה מתחת לערך near כזה</answer>
+    <answer correct="true">דיוק העומק מתרכז ליד המצלמה</answer>
+    <explanation lang="he">עומק פרספקטיבי אינו לינארי, ורוב הדיוק נמצא ליד המישור הקרוב. מגדילים את near או משתמשים ב-logarithmicDepthBuffer.</explanation>
+  </question>
+  <question id="prog_threejs_167" level="5">
+    <prompt lang="he">איזה סדר של קודקודים מסמן את הצד הקדמי של משולש ב-three.js?</prompt>
+    <answer correct="false">עם כיוון השעון מנקודת המבט של הצופה</answer>
+    <answer correct="true">נגד כיוון השעון מנקודת המבט של הצופה</answer>
+    <answer correct="false">לפי הכיוון של הנורמלים</answer>
+    <answer correct="false">לפי סדר האינדקסים של הקודקודים, מהקטן לגדול</answer>
+    <explanation lang="he">פאות קדמיות מסודרות נגד כיוון השעון על המסך. הנורמלים משפיעים רק על תאורה, ולכן סדר הפוך יגרום לפאה להיעלם.</explanation>
+  </question>
+  <question id="prog_threejs_168" level="5">
+    <prompt lang="he">למה MeshStandardMaterial מתכתי לגמרי נראה כהה כשיש רק AmbientLight?</prompt>
+    <answer correct="true">מתכות רק מחזירות, ואין מפת סביבה</answer>
+    <answer correct="false">AmbientLight אף פעם לא עובד עם חומרי PBR</answer>
+    <answer correct="false">metalness דורש roughness 0 כדי להיראות</answer>
+    <answer correct="false">מתכות צריכות SpotLight כדי להיות מוארות</answer>
+    <explanation lang="he">למתכות אין צבע מפוזר, ו-AmbientLight תורם רק לרכיב המפוזר. מוסיפים scene.environment בשביל השתקפויות.</explanation>
+  </question>
+  <question id="prog_threejs_169" level="5">
+    <prompt lang="he">מה PMREMGenerator עושה למפות סביבה?</prompt>
+    <answer correct="false">ממיר קובצי PNG לתמונות HDR</answer>
+    <answer correct="false">מפצל אותן לשש פאות נפרדות של קובייה</answer>
+    <answer correct="false">דוחס אותן לפורמט KTX2</answer>
+    <answer correct="true">מסנן אותן מראש לכל רמת roughness</answer>
+    <explanation lang="he">PMREM שומר גרסאות מטושטשות של הסביבה, כך שמשטחים מחוספסים מקבלים השתקפות רכה וחלקים השתקפות חדה.</explanation>
+  </question>
+  <question id="prog_threejs_170" level="5">
+    <prompt lang="he">ב-three.js עדכנית (r155 ואילך), באיזו יחידה נמדד PointLight.intensity?</prompt>
+    <answer correct="true">קנדלה</answer>
+    <answer correct="false">לומן</answer>
+    <answer correct="false">ואט</answer>
+    <answer correct="false">וולט</answer>
+    <explanation lang="he">מאז שהתאורה הפיזיקלית הפכה לברירת מחדל, intensity נמדד בקנדלה. המאפיין power נותן את הערך בלומן.</explanation>
+  </question>
+  <question id="prog_threejs_171" level="5">
+    <prompt lang="he">מה מתאר PointLight.decay = 2 (ברירת המחדל)?</prompt>
+    <answer correct="false">אור שנחלש בחצי כל שתי יחידות מרחק</answer>
+    <answer correct="true">דעיכה לפי ריבוע המרחק</answer>
+    <answer correct="false">צללים רכים פי שניים</answer>
+    <answer correct="false">אור שדועך במשך 2 שניות</answer>
+    <explanation lang="he">decay 2 הוא דעיכה ריבועית הפוכה, נכונה פיזיקלית. כש-distance הוא 0, אין לאור גבול חד.</explanation>
+  </question>
+  <question id="prog_threejs_172" level="5">
+    <prompt lang="he">מה נכון לגבי RectAreaLight?</prompt>
+    <answer correct="false">הוא מטיל צללים רכים ומציאותיים</answer>
+    <answer correct="true">רק חומרי PBR מגיבים אליו</answer>
+    <answer correct="false">הוא מאיר כל סוג של חומר</answer>
+    <answer correct="false">הוא עובד בלי שום הגדרה נוספת</answer>
+    <explanation lang="he">ל-RectAreaLight אין צללים, הוא משפיע רק על MeshStandardMaterial ו-MeshPhysicalMaterial, וצריך לאתחל את נתוני ה-LTC שלו.</explanation>
+  </question>
+  <question id="prog_threejs_173" level="5">
+    <prompt lang="he">עם AnimationMixer(root), איך ה-tracks של קליפ מוצאים מה להנפיש?</prompt>
+    <answer correct="false">לפי הסדר של הילדים של השורש</answer>
+    <answer correct="false">לפי המיקום שלהם במרחב העולם</answer>
+    <answer correct="false">לפי מזהי הגאומטריה של ה-mesh</answer>
+    <answer correct="true">לפי שמות העצמים מתחת לשורש</answer>
+    <explanation lang="he">שם track כמו 'Arm.quaternion' מציין צומת ומאפיין. ה-mixer מוצא את הצומת לפי השם שלו מתחת לשורש.</explanation>
+  </question>
+  <question id="prog_threejs_174" level="5">
+    <prompt lang="he">action.setLoop(THREE.LoopOnce) מנגן פעם אחת. מה משאיר את התנוחה האחרונה אחר כך?</prompt>
+    <answer correct="false">action.zeroSlopeAtEnd = true</answer>
+    <answer correct="true">action.clampWhenFinished = true</answer>
+    <answer correct="false">action.repetitions = Infinity</answer>
+    <answer correct="false">mixer.stopAllAction() בסוף</answer>
+    <explanation lang="he">בלי clampWhenFinished, פעולה שהסתיימה מושבתת, והמודל קופץ חזרה לתנוחת המנוחה.</explanation>
+  </question>
+  <question id="prog_threejs_175" level="5">
+    <prompt lang="he">למה להשתמש ב-SkeletonUtils.clone() עבור דמות glTF עם skinning?</prompt>
+    <answer correct="false">clone() רגיל איטי מדי ל-meshes</answer>
+    <answer correct="false">הוא מעתיק גם את קליפי האנימציה</answer>
+    <answer correct="true">clone() רגיל לא מחבר את העצמות מחדש</answer>
+    <answer correct="false">הוא דוחס את נתוני העותק</answer>
+    <explanation lang="he">clone() רגיל ממשיך להצביע על השלד המקורי, והעותק זז יחד איתו. SkeletonUtils.clone() מחבר אותו לשלד חדש.</explanation>
+  </question>
+  <question id="prog_threejs_176" level="5">
+    <prompt lang="he">כדי למקם תווית HTML מעל נקודה תלת-ממדית, מה מחזיר vector.project(camera)?</prompt>
+    <answer correct="false">קואורדינטות בפיקסלים</answer>
+    <answer correct="false">קואורדינטות עולם</answer>
+    <answer correct="false">קואורדינטות במרחב המצלמה</answer>
+    <answer correct="true">NDC ממינוס 1 עד 1</answer>
+    <explanation lang="he">project() מפעיל את מטריצות התצוגה וההטלה של המצלמה ומחזיר NDC. ממירים לפיקסלים לפי הגודל של ה-canvas.</explanation>
+  </question>
+  <question id="prog_threejs_177" level="5">
+    <prompt lang="he">ה-canvas לא ממלא את החלון. עם rect = canvas.getBoundingClientRect(), מה ה-x ב-NDC?</prompt>
+    <answer correct="true">(e.clientX - rect.left) / rect.width * 2 - 1</answer>
+    <answer correct="false">e.clientX / window.innerWidth * 2 - 1</answer>
+    <answer correct="false">e.clientX / rect.width * 2 - 1</answer>
+    <answer correct="false">(e.clientX - rect.left) / rect.width * 2</answer>
+    <explanation lang="he">מחסירים את ההיסט של ה-canvas ומחלקים ברוחב שלו כדי לקבל 0 עד 1, ואז מכפילים ב-2 ומחסירים 1 כדי לקבל ממינוס 1 עד 1.</explanation>
+  </question>
+  <question id="prog_threejs_178" level="5">
+    <prompt lang="he">ב-renderer.setSize(w, h, false), מה מבטל הפרמטר false?</prompt>
+    <answer correct="true">קביעת גודל ה-CSS של ה-canvas</answer>
+    <answer correct="false">שינוי הגודל של חוצץ הציור</answer>
+    <answer correct="false">ניקוי ה-canvas לפני כן</answer>
+    <answer correct="false">החלת יחס הפיקסלים</answer>
+    <explanation lang="he">updateStyle = false לא נוגע ב-canvas.style, כך ש-CSS קובע את גודל התצוגה, וחוצץ הציור עדיין משנה גודל.</explanation>
+  </question>
+  <question id="prog_threejs_179" level="5">
+    <prompt lang="he">למה canvas.toDataURL() יכול להחזיר תמונה ריקה עם WebGLRenderer?</prompt>
+    <answer correct="false">toDataURL עובד רק עם WebGPU</answer>
+    <answer correct="false">ה-canvas גדול מדי כדי לייצא אותו</answer>
+    <answer correct="false">הטקסטורות עדיין לא נטענו</answer>
+    <answer correct="true">החוצץ מתנקה אחרי שהוא מוצג</answer>
+    <explanation lang="he">WebGL רשאי לנקות את החוצץ אחרי שהפריים מוצג. קוראים ל-toDataURL מיד אחרי render() או משתמשים ב-preserveDrawingBuffer.</explanation>
+  </question>
+  <question id="prog_threejs_180" level="5">
+    <prompt lang="he">שני meshes שקופים חותכים זה את זה ונראים שגוי מכמה זוויות. למה?</prompt>
+    <answer correct="false">שקיפות עובדת נכון רק עם WebGPU</answer>
+    <answer correct="true">המיון נעשה לפי עצם, לא לפי פיקסל</answer>
+    <answer correct="false">ערכי ה-opacity שלהם לא שווים</answer>
+    <answer correct="false">הערפל מוחל עליהם פעמיים</answer>
+    <explanation lang="he">עצמים שקופים ממוינים מהרחוק לקרוב לפי המיקום שלהם. עצמים שחותכים זה את זה אי אפשר לסדר; renderOrder או depthWrite עוזרים.</explanation>
+  </question>
+  <question id="prog_threejs_181" level="5">
+    <prompt lang="he">בחלקיקים עם blending חיבורי, למה מקובל להגדיר depthWrite: false?</prompt>
+    <answer correct="false">כדי שיצוירו לפני האטומים</answer>
+    <answer correct="true">כדי שחלקיקים לא יסתירו זה את זה</answer>
+    <answer correct="false">כדי שיתעלמו מהערפל</answer>
+    <answer correct="false">כדי שיוכלו להטיל צללים</answer>
+    <explanation lang="he">אם חלקיק כותב לעומק, חלקיקים שמצוירים אחריו ומאחוריו נכשלים בבדיקת העומק ונחתכים.</explanation>
+  </question>
+  <question id="prog_threejs_182" level="5">
+    <prompt lang="he">מה ההבדל בין normalMap לבין displacementMap?</prompt>
+    <answer correct="false">normalMap מזיז קודקודים ו-displacementMap לא</answer>
+    <answer correct="false">שניהם מזיזים קודקודים בכמויות שונות</answer>
+    <answer correct="false">שניהם משנים רק תאורה ולא את הצורה</answer>
+    <answer correct="true">displacementMap מזיז קודקודים ו-normalMap לא</answer>
+    <explanation lang="he">normalMap מזייף פרטים בתאורה בלבד. displacementMap מזיז קודקודים, ולכן הוא צריך mesh מחולק לרזולוציה גבוהה.</explanation>
+  </question>
+  <question id="prog_threejs_183" level="5">
+    <prompt lang="he">איך shadow mapping מחליט אם נקודה נמצאת בצל?</prompt>
+    <answer correct="false">עוקב אחרי קרן מכל פיקסל אל האור</answer>
+    <answer correct="true">משווה את העומק כפי שהוא נראה מהאור</answer>
+    <answer correct="false">בודק את הזווית שבין הנורמל לכיוון האור</answer>
+    <answer correct="false">סופר כמה אורות פונים אל המשטח</answer>
+    <explanation lang="he">קודם מציירים את הסצנה מנקודת המבט של האור למפת עומק. נקודה שרחוקה מהאור יותר מהעומק השמור נמצאת בצל.</explanation>
+  </question>
+  <question id="prog_threejs_184" level="5">
+    <prompt lang="he">ב-TSL, איך נותנים לחומר node צבע מותאם?</prompt>
+    <answer correct="true">material.colorNode = color(0xff0000)</answer>
+    <answer correct="false">material.fragmentShader = 'gl_FragColor'</answer>
+    <answer correct="false">material.uniforms.color = 'red'</answer>
+    <answer correct="false">material.onBeforeCompile = color</answer>
+    <explanation lang="he">לחומרי node יש משבצות כמו colorNode ו-positionNode שמקבלות nodes של TSL, למשל color() או uniform().</explanation>
+  </question>
+  <question id="prog_threejs_185" level="5">
+    <prompt lang="he">ב-TSL, מה עושה Fn()?</prompt>
+    <answer correct="true">עוטף קוד JS כפונקציית shader</answer>
+    <answer correct="false">מריץ JS על ה-CPU בכל פריים</answer>
+    <answer correct="false">טוען קובץ GLSL כ-node</answer>
+    <answer correct="false">יוצר uniform ממספר</answer>
+    <explanation lang="he">Fn(() =&gt; {...}) הופך פונקציית JavaScript שבנויה מ-nodes של TSL לפונקציית shader שאפשר לקרוא לה כמו ל-node.</explanation>
+  </question>
+  <question id="prog_threejs_186" level="5">
+    <prompt lang="he">ב-R3F, למה משנים refs בתוך useFrame במקום לקרוא ל-setState?</prompt>
+    <answer correct="false">אסור להשתמש ב-setState ב-R3F</answer>
+    <answer correct="true">setState מרנדר מחדש את React בכל פריים</answer>
+    <answer correct="false">refs מקצרים מאוד את כתיבת ה-JSX ואת קריאתו</answer>
+    <answer correct="false">useFrame לא יכול לקרוא state</answer>
+    <explanation lang="he">useFrame רץ 60 פעמים בשנייה ויותר. שינוי של ref.current.rotation עוקף לגמרי את מחזור הרינדור של React.</explanation>
+  </question>
+  <question id="prog_threejs_187" level="5">
+    <prompt lang="he">ב-R3F, מה קורה כשה-args של &lt;boxGeometry args={[w, 1, 1]} /&gt; משתנים?</prompt>
+    <answer correct="false">קנה המידה של הגאומטריה הישנה משתנה</answer>
+    <answer correct="false">שום דבר עד טעינה מחדש של הדף</answer>
+    <answer correct="false">רק ה-bounding box מתעדכן</answer>
+    <answer correct="true">נבנית גאומטריה חדשה</answer>
+    <explanation lang="he">args הם הפרמטרים של ה-constructor, ולכן כשהם משתנים R3F בונה אובייקט חדש במקום הישן.</explanation>
+  </question>
+  <question id="prog_threejs_188" level="5">
+    <prompt lang="he">מה עושה &lt;Canvas frameloop="demand"&gt; ב-R3F?</prompt>
+    <answer correct="false">מרנדר בקצב קבוע של 30 פריימים</answer>
+    <answer correct="true">מרנדר רק אחרי invalidate()</answer>
+    <answer correct="false">מרנדר רק בזמן שהעכבר זז</answer>
+    <answer correct="false">מרנדר בתוך web worker</answer>
+    <explanation lang="he">במצב demand, R3F מצייר פריים רק כשיש שינוי ב-props או קריאה ל-invalidate(), וזה חוסך סוללה.</explanation>
+  </question>
+  <question id="prog_threejs_189" level="5">
+    <prompt lang="he">ב-R3F, איך מוסיפים ל-JSX אובייקט three.js קיים כמו gltf.scene?</prompt>
+    <answer correct="false">&lt;mesh object={gltf.scene} /&gt;</answer>
+    <answer correct="true">&lt;primitive object={gltf.scene} /&gt;</answer>
+    <answer correct="false">&lt;group children={gltf.scene.children} /&gt;</answer>
+    <answer correct="false">&lt;scene add={gltf.scene} /&gt;</answer>
+    <explanation lang="he">&lt;primitive object={...} /&gt; מכניס Object3D קיים לעץ של R3F כמו שהוא, בלי ליצור אובייקט חדש.</explanation>
+  </question>
+  <question id="prog_threejs_190" level="5">
+    <prompt lang="he">עם onClick על mesh ב-R3F, איך מזוהים אירועי ה-pointer?</prompt>
+    <answer correct="false">אירועי DOM על כל mesh</answer>
+    <answer correct="false">בחירה לפי צבע מחוצץ נסתר</answer>
+    <answer correct="true">raycasting ממיקום הסמן</answer>
+    <answer correct="false">בדיקת פגיעה מובנית של WebGL</answer>
+    <explanation lang="he">R3F מבצע raycasting מהסמן לתוך הסצנה וקורא ל-handlers של העצמים שנפגעו, מהקרוב לרחוק. e.stopPropagation() עוצר זאת.</explanation>
+  </question>
+  <question id="prog_threejs_191" level="5">
+    <prompt lang="he">למה KTX2Loader צריך לקרוא ל-detectSupport(renderer) לפני הטעינה?</prompt>
+    <answer correct="false">כדי לבדוק שהקובץ הוא KTX2 תקין</answer>
+    <answer correct="false">כדי להעביר את ה-renderer למצב WebGPU</answer>
+    <answer correct="true">כדי לבחור פורמט שה-GPU תומך בו</answer>
+    <answer correct="false">כדי לטעון קודם את קובצי ה-Draco</answer>
+    <explanation lang="he">טקסטורות Basis מומרות בזמן הטעינה לפורמט שה-GPU תומך בו, כמו ASTC, ETC2 או BC7.</explanation>
+  </question>
+  <question id="prog_threejs_192" level="5">
+    <prompt lang="he">Raycasting כמעט לא פוגע בענן של Points. איזו הגדרה מרחיבה את אזור הפגיעה?</prompt>
+    <answer correct="true">raycaster.params.Points.threshold</answer>
+    <answer correct="false">raycaster.params.Line.threshold</answer>
+    <answer correct="false">points.material.sizeAttenuation</answer>
+    <answer correct="false">points.geometry.boundingSphere</answer>
+    <explanation lang="he">לנקודות אין שטח, ולכן הקרן פוגעת בנקודה כשהיא עוברת בטווח threshold יחידות עולם ממנה. ברירת המחדל היא 1.</explanation>
+  </question>
+  <question id="prog_threejs_193" level="5">
+    <prompt lang="he">למה ShaderMaterial מתעלם מ-scene.fog כברירת מחדל?</prompt>
+    <answer correct="false">ערפל עובד רק עם WebGPU</answer>
+    <answer correct="false">ShaderMaterial לא יכול לקרוא uniforms</answer>
+    <answer correct="true">ברירת המחדל של fog בו היא false</answer>
+    <answer correct="false">ערפל דורש transparent: true</answer>
+    <explanation lang="he">ShaderMaterial.fog הוא false. עם fog: true, ה-shader צריך לכלול גם את קטעי הקוד של הערפל ואת UniformsLib.fog.</explanation>
+  </question>
+  <question id="prog_threejs_194" level="5">
+    <prompt lang="he">כש-ColorManagement פעיל (ברירת המחדל), מה הערך של new THREE.Color(0x808080).r?</prompt>
+    <answer correct="true">בערך 0.216</answer>
+    <answer correct="false">בערך 0.502</answer>
+    <answer correct="false">128</answer>
+    <answer correct="false">בערך 0.735</answer>
+    <explanation lang="he">ערכי hex הם sRGB ומומרים למרחב העבודה הלינארי. הערך 0.502 ב-sRGB הוא בערך 0.216 בלינארי.</explanation>
+  </question>
+  <question id="prog_threejs_195" level="5">
+    <prompt lang="he">mesh.lookAt(target) מפנה איזה ציר מקומי של mesh רגיל אל ה-target?</prompt>
+    <answer correct="false">ציר Z השלילי</answer>
+    <answer correct="false">ציר Y החיובי</answer>
+    <answer correct="false">ציר X החיובי</answer>
+    <answer correct="true">ציר Z החיובי</answer>
+    <explanation lang="he">אובייקטים רגילים מפנים את Z החיובי אל המטרה. מצלמות ואורות מפנים את Z השלילי, כי לשם הם מסתכלים.</explanation>
+  </question>
+  <question id="prog_threejs_196" level="5">
+    <prompt lang="he">כדור משתמש ב-FrontSide (ברירת המחדל). האם קרן שנורית מתוכו פוגעת בו?</prompt>
+    <answer correct="false">כן, מכל צד</answer>
+    <answer correct="true">לא, מדלגים על צדדים אחוריים</answer>
+    <answer correct="false">כן, רק בצד הרחוק</answer>
+    <answer correct="false">רק אם הוא בתוך Group</answer>
+    <explanation lang="he">Raycasting של mesh מתחשב ב-material.side. עם FrontSide, משולשים שפונים הלאה מהקרן לא נבדקים.</explanation>
+  </question>
+  <question id="prog_threejs_197" level="5">
+    <prompt lang="he">vertex shader מזיז קודקודים רחוק מהצורה, וה-mesh נעלם ליד שולי המסך. למה?</prompt>
+    <answer correct="true">ה-culling משתמש בגבולות הישנים</answer>
+    <answer correct="false">בקוד ה-shader יש שגיאת תחביר</answer>
+    <answer correct="false">המישור הקרוב של המצלמה רחוק מדי</answer>
+    <answer correct="false">חוצץ העומק מלא</answer>
+    <explanation lang="he">ה-culling משתמש בכדור התוחם של הגאומטריה ב-CPU. מגדירים frustumCulled = false או מגדילים את הגבולות.</explanation>
+  </question>
+  <question id="prog_threejs_198" level="5">
+    <prompt lang="he">ב-WebGLRenderer מופעל antialias, אבל הפלט של EffectComposer משונן. למה?</prompt>
+    <answer correct="true">render targets לא מקבלים את ה-MSAA</answer>
+    <answer correct="false">antialias עובד רק עם WebGPURenderer</answer>
+    <answer correct="false">OutputPass תמיד מבטל אותו</answer>
+    <answer correct="false">יחס הפיקסלים של ה-renderer גבוה מדי</answer>
+    <explanation lang="he">ה-passes מציירים ל-render targets מחוץ למסך, שדגל antialias של ה-canvas לא חל עליהם. מוסיפים FXAA או SMAA.</explanation>
+  </question>
+  <question id="prog_threejs_199" level="5">
+    <prompt lang="he">איפה צריך להציב FXAAPass ביחס ל-OutputPass?</prompt>
+    <answer correct="false">לפני RenderPass</answer>
+    <answer correct="false">בכל מקום, הסדר לא משנה</answer>
+    <answer correct="true">אחרי OutputPass</answer>
+    <answer correct="false">לפני OutputPass</answer>
+    <explanation lang="he">FXAA מצפה לקלט ב-sRGB. OutputPass מבצע tone mapping והמרה ל-sRGB, ולכן FXAA חייב לבוא אחריו.</explanation>
+  </question>
+  <question id="prog_threejs_200" level="5">
+    <prompt lang="he">באיזה סדר המטריצה המקומית של אובייקט מפעילה את הטרנספורמציות על קודקוד?</prompt>
+    <answer correct="false">מיקום, סיבוב ואז קנה מידה</answer>
+    <answer correct="true">קנה מידה, סיבוב ואז מיקום</answer>
+    <answer correct="false">סיבוב, קנה מידה ואז מיקום</answer>
+    <answer correct="false">סיבוב, מיקום ואז קנה מידה</answer>
+    <explanation lang="he">matrix.compose(position, quaternion, scale) בונה T × R × S, ולכן קודקוד עובר קנה מידה, אחר כך סיבוב ואז הזזה.</explanation>
+  </question>
+</question-bank>

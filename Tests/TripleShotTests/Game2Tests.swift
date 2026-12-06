@@ -11,6 +11,9 @@ import XCTest
 // - "Attached" fragments get a bare host activity (`mHost` / `mAdded`), which is all `isAdded`, `resources` and
 //   `getString` need. The device language of the inline he/en pairs is `AConfiguration.current`, the string table
 //   is `AResources.languageOverride`; both are restored after each test.
+// - Android 35474fa: the 260 ms bot response delay constant is gone (d1b80ca: the tap on the person's result starts the
+//   computer's turn, TurnResultFlowTests), and buildFeedback isolates each part of the result line (d1323d4,
+//   ResultLineText): "\u{2068}answer\u{2069}   \u{2068}shot\u{2069}   \u{2068}points\u{2069}".
 
 final class Game2Tests: XCTestCase {
 
@@ -143,10 +146,10 @@ final class Game2Tests: XCTestCase {
         typealias F = TripleShotGameFragment
         XCTAssertEqual(F.STATION_TAP_SLOP_DP, 18)
         XCTAssertEqual(F.HORSE_MOVE_TAP_SLOP_DP, 10)
-        XCTAssertEqual([F.ARG_NAME, F.ARG_GAME_TYPE, F.ARG_MODE, F.ARG_CATEGORIES, F.ARG_ROOM, F.ARG_ROOM_STARTED_AT,
-                        F.ARG_BOT_MATCH, F.ARG_PLAYER_CHARACTER, F.ARG_BOT_CHARACTER, F.ARG_SEED, F.ARG_BALL_LIMIT,
-                        F.ARG_TIME_LIMIT_SECONDS],
-                       ["name", "game_type", "mode", "categories", "room", "room_started_at", "bot_match",
+        XCTAssertEqual([F.ARG_NAME, F.ARG_GAME_TYPE, F.ARG_MODE, F.ARG_CATEGORIES, F.ARG_TOPICS, F.ARG_ROOM,
+                        F.ARG_ROOM_STARTED_AT, F.ARG_BOT_MATCH, F.ARG_PLAYER_CHARACTER, F.ARG_BOT_CHARACTER, F.ARG_SEED,
+                        F.ARG_BALL_LIMIT, F.ARG_TIME_LIMIT_SECONDS],
+                       ["name", "game_type", "mode", "categories", "topics", "room", "room_started_at", "bot_match",
                         "player_character", "bot_character", "seed", "ball_limit", "time_limit_seconds"])
         XCTAssertEqual(F.TUTORIAL_PREFS, "minik_swish_tutorial")
         XCTAssertEqual(F.TUTORIAL_DONE_KEY, "shooting_tutorial_completed")
@@ -156,9 +159,18 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(F.UI_FADE_AIM_MS, 170)
         XCTAssertEqual(F.UI_FADE_SHOT_MS, 110)
         XCTAssertEqual(F.UI_FADE_IN_MS, 170)
-        XCTAssertEqual(F.BOT_RESPONSE_DELAY_MS, 260)
         XCTAssertEqual(F.HORSE_BOT_THINK_DELAY_MS, 620)
         XCTAssertEqual(F.QUESTION_CARD_WIDTH_PERCENT, Float(0.90))
+        XCTAssertEqual(F.WIDE_QUESTION_CARD_WIDTH_PERCENT, Float(0.56))
+        XCTAssertEqual(F.TUTORIAL_DOCK_REFRESH_MS, 400)
+        XCTAssertEqual(F.TUTORIAL_DOCK_GAP_DP, 10)
+        XCTAssertEqual(F.TUTORIAL_MIN_SIDE_WIDTH_DP, 220)
+        // Android b0a04a9 (f7aaf84, 357bf6f): answer spots kept on screen, the guide's panel at the bottom.
+        XCTAssertEqual(F.ANSWER_SPOT_LETTER_ROOM_DP, 26)
+        XCTAssertEqual(F.ANSWER_SPOT_BOTTOM_GAP_DP, 14)
+        XCTAssertEqual(F.TUTORIAL_MIN_COURT_DP, 230)
+        XCTAssertEqual(F.TUTORIAL_MAX_SIDE_WIDTH_DP, 360)
+        XCTAssertEqual(F.EXIT_BUTTON_BAND_DP, 78)
         XCTAssertEqual(F.HORSE_END_CELEBRATION_MS, 2800)
         XCTAssertEqual(F.HEBREW_ANSWER_LABELS, ["\u{5D0}", "\u{5D1}", "\u{5D2}", "\u{5D3}"])
         XCTAssertEqual(F.HORSE_RECENT_QUESTION_MEMORY, 8)
@@ -166,12 +178,13 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(F.BOT_COURT_SEED_SALT, 4_778_130_377_733_919_316)
     }
 
-    func testNewInstanceBundlesTheTwelveArgumentsWithCategoriesInOrdinalOrder() {
+    func testNewInstanceBundlesTheThirteenArgumentsWithCategoriesInOrdinalOrderAndSortedTopics() {
         let config = TripleShotGameConfig(
             playerName: "Noa",
             gameType: .HORSE,
             limitMode: .BALLS_ONLY,
             selectedCategories: KLinkedSet([QuestionCategory.MATH, .AI, .GENERAL_KNOWLEDGE]),
+            selectedTopicKeys: KLinkedSet(["math", "ai", "general_knowledge"]),
             roomId: nil,
             roomStartedAtMs: 1234,
             botMatch: true,
@@ -185,12 +198,14 @@ final class Game2Tests: XCTestCase {
         )
         let fragment = TripleShotGameFragment.newInstance(config: config)
         guard let args = fragment.arguments else { return XCTFail("no arguments") }
-        XCTAssertEqual(args.keySet(), ["name", "game_type", "mode", "categories", "room", "room_started_at", "bot_match",
-                                       "player_character", "bot_character", "seed", "ball_limit", "time_limit_seconds"])
+        XCTAssertEqual(args.keySet(), ["name", "game_type", "mode", "categories", "topics", "room", "room_started_at",
+                                       "bot_match", "player_character", "bot_character", "seed", "ball_limit",
+                                       "time_limit_seconds"])
         XCTAssertEqual(args.getString("name"), "Noa")
         XCTAssertEqual(args.getString("game_type"), "HORSE")
         XCTAssertEqual(args.getString("mode"), "BALLS_ONLY")
         XCTAssertEqual(args.getStringArrayList("categories") ?? [], ["GENERAL_KNOWLEDGE", "AI", "MATH"])
+        XCTAssertEqual(args.getStringArrayList("topics") ?? [], ["ai", "general_knowledge", "math"])
         XCTAssertTrue(args.containsKey("room"))
         XCTAssertNil(args.getString("room"))
         XCTAssertEqual(args.getLong("room_started_at"), 1234)
@@ -260,13 +275,15 @@ final class Game2Tests: XCTestCase {
 
     // MARK: - Bot identity (L3387-3407)
 
+    /// Android 6b21d6b (cbbbcf9): the bot's name is isolated for the sentences it goes into (PlayerNameText: FSI U+2068
+    /// ... PDI U+2069), in both languages.
     func testCurrentBotProfileNameAndGenderedStrings() {
         let kyra = makeFragment(makeConfig(botMatch: true, botCharacterId: TripleShotCharacterRoster.ID_KYRA))
-        XCTAssertEqual(kyra.currentBotDisplayName(), "Gaya")
+        XCTAssertEqual(kyra.currentBotDisplayName(), "\u{2068}Gaya\u{2069}")
         XCTAssertEqual(kyra.currentBotGenderedString(maleRes: "m", femaleRes: "f", neutralRes: "n"), "f")
 
         let bob = makeFragment(makeConfig(botMatch: true, botCharacterId: TripleShotCharacterRoster.ID_BOB))
-        XCTAssertEqual(bob.currentBotDisplayName(), "BOB")
+        XCTAssertEqual(bob.currentBotDisplayName(), "\u{2068}BOB\u{2069}")
         XCTAssertEqual(bob.currentBotGenderedString(maleRes: "m", femaleRes: "f", neutralRes: "n"), "m")
 
         // An unknown id falls back to BOB (male); `neutralRes` defaults to `maleRes`.
@@ -301,28 +318,40 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(fragment.tutorialPage, 4)
     }
 
-    func testTutorialPagesAreHebrewWithTheirButtonStates() {
+    /// Android f5bc7f9: the pages are string resources (English here), no longer Hebrew in every locale.
+    func testTutorialPagesUseTheStringResourcesWithTheirButtonStates() {
         setLanguage("en")
         let fragment = makeAttachedFragment(makeConfig(gameType: .PRACTICE, limitMode: .BALLS_ONLY))
-        fragment.tutorialCard = AView()
+        fragment.tutorialCard = TutorialPanelCard()
         fragment.tutorialTitle = ATextView()
+        fragment.tutorialBodyScroll = AScrollView()
         fragment.tutorialBody = ATextView()
         fragment.tutorialPrevButton = AButton()
         fragment.tutorialNextButton = AButton()
+        // Android b0a04a9: the pages read the controls choice (sensor.motionEnabled; touch and motion by default).
+        fragment.sensor = TripleShotSensorController(context: nil, listener: fragment)
         fragment.tutorialCard.visibility = AView.GONE
 
         fragment.startTutorial(replay: false)
         XCTAssertTrue(fragment.tutorialActive)
         XCTAssertEqual(fragment.tutorialCard.visibility, AView.VISIBLE)
-        XCTAssertEqual(fragment.tutorialTitle.text, "1/4 \u{2022} בחר תשובה")
-        XCTAssertEqual(fragment.tutorialBody.text, "לחץ על התשובה שאתה חושב שנכונה. השחקן יכדרר אוטומטית לעמדת הזריקה שלה.")
+        XCTAssertEqual(fragment.tutorialTitle.text, AResources.getString(R.string.minik_swish_tutorial_choose_title))
+        XCTAssertEqual(fragment.tutorialTitle.text, "1/4 \u{2022} Choose an answer")
+        XCTAssertEqual(fragment.tutorialBody.text, AResources.getString(R.string.minik_swish_tutorial_choose_body))
         XCTAssertFalse(fragment.tutorialPrevButton.isEnabled)
         XCTAssertEqual(fragment.tutorialPrevButton.getAlpha(), Float(0.35))
         XCTAssertFalse(fragment.tutorialNextButton.isEnabled)
-        XCTAssertEqual(fragment.tutorialNextButton.text, "הבא \u{203A}")   // Hebrew even on an English device
+        XCTAssertEqual(fragment.tutorialNextButton.text, AResources.getString(R.string.minik_swish_tutorial_next))
 
         fragment.unlockTutorialStep(step: .AIM)
-        XCTAssertEqual(fragment.tutorialTitle.text, "2/4 \u{2022} כוון")
+        XCTAssertEqual(fragment.tutorialTitle.text, AResources.getString(R.string.minik_swish_tutorial_aim_title))
+        XCTAssertEqual(fragment.tutorialBody.text, AResources.getString(R.string.minik_swish_tutorial_aim_body))
+        // Touch only (the Controls choice): the same page without the phone's tilt.
+        fragment.sensor.setMotionEnabled(false)
+        fragment.updateTutorialUi()
+        XCTAssertEqual(fragment.tutorialBody.text, AResources.getString(R.string.minik_swish_tutorial_aim_body_touch))
+        fragment.sensor.setMotionEnabled(true)
+        fragment.updateTutorialUi()
         XCTAssertTrue(fragment.tutorialPrevButton.isEnabled)
         XCTAssertEqual(fragment.tutorialPrevButton.getAlpha(), Float(1))
         XCTAssertFalse(fragment.tutorialNextButton.isEnabled)
@@ -333,8 +362,8 @@ final class Game2Tests: XCTestCase {
         XCTAssertTrue(fragment.tutorialNextButton.isEnabled)
         fragment.tutorialPage = 4
         fragment.updateTutorialUi()
-        XCTAssertEqual(fragment.tutorialTitle.text, "מעולה \u{1F3AF}")
-        XCTAssertEqual(fragment.tutorialNextButton.text, "הבא")
+        XCTAssertEqual(fragment.tutorialTitle.text, AResources.getString(R.string.minik_swish_tutorial_free_title))
+        XCTAssertEqual(fragment.tutorialNextButton.text, AResources.getString(R.string.minik_swish_tutorial_next_plain))
         XCTAssertFalse(fragment.tutorialNextButton.isEnabled)
 
         fragment.shotInProgress = true                          // no tutorial during a shot
@@ -390,14 +419,20 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(params?.topToTop, AConstraintLayout.LayoutParams.PARENT_ID)
         XCTAssertEqual(params?.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
 
+        // Android 6c38131+ (exitGameButton): a red TripleShotButton "Exit game", 52 dp tall, at the bottom centre
+        // 20 dp above the edge with 16 dp side margins.
         let exit = overlay.getChildAt(0) as? ATextView
+        XCTAssertTrue(exit is TripleShotButton)
         XCTAssertEqual(exit?.text, "Exit game")
-        XCTAssertEqual(exit?.paint.isUnderlineText, true)
+        XCTAssertEqual(exit?.paint.isUnderlineText, false)
         XCTAssertEqual(exit?.currentTextColor, AColor.WHITE)
         let exitParams = exit?.layoutParams as? AFrameLayout.LayoutParams
-        XCTAssertEqual(exitParams?.gravity, AGravity.TOP | AGravity.END)
-        XCTAssertEqual(exitParams?.topMargin, fragment.dp(v: 28))
-        XCTAssertEqual(exitParams?.marginEnd, fragment.dp(v: 12))
+        XCTAssertEqual(exitParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(exitParams?.height, fragment.dp(v: 52))
+        XCTAssertEqual(exitParams?.gravity, AGravity.BOTTOM | AGravity.CENTER_HORIZONTAL)
+        XCTAssertEqual(exitParams?.bottomMargin, fragment.dp(v: 20))
+        XCTAssertEqual(exitParams?.marginEnd, fragment.dp(v: 16))
+        XCTAssertEqual(exitParams?.marginStart, fragment.dp(v: 16))
 
         fragment.installTapToContinueOverlay(root: root)        // installed once
         XCTAssertEqual(root.childCount, 2)
@@ -474,7 +509,8 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(
             fragment.horseReadableAttemptFeedback(actor: .BOT, answerCorrect: true, made: true, correctAnswerText: "x",
                                                   resolution: bot).aw_plain,
-            "\u{2713} תשובה נכונה\nהתשובה הנכונה: x\n\u{2713} סל!\nGaya קבעה חיוב. עכשיו אתה צריך לעמוד בו.\n"
+            // values/strings_horse_gender.xml (Android f5bc7f9: plural, "אתם צריכים").
+            "\u{2713} תשובה נכונה\nהתשובה הנכונה: x\n\u{2713} סל!\n\u{2068}Gaya\u{2069} קבעה חיוב. עכשיו אתם צריכים לעמוד בו.\n"
                 + "לחצו בכל מקום כדי להמשיך"
         )
 
@@ -483,12 +519,12 @@ final class Game2Tests: XCTestCase {
         humanWins.winner = .HUMAN
         let over = HorseGameEngine.Resolution(type: .GAME_OVER, actor: .BOT, answerCorrect: false, made: true,
                                               penaltyAdded: true, state: humanWins)
-        XCTAssertEqual(fragment.horseResolutionLongText(actor: .BOT, resolution: over), "ניצחת את Gaya בחיובים! \u{1F3C6}")
+        XCTAssertEqual(fragment.horseResolutionLongText(actor: .BOT, resolution: over), "ניצחתם את \u{2068}Gaya\u{2069} בחיובים! \u{1F3C6}")
         var botWins = state
         botWins.winner = .BOT
         let lost = HorseGameEngine.Resolution(type: .GAME_OVER, actor: .HUMAN, answerCorrect: false, made: false,
                                               penaltyAdded: true, state: botWins)
-        XCTAssertEqual(fragment.horseResolutionLongText(actor: .HUMAN, resolution: lost), "Gaya ניצחה")
+        XCTAssertEqual(fragment.horseResolutionLongText(actor: .HUMAN, resolution: lost), "\u{2068}Gaya\u{2069} ניצחה")
     }
 
     // MARK: - Practice / Challenge feedback (L2697-2746)
@@ -497,18 +533,22 @@ final class Game2Tests: XCTestCase {
         setLanguage("en")
         let fragment = makeAttachedFragment(makeConfig())
         let q = reviewQuestion()
+        // Each part is a first-strong isolate (FSI U+2068 ... PDI U+2069), the parts three spaces apart (ResultLineText).
         XCTAssertEqual(
             fragment.buildFeedback(q: q, quality: 100, shotResult: shot(.RIM_IN, made: true), points: 9, multiplier: 2),
-            "\u{2705} Correct \u{2022} \u{1F9E0} x2   \u{1F3C0} Rim and in!   +9\nWater is H2O.\n\nTap anywhere to continue"
+            "\u{2068}\u{2705} Correct \u{2022} \u{1F9E0} x2\u{2069}   \u{2068}\u{1F3C0} Rim and in!\u{2069}   \u{2068}+9\u{2069}\n" +
+                "Water is H2O.\n\nTap anywhere to continue"
         )
         XCTAssertEqual(
             fragment.buildFeedback(q: q, quality: 50, shotResult: shot(.SWISH, made: true), points: 3, multiplier: 1),
-            "\u{1F7E1} Partially correct (50%)   \u{1F3C0} SWISH!   +3\nWater is H2O.\n\nTap anywhere to continue"
+            "\u{2068}\u{1F7E1} Partially correct (50%)\u{2069}   \u{2068}\u{1F3C0} SWISH!\u{2069}   \u{2068}+3\u{2069}\n" +
+                "Water is H2O.\n\nTap anywhere to continue"
         )
         // Wrong: the first answer with the highest quality ("Water", not "Steam").
         XCTAssertEqual(
             fragment.buildFeedback(q: q, quality: 0, shotResult: shot(.INVALID_BELOW, made: false), points: 0, multiplier: 1),
-            "\u{274C} Incorrect \u{2022} Correct: Water   \u{1F3C0} No basket \u{2014} the ball entered from below   +0\n" +
+            "\u{2068}\u{274C} Incorrect \u{2022} Correct: Water\u{2069}   " +
+                "\u{2068}\u{1F3C0} No basket \u{2014} the ball entered from below\u{2069}   \u{2068}+0\u{2069}\n" +
                 "Water is H2O.\n\nTap anywhere to continue"
         )
         setLanguage("he")
@@ -527,8 +567,8 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(fragment.answerViews.map { $0.text }, ["A. Ice", "B. \u{2713} Water", "C. \u{2717} Steam"])
         XCTAssertEqual(fragment.answerViews.map { $0.getAlpha() }, [Float(0.82), 1, 1])
         XCTAssertEqual(fragment.answerViews.map { $0.isClickable }, [false, false, false])
-        XCTAssertEqual(fill(fragment.answerViews[1].background), AColor.argb(238, 232, 250, 238))
-        XCTAssertEqual(fill(fragment.answerViews[2].background), AColor.argb(236, 255, 236, 232))
+        XCTAssertEqual(fill(fragment.answerViews[1].background), AColor.rgb(107, 220, 145))
+        XCTAssertEqual(fill(fragment.answerViews[2].background), AColor.rgb(255, 145, 159))
         XCTAssertEqual(fill(fragment.answerViews[0].background), AColor.argb(214, 255, 252, 242))
 
         // A graded question (no 100 % answer): no review at all.
@@ -571,7 +611,7 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(practice.scoreText.text, "Score 9")
         XCTAssertEqual(practice.botScoreText.visibility, AView.GONE)
         XCTAssertEqual(practice.ballsText.visibility, AView.VISIBLE)
-        XCTAssertEqual(practice.ballsText.text, "זריקות 1")            // Hebrew in every locale
+        XCTAssertEqual(practice.ballsText.text, "Shots 1")             // @string/minik_swish_hud_shots (f5bc7f9)
         XCTAssertEqual(practice.streakText.text, "\u{1F9E0} 1    \u{1F3C0} 1")
 
         let challenge = makeAttachedFragment(makeConfig(botMatch: true, botCharacterId: TripleShotCharacterRoster.ID_KYRA))
@@ -581,8 +621,18 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(challenge.timeText.text, "\u{23F1} 0")
         XCTAssertEqual(challenge.scoreText.text, "You 0")
         XCTAssertEqual(challenge.botScoreText.visibility, AView.VISIBLE)
-        XCTAssertEqual(challenge.botScoreText.text, "Gaya 0")
+        XCTAssertEqual(challenge.botScoreText.text, "\u{2068}Gaya\u{2069} 0")
         XCTAssertEqual(challenge.ballsText.visibility, AView.GONE)
+
+        // Android 111205e (9b10934, ui/ScoreCell): a cell too narrow for "name score" at HUD_TEXT_SP puts the score on a
+        // line of its own, never among the name's words.
+        let narrow = makeAttachedFragment(makeConfig(botMatch: true, botCharacterId: TripleShotCharacterRoster.ID_KYRA))
+        installHud(narrow)
+        narrow.botScoreText.measure(AMeasureSpec.makeMeasureSpec(20, AMeasureSpec.EXACTLY),
+                                    AMeasureSpec.makeMeasureSpec(0, AMeasureSpec.UNSPECIFIED))
+        narrow.botScoreText.layout(0, 0, narrow.botScoreText.measuredWidth, narrow.botScoreText.measuredHeight)
+        narrow.updateHud()
+        XCTAssertEqual(narrow.botScoreText.text, "\u{2068}Gaya\u{2069}\n0")
 
         let quirk = makeAttachedFragment(makeConfig(gameType: .HORSE, limitMode: .BALLS_ONLY, ballLimit: Int(Int32.max)))
         installHud(quirk)
@@ -598,15 +648,19 @@ final class Game2Tests: XCTestCase {
         horse.horseTurnMessage = "turn"
         horse.updateHud()
         XCTAssertEqual(horse.timeText.text, "HORSE")
-        XCTAssertEqual(horse.scoreText.text, "You 0/5")
+        // Android 2ba5512: the whole name on its own line, then the marks and their count (HorseMarks).
+        XCTAssertEqual(horse.scoreText.text, "You\nHORSE 0/5")
+        XCTAssertEqual(horse.scoreText.contentDescription, "You 0/5")
         XCTAssertEqual(horse.botScoreText.visibility, AView.VISIBLE)
-        XCTAssertEqual(horse.botScoreText.text, "Gaya 0/5")
+        XCTAssertEqual(horse.botScoreText.text, "\u{2068}Gaya\u{2069}\nHORSE 0/5")
+        XCTAssertEqual(horse.botScoreText.maxLines, Int(Int32.max))
         XCTAssertEqual(horse.streakText.text, "turn")
         XCTAssertEqual(horse.ballsText.visibility, AView.GONE)
         setLanguage("he")
         horse.updateHud()
         XCTAssertEqual(horse.timeText.text, "חיובים")
-        XCTAssertEqual(horse.scoreText.text, "אני 0/5")
+        // Hebrew ("חיובים") shows five dots that fill one by one.
+        XCTAssertEqual(horse.scoreText.text, "אני\n\u{25CB}\u{25CB}\u{25CB}\u{25CB}\u{25CB} 0/5")
 
         setLanguage("en")
         let live = makeAttachedFragment(makeConfig(gameType: .HORSE, limitMode: .BALLS_ONLY, roomId: "ROOM42"))
@@ -616,7 +670,7 @@ final class Game2Tests: XCTestCase {
         live.latestLivePlayers = [LivePlayerState(uid: "other-player", name: " ")]
         live.liveHorseState = LiveHorseState(currentPlayerUid: "other-player")
         live.updateHud()
-        XCTAssertEqual(live.streakText.text, "Player's turn")
+        XCTAssertEqual(live.streakText.text, "\u{2068}Player\u{2069}'s turn")
         XCTAssertEqual(live.scoreText.text, "You 0/5")
         live.liveHorseState = LiveHorseState(currentPlayerUid: "other-player", winnerUid: "other-player")
         live.updateHud()
@@ -632,7 +686,7 @@ final class Game2Tests: XCTestCase {
         fragment.questionCard = AView()
         fragment.answerStrip = ALinearLayout()
         fragment.feedbackText = ATextView()
-        fragment.tutorialCard = AView()
+        fragment.tutorialCard = TutorialPanelCard()
         fragment.resultOverlay = AView()
         fragment.resultScoreText = ATextView()
         fragment.resultStatsText = ATextView()
@@ -654,7 +708,7 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(fragment.resultScoreText.text, "6")
         XCTAssertEqual(fragment.resultStatsText.text,
                        "\u{1F9E0} Answers: 13% (1/8)\n\u{1F3C0} Baskets: 0% (0/8)\n\u{1F525} Best answer streak: 1 \u{2022} Basket streak: 0")
-        XCTAssertEqual(fragment.resultRankText.text, "מצב אימון \u{2014} לא נכנס לדירוג")   // Hebrew in every locale
+        XCTAssertEqual(fragment.resultRankText.text, AResources.getString(R.string.minik_swish_result_practice_unranked))
 
         fragment.resultRankText.text = "unchanged"
         fragment.endGame()                                                       // only once
@@ -674,9 +728,11 @@ final class Game2Tests: XCTestCase {
             LivePlayerState(uid: "e", name: "Eli", score: 1)
         ]
         fragment.renderLiveResult()
-        // Equal scores keep the listener order, with me (appended last) after the others.
+        // Equal scores keep the listener order, with me (appended last) after the others. Android 6b21d6b (cbbbcf9):
+        // every name is isolated (FSI U+2068 ... PDI U+2069).
         XCTAssertEqual(fragment.resultRankText.text,
-                       "1. Cy \u{2014} 12   \u{2022}   2. Player \u{2014} 9   \u{2022}   3. Me \u{2014} 9   \u{2022}   4. Ada \u{2014} 5")
+                       "1. \u{2068}Cy\u{2069} \u{2014} 12   \u{2022}   2. \u{2068}Player\u{2069} \u{2014} 9   \u{2022}   " +
+                       "3. \u{2068}Me\u{2069} \u{2014} 9   \u{2022}   4. \u{2068}Ada\u{2069} \u{2014} 5")
 
         let solo = makeFragment(makeConfig(roomId: nil))
         solo.resultRankText = ATextView()

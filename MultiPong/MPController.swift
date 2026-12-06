@@ -12,6 +12,9 @@ struct CrossTourCard: Equatable {
     var canGoNext = true
     /// The team and scoring cards offer the team game (Android 5c1aa4d, R.string.guide_team_practice).
     var teamPractice = false
+    /// Android 0b03418 (v36 report items 5 and 10): the first card (no card before it) chooses the control difficulty, the one
+    /// app-wide value, with every level explained.
+    var chooser = false
 }
 /// The local cross match's result (Android CrossActivity.showResult).
 struct CrossLocalResult: Equatable { var title: String; var rows: [MPXResultRow]; var won: Bool }
@@ -40,6 +43,11 @@ struct MPRoomExitPrompt: Equatable {
     /// Android 83b050d / 9adf1f1 `confirmRoomExit`: Back from a room that was never saved, or changed since its save, asks Save and
     /// exit / Exit without saving / Stay. Its message is chosen when it opens.
     @Published var roomExitPrompt: MPRoomExitPrompt?
+    /// Android 84008a8 `confirmCloseFriendly` (lead QA 1206): the host's Cancel / Finish asks "Close this game for everyone?"
+    /// before closing a friendly room that has other people in it. The id of the room it was asked about.
+    @Published var closeFriendlyPrompt: String?
+    /// Android 84008a8 `roomGone`: a guest whose friendly room disappeared because its host closed it is told so.
+    @Published var hostClosed = false
     /// Android 5375378 `showMatchLoading` / `launchingMatch`: the "Loading…" page replaces the room (or the menu, during a
     /// rematch) until the match opens or the room screen detaches.
     @Published var loadingMatch = false
@@ -109,6 +117,11 @@ struct MPRoomExitPrompt: Equatable {
     private var crossStage: ObjectIdentifier?, crossWarning = "", crossAudioOn = false
     /// Android PrivateMatchActivity `openingDuel` (1fc4bc2, b0cdeb3): a finished table is opening its final duel.
     private var openingDuel = false
+    /// Android 5685cc7 PrivateMatchActivity `tableFinishedAt` (uptime ms; 0 until this phone sees its elimination table end) and
+    /// `duelPauseQueued`: the table's last message stays on screen `duelPause` ms before its final duel opens.
+    private var tableFinishedAt: Int64 = 0, duelPauseQueued = false
+    /// Android `DUEL_PAUSE_MS` (5685cc7, owner report v36, lead follow-up).
+    static let duelPause: Int64 = 2500
     /// Android PlayActivity `roomEpoch` (incremented by `detach`, iOS `closeObservers`), `exiting`, and 83b050d
     /// `playedSinceRoomOpen` (a match of this room was opened and left since the room was opened).
     private var roomEpoch = 0, exiting = false, playedSinceRoomOpen = false
@@ -166,7 +179,8 @@ struct MPRoomExitPrompt: Equatable {
         do {
             let uid = try await repo.connect()
             if identity?.id != uid {
-                let old = identity; identity = try await repo.profile(index: 0, hebrew: hebrew, avatar: old?.avatar ?? 0, character: old?.characterId ?? "miniko")
+                // Android cd336d3 ProfileAvatar.DEFAULT (owner's report 16.1): Flare until the player chooses a character.
+                let old = identity; identity = try await repo.profile(index: 0, hebrew: hebrew, avatar: old?.avatar ?? 0, character: old?.characterId ?? MPProfileAvatar.defaultCharacter)
                 preferences.identity = identity
             }
             connected = true; try await refreshRooms()
@@ -255,7 +269,9 @@ struct MPRoomExitPrompt: Equatable {
         var seen = Set<String>()
         let saved = preferences.friendlyRoster(s.tableSize).split(separator: ",", omittingEmptySubsequences: false)
             .compactMap { MPRoster.find(String($0)) }.filter { seen.insert($0.id).inserted }
-        let players = Array(saved.prefix(max(0, s.tableSize - 1)))
+        // Android 0b03418 `friendlyHouseRoster`: a saved house player who looks like someone already at the table is swapped for
+        // a free character, in place (no "Flare vs Flare").
+        let players = MPRules.friendlyHouseRoster(s, saved: Array(saved.prefix(max(0, s.tableSize - 1))))
         if players.isEmpty { return s }
         let uid = repo.uid, size = s.tableSize
         let ready = try await repo.mutate(s.kind, s.code) { old in
@@ -326,8 +342,14 @@ struct MPRoomExitPrompt: Equatable {
             }
         }
     }
-    private func roomGone(_ s: MPSession) {
+    /// Android 84008a8 `roomGone`: the room is gone: home, and when its host closed it (a friendly room this player was in as a
+    /// guest, not expired) the player is told so in the reader's language. `expired` defaults to the room's own age (Android
+    /// `RoomPolicy.expired` of the cached room); a failed change passes false.
+    private func roomGone(_ s: MPSession, expired: Bool? = nil) {
+        let last = session ?? s
+        let wasExpired = expired ?? last.expired(MPClock.now)
         preferences.removed(s); closeObservers(); session = nil; scene = nil; clearCross(); fixture = nil; rooms = preferences.rooms; route = .menu
+        if foreground && MPRules.closedByHost(last, uid: repo.uid, expired: wasExpired) { hostClosed = true }
     }
     /// Android LobbyEvents: compare durable events, not render calls or presence-token churn.
     private func lobbyCues(_ s: MPSession) -> (join: Bool, ready: Bool) {
@@ -368,6 +390,24 @@ struct MPRoomExitPrompt: Equatable {
                 // Android 1fc4bc2 / b0cdeb3 PrivateMatchActivity.updateSession: a finished table whose final duel this player plays
                 // (or, as the friendly host, watches) opens that duel instead of the table's result.
                 if let duel = MPRules.duelOf(s, m), !duel.terminal, duel.contains(uid) || MPRules.spectatedDuel(s, duel, uid: uid) {
+                    // Android 5685cc7: the table's last message (who went out, the final duel next) stays on screen before the
+                    // duel opens; the room is read again when the pause ends.
+                    if crossMatch?.finished == true && tableFinishedAt == 0 { tableFinishedAt = MPController.uptime }
+                    let wait = tableFinishedAt == 0 ? 0 : tableFinishedAt + MPController.duelPause - MPController.uptime
+                    if wait > 0 {
+                        if !duelPauseQueued {
+                            duelPauseQueued = true
+                            let epoch = roomEpoch
+                            Task { @MainActor [weak self] in
+                                try? await Task.sleep(nanoseconds: UInt64(wait) * 1_000_000)
+                                guard let self else { return }
+                                self.duelPauseQueued = false
+                                guard self.roomEpoch == epoch, let latest = self.session else { return }
+                                self.receive(latest)
+                            }
+                        }
+                        return
+                    }
                     crossMatch?.paused = true; crossScene?.setActive(false)
                     openDuel(s, table: m.id, duel)
                     return
@@ -382,7 +422,7 @@ struct MPRoomExitPrompt: Equatable {
         }
         if route == .lobby { maybeStart(s) }
         // Android renderRoom runs after maybeStart unless a match is loading or launching.
-        if route == .lobby && !loadingMatch, let latest = session { roomShown(latest) }
+        if route == .lobby && !loadingMatch, let latest = session { roomShown(latest); watchStages(latest) }
         if route != .game && foreground, let latest = session { syncLobbyPresence(latest) }
     }
     /// Android 1fc4bc2 renderRoom: once the host's 3/4-seat lobby shows every seat taken (and no restored lineup waits for
@@ -487,7 +527,7 @@ struct MPRoomExitPrompt: Equatable {
             catch {
                 // Android roomActionFailed: only the room still shown is affected; it is drawn again with the error.
                 if self.session?.code == code {
-                    if error as? MPError == .missing { self.roomGone(s) }
+                    if error as? MPError == .missing { self.roomGone(s, expired: false) }
                     else if !self.closing && !self.exiting {
                         self.loadingMatch = false
                         if let room = self.session, self.route == .lobby { self.roomShown(room) }
@@ -644,8 +684,9 @@ struct MPRoomExitPrompt: Equatable {
     private func discardRoomChanges(_ s: MPSession) {
         if exiting { return }
         guard let previous = preferences.explicitSave(s) else {
-            let delete = s.kind == .friendly ? true : MPRules.canDelete(s, actor: repo.uid)
-            Task { await leave(delete: delete) }
+            // Android 84008a8: this window already asked; a guest only leaves (`leaveFriendly`).
+            if s.kind == .friendly { Task { await leaveFriendly(confirmed: true) } }
+            else { Task { await leave(delete: MPRules.canDelete(s, actor: repo.uid)) } }
             return
         }
         let local = repo as? MPLocalRepository, uid = repo.uid
@@ -669,8 +710,63 @@ struct MPRoomExitPrompt: Equatable {
             }
         }
     }
+    /// Android cd336d3 `stageWatch` / `stageLive` (owner's report 19): the live checkpoints of a friendly elimination table and its
+    /// final duel, for the room's stage rows (`MPEliminationStages`).
+    @Published private(set) var stageLive: [String: CrossMatchState] = [:]
+    private var stageWatch: [String: MPSubscription] = [:]
+    /// Android cd336d3 `watchStages`: listens to the playing table and its duel; a new elimination or score repaints the rows.
+    func watchStages(_ s: MPSession) {
+        guard s.kind == .friendly, s.gameMode == .elimination,
+              let table = s.matches.values.first(where: { !MPRules.isDuel($0) && MPRules.eliminates(s, $0) }) else { return }
+        let epoch = roomEpoch
+        for m in [table, MPRules.duelOf(s, table)].compactMap({ $0 }) where m.phase == .playing && stageWatch[m.id] == nil {
+            let id = m.id
+            stageWatch[id] = repo.watchLive(id, actions: false, { [weak self] w in
+                guard let self, self.roomEpoch == epoch else { return }
+                self.stageLive[id] = MPEliminationStages.checkpoint(w)
+            }, { _ in })
+        }
+    }
+    /// Android cd336d3 `paintStages`: the stage rows of the room's elimination table, from its result or live checkpoints.
+    func stageRows(_ s: MPSession) -> [MPStageRow] {
+        guard let table = s.matches.values.first(where: { !MPRules.isDuel($0) && MPRules.eliminates(s, $0) }) else { return [] }
+        let duel = MPRules.duelOf(s, table)
+        return MPEliminationStages.rows(table, live: stageLive[table.id], duel: duel, duelLive: duel.flatMap { stageLive[$0.id] })
+    }
+    /// Android 84008a8 `leaveFriendly(s, delete = true, confirmed)` (lead QA 1206): a friendly room's Cancel / Finish. A guest only
+    /// leaves: the rules keep a friendly guest on the roster ("nobody leaves"), so the guest stops its presence and forgets the
+    /// room, and the others see it offline until the host closes the room. The host is asked first (`closeFriendlyPrompt`) when
+    /// closing would end the game for another person in the room; then the room is closed for everybody.
+    func leaveFriendly(confirmed: Bool = false) async {
+        guard let s = session, !exiting else { return }
+        if MPRules.friendlyExit(s, actor: repo.uid) == .leave { leaveAsGuest(s); return }
+        if !confirmed && MPRules.confirmsFriendlyClose(s, actor: repo.uid) {
+            if roomExitPrompt == nil { closeFriendlyPrompt = s.id }
+            return
+        }
+        await leave(delete: true)
+    }
+    /// The question's "Close the game": only for the room it was asked about, as it is now (Android `room ?: s`).
+    func closeFriendlyConfirmed() {
+        guard let id = closeFriendlyPrompt else { return }
+        closeFriendlyPrompt = nil
+        guard let s = session, s.id == id else { return }
+        Task { await leaveFriendly(confirmed: true) }
+    }
+    func closeFriendlyStay() { closeFriendlyPrompt = nil }
+    /// Android 84008a8 `leaveFriendly`, `FriendlyExit.LEAVE`: without the repository (its rules keep a friendly guest on the roster
+    /// and refuse the guest's leave): stop observing and the presence, forget the room (`book.closed`), home, refresh the rooms.
+    private func leaveAsGuest(_ s: MPSession) {
+        closing = true; closeObservers()
+        preferences.closed(s)
+        celebration = nil; session = nil; scene = nil; clearCross(); fixture = nil; result = nil; rooms = preferences.rooms; route = .menu
+        closing = false
+        Task { [weak self] in try? await self?.refreshRooms() }
+    }
     func leave(delete: Bool) async {
         guard let s = session, !exiting else { return }
+        // A friendly guest's Cancel or Finish only leaves (the repository refuses it, as Android's `closeFriendly` does).
+        if s.kind == .friendly && MPRules.friendlyExit(s, actor: repo.uid) == .leave { leaveAsGuest(s); return }
         await perform {
             self.closing = true; self.closeObservers()
             do { try await self.repo.leave(s, delete: delete); self.preferences.closed(s); self.rooms = self.preferences.rooms; self.session = nil; self.scene = nil; self.clearCross(); self.route = .menu }
@@ -773,7 +869,7 @@ struct MPRoomExitPrompt: Equatable {
                               first: s.authority(match) == repo.uid ? .child : .minik, seed: UInt64(bitPattern: match.seed),
                               alternateServe: !networked, suddenDeath: match.goal == .tiebreak)
         install(engine, character: s.participants[repo.uid]?.identity.characterId); scene?.remoteCharacter = opponent?.identity.characterId; scene?.remoteIcon = MPNames.icons[max(0, opponent?.identity.avatar ?? 0) % MPNames.icons.count]
-        let link = MPMatchLink(repo: repo, session: s, record: match, engine: engine, preferences: preferences) { [weak self] in self?.show($0) }
+        let link = MPMatchLink(repo: repo, session: s, record: match, engine: engine, preferences: preferences) { [weak self] in self?.classicLinkIssue($0) }
         self.link = link; link.active = foreground; route = .game; link.open()
     }
     /// Android PrivateMatchActivity.crossSession: a 3/4-player (or three-way tie-break) fixture on the shared cross table, one
@@ -794,7 +890,7 @@ struct MPRoomExitPrompt: Equatable {
         court.preferences = preferences
         // Android a9140c3 PrivateMatchActivity reads `cross/close_camera` (default off) and offers no camera button.
         court.fullScreen = preferences.crossCloseCamera
-        crossMatch = match; crossScene = court; crossStage = nil; crossOutcome = nil; crossAudioOn = false
+        crossMatch = match; crossScene = court; crossStage = nil; crossOutcome = nil; crossAudioOn = false; tableFinishedAt = 0
         localCross = nil; tour = nil; tourCard = nil; crossResult = nil
         syncStage(s, m)
         let id = m.id, prefs = preferences
@@ -807,19 +903,31 @@ struct MPRoomExitPrompt: Equatable {
         court.setActive(foreground)
         crossStatus = ""; crossHeader = ""
     }
+    /// Android PrivateMatchActivity `linkWarning` (4792d6a, v36): the classic link's protocol mismatch (Android MatchLink's
+    /// "This match needs the same app version on both phones.") is shown in the player's language. iOS MPMatchLink reports that
+    /// mismatch as `MPError.configuration`, which it sends for nothing else; every other link error keeps the usual message.
+    private func classicLinkIssue(_ issue: Error) {
+        if let e = issue as? MPError, e == .configuration {
+            errorTitle = nil
+            error = text("This match needs the same app version on both phones.", "המשחק הזה דורש את אותה גרסת אפליקציה בשני הטלפונים.")
+            return
+        }
+        show(issue)
+    }
     private func crossIssue(_ issue: CrossLinkIssue) {
         switch issue {
-        case .version: crossWarning = text("This match needs the same app version on every phone.", "המשחק הזה צריך את אותה גרסת אפליקציה בכל הטלפונים.")
-        case .interrupted: crossWarning = text("Connection interrupted. Reopen this match to resume.", "החיבור נקטע. פתחו שוב את המשחק כדי להמשיך.")
-        case .failed: crossWarning = text("Connection interrupted. Reopen this match to resume.", "החיבור נקטע. פתחו שוב את המשחק כדי להמשיך.")
-        // Android passes the link's English message through unchanged; iOS (2026-11-10, owner decision) translates it.
+        // Android 4c4a339 PrivateMatchActivity.linkWarning: the link's warnings in the player's language (its Hebrew and catalog rows).
+        case .version: crossWarning = text("This match needs the same app version on every phone.", "המשחק הזה דורש את אותה גרסת אפליקציה בכל הטלפונים.")
+        case .interrupted: crossWarning = text("Connection interrupted. Reopen this match to resume.", "החיבור נקטע. פתחו את המשחק מחדש כדי להמשיך.")
+        case .failed: crossWarning = text("Connection interrupted. Reopen this match to resume.", "החיבור נקטע. פתחו את המשחק מחדש כדי להמשיך.")
         case .reception: crossWarning = text("Ball assistance could not be shared. The match uses normal speed until it connects.",
-                                             "לא ניתן היה לשתף את העזרה בקבלת הכדור. המשחק נמשך במהירות רגילה עד שהחיבור יחזור.")
+                                             "לא ניתן לשתף את העזרה בקבלת הכדור. המשחק ממשיך במהירות רגילה עד שהחיבור יחזור.")
         }
     }
-    /// Names in fixture (roster) order.
+    /// Names in fixture (roster) order. Android 84008a8: each isolated for bidi (`MatchText.inText`): the court joins them with
+    /// scores and sentences, which must not reorder around a mixed-script name.
     private func crossNames(_ s: MPSession, _ m: MPFixture) -> [String] {
-        m.players.map { $0 == repo.uid ? text("You", "אתם") : (s.participants[$0]?.name(hebrew: hebrew) ?? "?") }
+        m.players.map { $0 == repo.uid ? text("You", "אתם") : MPMatchText.inText(s.participants[$0]?.name(hebrew: hebrew) ?? "?") }
     }
     /// Android PrivateMatchActivity.matchStage: the knockout stage of this fixture, marked as a tie-break or final duel.
     func matchStage(_ s: MPSession, _ m: MPFixture) -> String {
@@ -849,6 +957,7 @@ struct MPRoomExitPrompt: Equatable {
     private func crossFrame() {
         guard let match = crossMatch, let court = crossScene else { return }
         let events = match.drainEvents()
+        if match.finished && tableFinishedAt == 0 { tableFinishedAt = MPController.uptime }
         if let s = session, let m = fixture { syncStage(s, m) }
         for event in events {
             if let policy = crossSounds { for cue in policy.cues(event) { audio.play(cue.sound) } }
@@ -863,11 +972,18 @@ struct MPRoomExitPrompt: Equatable {
         if crossLink?.ready != true {
             crossStatus = text("Waiting for every player to connect. Everyone must keep the match open.", "ממתינים שכל השחקנים יתחברו. כולם צריכים להשאיר את המשחק פתוח.")
         } else if !crossWarning.isEmpty { crossStatus = crossWarning }
-        else if match.finished { crossStatus = text("Saving result…", "שומרים תוצאה…") }
-        else {
-            // Android 1fc4bc2: the watching host is told it is the final duel.
-            let watching = MPRules.spectatedDuel(s, m, uid: repo.uid) ? text("Watching the final duel. ", "צופים בקרב הגמר. ") : ""
-            crossStatus = watching + CrossText.matchStatus(match, names: crossNames(s, m), last: crossOutcome, hebrew: hebrew)
+        else if match.finished {
+            // Android 5685cc7: never "Saving result…" over the deciding rally: who went out (and the final duel next), or the
+            // deciding point's message.
+            crossStatus = CrossText.finishedStatus(match, names: crossNames(s, m), last: crossOutcome, hebrew: hebrew,
+                                                   duelNext: m.goal == .win && m.players.count > 2 && s.gameMode == .elimination)
+                ?? text("Saving result…", "שומרים תוצאה…")
+        } else {
+            // Android 1fc4bc2: the watching host is told it is the final duel. Android eb55866: a player of the final duel sees
+            // "Final duel: You vs Flare. First to 3!" until its first point.
+            let watching = MPRules.spectatedDuel(s, m, uid: repo.uid)
+            crossStatus = (watching ? text("Watching the final duel. ", "צופים בקרב הגמר. ") : "") +
+                CrossText.matchStatus(match, names: crossNames(s, m), last: crossOutcome, hebrew: hebrew, finalDuel: MPRules.isDuel(m) && !watching)
         }
     }
     private func updateCrossPause() {
@@ -907,11 +1023,12 @@ struct MPRoomExitPrompt: Equatable {
         preferences.defaults.set(practiceLevel.rawValue, forKey: MPController.practiceLevelKey)
         install(MPEngine(level: practice ? practiceLevel : level, target: target, bot: selectedPlayer.profile, houseControls: !practice)); route = .game
     }
-    /// Android 7254ab2: outside the guide, the classic court shows the player's own full avatar (Miniko for an icon avatar).
+    /// Android 7254ab2: outside the guide, the classic court shows the player's own full avatar; Android cd336d3 ModernCourt: Flare
+    /// (`MPProfileAvatar.defaultCharacter`) for a player without a character.
     private func install(_ engine: MPEngine, tutorial: Bool = false, character: String? = nil) {
         let scene = MPScene(engine: engine); self.scene = scene
         scene.tutorial = tutorial
-        scene.localCharacterId = character ?? identity?.characterId ?? "miniko"
+        scene.localCharacterId = character ?? MPProfileAvatar.character(identity?.characterId)
         scene.onFrame = { [weak self] events in self?.frame(events) }; scene.setActive(foreground)
         childScore = engine.score.child; opponentScore = engine.score.minik; activityAt = MPClock.now
     }
@@ -1075,6 +1192,10 @@ struct MPRoomExitPrompt: Equatable {
     /// Android PlayActivity.detach: also ends the loading page, starts a new room epoch and clears the full-roster pause
     /// (5375378, 1fc4bc2).
     private func closeObservers() {
+        // Android cd336d3 detach: the stage watches end with the room screen.
+        let stages = stageWatch
+        stageWatch = [:]; stageLive = [:]
+        stages.values.forEach { $0.close() }
         loadingMatch = false; roomEpoch &+= 1; fullRosterSeenAt = 0; rosterStartPosted = false
         link?.close(); link = nil; crossLink?.close(); crossLink = nil
         let current = subscriptions
@@ -1119,6 +1240,7 @@ struct MPRoomExitPrompt: Equatable {
     }
     private func closeJourney() {
         journey = nil
+        syncControl()
         route = journeyReturn
         syncMusic()
         if route == .cross { crossScene?.setActive(false) }
@@ -1134,6 +1256,7 @@ struct MPRoomExitPrompt: Equatable {
     }
     private func closeTeams() {
         teams = nil
+        syncControl()
         route = teamsReturn
         if route == .journey { journey?.lifecycle(active: foreground) }
         syncMusic()
@@ -1149,6 +1272,14 @@ struct MPRoomExitPrompt: Equatable {
 
     // ---- local cross match and its guide (Android CrossActivity) ------------------------------------------------------------
     var crossControl: CrossControl { CrossControl.fromChoice(preferences.control.rawValue) }
+    /// Android 0b03418 PlayActivity.onStart: Settings, the tutorial, the daily challenge or the team page may have changed the one
+    /// global control difficulty; the forms show it again.
+    func syncControl() {
+        let stored = preferences.control
+        if level != stored { level = stored; target = level.target(target) }
+    }
+    /// Android 0b03418 CrossActivity `myCharacter`: the player's character, else the app's default (ProfileAvatar, report 16.1).
+    var myCharacter: String { MPProfileAvatar.character(identity?.characterId) }
     /// Android "Learn how to play with Minik": the cross table's tour, then a local match with house players.
     func openCross(learn: Bool, seed: Int64? = nil) {
         audio.stop(); closeObservers(); session = nil; fixture = nil; result = nil; celebration = nil; scene = nil
@@ -1158,10 +1289,12 @@ struct MPRoomExitPrompt: Equatable {
         route = .cross
         if learn || !preferences.crossGuideSeen { startTour() }
     }
-    private func myName() -> String { identity?.name ?? MPNames.candidate(0, hebrew: hebrew, character: identity?.characterId ?? "miniko") }
+    private func myName() -> String { identity?.name ?? MPNames.candidate(0, hebrew: hebrew, character: identity?.characterId ?? MPProfileAvatar.defaultCharacter) }
     private func newCrossEngine(seed: Int64? = nil) -> CrossEngine {
-        let me = CrossSeat(index: 0, kind: .local, id: "local", name: myName(), characterId: identity?.characterId ?? "", avatar: identity?.avatar ?? 0)
-        let ids = Array(preferences.crossOpponents.prefix(preferences.crossPlayers - 1))
+        // Android 0b03418: the player is pictured as their character (Flare by default) and no house player repeats it.
+        let me = CrossSeat(index: 0, kind: .local, id: "local", name: myName(), characterId: myCharacter, avatar: identity?.avatar ?? 0)
+        // Android 0b03418 CrossActivity `opponents` (CrossHouse.opponents): the saved list as stored, so a lookalike is swapped in place.
+        let ids = CrossHouse.opponents(saved: preferences.crossOpponentsSaved, me: myCharacter, count: preferences.crossPlayers - 1)
         let others = ids.enumerated().map { item -> CrossSeat in
             let c = MPRoster.find(item.element) ?? MPRoster.all[0]
             return CrossSeat(index: item.offset + 1, kind: .house, id: "bot_" + c.id, name: c.name(hebrew: hebrew), bot: c.profile, characterId: c.id)
@@ -1262,6 +1395,7 @@ struct MPRoomExitPrompt: Equatable {
         var order = opponents
         for id in preferences.crossOpponents where !order.contains(id) { order.append(id) }
         preferences.crossOpponents = order
+        // Android 0b03418: the settings write the one app-wide level (ControlSetting.set).
         level = control; saveControls()
         restartCross()
     }
@@ -1285,7 +1419,8 @@ struct MPRoomExitPrompt: Equatable {
         }
         crossResult = nil
         let names = localCross.map { localNames($0) } ?? [text("You", "אתם")]
-        tour = CrossTutorial(players: preferences.crossPlayers, control: crossControl, names: names, hebrew: hebrew)
+        // Android 0b03418 (v36 report item 14.2): the learner is drawn as the player's own character.
+        tour = CrossTutorial(players: preferences.crossPlayers, control: crossControl, names: names, hebrew: hebrew, character: myCharacter)
         crossTourActive = true
         showTourCard()
     }
@@ -1295,7 +1430,7 @@ struct MPRoomExitPrompt: Equatable {
         crossScene?.setActive(false)
         let card = t.card(hebrew)
         tourCard = CrossTourCard(title: card.title, message: card.message, phase: t.phase, canGoBack: t.canGoBack, canGoNext: t.canGoNext,
-                                 teamPractice: t.phase == .info && (t.lesson.kind == .team || t.lesson.kind == .scoring))
+                                 teamPractice: t.phase == .info && (t.lesson.kind == .team || t.lesson.kind == .scoring), chooser: !t.canGoBack)
         // Android d0bed3b: reaching the last card (no Next) marks the guide as seen (`guide_seen`).
         if !t.canGoNext { preferences.crossGuideSeen = true }
         crossStatus = t.statusText(hebrew)
@@ -1308,6 +1443,13 @@ struct MPRoomExitPrompt: Equatable {
         t.engine.paused = false; crossPaused = false
         court.setActive(foreground)
         crossStatus = t.statusText(hebrew)
+    }
+    /// Android 0b03418: a new level chosen on the first card rebuilds the tour for that level.
+    func tourControlChanged() {
+        guard tour != nil else { return }
+        syncControl()
+        tour = CrossTutorial(players: preferences.crossPlayers, control: crossControl, names: [text("You", "אתם")], hebrew: hebrew, character: myCharacter)
+        showTourCard()
     }
     /// Android d0bed3b: Next is offered only while there is a next card, so it never ends the guide.
     func tourNext() {
@@ -1338,9 +1480,9 @@ struct MPRoomExitPrompt: Equatable {
             // Android d0bed3b: a serve may also tap another player's court (courtTap2026 in the catalog).
             case .beginner: level = text("Serve: tap another player’s court to aim there, or tap your side and drag left or right. Return: move your paddle into the ball's path; it hits automatically.",
                                          "הגשה: הקישו בצד של שחקן אחר כדי לכוון לשם, או הקישו בצד שלכם וגררו לשמאל או לימין. החזרה: הזיזו את המחבט למסלול הכדור; החבטה אוטומטית.")
-            // Android b0cdeb3: the Starter level's help.
-            case .starter: level = text("Move into reach, then tap or swipe early to aim. Starter gives you a longer return window.",
-                                        "זזים אל הכדור, ואז מקישים או מחליקים מוקדם כדי לכוון. בשליטה נינוחה יש יותר זמן להחזרה.")
+            // Android b0cdeb3: the Starter level's help; 0b03418 (v36 report 18.4): tap or swipe when the ball comes close.
+            case .starter: level = text("Move into reach, then tap or swipe when the ball comes close to aim. Starter gives you a longer return window.",
+                                        "זזים אל הכדור, וכשהכדור מתקרב מקישים או מחליקים כדי לכוון. בשליטה נינוחה יש יותר זמן להחזרה.")
             case .standard: level = text("Serve: tap another player’s court, or tap your side and swipe to aim. Return: when the ball reaches your paddle, tap the target court or swipe sideways.",
                                          "הגשה: הקישו בצד של שחקן אחר, או הקישו בצד שלכם והחליקו כדי לכוון. החזרה: כשהכדור מגיע למחבט, הקישו בצד שאליו תרצו לכוון או החליקו הצידה.")
             case .pro: level = text("Swipe up through the ball. Aim with the swipe direction; a faster swipe adds power.",

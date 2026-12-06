@@ -1,11 +1,20 @@
 import Foundation
 
-// Port of ui/TripleShotCharacterPickerDialog.kt (TripleShotGame 6c38131), spec 19 sections 4.2, 4.5, 4.6.2 and 8.
+// Port of ui/TripleShotCharacterPickerDialog.kt (TripleShotGame 6b21d6b), spec 19 sections 4.2, 4.5, 4.6.2 and 8.
+// Android 6b21d6b (d01feaf, fe5d8f1, 3c89b7f, 832ae1e): the real height under the name (CharacterHeightText, both
+// lines start at the screen's start side); Jumping takes Height's old row; a fourth section "More" lists Dunk, Defence,
+// Agility, Offence and Weight; the caller may give its own title (`title`, a team slot); Cancel and Select are not in
+// capitals, have 24 dp beside their words and are at least 112 dp wide (`roomy`).
+// Android 8720cf8: a quick second tap no longer opens a second picker under the first (8bb700d, `openPicker`, a
+// OneOpenWindow from oneOpenDialog()), and the hint adds the sentence about characters still waiting for their
+// animation pack only while a listed character cannot be chosen (a037d16, CharacterPickerHint).
+// Android 2ba5512: each portrait card shows the whole name (WholeText 13.5sp, down to 11sp; "Mia Essence Skies" takes
+// two lines, so the cards are 168dp tall in a 186dp strip).
 //
 // The image-first single-character picker: a MaterialAlertDialogBuilder dialog (AndroidKit AMaterialAlertDialogBuilder:
-// the M2 alert card, title, "Select" / "Cancel" text buttons in colorPrimary, ALL CAPS in English) whose view is built
+// the M2 alert card, title, "Select" / "Cancel" text buttons in colorPrimary, made filled faces here) whose view is built
 // in code exactly like the Kotlin: hint, horizontal portrait strip, hero card (portrait, name, archetype, readiness
-// band) and 9 rating rows with framework horizontal ProgressBars (AProgressBar style HORIZONTAL: a 4 dp bar in the
+// band) and 14 rating rows with framework horizontal ProgressBars (AProgressBar style HORIZONTAL: a 4 dp bar in the
 // 8 dp slot, progress in colorControlActivated #FFC83D over the colorControlNormal track, mirrored in RTL).
 // Light surface: the owner's devices run Dark Mode, where Android's DayNight theme would give this alert a dark
 // surface under hard-coded dark texts (spec 19 section 8.13); AndroidKit's dialogs always use the light theme values
@@ -40,9 +49,13 @@ enum TripleShotCharacterPickerDialog {
         profiles: [TripleShotCharacterProfile],
         currentId: String,
         canSelect: @escaping (TripleShotCharacterProfile) -> Bool,
+        /** A title of the caller's own (e.g. a team slot); null: Choose player / Choose opponent by [mode]. */
+        title: String? = nil,
         onSelected: @escaping (TripleShotCharacterProfile) -> Void
     ) {
         if !fragment.isAdded || profiles.isEmpty { return }
+        // A quick second tap on the button that opens it must not open a second copy under it.
+        if !openPicker.mayOpen() { return }
 
         let context = fragment.requireContext()
         let density = context.resources.displayMetrics.density
@@ -64,7 +77,11 @@ enum TripleShotCharacterPickerDialog {
         )
 
         let hint = ATextView()
-        hint.text = fragment.getString(R.string.minik_swish_character_picker_hint)
+        // The sentence about missing animation packs only while a listed character really lacks its pack.
+        hint.text = CharacterPickerHint.mentionsPendingCharacters(selectable: profiles.map(canSelect))
+            ? fragment.getString(R.string.minik_swish_character_picker_hint) + " " +
+                fragment.getString(R.string.minik_swish_character_picker_pending_hint)
+            : fragment.getString(R.string.minik_swish_character_picker_hint)
         hint.textSize = 15
         hint.setTextColor(AColor.parseColor("#3A264C"))
         hint.setPadding(0, 0, 0, dp(value: 10))
@@ -82,7 +99,7 @@ enum TripleShotCharacterPickerDialog {
             cardScroll,
             ALinearLayout.LayoutParams(
                 AViewGroup.LayoutParams.MATCH_PARENT,
-                dp(value: 168)
+                dp(value: 186)
             )
         )
 
@@ -123,6 +140,12 @@ enum TripleShotCharacterPickerDialog {
         nameText.textSize = 22
         nameText.setTypeface(nameText.typeface, ATypeface.BOLD)
         nameText.setTextColor(AColor.parseColor("#142129"))
+        // The real height, under the name (owner 2026-12-03), in the screen's units (CharacterHeightText).
+        let heightText = ATextView()
+        heightText.textSize = 16
+        heightText.setTypeface(heightText.typeface, ATypeface.BOLD)
+        heightText.setTextColor(AColor.parseColor("#24343D"))
+        heightText.setPadding(0, dp(value: 2), 0, 0)
         let archetypeText = ATextView()
         archetypeText.textSize = 16
         archetypeText.setTextColor(AColor.parseColor("#4D5C64"))
@@ -131,13 +154,18 @@ enum TripleShotCharacterPickerDialog {
         availabilityText.textSize = 15
         availabilityText.setTypeface(availabilityText.typeface, ATypeface.BOLD)
         availabilityText.setPadding(dp(value: 8), dp(value: 4), dp(value: 8), dp(value: 4))
+        // The height sits right under the name in both directions (a Latin name started on the left in Hebrew).
+        nameText.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
+        heightText.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
         heroTextColumn.addView(nameText)
+        heroTextColumn.addView(heightText)
         heroTextColumn.addView(archetypeText)
         heroTextColumn.addView(availabilityText)
 
         let shootingTitle = sectionTitle(fragment: fragment, resId: R.string.minik_swish_character_stats_shooting)
         let physicalTitle = sectionTitle(fragment: fragment, resId: R.string.minik_swish_character_stats_physical)
         let defenseTitle = sectionTitle(fragment: fragment, resId: R.string.minik_swish_character_stats_defense)
+        let moreTitle = sectionTitle(fragment: fragment, resId: R.string.minik_swish_character_stats_more)
         root.addView(shootingTitle)
 
         let shootingRows = [
@@ -150,7 +178,8 @@ enum TripleShotCharacterPickerDialog {
         let physicalRows = [
             ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_speed),
             ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_strength),
-            ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_height)
+            // Jumping takes Height's old place; the height itself is shown under the name.
+            ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_jump)
         ]
         for row in physicalRows { root.addView(row.root) }
         root.addView(defenseTitle)
@@ -160,6 +189,16 @@ enum TripleShotCharacterPickerDialog {
             ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_handle)
         ]
         for row in defenseRows { root.addView(row.root) }
+        // Every quality, as in the league's lists (owner 2026-12-03).
+        root.addView(moreTitle)
+        let moreRows = [
+            ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_dunk),
+            ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_defense),
+            ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_agility),
+            ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_offense),
+            ratingRow(fragment: fragment, labelRes: R.string.minik_swish_character_weight)
+        ]
+        for row in moreRows { root.addView(row.root) }
 
         var selected =
             profiles.first { $0.id == currentId }
@@ -195,16 +234,16 @@ enum TripleShotCharacterPickerDialog {
                 ALinearLayout.LayoutParams(dp(value: 92), dp(value: 112))
             )
 
+            // The whole name (owner, 2026-12-02): "Mia Essence Skies" takes two lines, so every card has room for two.
             let label = ATextView()
-            label.text = profile.displayName
-            label.textSize = 13.5
             label.gravity = AGravity.CENTER
+            label.includeFontPadding = false
             label.setTypeface(label.typeface, ATypeface.BOLD)
             label.setTextColor(AColor.parseColor("#17242C"))
-            label.maxLines = 1
-            cardBody.addView(label)
+            WholeText.show(label, profile.displayName, 13.5, 11)
+            cardBody.addView(label, ALinearLayout.LayoutParams(ALinearLayout.LayoutParams.MATCH_PARENT, ALinearLayout.LayoutParams.WRAP_CONTENT))
 
-            let cardParams = ALinearLayout.LayoutParams(dp(value: 112), dp(value: 150))
+            let cardParams = ALinearLayout.LayoutParams(dp(value: 112), dp(value: 168))
             cardParams.marginEnd = dp(value: 8)
             cardRow.addView(card, cardParams)
 
@@ -217,11 +256,13 @@ enum TripleShotCharacterPickerDialog {
                     cards: cards,
                     heroImage: heroImage,
                     nameText: nameText,
+                    heightText: heightText,
                     archetypeText: archetypeText,
                     availabilityText: availabilityText,
                     shootingRows: shootingRows,
                     physicalRows: physicalRows,
-                    defenseRows: defenseRows
+                    defenseRows: defenseRows,
+                    moreRows: moreRows
                 )
             }
         }
@@ -229,9 +270,11 @@ enum TripleShotCharacterPickerDialog {
         let dialog =
             AMaterialAlertDialogBuilder(context)
                 .setTitle(
-                    res: mode == Mode.HUMAN
-                        ? R.string.minik_swish_choose_player_character
-                        : R.string.minik_swish_choose_bot_character
+                    title ?? fragment.getString(
+                        mode == Mode.HUMAN
+                            ? R.string.minik_swish_choose_player_character
+                            : R.string.minik_swish_choose_bot_character
+                    )
                 )
                 .setView(outerScroll)
                 .setPositiveButton(res: R.string.minik_swish_character_select, nil)
@@ -245,6 +288,19 @@ enum TripleShotCharacterPickerDialog {
             if let it = dialog?.getButton(AAlertDialog.BUTTON_NEGATIVE) {
                 FamilySkyUi.button(button: it, colors: AColorStateList.valueOf(argbInt(0xffe91e63)))
                 it.setTextColor(AColor.WHITE)
+                roomy(button: it)
+                // Letters in the middle of the face (rule 1), like the game's own buttons; they sat 8 px low.
+                TripleShotControls.centreLetters(button: it)
+            }
+            // "Select" is the main action, so it is a full button in strong blue (it used to be a faint text link
+            // beside a strong Cancel). A character that cannot be chosen yet greys it out.
+            if let it = dialog?.getButton(AAlertDialog.BUTTON_POSITIVE) {
+                FamilySkyUi.button(button: it, colors: AColorStateList.valueOf(FamilyMenu.LINK))
+                it.setTextColor(AColorStateList(
+                    [[-AStateSet.state_enabled], []],
+                    [argbInt(0xff6b7c8c), AColor.WHITE]))
+                roomy(button: it)
+                TripleShotControls.centreLetters(button: it)
             }
             TripleShotControls.watch(root: dialog!.window!.decorView)
 
@@ -267,11 +323,13 @@ enum TripleShotCharacterPickerDialog {
                 cards: cards,
                 heroImage: heroImage,
                 nameText: nameText,
+                heightText: heightText,
                 archetypeText: archetypeText,
                 availabilityText: availabilityText,
                 shootingRows: shootingRows,
                 physicalRows: physicalRows,
-                defenseRows: defenseRows
+                defenseRows: defenseRows,
+                moreRows: moreRows
             )
             syncButton()
 
@@ -286,11 +344,13 @@ enum TripleShotCharacterPickerDialog {
                             cards: cards,
                             heroImage: heroImage,
                             nameText: nameText,
+                            heightText: heightText,
                             archetypeText: archetypeText,
                             availabilityText: availabilityText,
                             shootingRows: shootingRows,
                             physicalRows: physicalRows,
-                            defenseRows: defenseRows
+                            defenseRows: defenseRows,
+                            moreRows: moreRows
                         )
                         syncButton()
                     }
@@ -303,7 +363,21 @@ enum TripleShotCharacterPickerDialog {
         }
 
         dialog.show()
+        openPicker.opened(dialog)
     }
+
+    /** Cancel and Select with room on both sides of their words (owner, 2026-12-03: they needed more horizontal
+     * padding), and the same width when one word is short. */
+    private static func roomy(button: AButton) {
+        let d = button.resources.displayMetrics.density
+        button.isAllCaps = false // the app's normal button text (it showed CANCEL / SELECT)
+        button.setPaddingRelative((24 * d).toInt(), button.paddingTop, (24 * d).toInt(), button.paddingBottom)
+        button.minWidth = (112 * d).toInt()
+        button.minimumWidth = (112 * d).toInt()
+    }
+
+    /** The picker on screen ([oneOpenDialog]). */
+    private static let openPicker = oneOpenDialog()
 
     /// iOS memory only: drops the click listeners of a dismissed dialog's view tree (see the file header).
     private static func releaseClickListeners(view: AView) {
@@ -370,11 +444,13 @@ enum TripleShotCharacterPickerDialog {
         cards: KLinkedMap<String, ACardView>,
         heroImage: AImageView,
         nameText: ATextView,
+        heightText: ATextView,
         archetypeText: ATextView,
         availabilityText: ATextView,
         shootingRows: [RatingRow],
         physicalRows: [RatingRow],
-        defenseRows: [RatingRow]
+        defenseRows: [RatingRow],
+        moreRows: [RatingRow]
     ) {
         for (id, card) in cards {
             let selected = id == profile.id
@@ -386,6 +462,7 @@ enum TripleShotCharacterPickerDialog {
 
         if let res = TripleShotCharacterVisualCatalog.previewResId(characterId: profile.id) { heroImage.setImageResource(res) }
         nameText.text = profile.displayName
+        heightText.text = CharacterHeightText.label(context: fragment.requireContext(), heightM: profile.ratings.heightM)
         archetypeText.text = archetypeLabel(fragment: fragment, archetype: profile.archetype)
         availabilityText.text =
             fragment.getString(
@@ -402,8 +479,9 @@ enum TripleShotCharacterPickerDialog {
 
         let r = profile.ratings
         setRatings(rows: shootingRows, values: [r.inside, r.midRange, r.threePoint])
-        setRatings(rows: physicalRows, values: [r.speed, r.strength, r.height])
+        setRatings(rows: physicalRows, values: [r.speed, r.strength, r.jumping])
         setRatings(rows: defenseRows, values: [r.blocking, r.stealing, r.ballHandling])
+        setRatings(rows: moreRows, values: [r.dunking, r.defense, r.agility, r.offense, r.weight])
     }
 
     private static func setRatings(rows: [RatingRow], values: [Int]) {

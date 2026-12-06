@@ -2,7 +2,7 @@ import XCTest
 @testable import MinikMultiPingPong
 
 // Android app/src/test/.../cross/CrossControlTest.kt (MinikCrossPong 828c6fc; b0cdeb3 and fcfd6b2 for the fourth level, Starter,
-// the saved classic final and the early tap).
+// the saved classic final and the early tap; 0a88c47 for the v36 timing window).
 /// The local human's four control levels on the cross table.
 final class CrossControlTests: XCTestCase {
     private func table(_ players: Int) -> [CrossSeat] {
@@ -113,12 +113,16 @@ final class CrossControlTests: XCTestCase {
         XCTAssertEqual(tuningNumbers(expected), tuningNumbers(e.tuning))
         XCTAssertFalse(e.automaticContact)
         XCTAssertEqual(3.6, e.physics.gravity)
-        let stroke = CrossEngine.localStroke(.starter)
-        XCTAssertEqual([0.10, 0.85, 1.10, 1.50], [stroke.contactAt, stroke.windowEnd, stroke.followEnd, stroke.total])
-        for control in [CrossControl.beginner, .standard] {
+        // Android 0b03418 (v36): every level but Pro swings `localWindup` (0.16 s) before its planned contact with one stroke;
+        // Starter's longer window is CrossTiming's, not a longer swing pose. Pro keeps the swipe's default stroke.
+        for control in [CrossControl.beginner, .starter, .standard] {
             let s = CrossEngine.localStroke(control)
-            XCTAssertEqual([0.10, 0.40, 0.50, 0.65], [s.contactAt, s.windowEnd, s.followEnd, s.total], "\(control)")
+            XCTAssertEqual([0.16, 0.23, 0.44, 0.68], [s.contactAt, s.windowEnd, s.followEnd, s.total], "\(control)")
         }
+        let pro = CrossEngine.localStroke(.pro), plain = MPStroke()
+        XCTAssertEqual([plain.contactAt, plain.windowEnd, plain.followEnd, plain.total], [pro.contactAt, pro.windowEnd, pro.followEnd, pro.total])
+        XCTAssertTrue(CrossTiming.early(.starter) > CrossTiming.early(.standard))
+        XCTAssertTrue(CrossTiming.late(.starter) > CrossTiming.late(.standard))
     }
 
     // Kotlin (b0cdeb3): savedClassicFinalKeepsScoresAndCorrectPlayerSeats
@@ -161,7 +165,9 @@ final class CrossControlTests: XCTestCase {
         let easy = engine(4, .starter)
         let standard = engine(4, .standard)
         XCTAssertTrue(easy.tuning.tapTimingWindow > standard.tuning.tapTimingWindow)
-        XCTAssertTrue(CrossEngine.localStroke(.starter).total > CrossEngine.localStroke(.standard).total)
+        // The longer chance is now CrossTiming's (before and after the planned contact), not a long swing pose.
+        XCTAssertTrue(CrossTiming.early(.starter) > CrossTiming.early(.standard))
+        XCTAssertTrue(CrossTiming.late(.starter) > CrossTiming.late(.standard))
         easy.incoming(from: 2, to: 0)
         XCTAssertTrue(easy.play(3.0) { easy.referee.resolved }.contacts(0).isEmpty)
     }

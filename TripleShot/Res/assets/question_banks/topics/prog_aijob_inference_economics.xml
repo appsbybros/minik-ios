@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_aijob_inference_economics_001" level="1">
+    <prompt lang="he">במודלי שפה, מהו טוקן?</prompt>
+    <answer correct="true">פיסת טקסט קטנה, לרוב חלק ממילה</answer>
+    <answer correct="false">משפט שלם שהמודל כותב</answer>
+    <answer correct="false">מטבע שמשלמים בו על כל תשובה</answer>
+    <answer correct="false">עמוד שלם מתוך התשובה של המודל</answer>
+    <explanation lang="he">מודלים קוראים וכותבים טקסט כטוקנים: מילים או חלקי מילים. השימוש, המגבלות והמחירים נספרים בטוקנים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_002" level="1">
+    <prompt lang="he">איך מתמחרים את רוב ה-API של מודלי AI?</prompt>
+    <answer correct="true">לפי מספר הטוקנים שנכנסים ויוצאים</answer>
+    <answer correct="false">לפי מספר העובדים בחברה</answer>
+    <answer correct="false">לפי גודל המסך שבו משתמשים</answer>
+    <answer correct="false">מחיר קבוע אחד לשימוש בלי הגבלה</answer>
+    <explanation lang="he">ספקים גובים בדרך כלל לפי מיליון טוקנים, עם מחיר נפרד לטוקני הקלט ולטוקני הפלט.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_003" level="1">
+    <prompt lang="he">מה פירוש הסקה (inference) במודל AI?</prompt>
+    <answer correct="true">הרצת מודל מאומן כדי לקבל תשובה</answer>
+    <answer correct="false">איסוף נתונים לאימון מודל חדש</answer>
+    <answer correct="false">מחיקת מודל ישן מהשרת</answer>
+    <answer correct="false">ציור תרשים של שכבות המודל</answer>
+    <explanation lang="he">האימון בונה את המודל פעם אחת. הסקה היא כל שימוש בו אחר כך: כל שאלה, כל תשובה וכל צעד של סוכן.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_004" level="1">
+    <prompt lang="he">מהי השהיה (latency)?</prompt>
+    <answer correct="false">המחיר של בקשה אחת</answer>
+    <answer correct="false">כמות הזיכרון שהמודל צורך</answer>
+    <answer correct="false">מספר המשתמשים המחוברים בבת אחת</answer>
+    <answer correct="true">זמן ההמתנה עד שמגיעה תשובה</answer>
+    <explanation lang="he">latency הוא זמן ההמתנה בין שליחת בקשה לקבלת התשובה. המשתמשים מרגישים אותו ישירות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_005" level="1">
+    <prompt lang="he">מה פירוש on-prem (on-premises)?</prompt>
+    <answer correct="true">שרתים מקומיים באתר של הארגון עצמו</answer>
+    <answer correct="false">תקופת ניסיון חינם של שירות ענן</answer>
+    <answer correct="false">מודל שרץ רק על טלפונים</answer>
+    <answer correct="false">תוכנה שמשלמים עליה כל חודש</answer>
+    <explanation lang="he">מערכות on-prem רצות על חומרה שהארגון מחזיק ומפעיל במתקנים שלו, ולא בענן ציבורי.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_006" level="1">
+    <prompt lang="he">מהו FinOps?</prompt>
+    <answer correct="false">שפת תכנות לבנקים</answer>
+    <answer correct="true">ניהול משותף של הוצאות הענן בארגון</answer>
+    <answer correct="false">חוק על תשלומים ברשת</answer>
+    <answer correct="false">סוג של שבב AI</answer>
+    <explanation lang="he">FinOps מחבר בין הנדסה, כספים והנהלה כדי לעקוב אחרי עלויות הענן וה-AI, להבין אותן ולשלוט בהן.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_007" level="1">
+    <prompt lang="he">מה מהנדסי כלכלת ההסקה והטוקנים מאזנים בעיקר?</prompt>
+    <answer correct="false">מקומות ישיבה וחניות במשרד</answer>
+    <answer correct="true">איכות, מהירות ועלות של AI</answer>
+    <answer correct="false">סגנון קוד ושמות משתנים</answer>
+    <answer correct="false">הוצאות פרסום ברשתות חברתיות</answer>
+    <explanation lang="he">התפקיד, שנקרא גם AI FinOps, בוחר מודלים, תצורות ומגבלות כדי שה-AI יישאר טוב ומהיר בעלות שהעסק יכול לשאת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_008" level="1">
+    <prompt lang="he">מה פירוש hybrid compute (מחשוב היברידי) בעבודה עם AI?</prompt>
+    <answer correct="false">שימוש רק במעבדי CPU, בלי GPU</answer>
+    <answer correct="false">הרצת מודל אחד על שני מסכים</answer>
+    <answer correct="false">תשלום חצי באשראי וחצי במזומן</answer>
+    <answer correct="true">שילוב של ענן, on-prem ו-edge</answer>
+    <explanation lang="he">מחשוב היברידי מציב כל עומס AI במקום שמתאים לו: ענן ציבורי, מרכז הנתונים של הארגון או המכשירים של המשתמשים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_009" level="1">
+    <prompt lang="he">בקריאה ל-API של מודל שפה, מהם טוקני הפלט (output tokens)?</prompt>
+    <answer correct="false">הטוקנים שבשאלה של המשתמשים</answer>
+    <answer correct="true">הטוקנים שהמודל כותב בתשובה</answer>
+    <answer correct="false">טוקנים שנשמרים ב-logs של השרת</answer>
+    <answer correct="false">טוקנים שמסנן בטיחות הסיר</answer>
+    <explanation lang="he">טוקני קלט הם מה ששולחים: הוראות, היסטוריה ומסמכים. טוקני פלט הם מה שהמודל מייצר, ומשלמים על שניהם.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_010" level="1">
+    <prompt lang="he">ברוב ה-API של מודלי שפה, לאילו טוקנים יש מחיר גבוה יותר לטוקן?</prompt>
+    <answer correct="false">טוקני הקלט שנשלחים למודל</answer>
+    <answer correct="true">טוקני הפלט שהמודל כותב</answer>
+    <answer correct="false">תמיד בדיוק אותו מחיר לשניהם</answer>
+    <answer correct="false">רק הטוקנים שב-system prompt</answer>
+    <explanation lang="he">כל טוקן פלט דורש צעד נפרד של המודל, ואילו הקלט מעובד במקביל. לכן הפלט מתומחר בדרך כלל פי כמה מהקלט.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_011" level="1">
+    <prompt lang="he">מה פירוש הרצת AI ב-edge?</prompt>
+    <answer correct="false">רק בשלב האחרון של הפרויקט</answer>
+    <answer correct="true">על המכשיר עצמו או קרוב אליו</answer>
+    <answer correct="false">על מעבדי ה-GPU החזקים בענן</answer>
+    <answer correct="false">כשמגבלות הבטיחות של המודל כבויות</answer>
+    <explanation lang="he">AI ב-edge רץ בטלפונים, ברכבים, במצלמות או בשערים מקומיים, קרוב למקום שבו הנתונים נוצרים, ולא במרכז נתונים רחוק.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_012" level="1">
+    <prompt lang="he">למה משתמשים במעבדי GPU כדי להריץ מודלי AI גדולים?</prompt>
+    <answer correct="true">הם מבצעים חישובים רבים במקביל</answer>
+    <answer correct="false">הם שומרים יותר קבצים מדיסקים</answer>
+    <answer correct="false">הם מאיצים את חיבור האינטרנט</answer>
+    <answer correct="false">רק הם יכולים להריץ Python</answer>
+    <explanation lang="he">מודלים הם בעיקר הכפלות מטריצות ענקיות. מעבדי GPU מריצים אלפי פעולות כאלה במקביל, ויש להם זיכרון מהיר מאוד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_013" level="1">
+    <prompt lang="he">מה הרעיון המרכזי של caching (מטמון) באפליקציות AI?</prompt>
+    <answer correct="true">לנצל עבודה קודמת במקום לחזור עליה</answer>
+    <answer correct="false">למחוק תשובות ישנות בכל לילה</answer>
+    <answer correct="false">לשלם על טוקנים שנה מראש</answer>
+    <answer correct="false">לשלוח כל בקשה לשני מודלים</answer>
+    <explanation lang="he">מטמון שומר תוצאות שכבר חושבו, כמו תחילת prompt שעובדה או תשובה סופית, כך שחזרה עליהן זולה ומהירה יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_014" level="1">
+    <prompt lang="he">למשימה פשוטה כמו מיון מיילים לתיקיות, איזו בחירת מודל הגיונית בדרך כלל?</prompt>
+    <answer correct="true">מודל קטן שעושה את העבודה היטב</answer>
+    <answer correct="false">תמיד המודל הגדול ביותר שיש</answer>
+    <answer correct="false">שום מודל, כי AI לא יודע למיין מיילים</answer>
+    <answer correct="false">מודל חדש שמאמנים מאפס</answer>
+    <explanation lang="he">משימות פשוטות ובנפח גבוה לא צריכות מודל חזית. מודל קטן שעובר את הבדיקות של הצוות זול בהרבה ועונה מהר יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_015" level="1">
+    <prompt lang="he">מהי התראת תקציב (budget alert) בהוצאות ענן או AI?</prompt>
+    <answer correct="false">הנחה על תשלום מוקדם</answer>
+    <answer correct="true">אזהרה כשההוצאה מתקרבת לגבול</answer>
+    <answer correct="false">חשבון שנשלח בסוף השנה</answer>
+    <answer correct="false">הגבלה על מספר המשתמשים המחוברים</answer>
+    <explanation lang="he">התראת תקציב מודיעה לאחראים כשההוצאה בפועל או בתחזית עוברת סף, למשל 80% מהתקציב החודשי, כדי לפעול מוקדם.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_016" level="1">
+    <prompt lang="he">למה שליחת מסמך ארוך שלם בכל בקשה עולה יותר?</prompt>
+    <answer correct="false">מסמכים ארוכים דורשים רישיון מיוחד</answer>
+    <answer correct="true">כל טוקן קלט מחויב מחדש בכל קריאה</answer>
+    <answer correct="false">המודל גובה תשלום על כל תמונת עמוד</answer>
+    <answer correct="false">ספקים חוסמים קבצים ארוכים מעמוד</answer>
+    <explanation lang="he">משלמים על טוקני הקלט בכל בקשה. שליחה של החלקים הדרושים בלבד, או caching של מסמך קבוע, מקטינה את העלות החוזרת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_017" level="1">
+    <prompt lang="he">מה עושה streaming של התשובה של מודל?</prompt>
+    <answer correct="true">מציג את הטקסט תוך כדי כתיבתו</answer>
+    <answer correct="false">שומר את התשובה כקובץ וידאו</answer>
+    <answer correct="false">הופך את התשובה לחינמית</answer>
+    <answer correct="false">שולח תשובה אחת להרבה משתמשים</answer>
+    <explanation lang="he">ב-streaming כל טוקן נשלח ברגע שהוא נוצר, כך שאפשר להתחיל לקרוא מוקדם. סך העבודה והעלות נשארים אותו דבר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_018" level="1">
+    <prompt lang="he">מהו rate limit של API?</prompt>
+    <answer correct="false">המחיר למיליון טוקנים</answer>
+    <answer correct="false">רמת האיכות הגבוהה ביותר של תשובה</answer>
+    <answer correct="false">כלל שקובע כמה מהר מותר להקליד</answer>
+    <answer correct="true">תקרה לבקשות או לטוקנים בכל דקה</answer>
+    <explanation lang="he">ספקים מגבילים בקשות וטוקנים לדקה כדי להגן על הקיבולת. חריגה מחזירה שגיאות, בדרך כלל HTTP 429, עד שהקיבולת מתמלאת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_019" level="1">
+    <prompt lang="he">צוות צריך לסווג מיליון מסמכים ישנים, בלי לחץ זמן. איזו אפשרות מתאימה ביותר?</prompt>
+    <answer correct="false">צ'אט חי עם אדם לכל קובץ</answer>
+    <answer correct="false">שכבת הפרימיום המהירה ביותר</answer>
+    <answer correct="true">משימת batch מוזלת שרצה כמה שעות</answer>
+    <answer correct="false">להדפיס את הקבצים ולקרוא אותם</answer>
+    <explanation lang="he">ממשקי batch מעבדים כמויות גדולות באופן אסינכרוני, לרוב תוך שעות, במחיר נמוך יותר. הם מתאימים כשאף אחד לא מחכה לתשובה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_020" level="1">
+    <prompt lang="he">למה כדאי למדוד 'עלות למשימה' ולא רק את חשבון ה-AI החודשי?</prompt>
+    <answer correct="false">החשבונות החודשיים בדרך כלל שגויים</answer>
+    <answer correct="false">ספקים מסתירים את הסכומים החודשיים</answer>
+    <answer correct="false">המדידה לבדה מקטינה את החשבון</answer>
+    <answer correct="true">היא קושרת את ההוצאה לעבודה שנעשתה</answer>
+    <explanation lang="he">עלות ליחידה, כמו עלות לתשובה או לפנייה, מראה אם הצמיחה בריאה ואילו פיצ'רים או מודלים שווים את מה שהם עולים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_021" level="1">
+    <prompt lang="he">למה סוכן AI משתמש לעתים קרובות בהרבה יותר טוקנים מתשובת צ'אט אחת?</prompt>
+    <answer correct="false">סוכנים משתמשים באלפבית גדול יותר</answer>
+    <answer correct="false">סוכנים חייבים לענות בשתי שפות</answer>
+    <answer correct="false">ספקים סופרים טוקנים של סוכן פעמיים</answer>
+    <answer correct="true">הוא קורא למודל פעמים רבות בלולאה</answer>
+    <explanation lang="he">סוכן מתכנן, קורא לכלים, קורא את התוצאות ופונה שוב למודל, ולעתים קרובות שולח מחדש הקשר שהולך וגדל בכל צעד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_022" level="1">
+    <prompt lang="he">מה פירוש data residency?</prompt>
+    <answer correct="false">המקום שבו גרים מדעני הנתונים</answer>
+    <answer correct="true">שמירת הנתונים במדינה או באזור מוגדרים</answer>
+    <answer correct="false">כמה זמן נתונים נשארים ב-RAM</answer>
+    <answer correct="false">העברת כל הנתונים למחשב נייד אחד</answer>
+    <explanation lang="he">כללי residency, מחוק או מחוזה, מחייבים לאחסן ולעתים גם לעבד נתונים במקום מסוים, למשל בתוך האיחוד האירופי.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_023" level="1">
+    <prompt lang="he">למה צוותים מתייגים משאבי ענן ו-AI בתוויות כמו צוות ופרויקט?</prompt>
+    <answer correct="false">כדי שהמשאבים ירוצו מהר יותר</answer>
+    <answer correct="false">כדי להסתיר אותם מסריקות אבטחה</answer>
+    <answer correct="true">כדי לדעת מי מוציא כמה, ועל מה</answer>
+    <answer correct="false">כדי לקבל את המשאבים בחינם</answer>
+    <explanation lang="he">תגיות מאפשרות לדוחות העלות לקבץ הוצאות לפי צוות, מוצר או סביבה. בלעדיהן אי אפשר לשייך חלק גדול מהחשבון לבעלים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_024" level="1">
+    <prompt lang="he">מהו תמחור on-demand בענן?</prompt>
+    <answer correct="false">משלמים רק כשמשתמשים מתלוננים</answer>
+    <answer correct="false">תשלום שנתי קבוע, בשימוש או בלי</answer>
+    <answer correct="false">שימוש חינם בשעות העבודה</answer>
+    <answer correct="true">משלמים לפי שימוש, בלי התחייבות</answer>
+    <explanation lang="he">on-demand היא האפשרות הגמישה ביותר: בלי חוזה, ומשלמים על מה שרץ. התחייבויות מוותרות על הגמישות תמורת מחיר נמוך יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_025" level="1">
+    <prompt lang="he">אימון קורה פעם אחת לכל גרסת מודל. איזו עלות גדלה עם כל בקשה של משתמשים?</prompt>
+    <answer correct="false">עלות האימון</answer>
+    <answer correct="false">עלות תיוג הנתונים</answer>
+    <answer correct="true">עלות ההסקה (inference)</answer>
+    <answer correct="false">עלות תכנון המודל</answer>
+    <explanation lang="he">כל שאלה, תשובה וצעד של סוכן מריצים את המודל מחדש. במוצר פופולרי, ההסקה הופכת לא פעם לעלות ה-AI הגדולה ביותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_026" level="1">
+    <prompt lang="he">מה עושה הגדרת max_tokens בבקשה למודל?</prompt>
+    <answer correct="false">מגבילה כמה משתמשים קוראים ל-API</answer>
+    <answer correct="true">מגבילה את אורך התשובה</answer>
+    <answer correct="false">קובעת את גודל קובץ הקלט</answer>
+    <answer correct="false">גורמת למודל לחשוב יותר</answer>
+    <explanation lang="he">max_tokens היא תקרה קשיחה למספר הטוקנים שנוצרים. היא תוחמת את העלות והזמן של תשובה, אבל ערך נמוך מדי קוטע תשובות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_027" level="1">
+    <prompt lang="he">במילים פשוטות, מה עושה קוונטיזציה (quantization) של מודל?</prompt>
+    <answer correct="false">מוסיפה למודל עוד שכבות</answer>
+    <answer correct="true">שומרת את המספרים שלו בפחות ביטים</answer>
+    <answer correct="false">מתרגמת אותו לשפה אחרת</answer>
+    <answer correct="false">מפצלת אותו להרבה אפליקציות קטנות</answer>
+    <explanation lang="he">קוונטיזציה שומרת את המשקלים, ולפעמים גם אקטיבציות, ב-8 או 4 ביטים במקום 16, ולכן המודל צורך פחות זיכרון ולרוב רץ מהר יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_028" level="1">
+    <prompt lang="he">למה אותה הודעה יכולה לעלות יותר טוקנים בשפה אחת מאשר בשפה אחרת?</prompt>
+    <answer correct="true">ה-tokenizer מפרק שפות מסוימות ליותר חלקים</answer>
+    <answer correct="false">על שפות מסוימות יש תוספת מחיר בחוק</answer>
+    <answer correct="false">מודלים מסרבים לשפות קצרות מאוד</answer>
+    <answer correct="false">טוקנים תמיד נספרים לפי אותיות</answer>
+    <explanation lang="he">tokenizers נבנים בעיקר מטקסט נפוץ, לרוב באנגלית. שפות אחרות, כולל עברית, עשויות לדרוש יותר טוקנים לאותה משמעות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_029" level="1">
+    <prompt lang="he">מה פירוש 'ערך לכל דולר' בפיצ'ר AI?</prompt>
+    <answer correct="false">מחיר המחירון של המודל לטוקן</answer>
+    <answer correct="false">כמה עולה לקנות GPU אחד</answer>
+    <answer correct="false">מחיר המניה של החברה היום</answer>
+    <answer correct="true">התועלת שמתקבלת על כל דולר שהוצא</answer>
+    <explanation lang="he">עלות לבדה לא אומרת הרבה. ערך לדולר משווה את התוצאה, כמו זמן שנחסך או מכירות שנסגרו, להוצאה על ה-AI.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_030" level="1">
+    <prompt lang="he">למה ארגון עשוי להריץ מודל על השרתים שלו במקום API בענן?</prompt>
+    <answer correct="false">כי מעבדי GPU ב-on-prem הם בחינם</answer>
+    <answer correct="false">כי API בענן לא יכול להריץ AI</answer>
+    <answer correct="true">כדי לשמור מידע רגיש בתוך הארגון</answer>
+    <answer correct="false">כדי שהמודל ישכח את כל הנתונים</answer>
+    <explanation lang="he">אירוח עצמי משאיר את הנתונים בשליטת הארגון, וזה חשוב לרגולציה או לסודות. מצד שני, החומרה ועלויותיה באחריות הארגון.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_031" level="2">
+    <prompt lang="he">מה מודד TTFT (time to first token)?</prompt>
+    <answer correct="false">את הזמן לאמן את המודל הראשון</answer>
+    <answer correct="false">את הזמן עד שכל התשובה מסתיימת</answer>
+    <answer correct="true">את ההמתנה עד טוקן הפלט הראשון</answer>
+    <answer correct="false">את הזמן בין שתי קריאות API</answer>
+    <explanation lang="he">TTFT כולל המתנה בתור, רשת ו-prefill של ה-prompt. בצ'אט ובקול מרגישים אותו יותר מכול, כי עד אליו לא מופיע כלום.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_032" level="2">
+    <prompt lang="he">צ'אטבוט שולח מחדש את כל היסטוריית השיחה בכל תור. מה קורה לטוקני הקלט עם הזמן?</prompt>
+    <answer correct="false">הם קבועים אחרי התור הראשון</answer>
+    <answer correct="false">הם יורדים, כי המודל זוכר</answer>
+    <answer correct="false">הם מתאפסים כל עשרה תורות</answer>
+    <answer correct="true">הם גדלים בכל תור</answer>
+    <explanation lang="he">המודל לא זוכר בין קריאות, ולכן ההיסטוריה נשלחת שוב בכל פעם. שיחות ארוכות מתייקרות בכל תור, אלא אם מקצרים או משתמשים ב-cache.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_033" level="2">
+    <prompt lang="he">מה מתאר המדד 'טוקני פלט לשנייה' של endpoint של מודל?</prompt>
+    <answer correct="false">כמה משתמשים מתחברים בכל שנייה</answer>
+    <answer correct="true">כמה מהר נוצר טקסט אחרי שהתחיל</answer>
+    <answer correct="false">כמה מהר ה-prompt עולה לשרת</answer>
+    <answer correct="false">כמה טוקנים נשמרים במטמון ביום</answer>
+    <explanation lang="he">מהירות הפלט, ההופכי של הזמן לכל טוקן פלט, קובעת כמה זמן לוקחת תשובה ארוכה אחרי שהטוקן הראשון הגיע.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_034" level="2">
+    <prompt lang="he">מה ההבדל בין throughput ל-latency?</prompt>
+    <answer correct="true">throughput: סך העבודה; latency: המתנה אחת</answer>
+    <answer correct="false">אלה שני שמות לאותו מדד</answer>
+    <answer correct="false">throughput הוא עלות; latency הוא איכות</answer>
+    <answer correct="false">latency סופר משתמשים; throughput סופר GPU</answer>
+    <explanation lang="he">throughput הוא כמה עבודה המערכת מסיימת בשנייה עבור כל המשתמשים יחד. latency הוא כמה זמן בקשה אחת מחכה לתשובה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_035" level="2">
+    <prompt lang="he">למה שרתי inference מאגדים בקשות רבות יחד (batching) על GPU אחד?</prompt>
+    <answer correct="false">כדי שכל תשובה תהיה מדויקת יותר</answer>
+    <answer correct="false">כדי להסתיר בקשות מהניטור</answer>
+    <answer correct="true">כדי לנצל את ה-GPU ולשרת יותר</answer>
+    <answer correct="false">כדי להוריד את מחיר הקנייה של ה-GPU</answer>
+    <explanation lang="he">צעד פענוח אחד קורא את כל משקלי המודל מהזיכרון. כשבקשות רבות חולקות את אותו צעד, העלות מתחלקת ומספר הטוקנים לשנייה עולה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_036" level="2">
+    <prompt lang="he">כדי לקבל cache hits ב-prompt caching, איפה כדאי לשים הוראות ומסמכים קבועים?</prompt>
+    <answer correct="false">בסוף, אחרי השאלה האחרונה של המשתמשים</answer>
+    <answer correct="true">בהתחלה, לפני החלקים שמשתנים</answer>
+    <answer correct="false">מפוזרים באקראי לאורך ה-prompt</answer>
+    <answer correct="false">בבקשה נפרדת בכל פעם</answer>
+    <explanation lang="he">מטמון prompt מזהה תחילית (prefix) זהה. תוכן קבוע בהתחלה ותוכן משתנה בסוף מאפשרים לכל קריאה לנצל את אותה תחילית.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_037" level="2">
+    <prompt lang="he">מה שומר מטמון תשובות מסוג exact match?</prompt>
+    <answer correct="false">משקלי מודל לטעינה מהירה</answer>
+    <answer correct="false">סיסמאות ומפתחות של המשתמשים</answer>
+    <answer correct="true">תשובות לבקשות זהות שחוזרות</answer>
+    <answer correct="false">רק הודעות שגיאה שה-API החזיר</answer>
+    <explanation lang="he">אם בדיוק אותה בקשה מגיעה שוב, מחזירים את התשובה השמורה בלי לקרוא למודל. זה מתאים לשאלות נפוצות ולשליפות חוזרות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_038" level="2">
+    <prompt lang="he">מה סיכון מרכזי במטמון סמנטי שמשתמש שוב בתשובות לשאלות 'דומות'?</prompt>
+    <answer correct="false">הוא אף פעם לא חוסך כסף</answer>
+    <answer correct="true">שימוש חוזר בתשובה שלא מתאימה</answer>
+    <answer correct="false">הוא מאריך מאוד כל תשובה</answer>
+    <answer correct="false">הוא דורש GPU נפרד לכל משתמש</answer>
+    <explanation lang="he">embeddings עשויים לדרג 'בטלו את ההזמנה' ו'בטלו את הזמנה 123' כקרובות. סף רופף מחזיר תשובה שגויה, ואף תשובה של משתמש אחר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_039" level="2">
+    <prompt lang="he">מהו ניתוב מודלים (model routing) באפליקציית AI?</prompt>
+    <answer correct="false">שליחת תעבורה ברשת מהירה יותר</answer>
+    <answer correct="false">בחירת מרכז נתונים לפי מזג האוויר</answer>
+    <answer correct="true">שליחת כל בקשה למודל שמתאים לה</answer>
+    <answer correct="false">מתן שם מודל נפרד לכל צוות</answer>
+    <explanation lang="he">נתב בוחן כל בקשה, לפי כללים או בעזרת מסווג, ושולח אותה למודל הזול ביותר שיכול לטפל בה היטב.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_040" level="2">
+    <prompt lang="he">במפל מודלים (model cascade), מה קורה קודם?</prompt>
+    <answer correct="false">המודל הגדול ביותר עונה על כל בקשה</answer>
+    <answer correct="true">מודל קטן מנסה, והקשים מוסלמים</answer>
+    <answer correct="false">שני מודלים מצביעים על כל תשובה</answer>
+    <answer correct="false">המשתמשים בוחרים מודל לכל שאלה</answer>
+    <explanation lang="he">מפל מתחיל במודל זול ומסלים רק כשבדיקה נכשלת או כשהביטחון נמוך, כך שרוב התעבורה לא מגיעה למודל היקר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_041" level="2">
+    <prompt lang="he">מהו זיקוק ידע (knowledge distillation)?</prompt>
+    <answer correct="false">הסרת שורות כפולות מנתוני האימון</answer>
+    <answer correct="false">דחיסת קובץ המודל עם zip</answer>
+    <answer correct="false">מיזוג שני מודלים גדולים לאחד</answer>
+    <answer correct="true">אימון מודל קטן לחקות מודל גדול</answer>
+    <explanation lang="he">מודל 'מורה' גדול מפיק תשובות או הסתברויות, ומודל 'תלמיד' קטן לומד להתאים להן. כך נשמרת איכות רבה בעלות נמוכה יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_042" level="2">
+    <prompt lang="he">מה פירוש גיזום (pruning) של רשת נוירונים?</prompt>
+    <answer correct="false">מחיקת נתוני אימון ישנים</answer>
+    <answer correct="true">הסרת משקלים שתורמים מעט</answer>
+    <answer correct="false">חיתוך חלון ההקשר בחצי</answer>
+    <answer correct="false">חסימת משתמשים ששולחים prompts ארוכים</answer>
+    <explanation lang="he">גיזום מסיר משקלים, נוירונים, ראשי attention או שכבות שחשיבותם נמוכה. בדרך כלל מאמנים אחר כך מעט כדי להחזיר איכות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_043" level="2">
+    <prompt lang="he">מה הפשרה הרגילה בקוונטיזציה של מודל ל-4 ביט?</prompt>
+    <answer correct="false">איכות גבוהה יותר אבל הרבה יותר זיכרון</answer>
+    <answer correct="false">שום שינוי באיכות, במהירות או בזיכרון</answer>
+    <answer correct="true">פחות זיכרון, ואולי מעט אובדן איכות</answer>
+    <answer correct="false">אימון מהיר יותר אבל הסקה איטית יותר</answer>
+    <explanation lang="he">פחות ביטים מקטינים את המודל ומאיצים פענוח שמוגבל ברוחב פס הזיכרון. הדיוק עלול לרדת, במיוחד ב-4 ביט, ולכן מודדים אותו.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_044" level="2">
+    <prompt lang="he">מהו ה-KV cache בהסקה של מודל שפה?</prompt>
+    <answer correct="false">מטמון של סיסמאות ומפתחות של משתמשים</answer>
+    <answer correct="false">מסד נתונים של חשבוניות ענן ישנות</answer>
+    <answer correct="false">עותקים של משקלי המודל בדיסק</answer>
+    <answer correct="true">נתוני attention שמורים של טוקנים קודמים</answer>
+    <explanation lang="he">כל טוקן חדש מתייחס לכל הטוקנים שלפניו. שמירת ה-keys וה-values שלהם בזיכרון ה-GPU חוסכת לחשב אותם מחדש בכל צעד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_045" level="2">
+    <prompt lang="he">מה בעיקר מגביל את גודל המודל ש-GPU אחד יכול להגיש?</prompt>
+    <answer correct="false">מהירות המאווררים של ה-GPU</answer>
+    <answer correct="false">גודל הדיסק הקשיח של השרת</answer>
+    <answer correct="true">נפח הזיכרון (VRAM) של ה-GPU</answer>
+    <answer correct="false">מהירות האינטרנט במשרד</answer>
+    <explanation lang="he">המשקלים וה-KV cache צריכים להיכנס לזיכרון ה-GPU. מודל שלא נכנס צריך קוונטיזציה, פיצול בין כמה GPU או החלפה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_046" level="2">
+    <prompt lang="he">איזה זוג הם מנועי קוד פתוח להגשת (serving) מודלי שפה?</prompt>
+    <answer correct="false">Kafka ו-RabbitMQ</answer>
+    <answer correct="false">Terraform ו-Helm</answer>
+    <answer correct="false">PyTest ו-JUnit</answer>
+    <answer correct="true">vLLM ו-SGLang</answer>
+    <explanation lang="he">vLLM ו-SGLang מריצים מודלים פתוחים ביעילות על GPU, עם batching ושימוש חוזר ב-KV cache, מאחורי API תואם OpenAI.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_047" level="2">
+    <prompt lang="he">API של AI מחזיר HTTP 429. מה זה אומר בדרך כלל?</prompt>
+    <answer correct="false">שם המודל לא נמצא</answer>
+    <answer correct="true">יותר מדי בקשות, צריך להאט</answer>
+    <answer correct="false">גוף הבקשה פגום</answer>
+    <answer correct="false">הדיסק של השרת מלא</answer>
+    <explanation lang="he">429 פירושו חריגה מ-rate limit. ממשקים רבים מוסיפים כותרת retry-after שאומרת כמה זמן לחכות לפני ששולחים שוב.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_048" level="2">
+    <prompt lang="he">מה הדרך הנכונה לנסות שוב אחרי שגיאות rate limit?</prompt>
+    <answer correct="false">לנסות שוב מיד בלולאה צפופה</answer>
+    <answer correct="false">לפתוח עוד חשבונות כדי לעקוף את המגבלה</answer>
+    <answer correct="true">להמתין יותר בכל פעם, עם jitter</answer>
+    <answer correct="false">לא לנסות שוב ולהכשיל מיד</answer>
+    <explanation lang="he">המתנה שגדלה אחרי כל כישלון, עם השהיה אקראית (jitter), מפזרת את הניסיונות. לולאה צפופה מחמירה את העומס ומבזבזת מכסה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_049" level="2">
+    <prompt lang="he">ב-FinOps, מהו showback?</prompt>
+    <answer correct="true">הצגת העלויות לצוותים בלי לחייב אותם</answer>
+    <answer correct="false">חיוב התקציב של כל צוות לפי השימוש</answer>
+    <answer correct="false">החזר כספי ללקוחות על תשובות AI גרועות</answer>
+    <answer correct="false">הצגת שלבי החשיבה של המודל למשתמשים</answer>
+    <explanation lang="he">showback מציג לכל צוות את ההוצאות שלו כדי שיוכל לנהל אותן, והחשבון נשאר מרכזי. chargeback הולך צעד נוסף ומעביר את העלות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_050" level="2">
+    <prompt lang="he">ב-FinOps, מהו chargeback?</prompt>
+    <answer correct="true">חיוב התקציב של כל צוות לפי השימוש שלו</answer>
+    <answer correct="false">הצגת עלויות לצוותים בלי חיוב</answer>
+    <answer correct="false">קבלת החזר כספי מספק הענן</answer>
+    <answer correct="false">העברת עלויות של השנה לשנה הבאה</answer>
+    <explanation lang="he">ב-chargeback התקציב של כל צוות משלם בפועל על מה שהשתמש בו. זה דורש נתוני הקצאה אמינים, אחרת הצוותים יחלקו על המספרים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_051" level="2">
+    <prompt lang="he">מה הפשרה העיקרית בהתחייבות לשנה על כוח מחשוב לעומת on-demand?</prompt>
+    <answer correct="false">מחיר גבוה יותר, אבל עם תמיכה חינם</answer>
+    <answer correct="true">מחיר נמוך יותר, אבל משלמים גם בלי שימוש</answer>
+    <answer correct="false">בלי הנחה, ובלי שום התחייבות מכל סוג</answer>
+    <answer correct="false">GPU בחינם, אבל רק בלילה</answer>
+    <explanation lang="he">התחייבויות כמו קיבולת שמורה או savings plans מורידות את המחיר, אבל הסכום שהתחייבו אליו משולם גם אם לא משתמשים בו.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_052" level="2">
+    <prompt lang="he">למה מעבדי GPU מסוג spot (preemptible) זולים יותר מ-on-demand?</prompt>
+    <answer correct="false">אלה GPU ישנים עם הרבה פחות זיכרון</answer>
+    <answer correct="false">הם זמינים רק בסופי שבוע</answer>
+    <answer correct="false">הם לא יכולים להריץ מודלי AI גדולים</answer>
+    <answer correct="true">הענן יכול לקחת אותם בחזרה בהתראה קצרה</answer>
+    <explanation lang="he">spot היא קיבולת עודפת שנמכרת בהנחה. AWS מתריעה שתי דקות לפני שהיא לוקחת אותה, ו-Google Cloud עד 30 שניות כברירת מחדל.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_053" level="2">
+    <prompt lang="he">אילו נתונים בכל בקשה הכי שימושיים לניטור עלויות AI?</prompt>
+    <answer correct="true">מודל, מספרי טוקנים, פיצ'ר וצוות</answer>
+    <answer correct="false">גודל המסך וערכת הצבעים של המשתמשים</answer>
+    <answer correct="false">רק הסכום בחשבונית החודשית</answer>
+    <answer correct="false">תאריך השחרור של המודל</answer>
+    <explanation lang="he">רישום המודל, טוקני הקלט, הפלט והמטמון, עם תגיות של פיצ'ר וצוות, מאפשר לחשב עלות לכל בקשה ולמצוא מה מניע אותה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_054" level="2">
+    <prompt lang="he">איזה מנגנון הגנה פשוט עוצר סוכן שיצא משליטה מלשרוף טוקנים?</prompt>
+    <answer correct="false">העלאת ה-temperature של המודל</answer>
+    <answer correct="false">מתן הרבה יותר כלים לסוכן</answer>
+    <answer correct="false">כיבוי כל ה-logging</answer>
+    <answer correct="true">תקרת צעדים ותקציב טוקנים למשימה</answer>
+    <explanation lang="he">תקרות קשיחות על צעדים, טוקנים או הוצאה לכל משימה עוצרות לולאות שלא מתכנסות. הסוכן נעצר או מעביר את המשימה לאדם.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_055" level="2">
+    <prompt lang="he">מודל תומך בהקשר של מיליון טוקנים. האם כדאי למלא אותו בכל בקשה?</prompt>
+    <answer correct="true">לא: זה יקר יותר ועלול לפגוע במיקוד</answer>
+    <answer correct="false">כן, משלמים על ההקשר הלא מנוצל בכל מקרה</answer>
+    <answer correct="false">כן, המודל צריך הקשר מלא כדי לעבוד</answer>
+    <answer correct="false">כן, קלט ארוך יותר תמיד זול יותר</answer>
+    <explanation lang="he">משלמים על הטוקנים שנשלחו, לא על גודל החלון. טקסט מיותר מעלה עלות ו-latency, ומודלים משתמשים בהקשר ארוך פחות טוב.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_056" level="2">
+    <prompt lang="he">למה שליפה (RAG) עולה לרוב פחות מהדבקת כל מאגר הידע בכל prompt?</prompt>
+    <answer correct="false">על טוקנים שנשלפו אף פעם לא משלמים</answer>
+    <answer correct="false">היא משתמשת במודל חינמי לתשובות</answer>
+    <answer correct="true">היא שולחת רק את הקטעים הרלוונטיים</answer>
+    <answer correct="false">היא שומרת את כל התשובות בטלפונים</answer>
+    <explanation lang="he">RAG מחפש במאגר ומוסיף ל-prompt רק את הקטעים המתאימים ביותר, כך שכל קריאה נושאת מאות טוקנים ולא מיליונים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_057" level="2">
+    <prompt lang="he">מודל reasoning 'חושב' לפני שהוא עונה. איך בדרך כלל מחויבים טוקני החשיבה?</prompt>
+    <answer correct="false">הם תמיד בחינם</answer>
+    <answer correct="false">כטוקני קלט, בהנחה גדולה</answer>
+    <answer correct="true">כטוקני פלט, גם כשהם מוסתרים</answer>
+    <answer correct="false">רק אם המשתמשים פותחים אותם</answer>
+    <explanation lang="he">ספקים כמו Anthropic ו-OpenAI מחייבים טוקני reasoning כטוקני פלט, גם כשהחשיבה המלאה לא מוחזרת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_058" level="2">
+    <prompt lang="he">מה יתרון מרכזי בהרצת מודל קטן בטלפון של המשתמשים?</prompt>
+    <answer correct="false">כל גודל מודל נכנס לטלפון</answer>
+    <answer correct="true">אין המתנה לרשת, והמידע נשאר מקומי</answer>
+    <answer correct="false">שימוש חינם במעבדי GPU בענן בשעות הלילה</answer>
+    <answer correct="false">חיי הסוללה מתארכים בכל מקרה</answer>
+    <explanation lang="he">הסקה במכשיר חוסכת latency של רשת, עובדת גם בלי חיבור ומשאירה מידע אישי במכשיר. העלות עוברת לחומרה של המשתמשים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_059" level="2">
+    <prompt lang="he">מה מגבלה מרכזית של AI על המכשיר (edge)?</prompt>
+    <answer correct="false">הוא לא עובד בלי אינטרנט</answer>
+    <answer correct="true">זיכרון וסוללה מוגבלים, ומודל קטן</answer>
+    <answer correct="false">הוא תמיד שולח נתונים לענן</answer>
+    <answer correct="false">הוא חייב מרכז נתונים באותה עיר ממש</answer>
+    <explanation lang="he">בטלפונים ובלוחות משובצים יש מעט זיכרון ומגבלות של סוללה וחום, ולכן נכנסים רק מודלים קטנים או כאלה שעברו קוונטיזציה חזקה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_060" level="2">
+    <prompt lang="he">פיצ'ר AI עולה 0.05 דולר לשימוש ורץ 2 מיליון פעמים בחודש. מה העלות החודשית?</prompt>
+    <answer correct="true">100,000 דולר</answer>
+    <answer correct="false">10,000 דולר</answer>
+    <answer correct="false">1,000,000 דולר</answer>
+    <answer correct="false">40,000 דולר</answer>
+    <explanation lang="he">0.05 כפול 2,000,000 שווה 100,000 דולר. עלות ליחידה כפול כמות היא הבסיס של כל תקציב ותחזית ל-AI.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_061" level="2">
+    <prompt lang="he">קריאה משתמשת ב-1,000 טוקני קלט ב-3 דולר למיליון וב-200 טוקני פלט ב-15 דולר למיליון. מה העלות?</prompt>
+    <answer correct="true">0.006 דולר</answer>
+    <answer correct="false">0.018 דולר</answer>
+    <answer correct="false">0.0036 דולר</answer>
+    <answer correct="false">0.06 דולר</answer>
+    <explanation lang="he">קלט: 1,000 כפול 3 דולר למיליון = 0.003. פלט: 200 כפול 15 דולר למיליון = 0.003. בסך הכול 0.006, וחצי מזה מ-200 טוקני פלט.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_062" level="2">
+    <prompt lang="he">לפי כלל האצבע של OpenAI לאנגלית, כמה מילים יש בערך ב-1,000 טוקנים?</prompt>
+    <answer correct="false">כ-100 מילים</answer>
+    <answer correct="true">כ-750 מילים</answer>
+    <answer correct="false">כ-4,000 מילים</answer>
+    <answer correct="false">בדיוק 1,000 מילים</answer>
+    <explanation lang="he">לפי המדריך של OpenAI, טוקן הוא בערך 4 תווים באנגלית, ולכן 100 טוקנים הם כ-75 מילים. בשפות אחרות היחס שונה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_063" level="2">
+    <prompt lang="he">שני מודלים גובים אותו מחיר למיליון טוקנים. האם אותו prompt יכול לעלות אחרת בכל אחד?</prompt>
+    <answer correct="true">כן, ה-tokenizers שלהם סופרים אחרת</answer>
+    <answer correct="false">לא, טוקן הוא יחידת טקסט קבועה ואחידה</answer>
+    <answer correct="false">רק אם אחד המודלים הוא קוד פתוח</answer>
+    <answer correct="false">לא, בסוף שניהם מחייבים לפי מילה</answer>
+    <explanation lang="he">לכל משפחת מודלים יש tokenizer משלה, ולכן אותו טקסט יכול להפוך למספר שונה של טוקנים. סופרים מול כל מודל לפני השוואה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_064" level="2">
+    <prompt lang="he">במה שונה בדרך כלל צורת העלות של אימון לעומת הסקה?</prompt>
+    <answer correct="false">אימון גדל עם המשתמשים; הסקה קבועה</answer>
+    <answer correct="false">על שניהם משלמים פעם אחת לכל גרסה</answer>
+    <answer correct="false">הסקה בחינם אחרי שהמודל אומן</answer>
+    <answer correct="true">אימון מראש; הסקה גדלה עם השימוש</answer>
+    <explanation lang="he">אימון הוא עלות גדולה חד-פעמית לכל גרסת מודל. על הסקה משלמים בכל בקשה, ולכן היא גדלה עם האימוץ.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_065" level="2">
+    <prompt lang="he">מהם שלושת השלבים של FinOps Framework של FinOps Foundation?</prompt>
+    <answer correct="false">Plan, Build, Ship</answer>
+    <answer correct="false">Collect, Allocate, Charge back</answer>
+    <answer correct="true">Inform, Optimize, Operate</answer>
+    <answer correct="false">Train, Deploy, Retire</answer>
+    <explanation lang="he">Inform בונה שקיפות והקצאת עלויות, Optimize מוצא חיסכון במחירים ובשימוש, ו-Operate הופך אותם לעבודה שוטפת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_066" level="2">
+    <prompt lang="he">איך כדאי לצוות לבחור גודל מודל לפיצ'ר חדש?</prompt>
+    <answer correct="false">תמיד המודל הגדול ביותר בשוק</answer>
+    <answer correct="false">המודל עם הכי הרבה פרמטרים</answer>
+    <answer correct="false">המודל שיצא אחרון</answer>
+    <answer correct="true">הזול ביותר שעובר את ה-evals</answer>
+    <explanation lang="he">בונים סט eval למשימה, בודקים כמה מודלים ובוחרים את הזול ביותר שעומד ברף האיכות וה-latency.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_067" level="2">
+    <prompt lang="he">איזה שינוי מוריד הכי ישירות את עלות טוקני הקלט בכל קריאה?</prompt>
+    <answer correct="true">קיצור system prompt ארוך וקבוע</answer>
+    <answer correct="false">הגדלת max_tokens בכל בקשה ובקשה</answer>
+    <answer correct="false">מעבר למודל גדול יותר</answer>
+    <answer correct="false">הוספת עוד דוגמאות few-shot</answer>
+    <explanation lang="he">ה-system prompt נשלח בכל קריאה. מחיקת כללים ודוגמאות מיותרים חוסכת טוקנים בכל התעבורה, ו-caching שלו חוסך עוד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_068" level="2">
+    <prompt lang="he">כלי סיכום כותב 800 מילים כשמספיקות 150. מה התיקון הישיר ביותר?</prompt>
+    <answer correct="false">להעלות את ה-temperature</answer>
+    <answer correct="false">לשלוח את הטקסט פעמיים</answer>
+    <answer correct="true">לבקש ב-prompt מגבלת אורך</answer>
+    <answer correct="false">לעבור למודל עם חלון הקשר גדול יותר</answer>
+    <explanation lang="he">טוקני פלט הם החלק היקר והאיטי ביותר. מבקשים את האורך הדרוש, ומשאירים את max_tokens כגבול קשיח לגיבוי.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_069" level="2">
+    <prompt lang="he">מה פירוש self-hosting של מודל open-weights?</prompt>
+    <answer correct="false">קריאה ל-API מתארח של ספק</answer>
+    <answer correct="false">אימון מודל חדש מאפס</answer>
+    <answer correct="false">שיתוף מפתח API אחד עם חברים</answer>
+    <answer correct="true">הרצתו על GPU שבשליטת הארגון</answer>
+    <explanation lang="he">עם משקלים פתוחים אפשר להריץ את המודל על GPU של הארגון או בשכירות. שולטים בנתונים ובתצורה, אבל משלמים גם על זמן סרק.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_070" level="2">
+    <prompt lang="he">שאלות כלליות נשלחות ל-API בענן, ותיקים רפואיים למודל פנימי. מה זה?</prompt>
+    <answer correct="true">ניתוב לפי רגישות הנתונים</answer>
+    <answer correct="false">איזון עומסים לפי שעה ביום</answer>
+    <answer correct="false">מפל מודלים מקטן לגדול</answer>
+    <answer correct="false">שמירת תשובות במטמון לכל משתמש</answer>
+    <explanation lang="he">מערכות היברידיות מנתבות לרוב לפי סוג המידע: מידע רגיש נשאר בתשתית שבשליטת הארגון, והשאר רץ בענן הזול יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_071" level="2">
+    <prompt lang="he">למה ניצולת ה-GPU חשובה כל כך לעלות של הסקה באירוח עצמי?</prompt>
+    <answer correct="false">GPU עמוס מקבל הנחה במחיר</answer>
+    <answer correct="true">GPU שעומד בטל עולה כסף בכל שעה</answer>
+    <answer correct="false">הניצולת משנה ישירות את דיוק המודל</answer>
+    <answer correct="false">על GPU בטל משלמים כפול</answer>
+    <explanation lang="he">GPU בבעלות או בשמירה עולה אותו דבר בעבודה ובבטלה, ולכן העלות לטוקן יורדת ככל שהניצולת עולה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_072" level="2">
+    <prompt lang="he">ממשקי ה-batch של Anthropic ו-OpenAI עולים בערך איזה חלק מהמחיר הרגיל?</prompt>
+    <answer correct="true">בערך חצי</answer>
+    <answer correct="false">בערך 90%</answer>
+    <answer correct="false">בערך עשירית</answer>
+    <answer correct="false">בערך פי שניים</answer>
+    <explanation lang="he">שניהם נותנים כ-50% הנחה למשימות batch אסינכרוניות שמסתיימות תוך 24 שעות (לפי Anthropic, רובן מסתיימות תוך שעה).</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_073" level="2">
+    <prompt lang="he">איך תמונות ב-prompt משפיעות על העלות של קריאה למודל מולטימודלי?</prompt>
+    <answer correct="false">שליחת תמונות תמיד בחינם</answer>
+    <answer correct="true">הן הופכות לטוקנים ומחויבות</answer>
+    <answer correct="false">משלמים רק אם המודל מתאר אותן</answer>
+    <answer correct="false">מחויבות רק תמונות צבעוניות</answer>
+    <explanation lang="he">תמונות הופכות לטוקני קלט, ותמונות גדולות צורכות יותר מהם. הקטנת התמונה למה שהמשימה צריכה חוסכת כסף.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_074" level="2">
+    <prompt lang="he">למה כדאי להגדיר מגבלות הוצאה לכל workspace או פרויקט במסוף של ספק AI?</prompt>
+    <answer correct="false">כדי להעלות את ה-rate limits של הארגון</answer>
+    <answer correct="false">כדי לקבל הנחות על נפח</answer>
+    <answer correct="false">כדי שהמודלים יענו מהר יותר</answer>
+    <answer correct="true">כדי שצוות אחד לא ירוקן הכול</answer>
+    <explanation lang="he">מגבלה לכל workspace או פרויקט מגבילה סקריפט או סוכן שיצא משליטה לתקציב שלו, במקום לעצור את כל הצוותים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_075" level="2">
+    <prompt lang="he">ב-prompt caching, מהו cache hit?</prompt>
+    <answer correct="false">המטמון מתמלא ומפסיק לעבוד</answer>
+    <answer correct="false">בקשה שמשנה את ה-system prompt</answer>
+    <answer correct="true">שימוש חוזר בתחילית שכבר שמורה</answer>
+    <answer correct="false">הבקשה הראשונה שכותבת למטמון</answer>
+    <explanation lang="he">ב-hit לא מעבדים שוב את התחילית השמורה, ולכן הטוקנים האלה עולים הרבה פחות והתשובה מתחילה מוקדם יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_076" level="3">
+    <prompt lang="he">למה פלט ארוך מוסיף יותר זמן תגובה מקלט ארוך באותו אורך?</prompt>
+    <answer correct="true">הפלט נוצר טוקן אחרי טוקן</answer>
+    <answer correct="false">המודל מדלג על טוקני הקלט</answer>
+    <answer correct="false">טוקני פלט עוברים ברשת איטית יותר</answer>
+    <answer correct="false">קלט ארוך תמיד נשמר במטמון בחינם</answer>
+    <explanation lang="he">ה-prefill מעבד את כל ה-prompt במקביל, ואילו הפענוח מייצר טוקנים בזה אחר זה, ולכן כל טוקן פלט מוסיף זמן.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_077" level="3">
+    <prompt lang="he">בהסקה של מודל שפה, מהו שלב ה-prefill?</prompt>
+    <answer correct="false">טעינת המודל מהדיסק</answer>
+    <answer correct="false">מילוי זיכרון ה-GPU בנתוני דוגמה</answer>
+    <answer correct="false">כתיבת התשובה הסופית ל-logs</answer>
+    <answer correct="true">עיבוד ה-prompt לפני הפענוח</answer>
+    <explanation lang="he">ב-prefill כל ה-prompt עובר במודל בבת אחת ונבנה ה-KV cache שלו. אחר כך הפענוח מייצר את טוקני הפלט אחד אחד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_078" level="3">
+    <prompt lang="he">צ'אטבוט שולח מדריך קבוע של 20,000 טוקנים עם כל שאלה. מה מוריד הכי ישירות את ה-TTFT?</prompt>
+    <answer correct="true">caching של המדריך הקבוע</answer>
+    <answer correct="false">הגדלת max_tokens</answer>
+    <answer correct="false">streaming איטי יותר של התשובה</answer>
+    <answer correct="false">הוספת עוד דוגמאות פלט</answer>
+    <explanation lang="he">TTFT כולל prefill של כל ה-prompt. cache hit חוסך עיבוד מחדש של התחילית השמורה, ולכן הטוקן הראשון מגיע מהר יותר ובזול.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_079" level="3">
+    <prompt lang="he">מה משפר continuous batching (in-flight) לעומת static batching?</prompt>
+    <answer correct="true">בקשות חדשות נכנסות כשאחרות מסתיימות</answer>
+    <answer correct="false">כל בקשה מקבלת GPU משלה</answer>
+    <answer correct="false">בקשות מחכות עד שנאסף batch מלא לגמרי</answer>
+    <answer correct="false">ה-batches רצים בענן בלילה</answer>
+    <explanation lang="he">התזמון נעשה בכל צעד פענוח, ולכן בקשות שהסתיימו יוצאות וחדשות נכנסות מיד. ה-GPU נשאר עסוק ותשובות קצרות לא מחכות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_080" level="3">
+    <prompt lang="he">הגדלת ה-batch size בשרת inference עושה בדרך כלל מה?</prompt>
+    <answer correct="false">מורידה גם throughput וגם latency</answer>
+    <answer correct="false">לא משנה את ה-throughput</answer>
+    <answer correct="true">throughput עולה, כל בקשה מאטה</answer>
+    <answer correct="false">הופכת כל תשובה למדויקת יותר</answer>
+    <explanation lang="he">batch גדול מנצל את ה-GPU טוב יותר, ולכן סך הטוקנים לשנייה עולה. אבל כל צעד ארוך יותר, וכל בקשה מרגישה יותר latency.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_081" level="3">
+    <prompt lang="he">איזו בעיה פותר PagedAttention של vLLM?</prompt>
+    <answer correct="false">טעינה איטית של דפי אינטרנט</answer>
+    <answer correct="false">יותר מדי מילים ב-tokenizer</answer>
+    <answer correct="false">חוסר בדרייברים ל-GPU ברוב שרתי Linux</answer>
+    <answer correct="true">זיכרון KV cache מבוזבז ומקוטע</answer>
+    <explanation lang="he">PagedAttention שומר את ה-KV cache בבלוקים קטנים וקבועים, כמו דפי זיכרון, ומפחית קיטוע כך שיותר בקשות נכנסות ל-batch.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_082" level="3">
+    <prompt lang="he">מה ממחזר automatic prefix caching בשרת כמו vLLM?</prompt>
+    <answer correct="false">תשובות סופיות ל-prompts זהים</answer>
+    <answer correct="false">משקלי מודל בין מעבדי GPU</answer>
+    <answer correct="true">בלוקי KV cache של תחיליות משותפות</answer>
+    <answer correct="false">אוצר המילים של ה-tokenizer</answer>
+    <explanation lang="he">אם בקשה חדשה מתחילה באותם טוקנים כמו בקשה קודמת, השרת משתמש שוב בבלוקי ה-KV השמורים ומדלג על החלק הזה של ה-prefill.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_083" level="3">
+    <prompt lang="he">בערך כמה זיכרון צריכים המשקלים של מודל עם 7 מיליארד פרמטרים ב-FP16?</prompt>
+    <answer correct="true">כ-14 GB</answer>
+    <answer correct="false">כ-7 GB</answer>
+    <answer correct="false">כ-28 GB</answer>
+    <answer correct="false">כ-3.5 GB</answer>
+    <explanation lang="he">FP16 משתמש ב-2 בייטים לפרמטר: 7 מיליארד כפול 2 בייטים הם כ-14 GB, עוד לפני ה-KV cache והתקורה של סביבת הריצה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_084" level="3">
+    <prompt lang="he">מודל 70B צריך כ-140 GB למשקלים ב-FP16. בערך כמה הוא יצטרך ב-4 ביט?</prompt>
+    <answer correct="false">כ-70 GB</answer>
+    <answer correct="false">כ-140 GB</answer>
+    <answer correct="false">כ-17 GB</answer>
+    <answer correct="true">כ-35 GB</answer>
+    <explanation lang="he">4 ביט הם רבע מ-16 ביט, ולכן כ-35 GB, ועוד מעט תקורה לערכי קנה המידה. ה-KV cache עדיין צריך זיכרון נוסף.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_085" level="3">
+    <prompt lang="he">איך speculative decoding מאיץ יצירת טקסט?</prompt>
+    <answer correct="false">מדלג על כל טוקן פלט שני</answer>
+    <answer correct="true">מודל קטן מציע, והגדול מאמת</answer>
+    <answer correct="false">מנחש את השאלה הבאה של המשתמשים</answer>
+    <answer correct="false">מוריד דיוק מספרי בזמן הפענוח</answer>
+    <explanation lang="he">מודל טיוטה זול מציע כמה טוקנים, והמודל הגדול בודק את כולם במעבר מקבילי אחד ושומר את אלה שהוא מסכים איתם.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_086" level="3">
+    <prompt lang="he">מתי זיקוק של מודל גדול למודל קטן משתלם ביותר?</prompt>
+    <answer correct="false">למשימה שרצה חמש פעמים בשנה</answer>
+    <answer correct="false">למשימות שמשתנות כל שבוע</answer>
+    <answer correct="true">למשימה צרה בנפח גבוה</answer>
+    <answer correct="false">כשאין שום נתוני eval</answer>
+    <explanation lang="he">לזיקוק יש עלות מראש של נתונים, אימון ו-evals. הוא מחזיר את עצמו כשמשימה יציבה וצרה רצה מיליוני פעמים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_087" level="3">
+    <prompt lang="he">אחרי קוונטיזציה של מודל, מה כדאי לצוות לעשות לפני שמשחררים אותו?</prompt>
+    <answer correct="false">כלום, קוונטיזציה תמיד בלי אובדן</answer>
+    <answer correct="false">לאמן את כל המודל מחדש מאפס</answer>
+    <answer correct="false">להכפיל את ה-batch size כפיצוי</answer>
+    <answer correct="true">להריץ שוב את ה-evals ולבדוק איכות</answer>
+    <explanation lang="he">אובדן האיכות תלוי בשיטה, במספר הביטים ובמשימה. הרצת אותם evals לפני ואחרי מראה אם החיסכון בטוח.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_088" level="3">
+    <prompt lang="he">ב-prompt caching של Anthropic, מה מחיר קריאה מהמטמון לעומת קלט רגיל?</prompt>
+    <answer correct="false">פי שניים ממחיר הקלט הבסיסי</answer>
+    <answer correct="true">כ-10% ממחיר הקלט הבסיסי</answer>
+    <answer correct="false">אותו מחיר כמו קלט רגיל</answer>
+    <answer correct="false">בחינם לגמרי</answer>
+    <explanation lang="he">Anthropic מחייבת קריאה מהמטמון ב-0.1 ממחיר הקלט הבסיסי, וכתיבה למטמון ברירת המחדל של 5 דקות עולה פי 1.25.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_089" level="3">
+    <prompt lang="he">למה חותמת זמן בראש ה-system prompt יכולה להרוס את ה-prompt caching?</prompt>
+    <answer correct="true">היא משנה את התחילית, וכל קריאה מחטיאה</answer>
+    <answer correct="false">על חותמות זמן משלמים פי 10</answer>
+    <answer correct="false">מודלים דוחים תאריכים ב-system prompt</answer>
+    <answer correct="false">היא גורמת למטמון להחזיק שבוע שלם</answer>
+    <explanation lang="he">מטמון מזהה תחילית זהה בדיוק. כל מה שמשתנה בין בקשות צריך לבוא אחרי החלק השמור, אחרת אף בקשה לא תפגע במטמון.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_090" level="3">
+    <prompt lang="he">המטמון של Anthropic חי כברירת מחדל 5 דקות. מה קורה כשמשתמשים שוב בתחילית השמורה?</prompt>
+    <answer correct="false">הרשומה נמחקת אחרי השימוש</answer>
+    <answer correct="false">כל קריאה מכפילה את מחיר המטמון</answer>
+    <answer correct="true">משך החיים מתחדש בלי עלות</answer>
+    <answer correct="false">היא עוברת לשכבת המטמון של שעה</answer>
+    <explanation lang="he">כל hit מאפס את שעון 5 הדקות בחינם, כך שתעבורה קבועה שומרת את התחילית חמה. יש גם TTL של שעה, בעלות כתיבה גבוהה יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_091" level="3">
+    <prompt lang="he">נתב שולח שאלות 'קלות' למודל קטן. מה הסיכון המרכזי שצריך לעקוב אחריו?</prompt>
+    <answer correct="false">המודל הקטן יקר יותר לטוקן</answer>
+    <answer correct="false">הנתב מכפיל כל latency</answer>
+    <answer correct="false">שאלות קלות צורכות יותר טוקנים</answer>
+    <answer correct="true">שאלות קשות שנותבו בטעות ופגעו באיכות</answer>
+    <explanation lang="he">החיסכון אמיתי רק אם האיכות נשמרת. עוקבים אחרי האיכות בתעבורה המנותבת ודוגמים תשובות של המודל הקטן כדי לתפוס טעויות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_092" level="3">
+    <prompt lang="he">במפל מודלים, מה צריך להחליט אם להסלים למודל הגדול?</prompt>
+    <answer correct="false">השעה ביום באזור של המשתמשים</answer>
+    <answer correct="true">בדיקה: validator, ציון ביטחון או כללים</answer>
+    <answer correct="false">הגרלה אקראית לחלוקה הוגנת</answer>
+    <answer correct="false">האורך של שם המשתמש</answer>
+    <explanation lang="he">מסלימים כשבדיקת schema, בדיקה אוטומטית, מודל מאמת או ציון ביטחון מראים שהתשובה הזולה לא מספיק טובה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_093" level="3">
+    <prompt lang="he">ה-rate limits של Anthropic נמדדים ב-RPM, ITPM ו-OTPM. מה סופר ITPM?</prompt>
+    <answer correct="true">טוקני קלט לדקה</answer>
+    <answer correct="false">משימות הסקה לחודש</answer>
+    <answer correct="false">טוקני תמונה להודעה</answer>
+    <answer correct="false">זמן סרק לדקה</answer>
+    <explanation lang="he">המגבלות חלות על בקשות, טוקני קלט וטוקני פלט לדקה, לכל סוג מודל. חריגה מכל אחת מהן מחזירה שגיאת 429.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_094" level="3">
+    <prompt lang="he">שירות מקבל 20 בקשות בשנייה, וכל בקשה נמשכת 3 שניות. כמה בקשות פתוחות בערך בו-זמנית?</prompt>
+    <answer correct="false">כ-7</answer>
+    <answer correct="false">כ-23</answer>
+    <answer correct="true">כ-60</answer>
+    <answer correct="false">כ-17</answer>
+    <explanation lang="he">חוק ליטל: מקביליות = קצב הגעה כפול זמן במערכת = 20 כפול 3 = 60. הקיבולת ומגבלות המקביליות צריכות לכסות זאת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_095" level="3">
+    <prompt lang="he">בשיא יש 300 בקשות בדקה, וכל אחת צורכת כ-3,000 טוקנים. איזה קצב טוקנים המגבלות צריכות לאפשר?</prompt>
+    <answer correct="false">כ-3,000 טוקנים לדקה</answer>
+    <answer correct="false">כ-300,000 טוקנים לדקה</answer>
+    <answer correct="false">כ-9 מיליון טוקנים לדקה</answer>
+    <answer correct="true">כ-900,000 טוקנים לדקה</answer>
+    <explanation lang="he">300 כפול 3,000 הם 900,000 טוקנים לדקה בשיא, מחולקים לקלט ולפלט, שספקים מגבילים לעתים קרובות בנפרד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_096" level="3">
+    <prompt lang="he">למה מתכננים קיבולת ו-rate limits ל-AI לפי עומס השיא ולא לפי הממוצע היומי?</prompt>
+    <answer correct="false">אי אפשר למדוד ממוצע</answer>
+    <answer correct="true">צריך לספוג פרצי עומס בלי שגיאות</answer>
+    <answer correct="false">ספקים מחייבים רק על השיאים</answer>
+    <answer correct="false">באפליקציות AI אין שיאים</answer>
+    <explanation lang="he">תעבורה מתרכזת בשעות מסוימות. תכנון לפי הממוצע גורם לשגיאות 429 או לתורים ארוכים בדיוק בשעות העמוסות והבולטות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_097" level="3">
+    <prompt lang="he">אותו מודל פתוח רץ בענן וב-on-prem, אבל התשובות שונות. מה סיבה סבירה?</prompt>
+    <answer correct="false">המודל לומד מכל אתר</answer>
+    <answer correct="false">מעבדי GPU בענן מדברים שפה אחרת</answer>
+    <answer correct="true">קוונטיזציה או הגדרות שונות</answer>
+    <answer correct="false">טוקנים פגים מהר יותר ב-on-prem</answer>
+    <explanation lang="he">דיוק מספרי, קוונטיזציה, הגדרות דגימה, תבניות צ'אט וגרסת המנוע משנים את הפלט. מקבעים אותם ומשווים בעזרת evals.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_098" level="3">
+    <prompt lang="he">נתוני לקוחות מהאיחוד האירופי חייבים להישאר בו. מה חובה לבדוק ב-API של AI לפני שימוש?</prompt>
+    <answer correct="true">היכן הבקשות מעובדות ונשמרות</answer>
+    <answer correct="false">רק את המחיר למיליון טוקנים</answer>
+    <answer correct="false">את תאריך השחרור של המודל</answer>
+    <answer correct="false">בכמה שפות הוא תומך</answer>
+    <explanation lang="he">residency חל על עיבוד, logs, מטמונים וגיבויים, לא רק על מסד הנתונים הראשי. ספקים רבים מציעים לשם כך endpoints אזוריים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_099" level="3">
+    <prompt lang="he">איזו עלות נשכחת לעתים קרובות בהשוואה בין GPU ב-on-prem ל-GPU בענן?</prompt>
+    <answer correct="false">מחיר הקנייה של מעבדי ה-GPU</answer>
+    <answer correct="false">דמי הרישיון של המודל</answer>
+    <answer correct="false">המחיר של שעת GPU בענן</answer>
+    <answer correct="true">חשמל, קירור וצוות תפעול</answer>
+    <explanation lang="he">עלות הבעלות הכוללת מוסיפה לחומרה חשמל, קירור, מקום, רשת, חלקי חילוף ואת האנשים שמפעילים את האשכול.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_100" level="3">
+    <prompt lang="he">מתי קניית GPU משתלמת בדרך כלל יותר משכירת GPU בענן?</prompt>
+    <answer correct="false">שימוש קופצני לכמה שבועות</answer>
+    <answer correct="true">שימוש קבוע וגבוה לאורך כמה שנים</answer>
+    <answer correct="false">ביקוש לא ידוע מיד אחרי ההשקה</answer>
+    <answer correct="false">ניסוי מחקר חד-פעמי</answer>
+    <explanation lang="he">חומרה בבעלות משתלמת רק כשהיא עסוקה ברוב 3 עד 5 שנות חייה. ביקוש לא ודאי או קופצני מעדיף שכירה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_101" level="3">
+    <prompt lang="he">איזה עומס AI מתאים ביותר ל-GPU מסוג spot?</prompt>
+    <answer correct="false">עוזר קולי חי עם SLA קשוח</answer>
+    <answer correct="false">בדיקת הונאה בתשלומים בזמן אמת</answer>
+    <answer correct="true">משימות batch ששומרות התקדמות וממשיכות</answer>
+    <answer correct="false">משימה ארוכה אחת בלי שמירת התקדמות</answer>
+    <explanation lang="he">קיבולת spot יכולה להיעלם בהתראה קצרה. עבודה ששומרת התקדמות ויכולה לנסות שוב, כמו batch scoring או אימון, מתאימה לה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_102" level="3">
+    <prompt lang="he">חלק גדול מהוצאות ה-AI מופיע כ'לא מתויג'. מה עוזר יותר מכול?</prompt>
+    <answer correct="false">למחוק כל שבוע משאבים לא מתויגים</answer>
+    <answer correct="false">לבקש מהכספים לנחש מי הבעלים</answer>
+    <answer correct="true">לאכוף תיוג ביצירה, בעזרת מדיניות</answer>
+    <answer correct="false">להפסיק להשתמש בתגיות בדוחות</answer>
+    <explanation lang="he">מדיניות שחוסמת או מסמנת משאבים ומפתחות API בלי תגית בעלים פותרת את הבעיה במקור, וכך ההקצאה נשארת מלאה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_103" level="3">
+    <prompt lang="he">עם ספק AI אחד, איך אפשר לחלק את הוצאות ה-API לפי צוותים?</prompt>
+    <answer correct="true">מפתחות API או workspaces נפרדים</answer>
+    <answer correct="false">מפתח אחד משותף לכל החברה</answer>
+    <answer correct="false">לחלק את החשבון שווה בשווה כל חודש</answer>
+    <answer correct="false">לשאול את המודל איזה צוות קרא לו</answer>
+    <explanation lang="he">דוחות שימוש מתקבצים לפי מפתח API, workspace או פרויקט. כשלכל צוות יש משלו, השיוך מדויק.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_104" level="3">
+    <prompt lang="he">למה ארגונים רבים מתחילים ב-showback לפני שעוברים ל-chargeback?</prompt>
+    <answer correct="false">chargeback אסור ברוב המדינות</answer>
+    <answer correct="false">showback מכניס יותר הכנסות</answer>
+    <answer correct="false">chargeback לא צריך שום נתוני עלות</answer>
+    <answer correct="true">כדי לבנות קודם אמון בנתוני העלות</answer>
+    <explanation lang="he">צוותים מקבלים חיוב רק כשההקצאה מדויקת ומובנת. showback חושף פערים ומחלוקות לפני שכסף עובר בין תקציבים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_105" level="3">
+    <prompt lang="he">איזה מדד עלות ליחידה מתאים ביותר לבוט שירות לקוחות מבוסס AI?</prompt>
+    <answer correct="false">עלות ל-GPU לשעה</answer>
+    <answer correct="true">עלות לפנייה שנפתרה</answer>
+    <answer correct="false">סך הטוקנים בחודש</answer>
+    <answer correct="false">עלות למפתח API</answer>
+    <explanation lang="he">פנייה שנפתרה היא התוצאה העסקית. אפשר להשוות את העלות לפתרון לעלות של נציג אנושי שמטפל באותה פנייה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_106" level="3">
+    <prompt lang="he">קריאת חילוץ מצליחה ב-80% מהמקרים, וכישלונות נשלחים שוב. כמה קריאות בממוצע לכל הצלחה?</prompt>
+    <answer correct="false">1.8</answer>
+    <answer correct="false">1.2</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">1.25</answer>
+    <explanation lang="he">כשהניסיונות בלתי תלויים, תוחלת מספר הניסיונות היא 1 חלקי 0.8 = 1.25, ולכן העלות להצלחה גבוהה ב-25% מהעלות לקריאה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_107" level="3">
+    <prompt lang="he">בלי caching, איך גדל סך טוקני הקלט המחויבים ככל שלולאת סוכן רצה יותר צעדים?</prompt>
+    <answer correct="false">באופן ליניארי, בדיוק כמו הפלט</answer>
+    <answer correct="false">הוא נשאר קבוע אחרי הצעד הראשון</answer>
+    <answer correct="true">מהר יותר מליניארי, כי ההיסטוריה נשלחת שוב</answer>
+    <answer correct="false">הוא קטן ככל שהסוכן לומד</answer>
+    <explanation lang="he">כל צעד שולח מחדש היסטוריה שהולכת וגדלה, כך שצעד k נושא כ-k חלקים. בסכום על n צעדים זה גדל בערך כמו n בריבוע.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_108" level="3">
+    <prompt lang="he">מה עושה context compaction בריצה ארוכה של סוכן?</prompt>
+    <answer correct="false">דוחס את קבצי הפרויקט בדיסק</answer>
+    <answer correct="false">מוחק את ה-system prompt</answer>
+    <answer correct="false">מכפיל את חלון ההקשר של המודל</answer>
+    <answer correct="true">מסכם תורות ישנים כדי לפנות הקשר</answer>
+    <explanation lang="he">תורות ותוצאות כלים ישנים מוחלפים בסיכום קצר, כך שצעדים מאוחרים נושאים פחות טוקנים והעובדות וההחלטות החשובות נשמרות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_109" level="3">
+    <prompt lang="he">איך sub-agents עם הקשר נפרד יכולים לעזור לשלוט בצריכת הטוקנים במשימה ארוכה?</prompt>
+    <answer correct="true">הם מחזירים תוצאה קצרה, לא היסטוריה מלאה</answer>
+    <answer correct="false">על הטוקנים שלהם לא משלמים</answer>
+    <answer correct="false">כולם חולקים הקשר ענק אחד</answer>
+    <answer correct="false">הם תמיד משתמשים במודל הגדול ביותר</answer>
+    <explanation lang="he">כל אחד חוקר בהקשר משלו ומחזיר תוצאה מתומצתת, כך שההקשר הראשי נשאר קטן. סך הטוקנים הכולל עדיין יכול לעלות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_110" level="3">
+    <prompt lang="he">כלי מחזיר 30,000 טוקנים של JSON גולמי בכל קריאה. מה התיקון הטוב ביותר?</prompt>
+    <answer correct="false">להגדיל את חלון ההקשר של המודל</answer>
+    <answer correct="false">לקרוא לכלי פעמיים ליתר ביטחון</answer>
+    <answer correct="true">להחזיר רק את השדות שהסוכן צריך</answer>
+    <answer correct="false">לעבור למודל גדול יותר</answer>
+    <explanation lang="he">תוצאות כלים הן טוקני קלט בכל צעד שבא אחריהן. סינון, חלוקה לעמודים או סיכום במקור חוסכים טוקנים לאורך כל הריצה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_111" level="3">
+    <prompt lang="he">מודל A מגיע ל-92% ב-10 דולר לכל 1,000 משימות, ומודל B ל-90% ב-2 דולר. מתי B עדיף?</prompt>
+    <answer correct="false">אף פעם, תמיד בוחרים את המדויק ביותר</answer>
+    <answer correct="true">כש-90% עומד ברף האיכות</answer>
+    <answer correct="false">רק אם B הוא קוד פתוח</answer>
+    <answer correct="false">כשלא מודדים דיוק</answer>
+    <explanation lang="he">אם 90% מספיק למשימה, B מספק זאת בחמישית מהעלות. משלמים על A רק אם שתי הנקודות הנוספות שוות 8 דולר לכל 1,000 משימות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_112" level="3">
+    <prompt lang="he">מחירי הטוקנים ירדו מאוד, ובכל זאת חשבון ה-AI של חברה עלה. מה מסביר זאת לעתים קרובות?</prompt>
+    <answer correct="false">ספקים העלו מחירים בסתר</answer>
+    <answer correct="false">מספרי הטוקנים מעוגלים כלפי מעלה</answer>
+    <answer correct="false">שמירת מודלים ישנים עולה יותר</answer>
+    <answer correct="true">טוקנים זולים הובילו להרבה יותר שימוש</answer>
+    <explanation lang="he">זה פרדוקס ג'בונס: כשמשאב נעשה זול יותר, השימוש הכולל יכול לגדול מהר יותר מירידת המחיר, עם יותר פיצ'רים וסוכנים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_113" level="3">
+    <prompt lang="he">Epoch AI (מרץ 2025) מדדה מחירי LLM לרמת ביצועים קבועה. מה נמצא?</prompt>
+    <answer correct="false">המחירים עלו בערך פי 2 בשנה</answer>
+    <answer correct="false">המחירים לא השתנו מאז 2020</answer>
+    <answer correct="true">ירידה של פי 9 עד פי 900 בשנה</answer>
+    <answer correct="false">ירידה של כ-10% בשנה</answer>
+    <explanation lang="he">לפי המדד והסף, המחיר ליכולת נתונה ירד פי 9 עד פי 900 בשנה. תקציבים שנבנו על מחירים ישנים מתיישנים מהר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_114" level="3">
+    <prompt lang="he">Anthropic (יוני 2025) דיווחה שמערכת המחקר מרובת הסוכנים שלה צרכה פי כמה טוקנים מצ'אט?</prompt>
+    <answer correct="true">בערך פי 15</answer>
+    <answer correct="false">בערך פי 1.5</answer>
+    <answer correct="false">בערך פי 150</answer>
+    <answer correct="false">בערך אותה כמות</answer>
+    <explanation lang="he">Anthropic דיווחה שסוכנים צורכים כפי 4 טוקנים מצ'אט, ומערכות מרובות סוכנים כפי 15, ולכן הן מתאימות רק למשימות בעלות ערך גבוה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_115" level="3">
+    <prompt lang="he">prompt נושא 20 דוגמאות ארוכות בכל קריאה. מה יכול להוריד את העלות החוזרת?</prompt>
+    <answer correct="false">להוסיף עוד 20 דוגמאות</answer>
+    <answer correct="false">להעביר את הדוגמאות אחרי השאלה</answer>
+    <answer correct="false">לקרוא למודל פעמיים לכל בקשה</answer>
+    <answer correct="true">caching של הדוגמאות, או fine-tuning</answer>
+    <explanation lang="he">גוש דוגמאות קבוע מתאים מאוד ל-prompt caching. בנפח גבוה, fine-tuning יכול ללמד את הדפוס ולוותר על הדוגמאות לגמרי.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_116" level="3">
+    <prompt lang="he">הורדת רמת ה-effort או ה-reasoning של מודל עושה בדרך כלל מה?</prompt>
+    <answer correct="false">מעלה את העלות, אבל מאיצה את התשובות</answer>
+    <answer correct="true">פחות טוקנים, עם סיכון מסוים לאיכות</answer>
+    <answer correct="false">משנה את המחיר לטוקן</answer>
+    <answer correct="false">מכבה את ה-streaming</answer>
+    <explanation lang="he">פחות effort פירושו פחות חשיבה, פחות קריאות לכלים וטקסט תמציתי, ולכן העלות וה-latency יורדות. בודקים ב-evals שהאיכות נשמרת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_117" level="3">
+    <prompt lang="he">מהו מודל שפה מסוג mixture-of-experts (MoE)?</prompt>
+    <answer correct="false">צוות אנשים שבודק תשובות</answer>
+    <answer correct="false">כמה מודלים שלמים שמצביעים</answer>
+    <answer correct="true">מודל שמנתב כל טוקן לכמה מומחים</answer>
+    <answer correct="false">מודל שאומן רק על נתוני מומחים</answer>
+    <explanation lang="he">בשכבות MoE יש הרבה תת-רשתות מומחים, ונתב מפעיל רק כמה מהן לכל טוקן, כך שהחישוב לטוקן קטן בהרבה מגודל המודל.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_118" level="3">
+    <prompt lang="he">מהו TensorRT-LLM?</prompt>
+    <answer correct="false">לוח בקרה של NVIDIA לחיובי ענן ועלויות</answer>
+    <answer correct="false">מודל שפה שאימנה NVIDIA</answer>
+    <answer correct="true">ספרייה של NVIDIA להסקת LLM מהירה</answer>
+    <answer correct="false">tokenizer לשפות אסייתיות</answer>
+    <explanation lang="he">ספריית קוד פתוח של NVIDIA שמייעלת הסקה של מודלי שפה על מעבדי ה-GPU שלה, עם in-flight batching, KV cache מדופדף וקוונטיזציה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_119" level="3">
+    <prompt lang="he">לשם מה משתמשים בדרך כלל ב-llama.cpp?</prompt>
+    <answer correct="true">מודלים אחרי קוונטיזציה במחשב מקומי</answer>
+    <answer correct="false">אימון מודלים על אשכולות GPU גדולים</answer>
+    <answer correct="false">חיוב טוקנים בין עננים שונים</answer>
+    <answer correct="false">אירוח מודלי Llama בענן בלבד</answer>
+    <explanation lang="he">llama.cpp הוא מנוע ב-C/C++ שמריץ מודלים בפורמט GGUF אחרי קוונטיזציה על מחשבים ניידים, Apple Silicon, מעבדים ו-GPU קטנים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_120" level="3">
+    <prompt lang="he">למה כדאי להחזיק ספק מודלים שני מוכן מאחורי AI gateway?</prompt>
+    <answer correct="false">כדי לשלוח כל בקשה פעמיים</answer>
+    <answer correct="false">כדי לקבל שתי חשבוניות נפרדות</answer>
+    <answer correct="false">כדי לא לרשום שום בקשה בשום log</answer>
+    <answer correct="true">למעבר בזמן תקלה או חריגת מגבלות</answer>
+    <explanation lang="he">תקלות ו-rate limits קורים. מודל גיבוי שומר את הפיצ'ר חי, אבל את האיכות והעלות שלו צריך לבדוק מראש.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_121" level="3">
+    <prompt lang="he">מה AI gateway, כמו ה-proxy של LiteLLM, יכול להוסיף לשליטה בעלויות?</prompt>
+    <answer correct="false">טוקנים בחינם מכל ספק</answer>
+    <answer correct="true">תקציב למפתח, logs של שימוש וניתוב</answer>
+    <answer correct="false">אימון אוטומטי של מודלים</answer>
+    <answer correct="false">שליטה במאווררי הקירור של מעבדי ה-GPU</answer>
+    <explanation lang="he">gateway יושב בין האפליקציות לספקים, ולכן יכול לעקוב אחרי הוצאה לכל מפתח או צוות, לאכוף תקציבים, לשמור במטמון, לנסות שוב ולנתב.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_122" level="3">
+    <prompt lang="he">למה עמלות egress בענן יכולות להיות משמעותיות בהקמה היברידית של AI?</prompt>
+    <answer correct="false">משלמים על נתונים שנכנסים לענן</answer>
+    <answer correct="false">עמלות egress חלות רק על GPU</answer>
+    <answer correct="true">משלמים על הוצאת נתונים מהענן</answer>
+    <answer correct="false">גובים אותן לפי פרמטר במודל</answer>
+    <explanation lang="he">עננים גובים בדרך כלל על הוצאת נתונים. העברת מאגרי נתונים או embeddings גדולים בין עננים ל-on-prem יכולה לעלות יותר מההסקה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_123" level="3">
+    <prompt lang="he">אפליקציית AI גובה 20 דולר למשתמש בחודש, וההסקה עולה 14 דולר למשתמש. מה הרווח הגולמי מול ההסקה?</prompt>
+    <answer correct="true">30%</answer>
+    <answer correct="false">70%</answer>
+    <answer correct="false">14%</answer>
+    <answer correct="false">43%</answer>
+    <explanation lang="he">(20 פחות 14) חלקי 20 = 30%. תוכנה מגיעה לרוב לשולי רווח גבוהים בהרבה, ולכן עלות הסקה כבדה דוחפת לייעול או לתמחור מחדש.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_124" level="3">
+    <prompt lang="he">מודל X עולה חצי ממודל Y לטוקן, אבל צורך פי 3 טוקנים למשימה. מי זול יותר למשימה?</prompt>
+    <answer correct="false">מודל X, כי הטוקנים שלו זולים</answer>
+    <answer correct="true">מודל Y; X יקר ממנו פי 1.5 למשימה</answer>
+    <answer correct="false">שניהם עולים בדיוק אותו דבר למשימה</answer>
+    <answer correct="false">אי אפשר לדעת מהנתונים האלה</answer>
+    <explanation lang="he">למשימה, X עולה 0.5 כפול 3 = פי 1.5 מ-Y. מודלים מפורטים או כבדי reasoning יכולים להפסיד בעלות גם עם מחיר מחירון נמוך.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_125" level="3">
+    <prompt lang="he">מה פירוש הסדר zero data retention (ZDR) עם ספק AI?</prompt>
+    <answer correct="false">ה-prompts נשמרים לתמיד לצורכי ביקורת</answer>
+    <answer correct="false">הספק מאמן מודלים על כל ה-prompts</answer>
+    <answer correct="true">ה-prompts והפלט לא נשמרים אחרי השימוש</answer>
+    <answer correct="false">הנתונים נשמרים רק במחשב של המשתמשים</answer>
+    <explanation lang="he">ב-ZDR הספק לא שומר prompts ופלט אחרי הבקשה, למעט חריגים מצומצמים. יש פיצ'רים שלא זכאים להסדר הזה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_126" level="4">
+    <prompt lang="he">כתיבה למטמון עולה פי 1.25 ממחיר הקלט, וקריאה פי 0.1. אחרי כמה שימושים חוזרים ה-caching משתלם?</prompt>
+    <answer correct="false">אחרי כ-10 שימושים חוזרים</answer>
+    <answer correct="false">אחרי 4 שימושים חוזרים</answer>
+    <answer correct="false">אף פעם, הכתיבה יקרה יותר</answer>
+    <answer correct="true">כבר אחרי השימוש החוזר הראשון</answer>
+    <explanation lang="he">שתי קריאות בלי מטמון עולות פי 2. עם מטמון: 1.25 לכתיבה ועוד 0.1 לקריאה = 1.35. שימוש חוזר אחד כבר משתלם, וכל קריאה נוספת חוסכת 90%.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_127" level="4">
+    <prompt lang="he">תחילית של 10,000 טוקנים משמשת 100 פעמים בתוך ה-TTL. כתיבה פי 1.25, קריאה פי 0.1. כמה חוסכים עליה?</prompt>
+    <answer correct="true">כ-89%</answer>
+    <answer correct="false">כ-10%</answer>
+    <answer correct="false">כ-50%</answer>
+    <answer correct="false">כ-99%</answer>
+    <explanation lang="he">בלי מטמון: 100 כפול 10,000 = 1,000,000 יחידות. עם מטמון: 12,500 ועוד 99 כפול 1,000 = 111,500, כ-11% מהעלות, כלומר חיסכון של כ-89%.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_128" level="4">
+    <prompt lang="he">האם אפשר לשלב את הנחת ה-batch של Anthropic עם ההנחות של prompt caching?</prompt>
+    <answer correct="false">לא, כל בקשה מקבלת רק אחת מהן</answer>
+    <answer correct="false">כן, ו-cache hits מובטחים</answer>
+    <answer correct="false">לא, ב-batch אי אפשר לשלוח system prompt</answer>
+    <answer correct="true">כן, אבל ב-batch ה-hits אינם מובטחים</answer>
+    <explanation lang="he">ההנחות מצטברות, אבל בקשות batch רצות באופן אסינכרוני ובכל סדר, ולכן cache hits לא מובטחים. TTL של שעה יכול לעזור.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_129" level="4">
+    <prompt lang="he">איזו טענה על שלבי ההסקה של מודל שפה נכונה בדרך כלל?</prompt>
+    <answer correct="false">prefill מוגבל ברוחב פס זיכרון; decode בחישוב</answer>
+    <answer correct="true">prefill מוגבל בחישוב; decode ברוחב פס זיכרון</answer>
+    <answer correct="false">שני השלבים מוגבלים במהירות הדיסק</answer>
+    <answer correct="false">שני השלבים מוגבלים במהירות הרשת</answer>
+    <explanation lang="he">prefill מבצע הכפלות מטריצות גדולות על טוקנים רבים בבת אחת. decode ב-batch קטן קורא את כל המשקלים וה-KV cache לכל טוקן חדש.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_130" level="4">
+    <prompt lang="he">מודל של 140 GB רץ על GPU עם רוחב פס זיכרון כולל של 3.5 TB/s. מה מהירות הפענוח המרבית בערך לזרם אחד?</prompt>
+    <answer correct="false">כ-2.5 טוקנים לשנייה</answer>
+    <answer correct="false">כ-250 טוקנים לשנייה</answer>
+    <answer correct="true">כ-25 טוקנים לשנייה</answer>
+    <answer correct="false">כ-2,500 טוקנים לשנייה</answer>
+    <explanation lang="he">ב-batch של 1 כל טוקן קורא את כל המשקלים: 3,500 GB/s חלקי 140 GB הם כ-25 טוקנים לשנייה, גבול עליון. batching מחלק את הקריאות בין משתמשים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_131" level="4">
+    <prompt lang="he">32 שכבות, 32 ראשי KV בגודל 128, ו-KV cache ב-FP16. בערך כמה KV cache צריך כל טוקן?</prompt>
+    <answer correct="false">כ-8 KB</answer>
+    <answer correct="false">כ-16 MB</answer>
+    <answer correct="false">כ-64 KB</answer>
+    <answer correct="true">כ-0.5 MB</answer>
+    <explanation lang="he">2 (K ו-V) כפול 32 שכבות כפול 32 ראשים כפול 128 כפול 2 בייטים = 524,288 בייטים, כ-0.5 MB. הקשר של 4,000 טוקנים צריך כ-2 GB.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_132" level="4">
+    <prompt lang="he">למה הגשה של משתמשים רבים עם הקשר ארוך בבת אחת ממלאת את זיכרון ה-GPU?</prompt>
+    <answer correct="false">משקלי המודל מועתקים לכל משתמש</answer>
+    <answer correct="true">ה-KV cache של כל משתמש גדל עם ההקשר</answer>
+    <answer correct="false">ה-tokenizer שומר כל prompt קודם</answer>
+    <answer correct="false">טוקני הפלט נכתבים לדיסק מיוחד של ה-GPU</answer>
+    <explanation lang="he">המשקלים משותפים, אבל לכל רצף פעיל יש KV cache משלו שגדל עם האורך שלו. אורך ההקשר כפול מספר המשתמשים קובע את הזיכרון.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_133" level="4">
+    <prompt lang="he">ב-vLLM, מה קורה כשנגמר המקום ב-KV cache באמצע יצירה?</prompt>
+    <answer correct="false">השרת מוחק את משקלי המודל</answer>
+    <answer correct="false">כל הבקשות שרצות נכשלות בבת אחת</answer>
+    <answer correct="false">טוקנים חדשים דורסים את תחילת ה-prompt</answer>
+    <answer correct="true">חלק מהבקשות מושהות ומחושבות מחדש</answer>
+    <explanation lang="he">vLLM משהה חלק מהרצפים, משחרר את בלוקי ה-KV שלהם ומחשב אותם מחדש אחר כך. השהיות תכופות פוגעות ב-latency ומעידות על מחסור בזיכרון.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_134" level="4">
+    <prompt lang="he">מודל נכנס ל-GPU אחד, והתעבורה הוכפלה. מה בדרך כלל הדרך הפשוטה ביותר להתרחב?</prompt>
+    <answer correct="true">להוסיף עוד רפליקות של המודל</answer>
+    <answer correct="false">לפצל אותו בין GPU עם tensor parallelism</answer>
+    <answer correct="false">לעבור למודל גדול יותר</answer>
+    <answer correct="false">להגדיל את max_tokens בכל בקשה</answer>
+    <explanation lang="he">רפליקות עצמאיות מגדילות את ה-throughput כמעט ליניארית, בלי תעבורה בין GPU. tensor parallelism מיועד למודל גדול או איטי מדי ל-GPU אחד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_135" level="4">
+    <prompt lang="he">ל-DeepSeek-V3 יש 671B פרמטרים, אבל רק כ-37B פעילים לכל טוקן. מה זה מקטין בעיקר?</prompt>
+    <answer correct="false">את הזיכרון שדרוש להחזקת המשקלים</answer>
+    <answer correct="false">את מספר הטוקנים לכל מילה</answer>
+    <answer correct="true">חישוב לטוקן, לא זיכרון המשקלים</answer>
+    <answer correct="false">את גודל מאגר האימון שלו</answer>
+    <explanation lang="he">כמודל mixture-of-experts הוא מפעיל רק חלק מהמומחים לכל טוקן, אבל את כל 671B המשקלים עדיין צריך לטעון כדי להגיש אותו.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_136" level="4">
+    <prompt lang="he">האם speculative sampling סטנדרטי משנה את התפלגות הפלט של המודל הגדול?</prompt>
+    <answer correct="false">כן, הוא מעתיק את הסגנון של מודל הטיוטה</answer>
+    <answer correct="true">לא, שלב האימות שומר עליה זהה</answer>
+    <answer correct="false">כן, הוא תמיד מוריד מעט את האיכות</answer>
+    <answer correct="false">רק כשה-temperature שווה לאפס</answer>
+    <explanation lang="he">כלל הקבלה או הדגימה מחדש (Leviathan ו-Chen, 2023) מוכח כשומר על התפלגות מודל המטרה. הוא חוסך זמן, לא איכות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_137" level="4">
+    <prompt lang="he">מה הם GPTQ ו-AWQ?</prompt>
+    <answer correct="false">תקני חיבור מהירים בין מעבדי GPU</answer>
+    <answer correct="false">פורמטים של נתוני חיוב לעלויות בענן הציבורי</answer>
+    <answer correct="false">שיטות ל-speculative decoding</answer>
+    <answer correct="true">שיטות קוונטיזציה למשקלים אחרי אימון</answer>
+    <explanation lang="he">שתיהן דוחסות משקלים של מודל מאומן לכ-4 ביט בלי אימון מחדש. AWQ מגינה על המשקלים החשובים ביותר לפי האקטיבציות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_138" level="4">
+    <prompt lang="he">לפני שמאמנים מודל על פלט של API מסחרי, מה צריך לבדוק קודם?</prompt>
+    <answer correct="false">את גרסת הדרייבר של ה-GPU</answer>
+    <answer correct="false">את גודל חלון ההקשר של המורה</answer>
+    <answer correct="true">את תנאי השימוש של הספק</answer>
+    <answer correct="false">את גודל אוצר המילים של התלמיד</answer>
+    <explanation lang="he">תנאי השימוש של ספקים מסוימים מגבילים שימוש בפלט לבניית מודלים מתחרים. בדיקה משפטית באה לפני שבונים מאגר לזיקוק.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_139" level="4">
+    <prompt lang="he">מודל קטן: 0.002 דולר למשימה, פותר 70%. השאר מוסלמות למודל של 0.02 דולר. מה העלות הממוצעת למשימה?</prompt>
+    <answer correct="true">0.008 דולר</answer>
+    <answer correct="false">0.0074 דולר</answer>
+    <answer correct="false">0.014 דולר</answer>
+    <answer correct="false">0.022 דולר</answer>
+    <explanation lang="he">כל משימה משלמת על המודל הקטן ו-30% משלמות גם על הגדול: 0.002 ועוד 0.3 כפול 0.02 = 0.008 דולר, לעומת 0.02 רק עם הגדול.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_140" level="4">
+    <prompt lang="he">ה-TTFT הוא שנייה אחת, וכל טוקן נוסף לוקח 20 ms. כמה זמן בערך לוקחת תשובה של 500 טוקנים?</prompt>
+    <answer correct="false">כ-1.5 שניות</answer>
+    <answer correct="false">כ-21 שניות</answer>
+    <answer correct="false">כ-6 שניות</answer>
+    <answer correct="true">כ-11 שניות</answer>
+    <explanation lang="he">זמן כולל ≈ TTFT ועוד (טוקנים פחות 1) כפול הזמן לטוקן = 1 ועוד 499 כפול 0.02 ≈ 11 שניות. פלט קצר הוא המנוף הגדול ל-latency.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_141" level="4">
+    <prompt lang="he">ה-API של Anthropic אוכף rate limits באלגוריתם token bucket. מה זה אומר בפועל?</prompt>
+    <answer correct="false">המגבלות מתאפסות פעם ביום בחצות</answer>
+    <answer correct="true">הקיבולת מתמלאת ברציפות עד תקרה</answer>
+    <answer correct="false">אפשר לקנות טוקנים בדליים של מיליון</answer>
+    <answer correct="false">כל בקשה מקבלת דלי משלה</answer>
+    <explanation lang="he">הקיבולת מתחדשת ברציפות ולא מתאפסת בזמנים קבועים, ומגבלה לדקה עשויה להיאכף גם על פני פרקי זמן קצרים יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_142" level="4">
+    <prompt lang="he">מתי בדרך כלל משתלם provisioned throughput (קיבולת מודל שמורה)?</prompt>
+    <answer correct="false">לניסויים נדירים בעומס לא צפוי</answer>
+    <answer correct="false">להאקתון של יום אחד</answer>
+    <answer correct="true">לעומס קבוע שדורש latency יציב</answer>
+    <answer correct="false">כשהתעבורה קרובה לאפס</answer>
+    <explanation lang="he">יחידות שמורות עולות כסף גם בלי שימוש. הן משתלמות כשהעומס גבוה וקבוע, וקיבולת ו-latency מובטחים חשובים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_143" level="4">
+    <prompt lang="he">איזה attribute במוסכמות GenAI של OpenTelemetry רושם את מספר טוקני ה-prompt?</prompt>
+    <answer correct="true">gen_ai.usage.input_tokens</answer>
+    <answer correct="false">gen_ai.request.max_tokens</answer>
+    <answer correct="false">http.request.body.size</answer>
+    <answer correct="false">gen_ai.response.finish_reasons</answer>
+    <explanation lang="he">מוסכמות GenAI מגדירות את gen_ai.usage.input_tokens ואת gen_ai.usage.output_tokens, כך שנתוני העלות נראים אותו דבר בכל הכלים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_144" level="4">
+    <prompt lang="he">מהו FOCUS של FinOps Foundation?</prompt>
+    <answer correct="false">חבילת מבחני ביצועים ל-GPU</answer>
+    <answer correct="true">מפרט פתוח לנתוני חיוב ושימוש</answer>
+    <answer correct="false">תקן ל-prompt caching</answer>
+    <answer correct="false">כלל מס על פליטות פחמן של מרכזי נתונים</answer>
+    <explanation lang="he">FinOps Open Cost and Usage Specification נותן לנתוני עלות מעננים ומספקים אחרים schema אחד, כך שאפשר לחבר ולהשוות אותם.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_145" level="4">
+    <prompt lang="he">התחייבות GPU לשנה שולמה מראש. איך היא צריכה להופיע בעלויות היחידה החודשיות?</prompt>
+    <answer correct="false">כולה בחודש שבו שולמה</answer>
+    <answer correct="false">מחוץ לחישוב, כעלות חד-פעמית</answer>
+    <answer correct="false">רק בחודש האחרון ממש של תקופת ההתחייבות</answer>
+    <answer correct="true">מפוזרת שווה על החודשים שהיא מכסה</answer>
+    <explanation lang="he">פריסה (amortization) מחלקת את התשלום מראש על פני התקופה, כך שהעלות לטוקן בכל חודש משקפת את המחיר האמיתי של הקיבולת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_146" level="4">
+    <prompt lang="he">איזה חלק מעומס AI התחייבות ארוכת טווח על מחשוב צריכה לכסות בדרך כלל?</prompt>
+    <answer correct="true">את הבסיס הקבוע, לא את השיאים</answer>
+    <answer correct="false">את השיא הגבוה ביותר שנרשם</answer>
+    <answer correct="false">את הממוצע ועוד 50% מרווח</answer>
+    <answer correct="false">כלום, התחייבויות תמיד מבזבזות כסף</answer>
+    <explanation lang="he">מתחייבים לעומס שתמיד קיים, ומשרתים שיאים עם on-demand או spot, כך שהקיבולת המחויבת כמעט אף פעם לא עומדת בטלה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_147" level="4">
+    <prompt lang="he">Private Cloud Compute של Apple מרחיב AI שרץ במכשיר לשרתים. מה ההבטחה המרכזית שלו?</prompt>
+    <answer correct="false">טוקנים בענן בלי הגבלה ובחינם</answer>
+    <answer correct="false">אימון מהיר יותר של מודלי Apple</answer>
+    <answer correct="true">המידע משמש רק לבקשה עצמה</answer>
+    <answer correct="false">כל בקשה רצה ב-iPhone עצמו</answer>
+    <explanation lang="he">PCC מטפל בבקשות גדולות מדי למכשיר, משתמש במידע אישי רק לאותה בקשה, לא שומר אותו ומאפשר לחוקרים לאמת זאת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_148" level="4">
+    <prompt lang="he">מה מצא המחקר 'Lost in the Middle' (Liu ועמיתים, 2023) על הקשר ארוך?</prompt>
+    <answer correct="false">מודלים קוראים את האמצע בעיון רב יותר</answer>
+    <answer correct="true">מידע באמצע ההקשר מנוצל פחות טוב</answer>
+    <answer correct="false">הקשר ארוך יותר תמיד משפר דיוק</answer>
+    <answer correct="false">לאורך ההקשר אין שום השפעה</answer>
+    <explanation lang="he">הדיוק היה הגבוה ביותר כשהמידע החשוב היה בתחילת ההקשר או בסופו. דחיסת עוד הקשר אינה איכות בחינם, מעבר לעלות שלה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_149" level="4">
+    <prompt lang="he">אחרי שהוגדר effort מרבי לכל קריאה, החשבון שולש. מה התיקון הטוב ביותר?</prompt>
+    <answer correct="false">לכבות reasoning בכל הקריאות</answer>
+    <answer correct="false">להעביר את כל התעבורה למודל גדול יותר</answer>
+    <answer correct="false">להוריד את max_tokens ל-100 בכל מקום</answer>
+    <answer correct="true">effort גבוה רק היכן שה-evals מצדיקים</answer>
+    <explanation lang="he">effort הוא כפתור לכל סוג עומס. מריצים סריקה על evals, שומרים effort גבוה למשימות קשות ונמוך או בינוני לתעבורה שגרתית.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_150" level="4">
+    <prompt lang="he">סוכן מחובר ל-40 שרתי MCP עם מאות כלים. למה זה יכול לעלות ביוקר עוד לפני שהתחילה עבודה?</prompt>
+    <answer correct="true">הגדרות הכלים ממלאות את ההקשר בכל קריאה</answer>
+    <answer correct="false">שרתי MCP גובים תשלום על כל חיבור</answer>
+    <answer correct="false">כל כלי צריך GPU משלו</answer>
+    <answer correct="false">MCP מבטל את ה-prompt caching לכל הריצה</answer>
+    <explanation lang="he">שמות, תיאורים ו-schemas של כל הכלים שנטענו הם טוקני קלט בכל בקשה. טוענים כלים לפי הצורך או מצמצמים את סט הכלים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_151" level="4">
+    <prompt lang="he">בתוכנית AI במחיר קבוע, 5% מהמשתמשים אחראים ל-60% מעלות הטוקנים. מה פתרון נפוץ?</prompt>
+    <answer correct="false">להעלות את המחיר לכל המשתמשים</answer>
+    <answer correct="false">להסיר את פיצ'ר ה-AI לכולם</answer>
+    <answer correct="true">מכסות או מדרגות לשימוש כבד</answer>
+    <answer correct="false">להתעלם, הממוצעים יתאזנו</answer>
+    <explanation lang="he">מחיר קבוע מסתיר זנב ארוך של משתמשים כבדים. מכסות שימוש הוגן, מדרגות או קרדיטים מתאימים את ההכנסה לעלות ההסקה שהם יוצרים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_152" level="4">
+    <prompt lang="he">טיוטת AI עולה 0.30 דולר וחוסכת 10 דקות לנציג שעולה 60 דולר לשעה. כמה ערך זמן נחסך על כל דולר?</prompt>
+    <answer correct="false">כ-3 דולר</answer>
+    <answer correct="true">כ-33 דולר</answer>
+    <answer correct="false">כ-0.33 דולר</answer>
+    <answer correct="false">כ-330 דולר</answer>
+    <explanation lang="he">10 דקות ב-60 דולר לשעה הן 10 דולר של זמן תמורת 0.30 דולר של AI, כ-33 דולר לכל דולר, לפני זמן בדיקה ועלות טעויות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_153" level="4">
+    <prompt lang="he">מה הדרך האמינה ביותר למדוד את הערך העסקי של פיצ'ר AI?</prompt>
+    <answer correct="false">לבקש מהמודל לדרג את הערך העסקי שלו</answer>
+    <answer correct="false">לספור את סך הטוקנים בחודש</answer>
+    <answer correct="false">להשוות להדגמה של מתחרה</answer>
+    <answer correct="true">ניסוי A/B מבוקר על מדדים עסקיים</answer>
+    <explanation lang="he">מחלקים משתמשים באקראי לקבוצה עם הפיצ'ר ובלעדיו ומשווים תוצאות כמו המרה או זמן טיפול. כך מבודדים את ההשפעה האמיתית.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_154" level="4">
+    <prompt lang="he">למה prompt caching שווה במיוחד בתוך לולאות של סוכנים?</prompt>
+    <answer correct="false">סוכנים אף פעם לא חוזרים על תוכן</answer>
+    <answer correct="false">caching מאיץ את הרצת הכלים</answer>
+    <answer correct="true">כל צעד שולח שוב תחילית כמעט זהה</answer>
+    <answer correct="false">הפלט של סוכנים נשמר במטמון בחינם תמיד</answer>
+    <explanation lang="he">ה-system prompt, הכלים והתורות הקודמים חוזרים בכל צעד. קריאה מהמטמון הופכת את התחילית הזאת לזולה ומאיצה כל צעד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_155" level="4">
+    <prompt lang="he">למה לבצע קוונטיזציה ל-KV cache (למשל ל-FP8) בהגשה עם הקשר ארוך?</prompt>
+    <answer correct="true">כדי שייכנס יותר הקשר לזיכרון</answer>
+    <answer correct="false">כדי להקטין את קובצי המשקלים בדיסק</answer>
+    <answer correct="false">כדי להאיץ את ה-tokenizer</answer>
+    <answer correct="false">כדי לא לשלם על טוקני פלט</answer>
+    <explanation lang="he">בהקשר ארוך ה-KV cache יכול לעבור את גודל המשקלים. חצי מהבייטים מכפיל בערך את כמות הטוקנים שנכנסת, בסיכון קטן לדיוק.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_156" level="4">
+    <prompt lang="he">צוות מגיש 100 גרסאות fine-tuned של מודל בסיס אחד. מה בדרך כלל הכי זול?</prompt>
+    <answer correct="false">עותק מלא ונפרד של המודל לכל גרסה</answer>
+    <answer correct="true">מודל בסיס משותף עם מתאמי LoRA</answer>
+    <answer correct="false">אימון מודל חדש כל שבוע</answer>
+    <answer correct="false">GPU לכל לקוח, דולק תמיד</answer>
+    <explanation lang="he">מתאמי LoRA קטנים מאוד. מנועים כמו vLLM טוענים רבים מהם על מודל בסיס משותף אחד ובוחרים את המתאים לכל בקשה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_157" level="4">
+    <prompt lang="he">למה ה-latency קופץ בחדות כשאשכול inference מתקרב לניצולת של 100%?</prompt>
+    <answer correct="false">מעבדי GPU מאטים את השעון כשהם עמוסים</answer>
+    <answer correct="false">טוקנים מתארכים תחת עומס כבד</answer>
+    <answer correct="true">תורים גדלים מהר מאוד ליד הקיבולת</answer>
+    <answer correct="false">ספקים מוסיפים השהיה בכוונה</answer>
+    <explanation lang="he">לפי תורת התורים, ככל שהניצולת מתקרבת ל-100% זמן ההמתנה מזנק. עבודה ב-70 עד 80% משאירה מקום לפרצים ועומדת ב-SLO.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_158" level="4">
+    <prompt lang="he">למה הגדלה של הסקה באירוח עצמי מאפס רפליקות היא איטית?</prompt>
+    <answer correct="true">טעינת עשרות GB של משקלים לוקחת זמן</answer>
+    <answer correct="false">צריך לאמן מחדש את ה-tokenizer בהפעלה</answer>
+    <answer correct="false">ממשקי ענן חוסמים GPU חדש לשעה</answer>
+    <answer correct="false">צריך למלא מראש את ה-KV cache בנתונים</answer>
+    <explanation lang="he">רפליקה חדשה צריכה לקבל GPU, למשוך את ה-container ולטעון את המשקלים לפני שהיא מגישה. מאגר חם חוסך זמן תמורת עלות סרק.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_159" level="4">
+    <prompt lang="he">הרצת LLM כשופט על כל תשובה ב-production הכפילה את הוצאות ה-AI. מה פתרון נפוץ?</prompt>
+    <answer correct="false">להפסיק לגמרי להעריך את ה-production</answer>
+    <answer correct="false">לשפוט כל תשובה פעמיים ליתר דיוק</answer>
+    <answer correct="false">להשתמש במודל הגדול ביותר כשופט</answer>
+    <answer correct="true">לשפוט מדגם, עם מודל שופט זול יותר</answer>
+    <explanation lang="he">ניטור איכות צריך מדגם מייצג, לא כל תשובה. שופט קטן יותר, שנבדק מול תיוג אנושי, שומר על עלות נמוכה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_160" level="4">
+    <prompt lang="he">איזו קבוצה מונה סביבות ריצה להסקה על המכשיר?</prompt>
+    <answer correct="false">Kafka, Spark ו-Apache Flink</answer>
+    <answer correct="true">llama.cpp, Core ML ו-LiteRT</answer>
+    <answer correct="false">Terraform, Ansible ו-Chef</answer>
+    <answer correct="false">Prometheus, Grafana ו-Loki</answer>
+    <explanation lang="he">llama.cpp מריץ מודלי GGUF מקומית, Core ML מריץ מודלים במכשירי Apple, ו-LiteRT (לשעבר TensorFlow Lite) מיועד ל-Android ול-edge.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_161" level="4">
+    <prompt lang="he">התיעוד של TGI של Hugging Face (נכון ל-2026) מציין שהוא במצב תחזוקה. על אילו מנועים הוא ממליץ?</prompt>
+    <answer correct="false">TensorFlow Serving ו-TorchServe</answer>
+    <answer correct="false">רק llama.cpp</answer>
+    <answer correct="true">vLLM ו-SGLang</answer>
+    <answer correct="false">Triton עם ONNX בלבד</answer>
+    <explanation lang="he">לפי Hugging Face, TGI מקבל עכשיו רק תיקונים קטנים, והיא ממליצה על vLLM או SGLang לפריסות חדשות. פריסות קיימות ממשיכות לרוץ.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_162" level="4">
+    <prompt lang="he">Anthropic שומרת במטמון לפי הסדר tools, system, messages. מה עושה עריכה של הגדרת כלי אחד?</prompt>
+    <answer correct="true">מבטלת את כל התחילית השמורה</answer>
+    <answer correct="false">מבטלת רק את חלק ה-messages</answer>
+    <answer correct="false">כלום, כלים אף פעם לא נשמרים במטמון</answer>
+    <answer correct="false">מחדשת את משך החיים של המטמון בחינם</answer>
+    <explanation lang="he">שינוי ברמה אחת מבטל אותה ואת כל מה שאחריה. הכלים באים ראשונים, ולכן עריכת כלי גורמת להחטאה מלאה של המטמון.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_163" level="4">
+    <prompt lang="he">מה מוסיף confidential computing על GPU כמו NVIDIA H100 לעומסי AI?</prompt>
+    <answer correct="false">אימון מהיר יותר בעזרת דחיסת משקלים</answer>
+    <answer correct="false">שעות GPU בחינם למחקר</answer>
+    <answer correct="false">זיקוק אוטומטי של מודלים</answer>
+    <answer correct="true">הצפנה ו-attestation לנתונים ולמודל</answer>
+    <explanation lang="he">סביבת הרצה אמינה בחומרה שומרת נתונים ומשקלים מוצפנים בזמן השימוש, ו-attestation מוכיח את התצורה לפני שטוענים סודות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_164" level="4">
+    <prompt lang="he">לקוח ביטחוני צריך AI בלי שום חיבור לאינטרנט. איזו פריסה מתאימה?</prompt>
+    <answer correct="false">API בענן ציבורי דרך VPN</answer>
+    <answer correct="true">on-prem מנותק עם מודל open-weights</answer>
+    <answer correct="false">צ'אטבוט SaaS עם SSO</answer>
+    <answer correct="false">טלפונים שמסתנכרנים כל הזמן עם הענן</answer>
+    <explanation lang="he">באתר מנותק (air-gapped) אי אפשר לקרוא ל-API חיצוני, ולכן המודל, המשקלים ומנוע ההגשה חייבים לרוץ כולם בתוך הרשת הסגורה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_165" level="4">
+    <prompt lang="he">למה לקבע גרסת מודל מתוארכת (snapshot) במקום כינוי 'latest' ב-production?</prompt>
+    <answer correct="false">כינויים עולים פי שניים לטוקן</answer>
+    <answer correct="false">בגרסאות מתוארכות מובטח שאין באגים</answer>
+    <answer correct="true">ההתנהגות נשארת יציבה עד שבודקים</answer>
+    <answer correct="false">אי אפשר לשמור כינויים במטמון</answer>
+    <explanation lang="he">כינוי יכול לעבור למודל חדש עם איכות, אורך תשובות או tokenizer שונים. קיבוע מאפשר להריץ קודם evals ובדיקות עלות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_166" level="4">
+    <prompt lang="he">איך structured outputs (JSON schema שהמודל חייב לעמוד בו) יכולים להוזיל עלויות?</prompt>
+    <answer correct="false">טוקני ה-schema תמיד בחינם</answer>
+    <answer correct="false">הם מקצרים מאוד את החשיבה של המודל</answer>
+    <answer correct="false">הם מקטינים את המודל</answer>
+    <answer correct="true">פחות כשלי פענוח וניסיונות חוזרים</answer>
+    <explanation lang="he">כשהפלט מובטח להתאים ל-schema, האפליקציה מפסיקה לשלם על פענוח שנכשל, קריאות חוזרות ו-prompts של תיקון.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_167" level="4">
+    <prompt lang="he">האם הרצת מודל ב-on-prem בטוחה יותר אוטומטית משימוש ב-API של AI בענן?</prompt>
+    <answer correct="true">לא, הבקרות קובעות, לא המיקום</answer>
+    <answer correct="false">כן, אי אפשר לפרוץ ל-on-prem</answer>
+    <answer correct="false">כן, ממשקי ענן שומרים כל prompt</answer>
+    <answer correct="false">לא, on-prem תמיד פחות בטוח</answer>
+    <explanation lang="he">on-prem נותן שליטה, אבל עדכונים, בקרת גישה, ניטור וכישורי הצוות קובעים את האבטחה בפועל. ענן שמנוהל היטב יכול להיות בטוח יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_168" level="4">
+    <prompt lang="he">איזו התראה תתפוס הכי מהר לולאת סוכן שיצאה משליטה?</prompt>
+    <answer correct="false">התראת תקציב חודשית ב-100%</answer>
+    <answer correct="true">התראת חריגה שעתית בהוצאה לכל מפתח</answer>
+    <answer correct="false">ישיבת סקירת עלויות רבעונית עם הכספים</answer>
+    <answer correct="false">מייל החשבונית מהספק</answer>
+    <explanation lang="he">לולאה יכולה לשרוף תקציב של חודש בלילה אחד. התראות חריגה לכל מפתח או פיצ'ר על חלונות זמן קצרים חושפות אותה תוך שעות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_169" level="4">
+    <prompt lang="he">לפי Chinchilla (2022), אימון אופטימלי בחישוב משתמש בכמה טוקנים לכל פרמטר בערך?</prompt>
+    <answer correct="false">כ-2</answer>
+    <answer correct="false">כ-200</answer>
+    <answer correct="true">כ-20</answer>
+    <answer correct="false">כ-2,000</answer>
+    <explanation lang="he">Hoffmann ועמיתים מצאו שגודל המודל וכמות הנתונים צריכים לגדול יחד, כ-20 טוקנים לפרמטר לחישוב אימון מינימלי.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_170" level="4">
+    <prompt lang="he">העלות לבקשה של פיצ'ר אחד הוכפלה, והתעבורה לא השתנתה. מה כדאי לבדוק קודם?</prompt>
+    <answer correct="false">את מחיר המניה של יצרנית ה-GPU</answer>
+    <answer correct="false">כמה משתמשים חדשים נרשמו לשירות החודש</answer>
+    <answer correct="false">את חשבון האינטרנט של המשרד</answer>
+    <answer correct="true">שינוי ב-prompt, במודל או בהגדרה</answer>
+    <explanation lang="he">קפיצה בעלות ליחידה נובעת לרוב מ-prompt ארוך יותר, מודל יקר יותר, effort גבוה יותר או אובדן cache hits. משווים logs של טוקנים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_171" level="5">
+    <prompt lang="he">כלל אצבע: אימון transformer צפוף עם N פרמטרים על D טוקנים דורש בערך כמה FLOPs?</prompt>
+    <answer correct="false">2 × N × D</answer>
+    <answer correct="true">6 × N × D</answer>
+    <answer correct="false">N × D²</answer>
+    <answer correct="false">6 × N² × D</answer>
+    <explanation lang="he">כ-2ND למעבר קדימה וכ-4ND למעבר אחורה. הסקה עולה כ-2N FLOPs לכל טוקן, בלי מעבר אחורה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_172" level="5">
+    <prompt lang="he">למה מעבדות מאמנות לעתים קרובות מודלים קטנים על הרבה יותר טוקנים מ'האופטימום של Chinchilla'?</prompt>
+    <answer correct="true">הסקה זולה יותר לאורך חיי המודל</answer>
+    <answer correct="false">כך חישוב האימון נעשה חינמי</answer>
+    <answer correct="false">מודלים קטנים לא יכולים להגיע ל-overfit</answer>
+    <answer correct="false">רגולטורים דורשים זאת ממודלים פתוחים</answer>
+    <explanation lang="he">על אימון נוסף משלמים פעם אחת, אבל מודל קטן זול יותר בכל בקשה. בשימוש גבוה, החיסכון בהסקה לאורך זמן גובר עליו.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_173" level="5">
+    <prompt lang="he">מטמון לשעה: כתיבה פי 2 ממחיר הקלט, קריאה פי 0.1. מה המספר הקטן ביותר של שימושים שבו ה-caching משתלם?</prompt>
+    <answer correct="false">2 שימושים</answer>
+    <answer correct="false">20 שימושים</answer>
+    <answer correct="true">3 שימושים</answer>
+    <answer correct="false">5 שימושים</answer>
+    <explanation lang="he">2 שימושים: 2 ועוד 0.1 = 2.1 מול 2 בלי מטמון, הפסד. 3 שימושים: 2 ועוד 0.2 = 2.2 מול 3, רווח. ה-TTL הארוך צריך שימוש חוזר נוסף.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_174" level="5">
+    <prompt lang="he">גם ב-temperature 0, API של LLM יכול להחזיר פלט שונה. מה סיבה מרכזית (Thinking Machines, 2025)?</prompt>
+    <answer correct="false">תמיד מתעלמים מה-seed האקראי</answer>
+    <answer correct="false">ה-tokenizer משתנה כל יום</answer>
+    <answer correct="false">מעבדי GPU הופכים ביטים בזיכרון באקראי</answer>
+    <answer correct="true">ה-kernels אינם batch-invariant</answer>
+    <explanation lang="he">העומס בשרת משנה את ה-batch שאליו בקשה נכנסת, וחישובים רבים מסכמים בסדר שתלוי בגודל ה-batch, ולכן תוצאות הנקודה הצפה זזות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_175" level="5">
+    <prompt lang="he">64 ראשי query חולקים 8 ראשי KV (GQA). בהשוואה ל-multi-head attention מלא, ה-KV cache הוא?</prompt>
+    <answer correct="true">קטן פי 8</answer>
+    <answer correct="false">גדול פי 8</answer>
+    <answer correct="false">קטן פי 64</answer>
+    <answer correct="false">באותו גודל</answer>
+    <explanation lang="he">ה-KV cache שומר keys ו-values לכל ראש KV. מעבר מ-64 ל-8 ראשי KV מקטין אותו פי 8, וכך נכנסים הרבה יותר טוקנים או משתמשים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_176" level="5">
+    <prompt lang="he">מה בעיקר מקטין multi-head latent attention (MLA) של DeepSeek?</prompt>
+    <answer correct="false">את מספר טוקני האימון</answer>
+    <answer correct="false">את גודל ה-tokenizer</answer>
+    <answer correct="true">את גודל ה-KV cache, בעזרת דחיסה</answer>
+    <answer correct="false">את מספר המומחים שפועלים לכל טוקן</answer>
+    <explanation lang="he">MLA שומר וקטור latent דחוס במקום keys ו-values מלאים לכל ראש, ומקטין את ה-KV cache כך שנכנסים batches גדולים יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_177" level="5">
+    <prompt lang="he">למה tensor parallelism נשאר בדרך כלל בתוך שרת (node) אחד?</prompt>
+    <answer correct="false">רישיונות אוסרים להריץ אותו בין שרתים</answer>
+    <answer correct="true">הוא דורש קישור מהיר מאוד כמו NVLink</answer>
+    <answer correct="false">הוא עובד רק על מעבדי CPU</answer>
+    <answer correct="false">הוא צריך tokenizer נפרד לכל GPU</answer>
+    <explanation lang="he">tensor parallelism מחליף אקטיבציות בתוך כל שכבה. זה מתאים ל-NVLink בתוך שרת; בין שרתים נפוץ יותר pipeline parallelism.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_178" level="5">
+    <prompt lang="he">מה חוסר היעילות העיקרי של pipeline parallelism בין מעבדי GPU?</prompt>
+    <answer correct="false">הוא מעתיק את כל המשקלים לכל GPU</answer>
+    <answer correct="false">אי אפשר להשתמש בו ב-batching</answer>
+    <answer correct="false">הוא צריך tokenizer נפרד לכל שלב</answer>
+    <answer correct="true">'בועות' סרק כששלבים מחכים</answer>
+    <explanation lang="he">כל GPU מחזיק חלק מהשכבות ומחכה לשלב הקודם. חלוקה ל-micro-batches מעסיקה את השלבים יותר, אבל לא מעלימה את הבועות לגמרי.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_179" level="5">
+    <prompt lang="he">בהגשת מודלי שפה, מהו goodput?</prompt>
+    <answer correct="true">קצב הבקשות שעומדות ב-SLO של latency</answer>
+    <answer correct="false">כל הטוקנים שנוצרו, כולל בקשות שנכשלו</answer>
+    <answer correct="false">הכנסה לכל GPU לשעה</answer>
+    <answer correct="false">שיעור התשובות שמשתמשים דירגו כטובות</answer>
+    <explanation lang="he">throughput גולמי יכול להיראות מצוין בזמן שבקשות רבות מחטיאות את יעדי ה-TTFT או ה-TPOT. goodput סופר רק בקשות שעמדו ב-SLO.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_180" level="5">
+    <prompt lang="he">איזו בעיה פותר chunked prefill בשרת inference עמוס?</prompt>
+    <answer correct="false">הורדה איטית של ה-tokenizer בהפעלה</answer>
+    <answer correct="false">החטאות מטמון ב-prompts קצרים מאוד</answer>
+    <answer correct="true">prompt ארוך שעוצר פענוח של אחרים</answer>
+    <answer correct="false">תשובות גרועות ל-prompts ארוכים</answer>
+    <explanation lang="he">prefill ענק יכול לעצור את צעדי הפענוח של כולם. פיצולו לחלקים שמשולבים בצעדי decode שומר על זמן יציב לכל טוקן.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_181" level="5">
+    <prompt lang="he">למה מערכות כמו NVIDIA Dynamo מריצות prefill ו-decode על מעבדי GPU נפרדים?</prompt>
+    <answer correct="false">כדי לא לשלם בכלל על שלב ה-decode</answer>
+    <answer correct="true">לשני השלבים יש צרכים שונים</answer>
+    <answer correct="false">decode בכלל לא צריך GPU</answer>
+    <answer correct="false">כדי שכל משתמש יבחר סוג GPU</answer>
+    <explanation lang="he">prefill כבד בחישוב, ו-decode מוגבל ברוחב פס הזיכרון. במאגרים נפרדים מתאימים את הגודל וההגדרות לכל שלב, וה-KV cache עובר ביניהם.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_182" level="5">
+    <prompt lang="he">מתי speculative decoding עוזר בדרך כלל יותר מכול?</prompt>
+    <answer correct="false">ב-batches גדולים מאוד על GPU עמוסים</answer>
+    <answer correct="false">כשמודל הטיוטה גדול בדיוק כמו מודל המטרה</answer>
+    <answer correct="false">כשהתשובות באורך טוקן אחד</answer>
+    <answer correct="true">ב-batch קטן, כשהפענוח מוגבל בזיכרון</answer>
+    <explanation lang="he">ב-batch קטן יש חישוב פנוי שיכול לאמת טוקני טיוטה כמעט בחינם. ב-batch גדול ה-GPU כבר עסוק, והרווח קטן.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_183" level="5">
+    <prompt lang="he">מה דורש 2:4 structured sparsity של NVIDIA (מאז מעבדי Ampere) מהמשקלים?</prompt>
+    <answer correct="true">לפחות 2 מכל 4 משקלים הם אפס</answer>
+    <answer correct="false">הסרת חצי מהשכבות</answer>
+    <answer correct="false">שני GPU לכל ארבעה משתמשים</answer>
+    <answer correct="false">משקלים ב-4 ביט ואקטיבציות ב-2 ביט</answer>
+    <explanation lang="he">ה-Sparse Tensor Cores מדלגים על האפסים כשבכל קבוצה של 4 משקלים יש לכל היותר 2 שאינם אפס, וכך מתקבלת האצה אמיתית.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_184" level="5">
+    <prompt lang="he">למה 'GPU utilization' של nvidia-smi הוא מדד חלש ליעילות הסקה?</prompt>
+    <answer correct="false">הוא נדגם רק פעם ביום כברירת מחדל</answer>
+    <answer correct="false">הוא סופר זיכרון ולא חישוב</answer>
+    <answer correct="true">מראה ש-kernel רץ, לא כמה חישוב</answer>
+    <answer correct="false">הוא מתעלם מגודל ה-KV cache</answer>
+    <explanation lang="he">המדד הוא אחוז הזמן שבו רץ kernel כלשהו. GPU יכול להראות 100% ולנצל חלק קטן מכוח החישוב שלו; MFU אומר יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_185" level="5">
+    <prompt lang="he">GPU עולה 4 דולר לשעה ומפיק 2,000 טוקנים בשנייה בעומס מלא. מה העלות למיליון טוקנים בעומס מלא?</prompt>
+    <answer correct="false">כ-2 דולר</answer>
+    <answer correct="true">כ-0.56 דולר</answer>
+    <answer correct="false">כ-0.07 דולר</answer>
+    <answer correct="false">כ-5.60 דולר</answer>
+    <explanation lang="he">2,000 כפול 3,600 = 7.2 מיליון טוקנים לשעה; 4 חלקי 7.2 ≈ 0.56 דולר למיליון. בניצולת של 50% העלות מוכפלת לכ-1.11 דולר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_186" level="5">
+    <prompt lang="he">A: 0.01 דולר לניסיון, 25% הצלחה. B: 0.03 דולר לניסיון, 90%. כישלונות חוזרים. מי זול יותר להצלחה?</prompt>
+    <answer correct="false">A, כ-0.01 דולר להצלחה</answer>
+    <answer correct="false">A, כ-0.025 דולר להצלחה</answer>
+    <answer correct="false">שניהם עולים אותו דבר להצלחה</answer>
+    <answer correct="true">B, כ-0.033 דולר להצלחה</answer>
+    <explanation lang="he">עלות להצלחה = מחיר חלקי שיעור הצלחה: A = 0.01 חלקי 0.25 = 0.04 דולר, B = 0.03 חלקי 0.9 ≈ 0.033. המודל היקר זול יותר למשימה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_187" level="5">
+    <prompt lang="he">צעד 1 של סוכן שולח 5,000 טוקני קלט, וכל צעד אחריו 2,000 יותר. סך הקלט ב-10 צעדים, בלי מטמון?</prompt>
+    <answer correct="false">23,000 טוקנים</answer>
+    <answer correct="false">70,000 טוקנים</answer>
+    <answer correct="true">140,000 טוקנים</answer>
+    <answer correct="false">250,000 טוקנים</answer>
+    <explanation lang="he">הצעדים שולחים 5k, 7k וכך הלאה עד 23k: עשרה צעדים בממוצע 14k, כלומר 140k בסך הכול, כפי שישה מגודל ההקשר הסופי.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_188" level="5">
+    <prompt lang="he">ב-Anthropic, ITPM לא סופר קריאות מהמטמון. עם ITPM של 2M ו-80% מהקלט מהמטמון, כמה קלט לדקה לכל היותר?</prompt>
+    <answer correct="true">כ-10 מיליון טוקנים</answer>
+    <answer correct="false">כ-2 מיליון טוקנים</answer>
+    <answer correct="false">כ-2.5 מיליון טוקנים</answer>
+    <answer correct="false">כ-1.6 מיליון טוקנים</answer>
+    <explanation lang="he">רק 20% מהקלט נספרים, ולכן 2M חלקי 0.2 = 10M טוקנים לדקה. caching מגדיל את ה-throughput האפקטיבי ולא רק מוזיל.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_189" level="5">
+    <prompt lang="he">עם רפליקות רבות ו-prefix caching, למה לנתב בקשות עם תחילית משותפת לאותה רפליקה?</prompt>
+    <answer correct="false">כדי לפזר את העומס באקראי ככל האפשר</answer>
+    <answer correct="false">כדי להשאיר ריק את ה-KV cache של כל רפליקה</answer>
+    <answer correct="false">רפליקות לא יכולות לשרת משתמשים שונים</answer>
+    <answer correct="true">ה-KV של התחילית כבר נמצא שם</answer>
+    <explanation lang="he">מטמון התחיליות מקומי לכל רפליקה. ניתוב מודע-מטמון, כמו ב-llm-d או ב-NVIDIA Dynamo, שולח תחיליות תואמות למקום שבו ה-KV כבר נמצא.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_190" level="5">
+    <prompt lang="he">התחייבות על מחשוב נותנת 40% הנחה מ-on-demand. מתחת לאיזו ניצולת היא יקרה יותר מ-on-demand?</prompt>
+    <answer correct="false">40%</answer>
+    <answer correct="true">60%</answer>
+    <answer correct="false">80%</answer>
+    <answer correct="false">100%</answer>
+    <explanation lang="he">משלמים 60% מהמחירון על קיבולת שמנוצלת רק חלק U מהזמן, ולכן נקודת האיזון היא U = 60%. מתחתיה on-demand היה זול יותר.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_191" level="5">
+    <prompt lang="he">Anthropic (נובמבר 2025) הורידה תהליך סוכן אחד מכ-150,000 ל-2,000 טוקנים. מה היה הרעיון המרכזי?</prompt>
+    <answer correct="false">חלון הקשר גדול הרבה יותר לסוכן</answer>
+    <answer correct="false">קריאה לכל כלי פעמיים</answer>
+    <answer correct="true">קוד שטוען כלים לפי הצורך</answer>
+    <answer correct="false">מעבר למודל קטן יותר</answer>
+    <explanation lang="he">במקום לטעון את כל הגדרות הכלים ולהעביר תוצאות גדולות דרך המודל, הסוכן כותב קוד שטוען כלים לפי הצורך ומסנן נתונים.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_192" level="5">
+    <prompt lang="he">למה הזמן לכל טוקן פלט עולה ככל שההקשר של שיחה גדל?</prompt>
+    <answer correct="true">כל צעד קורא KV cache גדול יותר</answer>
+    <answer correct="false">ה-tokenizer מאט בטקסט ארוך</answer>
+    <answer correct="false">טוקני הפלט נעשים ארוכים יותר</answer>
+    <answer correct="false">ספקים מאטים שיחות ארוכות בכוונה</answer>
+    <explanation lang="he">כל טוקן חדש מתייחס לכל הטוקנים שלפניו, ולכן כל צעד פענוח קורא מהזיכרון יותר KV cache ככל שההקשר גדל.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_193" level="5">
+    <prompt lang="he">למה עלות ה-attention של ה-prefill גדלה מהר יותר מליניארית עם אורך ה-prompt?</prompt>
+    <answer correct="false">prompts ארוכים עוברים tokenization פעמיים</answer>
+    <answer correct="false">המשקלים נטענים מחדש לכל טוקן</answer>
+    <answer correct="false">ספקים מוסיפים עמלה על prompts ארוכים</answer>
+    <answer correct="true">כל טוקן מתייחס לכל טוקן שלפניו</answer>
+    <explanation lang="he">attention מלא משווה כל טוקן לכל הקודמים, בערך n²/2 זוגות ל-n טוקנים, ולכן הכפלת prompt ארוך מכפילה בערך פי 4 את העלות הזאת.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_194" level="5">
+    <prompt lang="he">איך FlashAttention מאיץ את חישוב ה-attention?</prompt>
+    <answer correct="false">הוא מקרב את ה-attention ומאבד מעט דיוק</answer>
+    <answer correct="false">הוא מדלג על חצי מהטוקנים</answer>
+    <answer correct="true">חישוב באריחים, מדויק ועם פחות קריאות</answer>
+    <answer correct="false">הוא מעביר את ה-attention ל-CPU</answer>
+    <explanation lang="he">FlashAttention מחשב attention מדויק באריחים שנשמרים בזיכרון המהיר שעל השבב, בלי לכתוב את מטריצת ה-attention המלאה לזיכרון ה-GPU.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_195" level="5">
+    <prompt lang="he">איך אפשר להשתמש בבטחה ב-GPU מסוג spot להסקה חיה ורגישה ל-latency?</prompt>
+    <answer correct="false">כל התעבורה על spot, בלי גיבוי</answer>
+    <answer correct="true">שילוב עם on-demand וריקון בהתראה</answer>
+    <answer correct="false">spot רק בשעות השיא</answer>
+    <answer correct="false">כיבוי בדיקות התקינות בכל שרתי ה-spot</answer>
+    <explanation lang="he">משאירים בסיס על on-demand או קיבולת שמורה, מוסיפים spot לרפליקות נוספות, ומפסיקים לנתב לשרת ברגע שמגיעה התראה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_196" level="5">
+    <prompt lang="he">שירות חייב לשמור על זמן לטוקן פלט מתחת ל-50 ms. איך כדאי לקבוע את ה-batch size?</prompt>
+    <answer correct="true">ה-batch הגדול ביותר שעדיין עומד ב-50 ms</answer>
+    <answer correct="false">batch של 1 לכל בקשה</answer>
+    <answer correct="false">גדול ככל שזיכרון ה-GPU יכול להכיל בכלל</answer>
+    <answer correct="false">אקראי לכל בקשה כדי לפזר עומס</answer>
+    <explanation lang="he">batch גדול מעלה throughput אבל מאט כל צעד. מודדים TPOT מול גודל ה-batch ועובדים ב-batch הגדול ביותר שבתוך ה-SLO.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_197" level="5">
+    <prompt lang="he">במה Medusa ו-EAGLE שונים מ-speculative decoding קלאסי?</prompt>
+    <answer correct="false">הם צריכים מודל טיוטה גדול פי עשרה</answer>
+    <answer correct="false">הם מריצים את הטיוטה על שרת נפרד ורחוק</answer>
+    <answer correct="false">הם עובדים רק על מעבדי CPU</answer>
+    <answer correct="true">הטיוטה מראשים נוספים, לא ממודל נפרד</answer>
+    <explanation lang="he">Medusa מוסיף ראשי פענוח נוספים, ו-EAGLE ראש טיוטה קל על התכונות של מודל המטרה עצמו, כך שלא צריך להגיש מודל טיוטה נפרד.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_198" level="5">
+    <prompt lang="he">prompt lookup decoding מציע טוקני טיוטה בהעתקה מה-prompt. איזו משימה מרוויחה ממנו יותר מכול?</prompt>
+    <answer correct="false">כתיבת שיר ארוך מ-prompt של שורה</answer>
+    <answer correct="false">מענה על שאלות כן ולא קצרות</answer>
+    <answer correct="true">עריכת קובץ ארוך שרובו נשאר</answer>
+    <answer correct="false">תרגום טקסט לשפה אחרת</answer>
+    <explanation lang="he">כשהפלט חוזר על קטעים ארוכים מהקלט, כמו בעריכת קוד או בשכתוב, טיוטות שהועתקו מה-prompt מתקבלות לעתים קרובות כמעט בלי עלות.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_199" level="5">
+    <prompt lang="he">התעבורה קופצת פי 10 בתוך דקה ומקבלת שגיאות 429, למרות שהיא מתחת למגבלות. מה הסיבה הסבירה?</prompt>
+    <answer correct="true">מגבלה על קצב הגידול של השימוש</answer>
+    <answer correct="false">מפתח ה-API פג באותו רגע</answer>
+    <answer correct="false">הספק שינה את שם המודל</answer>
+    <answer correct="false">קריאות מהמטמון נספרות כפול בפרצים</answer>
+    <explanation lang="he">ספקים מסוימים, ובהם Anthropic, מגבילים את קצב הגידול בשימוש (ramp limits). מתחילים משימות גדולות לאט ומעלים תעבורה בהדרגה.</explanation>
+  </question>
+  <question id="prog_aijob_inference_economics_200" level="5">
+    <prompt lang="he">אשכול GPU באירוח עצמי רץ בניצולת של 50%. מה העלות השולית של בקשה נוספת אחת?</prompt>
+    <answer correct="false">כמו העלות הממוצעת לבקשה</answer>
+    <answer correct="true">קרובה לאפס, עד שנגמרת הקיבולת</answer>
+    <answer correct="false">פי שניים מהעלות הממוצעת לבקשה</answer>
+    <answer correct="false">העלות החודשית המלאה של GPU אחד</answer>
+    <explanation lang="he">GPU בבעלות או בשמירה הם עלות קבועה. קיבולת פנויה הופכת בקשות נוספות לכמעט חינמיות, ואילו ב-API משלמים שולית על כל טוקן.</explanation>
+  </question>
+</question-bank>

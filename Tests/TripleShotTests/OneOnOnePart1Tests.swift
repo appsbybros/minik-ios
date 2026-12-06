@@ -2,7 +2,8 @@ import Foundation
 import XCTest
 @testable import MinikTripleShot
 
-// Parity tests for area s-one1 (spec 15-one1): TripleShotOneOnOneFragment.kt lines 1-1794 and both layouts.
+// Parity tests for area s-one1 (spec 15-one1): TripleShotOneOnOneFragment.kt lines 1-1627 (Android f5bc7f9) and both
+// layouts.
 //
 // Golden vectors come from the snapshot's own Kotlin (dd722e5): the model files compiled unchanged plus verbatim
 // copies of the fragment's formula members, run on the JVM with kotlin-stdlib 2.3.21
@@ -13,9 +14,20 @@ import XCTest
 // baseShotChance (every roster profile, zone and finish), currentRecentMovementIntensity (300 ms hold, 620 ms decay,
 // fake clock) and the view trees of res/layout and res/layout-land (ids, classes, visibility, px sizes, margins,
 // text sizes, constraints) plus the iOS-only exit control.
-// Not covered (they read the live court: shot contest, zone, defender geometry): calculateHumanShotChance,
-// calculateBotShotChance, shouldBotJumpOnRealShot and the meter pose pull; the harness checks their formulas against
-// spec 15 section 7.4 (HUMAN / BOTPCT / JUMP / POSE lines of golden.txt).
+// Not covered (they read the live court: shot contest, zone, defender geometry): humanBaseChance,
+// calculateBotShotChance, shouldBotJumpOnRealShot and the release-meter pose pull.
+// Android 6b21d6b (d01feaf) changed the roster's ratings (the owner's values of 2026-12-03): the BASE rows of the
+// characters whose inside, mid-range or three-point changed and the one BITE row whose result follows Flare's new Ball
+// handling (82) were recomputed with the same Float formulas and Kotlin's XorWow random; every other row is unchanged
+// (the same computation reproduces each of them bit for bit).
+// Android f5bc7f9 lowered MIN_SHOT_CHANCE_PERCENT from 8 to 5 (the shown % is the rolled %, like ShotRelease.chance):
+// the dd722e5 golden rows with a chance below the minimum (3) were generated with the old clamp, so the sweep checks
+// them as "exactly the minimum chance" instead.
+// Android 6b21d6b (d01feaf) changed the roster's ratings (the owner's new values, Kyra and Gaya apart). The
+// rating-dependent rows (BASE: 20 rows of Maya, Mia, Comet, Gaya, Kyra and Ace 23; BITE: FLARE vs Coach 67, seed
+// 31337, sequence 2, history t,t,t now false) were recomputed in Float32 from the 6b21d6b Kotlin formulas and ratings,
+// with Kotlin's XorWow Random and Java's List.hashCode, by a script that reproduces every previous BASE and BITE row
+// exactly from the fea74ed Kotlin.
 
 final class OneOnOnePart1Tests: XCTestCase {
 
@@ -27,13 +39,21 @@ final class OneOnOnePart1Tests: XCTestCase {
         super.tearDown()
     }
 
+    /// The JVM goldens come from the fragment before defender levels (dd722e5), whose defender is today's TOUGH:
+    /// TOUGH's `fakeBiteChance` returns the chance unchanged (fakeDisciplineScale 1) and its realShotJumpScale and
+    /// shotContestPenaltyScale are 1. A fragment's own default is DefenseLevel.DEFAULT (NORMAL, Android f5bc7f9), so
+    /// the tests set the level exactly as onCreate does from ARG_DEFENSE_LEVEL (`defenseLevel = fromName(arg)`,
+    /// `botDefense = DefenseTuning.oneOnOne(defenseLevel)`).
     private func makeFragment(seed: Int64 = 31337,
                               human: String = TripleShotCharacterRoster.ID_WOMAN_DARK,
-                              bot: String = "nova") -> TripleShotOneOnOneFragment {
+                              bot: String = "nova",
+                              defense: DefenseLevel = .TOUGH) -> TripleShotOneOnOneFragment {
         let fragment = TripleShotOneOnOneFragment()
         fragment.seed = seed
         fragment.humanProfile = TripleShotCharacterRoster.find(id: human)!
         fragment.botProfile = TripleShotCharacterRoster.find(id: bot)!
+        fragment.defenseLevel = defense
+        fragment.botDefense = DefenseTuning.oneOnOne(level: defense)
         return fragment
     }
 
@@ -90,20 +110,34 @@ final class OneOnOnePart1Tests: XCTestCase {
     }
 
     /// JVM sweep: 6 seeds (incl. 0, negative, Long.MAX_VALUE), both salts, sequences up to Long.MAX_VALUE (wrapping
-    /// products), chances 3..120 (clamped to 8..95), every zone and finish.
+    /// products), chances 8..120 (clamped to ..95), every zone and finish. The chance-3 rows (dd722e5 clamped them
+    /// to 8) are checked against the new minimum: a chance below 5 rolls exactly like 5.
     func testChanceDrivenSkillJvmSweep() {
         let base = ShotSkill(aimError: 0.5, powerError: -0.25, arcError: 0.125, rawPeakGyro: 3, rawReleasePitchDeg: 4)
         var fragments: [Int64: TripleShotOneOnOneFragment] = [:]
         var checked = 0
+        var clamped = 0
+        XCTAssertEqual(TripleShotOneOnOneFragment.MIN_SHOT_CHANCE_PERCENT, 5)
         for f in lines(OneOnOnePart1Tests.chanceDrivenSkillData) {
             // CDS seed salt sequence chance zone finish aimBits powerBits arcBits gyroBits pitchBits
             let seed = Int64(f[1])!
             let fragment = fragments[seed] ?? makeFragment(seed: seed)
             fragments[seed] = fragment
             let salt = f[2] == "HUMAN" ? OneOnOnePart1Tests.HUMAN_SHOT_ROLL_SALT : OneOnOnePart1Tests.BOT_SHOT_ROLL_SALT
-            let skill = fragment.chanceDrivenSkill(baseSkill: base, chancePercent: Int(f[4])!, sequence: Int64(f[3])!,
+            let chance = Int(f[4])!
+            let skill = fragment.chanceDrivenSkill(baseSkill: base, chancePercent: chance, sequence: Int64(f[3])!,
                                                    salt: salt, zone: zone(f[5]), finish: finish(f[6]))
             let label = f.joined(separator: " ")
+            if chance < TripleShotOneOnOneFragment.MIN_SHOT_CHANCE_PERCENT {
+                let atMinimum = fragment.chanceDrivenSkill(
+                    baseSkill: base, chancePercent: TripleShotOneOnOneFragment.MIN_SHOT_CHANCE_PERCENT,
+                    sequence: Int64(f[3])!, salt: salt, zone: zone(f[5]), finish: finish(f[6]))
+                XCTAssertEqual(skill.aimError.bitPattern, atMinimum.aimError.bitPattern, label)
+                XCTAssertEqual(skill.powerError.bitPattern, atMinimum.powerError.bitPattern, label)
+                XCTAssertEqual(skill.arcError.bitPattern, atMinimum.arcError.bitPattern, label)
+                clamped += 1
+                continue
+            }
             XCTAssertEqual(skill.aimError.bitPattern, bits(f[7]), label)
             XCTAssertEqual(skill.powerError.bitPattern, bits(f[8]), label)
             XCTAssertEqual(skill.arcError.bitPattern, bits(f[9]), label)
@@ -111,12 +145,13 @@ final class OneOnOnePart1Tests: XCTestCase {
             XCTAssertEqual(skill.rawReleasePitchDeg.bitPattern, bits(f[11]), label)
             checked += 1
         }
-        XCTAssertEqual(checked, 2700)
+        XCTAssertEqual(checked, 2400)
+        XCTAssertEqual(clamped, 300)
     }
 
     // MARK: Bot pump-fake read
 
-    /// Spec 15 section 7.4 bite table: Maya vs Mia Essence Skies, seed 31337.
+    /// Spec 15 section 7.4 bite table: Maya vs Mia (id "nova"), seed 31337.
     func testBotBiteSpecTable() {
         let rows: [(Int64, [Bool], Bool)] = [
             (0, [], true), (0, [true], true), (0, [false], true), (0, [true, true], false),
@@ -145,6 +180,42 @@ final class OneOnOnePart1Tests: XCTestCase {
             checked += 1
         }
         XCTAssertEqual(checked, 1125)
+    }
+
+    /// A new fragment (no ARG_DEFENSE_LEVEL read yet) has the NORMAL defender, as Kotlin's field initialiser.
+    func testFragmentDefaultDefenderIsNormal() {
+        let fragment = TripleShotOneOnOneFragment()
+        XCTAssertEqual(fragment.defenseLevel, DefenseLevel.NORMAL)
+        XCTAssertEqual(fragment.botDefense, DefenseTuning.oneOnOne(level: .NORMAL))
+    }
+
+    /// Easier defenders bite at least as often (Android 151bb6a): the same seeded draw is compared with a chance that
+    /// is never lower than TOUGH's (`1 - (1 - c) * scale`, scale 0.75 on NORMAL and 0.5 on EASY; TOUGH keeps c). So
+    /// on the JVM sweep every TOUGH bite is a NORMAL bite and every NORMAL bite an EASY bite. No new goldens: only
+    /// this ordering, which follows from the formula, is checked.
+    func testEasierDefendersBiteAtLeastAsOftenAsTough() {
+        XCTAssertEqual(DefenseTuning.oneOnOne(level: .TOUGH).fakeBiteChance(baseChance: 0.37), 0.37)
+        var tough = 0
+        var normal = 0
+        var easy = 0
+        for f in lines(OneOnOnePart1Tests.biteData) {
+            var bites: [Bool] = []
+            for level in [DefenseLevel.TOUGH, DefenseLevel.NORMAL, DefenseLevel.EASY] {
+                let fragment = makeFragment(seed: Int64(f[3])!, human: f[1], bot: f[2], defense: level)
+                fragment.shotSequence = Int64(f[4])!
+                fragment.recentHumanShotFakes = history(f[5])
+                bites.append(fragment.shouldBotBiteOnCurrentGather())
+            }
+            let label = f.joined(separator: " ")
+            XCTAssertEqual(bites[0], f[6] == "true", label)
+            if bites[0] { XCTAssertTrue(bites[1], "NORMAL must bite where TOUGH bites: \(label)") }
+            if bites[1] { XCTAssertTrue(bites[2], "EASY must bite where NORMAL bites: \(label)") }
+            if bites[0] { tough += 1 }
+            if bites[1] { normal += 1 }
+            if bites[2] { easy += 1 }
+        }
+        XCTAssertLessThanOrEqual(tough, normal)
+        XCTAssertLessThanOrEqual(normal, easy)
     }
 
     // MARK: Fake history
@@ -177,12 +248,14 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(checked, TripleShotCharacterRoster.all.count * 9)
     }
 
-    /// Spec 15 section 7.4 roster table: settled open base % (Float32 truncation).
+    /// Spec 15 section 7.4 roster table: settled open base % (Float32 truncation). Android 6b21d6b (d01feaf): Maya's
+    /// mid-range is 85 (was 83), so her mid-range base is 77 (was 76).
     func testSettledOpenBasePercentMaya() {
         let fragment = makeFragment()
         let maya = TripleShotCharacterRoster.womanDark
         XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .INSIDE, finish: .JUMPER).toInt(), 82)
-        XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .MID_RANGE, finish: .JUMPER).toInt(), 76)
+        // Android 6b21d6b: Maya's Mid-range 85 (was 83): 38 + 85 * 0.46 = 77.1.
+        XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .MID_RANGE, finish: .JUMPER).toInt(), 77)
         XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .THREE_POINT, finish: .JUMPER).toInt(), 70)
         XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .THREE_POINT, finish: .LAYUP).toInt(), 86)
         XCTAssertEqual(fragment.baseShotChance(profile: maya, zone: .INSIDE, finish: .DUNK).toInt(), 90)
@@ -231,13 +304,15 @@ final class OneOnOnePart1Tests: XCTestCase {
         // Child order of the XML root, plus the iOS-only exit control before the result overlay.
         let order = group.children.map { $0.viewId ?? "" }
         XCTAssertEqual(order, [R.id.oneOnOneBackground, R.id.oneOnOneCourtView, R.id.oneOnOneHudCard,
-                               R.id.oneOnOneShotMeterCard, R.id.oneOnOneQuestionCard, R.id.oneOnOneControls,
-                               TripleShotOneOnOneLayouts.IOS_EXIT_CONTROL_ID, R.id.oneOnOneResultOverlay])
+                               R.id.oneOnOneShotMeterCard, R.id.oneOnOneShotResultCard, R.id.oneOnOneQuestionCard,
+                               R.id.oneOnOneControls, TripleShotOneOnOneLayouts.IOS_EXIT_CONTROL_ID,
+                               R.id.oneOnOneResultOverlay])
         let background = assertView(root, R.id.oneOnOneBackground, AImageView.self)
         XCTAssertEqual(background.scaleType, AImageView.ScaleType.MATRIX)
         _ = assertView(root, R.id.oneOnOneCourtView, TripleShotCourtView.self)
         for id in [R.id.oneOnOneHumanScore, R.id.oneOnOneBotScore, R.id.oneOnOnePossession, R.id.oneOnOneStatus,
-                   R.id.oneOnOneShotChanceText, R.id.oneOnOneResultTitle, R.id.oneOnOneResultScore,
+                   R.id.oneOnOneReleaseHint, R.id.oneOnOneShotResultPercent, R.id.oneOnOneShotResultWord,
+                   R.id.oneOnOneResultTitle, R.id.oneOnOneResultScore,
                    R.id.oneOnOneQuestionTitle, R.id.oneOnOneQuestionPrompt, R.id.oneOnOneQuestionFeedback] {
             _ = assertView(root, id, ATextView.self)
         }
@@ -251,13 +326,38 @@ final class OneOnOnePart1Tests: XCTestCase {
                    R.id.oneOnOneQuestionAnswer4, R.id.oneOnOneHomeButton, R.id.oneOnOneAgainButton] {
             XCTAssertFalse(assertView(root, id, AButton.self).isAllCaps, id)
         }
-        let meter = assertView(root, R.id.oneOnOneShotMeter, AProgressBar.self)
-        XCTAssertEqual(meter.progressStyle, AProgressBar.Style.HORIZONTAL)
-        XCTAssertEqual(meter.max, 95)
-        XCTAssertEqual(meter.progress, 0)
-        XCTAssertEqual(meter.progressTintList?.defaultColor, argbInt(0xFF087E70))
-        XCTAssertEqual(meter.progressBackgroundTintList?.defaultColor, argbInt(0xFFD8E5E1))
-        XCTAssertEqual(assertView(root, R.id.oneOnOneShotMeterCard, ACardView.self).visibility, AView.GONE)
+        // The release meter replaced the ProgressBar and its chance text (Android aa30d9b).
+        let meter = assertView(root, R.id.oneOnOneReleaseMeter, OneOnOneReleaseMeterView.self)
+        XCTAssertEqual(meter.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(meter.progress01, 0)
+        let meterCard = assertView(root, R.id.oneOnOneShotMeterCard, ACardView.self)
+        XCTAssertEqual(meterCard.visibility, AView.GONE)
+        XCTAssertTrue(meter.parentGroup?.parentGroup === meterCard)
+        let hint = assertView(root, R.id.oneOnOneReleaseHint, ATextView.self)
+        XCTAssertEqual(hint.text, AResources.getString(R.string.minik_swish_release_hint))
+        XCTAssertFalse(hint.includeFontPadding)
+        XCTAssertEqual(hint.currentTextColor, argbInt(0xFF142129))
+        XCTAssertEqual((hint.layoutParams as? ALinearLayout.LayoutParams)?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        // The big % card: hidden until the ball leaves the hand; the word's colour is set by the game.
+        let resultChance = assertView(root, R.id.oneOnOneShotResultCard, ACardView.self)
+        XCTAssertEqual(resultChance.visibility, AView.GONE)
+        XCTAssertEqual(resultChance.cardBackgroundColor.defaultColor, argbInt(0xF5FFFDF8))
+        XCTAssertEqual(resultChance.strokeColor, argbInt(0xB0087E70))
+        XCTAssertEqual(resultChance.strokeWidth, px(2))
+        XCTAssertEqual(resultChance.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual((resultChance.layoutParams as? AConstraintLayout.LayoutParams)?.topToBottom, R.id.oneOnOneHudCard)
+        let percent = assertView(root, R.id.oneOnOneShotResultPercent, ATextView.self)
+        XCTAssertFalse(percent.includeFontPadding)
+        XCTAssertEqual(percent.currentTextColor, argbInt(0xFF142129))
+        XCTAssertEqual(percent.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        let word = assertView(root, R.id.oneOnOneShotResultWord, ATextView.self)
+        XCTAssertFalse(word.includeFontPadding)
+        let resultContent = percent.parentGroup as! ALinearLayout
+        XCTAssertTrue(word.parentGroup === resultContent)
+        XCTAssertTrue(resultContent.parentGroup === resultChance)
+        XCTAssertEqual(resultContent.orientation, ALinearLayout.VERTICAL)
+        XCTAssertEqual((resultContent.layoutParams as? AFrameLayout.LayoutParams)?.gravity, AGravity.CENTER)
+        XCTAssertEqual(resultContent.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
         let question = assertView(root, R.id.oneOnOneQuestionCard, ACardView.self)
         XCTAssertEqual(question.visibility, AView.GONE)
         XCTAssertTrue(question.isClickable)
@@ -271,10 +371,44 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual((overlay.background as? AColorDrawable)?.color, argbInt(0xB8000000))
         XCTAssertEqual(overlay.elevation, 0)
         let status = assertView(root, R.id.oneOnOneStatus, ATextView.self)
-        XCTAssertEqual(status.maxLines, 2)
+        // Android 2ba5512: no maxLines (and no ellipsize) on the status line in either layout.
+        XCTAssertEqual(status.maxLines, Int(Int32.max))
+        XCTAssertNil(status.ellipsize)
         XCTAssertEqual(status.text, AResources.getString(R.string.minik_swish_one_on_one_start_hint))
-        XCTAssertEqual(assertView(root, R.id.oneOnOneShotChanceText, ATextView.self).text,
-                       AResources.getString(R.string.minik_swish_one_on_one_shot_quality_default))
+        // Android 6b21d6b (832ae1e): the question card's only child is a vertical LinearLayout (match x wrap) holding
+        // oneOnOneQuestionScroll (match x 0dp, weight 1, no fillViewport, overScrollMode never: as tall as the question
+        // and answers, scrolling only when the card has no more room) and, below it, the row of Continue and Exit
+        // game, never cut off. The prompt has no maxLines.
+        let questionScroll = assertView(root, R.id.oneOnOneQuestionScroll, AScrollView.self)
+        XCTAssertEqual(question.children.count, 1)
+        let cardColumn = question.children.first as! ALinearLayout
+        XCTAssertEqual(cardColumn.orientation, ALinearLayout.VERTICAL)
+        XCTAssertEqual(cardColumn.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(cardColumn.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(cardColumn.children.count, 2)
+        XCTAssertTrue(cardColumn.children.first === questionScroll)
+        XCTAssertFalse(questionScroll.isFillViewport)
+        XCTAssertEqual(questionScroll.overScrollMode, AView.OVER_SCROLL_NEVER)
+        let scrollParams = questionScroll.layoutParams as! ALinearLayout.LayoutParams
+        XCTAssertEqual(scrollParams.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(scrollParams.height, 0)
+        XCTAssertEqual(scrollParams.weight, 1)
+        let questionColumn = assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).parentGroup!
+        XCTAssertTrue(questionColumn.parentGroup === questionScroll)
+        XCTAssertEqual(questionScroll.children.count, 1)
+        XCTAssertEqual(questionColumn.paddingBottom, 0)
+        XCTAssertTrue(assertView(root, R.id.oneOnOneQuestionFeedback, ATextView.self).parentGroup === questionColumn)
+        // Continue and Exit game are outside the scroll, in the card's second row.
+        let actions = cardColumn.children[1] as! ALinearLayout
+        XCTAssertTrue(assertView(root, R.id.oneOnOneQuestionContinue, AButton.self).parentGroup === actions)
+        XCTAssertTrue(assertView(root, R.id.oneOnOneQuestionExit, AButton.self).parentGroup === actions)
+        XCTAssertEqual(actions.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(actions.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(actions.paddingTop, 0)
+        XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionPrompt, ATextView.self).maxLines, Int(Int32.max))
+        let questionCardParams = question.layoutParams as! AConstraintLayout.LayoutParams
+        XCTAssertTrue(questionCardParams.constrainedHeight)
+        XCTAssertEqual(questionCardParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
         XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionPrompt, ATextView.self).rawTextDirection,
                        AView.TEXT_DIRECTION_LOCALE)
         let exit = assertView(root, TripleShotOneOnOneLayouts.IOS_EXIT_CONTROL_ID, AImageView.self)
@@ -304,9 +438,33 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertNil(assertView(root, R.id.oneOnOneStatus, ATextView.self).ellipsize)
         let meterCard = assertView(root, R.id.oneOnOneShotMeterCard, ACardView.self)
         let meterParams = meterCard.layoutParams as! AConstraintLayout.LayoutParams
-        XCTAssertEqual(meterParams.width, px(220))
+        XCTAssertEqual(meterParams.width, px(250))
         XCTAssertEqual(meterParams.topToBottom, R.id.oneOnOneHudCard)
-        XCTAssertEqual(assertView(root, R.id.oneOnOneShotMeter, AProgressBar.self).layoutParams?.height, px(8))
+        let meterContent = assertView(root, R.id.oneOnOneReleaseMeter, OneOnOneReleaseMeterView.self).parentGroup!
+        XCTAssertEqual(meterContent.paddingLeft, px(14))
+        XCTAssertEqual(meterContent.paddingTop, px(8))
+        XCTAssertEqual(meterContent.paddingBottom, px(8))
+        XCTAssertEqual(assertView(root, R.id.oneOnOneReleaseMeter, OneOnOneReleaseMeterView.self).layoutParams?.height, px(24))
+        let hint = assertView(root, R.id.oneOnOneReleaseHint, ATextView.self)
+        XCTAssertEqual((hint.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(4))
+        XCTAssertEqual(hint.textSize, Float(ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_SP, 14)))
+        let resultChance = assertView(root, R.id.oneOnOneShotResultCard, ACardView.self)
+        let resultChanceParams = resultChance.layoutParams as! AConstraintLayout.LayoutParams
+        XCTAssertEqual(resultChanceParams.topMargin, px(8))
+        XCTAssertEqual(resultChanceParams.startToStart, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(resultChanceParams.endToEnd, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(resultChance.minimumWidth, px(170))
+        XCTAssertEqual(resultChance.radius, Float(20) * AResources.displayMetrics.density)
+        XCTAssertEqual(resultChance.cardElevation, Float(6) * AResources.displayMetrics.density)
+        let percent = assertView(root, R.id.oneOnOneShotResultPercent, ATextView.self)
+        XCTAssertEqual(percent.textSize, Float(ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_SP, 38)))
+        let resultContent = percent.parentGroup!
+        XCTAssertEqual(resultContent.paddingLeft, px(22))
+        XCTAssertEqual(resultContent.paddingTop, px(4))
+        XCTAssertEqual(resultContent.paddingBottom, px(11))
+        let word = assertView(root, R.id.oneOnOneShotResultWord, ATextView.self)
+        XCTAssertEqual(word.textSize, Float(ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_SP, 16)))
+        XCTAssertEqual((word.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(2))
         // The portrait legacy round controls set textAllCaps false; the 1dp fake button keeps the Material default.
         for id in [R.id.oneOnOneShootButton, R.id.oneOnOneBlockButton, R.id.oneOnOneJumpButton] {
             let control = assertView(root, id, TripleShotButton.self)
@@ -334,7 +492,30 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(exitButton.insetTop, 0)
         XCTAssertEqual(exitButton.insetBottom, 0)
         XCTAssertEqual(exitButton.paddingLeft, px(10))
-        XCTAssertEqual(exitButton.layoutParams?.height, px(36))
+        XCTAssertEqual(exitButton.layoutParams?.height, px(48))
+        // Android 6b21d6b (832ae1e): far enough below the answers not to be tapped by mistake; the card is match_parent
+        // wide (not 0dp); the question column pads 12dp at the start, top and end, Continue and Exit game's column at
+        // the start, end and bottom.
+        XCTAssertEqual((exitButton.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(26))
+        XCTAssertEqual((exitButton.layoutParams as? ALinearLayout.LayoutParams)?.gravity, AGravity.CENTER_HORIZONTAL)
+        let questionCard = assertView(root, R.id.oneOnOneQuestionCard, ACardView.self)
+        let questionCardParams = questionCard.layoutParams as! AConstraintLayout.LayoutParams
+        XCTAssertEqual(questionCardParams.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(questionCardParams.marginStart, px(14))
+        XCTAssertEqual(questionCardParams.marginEnd, px(14))
+        XCTAssertEqual(questionCardParams.topToBottom, R.id.oneOnOneHudCard)
+        XCTAssertEqual(questionCardParams.verticalBias, 0)
+        let questionColumn = assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).parentGroup!
+        XCTAssertEqual(questionColumn.paddingLeft, px(12))
+        XCTAssertEqual(questionColumn.paddingTop, px(12))
+        XCTAssertEqual(questionColumn.paddingRight, px(12))
+        let actions = exitButton.parentGroup as! ALinearLayout
+        XCTAssertEqual(actions.orientation, ALinearLayout.VERTICAL)
+        XCTAssertEqual(actions.paddingLeft, px(12))
+        XCTAssertEqual(actions.paddingRight, px(12))
+        XCTAssertEqual(actions.paddingBottom, px(12))
+        XCTAssertEqual((assertView(root, R.id.oneOnOneQuestionContinue, AButton.self).layoutParams
+                            as? ALinearLayout.LayoutParams)?.topMargin, px(9))
         let resultCard = assertView(root, R.id.oneOnOneResultTitle, ATextView.self).parentGroup!.parentGroup as! ACardView
         XCTAssertEqual((resultCard.layoutParams as? AFrameLayout.LayoutParams)?.leftMargin, px(26))
         XCTAssertEqual(resultCard.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
@@ -354,20 +535,45 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(hud.radius, Float(16) * AResources.displayMetrics.density)
         XCTAssertEqual(hud.cardElevation, Float(4) * AResources.displayMetrics.density)
         let status = assertView(root, R.id.oneOnOneStatus, ATextView.self)
-        XCTAssertEqual(status.ellipsize, ATextUtils.TruncateAt.END)
         XCTAssertEqual(status.textSize, Float(ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_SP, 9.5)))
         let meterCard = assertView(root, R.id.oneOnOneShotMeterCard, ACardView.self)
         let meterParams = meterCard.layoutParams as! AConstraintLayout.LayoutParams
-        XCTAssertEqual(meterParams.width, px(205))
+        XCTAssertEqual(meterParams.width, px(230))
         XCTAssertEqual(meterParams.marginStart, px(8))
         XCTAssertEqual(meterParams.endToEnd, AConstraintLayout.LayoutParams.UNSET)
-        XCTAssertEqual(assertView(root, R.id.oneOnOneShotMeter, AProgressBar.self).layoutParams?.height, px(7))
+        let meterContent = assertView(root, R.id.oneOnOneReleaseMeter, OneOnOneReleaseMeterView.self).parentGroup!
+        XCTAssertEqual(meterContent.paddingLeft, px(12))
+        XCTAssertEqual(meterContent.paddingTop, px(6))
+        XCTAssertEqual(assertView(root, R.id.oneOnOneReleaseMeter, OneOnOneReleaseMeterView.self).layoutParams?.height, px(20))
+        let hint = assertView(root, R.id.oneOnOneReleaseHint, ATextView.self)
+        XCTAssertEqual((hint.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(3))
+        XCTAssertEqual(hint.textSize, Float(ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_SP, 12.5)))
+        let resultChance = assertView(root, R.id.oneOnOneShotResultCard, ACardView.self)
+        let resultChanceParams = resultChance.layoutParams as! AConstraintLayout.LayoutParams
+        XCTAssertEqual(resultChanceParams.marginStart, px(8))
+        XCTAssertEqual(resultChanceParams.topMargin, px(6))
+        XCTAssertEqual(resultChanceParams.endToEnd, AConstraintLayout.LayoutParams.UNSET)
+        XCTAssertEqual(resultChance.minimumWidth, px(160))
+        XCTAssertEqual(resultChance.radius, Float(18) * AResources.displayMetrics.density)
+        XCTAssertEqual(resultChance.cardElevation, Float(5) * AResources.displayMetrics.density)
+        let percent = assertView(root, R.id.oneOnOneShotResultPercent, ATextView.self)
+        XCTAssertEqual(percent.textSize, Float(ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_SP, 34)))
+        let resultContent = percent.parentGroup!
+        XCTAssertEqual(resultContent.paddingLeft, px(18))
+        XCTAssertEqual(resultContent.paddingTop, px(2))
+        XCTAssertEqual(resultContent.paddingBottom, px(9))
+        let word = assertView(root, R.id.oneOnOneShotResultWord, ATextView.self)
+        XCTAssertEqual(word.textSize, Float(ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_SP, 14)))
+        XCTAssertEqual((word.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(1))
         let question = assertView(root, R.id.oneOnOneQuestionCard, ACardView.self)
         let questionParams = question.layoutParams as! AConstraintLayout.LayoutParams
         XCTAssertEqual(questionParams.width, px(560))
         XCTAssertEqual(questionParams.topToTop, AConstraintLayout.LayoutParams.PARENT_ID)
         XCTAssertEqual(questionParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
-        XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionPrompt, ATextView.self).maxLines, 3)
+        // Android 2ba5512: 6dp above and below the card, which never grows past the screen (then it scrolls).
+        XCTAssertEqual(questionParams.topMargin, px(6))
+        XCTAssertEqual(questionParams.bottomMargin, px(6))
+        XCTAssertEqual(questionParams.verticalBias, 0.5)
         // Landscape uses plain MaterialButtons in a 2x2 grid.
         let answer1 = assertView(root, R.id.oneOnOneQuestionAnswer1, AButton.self)
         let answer2 = assertView(root, R.id.oneOnOneQuestionAnswer2, AButton.self)
@@ -382,7 +588,22 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertTrue(continueButton.parentGroup === exitButton.parentGroup)
         XCTAssertEqual(continueButton.layoutParams?.width, px(210))
         XCTAssertEqual(continueButton.layoutParams?.height, px(38))
-        XCTAssertEqual(exitButton.layoutParams?.height, px(34))
+        // 48dp in the XML (layout-land fragment_triple_shot_one_on_one.xml, unchanged since 6c38131).
+        XCTAssertEqual(exitButton.layoutParams?.height, px(48))
+        // Android 6b21d6b (832ae1e): Exit game 16dp below the row's top (was 10dp); the question column pads 10dp at the
+        // start, top and end, the button row (horizontal) at the start, end and bottom.
+        XCTAssertEqual((exitButton.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(16))
+        XCTAssertEqual((exitButton.layoutParams as? ALinearLayout.LayoutParams)?.marginStart, px(5))
+        XCTAssertEqual((continueButton.layoutParams as? ALinearLayout.LayoutParams)?.topMargin, px(4))
+        let questionColumn = assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).parentGroup!
+        XCTAssertEqual(questionColumn.paddingLeft, px(10))
+        XCTAssertEqual(questionColumn.paddingTop, px(10))
+        XCTAssertEqual(questionColumn.paddingRight, px(10))
+        let actions = exitButton.parentGroup as! ALinearLayout
+        XCTAssertEqual(actions.orientation, ALinearLayout.HORIZONTAL)
+        XCTAssertEqual(actions.paddingLeft, px(10))
+        XCTAssertEqual(actions.paddingRight, px(10))
+        XCTAssertEqual(actions.paddingBottom, px(10))
         let controls = assertView(root, R.id.oneOnOneControls, ACardView.self)
         XCTAssertEqual(controls.layoutParams?.width, px(1))
         // Landscape legacy controls: plain 1dp MaterialButtons with the Material defaults (all caps).
@@ -393,6 +614,14 @@ final class OneOnOnePart1Tests: XCTestCase {
             XCTAssertTrue(control.isAllCaps, id)
             XCTAssertEqual(control.layoutParams?.width, px(1), id)
         }
+        // Landscape Home is a filled pink MaterialButton with white text (Android 2150c8c), not a TripleShotButton:
+        // the game-over code must not need a TripleShotButton there (Android's cast crashed every landscape game end).
+        let home = assertView(root, R.id.oneOnOneHomeButton, AButton.self)
+        XCTAssertFalse(home is TripleShotButton)
+        XCTAssertEqual(home.buttonStyle, AButton.Style.FILLED)
+        XCTAssertEqual(home.currentTextColor, argbInt(0xFFFFFFFF))
+        XCTAssertEqual(home.backgroundTintList?.defaultColor, argbInt(0xFFE91E63))
+        XCTAssertEqual(home.cornerRadius, px(14))
         let resultCard = assertView(root, R.id.oneOnOneResultTitle, ATextView.self).parentGroup!.parentGroup as! ACardView
         XCTAssertEqual(resultCard.layoutParams?.width, px(520))
         XCTAssertEqual((resultCard.layoutParams as? AFrameLayout.LayoutParams)?.gravity, AGravity.CENTER)
@@ -3631,7 +3860,7 @@ BITE flare coach_67 31337 2 t,t,f false
 BITE flare coach_67 31337 2 f,f,t false
 BITE flare coach_67 31337 2 t,f,t false
 BITE flare coach_67 31337 2 f,t,t false
-BITE flare coach_67 31337 2 t,t,t true
+BITE flare coach_67 31337 2 t,t,t false
 BITE flare coach_67 31337 3 - false
 BITE flare coach_67 31337 3 f true
 BITE flare coach_67 31337 3 t false
@@ -4285,7 +4514,7 @@ BASE bob INSIDE DUNK 0x42a53333
 BASE bob MID_RANGE DUNK 0x42a53333
 BASE bob THREE_POINT DUNK 0x42a53333
 BASE woman_dark INSIDE JUMPER 0x42a4a3d7
-BASE woman_dark MID_RANGE JUMPER 0x42985c29
+BASE woman_dark MID_RANGE JUMPER 0x429a3334
 BASE woman_dark THREE_POINT JUMPER 0x428c47ae
 BASE woman_dark INSIDE LAYUP 0x42ad0a3e
 BASE woman_dark MID_RANGE LAYUP 0x42ad0a3e
@@ -4303,8 +4532,8 @@ BASE rooza INSIDE DUNK 0x42b7ae14
 BASE rooza MID_RANGE DUNK 0x42b7ae14
 BASE rooza THREE_POINT DUNK 0x42b7ae14
 BASE nova INSIDE JUMPER 0x42abae14
-BASE nova MID_RANGE JUMPER 0x429cf5c2
-BASE nova THREE_POINT JUMPER 0x428a51ec
+BASE nova MID_RANGE JUMPER 0x42a18f5c
+BASE nova THREE_POINT JUMPER 0x428e3d71
 BASE nova INSIDE LAYUP 0x42b27ae1
 BASE nova MID_RANGE LAYUP 0x42b27ae1
 BASE nova THREE_POINT LAYUP 0x42b27ae1
@@ -4330,29 +4559,29 @@ BASE coach_67 INSIDE DUNK 0x42b8cccd
 BASE coach_67 MID_RANGE DUNK 0x42b8cccd
 BASE coach_67 THREE_POINT DUNK 0x42b8cccd
 BASE zephyr INSIDE JUMPER 0x42a9eb85
-BASE zephyr MID_RANGE JUMPER 0x4296851f
-BASE zephyr THREE_POINT JUMPER 0x428470a4
+BASE zephyr MID_RANGE JUMPER 0x429b1eb8
+BASE zephyr THREE_POINT JUMPER 0x428b4ccd
 BASE zephyr INSIDE LAYUP 0x42b11eb8
 BASE zephyr MID_RANGE LAYUP 0x42b11eb8
 BASE zephyr THREE_POINT LAYUP 0x42b11eb8
 BASE zephyr INSIDE DUNK 0x42bef5c2
 BASE zephyr MID_RANGE DUNK 0x42bef5c2
 BASE zephyr THREE_POINT DUNK 0x42bef5c2
-BASE kyra INSIDE JUMPER 0x42a9eb85
-BASE kyra MID_RANGE JUMPER 0x4296851f
+BASE kyra INSIDE JUMPER 0x42abae14
+BASE kyra MID_RANGE JUMPER 0x429b1eb8
 BASE kyra THREE_POINT JUMPER 0x428470a4
-BASE kyra INSIDE LAYUP 0x42b11eb8
-BASE kyra MID_RANGE LAYUP 0x42b11eb8
-BASE kyra THREE_POINT LAYUP 0x42b11eb8
+BASE kyra INSIDE LAYUP 0x42b27ae1
+BASE kyra MID_RANGE LAYUP 0x42b27ae1
+BASE kyra THREE_POINT LAYUP 0x42b27ae1
 BASE kyra INSIDE DUNK 0x42bef5c2
 BASE kyra MID_RANGE DUNK 0x42bef5c2
 BASE kyra THREE_POINT DUNK 0x42bef5c2
-BASE kyra_original INSIDE JUMPER 0x42a9eb85
-BASE kyra_original MID_RANGE JUMPER 0x4296851f
-BASE kyra_original THREE_POINT JUMPER 0x428470a4
-BASE kyra_original INSIDE LAYUP 0x42b11eb8
-BASE kyra_original MID_RANGE LAYUP 0x42b11eb8
-BASE kyra_original THREE_POINT LAYUP 0x42b11eb8
+BASE kyra_original INSIDE JUMPER 0x42a828f6
+BASE kyra_original MID_RANGE JUMPER 0x429a3334
+BASE kyra_original THREE_POINT JUMPER 0x4289570a
+BASE kyra_original INSIDE LAYUP 0x42afc290
+BASE kyra_original MID_RANGE LAYUP 0x42afc290
+BASE kyra_original THREE_POINT LAYUP 0x42afc290
 BASE kyra_original INSIDE DUNK 0x42bef5c2
 BASE kyra_original MID_RANGE DUNK 0x42bef5c2
 BASE kyra_original THREE_POINT DUNK 0x42bef5c2
@@ -4365,12 +4594,12 @@ BASE flare THREE_POINT LAYUP 0x42b3d70a
 BASE flare INSIDE DUNK 0x42c0a3d7
 BASE flare MID_RANGE DUNK 0x42c0a3d7
 BASE flare THREE_POINT DUNK 0x42c0a3d7
-BASE ace_23 INSIDE JUMPER 0x42a828f6
+BASE ace_23 INSIDE JUMPER 0x42aacccd
 BASE ace_23 MID_RANGE JUMPER 0x429b1eb8
 BASE ace_23 THREE_POINT JUMPER 0x428e3d71
-BASE ace_23 INSIDE LAYUP 0x42afc290
-BASE ace_23 MID_RANGE LAYUP 0x42afc290
-BASE ace_23 THREE_POINT LAYUP 0x42afc290
+BASE ace_23 INSIDE LAYUP 0x42b1cccd
+BASE ace_23 MID_RANGE LAYUP 0x42b1cccd
+BASE ace_23 THREE_POINT LAYUP 0x42b1cccd
 BASE ace_23 INSIDE DUNK 0x42b9eb85
 BASE ace_23 MID_RANGE DUNK 0x42b9eb85
 BASE ace_23 THREE_POINT DUNK 0x42b9eb85

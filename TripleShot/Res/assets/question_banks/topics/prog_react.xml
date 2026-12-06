@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_react_001" level="1">
+    <prompt lang="he">מה זה React?</prompt>
+    <answer correct="false">מסד נתונים לאפליקציות אינטרנט</answer>
+    <answer correct="false">ספריית CSS לעיצוב דפים</answer>
+    <answer correct="true">ספריית JavaScript לבניית ממשקי משתמש</answer>
+    <answer correct="false">שפת תכנות חדשה שמחליפה את JavaScript</answer>
+    <explanation lang="he">React היא ספריית JavaScript לבניית ממשקי משתמש מקומפוננטות שאפשר להשתמש בהן שוב ושוב.</explanation>
+  </question>
+  <question id="prog_react_002" level="1">
+    <prompt lang="he">מה זו קומפוננטה ב-React?</prompt>
+    <answer correct="false">מחלקת CSS שמעצבת דף</answer>
+    <answer correct="true">יחידת ממשק לשימוש חוזר, לרוב פונקציה</answer>
+    <answer correct="false">קובץ תצורה ששומר את ההגדרות של האפליקציה</answer>
+    <answer correct="false">שרת ששולח HTML</answer>
+    <explanation lang="he">קומפוננטה היא חלק מהממשק שאפשר להשתמש בו שוב ושוב. כיום היא בדרך כלל פונקציית JavaScript שמחזירה JSX.</explanation>
+  </question>
+  <question id="prog_react_003" level="1">
+    <prompt lang="he">מה זה JSX?</prompt>
+    <answer correct="false">דפדפן חדש שנבנה בשביל React</answer>
+    <answer correct="true">תחביר לכתיבת markup בתוך JavaScript</answer>
+    <answer correct="false">פורמט JSON להגדרות של אפליקציית React</answer>
+    <answer correct="false">מעבד מקדים ל-CSS</answer>
+    <explanation lang="he">JSX הוא הרחבת תחביר שמאפשרת לכתוב markup שנראה כמו HTML בתוך קובצי JavaScript.</explanation>
+  </question>
+  <question id="prog_react_004" level="1">
+    <prompt lang="he">באיזה מאפיין קובעים מחלקת CSS לאלמנט ב-JSX?</prompt>
+    <answer correct="false">class</answer>
+    <answer correct="true">className</answer>
+    <answer correct="false">cssClass</answer>
+    <answer correct="false">styleName</answer>
+    <explanation lang="he">class היא מילה שמורה ב-JavaScript, ולכן ב-JSX משתמשים ב-className, כמו המאפיין באותו שם ב-DOM.</explanation>
+  </question>
+  <question id="prog_react_005" level="1">
+    <prompt lang="he">איך מכניסים ביטוי JavaScript לתוך JSX?</prompt>
+    <answer correct="false">בתוך מירכאות " "</answer>
+    <answer correct="false">בתוך &lt;% %&gt;</answer>
+    <answer correct="false">בתוך סוגריים מרובעים [ ]</answer>
+    <answer correct="true">בתוך סוגריים מסולסלים { }</answer>
+    <explanation lang="he">סוגריים מסולסלים מחזירים מ-markup ל-JavaScript, למשל &lt;h1&gt;{user.name}&lt;/h1&gt;.</explanation>
+  </question>
+  <question id="prog_react_006" level="1">
+    <prompt lang="he">איך צריך להתחיל שם של קומפוננטה שכתבנו כשמשתמשים בה ב-JSX?</prompt>
+    <answer correct="true">באות גדולה, כמו &lt;Header /&gt;</answer>
+    <answer correct="false">באות קטנה, כמו &lt;header /&gt;</answer>
+    <answer correct="false">במילה use, כמו &lt;useHeader /&gt;</answer>
+    <answer correct="false">בקו תחתון, כמו &lt;_header /&gt;</answer>
+    <explanation lang="he">JSX מתייחס לתגיות באותיות קטנות כאלמנטים מובנים של HTML, ולכן קומפוננטות שלנו חייבות להתחיל באות גדולה.</explanation>
+  </question>
+  <question id="prog_react_007" level="1">
+    <prompt lang="he">למה הקוד הזה נכשל? return &lt;h1&gt;Hi&lt;/h1&gt;&lt;p&gt;Bye&lt;/p&gt;;</prompt>
+    <answer correct="false">אסור ש-&lt;p&gt; יבוא מיד אחרי &lt;h1&gt; ב-JSX</answer>
+    <answer correct="false">הטקסט צריך מירכאות</answer>
+    <answer correct="true">JSX חייב להחזיר אלמנט שורש אחד</answer>
+    <answer correct="false">&lt;h1&gt; חייב להיסגר בעצמו</answer>
+    <explanation lang="he">קומפוננטה מחזירה ביטוי JSX אחד. צריך לעטוף את שתי התגיות באלמנט הורה או ב-fragment &lt;&gt;...&lt;/&gt;.</explanation>
+  </question>
+  <question id="prog_react_008" level="1">
+    <prompt lang="he">מה עושה &lt;&gt;...&lt;/&gt; ב-JSX?</prompt>
+    <answer correct="true">מקבץ אלמנטים בלי להוסיף צומת ל-DOM</answer>
+    <answer correct="false">יוצר &lt;div&gt; ריק</answer>
+    <answer correct="false">הופך את הקוד שבפנים להערה</answer>
+    <answer correct="false">מסמן טקסט שלא צריך לתרגם</answer>
+    <explanation lang="he">&lt;&gt;...&lt;/&gt; הוא fragment. הוא מאפשר להחזיר כמה אלמנטים בלי עוטף מיותר ב-DOM.</explanation>
+  </question>
+  <question id="prog_react_009" level="1">
+    <prompt lang="he">איך קומפוננטת הורה מעבירה מידע לקומפוננטת ילד?</prompt>
+    <answer correct="false">דרך משתנה גלובלי</answer>
+    <answer correct="false">דרך אובייקט ה-localStorage של הדפדפן</answer>
+    <answer correct="false">דרך ה-state של הילד</answer>
+    <answer correct="true">דרך props, שנכתבים כמאפיינים ב-JSX</answer>
+    <explanation lang="he">props נכתבים כמו מאפיינים, למשל &lt;Avatar size={40} /&gt;, ומגיעים לילד כאובייקט.</explanation>
+  </question>
+  <question id="prog_react_010" level="1">
+    <prompt lang="he">האם קומפוננטת ילד רשאית לשנות את ה-props שהיא מקבלת?</prompt>
+    <answer correct="false">כן, מתי שרוצים</answer>
+    <answer correct="false">כן, אבל רק props שהם מספרים</answer>
+    <answer correct="true">לא, props הם לקריאה בלבד</answer>
+    <answer correct="false">רק בתוך useEffect</answer>
+    <explanation lang="he">ה-props שייכים להורה. הילד רק קורא אותם, וכדי לשנות אותם הוא מבקש מההורה, למשל דרך callback.</explanation>
+  </question>
+  <question id="prog_react_011" level="1">
+    <prompt lang="he">איזה Hook מוסיף state לקומפוננטת פונקציה?</prompt>
+    <answer correct="false">useEffect</answer>
+    <answer correct="true">useState</answer>
+    <answer correct="false">useRef</answer>
+    <answer correct="false">useId</answer>
+    <explanation lang="he">useState נותן לקומפוננטה ערך שהיא זוכרת בין רינדורים, ופונקציה לעדכון שלו.</explanation>
+  </question>
+  <question id="prog_react_012" level="1">
+    <prompt lang="he">מה מחזיר useState(0)?</prompt>
+    <answer correct="false">רק את המספר 0</answer>
+    <answer correct="false">אובייקט עם מתודות get ו-set</answer>
+    <answer correct="false">Promise שמתממש ל-0</answer>
+    <answer correct="true">מערך: הערך הנוכחי ופונקציה לעדכון</answer>
+    <explanation lang="he">useState מחזיר זוג, ובדרך כלל מפרקים אותו כך: const [count, setCount] = useState(0).</explanation>
+  </question>
+  <question id="prog_react_013" level="1">
+    <prompt lang="he">const [count, setCount] = useState(0); איך משנים את count ל-5?</prompt>
+    <answer correct="true">setCount(5)</answer>
+    <answer correct="false">count = 5</answer>
+    <answer correct="false">useState(5)</answer>
+    <answer correct="false">this.setState(5)</answer>
+    <explanation lang="he">רק פונקציית העדכון מודיעה ל-React על השינוי. הצבה ל-count לא מעדכנת את המסך.</explanation>
+  </question>
+  <question id="prog_react_014" level="1">
+    <prompt lang="he">מה קורה אחרי שקוראים לפונקציית עדכון של state עם ערך חדש?</prompt>
+    <answer correct="false">הדף נטען מחדש</answer>
+    <answer correct="true">React מרנדר מחדש את הקומפוננטה</answer>
+    <answer correct="false">כלום, עד שקוראים ל-render()</answer>
+    <answer correct="false">הדפדפן מנקה את הטופס</answer>
+    <explanation lang="he">עדכון state מתזמן רינדור מחדש: React קורא שוב לקומפוננטה ומעדכן את ה-DOM לפי התוצאה החדשה.</explanation>
+  </question>
+  <question id="prog_react_015" level="1">
+    <prompt lang="he">איזה JSX מריץ את handleClick כשלוחצים על הכפתור?</prompt>
+    <answer correct="true">&lt;button onClick={handleClick}&gt;</answer>
+    <answer correct="false">&lt;button onclick="handleClick()"&gt;</answer>
+    <answer correct="false">&lt;button click={handleClick}&gt;</answer>
+    <answer correct="false">&lt;button onPress={handleClick}&gt;</answer>
+    <explanation lang="he">אירועים ב-React הם props ב-camelCase שמקבלים פונקציה, ולכן מעבירים את handleClick עצמה ולא מחרוזת.</explanation>
+  </question>
+  <question id="prog_react_016" level="1">
+    <prompt lang="he">מה מחזירה קומפוננטת פונקציה?</prompt>
+    <answer correct="false">מחרוזת HTML שהדפדפן מפענח</answer>
+    <answer correct="false">קובץ CSS</answer>
+    <answer correct="false">כתובת URL לטעינה</answer>
+    <answer correct="true">JSX שמתאר מה להציג</answer>
+    <explanation lang="he">קומפוננטה מחזירה JSX (או null). React הופך את התיאור הזה לאלמנטים אמיתיים ב-DOM.</explanation>
+  </question>
+  <question id="prog_react_017" level="1">
+    <prompt lang="he">איך בדרך כלל מציגים רשימה של פריטים ממערך ב-JSX?</prompt>
+    <answer correct="false">בלולאת for שכתובה בתוך ה-JSX</answer>
+    <answer correct="false">ב-items.forEach(...) בתוך סוגריים מסולסלים</answer>
+    <answer correct="true">ב-items.map(...) בתוך סוגריים מסולסלים</answer>
+    <answer correct="false">בתגית &lt;list&gt; שמקבלת את המערך</answer>
+    <explanation lang="he">map מחזיר מערך חדש של אלמנטי JSX ש-React יכול להציג. forEach מחזיר undefined, ולכן לא יוצג כלום.</explanation>
+  </question>
+  <question id="prog_react_018" level="1">
+    <prompt lang="he">איזה prop מיוחד צריך להיות לכל פריט ברשימה שמוצגת?</prompt>
+    <answer correct="false">name</answer>
+    <answer correct="false">index</answer>
+    <answer correct="false">order</answer>
+    <answer correct="true">key</answer>
+    <explanation lang="he">key מאפשר ל-React להבחין בין פריטי הרשימה בין רינדורים, כדי לעדכן, להוסיף או להסיר את הפריטים הנכונים.</explanation>
+  </question>
+  <question id="prog_react_019" level="1">
+    <prompt lang="he">איזו שורה היא JSX תקין לתמונה?</prompt>
+    <answer correct="false">&lt;img src="a.png"&gt;</answer>
+    <answer correct="false">&lt;img src=a.png /&gt;</answer>
+    <answer correct="true">&lt;img src="a.png" /&gt;</answer>
+    <answer correct="false">&lt;img&gt;a.png&lt;/img&gt;</answer>
+    <explanation lang="he">ב-JSX כל תגית חייבת להיסגר. תגיות בלי ילדים, כמו img, נסגרות בעצמן עם /&gt;.</explanation>
+  </question>
+  <question id="prog_react_020" level="1">
+    <prompt lang="he">איזה JSX מציג את &lt;p&gt;Welcome&lt;/p&gt; רק כש-isLoggedIn הוא true?</prompt>
+    <answer correct="true">{isLoggedIn &amp;&amp; &lt;p&gt;Welcome&lt;/p&gt;}</answer>
+    <answer correct="false">{if (isLoggedIn) &lt;p&gt;Welcome&lt;/p&gt;}</answer>
+    <answer correct="false">&lt;if test={isLoggedIn}&gt;&lt;p&gt;Welcome&lt;/p&gt;&lt;/if&gt;</answer>
+    <answer correct="false">&lt;p v-if="isLoggedIn"&gt;Welcome&lt;/p&gt;</answer>
+    <explanation lang="he">בסוגריים מסולסלים ב-JSX שמים ביטויים ולא פקודות. עם &amp;&amp;, ה-&lt;p&gt; מוצג רק כשהצד השמאלי הוא true.</explanation>
+  </question>
+  <question id="prog_react_021" level="1">
+    <prompt lang="he">מה קומפוננטה יכולה להחזיר כדי לא להציג כלום?</prompt>
+    <answer correct="true">null</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">"null"</answer>
+    <answer correct="false">{}</answer>
+    <explanation lang="he">null לא מציג כלום. 0 יוצג כטקסט 0, "null" הוא טקסט, ואובייקט רגיל גורם לשגיאה.</explanation>
+  </question>
+  <question id="prog_react_022" level="1">
+    <prompt lang="he">מהי הדרך הנכונה לכתוב עיצוב inline ב-JSX?</prompt>
+    <answer correct="false">style="color: red"</answer>
+    <answer correct="false">style={color: red}</answer>
+    <answer correct="false">css={{ color: "red" }}</answer>
+    <answer correct="true">style={{ color: "red" }}</answer>
+    <explanation lang="he">style מקבל אובייקט JavaScript. הסוגריים החיצוניים פותחים ביטוי, והפנימיים הם האובייקט.</explanation>
+  </question>
+  <question id="prog_react_023" level="1">
+    <prompt lang="he">מה זה Hook ב-React?</prompt>
+    <answer correct="false">כלל CSS שפועל במעבר עכבר</answer>
+    <answer correct="false">אירוע דפדפן, כמו click</answer>
+    <answer correct="true">פונקציה של React כמו useState או useRef</answer>
+    <answer correct="false">קובץ שמחבר את React למסד נתונים</answer>
+    <explanation lang="he">Hooks הם פונקציות ששמן מתחיל ב-use. הם מאפשרים לקומפוננטות להשתמש ביכולות של React כמו state ו-Effects.</explanation>
+  </question>
+  <question id="prog_react_024" level="1">
+    <prompt lang="he">בדף מוצג &lt;Counter /&gt; פעמיים. מה הקשר בין שני המונים?</prompt>
+    <answer correct="true">לכל אחד יש state נפרד משלו</answer>
+    <answer correct="false">הם תמיד חולקים ביניהם ספירה אחת</answer>
+    <answer correct="false">רק הראשון עובד</answer>
+    <answer correct="false">React מציג שגיאה</answer>
+    <explanation lang="he">כל מקום שבו קומפוננטה מוצגת הוא מופע נפרד, ולכל מופע יש state משלו.</explanation>
+  </question>
+  <question id="prog_react_025" level="1">
+    <prompt lang="he">איך כותבים הערה בתוך markup של JSX?</prompt>
+    <answer correct="false">&lt;!-- comment --&gt;</answer>
+    <answer correct="false">// comment</answer>
+    <answer correct="false"># comment</answer>
+    <answer correct="true">{/* comment */}</answer>
+    <explanation lang="he">בתוך JSX פותחים סוגריים מסולסלים כדי לכתוב JavaScript, ובתוכם שמים הערת בלוק.</explanation>
+  </question>
+  <question id="prog_react_026" level="1">
+    <prompt lang="he">ב-&lt;Card&gt;&lt;p&gt;Hi&lt;/p&gt;&lt;/Card&gt;, איך Card מקבלת את ה-&lt;p&gt;?</prompt>
+    <answer correct="false">כ-props.content</answer>
+    <answer correct="false">כ-props.innerHTML</answer>
+    <answer correct="true">כ-props.children</answer>
+    <answer correct="false">כ-props.slot</answer>
+    <explanation lang="he">מה שנמצא בין תגית הפתיחה לתגית הסגירה של קומפוננטה מגיע אליה ב-prop בשם children.</explanation>
+  </question>
+  <question id="prog_react_027" level="1">
+    <prompt lang="he">function Greeting({ name }) { ... } איך מעבירים את השם Ana?</prompt>
+    <answer correct="false">&lt;Greeting&gt;name=Ana&lt;/Greeting&gt;</answer>
+    <answer correct="true">&lt;Greeting name="Ana" /&gt;</answer>
+    <answer correct="false">Greeting("Ana")</answer>
+    <answer correct="false">&lt;Greeting {Ana} /&gt;</answer>
+    <explanation lang="he">props מועברים כמאפיינים על התגית, ו-Greeting קוראת את name מאובייקט ה-props.</explanation>
+  </question>
+  <question id="prog_react_028" level="1">
+    <prompt lang="he">איזה פרויקט מאפשר לבנות עם React אפליקציות מובייל נייטיב?</prompt>
+    <answer correct="false">React Mobile</answer>
+    <answer correct="true">React Native</answer>
+    <answer correct="false">ReactDOM</answer>
+    <answer correct="false">React Phone</answer>
+    <explanation lang="he">React Native מרנדר קומפוננטות של React לרכיבים נייטיב של iOS ו-Android במקום ל-DOM של הדפדפן.</explanation>
+  </question>
+  <question id="prog_react_029" level="1">
+    <prompt lang="he">איזו סיומת קובץ נפוצה לקבצים שמכילים JSX?</prompt>
+    <answer correct="false">.html</answer>
+    <answer correct="false">.json</answer>
+    <answer correct="false">.css</answer>
+    <answer correct="true">.jsx</answer>
+    <explanation lang="he">קבצים עם JSX מסתיימים בדרך כלל ב-.jsx, או ב-.tsx כשכותבים ב-TypeScript. כלי build מהדר אותם.</explanation>
+  </question>
+  <question id="prog_react_030" level="1">
+    <prompt lang="he">מה יוצג על המסך עבור &lt;p&gt;{2 + 3}&lt;/p&gt;?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">2 + 3</answer>
+    <answer correct="false">{2 + 3}</answer>
+    <answer correct="false">23</answer>
+    <explanation lang="he">הקוד שבסוגריים המסולסלים מחושב כ-JavaScript, ולכן React מציג את התוצאה, 5.</explanation>
+  </question>
+  <question id="prog_react_031" level="1">
+    <prompt lang="he">איזו קומפוננטה מציגה את הכותרת Hi?</prompt>
+    <answer correct="false">function T() { &lt;h1&gt;Hi&lt;/h1&gt;; }</answer>
+    <answer correct="false">function T() { return "&lt;h1&gt;Hi&lt;/h1&gt;"; }</answer>
+    <answer correct="false">function T() { print(&lt;h1&gt;Hi&lt;/h1&gt;); }</answer>
+    <answer correct="true">function T() { return &lt;h1&gt;Hi&lt;/h1&gt;; }</answer>
+    <explanation lang="he">קומפוננטה חייבת להחזיר את ה-JSX שלה. בלי return לא יוצג כלום, ומחרוזת תוצג כטקסט רגיל.</explanation>
+  </question>
+  <question id="prog_react_032" level="1">
+    <prompt lang="he">מה זה state בקומפוננטת React?</prompt>
+    <answer correct="false">קובץ CSS של הקומפוננטה</answer>
+    <answer correct="true">מידע שהקומפוננטה זוכרת בין רינדורים</answer>
+    <answer correct="false">כתובת ה-URL של הדף הנוכחי</answer>
+    <answer correct="false">רשימה של כל ה-props שהקומפוננטה מקבלת</answer>
+    <explanation lang="he">state הוא הזיכרון של הקומפוננטה. כשהוא משתנה, React מרנדר אותה שוב כדי להציג את המידע החדש.</explanation>
+  </question>
+  <question id="prog_react_033" level="1">
+    <prompt lang="he">מה ההבדל העיקרי בין props ל-state?</prompt>
+    <answer correct="false">props יכולים להכיל רק מספרים</answer>
+    <answer correct="false">ה-state משותף לכל הקומפוננטות באפליקציה</answer>
+    <answer correct="true">props מגיעים מההורה, state הוא פנימי</answer>
+    <answer correct="false">state לקריאה בלבד ו-props אפשר לשנות</answer>
+    <explanation lang="he">הורה מעביר props פנימה. state נוצר ומתעדכן בתוך הקומפוננטה עצמה.</explanation>
+  </question>
+  <question id="prog_react_034" level="1">
+    <prompt lang="he">איזו שורה מייבאת את useState?</prompt>
+    <answer correct="false">import useState from "react-dom";</answer>
+    <answer correct="false">import { useState } from "hooks";</answer>
+    <answer correct="true">import { useState } from "react";</answer>
+    <answer correct="false">require("useState");</answer>
+    <explanation lang="he">Hooks הם named exports של החבילה react, ולכן מייבאים אותם עם סוגריים מסולסלים מ-"react".</explanation>
+  </question>
+  <question id="prog_react_035" level="1">
+    <prompt lang="he">האם דפדפן יכול להריץ JSX ישירות, בלי שלב build?</prompt>
+    <answer correct="false">כן, כל הדפדפנים המודרניים תומכים בו ישירות</answer>
+    <answer correct="true">לא, צריך קודם להדר אותו ל-JavaScript</answer>
+    <answer correct="false">רק Chrome יכול</answer>
+    <answer correct="false">רק בתוך &lt;script type="jsx"&gt;</answer>
+    <explanation lang="he">JSX אינו חלק מ-JavaScript. כלים כמו Babel, SWC או esbuild מהדרים אותו לקריאות פונקציה רגילות.</explanation>
+  </question>
+  <question id="prog_react_036" level="1">
+    <prompt lang="he">כש-state משתנה, מה React מעדכן בדפדפן?</prompt>
+    <answer correct="true">רק את חלקי ה-DOM שבאמת השתנו</answer>
+    <answer correct="false">את כל הדף, על ידי טעינה מחדש</answer>
+    <answer correct="false">כל אלמנט בדף</answer>
+    <answer correct="false">רק את ה-&lt;head&gt; של הדף</answer>
+    <explanation lang="he">React משווה את הפלט החדש לקודם ומשנה רק את צומתי ה-DOM שהשתנו.</explanation>
+  </question>
+  <question id="prog_react_037" level="1">
+    <prompt lang="he">איזה JSX מציג "On" כש-isOn הוא true, ו-"Off" אחרת?</prompt>
+    <answer correct="true">{isOn ? "On" : "Off"}</answer>
+    <answer correct="false">{if (isOn) "On" else "Off"}</answer>
+    <answer correct="false">{isOn ? "On"}</answer>
+    <answer correct="false">&lt;if isOn&gt;On&lt;else&gt;Off&lt;/if&gt;</answer>
+    <explanation lang="he">אופרטור התנאי ? : הוא ביטוי, ולכן אפשר לשים אותו בסוגריים מסולסלים ב-JSX ולבחור בין שני ערכים.</explanation>
+  </question>
+  <question id="prog_react_038" level="1">
+    <prompt lang="he">ב-function Card({ title }), מה עושה { title }?</prompt>
+    <answer correct="false">יוצר משתנה state חדש</answer>
+    <answer correct="false">מייבא את title מקובץ JavaScript אחר</answer>
+    <answer correct="false">הופך את title למשתנה גלובלי</answer>
+    <answer correct="true">שולף את title מאובייקט ה-props</answer>
+    <explanation lang="he">props מגיעים כאובייקט אחד. פירוק (destructuring) ברשימת הפרמטרים קורא את props.title למשתנה.</explanation>
+  </question>
+  <question id="prog_react_039" level="1">
+    <prompt lang="he">באפליקציית React רגילה בדפדפן, לתוך מה מרונדרת כל האפליקציה?</prompt>
+    <answer correct="false">לתוך אלמנט ה-&lt;head&gt;</answer>
+    <answer correct="true">לתוך אלמנט שורש, כמו &lt;div id="root"&gt;</answer>
+    <answer correct="false">לתוך לשונית נפרדת או חלון קופץ בדפדפן</answer>
+    <answer correct="false">לתוך הקונסולה של הדפדפן</answer>
+    <explanation lang="he">בדף ה-HTML יש אלמנט ריק אחד. createRoot מקבל אותו, ו-React מרנדר בתוכו את האפליקציה.</explanation>
+  </question>
+  <question id="prog_react_040" level="1">
+    <prompt lang="he">איזה prop מריץ פונקציה בכל פעם שהטקסט ב-&lt;input&gt; משתנה?</prompt>
+    <answer correct="false">onType</answer>
+    <answer correct="false">onText</answer>
+    <answer correct="true">onChange</answer>
+    <answer correct="false">onEdit</answer>
+    <explanation lang="he">ב-React, onChange מופעל בכל הקשה, ולא רק כשהשדה מאבד פוקוס כמו ב-HTML רגיל.</explanation>
+  </question>
+  <question id="prog_react_041" level="2">
+    <prompt lang="he">איך קוראים ל-remove(id) רק כשלוחצים על הכפתור?</prompt>
+    <answer correct="true">onClick={() =&gt; remove(id)}</answer>
+    <answer correct="false">onClick={remove(id)}</answer>
+    <answer correct="false">onClick="remove(id)"</answer>
+    <answer correct="false">onClick={remove}(id)</answer>
+    <explanation lang="he">פונקציית החץ נוצרת עכשיו ונקראת בלחיצה. onClick={remove(id)} היה קורא ל-remove כבר בזמן הרינדור.</explanation>
+  </question>
+  <question id="prog_react_042" level="2">
+    <prompt lang="he">&lt;button onClick={setCount(count + 1)}&gt; גורם לשגיאה "Too many re-renders". למה?</prompt>
+    <answer correct="true">setCount נקרא בכל רינדור</answer>
+    <answer correct="false">setCount צריך await</answer>
+    <answer correct="false">כפתורים לא יכולים לשנות state של קומפוננטה</answer>
+    <answer correct="false">count חייב להיות מחרוזת</answer>
+    <explanation lang="he">הקוד קורא ל-setCount בזמן הרינדור, וזה גורם לרינדור נוסף וחוזר חלילה. צריך להעביר פונקציה: () =&gt; setCount(count + 1).</explanation>
+  </question>
+  <question id="prog_react_043" level="2">
+    <prompt lang="he">ב-&lt;Age value="30" /&gt;, מה הטיפוס של ה-prop בשם value?</prompt>
+    <answer correct="false">number</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">object</answer>
+    <answer correct="true">string</answer>
+    <explanation lang="he">ערך מאפיין במירכאות הוא מחרוזת. כדי להעביר את המספר 30 כותבים value={30}.</explanation>
+  </question>
+  <question id="prog_react_044" level="2">
+    <prompt lang="he">איזה מאפיין JSX מחליף את for של HTML בתגית &lt;label&gt;?</prompt>
+    <answer correct="false">for</answer>
+    <answer correct="false">labelFor</answer>
+    <answer correct="false">forId</answer>
+    <answer correct="true">htmlFor</answer>
+    <explanation lang="he">for היא מילה שמורה ב-JavaScript, ולכן JSX משתמש ב-htmlFor, שם המאפיין ב-DOM.</explanation>
+  </question>
+  <question id="prog_react_045" level="2">
+    <prompt lang="he">ב-React 19, איזה קוד מרנדר את &lt;App /&gt; לדף?</prompt>
+    <answer correct="false">ReactDOM.render(&lt;App /&gt;, el)</answer>
+    <answer correct="false">document.write(&lt;App /&gt;)</answer>
+    <answer correct="false">App.mount(el)</answer>
+    <answer correct="true">createRoot(el).render(&lt;App /&gt;)</answer>
+    <explanation lang="he">createRoot מ-react-dom/client הוא הדרך להפעיל אפליקציה. ReactDOM.render הוסר ב-React 19.</explanation>
+  </question>
+  <question id="prog_react_046" level="2">
+    <prompt lang="he">איזו חבילה מחברת קומפוננטות React ל-DOM של הדפדפן?</prompt>
+    <answer correct="false">react-native</answer>
+    <answer correct="false">react-html</answer>
+    <answer correct="true">react-dom</answer>
+    <answer correct="false">react-browser</answer>
+    <explanation lang="he">החבילה react מגדירה קומפוננטות ו-Hooks. החבילה react-dom מרנדרת אותן לדף אינטרנט.</explanation>
+  </question>
+  <question id="prog_react_047" level="2">
+    <prompt lang="he">count שווה 0. לחיצה מריצה setCount(count + 1) שלוש פעמים. מה ערכו של count אחריה?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">בתוך הרינדור הזה count הוא 0, ולכן כל קריאה קובעת 0 + 1. React מעבד את שלושתן והתוצאה 1.</explanation>
+  </question>
+  <question id="prog_react_048" level="2">
+    <prompt lang="he">count שווה 0. לחיצה מריצה setCount(c =&gt; c + 1) שלוש פעמים. מה ערכו של count אחריה?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="he">פונקציית עדכון מקבלת את הערך העדכני ביותר שבתור, ולכן הערך עולה מ-0 ל-1, ל-2 ול-3.</explanation>
+  </question>
+  <question id="prog_react_049" level="2">
+    <prompt lang="he">איזה קוד מוסיף נכון את item למערך items שב-state?</prompt>
+    <answer correct="false">items.push(item)</answer>
+    <answer correct="true">setItems([...items, item])</answer>
+    <answer correct="false">items.push(item); setItems(items)</answer>
+    <answer correct="false">setItems(items.add(item))</answer>
+    <explanation lang="he">צריך להתייחס ל-state כבלתי ניתן לשינוי וליצור מערך חדש. push משנה את המערך הקיים, ו-React רואה את אותו מערך.</explanation>
+  </question>
+  <question id="prog_react_050" level="2">
+    <prompt lang="he">ב-state יש user מהצורה { name, age }. איך משנים רק את name ל-"Bo"?</prompt>
+    <answer correct="false">user.name = "Bo"</answer>
+    <answer correct="false">setUser({ name: "Bo" })</answer>
+    <answer correct="true">setUser({ ...user, name: "Bo" })</answer>
+    <answer correct="false">setUser(user.name = "Bo")</answer>
+    <explanation lang="he">ה-spread מעתיק את השדות הקודמים לאובייקט חדש ואז דורס את name. setUser({ name: "Bo" }) היה מאבד את age.</explanation>
+  </question>
+  <question id="prog_react_051" level="2">
+    <prompt lang="he">איזה קוד מסיר מה-state בשם items את הפריט עם id 3?</prompt>
+    <answer correct="false">items.splice(2, 1)</answer>
+    <answer correct="true">setItems(items.filter(i =&gt; i.id !== 3))</answer>
+    <answer correct="false">delete items[3]</answer>
+    <answer correct="false">setItems(items.pop(3))</answer>
+    <explanation lang="he">filter מחזיר מערך חדש בלי הפריט. splice ו-delete משנים את המערך הקיים במקום.</explanation>
+  </question>
+  <question id="prog_react_052" level="2">
+    <prompt lang="he">מה הופך &lt;input&gt; ל-controlled input?</prompt>
+    <answer correct="false">יש לו מאפיין id</answer>
+    <answer correct="false">הוא נמצא בתוך &lt;form&gt;</answer>
+    <answer correct="true">הערך שלו מגיע מ-state, יחד עם onChange</answer>
+    <answer correct="false">הוא מקבל defaultValue מתוך משתנה של state</answer>
+    <explanation lang="he">ב-controlled input ה-state של React הוא מקור האמת היחיד: value={text} ו-onChange שמעדכן אותו.</explanation>
+  </question>
+  <question id="prog_react_053" level="2">
+    <prompt lang="he">איזה prop קובע רק את הטקסט ההתחלתי של &lt;input&gt; לא מבוקר (uncontrolled)?</prompt>
+    <answer correct="true">defaultValue</answer>
+    <answer correct="false">value</answer>
+    <answer correct="false">initial</answer>
+    <answer correct="false">placeholder</answer>
+    <explanation lang="he">defaultValue קובע את הערך הראשון ואז הדפדפן שומר את הטקסט. value היה הופך את השדה למבוקר.</explanation>
+  </question>
+  <question id="prog_react_054" level="2">
+    <prompt lang="he">למה בעיקר משמש useEffect?</prompt>
+    <answer correct="false">לעיצוב קומפוננטה</answer>
+    <answer correct="false">להגדרת משתני state</answer>
+    <answer correct="true">לסנכרון קומפוננטה עם מערכות חיצוניות</answer>
+    <answer correct="false">ליצירת קומפוננטות חדשות בזמן שהאפליקציה רצה</answer>
+    <explanation lang="he">Effects רצים אחרי הרינדור כדי להתחבר לדברים מחוץ ל-React, כמו טיימרים, מנויים או בקשות רשת.</explanation>
+  </question>
+  <question id="prog_react_055" level="2">
+    <prompt lang="he">מתי useEffect(fn, []) מריץ את fn?</prompt>
+    <answer correct="false">לפני כל רינדור</answer>
+    <answer correct="true">אחרי שהקומפוננטה עולה בפעם הראשונה</answer>
+    <answer correct="false">אחרי כל רינדור</answer>
+    <answer correct="false">רק כשהמשתמשים סוגרים את לשונית הדפדפן</answer>
+    <explanation lang="he">רשימת תלויות ריקה פירושה שאין צורך להריץ שוב אחרי העלייה. ב-Strict Mode, בפיתוח, הוא רץ פעמיים כדי לבדוק את הניקוי.</explanation>
+  </question>
+  <question id="prog_react_056" level="2">
+    <prompt lang="he">מתי useEffect(fn) בלי מערך תלויות מריץ את fn?</prompt>
+    <answer correct="false">רק פעם אחת</answer>
+    <answer correct="false">אף פעם</answer>
+    <answer correct="false">רק כשהקומפוננטה יורדת</answer>
+    <answer correct="true">אחרי כל רינדור</answer>
+    <explanation lang="he">בלי מערך תלויות, React מריץ את ה-Effect אחרי הרינדור הראשון ואחרי כל רינדור נוסף.</explanation>
+  </question>
+  <question id="prog_react_057" level="2">
+    <prompt lang="he">איך Effect מבצע ניקוי, למשל כדי לעצור טיימר?</prompt>
+    <answer correct="false">הוא קורא ל-useCleanup()</answer>
+    <answer correct="false">הוא מציב null בתלויות</answer>
+    <answer correct="false">React מנקה טיימרים בעצמו</answer>
+    <answer correct="true">הוא מחזיר פונקציית ניקוי</answer>
+    <explanation lang="he">מחזירים פונקציה מה-Effect, למשל () =&gt; clearInterval(id), ו-React קורא לה כשצריך לנקות.</explanation>
+  </question>
+  <question id="prog_react_058" level="2">
+    <prompt lang="he">שתי קומפוננטות אחיות צריכות את אותו מידע שמשתנה. מה הפתרון המקובל?</prompt>
+    <answer correct="true">להעלות את ה-state להורה המשותף שלהן</answer>
+    <answer correct="false">להעתיק את ה-state לשתיהן</answer>
+    <answer correct="false">לשמור אותו במשתנה גלובלי</answer>
+    <answer correct="false">לתת לאחת לקרוא את ה-state של השנייה</answer>
+    <explanation lang="he">זה נקרא lifting state up: ההורה מחזיק את ה-state ומעביר אותו למטה כ-props, יחד עם callbacks לשינוי.</explanation>
+  </question>
+  <question id="prog_react_059" level="2">
+    <prompt lang="he">איך קומפוננטת ילד יכולה להודיע להורה שלחצו על כפתור?</prompt>
+    <answer correct="false">על ידי שינוי ה-props של עצמה</answer>
+    <answer correct="true">על ידי קריאה לפונקציה שההורה העביר כ-prop</answer>
+    <answer correct="false">על ידי שליחת אירוע DOM ל-window</answer>
+    <answer correct="false">על ידי קריאה ישירה של ה-state של ההורה</answer>
+    <explanation lang="he">ההורה מעביר פונקציה, למשל onAdd={addItem}, והילד קורא ל-onAdd() כשלוחצים על הכפתור.</explanation>
+  </question>
+  <question id="prog_react_060" level="2">
+    <prompt lang="he">count שווה 0. מה מרנדר {count &amp;&amp; &lt;p&gt;New&lt;/p&gt;}?</prompt>
+    <answer correct="false">כלום</answer>
+    <answer correct="false">&lt;p&gt;New&lt;/p&gt;</answer>
+    <answer correct="false">false</answer>
+    <answer correct="true">את הטקסט 0</answer>
+    <explanation lang="he">0 &amp;&amp; ... מחזיר 0, ו-React מציג את המספר 0. לכן עדיף לבדוק count &gt; 0.</explanation>
+  </question>
+  <question id="prog_react_061" level="2">
+    <prompt lang="he">מה ה-key הכי מתאים לפריטים שנטענו ממסד נתונים?</prompt>
+    <answer correct="false">Math.random()</answer>
+    <answer correct="false">האינדקס במערך</answer>
+    <answer correct="false">הטקסט שמוצג עבור הפריט</answer>
+    <answer correct="true">ה-id הייחודי של הפריט</answer>
+    <explanation lang="he">id יציב מהנתונים נשאר זהה בין רינדורים ומזהה כל פריט גם כשהרשימה משתנה.</explanation>
+  </question>
+  <question id="prog_react_062" level="2">
+    <prompt lang="he">בפונקציה של onSubmit, מה מונע מהדפדפן לטעון את הדף מחדש?</prompt>
+    <answer correct="true">e.preventDefault()</answer>
+    <answer correct="false">return false</answer>
+    <answer correct="false">e.stopPropagation()</answer>
+    <answer correct="false">e.cancel = true</answer>
+    <explanation lang="he">React לא מתייחס ל-return false כביטול. צריך לקרוא ל-preventDefault() על אובייקט האירוע.</explanation>
+  </question>
+  <question id="prog_react_063" level="2">
+    <prompt lang="he">מהו האובייקט e ש-React מעביר לפונקציה שמטפלת באירוע?</prompt>
+    <answer correct="false">צומת ה-DOM הגולמי</answer>
+    <answer correct="false">תמונת מצב של ה-state וה-props של הקומפוננטה</answer>
+    <answer correct="false">Promise של האירוע</answer>
+    <answer correct="true">synthetic event שעוטף את אירוע הדפדפן</answer>
+    <explanation lang="he">ה-SyntheticEvent של React מתנהג אותו דבר בכל הדפדפנים. אירוע הדפדפן המקורי נמצא ב-e.nativeEvent.</explanation>
+  </question>
+  <question id="prog_react_064" level="2">
+    <prompt lang="he">בפונקציית onChange של input, איפה נמצא הטקסט החדש?</prompt>
+    <answer correct="false">e.value</answer>
+    <answer correct="false">e.text</answer>
+    <answer correct="true">e.target.value</answer>
+    <answer correct="false">e.input</answer>
+    <explanation lang="he">e.target הוא אלמנט ה-input שהפעיל את האירוע, והמאפיין value שלו מכיל את הטקסט הנוכחי.</explanation>
+  </question>
+  <question id="prog_react_065" level="2">
+    <prompt lang="he">אילו props הופכים checkbox למבוקר?</prompt>
+    <answer correct="false">value ו-onChange</answer>
+    <answer correct="true">checked ו-onChange</answer>
+    <answer correct="false">selected ו-onClick</answer>
+    <answer correct="false">defaultChecked ו-onChange</answer>
+    <explanation lang="he">ב-checkbox ה-prop המבוקר הוא checked, והפונקציה קוראת את הערך החדש מ-e.target.checked.</explanation>
+  </question>
+  <question id="prog_react_066" level="2">
+    <prompt lang="he">ב-React 19, איך נותנים ערך ברירת מחדל ל-prop של קומפוננטת פונקציה?</prompt>
+    <answer correct="false">Button.defaultProps = { size: "m" }</answer>
+    <answer correct="false">props.default("size", "m")</answer>
+    <answer correct="false">useDefault("size", "m")</answer>
+    <answer correct="true">function Button({ size = "m" })</answer>
+    <explanation lang="he">משתמשים בערכי ברירת מחדל של JavaScript בזמן הפירוק. React 19 הסיר את defaultProps מקומפוננטות פונקציה.</explanation>
+  </question>
+  <question id="prog_react_067" level="2">
+    <prompt lang="he">מה מכל אלה גורם לקומפוננטה להתרנדר מחדש?</prompt>
+    <answer correct="false">שינוי של משתנה מקומי בתוכה</answer>
+    <answer correct="false">שינוי של current ב-ref</answer>
+    <answer correct="false">קריאה ל-console.log בתוכה</answer>
+    <answer correct="true">שינוי של ה-state שלה</answer>
+    <explanation lang="he">עדכון state מתזמן רינדור. משתנים מקומיים ו-ref.current יכולים להשתנות בלי ש-React ישים לב.</explanation>
+  </question>
+  <question id="prog_react_068" level="2">
+    <prompt lang="he">מה מחזיר useRef(0)?</prompt>
+    <answer correct="true">אובייקט { current: 0 } שנשמר בין רינדורים</answer>
+    <answer correct="false">זוג [value, setter]</answer>
+    <answer correct="false">אלמנט DOM</answer>
+    <answer correct="false">המספר 0, שמועתק בכל רינדור</answer>
+    <explanation lang="he">useRef מחזיר את אותו אובייקט בכל רינדור. שינוי של ref.current לא גורם לרינדור מחדש.</explanation>
+  </question>
+  <question id="prog_react_069" level="2">
+    <prompt lang="he">const inputRef = useRef(null); &lt;input ref={inputRef} /&gt;. איך מעבירים פוקוס לשדה?</prompt>
+    <answer correct="false">inputRef.focus()</answer>
+    <answer correct="true">inputRef.current.focus()</answer>
+    <answer correct="false">useFocus(inputRef)</answer>
+    <answer correct="false">document.focus(inputRef)</answer>
+    <explanation lang="he">אחרי ש-React מחבר את האלמנט, inputRef.current הוא ה-input ב-DOM, ולכן קוראים למתודה focus() שלו.</explanation>
+  </question>
+  <question id="prog_react_070" level="2">
+    <prompt lang="he">איזו בעיה useContext פותר בעיקר?</prompt>
+    <answer correct="true">העברת מידע לעומק בלי props בכל רמה</answer>
+    <answer correct="false">האצת הרינדור של קומפוננטות</answer>
+    <answer correct="false">שליפת מידע משרת</answer>
+    <answer correct="false">שמירת מידע אחרי שלשונית הדפדפן נסגרת</answer>
+    <explanation lang="he">provider גבוה בעץ מספק ערך, וכל קומפוננטה מתחתיו יכולה לקרוא אותו בלי להעביר props דרך כל רמה (prop drilling).</explanation>
+  </question>
+  <question id="prog_react_071" level="2">
+    <prompt lang="he">מה עושה &lt;Button {...props} /&gt;?</prompt>
+    <answer correct="false">מעביר את props כ-prop אחד בשם props</answer>
+    <answer correct="true">מעביר כל שדה של props כ-prop נפרד</answer>
+    <answer correct="false">מעתיק את ה-props של Button לתוך props</answer>
+    <answer correct="false">יוצר state חדש מ-props</answer>
+    <explanation lang="he">spread ב-JSX מעביר כל מאפיין של האובייקט כ-prop נפרד, כאילו נכתבו כולם ידנית.</explanation>
+  </question>
+  <question id="prog_react_072" level="2">
+    <prompt lang="he">איפה מותר לקרוא ל-Hooks כמו useState?</prompt>
+    <answer correct="true">ברמה העליונה של קומפוננטה או Hook מותאם</answer>
+    <answer correct="false">בתוך משפטי if</answer>
+    <answer correct="false">בתוך לולאות</answer>
+    <answer correct="false">בתוך פונקציות שמטפלות באירועים, כמו onClick</answer>
+    <explanation lang="he">Hooks לא נכתבים בתוך תנאים, לולאות או פונקציות מקוננות, כך שכל רינדור קורא לכולם.</explanation>
+  </question>
+  <question id="prog_react_073" level="2">
+    <prompt lang="he">במה חייב להתחיל שם של Hook מותאם (custom Hook)?</prompt>
+    <answer correct="false">hook</answer>
+    <answer correct="true">use</answer>
+    <answer correct="false">with</answer>
+    <answer correct="false">on</answer>
+    <explanation lang="he">התחילית use מסמנת ל-React ול-linter שלו שהפונקציה עשויה לקרוא ל-Hooks אחרים וחייבת לציית לכללים שלהם.</explanation>
+  </question>
+  <question id="prog_react_074" level="2">
+    <prompt lang="he">בתוך קומפוננטה, איך מציגים &lt;Login /&gt; כשאין משתמש?</prompt>
+    <answer correct="false">לקרוא ל-Login() בתוך callback של useEffect</answer>
+    <answer correct="false">לעטוף את ה-JSX בתגית &lt;if&gt;</answer>
+    <answer correct="true">לכתוב if (!user) return &lt;Login /&gt;;</answer>
+    <answer correct="false">לזרוק new Login()</answer>
+    <explanation lang="he">קומפוננטה היא פונקציה רגילה, ולכן משפט if רגיל עם return מוקדם יכול לבחור מה לרנדר.</explanation>
+  </question>
+  <question id="prog_react_075" level="2">
+    <prompt lang="he">מה זה React DevTools?</prompt>
+    <answer correct="false">עורך קוד ל-React</answer>
+    <answer correct="false">שרת ענן שמארח ומריץ אפליקציות React</answer>
+    <answer correct="true">תוסף דפדפן לבדיקת קומפוננטות</answer>
+    <answer correct="false">פקודה שבונה את האפליקציה</answer>
+    <explanation lang="he">React DevTools מוסיף לדפדפן לשוניות Components ו-Profiler שמציגות את העץ, ה-props, ה-state וה-Hooks.</explanation>
+  </question>
+  <question id="prog_react_076" level="2">
+    <prompt lang="he">מה עושה עטיפה של האפליקציה ב-&lt;StrictMode&gt;?</prompt>
+    <answer correct="false">חוסמת את כל האזהרות בקונסולה</answer>
+    <answer correct="false">מקטינה ומאיצה את גרסת ה-production</answer>
+    <answer correct="true">מוסיפה בדיקות נוספות, רק בפיתוח</answer>
+    <answer correct="false">מכבה את strict mode של JavaScript</answer>
+    <explanation lang="he">Strict Mode מריץ שוב רינדורים ו-Effects בזמן פיתוח כדי לחשוף באגים. ב-production אין לו השפעה.</explanation>
+  </question>
+  <question id="prog_react_077" level="2">
+    <prompt lang="he">למה מהדר הופך את &lt;h1&gt;Hi&lt;/h1&gt;?</prompt>
+    <answer correct="false">למחרוזת HTML</answer>
+    <answer correct="false">לאלמנט DOM אמיתי שנוצר בזמן ה-build</answer>
+    <answer correct="true">לקריאת פונקציה, כמו jsx("h1", ...)</answer>
+    <answer correct="false">לכלל CSS</answer>
+    <explanation lang="he">JSX מהודר לקריאות כמו jsx("h1", { children: "Hi" }) או React.createElement, שמחזירות אובייקטים רגילים.</explanation>
+  </question>
+  <question id="prog_react_078" level="2">
+    <prompt lang="he">איך כותבים את מאפיין ה-CSS background-color באובייקט style של JSX?</prompt>
+    <answer correct="false">background_color</answer>
+    <answer correct="false">BackgroundColor</answer>
+    <answer correct="true">backgroundColor</answer>
+    <answer correct="false">bgColor</answer>
+    <explanation lang="he">המפתחות באובייקט style כתובים ב-camelCase כמו ב-DOM, למשל style={{ backgroundColor: "red" }}.</explanation>
+  </question>
+  <question id="prog_react_079" level="2">
+    <prompt lang="he">בקומפוננטה יש let total = 0; ולחיצה מריצה total++. למה המסך לא משתנה?</prompt>
+    <answer correct="true">React לא עוקב אחרי משתנים מקומיים</answer>
+    <answer correct="false">אסור total++ בתוך JSX</answer>
+    <answer correct="false">המסך מתעדכן רק אחרי טעינה מחדש של הדף</answer>
+    <answer correct="false">לחיצות לא יכולות לשנות מספרים</answer>
+    <explanation lang="he">שינוי של total לא מתזמן רינדור, וכל רינדור מתחיל שוב מ-total = 0. צריך להשתמש ב-state.</explanation>
+  </question>
+  <question id="prog_react_080" level="2">
+    <prompt lang="he">ב-React, מה פירוש "לרנדר" קומפוננטה?</prompt>
+    <answer correct="true">React קורא לקומפוננטה כדי לדעת מה להציג</answer>
+    <answer correct="false">הדפדפן מצייר פיקסלים על המסך</answer>
+    <answer correct="false">השרת שולח דף HTML חדש</answer>
+    <answer correct="false">הקומפוננטה נשמרת לדיסק</answer>
+    <explanation lang="he">רינדור הוא קריאה של React לפונקציית הקומפוננטה. אחר כך React מחיל את ההבדלים על ה-DOM.</explanation>
+  </question>
+  <question id="prog_react_081" level="3">
+    <prompt lang="he">עד כמה keys צריכים להיות ייחודיים?</prompt>
+    <answer correct="false">ייחודיים בכל הרשימות בכל האפליקציה</answer>
+    <answer correct="false">ייחודיים בכל הדף</answer>
+    <answer correct="false">מותר שיחזרו בלי הגבלה</answer>
+    <answer correct="true">ייחודיים בין האחים באותה רשימה</answer>
+    <explanation lang="he">keys צריכים להיות שונים רק בין אחים. שתי רשימות שונות יכולות להשתמש באותם keys.</explanation>
+  </question>
+  <question id="prog_react_082" level="3">
+    <prompt lang="he">ב-Child יש useState(props.start). מאוחר יותר ההורה מעביר start חדש. מה קורה ל-state?</prompt>
+    <answer correct="false">הוא מתעדכן ל-start החדש</answer>
+    <answer correct="false">React זורק שגיאה</answer>
+    <answer correct="true">הוא שומר על הערך הנוכחי שלו</answer>
+    <answer correct="false">הוא מתאפס ל-undefined</answer>
+    <explanation lang="he">הערך ההתחלתי משמש רק ברינדור הראשון. שינויים מאוחרים יותר ב-start לא משפיעים על ה-state הזה.</explanation>
+  </question>
+  <question id="prog_react_083" level="3">
+    <prompt lang="he">ב-map, כל פריט מחזיר &lt;dt&gt; ו-&lt;dd&gt; בלי עוטף. על מה שמים את ה-key?</prompt>
+    <answer correct="false">על &lt;&gt; עם prop בשם key</answer>
+    <answer correct="true">על &lt;Fragment key={id}&gt;</answer>
+    <answer correct="false">רק על ה-&lt;dt&gt; הראשון</answer>
+    <answer correct="false">על המערך עצמו</answer>
+    <explanation lang="he">התחביר הקצר &lt;&gt; לא מקבל מאפיינים, אבל &lt;Fragment key={id}&gt; מקבץ את הזוג ונושא את ה-key.</explanation>
+  </question>
+  <question id="prog_react_084" level="3">
+    <prompt lang="he">מה קומפוננטה צריכה לעשות בזמן שהיא מתרנדרת?</prompt>
+    <answer correct="true">רק לחשב JSX, בלי תופעות לוואי</answer>
+    <answer correct="false">לשלוף מידע מהשרת ולעדכן את ה-state</answer>
+    <answer correct="false">לשנות משתנים גלובליים</answer>
+    <answer correct="false">לכתוב ישירות ל-DOM</answer>
+    <explanation lang="he">קומפוננטות צריכות להיות טהורות: אותם props ו-state נותנים אותו JSX. תופעות לוואי שייכות ל-handlers או ל-Effects.</explanation>
+  </question>
+  <question id="prog_react_085" level="3">
+    <prompt lang="he">ב-Redux, איך קומפוננטה מבקשת לשנות את ה-state?</prompt>
+    <answer correct="true">היא שולחת action עם dispatch</answer>
+    <answer correct="false">היא עורכת את אובייקט ה-store ישירות</answer>
+    <answer correct="false">היא קוראת ל-setState על ה-store</answer>
+    <answer correct="false">היא טוענת מחדש את ה-reducer</answer>
+    <explanation lang="he">קומפוננטות שולחות אובייקטי action פשוטים כמו { type: "cart/add" }, ו-reducers מחשבים את ה-state החדש.</explanation>
+  </question>
+  <question id="prog_react_086" level="3">
+    <prompt lang="he">למה להשתמש ב-&lt;Link to="/about"&gt; של React Router במקום &lt;a href="/about"&gt;?</prompt>
+    <answer correct="false">אסור תגיות &lt;a&gt; ב-JSX</answer>
+    <answer correct="false">Link פותח לשונית חדשה כברירת מחדל</answer>
+    <answer correct="false">Link תמיד טוען את הדף מחדש מהשרת</answer>
+    <answer correct="true">הוא מנווט בלי טעינה מלאה של הדף</answer>
+    <explanation lang="he">Link משנה את הכתובת עם History API ומרנדר את ה-route החדש בצד הלקוח, וה-state של האפליקציה נשמר.</explanation>
+  </question>
+  <question id="prog_react_087" level="3">
+    <prompt lang="he">למה אינדקסים של מערך עלולים להיות בעייתיים כ-keys?</prompt>
+    <answer correct="false">השוואת מספרים איטית</answer>
+    <answer correct="false">React דוחה keys מספריים</answer>
+    <answer correct="false">הם גורמים לרשימה להתרנדר פעמיים</answer>
+    <answer correct="true">בשינוי סדר, state עלול להיצמד לפריט הלא נכון</answer>
+    <explanation lang="he">keys קושרים state ו-DOM לפריטים. אם הסדר משתנה, באינדקס 0 יש פריט אחר, אבל React משאיר לו את ה-state הישן.</explanation>
+  </question>
+  <question id="prog_react_088" level="3">
+    <prompt lang="he">למה לכתוב &lt;Profile key={userId} /&gt; מחוץ לרשימה?</prompt>
+    <answer correct="false">להאיץ את הרינדור של Profile</answer>
+    <answer correct="false">להעביר את userId כ-prop</answer>
+    <answer correct="false">להשתיק אזהרה של React</answer>
+    <answer correct="true">לאפס את ה-state של Profile כש-userId משתנה</answer>
+    <explanation lang="he">key חדש גורם ל-React להתייחס אליה כקומפוננטה אחרת: הישנה יורדת וחדשה עולה עם state נקי.</explanation>
+  </question>
+  <question id="prog_react_089" level="3">
+    <prompt lang="he">{flag ? &lt;Counter /&gt; : &lt;Counter /&gt;} מציג 2, ואז flag מתהפך. מה יציג המונה?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">בשני הענפים יש Counter באותו מקום בעץ, ולכן React שומר על אותו מופע ועל ה-state שלו.</explanation>
+  </question>
+  <question id="prog_react_090" level="3">
+    <prompt lang="he">count שווה 0. פונקציה מריצה setCount(count + 1); console.log(count); מה יודפס?</prompt>
+    <answer correct="true">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="he">state הוא תמונת מצב של הרינדור הנוכחי. הערך החדש יופיע רק ברינדור הבא.</explanation>
+  </question>
+  <question id="prog_react_091" level="3">
+    <prompt lang="he">פונקציית לחיצה קוראת לשלוש פונקציות עדכון state שונות. כמה רינדורים יבואו אחריה?</prompt>
+    <answer correct="false">שלושה</answer>
+    <answer correct="false">שניים</answer>
+    <answer correct="false">אף אחד</answer>
+    <answer correct="true">אחד</answer>
+    <explanation lang="he">React מקבץ (batching) עדכוני state מאותו אירוע ומרנדר פעם אחת אחרי שהפונקציה מסתיימת.</explanation>
+  </question>
+  <question id="prog_react_092" level="3">
+    <prompt lang="he">פונקציה מריצה items.push(4); setItems(items); מה קורה על המסך?</prompt>
+    <answer correct="false">הפריט החדש מופיע</answer>
+    <answer correct="false">React זורק שגיאה</answer>
+    <answer correct="false">הרשימה מתרנדרת פעמיים</answer>
+    <answer correct="true">שום דבר לא משתנה</answer>
+    <explanation lang="he">זה אותו אובייקט מערך, ו-React משווה עם Object.is, ולכן הוא מדלג על העדכון.</explanation>
+  </question>
+  <question id="prog_react_093" level="3">
+    <prompt lang="he">ב-App Router של Next.js, איזה קובץ יוצר את הדף /about?</prompt>
+    <answer correct="false">pages/about.html</answer>
+    <answer correct="false">app/about.js</answer>
+    <answer correct="true">app/about/page.js</answer>
+    <answer correct="false">routes/about/index.jsx</answer>
+    <explanation lang="he">ב-App Router תיקיות מגדירות מקטעי URL, וקובץ page.js (או .tsx) הופך את המקטע לדף שאפשר לגשת אליו.</explanation>
+  </question>
+  <question id="prog_react_094" level="3">
+    <prompt lang="he">ב-state יש p מהצורה { name, addr: { city } }. איך משנים רק את העיר?</prompt>
+    <answer correct="true">setP({ ...p, addr: { ...p.addr, city } })</answer>
+    <answer correct="false">p.addr.city = city; setP(p)</answer>
+    <answer correct="false">setP({ ...p, city })</answer>
+    <answer correct="false">setP({ addr: { city } })</answer>
+    <explanation lang="he">spread מעתיק רמה אחת בלבד, ולכן כל אובייקט מקונן שמשתנה צריך עותק משלו. React לא מזהה שינוי ישיר של p.</explanation>
+  </question>
+  <question id="prog_react_095" level="3">
+    <prompt lang="he">איך React מחליט שתלות של Effect השתנתה?</prompt>
+    <answer correct="false">הוא משווה מחרוזות JSON</answer>
+    <answer correct="true">הוא משווה כל ערך עם Object.is</answer>
+    <answer correct="false">הוא משווה אובייקטים לעומק</answer>
+    <answer correct="false">הוא מריץ שוב בכל רינדור בכל מקרה</answer>
+    <explanation lang="he">כל תלות מושווית לערך הקודם שלה עם Object.is, ולכן אובייקט חדש תמיד נחשב שינוי.</explanation>
+  </question>
+  <question id="prog_react_096" level="3">
+    <prompt lang="he">const options = { id }; useEffect(..., [options]); למה ה-Effect רץ בכל רינדור?</prompt>
+    <answer correct="false">id הוא מספר</answer>
+    <answer correct="true">options הוא אובייקט חדש בכל רינדור</answer>
+    <answer correct="false">Effects תמיד רצים בכל רינדור</answer>
+    <answer correct="false">במערך יש רק פריט אחד</answer>
+    <explanation lang="he">אובייקטים שנוצרים בזמן רינדור הם חדשים בכל פעם. עדיף לתלות ב-id או ליצור את options בתוך ה-Effect.</explanation>
+  </question>
+  <question id="prog_react_097" level="3">
+    <prompt lang="he">מתי React מריץ את פונקציית הניקוי של Effect?</prompt>
+    <answer correct="true">לפני שה-Effect רץ שוב, וכשהקומפוננטה יורדת</answer>
+    <answer correct="false">רק כשהדף נטען מחדש</answer>
+    <answer correct="false">מיד אחרי שה-Effect רץ</answer>
+    <answer correct="false">לפני הרינדור הראשון</answer>
+    <explanation lang="he">React מנקה את ה-Effect הקודם לפני שהוא מריץ אותו עם תלויות חדשות, ופעם נוספת כשהקומפוננטה יורדת.</explanation>
+  </question>
+  <question id="prog_react_098" level="3">
+    <prompt lang="he">ב-Strict Mode (בפיתוח), Effect מדפיס setup והניקוי שלו מדפיס cleanup. מה יודפס בעלייה?</prompt>
+    <answer correct="false">setup</answer>
+    <answer correct="false">setup, setup</answer>
+    <answer correct="false">cleanup, setup</answer>
+    <answer correct="true">setup, cleanup, setup</answer>
+    <explanation lang="he">Strict Mode מעלה, מוריד ומעלה שוב בזמן פיתוח, כדי לבדוק שהניקוי מבטל את מה שה-setup עשה.</explanation>
+  </question>
+  <question id="prog_react_099" level="3">
+    <prompt lang="he">Effect שולף מידע לפי userId. איך מונעים הצגה של תשובה ישנה אחרי ש-userId משתנה?</prompt>
+    <answer correct="false">להוסיף השהיה לפני כל שליפה</answer>
+    <answer correct="false">להוציא את userId ממערך התלויות של ה-Effect</answer>
+    <answer correct="false">לשלוף בגוף הרינדור במקום זה</answer>
+    <answer correct="true">להתעלם ממנה או לבטל אותה בניקוי ה-Effect</answer>
+    <explanation lang="he">הניקוי מסמן דגל ignore או קורא ל-AbortController.abort(), כך שתשובה מאוחרת של userId הקודם נזרקת.</explanation>
+  </question>
+  <question id="prog_react_100" level="3">
+    <prompt lang="he">ref = useRef(0). כפתור מריץ ref.current++ ומציג {ref.current}. מה יוצג אחרי שתי לחיצות?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">NaN</answer>
+    <explanation lang="he">שינוי של ref לא גורם לרינדור, ולכן המסך עדיין מציג את הערך מהרינדור הראשון, 0.</explanation>
+  </question>
+  <question id="prog_react_101" level="3">
+    <prompt lang="he">מתי ref.current מקבל את צומת ה-DOM של &lt;div ref={ref}&gt;?</prompt>
+    <answer correct="false">כשקוראים ל-useRef</answer>
+    <answer correct="false">במהלך הרינדור הראשון של הקומפוננטה</answer>
+    <answer correct="false">רק אחרי לחיצה</answer>
+    <answer correct="true">אחרי ש-React מעדכן את ה-DOM</answer>
+    <explanation lang="he">בזמן הרינדור הצומת עוד לא קיים. React מציב את ref.current בשלב ה-commit, לפני שה-Effects רצים.</explanation>
+  </question>
+  <question id="prog_react_102" level="3">
+    <prompt lang="he">מה עושה useMemo(() =&gt; calc(a), [a])?</prompt>
+    <answer correct="false">מריץ את calc ב-thread ברקע</answer>
+    <answer correct="true">משתמש שוב בתוצאת calc עד ש-a משתנה</answer>
+    <answer correct="false">שומר את תוצאת calc ב-localStorage להמשך</answer>
+    <answer correct="false">דוחה את calc עד שהדף פנוי</answer>
+    <explanation lang="he">useMemo שומר ערך מחושב בין רינדורים ומחשב אותו מחדש רק כשתלות משתנה.</explanation>
+  </question>
+  <question id="prog_react_103" level="3">
+    <prompt lang="he">מה מחזיר useCallback(fn, deps)?</prompt>
+    <answer correct="false">את התוצאה של קריאה ל-fn</answer>
+    <answer correct="false">Promise של fn</answer>
+    <answer correct="false">עותק של fn עם debounce</answer>
+    <answer correct="true">את אותה fn בין רינדורים, עד ש-deps משתנים</answer>
+    <explanation lang="he">useCallback שומר את הפונקציה עצמה, ולכן הזהות שלה נשארת יציבה. זה כמו useMemo(() =&gt; fn, deps).</explanation>
+  </question>
+  <question id="prog_react_104" level="3">
+    <prompt lang="he">מה עושה עטיפה של קומפוננטה ב-memo()?</prompt>
+    <answer correct="true">מדלגת על רינדור כשה-props לא השתנו</answer>
+    <answer correct="false">שומרת את ה-state שלה בזיכרון לתמיד</answer>
+    <answer correct="false">גורמת לה להתרנדר בשרת</answer>
+    <answer correct="false">מונעת ממנה להתרנדר אי פעם</answer>
+    <explanation lang="he">memo משווה כל prop עם Object.is, וכשכולם שווים React משתמש שוב בתוצאה הקודמת.</explanation>
+  </question>
+  <question id="prog_react_105" level="3">
+    <prompt lang="he">קומפוננטה קוראת ל-useContext(ThemeContext) בלי provider מעליה. מה היא מקבלת?</prompt>
+    <answer correct="false">תמיד undefined</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <answer correct="true">את ברירת המחדל שהועברה ל-createContext</answer>
+    <answer correct="false">את הערך מה-provider האחרון שרונדר</answer>
+    <explanation lang="he">כשאין provider מתאים מעליה, useContext מחזיר את ערך ברירת המחדל שהועבר ל-createContext(default).</explanation>
+  </question>
+  <question id="prog_react_106" level="3">
+    <prompt lang="he">ב-React 19, איך אפשר לספק ערך ל-context?</prompt>
+    <answer correct="false">&lt;ThemeContext.Value is="dark"&gt;</answer>
+    <answer correct="false">provide(ThemeContext, "dark")</answer>
+    <answer correct="true">&lt;ThemeContext value="dark"&gt;</answer>
+    <answer correct="false">useProvide(ThemeContext, "dark")</answer>
+    <explanation lang="he">ב-React 19 אפשר לרנדר את ה-context עצמו כ-provider. גם &lt;ThemeContext.Provider&gt; עדיין עובד.</explanation>
+  </question>
+  <question id="prog_react_107" level="3">
+    <prompt lang="he">const [state, dispatch] = useReducer(reducer, init); מה עושה dispatch({ type: "add" })?</prompt>
+    <answer correct="false">מחזיר מיד את ה-state החדש</answer>
+    <answer correct="true">מריץ reducer(state, action) לקבלת state חדש</answer>
+    <answer correct="false">מחליף את ה-state באובייקט ה-action</answer>
+    <answer correct="false">שולח את ה-action לשרת</answer>
+    <explanation lang="he">React מעביר ל-reducer את ה-state הנוכחי ואת ה-action, והערך שהוא מחזיר הופך ל-state הבא.</explanation>
+  </question>
+  <question id="prog_react_108" level="3">
+    <prompt lang="he">מה reducer צריך לעשות עם ה-state הנוכחי?</prompt>
+    <answer correct="true">להחזיר state חדש, בלי לשנות את הישן</answer>
+    <answer correct="false">לשנות אותו ולא להחזיר כלום</answer>
+    <answer correct="false">לשמור אותו בשרת</answer>
+    <answer correct="false">לקרוא עליו ל-setState</answer>
+    <explanation lang="he">reducers חייבים להיות פונקציות טהורות. הם מחזירים אובייקט או מערך חדש, ו-React משווה אותו ל-state הישן.</explanation>
+  </question>
+  <question id="prog_react_109" level="3">
+    <prompt lang="he">שתי קומפוננטות קוראות ל-Hook המותאם useOnline(). מה משותף להן?</prompt>
+    <answer correct="false">אותו ערך state, שמאוחסן במקום אחד</answer>
+    <answer correct="true">הלוגיקה, אבל לכל אחת state משלה</answer>
+    <answer correct="false">כלום, נזרקת שגיאה</answer>
+    <answer correct="false">אותו צומת DOM</answer>
+    <explanation lang="he">Hook מותאם הוא קוד לשימוש חוזר. כל קריאה יוצרת state ו-Effects משלה, בלי קשר לקוראים אחרים.</explanation>
+  </question>
+  <question id="prog_react_110" level="3">
+    <prompt lang="he">למה אסור לקרוא ל-Hooks בתוך משפטי if?</prompt>
+    <answer correct="false">בלוקים של if רצים אחרי הרינדור</answer>
+    <answer correct="false">Hooks איטיים מדי כשהם בתוך תנאים</answer>
+    <answer correct="true">React מזהה Hooks לפי סדר הקריאה</answer>
+    <answer correct="false">תנאים לא יכולים לקרוא state</answer>
+    <explanation lang="he">React שומר את המידע של ה-Hooks ברשימה לכל קומפוננטה. דילוג על קריאה מזיז את כל ה-Hooks שאחריה למקום שגוי.</explanation>
+  </question>
+  <question id="prog_react_111" level="3">
+    <prompt lang="he">ב-React 19, איך קומפוננטת פונקציה מקבלת ref מההורה?</prompt>
+    <answer correct="false">רק על ידי עטיפה ב-forwardRef</answer>
+    <answer correct="true">כ-prop רגיל בשם ref</answer>
+    <answer correct="false">דרך useContext</answer>
+    <answer correct="false">דרך this.refs</answer>
+    <explanation lang="he">React 19 מעביר ref לקומפוננטות פונקציה כ-prop רגיל, ולכן כבר אין צורך ב-forwardRef.</explanation>
+  </question>
+  <question id="prog_react_112" level="3">
+    <prompt lang="he">מה עושה const Chart = lazy(() =&gt; import("./Chart"))?</prompt>
+    <answer correct="true">טוען את הקוד של Chart רק כשהוא מתרנדר לראשונה</answer>
+    <answer correct="false">מרנדר את Chart אחרי השהיה של שנייה</answer>
+    <answer correct="false">מייבא את Chart רק בשרת</answer>
+    <answer correct="false">גורם ל-Chart להתרנדר פחות</answer>
+    <explanation lang="he">lazy מפצל את Chart לחבילה נפרדת וטוען אותה ברינדור הראשון, ובינתיים Suspense מציג fallback.</explanation>
+  </question>
+  <question id="prog_react_113" level="3">
+    <prompt lang="he">מה מציג &lt;Suspense fallback={&lt;Spinner /&gt;}&gt; בזמן שילד עדיין נטען?</prompt>
+    <answer correct="false">כלום</answer>
+    <answer correct="true">&lt;Spinner /&gt;</answer>
+    <answer correct="false">את הדף הקודם</answer>
+    <answer correct="false">הודעת שגיאה</answer>
+    <explanation lang="he">כשילד מושהה, למשל קוד של lazy או use(promise), ה-Suspense הקרוב מציג את ה-fallback שלו.</explanation>
+  </question>
+  <question id="prog_react_114" level="3">
+    <prompt lang="he">ב-React 19, איך כותבים error boundary בעצמנו?</prompt>
+    <answer correct="false">עם Hook בשם useCatch</answer>
+    <answer correct="false">עם בלוק try/catch שעוטף את כל ה-JSX</answer>
+    <answer correct="true">כמחלקה עם getDerivedStateFromError</answer>
+    <answer correct="false">עם &lt;Suspense onError&gt;</answer>
+    <explanation lang="he">אין ל-React Hook לזה. error boundaries הם עדיין מחלקות, או שמשתמשים בספרייה כמו react-error-boundary.</explanation>
+  </question>
+  <question id="prog_react_115" level="3">
+    <prompt lang="he">איזו שגיאה error boundary לא תופס?</prompt>
+    <answer correct="false">שגיאה שנזרקת בזמן שילד מתרנדר</answer>
+    <answer correct="true">שגיאה שנזרקת בתוך handler של onClick</answer>
+    <answer correct="false">שגיאה שנזרקת בתוך useEffect של קומפוננטת ילד</answer>
+    <answer correct="false">import של lazy() שנכשל</answer>
+    <explanation lang="he">boundaries תופסים שגיאות ברינדור וב-Effects. handlers של אירועים רצים מחוץ לרינדור, ולכן שם משתמשים ב-try/catch.</explanation>
+  </question>
+  <question id="prog_react_116" level="3">
+    <prompt lang="he">מה עושה createPortal(&lt;Modal /&gt;, document.body)?</prompt>
+    <answer correct="false">פותח את Modal בחלון דפדפן חדש</answer>
+    <answer correct="true">מרנדר את Modal ב-body, מחוץ ל-DOM של ההורה</answer>
+    <answer correct="false">מעביר את כל האפליקציה ל-body</answer>
+    <answer correct="false">טוען את Modal מאתר אחר</answer>
+    <explanation lang="he">portal מכניס ילדים לצומת DOM אחר, וכך חלונות קופצים ו-tooltips לא נחתכים בגלל overflow או z-index.</explanation>
+  </question>
+  <question id="prog_react_117" level="3">
+    <prompt lang="he">מה המשמעות של "use client" בראש קובץ?</prompt>
+    <answer correct="true">הקומפוננטות בו הן Client Components</answer>
+    <answer correct="false">הקוד שלו רץ רק בשרת</answer>
+    <answer correct="false">הוא מכבה רינדור בשרת</answer>
+    <answer correct="false">הוא דוחה את הטעינה עד שהדף פנוי</answer>
+    <explanation lang="he">הוא מסמן גבול: המודול ומה שהוא מייבא נשלחים לדפדפן ויכולים להשתמש ב-state ובאירועים.</explanation>
+  </question>
+  <question id="prog_react_118" level="3">
+    <prompt lang="he">במה Server Component לא יכולה להשתמש?</prompt>
+    <answer correct="false">async/await</answer>
+    <answer correct="false">קריאת קבצים בשרת</answer>
+    <answer correct="true">useState ו-onClick</answer>
+    <answer correct="false">רינדור של Client Components</answer>
+    <explanation lang="he">Server Components רצות בשרת ולא שולחות קוד לאינטראקציה, ולכן state ו-handlers של אירועים דורשים Client Component.</explanation>
+  </question>
+  <question id="prog_react_119" level="3">
+    <prompt lang="he">מה זה hydration?</prompt>
+    <answer correct="false">טעינה עצלה של תמונות</answer>
+    <answer correct="false">דחיסה של חבילות JavaScript לטעינה מהירה</answer>
+    <answer correct="true">חיבור React ל-HTML שרונדר בשרת</answer>
+    <answer correct="false">שמירת state ב-localStorage</answer>
+    <explanation lang="he">hydrateRoot הופך HTML מהשרת לאינטראקטיבי: React מרנדר את אותו עץ בדפדפן ומחבר את ה-handlers.</explanation>
+  </question>
+  <question id="prog_react_120" level="3">
+    <prompt lang="he">מה זה reconciliation ב-React?</prompt>
+    <answer correct="true">השוואה של עץ הממשק החדש לישן</answer>
+    <answer correct="false">מיזוג של שני ענפי Git</answer>
+    <answer correct="false">מיון של state לפי סדר האלפבית</answer>
+    <answer correct="false">איחוד של קובצי CSS</answer>
+    <explanation lang="he">אחרי רינדור, React משווה את העץ החדש לקודם ומחיל רק את שינויי ה-DOM הנדרשים.</explanation>
+  </question>
+  <question id="prog_react_121" level="4">
+    <prompt lang="he">מה מחזיר useActionState(action, initial)?</prompt>
+    <answer correct="true">[state, dispatchAction, isPending]</answer>
+    <answer correct="false">[state, setState]</answer>
+    <answer correct="false">{ data, error, loading }</answer>
+    <answer correct="false">Promise של ה-state החדש אחרי הפעולה</answer>
+    <explanation lang="he">הוא מחזיר את ה-state האחרון, פונקציה שמפעילה את הפעולה, ודגל שהוא true כל עוד היא ממתינה.</explanation>
+  </question>
+  <question id="prog_react_122" level="4">
+    <prompt lang="he">עם &lt;form action={formAction}&gt; מ-useActionState, מה מקבלת פונקציית הפעולה?</prompt>
+    <answer correct="false">רק את אירוע ה-submit</answer>
+    <answer correct="true">את ה-state הקודם ואת ה-FormData</answer>
+    <answer correct="false">רק את ה-state החדש</answer>
+    <answer correct="false">את צומת ה-DOM של הטופס ואת אירוע ה-submit</answer>
+    <explanation lang="he">הפעולה נקראת קודם עם ה-state הקודם ואחר כך עם ה-payload, ובטופס זה ה-FormData שלו.</explanation>
+  </question>
+  <question id="prog_react_123" level="4">
+    <prompt lang="he">איפה צריך לקרוא ל-useFormStatus כדי לקבל את מצב ההמתנה של טופס?</prompt>
+    <answer correct="false">באותה קומפוננטה שמרנדרת את ה-&lt;form&gt;</answer>
+    <answer correct="false">בכל קומפוננטה בדף</answer>
+    <answer correct="false">בפונקציה של onSubmit בטופס</answer>
+    <answer correct="true">בקומפוננטה שמרונדרת בתוך ה-&lt;form&gt;</answer>
+    <explanation lang="he">useFormStatus, מ-react-dom, קורא את ה-&lt;form&gt; ההורה. הוא לא רואה טופס שאותה קומפוננטה מרנדרת.</explanation>
+  </question>
+  <question id="prog_react_124" level="4">
+    <prompt lang="he">למה משמש useOptimistic?</prompt>
+    <answer correct="false">לטעינה מוקדמת של מידע לפני לחיצה</answer>
+    <answer correct="false">לניסיון חוזר של בקשות שנכשלו עד שהן מצליחות</answer>
+    <answer correct="false">לשמירת תוצאות בין דפים</answer>
+    <answer correct="true">להצגת התוצאה הצפויה בזמן שפעולה רצה</answer>
+    <explanation lang="he">הוא מציג ערך זמני במהלך הפעולה. כשהפעולה מסתיימת, הממשק מציג שוב את ה-state האמיתי.</explanation>
+  </question>
+  <question id="prog_react_125" level="4">
+    <prompt lang="he">ב-React 19 שולחים &lt;form action={save}&gt;. מה קורה?</prompt>
+    <answer correct="false">הדף נטען מחדש עם בקשת GET</answer>
+    <answer correct="false">save מקבלת את אובייקט אירוע ה-submit</answer>
+    <answer correct="true">save נקראת עם ה-FormData של הטופס</answer>
+    <answer correct="false">React מתעלם מפעולה שהיא פונקציה</answer>
+    <explanation lang="he">React קורא לפונקציה בתוך Transition עם FormData של השדות שיש להם name. אין צורך ב-preventDefault.</explanation>
+  </question>
+  <question id="prog_react_126" level="4">
+    <prompt lang="he">מה use() יכול לעשות ש-Hooks אחרים לא יכולים?</prompt>
+    <answer correct="false">לרוץ רק בשרת</answer>
+    <answer correct="false">להמשיך לרוץ אחרי שהקומפוננטה יורדת</answer>
+    <answer correct="false">לשנות props</answer>
+    <answer correct="true">להיקרא בתוך משפטי if ולולאות</answer>
+    <explanation lang="he">use קורא Promise או context, ובניגוד ל-Hooks כמו useContext, מותר לקרוא לו בתוך תנאי.</explanation>
+  </question>
+  <question id="prog_react_127" level="4">
+    <prompt lang="he">קומפוננטה קוראת ל-use(promise) וה-Promise עדיין ממתין. מה קורה?</prompt>
+    <answer correct="false">use מחזיר undefined</answer>
+    <answer correct="true">היא מושהית עד שה-Promise מתממש</answer>
+    <answer correct="false">React חוסם את ה-thread הראשי</answer>
+    <answer correct="false">היא מתרנדרת עם null</answer>
+    <explanation lang="he">הקומפוננטה מושהית, ה-Suspense הקרוב מציג fallback, ו-React מנסה לרנדר שוב כשה-Promise מתממש.</explanation>
+  </question>
+  <question id="prog_react_128" level="4">
+    <prompt lang="he">ה-Promise שהועבר ל-use() נדחה (rejected). מה מטפל בשגיאה?</prompt>
+    <answer correct="false">try/catch סביב use()</answer>
+    <answer correct="true">ה-error boundary הקרוב</answer>
+    <answer correct="false">use מחזיר את אובייקט השגיאה</answer>
+    <answer correct="false">ה-fallback של Suspense</answer>
+    <explanation lang="he">אי אפשר לעטוף את use ב-try/catch. Promise שנדחה נזרק ל-error boundary הקרוב.</explanation>
+  </question>
+  <question id="prog_react_129" level="4">
+    <prompt lang="he">מה עושה startTransition מ-useTransition?</prompt>
+    <answer correct="true">מסמן עדכוני state כלא דחופים</answer>
+    <answer correct="false">מנפיש אלמנטים בין דפים</answer>
+    <answer correct="false">מריץ קוד ב-Web Worker</answer>
+    <answer correct="false">דוחה עדכון state בפרק זמן קבוע</answer>
+    <explanation lang="he">עדכונים בתוך transition יכולים להיקטע על ידי עדכונים דחופים כמו הקלדה, ו-isPending מסמן שהם רצים.</explanation>
+  </question>
+  <question id="prog_react_130" level="4">
+    <prompt lang="he">מה נותן useDeferredValue(query)?</prompt>
+    <answer correct="false">את query אחרי השהיה קבועה של 300 ms</answer>
+    <answer correct="true">גרסה של query שעשויה לפגר מאחור</answer>
+    <answer correct="false">את query שנשמר בכתובת ה-URL</answer>
+    <answer correct="false">Promise של query</answer>
+    <explanation lang="he">React מרנדר קודם עם הערך הישן ואז את החדש ברקע, וכך ההקלדה נשארת חלקה.</explanation>
+  </question>
+  <question id="prog_react_131" level="4">
+    <prompt lang="he">memo(Child) מקבלת style={{ color: "red" }}. האם היא מתרנדרת כשההורה מתרנדר?</prompt>
+    <answer correct="false">לא, memo מדלג עליה</answer>
+    <answer correct="true">כן, האובייקט חדש בכל פעם</answer>
+    <answer correct="false">רק אם הצבע משתנה</answer>
+    <answer correct="false">לא, memo מתעלם מעיצוב</answer>
+    <explanation lang="he">{ color: "red" } יוצר אובייקט חדש בכל רינדור, ולכן ההשוואה הרדודה נכשלת. אפשר להוציא אותו החוצה או להשתמש ב-useMemo.</explanation>
+  </question>
+  <question id="prog_react_132" level="4">
+    <prompt lang="he">מתי עטיפה של handler ב-useCallback באמת עוזרת?</prompt>
+    <answer correct="false">תמיד, היא מאיצה כל פונקציה</answer>
+    <answer correct="false">כשהפונקציה משמשת פעם אחת בלבד</answer>
+    <answer correct="true">כשמעבירים אותה לילד ב-memo או לתלויות Effect</answer>
+    <answer correct="false">כשלקומפוננטה אין props</answer>
+    <explanation lang="he">זהות יציבה של פונקציה חשובה רק לקוד שמשווה אותה, כמו props של memo או תלויות של Effect.</explanation>
+  </question>
+  <question id="prog_react_133" level="4">
+    <prompt lang="he">provider מקבל value={{ user, logout }} כאובייקט חדש בכל רינדור. מה ההשפעה?</prompt>
+    <answer correct="false">כלום, React משווה אובייקטים לעומק</answer>
+    <answer correct="false">רק ה-provider מתרנדר</answer>
+    <answer correct="false">הצרכנים מפסיקים להתעדכן</answer>
+    <answer correct="true">כל צרכן מתרנדר בכל פעם</answer>
+    <explanation lang="he">context משווה את הערך עם Object.is. עוטפים את האובייקט ב-useMemo כדי שצרכנים יתרנדרו רק כשהוא משתנה.</explanation>
+  </question>
+  <question id="prog_react_134" level="4">
+    <prompt lang="he">Parent מרנדר את Child, ולשניהם יש useEffect. בעלייה, איזה Effect רץ קודם?</prompt>
+    <answer correct="false">ה-Effect של Parent</answer>
+    <answer correct="false">הם רצים בו זמנית</answer>
+    <answer correct="false">הסדר אקראי</answer>
+    <answer correct="true">ה-Effect של Child</answer>
+    <explanation lang="he">React מרנדר מלמעלה למטה, אבל מריץ Effects מלמטה למעלה, ולכן Effects של ילדים רצים לפני אלה של ההורים.</explanation>
+  </question>
+  <question id="prog_react_135" level="4">
+    <prompt lang="he">מה חדש ב-ref callbacks ב-React 19?</prompt>
+    <answer correct="false">הם רצים לפני הרינדור</answer>
+    <answer correct="false">הם חייבים להיות async</answer>
+    <answer correct="false">הם מחליפים לגמרי את useRef ואת createRef</answer>
+    <answer correct="true">הם יכולים להחזיר פונקציית ניקוי</answer>
+    <explanation lang="he">ref callback יכול להחזיר פונקציה. React קורא לה כשהאלמנט מוסר, במקום לקרוא ל-ref עם null.</explanation>
+  </question>
+  <question id="prog_react_136" level="4">
+    <prompt lang="he">ב-React 19, קומפוננטה מרנדרת &lt;title&gt;Cart&lt;/title&gt;. לאן זה מגיע?</prompt>
+    <answer correct="false">לתוך ה-&lt;div&gt; של הקומפוננטה</answer>
+    <answer correct="false">לשום מקום, מתעלמים מזה</answer>
+    <answer correct="false">ללשונית דפדפן חדשה</answer>
+    <answer correct="true">ל-&lt;head&gt; של המסמך</answer>
+    <explanation lang="he">React 19 מעביר תגיות &lt;title&gt;, &lt;meta&gt; ו-&lt;link&gt; שקומפוננטות מרנדרות אל ה-head של המסמך.</explanation>
+  </question>
+  <question id="prog_react_137" level="4">
+    <prompt lang="he">איזה Hook נועד להרשמה ל-store חיצוני, כמו API של הדפדפן?</prompt>
+    <answer correct="true">useSyncExternalStore</answer>
+    <answer correct="false">useEffectEvent</answer>
+    <answer correct="false">useInsertionEffect</answer>
+    <answer correct="false">useImperativeHandle</answer>
+    <explanation lang="he">useSyncExternalStore(subscribe, getSnapshot) נרשם למידע חיצוני ומרנדר מחדש כשתמונת המצב שלו משתנה.</explanation>
+  </question>
+  <question id="prog_react_138" level="4">
+    <prompt lang="he">איזו מתודה מאפשרת ל-error boundary במחלקה להציג ממשק חלופי אחרי שגיאה?</prompt>
+    <answer correct="false">componentWillCatch</answer>
+    <answer correct="false">static getDerivedStateFromProps</answer>
+    <answer correct="false">renderError</answer>
+    <answer correct="true">static getDerivedStateFromError</answer>
+    <explanation lang="he">getDerivedStateFromError מחזירה state חדש שעובר לממשק החלופי. componentDidCatch משמשת לרישום השגיאה.</explanation>
+  </question>
+  <question id="prog_react_139" level="4">
+    <prompt lang="he">לחיצה בתוך portal מבעבעת לאילו handlers של onClick?</prompt>
+    <answer correct="false">רק ל-handlers על document.body</answer>
+    <answer correct="true">ל-handlers של האבות שלו בעץ של React</answer>
+    <answer correct="false">לאף אחד, portals עוצרים אירועים</answer>
+    <answer correct="false">רק ל-handlers בתוך ה-portal</answer>
+    <explanation lang="he">אירועים מ-portal מבעבעים לפי עץ React ולא לפי עץ ה-DOM, ולכן ה-onClick של קומפוננטת ההורה עדיין מופעל.</explanation>
+  </question>
+  <question id="prog_react_140" level="4">
+    <prompt lang="he">איזה סוג קומפוננטה יכול להיות פונקציה async שממתינה (await) למידע?</prompt>
+    <answer correct="false">Client Components</answer>
+    <answer correct="true">Server Components</answer>
+    <answer correct="false">קומפוננטות מחלקה</answer>
+    <answer correct="false">רק קומפוננטות בתוך &lt;StrictMode&gt;</answer>
+    <explanation lang="he">Server Components יכולות להיות async ולהמתין למידע ישירות בזמן הרינדור. Client Components לא יכולות להיות async.</explanation>
+  </question>
+  <question id="prog_react_141" level="4">
+    <prompt lang="he">Server Component מעבירה onClick={handle} ל-Client Component. מה קורה?</prompt>
+    <answer correct="false">זה עובד כמו כל prop</answer>
+    <answer correct="false">handle רץ בשרת בכל לחיצה</answer>
+    <answer correct="true">שגיאה: פונקציות אינן ניתנות ל-serialization</answer>
+    <answer correct="false">React ממיר את handle למחרוזת</answer>
+    <explanation lang="he">props שעוברים לצד הלקוח חייבים להיות ניתנים ל-serialization. פונקציות רגילות אינן כאלה, רק Server Functions.</explanation>
+  </question>
+  <question id="prog_react_142" level="4">
+    <prompt lang="he">מה מסמנת ההנחיה "use server"?</prompt>
+    <answer correct="false">Server Components</answer>
+    <answer correct="true">Server Functions שהלקוח יכול לקרוא להן</answer>
+    <answer correct="false">קבצים שה-bundler מדלג עליהם בזמן ה-build</answer>
+    <answer correct="false">קוד שרץ רק בבדיקות</answer>
+    <explanation lang="he">"use server" מסמנת פונקציות שהלקוח יכול לקרוא להן דרך הרשת. Server Components לא צריכות שום הנחיה.</explanation>
+  </question>
+  <question id="prog_react_143" level="4">
+    <prompt lang="he">איך Client Component יכולה להציג Server Component?</prompt>
+    <answer correct="false">על ידי ייבוא ישיר שלה</answer>
+    <answer correct="false">על ידי קריאה אליה כמו לפונקציה רגילה ב-JSX</answer>
+    <answer correct="true">על ידי קבלה שלה כ-children או כ-prop אחר</answer>
+    <answer correct="false">על ידי עטיפה שלה ב-useEffect</answer>
+    <explanation lang="he">ייבוא היה הופך אותה לקוד לקוח. במקום זה, Server Component שהיא ההורה יכולה להעביר אותה כ-children.</explanation>
+  </question>
+  <question id="prog_react_144" level="4">
+    <prompt lang="he">איזה קוד ברינדור צפוי לגרום ל-hydration mismatch?</prompt>
+    <answer correct="true">&lt;p&gt;{Date.now()}&lt;/p&gt;</answer>
+    <answer correct="false">&lt;p&gt;{props.title}&lt;/p&gt;</answer>
+    <answer correct="false">&lt;p&gt;{2 + 2}&lt;/p&gt;</answer>
+    <answer correct="false">&lt;p&gt;{items.length}&lt;/p&gt;</answer>
+    <explanation lang="he">השרת והדפדפן מרנדרים בזמנים שונים, ולכן Date.now() נותן טקסט שונה וה-HTML לא תואם.</explanation>
+  </question>
+  <question id="prog_react_145" level="4">
+    <prompt lang="he">חותמת זמן שונה בהכרח בין השרת ללקוח. מה משתיק את אזהרת ה-mismatch שלה?</prompt>
+    <answer correct="false">key={Date.now()}</answer>
+    <answer correct="false">useMemo סביב הטקסט</answer>
+    <answer correct="true">suppressHydrationWarning על האלמנט</answer>
+    <answer correct="false">עטיפה ב-&lt;StrictMode&gt;</answer>
+    <explanation lang="he">suppressHydrationWarning משתיק אי-התאמה של טקסט ברמה אחת בלבד. משתמשים בו רק כשאי אפשר למנוע, כמו בחותמות זמן.</explanation>
+  </question>
+  <question id="prog_react_146" level="4">
+    <prompt lang="he">מה קורה בשלב ה-commit של React?</prompt>
+    <answer correct="false">קוראים לקומפוננטות כדי לבנות את ה-JSX שלהן</answer>
+    <answer correct="false">הקוד מהודר ל-JavaScript</answer>
+    <answer correct="true">React מחיל את השינויים על ה-DOM</answer>
+    <answer correct="false">עדכוני state נכנסים לתור</answer>
+    <explanation lang="he">בשלב הרינדור React קורא לקומפוננטות ומחשב שינויים. בשלב ה-commit הוא מעדכן את ה-DOM, ואחר כך רצים ה-Effects.</explanation>
+  </question>
+  <question id="prog_react_147" level="4">
+    <prompt lang="he">{flag ? &lt;div&gt;&lt;Counter /&gt;&lt;/div&gt; : &lt;section&gt;&lt;Counter /&gt;&lt;/section&gt;} מציג 2. flag מתהפך. מה יוצג?</prompt>
+    <answer correct="true">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">שגיאה</answer>
+    <explanation lang="he">סוג אלמנט ההורה השתנה מ-div ל-section, ולכן React מסיר את כל תת-העץ ו-Counter מתחיל מחדש.</explanation>
+  </question>
+  <question id="prog_react_148" level="4">
+    <prompt lang="he">החל מ-React 18, האם עדכוני state בתוך setTimeout מקובצים (batched)?</prompt>
+    <answer correct="false">לא, כל אחד עדיין גורם לרינדור משלו</answer>
+    <answer correct="false">רק בקומפוננטות מחלקה</answer>
+    <answer correct="false">רק עם flushSync</answer>
+    <answer correct="true">כן, הקיבוץ אוטומטי בכל מקום</answer>
+    <explanation lang="he">עם createRoot, React מקבץ עדכונים מ-timeouts, מ-Promises ומאירועים נייטיב, ולא רק מאירועים של React.</explanation>
+  </question>
+  <question id="prog_react_149" level="4">
+    <prompt lang="he">מה עושה flushSync(() =&gt; setOpen(true)) מ-react-dom?</prompt>
+    <answer correct="false">דוחה את עדכון ה-DOM לפריים הבא</answer>
+    <answer correct="false">מקבץ אותו עם עדכונים מאוחרים יותר</answer>
+    <answer correct="true">מחיל את העדכון על ה-DOM מיד</answer>
+    <answer correct="false">שולח את העדכון לשרת</answer>
+    <explanation lang="he">flushSync מכריח את React לרנדר ולבצע commit מיד, כך שהשורה הבאה קוראת DOM מעודכן. כדאי להשתמש בו לעיתים רחוקות.</explanation>
+  </question>
+  <question id="prog_react_150" level="4">
+    <prompt lang="he">באיזו שאילתה React Testing Library ממליצה להשתמש קודם עבור כפתור Save?</prompt>
+    <answer correct="false">container.querySelector("button.save")</answer>
+    <answer correct="true">getByRole("button", { name: "Save" })</answer>
+    <answer correct="false">getByTestId("save")</answer>
+    <answer correct="false">getByClassName("save")</answer>
+    <explanation lang="he">שאילתות לפי role ושם נגיש מוצאות אלמנטים כמו שמשתמשים וקוראי מסך עושים, וכך הבדיקות נשארות משמעותיות.</explanation>
+  </question>
+  <question id="prog_react_151" level="4">
+    <prompt lang="he">ב-React Testing Library, איזו שאילתה מתאימה לבדיקה שאלמנט לא מוצג?</prompt>
+    <answer correct="true">queryByText</answer>
+    <answer correct="false">getByText</answer>
+    <answer correct="false">findByText</answer>
+    <answer correct="false">getAllByText</answer>
+    <explanation lang="he">queryBy מחזיר null כשאין התאמה, ולכן אפשר לוודא היעדר. getBy זורק שגיאה ו-findBy ממתין.</explanation>
+  </question>
+  <question id="prog_react_152" level="4">
+    <prompt lang="he">טקסט מופיע רק אחרי ש-fetch מסתיים. איזו שאילתה של RTL ממתינה לו?</prompt>
+    <answer correct="false">getByText</answer>
+    <answer correct="false">await queryByText(...)</answer>
+    <answer correct="true">await findByText(...)</answer>
+    <answer correct="false">screen.debug()</answer>
+    <explanation lang="he">findBy מחזיר Promise שמנסה שוב ושוב עד שהאלמנט מופיע או עד שעובר זמן קצוב.</explanation>
+  </question>
+  <question id="prog_react_153" level="4">
+    <prompt lang="he">ב-React 19, מאיפה צריך לייבא את act?</prompt>
+    <answer correct="false">react-dom/test-utils</answer>
+    <answer correct="false">react-test-renderer</answer>
+    <answer correct="true">react</answer>
+    <answer correct="false">react-dom/server</answer>
+    <explanation lang="he">React 19 העביר את act לחבילה react. הייבוא שלו מ-react-dom/test-utils מסומן כ-deprecated.</explanation>
+  </question>
+  <question id="prog_react_154" level="4">
+    <prompt lang="he">למה reducer של createSlice ב-Redux Toolkit רשאי לכתוב state.count++?</prompt>
+    <answer correct="true">Immer הופך את זה לעדכון immutable</answer>
+    <answer correct="false">ה-store מועתק בכל action</answer>
+    <answer correct="false">Redux כבר לא דורש שה-state יהיה בלתי משתנה</answer>
+    <answer correct="false">count הוא שדה מיוחד שמותר לשנות</answer>
+    <explanation lang="he">createSlice עוטף reducers ב-Immer, שרושם את השינויים על טיוטה (draft) ומייצר אובייקט state חדש.</explanation>
+  </question>
+  <question id="prog_react_155" level="4">
+    <prompt lang="he">ב-Zustand, const count = useStore(s =&gt; s.count). מתי הקומפוננטה מתרנדרת מחדש?</prompt>
+    <answer correct="true">כש-count משתנה</answer>
+    <answer correct="false">כשכל שדה ב-store משתנה</answer>
+    <answer correct="false">אף פעם, ב-Zustand אין עדכונים</answer>
+    <answer correct="false">בכל פריים של אנימציה</answer>
+    <explanation lang="he">Zustand משווה את הערך שנבחר, ולכן קומפוננטה מתרנדרת רק כשהחלק שלה משתנה. אין צורך ב-provider.</explanation>
+  </question>
+  <question id="prog_react_156" level="4">
+    <prompt lang="he">ב-App Router של Next.js, מה היא קומפוננטה בתיקייה app כברירת מחדל?</prompt>
+    <answer correct="false">Client Component</answer>
+    <answer correct="true">Server Component</answer>
+    <answer correct="false">קומפוננטת מחלקה</answer>
+    <answer correct="false">קובץ HTML סטטי</answer>
+    <explanation lang="he">קומפוננטות ב-app הן Server Components כברירת מחדל. מוסיפים "use client" כדי להשתמש ב-state, ב-Effects ובאירועים.</explanation>
+  </question>
+  <question id="prog_react_157" level="4">
+    <prompt lang="he">ב-React Router, איפה מתרנדר route ילד מקונן בתוך ה-layout של ההורה?</prompt>
+    <answer correct="false">ב-&lt;Children /&gt;</answer>
+    <answer correct="false">ב-&lt;Route.Slot /&gt;</answer>
+    <answer correct="false">ב-&lt;Nested /&gt;</answer>
+    <answer correct="true">ב-&lt;Outlet /&gt;</answer>
+    <explanation lang="he">הקומפוננטה של ה-route ההורה מרנדרת &lt;Outlet /&gt;, ו-React Router מציב בו את ה-route הילד המתאים.</explanation>
+  </question>
+  <question id="prog_react_158" level="4">
+    <prompt lang="he">רשימה מרנדרת 10,000 שורות והגלילה איטית. מה הפתרון המקובל?</prompt>
+    <answer correct="true">וירטואליזציה: לרנדר רק את השורות הנראות</answer>
+    <answer correct="false">לעטוף כל שורה ב-useEffect</answer>
+    <answer correct="false">להשתמש באינדקס כ-key</answer>
+    <answer correct="false">להוסיף Strict Mode</answer>
+    <explanation lang="he">ספריות כמו react-window או TanStack Virtual שומרות ב-DOM רק את השורות שעל המסך.</explanation>
+  </question>
+  <question id="prog_react_159" level="4">
+    <prompt lang="he">למה כדאי למדוד ביצועים של React בגרסת production?</prompt>
+    <answer correct="false">גרסת production רושמת יותר פרטי תזמון</answer>
+    <answer correct="false">DevTools עובד רק ב-production</answer>
+    <answer correct="true">מצב פיתוח מוסיף בדיקות שמאטות רינדור</answer>
+    <answer correct="false">Hooks רצים רק ב-production</answer>
+    <explanation lang="he">מצב פיתוח כולל אזהרות נוספות ורינדורים כפולים של Strict Mode, ולכן הזמנים שם נראים גרועים מהמציאות.</explanation>
+  </question>
+  <question id="prog_react_160" level="4">
+    <prompt lang="he">מה עושה React Compiler?</prompt>
+    <answer correct="true">מוסיף memoization אוטומטית בזמן ה-build</answer>
+    <answer correct="false">מהדר את React ל-WebAssembly</answer>
+    <answer correct="false">מחליף JSX בתבניות HTML</answer>
+    <answer correct="false">ממיר קומפוננטות מחלקה ל-Hooks באופן אוטומטי</answer>
+    <explanation lang="he">הוא מנתח קומפוננטות בזמן ה-build ומוסיף memoization, כך שיש פחות צורך ב-useMemo, useCallback ו-memo ידניים.</explanation>
+  </question>
+  <question id="prog_react_161" level="5">
+    <prompt lang="he">Effect עם []: setInterval(() =&gt; setCount(count + 1), 1000). מה ערכו של count אחרי 5 שניות?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">הוא ממשיך לגדול בלי סוף</answer>
+    <explanation lang="he">ה-closure של ה-interval תמיד רואה count = 0 מהרינדור הראשון, ולכן הוא קובע שוב ושוב 1. הפתרון: setCount(c =&gt; c + 1).</explanation>
+  </question>
+  <question id="prog_react_162" level="5">
+    <prompt lang="he">למה גורם useEffect(() =&gt; { setCount(count + 1); }) בלי מערך תלויות?</prompt>
+    <answer correct="false">לרינדור אחד נוסף</answer>
+    <answer correct="true">ללולאת רינדורים אינסופית</answer>
+    <answer correct="false">לכלום, React מתעלם מזה</answer>
+    <answer correct="false">לשגיאת הידור</answer>
+    <explanation lang="he">ה-Effect רץ אחרי כל רינדור ומעדכן state, מה שגורם לרינדור נוסף ולהרצה נוספת של ה-Effect, בלי סוף.</explanation>
+  </question>
+  <question id="prog_react_163" level="5">
+    <prompt lang="he">למה הגדרה של function Row() בתוך גוף הקומפוננטה List היא באג של ביצועים ושל state?</prompt>
+    <answer correct="false">Row לא יכולה לקבל props</answer>
+    <answer correct="false">פונקציות מקוננות לא יכולות להחזיר JSX</answer>
+    <answer correct="false">Row רצה פעם אחת בלבד</answer>
+    <answer correct="true">Row היא סוג קומפוננטה חדש בכל רינדור</answer>
+    <explanation lang="he">כל רינדור של List יוצר פונקציית Row אחרת, ולכן React מוריד ומעלה מחדש כל Row ומאבד את ה-state שלה.</explanation>
+  </question>
+  <question id="prog_react_164" level="5">
+    <prompt lang="he">fullName תלוי ב-first וב-last שב-state. מה הדרך הטובה ביותר לקבל אותו?</prompt>
+    <answer correct="false">לסנכרן state בשם fullName ב-useEffect</answer>
+    <answer correct="false">לשמור אותו ב-ref</answer>
+    <answer correct="false">להשתמש ב-useLayoutEffect</answer>
+    <answer correct="true">לחשב אותו בזמן הרינדור</answer>
+    <explanation lang="he">ערכים שאפשר לחשב מ-props או מ-state צריך לחשב בזמן הרינדור. Effect רק מוסיף רינדור מיותר.</explanation>
+  </question>
+  <question id="prog_react_165" level="5">
+    <prompt lang="he">מתי כדאי להשתמש ב-useLayoutEffect במקום ב-useEffect?</prompt>
+    <answer correct="false">לכל שליפת מידע</answer>
+    <answer correct="false">לקוד שחייב לרוץ בשרת</answer>
+    <answer correct="false">להרצת קוד לפני הרינדור הראשון</answer>
+    <answer correct="true">למדידת פריסה לפני שהדפדפן מצייר</answer>
+    <explanation lang="he">useLayoutEffect רץ אחרי שינויי ה-DOM אבל לפני הציור, וכך אפשר למדוד ולהזיז tooltip בלי הבהוב.</explanation>
+  </question>
+  <question id="prog_react_166" level="5">
+    <prompt lang="he">מה ארכיטקטורת Fiber אפשרה?</prompt>
+    <answer correct="false">להריץ אפליקציות React בלי JavaScript בכלל</answer>
+    <answer correct="false">לכתוב קומפוננטות ב-CSS</answer>
+    <answer correct="false">להשתמש ב-Hooks בקומפוננטות מחלקה</answer>
+    <answer correct="true">להשהות ולחדש עבודת רינדור</answer>
+    <explanation lang="he">Fiber מפרק את הרינדור ליחידות עבודה קטנות, וזה מאפשר רינדור מקבילי שאפשר לקטוע ולתעדף.</explanation>
+  </question>
+  <question id="prog_react_167" level="5">
+    <prompt lang="he">&lt;div&gt;{show &amp;&amp; &lt;p&gt;Hi&lt;/p&gt;}&lt;Counter /&gt;&lt;/div&gt;. המונה על 3 ו-show הופך ל-true. מה הוא יציג?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">הוא עולה מחדש ומדפיס שגיאה</answer>
+    <explanation lang="he">false עדיין תופס את מקום הילד הראשון, ולכן Counter נשאר במקום השני ושומר על ה-state שלו.</explanation>
+  </question>
+  <question id="prog_react_168" level="5">
+    <prompt lang="he">מרונדר &lt;Item key="a1" /&gt;. מה הערך של props.key בתוך Item?</prompt>
+    <answer correct="false">"a1"</answer>
+    <answer correct="true">undefined</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">key משמש את React עצמו ולא מועבר כ-prop. אם צריך את הערך, מעבירים אותו בשם אחר, כמו id.</explanation>
+  </question>
+  <question id="prog_react_169" level="5">
+    <prompt lang="he">items.map(i =&gt; &lt;li&gt;&lt;Item key={i.id} /&gt;&lt;/li&gt;) עדיין מזהיר על keys. למה?</prompt>
+    <answer correct="false">Item חייבת להיות מחלקה</answer>
+    <answer correct="false">ids לא יכולים להיות מספרים</answer>
+    <answer correct="false">לאלמנטים מובנים כמו li אסור לקבל key</answer>
+    <answer correct="true">ה-key צריך להיות על ה-&lt;li&gt; החיצוני</answer>
+    <explanation lang="he">keys שייכים לאלמנטים ש-map מחזיר ישירות. כאן אלה אלמנטי ה-&lt;li&gt;, ואין להם key.</explanation>
+  </question>
+  <question id="prog_react_170" level="5">
+    <prompt lang="he">מה קורה עם key={Math.random()} על פריטי רשימה?</prompt>
+    <answer correct="false">React מערבב את הפריטים בסדר אקראי</answer>
+    <answer correct="false">ב-production מתעלמים מ-keys</answer>
+    <answer correct="false">כלום, כל key ייחודי עובד</answer>
+    <answer correct="true">כל פריט עולה מחדש בכל רינדור</answer>
+    <explanation lang="he">ה-key משתנה בכל רינדור, ולכן React מתייחס לכל פריט כחדש: ה-DOM וה-state נזרקים בכל פעם.</explanation>
+  </question>
+  <question id="prog_react_171" level="5">
+    <prompt lang="he">ב-React 19, מה קורה ל-propTypes שהוגדרו לקומפוננטת פונקציה?</prompt>
+    <answer correct="false">React בודק אותם גם ב-production</answer>
+    <answer correct="false">הם זורקים שגיאה על טיפוס שגוי</answer>
+    <answer correct="true">React מתעלם מהם</answer>
+    <answer correct="false">הם מומרים ל-TypeScript</answer>
+    <explanation lang="he">React 19 הסיר את בדיקות ה-propTypes. כדי לבדוק props משתמשים ב-TypeScript או בכלי בדיקת טיפוסים אחר.</explanation>
+  </question>
+  <question id="prog_react_172" level="5">
+    <prompt lang="he">למה משמש useImperativeHandle?</prompt>
+    <answer correct="false">טיפול בשגיאות שנזרקות בתוך קוד של Effects</answer>
+    <answer correct="true">בחירת מה ש-ref של ההורה יכול לגשת אליו</answer>
+    <answer correct="false">הרצת קוד לפני הציור</answer>
+    <answer correct="false">קריאת מצב של טופס</answer>
+    <explanation lang="he">הוא מאפשר לקומפוננטה לחשוף ל-ref אובייקט מותאם, כמו { focus }, במקום את כל צומת ה-DOM.</explanation>
+  </question>
+  <question id="prog_react_173" level="5">
+    <prompt lang="he">למה צריך לקרוא ל-lazy() ברמה העליונה של מודול ולא בתוך קומפוננטה?</prompt>
+    <answer correct="false">lazy עובד רק בקומפוננטות מחלקה</answer>
+    <answer correct="true">בתוך קומפוננטה, כל רינדור מעלה אותה מחדש</answer>
+    <answer correct="false">קוד ברמה העליונה רץ רק בשרת</answer>
+    <answer correct="false">React דורש את lazy ב-index.js</answer>
+    <explanation lang="he">lazy מחזיר סוג קומפוננטה חדש בכל קריאה, ולכן קריאה בזמן רינדור מאבדת את ה-state בכל רינדור.</explanation>
+  </question>
+  <question id="prog_react_174" level="5">
+    <prompt lang="he">למה צריך להתממש ה-Promise שפונקציית הטעינה של lazy מחזירה?</prompt>
+    <answer correct="true">לאובייקט שה-default שלו הוא קומפוננטה</answer>
+    <answer correct="false">לאלמנט JSX</answer>
+    <answer correct="false">למחרוזת עם הנתיב של המודול</answer>
+    <answer correct="false">למחרוזת עם ה-HTML המרונדר של הקומפוננטה</answer>
+    <explanation lang="he">lazy מרנדר את המאפיין default. ל-named export ממפים כך: .then(m =&gt; ({ default: m.Chart })).</explanation>
+  </question>
+  <question id="prog_react_175" level="5">
+    <prompt lang="he">ב-memo(Comp, arePropsEqual), מה arePropsEqual צריכה להחזיר כדי לדלג על רינדור?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">את ה-props החדשים</answer>
+    <explanation lang="he">היא מחזירה true כשה-props הישנים והחדשים שווים, ואז React משתמש שוב בתוצאה הקודמת. לוגיקה שגויה תשאיר ממשק לא מעודכן.</explanation>
+  </question>
+  <question id="prog_react_176" level="5">
+    <prompt lang="he">למה אפשר להשמיט את dispatch של useReducer מתלויות של Effect?</prompt>
+    <answer correct="false">Effects מתעלמים מפונקציות</answer>
+    <answer correct="true">הזהות שלה יציבה בין רינדורים</answer>
+    <answer correct="false">היא נוצרת בתוך ה-Effect</answer>
+    <answer correct="false">React מעתיק אותה לכל Effect באופן אוטומטי</answer>
+    <explanation lang="he">React מבטיח ש-dispatch, כמו פונקציית עדכון של useState, נשארת אותה פונקציה, ולכן הוספתה לא משנה כלום.</explanation>
+  </question>
+  <question id="prog_react_177" level="5">
+    <prompt lang="he">איזה עדכון state בזמן רינדור React מתיר?</prompt>
+    <answer correct="true">ה-state של הקומפוננטה עצמה, בתוך תנאי</answer>
+    <answer correct="false">ה-state של ההורה</answer>
+    <answer correct="false">כל state, בתוך לולאה</answer>
+    <answer correct="false">ה-state של קומפוננטה אחות, שמתעדכן דרך ref</answer>
+    <explanation lang="he">כדי להתאים state כש-prop משתנה, קומפוננטה רשאית לעדכן את ה-state שלה ברינדור אם יש תנאי, למשל if (prev !== items).</explanation>
+  </question>
+  <question id="prog_react_178" level="5">
+    <prompt lang="he">App מרנדר &lt;Layout&gt;&lt;Expensive /&gt;&lt;/Layout&gt;. ה-state של Layout משתנה. האם Expensive מתרנדרת?</prompt>
+    <answer correct="true">לא, האלמנט שלה הגיע מ-App ולא השתנה</answer>
+    <answer correct="false">כן, כל הילדים תמיד מתרנדרים יחד איתה</answer>
+    <answer correct="false">רק אם Expensive משתמשת ב-memo</answer>
+    <answer correct="false">כן, פעמיים ב-production</answer>
+    <explanation lang="he">App יצר את האלמנט של Expensive ו-App לא התרנדר, ולכן אותו אובייקט children מועבר ו-React מדלג עליו.</explanation>
+  </question>
+  <question id="prog_react_179" level="5">
+    <prompt lang="he">קומפוננטה ב-memo קוראת context עם useContext. ערך ה-context משתנה. מה קורה?</prompt>
+    <answer correct="false">memo חוסם את העדכון</answer>
+    <answer correct="false">היא מתעדכנת רק בשינוי props הבא</answer>
+    <answer correct="true">היא מתרנדרת בכל מקרה</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <explanation lang="he">memo משווה רק props. קומפוננטה תמיד מתרנדרת כשה-context שהיא קוראת משתנה.</explanation>
+  </question>
+  <question id="prog_react_180" level="5">
+    <prompt lang="he">למה לא לעטוף ב-startTransition את setText של &lt;input&gt; מבוקר?</prompt>
+    <answer correct="false">transitions עובדים רק עם בקשות fetch</answer>
+    <answer correct="false">startTransition מיועד רק לקוד async</answer>
+    <answer correct="false">לשדות קלט אין state</answer>
+    <answer correct="true">הקלדה חייבת לעדכן את השדה בדחיפות</answer>
+    <explanation lang="he">עדכוני transition יכולים להתעכב, ולכן השדה יגמגם. משאירים את השדה דחוף ודוחים רק את החלק הכבד.</explanation>
+  </question>
+  <question id="prog_react_181" level="5">
+    <prompt lang="he">ניווט בתוך startTransition גורם לדף שכבר מוצג להיות מושהה. מה React מציג?</prompt>
+    <answer correct="true">את התוכן הישן עד שהחדש מוכן</answer>
+    <answer correct="false">מיד את ה-fallback של Suspense</answer>
+    <answer correct="false">מסך ריק</answer>
+    <answer correct="false">error boundary</answer>
+    <explanation lang="he">transitions נמנעים מהסתרה של תוכן שכבר מוצג. React משאיר את הממשק הישן, ו-isPending יכול להראות התקדמות.</explanation>
+  </question>
+  <question id="prog_react_182" level="5">
+    <prompt lang="he">מה כל Server Function ("use server") חייבת לעשות עם הארגומנטים שלה?</prompt>
+    <answer correct="false">כלום, כי רק האפליקציה שלנו יכולה לקרוא לה</answer>
+    <answer correct="true">לאמת אותם ולבדוק הרשאות</answer>
+    <answer correct="false">להצפין אותם בדפדפן</answer>
+    <answer correct="false">להמיר אותם ל-JSX</answer>
+    <explanation lang="he">Server Function היא נקודת קצה HTTP ציבורית. כל אחד יכול לקרוא לה עם כל מידע, ולכן בודקים קלט והרשאות.</explanation>
+  </question>
+  <question id="prog_react_183" level="5">
+    <prompt lang="he">ב-Server Components, מה עושה cache(fn) של React?</prompt>
+    <answer correct="false">שומר את תוצאות fn בדפדפן</answer>
+    <answer correct="false">שומר תוצאות לתמיד לכל המשתמשים</answer>
+    <answer correct="false">גורם ל-fn לרוץ בלקוח</answer>
+    <answer correct="true">משתמש שוב בתוצאה לאותם ארגומנטים בבקשה אחת</answer>
+    <explanation lang="he">cache שומר תוצאות של פונקציה לבקשת שרת אחת, וכך כמה קומפוננטות קוראות ל-getUser(id) עם שליפה אחת.</explanation>
+  </question>
+  <question id="prog_react_184" level="5">
+    <prompt lang="he">ב-React 19.2, מה עושה &lt;Activity mode="hidden"&gt; לילדים שלו?</prompt>
+    <answer correct="true">מסתיר אותם ושומר את ה-state שלהם</answer>
+    <answer correct="false">מוריד אותם ומאבד את כל ה-state שלהם</answer>
+    <answer correct="false">מרנדר אותם רק בשרת</answer>
+    <answer correct="false">עוצר את אנימציות ה-CSS שלהם</answer>
+    <explanation lang="he">ילדים של Activity מוסתר שומרים על ה-state שלהם, ה-Effects שלהם מנוקים, ועדכונים שלהם רצים בעדיפות נמוכה.</explanation>
+  </question>
+  <question id="prog_react_185" level="5">
+    <prompt lang="he">ב-React 19.2, למה משמש useEffectEvent?</prompt>
+    <answer correct="false">הוספת מאזיני אירועים ל-DOM</answer>
+    <answer correct="false">החלפת props של onClick</answer>
+    <answer correct="true">שימוש בערכים עדכניים בלי להריץ Effect מחדש</answer>
+    <answer correct="false">הרצת Effects בזמן רינדור</answer>
+    <explanation lang="he">פונקציה מ-useEffectEvent רואה את ה-props וה-state העדכניים אבל אינה תלות, ולכן היא לא מפעילה את ה-Effect מחדש.</explanation>
+  </question>
+  <question id="prog_react_186" level="5">
+    <prompt lang="he">getSnapshot שמועבר ל-useSyncExternalStore מחזיר { ...store } בכל קריאה. מה קורה?</prompt>
+    <answer correct="false">זה עובד, רק לאט יותר</answer>
+    <answer correct="true">לולאת רינדורים אינסופית</answer>
+    <answer correct="false">React משווה את האובייקטים לעומק</answer>
+    <answer correct="false">ה-store מפסיק לשלוח עדכונים</answer>
+    <explanation lang="he">React משווה תמונות מצב עם Object.is. אובייקט חדש בכל קריאה נראה כמו שינוי בכל פעם, וזה יוצר לולאה.</explanation>
+  </question>
+  <question id="prog_react_187" level="5">
+    <prompt lang="he">ברינדור מקבילי, מה זה "tearing"?</prompt>
+    <answer correct="true">חלקי ממשק שמציגים ערכים שונים של אותו store</answer>
+    <answer correct="false">תקלה בפריסת CSS</answer>
+    <answer correct="false">דליפת זיכרון ב-Effects</answer>
+    <answer correct="false">פיצול חבילה לחלקים</answer>
+    <explanation lang="he">אם store משתנה באמצע רינדור, חלק מהקומפוננטות קוראות את הערך הישן וחלק את החדש. useSyncExternalStore מונע זאת.</explanation>
+  </question>
+  <question id="prog_react_188" level="5">
+    <prompt lang="he">עם SSR וכמה גבולות Suspense, איך React 18 ואילך מבצע hydration?</prompt>
+    <answer correct="false">את כל הדף בבת אחת, מלמעלה למטה</answer>
+    <answer correct="false">רק אחרי שכל ה-JavaScript נטען</answer>
+    <answer correct="true">גבול אחר גבול, קודם חלקים שלוחצים עליהם</answer>
+    <answer correct="false">רק את החלקים שמשתמשים ב-state</answer>
+    <explanation lang="he">ב-selective hydration כל גבול Suspense עובר hydration בנפרד, ו-React מתעדף את הגבול שהמשתמשים לוחצים עליו.</explanation>
+  </question>
+  <question id="prog_react_189" level="5">
+    <prompt lang="he">איזה API של react-dom/server מזרים HTML ב-Node.js עם תמיכה ב-Suspense?</prompt>
+    <answer correct="false">renderToString</answer>
+    <answer correct="true">renderToPipeableStream</answer>
+    <answer correct="false">renderToStaticMarkup</answer>
+    <answer correct="false">hydrateRoot</answer>
+    <explanation lang="he">renderToPipeableStream שולח קודם את המעטפת ומזרים תוכן של Suspense כשהוא מוכן. ב-Web Streams יש renderToReadableStream.</explanation>
+  </question>
+  <question id="prog_react_190" level="5">
+    <prompt lang="he">Client Component קוראת ל-use(fetch(url)) ישירות ברינדור. מה משתבש?</prompt>
+    <answer correct="false">use לא יכול לקרוא תוצאות של fetch</answer>
+    <answer correct="false">המידע נשלף פעם אחת בלבד</answer>
+    <answer correct="true">Promise חדש בכל רינדור משהה אותה שוב ושוב</answer>
+    <answer correct="false">זה רץ רק בשרת</answer>
+    <explanation lang="he">Promises שמועברים ל-use ב-Client Components חייבים להישמר במטמון. יוצרים אותם ב-Server Component או קוראים אותם ממטמון.</explanation>
+  </question>
+  <question id="prog_react_191" level="5">
+    <prompt lang="he">החל מ-React 17, איפה React מצמיד את מאזיני האירועים שלו?</prompt>
+    <answer correct="true">על מכולת השורש של האפליקציה</answer>
+    <answer correct="false">על כל אלמנט DOM שיש לו handler</answer>
+    <answer correct="false">רק על document</answer>
+    <answer correct="false">רק על window</answer>
+    <explanation lang="he">האצלה למכולת השורש מאפשרת להריץ כמה אפליקציות או גרסאות של React באותו דף בלי התנגשויות.</explanation>
+  </question>
+  <question id="prog_react_192" level="5">
+    <prompt lang="he">למי בעיקר מיועד useInsertionEffect?</prompt>
+    <answer correct="false">ספריות טפסים</answer>
+    <answer correct="false">ספריות ניתוב בצד הלקוח</answer>
+    <answer correct="true">ספריות CSS-in-JS</answer>
+    <answer correct="false">ספריות בדיקות</answer>
+    <explanation lang="he">הוא רץ לפני layout effects, כך שספריית CSS-in-JS יכולה להוסיף תגיות &lt;style&gt; לפני שמשהו מודד את הפריסה.</explanation>
+  </question>
+  <question id="prog_react_193" level="5">
+    <prompt lang="he">ב-Strict Mode של React 19 (בפיתוח), מה קורה ל-ref callback כשהאלמנט עולה לראשונה?</prompt>
+    <answer correct="true">הוא רץ, מנוקה ורץ שוב</answer>
+    <answer correct="false">הוא רץ פעם אחת, כמו ב-production</answer>
+    <answer correct="false">מדלגים עליו עד העדכון הראשון</answer>
+    <answer correct="false">הוא רץ רק אחרי hydration</answer>
+    <explanation lang="he">ב-React 19, Strict Mode מריץ פעמיים גם ref callbacks בעלייה, כדי לבדוק שהניקוי שלהם עובד.</explanation>
+  </question>
+  <question id="prog_react_194" level="5">
+    <prompt lang="he">למה React Testing Library מעדיפה את userEvent על פני fireEvent?</prompt>
+    <answer correct="false">userEvent מדלג על ה-handlers של React</answer>
+    <answer correct="false">fireEvent לא עובד עם React</answer>
+    <answer correct="false">userEvent רץ מהר יותר</answer>
+    <answer correct="true">userEvent מדמה את כל האינטראקציה של המשתמש</answer>
+    <explanation lang="he">user.type מפעיל אירועי focus, מקשים, input ו-change לפי הסדר, ו-fireEvent שולח אירוע בודד אחד.</explanation>
+  </question>
+  <question id="prog_react_195" level="5">
+    <prompt lang="he">איזה כלי עזר של React Testing Library בודק Hook מותאם ישירות?</prompt>
+    <answer correct="false">render(useCounter)</answer>
+    <answer correct="true">renderHook(() =&gt; useCounter())</answer>
+    <answer correct="false">testHook(useCounter)</answer>
+    <answer correct="false">mount(useCounter())</answer>
+    <explanation lang="he">renderHook מרנדר קומפוננטת בדיקה קטנה שקוראת ל-Hook, ונותן את result.current לבדיקה.</explanation>
+  </question>
+  <question id="prog_react_196" level="5">
+    <prompt lang="he">ב-App Router של Next.js, מה חייב להיות קובץ error.js?</prompt>
+    <answer correct="false">Server Component</answer>
+    <answer correct="false">קובץ JSON</answer>
+    <answer correct="true">Client Component</answer>
+    <answer correct="false">פונקציה async</answer>
+    <explanation lang="he">error.js הופך ל-error boundary של מקטע ה-route שלו, ו-error boundaries חייבים להיות Client Components.</explanation>
+  </question>
+  <question id="prog_react_197" level="5">
+    <prompt lang="he">ב-App Router של Next.js, מה יוצר קובץ loading.js?</prompt>
+    <answer correct="false">service worker</answer>
+    <answer correct="true">גבול Suspense עם fallback מיידי</answer>
+    <answer correct="false">פס התקדמות שמוצג בשורת הלשוניות של הדפדפן</answer>
+    <answer correct="false">מטמון בצד השרת</answer>
+    <explanation lang="he">Next.js עוטף את ה-page של המקטע ב-&lt;Suspense&gt; ומציג את loading.js כ-fallback בזמן שהתוכן מוזרם.</explanation>
+  </question>
+  <question id="prog_react_198" level="5">
+    <prompt lang="he">האם Server Component יכולה לקרוא ערך עם useContext?</prompt>
+    <answer correct="false">כן, כמו כל קומפוננטה</answer>
+    <answer correct="false">כן, אבל רק ב-production</answer>
+    <answer correct="true">לא, context לא נתמך שם</answer>
+    <answer correct="false">רק אם גם ה-provider נמצא בשרת</answer>
+    <explanation lang="he">Server Components לא יכולות להשתמש ב-useContext או ב-use(context). קוראים context ב-Client Component.</explanation>
+  </question>
+  <question id="prog_react_199" level="5">
+    <prompt lang="he">רוצים לשמור פונקציה ב-state. למה useState(myFn) לא עושה את זה?</prompt>
+    <answer correct="false">אסור לשמור פונקציות ב-state</answer>
+    <answer correct="false">React מבצע serialization ל-state כמחרוזת JSON</answer>
+    <answer correct="false">זה זורק שגיאה ב-Strict Mode</answer>
+    <answer correct="true">React קורא ל-myFn ושומר את מה שהיא מחזירה</answer>
+    <explanation lang="he">ארגומנט שהוא פונקציה נחשב ל-initializer עצל. כדי לשמור את הפונקציה עצמה כותבים useState(() =&gt; myFn).</explanation>
+  </question>
+  <question id="prog_react_200" level="5">
+    <prompt lang="he">קוראים ל-dispatchAction של useActionState פעמיים ברצף מהיר. איך React מריץ את הפעולה?</prompt>
+    <answer correct="false">שתי הקריאות רצות במקביל, על אותו ה-state</answer>
+    <answer correct="false">הקריאה השנייה נזרקת</answer>
+    <answer correct="true">בתור, וכל קריאה מקבלת את ה-state הקודם</answer>
+    <answer correct="false">רק הקריאה השנייה רצה</answer>
+    <explanation lang="he">useActionState מכניס קריאות לתור לפי הסדר, וכל קריאה מקבלת את ה-state שהקריאה הקודמת החזירה.</explanation>
+  </question>
+</question-bank>

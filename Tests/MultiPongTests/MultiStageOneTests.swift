@@ -50,7 +50,8 @@ final class MultiStageOneTests: XCTestCase {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let preferences = MPPreferences(defaults)
-        XCTAssertEqual(MPLevel.beginner, preferences.control)
+        // Android 0b03418 `ControlChoice.stored`: nothing stored is Starter (the second option), no longer Beginner.
+        XCTAssertEqual(MPLevel.medium, preferences.control)
         let saved: [(Int, MPLevel)] = [(1, .medium), (2, .easy), (0, .easy), (3, .superHard), (4, .beginner), (7, .beginner)]
         for (stored, level) in saved {
             defaults.set(stored, forKey: "modern.pong.v2.control")

@@ -1,6 +1,6 @@
 import Foundation
 
-// Android cross/CrossShots.kt (MinikCrossPong 5c1aa4d).
+// Android cross/CrossShots.kt (MinikCrossPong 5c1aa4d; v36 aefb7b4: serve turn at the bounce, quicker sets).
 
 /// A two-bounce serve: `launch` from `start`/`height` lands at `first` in the server's own serve zone, where the ball takes
 /// `rebound`. `second` is the planned receiving bounce (nil for a driven Pro serve).
@@ -18,6 +18,14 @@ enum CrossShots {
     static let clearance = 0.03
     /// Android 971e958 `SET_DEPTH`: where a raised pass (a set) lands on the partner's arm.
     static let setDepth = 0.88
+    /// Raised passes (owner report v36 item 21.7): from or to a person 1.65..2.2 s (was up to 3 s), between house players
+    /// 1.25..1.55 s, the range of ordinary returns.
+    static let setExtra = 0.55
+    static let setMin = 1.65
+    static let setMax = 2.2
+    static let quickSetExtra = 0.15
+    static let quickSetMin = 1.25
+    static let quickSetMax = 1.55
     static let minTime = 0.45
     static let maxTime = 2.4
     /// Classic pace → world units/s for targeted shots (Standard/Beginner base 0.40 → 0.98; 5c1aa4d raised it from 2.2).
@@ -30,7 +38,12 @@ enum CrossShots {
     static let qualityLift = 0.16
     private static let tapU = 0.30
     private static let tapNear = 0.62
-    private static let tapDepth = 0.78
+    static let tapDepth = 0.78
+    /// Owner report v36 item 21.6: the largest sideways spin a serve's own bounce shows, and the hard limit.
+    static let serveSpin = 15 * Double.pi / 180
+    static let maxServeTurn = 20 * Double.pi / 180
+    private static let zoneMargin = 0.04
+    private static let spots = 40
     private static let tapFar = 0.92
     private static let swipeU = 0.34
     private static let swipeDepth = 0.80
@@ -53,11 +66,17 @@ enum CrossShots {
         return time.mpClamp(minTime, maxTime)
     }
     /// Android 971e958 `raisedPass`: a slower high pass with a reachable receiving bounce, leaving time to smash. Ordinary gravity
-    /// and restitution still govern both flight and bounce.
-    static func raisedPass(_ g: CrossGeometry, _ t: MPTuning, from: MPPoint, height: Double, target: MPPoint, pace: Double) -> CrossLaunch {
-        let normal = flightTime(g, t, from: from, height: height, target: target, pace: pace)
-        let time = (normal + 0.55).mpClamp(1.65, 3.0)
+    /// and restitution still govern both flight and bounce. `quick` (v36 aefb7b4): a set between two house players, who need no
+    /// extra time, flies about as long as an ordinary return (owner report v36 item 21.7); a set from or to a person keeps its
+    /// slow lob, but never longer than setMax.
+    static func raisedPass(_ g: CrossGeometry, _ t: MPTuning, from: MPPoint, height: Double, target: MPPoint, pace: Double,
+                           quick: Bool = false) -> CrossLaunch {
+        let time = setTime(flightTime(g, t, from: from, height: height, target: target, pace: pace), quick: quick)
         return CrossLaunch(velocity: (target - from) * (1 / time), lift: (0.5 * t.gravity * time * time - height) / time)
+    }
+    /// Flight time of a raised pass whose ordinary shot would take `normal` seconds.
+    static func setTime(_ normal: Double, quick: Bool) -> Double {
+        quick ? (normal + quickSetExtra).mpClamp(quickSetMin, quickSetMax) : (normal + setExtra).mpClamp(setMin, setMax)
     }
     /// Assisted shot (Beginner/Standard humans, house players, serves) whose first bounce is exactly `target`. Quality loss
     /// lowers the lift, so a poor contact can net; callers move `target` for aim noise, so a poor aim can go out. Nothing
@@ -80,6 +99,37 @@ enum CrossShots {
         let lift: Double = 0.25 + surge - 0.20 * power - height * 0.45 - loss
         return CrossLaunch(velocity: g.fromView(striker, MPPoint(sin(angle), -cos(angle)) * pace), lift: lift)
     }
+    /// Signed horizontal turn (radians, + = counter-clockwise) of a ball that travels `start` -> `first` -> `second`.
+    static func turn(_ start: MPPoint, _ first: MPPoint, _ second: MPPoint) -> Double {
+        let a = first - start, b = second - first
+        return atan2(a.cross(b), a.dot(b))
+    }
+    /// Owner report v36 item 21.6: a serve's own bounce at `depth` on the server's side, placed so the ball keeps its direction
+    /// through that bounce up to a believable spin: `spin` (-1..1) asks for up to serveSpin either way, and no serve ever turns
+    /// more than maxServeTurn there. Always inside the serve zone: zoneMargin from its ends and at most `half` from its centre
+    /// line.
+    static func serveBounce(_ g: CrossGeometry, server: Int, start: MPPoint, second: MPPoint, depth: Double = CrossShots.tapDepth,
+                            spin: Double = 0, half: Double = CrossGeometry.serveHalf - 0.04) -> MPPoint {
+        let near = CrossGeometry.serveNear + zoneMargin, far = CrossGeometry.serveFar - zoneMargin
+        let wish = spin.mpClamp(-1, 1) * serveSpin
+        // The preferred depth first, then outward: the first depth with a spot inside the turn limit wins.
+        var depths = [depth.mpClamp(near, far)]
+        for i in 1...16 {
+            for d in [depth - Double(i) * 0.025, depth + Double(i) * 0.025] where d >= near && d <= far { depths.append(d) }
+        }
+        let s = g.toLocal(server, start), t = g.toLocal(server, second)
+        for v in depths {
+            // The exact straight-line spot (no turn at all) and a row of spots across the zone at this depth.
+            var across = (-spots...spots).map { half * Double($0) / Double(spots) }
+            if s.v - t.v > 1e-9 {
+                let line = s.u + (s.v - v) / (s.v - t.v) * (t.u - s.u)
+                if abs(line) <= half { across.append(line) }
+            }
+            let candidates = across.map { g.fromLocal(server, $0, v) }.filter { abs(turn(start, $0, second)) <= maxServeTurn }
+            if let best = candidates.min(by: { abs(turn(start, $0, second) - wish) < abs(turn(start, $1, second) - wish) }) { return best }
+        }
+        return g.fromLocal(server, 0, depth.mpClamp(near, far))
+    }
     /// Two-bounce serve: own serve zone at `first`, then the rebound toward `second` in a target territory.
     static func serve(_ g: CrossGeometry, _ t: MPTuning, server: Int, start: MPPoint, first: MPPoint, second: MPPoint, pace: Double,
                       height: Double = CrossShots.contactHeight) -> CrossServe {
@@ -87,12 +137,17 @@ enum CrossShots {
                    launch: targeted(g, t, from: start, height: height, target: first, pace: pace),
                    rebound: targeted(g, t, from: first, height: 0, target: second, pace: pace), second: second)
     }
-    /// Beginner/Standard tap serve: a tap on the own arm picks the first bounce, kept well inside the serve zone (elsewhere a
-    /// central first bounce). `second` comes from the aim map.
+    /// Beginner/Standard tap serve: a tap on the own arm picks the first bounce, kept well inside the serve zone; otherwise (a
+    /// tap on the receiver's court) the first bounce lies on the way to `second`, so the ball does not swerve at it (owner report
+    /// v36 item 21.6). `second` comes from the aim map.
     static func tapServe(_ g: CrossGeometry, _ t: MPTuning, server: Int, start: MPPoint, tap: MPPoint?, second: MPPoint, pace: Double) -> CrossServe {
-        var local: CrossLocal?
-        if let tap, g.inArm(server, tap) { local = g.toLocal(server, tap) }
-        let first = g.fromLocal(server, (local?.u ?? 0).mpClamp(-tapU, tapU), (local?.v ?? tapDepth).mpClamp(tapNear, tapFar))
+        let first: MPPoint
+        if let tap, g.inArm(server, tap) {
+            let local = g.toLocal(server, tap)
+            first = g.fromLocal(server, local.u.mpClamp(-tapU, tapU), local.v.mpClamp(tapNear, tapFar))
+        } else {
+            first = serveBounce(g, server: server, start: start, second: second, depth: tapDepth, half: tapU)
+        }
         return serve(g, t, server: server, start: start, first: first, second: second, pace: pace)
     }
     /// Pro swipe serve, ported from the classic swipe serve: nil for a weak or backward swipe (a bad serve). The own bounce's

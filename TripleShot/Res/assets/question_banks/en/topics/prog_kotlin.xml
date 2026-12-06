@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_kotlin_001" level="1">
+    <prompt lang="en">Which keyword declares a variable that cannot be reassigned?</prompt>
+    <answer correct="false">var</answer>
+    <answer correct="false">let</answer>
+    <answer correct="true">val</answer>
+    <answer correct="false">final</answer>
+    <explanation lang="en">val creates a read-only variable, while var can be reassigned. let and final do not declare variables in Kotlin.</explanation>
+  </question>
+  <question id="prog_kotlin_002" level="1">
+    <prompt lang="en">Which keyword declares a variable whose value can be changed later?</prompt>
+    <answer correct="true">var</answer>
+    <answer correct="false">val</answer>
+    <answer correct="false">mut</answer>
+    <answer correct="false">dyn</answer>
+    <explanation lang="en">A var can be reassigned, e.g. var count = 0 and later count = 1. Kotlin has no mut or dyn keyword.</explanation>
+  </question>
+  <question id="prog_kotlin_003" level="1">
+    <prompt lang="en">You write val x = 5 and on the next line x = 6. What happens?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">x becomes 6</answer>
+    <answer correct="false">An exception at runtime</answer>
+    <answer correct="false">x silently stays 5</answer>
+    <explanation lang="en">A val cannot be assigned again. The compiler stops with the error 'val' cannot be reassigned.</explanation>
+  </question>
+  <question id="prog_kotlin_004" level="1">
+    <prompt lang="en">Which function runs first when a regular Kotlin program starts?</prompt>
+    <answer correct="false">start()</answer>
+    <answer correct="false">run()</answer>
+    <answer correct="false">init()</answer>
+    <answer correct="true">main()</answer>
+    <explanation lang="en">A Kotlin program starts in main, e.g. fun main() { println("Hi") }. It does not need an enclosing class.</explanation>
+  </question>
+  <question id="prog_kotlin_005" level="1">
+    <prompt lang="en">Which keyword starts a function declaration in Kotlin?</prompt>
+    <answer correct="false">function</answer>
+    <answer correct="false">def</answer>
+    <answer correct="true">fun</answer>
+    <answer correct="false">func</answer>
+    <explanation lang="en">Functions are declared with fun, e.g. fun add(a: Int, b: Int): Int = a + b. def belongs to Python.</explanation>
+  </question>
+  <question id="prog_kotlin_006" level="1">
+    <prompt lang="en">Which call prints Hello followed by a line break?</prompt>
+    <answer correct="true">println("Hello")</answer>
+    <answer correct="false">print("Hello")</answer>
+    <answer correct="false">echo("Hello")</answer>
+    <answer correct="false">System.print("Hello")</answer>
+    <explanation lang="en">println prints the value and a line break, while print leaves the line open. Both work without any import.</explanation>
+  </question>
+  <question id="prog_kotlin_007" level="1">
+    <prompt lang="en">val n = 42. Which type does the compiler infer for n?</prompt>
+    <answer correct="true">Int</answer>
+    <answer correct="false">Long</answer>
+    <answer correct="false">Number</answer>
+    <answer correct="false">Short</answer>
+    <explanation lang="en">A whole-number literal that fits in Int gets the type Int. For a Long, write 42L.</explanation>
+  </question>
+  <question id="prog_kotlin_008" level="1">
+    <prompt lang="en">val d = 3.14. Which type does d get?</prompt>
+    <answer correct="false">Float</answer>
+    <answer correct="false">Decimal</answer>
+    <answer correct="true">Double</answer>
+    <answer correct="false">Number</answer>
+    <explanation lang="en">A literal with a decimal point is a Double by default. Add f, as in 3.14f, to get a Float.</explanation>
+  </question>
+  <question id="prog_kotlin_009" level="1">
+    <prompt lang="en">val name = "Ana". What does println("Hi, $name") print?</prompt>
+    <answer correct="false">Hi, $name</answer>
+    <answer correct="false">Hi, name</answer>
+    <answer correct="false">Hi, "Ana"</answer>
+    <answer correct="true">Hi, Ana</answer>
+    <explanation lang="en">In a string template, $name is replaced by the variable's value, so it prints Hi, Ana.</explanation>
+  </question>
+  <question id="prog_kotlin_010" level="1">
+    <prompt lang="en">What does println("${2 + 3}") print?</prompt>
+    <answer correct="false">2 + 3</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">${2 + 3}</answer>
+    <answer correct="false">23</answer>
+    <explanation lang="en">Any expression can go inside ${ }. The expression 2 + 3 is evaluated and its result 5 goes into the string.</explanation>
+  </question>
+  <question id="prog_kotlin_011" level="1">
+    <prompt lang="en">Can a variable of type String hold null?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Only if it is declared with var, not val</answer>
+    <answer correct="false">Only inside a class</answer>
+    <answer correct="true">No, only a String? can hold null</answer>
+    <explanation lang="en">In Kotlin a regular type does not accept null. A question mark, as in String?, makes the type nullable.</explanation>
+  </question>
+  <question id="prog_kotlin_012" level="1">
+    <prompt lang="en">Which characters start a single-line comment in Kotlin?</prompt>
+    <answer correct="false">#</answer>
+    <answer correct="true">//</answer>
+    <answer correct="false">--</answer>
+    <answer correct="false">;</answer>
+    <explanation lang="en">Everything after // to the end of the line is a comment. A multi-line comment goes between /* and */.</explanation>
+  </question>
+  <question id="prog_kotlin_013" level="1">
+    <prompt lang="en">Must every statement in Kotlin end with a semicolon?</prompt>
+    <answer correct="true">No, it is optional</answer>
+    <answer correct="false">Yes, after every statement</answer>
+    <answer correct="false">Only after val and var</answer>
+    <answer correct="false">Only after function calls</answer>
+    <explanation lang="en">A line break ends the statement. A semicolon is needed only to put several statements on one line.</explanation>
+  </question>
+  <question id="prog_kotlin_014" level="1">
+    <prompt lang="en">val a = 7; val b = 2. What is the value of a / b?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">3.0</answer>
+    <explanation lang="en">Dividing two Ints gives an Int and the fraction is dropped. To get 3.5 one side must be a Double, as in 7 / 2.0.</explanation>
+  </question>
+  <question id="prog_kotlin_015" level="1">
+    <prompt lang="en">What is the value of 7 % 3?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">2.33</answer>
+    <explanation lang="en">The % operator returns the remainder of the division: 7 = 2 * 3 + 1, so the result is 1.</explanation>
+  </question>
+  <question id="prog_kotlin_016" level="1">
+    <prompt lang="en">What is the name of Kotlin's type that holds only true or false?</prompt>
+    <answer correct="true">Boolean</answer>
+    <answer correct="false">bool</answer>
+    <answer correct="false">Bool</answer>
+    <answer correct="false">Bit</answer>
+    <explanation lang="en">The logical type is Boolean, capitalized like every Kotlin type. There is no type named bool.</explanation>
+  </question>
+  <question id="prog_kotlin_017" level="1">
+    <prompt lang="en">What does for (i in 1..3) print(i) print?</prompt>
+    <answer correct="true">123</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">0123</answer>
+    <answer correct="false">1234</answer>
+    <explanation lang="en">The range 1..3 includes both ends, so the loop goes through 1, 2 and 3.</explanation>
+  </question>
+  <question id="prog_kotlin_018" level="1">
+    <prompt lang="en">Which call creates a read-only list, one with no add method?</prompt>
+    <answer correct="false">mutableListOf(1, 2)</answer>
+    <answer correct="true">listOf(1, 2)</answer>
+    <answer correct="false">arrayListOf(1, 2)</answer>
+    <answer correct="false">hashSetOf(1, 2)</answer>
+    <explanation lang="en">listOf returns a List, an interface without changing operations. mutableListOf and arrayListOf return lists that can change.</explanation>
+  </question>
+  <question id="prog_kotlin_019" level="1">
+    <prompt lang="en">How do you get the number of items in a list named items?</prompt>
+    <answer correct="true">items.size</answer>
+    <answer correct="false">items.length</answer>
+    <answer correct="false">items.len</answer>
+    <answer correct="false">items.sizeOf</answer>
+    <explanation lang="en">Kotlin lists have a size property. length belongs to strings, and List has no len.</explanation>
+  </question>
+  <question id="prog_kotlin_020" level="1">
+    <prompt lang="en">What is the value of listOf("a", "b", "c")[1]?</prompt>
+    <answer correct="false">"a"</answer>
+    <answer correct="false">"c"</answer>
+    <answer correct="false">An index error</answer>
+    <answer correct="true">"b"</answer>
+    <explanation lang="en">Indexes start at 0, so [1] returns the second element, "b".</explanation>
+  </question>
+  <question id="prog_kotlin_021" level="1">
+    <prompt lang="en">What is the return type of a function that returns no useful value?</prompt>
+    <answer correct="false">void</answer>
+    <answer correct="true">Unit</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="false">Empty</answer>
+    <explanation lang="en">Unit is like Java's void and can be left out. Nothing describes a function that never returns normally.</explanation>
+  </question>
+  <question id="prog_kotlin_022" level="1">
+    <prompt lang="en">fun add(a: Int, b: Int) = a + b. What does add(2, 3) return?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">23</answer>
+    <answer correct="false">"5"</answer>
+    <answer correct="false">A compile error: no return</answer>
+    <explanation lang="en">This is a single-expression function: the value after = is returned, and the Int type is inferred.</explanation>
+  </question>
+  <question id="prog_kotlin_023" level="1">
+    <prompt lang="en">What does the ?: (Elvis) operator do?</prompt>
+    <answer correct="false">Compares two values</answer>
+    <answer correct="false">Throws an exception if the left side is null</answer>
+    <answer correct="true">Gives a fallback when the left side is null</answer>
+    <answer correct="false">Makes a type nullable</answer>
+    <explanation lang="en">a ?: b gives a when it is not null and b otherwise, for example name ?: "Guest".</explanation>
+  </question>
+  <question id="prog_kotlin_024" level="1">
+    <prompt lang="en">val s: String? = null. What is the value of s?.length?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">A NullPointerException</answer>
+    <answer correct="false">An empty string</answer>
+    <explanation lang="en">A safe call ?. returns null when the object is null instead of throwing.</explanation>
+  </question>
+  <question id="prog_kotlin_025" level="1">
+    <prompt lang="en">What is the type of 'A' in single quotes?</prompt>
+    <answer correct="false">String</answer>
+    <answer correct="false">Byte</answer>
+    <answer correct="true">Char</answer>
+    <answer correct="false">Int</answer>
+    <explanation lang="en">Single quotes create a character of type Char. Double quotes, as in "A", create a String.</explanation>
+  </question>
+  <question id="prog_kotlin_026" level="1">
+    <prompt lang="en">Which company created Kotlin?</prompt>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Oracle</answer>
+    <answer correct="true">JetBrains</answer>
+    <answer correct="false">Microsoft</answer>
+    <explanation lang="en">Kotlin was created at JetBrains, the maker of IntelliJ IDEA. Google officially supports it for Android.</explanation>
+  </question>
+  <question id="prog_kotlin_027" level="1">
+    <prompt lang="en">What is the usual file extension for Kotlin source code?</prompt>
+    <answer correct="false">.kotlin</answer>
+    <answer correct="false">.kn</answer>
+    <answer correct="false">.klin</answer>
+    <answer correct="true">.kt</answer>
+    <explanation lang="en">Source files are saved as .kt, e.g. Main.kt. The .kts extension is for scripts such as build.gradle.kts.</explanation>
+  </question>
+  <question id="prog_kotlin_028" level="1">
+    <prompt lang="en">For which platform did Google announce a Kotlin-first approach in 2019?</prompt>
+    <answer correct="false">iOS</answer>
+    <answer correct="true">Android</answer>
+    <answer correct="false">Windows</answer>
+    <answer correct="false">Web browsers</answer>
+    <explanation lang="en">At Google I/O 2019, Kotlin was announced as the preferred language for Android app development.</explanation>
+  </question>
+  <question id="prog_kotlin_029" level="1">
+    <prompt lang="en">What does the literal 10L create?</prompt>
+    <answer correct="false">An Int</answer>
+    <answer correct="false">A Double</answer>
+    <answer correct="true">A Long</answer>
+    <answer correct="false">A list of 10 items</answer>
+    <explanation lang="en">The L suffix marks a Long, a 64-bit whole number. Without it, 10 is an Int.</explanation>
+  </question>
+  <question id="prog_kotlin_030" level="1">
+    <prompt lang="en">Which of these literals is a Float?</prompt>
+    <answer correct="false">2.5</answer>
+    <answer correct="false">2.5d</answer>
+    <answer correct="true">2.5f</answer>
+    <answer correct="false">2.5L</answer>
+    <explanation lang="en">The f suffix creates a Float. 2.5 alone is a Double, and Kotlin has no d suffix and no decimal literal with L.</explanation>
+  </question>
+  <question id="prog_kotlin_031" level="1">
+    <prompt lang="en">var i = 0; while (i &lt; 3) i++. What is i after the loop?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">The loop increments i while i &lt; 3. When i reaches 3 the condition fails and the loop stops.</explanation>
+  </question>
+  <question id="prog_kotlin_032" level="1">
+    <prompt lang="en">class Person(val name: String). How do you create an instance of Person?</prompt>
+    <answer correct="false">new Person("Ana")</answer>
+    <answer correct="true">Person("Ana")</answer>
+    <answer correct="false">Person.new("Ana")</answer>
+    <answer correct="false">create Person("Ana")</answer>
+    <explanation lang="en">Kotlin has no new keyword: call the constructor like a function, Person("Ana").</explanation>
+  </question>
+  <question id="prog_kotlin_033" level="1">
+    <prompt lang="en">What does "Kotlin".uppercase() return?</prompt>
+    <answer correct="false">"kotlin"</answer>
+    <answer correct="false">"Kotlin"</answer>
+    <answer correct="false">"K"</answer>
+    <answer correct="true">"KOTLIN"</answer>
+    <explanation lang="en">uppercase returns a new string in capital letters. The original string does not change.</explanation>
+  </question>
+  <question id="prog_kotlin_034" level="1">
+    <prompt lang="en">What does repeat(3) { print("x") } print?</prompt>
+    <answer correct="false">x</answer>
+    <answer correct="false">xx</answer>
+    <answer correct="true">xxx</answer>
+    <answer correct="false">xxxx</answer>
+    <explanation lang="en">repeat(n) runs the block n times, so x is printed three times in a row.</explanation>
+  </question>
+  <question id="prog_kotlin_035" level="1">
+    <prompt lang="en">What is the value of the expression 5 in 1..10?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">The in operator checks membership in a range. 5 lies between 1 and 10, so the result is true.</explanation>
+  </question>
+  <question id="prog_kotlin_036" level="1">
+    <prompt lang="en">In mapOf("a" to 1), what does the expression "a" to 1 create?</prompt>
+    <answer correct="true">A Pair</answer>
+    <answer correct="false">A List</answer>
+    <answer correct="false">A range</answer>
+    <answer correct="false">A String</answer>
+    <explanation lang="en">to is an infix function that creates Pair("a", 1). mapOf turns each Pair into a key-value entry.</explanation>
+  </question>
+  <question id="prog_kotlin_037" level="1">
+    <prompt lang="en">Which operator checks whether two strings have the same content?</prompt>
+    <answer correct="false">=</answer>
+    <answer correct="false">===</answer>
+    <answer correct="false">equals=</answer>
+    <answer correct="true">==</answer>
+    <explanation lang="en">In Kotlin, == calls equals and compares content. === checks whether it is the same object in memory.</explanation>
+  </question>
+  <question id="prog_kotlin_038" level="1">
+    <prompt lang="en">val max = if (a &gt; b) a else b. What does the if give here?</prompt>
+    <answer correct="false">Unit, like a plain statement</answer>
+    <answer correct="false">It cannot be used this way</answer>
+    <answer correct="false">Always a Boolean</answer>
+    <answer correct="true">The value of the chosen branch</answer>
+    <explanation lang="en">In Kotlin, if is an expression that returns a value. That is why the language has no cond ? a : b operator.</explanation>
+  </question>
+  <question id="prog_kotlin_039" level="1">
+    <prompt lang="en">Which Kotlin construct replaces Java's switch?</prompt>
+    <answer correct="false">select</answer>
+    <answer correct="false">case</answer>
+    <answer correct="true">when</answer>
+    <answer correct="false">match</answer>
+    <explanation lang="en">when matches a value against branches, e.g. when (x) { 1 -&gt; "one"; else -&gt; "other" }, and can return a value.</explanation>
+  </question>
+  <question id="prog_kotlin_040" level="1">
+    <prompt lang="en">What does the Kotlin compiler produce when the target is the JVM?</prompt>
+    <answer correct="false">Java source code</answer>
+    <answer correct="false">Native machine code for one CPU only</answer>
+    <answer correct="false">JavaScript</answer>
+    <answer correct="true">JVM bytecode in .class files</answer>
+    <explanation lang="en">Kotlin/JVM compiles to bytecode that runs on the JVM, which is why Java libraries can be used directly.</explanation>
+  </question>
+  <question id="prog_kotlin_041" level="2">
+    <prompt lang="en">What does for (i in 0 until 3) print(i) print?</prompt>
+    <answer correct="true">012</answer>
+    <answer correct="false">0123</answer>
+    <answer correct="false">123</answer>
+    <answer correct="false">01</answer>
+    <explanation lang="en">until builds a range without the upper end, so the loop goes through 0, 1 and 2.</explanation>
+  </question>
+  <question id="prog_kotlin_042" level="2">
+    <prompt lang="en">Which range is the same as 0 until 5?</prompt>
+    <answer correct="false">0..5</answer>
+    <answer correct="false">1..5</answer>
+    <answer correct="false">0 downTo 5</answer>
+    <answer correct="true">0..&lt;5</answer>
+    <explanation lang="en">The ..&lt; operator creates a range open at the top end, exactly like until: 0, 1, 2, 3, 4.</explanation>
+  </question>
+  <question id="prog_kotlin_043" level="2">
+    <prompt lang="en">What does (1..10 step 3).toList() return?</prompt>
+    <answer correct="false">[1, 4, 7]</answer>
+    <answer correct="true">[1, 4, 7, 10]</answer>
+    <answer correct="false">[3, 6, 9]</answer>
+    <answer correct="false">[1, 3, 5, 7, 9]</answer>
+    <explanation lang="en">step 3 starts at 1 and jumps by three: 1, 4, 7, 10. 10 is included because 1..10 includes its end.</explanation>
+  </question>
+  <question id="prog_kotlin_044" level="2">
+    <prompt lang="en">What does for (i in 3 downTo 1) print(i) print?</prompt>
+    <answer correct="false">123</answer>
+    <answer correct="false">32</answer>
+    <answer correct="false">3210</answer>
+    <answer correct="true">321</answer>
+    <explanation lang="en">downTo creates a descending progression that includes both ends: 3, 2, 1.</explanation>
+  </question>
+  <question id="prog_kotlin_045" level="2">
+    <prompt lang="en">What does for (i in 5..1) print(i) print?</prompt>
+    <answer correct="false">54321</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">Nothing</answer>
+    <explanation lang="en">The range 5..1 is empty because .. only counts upward. To count down, write 5 downTo 1.</explanation>
+  </question>
+  <question id="prog_kotlin_046" level="2">
+    <prompt lang="en">fun greet(name: String = "you") = "Hi, $name". What does greet() return?</prompt>
+    <answer correct="false">"Hi, "</answer>
+    <answer correct="true">"Hi, you"</answer>
+    <answer correct="false">"Hi, null"</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">The parameter has a default value, so the call can skip the argument and name becomes "you".</explanation>
+  </question>
+  <question id="prog_kotlin_047" level="2">
+    <prompt lang="en">fun f(a: Int, b: Int) = a - b. What does f(b = 1, a = 5) return?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">-4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">With named arguments the order does not matter: a is 5 and b is 1, so 5 - 1 = 4.</explanation>
+  </question>
+  <question id="prog_kotlin_048" level="2">
+    <prompt lang="en">What does "abc".toIntOrNull() return?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">A NumberFormatException</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">""</answer>
+    <explanation lang="en">toIntOrNull returns null when the text is not a number. toInt() would throw a NumberFormatException.</explanation>
+  </question>
+  <question id="prog_kotlin_049" level="2">
+    <prompt lang="en">val i: Int = 5; val l: Long = i. What happens?</prompt>
+    <answer correct="false">l becomes 5L</answer>
+    <answer correct="true">A compile error: type mismatch</answer>
+    <answer correct="false">A ClassCastException at runtime</answer>
+    <answer correct="false">l becomes 0</answer>
+    <explanation lang="en">Kotlin has no automatic widening between number types. The conversion must be explicit: i.toLong().</explanation>
+  </question>
+  <question id="prog_kotlin_050" level="2">
+    <prompt lang="en">val s: String? = null. What happens when s!!.length runs?</prompt>
+    <answer correct="false">It returns null</answer>
+    <answer correct="true">A NullPointerException is thrown</answer>
+    <answer correct="false">It returns 0</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">The !! operator promises the compiler that the value is not null. If it is null anyway, a NullPointerException is thrown.</explanation>
+  </question>
+  <question id="prog_kotlin_051" level="2">
+    <prompt lang="en">name is a String?. What does name?.let { println(it) } do when name is null?</prompt>
+    <answer correct="true">Nothing</answer>
+    <answer correct="false">Prints null</answer>
+    <answer correct="false">Throws a NullPointerException</answer>
+    <answer correct="false">Prints an empty line</answer>
+    <explanation lang="en">The safe call ?. skips let when the value is null. When there is a value, it reaches the block as it.</explanation>
+  </question>
+  <question id="prog_kotlin_052" level="2">
+    <prompt lang="en">What does listOf(1, 2, 3, 4).filter { it % 2 == 0 } return?</prompt>
+    <answer correct="false">[1, 3]</answer>
+    <answer correct="false">[false, true, false, true]</answer>
+    <answer correct="true">[2, 4]</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">filter returns a new list with only the elements for which the condition is true, here the even numbers.</explanation>
+  </question>
+  <question id="prog_kotlin_053" level="2">
+    <prompt lang="en">What does listOf(1, 2, 3).map { it * 2 } return?</prompt>
+    <answer correct="false">[1, 2, 3, 1, 2, 3]</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">[2, 3, 4]</answer>
+    <answer correct="true">[2, 4, 6]</answer>
+    <explanation lang="en">map applies the lambda to each element. it is the automatic name of the single parameter, here each number in turn.</explanation>
+  </question>
+  <question id="prog_kotlin_054" level="2">
+    <prompt lang="en">Why can list.filter { it &gt; 2 } be written without parentheses?</prompt>
+    <answer correct="false">filter is a keyword</answer>
+    <answer correct="true">A trailing lambda can go outside ( )</answer>
+    <answer correct="false">Parentheses are optional in any function call</answer>
+    <answer correct="false">filter is an infix function</answer>
+    <explanation lang="en">When the last argument is a lambda, it goes after the parentheses, and if nothing else is passed they can be dropped.</explanation>
+  </question>
+  <question id="prog_kotlin_055" level="2">
+    <prompt lang="en">x = 7. What does when (x) { in 1..5 -&gt; "low"; in 6..10 -&gt; "high"; else -&gt; "?" } return?</prompt>
+    <answer correct="false">"low"</answer>
+    <answer correct="false">"?"</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">"high"</answer>
+    <explanation lang="en">A when branch can check range membership with in. 7 is in 6..10, so "high" is returned.</explanation>
+  </question>
+  <question id="prog_kotlin_056" level="2">
+    <prompt lang="en">Which functions does the compiler generate for a data class?</prompt>
+    <answer correct="false">Only toString()</answer>
+    <answer correct="false">Only getters and setters</answer>
+    <answer correct="true">equals, hashCode, toString, copy, componentN</answer>
+    <answer correct="false">clone() and finalize()</answer>
+    <explanation lang="en">These functions are built from the properties in the primary constructor, so they need not be written by hand.</explanation>
+  </question>
+  <question id="prog_kotlin_057" level="2">
+    <prompt lang="en">data class User(val name: String, val age: Int). What does println(User("Ana", 30)) print?</prompt>
+    <answer correct="false">User@1b6d3586</answer>
+    <answer correct="false">{name: Ana, age: 30}</answer>
+    <answer correct="true">User(name=Ana, age=30)</answer>
+    <answer correct="false">Ana 30</answer>
+    <explanation lang="en">The generated toString of a data class shows the class name and every primary-constructor property with its value.</explanation>
+  </question>
+  <question id="prog_kotlin_058" level="2">
+    <prompt lang="en">u is an instance of data class User. How do you make a copy with only age set to 31?</prompt>
+    <answer correct="true">u.copy(age = 31)</answer>
+    <answer correct="false">u.clone(age = 31)</answer>
+    <answer correct="false">User(u, age = 31)</answer>
+    <answer correct="false">u.with(age = 31)</answer>
+    <explanation lang="en">copy creates a new object with the same values, changing only the properties passed to it by name.</explanation>
+  </question>
+  <question id="prog_kotlin_059" level="2">
+    <prompt lang="en">What is the construct val (a, b) = Pair(1, 2) called?</prompt>
+    <answer correct="false">A spread operator</answer>
+    <answer correct="false">A tuple cast</answer>
+    <answer correct="true">A destructuring declaration</answer>
+    <answer correct="false">A multiple return</answer>
+    <explanation lang="en">A destructuring declaration calls component1() and component2() and puts the results into a and b.</explanation>
+  </question>
+  <question id="prog_kotlin_060" level="2">
+    <prompt lang="en">class Animal; class Dog : Animal(). Why does this fail to compile?</prompt>
+    <answer correct="false">Dog must use override</answer>
+    <answer correct="false">Animal must be abstract</answer>
+    <answer correct="false">Dog needs its own constructor with a body</answer>
+    <answer correct="true">Animal is final unless marked open</answer>
+    <explanation lang="en">Kotlin classes are closed to inheritance by default. To extend one, declare it as open class Animal.</explanation>
+  </question>
+  <question id="prog_kotlin_061" level="2">
+    <prompt lang="en">Which modifier is required on a function that replaces a parent's open function?</prompt>
+    <answer correct="true">override</answer>
+    <answer correct="false">open</answer>
+    <answer correct="false">super</answer>
+    <answer correct="false">@Override</answer>
+    <explanation lang="en">In Kotlin, override is a required keyword, and leaving it out is a compile error. @Override is a Java annotation.</explanation>
+  </question>
+  <question id="prog_kotlin_062" level="2">
+    <prompt lang="en">What does object Logger { ... } declare?</prompt>
+    <answer correct="true">A singleton with exactly one instance</answer>
+    <answer correct="false">A class to instantiate with Logger()</answer>
+    <answer correct="false">An interface</answer>
+    <answer correct="false">A data class</answer>
+    <explanation lang="en">An object declaration creates a class and its only instance. It is used by name, e.g. Logger.log("hi").</explanation>
+  </question>
+  <question id="prog_kotlin_063" level="2">
+    <prompt lang="en">class Car { companion object { fun create() = Car() } }. How is create() called?</prompt>
+    <answer correct="false">Car().create()</answer>
+    <answer correct="true">Car.create()</answer>
+    <answer correct="false">new Car.create()</answer>
+    <answer correct="false">Car-&gt;create()</answer>
+    <explanation lang="en">Members of a companion object are called through the class name, much like static in Java, with no instance.</explanation>
+  </question>
+  <question id="prog_kotlin_064" level="2">
+    <prompt lang="en">enum class Color { RED, GREEN, BLUE }. What is Color.GREEN.ordinal?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">"GREEN"</answer>
+    <explanation lang="en">ordinal is the constant's position in the declaration, starting at 0. RED is 0, so GREEN is 1.</explanation>
+  </question>
+  <question id="prog_kotlin_065" level="2">
+    <prompt lang="en">What does setOf(1, 2, 2, 3).size return?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">A Set keeps each value only once, so the duplicate 2 counts once: 1, 2, 3.</explanation>
+  </question>
+  <question id="prog_kotlin_066" level="2">
+    <prompt lang="en">val m = mapOf("a" to 1). What is the value of m["b"]?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">""</answer>
+    <answer correct="false">A NoSuchElementException</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="en">Using [ ] with a missing key returns null, so its type is Int?. getValue would throw instead.</explanation>
+  </question>
+  <question id="prog_kotlin_067" level="2">
+    <prompt lang="en">How do you loop over the keys and values of a Map named m?</prompt>
+    <answer correct="false">for (k, v in m)</answer>
+    <answer correct="false">m.each(k, v)</answer>
+    <answer correct="true">for ((k, v) in m)</answer>
+    <answer correct="false">for (k: v in m)</answer>
+    <explanation lang="en">Each map entry supports destructuring, so (k, v) in parentheses receives the key and the value.</explanation>
+  </question>
+  <question id="prog_kotlin_068" level="2">
+    <prompt lang="en">Which statement about Kotlin interfaces is true?</prompt>
+    <answer correct="false">They hold state in fields</answer>
+    <answer correct="true">Methods can have a default body</answer>
+    <answer correct="false">They allow only abstract methods</answer>
+    <answer correct="false">They cannot declare properties</answer>
+    <explanation lang="en">An interface can implement methods and declare abstract properties, but it has no backing fields to store state.</explanation>
+  </question>
+  <question id="prog_kotlin_069" level="2">
+    <prompt lang="en">fun String.shout() = uppercase() + "!". What does "hi".shout() return?</prompt>
+    <answer correct="false">"hi!"</answer>
+    <answer correct="true">"HI!"</answer>
+    <answer correct="false">"Hi!"</answer>
+    <answer correct="false">A compile error: String is final</answer>
+    <explanation lang="en">An extension function adds a function to an existing type without inheriting from it. Inside, this is "hi".</explanation>
+  </question>
+  <question id="prog_kotlin_070" level="2">
+    <prompt lang="en">x is an Any. Why does if (x is String) println(x.length) need no cast?</prompt>
+    <answer correct="true">Smart cast: after the check, x is a String</answer>
+    <answer correct="false">x is always a String</answer>
+    <answer correct="false">length exists on Any</answer>
+    <answer correct="false">is converts x for good</answer>
+    <explanation lang="en">After a successful is check, the compiler treats x as a String inside the block, as long as x cannot change.</explanation>
+  </question>
+  <question id="prog_kotlin_071" level="2">
+    <prompt lang="en">val x: Any = "hi". What is the value of x as? Int?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">A ClassCastException</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">"hi"</answer>
+    <explanation lang="en">as? is a safe cast: if the object is not of the target type, the result is null. A plain as would throw ClassCastException.</explanation>
+  </question>
+  <question id="prog_kotlin_072" level="2">
+    <prompt lang="en">val n = try { "x".toInt() } catch (e: NumberFormatException) { 0 }. What is n?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">"x"</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">An uncaught NumberFormatException</answer>
+    <explanation lang="en">try is an expression: its value is that of the try block, or of the catch block that caught the exception.</explanation>
+  </question>
+  <question id="prog_kotlin_073" level="2">
+    <prompt lang="en">Does Kotlin force you to catch or declare exceptions such as IOException?</prompt>
+    <answer correct="false">Yes, like Java</answer>
+    <answer correct="false">Only inside suspend functions and coroutines</answer>
+    <answer correct="true">No, Kotlin has no checked exceptions</answer>
+    <answer correct="false">Only for IOException</answer>
+    <explanation lang="en">All exceptions in Kotlin are unchecked, so there is no throws clause and no forced catch. @Throws exists only for Java.</explanation>
+  </question>
+  <question id="prog_kotlin_074" level="2">
+    <prompt lang="en">What is lateinit var used for?</prompt>
+    <answer correct="true">A non-null var set after construction</answer>
+    <answer correct="false">A val that is computed only on first use</answer>
+    <answer correct="false">A var that can hold null</answer>
+    <answer correct="false">A compile-time constant</answer>
+    <explanation lang="en">lateinit declares a non-null property without an initial value, e.g. when a framework or test sets it later.</explanation>
+  </question>
+  <question id="prog_kotlin_075" level="2">
+    <prompt lang="en">val x by lazy { compute() }. When does compute() run?</prompt>
+    <answer correct="false">When the object is created</answer>
+    <answer correct="false">Every time x is read</answer>
+    <answer correct="false">At compile time</answer>
+    <answer correct="true">The first time x is read</answer>
+    <explanation lang="en">lazy runs the block on first access, stores the result and returns the stored value on later reads.</explanation>
+  </question>
+  <question id="prog_kotlin_076" level="2">
+    <prompt lang="en">What is the visibility of a top-level function written with no visibility modifier?</prompt>
+    <answer correct="false">private</answer>
+    <answer correct="true">public</answer>
+    <answer correct="false">internal</answer>
+    <answer correct="false">protected</answer>
+    <explanation lang="en">Kotlin's default is public. In Java, the default is package-level visibility.</explanation>
+  </question>
+  <question id="prog_kotlin_077" level="2">
+    <prompt lang="en">What does the internal modifier mean?</prompt>
+    <answer correct="false">Visible only in the same file</answer>
+    <answer correct="false">Visible only to subclasses</answer>
+    <answer correct="true">Visible anywhere in the same module</answer>
+    <answer correct="false">Visible only in the same package</answer>
+    <explanation lang="en">internal exposes a declaration to all code compiled together as one module, and hides it from code outside the module.</explanation>
+  </question>
+  <question id="prog_kotlin_078" level="2">
+    <prompt lang="en">fun sum(vararg n: Int) = n.sum(). What does sum(1, 2, 3) return?</prompt>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="en">vararg allows any number of arguments, and inside the function n is an IntArray whose sum is 6.</explanation>
+  </question>
+  <question id="prog_kotlin_079" level="2">
+    <prompt lang="en">What does println("""C:\temp""") print?</prompt>
+    <answer correct="true">C:\temp</answer>
+    <answer correct="false">C:, a tab, then emp</answer>
+    <answer correct="false">C:temp</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A raw string between triple quotes has no escape sequences, so \t stays a backslash followed by the letter t.</explanation>
+  </question>
+  <question id="prog_kotlin_080" level="2">
+    <prompt lang="en">val name = "Ana". What does println("$name.length") print?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">Ana3</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">Ana.length</answer>
+    <explanation lang="en">$name takes only the variable name, and .length stays plain text. To get 3, write ${name.length}.</explanation>
+  </question>
+  <question id="prog_kotlin_081" level="3">
+    <prompt lang="en">What does StringBuilder().apply { append("a") } return?</prompt>
+    <answer correct="false">The result of append</answer>
+    <answer correct="true">The StringBuilder itself</answer>
+    <answer correct="false">Unit</answer>
+    <answer correct="false">The string "a"</answer>
+    <explanation lang="en">apply runs the block with the object as this and returns the object itself, which makes it handy for setting objects up.</explanation>
+  </question>
+  <question id="prog_kotlin_082" level="3">
+    <prompt lang="en">Which scope function gets the object as it and returns that same object?</prompt>
+    <answer correct="false">let</answer>
+    <answer correct="true">also</answer>
+    <answer correct="false">run</answer>
+    <answer correct="false">apply</answer>
+    <explanation lang="en">also suits side actions such as logging: .also { println(it) }. let also gets it, but returns the block's result.</explanation>
+  </question>
+  <question id="prog_kotlin_083" level="3">
+    <prompt lang="en">In which scope functions is the object reached as this rather than it?</prompt>
+    <answer correct="false">let and also</answer>
+    <answer correct="false">let and run</answer>
+    <answer correct="false">also and apply</answer>
+    <answer correct="true">run, with and apply</answer>
+    <explanation lang="en">In run, with and apply the object is the receiver, this. In let and also it arrives as the parameter it.</explanation>
+  </question>
+  <question id="prog_kotlin_084" level="3">
+    <prompt lang="en">What is StringBuilder().apply { append("a") }.also { it.append("b") }.toString()?</prompt>
+    <answer correct="false">"a"</answer>
+    <answer correct="false">"b"</answer>
+    <answer correct="true">"ab"</answer>
+    <answer correct="false">"ba"</answer>
+    <explanation lang="en">Both apply and also return the same StringBuilder, so both appends happen on it in order: "ab".</explanation>
+  </question>
+  <question id="prog_kotlin_085" level="3">
+    <prompt lang="en">class T { init { print(1) }; val x = run { print(2) }; init { print(3) } }. What does T() print?</prompt>
+    <answer correct="false">132</answer>
+    <answer correct="false">312</answer>
+    <answer correct="true">123</answer>
+    <answer correct="false">13, and 2 only when x is read</answer>
+    <explanation lang="en">init blocks and property initializers run in the order they appear in the class body: 1, then 2, then 3.</explanation>
+  </question>
+  <question id="prog_kotlin_086" level="3">
+    <prompt lang="en">A class has a primary constructor. What must every secondary constructor do?</prompt>
+    <answer correct="false">Call super() directly, skipping the primary</answer>
+    <answer correct="false">Be marked private</answer>
+    <answer correct="true">Delegate to the primary with this(...)</answer>
+    <answer correct="false">Have an empty body</answer>
+    <explanation lang="en">A secondary constructor delegates to the primary, e.g. constructor() : this(0). So init blocks always run before its body.</explanation>
+  </question>
+  <question id="prog_kotlin_087" level="3">
+    <prompt lang="en">class R(var w: Int) { val area get() = w * 2 }. When is area computed?</prompt>
+    <answer correct="false">Once, when the object is created</answer>
+    <answer correct="true">Every time area is read</answer>
+    <answer correct="false">Only on the first read</answer>
+    <answer correct="false">At compile time</answer>
+    <explanation lang="en">A custom getter runs on every access and has no stored field, so after w changes, area reflects it.</explanation>
+  </question>
+  <question id="prog_kotlin_088" level="3">
+    <prompt lang="en">Inside a setter such as set(value) { field = value }, what is field?</prompt>
+    <answer correct="false">The setter's parameter</answer>
+    <answer correct="false">The class that holds the property</answer>
+    <answer correct="false">Only the previous value</answer>
+    <answer correct="true">The property's backing field</answer>
+    <explanation lang="en">field names the storage behind the property. Assigning to the property's own name in the setter would call it again forever.</explanation>
+  </question>
+  <question id="prog_kotlin_089" level="3">
+    <prompt lang="en">var count = 0 followed by private set. What does this mean?</prompt>
+    <answer correct="false">count is a constant</answer>
+    <answer correct="false">Both reading and writing count are private</answer>
+    <answer correct="false">The setter is removed</answer>
+    <answer correct="true">Only the class itself can assign count</answer>
+    <explanation lang="en">The getter stays public and the setter is private, so outside code can read count but not change it.</explanation>
+  </question>
+  <question id="prog_kotlin_090" level="3">
+    <prompt lang="en">Shape is a sealed interface with Circle and Square. Why can when (shape) skip else?</prompt>
+    <answer correct="false">when never needs else</answer>
+    <answer correct="false">Sealed types are enums</answer>
+    <answer correct="true">The compiler knows every subtype</answer>
+    <answer correct="false">A missing case returns null</answer>
+    <explanation lang="en">All subtypes of a sealed type are known at compile time, so the compiler checks they are covered. A new subtype breaks the build.</explanation>
+  </question>
+  <question id="prog_kotlin_091" level="3">
+    <prompt lang="en">Which type describes a function that takes two Ints and returns an Int?</prompt>
+    <answer correct="false">Int -&gt; Int -&gt; Int</answer>
+    <answer correct="true">(Int, Int) -&gt; Int</answer>
+    <answer correct="false">(Int, Int): Int</answer>
+    <answer correct="false">Lambda&lt;Int, Int, Int&gt;</answer>
+    <explanation lang="en">A function type is parameters in parentheses, an arrow and a return type, e.g. val add: (Int, Int) -&gt; Int = { a, b -&gt; a + b }.</explanation>
+  </question>
+  <question id="prog_kotlin_092" level="3">
+    <prompt lang="en">fun isEven(n: Int) = n % 2 == 0. Which call passes it to filter?</prompt>
+    <answer correct="false">filter(isEven)</answer>
+    <answer correct="true">filter(::isEven)</answer>
+    <answer correct="false">filter(&amp;isEven)</answer>
+    <answer correct="false">filter(isEven())</answer>
+    <explanation lang="en">The :: operator creates a function reference, which can be passed just like a lambda.</explanation>
+  </question>
+  <question id="prog_kotlin_093" level="3">
+    <prompt lang="en">What does listOf("apple", "avocado", "banana").groupBy { it.first() } return?</prompt>
+    <answer correct="true">{a=[apple, avocado], b=[banana]}</answer>
+    <answer correct="false">[[apple, avocado], [banana]]</answer>
+    <answer correct="false">{a=2, b=1}</answer>
+    <answer correct="false">{apple=a, avocado=a, banana=b}</answer>
+    <explanation lang="en">groupBy builds a Map: the key is the lambda's result and the value is the list of all elements with that key.</explanation>
+  </question>
+  <question id="prog_kotlin_094" level="3">
+    <prompt lang="en">What does listOf("a", "bb").associateWith { it.length } return?</prompt>
+    <answer correct="false">{1=a, 2=bb}</answer>
+    <answer correct="false">[(a, 1), (bb, 2)]</answer>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="true">{a=1, bb=2}</answer>
+    <explanation lang="en">associateWith uses the elements as keys and the lambda's results as values. associateBy does the opposite.</explanation>
+  </question>
+  <question id="prog_kotlin_095" level="3">
+    <prompt lang="en">What does listOf(1, 2, 3).fold(10) { acc, x -&gt; acc + x } return?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">16</answer>
+    <answer correct="false">60</answer>
+    <explanation lang="en">fold starts from the initial value 10 and adds each element in turn: 10 + 1 + 2 + 3 = 16.</explanation>
+  </question>
+  <question id="prog_kotlin_096" level="3">
+    <prompt lang="en">What does emptyList&lt;Int&gt;().reduce { a, b -&gt; a + b } do?</prompt>
+    <answer correct="true">Throws an exception</answer>
+    <answer correct="false">Returns 0</answer>
+    <answer correct="false">Returns null</answer>
+    <answer correct="false">Returns an empty list</answer>
+    <explanation lang="en">reduce starts from the first element, so an empty list throws UnsupportedOperationException. fold with an initial value does not.</explanation>
+  </question>
+  <question id="prog_kotlin_097" level="3">
+    <prompt lang="en">What does listOf(1, 2, 3, 4, 5).partition { it &gt; 2 } return?</prompt>
+    <answer correct="false">([1, 2], [3, 4, 5])</answer>
+    <answer correct="false">[3, 4, 5]</answer>
+    <answer correct="false">{true=[3, 4, 5], false=[1, 2]}</answer>
+    <answer correct="true">([3, 4, 5], [1, 2])</answer>
+    <explanation lang="en">partition returns a Pair: the first list has the elements that match, the second has the rest.</explanation>
+  </question>
+  <question id="prog_kotlin_098" level="3">
+    <prompt lang="en">Why can a long map and filter chain be faster after asSequence()?</prompt>
+    <answer correct="true">Lazy, with no intermediate lists</answer>
+    <answer correct="false">Sequences run on several threads</answer>
+    <answer correct="false">Sequences are stored as arrays</answer>
+    <answer correct="false">Sequences cache every result</answer>
+    <explanation lang="en">On a list every step builds a new list. On a Sequence each element passes the whole chain in turn, and work can stop early, e.g. at first().</explanation>
+  </question>
+  <question id="prog_kotlin_099" level="3">
+    <prompt lang="en">val s = listOf(1, 2).asSequence().map { print(it); it }, and nothing else. What prints?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">Nothing</answer>
+    <answer correct="false">[1, 2]</answer>
+    <explanation lang="en">Intermediate operations on a Sequence are lazy and do not run until a terminal operation such as toList() or first().</explanation>
+  </question>
+  <question id="prog_kotlin_100" level="3">
+    <prompt lang="en">val m = mutableListOf(1); val r: List&lt;Int&gt; = m; m.add(2). What is r now?</prompt>
+    <answer correct="false">[1]</answer>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">[2]</answer>
+    <explanation lang="en">List is a read-only view, not an immutable list. r and m point to the same object.</explanation>
+  </question>
+  <question id="prog_kotlin_101" level="3">
+    <prompt lang="en">val list = mutableListOf(1). Can you then call list.add(2)?</prompt>
+    <answer correct="false">No, val makes the whole list immutable</answer>
+    <answer correct="false">Only if list is changed to var</answer>
+    <answer correct="false">Only through list.plus(2)</answer>
+    <answer correct="true">Yes, val only stops reassigning list</answer>
+    <explanation lang="en">val locks the reference, not the object. The list itself is still a MutableList and can grow.</explanation>
+  </question>
+  <question id="prog_kotlin_102" level="3">
+    <prompt lang="en">Which type does a throw expression have, so that val x = s ?: throw Exception() compiles?</prompt>
+    <answer correct="true">Nothing</answer>
+    <answer correct="false">Unit</answer>
+    <answer correct="false">Any</answer>
+    <answer correct="false">Exception</answer>
+    <explanation lang="en">Nothing is a subtype of every type and has no values, so throw fits anywhere, and x gets the type of s without ?.</explanation>
+  </question>
+  <question id="prog_kotlin_103" level="3">
+    <prompt lang="en">A compiler message shows String! for a value a Java method returns. What does String! mean?</prompt>
+    <answer correct="false">A non-null String</answer>
+    <answer correct="true">A platform type: nullability unknown</answer>
+    <answer correct="false">A nullable String?</answer>
+    <answer correct="false">A String from a deprecated Java method</answer>
+    <explanation lang="en">Java carries no null information, so Kotlin skips the checks. The calling code decides whether to treat it as String or String?.</explanation>
+  </question>
+  <question id="prog_kotlin_104" level="3">
+    <prompt lang="en">class C has fun hi(), and an extension fun C.hi() has the same signature. Which does C().hi() call?</prompt>
+    <answer correct="false">The extension</answer>
+    <answer correct="false">A compile error: ambiguity</answer>
+    <answer correct="true">The member</answer>
+    <answer correct="false">Whichever was declared last</answer>
+    <explanation lang="en">When they clash, the member always wins, so such an extension is never called this way.</explanation>
+  </question>
+  <question id="prog_kotlin_105" level="3">
+    <prompt lang="en">What does a function need so it can be called as a name b, like 1 to 2?</prompt>
+    <answer correct="false">The operator modifier</answer>
+    <answer correct="true">infix, one parameter, member or extension</answer>
+    <answer correct="false">Two parameters and a top-level declaration</answer>
+    <answer correct="false">A return type of Pair</answer>
+    <explanation lang="en">An infix function is marked infix and is a member or extension with a single parameter, e.g. infix fun Int.pow(e: Int): Int.</explanation>
+  </question>
+  <question id="prog_kotlin_106" level="3">
+    <prompt lang="en">data class V(val x: Int). Which declaration makes V(1) + V(2) compile?</prompt>
+    <answer correct="false">fun add(o: V) = V(x + o.x)</answer>
+    <answer correct="false">override fun plus(o: V) = V(x + o.x)</answer>
+    <answer correct="false">infix fun +(o: V) = V(x + o.x)</answer>
+    <answer correct="true">operator fun plus(o: V) = V(x + o.x)</answer>
+    <explanation lang="en">Operators are overloaded by a function marked operator with a fixed name: + calls plus, - calls minus, * calls times.</explanation>
+  </question>
+  <question id="prog_kotlin_107" level="3">
+    <prompt lang="en">Which dispatcher is meant for blocking work such as file or network I/O?</prompt>
+    <answer correct="true">Dispatchers.IO</answer>
+    <answer correct="false">Dispatchers.Default</answer>
+    <answer correct="false">Dispatchers.Main</answer>
+    <answer correct="false">Dispatchers.Unconfined</answer>
+    <explanation lang="en">IO uses a large thread pool suited to tasks that wait. Default is for CPU-heavy work, and Main is for the UI.</explanation>
+  </question>
+  <question id="prog_kotlin_108" level="3">
+    <prompt lang="en">What does class Logged(b: Repo) : Repo by b do?</prompt>
+    <answer correct="true">Forwards Repo's members to b</answer>
+    <answer correct="false">Makes Logged a subclass of b's class</answer>
+    <answer correct="false">Copies b into a new object</answer>
+    <answer correct="false">Makes b a lazy property</answer>
+    <explanation lang="en">The compiler generates every Repo interface method to call b. Only the methods to change need an override.</explanation>
+  </question>
+  <question id="prog_kotlin_109" level="3">
+    <prompt lang="en">In fun &lt;T : Comparable&lt;T&gt;&gt; maxOf(a: T, b: T), what does : Comparable&lt;T&gt; do?</prompt>
+    <answer correct="false">Converts a and b to Comparable</answer>
+    <answer correct="false">Makes T nullable</answer>
+    <answer correct="true">Allows only types T that are comparable</answer>
+    <answer correct="false">Lets T be any type</answer>
+    <explanation lang="en">This is an upper bound: only types implementing Comparable&lt;T&gt; are accepted, so a &gt; b can be written inside.</explanation>
+  </question>
+  <question id="prog_kotlin_110" level="3">
+    <prompt lang="en">Inside a coroutine, what does val text = withContext(Dispatchers.IO) { readFile() } do?</prompt>
+    <answer correct="false">Starts background work and returns a Job</answer>
+    <answer correct="false">Blocks the main thread until done</answer>
+    <answer correct="false">Switches the whole app to IO</answer>
+    <answer correct="true">Runs it on IO and returns the result</answer>
+    <explanation lang="en">withContext suspends the coroutine, runs the block on another dispatcher and resumes with its result in the original context.</explanation>
+  </question>
+  <question id="prog_kotlin_111" level="3">
+    <prompt lang="en">What is the value of '7'.code?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="true">55</answer>
+    <answer correct="false">"7"</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">code returns the character's Unicode value, and '7' is 55. To get the digit 7, use '7'.digitToInt().</explanation>
+  </question>
+  <question id="prog_kotlin_112" level="3">
+    <prompt lang="en">What is the result of Int.MAX_VALUE + 1?</prompt>
+    <answer correct="false">An ArithmeticException</answer>
+    <answer correct="false">2147483648 as a Long</answer>
+    <answer correct="false">Int.MAX_VALUE</answer>
+    <answer correct="true">Int.MIN_VALUE</answer>
+    <explanation lang="en">Int arithmetic overflows silently and wraps around, so the result is Int.MIN_VALUE, which is -2147483648.</explanation>
+  </question>
+  <question id="prog_kotlin_113" level="3">
+    <prompt lang="en">What does listOf(1, 2, 3).forEach { if (it == 2) return@forEach; print(it) } print?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">123</answer>
+    <answer correct="true">13</answer>
+    <answer correct="false">Nothing</answer>
+    <explanation lang="en">return@forEach leaves only the lambda for the current element, much like continue, so only 2 is skipped.</explanation>
+  </question>
+  <question id="prog_kotlin_114" level="3">
+    <prompt lang="en">From where can a suspend function be called?</prompt>
+    <answer correct="false">From any function</answer>
+    <answer correct="false">Only from main()</answer>
+    <answer correct="true">From a coroutine or a suspend function</answer>
+    <answer correct="false">Only from code that runs on a new Thread</answer>
+    <explanation lang="en">A suspend function may pause its caller, so only a coroutine or another suspend function can call it.</explanation>
+  </question>
+  <question id="prog_kotlin_115" level="3">
+    <prompt lang="en">Which coroutine builder returns a result that you get later with await()?</prompt>
+    <answer correct="false">launch</answer>
+    <answer correct="true">async</answer>
+    <answer correct="false">runBlocking</answer>
+    <answer correct="false">delay</answer>
+    <explanation lang="en">async returns a Deferred&lt;T&gt;, and await() waits for its result. launch returns a Job with no value.</explanation>
+  </question>
+  <question id="prog_kotlin_116" level="3">
+    <prompt lang="en">How does delay(1000) in a coroutine differ from Thread.sleep(1000)?</prompt>
+    <answer correct="true">delay suspends without blocking the thread</answer>
+    <answer correct="false">delay blocks the thread too, just like sleep</answer>
+    <answer correct="false">delay works only on the main thread</answer>
+    <answer correct="false">There is no difference</answer>
+    <explanation lang="en">delay pauses only the coroutine, leaving the thread free to run other coroutines. sleep blocks the whole thread.</explanation>
+  </question>
+  <question id="prog_kotlin_117" level="3">
+    <prompt lang="en">val r = when (x) { 1 -&gt; "one" }, where x is an Int. Why doesn't it compile?</prompt>
+    <answer correct="false">when cannot return strings</answer>
+    <answer correct="false">Int needs is checks in when</answer>
+    <answer correct="false">Branches need curly braces</answer>
+    <answer correct="true">A when expression must cover all cases</answer>
+    <explanation lang="en">A when used as an expression must give a value for every input. Ints cannot all be listed, so else is needed.</explanation>
+  </question>
+  <question id="prog_kotlin_118" level="3">
+    <prompt lang="en">data class P(val x: Int). What are P(1) == P(1) and P(1) === P(1)?</prompt>
+    <answer correct="false">true and true</answer>
+    <answer correct="false">false and false</answer>
+    <answer correct="true">true and false</answer>
+    <answer correct="false">false and true</answer>
+    <explanation lang="en">== calls equals, which a data class bases on its properties. === checks identity, and these are two separate objects.</explanation>
+  </question>
+  <question id="prog_kotlin_119" level="3">
+    <prompt lang="en">What is the file name of a Gradle build script written in the Kotlin DSL?</prompt>
+    <answer correct="false">build.gradle</answer>
+    <answer correct="false">build.kt</answer>
+    <answer correct="true">build.gradle.kts</answer>
+    <answer correct="false">gradle.build.kotlin</answer>
+    <explanation lang="en">The .kts extension marks a Kotlin script. build.gradle without it is written in Groovy.</explanation>
+  </question>
+  <question id="prog_kotlin_120" level="3">
+    <prompt lang="en">In Jetpack Compose, which annotation marks a function that describes UI?</prompt>
+    <answer correct="false">@UiFunction</answer>
+    <answer correct="false">@View</answer>
+    <answer correct="true">@Composable</answer>
+    <answer correct="false">@Render</answer>
+    <explanation lang="en">@Composable functions describe the UI from data, and they can be called only from other @Composable functions.</explanation>
+  </question>
+  <question id="prog_kotlin_121" level="4">
+    <prompt lang="en">open class A; class B : A(). fun A.n() = "A"; fun B.n() = "B". val x: A = B(). What is x.n()?</prompt>
+    <answer correct="false">"B"</answer>
+    <answer correct="false">"AB"</answer>
+    <answer correct="false">A compile error: ambiguous call</answer>
+    <answer correct="true">"A"</answer>
+    <explanation lang="en">Extension functions are chosen statically by the declared type of x, which is A, not by the runtime object.</explanation>
+  </question>
+  <question id="prog_kotlin_122" level="4">
+    <prompt lang="en">data class P(val x: Int) { var tag = "" }. Two P(1) objects have tags "a" and "b". Are they ==?</prompt>
+    <answer correct="false">No, tag differs</answer>
+    <answer correct="true">Yes, tag is not part of equals</answer>
+    <answer correct="false">Only if tag is a val</answer>
+    <answer correct="false">It does not compile</answer>
+    <explanation lang="en">The generated equals, hashCode and toString use only primary-constructor properties. A property in the class body is ignored.</explanation>
+  </question>
+  <question id="prog_kotlin_123" level="4">
+    <prompt lang="en">What does the inline modifier do to a higher-order function and its lambda?</prompt>
+    <answer correct="false">Runs the lambda on a new background thread</answer>
+    <answer correct="false">Makes the function private</answer>
+    <answer correct="false">Caches the lambda's result</answer>
+    <answer correct="true">Copies body and lambda into the call site</answer>
+    <explanation lang="en">The code is pasted at the call site, so no lambda object is created. This also allows return from the lambda and reified.</explanation>
+  </question>
+  <question id="prog_kotlin_124" level="4">
+    <prompt lang="en">fun f() { listOf(1, 2, 3).forEach { if (it == 2) return; print(it) }; print("!") }. f() prints?</prompt>
+    <answer correct="false">13!</answer>
+    <answer correct="false">1!</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">123!</answer>
+    <explanation lang="en">forEach is inline, so a bare return exits f itself. After 1 the function ends and ! is never printed.</explanation>
+  </question>
+  <question id="prog_kotlin_125" level="4">
+    <prompt lang="en">Why mark a lambda parameter of an inline function as noinline?</prompt>
+    <answer correct="false">To make it run faster</answer>
+    <answer correct="true">To store it or pass it on as an object</answer>
+    <answer correct="false">To allow it to return a value</answer>
+    <answer correct="false">To make it run only once</answer>
+    <explanation lang="en">An inlined lambda is not an object. noinline keeps it a regular object that can be stored or passed to another function.</explanation>
+  </question>
+  <question id="prog_kotlin_126" level="4">
+    <prompt lang="en">What does crossinline on a lambda parameter forbid?</prompt>
+    <answer correct="false">Calling the lambda twice</answer>
+    <answer correct="true">Non-local return from the lambda</answer>
+    <answer correct="false">Capturing local variables</answer>
+    <answer correct="false">Passing a lambda with parameters</answer>
+    <explanation lang="en">crossinline is needed when the lambda runs in another context, such as a Runnable. A return there cannot exit the outer function.</explanation>
+  </question>
+  <question id="prog_kotlin_127" level="4">
+    <prompt lang="en">inline fun &lt;reified T&gt; isA(x: Any) = x is T. Why is reified needed here?</prompt>
+    <answer correct="false">To make T nullable</answer>
+    <answer correct="false">To make the inline function run even faster</answer>
+    <answer correct="true">To keep T's real type at the call site</answer>
+    <answer correct="false">To allow T to be a primitive</answer>
+    <explanation lang="en">Generic types are erased at runtime. reified, allowed only with inline, puts the actual type into each call site.</explanation>
+  </question>
+  <question id="prog_kotlin_128" level="4">
+    <prompt lang="en">Why does if (x is List&lt;String&gt;) fail to compile when x is an Any?</prompt>
+    <answer correct="true">Type arguments are erased at runtime</answer>
+    <answer correct="false">List has no is support</answer>
+    <answer correct="false">String is final</answer>
+    <answer correct="false">x must be nullable</answer>
+    <explanation lang="en">On the JVM the element type of a list is not kept at runtime. Check x is List&lt;*&gt; and then check the elements.</explanation>
+  </question>
+  <question id="prog_kotlin_129" level="4">
+    <prompt lang="en">Why can a List&lt;String&gt; be passed where a List&lt;Any&gt; is expected?</prompt>
+    <answer correct="false">Kotlin converts lists at runtime</answer>
+    <answer correct="false">Any is a special case</answer>
+    <answer correct="false">It cannot; it is a compile error</answer>
+    <answer correct="true">List is declared List&lt;out E&gt;</answer>
+    <explanation lang="en">out makes List covariant: it only produces E and never takes it in, so a list of String is a safe list of Any.</explanation>
+  </question>
+  <question id="prog_kotlin_130" level="4">
+    <prompt lang="en">Why can't a MutableList&lt;String&gt; be assigned to a MutableList&lt;Any&gt; variable?</prompt>
+    <answer correct="false">MutableList is final</answer>
+    <answer correct="false">Any cannot be a type argument</answer>
+    <answer correct="true">It is invariant, or an Int could be added</answer>
+    <answer correct="false">Mutable collection types are never generic</answer>
+    <explanation lang="en">If it were allowed, an Int could be added through the new variable to a list meant to hold only String.</explanation>
+  </question>
+  <question id="prog_kotlin_131" level="4">
+    <prompt lang="en">interface Sink&lt;in T&gt; { fun put(x: T) }. Which assignment (variable = value) compiles?</prompt>
+    <answer correct="true">Sink&lt;String&gt; = Sink&lt;Any&gt;</answer>
+    <answer correct="false">Sink&lt;Any&gt; = Sink&lt;String&gt;</answer>
+    <answer correct="false">Both of them</answer>
+    <answer correct="false">Neither of them</answer>
+    <explanation lang="en">in makes Sink contravariant: something that accepts any Any can also serve as a consumer of String, but not the reverse.</explanation>
+  </question>
+  <question id="prog_kotlin_132" level="4">
+    <prompt lang="en">Why does class Box&lt;out T&gt;(var value: T) fail to compile?</prompt>
+    <answer correct="false">out is not allowed on classes</answer>
+    <answer correct="true">The var setter takes T as input</answer>
+    <answer correct="false">T needs an upper bound</answer>
+    <answer correct="false">A class cannot take a generic var</answer>
+    <explanation lang="en">An out type may appear only in output positions. A var has a setter that takes T, so val value: T would compile.</explanation>
+  </question>
+  <question id="prog_kotlin_133" level="4">
+    <prompt lang="en">list has the type MutableList&lt;*&gt;. What can you do with it?</prompt>
+    <answer correct="true">Read elements as Any?, but not add</answer>
+    <answer correct="false">Add any value</answer>
+    <answer correct="false">Nothing: it cannot be used</answer>
+    <answer correct="false">Read elements as Any, never null</answer>
+    <explanation lang="en">* means an unknown type. Reading as Any? is safe, but adding is forbidden because the allowed type is unknown.</explanation>
+  </question>
+  <question id="prog_kotlin_134" level="4">
+    <prompt lang="en">class H { var text: String? = null }. Why does if (h.text != null) h.text.length fail?</prompt>
+    <answer correct="false">text needs lateinit</answer>
+    <answer correct="false">!= cannot compare with null</answer>
+    <answer correct="false">length is private</answer>
+    <answer correct="true">text is a var that could change</answer>
+    <explanation lang="en">Other code could change a var property between the check and the use, so there is no smart cast. Fix: h.text?.let { it.length }.</explanation>
+  </question>
+  <question id="prog_kotlin_135" level="4">
+    <prompt lang="en">A lateinit var is read before anything was assigned to it. What happens?</prompt>
+    <answer correct="false">It returns null</answer>
+    <answer correct="false">It returns an empty default</answer>
+    <answer correct="true">UninitializedPropertyAccessException</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">The compiler cannot know when it gets a value, so the check happens at runtime. ::prop.isInitialized tests it first.</explanation>
+  </question>
+  <question id="prog_kotlin_136" level="4">
+    <prompt lang="en">What does runBlocking { launch { delay(100); print("A") }; print("B") } print?</prompt>
+    <answer correct="true">BA</answer>
+    <answer correct="false">AB</answer>
+    <answer correct="false">B</answer>
+    <answer correct="false">A</answer>
+    <explanation lang="en">launch starts a coroutine without waiting, so B prints first. runBlocking waits for its children, so A prints after the delay.</explanation>
+  </question>
+  <question id="prog_kotlin_137" level="4">
+    <prompt lang="en">class Cfg(m: Map&lt;String, Any?&gt;) { val port: Int by m }. Where does port get its value?</prompt>
+    <answer correct="false">From a field named port</answer>
+    <answer correct="false">From the first value in m</answer>
+    <answer correct="false">From m.size</answer>
+    <answer correct="true">From m["port"]</answer>
+    <explanation lang="en">A Map can act as a property delegate, and the property's name is the key. This is handy for parsed JSON or settings.</explanation>
+  </question>
+  <question id="prog_kotlin_138" level="4">
+    <prompt lang="en">var v by Delegates.observable(0) { _, old, new -&gt; print("$old-&gt;$new ") }. v = 1; v = 5 prints?</prompt>
+    <answer correct="false">0-&gt;5</answer>
+    <answer correct="true">0-&gt;1 1-&gt;5</answer>
+    <answer correct="false">1-&gt;5</answer>
+    <answer correct="false">Nothing until v is read</answer>
+    <explanation lang="en">The observable callback runs after every assignment and gets the old and new values: first 0-&gt;1, then 1-&gt;5.</explanation>
+  </question>
+  <question id="prog_kotlin_139" level="4">
+    <prompt lang="en">object O { init { print("init ") } }. When does its init block run?</prompt>
+    <answer correct="false">When the program starts</answer>
+    <answer correct="false">At compile time</answer>
+    <answer correct="false">Every time O is used</answer>
+    <answer correct="true">The first time O is accessed</answer>
+    <explanation lang="en">An object declaration is initialized lazily and thread-safely, on first access, and only once.</explanation>
+  </question>
+  <question id="prog_kotlin_140" level="4">
+    <prompt lang="en">What does @JvmStatic on a companion object function give Java callers?</prompt>
+    <answer correct="false">A private copy of the function</answer>
+    <answer correct="true">A real static method on the class</answer>
+    <answer correct="false">A function without parameters</answer>
+    <answer correct="false">A faster call from Kotlin</answer>
+    <explanation lang="en">Java can call Svc.make() directly. Without the annotation it has to write Svc.Companion.make().</explanation>
+  </question>
+  <question id="prog_kotlin_141" level="4">
+    <prompt lang="en">@JvmOverloads fun f(a: Int = 1, b: Int = 2, c: Int = 3). How many versions of f does Java see?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="en">It generates f(), f(a), f(a, b) and f(a, b, c): each drops one more parameter from the end, not every combination.</explanation>
+  </question>
+  <question id="prog_kotlin_142" level="4">
+    <prompt lang="en">The file utils.kt has a top-level fun topLevel(). How does Java call it by default?</prompt>
+    <answer correct="false">utils.topLevel()</answer>
+    <answer correct="false">Utils.topLevel()</answer>
+    <answer correct="true">UtilsKt.topLevel()</answer>
+    <answer correct="false">Kotlin.topLevel()</answer>
+    <explanation lang="en">Top-level functions become static methods of a class named after the file plus Kt. @file:JvmName changes that name.</explanation>
+  </question>
+  <question id="prog_kotlin_143" level="4">
+    <prompt lang="en">A Kotlin class has var isActive: Boolean. Which methods does Java see?</prompt>
+    <answer correct="false">getIsActive() and setIsActive()</answer>
+    <answer correct="true">isActive() and setActive()</answer>
+    <answer correct="false">isActive() only</answer>
+    <answer correct="false">getActive() and setActive()</answer>
+    <explanation lang="en">For a property starting with is, the getter keeps the name and the setter swaps is for set. A name property gets getName and setName.</explanation>
+  </question>
+  <question id="prog_kotlin_144" level="4">
+    <prompt lang="en">Why add @Throws(IOException::class) to a Kotlin function that Java calls?</prompt>
+    <answer correct="false">Kotlin requires it for IOException</answer>
+    <answer correct="false">It catches the exception automatically</answer>
+    <answer correct="false">It turns the exception into a Result</answer>
+    <answer correct="true">So Java code can catch it as checked</answer>
+    <explanation lang="en">The annotation adds throws IOException to the bytecode signature. Without it, javac rejects catching an undeclared IOException.</explanation>
+  </question>
+  <question id="prog_kotlin_145" level="4">
+    <prompt lang="en">What happens with println(1 == "1")?</prompt>
+    <answer correct="false">It prints false</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">It prints true</answer>
+    <answer correct="false">A ClassCastException</answer>
+    <explanation lang="en">The compiler rejects == between unrelated types such as Int and String, because the result could only be false.</explanation>
+  </question>
+  <question id="prog_kotlin_146" level="4">
+    <prompt lang="en">val b: Byte = 1; val c: Byte = b + b. What happens?</prompt>
+    <answer correct="true">A compile error: b + b is an Int</answer>
+    <answer correct="false">c becomes 2</answer>
+    <answer correct="false">An overflow exception</answer>
+    <answer correct="false">c becomes 11</answer>
+    <explanation lang="en">Adding Bytes or Shorts gives an Int, and Kotlin never narrows automatically. Write (b + b).toByte().</explanation>
+  </question>
+  <question id="prog_kotlin_147" level="4">
+    <prompt lang="en">What does arrayOf(1, 2) == arrayOf(1, 2) return?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It depends on the JVM</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="en">Arrays do not override equals, so == compares references. Use contentEquals to compare their contents.</explanation>
+  </question>
+  <question id="prog_kotlin_148" level="4">
+    <prompt lang="en">A's init prints describe(). B : A() has val s = "B", override fun describe() = "s=$s". B() prints?</prompt>
+    <answer correct="false">s=B</answer>
+    <answer correct="true">s=null</answer>
+    <answer correct="false">s=</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A's constructor runs before B's fields are set, so B's describe() sees s as null. Avoid calling open functions from constructors.</explanation>
+  </question>
+  <question id="prog_kotlin_149" level="4">
+    <prompt lang="en">class C : I, J, and both interfaces have a default implementation of fun f(). What must C do?</prompt>
+    <answer correct="true">Override f(), e.g. calling super&lt;I&gt;.f()</answer>
+    <answer correct="false">Nothing: I is listed first</answer>
+    <answer correct="false">Nothing: it can never compile</answer>
+    <answer correct="false">Rename one of the interfaces</answer>
+    <explanation lang="en">The two inherited implementations clash, so C must override. super&lt;I&gt;.f() and super&lt;J&gt;.f() pick the wanted one.</explanation>
+  </question>
+  <question id="prog_kotlin_150" level="4">
+    <prompt lang="en">abstract class Shape { abstract fun area(): Double }. Must Shape or area be marked open to inherit?</prompt>
+    <answer correct="false">Yes, both of them</answer>
+    <answer correct="false">Only Shape</answer>
+    <answer correct="true">No, abstract already implies open</answer>
+    <answer correct="false">Only area</answer>
+    <explanation lang="en">Abstract classes and members are open by themselves. A subclass writes override fun area(), and Shape itself cannot be instantiated.</explanation>
+  </question>
+  <question id="prog_kotlin_151" level="4">
+    <prompt lang="en">Who can see a protected member of a Kotlin class?</prompt>
+    <answer correct="false">Everyone in the same package</answer>
+    <answer correct="true">The class and its subclasses</answer>
+    <answer correct="false">The whole module</answer>
+    <answer correct="false">Only the class itself</answer>
+    <explanation lang="en">Unlike Java, Kotlin's protected gives no access to the whole package, only to the class and its subclasses.</explanation>
+  </question>
+  <question id="prog_kotlin_152" level="4">
+    <prompt lang="en">Inside coroutineScope { }, one child coroutine throws. What happens to the other children?</prompt>
+    <answer correct="false">They keep running</answer>
+    <answer correct="false">They restart</answer>
+    <answer correct="false">They finish, then the error is logged</answer>
+    <answer correct="true">They are cancelled, and the error propagates</answer>
+    <explanation lang="en">This is structured concurrency: a failing child cancels the scope and its siblings. In supervisorScope the siblings go on.</explanation>
+  </question>
+  <question id="prog_kotlin_153" level="4">
+    <prompt lang="en">job.cancel() is called on a coroutine running a busy loop with no suspend calls. What happens?</prompt>
+    <answer correct="true">The loop keeps running until it ends</answer>
+    <answer correct="false">The loop stops at once</answer>
+    <answer correct="false">The thread is killed</answer>
+    <answer correct="false">An exception is thrown inside the loop</answer>
+    <explanation lang="en">Cancellation is cooperative: the code must check for it. Such a loop should check isActive or call ensureActive() or yield().</explanation>
+  </question>
+  <question id="prog_kotlin_154" level="4">
+    <prompt lang="en">What does withTimeoutOrNull(50) { delay(100); 1 } return?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">A TimeoutCancellationException</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">The block does not finish within 50 ms, so it is cancelled and null is returned. Plain withTimeout would throw.</explanation>
+  </question>
+  <question id="prog_kotlin_155" level="4">
+    <prompt lang="en">val f = flow { print("s"); emit(1) }. f is collected twice. What prints?</prompt>
+    <answer correct="false">s</answer>
+    <answer correct="false">Nothing</answer>
+    <answer correct="true">ss</answer>
+    <answer correct="false">s, then an error</answer>
+    <explanation lang="en">A Flow is cold: the code inside flow { } runs again for each collect, and never before someone collects.</explanation>
+  </question>
+  <question id="prog_kotlin_156" level="4">
+    <prompt lang="en">In flow.map { ... }.flowOn(Dispatchers.IO).collect { ... }, what does flowOn change?</prompt>
+    <answer correct="true">The context of the steps before it</answer>
+    <answer correct="false">The context of collect</answer>
+    <answer correct="false">The whole app's dispatcher</answer>
+    <answer correct="false">Nothing unless the flow is hot</answer>
+    <explanation lang="en">flowOn affects only the upstream, the steps before it. collect keeps running in the collecting coroutine's context.</explanation>
+  </question>
+  <question id="prog_kotlin_157" level="4">
+    <prompt lang="en">In Compose, some state must survive a screen rotation. What should replace remember?</prompt>
+    <answer correct="false">remember with a key</answer>
+    <answer correct="true">rememberSaveable</answer>
+    <answer correct="false">mutableStateOf alone</answer>
+    <answer correct="false">derivedStateOf</answer>
+    <explanation lang="en">remember keeps a value across recompositions but loses it when the Activity is recreated. rememberSaveable keeps it in saved state.</explanation>
+  </question>
+  <question id="prog_kotlin_158" level="4">
+    <prompt lang="en">In Compose, what happens to LaunchedEffect(userId) { load(userId) } when userId changes?</prompt>
+    <answer correct="true">The old run is cancelled and it restarts</answer>
+    <answer correct="false">Nothing; it runs only once</answer>
+    <answer correct="false">Both runs continue together, side by side</answer>
+    <answer correct="false">The app crashes</answer>
+    <explanation lang="en">LaunchedEffect runs a coroutine when it enters the composition. A change in its key cancels it and starts a new one.</explanation>
+  </question>
+  <question id="prog_kotlin_159" level="4">
+    <prompt lang="en">In Kotlin Multiplatform, which keyword pair links a common declaration to platform code?</prompt>
+    <answer correct="true">expect / actual</answer>
+    <answer correct="false">abstract / override</answer>
+    <answer correct="false">extern / impl</answer>
+    <answer correct="false">header / source</answer>
+    <explanation lang="en">commonMain declares expect fun now(): Long, and each platform source set provides its own actual fun now().</explanation>
+  </question>
+  <question id="prog_kotlin_160" level="4">
+    <prompt lang="en">In build.gradle.kts, which line adds a library dependency correctly?</prompt>
+    <answer correct="false">implementation 'g:a:1.0'</answer>
+    <answer correct="false">compile "g:a:1.0"</answer>
+    <answer correct="false">dependency(g:a:1.0)</answer>
+    <answer correct="true">implementation("g:a:1.0")</answer>
+    <explanation lang="en">In the Kotlin DSL this is a normal function call with parentheses and double quotes. Single quotes are Groovy syntax.</explanation>
+  </question>
+  <question id="prog_kotlin_161" level="5">
+    <prompt lang="en">Derived(b) : Base by b overrides msg; b's show() prints msg. Which msg does Derived(b).show() print?</prompt>
+    <answer correct="false">Derived's msg</answer>
+    <answer correct="true">b's own msg</answer>
+    <answer correct="false">Both, one after the other</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">show() is forwarded to b, and b only knows its own members. The override in Derived does not affect code running inside b.</explanation>
+  </question>
+  <question id="prog_kotlin_162" level="5">
+    <prompt lang="en">data class Pt(var x: Int). p = Pt(1) goes into a HashSet, then p.x = 2. What is set.contains(p)?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">A ConcurrentModificationException</answer>
+    <answer correct="false">A compile error: var in a data class</answer>
+    <answer correct="true">false</answer>
+    <explanation lang="en">hashCode depends on x, so after the change the set looks under a different hash and misses p. Never mutate keys inside a HashSet.</explanation>
+  </question>
+  <question id="prog_kotlin_163" level="5">
+    <prompt lang="en">data class D(val a: IntArray). What does D(intArrayOf(1)) == D(intArrayOf(1)) return?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">It throws an exception</answer>
+    <explanation lang="en">The generated equals compares each property with equals, which for arrays compares references. Override it or use a List.</explanation>
+  </question>
+  <question id="prog_kotlin_164" level="5">
+    <prompt lang="en">val n = Double.NaN. What are n == n and listOf(n).contains(n)?</prompt>
+    <answer correct="true">false and true</answer>
+    <answer correct="false">true and true</answer>
+    <answer correct="false">false and false</answer>
+    <answer correct="false">true and false</answer>
+    <explanation lang="en">With the static type Double, == follows IEEE 754 and NaN differs from itself. contains uses equals, where NaN equals NaN.</explanation>
+  </question>
+  <question id="prog_kotlin_165" level="5">
+    <prompt lang="en">val p: String = System.getProperty("missing"), and the Java method returns null. What happens?</prompt>
+    <answer correct="false">p holds null until it is used</answer>
+    <answer correct="true">NullPointerException at this very line</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">p becomes an empty string</answer>
+    <explanation lang="en">Assigning a platform-type value to a non-null type inserts a null check, so it fails right away rather than later.</explanation>
+  </question>
+  <question id="prog_kotlin_166" level="5">
+    <prompt lang="en">Java code calls the Kotlin function strict(s: String) and passes null. What happens?</prompt>
+    <answer correct="true">An NPE on entry, naming parameter s</answer>
+    <answer correct="false">s.length returns 0</answer>
+    <answer correct="false">s becomes the string "null"</answer>
+    <answer correct="false">Java's compiler rejects the call</answer>
+    <explanation lang="en">Kotlin adds a check at the start of public functions for non-null parameters: Parameter specified as non-null is null.</explanation>
+  </question>
+  <question id="prog_kotlin_167" level="5">
+    <prompt lang="en">On the JVM, what does the compiler add to the signature of a suspend function?</prompt>
+    <answer correct="false">A Thread parameter</answer>
+    <answer correct="false">A synchronized modifier</answer>
+    <answer correct="true">A Continuation parameter</answer>
+    <answer correct="false">A Future return type</answer>
+    <explanation lang="en">A suspend function is compiled in continuation-passing style: it takes a Continuation and returns Object so it can pause and resume.</explanation>
+  </question>
+  <question id="prog_kotlin_168" level="5">
+    <prompt lang="en">A coroutine wraps delay() in try { } catch (e: Exception) { } and is cancelled. What is the risk?</prompt>
+    <answer correct="true">It swallows cancellation and keeps running</answer>
+    <answer correct="false">delay() is skipped, but nothing else happens</answer>
+    <answer correct="false">The catch block never runs</answer>
+    <answer correct="false">The app crashes at once</answer>
+    <explanation lang="en">Cancellation arrives as a CancellationException, which is an Exception. Catching it requires rethrowing, or the code after keeps running.</explanation>
+  </question>
+  <question id="prog_kotlin_169" level="5">
+    <prompt lang="en">A cancelled coroutine's finally block calls delay(10) before cleanup. What happens?</prompt>
+    <answer correct="false">The delay runs normally</answer>
+    <answer correct="false">The app deadlocks</answer>
+    <answer correct="false">The coroutine restarts</answer>
+    <answer correct="true">delay throws; NonCancellable is needed</answer>
+    <explanation lang="en">In a cancelled coroutine every suspend call throws CancellationException at once. withContext(NonCancellable) { } allows suspending cleanup.</explanation>
+  </question>
+  <question id="prog_kotlin_170" level="5">
+    <prompt lang="en">coroutineScope { async { throw IllegalStateException() }; delay(100) }, with no await(). Result?</prompt>
+    <answer correct="false">The exception is lost</answer>
+    <answer correct="false">It waits for await forever</answer>
+    <answer correct="true">coroutineScope throws IllegalStateException</answer>
+    <answer correct="false">Only a warning is logged</answer>
+    <explanation lang="en">A failing async also cancels its parent, whether or not await is called. The exception comes out of coroutineScope.</explanation>
+  </question>
+  <question id="prog_kotlin_171" level="5">
+    <prompt lang="en">A child launch inside coroutineScope { } has a CoroutineExceptionHandler. Does it handle a crash?</prompt>
+    <answer correct="false">Yes, the handler always runs</answer>
+    <answer correct="false">Only if the child is an async</answer>
+    <answer correct="false">Only on Dispatchers.IO</answer>
+    <answer correct="true">No, the exception goes to the parent</answer>
+    <explanation lang="en">A child hands its exception to its parent, so a handler in its context is never used. It works on root coroutines started by launch.</explanation>
+  </question>
+  <question id="prog_kotlin_172" level="5">
+    <prompt lang="en">scope.launch(SupervisorJob()) { ... }, and later scope.cancel(). What happens to that coroutine?</prompt>
+    <answer correct="false">It is cancelled with the scope</answer>
+    <answer correct="false">It is cancelled only if it failed</answer>
+    <answer correct="true">It keeps running: it is not the scope's child</answer>
+    <answer correct="false">It cancels the scope's other children</answer>
+    <explanation lang="en">A Job passed to a builder becomes the new coroutine's parent, which cuts the link to the scope's Job. A common mistake.</explanation>
+  </question>
+  <question id="prog_kotlin_173" level="5">
+    <prompt lang="en">By default, how many threads can Dispatchers.IO use for blocking tasks?</prompt>
+    <answer correct="true">The larger of 64 and the CPU core count</answer>
+    <answer correct="false">Exactly one</answer>
+    <answer correct="false">The number of CPU cores</answer>
+    <answer correct="false">Unlimited</answer>
+    <explanation lang="en">kotlinx.coroutines documents a limit of 64 threads or the number of cores, whichever is larger. Default is capped at the core count.</explanation>
+  </question>
+  <question id="prog_kotlin_174" level="5">
+    <prompt lang="en">What does runBlocking { launch { print(1) }; print(2); yield(); print(3) } print?</prompt>
+    <answer correct="false">123</answer>
+    <answer correct="false">231</answer>
+    <answer correct="false">132</answer>
+    <answer correct="true">213</answer>
+    <explanation lang="en">runBlocking uses one thread. launch only schedules, so 2 is first. yield() gives up the turn, 1 runs, then 3.</explanation>
+  </question>
+  <question id="prog_kotlin_175" level="5">
+    <prompt lang="en">Inside flow { }, the code calls withContext(Dispatchers.IO) { emit(1) }. What happens on collect?</prompt>
+    <answer correct="false">It works and emits 1 on IO</answer>
+    <answer correct="true">IllegalStateException: flow invariant broken</answer>
+    <answer correct="false">Nothing is emitted</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A Flow must emit in the same context it is collected in. To run the upstream on IO, use flowOn.</explanation>
+  </question>
+  <question id="prog_kotlin_176" level="5">
+    <prompt lang="en">flow { emit(1) }.catch { log(it) }.collect { throw IllegalStateException() }. Is the error caught?</prompt>
+    <answer correct="false">Yes, catch handles every error in the flow</answer>
+    <answer correct="true">No, catch handles only upstream errors</answer>
+    <answer correct="false">Yes, but only once</answer>
+    <answer correct="false">It does not compile</answer>
+    <explanation lang="en">The catch operator sees only exceptions from the steps before it. An exception in collect escapes, and a try around collect can catch it.</explanation>
+  </question>
+  <question id="prog_kotlin_177" level="5">
+    <prompt lang="en">What does collectLatest do when a new value arrives while its block is still running?</prompt>
+    <answer correct="false">Queues the new value</answer>
+    <answer correct="false">Drops the new value</answer>
+    <answer correct="true">Cancels the running block and restarts</answer>
+    <answer correct="false">Runs both blocks in parallel</answer>
+    <explanation lang="en">collectLatest fits when only the newest value matters, such as search while typing: work on a stale value is cancelled.</explanation>
+  </question>
+  <question id="prog_kotlin_178" level="5">
+    <prompt lang="en">MutableStateFlow(0) has a collector. Then value = 0, value = 1, value = 1. What does it collect?</prompt>
+    <answer correct="true">[0, 1]</answer>
+    <answer correct="false">[0, 0, 1, 1]</answer>
+    <answer correct="false">[0, 1, 1]</answer>
+    <answer correct="false">[1]</answer>
+    <explanation lang="en">A StateFlow starts with its current value and skips an assignment equal to the previous one, so only 0 and 1 are collected.</explanation>
+  </question>
+  <question id="prog_kotlin_179" level="5">
+    <prompt lang="en">val ch = Channel&lt;Int&gt;() with no capacity given. When does ch.send(1) return?</prompt>
+    <answer correct="false">At once; values are buffered</answer>
+    <answer correct="false">Never; it needs close() first</answer>
+    <answer correct="true">When another coroutine receives it</answer>
+    <answer correct="false">After a 1 second timeout</answer>
+    <explanation lang="en">A default channel is a rendezvous channel with no buffer: send suspends until a receive takes the value.</explanation>
+  </question>
+  <question id="prog_kotlin_180" level="5">
+    <prompt lang="en">A public inline function calls an internal helper, and it fails to compile. What fixes it?</prompt>
+    <answer correct="false">Make the helper private</answer>
+    <answer correct="false">Mark the helper inline too</answer>
+    <answer correct="false">Add noinline to the call</answer>
+    <answer correct="true">Mark the helper @PublishedApi</answer>
+    <explanation lang="en">A public inline body is copied into other modules' code, so it may use only public API. @PublishedApi internal is allowed.</explanation>
+  </question>
+  <question id="prog_kotlin_181" level="5">
+    <prompt lang="en">Why does val names: List&lt;String&gt; = emptyList&lt;Nothing&gt;() compile?</prompt>
+    <answer correct="false">Nothing converts to String at runtime</answer>
+    <answer correct="false">emptyList ignores its type argument entirely</answer>
+    <answer correct="false">It does not compile</answer>
+    <answer correct="true">Covariant List, and Nothing subtypes String</answer>
+    <explanation lang="en">Nothing is a subtype of every type and List&lt;out E&gt; is covariant, so List&lt;Nothing&gt; is a subtype of List&lt;String&gt;.</explanation>
+  </question>
+  <question id="prog_kotlin_182" level="5">
+    <prompt lang="en">List&lt;out E&gt; still has contains(element: E). What makes that legal?</prompt>
+    <answer correct="true">@UnsafeVariance on the parameter</answer>
+    <answer correct="false">contains is an extension</answer>
+    <answer correct="false">E is reified</answer>
+    <answer correct="false">contains is declared inline</answer>
+    <explanation lang="en">E in an input position clashes with out, but contains only compares and never stores. @UnsafeVariance silences the check there.</explanation>
+  </question>
+  <question id="prog_kotlin_183" level="5">
+    <prompt lang="en">Which function value can be assigned to val f: (String) -&gt; Any?</prompt>
+    <answer correct="false">(Int) -&gt; Any</answer>
+    <answer correct="true">(Any) -&gt; String</answer>
+    <answer correct="false">(String, String) -&gt; Any</answer>
+    <answer correct="false">() -&gt; String</answer>
+    <explanation lang="en">Function types are contravariant in parameters and covariant in results: taking Any covers String, and a String is an Any.</explanation>
+  </question>
+  <question id="prog_kotlin_184" level="5">
+    <prompt lang="en">@JvmInline value class Id(val raw: Int). When is an Id boxed into an object at runtime?</prompt>
+    <answer correct="false">Never</answer>
+    <answer correct="true">When used as a nullable or generic type</answer>
+    <answer correct="false">Every time it is created</answer>
+    <answer correct="false">Only when it is printed</answer>
+    <explanation lang="en">Usually an Id is a plain int. As Id?, inside a List&lt;Id&gt; or passed as Any, a wrapper object is created.</explanation>
+  </question>
+  <question id="prog_kotlin_185" level="5">
+    <prompt lang="en">Why does fun send(e: Email), with Email a value class, compile to a name like send-_GMNm7k?</prompt>
+    <answer correct="false">A random obfuscation step</answer>
+    <answer correct="true">Mangling avoids clashes with send(String)</answer>
+    <answer correct="false">It marks the function as deprecated</answer>
+    <answer correct="false">It is a suspend function</answer>
+    <explanation lang="en">In bytecode the parameter is a String, so without a mangled name it would clash with send(String). It also blocks accidental Java calls.</explanation>
+  </question>
+  <question id="prog_kotlin_186" level="5">
+    <prompt lang="en">fun List&lt;String&gt;.total() and fun List&lt;Int&gt;.total() in one file fail to compile. Why?</prompt>
+    <answer correct="false">Extensions cannot be overloaded</answer>
+    <answer correct="false">Int and String are incompatible</answer>
+    <answer correct="false">total is a reserved name</answer>
+    <answer correct="true">Both erase to total(List): a JVM clash</answer>
+    <explanation lang="en">After erasure both have the same JVM signature. @JvmName("totalInts") on one of them gives it another bytecode name.</explanation>
+  </question>
+  <question id="prog_kotlin_187" level="5">
+    <prompt lang="en">Svc's companion object has const val K = 3 and val V = 4. How does Java read each one?</prompt>
+    <answer correct="true">Svc.K and Svc.Companion.getV()</answer>
+    <answer correct="false">Svc.getK() and Svc.getV()</answer>
+    <answer correct="false">Svc.K and Svc.V</answer>
+    <answer correct="false">Svc.Companion.K and Svc.V</answer>
+    <explanation lang="en">const becomes a static final field the compiler inlines. A plain val stays behind a Companion getter unless @JvmField is added.</explanation>
+  </question>
+  <question id="prog_kotlin_188" level="5">
+    <prompt lang="en">data class W(val list: MutableList&lt;Int&gt;). b = a.copy(); b.list.add(2). What happens to a.list?</prompt>
+    <answer correct="false">It is unchanged: copy is a deep copy</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="true">It also gets 2: copy is shallow</answer>
+    <answer correct="false">It is cleared</answer>
+    <explanation lang="en">copy copies references, not the objects themselves, so a and b share the same list.</explanation>
+  </question>
+  <question id="prog_kotlin_189" level="5">
+    <prompt lang="en">sequenceOf(1, 2).map { print("m$it "); it }.filter { print("f$it "); true }.toList() prints?</prompt>
+    <answer correct="true">m1 f1 m2 f2</answer>
+    <answer correct="false">m1 m2 f1 f2</answer>
+    <answer correct="false">f1 f2 m1 m2</answer>
+    <answer correct="false">Nothing</answer>
+    <explanation lang="en">A Sequence takes each element through every step before the next one. On a plain list, map runs on all, then filter.</explanation>
+  </question>
+  <question id="prog_kotlin_190" level="5">
+    <prompt lang="en">How does Kotlin translate a == b when a may be null?</prompt>
+    <answer correct="false">a.equals(b), which may throw an NPE</answer>
+    <answer correct="true">a?.equals(b) ?: (b === null)</answer>
+    <answer correct="false">a === b</answer>
+    <answer correct="false">a.hashCode() == b.hashCode()</answer>
+    <explanation lang="en">== is null-safe: if a is null the result is true only when b is null too. Otherwise equals is called.</explanation>
+  </question>
+  <question id="prog_kotlin_191" level="5">
+    <prompt lang="en">Which compiler frontend became the stable default in Kotlin 2.0?</prompt>
+    <answer correct="false">K1</answer>
+    <answer correct="false">Kotlin/Native</answer>
+    <answer correct="false">KAPT</answer>
+    <answer correct="true">K2</answer>
+    <explanation lang="en">Kotlin 2.0 made K2 the default, with faster compilation and one structure for all platforms. KAPT is an annotation processing tool.</explanation>
+  </question>
+  <question id="prog_kotlin_192" level="5">
+    <prompt lang="en">From Kotlin 2.0 on, which Gradle plugin enables the Compose compiler?</prompt>
+    <answer correct="true">org.jetbrains.kotlin.plugin.compose</answer>
+    <answer correct="false">com.android.compose</answer>
+    <answer correct="false">androidx.compose.compiler</answer>
+    <answer correct="false">org.jetbrains.compose.runtime</answer>
+    <explanation lang="en">Since Kotlin 2.0 the Compose compiler lives in the Kotlin repository and ships with it, and this plugin applies it.</explanation>
+  </question>
+  <question id="prog_kotlin_193" level="5">
+    <prompt lang="en">A composable has var count by mutableStateOf(0) without remember. A click sets count = 1. Result?</prompt>
+    <answer correct="false">The UI shows 1 from then on</answer>
+    <answer correct="false">The click is ignored, nothing recomposes</answer>
+    <answer correct="true">count goes back to 0 on recomposition</answer>
+    <answer correct="false">The app crashes</answer>
+    <explanation lang="en">The change triggers recomposition, the function runs again and creates a new state of 0. remember keeps one state across runs.</explanation>
+  </question>
+  <question id="prog_kotlin_194" level="5">
+    <prompt lang="en">In Compose, why wrap a value in derivedStateOf, e.g. listState.firstVisibleItemIndex &gt; 0?</prompt>
+    <answer correct="false">To save it across rotations</answer>
+    <answer correct="true">To recompose only when the result changes</answer>
+    <answer correct="false">To run it on a background thread</answer>
+    <answer correct="false">To turn it into a Flow</answer>
+    <explanation lang="en">The index changes on every scroll, but the condition rarely does. derivedStateOf notifies readers only when the result changes.</explanation>
+  </question>
+  <question id="prog_kotlin_195" level="5">
+    <prompt lang="en">In Kotlin Multiplatform, how does shared Kotlin code run on iOS?</prompt>
+    <answer correct="false">Inside a JVM bundled in the app</answer>
+    <answer correct="false">Converted to Swift source code</answer>
+    <answer correct="false">Interpreted from the .kt files at runtime</answer>
+    <answer correct="true">Compiled by Kotlin/Native to native code</answer>
+    <explanation lang="en">Kotlin/Native compiles the code into a native Apple framework that Swift and Objective-C code can call.</explanation>
+  </question>
+  <question id="prog_kotlin_196" level="5">
+    <prompt lang="en">s is a String?. Why does if (!s.isNullOrEmpty()) println(s.length) compile without ?.?</prompt>
+    <answer correct="true">A contract tells the compiler s is not null</answer>
+    <answer correct="false">isNullOrEmpty changes the type of s</answer>
+    <answer correct="false">length works on String? too</answer>
+    <answer correct="false">The compiler guesses from the function body</answer>
+    <explanation lang="en">isNullOrEmpty declares a contract: if it returns false, s is not null. That enables a smart cast even after a function call.</explanation>
+  </question>
+  <question id="prog_kotlin_197" level="5">
+    <prompt lang="en">Why does val x: Int; run { x = 1 }; println(x) compile, although x is set inside a lambda?</prompt>
+    <answer correct="false">Lambdas may always assign vals</answer>
+    <answer correct="false">x is really a var</answer>
+    <answer correct="false">run is a keyword, not a function</answer>
+    <answer correct="true">run's contract says it calls the lambda once</answer>
+    <explanation lang="en">run declares callsInPlace(block, EXACTLY_ONCE), so the compiler knows x is set exactly once before it is used.</explanation>
+  </question>
+  <question id="prog_kotlin_198" level="5">
+    <prompt lang="en">Why does sequence { delay(10); yield(1) } fail to compile?</prompt>
+    <answer correct="true">It allows only its own calls like yield</answer>
+    <answer correct="false">yield must come first</answer>
+    <answer correct="false">sequence needs a type argument</answer>
+    <answer correct="false">delay works only in main</answer>
+    <explanation lang="en">The sequence block is a restricted suspend lambda: it may suspend only through yield and yieldAll, not delay or other suspend functions.</explanation>
+  </question>
+  <question id="prog_kotlin_199" level="5">
+    <prompt lang="en">Why prefer Color.entries over Color.values() in Kotlin 1.9 and later?</prompt>
+    <answer correct="true">values() allocates a new array each call</answer>
+    <answer correct="false">entries includes deleted constants</answer>
+    <answer correct="false">values() is sorted by name</answer>
+    <answer correct="false">entries works only for sealed classes</answer>
+    <explanation lang="en">entries returns EnumEntries, a fixed list built once. values() returns a fresh copy of an array on every call.</explanation>
+  </question>
+  <question id="prog_kotlin_200" level="5">
+    <prompt lang="en">On Android, when are coroutines launched in viewModelScope cancelled?</prompt>
+    <answer correct="false">When the screen rotates</answer>
+    <answer correct="true">When the ViewModel is cleared</answer>
+    <answer correct="false">When the app goes to the background</answer>
+    <answer correct="false">Never; they run until done</answer>
+    <explanation lang="en">viewModelScope is tied to the ViewModel, which survives rotation. When it is cleared, in onCleared, its coroutines are cancelled.</explanation>
+  </question>
+</question-bank>

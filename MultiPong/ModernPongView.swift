@@ -16,7 +16,8 @@ import SpriteKit
     @State var joinCodes: [String: String] = [:]
     @State var nicknameIndex = 0
     @State var avatarIndex = 0
-    @State var avatarCharacter = "miniko"
+    /// Android cd336d3 ProfileAvatar.DEFAULT (owner's report 16.1): Flare until the player chooses.
+    @State var avatarCharacter = MPProfileAvatar.defaultCharacter
     @State var profileSaved = false
     @State var friendlyTable = 4
     @State var tournamentTable = 4
@@ -102,6 +103,7 @@ import SpriteKit
             }
             if let room = roomResult { roomResultCard(room.0, room.1) }
             if let prompt = model.roomExitPrompt { roomExitCard(prompt) }
+            if model.closeFriendlyPrompt != nil { closeFriendlyCard }
             if let toast = model.toast {
                 VStack { Spacer(); Text(toast).font(.callout.bold()).foregroundStyle(.white).multilineTextAlignment(.center).padding(12)
                     .background(Color.black.opacity(0.75), in: Capsule()).padding(.bottom, 36) }
@@ -120,7 +122,7 @@ import SpriteKit
                 model.applyStoreScreenshotScene()
                 // App Store captures only (multi.avatar): the home page's profile editor, open on the current avatar.
                 if StoreScreenshotScene.name == "multi.avatar" {
-                    avatarIndex = model.identity?.avatar ?? 0; avatarCharacter = model.identity?.characterId ?? "miniko"; profileSaved = false
+                    avatarIndex = model.identity?.avatar ?? 0; avatarCharacter = model.identity?.characterId ?? MPProfileAvatar.defaultCharacter; profileSaved = false
                     section = "profile"
                 }
             }
@@ -130,6 +132,10 @@ import SpriteKit
         .alert(model.errorTitle ?? t("Please try again", "נסו שוב"), isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil; model.errorTitle = nil } })) {
             Button(t("OK", "אישור")) { model.error = nil; model.errorTitle = nil }
         } message: { Text(model.error ?? "") }
+        // Android 84008a8 `roomGone`: a guest whose friendly room its host closed is told so, in the reader's language.
+        .alert(t("The host closed the game.", "המארח סגר את המשחק."), isPresented: $model.hostClosed) {
+            Button(t("OK", "אישור")) { model.hostClosed = false }
+        }
         .sheet(isPresented: $showHelp) { help }
         .sheet(isPresented: $showGameSettings, onDismiss: { if model.paused { model.togglePause() } }) { gameSettings }
         .sheet(isPresented: $showCrossSettings, onDismiss: { model.crossSettingsCancelled(wasPaused: crossSettingsWasPaused); crossSettingsWasPaused = true }) { crossSettings }
@@ -163,14 +169,37 @@ import SpriteKit
             Text(t("Are you sure you want to delete?", "למחוק את השינויים שלא נשמרו?")).font(.system(size: 22, weight: .bold))
                 .multilineTextAlignment(.center).frame(maxWidth: .infinity)
             Text(message).font(.system(size: 17)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
-            // Android 63466d8: each action is 16 pt below the text or action above it (the actions keep 12 pt below).
-            action(t("Save and exit", "שמירה ויציאה"), color: FamilyKit.color(0xff83dfad)) { model.roomExitSave() }.padding(.top, MPSpacing.actionTop - gap)
-            action(t("Exit without saving", "יציאה ללא שמירה"), color: MPStyle.pink) { model.roomExitDiscard() }.foregroundStyle(.white).padding(.top, MPSpacing.actionTop)
-            action(t("Stay", "להישאר"), color: MPStyle.blue) { model.roomExitStay() }.padding(.top, MPSpacing.actionTop)
+            // Android 63466d8: each action is 16 pt below the text or action above it (the actions keep 12 pt below). Android
+            // 84008a8 (17.2): dialog actions are DIALOG_BUTTON_DP (56) high.
+            action(t("Save and exit", "שמירה ויציאה"), color: FamilyKit.color(0xff83dfad), dialog: true) { model.roomExitSave() }.padding(.top, MPSpacing.actionTop - gap)
+            action(t("Exit without saving", "יציאה ללא שמירה"), color: MPStyle.pink, dialog: true) { model.roomExitDiscard() }.foregroundStyle(.white).padding(.top, MPSpacing.actionTop)
+            action(t("Stay", "להישאר"), color: MPStyle.blue, dialog: true) { model.roomExitStay() }.padding(.top, MPSpacing.actionTop)
         }
         .padding(.horizontal, 22).padding(.vertical, 18)
         .background(Color(red: 246 / 255, green: 248 / 255, blue: 1), in: RoundedRectangle(cornerRadius: 22))
-        return GeometryReader { geo in
+        return dimmedCard(panel)
+    }
+    /// Android 84008a8 `confirmCloseFriendly` (lead QA 1206): the host's Cancel / Finish of a friendly room with other people in it
+    /// asks first, on the same card as the Back question: the bold centred question (22), the explanation (17), a pink "Close the
+    /// game" and a blue "Stay", 56 pt each. An outside tap does not close it.
+    private var closeFriendlyCard: some View {
+        let panel = VStack(spacing: gap) {
+            Text(t("Close this game for everyone?", "לסגור את המשחק לכולם?")).font(.system(size: 22, weight: .bold))
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            Text(t("The other players will see that you closed the game.", "שאר השחקנים יראו שסגרתם את המשחק.")).font(.system(size: 17))
+                .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+            action(t("Close the game", "סגירת המשחק"), color: MPStyle.pink, dialog: true) { model.closeFriendlyConfirmed() }
+                .foregroundStyle(.white).padding(.top, MPSpacing.actionTop - gap)
+            action(t("Stay", "להישאר"), color: MPStyle.blue, dialog: true) { model.closeFriendlyStay() }.padding(.top, MPSpacing.actionTop)
+        }
+        .padding(.horizontal, 22).padding(.vertical, 18)
+        .background(Color(red: 246 / 255, green: 248 / 255, blue: 1), in: RoundedRectangle(cornerRadius: 22))
+        return dimmedCard(panel)
+    }
+    /// A card at most 460 pt wide on a dimmed screen (Android `setLayout(min(460dp, width - 32dp))`), scrolling when it is taller
+    /// than the screen.
+    private func dimmedCard<Panel: View>(_ panel: Panel) -> some View {
+        GeometryReader { geo in
             ZStack {
                 Color.black.opacity(0.6).ignoresSafeArea()
                 ViewThatFits(in: .vertical) {
@@ -233,10 +262,15 @@ import SpriteKit
     }
 
     func toggle(_ key: String) { if expanded.contains(key) { expanded.remove(key) } else { expanded.insert(key) } }
-    func action(_ title: String, color: Color = MPStyle.blue, _ perform: @escaping () -> Void) -> some View {
+    /// Android PlayActivity.button. Android 84008a8: `fitsOneLine` (one line, shrinking to 85 % before it wraps) and, for a dialog's
+    /// actions, DIALOG_BUTTON_DP (56) instead of 64; cd336d3 / 84008a8 (17.3): the letters' ink on the face's middle (UI rule 1).
+    func action(_ title: String, color: Color = MPStyle.blue, dialog: Bool = false, _ perform: @escaping () -> Void) -> some View {
         // Android 47ad0c9 PongButton: a mint or light green action face becomes #58BD8C.
         let face = color == MPStyle.mint || color == MPXMenu.play ? MPStyle.green : color
-        return Button(action: perform) { Text(title).font(.system(.headline, design: .rounded, weight: .bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity, minHeight: 64).padding(.horizontal, 8) }
+        return Button(action: perform) {
+            MPButtonLabel(title, size: 17, weight: .bold, rounded: true)
+                .frame(maxWidth: .infinity, minHeight: dialog ? MPSpacing.dialogButton : 64).padding(.horizontal, 8).contentShape(Rectangle())
+        }
             .buttonStyle(.plain).background(face, in: RoundedRectangle(cornerRadius: 18)).disabled(model.busy)
     }
     func card<Content: View>(_ color: Color = Color.white.opacity(0.82), @ViewBuilder _ content: () -> Content) -> some View {
@@ -260,10 +294,11 @@ import SpriteKit
                         MPXSection(title: t("Start & learn", "מתחילים ולומדים"), color: MPXMenu.learn, preferences: model.preferences, defaultOpen: true) {
                             action(t("Learn how to play with Minik", "לומדים לשחק עם מיניק"), color: MPXMenu.learn) { model.openCross(learn: true) }
                             action(t("Daily skill journey", "אתגר יומי"), color: MPXMenu.learn) { model.openJourney(.brief) }
-                            // Android 7254ab2: the profile editor's header shows + / − like the other expanders.
-                            action((section == "profile" ? "− " : "+ ") + t("Nickname & avatar", "כינוי ודמות") + " · " + profileName, color: MPXMenu.learn) {
+                            // Android 7254ab2: the profile editor's header shows + / − like the other expanders. Android 84008a8
+                            // `MatchText.inText`: the nickname is isolated in the reader's direction inside the header.
+                            action((section == "profile" ? "− " : "+ ") + t("Nickname & avatar", "כינוי ודמות") + " · " + MPMatchText.inText(profileName), color: MPXMenu.learn) {
                                 if section != "profile" {
-                                    avatarIndex = model.identity?.avatar ?? 0; avatarCharacter = model.identity?.characterId ?? "miniko"; profileSaved = false
+                                    avatarIndex = model.identity?.avatar ?? 0; avatarCharacter = model.identity?.characterId ?? MPProfileAvatar.defaultCharacter; profileSaved = false
                                 }
                                 section = section == "profile" ? nil : "profile"
                             }.accessibilityLabel(t("Choose your nickname and avatar", "בחירת כינוי ודמות"))
@@ -338,11 +373,12 @@ import SpriteKit
     }
     /// Android PlayActivity.home: the space the integrated menu painting keeps for its hero (27 % of the height, 168–216 pt).
     private var heroSpace: CGFloat { min(216, max(168, UIScreen.main.bounds.height * 0.27)) }
-    private var profileName: String { model.identity?.name ?? MPNames.candidate(0, hebrew: he, character: model.identity?.characterId ?? "miniko") }
+    private var profileName: String { model.identity?.name ?? MPNames.candidate(0, hebrew: he, character: model.identity?.characterId ?? MPProfileAvatar.defaultCharacter) }
     func expandHeader(_ title: String, open: Bool, blue: Bool = false, fill: Color? = nil, _ perform: @escaping () -> Void) -> some View {
         Button(action: perform) {
             HStack {
-                Text(title).font(.system(.headline, design: .rounded, weight: .bold))
+                // Android cd336d3 ExpandButton: the title's ink on the bar's middle (UI rule 1).
+                MPInkText(title, size: 17, weight: .bold, rounded: true).multilineTextAlignment(.leading)
                 Spacer()
                 if !blue { Text(open ? "−" : "+").font(.system(size: 34, weight: .heavy)).frame(width: 44, height: 48) }
             }.padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 64)
@@ -435,19 +471,52 @@ import SpriteKit
         let list = choices.isEmpty ? MPRoster.all : choices
         return list[((pickerIndex % list.count) + list.count) % list.count]
     }
+    /// Android cd336d3 NicknameRow (owner's report 16.2): the ‹ › arrows (56 wide) sit on both sides of the nickname, 8 pt from it;
+    /// only when the character's widest nickname does not fit between them do they move below it (76 wide, 32 pt apart, the
+    /// earlier layout). The widest of all the character's nicknames decides, so browsing does not jump. The arrows keep their
+    /// left / right order in both reading directions (they browse a list); the name's letters share the arrows' middle.
+    private var nicknameRow: some View {
+        let count = nicknameCount
+        let shown = MPNames.candidate(nicknameIndex, hebrew: he, character: avatarCharacter)
+        let font = UIFont.systemFont(ofSize: UIFontMetrics.default.scaledValue(for: 21), weight: .bold)
+        let names = (0..<count).map { MPNames.candidate($0, hebrew: he, character: avatarCharacter) } + [shown]
+        let widths = names.map { ($0 as NSString).size(withAttributes: [.font: font]).width }
+        let widest = names[widths.indices.max { widths[$0] < widths[$1] } ?? names.count - 1]
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: MPNicknameLayout.gap) {
+                nicknameArrow(-1, width: MPNicknameLayout.arrowBeside)
+                ZStack {
+                    // The widest nickname, invisible, gives the row its width (Android `widest + 4`).
+                    Text(widest).font(.system(size: 21, weight: .bold)).lineLimit(1).fixedSize().padding(.horizontal, 2).hidden()
+                    MPInkText(shown, size: 21, weight: .bold).lineLimit(1)
+                        .environment(\.layoutDirection, MPText.rtl ? .rightToLeft : .leftToRight)
+                }
+                .frame(minHeight: 48).frame(maxWidth: .infinity)
+                nicknameArrow(1, width: MPNicknameLayout.arrowBeside)
+            }
+            VStack(spacing: 6) {
+                MPInkText(shown, size: 21, weight: .bold).multilineTextAlignment(.center).frame(minHeight: 48).frame(maxWidth: .infinity)
+                    .environment(\.layoutDirection, MPText.rtl ? .rightToLeft : .leftToRight)
+                HStack(spacing: 32) {
+                    nicknameArrow(-1, width: MPNicknameLayout.arrowBelow)
+                    nicknameArrow(1, width: MPNicknameLayout.arrowBelow)
+                }
+            }
+        }
+        .padding(.vertical, 6).environment(\.layoutDirection, .leftToRight)
+    }
+    private var nicknameCount: Int { MPRoster.find(avatarCharacter) == nil ? 100 : 10 }
+    private func nicknameArrow(_ step: Int, width: CGFloat) -> some View {
+        Button { nicknameIndex = (nicknameIndex + nicknameCount + step) % nicknameCount } label: {
+            MPInkText(step < 0 ? "‹" : "›", size: 38, weight: .bold).frame(width: width).frame(minHeight: MPNicknameLayout.arrowHeight)
+        }
+        .foregroundStyle(MPStyle.pink).background(MPStyle.blue, in: RoundedRectangle(cornerRadius: 12))
+        .accessibilityLabel(step < 0 ? t("Previous nickname", "הכינוי הקודם") : t("Next nickname", "הכינוי הבא"))
+    }
     private var profileEditor: some View {
         card {
             Text(t("Choose a nickname", "בחרו כינוי")).font(.title3.bold())
-            Text(MPNames.candidate(nicknameIndex, hebrew: he, character: avatarCharacter)).font(.title2.bold()).frame(minHeight: 48).multilineTextAlignment(.center)
-            // Android 7254ab2: larger centred arrows in narrower blue controls, 16 pt apart from the edges and each other; the
-            // controls grow with larger text.
-            HStack(spacing: 32) {
-                let count = MPRoster.find(avatarCharacter) == nil ? 100 : 10
-                Button { nicknameIndex = (nicknameIndex + count - 1) % count } label: { Text("‹").font(.system(size: 38, weight: .bold)).frame(width: 76).frame(minHeight: 56) }
-                    .foregroundStyle(MPStyle.pink).background(MPStyle.blue, in: RoundedRectangle(cornerRadius: 12)).accessibilityLabel(t("Previous nickname", "הכינוי הקודם"))
-                Button { nicknameIndex = (nicknameIndex + 1) % count } label: { Text("›").font(.system(size: 38, weight: .bold)).frame(width: 76).frame(minHeight: 56) }
-                    .foregroundStyle(MPStyle.pink).background(MPStyle.blue, in: RoundedRectangle(cornerRadius: 12)).accessibilityLabel(t("Next nickname", "הכינוי הבא"))
-            }.padding(.vertical, 6).environment(\.layoutDirection, .leftToRight)
+            nicknameRow
             Text(t("Choose a playful name. Character names match your avatar. A number is added only if the name is already taken.", "בחרו כינוי חמוד. שם הדמות הוא חלק מהכינוי. מספר יתווסף רק אם הכינוי כבר תפוס.")).font(.footnote)
                 .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
             Text(t("Choose your avatar", "בחרו את הדמות שלכם")).font(.title3.bold()).id(MPStoreScreenshot.avatarAnchor)
@@ -555,8 +624,9 @@ import SpriteKit
                      : (tournament ? tournamentMode : friendlyMode).explanation(he)).font(.footnote).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
             }
             if team {
+                // Android 84008a8 (final QA, item 6): the same size as the game type's help line right above it (14).
                 Text(t("Two against one or two against two. Choose the players and your teammate on the next screen.", "שניים מול אחד או שניים מול שניים. במסך הבא בוחרים שחקנים וחבר קבוצה."))
-                    .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+                    .font(.system(size: 14)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                 // Android 63466d8: 16 pt above each action.
                 action(t("Play with house players", "משחק עם שחקני בית"), color: MPStyle.mint) { model.openJourney(.teams, players: table) }
                     .padding(.top, MPSpacing.actionTop - gap)
@@ -705,13 +775,13 @@ import SpriteKit
             if model.error == nil { section = nil; creatingTournament = false; creatingFriendly = false }
         }
     }
-    /// Android PlayActivity.history: "Saved games (n):" / "Saved tournaments (n):", newest first. 7254ab2: both open on the same
+    /// Android PlayActivity.history: "Saved games (n)" / "Saved tournaments (n)" (84008a8: no colon), newest first. 7254ab2: both open on the same
     /// purple, their entries are white, and an empty list cannot be opened (it shows no + / − either).
     private func roomSection(_ kind: MPSessionKind) -> some View {
         let key = kind.path
         let entries = model.rooms.filter { $0.kind == kind }.sorted { $0.createdAt > $1.createdAt }
         let open = expanded.contains(key) && !entries.isEmpty
-        let title = (kind == .friendly ? t("Saved games", "משחקים שמורים") : t("Saved tournaments", "טורנירים שמורים")) + " (\(entries.count)):"
+        let title = (kind == .friendly ? t("Saved games", "משחקים שמורים") : t("Saved tournaments", "טורנירים שמורים")) + " (\(entries.count))"
         let fill: Color = open ? Color(red: 241 / 255, green: 224 / 255, blue: 251 / 255) : Color.clear
         return VStack(spacing: open ? gap : 0) {
             expandHeader(title, open: open, blue: entries.isEmpty, fill: MPXMenu.saved) { if !entries.isEmpty { toggle(key) } }
@@ -756,7 +826,8 @@ import SpriteKit
     private var gameStatus: String {
         guard let s = model.session, let m = model.fixture else { return gameStatusText }
         let prefix = (s.knockout ? model.matchStage(s, m) + " · " : "") + MPControlChoice.title(s.difficulty, hebrew: he) + " · "
-        return prefix + model.classicRoomStatus(opponentName)
+        // Android 84008a8 PrivateMatchActivity: the opponent's name isolated in the reader's direction inside the status.
+        return prefix + model.classicRoomStatus(MPMatchText.inText(opponentName))
     }
     private var gameStatusText: String {
         if model.paused { return t("Paused", "המשחק מושהה") }
@@ -916,6 +987,9 @@ enum MPStyle {
 /// `actionTop` below the spacing, and one after a text `actionTop - gap`.
 enum MPSpacing {
     static let actionTop: CGFloat = 16
+    /// Android PongSpacing.DIALOG_BUTTON_DP (84008a8, final QA of the v36 round, item 17.2): one height for every raised button
+    /// in a dialog or card over the screen (result cards, guide cards, pickers, confirmations): the grown-ups check's 56.
+    static let dialogButton: CGFloat = 56
 }
 struct MPAvatar: View {
     let character: String; let icon: Int

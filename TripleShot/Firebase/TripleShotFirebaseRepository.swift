@@ -1,6 +1,16 @@
 import Foundation
 
-// Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame dd722e5), spec 05.
+// Port of firebase/TripleShotFirebaseRepository.kt (TripleShotGame 6b21d6b), spec 05. Android 6b21d6b (8ff9833): the
+// knowledge dashboard also carries every saved answer, briefly (ProgressAnswer), for My progress's graphs and
+// sub-subjects. Android 8720cf8 (f18906f): the
+// room checks of joinRoom fail with the shared texts OnlineProblem.ROOM_NOT_FOUND / ROOM_STARTED / ROOM_FULL (the same
+// English messages as before), which OnlineProblem recognises as a room problem.
+// Android 2ba5512 adds `warmUp` (companion): Firebase Auth and the Realtime Database are loaded once on a background
+// thread when the app opens, so the first repository, created at the first answer of a match, no longer freezes the
+// screen. PORT (iOS): the warm-up runs AFirebaseApp.kitWarmUp (AKitAdditionsUI.swift) on the main queue right after
+// launch, not on a separate thread. The freeze it prevents on Android is the JVM loading and verifying Firebase's
+// classes; the iOS SDK starts natively in milliseconds, and keeping every Firebase call on the main thread avoids any
+// chance of the warm-up thread and the main thread waiting on each other at launch (one CI run hung at launch).
 //
 // Translated statement by statement onto AndroidKit's Android-shaped Firebase (AFirebase.swift,
 // AFirebaseCodec.swift) and the wire codecs of Model/TripleShotModelsFirebase.swift, so every path, key, JSON type,
@@ -15,12 +25,15 @@ import Foundation
 // - The literal exceptions (IllegalStateException / IllegalArgumentException with Android's English texts) are the
 //   nested AFirebaseException subclasses below, so `(error as? AFirebaseException)?.message` (also
 //   LocalizedError.errorDescription) is Throwable.getMessage() for every failure; it is nil only for AndroidKit's
-//   AFirebaseNotConfiguredException (iOS without a usable GoogleService-Info.plist), where the callers'
-//   `message ?: getString(R.string.minik_swish_firebase_error)` shows the app's own text.
+//   AFirebaseNotConfiguredException (iOS without a usable GoogleService-Info.plist). Since Android 8720cf8 the screens
+//   show OnlineProblemText's short message for every failure (that one included) and log the technical text.
 // - `Set<QuestionCategory>` parameters accept any sequence of topics and keep Kotlin Set semantics (KLinkedSet).
 // - The pure parts of a few methods (payload maps, snapshot parsing, rank count, the transaction handlers) are
 //   separate members so Tests/TripleShotTests/FirebaseRepositoryTests.swift can check them; the statements, their
 //   order and the moment they run are the Kotlin ones. Kotlin-private members those tests need are internal.
+// Android 6b21d6b (8ff9833): KnowledgeDashboard also carries `answers`, every saved answer briefly
+// (model/ProgressAnswer: time, result, subject, question id) in the snapshot's order, for My progress's graphs and
+// sub-subjects (ProgressTrend, ProgressTopics); the rest of the repository is unchanged since 8720cf8.
 
 final class TripleShotFirebaseRepository {
     private let auth = AFirebaseAuth.getInstance()
@@ -74,6 +87,8 @@ final class TripleShotFirebaseRepository {
         var currentMonth: KLinkedMap<String, KnowledgeBucket> = KLinkedMap()
         var currentWeek: KLinkedMap<String, KnowledgeBucket> = KLinkedMap()
         var attempts: [KnowledgeAttemptRecord] = []
+        /** Every saved answer, briefly (time, result, subject, question id), for the graphs and sub-subjects. */
+        var answers: [ProgressAnswer] = []
     }
 
     /// `TripleShotOnlineIdentity.name(FirebaseApp.getInstance().applicationContext)`.
@@ -105,6 +120,8 @@ final class TripleShotFirebaseRepository {
         selectedCategories: S,
         gameType: GameType = .SHOOTING_CHALLENGE,
         timeLimitSeconds: Int = 60,
+        /** Topic keys of [selectedCategories]; empty means every topic of those subjects. */
+        selectedTopicKeys: KLinkedSet<String> = KLinkedSet(),
         callback: @escaping (Result<(first: String, second: Int64), Error>) -> Void
     ) where S.Element == QuestionCategory {
         let selectedCategories = KLinkedSet(selectedCategories)
@@ -121,6 +138,7 @@ final class TripleShotFirebaseRepository {
                 uid: uid,
                 playerName: playerName,
                 selectedCategories: selectedCategories,
+                selectedTopicKeys: selectedTopicKeys,
                 gameType: gameType,
                 timeLimitSeconds: timeLimitSeconds,
                 attempt: 0,
@@ -142,6 +160,7 @@ final class TripleShotFirebaseRepository {
         uid: String,
         playerName: String,
         selectedCategories: KLinkedSet<QuestionCategory>,
+        selectedTopicKeys: KLinkedSet<String>,
         gameType: GameType,
         timeLimitSeconds: Int,
         attempt: Int,
@@ -164,6 +183,7 @@ final class TripleShotFirebaseRepository {
                     uid: uid,
                     playerName: playerName,
                     selectedCategories: selectedCategories,
+                    selectedTopicKeys: selectedTopicKeys,
                     gameType: gameType,
                     timeLimitSeconds: timeLimitSeconds,
                     attempt: attempt + 1,
@@ -176,6 +196,7 @@ final class TripleShotFirebaseRepository {
                 uid: uid,
                 playerName: playerName,
                 selectedCategories: selectedCategories,
+                selectedTopicKeys: selectedTopicKeys,
                 gameType: gameType,
                 timeLimitSeconds: timeLimitSeconds,
                 seed: seed
@@ -211,28 +232,34 @@ final class TripleShotFirebaseRepository {
         }
     }
 
-    /// The `updates` map of tryCreateRoom (Kotlin 146-157): one atomic multi-path write of the room meta and the
+    /// The `updates` map of tryCreateRoom (Kotlin 152-166): one atomic multi-path write of the room meta and the
     /// host's player node. `playerName` is passed on to playerMap, which ignores it (Android).
     func roomCreationUpdates(
         uid: String,
         playerName: String,
         selectedCategories: KLinkedSet<QuestionCategory>,
+        selectedTopicKeys: KLinkedSet<String>,
         gameType: GameType,
         timeLimitSeconds: Int,
         seed: Int64
     ) -> [String: Any] {
-        return [
+        var updates: [String: Any] = [
             "meta/hostUid": uid,
             "meta/status": "WAITING",
             "meta/seed": seed,
             "meta/createdAt": AServerValue.TIMESTAMP,
             "meta/startedAt": Int64(0),
             "meta/gameType": gameType.name,
+            // Older clients read only the subjects; newer ones prefer meta/topics.
             "meta/categories": selectedCategories.map { $0.name }.stableSorted { $0.javaPrecedes($1) },
             "meta/timeLimitSeconds": timeLimitSeconds.coerceIn(10, 600),
             "meta/maxPlayers": 4,
             "players/\(uid)": playerMap(uid: uid, name: playerName)
         ]
+        if !selectedTopicKeys.isEmpty {
+            updates["meta/topics"] = selectedTopicKeys.elements.stableSorted { $0.javaPrecedes($1) }
+        }
+        return updates
     }
 
     func joinRoom(codeRaw: String, playerName: String, callback: @escaping (Result<Int64, Error>) -> Void) {
@@ -250,16 +277,16 @@ final class TripleShotFirebaseRepository {
             room.get().addOnSuccessListener { snapshot in
                 let meta = snapshot.child("meta").getValue(RoomMeta.self)
                 if meta == nil || meta!.hostUid.kotlinIsBlank {
-                    callback(.failure(IllegalArgumentException("Room not found")))
+                    callback(.failure(IllegalArgumentException(OnlineProblem.ROOM_NOT_FOUND)))
                     return
                 }
                 if meta!.status != "WAITING" {
-                    callback(.failure(IllegalStateException("Room already started")))
+                    callback(.failure(IllegalStateException(OnlineProblem.ROOM_STARTED)))
                     return
                 }
                 let playersCount = snapshot.child("players").childrenCount
                 if playersCount >= 4 && !snapshot.child("players").child(uid).exists() {
-                    callback(.failure(IllegalStateException("Room is full")))
+                    callback(.failure(IllegalStateException(OnlineProblem.ROOM_FULL)))
                     return
                 }
                 room.child("players").child(uid).setValue(self.playerMap(uid: uid, name: playerName))
@@ -323,7 +350,7 @@ final class TripleShotFirebaseRepository {
             }
     }
 
-    /// The `updates` map of startRoom (Kotlin 238-263). For HORSE the initial turn state goes in the same write;
+    /// The `updates` map of startRoom (Kotlin 240-265). For HORSE the initial turn state goes in the same write;
     /// `HorseGameEngine.Multiplayer.initialState` requires 2-4 distinct players including the host and crashes the
     /// success listener otherwise, as on Android.
     static func startRoomUpdates(playersSnapshot: ADataSnapshot, meta: RoomMeta) -> [String: Any] {
@@ -464,7 +491,7 @@ final class TripleShotFirebaseRepository {
         root.child("rooms").child(code).child("players").child(uid).updateChildren(map)
     }
 
-    /// `playerMap(uid, state.name).apply { ... }` of updateLiveState (Kotlin 465-476): the full player node with the
+    /// `playerMap(uid, state.name).apply { ... }` of updateLiveState (Kotlin 467-478): the full player node with the
     /// stats of `state`; `state.uid` and `state.name` are not used (the name is always the online nickname).
     func liveStateMap(uid: String, state: LivePlayerState) -> [String: Any] {
         var map = playerMap(uid: uid, name: state.name)
@@ -635,7 +662,7 @@ final class TripleShotFirebaseRepository {
             .addOnFailureListener { error in callback(.failure(error)) }
     }
 
-    /// `event.copy(...)` of publishLiveShot (Kotlin 622-628): id, uid and nickname replaced, a missing release time
+    /// `event.copy(...)` of publishLiveShot (Kotlin 624-630): id, uid and nickname replaced, a missing release time
     /// set to now, at most MAX_REPLAY_SAMPLES samples.
     static func liveShotValue(event: LiveShotEvent, id: String, uid: String, safeName: String) -> LiveShotEvent {
         return event.copy(
@@ -750,7 +777,7 @@ final class TripleShotFirebaseRepository {
         }
     }
 
-    /// The `updates` map of recordKnowledgeAnswer (Kotlin 714-748): 22 paths, 27 when the answer is correct.
+    /// The `updates` map of recordKnowledgeAnswer (Kotlin 716-750): 22 paths, 27 when the answer is correct.
     static func knowledgeAnswerUpdates(
         uid: String,
         categoryKey: String,
@@ -842,8 +869,8 @@ final class TripleShotFirebaseRepository {
         }
     }
 
-    /// The success listener of loadKnowledgeDashboard (Kotlin 768-812): buckets of all time and of the current UTC
-    /// month and ISO week (read now, like Android), and the newest attempts.
+    /// The success listener of loadKnowledgeDashboard (Kotlin 770-824): buckets of all time and of the current UTC
+    /// month and ISO week (read now, like Android), every answer briefly (ProgressAnswer) and the newest attempts.
     func knowledgeDashboard(userSnap: ADataSnapshot, attemptLimit: Int) -> KnowledgeDashboard {
         func parseBuckets(snapshot: ADataSnapshot) -> KLinkedMap<String, KnowledgeBucket> {
             // snapshot.children.associate { ... }.filterKeys { it.isNotBlank() }
@@ -867,6 +894,16 @@ final class TripleShotFirebaseRepository {
         let currentWeek = parseBuckets(
             snapshot: userSnap.child("knowledge").child("weekly").child(utcWeekKey())
         )
+
+        // The whole history is already downloaded with the player; the graphs and sub-subjects count all of it.
+        let answers: [ProgressAnswer] = userSnap.child("knowledgeAttempts").children.map { (snap: ADataSnapshot) -> ProgressAnswer in
+            return ProgressAnswer(
+                answeredAtMs: snap.child("answeredAt").getValue(Int64.self) ?? 0,
+                correct: snap.child("correct").getValue(Bool.self) ?? false,
+                category: snap.child("category").getValue(String.self) ?? "",
+                questionId: snap.child("questionId").getValue(String.self) ?? ""
+            )
+        }
 
         let records: [KnowledgeAttemptRecord] = userSnap.child("knowledgeAttempts").children
             .compactMap { (snap: ADataSnapshot) -> KnowledgeAttemptRecord? in
@@ -892,7 +929,8 @@ final class TripleShotFirebaseRepository {
             allTime: allTime,
             currentMonth: currentMonth,
             currentWeek: currentWeek,
-            attempts: attempts
+            attempts: attempts,
+            answers: answers
         )
     }
 
@@ -1035,6 +1073,35 @@ final class TripleShotFirebaseRepository {
     static let ROOM_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     static let MAX_REPLAY_SAMPLES = 60
     static let LIVE_EVENT_GRACE_MS: Int64 = 750
+
+    /// Kotlin `private val warmUpStarted = java.util.concurrent.atomic.AtomicBoolean(false)`.
+    nonisolated(unsafe) private static var warmUpStarted = false
+    private static let warmUpLock = NSLock()
+
+    /// `warmUpStarted.compareAndSet(false, true)`.
+    private static func claimWarmUp() -> Bool {
+        warmUpLock.lock()
+        defer { warmUpLock.unlock() }
+        if warmUpStarted { return false }
+        warmUpStarted = true
+        return true
+    }
+
+    /**
+     * Loads and starts Firebase Auth and Realtime Database once, on a background thread, when the app opens.
+     * Without it the first repository is created on the main thread at the first answer of a match (to record it
+     * for My progress), and that cold start froze the screen for seconds on slow devices.
+     */
+    static func warmUp() {
+        if !claimWarmUp() { return }
+        // `DATABASE_URL.trimEnd('/')`
+        let url = AFirebaseApp.trimmedURL(DATABASE_URL)
+        // Thread({ runCatching { FirebaseAuth.getInstance(); FirebaseDatabase.getInstance(url).getReference(ROOT_NODE) } },
+        //        "firebase-warm-up").start(): on iOS the main queue, after the launch work (see the header).
+        DispatchQueue.main.async {
+            AFirebaseApp.kitWarmUp(databaseUrl: url, rootNode: TripleShotFirebaseRepository.ROOT_NODE)
+        }
+    }
 }
 
 // MARK: - Exceptions created by the repository

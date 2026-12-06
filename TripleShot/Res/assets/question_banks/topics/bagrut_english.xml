@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="bagrut_english_001" level="1">
+    <prompt lang="he">השלימו: My sister ___ a teacher</prompt>
+    <answer correct="false">are</answer>
+    <answer correct="true">is</answer>
+    <answer correct="false">am</answer>
+    <answer correct="false">be</answer>
+    <explanation lang="he">My sister היא גוף שלישי יחיד (she), ולכן הפועל to be בהווה הוא is.</explanation>
+  </question>
+  <question id="bagrut_english_002" level="1">
+    <prompt lang="he">מה פירוש המילה angry במשפט: The kids were angry</prompt>
+    <answer correct="true">כועסים</answer>
+    <answer correct="false">עייפים</answer>
+    <answer correct="false">רעבים</answer>
+    <answer correct="false">מפוחדים</answer>
+    <explanation lang="he">המילה angry פירושה במצב של כעס: הילדים כעסו מאוד.</explanation>
+  </question>
+  <question id="bagrut_english_003" level="1">
+    <prompt lang="he">מה ההפך של המילה cheap?</prompt>
+    <answer correct="false">cold</answer>
+    <answer correct="true">expensive</answer>
+    <answer correct="false">small</answer>
+    <answer correct="false">easy</answer>
+    <explanation lang="he">המילה cheap פירושה זול, וההפך שלה הוא expensive, כלומר יקר.</explanation>
+  </question>
+  <question id="bagrut_english_004" level="1">
+    <prompt lang="he">השלימו: The meeting is ___ Monday</prompt>
+    <answer correct="false">in</answer>
+    <answer correct="false">at</answer>
+    <answer correct="false">to</answer>
+    <answer correct="true">on</answer>
+    <explanation lang="he">לפני ימים בשבוע משתמשים במילת היחס on, למשל on Monday.</explanation>
+  </question>
+  <question id="bagrut_english_005" level="1">
+    <prompt lang="he">מהי צורת הרבים של המילה child?</prompt>
+    <answer correct="false">childs</answer>
+    <answer correct="false">childrens</answer>
+    <answer correct="false">childes</answer>
+    <answer correct="true">children</answer>
+    <explanation lang="he">צורת הרבים של child חריגה: children, בלי s בסוף.</explanation>
+  </question>
+  <question id="bagrut_english_006" level="1">
+    <prompt lang="he">השלימו: She is ___ honest girl</prompt>
+    <answer correct="false">a</answer>
+    <answer correct="true">an</answer>
+    <answer correct="false">any</answer>
+    <answer correct="false">much</answer>
+    <explanation lang="he">לפני מילה שמתחילה בצליל תנועה משתמשים ב-an, וה-h במילה honest אינה נהגית.</explanation>
+  </question>
+  <question id="bagrut_english_007" level="1">
+    <prompt lang="he">השלימו: I was hungry, ___ I ate a sandwich</prompt>
+    <answer correct="false">but</answer>
+    <answer correct="false">because</answer>
+    <answer correct="false">or</answer>
+    <answer correct="true">so</answer>
+    <explanation lang="he">הרעב הוא הסיבה והאכילה היא התוצאה, ומילת הקישור לתוצאה היא so (לכן).</explanation>
+  </question>
+  <question id="bagrut_english_008" level="1">
+    <prompt lang="he">השלימו: Yesterday we ___ to the beach</prompt>
+    <answer correct="false">go</answer>
+    <answer correct="true">went</answer>
+    <answer correct="false">goes</answer>
+    <answer correct="false">going</answer>
+    <explanation lang="he">Yesterday מצביעה על עבר, וצורת העבר של go היא went.</explanation>
+  </question>
+  <question id="bagrut_english_009" level="1">
+    <prompt lang="he">קראו: "Tom has two dogs and a cat." כמה חיות מחמד יש לטום?</prompt>
+    <answer correct="false">שתיים</answer>
+    <answer correct="false">ארבע</answer>
+    <answer correct="false">אחת</answer>
+    <answer correct="true">שלוש</answer>
+    <explanation lang="he">לטום יש שני כלבים וחתול אחד, כלומר שלוש חיות מחמד.</explanation>
+  </question>
+  <question id="bagrut_english_010" level="1">
+    <prompt lang="he">השלימו: There ___ three apples on the table</prompt>
+    <answer correct="false">is</answer>
+    <answer correct="false">be</answer>
+    <answer correct="false">am</answer>
+    <answer correct="true">are</answer>
+    <explanation lang="he">three apples הם ברבים, ולכן משתמשים ב-There are.</explanation>
+  </question>
+  <question id="bagrut_english_011" level="1">
+    <prompt lang="he">מה פירוש המילה kitchen?</prompt>
+    <answer correct="true">מטבח</answer>
+    <answer correct="false">חדר שינה</answer>
+    <answer correct="false">חדר רחצה</answer>
+    <answer correct="false">כיתה</answer>
+    <explanation lang="he">המילה kitchen פירושה מטבח, החדר שבו מבשלים.</explanation>
+  </question>
+  <question id="bagrut_english_012" level="1">
+    <prompt lang="he">השלימו: This is my brother. ___ name is Dan</prompt>
+    <answer correct="true">His</answer>
+    <answer correct="false">He</answer>
+    <answer correct="false">Him</answer>
+    <answer correct="false">Her</answer>
+    <explanation lang="he">שייכות לזכר מציינים ב-His (שלו). He הוא נושא, ו-Him הוא מושא.</explanation>
+  </question>
+  <question id="bagrut_english_013" level="1">
+    <prompt lang="he">השלימו: Birds ___ fly</prompt>
+    <answer correct="true">can</answer>
+    <answer correct="false">cans</answer>
+    <answer correct="false">can to</answer>
+    <answer correct="false">are can</answer>
+    <explanation lang="he">אחרי can בא הפועל בצורת הבסיס, בלי to ובלי s.</explanation>
+  </question>
+  <question id="bagrut_english_014" level="1">
+    <prompt lang="he">השלימו: He ___ football every Friday</prompt>
+    <answer correct="false">play</answer>
+    <answer correct="false">playing</answer>
+    <answer correct="false">to play</answer>
+    <answer correct="true">plays</answer>
+    <explanation lang="he">בהווה פשוט מוסיפים s לפועל אחרי he, she או it.</explanation>
+  </question>
+  <question id="bagrut_english_015" level="1">
+    <prompt lang="he">השלימו: ___ is your birthday? It's in May</prompt>
+    <answer correct="false">Who</answer>
+    <answer correct="true">When</answer>
+    <answer correct="false">Where</answer>
+    <answer correct="false">Why</answer>
+    <explanation lang="he">When שואלת מתי, והתשובה in May מציינת זמן.</explanation>
+  </question>
+  <question id="bagrut_english_016" level="1">
+    <prompt lang="he">מה ההפך של המילה early?</prompt>
+    <answer correct="false">fast</answer>
+    <answer correct="true">late</answer>
+    <answer correct="false">slow</answer>
+    <answer correct="false">soon</answer>
+    <explanation lang="he">המילה early פירושה מוקדם, וההפך שלה הוא late, מאוחר.</explanation>
+  </question>
+  <question id="bagrut_english_017" level="1">
+    <prompt lang="he">השלימו: The keys are ___ my pocket</prompt>
+    <answer correct="false">on</answer>
+    <answer correct="false">at</answer>
+    <answer correct="true">in</answer>
+    <answer correct="false">to</answer>
+    <explanation lang="he">למשהו שנמצא בתוך דבר סגור, כמו כיס, משתמשים ב-in.</explanation>
+  </question>
+  <question id="bagrut_english_018" level="1">
+    <prompt lang="he">מה פירוש הפועל buy?</prompt>
+    <answer correct="false">למכור</answer>
+    <answer correct="false">לשלם</answer>
+    <answer correct="false">לבנות</answer>
+    <answer correct="true">לקנות</answer>
+    <explanation lang="he">הפועל buy פירושו לקנות. למכור באנגלית הוא sell.</explanation>
+  </question>
+  <question id="bagrut_english_019" level="1">
+    <prompt lang="he">השלימו: An elephant is ___ than a dog</prompt>
+    <answer correct="false">big</answer>
+    <answer correct="false">bigest</answer>
+    <answer correct="false">more big</answer>
+    <answer correct="true">bigger</answer>
+    <explanation lang="he">בשמות תואר קצרים מוסיפים er להשוואה, וב-big מכפילים את ה-g: bigger.</explanation>
+  </question>
+  <question id="bagrut_english_020" level="1">
+    <prompt lang="he">קראו: "Maya is ten. Her brother is two years older." בן כמה האח?</prompt>
+    <answer correct="true">12</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">מאיה בת 10, ואחיה גדול ממנה בשנתיים, ולכן הוא בן 12.</explanation>
+  </question>
+  <question id="bagrut_english_021" level="1">
+    <prompt lang="he">איזו מילה כתובה נכון?</prompt>
+    <answer correct="false">freind</answer>
+    <answer correct="false">frend</answer>
+    <answer correct="true">friend</answer>
+    <answer correct="false">frient</answer>
+    <explanation lang="he">הכתיב הנכון הוא friend, עם ie אחרי ה-r.</explanation>
+  </question>
+  <question id="bagrut_english_022" level="1">
+    <prompt lang="he">השלימו: Please ___ talk in the library</prompt>
+    <answer correct="false">no</answer>
+    <answer correct="false">not</answer>
+    <answer correct="true">don't</answer>
+    <answer correct="false">doesn't</answer>
+    <explanation lang="he">ציווי שלילי נבנה עם don't ופועל בצורת הבסיס: don't talk.</explanation>
+  </question>
+  <question id="bagrut_english_023" level="1">
+    <prompt lang="he">איזו מילה היא יום בשבוע?</prompt>
+    <answer correct="false">March</answer>
+    <answer correct="true">Thursday</answer>
+    <answer correct="false">Winter</answer>
+    <answer correct="false">Morning</answer>
+    <explanation lang="he">Thursday הוא יום חמישי. March הוא חודש, winter עונה ו-morning חלק מהיום.</explanation>
+  </question>
+  <question id="bagrut_english_024" level="1">
+    <prompt lang="he">השלימו: Listen! The baby ___</prompt>
+    <answer correct="true">is crying</answer>
+    <answer correct="false">cries</answer>
+    <answer correct="false">cry</answer>
+    <answer correct="false">crying</answer>
+    <explanation lang="he">Listen! מראה שהפעולה קורית עכשיו, ולכן משתמשים בהווה מתמשך: is crying.</explanation>
+  </question>
+  <question id="bagrut_english_025" level="1">
+    <prompt lang="he">מה פירוש המילה quiet במשפט: The room is quiet</prompt>
+    <answer correct="true">שקט</answer>
+    <answer correct="false">רועש</answer>
+    <answer correct="false">סגור</answer>
+    <answer correct="false">ריק</answer>
+    <explanation lang="he">המילה quiet פירושה שקט, בלי רעש.</explanation>
+  </question>
+  <question id="bagrut_english_026" level="1">
+    <prompt lang="he">השלימו: Can you help ___? I'm lost</prompt>
+    <answer correct="false">I</answer>
+    <answer correct="false">my</answer>
+    <answer correct="true">me</answer>
+    <answer correct="false">mine</answer>
+    <explanation lang="he">אחרי פועל כמו help בא כינוי מושא: me.</explanation>
+  </question>
+  <question id="bagrut_english_027" level="1">
+    <prompt lang="he">השלימו: Is there ___ milk in the fridge?</prompt>
+    <answer correct="false">many</answer>
+    <answer correct="true">any</answer>
+    <answer correct="false">a</answer>
+    <answer correct="false">an</answer>
+    <explanation lang="he">בשאלות משתמשים ב-any. milk אינו שם עצם ספיר, ולכן לא many ולא a.</explanation>
+  </question>
+  <question id="bagrut_english_028" level="1">
+    <prompt lang="he">השלימו: How ___ brothers do you have?</prompt>
+    <answer correct="false">much</answer>
+    <answer correct="true">many</answer>
+    <answer correct="false">more</answer>
+    <answer correct="false">often</answer>
+    <explanation lang="he">brothers הם שם עצם ספיר, ולכן How many. השאלה How much מתאימה לשמות שאינם ספירים.</explanation>
+  </question>
+  <question id="bagrut_english_029" level="1">
+    <prompt lang="he">איזו מילה נרדפת למילה big?</prompt>
+    <answer correct="false">thin</answer>
+    <answer correct="true">large</answer>
+    <answer correct="false">short</answer>
+    <answer correct="false">little</answer>
+    <explanation lang="he">big ו-large פירושן גדול. thin פירושה רזה, ו-little פירושה קטן.</explanation>
+  </question>
+  <question id="bagrut_english_030" level="1">
+    <prompt lang="he">השלימו: We ___ watch TV last night</prompt>
+    <answer correct="true">didn't</answer>
+    <answer correct="false">don't</answer>
+    <answer correct="false">doesn't</answer>
+    <answer correct="false">weren't</answer>
+    <explanation lang="he">last night מציין עבר, והשלילה בעבר פשוט היא didn't ופועל בצורת הבסיס.</explanation>
+  </question>
+  <question id="bagrut_english_031" level="1">
+    <prompt lang="he">השלימו: The bike belongs to Dan. It is ___ bike</prompt>
+    <answer correct="false">Dans</answer>
+    <answer correct="false">Dans'</answer>
+    <answer correct="true">Dan's</answer>
+    <answer correct="false">Dan is</answer>
+    <explanation lang="he">שייכות מסמנים ב-'s: Dan's bike הם האופניים של דן.</explanation>
+  </question>
+  <question id="bagrut_english_032" level="1">
+    <prompt lang="he">השלימו: The class starts ___ 8 o'clock</prompt>
+    <answer correct="false">in</answer>
+    <answer correct="false">on</answer>
+    <answer correct="false">to</answer>
+    <answer correct="true">at</answer>
+    <explanation lang="he">לפני שעה מדויקת משתמשים ב-at, למשל at 8 o'clock.</explanation>
+  </question>
+  <question id="bagrut_english_033" level="1">
+    <prompt lang="he">מה פירוש הפועל borrow?</prompt>
+    <answer correct="false">להחזיר</answer>
+    <answer correct="true">לקחת בהשאלה</answer>
+    <answer correct="false">לגנוב</answer>
+    <answer correct="false">למכור</answer>
+    <explanation lang="he">borrow פירושו לקחת משהו לזמן מה ולהחזיר אותו אחר כך.</explanation>
+  </question>
+  <question id="bagrut_english_034" level="1">
+    <prompt lang="he">איזו מילה אינה פרי?</prompt>
+    <answer correct="true">carrot</answer>
+    <answer correct="false">apple</answer>
+    <answer correct="false">banana</answer>
+    <answer correct="false">orange</answer>
+    <explanation lang="he">carrot (גזר) הוא ירק. שאר המילים הן פירות.</explanation>
+  </question>
+  <question id="bagrut_english_035" level="1">
+    <prompt lang="he">קראו: "Ben never drinks coffee." באיזו תדירות בן שותה קפה?</prompt>
+    <answer correct="false">כל יום</answer>
+    <answer correct="true">אף פעם</answer>
+    <answer correct="false">לפעמים</answer>
+    <answer correct="false">פעם בשבוע</answer>
+    <explanation lang="he">never פירושה אף פעם: בן לא שותה קפה בכלל.</explanation>
+  </question>
+  <question id="bagrut_english_036" level="1">
+    <prompt lang="he">השלימו: ___ shoes are new</prompt>
+    <answer correct="false">This</answer>
+    <answer correct="false">That</answer>
+    <answer correct="false">It</answer>
+    <answer correct="true">These</answer>
+    <explanation lang="he">shoes ברבים, ולכן These. המילים This ו-That מתאימות ליחיד.</explanation>
+  </question>
+  <question id="bagrut_english_037" level="1">
+    <prompt lang="he">השלימו: She likes ___ books</prompt>
+    <answer correct="false">read</answer>
+    <answer correct="true">reading</answer>
+    <answer correct="false">reads</answer>
+    <answer correct="false">to reading</answer>
+    <explanation lang="he">אחרי like בא פועל עם ing (או to ופועל): likes reading.</explanation>
+  </question>
+  <question id="bagrut_english_038" level="1">
+    <prompt lang="he">מה פירוש המילה often?</prompt>
+    <answer correct="false">אף פעם</answer>
+    <answer correct="false">לעיתים רחוקות</answer>
+    <answer correct="false">פעם אחת</answer>
+    <answer correct="true">לעיתים קרובות</answer>
+    <explanation lang="he">often פירושה לעיתים קרובות, הרבה פעמים.</explanation>
+  </question>
+  <question id="bagrut_english_039" level="1">
+    <prompt lang="he">השלימו: My parents ___ a big car</prompt>
+    <answer correct="false">has</answer>
+    <answer correct="false">is</answer>
+    <answer correct="true">have</answer>
+    <answer correct="false">having</answer>
+    <explanation lang="he">My parents ברבים (they), ולכן have ולא has.</explanation>
+  </question>
+  <question id="bagrut_english_040" level="1">
+    <prompt lang="he">קראו: "The shop opens at 9 and closes at 5." מתי החנות נסגרת?</prompt>
+    <answer correct="true">בחמש</answer>
+    <answer correct="false">בתשע</answer>
+    <answer correct="false">בשתים עשרה</answer>
+    <answer correct="false">בשבע</answer>
+    <explanation lang="he">לפי המשפט, החנות נפתחת בתשע ונסגרת בחמש.</explanation>
+  </question>
+  <question id="bagrut_english_041" level="2">
+    <prompt lang="he">השלימו: Everest is the ___ mountain in the world</prompt>
+    <answer correct="false">high</answer>
+    <answer correct="false">higher</answer>
+    <answer correct="true">highest</answer>
+    <answer correct="false">most high</answer>
+    <explanation lang="he">אחרי the בא הסופרלטיב, ובשמות תואר קצרים מוסיפים est: highest.</explanation>
+  </question>
+  <question id="bagrut_english_042" level="2">
+    <prompt lang="he">השלימו: I ___ TV when the phone rang</prompt>
+    <answer correct="false">watch</answer>
+    <answer correct="false">am watching</answer>
+    <answer correct="false">have watched</answer>
+    <answer correct="true">was watching</answer>
+    <explanation lang="he">פעולה מתמשכת בעבר שנקטעה בפעולה קצרה מנוסחת בעבר מתמשך: was watching.</explanation>
+  </question>
+  <question id="bagrut_english_043" level="2">
+    <prompt lang="he">השלימו: I can't find my glasses. Can you help me ___ them?</prompt>
+    <answer correct="true">look for</answer>
+    <answer correct="false">look after</answer>
+    <answer correct="false">look up</answer>
+    <answer correct="false">look like</answer>
+    <explanation lang="he">look for פירושו לחפש. look after פירושו לשמור על, ו-look up פירושו לחפש מידע.</explanation>
+  </question>
+  <question id="bagrut_english_044" level="2">
+    <prompt lang="he">השלימו: You have a fever. You ___ see a doctor</prompt>
+    <answer correct="false">shouldn't</answer>
+    <answer correct="false">mustn't</answer>
+    <answer correct="true">should</answer>
+    <answer correct="false">can't</answer>
+    <explanation lang="he">should משמשת לעצה: כדאי ללכת לרופא.</explanation>
+  </question>
+  <question id="bagrut_english_045" level="2">
+    <prompt lang="he">השלימו: Look at those clouds! It ___ rain</prompt>
+    <answer correct="true">is going to</answer>
+    <answer correct="false">will to</answer>
+    <answer correct="false">going</answer>
+    <answer correct="false">goes to</answer>
+    <explanation lang="he">תחזית על סמך מה שרואים עכשיו (העננים) מנוסחת עם going to.</explanation>
+  </question>
+  <question id="bagrut_english_046" level="2">
+    <prompt lang="he">השלימו: She speaks English very ___</prompt>
+    <answer correct="false">good</answer>
+    <answer correct="true">well</answer>
+    <answer correct="false">goodly</answer>
+    <answer correct="false">best</answer>
+    <explanation lang="he">speaks הוא פועל, ולכן צריך תואר פועל: well. המילה good היא שם תואר.</explanation>
+  </question>
+  <question id="bagrut_english_047" level="2">
+    <prompt lang="he">מה פירוש המילה narrow במשפט: The road was narrow, so two cars could not pass</prompt>
+    <answer correct="false">ארוך</answer>
+    <answer correct="true">צר</answer>
+    <answer correct="false">חשוך</answer>
+    <answer correct="false">מסוכן</answer>
+    <explanation lang="he">narrow פירושה צר: הכביש לא היה רחב מספיק לשתי מכוניות.</explanation>
+  </question>
+  <question id="bagrut_english_048" level="2">
+    <prompt lang="he">השלימו: ___ it was cold, we went swimming</prompt>
+    <answer correct="false">Because</answer>
+    <answer correct="false">So</answer>
+    <answer correct="true">Although</answer>
+    <answer correct="false">But</answer>
+    <explanation lang="he">Although (למרות ש) מחברת בין שני רעיונות מנוגדים: היה קר, ובכל זאת שחינו.</explanation>
+  </question>
+  <question id="bagrut_english_049" level="2">
+    <prompt lang="he">השלימו: Have you ever ___ sushi?</prompt>
+    <answer correct="false">eat</answer>
+    <answer correct="false">ate</answer>
+    <answer correct="false">eating</answer>
+    <answer correct="true">eaten</answer>
+    <explanation lang="he">Have you ever דורש present perfect, כלומר צורת V3 של הפועל: eaten.</explanation>
+  </question>
+  <question id="bagrut_english_050" level="2">
+    <prompt lang="he">השלימו: There isn't ___ sugar left</prompt>
+    <answer correct="false">many</answer>
+    <answer correct="false">a few</answer>
+    <answer correct="false">a</answer>
+    <answer correct="true">much</answer>
+    <explanation lang="he">sugar אינו שם עצם ספיר, ובשלילה משתמשים איתו ב-much.</explanation>
+  </question>
+  <question id="bagrut_english_051" level="2">
+    <prompt lang="he">השלימו: I have lived here ___ 2015</prompt>
+    <answer correct="true">since</answer>
+    <answer correct="false">for</answer>
+    <answer correct="false">from</answer>
+    <answer correct="false">in</answer>
+    <explanation lang="he">עם present perfect, since מציינת נקודת התחלה בזמן, ו-for מציינת משך זמן.</explanation>
+  </question>
+  <question id="bagrut_english_052" level="2">
+    <prompt lang="he">השלימו: If it rains tomorrow, we ___ at home</prompt>
+    <answer correct="false">stayed</answer>
+    <answer correct="false">would stay</answer>
+    <answer correct="false">staying</answer>
+    <answer correct="true">will stay</answer>
+    <explanation lang="he">בתנאי מסוג ראשון: if והווה פשוט, ובתוצאה will ופועל בסיס.</explanation>
+  </question>
+  <question id="bagrut_english_053" level="2">
+    <prompt lang="he">מה פירוש המילה afraid במשפט: Many children are afraid of the dark</prompt>
+    <answer correct="false">אוהבים</answer>
+    <answer correct="false">גאים</answer>
+    <answer correct="false">עייפים</answer>
+    <answer correct="true">מפחדים</answer>
+    <explanation lang="he">afraid of פירושו מפחדים מ-: ילדים רבים מפחדים מהחושך.</explanation>
+  </question>
+  <question id="bagrut_english_054" level="2">
+    <prompt lang="he">השלימו: Please ___ the lights when you leave the room</prompt>
+    <answer correct="true">turn off</answer>
+    <answer correct="false">look after</answer>
+    <answer correct="false">take off</answer>
+    <answer correct="false">give up</answer>
+    <explanation lang="he">turn off פירושו לכבות. take off פירושו להוריד (בגד) או להמריא, ו-give up לוותר.</explanation>
+  </question>
+  <question id="bagrut_english_055" level="2">
+    <prompt lang="he">השלימו: This bridge ___ in 1932</prompt>
+    <answer correct="false">built</answer>
+    <answer correct="false">is built</answer>
+    <answer correct="false">was build</answer>
+    <answer correct="true">was built</answer>
+    <explanation lang="he">הגשר לא בנה, הוא נבנה: סביל בעבר, was ו-V3 (built).</explanation>
+  </question>
+  <question id="bagrut_english_056" level="2">
+    <prompt lang="he">השלימו: My bag is as heavy ___ yours</prompt>
+    <answer correct="false">than</answer>
+    <answer correct="false">like</answer>
+    <answer correct="true">as</answer>
+    <answer correct="false">so</answer>
+    <explanation lang="he">השוואה של שוויון נבנית כך: as + שם תואר + as.</explanation>
+  </question>
+  <question id="bagrut_english_057" level="2">
+    <prompt lang="he">השלימו: I stayed home ___ I was sick</prompt>
+    <answer correct="false">so</answer>
+    <answer correct="true">because</answer>
+    <answer correct="false">but</answer>
+    <answer correct="false">although</answer>
+    <explanation lang="he">המחלה היא הסיבה להישארות בבית, וסיבה מציגים עם because.</explanation>
+  </question>
+  <question id="bagrut_english_058" level="2">
+    <prompt lang="he">איזו מילה נרדפת למילה begin?</prompt>
+    <answer correct="false">finish</answer>
+    <answer correct="false">stop</answer>
+    <answer correct="false">wait</answer>
+    <answer correct="true">start</answer>
+    <explanation lang="he">begin ו-start פירושן להתחיל. finish ו-stop הן הפכים שלהן.</explanation>
+  </question>
+  <question id="bagrut_english_059" level="2">
+    <prompt lang="he">מה ההפך של המילה remember?</prompt>
+    <answer correct="false">return</answer>
+    <answer correct="false">repeat</answer>
+    <answer correct="false">recall</answer>
+    <answer correct="true">forget</answer>
+    <explanation lang="he">remember פירושו לזכור, וההפך הוא forget, לשכוח. recall היא מילה נרדפת.</explanation>
+  </question>
+  <question id="bagrut_english_060" level="2">
+    <prompt lang="he">השלימו: You ___ smoke here. It's against the law</prompt>
+    <answer correct="false">must</answer>
+    <answer correct="false">needn't</answer>
+    <answer correct="false">have to</answer>
+    <answer correct="true">mustn't</answer>
+    <explanation lang="he">mustn't מביע איסור: אסור לעשן כאן כי זה נגד החוק.</explanation>
+  </question>
+  <question id="bagrut_english_061" level="2">
+    <prompt lang="he">השלימו: She is a very ___ singer</prompt>
+    <answer correct="true">talented</answer>
+    <answer correct="false">talent</answer>
+    <answer correct="false">talents</answer>
+    <answer correct="false">talently</answer>
+    <explanation lang="he">לפני שם העצם singer צריך שם תואר: talented, מוכשרת.</explanation>
+  </question>
+  <question id="bagrut_english_062" level="2">
+    <prompt lang="he">קראו: "Dana missed the bus, so she was late for school." למה דנה איחרה?</prompt>
+    <answer correct="true">היא פספסה את האוטובוס</answer>
+    <answer correct="false">היא הייתה חולה</answer>
+    <answer correct="false">היא קמה מאוחר</answer>
+    <answer correct="false">האוטובוס איחר</answer>
+    <explanation lang="he">המילה so מראה שהאיחור היה תוצאה של הפספוס של האוטובוס.</explanation>
+  </question>
+  <question id="bagrut_english_063" level="2">
+    <prompt lang="he">השלימו: The boy ___ lives next door is my friend</prompt>
+    <answer correct="false">which</answer>
+    <answer correct="false">where</answer>
+    <answer correct="true">who</answer>
+    <answer correct="false">whose</answer>
+    <explanation lang="he">who פותחת פסוקית זיקה על אדם. which מתאימה לדברים, ו-where למקומות.</explanation>
+  </question>
+  <question id="bagrut_english_064" level="2">
+    <prompt lang="he">השלימו: When I was young, I ___ play in the park every day</prompt>
+    <answer correct="false">use to</answer>
+    <answer correct="false">am used to</answer>
+    <answer correct="false">using to</answer>
+    <answer correct="true">used to</answer>
+    <explanation lang="he">used to ופועל בסיס מתאר הרגל בעבר שכבר אינו קיים.</explanation>
+  </question>
+  <question id="bagrut_english_065" level="2">
+    <prompt lang="he">השלימו: The movie was very ___; I fell asleep</prompt>
+    <answer correct="false">bored</answer>
+    <answer correct="false">bore</answer>
+    <answer correct="true">boring</answer>
+    <answer correct="false">boredom</answer>
+    <explanation lang="he">boring מתאר את מה שגורם לשעמום (הסרט). bored מתאר את מי שמשתעמם.</explanation>
+  </question>
+  <question id="bagrut_english_066" level="2">
+    <prompt lang="he">השלימו: I'm interested ___ history</prompt>
+    <answer correct="true">in</answer>
+    <answer correct="false">at</answer>
+    <answer correct="false">on</answer>
+    <answer correct="false">about</answer>
+    <explanation lang="he">אחרי interested באה תמיד מילת היחס in.</explanation>
+  </question>
+  <question id="bagrut_english_067" level="2">
+    <prompt lang="he">מה פירוש המילה healthy במשפט: Fruit and vegetables are healthy</prompt>
+    <answer correct="true">טובים לגוף</answer>
+    <answer correct="false">יקרים מאוד</answer>
+    <answer correct="false">קלים לבישול</answer>
+    <answer correct="false">קשים להשגה</answer>
+    <explanation lang="he">healthy פירושה בריא: פירות וירקות טובים לגוף.</explanation>
+  </question>
+  <question id="bagrut_english_068" level="2">
+    <prompt lang="he">השלימו: The box is too heavy. I'm not strong ___ to lift it</prompt>
+    <answer correct="false">too</answer>
+    <answer correct="false">very</answer>
+    <answer correct="false">so</answer>
+    <answer correct="true">enough</answer>
+    <explanation lang="he">enough בא אחרי שם התואר: strong enough, חזק מספיק.</explanation>
+  </question>
+  <question id="bagrut_english_069" level="2">
+    <prompt lang="he">השלימו: Water ___ at 100 degrees Celsius</prompt>
+    <answer correct="false">is boiling</answer>
+    <answer correct="false">boil</answer>
+    <answer correct="true">boils</answer>
+    <answer correct="false">boiled</answer>
+    <explanation lang="he">עובדה כללית שתמיד נכונה מנוסחת בהווה פשוט: Water boils.</explanation>
+  </question>
+  <question id="bagrut_english_070" level="2">
+    <prompt lang="he">קראו: "Take an umbrella. It's cloudy outside." מה עלול לקרות?</prompt>
+    <answer correct="true">ייתכן שירד גשם</answer>
+    <answer correct="false">יהיה חם מאוד</answer>
+    <answer correct="false">יהיה יום שמשי</answer>
+    <answer correct="false">הים יהיה רגוע</answer>
+    <explanation lang="he">המטרייה והעננים רומזים שעלול לרדת גשם.</explanation>
+  </question>
+  <question id="bagrut_english_071" level="2">
+    <prompt lang="he">מהי צורת הרבים של המילה mouse?</prompt>
+    <answer correct="false">mouses</answer>
+    <answer correct="false">mices</answer>
+    <answer correct="true">mice</answer>
+    <answer correct="false">mouse's</answer>
+    <explanation lang="he">צורת הרבים של mouse חריגה: mice, עכברים.</explanation>
+  </question>
+  <question id="bagrut_english_072" level="2">
+    <prompt lang="he">השלימו: She ___ me a letter last week</prompt>
+    <answer correct="false">writed</answer>
+    <answer correct="false">has written</answer>
+    <answer correct="false">writes</answer>
+    <answer correct="true">wrote</answer>
+    <explanation lang="he">last week הוא זמן מוגדר בעבר, ולכן עבר פשוט. צורת העבר של write היא wrote.</explanation>
+  </question>
+  <question id="bagrut_english_073" level="2">
+    <prompt lang="he">מה פירוש המילה village?</prompt>
+    <answer correct="false">עיר גדולה</answer>
+    <answer correct="false">חיית משק</answer>
+    <answer correct="true">כפר, יישוב קטן</answer>
+    <answer correct="false">כביש רחב</answer>
+    <explanation lang="he">village פירושה כפר, יישוב קטן, בדרך כלל באזור כפרי.</explanation>
+  </question>
+  <question id="bagrut_english_074" level="2">
+    <prompt lang="he">השלימו: When I was five, I ___ swim</prompt>
+    <answer correct="false">can</answer>
+    <answer correct="false">am able</answer>
+    <answer correct="false">could to</answer>
+    <answer correct="true">could</answer>
+    <explanation lang="he">could היא צורת העבר של can, ואחריה בא פועל בסיס בלי to.</explanation>
+  </question>
+  <question id="bagrut_english_075" level="2">
+    <prompt lang="he">השלימו: Thank you for ___ me</prompt>
+    <answer correct="false">help</answer>
+    <answer correct="true">helping</answer>
+    <answer correct="false">to help</answer>
+    <answer correct="false">helped</answer>
+    <explanation lang="he">אחרי מילת יחס כמו for בא פועל עם ing: helping.</explanation>
+  </question>
+  <question id="bagrut_english_076" level="2">
+    <prompt lang="he">השלימו: How long ___ you been waiting?</prompt>
+    <answer correct="true">have</answer>
+    <answer correct="false">has</answer>
+    <answer correct="false">are</answer>
+    <answer correct="false">did</answer>
+    <explanation lang="he">been waiting הוא present perfect continuous, ועם you משתמשים ב-have.</explanation>
+  </question>
+  <question id="bagrut_english_077" level="2">
+    <prompt lang="he">מה פירוש המילה careful במשפט: Please be careful; the floor is wet</prompt>
+    <answer correct="false">ממהרים</answer>
+    <answer correct="false">שקטים מאוד</answer>
+    <answer correct="true">זהירים, שמים לב</answer>
+    <answer correct="false">שמחים מאוד</answer>
+    <explanation lang="he">careful פירושה זהיר: הרצפה רטובה, ולכן צריך לשים לב.</explanation>
+  </question>
+  <question id="bagrut_english_078" level="2">
+    <prompt lang="he">איזו שאלה כתובה נכון?</prompt>
+    <answer correct="true">Where do you live?</answer>
+    <answer correct="false">Where you live?</answer>
+    <answer correct="false">Where does you live?</answer>
+    <answer correct="false">Where you do live?</answer>
+    <explanation lang="he">בשאלה בהווה פשוט: מילת שאלה, do או does, נושא ופועל. עם you משתמשים ב-do.</explanation>
+  </question>
+  <question id="bagrut_english_079" level="2">
+    <prompt lang="he">קראו: "The museum is free on Tuesdays, but you must book online." מה נכון?</prompt>
+    <answer correct="false">אפשר להיכנס בלי להזמין מראש</answer>
+    <answer correct="true">בימי שלישי הכניסה בחינם</answer>
+    <answer correct="false">המוזיאון סגור בימי שלישי</answer>
+    <answer correct="false">הכניסה חינם בכל יום</answer>
+    <explanation lang="he">free on Tuesdays פירושו שבימי שלישי לא משלמים, אבל צריך להזמין באינטרנט.</explanation>
+  </question>
+  <question id="bagrut_english_080" level="2">
+    <prompt lang="he">השלימו: We walked ___ the bridge to the other side</prompt>
+    <answer correct="false">at</answer>
+    <answer correct="false">of</answer>
+    <answer correct="false">into</answer>
+    <answer correct="true">across</answer>
+    <explanation lang="he">across פירושה מצד אחד לצד השני, כמו לחצות גשר.</explanation>
+  </question>
+  <question id="bagrut_english_081" level="3">
+    <prompt lang="he">השלימו: If I ___ rich, I would travel the world</prompt>
+    <answer correct="false">am</answer>
+    <answer correct="false">will be</answer>
+    <answer correct="false">have been</answer>
+    <answer correct="true">were</answer>
+    <explanation lang="he">תנאי מסוג שני (דמיוני): if ועבר פשוט, ובתוצאה would. עם to be מקובל were.</explanation>
+  </question>
+  <question id="bagrut_english_082" level="3">
+    <prompt lang="he">השלימו: The plan was good. ___, it failed</prompt>
+    <answer correct="true">However</answer>
+    <answer correct="false">Therefore</answer>
+    <answer correct="false">Because</answer>
+    <answer correct="false">Unless</answer>
+    <explanation lang="he">However (עם זאת) מציגה ניגוד: התוכנית הייתה טובה, ובכל זאת נכשלה.</explanation>
+  </question>
+  <question id="bagrut_english_083" level="3">
+    <prompt lang="he">השלימו: We ran ___ of milk, so I went to the store</prompt>
+    <answer correct="false">away</answer>
+    <answer correct="false">off</answer>
+    <answer correct="false">over</answer>
+    <answer correct="true">out</answer>
+    <explanation lang="he">run out of פירושו שנגמר למישהו משהו: נגמר לנו החלב.</explanation>
+  </question>
+  <question id="bagrut_english_084" level="3">
+    <prompt lang="he">השלימו: The ___ of the new road took two years</prompt>
+    <answer correct="false">construct</answer>
+    <answer correct="false">constructive</answer>
+    <answer correct="true">construction</answer>
+    <answer correct="false">constructed</answer>
+    <explanation lang="he">אחרי The ולפני of צריך שם עצם: construction, בנייה.</explanation>
+  </question>
+  <question id="bagrut_english_085" level="3">
+    <prompt lang="he">השלימו: That's the woman ___ car was stolen</prompt>
+    <answer correct="true">whose</answer>
+    <answer correct="false">who</answer>
+    <answer correct="false">which</answer>
+    <answer correct="false">whom</answer>
+    <explanation lang="he">whose מציינת שייכות בפסוקית זיקה: המכונית שלה נגנבה.</explanation>
+  </question>
+  <question id="bagrut_english_086" level="3">
+    <prompt lang="he">השלימו: The letters ___ yet</prompt>
+    <answer correct="false">haven't sent</answer>
+    <answer correct="false">didn't send</answer>
+    <answer correct="false">weren't sending</answer>
+    <answer correct="true">haven't been sent</answer>
+    <explanation lang="he">המכתבים לא שולחים, הם נשלחים: סביל ב-present perfect, have been ו-V3.</explanation>
+  </question>
+  <question id="bagrut_english_087" level="3">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה למילה allow?</prompt>
+    <answer correct="true">permit</answer>
+    <answer correct="false">prevent</answer>
+    <answer correct="false">refuse</answer>
+    <answer correct="false">demand</answer>
+    <explanation lang="he">allow ו-permit פירושן להרשות. prevent פירושה למנוע, ו-refuse לסרב.</explanation>
+  </question>
+  <question id="bagrut_english_088" level="3">
+    <prompt lang="he">השלימו: She said, "I saw the film." She said she ___ the film</prompt>
+    <answer correct="false">has saw</answer>
+    <answer correct="false">have seen</answer>
+    <answer correct="true">had seen</answer>
+    <answer correct="false">seeing</answer>
+    <explanation lang="he">בדיבור עקיף העבר הפשוט saw הופך בדרך כלל ל-past perfect: had seen.</explanation>
+  </question>
+  <question id="bagrut_english_089" level="3">
+    <prompt lang="he">מה ההפך של המילה increase?</prompt>
+    <answer correct="false">improve</answer>
+    <answer correct="false">include</answer>
+    <answer correct="false">expand</answer>
+    <answer correct="true">decrease</answer>
+    <explanation lang="he">increase פירושה לגדול או להגדיל, וההפך הוא decrease, לקטון או להקטין.</explanation>
+  </question>
+  <question id="bagrut_english_090" level="3">
+    <prompt lang="he">השלימו: You will fail ___ you study</prompt>
+    <answer correct="true">unless</answer>
+    <answer correct="false">if</answer>
+    <answer correct="false">because</answer>
+    <answer correct="false">so</answer>
+    <explanation lang="he">unless פירושה אלא אם כן: תיכשלו, אלא אם תלמדו.</explanation>
+  </question>
+  <question id="bagrut_english_091" level="3">
+    <prompt lang="he">מה פירוש המילה avoid במשפט: Try to avoid sugary drinks</prompt>
+    <answer correct="false">לשתות הרבה</answer>
+    <answer correct="false">לקנות</answer>
+    <answer correct="false">להכין בבית</answer>
+    <answer correct="true">להימנע</answer>
+    <explanation lang="he">avoid פירושו להימנע: לנסות לא לשתות משקאות ממותקים.</explanation>
+  </question>
+  <question id="bagrut_english_092" level="3">
+    <prompt lang="he">מה פירוש המשפט: The test was a piece of cake</prompt>
+    <answer correct="false">המבחן היה ארוך</answer>
+    <answer correct="true">המבחן היה קל מאוד</answer>
+    <answer correct="false">המבחן עסק באוכל</answer>
+    <answer correct="false">המבחן היה לא הוגן</answer>
+    <explanation lang="he">a piece of cake הוא ניב שפירושו משהו קל מאוד.</explanation>
+  </question>
+  <question id="bagrut_english_093" level="3">
+    <prompt lang="he">השלימו: When we arrived, the film ___ already started</prompt>
+    <answer correct="true">had</answer>
+    <answer correct="false">has</answer>
+    <answer correct="false">was</answer>
+    <answer correct="false">is</answer>
+    <explanation lang="he">הסרט התחיל לפני שהגענו: פעולה שקדמה לפעולה אחרת בעבר היא past perfect, had ו-V3.</explanation>
+  </question>
+  <question id="bagrut_english_094" level="3">
+    <prompt lang="he">השלימו: This medicine must ___ after meals</prompt>
+    <answer correct="true">be taken</answer>
+    <answer correct="false">take</answer>
+    <answer correct="false">taking</answer>
+    <answer correct="false">been taken</answer>
+    <explanation lang="he">את התרופה לוקחים, ולכן סביל אחרי must: be ו-V3, be taken.</explanation>
+  </question>
+  <question id="bagrut_english_095" level="3">
+    <prompt lang="he">השלימו: Some people love cats, ___ others prefer dogs</prompt>
+    <answer correct="false">because</answer>
+    <answer correct="false">unless</answer>
+    <answer correct="false">so that</answer>
+    <answer correct="true">while</answer>
+    <explanation lang="he">while משמשת כאן להשוואה מנוגדת בין שתי קבוצות, כמו whereas.</explanation>
+  </question>
+  <question id="bagrut_english_096" level="3">
+    <prompt lang="he">קראו: "Although the hotel was expensive, the rooms were small and dirty." המלון היה:</prompt>
+    <answer correct="false">מצוין</answer>
+    <answer correct="false">זול</answer>
+    <answer correct="false">מרווח</answer>
+    <answer correct="true">מאכזב</answer>
+    <explanation lang="he">המלון היה יקר, ובכל זאת החדרים קטנים ומלוכלכים, ולכן הוא מאכזב.</explanation>
+  </question>
+  <question id="bagrut_english_097" level="3">
+    <prompt lang="he">השלימו: He drove ___ and caused an accident</prompt>
+    <answer correct="false">careless</answer>
+    <answer correct="false">care</answer>
+    <answer correct="true">carelessly</answer>
+    <answer correct="false">carelessness</answer>
+    <explanation lang="he">drove הוא פועל, ולכן צריך תואר פועל: carelessly, ברשלנות.</explanation>
+  </question>
+  <question id="bagrut_english_098" level="3">
+    <prompt lang="he">השלימו: I need to ___ what time the train leaves</prompt>
+    <answer correct="false">put off</answer>
+    <answer correct="false">give in</answer>
+    <answer correct="false">turn down</answer>
+    <answer correct="true">find out</answer>
+    <explanation lang="he">find out פירושו לברר. put off פירושו לדחות, ו-turn down לדחות הצעה.</explanation>
+  </question>
+  <question id="bagrut_english_099" level="3">
+    <prompt lang="he">השלימו: I'm looking forward to ___ you</prompt>
+    <answer correct="false">see</answer>
+    <answer correct="true">seeing</answer>
+    <answer correct="false">seen</answer>
+    <answer correct="false">saw</answer>
+    <explanation lang="he">ב-look forward to המילה to היא מילת יחס, ולכן אחריה פועל עם ing.</explanation>
+  </question>
+  <question id="bagrut_english_100" level="3">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה למילה huge?</prompt>
+    <answer correct="true">enormous</answer>
+    <answer correct="false">narrow</answer>
+    <answer correct="false">gentle</answer>
+    <answer correct="false">slight</answer>
+    <explanation lang="he">huge ו-enormous פירושן ענק, גדול מאוד.</explanation>
+  </question>
+  <question id="bagrut_english_101" level="3">
+    <prompt lang="he">השלימו: The meeting was ___ until next week because the manager was ill</prompt>
+    <answer correct="true">put off</answer>
+    <answer correct="false">put on</answer>
+    <answer correct="false">put up</answer>
+    <answer correct="false">put out</answer>
+    <explanation lang="he">put off פירושו לדחות למועד מאוחר יותר: הפגישה נדחתה לשבוע הבא.</explanation>
+  </question>
+  <question id="bagrut_english_102" level="3">
+    <prompt lang="he">השלימו: This is the hotel ___ we stayed last summer</prompt>
+    <answer correct="false">which</answer>
+    <answer correct="false">who</answer>
+    <answer correct="true">where</answer>
+    <answer correct="false">whose</answer>
+    <explanation lang="he">where פותחת פסוקית זיקה על מקום: המלון שבו שהינו.</explanation>
+  </question>
+  <question id="bagrut_english_103" level="3">
+    <prompt lang="he">איזו מילה פירושה לא אפשרי?</prompt>
+    <answer correct="false">unpossible</answer>
+    <answer correct="false">dispossible</answer>
+    <answer correct="true">impossible</answer>
+    <answer correct="false">nonpossible</answer>
+    <explanation lang="he">לפני מילים שמתחילות ב-p מוסיפים בדרך כלל את התחילית im לשלילה: impossible.</explanation>
+  </question>
+  <question id="bagrut_english_104" level="3">
+    <prompt lang="he">מה פירוש המילה reduce במשפט: The company needs to reduce its costs</prompt>
+    <answer correct="false">להעלות</answer>
+    <answer correct="true">להפחית</answer>
+    <answer correct="false">לספור</answer>
+    <answer correct="false">לחלק</answer>
+    <explanation lang="he">reduce פירושו להפחית או להקטין: החברה צריכה להוריד את ההוצאות.</explanation>
+  </question>
+  <question id="bagrut_english_105" level="3">
+    <prompt lang="he">השלימו: She saved money ___ she could buy a car</prompt>
+    <answer correct="false">because</answer>
+    <answer correct="false">although</answer>
+    <answer correct="true">so that</answer>
+    <answer correct="false">unless</answer>
+    <explanation lang="he">so that מציינת מטרה: היא חסכה כדי שתוכל לקנות מכונית.</explanation>
+  </question>
+  <question id="bagrut_english_106" level="3">
+    <prompt lang="he">השלימו: Her ___ surprised everyone; she helped all of us</prompt>
+    <answer correct="false">kind</answer>
+    <answer correct="false">kindly</answer>
+    <answer correct="false">kinder</answer>
+    <answer correct="true">kindness</answer>
+    <explanation lang="he">לפני הפועל surprised צריך שם עצם שישמש נושא: kindness, טוב לב.</explanation>
+  </question>
+  <question id="bagrut_english_107" level="3">
+    <prompt lang="he">השלימו: I'm tired because I ___ all day</prompt>
+    <answer correct="true">have been working</answer>
+    <answer correct="false">had worked</answer>
+    <answer correct="false">am work</answer>
+    <answer correct="false">was worked</answer>
+    <explanation lang="he">פעולה שנמשכה עד עכשיו ויש לה תוצאה בהווה (עייפות): present perfect continuous.</explanation>
+  </question>
+  <question id="bagrut_english_108" level="3">
+    <prompt lang="he">השלימו: He asked me where ___</prompt>
+    <answer correct="false">do I live</answer>
+    <answer correct="true">I lived</answer>
+    <answer correct="false">did I live</answer>
+    <answer correct="false">I do live</answer>
+    <explanation lang="he">בשאלה עקיפה סדר המילים הוא של משפט רגיל, בלי do, והזמן נסוג לעבר: where I lived.</explanation>
+  </question>
+  <question id="bagrut_english_109" level="3">
+    <prompt lang="he">מה ההפך של המילה ancient?</prompt>
+    <answer correct="false">old</answer>
+    <answer correct="true">modern</answer>
+    <answer correct="false">huge</answer>
+    <answer correct="false">famous</answer>
+    <explanation lang="he">ancient פירושה עתיק, וההפך הוא modern, מודרני. old היא מילה קרובה במשמעות.</explanation>
+  </question>
+  <question id="bagrut_english_110" level="3">
+    <prompt lang="he">השלימו: Our trip depends ___ the weather</prompt>
+    <answer correct="true">on</answer>
+    <answer correct="false">of</answer>
+    <answer correct="false">from</answer>
+    <answer correct="false">at</answer>
+    <explanation lang="he">אחרי הפועל depend באה מילת היחס on: depends on, תלוי ב-.</explanation>
+  </question>
+  <question id="bagrut_english_111" level="3">
+    <prompt lang="he">מה פירוש הביטוי under the weather?</prompt>
+    <answer correct="false">שמחה גדולה</answer>
+    <answer correct="true">מחלה קלה</answer>
+    <answer correct="false">חום כבד</answer>
+    <answer correct="false">עומס עבודה</answer>
+    <explanation lang="he">under the weather הוא ניב שפירושו להרגיש לא טוב, להיות קצת חולים.</explanation>
+  </question>
+  <question id="bagrut_english_112" level="3">
+    <prompt lang="he">השלימו: English ___ in many countries</prompt>
+    <answer correct="false">speaks</answer>
+    <answer correct="false">is speaking</answer>
+    <answer correct="true">is spoken</answer>
+    <answer correct="false">has spoke</answer>
+    <explanation lang="he">השפה לא מדברת, מדברים אותה: סביל בהווה פשוט, is ו-V3, is spoken.</explanation>
+  </question>
+  <question id="bagrut_english_113" level="3">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה למילה reply?</prompt>
+    <answer correct="false">request</answer>
+    <answer correct="false">repeat</answer>
+    <answer correct="true">answer</answer>
+    <answer correct="false">remind</answer>
+    <explanation lang="he">reply ו-answer פירושן לענות או תשובה.</explanation>
+  </question>
+  <question id="bagrut_english_114" level="3">
+    <prompt lang="he">השלימו: She is used to ___ up early</prompt>
+    <answer correct="false">get</answer>
+    <answer correct="true">getting</answer>
+    <answer correct="false">got</answer>
+    <answer correct="false">have got</answer>
+    <explanation lang="he">ב-be used to המילה to היא מילת יחס, ולכן פועל עם ing. הפירוש: היא רגילה לקום מוקדם.</explanation>
+  </question>
+  <question id="bagrut_english_115" level="3">
+    <prompt lang="he">קראו: "The stadium was almost empty; only a few fans came." מה אפשר להבין?</prompt>
+    <answer correct="false">המשחק בוטל</answer>
+    <answer correct="true">מעט אנשים הגיעו למשחק</answer>
+    <answer correct="false">האוהדים היו רועשים מאוד</answer>
+    <answer correct="false">כל הכרטיסים נמכרו</answer>
+    <explanation lang="he">almost empty ו-only a few fans מראים שרק מעט אנשים הגיעו.</explanation>
+  </question>
+  <question id="bagrut_english_116" level="3">
+    <prompt lang="he">מה פירוש המילה survived במשפט: Only three people survived the crash</prompt>
+    <answer correct="false">גרמו להתרסקות</answer>
+    <answer correct="false">ראו את ההתרסקות</answer>
+    <answer correct="true">שרדו את ההתרסקות</answer>
+    <answer correct="false">דיווחו על ההתרסקות</answer>
+    <explanation lang="he">survive פירושו לשרוד, להישאר בחיים אחרי אירוע מסוכן.</explanation>
+  </question>
+  <question id="bagrut_english_117" level="3">
+    <prompt lang="he">השלימו: She ___ the job offer because the salary was too low</prompt>
+    <answer correct="false">took over</answer>
+    <answer correct="true">turned down</answer>
+    <answer correct="false">looked into</answer>
+    <answer correct="false">came across</answer>
+    <explanation lang="he">turn down פירושו לדחות הצעה או בקשה: היא סירבה להצעת העבודה.</explanation>
+  </question>
+  <question id="bagrut_english_118" level="3">
+    <prompt lang="he">השלימו: If you heat ice, it ___</prompt>
+    <answer correct="false">melted</answer>
+    <answer correct="true">melts</answer>
+    <answer correct="false">would melt</answer>
+    <answer correct="false">had melted</answer>
+    <explanation lang="he">תנאי מסוג אפס, לעובדה שתמיד נכונה: הווה פשוט בשני החלקים.</explanation>
+  </question>
+  <question id="bagrut_english_119" level="3">
+    <prompt lang="he">השלימו: The view from the top was ___</prompt>
+    <answer correct="true">beautiful</answer>
+    <answer correct="false">beauty</answer>
+    <answer correct="false">beautify</answer>
+    <answer correct="false">beautifully</answer>
+    <explanation lang="he">אחרי was צריך שם תואר שמתאר את הנוף: beautiful.</explanation>
+  </question>
+  <question id="bagrut_english_120" level="3">
+    <prompt lang="he">השלימו: We left early ___ catch the first train</prompt>
+    <answer correct="false">so</answer>
+    <answer correct="false">because</answer>
+    <answer correct="false">unless</answer>
+    <answer correct="true">in order to</answer>
+    <explanation lang="he">in order to ופועל בסיס מציינים מטרה: כדי להספיק לרכבת הראשונה.</explanation>
+  </question>
+  <question id="bagrut_english_121" level="4">
+    <prompt lang="he">השלימו: If she had studied harder, she ___ the exam</prompt>
+    <answer correct="true">would have passed</answer>
+    <answer correct="false">would pass</answer>
+    <answer correct="false">will pass</answer>
+    <answer correct="false">had passed</answer>
+    <explanation lang="he">תנאי מסוג שלישי, על עבר שלא קרה: if ו-past perfect, ובתוצאה would have ו-V3.</explanation>
+  </question>
+  <question id="bagrut_english_122" level="4">
+    <prompt lang="he">השלימו: ___ the rain, the match went on</prompt>
+    <answer correct="false">Although</answer>
+    <answer correct="false">Even though</answer>
+    <answer correct="false">Because of</answer>
+    <answer correct="true">Despite</answer>
+    <explanation lang="he">Despite (למרות) בא לפני שם עצם. Although ו-Even though דורשות פסוקית שלמה.</explanation>
+  </question>
+  <question id="bagrut_english_123" level="4">
+    <prompt lang="he">השלימו: The lights are off. They ___ be at home</prompt>
+    <answer correct="false">must</answer>
+    <answer correct="true">can't</answer>
+    <answer correct="false">should</answer>
+    <answer correct="false">have to</answer>
+    <explanation lang="he">can't מביעה מסקנה בטוחה שמשהו אינו נכון: האורות כבויים, ולכן הם לא בבית.</explanation>
+  </question>
+  <question id="bagrut_english_124" level="4">
+    <prompt lang="he">השלימו: The teacher said, "Close the door." She told us ___ the door</prompt>
+    <answer correct="false">close</answer>
+    <answer correct="false">closing</answer>
+    <answer correct="true">to close</answer>
+    <answer correct="false">that close</answer>
+    <explanation lang="he">פקודה בדיבור עקיף: told ומושא, ואחריהם to ופועל בסיס.</explanation>
+  </question>
+  <question id="bagrut_english_125" level="4">
+    <prompt lang="he">מה פירוש המילה affect במשפט: The new law will affect millions of people</prompt>
+    <answer correct="false">להתעלם</answer>
+    <answer correct="true">להשפיע</answer>
+    <answer correct="false">להגן</answer>
+    <answer correct="false">להעסיק</answer>
+    <explanation lang="he">affect הוא פועל שפירושו להשפיע על. effect הוא שם העצם, השפעה או תוצאה.</explanation>
+  </question>
+  <question id="bagrut_english_126" level="4">
+    <prompt lang="he">השלימו: I wish I ___ taller</prompt>
+    <answer correct="false">am</answer>
+    <answer correct="false">will be</answer>
+    <answer correct="false">would be</answer>
+    <answer correct="true">were</answer>
+    <explanation lang="he">משאלה על ההווה שאינה מציאותית: wish ועבר, ועם to be מקובל were.</explanation>
+  </question>
+  <question id="bagrut_english_127" level="4">
+    <prompt lang="he">השלימו: I'm going to ___ my hair cut tomorrow</prompt>
+    <answer correct="false">make</answer>
+    <answer correct="true">have</answer>
+    <answer correct="false">let</answer>
+    <answer correct="false">do</answer>
+    <explanation lang="he">המבנה have something done (גרם) פירושו שמישהו אחר עושה זאת בשבילנו: הספר יספר אותי.</explanation>
+  </question>
+  <question id="bagrut_english_128" level="4">
+    <prompt lang="he">השלימו: The road is wet. It ___ rained last night</prompt>
+    <answer correct="false">can't have</answer>
+    <answer correct="false">should</answer>
+    <answer correct="true">must have</answer>
+    <answer correct="false">needn't</answer>
+    <explanation lang="he">must have ו-V3 מביע מסקנה בטוחה על העבר: הכביש רטוב, ולכן בוודאי ירד גשם.</explanation>
+  </question>
+  <question id="bagrut_english_129" level="4">
+    <prompt lang="he">השלימו: The task was very hard; ___, we finished it on time</prompt>
+    <answer correct="false">therefore</answer>
+    <answer correct="false">otherwise</answer>
+    <answer correct="false">moreover</answer>
+    <answer correct="true">nevertheless</answer>
+    <explanation lang="he">nevertheless (אף על פי כן) מציגה ניגוד: המשימה הייתה קשה, ובכל זאת סיימנו.</explanation>
+  </question>
+  <question id="bagrut_english_130" level="4">
+    <prompt lang="he">השלימו: We need to ___ a solution before Friday</prompt>
+    <answer correct="true">come up with</answer>
+    <answer correct="false">put up with</answer>
+    <answer correct="false">get away with</answer>
+    <answer correct="false">look down on</answer>
+    <explanation lang="he">come up with פירושו להעלות רעיון או למצוא פתרון. put up with פירושו לסבול.</explanation>
+  </question>
+  <question id="bagrut_english_131" level="4">
+    <prompt lang="he">השלימו: He passed the exam, ___ surprised his parents</prompt>
+    <answer correct="false">that</answer>
+    <answer correct="true">which</answer>
+    <answer correct="false">what</answer>
+    <answer correct="false">who</answer>
+    <explanation lang="he">which אחרי פסיק מתייחסת לכל הפסוקית הקודמת. that אינה באה אחרי פסיק.</explanation>
+  </question>
+  <question id="bagrut_english_132" level="4">
+    <prompt lang="he">מה פירוש המילה reluctant במשפט: She was reluctant to lend him money</prompt>
+    <answer correct="true">לא רצתה, היססה</answer>
+    <answer correct="false">להוטה</answer>
+    <answer correct="false">גאה</answer>
+    <answer correct="false">זהירה</answer>
+    <explanation lang="he">reluctant פירושה לא רוצה או מהסס לעשות משהו.</explanation>
+  </question>
+  <question id="bagrut_english_133" level="4">
+    <prompt lang="he">השלימו: You ___ told me earlier! Now it's too late</prompt>
+    <answer correct="false">must have</answer>
+    <answer correct="true">should have</answer>
+    <answer correct="false">can't have</answer>
+    <answer correct="false">would</answer>
+    <explanation lang="he">should have ו-V3 מביע ביקורת על משהו שלא נעשה בעבר: היה צריך לספר לי.</explanation>
+  </question>
+  <question id="bagrut_english_134" level="4">
+    <prompt lang="he">השלימו: The castle ___ to be over 800 years old</prompt>
+    <answer correct="false">says</answer>
+    <answer correct="false">is saying</answer>
+    <answer correct="false">has said</answer>
+    <answer correct="true">is said</answer>
+    <explanation lang="he">is said to פירושו אומרים ש-: סביל עם פועל אמירה, כשלא חשוב מי אומר.</explanation>
+  </question>
+  <question id="bagrut_english_135" level="4">
+    <prompt lang="he">השלימו: He stopped ___ because it was bad for his health</prompt>
+    <answer correct="false">to smoke</answer>
+    <answer correct="true">smoking</answer>
+    <answer correct="false">smoke</answer>
+    <answer correct="false">smoked</answer>
+    <explanation lang="he">stop ופועל עם ing פירושו להפסיק לעשות משהו. stop to פירושו לעצור כדי לעשות משהו.</explanation>
+  </question>
+  <question id="bagrut_english_136" level="4">
+    <prompt lang="he">מה פירוש המשפט: That new phone cost an arm and a leg</prompt>
+    <answer correct="false">הטלפון היה שבור</answer>
+    <answer correct="false">הטלפון היה זול</answer>
+    <answer correct="true">הטלפון היה יקר מאוד</answer>
+    <answer correct="false">הטלפון היה מתנה</answer>
+    <explanation lang="he">cost an arm and a leg הוא ניב שפירושו לעלות הון.</explanation>
+  </question>
+  <question id="bagrut_english_137" level="4">
+    <prompt lang="he">השלימו: This car is known for its ___</prompt>
+    <answer correct="true">reliability</answer>
+    <answer correct="false">reliable</answer>
+    <answer correct="false">rely</answer>
+    <answer correct="false">reliably</answer>
+    <explanation lang="he">אחרי its צריך שם עצם: reliability, אמינות.</explanation>
+  </question>
+  <question id="bagrut_english_138" level="4">
+    <prompt lang="he">השלימו: You can borrow my car ___ you drive carefully</prompt>
+    <answer correct="false">unless</answer>
+    <answer correct="false">in case</answer>
+    <answer correct="true">provided that</answer>
+    <answer correct="false">even if</answer>
+    <explanation lang="he">provided that פירושו בתנאי ש-: מותר לשאול את המכונית רק אם נוהגים בזהירות.</explanation>
+  </question>
+  <question id="bagrut_english_139" level="4">
+    <prompt lang="he">מה ההפך של המילה temporary?</prompt>
+    <answer correct="false">brief</answer>
+    <answer correct="true">permanent</answer>
+    <answer correct="false">recent</answer>
+    <answer correct="false">modern</answer>
+    <explanation lang="he">temporary פירושה זמני, וההפך הוא permanent, קבוע.</explanation>
+  </question>
+  <question id="bagrut_english_140" level="4">
+    <prompt lang="he">השלימו: She was exhausted because she ___ for hours</prompt>
+    <answer correct="false">has run</answer>
+    <answer correct="false">runs</answer>
+    <answer correct="true">had been running</answer>
+    <answer correct="false">is running</answer>
+    <explanation lang="he">פעולה שנמשכה זמן רב לפני רגע בעבר מנוסחת ב-past perfect continuous.</explanation>
+  </question>
+  <question id="bagrut_english_141" level="4">
+    <prompt lang="he">קראו: "Unlike his brother, Sam rarely spends money on clothes." מה נכון?</prompt>
+    <answer correct="false">סאם קונה בגדים לעיתים קרובות</answer>
+    <answer correct="false">שני האחים אוהבים קניות</answer>
+    <answer correct="true">האח של סאם מוציא יותר על בגדים</answer>
+    <answer correct="false">סאם אף פעם לא לובש בגדים חדשים</answer>
+    <explanation lang="he">Unlike his brother מראה שהאח שונה מסאם, כלומר הוא כן מוציא כסף על בגדים.</explanation>
+  </question>
+  <question id="bagrut_english_142" level="4">
+    <prompt lang="he">השלימו: We ___ cooked so much food; only five guests came</prompt>
+    <answer correct="true">needn't have</answer>
+    <answer correct="false">mustn't have</answer>
+    <answer correct="false">can't have</answer>
+    <answer correct="false">couldn't</answer>
+    <explanation lang="he">needn't have ו-V3 פירושו שעשינו משהו שלא היה בו צורך.</explanation>
+  </question>
+  <question id="bagrut_english_143" level="4">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה למילה obvious?</prompt>
+    <answer correct="false">hidden</answer>
+    <answer correct="false">doubtful</answer>
+    <answer correct="false">complex</answer>
+    <answer correct="true">clear</answer>
+    <explanation lang="he">obvious פירושה ברור מאליו, ולכן clear היא המילה הקרובה ביותר.</explanation>
+  </question>
+  <question id="bagrut_english_144" level="4">
+    <prompt lang="he">השלימו: I'd rather ___ at home tonight</prompt>
+    <answer correct="false">to stay</answer>
+    <answer correct="false">staying</answer>
+    <answer correct="false">stayed</answer>
+    <answer correct="true">stay</answer>
+    <explanation lang="he">אחרי would rather בא פועל בסיס בלי to.</explanation>
+  </question>
+  <question id="bagrut_english_145" level="4">
+    <prompt lang="he">השלימו: He denied ___ the window</prompt>
+    <answer correct="false">to break</answer>
+    <answer correct="true">breaking</answer>
+    <answer correct="false">break</answer>
+    <answer correct="false">broke</answer>
+    <explanation lang="he">אחרי deny בא פועל עם ing: denied breaking, הכחיש ששבר.</explanation>
+  </question>
+  <question id="bagrut_english_146" level="4">
+    <prompt lang="he">השלימו: The team consists ___ eleven players</prompt>
+    <answer correct="false">in</answer>
+    <answer correct="false">by</answer>
+    <answer correct="true">of</answer>
+    <answer correct="false">with</answer>
+    <explanation lang="he">consist of פירושו מורכב מ-: הקבוצה מורכבת מאחד עשר שחקנים.</explanation>
+  </question>
+  <question id="bagrut_english_147" level="4">
+    <prompt lang="he">השלימו: I can't ___ this noise any longer!</prompt>
+    <answer correct="false">come up with</answer>
+    <answer correct="true">put up with</answer>
+    <answer correct="false">catch up with</answer>
+    <answer correct="false">keep up with</answer>
+    <explanation lang="he">put up with פירושו לסבול או להשלים עם משהו לא נעים.</explanation>
+  </question>
+  <question id="bagrut_english_148" level="4">
+    <prompt lang="he">קראו: "Please switch off your phones before the show begins." מה מטרת המשפט?</prompt>
+    <answer correct="false">למכור טלפונים</answer>
+    <answer correct="true">לבקש מהקהל לעשות משהו</answer>
+    <answer correct="false">לשבח את המופע</answer>
+    <answer correct="false">לתאר טלפון חדש</answer>
+    <explanation lang="he">Please וציווי (switch off) מראים שזו בקשה מהקהל.</explanation>
+  </question>
+  <question id="bagrut_english_149" level="4">
+    <prompt lang="he">השלימו: He didn't train at all. ___, he lost the race</prompt>
+    <answer correct="true">Consequently</answer>
+    <answer correct="false">Nevertheless</answer>
+    <answer correct="false">Moreover</answer>
+    <answer correct="false">Otherwise</answer>
+    <explanation lang="he">Consequently (כתוצאה מכך) מציגה תוצאה: הוא לא התאמן, ולכן הפסיד.</explanation>
+  </question>
+  <question id="bagrut_english_150" level="4">
+    <prompt lang="he">מה פירוש המילה significantly במשפט: This medicine can significantly reduce pain</prompt>
+    <answer correct="true">במידה רבה</answer>
+    <answer correct="false">באיטיות</answer>
+    <answer correct="false">לעיתים רחוקות</answer>
+    <answer correct="false">במעט</answer>
+    <explanation lang="he">significantly פירושה במידה רבה ומשמעותית.</explanation>
+  </question>
+  <question id="bagrut_english_151" level="4">
+    <prompt lang="he">השלימו: I wish I ___ to the party last night. It was great!</prompt>
+    <answer correct="false">go</answer>
+    <answer correct="false">went</answer>
+    <answer correct="false">would go</answer>
+    <answer correct="true">had gone</answer>
+    <explanation lang="he">חרטה על העבר: wish ו-past perfect, had gone (הלוואי שהייתי הולך).</explanation>
+  </question>
+  <question id="bagrut_english_152" level="4">
+    <prompt lang="he">מה פירוש המילה abandoned במשפט: The project was abandoned due to lack of money</prompt>
+    <answer correct="false">הושלם</answer>
+    <answer correct="false">מומן</answer>
+    <answer correct="true">ננטש, הופסק</answer>
+    <answer correct="false">נדחה</answer>
+    <explanation lang="he">abandon פירושו לנטוש או לוותר לגמרי: הפרויקט הופסק כי לא היה כסף.</explanation>
+  </question>
+  <question id="bagrut_english_153" level="4">
+    <prompt lang="he">השלימו: I remember ___ the door, but now it's open!</prompt>
+    <answer correct="false">to lock</answer>
+    <answer correct="true">locking</answer>
+    <answer correct="false">lock</answer>
+    <answer correct="false">locked</answer>
+    <explanation lang="he">remember ופועל עם ing פירושו לזכור פעולה שכבר נעשתה. remember to פירושו לא לשכוח לעשות.</explanation>
+  </question>
+  <question id="bagrut_english_154" level="4">
+    <prompt lang="he">מה פירוש הביטוי hit the nail on the head?</prompt>
+    <answer correct="false">לטעות</answer>
+    <answer correct="false">להיפגע</answer>
+    <answer correct="false">לעבוד קשה מדי</answer>
+    <answer correct="true">לקלוע בדיוק לנקודה</answer>
+    <explanation lang="he">hit the nail on the head הוא ניב שפירושו לומר בדיוק את הדבר הנכון.</explanation>
+  </question>
+  <question id="bagrut_english_155" level="4">
+    <prompt lang="he">השלימו: The man to ___ I spoke was very kind</prompt>
+    <answer correct="false">who</answer>
+    <answer correct="false">which</answer>
+    <answer correct="true">whom</answer>
+    <answer correct="false">whose</answer>
+    <explanation lang="he">אחרי מילת יחס (to) משתמשים ב-whom כשמדובר באדם.</explanation>
+  </question>
+  <question id="bagrut_english_156" level="4">
+    <prompt lang="he">השלימו: Tom is outgoing, ___ his sister is shy</prompt>
+    <answer correct="false">therefore</answer>
+    <answer correct="true">whereas</answer>
+    <answer correct="false">unless</answer>
+    <answer correct="false">as if</answer>
+    <explanation lang="he">whereas (ואילו) משווה בין שני דברים מנוגדים: טום חברותי, ואילו אחותו ביישנית.</explanation>
+  </question>
+  <question id="bagrut_english_157" level="4">
+    <prompt lang="he">השלימו: The car ___ when I arrived at the garage</prompt>
+    <answer correct="false">was repairing</answer>
+    <answer correct="true">was being repaired</answer>
+    <answer correct="false">has been repaired</answer>
+    <answer correct="false">repaired</answer>
+    <explanation lang="he">המכונית תוקנה בדיוק באותו זמן: סביל בעבר מתמשך, was being ו-V3.</explanation>
+  </question>
+  <question id="bagrut_english_158" level="4">
+    <prompt lang="he">השלימו: He made an important ___ in the field of physics</prompt>
+    <answer correct="false">discover</answer>
+    <answer correct="false">discovered</answer>
+    <answer correct="true">discovery</answer>
+    <answer correct="false">discovering</answer>
+    <explanation lang="he">אחרי an important צריך שם עצם: discovery, תגלית.</explanation>
+  </question>
+  <question id="bagrut_english_159" level="4">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה למילה essential?</prompt>
+    <answer correct="true">necessary</answer>
+    <answer correct="false">optional</answer>
+    <answer correct="false">expensive</answer>
+    <answer correct="false">ordinary</answer>
+    <explanation lang="he">essential פירושה חיוני, הכרחי, ולכן necessary. optional פירושה רשות, ההפך.</explanation>
+  </question>
+  <question id="bagrut_english_160" level="4">
+    <prompt lang="he">קראו: "The film, which was praised by critics, failed at the box office." מה נכון?</prompt>
+    <answer correct="false">המבקרים לא אהבו את הסרט</answer>
+    <answer correct="false">הסרט הכניס הרבה כסף</answer>
+    <answer correct="true">המבקרים אהבו אותו, אך הוא נכשל בקופות</answer>
+    <answer correct="false">הסרט לא הוקרן בבתי קולנוע</answer>
+    <explanation lang="he">praised by critics פירושו שהמבקרים שיבחו, ו-failed at the box office שמעט כרטיסים נמכרו.</explanation>
+  </question>
+  <question id="bagrut_english_161" level="5">
+    <prompt lang="he">השלימו: Hardly ___ the house when it started to rain</prompt>
+    <answer correct="false">I had left</answer>
+    <answer correct="false">I left</answer>
+    <answer correct="true">had I left</answer>
+    <answer correct="false">have I left</answer>
+    <explanation lang="he">אחרי Hardly בתחילת משפט יש היפוך: had לפני הנושא, ואחר כך when.</explanation>
+  </question>
+  <question id="bagrut_english_162" level="5">
+    <prompt lang="he">השלימו: If I had taken that job, I ___ rich now</prompt>
+    <answer correct="false">would have been</answer>
+    <answer correct="false">will be</answer>
+    <answer correct="true">would be</answer>
+    <answer correct="false">had been</answer>
+    <explanation lang="he">תנאי מעורב: תנאי בעבר (had taken) ותוצאה בהווה (now), ולכן would ופועל בסיס.</explanation>
+  </question>
+  <question id="bagrut_english_163" level="5">
+    <prompt lang="he">השלימו: The doctor insisted that he ___ smoking at once</prompt>
+    <answer correct="false">stops</answer>
+    <answer correct="false">stopping</answer>
+    <answer correct="false">will stop</answer>
+    <answer correct="true">stop</answer>
+    <explanation lang="he">אחרי insist that בא subjunctive: פועל בסיס בלי s, גם בגוף שלישי.</explanation>
+  </question>
+  <question id="bagrut_english_164" level="5">
+    <prompt lang="he">מה פירוש המילה ambiguous במשפט: The instructions were ambiguous, so we all did different things</prompt>
+    <answer correct="false">מפורטות מאוד</answer>
+    <answer correct="false">קצרות מדי</answer>
+    <answer correct="false">מתורגמות רע</answer>
+    <answer correct="true">דו-משמעיות</answer>
+    <explanation lang="he">ambiguous פירושה דו-משמעי, שאפשר להבין ביותר מדרך אחת.</explanation>
+  </question>
+  <question id="bagrut_english_165" level="5">
+    <prompt lang="he">השלימו: Not only ___ late, but he also forgot the tickets</prompt>
+    <answer correct="true">was he</answer>
+    <answer correct="false">he was</answer>
+    <answer correct="false">he is</answer>
+    <answer correct="false">did he</answer>
+    <explanation lang="he">אחרי Not only בתחילת משפט יש היפוך: הפועל העזר בא לפני הנושא, was he.</explanation>
+  </question>
+  <question id="bagrut_english_166" level="5">
+    <prompt lang="he">השלימו: ___ for your help, I would have failed</prompt>
+    <answer correct="true">Had it not been</answer>
+    <answer correct="false">If it has not been</answer>
+    <answer correct="false">Were it not been</answer>
+    <answer correct="false">Unless it had been</answer>
+    <explanation lang="he">Had it not been for היא צורה הפוכה ופורמלית של If it had not been for: אלמלא עזרתכם.</explanation>
+  </question>
+  <question id="bagrut_english_167" level="5">
+    <prompt lang="he">השלימו: It's high time we ___ home</prompt>
+    <answer correct="false">go</answer>
+    <answer correct="false">will go</answer>
+    <answer correct="true">went</answer>
+    <answer correct="false">have gone</answer>
+    <explanation lang="he">אחרי It's high time בא עבר פשוט, אף שמדובר בהווה: הגיע הזמן שנלך.</explanation>
+  </question>
+  <question id="bagrut_english_168" level="5">
+    <prompt lang="he">השלימו: ___ his homework, he went out to play</prompt>
+    <answer correct="false">Finished</answer>
+    <answer correct="false">Having finish</answer>
+    <answer correct="true">Having finished</answer>
+    <answer correct="false">To have finished</answer>
+    <explanation lang="he">Having ו-V3 בפתיחת משפט מראה שפעולה אחת הסתיימה לפני השנייה.</explanation>
+  </question>
+  <question id="bagrut_english_169" level="5">
+    <prompt lang="he">השלימו: The plan worked, ___ more slowly than expected</prompt>
+    <answer correct="false">despite</answer>
+    <answer correct="false">whereas</answer>
+    <answer correct="true">albeit</answer>
+    <answer correct="false">unless</answer>
+    <explanation lang="he">albeit פירושה אם כי, ואפשר להוסיף אחריה צירוף קצר בלי נושא ופועל.</explanation>
+  </question>
+  <question id="bagrut_english_170" level="5">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה למילה meticulous?</prompt>
+    <answer correct="false">careless</answer>
+    <answer correct="true">thorough</answer>
+    <answer correct="false">hasty</answer>
+    <answer correct="false">generous</answer>
+    <explanation lang="he">meticulous פירושה קפדני ויסודי מאוד, ולכן thorough. careless הוא ההפך.</explanation>
+  </question>
+  <question id="bagrut_english_171" level="5">
+    <prompt lang="he">קראו: "Oh, great. Another meeting that could have been an email." מה הטון?</prompt>
+    <answer correct="false">שמחה</answer>
+    <answer correct="true">סרקזם</answer>
+    <answer correct="false">בלבול</answer>
+    <answer correct="false">הכרת תודה</answer>
+    <explanation lang="he">Oh, great נאמר כאן בלעג: הפגישה מיותרת, ולכן הטון סרקסטי.</explanation>
+  </question>
+  <question id="bagrut_english_172" level="5">
+    <prompt lang="he">השלימו: Little ___ that the test would be so hard</prompt>
+    <answer correct="true">did we know</answer>
+    <answer correct="false">we knew</answer>
+    <answer correct="false">we did know</answer>
+    <answer correct="false">knew we</answer>
+    <explanation lang="he">אחרי Little בתחילת משפט יש היפוך עם did: Little did we know, לא ידענו כלל.</explanation>
+  </question>
+  <question id="bagrut_english_173" level="5">
+    <prompt lang="he">מה פירוש המילה deteriorate במשפט: His health began to deteriorate after the accident</prompt>
+    <answer correct="true">להידרדר</answer>
+    <answer correct="false">להשתפר</answer>
+    <answer correct="false">להישאר ללא שינוי</answer>
+    <answer correct="false">להיבדק</answer>
+    <explanation lang="he">deteriorate פירושו להידרדר, להחמיר.</explanation>
+  </question>
+  <question id="bagrut_english_174" level="5">
+    <prompt lang="he">מה פירוש הביטוי beat around the bush?</prompt>
+    <answer correct="true">להתחמק מהעיקר</answer>
+    <answer correct="false">לעבוד לאט</answer>
+    <answer correct="false">להתעצבן</answer>
+    <answer correct="false">לשקר</answer>
+    <explanation lang="he">beat around the bush הוא ניב שפירושו לדבר מסביב לעניין ולהימנע מהעיקר.</explanation>
+  </question>
+  <question id="bagrut_english_175" level="5">
+    <prompt lang="he">השלימו: It was John ___ broke the window, not Mike</prompt>
+    <answer correct="false">which</answer>
+    <answer correct="false">what</answer>
+    <answer correct="true">who</answer>
+    <answer correct="false">whom</answer>
+    <explanation lang="he">במשפט הדגשה (It was... who) על אדם שהוא הנושא משתמשים ב-who (או that).</explanation>
+  </question>
+  <question id="bagrut_english_176" level="5">
+    <prompt lang="he">השלימו: Only after the guests had left ___ how tired she was</prompt>
+    <answer correct="false">she realized</answer>
+    <answer correct="true">did she realize</answer>
+    <answer correct="false">she did realize</answer>
+    <answer correct="false">realized she</answer>
+    <explanation lang="he">אחרי Only after בפתיחת משפט, ההיפוך בא בפסוקית הראשית: did she realize.</explanation>
+  </question>
+  <question id="bagrut_english_177" level="5">
+    <prompt lang="he">מה פירוש המילה undermined במשפט: The new evidence undermined his argument</prompt>
+    <answer correct="true">להחליש</answer>
+    <answer correct="false">לחזק</answer>
+    <answer correct="false">להסביר</answer>
+    <answer correct="false">להתעלם</answer>
+    <explanation lang="he">undermine פירושו לערער או להחליש בהדרגה.</explanation>
+  </question>
+  <question id="bagrut_english_178" level="5">
+    <prompt lang="he">השלימו: The roads were icy; ___ the many accidents</prompt>
+    <answer correct="false">whereas</answer>
+    <answer correct="false">albeit</answer>
+    <answer correct="true">hence</answer>
+    <answer correct="false">unless</answer>
+    <explanation lang="he">hence ושם עצם פירושו מכאן ש-: הכבישים היו קפואים, ומכאן התאונות הרבות.</explanation>
+  </question>
+  <question id="bagrut_english_179" level="5">
+    <prompt lang="he">השלימו: I'd rather you ___ smoke in the house</prompt>
+    <answer correct="false">don't</answer>
+    <answer correct="true">didn't</answer>
+    <answer correct="false">won't</answer>
+    <answer correct="false">not</answer>
+    <explanation lang="he">would rather עם נושא אחר דורש עבר, גם כשמדובר בהווה: I'd rather you didn't.</explanation>
+  </question>
+  <question id="bagrut_english_180" level="5">
+    <prompt lang="he">השלימו: No sooner had we sat down ___ the phone rang</prompt>
+    <answer correct="false">when</answer>
+    <answer correct="false">then</answer>
+    <answer correct="true">than</answer>
+    <answer correct="false">that</answer>
+    <explanation lang="he">המבנה הוא No sooner... than: מיד לאחר שהתיישבנו, הטלפון צלצל.</explanation>
+  </question>
+  <question id="bagrut_english_181" level="5">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה למילה inevitable?</prompt>
+    <answer correct="false">avoidable</answer>
+    <answer correct="false">uncertain</answer>
+    <answer correct="true">unavoidable</answer>
+    <answer correct="false">unexpected</answer>
+    <explanation lang="he">inevitable פירושה בלתי נמנע, ולכן unavoidable. avoidable הוא ההפך.</explanation>
+  </question>
+  <question id="bagrut_english_182" level="5">
+    <prompt lang="he">השלימו: The report is believed ___ last year</prompt>
+    <answer correct="true">to have been written</answer>
+    <answer correct="false">to be written</answer>
+    <answer correct="false">to write</answer>
+    <answer correct="false">having written</answer>
+    <explanation lang="he">הדוח נכתב בעבר, ולכן אחרי is believed בא שם פועל סביל בעבר: to have been written.</explanation>
+  </question>
+  <question id="bagrut_english_183" level="5">
+    <prompt lang="he">השלימו: Police have ___ an accident; they are sure the fire was set on purpose</prompt>
+    <answer correct="true">ruled out</answer>
+    <answer correct="false">made up</answer>
+    <answer correct="false">turned in</answer>
+    <answer correct="false">brought up</answer>
+    <explanation lang="he">rule out פירושו לשלול אפשרות: המשטרה בטוחה שהשריפה הוצתה בכוונה.</explanation>
+  </question>
+  <question id="bagrut_english_184" level="5">
+    <prompt lang="he">קראו: "Few critics expected the novel to sell, yet it topped the charts." מה נכון?</prompt>
+    <answer correct="true">ההצלחה שלו הפתיעה</answer>
+    <answer correct="false">המבקרים צפו את הצלחתו</answer>
+    <answer correct="false">בהתחלה הוא נמכר מעט</answer>
+    <answer correct="false">מכירתו נאסרה למשך שנה</answer>
+    <explanation lang="he">מעט מבקרים ציפו להצלחה, ו-yet מראה שבכל זאת הספר הצליח מאוד: הפתעה.</explanation>
+  </question>
+  <question id="bagrut_english_185" level="5">
+    <prompt lang="he">השלימו: If she weren't so shy, she ___ to the party last night</prompt>
+    <answer correct="false">would go</answer>
+    <answer correct="false">will go</answer>
+    <answer correct="false">had gone</answer>
+    <answer correct="true">would have gone</answer>
+    <explanation lang="he">תנאי מעורב: תכונה בהווה (ביישנות) ותוצאה בעבר (אתמול): would have ו-V3.</explanation>
+  </question>
+  <question id="bagrut_english_186" level="5">
+    <prompt lang="he">השלימו: ___ the high cost, the project was approved</prompt>
+    <answer correct="true">Notwithstanding</answer>
+    <answer correct="false">Although</answer>
+    <answer correct="false">Whereas</answer>
+    <answer correct="false">Even if</answer>
+    <explanation lang="he">Notwithstanding פירושה למרות, ובאה לפני שם עצם. Although דורשת פסוקית שלמה.</explanation>
+  </question>
+  <question id="bagrut_english_187" level="5">
+    <prompt lang="he">מה פירוש הביטוי the last straw?</prompt>
+    <answer correct="false">אזהרה ראשונה</answer>
+    <answer correct="false">מזל גדול</answer>
+    <answer correct="true">הקש ששבר את גב הגמל</answer>
+    <answer correct="false">פרט שולי</answer>
+    <explanation lang="he">the last straw הוא הקושי האחרון שגורם לאבד את הסבלנות, כמו הקש ששבר את גב הגמל.</explanation>
+  </question>
+  <question id="bagrut_english_188" level="5">
+    <prompt lang="he">מה פירוש המילה alleviate במשפט: The government took steps to alleviate poverty</prompt>
+    <answer correct="false">למדוד</answer>
+    <answer correct="false">להתעלם</answer>
+    <answer correct="true">להקל</answer>
+    <answer correct="false">לגרום</answer>
+    <explanation lang="he">alleviate פירושו להקל או לצמצם סבל או בעיה.</explanation>
+  </question>
+  <question id="bagrut_english_189" level="5">
+    <prompt lang="he">השלימו: ___ you need any help, call me</prompt>
+    <answer correct="false">Would</answer>
+    <answer correct="false">Unless</answer>
+    <answer correct="false">Were</answer>
+    <answer correct="true">Should</answer>
+    <explanation lang="he">Should בתחילת משפט היא צורה פורמלית של If: אם תצטרכו עזרה.</explanation>
+  </question>
+  <question id="bagrut_english_190" level="5">
+    <prompt lang="he">השלימו: The museum is ___ to wheelchair users</prompt>
+    <answer correct="false">access</answer>
+    <answer correct="true">accessible</answer>
+    <answer correct="false">accessibility</answer>
+    <answer correct="false">accessibly</answer>
+    <explanation lang="he">אחרי is צריך שם תואר: accessible, נגיש.</explanation>
+  </question>
+  <question id="bagrut_english_191" level="5">
+    <prompt lang="he">מה ההפך של המילה scarce?</prompt>
+    <answer correct="false">rare</answer>
+    <answer correct="true">abundant</answer>
+    <answer correct="false">limited</answer>
+    <answer correct="false">scared</answer>
+    <explanation lang="he">scarce פירושה נדיר ומועט, וההפך הוא abundant, מצוי בשפע.</explanation>
+  </question>
+  <question id="bagrut_english_192" level="5">
+    <prompt lang="he">השלימו: He said, "You must leave now." He said that I ___ leave then</prompt>
+    <answer correct="false">must have</answer>
+    <answer correct="true">had to</answer>
+    <answer correct="false">had had to</answer>
+    <answer correct="false">will</answer>
+    <explanation lang="he">בדיבור עקיף must של חובה הופך לרוב ל-had to, ו-now הופך ל-then.</explanation>
+  </question>
+  <question id="bagrut_english_193" level="5">
+    <prompt lang="he">מה פירוש המילה plausible במשפט: His explanation was plausible, so we believed him</prompt>
+    <answer correct="false">מבלבל</answer>
+    <answer correct="false">גס</answer>
+    <answer correct="false">ארוך</answer>
+    <answer correct="true">סביר, אמין</answer>
+    <explanation lang="he">plausible פירושה סביר, שנשמע נכון ואפשר להאמין לו.</explanation>
+  </question>
+  <question id="bagrut_english_194" level="5">
+    <prompt lang="he">השלימו: ___ in 1889, the Eiffel Tower is now a symbol of Paris</prompt>
+    <answer correct="false">Building</answer>
+    <answer correct="true">Built</answer>
+    <answer correct="false">Having built</answer>
+    <answer correct="false">To build</answer>
+    <explanation lang="he">המגדל נבנה, ולכן צורת V3 סבילה (Built) בפתיחת המשפט.</explanation>
+  </question>
+  <question id="bagrut_english_195" level="5">
+    <prompt lang="he">קראו: "The restaurant's food is decent, but its prices are outrageous." המסעדה:</prompt>
+    <answer correct="false">משתלמת מאוד</answer>
+    <answer correct="false">זולה אבל גרועה</answer>
+    <answer correct="true">יקרה מדי</answer>
+    <answer correct="false">סגורה לעיתים קרובות</answer>
+    <explanation lang="he">decent פירושו סביר, ו-outrageous פירושו מקומם: האוכל בסדר, אבל המחירים גבוהים מדי.</explanation>
+  </question>
+  <question id="bagrut_english_196" level="5">
+    <prompt lang="he">השלימו: Speak quietly ___ you wake the baby</prompt>
+    <answer correct="false">unless</answer>
+    <answer correct="false">in case of</answer>
+    <answer correct="false">so that</answer>
+    <answer correct="true">lest</answer>
+    <explanation lang="he">lest היא מילה פורמלית שפירושה פן, כדי שלא: דברו בשקט פן תעירו את התינוק.</explanation>
+  </question>
+  <question id="bagrut_english_197" level="5">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה למילה comprehensive?</prompt>
+    <answer correct="false">brief</answer>
+    <answer correct="true">complete</answer>
+    <answer correct="false">confusing</answer>
+    <answer correct="false">careful</answer>
+    <explanation lang="he">comprehensive פירושה מקיף, שכולל הכול, ולכן complete.</explanation>
+  </question>
+  <question id="bagrut_english_198" level="5">
+    <prompt lang="he">השלימו: ___ I need most is a long holiday</prompt>
+    <answer correct="false">That</answer>
+    <answer correct="false">Which</answer>
+    <answer correct="false">It</answer>
+    <answer correct="true">What</answer>
+    <explanation lang="he">What בתחילת משפט פירושה הדבר ש-: הדבר שאני הכי צריך הוא חופשה.</explanation>
+  </question>
+  <question id="bagrut_english_199" level="5">
+    <prompt lang="he">מה פירוש המילה deter במשפט: Fear of punishment did not deter him</prompt>
+    <answer correct="false">לרגש</answer>
+    <answer correct="false">לבלבל</answer>
+    <answer correct="true">להרתיע</answer>
+    <answer correct="false">לתאר</answer>
+    <explanation lang="he">deter פירושו להרתיע, לגרום למישהו לוותר על פעולה.</explanation>
+  </question>
+  <question id="bagrut_english_200" level="5">
+    <prompt lang="he">השלימו: ___ I in your position, I would accept the offer</prompt>
+    <answer correct="false">If</answer>
+    <answer correct="false">Should</answer>
+    <answer correct="true">Were</answer>
+    <answer correct="false">Had</answer>
+    <explanation lang="he">Were בתחילת משפט היא צורה הפוכה של If I were: אילו הייתי במקומכם.</explanation>
+  </question>
+</question-bank>

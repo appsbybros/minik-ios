@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_nodejs_001" level="1">
+    <prompt lang="he">איזו פקודה מריצה את הקובץ app.js עם Node.js?</prompt>
+    <answer correct="false">npm app.js</answer>
+    <answer correct="false">run app.js</answer>
+    <answer correct="false">open app.js</answer>
+    <answer correct="true">node app.js</answer>
+    <explanation lang="he">הפקודה node ואחריה שם קובץ מריצה את הקוד שבו. npm משמש לניהול חבילות ולהרצת scripts.</explanation>
+  </question>
+  <question id="prog_nodejs_002" level="1">
+    <prompt lang="he">איזו פקודה מציגה את גרסת Node.js המותקנת?</prompt>
+    <answer correct="true">node --version</answer>
+    <answer correct="false">node --about</answer>
+    <answer correct="false">npm --node-info</answer>
+    <answer correct="false">node --installed</answer>
+    <explanation lang="he">node --version, או בקיצור node -v, מדפיסה את הגרסה, למשל v24.1.0.</explanation>
+  </question>
+  <question id="prog_nodejs_003" level="1">
+    <prompt lang="he">איזה קובץ מתאר פרויקט Node.js, את ה-scripts שלו ואת התלויות שלו?</prompt>
+    <answer correct="false">node.config</answer>
+    <answer correct="true">package.json</answer>
+    <answer correct="false">project.xml</answer>
+    <answer correct="false">modules.txt</answer>
+    <explanation lang="he">package.json מכיל את שם הפרויקט, הגרסה, ה-scripts והחבילות שהפרויקט צריך.</explanation>
+  </question>
+  <question id="prog_nodejs_004" level="1">
+    <prompt lang="he">איזו פקודה יוצרת קובץ package.json עם ערכי ברירת מחדל?</prompt>
+    <answer correct="false">npm make</answer>
+    <answer correct="true">npm init -y</answer>
+    <answer correct="false">node --init-project</answer>
+    <answer correct="false">npm start -y</answer>
+    <explanation lang="he">npm init שואלת שאלות על הפרויקט, והדגל -y מדלג עליהן ויוצר package.json עם ערכי ברירת מחדל.</explanation>
+  </question>
+  <question id="prog_nodejs_005" level="1">
+    <prompt lang="he">באיזו תיקייה npm שומר את החבילות שהותקנו בפרויקט?</prompt>
+    <answer correct="false">packages</answer>
+    <answer correct="false">lib</answer>
+    <answer correct="true">node_modules</answer>
+    <answer correct="false">npm_cache</answer>
+    <explanation lang="he">npm install מוריד את החבילות לתיקייה node_modules שבפרויקט, ומשם require ו-import מוצאים אותן.</explanation>
+  </question>
+  <question id="prog_nodejs_006" level="1">
+    <prompt lang="he">איזו פקודה מוסיפה לפרויקט את החבילה express?</prompt>
+    <answer correct="false">node install express</answer>
+    <answer correct="false">npm download express</answer>
+    <answer correct="false">npm require express</answer>
+    <answer correct="true">npm install express</answer>
+    <explanation lang="he">npm install express מוריד את החבילה ל-node_modules ומוסיף אותה ל-dependencies ב-package.json.</explanation>
+  </question>
+  <question id="prog_nodejs_007" level="1">
+    <prompt lang="he">איזה אובייקט מחזיק את משתני הסביבה ב-Node.js?</prompt>
+    <answer correct="false">window.env</answer>
+    <answer correct="true">process.env</answer>
+    <answer correct="false">os.vars</answer>
+    <answer correct="false">node.env</answer>
+    <explanation lang="he">process.env הוא אובייקט עם כל משתני הסביבה של התהליך, למשל process.env.PORT.</explanation>
+  </question>
+  <question id="prog_nodejs_008" level="1">
+    <prompt lang="he">מה קורה כשמקלידים node בטרמינל בלי שם של קובץ?</prompt>
+    <answer correct="false">מוצגת שגיאה על קובץ חסר בשורת הפקודה</answer>
+    <answer correct="false">אתר npm נפתח בדפדפן ברירת המחדל</answer>
+    <answer correct="false">Node.js בודק ומתקין עדכונים זמינים</answer>
+    <answer correct="true">נפתחת שורת פקודה אינטראקטיבית (REPL)</answer>
+    <explanation lang="he">בלי קובץ, node פותח REPL שמריץ כל שורת JavaScript מיד. יוצאים ממנו עם .exit או עם Ctrl+C פעמיים.</explanation>
+  </question>
+  <question id="prog_nodejs_009" level="1">
+    <prompt lang="he">איזה מודול מובנה קורא קבצים וכותב אותם?</prompt>
+    <answer correct="false">http</answer>
+    <answer correct="false">path</answer>
+    <answer correct="true">fs</answer>
+    <answer correct="false">events</answer>
+    <explanation lang="he">fs (קיצור של file system) מספק פונקציות כמו readFile ו-writeFile לעבודה עם קבצים ותיקיות.</explanation>
+  </question>
+  <question id="prog_nodejs_010" level="1">
+    <prompt lang="he">איזה מודול מובנה יוצר שרת אינטרנט בלי חבילות נוספות?</prompt>
+    <answer correct="true">http</answer>
+    <answer correct="false">fs</answer>
+    <answer correct="false">crypto</answer>
+    <answer correct="false">events</answer>
+    <explanation lang="he">http.createServer יוצר שרת שמקבל בקשות HTTP ושולח תשובות, בלי להתקין שום דבר.</explanation>
+  </question>
+  <question id="prog_nodejs_011" level="1">
+    <prompt lang="he">איזו פקודה מריצה את ה-script בשם start מתוך package.json?</prompt>
+    <answer correct="false">node start</answer>
+    <answer correct="false">npm launch</answer>
+    <answer correct="true">npm start</answer>
+    <answer correct="false">npm run-server</answer>
+    <explanation lang="he">npm start מריץ את scripts.start. ל-start ול-test יש קיצורים כאלה, ושאר ה-scripts רצים עם npm run.</explanation>
+  </question>
+  <question id="prog_nodejs_012" level="1">
+    <prompt lang="he">איזו פקודה מריצה script בשם build מתוך package.json?</prompt>
+    <answer correct="false">npm build-script</answer>
+    <answer correct="false">node build</answer>
+    <answer correct="true">npm run build</answer>
+    <answer correct="false">npm exec-build</answer>
+    <explanation lang="he">npm run ואחריו שם ה-script מריץ את הפקודה שמוגדרת לו בשדה scripts ב-package.json.</explanation>
+  </question>
+  <question id="prog_nodejs_013" level="1">
+    <prompt lang="he">האם כדאי לשמור את התיקייה node_modules ב-git?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="true">לא, npm install בונה אותה מחדש</answer>
+    <answer correct="false">רק ב-Windows</answer>
+    <answer correct="false">רק את התיקייה .bin שבה</answer>
+    <explanation lang="he">node_modules גדולה ונבנית מחדש מ-package.json ומקובץ ה-lock, ולכן מוסיפים אותה ל-.gitignore.</explanation>
+  </question>
+  <question id="prog_nodejs_014" level="1">
+    <prompt lang="he">איזו פקודה מתקינה את כל התלויות שרשומות ב-package.json?</prompt>
+    <answer correct="false">npm restore</answer>
+    <answer correct="false">node install</answer>
+    <answer correct="true">npm install</answer>
+    <answer correct="false">npm update-all</answer>
+    <explanation lang="he">npm install בלי שם חבילה קורא את package.json ואת קובץ ה-lock ומתקין את כל מה שרשום בהם.</explanation>
+  </question>
+  <question id="prog_nodejs_015" level="1">
+    <prompt lang="he">כשמריצים node app.js, איפה מופיע הפלט של console.log?</prompt>
+    <answer correct="false">בחלון דפדפן</answer>
+    <answer correct="false">בקובץ log</answer>
+    <answer correct="false">בתוך package.json</answer>
+    <answer correct="true">בטרמינל</answer>
+    <explanation lang="he">ב-Node.js אין חלון דפדפן, ו-console.log כותב לפלט הסטנדרטי (stdout), שמוצג בטרמינל.</explanation>
+  </question>
+  <question id="prog_nodejs_016" level="1">
+    <prompt lang="he">איך עוצרים שרת Node.js שרץ בטרמינל?</prompt>
+    <answer correct="false">Ctrl+S</answer>
+    <answer correct="true">Ctrl+C</answer>
+    <answer correct="false">Ctrl+V</answer>
+    <answer correct="false">Esc</answer>
+    <explanation lang="he">Ctrl+C שולח לתהליך אות עצירה (SIGINT), ו-Node.js נסגר אם הקוד לא מטפל באות הזה בעצמו.</explanation>
+  </question>
+  <question id="prog_nodejs_017" level="1">
+    <prompt lang="he">מה עושה process.exit()?</prompt>
+    <answer correct="false">סוגר רק את הקבצים הפתוחים</answer>
+    <answer correct="false">מריץ את הסקריפט מחדש מההתחלה</answer>
+    <answer correct="false">מדפיס את קוד היציאה</answer>
+    <answer correct="true">מסיים את התהליך של Node.js</answer>
+    <explanation lang="he">process.exit מסיים את התהליך מיד. אפשר להעביר לו קוד יציאה: 0 להצלחה, ומספר אחר לכישלון.</explanation>
+  </question>
+  <question id="prog_nodejs_018" level="1">
+    <prompt lang="he">מה פירוש LTS בשם "Node.js 24 LTS"?</prompt>
+    <answer correct="false">Latest Test Snapshot</answer>
+    <answer correct="true">Long-Term Support</answer>
+    <answer correct="false">Low-Traffic Server</answer>
+    <answer correct="false">Linked Type System</answer>
+    <explanation lang="he">גרסת LTS מקבלת תיקוני באגים ואבטחה לאורך זמן, ולכן היא מומלצת לשרתים בסביבת ייצור.</explanation>
+  </question>
+  <question id="prog_nodejs_019" level="1">
+    <prompt lang="he">איזה שדה ב-package.json מפרט את החבילות שהאפליקציה צריכה כדי לרוץ?</prompt>
+    <answer correct="false">requirements</answer>
+    <answer correct="false">modules</answer>
+    <answer correct="true">dependencies</answer>
+    <answer correct="false">installs</answer>
+    <explanation lang="he">dependencies מפרט את החבילות והגרסאות שהקוד צריך בזמן ריצה. npm install מוסיף לשם חבילות חדשות.</explanation>
+  </question>
+  <question id="prog_nodejs_020" level="1">
+    <prompt lang="he">const text = fs.readFileSync("a.txt", "utf8"); מה יש ב-text?</prompt>
+    <answer correct="true">תוכן הקובץ כמחרוזת</answer>
+    <answer correct="false">גודל הקובץ בבתים</answer>
+    <answer correct="false">Promise של תוכן הקובץ</answer>
+    <answer correct="false">הנתיב המלא של הקובץ</answer>
+    <explanation lang="he">readFileSync קורא את כל הקובץ ומחזיר אותו. עם הקידוד "utf8" התוצאה היא מחרוזת ולא Buffer.</explanation>
+  </question>
+  <question id="prog_nodejs_021" level="1">
+    <prompt lang="he">מה עושה fs.writeFileSync("a.txt", "hi") אם הקובץ a.txt כבר קיים?</prompt>
+    <answer correct="true">מחליף את התוכן שלו ב-hi</answer>
+    <answer correct="false">מוסיף hi בסוף הקובץ הקיים</answer>
+    <answer correct="false">זורק שגיאה כי הקובץ קיים</answer>
+    <answer correct="false">יוצר עותק שני של a.txt לצד הקובץ</answer>
+    <explanation lang="he">writeFileSync יוצר את הקובץ אם הוא חסר, ואם הוא קיים, דורס את כל התוכן הקודם שלו.</explanation>
+  </question>
+  <question id="prog_nodejs_022" level="1">
+    <prompt lang="he">איזו פונקציה של fs מוסיפה טקסט לסוף של קובץ?</prompt>
+    <answer correct="false">fs.writeFileSync</answer>
+    <answer correct="true">fs.appendFileSync</answer>
+    <answer correct="false">fs.pushFileSync</answer>
+    <answer correct="false">fs.extendFileSync</answer>
+    <explanation lang="he">appendFileSync כותב בסוף הקובץ בלי למחוק את מה שכבר כתוב בו, ויוצר את הקובץ אם הוא לא קיים.</explanation>
+  </question>
+  <question id="prog_nodejs_023" level="1">
+    <prompt lang="he">איזו פונקציה של fs בודקת אם נתיב קיים ומחזירה true או false?</prompt>
+    <answer correct="true">fs.existsSync</answer>
+    <answer correct="false">fs.isThereSync</answer>
+    <answer correct="false">fs.checkPathSync</answer>
+    <answer correct="false">fs.findSync</answer>
+    <explanation lang="he">fs.existsSync(path) מחזירה true אם יש קובץ או תיקייה בנתיב הזה, ו-false אם אין.</explanation>
+  </question>
+  <question id="prog_nodejs_024" level="1">
+    <prompt lang="he">שרת מאזין לפורט 3000 במחשב המקומי. איזו כתובת פותחת אותו בדפדפן?</prompt>
+    <answer correct="false">http://3000.local</answer>
+    <answer correct="false">http://node:3000</answer>
+    <answer correct="false">file://3000</answer>
+    <answer correct="true">http://localhost:3000</answer>
+    <explanation lang="he">localhost הוא השם של המחשב המקומי, והמספר שאחרי הנקודתיים הוא הפורט שהשרת מאזין לו.</explanation>
+  </question>
+  <question id="prog_nodejs_025" level="1">
+    <prompt lang="he">איזו מתודה גורמת לשרת http להתחיל לקבל חיבורים?</prompt>
+    <answer correct="false">server.start(3000)</answer>
+    <answer correct="false">server.open(3000)</answer>
+    <answer correct="false">server.run(3000)</answer>
+    <answer correct="true">server.listen(3000)</answer>
+    <explanation lang="he">listen מחבר את השרת לפורט ומתחיל לקבל בקשות. כל עוד השרת מאזין, התהליך ממשיך לרוץ.</explanation>
+  </question>
+  <question id="prog_nodejs_026" level="1">
+    <prompt lang="he">בתוך handler של שרת http, מה עושה res.end("Hello")?</prompt>
+    <answer correct="true">שולח Hello ומסיים את התשובה</answer>
+    <answer correct="false">סוגר את כל השרת אחרי Hello</answer>
+    <answer correct="false">מדפיס Hello בטרמינל של השרת</answer>
+    <answer correct="false">מסיים את הבקשה בלי לשלוח כלום</answer>
+    <explanation lang="he">res.end שולח את הנתונים האחרונים ומסמן שהתשובה הסתיימה. בלי קריאה ל-end הלקוח ממשיך לחכות.</explanation>
+  </question>
+  <question id="prog_nodejs_027" level="1">
+    <prompt lang="he">איזה מודול מובנה נותן מידע על מערכת ההפעלה?</prompt>
+    <answer correct="false">fs</answer>
+    <answer correct="false">http</answer>
+    <answer correct="false">events</answer>
+    <answer correct="true">os</answer>
+    <explanation lang="he">המודול os מספק פרטים כמו os.platform(), os.cpus() ו-os.homedir() על המחשב שהקוד רץ בו.</explanation>
+  </question>
+  <question id="prog_nodejs_028" level="1">
+    <prompt lang="he">מה נמצא ב-npm registry?</prompt>
+    <answer correct="true">חבילות ציבוריות ש-npm יכול להתקין</answer>
+    <answer correct="false">גיבוי של קוד המקור של הפרויקט</answer>
+    <answer correct="false">רק קובצי ההתקנה של Node.js לכל מערכת</answer>
+    <answer correct="false">משתני הסביבה של המחשב</answer>
+    <explanation lang="he">ה-registry הוא מאגר מקוון של חבילות. npm install מוריד ממנו חבילות, ו-npm publish מעלה אליו חבילות.</explanation>
+  </question>
+  <question id="prog_nodejs_029" level="1">
+    <prompt lang="he">בקובץ CommonJS, איזה משתנה מחזיק את התיקייה של הקובץ הנוכחי?</prompt>
+    <answer correct="false">__folder</answer>
+    <answer correct="false">__path</answer>
+    <answer correct="true">__dirname</answer>
+    <answer correct="false">this.dir</answer>
+    <explanation lang="he">__dirname הוא הנתיב המלא של התיקייה שבה נמצא הקובץ, ו-__filename הוא הנתיב של הקובץ עצמו.</explanation>
+  </question>
+  <question id="prog_nodejs_030" level="1">
+    <prompt lang="he">מה קורה כשלסקריפט Node.js לא נשארה עבודה (אין טיימרים, שרתים או פעולות ממתינות)?</prompt>
+    <answer correct="true">התהליך מסתיים מעצמו</answer>
+    <answer correct="false">הוא מחכה ל-Ctrl+C</answer>
+    <answer correct="false">הוא רץ שוב מההתחלה</answer>
+    <answer correct="false">הוא זורק שגיאה</answer>
+    <explanation lang="he">Node.js ממשיך לרוץ רק כל עוד יש עבודה בלולאת האירועים. כשהיא ריקה, התהליך מסתיים לבד.</explanation>
+  </question>
+  <question id="prog_nodejs_031" level="1">
+    <prompt lang="he">איזו פקודה מסירה את החבילה lodash מהפרויקט?</prompt>
+    <answer correct="false">npm delete lodash --save</answer>
+    <answer correct="false">node uninstall lodash</answer>
+    <answer correct="true">npm uninstall lodash</answer>
+    <answer correct="false">npm drop lodash --save</answer>
+    <explanation lang="he">npm uninstall מוחק את החבילה מ-node_modules ומסיר אותה מ-package.json ומקובץ ה-lock.</explanation>
+  </question>
+  <question id="prog_nodejs_032" level="1">
+    <prompt lang="he">איזה קובץ רושם את הגרסאות המדויקות ש-npm התקין?</prompt>
+    <answer correct="true">package-lock.json</answer>
+    <answer correct="false">package.json</answer>
+    <answer correct="false">versions.txt</answer>
+    <answer correct="false">node_modules.json</answer>
+    <explanation lang="he">ב-package.json יש טווחי גרסאות, ו-package-lock.json רושם את הגרסה המדויקת שהותקנה מכל חבילה.</explanation>
+  </question>
+  <question id="prog_nodejs_033" level="1">
+    <prompt lang="he">איזו מתודה של המודול path מחברת שמות של תיקיות וקבצים לנתיב אחד?</prompt>
+    <answer correct="false">path.concat</answer>
+    <answer correct="true">path.join</answer>
+    <answer correct="false">path.append</answer>
+    <answer correct="false">path.merge</answer>
+    <explanation lang="he">path.join מחבר את החלקים עם התו המפריד הנכון למערכת ההפעלה, / או \, ומסדר נקודות ולוכסנים כפולים.</explanation>
+  </question>
+  <question id="prog_nodejs_034" level="1">
+    <prompt lang="he">איזה מנוע JavaScript מריץ את הקוד ב-Node.js?</prompt>
+    <answer correct="true">V8</answer>
+    <answer correct="false">SpiderMonkey</answer>
+    <answer correct="false">JavaScriptCore</answer>
+    <answer correct="false">Chakra</answer>
+    <explanation lang="he">Node.js בנוי על V8, המנוע של Google שמריץ JavaScript גם בדפדפן Chrome.</explanation>
+  </question>
+  <question id="prog_nodejs_035" level="1">
+    <prompt lang="he">איזה אובייקט של הדפדפן לא קיים ב-Node.js?</prompt>
+    <answer correct="false">console</answer>
+    <answer correct="false">JSON</answer>
+    <answer correct="true">document</answer>
+    <answer correct="false">Math</answer>
+    <explanation lang="he">ב-Node.js אין דף אינטרנט, ולכן אין DOM ואין document. לעומת זאת console, JSON ו-Math קיימים בשניהם.</explanation>
+  </question>
+  <question id="prog_nodejs_036" level="1">
+    <prompt lang="he">מה מחזיר path.extname("photo.jpg")?</prompt>
+    <answer correct="false">"jpg"</answer>
+    <answer correct="true">".jpg"</answer>
+    <answer correct="false">"photo"</answer>
+    <answer correct="false">"photo.jpg"</answer>
+    <explanation lang="he">extname מחזיר את הסיומת של הקובץ כולל הנקודה. אם אין סיומת, הוא מחזיר מחרוזת ריקה.</explanation>
+  </question>
+  <question id="prog_nodejs_037" level="1">
+    <prompt lang="he">מה עושה fs.mkdirSync("logs")?</prompt>
+    <answer correct="false">יוצר קובץ בשם logs</answer>
+    <answer correct="false">פותח את התיקייה logs</answer>
+    <answer correct="true">יוצר תיקייה בשם logs</answer>
+    <answer correct="false">מוחק את התיקייה logs</answer>
+    <explanation lang="he">mkdir הוא קיצור של make directory. עם האפשרות { recursive: true } הוא יוצר גם תיקיות ביניים חסרות.</explanation>
+  </question>
+  <question id="prog_nodejs_038" level="1">
+    <prompt lang="he">מה מחזיר fs.readdirSync(".")?</prompt>
+    <answer correct="false">את הטקסט של כל קובץ</answer>
+    <answer correct="true">מערך עם שמות הפריטים בתיקייה</answer>
+    <answer correct="false">את מספר הקבצים שבתיקייה</answer>
+    <answer correct="false">את גודל התיקייה</answer>
+    <explanation lang="he">readdirSync מחזיר מערך של שמות הקבצים והתיקיות שבתיקייה, ו-"." היא תיקיית העבודה הנוכחית.</explanation>
+  </question>
+  <question id="prog_nodejs_039" level="1">
+    <prompt lang="he">מה עושה fs.unlinkSync("old.txt")?</prompt>
+    <answer correct="false">מרוקן את הקובץ</answer>
+    <answer correct="false">מעביר אותו לסל המחזור</answer>
+    <answer correct="false">מנתק אותו מ-git</answer>
+    <answer correct="true">מוחק את הקובץ</answer>
+    <explanation lang="he">unlink מוחק קובץ לצמיתות, בלי לעבור דרך סל המחזור. לתיקיות משתמשים ב-fs.rmSync.</explanation>
+  </question>
+  <question id="prog_nodejs_040" level="1">
+    <prompt lang="he">איזה מודול מובנה יוצר hash ומזהים אקראיים?</prompt>
+    <answer correct="false">os</answer>
+    <answer correct="false">path</answer>
+    <answer correct="false">util</answer>
+    <answer correct="true">crypto</answer>
+    <explanation lang="he">crypto מספק פונקציות כמו createHash ו-randomUUID לחישוב hash, להצפנה וליצירת ערכים אקראיים בטוחים.</explanation>
+  </question>
+  <question id="prog_nodejs_041" level="2">
+    <prompt lang="he">מריצים node app.js hello. איך הקוד ב-app.js קורא את hello?</prompt>
+    <answer correct="false">process.argv[0]</answer>
+    <answer correct="false">process.argv[1]</answer>
+    <answer correct="true">process.argv[2]</answer>
+    <answer correct="false">process.args.first</answer>
+    <explanation lang="he">ב-argv[0] נמצא הנתיב של node וב-argv[1] הנתיב של הסקריפט, ולכן הארגומנט הראשון שמעבירים הוא argv[2].</explanation>
+  </question>
+  <question id="prog_nodejs_042" level="2">
+    <prompt lang="he">מה עושה השדה "type": "module" ב-package.json?</prompt>
+    <answer correct="true">קובצי .js נטענים כ-ES modules</answer>
+    <answer correct="false">מפעיל בדיקות טיפוסים של TypeScript</answer>
+    <answer correct="false">מסמן את החבילה כמודול פרטי</answer>
+    <answer correct="false">מאחד את כל הקבצים למודול אחד גדול</answer>
+    <explanation lang="he">עם "type": "module", קובצי .js בחבילה הם ES modules ומשתמשים ב-import. בלי השדה הם CommonJS.</explanation>
+  </question>
+  <question id="prog_nodejs_043" level="2">
+    <prompt lang="he">איזו סיומת קובץ נטענת תמיד כ-ES module ב-Node.js?</prompt>
+    <answer correct="false">.cjs</answer>
+    <answer correct="true">.mjs</answer>
+    <answer correct="false">.jsx</answer>
+    <answer correct="false">.node</answer>
+    <explanation lang="he">קובץ .mjs הוא תמיד ES module וקובץ .cjs הוא תמיד CommonJS, בלי קשר לשדה type ב-package.json.</explanation>
+  </question>
+  <question id="prog_nodejs_044" level="2">
+    <prompt lang="he">מה בדרך כלל רושמים ב-devDependencies?</prompt>
+    <answer correct="false">את ה-framework של השרת</answer>
+    <answer correct="false">את הדרייבר של מסד הנתונים</answer>
+    <answer correct="true">כלים לבדיקות ולבנייה, כמו linter</answer>
+    <answer correct="false">חבילות שצריך להתקין לפני כל השאר</answer>
+    <explanation lang="he">devDependencies הן חבילות שצריך רק בפיתוח, כמו כלי בדיקות ו-linter. בהתקנה לייצור אפשר לדלג עליהן.</explanation>
+  </question>
+  <question id="prog_nodejs_045" level="2">
+    <prompt lang="he">איזו פקודה מוסיפה את החבילה vitest ל-devDependencies?</prompt>
+    <answer correct="true">npm install -D vitest</answer>
+    <answer correct="false">npm install -g vitest</answer>
+    <answer correct="false">npm dev vitest</answer>
+    <answer correct="false">npm save vitest</answer>
+    <explanation lang="he">הדגל -D, או בשמו המלא --save-dev, שומר את החבילה ב-devDependencies במקום ב-dependencies.</explanation>
+  </question>
+  <question id="prog_nodejs_046" level="2">
+    <prompt lang="he">מה עושה npx?</prompt>
+    <answer correct="false">מעדכן את npm עצמו לגרסה האחרונה</answer>
+    <answer correct="false">מפרסם חבילה ב-registry של npm</answer>
+    <answer correct="true">מריץ פקודה של חבילה בלי התקנה גלובלית</answer>
+    <answer correct="false">מוחק מ-node_modules חבילות שלא בשימוש</answer>
+    <explanation lang="he">npx מריץ פקודה מחבילה, למשל npx prettier. אם החבילה לא מותקנת בפרויקט, הוא מוריד אותה באופן זמני.</explanation>
+  </question>
+  <question id="prog_nodejs_047" level="2">
+    <prompt lang="he">מה עושה npm install -g typescript?</prompt>
+    <answer correct="true">מתקין את החבילה גלובלית, כפקודה</answer>
+    <answer correct="false">מוסיף אותה ל-devDependencies של הפרויקט</answer>
+    <answer correct="false">מתקין אותה רק לתיקייה הזאת</answer>
+    <answer correct="false">מתקין גם את Node.js החדש</answer>
+    <explanation lang="he">התקנה גלובלית שמה את החבילה מחוץ לפרויקט, כך שהפקודה שלה, כאן tsc, זמינה בכל תיקייה.</explanation>
+  </question>
+  <question id="prog_nodejs_048" level="2">
+    <prompt lang="he">מה מדפיסה הפקודה node -p "2 + 3"?</prompt>
+    <answer correct="false">2 + 3</answer>
+    <answer correct="false">23</answer>
+    <answer correct="false">כלום</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">הדגל -p מריץ את הקוד ומדפיס את התוצאה שלו, ו-2 + 3 הוא 5. הדגל -e מריץ קוד בלי להדפיס את התוצאה.</explanation>
+  </question>
+  <question id="prog_nodejs_049" level="2">
+    <prompt lang="he">איך Node.js מריץ את קוד ה-JavaScript של אפליקציה?</prompt>
+    <answer correct="false">על הרבה threads במקביל, אחד לכל בקשה</answer>
+    <answer correct="false">בתהליך נפרד של מערכת ההפעלה לכל פונקציה</answer>
+    <answer correct="true">על thread ראשי אחד עם לולאת אירועים</answer>
+    <answer correct="false">בתוך דפדפן מוסתר</answer>
+    <explanation lang="he">הקוד רץ על thread אחד, ולולאת האירועים מריצה callbacks כשפעולות קלט ופלט מסתיימות, בלי לחכות להן.</explanation>
+  </question>
+  <question id="prog_nodejs_050" level="2">
+    <prompt lang="he">מה Node.js עושה בזמן ש-fs.readFile מחכה לדיסק?</prompt>
+    <answer correct="false">עוצר את כל הקוד עד שהקובץ מגיע</answer>
+    <answer correct="true">ממשיך להריץ קוד ואירועים אחרים</answer>
+    <answer correct="false">פותח תהליך חדש</answer>
+    <answer correct="false">מאתחל את לולאת האירועים</answer>
+    <explanation lang="he">readFile לא חוסם: הקריאה מהדיסק נעשית ברקע, והקוד והבקשות האחרים ממשיכים לרוץ עד שה-callback נקרא.</explanation>
+  </question>
+  <question id="prog_nodejs_051" level="2">
+    <prompt lang="he">fs.readFile("a.txt", "utf8", (err, data) =&gt; {}); מה הערך של err כשהקריאה מצליחה?</prompt>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">Error ריק</answer>
+    <explanation lang="he">ב-callback בסגנון error-first, הארגומנט הראשון הוא השגיאה. כשהפעולה מצליחה הוא null, והנתונים מגיעים בשני.</explanation>
+  </question>
+  <question id="prog_nodejs_052" level="2">
+    <prompt lang="he">מאיזה מודול מייבאים את גרסאות ה-Promise של פונקציות fs?</prompt>
+    <answer correct="false">node:fs/async</answer>
+    <answer correct="false">node:promises/fs</answer>
+    <answer correct="false">node:fs-promise</answer>
+    <answer correct="true">node:fs/promises</answer>
+    <explanation lang="he">ב-node:fs/promises כל פונקציה מחזירה Promise, ולכן אפשר לכתוב await readFile(path, "utf8").</explanation>
+  </question>
+  <question id="prog_nodejs_053" level="2">
+    <prompt lang="he">מה המשמעות של הקידומת node: בשורה import fs from "node:fs"?</prompt>
+    <answer correct="false">fs נטען מ-npm</answer>
+    <answer correct="false">נטענת הגרסה החדשה ביותר של fs מ-npm</answer>
+    <answer correct="true">תמיד נטען המודול המובנה</answer>
+    <answer correct="false">fs נטען רק כשמשתמשים בו בפעם הראשונה</answer>
+    <explanation lang="he">הקידומת node: מבטיחה שייטען המודול המובנה של Node.js ולא חבילה מ-node_modules עם שם דומה.</explanation>
+  </question>
+  <question id="prog_nodejs_054" level="2">
+    <prompt lang="he">מה מחזיר path.basename("/a/b/c.txt")?</prompt>
+    <answer correct="false">"/a/b"</answer>
+    <answer correct="true">"c.txt"</answer>
+    <answer correct="false">"c"</answer>
+    <answer correct="false">"txt"</answer>
+    <explanation lang="he">basename מחזיר את החלק האחרון בנתיב, כלומר את שם הקובץ עם הסיומת. path.dirname מחזיר את "/a/b".</explanation>
+  </question>
+  <question id="prog_nodejs_055" level="2">
+    <prompt lang="he">איזו מתודה של EventEmitter מפעילה את כל המאזינים של אירוע?</prompt>
+    <answer correct="false">broadcast</answer>
+    <answer correct="false">listen</answer>
+    <answer correct="false">trigger</answer>
+    <answer correct="true">emit</answer>
+    <explanation lang="he">emitter.on("x", fn) רושם מאזין, ו-emitter.emit("x", data) קורא לכל המאזינים של x לפי סדר הרישום.</explanation>
+  </question>
+  <question id="prog_nodejs_056" level="2">
+    <prompt lang="he">לאן console.error כותב את הפלט שלו?</prompt>
+    <answer correct="false">לקובץ error.log בתיקיית הפרויקט</answer>
+    <answer correct="false">לפלט הסטנדרטי (stdout)</answer>
+    <answer correct="true">לפלט השגיאות הסטנדרטי (stderr)</answer>
+    <answer correct="false">לקונסולה של הדפדפן</answer>
+    <explanation lang="he">console.log כותב ל-stdout ו-console.error כותב ל-stderr, כך שאפשר להפנות הודעות שגיאה למקום נפרד.</explanation>
+  </question>
+  <question id="prog_nodejs_057" level="2">
+    <prompt lang="he">מה עושה הפקודה node --watch server.js?</prompt>
+    <answer correct="false">מריצה פעם אחת עם יותר לוגים של דיבאג</answer>
+    <answer correct="true">מפעילה מחדש כשהקבצים משתנים</answer>
+    <answer correct="false">מריצה ברקע</answer>
+    <answer correct="false">מציגה בטרמינל את צריכת הזיכרון בזמן אמת</answer>
+    <explanation lang="he">במצב watch, Node.js עוקב אחרי הקובץ ואחרי הקבצים שהוא מייבא, ומפעיל את התהליך מחדש בכל שינוי, בלי nodemon.</explanation>
+  </question>
+  <question id="prog_nodejs_058" level="2">
+    <prompt lang="he">איזו פקודה טוענת משתנים מהקובץ .env בהפעלה של app.js?</prompt>
+    <answer correct="false">node app.js .env</answer>
+    <answer correct="false">node --dotenv=.env app.js</answer>
+    <answer correct="false">node --load-env=.env app.js</answer>
+    <answer correct="true">node --env-file=.env app.js</answer>
+    <explanation lang="he">מאז Node.js 20.6, הדגל --env-file קורא שורות KEY=value לתוך process.env, בלי צורך בחבילה dotenv.</explanation>
+  </question>
+  <question id="prog_nodejs_059" level="2">
+    <prompt lang="he">איזה קוד סטטוס של HTTP פירושו "לא נמצא"?</prompt>
+    <answer correct="true">404</answer>
+    <answer correct="false">500</answer>
+    <answer correct="false">200</answer>
+    <answer correct="false">301</answer>
+    <explanation lang="he">404 Not Found אומר שהשרת לא מצא כלום בכתובת שהתבקשה, למשל נתיב שלא קיים.</explanation>
+  </question>
+  <question id="prog_nodejs_060" level="2">
+    <prompt lang="he">איזה קוד סטטוס פירושו שגיאה לא צפויה בשרת?</prompt>
+    <answer correct="false">404</answer>
+    <answer correct="false">201</answer>
+    <answer correct="false">302</answer>
+    <answer correct="true">500</answer>
+    <explanation lang="he">500 Internal Server Error אומר שמשהו נכשל בצד השרת, למשל exception שלא טופל, ולא שהבקשה שגויה.</explanation>
+  </question>
+  <question id="prog_nodejs_061" level="2">
+    <prompt lang="he">ב-REST API, באיזו מתודת HTTP יוצרים בדרך כלל פריט חדש?</prompt>
+    <answer correct="true">POST</answer>
+    <answer correct="false">GET</answer>
+    <answer correct="false">DELETE</answer>
+    <answer correct="false">HEAD</answer>
+    <explanation lang="he">POST שולח נתונים ליצירת משאב חדש, למשל POST /users. GET קורא, PUT ו-PATCH מעדכנים ו-DELETE מוחק.</explanation>
+  </question>
+  <question id="prog_nodejs_062" level="2">
+    <prompt lang="he">איזו מתודת HTTP אמורה רק לקרוא נתונים בלי לשנות אותם?</prompt>
+    <answer correct="false">POST</answer>
+    <answer correct="false">PATCH</answer>
+    <answer correct="false">DELETE</answer>
+    <answer correct="true">GET</answer>
+    <explanation lang="he">GET היא מתודה "בטוחה": היא מבקשת לקבל נתונים ולא אמורה לשנות שום דבר בשרת.</explanation>
+  </question>
+  <question id="prog_nodejs_063" level="2">
+    <prompt lang="he">מה זה Express?</prompt>
+    <answer correct="false">מסד נתונים שנבנה במיוחד בשביל Node.js</answer>
+    <answer correct="false">מנוע JavaScript</answer>
+    <answer correct="true">framework מינימלי לשרתי web ב-Node.js</answer>
+    <answer correct="false">מנהל חבילות כמו npm</answer>
+    <explanation lang="he">Express מוסיף מעל המודול http ניתוב לפי נתיב ומתודה, middleware ועזרים כמו res.json.</explanation>
+  </question>
+  <question id="prog_nodejs_064" level="2">
+    <prompt lang="he">app.get("/hi", (req, res) =&gt; res.send("Hello")); מה מקבלת בקשת GET /hi?</prompt>
+    <answer correct="false">את הטקסט hi</answer>
+    <answer correct="true">את הטקסט Hello</answer>
+    <answer correct="false">דף ריק</answer>
+    <answer correct="false">שגיאת 404 Not Found</answer>
+    <explanation lang="he">הנתיב /hi עם המתודה GET מתאים ל-route, וה-handler שולח את Hello כגוף התשובה עם סטטוס 200.</explanation>
+  </question>
+  <question id="prog_nodejs_065" level="2">
+    <prompt lang="he">איזו מתודה ב-Express שולחת אובייקט JavaScript כתשובת JSON?</prompt>
+    <answer correct="false">res.write(obj)</answer>
+    <answer correct="true">res.json(obj)</answer>
+    <answer correct="false">res.object(obj)</answer>
+    <answer correct="false">res.end(obj)</answer>
+    <explanation lang="he">res.json ממיר את האובייקט ל-JSON, מגדיר Content-Type: application/json ושולח את התשובה.</explanation>
+  </question>
+  <question id="prog_nodejs_066" level="2">
+    <prompt lang="he">למה שרת צריך לשמור hash של סיסמאות ולא את הסיסמאות עצמן?</prompt>
+    <answer correct="false">hash תופס פחות מקום במסד הנתונים</answer>
+    <answer correct="false">hash מאיץ את בדיקת ההתחברות</answer>
+    <answer correct="false">דפדפנים דורשים זאת בטופסי התחברות</answer>
+    <answer correct="true">דליפה לא תחשוף את הסיסמאות</answer>
+    <explanation lang="he">מ-hash אי אפשר לשחזר את הסיסמה. בהתחברות מחשבים hash לסיסמה שהוקלדה ומשווים אותו ל-hash השמור.</explanation>
+  </question>
+  <question id="prog_nodejs_067" level="2">
+    <prompt lang="he">למה שומרים את הסיסמה של מסד הנתונים במשתנה סביבה?</prompt>
+    <answer correct="true">כדי שסודות לא יופיעו בקוד וב-git</answer>
+    <answer correct="false">כי זה מאיץ את השאילתות למסד הנתונים</answer>
+    <answer correct="false">כי Node.js מחייב זאת לכל סיסמה</answer>
+    <answer correct="false">כי זה מצפין את החיבור למסד הנתונים</answer>
+    <explanation lang="he">משתני סביבה מפרידים בין הקוד להגדרות: אותו קוד רץ בכל סביבה, והסיסמאות לא נשמרות במאגר הקוד.</explanation>
+  </question>
+  <question id="prog_nodejs_068" level="2">
+    <prompt lang="he">איזו שורה מוחקת את התיקייה build עם כל מה שבתוכה?</prompt>
+    <answer correct="false">fs.unlinkSync("build", { recursive: true })</answer>
+    <answer correct="true">fs.rmSync("build", { recursive: true })</answer>
+    <answer correct="false">fs.clearSync("build")</answer>
+    <answer correct="false">fs.rmdirSync("build", { all: true })</answer>
+    <explanation lang="he">fs.rmSync עם recursive: true מוחק תיקייה וכל מה שבתוכה. עם force: true הוא גם לא נכשל כשהיא לא קיימת.</explanation>
+  </question>
+  <question id="prog_nodejs_069" level="2">
+    <prompt lang="he">מה זה Buffer ב-Node.js?</prompt>
+    <answer correct="true">רצף בגודל קבוע של בתים גולמיים</answer>
+    <answer correct="false">מטמון של דפי אינטרנט שכבר הורדו</answer>
+    <answer correct="false">תור של אירועים שממתינים</answer>
+    <answer correct="false">סוג מיוחד של Promise</answer>
+    <explanation lang="he">Buffer מחזיק נתונים בינאריים, כמו תוכן של קובץ או מנה שהגיעה מהרשת. הוא תת-מחלקה של Uint8Array.</explanation>
+  </question>
+  <question id="prog_nodejs_070" level="2">
+    <prompt lang="he">מה מחזיר Buffer.from("hello").length?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">40</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="he">length של Buffer הוא מספר הבתים. כל אות אנגלית תופסת בית אחד ב-UTF-8, ולכן hello הוא 5 בתים.</explanation>
+  </question>
+  <question id="prog_nodejs_071" level="2">
+    <prompt lang="he">איזה מודול מובנה מספק את המחלקה EventEmitter?</prompt>
+    <answer correct="true">node:events</answer>
+    <answer correct="false">node:emitter</answer>
+    <answer correct="false">node:util</answer>
+    <answer correct="false">node:signals</answer>
+    <explanation lang="he">require("node:events") נותן את המחלקה, וממנה יורשים שרתים, streams ואובייקטים רבים אחרים.</explanation>
+  </question>
+  <question id="prog_nodejs_072" level="2">
+    <prompt lang="he">איזה מודול מובנה מריץ תוכנות אחרות, כמו git, מתוך Node.js?</prompt>
+    <answer correct="false">os</answer>
+    <answer correct="false">readline</answer>
+    <answer correct="true">child_process</answer>
+    <answer correct="false">cluster</answer>
+    <explanation lang="he">child_process מספק את spawn, exec ו-execFile, שמפעילים תוכנה חיצונית כתהליך נפרד ומחזירים את הפלט שלה.</explanation>
+  </question>
+  <question id="prog_nodejs_073" level="2">
+    <prompt lang="he">ב-Node.js 22, איך שולחים בקשת HTTP בלי להתקין חבילות?</prompt>
+    <answer correct="false">עם האובייקט הגלובלי XMLHttpRequest</answer>
+    <answer correct="false">עם require("ajax")</answer>
+    <answer correct="false">עם window.request</answer>
+    <answer correct="true">עם הפונקציה הגלובלית fetch</answer>
+    <explanation lang="he">fetch זמינה גלובלית מאז Node.js 18 ועובדת כמו בדפדפן. XMLHttpRequest ו-window לא קיימים ב-Node.js.</explanation>
+  </question>
+  <question id="prog_nodejs_074" level="2">
+    <prompt lang="he">מה מחזיר os.platform() ב-Windows?</prompt>
+    <answer correct="false">"windows"</answer>
+    <answer correct="false">"win64"</answer>
+    <answer correct="true">"win32"</answer>
+    <answer correct="false">"nt"</answer>
+    <explanation lang="he">os.platform() מחזיר "win32" בכל Windows, גם ב-64 ביט. ב-Linux הוא מחזיר "linux" וב-macOS "darwin".</explanation>
+  </question>
+  <question id="prog_nodejs_075" level="2">
+    <prompt lang="he">בקובץ CommonJS, מה קובע מה require() יחזיר עבור הקובץ?</prompt>
+    <answer correct="false">מילת המפתח export</answer>
+    <answer correct="true">module.exports</answer>
+    <answer correct="false">הפונקציה האחרונה בקובץ</answer>
+    <answer correct="false">שם הקובץ</answer>
+    <explanation lang="he">require מחזיר את הערך של module.exports של הקובץ. אפשר להציב בו אובייקט, פונקציה או כל ערך אחר.</explanation>
+  </question>
+  <question id="prog_nodejs_076" level="2">
+    <prompt lang="he">בגרסה 2.5.1 לפי semver, איזה מספר עולה כשיש שינוי ששובר תאימות?</prompt>
+    <answer correct="true">2 (major)</answer>
+    <answer correct="false">5 (minor)</answer>
+    <answer correct="false">1 (patch)</answer>
+    <answer correct="false">אף אחד, מוסיפים סיומת</answer>
+    <explanation lang="he">ב-MAJOR.MINOR.PATCH, שינוי שובר מעלה את major, תכונה חדשה ותואמת מעלה את minor, ותיקון באג מעלה את patch.</explanation>
+  </question>
+  <question id="prog_nodejs_077" level="2">
+    <prompt lang="he">מה זה middleware ב-Express?</prompt>
+    <answer correct="false">שכבת מסד נתונים ששומרת כל בקשה</answer>
+    <answer correct="true">פונקציה שרצה בין הבקשה לתשובה</answer>
+    <answer correct="false">מנוע תבניות שמייצר דפי HTML מהנתונים</answer>
+    <answer correct="false">תהליך שרת נפרד</answer>
+    <explanation lang="he">middleware מקבל את req, res ו-next. הוא יכול לקרוא או לשנות את הבקשה, לשלוח תשובה או להעביר הלאה עם next().</explanation>
+  </question>
+  <question id="prog_nodejs_078" level="2">
+    <prompt lang="he">ה-route הוא app.get("/users/:id"). בבקשת GET /users/7, איפה נמצא "7"?</prompt>
+    <answer correct="true">req.params.id</answer>
+    <answer correct="false">req.query.id</answer>
+    <answer correct="false">req.body.id</answer>
+    <answer correct="false">req.route.id</answer>
+    <explanation lang="he">חלק בנתיב שמתחיל בנקודתיים הוא פרמטר, ו-Express שם את הערך שלו ב-req.params כמחרוזת.</explanation>
+  </question>
+  <question id="prog_nodejs_079" level="2">
+    <prompt lang="he">בבקשת GET /search?q=node ל-Express, איפה נמצא "node"?</prompt>
+    <answer correct="false">req.params.q</answer>
+    <answer correct="false">req.cookies.q</answer>
+    <answer correct="true">req.query.q</answer>
+    <answer correct="false">req.headers.q</answer>
+    <explanation lang="he">הפרמטרים שאחרי ? בכתובת נכנסים ל-req.query, כל אחד כמחרוזת לפי השם שלו.</explanation>
+  </question>
+  <question id="prog_nodejs_080" level="2">
+    <prompt lang="he">מה מחזיר process.cwd()?</prompt>
+    <answer correct="false">את התיקייה שבה מותקן Node.js במחשב</answer>
+    <answer correct="false">את התיקייה שבה נמצא הקובץ הנוכחי</answer>
+    <answer correct="false">את תיקיית הבית (home)</answer>
+    <answer correct="true">את התיקייה שממנה התהליך הופעל</answer>
+    <explanation lang="he">cwd היא תיקיית העבודה, התיקייה שממנה הריצו את node. היא יכולה להיות שונה מ-__dirname, התיקייה של הקובץ עצמו.</explanation>
+  </question>
+  <question id="prog_nodejs_081" level="3">
+    <prompt lang="he">מה הספרייה libuv מספקת ל-Node.js?</prompt>
+    <answer correct="false">את מנתח ה-JavaScript</answer>
+    <answer correct="true">את לולאת האירועים ו-I/O אסינכרוני</answer>
+    <answer correct="false">את ה-registry של npm</answer>
+    <answer correct="false">את בודק הטיפוסים</answer>
+    <explanation lang="he">libuv היא ספריית C שמנהלת את לולאת האירועים, מדברת עם מערכת ההפעלה על קבצים ורשת, ומחזיקה thread pool.</explanation>
+  </question>
+  <question id="prog_nodejs_082" level="3">
+    <prompt lang="he">באיזה שלב של לולאת האירועים רצים ה-callbacks של setImmediate?</prompt>
+    <answer correct="false">timers</answer>
+    <answer correct="false">poll</answer>
+    <answer correct="true">check</answer>
+    <answer correct="false">close callbacks</answer>
+    <explanation lang="he">השלב check בא מיד אחרי poll, ובו רצים callbacks של setImmediate. callbacks של setTimeout רצים בשלב timers.</explanation>
+  </question>
+  <question id="prog_nodejs_083" level="3">
+    <prompt lang="he">setImmediate(() =&gt; log("i")); process.nextTick(() =&gt; log("t")); log("s"); מה הסדר?</prompt>
+    <answer correct="false">i t s</answer>
+    <answer correct="false">s i t</answer>
+    <answer correct="true">s t i</answer>
+    <answer correct="false">t s i</answer>
+    <explanation lang="he">קוד סינכרוני רץ קודם. nextTick רץ מיד כשהקוד הנוכחי מסתיים, ו-setImmediate רק בשלב check של הלולאה.</explanation>
+  </question>
+  <question id="prog_nodejs_084" level="3">
+    <prompt lang="he">בחבילה עם "type": "module", איך גורמים לקובץ אחד להיטען כ-CommonJS?</prompt>
+    <answer correct="true">נותנים לו את הסיומת .cjs</answer>
+    <answer correct="false">כותבים "use commonjs" בראשו</answer>
+    <answer correct="false">משנים את הסיומת ל-.js</answer>
+    <answer correct="false">מתקינים את require מ-npm</answer>
+    <explanation lang="he">הסיומת גוברת על השדה type: קובץ .cjs נטען תמיד כ-CommonJS ויכול להשתמש ב-require וב-module.exports.</explanation>
+  </question>
+  <question id="prog_nodejs_085" level="3">
+    <prompt lang="he">ב-ES module ב-Node.js 22, מה נותן את התיקייה של הקובץ הנוכחי?</prompt>
+    <answer correct="false">__dirname</answer>
+    <answer correct="false">process.cwd()</answer>
+    <answer correct="false">import.meta.folder</answer>
+    <answer correct="true">import.meta.dirname</answer>
+    <explanation lang="he">ב-ES modules אין __dirname. מאז Node.js 20.11 יש במקומם import.meta.dirname ו-import.meta.filename.</explanation>
+  </question>
+  <question id="prog_nodejs_086" level="3">
+    <prompt lang="he">ב-package.json, אילו גרסאות הטווח "~1.4.2" מאפשר?</prompt>
+    <answer correct="true">&gt;=1.4.2 ו-&lt;1.5.0</answer>
+    <answer correct="false">&gt;=1.4.2 ו-&lt;2.0.0</answer>
+    <answer correct="false">רק 1.4.2</answer>
+    <answer correct="false">כל גרסה</answer>
+    <explanation lang="he">הסימן ~ מאפשר רק עדכוני patch באותה גרסת minor. הסימן ^ מאפשר גם עדכוני minor באותה גרסת major.</explanation>
+  </question>
+  <question id="prog_nodejs_087" level="3">
+    <prompt lang="he">במה npm ci שונה מ-npm install?</prompt>
+    <answer correct="false">מתקין את הגרסאות החדשות ביותר בטווח</answer>
+    <answer correct="false">מעדכן קודם גם את package-lock.json</answer>
+    <answer correct="true">מתקין בדיוק לפי package-lock.json</answer>
+    <answer correct="false">מתקין את כל החבילות גלובלית</answer>
+    <explanation lang="he">npm ci מוחק את node_modules, מתקין בדיוק את מה שבקובץ ה-lock ונכשל אם הוא לא תואם ל-package.json. מתאים ל-CI.</explanation>
+  </question>
+  <question id="prog_nodejs_088" level="3">
+    <prompt lang="he">שרת נכשל בהפעלה עם השגיאה EADDRINUSE. מה הסיבה?</prompt>
+    <answer correct="false">אין הרשאה לקבצים</answer>
+    <answer correct="false">הכתובת לא נמצאה ב-DNS</answer>
+    <answer correct="false">אין חיבור לאינטרנט</answer>
+    <answer correct="true">תהליך אחר כבר מאזין לפורט הזה</answer>
+    <explanation lang="he">EADDRINUSE פירושה Address already in use: רק שרת אחד יכול להאזין לפורט, ולעיתים קרובות זה עותק קודם של האפליקציה.</explanation>
+  </question>
+  <question id="prog_nodejs_089" level="3">
+    <prompt lang="he">fs.readFile("a.png", (err, data) =&gt; {}); בלי קידוד, מה יש ב-data?</prompt>
+    <answer correct="false">מחרוזת</answer>
+    <answer correct="false">מערך של מספרים</answer>
+    <answer correct="true">Buffer</answer>
+    <answer correct="false">Promise</answer>
+    <explanation lang="he">בלי קידוד, Node.js לא יודע איך לפרש את הבתים ומחזיר Buffer. עם "utf8" התוצאה היא מחרוזת.</explanation>
+  </question>
+  <question id="prog_nodejs_090" level="3">
+    <prompt lang="he">מה מחזיר util.promisify(fs.readFile)?</prompt>
+    <answer correct="false">Promise שמכיל את תוכן הקובץ</answer>
+    <answer correct="false">גרסה סינכרונית של readFile</answer>
+    <answer correct="false">stream</answer>
+    <answer correct="true">פונקציה שמחזירה Promise</answer>
+    <explanation lang="he">promisify עוטף פונקציה שמקבלת error-first callback, ומחזיר פונקציה חדשה שמחזירה Promise במקום לקבל callback.</explanation>
+  </question>
+  <question id="prog_nodejs_091" level="3">
+    <prompt lang="he">e.on("x", () =&gt; log("a")); log("b"); e.emit("x"); log("c"); מה הסדר?</prompt>
+    <answer correct="false">b c a</answer>
+    <answer correct="false">a b c</answer>
+    <answer correct="false">c b a</answer>
+    <answer correct="true">b a c</answer>
+    <explanation lang="he">emit קורא למאזינים באופן סינכרוני, מיד ובאותו סדר שבו נרשמו, ולא כמשימה שרצה מאוחר יותר.</explanation>
+  </question>
+  <question id="prog_nodejs_092" level="3">
+    <prompt lang="he">מהם ארבעת הסוגים הבסיסיים של streams ב-Node.js?</prompt>
+    <answer correct="true">Readable, Writable, Duplex, Transform</answer>
+    <answer correct="false">Input, Output, Error, Pipe</answer>
+    <answer correct="false">File, Socket, HTTP, Zip</answer>
+    <answer correct="false">Reader, Writer, Bidirectional, Mapper</answer>
+    <explanation lang="he">Readable מספק נתונים, Writable מקבל אותם, Duplex עושה את שניהם כמו socket, ו-Transform משנה את הנתונים בדרך.</explanation>
+  </question>
+  <question id="prog_nodejs_093" level="3">
+    <prompt lang="he">למה עדיף להזרים קובץ גדול לתשובה עם stream ולא לקרוא את כולו עם readFile?</prompt>
+    <answer correct="true">כך צורכים הרבה פחות זיכרון</answer>
+    <answer correct="false">stream דוחס את הקובץ</answer>
+    <answer correct="false">readFile לא קורא קבצים מעל 1 MB</answer>
+    <answer correct="false">דפדפנים דורשים stream</answer>
+    <explanation lang="he">stream קורא ושולח את הקובץ במנות קטנות, כך שגם קובץ של כמה GB לא נטען כולו לזיכרון בבת אחת.</explanation>
+  </question>
+  <question id="prog_nodejs_094" level="3">
+    <prompt lang="he">מה מחזיר Buffer.from("שלום").length?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">16</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">ב-UTF-8 כל אות עברית תופסת 2 בתים, ולכן 4 האותיות הן 8 בתים, אף שאורך המחרוזת הוא 4.</explanation>
+  </question>
+  <question id="prog_nodejs_095" level="3">
+    <prompt lang="he">process.env.PORT = 3000; מה מחזיר typeof process.env.PORT?</prompt>
+    <answer correct="false">"number"</answer>
+    <answer correct="true">"string"</answer>
+    <answer correct="false">"undefined"</answer>
+    <answer correct="false">"object"</answer>
+    <explanation lang="he">כל הערכים ב-process.env הם מחרוזות. ערך שמוצב בו הופך למחרוזת, ולכן צריך Number(process.env.PORT).</explanation>
+  </question>
+  <question id="prog_nodejs_096" level="3">
+    <prompt lang="he">קובץ קורא פעמיים ל-require("./db"). מה קורה?</prompt>
+    <answer correct="false">הקוד של db רץ פעמיים</answer>
+    <answer correct="false">הקריאה השנייה זורקת שגיאה</answer>
+    <answer correct="true">הקוד רץ פעם אחת והתוצאה נשמרת במטמון</answer>
+    <answer correct="false">הקובץ נקרא שוב מהדיסק בכל קריאה ל-require</answer>
+    <explanation lang="he">require שומר כל מודול במטמון לפי הנתיב שלו, ולכן כל הקריאות מקבלות את אותו אובייקט exports.</explanation>
+  </question>
+  <question id="prog_nodejs_097" level="3">
+    <prompt lang="he">איזה קוד סטטוס מתאים לבקשת POST שהצליחה ויצרה פריט חדש?</prompt>
+    <answer correct="false">200</answer>
+    <answer correct="true">201</answer>
+    <answer correct="false">204</answer>
+    <answer correct="false">302</answer>
+    <explanation lang="he">201 Created אומר שנוצר משאב חדש. בדרך כלל מחזירים איתו את הפריט החדש או את הכתובת שלו בכותרת Location.</explanation>
+  </question>
+  <question id="prog_nodejs_098" level="3">
+    <prompt lang="he">הבקשה מגיעה עם התחברות תקינה, אבל בלי הרשאה לדף המבוקש. איזה סטטוס מתאים?</prompt>
+    <answer correct="false">401</answer>
+    <answer correct="true">403</answer>
+    <answer correct="false">400</answer>
+    <answer correct="false">404</answer>
+    <explanation lang="he">401 פירושו שלא הוכחה זהות, כלומר אין התחברות. 403 פירושו שהזהות ידועה אבל אין לה הרשאה למשאב.</explanation>
+  </question>
+  <question id="prog_nodejs_099" level="3">
+    <prompt lang="he">במה PATCH שונה מ-PUT?</prompt>
+    <answer correct="true">PATCH משנה רק חלק מהפריט</answer>
+    <answer correct="false">PATCH מוחק את הפריט ויוצר אותו מחדש</answer>
+    <answer correct="false">PATCH רק קורא נתונים, כמו GET</answer>
+    <answer correct="false">PATCH יוצר כמה פריטים בבת אחת</answer>
+    <explanation lang="he">PUT מחליף את כל המשאב בגרסה שנשלחה, ו-PATCH שולח רק את השדות שצריך לשנות.</explanation>
+  </question>
+  <question id="prog_nodejs_100" level="3">
+    <prompt lang="he">מה עושה app.use(express.json())?</prompt>
+    <answer correct="false">שולח כל גוף תשובה בפורמט JSON</answer>
+    <answer correct="true">מפענח גוף בקשה בפורמט JSON לתוך req.body</answer>
+    <answer correct="false">בודק כל גוף בקשה מול סכמת JSON שהוגדרה מראש</answer>
+    <answer correct="false">כותב כל בקשה ללוג כשורת JSON</answer>
+    <explanation lang="he">express.json הוא middleware שקורא גוף בקשה עם Content-Type של JSON, מפענח אותו ושם את התוצאה ב-req.body.</explanation>
+  </question>
+  <question id="prog_nodejs_101" level="3">
+    <prompt lang="he">מה עושה הקריאה next() בתוך middleware של Express?</prompt>
+    <answer correct="true">מעבירה את הבקשה ל-handler הבא</answer>
+    <answer correct="false">מסיימת את התשובה</answer>
+    <answer correct="false">מתחילה את הבקשה מחדש</answer>
+    <answer correct="false">קופצת ישר ל-middleware של שגיאות</answer>
+    <explanation lang="he">next() מעביר את הבקשה ל-middleware או ל-route הבא שמתאים. בלי next() ובלי תשובה, הבקשה נתקעת.</explanation>
+  </question>
+  <question id="prog_nodejs_102" level="3">
+    <prompt lang="he">app.get("/", (req, res) =&gt; res.send("hi")); app.use(logger); האם logger ירוץ בבקשת GET /?</prompt>
+    <answer correct="false">כן, middleware תמיד רץ לפני ה-routes</answer>
+    <answer correct="false">כן, אחרי שליחת התשובה</answer>
+    <answer correct="false">רק אם logger הוא async</answer>
+    <answer correct="true">לא, ה-route ענה ולא קרא ל-next()</answer>
+    <explanation lang="he">Express מריץ handlers לפי סדר הרישום. ה-route נרשם קודם, עונה ולא קורא ל-next, ולכן logger לא מגיע לתורו.</explanation>
+  </question>
+  <question id="prog_nodejs_103" level="3">
+    <prompt lang="he">איך Express מזהה middleware שמטפל בשגיאות?</prompt>
+    <answer correct="true">ארבעה פרמטרים: err, req, res, next</answer>
+    <answer correct="false">השם שלו מתחיל במילה error</answer>
+    <answer correct="false">הוא נרשם עם app.error() במקום use</answer>
+    <answer correct="false">הוא מחזיר false כדי לסמן שגיאה</answer>
+    <explanation lang="he">Express בודק כמה פרמטרים יש לפונקציה. פונקציה עם ארבעה פרמטרים מקבלת רק בקשות שבהן קרתה שגיאה.</explanation>
+  </question>
+  <question id="prog_nodejs_104" level="3">
+    <prompt lang="he">מהי ההגנה העיקרית מפני SQL injection בקוד Node.js?</prompt>
+    <answer correct="false">החלפה ידנית של כל המירכאות בקלט שמגיע</answer>
+    <answer correct="false">שליחת כל השאילתות ב-POST ולא ב-GET</answer>
+    <answer correct="true">שאילתות עם פרמטרים ו-placeholders</answer>
+    <answer correct="false">הסתרת הפורט של מסד הנתונים</answer>
+    <explanation lang="he">בשאילתה עם פרמטרים, כמו WHERE id = $1, הדרייבר שולח את הערך בנפרד, כך שקלט לא יכול לשנות את פקודת ה-SQL.</explanation>
+  </question>
+  <question id="prog_nodejs_105" level="3">
+    <prompt lang="he">מה עושה החבילה helmet באפליקציית Express?</prompt>
+    <answer correct="false">מצפינה את מסד הנתונים</answer>
+    <answer correct="true">מגדירה כותרות HTTP של אבטחה</answer>
+    <answer correct="false">יוצרת hash לסיסמאות</answer>
+    <answer correct="false">מגבילה את קצב הבקשות</answer>
+    <explanation lang="he">helmet מוסיף כותרות כמו Content-Security-Policy ו-Strict-Transport-Security שמקשות על התקפות דרך הדפדפן.</explanation>
+  </question>
+  <question id="prog_nodejs_106" level="3">
+    <prompt lang="he">על מה מחליט CORS?</prompt>
+    <answer correct="false">איך לדחוס תשובות</answer>
+    <answer correct="true">אילו אתרים יכולים לקרוא את ה-API בדפדפן</answer>
+    <answer correct="false">כמה זמן הדפדפן שומר במטמון את תשובות ה-API</answer>
+    <answer correct="false">איזה route מטפל בכל בקשה ל-API</answer>
+    <explanation lang="he">דפדפן חוסם קריאה של תשובה מ-origin אחר, אלא אם השרת מתיר זאת בכותרות כמו Access-Control-Allow-Origin.</explanation>
+  </question>
+  <question id="prog_nodejs_107" level="3">
+    <prompt lang="he">טופס כבר בודק את הקלט בדפדפן. למה לבדוק אותו שוב בשרת?</prompt>
+    <answer correct="false">דפדפנים מדלגים על הבדיקה</answer>
+    <answer correct="false">JavaScript רץ מהר יותר בצד השרת</answer>
+    <answer correct="true">אפשר לשלוח בקשות גם בלי הטופס</answer>
+    <answer correct="false">זה נדרש ל-HTTPS</answer>
+    <explanation lang="he">אפשר לשלוח בקשה ישירה עם curl או סקריפט, ולכן השרת לא יכול לסמוך על שום קלט שמגיע מבחוץ.</explanation>
+  </question>
+  <question id="prog_nodejs_108" level="3">
+    <prompt lang="he">מהם שלושת החלקים של JWT?</prompt>
+    <answer correct="false">משתמש, סיסמה, salt</answer>
+    <answer correct="false">מפתח, ערך, תפוגה</answer>
+    <answer correct="false">בקשה, תשובה, אסימון</answer>
+    <answer correct="true">header, payload, signature</answer>
+    <explanation lang="he">JWT בנוי משלושה חלקים בקידוד Base64url עם נקודות ביניהם: header, payload עם הנתונים, ו-signature.</explanation>
+  </question>
+  <question id="prog_nodejs_109" level="3">
+    <prompt lang="he">האם כל אחד יכול לקרוא את ה-payload של JWT חתום?</prompt>
+    <answer correct="false">לא, הוא מוצפן</answer>
+    <answer correct="true">כן, הוא רק מקודד ב-Base64url</answer>
+    <answer correct="false">רק השרת שיצר אותו</answer>
+    <answer correct="false">רק עם ה-public key</answer>
+    <explanation lang="he">החתימה מונעת שינוי של ה-payload אבל לא מסתירה אותו. לכן לא שמים ב-JWT סיסמאות או מידע סודי.</explanation>
+  </question>
+  <question id="prog_nodejs_110" level="3">
+    <prompt lang="he">מה עושה bcrypt.compare(password, hash)?</prompt>
+    <answer correct="true">בודק אם הסיסמה מתאימה ל-hash</answer>
+    <answer correct="false">מפענח את ה-hash בחזרה לסיסמה</answer>
+    <answer correct="false">יוצר hash לשתי סיסמאות ומשווה</answer>
+    <answer correct="false">משווה את האורכים של ה-hash</answer>
+    <explanation lang="he">compare מחשב hash לסיסמה עם ה-salt ששמור בתוך ה-hash, ומחזיר true אם התוצאות זהות. אי אפשר לפענח hash.</explanation>
+  </question>
+  <question id="prog_nodejs_111" level="3">
+    <prompt lang="he">למה לולאת חישוב ארוכה בתוך handler של בקשה היא בעיה?</prompt>
+    <answer correct="false">היא פותחת יותר מדי threads ב-pool</answer>
+    <answer correct="false">היא מאטה רק את הבקשה הזאת עצמה</answer>
+    <answer correct="true">היא חוסמת את כל שאר הבקשות</answer>
+    <answer correct="false">Node.js עוצר אותה אחרי שנייה</answer>
+    <explanation lang="he">JavaScript רץ על thread אחד. כל עוד הלולאה רצה, לולאת האירועים לא יכולה לטפל באף בקשה אחרת.</explanation>
+  </question>
+  <question id="prog_nodejs_112" level="3">
+    <prompt lang="he">מה זה connection pool של מסד נתונים?</prompt>
+    <answer correct="false">עותק גיבוי של מסד הנתונים בדיסק</answer>
+    <answer correct="true">קבוצת חיבורים פתוחים לשימוש חוזר</answer>
+    <answer correct="false">רשימה של כל הטבלאות והעמודות</answer>
+    <answer correct="false">מטמון של תוצאות השאילתות האחרונות</answer>
+    <explanation lang="he">פתיחת חיבור חדש איטית. pool שומר כמה חיבורים פתוחים, נותן חיבור פנוי לכל שאילתה ומקבל אותו בחזרה בסופה.</explanation>
+  </question>
+  <question id="prog_nodejs_113" level="3">
+    <prompt lang="he">מה WebSocket נותן שבקשות HTTP רגילות לא נותנות?</prompt>
+    <answer correct="false">הורדת קבצים מהירה יותר</answer>
+    <answer correct="false">הצפנה אוטומטית</answer>
+    <answer correct="false">דירוג טוב יותר במנועי חיפוש</answer>
+    <answer correct="true">חיבור דו-כיווני קבוע</answer>
+    <explanation lang="he">WebSocket משאיר חיבור אחד פתוח, ושני הצדדים שולחים הודעות מתי שרוצים, למשל בצ'אט או בעדכונים חיים.</explanation>
+  </question>
+  <question id="prog_nodejs_114" level="3">
+    <prompt lang="he">איזו פקודה מריצה בדיקות עם ה-test runner המובנה של Node.js?</prompt>
+    <answer correct="true">node --test</answer>
+    <answer correct="false">node --run-tests</answer>
+    <answer correct="false">node test.run</answer>
+    <answer correct="false">node --check</answer>
+    <explanation lang="he">node --test מחפש קובצי בדיקה, למשל שמות שמסתיימים ב-.test.js, ומריץ את הבדיקות שנכתבו עם node:test.</explanation>
+  </question>
+  <question id="prog_nodejs_115" level="3">
+    <prompt lang="he">מה עושה PM2 בשרת ייצור?</prompt>
+    <answer correct="true">מפעיל מחדש את האפליקציה בקריסה</answer>
+    <answer correct="false">מהדר TypeScript לפני כל הפעלה</answer>
+    <answer correct="false">מנהל את ה-migrations של מסד הנתונים</answer>
+    <answer correct="false">בודק את הקוד לפני כל commit</answer>
+    <explanation lang="he">PM2 הוא מנהל תהליכים: הוא מפעיל מחדש אחרי קריסה, אוסף לוגים, ויכול להריץ כמה עותקים ב-cluster mode.</explanation>
+  </question>
+  <question id="prog_nodejs_116" level="3">
+    <prompt lang="he">מה זה Prisma?</prompt>
+    <answer correct="false">framework לשרתי web עם ניתוב ו-middleware</answer>
+    <answer correct="true">ORM עם קובץ schema ו-client עם טיפוסים</answer>
+    <answer correct="false">מנהל חבילות שמחליף את npm</answer>
+    <answer correct="false">ספריית בדיקות עם mocks ו-spies מובנים מראש</answer>
+    <explanation lang="he">ב-Prisma מגדירים מודלים בקובץ schema.prisma, והוא יוצר client עם טיפוסים, למשל prisma.user.findMany().</explanation>
+  </question>
+  <question id="prog_nodejs_117" level="3">
+    <prompt lang="he">האם Node.js 24 יכול להריץ ישירות את הקובץ app.ts?</prompt>
+    <answer correct="false">לא, תמיד צריך להדר קודם עם tsc</answer>
+    <answer correct="false">רק אם החבילה ts-node מותקנת בפרויקט</answer>
+    <answer correct="false">רק אם אין בקובץ טיפוסים</answer>
+    <answer correct="true">כן, הוא מסיר את הטיפוסים ומריץ</answer>
+    <explanation lang="he">Node.js 24 מוחק את הגדרות הטיפוסים ומריץ את ה-JavaScript שנשאר. הוא לא בודק טיפוסים, ולזה עדיין צריך tsc.</explanation>
+  </question>
+  <question id="prog_nodejs_118" level="3">
+    <prompt lang="he">למה משמש המודול worker_threads?</prompt>
+    <answer correct="false">להרצת כמה שרתי HTTP שמאזינים לאותו פורט</answer>
+    <answer correct="false">לקריאת קבצים בלי לחסום</answer>
+    <answer correct="true">להרצת חישובים כבדים לצד ה-thread הראשי</answer>
+    <answer correct="false">לתזמון משימות לפי שעה</answer>
+    <explanation lang="he">Worker מריץ JavaScript ב-thread נפרד עם לולאת אירועים משלו, כך שחישוב כבד לא חוסם את ה-thread הראשי.</explanation>
+  </question>
+  <question id="prog_nodejs_119" level="3">
+    <prompt lang="he">מה בדרך כלל עושה NODE_ENV=production?</prompt>
+    <answer correct="false">מתקין גרסת ייצור של Node.js</answer>
+    <answer correct="false">מצפין את כל משתני הסביבה</answer>
+    <answer correct="false">מכבה את כל הקריאות ל-console.log</answer>
+    <answer correct="true">מאותת לספריות לעבוד במצב ייצור</answer>
+    <explanation lang="he">זה רק משתנה סביבה, אבל ספריות כמו Express בודקות אותו כדי להפעיל מטמון ולהסתיר פרטים של שגיאות.</explanation>
+  </question>
+  <question id="prog_nodejs_120" level="3">
+    <prompt lang="he">מה היתרון העיקרי של logger מובנה כמו pino על פני console.log?</prompt>
+    <answer correct="false">הוא מדפיס בטרמינל לוגים בצבעים שונים</answer>
+    <answer correct="false">הוא שומר לוגים בדפדפן</answer>
+    <answer correct="false">הוא מוחק קובצי לוג ישנים</answer>
+    <answer correct="true">שורות JSON עם רמות שקל לחפש בהן</answer>
+    <explanation lang="he">כל שורה ב-pino היא JSON עם רמה, זמן ושדות. מערכות לוגים יכולות לסנן ולחפש בהן, והוא גם מהיר מאוד.</explanation>
+  </question>
+  <question id="prog_nodejs_121" level="4">
+    <prompt lang="he">בתוך callback של fs.readFile: setTimeout(() =&gt; log("t"), 0); setImmediate(() =&gt; log("i")); הסדר?</prompt>
+    <answer correct="false">t i</answer>
+    <answer correct="true">i t</answer>
+    <answer correct="false">משתנה מהרצה להרצה</answer>
+    <answer correct="false">רק i</answer>
+    <explanation lang="he">callback של I/O רץ בשלב poll. אחריו מגיע check עם setImmediate, והטיימר מחכה לשלב timers של הסיבוב הבא.</explanation>
+  </question>
+  <question id="prog_nodejs_122" level="4">
+    <prompt lang="he">בקוד הראשי של סקריפט, מה ידוע על הסדר של setTimeout(f, 0) ו-setImmediate(g)?</prompt>
+    <answer correct="true">הוא יכול להשתנות מהרצה להרצה</answer>
+    <answer correct="false">f תמיד רצה ראשונה</answer>
+    <answer correct="false">g תמיד רצה ראשונה</answer>
+    <answer correct="false">שתיהן רצות באותו רגע</answer>
+    <explanation lang="he">זה תלוי בשאלה אם כבר עברה אלפית שנייה כשהלולאה מתחילה, ולכן הסדר לא מובטח מחוץ ל-callback של I/O.</explanation>
+  </question>
+  <question id="prog_nodejs_123" level="4">
+    <prompt lang="he">ב-CommonJS: Promise.resolve().then(() =&gt; log("p")); process.nextTick(() =&gt; log("t")); מה הסדר?</prompt>
+    <answer correct="false">p t</answer>
+    <answer correct="false">רק p</answer>
+    <answer correct="true">t p</answer>
+    <answer correct="false">משתנה מהרצה להרצה</answer>
+    <explanation lang="he">Node.js מרוקן את תור ה-nextTick לפני תור ה-microtasks של Promises, ולכן t מודפס לפני p.</explanation>
+  </question>
+  <question id="prog_nodejs_124" level="4">
+    <prompt lang="he">באיזה שלב לולאת האירועים מחכה לאירועי I/O חדשים ומריצה את ה-callbacks שלהם?</prompt>
+    <answer correct="true">poll</answer>
+    <answer correct="false">timers</answer>
+    <answer correct="false">check</answer>
+    <answer correct="false">close callbacks</answer>
+    <explanation lang="he">בשלב poll הלולאה אוספת אירועי I/O שהסתיימו ומריצה את ה-callbacks שלהם, ואם אין עבודה אחרת היא ממתינה שם.</explanation>
+  </question>
+  <question id="prog_nodejs_125" level="4">
+    <prompt lang="he">איזו מהמשימות הבאות רצה על ה-thread pool של libuv?</prompt>
+    <answer correct="false">המתנה לנתונים מ-socket של TCP</answer>
+    <answer correct="true">חישוב של crypto.pbkdf2</answer>
+    <answer correct="false">הרצת callback של setTimeout</answer>
+    <answer correct="false">הרצת callback של Promise</answer>
+    <explanation lang="he">פעולות על קבצים, dns.lookup, zlib וחישובי crypto כבדים רצים ב-thread pool. רשת מנוהלת ישירות מול מערכת ההפעלה.</explanation>
+  </question>
+  <question id="prog_nodejs_126" level="4">
+    <prompt lang="he">ב-Node.js 22 יש WebSocket גלובלי. מה הוא מאפשר לעשות?</prompt>
+    <answer correct="false">להפעיל שרת WebSocket</answer>
+    <answer correct="false">לפתוח sockets גולמיים של TCP</answer>
+    <answer correct="false">שום דבר בלי דגל מיוחד</answer>
+    <answer correct="true">לפעול כלקוח WebSocket</answer>
+    <explanation lang="he">WebSocket הגלובלי הוא לקוח, כמו בדפדפן. ל-Node.js אין שרת WebSocket מובנה, ולכן שרתים משתמשים בחבילה כמו ws.</explanation>
+  </question>
+  <question id="prog_nodejs_127" level="4">
+    <prompt lang="he">קובץ CommonJS מכיל רק exports = { a: 1 }; מה require מחזיר עבורו?</prompt>
+    <answer correct="true">{}</answer>
+    <answer correct="false">{ a: 1 }</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">שגיאת TypeError</answer>
+    <explanation lang="he">exports הוא רק משתנה שמצביע על module.exports. הצבה חדשה בו מנתקת את הקשר, ו-require מחזיר את module.exports הריק.</explanation>
+  </question>
+  <question id="prog_nodejs_128" level="4">
+    <prompt lang="he">ב-ES module ב-Node.js, למה import { x } from "./utils" נכשל כשהקובץ הוא utils.js?</prompt>
+    <answer correct="false">כי צריך require</answer>
+    <answer correct="false">כי x חייב להיות ה-default export של הקובץ</answer>
+    <answer correct="false">כי הנתיב חייב להתחיל ב-/</answer>
+    <answer correct="true">כי ב-ESM חובה לכתוב את סיומת הקובץ</answer>
+    <explanation lang="he">ב-ES modules, Node.js לא מנחש סיומות ולא מחפש index.js, ולכן נתיב יחסי חייב להיות מלא, כמו "./utils.js".</explanation>
+  </question>
+  <question id="prog_nodejs_129" level="4">
+    <prompt lang="he">ב-ES module ב-Node.js 22, מה חובה להוסיף ל-import של קובץ JSON?</prompt>
+    <answer correct="true">with { type: "json" }</answer>
+    <answer correct="false">as json</answer>
+    <answer correct="false">with { as: "json" }</answer>
+    <answer correct="false">using json</answer>
+    <explanation lang="he">בלי ה-attribute הזה Node.js זורק ERR_IMPORT_ATTRIBUTE_MISSING. למשל: import d from "./d.json" with { type: "json" }.</explanation>
+  </question>
+  <question id="prog_nodejs_130" level="4">
+    <prompt lang="he">איפה אפשר לכתוב await ברמה העליונה של קובץ, מחוץ לכל פונקציה?</prompt>
+    <answer correct="false">בכל קובץ, גם ב-CommonJS</answer>
+    <answer correct="false">רק בקובצי .cjs</answer>
+    <answer correct="false">רק בתוך בלוק try</answer>
+    <answer correct="true">רק ב-ES modules</answer>
+    <explanation lang="he">top-level await נתמך רק ב-ES modules. בקובץ CommonJS הוא שגיאת תחביר, כי require חייב לטעון קבצים באופן סינכרוני.</explanation>
+  </question>
+  <question id="prog_nodejs_131" level="4">
+    <prompt lang="he">ב-package.json, אילו גרסאות הטווח "^0.3.1" מאפשר?</prompt>
+    <answer correct="false">&gt;=0.3.1 ו-&lt;1.0.0</answer>
+    <answer correct="false">כל גרסה מ-0.3.1 ומעלה</answer>
+    <answer correct="false">רק 0.3.1</answer>
+    <answer correct="true">&gt;=0.3.1 ו-&lt;0.4.0</answer>
+    <explanation lang="he">כש-major הוא 0, הסימן ^ מתייחס ל-minor כאל שובר תאימות, ולכן הוא מאפשר רק עדכוני patch בתוך 0.3.</explanation>
+  </question>
+  <question id="prog_nodejs_132" level="4">
+    <prompt lang="he">מה פירוש peerDependencies ב-package.json של תוסף?</prompt>
+    <answer correct="false">חבילות שמותקנות רק בסביבת הפיתוח</answer>
+    <answer correct="true">התוסף משתמש בעותק שלהן מהפרויקט המארח</answer>
+    <answer correct="false">חבילות שהתוסף מסתיר מהמשתמשים</answer>
+    <answer correct="false">חבילות שנטענות רק בדפדפן</answer>
+    <explanation lang="he">תוסף ל-React, למשל, מצהיר על react כ-peerDependency כדי להשתמש בעותק של הפרויקט ולא להביא עותק נוסף משלו.</explanation>
+  </question>
+  <question id="prog_nodejs_133" level="4">
+    <prompt lang="he">מה עושה node --run build ב-Node.js 22?</prompt>
+    <answer correct="false">מהדר את build.js לקובץ הרצה יחיד של Node.js</answer>
+    <answer correct="false">בונה את Node.js מקוד המקור</answer>
+    <answer correct="true">מריץ את ה-script בשם build מ-package.json</answer>
+    <answer correct="false">מריץ את build ב-watch mode</answer>
+    <explanation lang="he">node --run מריץ script מתוך package.json בלי לטעון את npm, ולכן הוא מתחיל מהר יותר מ-npm run.</explanation>
+  </question>
+  <question id="prog_nodejs_134" level="4">
+    <prompt lang="he">איזה מודול מובנה אפשר לטעון רק עם הקידומת node:?</prompt>
+    <answer correct="false">fs</answer>
+    <answer correct="false">path</answer>
+    <answer correct="true">test</answer>
+    <answer correct="false">events</answer>
+    <explanation lang="he">require("node:test") עובד, אבל require("test") מחפש חבילה בשם test ב-node_modules. fs, path ו-events עובדים בשתי הצורות.</explanation>
+  </question>
+  <question id="prog_nodejs_135" level="4">
+    <prompt lang="he">במה התיקייה node_modules של pnpm שונה מזו של npm?</prompt>
+    <answer correct="true">אפשר לייבא רק חבילות מוצהרות</answer>
+    <answer correct="false">חובה לשמור אותה ב-git עם הקוד</answer>
+    <answer correct="false">אין בה קישורים סימבוליים בכלל</answer>
+    <answer correct="false">יש בה רק את ה-devDependencies</answer>
+    <explanation lang="he">npm שם תלויות של תלויות בשורש node_modules, כך שאפשר לייבא אותן בטעות. pnpm מסתיר אותן ומקשר מ-store משותף.</explanation>
+  </question>
+  <question id="prog_nodejs_136" level="4">
+    <prompt lang="he">writable.write(chunk) החזיר false. מה הקוד צריך לעשות?</prompt>
+    <answer correct="false">לנסות מיד לכתוב שוב את אותו chunk</answer>
+    <answer correct="false">לסגור את ה-stream ולפתוח אחד חדש</answer>
+    <answer correct="false">כלום, ה-chunk הזה כבר אבד לתמיד</answer>
+    <answer correct="true">להפסיק לכתוב עד האירוע drain</answer>
+    <explanation lang="he">false אומר שהמאגר הפנימי מלא. הנתונים לא אבדו, אבל ממשיכים לכתוב רק אחרי drain. זה backpressure.</explanation>
+  </question>
+  <question id="prog_nodejs_137" level="4">
+    <prompt lang="he">מה היתרון של stream.pipeline על פני שרשור עם .pipe()?</prompt>
+    <answer correct="false">מעתיק את הנתונים מהר יותר ובפחות זיכרון</answer>
+    <answer correct="true">מטפל בשגיאות וסוגר את כל ה-streams</answer>
+    <answer correct="false">הוא דוחס את הנתונים</answer>
+    <answer correct="false">הוא עובד רק עם קבצים</answer>
+    <explanation lang="he">עם pipe() שגיאה לא עוברת הלאה וה-streams לא נסגרים, וזה גורם לדליפות. pipeline מטפל בזה ומדווח בסוף.</explanation>
+  </question>
+  <question id="prog_nodejs_138" level="4">
+    <prompt lang="he">קוראים ל-emitter.emit("error", err) ואין מאזין לאירוע error. מה קורה?</prompt>
+    <answer correct="true">היא נזרקת ועלולה להפיל את התהליך</answer>
+    <answer correct="false">כלום, האירוע נבלע בשקט</answer>
+    <answer correct="false">מודפסת אזהרה בלבד</answer>
+    <answer correct="false">האירוע נשמר עד שיתווסף לו מאזין</answer>
+    <explanation lang="he">האירוע error מיוחד: אם אין לו מאזין, emit זורק את השגיאה. לכן מוסיפים מאזין error ל-streams ולשרתים.</explanation>
+  </question>
+  <question id="prog_nodejs_139" level="4">
+    <prompt lang="he">מוסיפים 11 מאזינים לאותו אירוע ב-EventEmitter. מה קורה?</prompt>
+    <answer correct="false">נזרקת שגיאה כשמוסיפים את המאזין ה-11</answer>
+    <answer correct="false">המאזין ה-11 פשוט לא נרשם, בלי הודעה</answer>
+    <answer correct="false">רק 10 המאזינים הראשונים רצים בפועל</answer>
+    <answer correct="true">מודפסת אזהרה, וכולם עדיין עובדים</answer>
+    <explanation lang="he">ברירת המחדל של maxListeners היא 10. מעבר לה Node.js מדפיס MaxListenersExceededWarning כרמז לדליפת זיכרון אפשרית.</explanation>
+  </question>
+  <question id="prog_nodejs_140" level="4">
+    <prompt lang="he">try { fs.readFile(f, () =&gt; { throw new Error() }) } catch { log("caught") } מה קורה?</prompt>
+    <answer correct="false">מודפס caught</answer>
+    <answer correct="false">השגיאה נבלעת בשקט בתוך readFile</answer>
+    <answer correct="true">התהליך קורס ו-caught לא מודפס</answer>
+    <answer correct="false">readFile מחזיר את השגיאה</answer>
+    <explanation lang="he">בלוק ה-try מסתיים לפני שה-callback רץ, ולכן הוא לא תופס את השגיאה. היא הופכת ל-uncaught exception והתהליך נסגר.</explanation>
+  </question>
+  <question id="prog_nodejs_141" level="4">
+    <prompt lang="he">מה הדרך הנכונה להשתמש ב-process.on("uncaughtException")?</prompt>
+    <answer correct="false">להתעלם מהשגיאה ולהמשיך</answer>
+    <answer correct="false">להפעיל את השרת מחדש באותו תהליך</answer>
+    <answer correct="false">להשתמש בו במקום כל ה-try/catch</answer>
+    <answer correct="true">לרשום את השגיאה ולצאת מהתהליך</answer>
+    <explanation lang="he">אחרי שגיאה שלא נתפסה, מצב האפליקציה לא ידוע. התיעוד ממליץ רק לנקות, לרשום ולצאת, ולתת ל-PM2 או ל-Docker להפעיל מחדש.</explanation>
+  </question>
+  <question id="prog_nodejs_142" level="4">
+    <prompt lang="he">בשרת http, איך קוראים את הכותרת Content-Type של הבקשה?</prompt>
+    <answer correct="true">req.headers["content-type"]</answer>
+    <answer correct="false">req.headers["Content-Type"]</answer>
+    <answer correct="false">req.contentType</answer>
+    <answer correct="false">req.getHeader("type")</answer>
+    <explanation lang="he">Node.js הופך את שמות הכותרות באובייקט req.headers לאותיות קטנות, ולכן req.headers["Content-Type"] הוא undefined.</explanation>
+  </question>
+  <question id="prog_nodejs_143" level="4">
+    <prompt lang="he">מה ההבדל העיקרי בין exec ל-spawn במודול child_process?</prompt>
+    <answer correct="false">exec תמיד מהיר יותר</answer>
+    <answer correct="false">spawn עובד רק ב-Linux וב-macOS</answer>
+    <answer correct="true">exec אוסף את כל הפלט, spawn מזרים אותו</answer>
+    <answer correct="false">spawn לא יכול להעביר ארגומנטים לתוכנה</answer>
+    <explanation lang="he">exec מריץ פקודה דרך shell ומחזיר את כל הפלט בסוף, עם מגבלת גודל. spawn מחזיר streams, ומתאים לפלט גדול או ארוך.</explanation>
+  </question>
+  <question id="prog_nodejs_144" level="4">
+    <prompt lang="he">ב-Express, handler קורא ל-res.send("a") ואחר כך ל-res.send("b"). מה קורה?</prompt>
+    <answer correct="false">הלקוח מקבל ab</answer>
+    <answer correct="true">נזרקת שגיאת ERR_HTTP_HEADERS_SENT</answer>
+    <answer correct="false">הלקוח מקבל רק את b</answer>
+    <answer correct="false">השרת שולח ללקוח שתי תשובות HTTP נפרדות</answer>
+    <explanation lang="he">אחרי שתשובה נשלחה אי אפשר לשנות כותרות או לשלוח שוב. הקריאה השנייה זורקת Cannot set headers after they are sent.</explanation>
+  </question>
+  <question id="prog_nodejs_145" level="4">
+    <prompt lang="he">app.get("/users/:id", a) נרשם לפני app.get("/users/me", b). מי מטפל ב-GET /users/me?</prompt>
+    <answer correct="false">b, כי נתיב קבוע תמיד מדויק יותר</answer>
+    <answer correct="false">שני ה-handlers רצים, קודם a ואז b</answer>
+    <answer correct="false">שגיאת 404, כי אף route לא מדויק</answer>
+    <answer correct="true">a, עם req.params.id שהוא "me"</answer>
+    <explanation lang="he">Express בודק routes לפי סדר הרישום, לא לפי מידת הדיוק. לכן רושמים נתיבים קבועים כמו /users/me לפני /users/:id.</explanation>
+  </question>
+  <question id="prog_nodejs_146" level="4">
+    <prompt lang="he">מה קורה כש-middleware קורא ל-next(err) עם שגיאה?</prompt>
+    <answer correct="false">הבקשה ממשיכה כרגיל ל-route הבא שמתאים</answer>
+    <answer correct="false">השרת נסגר</answer>
+    <answer correct="true">Express מדלג ל-middleware של שגיאות</answer>
+    <answer correct="false">השגיאה נשלחת ללקוח כ-JSON</answer>
+    <explanation lang="he">next עם ארגומנט, חוץ מהמחרוזות "route" ו-"router", מדלג על כל ה-handlers הרגילים ומגיע ל-middleware עם ארבעה פרמטרים.</explanation>
+  </question>
+  <question id="prog_nodejs_147" level="4">
+    <prompt lang="he">ב-Express 5, handler מסוג async זורק שגיאה. מה קורה?</prompt>
+    <answer correct="false">התהליך קורס עם unhandled rejection</answer>
+    <answer correct="false">הבקשה נתקעת עד שפג הזמן המוקצב שלה</answer>
+    <answer correct="false">Express בולע את השגיאה בשקט ולא עונה</answer>
+    <answer correct="true">היא עוברת ל-middleware של שגיאות</answer>
+    <explanation lang="he">Express 5 תופס Promise שנדחה ב-handler ומעביר אותו ל-next(err). ב-Express 4 היה צריך try/catch או פונקציה עוטפת.</explanation>
+  </question>
+  <question id="prog_nodejs_148" level="4">
+    <prompt lang="he">שרת שולח את הקובץ path.join("uploads", req.query.file). איך חוסמים את "../../.env"?</prompt>
+    <answer correct="false">ממירים את השם לאותיות קטנות לפני ה-join</answer>
+    <answer correct="true">בודקים שהנתיב המלא נשאר בתוך uploads</answer>
+    <answer correct="false">עוברים ל-POST</answer>
+    <answer correct="false">מוסיפים .txt לסוף של כל שם קובץ שמתבקש</answer>
+    <explanation lang="he">path.join מפרש ../ ויוצא מהתיקייה. מחשבים את הנתיב עם path.resolve ובודקים שהוא מתחיל בנתיב המלא של uploads.</explanation>
+  </question>
+  <question id="prog_nodejs_149" level="4">
+    <prompt lang="he">exec(`convert ${name}.png out.jpg`) מקבל את name מקלט של הבקשה. מה הבעיה ומה הפתרון?</prompt>
+    <answer correct="false">אין בעיה, כי exec מנקה את הקלט בעצמו</answer>
+    <answer correct="false">איטיות, ועדיף execSync</answer>
+    <answer correct="true">הזרקת פקודות; עדיף execFile עם מערך</answer>
+    <answer correct="false">שגיאת קידוד, ומוסיפים utf8</answer>
+    <explanation lang="he">exec מעביר את המחרוזת ל-shell, ולכן name כמו "a; rm -rf ~" יריץ פקודה נוספת. execFile ו-spawn לא מפעילים shell.</explanation>
+  </question>
+  <question id="prog_nodejs_150" level="4">
+    <prompt lang="he">לפני בקשת PUT עם JSON ל-origin אחר, מה הדפדפן שולח קודם?</prompt>
+    <answer correct="true">בקשת OPTIONS (preflight)</answer>
+    <answer correct="false">בקשת HEAD</answer>
+    <answer correct="false">בקשת GET מקדימה לאותה כתובת</answer>
+    <answer correct="false">כלום, הוא שולח ישר</answer>
+    <explanation lang="he">בבקשות שאינן פשוטות, כמו PUT או Content-Type: application/json, הדפדפן שואל קודם ב-OPTIONS אם השרת מתיר אותן.</explanation>
+  </question>
+  <question id="prog_nodejs_151" level="4">
+    <prompt lang="he">איזה אירוע של process מאפשר לרשום Promise שנדחה ואף אחד לא טיפל בו?</prompt>
+    <answer correct="false">"error"</answer>
+    <answer correct="false">"rejectionHandled"</answer>
+    <answer correct="true">"unhandledRejection"</answer>
+    <answer correct="false">"rejectionUnhandled"</answer>
+    <explanation lang="he">process.on("unhandledRejection", (reason) =&gt; ...) נקרא כש-Promise נדחה בלי catch, וכך אפשר לרשום את הסיבה ולצאת.</explanation>
+  </question>
+  <question id="prog_nodejs_152" level="4">
+    <prompt lang="he">למה עדיף bcrypt על SHA-256 לשמירת סיסמאות?</prompt>
+    <answer correct="false">bcrypt מפיק hash קצר וחסכוני יותר</answer>
+    <answer correct="false">אפשר לפענח SHA-256 עם המפתח</answer>
+    <answer correct="false">bcrypt מהיר יותר</answer>
+    <answer correct="true">bcrypt איטי בכוונה ומשתמש ב-salt</answer>
+    <explanation lang="he">SHA-256 מהיר, ולכן תוקפים יכולים לנסות מיליארדי ניחושים. ל-bcrypt יש cost factor שמאט כל ניסיון, ו-salt שונה לכל סיסמה.</explanation>
+  </question>
+  <question id="prog_nodejs_153" level="4">
+    <prompt lang="he">מה החיסרון של JWT ללא מצב (stateless) לעומת session שנשמר בשרת?</prompt>
+    <answer correct="true">קשה לבטל אותו לפני שפג תוקפו</answer>
+    <answer correct="false">הוא תמיד מוצפן</answer>
+    <answer correct="false">הוא עובד רק עם cookies</answer>
+    <answer correct="false">אי אפשר להשתמש בו במובייל</answer>
+    <explanation lang="he">השרת מאמת JWT רק לפי החתימה, בלי רשימה שמורה. ביטול מוקדם דורש רשימה שחורה, או תוקף קצר עם refresh token.</explanation>
+  </question>
+  <question id="prog_nodejs_154" level="4">
+    <prompt lang="he">מה המודול cluster מאפשר לשרת Node.js?</prompt>
+    <answer correct="false">לפצל מסד נתונים אחד בין כמה שרתים שונים</answer>
+    <answer correct="true">להריץ כמה תהליכים שחולקים פורט אחד</answer>
+    <answer correct="false">להריץ את קוד ה-JavaScript של השרת בדפדפן</answer>
+    <answer correct="false">לשמור את כל ה-sessions בזיכרון משותף</answer>
+    <explanation lang="he">cluster מפעיל כמה תהליכי worker, בדרך כלל אחד לכל ליבה, וכולם מקבלים חיבורים מאותו פורט. כך השרת מנצל את כל המעבד.</explanation>
+  </question>
+  <question id="prog_nodejs_155" level="4">
+    <prompt lang="he">מה הסדר הנכון בכיבוי מסודר כשמתקבל SIGTERM?</prompt>
+    <answer correct="false">לקרוא מיד ל-process.exit()</answer>
+    <answer correct="true">להפסיק לקבל בקשות, לסיים, לסגור DB, לצאת</answer>
+    <answer correct="false">לסגור קודם את מסד הנתונים ואז לחכות לבקשות</answer>
+    <answer correct="false">להתעלם מ-SIGTERM</answer>
+    <explanation lang="he">server.close מפסיק לקבל חיבורים חדשים ומחכה לבקשות שכבר בטיפול. אחר כך סוגרים את ה-pool של מסד הנתונים ויוצאים.</explanation>
+  </question>
+  <question id="prog_nodejs_156" level="4">
+    <prompt lang="he">ב-Dockerfile, למה מעתיקים את package*.json ומריצים npm ci לפני שמעתיקים את הקוד?</prompt>
+    <answer correct="false">כי אחרת npm ci היה מוחק את קובצי הקוד</answer>
+    <answer correct="false">כדי שה-image הסופי יהיה קטן יותר</answer>
+    <answer correct="true">כדי ש-Docker ישמור במטמון את ההתקנה</answer>
+    <answer correct="false">כי Docker דורש את הסדר הזה</answer>
+    <explanation lang="he">Docker שומר כל שכבה במטמון. אם package.json לא השתנה, שכבת npm ci נלקחת מהמטמון, ורק העתקת הקוד רצה מחדש.</explanation>
+  </question>
+  <question id="prog_nodejs_157" level="4">
+    <prompt lang="he">ב-Node.js 24, הקובץ a.ts מכיל const n: number = "x"; מה קורה ב-node a.ts?</prompt>
+    <answer correct="false">מוצגת שגיאת טיפוס, והקוד בכלל לא רץ</answer>
+    <answer correct="true">הקוד רץ, כי Node.js לא בודק טיפוסים</answer>
+    <answer correct="false">Node.js מתקן את הטיפוס</answer>
+    <answer correct="false">מודפסת אזהרה והקוד נעצר</answer>
+    <explanation lang="he">Node.js רק מסיר את הטיפוסים ומריץ את הקוד. כדי לתפוס שגיאות טיפוס מריצים בנפרד את tsc --noEmit.</explanation>
+  </question>
+  <question id="prog_nodejs_158" level="4">
+    <prompt lang="he">ב-Node.js 24, מה קורה כשמריצים קובץ .ts עם enum Color { Red, Green }?</prompt>
+    <answer correct="true">שגיאה: אין enum בהסרת טיפוסים בלבד</answer>
+    <answer correct="false">ה-enum פשוט מוסר, ושאר הקוד רץ כרגיל</answer>
+    <answer correct="false">ה-enum הופך לאובייקט ריק</answer>
+    <answer correct="false">Node.js מפעיל את tsc אוטומטית</answer>
+    <explanation lang="he">enum מייצר קוד בזמן ריצה, ולכן אי אפשר פשוט למחוק אותו. צריך את הדגל --experimental-transform-types או את tsc.</explanation>
+  </question>
+  <question id="prog_nodejs_159" level="4">
+    <prompt lang="he">קוד שולף 100 פוסטים, ואז שולח שאילתה נוספת לכל פוסט כדי להביא את הכותב. איך קוראים לזה?</prompt>
+    <answer correct="false">SQL injection</answer>
+    <answer correct="true">בעיית N+1 שאילתות</answer>
+    <answer correct="false">deadlock</answer>
+    <answer correct="false">race condition</answer>
+    <explanation lang="he">שאילתה אחת לרשימה ועוד N שאילתות לפרטים מאטות מאוד. פותרים עם JOIN או עם include ב-ORM כמו Prisma.</explanation>
+  </question>
+  <question id="prog_nodejs_160" level="4">
+    <prompt lang="he">איך מתחיל חיבור WebSocket?</prompt>
+    <answer correct="false">בחיבור UDP חדש</answer>
+    <answer correct="false">בבקשת POST עם גוף JSON ותשובת 201</answer>
+    <answer correct="true">בבקשת HTTP עם Upgrade ותשובת 101</answer>
+    <answer correct="false">בהודעת DNS מיוחדת</answer>
+    <explanation lang="he">הלקוח שולח בקשת HTTP עם הכותרת Upgrade: websocket, והשרת עונה 101 Switching Protocols. מאז אותו חיבור משמש ל-WebSocket.</explanation>
+  </question>
+  <question id="prog_nodejs_161" level="5">
+    <prompt lang="he">callback של process.nextTick תמיד מתזמן nextTick נוסף. מה קורה לשאר האפליקציה?</prompt>
+    <answer correct="true">I/O וטיימרים לא רצים לעולם</answer>
+    <answer correct="false">Node.js עוצר את זה אחרי 1000 סיבובים</answer>
+    <answer correct="false">הלולאה ממשיכה כרגיל</answer>
+    <answer correct="false">נזרקת שגיאת RangeError</answer>
+    <explanation lang="he">תור ה-nextTick מתרוקן במלואו, כולל משימות חדשות, לפני שהלולאה ממשיכה. תור שלא נגמר מרעיב את כל ה-I/O.</explanation>
+  </question>
+  <question id="prog_nodejs_162" level="5">
+    <prompt lang="he">מה עושה node --permission app.js ב-Node.js 24?</prompt>
+    <answer correct="false">מבקש אישור מפורש לפני כל בקשה לרשת שיוצאת</answer>
+    <answer correct="false">מריץ את הקוד כמנהל מערכת</answer>
+    <answer correct="true">חוסם גישה לקבצים ולתהליכים בלי היתר מפורש</answer>
+    <answer correct="false">בודק רישיונות של חבילות</answer>
+    <explanation lang="he">מודל ההרשאות חוסם קריאה וכתיבה של קבצים, child_process ו-workers, אלא אם מתירים אותם בדגלים כמו --allow-fs-read.</explanation>
+  </question>
+  <question id="prog_nodejs_163" level="5">
+    <prompt lang="he">setImmediate(() =&gt; { log(1); process.nextTick(() =&gt; log(2)) }); setImmediate(() =&gt; log(3)); הסדר?</prompt>
+    <answer correct="false">1 3 2</answer>
+    <answer correct="true">1 2 3</answer>
+    <answer correct="false">3 1 2</answer>
+    <answer correct="false">2 1 3</answer>
+    <explanation lang="he">מאז Node.js 11, תורי ה-nextTick וה-microtasks מתרוקנים אחרי כל callback של setImmediate, ולא רק בסוף השלב.</explanation>
+  </question>
+  <question id="prog_nodejs_164" level="5">
+    <prompt lang="he">סקריפט שכולו setTimeout(() =&gt; log("x"), 100).unref(); מה קורה?</prompt>
+    <answer correct="false">x מודפס אחרי 100 ms</answer>
+    <answer correct="false">x מודפס מיד</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <answer correct="true">התהליך מסתיים בלי להדפיס</answer>
+    <explanation lang="he">unref אומר ללולאה לא להישאר בחיים בשביל הטיימר. אין עבודה אחרת, ולכן התהליך יוצא לפני שהטיימר מגיע.</explanation>
+  </question>
+  <question id="prog_nodejs_165" level="5">
+    <prompt lang="he">process.on("exit", () =&gt; setTimeout(() =&gt; log("late"), 0)); האם late יודפס?</prompt>
+    <answer correct="false">כן, מיד ביציאה</answer>
+    <answer correct="false">כן, אחרי 0 ms</answer>
+    <answer correct="true">לא, באירוע exit רץ רק קוד סינכרוני</answer>
+    <answer correct="false">רק אם קוראים קודם ל-process.exit()</answer>
+    <explanation lang="he">כש-exit נקרא, לולאת האירועים כבר הסתיימה. קוד סינכרוני במאזין רץ, אבל טיימרים ו-I/O שמתוזמנים בו לא ירוצו.</explanation>
+  </question>
+  <question id="prog_nodejs_166" level="5">
+    <prompt lang="he">ב-Node.js 24, קוד CommonJS עושה require לקובץ .mjs שיש בו top-level await. מה קורה?</prompt>
+    <answer correct="true">נזרקת ERR_REQUIRE_ASYNC_MODULE</answer>
+    <answer correct="false">require מחזיר Promise</answer>
+    <answer correct="false">המודול נטען בלי ה-await</answer>
+    <answer correct="false">require ממתין ל-await</answer>
+    <explanation lang="he">מאז Node.js 22.12 אפשר לעשות require ל-ES module, אבל רק לסינכרוני. מודול עם top-level await צריך import().</explanation>
+  </question>
+  <question id="prog_nodejs_167" level="5">
+    <prompt lang="he">a.js עושה require ל-b.js, ו-b.js עושה require ל-a.js. מה b.js מקבל מ-a.js?</prompt>
+    <answer correct="true">את ה-exports של a כפי שמולאו עד אז</answer>
+    <answer correct="false">שגיאה על תלות מעגלית (circular dependency)</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">עותק חדש של a.js שרץ מההתחלה</answer>
+    <explanation lang="he">require מחזיר את אובייקט ה-exports של a כמו שהוא באמצע הריצה, ולכן ערכים ש-a.js מגדיר בהמשך עדיין חסרים בו.</explanation>
+  </question>
+  <question id="prog_nodejs_168" level="5">
+    <prompt lang="he">בחבילה lib יש "exports": { ".": "./src/index.js" }. מה קורה ב-require("lib/src/internal.js")?</prompt>
+    <answer correct="false">הקובץ נטען כרגיל, והשדה exports לא משפיע</answer>
+    <answer correct="false">נטען index.js במקומו</answer>
+    <answer correct="false">מוחזר undefined</answer>
+    <answer correct="true">נזרקת ERR_PACKAGE_PATH_NOT_EXPORTED</answer>
+    <explanation lang="he">השדה exports מגדיר את הנתיבים הציבוריים היחידים של החבילה. כל נתיב פנימי אחר נחסם, גם אם הקובץ קיים.</explanation>
+  </question>
+  <question id="prog_nodejs_169" level="5">
+    <prompt lang="he">ב-package.json של אפליקציה יש "imports": { "#utils": "./src/utils.js" }. מה זה מאפשר?</prompt>
+    <answer correct="false">להתקין את utils מ-npm</answer>
+    <answer correct="false">לייצא את utils לכל החבילות האחרות ב-npm</answer>
+    <answer correct="true">לייבא את "#utils" מכל קובץ בחבילה</answer>
+    <answer correct="false">להסתיר את utils מ-git</answer>
+    <explanation lang="he">השדה imports מגדיר כינויים פרטיים שמתחילים ב-#. הם עובדים רק בתוך החבילה, גם עם require וגם עם import.</explanation>
+  </question>
+  <question id="prog_nodejs_170" level="5">
+    <prompt lang="he">למה התקנה של חבילה לא מוכרת עם npm install יכולה להיות מסוכנת גם בלי להשתמש בקוד שלה?</prompt>
+    <answer correct="true">סקריפטים כמו postinstall רצים בהתקנה</answer>
+    <answer correct="false">npm מעלה את כל קוד הפרויקט ל-registry</answer>
+    <answer correct="false">ההתקנה משנה את גרסת Node.js</answer>
+    <answer correct="false">npm מכבה את האנטי-וירוס</answer>
+    <explanation lang="he">חבילה יכולה להגדיר scripts כמו postinstall ש-npm מריץ אוטומטית. הדגל --ignore-scripts מונע את ההרצה הזאת.</explanation>
+  </question>
+  <question id="prog_nodejs_171" level="5">
+    <prompt lang="he">מריצים 8 קריאות crypto.pbkdf2 במקביל עם הגדרות ברירת המחדל. מה קורה?</prompt>
+    <answer correct="false">כל 8 מסתיימות יחד</answer>
+    <answer correct="false">הן רצות אחת אחרי השנייה, לפי הסדר</answer>
+    <answer correct="true">4 רצות, ו-4 מחכות ל-thread פנוי</answer>
+    <answer correct="false">Node.js פותח 8 threads חדשים, אחד לכל קריאה</answer>
+    <explanation lang="he">ב-thread pool יש 4 threads כברירת מחדל, ולכן 4 קריאות מחכות ומסתיימות בערך פי 2 מאוחר יותר. UV_THREADPOOL_SIZE משנה זאת.</explanation>
+  </question>
+  <question id="prog_nodejs_172" level="5">
+    <prompt lang="he">איך libuv מטפל באלפי חיבורי TCP פתוחים בלי אלפי threads?</prompt>
+    <answer correct="false">כל חיבור מקבל thread נפרד משלו מתוך ה-pool</answer>
+    <answer correct="true">ממשקי מערכת ההפעלה: epoll, kqueue, IOCP</answer>
+    <answer correct="false">הוא מטפל רק בחיבור אחד בכל פעם</answer>
+    <answer correct="false">הוא מעביר אותם ל-V8</answer>
+    <explanation lang="he">ב-I/O של רשת, libuv שואל את מערכת ההפעלה אילו sockets מוכנים ומטפל בהם ב-thread הראשי. ה-pool משמש בעיקר לקבצים.</explanation>
+  </question>
+  <question id="prog_nodejs_173" level="5">
+    <prompt lang="he">במה dns.lookup שונה מ-dns.resolve4?</prompt>
+    <answer correct="true">רק lookup משתמש ב-thread pool</answer>
+    <answer correct="false">אין הבדל, resolve4 הוא רק כינוי</answer>
+    <answer correct="false">resolve4 עובד רק בשרתי Windows</answer>
+    <answer correct="false">lookup עובד רק עם כתובות IPv6</answer>
+    <explanation lang="he">lookup קורא ל-getaddrinfo של מערכת ההפעלה, כולל קובץ hosts, ותופס thread מה-pool. resolve4 שולח בעצמו שאילתת DNS ברשת.</explanation>
+  </question>
+  <question id="prog_nodejs_174" level="5">
+    <prompt lang="he">מה מחזיר JSON.stringify(Buffer.from("hi"))?</prompt>
+    <answer correct="false">"hi"</answer>
+    <answer correct="false">{"type":"Buffer","data":"aGk="}</answer>
+    <answer correct="false">{"type":"Uint8Array","data":[104,105]}</answer>
+    <answer correct="true">{"type":"Buffer","data":[104,105]}</answer>
+    <explanation lang="he">ל-Buffer יש מתודת toJSON שמחזירה אובייקט עם type ומערך הבתים, ו-104 ו-105 הם הקודים של h ו-i.</explanation>
+  </question>
+  <question id="prog_nodejs_175" level="5">
+    <prompt lang="he">איזו מתודת HTTP אינה idempotent, כלומר שליחה חוזרת שלה יכולה לשנות את התוצאה?</prompt>
+    <answer correct="true">POST</answer>
+    <answer correct="false">PUT</answer>
+    <answer correct="false">DELETE</answer>
+    <answer correct="false">GET</answer>
+    <explanation lang="he">שליחה של PUT או DELETE פעמיים משאירה את אותו מצב. שני POST יכולים ליצור שני פריטים, ולכן לא בטוח פשוט לשלוח אותו שוב.</explanation>
+  </question>
+  <question id="prog_nodejs_176" level="5">
+    <prompt lang="he">Readable stream חדש מתחיל במצב paused. מה מעביר אותו למצב flowing?</prompt>
+    <answer correct="false">קריאה אחת ל-stream.read()</answer>
+    <answer correct="false">יצירה של stream שני</answer>
+    <answer correct="false">האירוע end</answer>
+    <answer correct="true">הוספת מאזין לאירוע data</answer>
+    <explanation lang="he">מאזין data, קריאה ל-resume() או pipe() גורמים לנתונים לזרום מעצמם. בלי אחד מהם הנתונים מחכים במאגר.</explanation>
+  </question>
+  <question id="prog_nodejs_177" level="5">
+    <prompt lang="he">ב-pipeline של node:stream/promises, מה אפשר לשים כשלב אמצעי במקום Transform stream?</prompt>
+    <answer correct="false">רק Promise שמחזיר את כל הנתונים</answer>
+    <answer correct="false">Buffer עם כל התוכן</answer>
+    <answer correct="false">מערך של מחרוזות</answer>
+    <answer correct="true">async generator שעובר על המקור</answer>
+    <explanation lang="he">pipeline מקבל async function* (source) שעוברת על המקור עם for await ומחזירה כל chunk מעובד עם yield.</explanation>
+  </question>
+  <question id="prog_nodejs_178" level="5">
+    <prompt lang="he">ב-Node.js, response.body של fetch הוא Web ReadableStream. איך הופכים אותו ל-stream של Node.js?</prompt>
+    <answer correct="false">response.body.toNode()</answer>
+    <answer correct="true">Readable.fromWeb(response.body)</answer>
+    <answer correct="false">Buffer.from(await response.arrayBuffer())</answer>
+    <answer correct="false">fs.createReadStream(response.body)</answer>
+    <explanation lang="he">fetch של Node.js מחזיר streams לפי תקן ה-web. Readable.fromWeb מ-node:stream ממיר אותם, למשל כדי להעביר ב-pipeline לקובץ.</explanation>
+  </question>
+  <question id="prog_nodejs_179" level="5">
+    <prompt lang="he">GREETING=shell node --env-file=.env app.js, וב-.env יש GREETING=file. מה ב-process.env.GREETING?</prompt>
+    <answer correct="false">"file"</answer>
+    <answer correct="false">"shell,file"</answer>
+    <answer correct="true">"shell"</answer>
+    <answer correct="false">שגיאה על משתנה כפול</answer>
+    <explanation lang="he">--env-file לא דורס משתנים שכבר קיימים בסביבה. הערך מה-shell גובר, וקובץ ה-.env רק משלים את מה שחסר.</explanation>
+  </question>
+  <question id="prog_nodejs_180" level="5">
+    <prompt lang="he">ב-Node.js 24, a.ts כולל import { User } from "./types.ts", ו-User הוא רק interface. מה קורה?</prompt>
+    <answer correct="false">הכול עובד</answer>
+    <answer correct="true">SyntaxError: אין export בשם User</answer>
+    <answer correct="false">User מקבל את הערך undefined בזמן ריצה</answer>
+    <answer correct="false">Node.js מריץ את tsc</answer>
+    <explanation lang="he">הסרת הטיפוסים לא יודעת ש-User הוא רק טיפוס ומשאירה את ה-import. כותבים import type { User } כדי שהוא יוסר.</explanation>
+  </question>
+  <question id="prog_nodejs_181" level="5">
+    <prompt lang="he">ב-Node.js 24, קובץ .ts מייבא את הקובץ util.ts שלידו. איזה נתיב עובד?</prompt>
+    <answer correct="false">"./util"</answer>
+    <answer correct="false">"./util.js"</answer>
+    <answer correct="false">"util.ts"</answer>
+    <answer correct="true">"./util.ts"</answer>
+    <explanation lang="he">Node.js לא ממפה .js ל-.ts ולא מנחש סיומות, ולכן כותבים את הסיומת האמיתית. ב-tsc מתירים זאת עם allowImportingTsExtensions.</explanation>
+  </question>
+  <question id="prog_nodejs_182" level="5">
+    <prompt lang="he">Node.js רץ כ-PID 1 בקונטיינר בלי handler ל-SIGTERM. מה קורה ב-docker stop?</prompt>
+    <answer correct="false">הוא נסגר מיד ובצורה מסודרת</answer>
+    <answer correct="true">SIGTERM לא משפיע, ובסוף מגיע SIGKILL</answer>
+    <answer correct="false">Docker מפעיל אותו מחדש</answer>
+    <answer correct="false">הקונטיינר נמחק מיד יחד עם כל הנתונים שבו</answer>
+    <explanation lang="he">ל-PID 1 אין פעולת ברירת מחדל לאותות. משתמשים ב-docker run --init או ב-tini, או מטפלים ב-SIGTERM בקוד.</explanation>
+  </question>
+  <question id="prog_nodejs_183" level="5">
+    <prompt lang="he">איך מזהה בקשה מגיע לכל שורת לוג, דרך כל ה-await, בלי להעביר אותו כפרמטר?</prompt>
+    <answer correct="false">במשתנה גלובלי</answer>
+    <answer correct="true">עם AsyncLocalStorage</answer>
+    <answer correct="false">ב-process.env</answer>
+    <answer correct="false">ב-require.cache</answer>
+    <explanation lang="he">AsyncLocalStorage מ-node:async_hooks שומר ערך שזמין לכל הקוד האסינכרוני של בקשה אחת, בלי לערבב בין בקשות במקביל.</explanation>
+  </question>
+  <question id="prog_nodejs_184" level="5">
+    <prompt lang="he">למה משווים טוקן סודי עם crypto.timingSafeEqual ולא עם ===?</prompt>
+    <answer correct="false">=== לא עובד על מחרוזות ארוכות</answer>
+    <answer correct="false">timingSafeEqual מצפין קודם את שני הטוקנים</answer>
+    <answer correct="false">=== איטי מדי</answer>
+    <answer correct="true">זמן ההשוואה לא מגלה כמה תווים נכונים</answer>
+    <explanation lang="he">=== עוצר בתו השונה הראשון, ומדידת זמנים יכולה לחשוף את הסוד תו אחרי תו. timingSafeEqual לוקח זמן קבוע.</explanation>
+  </question>
+  <question id="prog_nodejs_185" level="5">
+    <prompt lang="he">מהי מגבלה ידועה של bcrypt בסיסמאות ארוכות?</prompt>
+    <answer correct="false">הוא זורק שגיאה על סיסמאות שארוכות מ-16 תווים</answer>
+    <answer correct="false">הוא נעשה איטי פי 2 עם כל תו נוסף בסיסמה</answer>
+    <answer correct="false">הוא מחזיר hash ארוך יותר לכל סיסמה ארוכה</answer>
+    <answer correct="true">רק 72 הבתים הראשונים משפיעים על ה-hash</answer>
+    <explanation lang="he">האלגוריתם משתמש רק ב-72 הבתים הראשונים, ולכן שתי סיסמאות ארוכות עם אותה התחלה יקבלו אותה תוצאה.</explanation>
+  </question>
+  <question id="prog_nodejs_186" level="5">
+    <prompt lang="he">מה מגן מפני JWT מזויף עם "alg": "none" בכותרת שלו?</prompt>
+    <answer correct="false">לדחות טוקנים עם payload ריק</answer>
+    <answer correct="true">לקבע את האלגוריתמים המותרים באימות</answer>
+    <answer correct="false">לקודד שוב את כל ה-JWT ב-Base64 לפני השליחה</answer>
+    <answer correct="false">לקצר את זמן התפוגה</answer>
+    <explanation lang="he">אסור לסמוך על האלגוריתם שהטוקן מצהיר עליו. מעבירים לפונקציית האימות רשימה קבועה, למשל algorithms: ["HS256"].</explanation>
+  </question>
+  <question id="prog_nodejs_187" level="5">
+    <prompt lang="he">API שולח Access-Control-Allow-Origin: *, והדפדפן שולח בקשה עם credentials. מה קורה?</prompt>
+    <answer correct="true">הדפדפן חוסם את הקריאה של התשובה</answer>
+    <answer correct="false">הבקשה עובדת כרגיל, כולל ה-cookies</answer>
+    <answer correct="false">השרת מוחק את ה-cookies</answer>
+    <answer correct="false">הדפדפן שולח את הבקשה פעמיים</answer>
+    <explanation lang="he">עם credentials, הדפדפן דורש שם origin מדויק ו-Access-Control-Allow-Credentials: true. הערך * לא מתקבל.</explanation>
+  </question>
+  <question id="prog_nodejs_188" level="5">
+    <prompt lang="he">למה regex כמו /^(a+)+$/ על קלט חיצוני מסוכן בשרת Node.js?</prompt>
+    <answer correct="false">הוא לא עובד על קלט Unicode</answer>
+    <answer correct="false">הוא דולף לאט זיכרון בכל בקשה שמגיעה</answer>
+    <answer correct="false">הוא משנה את הקלט</answer>
+    <answer correct="true">backtracking עלול לתקוע את כל השרת</answer>
+    <explanation lang="he">על קלט כמו aaaa...a! מנוע ה-regex מנסה מספר מעריכי של חלוקות. זה ReDoS: ה-thread היחיד תקוע וכל השרת לא עונה.</explanation>
+  </question>
+  <question id="prog_nodejs_189" level="5">
+    <prompt lang="he">חישוב ארוך חייב לרוץ ב-thread הראשי. איך מאפשרים ל-I/O לרוץ בינתיים?</prompt>
+    <answer correct="false">מחלקים אותו למנות עם process.nextTick</answer>
+    <answer correct="true">מחלקים אותו למנות עם setImmediate</answer>
+    <answer correct="false">עוטפים את כל הלולאה בפונקציית async</answer>
+    <answer correct="false">עוטפים כל מנת עבודה ב-Promise.resolve</answer>
+    <explanation lang="he">setImmediate נותן ללולאה לעבור דרך poll בין המנות. nextTick ו-Promises רצים לפני I/O, ולכן הם עדיין חוסמים.</explanation>
+  </question>
+  <question id="prog_nodejs_190" level="5">
+    <prompt lang="he">worker.postMessage(buf, [buf]) כש-buf הוא ArrayBuffer. מה קורה ל-buf ב-thread הראשי?</prompt>
+    <answer correct="false">הוא מועתק, ושני העותקים עובדים</answer>
+    <answer correct="false">הוא נשאר משותף לשניהם</answer>
+    <answer correct="true">הוא מנותק, וה-byteLength שלו 0</answer>
+    <answer correct="false">נזרקת שגיאה</answer>
+    <explanation lang="he">רשימת ה-transfer מעבירה את הזיכרון ל-worker בלי העתקה, והעותק אצל השולח מתרוקן. לשיתוף משתמשים ב-SharedArrayBuffer.</explanation>
+  </question>
+  <question id="prog_nodejs_191" level="5">
+    <prompt lang="he">שרת WebSocket רץ בשלושה עותקים. איך הודעה מעותק אחד מגיעה ללקוחות של העותקים האחרים?</prompt>
+    <answer correct="true">דרך pub/sub משותף, למשל Redis</answer>
+    <answer correct="false">WebSocket מסנכרן עותקים לבד</answer>
+    <answer correct="false">הדפדפן מעביר אותה הלאה</answer>
+    <answer correct="false">אי אפשר, צריך עותק אחד</answer>
+    <explanation lang="he">כל עותק מכיר רק את החיבורים שלו. מפרסמים כל הודעה בערוץ משותף, וכל עותק שולח אותה ללקוחות שמחוברים אליו.</explanation>
+  </question>
+  <question id="prog_nodejs_192" level="5">
+    <prompt lang="he">כברירת מחדל, איך node --test מריץ כמה קובצי בדיקה?</prompt>
+    <answer correct="true">כל קובץ בתהליך נפרד</answer>
+    <answer correct="false">כולם באותו תהליך</answer>
+    <answer correct="false">כל קובץ בדפדפן</answer>
+    <answer correct="false">רק את הקובץ הראשון</answer>
+    <explanation lang="he">ה-test runner מריץ כל קובץ ב-child process משלו, כך שמשתנים גלובליים ומודולים במטמון לא עוברים מקובץ לקובץ.</explanation>
+  </question>
+  <question id="prog_nodejs_193" level="5">
+    <prompt lang="he">בשרת http: res.write("a"); res.end("b"); בלי Content-Length. איך הגוף נשלח ב-HTTP/1.1?</prompt>
+    <answer correct="false">עם Content-Length: 2 שמחושב מראש</answer>
+    <answer correct="false">בשתי תשובות נפרדות</answer>
+    <answer correct="true">עם Transfer-Encoding: chunked</answer>
+    <answer correct="false">החיבור נסגר בלי גוף</answer>
+    <explanation lang="he">כשהאורך לא ידוע מראש, Node.js שולח את הגוף במנות עם Transfer-Encoding: chunked. עם end בלבד הוא מחשב Content-Length.</explanation>
+  </question>
+  <question id="prog_nodejs_194" level="5">
+    <prompt lang="he">ב-package.json יש scripts בשם test ו-pretest. מה ההבדל בין npm test ל-node --run test?</prompt>
+    <answer correct="false">אין הבדל</answer>
+    <answer correct="false">node --run מריץ רק את pretest, בלי test</answer>
+    <answer correct="false">npm test לא מריץ את pretest</answer>
+    <answer correct="true">node --run לא מריץ את pretest</answer>
+    <explanation lang="he">npm מריץ אוטומטית scripts עם הקידומות pre ו-post. node --run מריץ רק את ה-script שביקשו, וכך נשאר מהיר ופשוט.</explanation>
+  </question>
+  <question id="prog_nodejs_195" level="5">
+    <prompt lang="he">route לוקח חיבור עם pool.connect() ושוכח לקרוא ל-client.release(). מה קורה עם הזמן?</prompt>
+    <answer correct="false">החיבור נסגר מעצמו בסוף כל בקשה שמסתיימת</answer>
+    <answer correct="true">ה-pool מתרוקן, ובקשות חדשות נתקעות</answer>
+    <answer correct="false">מסד הנתונים מנתק את החיבור אחרי כמה שניות</answer>
+    <answer correct="false">נפתחים כל הזמן חיבורים חדשים בלי הגבלה</answer>
+    <explanation lang="he">כל בקשה תופסת חיבור ולא מחזירה אותו. כשכל החיבורים תפוסים, כל שאילתה חדשה מחכה לחיבור פנוי שלא יגיע.</explanation>
+  </question>
+  <question id="prog_nodejs_196" level="5">
+    <prompt lang="he">בתיקייה src יש ארבעה קבצים. איזה מהם node --test ימצא ויריץ בלי ארגומנטים?</prompt>
+    <answer correct="false">math.spec.js</answer>
+    <answer correct="false">mathTests.js</answer>
+    <answer correct="true">math.test.js</answer>
+    <answer correct="false">check-math.js</answer>
+    <explanation lang="he">התבניות כוללות שמות כמו *.test.js, *-test.js, *_test.js ו-test-*.js, וגם קבצים בתיקייה test. הסיומת .spec.js לא נכללת.</explanation>
+  </question>
+  <question id="prog_nodejs_197" level="5">
+    <prompt lang="he">לאיזה אות אי אפשר להוסיף מאזין עם process.on?</prompt>
+    <answer correct="false">SIGTERM</answer>
+    <answer correct="false">SIGINT</answer>
+    <answer correct="true">SIGKILL</answer>
+    <answer correct="false">SIGHUP</answer>
+    <explanation lang="he">SIGKILL (וגם SIGSTOP) עוצר את התהליך מיד ברמת מערכת ההפעלה. לכן כיבוי מסודר נעשה ב-SIGTERM, שאפשר לטפל בו.</explanation>
+  </question>
+  <question id="prog_nodejs_198" level="5">
+    <prompt lang="he">במה Buffer.allocUnsafe(10) שונה מ-Buffer.alloc(10)?</prompt>
+    <answer correct="false">הגודל שלו יכול להשתנות</answer>
+    <answer correct="true">הוא לא מאופס, וייתכן שיש בו מידע ישן</answer>
+    <answer correct="false">הוא לא עובר garbage collection לעולם</answer>
+    <answer correct="false">הוא לקריאה בלבד</answer>
+    <explanation lang="he">allocUnsafe מהיר יותר כי הוא מדלג על האיפוס, אבל צריך למלא אותו לפני השימוש, אחרת עלול לדלוף מידע רגיש ישן.</explanation>
+  </question>
+  <question id="prog_nodejs_199" level="5">
+    <prompt lang="he">מה מדפיס console.log({ a: { b: { c: { d: 1 } } } }) ב-Node.js?</prompt>
+    <answer correct="true">{ a: { b: { c: [Object] } } }</answer>
+    <answer correct="false">{ a: { b: { c: { d: 1 } } } }</answer>
+    <answer correct="false">[object Object]</answer>
+    <answer correct="false">{ a: [Object] }</answer>
+    <explanation lang="he">console.log משתמש ב-util.inspect עם עומק ברירת מחדל של 2, ולכן מה שמקונן עמוק יותר מוצג כ-[Object].</explanation>
+  </question>
+  <question id="prog_nodejs_200" level="5">
+    <prompt lang="he">אפליקציית Express רצה מאחורי reverse proxy, ו-req.ip תמיד מראה את כתובת ה-proxy. מה מתקן זאת?</prompt>
+    <answer correct="false">להוסיף את helmet</answer>
+    <answer correct="false">לקרוא את req.socket.remoteAddress במקום</answer>
+    <answer correct="true">להגדיר app.set("trust proxy", ...)</answer>
+    <answer correct="false">לעבור ל-HTTPS</answer>
+    <explanation lang="he">כשמגדירים trust proxy, Express קורא את X-Forwarded-For מה-proxy המהימן ושם ב-req.ip את כתובת הלקוח האמיתית.</explanation>
+  </question>
+</question-bank>

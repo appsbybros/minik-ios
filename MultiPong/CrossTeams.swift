@@ -62,10 +62,7 @@ final class CrossReception {
         if dt <= 0 { return 0 }
         if !authority { return dt * scale }
         receiver = seat ?? -1
-        if enabled, seat != nil, let eta, eta.isFinite, eta >= -0.12, eta <= 1.1 {
-            let t = (1 - max(eta, 0) / 1.1).mpClamp(0, 1)
-            strength = t * t * (3 - 2 * t)
-        } else { strength = 0 }
+        if enabled, seat != nil, let eta { strength = CrossReception.strengthFor(eta) } else { strength = 0 }
         let target: Double
         if enabled, let seat, slow[seat] == true { target = 1 - 0.55 * strength } else { target = 1 }
         scale += (target - scale) * (1 - exp(-dt * 5))
@@ -89,6 +86,16 @@ final class CrossReception {
             options[seat] = flag
         }
         enabled = CrossWire.flag(w, "enabled"); scale = s; strength = f; receiver = r; slow = options
+    }
+    /// Android e7fb968 `START` / `FULL` / `strengthFor`: assistance starts `start` s before the ball reaches the receiver and is
+    /// complete `full` s before it, so the zoom and the slow motion are already there while the player prepares the return (it used
+    /// to peak only at the moment of contact, which made it hard to notice).
+    static let start = 1.25
+    static let full = 0.40
+    static func strengthFor(_ eta: Double) -> Double {
+        if !eta.isFinite || eta < -0.12 || eta > start { return 0 }
+        let t = ((start - max(eta, 0)) / (start - full)).mpClamp(0, 1)
+        return t * t * (3 - 2 * t)
     }
     /// Android `canonical`: an empty wire stays empty; anything else is validated and rewritten in full.
     static func canonical(_ w: MPWire) throws -> MPWire {
