@@ -7,24 +7,35 @@ enum CrossText {
     /// Android ef36941 `teamName`: one team's players as a single name, in every interface language: "Flare and Mia", "Flare y Mia",
     /// "Flare و Mia", Hebrew "you and Mia". The joining word is the catalog's " and ". Hebrew writes its ו on the next name, with a
     /// maqaf only before a name that does not start with a Hebrew letter (like "ב־DNA" in the Academy's punctuation rules); Arabic
-    /// writes و on a name in Arabic letters; Spanish says "e" before an i sound ("Mia e Isabel"). Each name is isolated in the
-    /// reader's direction (`MPMatchText.inText`, as on the score cards), so a name in the other writing direction never moves the
-    /// joining word or the order. Names may arrive already isolated (online play).
+    /// writes و on a name in Arabic letters; Spanish says "e" before an i sound ("Mia e Isabel").
+    ///
+    /// Android f1ec8ee/86b9e6b (v36 QA re-check): each name is a first-strong isolate (FSI…PDI), so a name in the other writing
+    /// direction never moves the joining word or the order, and a mixed nickname keeps the order it has on its own (name tags,
+    /// result rows): "Flare בקיץ" stays "Flare בקיץ" inside "SuperFlare ו־Flare בקיץ" instead of turning into "בקיץ Flare". Names
+    /// may arrive already isolated (online play); their own isolates are replaced. A team name wraps only between names: spaces
+    /// inside a name do not break (no-break spaces), and the joining word stays with the name after it (`keepWithNext`).
     static func teamName(_ names: [String], hebrew he: Bool = MPText.language == "he") -> String {
         let and = MPText.t(" and ", " ו־", he)
         let language = he ? "he" : MPText.language
         var text = ""
-        for (i, name) in names.enumerated() {
+        for (i, raw) in names.enumerated() {
+            // Android `ISOLATES`: the left-to-right, right-to-left and first-strong isolates and their end (U+2066 to U+2069).
+            var kept = String.UnicodeScalarView()
+            kept.append(contentsOf: raw.unicodeScalars.filter { !(0x2066...0x2069).contains($0.value) })
+            let name = String(kept)
             if i > 0 {
-                // Android `filterNot { Character.getType(it) == Character.FORMAT }`: isolates and marks do not count as letters.
+                // Android `filterNot { Character.getType(it) == Character.FORMAT }`: marks do not count as letters.
                 var plain = String.UnicodeScalarView()
                 plain.append(contentsOf: name.unicodeScalars.filter { $0.properties.generalCategory != .format })
-                text += join(and, String(plain), language)
+                text += keepWithNext(join(and, String(plain), language))
             }
-            text += MPMatchText.inText(name, rtl: he || MPText.rtl)
+            text += "\u{2068}" + name.replacingOccurrences(of: " ", with: "\u{00A0}") + "\u{2069}"
         }
         return text
     }
+    /// Android `keepWithNext`: the joining word never ends a line: its last space does not break, and a word joiner holds a ו, ו־
+    /// or و that is written on the next name. The space before the joining word is the only break between two names.
+    private static func keepWithNext(_ and: String) -> String { and.hasSuffix(" ") ? String(and.dropLast()) + "\u{00A0}" : and + "\u{2060}" }
     private static func join(_ and: String, _ next: String, _ language: String) -> String {
         guard let first = next.unicodeScalars.first else { return and }
         switch language {

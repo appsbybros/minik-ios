@@ -806,18 +806,27 @@ import SpriteKit
             if model.crossScene != nil { crossMatchScreen } else { classicMatchScreen }
         }
     }
+    /// Android e7fb968/0a88c47 PrivateMatchActivity classic screen: the rotate button (phones) beside the score, one in-game tip
+    /// (never the camera tip: this screen has no camera button), the game notice, and a status whose wrapped lines never start
+    /// with "·" (MPMatchText.separated).
     private var classicMatchScreen: some View {
         VStack(spacing: 0) {
-            HStack { Text(model.identity?.name ?? t("You", "אתם")).lineLimit(1); Spacer(); Text(MPMatchText.score(model.childScore, model.opponentScore)).font(.title.bold()).monospacedDigit(); Spacer(); Text(opponentName).lineLimit(1) }.font(.headline).padding(.horizontal, 18).padding(.vertical, 8)
+            HStack {
+                Text(model.identity?.name ?? t("You", "אתם")).lineLimit(1); Spacer(); Text(MPMatchText.score(model.childScore, model.opponentScore)).font(.title.bold()).monospacedDigit(); Spacer(); Text(opponentName).lineLimit(1)
+                if MPOrientationChoice.honoured { MPXRotateTool(fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)).frame(width: 48) }
+            }.font(.headline).padding(.horizontal, 18).padding(.vertical, 8)
             if model.session == nil {
                 Button { if !model.paused { model.togglePause() }; showGameSettings = true } label: { Label(t("Settings", "הגדרות"), systemImage: "gearshape.fill").font(.headline).padding(10) }
             }
             if let scene = model.scene {
                 SpriteView(scene: scene).id(ObjectIdentifier(scene))
                     .accessibilityLabel(t("Table tennis court. Your side is at the bottom. Beginner automatically hits when your paddle is in place. Other levels use taps or swipes.", "מגרש פינג פונג. הצד שלכם בתחתית. במתחילים מציבים את המחבט והוא חובט אוטומטית. ברמות האחרות מקישים או מחליקים כדי לחבוט."))
-                    .overlay(alignment: .bottom) { Text(gameStatus).font(.callout.bold()).multilineTextAlignment(.center).padding(10).background(.ultraThinMaterial, in: Capsule()).padding(.bottom, 8).allowsHitTesting(false) }
+                    .overlay(alignment: .bottom) { Text(MPMatchText.separated(gameStatus)).font(.callout.bold()).multilineTextAlignment(.center).padding(10).background(.ultraThinMaterial, in: Capsule()).padding(.bottom, 8).allowsHitTesting(false) }
+                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(scene), cameraButton: false, active: { !model.paused }))
             }
         }
+        .overlay { MPXGameNoticeView(notice: MPXGameNotice.shared) }
+        .mpGameOrientation()
     }
     private var opponentName: String {
         if let s = model.session, let m = model.fixture { return s.participants[m.a == model.userID ? m.b : m.a]?.name(hebrew: he) ?? "" }; return model.selectedPlayer.name(hebrew: he)

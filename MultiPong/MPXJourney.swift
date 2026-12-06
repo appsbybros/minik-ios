@@ -212,8 +212,8 @@ struct MPXJourneyResult: Equatable {
     func closeHelp() { help = nil; pause(false) }
     /// Android 0b03418 ControlSelector `changed`: the brief's instruction follows the newly chosen level.
     func controlChanged() { objectWillChange.send() }
-    /// Android 47ad0c9 CrossCourt.toggleCamera: no toast any more.
-    func toggleCamera() { actionCamera.toggle() }
+    /// Android e7fb968 CrossCourt.toggleCamera: the other camera, remembered, with a short notice of what it does.
+    func toggleCamera() { actionCamera.toggle(); MPCameraChoice.announce(actionCamera) }
     private func refresh() {
         guard page == .game, let e = current else { return }
         let p = practice
@@ -394,21 +394,19 @@ struct MPXJourneyResult: Equatable {
 @MainActor struct MPXJourneyView: View {
     @ObservedObject var model: CrossJourneyModel
     @State private var pickerPlace: Int?
-    @State private var hint: String?
     private func tr(_ en: String, _ he: String) -> String { model.tr(en, he) }
     var body: some View {
         ZStack {
             MPXSunsetBackground().ignoresSafeArea()
             if model.page == .game { game } else { page }
             if let result = model.result { resultCard(result) }
-            if let text = model.notice ?? hint {
+            if let text = model.notice {
                 VStack { Spacer(); Text(text).font(.callout.bold()).foregroundStyle(.white).multilineTextAlignment(.center).padding(12)
                     .background(Color.black.opacity(0.75), in: Capsule()).padding(.bottom, 36) }
                     .allowsHitTesting(false)
                     .task(id: text) {
                         try? await Task.sleep(nanoseconds: 2_200_000_000)
                         if model.notice == text { model.notice = nil }
-                        if hint == text { hint = nil }
                     }
             }
         }
@@ -608,27 +606,31 @@ struct MPXJourneyResult: Equatable {
         button(tr("Share this app", "שיתוף האפליקציה"), fill: MPXJourneyView.yellow) { model.grownUp { model.share() } }
         button(tr("Send feedback", "שליחת משוב"), fill: Color(red: 1, green: 0xb9 / 255, blue: 0x6e / 255)) { model.grownUp { model.feedback() } }
     }
+    /// Android e7fb968 CrossJourneyActivity toolbar: Back, Pause, Help, the camera (CameraChoice) and, on a phone, rotate.
     private var game: some View {
-        MPXMatchLayout(tools: 4) {
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 5 : 4) {
             MPXTool(symbol: MPText.rtl ? "arrow.right" : "arrow.left", label: tr("Back", "חזרה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.back() }
             MPXTool(symbol: model.paused ? "play.fill" : "pause.fill", label: model.paused ? tr("Continue", "המשך") : tr("Pause", "השהיה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.togglePause() }
             MPXTool(symbol: "questionmark", label: tr("Help", "עזרה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.showHelp() }
-            MPXTool(symbol: "camera.viewfinder", label: tr("Switch camera view", "החלפת תצוגת מצלמה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.toggleCamera() }
+            MPXTool(symbol: MPCameraChoice.symbol(model.actionCamera), label: MPCameraChoice.action(model.actionCamera), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.toggleCamera() }
+            if MPOrientationChoice.honoured { MPXRotateTool(fill: MPXMenu.mint, tint: MPXMenu.deepInk) }
         } status: { wide in
             hudView(wide: wide)
         } court: {
             if let court = model.court {
                 MPXCourt(scene: court, label: tr("Three or four player table tennis court. Your arm of the table is at the bottom. Send the ball to any other player.", "מגרש טניס שולחן לשלושה או ארבעה שחקנים. הזרוע שלכם בשולחן נמצאת למטה. שלחו את הכדור לכל שחקן אחר."))
-                    // Android PongOrientationHint (7254ab2).
-                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { true }) { hint = $0 })
+                    // Android PongOrientationHint (e7fb968): one in-game tip when the game opens.
+                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { !model.paused }))
             }
         }
+        .mpGameOrientation()
     }
     /// Android CrossJourneyActivity hud (cd336d3, owner's reports 11 and 21.2, PongHudLines): white 16 pt bold lines on the dark
     /// rounded panel, every line centred: the title 1.15 times larger, the explanation right below it and (practice) the controls /
     /// progress / lives line last, 5 pt lower (`MPHudLines.progressLine`: one line when it fits, else broken before the progress).
     /// In portrait the panel keeps a fixed slot of three lines (team match) or four (practice) plus the larger title and the gap,
-    /// so a changing hint never resizes it and never moves the table; in landscape it grows to at most 12 lines.
+    /// so a changing hint never resizes it and never moves the table; in the landscape top band (MPXMatchLayout) it keeps to three
+    /// lines, a little smaller when needed, until the landscape HUD strip places it.
     private func hudView(wide: Bool) -> some View {
         let font = UIFont.systemFont(ofSize: 16, weight: .bold)
         let practice = model.hudControls != nil
@@ -636,7 +638,8 @@ struct MPXJourneyResult: Equatable {
         let used = practice ? 2 : 1
         return VStack(spacing: 0) {
             Text(model.hudTitle).font(.system(size: 16 * MPHudLines.titleScale, weight: .bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
-            Text(model.hudTip).multilineTextAlignment(.center).lineLimit(max(1, (wide ? 12 : model.hudLines) - used)).frame(maxWidth: .infinity)
+            Text(model.hudTip).multilineTextAlignment(.center).lineLimit(max(1, (wide ? 3 : model.hudLines) - used)).minimumScaleFactor(wide ? 0.8 : 1)
+                .frame(maxWidth: .infinity)
             if let controls = model.hudControls, let score = model.hudScore {
                 ViewThatFits(in: .horizontal) {
                     Text(MPHudLines.together(controls, score)).lineLimit(1)

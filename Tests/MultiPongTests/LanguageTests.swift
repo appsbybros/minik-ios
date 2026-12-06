@@ -139,13 +139,13 @@ final class LanguageTests: XCTestCase {
         let receiver = tour.names[tour.lesson.expected ?? 0]
         XCTAssertEqual("Saque", card.title)
         // Android d0bed3b: tap the receiver's side to serve there (the catalog row "Tap {0}'s side of the table {1} to serve there…").
-        XCTAssertEqual("Controles: Principiante (cámbialos en Ajustes ⚙)\n\nToca el lado de \(receiver), a tu derecha, para sacar allí. También puedes tocar tu lado y arrastrar hacia ese jugador. La pelota bota una vez en tu lado y luego en el suyo.",
+        XCTAssertEqual("Controles: Principiante (cámbialos en Ajustes\u{00A0}⚙)\n\nToca el lado de \(receiver), a tu derecha, para sacar allí. También puedes tocar tu lado y arrastrar hacia ese jugador. La pelota bota una vez en tu lado y luego en el suyo.",
                        card.message)
         // 5c1aa4d: the guide says "Multiplayer Ping Pong" and adds a team card before scoring (7 cards at a 4-player table).
         XCTAssertEqual("1/7 · Principiante · Cómo jugar", tour.statusText(false))
         MPText.configure("en")
-        XCTAssertTrue(tour.card(false).message.hasPrefix("Controls: Beginner (change it in Settings ⚙)\n\nTap \(receiver)'s side of the table on your right to serve there."),
+        XCTAssertTrue(tour.card(false).message.hasPrefix("Controls: Beginner (change it in Settings\u{00A0}⚙)\n\nTap \(receiver)'s side of the table on your right to serve there."),
                       tour.card(false).message)
-        XCTAssertTrue(tour.card(true).message.hasPrefix("רמת שליטה: מתחילים (אפשר לשנות בהגדרות ⚙)\n\n"))
+        XCTAssertTrue(tour.card(true).message.hasPrefix("רמת שליטה: מתחילים (אפשר לשנות בהגדרות\u{00A0}⚙)\n\n"))
     }
 }

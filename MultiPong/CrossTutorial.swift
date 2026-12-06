@@ -268,7 +268,8 @@ final class CrossTutorial {
         case .demo, .attempt: break
         }
         // Android: the English line is looked up first (its control name is already translated), then chosen against Hebrew.
-        let prefix = MPText.t(MPText.t("Controls: \(controlName(false)) (change it in Settings ⚙)\n\n"), "רמת שליטה: \(controlName(true)) (אפשר לשנות בהגדרות ⚙)\n\n", he)
+        // Android 91541e1: a no-break space keeps the gear on the line of the word before it, so "(⚙)" never wraps alone.
+        let prefix = MPText.t(MPText.t("Controls: \(controlName(false)) (change it in Settings\u{00A0}⚙)\n\n"), "רמת שליטה: \(controlName(true)) (אפשר לשנות בהגדרות\u{00A0}⚙)\n\n", he)
         return (title, prefix + message)
     }
     func statusText(_ he: Bool) -> String {

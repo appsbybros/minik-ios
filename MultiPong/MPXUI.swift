@@ -55,28 +55,59 @@ enum MPXSeatColor {
         return true
     }
     static var message: String { MPText.issue("You can also play in landscape.") }
+    /// Android e7fb968 `LandscapeTipSession.claimTip`: one in-game tip (MPGameTips) per app run.
+    func claimTip() -> Bool {
+        if shown { return false }
+        shown = true
+        return true
+    }
+    /// Android `PongOrientationHint.tipIsLandscape`: the notice on screen is the landscape tip (it goes once the game turns).
+    var tipIsLandscape = false
 }
 
-/// Watches a live court's shape for `MPXLandscapeTip` and, 0.9 s after the court appears in portrait, asks for the tip.
+/// Android PongOrientationHint.show (e7fb968, 0a88c47): one in-game tip per app run (landscape play, the camera button, ball
+/// assistance, sound settings: MPGameTips), each at most twice, 1.2 s after the game is on screen and running (checked every 0.5 s,
+/// at most 30 times), shown for 7 s by MPXGameNotice. `cameraButton` = false on a screen without the camera button (the classic
+/// game). It also records a match played in landscape this run, and a landscape tip goes once the game turns.
 struct MPXLandscapeTipProbe: View {
     let id: ObjectIdentifier
+    var cameraButton = true
     let active: () -> Bool
-    let show: (String) -> Void
     var body: some View {
         GeometryReader { geo in
             Color.clear
                 .onAppear { observe(geo.size) }
                 .onChange(of: geo.size) { _, size in observe(size) }
                 .task(id: id) {
-                    try? await Task.sleep(nanoseconds: 900_000_000)
-                    if Task.isCancelled { return }
-                    let size = geo.size
-                    observe(size)
-                    if size.height > size.width, MPXLandscapeTip.shared.claimCounted(active: active()) { show(MPXLandscapeTip.message) }
+                    try? await Task.sleep(nanoseconds: 500_000_000)
+                    var tries = 0
+                    while !Task.isCancelled {
+                        observe(geo.size)
+                        if MPXLandscapeTip.shared.shown { return }
+                        if UIApplication.shared.applicationState == .active && active() { break }
+                        tries += 1
+                        if tries >= 30 { return }
+                        try? await Task.sleep(nanoseconds: 500_000_000)
+                    }
+                    try? await Task.sleep(nanoseconds: 1_200_000_000)
+                    if Task.isCancelled || UIApplication.shared.applicationState != .active || !active() { return }
+                    guard MPXLandscapeTip.shared.claimTip() else { return }
+                    let preferences = MPPreferences()
+                    let landscape = MPXLandscapeTip.shared.playedLandscape || MPOrientationChoice.isLandscape
+                    if let tip = MPGameTips.peek(preferences, landscape: landscape, cameraButton: cameraButton),
+                       MPXGameNotice.shared.show(tip.text, seconds: 7) {
+                        MPGameTips.record(preferences, tip)
+                        MPXLandscapeTip.shared.tipIsLandscape = tip == .landscape
+                    }
                 }
         }
     }
-    private func observe(_ size: CGSize) { if active() { MPXLandscapeTip.shared.observe(landscape: size.width > size.height) } }
+    private func observe(_ size: CGSize) {
+        guard active() else { return }
+        let wide = size.width > size.height
+        MPXLandscapeTip.shared.observe(landscape: wide)
+        if wide && MPXLandscapeTip.shared.tipIsLandscape { MPXLandscapeTip.shared.tipIsLandscape = false; MPXGameNotice.shared.hide() }
+    }
 }
 
 /// Android FamilyMenu.section: a coloured, collapsible menu group whose open state is remembered by its title.
@@ -153,8 +184,16 @@ struct MPXSunsetBackground: View {
     }
 }
 
-/// Android MatchSceneLayout + MatchToolbar: portrait = a toolbar row, the status and the court; landscape = a side dock (two
-/// toolbar columns and the status) beside the court. The same court keeps its engine and input across a rotation.
+/// Android MatchSceneLayout + MatchToolbar (5c1aa4d, 2039041, 0a88c47). Portrait: the toolbar row (up to 8 tools in one row), the
+/// status and the court; each screen's status keeps a fixed number of lines (Android `fixedPortraitStatusLines`, 4 by default), so
+/// a changing message never resizes the court and never moves the table (2039041). Landscape (iOS for now): one simple top band,
+/// the tools in a row at the reading start and the status beside them, and the court below with the whole width; the court lays
+/// out its own scores (CrossScene: a column on the far side). The same court keeps its engine and input across a rotation.
+///
+/// The landscape top band is `landscapeBand`: Android 0a88c47 replaces its side dock with a thin top strip and corner boxes
+/// (MatchSceneLayout.measureCorners / ReservedArea.keepOut). That later step changes `landscapeBand` here and hands the corner
+/// rectangles to the court: CrossScene.layoutCourt (the stage and Android's corner fit) and CrossScene.updateCamera, which passes
+/// them to CrossCamera.update(`keepOut:`).
 struct MPXMatchLayout<Tools: View, Status: View, Court: View>: View {
     let tools: Int
     @ViewBuilder let toolbar: () -> Tools
@@ -163,19 +202,30 @@ struct MPXMatchLayout<Tools: View, Status: View, Court: View>: View {
     var body: some View {
         GeometryReader { geo in
             let wide = geo.size.width > geo.size.height
-            let side = wide ? min(140, geo.size.width / 4) : geo.size.width
-            let columns = max(1, min(tools, side < 300 ? 2 : 6))
-            let grid = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: columns), spacing: 6) { toolbar() }
-                .padding(.horizontal, 2).padding(.vertical, 3)
-            if wide {
-                HStack(spacing: 0) {
-                    VStack(spacing: 6) { grid; status(true); Spacer(minLength: 0) }.frame(width: side)
-                    court().frame(maxWidth: .infinity, maxHeight: .infinity)
+            Group {
+                if wide {
+                    VStack(spacing: 4) {
+                        landscapeBand
+                        court().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                } else {
+                    let columns = max(1, min(tools, geo.size.width < 300 ? 2 : 8))
+                    let grid = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: columns), spacing: 6) { toolbar() }
+                        .padding(.horizontal, 2).padding(.vertical, 3)
+                    VStack(spacing: 0) { grid; status(false); court().frame(maxWidth: .infinity, maxHeight: .infinity) }
                 }
-            } else {
-                VStack(spacing: 0) { grid; status(false); court().frame(maxWidth: .infinity, maxHeight: .infinity) }
             }
+            .overlay { MPXGameNoticeView(notice: MPXGameNotice.shared) }
         }
+    }
+    /// Landscape: the tools (48 pt each) in one row and the status beside them, at their natural height.
+    private var landscapeBand: some View {
+        HStack(alignment: .center, spacing: 6) {
+            HStack(spacing: 4) { toolbar() }.frame(width: CGFloat(tools) * 48 + CGFloat(max(0, tools - 1)) * 4)
+            status(true).frame(maxWidth: .infinity)
+        }
+        .padding(.horizontal, 4).padding(.top, 3)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

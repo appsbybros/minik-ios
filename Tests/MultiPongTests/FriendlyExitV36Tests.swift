@@ -2,9 +2,8 @@ import XCTest
 @testable import MinikMultiPingPong
 
 // Android multiplayer/FriendlyExitV36Test.kt (MinikCrossPong 0a88c47).
-// Name map: Kotlin `PongRules` -> `MPRules`, `FriendlyExit` -> `MPFriendlyExit`, `MatchText` -> `MPMatchText`.
-// Not ported: aScoreCardNameShrinksBeforeItIsCut — Kotlin cross/ScoreCardNames.size sizes the names on the court's score cards
-// (CrossCourt); the iOS port has no ScoreCardNames.
+// Name map: Kotlin `PongRules` -> `MPRules`, `FriendlyExit` -> `MPFriendlyExit`, `MatchText` -> `MPMatchText`,
+// `ScoreCardNames` -> `CrossScoreCardNames` (ported with the v36 court round).
 
 /// Lead QA 1206: a guest's Cancel only takes that guest out; the host closes (after asking when others are there) and the others
 /// are told; names keep their order inside sentences and fit the score cards.
@@ -74,5 +73,14 @@ final class FriendlyExitV36Tests: XCTestCase {
         // U+2067 RIGHT-TO-LEFT ISOLATE / U+2066 LEFT-TO-RIGHT ISOLATE ... U+2069 POP DIRECTIONAL ISOLATE.
         XCTAssertEqual("\u{2067}Flare בנצנוץ\u{2069} \u{00B7} אתם", MPMatchText.inText("Flare בנצנוץ", rtl: true) + " \u{00B7} אתם")
         XCTAssertEqual("\u{2066}Flare בנצנוץ\u{2069} \u{00B7} you", MPMatchText.inText("Flare בנצנוץ", rtl: false) + " \u{00B7} you")
+    }
+
+    // Kotlin: aScoreCardNameShrinksBeforeItIsCut
+    func testAScoreCardNameShrinksBeforeItIsCut() {
+        // Fits at 11.5 pt: shown whole at that size, not cut at 13 pt.
+        XCTAssertEqual(11.5, CrossScoreCardNames.size(13, 10) { $0 <= 11.5 }, accuracy: 0)
+        XCTAssertEqual(13, CrossScoreCardNames.size(13, 10) { _ in true }, accuracy: 0)
+        // Never smaller than the smallest size; the caller ends the name with "…" there.
+        XCTAssertEqual(10, CrossScoreCardNames.size(13, 10) { _ in false }, accuracy: 0)
     }
 }

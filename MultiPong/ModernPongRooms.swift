@@ -594,18 +594,25 @@ extension ModernPongView {
         t("Three or four player table tennis court. Your arm of the table is at the bottom. Send the ball to any other player.", "מגרש טניס שולחן לשלושה או ארבעה שחקנים. הזרוע שלכם בשולחן נמצאת למטה. שלחו את הכדור לכל שחקן אחר.")
     }
     /// The status of a court screen: white bold text on a dark rounded panel. Android 1fc4bc2 (CrossActivity, PrivateMatchActivity's
-    /// cross screen): it follows the reading direction's start edge, vertically centred.
+    /// cross screen): it follows the reading direction's start edge, vertically centred. Android 2039041 (MatchSceneLayout): in
+    /// portrait the panel always has room for its longest message (4 lines), so a changing message never resizes the court; in the
+    /// landscape top band it keeps to 3 lines, a little smaller when needed.
     private func courtStatus(_ text: String, wide: Bool) -> some View {
-        Text(text).font(.system(size: 14, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.leading).lineLimit(wide ? 12 : 3)
+        Text(text).font(.system(size: 14, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.leading)
+            .lineLimit(wide ? 3 : 4, reservesSpace: !wide).minimumScaleFactor(wide ? 0.85 : 1)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(.horizontal, 10).padding(.vertical, 4)
             .background(MPXMenu.status, in: RoundedRectangle(cornerRadius: 16)).padding(.horizontal, 4)
             .accessibilityAddTraits(.updatesFrequently)
     }
     /// Android PrivateMatchActivity cross screen (5c1aa4d MatchSceneLayout): Back, the stage and control level, the status line
     /// and the court, in portrait or landscape over the evening terrace.
+    /// Android e7fb968 `viewTools`: the camera and (on a phone) the rotate button after Back.
     var crossMatchScreen: some View {
-        MPXMatchLayout(tools: 1) {
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 3 : 2) {
             MPXTool(symbol: MPText.rtl ? "arrow.right" : "arrow.left", label: t("Back", "חזרה"), fill: MPStyle.bar) { model.back() }
+            MPXTool(symbol: MPCameraChoice.symbol(model.actionCamera), label: MPCameraChoice.action(model.actionCamera),
+                    fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)) { model.toggleActionCamera() }
+            if MPOrientationChoice.honoured { MPXRotateTool(fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)) }
         } status: { wide in
             VStack(spacing: 4) {
                 // Android 47ad0c9: a dark outline keeps the header readable over the bright sunset.
@@ -616,10 +623,11 @@ extension ModernPongView {
         } court: {
             if let court = model.crossScene {
                 MPXCourt(scene: court, label: courtLabel)
-                    // Android PongOrientationHint (7254ab2): only while the match runs.
-                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { !model.crossPaused }) { model.toast = $0 })
+                    // Android PongOrientationHint (e7fb968): one in-game tip, only while the match runs.
+                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { !model.crossPaused }))
             }
         }
+        .mpGameOrientation()
     }
     /// Android CrossActivity toolbar (5c1aa4d MatchToolbar): Back, pause, the action camera, the guide, a new match, settings.
     private var crossToolbar: some View {
@@ -627,10 +635,11 @@ extension ModernPongView {
             MPXTool(symbol: MPText.rtl ? "arrow.right" : "arrow.left", label: t("Back", "חזרה"), fill: MPStyle.bar) { model.back() }
             MPXTool(symbol: model.crossPaused ? "play.fill" : "pause.fill", label: model.crossPaused ? t("Resume", "המשך") : t("Pause", "השהיה"),
                     fill: model.crossPaused ? Color(red: 22 / 255, green: 163 / 255, blue: 94 / 255) : MPStyle.pink) { model.toggleCrossPause() }
-            // Android 47ad0c9: the camera button shows the next camera (no toast); Help explains the current lesson or level.
-            MPXTool(symbol: model.actionCamera ? "camera.viewfinder" : "camera.fill",
-                    label: model.actionCamera ? t("Fit all players", "כל השחקנים במסך") : t("Action camera", "מצלמת פעולה"),
+            // Android e7fb968 CameraChoice: the camera button shows the next camera and a short notice says what it does; the rotate
+            // button (phones) turns the game to the other orientation and keeps it. Help explains the current lesson or level.
+            MPXTool(symbol: MPCameraChoice.symbol(model.actionCamera), label: MPCameraChoice.action(model.actionCamera),
                     fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)) { model.toggleActionCamera() }
+            if MPOrientationChoice.honoured { MPXRotateTool(fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)) }
             MPXTool(symbol: "questionmark", label: t("How to play", "איך משחקים"), fill: Color(red: 247 / 255, green: 204 / 255, blue: 79 / 255)) { model.showCrossHelp() }
             MPXTool(symbol: "arrow.counterclockwise", label: t("New match", "משחק חדש"), fill: Color(red: 48 / 255, green: 72 / 255, blue: 99 / 255)) { model.restartCross() }
             MPXTool(symbol: "gearshape.fill", label: t("Settings", "הגדרות"), fill: Color(red: 48 / 255, green: 72 / 255, blue: 99 / 255)) { openCrossSettings() }
@@ -647,7 +656,7 @@ extension ModernPongView {
     }
     /// Android CrossActivity: the local match, its status line, the guide's cards and the result, in the match layout.
     var crossGame: some View {
-        MPXMatchLayout(tools: 6) {
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 7 : 6) {
             crossToolbar
         } status: { wide in
             courtStatus(model.crossStatus, wide: wide)
@@ -655,8 +664,8 @@ extension ModernPongView {
             ZStack {
                 if let court = model.crossScene {
                     MPXCourt(scene: court, label: courtLabel)
-                        // Android PongOrientationHint (7254ab2, CrossActivity): only while the match runs and is not won.
-                        .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { !model.crossPaused && model.crossResult == nil }) { model.toast = $0 })
+                        // Android PongOrientationHint (e7fb968, CrossActivity): only while the match runs and is not won.
+                        .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { !model.crossPaused && model.crossResult == nil }))
                 }
                 if let tourCard = model.tourCard { tourCardView(tourCard) }
                 if let help = model.crossHelp { MPXGuideCard(title: help.title, message: help.message) { model.closeCrossHelp() } }
@@ -664,6 +673,7 @@ extension ModernPongView {
         }
         // Android 1dbfe33 MatchResultDialog: the result card over the whole match screen.
         .overlay { if let outcome = model.crossResult { crossResultView(outcome) } }
+        .mpGameOrientation()
     }
     /// Android CrossActivity.showGuideCard (47ad0c9, d0bed3b): Back (pink) only when there is a card before, Next (green #58BD8C)
     /// only when there is a card after; the bottom row holds just those (GuideDialog `navigationCount`). An explanation or a retry

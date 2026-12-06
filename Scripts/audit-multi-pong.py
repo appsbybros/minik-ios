@@ -822,31 +822,13 @@ def check_stage2(android, sources):
     else:
         check(False, 'the classic tabletop path was not found')
     rules = [
-        # Court size and the two camera views (257e058, 0285385, a9140c3).
-        (court, 'tilt = if (w > h) .52 else 1.72', scene, 'tilt = w > h ? 0.52 : 1.72'),
-        (court, 'val margin=8*density;val board=(scoreboardHeight+16)*density', scene, 'let margin = 8.0, board = scoreboardHeight + 16'),
-        (court, 'scale=min((w-2*margin)/(maxX-minX),(h-board-2*margin)/(maxY-minY)).toFloat()*.99f', scene,
-         'scale = max(1, min((w - 2 * margin) / max(0.01, maxX - minX), (h - board - 2 * margin) / max(0.01, maxY - minY)) * 0.99)'),
-        (court, 'for(pose in listOf(0,contactPose))', scene, 'for pose in [0, contactPose]'),
-        (court, 'val foot=playerFoot(id,facing,mirror,seat,u,1f,::unit)', scene, 'playerFoot(id, facing, mirror: mirror, seat: s, u: 0, unitScale: 1, project: unit)'),
-        (court, 'return PointF((v.x*kk).toFloat(),((v.y*tilt-lift(height))*kk).toFloat())', scene, 'return CGPoint(x: v.x * kk, y: (v.y * t - lift(height)) * kk)'),
+        # Court size and the two camera views (257e058, 0285385, a9140c3). The v36 court round (Android e7fb968, 2039041, 0a88c47,
+        # 91541e1) replaced the court size, the close camera and its required area: check_court_v36 compares the new ones.
         (court, 'getBoolean("close_camera",false)', read('MultiPong/MPPreferences.swift'), '"cross.closeCamera") == nil ? false'),
         (court, 'fun toggleCamera(){fullScreen=!fullScreen;context.getSharedPreferences("cross",0).edit().putBoolean("close_camera",fullScreen).apply()}',
          read('MultiPong/MPController.swift'), 'preferences.crossCloseCamera = actionCamera'),
         (android_blob(android, KT + 'multiplayer/PrivateMatchActivity.kt'), 'c.fullScreen=getSharedPreferences("cross",MODE_PRIVATE).getBoolean("close_camera",false)',
          read('MultiPong/MPController.swift'), 'court.fullScreen = preferences.crossCloseCamera'),
-        # The close camera (a9140c3, 5375378).
-        (android_blob(android, KT + 'cross/CrossCamera.kt'), 'val desired=if(close)minOf(1.48f,', scene, 'let desired = close ? max(1, min(1.48,'),
-        (android_blob(android, KT + 'cross/CrossCamera.kt'), 'val k=(1-exp(-dt.coerceIn(0.0,.1)/(if(desired<zoom).20 else .65))).toFloat()', scene,
-         'let k = 1 - exp(-min(0.1, max(0, dt)) / (desired < zoom ? 0.20 : 0.65))'),
-        (android_blob(android, KT + 'cross/CrossCamera.kt'), 'dx=px*(1-zoom);dy=py*(1-zoom)', scene, 'dx = px * (1 - zoom); dy = py * (1 - zoom)'),
-        (court, 'val visibleSeats=if(starting||preparing||shotAge<.42)g.seats.toList()', scene, 'if starting || preparing || shotAge < 0.42 { visible = Array(g.seats) }'),
-        (court, 'listOfNotNull(receiver,engine.lastCommittedStrike?.seat?.takeIf{shotAge<.70})', scene,
-         'visible = [engine.predictedReceiver, shotAge < 0.70 ? engine.lastCommittedStrike?.seat : nil].compactMap { $0 }'),
-        (court, 'required.union(RectF(r.left-8*density,r.top-10*density,r.right+8*density,r.top+r.height()*.79f))', scene,
-         'CGRect(x: Double(r.minX) - 8, y: Double(r.minY) - 10, width: Double(r.width) + 16, height: Double(r.height) * 0.79 + 10)'),
-        (court, 'RectF(8*density,(scoreboardHeight+8)*density,width-8*density,height-8*density)', scene,
-         'CGRect(x: 8, y: scoreboardHeight + 8, width: max(0, width - 16), height: max(0, height - scoreboardHeight - 16))'),
         # Grounded players (a9140c3).
         (court, 'val floor=project(g.fromLocal(seat,u,CrossGeometry.REACH+.05),0.0)', scene, 'let floor = project(g.fromLocal(seat, u, CrossGeometry.reach + 0.05), 0)'),
         (court, 'val inward=if(view.x>0)offsets.minOf{it.x} else offsets.maxOf{it.x}', scene, 'let inward = (view.x > 0 ? xs.min() : xs.max()) ?? 0'),
@@ -871,8 +853,7 @@ def check_stage2(android, sources):
         (court, 'val left=g.toView(viewSeat,g.home(s)).x<-.05', scene, 'let left = homeView.x < -0.05'),
         (court, 'it.left-w/2-10*density else it.right+w/2+10*density,it.top+22*density', scene,
          'left ? Double(box.minX) - boxWidth / 2 - 10 : Double(box.maxX) + boxWidth / 2 + 10, y: Double(box.minY) + 22'),
-        # The foreground foliage (3b52d51) is drawn after the camera, before the tags.
-        (court, 'receptionCamera.end(canvas)\n        SunsetTerrace.foreground(this,canvas)\n        drawTags(canvas)', scene, 'renderForeground()\n        renderTags()'),
+        # The foreground foliage (3b52d51): since Android 2039041 it is drawn before the players (check_court_v36).
         # The classic court (a9140c3, 3b52d51, 4969038, d376d64, 5375378).
         (modern, 'val footOffset=max(1627f*scale,(NearPlayerProjection.imageY(.87)*scale).toFloat()-pose.racket.y)', classic,
          'let footOffset = max(1627 * worldScale, MPNearPlayerProjection.imageY(0.87) * worldScale - Double(racket))'),
@@ -892,7 +873,7 @@ def check_stage2(android, sources):
          'c.setStrokeColor(color(0xfff4fff9)); c.setLineWidth(3 * scale); c.setLineCap(.round)'),
         (modern, 'val behindNear=ball.y<1.12', classic, 'ballNode.zPosition = behindFar ? 3.1 : behindNear ? 3.4 : 5'),
         (modern, 'canvas.drawBitmap(bitmap(R.drawable.ping_pong_arena),null,arena,spritePaint)', classic, 'floorNode.texture = texture("ping_pong_arena")'),
-        (android_blob(android, KT + 'ReceptionCamera.kt'), 'x=width*.5f;y=height*.62f', scene, 'x = width * 0.5; y = height * 0.62'),
+        # The reception zoom's pivot: Android e7fb968 passes the classic table's centre (check_court_v36).
     ]
     for kotlin_source, kotlin, swift_source, swift in rules:
         check(kotlin in kotlin_source, f'Android changed: {kotlin[:70]}')
@@ -1026,14 +1007,12 @@ def check_stage3(android, sources):
          'h < 0 ? h * CrossScene.liftMax / CrossScene.liftScale : CrossScene.liftMax * (1 - exp(-h / CrossScene.liftScale))'),
         (court, 'val pose = CrossPaddlePose.at(stroke,at)\n        val p = pose.first\n        val q = screen(p,pose.second)', ios_scene,
          'let pose = CrossPaddlePose.at(stroke, at)\n        let p = pose.point\n        paddleNode.isHidden = false\n        paddleNode.position = sk(unpanned(p, pose.height))'),
-        (court, 'val u=if(engine.tapTargets&&seat==viewSeat)local.u.coerceIn(-CrossGeometry.STRIKE_HALF,engine.localFootworkRight)else local.u.coerceIn(-.48,.48)',
-         ios_scene, 'let u = engine.tapTargets && seat == viewSeat ? local.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight) : local.u.mpClamp(-0.48, 0.48)'),
+        # v36 (Android 0b03418 / e7fb968) replaced the drawn footwork clamp; check_court_v36 compares the new one with Android 91541e1.
         (court, 'standardGesture=engine.control in listOf(CrossControl.STARTER,CrossControl.STANDARD) &&\n                engine.localSeat?.let{!engine.referee.mayServe(it)}==true && !engine.receivingSet && !engine.tapTargets',
          ios_scene, 'standardGesture = (engine.control == .starter || engine.control == .standard) && !serving && !engine.receivingSet && !engine.tapTargets'),
         (court, 'val startsOnBall=hypot(event.x-visibleBall.x,event.y-visibleBall.y)<max(44*density,scale*.16f)', ios_scene,
          'let startsOnBall = hypot(Double(p.x - visibleBall.x), Double(p.y - visibleBall.y)) < max(44, scale * 0.16)'),
-        (court, 'practiceDrag=engine.tapTargets && !(engine.receivingSet && startsOnBall) &&', ios_scene,
-         'practiceDrag = engine.tapTargets && !(engine.receivingSet && startsOnBall) && !serving && bodyBounds[viewSeat]?.contains(p) == true'),
+        # v36 (Android 0b03418) replaced the learners' drag rule; check_court_v36 compares the new one with Android 91541e1.
         (court, 'standardWidth=abs(screen(g.fromView(viewSeat,Vec(v.x+1,v.y))).x-screen(standardAnchor).x).coerceAtLeast(1f)', ios_scene,
          'standardWidth = max(1, abs(Double(screen(g.fromView(viewSeat, MPPoint(anchor.x + 1, anchor.y))).x - screen(standardAnchor).x)))'),
         (court, 'raisedTap=event.eventTime-lastTapAt in 1..android.view.ViewConfiguration.getDoubleTapTimeout().toLong() && hypot(event.x-lastTapX,event.y-lastTapY)<56*density && engine.liftToTeammate()',
@@ -1043,8 +1022,7 @@ def check_stage3(android, sources):
          'visibleDistance < max(44, scale * 0.16) && visibleDistance < hypot(Double(p.x - groundBall.x), Double(p.y - groundBall.y))'),
         (court, 'world(groundBall.x+x-rawBall.x-offset.x,groundBall.y+y-rawBall.y-offset.y)', ios_scene,
          'world(Double(groundBall.x + p.x - rawBall.x - offset.x), Double(groundBall.y + p.y - rawBall.y - offset.y))'),
-        (court, 'g.fromLocal(viewSeat,(at.u+(x-downX)/standardWidth).coerceIn(-CrossGeometry.STRIKE_HALF,engine.localFootworkRight),at.v)', ios_scene,
-         'g.fromLocal(viewSeat, (at.u + Double(p.x - downPoint.x) / standardWidth).mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight), at.v)'),
+        # v36 (Android 0a88c47 FootworkDrag) replaced the learners' drag mapping; check_court_v36 compares the new one with Android 91541e1.
         (court, 'p.u.coerceIn(-CrossGeometry.STRIKE_HALF,engine.localFootworkRight),\n                p.v.coerceIn(CrossGeometry.STRIKE_NEAR,CrossGeometry.STRIKE_FAR))else projected',
          ios_scene, 'at.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight),\n                                                                    at.v.mpClamp(CrossGeometry.strikeNear, CrossGeometry.strikeFar)) : projected'),
         (court, 'if(practiceDrag && engine.receivingSet){engine.moveOnly(point);return}', ios_scene, 'if practiceDrag && engine.receivingSet { engine.moveOnly(point); return }'),
@@ -1052,8 +1030,7 @@ def check_stage3(android, sources):
          'standardDragged = standardDragged || hypot(p.x - downPoint.x, p.y - downPoint.y) > 12'),
         (court, 'val speed=hypot((tracker?.getXVelocity(pointerId)?:0f).toDouble(),(tracker?.getYVelocity(pointerId)?:0f).toDouble())/standardWidth', ios_scene,
          'let speed = hypot(Double(finger.dx), Double(finger.dy)) / standardWidth'),
-        (court, 'val u=(anchor.x+(x-downX)/standardWidth).coerceIn(-CrossGeometry.STRIKE_HALF,CrossGeometry.STRIKE_HALF)\n                engine.moveOnly(g.fromView(viewSeat,Vec(u,anchor.y.coerceIn(CrossGeometry.STRIKE_NEAR,CrossGeometry.STRIKE_FAR))))',
-         ios_scene, 'let u = (anchor.x + Double(p.x - downPoint.x) / standardWidth).mpClamp(-CrossGeometry.strikeHalf, CrossGeometry.strikeHalf)\n                engine.moveOnly(g.fromView(viewSeat, MPPoint(u, anchor.y.mpClamp(CrossGeometry.strikeNear, CrossGeometry.strikeFar))))'),
+        # v36 (Android 0a88c47 FootworkDrag) replaced the Standard footwork mapping; check_court_v36 compares the new one with Android 91541e1.
         (court, 'engine.aimReturn(0.0,0.0,true,world(x,y))', ios_scene, 'engine.aimReturn(drag: 0, speed: 0, start: true, target: world(Double(p.x), Double(p.y)))'),
         # The loose ball (5375378, ab089c5).
         (loose, 'val floor:Double=-.85, private val onTable:(Vec)->Boolean={it.inside}, private val classicNet:Boolean=true, private val farEnd:Double?=null',
@@ -1128,8 +1105,7 @@ def check_stage3(android, sources):
          'standardDragged = standardDragged || hypot(location.x - standardDown.x, location.y - standardDown.y) > 12'),
         (modern_court, 'val displacement=(x-standardAimX)/table.width().toDouble()', ios_classic_scene,
          'let displacement = Double(location.x - standardAimX) / max(1, tableWidth)'),
-        (modern_court, 'engine.moveOnly(Vec((standardAnchor.x+(x-standardDownX)/table.width()).coerceIn(.02,.98),standardAnchor.y))', ios_classic_scene,
-         'engine.moveOnly(MPPoint((standardAnchor.x + Double(location.x - standardDown.x) / max(1, tableWidth)).mpClamp(0.02, 0.98), standardAnchor.y))'),
+        # v36 (Android 0a88c47 FootworkDrag) replaced the classic footwork mapping; check_court_v36 compares the new one with Android 91541e1.
         (modern_court, '}else if(event.actionMasked==MotionEvent.ACTION_UP)engine.aimReturn(0.0,Vec(0.0,0.0),true)', ios_classic_scene,
          '} else if up { engine.aimReturn(0, movement: .zero, start: true) }'),
         (modern_court, 'table.set(x + 93 * horizontalScale, y + 186 * scale, x + 847 * horizontalScale, y + 1437 * scale)', ios_classic_scene,
@@ -1500,7 +1476,8 @@ def check_stage5(android, sources):
         (match_kt, 'status=label("",16f,true).apply {outlined=true;setTextColor(Color.WHITE);gravity=Gravity.START or Gravity.CENTER_VERTICAL;', ios_rooms,
          'Text(text).font(.system(size: 14, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.leading)'),
         (match_kt, 'status=label("",16f,true).apply {outlined=true;setTextColor(Color.WHITE);gravity=Gravity.CENTER;', ios_view,
-         'Text(gameStatus).font(.callout.bold()).multilineTextAlignment(.center)'),
+         # v36 (Android 0a88c47 MatchText.separated): the same centred status, its separators kept at the ends of lines.
+         'Text(MPMatchText.separated(gameStatus)).font(.callout.bold()).multilineTextAlignment(.center)'),
         (teams_kt, 'hint=label("",15f,true).apply{setTextColor(Color.WHITE);gravity=Gravity.START or Gravity.CENTER_VERTICAL;', ios_teams,
          # v36 (Android cd336d3): the team room's hint is centred.
          'Text(model.hint).font(.system(size: 15, weight: .bold)).multilineTextAlignment(.center)'),
@@ -1607,6 +1584,9 @@ STAGE5_IOS_ROWS = 0
 IOS_FIX_ROWS = 12
 # Keys that an Android `{0}` template would fill with English words, so iOS gives them an exact row read before the templates.
 TEMPLATE_LEAKS = {'Fit all players', 'Playing now'}
+# v36 court round (Android e7fb968 CameraChoice): the camera buttons say "Whole table" / "Follow camera" (catalog rows), so the iOS row
+# "Fit all players" is no longer shown; it stays for LanguageCoverageTests and MultiPongIOSFixesTests until the lead removes it.
+COURT_V36_UNUSED_IOS_ROWS = {'Fit all players'}
 # Texts of the Simple experience (ModernPongView's classic single-player menu, guide, help, settings and status; MPTutorial). The
 # Multi Ping Pong app only opens the full experience (PingPongOnlyRootView), and Minik Math Plus uses Sources/ModernPong, so
 # these texts never show; they stay as on Android.
@@ -1764,7 +1744,7 @@ def check_ios_fixes(android, sources):
             check(re.search('[؀-ۿ]', values[1]), f'MPTextIOS {key[:40]!r}: the Arabic text has no Arabic letters')
             check(re.search('[ऀ-ॿ]', values[2]), f'MPTextIOS {key[:40]!r}: the Hindi text is not in Devanagari')
         parts = [p for p in key.split('{0}') if p.strip()]
-        check(all(swift_literal(p)[1:-1] in used for p in parts), f'MPTextIOS {key[:40]!r} is not used')
+        check(all(swift_literal(p)[1:-1] in used for p in parts) or key in COURT_V36_UNUSED_IOS_ROWS, f'MPTextIOS {key[:40]!r} is not used')
         compared += 1
     # No MultiPong interface text falls back to English: every English literal a person can read resolves to a row, unless it is
     # Simple-experience only or deliberately English (both listed above, and both still in the sources).
@@ -2276,6 +2256,152 @@ def check_screens_v36(android, sources):
     return compared
 
 
+# The Android commit the v36 court round follows (Android e7fb968, 2039041, 0a88c47, f1ec8ee/86b9e6b and 91541e1: the tables, the
+# follow camera, the footwork drag, the rotate choice, the in-game tips and the names on tags and score cards). The landscape HUD
+# placement (Android 0a88c47 MatchSceneLayout corners, dock and tip slot) is a later step and is not checked here.
+COURT_V36_COMMIT = '91541e1f9d42b0301a388d51a1f88c062a8232e7'
+COURT_V36_TESTS = 'app/src/test/java/com/appsbybros/minik/pingpong/'
+
+
+def court_v36_blob(android, rel):
+    result = subprocess.run(['git', '-C', str(android), 'show', f'{COURT_V36_COMMIT}:{rel}'], capture_output=True)
+    if result.returncode != 0:
+        raise OSError(f'{rel} is missing at {COURT_V36_COMMIT[:7]}')
+    return result.stdout.decode('utf-8')
+
+
+def check_court_v36(android, sources):
+    """The v36 court round against Android 91541e1: the camera's numbers (CrossFraming, CrossCamera), the courts' numbers
+    (CrossCourt, ModernCourt), the footwork drag (FootworkDrag), their rules, the rotate choice and tips (GameView), the names on
+    tags, score cards and team names (CrossText, ScoreCardNames, MatchText), the start race (PongModels), every EN/HE text of
+    GameView, and every test of the round's Android test files as an iOS test."""
+    compared = 0
+    kt = lambda rel: court_v36_blob(android, KT + rel)
+    framing_kt, camera_kt, court_kt = kt('cross/CrossFraming.kt'), kt('cross/CrossCamera.kt'), kt('cross/CrossCourt.kt')
+    modern_kt, footwork_kt, game_view_kt = kt('ModernCourt.kt'), kt('FootworkDrag.kt'), kt('GameView.kt')
+    framing = read('MultiPong/CrossFraming.swift')
+    scene = read('MultiPong/CrossScene.swift')
+    classic_scene = read('MultiPong/MPScene.swift')
+    choices = read('MultiPong/MPGameChoices.swift')
+    # ---- numbers ----
+    numbers = [
+        (framing_kt, 'CUT_SLACK', framing, 'cutSlack'), (framing_kt, 'EDGE_SPEED', framing, 'edgeSpeed'),
+        (framing_kt, 'FOLLOW_ZOOM', framing, 'followZoom'), (framing_kt, 'ASSIST_ZOOM', framing, 'assistZoom'),
+        (framing_kt, 'SEE_HIT', framing, 'seeHit'), (framing_kt, 'ZOOM_OUT', framing, 'zoomOut'), (framing_kt, 'ZOOM_IN', framing, 'zoomIn'),
+        (framing_kt, 'PAN', framing, 'pan'), (framing_kt, 'ZOOM_HOLD', framing, 'zoomHold'), (framing_kt, 'ZOOM_DEADBAND', framing, 'zoomDeadband'),
+        (framing_kt, 'GLIDE_IN', framing, 'glideIn'), (framing_kt, 'GLIDE_OUT', framing, 'glideOut'), (framing_kt, 'GLIDE_PAN', framing, 'glidePan'),
+        (framing_kt, 'GLIDE_QUICK', framing, 'glideQuick'), (framing_kt, 'DEPTH', framing, 'depth'),
+        (framing_kt, 'PORTRAIT_TILT', framing, 'portraitTilt'), (framing_kt, 'LANDSCAPE_TILT', framing, 'landscapeTilt'),
+        (framing_kt, 'TWO_LANDSCAPE_TILT', framing, 'twoLandscapeTilt'), (framing_kt, 'TWO_LANDSCAPE_FOLLOW_TILT', framing, 'twoLandscapeFollowTilt'),
+        (camera_kt, 'ZOOM_OUT_STEP', framing, 'zoomOutStep'),
+        (footwork_kt, 'MAX_GAIN', framing, 'maxGain'), (footwork_kt, 'EDGE_DP', framing, 'edgeInset'),
+        (court_kt, 'NEAR_BODY_SHOWN', scene, 'nearBodyShown'), (court_kt, 'FAR_LEGS', scene, 'farLegs'),
+        (court_kt, 'FAR_LEGS_MINIK', scene, 'farLegsMinik'), (court_kt, 'FAR_CLEAR', scene, 'farClear'),
+        (court_kt, 'ASSIST_IN', scene, 'assistIn'), (court_kt, 'ASSIST_OUT', scene, 'assistOut'),
+        (court_kt, 'PLAYER_LATERAL', scene, 'playerLateral'), (court_kt, 'TWO_WIDENING_PORTRAIT', scene, 'twoWideningPortrait'),
+        (court_kt, 'TWO_WIDENING_LANDSCAPE', scene, 'twoWideningLandscape'),
+        (modern_kt, 'PORTRAIT_WIDENING', classic_scene, 'portraitWidening'), (modern_kt, 'LANDSCAPE_GROWTH', classic_scene, 'landscapeGrowth'),
+        (modern_kt, 'HAND_SIDE', classic_scene, 'handSide'), (modern_kt, 'HAND_BAND', classic_scene, 'handBand'),
+        (game_view_kt, 'MAX_EACH', choices, 'maxEach'),
+    ]
+    for kotlin, kotlin_name, swift, swift_name in numbers:
+        a = re.search(r'\bconst val ' + kotlin_name + r'\s*=\s*(-?[.\d]+)f?\b', kotlin)
+        b = re.search(r'\b' + swift_name + r'\s*=\s*(-?[.\d]+)', swift)
+        check(a is not None and b is not None and abs(number(a.group(1)) - number(b.group(1))) < 1e-9,
+              f'v36 court: {kotlin_name} is {a and a.group(1)} on Android, {swift_name} {b and b.group(1)} on iOS')
+        compared += 1
+    check('const val HOME_FRAMING = true' in court_kt and 'static let homeFraming = true' in scene, 'v36 court: HOME_FRAMING differs')
+    compared += 1
+    # ---- rules ----
+    rules = [
+        # The follow camera's edge speed (2039041) and the score-card names (91541e1).
+        (framing_kt, 'val step = EDGE_SPEED * dt.coerceIn(0.0, .1) / zoom', framing, 'let step = edgeSpeed * min(0.1, max(0, dt)) / zoom'),
+        (kt('cross/ScoreCardNames.kt'), 'while (size > smallest && !fits(size)) size = maxOf(smallest, size - step)', framing,
+         'while size > smallest && !fits(size) { size = max(smallest, size - step) }'),
+        (court_kt, 'ScoreCardNames.size(13f, 10f)', scene, 'CrossScoreCardNames.size(13, 10)'),
+        # The footwork drag (0a88c47): one drag reaches the whole range, never faster than MAX_GAIN times the finger.
+        (footwork_kt, 'return (anchor + moved * if (moved < 0) toLeft else toRight).coerceIn(low, high)', framing,
+         'return min(high, max(low, anchor + moved * (moved < 0 ? toLeft : toRight)))'),
+        (footwork_kt, 'room <= 1.0 -> MAX_GAIN', framing, 'if room <= 1 { return maxGain }'),
+        (footwork_kt, 'else -> min(MAX_GAIN, max(1.0, need / room))', framing, 'return min(maxGain, max(1, need / room))'),
+        (court_kt, 'receptionCamera.base(PointF(width-edge,0f)).x', scene, 'courtCamera.base(CGPoint(x: width - edge, y: 0)).x'),
+        # The learners' drag (0b03418, e7fb968): Starter and Standard move on their own side too; Pro never drags.
+        (court_kt, 'val ownSide=engine.localSeat?.let{seat->g.owner(world(event.x,event.y))?.let{it==seat}!=false}==true', scene,
+         'let ownSide = engine.localSeat.map { seat in g.owner(world(Double(p.x), Double(p.y))).map { $0 == seat } ?? true } ?? false'),
+        (court_kt, 'practiceDrag=(engine.tapTargets || engine.control==CrossControl.BEGINNER) && engine.control!=CrossControl.PRO && !(engine.receivingSet && startsOnBall) &&',
+         scene, 'practiceDrag = (engine.tapTargets || engine.control == .beginner) && engine.control != .pro && !(engine.receivingSet && startsOnBall) && !serving'),
+        (court_kt, 'val u=if(seat==viewSeat)local.u.coerceIn(-CrossGeometry.STRIKE_HALF,engine.localFootworkRight)else local.u.coerceIn(-PLAYER_LATERAL,PLAYER_LATERAL)',
+         scene, 'let u = seat == viewSeat ? local.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight) : local.u.mpClamp(-CrossScene.playerLateral, CrossScene.playerLateral)'),
+        # The foreground plants under every player and ball (2039041): drawn between the table and the bodies.
+        (court_kt, 'SunsetTerrace.foreground(this,canvas);perf?.lap("fg")\n        receptionCamera.begin(canvas)', scene, 'foliageCrop.zPosition = 1.8'),
+        # The classic court (e7fb968, 0a88c47): landscape growth, portrait widening, the racket hand by the footwork, the zoom pivot.
+        (modern_kt, 'minOf(fittedScale*LANDSCAPE_GROWTH,(h-10*d)/(254f+foot)).coerceAtLeast(fittedScale)', classic_scene,
+         'max(fitted, min(fitted * MPScene.landscapeGrowth, (h - 10) / (254 + foot)))'),
+        (modern_kt, 'minOf(scale*if(wide)1.85f else PORTRAIT_WIDENING,(w-32*d)/941f).coerceAtLeast(scale)', classic_scene,
+         'max(worldScale, min(worldScale * (wide ? 1.85 : MPScene.portraitWidening), (w - 32) / 941))'),
+        (modern_kt, 'unit=754f*scale', classic_scene, 'unit = 754 * worldScale'),
+        (modern_kt, 'private fun handAt(x:Double)=when{x<HAND_SIDE-HAND_BAND->true;x>HAND_SIDE+HAND_BAND->false;else->playerMirror}', classic_scene,
+         'if x < MPScene.handSide - MPScene.handBand { return true }\n        if x > MPScene.handSide + MPScene.handBand { return false }'),
+        (kt('ReceptionCamera.kt'), 'x=pivotX;y=height*.62f', scene, 'x = pivotX ?? width * 0.5; y = height * 0.62'),
+        # The rotate choice and the tips (e7fb968, 2039041, 0a88c47). iOS honours the choice on iPhone (Android: under 600 dp).
+        (game_view_kt, 'fun honoured(c: Context) = screenSmallestDp(c) in 1 until 600', choices,
+         'static var honoured: Bool { UIDevice.current.userInterfaceIdiom == .phone }'),
+        (game_view_kt, 'fun menu(a: Activity) { a.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }', choices, 'if games <= 0 { return .portrait }'),
+        (game_view_kt, 'val next = if (landscape(a)) PORTRAIT else LANDSCAPE', choices, 'MPPreferences().gameOrientation = isLandscape ? portrait : landscape'),
+        (game_view_kt, 'if (tip == Tip.LANDSCAPE && (landscape || !rotateButton)) continue', choices, 'if tip == .landscape && (landscape || !rotateButton) { continue }'),
+        (game_view_kt, 'if (tip == Tip.CAMERA && !cameraButton) continue', choices, 'if tip == .camera && !cameraButton { continue }'),
+        (game_view_kt, 'if (tip == Tip.ASSIST && assistOn) continue', choices, 'if tip == .assist && assistOn { continue }'),
+        # Names (f1ec8ee, 86b9e6b, 91541e1) and the status separators (0a88c47).
+        (kt('cross/CrossText.kt'), "private fun keepWithNext(and: String) = if (and.endsWith(' ')) and.dropLast(1) + NO_BREAK else and + '\\u2060'",
+         read('MultiPong/CrossText.swift'), r'and.hasSuffix(" ") ? String(and.dropLast()) + "\u{00A0}" : and + "\u{2060}"'),
+        (kt('cross/CrossText.kt'), "FSI + name.replace(' ', NO_BREAK) + PDI", read('MultiPong/CrossText.swift'),
+         r'"\u{2068}" + name.replacingOccurrences(of: " ", with: "\u{00A0}") + "\u{2069}"'),
+        (kt('multiplayer/MatchText.kt'), r'fun separated(text:String)=text.replace(" · ","\u00A0· ")', read('MultiPong/MPKnockout.swift'),
+         r'static func separated(_ text: String) -> String { text.replacingOccurrences(of: " · ", with: "\u{00A0}· ") }'),
+        (kt('cross/CrossTutorial.kt'), r'(change it in Settings\u00A0⚙)', read('MultiPong/CrossTutorial.swift'), r'(change it in Settings\u{00A0}⚙)'),
+        (kt('cross/CrossTutorial.kt'), r'(אפשר לשנות בהגדרות\u00A0⚙)', read('MultiPong/CrossTutorial.swift'), r'(אפשר לשנות בהגדרות\u{00A0}⚙)'),
+        # Both phones start one match together (f1ec8ee): a fresh copy that is already playing is no error.
+        (kt('multiplayer/PongModels.kt'), 'fun startSuperseded(fresh:Session?,uid:String)=fresh!=null&&fresh.matches.values.any {(it.contains(uid)||spectatedDuel(fresh,it,uid))&&it.phase==MatchPhase.PLAYING}',
+         read('MultiPong/MPMultiplayerModels.swift'), 'fresh.matches.values.contains { ($0.contains(uid) || spectatedDuel(fresh, $0, uid: uid)) && $0.phase == .playing }'),
+    ]
+    for kotlin, kotlin_rule, swift, swift_rule in rules:
+        check(kotlin_rule in kotlin, f'v36 court: Android {COURT_V36_COMMIT[:7]} no longer has: {kotlin_rule[:90]}')
+        check(swift_rule in swift, f'v36 court: iOS lacks the Android rule: {kotlin_rule[:90]}')
+        compared += 1
+    # ---- texts: every EN/HE pair of GameView (camera, rotate, tips) ----
+    pairs = kotlin_pairs(game_view_kt, r'\bViewText\.t\(') + kotlin_pairs(game_view_kt, r'\b(?:LANDSCAPE|CAMERA|ASSIST|SOUND)\(')
+    check(len(pairs) >= 10, f'v36 court: only {len(pairs)} GameView texts found')
+    for en, he in pairs:
+        check(has_pair(choices, en, he) or (swift_literal(en) in choices and swift_literal(he) in choices),
+              f'v36 court: GameView text not on iOS: {en[:60]!r}')
+        check(court_v36_not_ios_row(en), f'v36 court: {en[:40]!r} is an iOS-only row (Android has it)')
+        compared += 1
+    # ---- tests: every Android test of the round is an iOS test (Kotlin `name` -> Swift `testName`) ----
+    tests = {
+        'cross/CrossFramingTest.kt': 'Tests/MultiPongTests/CrossFramingTests.swift',
+        'FootworkDragTest.kt': 'Tests/MultiPongTests/FootworkDragTests.swift',
+        'GameTipsTest.kt': 'Tests/MultiPongTests/GameTipsTests.swift',
+        'multiplayer/MatchTextTest.kt': 'Tests/MultiPongTests/MatchTextTests.swift',
+        'multiplayer/LobbyStartRaceTest.kt': 'Tests/MultiPongTests/LobbyStartRaceTests.swift',
+        'cross/TeamNameTest.kt': 'Tests/MultiPongTests/TeamNameTests.swift',
+        'multiplayer/FriendlyExitV36Test.kt': 'Tests/MultiPongTests/FriendlyExitV36Tests.swift',
+    }
+    for kotlin_test, swift_test in tests.items():
+        names = re.findall(r'@Test\s+fun\s+`?([A-Za-z0-9_]+)', court_v36_blob(android, COURT_V36_TESTS + kotlin_test))
+        swift = read(swift_test)
+        check(names, f'v36 court: no tests in Android {kotlin_test}')
+        for name in names:
+            check('func test' + name[0].upper() + name[1:] + '(' in swift, f'v36 court: Android test {name} is not in {swift_test}')
+            compared += 1
+    return compared
+
+
+def court_v36_not_ios_row(en):
+    """True when `en` is not an MPTextIOS row: Android's catalog translates it (cameraV36), so iOS must use that translation."""
+    ios = read('MultiPong/MPTextIOS.swift')
+    return swift_literal(en) + ', [' not in ios
+
+
 def main():
     # Non-ASCII failure texts must not crash a Windows console (cp1252).
     if hasattr(sys.stdout, 'reconfigure'):
@@ -2409,6 +2535,10 @@ def main():
         print(f'v36 screens values compared with Android {CATALOG_COMMIT[:7]}: {check_screens_v36(stage1_android, sources)}')
     except (OSError, ValueError, IndexError, AttributeError) as error:
         failures.append(f'v36 screens Android comparison failed ({stage1_android}): {error}')
+    try:
+        print(f'v36 court values compared with Android {COURT_V36_COMMIT[:7]}: {check_court_v36(stage1_android, sources)}')
+    except (OSError, ValueError, IndexError, AttributeError) as error:
+        failures.append(f'v36 court Android comparison failed ({stage1_android}): {error}')
 
     if args.android:
         android = pathlib.Path(args.android)

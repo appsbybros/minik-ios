@@ -103,6 +103,20 @@ final class MPPreferences {
     var receptionZoom: Bool { get { defaults.bool(forKey: prefix + "reception.zoom") } set { defaults.set(newValue, forKey: prefix + "reception.zoom") } }
     var receptionSlow: Bool { get { defaults.bool(forKey: prefix + "reception.slow") } set { defaults.set(newValue, forKey: prefix + "reception.slow") } }
     var receptionFollow: Bool { get { defaults.bool(forKey: prefix + "reception.follow") } set { defaults.set(newValue, forKey: prefix + "reception.follow") } }
+    /// Android e7fb968 `pong_orientation/game` (OrientationChoice): 0 = the game screens follow the phone, 1 = landscape, 2 =
+    /// portrait, chosen with the rotate button and kept for every game.
+    var gameOrientation: Int {
+        get { let value = defaults.integer(forKey: prefix + "orientation.game"); return (0...2).contains(value) ? value : 0 }
+        set { defaults.set(newValue, forKey: prefix + "orientation.game") }
+    }
+    /// Android e7fb968 `pong_game_tips` (GameTips): how often each in-game tip was shown (by Android's `Tip.name`) and the last
+    /// one's ordinal (-1 = none yet).
+    func gameTipShows(_ name: String) -> Int { max(0, defaults.integer(forKey: prefix + "gameTips." + name)) }
+    func setGameTipShows(_ name: String, _ value: Int) { defaults.set(value, forKey: prefix + "gameTips." + name) }
+    var lastGameTip: Int {
+        get { defaults.object(forKey: prefix + "gameTips.last") == nil ? -1 : defaults.integer(forKey: prefix + "gameTips.last") }
+        set { defaults.set(newValue, forKey: prefix + "gameTips.last") }
+    }
     /// Android `pong_music/enabled`: the quiet menu music, default on.
     var menuMusic: Bool {
         get { defaults.object(forKey: prefix + "menuMusic") == nil ? true : defaults.bool(forKey: prefix + "menuMusic") }

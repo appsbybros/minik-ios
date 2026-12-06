@@ -448,6 +448,9 @@ enum MPMatchText {
     /// Latin name followed by Hebrew words out left to right, so a Hebrew reader would meet the Hebrew words first.)
     static func inText(_ value: String, rtl: Bool = MPText.rtl) -> String { (rtl ? "\u{2067}" : "\u{2066}") + value + "\u{2069}" }
     static func ordered(_ value: String) -> String { "\u{2066}" + value + "\u{2069}" }
+    /// Android 0a88c47 `separated`: a status made of parts joined by " · ": each separator stays at the end of its line (a no-break
+    /// space before it), so a wrapped line never starts with "·" (v36 QA, the classic status).
+    static func separated(_ text: String) -> String { text.replacingOccurrences(of: " · ", with: "\u{00A0}· ") }
     static func score(_ a: Int, _ b: Int) -> String { ordered("\(a) : \(b)") }
     static func pair(_ a: String, _ b: String) -> String { ordered(name(a) + " ↔ " + name(b)) }
     static func result(_ a: String, _ scoreA: Int, _ scoreB: Int, _ b: String) -> String {

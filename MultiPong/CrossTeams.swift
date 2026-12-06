@@ -198,9 +198,10 @@ struct CrossTeamIdentity: Equatable {
         if let teammate { w["teammate"] = teammate }
         return w
     }
-    /// This phone's player: the saved nickname, else a generated one for the avatar (a character, Miniko by default).
+    /// This phone's player: the saved nickname, else a generated one for the avatar (a character; Android cd336d3 ProfileAvatar:
+    /// Flare until the player chooses one).
     static func own(_ identity: MPIdentity?, hebrew: Bool) -> CrossTeamIdentity {
-        let character = MPRoster.find(identity?.characterId ?? "")?.id ?? "miniko"
+        let character = MPProfileAvatar.character(identity?.characterId)
         let trimmed = (identity?.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let saved = String(trimmed.prefix(32))
         return CrossTeamIdentity(name: saved.isEmpty ? MPNames.candidate(0, hebrew: hebrew, character: character) : saved, character: character)

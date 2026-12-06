@@ -95,8 +95,9 @@ struct MPRoomExitPrompt: Equatable {
     @Published var crossStatus = ""
     @Published var crossHeader = ""
     @Published var crossPaused = false
-    /// Android `cross/close_camera` (a9140c3): the close camera ("Action camera") of the local cross court, remembered; off by default.
-    @Published var actionCamera: Bool { didSet { preferences.crossCloseCamera = actionCamera; if crossMatch == nil { crossScene?.fullScreen = actionCamera } } }
+    /// Android `cross/close_camera` (a9140c3) and e7fb968 CameraChoice: the follow camera of every cross court (the local match,
+    /// the room's table, the daily challenge and online teams), remembered; off by default.
+    @Published var actionCamera: Bool { didSet { preferences.crossCloseCamera = actionCamera; crossScene?.fullScreen = actionCamera } }
     @Published var tourCard: CrossTourCard?
     @Published var crossHelp: CrossHelpCard?
     @Published var crossResult: CrossLocalResult?
@@ -525,9 +526,14 @@ struct MPRoomExitPrompt: Equatable {
             var updated: MPSession?
             do { updated = try await self.repo.mutate(kind, code, change) }
             catch {
+                // Android 86b9e6b (v36 QA re-check): the match is already opening and playing; the failed Ready/Start was
+                // superseded by the game screen's own write (both phones started it together). "Loading…" stays, without an error.
+                var fresh: MPSession?
+                if self.loadingMatch && error as? MPError != .missing { fresh = try? await self.repo.get(kind, code) }
                 // Android roomActionFailed: only the room still shown is affected; it is drawn again with the error.
                 if self.session?.code == code {
                     if error as? MPError == .missing { self.roomGone(s, expired: false) }
+                    else if self.loadingMatch && MPRules.startSuperseded(fresh, uid: self.repo.uid) {}
                     else if !self.closing && !self.exiting {
                         self.loadingMatch = false
                         if let room = self.session, self.route == .lobby { self.roomShown(room) }
@@ -888,7 +894,9 @@ struct MPRoomExitPrompt: Equatable {
         }
         court.onFrame = { [weak self] in self?.crossFrame() }
         court.preferences = preferences
-        // Android a9140c3 PrivateMatchActivity reads `cross/close_camera` (default off) and offers no camera button.
+        // Android e7fb968 PrivateMatchActivity: `cross/close_camera` (default off), with a camera button since this round. The
+        // journey and team pages keep their own copy of the choice, so it is read again here.
+        if actionCamera != preferences.crossCloseCamera { actionCamera = preferences.crossCloseCamera }
         court.fullScreen = preferences.crossCloseCamera
         crossMatch = match; crossScene = court; crossStage = nil; crossOutcome = nil; crossAudioOn = false; tableFinishedAt = 0
         localCross = nil; tour = nil; tourCard = nil; crossResult = nil
@@ -1266,9 +1274,9 @@ struct MPRoomExitPrompt: Equatable {
         endTour()
         openJourney(.teams)
     }
-    /// Android toggleCamera on the local court (47ad0c9, a9140c3): the close camera or the whole court, in either orientation. The
-    /// button shows the next camera instead of a toast.
-    func toggleActionCamera() { actionCamera.toggle() }
+    /// Android CrossCourt.toggleCamera (e7fb968): the follow camera or the whole table, in either orientation, remembered; the
+    /// button shows the next camera and a short notice says what this one does (CameraChoice.announce).
+    func toggleActionCamera() { actionCamera.toggle(); MPCameraChoice.announce(actionCamera) }
 
     // ---- local cross match and its guide (Android CrossActivity) ------------------------------------------------------------
     var crossControl: CrossControl { CrossControl.fromChoice(preferences.control.rawValue) }
@@ -1316,6 +1324,7 @@ struct MPRoomExitPrompt: Equatable {
         court.step = nil
         court.names = localNames(engine); court.tutorialTarget = nil; court.acceptsInput = true; court.avatarIcons = [:]
         court.preferences = preferences
+        if actionCamera != preferences.crossCloseCamera { actionCamera = preferences.crossCloseCamera }
         court.fullScreen = actionCamera
         engine.paused = false; crossPaused = false
         court.setActive(foreground)

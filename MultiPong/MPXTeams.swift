@@ -170,6 +170,9 @@ struct MPXLobbyPlayer: Identifiable {
         let opens = CrossTeamRoomEnd.rematchOpensRoom(host: r.host)
         end = nil; endSeenAt = 0
         r.leaveFinished(); link = nil; leaveCourt(); mode = size
+        // Android 86b9e6b (v36 QA re-check): a guest enters the new room's code into an empty field, as on a new visit (not the
+        // finished room's).
+        code = ""
         if opens { connect { $0.createFlexible(mode: size) } } else { setup() }
     }
     var room: CrossTeamRoom? { link }
@@ -241,8 +244,8 @@ struct MPXLobbyPlayer: Identifiable {
     func togglePause() { manuallyPaused.toggle(); link?.setActive(foreground && !manuallyPaused) }
     func openHelp() { manuallyPaused = true; link?.setActive(false); help = true }
     func closeHelp() { help = false; manuallyPaused = false; link?.setActive(foreground) }
-    /// Android 47ad0c9 CrossCourt.toggleCamera: no toast any more.
-    func toggleCamera() { actionCamera.toggle() }
+    /// Android e7fb968 CrossCourt.toggleCamera: the other camera, remembered, with a short notice of what it does.
+    func toggleCamera() { actionCamera.toggle(); MPCameraChoice.announce(actionCamera) }
     func lifecycle(active: Bool) {
         foreground = active
         link?.setActive(active && !manuallyPaused)
@@ -253,7 +256,6 @@ struct MPXLobbyPlayer: Identifiable {
 /// The online team screens.
 @MainActor struct MPXTeamsView: View {
     @ObservedObject var model: CrossTeamsModel
-    @State private var hint: String?
     @ScaledMetric private var codeSize: CGFloat = 20
     private func tr(_ en: String, _ he: String) -> String { model.tr(en, he) }
     var body: some View {
@@ -267,14 +269,13 @@ struct MPXLobbyPlayer: Identifiable {
                               secondary: .init(title: tr("Menu", "תפריט"), color: MPXResultCard.pink) { model.leaveFinished() })
                 if end.won { MPVictoryConfetti().allowsHitTesting(false) }
             }
-            if let text = model.notice ?? hint {
+            if let text = model.notice {
                 VStack { Spacer(); Text(text).font(.callout.bold()).foregroundStyle(.white).multilineTextAlignment(.center).padding(12)
                     .background(Color.black.opacity(0.75), in: Capsule()).padding(.bottom, 36) }
                     .allowsHitTesting(false)
                     .task(id: text) {
                         try? await Task.sleep(nanoseconds: 2_200_000_000)
                         if model.notice == text { model.notice = nil }
-                        if hint == text { hint = nil }
                     }
             }
         }
@@ -462,17 +463,19 @@ struct MPXLobbyPlayer: Identifiable {
         // Arabic reads right to left too (the sheet does not inherit the screen's direction).
         .environment(\.layoutDirection, MPText.rtl ? .rightToLeft : .leftToRight)
     }
+    /// Android e7fb968 CrossOnlineTeamsActivity toolbar: Back, Pause, the camera (CameraChoice), rotate (phones) and Help.
     private var game: some View {
-        MPXMatchLayout(tools: 4) {
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 5 : 4) {
             MPXTool(symbol: MPText.rtl ? "arrow.right" : "arrow.left", label: tr("Back", "חזרה"), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.back() }
             MPXTool(symbol: "playpause.fill", label: tr("Pause / Continue", "השהיה / המשך"), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.togglePause() }
-            MPXTool(symbol: "camera.viewfinder", label: tr("Switch camera view", "החלפת תצוגת מצלמה"), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.toggleCamera() }
+            MPXTool(symbol: MPCameraChoice.symbol(model.actionCamera), label: MPCameraChoice.action(model.actionCamera), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.toggleCamera() }
+            if MPOrientationChoice.honoured { MPXRotateTool(fill: MPXMenu.cyan, tint: MPXMenu.deepInk) }
             MPXTool(symbol: "questionmark", label: tr("Help", "עזרה"), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.openHelp() }
         } status: { wide in
             VStack(spacing: 2) {
                 Text(tr("Team match", "משחק קבוצתי")).font(.system(size: 20, weight: .bold)).environment(\.layoutDirection, .leftToRight)
                 // Android cd336d3 (owner's report 21.2): the explanation is centred under the "Team match" heading.
-                Text(model.hint).font(.system(size: 15, weight: .bold)).multilineTextAlignment(.center).lineLimit(wide ? 12 : 4)
+                Text(model.hint).font(.system(size: 15, weight: .bold)).multilineTextAlignment(.center).lineLimit(wide ? 3 : 4).minimumScaleFactor(wide ? 0.8 : 1)
                     .frame(maxWidth: .infinity, alignment: .center)
             }
             .foregroundStyle(.white).frame(maxWidth: .infinity).padding(.horizontal, 8).padding(.vertical, 6)
@@ -480,9 +483,10 @@ struct MPXLobbyPlayer: Identifiable {
         } court: {
             if let court = model.court {
                 MPXCourt(scene: court, label: tr("Team match", "משחק קבוצתי"))
-                    // Android PongOrientationHint (7254ab2).
-                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { true }) { hint = $0 })
+                    // Android PongOrientationHint (e7fb968): one in-game tip when the game opens.
+                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { true }))
             }
         }
+        .mpGameOrientation()
     }
 }

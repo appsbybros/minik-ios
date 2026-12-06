@@ -39,16 +39,26 @@ final class MPScene: SKScene {
     private let ballNode = SKShapeNode(circleOfRadius: 1), shadowNode = SKShapeNode(ellipseOf: CGSize(width: 2, height: 1))
     private let bounceNode = SKShapeNode(), guideNode = SKShapeNode(), iconNode = SKLabelNode()
     private var textures: [String: SKTexture] = [:]
-    /// Android 7254ab2 `localCharacterId`: the player's own avatar, drawn whole from behind in a classic one-on-one match.
-    var localCharacterId = "miniko" { didSet { if localCharacterId != oldValue { playerFoot = nil; render() } } }
+    /// Android 7254ab2 `localCharacterId`: the player's own avatar, drawn whole from behind in a classic one-on-one match; Flare
+    /// until the player chooses a character (Android cd336d3 ProfileAvatar.DEFAULT).
+    var localCharacterId = MPProfileAvatar.defaultCharacter { didSet { if localCharacterId != oldValue { playerFoot = nil; layoutCourt() } } }
     /// Android `tutorial != null`: the guide keeps the paddle-only court.
     var tutorial = false { didSet { if tutorial != oldValue { layoutCourt() } } }
     private let atlas = MPXPoseAtlas.shared
-    private var selectedLocalCharacter: String { MPRoster.find(localCharacterId)?.id ?? "miniko" }
+    private var selectedLocalCharacter: String { MPRoster.find(localCharacterId)?.id ?? MPProfileAvatar.defaultCharacter }
     /// Android `showsLocalAvatar` (needs the bundled pose art).
     var showsLocalAvatar: Bool { !tutorial && atlas.has(selectedLocalCharacter) }
-    /// The table's horizontal scale: wider than `worldScale` in landscape, where the projected table grows, not the players.
+    /// The table's horizontal scale: the long table keeps its length and gets wider (Android e7fb968: portrait ×1.3, landscape
+    /// ×1.85, within the screen), not the players.
     private var horizontalScale = 1.0
+    /// Android e7fb968 `unit`: the size unit for the ball, rings and marks: the table width before its sideways widening, so they
+    /// stay round.
+    private var unit = 754.0
+    /// Android 0a88c47 `footwork`: one drag reaches the whole footwork range (.02–.98).
+    private let footwork = MPFootworkDrag()
+    /// Android `PORTRAIT_WIDENING`, `LANDSCAPE_GROWTH`, `HAND_SIDE` and `HAND_BAND`: the table x where the racket hand changes
+    /// (forehand right of it) and the half-width of the band that keeps the current hand.
+    static let portraitWidening = 1.3, landscapeGrowth = 1.3, handSide = 0.38, handBand = 0.03
     private var playerHeight = 0.0
     /// The avatar's foot in view coordinates (y down), eased toward the paddle.
     private var playerFoot: CGPoint?
@@ -83,7 +93,9 @@ final class MPScene: SKScene {
         farCrop.maskNode = farMask; farCrop.addChild(farShadow); farCrop.addChild(farBody); farCrop.zPosition = 3.2; farBody.zPosition = 0.01
         farHandsCrop.maskNode = farHandsMask; farHandsCrop.addChild(farHands); farHandsCrop.zPosition = 3.3
         farCrop.isHidden = true; farHandsCrop.isHidden = true
-        foliageCrop.maskNode = foliageMask; foliageCrop.addChild(foliage); foliageCrop.zPosition = 10
+        // Android 2039041: the foreground plants still cover the table's corners, but never a player or the ball (they are drawn
+        // before them): above the table, the bounce ring and the ball's shadow (3), under the far player and every ball (3.1 up).
+        foliageCrop.maskNode = foliageMask; foliageCrop.addChild(foliage); foliageCrop.zPosition = 3.05
         [actorMask, frontMask, armMask, farMask, farHandsMask, floorMask, foliageMask].forEach { $0.fillColor = .white; $0.strokeColor = .clear; $0.lineWidth = 0 }
         let nodes: [SKNode] = [floorCrop, compactFrame, actorCrop, frontCrop, farCrop, farHandsCrop, bounceNode, shadowNode, playerShadow, playerNode, paddleNode, ballNode, guideNode, iconNode]
         nodes.forEach(addChild)
@@ -109,11 +121,36 @@ final class MPScene: SKScene {
         let w = Double(size.width), h = Double(size.height)
         guard w > 1, h > 1 else { return }
         let top: Double
+        let wide = w > h
+        var x = 0.0
         if showsLocalAvatar {
             let fitted = min((h - 24) / 2180, (w - 16) / 1120)
-            worldScale = max(0.01, fitted * (w > h ? 1.08 : 1))
-            horizontalScale = w > h ? min(worldScale * 1.85, (w - 32) / 941) : worldScale
-            if w > h {
+            if wide {
+                // Android e7fb968: landscape: the largest table that still shows the far player's head and the near player's shoes.
+                // Android 0a88c47 `keepOut` / `cornerPlan` (the landscape HUD's corner boxes make the table shallower, then narrower)
+                // is not here yet: the iOS landscape HUD is a top band above the court. The later strip step adds it at this point.
+                let unitRacket = Double(atlas.geometry(selectedLocalCharacter, .rear, mirror: false, foot: .zero, height: 550, phase: 2)?.racket.y ?? 0)
+                let foot = max(1627, MPNearPlayerProjection.imageY(0.87) - unitRacket)
+                worldScale = max(0.01, max(fitted, min(fitted * MPScene.landscapeGrowth, (h - 10) / (254 + foot))))
+            } else { worldScale = max(0.01, fitted) }
+            playerHeight = 550 * worldScale
+            horizontalScale = max(worldScale, min(worldScale * (wide ? 1.85 : MPScene.portraitWidening), (w - 32) / 941))
+            // Android 0a88c47: the user's drawn body stays on screen over the whole footwork range (.02–.98) with the racket hand the
+            // player really uses there (handAt): the table first slides sideways, and narrows only if it must.
+            let fore = bodyAround(false), back = bodyAround(true)
+            func paddle(_ u: Double, _ hs: Double) -> Double { (93 + u * 754) * hs }
+            func extent(_ hs: Double) -> (l: Double, r: Double) {
+                (min(93 * hs, paddle(0.02, hs) + back.l, paddle(MPScene.handSide - MPScene.handBand, hs) + fore.l),
+                 max(847 * hs, paddle(0.98, hs) + fore.r, paddle(MPScene.handSide + MPScene.handBand, hs) + back.r))
+            }
+            let lo = 8.0, hi = w - 8
+            while horizontalScale > worldScale * 0.6, extent(horizontalScale).r - extent(horizontalScale).l > hi - lo { horizontalScale *= 0.98 }
+            x = (w - 941 * horizontalScale) / 2
+            let reach = extent(horizontalScale)
+            if reach.r - reach.l > hi - lo || (x + reach.l < lo && x + reach.r > hi) { x = (lo + hi) / 2 - (reach.l + reach.r) / 2 }
+            else if x + reach.l < lo { x = lo - reach.l }
+            else if x + reach.r > hi { x = hi - reach.r }
+            if wide {
                 // Android 3b52d51: in landscape the neutral player's shoes are anchored to the floor near the bottom; the accepted
                 // table scale stays, only its placement changes.
                 let racket = atlas.geometry(selectedLocalCharacter, .rear, mirror: false, foot: .zero, height: 550 * worldScale, phase: 2)?.racket.y ?? 0
@@ -123,9 +160,10 @@ final class MPScene: SKScene {
         } else {
             worldScale = max(0.01, min((h - 24) / 1793, (w - 16) / MPProjection.tableWidth))
             horizontalScale = worldScale
+            x = (w - 941 * horizontalScale) / 2
             top = h - 24 - 1437 * worldScale
         }
-        playerHeight = 550 * worldScale; playerFoot = nil
+        playerHeight = 550 * worldScale; playerFoot = nil; unit = 754 * worldScale
         // Cover the whole scene, top aligned, keeping the art's proportions (Android SunsetTerrace).
         let landscape = size.width > size.height
         let art = landscape ? (width: 1794.0, height: 877.0) : (width: 941.0, height: 1672.0)
@@ -141,7 +179,7 @@ final class MPScene: SKScene {
         foliageMask.path = foliagePath
         foliage.texture = backdropNode.texture; foliage.size = backdropNode.size; foliage.position = backdropNode.position
         placeCamera()
-        arenaOrigin = CGPoint(x: (w - 941 * horizontalScale) / 2, y: h - top)
+        arenaOrigin = CGPoint(x: x, y: h - top)
         floorNode.position = arenaOrigin; floorNode.size = CGSize(width: 941 * horizontalScale, height: 1672 * worldScale)
         // Android 3b52d51 `tabletop` (arena pixels, y down): the table outline with its rounded corners, the two net posts and the
         // net band; scaled by the table's horizontal and vertical scales and moved to the arena.
@@ -187,7 +225,7 @@ final class MPScene: SKScene {
         let scale = worldScale, drop = 190 * scale
         let tableTop = Double(size.height) - Double(arenaOrigin.y) + 186 * scale
         let table = CGRect(x: Double(arenaOrigin.x) + 93 * horizontalScale, y: tableTop, width: 754 * horizontalScale, height: 1251 * scale)
-        let w = table.width * 0.027
+        let w = unit * 0.027
         let bounds = CGRect(x: table.minX - table.width * 0.05, y: table.maxY - 20 * scale, width: table.width * 1.1, height: 20 * scale + drop * 1.3 + 24 * scale)
         guard bounds.width > 1, bounds.height > 1 else { compactFrame.isHidden = true; return }
         func color(_ argb: UInt32) -> CGColor {
@@ -237,7 +275,9 @@ final class MPScene: SKScene {
         guard playerHeight > 0 else { return }
         let stroke = engine.childStroke
         // Choose a side at the start of a stroke, never alternate poses as the ball crosses the middle.
-        if stroke.id != playerStrokeId { playerStrokeId = stroke.id; playerMirror = stroke.point.x < 0.38 }
+        if stroke.id != playerStrokeId { playerStrokeId = stroke.id; playerMirror = handAt(stroke.point.x) }
+        // Android 0a88c47: footwork takes the hand of the side the player is on, so a swing there starts without a hop.
+        if !stroke.active { playerMirror = handAt((engine.paddle ?? engine.restingPaddle).x) }
         contactAge += dt
         if stroke.contacted && observedContact != stroke.id { observedContact = stroke.id; contactAge = 0 }
         let target = targetFoot()
@@ -271,8 +311,10 @@ final class MPScene: SKScene {
         while accumulator >= 1.0 / 120 { engine.advance(1.0 / 120); accumulator -= 1.0 / 120 }
         if showsLocalAvatar { updateLocalPlayer(elapsed) }
         // Android 5375378: the reception zoom has a fixed pivot; it never pans toward the receiver or the ball.
+        // Android e7fb968: about the table's centre, which may sit off the screen's centre (the slid table).
         receptionView.update(cameraElapsed, assist: engine.reception, local: 0, width: Double(size.width), height: Double(size.height),
-                             holding: activeTouch != nil, zoomOwn: preferences.receptionZoom, follow: preferences.receptionFollow)
+                             holding: activeTouch != nil, zoomOwn: preferences.receptionZoom, follow: preferences.receptionFollow,
+                             pivotX: Double(arenaOrigin.x) + 470 * horizontalScale)
         placeCamera()
         onFrame?(engine.drainEvents()); render()
     }
@@ -288,7 +330,7 @@ final class MPScene: SKScene {
     private func render() {
         // Android 5375378 `renderHeight`: the loose ball's height after a point, which may fall below the table plane.
         let p = engine.renderedBall, drawnHeight = engine.renderHeight, height = max(0, drawnHeight)
-        let radius = MPProjection.tableWidth * horizontalScale * 0.017 * (1 + min(height, 0.4) * 0.55)
+        let radius = unit * 0.017 * (1 + min(height, 0.4) * 0.55)
         ballNode.position = screen(p, height: drawnHeight); ballNode.setScale(radius)
         // Android 5375378 order: the loose ball after a point behind the far end (y < -0.10) under the far player; a ball short of
         // y 1.12 over the far player but under the local player and the paddle; a nearer ball over everything.
@@ -301,7 +343,7 @@ final class MPScene: SKScene {
         shadowNode.alpha = 0.3 - min(height / 0.5, 1) * 0.18
         if let bounce = engine.bouncePoint, engine.bounceAge < 0.38 {
             bounceNode.isHidden = false; bounceNode.position = screen(bounce)
-            let r = MPProjection.tableWidth * horizontalScale * (0.035 + engine.bounceAge * 0.10)
+            let r = unit * (0.035 + engine.bounceAge * 0.10)
             bounceNode.path = CGPath(ellipseIn: CGRect(x: -r, y: -r / 2, width: 2 * r, height: r), transform: nil)
             bounceNode.alpha = 1 - engine.bounceAge / 0.38
         } else { bounceNode.isHidden = true }
@@ -419,6 +461,7 @@ final class MPScene: SKScene {
         standardDragged = false; standardStarted = false; standardAiming = engine.canAimReturn()
         standardAnchor = engine.restingPaddle; standardDown = location; standardAimX = location.x
         standardSamples = [(touch.timestamp, location)]
+        startDrag(location.x)
         // Android fcfd6b2: a Standard gesture first tells a tap from footwork; its finger-down is not yet input.
         if standardGesture { return }
         engine.touch(p)
@@ -454,6 +497,11 @@ final class MPScene: SKScene {
         let tableWidth = MPProjection.tableWidth * horizontalScale, tableHeight = (MPProjection.bottom - MPProjection.top) * worldScale
         standardDragged = standardDragged || hypot(location.x - standardDown.x, location.y - standardDown.y) > 12
         if standardDragged {
+            // Android 2039041 (as in the cross game): once the aimed ball has gone (returned, missed or the point over) and the
+            // swing has finished, the same drag moves the player again from where the finger is now (v36 report item 6.1).
+            if standardAiming && engine.aimOver {
+                standardAiming = false; standardStarted = false; standardDown.x = location.x; standardAnchor = engine.restingPaddle; startDrag(location.x)
+            }
             if !standardAiming && engine.canAimReturn() { standardAiming = true; standardAimX = location.x }
             if standardAiming {
                 let speed = standardVelocity()
@@ -462,9 +510,37 @@ final class MPScene: SKScene {
                 if !standardStarted { standardStarted = engine.aimReturn(displacement, movement: movement, start: true) }
                 else { engine.aimReturn(displacement, movement: movement, start: false) }
             } else {
-                engine.moveOnly(MPPoint((standardAnchor.x + Double(location.x - standardDown.x) / max(1, tableWidth)).mpClamp(0.02, 0.98), standardAnchor.y))
+                engine.moveOnly(MPPoint(footwork.at(Double(location.x)), standardAnchor.y))
             }
         } else if up { engine.aimReturn(0, movement: .zero, start: true) }
+    }
+    /// Android 0a88c47 `startDrag`: footwork from the finger at `x` (scene points): 1:1 with the table while the screen has room, so
+    /// one drag reaches .02–.98 (MPFootworkDrag). The screen edges are mapped through the reception camera's zoom.
+    private func startDrag(_ x: CGFloat) {
+        let edge = CGFloat(MPFootworkDrag.edgeInset)
+        let left = convertPoint(fromView: CGPoint(x: edge, y: 0)).x, right = convertPoint(fromView: CGPoint(x: size.width - edge, y: 0)).x
+        footwork.start(standardAnchor.x, Double(x), MPProjection.tableWidth * horizontalScale, Double(left), Double(right), 0.02, 0.98)
+    }
+    /// Android 0a88c47 `handAt`: the racket hand at table x `x`: the backhand (mirrored art, body right of the racket) on the left of
+    /// the table, the forehand on the right; inside the band the hand stays as it is, so it does not flicker.
+    private func handAt(_ x: Double) -> Bool {
+        if x < MPScene.handSide - MPScene.handBand { return true }
+        if x > MPScene.handSide + MPScene.handBand { return false }
+        return playerMirror
+    }
+    /// Android 0a88c47 `bodyAround`: the drawn body's reach left (negative) and right of the racket, the engine's paddle x, over
+    /// every pose (stand, swing and walk) for one racket hand.
+    private func bodyAround(_ mirror: Bool) -> (l: Double, r: Double) {
+        let id = selectedLocalCharacter
+        guard let racket = atlas.geometry(id, .rear, mirror: mirror, foot: .zero, height: playerHeight, phase: 2)?.racket.x else { return (0, 0) }
+        var l = 0.0, r = 0.0
+        for art in [id, id + "-walk"] where atlas.has(art) {
+            for phase in 0...3 {
+                guard let b = atlas.geometry(art, .rear, mirror: mirror, foot: .zero, height: playerHeight, phase: phase)?.bounds else { continue }
+                l = min(l, Double(b.minX - racket)); r = max(r, Double(b.maxX - racket))
+            }
+        }
+        return (l, r)
     }
     /// Android VelocityTracker: the finger's speed over the last few samples (scene points per second, y up).
     private func standardVelocity() -> CGVector {

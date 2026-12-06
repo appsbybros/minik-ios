@@ -662,6 +662,14 @@ enum MPRules {
         guard let last else { return false }
         return last.kind == .friendly && last.host != uid && last.human(uid) && !expired
     }
+    /// Android 86b9e6b `startSuperseded`: a lobby write (Ready or Start) that failed while `uid`'s match was opening has nothing
+    /// left to do when the room `fresh` already plays that match: the game screen's own presence write supersedes a Ready/Start
+    /// transaction that is still being retried after the other phone started the match first (v36 QA re-check), so no "Please try
+    /// again" is shown for it.
+    static func startSuperseded(_ fresh: MPSession?, uid: String) -> Bool {
+        guard let fresh else { return false }
+        return fresh.matches.values.contains { ($0.contains(uid) || spectatedDuel(fresh, $0, uid: uid)) && $0.phase == .playing }
+    }
     /// Android 920d2a7 `pictured`: the character a participant is pictured as: a house player's own, else the player's chosen one,
     /// else the app's default (`MPProfileAvatar.defaultCharacter`, also for a player who chose an icon).
     static func pictured(_ p: MPParticipant) -> String {
