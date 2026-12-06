@@ -928,6 +928,8 @@ final class TripleShotPlayerRendererTests: XCTestCase {
         s.moving = true; s.movingFast = true; s.locomotionFrameIndex = 1
         cases["mia-fast-dribble-back"] = s
         s = pro(500, 900, "woman_dark"); s.fineAim = 0.2; s.pullBack = 0.5; s.facing = .FRONT; s.motion = .BLOCK
+        // The spec's name: since Android 890dd28 this picture has a ball point, so the row is no longer the legacy point
+        // (testHeldBallQuirksAreKept covers that with a steal picture).
         cases["maya-block-front-legacy"] = s
         s = pro(500, 900, "woman_dark"); s.facing = .SIDE; s.motion = .DUNK; s.actionFrameIndex = 7
         cases["maya-dunk-side-7"] = s
@@ -1109,14 +1111,29 @@ final class TripleShotPlayerRendererTests: XCTestCase {
         // A mirrored pose whose ball is in the left hand mirrors twice (back to the unmirrored side).
         s.dribbleHandSign = -1
         XCTAssertEqual(541.635, r.heldBallPosition(s).x, accuracy: 0.001)
-        // Socket-less hand-authored frames use the legacy point, mirrored only for PRO sprites.
-        s = maya(.BLOCK, .FRONT)
+        // Socket-less hand-authored frames use the legacy point, mirrored only for PRO sprites. Maya's steal pictures still
+        // have no ball point (JVM 4ca74e4: woman_dark_steal_front 518 / 836, mirrored 482, GRANNY 518); her block
+        // pictures had none until Android 890dd28.
+        s = maya(.STEAL, .FRONT)
+        XCTAssertEqual("woman_dark_steal_front", r.worldFrame(s)?.second.resId)
         XCTAssertEqual(518, r.heldBallPosition(s).x, accuracy: 0.001)
         XCTAssertEqual(836, r.heldBallPosition(s).y, accuracy: 0.001)
         s.mirrorX = true
         XCTAssertEqual(482, r.heldBallPosition(s).x, accuracy: 0.001)
         s.shotStyle = .GRANNY
         XCTAssertEqual(518, r.heldBallPosition(s).x, accuracy: 0.001)
+        // Since Android 890dd28 Maya's front block picture holds the ball at the middle of her raised hand (ball point
+        // 177.6 / 19.9; JVM 4ca74e4: 550.3929 / 694.7741, mirrored 449.60712); a GRANNY shooter still gets the legacy
+        // point, unmirrored.
+        s = maya(.BLOCK, .FRONT)
+        XCTAssertEqual("woman_dark_block_front", r.worldFrame(s)?.second.resId)
+        XCTAssertEqual(550.3929, r.heldBallPosition(s).x, accuracy: 0.001)
+        XCTAssertEqual(694.7741, r.heldBallPosition(s).y, accuracy: 0.001)
+        s.mirrorX = true
+        XCTAssertEqual(449.60712, r.heldBallPosition(s).x, accuracy: 0.001)
+        s.shotStyle = .GRANNY
+        XCTAssertEqual(518, r.heldBallPosition(s).x, accuracy: 0.001)
+        XCTAssertEqual(836, r.heldBallPosition(s).y, accuracy: 0.001)
         // visualScale moves the canvas socket (the GPU body ignores it).
         s = maya(.IDLE, .BACK)
         s.visualScale = 1.1
