@@ -88,9 +88,9 @@ final class LanguageTests: XCTestCase {
     func testLanguagesFollowAndroid() {
         XCTAssertEqual(MPText.languages, Set(["en", "he", "es", "ar", "hi", "nl"]))
         XCTAssertEqual(["es", "ar", "hi", "nl"], MPText.columns)
-        // Android 0a88c47: AppText.kt and its four row files (AppTextLanguages1206, AppTextRulesV36, AppTextCameraV36,
-        // AppTextFriendlyExit1206) hold 1136 rows, all in MPTextCatalog.swift.
-        XCTAssertEqual(1136, MPText.keys.count)
+        // Android 1600b08: AppText.kt and its five row files (AppTextLanguages1206, AppTextRulesV36, AppTextCameraV36,
+        // AppTextFriendlyExit1206, AppTextOnline1206) hold 1139 rows, all in MPTextCatalog.swift.
+        XCTAssertEqual(1139, MPText.keys.count)
         XCTAssertEqual(MPText.keys.count, Set(MPText.keys).count)
         XCTAssertEqual("en", MPText.normalize("")); XCTAssertEqual("he", MPText.normalize("he-IL")); XCTAssertEqual("es", MPText.normalize("ES"))
         // iOS tags may use an underscore ("hi_IN"); only the language part counts, as for "hi-IN".

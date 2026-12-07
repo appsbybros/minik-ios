@@ -169,7 +169,8 @@ final class MultiStageFiveTests: XCTestCase {
         XCTAssertEqual("Controls: Starter", model.hudControls)
         XCTAssertEqual("\u{2066}0\u{00a0}/\u{00a0}\(goal)\u{2069} · ♥ 3", model.hudScore)
         XCTAssertEqual("Tap the gold target to start the next ball.", model.hudTip)
-        XCTAssertEqual(model.hudTitle + "\n" + model.hudTip + "\n" + (model.hudControls ?? "") + " · \u{2066}" + (model.hudScore ?? "") + "\u{2069}", model.hud)
+        // Android e26c5eb: the progress is one left-to-right isolate, never one inside another (MPHudLines.together / flat).
+        XCTAssertEqual(model.hudTitle + "\n" + model.hudTip + "\n" + (model.hudControls ?? "") + " · \u{2066}0\u{00a0}/\u{00a0}\(goal) · ♥ 3\u{2069}", model.hud)
         model.showHelp()
         XCTAssertEqual("Controls: Starter\n\n" + CrossPracticeGuide.instruction(CrossJourney.stages[aim], false, .starter), model.help)
         model.closeHelp()
