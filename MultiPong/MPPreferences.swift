@@ -1,5 +1,8 @@
 import Foundation
 
+/// Android `Nicknames`: curated names only. A character avatar uses its localized name as one word
+/// (`MPHousePlayer.nicknameName`, Android 711a4c7). Every name here must be in the online rules' fixed list
+/// (Tests/MultiPongFirebase/rules/crosspong.fragment.json `nicknames`; NicknameRulesTests).
 enum MPNames {
     static let icons = ["🐱", "🦊", "🐼", "🐸", "🐯", "🐧"]
     static func candidate(_ index: Int, hebrew: Bool, suffix: Int = 0, character: String = "") -> String {
@@ -8,7 +11,8 @@ enum MPNames {
             let en = ["Best", "Happy", "Human", "Summer", "Winter", "Green", "Blue", "Sunny", "Super", "Brave"]
             let he = ["בכתר", "בכיף", "בקצב", "בקיץ", "בחורף", "בירוק", "בכחול", "בשמש", "בזהב", "בנצנוץ"]
             let word = character == "moshiko" && i % 10 == 3 ? "Beach" : character == "moshiko" && i % 10 == 4 ? "Snowy" : en[i % 10]
-            return (hebrew ? player.hebrew + " " + he[i % 10] : word + player.english.replacingOccurrences(of: " ", with: "")) + extra
+            // The nickname's own character name ("Flare בכתר"), which the online rules accept; not always the shown name.
+            return (hebrew ? player.nicknameName(hebrew: true) + " " + he[i % 10] : word + player.english.replacingOccurrences(of: " ", with: "")) + extra
         }
         let adjectives = ["Green", "Blue", "Pink", "Sunny", "Happy", "Brave", "Sweet", "Lucky", "Playful", "Gentle"]
         let animals = ["Frog", "Panda", "Bunny", "Fox", "Koala", "Otter", "Tiger", "Bear", "Duck", "Owl"]

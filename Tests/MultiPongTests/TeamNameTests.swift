@@ -1,7 +1,8 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android cross/TeamNameTest.kt (MinikCrossPong 0a88c47; f1ec8ee and 86b9e6b: first-strong names that break only between names).
+// Android cross/TeamNameTest.kt (MinikCrossPong 0a88c47; f1ec8ee and 86b9e6b: first-strong names that break only between names;
+// 711a4c7: Flare's Hebrew name ברק).
 /// Team names joined in every interface language (the landscape dock, the portrait team scoreboard, the online result).
 final class TeamNameTests: XCTestCase {
     override func tearDown() {
@@ -41,6 +42,7 @@ final class TeamNameTests: XCTestCase {
     func testHebrewVavAttachesToHebrewAndLatinNames() {
         XCTAssertEqual("אתם ומיניק", joined("he", "אתם", "מיניק"))
         XCTAssertEqual("אתם ו־Flare", joined("he", "אתם", "Flare"))
+        XCTAssertEqual("אתם וברק", joined("he", "אתם", "ברק"))   // Flare's Hebrew name (owner, 2026-12-07)
         XCTAssertEqual("Flare ואתם", joined("he", "Flare", "אתם"))
         XCTAssertEqual("מיה ו־7even", joined("he", "מיה", "7even"))
         XCTAssertEqual("מיה ו־🙂Dan", joined("he", "מיה", "🙂Dan"))

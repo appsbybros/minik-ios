@@ -90,9 +90,21 @@ extension MPBot {
         try c.encode(serveSkill, forKey: .serveSkill)
     }
 }
+/// Android `BotCharacter` (711a4c7): `hebrewNickname` is the character's name inside a Hebrew player's nickname
+/// (`nicknameName`); without one it is the Hebrew name.
 struct MPHousePlayer: Identifiable {
-    var id: String; var english: String; var hebrew: String; var profile: MPBot
+    var id: String; var english: String; var hebrew: String; var profile: MPBot; var hebrewNickname: String
+    init(id: String, english: String, hebrew: String, profile: MPBot, hebrewNickname: String? = nil) {
+        self.id = id; self.english = english; self.hebrew = hebrew; self.profile = profile; self.hebrewNickname = hebrewNickname ?? hebrew
+    }
     func name(hebrew: Bool) -> String { hebrew ? self.hebrew : english }
+    /// Android 711a4c7 `nicknameName`: the character's name inside a player's nickname with this avatar (`MPNames.candidate`:
+    /// "<name> בכתר" in Hebrew). Usually `name(hebrew:)`, but the production Firebase rules accept only a fixed list of nicknames
+    /// (Tests/MultiPongFirebase/rules/crosspong.fragment.json, `nicknames`), written when Flare was "Flare" in Hebrew too. Flare's
+    /// Hebrew name is ברק since 2026-12-07 (owner), but its Hebrew nicknames stay "Flare בכתר" ... until those rules accept
+    /// "ברק ..." (owner's rule: the rules are not changed or deployed for this), or every Hebrew player with the Flare avatar, the
+    /// default one, would be refused online. NicknameRulesTests checks every nickname against the rules file.
+    func nicknameName(hebrew: Bool) -> String { hebrew ? self.hebrewNickname : english }
 }
 struct MPIdentity: Codable, Equatable {
     var id: String; var name: String; var avatar = 0; var characterId = ""

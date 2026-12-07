@@ -1,12 +1,12 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android app/src/test/.../MatchResultWordsTest.kt (MinikCrossPong 1dbfe33): the result card's sentences in the six app
-// languages (MPResultWords).
+// Android app/src/test/.../MatchResultWordsTest.kt (MinikCrossPong 1dbfe33; 711a4c7: Flare is ברק in Hebrew): the result card's
+// sentences in the six app languages (MPResultWords).
 final class MatchResultWordsTests: XCTestCase {
     func testHebrewHouseCharactersHaveNaturalGenderAgreement() {
         XCTAssertEqual("\u{2068}ספיר\u{2069} ניצחה במשחק הזה!", MPResultWords.winner("ספיר", houseCharacter: "kyra", language: "he"))
-        XCTAssertEqual("\u{2068}Flare\u{2069} ניצח במשחק הזה!", MPResultWords.winner("Flare", houseCharacter: "flare", language: "he"))
+        XCTAssertEqual("\u{2068}ברק\u{2069} ניצח במשחק הזה!", MPResultWords.winner("ברק", houseCharacter: "flare", language: "he"))
     }
 
     func testPersonDoesNotInheritAnAvatarsGenderAndNamesStayIsolated() {
