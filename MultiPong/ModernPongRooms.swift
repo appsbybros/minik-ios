@@ -595,8 +595,8 @@ extension ModernPongView {
     }
     /// The status of a court screen: white bold text on a dark rounded panel. Android 1fc4bc2 (CrossActivity, PrivateMatchActivity's
     /// cross screen): it follows the reading direction's start edge, vertically centred. Android 2039041 (MatchSceneLayout): in
-    /// portrait the panel always has room for its longest message (4 lines), so a changing message never resizes the court; in the
-    /// landscape top band it keeps to 3 lines, a little smaller when needed.
+    /// portrait the panel always has room for its longest message (4 lines), so a changing message never resizes the court. In
+    /// landscape the strip (MPXStrip) shows the same text, 14 pt down to what fits.
     private func courtStatus(_ text: String, wide: Bool) -> some View {
         Text(text).font(.system(size: 14, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.leading)
             .lineLimit(wide ? 3 : 4, reservesSpace: !wide).minimumScaleFactor(wide ? 0.85 : 1)
@@ -608,7 +608,11 @@ extension ModernPongView {
     /// and the court, in portrait or landscape over the evening terrace.
     /// Android e7fb968 `viewTools`: the camera and (on a phone) the rotate button after Back.
     var crossMatchScreen: some View {
-        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 3 : 2) {
+        // Android 5d4719b PrivateMatchActivity: in landscape the header keeps only its tools row in the strip; its label (the stage
+        // and control level) leads the status.
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 3 : 2,
+                       strip: MPXStripSpec(status: MPXStripStatus(text: (model.crossHeader.isEmpty ? "" : model.crossHeader + " · ") + model.crossStatus),
+                                           court: model.crossScene)) {
             MPXTool(symbol: MPText.rtl ? "arrow.right" : "arrow.left", label: t("Back", "חזרה"), fill: MPStyle.bar) { model.back() }
             MPXTool(symbol: MPCameraChoice.symbol(model.actionCamera), label: MPCameraChoice.action(model.actionCamera),
                     fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)) { model.toggleActionCamera() }
@@ -656,7 +660,7 @@ extension ModernPongView {
     }
     /// Android CrossActivity: the local match, its status line, the guide's cards and the result, in the match layout.
     var crossGame: some View {
-        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 7 : 6) {
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 7 : 6, strip: MPXStripSpec(status: MPXStripStatus(text: model.crossStatus), court: model.crossScene)) {
             crossToolbar
         } status: { wide in
             courtStatus(model.crossStatus, wide: wide)

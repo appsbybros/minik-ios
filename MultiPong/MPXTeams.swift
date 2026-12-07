@@ -465,7 +465,11 @@ struct MPXLobbyPlayer: Identifiable {
     }
     /// Android e7fb968 CrossOnlineTeamsActivity toolbar: Back, Pause, the camera (CameraChoice), rotate (phones) and Help.
     private var game: some View {
-        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 5 : 4) {
+        // Android 5d4719b: in the landscape strip the heading and the explanation are one paragraph ("Team match · …"), 15 pt bold
+        // down to what fits, centred, on the board's dark panel.
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 5 : 4,
+                       strip: MPXStripSpec(status: MPXStripStatus(text: tr("Team match", "משחק קבוצתי") + "\n" + model.hint, size: 15, fill: MPXMenu.hud,
+                                                                  corner: 14, alignment: .center), court: model.court)) {
             MPXTool(symbol: MPText.rtl ? "arrow.right" : "arrow.left", label: tr("Back", "חזרה"), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.back() }
             MPXTool(symbol: "playpause.fill", label: tr("Pause / Continue", "השהיה / המשך"), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.togglePause() }
             MPXTool(symbol: MPCameraChoice.symbol(model.actionCamera), label: MPCameraChoice.action(model.actionCamera), fill: MPXMenu.cyan, tint: MPXMenu.deepInk) { model.toggleCamera() }

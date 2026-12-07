@@ -808,25 +808,53 @@ import SpriteKit
     }
     /// Android e7fb968/0a88c47 PrivateMatchActivity classic screen: the rotate button (phones) beside the score, one in-game tip
     /// (never the camera tip: this screen has no camera button), the game notice, and a status whose wrapped lines never start
-    /// with "·" (MPMatchText.separated).
+    /// with "·" (MPMatchText.separated). Android 5d4719b (v36 owner): in landscape the court takes the whole screen, centred with
+    /// bigger players (MPScene's strip plan), and one strip at the top holds the tools, the status and the score line (MPXStrip).
     private var classicMatchScreen: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Text(model.identity?.name ?? t("You", "אתם")).lineLimit(1); Spacer(); Text(MPMatchText.score(model.childScore, model.opponentScore)).font(.title.bold()).monospacedDigit(); Spacer(); Text(opponentName).lineLimit(1)
-                if MPOrientationChoice.honoured { MPXRotateTool(fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)).frame(width: 48) }
-            }.font(.headline).padding(.horizontal, 18).padding(.vertical, 8)
-            if model.session == nil {
-                Button { if !model.paused { model.togglePause() }; showGameSettings = true } label: { Label(t("Settings", "הגדרות"), systemImage: "gearshape.fill").font(.headline).padding(10) }
-            }
-            if let scene = model.scene {
-                SpriteView(scene: scene).id(ObjectIdentifier(scene))
-                    .accessibilityLabel(t("Table tennis court. Your side is at the bottom. Beginner automatically hits when your paddle is in place. Other levels use taps or swipes.", "מגרש פינג פונג. הצד שלכם בתחתית. במתחילים מציבים את המחבט והוא חובט אוטומטית. ברמות האחרות מקישים או מחליקים כדי לחבוט."))
-                    .overlay(alignment: .bottom) { Text(MPMatchText.separated(gameStatus)).font(.callout.bold()).multilineTextAlignment(.center).padding(10).background(.ultraThinMaterial, in: Capsule()).padding(.bottom, 8).allowsHitTesting(false) }
-                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(scene), cameraButton: false, active: { !model.paused }))
+        GeometryReader { geo in
+            if geo.size.width > geo.size.height, let scene = model.scene {
+                ZStack(alignment: .topLeading) {
+                    classicCourt(scene).frame(width: geo.size.width, height: geo.size.height)
+                    MPXStrip(size: geo.size, tools: classicTools, toolbar: { classicToolbar },
+                             spec: MPXStripSpec(status: MPXStripStatus(text: gameStatus, size: 16, alignment: .center),
+                                                score: MPXStripScore(text: MPMatchText.score(model.childScore, model.opponentScore)), court: scene),
+                             notice: MPXGameNotice.shared)
+                }
+            } else {
+                VStack(spacing: 0) {
+                    HStack {
+                        Text(model.identity?.name ?? t("You", "אתם")).lineLimit(1); Spacer(); Text(MPMatchText.score(model.childScore, model.opponentScore)).font(.title.bold()).monospacedDigit(); Spacer(); Text(opponentName).lineLimit(1)
+                        if MPOrientationChoice.honoured { MPXRotateTool(fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)).frame(width: 48) }
+                    }.font(.headline).padding(.horizontal, 18).padding(.vertical, 8)
+                    if model.session == nil {
+                        Button { openGameSettings() } label: { Label(t("Settings", "הגדרות"), systemImage: "gearshape.fill").font(.headline).padding(10) }
+                    }
+                    if let scene = model.scene {
+                        classicCourt(scene)
+                            .overlay(alignment: .bottom) { Text(MPMatchText.separated(gameStatus)).font(.callout.bold()).multilineTextAlignment(.center).padding(10).background(.ultraThinMaterial, in: Capsule()).padding(.bottom, 8).allowsHitTesting(false) }
+                    }
+                }
+                // Portrait: nothing over the court (MPXStrip sets the landscape strip).
+                .onAppear { model.scene?.strip(keepOut: [], scores: nil); MPXGameNotice.shared.slot = nil }
             }
         }
         .overlay { MPXGameNoticeView(notice: MPXGameNotice.shared) }
         .mpGameOrientation()
+    }
+    private func classicCourt(_ scene: MPScene) -> some View {
+        SpriteView(scene: scene).id(ObjectIdentifier(scene))
+            .accessibilityLabel(t("Table tennis court. Your side is at the bottom. Beginner automatically hits when your paddle is in place. Other levels use taps or swipes.", "מגרש פינג פונג. הצד שלכם בתחתית. במתחילים מציבים את המחבט והוא חובט אוטומטית. ברמות האחרות מקישים או מחליקים כדי לחבוט."))
+            .background(MPXLandscapeTipProbe(id: ObjectIdentifier(scene), cameraButton: false, active: { !model.paused }))
+    }
+    private func openGameSettings() { if !model.paused { model.togglePause() }; showGameSettings = true }
+    /// The classic landscape strip's tools (Android `viewTools`: the rotate button on a phone): rotate and, in a game outside a
+    /// room, Settings (the portrait screen's Settings button).
+    private var classicTools: Int { (MPOrientationChoice.honoured ? 1 : 0) + (model.session == nil ? 1 : 0) }
+    @ViewBuilder private var classicToolbar: some View {
+        if MPOrientationChoice.honoured { MPXRotateTool(fill: Color(red: 29 / 255, green: 112 / 255, blue: 176 / 255)) }
+        if model.session == nil {
+            MPXTool(symbol: "gearshape.fill", label: t("Settings", "הגדרות"), fill: Color(red: 48 / 255, green: 72 / 255, blue: 99 / 255)) { openGameSettings() }
+        }
     }
     private var opponentName: String {
         if let s = model.session, let m = model.fixture { return s.participants[m.a == model.userID ? m.b : m.a]?.name(hebrew: he) ?? "" }; return model.selectedPlayer.name(hebrew: he)
@@ -941,33 +969,32 @@ import SpriteKit
     /// seat colour with their score in finishing order, the table's final duel, and its actions (5375378): a completed friendly
     /// game whose other players are all house players offers a green "Play again" with a pink Menu beside it; otherwise one light
     /// blue action, "Back to tournament" for a tournament fixture, Menu for a friendly game.
+    ///
+    /// Android df0d02f (v36 round, online elimination): the rows, points and winner come from `MPResultCard`, the same on every
+    /// phone. A player who went out of an elimination table while its final duel is still played sees "Final duel in progress"
+    /// with the duel's two players (no winner yet); the card is drawn from the live room, so it becomes the same final card as the
+    /// duel's players see when the duel ends. The card follows the screen's orientation (MPXResultCard lays out for its size).
     private func roomResultCard(_ s: MPSession, _ fixture: MPFixture) -> some View {
         let m = s.matches[fixture.id] ?? fixture
         func name(_ id: String) -> String { s.participants[id]?.name(hebrew: he) ?? "?" }
-        // Android `placement.ifEmpty { players.sortedByDescending(scoreOf) }`: a stable sort, so equal scores keep seat order. A
-        // final duel lists its whole table, ranked by the duel (Android 1fc4bc2 `tableOf` / `ranking`).
-        let table = MPRules.tableOf(s, m)
-        var order = table.flatMap { MPRules.ranking(s, $0) } ?? m.placement
-        if order.isEmpty {
-            order = m.players.enumerated().sorted { a, b in
-                let left = m.scoreOf(a.element), right = m.scoreOf(b.element)
-                return left != right ? left > right : a.offset < b.offset
-            }.map(\.element)
-        }
+        let card = MPResultCard.of(s, m)
         var note = ""
-        if let duel = s.matches[MPRules.duelId(m.id)] {
-            note = t("Final duel: ", "קרב גמר: ") + (duel.phase == .finished ? MPMatchText.result(name(duel.a), duel.scoreA, duel.scoreB, name(duel.b))
-                                                                       : MPMatchText.pair(name(duel.a), name(duel.b)))
+        if let duel = card.duel {
+            if duel.phase == .finished { note = t("Final duel: ", "קרב גמר: ") + MPMatchText.result(name(duel.a), duel.scoreA, duel.scoreB, name(duel.b)) }
+            else if card.duelOpen {
+                note = MPMatchText.pair(name(duel.a), name(duel.b)) + "\n" + t("The result appears here when the duel ends.", "התוצאה תופיע כאן בסיום הקרב.")
+            } else { note = t("Final duel: ", "קרב גמר: ") + MPMatchText.pair(name(duel.a), name(duel.b)) }
         }
         let close = s.kind == .tournament ? t("Back to tournament", "חזרה לטורניר") : t("Menu", "תפריט")
         let title: String
-        if !m.winner.isEmpty && m.winner == model.userID { title = MPResultWords.youWon() }
-        else if let champion = s.participants[m.winner] { title = MPResultWords.winner(champion.name(hebrew: he), houseCharacter: champion.bot?.characterId) }
+        if card.duelOpen { title = t("Final duel in progress", "קרב הגמר מתקיים עכשיו") }
+        else if let winner = card.winner, winner == model.userID { title = MPResultWords.youWon() }
+        else if let winner = card.winner, let champion = s.participants[winner] { title = MPResultWords.winner(champion.name(hebrew: he), houseCharacter: champion.bot?.characterId) }
         else { title = t("Match finished", "המשחק הסתיים") }
         let again = MPFriendlyRematch.available(s, uid: model.userID)
         return MPXResultCard(title: title,
-                             rows: order.map { MPXResultRow(name: name($0), score: m.contains($0) ? m.scoreOf($0) : (table?.scoreOf($0) ?? 0), winner: $0 == m.winner,
-                                                            color: MPXSeatColor.argb(m.players.firstIndex(of: $0) ?? 0)) },
+                             rows: card.lines.map { MPXResultRow(name: name($0.id), score: $0.score, winner: $0.id == card.winner,
+                                                                 color: MPXSeatColor.argb(m.players.firstIndex(of: $0.id) ?? 0)) },
                              primary: again ? MPXResultCard.Action(title: t("Play again", "לשחק שוב"), color: 0xff83dfad, close: { model.closeResult(replay: true) })
                                  : MPXResultCard.Action(title: close, color: 0xffa6dcff, close: { model.closeResult() }),
                              secondary: again ? MPXResultCard.Action(title: close, close: { model.closeResult() }) : nil,

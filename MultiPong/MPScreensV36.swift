@@ -326,9 +326,17 @@ enum MPHudLines {
     }
     /// Android CrossJourneyActivity `progressLine` (final QA of the v36 round, item 3): "Controls: Starter · 0 / 6 · ♥ 3" on one
     /// line when it fits the panel; otherwise it breaks between the controls and the progress, so no line starts with "·".
-    static func together(_ controls: String, _ score: String) -> String { controls + " · \u{2066}" + score + "\u{2069}" }
+    /// Android 5d4719b: one left-to-right isolate, never one inside another: after Arabic or Hebrew text a nested one is laid out
+    /// in the wrong order ("· ♥ 2" before "0 / 6", read as "20 / 6"; v36 landscape strip, where the two lines become one).
+    static func together(_ controls: String, _ score: String) -> String { controls + " · \u{2066}" + flat(score) + "\u{2069}" }
     static func broken(_ controls: String, _ score: String) -> String {
-        controls + "\n\u{2066}" + score.replacingOccurrences(of: " ", with: "\u{00a0}") + "\u{2069}"
+        controls + "\n\u{2066}" + flat(score).replacingOccurrences(of: " ", with: "\u{00a0}") + "\u{2069}"
+    }
+    /// `score` without its own isolates and their end (U+2066 to U+2069).
+    static func flat(_ score: String) -> String {
+        var kept = String.UnicodeScalarView()
+        kept.append(contentsOf: score.unicodeScalars.filter { !(0x2066...0x2069).contains($0.value) })
+        return String(kept)
     }
     static func progressLine(_ controls: String, _ score: String, room: CGFloat, width: (String) -> CGFloat) -> String {
         let one = together(controls, score)

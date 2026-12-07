@@ -1,7 +1,7 @@
 import Foundation
 
-/// Android cross/CrossText.kt (MinikCrossPong 5c1aa4d; working tree on 828c6fc, 2026-10-04; v36 round aefb7b4, 0b03418, 21237ac
-/// and ef36941): status and rally explanations from the local seat's point of view (EN/HE verbatim, gender-neutral Hebrew plural;
+/// Android cross/CrossText.kt (MinikCrossPong 5c1aa4d; working tree on 828c6fc, 2026-10-04; v36 round aefb7b4, 0b03418, 21237ac,
+/// ef36941, the landscape strip's hints 5d4719b and the unbroken point line 7a00c49): status and rally explanations from the local seat's point of view (EN/HE verbatim, gender-neutral Hebrew plural;
 /// Spanish, Arabic, Hindi and Dutch through `MPText`).
 enum CrossText {
     /// Android ef36941 `teamName`: one team's players as a single name, in every interface language: "Flare and Mia", "Flare y Mia",
@@ -78,12 +78,17 @@ enum CrossText {
         guard let local = e.localSeat else { return nil }
         if e.paused || e.teammate(local) == nil || e.receivingSet || e.teamFlight?.friendlyHits != 0 ||
             e.predictedReceiver != local || e.referee.phase == .resolved || e.referee.mayServe(local) { return nil }
-        if e.setArmed { return MPText.t("Set ready! Meet the ball to lift it to your teammate", "ההרמה מוכנה! פגשו את הכדור כדי להרים לחבר", he) }
-        return MPText.t("Double-tap near the ball to set up your teammate's smash", "הקישו פעמיים ליד הכדור להרמה לחבר שינחית", he)
+        // Android 5d4719b: hints (LandscapeStrip): in the landscape strip only when they fit at the minimum size.
+        let coming = MPText.t("The ball is coming to you!", "הכדור בדרך אליכם!", he)
+        if e.setArmed { return LandscapeStrip.hint(MPText.t("Set ready! Meet the ball to lift it to your teammate", "ההרמה מוכנה! פגשו את הכדור כדי להרים לחבר", he), coming) }
+        return LandscapeStrip.hint(MPText.t("Double-tap near the ball to set up your teammate's smash", "הקישו פעמיים ליד הכדור להרמה לחבר שינחית", he), coming)
     }
     /// Android 0b03418 `teamPlayTip`: team games at the app-wide level: what to do while the ball is in play. `beginner` is the
     /// screen's own Beginner text.
     static func teamPlayTip(_ e: CrossEngine, _ he: Bool, beginner: String) -> String {
+        LandscapeStrip.hint(teamPlayTipText(e, he, beginner: beginner), "")
+    }
+    private static func teamPlayTipText(_ e: CrossEngine, _ he: Bool, beginner: String) -> String {
         switch e.control {
         case .beginner: return beginner
         case .pro: return MPText.t("Swipe through the ball toward a player", "החליקו דרך הכדור לעבר שחקן", he)
@@ -93,12 +98,18 @@ enum CrossText {
     }
     /// Android 0b03418 `teamServeTip`: the team serve hint: `tap` for the tapping levels, a swipe through the ball at Pro.
     static func teamServeTip(_ e: CrossEngine, _ he: Bool, tap: String) -> String {
+        LandscapeStrip.hint(teamServeTipText(e, he, tap: tap), MPText.t("Your serve", "ההגשה שלכם", he))
+    }
+    private static func teamServeTipText(_ e: CrossEngine, _ he: Bool, tap: String) -> String {
         if e.control == .pro { return MPText.t("Your serve: swipe up through the ball toward a player", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן", he) }
         return tap
     }
     /// Android 971e958 `receivingSetTip`: while the teammate's high pass comes to the local player, wait for its bounce; once it
     /// has bounced (receivable), swipe up through it to smash. Replaces "Swipe now to smash!" on the journey and team courts.
     static func receivingSetTip(_ e: CrossEngine, _ he: Bool) -> String {
+        LandscapeStrip.hint(receivingSetTipText(e, he), MPText.t("The ball is coming to you!", "הכדור בדרך אליכם!", he))
+    }
+    private static func receivingSetTipText(_ e: CrossEngine, _ he: Bool) -> String {
         if e.referee.phase == .receivable {
             return MPText.t("Swipe up through the bounced ball to smash", "החליקו למעלה דרך הכדור אחרי הקפיצה כדי להנחית", he)
         }
@@ -114,7 +125,7 @@ enum CrossText {
         guard let scored = e.geometry.seats.first(where: { $0 < o.deltas.count && o.deltas[$0] > 0 }) else { return why }
         let point = e.teams?.same(scored, local) == true ? phrase("your team {0}", "הקבוצה שלכם {0}", he, signed(1, hebrew: he))
             : phrase("the other team {0}", "הקבוצה היריבה {0}", he, signed(1, hebrew: he))
-        return why + ": " + point
+        return why + ": " + glued(point, signed(1, hebrew: he))
     }
     /// Android aefb7b4 `finishedStatus`: a finished fixture (owner report v36, lead follow-up): never "Saving result…" over the
     /// deciding rally. An elimination table that ends with two left says who went out (and, with `duelNext`, that the final duel
@@ -152,7 +163,7 @@ enum CrossText {
         func n(_ seat: Int?) -> String { name(names, seat) }
         // Elimination: who is out (or who reached the target), then the point won on that rally, if any.
         let firstGain = o.deltas.indices.first { o.deltas[$0] > 0 }
-        let won = firstGain.map { " · \(n($0)) \(signed(1, hebrew: he))" } ?? ""
+        let won = firstGain.map { " · " + points(n($0), 1, hebrew: he) } ?? ""
         if let out = o.eliminated {
             let why = o.kind == .missed ? MPText.t("missed at 0", "החמצה ב־0", he) : MPText.t("error at 0", "טעות ב־0", he)
             let head = out == local ? phrase("You dropped below zero and are out! ({0})", "ירדתם מתחת לאפס ויצאתם מהמשחק! ({0})", he, why)
@@ -174,14 +185,25 @@ enum CrossText {
             // A bad serve (3/4 players) or a forgiven error at 0: nobody gains.
             return why + (o.floored ? MPText.t(" (already at 0 — no change)", " (כבר ב־0, ללא שינוי)", he) : ": " + signed(-1, hebrew: he))
         }
-        let gain = "\(n(gainer)) \(signed(1, hebrew: he))"
+        let gain = points(n(gainer), 1, hebrew: he)
         if classic { return why + ": " + gain }
         let lost: String
-        if delta(o, loser) < 0 { lost = "\(n(loser)) \(signed(-1, hebrew: he))" }
+        if delta(o, loser) < 0 { lost = points(n(loser), -1, hebrew: he) }
         else if loser == local { lost = phrase("You stay at 0", "אתם נשארים ב־0", he) }
         else { lost = phrase("{0} stays at 0", "{0} נשאר/ת ב־0", he, n(loser)) }
-        return why + ": " + gain + comma + lost
+        // Android 5d4719b: right-to-left, each "name ±1" is isolated (RLI…PDI), so two parts never merge into one left-to-right run
+        // with the comma inside ("Minik +1، Mia −1" read in the wrong order in Arabic and Hebrew with Latin names; v36 QA).
+        func part(_ text: String) -> String { he || MPText.rtl ? "\u{2067}" + text + "\u{2069}" : text }
+        return why + ": " + part(gain) + comma + part(lost)
     }
+    /// Android 7a00c49 `points`: "name +1" that never breaks across lines (v36 final QA: in Arabic the "+1" wrapped to the next
+    /// line, away from the name): no-break spaces inside the name and before the sign, in every language.
+    static func points(_ name: String, _ delta: Int, hebrew he: Bool) -> String {
+        name.replacingOccurrences(of: " ", with: "\u{00A0}") + "\u{00A0}" + signed(delta, hebrew: he)
+    }
+    /// Android 7a00c49 `glued`: `text` with the space before `sign` made a no-break space ("your team +1" stays on one line, as
+    /// `points`).
+    static func glued(_ text: String, _ sign: String) -> String { text.replacingOccurrences(of: " " + sign, with: "\u{00A0}" + sign) }
     /// Android aefb7b4 `signed`: "+1" / "−1". In Hebrew and Arabic text a left-to-right mark keeps the sign on the left of the
     /// digit; without it the bidi algorithm draws "1+" and "1−" (seen on the Pixel 3 in the v36 round).
     static func signed(_ delta: Int, hebrew he: Bool) -> String {
@@ -253,8 +275,11 @@ enum CrossText {
     /// Android 21237ac `serveHint`: with two players (final duel, tie-break) there is one opponent and the drag places the ball
     /// across that player's half (CrossAimMap), so the hint never offers a choice of player (final QA of the v36 round).
     static func serveHint(_ control: CrossControl, players: Int, hebrew he: Bool) -> String {
+        // Android 5d4719b: a hint: in the landscape strip only when it fits at the minimum size, else "Your serve" (LandscapeStrip).
+        LandscapeStrip.hint(serveHintText(control, duel: players == 2, hebrew: he), MPText.t("Your serve", "ההגשה שלכם", he))
+    }
+    private static func serveHintText(_ control: CrossControl, duel: Bool, hebrew he: Bool) -> String {
         func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
-        let duel = players == 2
         if control == .pro && duel { return tr("Your serve: swipe up through the ball toward your opponent", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר היריב") }
         if control == .pro { return tr("Your serve: swipe up through the ball toward a player", "ההגשה שלכם: החליקו למעלה דרך הכדור לעבר שחקן") }
         if duel { return tr("Your serve: tap your side. Drag sideways to aim left or right", "ההגשה שלכם: הקישו בצד שלכם. גררו הצידה כדי לכוון ימינה או שמאלה") }
@@ -262,8 +287,11 @@ enum CrossText {
     }
     /// Android 21237ac `returnHint`: with two players nothing chooses a player (the 🎯 always marks the one opponent).
     static func returnHint(_ control: CrossControl, players: Int, hebrew he: Bool) -> String {
+        // Android 5d4719b: a hint: in the landscape strip only when it fits at the minimum size, else the moment's plain status.
+        LandscapeStrip.hint(returnHintText(control, duel: players == 2, hebrew: he), MPText.t("The ball is coming to you!", "הכדור בדרך אליכם!", he))
+    }
+    private static func returnHintText(_ control: CrossControl, duel: Bool, hebrew he: Bool) -> String {
         func tr(_ en: String, _ hebrew: String) -> String { MPText.t(en, hebrew, he) }
-        let duel = players == 2
         switch control {
         case .beginner:
             if duel { return tr("Move your paddle to the ball — it hits by itself. Swipe a little left or right to aim", "הזיזו את המחבט לכדור — החבטה אוטומטית. החליקו מעט שמאלה או ימינה כדי לכוון") }

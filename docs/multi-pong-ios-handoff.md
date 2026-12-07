@@ -3,7 +3,8 @@
 This document covers the iOS app target `MinikMultiPingPong` (bundle `com.appsbybros.minik.crosspong`, display name
 "Multi Ping Pong"). It is a port of the Android app **Multi Ping Pong** (`C:\Projects\MinikCrossPong`, commit
 `828c6fc094f3afb05d86fea0616704a17976dfaf`, brought up to commit `190871983cb5b72715604d1e48b6dd6bb6c8a22f` by the updates at
-the end of this document, to commit `5c1aa4dd4caea09de5e5a76f47199d21c4ba86eb` by the 2026-10-13 sync below, and to commit `8fdf961` (version 8.0, the 22-issue report) by the 2026-11-03 update at the end): table tennis for 3 or 4 players on a cross-shaped table. Android forked that app
+the end of this document, to commit `5c1aa4dd4caea09de5e5a76f47199d21c4ba86eb` by the 2026-10-13 sync below, to commit `8fdf961` (version 8.0, the 22-issue report) by the 2026-11-03 update, to commit `dd94c09` by the 2026-11-09
+stages, and to commit `1600b08` (version 36) by the v36 round at the end): table tennis for 3 or 4 players on a cross-shaped table. Android forked that app
 from **Modern Ping Pong** (`C:\Projects\MinikPingPong`, commit `7f5dd0a844ef8986eacd662f4afbbc34c7e92f56`). The iOS starting
 point was `MultiPong/`, a copy of `Sources/ModernPong` that is compiled only into this target. The port keeps the Modern Ping
 Pong type names (`MPController`, `MPEngine`, `ModernPongView` and so on), so the shared `Sources/**` code still compiles
@@ -144,6 +145,17 @@ catalog.
 | `LocalizedActivity.kt` | The `hebrew` flag from the app language, with RTL layout (since 2026-10-04: `MPText`, six languages; see the update at the end) |
 | `NetworkState.kt` | The repository connection state (`connected` / `connecting`, offline note) |
 | `monetization/*` | Not ported (see below). `MPAds` has no ad unit. |
+| `LandscapeStrip.kt`, `MatchSceneLayout.kt` (the landscape strip, v36) | `LandscapeStrip.swift`; `MPXStrip.swift` (`MPXStrip`, `MPXStripText`, `MPXStripCourt`); `MPXMatchLayout` in `MPXUI.swift` |
+| `RemoteHitEase.kt` (v36) | `RemoteHitEase.swift` (`RemoteHitEase`, `BallTrail`) |
+| `cross/TableOcclusion.kt` (v36) | `TableOcclusion.swift` |
+| `multiplayer/ResultCard.kt` (v36) | `MPResultCard.swift` |
+| `GuideDialog.kt` (`GuideFit`, v36) | `GuideFit.swift`; the card is `MPXGuideCard` in `MPXUI.swift` |
+| `cross/CrossFraming.kt`, `cross/CrossCamera.kt`, `FootworkDrag.kt`, `cross/ScoreCardNames.kt` (v36) | `CrossFraming.swift` (`CrossFraming`, `CrossCamera`, `CrossShot`, `CrossBox`, `MPFootworkDrag`, `CrossScoreCardNames`) |
+| `cross/CrossStance.kt`, `cross/HouseTargets.kt`, `cross/TeamRoomEnd.kt` (v36) | `CrossStance.swift`, `HouseTargets.swift`, `TeamRoomEnd.swift` |
+| `ProfileAvatar.kt` (v36) | `MPProfileAvatar.swift` |
+| `GameView.kt` (`CameraChoice`, `OrientationChoice`, `GameTips`, `GameNotice`; v36) | `MPGameChoices.swift` (`MPCameraChoice`, `MPOrientationChoice`, `MPGameTips`, `MPXGameNotice`) |
+| `PongTextInk.kt`, `PongButton.kt`, `PongHudLines.kt`, `NicknameRow.kt`, `PongAlignedBlock.kt`, `PortraitCleanup.kt`, `PongContrast.kt`, `PongCodeField.kt`, `multiplayer/EliminationStages.kt` (v36) | `MPScreensV36.swift` |
+| `ControlSelectorUi.kt` (v36) | `MPXControlSelector.swift` |
 
 ## Feature inventory
 
@@ -1701,7 +1713,8 @@ The translated texts (85), by screen:
 - The Back question and the pair help (ModernPongView) (7): "Are you sure you want to delete?", "Your earlier saved entry will be kept. Shared online play continues; other players' progress is not rolled back.", "Exit without saving discards only your changes since the last save. Your earlier save will be kept.", "This has never been saved. Exit without saving removes it.", "Exit without saving", "Stay", "Two players use the classic table.".
 - ModernPongView: alert, titles, retry, busy spinner, menu state, nickname arrows (10): "OK", "Tournament match", "Ping Pong", "Match result", "Retry online connection", "Loading", "Expanded", "Collapsed", "Previous nickname", "Next nickname".
 - ModernPongRooms: leaving a tournament, players card, finalists, camera, Starter comparison line (5): "Your completed results stay. Your unfinished matches are cancelled.", "{0} players · Skills out of 10", "Finalists: ", "Action camera", "Starter gives you more time to tap or swipe than Standard. Beginner hits automatically when in reach. Pro uses a directed swipe.".
-- Template leaks (cross toolbar, knockout bracket) (2): "Fit all players", "Playing now".
+- Template leaks (cross toolbar, knockout bracket) (2): "Fit all players", "Playing now". ("Fit all players" was removed in the v36
+  strip step, 2026-12-07.)
 - The cross court's connection warnings (MPController) (3): "This match needs the same app version on every phone.", "Connection interrupted. Reopen this match to resume.", "Ball assistance could not be shared. The match uses normal speed until it connects.".
 - Knockout advance texts and bracket (9): "You reached the final!", "You reached the semifinal tables!", "You advanced to the next round!", "You reached the semifinals!", "You reached the quarterfinals!", "Knockout bracket. Swipe sideways to see every round.", "Bye · advances", "🏆 Winner!", "Who will win?".
 - The character sheet title (journey and team room) (1): "Choose a player".
@@ -1742,3 +1755,649 @@ Android rows themselves are unchanged (they win), which the owner may want fixed
 - `python -I Scripts/audit-multi-pong.py`: OK (stage 1: 22, stage 2: 56, stage 3: 124, stage 4: 73, stage 5: 142, iOS-only fixes:
   767); with `--android C:\Projects\MinikCrossPong`: OK (996 catalog rows, 396 strings.xml, 5 journey.xml and 55
   issue_review.xml texts, 252 committed and 18 compared files at dd94c09).
+
+## v36 round (2026-12-06/07): Android 1600b08, the version 36 report
+
+Source: `C:\Projects\MinikCrossPong` at `1600b087eed420b2f78f88e4a48a5ca23a3ba6a5` ("Multi Ping Pong v36 round done"). The
+round ports the owner's report MULTIPLE_PING_PONG_VERSION_36_-0.36.pdf and its final QA. It was done in four steps, each on
+its own branch from `port/multipong-v36` and merged there in this order:
+
+| Step | Branch | Android | What |
+| --- | --- | --- | --- |
+| Game | `work/mp-game-1206` | 0a88c47 (aefb7b4, 0b03418, 21237ac, ef36941, …) | Scoring, house targets and serves, the stance and swing, the app-wide control level, practice texts, the team room's end, team names, the friendly exit rules |
+| Screens | `work/mp-screens-1206` | 0a88c47 (cd336d3, 0b03418, 95fd3e6, 4c4a339, 84008a8, …) | Centred letters, the level selector, the HUD, the friendly room and elimination stages, the result and guide cards, the nickname row, every text in six languages |
+| Courts | `work/mp-court-1206` | 91541e1 (e7fb968, 2039041, 0a88c47, f1ec8ee/86b9e6b, 91541e1) | The tables, the follow camera, the footwork drag, the rotate choice, the in-game tips, names on tags and score cards |
+| Strip | `work/mp-strip-1206` | 1600b08 (5d4719b, df0d02f, 7a00c49) | The thin landscape strip, online drawing and result cards, camera smoothness, table occlusion, the landscape guide |
+
+The steps' separate notes (`docs/multipong-v36-game.md`, `multipong-v36-screens.md`, `multipong-v36-court.md`) are joined here,
+and those files are gone. Not built on a Mac yet, and not type-checked on Windows (no Swift toolchain here).
+
+The audit after the round:
+- `ANDROID_COMMIT` (the hash lists), `CATALOG_COMMIT` (the catalog) and `COURT_V36_COMMIT` (= `STRIP_COMMIT`, the court and strip
+  checks) are 1600b08.
+- `V36_GAME_COMMIT` stays 0a88c47: the game and screens rules were read there.
+- `STAGE1_COMMIT` stays dd94c09: the stage 1 to 5 checks.
+
+### Texts after the round
+
+- `MPTextCatalog.swift` follows Android's six AppText files at 1600b08 (`AppText.kt`, `AppTextLanguages1206`, `AppTextRulesV36`,
+  `AppTextCameraV36`, `AppTextFriendlyExit1206`, `AppTextOnline1206`): 1139 rows, every one in all six languages.
+- `MPTextIOS.swift` (owner decision 2026-11-10) keeps 11 texts that Android still shows in English in Spanish, Arabic, Hindi and
+  Dutch: OK, Tournament match, Ping Pong, Match result, Retry online connection, Loading, Expanded, Collapsed, Previous nickname,
+  Next nickname, Playing now.
+
+### Game step (2026-12-06): Android 0a88c47 (aefb7b4, 0b03418, 21237ac, ef36941, with e7fb968, 8e3778b, 920d2a7, ad0b67b, 2039041)
+
+Branch `work/mp-game-1206` (from `port/multipong-v36`, 024a2e34). This round ports the logic of the v36 report
+(MULTIPLE_PING_PONG_VERSION_36_-0.36.pdf): scoring, the house players' targets and serves, the local swing and tap window,
+the classic tap, the app-wide control level, the practice and tutorial texts per level, the online team room's end, team
+names and the friendly-room exit rules. Screens, the courts (CrossScene, MPScene), the camera and the text catalog belong to
+the v36 screens round (`work/mp-screens-1206`). Every number was read from the Android source at `0a88c47` with `git show`;
+`Scripts/audit-multi-pong.py` compares them (`check_v36_game`, `V36_GAME_COMMIT`). Not built on a Mac yet, and not
+type-checked on Windows (no Swift toolchain here).
+
+| Behaviour | Android | iOS |
+| --- | --- | --- |
+| Sender scoring: a bad return (net, out, own side) gives +1 to the player who sent that ball and costs the faulting player 1 (floored at 0); a bad serve only costs the server; an error at 0 in elimination puts that player out; the 2-player game and the final duel give every error's point to the opponent; team tables give it to the other team. Older checkpoints without `sender` score like before | aefb7b4 `CrossReferee`, `CrossState`, `GroupMatch` | `CrossReferee.sender`, `fault`, `resolve(_:_:gainer:)`, `restore`; `CrossRefereeState.sender` (wire key `sender`); `MPTableSimulation.play` / `elimination` (`Rally.sender`, `Step.scorer`) |
+| The rally messages: "You missed Minik's shot · Minik +1", "Kyra's shot landed out", "You stay at 0", "You dropped below zero and are out! (error at 0)", team lines "Flare hit the net · the other team +1", signed numbers with U+2212 and an LRM in Hebrew/Arabic, no "Rally" fallback ("Your shot is on its way"), the final-duel opening line, "{0} is out!" / "Final duel next: first to {0} wins." after a fixture | aefb7b4, ad0b67b `CrossText` | `CrossText.outcome(_:names:local:hebrew:classic:)`, `reason`, `signed(_:hebrew:)`, `inFlight`, `teamOutcome(_:local:names:_:)`, `matchStatus(_:names:last:hebrew:finalDuel:)`, `finishedStatus(_:names:last:hebrew:duelNext:)` |
+| Final duel and tie-break hints for two players: aim instead of choosing a player | ad0b67b | `CrossText.serveHint(_:players:hebrew:)`, `returnHint(_:players:hebrew:)`, used by `status` |
+| Score notes on the court: "+1", "−1", "0" (a charged player who stays at 0) and the team change on every member | aefb7b4 `CrossScoreFeedback` | `CrossScoreFeedback.changes(_:teams:)`, `notes(_:classic:)`, `record(_:now:teams:)` |
+| House targets: no human waits more than 5 hits for a ball (counts carried in the checkpoint); team tables choose the opponent freely and set about one time in three (house-to-house sets fly 1.25–1.55 s); lessons and practice stages keep their scripted rotation | aefb7b4 `HouseTargets`, `CrossEngine` | new `MultiPong/HouseTargets.swift` (`CrossHouseTargets`); `CrossEngine.targets`, `freeTargets`, `variedTargets`, `setShare`, `houseServe`, `houseStrike`; `CrossState.houseTargets` (wire key `houseTargets`) |
+| Serves: the own-side bounce of a house serve, a feed serve and a tap serve on another court turns the ball at most 20° (spin up to 15°) instead of a fixed central point; no 3-second sets (1.65–2.2 s) | aefb7b4 `CrossShots` | `CrossShots.serveBounce`, `turn`, `serveSpin`, `maxServeTurn`, `setTime(_:quick:)`, `raisedPass(..., quick:)` |
+| House players choose forehand or backhand by the stance, and can aim a fault toward the chosen target | aefb7b4, 0b03418 `CrossHouse`, `CrossStance` | `CrossHouse.shot(..., chosen:, aimFault:)`, `fault`, `CrossStance.houseBackhand`, `CrossForecast.local` |
+| The local stance and swing (Beginner, Starter, Standard): the body sits 0.27 left of the racket, a ball on the left is a backhand; the stroke is 0.16 / 0.23 / 0.44 / 0.68 s and starts 0.16 s before the planned contact; contact at the planned point while the ball is within reach of the body, until the level's late limit; only Beginner returns by itself; Starter and Standard arm a tap only inside the timing window around the planned contact; the default footwork reach is `CrossStance.anchorRight` on every court | 0b03418 `CrossStance`, `CrossTiming`, `CrossEngine` | new `MultiPong/CrossStance.swift`; `CrossEngine.localStroke`, `localWindup`, `localWindupTicks`, `planLocal`, `localContactPoint`, `localWait`, `localBody()`, `canAimReturn`, `tap`, `localContact`, `windUp`, `aimOver` |
+| Team games at Starter/Standard: the double-tap wait never delays the return past the planned contact | 0b03418 | `CrossEngine.localContact` |
+| Classic 2-player table: a tap or aiming drag starts a return only when the ball is close for the level (no y ≥ 0.60 shortcut); `aimOver` frees the drag after the ball has gone | 0b03418, 2039041 `ModernGame` | `MPEngine.tapClose`, `canAimReturn`, `aimOver` |
+| One app-wide control level, Starter by default, picker order Beginner, Starter, Standard, Pro, and its one-paragraph explanation | 0b03418 `ControlChoice` | `MPControlChoice.normalize`, `order`, `defaultValue`, `stored`, `position`, `at`, `explanation` |
+| Practice, daily challenge and tutorial at the app-wide level: the lesson texts and tips per level, the learner is the player's character, the default character is Flare | 0b03418, 920d2a7 `CrossPractice`, `CrossPracticeGuide`, `CrossTutorial`, `ProfileAvatar` | `CrossPractice(step:avatar:open:control:)`, `restore(_:control:)`; `CrossPracticeGuide.instruction(_:_:_:)`, `serveTip`, `tip`; `CrossTutorial(players:control:names:hebrew:character:)`; new `MultiPong/MPProfileAvatar.swift` |
+| No house lookalikes: a local game never pits the player against their own character; friendly tables swap a saved lookalike in place | 0b03418, 920d2a7 `CrossActivity.opponents`, `PongRules` | `CrossHouse.opponents(saved:me:count:)`; `MPRules.pictured`, `picturedCharacters`, `friendlyHouseRoster` |
+| The online team room ends on every phone: the last ball finishes its flight, a result card after 1.65 s, Back leaves at once, Play again opens a new room (host) | 21237ac `TeamRoomEnd`, `CrossTeamRoom` | new `MultiPong/TeamRoomEnd.swift` (`CrossTeamRoomEnd`); `CrossTeamRoom.result`, `leaveFinished()`, the finished tick; the room's engine uses the app-wide level |
+| Team names joined in the player's language ("Mia y Kyra", "Mia e Isa", Hebrew ו without maqaf before a Hebrew name, Arabic و joined) and isolated | ef36941, 7f47679 `CrossText.teamName`, 8e3778b `MatchText.inText` | `CrossText.teamName(_:hebrew:)`, `MPMatchText.inText(_:rtl:)` |
+| Friendly rooms: only the host closes the room for everybody (and is asked first when others are in it); a guest's Cancel only leaves; a guest whose room vanished is told the host closed it | 8e3778b `PongRules` | `MPRules.canFinishFriendly` (host only), `friendlyExit`, `confirmsFriendlyClose`, `closedByHost`, `MPFriendlyExit` |
+| Reception assistance is complete 0.40 s before the ball arrives (starts 1.25 s before) | e7fb968 `ReceptionAssist.strengthFor` | `CrossReception.strengthFor`, `start`, `full` |
+
+#### What the screens and courts must call (v36 screens round)
+
+- Court (`CrossScene`): `scoreFeedback.record(outcome, now:, teams: engine.teams != nil)` and the notes from
+  `CrossScoreFeedback.notes(outcome, classic: engine.scoring == .classic)`; team titles and scores with `CrossText.teamName`;
+  the swing/drawing state from `engine.localContactPoint`, `engine.localWait`, `engine.localBody()`; a drag moves the player
+  again when `engine.aimOver` (classic court: `MPEngine.aimOver`).
+- `MPController`: `CrossTutorial(..., character: MPProfileAvatar.character(identity?.characterId))`; local opponents with
+  `CrossHouse.opponents(saved: preferences.crossOpponents, me: MPProfileAvatar.character(...), count: players - 1)`; the
+  finished fixture line `CrossText.finishedStatus(match, names:, last:, hebrew:, duelNext: goal == .win && players > 2 &&
+  elimination) ?? "Saving result…"`; `CrossText.matchStatus(..., finalDuel: isDuel && !spectatedDuel)`; Android
+  `PrivateMatchActivity` pauses 2.5 s before a final duel.
+- `MPPreferences.control`: `MPControlChoice.stored(saved)` (Starter when nothing is stored); every level picker uses
+  `MPControlChoice.order`, `position`, `at` and `explanation`.
+- Journey and team screens: `CrossPractice(step:avatar:open:control:)` / `CrossPractice.restore(w, control:)` with the
+  app-wide level, `CrossPracticeGuide.instruction(stage, he, control)` and `serveTip`, `CrossText.teamPlayTip`,
+  `teamServeTip`, `CrossText.teamOutcome(e, local:, names:, he)` with the court's names.
+- Friendly rooms: `MPRules.friendlyExit`, `confirmsFriendlyClose` ("Close this game for everyone?"), `closedByHost`
+  ("The host closed the game."), `picturedCharacters` for the house pickers, `friendlyHouseRoster` for restored rosters.
+  Needed before release: `canFinishFriendly` is host-only now, so `repo.leave` refuses a friendly guest
+  (`MPRepository.swift` local and Firebase `leave`, as Android's `closeFriendly` does). Android `PlayActivity.leaveFriendly`
+  handles `.leave` without the repository: stop observing, forget the room (`book.closed`), home, refresh the rooms.
+  `MPController.leave(delete:)` (called by `ModernPongRooms` Cancel/Finish) must do the same for a guest, or a guest's Cancel
+  shows a permission error and stays in the room. (Done in the screens step: `MPController.leaveFriendly`, `leaveAsGuest`.)
+- Online team room: `CrossTeamRoom.result` with `CrossTeamRoomEnd.resultDue`, `rows`, `leavesAtOnce` → `leaveFinished()`,
+  `rematchOpensRoom(host:)`.
+
+#### Known differences
+
+- `CrossText.teamOutcome` takes `names: [String]? = nil` and falls back to the engine's seat names, so the screens' current
+  calls keep compiling until they pass the court's names (Android always passes them).
+- Android `houseServe` / `houseStrike` index an empty candidate list (a crash that cannot happen with 3 or 4 seats); iOS
+  guards it.
+- `CrossTeamRoomEnd.read` treats a JSON true/false as no number (Android `Boolean as? Number` is null) and saturates huge
+  values; the database rules only allow 0 to 7.
+
+#### Not ported, and why
+
+- Screens, courts, camera and texts catalog (`FootworkDrag`, `EliminationStages`, `ScoreCardNames`, `CrossFraming`,
+  `CrossCamera`, the landscape corners, the activities): v36 screens round.
+- Android-only plumbing: `QaScenes`, `QaAutoplay`, `QaPerf`, `FrameQueueGuard`, the debug size log, ads.
+
+#### Tests and audit
+
+- New test files, one per Android test (same names, cases and numbers): `ControlsV36Tests` (13), `TeamControlsV36Tests` (4),
+  `HouseTargetsTests` (5), `ServeTurnAndSetPaceTests` (5), `HouseLookalikeTests` (2), `TeamRoomEndTests` (6),
+  `FriendlyExitV36Tests` (4 of 5: `aScoreCardNameShrinksBeforeItIsCut` tests the court's `ScoreCardNames`, a screens item),
+  `RallyMessagesTests` (10), `DuelHintsTests` (3), `TeamNameTests` (6), `TeamScoringAttributionTests` (1). Android
+  `ModernEngine(..., Random(21))` games run as `MPEngine(level:target:seed:)` games (MPRandom), checked by the same rules.
+- The Android diffs of CrossRefereeTest, CrossMatchTest, GroupMatchModelTest, GroupMatchAdversarialTest, CrossShotsTest,
+  CrossAdversarialTest, FriendlyFlowTest, CrossControlTest, CrossSetGestureRegressionTest and CrossNetworkTeamsTest (in
+  `CrossTeamTests`), CrossSingleTapTest and TeamLearningRegressionTest (in `MultiStageThreeTests`) and CrossPracticeTest are
+  applied to their iOS files; ReceptionAssistTest's new case is `CrossTeamTests.testAssistanceIsCompleteBeforeTheBallArrives`.
+  iOS-only checks pinned to the old behaviour now expect v36 (the strokes in `CrossControlTests`, the footwork defaults in
+  `MultiStageThreeTests`, the Spanish Starter card in `MultiStageFiveTests`).
+- Until the v36 catalog of the screens round is merged, five tests expect Android 0a88c47 translations this branch's catalog
+  does not have yet: `RallyMessagesTests.testEliminationMessagesSpeakToTheLocalPlayerAndNameThePointWon` (Dutch),
+  `testTeamMessagesNameWhoMissedOrErredAndWhichTeamScored` (Spanish), `testEveryNewRallyTextIsTranslatedForEachLanguage`,
+  `DuelHintsTests.testOnlyTheTwoPlayerTableChangesAndEveryNewHintIsTranslated` and
+  `MultiStageFiveTests.testStageFiveTextsAreTranslatedWhereAndroidFallsBackToEnglish`. (Resolved: the screens step's catalog
+  was merged, and the catalog now follows 1600b08.)
+- `MultiStageOneTests` still expects `.beginner` as the stored level's default: it becomes `.medium` (Starter) when
+  `MPPreferences` reads `MPControlChoice.stored` (screens round). (Resolved in the screens step.)
+
+- `python -I Scripts/audit-multi-pong.py`: OK. The stage-1, 3 and 5 rules that v36 replaced (the local strokes, the
+  travelling-ball tap depth, the tap-begins-the-swing rules, the 0.50 learning footwork, the 3-second set, the classic y 0.60
+  tap, the practice instruction lines) are gone from those lists with a note; `check_v36_game` compares the new rules, numbers
+  and every English/Hebrew pair of CrossText, CrossPracticeGuide, CrossTutorial and ControlChoice with Android 0a88c47. Until
+  the screens round's catalog is merged, the language check accepts a text that Android 0a88c47's catalog translates
+  (`v36_catalog_text`), and the seven team-outcome rows of MPTextIOS that no screen shows any more are listed in
+  `V36_GAME_UNUSED_IOS_ROWS` (MPTextIOS should drop them; the screens step removed them, and the set is empty). A trial merge with `work/mp-screens-1206` (git merge-file of the
+  audit, plus its catalog and MPTextIOS) merges cleanly and prints OK.
+
+### Screens step (2026-12-06): Android 0a88c47 (cd336d3, 0b03418, 95fd3e6, 4c4a339, 84008a8, 21237ac, 57c52af, ef36941)
+
+Branch `work/mp-screens-1206` (from `port/multipong-v36`, 024a2e34; the game round `work/mp-game-1206` at a4644ada is merged
+in, so the screens call its real symbols). This round ports the screens of the v36 report (MULTIPLE_PING_PONG_VERSION_36_-0.36.pdf):
+centred letters in every control, the one app-wide control difficulty and its selector, the practice HUD, the friendly room's
+exit rules and elimination stages, the result and guide cards, the nickname row, the team page and online team room, the
+room-code field, names inside sentences, and every new text in all six languages. The camera and landscape merges (e7fb968's
+camera part, abd3421, 2039041, 1b25d58, 0a88c47's landscape redesign) belong to the courts and are not part of it. Every number
+and text was read from the Android source at `0a88c47` with `git show`; `Scripts/audit-multi-pong.py` compares them
+(`check_screens_v36`, same `V36_GAME_COMMIT`). Not built on a Mac yet, and not type-checked on Windows (no Swift toolchain here).
+
+| Behaviour | Android | iOS |
+| --- | --- | --- |
+| A control's letters sit on its middle, measured on the glyphs: the letters' body for Latin, Cyrillic, Greek and digits (a g or y tail never lifts the word), the Hebrew letters' body (a lone lamed or final letter does not count fully), the full ink for Arabic, Devanagari and symbols (+ − ‹ ›) | cd336d3, 95fd3e6 `PongTextInk` (`mode`, `middle`, `bodyMiddle`), `PongButton`, `ExpandButton`, `SettingSelector` | `MPTextInk`, `MPInkText`, `MPButtonLabel` (new `MultiPong/MPScreensV36.swift`); the menu, dialog and room buttons, the expanders, the selector box and the nickname arrows |
+| A one-line button label shrinks to 85 % (20 pt from each side) before it wraps; every raised dialog button is 56 pt high; word labels one size larger | 84008a8 `PongButton.fitsOneLine`, `PongSpacing.DIALOG_BUTTON_DP`, 6fcb446 | `MPButtonFit`, `MPButtonLabel`; `MPSpacing.dialogButton` (`ModernPongView.swift`) |
+| One app-wide control difficulty, Starter when nothing is stored: a titled selector (white box, lilac edge, chevron) with the chosen level's explanation, or all four with the chosen one bold (tutorial, daily challenge); Settings, the Minik tutorial's first card, the daily challenge brief and the team page show and write the same value | 0b03418 `ControlSelector`, `ControlSetting`, `ControlChoice.stored`; cd336d3 `SettingSelector` | new `MultiPong/MPXControlSelector.swift` (`MPXControlSelector`, `MPXDropdown`, `MPXChevron`); `MPPreferences.control` (`MPControlChoice.stored`); `ModernPongView` settings; `MPController` tutorial (`GuideDialog.extra`); `MPXJourney` brief; `MPXTeams` team page |
+| The practice HUD: the title 1.15× larger, the explanation below it, then "Controls: Starter · 0 / 6 · ♥ 3" (broken before the progress when it does not fit, never a line starting with "·"), every line centred, a 5 pt gap above the last line; a team match keeps three lines | cd336d3 `PongHudLines`, final QA item 3 `progressLine` | `MPHudLines` (`titleScale`, `practiceGap`, `progressLine`); `CrossJourneyModel.hudTitle`, `hudTip`, `hudControls`, `hudScore` |
+| Help, the brief and the HUD name the level being played; a saved practice resumes at the level chosen now; team matches and the team serve hint use the app-wide level (Pro swipes) | 0b03418 `controlsLine`, `playing`, `instruction`; 57c52af | `CrossJourneyModel.level`, `playing`, `controls`, `instruction`, `resumePractice`; `CrossText.teamServeTip` in `MPXJourney` and `MPXTeams` |
+| Flare is the default character (profile, pictures, the classic court, the tournament table card); a local game and a friendly table never show a house lookalike of someone already there | cd336d3 `ProfileAvatar`, 0b03418 `CrossActivity.opponents`, `friendlyHouseRoster`, `picturedCharacters`, `BotPicker.excluded` | `MPController.myCharacter`, `newCrossEngine` (`CrossHouse.opponents`), `restoreFriendlyRoster`, `install`; `ModernPongRooms` settings, seat view, house picker |
+| Friendly rooms: the host's Cancel / Finish closes the room for everybody, asked first ("Close this game for everyone?", Close the game / Stay) when another person is in it; a guest's only leaves, without a repository write; the others are told "The host closed the game." (not when the room expired) | 84008a8 (8e3778b) `PlayActivity.leaveFriendly`, `confirmCloseFriendly`, `roomGone` | `MPController.leaveFriendly(confirmed:)`, `leaveAsGuest`, `leave(delete:)`, `hostClosed`; `ModernPongView` close card and alert |
+| Elimination stages in the friendly room: below the first row (pictures and names), the three who went on, then the finalists, each with scores, live from the table's and the duel's checkpoints | cd336d3 `EliminationStages`, `paintStages`, `watchStages` | `MPEliminationStages`, `MPStageRow`; `MPController.stageLive`, `stageWatch`; `ModernPongRooms` stage rows |
+| The final duel opens 2.5 s after the table's last message; a finished fixture says who went out and that the final duel is next, never "Saving result…" over it; "Watching the final duel." for a spectator | aefb7b4 (5685cc7, eb55866) `PrivateMatchActivity.DUEL_PAUSE_MS`, `finishedStatus`, `matchStatus(finalDuel)` (wired here for the game round) | `MPController.duelPause`, `tableFinishedAt`, `receive`, `crossFrame` |
+| The result card's heading: blue gradient letters over a white outline, 22 / 26 pt | cd336d3 `MatchResultDialog` | `MPXResultCard` heading (`headingBase`, `headingTop`, `headingBottom`) |
+| The guide card: two columns in landscape, the tutorial's level chooser as its extra control | cd336d3, 0b03418, 84008a8 `GuideDialog` | `MPXGuideCard`, the tutorial's `extra` |
+| The nickname arrows (56 wide) beside the name, 8 pt from it; below it (76 wide, 32 apart) only when the widest nickname of the character does not fit | cd336d3 `NicknameRow`, `NicknameLayout.beside` | `MPNicknameLayout`; `ModernPongView.nicknameRow` |
+| Room information lines share the heading's start edge; Mia's portrait loses the stray patch of the atlas figure below her | cd336d3 `PongAlignedBlock`, `PortraitCleanup` | `MPAlignedBlock`, `MPPortraitCleanup`; `MPXPortrait` |
+| The team page's links: blue and underlined on a pale chip, readable over any part of the photo (at least 5.8:1) | 95fd3e6 `TEAM_LINK`, `TEAM_LINK_CHIP`, `PongContrast` | `MPContrast`; `MPXJourney.teamLinks` |
+| The room-code field: left to right in any language; the empty field's hint starts on the right in Hebrew and Arabic; the code's letters on the field's middle | 95fd3e6 `PongCodeField` | `MPCodeField`; `MPXTeams` code field |
+| The online team room ends on every phone: after the deciding point, the result card (title, both teams' scores, confetti for a win); Back leaves at once; Play again opens a new room | 21237ac `CrossOnlineTeamsActivity.showEnd`, `leaveFinished`, `playAgain` | `MPXTeams` (`CrossTeamRoomEnd.resultDue`, `leavesAtOnce`, `CrossTeamRoom.result`), `CrossTeamsEnd` |
+| Names inside sentences ("Bye: ", "Winner: ", "Ready: ", the status line) are isolated in the reader's direction; team names joined in the player's language | 84008a8 `MatchText.inText`, ef36941 `CrossText.teamName` | `MPMatchText.inText` and `CrossText.teamName` at every room, lobby, bracket and team call site |
+| The classic link's version mismatch: "This match needs the same app version on both phones." in the player's language | 4c4a339 (4792d6a) `PrivateMatchActivity.linkWarning` | `MPController.classicLinkIssue` (iOS `MPMatchLink` sends the mismatch as `MPError.configuration`) |
+| Every new text in all six languages; Android's catalog rows replace the iOS-only rows they superseded | 4c4a339 (4792d6a) `AppText` | `MPTextCatalog.swift` regenerated from 0a88c47; `MPTextIOS.swift` keeps 12 rows; `MPText.covers` |
+
+#### Texts and languages
+
+- `MPTextCatalog.swift` follows Android's five AppText files at 0a88c47 (commit 9eba62e8). Since the strip step it follows the
+  six AppText files at 1600b08.
+- `MPTextIOS.swift` (owner decision 2026-11-10) keeps only the 12 texts Android still shows in English in Spanish, Arabic, Hindi
+  and Dutch (OK, Tournament match, Ping Pong, Match result, Retry online connection, Loading, Expanded, Collapsed, Previous and
+  Next nickname, Fit all players, Playing now). The strip step removed "Fit all players" (11 rows). The Back question, the online team room and lobby, the knockout texts, the
+  connection warnings, the team set help and the cross settings now have Android rows. The stage-5 rows went with the texts
+  they translated: the old Starter return hint (Android 0b03418 reworded it) and the team rally lines (aefb7b4 replaced them).
+- `MPText.covers` is Android `AppText.covers` plus the iOS-only rows.
+
+#### Known differences
+
+- iOS shows the classic link's version mismatch in the error alert; Android shows its link warnings in the match status line.
+  Other classic-link errors keep the usual alert, as before this round.
+- SwiftUI measures the letters with CoreText glyph bounds (`MPTextInk.offset`), and the one-line button fit with
+  `ViewThatFits` / a scale factor; Android measures rendered pixels. The rules and their numbers are the same.
+- The 2.5 s duel pause and the team room's 1.65 s tail are counted with `MPController.uptime` and `Task.sleep`, fenced by the
+  room epoch; Android posts them on the window.
+
+#### Not ported, and why
+
+- The camera and landscape merges (e7fb968's camera, abd3421, 2039041, 1b25d58, 0a88c47's landscape redesign) and the court's
+  score-card names (`ScoreCardNames`, the fifth FriendlyExitV36Test case): the courts and camera are not part of this round.
+  The court and strip steps port them.
+- `PongOrientationHint`'s text: iOS already shows it through `MPText.issue` (six languages since 7254ab2).
+- The For grown-ups gate's centred Cancel / Continue (`PongAdultGate`): iOS uses the shared `Sources/ParentalGateView`, which
+  other apps share.
+- `MenuMoreFrame`'s "More below" arrow (the shared FamilyMoreFrame): the iOS menu is a SwiftUI scroll view.
+- `ModernAudio` sounds off the game thread and `LocalizedActivity`'s debug language: Android plumbing.
+- The QA hooks (QaPerf, QaScenes, QaAutoplay, QaTeamPlayer, qaClassic, qaDrive), ads and monetization, as in every round.
+- The four LanguageCoverageTest cases that read the sources: a simulator test cannot read the MultiPong sources, so they are
+  static checks in the audit (below).
+
+#### Left for other owners (done in the court step)
+
+- `CrossTeams.swift` (the online team player's identity) still falls back to Miniko where Android `TeamPlayerIdentity` uses
+  `ProfileAvatar.character`; `MPScene.swift` still pictures Miniko where Android `ModernCourt` uses `ProfileAvatar.DEFAULT`.
+
+#### Tests and audit
+
+- New `Tests/MultiPongTests/ScreensV36Tests.swift` ports ScreensV36Test (9 cases: text ink, Flare, nickname arrows, the aligned
+  block, Mia's portrait on the bundled art, the stray-patch rule, the elimination stages, stage scores from real checkpoints,
+  current checkpoints only). `FollowUpV36Tests.swift` ports FollowUpV36Test (5) and HebrewLetterBodyTest (1).
+  `LanguageCoverageTests.swift` ports `theCoverageCheckFollowsTheLookup` and `controlLevelNamesDifferInEveryLanguage`, and
+  checks the round's new screen texts in every language.
+- Updated for the round: MultiStageOneTests (Starter by default), MultiStageFourTests (Flare first in the team lineup; the Back
+  question's texts are Android rows), MultiStageFiveTests (the HUD order and Starter; the removed iOS-only rows; Android's Hindi
+  for "(✓ – through)") and MultiPongIOSFixesTests (Android's translations of "Stay", the Dutch invitation and the Arabic " و ").
+  FriendlyExitV36Tests, FriendlyFlowTests and GroupMatchAdversarialTests came with the game round.
+- `python -I Scripts/audit-multi-pong.py`: OK. `check_screens_v36` compares the round's numbers (PongHudLines, PongButton,
+  PongSpacing, NicknameRow, PortraitCleanup, PongTextInk, the team-link colours, the result heading's colours, the duel pause),
+  the iOS side of its flows, every new EN/HE text of its screens, and runs Android's LanguageCoverageTest on the Swift sources:
+  every English text paired with Hebrew has a translation, no `-> String { hebrew ? he : en }` helper, no Hebrew/English
+  literal choice, no NSLocalizedString or String(localized:), four different level names in every language.
+
+### Court step (2026-12-06): Android 91541e1 (e7fb968, 2039041, 0a88c47, f1ec8ee/86b9e6b, 91541e1)
+
+Branch `work/mp-court-1206` (from `port/multipong-v36`, d0fa3765). This round ports the courts of the v36 report
+(MULTIPLE_PING_PONG_VERSION_36_-0.36.pdf): the natural 3-player table, real nets, the wider 2-player table, the follow camera that
+never hides a player sending the ball toward the user, the visible ball assistance zoom, one drag that reaches the whole footwork
+range, the rotate button and the game screens' orientation, the in-game tips, landscape tables that are bigger than portrait, the
+far player standing behind the table, and the names drawn the same on tags, score cards and team names. The landscape HUD
+placement (Android 0a88c47's thin top strip and corner boxes) is NOT part of it: iOS landscape keeps a simple top band, and the
+places where that later step plugs in are listed below. The strip step (below) ports it. Every number and rule was read from the Android source at `91541e1`
+with `git show`; `Scripts/audit-multi-pong.py` compares them (`check_court_v36`, `COURT_V36_COMMIT`). Not built on a Mac yet,
+and not type-checked on Windows (no Swift toolchain here).
+
+| Behaviour | Android | iOS |
+| --- | --- | --- |
+| The camera is a reversible transform: a base view point p is painted at (p − focus) × zoom + the viewport's centre; the whole table is the identity | e7fb968 `CrossCamera`, `CrossFraming.Shot`, `Box` | new `MultiPong/CrossFraming.swift`: `CrossBox`, `CrossShot`, `CrossCamera` (`painted`, `base`, `window`); `CrossScene.render` moves the canvas (`setScale`, position from the shot and viewport) |
+| The follow camera (camera button): who is framed (receiver, the young hitter, the user when the ball comes, they swing or touch; in landscape the user always), never cutting a player at the edge between two others, the ball and a player sending toward the user always in the picture; eased with a spring (zoom in about 2 s, out and pan about 1 s), a 1.2 s hold before zooming in again, an edge speed limit of 2.5 viewports/s | e7fb968, 2039041 (no jump when the message changes), 0a88c47 `CrossFraming.seats`, `framedWhole`, `contain`, `follow`, `hold`, `glide`, `limit` | `CrossFraming.seats`, `framedWhole`, `target`, `contain`, `follow`, `hold`, `glide`, `limit`, `CrossCamera.update`; `CrossScene.updateCamera`, `ballBox`, `seatBox`, `contentBox` |
+| Ball assistance zoom (Settings): eases in over 0.4 s once the ball is on the receiver's side, at most 1.4x, out over 0.6 s after the user's hit; quick glide, no hysteresis | e7fb968, 2039041 `assistZoom`, `assistRamp`, `ASSIST_IN`, `ASSIST_OUT` | `CrossScene.updateCamera` (`assistZoom`, `assistRamp`, `assistSeat`), `CrossFramingPlan.quick` |
+| A finger down holds the picture still; one gesture keeps the transform of its first touch | 2039041 `beginGesture`, `endGesture`, `touch` | `CrossCamera.beginGesture`, `endGesture`, `touch`; `CrossScene.viewPoint`, `touchesBegan`, `touchesEnded`, `cancelTouch` |
+| A relayout of a scene already on screen (the status band changed the court's room) carries the picture and eases from there; a new orientation, player count or view starts afresh | 2039041 `Laid`, `SCENE_SETTLE_MS`, `CrossFraming.carry` | `CrossScene.layoutCourt` (`laid`, `sceneShownAt`, `CrossScene.sceneSettle`), `CrossFraming.carry`, `CrossCamera.carry` |
+| Projections: portrait 4 players tall (tilt 1.72), the Y table natural (tilt 1.0), landscape a low camera (0.30), the follow view courts of equal size (depth 14, tilt 0.98 / 0.74, two players in landscape 0.52; since 7a00c49, follow in landscape uses the landscape projection) | e7fb968, 0a88c47 `CrossProjection.of` | `CrossProjection.of`; `CrossScene.tilt`, `depth` (no longer a constant) |
+| The fit: the table arms and every player over their whole sideways range, every swing and walking pose, both hands; landscape frames the others at home (only their paddle at contact over the range) and the user from the head to 60 % of the height; two players: the table up to 1.3x (portrait) / 1.85x (landscape) wider as far as nothing gets smaller | e7fb968, 2039041, 0a88c47, 91541e1 `extent`, `HOME_FRAMING`, `NEAR_BODY_SHOWN`, `TWO_WIDENING_*` | `CrossScene.extent`, `layoutCourt`, `horizontalFov` (in `unpanned` and `world`) |
+| Scores: a row above the table in portrait; a column on the far side from the reading start in landscape (at most 124 pt or a fifth of the width), cards at most 66 pt (teams 78 pt) high, the score 21 pt | e7fb968, 0a88c47 `stage`, `board`, `drawScoreboard` | `CrossScene.layoutCourt` (`stage`, `board`), `renderScoreboard`, `renderTeamScoreboard` |
+| Real nets: see-through fabric with a knotted mesh at a fixed table spacing, a white tape, a cord, a shadow line and a post; at least 11 pt thick on screen | e7fb968 `drawNets`, `NET_CELL`, `NET_MIN_DP` | `CrossScene.buildNets` (`netCell`, `netMin`) |
+| The foreground plants cover the table's corners and legs but never a player or the ball | 2039041 (draw order) | `CrossScene.foliageCrop.zPosition = 1.8` (between the table and the bodies); `MPScene` foliage at 3.05 |
+| The edge arrow toward a ball outside the stage is drawn in screen coordinates, before the tags | e7fb968 `drawBallArrow` | `CrossScene.renderBallArrow` (a root node) |
+| The far player stands back so the table's far edge cuts the legs (36 %, Minik 20 %), not the waist, with the paddle at contact above the edge; the ball eases onto the drawn paddle | 0a88c47, 91541e1 `playerFoot`, `FAR_LEGS`, `FAR_CLEAR` | `CrossScene.playerFoot` |
+| Backhand: the same art mirrored; the others walk across over 0.22 s, the user's body stays | 0b03418, e7fb968 `backhandBlend`, `HAND_SWITCH` | `CrossScene.backhandBlend`, `renderPlayer` |
+| The returned ball leaves from the racket only when it was drawn there (within 8 pt), else from where it was last drawn: it never vanishes and reappears | 91541e1 `ballPresentationOffset`, `incomingOffset`, `CONTINUITY_DP` | `CrossScene.ballOffset`, `incomingOffset`, `lastIncoming` |
+| Name tags: the name a first-strong isolate inside a tag laid out in the reader's direction; a tag fades while the ball passes behind it; the follow camera hides the user's tag while their character is mostly out of the picture; the aim marker beside a tag above its player | e7fb968, 84008a8, f1ec8ee `drawTags` | `CrossScene.renderTags`, `withoutIsolates`, `textWidth`, `CrossTagNodes.setHidden` |
+| Score-card names: whole at 13 pt, smaller down to 10 pt, only then "…"; isolated like the tags | 91541e1 `ScoreCardNames`, `cardName` | `CrossScoreCardNames.size`, `CrossScene.cardName` |
+| Team names: each name a first-strong isolate, spaces inside a name do not break, the joining word stays with the next name | f1ec8ee, 86b9e6b `CrossText.teamName`, `keepWithNext` | `CrossText.teamName`, `keepWithNext`; the team scoreboard uses it |
+| One drag reaches the whole footwork range: 1:1 with the drawn player while the screen has room, at most 3x the finger near an edge (24 pt inset); a drag that aimed walks the player again once the ball has gone | 0a88c47 `FootworkDrag`, 2039041 `aimOver` | `MPFootworkDrag` (in `CrossFraming.swift`); `CrossScene.startDrag`, `standardTouch`; `MPScene.startDrag`, `moveOnly` |
+| The learners' drag: Beginner in every game from the drawn player; Starter and Standard on a learning court from anywhere on their own side; never Pro; the user's drawn racket follows the whole footwork range on every court | 0b03418, 2039041 `practiceDrag`, `ownSide` | `CrossScene.touchesBegan`, `renderPlayer` |
+| The classic court: landscape up to 1.3x bigger (far head and near shoes on screen), portrait 1.3x wider; the user's body stays on screen over the whole footwork range with the hand really used there (the table slides, then narrows); sizes follow the table's length; the assistance zoom pivots on the table's centre | e7fb968, 0a88c47 `ModernCourt.onSizeChanged`, `handAt`, `unit`, `PORTRAIT_WIDENING`, `LANDSCAPE_GROWTH`, `HAND_SIDE`, `HAND_BAND` | `MPScene.layoutCourt`, `handAt`, `bodyAround`, `unit`; `CrossReceptionCamera.update(pivotX:)` |
+| The camera button on every cross screen (local match, room table, daily challenge, online teams): "Follow camera" / "Whole table", remembered, with a 3.5 s notice of what it does | e7fb968 `CameraChoice` | `MPCameraChoice` (new `MultiPong/MPGameChoices.swift`); `ModernPongRooms`, `MPXJourney`, `MPXTeams`, `MPController.toggleActionCamera` |
+| The rotate button (phones): game screens follow the phone until it is tapped, then keep that orientation for every game (also with the rotation lock on); menus stay portrait; iPad follows the real window with no rotate button | e7fb968, 0a88c47 `OrientationChoice` | `MPOrientationChoice`, `MPXRotateTool`, `.mpGameOrientation()`; `MinikAppDelegate` (`#elseif MINIK_MULTI_PING_PONG`); `MPPreferences.gameOrientation` |
+| One in-game tip per app run (landscape, camera, ball assistance, sound), each at most twice, 1.2 s after the game runs, 7 s; never the camera tip on the classic screen; the landscape tip goes once the game turns | e7fb968, 0a88c47 `GameTips`, `PongOrientationHint.show` | `MPGameTips`, `MPXLandscapeTipProbe`, `MPXLandscapeTip.claimTip`, `tipIsLandscape`; `MPPreferences.gameTipShows`, `lastGameTip` |
+| The game notice: wraps to as many lines as needed, never takes touches | e7fb968 `GameNotice` | `MPXGameNotice`, `MPXGameNoticeView` |
+| Portrait status bands keep a fixed number of lines, so a changing message never moves the table | 2039041 `fixedPortraitStatusLines` | `ModernPongRooms.courtStatus` (`reservesSpace`), `MPXJourney` HUD, `MPXTeams` hint |
+| Status lines never start with "·" | 0a88c47 `MatchText.separated` | `MPMatchText.separated` (classic status) |
+| Both phones start a match together: no false error, "Loading…" stays | f1ec8ee (86b9e6b) `PongRules.startSuperseded` | `MPRules.startSuperseded`; `MPController.transition` |
+| A guest's Play again opens an empty code field | f1ec8ee (86b9e6b) | `MPXTeams.playAgain` |
+| The tutorial's gear stays on the line of its word | 91541e1 | `CrossTutorial` and the catalog row (`Settings\u{00A0}⚙`) |
+
+#### Landscape on iOS after the court step (replaced by the strip step)
+
+- `MPXMatchLayout` (MPXUI.swift): portrait is the tool grid, the status and the court, as before. Landscape is one simple top band
+  (`landscapeBand`): the tools in a row at the reading start (48 pt each) and the status beside them (at most 3 lines, a little
+  smaller when needed), with the court below at full width. Android 0a88c47's side dock is gone on both platforms.
+- The cross court lays out its own scores in landscape: a column on the far side from the reading start (`CrossScene.board`).
+  It uses the low landscape projection, frames the others at home and keeps the user from the head to 60 % of the height.
+- The classic court is up to 1.3x bigger in landscape (`MPScene.layoutCourt`).
+- The game notice (tips, camera notices) shows in portrait only. Android shows a landscape notice only in its tip slot below the
+  scores, and the iOS top band has no such slot yet, so `MPXGameNotice.show` returns false in landscape (as Android does without a
+  slot); a tip that was not shown is not counted.
+
+#### Where the landscape strip step plugged in (done)
+
+The strip step replaced `MPXMatchLayout.landscapeBand` with `MPXStrip`. It gives the strip's box to `CrossScene` and `MPScene`
+(`strip(keepOut:scores:)`), so `cornerFit`, the follow camera's `guarded` / `keepOut` and `MPScene.stripPlan` keep clear of it.
+It also gives the game notice its slot in the strip (`MPXGameNotice.slot`).
+
+#### Known differences
+
+- The rotate choice is honoured on iPhone (`userInterfaceIdiom == .phone`). Android honours it below a smallest width of 600 dp.
+  On iPad every screen follows the real window, with no rotate button and no landscape tip (Android's tablet rule).
+- iOS applies the orientation with `setNeedsUpdateOfSupportedInterfaceOrientations` and `requestGeometryUpdate`. Android uses
+  `requestedOrientation`. Menus are portrait on iPhone because no game screen is counted in (`.mpGameOrientation()`).
+- The daily challenge's tip probe runs only while the challenge is not paused. Android checks that the court is shown.
+- `MPController` reads the remembered camera choice again when it creates a court, because the journey and team pages keep their
+  own copy of it. Android reads the preference when each screen is created.
+- The superseded-start check reads a fresh copy of the session with `repo.get`, as Android does. It skips that read for
+  `MPError.missing`.
+- Text widths come from `NSString.size(withAttributes:)` in the court's font. Android uses `Paint.measureText`. The rules and the
+  sizes are the same.
+
+#### Android bugs fixed on iOS
+
+- None found in this round's court code. The port follows Android 91541e1 rule by rule.
+
+#### Not ported, and why
+
+- The landscape HUD placement (0a88c47 MatchSceneLayout strip and corners, ReservedArea, cornerFit, keepOut, GameNotice's dock
+  slot): a later step (see above).
+- 1b25d58 performance plumbing: RenderNode layers, the cached table/net/plant bitmaps, FrameQueueGuard, the ModernAudio thread,
+  the read-ahead of walk poses. SpriteKit keeps its own node tree and textures.
+- Debug only: QaPerf, QaScenes, QaAutoplay, `cameraQa`, `qaContinuity`, `qaContact`, `qaReach`, `qaHud`, the `CameraQA` and
+  orientation logs, `perf` laps.
+- `OrientationChoice.screenSmallestDp`: iOS uses the device idiom (above).
+
+#### Left for the lead (all done in the strip step)
+
+- `MPTextIOS` "Fit all players" is no longer shown (the camera buttons say Android's "Whole table" / "Follow camera"). The row
+  stays because `LanguageCoverageTests` and `MultiPongIOSFixesTests` pin it. The audit lists it in `COURT_V36_UNUSED_IOS_ROWS`.
+  Remove the row, those two test lines, `TEMPLATE_LEAKS`' entry and set `IOS_FIX_ROWS` to 11 when convenient. (Done.)
+- `MPTextCatalog.swift`'s gear row (`Settings\u{00A0}⚙`, all five columns) follows Android 91541e1 and is ahead of
+  `CATALOG_COMMIT` (0a88c47). Only `--android` mode compares the catalog with Android, so it reports the row until the
+  catalog is regenerated from 91541e1. (Done: the catalog follows 1600b08, and the generator keeps the `\u{00A0}` escape.)
+- The screens round's "Left for other owners" is done: `CrossTeams` uses `MPProfileAvatar.character` and `MPScene` pictures
+  `MPProfileAvatar.defaultCharacter`.
+
+#### Tests and audit
+
+- New tests:
+  - `Tests/MultiPongTests/CrossFramingTests.swift`: CrossFramingTest, 20 cases.
+  - `FootworkDragTests.swift`: FootworkDragTest, 5 cases.
+  - `GameTipsTests.swift`: GameTipsTest, 5 cases.
+  - `LobbyStartRaceTests.swift`: LobbyStartRaceTest, 1 case.
+- Updated tests:
+  - `TeamNameTests` (TeamNameTest's new isolate, mixed-nickname and line-break cases).
+  - `MatchTextTests` (separators at line ends).
+  - `FriendlyExitV36Tests` (a score-card name shrinks before it is cut).
+  - `LanguageTests` (the gear's no-break space).
+  - `MultiStageTwoTests`: the three a9140c3 close-camera cases now test the v36 camera (the whole table is stationary, the
+    follow camera eases and a gesture keeps its transform, the camera holds under a finger and resets).
+- ReceptionAssistTest was already ported (`ModernPongTeamsTests`).
+- `python -I -B Scripts/audit-multi-pong.py`: OK.
+  - `check_court_v36` compares with Android 91541e1:
+    - 36 constants of CrossFraming, CrossCamera, FootworkDrag, CrossCourt, ModernCourt and GameView (35 since the strip step:
+      7a00c49 removed `TWO_LANDSCAPE_FOLLOW_TILT`);
+    - the rules above (drag, footwork, framing edge speed, score-card names, team names, separators, the start race, the
+      rotate and tip rules, the classic court's growth, widening and hand);
+    - every EN/HE text of GameView;
+    - every test of the round's Android test files as an iOS test.
+  - The stage 2 to 5 pins that v36 replaced (the a9140c3 camera and fit, the old drag mappings, the old status text) say so where
+    they were. `ANDROID_COMMIT` and `STAGE1_COMMIT` stay at dd94c09. (The strip step moved `ANDROID_COMMIT` and
+    `COURT_V36_COMMIT` to 1600b08. `STAGE1_COMMIT` stays.)
+
+#### Least sure to compile
+
+- `CrossScene.extent`: the labelled tuple arrays `poses` and `hands`, filled from unlabelled tuples.
+- `CrossScene.buildNets`: `CGPath.copy(strokingWithWidth:lineCap:lineJoin:miterLimit:)` followed by `.intersection(_:)`
+  (iOS 16+).
+- `MPOrientationChoice.apply`: `UIWindowScene.requestGeometryUpdate(.iOS(interfaceOrientations:))` with an error handler, and
+  `effectiveGeometry.interfaceOrientation`.
+- `MinikAppDelegate`: the `@MainActor` `application(_:supportedInterfaceOrientationsFor:)` in the `#elseif MINIK_MULTI_PING_PONG`
+  branch.
+- `ModernPongRooms.courtStatus`: `.lineLimit(_:reservesSpace:)` (iOS 16+).
+- `MPXUI`, `ModernPongRooms`, `ModernPongView` and `MPXJourney` read `@MainActor` statics (`MPOrientationChoice.honoured`) from
+  `View` members other than `body`. That needs the Xcode 16 SDK or newer, where every `View` member is on the main actor. HEAD
+  already depends on this (`MPXLandscapeTipProbe.observe`), and Codemagic builds with `xcode: latest`.
+- `MultiStageTwoTests`: an independent reviewer ran the two camera tests in Python. Without `quick:`, the zoom-in hold stops
+  them about 8 % short of their targets, so they now pass `quick: true`.
+
+### Strip step (2026-12-07): Android 5d4719b, df0d02f and 7a00c49 (final commit 1600b08)
+
+Branch `work/mp-strip-1206` (from `port/multipong-v36` at 3072e7c5, which already holds the game, screens and court steps). The
+last step of the round ports Android's last three merges: the thin landscape strip (5d4719b); online drawing and the result
+cards (df0d02f); and camera smoothness, table occlusion and the landscape guide (7a00c49). Android 1600b08 adds only
+`BUILD_STATUS.md` and `IMPLEMENTATION_HANDOFF.md`, so its code is the same as 7a00c49's. Every number and rule was read with
+`git show 1600b08:<path>`. `Scripts/audit-multi-pong.py` compares them in `check_strip_v36` (`STRIP_COMMIT`). Not built on a Mac
+yet, and not type-checked on Windows (no Swift toolchain here).
+
+| Behaviour | Android | iOS |
+| --- | --- | --- |
+| Landscape: one thin strip across the top, as tall as one tool (46 pt cells, 6 pt from the edges), over a court that fills the screen. From the reading side: the tools in one row, the status, the scores at the far end. Nothing else covers the court. Portrait is unchanged | 5d4719b `MatchSceneLayout.measureStrip`, `layoutStrip`, `STRIP_GAP`, `ReservedArea`; `LandscapeStrip.arrange` | `LandscapeStrip.arrange` (new `MultiPong/LandscapeStrip.swift`); `MPXStrip`, `MPXStripSpec`, `MPXStripStatus`, `MPXStripScore`, `MPXStripCourt` (new `MultiPong/MPXStrip.swift`); `MPXMatchLayout` (landscape); `MPXTool` is 46 pt in the strip (`mpxToolHeight`); `ModernPongView.classicMatchScreen` |
+| The status in the strip: one paragraph (its lines joined with " · "). It takes the largest size, from the screen's own size down to 8 pt, at which it fits whole, with its ink centred up and down. A hint (how to serve, return or set; the practice tips) shows only when it fits at 11 pt. Otherwise the strip shows its short form ("Your serve", "The ball is coming to you!") or leaves it out | 5d4719b `LandscapeStrip.oneParagraph`, `stripStatus`, `hint`, `STATUS_MIN_SP`; `MatchSceneLayout.fitsAt`, `fitInBox`, `STATUS_FLOOR_SP`; `CrossText`, `CrossPracticeGuide` | `LandscapeStrip.oneParagraph`, `stripStatus`, `hint`, `hints`, `statusMinimum`; `MPXStripText.fitsAt`, `fitInBox` (CoreText); `CrossText.serveHint`, `returnHint`, `teamPlayTip`, `teamServeTip`, `receivingSetTip`; `CrossPracticeGuide.serveTip`, `tip` |
+| Each game screen's status in the strip: the local match and room table (the header's stage and level · the status), the online room's table, the daily challenge HUD (16 pt, centred), the team match ("Team match" · the hint, 15 pt, centred) and the classic match (16 pt, centred) | 5d4719b `CrossActivity`, `PrivateMatchActivity`, `CrossJourneyActivity`; `CrossOnlineTeamsActivity` (its board) | `ModernPongRooms.crossMatchScreen`, `crossGame`; `MPXJourney` game; `MPXTeams` match; `ModernPongView.classicMatchScreen` |
+| A game notice in landscape takes the status's box for its few seconds: leading-aligned, 15 pt down to 11 pt, ink centred. A notice that does not fit whole is not shown, and its tip is not counted as seen | 5d4719b `GameView` `GameNotice` (`dockSlot`, `MIN_DOCK_SP`) | `MPXGameNotice.slot`, `inStrip`, `show` (returns false then); `MPXStrip` notice; `MPXStripText.noticeSize`, `noticeFloor`; `MPXGameNoticeView` shows portrait notices only, and hides a notice when the screen turns |
+| The cross court's scores in the strip: one row of cells at the far end, the first at the reading start. Each cell has the name (11 pt, down to 9 pt, then "…") above the score (19 pt), with 4 pt between them, the serve mark 🏓 beside the server's score, and the flash outline | 5d4719b `CrossCourt.stripScores`, `drawDockScores`, `STRIP_NAME_SP`, `STRIP_SCORE_SP`, `STRIP_CELL_GAP`; `LandscapeStrip.cellWidth` | `CrossScene.stripScores`, `renderStripScores`, `stripNameSize`, `stripName`, `inkHeight`; `CrossBoardNodes.serve` |
+| The cross court under the strip: the court is the whole screen, and the table and players are fitted below the strip (`cornerFit`, with the strip as the box to keep clear). With two players the user is shown from the head to 53 %. The follow camera's viewport is the part below the strip. No name tag goes under the strip: the far tag sits beside the head, and a side player's tag hides while that body reaches up into the strip. A score note that would rise into the strip floats beside its tag. A backhand is drawn only where it can meet a ball | 5d4719b, 7a00c49 `CrossCourt.keepOuts`, `cornerFit`, `extent(parts)`, `viewport`, `drawTags`, `NEAR_BODY_SHOWN_TWO`; `CrossStance.BACKHAND_LEFT` | `CrossScene.strip(keepOut:scores:)`, `layoutCourt`, `cornerFit`, `extentParts`, `viewport`, `renderTags`, `nearBodyShownTwo`; `CrossStance.backhandLeft`, `backhandMeetsBall` |
+| Serve: the waiting ball eases onto the server's drawn racket over the last moments of the swing, so the serve leaves from the racket. This is drawing only; the serve itself is unchanged | 5d4719b `incomingOffset` | `CrossScene.incomingOffset` |
+| A side player sending the ball at full reach stays on screen (the 7" tablet) | 7a00c49 `extent` (`reachTop`) | `CrossScene.extentParts` (`reachTop`) |
+| The classic court under the strip: centred and as big as the strip allows, with the far player's head and the user's body clear of the strip. The table's depth may shrink, with its own vertical scale, down to 0.25 before the players get smaller. The user is shown to 55 % | 5d4719b `ModernCourt.keepOut`, `cornerPlan`, `stripPlan`, `CORNER_MIN_DEPTH`, `FAR_HEAD`, `NEAR_SHOWN`, `STRIP_MIN_DEPTH`, `STRIP_NEAR_SHOWN`; `place(x, y, vertical, horizontalScale)` | `MPScene.strip(keepOut:scores:)`, `cornerPlan`, `stripPlan`, `bodyAround`, `verticalScale`, `keepOuts` |
+| The classic score line in the strip: "a : b", 24 pt bold, outlined, left to right | 5d4719b `PrivateMatchActivity` `matchScore` | `MPXStripScore`; `MPMatchText.score` |
+| Arabic and Hebrew: in a rally line, each "name ±1" is its own right-to-left isolate. The practice progress is one left-to-right isolate, never nested in another, so "0 / 6 · ♥ 2" reads in order | 5d4719b `CrossText.outcome`; `PongHudLines` | `CrossText.outcome` (`part`); `MPHudLines.together`, `broken`, `flat`; the `MPXJourney` HUD |
+| Another phone's hit, online. This is drawing only: no engine, wire or Firebase change, so old and new builds still play together. The ball is drawn leaving the hitter's drawn racket and eases into its true path by the first bounce. A network receiver is drawn swinging back and holding its contact pose while its hit is on the way. The ball comes to rest on that racket with a soft stop, for at most 0.45 s | df0d02f `RemoteHitEase`, `BallTrail`; `CrossCourt` (`CONTACT_LINE`, `MIN_EASE`, `CONTINUITY_DP`, `waitingPose`); `ModernCourt` (`FAR_LINE`, `MIN_EASE`, `RECON_BLEND`) | `RemoteHitEase`, `BallTrail` (new `MultiPong/RemoteHitEase.swift`); `CrossScene.updateNetworkBall`, `networkBallOffset`, `holdOffset`, `departureOffset`, `releaseHold`, `waitingPose`; `MPScene.updateNetworkBall`, `meet`, `holdOffset`, `departureOffset`, `networkBallOffset`, `waitingPhase` |
+| A network player's drawn walk is smoothed (0.08 s, at most 2.5 per second) | df0d02f `shownLateral`, `LATERAL_EASE`, `LATERAL_SPEED` | `CrossScene.shownLateral`, `lateralEase`, `lateralSpeed` |
+| Online elimination: a player who was knocked out sees "Final duel in progress" (Hebrew "קרב הגמר מתקיים עכשיו"), the two finalists' names, and "The result appears here when the duel ends.". When the duel ends, that player sees the same final card as every other phone: the duel's points for its two players and the duel's winner | df0d02f `ResultCard`, `PrivateMatchActivity` result; `AppTextOnline1206` | `MPResultCard` (new `MultiPong/MPResultCard.swift`); `ModernPongView.roomResultCard`; catalog rows `online1206` |
+| The result card is laid out again when the screen turns (after an ad) | df0d02f `MatchResultDialog` | Already so: `MPXResultCard` lays out from its `GeometryReader` |
+| Follow camera smoothness: a long frame moves the picture by at most one usual frame's worth. Every move starts and ends gently: at most one viewport side per second, from rest to full speed in 0.25 s, and slowing in time to stop where it will rest. The camera moves only on drawn frames. In landscape, follow at rest is the whole-table picture (the low landscape projection) | 7a00c49 `CrossFraming.cameraStep`, `typicalStep`, `smooth`, `shift`, `MAX_STEP`, `STEP_SLACK`, `MIN_TYPICAL`, `TYPICAL_RATE`, `MAX_SPEED`, `MAX_ACCEL`; `CrossProjection.of`; `CrossCamera.update`; `lastCameraFrame` | `CrossFraming.cameraStep`, `typicalStep`, `smooth`, `shift`; `CrossCamera.update` (`previous`, `lastStep`, `typical`, `settle`); `CrossProjection.of` (`twoLandscapeFollowTilt` is gone); SpriteKit calls `update` once per drawn frame |
+| Players behind the table are cut by the table's simple convex pieces (the arms and the rim), each piece only below the waist where it reaches the body | 7a00c49 `TableOcclusion` (`outset`, `below`, `above`, `bounds`, `reaches`), `armPieces`, `rimPieces` | `TableOcclusion` (new `MultiPong/TableOcclusion.swift`); `CrossScene` table pieces; `CrossActorNodes.innerCrop`, `innerMask`, `showUpper(_:_:)` |
+| The landscape guide card: the buttons are always whole, in their own column. The text gets the largest size from 18 down to 14 pt that fits its column, then scrolls, with a fade at the edge it continues past | 7a00c49 `GuideDialog`, `GuideFit` | `GuideFit` (new `MultiPong/GuideFit.swift`); `MPXGuideCard` (landscape), `MPXFadingScroll` (`MPXUI.swift`) |
+| "name +1" never breaks across lines, in any language | 7a00c49 `CrossText.points`, `glued` | `CrossText.points`, `glued` |
+| New texts in all six languages: "Your serve", "Final duel in progress", "The result appears here when the duel ends." | 5d4719b `AppText`; df0d02f `AppTextOnline1206` | `MPTextCatalog.swift` regenerated from 1600b08 (six AppText files, 1139 rows) |
+
+#### How the iOS landscape strip matches Android
+
+- **Same boxes, from sizes only.** `MPXStrip.plan` measures the strip from the screen size alone, as `measureStrip` does. The
+  texts shown never change the boxes.
+  - The strip is 6 pt from the edges and one tool tall (46 pt).
+  - The tools box holds the screen's tools in one row.
+  - The scores box comes from the court: `stripScores(height:maxWidth:)` on the cross court, which uses `LandscapeStrip.cellWidth`
+    per player or team. The classic score line is as wide as "88 : 88" plus 10 pt at each side.
+  - The status gets the rest.
+  - `LandscapeStrip.arrange` (Android's code, statement by statement) turns these widths into the strip, tools, status and
+    scores boxes, mirrored for right-to-left.
+  - The strip is laid out left to right in absolute points. Each box's content then gets the real reading direction.
+- **The court keeps clear of the strip.** `MPXStrip` gives the court its strip box and its scores box through
+  `MPXStripCourt.strip(keepOut:scores:)`.
+  - This happens when the strip appears and on every change of its plan: rotation, a tool shown or hidden, a player or team
+    added.
+  - In portrait the screens call `strip(keepOut: [], scores: nil)`, and the notice slot is cleared.
+  - This is Android's `ReservedArea`. `CrossScene` then fits below the strip (`cornerFit`) and frames the follow camera there.
+    `MPScene` uses `stripPlan`.
+- **The status fits by Android's rule, measured on the glyphs.**
+  - `MPXStripText.fitInBox` and `fitsAt` lay the text out with CoreText (`CTFramesetter`) at the box's width less 8 pt at each
+    side. A size fits when its lines times the font's line height are no taller than the box less 4 pt.
+  - The size goes down in 0.5 pt steps from the screen's own size to the floor (8 pt for the status, 11 pt for a notice).
+  - The ink of the lines shown (`CTLineGetBoundsWithOptions(.useGlyphPathBounds)`) is centred up and down with
+    `LandscapeStrip.inkPaddingTop`, the function Android uses too (UI rule 1).
+  - `LandscapeStrip.stripStatus` swaps a hint for its short form only when the whole status does not fit at 11 pt.
+- **The notice.** In landscape `MPXGameNotice.slot` is the status box. `show` measures the notice there (15 pt down to 11 pt) and
+  refuses one that does not fit whole, as `GameNotice` does without a slot. The strip then shows the notice in the status's place
+  and hides the status.
+- **The scores.** The cross court draws its own cells in the scores box (SpriteKit, the box flipped to scene coordinates), as
+  Android's court draws them on its canvas. The classic score line is a SwiftUI text, as Android's `matchScore` is a view.
+
+#### Known differences
+
+- The strip's texts are measured with CoreText and drawn by SwiftUI `Text`, with the same font and width. Android measures and
+  draws with one `StaticLayout` (`BREAK_STRATEGY_BALANCED` for the notice). In rare cases a line may break at another word. The
+  fit rule and its sizes are the same.
+- Table occlusion: Android leaves the table's pieces out of the canvas clip (`clipOutPath`). iOS draws the part of a body that
+  crosses the table through two nested `SKCropNode`s: the table piece, then the part below the waist.
+- The remote-hit ease runs on SpriteKit's frame clock (`CACurrentMediaTime` in `update`). Android runs it on the drawn frame's
+  time. Both step once per drawn frame.
+- When the final duel ends, the knocked-out player's card changes on the live session update. Android shows the card again on
+  its session listener. The texts and rows are the same.
+
+#### Android bugs fixed on iOS
+
+- Classic court, the remote player's racket after its hit. Android blends the drawn racket from where the ball left back to rest
+  with `ActorPresentation.recoveryBlend`. That function is 1 until the follow-through ends (0.44 s), so the racket stood at rest
+  during the hit and then jumped to where the ball left. iOS keeps the racket there until 0.44 s and blends from then:
+  `stroke.age >= 0.44 ? stroke.recoveryBlend : 0` in `MPScene.renderOpponent`.
+- Online team match in landscape. Android passes its board, a column with the "Team match" heading over the hint, to the strip.
+  `MatchSceneLayout` fits only a `TextView`, so the column is squeezed into the 46 pt strip and its hint can be cut. iOS gives the
+  strip one paragraph ("Team match · …", 15 pt down to what fits, centred), as the other screens do.
+
+#### Not ported, and why
+
+- `QaRemoteHit` and the `AdCoordinator` QA hook (df0d02f), the CameraQA, CameraQATap, CrossPerfSlow and strip debug logs, the
+  `qa_reach` file switch, and the debug status list (7a00c49): Android debug only.
+- Ads (`AdCoordinator`, `MonetizationActivity`), as in every round.
+- `PongPlayerAtlas`'s second try of a failed read (7a00c49): `MPXPoseAtlas` reads the bundled sheets once at load.
+- Android's performance plumbing around the occlusion (GPU-drawn clip paths): SpriteKit keeps its own node tree.
+
+#### Tests and audit
+
+- New tests, one file per Android test, with the same cases and numbers:
+  - `LandscapeStripTests` (9)
+  - `StripHintsTests` (1)
+  - `CrossStanceFramingTests` (2)
+  - `RemoteHitEaseTests` (9)
+  - `ResultCardTests` (5)
+  - `GuideFitTests` (1)
+  - `CameraSmoothTests` (7)
+  - `PointLineTests` (2)
+  - `TableOcclusionTests` (5)
+- Updated tests:
+  - `CrossFramingTests` (21: landscape follow at rest is the whole table).
+  - `RallyMessagesTests` (the isolated point parts and the unbroken "name +1").
+  - `TeamScoringAttributionTests`.
+  - `LanguageCoverageTests` and `MultiPongIOSFixesTests`: the "Fit all players" row is gone; "Playing now" is the template leak
+    they check.
+- `MPTextIOS.swift` keeps 11 rows: "Fit all players" is removed, since the camera buttons say Android's "Whole table" and
+  "Follow camera".
+- `python -I -B Scripts/audit-multi-pong.py`: OK.
+  - `ANDROID_COMMIT`, `CATALOG_COMMIT` and `COURT_V36_COMMIT` are 1600b08. `CATALOG_FILES` has the six AppText files
+    (`AppTextOnline1206` added).
+  - The catalog generator writes a no-break space as `\u{00A0}`, so the gear row keeps its escape.
+  - `check_strip_v36` compares 30 constants, 30 rules and the step's three EN/HE texts (on iOS and in the catalog) with
+    1600b08. It also checks every test of the step's Android test files as an iOS test, and that "Fit all players" is gone.
+  - `check_court_v36` reads 1600b08: `TWO_LANDSCAPE_FOLLOW_TILT` is gone, and the walk rule reads `shownLateral`.
+  - The stage pins that the strip step changed say so where they are: the table mask's `front`, the waiting pose of the classic
+    phase, the classic table height's `verticalScale`, and the journey line's `MPHudLines.together`.
+  - `IOS_FIX_ROWS` is 11. `TEMPLATE_LEAKS` is {"Playing now"}. `COURT_V36_UNUSED_IOS_ROWS` is empty.
+- With `--android C:\Projects\MinikCrossPong`: OK. See "SHA-256 of the Android files used at 1600b08" below.
+
+#### Least sure to compile
+
+An independent read-only review found one compile error, which is fixed: `renderPlayer` declared `rendered` twice in one scope.
+The first is now `placed`. The places still least sure:
+
+- `MPXStrip`:
+  - a generic view with computed statics only;
+  - the `@MainActor` protocol `MPXStripCourt`, adopted by the SpriteKit scenes `CrossScene` and `MPScene`;
+  - `(any MPXStripCourt)?` stored in `MPXStripSpec`.
+- `MPXStripText`'s CoreText calls (`CTFrameGetLines(_:) as? [CTLine]`, `CTLineGetBoundsWithOptions(_:.useGlyphPathBounds)`) and
+  its caches behind an `NSLock`.
+- `MPXFadingScroll`: `.onPreferenceChange` writes `@State` from a closure that the iOS 18 SDK marks `@Sendable`. In Swift 5 mode
+  this is a warning.
+- `CrossScene`'s network-ball block (`updateNetworkBall`, `approach`, `releaseHold`) and the `MPScene` remote-hit block (the
+  `holdMeet` tuple, `engine.flight.map`).
+- `ModernPongView.classicMatchScreen`: a `GeometryReader` with `if let` inside a `@ViewBuilder`.
+
+### SHA-256 of the Android files used at 1600b08
+
+`git show 1600b08:<path> | sha256sum`. First the listed files that changed since `dd94c09` (every other committed hash above
+is unchanged at `1600b08`), then the app and test files that the v36 round added. The QA hooks, device tests and
+`FrameQueueGuard` are not included.
+
+```text
+3709668ddf915192bb85fc458d83d8868605f5a208e48efd78c0df992dfff44d  BUILD_STATUS.md
+44eb9a1bac868166e29f41fe6c8145ed1e63fc24cf9f499fdb0b3d29d2b6642e  app/build.gradle.kts
+55f81366085be29a0b9758369b226f113b24608b05382cdf015b734dea7bca7a  app/src/main/java/com/appsbybros/minik/localization/AppText.kt
+ee90bfa1fc58bc9e61a40153e063d6f70c1dd36f74aaefb7b28324ea272eed2f  app/src/main/java/com/appsbybros/minik/localization/AppTextCameraV36.kt
+f30aaa39fabaa57d762d1ee9481a2c2f7283a0edd7ac6f0d5cdf9f43613705b6  app/src/main/java/com/appsbybros/minik/localization/AppTextFriendlyExit1206.kt
+bf4141dbe503475658313ed510a819d2b1295b21927b7bdbad2c4ee4df655c43  app/src/main/java/com/appsbybros/minik/localization/AppTextLanguages1206.kt
+ed7561eb7e6189ba50699385222708827ea7c96d0648f2e96ab630e440e554d2  app/src/main/java/com/appsbybros/minik/localization/AppTextOnline1206.kt
+32e498df270adf3d3d116f338884e0075400dce7ccfd13743e505eb0b6181fd2  app/src/main/java/com/appsbybros/minik/localization/AppTextRulesV36.kt
+514baf6e5118a768a25458ec8998426e66aca86c49ee0694a3fcd34c6ef0c6f0  app/src/main/java/com/appsbybros/minik/monetization/AdCoordinator.java
+d103688d03587cdc7a5a58aba0ac0541a64599255c98d9f2166522d9339a7420  app/src/main/java/com/appsbybros/minik/monetization/MonetizationActivity.java
+b455b87284583402ccce3d28f1f635ac7a6ff1658baaa72a64a61c853a23a00e  app/src/main/java/com/appsbybros/minik/pingpong/BotPicker.kt
+4b67b8c6c9b0c67bf578442cfb2b5dfc97985b766d499ccade00d4abc4cc287c  app/src/main/java/com/appsbybros/minik/pingpong/ControlSelectorUi.kt
+f7d83b894c67ebf2edcdeeab5767c232a950135e259b9bb2623ad6ba626ca8f5  app/src/main/java/com/appsbybros/minik/pingpong/FootworkDrag.kt
+7898bd45422aef6ea6c15777d7b444c8aa53ad7422cce2f83f35cee7f3760fe4  app/src/main/java/com/appsbybros/minik/pingpong/GameView.kt
+0e61e57eba0f216986aeda6a23dfdde6eab1d77e151839034a912d0dbad88d38  app/src/main/java/com/appsbybros/minik/pingpong/GuideDialog.kt
+8fccc1cf78dc6df5724593db066a1e3621bf8173f06291b6e8bac68dd18c82a7  app/src/main/java/com/appsbybros/minik/pingpong/LandscapeStrip.kt
+1cb6265a05f0bbdf1366d77387c371617bdcac6455fc5c1a5b9ee0d547618eeb  app/src/main/java/com/appsbybros/minik/pingpong/LocalizedActivity.kt
+de84f29ee814cb5feb3061361b65b8fdcfd6432250d9eb4b7bd457bb2206b2fd  app/src/main/java/com/appsbybros/minik/pingpong/MatchResultDialog.kt
+1fb0db17baa5334863e008dd759f4d9716b94acfd3a42282c3bd5b0e61c30df5  app/src/main/java/com/appsbybros/minik/pingpong/MatchSceneLayout.kt
+6c7f8e6a588a941999e8ef92832f622537a226d8ec1833db8d4d98a9e6ec49ca  app/src/main/java/com/appsbybros/minik/pingpong/ModernAudio.kt
+845615ecc2df9cbb449df9d42702dfdcc527d769992cf2ed8298662af38f4830  app/src/main/java/com/appsbybros/minik/pingpong/ModernCourt.kt
+00c7fcfc0a435c19e791e96d55e04607aedc6ffb36611b77acbe781916dfaddc  app/src/main/java/com/appsbybros/minik/pingpong/ModernGame.kt
+235796b1cac630781c3f9d11b4bcc8377637899b97e373130fad75ec629e5a65  app/src/main/java/com/appsbybros/minik/pingpong/PongAdultGate.kt
+dbd72a3422ce5c6497ac9d4f49629bd0d090501c17331b9165ab6e1c37c3f6f2  app/src/main/java/com/appsbybros/minik/pingpong/PongAlignedBlock.kt
+c4cf1c54fa254b39877f849b8a85bcd63fc5f09e4fa3aa37bece6c9bb424d69d  app/src/main/java/com/appsbybros/minik/pingpong/PongButton.kt
+8eaef00712ffa0d0471393d4dc8c24cdac223cbd3eb20ce932740288071aba89  app/src/main/java/com/appsbybros/minik/pingpong/PongCodeField.kt
+44e3eee9958c3549be998494646620cebe6c07b6a70a782f431a5b9bc4ea6da0  app/src/main/java/com/appsbybros/minik/pingpong/PongContrast.kt
+000b4b2dc1fb7b7bd1be60c43f6ca51abbce9ab1f7361022dd59ce30ce360e27  app/src/main/java/com/appsbybros/minik/pingpong/PongFace.kt
+ea81fd9d2d313f4c52441c4ec7949cdd072edac391a4c1803f0c3f5fc32ce618  app/src/main/java/com/appsbybros/minik/pingpong/PongHudLines.kt
+be2c95c7da0e53cae40fc2e4d29d09ed091e888a421257e749cf53c9d0df5d16  app/src/main/java/com/appsbybros/minik/pingpong/PongInkRow.kt
+b20f86cde84ed5a6ad94b38420611a8e96636a12438c072712bed0e82ec5dbdc  app/src/main/java/com/appsbybros/minik/pingpong/PongOrientationHint.kt
+418093260d33ca4be3cf3e090918b340edbdfd1eff0a9fd30ab534cffb24e286  app/src/main/java/com/appsbybros/minik/pingpong/PongPlayerAtlas.kt
+94b1ef33225febe1673d8c32315d6fba5c8a62d1ec7e09af4634736e7e0fd309  app/src/main/java/com/appsbybros/minik/pingpong/PongSpacing.kt
+62ec9dda57c8a4c9d3787e2285a5f4030bb7c2e52d87117e8b338d76da6e242e  app/src/main/java/com/appsbybros/minik/pingpong/PortraitCleanup.kt
+d6e967fb3e8dc2f76ee31b10ccd7426d0fd95f2a21e5aeada55d97a70074fdeb  app/src/main/java/com/appsbybros/minik/pingpong/ProfileAvatar.kt
+838d74d0c2e74ec7dbf82d7c275c13e5cf64d1843f503a99b2bf130c94e000b2  app/src/main/java/com/appsbybros/minik/pingpong/ReceptionAssist.kt
+b8ae30aa0d3921c622c2fac9947d0e9ccb4bab1410ca5c48f9736e182c681928  app/src/main/java/com/appsbybros/minik/pingpong/ReceptionCamera.kt
+27701a35bd6f02310586bca2e01e27953b4e84a64111e72d4327e0edd3811193  app/src/main/java/com/appsbybros/minik/pingpong/RemoteHitEase.kt
+e951bc872ca16ee8684b9684b68a48e664fa5a0b057dea85bfce9154249a3652  app/src/main/java/com/appsbybros/minik/pingpong/SettingSelector.kt
+f33e4ddcbfa43cbc51106701f16c313b4022e9f17d322d31a997950507cdf439  app/src/main/java/com/appsbybros/minik/pingpong/TeamLobbyCards.kt
+c5ff63513cdf665d23bdb448bea0844ddcfd8a1806168e9b201ebbe4d0bf6765  app/src/main/java/com/appsbybros/minik/pingpong/TeamPlayerIdentity.kt
+7eb519f60df8519fb1dbccf39e071f1395c87d2b7c51f94cd721f20017f2fe14  app/src/main/java/com/appsbybros/minik/pingpong/TeamVictoryView.kt
+21218166ac47853f37a341284762be942bc13c6bee01553fcbef832d54298b79  app/src/main/java/com/appsbybros/minik/pingpong/TournamentTableCard.kt
+978327729b30b75ef5b355486972e536b62abee55508f6e78b8cade354557183  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossActivity.kt
+7950a2ecc764e4064f52076c4feb06f5b0721ed0d1ffb0616e1c7990d7d54c2c  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossCamera.kt
+1f303cc0d55f0a3cb3c79dd422fd555d2ecc0046251200db75e9ab976492674b  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossCourt.kt
+aba3597d582256270986e5db61c20a269ce4d83f6e5d8b6d3a786a438abce816  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossEngine.kt
+469b61153c3d1ba5789a49f200c9e673fdba71ecef72f57247b86013dd2abe93  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossFraming.kt
+5d41fdde8a61f266ecb6ef314343d8dc5261da239a2579419023458988a1d4f3  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossHouse.kt
+394b36fd048d0fe7e358d184059b2f64a042e248eb94bfdee4fa371b21c3fe5f  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossJourneyActivity.kt
+3f1f8808cdab55367e1f1973d455fdc41432d9bafce04d2bde83c92b60566ee9  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossOnlineTeamsActivity.kt
+f575ae5eaf976a1731bc7fe45d9afa9ee201fc4fef1983b8f6b8d99f8580d7a6  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossPractice.kt
+8226660c85ca29d9e869f0dacd392e611db3c6c98de3b17a8dba07f2ff99cd1f  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossPracticeGuide.kt
+851a72d7483dc2728e6332c72bdf51f8276bbec9d5e46c7e274940764d202d5d  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossReferee.kt
+f6b15e066a13397410f0578580db380b7a817469dd46ed5605a6b17842880b99  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossScoreFeedback.kt
+dd0e405b63be9ee3dfd0e666cc579f7294bbbc21d4cfd6a0a25cffc2f42139f9  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossShots.kt
+e3c06bb02cbd067a53672a8df0e834aa23d75f0511ac628e86353c416db4f800  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossStance.kt
+fbef7204a4b7d9b91739792bebf4e76a02e827dcfcf6728078f32910d7131821  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossState.kt
+61b88f75cc0757f399c60b666c7958d315a15c5f6f889a43e286a42920b33790  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossTeamRoom.kt
+265f9fa0496e5ebbf7362f2943b81270a657f109e139dcc4e05000100dd80b25  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossText.kt
+6f269c62fa5c27c0db0976ffba79a4d54aa14eb3f05cdc03b57f3912431d58e3  app/src/main/java/com/appsbybros/minik/pingpong/cross/CrossTutorial.kt
+4645eca771b457b4cdf214217a459fb35609a70d2986c74e3dc0d8398508a603  app/src/main/java/com/appsbybros/minik/pingpong/cross/HouseTargets.kt
+d669027412625fd76f081f837feae0db550b22fdedd2597ea958e365b3a593dd  app/src/main/java/com/appsbybros/minik/pingpong/cross/ScoreCardNames.kt
+88a68e1fc1f6bc1c5f804d29dbb299ca81d6795cb70ac07ddf08fa3692d9e480  app/src/main/java/com/appsbybros/minik/pingpong/cross/TableOcclusion.kt
+20cdcfad1760b78dd4d9575620e546066e8bea3f8d5583088b1066e7f40258f0  app/src/main/java/com/appsbybros/minik/pingpong/cross/TeamRoomEnd.kt
+5f29d03787e1e43e39be5f1a0c5936ad52938bc844e215cd381b4ec214548faf  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/ControlChoice.kt
+9f8288c9385f9a20e4a57c2877fce81fd05188d178960102476a4f9e016bffae  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/EliminationStages.kt
+b7c6122fa7623facc49715f109a0775161ed9a8d0cd0b1f905557a0bf26aa714  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/ExpandButton.kt
+05999d26e1ba036d1edb04debf6a2d25c0d754dd58fcf78bb60742c0f45edf06  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/GroupMatch.kt
+52e0bc53c4a0f3f6e42a763d3f9cc25e5be8254e8407497a39d8e84937c7f90b  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/Knockout.kt
+52608420ab7cef13dda8a19d3b2a0c7ddecc4cfe3837e634ebcdc6dc22e625af  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/MatchText.kt
+2bb5e31a9ca132603deed01fca00af23cde14cd505b38bdf2a8c3a6e476e80e6  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/MenuMoreFrame.kt
+8482d0aaca4a741f177c67677df45e857c715c5771dcac5d76a0240191ec4102  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/NicknameRow.kt
+a18b2a16a99c8564f3d70419f061667333c139c4da615b82ef7ecccc53b5f5e0  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/PlayActivity.kt
+3c4dbe77e8791d3d0bcc1eeb006d023e0c394b888fd32fd3e00b02a5efc36d80  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/PongModels.kt
+cd06ebc80d1bd5d5f59d121f6cb395102cfce7e5058474668d5dc79f1161e447  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/PrivateMatchActivity.kt
+161f7405f767a4941604330422aeec968f950b007b8103b328446f2814b9188b  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/ResultCard.kt
+ca2af1625cf481c7fa42c59b87c9daccb2150f6ee7866b6ee5357807dff62f64  app/src/main/java/com/appsbybros/minik/pingpong/multiplayer/RoomBook.kt
+3f0de2373f15e98b1cb47822e8b6393bb750484b82d7594cf625d5a347e39f67  app/src/test/java/com/appsbybros/minik/localization/LanguageCoverageTest.kt
+5b047a585529d13d07b5e65d40d5106c709f62fca2a1f2e458296a68bcbb7b34  app/src/test/java/com/appsbybros/minik/pingpong/FollowUpV36Test.kt
+021d36dd7f37aa8b3b948c8b0803554802b6d9cb8ebd36ddffdfb210280355d0  app/src/test/java/com/appsbybros/minik/pingpong/FootworkDragTest.kt
+abd20d1716db03703404dd10a07c24b358ba4b67cab214919b1e11bbbbd0100c  app/src/test/java/com/appsbybros/minik/pingpong/FriendlyFlowTest.kt
+54b962452eb43e3ed26cb610a10f02490e7b4879eb05fdf626dae20328d201fb  app/src/test/java/com/appsbybros/minik/pingpong/GameTipsTest.kt
+99e9c2031a75187ad934d7c7c77ec991eb7b9d499b5861a3c6e5771c9c85df2c  app/src/test/java/com/appsbybros/minik/pingpong/GuideFitTest.kt
+f82109a040a986ebf42597bcec640ec55c5c3c2406d73a2e0a30b84fd19bf822  app/src/test/java/com/appsbybros/minik/pingpong/LandscapeStripTest.kt
+228c795a9520865b36edd0d5d39339c4b6ef1c25077e4056087e5cbc0e34aabb  app/src/test/java/com/appsbybros/minik/pingpong/ReceptionAssistTest.kt
+3e9a8c2a0600c68cbf98927ddaf988e7cd3344906b7a1a6a1d12f74689036b54  app/src/test/java/com/appsbybros/minik/pingpong/RemoteHitEaseTest.kt
+ecca02b6c35622185947d6ced6e2f14650fdba3d38423b87feda164415a2f7b7  app/src/test/java/com/appsbybros/minik/pingpong/ScreensV36Test.kt
+b3359fd13cbe9194175c250da3efdae21db9410cc0c4017a2737ecff0864c06e  app/src/test/java/com/appsbybros/minik/pingpong/cross/CameraSmoothTest.kt
+7626f5514502559fe678d6ed815dc64cda493a1b3086ffcc0a18986a01fab7bf  app/src/test/java/com/appsbybros/minik/pingpong/cross/ControlsV36Test.kt
+60952991f3e6ce2b6f63036a3bbdcd4e6e0e8985ad78f8a1709b53d12f372661  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossAdversarialTest.kt
+58a1578282e684608d78e57a6369ac45a31ef4dfe4f5ed51788011a5132e4ada  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossControlTest.kt
+7d5da0bae2883368e2b9dbdfcf565b19576e6f692f50e6b08b2a637fff6ebea3  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossFramingTest.kt
+cd1e8f6e95b6934e0d7ac77ce82e6a900a85e8ce77badcb8cd3994c023a0dc78  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossMatchTest.kt
+ad1f432db0404c38ae24b0961aad3a88b7b2c5784c9c07c4249f3109e4d84598  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossNetworkTeamsTest.kt
+1abcb0c395ce7d6206bd6144009546d043496c956111c8d0f6aa832000c01d5a  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossPracticeTest.kt
+dc64814da5e10741ee89dac505f0a545cd22d0e44d1fd7c01fc0f63071fd6538  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossRefereeTest.kt
+6ffa9874fb0804d2f527db47af682e26eb9bd89d21c165a74c36e460d3d360e8  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossSetGestureRegressionTest.kt
+58a54628ba83e786b672e9ae7404cfacc7a806ba542f6d31db83d6436a80e9dc  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossShotsTest.kt
+134b14f3400a404fd260118a485227c6f6ed3d7c39dfae5d717243cb030d9d1f  app/src/test/java/com/appsbybros/minik/pingpong/cross/CrossStanceFramingTest.kt
+85f0608d238eb8628bb7f77f9336431263a550192cc3e3324861f313186c70a2  app/src/test/java/com/appsbybros/minik/pingpong/cross/DuelHintsTest.kt
+f01be49340dd1237fff43f1d7759540f36938eaefccc1039109fbe9c68020833  app/src/test/java/com/appsbybros/minik/pingpong/cross/HouseTargetsTest.kt
+bc9782dfeb72a57ae4b5292839aa763827f787ba6ec8628b8661843a2ed4eb35  app/src/test/java/com/appsbybros/minik/pingpong/cross/PointLineTest.kt
+f1312e7c695273ddc9b3bd07cdf605e09bd300de66950533a679b97cb3c8222c  app/src/test/java/com/appsbybros/minik/pingpong/cross/RallyMessagesTest.kt
+932769690ad5349d6b8483fba19e36128d2014a9b9168fe0fbb3d760003a50b2  app/src/test/java/com/appsbybros/minik/pingpong/cross/ServeTurnAndSetPaceTest.kt
+b2ee8fe2607e223477179e1ae9c215a03609635034f48f645867abb740a37cee  app/src/test/java/com/appsbybros/minik/pingpong/cross/StripHintsTest.kt
+c474ac6f78b014379762c8a35deaf70c735e221ee396a99093febe2643411492  app/src/test/java/com/appsbybros/minik/pingpong/cross/TableOcclusionTest.kt
+f6b890c396cd58c0f5955ae9751967c390a4581067daa78da44e092a437c37d2  app/src/test/java/com/appsbybros/minik/pingpong/cross/TeamControlsV36Test.kt
+8688292d18b0b4d6a64374428369b14e4f671cda1c9a67aafa8231b46fdbbe91  app/src/test/java/com/appsbybros/minik/pingpong/cross/TeamNameTest.kt
+78f86c6870de3666d8d0689c0d010de38df171a11a76ead8a9925abfc29c0dea  app/src/test/java/com/appsbybros/minik/pingpong/cross/TeamRoomEndTest.kt
+2624f75e74606afa73ec36aaa989554c414f7f1b232c0b3be72b7bdc5fa76866  app/src/test/java/com/appsbybros/minik/pingpong/cross/TeamScoringAttributionTest.kt
+97c3761e500c795957ff546119382eb7e4de711391e93b577ecf563c4e74221a  app/src/test/java/com/appsbybros/minik/pingpong/multiplayer/FriendlyExitV36Test.kt
+5221e6fddb9f8965aaa8235824c5391a73ab4df6b90575a3d4d4078da6852c65  app/src/test/java/com/appsbybros/minik/pingpong/multiplayer/GroupMatchAdversarialTest.kt
+380c511998869416324b4a66aa1629e8f08900b49490f67ccb17d3dd52e75175  app/src/test/java/com/appsbybros/minik/pingpong/multiplayer/GroupMatchModelTest.kt
+99c4ae3739beb2223e867ff29976e7feeeb07e88a0904225f107c843aa394756  app/src/test/java/com/appsbybros/minik/pingpong/multiplayer/HouseLookalikeTest.kt
+2370d0f3e76808fc95542dac8cef923ce0c644f77dc6cca05cacf34b19204c1d  app/src/test/java/com/appsbybros/minik/pingpong/multiplayer/LobbyStartRaceTest.kt
+ad4114f7bdc140a0a66401aba21e200a4b3876e2f84920156803b2f6b586beea  app/src/test/java/com/appsbybros/minik/pingpong/multiplayer/MatchTextTest.kt
+83eeda1b10414d484a2f8399caf93b7584bd304b5dfec08c46e0174f0fb7ae1d  app/src/test/java/com/appsbybros/minik/pingpong/multiplayer/ResultCardTest.kt
+7d5265560d30d66d99718be0e9b478d2741f36cdd3b1d6a068aa3828e660b641  docs/CROSS_DESIGN.md
+```
+
+### SHA-256 of the Android working-tree files used (2026-12-07, read as committed at 1600b08)
+
+The files the audit compares, read with `git show 1600b08:<path>`. Only `AppText.kt` changed since `dd94c09`. The
+`strings.xml`, `journey.xml` and `issue_review.xml` hashes above are unchanged at `1600b08`. The catalog's other five AppText
+files are in the list above.
+
+```text
+55f81366085be29a0b9758369b226f113b24608b05382cdf015b734dea7bca7a  app/src/main/java/com/appsbybros/minik/localization/AppText.kt
+```

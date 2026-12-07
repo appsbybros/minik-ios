@@ -70,7 +70,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOC = ROOT / 'docs' / 'multi-pong-ios-handoff.md'
 CATALOG = ROOT / 'MultiPong' / 'MPTextCatalog.swift'
 # Stage 5 (2026-11-10): every app-side change of 47ad0c9..dd94c09 is on iOS, so the audit follows dd94c09 in full.
-ANDROID_COMMIT = 'dd94c0946783360826e43014b20b1bd9c74549b3'
+# The v36 round (2026-12-07, the strip step): the hash list follows the round's final commit 1600b08 (docs: "SHA-256 of the Android
+# files used at 1600b08").
+ANDROID_COMMIT = '1600b087eed420b2f78f88e4a48a5ca23a3ba6a5'
 APP_TEXT = 'app/src/main/java/com/appsbybros/minik/localization/AppText.kt'
 STRINGS = 'app/src/main/res/values{}/strings.xml'
 JOURNEY = 'app/src/main/res/values{}/journey.xml'
@@ -352,26 +354,32 @@ def write_catalog(rows, source_hash, commit=ANDROID_COMMIT, source=APP_TEXT):
         '        ' + ', '.join(chunks),
         '    ].joined())',
     ]
+    # A no-break space is written as an escape, so the file never hides one (Android 1600b08: "Settings\u00A0⚙").
+    def literal(value):
+        return swift_literal(value).replace('\u00a0', BACKSLASH + 'u{00A0}')
     for chunk in chunks:
         lines.append(f'    private static let {chunk}: [(String, [String])] = [')
         body = [r for r in rows if r[0] == chunk]
         for index, (_, key, values) in enumerate(body):
             comma = ',' if index < len(body) - 1 else ''
-            lines.append('        (' + swift_literal(key) + ', [' + ', '.join(swift_literal(v) for v in values) + '])' + comma)
+            lines.append('        (' + literal(key) + ', [' + ', '.join(literal(v) for v in values) + '])' + comma)
         lines.append('    ]')
     lines.append('}')
     CATALOG.write_bytes(('\n'.join(lines) + '\n').encode('utf-8'))
 
 
-# ---- v36 screens round (2026-12-06): the catalog follows Android 0a88c47, whose rows live in five Kotlin files ------------
+# ---- v36 round (2026-12-06/07): the catalog follows Android 1600b08, whose rows live in six Kotlin files -------------------
 
-# The Android commit the catalog is generated from (the v36 round's last merge). ANDROID_COMMIT stays where it is for the
-# hash list; the last helper of the round moves it.
-CATALOG_COMMIT = '0a88c47df1e75fa5f66e1afc92d6ea7b4a34dc66'
-# AppText.kt and the files of the row groups it adds with `+` (Android 4c4a339, the v36 rules and camera rounds, 84008a8).
+# The Android commit the catalog is generated from: the v36 round's final commit (the landscape strip, online and camera merges
+# 5d4719b, df0d02f and 7a00c49; its code is the same as 7a00c49's). ANDROID_COMMIT moved there with it (the strip step, the last
+# of the round).
+CATALOG_COMMIT = '1600b087eed420b2f78f88e4a48a5ca23a3ba6a5'
+# AppText.kt and the files of the row groups it adds with `+` (Android 4c4a339, the v36 rules and camera rounds, 84008a8 and
+# df0d02f's online elimination texts).
 CATALOG_FILES = [APP_TEXT] + ['app/src/main/java/com/appsbybros/minik/localization/' + name + '.kt'
-                              for name in ('AppTextLanguages1206', 'AppTextRulesV36', 'AppTextCameraV36', 'AppTextFriendlyExit1206')]
-CATALOG_SOURCE = 'app/src/main/java/com/appsbybros/minik/localization/AppText*.kt (five files)'
+                              for name in ('AppTextLanguages1206', 'AppTextRulesV36', 'AppTextCameraV36', 'AppTextFriendlyExit1206',
+                                           'AppTextOnline1206')]
+CATALOG_SOURCE = 'app/src/main/java/com/appsbybros/minik/localization/AppText*.kt (six files)'
 
 
 def kotlin_without_comments(text):
@@ -398,8 +406,8 @@ def kotlin_without_comments(text):
 
 
 def android_catalog_v36(android):
-    """(rows, SHA-256 of the five files' bytes in CATALOG_FILES order) of the Android catalog at CATALOG_COMMIT: AppText.kt's
-    `rows` order, with the `internal fun` groups of the other four files read like AppText.kt's own private groups."""
+    """(rows, SHA-256 of the six files' bytes in CATALOG_FILES order) of the Android catalog at CATALOG_COMMIT: AppText.kt's
+    `rows` order, with the `internal fun` groups of the other five files read like AppText.kt's own private groups."""
     blobs = []
     for rel in CATALOG_FILES:
         result = subprocess.run(['git', '-C', str(android), 'show', f'{CATALOG_COMMIT}:{rel}'], capture_output=True)
@@ -568,8 +576,9 @@ def check_journey(android, texts, files=None, name='journeyTexts'):
 
 
 # ---- Stage 1 (2026-11-09): Starter and the final duel, checked against Android STAGE1_COMMIT -----------------------------
-# ANDROID_COMMIT stays at the last fully matched commit until every stage of the dd94c09 port is done; these checks read the
-# Android sources of the stage-1 behaviour at STAGE1_COMMIT with `git show`, so uncommitted Android work cannot change them.
+# These checks read the Android sources of the stage-1 behaviour at STAGE1_COMMIT with `git show`, so uncommitted Android work
+# cannot change them. STAGE1_COMMIT stays at dd94c09 after the v36 round (ANDROID_COMMIT moved to 1600b08 for the hash lists);
+# the pins that v36 replaced say so where they were.
 
 STAGE1_COMMIT = 'dd94c0946783360826e43014b20b1bd9c74549b3'
 KT = 'app/src/main/java/com/appsbybros/minik/pingpong/'
@@ -840,9 +849,10 @@ def check_stage2(android, sources):
         (atlas, 'if(Color.alpha(a.image.getPixel(f.source.left+x,f.source.top+y))>=160)', scene, 'alpha.at(sourceX + x, sourceY + y) >= 160'),
         # Occlusion (0285385, 4969038, d376d64, 80fc74e, b0cdeb3, fcfd6b2) and the contact-racket filter (1fc4bc2).
         (court, 'style=Paint.Style.STROKE;strokeWidth=5*density;strokeJoin=Paint.Join.ROUND', scene, 'copy(strokingWithWidth: 5, lineCap: .butt, lineJoin: .round, miterLimit: 4)'),
-        (court, 'val bodyMask=if(facing==PongPlayerAtlas.Facing.FRONT)tableBodyMaskShown else tableShown', scene, 'let bodyMask = facing == .front ? tableBodyMask : tablePath'),
+        # v36 strip step (2026-12-07, Android 7a00c49 TableOcclusion): `front` is `facing == .front`.
+        (court, 'val bodyMask=if(facing==PongPlayerAtlas.Facing.FRONT)tableBodyMaskShown else tableShown', scene, 'let bodyMask = front ? tableBodyMask : tablePath'),
         (court, 'if(facing==PongPlayerAtlas.Facing.FRONT && id in listOf("mia","minik","flare","kyra")){', scene,
-         'if facing == .front && ["mia", "minik", "flare", "kyra"].contains(id) {'),
+         'if front && ["mia", "minik", "flare", "kyra"].contains(id) {'),
         (court, 'val waist=maxOf(foot.y-actorHeight*.48f,rendered.racket.y+rendered.radius*1.45f)', scene,
          'let waist = max(Double(foot.y) - actorHeight * 0.48, Double(rendered.racket.y) + rendered.radius * 1.45)'),
         (court, 'contactRackets.containsKey(it)&&engine.stroke(it).let{s->s.active&&!s.contacted && s.point.distance(engine.ballPosition)<.20}}', scene,
@@ -858,8 +868,9 @@ def check_stage2(android, sources):
         (modern, 'val footOffset=max(1627f*scale,(NearPlayerProjection.imageY(.87)*scale).toFloat()-pose.racket.y)', classic,
          'let footOffset = max(1627 * worldScale, MPNearPlayerProjection.imageY(0.87) * worldScale - Double(racket))'),
         (modern, 'max(254*scale,h-10*d-footOffset)', classic, 'top = max(254 * worldScale, h - 10 - footOffset)'),
+        # v36 strip step (Android df0d02f): a waiting remote player's pose comes first (`waiting.map`).
         (modern, 'val phase=when{!stroke.active->0;!stroke.contacted->1;stroke.age<.36->2;stroke.age<.52->3;else->0}', classic,
-         'let phase = !stroke.active ? 0 : !stroke.contacted ? 1 : stroke.age < 0.36 ? 2 : stroke.age < 0.52 ? 3 : 0'),
+         '(!stroke.active ? 0 : !stroke.contacted ? 1 : stroke.age < 0.36 ? 2 : stroke.age < 0.52 ? 3 : 0)'),
         (modern, 'val height=min(520f*actorScale,max(1f,(table.top-8*resources.displayMetrics.density)/.82f))', classic,
          'let height = min(520 * worldScale, max(1, (tableTop - 8) / 0.82))'),
         (modern, 'val foot=PointF(x,table.top+190f*actorScale)', classic, 'y: tableTop + 190 * worldScale)'),
@@ -1109,7 +1120,8 @@ def check_stage3(android, sources):
         (modern_court, '}else if(event.actionMasked==MotionEvent.ACTION_UP)engine.aimReturn(0.0,Vec(0.0,0.0),true)', ios_classic_scene,
          '} else if up { engine.aimReturn(0, movement: .zero, start: true) }'),
         (modern_court, 'table.set(x + 93 * horizontalScale, y + 186 * scale, x + 847 * horizontalScale, y + 1437 * scale)', ios_classic_scene,
-         'let tableWidth = MPProjection.tableWidth * horizontalScale, tableHeight = (MPProjection.bottom - MPProjection.top) * worldScale'),
+         # v36 strip step (Android 5d4719b `place(x, y, vertical, horizontalScale)`): the table's length uses the arena's own scale.
+         'let tableWidth = MPProjection.tableWidth * horizontalScale, tableHeight = (MPProjection.bottom - MPProjection.top) * verticalScale'),
         (modern_court, 'return arena.top + ((ground-height*(CourtProjection.TABLE_BOTTOM-CourtProjection.TABLE_TOP)*.075)/1672*arena.height()).toFloat()',
          ios_classic_scene, 'let y = ground - height * (MPProjection.bottom - MPProjection.top) * 0.075'),
     ]
@@ -1444,7 +1456,8 @@ def check_stage5(android, sources):
          'else if e.referee.mayServe(0) { tip = CrossText.teamServeTip(e, hebrew, tap: tr("Tap an opponent’s side to serve", "הקישו על צד של יריב כדי להגיש")) }'),
         (journey, 'else if(p!=null)CrossPracticeGuide.tip(p,hebrew)else CrossText.setTip(e,hebrew)', ios_journey, 'else if let p { tip = CrossPracticeGuide.tip(p, hebrew) }'),
         # v36 (Android cd336d3, owner's reports 11 and 21.2): the title, the explanation, then the controls / progress line.
-        (journey, '"$title\\n${controls()} · \\u2066$score\\u2069\\n$tip"', ios_journey, '$0 + " · \\u{2066}" + score + "\\u{2069}"'),
+        # v36 strip step (Android 5d4719b progressLine): one isolate for the score (MPHudLines.together, MPScreensV36.swift).
+        (journey, '"$title\\n${controls()} · \\u2066$score\\u2069\\n$tip"', ios_journey, 'MPHudLines.together($0, score)'),
         (journey, 'fixedPortraitStatusLines=if(practice==null)3 else 4', ios_journey, 'var hudLines: Int { practice == nil ? 3 : 4 }'),
         # v36 (Android cd336d3 PongHudLines): the progress line is last with a small gap (was 4 lower), and every line is centred.
         (journey, 'override fun updateDrawState(paint:android.text.TextPaint){paint.baselineShift-=dp(4)}', ios_journey,
@@ -1579,14 +1592,15 @@ def check_stage5(android, sources):
 # MPTextIOS rows of stage 5 (check_stage5); the rows after them are the 2026-11-10 translations (check_ios_fixes).
 # v36 (2026-12-06): Android's catalog at 0a88c47 has 82 of the former 102 rows (the knockout, the online team room, the Back
 # question, the connection warnings…), so they left MPTextIOS. The 8 stage-5 rows went with the texts they translated (Android
-# 0b03418 reworded the Starter hint, a catalog row now; aefb7b4 replaced the team rally's outcome line): 12 rows of 2026-11-10 remain.
+# 0b03418 reworded the Starter hint, a catalog row now; aefb7b4 replaced the team rally's outcome line): 12 rows of 2026-11-10
+# remained. The strip step (2026-12-07) removed "Fit all players" (the camera buttons say Android's "Whole table" / "Follow camera",
+# catalog rows since e7fb968): 11 remain.
 STAGE5_IOS_ROWS = 0
-IOS_FIX_ROWS = 12
+IOS_FIX_ROWS = 11
 # Keys that an Android `{0}` template would fill with English words, so iOS gives them an exact row read before the templates.
-TEMPLATE_LEAKS = {'Fit all players', 'Playing now'}
-# v36 court round (Android e7fb968 CameraChoice): the camera buttons say "Whole table" / "Follow camera" (catalog rows), so the iOS row
-# "Fit all players" is no longer shown; it stays for LanguageCoverageTests and MultiPongIOSFixesTests until the lead removes it.
-COURT_V36_UNUSED_IOS_ROWS = {'Fit all players'}
+TEMPLATE_LEAKS = {'Playing now'}
+# MPTextIOS rows no screen shows (none since the strip step removed "Fit all players").
+COURT_V36_UNUSED_IOS_ROWS = set()
 # Texts of the Simple experience (ModernPongView's classic single-player menu, guide, help, settings and status; MPTutorial). The
 # Multi Ping Pong app only opens the full experience (PingPongOnlyRootView), and Minik Math Plus uses Sources/ModernPong, so
 # these texts never show; they stay as on Android.
@@ -1818,8 +1832,8 @@ def check_ios_fixes(android, sources):
 
 # ---- v36 game round (2026-12-06): the rules, engine and controls of Android 0a88c47 (aefb7b4, 0b03418, 21237ac, ef36941) ------
 
-# The Android commit the v36 game port follows (the round's last merge). ANDROID_COMMIT and STAGE1_COMMIT stay where they are (the
-# older stage checks read dd94c09; the ones v36 replaced say so where they were); the last helper of the round moves them.
+# The Android commit the v36 game port follows (the game and screens steps' merge). STAGE1_COMMIT stays at dd94c09 (the older
+# stage checks; the ones v36 replaced say so where they were); the strip step moved ANDROID_COMMIT to the round's final 1600b08.
 V36_GAME_COMMIT = '0a88c47df1e75fa5f66e1afc92d6ea7b4a34dc66'
 # MPTextIOS rows the v36 game port no longer shows. The screens round removed the seven team-outcome rows (Android aefb7b4 replaced
 # that line with catalog phrases), so none is left.
@@ -2094,7 +2108,9 @@ def check_screens_v36(android, sources):
     ui = read('MultiPong/MPXUI.swift')
     nickname, fit = v36_block(screens, 'enum MPNicknameLayout {'), v36_block(screens, 'enum MPButtonFit {')
     cleanup = v36_block(screens, 'enum MPPortraitCleanup {')
-    check(V36_GAME_COMMIT == CATALOG_COMMIT, 'the v36 screens and game checks read different Android commits')
+    # The strip step (2026-12-07) moved the catalog to the round's final commit; the screens' rules stay those of 0a88c47.
+    check(V36_GAME_COMMIT == '0a88c47df1e75fa5f66e1afc92d6ea7b4a34dc66' and CATALOG_COMMIT == STRIP_COMMIT,
+          'the v36 screens and game checks read other Android commits than 0a88c47 and the catalog\'s 1600b08')
     # ---- numbers ----
     numbers = [
         (kt('PongHudLines.kt'), r'const val TITLE_SCALE = ([.\d]+)f', screens, r'static let titleScale: CGFloat = ([.\d]+)'),
@@ -2256,10 +2272,13 @@ def check_screens_v36(android, sources):
     return compared
 
 
-# The Android commit the v36 court round follows (Android e7fb968, 2039041, 0a88c47, f1ec8ee/86b9e6b and 91541e1: the tables, the
-# follow camera, the footwork drag, the rotate choice, the in-game tips and the names on tags and score cards). The landscape HUD
-# placement (Android 0a88c47 MatchSceneLayout corners, dock and tip slot) is a later step and is not checked here.
-COURT_V36_COMMIT = '91541e1f9d42b0301a388d51a1f88c062a8232e7'
+# The v36 round's final Android commit (2026-12-07, the strip step: 5d4719b landscape strip, df0d02f online remote hits and result
+# card, 7a00c49 camera smoothness, table occlusion and guide fit; 1600b08's code is 7a00c49's).
+STRIP_COMMIT = '1600b087eed420b2f78f88e4a48a5ca23a3ba6a5'
+# The Android commit the v36 court checks follow: the court round (Android e7fb968, 2039041, 0a88c47, f1ec8ee/86b9e6b and 91541e1:
+# the tables, the follow camera, the footwork drag, the rotate choice, the in-game tips and the names on tags and score cards) and
+# the strip step after it (the landscape strip, the remote-hit ease, the table occlusion pieces, the camera's eased starts).
+COURT_V36_COMMIT = STRIP_COMMIT
 COURT_V36_TESTS = 'app/src/test/java/com/appsbybros/minik/pingpong/'
 
 
@@ -2271,7 +2290,8 @@ def court_v36_blob(android, rel):
 
 
 def check_court_v36(android, sources):
-    """The v36 court round against Android 91541e1: the camera's numbers (CrossFraming, CrossCamera), the courts' numbers
+    """The v36 court round (ported from Android 91541e1, read at COURT_V36_COMMIT, the round's final 1600b08 since the strip step):
+    the camera's numbers (CrossFraming, CrossCamera), the courts' numbers
     (CrossCourt, ModernCourt), the footwork drag (FootworkDrag), their rules, the rotate choice and tips (GameView), the names on
     tags, score cards and team names (CrossText, ScoreCardNames, MatchText), the start race (PongModels), every EN/HE text of
     GameView, and every test of the round's Android test files as an iOS test."""
@@ -2292,7 +2312,8 @@ def check_court_v36(android, sources):
         (framing_kt, 'GLIDE_IN', framing, 'glideIn'), (framing_kt, 'GLIDE_OUT', framing, 'glideOut'), (framing_kt, 'GLIDE_PAN', framing, 'glidePan'),
         (framing_kt, 'GLIDE_QUICK', framing, 'glideQuick'), (framing_kt, 'DEPTH', framing, 'depth'),
         (framing_kt, 'PORTRAIT_TILT', framing, 'portraitTilt'), (framing_kt, 'LANDSCAPE_TILT', framing, 'landscapeTilt'),
-        (framing_kt, 'TWO_LANDSCAPE_TILT', framing, 'twoLandscapeTilt'), (framing_kt, 'TWO_LANDSCAPE_FOLLOW_TILT', framing, 'twoLandscapeFollowTilt'),
+        # Android 7a00c49 removed TWO_LANDSCAPE_FOLLOW_TILT (landscape follow at rest frames the whole table).
+        (framing_kt, 'TWO_LANDSCAPE_TILT', framing, 'twoLandscapeTilt'),
         (camera_kt, 'ZOOM_OUT_STEP', framing, 'zoomOutStep'),
         (footwork_kt, 'MAX_GAIN', framing, 'maxGain'), (footwork_kt, 'EDGE_DP', framing, 'edgeInset'),
         (court_kt, 'NEAR_BODY_SHOWN', scene, 'nearBodyShown'), (court_kt, 'FAR_LEGS', scene, 'farLegs'),
@@ -2330,8 +2351,9 @@ def check_court_v36(android, sources):
          'let ownSide = engine.localSeat.map { seat in g.owner(world(Double(p.x), Double(p.y))).map { $0 == seat } ?? true } ?? false'),
         (court_kt, 'practiceDrag=(engine.tapTargets || engine.control==CrossControl.BEGINNER) && engine.control!=CrossControl.PRO && !(engine.receivingSet && startsOnBall) &&',
          scene, 'practiceDrag = (engine.tapTargets || engine.control == .beginner) && engine.control != .pro && !(engine.receivingSet && startsOnBall) && !serving'),
-        (court_kt, 'val u=if(seat==viewSeat)local.u.coerceIn(-CrossGeometry.STRIKE_HALF,engine.localFootworkRight)else local.u.coerceIn(-PLAYER_LATERAL,PLAYER_LATERAL)',
-         scene, 'let u = seat == viewSeat ? local.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight) : local.u.mpClamp(-CrossScene.playerLateral, CrossScene.playerLateral)'),
+        # Strip step (Android df0d02f): a network player's drawn walk is smoothed (`shownLateral`, drawing only).
+        (court_kt, 'val u=if(seat==viewSeat)local.u.coerceIn(-CrossGeometry.STRIKE_HALF,engine.localFootworkRight)else (shownLateral[seat]?:local.u).coerceIn(-PLAYER_LATERAL,PLAYER_LATERAL)',
+         scene, 'let u = seat == viewSeat ? local.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight) : (shownLateral[seat] ?? local.u).mpClamp(-CrossScene.playerLateral, CrossScene.playerLateral)'),
         # The foreground plants under every player and ball (2039041): drawn between the table and the bodies.
         (court_kt, 'SunsetTerrace.foreground(this,canvas);perf?.lap("fg")\n        receptionCamera.begin(canvas)', scene, 'foliageCrop.zPosition = 1.8'),
         # The classic court (e7fb968, 0a88c47): landscape growth, portrait widening, the racket hand by the footwork, the zoom pivot.
@@ -2396,6 +2418,146 @@ def check_court_v36(android, sources):
     return compared
 
 
+def check_strip_v36(android, sources):
+    """The v36 strip step (2026-12-07) against Android 1600b08: the numbers and rules of the landscape strip (5d4719b: LandscapeStrip,
+    MatchSceneLayout, the strip's score cells, the classic court's strip plan), of the online merge (df0d02f: RemoteHitEase, the
+    drawn ball's contact line and walk, ResultCard, "Final duel in progress") and of the camera merge (7a00c49: the camera's eased
+    starts and frame steps, TableOcclusion, GuideFit, the point line), the round's new EN/HE texts and their catalog rows, and every
+    test of the step's Android test files as an iOS test."""
+    compared = 0
+    kt = lambda rel: court_v36_blob(android, KT + rel)  # Android at 1600b08 (COURT_V36_COMMIT == STRIP_COMMIT)
+    check(COURT_V36_COMMIT == STRIP_COMMIT, 'the strip step reads another Android commit than the court checks')
+    strip_kt, layout_kt, game_view_kt = kt('LandscapeStrip.kt'), kt('MatchSceneLayout.kt'), kt('GameView.kt')
+    ease_kt, court_kt, modern_kt = kt('RemoteHitEase.kt'), kt('cross/CrossCourt.kt'), kt('ModernCourt.kt')
+    framing_kt, occlusion_kt, guide_kt = kt('cross/CrossFraming.kt'), kt('cross/TableOcclusion.kt'), kt('GuideDialog.kt')
+    card_kt, private_kt, text_kt = kt('multiplayer/ResultCard.kt'), kt('multiplayer/PrivateMatchActivity.kt'), kt('cross/CrossText.kt')
+    strip, mpx_strip, ease = read('MultiPong/LandscapeStrip.swift'), read('MultiPong/MPXStrip.swift'), read('MultiPong/RemoteHitEase.swift')
+    scene, classic_scene, framing = read('MultiPong/CrossScene.swift'), read('MultiPong/MPScene.swift'), read('MultiPong/CrossFraming.swift')
+    occlusion, guide, card = read('MultiPong/TableOcclusion.swift'), read('MultiPong/GuideFit.swift'), read('MultiPong/MPResultCard.swift')
+    view, cross_text = read('MultiPong/ModernPongView.swift'), read('MultiPong/CrossText.swift')
+    # ---- numbers ----
+    numbers = [
+        (strip_kt, 'STATUS_MIN_SP', strip, 'statusMinimum'), (game_view_kt, 'MIN_DOCK_SP', mpx_strip, 'noticeFloor'),
+        (modern_kt, 'STRIP_MIN_DEPTH', classic_scene, 'stripMinDepth'), (modern_kt, 'STRIP_NEAR_SHOWN', classic_scene, 'stripNearShown'),
+        (modern_kt, 'CORNER_MIN_DEPTH', classic_scene, 'cornerMinDepth'), (modern_kt, 'NEAR_SHOWN', classic_scene, 'nearShown'),
+        (modern_kt, 'FAR_HEAD', classic_scene, 'farHead'),
+        (court_kt, 'STRIP_NAME_SP', scene, 'stripNameSize'), (court_kt, 'STRIP_SCORE_SP', scene, 'stripScoreSize'),
+        (court_kt, 'STRIP_CELL_GAP', scene, 'stripCellGap'), (court_kt, 'NEAR_BODY_SHOWN_TWO', scene, 'nearBodyShownTwo'),
+        (court_kt, 'CONTINUITY_DP', scene, 'continuity'), (court_kt, 'LATERAL_EASE', scene, 'lateralEase'),
+        (court_kt, 'LATERAL_SPEED', scene, 'lateralSpeed'), (court_kt, 'MIN_EASE', scene, 'minEase'),
+        (modern_kt, 'FAR_LINE', classic_scene, 'farLine'), (modern_kt, 'MIN_EASE', classic_scene, 'minEase'),
+        (modern_kt, 'RECON_BLEND', classic_scene, 'reconBlend'),
+        (ease_kt, 'APPROACH', ease, 'approach'), (ease_kt, 'HOLD_LIMIT', ease, 'holdLimit'), (ease_kt, 'RELEASE', ease, 'release'),
+        (ease_kt, 'SOFT_MAX', ease, 'softMax'), (ease_kt, 'FIRST_WAIT', ease, 'firstWait'),
+        (framing_kt, 'STEP_SLACK', framing, 'stepSlack'), (framing_kt, 'TYPICAL_RATE', framing, 'typicalRate'),
+        (framing_kt, 'MAX_SPEED', framing, 'maxSpeed'), (framing_kt, 'MAX_ACCEL', framing, 'maxAccel'),
+        (guide_kt, 'FROM_SP', guide, 'from'), (guide_kt, 'LEAST_SP', guide, 'least'), (guide_kt, 'STEP_SP', guide, 'step'),
+    ]
+    for kotlin, kotlin_name, swift, swift_name in numbers:
+        a = re.search(r'\bconst val ' + kotlin_name + r'\s*=\s*(-?[.\d]+)f?\b', kotlin)
+        b = re.search(r'\b' + swift_name + r'\s*=\s*(-?[.\d]+)', swift)
+        check(a is not None and b is not None and abs(number(a.group(1)) - number(b.group(1))) < 1e-9,
+              f'v36 strip: {kotlin_name} is {a and a.group(1)} on Android, {swift_name} {b and b.group(1)} on iOS')
+        compared += 1
+    # ---- rules ----
+    rules = [
+        # The landscape strip (5d4719b): its boxes, the status that falls back to a hint's short form, the strip's gap, cell and floor.
+        (strip_kt, 'fun span(start: Int, w: Int) = if (rtl) Box(width - start - w, top, width - start, bottom) else Box(start, top, start + w, bottom)',
+         strip, 'func span(_ start: Int, _ w: Int) -> Box { rtl ? Box(width - start - w, top, width - start, bottom) : Box(start, top, start + w, bottom) }'),
+        (strip_kt, 'val inside = hints.keys.filter { text.contains(it) }.sortedByDescending { it.length }', strip,
+         'let inside = hints.keys.filter { text.contains($0) }.sorted { $0.count > $1.count }'),
+        (strip_kt, 'fun oneParagraph(text: String): String = text.split(\'\\n\').map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" · ")',
+         strip, '.filter { !$0.isEmpty }\n            .joined(separator: " \\u{00B7} ")'),
+        (layout_kt, 'private const val STRIP_GAP = 6f', mpx_strip, 'static var gap: Int { 6 }'),
+        (layout_kt, 'private const val STATUS_FLOOR_SP = 8f', mpx_strip, 'static var statusFloor: Double { 8 }'),
+        (game_view_kt, 'MatchSceneLayout.fitInBox(view, text, slot.width(), slot.height(), 15f * sp, MIN_DOCK_SP * sp)', mpx_strip,
+         'static let noticeSize = 15.0, noticeFloor = 11.0'),
+        (text_kt, 'return com.appsbybros.minik.pingpong.LandscapeStrip.hint(serveHintText(control, duel, he), tr("Your serve", "ההגשה שלכם"))',
+         cross_text, 'LandscapeStrip.hint(serveHintText(control, duel: players == 2, hebrew: he), MPText.t("Your serve", "ההגשה שלכם", he))'),
+        # The classic court's plan under the strip (5d4719b).
+        (modern_kt, 'if (plan != null && plan.scale >= free.scale * .999f) return plan', classic_scene,
+         'if let plan, plan.scale >= free.scale * 0.999 { return plan }'),
+        (modern_kt, 'return cornerPlan(w, h, keepOuts, STRIP_NEAR_SHOWN, STRIP_MIN_DEPTH, most = free.scale) ?: plan', classic_scene,
+         'return cornerPlan(w, h, keepOuts, nearShown: MPScene.stripNearShown, minDepth: MPScene.stripMinDepth, most: free.scale) ?? plan'),
+        # The remote hit (df0d02f): the drawn ball's departure share, its release, the expected wait; the result card.
+        (ease_kt, 'if (remaining <= step || remaining <= 1e-6) 0.0 else (weight * (1 - step / remaining)).coerceIn(0.0, 1.0)', ease,
+         'if remaining <= step || remaining <= 1e-6 { return 0 }\n        return (weight * (1 - step / remaining)).mpClamp(0, 1)'),
+        (ease_kt, 'soft * exp((left - soft) / soft)', ease, 'soft * exp((left - soft) / soft)'),
+        (ease_kt, 'else -> (1 + cos(PI * shownLeft / window)) / 2', ease, 'return (1 + cos(Double.pi * shownLeft / window)) / 2'),
+        (ease_kt, 'return 1 - s * s * (3 - 2 * s)', ease, 'return 1 - s * s * (3 - 2 * s)'),
+        (ease_kt, 'fun learn(expected: Double, observed: Double): Double = expected + (observed.coerceIn(0.0, HOLD_LIMIT) - expected) * .3', ease,
+         'static func learn(_ expected: Double, _ observed: Double) -> Double { expected + (observed.mpClamp(0, holdLimit) - expected) * 0.3 }'),
+        (court_kt, 'const val CONTACT_LINE = CrossGeometry.REACH - .12', scene, 'static let contactLine = CrossGeometry.reach - 0.12'),
+        (card_kt, 'val duel = if (PongRules.isDuel(m)) m else PongRules.duelOf(s, table)', card,
+         'let duel = MPRules.isDuel(m) ? m : MPRules.duelOf(s, table)'),
+        (card_kt, 'fun score(id: String) = if (duel != null && duel.terminal && duel.contains(id)) duel.scoreOf(id) else table.scoreOf(id)', card,
+         'if let duel, duel.terminal && duel.contains(id) { return duel.scoreOf(id) }'),
+        (card_kt, 'duel.phase == MatchPhase.FINISHED -> duel.winner.takeIf { it.isNotEmpty() }', card,
+         'winner = duel.phase == .finished && !duel.winner.isEmpty ? duel.winner : nil'),
+        (private_kt, 'card.duelOpen->tr("Final duel in progress","קרב הגמר מתקיים עכשיו")', view,
+         'if card.duelOpen { title = t("Final duel in progress", "קרב הגמר מתקיים עכשיו") }'),
+        (private_kt, 'card.duelOpen->MatchText.pair(name(d.a),name(d.b))+"\\n"+tr("The result appears here when the duel ends.","התוצאה תופיע כאן בסיום הקרב.")',
+         view, 'note = MPMatchText.pair(name(duel.a), name(duel.b)) + "\\n" + t("The result appears here when the duel ends.", "התוצאה תופיע כאן בסיום הקרב.")'),
+        # The camera (7a00c49): one drawn frame's step, the eased start and stop, landscape follow at rest = the whole table.
+        (framing_kt, 'dt.coerceIn(0.0, min(MAX_STEP, STEP_SLACK * typical.coerceIn(MIN_TYPICAL, MAX_STEP)))', framing,
+         'min(max(dt, 0), min(maxStep, stepSlack * min(max(typical, minTypical), maxStep)))'),
+        (framing_kt, 'const val MAX_STEP = 1.0 / 30', framing, 'static let maxStep = 1.0 / 30'),
+        (framing_kt, 'const val MIN_TYPICAL = 1.0 / 120', framing, 'static let minTypical = 1.0 / 120'),
+        (framing_kt, 'if (dt <= 0.0) typical else typical + (min(dt, 2 * typical) - typical) * TYPICAL_RATE', framing,
+         'dt <= 0 ? typical : typical + (min(dt, 2 * typical) - typical) * typicalRate'),
+        (framing_kt, 'val allowed = minOf(top, carried + accel * step, max(brake, accel * step)) * step', framing,
+         'let allowed = min(top, carried + accel * step, max(brake, accel * step)) * step'),
+        (framing_kt, 'landscape && players == 2 -> CrossProjection(TWO_LANDSCAPE_TILT, DEPTH)', framing,
+         'if landscape && players == 2 { return CrossProjection(tilt: twoLandscapeTilt, depth: depth) }'),
+        # The table's occlusion pieces (7a00c49), the guide card's fit and the point line that never breaks.
+        (occlusion_kt, 'val k = by / (1f + n1x * n2x + n1y * n2y).coerceAtLeast(.05f)', occlusion, 'let k = by / max(1 + n1.x * n2.x + n1.y * n2.y, 0.05)'),
+        (occlusion_kt, 'return if (out.size >= 6) out.toFloatArray() else FloatArray(0)', occlusion, 'return out.count >= 6 ? out : []'),
+        (guide_kt, 'while (sp > least + 1e-3f) { if (height(sp) <= room) return sp; sp -= step }', guide,
+         'while size > least + 1e-3 {\n            if height(size) <= room { return size }\n            size -= step'),
+        (text_kt, 'fun glued(text: String, sign: String) = text.replace(" $sign", "$NO_BREAK$sign")', cross_text,
+         'static func glued(_ text: String, _ sign: String) -> String { text.replacingOccurrences(of: " " + sign, with: "\\u{00A0}" + sign) }'),
+    ]
+    for kotlin, kotlin_rule, swift, swift_rule in rules:
+        check(kotlin_rule in kotlin, f'v36 strip: Android {STRIP_COMMIT[:7]} no longer has: {kotlin_rule[:90]}')
+        check(swift_rule in swift, f'v36 strip: iOS lacks the Android rule: {kotlin_rule[:90]}')
+        compared += 1
+    # ---- texts: the step's new EN/HE pairs, on iOS and in Android's catalog (all six languages) ----
+    catalog = read('MultiPong/MPTextCatalog.swift')
+    texts = [(text_kt, cross_text, 'Your serve', 'ההגשה שלכם'), (private_kt, view, 'Final duel in progress', 'קרב הגמר מתקיים עכשיו'),
+             (private_kt, view, 'The result appears here when the duel ends.', 'התוצאה תופיע כאן בסיום הקרב.')]
+    for kotlin, swift, en, he in texts:
+        check(f'"{en}", "{he}"' in kotlin or f'"{en}","{he}"' in kotlin, f'v36 strip: Android has no pair {en!r}')
+        check(f'"{en}", "{he}"' in swift, f'v36 strip: iOS has no pair {en!r}')
+        check('(' + swift_literal(en) + ', [' in catalog, f'v36 strip: {en!r} is not a catalog row')
+        check(court_v36_not_ios_row(en), f'v36 strip: {en[:40]!r} is an iOS-only row (Android has it)')
+        compared += 1
+    # ---- tests: every Android test of the step is an iOS test (Kotlin `name` -> Swift `testName`) ----
+    tests = {
+        'LandscapeStripTest.kt': 'Tests/MultiPongTests/LandscapeStripTests.swift',
+        'cross/StripHintsTest.kt': 'Tests/MultiPongTests/StripHintsTests.swift',
+        'cross/CrossStanceFramingTest.kt': 'Tests/MultiPongTests/CrossStanceFramingTests.swift',
+        'cross/RallyMessagesTest.kt': 'Tests/MultiPongTests/RallyMessagesTests.swift',
+        'RemoteHitEaseTest.kt': 'Tests/MultiPongTests/RemoteHitEaseTests.swift',
+        'multiplayer/ResultCardTest.kt': 'Tests/MultiPongTests/ResultCardTests.swift',
+        'GuideFitTest.kt': 'Tests/MultiPongTests/GuideFitTests.swift',
+        'cross/CameraSmoothTest.kt': 'Tests/MultiPongTests/CameraSmoothTests.swift',
+        'cross/PointLineTest.kt': 'Tests/MultiPongTests/PointLineTests.swift',
+        'cross/TableOcclusionTest.kt': 'Tests/MultiPongTests/TableOcclusionTests.swift',
+        'cross/TeamScoringAttributionTest.kt': 'Tests/MultiPongTests/TeamScoringAttributionTests.swift',
+    }
+    for kotlin_test, swift_test in tests.items():
+        names = re.findall(r'@Test\s+fun\s+`?([A-Za-z0-9_]+)', court_v36_blob(android, COURT_V36_TESTS + kotlin_test))
+        swift = read(swift_test)
+        check(names, f'v36 strip: no tests in Android {kotlin_test}')
+        for name in names:
+            check('func test' + name[0].upper() + name[1:] + '(' in swift, f'v36 strip: Android test {name} is not in {swift_test}')
+            compared += 1
+    # The iOS-only camera row is gone with the court round's camera buttons (Android "Whole table" / "Follow camera").
+    check('"Fit all players"' not in read('MultiPong/MPTextIOS.swift'), 'v36 strip: MPTextIOS still has "Fit all players"')
+    compared += 1
+    return compared
+
+
 def court_v36_not_ios_row(en):
     """True when `en` is not an MPTextIOS row: Android's catalog translates it (cameraV36), so iOS must use that translation."""
     ios = read('MultiPong/MPTextIOS.swift')
@@ -2415,7 +2577,7 @@ def main():
         if not args.android:
             print('--write-catalog needs --android')
             return 2
-        # v36 screens round (2026-12-06): AppText.kt and its four row files at CATALOG_COMMIT.
+        # v36 round (2026-12-07): AppText.kt and its five row files at CATALOG_COMMIT.
         rows, digest = android_catalog_v36(pathlib.Path(args.android))
         write_catalog(rows, digest, CATALOG_COMMIT, CATALOG_SOURCE)
         print(f'Wrote {CATALOG.relative_to(ROOT)}: {len(rows)} rows')
@@ -2537,6 +2699,7 @@ def main():
         failures.append(f'v36 screens Android comparison failed ({stage1_android}): {error}')
     try:
         print(f'v36 court values compared with Android {COURT_V36_COMMIT[:7]}: {check_court_v36(stage1_android, sources)}')
+        print(f'v36 strip values compared with Android {STRIP_COMMIT[:7]}: {check_strip_v36(stage1_android, sources)}')
     except (OSError, ValueError, IndexError, AttributeError) as error:
         failures.append(f'v36 court Android comparison failed ({stage1_android}): {error}')
 
@@ -2558,7 +2721,7 @@ def main():
             check(hashlib.sha256(content).hexdigest() == expected, f'Android file changed at {ANDROID_COMMIT[:7]}: {rel}')
         check(APP_TEXT in worktree, f'{APP_TEXT} is not listed in the working-tree hashes')
         try:
-            # v36 screens round (2026-12-06): the catalog follows AppText.kt and its four row files at CATALOG_COMMIT.
+            # v36 round (2026-12-07): the catalog follows AppText.kt and its five row files at CATALOG_COMMIT.
             expected_rows, digest = android_catalog_v36(android)
             check([(c, k, v) for c, k, v in catalog] == [(c, k, v) for c, k, v in expected_rows],
                   f'MPTextCatalog.swift differs from the Android catalog at {CATALOG_COMMIT[:7]} (run with --write-catalog)')

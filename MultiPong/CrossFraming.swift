@@ -2,8 +2,9 @@ import CoreGraphics
 import Foundation
 
 // Android cross/CrossFraming.kt, cross/CrossCamera.kt, cross/ScoreCardNames.kt and FootworkDrag.kt (MinikCrossPong e7fb968,
-// 2039041, 84008a8, 0a88c47, 91541e1): the follow camera's framing rules, the reversible camera transform, the score cards' name
-// size and the footwork drag. Pure value types in view points (y down), so the rules are tested without a scene.
+// 2039041, 84008a8, 0a88c47, 91541e1; the camera's motion limit and landscape follow projection 7a00c49): the follow camera's
+// framing rules, the reversible camera transform, the score cards' name size and the footwork drag. Pure value types in view
+// points (y down), so the rules are tested without a scene.
 
 /// Android `Box`: a screen-space rectangle (view points, y down).
 struct CrossBox: Equatable {
@@ -126,6 +127,83 @@ enum CrossFraming {
     }
     /// Fastest movement of the picture's edges, in viewport sizes per second on screen.
     static let edgeSpeed = 2.5
+
+    /// Android 7a00c49 `cameraStep`: the camera's time step for one frame (v36 final QA: a ~90 ms frame hitch turned into a
+    /// 74-88 px snap of the follow camera): a long frame counts as at most `stepSlack` usual frames (`typical`, the running frame
+    /// interval) and never more than `maxStep`, so the picture only ever moves a frame's worth. The game itself keeps real time.
+    static func cameraStep(_ dt: Double, _ typical: Double) -> Double {
+        min(max(dt, 0), min(maxStep, stepSlack * min(max(typical, minTypical), maxStep)))
+    }
+    /// Android `typicalStep`: the running frame interval after a frame of `dt` s: a slow average that one long frame barely moves.
+    static func typicalStep(_ typical: Double, _ dt: Double) -> Double {
+        dt <= 0 ? typical : typical + (min(dt, 2 * typical) - typical) * typicalRate
+    }
+    static let maxStep = 1.0 / 30
+    static let stepSlack = 1.5
+    static let minTypical = 1.0 / 120
+    static let typicalRate = 0.05
+
+    /// Android `shift`: how far the picture moves on screen from `a` to `b`, in points: the longest move of a viewport corner
+    /// (the change is a scale and a shift, so no point inside the viewport moves farther than its corners).
+    static func shift(_ a: CrossShot, _ b: CrossShot, _ viewport: CrossBox) -> Double {
+        let m = moves(a, b, viewport)
+        return max(max(hypot(m[0], m[1]), hypot(m[2], m[3])), max(hypot(m[4], m[5]), hypot(m[6], m[7])))
+    }
+    /// The four viewport corners' moves on screen (x and y of each) from `a` to `b`.
+    private static func moves(_ a: CrossShot, _ b: CrossShot, _ v: CrossBox) -> [Double] {
+        var out: [Double] = []
+        out.reserveCapacity(8)
+        for sx in [v.left, v.right] {
+            for sy in [v.top, v.bottom] {
+                let px = a.focusX + (sx - v.centerX) / a.zoom, py = a.focusY + (sy - v.centerY) / a.zoom
+                out.append(b.screenX(px, v) - sx); out.append(b.screenY(py, v) - sy)
+            }
+        }
+        return out
+    }
+    /// The shot whose window is `t` of the straight way from `a`'s window to `b`'s (what both show stays shown).
+    private static func blend(_ a: CrossShot, _ b: CrossShot, _ t: Double, _ viewport: CrossBox) -> CrossShot {
+        let wa = a.window(viewport), wb = b.window(viewport)
+        let w = CrossBox(wa.left + (wb.left - wa.left) * t, wa.top + (wb.top - wa.top) * t, wa.right + (wb.right - wa.right) * t,
+                         wa.bottom + (wb.bottom - wa.bottom) * t)
+        return CrossShot(viewport.width / w.width, w.centerX, w.centerY)
+    }
+
+    /// Android 7a00c49 `smooth`: one frame of the picture's motion (v36 final QA: "the camera must never jump"; a zoom-out after
+    /// the user's return started at full speed). From `current` toward `next` (this frame's eased step, after the hard rule), no
+    /// point on screen moves faster than `maxSpeed` or speeds up faster than `maxAccel` (in sizes of the viewport's shorter side),
+    /// and the picture slows down in time to stop where it will rest (`rest`): every move, the hard rule's too, starts and ends
+    /// gently. `previous` and `lastStep`: the shot one frame earlier and that frame's time step (its speed is carried on only as
+    /// far as the new move goes the same way). `step`: this frame's time step (`cameraStep`). The way is the straight one between
+    /// the two windows, as in `limit`.
+    static func smooth(_ previous: CrossShot, _ current: CrossShot, _ next: CrossShot, _ rest: CrossShot, _ step: Double, _ lastStep: Double,
+                       _ viewport: CrossBox) -> CrossShot {
+        if viewport.empty || current == next { return next }
+        if step <= 0 { return current }
+        let unit = min(viewport.width, viewport.height)
+        let top = maxSpeed * unit, accel = maxAccel * unit
+        let move = moves(current, next, viewport)
+        let last = moves(previous, current, viewport)
+        var dot = 0.0, a2 = 0.0, b2 = 0.0
+        for k in 0..<8 { dot += last[k] * move[k]; a2 += last[k] * last[k]; b2 += move[k] * move[k] }
+        let lastSpeed = lastStep > 0 ? shift(previous, current, viewport) / lastStep : 0
+        let carried = a2 > 0 && b2 > 0 ? lastSpeed * max(dot / (a2 * b2).squareRoot(), 0) : 0
+        // Never faster than the speed from which the picture can still stop where it will rest.
+        let brake = (2 * accel * shift(current, rest, viewport)).squareRoot()
+        let allowed = min(top, carried + accel * step, max(brake, accel * step)) * step
+        if shift(current, next, viewport) <= allowed { return next }
+        // The largest part of the way that moves no corner more than `allowed`.
+        var lo = 0.0, hi = 1.0
+        for _ in 0..<30 {
+            let m = (lo + hi) / 2
+            if shift(current, blend(current, next, m, viewport), viewport) <= allowed { lo = m } else { hi = m }
+        }
+        return blend(current, next, lo, viewport)
+    }
+    /// `smooth`: the fastest the picture moves (sizes of the viewport's shorter side per second) and how quickly it may speed up
+    /// or slow down (per second squared: from rest to full speed in a quarter of a second).
+    static let maxSpeed = 1.0
+    static let maxAccel = 4.0
 
     /// The nearest shot to `s` that keeps all of `must` visible: zoom out only as much as needed, then slide.
     static func contain(_ s: CrossShot, _ viewport: CrossBox, _ must: CrossBox?, _ margin: Double = 0) -> CrossShot {
@@ -284,10 +362,12 @@ struct CrossProjection: Equatable {
     /// Whole-table view (the default) and the follow view.
     /// - Portrait 4 players keeps its tall layout. The Y table (3 players) uses a natural, undistorted depth.
     /// - Landscape uses a low camera with the full screen (`landscapeTilt`).
-    /// - Follow view: courts of equal size (weak perspective, true proportions), magnified by the camera.
+    /// - Follow view in portrait: courts of equal size (weak perspective, true proportions), magnified by the camera.
+    /// - Follow view in landscape (Android 7a00c49, v36 final QA: its own projection showed the table at 37-43 % of the width and
+    ///   the players smaller than the whole table did, 56-57 %): the whole table's own projection and framing, so at rest it is
+    ///   exactly the whole-table picture, and the camera zooms in from there.
     static func of(_ players: Int, landscape: Bool, follow: Bool) -> CrossProjection {
-        if follow && landscape && players == 2 { return CrossProjection(tilt: twoLandscapeFollowTilt, depth: 14) }
-        if follow { return CrossProjection(tilt: landscape ? 0.74 : 0.98, depth: 14) }
+        if follow && !landscape { return CrossProjection(tilt: 0.98, depth: 14) }
         if landscape && players == 2 { return CrossProjection(tilt: twoLandscapeTilt, depth: depth) }
         if landscape { return CrossProjection(tilt: landscapeTilt, depth: depth) }
         if players == 3 { return CrossProjection(tilt: 1.0, depth: depth) }
@@ -299,10 +379,9 @@ struct CrossProjection: Equatable {
     /// so the far end recedes and the table and players fill the width.
     static let landscapeTilt = 0.30
     static let twoLandscapeTilt = 0.30
-    static let twoLandscapeFollowTilt = 0.52
 }
 
-/// Android `CrossCamera` (e7fb968, 2039041, 0a88c47): a reversible scene transform (magnification about a focus point that is
+/// Android `CrossCamera` (e7fb968, 2039041, 0a88c47; the motion limit and frame step of 7a00c49): a reversible scene transform (magnification about a focus point that is
 /// drawn at the viewport centre). The whole-table view is the identity; the follow view and the ball-assistance zoom move it
 /// smoothly (CrossFraming). Touches use the transform captured when the finger went down (`beginGesture`), so a drag keeps its
 /// world meaning while the picture keeps following the rally.
@@ -314,27 +393,42 @@ struct CrossCamera {
     private var gesture: (shot: CrossShot, viewport: CrossBox)?
     private var clock = 0.0, zoomedOutAt = -10.0
     private var velocity = CrossFraming.Motion()
+    /// Android 7a00c49: `CrossFraming.smooth`'s memory: the shot one frame earlier and that frame's time step.
+    private var previous = CrossShot(1, 0, 0)
+    private var lastStep = 0.0
+    /// The running frame interval (`CrossFraming.typicalStep`).
+    private var typical = 1.0 / 60
     mutating func reset(_ view: CrossBox? = nil) {
         if let view { viewport = view }
-        shot = CrossFraming.whole(viewport); velocity = CrossFraming.Motion()
+        shot = CrossFraming.whole(viewport); velocity = CrossFraming.Motion(); settle()
     }
     /// Continue from `next` in the new `view` (CrossFraming.carry): no jump when the court's room changes.
-    mutating func carry(_ next: CrossShot, _ view: CrossBox) { viewport = view; shot = next; velocity = CrossFraming.Motion() }
+    mutating func carry(_ next: CrossShot, _ view: CrossBox) { viewport = view; shot = next; velocity = CrossFraming.Motion(); settle() }
+    /// The picture is still (no speed carried into the next move).
+    private mutating func settle() { previous = shot; lastStep = 0 }
     /// One frame: ease toward `target` (nil = whole table) while `must` stays visible. While a finger is down (`holding`) the
     /// picture stays still under it and moves only as far as `must` requires.
     mutating func update(_ dt: Double, view v: CrossBox, target: CrossShot?, must: CrossBox?, margin: Double, holding: Bool = false,
                          quick: Bool = false, guarded: [CrossBox] = [], keepOut: [CrossBox] = []) {
-        if v != viewport { viewport = v; if shot.zoom == 1 { shot = CrossFraming.whole(v) } }
+        if v != viewport { viewport = v; if shot.zoom == 1 { shot = CrossFraming.whole(v); settle() } }
         clock += min(0.1, max(0, dt))
-        // v36 QA (motion sickness): hysteresis, then a spring that starts and stops every move gently; the hard rule (must) and
-        // the edge-speed limit come last, so the sender and the ball are never hidden and nothing jumps.
+        // Android 7a00c49 (v36 final QA): a long frame (a hitch) moves the picture by one usual frame's worth at most, never a big
+        // step.
+        let h = CrossFraming.cameraStep(dt, typical)
+        typical = CrossFraming.typicalStep(typical, min(0.1, max(0, dt)))
+        // v36 QA (motion sickness): hysteresis, then a spring that starts and stops every move gently; the hard rule (must) comes
+        // next, so the sender and the ball are never hidden, and last the motion limit (CrossFraming.smooth): no point on screen
+        // moves or speeds up faster than a set pace, so nothing jumps, and the hard rule's moves start and end gently too.
+        // Landscape strip: the sender and the user are never framed under it.
         let aim = target ?? CrossFraming.whole(v)
         let goal = CrossFraming.clearOf(quick ? aim : CrossFraming.hold(shot, aim, clock - zoomedOutAt), v, guarded, keepOut)
         var eased = shot, motion = CrossFraming.Motion()
-        if !holding { (eased, motion) = CrossFraming.glide(shot, velocity, goal, dt, quick: quick) }
-        let next = CrossFraming.limit(shot, CrossFraming.clearOf(CrossFraming.contain(eased, v, must, margin), v, guarded, keepOut), dt, v)
-        let h = min(0.1, max(0, dt))
-        // After the hard rule or the speed limit moved the picture, the spring goes on from that real speed, but never keeps a
+        if !holding { (eased, motion) = CrossFraming.glide(shot, velocity, goal, h, quick: quick) }
+        func ruled(_ s: CrossShot) -> CrossShot { CrossFraming.clearOf(CrossFraming.contain(s, v, must, margin), v, guarded, keepOut) }
+        let proposed = ruled(eased)
+        let rest = ruled(holding ? shot : goal)
+        let next = CrossFraming.limit(shot, CrossFraming.smooth(previous, shot, proposed, rest, h, lastStep, v), h, v)
+        // After the hard rule or the motion limit moved the picture, the spring goes on from that real speed, but never keeps a
         // speed away from its goal.
         func toward(_ speed: Double, _ from: Double, _ to: Double) -> Double { speed * (to - from) > 0 ? speed : 0 }
         if next == eased || h == 0 { velocity = motion }
@@ -344,6 +438,7 @@ struct CrossCamera {
                                            y: toward((next.focusY - shot.focusY) / h, next.focusY, goal.focusY))
         }
         if next.zoom < shot.zoom - CrossCamera.zoomOutStep { zoomedOutAt = clock }
+        previous = shot; lastStep = h
         shot = next
     }
     /// A frame whose zoom falls by more than this counts as zooming out (for the hysteresis).

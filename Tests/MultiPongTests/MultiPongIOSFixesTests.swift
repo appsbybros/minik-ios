@@ -155,7 +155,6 @@ final class MultiPongIOSFixesTests: XCTestCase {
         XCTAssertEqual("Salir sin guardar", MPText.t("Exit without saving", "יציאה ללא שמירה", false))
         XCTAssertEqual("Quedarme", MPText.t("Stay", "להישאר", false))
         XCTAssertEqual("Dos jugadores usan la mesa clásica.", MPText.t("Two players use the classic table.", "שני שחקנים משחקים בשולחן הקלאסי.", false))
-        XCTAssertEqual("Ver a todos los jugadores", MPText.t("Fit all players", "כל השחקנים במסך", false), "not the {0} players template")
         XCTAssertEqual("Jugando ahora", MPText.t("Playing now", "משחקים עכשיו", false), "not the Playing {0} template")
         XCTAssertEqual("Minik y Kyra", ["Minik", "Kyra"].joined(separator: MPText.t(" and ", " ו־", false)))
         let (store, suite) = try defaults()

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Android cross/CrossPracticeGuide.kt (MinikCrossPong c93e760, dd94c09): the Daily Challenge and Learn instructions and the live
+/// Android cross/CrossPracticeGuide.kt (MinikCrossPong c93e760, dd94c09; strip hints 5d4719b): the Daily Challenge and Learn instructions and the live
 /// tip describe the assisted practice gestures (drag the player to meet the ball, tap a court to aim; the paddle hits
 /// automatically). Competitive controls are unchanged. English and Hebrew verbatim; the other languages through `MPText` (the
 /// catalog group dailyGuide2026).
@@ -63,7 +63,10 @@ enum CrossPracticeGuide {
         return t7(he)
     }
     /// Android 0b03418 `serveTip`: the serving stage's short tip: `tap` (the tapping levels' text) or Pro's swipe.
-    static func serveTip(_ he: Bool, _ c: CrossControl, tap: String) -> String {
+    /// Android 5d4719b: a hint (LandscapeStrip), so the landscape strip keeps the title and the progress alone when the three do
+    /// not fit at the minimum size.
+    static func serveTip(_ he: Bool, _ c: CrossControl, tap: String) -> String { LandscapeStrip.hint(serveTipText(he, c, tap: tap), "") }
+    private static func serveTipText(_ he: Bool, _ c: CrossControl, tap: String) -> String {
         if c == .pro { return MPText.t("Swipe up through the ball toward the highlighted court.", "החליקו למעלה דרך הכדור לעבר הצד המודגש.", he) }
         return tap
     }
@@ -82,8 +85,11 @@ enum CrossPracticeGuide {
         }
     }
     /// Android `tip`: the live tip of a practice. An aiming lesson asks for the gold target until one is chosen (the feeder waits,
-    /// CrossPractice.advance); the set practice shows the double-tap hint while it applies.
-    static func tip(_ p: CrossPractice, _ he: Bool) -> String {
+    /// CrossPractice.advance); the set practice shows the double-tap hint while it applies. Android 5d4719b: a hint
+    /// (LandscapeStrip), so the landscape strip keeps the title and the progress alone when the three do not fit at the minimum
+    /// size (portrait and the lesson's own page always show it).
+    static func tip(_ p: CrossPractice, _ he: Bool) -> String { LandscapeStrip.hint(tipText(p, he), "") }
+    private static func tipText(_ p: CrossPractice, _ he: Bool) -> String {
         if p.stage.aimed { return p.engine.selectedAim == nil ? t12(he) : t13(he) }
         switch p.stage.skill {
         case .pass: return t16(he)

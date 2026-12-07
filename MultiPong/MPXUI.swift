@@ -184,18 +184,16 @@ struct MPXSunsetBackground: View {
     }
 }
 
-/// Android MatchSceneLayout + MatchToolbar (5c1aa4d, 2039041, 0a88c47). Portrait: the toolbar row (up to 8 tools in one row), the
+/// Android MatchSceneLayout + MatchToolbar (5c1aa4d, 2039041, 5d4719b). Portrait: the toolbar row (up to 8 tools in one row), the
 /// status and the court; each screen's status keeps a fixed number of lines (Android `fixedPortraitStatusLines`, 4 by default), so
-/// a changing message never resizes the court and never moves the table (2039041). Landscape (iOS for now): one simple top band,
-/// the tools in a row at the reading start and the status beside them, and the court below with the whole width; the court lays
-/// out its own scores (CrossScene: a column on the far side). The same court keeps its engine and input across a rotation.
-///
-/// The landscape top band is `landscapeBand`: Android 0a88c47 replaces its side dock with a thin top strip and corner boxes
-/// (MatchSceneLayout.measureCorners / ReservedArea.keepOut). That later step changes `landscapeBand` here and hands the corner
-/// rectangles to the court: CrossScene.layoutCourt (the stage and Android's corner fit) and CrossScene.updateCamera, which passes
-/// them to CrossCamera.update(`keepOut:`).
+/// a changing message never resizes the court and never moves the table (2039041). Landscape (5d4719b, v36 owner): the court takes
+/// the whole screen and one thin strip at the top holds everything else (MPXStrip: the tools, the status as one paragraph from
+/// `strip`, the scores); the court keeps its table and players clear of the strip (`MPXStripCourt.strip`: CrossScene's corner fit
+/// and camera keep-out, MPScene's strip plan). The same court keeps its engine and input across a rotation.
 struct MPXMatchLayout<Tools: View, Status: View, Court: View>: View {
     let tools: Int
+    /// The landscape strip's status, score line and court (Android: the status view, `matchScore` and ReservedArea).
+    let strip: MPXStripSpec
     @ViewBuilder let toolbar: () -> Tools
     @ViewBuilder let status: (_ wide: Bool) -> Status
     @ViewBuilder let court: () -> Court
@@ -204,41 +202,35 @@ struct MPXMatchLayout<Tools: View, Status: View, Court: View>: View {
             let wide = geo.size.width > geo.size.height
             Group {
                 if wide {
-                    VStack(spacing: 4) {
-                        landscapeBand
-                        court().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    ZStack(alignment: .topLeading) {
+                        court().frame(width: geo.size.width, height: geo.size.height)
+                        MPXStrip(size: geo.size, tools: tools, toolbar: toolbar, spec: strip, notice: MPXGameNotice.shared)
                     }
                 } else {
                     let columns = max(1, min(tools, geo.size.width < 300 ? 2 : 8))
                     let grid = LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: columns), spacing: 6) { toolbar() }
                         .padding(.horizontal, 2).padding(.vertical, 3)
                     VStack(spacing: 0) { grid; status(false); court().frame(maxWidth: .infinity, maxHeight: .infinity) }
+                        // Portrait: nothing over the court (MPXStrip sets the landscape strip).
+                        .onAppear { strip.court?.strip(keepOut: [], scores: nil); MPXGameNotice.shared.slot = nil }
                 }
             }
             .overlay { MPXGameNoticeView(notice: MPXGameNotice.shared) }
         }
     }
-    /// Landscape: the tools (48 pt each) in one row and the status beside them, at their natural height.
-    private var landscapeBand: some View {
-        HStack(alignment: .center, spacing: 6) {
-            HStack(spacing: 4) { toolbar() }.frame(width: CGFloat(tools) * 48 + CGFloat(max(0, tools - 1)) * 4)
-            status(true).frame(maxWidth: .infinity)
-        }
-        .padding(.horizontal, 4).padding(.top, 3)
-        .fixedSize(horizontal: false, vertical: true)
-    }
 }
 
-/// A 48 pt toolbar control: an SF Symbol on a coloured, rounded surface.
+/// A 48 pt toolbar control: an SF Symbol on a coloured, rounded surface; 46 pt in the landscape strip (`mpxToolHeight`).
 struct MPXTool: View {
     let symbol: String
     let label: String
     let fill: Color
     var tint: Color = .white
     let action: () -> Void
+    @Environment(\.mpxToolHeight) private var toolHeight
     var body: some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.title3.bold()).foregroundStyle(tint).frame(maxWidth: .infinity, minHeight: 48, maxHeight: 48)
+            Image(systemName: symbol).font(.title3.bold()).foregroundStyle(tint).frame(maxWidth: .infinity, minHeight: toolHeight, maxHeight: toolHeight)
                 .background(fill, in: RoundedRectangle(cornerRadius: 12))
         }.buttonStyle(.plain).accessibilityLabel(label)
     }
@@ -392,6 +384,13 @@ struct MPXGuideAction {
 /// paragraph from the reading edge, full-width secondary actions, and Back / Next in one row at the bottom (mirrored for right
 /// to left). The X closes at once. Help cards have only the X. Android d0bed3b `navigationCount`: the bottom row holds only the
 /// navigation that exists (one action fills it) and is left out without any; b58f0d5: 16 pt above it.
+///
+/// Android 7a00c49 (v36 final QA: on the "Learn how to play" cards "Try it yourself" and "Show me" sat below the fold): a landscape
+/// card is short and wide (at most 760 wide and 620 tall, as Android's window), its title has 6 pt above and below (portrait 10),
+/// and the text is whole in its own column where it can be: from 18 pt down to 14 pt (`GuideFit`), and only a text still taller
+/// scrolls, fading out over 28 pt at the edge it continues past. The control selector (`extra`) or, without it, the secondary
+/// actions take a column beside the text (in the reader's direction; widths 1:1 with the selector, 3:2 for the text without it);
+/// with the selector the actions join the bottom row, so the selector has the whole column. Portrait keeps one column.
 struct MPXGuideCard: View {
     let title: String
     let message: String
@@ -399,55 +398,99 @@ struct MPXGuideCard: View {
     var back: MPXGuideAction? = nil
     var next: MPXGuideAction? = nil
     /// Android 0b03418 / 84008a8 GuideDialog `extra`: an optional control under the text (the tutorial's control difficulty
-    /// selector); on a landscape screen it gets its own column beside the text (in the reader's direction), so it is never hidden
-    /// below the fold, and the card may be 760 wide instead of 430.
+    /// selector); on a landscape screen it gets its own column beside the text.
     var extra: AnyView? = nil
     let close: () -> Void
-    @Environment(\.verticalSizeClass) private var verticalSize
-    private var side: Bool { extra != nil && verticalSize == .compact }
     var body: some View {
-        VStack(spacing: 0) {
+        // Android `landscape`: the screen wider than tall; here the room the card is shown in.
+        GeometryReader { geo in
+            card(landscape: geo.size.width > geo.size.height, room: geo.size)
+                .frame(width: geo.size.width, height: geo.size.height)
+        }
+    }
+    private func card(landscape: Bool, room: CGSize) -> some View {
+        let side = landscape && (extra != nil || !actions.isEmpty)
+        let bottom: [MPXGuideAction] = (side && extra != nil ? actions : []) + [back, next].compactMap { $0 }
+        return VStack(spacing: 0) {
             ZStack(alignment: .topTrailing) {
                 Text(title).font(.system(size: 24, weight: .bold)).foregroundStyle(MPXGuideStyle.heading).multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity).padding(.horizontal, 46).padding(.vertical, 10)
+                    .frame(maxWidth: .infinity).padding(.horizontal, 46).padding(.vertical, landscape ? 6 : 10)
                 Button(action: close) {
                     Image("minik_close").resizable().scaledToFit().padding(10).frame(width: 48, height: 48)
                 }.buttonStyle(.plain).accessibilityLabel(MPText.t("Close", "סגירה", MPText.language == "he"))
             }
-            if side, let extra {
-                HStack(alignment: .top, spacing: 16) {
-                    ViewThatFits(in: .vertical) {
-                        content
-                        ScrollView { content }
-                    }.frame(maxWidth: .infinity)
-                    ScrollView { extra.padding(.vertical, 12).padding(.trailing, 8).padding(.leading, 2) }.frame(maxWidth: .infinity)
-                }
+            if landscape {
+                landscapeBody(side: side).frame(maxHeight: .infinity)
             } else {
                 ViewThatFits(in: .vertical) {
                     content
                     ScrollView { content }
                 }
             }
-            if back != nil || next != nil {
+            if !bottom.isEmpty {
                 HStack(spacing: 12) {
-                    if let back { button(back) }
-                    if let next { button(next) }
+                    ForEach(bottom.indices, id: \.self) { button(bottom[$0]) }
                 }.padding(.top, MPSpacing.actionTop)
             }
         }
         .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 16)
-        .frame(maxWidth: side ? 760 : 430)
+        .frame(maxWidth: landscape ? 760 : 430)
+        .frame(height: landscape ? max(0, min(room.height - 24, 620)) : nil)
         .background(Color(red: 1, green: 250 / 255, blue: 242 / 255), in: RoundedRectangle(cornerRadius: 24))
         .shadow(radius: 10).padding(12)
     }
     private var content: some View {
         VStack(spacing: 16) {
-            Text(message).font(.system(size: 18)).foregroundStyle(MPXGuideStyle.ink).lineSpacing(3).multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
-            if !side, let extra { extra }
+            messageText(GuideFit.from)
+            if let extra { extra }
             ForEach(actions.indices, id: \.self) { button(actions[$0]) }
         }
         .padding(.horizontal, 2).padding(.vertical, 12)
+    }
+    private func messageText(_ size: Double) -> some View {
+        Text(message).font(.system(size: CGFloat(size))).foregroundStyle(MPXGuideStyle.ink).lineSpacing(3).multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+    }
+    /// Landscape: the text column, and beside it (when there is one) the selector or the actions.
+    @ViewBuilder private func landscapeBody(side: Bool) -> some View {
+        if side {
+            GeometryReader { columns in
+                let spacing: CGFloat = 16
+                let textWidth = max(0, (columns.size.width - spacing) * (extra != nil ? 0.5 : 0.6))
+                HStack(alignment: .top, spacing: spacing) {
+                    fittedText.frame(width: textWidth)
+                    VStack(spacing: 0) {
+                        if let extra {
+                            MPXFadingScroll { extra.padding(.vertical, 12).padding(.trailing, 8).padding(.leading, 2) }
+                        } else {
+                            // The actions keep their whole height: only the text scrolls.
+                            ForEach(actions.indices, id: \.self) { i in button(actions[i]).padding(.top, i == 0 ? 12 : MPSpacing.actionTop) }
+                            Spacer(minLength: 0)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                }
+            }
+        } else {
+            fittedText
+        }
+    }
+    /// The text whole in its column where it can be (`GuideFit`, 18 pt down to 14 pt); still taller, it scrolls.
+    private var fittedText: some View {
+        GeometryReader { box in
+            let width = max(1, Double(box.size.width) - 4), room = Double(box.size.height) - 24
+            let size = GuideFit.size(GuideFit.from, GuideFit.least, GuideFit.step, room) { MPXGuideCard.textHeight(message, $0, width) }
+            MPXFadingScroll { messageText(size).padding(.horizontal, 2).padding(.vertical, 12) }
+        }
+    }
+    /// The message's height at `size` points in `width` (the card's 18 pt text with 3 pt between lines).
+    static func textHeight(_ text: String, _ size: Double, _ width: Double) -> Double {
+        let style = NSMutableParagraphStyle()
+        style.lineSpacing = 3
+        let rect = (text as NSString).boundingRect(with: CGSize(width: width, height: .greatestFiniteMagnitude),
+                                                   options: [.usesLineFragmentOrigin, .usesFontLeading],
+                                                   attributes: [.font: UIFont.systemFont(ofSize: CGFloat(size)), .paragraphStyle: style], context: nil)
+        return Double(ceil(rect.height))
     }
     private func button(_ item: MPXGuideAction) -> some View {
         Button(action: item.action) {
@@ -458,6 +501,37 @@ struct MPXGuideCard: View {
                 .background(item.fill, in: RoundedRectangle(cornerRadius: 14))
         }.buttonStyle(.plain)
     }
+}
+
+/// Android `setVerticalFadingEdgeEnabled` / `setFadingEdgeLength(28dp)` (GuideDialog 7a00c49): a vertical scroll whose content fades
+/// out over 28 pt at an edge it continues past.
+struct MPXFadingScroll<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    @State private var frame = CGRect.zero
+    private static var space: String { "mpxFadingScroll" }
+    var body: some View {
+        GeometryReader { box in
+            let height = box.size.height
+            let above = min(1, max(0, -frame.minY / 28)), below = min(1, max(0, (frame.maxY - height) / 28))
+            let edge = height > 0 ? min(0.5, 28 / height) : 0
+            ScrollView {
+                content().background(GeometryReader { inner in
+                    Color.clear.preference(key: MPXFadingScrollKey.self, value: inner.frame(in: .named(Self.space)))
+                })
+            }
+            .coordinateSpace(.named(Self.space))
+            .onPreferenceChange(MPXFadingScrollKey.self) { frame = $0 }
+            .mask {
+                LinearGradient(stops: [.init(color: .black.opacity(1 - above), location: 0), .init(color: .black, location: edge),
+                                       .init(color: .black, location: 1 - edge), .init(color: .black.opacity(1 - below), location: 1)],
+                               startPoint: .top, endPoint: .bottom)
+            }
+        }
+    }
+}
+private struct MPXFadingScrollKey: PreferenceKey {
+    static let defaultValue = CGRect.zero
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) { value = nextValue() }
 }
 
 /// A system share sheet for a text.

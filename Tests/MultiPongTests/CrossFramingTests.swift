@@ -1,7 +1,7 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android cross/CrossFramingTest.kt (MinikCrossPong e7fb968, 2039041, 0a88c47; final at 91541e1): the follow camera's framing
+// Android cross/CrossFramingTest.kt (MinikCrossPong e7fb968, 2039041, 0a88c47, 91541e1; final at 7a00c49): the follow camera's framing
 // rules, the same cases and numbers. Name map: Kotlin `Box` -> `CrossBox`, `Shot` -> `CrossShot`, `FramingInput` ->
 // `CrossFramingInput`, the SCREAMING constants -> camelCase (`ASSIST_ZOOM` -> `assistZoom`, `PORTRAIT_TILT` -> `portraitTilt`).
 final class CrossFramingTests: XCTestCase {
@@ -316,5 +316,16 @@ final class CrossFramingTests: XCTestCase {
         XCTAssertEqual(1.0, s.zoom, accuracy: 1e-9)
         // Below the whole table (after a relayout) the hysteresis never holds it there.
         XCTAssertEqual(1.0, CrossFraming.hold(CrossShot(0.9, 500, 1000), held, 0.0).zoom, accuracy: 0)
+    }
+
+    /// v36 final QA: landscape follow mode showed the table at 37-43 % of the width and smaller players than the whole table
+    /// (56-57 %). Its picture at rest is now the whole table's (the same projection and fit), never smaller.
+    // Kotlin: landscapeFollowAtRestIsTheWholeTable (7a00c49)
+    func testLandscapeFollowAtRestIsTheWholeTable() {
+        for players in 2...4 {
+            XCTAssertEqual(CrossProjection.of(players, landscape: true, follow: false), CrossProjection.of(players, landscape: true, follow: true))
+        }
+        // Portrait keeps its own equal-sized follow courts.
+        XCTAssertNotEqual(CrossProjection.of(4, landscape: false, follow: false), CrossProjection.of(4, landscape: false, follow: true))
     }
 }

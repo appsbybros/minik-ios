@@ -30,8 +30,8 @@ final class LanguageCoverageTests: XCTestCase {
         XCTAssertFalse(MPText.covers("A text that is in no catalog"))
         // iOS: the iOS-only rows (owner decision 2026-11-10) count too, before an Android template that would fill English words.
         MPText.configure("es")
-        XCTAssertTrue(MPText.covers("Fit all players"))
-        XCTAssertEqual("Ver a todos los jugadores", MPText.t("Fit all players", "כל השחקנים במסך", false))
+        XCTAssertTrue(MPText.covers("Playing now"))
+        XCTAssertEqual("Jugando ahora", MPText.t("Playing now", "משחקים עכשיו", false))
     }
 
     // Kotlin: controlLevelNamesDifferInEveryLanguage

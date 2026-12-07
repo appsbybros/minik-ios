@@ -1,7 +1,7 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android cross/RallyMessagesTest.kt (MinikCrossPong 0a88c47).
+// Android cross/RallyMessagesTest.kt (MinikCrossPong 0a88c47; right-to-left isolates 5d4719b, no-break point lines 7a00c49).
 /// Owner report v36 items 1, 18.1, 18.2 and 21.1: every rally message says exactly what the scoreboard did.
 final class RallyMessagesTests: XCTestCase {
     override func tearDown() {
@@ -26,13 +26,13 @@ final class RallyMessagesTests: XCTestCase {
         let missed = outcomeOf(.missed, 1, 0, nil, [0, 1], [2, 3])
         let out = outcomeOf(.out, 1, nil, 1, [1, 0], [3, 2])
         let net = outcomeOf(.net, 0, nil, 0, [0, 1], [2, 3])
-        XCTAssertEqual("Your serve was not legal: Minik +1", CrossText.outcome(badServe, names: duel, local: 0, hebrew: false, classic: true))
-        XCTAssertEqual("You missed Minik's shot: Minik +1", CrossText.outcome(missed, names: duel, local: 0, hebrew: false, classic: true))
-        XCTAssertEqual("Minik's shot landed out: You +1", CrossText.outcome(out, names: duel, local: 0, hebrew: false, classic: true))
-        XCTAssertEqual("You hit the net: Minik +1", CrossText.outcome(net, names: duel, local: 0, hebrew: false, classic: true))
-        XCTAssertEqual("ההגשה שלכם לא חוקית: מיניק \u{200E}+1", CrossText.outcome(badServe, names: duelHe, local: 0, hebrew: true, classic: true))
-        XCTAssertEqual("החמצתם את החבטה של מיניק: מיניק \u{200E}+1", CrossText.outcome(missed, names: duelHe, local: 0, hebrew: true, classic: true))
-        XCTAssertEqual("הכדור של מיניק יצא מהשולחן: אתם \u{200E}+1", CrossText.outcome(out, names: duelHe, local: 0, hebrew: true, classic: true))
+        XCTAssertEqual("Your serve was not legal: Minik\u{00A0}+1", CrossText.outcome(badServe, names: duel, local: 0, hebrew: false, classic: true))
+        XCTAssertEqual("You missed Minik's shot: Minik\u{00A0}+1", CrossText.outcome(missed, names: duel, local: 0, hebrew: false, classic: true))
+        XCTAssertEqual("Minik's shot landed out: You\u{00A0}+1", CrossText.outcome(out, names: duel, local: 0, hebrew: false, classic: true))
+        XCTAssertEqual("You hit the net: Minik\u{00A0}+1", CrossText.outcome(net, names: duel, local: 0, hebrew: false, classic: true))
+        XCTAssertEqual("ההגשה שלכם לא חוקית: מיניק\u{00A0}\u{200E}+1", CrossText.outcome(badServe, names: duelHe, local: 0, hebrew: true, classic: true))
+        XCTAssertEqual("החמצתם את החבטה של מיניק: מיניק\u{00A0}\u{200E}+1", CrossText.outcome(missed, names: duelHe, local: 0, hebrew: true, classic: true))
+        XCTAssertEqual("הכדור של מיניק יצא מהשולחן: אתם\u{00A0}\u{200E}+1", CrossText.outcome(out, names: duelHe, local: 0, hebrew: true, classic: true))
         for lang in ["es", "ar", "hi", "nl"] {
             MPText.configure(lang)
             for x in [badServe, missed, out, net] {
@@ -60,25 +60,28 @@ final class RallyMessagesTests: XCTestCase {
         func en(_ x: CrossRallyOutcome) -> String { CrossText.outcome(x, names: table, local: 0, hebrew: false) }
         func he(_ x: CrossRallyOutcome) -> String { CrossText.outcome(x, names: tableHe, local: 0, hebrew: true) }
         let badReturn = outcomeOf(.out, 1, nil, 1, [1, -1, 0, 0], [3, 1, 0, 0])
-        XCTAssertEqual("Minik's shot landed out: You +1, Minik \u{2212}1", en(badReturn))
-        XCTAssertEqual("הכדור של מיניק יצא מהשולחן: אתם \u{200E}+1, מיניק \u{200E}\u{2212}1", he(badReturn))
+        XCTAssertEqual("Minik's shot landed out: You\u{00A0}+1, Minik\u{00A0}\u{2212}1", en(badReturn))
+        XCTAssertEqual("הכדור של מיניק יצא מהשולחן: \u{2067}אתם\u{00A0}\u{200E}+1\u{2069}, \u{2067}מיניק\u{00A0}\u{200E}\u{2212}1\u{2069}", he(badReturn))
         let badReturnAtZero = outcomeOf(.net, 1, nil, 1, [1, 0, 0, 0], [3, 0, 0, 0], floored: true)
-        XCTAssertEqual("Minik hit the net: You +1, Minik stays at 0", en(badReturnAtZero))
-        XCTAssertEqual("פגיעה ברשת של מיניק: אתם \u{200E}+1, מיניק נשאר/ת ב־0", he(badReturnAtZero))
+        XCTAssertEqual("Minik hit the net: You\u{00A0}+1, Minik stays at 0", en(badReturnAtZero))
+        XCTAssertEqual("פגיעה ברשת של מיניק: \u{2067}אתם\u{00A0}\u{200E}+1\u{2069}, \u{2067}מיניק נשאר/ת ב־0\u{2069}", he(badReturnAtZero))
         let mineAtZero = outcomeOf(.ownSide, 0, nil, 0, [0, 0, 1, 0], [0, 0, 1, 0], floored: true)
-        XCTAssertEqual("Your shot landed on your own side: Kyra +1, You stay at 0", en(mineAtZero))
-        XCTAssertEqual("הכדור שלכם נחת בצד שלכם: קיירה \u{200E}+1, אתם נשארים ב־0", he(mineAtZero))
+        XCTAssertEqual("Your shot landed on your own side: Kyra\u{00A0}+1, You stay at 0", en(mineAtZero))
+        XCTAssertEqual("הכדור שלכם נחת בצד שלכם: \u{2067}קיירה\u{00A0}\u{200E}+1\u{2069}, \u{2067}אתם נשארים ב־0\u{2069}", he(mineAtZero))
         let badServe = outcomeOf(.badServe, 2, nil, 2, [0, 0, -1, 0], [0, 0, 1, 0])
         XCTAssertEqual("Kyra's serve was not legal: \u{2212}1", en(badServe))
         let badServeAtZero = outcomeOf(.badServe, 0, nil, 0, [0, 0, 0, 0], [0, 0, 0, 0], floored: true)
         XCTAssertEqual("Your serve was not legal (already at 0 — no change)", en(badServeAtZero))
         XCTAssertEqual("ההגשה שלכם לא חוקית (כבר ב־0, ללא שינוי)", he(badServeAtZero))
-        XCTAssertEqual("Flare missed your shot: You +1, Flare \u{2212}1", en(outcomeOf(.missed, 0, 3, nil, [1, 0, 0, -1], [1, 0, 0, 0])))
-        XCTAssertEqual("You missed Kyra's shot: Kyra +1, You \u{2212}1", en(outcomeOf(.missed, 2, 0, nil, [-1, 0, 1, 0], [0, 0, 1, 0])))
-        XCTAssertEqual("Flare missed Kyra's shot: Kyra +1, Flare stays at 0",
+        XCTAssertEqual("Flare missed your shot: You\u{00A0}+1, Flare\u{00A0}\u{2212}1", en(outcomeOf(.missed, 0, 3, nil, [1, 0, 0, -1], [1, 0, 0, 0])))
+        XCTAssertEqual("You missed Kyra's shot: Kyra\u{00A0}+1, You\u{00A0}\u{2212}1", en(outcomeOf(.missed, 2, 0, nil, [-1, 0, 1, 0], [0, 0, 1, 0])))
+        XCTAssertEqual("Flare missed Kyra's shot: Kyra\u{00A0}+1, Flare stays at 0",
                        en(outcomeOf(.missed, 2, 3, nil, [0, 0, 1, 0], [0, 0, 1, 0], floored: true)))
         MPText.configure("ar")
         XCTAssertTrue(CrossText.outcome(badReturn, names: table, local: 0, hebrew: false).contains("\u{060C} "))
+        // Each "name ±1" is its own right-to-left isolate: Latin names never join the two parts into one run.
+        XCTAssertTrue(CrossText.outcome(badReturn, names: table, local: 0, hebrew: false)
+            .hasSuffix(": \u{2067}You\u{00A0}\u{200E}+1\u{2069}\u{060C} \u{2067}Minik\u{00A0}\u{200E}\u{2212}1\u{2069}"))
     }
 
     // Kotlin: eliminationMessagesSpeakToTheLocalPlayerAndNameThePointWon
@@ -87,19 +90,19 @@ final class RallyMessagesTests: XCTestCase {
         let threeHe = Array(tableHe.prefix(3))
         let out = CrossRallyOutcome(rallyId: 3, kind: .out, striker: 0, receiver: nil, faultOwner: 0, deltas: [0, 1, 0], scoresAfter: [0, 2, 1],
                                     floored: true, nextServer: 1, winner: nil, eliminated: 0)
-        XCTAssertEqual("You dropped below zero and are out! (error at 0) · Minik +1", CrossText.outcome(out, names: three, local: 0, hebrew: false))
-        XCTAssertEqual("ירדתם מתחת לאפס ויצאתם מהמשחק! (טעות ב־0) · מיניק \u{200E}+1", CrossText.outcome(out, names: threeHe, local: 0, hebrew: true))
+        XCTAssertEqual("You dropped below zero and are out! (error at 0) · Minik\u{00A0}+1", CrossText.outcome(out, names: three, local: 0, hebrew: false))
+        XCTAssertEqual("ירדתם מתחת לאפס ויצאתם מהמשחק! (טעות ב־0) · מיניק\u{00A0}\u{200E}+1", CrossText.outcome(out, names: threeHe, local: 0, hebrew: true))
         var kyraOut = out
         kyraOut.striker = 2
         kyraOut.faultOwner = 2
         kyraOut.eliminated = 2
-        XCTAssertEqual("Kyra dropped below zero and is out! (error at 0) · Minik +1", CrossText.outcome(kyraOut, names: three, local: 0, hebrew: false))
+        XCTAssertEqual("Kyra dropped below zero and is out! (error at 0) · Minik\u{00A0}+1", CrossText.outcome(kyraOut, names: three, local: 0, hebrew: false))
         let reached = CrossRallyOutcome(rallyId: 4, kind: .missed, striker: 0, receiver: 1, faultOwner: nil, deltas: [1, -1, 0], scoresAfter: [5, 1, 0],
                                         floored: false, nextServer: 1, winner: nil, targetReached: 0)
         XCTAssertEqual("You reached 5! The player with the fewest points is out", CrossText.outcome(reached, names: three, local: 0, hebrew: false))
         XCTAssertEqual("הגעתם ל־5! מי שיש לו/ה הכי מעט נקודות יוצא/ת", CrossText.outcome(reached, names: threeHe, local: 0, hebrew: true))
         MPText.configure("nl")
-        XCTAssertEqual("Je zakte onder nul en ligt eruit! (fout bij 0) · Minik +1", CrossText.outcome(out, names: three, local: 0, hebrew: false))
+        XCTAssertEqual("Je zakte onder nul en ligt eruit! (fout bij 0) · Minik\u{00A0}+1", CrossText.outcome(out, names: three, local: 0, hebrew: false))
     }
 
     // Kotlin: aFinalDuelFixtureSaysSoUntilItsFirstPoint
@@ -178,7 +181,7 @@ final class RallyMessagesTests: XCTestCase {
         let point = try XCTUnwrap(playOut(duel, 6))
         let text = try XCTUnwrap(CrossText.finishedStatus(duel, names: ["You", "Flare"], last: point, hebrew: false, duelNext: false))
         XCTAssertEqual(CrossText.outcome(point, names: ["You", "Flare"], local: 0, hebrew: false, classic: true), text)
-        XCTAssertTrue(text.hasSuffix(" +1") && !text.contains("\u{2212}1"), text)
+        XCTAssertTrue(text.hasSuffix("\u{00A0}+1") && !text.contains("\u{2212}1"), text)
     }
 
     // Kotlin: teamMessagesNameWhoMissedOrErredAndWhichTeamScored
@@ -197,14 +200,14 @@ final class RallyMessagesTests: XCTestCase {
             let teams = try XCTUnwrap(e.teams)
             let scorer = try XCTUnwrap(e.geometry.seats.first(where: { o.deltas[$0] > 0 }))
             let ours = teams.same(0, scorer)
-            XCTAssertTrue(text.hasSuffix(ours ? ": your team +1" : ": the other team +1"), text)
+            XCTAssertTrue(text.hasSuffix(ours ? ": your team\u{00A0}+1" : ": the other team\u{00A0}+1"), text)
             let failed = o.loser ?? o.striker
             XCTAssertTrue(failed == 0 ? text.hasPrefix("You") : text.contains(names[failed]), text)
             let he = try XCTUnwrap(CrossText.teamOutcome(e, local: 0, names: ["אתם", "מיניק", "קיירה", "פלייר"], true))
-            XCTAssertTrue(he.hasSuffix(ours ? ": הקבוצה שלכם \u{200E}+1" : ": הקבוצה היריבה \u{200E}+1"), he)
+            XCTAssertTrue(he.hasSuffix(ours ? ": הקבוצה שלכם\u{00A0}\u{200E}+1" : ": הקבוצה היריבה\u{00A0}\u{200E}+1"), he)
             MPText.configure("es")
             let es = try XCTUnwrap(CrossText.teamOutcome(e, local: 0, names: names, false))
-            XCTAssertTrue(es.hasSuffix(ours ? ": tu equipo +1" : ": el otro equipo +1"), es)
+            XCTAssertTrue(es.hasSuffix(ours ? ": tu equipo\u{00A0}+1" : ": el otro equipo\u{00A0}+1"), es)
             MPText.configure("en")
             seen[ours ? "ours" : "theirs"] = text
         }
@@ -234,7 +237,7 @@ final class RallyMessagesTests: XCTestCase {
         }
         // Spanish, picked from the exact key: "You missed {0}'s shot" is never read as "{0} missed {1}'s shot".
         MPText.configure("es")
-        XCTAssertEqual("No devolviste el tiro de Minik: Minik +1, You \u{2212}1",
+        XCTAssertEqual("No devolviste el tiro de Minik: Minik\u{00A0}+1, You\u{00A0}\u{2212}1",
                        CrossText.outcome(outcomeOf(.missed, 1, 0, nil, [-1, 1, 0], [0, 1, 0]), names: ["You", "Minik", "Kyra"], local: 0, hebrew: false))
     }
 

@@ -1,6 +1,6 @@
 import Foundation
 
-// Android cross/CrossStance.kt (MinikCrossPong 0b03418, v36 round): CrossStance and CrossTiming.
+// Android cross/CrossStance.kt (MinikCrossPong 0b03418, v36 round; landscape strip 5d4719b): CrossStance and CrossTiming.
 
 /// Where a player stands and which hand returns the ball, in the seat's own frame (u lateral, toward the right hand). The engine
 /// keeps the local player's forehand racket point (the "anchor"); the body stands `hand` to its left. A ball on the body's right
@@ -34,6 +34,11 @@ enum CrossStance {
         return back + houseForehandBias < fore
     }
     static let houseForehandBias = 0.05
+    /// Android 5d4719b `BACKHAND_LEFT`: the leftmost anchor at which a backhand can meet a ball: the ball is left of the body and
+    /// no further left than the strike zone's edge, so the body stands inside the zone (`anchorLeft` + `hand`). Further left a
+    /// swing can only miss; the landscape camera keeps no room for a backhand there, and none is drawn (v36 duel framing).
+    static let backhandLeft = anchorLeft + hand
+    static func backhandMeetsBall(_ anchorU: Double) -> Bool { anchorU >= backhandLeft - 1e-9 }
 }
 
 /// When the local player's tap or swipe may start a return, by control level, around the planned contact (the ball near the end

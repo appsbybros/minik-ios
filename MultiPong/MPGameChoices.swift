@@ -156,27 +156,39 @@ enum MPGameTips {
 }
 
 /// Android `GameNotice`: a short notice over the game (tips, camera changes). It wraps to as many lines as the text needs and
-/// never takes touches, so play continues under it. Portrait only on iOS for now: Android shows a landscape notice only in the
-/// landscape tip slot beside the scores, and the iOS landscape top band has no such slot yet, so `show` returns false there (as
-/// Android does without a slot). The later landscape strip step gives it its slot here.
+/// never takes touches, so play continues under it. Portrait: 96 pt above the bottom (MPXGameNoticeView). Android 5d4719b
+/// (v36 owner: in landscape nothing but the strip covers the court): in landscape it takes the strip status's place for its few
+/// seconds (MPXStrip, `slot`; the status returns after), at a smaller size if needed (15 pt down to 11 pt), or is not shown at
+/// all: `show` returns false, so a tip that does not fit is not counted as seen (it waits for a later game).
 @MainActor final class MPXGameNotice: ObservableObject {
     static let shared = MPXGameNotice()
     @Published private(set) var text: String?
+    /// The notice on screen is in the strip's status place (Android `coverStatus`).
+    @Published private(set) var inStrip = false
+    /// Android `MatchSceneLayout.noticeSlot`: the landscape strip status's box, set by MPXStrip while it is on screen (nil in
+    /// portrait and off the game screens).
+    var slot: CGSize?
     private var serial = 0
     @discardableResult func show(_ text: String, seconds: Double) -> Bool {
-        if MPOrientationChoice.isLandscape { return false }
+        let landscape = MPOrientationChoice.isLandscape || slot != nil
+        if landscape {
+            guard let slot, MPXStripText.fitInBox(text, Double(slot.width), Double(slot.height), base: MPXStripText.noticeSize,
+                                                  floor: MPXStripText.noticeFloor, bold: false).fits else { return false }
+        }
         serial += 1
         let mine = serial
+        inStrip = landscape
         self.text = text
         Task { [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(max(0, seconds) * 1_000_000_000))
             guard let self, self.serial == mine else { return }
             self.text = nil
+            self.inStrip = false
         }
         return true
     }
-    /// Android `hide` and `orientation(landscape)`: the notice goes away (the screen turned or closed).
-    func hide() { serial += 1; if text != nil { text = nil } }
+    /// Android `hide` and `orientation(landscape)`: the notice goes away (the screen turned or closed); the status returns.
+    func hide() { serial += 1; if text != nil { text = nil }; if inStrip { inStrip = false } }
 }
 
 /// Where a game screen shows `MPXGameNotice` (Android: 96 dp above the bottom, centred, at most 520 dp wide).
@@ -188,7 +200,7 @@ struct MPXGameNoticeView: View {
             let wide = geo.size.width > geo.size.height
             ZStack(alignment: .bottom) {
                 Color.clear
-                if !wide, let text = notice.text {
+                if !wide, !notice.inStrip, let text = notice.text {
                     Text(text).font(.system(size: 15)).foregroundStyle(.white).multilineTextAlignment(.center)
                         .padding(.horizontal, 18).padding(.vertical, 12)
                         .frame(maxWidth: 520)
@@ -200,7 +212,8 @@ struct MPXGameNoticeView: View {
                 }
             }
             .animation(.easeInOut(duration: 0.2), value: notice.text)
-            .onChange(of: wide) { _, landscape in if landscape { notice.hide() } }
+            // Android `GameNotice.orientation`: a notice placed for the other orientation goes away when the screen turns.
+            .onChange(of: wide) { _, landscape in if notice.text != nil && notice.inStrip != landscape { notice.hide() } }
         }
         .allowsHitTesting(false)
     }

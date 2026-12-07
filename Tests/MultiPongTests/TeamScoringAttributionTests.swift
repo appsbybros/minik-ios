@@ -1,7 +1,7 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android cross/TeamScoringAttributionTest.kt (MinikCrossPong 0a88c47).
+// Android cross/TeamScoringAttributionTest.kt (MinikCrossPong 0a88c47; no-break point line 7a00c49).
 /// Owner report v36 item 21.3: "our team's points seemed to go to the other team". Thousands of simulated team rallies (2 against
 /// 2 and 2 against 1, house players only and with a scripted local player); for every rally the player who failed is worked out
 /// again from the raw ball events (contacts, bounces, nets), independently of the referee, and the point must go to the other
@@ -75,8 +75,8 @@ final class TeamScoringAttributionTests: XCTestCase {
                     XCTAssertEqual(expected, o.deltas, "rally \(o.rallyId): the other team scores: \(o)")
                     let localSeat = e.localSeat ?? 0
                     let text = try XCTUnwrap(CrossText.teamOutcome(e, local: localSeat, names: names, false))
-                    XCTAssertEqual(!teams.same(localSeat, failed), text.hasSuffix(": your team +1"), text)
-                    XCTAssertEqual(teams.same(localSeat, failed), text.hasSuffix(": the other team +1"), text)
+                    XCTAssertEqual(!teams.same(localSeat, failed), text.hasSuffix(": your team\u{00A0}+1"), text)
+                    XCTAssertEqual(teams.same(localSeat, failed), text.hasSuffix(": the other team\u{00A0}+1"), text)
                     // The message names who missed or erred (owner report v36 item 21.3).
                     XCTAssertTrue(failed == localSeat ? text.hasPrefix("You") : text.contains(names[failed]), text)
                     if o.kind == .missed, let receiver = o.receiver, e.seats[receiver].kind == .house {

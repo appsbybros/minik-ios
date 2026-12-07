@@ -247,7 +247,7 @@ struct MPXJourneyResult: Equatable {
         // progress / lives line last (`MPHudLines.progressLine` in the view).
         let controlsText: String? = p == nil ? nil : controls()
         let progress: String? = p == nil ? nil : score
-        let line = [title, tip] + (controlsText.map { [$0 + " · \u{2066}" + score + "\u{2069}"] } ?? [])
+        let line = [title, tip] + (controlsText.map { [MPHudLines.together($0, score)] } ?? [])
         let joined = line.joined(separator: "\n")
         if hud != joined {
             hud = joined
@@ -608,7 +608,10 @@ struct MPXJourneyResult: Equatable {
     }
     /// Android e7fb968 CrossJourneyActivity toolbar: Back, Pause, Help, the camera (CameraChoice) and, on a phone, rotate.
     private var game: some View {
-        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 5 : 4) {
+        // Android 5d4719b: in the landscape strip the hud is one paragraph (title · tip · controls and progress), 16 pt bold down to
+        // what fits, centred, on its own dark panel.
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 5 : 4,
+                       strip: MPXStripSpec(status: MPXStripStatus(text: model.hud, size: 16, fill: MPXMenu.hud, corner: 14, alignment: .center), court: model.court)) {
             MPXTool(symbol: MPText.rtl ? "arrow.right" : "arrow.left", label: tr("Back", "חזרה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.back() }
             MPXTool(symbol: model.paused ? "play.fill" : "pause.fill", label: model.paused ? tr("Continue", "המשך") : tr("Pause", "השהיה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.togglePause() }
             MPXTool(symbol: "questionmark", label: tr("Help", "עזרה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.showHelp() }
@@ -629,8 +632,7 @@ struct MPXJourneyResult: Equatable {
     /// rounded panel, every line centred: the title 1.15 times larger, the explanation right below it and (practice) the controls /
     /// progress / lives line last, 5 pt lower (`MPHudLines.progressLine`: one line when it fits, else broken before the progress).
     /// In portrait the panel keeps a fixed slot of three lines (team match) or four (practice) plus the larger title and the gap,
-    /// so a changing hint never resizes it and never moves the table; in the landscape top band (MPXMatchLayout) it keeps to three
-    /// lines, a little smaller when needed, until the landscape HUD strip places it.
+    /// so a changing hint never resizes it and never moves the table. Landscape: the strip shows `model.hud` (MPXStrip).
     private func hudView(wide: Bool) -> some View {
         let font = UIFont.systemFont(ofSize: 16, weight: .bold)
         let practice = model.hudControls != nil
