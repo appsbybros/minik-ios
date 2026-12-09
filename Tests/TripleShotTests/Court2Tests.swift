@@ -10,6 +10,7 @@ import XCTest
 // Values that go through dp() exist for densities 1, 2 and 3 (index 0, 1, 2); other densities skip those tests.
 // The court is used unattached and unlaid-out (width = height = 0) unless stated: none of the functions under test
 // needs a layout, and AndroidKitTestLoop's fake clock makes every System.nanoTime() deadline exact.
+// Android 26e145b (0a6af6d): the 1-on-1 dead ball (game/OneOnOneTakeBack) is covered after resolveOneOnOneDeadBall.
 final class Court2Tests: XCTestCase {
     private let T0: Int64 = 1_000_000_000_000
 
@@ -523,6 +524,68 @@ final class Court2Tests: XCTestCase {
         states.removeAll()
         court.resolveOneOnOneDeadBall()
         XCTAssertEqual(states, [])
+    }
+
+    /// Android 26e145b (0a6af6d, game/OneOnOneTakeBack): the ball that went out rolls on as the dead ball and stays
+    /// drawn until a player takes it back; a hand-off clears it, and outside 1-on-1 there is none.
+    func testAnOutOfBoundsBallRollsOnAsTheDeadBall() {
+        let court = TripleShotCourtView()
+        court.layout(0, 0, 1080, 2340)
+        court.setOneOnOneEnabled(enabled: true)
+        let loose = TripleShotLooseBall(start: CourtPoint(x: 8, y: TripleShotLooseBall.RADIUS, z: 2),
+                                        velocity: CourtPoint(x: 1.5, y: 0, z: 0))
+        court.oneOnOneLooseBallActive = true
+        court.oneOnOneLooseBallLastOwnerHuman = true
+        court.worldLooseBall = loose
+        court.resolveOneOnOneDeadBall()
+        XCTAssertFalse(court.oneOnOneLooseBallActive)
+        XCTAssertNil(court.worldLooseBall)
+        XCTAssertTrue(court.oneOnOneDeadBall === loose, "the same ball rolls on")
+        XCTAssertFalse(court.oneOnOneDeadBallRestLogged)
+        XCTAssertEqual(court.oneOnOneDeadBallAgeS, 0)
+        XCTAssertFalse(court.ballVisible)
+        XCTAssertFalse(court.botBallVisible)
+        // Whoever gets the ball has it in his hands: the dead ball is gone.
+        court.oneOnOneGiveBallToHuman()
+        XCTAssertNil(court.oneOnOneDeadBall)
+        // Not from a point that is not a number; a speed that is not a number falls straight down; never below the floor.
+        court.startOneOnOneDeadBall(start: CourtPoint(x: Float.nan, y: 1, z: 0), velocity: CourtPoint(x: 0, y: 0, z: 0),
+                                    reason: "test")
+        XCTAssertNil(court.oneOnOneDeadBall)
+        court.startOneOnOneDeadBall(start: CourtPoint(x: 0, y: 0.01, z: 0), velocity: CourtPoint(x: Float.infinity, y: 0, z: 0),
+                                    reason: "test")
+        XCTAssertEqual(court.oneOnOneDeadBall?.velocity, CourtPoint(x: 0, y: -1, z: 0))
+        XCTAssertEqual(court.oneOnOneDeadBall?.position.y, ReboundPhysics.BALL_RADIUS)
+        court.clearOneOnOneDeadBall()
+        XCTAssertNil(court.oneOnOneDeadBall)
+        // Outside 1-on-1 there is no dead ball.
+        court.oneOnOneEnabled = false
+        court.startOneOnOneDeadBall(start: CourtPoint(x: 0, y: 1, z: 0), velocity: CourtPoint(x: 0, y: 0, z: 0), reason: "test")
+        XCTAssertNil(court.oneOnOneDeadBall)
+    }
+
+    /// Android 26e145b (0a6af6d, game/OneOnOneTakeBack): after a basket the ball stays on the floor; at the check the
+    /// player who gets the ball walks to it, picks it up and dribbles it out to his check spot, and the check goes on
+    /// once both players are there.
+    func testTheDeadBallIsTakenBackBeforeTheCheck() {
+        let court = TripleShotCourtView()
+        court.layout(0, 0, 1080, 2340)
+        court.setOneOnOneEnabled(enabled: true)
+        let hoop = court.worldHoop()
+        court.startOneOnOneDeadBall(start: CourtPoint(x: hoop.x + 1.5, y: ReboundPhysics.BALL_RADIUS, z: hoop.z + 1.2),
+                                    velocity: CourtPoint(x: 0, y: 0, z: 0), reason: "test")
+        XCTAssertNotNil(court.oneOnOneDeadBall)
+        var ended = 0
+        court.resetOneOnOneCheckPositions(humanOffense: true, animate: true, onEnd: { ended += 1 })
+        XCTAssertEqual(ended, 0, "the players walk first")
+        XCTAssertNotNil(court.oneOnOneDeadBall, "still on the floor until he gets there")
+        AndroidKitTestLoop.advance(millis: 15_000)
+        XCTAssertEqual(ended, 1)
+        XCTAssertNil(court.oneOnOneDeadBall, "picked up")
+        XCTAssertEqual(court.sharedHorseBallOwner, TripleShotCourtView.SharedBallOwner.HUMAN)
+        let check = court.sourcePointToView(sourceX: 430, sourceY: 1240)
+        XCTAssertEqual(court.playerX, check.x, accuracy: 0.01)
+        XCTAssertEqual(court.playerFootY, check.y, accuracy: 0.01)
     }
 
     // MARK: - Move timings (Kotlin 3457-3563, 3680-3759): exact ms from the JVM

@@ -1,10 +1,12 @@
 import Foundation
 
-// Port of view/TripleShotHandSockets.kt (Android 6b21d6b, new in ac5edd6), statement by statement. 6b21d6b (30884dd,
+// Port of view/TripleShotHandSockets.kt (Android 26e145b, new in ac5edd6), statement by statement. 6b21d6b (30884dd,
 // 2720e9a, 7a66b3d, 9936142): `hands` falls back to the three-quarter pictures (BasketballDiagonalArt) and the drawn
 // left-side pictures (BasketballLeftArt); the reaching side of the front and back steal pictures (`stealReachSide`),
 // the ball in three of Dunkicorn's shot pictures (`shotBall`) and Flare's two side pictures drawn facing left
-// (`drawnFacingLeft`) are new.
+// (`drawnFacingLeft`) are new. 26e145b (90c1a97): Comet's, Gaya's and Kyra's dribble hand points moved to the hand;
+// the two palms of every shot picture before the release (`shotPalms`, the table `shotPalmsTable` here, for
+// game/ShotGrip), which replace two of Dunkicorn's three `shotBall` points.
 // Kotlin `object TripleShotHandSockets` -> an enum with static members. Drawable ids are their Android resource names
 // (R.drawable.x is a String, DESIGN 2.7); `FloatArray` is `[Float]` with the same Float literals. The Kotlin
 // `private val hands by lazy` table is the static `handTable` here (a stored property and a method may not share the
@@ -18,6 +20,8 @@ import Foundation
  * Read from the drawn pixels (outermost point of each arm between 40% and 67% of the body height, followed down
  * the hand) and checked by eye on every picture; hair, tails and hidden back hands were corrected by hand.
  * Pictures without an entry keep the older fixed dribble position.
+ * 2026-12-09: zephyr's, kyra's and kyra_original's points that sat on an elbow, a sleeve, a wing or the hair were
+ * moved to the hand (DribbleHandPointsTest).
  */
 enum TripleShotHandSockets {
     private static let handTable: [ADrawableRes: [Float]] = [
@@ -56,12 +60,12 @@ enum TripleShotHandSockets {
         R.drawable.basket_coach_67_07: [0.197, 0.584, 0.913, 0.451],
         R.drawable.basket_coach_67_08: [0.132, 0.549, 0.883, 0.455],
         R.drawable.basket_comet_ground_00: [0.212, 0.661, 0.760, 0.664],
-        R.drawable.basket_comet_ground_01: [0.216, 0.480, 0.745, 0.622],
-        R.drawable.basket_comet_ground_02: [0.188, 0.381, 0.510, 0.604],
-        R.drawable.basket_comet_ground_03: [0.106, 0.459, 0.633, 0.655],
-        R.drawable.basket_comet_ground_04: [0.120, 0.643, 0.644, 0.438],
-        R.drawable.basket_comet_ground_05: [0.236, 0.444, 0.745, 0.655],
-        R.drawable.basket_comet_ground_06: [0.221, 0.641, 0.712, 0.422],
+        R.drawable.basket_comet_ground_01: [0.23, 0.625, 0.745, 0.622],
+        R.drawable.basket_comet_ground_02: [0.43, 0.62, 0.510, 0.604],
+        R.drawable.basket_comet_ground_03: [0.12, 0.63, 0.633, 0.655],
+        R.drawable.basket_comet_ground_04: [0.120, 0.643, 0.52, 0.6],
+        R.drawable.basket_comet_ground_05: [0.26, 0.575, 0.745, 0.655],
+        R.drawable.basket_comet_ground_06: [0.221, 0.641, 0.68, 0.55],
         R.drawable.basket_comet_ground_07: [0.420, 0.580, 0.740, 0.581],
         R.drawable.basket_comet_ground_08: [0.420, 0.580, 0.688, 0.558],
         R.drawable.basket_comet_ground_21: [0.126, 0.619, 0.797, 0.589],
@@ -80,7 +84,7 @@ enum TripleShotHandSockets {
         R.drawable.basket_gaya_ground_03: [0.293, 0.592, 0.670, 0.480],
         R.drawable.basket_gaya_ground_04: [0.250, 0.549, 0.680, 0.563],
         R.drawable.basket_gaya_ground_05: [0.246, 0.570, 0.630, 0.470],
-        R.drawable.basket_gaya_ground_06: [0.387, 0.375, 0.754, 0.594],
+        R.drawable.basket_gaya_ground_06: [0.43, 0.585, 0.754, 0.594],
         R.drawable.basket_gaya_ground_07: [0.420, 0.560, 0.734, 0.554],
         R.drawable.basket_gaya_ground_08: [0.420, 0.560, 0.715, 0.542],
         R.drawable.basket_gaya_ground_21: [0.320, 0.586, 0.805, 0.532],
@@ -88,8 +92,8 @@ enum TripleShotHandSockets {
         R.drawable.basket_gaya_ground_23: [0.450, 0.600, 0.730, 0.667],
         R.drawable.basket_kyra_original_00: [0.421, 0.604, 0.794, 0.604],
         R.drawable.basket_kyra_original_01: [0.431, 0.604, 0.789, 0.609],
-        R.drawable.basket_kyra_original_02: [0.450, 0.351, 0.651, 0.351],
-        R.drawable.basket_kyra_original_03: [0.373, 0.440, 0.694, 0.591],
+        R.drawable.basket_kyra_original_02: [0.57, 0.585, 0.62, 0.585],
+        R.drawable.basket_kyra_original_03: [0.4, 0.53, 0.694, 0.591],
         R.drawable.basket_kyra_original_04: [0.268, 0.591, 0.617, 0.591],
         R.drawable.basket_kyra_original_05: [0.215, 0.596, 0.517, 0.609],
         R.drawable.basket_kyra_original_06: [0.431, 0.624, 0.742, 0.599],
@@ -161,19 +165,136 @@ enum TripleShotHandSockets {
     /**
      * Where the ball sits in shot pictures whose table point put it somewhere the hands are not (owner 2026-12-03,
      * bb6.png: "the ball looks like it's on his hand like he doesn't have a palm; part of the palm should be seen"), as
-     * fractions of the picture; measured on labelled grids 2026-12-03. Dunkicorn's side gather had the ball on his
-     * shoulder (now in front of his open palms), his side set had it over the fingers (now resting on the palm, the
-     * palm and wrist seen under it), his back gather had it at the middle of his back (now up between his raised hands).
+     * fractions of the picture; measured on labelled grids 2026-12-03. Dunkicorn's side set had the ball over the
+     * fingers (now resting on the palm, the palm and wrist seen under it). His side and back gathers are in [shotPalms].
      */
     private static let shotBallTable: [ADrawableRes: [Float]] = [
-        R.drawable.basket_unicorn_32_extra_02: [0.97, 0.35],
-        R.drawable.basket_unicorn_32_14: [0.76, -0.02],
-        R.drawable.basket_unicorn_32_extra_01: [0.50, 0.24]
+        R.drawable.basket_unicorn_32_14: [0.76, -0.02]
     ]
 
     /** [x, y] fractions of the picture for the ball in a shot picture, or null to keep the picture's own point. */
     static func shotBall(resId: ADrawableRes) -> [Float]? {
         return shotBallTable[resId] ?? BasketballLeftArt.shotBall(resId: resId)
+    }
+
+    /**
+     * The two palms of every shot picture before the release (low and mid), from which game/ShotGrip places the ball
+     * (owner 2026-12-09, review S3: the ball is in the hands from the start of the shot until the release): image-left
+     * palm x, y, image-right palm x, y as fractions of the picture, then 1 for a side view (both hands behind the ball)
+     * or 0 (the ball between the hands). A hand hidden behind the body in a back view is where its forearm ends.
+     * Measured on 5% grids of every picture, 2026-12-09; ShotGripPicturesTests checks that no such picture is missing.
+     */
+    private static let shotPalmsTable: [ADrawableRes: [Float]] = [
+        R.drawable.basket_ace_23_09: [0.37, 0.58, 0.63, 0.58, 0],
+        R.drawable.basket_ace_23_10: [0.36, 0.56, 0.66, 0.56, 0],
+        R.drawable.basket_ace_23_11: [0.84, 0.47, 0.88, 0.56, 1],
+        R.drawable.basket_ace_23_diag_back_left_low: [0.12, 0.54, 0.30, 0.57, 0],
+        R.drawable.basket_ace_23_diag_back_low: [0.70, 0.57, 0.88, 0.54, 0],
+        R.drawable.basket_ace_23_diag_front_left_low: [0.28, 0.58, 0.62, 0.58, 0],
+        R.drawable.basket_ace_23_diag_front_low: [0.40, 0.60, 0.75, 0.58, 0],
+        R.drawable.basket_ace_23_extra_00: [0.36, 0.42, 0.64, 0.42, 0],
+        R.drawable.basket_ace_23_extra_01: [0.35, 0.42, 0.65, 0.42, 0],
+        R.drawable.basket_ace_23_extra_02: [0.86, 0.42, 0.93, 0.41, 1],
+        R.drawable.basket_bob_09: [0.42, 0.62, 0.60, 0.62, 0],
+        R.drawable.basket_bob_10: [0.38, 0.60, 0.62, 0.60, 0],
+        R.drawable.basket_bob_11: [0.86, 0.47, 0.90, 0.50, 1],
+        R.drawable.basket_bob_diag_back_low: [0.72, 0.57, 0.88, 0.53, 0],
+        R.drawable.basket_bob_diag_front_low: [0.48, 0.55, 0.83, 0.57, 0],
+        R.drawable.basket_bob_extra_00: [0.38, 0.44, 0.60, 0.44, 0],
+        R.drawable.basket_bob_extra_01: [0.35, 0.43, 0.65, 0.43, 0],
+        R.drawable.basket_bob_extra_02: [0.88, 0.42, 0.92, 0.40, 1],
+        R.drawable.basket_buddy_23_09: [0.42, 0.60, 0.58, 0.60, 0],
+        R.drawable.basket_buddy_23_10: [0.38, 0.57, 0.62, 0.57, 0],
+        R.drawable.basket_buddy_23_11: [0.86, 0.53, 0.94, 0.55, 1],
+        R.drawable.basket_buddy_23_diag_back_left_low: [0.13, 0.58, 0.28, 0.60, 0],
+        R.drawable.basket_buddy_23_diag_back_low: [0.72, 0.60, 0.88, 0.56, 0],
+        R.drawable.basket_buddy_23_diag_front_left_low: [0.20, 0.66, 0.50, 0.64, 0],
+        R.drawable.basket_buddy_23_diag_front_low: [0.48, 0.63, 0.80, 0.62, 0],
+        R.drawable.basket_buddy_23_extra_00: [0.45, 0.40, 0.56, 0.40, 0],
+        R.drawable.basket_buddy_23_extra_01: [0.38, 0.42, 0.62, 0.42, 0],
+        R.drawable.basket_buddy_23_extra_02: [0.82, 0.38, 0.88, 0.34, 1],
+        R.drawable.basket_coach_67_diag_back_left_low: [0.10, 0.52, 0.27, 0.56, 0],
+        R.drawable.basket_coach_67_diag_back_low: [0.73, 0.56, 0.90, 0.52, 0],
+        R.drawable.basket_coach_67_diag_front_left_low: [0.13, 0.62, 0.47, 0.60, 0],
+        R.drawable.basket_coach_67_diag_front_low: [0.53, 0.60, 0.85, 0.62, 0],
+        R.drawable.basket_comet_ground_09: [0.43, 0.60, 0.58, 0.60, 0],
+        R.drawable.basket_comet_ground_10: [0.42, 0.57, 0.58, 0.57, 0],
+        R.drawable.basket_comet_ground_11: [0.73, 0.57, 0.79, 0.56, 1],
+        R.drawable.basket_comet_ground_12: [0.46, 0.37, 0.55, 0.37, 0],
+        R.drawable.basket_comet_ground_13: [0.42, 0.33, 0.58, 0.33, 0],
+        R.drawable.basket_comet_ground_14: [0.67, 0.29, 0.72, 0.28, 1],
+        R.drawable.basket_flare_diag_back_low: [0.68, 0.53, 0.82, 0.48, 0],
+        R.drawable.basket_flare_diag_front_low: [0.43, 0.52, 0.75, 0.47, 0],
+        R.drawable.basket_gaya_ground_09: [0.47, 0.55, 0.54, 0.55, 0],
+        R.drawable.basket_gaya_ground_10: [0.42, 0.55, 0.58, 0.55, 0],
+        R.drawable.basket_gaya_ground_11: [0.69, 0.55, 0.72, 0.54, 1],
+        R.drawable.basket_gaya_ground_12: [0.48, 0.34, 0.57, 0.34, 0],
+        R.drawable.basket_gaya_ground_13: [0.44, 0.34, 0.60, 0.34, 0],
+        R.drawable.basket_gaya_ground_14: [0.66, 0.29, 0.69, 0.27, 1],
+        R.drawable.basket_kyra_diag_back_low: [0.76, 0.47, 0.88, 0.43, 0],
+        R.drawable.basket_kyra_diag_front_low: [0.50, 0.51, 0.80, 0.51, 0],
+        R.drawable.basket_kyra_original_09: [0.47, 0.59, 0.54, 0.59, 0],
+        R.drawable.basket_kyra_original_10: [0.40, 0.60, 0.56, 0.60, 0],
+        R.drawable.basket_kyra_original_11: [0.55, 0.58, 0.59, 0.57, 1],
+        R.drawable.basket_kyra_original_24: [0.56, 0.31, 0.63, 0.31, 0],
+        R.drawable.basket_kyra_original_25: [0.52, 0.34, 0.62, 0.34, 0],
+        R.drawable.basket_kyra_original_26: [0.67, 0.24, 0.71, 0.21, 1],
+        R.drawable.basket_kyra_original_diag_back_low: [0.74, 0.50, 0.88, 0.48, 0],
+        R.drawable.basket_kyra_original_diag_front_low: [0.46, 0.53, 0.74, 0.53, 0],
+        R.drawable.basket_nova_diag_back_low: [0.78, 0.40, 0.88, 0.48, 0],
+        R.drawable.basket_nova_diag_front_low: [0.60, 0.48, 0.91, 0.47, 0],
+        R.drawable.basket_rooza_09: [0.38, 0.65, 0.63, 0.65, 0],
+        R.drawable.basket_rooza_10: [0.38, 0.62, 0.62, 0.62, 0],
+        R.drawable.basket_rooza_11: [0.84, 0.61, 0.89, 0.60, 1],
+        R.drawable.basket_rooza_diag_back_left_low: [0.16, 0.56, 0.33, 0.60, 0],
+        R.drawable.basket_rooza_diag_back_low: [0.67, 0.60, 0.84, 0.56, 0],
+        R.drawable.basket_rooza_diag_front_left_low: [0.25, 0.70, 0.48, 0.68, 0],
+        R.drawable.basket_rooza_diag_front_low: [0.52, 0.68, 0.77, 0.70, 0],
+        R.drawable.basket_rooza_extra_00: [0.45, 0.47, 0.55, 0.47, 0],
+        R.drawable.basket_rooza_extra_01: [0.38, 0.45, 0.62, 0.45, 0],
+        R.drawable.basket_rooza_extra_02: [0.86, 0.51, 0.92, 0.49, 1],
+        R.drawable.basket_unicorn_32_09: [0.40, 0.63, 0.63, 0.63, 0],
+        R.drawable.basket_unicorn_32_10: [0.38, 0.60, 0.62, 0.60, 0],
+        R.drawable.basket_unicorn_32_11: [0.78, 0.56, 0.86, 0.52, 1],
+        R.drawable.basket_unicorn_32_diag_back_left_low: [0.12, 0.58, 0.28, 0.62, 0],
+        R.drawable.basket_unicorn_32_diag_back_low: [0.72, 0.62, 0.88, 0.58, 0],
+        R.drawable.basket_unicorn_32_diag_front_left_low: [0.27, 0.64, 0.56, 0.64, 0],
+        R.drawable.basket_unicorn_32_diag_front_low: [0.45, 0.64, 0.75, 0.64, 0],
+        R.drawable.basket_unicorn_32_extra_00: [0.44, 0.40, 0.57, 0.40, 0],
+        R.drawable.basket_unicorn_32_extra_01: [0.17, 0.33, 0.83, 0.33, 0],
+        R.drawable.basket_unicorn_32_extra_02: [0.90, 0.37, 0.95, 0.34, 1],
+        R.drawable.basket_woman_dark_diag_back_low: [0.80, 0.42, 0.90, 0.47, 0],
+        R.drawable.basket_woman_dark_diag_front_low: [0.62, 0.50, 0.92, 0.49, 0],
+        R.drawable.basket_zephyr_diag_back_low: [0.80, 0.45, 0.90, 0.49, 0],
+        R.drawable.basket_zephyr_diag_front_low: [0.55, 0.54, 0.83, 0.52, 0],
+        R.drawable.coach_67_shot_back_mid: [0.38, 0.20, 0.62, 0.20, 0],
+        R.drawable.coach_67_shot_front_low: [0.30, 0.52, 0.72, 0.52, 0],
+        R.drawable.coach_67_shot_front_mid: [0.35, 0.38, 0.66, 0.38, 0],
+        R.drawable.coach_67_shot_side_low: [0.80, 0.47, 0.88, 0.44, 1],
+        R.drawable.coach_67_shot_side_mid: [0.84, 0.36, 0.88, 0.33, 1],
+        R.drawable.flare_shot_back_low: [0.38, 0.55, 0.62, 0.55, 0],
+        R.drawable.flare_shot_back_mid: [0.40, 0.16, 0.60, 0.16, 0],
+        R.drawable.flare_shot_front_low: [0.35, 0.60, 0.65, 0.60, 0],
+        R.drawable.flare_shot_front_mid: [0.44, 0.29, 0.56, 0.29, 0],
+        R.drawable.flare_shot_side_low: [0.75, 0.42, 0.82, 0.41, 1],
+        R.drawable.flare_shot_side_mid: [0.80, 0.28, 0.85, 0.26, 1],
+        R.drawable.nova_shot_back_low: [0.32, 0.08, 0.67, 0.08, 0],
+        R.drawable.nova_shot_back_mid: [0.36, 0.08, 0.62, 0.08, 0],
+        R.drawable.nova_shot_front_low: [0.36, 0.48, 0.60, 0.48, 0],
+        R.drawable.nova_shot_front_mid: [0.40, 0.23, 0.60, 0.23, 0],
+        R.drawable.nova_shot_side_low: [0.86, 0.43, 0.92, 0.41, 1],
+        R.drawable.nova_shot_side_mid: [0.84, 0.10, 0.90, 0.07, 1],
+        R.drawable.woman_dark_shot_back_low: [0.35, 0.45, 0.65, 0.45, 0],
+        R.drawable.woman_dark_shot_back_mid: [0.37, 0.12, 0.62, 0.12, 0],
+        R.drawable.woman_dark_shot_front_low: [0.38, 0.47, 0.60, 0.47, 0],
+        R.drawable.woman_dark_shot_front_mid: [0.41, 0.22, 0.60, 0.22, 0],
+        R.drawable.woman_dark_shot_side_low: [0.85, 0.42, 0.90, 0.41, 1],
+        R.drawable.woman_dark_shot_side_mid: [0.86, 0.27, 0.90, 0.24, 1]
+    ]
+
+    /** Palms of a shot picture before the release (see [shotPalms]), or null for any other picture. */
+    static func shotPalms(resId: ADrawableRes) -> [Float]? {
+        return shotPalmsTable[resId] ?? BasketballLeftArt.shotPalms(resId: resId)
     }
 
     /**
@@ -205,6 +326,8 @@ enum TripleShotHandSockets {
     // facing)` differ by their number of arguments, as in Kotlin.
     static func stealReachSide(_ resId: ADrawableRes) -> Int { return stealReachSide(resId: resId) }
     static func shotBall(_ resId: ADrawableRes) -> [Float]? { return shotBall(resId: resId) }
+    /// Kotlin positional call form of the 26e145b function.
+    static func shotPalms(_ resId: ADrawableRes) -> [Float]? { return shotPalms(resId: resId) }
     static func drawnFacingLeft(_ resId: ADrawableRes) -> Bool { return drawnFacingLeft(resId: resId) }
     static func stealReachSide(_ characterId: String?, _ facing: TripleShotPlayerRenderer.Facing) -> Int {
         return stealReachSide(characterId: characterId, facing: facing)

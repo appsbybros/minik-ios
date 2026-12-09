@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 111205e), statement by statement (spec 17-teamfrag).
+// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 26e145b), statement by statement (spec 17-teamfrag).
+// aa226db: the question card's title is #287BD6, blue like the topic heading of the other question cards (review
+// 2026-12-09, item 1.1; was #7042B8).
 // 111205e (9b10934): the league score lines are ui/ScoreCell: a team name and its score share a line only when both
 // fit the 215 dp score text (its maxWidth, now set before the text is chosen), otherwise the score gets a line of its
 // own, never among the name's words.
@@ -1058,7 +1060,8 @@ final class TripleShotTeamMatchFragment: AFragment {
         questionTitleText.text = getString(R.string.minik_swish_team_question_title)
         questionTitleText.textSize = resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE ? 12 : 13
         questionTitleText.setTypeface(questionTitleText.typeface, ATypeface.BOLD)
-        questionTitleText.setTextColor(AColor.parseColor("#7042B8"))
+        // Blue like the topic heading of the other question cards (review 2026-12-09, 1.1).
+        questionTitleText.setTextColor(AColor.parseColor("#287BD6"))
         questionTitleText.gravity = AGravity.CENTER
         body.addView(questionTitleText)
         questionPrompt = ATextView()

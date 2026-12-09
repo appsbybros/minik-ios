@@ -12,9 +12,14 @@ final class CrossTutorial {
         var expected: Int? = nil
         var server: Int? = nil
     }
-    private static let characters = ["minik", "kyra", "mia"]
+    /// Android 0b03418: the house players are the first three of these that do not look like the learner.
+    private static let pool = ["minik", "kyra", "mia", "flare"]
     let players: Int
     let control: CrossControl
+    /// Android 0b03418 `character`: the player's own character (v36 report item 14.2): the learner is drawn as it, not as a lone
+    /// paddle. "" draws the paddle only.
+    let character: String
+    private let characters: [String]
     private let hebrew: Bool
     private let geometry: CrossGeometry
     /// Left → right as seen from the learner.
@@ -37,9 +42,11 @@ final class CrossTutorial {
     }
     var acceptsInput: Bool { phase == .attempt }
 
-    init(players requested: Int, control: CrossControl, names baseNames: [String], hebrew: Bool = false) {
+    init(players requested: Int, control: CrossControl, names baseNames: [String], hebrew: Bool = false, character: String = "") {
         let n = min(4, max(3, requested))
-        players = n; self.control = control; self.hebrew = hebrew
+        players = n; self.control = control; self.hebrew = hebrew; self.character = character
+        let cast = Array(CrossTutorial.pool.filter { $0 != character }.prefix(3))
+        characters = cast
         let g = CrossGeometry(n)
         geometry = g
         let order = CrossAimMap(g).opponents(0)
@@ -52,15 +59,16 @@ final class CrossTutorial {
         built.append(Lesson(kind: .team))
         built.append(Lesson(kind: .scoring))
         lessons = built
-        let allNames = [baseNames.first ?? "You"] + CrossTutorial.characters.prefix(n - 1).map { CrossTutorial.character($0).name(hebrew: hebrew) }
+        let allNames = [baseNames.first ?? "You"] + cast.prefix(n - 1).map { CrossTutorial.house($0).name(hebrew: hebrew) }
         names = allNames
-        engine = CrossTutorial.make(players: n, control: control, names: allNames, hebrew: hebrew, lesson: built[0])
+        engine = CrossTutorial.make(players: n, control: control, names: allNames, hebrew: hebrew, lesson: built[0], character: character, characters: cast)
     }
-    private static func character(_ id: String) -> MPHousePlayer { MPRoster.find(id) ?? MPRoster.all[0] }
-    private static func make(players: Int, control: CrossControl, names: [String], hebrew: Bool, lesson: Lesson) -> CrossEngine {
-        var seats = [CrossSeat(index: 0, kind: .local, id: "learner", name: names.first ?? "You")]
+    private static func house(_ id: String) -> MPHousePlayer { MPRoster.find(id) ?? MPRoster.all[0] }
+    private static func make(players: Int, control: CrossControl, names: [String], hebrew: Bool, lesson: Lesson, character: String,
+                             characters: [String]) -> CrossEngine {
+        var seats = [CrossSeat(index: 0, kind: .local, id: "learner", name: names.first ?? "You", characterId: character)]
         for (i, id) in characters.prefix(players - 1).enumerated() {
-            let c = character(id)
+            let c = house(id)
             seats.append(CrossSeat(index: i + 1, kind: .house, id: "bot_" + id, name: c.name(hebrew: hebrew), bot: c.profile, characterId: id))
         }
         let exercise: CrossExercise
@@ -73,7 +81,9 @@ final class CrossTutorial {
         engine.paused = true
         return engine
     }
-    private func make() -> CrossEngine { CrossTutorial.make(players: players, control: control, names: names, hebrew: hebrew, lesson: lesson) }
+    private func make() -> CrossEngine {
+        CrossTutorial.make(players: players, control: control, names: names, hebrew: hebrew, lesson: lesson, character: character, characters: characters)
+    }
     private var firstPhase: Phase { [Kind.table, .team, .scoring].contains(lesson.kind) ? .info : .explain }
     /// Android d0bed3b: the last lesson (scoring) has no Next; its card offers Back and closes with its X.
     var canGoNext: Bool { index < lessons.count - 1 }
@@ -187,7 +197,8 @@ final class CrossTutorial {
             dragHint = tr("Keep your paddle in the ball's path: it hits by itself. To choose the player, swipe a little LEFT or RIGHT any time before the ball reaches you; the 🎯 shows who will get it. No swipe sends it straight ahead.",
                           "השאירו את המחבט במסלול הכדור: החבטה אוטומטית. כדי לבחור שחקן, החליקו מעט שמאלה או ימינה בכל רגע לפני שהכדור מגיע אליכם; ה־🎯 מראה מי יקבל אותו. בלי החלקה הכדור הולך ישר.")
         case .starter: // Android b0cdeb3
-            dragHint = tr("Move into reach, then tap or swipe early to aim. Starter gives you a longer return window.", "זזים אל הכדור, ואז מקישים או מחליקים מוקדם כדי לכוון. בשליטה נינוחה יש יותר זמן להחזרה.")
+            // Android 0b03418.
+            dragHint = tr("Move into reach, then tap or swipe when the ball comes close to aim. Starter gives you a longer return window.", "זזים אל הכדור, וכשהכדור מתקרב מקישים או מחליקים כדי לכוון. בשליטה נינוחה יש יותר זמן להחזרה.")
         case .standard: // Android d0bed3b: a tap on the other player's court aims there.
             dragHint = tr("When the ball reaches your paddle, tap the other player’s court to aim there, or swipe sideways. A faster swipe hits harder.", "כשהכדור מגיע למחבט, הקישו על הצד של השחקן שאליו תרצו לכוון, או החליקו הצידה. החלקה מהירה חזקה יותר.")
         case .pro:
@@ -210,8 +221,9 @@ final class CrossTutorial {
                              "לכל שחקן זרוע צבעונית משלו בשולחן המשותף. הרשתות עוברות בין הזרועות. החבטה צריכה לעבור מעל הרשת ולנחות בצבע של שחקן אחר. המסגרת הצהובה מראה אל מי הכדור בדרך.")
             } else {
                 title = tr("How points work", "איך סופרים נקודות")
-                message = tr("If someone misses your good shot: you +1, they −1.\nIf your shot hits the net, lands out or on your own side: you −1, nobody else changes.\nScores never go below 0 — at 0 a mistake just ends the rally.\nThe serve moves to the next player after every rally. First to the target wins!",
-                             "אם מישהו מחמיץ חבטה טובה שלכם: אתם +1, הם −1.\nאם החבטה שלכם פוגעת ברשת, יוצאת או נוחתת בצד שלכם: אתם −1, לאף אחד אחר אין שינוי.\nהניקוד לא יורד מתחת ל־0 — ב־0 טעות רק מסיימת את הראלי.\nההגשה עוברת לשחקן הבא אחרי כל ראלי. הראשון שמגיע ליעד מנצח!")
+                // Android aefb7b4: the v36 scoring rules (owner report item 1).
+                message = tr("If someone misses your good shot, or returns it into the net, out or onto their own side: you +1, they −1.\nIf your serve is not legal: you −1, nobody else changes.\nScores never go below 0: a player at 0 loses nothing.\nThe serve moves to the next player after every rally. First to the target wins!",
+                             "אם מישהו מחמיץ חבטה טובה שלכם, או שההחזרה שלהם פוגעת ברשת, יוצאת מהשולחן או נוחתת בצד שלהם: אתם +1, הם −1.\nאם ההגשה שלכם לא חוקית: אתם −1, לאף אחד אחר אין שינוי.\nהניקוד לא יורד מתחת ל־0: שחקנים ב־0 לא מפסידים נקודות.\nההגשה עוברת לשחקן הבא אחרי כל ראלי. הראשון שמגיע ליעד מנצח!")
             }
         case .explain:
             if lesson.kind == .serve {
@@ -256,7 +268,8 @@ final class CrossTutorial {
         case .demo, .attempt: break
         }
         // Android: the English line is looked up first (its control name is already translated), then chosen against Hebrew.
-        let prefix = MPText.t(MPText.t("Controls: \(controlName(false)) (change it in Settings ⚙)\n\n"), "רמת שליטה: \(controlName(true)) (אפשר לשנות בהגדרות ⚙)\n\n", he)
+        // Android 91541e1: a no-break space keeps the gear on the line of the word before it, so "(⚙)" never wraps alone.
+        let prefix = MPText.t(MPText.t("Controls: \(controlName(false)) (change it in Settings\u{00A0}⚙)\n\n"), "רמת שליטה: \(controlName(true)) (אפשר לשנות בהגדרות\u{00A0}⚙)\n\n", he)
         return (title, prefix + message)
     }
     func statusText(_ he: Bool) -> String {

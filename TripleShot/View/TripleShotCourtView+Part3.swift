@@ -1,8 +1,12 @@
 import Foundation
 
-// Port of view/TripleShotCourtView.kt (Android 890dd28), lines 6488-9221 (6457-9188 at 35474fa, 6365-9091 at b0a04a9 and 111205e, 5928-8593 at 6b21d6b, 5807-8431 at fea74ed, 5771-8390 at 8720cf8,
+// Port of view/TripleShotCourtView.kt (Android 26e145b), lines 6645-9423 (6488-9221 at 890dd28 and 4ca74e4, 6457-9188 at 35474fa, 6365-9091 at b0a04a9 and 111205e, 5928-8593 at 6b21d6b, 5807-8431 at fea74ed, 5771-8390 at 8720cf8,
 // 5767-8386 at 2ba5512, 5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
 // the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's).
+// 26e145b (0a6af6d, game/OneOnOneTakeBack): the 1-on-1 snapshot draws the dead ball (oneOnOneDeadBall) and debug builds
+// log the balls drawn (logOneOnOneDrawnBalls); setPlayerPosition / setBotPosition take an optional walk length
+// (durationMs, the take-back's legs); a 1-on-1 basket's ball drops on through the net as the dead ball (finishPhysicsShot /
+// finishBotPhysicsShot, leavingNet); leaving the window clears it.
 // 890dd28: the person's 1-on-1 release is logged (part 2's logOneOnOneRelease, debug builds), and ONE_ON_ONE_JUMP_MS is
 // BlockHand.JUMP_MS, the block jump that decides 1-on-1 blocks.
 // 35474fa: the 1-on-1 balls of the snapshot are drawn through blockDrawn (game/BlockBallDrawing, 0497a72), a new shot
@@ -377,6 +381,15 @@ extension TripleShotCourtView {
             worldBalls.append(TripleShotWorldBall(position: s.ball.position, resource: s.resource, owner: nil, rotation: s.rotation,
                                                   alpha: s.clock.alpha))
         }
+        // 1-on-1: the dead ball on the floor until it is taken back (game/OneOnOneTakeBack).
+        let deadBall = oneOnOneDeadBall?.position
+        if let deadBall = deadBall {
+            worldBalls.append(TripleShotWorldBall(position: deadBall, resource: currentBallResId, owner: nil,
+                                                  rotation: oneOnOneDeadBallRotation))
+        }
+        #if DEBUG
+        if oneOnOneEnabled { logOneOnOneDrawnBalls(worldBalls, deadBall) }
+        #endif
         var markers: [TripleShotWorldMarker] = []
         if answerMarkersVisible {
             for index in kuntil(0, answerCount) {
@@ -431,6 +444,28 @@ extension TripleShotCourtView {
             framedTop: (answerSpotBandTopPx ?? 0) / height.toFloat(),
             framedBottom: (answerSpotBandBottomPx ?? height.toFloat()) / height.toFloat()
         ))
+    }
+
+    /**
+     * Debug log (TRIPLE_BALL): which balls 1-on-1 draws and where, each time that changes; "none" = no ball at all.
+     * Kotlin tells the dead ball by reference (`b.position === deadBall`); CourtPoint is a value here, so it is told by
+     * its value (the dead ball is the only ball drawn at that very point).
+     */
+    func logOneOnOneDrawnBalls(_ balls: [TripleShotWorldBall], _ deadBall: CourtPoint?) {
+        let what: String
+        if balls.isEmpty {
+            what = "none"
+        } else {
+            what = balls.map { b -> String in
+                if let owner = b.owner { return "hand:\(owner)" }
+                if let deadBall = deadBall, b.position == deadBall { return "deadBall" }
+                if oneOnOneLooseBallActive { return "loose" }
+                return "flight"
+            }.joined(separator: "+")
+        }
+        if what == oneOnOneDrawnLog { return }
+        oneOnOneDrawnLog = what
+        ALog.i("TRIPLE_BALL", "oneOnOne drawn=\(what) at=\(balls.map { fmtWorld($0.position) }.joined(separator: "+"))")
     }
 
     func premiumGuidePoints(human: TripleShotWorldActor, hoop: CourtPoint) -> [CourtPoint] {
@@ -1497,11 +1532,17 @@ extension TripleShotCourtView {
         return normal
     }
 
+    func setPlayerPosition(x: Float, y: Float, animate: Bool, onEnd: (() -> Void)? = nil) {
+        setPlayerPosition(x: x, y: y, animate: animate, durationMs: nil, onEnd: onEnd)
+    }
+
+    /** [durationMs]: the walk's length, or null for the usual pace (walkingDuration). */
     func setPlayerPosition(
         x: Float,
         y: Float,
         animate: Bool,
-        onEnd: (() -> Void)? = nil
+        durationMs: Int64?,
+        onEnd: (() -> Void)?
     ) {
         playerMoveAnimator?.cancel()
         cancelHumanIdleDribble()
@@ -1523,7 +1564,7 @@ extension TripleShotCourtView {
         let animator = AValueAnimator.ofFloat(0, 1)
         // V9: slowed a little further so the move and dribble are readable,
         // while remaining short enough for a timed shooting challenge.
-        animator.duration = walkingDuration(x: startX, y: startY, tx: x, ty: y)
+        animator.duration = durationMs ?? walkingDuration(x: startX, y: startY, tx: x, ty: y)
         animator.interpolator = ALinearInterpolator()
 
         animator.addUpdateListener { [weak self] it in
@@ -1590,11 +1631,17 @@ extension TripleShotCourtView {
         playerMoveAnimator = animator
     }
 
+    func setBotPosition(x: Float, y: Float, animate: Bool, onEnd: (() -> Void)? = nil) {
+        setBotPosition(x: x, y: y, animate: animate, durationMs: nil, onEnd: onEnd)
+    }
+
+    /** [durationMs]: the walk's length, or null for the usual pace (walkingDuration). */
     func setBotPosition(
         x: Float,
         y: Float,
         animate: Bool,
-        onEnd: (() -> Void)? = nil
+        durationMs: Int64?,
+        onEnd: (() -> Void)?
     ) {
         botMoveAnimator?.cancel()
 
@@ -1611,7 +1658,7 @@ extension TripleShotCourtView {
         let startY = botFootY
 
         let animator = AValueAnimator.ofFloat(0, 1)
-        animator.duration = walkingDuration(x: startX, y: startY, tx: x, ty: y)
+        animator.duration = durationMs ?? walkingDuration(x: startX, y: startY, tx: x, ty: y)
         animator.interpolator = ALinearInterpolator()
 
         animator.addUpdateListener { [weak self] it in
@@ -2342,6 +2389,15 @@ extension TripleShotCourtView {
             ballY = held.y
             ballRotationDeg = 0
         }
+        if oneOnOneEnabled && outcome.made {
+            // 1-on-1: the basket's ball drops on through the net and stays on the floor until it is taken back.
+            ballVisible = false
+            startOneOnOneDeadBall(
+                start: humanShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale()),
+                velocity: leavingNet(humanShotPresentation.velocity(state: state, geometry: geometry, hoop: worldHoop(),
+                                                                    verticalScale: worldVerticalScale())),
+                reason: "basket")
+        }
 
         invalidate()
 
@@ -2354,6 +2410,11 @@ extension TripleShotCourtView {
                 replaySamples: replaySamples
             )
         )
+    }
+
+    func leavingNet(_ v: CourtPoint) -> CourtPoint {
+        let it = ShotAftermath.leavingNet(vx: v.x, vy: v.y, vz: v.z)
+        return CourtPoint(x: it[0], y: it[1], z: it[2])
     }
 
     func finishBotPhysicsShot() {
@@ -2432,6 +2493,15 @@ extension TripleShotCourtView {
                 botBallY = held.y
             }
         }
+        if oneOnOneEnabled && outcome.made {
+            // 1-on-1: the basket's ball drops on through the net and stays on the floor until it is taken back.
+            botBallVisible = false
+            startOneOnOneDeadBall(
+                start: botShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale()),
+                velocity: leavingNet(botShotPresentation.velocity(state: state, geometry: geometry, hoop: worldHoop(),
+                                                                  verticalScale: worldVerticalScale())),
+                reason: "basket")
+        }
 
         invalidate()
 
@@ -2504,6 +2574,7 @@ extension TripleShotCourtView {
         cancelShotSimulation(callEnd: false)
         cancelBotShotSimulation(callEnd: false)
         stopOneOnOneLooseBall()
+        clearOneOnOneDeadBall()
         oneOnOneAutomaticBallStateListener = nil
         clearLiveOpponents()
         removeCallbacks(settlingFrameRunnable)
@@ -3004,8 +3075,16 @@ extension TripleShotCourtView {
         setPlayerPosition(x: x, y: y, animate: animate, onEnd: onEnd)
     }
 
+    func setPlayerPosition(_ x: Float, _ y: Float, _ animate: Bool, _ durationMs: Int64?, _ onEnd: (() -> Void)?) {
+        setPlayerPosition(x: x, y: y, animate: animate, durationMs: durationMs, onEnd: onEnd)
+    }
+
     func setBotPosition(_ x: Float, _ y: Float, _ animate: Bool, _ onEnd: (() -> Void)? = nil) {
         setBotPosition(x: x, y: y, animate: animate, onEnd: onEnd)
+    }
+
+    func setBotPosition(_ x: Float, _ y: Float, _ animate: Bool, _ durationMs: Int64?, _ onEnd: (() -> Void)?) {
+        setBotPosition(x: x, y: y, animate: animate, durationMs: durationMs, onEnd: onEnd)
     }
 
     func horseStationById(_ id: String) -> Station? {

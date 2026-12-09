@@ -1,10 +1,15 @@
 import Foundation
 import UIKit
 
-// Port of view/TripleShotCourtView.kt (TripleShotGame 890dd28; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
-// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-3137 at 890dd28 and 35474fa (1-3130 at b0a04a9 and
-// 111205e, 1-2833 at 6b21d6b, 1-2770 at fea74ed, 1-2778 at 8720cf8, 1-2774 at 2ba5512, 1-2751 at 69f01a4, 1-2745 at
+// Port of view/TripleShotCourtView.kt (TripleShotGame 26e145b; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
+// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-3287 at 26e145b (1-3137 at 890dd28, 35474fa and
+// 4ca74e4, 1-3130 at b0a04a9 and 111205e, 1-2833 at 6b21d6b, 1-2770 at fea74ed, 1-2778 at 8720cf8, 1-2774 at 2ba5512, 1-2751 at 69f01a4, 1-2745 at
 // 8cbb29e) (spec 08-court1).
+// 26e145b (0a6af6d, review 2026-12-09 7.2/7.3, game/OneOnOneTakeBack): a 1-on-1 basket's or out-of-bounds ball stays on
+// the floor and drawn (oneOnOneDeadBall, its rotation / clock / rest log and oneOnOneDeadBallFrameRunnable,
+// startOneOnOneDeadBall / clearOneOnOneDeadBall, the debug log's fmtWorld and oneOnOneDrawnLog), and after it the
+// player who gets the ball walks to it, picks it up and dribbles it out to his check spot (takeOneOnOneBallBack, from
+// resetOneOnOneCheckPositions when it animates); the hand-offs to either player and a new loose ball clear it.
 // 890dd28: releaseSocket is only where the ball is drawn again (its `blockDecision`, the old block picture's ball point of
 // 521cb6c, is gone): a 1-on-1 block is decided by game/BlockHand (part 2's oneOnOneBlockHandWorld).
 // 35474fa: a blocked 1-on-1 shot is drawn meeting the drawn raised hand (game/BlockBallDrawing, 0497a72): the stored
@@ -225,6 +230,75 @@ final class TripleShotCourtView: TripleShotWorldHostView {
     var looseWorldFrom: CourtPoint? = nil
     var looseWorldAt: Int64 = 0
     var worldLooseBall: TripleShotLooseBall? = nil
+
+    /**
+     * 1-on-1: the dead ball after a basket or an out-of-bounds ball. It stays on the floor, drawn, until the player who
+     * gets the ball takes it back (game/OneOnOneTakeBack, review 2026-12-09 7.2/7.3: it used to vanish until the check).
+     */
+    var oneOnOneDeadBall: TripleShotLooseBall? = nil
+    var oneOnOneDeadBallRotation: Float = 0
+    var oneOnOneDeadBallLastNanos: Int64 = 0
+    var oneOnOneDeadBallRestLogged = false
+    /** The dead ball's own clock (s): its physics time, which runs slower than real time when frames are slow. */
+    var oneOnOneDeadBallAgeS: Float = 0
+    lazy var oneOnOneDeadBallFrameRunnable: ARunnable = ARunnable(withSelf: { [weak self] this in
+        guard let self = self else { return }
+        guard let dead = oneOnOneDeadBall else { oneOnOneDeadBallLastNanos = 0; return }
+        let now = ASystem.nanoTime()
+        let dt: Float = oneOnOneDeadBallLastNanos == 0 ? 1 / 60
+            : (Float(now &- oneOnOneDeadBallLastNanos) / 1_000_000_000).coerceIn(0.001, 0.05)
+        oneOnOneDeadBallLastNanos = now
+        dead.advance(seconds: dt)
+        oneOnOneDeadBallAgeS += dt
+        for contact in dead.contacts { playBallContact(surface: contact.surface, speedMps: contact.speed) }
+        let v = dead.velocity
+        oneOnOneDeadBallRotation += (v.x + v.z) * dt * 130
+        let p = dead.position
+        let resting = ShotAftermath.settled(heightM: p.y, vx: v.x, vy: v.y, vz: v.z)
+        if !oneOnOneDeadBallRestLogged && resting {
+            oneOnOneDeadBallRestLogged = true
+            ALog.i("TRIPLE_BALL", "oneOnOne deadBall rest at=\(fmtWorld(p))")
+        }
+        invalidate()
+        // A ball at rest needs no more frames; drawing it goes on with every other frame of the court.
+        if !resting { postOnAnimation(this) } else { oneOnOneDeadBallLastNanos = 0 }
+    })
+
+    func startOneOnOneDeadBall(start: CourtPoint, velocity: CourtPoint, reason: String) {
+        if !oneOnOneEnabled { return }
+        if !start.x.isFinite || !start.y.isFinite || !start.z.isFinite { return }
+        let v = velocity.x.isFinite && velocity.y.isFinite && velocity.z.isFinite ? velocity : CourtPoint(x: 0, y: -1, z: 0)
+        let hoop = worldHoop()
+        startOneOnOneDeadBall(ball: TripleShotLooseBall(
+            start: CourtPoint(x: start.x, y: start.y.coerceAtLeast(ReboundPhysics.BALL_RADIUS), z: start.z), velocity: v,
+            centerX: hoop.x, back: hoop.z - 2.4, basket: ReboundPhysics.Basket(ReboundPhysics.Vec3(hoop.x, hoop.y, hoop.z), 1)),
+                              reason: reason)
+    }
+
+    func startOneOnOneDeadBall(ball: TripleShotLooseBall, reason: String) {
+        oneOnOneDeadBall = ball
+        oneOnOneDeadBallRestLogged = false
+        oneOnOneDeadBallAgeS = 0
+        oneOnOneDeadBallLastNanos = 0
+        ALog.i("TRIPLE_BALL", "oneOnOne deadBall reason=\(reason) at=\(fmtWorld(ball.position)) v=\(fmtWorld(ball.velocity))")
+        removeCallbacks(oneOnOneDeadBallFrameRunnable)
+        postOnAnimation(oneOnOneDeadBallFrameRunnable)
+        invalidate()
+    }
+
+    func clearOneOnOneDeadBall() {
+        if oneOnOneDeadBall == nil { return }
+        oneOnOneDeadBall = nil
+        oneOnOneDeadBallLastNanos = 0
+        removeCallbacks(oneOnOneDeadBallFrameRunnable)
+    }
+
+    /// Kotlin `"%.2f".format(Locale.US, ...)` of each coordinate.
+    func fmtWorld(_ p: CourtPoint) -> String {
+        return "(\(AFormat.format(ALocale.US, "%.2f", p.x)),\(AFormat.format(ALocale.US, "%.2f", p.y))," +
+            "\(AFormat.format(ALocale.US, "%.2f", p.z)))"
+    }
+    var oneOnOneDrawnLog = ""
 
     /**
      * Balls still moving after their shot has ended, by shooter: "human", "bot" or a live player's id (owner
@@ -3242,6 +3316,10 @@ final class TripleShotCourtView: TripleShotWorldHostView {
             humanOffense ? APointF(555, 1085) : APointF(600, 1240)
         let humanPoint = sourcePointToView(sourceX: humanSource.x, sourceY: humanSource.y)
         let botPoint = sourcePointToView(sourceX: botSource.x, sourceY: botSource.y)
+        if animate, let dead = oneOnOneDeadBall {
+            takeOneOnOneBallBack(humanOffense: humanOffense, dead: dead, humanCheck: humanPoint, botCheck: botPoint, onEnd: onEnd)
+            return
+        }
         setPlayerPosition(x: humanPoint.x, y: humanPoint.y, animate: animate)
         setBotPosition(x: botPoint.x, y: botPoint.y, animate: animate, onEnd: { [weak self] in
             guard let self = self else { return }
@@ -3257,6 +3335,104 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         invalidate()
     }
 
+    /**
+     * After a basket or an out-of-bounds ball, with the [dead] ball on the floor (game/OneOnOneTakeBack): the player who
+     * gets the ball walks to it from where he stands, picks it up and dribbles it out to his check spot, while the
+     * other walks to his defending spot. [onEnd] once both are there; play then starts as after any check.
+     */
+    func takeOneOnOneBallBack(
+        humanOffense: Bool,
+        dead: TripleShotLooseBall,
+        humanCheck: APointF,
+        botCheck: APointF,
+        onEnd: (() -> Void)?
+    ) {
+        horseHumanStation = nil
+        botCurrentStation = nil
+        let winnerCheck = humanOffense ? humanCheck : botCheck
+        let loserCheck = humanOffense ? botCheck : humanCheck
+        let feet = oneOnOneFeetWorld(human: humanOffense)
+        let check = worldGround(x: winnerCheck.x, y: winnerCheck.y)
+        let directM = OneOnOneTakeBack.distanceM(feet.x, feet.z, check.x, check.z)
+        func pickUpAt(_ speed: Float) -> [Float] {
+            let meet = dead.interceptPoint(feet.x, feet.z, speed, OneOnOneTakeBack.PICK_UP_HEIGHT_M)
+            return OneOnOneTakeBack.pickUpFeet(feet.x, feet.z, meet.x, meet.z)
+        }
+        var pick = pickUpAt(OneOnOneTakeBack.JOG_MPS)
+        var fetchM = OneOnOneTakeBack.distanceM(feet.x, feet.z, pick[0], pick[1])
+        var carryM = OneOnOneTakeBack.distanceM(pick[0], pick[1], check.x, check.z)
+        let speed = OneOnOneTakeBack.speedMps(fetchM, carryM, directM)
+        if speed > OneOnOneTakeBack.JOG_MPS {
+            pick = pickUpAt(speed)
+            fetchM = OneOnOneTakeBack.distanceM(feet.x, feet.z, pick[0], pick[1])
+            carryM = OneOnOneTakeBack.distanceM(pick[0], pick[1], check.x, check.z)
+        }
+        let fetchMs = OneOnOneTakeBack.legMs(fetchM, speed)
+        let carryMs = OneOnOneTakeBack.legMs(carryM, speed)
+        let who = humanOffense ? "human" : "bot"
+        let directMs = (directM / OneOnOneTakeBack.JOG_MPS * 1000).toLong()
+        ALog.i("TRIPLE_BALL", "oneOnOne takeBack winner=\(who) ball=\(fmtWorld(dead.position)) " +
+            "feet=\(fmtWorld(feet)) pickUp=(\(AFormat.format(ALocale.US, "%.2f", pick[0])),\(AFormat.format(ALocale.US, "%.2f", pick[1]))) " +
+            "check=\(fmtWorld(check)) fetchM=\(AFormat.format(ALocale.US, "%.2f", fetchM)) carryM=\(AFormat.format(ALocale.US, "%.2f", carryM)) " +
+            "directM=\(AFormat.format(ALocale.US, "%.2f", directM)) speedMps=\(AFormat.format(ALocale.US, "%.2f", speed)) " +
+            "extraMs=\(fetchMs + carryMs - directMs)")
+        // Kotlin `var waiting = 2` captured by the `arrived` lambda: a Swift local captured by reference.
+        var waiting = 2
+        let arrived: () -> Void = { [weak self] in
+            guard let self = self else { return }
+            waiting -= 1
+            if waiting == 0 {
+                ALog.i("TRIPLE_BALL", "oneOnOne atCheck winner=\(who) feet=\(fmtWorld(oneOnOneFeetWorld(human: humanOffense)))")
+                onEnd?()
+            }
+        }
+        if humanOffense {
+            setBotPosition(x: loserCheck.x, y: loserCheck.y, animate: true, onEnd: { arrived() })
+        } else {
+            setPlayerPosition(x: loserCheck.x, y: loserCheck.y, animate: true, onEnd: { arrived() })
+        }
+        let carry: () -> Void = { [weak self] in
+            guard let self = self else { return }
+            // The pick-up: the ball goes from the floor into his hands; from here on he dribbles it.
+            let ball = oneOnOneDeadBall?.position
+            clearOneOnOneDeadBall()
+            if humanOffense { giveSharedHorseBallToHuman() } else { giveSharedHorseBallToBot() }
+            let hands = oneOnOneFeetWorld(human: humanOffense)
+            let gap: String = ball.map {
+                AFormat.format(ALocale.US, "%.2f", OneOnOneTakeBack.distanceM($0.x, $0.z, hands.x, hands.z))
+            } ?? "null"
+            ALog.i("TRIPLE_BALL", "oneOnOne pickUp winner=\(who) ball=\(ball.map { fmtWorld($0) } ?? "null") feet=\(fmtWorld(hands)) " +
+                "gapM=\(gap)")
+            if humanOffense {
+                setPlayerPosition(x: winnerCheck.x, y: winnerCheck.y, animate: true, durationMs: carryMs, onEnd: { arrived() })
+            } else {
+                setBotPosition(x: winnerCheck.x, y: winnerCheck.y, animate: true, durationMs: carryMs, onEnd: { arrived() })
+            }
+        }
+        // At the ball he waits for a bounce to come down before he picks it up (OneOnOneTakeBack.waitsForBall), timed
+        // on the ball's own clock so that it is the same wait whatever the frame rate.
+        // (Kotlin's one-element FloatArray `reachedAtS` is a Swift local captured by reference.)
+        var reachedAtS: Float = 0
+        let pickUpWhenLow = ARunnable(withSelf: { [weak self] this in
+            guard let self = self else { return }
+            let ballY = oneOnOneDeadBall?.position.y ?? 0
+            let waited = ((oneOnOneDeadBallAgeS - reachedAtS) * 1000).toLong()
+            if OneOnOneTakeBack.waitsForBall(ballY, waited) { postOnAnimation(this) } else { carry() }
+        })
+        let atBall: () -> Void = { [weak self] in
+            guard let self = self else { return }
+            reachedAtS = oneOnOneDeadBallAgeS
+            pickUpWhenLow.run()
+        }
+        let pickView = logicalGround(p: CourtPoint(x: pick[0], y: 0, z: pick[1]))
+        if humanOffense {
+            setPlayerPosition(x: pickView.x, y: pickView.y, animate: true, durationMs: fetchMs, onEnd: { atBall() })
+        } else {
+            setBotPosition(x: pickView.x, y: pickView.y, animate: true, durationMs: fetchMs, onEnd: { atBall() })
+        }
+        invalidate()
+    }
+
     /** True while the two body ellipses are actually in contact. */
     func isOneOnOneHumanInBodyContact() -> Bool {
         if !oneOnOneEnabled || !botEnabled { return false }
@@ -3268,6 +3444,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         if !oneOnOneEnabled { return }
         if gpuWorld.isWorldReady() { oneOnOneWorldStarted = true }
         stopOneOnOneLooseBall()
+        clearOneOnOneDeadBall()
         cancelOneOnOneBotDunk()
         botMoveAnimator?.cancel()
         botPullBack = 0
@@ -3290,6 +3467,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         if !oneOnOneEnabled { return }
         removeCallbacks(oneOnOneDefenseHeartbeatRunnable)
         stopOneOnOneLooseBall()
+        clearOneOnOneDeadBall()
         cancelHumanIdleDribble()
         horseHumanStation = nil
         horseFreeMoveEnabled = true

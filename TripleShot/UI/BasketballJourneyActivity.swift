@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/BasketballJourneyActivity.kt (Android b0a04a9), statement by statement (spec 25 sections 4.3,
+// Port of ui/BasketballJourneyActivity.kt (Android 26e145b), statement by statement (spec 25 sections 4.3,
 // 4.4, 6.2, 7.3, 8.1-8.11): the Daily Court Journey (brief, list, game, result pages) and the app's Settings page, every
 // view built in code as in Kotlin, the game page driving an embedded TripleShotTeamCourtView in practice mode.
 //
@@ -38,6 +38,9 @@ import Foundation
 // - b0a04a9 (6aeefb4): Settings has "Shooting controls" under Game sounds (ShootingControlsWindow.showChooser) and a
 //   line saying the controls now and what they apply to; it is rewritten when a new choice is saved. (Kotlin's local
 //   `fun showControls()` is a closure that holds the activity and the line weakly.)
+// - 26e145b (aada212, e1aab01; review of 2026-12-09, item 4): Settings has My progress's background (`card`'s
+//   `standardBackground`: warm white #FFFDF5 with the court picture at 22 %), and the status bar over it is the same
+//   warm white with dark icons. The journey pages keep their gradient and the ink status bar.
 
 final class BasketballJourneyActivity: AActivity {
     // Kotlin: `getSharedPreferences(if (qa) "basketball_journey_qa" else "basketball_journey", 0)`.
@@ -122,11 +125,20 @@ final class BasketballJourneyActivity: AActivity {
         return view
     }
 
-    private func card(title: String) -> ALinearLayout {
+    private func card(title: String, standardBackground: Bool = false) -> ALinearLayout {
         BasketballSoundscape.scene(activity: self, value: .MENU)
         generation += 1; court?.practiceAction = nil; court?.clearForQuestion(); court = nil; hud = nil; bar = nil
         let root = AFrameLayout()
         root.background = AGradientDrawable(AGradientDrawable.Orientation.TL_BR, [argbInt(0xffcef2eb), argbInt(0xffffdfaf), argbInt(0xffccd9ff)])
+        // Settings: the app's standard background, the same as My progress (owner 2026-12-09, item 4;
+        // fragment_triple_shot_progress.xml: warm white with the court picture faintly behind).
+        if standardBackground {
+            root.setBackgroundColor(argbInt(0xFFFFFDF5))
+            let picture = AImageView()
+            picture.setImageResource(R.drawable.triple_shot_court_background); picture.setAlpha(0.22)
+            picture.scaleType = AImageView.ScaleType.CENTER_CROP; picture.contentDescription = nil
+            root.addView(picture, AFrameLayout.LayoutParams(-1, -1))
+        }
         let sc = AScrollView(); sc.isFillViewport = true; let wrap = FamilyReadingPanel()
         let body = ALinearLayout(); body.orientation = ALinearLayout.VERTICAL
         body.setPadding(dp(v: 18), dp(v: 18), dp(v: 18), dp(v: 24)); body.background = shape(color: argbInt(0xfaffffff))
@@ -147,7 +159,13 @@ final class BasketballJourneyActivity: AActivity {
                                                    AGravity.TOP | AGravity.CENTER_HORIZONTAL)
         bodyParams.setMargins(dp(v: 14), dp(v: 14), dp(v: 14), dp(v: 20))
         wrap.addView(body, bodyParams)
-        sc.addView(wrap); root.addView(sc); content(view: root); return body
+        sc.addView(wrap); root.addView(sc); content(view: root)
+        // The status bar over it as on My progress: the same warm white, with dark icons.
+        if standardBackground {
+            root.parentGroup?.setBackgroundColor(argbInt(0xFFFFFDF5)); window.statusBarColor = argbInt(0xFFFFFDF5)
+            AWindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = true
+        }
+        return body
     }
 
     private func action(body: ALinearLayout, s: String, block: @escaping () -> Void) {
@@ -388,7 +406,7 @@ final class BasketballJourneyActivity: AActivity {
     }
 
     private func settings() {
-        page = "settings"; let body = card(title: tr(en: "Settings", hebrew: "הגדרות"))
+        page = "settings"; let body = card(title: tr(en: "Settings", hebrew: "הגדרות"), standardBackground: true)
         action(body: body, s: tr(en: "More Minik apps & games", hebrew: "עוד אפליקציות ומשחקי מיניק")) { [weak self] in
             guard let self = self else { return }
             // `FamilyMessages.get(this).showMoreApps(this) { approved -> FamilyAdultGate.open(this, approved) }`

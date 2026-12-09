@@ -1,8 +1,10 @@
 // TripleShotCourtView+Part2.swift
 //
-// Port of android view/TripleShotCourtView.kt (Android 890dd28) lines 3138-6487 (3138-6456 at 35474fa, 3131-6364 at b0a04a9 and 111205e, 2834-5927 at 6b21d6b, 2771-5806 at fea74ed, 2779-5770 at 8720cf8,
+// Port of android view/TripleShotCourtView.kt (Android 26e145b) lines 3288-6644 (3138-6487 at 890dd28 and 4ca74e4, 3138-6456 at 35474fa, 3131-6364 at b0a04a9 and 111205e, 2834-5927 at 6b21d6b, 2771-5806 at fea74ed, 2779-5770 at 8720cf8,
 // 2775-5766 at 2ba5512, 2752-5740 at 69f01a4, 2746-5725 at 8cbb29e; the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's) (spec 09-court2). 2ba5512
-// (856864a): a crossover and a spin start the person's hand switch through the floor (humanSwitchHands). 69f01a4 (a3f8ec2, 7dcf388): the dunk's
+// (856864a): a crossover and a spin start the person's hand switch through the floor (humanSwitchHands). 26e145b (0a6af6d, game/OneOnOneTakeBack): a scored
+// dunk's ball falls on as the dead ball (oneOnOneDeadBall), a ball out of bounds rolls on as the dead ball
+// (resolveOneOnOneDeadBall), and a new loose ball clears it (startOneOnOneLooseBall). 69f01a4 (a3f8ec2, 7dcf388): the dunk's
 // net swish and rim sounds, a loose ball that moves with ReboundPhysics against the solid 1-on-1 basket, and a bot that
 // runs to where the ball will first be low enough to take (TripleShotLooseBall.interceptPoint). The local 1v1
 // action, AI and contact layer (contested jumpers, drive finishes, pump fakes, crossovers, hesitations, spins, shot
@@ -1519,9 +1521,14 @@ extension TripleShotCourtView {
                 if finished { return }
                 finished = true
                 let scored = made && !looseStarted
+                let pushedBall = human ? oneOnOneHumanDunkBallWorld : oneOnOneBotDunkBallWorld
                 clearDunk()
                 if scored {
                     if human { ballVisible = false } else { botBallVisible = false }
+                    // The dunked ball falls on under the basket and stays there until it is taken back.
+                    if let pushedBall = pushedBall {
+                        startOneOnOneDeadBall(start: pushedBall, velocity: CourtPoint(x: 0, y: -3, z: 0.6), reason: "dunk")
+                    }
                 }
                 let callback = human ? shotOnEnd : botShotOnEnd
                 if human { shotOnEnd = nil } else { botShotOnEnd = nil }
@@ -2512,6 +2519,7 @@ extension TripleShotCourtView {
         stealerHuman: Bool? = nil
     ) {
         if !oneOnOneEnabled { return }
+        clearOneOnOneDeadBall()
         removeCallbacks(oneOnOneLooseBallFrameRunnable)
         cancelHumanIdleDribble()
         botMoveAnimator?.cancel()
@@ -2607,7 +2615,10 @@ extension TripleShotCourtView {
     func resolveOneOnOneDeadBall() {
         if !oneOnOneEnabled || !oneOnOneLooseBallActive { return }
         let previousHuman = oneOnOneLooseBallLastOwnerHuman
+        let outBall = worldLooseBall
         stopOneOnOneLooseBall()
+        // The ball rolls on beside the court and stays drawn until it is taken back (game/OneOnOneTakeBack).
+        if let outBall = outBall { startOneOnOneDeadBall(ball: outBall, reason: "out") }
         sharedHorseBallOwner = nil
         ballVisible = false
         botBallVisible = false

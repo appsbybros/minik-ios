@@ -1,7 +1,8 @@
 import Foundation
 
-// Port of ui/TripleShotGameFragment.kt (Android 35474fa), lines 1985-4316 (1978-4286 at 111205e, 1974-4281 at b0a04a9,
-// 1960-4171 at 6b21d6b, 1960-4170 at fea74ed, 1953-4142 at 2ba5512 / 8720cf8): part 2 of the split class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
+// Port of ui/TripleShotGameFragment.kt (Android 26e145b), lines 1985-4397 (1985-4316 at 35474fa, 1978-4286 at 111205e,
+// 1974-4281 at b0a04a9, 1960-4171 at 6b21d6b, 1960-4170 at fea74ed, 1953-4142 at 2ba5512 / 8720cf8): part 2 of the split
+// class (DESIGN 2.9/2.10; spec 14-game2). Statement by statement, Kotlin names and member
 // order kept. 6b21d6b (cbbbcf9): every player's and bot's name put into a sentence or a score line is isolated
 // (model/PlayerNameText): `currentBotDisplayName`, the bot's live name, the result lines, the Live HORSE turn line,
 // the live ranking and the opponents' score lines.
@@ -15,16 +16,22 @@ import Foundation
 // (game/BotTurnMessage: scored, still scored for the basket only after a wrong answer, missed with the answer's points,
 // missed with none), with the turn's points ("1 point" by model/CountText) and the "correct answer is highlighted" line;
 // the bot's turn now starts from the tap on the person's result (part 1, game/TurnResultFlow), so the companion's
-// 260 ms bot response delay is gone. The person's result line isolates its answer, shot and points parts
-// (model/ResultLineText), so Hebrew reads them right to left in order. Debug builds log the bot's turn (TRIPLE_MSG
-// botTurn, ALog.i under `#if DEBUG`).
+// 260 ms bot response delay is gone. Debug builds log the bot's turn (TRIPLE_MSG botTurn, ALog.i under `#if DEBUG`).
+// aada212 / e1aab01 (review of 2026-12-09, items 1, 2 and 4): the person's answer review (`buildFeedback`) is
+// model/AnswerFeedbackText's paragraphs: a short centred heading, the correct answer when the person missed it, the
+// explanation, then the shot and its points as one sentence, and "Tap anywhere to continue" centred
+// (`feedbackParagraphs`: AlignmentSpan + RelativeSizeSpan half-line gaps; model/ResultLineText is gone). The answers are
+// plain TextViews (`newAnswerView`: dark ink, no outline) on an opaque capsule, 16-17 sp for every length. How to shoot
+// and Exit game share the bottom row (ui/GameBottomBar: `addChallengeExitLink`, `updateBottomBar`, `retireBottomBar`,
+// `styleBottomButton`), brought above the tap overlay, which no longer has its own Exit game. The topic line sits
+// right under the score bar, its letters centred in the band down to the question (`centreTopicInk`, rule 1).
 //
 // - Only methods, the nested `TutorialStep` enum (Kotlin L66-72) and `LiveTurnEvent` enum (L79-91), the nested
-//   `TutorialFit` class (L2929 at 35474fa, assigned to this part) and the companion object live here. Every stored property of
+//   `TutorialFit` class (L3004 at 26e145b, assigned to this part) and the companion object live here. Every stored property of
 //   the Kotlin class is declared by part 1 (TripleShotGameFragment.swift).
 //   Kotlin `private` members are internal (split class). Companion constants are `static let` members, read as
 //   `TripleShotGameFragment.NAME` from instance code.
-// - `override fun onDestroyView()` (Kotlin L4166 at 35474fa) is `onDestroyView_impl()`; part 1 declares the forwarding
+// - `override fun onDestroyView()` (Kotlin L4243 at 26e145b) is `onDestroyView_impl()`; part 1 declares the forwarding
 //   `override` stub (DESIGN 2.10).
 // - Argument labels are the Kotlin parameter names (DESIGN 2.1).
 // - Closures kept by views, the Handler, the court, the bot or Firebase capture `self` weakly (Android's GC
@@ -138,36 +145,45 @@ extension TripleShotGameFragment {
 
     func addHorseAnswerViews(q: TripleShotQuestion) {
         for (index, option) in q.answers.enumerated() {
-            let accent = answerAccentColor(index: index)
-
-            let tv = OutlinedTextView()
-            let params = ALinearLayout.LayoutParams(
-                ALinearLayout.LayoutParams.MATCH_PARENT,
-                ALinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            params.topMargin = dp(v: 4)
-            params.bottomMargin = dp(v: 3)
-            tv.layoutParams = params
-
-            tv.minHeight = dp(v: q.answers.count >= 4 ? 36 : 39)
-            tv.gravity = AGravity.START | AGravity.CENTER_VERTICAL
-            tv.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
-            tv.layoutDirection = ["he", "iw"].contains(resources.configuration.locales[0].language) ? AView.LAYOUT_DIRECTION_RTL : AView.LAYOUT_DIRECTION_LTR
-            tv.setPadding(dp(v: 7), dp(v: 4), dp(v: 7), dp(v: 4))
-            WholeText.question(tv, answerDisplayText(index: index, text: option.text), answerTextSizeFor(length: visibleLength(text: option.text), answerCount: q.answers.count))
-            tv.textDirection = AView.TEXT_DIRECTION_LOCALE
-            tv.setTextColor(AColor.rgb(18, 35, 48))
-            tv.setOutlineColor(color: AColor.rgb(18, 35, 48))
-            tv.setOutlineWidthDp(dp: 0.55)
-            tv.setTypeface(tv.typeface, ATypeface.BOLD)
-            tv.background = answerOutlineBackground(accentColor: accent, selected: false)
-            tv.isClickable = true
-            tv.isFocusable = true
-            tv.setOnClickListener { [weak self] _ in self?.selectAnswer(index: index) }
-
+            let tv = newAnswerView(q: q, index: index, text: option.text)
             answerStrip.addView(tv)
             answerViews.append(tv)
         }
+    }
+
+    /**
+     * One answer of the question card, in every shooting game (owner 2026-12-09): larger, crisp letters (no outline
+     * stroke around them, which blurred them) on an opaque card, starting at the reading edge (left in English,
+     * right in Hebrew) with the same padding for A to D. The whole answer, on as many lines as it needs (WholeText):
+     * never "..." or a cut line, even when the card then covers part of the hoop.
+     */
+    func newAnswerView(q: TripleShotQuestion, index: Int, text: String) -> ATextView {
+        // androidx.appcompat.widget.AppCompatTextView: a plain TextView.
+        let tv = ATextView()
+        let params =
+            ALinearLayout.LayoutParams(
+                ALinearLayout.LayoutParams.MATCH_PARENT,
+                ALinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        params.topMargin = dp(v: 2)
+        params.bottomMargin = dp(v: 2)
+        tv.layoutParams = params
+        tv.minHeight = dp(v: 44)
+        tv.gravity = AGravity.START | AGravity.CENTER_VERTICAL
+        tv.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
+        tv.layoutDirection = isHebrewUi() ? AView.LAYOUT_DIRECTION_RTL : AView.LAYOUT_DIRECTION_LTR
+        tv.textDirection = AView.TEXT_DIRECTION_LOCALE
+        tv.includeFontPadding = false
+        tv.setPaddingRelative(dp(v: 12), dp(v: 8), dp(v: 12), dp(v: 8))
+        tv.setLineSpacing(Float(dp(v: 1)), 1)
+        WholeText.question(tv, answerDisplayText(index: index, text: text), answerTextSizeFor(length: visibleLength(text: text), answerCount: q.answers.count))
+        tv.setTextColor(TripleShotGameFragment.ANSWER_INK)
+        tv.setTypeface(tv.typeface, ATypeface.BOLD)
+        tv.background = answerOutlineBackground(accentColor: answerAccentColor(index: index), selected: false)
+        tv.isClickable = true
+        tv.isFocusable = true
+        tv.setOnClickListener { [weak self] _ in self?.selectAnswer(index: index) }
+        return tv
     }
 
     /**
@@ -611,7 +627,7 @@ extension TripleShotGameFragment {
         let botPenalties = state?.botPenalties ?? 0
         let humanWon = winner == HorseGameEngine.Player.HUMAN
         BasketballSoundscape.result(activity: requireActivity(), won: humanWon, challenge: true)
-        persistentExit?.visibility = AView.GONE
+        retireBottomBar()
 
         resultScoreText.text = humanWon ? "\u{1F3C6}" : "\u{1F916}"
         resultStatsText.text =
@@ -848,9 +864,9 @@ extension TripleShotGameFragment {
             bottom = kmin(bottom, Float(tutorialCard.top))
             framePlayers = true
         }
-        // `persistentExit?.takeIf { it.visibility == View.VISIBLE && it.height > 0 }?.let { ... }`
-        if let exit = persistentExit, exit.visibility == AView.VISIBLE && exit.height > 0 {
-            bottom = kmin(bottom, Float(exit.top))
+        // Above How to shoot and Exit game.
+        if gameBottomBar != nil && gameBottomBar.visibility == AView.VISIBLE && gameBottomBar.height > 0 {
+            bottom = kmin(bottom, Float(gameBottomBar.top))
         }
         if opponentsScroll != nil && opponentsScroll.visibility == AView.VISIBLE && opponentsScroll.height > 0 {
             bottom = kmin(bottom, Float(opponentsScroll.top))
@@ -915,52 +931,83 @@ extension TripleShotGameFragment {
         )
     }
 
+    // Kotlin `private var persistentExit: Button?` ("Exit game, in the bottom row beside How to shoot") is a stored
+    // property, declared in part 1.
+
+    /** Shooting Challenge and HORSE show Exit game all the time, not only while a result waits for a tap. */
     func addChallengeExitLink() {
-        if persistentExit != nil { return }
-        guard let root = view as? AViewGroup else { return }
-        let exit = exitGameButton()
-        if root is AConstraintLayout {
-            let lp = AConstraintLayout.LayoutParams(-2, dp(v: 52))
-            lp.bottomToBottom = AConstraintLayout.LayoutParams.PARENT_ID; lp.startToStart = AConstraintLayout.LayoutParams.PARENT_ID; lp.endToEnd = AConstraintLayout.LayoutParams.PARENT_ID
-            lp.bottomMargin = dp(v: 20); lp.marginStart = dp(v: 16); lp.marginEnd = dp(v: 16)
-            root.addView(exit, lp)
-        } else {
-            let lp = AFrameLayout.LayoutParams(-2, dp(v: 52), AGravity.BOTTOM | AGravity.CENTER_HORIZONTAL)
-            lp.bottomMargin = dp(v: 20)
-            root.addView(exit, lp)
-        }
-        persistentExit = exit; exit.bringToFront()
+        if exitAlwaysShown { return }
+        exitAlwaysShown = true
+        updateBottomBar()
     }
 
-    func exitGameButton() -> TripleShotButton {
-        let button = TripleShotButton()
-        button.text = getString(R.string.minik_swish_one_on_one_exit_game); button.textSize = 17; button.isAllCaps = false
-        button.gravity = AGravity.CENTER; button.minHeight = dp(v: 48); button.setPadding(dp(v: 24), dp(v: 10), dp(v: 24), dp(v: 10)); button.setTextColor(AColor.WHITE)
-        FamilySkyUi.button(button: button, colors: AColorStateList.valueOf(argbInt(0xffe91e63)))
-        button.setOnClickListener { [weak self] _ in self?.leaveGameToHome() }
-        return button
+    /**
+     * The bottom row (owner 2026-12-09, item 1.2): How to shoot in every shooting game, Exit game beside it where the
+     * game always shows it and, in the other games, while a result waits for a tap (it used to be on the tap overlay).
+     * Gone once the game is over.
+     */
+    func updateBottomBar() {
+        if gameBottomBar == nil { return }
+        let exitShown = exitAlwaysShown || feedbackTapOverlay?.visibility == AView.VISIBLE
+        persistentExit?.visibility = exitShown ? AView.VISIBLE : AView.GONE
+        gameBottomBar.visibility = bottomBarRetired || ended ? AView.GONE : AView.VISIBLE
     }
 
+    /** The game is over: How to shoot and Exit game go for good (the result window has its own buttons). */
+    func retireBottomBar() {
+        bottomBarRetired = true
+        updateBottomBar()
+    }
+
+    /**
+     * How to shoot and Exit game look alike (owner 2026-12-09: "keep both buttons the same height and style"): the
+     * raised button face in a strong colour, white letters of the same size, the same padding. Exit game keeps its
+     * pink, How to shoot is the app's blue with its "?".
+     */
+    func styleBottomButton(button: TripleShotButton, color: Int) {
+        button.isAllCaps = false
+        button.textSize = 17
+        button.maxLines = 1
+        button.gravity = AGravity.CENTER
+        button.minWidth = 0
+        button.minimumWidth = 0
+        button.minHeight = dp(v: 48)
+        button.insetTop = 0
+        button.insetBottom = 0
+        button.setPaddingRelative(dp(v: 24), dp(v: 10), dp(v: 24), dp(v: 10))
+        button.setTextColor(AColor.WHITE)
+        FamilySkyUi.button(button: button, colors: AColorStateList.valueOf(color))
+        button.iconTint = nil
+        gameBottomBar.setNormal(button: button, textPx: button.textSize, padding: dp(v: 24))
+    }
+
+    /**
+     * The person's result (owner 2026-12-09, item 2.1; [AnswerFeedbackText]): the heading centred, the correct answer
+     * and the explanation from the reading edge, then the shot with its points in plain words and "Tap anywhere to
+     * continue", centred. One builder for practice, the Shooting Challenge against the computer and live rooms; HORSE
+     * shows its own lines.
+     */
     func buildFeedback(
         q: TripleShotQuestion,
         quality: Int,
         shotResult: TripleShotCourtView.ShotResult,
-        points: Int,
-        multiplier: Int
-    ) -> String {
+        delta: ScoreDelta
+    ) -> ACharSequence {
         let correctAnswer =
             q.answers
                 .kMaxBy { $0.qualityPercent }?
                 .text ?? ""
 
-        let answerPart: String
-        if quality == 100 {
-            answerPart = getString(R.string.minik_swish_feedback_answer_correct, multiplier)
-        } else if quality > 0 {
-            answerPart = getString(R.string.minik_swish_feedback_answer_partial, quality)
-        } else {
-            answerPart = getString(R.string.minik_swish_feedback_answer_wrong, correctAnswer)
+        let heading: String
+        switch AnswerFeedbackText.heading(quality) {
+        case .CORRECT: heading = getString(R.string.minik_swish_feedback_heading_correct)
+        case .PARTIAL: heading = getString(R.string.minik_swish_feedback_answer_partial, quality)
+        case .INCORRECT: heading = getString(R.string.minik_swish_feedback_heading_wrong)
         }
+        let correctLine: String? =
+            AnswerFeedbackText.showsCorrectAnswer(quality)
+                ? getString(R.string.minik_swish_feedback_correct_answer, PlayerNameText.isolate(correctAnswer))
+                : nil
 
         let shotPart: String
         switch shotResult.kind {
@@ -986,9 +1033,64 @@ extension TripleShotGameFragment {
             shotPart = getString(R.string.minik_swish_feedback_shot_invalid_below)
         }
 
-        let pointsPart = getString(R.string.minik_swish_feedback_points, points)
-        // Each part isolated, so in Hebrew they read right to left in order and "\u{1F9E0} x2" stays together (ResultLineText).
-        return "\(ResultLineText.line(answerPart, shotPart, pointsPart))\n\(q.explanation)\n\n\(tapToContinueHint())"
+        func count(_ points: Int) -> String {
+            return CountText.form(points) == CountText.Form.ONE
+                ? getString(R.string.minik_swish_feedback_bot_points_one)
+                : getString(R.string.minik_swish_feedback_bot_points, points)
+        }
+        let pointsPart: String
+        switch AnswerFeedbackText.points(delta.knowledgePoints, delta.basketPoints) {
+        case .ANSWER_AND_BASKET:
+            pointsPart = getString(
+                R.string.minik_swish_feedback_points_answer_and_basket, count(delta.totalPoints), delta.knowledgePoints, delta.basketPoints
+            )
+        case .BASKET_ONLY_WRONG_ANSWER:
+            pointsPart = getString(R.string.minik_swish_feedback_points_basket_only, count(delta.basketPoints))
+        case .ANSWER_ONLY:
+            pointsPart = getString(R.string.minik_swish_feedback_points_answer_only, count(delta.knowledgePoints))
+        case .NONE:
+            pointsPart = getString(R.string.minik_swish_feedback_points_none)
+        }
+
+        let paragraphs = AnswerFeedbackText.paragraphs(
+            heading: heading,
+            correctLine: correctLine,
+            explanation: q.explanation,
+            shotLine: AnswerFeedbackText.shotLine(shotPart, pointsPart),
+            tapHint: tapToContinueHint()
+        )
+        return feedbackParagraphs(paragraphs: paragraphs)
+    }
+
+    /**
+     * [paragraphs] as one text: each paragraph centred or from the reading edge (left in English, right in Hebrew: the
+     * feedback's text direction follows the app's language), and half a line of space where one asks for it.
+     */
+    func feedbackParagraphs(paragraphs: [AnswerFeedbackText.Paragraph]) -> ACharSequence {
+        // SpannableStringBuilder: the text first, then the spans on the same UTF-16 ranges (ASpannableString).
+        var text = ""
+        // Paragraph spans must end at a paragraph's end, so they are set once the whole text is there.
+        var ranges: [(start: Int, end: Int, span: AnyObject)] = []
+        for (index, paragraph) in paragraphs.enumerated() {
+            if index > 0 { text += "\n" }
+            if paragraph.gapBefore && index > 0 {
+                let gap = text.length
+                text += "\n"
+                ranges.append((gap, text.length, ARelativeSizeSpan(0.5) as AnyObject))
+            }
+            let start = text.length
+            text += paragraph.text
+            let alignment = paragraph.centred ? ALayout.Alignment.ALIGN_CENTER : ALayout.Alignment.ALIGN_NORMAL
+            // The paragraph's end: past its line break, or the end of the text.
+            let end = index < paragraphs.count - 1 ? text.length + 1 : -1
+            ranges.append((start, end, AAlignmentSpan.Standard(alignment) as AnyObject))
+        }
+        let result = ASpannableString(text)
+        for (start, end, span) in ranges {
+            let flags = span is AAlignmentSpan.Standard ? ASpanned.SPAN_PARAGRAPH : ASpanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            result.setSpan(span, start, end < 0 ? result.length : end, flags)
+        }
+        return result
     }
 
     func publishLiveShotGesture(
@@ -1074,9 +1176,26 @@ extension TripleShotGameFragment {
             params.matchConstraintMaxWidth = dp(v: 560)
             params.marginStart = dp(v: 10)
             params.marginEnd = dp(v: 10)
-            params.topMargin = dp(v: 7)
+            // Right under the score bar: the topic line's band is the whole space down to the question (centreTopicInk).
+            params.topMargin = 0
             questionCard.layoutParams = params
         }
+    }
+
+    /**
+     * The topic ("Programming") in the middle of the space between the score bar and the question's box, measured on
+     * its letters (owner 2026-12-09, item 1.1; rule 1). Its line is already about there; this moves the painted
+     * letters by the font's own offset, never the layout.
+     */
+    func centreTopicInk() {
+        if categoryText == nil || questionCard == nil || categoryText.height == 0 { return }
+        if categoryText.text.isEmpty { return }
+        guard let scroll: AView = view?.findViewById(R.id.questionScroll) else { return }
+        guard let middle = letterMiddle(categoryText) else { return }
+        let bandTop = Float(topHud.bottom)
+        let bandBottom = Float(questionCard.top + scroll.top)
+        let dy = InkCentre.shift(bandTop, bandBottom, Float(questionCard.top + categoryText.top) + middle)
+        if abs(categoryText.translationY - dy) > 0.5 { categoryText.translationY = dy }
     }
 
     /** Wider than tall: a landscape phone or a large screen held sideways. */
@@ -1340,8 +1459,14 @@ extension TripleShotGameFragment {
     /** Lowest pixel the tutorial panel may reach: above the bottom exit button and the opponents' strip. */
     func tutorialBottomLimit(contentBottom: Int) -> Int {
         var limit = contentBottom - dp(v: 8)
-        if persistentExit?.visibility == AView.VISIBLE || feedbackTapOverlay?.visibility == AView.VISIBLE {
-            limit = Swift.min(limit, contentBottom - dp(v: TripleShotGameFragment.EXIT_BUTTON_BAND_DP))
+        // Above How to shoot and Exit game (the bottom row shows during the whole game).
+        if gameBottomBar != nil && gameBottomBar.visibility == AView.VISIBLE {
+            limit = Swift.min(
+                limit,
+                gameBottomBar.height > 0
+                    ? gameBottomBar.top - dp(v: 6)
+                    : contentBottom - dp(v: TripleShotGameFragment.EXIT_BUTTON_BAND_DP)
+            )
         }
         if opponentsScroll != nil && opponentsScroll.visibility == AView.VISIBLE && opponentsScroll.height > 0 {
             limit = Swift.min(limit, opponentsScroll.top - dp(v: 6))
@@ -1375,9 +1500,7 @@ extension TripleShotGameFragment {
         overlay.setBackgroundColor(AColor.TRANSPARENT)
         overlay.setOnClickListener { [weak self] _ in self?.continueAfterFeedback() }
 
-        let exitParams = AFrameLayout.LayoutParams(-2, dp(v: 52), AGravity.BOTTOM | AGravity.CENTER_HORIZONTAL)
-        exitParams.bottomMargin = dp(v: 20); exitParams.marginEnd = dp(v: 16); exitParams.marginStart = dp(v: 16)
-        overlay.addView(exitGameButton(), exitParams)
+        // Exit game (and How to shoot) stay in the bottom row, which is brought above this overlay (waitForTapToContinue).
 
         if parent is AConstraintLayout {
             let lp = AConstraintLayout.LayoutParams(0, 0)
@@ -1422,7 +1545,9 @@ extension TripleShotGameFragment {
             overlay.visibility = AView.VISIBLE
             overlay.bringToFront()
         }
-        // The overlay's exit button now takes the bottom of the screen.
+        // How to shoot and Exit game stay above the overlay, so they still take their own taps.
+        if gameBottomBar != nil { gameBottomBar.bringToFront() }
+        updateBottomBar()
         refreshTutorialPlacement()
     }
 
@@ -1434,6 +1559,7 @@ extension TripleShotGameFragment {
         feedbackTapOverlay?.visibility = AView.GONE
         feedbackShowing = false
         feedbackText.visibility = AView.GONE
+        updateBottomBar()
         action()
         refreshTutorialPlacement()
     }
@@ -1511,10 +1637,10 @@ extension TripleShotGameFragment {
         drawable.shape = AGradientDrawable.RECTANGLE
         drawable.cornerRadius = dp(v: 11).toFloat()
 
-        // V13: readable at a glance under a 60-second clock, but still lets the artwork
-        // show through. Selection gets a slightly warmer/stronger tint.
+        // Readable at a glance under a 60-second clock (owner 2026-12-09: the answers were hard to read): opaque,
+        // so the forest no longer shows through the letters. Selection gets a warmer tint.
         drawable.setColor(
-            selected ? AColor.argb(232, 255, 247, 220) : AColor.argb(214, 255, 252, 242)
+            selected ? AColor.rgb(255, 247, 220) : AColor.rgb(255, 253, 247)
         )
         drawable.setStroke(
             dp(v: selected ? 2 : 1),
@@ -1566,20 +1692,21 @@ extension TripleShotGameFragment {
         return 15.2
     }
 
+    /**
+     * The answers' letters (owner 2026-12-09: "hard to read at a glance... sharper and/or larger"; "readability takes
+     * priority over keeping the hoop visible"). One size for every length: a long answer wraps onto more lines
+     * instead of getting smaller ([length] is kept for the callers; WholeText still steps down a single word that is
+     * wider than the card).
+     */
     func answerTextSizeFor(
         length: Int,
         answerCount: Int
     ) -> Float {
-        let base: Float
         switch answerCount {
-        case 4: base = 13.4
-        case 3: base = 14.0
-        default: base = 14.5
+        case 4: return 16
+        case 3: return 16.5
+        default: return 17
         }
-
-        if length > 82 { return base - 1.0 }
-        if length > 56 { return base - 0.5 }
-        return base
     }
 
     /**
@@ -1612,6 +1739,7 @@ extension TripleShotGameFragment {
         feedbackText.bringToFront()
         questionCard.bringToFront()
         answerStrip.bringToFront()
+        if gameBottomBar != nil { gameBottomBar.bringToFront() }
         tutorialCard.bringToFront()
         resultOverlay.bringToFront()
     }
@@ -1806,7 +1934,7 @@ extension TripleShotGameFragment {
         if ended { return }
 
         ended = true
-        persistentExit?.visibility = AView.GONE
+        retireBottomBar()
 
         botOpponent?.stop()
         sensor.cancelShot()
@@ -2423,6 +2551,10 @@ extension TripleShotGameFragment {
     static let TUTORIAL_MAX_SIDE_WIDTH_DP = 360
     /** The bottom exit button (52dp tall, 20dp above the bottom edge) plus a little air. */
     static let EXIT_BUTTON_BAND_DP = 78
+    /** Exit game's pink, as everywhere in the app (TripleShotControls). */
+    static let EXIT_PINK = argbInt(0xffe91e63)
+    /** The answers' letters: dark ink, no outline (owner 2026-12-09: sharper answers). */
+    static let ANSWER_INK = AColor.rgb(16, 30, 40)
     static let HORSE_END_CELEBRATION_MS: Int64 = 2800
     static let HEBREW_ANSWER_LABELS = ["\u{5D0}", "\u{5D1}", "\u{5D2}", "\u{5D3}"]
     static let HORSE_RECENT_QUESTION_MEMORY = 8

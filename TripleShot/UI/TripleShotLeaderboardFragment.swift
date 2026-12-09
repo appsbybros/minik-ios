@@ -1,6 +1,6 @@
 import Foundation
 
-/// Port of `ui/TripleShotLeaderboardFragment.kt` (Android 8720cf8), statement by statement (spec 25 §4.2,
+/// Port of `ui/TripleShotLeaderboardFragment.kt` (Android 26e145b), statement by statement (spec 25 §4.2,
 /// §7.2; repository spec 05 §4.11), plus `res/layout/fragment_triple_shot_leaderboard.xml` built in code
 /// (`TripleShotLeaderboardLayout`, registered for `R.layout.fragment_triple_shot_leaderboard`).
 ///
@@ -23,6 +23,11 @@ import Foundation
 ///
 /// Insets: as on Android, `applyGameplayInsets` pads the whole layout root by the system-bar and display-cutout insets
 /// (white status-bar icons, then light ones: the Kotlin sets isAppearanceLightStatusBars = true right after).
+///
+/// Android aada212 (review of 2026-12-09, item 5): the title is blue (@color/triple_shot_blue), Scores and Streak and
+/// the chosen tab's underline a vibrant green (@color/triple_shot_vibrant_green, in the layout and in code), and the
+/// numbers window (ui/LeaderboardInfoWindow) opens with a new screen (`savedInstanceState == nil`) until "Don't show
+/// this again" is ticked.
 final class TripleShotLeaderboardFragment: AFragment {
 
     private lazy var firebase: TripleShotFirebaseRepository = TripleShotFirebaseRepository()
@@ -58,14 +63,17 @@ final class TripleShotLeaderboardFragment: AFragment {
         list.adapter = adapter
 
         let tabs = TripleShotLeaderboardFragment.leaderboardRequireView(view, R.id.leaderboardTabs, ATabLayout.self)
+        // Scores and Streak, and the chosen tab's underline, in a vibrant green (owner 2026-12-09, item 5.1).
+        // ContextCompat.getColor(requireContext(), R.color.triple_shot_vibrant_green)
+        let tabGreen = ContextCompat_getColor(R.color.triple_shot_vibrant_green)
         tabs.setBackgroundColor(AColor.TRANSPARENT)
-        tabs.setTabTextColors(argbInt(0xffff5b67), argbInt(0xffff5b67))
-        tabs.setSelectedTabIndicatorColor(argbInt(0xffff5b67))
+        tabs.setTabTextColors(tabGreen, tabGreen)
+        tabs.setSelectedTabIndicatorColor(tabGreen)
         tabs.addTab(tabs.newTab().setText(he ? "קליעות" : "Scores"))
         tabs.addTab(tabs.newTab().setText(he ? "רצף" : "Streak"))
         for i in kuntil(0, tabs.tabCount) {
             let custom = ATextView()
-            custom.text = tabs.getTabAt(i)?.text ?? ""; custom.textSize = 18; custom.setTextColor(argbInt(0xffff5b67))
+            custom.text = tabs.getTabAt(i)?.text ?? ""; custom.textSize = 18; custom.setTextColor(tabGreen)
             custom.gravity = AGravity.CENTER
             custom.setTypeface(custom.typeface, ATypeface.BOLD); custom.minHeight = (48 * resources.displayMetrics.density).toInt()
             tabs.getTabAt(i)?.customView = custom
@@ -95,6 +103,9 @@ final class TripleShotLeaderboardFragment: AFragment {
                 (self?.parentFragment as? TripleShotHostFragment)?.backToHome()
             }
         )
+
+        // What pts, \u{1F3C0} and \u{1F9E0} mean, until "Don't show this again" is ticked (owner 2026-12-09, item 5.2).
+        if savedInstanceState == nil { LeaderboardInfoWindow.showIfWanted(context: requireContext()) }
 
         // Offline, Firebase would wait without answering and the spinner would turn forever ([OnlineProblemText]).
         if let it = OnlineProblemText.offline(requireContext()) {
@@ -221,13 +232,13 @@ enum TripleShotLeaderboardLayout {
         root.addView(background, backgroundParams)
 
         // <TextView @+id/leaderboardTitle 0dp x wrap marginStart 18dp marginTop 12dp marginEnd 18dp gravity center
-        //  text @string/triple_shot_leaderboard @color/triple_shot_ink 28sp bold, start/end to parent, top to bottom of
-        //  leaderboardBackButton>
+        //  text @string/triple_shot_leaderboard @color/triple_shot_blue 28sp bold, start/end to parent, top to bottom of
+        //  leaderboardBackButton> (Android aada212: the title is blue, owner 2026-12-09, item 5)
         let title = ATextView()
         title.viewId = R.id.leaderboardTitle
         title.gravity = AGravity.CENTER
         title.setText(res: R.string.triple_shot_leaderboard)
-        title.setTextColor(R.color.triple_shot_ink)
+        title.setTextColor(R.color.triple_shot_blue)
         title.applyXmlTextSize(28)
         bold(title)
         let titleParams = AConstraintLayout.LayoutParams(0, WRAP)
@@ -241,13 +252,14 @@ enum TripleShotLeaderboardLayout {
 
         // <com.google.android.material.tabs.TabLayout @+id/leaderboardTabs 0dp x wrap marginStart 16dp marginTop 12dp
         //  marginEnd 16dp, start/end to parent, top to bottom of leaderboardTitle, background @android:color/transparent,
-        //  tabIndicatorColor #FF5B67, tabSelectedTextColor @color/triple_shot_green, tabTextColor @color/triple_shot_ink>
+        //  tabIndicatorColor, tabSelectedTextColor and tabTextColor @color/triple_shot_vibrant_green> (Android aada212:
+        //  the tabs and their underline in a vibrant green, owner 2026-12-09, item 5.1)
         let tabs = ATabLayout()
         tabs.viewId = R.id.leaderboardTabs
         tabs.setBackgroundColor(AColor.TRANSPARENT)
-        tabs.setSelectedTabIndicatorColor(AColor.parseColor("#FF5B67"))
+        tabs.setSelectedTabIndicatorColor(R.color.triple_shot_vibrant_green)
         // TabLayout(context, attrs): tabTextColor, then tabSelectedTextColor merged into it.
-        tabs.setTabTextColors(R.color.triple_shot_ink, R.color.triple_shot_green)
+        tabs.setTabTextColors(R.color.triple_shot_vibrant_green, R.color.triple_shot_vibrant_green)
         let tabsParams = AConstraintLayout.LayoutParams(0, WRAP)
         tabsParams.marginStart = px(16)
         tabsParams.topMargin = px(12)

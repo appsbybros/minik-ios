@@ -70,6 +70,10 @@ final class Game1Tests: XCTestCase {
         XCTAssertNil(f.liveHorseState)
         XCTAssertEqual(f.liveHorseLastHandledTurn, -1)
         XCTAssertFalse(f.liveHorseFinishedShown)
+        // Android aada212: the bottom row's state (`lateinit var gameBottomBar` is set in onViewCreated).
+        XCTAssertNil(f.gameBottomBar)
+        XCTAssertFalse(f.exitAlwaysShown)
+        XCTAssertFalse(f.bottomBarRetired)
     }
 
     func testFragmentInflatesTheGameLayout() {
@@ -257,7 +261,7 @@ final class Game1Tests: XCTestCase {
 
         // XML child order, plus the iOS-only exit control appended last.
         XCTAssertEqual(root.children.map { $0.viewId ?? "" }, [
-            R.id.gameBackground, R.id.courtView, R.id.topHud, R.id.questionCard, R.id.shotStyleButton,
+            R.id.gameBackground, R.id.courtView, R.id.topHud, R.id.questionCard, R.id.gameBottomBar, R.id.shotStyleButton,
             R.id.opponentsScroll, R.id.tutorialCard, R.id.resultOverlay, TripleShotGameFragment.IOS_EXIT_BUTTON_ID,
         ])
 
@@ -308,9 +312,12 @@ final class Game1Tests: XCTestCase {
         XCTAssertEqual(cardParams.leftMargin, px(7))
         XCTAssertEqual(cardParams.topMargin, px(3))
         XCTAssertEqual(cardParams.topToBottom, R.id.topHud)
-        // Android 2ba5512: the card stops 80dp above the bottom; past that its content scrolls (questionScroll).
-        XCTAssertEqual(cardParams.bottomMargin, px(80))
-        XCTAssertEqual(cardParams.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
+        // Android aada212: the card stops 8dp above How to shoot and Exit game (80dp above the bottom while that row is
+        // gone); past that its content scrolls (questionScroll).
+        XCTAssertEqual(cardParams.bottomMargin, px(8))
+        XCTAssertEqual(cardParams.bottomToTop, R.id.gameBottomBar)
+        XCTAssertEqual(cardParams.goneBottomMargin, px(80))
+        XCTAssertEqual(cardParams.bottomToBottom, AConstraintLayout.LayoutParams.UNSET)
         XCTAssertTrue(cardParams.constrainedHeight)
         XCTAssertEqual(cardParams.verticalBias, 0)
         XCTAssertEqual(questionCard.elevation, dimen(6))
@@ -326,35 +333,58 @@ final class Game1Tests: XCTestCase {
         XCTAssertEqual(questionColumn.orientation, ALinearLayout.VERTICAL)
         XCTAssertEqual(questionColumn.children.map { $0.viewId ?? "" },
                        [R.id.questionText, R.id.horseMoveHelpDismissText, R.id.answerStrip, R.id.feedbackText])
-        // Android b0a04a9 (6aeefb4): a header row at least 42dp tall, the "How to shoot" pill and a 17sp topic title.
-        let header = try XCTUnwrap(questionCard.children.first as? ALinearLayout)
-        XCTAssertEqual(header.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
-        XCTAssertEqual(header.minimumHeight, px(42))
-        XCTAssertEqual(header.paddingTop, px(2))
-        XCTAssertEqual(header.paddingBottom, px(3))
+        // Android aada212 (owner 2026-12-09, item 1.1): the 17sp topic title is the card's first line, blue, centred, at
+        // least 38dp tall; "How to shoot" moved to the bottom row.
+        let categoryText: ATextView = try XCTUnwrap(root.findViewById(R.id.categoryText))
+        XCTAssertTrue(questionCard.children.first === categoryText)
+        XCTAssertTrue(categoryText is OutlinedTextView)
+        XCTAssertEqual(categoryText.layoutParams?.width, AViewGroup.LayoutParams.MATCH_PARENT)
+        XCTAssertEqual(categoryText.layoutParams?.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(categoryText.minimumHeight, px(38))
+        XCTAssertEqual(categoryText.textSize, spPx(17))
+        XCTAssertEqual(categoryText.gravity, AGravity.CENTER)
+        XCTAssertFalse(categoryText.includeFontPadding)
+        XCTAssertEqual(categoryText.paddingTop, px(4))
+        XCTAssertEqual(categoryText.paddingBottom, px(4))
+        XCTAssertEqual(categoryText.paddingStart, px(8))
+        XCTAssertEqual(categoryText.paddingEnd, px(8))
+        XCTAssertEqual(categoryText.currentTextColor, R.color.triple_shot_blue)
+        XCTAssertEqual(categoryText.textDirection, AView.TEXT_DIRECTION_LOCALE)
+        XCTAssertEqual(categoryText.maxLines, Int(Int32.max))
+
+        // Android aada212 (owner 2026-12-09, item 1.2): How to shoot and Exit game side by side at the bottom, 52dp tall.
+        let bottomBar: GameBottomBar = try XCTUnwrap(root.findViewById(R.id.gameBottomBar))
+        let barParams = try XCTUnwrap(bottomBar.layoutParams as? AConstraintLayout.LayoutParams)
+        XCTAssertEqual(barParams.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(barParams.height, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(barParams.marginStart, px(12))
+        XCTAssertEqual(barParams.marginEnd, px(12))
+        XCTAssertEqual(barParams.bottomMargin, px(8))
+        XCTAssertTrue(barParams.constrainedWidth)
+        XCTAssertEqual(barParams.bottomToTop, R.id.opponentsScroll)
+        XCTAssertEqual(barParams.startToStart, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(barParams.endToEnd, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(barParams.goneBottomMargin, px(20))
+        XCTAssertEqual(bottomBar.gravity, AGravity.CENTER)
+        XCTAssertEqual(bottomBar.orientation, ALinearLayout.HORIZONTAL)
+        XCTAssertEqual(bottomBar.children.map { $0.viewId ?? "" }, [R.id.tutorialHelpButton, R.id.gameExitButton])
         let help: AButton = try XCTUnwrap(root.findViewById(R.id.tutorialHelpButton))
-        XCTAssertTrue(header.children.first === help)
+        XCTAssertTrue(help is TripleShotButton)
         XCTAssertEqual(help.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
-        XCTAssertEqual(help.layoutParams?.height, px(38))
-        XCTAssertEqual(help.paddingTop, 0)
-        XCTAssertEqual(help.paddingBottom, 0)
-        XCTAssertEqual(help.paddingStart, px(7))
-        XCTAssertEqual(help.paddingEnd, px(12))
+        XCTAssertEqual(help.layoutParams?.height, px(52))
         XCTAssertEqual(help.text, getString(R.string.minik_swish_controls_help_button))
         XCTAssertEqual(help.contentDescription, getString(R.string.minik_swish_controls_help_button))
-        XCTAssertEqual(help.maxLines, 1)
-        XCTAssertEqual(help.textSize, spPx(13))
-        XCTAssertEqual(help.currentTextColor, AColor.parseColor("#174575"))
         XCTAssertNotNil(help.icon)
         XCTAssertEqual(help.iconGravity, AButton.ICON_GRAVITY_TEXT_START)
-        XCTAssertEqual(help.iconSize, px(24))
-        XCTAssertEqual(help.iconPadding, px(5))
-        let categoryText: ATextView = try XCTUnwrap(root.findViewById(R.id.categoryText))
-        XCTAssertTrue(categoryText is OutlinedTextView)
-        XCTAssertEqual(categoryText.textSize, spPx(17))
-        XCTAssertEqual(categoryText.gravity, AGravity.CENTER_VERTICAL | AGravity.START)
-        XCTAssertEqual(categoryText.maxLines, Int(Int32.max))
-        XCTAssertEqual((categoryText.layoutParams as? ALinearLayout.LayoutParams)?.marginStart, px(9))
+        XCTAssertEqual(help.iconSize, px(22))
+        XCTAssertEqual(help.iconPadding, px(6))
+        let gameExit: AButton = try XCTUnwrap(root.findViewById(R.id.gameExitButton))
+        XCTAssertTrue(gameExit is TripleShotButton)
+        XCTAssertEqual(gameExit.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(gameExit.layoutParams?.height, px(52))
+        XCTAssertEqual((gameExit.layoutParams as? ALinearLayout.LayoutParams)?.marginStart, px(12))
+        XCTAssertEqual(gameExit.text, getString(R.string.minik_swish_one_on_one_exit_game))
+        XCTAssertEqual(gameExit.visibility, AView.GONE)
         let questionText: ATextView = try XCTUnwrap(root.findViewById(R.id.questionText))
         XCTAssertTrue(questionText is OutlinedTextView)
         // Android 2ba5512: the whole question (no maxLines, no ellipsize).

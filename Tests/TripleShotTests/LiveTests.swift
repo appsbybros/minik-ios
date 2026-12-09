@@ -509,6 +509,8 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(params?.bottomMargin, px(5))
         XCTAssertEqual((card as? ACardView)?.strokeWidth, px(1))
         XCTAssertEqual(find(card, R.id.rankText, ATextView.self)?.layoutParams?.width, px(38))
+        // Android aada212 (owner 2026-12-09, item 5.3): the ranks in Exit game's pink.
+        XCTAssertEqual(find(card, R.id.rankText, ATextView.self)?.currentTextColor, R.color.triple_shot_pink)
         XCTAssertEqual(find(card, R.id.nameText, ATextView.self)?.maxLines, 1)
         // android:gravity="end": TextView.setGravity adds TOP when no vertical gravity is given (getGravity() is
         // END | TOP on Android too).
@@ -549,6 +551,8 @@ final class LiveTests: XCTestCase {
         XCTAssertTrue(root is AConstraintLayout)
         XCTAssertEqual(find(root, R.id.leaderboardTitle, ATextView.self)?.text,
                        AResources.getString(R.string.triple_shot_leaderboard))
+        // Android aada212 (owner 2026-12-09, item 5): a blue title.
+        XCTAssertEqual(find(root, R.id.leaderboardTitle, ATextView.self)?.currentTextColor, R.color.triple_shot_blue)
         XCTAssertNotNil(find(root, R.id.leaderboardTabs, ATabLayout.self))
         XCTAssertNotNil(find(root, R.id.leaderboardList, ARecyclerView.self))
         XCTAssertEqual(find(root, R.id.leaderboardProgress, AProgressBar.self)?.visibility, AView.VISIBLE)

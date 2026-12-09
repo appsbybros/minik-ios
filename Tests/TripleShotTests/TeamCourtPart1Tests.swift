@@ -35,6 +35,10 @@ import XCTest
 // Android 111205e (a268ead, one screen at a time per team): the person's long press on a teammate takes over from a
 // computer teammate on his way to a screen and is refused with R.string.minik_swish_team_screen_wait while a teammate's
 // screen is set and not over (commandScreen); every actor keeps screenStartedAt / screenOverAt in the runtime state.
+// Android 26e145b (owner's review 2026-12-09, items 7.2-7.5): in a match every restart after a dead ball is a real
+// inbound (game/InboundRules; the baseline formation is the practice drills' restart now), a whistle leaves the ball on
+// the floor, the clocks wait for the catch, both survive the runtime state, and a shooter keeps facing the basket
+// 0.5 s after landing (game/ShotFollowThrough). Those tests use the rules' own functions for the expected spots.
 
 private typealias Court = TripleShotTeamCourtView
 private typealias Team = TripleShotTeamCourtView.Team
@@ -492,6 +496,8 @@ final class TeamCourtPart1Tests: XCTestCase {
 
     func testDeadBallRestartFormationAfterAMadeBasket() {
         let court = roster2()
+        // Android 26e145b: this formation is the practice drills' restart; a match restarts with an inbound (below).
+        court.practiceAction = { _, _ in }
         court.startPossession(team: .HUMAN, restartFromOwnBaseline: true)
         XCTAssertEqual([actor(court, "H0").x, actor(court, "H0").y], [834, 686])
         XCTAssertEqual([actor(court, "H1").x, actor(court, "H1").y], [679, 608])
@@ -510,6 +516,57 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertEqual([actor(court, "O2").x, actor(court, "O2").y], [1033, 512])
         XCTAssertEqual(actor(court, "O1").facing, .BACK)
         XCTAssertEqual(actor(court, "O0").motion, .DRIBBLE)
+        XCTAssertNil(court.inbound)
+    }
+
+    /// Android 26e145b (review 7.3): after a basket in a match a computer teammate throws the ball in from behind the end
+    /// line of the person's own basket to the person's player; the clocks wait for the catch and the pass is never stolen.
+    func testAMatchRestartAfterABasketIsAThrowInFromBehindTheEndLine() throws {
+        let court = roster2()
+        let listener = RecordingTeamListener()
+        court.setListener(listener: listener)
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN, restartFromOwnBaseline: true)
+        let ib = try XCTUnwrap(court.inbound)
+        XCTAssertNil(court.possession, "the clocks wait for the catch")
+        XCTAssertEqual(court.possessionStartedAt, 0)
+        XCTAssertEqual(ib.team, .HUMAN)
+        XCTAssertTrue(ib.afterBasket)
+        XCTAssertEqual(ib.receiverId, "H0", "the person's own player catches")
+        XCTAssertNotEqual(ib.inbounderId, "H0")
+        XCTAssertEqual(ib.phase, .READY, "no ball on the floor: he starts at the spot with the ball")
+        let inbounder = actor(court, ib.inbounderId)
+        XCTAssertTrue(inbounder.hasBall)
+        XCTAssertEqual(court.actors.filter { $0.hasBall }.count, 1)
+        XCTAssertTrue(court.ballVisible)
+        XCTAssertNil(court.deadBall)
+        XCTAssertTrue(actor(court, "H0").controlled)
+        XCTAssertEqual(listener.shotClocks.last, 24)
+        XCTAssertTrue(listener.possessions.isEmpty)
+        // Out of bounds behind the end line of his own basket.
+        let feet = court.feetWorld(actor: inbounder)
+        XCTAssertEqual(feet.x, ib.spot.inbounder.x, accuracy: 0.001)
+        XCTAssertEqual(feet.z, ib.spot.inbounder.z, accuracy: 0.001)
+        XCTAssertTrue(InboundRules.outside(x: feet.x, z: feet.z))
+        XCTAssertTrue(abs(feet.z) > TeamCourtFloor.END_LINE_M)
+        let ownHoop = court.defendingHoop(team: .HUMAN)
+        let ownRing = TripleShotWorldCoordinates.team(sourceX: ownHoop.footX, sourceY: ownHoop.footY)
+        XCTAssertEqual(feet.z.ksign, ownRing.z.ksign, "behind his own basket")
+        // The pass after the beat at the spot (at the latest after the longest wait for the receiver).
+        AndroidKitTestLoop.advance(millis: InboundRules.MAX_RECEIVER_WAIT_MS)
+        court.updateInbound(now: court.gameTime())
+        XCTAssertEqual(ib.phase, .PASS)
+        XCTAssertTrue(court.ballInFlight)
+        XCTAssertEqual(court.ballFlightKind, .PASS)
+        XCTAssertFalse(inbounder.hasBall)
+        AndroidKitTestLoop.advance(millis: 500)
+        // The catch starts the possession and the shot clock; the inbounder may step back in from outside.
+        XCTAssertNil(court.inbound)
+        XCTAssertTrue(actor(court, "H0").hasBall)
+        XCTAssertEqual(court.possession, .HUMAN)
+        XCTAssertGreaterThan(court.possessionStartedAt, 0)
+        XCTAssertEqual(court.returningInbounderId, ib.inbounderId)
+        XCTAssertEqual(listener.possessions, [.HUMAN])
     }
 
     func testSizeChangeRestoresTheInitialFormationOnlyWithoutPossession() {
@@ -632,11 +689,18 @@ final class TeamCourtPart1Tests: XCTestCase {
         let last = listener.statuses.last
         XCTAssertTrue(last?.0 == "24 seconds \u{2014} other team's ball" || last?.0 == hebrewShotClock)
         XCTAssertEqual(last?.1, .HUMAN)
-        // lastClockSeconds is never reset: the next possession reports 24 again only because the value changed.
+        // Android 26e145b (review 7.2 / 7.3): the whistle leaves the ball where it dropped from the hands (a dead ball),
+        // and the next possession starts with an inbound: the shot clock shows 24 at once and both clocks stay stopped
+        // until the throw-in is caught.
+        XCTAssertNotNil(court.deadBall)
         court.startPossession(team: .OPPONENT)
-        court.updateActors(now: court.gameTime())
+        XCTAssertNotNil(court.inbound)
+        XCTAssertNil(court.possession)
         XCTAssertEqual(listener.shotClocks.last, 24)
-        XCTAssertEqual(listener.liveTimes.last, 0)          // clearForQuestion reset the live tick
+        let liveTimesBefore = listener.liveTimes.count
+        court.updateActors(now: court.gameTime())
+        XCTAssertEqual(listener.liveTimes.count, liveTimesBefore, "no live time before the catch")
+        XCTAssertEqual(court.lastLiveTick, 0)                // clearForQuestion and the inbound reset the live tick
     }
 
     func testPracticeModeHasNoShotClockAndNoLiveTime() {
@@ -1574,5 +1638,89 @@ final class TeamCourtPart1Tests: XCTestCase {
         let small = roster1()
         XCTAssertFalse(small.restoreRuntimeState(state: saved))   // actorCount differs
         XCTAssertFalse(Court().restoreRuntimeState(state: saved))  // no actors yet
+    }
+
+    /// Android 26e145b (review 7.2): a dead ball lying on the floor and the inbound that fetches it survive recreation:
+    /// the ball lies where it was and the inbound starts again.
+    func testADeadBallAndAnInboundSurviveTheRuntimeState() throws {
+        let court = roster2()
+        court.practiceQuiet = true
+        court.deadBall = Court.DeadBall(path: ReboundPhysics.simulate(start: ReboundPhysics.Vec3(x: 2, y: ReboundPhysics.BALL_RADIUS, z: 3),
+                                                                      velocity: ReboundPhysics.Vec3(x: 0, y: 0, z: 0), basket: nil),
+                                        startedAt: court.gameTime())
+        court.startPossession(team: .HUMAN)
+        let ib = try XCTUnwrap(court.inbound)
+        XCTAssertNil(court.possession)
+        XCTAssertFalse(ib.afterBasket)
+        XCTAssertEqual(ib.receiverId, "H0")
+        XCTAssertEqual(ib.phase, .FETCH, "the court is in view: the inbounder walks to the ball")
+        XCTAssertNotNil(court.deadBall)
+        XCTAssertFalse(court.ballVisible)
+        XCTAssertTrue(court.actors.allSatisfy { !$0.hasBall })
+        let rest = try XCTUnwrap(court.deadBallRest())
+        XCTAssertEqual(ib.spot, InboundRules.afterWhistle(ballX: rest.x, ballZ: rest.z), "the nearer sideline")
+
+        let saved = court.saveRuntimeState()
+        XCTAssertEqual(saved.getString("inboundTeam"), "HUMAN")
+        XCTAssertFalse(saved.getBoolean("inboundAfterBasket", true))
+        let ball = try XCTUnwrap(saved.getFloatArray("deadBall"))
+        XCTAssertEqual(ball.count, 6)
+        let lying = try XCTUnwrap(court.deadBallWorld())
+        XCTAssertEqual(ball[0], lying.x, accuracy: 0.0001)
+        XCTAssertEqual(ball[1], lying.y, accuracy: 0.0001)
+        XCTAssertEqual(ball[2], lying.z, accuracy: 0.0001)
+
+        court.inbound = nil
+        court.deadBall = nil
+        XCTAssertTrue(court.restoreRuntimeState(state: saved))
+        let restored = try XCTUnwrap(court.inbound)
+        XCTAssertEqual(restored.team, .HUMAN)
+        XCTAssertFalse(restored.afterBasket)
+        XCTAssertEqual(restored.phase, .FETCH)
+        XCTAssertEqual(restored.spot, ib.spot)
+        let path = try XCTUnwrap(court.deadBall).path
+        XCTAssertEqual(path.position(timeS: 0).x, ball[0], accuracy: 0.0001)
+        XCTAssertEqual(path.position(timeS: 0).z, ball[2], accuracy: 0.0001)
+        XCTAssertNil(court.possession)
+        XCTAssertFalse(court.ballVisible)
+        XCTAssertFalse(court.looseBall)
+    }
+
+    /// Android 26e145b (review 7.5, game/ShotFollowThrough): the shooter keeps facing the basket he shot at for half a
+    /// second after landing, and does not run off meanwhile.
+    func testTheShooterHoldsHisFollowThroughHalfASecondAfterLanding() throws {
+        let court = roster1()
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN)
+        let h0 = actor(court, "H0")
+        // No defender goes up to block (each is in a jump already): the shot is released and lands as planned.
+        for o in court.actors where o.team == .OPPONENT { o.jumpUntil = court.gameTime() + 60_000 }
+        XCTAssertTrue(court.startShot(actor: h0, plan: TeamShotPlanner.Plan(finish: .JUMP_SHOT), aiPercent: 50))
+        let shot = try XCTUnwrap(h0.shot)
+        XCTAssertNotNil(court.shotStartFacing["H0"], "the facing toward the basket as the shot began")
+        XCTAssertEqual(court.facingLogUntil["H0"], Int64.max)
+        AndroidKitTestLoop.advance(millis: shot.landAt - court.gameTime())
+        court.updateShotMotion(actor: h0, now: court.gameTime())
+        XCTAssertNil(h0.shot)
+        XCTAssertFalse(h0.hasBall)
+        let holdUntil = shot.landAt + ShotFollowThrough.HOLD_AFTER_LANDING_MS
+        XCTAssertEqual(court.followThroughUntil["H0"], holdUntil)
+        XCTAssertEqual(court.facingLogUntil["H0"], holdUntil + 900)
+        XCTAssertGreaterThanOrEqual(h0.actionLockUntil, holdUntil)
+        XCTAssertEqual(h0.vx, 0)
+        XCTAssertEqual(h0.vy, 0)
+        XCTAssertTrue(court.followingThrough(actor: h0, now: court.gameTime()))
+        XCTAssertTrue(court.followingThrough(actor: h0, now: holdUntil - 1))
+        XCTAssertFalse(court.followingThrough(actor: h0, now: holdUntil))
+        // A computer teammate in his follow-through stays where he landed even with a target to run to.
+        let h1 = actor(court, "H1")
+        court.followThroughUntil["H1"] = court.gameTime() + 400
+        let before = (h1.x, h1.y)
+        for other in court.actors where other.id != "H1" { other.travelScale = 0 }   // nobody else moves into him
+        court.moveAiToward(actor: h1, tx: h1.x + 200, ty: h1.y, speedScale: 1)
+        court.advancePlannedMovement(now: court.gameTime())
+        XCTAssertEqual(h1.x, before.0)
+        XCTAssertEqual(h1.y, before.1)
+        XCTAssertEqual(h1.vx, 0)
     }
 }

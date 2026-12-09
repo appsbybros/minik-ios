@@ -1,6 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotLeagueFragment.kt` (Android b0a04a9), statement by statement (spec 17-teamfrag 4.14).
+// Port of `ui/TripleShotLeagueFragment.kt` (Android 26e145b), statement by statement (spec 17-teamfrag 4.14).
+// Android aada212 (review of 2026-12-09, item 6): the hero shows the team's name in 21 sp bold above the season line
+// (`hero(..., teamName)`); once the team has played a league match the table comes before its players
+// (model/LeagueScreenOrder, so `season` is split into `nextMatch` and `standings`); a roster's name sits right under
+// the picture; every rating is in a labelled group with a vibrant border (model/RatingGroups, `groupColor`).
 // Android b0a04a9 (2951792): while the keyboard is open the page ends above it (the root's bottom margin is
 // SafeBottom.keyboardBeyond), so the tapped team-name field scrolls into sight. On iOS the ime insets are the keyboard's
 // overlap of the window (AViewRoot), which the activity window does not pan or resize (Android's adjustResize under
@@ -101,15 +105,23 @@ final class TripleShotLeagueFragment: AFragment {
 
     private func leaveLeague() { (parentFragment as? TripleShotHostFragment)?.backToHome() }
 
-    private func hero(season: Bool, subtitle: String) {
+    private func hero(season: Bool, subtitle: String, teamName: String? = nil) {
         let frame = AOutlineClippedFrameLayout(); frame.minimumHeight = dp(n: 235); frame.clipToOutline = true; frame.background = background(color: argbInt(0xff142940))
         let image = AImageView(); image.setImageResource(season ? R.drawable.league_season_art : R.drawable.league_setup_art); image.scaleType = AImageView.ScaleType.CENTER_CROP; image.setAlpha(Float(0.4)); image.importantForAccessibility = AView.IMPORTANT_FOR_ACCESSIBILITY_NO
         frame.addView(image, AFrameLayout.LayoutParams(-1, -1))
         let words = ALinearLayout(); words.orientation = ALinearLayout.VERTICAL; words.gravity = AGravity.CENTER_VERTICAL; words.setPadding(dp(n: 14), dp(n: 16), dp(n: 14), dp(n: 18))
         let title = text(value: tr(en: "Court Stars League", hebrew: "ליגת כוכבי המגרש"), size: 28); title.gravity = AGravity.CENTER; title.textAlignment = AView.TEXT_ALIGNMENT_CENTER
         words.addView(title, ALinearLayout.LayoutParams(-1, -2))
+        // The team's name a little bigger than the season line under it (owner 2026-12-09, item 6.1).
+        if let teamName = teamName {
+            let nameLine = text(value: teamName, size: 21); nameLine.setTypeface(nameLine.typeface, ATypeface.BOLD); nameLine.gravity = AGravity.START; nameLine.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
+            nameLine.setPadding(0, dp(n: 7), 0, 0); nameLine.setShadowLayer(dp(n: 2).toFloat(), 0, dp(n: 1).toFloat(), AColor.BLACK)
+            let nameLp = ALinearLayout.LayoutParams(-1, -2); nameLp.topMargin = dp(n: 8)
+            words.addView(nameLine, nameLp)
+        }
         let line = text(value: subtitle, size: 17); line.gravity = AGravity.START; line.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START; line.setShadowLayer(dp(n: 2).toFloat(), 0, dp(n: 1).toFloat(), AColor.BLACK)
-        let lineLp = ALinearLayout.LayoutParams(-1, -2); lineLp.topMargin = dp(n: 8)
+        if teamName != nil { line.setPadding(0, dp(n: 2), 0, dp(n: 7)) }
+        let lineLp = ALinearLayout.LayoutParams(-1, -2); lineLp.topMargin = teamName != nil ? 0 : dp(n: 8)
         words.addView(line, lineLp)
         frame.addView(words, AFrameLayout.LayoutParams(-1, -2, AGravity.TOP))
         let frameLp = ALinearLayout.LayoutParams(-1, dp(n: 260)); frameLp.bottomMargin = dp(n: 6)
@@ -146,6 +158,16 @@ final class TripleShotLeagueFragment: AFragment {
     }
 
     private var uiPrefs: ASharedPreferences { return requireContext().getSharedPreferences("tripleshot_league_ui", 0) }
+    /** The rating groups' borders and titles: Shooting blue, Defense green, Athleticism orange (the owner's choice),
+     * Ball skills purple. */
+    private func groupColor(group: RatingGroups.Group) -> Int {
+        switch group {
+        case .SHOOTING: return argbInt(0xff2563eb)
+        case .DEFENSE: return argbInt(0xff16a34a)
+        case .ATHLETICISM: return argbInt(0xfff97316)
+        case .BALL_SKILLS: return argbInt(0xff9333ea)
+        }
+    }
 
     private func roster(row: ALinearLayout, ids: [String], color: Int, own: Bool = false) {
         let strip = ALinearLayout(); strip.gravity = AGravity.CENTER_HORIZONTAL
@@ -156,23 +178,34 @@ final class TripleShotLeagueFragment: AFragment {
             let portrait = AImageView()
             if let res = TripleShotCharacterVisualCatalog.previewResId(characterId: id) { portrait.setImageResource(res) }
             portrait.scaleType = AImageView.ScaleType.FIT_CENTER; portrait.contentDescription = profile.displayName
-            let portraitLp = ALinearLayout.LayoutParams(-1, dp(n: 112)); portraitLp.bottomMargin = dp(n: 10)
-            item.addView(portrait, portraitLp)
-            let caption = text(value: profile.displayName, size: 17, color: ink); caption.gravity = AGravity.CENTER
+            item.addView(portrait, ALinearLayout.LayoutParams(-1, dp(n: 112)))
+            // The name right under the picture, further from the height line than from the picture (owner 2026-12-09, item 6.3).
+            let caption = text(value: profile.displayName, size: 17, color: ink); caption.gravity = AGravity.CENTER; caption.includeFontPadding = false; caption.setPadding(0, dp(n: 3), 0, dp(n: 9))
             item.addView(caption, ALinearLayout.LayoutParams(-1, -2))
             // The real height under the name; Jump takes Height's old place in the list (owner 2026-12-03).
-            let height = text(value: CharacterHeightText.label(context: requireContext(), heightM: profile.ratings.heightM), size: 14, color: ink); height.gravity = AGravity.CENTER; height.setPadding(0, 0, 0, dp(n: 4))
+            let height = text(value: CharacterHeightText.label(context: requireContext(), heightM: profile.ratings.heightM), size: 14, color: ink); height.gravity = AGravity.CENTER; height.includeFontPadding = false; height.setPadding(0, 0, 0, dp(n: 6))
             item.addView(height, ALinearLayout.LayoutParams(-1, -2))
             let q = ALinearLayout(); q.orientation = ALinearLayout.VERTICAL
             let r = profile.ratings
-            let ratings: [(String, String, Int)] = [("Inside", "מקרוב", r.inside), ("Mid-range", "מרחוק", r.midRange), ("Three-point", "שלשות", r.threePoint), ("Speed", "מהירות", r.speed), ("Strength", "כוח", r.strength), ("Jump", "קפיצה", r.jumping), ("Block", "חסימה", r.blocking), ("Steal", "חטיפה", r.stealing), ("Handling", "שליטה", r.ballHandling), ("Dunk", "הטבעה", r.dunking), ("Defence", "הגנה", r.defense), ("Agility", "זריזות", r.agility), ("Offence", "התקפה", r.offense), ("Weight", "משקל", r.weight)]
-            for (en, h, value) in ratings {
-                let name = text(value: tr(en: en, hebrew: h), size: 13, color: ink); name.gravity = AGravity.CENTER; name.setPadding(0, dp(n: 5), 0, 0)
-                q.addView(name, ALinearLayout.LayoutParams(-1, -2))
-                // Stars on a scale where 85 and 95 differ, and the number itself (RatingStars).
-                let stars = text(value: RatingStars.text(value: value), size: 14, color: argbInt(0xff795300))
-                stars.gravity = AGravity.CENTER; stars.setPadding(0, 0, 0, dp(n: 3)); stars.contentDescription = tr(en: "\(value) out of 100", hebrew: "\(value) מתוך 100")
-                q.addView(stars, ALinearLayout.LayoutParams(-1, -2))
+            // Every rating, in labelled groups with vibrant borders (owner 2026-12-09, item 6.4; model/RatingGroups).
+            for (group, ratings) in RatingGroups.groups {
+                let color = groupColor(group: group)
+                let box = ALinearLayout(); box.orientation = ALinearLayout.VERTICAL; box.setPadding(dp(n: 4), dp(n: 4), dp(n: 4), dp(n: 6))
+                let border = AGradientDrawable(); border.setColor(AColor.WHITE); border.setStroke(dp(n: 2), color); border.cornerRadius = dp(n: 12).toFloat()
+                box.background = border
+                let groupTitle = text(value: tr(en: group.en, hebrew: group.he), size: 14, color: color); groupTitle.gravity = AGravity.CENTER; groupTitle.setTypeface(groupTitle.typeface, ATypeface.BOLD); groupTitle.setPadding(0, dp(n: 2), 0, dp(n: 1))
+                box.addView(groupTitle, ALinearLayout.LayoutParams(-1, -2))
+                for rating in ratings {
+                    let value = rating.value(r)
+                    let name = text(value: tr(en: rating.en, hebrew: rating.he), size: 13, color: ink); name.gravity = AGravity.CENTER; name.setPadding(0, dp(n: 4), 0, 0)
+                    box.addView(name, ALinearLayout.LayoutParams(-1, -2))
+                    // Stars on a scale where 85 and 95 differ, and the number itself (RatingStars).
+                    let stars = text(value: RatingStars.text(value: value), size: 14, color: argbInt(0xff795300))
+                    stars.gravity = AGravity.CENTER; stars.setPadding(0, 0, 0, dp(n: 2)); stars.contentDescription = tr(en: "\(value) out of 100", hebrew: "\(value) מתוך 100")
+                    box.addView(stars, ALinearLayout.LayoutParams(-1, -2))
+                }
+                let boxLp = ALinearLayout.LayoutParams(-1, -2); boxLp.topMargin = dp(n: 8)
+                q.addView(box, boxLp)
             }
             item.addView(q); qualities.append(q)
             strip.addView(item, ALinearLayout.LayoutParams(0, -2, 1))
@@ -306,8 +339,21 @@ final class TripleShotLeagueFragment: AFragment {
 
     private func season(s: TripleShotLeague.Season) {
         let mine = s.teams[0]; let table = TripleShotLeague.standings(season: s); let rank = (table.firstIndex { $0.team.id == 0 } ?? -1) + 1
-        hero(season: true, subtitle: shownName(team: mine) + "\n" + tr(en: "Season \(s.number) \u{00B7} \(s.played)/14 games \u{00B7} Place \(rank)", hebrew: "עונה \(s.number) \u{00B7} \(s.played)/14 משחקים \u{00B7} מקום \(rank)"))
-        roster(row: card(), ids: mine.roster, color: mine.color, own: true)
+        hero(season: true, subtitle: tr(en: "Season \(s.number) \u{00B7} \(s.played)/14 games \u{00B7} Place \(rank)", hebrew: "עונה \(s.number) \u{00B7} \(s.played)/14 משחקים \u{00B7} מקום \(rank)"), teamName: shownName(team: mine))
+        // Once the team has played a league match, the table comes before its players (owner 2026-12-09, item 6.2).
+        for section in LeagueScreenOrder.sections(s.played) {
+            switch section {
+            case .OWN_ROSTER: roster(row: card(), ids: mine.roster, color: mine.color, own: true)
+            case .NEXT_MATCH: nextMatch(s: s, mine: mine, rank: rank)
+            case .TABLE: standings(table: table, mine: mine)
+            }
+        }
+        let deleteLp = ALinearLayout.LayoutParams(-1, -2); deleteLp.topMargin = dp(n: 24); deleteLp.bottomMargin = dp(n: 16)
+        body.addView(button(title: tr(en: "Delete league", hebrew: "מחיקת הליגה"), color: argbInt(0xffe91e63)) { [weak self] in self?.deleteLeague(s: s) }, deleteLp)
+    }
+
+    /** The next match with the opponent's players and "Play league match", or the season's end. */
+    private func nextMatch(s: TripleShotLeague.Season, mine: TripleShotLeague.Team, rank: Int) {
         let next = s.next()
         if let next = next {
             let opponent = s.teams[next.home == 0 ? next.away : next.home]; let panel = card()
@@ -325,6 +371,10 @@ final class TripleShotLeagueFragment: AFragment {
                 self.body.removeAllViews(); self.body.addView(self.button(title: self.tr(en: "Back to table", hebrew: "חזרה לטבלה")) { [weak self] in self?.render() }); self.setup(previous: s)
             })
         }
+    }
+
+    /** The league table. */
+    private func standings(table: [TripleShotLeague.Row], mine: TripleShotLeague.Team) {
         let standings = card(); let tableTitle = text(value: tr(en: "League table", hebrew: "טבלת הליגה"), size: 24, color: ink); tableTitle.gravity = AGravity.CENTER; standings.addView(tableTitle)
         standings.addView(text(value: tr(en: "3 points per win \u{00B7} ties: basket difference, then baskets scored", hebrew: "3 נקודות לניצחון \u{00B7} בשוויון: הפרש סלים ואז סלים שנקלעו"), size: 14, color: ink))
         for (i, r) in table.enumerated() {
@@ -333,7 +383,5 @@ final class TripleShotLeagueFragment: AFragment {
             let lp = ALinearLayout.LayoutParams(-1, -2); lp.topMargin = dp(n: 6)
             standings.addView(row, lp)
         }
-        let deleteLp = ALinearLayout.LayoutParams(-1, -2); deleteLp.topMargin = dp(n: 24); deleteLp.bottomMargin = dp(n: 16)
-        body.addView(button(title: tr(en: "Delete league", hebrew: "מחיקת הליגה"), color: argbInt(0xffe91e63)) { [weak self] in self?.deleteLeague(s: s) }, deleteLp)
     }
 }

@@ -3,7 +3,8 @@ import Foundation
 /// Port of `ui/TripleShotLeaderboardAdapter.kt` (Android 35474fa), statement by statement (spec 25 §4.2.2),
 /// on AndroidKit's RecyclerView-lite (`ARecyclerView.Adapter` / `ViewHolder`), plus
 /// `res/layout/item_triple_shot_leaderboard.xml` built in code (`TripleShotLeaderboardItemLayout`, registered for
-/// `R.layout.item_triple_shot_leaderboard` when the adapter is created).
+/// `R.layout.item_triple_shot_leaderboard` when the adapter is created). The item layout is at Android 26e145b
+/// (aada212: the rank is @color/triple_shot_pink); the adapter's code is unchanged since 35474fa.
 ///
 /// Row texts are the Kotlin string templates: `"#N"`, the name or "Player" / Hebrew "שחקן" for a blank name, and the
 /// two-line stats with the points suffix "pts" / Hebrew "נק׳" (U+05E0 U+05E7 U+05F3) by the device language, the
@@ -131,11 +132,12 @@ enum TripleShotLeaderboardItemLayout {
         row.orientation = ALinearLayout.HORIZONTAL
         row.setPadding(px(12), px(12), px(12), px(12))
 
-        //     <TextView @+id/rankText 38dp x wrap gravity center @color/triple_shot_purple 20sp bold>
+        //     <TextView @+id/rankText 38dp x wrap gravity center @color/triple_shot_pink 20sp bold> (Android aada212: the
+        //      ranks in Exit game's pink, owner 2026-12-09, item 5.3)
         let rank = ATextView()
         rank.viewId = R.id.rankText
         rank.gravity = AGravity.CENTER
-        rank.setTextColor(R.color.triple_shot_purple)
+        rank.setTextColor(R.color.triple_shot_pink)
         rank.applyXmlTextSize(20)
         bold(rank)
         row.addView(rank, ALinearLayout.LayoutParams(px(38), WRAP))

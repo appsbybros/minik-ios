@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 828407f), part 2 of 2: lines 1665-3443 (1664-3441 at 35474fa,
-// 1662-3419 at 111205e, 1658-3416 at b0a04a9, 1636-3383 at 6b21d6b, 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 26e145b; unchanged since 828407f), part 2 of 2: lines 1672-3450
+// (1665-3443 at 828407f, 1664-3441 at 35474fa, 1662-3419 at 111205e, 1658-3416 at b0a04a9, 1636-3383 at 6b21d6b, 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358
 // at 2ba5512) (spec 16-one2). Android 828407f: the phone's Back (on iOS the exit control) opens `confirmLeaveGame` too,
 // during play and while the question box is open; after the game it goes home. Android 35474fa (0497a72): "Exit game"
 // in the possession question box asks first (`confirmLeaveGame`: the

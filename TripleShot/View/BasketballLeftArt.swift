@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of view/BasketballLeftArt.kt (Android 35474fa, new in 9936142; 270341b: the left-side copies of Rooza's, Ace 23's,
-// Buddy 23's and Dunkicorn's side block pictures with one hand higher), statement by statement.
+// Port of view/BasketballLeftArt.kt (Android 26e145b, new in 9936142; 270341b: the left-side copies of Rooza's, Ace 23's,
+// Buddy 23's and Dunkicorn's side block pictures with one hand higher; 90c1a97: `shotPalms`), statement by statement.
 // Kotlin `object BasketballLeftArt` -> an enum with static members. Drawable ids are their Android resource names
 // (R.drawable.x is a String); a Kotlin `Pair<Int, Float>` is a `(first:, second:)` tuple and `FloatArray` is `[Float]`.
 // The `by lazy` tables are static lets built once; the `ConcurrentHashMap` of mirrored frames is a dictionary behind a
@@ -160,6 +160,13 @@ enum BasketballLeftArt {
         return [1 - h[2], h[3], 1 - h[0], h[1]]
     }
 
+    /** Palms of a left-side shot picture before the release: its picture's palms mirrored (image-left palm first). */
+    static func shotPalms(resId: ADrawableRes) -> [Float]? {
+        guard let res = original[resId] else { return nil }
+        guard let p = TripleShotHandSockets.shotPalms(resId: res) else { return nil }
+        return [1 - p[2], p[3], 1 - p[0], p[1], p[4]]
+    }
+
     /** Ball point of a left-side shot picture whose picture has a measured one, mirrored. */
     static func shotBall(resId: ADrawableRes) -> [Float]? {
         guard let res = original[resId] else { return nil }
@@ -174,5 +181,6 @@ enum BasketballLeftArt {
     }
     static func keepUnflipped(_ state: TripleShotPlayerRenderer.State) -> Bool { return keepUnflipped(state: state) }
     static func hands(_ resId: ADrawableRes) -> [Float]? { return hands(resId: resId) }
+    static func shotPalms(_ resId: ADrawableRes) -> [Float]? { return shotPalms(resId: resId) }
     static func shotBall(_ resId: ADrawableRes) -> [Float]? { return shotBall(resId: resId) }
 }

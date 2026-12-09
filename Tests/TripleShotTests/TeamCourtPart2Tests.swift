@@ -28,6 +28,9 @@ import UIKit
 // whose hands reach the ball takes it; the rebound chase runs to the path's intercept point. A screener's roll may now
 // go up for an alley-oop: the go-up roll is the draw after the test's own nextInt() check (seed 6: raw value 5, 0.1408,
 // below the 0.34 teammate chance; seed 10: raw value 4, 0.4807, not; Kotlin XorWowRandom reproduced in Python).
+// Android 26e145b (review 7.2-7.4): a ball that goes out stays on the floor as the dead ball, and the players who do
+// not crash the boards wait at the spots of game/ReboundJumpRules (computed in the tests with that same rule from the
+// same positions, as no JVM harness ran for this change).
 //
 // Android fea74ed: the painted 3-point line tables changed (4.80 m straight on at sunset_pulse), so the computer's shot
 // quality values below were recomputed with the same float32 emulation (it reproduces every earlier f5bc7f9 value bit
@@ -366,7 +369,7 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertNotEqual(court.looseSpinDegrees(), 0)
     }
 
-    func testALooseBallThatBouncesBeyondTheCourtIsADeadBall() {
+    func testALooseBallThatBouncesBeyondTheCourtIsADeadBall() throws {
         let court = makeCourt([MAYA, MAYA], [MAYA, MAYA])
         let listener = DeadBallListener()
         court.setListener(listener: listener)
@@ -385,6 +388,12 @@ final class TeamCourtPart2Tests: XCTestCase {
         XCTAssertFalse(court.ballVisible)
         XCTAssertNil(court.loosePath)
         XCTAssertEqual(listener.deadBalls, [.OPPONENT], "the other team's ball")
+        // Android 26e145b (review 7.2): the ball rolls on out of bounds along the same path and stays in the picture
+        // until it is fetched for the inbound; the shot clock stops.
+        let dead = try XCTUnwrap(court.deadBall)
+        XCTAssertEqual(dead.startedAt, court.looseStartedAt)
+        XCTAssertEqual(court.possessionStartedAt, 0)
+        XCTAssertNotNil(court.deadBallWorld())
     }
 
     func testTheNearestPlayerWhoseHandsReachTheLooseBallTakesItAsARebound() {
@@ -561,11 +570,22 @@ final class TeamCourtPart2Tests: XCTestCase {
         court.ballSourceY = 500
         place(court, "H0", 834, 600); place(court, "H1", 600, 450); place(court, "H2", 950, 380)
         place(court, "O0", 834, 520); place(court, "O1", 700, 400); place(court, "O2", 900, 340)
+        // Android 26e145b (game/ReboundJumpRules, review 7.4): the players who do not crash wait at the spot the rules
+        // choose, once per shot: the shooting team gets open for the kick-out (H1: Maya's spot-up or elbow spot, away
+        // from H0 and H2), the defence spreads for the outlet (O0, straight up the middle: the outlet on the right, clear
+        // of O1 and O2). Nobody had a spot yet, so the spots are computed here from the same rule and positions.
+        let ratings = actor(court, "H1").profile.ratings
+        let fromH1 = court.hoopLocalM(team: .HUMAN, x: 600, y: 450)
+        let h1Spot = ReboundJumpRules.waitSpotM(shootingTeam: true, fromLateralM: fromH1[0], fromTowardM: fromH1[1],
+                                                threePoint: ratings.threePoint, midRange: ratings.midRange,
+                                                courtId: court.currentCourtStyleId,
+                                                avoid: [court.hoopLocalM(team: .HUMAN, x: 834, y: 600),
+                                                        court.hoopLocalM(team: .HUMAN, x: 950, y: 380)])
+        let o0Spot: [Float] = [ReboundJumpRules.OUTLET_LATERAL_M, ReboundJumpRules.OUTLET_TOWARD_M]
         court.updateShotReboundAnticipation(now: court.gameTime())
+        // The crashers (each within ReboundJumpRules.CRASH_RADIUS_M of the ring: H2 3.05 m, O1 3.77 m, O2 1.53 m).
         let expected: [(String, UInt32, UInt32, UInt32)] = [
-            ("H1", 0x441d4000, 0x44094000, 0x3f1eb852),  // outlet (629, 549) at 0.62
             ("H2", 0x44440000, 0x43b30000, 0x3f800000),  // crash rank 0 (784, 358); 1.0417 capped at 1 (f5bc7f9)
-            ("O0", 0x4481e000, 0x44094000, 0x3f1eb852),  // outlet (1039, 549)
             ("O1", 0x44640000, 0x43bf0000, 0x3f800000),  // crash rank 1 (912, 382)
             ("O2", 0x44440000, 0x43b30000, 0x3f800000),  // crash rank 0 (784, 358)
         ]
@@ -575,10 +595,25 @@ final class TeamCourtPart2Tests: XCTestCase {
             assertBits(a.travelScale, travel, "rebound speed \(id)")
             XCTAssertEqual(a.facing, Facing.BACK, "\(id) faces the rim")
             XCTAssertEqual(a.motion, Motion.IDLE, "\(id) does not jump while the ball is far from the rim")
+            XCTAssertNil(court.reboundWaitSpots[id], "a crasher has no waiting spot (\(id))")
         }
+        for (id, spot) in [("H1", h1Spot), ("O0", o0Spot)] {
+            let a = actor(court, id)
+            XCTAssertEqual(court.reboundWaitSpots[id], spot, "\(id) keeps its waiting spot for the shot")
+            let target = court.sourceFromHoopM(team: .HUMAN, lateralM: spot[0], towardM: spot[1])
+            XCTAssertEqual(a.targetX, target.x.coerceIn(Court.SOURCE_PLAY_MIN_X, Court.SOURCE_PLAY_MAX_X), "wait target \(id)")
+            XCTAssertEqual(a.targetY, target.y.coerceIn(Court.SOURCE_PLAY_MIN_Y, Court.SOURCE_PLAY_MAX_Y), "wait target \(id)")
+            assertBits(a.travelScale, 0x3f1eb852, "wait speed \(id) (0.62)")
+            XCTAssertEqual(a.facing, Facing.BACK, "\(id) faces the rim")
+            XCTAssertEqual(a.motion, Motion.IDLE, "\(id) does not jump")
+        }
+        // A second frame keeps the spot (it is chosen once per shot), even after the player moved.
+        actor(court, "O0").x = 700
+        court.updateShotReboundAnticipation(now: court.gameTime())
+        XCTAssertEqual(court.reboundWaitSpots["O0"], o0Spot)
     }
 
-    func testLooseBallChaseChasersAndOutlets() {
+    func testLooseBallChaseChasersAndOutlets() throws {
         let court = makeCourt([MAYA, MAYA, MAYA], [MAYA, MAYA, MAYA])
         actor(court, "H0").role = .POINT_GUARD; actor(court, "H1").role = .WING; actor(court, "H2").role = .INTERIOR
         actor(court, "O0").role = .POINT_GUARD; actor(court, "O1").role = .WING; actor(court, "O2").role = .INTERIOR
@@ -591,11 +626,28 @@ final class TeamCourtPart2Tests: XCTestCase {
         // 69f01a4: no rebound path, no chase.
         court.updateAiLooseBallChase(now: court.gameTime())
         XCTAssertEqual(actor(court, "H1").travelScale, 0)
-        // A ball lying at (900, 650): every chaser runs to it, the outlets spread as before.
+        // A ball lying at (900, 650): every chaser runs to it.
         let lying = TripleShotWorldCoordinates.team(sourceX: 900, sourceY: 650, lift: ReboundPhysics.BALL_RADIUS)
         court.loosePath = ReboundPhysics.simulate(start: ReboundPhysics.Vec3(x: lying.x, y: lying.y, z: lying.z),
                                                   velocity: ReboundPhysics.Vec3(x: 0, y: 0, z: 0), basket: nil)
         court.looseStartedAt = court.gameTime()
+        // Android 26e145b (game/ReboundJumpRules, review 7.4): the outlets wait at the same spots as while a shot is up;
+        // here the shooting team's (the possession's) two outlets get open in their rank order, the second keeping away
+        // from the first's spot. Computed from the same rule and positions (nobody had a spot yet).
+        let ranked = ["O0", "O1", "O2"].map { actor(court, $0) }.kSortedBy {
+            court.reboundRankScore(actor: $0, targetX: 900, targetY: 650)
+        }
+        XCTAssertEqual(ranked.first?.id, "O2", "the chaser")
+        var expectedSpots: [String: [Float]] = [:]
+        for outlet in ranked.dropFirst(1) {
+            let from = court.hoopLocalM(team: .OPPONENT, x: outlet.x, y: outlet.y)
+            let mates = court.actors.filter { $0.team == .OPPONENT && $0.id != outlet.id }
+            let avoid = mates.map { court.hoopLocalM(team: .OPPONENT, x: $0.x, y: $0.y) } + mates.compactMap { expectedSpots[$0.id] }
+            expectedSpots[outlet.id] = ReboundJumpRules.waitSpotM(shootingTeam: true, fromLateralM: from[0], fromTowardM: from[1],
+                                                                  threePoint: outlet.profile.ratings.threePoint,
+                                                                  midRange: outlet.profile.ratings.midRange,
+                                                                  courtId: court.currentCourtStyleId, avoid: avoid)
+        }
         court.updateAiLooseBallChase(now: court.gameTime())
         for id in ["H1", "H2", "O2"] {
             let a = actor(court, id)
@@ -604,15 +656,16 @@ final class TeamCourtPart2Tests: XCTestCase {
             assertBits(a.travelScale, 0x3f800000, "loose speed \(id): 1.18 capped at 1 (f5bc7f9)")
             XCTAssertEqual(a.jumpUntil, 0, "a ball on the floor is not jumped for (\(id))")
         }
-        let outlets: [(String, UInt32, UInt32, UInt32)] = [
-            ("O0", 0x4483c000, 0x43f90000, 0x3f147ae1),  // outlet (1054, 498) at 0.58
-            ("O1", 0x44198000, 0x43f90000, 0x3f147ae1),  // outlet (614, 498)
-        ]
-        for (id, tx, ty, travel) in outlets {
+        for id in ["O0", "O1"] {
             let a = actor(court, id)
-            assertPoint(a.targetX, a.targetY, tx, ty, "loose target \(id)")
-            assertBits(a.travelScale, travel, "loose speed \(id)")
+            let spot = try XCTUnwrap(expectedSpots[id])
+            XCTAssertEqual(court.reboundWaitSpots[id], spot, "\(id) waits at its spot")
+            let target = court.sourceFromHoopM(team: .OPPONENT, lateralM: spot[0], towardM: spot[1])
+            XCTAssertEqual(a.targetX, target.x.coerceIn(Court.SOURCE_PLAY_MIN_X, Court.SOURCE_PLAY_MAX_X), "loose target \(id)")
+            XCTAssertEqual(a.targetY, target.y.coerceIn(Court.SOURCE_PLAY_MIN_Y, Court.SOURCE_PLAY_MAX_Y), "loose target \(id)")
+            assertBits(a.travelScale, 0x3f147ae1, "loose speed \(id) (0.58)")
         }
+        XCTAssertNotEqual(expectedSpots["O0"], expectedSpots["O1"], "two outlets, two spots")
     }
 
     // MARK: - Off-ball offense (spec 12 §4.7)

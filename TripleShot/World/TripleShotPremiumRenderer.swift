@@ -3,7 +3,7 @@ import Metal
 import QuartzCore
 import simd
 
-// Port of view/TripleShotPremiumRenderer.kt (Android 890dd28), statement by statement (spec 06 sections 3.4,
+// Port of view/TripleShotPremiumRenderer.kt (Android 26e145b), statement by statement (spec 06 sections 3.4,
 // 4.1-4.10, 4.13, 7, 8 and 9.3). The GLSurfaceView.Renderer becomes a Metal renderer driven from the main thread:
 // TripleShotGpuWorldView calls `onSurfaceCreated` / `onSurfaceChanged` / `onDrawFrame` from AChoreographer's
 // post-traversal phase (after the court views submitted this vsync's snapshot), so everything that was @Volatile or
@@ -58,6 +58,8 @@ import simd
 // camera's eye is readable (cameraEye, 5964af7); a ball fades with its `alpha` (game/ShotAftermath, 6aeefb4).
 // 890dd28: `socket` is only where the ball is drawn; a 1-on-1 block is decided by game/BlockHand (the old block picture's
 // point, `blockDecision` from 35474fa / 521cb6c, is gone).
+// 26e145b (90c1a97): from the start of a shot until the release `socket` puts the ball in the picture's two palms
+// (TripleShotHandSockets.shotPalms, game/ShotGrip), seen at its grip (no camera drop for its depth).
 
 /** Consumes immutable presentation state. Never advances physics, possession, AI or scores. */
 final class TripleShotPremiumRenderer {
@@ -290,6 +292,18 @@ final class TripleShotPremiumRenderer {
             let (bx, by) = ShotForm.ballOnPalm(palmX: px, palmY: py, ballX: x, ballY: y, radius: DribbleBall.RADIUS_M)
             x = bx; y = by
         }
+        // Owner 2026-12-09 (S3): from the start of a shot until the release the ball is in the picture's two palms (game/ShotGrip).
+        let palms: [Float]? = s?.frame.flatMap { TripleShotHandSockets.shotPalms(resId: $0.resId) }
+        if let palms = palms, let s = s {
+            func mx(_ f: Float) -> Float { return (f - s.anchorX) * s.width }
+            func my(_ f: Float) -> Float { return (s.anchorY - f) * s.height }
+            let behind = palms[4] > 0.5
+            let awayX: Float = behind ? (mx(palms[0]) + mx(palms[2])) / 2 : 0
+            let awayY: Float = behind ? (my(palms[1]) + my(palms[3])) / 2 - my(ShotGrip.SHOULDER_Y01) : 0
+            let (gx, gy) = ShotGrip.ballCentre(ax: mx(palms[0]), ay: my(palms[1]), bx: mx(palms[2]), by: my(palms[3]),
+                                               radius: DribbleBall.RADIUS_M, awayX: awayX, awayY: awayY)
+            x = gx; y = gy
+        }
         if flip(state, s) { x = -x }
         let crossing = state.crossoverProgress >= 0 && state.crossoverProgress <= Float(0.999)
         var depth: Float = inFront ? 0.20 : -0.20
@@ -338,7 +352,11 @@ final class TripleShotPremiumRenderer {
                 y = DribbleHand.ballCentreM(handBottomM: dribbling.second, phase01: state.dribblePhase01)
                     + DribbleBall.cameraLiftM(depthM: depth, height01: height)
             }
-        } else if state.motion == TripleShotPlayerRenderer.Motion.IDLE && state.dribbleHandSign < 0 { x = -x }
+        } else {
+            if state.motion == TripleShotPlayerRenderer.Motion.IDLE && state.dribbleHandSign < 0 { x = -x }
+            // A held shot ball is seen at its grip: undo the camera's drop of a ball nearer (or farther) than the body.
+            if palms != nil { y += DribbleBall.cameraLiftM(depthM: depth, height01: 1) }
+        }
         return CourtPoint(x: actor.position.x + x * TripleShotWorldMath.RIGHT_X - depth * TripleShotWorldMath.RIGHT_Z,
                           y: actor.position.y + y,
                           z: actor.position.z + x * TripleShotWorldMath.RIGHT_Z + depth * TripleShotWorldMath.RIGHT_X)

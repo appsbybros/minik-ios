@@ -509,6 +509,9 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(questionColumn.paddingLeft, px(12))
         XCTAssertEqual(questionColumn.paddingTop, px(12))
         XCTAssertEqual(questionColumn.paddingRight, px(12))
+        // Android aada212 (review 2026-12-09, item 1.1): the question title is @color/triple_shot_blue (was #7042B8).
+        XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).currentTextColor,
+                       R.color.triple_shot_blue)
         let actions = exitButton.parentGroup as! ALinearLayout
         XCTAssertEqual(actions.orientation, ALinearLayout.VERTICAL)
         XCTAssertEqual(actions.paddingLeft, px(12))
@@ -599,6 +602,9 @@ final class OneOnOnePart1Tests: XCTestCase {
         XCTAssertEqual(questionColumn.paddingLeft, px(10))
         XCTAssertEqual(questionColumn.paddingTop, px(10))
         XCTAssertEqual(questionColumn.paddingRight, px(10))
+        // Android aada212 (review 2026-12-09, item 1.1): the question title is @color/triple_shot_blue (was #7042B8).
+        XCTAssertEqual(assertView(root, R.id.oneOnOneQuestionTitle, ATextView.self).currentTextColor,
+                       R.color.triple_shot_blue)
         let actions = exitButton.parentGroup as! ALinearLayout
         XCTAssertEqual(actions.orientation, ALinearLayout.HORIZONTAL)
         XCTAssertEqual(actions.paddingLeft, px(10))

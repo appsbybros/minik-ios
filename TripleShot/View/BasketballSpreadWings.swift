@@ -1,8 +1,8 @@
 import Foundation
 
-// Port of view/BasketballSpreadWings.kt (Android 35474fa, new in c5ff414; ac2206a: the body tap box; 270341b: the body
+// Port of view/BasketballSpreadWings.kt (Android 26e145b, new in c5ff414; ac2206a: the body tap box; 270341b: the body
 // boxes of Gaya's block pictures with one hand higher and `wings` asks BasketballBlockArt.spreadWings for them; 521cb6c:
-// `spreadOf`), statement by statement. Kotlin `object BasketballSpreadWings` -> an enum with static members. Drawable ids are their Android
+// `spreadOf`; 4add0ad: Comet's front set copy bigger), statement by statement. Kotlin `object BasketballSpreadWings` -> an enum with static members. Drawable ids are their Android
 // resource names (R.drawable.x is a String); `FloatArray` is `[Float]` and `RectF` is ARectF, with the same Float
 // literals in the same order. The two `by lazy` maps are static lets built once and are named `spreadTable` and
 // `bodyTable` here (a stored property and a method may not share the name `spread` in Swift); the three private
@@ -62,7 +62,8 @@ enum BasketballSpreadWings {
         d[R.drawable.basket_zephyr_15] = f(R.drawable.basket_zephyr_wings_release_front, 625, 410, 230.6, 0.4997, 0.9951, ball: [0.415, 0.0537])
         d[R.drawable.basket_zephyr_17] = f(R.drawable.basket_zephyr_wings_release_side, 389, 428, 240.8, 0.7419, 0.993, ball: [0.8321, 0.0911])
         d[R.drawable.zephyr_back_after_throw] = f(R.drawable.basket_zephyr_wings_release_back, 569, 405, 227.8, 0.5015, 0.9926, ball: [0.5803, 0.0395])
-        d[R.drawable.basket_zephyr_form_front_set] = f(R.drawable.basket_zephyr_wings_set_front, 670, 442, 238.1, 0.4994, 0.9932, ball: [0.4752, 0.1299], palm: [0.4704, 0.1989], foreground: ARectF(0.4668, 0.1229, 0.5141, 0.2044))
+        // 238.1 -> 269.7 dp with Comet's front set picture (BasketballDiagonalArt.shotForm, review 7.7, 2026-12-09).
+        d[R.drawable.basket_zephyr_form_front_set] = f(R.drawable.basket_zephyr_wings_set_front, 670, 442, 269.7, 0.4994, 0.9932, ball: [0.4752, 0.1299], palm: [0.4704, 0.1989], foreground: ARectF(0.4668, 0.1229, 0.5141, 0.2044))
         d[R.drawable.basket_zephyr_form_side_set] = f(R.drawable.basket_zephyr_wings_set_side, 410, 501, 288.2, 0.8196, 0.994, ball: [0.9207, 0.2301], palm: [0.9071, 0.2908], foreground: ARectF(0.8569, 0.248, 0.9342, 0.296))
         d[R.drawable.basket_zephyr_form_back_set] = f(R.drawable.basket_zephyr_wings_set_back, 607, 407, 223.2, 0.4977, 0.9951, ball: [0.5176, 0.0865], palm: [0.5341, 0.1676], foreground: ARectF(0.4642, 0.0623, 0.5684, 0.173))
         d[R.drawable.basket_zephyr_diag_front_set] = f(R.drawable.basket_zephyr_wings_dset_front, 761, 484, 277.5, 0.4877, 0.9938, ball: [0.5191, 0.2134], palm: [0.5129, 0.2752], foreground: ARectF(0.4863, 0.2055, 0.555, 0.2797))

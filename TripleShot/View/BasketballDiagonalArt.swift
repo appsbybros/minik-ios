@@ -1,8 +1,9 @@
 import Foundation
 
-// Port of view/BasketballDiagonalArt.kt (Android b0a04a9; new in 7a66b3d, every character's pictures in d7e3888 ..
-// 92455a7, sizes in 70b7a4d, 07a6bdd, 1c80e73, the left shorts in 90c18b7, round-4 heights in b9f70d8 / 3276ae1),
-// statement by statement.
+// Port of view/BasketballDiagonalArt.kt (Android 26e145b; new in 7a66b3d, every character's pictures in d7e3888 ..
+// 92455a7, sizes in 70b7a4d, 07a6bdd, 1c80e73, the left shorts in 90c18b7, round-4 heights in b9f70d8 / 3276ae1, the
+// dribble hand points re-measured in 90c1a97, Kyra's and Comet's front set pictures bigger in 4add0ad), statement by
+// statement.
 // Kotlin `object BasketballDiagonalArt` -> an enum with static members. Drawable ids are their Android resource names
 // (R.drawable.x is a String); `FloatArray` is `[Float]` and `RectF` is ARectF, with the same Float literals in the same
 // order. The `by lazy` tables are static lets built once; the Kotlin `private val hands` table is `handTable` here (a
@@ -401,7 +402,16 @@ enum BasketballDiagonalArt {
         return d
     }()
 
-    /** The new shooting set pictures per character id: front, side, back. */
+    /**
+     * The new shooting set pictures per character id: front, side, back.
+     *
+     * 2026-12-09 (review 7.7, "Kyra looks smaller in some shooting pictures"): measured as the game draws them, the front
+     * set pictures of Kyra and Comet have heads about 17% smaller than the standing picture's (face matched on the drawn
+     * pixels, and the eye spacing and face width by hand) while their feet are about as big (shoe widths), so the head
+     * shrank at the top of every shot. Each is drawn bigger by the middle of the two: Kyra 216.1 -> 232.6 dp, Comet
+     * 215.5 -> 244.1 (and his spread-wing copy). Coach 67's and Dunkicorn's front set pictures were measured too and stay:
+     * at their drawn size their heads are within about 9% of standing, and a bigger picture made their bodies too big.
+     */
     private static let shotForm: [String: [CharacterSpriteFrame]] = {
         var d: [String: [CharacterSpriteFrame]] = [:]
         d["nova"] = [
@@ -425,7 +435,7 @@ enum BasketballDiagonalArt {
             f(R.drawable.basket_coach_67_form_side_set, 206, 350, 205.9, 0.5, ball: [0.833, 0.0741], palm: [0.8202, 0.1583], foreground: ARectF(0.7136, 0.06, 0.966, 0.1629)),
             f(R.drawable.basket_coach_67_form_back_set, 196, 374, 219.8, 0.5, ball: [0.6052, 0.0555], palm: [0.6496, 0.13], foreground: ARectF(0.4796, 0.0401, 0.6071, 0.1364))]
         d["zephyr"] = [
-            f(R.drawable.basket_zephyr_form_front_set, 142, 366, 215.5, 0.5, ball: [0.396, 0.0465], palm: [0.3748, 0.1223], foreground: ARectF(0.3592, 0.0383, 0.5634, 0.1284)),
+            f(R.drawable.basket_zephyr_form_front_set, 142, 366, 244.1, 0.5, ball: [0.396, 0.0465], palm: [0.3748, 0.1223], foreground: ARectF(0.3592, 0.0383, 0.5634, 0.1284)),
             f(R.drawable.basket_zephyr_form_side_set, 130, 366, 230.1, 0.5, ball: [0.7915, 0.0449], palm: [0.7523, 0.1192], foreground: ARectF(0.6077, 0.0656, 0.8308, 0.1257)),
             f(R.drawable.basket_zephyr_form_back_set, 114, 373, 219.4, 0.5, ball: [0.5964, 0.0767], palm: [0.6806, 0.1579], foreground: ARectF(0.3333, 0.0509, 0.8509, 0.1635))]
         d["kyra"] = [
@@ -433,7 +443,7 @@ enum BasketballDiagonalArt {
             f(R.drawable.basket_kyra_form_side_set, 124, 348, 204.6, 0.5, ball: [0.834, 0.0443], palm: [0.8019, 0.1222], foreground: ARectF(0.6935, 0.0805, 0.9032, 0.1293)),
             f(R.drawable.basket_kyra_form_back_set, 178, 353, 207.6, 0.5, ball: [0.6173, 0.0485], palm: [0.6609, 0.1244], foreground: ARectF(0.5, 0.0397, 0.7528, 0.1331))]
         d["kyra_original"] = [
-            f(R.drawable.basket_kyra_original_form_front_set, 190, 367, 216.1, 0.5, ball: [0.3463, 0.0727], palm: [0.319, 0.1562], foreground: ARectF(0.3579, 0.0409, 0.5053, 0.1608)),
+            f(R.drawable.basket_kyra_original_form_front_set, 190, 367, 232.6, 0.5, ball: [0.3463, 0.0727], palm: [0.319, 0.1562], foreground: ARectF(0.3579, 0.0409, 0.5053, 0.1608)),
             f(R.drawable.basket_kyra_original_form_side_set, 126, 349, 205.6, 0.5, ball: [0.7807, 0.0476], palm: [0.7464, 0.1261], foreground: ARectF(0.5952, 0.063, 0.8571, 0.1318)),
             f(R.drawable.basket_kyra_original_form_back_set, 176, 356, 209.5, 0.5, ball: [0.6212, 0.0465], palm: [0.6518, 0.1229], foreground: ARectF(0.5, 0.0478, 0.7386, 0.1292))]
         d["flare"] = [
@@ -455,7 +465,12 @@ enum BasketballDiagonalArt {
         return d
     }()
 
-    /** Dribbling hands of the new standing/running pictures, like TripleShotHandSockets: left x, y, right x, y. */
+    /**
+     * Dribbling hands of the new standing/running pictures, like TripleShotHandSockets: left x, y, right x, y.
+     * Re-measured 2026-12-09 (owner's video: Maya's ball never came up to her hand): in 17 running pictures one hand had
+     * been put on a shoe, and the dog's and the kangaroo's paws (and a few hands of nova, kyra, zephyr, flare, unicorn_32)
+     * were beside the paw in the air; each is now the bottom of the drawn hand (a raised fist: where it meets the wrist).
+     */
     private static let handTable: [ADrawableRes: [Float]] = [
         R.drawable.basket_ace_23_diag_back_idle: [0.109, 0.686, 0.973, 0.697],
         R.drawable.basket_ace_23_diag_back_left_idle: [0.023, 0.697, 0.932, 0.688],
@@ -466,27 +481,27 @@ enum BasketballDiagonalArt {
         R.drawable.basket_ace_23_diag_front_idle: [0.059, 0.703, 0.976, 0.703],
         R.drawable.basket_ace_23_diag_front_left_idle: [0.054, 0.698, 0.994, 0.703],
         R.drawable.basket_ace_23_diag_front_left_run1: [0.045, 0.463, 0.964, 0.584],
-        R.drawable.basket_ace_23_diag_front_left_run2: [0.132, 0.447, 0.93, 0.792],
+        R.drawable.basket_ace_23_diag_front_left_run2: [0.132, 0.447, 0.82, 0.56],
         R.drawable.basket_ace_23_diag_front_run1: [0.027, 0.581, 0.946, 0.466],
-        R.drawable.basket_ace_23_diag_front_run2: [0.082, 0.792, 0.865, 0.451],
+        R.drawable.basket_ace_23_diag_front_run2: [0.16, 0.555, 0.865, 0.451],
         R.drawable.basket_bob_diag_back_idle: [0.09, 0.669, 0.985, 0.692],
         R.drawable.basket_bob_diag_back_run1: [0.084, 0.544, 0.888, 0.452],
-        R.drawable.basket_bob_diag_back_run2: [0.118, 0.605, 0.983, 0.739],
+        R.drawable.basket_bob_diag_back_run2: [0.118, 0.605, 0.86, 0.4],
         R.drawable.basket_bob_diag_front_idle: [0.025, 0.682, 0.983, 0.682],
         R.drawable.basket_bob_diag_front_run1: [0.091, 0.522, 0.879, 0.433],
-        R.drawable.basket_bob_diag_front_run2: [0.071, 0.79, 0.83, 0.405],
-        R.drawable.basket_buddy_23_diag_back_idle: [0.18, 0.62, 0.85, 0.58],
-        R.drawable.basket_buddy_23_diag_back_left_idle: [0.15, 0.58, 0.82, 0.62],
-        R.drawable.basket_buddy_23_diag_back_left_run1: [0.12, 0.45, 0.88, 0.4],
-        R.drawable.basket_buddy_23_diag_back_left_run2: [0.15, 0.58, 0.8, 0.38],
-        R.drawable.basket_buddy_23_diag_back_run1: [0.12, 0.4, 0.88, 0.45],
-        R.drawable.basket_buddy_23_diag_back_run2: [0.2, 0.38, 0.85, 0.58],
-        R.drawable.basket_buddy_23_diag_front_idle: [0.22, 0.62, 0.82, 0.6],
-        R.drawable.basket_buddy_23_diag_front_left_idle: [0.18, 0.6, 0.78, 0.62],
-        R.drawable.basket_buddy_23_diag_front_left_run1: [0.15, 0.47, 0.82, 0.47],
-        R.drawable.basket_buddy_23_diag_front_left_run2: [0.18, 0.55, 0.45, 0.47],
-        R.drawable.basket_buddy_23_diag_front_run1: [0.18, 0.47, 0.85, 0.47],
-        R.drawable.basket_buddy_23_diag_front_run2: [0.55, 0.47, 0.82, 0.55],
+        R.drawable.basket_bob_diag_front_run2: [0.22, 0.515, 0.83, 0.405],
+        R.drawable.basket_buddy_23_diag_back_idle: [0.27, 0.67, 0.86, 0.685],
+        R.drawable.basket_buddy_23_diag_back_left_idle: [0.12, 0.67, 0.76, 0.67],
+        R.drawable.basket_buddy_23_diag_back_left_run1: [0.12, 0.45, 0.7, 0.51],
+        R.drawable.basket_buddy_23_diag_back_left_run2: [0.2, 0.655, 0.8, 0.38],
+        R.drawable.basket_buddy_23_diag_back_run1: [0.21, 0.54, 0.88, 0.45],
+        R.drawable.basket_buddy_23_diag_back_run2: [0.2, 0.38, 0.78, 0.665],
+        R.drawable.basket_buddy_23_diag_front_idle: [0.48, 0.63, 0.82, 0.625],
+        R.drawable.basket_buddy_23_diag_front_left_idle: [0.19, 0.63, 0.52, 0.64],
+        R.drawable.basket_buddy_23_diag_front_left_run1: [0.12, 0.49, 0.85, 0.57],
+        R.drawable.basket_buddy_23_diag_front_left_run2: [0.27, 0.585, 0.51, 0.53],
+        R.drawable.basket_buddy_23_diag_front_run1: [0.15, 0.57, 0.91, 0.51],
+        R.drawable.basket_buddy_23_diag_front_run2: [0.45, 0.54, 0.75, 0.585],
         R.drawable.basket_coach_67_diag_back_idle: [0.152, 0.651, 0.995, 0.663],
         R.drawable.basket_coach_67_diag_back_left_idle: [0.006, 0.664, 0.867, 0.652],
         R.drawable.basket_coach_67_diag_back_left_run1: [0.063, 0.432, 0.916, 0.568],
@@ -496,53 +511,53 @@ enum BasketballDiagonalArt {
         R.drawable.basket_coach_67_diag_front_idle: [0.045, 0.703, 0.994, 0.688],
         R.drawable.basket_coach_67_diag_front_left_idle: [0.007, 0.689, 0.98, 0.707],
         R.drawable.basket_coach_67_diag_front_left_run1: [0.071, 0.457, 0.917, 0.573],
-        R.drawable.basket_coach_67_diag_front_left_run2: [0.206, 0.488, 0.94, 0.793],
+        R.drawable.basket_coach_67_diag_front_left_run2: [0.206, 0.488, 0.765, 0.54],
         R.drawable.basket_coach_67_diag_front_run1: [0.079, 0.572, 0.917, 0.462],
-        R.drawable.basket_coach_67_diag_front_run2: [0.05, 0.793, 0.762, 0.49],
+        R.drawable.basket_coach_67_diag_front_run2: [0.215, 0.54, 0.762, 0.49],
         R.drawable.basket_flare_diag_back_idle: [0.109, 0.602, 0.989, 0.611],
         R.drawable.basket_flare_diag_back_run1: [0.071, 0.442, 0.929, 0.413],
         R.drawable.basket_flare_diag_back_run2: [0.104, 0.519, 0.973, 0.491],
-        R.drawable.basket_flare_diag_front_idle: [0.008, 0.506, 0.95, 0.61],
+        R.drawable.basket_flare_diag_front_idle: [0.07, 0.505, 0.95, 0.61],
         R.drawable.basket_flare_diag_front_run1: [0.101, 0.423, 0.789, 0.452],
-        R.drawable.basket_flare_diag_front_run2: [0.19, 0.78, 0.701, 0.432],
+        R.drawable.basket_flare_diag_front_run2: [0.245, 0.47, 0.701, 0.432],
         R.drawable.basket_kyra_diag_back_dribble: [0.107, 0.475, 0.991, 0.637],
         R.drawable.basket_kyra_diag_back_idle: [0.08, 0.557, 0.987, 0.572],
-        R.drawable.basket_kyra_diag_back_run1: [0.043, 0.464, 0.793, 0.794],
-        R.drawable.basket_kyra_diag_back_run2: [0.213, 0.793, 0.995, 0.691],
+        R.drawable.basket_kyra_diag_back_run1: [0.1, 0.47, 0.93, 0.28],
+        R.drawable.basket_kyra_diag_back_run2: [0.4, 0.5, 0.76, 0.28],
         R.drawable.basket_kyra_diag_front_dribble: [0.164, 0.529, 0.992, 0.552],
-        R.drawable.basket_kyra_diag_front_idle: [0.026, 0.484, 0.981, 0.584],
+        R.drawable.basket_kyra_diag_front_idle: [0.14, 0.565, 0.981, 0.584],
         R.drawable.basket_kyra_diag_front_run1: [0.079, 0.471, 0.888, 0.544],
         R.drawable.basket_kyra_diag_front_run2: [0.034, 0.542, 0.989, 0.461],
         R.drawable.basket_kyra_original_diag_back_idle: [0.12, 0.557, 0.986, 0.569],
-        R.drawable.basket_kyra_original_diag_back_run1: [0.176, 0.474, 0.819, 0.793],
-        R.drawable.basket_kyra_original_diag_back_run2: [0, 0.563, 0.923, 0.503],
+        R.drawable.basket_kyra_original_diag_back_run1: [0.176, 0.474, 0.94, 0.345],
+        R.drawable.basket_kyra_original_diag_back_run2: [0.17, 0.31, 0.923, 0.503],
         R.drawable.basket_kyra_original_diag_front_idle: [0.085, 0.57, 0.923, 0.57],
-        R.drawable.basket_kyra_original_diag_front_run1: [0.112, 0.581, 0.77, 0.793],
+        R.drawable.basket_kyra_original_diag_front_run1: [0.112, 0.581, 0.55, 0.53],
         R.drawable.basket_kyra_original_diag_front_run2: [0.076, 0.568, 0.988, 0.505],
         R.drawable.basket_nova_diag_back_idle: [0.075, 0.577, 0.975, 0.589],
-        R.drawable.basket_nova_diag_back_run1: [0.188, 0.484, 0.757, 0.627],
-        R.drawable.basket_nova_diag_back_run2: [0.112, 0.446, 0.865, 0.646],
+        R.drawable.basket_nova_diag_back_run1: [0.188, 0.484, 0.86, 0.32],
+        R.drawable.basket_nova_diag_back_run2: [0.112, 0.446, 0.95, 0.27],
         R.drawable.basket_nova_diag_front_idle: [0, 0.578, 0.984, 0.569],
         R.drawable.basket_nova_diag_front_run1: [0.156, 0.519, 0.821, 0.416],
-        R.drawable.basket_nova_diag_front_run2: [0.019, 0.417, 0.701, 0.546],
-        R.drawable.basket_rooza_diag_back_idle: [0.3, 0.62, 0.73, 0.6],
-        R.drawable.basket_rooza_diag_back_left_idle: [0.27, 0.6, 0.7, 0.62],
-        R.drawable.basket_rooza_diag_back_left_run1: [0.15, 0.42, 0.88, 0.48],
-        R.drawable.basket_rooza_diag_back_left_run2: [0.18, 0.52, 0.75, 0.42],
-        R.drawable.basket_rooza_diag_back_run1: [0.12, 0.48, 0.85, 0.42],
-        R.drawable.basket_rooza_diag_back_run2: [0.25, 0.42, 0.82, 0.52],
-        R.drawable.basket_rooza_diag_front_idle: [0.26, 0.7, 0.8, 0.68],
-        R.drawable.basket_rooza_diag_front_left_idle: [0.2, 0.68, 0.74, 0.7],
-        R.drawable.basket_rooza_diag_front_left_run1: [0.15, 0.52, 0.75, 0.55],
-        R.drawable.basket_rooza_diag_front_left_run2: [0.2, 0.64, 0.65, 0.52],
-        R.drawable.basket_rooza_diag_front_run1: [0.25, 0.55, 0.85, 0.52],
-        R.drawable.basket_rooza_diag_front_run2: [0.35, 0.52, 0.8, 0.64],
-        R.drawable.basket_unicorn_32_diag_back_idle: [0.072, 0.7, 0.911, 0.66],
-        R.drawable.basket_unicorn_32_diag_back_left_idle: [0.093, 0.66, 0.932, 0.7],
-        R.drawable.basket_unicorn_32_diag_back_left_run1: [0.07, 0.4, 0.85, 0.5],
-        R.drawable.basket_unicorn_32_diag_back_left_run2: [0.3, 0.6, 0.87, 0.34],
-        R.drawable.basket_unicorn_32_diag_back_run1: [0.15, 0.5, 0.93, 0.4],
-        R.drawable.basket_unicorn_32_diag_back_run2: [0.13, 0.34, 0.7, 0.6],
+        R.drawable.basket_nova_diag_front_run2: [0.019, 0.417, 0.9, 0.335],
+        R.drawable.basket_rooza_diag_back_idle: [0.29, 0.645, 0.82, 0.7],
+        R.drawable.basket_rooza_diag_back_left_idle: [0.19, 0.68, 0.71, 0.64],
+        R.drawable.basket_rooza_diag_back_left_run1: [0.18, 0.49, 0.8, 0.555],
+        R.drawable.basket_rooza_diag_back_left_run2: [0.21, 0.61, 0.74, 0.43],
+        R.drawable.basket_rooza_diag_back_run1: [0.21, 0.55, 0.8, 0.47],
+        R.drawable.basket_rooza_diag_back_run2: [0.27, 0.44, 0.79, 0.6],
+        R.drawable.basket_rooza_diag_front_idle: [0.3, 0.72, 0.72, 0.69],
+        R.drawable.basket_rooza_diag_front_left_idle: [0.26, 0.71, 0.69, 0.72],
+        R.drawable.basket_rooza_diag_front_left_run1: [0.26, 0.55, 0.79, 0.62],
+        R.drawable.basket_rooza_diag_front_left_run2: [0.53, 0.55, 0.78, 0.585],
+        R.drawable.basket_rooza_diag_front_run1: [0.2, 0.625, 0.75, 0.55],
+        R.drawable.basket_rooza_diag_front_run2: [0.22, 0.58, 0.43, 0.55],
+        R.drawable.basket_unicorn_32_diag_back_idle: [0.072, 0.7, 0.92, 0.73],
+        R.drawable.basket_unicorn_32_diag_back_left_idle: [0.08, 0.73, 0.932, 0.7],
+        R.drawable.basket_unicorn_32_diag_back_left_run1: [0.07, 0.45, 0.83, 0.555],
+        R.drawable.basket_unicorn_32_diag_back_left_run2: [0.26, 0.67, 0.87, 0.38],
+        R.drawable.basket_unicorn_32_diag_back_run1: [0.16, 0.55, 0.93, 0.46],
+        R.drawable.basket_unicorn_32_diag_back_run2: [0.12, 0.38, 0.73, 0.67],
         R.drawable.basket_unicorn_32_diag_front_idle: [0.177, 0.74, 0.852, 0.71],
         R.drawable.basket_unicorn_32_diag_front_left_idle: [0.148, 0.71, 0.823, 0.74],
         R.drawable.basket_unicorn_32_diag_front_left_run1: [0.127, 0.58, 0.894, 0.62],
@@ -550,19 +565,19 @@ enum BasketballDiagonalArt {
         R.drawable.basket_unicorn_32_diag_front_run1: [0.109, 0.62, 0.87, 0.58],
         R.drawable.basket_unicorn_32_diag_front_run2: [0.379, 0.49, 0.865, 0.62],
         R.drawable.basket_woman_dark_diag_back_idle: [0.11, 0.563, 0.993, 0.566],
-        R.drawable.basket_woman_dark_diag_back_run1: [0.177, 0.542, 0.765, 0.794],
-        R.drawable.basket_woman_dark_diag_back_run2: [0.229, 0.569, 0.744, 0.793],
+        R.drawable.basket_woman_dark_diag_back_run1: [0.177, 0.542, 0.785, 0.36],
+        R.drawable.basket_woman_dark_diag_back_run2: [0.229, 0.569, 0.725, 0.355],
         R.drawable.basket_woman_dark_diag_front_idle: [0.112, 0.596, 0.888, 0.581],
         R.drawable.basket_woman_dark_diag_front_run1: [0.252, 0.567, 0.846, 0.475],
-        R.drawable.basket_woman_dark_diag_front_run2: [0.205, 0.753, 0.758, 0.423],
+        R.drawable.basket_woman_dark_diag_front_run2: [0.31, 0.485, 0.758, 0.423],
         R.drawable.basket_zephyr_diag_back_dribble: [0.167, 0.534, 0.99, 0.54],
         R.drawable.basket_zephyr_diag_back_idle: [0.108, 0.611, 0.985, 0.626],
         R.drawable.basket_zephyr_diag_back_run1: [0.153, 0.488, 0.884, 0.416],
-        R.drawable.basket_zephyr_diag_back_run2: [0.1, 0.721, 0.988, 0.526],
+        R.drawable.basket_zephyr_diag_back_run2: [0.24, 0.28, 0.988, 0.526],
         R.drawable.basket_zephyr_diag_front_dribble: [0.188, 0.551, 0.995, 0.593],
-        R.drawable.basket_zephyr_diag_front_idle: [0.083, 0.603, 0.987, 0.638],
+        R.drawable.basket_zephyr_diag_front_idle: [0.17, 0.64, 0.987, 0.638],
         R.drawable.basket_zephyr_diag_front_run1: [0.083, 0.575, 0.994, 0.446],
-        R.drawable.basket_zephyr_diag_front_run2: [0.043, 0.726, 0.833, 0.455]
+        R.drawable.basket_zephyr_diag_front_run2: [0.16, 0.52, 0.833, 0.455]
     ]
 
     /// Kotlin `ConcurrentHashMap`s `finished` and `lastLogged`, behind one lock.

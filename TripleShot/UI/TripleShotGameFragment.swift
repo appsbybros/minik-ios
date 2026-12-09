@@ -1,7 +1,7 @@
 import Foundation
 
-/// Port of `ui/TripleShotGameFragment.kt` (Android 35474fa), part 1: Kotlin lines 1-1984 at 35474fa (1-1977 at 111205e,
-/// 1-1973 at b0a04a9, 1-1959 at 6b21d6b and fea74ed, 1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b
+/// Port of `ui/TripleShotGameFragment.kt` (Android 26e145b), part 1: Kotlin lines 1-1984 at 26e145b and 35474fa (1-1977
+/// at 111205e, 1-1973 at b0a04a9, 1-1959 at 6b21d6b and fea74ed, 1-1952 at 2ba5512 / 8720cf8) (DESIGN 2.9). Android 6b21d6b
 /// (cbbbcf9): Live HORSE names in sentences (the current player, the winner, the final penalty list) are isolated
 /// (model/PlayerNameText).
 ///
@@ -22,8 +22,17 @@ import Foundation
 /// button (`updateAnswerSpotBand`, part 2). The layout: the topic title 17 sp and not cut to one line, the help button a
 /// white pill with the triple_help icon, the guide's Back and Next real buttons, the result's Home a real pink button.
 ///
-/// This file declares the class, ALL stored properties of the whole Kotlin class (L93-234, the controls window state
-/// of L2710-2715 and the tutorial placement state of L2918-2935 at 35474fa), every override of the
+/// Android aada212 / e1aab01 (review of 2026-12-09, items 1, 2 and 4): the topic line (`categoryText`) is the first
+/// line of the question card, blue, right under the score bar, its letters centred in the band down to the question by
+/// a pre-draw listener (`centreTopicInk`, part 2); How to shoot and Exit game are the bottom row (`gameBottomBar`,
+/// ui/GameBottomBar: both raised buttons of one height and style, `styleBottomButton`; the card ends above the row);
+/// the answers are `newAnswerView`s (part 2) and the answer review is `buildFeedback`'s paragraphs (an ACharSequence).
+/// The new stored properties `gameBottomBar`, `exitAlwaysShown` and `bottomBarRetired` (Kotlin L169-174) are declared
+/// below. Android's pre-draw listener is never removed (it keeps the fragment reachable from the window's observer
+/// after the view is gone); here it captures the fragment weakly, the same behaviour without that leak.
+///
+/// This file declares the class, ALL stored properties of the whole Kotlin class (L93-240, the controls window state
+/// of L2685-2690 and the tutorial placement state of L2993-3010 at 26e145b), every override of the
 /// whole Kotlin file (DESIGN 2.10: `onDestroyView` forwards to `onDestroyView_impl` of part 2) and translates, in
 /// Kotlin order, every member of L236-1984: config from the arguments, insets, court / sensor wiring, court touch
 /// routing, the question / answer flow, the sensor listener, knowledge recording, `performShot`, the Live HORSE
@@ -31,8 +40,8 @@ import Foundation
 /// `res/layout/fragment_triple_shot_game.xml` in code (`TripleShotGameLayout`, registered for
 /// `R.layout.fragment_triple_shot_game`), with the same ids, attributes and params as the XML.
 ///
-/// Part 2 (Kotlin L1985-4316 at 35474fa, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
-/// nested `TutorialStep` (Kotlin L66-72), `LiveTurnEvent` (L79-91) and `TutorialFit` (L2929 at 35474fa), and the companion
+/// Part 2 (Kotlin L1985-4397 at 26e145b, `TripleShotGameFragment+Part2.swift`, owner s-game2) holds the remaining methods, the
+/// nested `TutorialStep` (Kotlin L66-72), `LiveTurnEvent` (L79-91) and `TutorialFit` (L3004 at 26e145b), and the companion
 /// constants and `newInstance` as statics.
 ///
 /// Android 2ba5512 (whole questions, owner 2026-12-02): questions, answers, HORSE messages and score-bar names are
@@ -151,6 +160,12 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
     var answerStrip: ALinearLayout!
 
     var tutorialHelpButton: AButton!
+    /** "How to shoot" and "Exit game" at the bottom of the screen ([updateBottomBar]). */
+    var gameBottomBar: GameBottomBar!
+    /** This game shows Exit game all the time (Shooting Challenge, HORSE), not only while a result waits for a tap. */
+    var exitAlwaysShown = false
+    /** The game is over (result window, HORSE's finish): the bottom row stays hidden. */
+    var bottomBarRetired = false
     var tutorialCard: TutorialPanelCard!
     var tutorialTitle: ATextView!
     var tutorialBodyScroll: AView!
@@ -431,10 +446,24 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         answerStrip = TripleShotGameFragment.game1RequireView(view, R.id.answerStrip, ALinearLayout.self)
 
         configureCenteredQuestionLayout()
-        installTapToContinueOverlay(root: view)
+        // The topic's letters sit in the middle of the space between the score bar and the question (owner 2026-12-09).
+        categoryText.viewTreeObserver.addOnPreDrawListener(AOnPreDrawListener { [weak self] in
+            self?.centreTopicInk()
+            return true
+        })
 
+        // "How to shoot" beside "Exit game" at the bottom, alike in height and style (owner 2026-12-09, item 1.2).
+        gameBottomBar = TripleShotGameFragment.game1RequireView(view, R.id.gameBottomBar, GameBottomBar.self)
         tutorialHelpButton =
             TripleShotGameFragment.game1RequireView(view, R.id.tutorialHelpButton, AButton.self)
+        // ContextCompat.getColor(requireContext(), R.color.triple_shot_blue)
+        styleBottomButton(button: tutorialHelpButton as! TripleShotButton, color: ContextCompat_getColor(R.color.triple_shot_blue))
+        // `persistentExit = view.findViewById<TripleShotButton>(R.id.gameExitButton).apply { ... }`
+        let gameExit = TripleShotGameFragment.game1RequireView(view, R.id.gameExitButton, TripleShotButton.self)
+        styleBottomButton(button: gameExit, color: TripleShotGameFragment.EXIT_PINK)
+        gameExit.setOnClickListener { [weak self] _ in self?.leaveGameToHome() }
+        persistentExit = gameExit
+        installTapToContinueOverlay(root: view)
         tutorialCard =
             TripleShotGameFragment.game1RequireView(view, R.id.tutorialCard, TutorialPanelCard.self)
         // A new view starts from the layout's own constraints.
@@ -646,8 +675,8 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         }
 
         // "How to shoot" (it was a faint "?", owner 2026-12-04): the controls window, in every shooting game.
-        tutorialHelpButton.iconTint = nil
         tutorialHelpButton.setOnClickListener { [weak self] _ in self?.showControlsHelp() }
+        updateBottomBar()
         if isAnyHorseMode() {
             let controls = requireContext().getSharedPreferences("basketball_controls", 0)
             let jump = controls.getBoolean(HorseShotChoice.PREF_JUMP, false)
@@ -843,54 +872,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         answerViews.removeAll()
 
         for (index, option) in q.answers.enumerated() {
-            let accent = answerAccentColor(index: index)
-
-            let tv = OutlinedTextView()
-            let params =
-                ALinearLayout.LayoutParams(
-                    ALinearLayout.LayoutParams.MATCH_PARENT,
-                    ALinearLayout.LayoutParams.WRAP_CONTENT
-                )
-            params.topMargin = dp(v: 1)
-            params.bottomMargin = dp(v: 1)
-            tv.layoutParams = params
-
-            tv.minHeight = dp(v: q.answers.count >= 4 ? 36 : 39)
-            tv.gravity = AGravity.CENTER
-            tv.setPadding(
-                dp(v: 7),
-                dp(v: 4),
-                dp(v: 7),
-                dp(v: 4)
-            )
-
-            // The whole answer, on as many lines as it needs (owner, 2026-12-02): never "...".
-            WholeText.question(tv, answerDisplayText(index: index, text: option.text), answerTextSizeFor(length: visibleLength(text: option.text), answerCount: q.answers.count))
-            tv.textDirection = AView.TEXT_DIRECTION_LOCALE
-
-            // A translucent warm card does the heavy readability work. A very thin
-            // navy outline keeps glyphs crisp without the washed-out white halo from V12.
-            tv.setTextColor(AColor.rgb(18, 35, 48))
-            tv.setOutlineColor(color: AColor.rgb(18, 35, 48))
-            tv.setOutlineWidthDp(dp: 0.55)
-
-            tv.setTypeface(
-                tv.typeface,
-                ATypeface.BOLD
-            )
-
-            tv.background = answerOutlineBackground(
-                accentColor: accent,
-                selected: false
-            )
-
-            tv.isClickable = true
-            tv.isFocusable = true
-
-            tv.setOnClickListener { [weak self] _ in
-                self?.selectAnswer(index: index)
-            }
-
+            let tv = newAnswerView(q: q, index: index, text: option.text)
             answerStrip.addView(tv)
             answerViews.append(tv)
         }
@@ -1243,14 +1225,15 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
                 feedbackText.visibility = AView.VISIBLE
                 feedbackText.maxLines = Int(Int32.max) // the whole correct answer and explanation
 
-                feedbackText.text =
+                // Kotlin `feedbackText.text = buildFeedback(...)`: a CharSequence with paragraph alignment spans.
+                feedbackText.setText(
                     buildFeedback(
                         q: q,
                         quality: chosen.qualityPercent,
                         shotResult: shotResult,
-                        points: delta.totalPoints,
-                        multiplier: delta.knowledgeMultiplier
+                        delta: delta
                     )
+                )
 
                 showAnswerReview(
                     question: q,
@@ -1641,6 +1624,7 @@ final class TripleShotGameFragment: AFragment, TripleShotSensorController.Listen
         feedbackShowing = false
         sensor.cancelShot()
         handler.removeCallbacks(clockRunnable)
+        retireBottomBar()
 
         let myUid = firebase.currentUid() ?? ""
         let winnerName = PlayerNameText.isolate(name:
@@ -2198,10 +2182,13 @@ enum TripleShotGameLayout {
         // Question / answers / score live over the LEFT forest (obsolete XML comment: the runtime
         // configureCenteredQuestionLayout() centres the card at 90 %).
         // The card is as tall as the whole question, its answers and the feedback. Only when that is taller than
-        // the screen above the exit button does the part under the subject line scroll (questionScroll).
-        // <LinearLayout @+id/questionCard 0dp x wrap marginLeft 7 marginTop 3 marginBottom 80 gravity
-        //  center_horizontal vertical paddingStart/End 3dp elevation 6dp constrainedHeight horizontal_bias 0
-        //  left/right to parent, top to bottom of topHud, bottom to parent, vertical_bias 0, width_percent 0.58>
+        // the screen above How to shoot and Exit game (gameBottomBar) does the part under the subject line scroll
+        // (questionScroll).
+        // <LinearLayout @+id/questionCard 0dp x wrap marginLeft 7 marginTop 3 marginBottom 8 gravity
+        //  center_horizontal vertical paddingStart/End 3dp elevation 6dp constrainedHeight bottom to top of
+        //  gameBottomBar goneMarginBottom 80dp horizontal_bias 0 left/right to parent, top to bottom of topHud,
+        //  vertical_bias 0, width_percent 0.58> (Android aada212: it ends above the bottom row, 80dp from the bottom
+        //  while that row is gone)
         let questionCard = ALinearLayout()
         questionCard.viewId = R.id.questionCard
         questionCard.gravity = AGravity.CENTER_HORIZONTAL
@@ -2211,9 +2198,10 @@ enum TripleShotGameLayout {
         let questionCardParams = AConstraintLayout.LayoutParams(0, WRAP)
         questionCardParams.leftMargin = px(7)
         questionCardParams.topMargin = px(3)
-        questionCardParams.bottomMargin = px(80)
+        questionCardParams.bottomMargin = px(8)
         questionCardParams.constrainedHeight = true
-        questionCardParams.bottomToBottom = PARENT
+        questionCardParams.bottomToTop = R.id.gameBottomBar
+        questionCardParams.goneBottomMargin = px(80)
         questionCardParams.horizontalBias = 0
         questionCardParams.leftToLeft = PARENT
         questionCardParams.rightToRight = PARENT
@@ -2222,61 +2210,26 @@ enum TripleShotGameLayout {
         questionCardParams.matchConstraintPercentWidth = 0.58
         questionCardParams.matchConstraintDefaultWidth = AConstraintLayout.LayoutParams.MATCH_CONSTRAINT_PERCENT
 
-        // Owner 2026-12-04 (bb9): the topic title as big as the old "?" or bigger, and a help button that says what it
-        // opens ("How to shoot", the controls window).
-        //   <LinearLayout match x wrap minHeight 42dp paddingTop 2dp paddingBottom 3dp gravity center_vertical
-        //    horizontal>
-        let header = ALinearLayout()
-        header.minimumHeight = px(42)
-        header.setPadding(0, px(2), 0, px(3))
-        header.gravity = AGravity.CENTER_VERTICAL
-        header.orientation = ALinearLayout.HORIZONTAL
-        header.layoutParams = ALinearLayout.LayoutParams(MATCH, WRAP)
-
-        //     <TripleShotButton @+id/tutorialHelpButton style UnelevatedButton wrap x 38dp insetTop/Bottom 0
-        //      minWidth 0 minHeight 0 paddingStart 7dp paddingEnd 12dp paddingTop/Bottom 0
-        //      text/contentDescription @string/minik_swish_controls_help_button maxLines 1 allCaps false #174575 13sp bold
-        //      icon @drawable/triple_help iconGravity textStart iconPadding 5dp iconSize 24dp backgroundTint #FFFFFF
-        //      cornerRadius 19dp>
-        let help = TripleShotButton(style: .UNELEVATED)
-        help.viewId = R.id.tutorialHelpButton
-        help.layoutParams = ALinearLayout.LayoutParams(WRAP, px(38))
-        help.setText(res: R.string.minik_swish_controls_help_button)
-        help.contentDescription = getString(R.string.minik_swish_controls_help_button)
-        help.setMaxLines(1)
-        help.setAllCaps(false)
-        help.setTextColor(AColor.parseColor("#174575"))
-        help.applyXmlTextSize(13)
-        bold(help)
-        help.minWidth = 0
-        help.minimumWidth = 0
-        help.minHeight = 0
-        help.minimumHeight = 0
-        help.setInsetTop(0)
-        help.setInsetBottom(0)
-        help.setIconResource(R.drawable.triple_help)
-        help.setIconGravity(AButton.ICON_GRAVITY_TEXT_START)
-        help.setIconPadding(px(5))
-        help.setIconSize(px(24))
-        help.setCornerRadius(px(19))
-        help.setBackgroundTintList(AColorStateList.valueOf(AColor.parseColor("#FFFFFF")))
-        help.applyXmlPaddingRelative(px(7), 0, px(12), 0)
-        header.addView(help)
-
-        //     <OutlinedTextView @+id/categoryText 0dp x wrap marginStart 9dp weight 1 gravity center_vertical|start
-        //      #7042B8 locale 17sp bold>
+        // Owner 2026-12-04 (bb9): the topic title as big as the old "?" or bigger.
+        // Owner 2026-12-09 (1.1): blue, and centred up and down between the score bar and the question (the card has
+        // no top margin, so this band is the whole space between them; centreTopicInk centres the letters in it).
+        // "How to shoot" moved to the bottom, beside "Exit game" (gameBottomBar).
+        //   <OutlinedTextView @+id/categoryText match x wrap minHeight 38dp gravity center includeFontPadding false
+        //    paddingTop/Bottom 4dp paddingStart/End 8dp @color/triple_shot_blue locale 17sp bold>
         let categoryText = OutlinedTextView()
         categoryText.viewId = R.id.categoryText
-        categoryText.gravity = AGravity.CENTER_VERTICAL | AGravity.START
-        categoryText.setTextColor(AColor.parseColor("#7042B8"))
+        // android:minHeight on a TextView: both View's minimum and TextView's minimum.
+        categoryText.minimumHeight = px(38)
+        categoryText.minHeight = px(38)
+        categoryText.gravity = AGravity.CENTER
+        categoryText.includeFontPadding = false
+        categoryText.setPaddingRelative(px(8), px(4), px(8), px(4))
+        categoryText.setTextColor(R.color.triple_shot_blue)
         categoryText.textDirection = AView.TEXT_DIRECTION_LOCALE
         categoryText.applyXmlTextSize(17)
         bold(categoryText)
-        let categoryParams = ALinearLayout.LayoutParams(0, WRAP, 1)
-        categoryParams.marginStart = px(9)
-        categoryText.layoutParams = categoryParams
-        header.addView(categoryText)
-        questionCard.addView(header)
+        categoryText.layoutParams = ALinearLayout.LayoutParams(MATCH, WRAP)
+        questionCard.addView(categoryText)
 
         //   <ScrollView @+id/questionScroll match x wrap fillViewport false overScrollMode never scrollbars vertical>
         let questionScroll = AScrollView()
@@ -2361,6 +2314,54 @@ enum TripleShotGameLayout {
         questionScroll.addView(questionColumn)
         questionCard.addView(questionScroll)
         root.addView(questionCard, questionCardParams)
+
+        // "How to shoot" and "Exit game" side by side at the bottom (owner 2026-12-09, item 1.2: the help button was
+        // too tall in the question card; "preferred placement: at the bottom of the screen beside Exit game"). One
+        // shared bar for every shooting game: both buttons are 52dp tall and painted alike (styleBottomButton). Exit
+        // game shows where the game always had it (Shooting Challenge, HORSE) and, in the other games, while a result
+        // waits for a tap; How to shoot alone is centred. Above the live players' strip when that shows. GameBottomBar
+        // narrows the buttons' side padding, then their letters, on a screen too narrow for both.
+        // <GameBottomBar @+id/gameBottomBar wrap x wrap marginStart/End 12dp marginBottom 8dp gravity center
+        //  horizontal constrainedWidth bottom to top of opponentsScroll, end/start to parent, goneMarginBottom 20dp>
+        let gameBottomBar = GameBottomBar()
+        gameBottomBar.viewId = R.id.gameBottomBar
+        gameBottomBar.gravity = AGravity.CENTER
+        gameBottomBar.orientation = ALinearLayout.HORIZONTAL
+        let gameBottomBarParams = AConstraintLayout.LayoutParams(WRAP, WRAP)
+        gameBottomBarParams.marginStart = px(12)
+        gameBottomBarParams.marginEnd = px(12)
+        gameBottomBarParams.bottomMargin = px(8)
+        gameBottomBarParams.constrainedWidth = true
+        gameBottomBarParams.bottomToTop = R.id.opponentsScroll
+        gameBottomBarParams.endToEnd = PARENT
+        gameBottomBarParams.startToStart = PARENT
+        gameBottomBarParams.goneBottomMargin = px(20)
+
+        //   <TripleShotButton @+id/tutorialHelpButton wrap x 52dp contentDescription/text
+        //    @string/minik_swish_controls_help_button icon @drawable/triple_help iconGravity textStart iconPadding 6dp
+        //    iconSize 22dp>
+        let help = TripleShotButton()
+        help.viewId = R.id.tutorialHelpButton
+        help.contentDescription = getString(R.string.minik_swish_controls_help_button)
+        help.setText(res: R.string.minik_swish_controls_help_button)
+        help.setIconResource(R.drawable.triple_help)
+        help.setIconGravity(AButton.ICON_GRAVITY_TEXT_START)
+        help.setIconPadding(px(6))
+        help.setIconSize(px(22))
+        help.layoutParams = ALinearLayout.LayoutParams(WRAP, px(52))
+        gameBottomBar.addView(help)
+
+        //   <TripleShotButton @+id/gameExitButton wrap x 52dp marginStart 12dp
+        //    text @string/minik_swish_one_on_one_exit_game gone>
+        let gameExitButton = TripleShotButton()
+        gameExitButton.viewId = R.id.gameExitButton
+        gameExitButton.setText(res: R.string.minik_swish_one_on_one_exit_game)
+        gameExitButton.visibility = AView.GONE
+        let gameExitParams = ALinearLayout.LayoutParams(WRAP, px(52))
+        gameExitParams.marginStart = px(12)
+        gameExitButton.layoutParams = gameExitParams
+        gameBottomBar.addView(gameExitButton)
+        root.addView(gameBottomBar, gameBottomBarParams)
 
         // Small per-shot animation selector. Hidden until an answer is locked. (Never referenced in code.)
         // <TripleShotButton @+id/shotStyleButton style OutlinedButton wrap x 34dp marginTop 4dp marginEnd 7dp

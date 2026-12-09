@@ -1,6 +1,7 @@
 import Foundation
 
-// Android cross/CrossReferee.kt (MinikCrossPong 5c1aa4d). Wire names are the Kotlin enum names.
+// Android cross/CrossReferee.kt (MinikCrossPong 5c1aa4d; v36 aefb7b4: a bad return scores for the sender). Wire names are the
+// Kotlin enum names.
 
 enum CrossRallyPhase: String, CaseIterable {
     case awaitingServe = "AWAITING_SERVE", serveOwn = "SERVE_OWN", toReceiver = "TO_RECEIVER", receivable = "RECEIVABLE", resolved = "RESOLVED"
@@ -17,8 +18,10 @@ enum CrossRallyKind: String, CaseIterable {
 /// out). classic: two players, every error gives the opponent the point, the first to the target wins.
 enum CrossScoring { case multi, elimination, classic }
 
-/// One resolved rally. A fault (`faultOwner`) never gives anybody a point; missed gives `striker` +1 and the responsible
-/// `receiver` -1. A -1 at 0 is floored: its delta stays 0 and `floored` is true.
+/// One resolved rally. missed gives `striker` +1 and the responsible `receiver` -1. A fault (`faultOwner`) on a return (net, out
+/// or own side after a legal ball reached the faulting player) gives +1 to the player whose legal shot was being returned (owner
+/// report v36 item 1) and -1 to the fault owner; a bad serve only costs the server. A -1 at 0 is floored: its delta stays 0 and
+/// `floored` is true. classic (two players) and team tables never deduct: the other side scores.
 struct CrossRallyOutcome: Equatable {
     var rallyId: Int
     var kind: CrossRallyKind
@@ -51,6 +54,8 @@ struct CrossRefereeState: Equatable {
     var faults: [Int]
     var misses: [Int]
     var lastOutcome: CrossRallyOutcome? = nil
+    /// Android aefb7b4 `sender`: whose legal shot the striker returned (nil for the serve and in older checkpoints).
+    var sender: Int? = nil
 }
 
 enum CrossStateError: Error, LocalizedError {
@@ -88,6 +93,8 @@ final class CrossReferee {
     private(set) var receiver: Int?
     /// Contacts in this rally; the serve is 0.
     private(set) var hits = 0
+    /// Whose legal shot the current striker returned (nil for the serve): credited when that return is a fault.
+    private(set) var sender: Int?
     private(set) var lastOutcome: CrossRallyOutcome?
 
     /// Android requires target >= 1, classic scoring only for two players and start scores in [0, target): invalid values
@@ -131,20 +138,20 @@ final class CrossReferee {
     @discardableResult func serve(_ seat: Int, _ point: MPPoint? = nil) -> Bool {
         if !mayServe(seat) { return false }
         if let point, !geometry.inStrikeZone(seat, point) { return false }
-        phase = .serveOwn; striker = seat; receiver = nil; hits = 0
+        phase = .serveOwn; striker = seat; receiver = nil; hits = 0; sender = nil
         return true
     }
     /// A serve gesture that never produced a ball (weak/backward Pro swipe) is the server's bad serve.
     func serveFault(_ seat: Int) -> CrossRallyOutcome? {
         guard mayServe(seat) else { return nil }
-        striker = seat
+        striker = seat; sender = nil
         return resolve(.badServe, seat)
     }
     /// Only the responsible receiver may hit, once the ball made its legal bounce.
     @discardableResult func strike(_ seat: Int, _ point: MPPoint? = nil) -> Bool {
         if !mayStrike(seat) { return false }
         if let point, !geometry.inStrikeZone(seat, point) { return false }
-        striker = seat; receiver = nil; hits += 1; phase = .toReceiver
+        sender = striker; striker = seat; receiver = nil; hits += 1; phase = .toReceiver
         return true
     }
     /// What `event` means now, without applying it: the resolution it causes, or nil (legal or ignored).
@@ -172,7 +179,8 @@ final class CrossReferee {
             else if phase == .toReceiver, case let .bounce(_, owner) = event { receiver = owner; phase = .receivable }
             return nil
         }
-        return kind == .missed ? miss() : resolve(kind, striker)
+        // A bad return (not the serve) is a failed return of the sender's legal shot: the sender scores.
+        return kind == .missed ? miss() : resolve(kind, striker, gainer: kind == .badServe ? nil : sender)
     }
     /// The responsible receiver can no longer legally meet the ball: it is dead, or (travelling in a straight line) it has
     /// left the receiver's strike zone, or never reaches it, and cannot come back.
@@ -193,20 +201,21 @@ final class CrossReferee {
     /// Starts the next rally after a resolution; false once there is a winner.
     @discardableResult func nextRally() -> Bool {
         if phase != .resolved || winner != nil { return false }
-        rallyId += 1; server = crossMod(firstServer + ralliesPlayed, players); striker = server; receiver = nil; hits = 0
+        rallyId += 1; server = crossMod(firstServer + ralliesPlayed, players); striker = server; receiver = nil; hits = 0; sender = nil
         phase = .awaitingServe
         return true
     }
     func exportState() -> CrossRefereeState {
         CrossRefereeState(scores: board, server: server, rallyId: rallyId, ralliesPlayed: ralliesPlayed, winner: winner, phase: phase,
-                          striker: striker, receiver: receiver, hits: hits, pointsWon: won, faults: faulted, misses: missed, lastOutcome: lastOutcome)
+                          striker: striker, receiver: receiver, hits: hits, pointsWon: won, faults: faulted, misses: missed, lastOutcome: lastOutcome,
+                          sender: sender)
     }
     /// Android `restore` (`require` → throws): nothing changes unless the whole state is consistent.
     func restore(_ s: CrossRefereeState) throws {
         guard [s.scores, s.pointsWon, s.faults, s.misses].allSatisfy({ $0.count == players }) else { throw CrossStateError.invalid("Seat count mismatch") }
         let seatRange = 0..<players
         guard seatRange.contains(s.server), seatRange.contains(s.striker), s.receiver.map({ seatRange.contains($0) }) ?? true,
-              s.winner.map({ seatRange.contains($0) }) ?? true else { throw CrossStateError.invalid("Seat out of range") }
+              s.winner.map({ seatRange.contains($0) }) ?? true, s.sender.map({ seatRange.contains($0) }) ?? true else { throw CrossStateError.invalid("Seat out of range") }
         guard s.rallyId >= 1, s.ralliesPlayed >= 0, s.hits >= 0, s.scores.allSatisfy({ $0 >= 0 && (winByTwo || $0 <= target) }) else { throw CrossStateError.invalid("Invalid referee state") }
         // A receiver exists exactly while the ball is receivable (and may remain on a resolved missed); a winner ends play.
         let receiverOk = (s.phase != .receivable || s.receiver != nil) && (s.receiver == nil || s.phase == .receivable || s.phase == .resolved)
@@ -216,6 +225,8 @@ final class CrossReferee {
         board = s.scores; won = s.pointsWon; faulted = s.faults; missed = s.misses
         server = s.server; rallyId = s.rallyId; ralliesPlayed = s.ralliesPlayed; winner = s.winner; phase = s.phase
         striker = s.striker; receiver = s.receiver; hits = s.hits; lastOutcome = s.lastOutcome
+        // An older checkpoint has no sender: its bad return then scores like before (no credit), never for the wrong seat.
+        if let restored = s.sender, s.hits > 0, restored != s.striker { sender = restored } else { sender = nil }
     }
     /// Teammates always have equal scores (Android `require`, "Team scores differ").
     private static func teamScoresAgree(_ teams: CrossTeams?, _ scores: [Int]) -> Bool {
@@ -223,8 +234,10 @@ final class CrossReferee {
         for a in scores.indices { for b in scores.indices where teams.same(a, b) && scores[a] != scores[b] { return false } }
         return true
     }
+    /// `gainer`: the striker of a missed ball, or the sender of a ball returned badly (nil for a bad serve).
     private func resolve(_ kind: CrossRallyKind, _ loser: Int, gainer: Int? = nil) -> CrossRallyOutcome {
         var deltas = Array(repeating: 0, count: players)
+        let missedBall = kind == .missed
         // classic: every error gives the opponent the point and nobody ever loses one.
         // Teams: the other team gains (the striker's team after a miss), every teammate together; nobody loses a point.
         let gain: Int?
@@ -244,7 +257,7 @@ final class CrossReferee {
         }
         for i in 0..<players { board[i] += deltas[i] }
         if let gain { won[gain] += 1 }
-        if gainer != nil { missed[loser] += 1 } else { faulted[loser] += 1 }
+        if missedBall { missed[loser] += 1 } else { faulted[loser] += 1 }
         ralliesPlayed += 1
         var reached: Int?
         // Multi-table points resolve at target; a classic final keeps its control-level two-point-lead rule (Android 1fc4bc2).
@@ -252,8 +265,8 @@ final class CrossReferee {
             if scoring == .elimination { reached = gain } else if winner == nil { winner = gain }
         }
         phase = .resolved
-        let outcome = CrossRallyOutcome(rallyId: rallyId, kind: kind, striker: striker, receiver: gainer != nil ? loser : nil,
-                                        faultOwner: gainer == nil ? loser : nil, deltas: deltas, scoresAfter: board, floored: floored,
+        let outcome = CrossRallyOutcome(rallyId: rallyId, kind: kind, striker: striker, receiver: missedBall ? loser : nil,
+                                        faultOwner: missedBall ? nil : loser, deltas: deltas, scoresAfter: board, floored: floored,
                                         nextServer: crossMod(firstServer + ralliesPlayed, players), winner: winner, eliminated: out, targetReached: reached)
         lastOutcome = outcome
         return outcome

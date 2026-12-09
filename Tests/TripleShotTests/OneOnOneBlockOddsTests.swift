@@ -1,8 +1,9 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test view/OneOnOneBlockOddsTest.kt (Android 890dd28, new there): the same two cases, shots and
-// numbers, statement by statement, on the sim ported beside it (OneOnOneBlockShots).
+// Port of the Android unit test view/OneOnOneBlockOddsTest.kt (Android 26e145b, new in 890dd28; 0cb95e1: the old points
+// keep the pictures' scale of that time): the same two cases, shots and numbers, statement by statement, on the sim
+// ported beside it (OneOnOneBlockShots).
 // iOS differences:
 // - Run time. On the JVM the two cases take about 16 s and 4 s (3000 shots for each of the 144 pairs, the person's 1000
 //   shots at 15 tap moments, each followed at the 1/180 s physics step, before and after); a Debug (-Onone) iOS test
@@ -57,12 +58,16 @@ final class OneOnOneBlockOddsTests: XCTestCase {
     }
 
     /** The ball point of a block picture from the feet: metres to the camera's right, up, toward the camera. */
-    private func point(_ id: String, _ frame: CharacterSpriteFrame, _ mirrored: Bool, _ inFront: Bool) -> [Float] {
+    private func point(_ id: String, _ frame: CharacterSpriteFrame, _ mirrored: Bool, _ inFront: Bool,
+                       then: Bool = false) -> [Float] {
         let left = BasketballLeftArt.instead(frame: frame, flipped: mirrored != TripleShotHandSockets.drawnFacingLeft(resId: frame.resId))
         let f = left ?? frame
         let wh = size(f.resId)
         let w = wh.first, h = wh.second
-        let scale = PlayerSize.characterScale(characterId: id)
+        // [then]: the real-height scale the pictures had before 2026-12-06; Ace 23's smaller picture (PlayerSize.PICTURE_FIT,
+        // 2026-12-09) is not a block rule and must not move that comparison.
+        let fitThen: Float = then ? (PlayerSize.PICTURE_FIT[id] ?? 1) : 1
+        let scale: Float = PlayerSize.characterScale(characterId: id) / fitThen
         let height = PlayerSize.pictureHeightM(heightDp: f.targetHeightDp!) * scale
         let width = height * Float(w) / Float(h)
         // A picture without a ball point: the renderer's stand-in point (TripleShotPremiumRenderer.socket).
@@ -122,14 +127,17 @@ final class OneOnOneBlockOddsTests: XCTestCase {
     /** (view, mirrored) for the four ways a 1-on-1 block picture is shown. */
     private let shown: [Shown] = [Shown("front", false), Shown("back", false), Shown("side", false), Shown("side", true)]
 
-    /** Kotlin `ids.associateWith { id -> shown.associateWith { (v, m) -> point(id, frame(id, v), m, v != "back") } }`. */
+    /**
+     * Kotlin `ids.associateWith { id -> shown.associateWith { (v, m) -> point(id, frame(id, v), m, v != "back") } }`; the
+     * deciding (old) points with `then = true`.
+     */
     private func pointTable(deciding: Bool) -> [String: [Shown: [Float]]] {
         var out: [String: [Shown: [Float]]] = [:]
         for id in ids {
             var m: [Shown: [Float]] = [:]
             for s in shown {
                 let frame = deciding ? decidingFrame(id, s.view) : drawnFrame(id, s.view)
-                m[s] = point(id, frame, s.mirrored, s.view != "back")
+                m[s] = point(id, frame, s.mirrored, s.view != "back", then: deciding)
             }
             out[id] = m
         }

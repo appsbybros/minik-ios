@@ -1,8 +1,9 @@
 import Foundation
 
-// Port of view/BasketballSupplement.kt (Android b0a04a9; 0d923d8 / 4b3a52a: Bob's extras and Rooza's raised-arm
-// heights; 091a554: picture heights, round 3; b9f70d8 / 3276ae1: round 4), statement by statement (spec 07 §3.3, §4.1.3,
-// §6.3.2). The 12-frame tables are transcribed literally (pre-multiplied sockets, same Float literals).
+// Port of view/BasketballSupplement.kt (Android 26e145b; 0d923d8 / 4b3a52a: Bob's extras and Rooza's raised-arm
+// heights; 091a554: picture heights, round 3; b9f70d8 / 3276ae1: round 4; 4add0ad: Bob's front middle shot stage),
+// statement by statement (spec 07 §3.3, §4.1.3, §6.3.2). The 12-frame tables are transcribed literally (pre-multiplied
+// sockets, same Float literals).
 
 /** Drawn heights (last number) of the pictures more than 7% off the standing picture: round 4 of 2026-12-04, see TripleShotCharacterVisualCatalog. */
 enum BasketballSupplement {
@@ -81,7 +82,9 @@ enum BasketballSupplement {
         ]
         // Bob is drawn at 0.88 of the others (see his pack in BasketballSpriteCompletion); these extras were not.
         frames["bob"] = [
-            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_00, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.000, ballSourceY: 123.200, targetHeightDp: 172),
+            // 172 -> 160.8 dp (review 7.7, 2026-12-09): this front shot middle stage drew BOB's head 10% and feet 19% bigger than
+            // standing, 7% bigger than the stage before it (basket_bob_09); now as big as that stage.
+            CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_00, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.000, ballSourceY: 123.200, targetHeightDp: 160.8),
             CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_01, anchorX01: 0.5, anchorY01: 1, ballSourceX: 87.000, ballSourceY: 122.400, targetHeightDp: 162.5),
             CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_02, anchorX01: 0.5, anchorY01: 1, ballSourceX: 78.000, ballSourceY: 120.400, targetHeightDp: 162.3),
             CharacterSpriteFrame(resId: R.drawable.basket_bob_extra_03, anchorX01: 0.5, anchorY01: 1, ballSourceX: 94.600, ballSourceY: 13.400, targetHeightDp: 180.6),

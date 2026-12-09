@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 35474fa), PART 1: Kotlin lines 1-4505 at 35474fa (1-4499 at 111205e, 1-4454 at b0a04a9,
+// Port of view/TripleShotTeamCourtView.kt (Android 26e145b), PART 1: Kotlin lines 1-4575 at 26e145b (1-4505 at 35474fa and
+// 4ca74e4, 1-4499 at 111205e, 1-4454 at b0a04a9,
 // 1-4389 at 6b21d6b, 1-4266 at fea74ed, 1-4007 at 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
 // Kotlin class (including the ones Kotlin declares after line 3939: lastSpeedLogAt L4907, leagueLabelColors L5336
 // and the premium* presentation timers and swishPlayedFor L5373-5375), the initialiser, every override of the whole
@@ -11,6 +12,20 @@ import Foundation
 // giveBall, the loose ball and rebound physics, updateCamera, transform, dp) is an extension.
 // The `L...` line numbers in the comments and MARKs below are the Kotlin line numbers of the earlier port (8cbb29e);
 // the code is the 69f01a4 code.
+// Ported up to Android 26e145b (from 4ca74e4), the owner's review of 2026-12-09, items 7.2-7.5 (ae68165, 97f5327, c8af690,
+// e8eb5be, db1bba9; part 2 holds most of it): in a match every restart after a dead ball is a real inbound
+// (game/InboundRules): startPossession hands over to startInbound when a ball lies dead or after a basket (the
+// baseline formation stays for the practice drills), the clocks stop from the basket or whistle until the catch
+// (possessionStartedAt 0), and the throw-in cannot be intercepted; aiRunnable moves the dead ball (followDeadBall) and
+// the inbound (updateInbound); the dead ball and the inbound survive the runtime state ("deadBall", "inboundTeam",
+// "inboundAfterBasket"); clearForQuestion marks the court covered (questionCoveredCourt) for InboundRules.walks;
+// a made shot leaves the ball dropping through the net and bouncing under the basket (startScoredDeadBall).
+// The shooter keeps facing the basket ShotFollowThrough.HOLD_AFTER_LANDING_MS after landing (followThroughUntil,
+// shotStartFacing, followingThrough L2351-2357, set by startShot and updateShotMotion; the TRIPLE_FACING logs are
+// ALog, DEBUG builds only). Stored properties Kotlin declares in part 2's range live here too: reboundWaitSpots
+// (ReboundJumpRules waiting spots, L5810), deadBall / inbound / returningInbounderId / questionCoveredCourt /
+// returningInbounderUntil (L5989-6007), lastBallDrawnKey (L6773), followThroughLoggedView / facingLogUntil
+// (L7267-7268). The nested DeadBall and Inbound classes (L5987, L5991) are declared in part 2.
 // Ported up to Android 35474fa (from 111205e): a blocker faces the shooter (or the ball in the air) from take-off to
 // landing (Actor.blockFacing, game/BlockFacing; part 2 beginBlockJump and refreshLiveFacing, 521cb6c) at the jump-shot
 // block, the alley-oop block, the person's block of a pass in the air and of a shooter on the way up (and part 2's pump
@@ -978,8 +993,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             return
         }
         let now = self.gameTime()
+        self.followDeadBall(now: now)
         self.updateActors(now: now)
         if self.looseBall { self.updateLooseBall(now: now) }
+        if self.inbound != nil { self.updateInbound(now: now) }
         self.refreshLiveFacing(now: now)
         // Kotlin `if (BuildConfig.DEBUG) { debugLogPositions(now); debugCheckOneScreen(now) }`: debugLogPositions is
         // debug-QA only (adb tap scripts), not ported; the one-screen check logs in DEBUG builds only.
@@ -1024,6 +1041,28 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     /** fea74ed L3040: the last "HOLD" give-and-go read was logged at this time (declared after the handler). */
     var giveAndGoHoldLogAt: Int64 = 0
 
+    // 26e145b L5810 (part 2 range): each waiting player's spot for the current shot (lateral, toward metres from the
+    // basket shot at; game/ReboundJumpRules). A Kotlin `HashMap<String, FloatArray>`, only read by key, set and cleared.
+    var reboundWaitSpots: [String: [Float]] = [:]
+
+    // 26e145b L5989-6007 (part 2 range): the dead ball and the inbound (owner's review 2026-12-09, items 7.2 and 7.3;
+    // game/InboundRules). DeadBall / Inbound are declared in part 2.
+    var deadBall: DeadBall? = nil
+    var inbound: Inbound? = nil
+    /** The last inbounder may stand outside the lines until he has stepped back in (at most until [returningInbounderUntil]). */
+    var returningInbounderId: String? = nil
+    /** A question was shown since the ball went dead (InboundRules.walks). */
+    var questionCoveredCourt = false
+    var returningInbounderUntil: Int64 = 0
+
+    // 26e145b L6773 (part 2 range): the last place the ball was drawn, for the TRIPLE_BALL log (logBallDrawn).
+    var lastBallDrawnKey: String? = nil
+
+    // 26e145b L7267-7268 (part 2 range): the follow-through log's last view per shooter, and until when he is logged
+    // (Long.MAX_VALUE = through the shot). Kotlin `HashMap`s, only read by key, set and removed.
+    var followThroughLoggedView: [String: SpriteFacing.View8] = [:]
+    var facingLogUntil: [String: Int64] = [:]
+
     /// `TripleShotTeamCourtView(context, attrs)` (programmatic only).
     override init() {
         random = KotlinRandom(seed: seed)
@@ -1045,7 +1084,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     override func onSizeChanged(_ w: Int, _ h: Int, _ oldw: Int, _ oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         if w <= 0 || h <= 0 || actors.isEmpty { return }
-        if possession == nil {
+        // Not during a dead ball or an inbound: the players are where the last play left them.
+        if possession == nil && deadBall == nil && inbound == nil {
             // configure() can run before layout, when the visible center-crop corridor is unknown.
             // Recompute the role formation once real dimensions exist instead of clamping two
             // different role homes onto the same screen edge.
@@ -1615,6 +1655,12 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             ?? ReboundPhysics.Vec3(x: premiumFlightBall.x, y: premiumFlightBall.y, z: premiumFlightBall.z)
         let speedNow = looseNow?.second ?? ReboundPhysics.Vec3(x: 0, y: 0, z: 0)
         b.putFloatArray("looseWorld", [ballNow.x, ballNow.y, ballNow.z, speedNow.x, speedNow.y, speedNow.z])
+        // A dead ball and an inbound survive recreation: the ball lies where it was and the inbound starts again.
+        if let d = deadBall, let p = deadBallWorld() {
+            let v = d.path.velocity(timeS: deadBallElapsedS(d: d, now: gameTime()))
+            b.putFloatArray("deadBall", [p.x, p.y, p.z, v.x, v.y, v.z])
+        }
+        if let it = inbound { b.putString("inboundTeam", it.team.name); b.putBoolean("inboundAfterBasket", it.afterBasket) }
         // Android stores the Int resource id; iOS drawable ids are names (never read back, see the header).
         b.putString("ballSkinResId", currentBallSkinResId)
 
@@ -1766,6 +1812,23 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             looseStartedAt = gameTime()
             looseContactsPlayed = 0
         }
+        if let it = state.getFloatArray("deadBall"), it.count == 6 {
+            deadBall = DeadBall(path: ReboundPhysics.simulate(start: ReboundPhysics.Vec3(x: it[0], y: kmax(it[1], ReboundPhysics.BALL_RADIUS), z: it[2]),
+                                                              velocity: ReboundPhysics.Vec3(x: it[3], y: it[4], z: it[5]), basket: nil),
+                                startedAt: gameTime())
+        } else {
+            deadBall = nil
+        }
+        inbound = nil
+        returningInbounderId = nil
+        // Kotlin `runCatching { Team.valueOf(it) }.getOrNull()`: an unknown name is no inbound.
+        let inboundTeam = state.getString("inboundTeam").flatMap { Team.named($0) }
+        if inboundTeam != nil {
+            looseBall = false
+            loosePath = nil
+            ballVisible = false
+            for it in actors { it.hasBall = false }
+        }
 
         cameraCenterX = state.getFloat("cameraCenterX", Self.FULL_COURT_CENTER_X)
         cameraCenterY = state.getFloat("cameraCenterY", Self.FULL_COURT_CENTER_Y)
@@ -1779,6 +1842,7 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         if ballVisible {
             if looseBall { syncBallViewFromSource() } else { updateHeldBall() }
         }
+        if let inboundTeam = inboundTeam { startInbound(team: inboundTeam, afterBasket: state.getBoolean("inboundAfterBasket", false)) }
         refreshLiveFacing(now: gameTime())
         if let possession = possession { listener?.onPossessionChanged(team: possession) }
         invalidate()
@@ -1849,6 +1913,14 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
             actor.screenHoldUntil = 0
             actor.screenOverAt = 0
         }
+        // In a match every restart after a dead ball is a real inbound (review 7.2 / 7.3): the ball is fetched where it
+        // lies and thrown in from out of bounds. The first possession and the practice drills start as before.
+        if practiceAction == nil && (deadBall != nil || restartFromOwnBaseline) {
+            startInbound(team: team, afterBasket: restartFromOwnBaseline)
+            return
+        }
+        deadBall = nil
+        inbound = nil
         possession = team
         requestedPracticeScreens.clear()
         let now = gameTime()
@@ -1901,6 +1973,12 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         resetAlleyState()
         clearShotMotions()
         listener?.onShotFeedbackCleared()
+        reboundWaitSpots.removeAll()
+        // A dead ball stays where it lies during the question (review 7.2); an inbound starts again after it, and may
+        // start with the players at their spots, as the card covered the court.
+        inbound = nil
+        returningInbounderId = nil
+        questionCoveredCourt = true
         possessionStartedAt = 0
         lastLiveTick = 0
         possession = nil
@@ -2669,6 +2747,12 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         actor.facing = shotFacing(actor: actor)
         faceNow(actor: actor, now: now, aimAtBasket: true)
         actor.screenTargetId = nil
+        // The way he faces the basket as the shot begins is kept through the shot and its follow-through: a layup or
+        // a dunk that ends under or past the rim must not turn him round (review 7.5).
+        shotStartFacing[actor.id] = (first: actor.facing, second: shotAimDeg(actor: actor))
+        // Evidence for the follow-through (review 7.5): every view he shows from the shot until after the hold.
+        facingLogUntil[actor.id] = Int64.max
+        followThroughLoggedView.removeValue(forKey: actor.id)
 
         let (toX, toZ) = hoopVectorM(actor: actor)
         let distance = khypot(toX, toZ).coerceAtLeast(0.01)
@@ -2808,7 +2892,27 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 shotPointerId = -1
                 hideShotMeter()
             }
+            // The follow-through: he stays facing the basket he shot at for a moment before he turns and runs
+            // (game/ShotFollowThrough, review 7.5), the person's player too.
+            let holdUntil = ShotFollowThrough.holdUntil(landAt: m.landAt)
+            followThroughUntil[actor.id] = holdUntil
+            facingLogUntil[actor.id] = holdUntil + 900
+            actor.actionLockUntil = max(actor.actionLockUntil, holdUntil)
+            actor.vx = 0
+            actor.vy = 0
+            ALog.i("TRIPLE_FACING", "land actor=\(actor.id) who=\(actor.characterId) team=\(actor.team.name) " +
+                "finish=\(m.plan.finish.name) view=\(actor.visual.view8.name) holdMs=\(holdUntil - now)")
         }
+    }
+
+    /** Until when each shooter keeps facing the basket he shot at after landing (game/ShotFollowThrough). */
+    var followThroughUntil: [String: Int64] = [:]
+
+    /** Each shooter's facing and aim (SpriteFacing degrees, NaN = none) toward the basket when his last shot began. */
+    var shotStartFacing: [String: (first: TripleShotPlayerRenderer.Facing, second: Float)] = [:]
+
+    func followingThrough(actor: Actor, now: Int64) -> Bool {
+        return ShotFollowThrough.keepsFacingBasket(now: now, holdUntil: followThroughUntil[actor.id] ?? 0, hasBall: actor.hasBall)
     }
 
     /** Floor position, height and pose of a shooter at [time] of its shot. */
@@ -3026,6 +3130,8 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         actor.travelScale = 0
         actor.actionLockUntil = max(actor.actionLockUntil, gameTime() + 300)
         actor.motion = isDunk ? TripleShotPlayerRenderer.Motion.DUNK : TripleShotPlayerRenderer.Motion.RELEASE
+        // A new shot: the players who will not go for the rebound choose their waiting spots afresh (ReboundJumpRules).
+        reboundWaitSpots.removeAll()
         possession = actor.team
         ballVisible = true
         ballInFlight = true
@@ -3082,6 +3188,10 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                                                           lift: TripleShotWorldCoordinates.RIM_HEIGHT)
                     startBasketNetReaction(atTopHoop: targetsTopHoop, isDunk: isDunk, shotMeters: shotMeters,
                                            from: startWorld)
+                    // The ball goes on through the net to the floor and stays there until the other team takes it out
+                    // (review 7.3); the shot clock stops at the basket (it ran on and could even call 24 seconds).
+                    startScoredDeadBall(scoredAt: premiumScoredPosition, entryMps: premiumScoredEntryMps)
+                    possessionStartedAt = 0
                     ballVisible = false
                     actor.boost01 = 0
                     if humanRelease { practiceEvent(skill: BasketballSkill.BASKET) }

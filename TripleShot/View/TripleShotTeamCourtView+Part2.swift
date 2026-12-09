@@ -1,8 +1,23 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 35474fa), LINES 4506-7067 at 35474fa (4500-7038 at 111205e, 4455-6930
+// Port of view/TripleShotTeamCourtView.kt (Android 26e145b), LINES 4576-7547 at 26e145b (4506-7067 at 35474fa and 4ca74e4,
+// 4500-7038 at 111205e, 4455-6930
 // at b0a04a9, 4390-6792 at 6b21d6b, 4267-6568 at fea74ed, 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by
 // statement (spec 12-team2).
+// 26e145b (see part 1's header; the owner's review of 2026-12-09, items 7.2-7.5): the ball stays drawn on every whistle
+// (turnover drops it where it was: dropDeadBall; an out-of-bounds loose ball becomes the dead ball; onDraw draws it,
+// spinning as it rolls, and logBallDrawn); after a basket the ball drops through the net and bounces under the basket
+// (startScoredDeadBall); the inbound (DeadBall / Inbound, followDeadBall, startInbound, updateInbound, throwInbound,
+// finishInbound, inboundAimDeg, game/InboundRules: the inbounder walks to the ball, dribbles it out of bounds and
+// throws it in, the pass is never stolen, the clocks start at the catch, and the inbounder may step back onto the court
+// for INBOUNDER_RETURN_MS in clampActorToPlayableArea); the camera follows the dead ball (updateCamera's local is
+// renamed `followsDeadBall` so that it does not shadow the method followDeadBall) and, during an inbound or while the
+// dead ball waits, frames the basket at the end where the ball is (framedHoopIndex); only players who can reach the ball jump for a rebound and the others wait at spots
+// that do not move from frame to frame (game/ReboundJumpRules: updateShotReboundAnticipation, updateAiLooseBallChase,
+// reboundWaitSpot); a shooter in his follow-through stays put and keeps facing the basket (advancePlannedMovement,
+// refreshLiveFacing, game/ShotFollowThrough). TRIPLE_INBOUND / TRIPLE_REBOUND / TRIPLE_BALL / TRIPLE_FACING logs are
+// ALog (DEBUG builds only). Companion: INBOUND_WALK_SCALE, INBOUND_RECEIVER_SCALE, INBOUND_OTHERS_SCALE,
+// INBOUND_OTHERS_REACH_M, INBOUNDER_RETURN_MS.
 // 35474fa (see part 1's header): beginBlockJump turns a blocker to the shooter at take-off (game/BlockFacing, 521cb6c)
 // and refreshLiveFacing keeps that view until he lands; the pump fake's defender jumps with it; updateOffBallOffense
 // drops a screen whose ball handler has passed (TeamOffBallRules.keepsScreenTarget, yieldScreen "passed", f081296),
@@ -1321,13 +1336,20 @@ extension TripleShotTeamCourtView {
         let towardCenter = towardCenterSign(hoop: hoop)
 
         for team in Team.allCases {
-            let candidates = actors.filter { $0.team == team && !$0.controlled }
+            // Not the shooter while he is still in his shot or its follow-through (review 7.5): turning him to the rim
+            // from under it showed him facing away from the basket as he laid the ball up; he joins after the hold.
+            let candidates = actors.filter { $0.team == team && !$0.controlled && $0.shot == nil && !followingThrough(actor: $0, now: now) }
             if candidates.isEmpty { continue }
             let ranked = candidates.kSortedBy { reboundRankScore(actor: $0, targetX: hoop.footX, targetY: hoop.footY) }
             let teamCount = actors.filter { $0.team == team }.count
             let crashCount: Int =
                 (teamCount <= 2 ? 1 : team != shootingTeam ? 2 : 1).coerceAtMost(ranked.count)
-            let crashers = Set(ranked.prefix(crashCount).map { $0.id })
+            // Only a player who can get there in time crashes (game/ReboundJumpRules, review 7.4); the rest wait for the
+            // outlet pass (defence) or get open for the kick-out (offence).
+            let crashers = Set(ranked.enumerated().filter { rank, it in
+                ReboundJumpRules.crashes(rank: rank, crashCount: crashCount,
+                                         feetToRingM: TeamCourtMetres.distance(sourceDx: it.x - hoop.footX, sourceDy: it.y - hoop.footY))
+            }.map { $0.element.id })
 
             for actor in candidates {
                 // Owner 2026-12-03: while the ball is still on its way up, a defender first boxes out his own man (steps
@@ -1355,27 +1377,49 @@ extension TripleShotTeamCourtView {
                     moveAiToward(actor: actor, tx: target.x, ty: target.y,
                                  speedScale: 0.94 + reboundSkillProxy(actor: actor) * 0.14)
                     actor.facing = stableIdleFacingTowardPoint(actor: actor, targetX: hoop.rimX, targetY: hoop.rimY)
-                    if abs(ballSourceY - hoop.rimY) < 88 &&
-                        ksqrt(
-                            kpow(actor.x - hoop.footX, 2) +
-                                kpow((actor.y - hoop.footY) * 0.72, 2)
-                        ) < 150 &&
-                        actor.jumpUntil <= now {
+                    // Up only when the feet are near the ring and the hands reach a ball coming off it (floor metres and
+                    // the player's own reach, game/ReboundJumpRules); everyone else waits for the ball to come down.
+                    let toRingM = TeamCourtMetres.distance(sourceDx: actor.x - hoop.footX, sourceDy: actor.y - hoop.footY)
+                    // Not the shooter himself while he is still in his shot or its follow-through (a second jump in the air).
+                    if abs(ballSourceY - hoop.rimY) < 88 && actor.jumpUntil <= now && actor.shot == nil &&
+                        !followingThrough(actor: actor, now: now) &&
+                        ReboundJumpRules.mayJumpAtRim(feetToRingM: toRingM, standingReachM: reboundReachM(actor: actor),
+                                                      jumpLiftM: PlayerBody.jumpLiftWorldM(jumping: actor.profile.ratings.jumping)) {
+                        ALog.i("TRIPLE_REBOUND", "jumpAtRim actor=\(actor.id) who=\(actor.characterId) team=\(actor.team.name) " +
+                            "ringM=\(fmt2(value: toRingM)) reachM=\(fmt2(value: reboundReachM(actor: actor))) " +
+                            "liftM=\(fmt2(value: PlayerBody.jumpLiftWorldM(jumping: actor.profile.ratings.jumping)))")
                         beginDefensiveJump(actor: actor, motion: TripleShotPlayerRenderer.Motion.REBOUND)
                     }
                 } else {
-                    // Do not stand behind the rebounders. Perimeter players open a passing lane
-                    // toward mid-court so a clean board can immediately become transition offense.
-                    let outletSide: Float = actor.x < hoop.footX ? -1 : 1
-                    let outlet = APointF(
-                        hoop.footX + outletSide * 205,
-                        hoop.footY + towardCenter * 245
-                    )
-                    moveAiToward(actor: actor, tx: outlet.x, ty: outlet.y, speedScale: 0.62)
+                    // Do not stand behind the rebounders: the defence spreads for the outlet pass of a fast break, the
+                    // offence gets open for a three or a mid-range shot if a teammate takes the rebound (review 7.4).
+                    let spot = reboundWaitSpot(actor: actor, shootingTeam: shootingTeam)
+                    moveAiToward(actor: actor, tx: spot.x, ty: spot.y, speedScale: 0.62)
                     actor.facing = stableIdleFacingTowardPoint(actor: actor, targetX: hoop.rimX, targetY: hoop.rimY)
                 }
             }
         }
+    }
+
+    /**
+     * Where [actor] waits while the shot or the rebound is decided (game/ReboundJumpRules.waitSpotM), chosen once per
+     * shot so the player does not hop between two spots; source coordinates.
+     */
+    func reboundWaitSpot(actor: Actor, shootingTeam: Team) -> APointF {
+        if let kept = reboundWaitSpots[actor.id] { return sourceFromHoopM(team: shootingTeam, lateralM: kept[0], towardM: kept[1]) }
+        let from = hoopLocalM(team: shootingTeam, x: actor.x, y: actor.y)
+        // Kotlin `buildList`: the teammates' places, then the spots teammates are already going to.
+        var avoid: [[Float]] = []
+        for it in actors.filter({ $0.team == actor.team && $0.id != actor.id }) { avoid.append(hoopLocalM(team: shootingTeam, x: it.x, y: it.y)) }
+        for it in actors.filter({ $0.team == actor.team && $0.id != actor.id }).compactMap({ reboundWaitSpots[$0.id] }) { avoid.append(it) }
+        let spot = ReboundJumpRules.waitSpotM(shootingTeam: actor.team == shootingTeam, fromLateralM: from[0], fromTowardM: from[1],
+                                              threePoint: actor.profile.ratings.threePoint, midRange: actor.profile.ratings.midRange,
+                                              courtId: currentCourtStyleId, avoid: avoid)
+        reboundWaitSpots[actor.id] = spot
+        ALog.i("TRIPLE_REBOUND", "wait actor=\(actor.id) who=\(actor.characterId) team=\(actor.team.name) " +
+            "shooting=\(actor.team == shootingTeam) ringM=\(fmt2(value: khypot(from[0], from[1]))) " +
+            "spot=(\(fmt2(value: spot[0])),\(fmt2(value: spot[1])))")
+        return sourceFromHoopM(team: shootingTeam, lateralM: spot[0], towardM: spot[1])
     }
 
     /** Rebound chase balances distance with jump/size/strength instead of sending a whole team. */
@@ -1409,6 +1453,10 @@ extension TripleShotTeamCourtView {
                                               maxJumpM: PlayerBody.jumpLiftWorldM(jumping: chaser.profile.ratings.jumping),
                                               riseS: jumpAirMs(actor: chaser, contested: true).toFloat() / 2000,
                                               reachM: reach) {
+                    let ball = path.position(timeS: t)
+                    ALog.i("TRIPLE_REBOUND", "jumpForBall actor=\(chaser.id) who=\(chaser.characterId) team=\(chaser.team.name) " +
+                        "t=\(fmt2(value: t))s ballM=\(fmt2(value: khypot(ball.x - feet.x, ball.z - feet.z))) ballY=\(fmt2(value: ball.y)) " +
+                        "reachM=\(fmt2(value: reach)) liftM=\(fmt2(value: PlayerBody.jumpLiftWorldM(jumping: chaser.profile.ratings.jumping)))")
                     beginDefensiveJump(actor: chaser, motion: TripleShotPlayerRenderer.Motion.REBOUND)
                 }
                 moveAiToward(
@@ -1420,13 +1468,9 @@ extension TripleShotTeamCourtView {
             }
 
             for outlet in ranked.dropFirst(chaseCount) {
-                let hoop = shootingTeam.map { attackingHoop(team: $0) } ?? defendingHoop(team: team)
-                let towardCenter = towardCenterSign(hoop: hoop)
-                let side: Float = outlet.x < hoop.footX ? -1 : 1
-                let target = APointF(
-                    hoop.footX + side * 220,
-                    hoop.footY + towardCenter * 260
-                )
+                // The same waiting spots as while the shot was up (game/ReboundJumpRules): outlet / fast break for the
+                // defence, open for a three or a mid-range shot for the offence.
+                let target = reboundWaitSpot(actor: outlet, shootingTeam: shootingTeam ?? (team == Team.HUMAN ? Team.OPPONENT : Team.HUMAN))
                 moveAiToward(actor: outlet, tx: target.x, ty: target.y, speedScale: 0.58)
             }
         }
@@ -1447,8 +1491,11 @@ extension TripleShotTeamCourtView {
             : ((now - movementAt).toFloat() / 1000).coerceIn(0, 0.08)
         movementAt = now
         for actor in actors {
-            if actor.controlled { continue }
+            // During an inbound the person's player walks to his spot by himself (the touch controls wait for the catch).
+            if actor.controlled && inbound == nil { continue }
             if actor.shot != nil { continue }
+            // A shooter's follow-through: no running off before he has finished facing the basket (ShotFollowThrough).
+            if followingThrough(actor: actor, now: now) { actor.vx = 0; actor.vy = 0; continue }
             let actionPose: Bool
             switch actor.motion {
             case .DUNK, .RELEASE, .SHOT_LOW, .SHOT_MID, .SHOT_SET, .BLOCK, .REBOUND: actionPose = true
@@ -1548,10 +1595,389 @@ extension TripleShotTeamCourtView {
 
     func turnover(team: Team, english: String, hebrew: String) {
         BasketballSoundscape.effect(context: context, kind: BasketballSoundscape.Effect.WHISTLE)
+        // The ball stays in the picture: it drops from the hands (or rolls on) until the other team fetches it and
+        // throws it in (review 7.2: it used to vanish here and appear in the other team's hands).
+        dropDeadBall(reason: "whistle")
         clearForQuestion()
+        questionCoveredCourt = false   // no question yet: the fragment's own clearForQuestion says when one is shown
         let message = ["he", "iw"].contains(resources.configuration.locales[0].language) ? hebrew : english
         listener?.onStatus(message: message, team: team)
         listener?.onDeadBall(defaultNextTeam: team == .HUMAN ? .OPPONENT : .HUMAN)
+    }
+
+    /*
+     * Dead ball and inbound (owner's review 2026-12-09, items 7.2 and 7.3; the rules are game/InboundRules).
+     * After a basket the ball falls through the net and bounces to rest under the basket; after a whistle it drops from
+     * the hands; out of bounds it rolls on. It is drawn all the time. The team that gets the ball then fetches it,
+     * steps out of bounds and throws it in; the catch starts the possession and the shot clock.
+     * (Kotlin 26e145b L5980-6276; the stored `deadBall`, `inbound`, `returningInbounderId`, `questionCoveredCourt` and
+     * `returningInbounderUntil` are in part 1.)
+     */
+
+    /** The ball while nobody may play it, moving along [path] from [startedAt] (game time). */
+    final class DeadBall {
+        let path: ReboundPhysics.Path
+        let startedAt: Int64
+
+        init(path: ReboundPhysics.Path, startedAt: Int64) {
+            self.path = path
+            self.startedAt = startedAt
+        }
+    }
+
+    final class Inbound {
+        let team: Team
+        let inbounderId: String
+        let receiverId: String
+        let spot: InboundRules.Spot
+        let afterBasket: Bool
+        var phase: InboundRules.Phase
+        var phaseAt: Int64
+
+        init(team: Team, inbounderId: String, receiverId: String, spot: InboundRules.Spot, afterBasket: Bool,
+             phase: InboundRules.Phase, phaseAt: Int64) {
+            self.team = team
+            self.inbounderId = inbounderId
+            self.receiverId = receiverId
+            self.spot = spot
+            self.afterBasket = afterBasket
+            self.phase = phase
+            self.phaseAt = phaseAt
+        }
+    }
+
+    func deadBallElapsedS(d: DeadBall, now: Int64) -> Float { return ((now - d.startedAt).toFloat() / 1000).coerceAtLeast(0) }
+
+    /** Where the dead ball is now (world metres), kept near the court (InboundRules.keepNearCourt). */
+    func deadBallWorld(now: Int64) -> ReboundPhysics.Vec3? {
+        guard let d = deadBall else { return nil }
+        let p = d.path.position(timeS: deadBallElapsedS(d: d, now: now))
+        let kept = InboundRules.keepNearCourt(x: p.x, z: p.z)
+        return ReboundPhysics.Vec3(x: kept.x, y: p.y, z: kept.z)
+    }
+
+    /// Kotlin default argument `now: Long = gameTime()`.
+    func deadBallWorld() -> ReboundPhysics.Vec3? { return deadBallWorld(now: gameTime()) }
+
+    /** The camera's ball focus eases to the dead ball's point on the floor (updateCamera follows it). */
+    func followDeadBall(now: Int64) {
+        guard let d = deadBall else { return }
+        let p: ReboundPhysics.Vec3
+        if now < d.startedAt {
+            p = ReboundPhysics.Vec3(x: premiumScoredPosition.x, y: 0, z: premiumScoredPosition.z)
+        } else {
+            guard let w = deadBallWorld(now: now) else { return }
+            p = w
+        }
+        ballCameraFocusX += (TripleShotWorldCoordinates.teamSourceX(x: p.x) - ballCameraFocusX) * 0.25
+        ballCameraFocusY += (TripleShotWorldCoordinates.teamSourceY(z: p.z) - ballCameraFocusY) * 0.18
+    }
+
+    /** Where the dead ball comes to rest (world metres, floor). */
+    func deadBallRest() -> InboundRules.Point? {
+        guard let rest = deadBall?.path.restPosition else { return nil }
+        return InboundRules.keepNearCourt(x: rest.x, z: rest.z)
+    }
+
+    /// The TRIPLE_INBOUND logs' `rest=` text: Kotlin `deadBallRest()?.let { "(x,z)" }` ("null" when there is none).
+    func deadBallRestText() -> String {
+        guard let it = deadBallRest() else { return "null" }
+        return "(\(fmt2(value: it.x)),\(fmt2(value: it.z)))"
+    }
+
+    func deadBallSpinDegrees(now: Int64) -> Float {
+        guard let d = deadBall else { return 0 }
+        let sign: Float = d.path.restPosition.x < d.path.position(timeS: 0).x ? -1 : 1
+        return d.path.rolled(timeS: deadBallElapsedS(d: d, now: now)) / ReboundPhysics.BALL_RADIUS * 180 / Float(Double.pi) * sign
+    }
+
+    /// Kotlin default argument `now: Long = gameTime()`.
+    func deadBallSpinDegrees() -> Float { return deadBallSpinDegrees(now: gameTime()) }
+
+    /** The ball dies where it is drawn now: from a player's hands it drops at his feet; a loose ball rolls on. */
+    func dropDeadBall(reason: String) {
+        let now = gameTime()
+        let path = loosePath
+        let handler = currentBallHandler()
+        if looseBall, let path = path {
+            deadBall = DeadBall(path: path, startedAt: looseStartedAt)
+        } else if let handler = handler {
+            let hands = gpuWorld.actorSocket(actor: worldActor(actor: handler), inFront: handler.facing != TripleShotPlayerRenderer.Facing.BACK)
+            deadBall = DeadBall(path: ReboundPhysics.simulate(start: ReboundPhysics.Vec3(x: hands.x, y: kmax(hands.y, ReboundPhysics.BALL_RADIUS), z: hands.z),
+                                                              velocity: ReboundPhysics.Vec3(x: 0, y: 0, z: 0), basket: nil),
+                                startedAt: now)
+        } else if ballVisible && ballInFlight {
+            deadBall = DeadBall(path: ReboundPhysics.simulate(start: ReboundPhysics.Vec3(x: premiumFlightBall.x,
+                                                                                         y: kmax(premiumFlightBall.y, ReboundPhysics.BALL_RADIUS),
+                                                                                         z: premiumFlightBall.z),
+                                                              velocity: ReboundPhysics.Vec3(x: 0, y: 0, z: 0), basket: nil),
+                                startedAt: now)
+        }
+        // (Kotlin `else -> deadBall`: an earlier dead ball stays as it is.)
+        possessionStartedAt = 0
+        let from = handler?.id ?? (looseBall ? "loose" : "air")
+        let at = deadBallWorld(now: now).map { fmtWorld(p: $0) } ?? "null"
+        ALog.i("TRIPLE_INBOUND", "deadBall reason=\(reason) from=\(from) at=\(at) rest=\(deadBallRestText())")
+    }
+
+    /**
+     * A basket: the ball falls through the net (drawn by onDraw, game/NetReaction) and from the floor bounces on, a
+     * little toward the court, to rest under the basket.
+     */
+    func startScoredDeadBall(scoredAt: CourtPoint, entryMps: Float) {
+        let fallM = scoredAt.y - ReboundPhysics.BALL_RADIUS
+        let dropS = NetReaction.ballDropS(fallM: fallM, entrySpeedMps: entryMps)
+        let downMps = (NetReaction.ballDropM(ageS: dropS, entrySpeedMps: entryMps) -
+            NetReaction.ballDropM(ageS: dropS - 0.02, entrySpeedMps: entryMps)) / 0.02
+        let towardCourt: Float = scoredAt.z > 0 ? -1 : 1
+        let sideways = (reboundRandom.nextFloat() - 0.5) * 0.8
+        let path = ReboundPhysics.simulate(start: ReboundPhysics.Vec3(x: scoredAt.x, y: ReboundPhysics.BALL_RADIUS, z: scoredAt.z),
+                                           velocity: ReboundPhysics.Vec3(x: sideways, y: -downMps, z: towardCourt * 0.55), basket: nil)
+        deadBall = DeadBall(path: path, startedAt: gameTime() + (dropS * 1000).toLong())
+        ALog.i("TRIPLE_INBOUND", "deadBall reason=basket floorAfterMs=\((dropS * 1000).toLong()) " +
+            "downMps=\(fmt2(value: downMps)) rest=\(deadBallRestText())")
+    }
+
+    /** A player's feet in world metres. */
+    func feetWorld(actor: Actor) -> CourtPoint { return TripleShotWorldCoordinates.team(sourceX: actor.x, sourceY: actor.y) }
+
+    /**
+     * [team] gets the ball after a dead ball: a player fetches it, steps out of bounds (behind the end line of his own
+     * basket after a basket, [afterBasket]; else the nearest point outside the lines) and throws it in to a teammate.
+     * The person's team: a computer teammate throws it in and the person's own player catches it.
+     */
+    func startInbound(team: Team, afterBasket: Bool) {
+        let now = gameTime()
+        possession = nil
+        possessionStartedAt = 0
+        lastLiveTick = 0
+        ballVisible = false
+        reboundWaitSpots.removeAll()
+        let mates = actors.filter { $0.team == team }
+        if mates.isEmpty { return }
+        // The person's team: a computer teammate throws in to the person's player. The computer's team: its point
+        // guard catches, unless he is the nearest to the ball himself (InboundRules.choosePair).
+        let preferred: Actor = team == Team.HUMAN ? (mates.first(where: { $0.id == "H0" }) ?? mates[0])
+            : (mates.first(where: { $0.role == TeamRole.POINT_GUARD }) ?? mates[0])
+        let rest = deadBallRest()
+        let ballPoint: InboundRules.Point
+        if let rest = rest {
+            ballPoint = rest
+        } else {
+            let it = TripleShotWorldCoordinates.team(sourceX: defendingHoop(team: team).footX, sourceY: defendingHoop(team: team).footY)
+            ballPoint = InboundRules.Point(x: it.x, z: it.z)
+        }
+        let distances: [Float] = mates.map { mate -> Float in
+            let f = feetWorld(actor: mate)
+            return InboundRules.distanceM(ax: f.x, az: f.z, bx: ballPoint.x, bz: ballPoint.z)
+        }
+        // Kotlin `mates.indexOf(preferred)`: the data-class Actor is told by identity here (ids are unique).
+        let pair = InboundRules.choosePair(distancesToBallM: distances, preferredReceiver: mates.firstIndex(where: { $0 === preferred }) ?? -1,
+                                           receiverFixed: team == Team.HUMAN)
+        let inbounder = mates[pair[0]]
+        let receiver = mates[pair[1]]
+        let courtWasCovered = questionCoveredCourt
+        questionCoveredCourt = false
+        let ownRing = TripleShotWorldCoordinates.team(sourceX: defendingHoop(team: team).footX, sourceY: defendingHoop(team: team).footY)
+        let spot: InboundRules.Spot
+        if afterBasket || rest == nil {
+            let side = abs(ballPoint.x) > 0.3 ? ballPoint.x : feetWorld(actor: inbounder).x
+            spot = InboundRules.afterBasket(ringZ: ownRing.z, side: side)
+        } else {
+            spot = InboundRules.afterWhistle(ballX: ballPoint.x, ballZ: ballPoint.z)
+        }
+        let feet = feetWorld(actor: inbounder)
+        let walk = rest != nil && inbounder.id != receiver.id &&
+            InboundRules.walks(inbounderToBallM: InboundRules.distanceM(ax: feet.x, az: feet.z, bx: ballPoint.x, bz: ballPoint.z),
+                               ballToSpotM: InboundRules.distanceM(ax: ballPoint.x, az: ballPoint.z, bx: spot.inbounder.x, bz: spot.inbounder.z),
+                               courtWasCovered: courtWasCovered)
+        let ib = Inbound(team: team, inbounderId: inbounder.id, receiverId: receiver.id, spot: spot, afterBasket: afterBasket,
+                         phase: walk ? InboundRules.Phase.FETCH : InboundRules.Phase.READY, phaseAt: now)
+        inbound = ib
+        returningInbounderId = nil
+        for it in actors {
+            it.hasBall = false
+            it.travelScale = 0
+            it.vx = 0
+            it.vy = 0
+            it.motion = TripleShotPlayerRenderer.Motion.IDLE
+        }
+        if !walk {
+            // The court was covered by the question: he is at the spot with the ball, his teammate at the catch spot.
+            deadBall = nil
+            inbounder.x = TripleShotWorldCoordinates.teamSourceX(x: spot.inbounder.x)
+            inbounder.y = TripleShotWorldCoordinates.teamSourceY(z: spot.inbounder.z)
+            receiver.x = TripleShotWorldCoordinates.teamSourceX(x: spot.receiver.x)
+            receiver.y = TripleShotWorldCoordinates.teamSourceY(z: spot.receiver.z)
+            inbounder.hasBall = true
+            dribbleHold.ballCaught()
+            inbounder.motion = Self.PICKED_UP_HOLD_MOTION
+            ballVisible = true
+        }
+        if team == Team.HUMAN { setControlled(id: receiver.id) }
+        lastClockSeconds = Int(Self.SHOT_CLOCK_MS / 1000)
+        listener?.onShotClock(seconds: lastClockSeconds)
+        ALog.i("TRIPLE_INBOUND", "start team=\(team.name) afterBasket=\(afterBasket) mode=\(walk ? "walk" : "placed") afterQuestion=\(courtWasCovered) " +
+            "inbounder=\(inbounder.id)/\(inbounder.characterId) receiver=\(receiver.id)/\(receiver.characterId) " +
+            "ball=(\(fmt2(value: ballPoint.x)),\(fmt2(value: ballPoint.z))) inbounderFeet=(\(fmt2(value: feet.x)),\(fmt2(value: feet.z))) " +
+            "throwFrom=(\(fmt2(value: spot.inbounder.x)),\(fmt2(value: spot.inbounder.z))) catchAt=(\(fmt2(value: spot.receiver.x)),\(fmt2(value: spot.receiver.z))) " +
+            "outside=\(InboundRules.outside(x: spot.inbounder.x, z: spot.inbounder.z))")
+        updateCamera(force: !cameraInitialized)
+        if inbounder.hasBall { updateHeldBall() }
+        invalidate()
+    }
+
+    /** One frame of the inbound: everybody moves (the person's player too), then the next phase (InboundRules.next). */
+    func updateInbound(now: Int64) {
+        guard let ib = inbound else { return }
+        let inbounderOrNil = actors.first(where: { $0.id == ib.inbounderId })
+        let receiverOrNil = actors.first(where: { $0.id == ib.receiverId })
+        guard let inbounder = inbounderOrNil, let receiver = receiverOrNil else { inbound = nil; return }
+        let ball = deadBallWorld(now: now)
+        let spotX = TripleShotWorldCoordinates.teamSourceX(x: ib.spot.inbounder.x)
+        let spotY = TripleShotWorldCoordinates.teamSourceY(z: ib.spot.inbounder.z)
+        switch ib.phase {
+        // Outside the lines on purpose: the target is set directly (moveAiToward keeps targets on the court).
+        case .FETCH:
+            if let ball = ball {
+                inbounder.targetX = TripleShotWorldCoordinates.teamSourceX(x: ball.x)
+                inbounder.targetY = TripleShotWorldCoordinates.teamSourceY(z: ball.z)
+                inbounder.travelScale = Self.INBOUND_WALK_SCALE
+            }
+        case .STEP_OUT:
+            inbounder.targetX = spotX
+            inbounder.targetY = spotY
+            inbounder.travelScale = Self.INBOUND_WALK_SCALE
+        default:
+            inbounder.travelScale = 0
+            inbounder.vx = 0
+            inbounder.vy = 0
+        }
+        let receiverFeet = feetWorld(actor: receiver)
+        let receiverToSpot = InboundRules.distanceM(ax: receiverFeet.x, az: receiverFeet.z, bx: ib.spot.receiver.x, bz: ib.spot.receiver.z)
+        if ib.phase == InboundRules.Phase.PASS || receiverToSpot <= InboundRules.AT_SPOT_M {
+            receiver.travelScale = 0
+        } else {
+            moveAiToward(actor: receiver, tx: TripleShotWorldCoordinates.teamSourceX(x: ib.spot.receiver.x),
+                         ty: TripleShotWorldCoordinates.teamSourceY(z: ib.spot.receiver.z), speedScale: Self.INBOUND_RECEIVER_SCALE)
+        }
+        // Everybody else: the inbounding team runs up the court, the other team gets back to its basket.
+        // Not further than INBOUND_OTHERS_REACH_M up the court from the throw-in, so the inbound stays in the picture.
+        for other in actors.filter({ $0.id != inbounder.id && $0.id != receiver.id }) {
+            let home = roleHomeSpot(team: other.team, role: other.role, attacking: other.team == ib.team)
+            let homeZ = TripleShotWorldCoordinates.team(sourceX: home.x, sourceY: home.y).z
+            let nearZ = homeZ.coerceIn(ib.spot.inbounder.z - Self.INBOUND_OTHERS_REACH_M, ib.spot.inbounder.z + Self.INBOUND_OTHERS_REACH_M)
+            let targetY = TripleShotWorldCoordinates.teamSourceY(z: nearZ)
+            if TeamCourtMetres.distance(sourceDx: other.x - home.x, sourceDy: other.y - targetY) <= 0.4 {
+                other.travelScale = 0
+            } else {
+                moveAiToward(actor: other, tx: home.x, ty: targetY, speedScale: Self.INBOUND_OTHERS_SCALE)
+            }
+        }
+        advancePlannedMovement(now: now)
+
+        let feet = feetWorld(actor: inbounder)
+        let toBall: Float = ball.map { InboundRules.distanceM(ax: feet.x, az: feet.z, bx: $0.x, bz: $0.z) } ?? 0
+        let toSpot = InboundRules.distanceM(ax: feet.x, az: feet.z, bx: ib.spot.inbounder.x, bz: ib.spot.inbounder.z)
+        let receiverNow = feetWorld(actor: receiver)
+        // A basket's ball still dropping through the net cannot be taken yet.
+        let stillInNet = deadBall.map { now < $0.startedAt } == true
+        let ballHeight: Float = stillInNet ? InboundRules.PICK_UP_HEIGHT_M + 1 : (ball?.y ?? 0)
+        let receiverToSpotNow = InboundRules.distanceM(ax: receiverNow.x, az: receiverNow.z, bx: ib.spot.receiver.x, bz: ib.spot.receiver.z)
+        let next = InboundRules.next(phase: ib.phase, msInPhase: now - ib.phaseAt, inbounderToBallM: toBall, ballHeightM: ballHeight,
+                                     inbounderToSpotM: toSpot, receiverToSpotM: receiverToSpotNow)
+        if next != ib.phase {
+            ALog.i("TRIPLE_INBOUND", "phase \(ib.phase.name)->\(next.name) afterMs=\(now - ib.phaseAt) inbounder=\(inbounder.id) " +
+                "feet=(\(fmt2(value: feet.x)),\(fmt2(value: feet.z))) outside=\(InboundRules.outside(x: feet.x, z: feet.z)) toBallM=\(fmt2(value: toBall)) " +
+                "ballY=\(fmt2(value: ball?.y ?? 0)) toSpotM=\(fmt2(value: toSpot)) receiverToSpotM=\(fmt2(value: receiverToSpotNow))")
+            ib.phase = next
+            ib.phaseAt = now
+            switch next {
+            case .STEP_OUT:
+                // He picks the ball up and dribbles it out to the spot.
+                deadBall = nil
+                inbounder.hasBall = true
+                dribbleHold.ballCaught()
+                inbounder.possessionReceivedAt = now
+                inbounder.motion = TripleShotPlayerRenderer.Motion.DRIBBLE
+                ballVisible = true
+            case .READY:
+                inbounder.travelScale = 0
+                inbounder.vx = 0
+                inbounder.vy = 0
+                inbounder.motion = Self.PICKED_UP_HOLD_MOTION
+            case .PASS:
+                throwInbound(from: inbounder, to: receiver)
+            default:
+                break
+            }
+        }
+        // The camera stays with the ball: on the floor until it is picked up (followDeadBall), then with the inbounder.
+        updateCamera()
+        if inbounder.hasBall { updateHeldBall() }
+    }
+
+    /**
+     * Where a player taking part in the inbound looks (degrees, SpriteFacing): the inbounder at the spot at his
+     * receiver, the receiver at his spot at the inbounder; NaN = by the run; null = not in the inbound.
+     */
+    func inboundAimDeg(actor: Actor) -> Float? {
+        guard let ib = inbound else { return nil }
+        if actor.id == ib.inbounderId {
+            if ib.phase == InboundRules.Phase.READY || ib.phase == InboundRules.Phase.PASS {
+                return actors.first(where: { $0.id == ib.receiverId }).map { aimTowardDeg(actor: actor, targetX: $0.x, targetY: $0.y) }
+            }
+            return Float.nan
+        }
+        if actor.id == ib.receiverId {
+            if actor.travelScale <= 0 {
+                return actors.first(where: { $0.id == ib.inbounderId }).map { aimTowardDeg(actor: actor, targetX: $0.x, targetY: $0.y) }
+            }
+            return Float.nan
+        }
+        return nil
+    }
+
+    /** The inbound pass: never stolen (the defence is on its way back), always caught. */
+    func throwInbound(from: Actor, to: Actor) {
+        let now = gameTime()
+        let gatherWorld = gpuWorld.actorSocket(actor: worldActor(actor: from), inFront: from.facing != TripleShotPlayerRenderer.Facing.BACK)
+        let start = heldBallSourceFor(actor: from)
+        let end = heldBallSourceFor(actor: to)
+        from.hasBall = false
+        from.motion = TripleShotPlayerRenderer.Motion.SHOT_MID
+        from.actionLockUntil = now + 600
+        ballVisible = true
+        ballInFlight = true
+        ballFlightKind = BallFlightKind.PASS
+        passReceiverId = to.id
+        setBallSource(sourceX: start.x, sourceY: start.y)
+        let dx = end.x - start.x
+        let dy = end.y - start.y
+        let duration = (245 + ksqrt(dx * dx + dy * dy) * 0.21).toLong().coerceIn(245, 430)
+        ALog.i("TRIPLE_INBOUND", "pass from=\(from.id) to=\(to.id) " +
+            "distM=\(fmt2(value: TeamCourtMetres.distance(sourceDx: to.x - from.x, sourceDy: to.y - from.y))) ms=\(duration)")
+        animateBallArcSource(start: start, end: end, durationMs: duration, apexSource: 38, cameraArcFollow01: 0.04,
+                             worldStartOverride: gatherWorld, onEnd: { [self] in
+            ballInFlight = false
+            ballFlightKind = BallFlightKind.NONE
+            passReceiverId = nil
+            finishInbound(receiver: to)
+        })
+    }
+
+    /** The catch: the possession and the shot clock start now (giveBall). */
+    func finishInbound(receiver: Actor) {
+        guard let ib = inbound else { return }
+        inbound = nil
+        returningInbounderId = ib.inbounderId
+        returningInbounderUntil = gameTime() + Self.INBOUNDER_RETURN_MS
+        possessionStartedAt = 0
+        lastLiveTick = 0
+        giveBall(actor: receiver)
+        let feet = feetWorld(actor: receiver)
+        ALog.i("TRIPLE_INBOUND", "caught team=\(ib.team.name) receiver=\(receiver.id) at=(\(fmt2(value: feet.x)),\(fmt2(value: feet.z))) " +
+            "possession=\(possession?.name ?? "null") shotClockFrom=\(possessionStartedAt)")
     }
 
     func collisionHalfWidthDp(actor: Actor) -> Float {
@@ -1701,6 +2127,10 @@ extension TripleShotTeamCourtView {
         if outAt == nil && ball.y <= ReboundPhysics.BALL_RADIUS + 0.02 && outside(ball) { outAt = ball }
         if let outAt = outAt {
             ALog.i("TRIPLE_REBOUND", "out t=\(fmt2(value: t))s floor=\(fmtWorld(p: outAt))")
+            // It rolls on out of bounds and stays in the picture until it is fetched for the inbound (review 7.2).
+            deadBall = DeadBall(path: path, startedAt: looseStartedAt)
+            possessionStartedAt = 0
+            ALog.i("TRIPLE_INBOUND", "deadBall reason=out rest=\(deadBallRestText())")
             looseBall = false
             loosePath = nil
             ballVisible = false
@@ -1779,6 +2209,7 @@ extension TripleShotTeamCourtView {
         }
         // The give and go ends when the ball is back with the person, at a rebound or when the other team has it.
         if actor.team != .HUMAN || actor.controlled || fromRebound { giveAndGoSince = 0 }
+        reboundWaitSpots.removeAll()
         for it in actors { it.hasBall = false }
         actor.hasBall = true
         // A screener who catches the ball screens nobody (his old target stayed and he ran a screen after his pass).
@@ -2149,13 +2580,20 @@ extension TripleShotTeamCourtView {
         let scoredAge: Float = (now - premiumScoredAt).toFloat() / 1e9
         // A basket's ball drops through the net (slowed by it) and on to the floor (game/NetReaction).
         let dropFallM: Float = premiumScoredPosition.y - ReboundPhysics.BALL_RADIUS
-        if !ballVisible && scoredAge < NetReaction.ballDropS(fallM: dropFallM, entrySpeedMps: premiumScoredEntryMps) {
+        let scoredDropDrawn = !ballVisible && scoredAge < NetReaction.ballDropS(fallM: dropFallM, entrySpeedMps: premiumScoredEntryMps)
+        if scoredDropDrawn {
             let dropM = NetReaction.ballDropM(ageS: scoredAge, entrySpeedMps: premiumScoredEntryMps)
             worldBalls.append(TripleShotWorldBall(
                 position: premiumScoredPosition.copy(y: premiumScoredPosition.y - dropM),
                 resource: currentBallSkinResId,
                 rotation: scoredAge * 240))
         }
+        // The dead ball after a basket or a whistle stays in the picture until a player picks it up (review 7.2).
+        if !ballVisible && !scoredDropDrawn, let it = deadBallWorld() {
+            worldBalls.append(TripleShotWorldBall(position: CourtPoint(x: it.x, y: it.y, z: it.z), resource: currentBallSkinResId,
+                                                  rotation: deadBallSpinDegrees()))
+        }
+        logBallDrawn(ball: worldBalls.first)
         // The net sound of a basket, once, as the net starts to swing.
         if premiumScoredAt != swishPlayedFor && scoredAge < 0.5 { swishPlayedFor = premiumScoredAt; playBallSwish() }
         present(scene: TripleShotWorldSnapshot(
@@ -2168,7 +2606,44 @@ extension TripleShotTeamCourtView {
             atmosphere: courtAtmosphere,
             markers: alleyMarkers(worldActors: worldActors),
             nets: netClocks.map { $0.pose(nowNanos: now) },
-            activeHoopIndex: possession == .HUMAN ? 0 : 1))
+            activeHoopIndex: framedHoopIndex()))
+    }
+
+    /**
+     * The basket the 3D camera keeps in the frame: the one being attacked; during an inbound (and while a dead ball
+     * waits for it) the one at the end where the ball is, so a throw-in under the far basket is not framed together
+     * with the other end of the court.
+     */
+    func framedHoopIndex() -> Int {
+        if let it = inbound { return it.spot.inbounder.z < 0 ? 0 : 1 }
+        if possession == nil, let it = deadBallWorld() { return it.z < 0 ? 0 : 1 }
+        return possession == Team.HUMAN ? 0 : 1
+    }
+
+    // `lastBallDrawnKey` (Kotlin declares it here) is a stored property in part 1.
+
+    /** Evidence for review 7.2: every change of where the ball is drawn (a hand, the air, the floor, or nowhere). */
+    func logBallDrawn(ball: TripleShotWorldBall?) {
+        let key: String
+        if ball == nil {
+            key = "none"
+        } else if let owner = ball?.owner {
+            key = "hand:\(owner)"
+        } else if ballInFlight {
+            key = "flight"
+        } else if looseBall {
+            key = "loose"
+        } else if !ballVisible && deadBall != nil {
+            key = "deadBall"
+        } else if !ballVisible {
+            key = "netDrop"
+        } else {
+            key = "free"
+        }
+        if key == lastBallDrawnKey { return }
+        lastBallDrawnKey = key
+        let at = ball.map { "(\(fmt2(value: $0.position.x)),\(fmt2(value: $0.position.y)),\(fmt2(value: $0.position.z)))" } ?? "null"
+        ALog.i("TRIPLE_BALL", "drawn=\(key) at=\(at) possession=\(possession?.name ?? "null") inbound=\(inbound?.phase.name ?? "null")")
     }
 
     // `premiumScoredAt`, `premiumScoredPosition`, `premiumScoredEntryMps`, `swishPlayedFor` and `netClocks` (Kotlin
@@ -2293,8 +2768,11 @@ extension TripleShotTeamCourtView {
 
         let handler = currentBallHandler()
         let followLiveBall = ballVisible && (ballInFlight || looseBall)
-        let sourceX: Float = followLiveBall ? ballCameraFocusX : handler?.x ?? Self.FULL_COURT_CENTER_X
-        let sourceY: Float = followLiveBall ? ballCameraFocusY : handler?.y ?? Self.FULL_COURT_CENTER_Y
+        // A dead ball on the floor (after a basket or a whistle, until it is picked up) keeps the camera with it.
+        // (Kotlin's local `followDeadBall`; renamed so it does not shadow the method followDeadBall(now:).)
+        let followsDeadBall = handler == nil && !ballInFlight && deadBall != nil
+        let sourceX: Float = followLiveBall || followsDeadBall ? ballCameraFocusX : handler?.x ?? Self.FULL_COURT_CENTER_X
+        let sourceY: Float = followLiveBall || followsDeadBall ? ballCameraFocusY : handler?.y ?? Self.FULL_COURT_CENTER_Y
         let portrait = resources.configuration.orientation != AConfiguration.ORIENTATION_LANDSCAPE
 
         // Follow lateral movement, but keep enough central court around the play that a pass does
@@ -2486,6 +2964,19 @@ extension TripleShotTeamCourtView {
     func playableMaxX() -> Float { return Self.SOURCE_PLAY_MAX_X }
 
     func clampActorToPlayableArea(actor: Actor) {
+        // The inbounder steps out of bounds to throw the ball in, and walks back in afterwards (InboundRules).
+        if actor.id == returningInbounderId && (gameTime() >= returningInbounderUntil ||
+            (playableMinX() <= actor.x && actor.x <= playableMaxX() &&
+                Self.SOURCE_PLAY_MIN_Y <= actor.y && actor.y <= Self.SOURCE_PLAY_MAX_Y)) {
+            returningInbounderId = nil
+        }
+        if actor.id == inbound?.inbounderId || actor.id == returningInbounderId {
+            let outX = TeamCourtMetres.sourceX(metresDx: InboundRules.OUTSIDE_M + 0.3)
+            let outY = TeamCourtMetres.sourceY(metresDz: InboundRules.OUTSIDE_M + 0.3)
+            actor.x = actor.x.coerceIn(playableMinX() - outX, playableMaxX() + outX)
+            actor.y = actor.y.coerceIn(Self.SOURCE_PLAY_MIN_Y - outY, Self.SOURCE_PLAY_MAX_Y + outY)
+            return
+        }
         actor.x = actor.x.coerceIn(playableMinX(), playableMaxX())
         actor.y = actor.y.coerceIn(Self.SOURCE_PLAY_MIN_Y, Self.SOURCE_PLAY_MAX_Y)
     }
@@ -2618,10 +3109,15 @@ extension TripleShotTeamCourtView {
             // Do not rotate a sprite out from underneath a committed action pose. For normal
             // dribble/walk/idle states, however, facing is refreshed every frame so a defender who
             // has already arrived beside the handler still turns toward the live ball.
+            // After a shot the shooter keeps facing the basket he shot at for a moment (game/ShotFollowThrough).
+            let followThrough = followingThrough(actor: actor, now: now)
+            // In the shot and its follow-through: the facing he had toward the basket as the shot began.
+            let shotStart = followThrough || actor.shot != nil ? shotStartFacing[actor.id] : nil
+            if followThrough { actor.facing = shotStart?.first ?? shotFacing(actor: actor) }
             let committed: Bool
             switch actor.motion {
             case .STEAL, .BLOCK, .REBOUND, .DUNK, .SHOT_LOW, .SHOT_MID, .SHOT_SET, .RELEASE: committed = true
-            default: committed = false
+            default: committed = followThrough
             }
             if !committed {
                 actor.facing = basketballFacing(actor: actor, moveDx: actor.vx, moveDy: actor.vy)
@@ -2640,9 +3136,13 @@ extension TripleShotTeamCourtView {
             let handler: Actor? = shooting || committed ? nil : currentBallHandler()
             // A defender looks where game/DefenderFacing turns him: his own man, the basket while a shot is up, the loose ball.
             let defenseAim: (first: Float, second: Float)? = shooting || committed || actor.hasBall ? nil : teamDefenseTarget(actor: actor)
+            let inboundAim = inboundAimDeg(actor: actor)
             let aim: Float
-            if shooting || actor.hasBall {
-                aim = shotAimDeg(actor: actor)
+            if let inboundAim = inboundAim {
+                aim = inboundAim
+            } else if followThrough || shooting || actor.hasBall {
+                aim = ShotFollowThrough.aimDeg(startAimDeg: shotStart?.second ?? Float.nan, liveAimDeg: shotAimDeg(actor: actor),
+                                               inShotOrHold: shotStart != nil && (followThrough || shooting))
             } else if let defenseAim = defenseAim,
                       khypot(defenseAim.first, defenseAim.second) >= DefenderFacing.MIN_DISTANCE_M {
                 aim = SpriteFacing.angleDeg(right: defenseAim.first, toward: defenseAim.second)
@@ -2655,8 +3155,20 @@ extension TripleShotTeamCourtView {
                                 sideFacing: TripleShotPlayerRenderer.Facing.SIDE.ordinal, wantedMirror: actor.mirror,
                                 committedAction: committed, aimAngleDeg: aim,
                                 diagonals: BasketballDiagonalArt.hasDiagonals(characterId: actor.characterId))
+            // Evidence for the follow-through: every view a shooter shows from his shot until shortly after the hold.
+            if let logUntil = facingLogUntil[actor.id] {
+                if now < logUntil && followThroughLoggedView[actor.id] != actor.visual.view8 {
+                    followThroughLoggedView[actor.id] = actor.visual.view8
+                    let until = followThroughUntil[actor.id] ?? 0
+                    ALog.i("TRIPLE_FACING", "shooter actor=\(actor.id) " +
+                        (logUntil == Int64.max ? "inShot" : "msAfterHoldEnd=\(now - until)") +
+                        " holding=\(followThrough) view=\(actor.visual.view8.name) motion=\(actor.motion.name)")
+                }
+            }
         }
     }
+
+    // `followThroughLoggedView` and `facingLogUntil` (Kotlin declares them here) are stored properties in part 1.
 
     /**
      * The view of a defender (the team without the ball): his matchup, or the ball handler when he has none; the
@@ -2844,6 +3356,14 @@ extension TripleShotTeamCourtView {
     /** Sprite/jump conversion used by the 3D world: one dp of the old 2D renderer is 0.012 m. */
     static let WORLD_METRES_PER_DP: Float = 0.012
     static let SHOT_CLOCK_MS: Int64 = 24_000
+    /** Inbound walking speeds (shares of full speed): the inbounder, the receiver, everybody else. */
+    static let INBOUND_WALK_SCALE: Float = 0.72
+    static let INBOUND_RECEIVER_SCALE: Float = 0.86
+    static let INBOUND_OTHERS_SCALE: Float = 0.74
+    /** During an inbound the other players go no further than this up the court from the throw-in (floor metres). */
+    static let INBOUND_OTHERS_REACH_M: Float = 9
+    /** After the catch the inbounder may still stand outside the lines this long while he steps back in. */
+    static let INBOUNDER_RETURN_MS: Int64 = 1500
     /**
      * At the top of a dunk the ball in the hand is this far in front of / above the middle of the rim: the whole ball
      * above the rim, so it comes down through the ring instead of up into it (game/DunkPath, owner 2026-12-02).

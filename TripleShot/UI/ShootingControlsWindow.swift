@@ -1,7 +1,11 @@
 import Foundation
 
-/// Port of `ui/ShootingControlsWindow.kt` (Android b0a04a9, new in 6aeefb4; f7aaf84 adds the step-by-step button),
+/// Port of `ui/ShootingControlsWindow.kt` (Android 26e145b, new in 6aeefb4; f7aaf84 adds the step-by-step button),
 /// statement by statement (Kotlin lines 1-321).
+///
+/// Android aada212 (review of 2026-12-09): `dp`, `Frame`, `frame`, `body`, `button` and `addButtons` are internal, so
+/// the leaderboard's numbers window (ui/LeaderboardInfoWindow) is built in the same window style. `INK` is internal
+/// too here (still private in Kotlin), because `body`'s default text colour names it.
 ///
 /// Kotlin `internal object ShootingControlsWindow` -> an enum with static members. `Context` is AContext (its
 /// `getSharedPreferences` / `getString`), `Dialog(context)` is ADialog, `RadioGroup` / `RadioButton` are AndroidKit's
@@ -89,18 +93,18 @@ enum ShootingControlsWindow {
 
     private static let openWindow = oneOpenDialog()
 
-    private static let INK = argbInt(0xFF13242D)
+    static let INK = argbInt(0xFF13242D)
     private static let SOFT_INK = argbInt(0xFF46555F)
     private static let STRONG_GREEN = argbInt(0xFF087E69)
     private static let PALE_BLUE = argbInt(0xFFB8D9FF)
 
     /// Kotlin `(v * density).toInt()`: Int * Float is a Float product, truncated.
-    private static func dp(_ context: AContext, _ v: Int) -> Int {
+    static func dp(_ context: AContext, _ v: Int) -> Int {
         return (v.toFloat() * context.resources.displayMetrics.density).toInt()
     }
 
     /** A rounded window like the game's other windows (TripleShotBotMatchSetupDialog), content scrolling inside. */
-    private final class Frame {
+    final class Frame {
         let dialog: ADialog
         let content: ALinearLayout
         let buttons: ALinearLayout
@@ -131,7 +135,7 @@ enum ShootingControlsWindow {
         }
     }
 
-    private static func frame(context: AContext, title: String) -> Frame {
+    static func frame(context: AContext, title: String) -> Frame {
         let dialog = ADialog(context)
         dialog.requestWindowFeature(AWindow.FEATURE_NO_TITLE)
         let dm = context.resources.displayMetrics
@@ -197,8 +201,8 @@ enum ShootingControlsWindow {
         return Frame(dialog: dialog, content: content, buttons: buttons)
     }
 
-    private static func body(context: AContext, text: String, size: Float = 16, color: Int = ShootingControlsWindow.INK,
-                             top: Int = 6) -> ATextView {
+    static func body(context: AContext, text: String, size: Float = 16, color: Int = ShootingControlsWindow.INK,
+                     top: Int = 6) -> ATextView {
         let view = ATextView()
         view.text = text
         view.textSize = size
@@ -210,7 +214,7 @@ enum ShootingControlsWindow {
         return view
     }
 
-    private static func button(context: AContext, label: String, strong: Bool, onClick: @escaping () -> Void) -> TripleShotButton {
+    static func button(context: AContext, label: String, strong: Bool, onClick: @escaping () -> Void) -> TripleShotButton {
         let view = TripleShotButton()
         view.text = label
         view.isAllCaps = false
@@ -225,7 +229,7 @@ enum ShootingControlsWindow {
         return view
     }
 
-    private static func addButtons(frame: Frame, context: AContext, _ buttons: TripleShotButton...) {
+    static func addButtons(frame: Frame, context: AContext, _ buttons: TripleShotButton...) {
         for (index, b) in buttons.enumerated() {
             let params = ALinearLayout.LayoutParams(0, dp(context, 56), index == buttons.count - 1 ? Float(1.1) : Float(1))
             if index > 0 { params.marginStart = dp(context, 7) }

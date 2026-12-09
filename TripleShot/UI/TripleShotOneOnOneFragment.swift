@@ -1,7 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 828407f), part 1 of 2: lines 1-1664 (1-1663 at 35474fa, 1-1661 at
-// 111205e, 1-1657 at b0a04a9, 1-1635 at 6b21d6b, 1-1633 at fea74ed) (spec 15-one1). Android 828407f: Back opens the same
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 26e145b), part 1 of 2: lines 1-1671 (1-1664 at 828407f, 1-1663 at
+// 35474fa, 1-1661 at 111205e, 1-1657 at b0a04a9, 1-1635 at 6b21d6b, 1-1633 at fea74ed) (spec 15-one1). Android aada212
+// (review of 2026-12-09, item 2.2): the possession question's answers start at the reading edge (gravity START |
+// CENTER_VERTICAL, layout direction by `isRtlUi()`, 12 dp padding at both sides) like the shooting games' answers; in
+// both layouts the question title is @color/triple_shot_blue (item 1.1). Android 828407f: Back opens the same
 // "Leave the game?" window as Exit game (`confirmLeaveGame`) instead of leaving at once, and so does the iOS-only exit
 // control, which runs Back; after the game Back still goes home. Android 35474fa (0497a72): "Exit game" in the question
 // box asks first (part 2's `confirmLeaveGame`, the stored `leaveDialog` of Kotlin L3183 is declared here), and
@@ -20,7 +23,7 @@ import Foundation
 // (lifecycle wiring, the touch router, two-finger and press-and-hold gathers, the live-dribble pump fake, the shot
 // press (jump shot, layup, dunk, fadeaway from the run), the release timing and release meter, the big % card, the
 // shot-chance model, the seeded make/miss translation, the bot's fake/jump reads, the dribble-move detectors).
-// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1662-3419 at 111205e) holds the ball-state handler, the sensor listener
+// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1672-3450 at 26e145b) holds the ball-state handler, the sensor listener
 // methods, the human release, the bot AI, the possession questions, the HUD, the end of
 // the game, the rating helpers and the companion object (all constants, `newInstance`).
 //
@@ -372,6 +375,13 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
         let answer4: AButton = view.findViewById(R.id.oneOnOneQuestionAnswer4)!
         questionButtons = [answer1, answer2, answer3, answer4]
         for (index, button) in questionButtons.enumerated() {
+            // Like the shooting games' answers (owner 2026-12-09, item 2.2): every answer starts at the reading edge
+            // (left in English, right in Hebrew) with the same padding, instead of centred.
+            button.gravity = AGravity.START | AGravity.CENTER_VERTICAL
+            button.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
+            button.layoutDirection = isRtlUi() ? AView.LAYOUT_DIRECTION_RTL : AView.LAYOUT_DIRECTION_LTR
+            let side = (12 * resources.displayMetrics.density).toInt()
+            button.setPaddingRelative(side, button.paddingTop, side, button.paddingBottom)
             button.setOnClickListener { [weak self] _ in self?.submitHumanPossessionAnswer(index: index) }
             QaTapLog.watch("1v1", index, button)
         }
@@ -1909,7 +1919,8 @@ enum TripleShotOneOnOneLayouts {
         let questionContent = ALinearLayout()
         questionContent.orientation = ALinearLayout.VERTICAL
         questionContent.setPaddingRelative(px(12), px(12), px(12), 0)
-        let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: argbInt(0xFF7042B8),
+        // @color/triple_shot_blue (Android aada212, review 2026-12-09 item 1.1; was #7042B8).
+        let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: R.color.triple_shot_blue,
                          sizeSp: 12, bold: true)
         questionContent.addView(title, linear(MATCH, WRAP))
         let prompt = text(R.id.oneOnOneQuestionPrompt, gravity: AGravity.CENTER, color: argbInt(0xFF142129),
@@ -2154,7 +2165,8 @@ enum TripleShotOneOnOneLayouts {
         let questionContent = ALinearLayout()
         questionContent.orientation = ALinearLayout.VERTICAL
         questionContent.setPaddingRelative(px(10), px(10), px(10), 0)
-        let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: argbInt(0xFF7042B8),
+        // @color/triple_shot_blue (Android aada212, review 2026-12-09 item 1.1; was #7042B8).
+        let title = text(R.id.oneOnOneQuestionTitle, gravity: AGravity.CENTER, color: R.color.triple_shot_blue,
                          sizeSp: 10.5, bold: true)
         questionContent.addView(title, linear(MATCH, WRAP))
         let prompt = text(R.id.oneOnOneQuestionPrompt, gravity: AGravity.CENTER, color: argbInt(0xFF142129),

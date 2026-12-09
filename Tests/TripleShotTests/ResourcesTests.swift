@@ -132,9 +132,13 @@ final class ResourcesTests: XCTestCase {
         // triple_shot_live_setup_rules_one; the computer's turn messages minik_swish_feedback_bot_points / _bot_points_one /
         // _correct_highlighted / _named_bot_missed_answer_points / _named_bot_missed_no_points / _named_bot_scored /
         // _named_bot_scored_wrong_answer in place of _named_bot_made / _named_bot_missed; the 1-on-1 leave window
-        // minik_swish_one_on_one_leave_title / _leave_message / _leave_stay.
-        XCTAssertEqual(AResources.hebrew.strings.count, 641)
-        XCTAssertEqual(AResources.english.strings.count, 641)
+        // minik_swish_one_on_one_leave_title / _leave_message / _leave_stay. Android 26e145b (review of 2026-12-09):
+        // + 12. The answer window's lines minik_swish_feedback_heading_correct / _heading_wrong / _correct_answer /
+        // _points_answer_and_basket / _points_basket_only / _points_answer_only / _points_none in place of
+        // minik_swish_feedback_answer_correct / _answer_wrong / _points; the leaderboard's numbers window
+        // minik_swish_leaderboard_info_title / _intro / _points_badge / _points / _baskets / _answers / _tabs / _dont_show.
+        XCTAssertEqual(AResources.hebrew.strings.count, 653)
+        XCTAssertEqual(AResources.english.strings.count, 653)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -555,7 +559,7 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "4c1646c")
+        XCTAssertEqual(android["commit"] as? String, "26e145b")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
         // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures. Android

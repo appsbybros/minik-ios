@@ -1,13 +1,14 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test game/TurnResultFlowTest.kt (Android 35474fa, new in d1b80ca): the same cases.
+// Port of the Android unit test game/TurnResultFlowTest.kt (Android 26e145b, new in d1b80ca): the same cases. Android
+// aada212: the panel's last paragraph is the tap hint (`tapHint = tapToContinueHint()`, model/AnswerFeedbackText).
 // Android reads the Kotlin source of ui/TripleShotGameFragment.kt; here the Swift port of that file is read
 // (TripleShot/UI/TripleShotGameFragment.swift and its part 2, found next to this test file through #filePath, as
 // HebrewPlayerWordingTests does; where the sources are not on disk those checks are skipped). The Kotlin snippets the
 // test looks for are their Swift translations: `runBotResponse(q)` is `runBotResponse(question: q)` inside a
-// `[weak self]` closure, `private fun buildFeedback(` is `func buildFeedback(`, `${tapToContinueHint()}` is
-// `\(tapToContinueHint())`, and `if (!config.isBotMatch) {` is `if !config.isBotMatch {`.
+// `[weak self]` closure, `private fun buildFeedback(` is `func buildFeedback(`, `tapHint = tapToContinueHint()` is
+// `tapHint: tapToContinueHint()`, and `if (!config.isBotMatch) {` is `if !config.isBotMatch {`.
 
 /** The person's own result waits for a tap in every mode; against the computer that tap starts its turn (2026-12-05). */
 final class TurnResultFlowTests: XCTestCase {
@@ -70,7 +71,9 @@ final class TurnResultFlowTests: XCTestCase {
         let build = fragment[start.lowerBound...]
         guard let end = build.range(of: "\n    func ") else { return XCTFail("the end of buildFeedback not found") }
         let body = String(build[build.startIndex..<end.lowerBound])
-        XCTAssertTrue(body.contains("\\n\\n\\(tapToContinueHint())\""), body)
+        XCTAssertTrue(body.contains("tapHint: tapToContinueHint()"), body)
+        let panel = AnswerFeedbackText.paragraphs("Heading", "Answer", "Why", "Shot", "Tap")
+        XCTAssertEqual("Tap", panel.last?.text)
     }
 
     func testTheAnswerReviewShowsUnderThePersonsResultInEveryMode() throws {

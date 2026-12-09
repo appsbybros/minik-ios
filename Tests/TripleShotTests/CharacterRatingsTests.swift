@@ -1,9 +1,9 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test CharacterRatingsTest.kt (Android 6b21d6b, new in d01feaf, app/src/test/.../model): the
-// same cases and numbers. Kotlin `maxByOrNull` / `minByOrNull` are `kMaxBy` / `kMinBy` (the first extreme); a Kotlin
-// map literal is walked in its written order.
+// Port of the Android unit test CharacterRatingsTest.kt (Android 26e145b, new in d01feaf, Ace 23's picture fit in
+// 54cc52f, app/src/test/.../model): the same cases and numbers. Kotlin `maxByOrNull` / `minByOrNull` are `kMaxBy` /
+// `kMinBy` (the first extreme); a Kotlin map literal is walked in its written order.
 
 /** The owner's values of 2026-12-03 (item 6). */
 final class CharacterRatingsTests: XCTestCase {
@@ -63,8 +63,15 @@ final class CharacterRatingsTests: XCTestCase {
             XCTAssertTrue(head != nil, "\(p.id) has a measured standing picture")
             guard let measured = head else { continue }
             let drawnM = PlayerSize.pictureHeightM(measured) * PlayerSize.characterScale(p.id)
-            XCTAssertEqual(p.ratings.heightM * PlayerSize.PICTURE_M_PER_REAL_M, drawnM, accuracy: 0.001, p.id)
+            // A bulkier picture is drawn a little smaller overall (owner 2026-12-09, review 7.6: Ace 23); its height stays.
+            let fit: Float = PlayerSize.PICTURE_FIT[p.id] ?? 1
+            XCTAssertEqual(p.ratings.heightM * PlayerSize.PICTURE_M_PER_REAL_M * fit, drawnM, accuracy: 0.001, p.id)
         }
+        // Only Ace 23's picture is fitted, slightly (review 7.6); his stated height and ratings are the owner's.
+        XCTAssertEqual(Set([Roster.ID_ACE_23]), Set(PlayerSize.PICTURE_FIT.keys))
+        let aceFit: Float = PlayerSize.PICTURE_FIT[Roster.ID_ACE_23] ?? -1
+        XCTAssertTrue(aceFit >= 0.88 && aceFit <= 0.96, "\(aceFit)")
+        XCTAssertEqual(1.72, r(Roster.ID_ACE_23).heightM, accuracy: 0)
         // Buddy and Rooza clearly smaller than the others, Flare the biggest.
         let drawn: (String) -> Float = { id in
             return PlayerSize.pictureHeightM(PlayerSize.STANDING_HEAD_DP[id]!) * PlayerSize.characterScale(id)

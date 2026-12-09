@@ -12,8 +12,11 @@ import XCTest
 //   `getString` need. The device language of the inline he/en pairs is `AConfiguration.current`, the string table
 //   is `AResources.languageOverride`; both are restored after each test.
 // - Android 35474fa: the 260 ms bot response delay constant is gone (d1b80ca: the tap on the person's result starts the
-//   computer's turn, TurnResultFlowTests), and buildFeedback isolates each part of the result line (d1323d4,
-//   ResultLineText): "\u{2068}answer\u{2069}   \u{2068}shot\u{2069}   \u{2068}points\u{2069}".
+//   computer's turn, TurnResultFlowTests).
+// - Android aada212 (review of 2026-12-09): buildFeedback is model/AnswerFeedbackText's paragraphs (a heading, the
+//   correct answer when missed, the explanation, the shot and its points after a half-line gap, the tap hint), each
+//   centred or from the reading edge by an AlignmentSpan; the answers are 16-17 sp on an opaque capsule; Exit game is
+//   in the bottom row (GameBottomBar) instead of on the tap overlay.
 
 final class Game2Tests: XCTestCase {
 
@@ -223,12 +226,14 @@ final class Game2Tests: XCTestCase {
         let fragment = makeFragment(makeConfig())
         XCTAssertEqual([0, 58, 59, 92, 93, 130, 131, 400].map { fragment.questionTextSizeFor(length: $0) },
                        [Float(18.2), 18.2, 17.2, 17.2, 16.2, 16.2, 15.2, 15.2])
-        // base 13.4 / 14.0 / 14.5, then -0.5 above 56 and -1.0 above 82 UTF-16 units (Float arithmetic).
-        XCTAssertEqual([56, 57, 82, 83].map { fragment.answerTextSizeFor(length: $0, answerCount: 4) },
-                       [Float(13.4), Float(13.4) - 0.5, Float(13.4) - 0.5, Float(13.4) - 1.0])
-        XCTAssertEqual([56, 57, 83].map { fragment.answerTextSizeFor(length: $0, answerCount: 3) },
-                       [Float(14.0), Float(14.0) - 0.5, Float(14.0) - 1.0])
-        XCTAssertEqual([2, 5].map { fragment.answerTextSizeFor(length: 10, answerCount: $0) }, [Float(14.5), 14.5])
+        // Android aada212 (owner 2026-12-09: answers hard to read): 16 / 16.5 / 17 sp for every length (a long answer
+        // wraps onto more lines instead of getting smaller).
+        XCTAssertEqual([0, 56, 57, 82, 83, 400].map { fragment.answerTextSizeFor(length: $0, answerCount: 4) },
+                       [Float(16), 16, 16, 16, 16, 16])
+        XCTAssertEqual([0, 56, 57, 83, 400].map { fragment.answerTextSizeFor(length: $0, answerCount: 3) },
+                       [Float(16.5), 16.5, 16.5, 16.5, 16.5])
+        XCTAssertEqual([2, 5].map { fragment.answerTextSizeFor(length: 10, answerCount: $0) }, [Float(17), 17])
+        XCTAssertEqual(fragment.answerTextSizeFor(length: 300, answerCount: 2), 17)
     }
 
     func testAnswerAccentColorsCycleEveryFourAnswers() {
@@ -398,7 +403,7 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(runs, ["second"])
     }
 
-    func testTapOverlayIsInstalledOnceAsTheLastFullScreenChildWithAnExitLink() {
+    func testTapOverlayIsInstalledOnceAsTheLastFullScreenChild() {
         setLanguage("en")
         let fragment = makeAttachedFragment(makeConfig())
         fragment.feedbackText = ATextView()
@@ -419,20 +424,9 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(params?.topToTop, AConstraintLayout.LayoutParams.PARENT_ID)
         XCTAssertEqual(params?.bottomToBottom, AConstraintLayout.LayoutParams.PARENT_ID)
 
-        // Android 6c38131+ (exitGameButton): a red TripleShotButton "Exit game", 52 dp tall, at the bottom centre
-        // 20 dp above the edge with 16 dp side margins.
-        let exit = overlay.getChildAt(0) as? ATextView
-        XCTAssertTrue(exit is TripleShotButton)
-        XCTAssertEqual(exit?.text, "Exit game")
-        XCTAssertEqual(exit?.paint.isUnderlineText, false)
-        XCTAssertEqual(exit?.currentTextColor, AColor.WHITE)
-        let exitParams = exit?.layoutParams as? AFrameLayout.LayoutParams
-        XCTAssertEqual(exitParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
-        XCTAssertEqual(exitParams?.height, fragment.dp(v: 52))
-        XCTAssertEqual(exitParams?.gravity, AGravity.BOTTOM | AGravity.CENTER_HORIZONTAL)
-        XCTAssertEqual(exitParams?.bottomMargin, fragment.dp(v: 20))
-        XCTAssertEqual(exitParams?.marginEnd, fragment.dp(v: 16))
-        XCTAssertEqual(exitParams?.marginStart, fragment.dp(v: 16))
+        // Android aada212: the overlay has no Exit game of its own any more; it is in the bottom row
+        // (testBottomRowShowsExitGameWhileAResultWaitsAndGoesWithTheGame).
+        XCTAssertEqual(overlay.childCount, 0)
 
         fragment.installTapToContinueOverlay(root: root)        // installed once
         XCTAssertEqual(root.childCount, 2)
@@ -443,9 +437,50 @@ final class Game2Tests: XCTestCase {
         overlay.performClick()
         XCTAssertEqual(continued, 1)
         XCTAssertEqual(overlay.visibility, AView.GONE)
+    }
 
-        exit?.performClick()                                    // the overlay's own exit link: leaveGameToHome()
-        XCTAssertTrue(fragment.ended)
+    /// Android aada212 (owner 2026-12-09, item 1.2): How to shoot and Exit game share the bottom row. Exit game shows
+    /// while a result waits for a tap (in every game) or all the time (Shooting Challenge, HORSE:
+    /// addChallengeExitLink); the row is brought above the tap overlay so its buttons keep their own taps, and goes for
+    /// good once the game is over (retireBottomBar).
+    func testBottomRowShowsExitGameWhileAResultWaitsAndGoesWithTheGame() {
+        setLanguage("en")
+        let fragment = makeAttachedFragment(makeConfig())
+        fragment.feedbackText = ATextView()
+        let root = AConstraintLayout()
+        let bar = GameBottomBar()
+        let help = TripleShotButton()
+        let exit = TripleShotButton()
+        exit.visibility = AView.GONE
+        bar.addView(help)
+        bar.addView(exit)
+        root.addView(bar)
+        fragment.gameBottomBar = bar
+        fragment.persistentExit = exit
+        fragment.installTapToContinueOverlay(root: root)
+        XCTAssertTrue(root.getChildAt(root.childCount - 1) === fragment.feedbackTapOverlay)
+
+        fragment.updateBottomBar()
+        XCTAssertEqual(bar.visibility, AView.VISIBLE)
+        XCTAssertEqual(exit.visibility, AView.GONE)
+
+        fragment.waitForTapToContinue {}
+        XCTAssertEqual(exit.visibility, AView.VISIBLE)
+        XCTAssertTrue(root.getChildAt(root.childCount - 1) === bar, "the row is above the tap overlay")
+        fragment.continueAfterFeedback()
+        XCTAssertEqual(exit.visibility, AView.GONE)
+
+        fragment.addChallengeExitLink()
+        XCTAssertTrue(fragment.exitAlwaysShown)
+        XCTAssertEqual(exit.visibility, AView.VISIBLE)
+        fragment.addChallengeExitLink()                         // once is enough
+        XCTAssertEqual(exit.visibility, AView.VISIBLE)
+
+        fragment.retireBottomBar()
+        XCTAssertTrue(fragment.bottomBarRetired)
+        XCTAssertEqual(bar.visibility, AView.GONE)
+        fragment.updateBottomBar()
+        XCTAssertEqual(bar.visibility, AView.GONE)
     }
 
     // MARK: - HORSE texts (L2292-2461)
@@ -529,30 +564,98 @@ final class Game2Tests: XCTestCase {
 
     // MARK: - Practice / Challenge feedback (L2697-2746)
 
-    func testBuildFeedbackJoinsThePartsWithThreeSpacesAndTheHint() {
+    func testBuildFeedbackIsTheOwnersParagraphs() {
         setLanguage("en")
         let fragment = makeAttachedFragment(makeConfig())
         let q = reviewQuestion()
-        // Each part is a first-strong isolate (FSI U+2068 ... PDI U+2069), the parts three spaces apart (ResultLineText).
-        XCTAssertEqual(
-            fragment.buildFeedback(q: q, quality: 100, shotResult: shot(.RIM_IN, made: true), points: 9, multiplier: 2),
-            "\u{2068}\u{2705} Correct \u{2022} \u{1F9E0} x2\u{2069}   \u{2068}\u{1F3C0} Rim and in!\u{2069}   \u{2068}+9\u{2069}\n" +
-                "Water is H2O.\n\nTap anywhere to continue"
-        )
-        XCTAssertEqual(
-            fragment.buildFeedback(q: q, quality: 50, shotResult: shot(.SWISH, made: true), points: 3, multiplier: 1),
-            "\u{2068}\u{1F7E1} Partially correct (50%)\u{2069}   \u{2068}\u{1F3C0} SWISH!\u{2069}   \u{2068}+3\u{2069}\n" +
-                "Water is H2O.\n\nTap anywhere to continue"
-        )
-        // Wrong: the first answer with the highest quality ("Water", not "Steam").
-        XCTAssertEqual(
-            fragment.buildFeedback(q: q, quality: 0, shotResult: shot(.INVALID_BELOW, made: false), points: 0, multiplier: 1),
-            "\u{2068}\u{274C} Incorrect \u{2022} Correct: Water\u{2069}   " +
-                "\u{2068}\u{1F3C0} No basket \u{2014} the ball entered from below\u{2069}   \u{2068}+0\u{2069}\n" +
-                "Water is H2O.\n\nTap anywhere to continue"
-        )
+        let tap = "Tap anywhere to continue"
+
+        // Fully correct, rim and in (9 points: 6 for the answer, 3 for the basket): the heading, the explanation, then
+        // after half a line the shot and its points, and the tap hint.
+        let right = fragment.buildFeedback(q: q, quality: 100, shotResult: shot(.RIM_IN, made: true),
+                                           delta: TripleShotScoringEngine().score(answerQualityPercent: 100, made: true))
+        assertParagraphs(right, [
+            ("\u{2705} Correct!", true, false),
+            ("Water is H2O.", false, false),
+            ("\u{1F3C0} Rim and in! 9 points: 6 for the answer and 3 for the basket.", true, true),
+            (tap, true, false),
+        ])
+        // "\u{2705} Correct!" is 10 UTF-16 units: its centring covers its line break; the gap's line break is at 25.
+        let spans = (right as? ASpannableString)?.spans ?? []
+        XCTAssertEqual(spans.first?.start, 0)
+        XCTAssertEqual(spans.first?.end, 11)
+        XCTAssertEqual(spans.count > 2 ? spans[2].start : -1, 25)
+        XCTAssertEqual(spans.count > 2 ? spans[2].end : -1, 26)
+
+        // Partly correct, swish (3 points: 1 for the answer, 2 for the basket): the correct answer (the first with the
+        // highest quality, "Water"), isolated.
+        let partial = fragment.buildFeedback(q: q, quality: 50, shotResult: shot(.SWISH, made: true),
+                                             delta: TripleShotScoringEngine().score(answerQualityPercent: 50, made: true))
+        assertParagraphs(partial, [
+            ("\u{1F7E1} Partially correct (50%)", true, false),
+            ("Correct answer: \u{2068}Water\u{2069}", false, false),
+            ("Water is H2O.", false, false),
+            ("\u{1F3C0} SWISH! 3 points: 1 for the answer and 2 for the basket.", true, true),
+            (tap, true, false),
+        ])
+
+        // Wrong and no basket: a full stop after the shot, then "No points this turn."
+        let wrong = fragment.buildFeedback(q: q, quality: 0, shotResult: shot(.INVALID_BELOW, made: false),
+                                           delta: TripleShotScoringEngine().score(answerQualityPercent: 0, made: false))
+        assertParagraphs(wrong, [
+            ("\u{274C} Incorrect", true, false),
+            ("Correct answer: \u{2068}Water\u{2069}", false, false),
+            ("Water is H2O.", false, false),
+            ("\u{1F3C0} No basket \u{2014} the ball entered from below. No points this turn.", true, true),
+            (tap, true, false),
+        ])
+
+        // A wrong answer and a made basket: the basket's own 2 points, said in words (the owner's "+2" case).
+        let basketOnly = fragment.buildFeedback(q: q, quality: 0, shotResult: shot(.SWISH, made: true),
+                                                delta: TripleShotScoringEngine().score(answerQualityPercent: 0, made: true))
+        XCTAssertTrue(basketOnly.aw_plain.contains(
+            "\u{1F3C0} SWISH! The basket still counts: 2 points for the basket only, because the answer was wrong.\n"
+        ), basketOnly.aw_plain)
+
         setLanguage("he")
         XCTAssertEqual(fragment.tapToContinueHint(), "לחצו בכל מקום כדי להמשיך")
+    }
+
+    /// [feedback] is [expected]'s paragraphs joined by line breaks (an extra line break before a gap), with a
+    /// SPAN_PARAGRAPH AlignmentSpan per paragraph (centred or ALIGN_NORMAL, ending past its line break or at the end)
+    /// and a half-size RelativeSizeSpan on each gap's line break, set in that order (feedbackParagraphs).
+    private func assertParagraphs(_ feedback: ACharSequence, _ expected: [(text: String, centred: Bool, gap: Bool)],
+                                  file: StaticString = #filePath, line: UInt = #line) {
+        guard let spanned = feedback as? ASpannableString else {
+            return XCTFail("the feedback is not a spanned text", file: file, line: line)
+        }
+        var text = ""
+        var want: [(start: Int, end: Int, centred: Bool?)] = []   // nil: a gap's RelativeSizeSpan
+        for (index, paragraph) in expected.enumerated() {
+            if index > 0 { text += "\n" }
+            if paragraph.gap && index > 0 {
+                want.append((text.utf16.count, text.utf16.count + 1, nil))
+                text += "\n"
+            }
+            let start = text.utf16.count
+            text += paragraph.text
+            want.append((start, index < expected.count - 1 ? text.utf16.count + 1 : -1, paragraph.centred))
+        }
+        XCTAssertEqual(spanned.aw_plain, text, file: file, line: line)
+        XCTAssertEqual(spanned.spans.count, want.count, file: file, line: line)
+        for (record, w) in zip(spanned.spans, want) {
+            XCTAssertEqual(record.start, w.start, file: file, line: line)
+            XCTAssertEqual(record.end, w.end < 0 ? text.utf16.count : w.end, file: file, line: line)
+            if let centred = w.centred {
+                let alignment = (record.span as? AAlignmentSpan.Standard)?.getAlignment()
+                XCTAssertEqual(alignment, centred ? ALayout.Alignment.ALIGN_CENTER : ALayout.Alignment.ALIGN_NORMAL,
+                               file: file, line: line)
+                XCTAssertEqual(record.flags, ASpanned.SPAN_PARAGRAPH, file: file, line: line)
+            } else {
+                XCTAssertEqual((record.span as? ARelativeSizeSpan)?.getSizeChange(), 0.5, file: file, line: line)
+                XCTAssertEqual(record.flags, ASpanned.SPAN_EXCLUSIVE_EXCLUSIVE, file: file, line: line)
+            }
+        }
     }
 
     // MARK: - Answer review (L2020-2136)
@@ -569,7 +672,8 @@ final class Game2Tests: XCTestCase {
         XCTAssertEqual(fragment.answerViews.map { $0.isClickable }, [false, false, false])
         XCTAssertEqual(fill(fragment.answerViews[1].background), AColor.rgb(107, 220, 145))
         XCTAssertEqual(fill(fragment.answerViews[2].background), AColor.rgb(255, 145, 159))
-        XCTAssertEqual(fill(fragment.answerViews[0].background), AColor.argb(214, 255, 252, 242))
+        // Android aada212: an opaque capsule (was argb(214, 255, 252, 242)).
+        XCTAssertEqual(fill(fragment.answerViews[0].background), AColor.rgb(255, 253, 247))
 
         // A graded question (no 100 % answer): no review at all.
         let graded = TripleShotQuestion(id: "g", category: .PROGRAMMING, prompt: "?",

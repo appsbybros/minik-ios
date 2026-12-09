@@ -1,9 +1,9 @@
 import Foundation
 
-// Port of game/PlayerSize.kt (Android 6b21d6b; new in 58296b9, characters at their real height since d01feaf), statement
-// by statement. Kotlin `object PlayerSize` -> an enum with static members (`const val` -> `static let`). Every function
-// has the labelled form (the Kotlin parameter names) and the positional form. Float maths in the Kotlin operation
-// order.
+// Port of game/PlayerSize.kt (Android 26e145b; new in 58296b9, characters at their real height since d01feaf, Ace 23's
+// picture fit [PICTURE_FIT] in 54cc52f), statement by statement. Kotlin `object PlayerSize` -> an enum with static
+// members (`const val` -> `static let`). Every function has the labelled form (the Kotlin parameter names) and the
+// positional form. Float maths in the Kotlin operation order.
 
 /**
  * How big the players are drawn in the 3D court (1-on-1, 2×2, 3×3, HORSE and the shooting challenge all use it).
@@ -52,6 +52,20 @@ enum PlayerSize {
         TripleShotCharacterRoster.ID_BUDDY_23: 187.8
     ]
 
+    /**
+     * Owner 2026-12-09 (review 7.6, S7A): "ACE appears slightly too large. The issue is not necessarily his intended
+     * height; the character image itself looks larger than those of the other players. Adjust the overall image scale
+     * so it fits the rest of the cast." A character drawn bulkier than the cast gets a smaller overall picture scale;
+     * its real height (shown under the name, used for reach and the ratings) does not change.
+     *
+     * Measured 2026-12-09 on the standing front pictures as the game draws them: how much of the screen a figure
+     * covers for its height (square root of the drawn area over the drawn height) is 0.516 for the median human
+     * player and 0.561 for Ace 23, so his pictures are drawn 0.516 / 0.561 = 0.92 of his real-height scale.
+     */
+    static let PICTURE_FIT: [String: Float] = [
+        TripleShotCharacterRoster.ID_ACE_23: 0.92
+    ]
+
     /** Height in metres of a picture authored [heightDp] tall, for a character at scale 1. */
     static func pictureHeightM(heightDp: Float) -> Float { return heightDp * METRES_PER_DP * WORLD_SCALE }
 
@@ -68,11 +82,14 @@ enum PlayerSize {
         return standingHeadDp <= 0 ? 1 : realHeightM * PICTURE_M_PER_REAL_M / pictureHeightM(heightDp: standingHeadDp)
     }
 
-    /** How much larger (above 1) or smaller than its authored pictures a character is drawn; 1 for an unknown id. */
+    /**
+     * How much larger (above 1) or smaller than its authored pictures a character is drawn: its real height, times its
+     * [PICTURE_FIT]; 1 for an unknown id.
+     */
     static func characterScale(characterId: String?) -> Float {
         guard let profile = TripleShotCharacterRoster.find(id: characterId) else { return 1 }
         guard let head = STANDING_HEAD_DP[profile.id] else { return 1 }
-        return scaleFor(realHeightM: profile.ratings.heightM, standingHeadDp: head)
+        return scaleFor(realHeightM: profile.ratings.heightM, standingHeadDp: head) * (PICTURE_FIT[profile.id] ?? 1)
     }
 
     // Kotlin positional call forms.
