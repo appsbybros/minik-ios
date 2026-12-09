@@ -402,8 +402,9 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(android.R.attr.progressBarStyleHorizontal, 16842872)
         XCTAssertEqual(android.R.attr.state_pressed, 16842919)
         XCTAssertEqual(android.R.layout.simple_spinner_item, "android:simple_spinner_item")
-        // Android b0a04a9: + liveSetupScroll (fragment_triple_shot_live_setup.xml).
-        XCTAssertEqual(AResourceIndex.id.count, 128)
+        // Android b0a04a9: + liveSetupScroll (fragment_triple_shot_live_setup.xml). Android 26e145b: + gameBottomBar and
+        // gameExitButton (fragment_triple_shot_game.xml, the How to shoot / Exit game row).
+        XCTAssertEqual(AResourceIndex.id.count, 130)
         XCTAssertEqual(AResourceIndex.xmlDrawables, ["triple_help", "triple_pause", "triple_play", "triple_shot_answer_idle",
                                                      "triple_shot_answer_selected", "triple_shot_feedback_panel", "triple_shot_panel"])
     }
