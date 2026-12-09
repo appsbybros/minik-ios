@@ -3401,7 +3401,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
             let gap: String = ball.map {
                 AFormat.format(ALocale.US, "%.2f", OneOnOneTakeBack.distanceM($0.x, $0.z, hands.x, hands.z))
             } ?? "null"
-            ALog.i("TRIPLE_BALL", "oneOnOne pickUp winner=\(who) ball=\(ball.map { fmtWorld($0) } ?? "null") feet=\(fmtWorld(hands)) " +
+            ALog.i("TRIPLE_BALL", "oneOnOne pickUp winner=\(who) ball=\(ball.map { self.fmtWorld($0) } ?? "null") feet=\(fmtWorld(hands)) " +
                 "gapM=\(gap)")
             if humanOffense {
                 setPlayerPosition(x: winnerCheck.x, y: winnerCheck.y, animate: true, durationMs: carryMs, onEnd: { arrived() })
