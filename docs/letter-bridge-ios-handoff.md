@@ -208,3 +208,29 @@ Check them on real pixels with the app-qa and ui-rules skills. Rule 1 matters mo
 - **Recording the two Hebrew sentences** with `hebrew_speech.py record`, and the owner's listening check.
 - **The six missing pictures**, which the catalogue needs.
 - **Analytics** (iOS has none).
+
+## Hub wiring (done)
+
+Done on branch `port/plus-games` on 2026-12-11, with the Toy Store (see its handoff).
+
+- **Flag.** `ProductConfiguration.showsLetterBridge`, Android's `GAME_LETTER_BRIDGE`: on in Minik Plus and Minik Plus English, off in the other products. When it is off, `ActivityCatalog.isLanguageActivity` leaves the card out of the menu and the hub opens nothing.
+- **Kind.** `LanguageActivityKind.letterBridge` (`"letterBridge"`), the first card of the games section.
+  - Its title is `"Minik's Letter Bridge"`, not `"Letter
+Bridge"` as suggested above. Every other kind's title is a one-line name (Progress & Statistics shows it), and the card's caption comes from `LanguageMenuAndroidText`, as for the other cards, in all 11 interface languages.
+  - The card's VoiceOver label is the title, Android's contentDescription.
+- **Card.** Pink, with `LetterBridgeCardArt(learnedLanguage:englishOnly:)` in the card's art box. Letter Bridge and the Toy Store have the first games row to themselves. A card alone in that row takes the row's first place, as on Android.
+- **Launch.** The Plus access check runs first. Then `Route.letterBridge` opens `LetterBridgeView` with `fixedLearnedLanguage ?? selectedLanguage`. A second tap while it opens does nothing (Android `gameIsShown`).
+- **Attempts and points.** `recordLetterBridgeAttempt` passes each attempt to `recordLanguageAttempt(_, activity: .letterBridge)`. `LetterBridgeRewardMapper` is in the dispatcher's `rewardHandler`.
+- **Practice time and records.** Practice time runs while the game is open. Closing it runs the records check (`submitLanguageRewardRecordCandidate`).
+- **Ads.** None. Android's fragment has no ad calls, and the Plus apps show no ads.
+- **Pictures.** The pictures for lock, bottle, sun, moon, key and tree were added from Android's `res/drawable` (in `Resources/LanguageImages.xcassets`, with rows in the vocabulary manifest). The game now plays Android's whole list: 78 Hebrew words and 49 English ones.
+  - `picturesMissingOnIOS` is gone.
+  - The "Words without pictures are left out" difference above no longer applies.
+- **QA.** `-MinikScreenshotScene minikqa.menu.games` opens the practice menu with the Games section at the top.
+- **Tests.**
+  - `ActivityCatalogTests.testTheNewPlusGamesLeadTheGamesInBothPlusProductsBehindTheirFlags`
+  - `LanguageProductionParityTests` (15 activities)
+  - `RewardCoverageTests`
+  - `LetterBridgeWordsTests.testEveryWordHasItsIOSPictureAndIsPlayed`
+  - The game's row in `docs/language-production-parity-lock.tsv`
+- **Still open.** Analytics (iOS has none), and the two Hebrew sentences' recordings.

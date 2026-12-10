@@ -68,6 +68,56 @@ final class ActivityCatalogTests: XCTestCase {
         XCTAssertEqual(session.childMark, .cross)
     }
 
+    /// Android 81f1b67: Letter Bridge and the Toy Store are the first games, in the Plus apps only,
+    /// each behind its own flag (PLUS_GAME_FLAGS).
+    func testTheNewPlusGamesLeadTheGamesInBothPlusProductsBehindTheirFlags() throws {
+        for product in [ProductVariant.minikPlus, .minikPlusEnglish] {
+            let configuration = ProductConfiguration.configuration(for: product)
+            XCTAssertTrue(configuration.showsLetterBridge)
+            XCTAssertTrue(configuration.showsToyStore)
+            let games = try XCTUnwrap(
+                ActivityCatalog.languageSections(for: configuration).first { $0.id == "games" }
+            )
+            XCTAssertEqual(games.activities, [.letterBridge, .toyStore, .soccer, .tower, .wordMemory, .ticTacToe])
+
+            let noBridge = configuration.settingNewGames(letterBridge: false, toyStore: true)
+            XCTAssertEqual(
+                ActivityCatalog.languageSections(for: noBridge).first { $0.id == "games" }?.activities,
+                [.toyStore, .soccer, .tower, .wordMemory, .ticTacToe]
+            )
+            XCTAssertFalse(ActivityCatalog.isLanguageActivity(.letterBridge, availableIn: noBridge))
+            XCTAssertTrue(ActivityCatalog.isLanguageActivity(.toyStore, availableIn: noBridge))
+
+            let noStore = configuration.settingNewGames(letterBridge: true, toyStore: false)
+            XCTAssertEqual(
+                ActivityCatalog.languageSections(for: noStore).first { $0.id == "games" }?.activities,
+                [.letterBridge, .soccer, .tower, .wordMemory, .ticTacToe]
+            )
+            XCTAssertFalse(ActivityCatalog.isLanguageActivity(.toyStore, availableIn: noStore))
+
+            let neither = configuration.settingNewGames(letterBridge: false, toyStore: false)
+            XCTAssertEqual(
+                ActivityCatalog.languageSections(for: neither).first { $0.id == "games" }?.activities,
+                [.soccer, .tower, .wordMemory, .ticTacToe]
+            )
+            // The other sections never change.
+            XCTAssertEqual(
+                ActivityCatalog.languageSections(for: neither).filter { $0.id != "games" }.map(\.activities),
+                ActivityCatalog.languageSections(for: configuration).filter { $0.id != "games" }.map(\.activities)
+            )
+        }
+        for product in [ProductVariant.minikMath, .minikPingPong] {
+            let configuration = ProductConfiguration.configuration(for: product)
+            XCTAssertFalse(configuration.showsLetterBridge)
+            XCTAssertFalse(configuration.showsToyStore)
+            XCTAssertTrue(ActivityCatalog.languageSections(for: configuration).isEmpty)
+        }
+        XCTAssertEqual(LanguageActivityKind.letterBridge.rawValue, "letterBridge")
+        XCTAssertEqual(LanguageActivityKind.toyStore.rawValue, "toyStore")
+        XCTAssertEqual(LanguageActivityKind.letterBridge.title, "Minik's Letter Bridge")
+        XCTAssertEqual(LanguageActivityKind.toyStore.title, "Minik's Toy Store")
+    }
+
     func testMinikMathExposesPingPongOutsideMathCurriculumCatalog() {
         let configuration = ProductConfiguration.configuration(for: .minikMath)
         let productGames = ActivityCatalog.productGameSections(for: configuration)

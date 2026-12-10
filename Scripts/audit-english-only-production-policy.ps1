@@ -16,7 +16,7 @@ $checks = @(
     @{ File = 'Sources/LanguageShellViews.swift'; Pattern = 'func menuArtworkName\(for activity: LanguageActivityKind\)[\s\S]*let english = learnedLanguage == \.english'; Label = 'Activity artwork follows the policy-resolved language' },
     @{ File = 'Sources/InterfaceSpeech.swift'; Pattern = 'func speak\(_ text: String, interfaceLocale: InterfaceLocaleID\)[\s\S]*interfaceLocale\.rawValue'; Label = 'Interface speech follows the independently selected allowed interface locale' },
     @{ File = 'Sources/LearningSpeech.swift'; Pattern = 'LearningSpeechVoiceLocale\.identifier\(for: item\.language\)'; Label = 'Learned speech follows typed learned-language metadata' },
-    @{ File = 'Tests/ProductConfigurationTests/LanguageProductionParityTests.swift'; Pattern = 'testEnglishOnlyLocksTheSameThirteenRoutesToEnglishPolicy'; Label = 'Deterministic 13-route and product-isolation coverage exists' },
+    @{ File = 'Tests/ProductConfigurationTests/LanguageProductionParityTests.swift'; Pattern = 'testEnglishOnlyLocksTheSameFifteenRoutesToEnglishPolicy'; Label = 'Deterministic 15-route and product-isolation coverage exists' },
     @{ File = 'Tests/ProductConfigurationTests/LanguageProductionParityTests.swift'; Pattern = 'testEnglishOnlyProductionArtworkNeverSelectsHebrewVariants'; Label = 'Deterministic English artwork guard exists' },
     @{ File = 'Tests/ProductConfigurationTests/LanguageProductionParityTests.swift'; Pattern = 'testEnglishOnlySpeechBearingProductionSessionsUseEnglishLearnedSpeech'; Label = 'Deterministic learned-speech metadata coverage exists' },
     @{ File = 'Tests/ProductConfigurationTests/ProductConfigurationTests.swift'; Pattern = 'testMinikPlusEnglishAllowsOnlyEnglish[\s\S]*allowedLearnedLanguages, \[\.english\][\s\S]*fixedLearnedLanguage, \.english'; Label = 'Fixed-English configuration coverage exists' },
@@ -35,12 +35,12 @@ foreach ($check in $checks) {
 $expectedActivities = @(
     'learn', 'letterPairs', 'firstLetterChoices', 'firstLetterPictures',
     'mixed', 'wordBuild', 'imageToWord', 'wordToImage', 'wordCards',
-    'soccer', 'tower', 'wordMemory', 'ticTacToe'
+    'letterBridge', 'toyStore', 'soccer', 'tower', 'wordMemory', 'ticTacToe'
 )
 $record = @(Import-Csv -LiteralPath (Join-Path $repoRoot 'docs/language-production-parity-lock.tsv') -Delimiter "`t")
-if ($record.Count -ne 13 -or
+if ($record.Count -ne 15 -or
     (($record.activity_id -join '|') -ne ($expectedActivities -join '|'))) {
-    $errors.Add('English Only no longer inherits the exact ordered 13-activity production record.')
+    $errors.Add('English Only no longer inherits the exact ordered 15-activity production record.')
 }
 
 $project = Get-Content -LiteralPath (Join-Path $repoRoot 'project.yml') -Raw -Encoding utf8

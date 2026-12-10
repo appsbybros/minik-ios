@@ -322,3 +322,27 @@ never changes.
   them. Until then the system Hebrew voice reads them through `HebrewSpeechPronunciation`.
 - **Geometry tests.** `ToyStoreGeometryTests` lays out 7,056 screens: 18 screens × 49 rounds × 2
   directions × 2 font sizes × 2 stages. If it is slow in a Debug test run, cut the rounds per level.
+
+## Hub wiring (done)
+
+Done on branch `port/plus-games` on 2026-12-11, with Letter Bridge (see its handoff).
+
+- **Flag.** `ProductConfiguration.showsToyStore`, Android's `GAME_TOY_STORE`: on in Minik Plus and Minik Plus English, off in the other products. When it is off, `ActivityCatalog.isLanguageActivity` leaves the card out of the menu and the hub opens nothing.
+- **Kind.** `LanguageActivityKind.toyStore` (`"toyStore"`), the second card of the games section.
+  - Its title is the catalog's `toyStore.title`, "Minik's Toy Store".
+  - Its subtitle is `toyStore.help`.
+  - The card's caption comes from `LanguageMenuAndroidText`, as for the other cards, in all 11 interface languages. It is the same text as `toyStore.menu`.
+  - The card's VoiceOver label is the title, Android's contentDescription.
+- **Card.** Yellow, with `ToyStoreCardArt()` in the card's art box, in the first games row after Letter Bridge. A card alone in that row takes the row's first place, as on Android.
+- **Launch.** The Plus access check runs first. Then `Route.toyStore` opens `ToyStoreView(onAnswer: recordToyStoreAnswer, onExit: returnToHub)`. A second tap while it opens does nothing (Android `gameIsShown`).
+- **Points.** `recordToyStoreAnswer` gives the points on every Done and Pay with `.androidToyStoreReference`, as in step 4 above.
+- **Practice time and records.** Practice time runs while the store is open. Closing it runs the records check (`submitLanguageRewardRecordCandidate`).
+- **Ads.** None. Android's fragment has no ad calls, and the Plus apps show no ads.
+- **Day's outcomes.** Not counted. iOS has no `incDailyOutcome`, and the store sends no progress events, so Progress & Statistics does not list it.
+- **QA.** `-MinikScreenshotScene minikqa.menu.games` opens the practice menu with the Games section at the top.
+- **Tests.**
+  - `ActivityCatalogTests.testTheNewPlusGamesLeadTheGamesInBothPlusProductsBehindTheirFlags`
+  - `LanguageProductionParityTests` (15 activities)
+  - `RewardCoverageTests`
+  - The game's row in `docs/language-production-parity-lock.tsv`
+- **Still open.** Analytics (iOS has none).

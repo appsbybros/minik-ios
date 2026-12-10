@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $checks = @(
-    @{ File = 'Sources/ActivityCatalog.swift'; Pattern = 'id: "games"[\s\S]*activities: \[\.soccer, \.tower, \.wordMemory, \.ticTacToe\]'; Label = 'Picture Memory remains in the Games section' },
+    @{ File = 'Sources/ActivityCatalog.swift'; Pattern = 'id: "games"[\s\S]*activities: \[\.letterBridge, \.toyStore, \.soccer, \.tower, \.wordMemory, \.ticTacToe\]'; Label = 'Picture Memory remains in the Games section' },
     @{ File = 'Sources/MinikActivityHubView.swift'; Pattern = 'case \.wordMemory:[\s\S]*makeWordMemorySession[\s\S]*presentation: \.languagePicture[\s\S]*makeNextSession:'; Label = 'Production Picture Memory uses its dedicated continuous presentation' },
     @{ File = 'Sources/MemoryView.swift'; Pattern = 'LanguageActivityScreen\(\s*washed: true'; Label = 'Language Picture Memory uses the glass panel with the light wash over the sky' },
     @{ File = 'Sources/MemoryView.swift'; Pattern = 'languageMemoryBoard[\s\S]*count: 3[\s\S]*ForEach\(session\.presentedCards'; Label = 'Language board is a fixed three-column grid' },
