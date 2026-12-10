@@ -63,6 +63,12 @@ import XCTest
 //    LEFT row of Dunkicorn's left-side middle shot, the SLOT, RAW and held rows of BOB's front middle shot (160.8 dp),
 //    Comet's front set point (269.7 dp) and Kyra's front set point (232.6 dp), and the 80 PRO held rows of Ace 23,
 //    whose pictures are drawn 0.92 of the size his height gives (PlayerSize.PICTURE_FIT).
+//    Regenerated for Android 01d5c69 (eaae06b) by the same Python scripts, which over the previous tables give every
+//    previous PRO held row and RAW catalog digest bit for bit, and the RAW womanDark hand-table digest from the Swift
+//    source of TripleShotCharacterVisualCatalog.womanDark: Maya's front middle shot picture now holds the ball above
+//    her forehead (ball point 250, 72; 221 dp instead of 264, 260; 207 dp), so its SLOT row, the RAW|hand|womanDark
+//    and RAW|catalog|woman_dark digests and its four held rows are the new ones. Buddy 23's front block picture
+//    (5638829) and Maya's new picture keep their pixel sizes (367 x 517, 527 x 1236).
 //    Floats are compared by bit pattern
 //    (`%08x` of floatToRawIntBits). Covered: the fully resolved catalog of the 12 roster ids (every slot: drawable,
 //    anchors, socket, display height, foreground rect), digests of the raw tables (including the frames that the
@@ -1435,7 +1441,7 @@ SPEC|granny-no-id|-|42e00000|43818000|112.0|259.0
 
 /// Raw-table digests: `RAW|source|name|fnv1a64(setEncoding)|lines`.
 private let visualsRawGolden = """
-RAW|hand|womanDark|bfe763fb3e3850c0|38
+RAW|hand|womanDark|8d3ec2fd4db5c50f|38
 RAW|hand|miaEssenceSkies|a2dc50bac8f35576|38
 RAW|hand|coach67|c36ee6f3200b8201|38
 RAW|hand|zephyr|54567b699ee12fd4|38
@@ -1453,7 +1459,7 @@ RAW|completion|zephyr|9cf7fd96b19946f1|37
 RAW|completion|flare|1201038fdc1d29db|37
 RAW|feedback|kyra|5b035c5932739dcc|37
 RAW|catalog|bob|a1a476266a4ff09|55
-RAW|catalog|woman_dark|4b37b0e9f4277f23|62
+RAW|catalog|woman_dark|cb13716b7e460554|62
 RAW|catalog|rooza|81d8910926536e90|69
 RAW|catalog|nova|4b888946e72c7009|62
 RAW|catalog|unicorn_32|61d8c060a830e926|69
@@ -1526,7 +1532,7 @@ SLOT|woman_dark|shotSide.mid|woman_dark_shot_side_mid,3ef33333,3f800000,4426c000
 SLOT|woman_dark|shotSide.set|basket_woman_dark_form_side_set,3f000000,3f800000,430968f6,41a6119d,43610000,3f21c433:3d4b295f:3f66ae7d:3e0b0f28,palm=4307d845:42477766
 SLOT|woman_dark|shotSide.release|basket_woman_dark_17,3f000000,3f800000,42ae147b,4114f5c3,43610000,-
 SLOT|woman_dark|shotFront.low|woman_dark_shot_front_low,3f000000,3f800000,439f0000,44110000,43470000,-
-SLOT|woman_dark|shotFront.mid|woman_dark_shot_front_mid,3f000000,3f800000,43840000,43820000,434f0000,-
+SLOT|woman_dark|shotFront.mid|woman_dark_shot_front_mid,3f000000,3f800000,437a0000,42900000,435d0000,-
 SLOT|woman_dark|shotFront.set|basket_woman_dark_form_front_set,3f000000,3f800000,425bcac0,419cfaad,4361b333,3e9e4f76:3cff9724:3f06bb99:3e055326,palm=424c1b09:424075f8
 SLOT|woman_dark|shotFront.release|basket_woman_dark_15,3f000000,3f800000,41eb3333,411ccccd,4348b333,-
 SLOT|woman_dark|steal.back|woman_dark_steal_back,3f000000,3f800000,-,-,431b0000,-
@@ -2883,7 +2889,7 @@ private let visualsHeldGolden = """
 1 woman_dark SHOT_LOW FRONT > woman_dark_shot_front_low 43fa0b4e 4444630b 442ac6c1
 1 woman_dark SHOT_MID BACK > woman_dark_shot_back_mid 43f9e91b 44364aa7 442fae58
 1 woman_dark SHOT_MID SIDE > woman_dark_shot_side_mid 4408d2c5 44379d1f 44292439
-1 woman_dark SHOT_MID FRONT > woman_dark_shot_front_mid 43fa0baf 4434761b 442898b7
+1 woman_dark SHOT_MID FRONT > woman_dark_shot_front_mid 43f8af3f 44284a28 4424c825
 1 woman_dark SHOT_SET BACK > basket_woman_dark_form_back_set 43ff1198 442b49e5 4429322d
 1 woman_dark SHOT_SET SIDE > basket_woman_dark_form_side_set 44046dd3 442703ca 4423b120
 1 woman_dark SHOT_SET FRONT > basket_woman_dark_form_front_set 43f341c5 4426a4cd 4423804c
@@ -4131,7 +4137,7 @@ private let visualsHeldGolden = """
 2 woman_dark SHOT_LOW FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_front_low 4436dc70 44c1d68c 44a5aaa1
 2 woman_dark SHOT_MID BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_back_mid 4436b6d1 44b25551 44ab0fc7
 2 woman_dark SHOT_MID SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_side_mid 4450d2e5 44b3c9a3 44a3de3f
-2 woman_dark SHOT_MID FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_front_mid 4436dcda 44b051ea 44a344c9
+2 woman_dark SHOT_MID FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_front_mid 44355d92 44a2ee5f 449f128f
 2 woman_dark SHOT_SET BACK x=731.25 y=1802.5 mir=1 vs=1.1 > basket_woman_dark_form_back_set 44313ca6 44a63ae2 44a3ed98
 2 woman_dark SHOT_SET SIDE x=731.25 y=1802.5 mir=1 vs=1.1 > basket_woman_dark_form_side_set 442677fc 44a1875e 449ddfa3
 2 woman_dark SHOT_SET FRONT x=731.25 y=1802.5 mir=1 vs=1.1 > basket_woman_dark_form_front_set 443e3ada 44a11ee0 449da9ec
@@ -4239,7 +4245,7 @@ private let visualsHeldGolden = """
 3 woman_dark SHOT_LOW FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_front_low 4436e2a6 44b219d2 4487d7f2
 3 woman_dark SHOT_MID BACK x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_back_mid 4436aa3b 449ad7fa 448fefaa
 3 woman_dark SHOT_MID SIDE x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_side_mid 445dd457 449d0674 4485255f
-3 woman_dark SHOT_MID FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_front_mid 4436e347 4497d2e0 44843f2e
+3 woman_dark SHOT_MID FRONT x=731.25 y=1802.5 vs=1.1 > woman_dark_shot_front_mid 4434a45b 4483bd8e 447be7ac
 3 woman_dark SHOT_SET BACK x=731.25 y=1802.5 mir=1 vs=1.1 > basket_woman_dark_form_back_set 442e72f7 4488b052 44853c63
 3 woman_dark SHOT_SET SIDE x=731.25 y=1802.5 mir=1 vs=1.1 > basket_woman_dark_form_side_set 441e4bfa 4481a30c 44784ee9
 3 woman_dark SHOT_SET FRONT x=731.25 y=1802.5 mir=1 vs=1.1 > basket_woman_dark_form_front_set 4441f049 44810651 4477adc6
@@ -4603,7 +4609,7 @@ private let visualsHeldGolden = """
 1 woman_dark IDLE FRONT dg=FRONT_LEFT > woman_dark_front_defense 44088d9d 4449acf8 442ec12d
 1 woman_dark DRIBBLE FRONT dg=FRONT_LEFT > woman_dark_front_defense 4402c6ce 444fccf8 442ec12d
 1 woman_dark SHOT_LOW FRONT dg=FRONT_LEFT > woman_dark_shot_front_low 43fa0b4e 4444630b 442ac6c1
-1 woman_dark SHOT_MID FRONT dg=FRONT_LEFT > woman_dark_shot_front_mid 43fa0baf 4434761b 442898b7
+1 woman_dark SHOT_MID FRONT dg=FRONT_LEFT > woman_dark_shot_front_mid 43f8af3f 44284a28 4424c825
 1 woman_dark SHOT_SET FRONT dg=FRONT_LEFT > basket_woman_dark_form_front_set 43f341c5 4426a4cd 4423804c
 1 woman_dark RELEASE FRONT dg=FRONT_LEFT > basket_woman_dark_15 43f0fa07 442c3a2a 442a502c
 1 woman_dark STEAL FRONT dg=FRONT_LEFT > woman_dark_steal_front 4401cccd 44596000 443704d8

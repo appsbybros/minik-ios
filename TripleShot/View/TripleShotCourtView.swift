@@ -1,10 +1,12 @@
 import Foundation
 import UIKit
 
-// Port of view/TripleShotCourtView.kt (TripleShotGame 26e145b; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
-// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-3287 at 26e145b (1-3137 at 890dd28, 35474fa and
+// Port of view/TripleShotCourtView.kt (TripleShotGame 01d5c69; f5bc7f9 plus three lines of 8cbb29e plus the a3f8ec2 /
+// 7dcf388 rebound physics and ball sounds), PART 1: Kotlin lines 1-3288 at 01d5c69 (1-3287 at 26e145b, 1-3137 at 890dd28, 35474fa and
 // 4ca74e4, 1-3130 at b0a04a9 and 111205e, 1-2833 at 6b21d6b, 1-2770 at fea74ed, 1-2778 at 8720cf8, 1-2774 at 2ba5512, 1-2751 at 69f01a4, 1-2745 at
 // 8cbb29e) (spec 08-court1).
+// 01d5c69 (595e3d5): only two comments changed (a hand switch is carried from hand to hand around the knees and the hips,
+// game/DribbleMoves.switchCentreM in the renderer); parts 2 and 3 are Kotlin lines 3289-6645 and 6646-9424 at 01d5c69.
 // 26e145b (0a6af6d, review 2026-12-09 7.2/7.3, game/OneOnOneTakeBack): a 1-on-1 basket's or out-of-bounds ball stays on
 // the floor and drawn (oneOnOneDeadBall, its rotation / clock / rest log and oneOnOneDeadBallFrameRunnable,
 // startOneOnOneDeadBall / clearOneOnOneDeadBall, the debug log's fmtWorld and oneOnOneDrawnLog), and after it the
@@ -488,7 +490,8 @@ final class TripleShotCourtView: TripleShotWorldHostView {
         let spinAge = (now &- (human ? humanSpinAt : botSpinAt)) / 1_000_000
         let turning = spinAge >= 0 && spinAge <= 359
         // 1-on-1 world ball (owner 2026-12-02): one hand, a bounce that starts and ends in that hand, and every hand
-        // switch (crossover, behind the back, spin, a run turning round) carried through the floor (game/DribbleBall).
+        // switch (crossover, behind the back, spin, a run turning round) carried from hand to hand around the knees and the
+        // hips, not down to the floor (owner 2026-12-10, game/DribbleMoves.switchCentreM).
         let nowMs = now / 1_000_000
         let soloCrossAtMs = human ? humanVisualCrossAtMs : botCrossAt / 1_000_000
         // Owner 2026-12-03: the bounce rhythm follows the player's own running speed (game/DribbleClock); every bounce
@@ -2106,7 +2109,7 @@ final class TripleShotCourtView: TripleShotWorldHostView {
                 abs(movedX) > dp(v: 0.6) {
                 // At speed, keep the live ball on the movement-side hand instead of visually
                 // running left while the dribble keeps bouncing on the right. The change of hand is carried
-                // through the floor like a crossover instead of the ball jumping across the body.
+                // from hand to hand like a crossover instead of the ball jumping across the body.
                 // (A switch already on its way finishes first.)
                 if humanMovementHorizontalSign != humanWalkingDribbleHandSign &&
                     ASystem.nanoTime() / 1_000_000 &- humanVisualCrossAtMs > DribbleBall.CROSSOVER_MS {

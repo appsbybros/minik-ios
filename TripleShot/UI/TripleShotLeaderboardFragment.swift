@@ -1,11 +1,12 @@
 import Foundation
 
-/// Port of `ui/TripleShotLeaderboardFragment.kt` (Android 26e145b), statement by statement (spec 25 §4.2,
+/// Port of `ui/TripleShotLeaderboardFragment.kt` (Android 01d5c69), statement by statement (spec 25 §4.2,
 /// §7.2; repository spec 05 §4.11), plus `res/layout/fragment_triple_shot_leaderboard.xml` built in code
 /// (`TripleShotLeaderboardLayout`, registered for `R.layout.fragment_triple_shot_leaderboard`).
 ///
-/// The global top 20 by best score (tab 0) or by best shooting streak (tab 1). The tab labels follow the device
-/// language (Hebrew for he/iw, else English), as on Android; the empty text and the back text are string resources
+/// The global top 20 by best score (tab 0) or by best shooting streak (tab 1). The tab labels follow the configuration
+/// language (Hebrew for he/iw, else English; the texts' language since b472e60, AppLanguageContext), as on Android;
+/// the empty text and the back text are string resources
 /// (minik_swish_leaderboard_empty, minik_swish_progress_back). Android 8720cf8: a problem is shown in place of the list
 /// (`showProblem`: the leaderboardEmpty text) as OnlineProblemText's short message, never Firebase's own text
 /// (f18906f); offline the screen says so at once instead of turning the spinner forever, and a sign-in or a load that
@@ -28,6 +29,12 @@ import Foundation
 /// the chosen tab's underline a vibrant green (@color/triple_shot_vibrant_green, in the layout and in code), and the
 /// numbers window (ui/LeaderboardInfoWindow) opens with a new screen (`savedInstanceState == nil`) until "Don't show
 /// this again" is ticked.
+///
+/// Android dc8aec4 (owner 2026-12-10): a round (i) beside the title (`leaderboardInfoButton`, TripleShotControls' "info"
+/// icon, read aloud as @string/minik_swish_leaderboard_info_button) opens the numbers window at any time, ticked or not
+/// (`LeaderboardInfoWindow.show`); the window's box shows the saved choice. Its click listener holds the fragment
+/// weakly. The title is as wide as its text with 72 dp kept on both sides, so it stays centred, and the (i) sits at its
+/// end (mirrored to its left in Hebrew).
 final class TripleShotLeaderboardFragment: AFragment {
 
     private lazy var firebase: TripleShotFirebaseRepository = TripleShotFirebaseRepository()
@@ -106,6 +113,13 @@ final class TripleShotLeaderboardFragment: AFragment {
 
         // What pts, \u{1F3C0} and \u{1F9E0} mean, until "Don't show this again" is ticked (owner 2026-12-09, item 5.2).
         if savedInstanceState == nil { LeaderboardInfoWindow.showIfWanted(context: requireContext()) }
+        // The (i) beside the title opens it at any time, ticked or not (owner 2026-12-10); its box shows the saved choice.
+        let info = TripleShotLeaderboardFragment.leaderboardRequireView(view, R.id.leaderboardInfoButton, AButton.self)
+        TripleShotControls.icon(button: info, kind: "info", label: getString(R.string.minik_swish_leaderboard_info_button))
+        info.setOnClickListener { [weak self] _ in
+            guard let self else { return }
+            LeaderboardInfoWindow.show(context: requireContext())
+        }
 
         // Offline, Firebase would wait without answering and the spinner would turn forever ([OnlineProblemText]).
         if let it = OnlineProblemText.offline(requireContext()) {
@@ -231,9 +245,11 @@ enum TripleShotLeaderboardLayout {
         backgroundParams.topToTop = PARENT
         root.addView(background, backgroundParams)
 
-        // <TextView @+id/leaderboardTitle 0dp x wrap marginStart 18dp marginTop 12dp marginEnd 18dp gravity center
-        //  text @string/triple_shot_leaderboard @color/triple_shot_blue 28sp bold, start/end to parent, top to bottom of
-        //  leaderboardBackButton> (Android aada212: the title is blue, owner 2026-12-09, item 5)
+        // The title stays centred on the screen: the same room is kept on both sides for the (i) beside it.
+        // <TextView @+id/leaderboardTitle wrap x wrap marginStart 72dp marginTop 12dp marginEnd 72dp gravity center
+        //  text @string/triple_shot_leaderboard @color/triple_shot_blue 28sp bold, layout_constrainedWidth true,
+        //  start/end to parent, top to bottom of leaderboardBackButton> (Android aada212: the title is blue, owner
+        //  2026-12-09, item 5; Android dc8aec4: wrap_content, constrained, 72 dp at both sides for the (i))
         let title = ATextView()
         title.viewId = R.id.leaderboardTitle
         title.gravity = AGravity.CENTER
@@ -241,14 +257,31 @@ enum TripleShotLeaderboardLayout {
         title.setTextColor(R.color.triple_shot_blue)
         title.applyXmlTextSize(28)
         bold(title)
-        let titleParams = AConstraintLayout.LayoutParams(0, WRAP)
-        titleParams.marginStart = px(18)
+        let titleParams = AConstraintLayout.LayoutParams(WRAP, WRAP)
+        titleParams.marginStart = px(72)
         titleParams.topMargin = px(12)
-        titleParams.marginEnd = px(18)
+        titleParams.marginEnd = px(72)
+        titleParams.constrainedWidth = true
         titleParams.endToEnd = PARENT
         titleParams.startToStart = PARENT
         titleParams.topToBottom = R.id.leaderboardBackButton
         root.addView(title, titleParams)
+
+        // (i): opens what the numbers mean at any time (owner 2026-12-10), at the title's end, centred on it.
+        // <TripleShotButton @+id/leaderboardInfoButton style OutlinedButton 52dp x 52dp marginStart 2dp
+        //  contentDescription @string/minik_swish_leaderboard_info_button textAllCaps false, bottom to bottom of
+        //  leaderboardTitle, start to end of leaderboardTitle, top to top of leaderboardTitle> (Android dc8aec4; the
+        //  fragment gives it TripleShotControls' "info" icon)
+        let info = TripleShotButton(style: .OUTLINED)
+        info.viewId = R.id.leaderboardInfoButton
+        info.contentDescription = AResources.getString(R.string.minik_swish_leaderboard_info_button)
+        info.setAllCaps(false)
+        let infoParams = AConstraintLayout.LayoutParams(px(52), px(52))
+        infoParams.marginStart = px(2)
+        infoParams.bottomToBottom = R.id.leaderboardTitle
+        infoParams.startToEnd = R.id.leaderboardTitle
+        infoParams.topToTop = R.id.leaderboardTitle
+        root.addView(info, infoParams)
 
         // <com.google.android.material.tabs.TabLayout @+id/leaderboardTabs 0dp x wrap marginStart 16dp marginTop 12dp
         //  marginEnd 16dp, start/end to parent, top to bottom of leaderboardTitle, background @android:color/transparent,

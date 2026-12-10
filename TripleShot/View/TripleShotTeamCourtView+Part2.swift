@@ -1,9 +1,22 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 26e145b), LINES 4576-7547 at 26e145b (4506-7067 at 35474fa and 4ca74e4,
-// 4500-7038 at 111205e, 4455-6930
+// Port of view/TripleShotTeamCourtView.kt (Android 01d5c69), LINES 4587-7698 at 01d5c69 (4576-7547 at 26e145b, 4506-7067
+// at 35474fa and 4ca74e4, 4500-7038 at 111205e, 4455-6930
 // at b0a04a9, 4390-6792 at 6b21d6b, 4267-6568 at fea74ed, 4008-6007 at 2ba5512, 3940-5926 at 69f01a4), statement by
 // statement (spec 12-team2).
+// 01d5c69 (owner 2026-12-10, "I think in real game a throw-in can be stolen"; 4366215, ca17c01, 682bb08): the throw-in
+// pass goes through the same pass-steal rule as every pass (part 1's likeliestInterceptor, with a computer passer's aim
+// error drawn as in passBall); a stolen or deflected throw-in is the defending team's ball at once with "Pass
+// intercepted!" (stealInbound: no whistle, the clocks start at that touch). The defence guards during the inbound
+// (game/InboundDefense: startInbound rebuilds the defensive assignments and, after a basket, picks the presser; Inbound
+// has presserId and passToId; inboundJob, inboundDefenderSpot; updateInbound moves each guarding defender to his spot,
+// INBOUND_GUARD_SCALE / INBOUND_GUARD_AT_M, a denier coming from behind going round the receiver, denyApproach; a
+// placed inbound puts them there at once). The inbounder throws to the usual receiver when he is open, else to the most
+// open teammate (chooseInboundReceiver, InboundRules.chooseReceiver; inboundAimDeg looks at passToId), and walks round
+// the players in his way to the ball and out (InboundRules.wayRound). Debug-only: Kotlin's qaStealForced reads
+// `qaForceInboundSteal`, set only by the debug InboundLab; iOS has no debug launch extras (DESIGN 3), so qaStealForced
+// is always the release value, false, and throwInbound's forced branch never runs (kept statement by statement, like
+// debugForceAlley). The TRIPLE_INBOUND logs ("defence=", "choose", "stolen") are ALog (DEBUG builds only).
 // 26e145b (see part 1's header; the owner's review of 2026-12-09, items 7.2-7.5): the ball stays drawn on every whistle
 // (turnover drops it where it was: dropDeadBall; an out-of-bounds loose ball becomes the dead ball; onDraw draws it,
 // spinning as it rolls, and logBallDrawn); after a basket the ball drops through the net and bounces under the basket
@@ -1610,8 +1623,11 @@ extension TripleShotTeamCourtView {
      * After a basket the ball falls through the net and bounces to rest under the basket; after a whistle it drops from
      * the hands; out of bounds it rolls on. It is drawn all the time. The team that gets the ball then fetches it,
      * steps out of bounds and throws it in; the catch starts the possession and the shot clock.
-     * (Kotlin 26e145b L5980-6276; the stored `deadBall`, `inbound`, `returningInbounderId`, `questionCoveredCourt` and
-     * `returningInbounderUntil` are in part 1.)
+     * 01d5c69 (owner 2026-12-10): the throw-in can be stolen (game/InboundDefense; chooseInboundReceiver, throwInbound,
+     * stealInbound).
+     * (Kotlin 01d5c69 L5991-6420, 26e145b L5980-6276; the stored `deadBall`, `inbound`, `returningInbounderId`,
+     * `questionCoveredCourt` and `returningInbounderUntil` are in part 1, and Kotlin's debug-only `qaForceInboundSteal`
+     * is not ported: qaStealForced.)
      */
 
     /** The ball while nobody may play it, moving along [path] from [startedAt] (game time). */
@@ -1633,9 +1649,13 @@ extension TripleShotTeamCourtView {
         let afterBasket: Bool
         var phase: InboundRules.Phase
         var phaseAt: Int64
+        /** After a basket, the defender who picks up the receiver (InboundDefense.presser); null = all run back. */
+        let presserId: String?
+        /** Who the pass went to (InboundRules.chooseReceiver), once thrown. */
+        var passToId: String? = nil
 
         init(team: Team, inbounderId: String, receiverId: String, spot: InboundRules.Spot, afterBasket: Bool,
-             phase: InboundRules.Phase, phaseAt: Int64) {
+             phase: InboundRules.Phase, phaseAt: Int64, presserId: String?) {
             self.team = team
             self.inbounderId = inbounderId
             self.receiverId = receiverId
@@ -1643,6 +1663,7 @@ extension TripleShotTeamCourtView {
             self.afterBasket = afterBasket
             self.phase = phase
             self.phaseAt = phaseAt
+            self.presserId = presserId
         }
     }
 
@@ -1791,8 +1812,22 @@ extension TripleShotTeamCourtView {
             InboundRules.walks(inbounderToBallM: InboundRules.distanceM(ax: feet.x, az: feet.z, bx: ballPoint.x, bz: ballPoint.z),
                                ballToSpotM: InboundRules.distanceM(ax: ballPoint.x, az: ballPoint.z, bx: spot.inbounder.x, bz: spot.inbounder.z),
                                courtWasCovered: courtWasCovered)
+        // The defence (InboundDefense): each defender his own man; after a basket only one near the catch spot presses.
+        rebuildDefensiveAssignments(offenseTeam: team)
+        let defenders = actors.filter { $0.team != team }
+        let presser: Actor?
+        if afterBasket {
+            let toCatchSpot: [Float] = defenders.map { d -> Float in
+                let f = feetWorld(actor: d)
+                return InboundRules.distanceM(ax: f.x, az: f.z, bx: spot.receiver.x, bz: spot.receiver.z)
+            }
+            presser = defenders.getOrNull(InboundDefense.presser(distancesToCatchSpotM: toCatchSpot))
+        } else {
+            presser = nil
+        }
         let ib = Inbound(team: team, inbounderId: inbounder.id, receiverId: receiver.id, spot: spot, afterBasket: afterBasket,
-                         phase: walk ? InboundRules.Phase.FETCH : InboundRules.Phase.READY, phaseAt: now)
+                         phase: walk ? InboundRules.Phase.FETCH : InboundRules.Phase.READY, phaseAt: now,
+                         presserId: presser?.id)
         inbound = ib
         returningInbounderId = nil
         for it in actors {
@@ -1813,6 +1848,13 @@ extension TripleShotTeamCourtView {
             dribbleHold.ballCaught()
             inbounder.motion = Self.PICKED_UP_HOLD_MOTION
             ballVisible = true
+            // ... and each guarding defender at his spot.
+            for d in defenders {
+                if let p = inboundDefenderSpot(defender: d, ib: ib, receiver: receiver, placing: true) {
+                    d.x = TripleShotWorldCoordinates.teamSourceX(x: p.x)
+                    d.y = TripleShotWorldCoordinates.teamSourceY(z: p.z)
+                }
+            }
         }
         if team == Team.HUMAN { setControlled(id: receiver.id) }
         lastClockSeconds = Int(Self.SHOT_CLOCK_MS / 1000)
@@ -1821,7 +1863,8 @@ extension TripleShotTeamCourtView {
             "inbounder=\(inbounder.id)/\(inbounder.characterId) receiver=\(receiver.id)/\(receiver.characterId) " +
             "ball=(\(fmt2(value: ballPoint.x)),\(fmt2(value: ballPoint.z))) inbounderFeet=(\(fmt2(value: feet.x)),\(fmt2(value: feet.z))) " +
             "throwFrom=(\(fmt2(value: spot.inbounder.x)),\(fmt2(value: spot.inbounder.z))) catchAt=(\(fmt2(value: spot.receiver.x)),\(fmt2(value: spot.receiver.z))) " +
-            "outside=\(InboundRules.outside(x: spot.inbounder.x, z: spot.inbounder.z))")
+            "outside=\(InboundRules.outside(x: spot.inbounder.x, z: spot.inbounder.z)) defence=" +
+            defenceText(defenders: defenders, ib: ib))
         updateCamera(force: !cameraInitialized)
         if inbounder.hasBall { updateHeldBall() }
         invalidate()
@@ -1834,20 +1877,27 @@ extension TripleShotTeamCourtView {
         let receiverOrNil = actors.first(where: { $0.id == ib.receiverId })
         guard let inbounder = inbounderOrNil, let receiver = receiverOrNil else { inbound = nil; return }
         let ball = deadBallWorld(now: now)
-        let spotX = TripleShotWorldCoordinates.teamSourceX(x: ib.spot.inbounder.x)
-        let spotY = TripleShotWorldCoordinates.teamSourceY(z: ib.spot.inbounder.z)
         switch ib.phase {
-        // Outside the lines on purpose: the target is set directly (moveAiToward keeps targets on the court).
-        case .FETCH:
-            if let ball = ball {
-                inbounder.targetX = TripleShotWorldCoordinates.teamSourceX(x: ball.x)
-                inbounder.targetY = TripleShotWorldCoordinates.teamSourceY(z: ball.z)
+        // Outside the lines on purpose: the target is set directly (moveAiToward keeps targets on the court). He
+        // walks to the ball, then to the throw-in spot, round the other players in his way (InboundRules.wayRound).
+        case .FETCH, .STEP_OUT:
+            let walkTo: InboundRules.Point?
+            if ib.phase == InboundRules.Phase.STEP_OUT {
+                walkTo = ib.spot.inbounder
+            } else {
+                walkTo = ball.map { InboundRules.Point($0.x, $0.z) }
+            }
+            if let walkTo = walkTo {
+                let feetNow = feetWorld(actor: inbounder)
+                let bodies: [InboundRules.Point] = actors.filter { $0.id != inbounder.id }.map { a -> InboundRules.Point in
+                    let f = feetWorld(actor: a)
+                    return InboundRules.Point(f.x, f.z)
+                }
+                let way = InboundRules.wayRound(walker: InboundRules.Point(feetNow.x, feetNow.z), target: walkTo, bodies: bodies)
+                inbounder.targetX = TripleShotWorldCoordinates.teamSourceX(x: way.x)
+                inbounder.targetY = TripleShotWorldCoordinates.teamSourceY(z: way.z)
                 inbounder.travelScale = Self.INBOUND_WALK_SCALE
             }
-        case .STEP_OUT:
-            inbounder.targetX = spotX
-            inbounder.targetY = spotY
-            inbounder.travelScale = Self.INBOUND_WALK_SCALE
         default:
             inbounder.travelScale = 0
             inbounder.vx = 0
@@ -1861,9 +1911,22 @@ extension TripleShotTeamCourtView {
             moveAiToward(actor: receiver, tx: TripleShotWorldCoordinates.teamSourceX(x: ib.spot.receiver.x),
                          ty: TripleShotWorldCoordinates.teamSourceY(z: ib.spot.receiver.z), speedScale: Self.INBOUND_RECEIVER_SCALE)
         }
-        // Everybody else: the inbounding team runs up the court, the other team gets back to its basket.
-        // Not further than INBOUND_OTHERS_REACH_M up the court from the throw-in, so the inbound stays in the picture.
+        // Everybody else: the inbounding team runs up the court; the defence guards its men (InboundDefense), or after a
+        // basket mostly gets back to its basket. Not further than INBOUND_OTHERS_REACH_M up the court from the throw-in,
+        // so the inbound stays in the picture.
         for other in actors.filter({ $0.id != inbounder.id && $0.id != receiver.id }) {
+            let guardSpot: InboundRules.Point? = other.team != ib.team
+                ? inboundDefenderSpot(defender: other, ib: ib, receiver: receiver, placing: false) : nil
+            if let guardSpot = guardSpot {
+                let gx = TripleShotWorldCoordinates.teamSourceX(x: guardSpot.x)
+                let gy = TripleShotWorldCoordinates.teamSourceY(z: guardSpot.z)
+                if TeamCourtMetres.distance(sourceDx: other.x - gx, sourceDy: other.y - gy) <= Self.INBOUND_GUARD_AT_M {
+                    other.travelScale = 0
+                } else {
+                    moveAiToward(actor: other, tx: gx, ty: gy, speedScale: Self.INBOUND_GUARD_SCALE)
+                }
+                continue
+            }
             let home = roleHomeSpot(team: other.team, role: other.role, attacking: other.team == ib.team)
             let homeZ = TripleShotWorldCoordinates.team(sourceX: home.x, sourceY: home.y).z
             let nearZ = homeZ.coerceIn(ib.spot.inbounder.z - Self.INBOUND_OTHERS_REACH_M, ib.spot.inbounder.z + Self.INBOUND_OTHERS_REACH_M)
@@ -1907,7 +1970,7 @@ extension TripleShotTeamCourtView {
                 inbounder.vy = 0
                 inbounder.motion = Self.PICKED_UP_HOLD_MOTION
             case .PASS:
-                throwInbound(from: inbounder, to: receiver)
+                throwInbound(from: inbounder, to: chooseInboundReceiver(ib: ib, inbounder: inbounder, receiver: receiver))
             default:
                 break
             }
@@ -1925,7 +1988,8 @@ extension TripleShotTeamCourtView {
         guard let ib = inbound else { return nil }
         if actor.id == ib.inbounderId {
             if ib.phase == InboundRules.Phase.READY || ib.phase == InboundRules.Phase.PASS {
-                return actors.first(where: { $0.id == ib.receiverId }).map { aimTowardDeg(actor: actor, targetX: $0.x, targetY: $0.y) }
+                let target = ib.passToId ?? ib.receiverId
+                return actors.first(where: { $0.id == target }).map { aimTowardDeg(actor: actor, targetX: $0.x, targetY: $0.y) }
             }
             return Float.nan
         }
@@ -1938,12 +2002,130 @@ extension TripleShotTeamCourtView {
         return nil
     }
 
-    /** The inbound pass: never stolen (the defence is on its way back), always caught. */
+    /** What [defender] does during the inbound [ib] (InboundDefense.job), by his man in defensiveAssignments. */
+    func inboundJob(defender: Actor, ib: Inbound) -> InboundDefense.Job {
+        let man = defensiveAssignments[defender.id]
+        return InboundDefense.job(afterBasket: ib.afterBasket, guardsReceiver: man == ib.receiverId,
+                                  guardsInbounder: man == ib.inbounderId, presses: defender.id == ib.presserId)
+    }
+
+    /// The TRIPLE_INBOUND start log's `defence=` text: Kotlin
+    /// `defenders.joinToString(",") { "${it.id}:${inboundJob(it, ib)}/${defensiveAssignments[it.id]}" }`.
+    func defenceText(defenders: [Actor], ib: Inbound) -> String {
+        return defenders.map { d -> String in
+            let man = defensiveAssignments[d.id] ?? "null"
+            return "\(d.id):\(inboundJob(defender: d, ib: ib).name)/\(man)"
+        }.joined(separator: ",")
+    }
+
+    /**
+     * Where [defender] goes during the inbound [ib] (floor metres, InboundDefense), the ball being at the throw-in
+     * spot; null when he runs back to his half as before (InboundDefense.Job.RETREAT, or a man he cannot find).
+     * [placing]: he is put there at once (the court was covered), so a denial is his spot itself, not the way round
+     * the receiver to it (InboundDefense.denyApproach).
+     */
+    func inboundDefenderSpot(defender: Actor, ib: Inbound, receiver: Actor, placing: Bool) -> InboundRules.Point? {
+        let ball = ib.spot.inbounder
+        switch inboundJob(defender: defender, ib: ib) {
+        case .DENY:
+            let receiverFeet = feetWorld(actor: receiver)
+            let r = InboundRules.Point(receiverFeet.x, receiverFeet.z)
+            if placing { return InboundDefense.denySpot(receiver: r, ball: ball) }
+            let defenderFeet = feetWorld(actor: defender)
+            return InboundDefense.denyApproach(defender: InboundRules.Point(defenderFeet.x, defenderFeet.z), receiver: r, ball: ball)
+        case .GUARD_INBOUNDER:
+            let hoop = TripleShotWorldCoordinates.team(sourceX: attackingHoop(team: ib.team).footX,
+                                                       sourceY: attackingHoop(team: ib.team).footY)
+            return InboundDefense.guardInbounderSpot(inbounder: ball, hoop: InboundRules.Point(hoop.x, hoop.z))
+        case .MARK:
+            let manId = defensiveAssignments[defender.id]
+            guard let man = actors.first(where: { $0.id == manId }) else { return nil }
+            let manFeet = feetWorld(actor: man)
+            let hoop = TripleShotWorldCoordinates.team(sourceX: attackingHoop(team: ib.team).footX,
+                                                       sourceY: attackingHoop(team: ib.team).footY)
+            // As updateAiDefender's off-ball defender: more sag against a poor shooter.
+            let bestShot: Float = max(man.profile.ratings.midRange, man.profile.ratings.threePoint).toFloat()
+            let shooter01: Float = ((bestShot / 100 - 0.6) / 0.35).coerceIn(0, 1)
+            let (x, z) = TeamSpacing.offBallDefenderSpot(manX: manFeet.x, manZ: manFeet.z, hoopX: hoop.x, hoopZ: hoop.z,
+                                                         ballX: ball.x, ballZ: ball.z, shooter01: shooter01)
+            return InboundDefense.keepInside(p: InboundRules.Point(x, z))
+        case .RETREAT:
+            return nil
+        }
+    }
+
+    /**
+     * Who the inbounder throws to (InboundRules.chooseReceiver): the usual receiver when he is open, else the most open
+     * teammate, each judged by the normal pass rule (likeliestInterceptor) for a clean pass to where he stands now.
+     */
+    func chooseInboundReceiver(ib: Inbound, inbounder: Actor, receiver: Actor) -> Actor {
+        let mates = actors.filter { $0.team == ib.team }
+        let passing01 = passingSkillProxy(actor: inbounder).coerceIn(0, 1)
+        let risks: [Float] = mates.map { m -> Float in
+            if m.id == inbounder.id { return 1 }
+            return likeliestInterceptor(from: inbounder, endXM: TeamCourtMetres.metresX(sourceDx: m.x - inbounder.x),
+                                        endZM: TeamCourtMetres.metresZ(sourceDy: m.y - inbounder.y), aimErrorM: 0,
+                                        passing01: passing01).second
+        }
+        // Kotlin `mates.indexOf(receiver)` / `mates.indexOf(inbounder)`: the data-class Actor is told by identity here
+        // (ids are unique).
+        let pick = mates[InboundRules.chooseReceiver(risks: risks, preferred: mates.firstIndex(where: { $0 === receiver }) ?? -1,
+                                                     inbounder: mates.firstIndex(where: { $0 === inbounder }) ?? -1)]
+        ib.passToId = pick.id
+        // Kotlin `mates.filter { it.id != inbounder.id }.joinToString(",") { "${it.id}:${fmt2(risks[mates.indexOf(it)])}" }`.
+        var riskTexts: [String] = []
+        for (i, m) in mates.enumerated() where m.id != inbounder.id {
+            riskTexts.append("\(m.id):\(fmt2(value: risks[i]))")
+        }
+        ALog.i("TRIPLE_INBOUND", "choose team=\(ib.team.name) afterBasket=\(ib.afterBasket) usual=\(receiver.id) to=\(pick.id) risks=" +
+            riskTexts.joined(separator: ","))
+        return pick
+    }
+
+    /**
+     * Debug builds only: is this throw-in forced to be stolen (qaForceInboundSteal)? Kotlin reads the debug-only
+     * `qaForceInboundSteal`, set only by the debug InboundLab (TripleShotQaActivity extra "forceInboundSteal"); iOS has
+     * no debug launch extras (DESIGN 3), so this is always the release value, false (as debugForceAlley).
+     */
+    func qaStealForced(team: Team) -> Bool { return false }
+
+    /**
+     * The throw-in pass: the same pass-steal rule as every other pass (likeliestInterceptor, with a computer passer's aim
+     * error drawn as in passBall). Stolen or deflected, it is the defending team's ball at once (stealInbound: no
+     * whistle, the clocks start at that touch); otherwise the receiver, standing and waiting for it, catches it.
+     */
     func throwInbound(from: Actor, to: Actor) {
         let now = gameTime()
+        let passing01 = passingSkillProxy(actor: from).coerceIn(0, 1)
+        let aimErrorM = TeamPassRules.aimErrorM(tapOffsetDp: TeamPassRules.botTapOffsetDp(passing01: passing01, random01: random.nextFloat()))
+        let endXM = TeamCourtMetres.metresX(sourceDx: to.x - from.x)
+        let endZM = TeamCourtMetres.metresZ(sourceDy: to.y - from.y)
+        let (likeliest, chance) = likeliestInterceptor(from: from, endXM: endXM, endZM: endZM, aimErrorM: aimErrorM,
+                                                       passing01: passing01)
+        let forced = qaStealForced(team: from.team)
+        // Debug: with nobody near the path, the defender nearest to it takes the forced steal.
+        let interceptor: Actor?
+        if forced {
+            if let likeliest = likeliest {
+                interceptor = likeliest
+            } else {
+                interceptor = actors.filter { $0.team != from.team }.kMinBy { d -> Float in
+                    TeamPassRules.laneDistanceM(pointXM: TeamCourtMetres.metresX(sourceDx: d.x - from.x),
+                                                pointZM: TeamCourtMetres.metresZ(sourceDy: d.y - from.y), endXM: endXM, endZM: endZM)
+                }
+            }
+        } else {
+            interceptor = likeliest
+        }
+        let stolen = interceptor != nil && (forced || random.nextFloat() < chance)
         let gatherWorld = gpuWorld.actorSocket(actor: worldActor(actor: from), inFront: from.facing != TripleShotPlayerRenderer.Facing.BACK)
         let start = heldBallSourceFor(actor: from)
-        let end = heldBallSourceFor(actor: to)
+        let end: APointF
+        if stolen, let interceptor = interceptor {
+            end = heldBallSourceFor(actor: interceptor)
+        } else {
+            end = heldBallSourceFor(actor: to)
+        }
         from.hasBall = false
         from.motion = TripleShotPlayerRenderer.Motion.SHOT_MID
         from.actionLockUntil = now + 600
@@ -1955,15 +2137,42 @@ extension TripleShotTeamCourtView {
         let dx = end.x - start.x
         let dy = end.y - start.y
         let duration = (245 + ksqrt(dx * dx + dy * dy) * 0.21).toLong().coerceIn(245, 430)
-        ALog.i("TRIPLE_INBOUND", "pass from=\(from.id) to=\(to.id) " +
-            "distM=\(fmt2(value: TeamCourtMetres.distance(sourceDx: to.x - from.x, sourceDy: to.y - from.y))) ms=\(duration)")
+        // Kotlin `afterBasket=${inbound?.afterBasket}` ("null" without an inbound).
+        let afterBasketText = inbound.map { String($0.afterBasket) } ?? "null"
+        ALog.i("TRIPLE_INBOUND", "pass team=\(from.team.name) afterBasket=\(afterBasketText) from=\(from.id) to=\(to.id) " +
+            "distM=\(fmt2(value: TeamCourtMetres.distance(sourceDx: to.x - from.x, sourceDy: to.y - from.y))) ms=\(duration) " +
+            "aimErrM=\(fmt2(value: aimErrorM)) passing=\(fmt2(value: passing01)) interceptor=\(interceptor?.id ?? "null") " +
+            "interceptChance=\(fmt2(value: chance)) forced=\(forced) stolen=\(stolen)")
         animateBallArcSource(start: start, end: end, durationMs: duration, apexSource: 38, cameraArcFollow01: 0.04,
                              worldStartOverride: gatherWorld, onEnd: { [self] in
             ballInFlight = false
             ballFlightKind = BallFlightKind.NONE
             passReceiverId = nil
-            finishInbound(receiver: to)
+            if stolen, let interceptor = interceptor {
+                stealInbound(catcher: interceptor)
+            } else {
+                finishInbound(receiver: to)
+            }
         })
+    }
+
+    /**
+     * A stolen or deflected throw-in: the defending team's ball at once, no whistle, with the message of any stolen pass
+     * (passBall); the possession, the game clock and the shot clock start at this touch (giveBall).
+     */
+    func stealInbound(catcher: Actor) {
+        guard let ib = inbound else { return }
+        inbound = nil
+        returningInbounderId = ib.inbounderId
+        returningInbounderUntil = gameTime() + Self.INBOUNDER_RETURN_MS
+        possessionStartedAt = 0
+        lastLiveTick = 0
+        giveBall(actor: catcher)
+        listener?.onStatus(message: context.getString(R.string.minik_swish_team_pass_intercepted), team: catcher.team)
+        let feet = feetWorld(actor: catcher)
+        ALog.i("TRIPLE_INBOUND", "stolen team=\(ib.team.name) afterBasket=\(ib.afterBasket) by=\(catcher.id)/\(catcher.team.name) " +
+            "controlled=\(catcher.controlled) at=(\(fmt2(value: feet.x)),\(fmt2(value: feet.z))) " +
+            "possession=\(possession?.name ?? "null") shotClockFrom=\(possessionStartedAt)")
     }
 
     /** The catch: the possession and the shot clock start now (giveBall). */
@@ -3360,6 +3569,9 @@ extension TripleShotTeamCourtView {
     static let INBOUND_WALK_SCALE: Float = 0.72
     static let INBOUND_RECEIVER_SCALE: Float = 0.86
     static let INBOUND_OTHERS_SCALE: Float = 0.74
+    /** A defender guarding during an inbound (InboundDefense) moves as an off-ball defender does, and stops this near his spot. */
+    static let INBOUND_GUARD_SCALE: Float = 0.9
+    static let INBOUND_GUARD_AT_M: Float = 0.3
     /** During an inbound the other players go no further than this up the court from the throw-in (floor metres). */
     static let INBOUND_OTHERS_REACH_M: Float = 9
     /** After the catch the inbounder may still stand outside the lines this long while he steps back in. */

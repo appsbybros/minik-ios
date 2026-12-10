@@ -1,8 +1,9 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test app/src/test/.../game/InboundRulesTest.kt (Android 26e145b; new in ae68165, c8af690:
-// choosePair and walks with courtWasCovered): the same cases, numbers and tolerances. JUnit `assertEquals(expected,
+// Port of the Android unit test app/src/test/.../game/InboundRulesTest.kt (Android 01d5c69; new in ae68165, c8af690:
+// choosePair and walks with courtWasCovered; 4366215: chooseReceiver; 682bb08: wayRound): the same cases, numbers and
+// tolerances. JUnit `assertEquals(expected,
 // actual, delta)` is XCTAssertEqual with that accuracy; `Math.signum` on Float is `ksign`; `x in a..b` on Float is
 // `a <= x && x <= b`; `assertArrayEquals(intArrayOf(...), ...)` compares `[Int]`. A Kotlin call that mixes positional
 // and named arguments uses the fully labelled Swift form.
@@ -108,5 +109,55 @@ final class InboundRulesTests: XCTestCase {
     func testABlockedWalkDoesNotHoldTheGameForever() {
         XCTAssertEqual(Phase.STEP_OUT, InboundRules.next(Phase.FETCH, InboundRules.GIVE_UP_MS, 3, 0.2, 3, 2))
         XCTAssertEqual(Phase.READY, InboundRules.next(Phase.STEP_OUT, InboundRules.GIVE_UP_MS, 0, 0, 2, 2))
+    }
+
+    // Owner 2026-12-10: the throw-in can be stolen, so the inbounder looks for an open teammate.
+
+    func testTheUsualReceiverCatchesWhenHeIsOpen() {
+        // Index 0 throws; 1 is the usual receiver (the person's own player), open; 2 is even more open.
+        XCTAssertEqual(1, InboundRules.chooseReceiver(risks: [0, InboundRules.OPEN_RISK, 0], preferred: 1, inbounder: 0))
+    }
+
+    func testADeniedReceiverIsPassedOverForTheMostOpenTeammate() {
+        XCTAssertEqual(2, InboundRules.chooseReceiver(risks: [0, 0.12, 0.02, 0.06], preferred: 1, inbounder: 0))
+        // Nobody open: the least risky pass.
+        XCTAssertEqual(3, InboundRules.chooseReceiver(risks: [0, 0.12, 0.09, 0.05], preferred: 1, inbounder: 0))
+    }
+
+    func testTheInbounderNeverThrowsToHimselfAndTiesGoToTheUsualReceiver() {
+        XCTAssertEqual(2, InboundRules.chooseReceiver(risks: [0.10, 0, 0.10], preferred: 2, inbounder: 1))
+        XCTAssertEqual(1, InboundRules.chooseReceiver(risks: [0.08, 0.08, 0.08], preferred: 1, inbounder: 2))
+    }
+
+    func testTheInbounderWalksRoundTheReceiverAndHisDenierOnHisWayOut() {
+        // Sideline throw-in: the ball in the middle, the catch spot and the denial right on the straight way out.
+        let spot = InboundRules.afterWhistle(6, 1.5)
+        let walker = InboundRules.Point(0.3, 1.5)
+        let receiver = spot.receiver
+        let denier = InboundDefense.denySpot(receiver, spot.inbounder)
+        let way = InboundRules.wayRound(walker, spot.inbounder, [denier, receiver])
+        // Beside the nearer body (the receiver), clear of it, not straight at the spot.
+        XCTAssertEqual(InboundRules.PASS_BESIDE_M, InboundRules.distanceM(way.x, way.z, receiver.x, receiver.z), accuracy: 0.001)
+        XCTAssertEqual(receiver.x, way.x, accuracy: 0.001)
+        // Beside the receiver, the denier is the next body in the way; he stays on the same side of it.
+        let next = InboundRules.wayRound(way, spot.inbounder, [denier, receiver])
+        XCTAssertEqual(InboundRules.PASS_BESIDE_M, InboundRules.distanceM(next.x, next.z, denier.x, denier.z), accuracy: 0.001)
+        XCTAssertEqual((way.z - receiver.z).ksign, (next.z - denier.z).ksign)
+        // Past them, straight to the spot.
+        XCTAssertEqual(spot.inbounder, InboundRules.wayRound(InboundRules.Point(denier.x + 0.3, next.z), spot.inbounder, [denier, receiver]))
+    }
+
+    func testBodiesBesideBehindOrOnTheTargetDoNotChangeTheWay() {
+        let from = InboundRules.Point(0, 0)
+        let to = InboundRules.Point(5, 0)
+        let bodies = [InboundRules.Point(2, 1.2), InboundRules.Point(-1, 0), InboundRules.Point(5, 0.1)]
+        XCTAssertEqual(to, InboundRules.wayRound(from, to, bodies))
+        // A body just off the way is passed on its far side.
+        let way = InboundRules.wayRound(from, to, [InboundRules.Point(2, 0.4)])
+        XCTAssertEqual(0.4 - InboundRules.PASS_BESIDE_M, way.z, accuracy: 0.001)
+    }
+
+    func testInTwoOnTwoTheOnlyTeammateCatchesEvenWhenDenied() {
+        XCTAssertEqual(0, InboundRules.chooseReceiver(risks: [0.13, 0], preferred: 0, inbounder: 1))
     }
 }

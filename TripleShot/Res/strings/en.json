@@ -1,9 +1,10 @@
 {
  "language": "en",
  "source": "values-en, then values",
- "commit": "26e145b",
+ "commit": "01d5c69",
  "strings": {
   "app_name": "Shoot & Learn",
+  "app_text_language": "en",
   "daily_court_journey": "Daily court journey",
   "daily_settings": "Settings",
   "minik_swish_ai_disclaimer_short": "Content was created and edited with AI assistance and reviewed to the best of our ability. Errors may occur; this is not an official academic, educational, or professional source.",
@@ -281,6 +282,7 @@
   "minik_swish_leaderboard_empty": "No scores yet",
   "minik_swish_leaderboard_info_answers": "The most correct answers in a row",
   "minik_swish_leaderboard_info_baskets": "The most baskets in a row, without a miss",
+  "minik_swish_leaderboard_info_button": "About the numbers",
   "minik_swish_leaderboard_info_dont_show": "Don't show this again",
   "minik_swish_leaderboard_info_intro": "Each player's best results in the 60-second Shooting Challenge:",
   "minik_swish_leaderboard_info_points": "The most points in one game",

@@ -1,7 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotTeamCourtView.kt (Android 26e145b), PART 1: Kotlin lines 1-4575 at 26e145b (1-4505 at 35474fa and
-// 4ca74e4, 1-4499 at 111205e, 1-4454 at b0a04a9,
+// Port of view/TripleShotTeamCourtView.kt (Android 01d5c69), PART 1: Kotlin lines 1-4586 at 01d5c69 (1-4575 at 26e145b,
+// 1-4505 at 35474fa and 4ca74e4, 1-4499 at 111205e, 1-4454 at b0a04a9,
 // 1-4389 at 6b21d6b, 1-4266 at fea74ed, 1-4007 at 2ba5512, 1-3939 at 69f01a4), statement by statement (spec 11-team1). DESIGN 2.9 / 2.10: this file declares the class, every stored property of the WHOLE
 // Kotlin class (including the ones Kotlin declares after line 3939: lastSpeedLogAt L4907, leagueLabelColors L5336
 // and the premium* presentation timers and swishPlayedFor L5373-5375), the initialiser, every override of the whole
@@ -12,6 +12,11 @@ import Foundation
 // giveBall, the loose ball and rebound physics, updateCamera, transform, dp) is an extension.
 // The `L...` line numbers in the comments and MARKs below are the Kotlin line numbers of the earlier port (8cbb29e);
 // the code is the 69f01a4 code.
+// Ported up to Android 01d5c69 (from 26e145b), the owner's "a throw-in can be stolen" of 2026-12-10 (4366215, ca17c01,
+// 682bb08; part 2 holds most of it): passBall's interceptor search is the method likeliestInterceptor (Kotlin
+// `Pair<Actor?, Float>` -> `(first:, second:)`), shared with the throw-in. Kotlin's debug-only `qaForceInboundSteal`
+// (L6019-6023, set only by the debug InboundLab through TripleShotQaActivity's "forceInboundSteal" extra) is not
+// ported (DESIGN 3: no debug launch extras on iOS); part 2's qaStealForced is always the release value, false.
 // Ported up to Android 26e145b (from 4ca74e4), the owner's review of 2026-12-09, items 7.2-7.5 (ae68165, 97f5327, c8af690,
 // e8eb5be, db1bba9; part 2 holds most of it): in a match every restart after a dead ball is a real inbound
 // (game/InboundRules): startPossession hands over to startInbound when a ball lies dead or after a basket (the
@@ -1045,8 +1050,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
     // basket shot at; game/ReboundJumpRules). A Kotlin `HashMap<String, FloatArray>`, only read by key, set and cleared.
     var reboundWaitSpots: [String: [Float]] = [:]
 
-    // 26e145b L5989-6007 (part 2 range): the dead ball and the inbound (owner's review 2026-12-09, items 7.2 and 7.3;
-    // game/InboundRules). DeadBall / Inbound are declared in part 2.
+    // 26e145b L5989-6007 (01d5c69 L6000-6029; part 2 range): the dead ball and the inbound (owner's review 2026-12-09,
+    // items 7.2 and 7.3; game/InboundRules). DeadBall / Inbound are declared in part 2. 01d5c69's debug-only
+    // `qaForceInboundSteal` (L6019-6023, set only by the debug InboundLab) is not ported (DESIGN 3; see the header).
     var deadBall: DeadBall? = nil
     var inbound: Inbound? = nil
     /** The last inbounder may stand outside the lines until he has stepped back in (at most until [returningInbounderUntil]). */
@@ -4252,22 +4258,9 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
         setBallSource(sourceX: startSource.x, sourceY: startSource.y)
 
         // Defenders near the ball's real path (floor metres) may take it; a sloppier pass is easier to steal.
-        let endXM = TeamCourtMetres.metresX(sourceDx: landX - from.x)
-        let endZM = TeamCourtMetres.metresZ(sourceDy: landY - from.y)
-        var interceptor: Actor? = nil
-        var interceptChance: Float = 0
-        if !practiceQuiet {
-            for d in actors.filter({ $0.team != from.team }) {
-                let lane = TeamPassRules.laneDistanceM(
-                    pointXM: TeamCourtMetres.metresX(sourceDx: d.x - from.x),
-                    pointZM: TeamCourtMetres.metresZ(sourceDy: d.y - from.y), endXM: endXM, endZM: endZM)
-                let c = TeamPassRules.interceptionChance(defenderSkill01: interceptionChance(actor: d), laneM: lane,
-                                                         aimErrorM: aimErrorM, passing01: passing01,
-                                                         levelScale: defenseFor(defender: d).interceptionScale) *
-                    TeamDefenseLevels.stealScale(defenderIsComputer: !d.controlled, ballIsComputers: !from.controlled)
-                if c > interceptChance { interceptChance = c; interceptor = d }
-            }
-        }
+        let (interceptor, interceptChance) = likeliestInterceptor(from: from, endXM: TeamCourtMetres.metresX(sourceDx: landX - from.x),
+                                                                  endZM: TeamCourtMetres.metresZ(sourceDy: landY - from.y),
+                                                                  aimErrorM: aimErrorM, passing01: passing01)
         let intercepted = interceptor != nil && random.nextFloat() < interceptChance
         let offLine = aimErrorM > 0.05 || leadX != 0 || leadY != 0
         passReceiverRuns = !intercepted && aimErrorM > 0.25 && !to.controlled
@@ -4364,6 +4357,32 @@ final class TripleShotTeamCourtView: TripleShotWorldHostView {
                 }
             })
         })
+    }
+
+    /**
+     * The pass-steal rule of every pass in the team game (passBall and the throw-in): of the defenders near the ball's
+     * path from [from] to ([endXM], [endZM]) floor metres from him, the one most likely to take it and that chance
+     * (TeamPassRules.interceptionChance by his stealing, his distance to the path, the pass's [aimErrorM] and the
+     * passer's [passing01], scaled by the defence level and TeamDefenseLevels.stealScale). (null, 0) when nobody can.
+     * Kotlin `Pair<Actor?, Float>`.
+     */
+    func likeliestInterceptor(from: Actor, endXM: Float, endZM: Float, aimErrorM: Float,
+                              passing01: Float) -> (first: Actor?, second: Float) {
+        var interceptor: Actor? = nil
+        var interceptChance: Float = 0
+        if !practiceQuiet {
+            for d in actors.filter({ $0.team != from.team }) {
+                let lane = TeamPassRules.laneDistanceM(
+                    pointXM: TeamCourtMetres.metresX(sourceDx: d.x - from.x),
+                    pointZM: TeamCourtMetres.metresZ(sourceDy: d.y - from.y), endXM: endXM, endZM: endZM)
+                let c = TeamPassRules.interceptionChance(defenderSkill01: interceptionChance(actor: d), laneM: lane,
+                                                         aimErrorM: aimErrorM, passing01: passing01,
+                                                         levelScale: defenseFor(defender: d).interceptionScale) *
+                    TeamDefenseLevels.stealScale(defenderIsComputer: !d.controlled, ballIsComputers: !from.controlled)
+                if c > interceptChance { interceptChance = c; interceptor = d }
+            }
+        }
+        return (first: interceptor, second: interceptChance)
     }
 
     /** Lead of a computer teammate's pass to the running person, in source units (0 for every other pass). */

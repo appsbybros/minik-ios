@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of ui/BasketballJourneyActivity.kt (Android 26e145b), statement by statement (spec 25 sections 4.3,
+// Port of ui/BasketballJourneyActivity.kt (Android 01d5c69), statement by statement (spec 25 sections 4.3,
 // 4.4, 6.2, 7.3, 8.1-8.11): the Daily Court Journey (brief, list, game, result pages) and the app's Settings page, every
 // view built in code as in Kotlin, the game page driving an embedded TripleShotTeamCourtView in practice mode.
 //
@@ -41,6 +41,10 @@ import Foundation
 // - 26e145b (aada212, e1aab01; review of 2026-12-09, item 4): Settings has My progress's background (`card`'s
 //   `standardBackground`: warm white #FFFDF5 with the court picture at 22 %), and the status bar over it is the same
 //   warm white with dark icons. The journey pages keep their gradient and the ink status bar.
+// - b472e60 (owner 2026-12-10, punctuation at the wrong end): `attachBaseContext` gives the screen its texts' language
+//   whatever the device's (AppLanguageContext.wrap; AActivity.performCreate calls it before onCreate), so `he`, the
+//   decor's direction and the String.format locale follow the texts; `onConfigurationChanged` keeps Java's default
+//   language the texts' (AppLanguageContext.keepDefault).
 
 final class BasketballJourneyActivity: AActivity {
     // Kotlin: `getSharedPreferences(if (qa) "basketball_journey_qa" else "basketball_journey", 0)`.
@@ -69,6 +73,8 @@ final class BasketballJourneyActivity: AActivity {
     private var tone: AToneGenerator? = nil
     private let ink = argbInt(0xff243850); private let blue = argbInt(0xffb9ebf4); private let gold = argbInt(0xffffd578)
     private func dp(v: Int) -> Int { return (v.toFloat() * resources.displayMetrics.density).toInt() }
+    /** The screen in its texts' language, whatever the device's (AppLanguageContext). */
+    override func attachBaseContext(_ newBase: AContext) { super.attachBaseContext(AppLanguageContext.wrap(newBase)) }
 
     override func onCreate(_ savedInstanceState: ABundle?) {
         super.onCreate(savedInstanceState)
@@ -95,7 +101,7 @@ final class BasketballJourneyActivity: AActivity {
     override func onResume() { super.onResume(); resumed = true; if page == "game" && ready && !paused { restartPossession() } }
     override func onPause() { resumed = false; save(); court?.clearForQuestion(); tone?.release(); tone = nil; super.onPause() }
     override func onDestroy() { generation += 1; court?.practiceAction = nil; court?.clearForQuestion(); tone?.release(); super.onDestroy() }
-    override func onConfigurationChanged(_ newConfig: AConfiguration) { super.onConfigurationChanged(newConfig); court?.requestLayout() }
+    override func onConfigurationChanged(_ newConfig: AConfiguration) { super.onConfigurationChanged(newConfig); AppLanguageContext.keepDefault(self); court?.requestLayout() }
 
     private func content(view: AView) {
         let frame = AFrameLayout(); frame.setBackgroundColor(ink); frame.addView(view, AFrameLayout.LayoutParams(-1, -1))

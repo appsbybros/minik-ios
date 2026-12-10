@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 26e145b), statement by statement (spec 17-teamfrag).
+// Port of `ui/TripleShotTeamMatchFragment.kt` (Android 01d5c69), statement by statement (spec 17-teamfrag).
+// f443b0e: the match's bars are ui/GameSystemBars, shared with 1-on-1 (`configureTeamEdgeToEdge` hides the navigation,
+// on iOS the home indicator); `restoreSystemBars` (onDestroyView) uses the activity's window directly, without the
+// isAdded check that skipped it for a fragment being removed, so the menus get the navigation back after a team game.
 // aa226db: the question card's title is #287BD6, blue like the topic heading of the other question cards (review
 // 2026-12-09, item 1.1; was #7042B8).
 // 111205e (9b10934): the league score lines are ui/ScoreCell: a team name and its score share a line only when both
@@ -2112,34 +2115,18 @@ final class TripleShotTeamMatchFragment: AFragment {
         showTeamIntro()
     }
 
+    // Team mode draws edge-to-edge in BOTH orientations. Keeping Android's triangle/circle/
+    // square bar visible only in landscape wasted court space and contradicted portrait.
+    // Shared with 1-on-1 (GameSystemBars).
     private func configureTeamEdgeToEdge() {
-        let window = requireActivity().window
-        AWindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = AColor.TRANSPARENT
-        window.navigationBarColor = AColor.TRANSPARENT
-        let controller = AWindowCompat.getInsetsController(window, window.decorView)
-        controller.isAppearanceLightStatusBars = false
-        controller.isAppearanceLightNavigationBars = false
-        controller.systemBarsBehavior =
-            AWindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        // Team mode draws edge-to-edge in BOTH orientations. Keeping Android's triangle/circle/
-        // square bar visible only in landscape wasted court space and contradicted portrait.
-        controller.hide(AWindowInsetsCompat.navigationBars())
-        // `Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q`: always true (AndroidKit models a current Android).
-        window.isNavigationBarContrastEnforced = false
+        GameSystemBars.hideForPlay(requireActivity().window)
     }
 
+    // Called from onDestroyView, where a fragment being removed is no longer isAdded: the check skipped this and
+    // Android's navigation stayed hidden on the menus after a game (2026-12-10). The activity is still there.
     private func restoreSystemBars() {
-        if !isAdded { return }
-        let window = requireActivity().window
-        AWindowCompat.setDecorFitsSystemWindows(window, true)
-        window.navigationBarColor = AColor.parseColor("#101820")
-        let controller = AWindowCompat.getInsetsController(window, window.decorView)
-        controller.isAppearanceLightStatusBars = false
-        controller.isAppearanceLightNavigationBars = false
-        controller.show(AWindowInsetsCompat.navigationBars())
-        // `Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q`: always true.
-        window.isNavigationBarContrastEnforced = false
+        guard let window = activity?.window else { return }
+        GameSystemBars.restore(window)
     }
 
     private func leaveToHome() {

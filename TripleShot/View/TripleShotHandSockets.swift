@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotHandSockets.kt (Android 26e145b, new in ac5edd6), statement by statement. 6b21d6b (30884dd,
+// Port of view/TripleShotHandSockets.kt (Android 01d5c69, new in ac5edd6), statement by statement. 01d5c69 (eaae06b):
+// Maya's front mid shot palms are above her forehead (woman_dark_shot_front_mid's new picture). 6b21d6b (30884dd,
 // 2720e9a, 7a66b3d, 9936142): `hands` falls back to the three-quarter pictures (BasketballDiagonalArt) and the drawn
 // left-side pictures (BasketballLeftArt); the reaching side of the front and back steal pictures (`stealReachSide`),
 // the ball in three of Dunkicorn's shot pictures (`shotBall`) and Flare's two side pictures drawn facing left
@@ -287,7 +288,8 @@ enum TripleShotHandSockets {
         R.drawable.woman_dark_shot_back_low: [0.35, 0.45, 0.65, 0.45, 0],
         R.drawable.woman_dark_shot_back_mid: [0.37, 0.12, 0.62, 0.12, 0],
         R.drawable.woman_dark_shot_front_low: [0.38, 0.47, 0.60, 0.47, 0],
-        R.drawable.woman_dark_shot_front_mid: [0.41, 0.22, 0.60, 0.22, 0],
+        // Owner 2026-12-10: the picture now holds the ball above the forehead (was at the chin, the ball over her face).
+        R.drawable.woman_dark_shot_front_mid: [0.35, 0.057, 0.60, 0.059, 0],
         R.drawable.woman_dark_shot_side_low: [0.85, 0.42, 0.90, 0.41, 1],
         R.drawable.woman_dark_shot_side_mid: [0.86, 0.27, 0.90, 0.24, 1]
     ]

@@ -553,6 +553,31 @@ final class LiveTests: XCTestCase {
                        AResources.getString(R.string.triple_shot_leaderboard))
         // Android aada212 (owner 2026-12-09, item 5): a blue title.
         XCTAssertEqual(find(root, R.id.leaderboardTitle, ATextView.self)?.currentTextColor, R.color.triple_shot_blue)
+        // Android dc8aec4 (owner 2026-12-10): the title is as wide as its text, centred with 72 dp kept on both sides,
+        // and the (i) (52 x 52 dp, 2 dp after the title's end, centred on it) opens the numbers window at any time.
+        let titleParams = find(root, R.id.leaderboardTitle, ATextView.self)?.layoutParams as? AConstraintLayout.LayoutParams
+        XCTAssertEqual(titleParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(titleParams?.constrainedWidth, true)
+        XCTAssertEqual(titleParams?.marginStart, px(72))
+        XCTAssertEqual(titleParams?.marginEnd, px(72))
+        XCTAssertEqual(titleParams?.startToStart, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(titleParams?.endToEnd, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(titleParams?.topToBottom, R.id.leaderboardBackButton)
+        let info = find(root, R.id.leaderboardInfoButton, AButton.self)
+        XCTAssertNotNil(info as? TripleShotButton)
+        XCTAssertEqual(info?.contentDescription, AResources.getString(R.string.minik_swish_leaderboard_info_button))
+        let infoParams = info?.layoutParams as? AConstraintLayout.LayoutParams
+        XCTAssertEqual(infoParams?.width, px(52))
+        XCTAssertEqual(infoParams?.height, px(52))
+        XCTAssertEqual(infoParams?.marginStart, px(2))
+        XCTAssertEqual(infoParams?.startToEnd, R.id.leaderboardTitle)
+        XCTAssertEqual(infoParams?.topToTop, R.id.leaderboardTitle)
+        XCTAssertEqual(infoParams?.bottomToBottom, R.id.leaderboardTitle)
+        // XML order: the background, the title, the (i), the tabs, the list, the progress, the empty text, the X.
+        let group = root as! AViewGroup
+        XCTAssertEqual(kuntil(0, group.childCount).map { group.getChildAt($0)?.viewId ?? "" },
+                       ["", R.id.leaderboardTitle, R.id.leaderboardInfoButton, R.id.leaderboardTabs, R.id.leaderboardList,
+                        R.id.leaderboardProgress, R.id.leaderboardEmpty, R.id.leaderboardBackButton])
         XCTAssertNotNil(find(root, R.id.leaderboardTabs, ATabLayout.self))
         XCTAssertNotNil(find(root, R.id.leaderboardList, ARecyclerView.self))
         XCTAssertEqual(find(root, R.id.leaderboardProgress, AProgressBar.self)?.visibility, AView.VISIBLE)
@@ -565,6 +590,29 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(back?.layoutParams?.width, px(52))
         XCTAssertEqual((back?.layoutParams as? AConstraintLayout.LayoutParams)?.topMargin, px(19))
         XCTAssertEqual(find(root, R.id.leaderboardList, ARecyclerView.self)?.paddingBottom, px(12))
+    }
+
+    /// Android dc8aec4: TripleShotControls.icon's kind "info" is the round (i) (R.drawable.triple_info, a dot over a bar),
+    /// not the "?" of every other kind it does not name; the button keeps its label for VoiceOver and shows no text.
+    func testInfoIconKindDrawsTheTripleInfoDrawable() {
+        let label = AResources.getString(R.string.minik_swish_leaderboard_info_button)
+        let info = TripleShotButton(style: .OUTLINED)
+        TripleShotControls.icon(button: info, kind: "info", label: label)
+        let help = TripleShotButton(style: .OUTLINED)
+        TripleShotControls.icon(button: help, kind: "help", label: label)
+        XCTAssertEqual(info.contentDescription, label)
+        XCTAssertEqual(info.text, "")
+        func pixels(_ drawable: ADrawable?) -> [Int] {
+            let bitmap = ABitmap.createBitmap(28, 28, .ARGB_8888)
+            drawable?.setBounds(0, 0, 28, 28) // 1 px per viewport unit
+            drawable?.draw(ACanvas(bitmap))
+            var out = [Int](repeating: 0, count: 28 * 28)
+            bitmap.getPixels(&out, 0, 28, 0, 0, 28, 28)
+            return out
+        }
+        XCTAssertNotNil(info.icon)
+        XCTAssertEqual(pixels(info.icon), pixels(ContextCompat_getDrawable(R.drawable.triple_info)))
+        XCTAssertNotEqual(pixels(info.icon), pixels(help.icon))
     }
 
     /// Android 6c38131: TripleShotLeaderboardFragment calls `applyGameplayInsets(view, window)`, which pads the whole

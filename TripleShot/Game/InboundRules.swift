@@ -1,8 +1,10 @@
 import Foundation
 
-// Port of game/InboundRules.kt (Android 26e145b; new in ae68165, 97f5327: the inbounder stands OUTSIDE_M = 1 m behind
+// Port of game/InboundRules.kt (Android 01d5c69; new in ae68165, 97f5327: the inbounder stands OUTSIDE_M = 1 m behind
 // the line and waits up to MAX_RECEIVER_WAIT_MS = 2.5 s for the receiver; c8af690: choosePair and walks with
-// courtWasCovered), statement by statement (Kotlin lines 1-199).
+// courtWasCovered; 4366215: the throw-in can be stolen, OPEN_RISK and chooseReceiver; 682bb08: the inbounder walks
+// round the players in his way, IN_THE_WAY_M, PASS_BESIDE_M and wayRound), statement by statement (Kotlin lines
+// 1-268; 1-199 at 26e145b).
 // - Kotlin `object InboundRules` -> an enum with static members (`const val` -> `static let`, `Long` -> `Int64`);
 //   `enum class Phase` -> a `String, KotlinEnum` enum; `data class Point` / `Spot` -> Hashable structs with the
 //   Kotlin labels and their positional constructor forms.
@@ -26,11 +28,18 @@ import Foundation
  * 2. [Phase.STEP_OUT] he carries it out of bounds, to [Spot.inbounder]: behind the end line beside the basket after a
  *    basket ([afterBasket]), else the nearest point outside the lines ([afterWhistle]);
  * 3. [Phase.READY] he faces the court while the receiver comes to [Spot.receiver] (or a short moment passes);
- * 4. [Phase.PASS] he passes it in; the catch starts the possession and the shot clock (24 s from the touch, as in
- *    basketball). Nobody may steal the inbound pass: the defence runs back to its half meanwhile.
+ * 4. [Phase.PASS] he passes it in to the most open teammate ([chooseReceiver]); the catch starts the possession and the
+ *    shot clock (24 s from the touch, as in basketball).
  *
- * Who: on the person's team a computer teammate inbounds and the person's own player receives (the person only has to
- * be ready: [chooseInbounder]); on the computer's team the point guard receives.
+ * The throw-in can be stolen, as in a real game (owner 2026-12-10): the pass goes through the same rule as every other
+ * pass in the team game (TeamPassRules.interceptionChance: the defenders near the ball's path, their stealing, the
+ * passer's passing and his aim). Meanwhile the defence guards as in a half-court possession after a whistle, and mostly
+ * runs back after a basket (InboundDefense). A stolen or deflected throw-in is the defending team's ball at once, no
+ * whistle; the clocks start at that touch too.
+ *
+ * Who: on the person's team a computer teammate inbounds and the person's own player is the usual receiver (the person
+ * only has to be ready: [chooseInbounder]); on the computer's team the point guard. When the usual receiver is not open
+ * the inbounder throws to the most open teammate instead ([chooseReceiver]).
  *
  * Positions are the team court's floor metres from the middle of the court (x sideways, z along the court, as
  * TripleShotWorldCoordinates.team); the court's lines are [TeamCourtFloor]. Pure rules for the iOS port.
@@ -197,6 +206,32 @@ enum InboundRules {
     }
 
     /**
+     * A teammate is open for the throw-in when the pass to him would be stolen at most this often (the most likely
+     * defender's chance by the normal pass rule, TeamPassRules.interceptionChance, for a clean pass): about a defender
+     * 1 m off the ball's path. A defender in the path (a denial) gives about 0.05 to 0.15.
+     */
+    static let OPEN_RISK: Float = 0.03
+
+    /**
+     * Who catches the throw-in, as an index into [risks]: for each player of the inbounding team, the chance the pass to
+     * him would be stolen (the normal pass rule; the [inbounder]'s own entry is ignored). The usual receiver
+     * [preferred] (the person's own player on the person's team, the point guard on the computer's) when he is open
+     * ([OPEN_RISK]); otherwise the most open teammate (a computer inbounder looks for an open player), the usual
+     * receiver on a tie. Returns [preferred] when there is nobody else.
+     */
+    static func chooseReceiver(risks: [Float], preferred: Int, inbounder: Int) -> Int {
+        // Kotlin `preferred in risks.indices && preferred != inbounder`.
+        let preferredOk = preferred >= 0 && preferred < risks.count && preferred != inbounder
+        if preferredOk && risks[preferred] <= OPEN_RISK { return preferred }
+        var best = preferredOk ? preferred : -1
+        for i in risks.indices {
+            if i == inbounder { continue }
+            if best < 0 || risks[i] < risks[best] { best = i }
+        }
+        return best < 0 ? preferred : best
+    }
+
+    /**
      * Does the inbounder walk to the ball and then to the spot, or start at the spot with the ball? He always walks
      * while the court is in view (nobody jumps across the court); only when a question covered the court
      * ([courtWasCovered]) and the walk would be longer than [MAX_WALK_M] does he start at the spot.
@@ -237,6 +272,49 @@ enum InboundRules {
         }
     }
 
+    /** A body nearer than this to the inbounder's straight way (floor metres; two bodies' gap is 0.88 m) is in the way ... */
+    static let IN_THE_WAY_M: Float = 0.95
+
+    /** ... and he passes it this far to its side. */
+    static let PASS_BESIDE_M: Float = 1.1
+
+    /**
+     * Where the inbounder walks now on his way from [walker] to [target] (the ball, then the throw-in spot), past the
+     * other players' feet [bodies] (owner 2026-12-10: on a sideline throw-in the receiver's catch spot, and now his
+     * denying defender, stand right on the straight way out, and the inbounder stayed stuck against them until
+     * [GIVE_UP_MS]): the target itself, or, when a body ahead is in the way ([IN_THE_WAY_M]), a point beside the
+     * nearest such body ([PASS_BESIDE_M]) on the side of the way it is not on. A body on the target itself is ignored.
+     */
+    static func wayRound(walker: Point, target: Point, bodies: [Point]) -> Point {
+        let dx: Float = target.x - walker.x
+        let dz: Float = target.z - walker.z
+        let len = khypot(dx, dz)
+        if len < 0.001 { return target }
+        let ux: Float = dx / len
+        let uz: Float = dz / len
+        var nearest = -1
+        var nearestAlong: Float = 0
+        var nearestSide: Float = 0
+        for i in bodies.indices {
+            let bx: Float = bodies[i].x - walker.x
+            let bz: Float = bodies[i].z - walker.z
+            let along: Float = bx * ux + bz * uz
+            // The left of the way is (-uz, ux).
+            let side: Float = bx * -uz + bz * ux
+            if along <= 0 || along >= len - AT_SPOT_M || abs(side) >= IN_THE_WAY_M { continue }
+            if nearest < 0 || along < nearestAlong {
+                nearest = i
+                nearestAlong = along
+                nearestSide = side
+            }
+        }
+        if nearest < 0 { return target }
+        let pass: Float = nearestSide >= 0 ? -PASS_BESIDE_M : PASS_BESIDE_M
+        let x: Float = bodies[nearest].x - uz * pass
+        let z: Float = bodies[nearest].z + ux * pass
+        return Point(x, z)
+    }
+
     /** Is the point ([x], [z]) outside the court's lines? */
     static func outside(x: Float, z: Float) -> Bool {
         return abs(x) > TeamCourtFloor.SIDELINE_M || abs(z) > TeamCourtFloor.END_LINE_M
@@ -254,6 +332,9 @@ enum InboundRules {
     static func choosePair(_ distancesToBallM: [Float], _ preferredReceiver: Int, _ receiverFixed: Bool) -> [Int] {
         return choosePair(distancesToBallM: distancesToBallM, preferredReceiver: preferredReceiver, receiverFixed: receiverFixed)
     }
+    static func chooseReceiver(_ risks: [Float], _ preferred: Int, _ inbounder: Int) -> Int {
+        return chooseReceiver(risks: risks, preferred: preferred, inbounder: inbounder)
+    }
     static func walks(_ inbounderToBallM: Float, _ ballToSpotM: Float, _ courtWasCovered: Bool) -> Bool {
         return walks(inbounderToBallM: inbounderToBallM, ballToSpotM: ballToSpotM, courtWasCovered: courtWasCovered)
     }
@@ -265,6 +346,9 @@ enum InboundRules {
                      _ inbounderToSpotM: Float, _ receiverToSpotM: Float) -> Phase {
         return next(phase: phase, msInPhase: msInPhase, inbounderToBallM: inbounderToBallM, ballHeightM: ballHeightM,
                     inbounderToSpotM: inbounderToSpotM, receiverToSpotM: receiverToSpotM)
+    }
+    static func wayRound(_ walker: Point, _ target: Point, _ bodies: [Point]) -> Point {
+        return wayRound(walker: walker, target: target, bodies: bodies)
     }
     static func outside(_ x: Float, _ z: Float) -> Bool { return outside(x: x, z: z) }
     static func distanceM(_ ax: Float, _ az: Float, _ bx: Float, _ bz: Float) -> Float {

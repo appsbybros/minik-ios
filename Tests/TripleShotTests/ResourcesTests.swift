@@ -137,8 +137,10 @@ final class ResourcesTests: XCTestCase {
         // _points_answer_and_basket / _points_basket_only / _points_answer_only / _points_none in place of
         // minik_swish_feedback_answer_correct / _answer_wrong / _points; the leaderboard's numbers window
         // minik_swish_leaderboard_info_title / _intro / _points_badge / _points / _baskets / _answers / _tabs / _dont_show.
-        XCTAssertEqual(AResources.hebrew.strings.count, 653)
-        XCTAssertEqual(AResources.english.strings.count, 653)
+        // Android 01d5c69 (2026-12-10): + 2. The leaderboard's (i) button minik_swish_leaderboard_info_button and the
+        // marker app_text_language ("he" / "en": the language of the folder the texts came from).
+        XCTAssertEqual(AResources.hebrew.strings.count, 655)
+        XCTAssertEqual(AResources.english.strings.count, 655)
         XCTAssertEqual(Set(AResources.hebrew.strings.keys), Set(AResources.english.strings.keys))
         XCTAssertEqual(AResources.hebrew.language, "he")
         XCTAssertEqual(AResources.english.language, "en")
@@ -403,10 +405,12 @@ final class ResourcesTests: XCTestCase {
         XCTAssertEqual(android.R.attr.state_pressed, 16842919)
         XCTAssertEqual(android.R.layout.simple_spinner_item, "android:simple_spinner_item")
         // Android b0a04a9: + liveSetupScroll (fragment_triple_shot_live_setup.xml). Android 26e145b: + gameBottomBar and
-        // gameExitButton (fragment_triple_shot_game.xml, the How to shoot / Exit game row).
-        XCTAssertEqual(AResourceIndex.id.count, 130)
-        XCTAssertEqual(AResourceIndex.xmlDrawables, ["triple_help", "triple_pause", "triple_play", "triple_shot_answer_idle",
-                                                     "triple_shot_answer_selected", "triple_shot_feedback_panel", "triple_shot_panel"])
+        // gameExitButton (fragment_triple_shot_game.xml, the How to shoot / Exit game row). Android 01d5c69: +
+        // leaderboardInfoButton (fragment_triple_shot_leaderboard.xml, the (i) beside the title).
+        XCTAssertEqual(AResourceIndex.id.count, 131)
+        XCTAssertEqual(AResourceIndex.xmlDrawables, ["triple_help", "triple_info", "triple_pause", "triple_play",
+                                                     "triple_shot_answer_idle", "triple_shot_answer_selected",
+                                                     "triple_shot_feedback_panel", "triple_shot_panel"])
     }
 
     func testColorsAreAapt2ArgbValues() {
@@ -560,7 +564,7 @@ final class ResourcesTests: XCTestCase {
         let data = try Data(contentsOf: AResources.resURL.appendingPathComponent("android-source.json"))
         let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let android = try XCTUnwrap(manifest["android"] as? [String: Any])
-        XCTAssertEqual(android["commit"] as? String, "26e145b")
+        XCTAssertEqual(android["commit"] as? String, "01d5c69")
         let files = try XCTUnwrap(manifest["files"] as? [String: String])
         // Android 69f01a4: basket_swish.wav became the net swish, rim and backboard sounds (.ogg -> .caf), and 12 new
         // topic banks (Bagrut, Psychometric, SAT) in each language. Android 2ba5512: four new court pictures. Android

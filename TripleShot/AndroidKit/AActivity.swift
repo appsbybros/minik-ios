@@ -293,8 +293,32 @@ final class AConfiguration: CustomStringConvertible {
     /// The configuration of the app window. Updated by AActivityHost on size/orientation and trait changes.
     nonisolated(unsafe) static var current: AConfiguration = AConfiguration.makeFallback()
 
-    /// `AConfiguration.locales[0]` (DESIGN 2.7): the device locales of the current configuration.
+    /// `AConfiguration.locales[0]` (DESIGN 2.7): the device locales of the current configuration (or the context
+    /// locale, `contextLocale`).
     static var locales: ALocaleList { current.locales }
+
+    /// The locale the activities' contexts were given in place of the device's languages: Android b472e60's
+    /// AppLanguageContext.wrap (Configuration.setLocale + Context.createConfigurationContext in attachBaseContext).
+    /// Android gives each activity that context; iOS has one configuration for the whole app (AContextResources.shared),
+    /// so it is the app's from then on and every later configuration (a rotation, a trait change) keeps it. nil = the
+    /// device's languages.
+    nonisolated(unsafe) private(set) static var contextLocale: ALocale?
+
+    /// Gives the app's configuration `locale` as its only language (Configuration.setLocale), its layout direction
+    /// included; nil gives it the device's languages again.
+    static func setContextLocale(_ locale: ALocale?) {
+        contextLocale = locale
+        let c = current
+        current = AConfiguration(orientation: c.orientation, screenWidthDp: c.screenWidthDp, screenHeightDp: c.screenHeightDp,
+                                 smallestScreenWidthDp: c.smallestScreenWidthDp, densityDpi: c.densityDpi,
+                                 fontScale: c.fontScale, uiMode: c.uiMode, locales: contextLocales())
+    }
+
+    /// The configuration's languages: the context locale alone, else the device's.
+    private static func contextLocales() -> ALocaleList {
+        if let locale = contextLocale { return ALocaleList([locale]) }
+        return ALocaleList.getDefault()
+    }
 
     /// Builds the configuration of a window of `size` points (iOS points = Android dp).
     static func make(windowSize size: CGSize, screenSize: CGSize, scale: CGFloat, dark: Bool) -> AConfiguration {
@@ -305,7 +329,7 @@ final class AConfiguration: CustomStringConvertible {
         return AConfiguration(orientation: w <= h ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE,
                               screenWidthDp: w, screenHeightDp: h, smallestScreenWidthDp: smallest,
                               densityDpi: Int((scale * 160).rounded()), fontScale: 1,
-                              uiMode: UI_MODE_TYPE_NORMAL | night, locales: ALocaleList.getDefault())
+                              uiMode: UI_MODE_TYPE_NORMAL | night, locales: contextLocales())
     }
 
     private static func makeFallback() -> AConfiguration {
@@ -1542,6 +1566,11 @@ class AActivity: UIViewController, AContext, ALifecycleOwner {
 
     // MARK: Android lifecycle (override points; call super)
 
+    /// ContextWrapper.attachBaseContext(newBase), called by Activity.attach before onCreate (`performCreate`). The
+    /// activity is its own context on iOS and the resources are the app's (AContextResources.shared), so the base keeps
+    /// nothing: an override acts through what it calls (Android b472e60: AppLanguageContext.wrap).
+    func attachBaseContext(_ newBase: AContext) {}
+
     /// Activity.onCreate. Super attaches the FragmentManager, inflates `contentLayoutId` and creates the fragments.
     func onCreate(_ savedInstanceState: ABundle?) {
         mCalled = true
@@ -1654,6 +1683,8 @@ class AActivity: UIViewController, AContext, ALifecycleOwner {
 
     func performCreate() {
         if isCreatedState { return }
+        // Activity.attach: the base context first.
+        attachBaseContext(self)
         mCalled = false
         onCreate(nil)
         checkSuper("onCreate")

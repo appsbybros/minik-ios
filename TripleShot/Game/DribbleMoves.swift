@@ -1,7 +1,8 @@
 import Foundation
 
-// Port of game/DribbleMoves.kt (Android 6b21d6b; new in 30884dd, the three-quarter body in 5ad176d), statement by
-// statement: DribbleMoves, DribbleRhythm, DribbleClock and DribbleHand.
+// Port of game/DribbleMoves.kt (Android 01d5c69; new in 30884dd, the three-quarter body in 5ad176d), statement by
+// statement: DribbleMoves, DribbleRhythm, DribbleClock and DribbleHand. 01d5c69 (595e3d5): a hand switch carries the
+// ball from hand to hand at knee-to-hip height, not down to the floor (SWITCH_LOW_SHARE, switchDip01, switchCentreM).
 // - Kotlin `object`s -> enums with static members (`const val` -> `static let`); `class DribbleClock` -> a final class
 //   (its companion's private constants are internal `static let`s, `Long` -> `Int64`, `Long.MIN_VALUE` -> `Int64.min`).
 // - Every function has the labelled form (the Kotlin parameter names) and the positional form, with the Kotlin default
@@ -60,6 +61,37 @@ enum DribbleMoves {
         return (first: fx * aheadM, second: fz * aheadM + fx * fx * nearM)
     }
 
+    /**
+     * Owner 2026-12-10 (video of 2026-12-09 at 0:52.4, Mia seen from behind): a hand switch took the ball down to the
+     * floor halfway between the hands, so a crossover behind the body was drawn low, between the legs. Now the ball
+     * goes from one hand to the other at a natural height, without touching the floor: in the hand at both ends, and at
+     * the middle of the move its centre is this share of its height in the hands. The dribbling hands of the pictures
+     * hang at the thighs, so the ball then fills the space from the knees to the hips.
+     */
+    static let SWITCH_LOW_SHARE: Float = 0.90
+
+    /**
+     * How far the ball has gone down from the hands' height during a hand switch at [t01] (0 = in the first hand, 1 = in
+     * the other): 0 while a hand still holds it (the first and the last [DribbleBall.HAND_SHARE] / 2 of the move, as the
+     * sideways path [DribbleBall.crossLateral01]), 1 at the middle, a smooth arc in between.
+     */
+    static func switchDip01(t01: Float) -> Float {
+        let t = t01.coerceIn(0, 1)
+        let half = DribbleBall.HAND_SHARE / 2
+        if t <= half || t >= 1 - half { return 0 }
+        return ksin((t - half) / (1 - DribbleBall.HAND_SHARE) * Float(Double.pi))
+    }
+
+    /**
+     * Height of the ball's centre above the feet during a hand switch at [t01], for a ball whose centre is [fromCentreM]
+     * high in the hand it leaves and [toCentreM] in the hand it goes to (DribbleBall.centreInHandM of each hand): the
+     * hands' height, from one to the other as the ball crosses, lowered by up to (1 - [SWITCH_LOW_SHARE]) at the middle.
+     */
+    static func switchCentreM(t01: Float, fromCentreM: Float, toCentreM: Float) -> Float {
+        let level = fromCentreM + (toCentreM - fromCentreM) * DribbleBall.crossLateral01(t: t01)
+        return kmax(DribbleBall.FLOOR_CENTRE_M, level * (1 - (1 - SWITCH_LOW_SHARE) * switchDip01(t01: t01)))
+    }
+
     // Kotlin positional call forms.
     static func forward(_ facingDeg: Float) -> (first: Float, second: Float) { return forward(facingDeg: facingDeg) }
     static func switchAheadM(_ t01: Float, _ behind: Bool, _ aheadM: Float) -> Float {
@@ -67,6 +99,10 @@ enum DribbleMoves {
     }
     static func cameraOffset(_ facingDeg: Float, _ aheadM: Float, _ nearM: Float) -> (first: Float, second: Float) {
         return cameraOffset(facingDeg: facingDeg, aheadM: aheadM, nearM: nearM)
+    }
+    static func switchDip01(_ t01: Float) -> Float { return switchDip01(t01: t01) }
+    static func switchCentreM(_ t01: Float, _ fromCentreM: Float, _ toCentreM: Float) -> Float {
+        return switchCentreM(t01: t01, fromCentreM: fromCentreM, toCentreM: toCentreM)
     }
 }
 

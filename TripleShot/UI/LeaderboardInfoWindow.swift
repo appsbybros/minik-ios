@@ -1,6 +1,7 @@
 import Foundation
 
-/// Port of `ui/LeaderboardInfoWindow.kt` (Android 26e145b; new in aada212), statement by statement (Kotlin lines 1-102).
+/// Port of `ui/LeaderboardInfoWindow.kt` (Android 01d5c69; new in aada212), statement by statement (Kotlin lines 1-103).
+/// Android dc8aec4 changed only the comment below: the leaderboard's (i) opens the window at any time through `show`.
 ///
 /// Kotlin `internal object LeaderboardInfoWindow` -> an enum with static members. `Context` is AContext (its
 /// `getSharedPreferences` / `getString`); the window is ShootingControlsWindow's `frame` (ADialog in a rounded card),
@@ -15,7 +16,8 @@ import Foundation
 
 /**
  * What the leaderboard's numbers mean (owner 2026-12-09, item 5.2: "nobody understands the basketball and brain icons
- * and their numbers"). Opens with the leaderboard until "Don't show this again" is ticked; the choice is saved when
+ * and their numbers"). Opens with the leaderboard until "Don't show this again" is ticked, and from the (i) beside the
+ * leaderboard's title at any time (owner 2026-12-10), with the box showing the saved choice; the choice is saved when
  * the window closes, whichever way it is closed (X, Got it, Back or a tap outside). The game's window style
  * (ShootingControlsWindow's frame), one window at a time (oneOpenDialog), the shared X in its corner.
  *

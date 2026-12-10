@@ -3,7 +3,8 @@ import Foundation
 // AndroidKit: java.util.Locale for the call sites that read the device locale (Locale.getDefault(),
 // configuration.locales[0], ConfigurationCompat.getLocales(...)[0]) and for String.format(Locale, ...).
 // The default locale is the first entry of the iOS preferred-language list, like Android's first configured
-// locale (DESIGN 2.7). Language codes use the modern ISO forms like JDK 17+ ("iw" -> "he", "in" -> "id",
+// locale (DESIGN 2.7), until the app sets another (Locale.setDefault: the texts' language, Android b472e60's
+// AppLanguageContext). Language codes use the modern ISO forms like JDK 17+ ("iw" -> "he", "in" -> "id",
 // "ji" -> "yi"); the app compares against both "he" and "iw".
 
 final class ALocale: Hashable, CustomStringConvertible {
@@ -40,9 +41,20 @@ final class ALocale: Hashable, CustomStringConvertible {
     /// Locale.UK (en_GB).
     static let UK = ALocale("en", "GB")
 
-    /// `Locale.getDefault()`: the first iOS preferred language ("he-IL" -> he_IL, "en" -> en).
+    /// `Locale.getDefault()`: the first iOS preferred language ("he-IL" -> he_IL, "en" -> en), or the locale the app
+    /// gave the process with `setDefault`.
     static func getDefault() -> ALocale {
+        if let locale = defaultLocale { return locale }
         return forLanguageTag(Locale.preferredLanguages.first ?? "en")
+    }
+
+    /// The locale `Locale.setDefault` / `LocaleList.setDefault` gave the process (Android b472e60: AppLanguageContext
+    /// .keepDefault sets the texts' language); nil = the first iOS preferred language. Tests may reset it to nil.
+    nonisolated(unsafe) static var defaultLocale: ALocale?
+
+    /// `Locale.setDefault(locale)`.
+    static func setDefault(_ locale: ALocale) {
+        defaultLocale = locale
     }
 
     /// `Locale.forLanguageTag(tag)` for the BCP 47 shapes iOS produces: language[-Script][-REGION][-variant...]

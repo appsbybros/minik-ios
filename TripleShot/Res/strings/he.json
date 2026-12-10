@@ -1,9 +1,10 @@
 {
  "language": "he",
  "source": "values",
- "commit": "26e145b",
+ "commit": "01d5c69",
  "strings": {
   "app_name": "קולעים ולומדים",
+  "app_text_language": "he",
   "daily_court_journey": "אתגר יומי",
   "daily_settings": "הגדרות",
   "minik_swish_ai_disclaimer_short": "התוכן נוצר ונערך בסיוע AI ונבדק כמיטב יכולתנו. ייתכנו טעויות; זה אינו מקור לימודי, אקדמי או מקצועי רשמי.",
@@ -281,6 +282,7 @@
   "minik_swish_leaderboard_empty": "אין עדיין תוצאות",
   "minik_swish_leaderboard_info_answers": "הכי הרבה תשובות נכונות ברצף",
   "minik_swish_leaderboard_info_baskets": "הכי הרבה סלים ברצף, בלי החטאה",
+  "minik_swish_leaderboard_info_button": "הסבר על המספרים",
   "minik_swish_leaderboard_info_dont_show": "לא להציג שוב",
   "minik_swish_leaderboard_info_intro": "התוצאות הכי טובות של כל שחקן באתגר קליעות של 60 שניות:",
   "minik_swish_leaderboard_info_points": "הכי הרבה נקודות במשחק אחד",

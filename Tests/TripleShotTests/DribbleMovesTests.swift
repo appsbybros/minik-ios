@@ -1,10 +1,12 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test DribbleMovesTest.kt (Android 6b21d6b, new in 30884dd, app/src/test/.../game):
+// Port of the Android unit test DribbleMovesTest.kt (Android 01d5c69, new in 30884dd, app/src/test/.../game):
 // DribbleMovesTest, DribbleRhythmTest and DribbleHandTest, the same cases and numbers. JUnit
 // `assertEquals(expected, actual, delta)` is XCTAssertEqual with that accuracy; a Kotlin `Pair` result is a
-// `(first, second)` tuple.
+// `(first, second)` tuple. 01d5c69 (595e3d5): four cases of the hand switch from hand to hand at knee-to-hip height
+// (DribbleMoves.switchCentreM / switchDip01); Kotlin `i / 1000f` is `Float(i) / 1000`, `minOf(Float, Float)` is `kmin`
+// and `Float.MAX_VALUE` is `Float.greatestFiniteMagnitude`.
 
 final class DribbleMovesTests: XCTestCase {
     private let ahead: Float = 0.06
@@ -76,6 +78,54 @@ final class DribbleMovesTests: XCTestCase {
         XCTAssertTrue(DribbleMoves.cameraOffset(315, ahead, ahead).second < 0)
         XCTAssertTrue(DribbleMoves.cameraOffset(135, ahead, ahead).second > 0)
         XCTAssertTrue(DribbleMoves.cameraOffset(225, ahead, ahead).second > 0)
+    }
+
+    // Owner 2026-12-10 (video 0:52.4): the crossover behind Mia's body was drawn low, between her legs.
+
+    func testAHandSwitchStartsInOneHandAndEndsInTheOther() {
+        let from: Float = 1.07; let to: Float = 0.98
+        XCTAssertEqual(from, DribbleMoves.switchCentreM(0, from, to), accuracy: 1e-6)
+        XCTAssertEqual(to, DribbleMoves.switchCentreM(1, from, to), accuracy: 1e-6)
+        // Held for a moment at both ends, like the sideways path.
+        let half = DribbleBall.HAND_SHARE / 2
+        XCTAssertEqual(from, DribbleMoves.switchCentreM(half, from, to), accuracy: 1e-6)
+        XCTAssertEqual(to, DribbleMoves.switchCentreM(1 - half, from, to), accuracy: 1e-6)
+    }
+
+    func testAHandSwitchNeverGoesDownToTheFloor() {
+        // Maya: her dribbling hands hold the ball's centre about 1.07 m up; her knees are about 0.72 m up, her hips 1.3 m.
+        let hand: Float = 1.07
+        var lowest = Float.greatestFiniteMagnitude
+        for i in 0...1000 {
+            let y = DribbleMoves.switchCentreM(Float(i) / 1000, hand, hand)
+            XCTAssertTrue(y <= hand + 1e-6, "t=\(Float(i) / 1000): \(y) above the hands")
+            lowest = kmin(lowest, y)
+        }
+        // The lowest point is the middle of the move: the ball's bottom at the knees, its top below the hips.
+        XCTAssertEqual(DribbleMoves.SWITCH_LOW_SHARE * hand, DribbleMoves.switchCentreM(0.5, hand, hand), accuracy: 1e-6)
+        XCTAssertEqual(DribbleMoves.SWITCH_LOW_SHARE * hand, lowest, accuracy: 1e-4)
+        XCTAssertTrue(lowest - DribbleBall.RADIUS_M > 0.66 && lowest + DribbleBall.RADIUS_M < 1.3)
+        XCTAssertTrue(lowest - DribbleBall.RADIUS_M > DribbleBall.FLOOR_CENTRE_M + 0.3)
+    }
+
+    func testAHandSwitchDipsSmoothly() {
+        var last = DribbleMoves.switchCentreM(0, 1, 1)
+        for i in 1...420 {
+            let y = DribbleMoves.switchCentreM(Float(i) / 420, 1, 1)
+            // Steps of a millisecond of the 420 ms move: never a jump of more than a centimetre.
+            XCTAssertTrue(abs(y - last) < 0.01, "step \(i)")
+            last = y
+        }
+        XCTAssertEqual(0, DribbleMoves.switchDip01(0), accuracy: 0)
+        XCTAssertEqual(1, DribbleMoves.switchDip01(0.5), accuracy: 1e-6)
+        XCTAssertEqual(0, DribbleMoves.switchDip01(1), accuracy: 0)
+    }
+
+    func testAShortPlayersHandSwitchStaysAboveTheFloor() {
+        // A hand so low that the ball in it already touches the floor (DribbleBall.centreInHandM's lowest centre).
+        for i in 0...100 {
+            XCTAssertTrue(DribbleMoves.switchCentreM(Float(i) / 100, DribbleBall.FLOOR_CENTRE_M, 0.3) >= DribbleBall.FLOOR_CENTRE_M)
+        }
     }
 }
 

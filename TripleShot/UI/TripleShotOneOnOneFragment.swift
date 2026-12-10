@@ -1,7 +1,10 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 26e145b), part 1 of 2: lines 1-1671 (1-1664 at 828407f, 1-1663 at
-// 35474fa, 1-1661 at 111205e, 1-1657 at b0a04a9, 1-1635 at 6b21d6b, 1-1633 at fea74ed) (spec 15-one1). Android aada212
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 01d5c69), part 1 of 2: lines 1-1676 (1-1671 at 26e145b, 1-1664 at
+// 828407f, 1-1663 at 35474fa, 1-1661 at 111205e, 1-1657 at b0a04a9, 1-1635 at 6b21d6b, 1-1633 at fea74ed) (spec
+// 15-one1). Android f443b0e (owner 2026-12-10): during the match Android's navigation is hidden as in the team games
+// (`onViewCreated`: ui/GameSystemBars.hideForPlay; on iOS the home indicator) and `onDestroyView` brings it back for the
+// menus through the activity's window (GameSystemBars.restore, without an isAdded check). Android aada212
 // (review of 2026-12-09, item 2.2): the possession question's answers start at the reading edge (gravity START |
 // CENTER_VERTICAL, layout direction by `isRtlUi()`, 12 dp padding at both sides) like the shooting games' answers; in
 // both layouts the question title is @color/triple_shot_blue (item 1.1). Android 828407f: Back opens the same
@@ -23,7 +26,7 @@ import Foundation
 // (lifecycle wiring, the touch router, two-finger and press-and-hold gathers, the live-dribble pump fake, the shot
 // press (jump shot, layup, dunk, fadeaway from the run), the release timing and release meter, the big % card, the
 // shot-chance model, the seeded make/miss translation, the bot's fake/jump reads, the dribble-move detectors).
-// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1672-3450 at 26e145b) holds the ball-state handler, the sensor listener
+// Part 2 (`TripleShotOneOnOneFragment+Part2.swift`, lines 1677-3455 at 01d5c69) holds the ball-state handler, the sensor listener
 // methods, the human release, the bot AI, the possession questions, the HUD, the end of
 // the game, the rating helpers and the companion object (all constants, `newInstance`).
 //
@@ -319,6 +322,8 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
     override func onViewCreated(_ view: AView, _ savedInstanceState: ABundle?) {
         super.onViewCreated(view, savedInstanceState)
         applyGameplayInsets(root: view, window: requireActivity().window)
+        // Android's navigation (a tablet's taskbar too) is hidden during the match, as in the team games (owner 2026-12-10).
+        GameSystemBars.hideForPlay(requireActivity().window)
 
         courtView = view.findViewById(R.id.oneOnOneCourtView)
         backgroundView = view.findViewById(R.id.oneOnOneBackground)
@@ -570,6 +575,9 @@ final class TripleShotOneOnOneFragment: AFragment, TripleShotSensorController.Li
             courtView.setOneOnOneStealEventListener(listener: nil)
             courtView.setOneOnOneEnabled(enabled: false)
         }
+        // Back to the menus: Android's navigation comes back, as after a team game. (Not isAdded: a fragment that is
+        // being removed is no longer "added" while its view is destroyed, but its activity is still there.)
+        if let window = activity?.window { GameSystemBars.restore(window) }
         super.onDestroyView()
     }
 

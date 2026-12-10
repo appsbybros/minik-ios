@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotCharacterVisuals.kt (Android 890dd28), statement by statement (spec 07 §3.1, §4.1).
+// Port of view/TripleShotCharacterVisuals.kt (Android 01d5c69), statement by statement (spec 07 §3.1, §4.1).
+// 01d5c69 (eaae06b): Maya's front mid shot picture holds the ball above her forehead: ball point (250, 72), 221 dp.
 // 890dd28: Maya's, Mia's, Coach 67's, Comet's and Flare's block pictures get the middle of their high hand as ball point,
 // so the drawn ball meets the raised hand at a 1-on-1 block (drawing only; game/BlockHand decides the block).
 // 35474fa (270341b): `find` passes every set through BasketballBlockArt.apply before BasketballSpreadWings.apply
@@ -318,12 +319,16 @@ enum TripleShotCharacterVisualCatalog {
                 ballSourceY: 580,
                 targetHeightDp: MAYA_SHOT_LOW_DP
             ),
+            // Owner 2026-12-10 ("the ball is drawn right next to her face"): her hands were at her chin, so the ball
+            // between them covered her mouth and chin. The picture is now her two-handed pocket above the forehead from
+            // the same series (the old front set picture, unused since the new shooting form, at its own scale on this
+            // canvas: 220 dp for its 1230 px = 221 dp for these 1236 px, so the body keeps its size).
             mid: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_shot_front_mid,
                 anchorX01: 0.500,
-                ballSourceX: 264,
-                ballSourceY: 260,
-                targetHeightDp: 207
+                ballSourceX: 250,
+                ballSourceY: 72,
+                targetHeightDp: 221
             ),
             set: CharacterSpriteFrame(
                 resId: R.drawable.woman_dark_shot_front_set,

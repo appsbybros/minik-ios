@@ -1,8 +1,9 @@
 import XCTest
 @testable import MinikTripleShot
 
-// Port of the Android unit test view/ShotGripPicturesTest.kt (Android 26e145b, new in 90c1a97): the same cases, numbers
-// and tolerances. iOS differences, all in how the test reads the pictures, none in what it checks:
+// Port of the Android unit test view/ShotGripPicturesTest.kt (Android 01d5c69, new in 90c1a97; 01d5c69 (eaae06b) adds
+// mayaHoldsTheFrontMidBallAboveHerForehead): the same cases, numbers and tolerances. iOS differences, all in how the
+// test reads the pictures, none in what it checks:
 // - A drawable id is its Android resource name (R.drawable.x is a String), so Kotlin's `names[resId]` is the id itself,
 //   and the drawn-left copy "<name>_left" of a picture is the one R.drawable has (`AResources.drawableExists`).
 // - Kotlin reads each picture's width and height from its WebP header in app/src/main/res/drawable-nodpi. The iOS bundle
@@ -126,6 +127,24 @@ final class ShotGripPicturesTests: XCTestCase {
         }
         XCTAssertTrue(p[1] < 0.15 && p[3] < 0.15)
         XCTAssertEqual(1, p[4])
+    }
+
+    func testMayaHoldsTheFrontMidBallAboveHerForehead() {
+        // Owner 2026-12-10: the ball was drawn over her mouth and chin (her hands were at her chin, 0.22 of the picture).
+        guard let frame = TripleShotCharacterVisualCatalog.find(characterId: "woman_dark")?.shotFront.mid,
+              let p = TripleShotHandSockets.shotPalms(resId: frame.resId),
+              let dp = frame.targetHeightDp else {
+            XCTFail("no front mid picture, palms or height for woman_dark")
+            return
+        }
+        let wh = size(frame.resId)
+        let w = Float(wh.first), h = Float(wh.second)
+        let r: Float = DribbleBall.RADIUS_M / (PlayerSize.pictureHeightM(dp) * PlayerSize.characterScale("woman_dark") / h)
+        let (_, cy) = ShotGrip.ballCentre(p[0] * w, p[1] * h, p[2] * w, p[3] * h, r, 0, 0)
+        // Her eyes are 0.16 of the way down the picture: the whole ball is above them.
+        XCTAssertTrue((cy + r) / h < 0.155, "ball bottom at \((cy + r) / h)")
+        // The picture is the old front set pose (1230 px drawn at 220 dp) on a 1236 px canvas: the same dp per pixel.
+        XCTAssertEqual(220 * h / 1230, dp, accuracy: 0.5)
     }
 
     func testADrawnLeftPictureHasTheMirroredPalms() {

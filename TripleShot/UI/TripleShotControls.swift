@@ -1,7 +1,8 @@
 import Foundation
 
-/// Port of `ui/TripleShotControls.kt` (Android b0a04a9), statement by statement. Android b0a04a9 (f971eaa): every text
+/// Port of `ui/TripleShotControls.kt` (Android 01d5c69), statement by statement. Android b0a04a9 (f971eaa): every text
 /// field the restyler meets also gets `FieldInk.centre` (its hint and text in the middle of the white field).
+/// Android dc8aec4: `icon` has the kind "info" (R.drawable.triple_info, the leaderboard's round (i)).
 ///
 /// Local navigation styling, including dynamically opened dialogs and older XML screens.
 /// Swift API: the Kotlin parameter names are the labels (DESIGN 2.1); the unlabelled forms forward to them.
@@ -328,7 +329,7 @@ enum TripleShotControls {
     static func icon(button: AButton, kind: String, label: String) {
         let d = AResources.displayMetrics.density
         let resource: ADrawableRes
-        switch kind { case "close": resource = R.drawable.triple_close; case "pause": resource = R.drawable.triple_pause; case "play": resource = R.drawable.triple_play; default: resource = R.drawable.triple_help }
+        switch kind { case "close": resource = R.drawable.triple_close; case "pause": resource = R.drawable.triple_pause; case "play": resource = R.drawable.triple_play; case "info": resource = R.drawable.triple_info; default: resource = R.drawable.triple_help }
         button.contentDescription = label; button.text = ""; button.minWidth = 0; button.minimumWidth = 0
         button.minimumHeight = (48 * d).toInt(); button.setPadding((8 * d).toInt(), (8 * d).toInt(), (8 * d).toInt(), (8 * d).toInt())
         if button.isMaterialButton {

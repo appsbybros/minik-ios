@@ -39,6 +39,9 @@ import XCTest
 // inbound (game/InboundRules; the baseline formation is the practice drills' restart now), a whistle leaves the ball on
 // the floor, the clocks wait for the catch, both survive the runtime state, and a shooter keeps facing the basket
 // 0.5 s after landing (game/ShotFollowThrough). Those tests use the rules' own functions for the expected spots.
+// Android 01d5c69 (4366215, owner 2026-12-10): the throw-in can be stolen (stealInbound: the defending team's ball at
+// once with "Pass intercepted!") and the defence guards its men meanwhile (game/InboundDefense: inboundJob,
+// inboundDefenderSpot); the expected spots again come from the rules' own functions.
 
 private typealias Court = TripleShotTeamCourtView
 private typealias Team = TripleShotTeamCourtView.Team
@@ -520,7 +523,9 @@ final class TeamCourtPart1Tests: XCTestCase {
     }
 
     /// Android 26e145b (review 7.3): after a basket in a match a computer teammate throws the ball in from behind the end
-    /// line of the person's own basket to the person's player; the clocks wait for the catch and the pass is never stolen.
+    /// line of the person's own basket to the person's player; the clocks wait for the catch. (Since Android 01d5c69 the
+    /// throw-in can be stolen like any pass; practiceQuiet keeps every defender off the ball here, so the person's
+    /// player is open and catches it.)
     func testAMatchRestartAfterABasketIsAThrowInFromBehindTheEndLine() throws {
         let court = roster2()
         let listener = RecordingTeamListener()
@@ -567,6 +572,68 @@ final class TeamCourtPart1Tests: XCTestCase {
         XCTAssertGreaterThan(court.possessionStartedAt, 0)
         XCTAssertEqual(court.returningInbounderId, ib.inbounderId)
         XCTAssertEqual(listener.possessions, [.HUMAN])
+    }
+
+    /// Android 01d5c69 (4366215, owner 2026-12-10: "a throw-in can be stolen"): a stolen or deflected throw-in is the
+    /// defending team's ball at once with the usual "Pass intercepted!" (no whistle); the possession and the shot clock
+    /// start at that touch, and the inbounder may step back in from outside.
+    func testAStolenThrowInIsTheDefendingTeamsBallAtOnce() throws {
+        let court = roster2()
+        let listener = RecordingTeamListener()
+        court.setListener(listener: listener)
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN, restartFromOwnBaseline: true)
+        let ib = try XCTUnwrap(court.inbound)
+        XCTAssertNil(court.possession)
+        let thief = actor(court, "O1")
+        court.stealInbound(catcher: thief)
+        XCTAssertNil(court.inbound)
+        XCTAssertTrue(thief.hasBall)
+        XCTAssertEqual(court.actors.filter { $0.hasBall }.count, 1)
+        XCTAssertEqual(court.possession, .OPPONENT)
+        XCTAssertEqual(court.possessionStartedAt, court.gameTime(), "the clocks start at the touch")
+        XCTAssertEqual(court.returningInbounderId, ib.inbounderId)
+        XCTAssertEqual(listener.possessions, [.OPPONENT])
+        XCTAssertEqual(listener.statuses.last?.0, getString(R.string.minik_swish_team_pass_intercepted))
+        XCTAssertEqual(listener.statuses.last?.1, .OPPONENT)
+    }
+
+    /// Android 01d5c69 (4366215, game/InboundDefense): during a throw-in each defender guards his own man. After a
+    /// whistle the receiver's defender denies him, the inbounder's defender stands inside the line and the others mark
+    /// their men; after a basket only the presser denies and the rest run back (no spot).
+    func testTheDefenceGuardsItsMenDuringAThrowIn() throws {
+        let court = roster2()
+        court.practiceQuiet = true
+        court.startPossession(team: .HUMAN, restartFromOwnBaseline: true)
+        let ib = try XCTUnwrap(court.inbound)
+        let receiver = actor(court, ib.receiverId)
+        let defenders = court.actors.filter { $0.team == .OPPONENT }
+        XCTAssertEqual(court.defensiveAssignments.count, defenders.count, "each defender has his man")
+        for d in defenders {
+            let expected: InboundDefense.Job = d.id == ib.presserId ? .DENY : .RETREAT
+            XCTAssertEqual(court.inboundJob(defender: d, ib: ib), expected)
+            if expected == .RETREAT {
+                XCTAssertNil(court.inboundDefenderSpot(defender: d, ib: ib, receiver: receiver, placing: true))
+            }
+        }
+        // The same throw-in after a whistle.
+        let whistle = Court.Inbound(team: .HUMAN, inbounderId: ib.inbounderId, receiverId: ib.receiverId, spot: ib.spot,
+                                    afterBasket: false, phase: .READY, phaseAt: court.gameTime(), presserId: nil)
+        let feet = court.feetWorld(actor: receiver)
+        for d in defenders {
+            let man = court.defensiveAssignments[d.id]
+            let job = court.inboundJob(defender: d, ib: whistle)
+            let spot = try XCTUnwrap(court.inboundDefenderSpot(defender: d, ib: whistle, receiver: receiver, placing: true))
+            XCTAssertTrue(InboundDefense.inside(spot))
+            if man == ib.receiverId {
+                XCTAssertEqual(job, .DENY)
+                XCTAssertEqual(spot, InboundDefense.denySpot(InboundRules.Point(feet.x, feet.z), ib.spot.inbounder))
+            } else if man == ib.inbounderId {
+                XCTAssertEqual(job, .GUARD_INBOUNDER)
+            } else {
+                XCTAssertEqual(job, .MARK)
+            }
+        }
     }
 
     func testSizeChangeRestoresTheInitialFormationOnlyWithoutPossession() {

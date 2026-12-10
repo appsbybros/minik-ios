@@ -3,7 +3,7 @@ import Metal
 import QuartzCore
 import simd
 
-// Port of view/TripleShotPremiumRenderer.kt (Android 26e145b), statement by statement (spec 06 sections 3.4,
+// Port of view/TripleShotPremiumRenderer.kt (Android 01d5c69), statement by statement (spec 06 sections 3.4,
 // 4.1-4.10, 4.13, 7, 8 and 9.3). The GLSurfaceView.Renderer becomes a Metal renderer driven from the main thread:
 // TripleShotGpuWorldView calls `onSurfaceCreated` / `onSurfaceChanged` / `onDrawFrame` from AChoreographer's
 // post-traversal phase (after the court views submitted this vsync's snapshot), so everything that was @Volatile or
@@ -60,6 +60,8 @@ import simd
 // point, `blockDecision` from 35474fa / 521cb6c, is gone).
 // 26e145b (90c1a97): from the start of a shot until the release `socket` puts the ball in the picture's two palms
 // (TripleShotHandSockets.shotPalms, game/ShotGrip), seen at its grip (no camera drop for its depth).
+// 01d5c69 (595e3d5): a crossover or behind-the-back carries the ball from hand to hand at knee-to-hip height
+// (game/DribbleMoves.switchCentreM), seen at the hands' height, instead of through the floor.
 
 /** Consumes immutable presentation state. Never advances physics, possession, AI or scores. */
 final class TripleShotPremiumRenderer {
@@ -327,18 +329,21 @@ final class TripleShotPremiumRenderer {
             // behind it, whichever way the body faces the camera.
             let facingDeg = bodyFacingDeg(state)
             if crossing {
-                // Crossover / behind the back: one bounce from one hand, through the floor, into the other.
+                // Crossover / behind the back: from one hand to the other around the body, dipping to the knees and the
+                // hips at the middle, not down to the floor (owner 2026-12-10, game/DribbleMoves.switchCentreM). Seen at
+                // that height wherever it passes, in front of the body or behind it.
                 let t = state.crossoverProgress
                 let from = hand(state.crossoverFrom); let to = hand(state.dribbleHandSign)
-                let side = DribbleBall.crossLateral01(t: t); let height = DribbleBall.height01(phase01: t)
-                let ahead = aheadM(height)
+                let side = DribbleBall.crossLateral01(t: t)
+                let ahead = aheadM(1)
                 let (ox, oz) = DribbleMoves.cameraOffset(facingDeg: facingDeg,
                                                          aheadM: DribbleMoves.switchAheadM(t01: t, behind: state.crossoverBehind, aheadM: ahead),
                                                          nearM: ahead)
                 x = from.first + (to.first - from.first) * side + ox
                 depth = oz
-                y = DribbleBall.centreM(handBottomM: from.second + (to.second - from.second) * side, height01: height)
-                    + DribbleBall.cameraLiftM(depthM: depth, height01: height)
+                y = DribbleMoves.switchCentreM(t01: t, fromCentreM: DribbleBall.centreInHandM(handBottomM: from.second),
+                                               toCentreM: DribbleBall.centreInHandM(handBottomM: to.second))
+                    + DribbleBall.cameraLiftM(depthM: depth, height01: 1)
             } else {
                 // The hand rides the ball down and back up (game/DribbleHand); a runner's bounce lands further ahead.
                 let height = DribbleBall.height01(phase01: state.dribblePhase01)
