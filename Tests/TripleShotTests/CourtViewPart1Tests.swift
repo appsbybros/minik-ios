@@ -105,6 +105,54 @@ final class CourtViewPart1Tests: XCTestCase {
 
     // MARK: - prepareAnswerSpots golden vectors (JVM)
 
+    /// Android b0a04a9 (f7aaf84, 5964af7): prepareAnswerSpots waits for the layout and the first framed picture of the
+    /// court, and while the letters show it keeps every spot clear of both players as the lens sees them
+    /// (game/AnswerSpotClearance). The JVM goldens below pin the choice itself: a laid-out court whose world counts as
+    /// framed (`worldFramedForTests`, an unattached view never draws), with the letters hidden (answerMarkersVisible
+    /// false turns the clearance off, as on Android), chooses exactly as the 6b21d6b Kotlin did.
+    private func spotCourt() -> TripleShotCourtView {
+        let court = laidOutCourt()
+        court.worldFramedForTests = true
+        court.answerMarkersVisible = false
+        return court
+    }
+
+    func testAnswerSpotsWaitForTheLayoutAndTheFramedCourt() {
+        let court = TripleShotCourtView()
+        court.prepareAnswerSpots(count: 3, seed: 7, randomize: true)
+        XCTAssertEqual(court.answerCount, 3)
+        XCTAssertTrue(court.activeStations.isEmpty, "not laid out yet: posted for later")
+        court.layout(0, 0, 1080, 2340)
+        court.prepareAnswerSpots(count: 3, seed: 7, randomize: true)
+        XCTAssertTrue(court.activeStations.isEmpty, "the court has not drawn a framed picture yet")
+        court.worldFramedForTests = true
+        court.prepareAnswerSpots(count: 3, seed: 7, randomize: true)
+        XCTAssertEqual(court.activeStations.count, 3)
+    }
+
+    func testAnswerSpotsKeepClearOfThePlayersAsTheLensSeesThem() {
+        let court = laidOutCourt()
+        court.worldFramedForTests = true
+        XCTAssertTrue(court.answerMarkersVisible)
+        for seed: Int64 in [1, 7, 42, 777, 2026] {
+            court.prepareAnswerSpots(count: 3, seed: seed, randomize: true)
+            XCTAssertEqual(court.activeStations.count, 3, "seed \(seed)")
+            let people = court.spotClearPeople()
+            for station in court.activeStations {
+                let spot = court.clearanceGround(court.botStationScreenPoint(station: station))
+                XCTAssertTrue(AnswerSpotClearance.freeOf(spot: spot, people: people, view: court.clearanceView),
+                              "seed \(seed): \(station.id) is under or behind a player")
+            }
+            XCTAssertEqual(court.selectedStation, -1)
+        }
+        // The reading place: the usual one unless an answer spot is under or behind the player there.
+        if let station = court.humanReadingStation {
+            XCTAssertEqual(court.readingPoint(), court.botStationScreenPoint(station: station))
+        } else {
+            XCTAssertEqual(court.readingPoint(), court.defaultPlayerScreenPoint())
+        }
+    }
+
     private static let practiceSeeds: [Int64] = [
         0, 1, 42, 123456789, -1, Int64.max, Int64.min, 0x5A17C3, 7777777777, -987654321012
     ]
@@ -119,7 +167,7 @@ final class CourtViewPart1Tests: XCTestCase {
         for count in 2...4 {
             var line = ""
             for seed in Self.practiceSeeds {
-                let court = TripleShotCourtView()
+                let court = spotCourt()
                 court.prepareAnswerSpots(count: count, seed: seed, randomize: false)
                 line += ids(court.activeStations) + ";"
                 XCTAssertTrue(court.recentSpotIds.isEmpty, "Practice never feeds the recent-spot memory")
@@ -145,7 +193,7 @@ final class CourtViewPart1Tests: XCTestCase {
 
     func testShootingChallengeRunMatchesJvm() {
         for count in [2, 3, 4] {
-            let court = TripleShotCourtView()
+            let court = spotCourt()
             var line = ""
             for i in 0..<24 {
                 let n = Int64(i)
@@ -160,7 +208,7 @@ final class CourtViewPart1Tests: XCTestCase {
     }
 
     func testBotChallengeAvoidsTheWaitingBotLikeJvm() {
-        let court = TripleShotCourtView()
+        let court = spotCourt()
         court.botEnabled = true
         let catalog = TripleShotCourtView.SHOT_SPOT_CATALOG
         var line = ""
@@ -178,7 +226,7 @@ final class CourtViewPart1Tests: XCTestCase {
     }
 
     func testMixedModesAndCountClampMatchJvm() {
-        let court = TripleShotCourtView()
+        let court = spotCourt()
         let counts = [3, 4, 2, 3, 4, 4, 1, 5, 3, 2]
         var line = ""
         for i in 0..<counts.count {
@@ -326,6 +374,8 @@ final class CourtViewPart1Tests: XCTestCase {
         court.setHumanShotStyle(style: .GRANNY)
         XCTAssertEqual(court.humanShotStyle, .GRANNY)
 
+        court.layout(0, 0, 1080, 2340)                       // b0a04a9: the spots wait for the layout and the framed court
+        court.worldFramedForTests = true
         court.prepareAnswerSpots(count: 3, seed: 7, randomize: true)
         XCTAssertEqual(court.activeStations.count, 3)
         court.setAnswerCount(count: 9)

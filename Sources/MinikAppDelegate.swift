@@ -22,5 +22,15 @@ final class MinikAppDelegate: NSObject, UIApplicationDelegate {
     ) -> UIInterfaceOrientationMask {
         MinikMathOrientation.supported
     }
+    #elseif MINIK_MULTI_PING_PONG
+    /// Multi Ping Pong (Android e7fb968 OrientationChoice): on iPhone the menus stay in portrait and a game screen follows the
+    /// phone or the orientation chosen with its rotate button (MultiPong/MPGameChoices.swift); iPad allows every orientation.
+    @MainActor
+    func application(
+        _ application: UIApplication,
+        supportedInterfaceOrientationsFor window: UIWindow?
+    ) -> UIInterfaceOrientationMask {
+        MPOrientationChoice.supported
+    }
     #endif
 }

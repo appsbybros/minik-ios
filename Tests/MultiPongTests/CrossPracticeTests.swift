@@ -1,8 +1,8 @@
 import XCTest
 @testable import MinikMultiPingPong
 
-// Android app/src/test/.../cross/CrossPracticeTest.kt (MinikCrossPong 5c1aa4d): the daily journey is completed from real
-// contacts and landings only.
+// Android app/src/test/.../cross/CrossPracticeTest.kt (MinikCrossPong 5c1aa4d; 0a88c47 for the v36 backhand stages): the daily
+// journey is completed from real contacts and landings only.
 
 final class CrossPracticeTests: XCTestCase {
     /// Kotlin `drive`: serve to the target, choose the target (or the partner), double-tap a set, swipe a raised ball. (c93e760: also
@@ -25,6 +25,11 @@ final class CrossPracticeTests: XCTestCase {
                     let at = e.ballPosition
                     if e.geometry.inStrikeZone(0, at) {
                         if e.receivingSet { e.touch(at + MPPoint(0, 0.08)); e.touch(at, velocity: MPPoint(0.2, -1.35), down: false) }
+                        // A backhand stage: stand right of the ball (CrossStance), so it arrives on the body's left.
+                        else if p.stage.skill == .backhand {
+                            let l = e.geometry.toLocal(0, at)
+                            e.touch(e.geometry.fromLocal(0, l.u + 2 * CrossStance.hand, l.v), down: false)
+                        }
                         else { e.touch(at, down: false) }
                     }
                 }

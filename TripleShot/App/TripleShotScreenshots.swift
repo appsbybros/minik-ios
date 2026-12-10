@@ -13,7 +13,7 @@ import Foundation
 ///   needs there and never reads or writes the player's real saved data. Firebase stays unconfigured (AFirebaseApp).
 /// - Staged settings: the name on Home, the chosen characters, game sounds off (Settings; the team-match whistle then
 ///   needs no audio device), and for the league scene a saved season, for the journey scene the reached stage.
-/// - Taps: the scenes press the app's own buttons (performClick, the list row of the HORSE shot dialog) and, for the
+/// - Taps: the scenes press the app's own buttons (performClick, the HORSE shot style in the "How to shoot" window) and, for the
 ///   HORSE aim, hold a real pull-back touch on the court, exactly like StoreReadyTest on Android.
 enum TripleShotScreenshot {
     /// The seed of every captured match (Android's TripleShotQaActivity default).
@@ -181,12 +181,27 @@ enum TripleShotScreenshot {
 
     // MARK: HORSE: the aiming arc
 
-    /// Android StoreReadyTest.captureHorseAim: "Shot with aiming arc" in the shot dialog, "Ready to aim" on the free
-    /// spot, the right answer to the real question, then a held pull-back on the court (the arc shows; never released).
+    /// Android StoreReadyTest.captureHorseAim: "Shot with aiming arc", "Ready to aim" on the free spot, the right answer
+    /// to the real question, then a held pull-back on the court (the arc shows; never released). Since Android b0a04a9
+    /// the shot style is in the "How to shoot" window that opens by itself at the first HORSE game
+    /// (ui/ShootingControlsWindow; HORSE's own shot dialog is gone): its "Shot with aiming arc" row is pressed, then
+    /// "Got it", so the capture shows the court, not the window.
     private static func horseAim(activity: AActivity, host: TripleShotHostFragment) {
-        poll(activity: activity, until: { (activity.showingDialogs.last { $0.isShowing } as? AAlertDialog)?.listView != nil }) {
-            guard let dialog = activity.showingDialogs.last(where: { $0.isShowing }) as? AAlertDialog else { return }
-            _ = dialog.listView.performItemClick(0)
+        let gotIt = activity.getString(R.string.minik_swish_controls_got_it)
+        let arc = activity.getString(R.string.minik_swish_controls_horse_arc)
+        func helpWindow() -> AView? {
+            guard let dialog = activity.showingDialogs.last(where: { $0.isShowing }), let window = dialog.window else { return nil }
+            return window.decorView
+        }
+        func helpButton() -> ATextView? {
+            guard let root = helpWindow() else { return nil }
+            return find(in: root) { $0 is AButton && $0.isEnabled && $0.text == gotIt }
+        }
+        poll(activity: activity, until: { helpButton() != nil }) {
+            if let root = helpWindow(), let style = find(in: root, where: { $0 is ARadioButton && $0.text == arc }) {
+                _ = style.performClick()
+            }
+            _ = helpButton()?.performClick()
             pressWhenShown(activity: activity, root: { gameFragment(host)?.view },
                            text: activity.getString(R.string.minik_swish_horse_ready_to_aim), settle: 600) {
                 poll(activity: activity, until: { horseAnswers(host) != nil }) {

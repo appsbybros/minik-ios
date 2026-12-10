@@ -1,7 +1,9 @@
 import Foundation
 
-// Android cross/CrossHouse.kt (MinikCrossPong 828c6fc), with Android HouseStrategy/ServeReliability/MinikProfile.nextReturnSpeed
-// on Kotlin's random sequence (MPKotlinRandom), so a house player with the same seed makes the same choices as on Android.
+// Android cross/CrossHouse.kt (MinikCrossPong 828c6fc; v36 aefb7b4 and 0b03418: chosen and due targets, believable serves, the
+// local player's planned contact, the house hand by footwork), with Android HouseStrategy/ServeReliability/
+// MinikProfile.nextReturnSpeed on Kotlin's random sequence (MPKotlinRandom), so a house player with the same seed makes the same
+// choices as on Android.
 
 /// Android `ActorPresentation`: the house/remote player's stroke timing (iOS `MPEngine.minikStroke`).
 enum CrossActor {
@@ -125,6 +127,27 @@ enum CrossForecast {
         }
         return fallback
     }
+    /// Android 0b03418 `local`: the local player's planned contact: the house players' rule (the ball near the end of the arm at a
+    /// hittable height), so a return is struck beside the drawn racket instead of at the receiving bounce. A ball that never gets
+    /// there (a short ball that would bounce again, a high one) is met at its last hittable point in the strike zone. nil when it
+    /// never enters the strike zone at a hittable height.
+    static func local(_ geometry: CrossGeometry, seat: Int, _ r: CrossReceiving, limit: Int = CrossForecast.ticks) -> CrossReach? {
+        let probe = r.probe.copy()
+        var tick = r.ticks
+        var last: CrossReach?
+        var entered = false
+        while tick <= limit {
+            let s = probe.state
+            let zone = geometry.inStrikeZone(seat, s.position)
+            let hittable = zone && s.height <= reachHeight && (s.height >= rise || s.lift <= 0)
+            if hittable && geometry.toLocal(seat, s.position).v >= CrossGeometry.reach - 0.12 { return CrossReach(ticks: tick, state: s, inZone: true) }
+            if hittable { last = CrossReach(ticks: tick, state: s, inZone: true) }
+            if zone { entered = true } else if entered { break }
+            tick += 1
+            if probe.step(CrossBall.substep) != nil || probe.stopped { break }
+        }
+        return last
+    }
 }
 
 /// Classic RallyVariation for the shared table. It counts committed hits from every seat that send the ball straight back
@@ -243,27 +266,33 @@ final class CrossStrategy {
     func newRally() { patterns.reset() }
     func reset() { patterns.reset(); lastTarget = -1; repeats = 0 }
     /// The sender unless switching (a nil sender, the serve, picks freely); `lane` marks a target that would continue a straight
-    /// repeated lane, which is avoided like a fourth repeat.
-    func target(_ sender: Int?, random: inout MPKotlinRandom, lane: (Int) -> Bool = { _ in false }) -> Int {
-        let back: Int? = sender.flatMap { opponents.contains($0) ? $0 : nil }
+    /// repeated lane, which is avoided like a fourth repeat. `candidates` (v36 aefb7b4): the seats this player may aim at (a team
+    /// table: the other team); nil or empty = every opponent.
+    func target(_ sender: Int?, random: inout MPKotlinRandom, candidates: [Int]? = nil, lane: (Int) -> Bool = { _ in false }) -> Int {
+        let pool: [Int] = (candidates?.isEmpty ?? true) ? opponents : (candidates ?? opponents)
+        let back: Int? = sender.flatMap { pool.contains($0) ? $0 : nil }
         var choice: Int
         if let back, random.nextDouble() >= switching { choice = back }
         else {
-            let others = opponents.filter { $0 != back }
-            choice = random.element(others.isEmpty ? opponents : others)
+            let others = pool.filter { $0 != back }
+            choice = random.element(others.isEmpty ? pool : others)
         }
         let last = lastTarget, count = repeats
         let overused: (Int) -> Bool = { $0 == last && count >= CrossStrategy.maxRepeats }
         // Prefer an opponent that breaks both; the repeat limit wins when only two opponents conflict.
         if overused(choice) || lane(choice) {
-            var pool = opponents.filter { !overused($0) && !lane($0) }
-            if pool.isEmpty { pool = opponents.filter { !overused($0) } }
-            if pool.isEmpty { pool = opponents }
-            choice = random.element(pool)
+            var fresh = pool.filter { !overused($0) && !lane($0) }
+            if fresh.isEmpty { fresh = pool.filter { !overused($0) } }
+            if fresh.isEmpty { fresh = pool }
+            choice = random.element(fresh)
         }
-        repeats = choice == lastTarget ? repeats + 1 : 1
-        lastTarget = choice
+        chose(choice)
         return choice
+    }
+    /// Records a target chosen elsewhere (a due human, a set), so the repeat count stays true.
+    func chose(_ target: Int) {
+        repeats = target == lastTarget ? repeats + 1 : 1
+        lastTarget = target
     }
     /// Landing point inside `target`'s arm and HouseStrategy's pace multiplier; `incomingU` is the contact's lateral.
     func place(_ target: Int, incomingU: Double, random: inout MPKotlinRandom) -> (point: MPPoint, pace: Double) {
@@ -333,7 +362,8 @@ final class CrossHouse {
     /// the speed limit the plan is unreachable: the racket moves at that limit and falls short (no teleport).
     @discardableResult func makePlan(_ reach: CrossReach, now: Int64, motion: CrossMotion) -> CrossIntercept {
         let at = geometry.toLocal(seat, reach.state.position)
-        let left = at.u < 0
+        // Forehand or backhand by where the player stands: the hand that needs the shorter walk (v36 report item 7).
+        let left = CrossStance.houseBackhand(motion.racket.u, motion.left, at.u)
         let available = max(CrossMotion.minTime, Double(reach.ticks) * CrossBall.substep - CrossActor.windup)
         let spot = CrossLocal(at.u.mpClamp(-CrossGeometry.strikeHalf, CrossGeometry.strikeHalf), at.v.mpClamp(CrossGeometry.strikeNear, CrossGeometry.strikeFar))
         let from = motion.racket
@@ -376,22 +406,27 @@ final class CrossHouse {
         return c
     }
     /// The return for contact `c` at `from`: a good shot to the strategy's opponent and spot at the character's pace (next return
-    /// speed x pattern, capped by its maxSpeed), or for quality < good a genuine own fault.
-    func shot(_ c: MPContact, from: MPPoint, height: Double, sender: Int?, lane: (Int) -> Bool = { _ in false }) -> CrossHouseShot {
+    /// speed x pattern, capped by its maxSpeed), or for quality < good a genuine own fault. `chosen` (v36 aefb7b4): a target
+    /// already decided (a team choice or a due human); with `aimFault` a fault on this shot also goes toward `chosen` (into the
+    /// net or long), so a due human sees the ball come their way either way.
+    func shot(_ c: MPContact, from: MPPoint, height: Double, sender: Int?, lane: (Int) -> Bool = { _ in false }, chosen: Int? = nil,
+              aimFault: Bool = false) -> CrossHouseShot {
         let local = geometry.toLocal(seat, from)
-        if c.quality < CrossHouse.good { return fault(from, height: height, local: local) }
-        let target = strategy.target(sender, random: &random, lane: lane)
+        if c.quality < CrossHouse.good { return fault(from, height: height, local: local, toward: aimFault ? chosen : nil) }
+        let target: Int
+        if let chosen { strategy.chose(chosen); target = chosen } else { target = strategy.target(sender, random: &random, lane: lane) }
         let placed = strategy.place(target, incomingU: local.u, random: &random)
         let pace = min(c.velocity.y * placed.pace, tuning.ballBaseSpeed * tuning.profile.maxSpeed) * CrossShots.paceScale
         return CrossHouseShot(target: target, point: placed.point, launch: CrossShots.targeted(geometry, physics, from: from, height: height, target: placed.point, pace: pace))
     }
     /// A genuine own fault, one of three: flat into a net (lowered lift), long beyond an opponent's arm end (aim noise, out), or
     /// short into its own territory. A path that meets no net falls back to the short ball.
-    private func fault(_ from: MPPoint, height: Double, local: CrossLocal) -> CrossHouseShot {
+    private func fault(_ from: MPPoint, height: Double, local: CrossLocal, toward: Int? = nil) -> CrossHouseShot {
         let pace = CrossShots.basePace(tuning)
-        switch random.nextIndex(3) {
+        // Toward a due human (v36 aefb7b4): only the net or the long ball, both toward that human.
+        switch random.nextIndex(toward != nil ? 2 : 3) {
         case 0:
-            let target = random.element(strategy.opponents)
+            let target = toward ?? random.element(strategy.opponents)
             let point = geometry.fromLocal(target, random.nextDouble(-0.2, 0.2), CrossHouse.innerDepth)
             let f = geometry.netSpans(from, point).map(\.start).min()
             if let f, f > 0.02 {
@@ -401,7 +436,7 @@ final class CrossHouse {
                 return CrossHouseShot(target: target, point: point, launch: CrossLaunch(velocity: (point - from) * (f / tau), lift: lift), fault: true)
             }
         case 1:
-            let target = random.element(strategy.opponents)
+            let target = toward ?? random.element(strategy.opponents)
             let lateral = random.nextDouble(-0.2, 0.2)
             let point = geometry.fromLocal(target, lateral, CrossGeometry.reach + random.nextDouble(0.12, 0.3))
             return CrossHouseShot(target: target, point: point, launch: CrossShots.targeted(geometry, physics, from: from, height: height, target: point, pace: pace), fault: true)
@@ -434,11 +469,29 @@ final class CrossHouse {
         if faulty {
             let side: Double = random.nextBoolean() ? 1 : -1
             first = geometry.fromLocal(seat, side * (CrossGeometry.half + 0.12), CrossHouse.serveBounce)
-        } else { first = geometry.fromLocal(seat, (x - 0.5) * 0.30, CrossHouse.serveBounce) }
+        } else {
+            // Owner report v36 item 21.6: the own bounce lies on the way to `second`, turning the ball at most about 15-20°.
+            first = CrossShots.serveBounce(geometry, server: seat, start: start, second: second, depth: CrossHouse.serveBounce, spin: random.nextDouble(-1, 1))
+        }
         return CrossShots.serve(geometry, physics, server: seat, start: start, first: first, second: second, pace: pace)
     }
     /// Serve hand, as the classic minikForehandPreference.
     func serveHand() -> Bool { random.nextDouble() >= tuning.minikForehandPreference }
+    /// Android 920d2a7 CrossActivity `opponents`: the local game's house players, the saved choice (`saved`, in order) but never
+    /// the player's own character `me` (no "Kyra vs Kyra"): a saved lookalike is swapped in place for the first free character,
+    /// and the list is filled from the roster. The screens call this with `MPPreferences.crossOpponents` and
+    /// `MPProfileAvatar.character(identity?.characterId)`.
+    static func opponents(saved: [String], me: String, count: Int) -> [String] {
+        var known: [String] = []
+        for id in saved { if let found = MPRoster.find(id)?.id, !known.contains(found) { known.append(found) } }
+        var free = MPRoster.all.map { $0.id }.filter { !known.contains($0) && $0 != me }.makeIterator()
+        var chosen: [String] = []
+        for id in known {
+            if id != me { chosen.append(id) } else if let swap = free.next() { chosen.append(swap) }
+        }
+        let fill = MPRoster.all.map { $0.id }.filter { !chosen.contains($0) && $0 != me }
+        return Array((chosen + fill).prefix(max(0, count)))
+    }
     /// Android `MinikProfile.nextReturnSpeed` on Kotlin's random sequence.
     static func nextReturnSpeed(_ p: MPProfile, base: Double, previous: Double, forehand: Bool, random: inout MPKotlinRandom) -> Double {
         let limit = base * p.maxSpeed

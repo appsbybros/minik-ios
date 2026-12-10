@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="en">
+  <question id="bagrut_hebrew_001" level="1">
+    <prompt lang="en">How many letters does a Hebrew root usually have?</prompt>
+    <answer correct="false">Two</answer>
+    <answer correct="false">Four</answer>
+    <answer correct="false">Five</answer>
+    <answer correct="true">Three</answer>
+    <explanation lang="en">Most Hebrew roots have three consonants, like כ-ת-ב. Some have four, like ת-ר-ג-ם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_002" level="1">
+    <prompt lang="en">What is the root of the Hebrew word מכתב (letter)?</prompt>
+    <answer correct="false">מ-כ-ת</answer>
+    <answer correct="false">כ-ת-ת</answer>
+    <answer correct="true">כ-ת-ב</answer>
+    <answer correct="false">מ-ת-ב</answer>
+    <explanation lang="en">The מ belongs to the pattern מִקְטָל; the root is כ-ת-ב, as in כתיבה (writing).</explanation>
+  </question>
+  <question id="bagrut_hebrew_003" level="1">
+    <prompt lang="en">What is the root of the Hebrew word שמירה (guarding)?</prompt>
+    <answer correct="true">ש-מ-ר</answer>
+    <answer correct="false">ש-מ-ה</answer>
+    <answer correct="false">מ-י-ר</answer>
+    <answer correct="false">ש-י-ר</answer>
+    <explanation lang="en">שמירה is the action noun of שמר (guarded), so the root is ש-מ-ר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_004" level="1">
+    <prompt lang="en">How many verb patterns (binyanim) does Hebrew have?</prompt>
+    <answer correct="false">Five</answer>
+    <answer correct="true">Seven</answer>
+    <answer correct="false">Six</answer>
+    <answer correct="false">Eight</answer>
+    <explanation lang="en">The seven binyanim are Pa'al, Nif'al, Pi'el, Pu'al, Hif'il, Huf'al and Hitpa'el.</explanation>
+  </question>
+  <question id="bagrut_hebrew_005" level="1">
+    <prompt lang="en">Which Hebrew word is a verb?</prompt>
+    <answer correct="false">שולחן</answer>
+    <answer correct="false">מהר</answer>
+    <answer correct="true">כתבנו</answer>
+    <answer correct="false">יפה</answer>
+    <explanation lang="en">כתבנו means 'we wrote', an action in the past. The others are a noun, an adverb and an adjective.</explanation>
+  </question>
+  <question id="bagrut_hebrew_006" level="1">
+    <prompt lang="en">Which Hebrew word is an adjective?</prompt>
+    <answer correct="false">ירק</answer>
+    <answer correct="false">הלך</answer>
+    <answer correct="true">ירוק</answer>
+    <answer correct="false">אצל</answer>
+    <explanation lang="en">An adjective describes a noun: כדור ירוק (a green ball). The others are a noun, a verb and a preposition.</explanation>
+  </question>
+  <question id="bagrut_hebrew_007" level="1">
+    <prompt lang="en">Which Hebrew word is a noun?</prompt>
+    <answer correct="false">קפץ</answer>
+    <answer correct="false">כחול</answer>
+    <answer correct="false">לאט</answer>
+    <answer correct="true">חלון</answer>
+    <explanation lang="en">חלון (window) is a noun, the name of a thing. The others are a verb, an adjective and an adverb.</explanation>
+  </question>
+  <question id="bagrut_hebrew_008" level="1">
+    <prompt lang="en">What is the grammatical gender of the Hebrew noun שולחן (table)?</prompt>
+    <answer correct="true">Masculine</answer>
+    <answer correct="false">Feminine</answer>
+    <answer correct="false">Both</answer>
+    <answer correct="false">It has no gender</answer>
+    <explanation lang="en">We say שולחן גדול, not שולחן גדולה, so שולחן is masculine.</explanation>
+  </question>
+  <question id="bagrut_hebrew_009" level="1">
+    <prompt lang="en">What is the plural of the Hebrew word אישה (woman)?</prompt>
+    <answer correct="false">אישות</answer>
+    <answer correct="false">אישיות</answer>
+    <answer correct="true">נשים</answer>
+    <answer correct="false">אישים</answer>
+    <explanation lang="en">The plural of אישה is the irregular נשים. אישים is a plural of איש meaning notable people.</explanation>
+  </question>
+  <question id="bagrut_hebrew_010" level="1">
+    <prompt lang="en">Which punctuation mark ends a question in Hebrew?</prompt>
+    <answer correct="false">Period</answer>
+    <answer correct="false">Comma</answer>
+    <answer correct="false">Colon</answer>
+    <answer correct="true">Question mark</answer>
+    <explanation lang="en">A question ends with a question mark (?), for example: מתי מתחיל השיעור? (When does the lesson start?)</explanation>
+  </question>
+  <question id="bagrut_hebrew_011" level="1">
+    <prompt lang="en">What is the subject of the Hebrew sentence 'דני אוכל תפוח'?</prompt>
+    <answer correct="false">אוכל</answer>
+    <answer correct="false">תפוח</answer>
+    <answer correct="true">דני</answer>
+    <answer correct="false">אוכל תפוח</answer>
+    <explanation lang="en">The subject is who does the action: דני. אוכל (eats) is the predicate and תפוח (an apple) is the object.</explanation>
+  </question>
+  <question id="bagrut_hebrew_012" level="1">
+    <prompt lang="en">What is the predicate of the Hebrew sentence 'הכלב נובח בחצר'?</prompt>
+    <answer correct="false">הכלב</answer>
+    <answer correct="false">בחצר</answer>
+    <answer correct="false">הכלב נובח</answer>
+    <answer correct="true">נובח</answer>
+    <explanation lang="en">The predicate tells what the subject does: נובח (barks). הכלב is the subject and בחצר an adverbial of place.</explanation>
+  </question>
+  <question id="bagrut_hebrew_013" level="1">
+    <prompt lang="en">What is the opposite of the Hebrew word גבוה (tall, high)?</prompt>
+    <answer correct="false">רחב</answer>
+    <answer correct="false">כבד</answer>
+    <answer correct="false">ארוך</answer>
+    <answer correct="true">נמוך</answer>
+    <explanation lang="en">The antonym of גבוה is נמוך (low): בניין גבוה versus בניין נמוך.</explanation>
+  </question>
+  <question id="bagrut_hebrew_014" level="1">
+    <prompt lang="en">Which Hebrew word is closest in meaning to שמח (happy)?</prompt>
+    <answer correct="false">עצוב</answer>
+    <answer correct="false">כועס</answer>
+    <answer correct="true">עליז</answer>
+    <answer correct="false">עייף</answer>
+    <explanation lang="en">עליז means cheerful, so it is a synonym of שמח.</explanation>
+  </question>
+  <question id="bagrut_hebrew_015" level="1">
+    <prompt lang="en">Which Hebrew word is a personal pronoun?</prompt>
+    <answer correct="false">אדם</answer>
+    <answer correct="false">ספר</answer>
+    <answer correct="true">אנחנו</answer>
+    <answer correct="false">אבל</answer>
+    <explanation lang="en">Personal pronouns stand for a noun: אני, הוא, היא, אנחנו... אנחנו (we) is first person plural.</explanation>
+  </question>
+  <question id="bagrut_hebrew_016" level="1">
+    <prompt lang="en">Which Hebrew word is a preposition?</prompt>
+    <answer correct="false">ספר</answer>
+    <answer correct="true">על</answer>
+    <answer correct="false">יפה</answer>
+    <answer correct="false">כתב</answer>
+    <explanation lang="en">A preposition links words and shows a relation, such as place: הספר על השולחן (the book is on the table).</explanation>
+  </question>
+  <question id="bagrut_hebrew_017" level="1">
+    <prompt lang="en">Which Hebrew noun is feminine?</prompt>
+    <answer correct="false">ספר</answer>
+    <answer correct="false">עט</answer>
+    <answer correct="true">מחברת</answer>
+    <answer correct="false">תיק</answer>
+    <explanation lang="en">We say מחברת חדשה (a new notebook): a feminine noun. The others are masculine: ספר חדש.</explanation>
+  </question>
+  <question id="bagrut_hebrew_018" level="1">
+    <prompt lang="en">Which Hebrew verb is in the future tense?</prompt>
+    <answer correct="false">כתבו</answer>
+    <answer correct="true">אכתוב</answer>
+    <answer correct="false">כותב</answer>
+    <answer correct="false">כתוב</answer>
+    <explanation lang="en">אכתוב (I will write) is future, first person singular. כתבו is past and כותב present.</explanation>
+  </question>
+  <question id="bagrut_hebrew_019" level="1">
+    <prompt lang="en">Which Hebrew verb is in the past tense?</prompt>
+    <answer correct="false">נלך</answer>
+    <answer correct="false">הולך</answer>
+    <answer correct="true">הלכנו</answer>
+    <answer correct="false">לכו</answer>
+    <explanation lang="en">הלכנו (we went) is past. נלך is future, הולך present and לכו an imperative.</explanation>
+  </question>
+  <question id="bagrut_hebrew_020" level="1">
+    <prompt lang="en">What is the infinitive of the Hebrew verb כתב (wrote)?</prompt>
+    <answer correct="false">כותב</answer>
+    <answer correct="false">כתיבה</answer>
+    <answer correct="false">יכתוב</answer>
+    <answer correct="true">לכתוב</answer>
+    <explanation lang="en">The infinitive usually starts with ל: לכתוב (to write). כתיבה is the action noun (writing).</explanation>
+  </question>
+  <question id="bagrut_hebrew_021" level="1">
+    <prompt lang="en">Which punctuation mark separates items in a Hebrew list?</prompt>
+    <answer correct="false">Period</answer>
+    <answer correct="true">Comma</answer>
+    <answer correct="false">Exclamation mark</answer>
+    <answer correct="false">Quotation marks</answer>
+    <explanation lang="en">Commas separate list items: קנינו לחם, חלב, ביצים וגבינה (we bought bread, milk, eggs and cheese).</explanation>
+  </question>
+  <question id="bagrut_hebrew_022" level="1">
+    <prompt lang="en">What does the Hebrew word למשל introduce?</prompt>
+    <answer correct="false">A reason</answer>
+    <answer correct="false">A contrast</answer>
+    <answer correct="true">An example</answer>
+    <answer correct="false">A result</answer>
+    <explanation lang="en">למשל (like לדוגמה and כגון) introduces an example: פירות הדר, למשל תפוזים (citrus, for example oranges).</explanation>
+  </question>
+  <question id="bagrut_hebrew_023" level="1">
+    <prompt lang="en">What is the root of the Hebrew word מגדל (tower)?</prompt>
+    <answer correct="true">ג-ד-ל</answer>
+    <answer correct="false">מ-ג-ד</answer>
+    <answer correct="false">ג-ד-ד</answer>
+    <answer correct="false">מ-ד-ל</answer>
+    <explanation lang="en">A tower is big and tall; the מ belongs to the pattern, and the root is ג-ד-ל, as in גדול (big).</explanation>
+  </question>
+  <question id="bagrut_hebrew_024" level="1">
+    <prompt lang="en">What is the root of the Hebrew word משחק (game)?</prompt>
+    <answer correct="true">ש-ח-ק</answer>
+    <answer correct="false">מ-ש-ח</answer>
+    <answer correct="false">ש-ח-ה</answer>
+    <answer correct="false">מ-ח-ק</answer>
+    <explanation lang="en">The initial מ is part of the pattern; the root is ש-ח-ק, as in שחקן (player) and שיחק (played).</explanation>
+  </question>
+  <question id="bagrut_hebrew_025" level="1">
+    <prompt lang="en">What is the root of the Hebrew word מסעדה (restaurant)?</prompt>
+    <answer correct="false">מ-ס-ע</answer>
+    <answer correct="true">ס-ע-ד</answer>
+    <answer correct="false">ס-ע-ה</answer>
+    <answer correct="false">ע-ד-ה</answer>
+    <explanation lang="en">A restaurant is where people סועדים (dine). The root is ס-ע-ד; the pattern מִקְטָלָה marks a place.</explanation>
+  </question>
+  <question id="bagrut_hebrew_026" level="1">
+    <prompt lang="en">What is the plural of the Hebrew word שולחן (table)?</prompt>
+    <answer correct="false">שולחנים</answer>
+    <answer correct="true">שולחנות</answer>
+    <answer correct="false">שולחניות</answer>
+    <answer correct="false">שולחות</answer>
+    <explanation lang="en">The plural is שולחנות, though the noun is masculine; likewise חלון becomes חלונות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_027" level="1">
+    <prompt lang="en">Which Hebrew word is in the plural?</prompt>
+    <answer correct="true">ספרים</answer>
+    <answer correct="false">ספר</answer>
+    <answer correct="false">ספרייה</answer>
+    <answer correct="false">סופרת</answer>
+    <explanation lang="en">ספרים (books) ends in the plural suffix ־ים; the others are singular.</explanation>
+  </question>
+  <question id="bagrut_hebrew_028" level="1">
+    <prompt lang="en">Which Hebrew word expresses negation?</prompt>
+    <answer correct="false">כן</answer>
+    <answer correct="false">גם</answer>
+    <answer correct="false">רק</answer>
+    <answer correct="true">לא</answer>
+    <explanation lang="en">לא negates: הוא לא בא (he did not come). Other negation words include אין and אל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_029" level="1">
+    <prompt lang="en">Which Hebrew word is a number?</prompt>
+    <answer correct="false">שבוע</answer>
+    <answer correct="false">שבת</answer>
+    <answer correct="false">שבט</answer>
+    <answer correct="true">שבע</answer>
+    <explanation lang="en">שבע is the number seven. שבוע (week), שבת (Saturday) and שבט (tribe) are nouns that look similar.</explanation>
+  </question>
+  <question id="bagrut_hebrew_030" level="1">
+    <prompt lang="en">Which Hebrew connector expresses contrast?</prompt>
+    <answer correct="false">ולכן</answer>
+    <answer correct="false">כי</answer>
+    <answer correct="true">אבל</answer>
+    <answer correct="false">כמו</answer>
+    <explanation lang="en">אבל (but) shows contrast: רציתי לבוא, אבל לא היה לי זמן. לכן shows a result, כי a reason.</explanation>
+  </question>
+  <question id="bagrut_hebrew_031" level="1">
+    <prompt lang="en">Which Hebrew word is a question word?</prompt>
+    <answer correct="false">אחרי</answer>
+    <answer correct="false">בגלל</answer>
+    <answer correct="false">כאשר</answer>
+    <answer correct="true">מתי</answer>
+    <explanation lang="en">מתי (when?) asks about time: מתי תבואו? כאשר also refers to time but does not ask a question.</explanation>
+  </question>
+  <question id="bagrut_hebrew_032" level="1">
+    <prompt lang="en">What is the opposite of the Hebrew word התחלה (beginning)?</prompt>
+    <answer correct="false">פתיחה</answer>
+    <answer correct="false">ראשית</answer>
+    <answer correct="true">סוף</answer>
+    <answer correct="false">מקור</answer>
+    <explanation lang="en">The opposite of התחלה is סוף (end); פתיחה and ראשית are synonyms of התחלה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_033" level="1">
+    <prompt lang="en">Which Hebrew word shares a root with the verb כתב (wrote)?</prompt>
+    <answer correct="true">כתובת</answer>
+    <answer correct="false">כותרת</answer>
+    <answer correct="false">כתף</answer>
+    <answer correct="false">כתום</answer>
+    <explanation lang="en">כתובת (address) comes from כ-ת-ב. כותרת is from כ-ת-ר, כתף from כ-ת-ף and כתום from כ-ת-ם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_034" level="1">
+    <prompt lang="en">Which Hebrew word shares a root with the verb למד (learned)?</prompt>
+    <answer correct="false">תמיד</answer>
+    <answer correct="false">מדליה</answer>
+    <answer correct="false">מלון</answer>
+    <answer correct="true">תלמיד</answer>
+    <explanation lang="en">A תלמיד (student) is one who learns: root ל-מ-ד plus the pattern's ת. תמיד (always) only looks similar.</explanation>
+  </question>
+  <question id="bagrut_hebrew_035" level="1">
+    <prompt lang="en">Which Hebrew verb is in the present tense?</prompt>
+    <answer correct="false">כתבה</answer>
+    <answer correct="true">כותבת</answer>
+    <answer correct="false">תכתוב</answer>
+    <answer correct="false">כתיבה</answer>
+    <explanation lang="en">כותבת (she writes) is present tense. כתבה is past, תכתוב future and כתיבה an action noun.</explanation>
+  </question>
+  <question id="bagrut_hebrew_036" level="1">
+    <prompt lang="en">Which mark fits the end of the Hebrew command 'שבו בשקט' (sit quietly)?</prompt>
+    <answer correct="true">Exclamation mark</answer>
+    <answer correct="false">Question mark</answer>
+    <answer correct="false">Colon</answer>
+    <answer correct="false">Comma</answer>
+    <explanation lang="en">Commands and strong feelings end with an exclamation mark: שבו בשקט!</explanation>
+  </question>
+  <question id="bagrut_hebrew_037" level="1">
+    <prompt lang="en">Which Hebrew letter has a final (sofit) form?</prompt>
+    <answer correct="false">ל</answer>
+    <answer correct="false">ב</answer>
+    <answer correct="false">ש</answer>
+    <answer correct="true">מ</answer>
+    <explanation lang="en">Five letters have final forms: כ-ך, מ-ם, נ-ן, פ-ף, צ-ץ. So מ becomes ם at the end of a word.</explanation>
+  </question>
+  <question id="bagrut_hebrew_038" level="1">
+    <prompt lang="en">Which Hebrew word means the same as למה (why)?</prompt>
+    <answer correct="true">מדוע</answer>
+    <answer correct="false">כיצד</answer>
+    <answer correct="false">היכן</answer>
+    <answer correct="false">מתי</answer>
+    <explanation lang="en">מדוע is a slightly more formal synonym of למה. כיצד means how and היכן means where.</explanation>
+  </question>
+  <question id="bagrut_hebrew_039" level="1">
+    <prompt lang="en">Which Hebrew connector expresses a reason?</prompt>
+    <answer correct="false">אבל</answer>
+    <answer correct="false">או</answer>
+    <answer correct="true">כי</answer>
+    <answer correct="false">גם</answer>
+    <explanation lang="en">כי (because) gives a reason: נשארנו בבית כי ירד גשם. אבל is contrast, או choice, גם addition.</explanation>
+  </question>
+  <question id="bagrut_hebrew_040" level="1">
+    <prompt lang="en">Which person is the Hebrew verb הלכתי?</prompt>
+    <answer correct="false">Second person singular</answer>
+    <answer correct="true">First person singular</answer>
+    <answer correct="false">Third person singular</answer>
+    <answer correct="false">First person plural</answer>
+    <explanation lang="en">The ending ־תי marks first person singular in the past: אני הלכתי (I went).</explanation>
+  </question>
+  <question id="bagrut_hebrew_041" level="2">
+    <prompt lang="en">Which Hebrew noun is feminine although it does not end in ה or ת?</prompt>
+    <answer correct="false">קיר</answer>
+    <answer correct="false">שער</answer>
+    <answer correct="false">חלון</answer>
+    <answer correct="true">עיר</answer>
+    <explanation lang="en">We say עיר גדולה (a big city): עיר is feminine. קיר, שער and חלון are masculine.</explanation>
+  </question>
+  <question id="bagrut_hebrew_042" level="2">
+    <prompt lang="en">What is the plural of the Hebrew word לילה (night)?</prompt>
+    <answer correct="false">לילים</answer>
+    <answer correct="false">ליליות</answer>
+    <answer correct="false">לילהים</answer>
+    <answer correct="true">לילות</answer>
+    <explanation lang="en">לילה is masculine (לילה טוב), and its plural is לילות, as in לילות ארוכים (long nights).</explanation>
+  </question>
+  <question id="bagrut_hebrew_043" level="2">
+    <prompt lang="en">Which Hebrew phrase for 'five shekels' is correct?</prompt>
+    <answer correct="false">חמש שקלים</answer>
+    <answer correct="false">חמשת שקלים</answer>
+    <answer correct="true">חמישה שקלים</answer>
+    <answer correct="false">חמישה שקלות</answer>
+    <explanation lang="en">שקל is masculine, and numbers 3-10 with masculine nouns end in ה: חמישה שקלים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_044" level="2">
+    <prompt lang="en">Which Hebrew phrase for 'three hours' is correct?</prompt>
+    <answer correct="true">שלוש שעות</answer>
+    <answer correct="false">שלושה שעות</answer>
+    <answer correct="false">שלושת שעות</answer>
+    <answer correct="false">שלוש שעה</answer>
+    <explanation lang="en">שעה is feminine, and numbers 3-10 with feminine nouns have no final ה: שלוש שעות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_045" level="2">
+    <prompt lang="en">Which Hebrew phrase for 'two girls' is correct?</prompt>
+    <answer correct="false">שני בנות</answer>
+    <answer correct="false">שתיים בנות</answer>
+    <answer correct="true">שתי בנות</answer>
+    <answer correct="false">שניים בנות</answer>
+    <explanation lang="en">Before a feminine noun use שתי: שתי בנות. שתיים is used when counting or standing alone.</explanation>
+  </question>
+  <question id="bagrut_hebrew_046" level="2">
+    <prompt lang="en">What is the infinitive of the Hebrew verb נתן (gave)?</prompt>
+    <answer correct="false">לנתון</answer>
+    <answer correct="false">לנתת</answer>
+    <answer correct="true">לתת</answer>
+    <answer correct="false">לתנות</answer>
+    <explanation lang="en">In the root נ-ת-ן the first נ drops in the infinitive: לתת (to give).</explanation>
+  </question>
+  <question id="bagrut_hebrew_047" level="2">
+    <prompt lang="en">What is the infinitive of the Hebrew verb ישב (sat)?</prompt>
+    <answer correct="false">לישוב</answer>
+    <answer correct="true">לשבת</answer>
+    <answer correct="false">לישב</answer>
+    <answer correct="false">לשוב</answer>
+    <explanation lang="en">In ישב the י drops in the infinitive: לשבת (to sit), like לרדת and לדעת. לשוב is from ש-ו-ב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_048" level="2">
+    <prompt lang="en">Which Hebrew verb is in the Pi'el binyan?</prompt>
+    <answer correct="false">הלך</answer>
+    <answer correct="true">דיבר</answer>
+    <answer correct="false">נכנס</answer>
+    <answer correct="false">התלבש</answer>
+    <explanation lang="en">דיבר (spoke) is Pi'el, like סיפר and שילם. הלך is Pa'al, נכנס Nif'al and התלבש Hitpa'el.</explanation>
+  </question>
+  <question id="bagrut_hebrew_049" level="2">
+    <prompt lang="en">Which binyan is the Hebrew verb התלבש (got dressed)?</prompt>
+    <answer correct="false">Pi'el</answer>
+    <answer correct="false">Hif'il</answer>
+    <answer correct="true">Hitpa'el</answer>
+    <answer correct="false">Nif'al</answer>
+    <explanation lang="en">The prefix הת־ marks Hitpa'el: התלבש, התרחץ, התכתב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_050" level="2">
+    <prompt lang="en">Which binyan is the Hebrew verb נכנס (entered)?</prompt>
+    <answer correct="false">Pa'al</answer>
+    <answer correct="true">Nif'al</answer>
+    <answer correct="false">Pi'el</answer>
+    <answer correct="false">Hitpa'el</answer>
+    <explanation lang="en">In the past tense, Nif'al starts with נ: נכנס, נשאר, נפגש.</explanation>
+  </question>
+  <question id="bagrut_hebrew_051" level="2">
+    <prompt lang="en">Which binyan is the Hebrew verb הסביר (explained)?</prompt>
+    <answer correct="false">Pa'al</answer>
+    <answer correct="false">Pi'el</answer>
+    <answer correct="false">Huf'al</answer>
+    <answer correct="true">Hif'il</answer>
+    <explanation lang="en">Hif'il begins with ה in the past and has י before the last root letter: הסביר, הדליק, הזמין.</explanation>
+  </question>
+  <question id="bagrut_hebrew_052" level="2">
+    <prompt lang="en">Which punctuation mark introduces a list in Hebrew?</prompt>
+    <answer correct="false">Comma</answer>
+    <answer correct="true">Colon</answer>
+    <answer correct="false">Period</answer>
+    <answer correct="false">Quotation marks</answer>
+    <explanation lang="en">A colon comes before a list, a quote or an explanation: קנינו שלושה דברים: לחם, חלב וגבינה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_053" level="2">
+    <prompt lang="en">Which mark appears in a Hebrew acronym such as צה"ל?</prompt>
+    <answer correct="false">Geresh (')</answer>
+    <answer correct="false">Maqaf (hyphen)</answer>
+    <answer correct="true">Gershayim (")</answer>
+    <answer correct="false">Period</answer>
+    <explanation lang="en">Acronyms take gershayim (") before the last letter: צה"ל, ארה"ב, דו"ח.</explanation>
+  </question>
+  <question id="bagrut_hebrew_054" level="2">
+    <prompt lang="en">What do the Hebrew initials עו"ד stand for?</prompt>
+    <answer correct="true">עורך דין</answer>
+    <answer correct="false">עובד דואר</answer>
+    <answer correct="false">עוזר דיקן</answer>
+    <answer correct="false">עורך דברים</answer>
+    <explanation lang="en">עו"ד stands for עורך דין (lawyer), as in עו"ד כהן (attorney Cohen).</explanation>
+  </question>
+  <question id="bagrut_hebrew_055" level="2">
+    <prompt lang="en">Which Hebrew sentence for 'tomorrow I will go' is correct?</prompt>
+    <answer correct="false">מחר אני ילך</answer>
+    <answer correct="true">מחר אני אלך</answer>
+    <answer correct="false">מחר אני תלך</answer>
+    <answer correct="false">מחר אני נלך</answer>
+    <explanation lang="en">In the future, first person singular starts with א: אני אלך. אני ילך is a common error.</explanation>
+  </question>
+  <question id="bagrut_hebrew_056" level="2">
+    <prompt lang="en">Which question word asks about direction: '___ אתם נוסעים בחופש?'</prompt>
+    <answer correct="false">איפה</answer>
+    <answer correct="false">מתי</answer>
+    <answer correct="true">לאן</answer>
+    <answer correct="false">כמה</answer>
+    <explanation lang="en">לאן (where to) asks about direction of movement; איפה asks about location: איפה אתם גרים?</explanation>
+  </question>
+  <question id="bagrut_hebrew_057" level="2">
+    <prompt lang="en">Which Hebrew sentence is missing the word את?</prompt>
+    <answer correct="false">קראתי ספר</answer>
+    <answer correct="false">קראתי עיתון</answer>
+    <answer correct="true">קראתי הסיפור</answer>
+    <answer correct="false">קראתי ספרים</answer>
+    <explanation lang="en">את comes before a definite direct object: קראתי את הסיפור. An indefinite object takes no את.</explanation>
+  </question>
+  <question id="bagrut_hebrew_058" level="2">
+    <prompt lang="en">What is the opposite of the Hebrew word קמצן (stingy)?</prompt>
+    <answer correct="true">נדיב</answer>
+    <answer correct="false">עשיר</answer>
+    <answer correct="false">חסכן</answer>
+    <answer correct="false">עני</answer>
+    <explanation lang="en">A קמצן avoids giving; a נדיב (generous person) gives freely. חסכן (thrifty) is close to קמצן.</explanation>
+  </question>
+  <question id="bagrut_hebrew_059" level="2">
+    <prompt lang="en">Which Hebrew word is closest in meaning to מהיר (fast)?</prompt>
+    <answer correct="false">איטי</answer>
+    <answer correct="false">כבד</answer>
+    <answer correct="false">עייף</answer>
+    <answer correct="true">זריז</answer>
+    <explanation lang="en">זריז means quick and nimble; איטי (slow) is the opposite.</explanation>
+  </question>
+  <question id="bagrut_hebrew_060" level="2">
+    <prompt lang="en">What relation does the Hebrew connector לכן express?</prompt>
+    <answer correct="false">Cause</answer>
+    <answer correct="false">Time</answer>
+    <answer correct="true">Result</answer>
+    <answer correct="false">Condition</answer>
+    <explanation lang="en">לכן (therefore) introduces a result: ירד גשם, לכן נשארנו בבית (it rained, so we stayed home).</explanation>
+  </question>
+  <question id="bagrut_hebrew_061" level="2">
+    <prompt lang="en">In the Hebrew sentence 'הילדים שיחקו בחצר', what is בחצר?</prompt>
+    <answer correct="false">Subject</answer>
+    <answer correct="false">Predicate</answer>
+    <answer correct="true">Adverbial of place</answer>
+    <answer correct="false">Object</answer>
+    <explanation lang="en">בחצר (in the yard) answers 'where?', so it is an adverbial of place.</explanation>
+  </question>
+  <question id="bagrut_hebrew_062" level="2">
+    <prompt lang="en">In the Hebrew sentence 'דנה קנתה ספר', what is ספר?</prompt>
+    <answer correct="false">Subject</answer>
+    <answer correct="false">Predicate</answer>
+    <answer correct="false">Attribute</answer>
+    <answer correct="true">Direct object</answer>
+    <explanation lang="en">ספר (a book) completes the verb קנתה without a preposition, so it is a direct object.</explanation>
+  </question>
+  <question id="bagrut_hebrew_063" level="2">
+    <prompt lang="en">In 'הספר החדש מונח על השולחן', what is החדש?</prompt>
+    <answer correct="false">Subject</answer>
+    <answer correct="false">Predicate</answer>
+    <answer correct="false">Object</answer>
+    <answer correct="true">Attribute</answer>
+    <explanation lang="en">החדש (the new) describes the noun הספר and agrees with it, so it is an attribute (לוואי).</explanation>
+  </question>
+  <question id="bagrut_hebrew_064" level="2">
+    <prompt lang="en">Which Hebrew word is in the dual form?</prompt>
+    <answer correct="false">שבועות</answer>
+    <answer correct="false">שבועי</answer>
+    <answer correct="true">שבועיים</answer>
+    <answer correct="false">שבוע</answer>
+    <explanation lang="en">The ending ־יים marks the dual: שבועיים means two weeks, like יומיים (two days).</explanation>
+  </question>
+  <question id="bagrut_hebrew_065" level="2">
+    <prompt lang="en">What is the plural of the Hebrew word אחות (sister)?</prompt>
+    <answer correct="true">אחיות</answer>
+    <answer correct="false">אחותות</answer>
+    <answer correct="false">אחותים</answer>
+    <answer correct="false">אחויות</answer>
+    <explanation lang="en">The plural of אחות is the irregular אחיות, just as אח (brother) becomes אחים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_066" level="2">
+    <prompt lang="en">Which Hebrew word has the root ר-כ-ב?</prompt>
+    <answer correct="false">מרכז</answer>
+    <answer correct="false">רכוש</answer>
+    <answer correct="false">כרוב</answer>
+    <answer correct="true">מרכבה</answer>
+    <explanation lang="en">מרכבה (chariot) is a vehicle: root ר-כ-ב. מרכז is ר-כ-ז, רכוש is ר-כ-ש, כרוב is כ-ר-ב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_067" level="2">
+    <prompt lang="en">What is the root of the Hebrew word הלבשה (clothing)?</prompt>
+    <answer correct="false">ה-ל-ב</answer>
+    <answer correct="false">ל-ב-ה</answer>
+    <answer correct="false">ב-ש-ה</answer>
+    <answer correct="true">ל-ב-ש</answer>
+    <explanation lang="en">הלבשה is the action noun of הלביש (dressed someone); the root is ל-ב-ש.</explanation>
+  </question>
+  <question id="bagrut_hebrew_068" level="2">
+    <prompt lang="en">How do you say 'הספר שלי' (my book) in one Hebrew word?</prompt>
+    <answer correct="false">ספרו</answer>
+    <answer correct="true">ספרי</answer>
+    <answer correct="false">ספרים</answer>
+    <answer correct="false">ספרנו</answer>
+    <explanation lang="en">The possessive suffix ־י attaches to the noun: ספרי = my book. ספרו is his, ספרנו is our.</explanation>
+  </question>
+  <question id="bagrut_hebrew_069" level="2">
+    <prompt lang="en">What is the object marker את combined with הם (them)?</prompt>
+    <answer correct="false">אתם</answer>
+    <answer correct="true">אותם</answer>
+    <answer correct="false">איתם</answer>
+    <answer correct="false">אותן</answer>
+    <explanation lang="en">את + הם = אותם: פגשנו אותם (we met them). איתם means with them; אותן is feminine.</explanation>
+  </question>
+  <question id="bagrut_hebrew_070" level="2">
+    <prompt lang="en">What is the Hebrew preposition עם (with) combined with אנחנו (us)?</prompt>
+    <answer correct="true">איתנו</answer>
+    <answer correct="false">אותנו</answer>
+    <answer correct="false">אלינו</answer>
+    <answer correct="false">עלינו</answer>
+    <explanation lang="en">עם + אנחנו = איתנו (or עימנו): בואו איתנו (come with us). אותנו is the object form.</explanation>
+  </question>
+  <question id="bagrut_hebrew_071" level="2">
+    <prompt lang="en">What does the suffix ־אי mean in the Hebrew words עיתונאי and חשמלאי?</prompt>
+    <answer correct="false">Smallness</answer>
+    <answer correct="false">A place</answer>
+    <answer correct="true">A profession</answer>
+    <answer correct="false">Plurality</answer>
+    <explanation lang="en">־אי added to a base forms a profession: עיתון → עיתונאי (journalist), חשמל → חשמלאי (electrician).</explanation>
+  </question>
+  <question id="bagrut_hebrew_072" level="2">
+    <prompt lang="en">Complete the Hebrew: 'בחדר יש חלונות ___' (big windows).</prompt>
+    <answer correct="false">גדולות</answer>
+    <answer correct="true">גדולים</answer>
+    <answer correct="false">גדולה</answer>
+    <answer correct="false">גדול</answer>
+    <explanation lang="en">חלון is masculine, so the adjective is masculine plural: חלונות גדולים, despite the ־ות ending.</explanation>
+  </question>
+  <question id="bagrut_hebrew_073" level="2">
+    <prompt lang="en">Which Hebrew word belongs to the high (formal) register?</prompt>
+    <answer correct="false">אז</answer>
+    <answer correct="true">לפיכך</answer>
+    <answer correct="false">יאללה</answer>
+    <answer correct="false">סבבה</answer>
+    <explanation lang="en">לפיכך (therefore) is formal written Hebrew. יאללה and סבבה are slang; אז is everyday speech.</explanation>
+  </question>
+  <question id="bagrut_hebrew_074" level="2">
+    <prompt lang="en">What is the plural of the Hebrew compound בית ספר (school)?</prompt>
+    <answer correct="true">בתי ספר</answer>
+    <answer correct="false">בתי ספרים</answer>
+    <answer correct="false">בית ספרים</answer>
+    <answer correct="false">ביתי ספר</answer>
+    <explanation lang="en">In a construct phrase only the first word becomes plural: בית ספר → בתי ספר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_075" level="2">
+    <prompt lang="en">How is the Hebrew compound בית ספר made definite (the school)?</prompt>
+    <answer correct="false">הבית ספר</answer>
+    <answer correct="false">הבית הספר</answer>
+    <answer correct="false">בית ספרה</answer>
+    <answer correct="true">בית הספר</answer>
+    <explanation lang="en">In a construct phrase the definite ה goes on the second word: בית הספר, like חדר האוכל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_076" level="2">
+    <prompt lang="en">In 'אתמול הלכנו לים', what is אתמול (yesterday)?</prompt>
+    <answer correct="false">Adverbial of place</answer>
+    <answer correct="false">Subject</answer>
+    <answer correct="true">Adverbial of time</answer>
+    <answer correct="false">Object</answer>
+    <explanation lang="en">אתמול answers 'when?', so it is an adverbial of time. לים (to the sea) is an adverbial of place.</explanation>
+  </question>
+  <question id="bagrut_hebrew_077" level="2">
+    <prompt lang="en">In which Hebrew sentence is the preposition after עזר (helped) correct?</prompt>
+    <answer correct="false">הוא עזר אותי</answer>
+    <answer correct="false">הוא עזר עליי</answer>
+    <answer correct="true">הוא עזר לי</answer>
+    <answer correct="false">הוא עזר בי</answer>
+    <explanation lang="en">עזר takes the preposition ל־: עזר לי (helped me). עזר אותי is wrong.</explanation>
+  </question>
+  <question id="bagrut_hebrew_078" level="2">
+    <prompt lang="en">What does the Hebrew idiom פה אחד mean in 'ההחלטה התקבלה פה אחד'?</prompt>
+    <answer correct="true">All the voters agreed</answer>
+    <answer correct="false">It was read aloud</answer>
+    <answer correct="false">Nobody discussed it</answer>
+    <answer correct="false">A small majority won</answer>
+    <explanation lang="en">פה אחד (literally 'one mouth') means everyone voted in favor, with no one against.</explanation>
+  </question>
+  <question id="bagrut_hebrew_079" level="2">
+    <prompt lang="en">'בניגוד לציפיות, הקבוצה ניצחה.' What had people expected?</prompt>
+    <answer correct="false">An easy win for the team</answer>
+    <answer correct="false">The game to be canceled</answer>
+    <answer correct="false">A narrow win for the team</answer>
+    <answer correct="true">The team to lose the match</answer>
+    <explanation lang="en">בניגוד לציפיות means 'contrary to expectations': the team won, so people expected it to lose.</explanation>
+  </question>
+  <question id="bagrut_hebrew_080" level="2">
+    <prompt lang="en">Complete the Hebrew: 'אנחנו גרים בקומה ___' (on the third floor).</prompt>
+    <answer correct="false">השלוש</answer>
+    <answer correct="true">השלישית</answer>
+    <answer correct="false">השלישי</answer>
+    <answer correct="false">השלושה</answer>
+    <explanation lang="en">קומה is feminine, so the ordinal number is feminine too: הקומה השלישית.</explanation>
+  </question>
+  <question id="bagrut_hebrew_081" level="3">
+    <prompt lang="en">What is the root of the Hebrew word הודעה (message)?</prompt>
+    <answer correct="false">ה-ו-ד</answer>
+    <answer correct="false">ו-ד-ע</answer>
+    <answer correct="true">י-ד-ע</answer>
+    <answer correct="false">ד-ע-ה</answer>
+    <explanation lang="en">הודעה comes from הודיע (Hif'il). In Pe-Yod roots the י turns into ו: the root is י-ד-ע, as in ידע (knew).</explanation>
+  </question>
+  <question id="bagrut_hebrew_082" level="3">
+    <prompt lang="en">What is the root of the Hebrew word מקום (place)?</prompt>
+    <answer correct="false">מ-ק-ם</answer>
+    <answer correct="true">ק-ו-ם</answer>
+    <answer correct="false">ק-מ-ם</answer>
+    <answer correct="false">מ-ק-ו</answer>
+    <explanation lang="en">מקום comes from ק-ו-ם, as in קם, הקים and קומה; the מ is part of the pattern.</explanation>
+  </question>
+  <question id="bagrut_hebrew_083" level="3">
+    <prompt lang="en">What is the root of the Hebrew word תשובה (answer)?</prompt>
+    <answer correct="true">ש-ו-ב</answer>
+    <answer correct="false">ת-ש-ב</answer>
+    <answer correct="false">ש-ב-ה</answer>
+    <answer correct="false">י-ש-ב</answer>
+    <explanation lang="en">תשובה comes from השיב (answered), root ש-ו-ב. The initial ת belongs to the pattern.</explanation>
+  </question>
+  <question id="bagrut_hebrew_084" level="3">
+    <prompt lang="en">What is the root of the Hebrew word מבנה (structure)?</prompt>
+    <answer correct="true">ב-נ-ה</answer>
+    <answer correct="false">מ-ב-נ</answer>
+    <answer correct="false">ב-נ-ן</answer>
+    <answer correct="false">ב-י-ן</answer>
+    <explanation lang="en">A מבנה is something built: the root is ב-נ-ה, as in בנה (built) and בניין (building).</explanation>
+  </question>
+  <question id="bagrut_hebrew_085" level="3">
+    <prompt lang="en">What is the root of the Hebrew word מסע (journey)?</prompt>
+    <answer correct="false">מ-ס-ע</answer>
+    <answer correct="false">ס-ו-ע</answer>
+    <answer correct="true">נ-ס-ע</answer>
+    <answer correct="false">ס-ע-ה</answer>
+    <explanation lang="en">מסע is related to נסע (traveled). The נ of נ-ס-ע is absorbed, leaving a doubled ס: מַסָּע.</explanation>
+  </question>
+  <question id="bagrut_hebrew_086" level="3">
+    <prompt lang="en">What is the root of the Hebrew verb תרגם (translated)?</prompt>
+    <answer correct="true">ת-ר-ג-ם</answer>
+    <answer correct="false">ר-ג-ם</answer>
+    <answer correct="false">ת-ר-ג</answer>
+    <answer correct="false">ת-ג-ם</answer>
+    <explanation lang="en">תרגם has a four-letter root, ת-ר-ג-ם, as in תרגום (translation) and מתרגם (translator).</explanation>
+  </question>
+  <question id="bagrut_hebrew_087" level="3">
+    <prompt lang="en">Which binyan is the Hebrew verb הוסבר (was explained)?</prompt>
+    <answer correct="true">Huf'al</answer>
+    <answer correct="false">Hif'il</answer>
+    <answer correct="false">Pu'al</answer>
+    <answer correct="false">Nif'al</answer>
+    <explanation lang="en">הוסבר is the passive of הסביר: Huf'al, which starts with הו־ in the past.</explanation>
+  </question>
+  <question id="bagrut_hebrew_088" level="3">
+    <prompt lang="en">Which binyan is the passive of Pi'el?</prompt>
+    <answer correct="false">Nif'al</answer>
+    <answer correct="true">Pu'al</answer>
+    <answer correct="false">Huf'al</answer>
+    <answer correct="false">Hitpa'el</answer>
+    <explanation lang="en">Pu'al is the passive of Pi'el: סידר (arranged) → סודר (was arranged), ביטל → בוטל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_089" level="3">
+    <prompt lang="en">What is the passive form of the Hebrew verb הזמין (invited)?</prompt>
+    <answer correct="false">נזמן</answer>
+    <answer correct="true">הוזמן</answer>
+    <answer correct="false">זומן</answer>
+    <answer correct="false">התזמן</answer>
+    <explanation lang="en">Hif'il's passive is Huf'al: הזמין → הוזמן (was invited).</explanation>
+  </question>
+  <question id="bagrut_hebrew_090" level="3">
+    <prompt lang="en">Which binyan has no infinitive?</prompt>
+    <answer correct="false">Pi'el</answer>
+    <answer correct="false">Hif'il</answer>
+    <answer correct="false">Hitpa'el</answer>
+    <answer correct="true">Pu'al</answer>
+    <explanation lang="en">The passive binyanim Pu'al and Huf'al have no infinitive; Pi'el (לסדר), Hif'il and Hitpa'el do.</explanation>
+  </question>
+  <question id="bagrut_hebrew_091" level="3">
+    <prompt lang="en">What is the action noun of the Hebrew verb התרגש (got excited)?</prompt>
+    <answer correct="false">הרגשה</answer>
+    <answer correct="false">רגש</answer>
+    <answer correct="true">התרגשות</answer>
+    <answer correct="false">ריגוש</answer>
+    <explanation lang="en">Hitpa'el action nouns take the pattern הִתְקַטְּלוּת: התרגש → התרגשות (excitement).</explanation>
+  </question>
+  <question id="bagrut_hebrew_092" level="3">
+    <prompt lang="en">Which Hebrew action noun belongs to the Pi'el binyan?</prompt>
+    <answer correct="true">דיבור</answer>
+    <answer correct="false">כתיבה</answer>
+    <answer correct="false">הדלקה</answer>
+    <answer correct="false">התלבשות</answer>
+    <explanation lang="en">Pi'el action nouns take the pattern קִטּוּל: דיבור, סיפור. כתיבה is Pa'al and הדלקה Hif'il.</explanation>
+  </question>
+  <question id="bagrut_hebrew_093" level="3">
+    <prompt lang="en">Which pattern do the Hebrew words נַגָּר, טַבָּח and צַבָּע share?</prompt>
+    <answer correct="true">קַטָּל</answer>
+    <answer correct="false">קָטִיל</answer>
+    <answer correct="false">מִקְטָל</answer>
+    <answer correct="false">קְטִילָה</answer>
+    <explanation lang="en">The pattern קַטָּל usually marks professions: נגר (carpenter), טבח (cook), צבע (painter).</explanation>
+  </question>
+  <question id="bagrut_hebrew_094" level="3">
+    <prompt lang="en">What type of sentence is 'דני ורותי הלכו הביתה'?</prompt>
+    <answer correct="false">Compound</answer>
+    <answer correct="false">Complex</answer>
+    <answer correct="false">One-part</answer>
+    <answer correct="true">Simple</answer>
+    <explanation lang="en">It has one predicate and a compound subject (דני ורותי), so it is a simple sentence.</explanation>
+  </question>
+  <question id="bagrut_hebrew_095" level="3">
+    <prompt lang="en">What type of sentence is 'רציתי לצאת, אבל ירד גשם'?</prompt>
+    <answer correct="true">Compound</answer>
+    <answer correct="false">Complex</answer>
+    <answer correct="false">Simple</answer>
+    <answer correct="false">One-part</answer>
+    <explanation lang="en">Two clauses of equal status joined by אבל (but) form a compound sentence (מאוחה).</explanation>
+  </question>
+  <question id="bagrut_hebrew_096" level="3">
+    <prompt lang="en">What type of sentence is 'דני אמר שרותי הלכה הביתה'?</prompt>
+    <answer correct="true">Complex</answer>
+    <answer correct="false">Compound</answer>
+    <answer correct="false">Simple</answer>
+    <answer correct="false">One-part</answer>
+    <explanation lang="en">שרותי הלכה הביתה is a dependent (object) clause inside the main clause, so the sentence is complex (מורכב).</explanation>
+  </question>
+  <question id="bagrut_hebrew_097" level="3">
+    <prompt lang="en">What relation does the Hebrew connector אף על פי ש־ express?</prompt>
+    <answer correct="false">Cause</answer>
+    <answer correct="true">Concession</answer>
+    <answer correct="false">Purpose</answer>
+    <answer correct="false">Result</answer>
+    <explanation lang="en">אף על פי ש־ (although) expresses concession: יצאנו אף על פי שירד גשם (we went out although it rained).</explanation>
+  </question>
+  <question id="bagrut_hebrew_098" level="3">
+    <prompt lang="en">What relation does the Hebrew connector כדי ש־ express?</prompt>
+    <answer correct="true">Purpose</answer>
+    <answer correct="false">Cause</answer>
+    <answer correct="false">Time</answer>
+    <answer correct="false">Condition</answer>
+    <explanation lang="en">כדי ש־ (so that) states a purpose: דיברנו בשקט כדי שהתינוק יישן (we spoke quietly so the baby would sleep).</explanation>
+  </question>
+  <question id="bagrut_hebrew_099" level="3">
+    <prompt lang="en">What relation does ואילו express in 'דני אוהב ים, ואילו רותי אוהבת הרים'?</prompt>
+    <answer correct="false">Cause</answer>
+    <answer correct="false">Condition</answer>
+    <answer correct="false">Time</answer>
+    <answer correct="true">Contrast</answer>
+    <explanation lang="en">ואילו (whereas) sets two things against each other: a contrast, like לעומת זאת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_100" level="3">
+    <prompt lang="en">What does the Hebrew word כלומר introduce?</prompt>
+    <answer correct="false">A contrast</answer>
+    <answer correct="true">An explanation</answer>
+    <answer correct="false">A result</answer>
+    <answer correct="false">An example</answer>
+    <explanation lang="en">כלומר (that is) introduces an explanation or rewording: הוא אחיין שלי, כלומר בן של אחי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_101" level="3">
+    <prompt lang="en">Which Hebrew sentence shows correct subject-verb agreement?</prompt>
+    <answer correct="false">כל אחד מהם קיבלו פרס</answer>
+    <answer correct="true">כל אחד מהם קיבל פרס</answer>
+    <answer correct="false">כל אחד מהם קיבלה פרס</answer>
+    <answer correct="false">כל אחד מהם מקבלים פרס</answer>
+    <explanation lang="en">כל אחד (each one) is a singular subject, so the verb is singular: כל אחד מהם קיבל פרס.</explanation>
+  </question>
+  <question id="bagrut_hebrew_102" level="3">
+    <prompt lang="en">Complete correctly: '___ הילדים הגיעו בזמן' (the three children).</prompt>
+    <answer correct="false">שלוש</answer>
+    <answer correct="false">השלושה</answer>
+    <answer correct="false">שלושה</answer>
+    <answer correct="true">שלושת</answer>
+    <explanation lang="en">Before a definite masculine noun the number takes its construct form: שלושת הילדים, חמשת הספרים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_103" level="3">
+    <prompt lang="en">What is the singular construct form of the Hebrew noun שנה (year), as in '___ לימודים'?</prompt>
+    <answer correct="false">שנות</answer>
+    <answer correct="true">שנת</answer>
+    <answer correct="false">שנתי</answer>
+    <answer correct="false">שני</answer>
+    <explanation lang="en">Feminine nouns ending in ־ה take ־ת in construct: שנה → שנת (שנת לימודים, school year).</explanation>
+  </question>
+  <question id="bagrut_hebrew_104" level="3">
+    <prompt lang="en">Complete the Hebrew: 'עוגת השוקולד ___ נגמרה מהר' (the tasty chocolate cake).</prompt>
+    <answer correct="false">הטעים</answer>
+    <answer correct="false">טעימה</answer>
+    <answer correct="true">הטעימה</answer>
+    <answer correct="false">טעים</answer>
+    <explanation lang="en">The adjective agrees with the first noun, עוגה (feminine), and is definite like the phrase: הטעימה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_105" level="3">
+    <prompt lang="en">How do you say 'הבית שלהם' (their house) in one Hebrew word?</prompt>
+    <answer correct="false">ביתן</answer>
+    <answer correct="false">בתיהם</answer>
+    <answer correct="false">ביתו</answer>
+    <answer correct="true">ביתם</answer>
+    <explanation lang="en">The suffix ־ם means 'their' (masculine): ביתם. ביתן is feminine 'their', and בתיהם means their houses.</explanation>
+  </question>
+  <question id="bagrut_hebrew_106" level="3">
+    <prompt lang="en">What is the Hebrew preposition אל (to) combined with היא (her)?</prompt>
+    <answer correct="true">אליה</answer>
+    <answer correct="false">אליו</answer>
+    <answer correct="false">אלה</answer>
+    <answer correct="false">אליהן</answer>
+    <explanation lang="en">אל + היא = אליה: פנינו אליה (we turned to her). אליו means 'to him' and אלה means 'these'.</explanation>
+  </question>
+  <question id="bagrut_hebrew_107" level="3">
+    <prompt lang="en">In which Hebrew sentence are the commas used correctly?</prompt>
+    <answer correct="true">דני, השכן שלנו, נסע לים.</answer>
+    <answer correct="false">הילדים, שיחקו בחצר.</answer>
+    <answer correct="false">אני חושבת, שהוא צודק.</answer>
+    <answer correct="false">הוא קנה, תפוחים בשוק.</answer>
+    <explanation lang="en">An apposition (extra information on a noun) goes between commas. No comma between subject and verb or before an object clause.</explanation>
+  </question>
+  <question id="bagrut_hebrew_108" level="3">
+    <prompt lang="en">Which mark shows a shortened Hebrew word, as in פרופ' (professor)?</prompt>
+    <answer correct="false">Gershayim (")</answer>
+    <answer correct="false">Maqaf (hyphen)</answer>
+    <answer correct="true">Geresh (')</answer>
+    <answer correct="false">Period</answer>
+    <explanation lang="en">A single shortened word takes a geresh: פרופ', גב', מס'. Acronyms of several words take gershayim.</explanation>
+  </question>
+  <question id="bagrut_hebrew_109" level="3">
+    <prompt lang="en">What part of speech is יפה in 'היא שרה יפה' (she sings beautifully)?</prompt>
+    <answer correct="false">Adjective</answer>
+    <answer correct="true">Adverb</answer>
+    <answer correct="false">Noun</answer>
+    <answer correct="false">Verb</answer>
+    <explanation lang="en">Here יפה describes the action (how does she sing?), not a noun, so it is an adverb.</explanation>
+  </question>
+  <question id="bagrut_hebrew_110" level="3">
+    <prompt lang="en">Which Hebrew word was formed by blending two words?</prompt>
+    <answer correct="false">מכתב</answer>
+    <answer correct="false">עיתונאי</answer>
+    <answer correct="true">רמזור</answer>
+    <answer correct="false">דו"ח</answer>
+    <explanation lang="en">רמזור (traffic light) = רמז + אור. מכתב is root plus pattern, עיתונאי base plus suffix, דו"ח an acronym.</explanation>
+  </question>
+  <question id="bagrut_hebrew_111" level="3">
+    <prompt lang="en">In 'המורה נחמדה' (the teacher is nice), what is נחמדה?</prompt>
+    <answer correct="false">Verbal predicate</answer>
+    <answer correct="true">Nominal predicate</answer>
+    <answer correct="false">Attribute</answer>
+    <answer correct="false">Adverbial of manner</answer>
+    <explanation lang="en">נחמדה says something about the subject without a verb: a nominal predicate. In המורה הנחמדה it would be an attribute.</explanation>
+  </question>
+  <question id="bagrut_hebrew_112" level="3">
+    <prompt lang="en">In 'הים הוא כחול' (the sea is blue), what is הוא?</prompt>
+    <answer correct="false">Subject</answer>
+    <answer correct="false">Attribute</answer>
+    <answer correct="true">Copula</answer>
+    <answer correct="false">Object</answer>
+    <explanation lang="en">הוא links the subject (הים) to the nominal predicate (כחול), so it is a copula (אוגד).</explanation>
+  </question>
+  <question id="bagrut_hebrew_113" level="3">
+    <prompt lang="en">In 'נתתי ספר לדני' (I gave Danny a book), what is לדני?</prompt>
+    <answer correct="true">Indirect object</answer>
+    <answer correct="false">Direct object</answer>
+    <answer correct="false">Subject</answer>
+    <answer correct="false">Adverbial of place</answer>
+    <explanation lang="en">לדני completes the verb with the preposition ל־, so it is an indirect object.</explanation>
+  </question>
+  <question id="bagrut_hebrew_114" level="3">
+    <prompt lang="en">In 'הוא נשאר בבית בגלל הגשם', what is בגלל הגשם?</prompt>
+    <answer correct="false">Adverbial of time</answer>
+    <answer correct="true">Adverbial of cause</answer>
+    <answer correct="false">Adverbial of place</answer>
+    <answer correct="false">Adverbial of purpose</answer>
+    <explanation lang="en">בגלל הגשם (because of the rain) answers 'why?': an adverbial of cause. בבית is an adverbial of place.</explanation>
+  </question>
+  <question id="bagrut_hebrew_115" level="3">
+    <prompt lang="en">Which root class (gizra) does the Hebrew verb נפל (fell) belong to?</prompt>
+    <answer correct="false">Regular (שלמים)</answer>
+    <answer correct="true">Pe-Nun (פ"נ)</answer>
+    <answer correct="false">Lamed-Yod (ל"י)</answer>
+    <answer correct="false">Ayin-Vav (ע"ו)</answer>
+    <explanation lang="en">In Pe-Nun roots the first letter is נ, and it drops in some forms: יפול, הפיל.</explanation>
+  </question>
+  <question id="bagrut_hebrew_116" level="3">
+    <prompt lang="en">Which root class (gizra) does the Hebrew verb בנה (built) belong to?</prompt>
+    <answer correct="false">Pe-Yod (פ"י)</answer>
+    <answer correct="false">Ayin-Vav (ע"ו)</answer>
+    <answer correct="true">Lamed-Yod (ל"י)</answer>
+    <answer correct="false">Geminate (כפולים)</answer>
+    <explanation lang="en">In Lamed-Yod roots the final ה is not a real consonant: בנה, בניתי, בנייה. Also קנה, ראה, שתה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_117" level="3">
+    <prompt lang="en">Which formal Hebrew word means 'not yet'?</prompt>
+    <answer correct="true">טרם</answer>
+    <answer correct="false">אפוא</answer>
+    <answer correct="false">שמא</answer>
+    <answer correct="false">אכן</answer>
+    <explanation lang="en">טרם means 'not yet': הוא טרם הגיע = he has not arrived yet. שמא means perhaps and אכן means indeed.</explanation>
+  </question>
+  <question id="bagrut_hebrew_118" level="3">
+    <prompt lang="en">'הוא לא נח עד שסיים את העבודה.' What is true?</prompt>
+    <answer correct="false">He rested before finishing</answer>
+    <answer correct="false">He never rested at all</answer>
+    <answer correct="true">He rested only after finishing</answer>
+    <answer correct="false">He rested halfway through</answer>
+    <explanation lang="en">לא... עד ש־ means 'not until': he rested only once he had finished.</explanation>
+  </question>
+  <question id="bagrut_hebrew_119" level="3">
+    <prompt lang="en">'רק מי שנרשם מראש יוכל להשתתף.' What follows?</prompt>
+    <answer correct="false">Anyone can take part</answer>
+    <answer correct="false">All who signed up must come</answer>
+    <answer correct="false">Signing up is optional</answer>
+    <answer correct="true">Those not signed up cannot take part</answer>
+    <explanation lang="en">רק (only) sets a necessary condition: no sign-up, no taking part. It does not mean all who signed up must come.</explanation>
+  </question>
+  <question id="bagrut_hebrew_120" level="3">
+    <prompt lang="en">What does the Hebrew idiom על קצה המזלג mean in 'סיפר על כך על קצה המזלג'?</prompt>
+    <answer correct="true">Told it briefly, in outline</answer>
+    <answer correct="false">Told it in great detail</answer>
+    <answer correct="false">Told it reluctantly</answer>
+    <answer correct="false">Told it happily</answer>
+    <explanation lang="en">על קצה המזלג (literally 'on the tip of the fork') means briefly, giving only a taste.</explanation>
+  </question>
+  <question id="bagrut_hebrew_121" level="4">
+    <prompt lang="en">What is the root of the Hebrew verb הביט (looked)?</prompt>
+    <answer correct="false">ב-י-ט</answer>
+    <answer correct="true">נ-ב-ט</answer>
+    <answer correct="false">ה-ב-ט</answer>
+    <answer correct="false">ב-ט-ט</answer>
+    <explanation lang="en">הביט is Hif'il of a Pe-Nun root: the נ is absorbed, as in מבט (a look). The root is נ-ב-ט.</explanation>
+  </question>
+  <question id="bagrut_hebrew_122" level="4">
+    <prompt lang="en">What is the root of the Hebrew verb הוריד (took down)?</prompt>
+    <answer correct="false">ה-ו-ר</answer>
+    <answer correct="true">י-ר-ד</answer>
+    <answer correct="false">ו-ר-ד</answer>
+    <answer correct="false">ר-ו-ד</answer>
+    <explanation lang="en">In Pe-Yod roots the י becomes ו in Hif'il: ירד → הוריד, ישב → הושיב. The root is י-ר-ד.</explanation>
+  </question>
+  <question id="bagrut_hebrew_123" level="4">
+    <prompt lang="en">What is the root of the Hebrew word מגן (shield)?</prompt>
+    <answer correct="false">מ-ג-ן</answer>
+    <answer correct="false">ג-ו-ן</answer>
+    <answer correct="false">ג-י-ן</answer>
+    <answer correct="true">ג-נ-ן</answer>
+    <explanation lang="en">מגן relates to הגן (defended) and גנן: root ג-נ-ן, a geminate root whose last two letters are the same.</explanation>
+  </question>
+  <question id="bagrut_hebrew_124" level="4">
+    <prompt lang="en">What is the root of the Hebrew verb הצטרף (joined)?</prompt>
+    <answer correct="true">צ-ר-ף</answer>
+    <answer correct="false">ה-צ-ט</answer>
+    <answer correct="false">צ-ט-ר</answer>
+    <answer correct="false">ט-ר-ף</answer>
+    <explanation lang="en">ה and ט belong to the Hitpa'el frame (the ת moved after צ and became ט). The root is צ-ר-ף, as in צירוף.</explanation>
+  </question>
+  <question id="bagrut_hebrew_125" level="4">
+    <prompt lang="en">What is the root of the Hebrew verb הזדקן (grew old)?</prompt>
+    <answer correct="false">ז-ד-ק</answer>
+    <answer correct="false">ה-ז-ד</answer>
+    <answer correct="false">ד-ק-ן</answer>
+    <answer correct="true">ז-ק-ן</answer>
+    <explanation lang="en">הזדקן is Hitpa'el of ז-ק-ן (old). The ד is the binyan's ת, changed after the ז.</explanation>
+  </question>
+  <question id="bagrut_hebrew_126" level="4">
+    <prompt lang="en">What is the root of the Hebrew word תוצאה (result)?</prompt>
+    <answer correct="false">ת-צ-א</answer>
+    <answer correct="false">צ-א-ה</answer>
+    <answer correct="true">י-צ-א</answer>
+    <answer correct="false">צ-ו-א</answer>
+    <explanation lang="en">תוצאה relates to יצא (went out) and הוציא. The ת is part of the pattern and the root's י became ו: י-צ-א.</explanation>
+  </question>
+  <question id="bagrut_hebrew_127" level="4">
+    <prompt lang="en">What is the root of the Hebrew word מסיבה (party)?</prompt>
+    <answer correct="true">ס-ב-ב</answer>
+    <answer correct="false">ס-י-ב</answer>
+    <answer correct="false">מ-ס-ב</answer>
+    <answer correct="false">ס-ב-ה</answer>
+    <explanation lang="en">מסיבה comes from the geminate root ס-ב-ב, as in הסבו לשולחן (they sat around the table).</explanation>
+  </question>
+  <question id="bagrut_hebrew_128" level="4">
+    <prompt lang="en">What is the root of the Hebrew word תפילה (prayer)?</prompt>
+    <answer correct="false">ת-פ-ל</answer>
+    <answer correct="true">פ-ל-ל</answer>
+    <answer correct="false">פ-ל-ה</answer>
+    <answer correct="false">נ-פ-ל</answer>
+    <explanation lang="en">תפילה relates to התפלל (prayed). The root is the geminate פ-ל-ל; the initial ת belongs to the pattern.</explanation>
+  </question>
+  <question id="bagrut_hebrew_129" level="4">
+    <prompt lang="en">What is the root of the Hebrew verb הגיע (arrived)?</prompt>
+    <answer correct="false">ה-ג-ע</answer>
+    <answer correct="false">ג-י-ע</answer>
+    <answer correct="false">ג-ו-ע</answer>
+    <answer correct="true">נ-ג-ע</answer>
+    <explanation lang="en">הגיע is Hif'il of a Pe-Nun root: the נ is absorbed (הִגִּיעַ). The root is נ-ג-ע, as in מגע (touch).</explanation>
+  </question>
+  <question id="bagrut_hebrew_130" level="4">
+    <prompt lang="en">What is the root of the Hebrew verb השתמש (used)?</prompt>
+    <answer correct="true">ש-מ-ש</answer>
+    <answer correct="false">ש-ת-מ</answer>
+    <answer correct="false">ת-מ-ש</answer>
+    <answer correct="false">מ-ש-ש</answer>
+    <explanation lang="en">In Hitpa'el, when a root starts with ש, the ת swaps places with it: התשמש → השתמש. The root is ש-מ-ש.</explanation>
+  </question>
+  <question id="bagrut_hebrew_131" level="4">
+    <prompt lang="en">Which binyan is the Hebrew verb נולד (was born)?</prompt>
+    <answer correct="false">Pa'al</answer>
+    <answer correct="false">Huf'al</answer>
+    <answer correct="true">Nif'al</answer>
+    <answer correct="false">Pu'al</answer>
+    <explanation lang="en">נולד is Nif'al of י-ל-ד. In Pe-Yod roots Nif'al starts with נו־: נולד, נודע, נוסד.</explanation>
+  </question>
+  <question id="bagrut_hebrew_132" level="4">
+    <prompt lang="en">Which binyan is the Hebrew verb הוקם (was established)?</prompt>
+    <answer correct="false">Hif'il</answer>
+    <answer correct="false">Pu'al</answer>
+    <answer correct="false">Nif'al</answer>
+    <answer correct="true">Huf'al</answer>
+    <explanation lang="en">הוקם is the passive of הקים (root ק-ו-ם), so it is Huf'al.</explanation>
+  </question>
+  <question id="bagrut_hebrew_133" level="4">
+    <prompt lang="en">Which binyan is the Hebrew verb התחיל (began)?</prompt>
+    <answer correct="false">Hitpa'el</answer>
+    <answer correct="false">Pi'el</answer>
+    <answer correct="true">Hif'il</answer>
+    <answer correct="false">Nif'al</answer>
+    <explanation lang="en">The root is ת-ח-ל, so the ת is a root letter. ה in the past plus י before the last letter make it Hif'il.</explanation>
+  </question>
+  <question id="bagrut_hebrew_134" level="4">
+    <prompt lang="en">In which binyan are the past and present 'he' forms spelled the same, as in נשאר?</prompt>
+    <answer correct="false">Pa'al</answer>
+    <answer correct="false">Pi'el</answer>
+    <answer correct="true">Nif'al</answer>
+    <answer correct="false">Hitpa'el</answer>
+    <explanation lang="en">In Nif'al, נשאר is both past (נִשְׁאַר) and present (נִשְׁאָר); context tells them apart.</explanation>
+  </question>
+  <question id="bagrut_hebrew_135" level="4">
+    <prompt lang="en">Which Hebrew verb belongs to the silent-alef class (נחי פ"א), with a silent א in the future?</prompt>
+    <answer correct="false">אסף</answer>
+    <answer correct="false">ארז</answer>
+    <answer correct="false">אסר</answer>
+    <answer correct="true">אכל</answer>
+    <explanation lang="en">In אכל the א is silent in the future: יֹאכַל. In אסף, ארז and אסר it is pronounced: יֶאֱסֹף.</explanation>
+  </question>
+  <question id="bagrut_hebrew_136" level="4">
+    <prompt lang="en">Which Hebrew verb belongs to the Lamed-Alef class (ל"א)?</prompt>
+    <answer correct="false">קנה</answer>
+    <answer correct="true">מצא</answer>
+    <answer correct="false">שתה</answer>
+    <answer correct="false">רצה</answer>
+    <explanation lang="en">In מצא the last root letter is א (מ-צ-א). קנה, שתה and רצה are Lamed-Yod verbs.</explanation>
+  </question>
+  <question id="bagrut_hebrew_137" level="4">
+    <prompt lang="en">Which root class (gizra) does the Hebrew verb קם (got up) belong to?</prompt>
+    <answer correct="false">Pe-Nun (פ"נ)</answer>
+    <answer correct="false">Lamed-Yod (ל"י)</answer>
+    <answer correct="true">Ayin-Vav (ע"ו)</answer>
+    <answer correct="false">Regular (שלמים)</answer>
+    <explanation lang="en">The root is ק-ו-ם: the middle ו appears only in some forms – קם, יקום, מקום.</explanation>
+  </question>
+  <question id="bagrut_hebrew_138" level="4">
+    <prompt lang="en">Which root class (gizra) does the Hebrew verb ישב (sat) belong to?</prompt>
+    <answer correct="true">Pe-Yod (פ"י)</answer>
+    <answer correct="false">Pe-Nun (פ"נ)</answer>
+    <answer correct="false">Ayin-Vav (ע"ו)</answer>
+    <answer correct="false">Geminate (כפולים)</answer>
+    <explanation lang="en">The first root letter is י: it drops in some forms (שב, יֵשֵׁב) or becomes ו (הושיב, מושב).</explanation>
+  </question>
+  <question id="bagrut_hebrew_139" level="4">
+    <prompt lang="en">Which Hebrew verb belongs to the geminate class (כפולים)?</prompt>
+    <answer correct="false">גדל</answer>
+    <answer correct="true">גלל</answer>
+    <answer correct="false">גנב</answer>
+    <answer correct="false">גזר</answer>
+    <explanation lang="en">In geminate roots the last two root letters are the same: ג-ל-ל (rolled, as in מגילה), like ס-ב-ב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_140" level="4">
+    <prompt lang="en">What does Hitpa'el express in 'דני ורותי התכתבו' (corresponded)?</prompt>
+    <answer correct="true">A mutual action between two</answer>
+    <answer correct="false">An action done to oneself</answer>
+    <answer correct="false">Causing an action</answer>
+    <answer correct="false">A passive action</answer>
+    <explanation lang="en">התכתבו means each wrote to the other: a mutual action. התלבש (dressed oneself) is reflexive.</explanation>
+  </question>
+  <question id="bagrut_hebrew_141" level="4">
+    <prompt lang="en">What does Hif'il add in הלביש compared with לבש (wore)?</prompt>
+    <answer correct="true">Causing the action</answer>
+    <answer correct="false">A mutual action</answer>
+    <answer correct="false">A reflexive action</answer>
+    <answer correct="false">A passive action</answer>
+    <explanation lang="en">הלביש means made someone wear (dressed them): Hif'il often expresses causing, like הצחיק (made laugh).</explanation>
+  </question>
+  <question id="bagrut_hebrew_142" level="4">
+    <prompt lang="en">What process occurs in the Hebrew verb הסתדר (instead of התסדר)?</prompt>
+    <answer correct="false">Assimilation</answer>
+    <answer correct="false">Deletion</answer>
+    <answer correct="false">Doubling</answer>
+    <answer correct="true">Metathesis</answer>
+    <explanation lang="en">In metathesis the ת of Hitpa'el swaps places with a sibilant first root letter (ס, ש): התסדר → הסתדר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_143" level="4">
+    <prompt lang="en">Which Hebrew word was formed from a base plus a suffix?</prompt>
+    <answer correct="false">מכתב</answer>
+    <answer correct="false">רמזור</answer>
+    <answer correct="false">צה"ל</answer>
+    <answer correct="true">ילדות</answer>
+    <explanation lang="en">ילדות (childhood) = ילד + the suffix ־ות. מכתב is root plus pattern, רמזור a blend, צה"ל an acronym.</explanation>
+  </question>
+  <question id="bagrut_hebrew_144" level="4">
+    <prompt lang="en">In 'מי שמקדים – מרוויח' (whoever comes early gains), what is מי שמקדים?</prompt>
+    <answer correct="false">Object clause</answer>
+    <answer correct="true">Subject clause</answer>
+    <answer correct="false">Relative clause</answer>
+    <answer correct="false">Adverbial clause</answer>
+    <explanation lang="en">The clause answers 'who gains?': it is the subject of the sentence, a subject clause.</explanation>
+  </question>
+  <question id="bagrut_hebrew_145" level="4">
+    <prompt lang="en">In 'ידעתי שתצליחו' (I knew you would succeed), what is שתצליחו?</prompt>
+    <answer correct="false">Subject clause</answer>
+    <answer correct="true">Object clause</answer>
+    <answer correct="false">Relative clause</answer>
+    <answer correct="false">Adverbial clause</answer>
+    <explanation lang="en">The clause answers 'what did I know?' and completes the verb: an object clause.</explanation>
+  </question>
+  <question id="bagrut_hebrew_146" level="4">
+    <prompt lang="en">In 'הספר שקראתי מרתק' (the book I read is gripping), what is שקראתי?</prompt>
+    <answer correct="false">Subject clause</answer>
+    <answer correct="false">Object clause</answer>
+    <answer correct="false">Predicate clause</answer>
+    <answer correct="true">Relative clause</answer>
+    <explanation lang="en">The clause describes the noun הספר (which book?), so it is a relative (attributive) clause.</explanation>
+  </question>
+  <question id="bagrut_hebrew_147" level="4">
+    <prompt lang="en">In 'כשהגשם פסק, יצאנו', what is כשהגשם פסק?</prompt>
+    <answer correct="false">Adverbial clause of cause</answer>
+    <answer correct="false">Adverbial clause of condition</answer>
+    <answer correct="false">Object clause</answer>
+    <answer correct="true">Adverbial clause of time</answer>
+    <explanation lang="en">The clause opens with כש־ (when) and answers 'when did we go out?': an adverbial clause of time.</explanation>
+  </question>
+  <question id="bagrut_hebrew_148" level="4">
+    <prompt lang="en">What type of sentence is 'דני הלך הביתה ונרדם' (went home and fell asleep)?</prompt>
+    <answer correct="false">Compound sentence</answer>
+    <answer correct="true">Simple, with a compound predicate</answer>
+    <answer correct="false">Complex sentence</answer>
+    <answer correct="false">Subjectless sentence</answer>
+    <explanation lang="en">One subject with two predicates (הלך, נרדם): a simple sentence with a compound predicate.</explanation>
+  </question>
+  <question id="bagrut_hebrew_149" level="4">
+    <prompt lang="en">What kind of sentence is 'בעיתון כתבו על התחרות' (the paper wrote about the contest)?</prompt>
+    <answer correct="false">Compound sentence</answer>
+    <answer correct="true">Impersonal (סתמי) sentence</answer>
+    <answer correct="false">Complex sentence</answer>
+    <answer correct="false">Nominal sentence</answer>
+    <explanation lang="en">No subject is named and the verb is third person plural (כתבו): an impersonal (סתמי) sentence.</explanation>
+  </question>
+  <question id="bagrut_hebrew_150" level="4">
+    <prompt lang="en">Which Hebrew phrase for '13 children' is correct?</prompt>
+    <answer correct="false">שלוש־עשרה ילדים</answer>
+    <answer correct="false">שלוש־עשר ילדים</answer>
+    <answer correct="true">שלושה־עשר ילדים</answer>
+    <answer correct="false">שלושה־עשרה ילדים</answer>
+    <explanation lang="en">With a masculine noun: שלושה־עשר ילדים. With a feminine noun: שלוש־עשרה ילדות.</explanation>
+  </question>
+  <question id="bagrut_hebrew_151" level="4">
+    <prompt lang="en">Complete correctly: '___ הבנות שרו במקהלה' (the three girls).</prompt>
+    <answer correct="false">שלושת</answer>
+    <answer correct="true">שלוש</answer>
+    <answer correct="false">השלוש</answer>
+    <answer correct="false">שלושה</answer>
+    <explanation lang="en">With a definite feminine noun, שלוש stays the same: שלוש הבנות. שלושת goes before masculine nouns: שלושת הבנים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_152" level="4">
+    <prompt lang="en">Which Hebrew phrase for 'three times' is correct?</prompt>
+    <answer correct="false">שלושה פעמים</answer>
+    <answer correct="true">שלוש פעמים</answer>
+    <answer correct="false">שלושת פעמים</answer>
+    <answer correct="false">שלוש פעם</answer>
+    <explanation lang="en">פעם is feminine (פעם אחת, once), so: שלוש פעמים, חמש פעמים.</explanation>
+  </question>
+  <question id="bagrut_hebrew_153" level="4">
+    <prompt lang="en">Which Hebrew phrase contains a redundancy?</prompt>
+    <answer correct="true">עלה למעלה</answer>
+    <answer correct="false">עלה לגג</answer>
+    <answer correct="false">ירד מהרכב</answer>
+    <answer correct="false">נכנס לחדר</answer>
+    <explanation lang="en">עלה already means 'went up', so למעלה (upward) is redundant, like ירד למטה and חזר בחזרה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_154" level="4">
+    <prompt lang="en">'אילו ידעתי על המסיבה, הייתי בא.' Did the speaker know about the party?</prompt>
+    <answer correct="false">Yes, and he came</answer>
+    <answer correct="false">Yes, but he did not come</answer>
+    <answer correct="false">We cannot tell</answer>
+    <answer correct="true">No, so he did not come</answer>
+    <explanation lang="en">אילו (if) introduces an unreal condition: the speaker did not know, so he did not come.</explanation>
+  </question>
+  <question id="bagrut_hebrew_155" level="4">
+    <prompt lang="en">'אומנם הוא מוכשר, אך הוא עצלן.' What does the sentence stress?</prompt>
+    <answer correct="false">His talent</answer>
+    <answer correct="false">Both equally</answer>
+    <answer correct="false">His success</answer>
+    <answer correct="true">His being lazy</answer>
+    <explanation lang="en">In אומנם... אך (true... but), the first part is conceded and the stress falls on the part after אך.</explanation>
+  </question>
+  <question id="bagrut_hebrew_156" level="4">
+    <prompt lang="en">Where does the comma belong in 'כשהגענו לתחנה האוטובוס כבר יצא'?</prompt>
+    <answer correct="false">כשהגענו לתחנה האוטובוס, כבר יצא</answer>
+    <answer correct="false">כשהגענו, לתחנה האוטובוס כבר יצא</answer>
+    <answer correct="true">כשהגענו לתחנה, האוטובוס כבר יצא</answer>
+    <answer correct="false">כשהגענו לתחנה האוטובוס כבר, יצא</answer>
+    <explanation lang="en">When a dependent clause (here, of time) comes before the main clause, a comma separates them.</explanation>
+  </question>
+  <question id="bagrut_hebrew_157" level="4">
+    <prompt lang="en">Which mark joins דו and לשוני in the Hebrew word דו־לשוני (bilingual)?</prompt>
+    <answer correct="false">Geresh</answer>
+    <answer correct="true">Maqaf (hyphen)</answer>
+    <answer correct="false">Dash</answer>
+    <answer correct="false">Colon</answer>
+    <explanation lang="en">The maqaf (־) joins two words into one unit, for example after דו, רב and בין: דו־לשוני, בין־לאומי.</explanation>
+  </question>
+  <question id="bagrut_hebrew_158" level="4">
+    <prompt lang="en">In 'רותי, אחותי, נסעה לים', what is אחותי (my sister)?</prompt>
+    <answer correct="true">Apposition</answer>
+    <answer correct="false">Subject</answer>
+    <answer correct="false">Object</answer>
+    <answer correct="false">Predicate</answer>
+    <explanation lang="en">אחותי gives another name for the same person (רותי) and sits between commas: an apposition.</explanation>
+  </question>
+  <question id="bagrut_hebrew_159" level="4">
+    <prompt lang="en">The Hebrew words אַדֶּמֶת, צַהֶבֶת, סַכֶּרֶת share the pattern קַטֶּלֶת. What does it mark?</prompt>
+    <answer correct="false">Professions</answer>
+    <answer correct="false">Tools</answer>
+    <answer correct="false">Places</answer>
+    <answer correct="true">Illnesses</answer>
+    <explanation lang="en">The pattern קַטֶּלֶת usually marks illnesses: אדמת (rubella), צהבת (jaundice), סכרת (diabetes).</explanation>
+  </question>
+  <question id="bagrut_hebrew_160" level="4">
+    <prompt lang="en">What does the pattern קָטִיל mean in the Hebrew words שָׁבִיר, אָכִיל and קָרִיא?</prompt>
+    <answer correct="true">That the action can be done to it</answer>
+    <answer correct="false">The one who does the action</answer>
+    <answer correct="false">The place of the action</answer>
+    <answer correct="false">A tool for the action</answer>
+    <explanation lang="en">שביר can be broken, אכיל can be eaten, קריא can be read: the pattern marks possibility.</explanation>
+  </question>
+  <question id="bagrut_hebrew_161" level="5">
+    <prompt lang="en">What is the root of the Hebrew verb התבונן (observed)?</prompt>
+    <answer correct="false">ב-נ-ן</answer>
+    <answer correct="false">ת-ב-ן</answer>
+    <answer correct="true">ב-י-ן</answer>
+    <answer correct="false">ב-ו-ן</answer>
+    <explanation lang="en">התבונן is Hitpa'el of ב-י-ן (as in הבין, בינה), in the special form these roots take, like התקומם.</explanation>
+  </question>
+  <question id="bagrut_hebrew_162" level="5">
+    <prompt lang="en">What is the root of the Hebrew verb הצית (set on fire)?</prompt>
+    <answer correct="false">נ-צ-ת</answer>
+    <answer correct="false">צ-ו-ת</answer>
+    <answer correct="false">צ-י-ת</answer>
+    <answer correct="true">י-צ-ת</answer>
+    <explanation lang="en">הצית comes from י-צ-ת, where the י is absorbed like a נ (הִצִּית, הַצָּתָה). Likewise הציע and הציג.</explanation>
+  </question>
+  <question id="bagrut_hebrew_163" level="5">
+    <prompt lang="en">What is the root of the Hebrew word מטרה (goal, target)?</prompt>
+    <answer correct="false">מ-ט-ר</answer>
+    <answer correct="false">ט-ר-ה</answer>
+    <answer correct="false">ט-ו-ר</answer>
+    <answer correct="true">נ-ט-ר</answer>
+    <explanation lang="en">מַטָּרָה comes from נ-ט-ר; the נ is absorbed into the doubled ט. מטר (rain) is a different root.</explanation>
+  </question>
+  <question id="bagrut_hebrew_164" level="5">
+    <prompt lang="en">What is the root of the Hebrew word תוכנית (plan, program)?</prompt>
+    <answer correct="false">כ-נ-ה</answer>
+    <answer correct="false">ת-כ-נ-ת</answer>
+    <answer correct="true">ת-כ-ן</answer>
+    <answer correct="false">כ-ו-ן</answer>
+    <explanation lang="en">The ת in תוכנית is a root letter of ת-כ-ן, as in תכנון and מתכון, unlike תבנית from ב-נ-ה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_165" level="5">
+    <prompt lang="en">What is the root of the Hebrew verb הקיף (surrounded)?</prompt>
+    <answer correct="false">ק-י-ף</answer>
+    <answer correct="true">נ-ק-ף</answer>
+    <answer correct="false">ק-ו-ף</answer>
+    <answer correct="false">ה-ק-ף</answer>
+    <explanation lang="en">הקיף is Hif'il of a Pe-Nun root; the נ is absorbed (הִקִּיף, מַקִּיף, הֶקֵּף). The root is נ-ק-ף.</explanation>
+  </question>
+  <question id="bagrut_hebrew_166" level="5">
+    <prompt lang="en">What is the root of the Hebrew verb הנחית (landed something)?</prompt>
+    <answer correct="false">ח-ת-ת</answer>
+    <answer correct="false">ה-נ-ח</answer>
+    <answer correct="false">נ-ו-ח</answer>
+    <answer correct="true">נ-ח-ת</answer>
+    <explanation lang="en">הנחית is Hif'il of נחת (landed). The נ is kept because the guttural ח follows it. The root is נ-ח-ת.</explanation>
+  </question>
+  <question id="bagrut_hebrew_167" level="5">
+    <prompt lang="en">What is the root of the Hebrew verb הֵחֵל (began)?</prompt>
+    <answer correct="false">ה-ח-ל</answer>
+    <answer correct="true">ח-ל-ל</answer>
+    <answer correct="false">ח-ו-ל</answer>
+    <answer correct="false">י-ח-ל</answer>
+    <explanation lang="en">הֵחֵל is Hif'il of the geminate root ח-ל-ל, as in תחילה (beginning).</explanation>
+  </question>
+  <question id="bagrut_hebrew_168" level="5">
+    <prompt lang="en">What is the root of the Hebrew verb הֵפֵר (broke an agreement)?</prompt>
+    <answer correct="true">פ-ר-ר</answer>
+    <answer correct="false">פ-ו-ר</answer>
+    <answer correct="false">ה-פ-ר</answer>
+    <answer correct="false">פ-ר-ה</answer>
+    <explanation lang="en">הֵפֵר is Hif'il of the geminate root פ-ר-ר, as in הֲפָרָה (breach).</explanation>
+  </question>
+  <question id="bagrut_hebrew_169" level="5">
+    <prompt lang="en">What is the root of the Hebrew word מוּכָּר (familiar, well known)?</prompt>
+    <answer correct="false">מ-כ-ר</answer>
+    <answer correct="true">נ-כ-ר</answer>
+    <answer correct="false">כ-ו-ר</answer>
+    <answer correct="false">י-כ-ר</answer>
+    <explanation lang="en">מוּכָּר is the Huf'al participle of הכיר (knew): root נ-כ-ר. מוֹכֵר (seller) is from מ-כ-ר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_170" level="5">
+    <prompt lang="en">What is the root of the Hebrew word מַשָּׁב (a gust, as in משב רוח)?</prompt>
+    <answer correct="true">נ-ש-ב</answer>
+    <answer correct="false">ש-ו-ב</answer>
+    <answer correct="false">י-ש-ב</answer>
+    <answer correct="false">מ-ש-ב</answer>
+    <explanation lang="en">מַשָּׁב relates to הרוח נשבה (the wind blew). The נ of נ-ש-ב is absorbed into the doubled ש.</explanation>
+  </question>
+  <question id="bagrut_hebrew_171" level="5">
+    <prompt lang="en">What is the root of the Hebrew verb הִטָּה (tilted)?</prompt>
+    <answer correct="true">נ-ט-ה</answer>
+    <answer correct="false">ה-ט-ה</answer>
+    <answer correct="false">ט-ו-ה</answer>
+    <answer correct="false">ט-ה-ה</answer>
+    <explanation lang="en">הִטָּה hides two root letters: the נ is absorbed and the final ה is Lamed-Yod. The root is נ-ט-ה, as in נטייה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_172" level="5">
+    <prompt lang="en">What is the root of the Hebrew verb הצטנן (caught a cold)?</prompt>
+    <answer correct="false">צ-ט-ן</answer>
+    <answer correct="false">צ-נ-ה</answer>
+    <answer correct="false">ט-נ-ן</answer>
+    <answer correct="true">צ-נ-ן</answer>
+    <explanation lang="en">הצטנן is Hitpa'el of צ-נ-ן (צונן means cold). The ט is the binyan's ת, placed after the צ.</explanation>
+  </question>
+  <question id="bagrut_hebrew_173" level="5">
+    <prompt lang="en">Which binyan is the Hebrew verb קוֹמֵם (roused, stirred up)?</prompt>
+    <answer correct="false">Hitpa'el</answer>
+    <answer correct="false">Hif'il</answer>
+    <answer correct="true">Pi'el</answer>
+    <answer correct="false">Pa'al</answer>
+    <explanation lang="en">In Ayin-Vav roots Pi'el takes a special form that doubles the last letter: קוֹמֵם (ק-ו-ם), עוֹדֵד, כּוֹנֵן.</explanation>
+  </question>
+  <question id="bagrut_hebrew_174" level="5">
+    <prompt lang="en">Which binyan is ניצל in 'הנוסע ניצל מהתאונה' (the passenger was saved)?</prompt>
+    <answer correct="true">Nif'al</answer>
+    <answer correct="false">Pi'el</answer>
+    <answer correct="false">Pu'al</answer>
+    <answer correct="false">Hitpa'el</answer>
+    <explanation lang="en">The root is נ-צ-ל. In Nif'al the root's נ is absorbed: נִצַּל, like נִגַּשׁ. Pi'el נִצֵּל means exploited.</explanation>
+  </question>
+  <question id="bagrut_hebrew_175" level="5">
+    <prompt lang="en">Which binyan is יובא in 'הרכב יובא מיפן' (the car was imported from Japan)?</prompt>
+    <answer correct="false">Hif'il</answer>
+    <answer correct="false">Nif'al</answer>
+    <answer correct="false">Huf'al</answer>
+    <answer correct="true">Pu'al</answer>
+    <explanation lang="en">יובא is the past passive of ייבא (imported, Pi'el of י-ב-א), so it is Pu'al.</explanation>
+  </question>
+  <question id="bagrut_hebrew_176" level="5">
+    <prompt lang="en">Which processes occur in the Hebrew verb הצטלם (instead of התצלם)?</prompt>
+    <answer correct="false">Metathesis only</answer>
+    <answer correct="false">Assimilation only</answer>
+    <answer correct="true">Metathesis and partial assimilation</answer>
+    <answer correct="false">Deletion and doubling</answer>
+    <explanation lang="en">The ת swapped places with the צ (metathesis) and became ט, closer to צ in sound (partial assimilation).</explanation>
+  </question>
+  <question id="bagrut_hebrew_177" level="5">
+    <prompt lang="en">In which Hebrew verb is the Hitpa'el ת fully absorbed into the first root letter?</prompt>
+    <answer correct="false">הִסְתַּדֵּר</answer>
+    <answer correct="false">הִשְׁתַּמֵּשׁ</answer>
+    <answer correct="true">הִדַּרְדֵּר</answer>
+    <answer correct="false">הִתְלַבֵּשׁ</answer>
+    <explanation lang="en">In הִדַּרְדֵּר (root ד-ר-ד-ר) the ת merged into the ד, leaving a doubled ד. Likewise הִטַּהֵר.</explanation>
+  </question>
+  <question id="bagrut_hebrew_178" level="5">
+    <prompt lang="en">In 'הבעיה היא שאין לנו זמן' (the problem is that we have no time), what is the clause?</prompt>
+    <answer correct="false">Subject clause</answer>
+    <answer correct="true">Predicate clause</answer>
+    <answer correct="false">Object clause</answer>
+    <answer correct="false">Relative clause</answer>
+    <explanation lang="en">הבעיה is the subject and היא the copula; the clause says what the problem is: a predicate clause.</explanation>
+  </question>
+  <question id="bagrut_hebrew_179" level="5">
+    <prompt lang="en">In 'חשוב שתגיעו בזמן' (it is important that you arrive on time), what is the clause?</prompt>
+    <answer correct="true">Subject clause</answer>
+    <answer correct="false">Object clause</answer>
+    <answer correct="false">Relative clause</answer>
+    <answer correct="false">Adverbial clause of purpose</answer>
+    <explanation lang="en">חשוב is the predicate, and the clause answers 'what is important?': it is the subject, a subject clause.</explanation>
+  </question>
+  <question id="bagrut_hebrew_180" level="5">
+    <prompt lang="en">What is the subject of the Hebrew sentence 'יש לי ספר חדש' (I have a new book)?</prompt>
+    <answer correct="true">ספר</answer>
+    <answer correct="false">לי</answer>
+    <answer correct="false">יש</answer>
+    <answer correct="false">חדש</answer>
+    <explanation lang="en">In a sentence of existence, יש is the predicate and what exists, ספר, is the subject. חדש is an attribute.</explanation>
+  </question>
+  <question id="bagrut_hebrew_181" level="5">
+    <prompt lang="en">What part of speech is הכותב in 'הכותב קיבל פרס' (the writer won a prize)?</prompt>
+    <answer correct="false">Verb</answer>
+    <answer correct="true">Noun</answer>
+    <answer correct="false">Adjective</answer>
+    <answer correct="false">Adverb</answer>
+    <explanation lang="en">The present form כותב is used here as the name of a person (the writer), so it is a noun.</explanation>
+  </question>
+  <question id="bagrut_hebrew_182" level="5">
+    <prompt lang="en">What does the Hebrew word לבל express in 'הזהרנו אותם לבל ייפלו'?</prompt>
+    <answer correct="false">Cause</answer>
+    <answer correct="false">Concession</answer>
+    <answer correct="false">Condition</answer>
+    <answer correct="true">Negative purpose</answer>
+    <explanation lang="en">לבל means 'so that not': we warned them so that they would not fall – a negative purpose.</explanation>
+  </question>
+  <question id="bagrut_hebrew_183" level="5">
+    <prompt lang="en">'אלמלא הגשם, היינו יוצאים לטיול.' What actually happened?</prompt>
+    <answer correct="false">No rain, and they went out</answer>
+    <answer correct="false">It rained, and they went out</answer>
+    <answer correct="false">No rain, and they stayed in</answer>
+    <answer correct="true">It rained, and they stayed in</answer>
+    <explanation lang="en">אלמלא means 'if not for'. The condition did not hold: it rained, so they did not go on the trip.</explanation>
+  </question>
+  <question id="bagrut_hebrew_184" level="5">
+    <prompt lang="en">Which Hebrew noun can be either masculine or feminine?</prompt>
+    <answer correct="false">קיר</answer>
+    <answer correct="true">סכין</answer>
+    <answer correct="false">עיר</answer>
+    <answer correct="false">עט</answer>
+    <explanation lang="en">סכין (knife) takes both genders: סכין חד and סכין חדה are both correct. The others have one gender.</explanation>
+  </question>
+  <question id="bagrut_hebrew_185" level="5">
+    <prompt lang="en">In which Hebrew sentence does אם introduce a conditional clause?</prompt>
+    <answer correct="false">הוא שאל אם נבוא</answer>
+    <answer correct="false">בדקנו אם הדלת נעולה</answer>
+    <answer correct="false">לא ידעתי אם תגיעו</answer>
+    <answer correct="true">אם תבואו, נשמח</answer>
+    <explanation lang="en">In אם תבואו, נשמח (if you come, we'll be glad) it is a condition. Elsewhere אם means 'whether': object clauses.</explanation>
+  </question>
+  <question id="bagrut_hebrew_186" level="5">
+    <prompt lang="en">Which Hebrew action noun belongs to the Nif'al binyan?</prompt>
+    <answer correct="false">כניסה</answer>
+    <answer correct="true">היכנסות</answer>
+    <answer correct="false">הכנסה</answer>
+    <answer correct="false">התכנסות</answer>
+    <explanation lang="en">Nif'al action nouns take הִקָּטְלוּת: היכנסות. כניסה is Pa'al, הכנסה Hif'il, התכנסות Hitpa'el.</explanation>
+  </question>
+  <question id="bagrut_hebrew_187" level="5">
+    <prompt lang="en">Which pattern does the Hebrew word תַּלְמִיד (student) follow?</prompt>
+    <answer correct="false">מִקְטָל</answer>
+    <answer correct="false">קַטָּל</answer>
+    <answer correct="false">קָטִיל</answer>
+    <answer correct="true">תַּקְטִיל</answer>
+    <explanation lang="en">תַּלְמִיד is the root ל-מ-ד in the pattern תַּקְטִיל, like תַּקְצִיר (summary) and תַּכְשִׁיט (jewel).</explanation>
+  </question>
+  <question id="bagrut_hebrew_188" level="5">
+    <prompt lang="en">What does the Hebrew word אדרבה mean in 'הוא לא נעלב; אדרבה, הוא שמח'?</prompt>
+    <answer correct="false">Again</answer>
+    <answer correct="true">On the contrary</answer>
+    <answer correct="false">Perhaps</answer>
+    <answer correct="false">At once</answer>
+    <explanation lang="en">אדרבה (from Aramaic) means 'on the contrary': the opposite of what one might think is true.</explanation>
+  </question>
+  <question id="bagrut_hebrew_189" level="5">
+    <prompt lang="en">Which Hebrew word means 'lest, perhaps', as in 'הוא חשש ___ יאחר'?</prompt>
+    <answer correct="true">שמא</answer>
+    <answer correct="false">אילו</answer>
+    <answer correct="false">אפוא</answer>
+    <answer correct="false">הואיל</answer>
+    <explanation lang="en">שמא means 'lest' or 'perhaps': חשש שמא יאחר = he feared he might be late.</explanation>
+  </question>
+  <question id="bagrut_hebrew_190" level="5">
+    <prompt lang="en">What relation does מה גם ש־ express in 'לא נצא, מה גם שכבר מאוחר'?</prompt>
+    <answer correct="true">Addition</answer>
+    <answer correct="false">Contrast</answer>
+    <answer correct="false">Concession</answer>
+    <answer correct="false">Condition</answer>
+    <explanation lang="en">מה גם ש־ adds a further reason (besides, moreover): a relation of addition.</explanation>
+  </question>
+  <question id="bagrut_hebrew_191" level="5">
+    <prompt lang="en">When is the semicolon (;) used in Hebrew?</prompt>
+    <answer correct="false">Before a quotation</answer>
+    <answer correct="false">At the end of a question</answer>
+    <answer correct="true">Between two closely related clauses</answer>
+    <answer correct="false">In acronyms</answer>
+    <explanation lang="en">A semicolon separates closely related independent clauses: a stronger break than a comma, weaker than a period.</explanation>
+  </question>
+  <question id="bagrut_hebrew_192" level="5">
+    <prompt lang="en">What does the Hebrew idiom נר לרגליו mean in 'ערך השוויון היה נר לרגליו'?</prompt>
+    <answer correct="true">A principle that guided him</answer>
+    <answer correct="false">Something that scared him</answer>
+    <answer correct="false">A mistake he repeated</answer>
+    <answer correct="false">An obstacle in his way</answer>
+    <explanation lang="en">נר לרגליו (a lamp to his feet) is something that lights one's way: a guiding principle, from Psalms.</explanation>
+  </question>
+  <question id="bagrut_hebrew_193" level="5">
+    <prompt lang="en">What is the root of the Hebrew word תודה (thanks)?</prompt>
+    <answer correct="false">ת-ו-ד</answer>
+    <answer correct="false">ד-ו-ה</answer>
+    <answer correct="true">י-ד-ה</answer>
+    <answer correct="false">ה-ד-ה</answer>
+    <explanation lang="en">תודה relates to הודה (thanked, Hif'il), from the root י-ד-ה; the ת belongs to the pattern.</explanation>
+  </question>
+  <question id="bagrut_hebrew_194" level="5">
+    <prompt lang="en">What is the root of the Hebrew word מַכָּה (blow, hit)?</prompt>
+    <answer correct="false">מ-כ-ה</answer>
+    <answer correct="false">כ-ו-ה</answer>
+    <answer correct="false">כ-ה-ה</answer>
+    <answer correct="true">נ-כ-ה</answer>
+    <explanation lang="en">מַכָּה relates to הִכָּה (hit). The נ is absorbed into the doubled כ and the final ה is Lamed-Yod: נ-כ-ה.</explanation>
+  </question>
+  <question id="bagrut_hebrew_195" level="5">
+    <prompt lang="en">What is the root of the Hebrew word מַשָּׂא (load)?</prompt>
+    <answer correct="true">נ-ש-א</answer>
+    <answer correct="false">מ-ש-א</answer>
+    <answer correct="false">ש-א-ה</answer>
+    <answer correct="false">ש-ו-א</answer>
+    <explanation lang="en">A מַשָּׂא is what one carries (נושא): the נ of נ-ש-א is absorbed into the doubled שׂ.</explanation>
+  </question>
+  <question id="bagrut_hebrew_196" level="5">
+    <prompt lang="en">Which Hebrew word is NOT from the root ש-ו-ב?</prompt>
+    <answer correct="false">תשובה</answer>
+    <answer correct="true">מושב</answer>
+    <answer correct="false">השיב</answer>
+    <answer correct="false">משוב</answer>
+    <explanation lang="en">מושב (seat) is from י-ש-ב (ישב, הושיב). תשובה, השיב and משוב (feedback) are from ש-ו-ב.</explanation>
+  </question>
+  <question id="bagrut_hebrew_197" level="5">
+    <prompt lang="en">What does the Hebrew idiom בעירבון מוגבל mean in 'יש לקבל את הדברים בעירבון מוגבל'?</prompt>
+    <answer correct="false">With enthusiasm</answer>
+    <answer correct="false">Without thinking</answer>
+    <answer correct="false">With full agreement</answer>
+    <answer correct="true">With doubt and reservation</answer>
+    <explanation lang="en">בעירבון מוגבל (literally 'on a limited guarantee') means with caution and some doubt.</explanation>
+  </question>
+  <question id="bagrut_hebrew_198" level="5">
+    <prompt lang="en">What is the standard first-person singular future form of the Hebrew verb אכל (ate)?</prompt>
+    <answer correct="false">אֶאֱכֹל</answer>
+    <answer correct="false">אוֹכֵל</answer>
+    <answer correct="true">אֹכַל</answer>
+    <answer correct="false">אֲאַכֵּל</answer>
+    <explanation lang="en">In the silent-alef verb אכל, the root's א merges with the future א: אֹכַל, like אֹמַר. אוֹכֵל is present tense.</explanation>
+  </question>
+  <question id="bagrut_hebrew_199" level="5">
+    <prompt lang="en">Which Hebrew slang word came from Yiddish?</prompt>
+    <answer correct="true">פרייר</answer>
+    <answer correct="false">אחלה</answer>
+    <answer correct="false">סבבה</answer>
+    <answer correct="false">יאללה</answer>
+    <explanation lang="en">פרייר (sucker) came from Yiddish (originally German). אחלה, סבבה and יאללה are borrowed from Arabic.</explanation>
+  </question>
+  <question id="bagrut_hebrew_200" level="5">
+    <prompt lang="en">Which binyan does the Hebrew action noun הֲכָנָה (preparation) belong to?</prompt>
+    <answer correct="true">Hif'il</answer>
+    <answer correct="false">Pa'al</answer>
+    <answer correct="false">Nif'al</answer>
+    <answer correct="false">Pi'el</answer>
+    <explanation lang="en">הכנה is the action noun of הכין (prepared, Hif'il of כ-ו-ן), like הבנה from הבין.</explanation>
+  </question>
+</question-bank>

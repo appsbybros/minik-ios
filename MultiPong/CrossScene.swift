@@ -1,5 +1,6 @@
 import SpriteKit
 import UIKit
+import CoreText
 
 /// Android PongPlayerAtlas (MinikCrossPong 5c1aa4d, dd94c09): complete authored paddle poses, no detached limbs or synthetic legs.
 /// Each character sheet (`mpx_pose_<id>`, and `mpx_pose_<id>_walk`) holds 12 frames: rows FRONT, SIDE, REAR of 4 phases. The
@@ -238,14 +239,15 @@ final class MPXPoseAtlas {
 
 /// Android ReceptionCamera (5375378): an eased zoom toward this player's (or another human's) return, a reversible screen
 /// transform that stays fixed while a finger is down. "zoom" asks for it on this player's own returns, "follow" on another
-/// human's. The pivot is fixed at (50 %, 62 %) of the view: assistance changes the magnification, never pans the court sideways.
-/// Used by the classic court (`MPScene`); the cross court has its own `CrossCamera` since Android a9140c3.
+/// human's. The pivot is fixed at (`pivotX`, 62 % of the height): assistance changes the magnification, never pans the court
+/// sideways. Android e7fb968: the classic court passes the table's centre as `pivotX` (the widened table may be off the view's
+/// centre); by default the view's centre. Used by the classic court (`MPScene`); the cross court has its own `CrossCamera`.
 struct CrossReceptionCamera {
     private(set) var amount = 0.0
     private var x = 0.0, y = 0.0
     var zoom: Double { 1 + 0.42 * amount }
     mutating func update(_ dt: Double, assist: CrossReception, local: Int, width: Double, height: Double, holding: Bool,
-                         zoomOwn: Bool, follow: Bool) {
+                         zoomOwn: Bool, follow: Bool, pivotX: Double? = nil) {
         if holding { return }
         let own = assist.receiver == local
         let allowed = (own ? zoomOwn : follow) && assist.receiver >= 0 && !UIAccessibility.isReduceMotionEnabled
@@ -253,7 +255,7 @@ struct CrossReceptionCamera {
         let k = 1 - exp(-min(0.075, max(0, dt)) * 4)
         amount += (target - amount) * k
         if amount < 0.0001 { amount = 0 }
-        x = width * 0.5; y = height * 0.62
+        x = pivotX ?? width * 0.5; y = height * 0.62
     }
     /// Base (camera-free) view point → painted view point.
     func painted(_ p: CGPoint) -> CGPoint { CGPoint(x: x + (Double(p.x) - x) * zoom, y: y + (Double(p.y) - y) * zoom) }
@@ -261,37 +263,6 @@ struct CrossReceptionCamera {
     func base(_ p: CGPoint) -> CGPoint { CGPoint(x: x + (Double(p.x) - x) / zoom, y: y + (Double(p.y) - y) / zoom) }
     /// The fixed pivot (view coordinates).
     var focus: CGPoint { CGPoint(x: x, y: y) }
-}
-
-/// Android CrossCamera (a9140c3, 5375378): a reversible scene transform. The whole-court view (the default) is completely
-/// stationary; the close view fits the ball and the relevant players by scaling around the fixed centre of the court area, at most
-/// 1.48 times, with no tracking pan. Touches use the exact inverse; a held finger freezes it.
-struct CrossCamera {
-    private(set) var zoom = 1.0
-    private var dx = 0.0, dy = 0.0
-    mutating func reset() { zoom = 1; dx = 0; dy = 0 }
-    /// `viewport` and `required` are camera-free view rectangles (y down).
-    mutating func update(_ dt: Double, close: Bool, viewport: CGRect, required: CGRect, holding: Bool) {
-        if holding || viewport.width <= 0 || viewport.height <= 0 { return }
-        let px = Double(viewport.midX), py = Double(viewport.midY)
-        func limit(_ distance: Double, _ space: Double) -> Double { distance > 0 ? space / distance : .infinity }
-        let desired = close ? max(1, min(1.48,
-                                         limit(px - Double(required.minX), px - Double(viewport.minX)),
-                                         limit(Double(required.maxX) - px, Double(viewport.maxX) - px),
-                                         limit(py - Double(required.minY), py - Double(viewport.minY)),
-                                         limit(Double(required.maxY) - py, Double(viewport.maxY) - py))) : 1
-        let k = 1 - exp(-min(0.1, max(0, dt)) / (desired < zoom ? 0.20 : 0.65))
-        zoom += (desired - zoom) * k
-        if abs(zoom - 1) < 0.0005 { zoom = 1 }
-        // Translation is only the offset of scaling around this fixed pivot: with an unchanged zoom nothing can slide.
-        dx = px * (1 - zoom); dy = py * (1 - zoom)
-    }
-    /// Base (camera-free) view point → painted view point.
-    func painted(_ p: CGPoint) -> CGPoint { CGPoint(x: Double(p.x) * zoom + dx, y: Double(p.y) * zoom + dy) }
-    /// Painted view point → base view point (touches).
-    func base(_ p: CGPoint) -> CGPoint { CGPoint(x: (Double(p.x) - dx) / zoom, y: (Double(p.y) - dy) / zoom) }
-    /// The translation of the transform (view coordinates).
-    var shift: CGPoint { CGPoint(x: dx, y: dy) }
 }
 
 /// Android 3b52d51 `SunsetTerrace.drawForeground`: the foreground foliage traced in the original terrace painting, drawn again
@@ -320,20 +291,61 @@ enum MPXTerraceFoliage {
     ]
 }
 
-/// One rendered world for every seat (Android cross/CrossCourt.kt, MinikCrossPong 5c1aa4d, dd94c09): the shared table rotated so
-/// the viewer's seat is at the bottom, with thickness, supports, mesh nets and a sunset sheen; whole authored player poses that
-/// walk and swing outside the table (the local player seen from behind, holding the real paddle; far players behind the table rim
-/// with only their hands and paddle over it); one large fixed whole-court view and the optional close camera (Android a9140c3);
-/// the terrace's foreground foliage over the court (3b52d51); team colours and a team scoreboard; and the daily practice targets
-/// and paint. Drawing, input and collision all use CrossGeometry. Android draws in view coordinates (y down);
-/// here "view" points are those coordinates and `sk` turns them into SpriteKit's (y up).
+/// One rendered world for every seat (Android cross/CrossCourt.kt, MinikCrossPong 5c1aa4d, dd94c09; v36 e7fb968, 2039041,
+/// 0a88c47, 91541e1): the shared table rotated so the viewer's seat is at the bottom, with thickness, supports, real nets (mesh,
+/// tape, cord and posts) and a sunset sheen; whole authored player poses that walk and swing outside the table (the local player
+/// seen from behind, holding the real paddle; far players drawn back behind the table rim with only their hands and paddle over
+/// it); the whole-table view and the follow camera (CrossCamera, CrossFraming) with the ball assistance zoom; the terrace's
+/// foreground foliage drawn before the players (2039041); team colours and a team scoreboard; and the daily practice targets and
+/// paint. Portrait puts the scores in a row above the table; landscape in a column on the far side from the reading start, with a
+/// low camera and the other players framed at home. Drawing, input and collision all use CrossGeometry. Android draws in view
+/// coordinates (y down); here "view" points are those coordinates and `sk` turns them into SpriteKit's (y up).
+///
+/// v36 round (Android 5d4719b, df0d02f, 7a00c49): in landscape the court fills the screen under the strip (MPXStrip): the table
+/// and the players with their name tags are fitted below it (`cornerFit`), the camera never frames the sender or the user under
+/// it, and the scores are one row of cells in the strip (`strip(keepOut:scores:)`); another phone's hit eases onto and leaves
+/// from the drawn racket (RemoteHitEase); a body crosses the tabletop through nested crops of one table piece
+/// (TableOcclusion), never a per-frame path intersection.
 final class CrossScene: SKScene {
-    static let depth = 4.2
     static let near = 1.45
     static let liftMax = 0.62
     static let liftScale = 0.75
     static let ballSize = 0.042
     static let stand = 0.10
+    /// Android `TILT`: the projection before the first layout.
+    static let tilt = 0.92
+    /// Android `SCENE_SETTLE_MS`: how long a scene must have been on screen before a relayout carries its picture.
+    static let sceneSettle = 0.6
+    /// Android `NET_CELL` (table units along a net) and `NET_MIN_DP` (smallest on-screen thickness of a net's fabric).
+    static let netCell = 0.024
+    static let netMin = 11.0
+    /// Android `NEAR_BODY_SHOWN`: landscape, the share of the near player's height (from the head) that must stay on screen.
+    static let nearBodyShown = 0.60
+    /// Android `NEAR_BODY_SHOWN_TWO` (5d4719b): the same for the two-player game under the landscape strip, from the head to the
+    /// hands (v36 owner: the duel's players as big as before the strip).
+    static let nearBodyShownTwo = 0.53
+    /// Android `STRIP_NAME_SP`, `STRIP_SCORE_SP` and `STRIP_CELL_GAP` (5d4719b): the landscape strip's score cells, points.
+    static let stripNameSize = 11.0, stripScoreSize = 19.0, stripCellGap = 4.0
+    /// Android `CONTACT_LINE`, `MIN_EASE`, `LATERAL_EASE`, `LATERAL_SPEED` (df0d02f): where a network receiver meets the ball (local
+    /// depth: the house and local contact rule), the shortest ease onto its racket (s), and a remote player's drawn walk toward the
+    /// ball (time constant, s; top speed, table units per second).
+    static let contactLine = CrossGeometry.reach - 0.12
+    static let minEase = 0.08, lateralEase = 0.08, lateralSpeed = 2.5
+    /// Android `FAR_LEGS`, `FAR_LEGS_MINIK`, `FAR_CLEAR`: the player facing the user (draw-only stand-back), the share of the drawn
+    /// height from the soles that the table's far edge may hide (Minik's legs are shorter), and the clearance above it.
+    static let farLegs = 0.36, farLegsMinik = 0.20, farClear = 0.02
+    /// Android `HOME_FRAMING`: landscape frames the other players at home (their paddle at contact over the whole range stays in).
+    static let homeFraming = true
+    /// Android `ASSIST_IN` / `ASSIST_OUT`: seconds the ball assistance zoom takes to ease in, and out after the user's hit.
+    static let assistIn = 0.4, assistOut = 0.6
+    /// Android `PLAYER_LATERAL`: how far (seat-local u) another player's body moves sideways with their racket.
+    static let playerLateral = 0.48
+    /// Android `TWO_WIDENING_PORTRAIT` / `TWO_WIDENING_LANDSCAPE`: how much wider the two-player table may be drawn.
+    static let twoWideningPortrait = 1.3, twoWideningLandscape = 1.85
+    /// Android `HAND_SWITCH`: seconds another player takes to walk across between forehand and backhand.
+    static let handSwitch = 0.22
+    /// Android `CONTINUITY_DP`: a contact may move the drawn ball by at most this many points in one frame.
+    static let continuity = 8.0
     static let seatColors: [(Double, Double, Double)] = [(183, 53, 120), (37, 112, 205), (34, 197, 94), (250, 204, 21)]
     static let ink = UIColor(red: 23 / 255, green: 62 / 255, blue: 86 / 255, alpha: 1)
 
@@ -349,26 +361,73 @@ final class CrossScene: SKScene {
     var names: [String] = []
     /// Kept for the room screens; remote players without a character are shown by their name tag only (5c1aa4d).
     var avatarIcons: [Int: String] = [:]
-    /// The close camera (Android `fullScreen`, a9140c3): a reversible zoom toward the rally, at most 1.48 times and without pan;
-    /// off (the default, Android `cross/close_camera` false), the stable large whole-court view. Switching never resizes the table.
-    var fullScreen = false { didSet { if oldValue != fullScreen { scoreFeedback.clear() } } }
+    /// Android `fullScreen` (e7fb968): off (the default, Android `cross/close_camera` false) the stable whole table; on, the follow
+    /// camera: courts of equal size, magnified, following the rally from the player's side without ever hiding a player who sends
+    /// the ball toward them. Switching lays the court out again (its projection changes).
+    var fullScreen = false { didSet { if oldValue != fullScreen { scoreFeedback.clear(); layoutCourt() } } }
     /// Reception assistance and sound settings (Android `reception_assistance`, `cross_skill_journey/sound`).
     var preferences = MPPreferences()
     /// Team and practice screens: every engine event plays its cue while the court runs (Android CrossCourt.soundEffects).
     var playCue: ((CrossCue) -> Void)? { didSet { bindSounds(force: true) } }
 
     private var scale = 1.0, cx = 0.0, cy = 0.0
-    private var tilt = 0.52
-    /// Android keeps a pan in its projection; since a9140c3 it is always 0 (the court never slides).
-    private var pan = 0.0, panY = 0.0
+    /// Android `tilt`, `depth` (CrossProjection) and `horizontalFov` (the two-player widening).
+    private var tilt = CrossScene.tilt
+    private var depth = CrossProjection.depth
+    private var horizontalFov = 1.0
+    /// Android `stage`: where the table is laid out and the camera looks (base view coordinates). `board`: the scores, a row above
+    /// the table in portrait, a column on the far side in landscape (empty without scores).
+    private var stage = CrossBox(0, 0, 0, 0), board = CrossBox(0, 0, 0, 0)
+    private var landscapeLayout = false
+    private var laidOutScores: Bool?
+    /// Android 5d4719b `keepOuts` (ReservedArea.keepOut from MatchSceneLayout's strip): the part of the court the landscape strip
+    /// covers (view coordinates); empty = no strip (portrait). The table and the players (with their name tags) are fitted below
+    /// it, and the camera never frames the sender or the user under it. `stripBoard`: the strip's score box the court draws its
+    /// cells in (Android `dockBoard`, from `reserve(spare)`); `boardInStrip`: the scores are drawn there now.
+    private var keepOuts: [CrossBox] = []
+    private var stripBoard: CrossBox?
+    private var boardInStrip = false
+    private var corners: Bool { !keepOuts.isEmpty }
+    /// Android `partsCache`: corner-fit parts per projection, sideways stretch, framing and players.
+    private var partsCache: [String: (parts: [[Double]], unit: [Double])] = [:]
+    /// Android df0d02f (another phone's hit, drawing only; RemoteHitEase): each player's drawn contact racket kept between
+    /// frames; REMOTE players' drawn lateral and hand while the ball comes to them; the drawn ball's recent path; the ball going to
+    /// a network receiver (its seat, hit, ease window and slow-down, time left to the contact line and when it crossed it); the
+    /// waits learnt so far; a waiting ball let go; a network hit's ball leaving the hitter's racket.
+    private var shownRackets: [Int: CGPoint] = [:]
+    private var shownLateral: [Int: Double] = [:], shownLeftHand: [Int: Bool] = [:]
+    private let netTrail = BallTrail()
+    private var netNow = 0.0
+    private var netDrawn: CGPoint?
+    private var netHitKey = ""
+    private var holdSeat = -1, holdKey = "", holdWindow = RemoteHitEase.approach, holdSoft = 0.0
+    private var holdLeft = Double.nan, holdLine = Double.nan, holdWaitKey = ""
+    private var netWaits: [String: Double] = [:]
+    private var releaseAt = Double.nan, releaseOffset = CGPoint.zero
+    private var departKey = "", departOffset = CGPoint.zero, departK = 0.0, departFresh = false
+    private var departRecon = MPPoint(0, 0), departFrozenAt = Double.nan, departHr = MPPoint(0, 0)
+    /// Android 7a00c49 `armPieces` / `rimPieces`: the table as convex pieces (view coordinates, camera-free): the arms and the
+    /// 3-player hub, and the same with the rim around them; and their SpriteKit paths.
+    private var armPieces: [[Double]] = [], rimPieces: [[Double]] = []
+    private var armPiecePaths: [CGPath] = [], rimPiecePaths: [CGPath] = []
+    /// Android `Laid`: the layout the camera's current shot belongs to (orientation, players, view mode, scale and origin).
+    private var laid: (wide: Bool, players: Int, follow: Bool, scale: Double, cx: Double, cy: Double)?
+    /// Android `sceneShownAt`: when this scene (orientation, players, view mode) was first drawn; 0 = not yet. A relayout in its
+    /// first moments is no change anyone saw, so it fits afresh.
+    private var sceneShownAt: TimeInterval = 0
     /// Android CrossCourt `receptionCamera` (a CrossCamera since a9140c3); `camera` is SKScene's own camera node.
     private var courtCamera = CrossCamera()
-    /// Android a9140c3 `updateCamera`: the last committed strike and how long ago it was seen.
+    /// Android `updateCamera`: the last committed strike and how long ago it was seen.
     private var shotKey = "", shotAge = 10.0
-    /// Android 3b52d51 `ballPresentationOffset`: the committed strike whose flight starts at the drawn paddle, and that offset.
-    private var contactFlightKey = "", contactFlightOffset = CGPoint.zero
+    /// Android `assistZoom`, `assistRamp`, `assistSeat` (v36 QA): the ball assistance eases in once the ball is on its way.
+    private var assistZoom = 0.0, assistRamp = 0.0, assistSeat: Int?
+    /// Android 3b52d51 `ballPresentationOffset`: the committed strike whose flight starts at the drawn paddle, and that offset;
+    /// `lastIncoming` (91541e1): the incoming ball's last drawn offset toward the receiver's racket.
+    private var contactFlightKey = "", contactFlightOffset = CGPoint.zero, lastIncoming = CGPoint.zero
     /// Android a9140c3 `stanceSoles`: both shoes' floor supports of every standing and walking pose, per character/facing/mirror.
     private var stanceSoles: [String: [CGPoint]] = [:]
+    /// Android `handBlend` / `handAt`: another player's eased switch between forehand (0) and backhand (1).
+    private var handBlend: [Int: Double] = [:], handAt: [Int: TimeInterval] = [:]
     private var notes: [Int: (text: String, at: TimeInterval)] = [:]
     private var previousTime: TimeInterval = 0
     private var hasRendered = false
@@ -382,12 +441,15 @@ final class CrossScene: SKScene {
     /// Android fcfd6b2 `standardGesture`: on a Starter/Standard court away from the own serve (not a raised ball, not a learning
     /// court), a finger first tells a tap from footwork. A finger that never moves 12 points is one tap: a return from the current
     /// stance at finger-up, aimed at the court it lifted on (d0bed3b). A drag walks the player sideways, or, once the incoming
-    /// ball is reachable (`canAimReturn`), aims the bound return from where aiming began.
+    /// ball is reachable (`canAimReturn`), aims the bound return from where aiming began; once that ball has gone (`aimOver`,
+    /// 2039041) the same drag walks the player again.
     private var standardGesture = false, standardDragged = false, standardAiming = false, standardStarted = false
     private var standardAnchor = MPPoint.zero, standardWidth = 1.0, aimStartX = 0.0
-    /// Android 6fcb446/971e958 `practiceDrag`: on a learning court a drag that starts on the visible local body (not on a raised
-    /// ball) walks that player, whatever table area its head overlaps.
+    /// Android 6fcb446/971e958/0b03418 `practiceDrag`: on a learning court, or a Beginner court, a drag that starts on the visible
+    /// local body (Starter/Standard: anywhere on the own side) walks that player.
     private var practiceDrag = false
+    /// Android `footwork` (FootworkDrag, 0a88c47): one drag reaches the whole footwork range.
+    private let footwork = MPFootworkDrag()
     private var walkDistance: [Int: Double] = [:], lastLateral: [Int: Double] = [:], lastStep: [Int: TimeInterval] = [:]
     private var walkFrame: [Int: Int] = [:], walkFrameAt: [Int: TimeInterval] = [:]
     private var bodyBounds: [Int: CGRect] = [:]
@@ -420,9 +482,9 @@ final class CrossScene: SKScene {
     private var height: Double { Double(size.height) }
     /// Android 7254ab2: serving practice shows neither the match scoreboard nor the score beside each name.
     private var showsScores: Bool { practice?.stage.skill != .serve }
-    private var scoreboardHeight: Double { !showsScores ? 0 : (width > height ? 48 : 66) }
     private let scoreFeedback = CrossScoreFeedback()
-    /// Android 3b52d51 `SunsetTerrace.foreground`: the terrace painting's foreground foliage, drawn over the court (not zoomed).
+    /// Android 3b52d51 `SunsetTerrace.foreground`: the terrace painting's foreground foliage, drawn over the table but before the
+    /// players and the ball (2039041), unzoomed.
     private let foliageCrop = SKCropNode(), foliageMask = SKShapeNode(), foliage = SKSpriteNode()
     private var foliageFrame = CGRect.null, foliageWindow = CGSize.zero
 
@@ -456,8 +518,8 @@ final class CrossScene: SKScene {
         ballNode.strokeColor = UIColor(red: 171 / 255, green: 186 / 255, blue: 200 / 255, alpha: 1); ballNode.zPosition = 5
         ballShine.fillColor = .white; ballShine.strokeColor = .clear; ballShine.zPosition = 5.05
         paddleNode.zPosition = 6
-        // Android draws the edge arrow inside the camera transform, after the ball and the paddle.
-        arrowNode.fillColor = UIColor(white: 1, alpha: 230 / 255); arrowNode.strokeColor = .clear; arrowNode.zPosition = 7
+        // Android e7fb968 drawBallArrow: in screen coordinates after the camera's content, before the tags.
+        arrowNode.fillColor = UIColor(white: 1, alpha: 230 / 255); arrowNode.strokeColor = .clear; arrowNode.zPosition = 15
         let arrow = CGMutablePath()
         arrow.move(to: CGPoint(x: 10, y: 0)); arrow.addLine(to: CGPoint(x: -6, y: -7)); arrow.addLine(to: CGPoint(x: -6, y: 7)); arrow.closeSubpath()
         arrowNode.path = arrow
@@ -468,10 +530,12 @@ final class CrossScene: SKScene {
         canvas.addChild(netsNode)
         for node in [ballShadow, ballNode, ballShine, netFlash] { canvas.addChild(node) }
         canvas.addChild(paddleNode)
-        canvas.addChild(arrowNode)
-        // Android 3b52d51: the foliage pass is drawn after the camera's content, before the tags and the scoreboard.
+        addChild(arrowNode)
+        // Android 2039041: the foliage pass covers the table's corners and legs but never a player or the ball: it is drawn after
+        // the table and the practice marks (z up to 1.7 in the canvas) and before the nets after a point (1.9) and the players
+        // (2 and up). SpriteKit orders the scene by global z, so this root node sits between the canvas's children.
         foliageMask.fillColor = .white; foliageMask.strokeColor = .clear; foliageMask.lineWidth = 0
-        foliageCrop.maskNode = foliageMask; foliageCrop.addChild(foliage); foliageCrop.zPosition = 10; foliageCrop.isHidden = true
+        foliageCrop.maskNode = foliageMask; foliageCrop.addChild(foliage); foliageCrop.zPosition = 1.8; foliageCrop.isHidden = true
         addChild(foliageCrop)
         buildPaddle()
         rebuild()
@@ -485,90 +549,391 @@ final class CrossScene: SKScene {
         if !active { cancelTouch() }
         bindSounds(force: false)
     }
-    /// Android `toggleCamera`: the close camera or the whole court; the owner remembers it (`cross/close_camera`).
+    /// Android `toggleCamera`: the follow camera or the whole table; the owner remembers it (`cross/close_camera`) and announces
+    /// it (MPCameraChoice.announce).
     func toggleCamera() { fullScreen.toggle() }
 
     private var g: CrossGeometry { engine.geometry }
     private var viewSeat: Int { engine.localSeat ?? 0 }
 
     // ---- projection -------------------------------------------------------------------------------
-    private func k(_ y: Double) -> Double { CrossScene.depth / (CrossScene.depth + (CrossScene.near - y)) }
+    private func k(_ y: Double) -> Double { depth / (depth + (CrossScene.near - y)) }
     /// Concave display height: low balls separate clearly from the net band, high lobs stay on screen. Android 5375378: a
     /// height below the table plane continues the curve's slope at 0 linearly.
     private func lift(_ h: Double) -> Double {
         h < 0 ? h * CrossScene.liftMax / CrossScene.liftScale : CrossScene.liftMax * (1 - exp(-h / CrossScene.liftScale))
     }
-    /// Android `screen`: view coordinates (y down) including the camera pan (always 0), not the close camera's zoom.
-    func screen(_ p: MPPoint, _ h: Double = 0) -> CGPoint {
-        let q = unpanned(p, h)
-        return CGPoint(x: Double(q.x) - pan, y: Double(q.y) - panY)
-    }
-    /// The same point without the pan, for nodes inside the panned canvas.
+    /// Android `screen`: base view coordinates (y down), without the camera (its pan is always 0 since a9140c3).
+    func screen(_ p: MPPoint, _ h: Double = 0) -> CGPoint { unpanned(p, h) }
+    /// The same point, for nodes inside the canvas (which the camera moves). Android e7fb968: the sides are stretched by
+    /// `horizontalFov` (the wider two-player table).
     private func unpanned(_ p: MPPoint, _ h: Double = 0) -> CGPoint {
         let v = g.toView(viewSeat, p), kk = k(v.y)
-        return CGPoint(x: cx + v.x * scale * kk, y: cy + (v.y * tilt - lift(h)) * scale * kk)
+        return CGPoint(x: cx + v.x * scale * horizontalFov * kk, y: cy + (v.y * tilt - lift(h)) * scale * kk)
     }
     /// View coordinates (y down) → SpriteKit (y up).
     private func sk(_ q: CGPoint) -> CGPoint { CGPoint(x: q.x, y: size.height - q.y) }
     private func sizeAt(_ p: MPPoint) -> Double { scale * k(g.toView(viewSeat, p).y) }
     /// Inverse of `screen` for points on the table plane (height 0).
     func world(_ sx: Double, _ sy: Double) -> MPPoint {
-        let yy = (sy + panY - cy) / (scale * tilt)
-        let y = yy * (CrossScene.depth + CrossScene.near) / (CrossScene.depth + yy)
-        return g.fromView(viewSeat, MPPoint((sx + pan - cx) / (scale * k(y)), y))
+        let yy = (sy - cy) / (scale * tilt)
+        let y = yy * (depth + CrossScene.near) / (depth + yy)
+        return g.fromView(viewSeat, MPPoint((sx - cx) / (scale * horizontalFov * k(y)), y))
+    }
+    /// Android `viewport`: the camera's view of the base layout, the stage inset 4 points. Android 7a00c49 (v36 final QA: the
+    /// follow camera framed players under the strip): in landscape the part below the strip, so the camera frames what it shows
+    /// where it can be seen; the whole table (zoom 1) is the same picture, already fitted below the strip.
+    private func viewport() -> CrossBox {
+        let top = corners && landscapeLayout ? max(stage.top, keepOuts.map { $0.bottom }.max() ?? stage.top) : stage.top
+        return CrossBox(stage.left + 4, top + 4, stage.right - 4, stage.bottom - 4)
+    }
+    /// Android `nearShown` (5d4719b): landscape, the share of the user's drawn height (from the head) kept on screen.
+    private var nearShown: Double { g.players == 2 ? CrossScene.nearBodyShownTwo : CrossScene.nearBodyShown }
+
+    // ---- landscape strip (Android 5d4719b ReservedArea: keepOut, stripScores, reserve(spare)) -------------------------------
+    /// The strip's box (`keepOut`, view coordinates; empty in portrait) and the box the court draws its score cells in (nil = the
+    /// court's own column, or none). Lays the court out again when either changes.
+    func strip(keepOut: [CGRect], scores: CGRect?) {
+        let next = keepOut.map { CrossBox(Double($0.minX), Double($0.minY), Double($0.maxX), Double($0.maxY)) }
+        let dock = scores.map { CrossBox(Double($0.minX), Double($0.minY), Double($0.maxX), Double($0.maxY)) }
+        if next == keepOuts && dock == stripBoard { return }
+        keepOuts = next; stripBoard = dock
+        layoutCourt()
+    }
+    /// Android `stripScores`: the strip's score cells, one per player (or team) in one row, the name over the score, all as wide
+    /// as the widest needs (with room for the serve mark beside the score, so nothing moves when the serve changes), together at
+    /// most `maxWidth`. Nil without scores.
+    func stripScores(height: Double, maxWidth: Double) -> CGSize? {
+        guard showsScores else { return nil }
+        let titles = scoreRows().map { $0.title }
+        guard !titles.isEmpty else { return nil }
+        let n = Double(titles.count)
+        let cell = stripCellWidth(titles, maxWidth: maxWidth)
+        return CGSize(width: ceil(n * cell + (n - 1) * CrossScene.stripCellGap), height: height)
+    }
+    private func stripCellWidth(_ titles: [String], maxWidth: Double) -> Double {
+        let n = Double(max(1, titles.count))
+        let score = CrossScene.textWidth("88", CrossScene.stripScoreSize)
+        let serve = CrossScene.textWidth("🏓", CrossScene.stripNameSize) + 3
+        let widest = titles.map { LandscapeStrip.cellWidth(CrossScene.textWidth($0, CrossScene.stripNameSize), score, serve, 7, 44, 120) }.max() ?? 44
+        return min(widest, (maxWidth - (n - 1) * CrossScene.stripCellGap) / n)
+    }
+    /// Android `scoreRows`: the title (names; the server is marked when drawn), the colour and the seats of each score cell: one per
+    /// team (the user's first), or one per player from the user round the table.
+    private func scoreRows() -> [(title: String, color: UIColor, seats: [Int])] {
+        if let teams = engine.teams {
+            let mine = teams.seats[min(viewSeat, teams.seats.count - 1)]
+            var ids = [mine]
+            for id in teams.seats where !ids.contains(id) { ids.append(id) }
+            let hebrew = MPText.language == "he"
+            return ids.map { id in
+                let seats = g.seats.filter { teams.seats[min($0, teams.seats.count - 1)] == id }
+                let c = CrossScene.seatColors[id % CrossScene.seatColors.count]
+                let title = CrossText.teamName(seats.map { $0 < names.count ? names[$0] : engine.seats[$0].name }, hebrew: hebrew)
+                return (title: title, color: UIColor(red: CGFloat(c.0 / 255), green: CGFloat(c.1 / 255), blue: CGFloat(c.2 / 255), alpha: 1), seats: seats)
+            }
+        }
+        return g.seats.map { g.wrap(viewSeat + $0) }.map { s in
+            let c = CrossScene.seatColors[colorIndex(s) % CrossScene.seatColors.count]
+            return (title: s < names.count ? names[s] : "", color: UIColor(red: CGFloat((c.0 / 2 + 15) / 255), green: CGFloat((c.1 / 2 + 15) / 255),
+                                                                         blue: CGFloat((c.2 / 2 + 25) / 255), alpha: 230 / 255), seats: [s])
+        }
     }
 
-    /// Android a9140c3/0285385 `layoutFor`: one large fixed projection for both camera views. The fit holds the table arms and every
-    /// player's grounded rest and contact poses at the middle of their reach (the same feet, anchors and heights as renderPlayer,
-    /// at scale 1), with an 8 pt margin and 99 % of the fit. The close camera only adds a reversible zoom; it never resizes the table.
+    /// Android `layoutFor` (e7fb968, 2039041, 0a88c47). The scores take a row above the table in portrait and a column on the far
+    /// side from the reading start in landscape (at most 124 points or a fifth of the width); the rest is the stage. The
+    /// projection is CrossProjection's for the orientation, players and view. The fit holds the table arms and every player over
+    /// their whole sideways range and every swing and walking pose (`extent`), with an 8 pt margin and 99 % of the fit; landscape
+    /// frames the other players at home and the user from the head to below the waist. Two players: the table gets wider (portrait
+    /// up to 1.3, landscape up to 1.85 times) as far as that makes nothing smaller. A relayout of a scene that has been on screen
+    /// (the status band changed the court's room) carries the camera's picture and eases from there (2039041); a new orientation,
+    /// player count or view starts afresh.
+    ///
+    /// Android 5d4719b (the landscape strip): with the strip (`keepOuts`) the court is the whole screen, its scores are drawn in the
+    /// strip's score box (`stripBoard`), and the table and every player (the others with their name tags) are fitted clear of the
+    /// strip at the largest scale that allows (`cornerFit`); two players' table gets as wide as that leaves room for, refined to
+    /// 0.001. Landscape keeps one projection for both camera views, so a change of view eases too (the carried picture).
     func layoutCourt() {
         let w = width, h = height
         guard w > 1, h > 1 else { return }
+        // Same orientation, players and view: the camera carries its picture into the new layout and eases from there.
+        let before = laid, beforeShot = courtCamera.shot, beforeView = courtCamera.viewport
         contactFlightKey = ""; contactFlightOffset = .zero
-        tilt = w > h ? 0.52 : 1.72
-        courtCamera.reset()
-        var minX = 0.0, maxX = 0.0, minY = 0.0, maxY = 0.0
-        let geometry = g, seat = viewSeat, t = tilt
-        func include(_ p: MPPoint, up: Double = 0, down: Double = 0, half: Double = 0) {
-            let v = geometry.toView(seat, p), kk = k(v.y)
-            minX = min(minX, (v.x - half) * kk); maxX = max(maxX, (v.x + half) * kk)
-            minY = min(minY, (v.y * t - up) * kk); maxY = max(maxY, (v.y * t + down) * kk)
+        let wide = w > h
+        landscapeLayout = wide; laidOutScores = showsScores
+        stage = CrossBox(0, 0, w, h)
+        boardInStrip = false
+        if !showsScores { board = CrossBox(0, 0, 0, 0) }
+        else if wide, let dock = stripBoard { board = dock; boardInStrip = true }
+        else if wide {
+            // The reading side keeps the controls (the iOS top band starts there); the scores take the opposite edge, full height.
+            let bw = min(124, w * 0.2), start = MPText.rtl
+            board = start ? CrossBox(0, 0, bw, h) : CrossBox(w - bw, 0, w, h)
+            stage = start ? CrossBox(bw, 0, w, h) : CrossBox(0, 0, w - bw, h)
+        } else {
+            board = CrossBox(0, 0, w, 66)
+            stage = CrossBox(0, 66 + 8, w, h)
         }
-        for s in geometry.seats { geometry.armCorners(s).forEach { include($0) } }
+        let projection = CrossProjection.of(g.players, landscape: wide, follow: fullScreen)
+        tilt = projection.tilt; depth = projection.depth
+        courtCamera.reset(viewport())
+        let margin = 8.0
+        func fit(_ b: [Double]) -> Double { min((stage.width - 2 * margin) / (b[1] - b[0]), (stage.height - 2 * margin) / (b[3] - b[2])) }
+        var fov = 1.0
+        var b = extent(1, homeFrame: wide && CrossScene.homeFraming)
+        var placed: (scale: Double, x: Double, y: Double)?
+        if wide && corners {
+            let keep = keepOuts, room = stage
+            placed = cornerFit(1, room, keep)
+            // Two players: the long table gets wider (up to x1.85) as far as that makes nothing smaller. Framed at home, the room
+            // that gains goes to the table: wider while the players stay as big as the whole-range framing made them.
+            if g.players == 2, let first = placed {
+                // The widest stretch in .05 steps, then refined to .001 (v36: the duel's table is as wide as its players allow).
+                func widest(_ home: Bool, _ least: Double) -> (f: Double, fit: (scale: Double, x: Double, y: Double))? {
+                    var f = CrossScene.twoWideningLandscape
+                    while f > 1 {
+                        if let c = cornerFit(f, room, keep, home: home), c.scale >= least * 0.999 {
+                            var best = (f: f, fit: c)
+                            var lo = f, hi = min(f + 0.05, CrossScene.twoWideningLandscape)
+                            if hi > lo {
+                                for _ in 0..<6 {
+                                    let mid = (lo + hi) / 2
+                                    if let m = cornerFit(mid, room, keep, home: home), m.scale >= least * 0.999 { best = (f: mid, fit: m); lo = mid } else { hi = mid }
+                                }
+                            }
+                            return best
+                        }
+                        f -= 0.05
+                    }
+                    return nil
+                }
+                var least = first.scale
+                if CrossScene.homeFraming, let away = cornerFit(1, room, keep, home: false) {
+                    least = min(first.scale, widest(false, away.scale)?.fit.scale ?? away.scale)
+                }
+                if let found = widest(true, least) { fov = found.f; placed = found.fit; b = extent(found.f, homeFrame: CrossScene.homeFraming) }
+            }
+        }
+        // Two players (final duel, tie-break): the long classic table gets wider (portrait x1.3, landscape x1.85) as far as the
+        // screen allows without making it any shorter. Ball, rings and players keep their size.
+        if g.players == 2 && placed == nil {
+            let base = fit(b)
+            var f = wide ? CrossScene.twoWideningLandscape : CrossScene.twoWideningPortrait
+            while f > 1 {
+                let c = extent(f, homeFrame: wide && CrossScene.homeFraming)
+                if fit(c) >= base * 0.999 { fov = f; b = c; break }
+                f -= 0.05
+            }
+        }
+        horizontalFov = fov
+        let minX = b[0], maxX = b[1], minY = b[2], maxY = b[3]
+        scale = placed?.scale ?? fit(b) * 0.99
+        cx = placed?.x ?? stage.centerX - (minX + maxX) * scale / 2
+        cy = placed?.y ?? stage.centerY - (minY + maxY) * scale / 2
+        buildPaths()
+        // A change of the court's room never snaps the picture: the camera continues from what is on screen and eases to the
+        // new framing (v36 QA). A new orientation, player count or view mode starts afresh.
+        let now = viewport()
+        let seen = sceneShownAt != 0 && CACurrentMediaTime() - sceneShownAt >= CrossScene.sceneSettle
+        var carried: CrossShot?
+        if let before, seen, before.wide == wide, before.players == g.players, before.follow == fullScreen || wide, before.scale > 0 {
+            carried = CrossFraming.carry(beforeShot, beforeView, now, before.cx, before.cy, cx, cy, scale / before.scale)
+        }
+        if let carried { courtCamera.carry(carried, now) } else { courtCamera.reset(now); sceneShownAt = 0 }
+        laid = (wide: wide, players: g.players, follow: fullScreen, scale: scale, cx: cx, cy: cy)
+        render()
+    }
+    /// Android `extent` (e7fb968, 2039041, 0a88c47): the table and every player's bounds at unit scale, the sides stretched by
+    /// `fov`. Every player is fitted over their whole sideways range and every swing and walking pose, both hands where they
+    /// switch: the others over the drawn range (`playerLateral`), the user over their whole footwork. `homeFrame` (landscape):
+    /// another player is fitted standing at home; over the rest of their range only their paddle at contact must stay on screen.
+    /// Landscape: the user may stand with their legs below the screen edge (`nearBodyShown` of their height from the head, with
+    /// the racket, stays in). Returns minX, maxX, minY, maxY.
+    private func extent(_ fov: Double, reach: Bool = true, localRange: Bool? = nil, homeFrame: Bool = false) -> [Double] {
+        extentParts(fov, reach: reach, localRange: localRange, collect: false, wide: landscapeLayout, homeFrame: homeFrame).bounds
+    }
+    /// Android `extent(parts =)` (5d4719b, 7a00c49): also each table arm and each player apart, for the landscape corner fit:
+    /// minX, maxX, minY, maxY, kind (0 an arm, 1 the user, 2 another player with the name tag above, 3 with it below, 4 a paddle
+    /// at home, 5 the far player, whose tag goes beside the head when above would meet the strip; 6 a side player's highest head
+    /// over the range, 7 the same with the name tag above it) and, for a body, its lowest drawn point. Landscape: the user's
+    /// backhand only where it can meet a ball (`CrossStance.backhandMeetsBall`), and a side player's whole body over the range.
+    private func extentParts(_ fov: Double, reach: Bool = true, localRange: Bool? = nil, collect: Bool, wide: Bool, homeFrame: Bool) -> (bounds: [Double], parts: [[Double]]) {
+        let wholeLocal = localRange ?? reach
+        var parts: [[Double]] = []
+        var minX = 0.0, maxX = 0.0, minY = 0.0, maxY = 0.0
+        let geometry = g, me = viewSeat, t = tilt
+        let big = Double.greatestFiniteMagnitude
+        for s in geometry.seats {
+            var arm = [big, -big, big, -big, 0]
+            for p in geometry.armCorners(s) {
+                let v = geometry.toView(me, p), kk = k(v.y)
+                minX = min(minX, v.x * kk * fov); maxX = max(maxX, v.x * kk * fov)
+                minY = min(minY, v.y * t * kk); maxY = max(maxY, v.y * t * kk)
+                arm[0] = min(arm[0], v.x * kk * fov); arm[1] = max(arm[1], v.x * kk * fov)
+                arm[2] = min(arm[2], v.y * t * kk); arm[3] = max(arm[3], v.y * t * kk)
+            }
+            if collect { parts.append(arm) }
+        }
         func unit(_ p: MPPoint, _ height: Double) -> CGPoint {
-            let v = geometry.toView(seat, p), kk = k(v.y)
-            return CGPoint(x: v.x * kk, y: (v.y * t - lift(height)) * kk)
+            let v = geometry.toView(me, p), kk = k(v.y)
+            return CGPoint(x: v.x * kk * fov, y: (v.y * t - lift(height)) * kk)
         }
         let atlas = MPXPoseAtlas.shared
-        for s in geometry.seats where s < engine.seats.count {
-            let info = engine.seats[s]
+        for seat in geometry.seats where seat < engine.seats.count {
+            let info = engine.seats[seat]
             let botCharacter = info.bot?.characterId ?? ""
             let id = botCharacter.isEmpty ? info.characterId : botCharacter
             guard !id.isEmpty, atlas.has(id) else { continue }
-            let view = geometry.toView(seat, geometry.home(s))
+            let view = geometry.toView(me, geometry.home(seat))
             let facing: MPXPoseAtlas.Facing = view.y > 0.45 ? .rear : (view.y < -0.45 ? .front : .side)
             let mirror = view.x > 0.45, actorHeight = id == "minik" ? 0.76 : 0.84
             let contactPose = 2
-            // Android a9140c3: the middle of the reach only (u = 0), the rest and the contact pose.
-            guard let foot = playerFoot(id, facing, mirror: mirror, seat: s, u: 0, unitScale: 1, project: unit) else { continue }
-            for pose in [0, contactPose] {
-                guard let bounds = atlas.geometry(id, facing, mirror: mirror, foot: foot, height: actorHeight, phase: pose)?.bounds else { continue }
-                minX = min(minX, Double(bounds.minX)); maxX = max(maxX, Double(bounds.maxX))
-                minY = min(minY, Double(bounds.minY)); maxY = max(maxY, Double(bounds.maxY))
+            let local = seat == me
+            let range: [Double]
+            if local && wholeLocal { range = [-CrossGeometry.strikeHalf, 0, engine.localFootworkRight] }
+            else if local || !reach { range = [0] }
+            else { range = [-CrossScene.playerLateral, 0, CrossScene.playerLateral] }
+            let wholeRange = local ? wholeLocal : reach
+            // Backhand (as renderPlayer): the same art mirrored; another player's feet move so the racket stays on the ball, the
+            // user's stay. The fit covers both hands and the switch between them.
+            let hands: [(mirror: Bool, blend: Double)]
+            if !wholeRange || facing == .side { hands = [(mirror, 0)] }
+            else if local { hands = [(mirror, 0), (!mirror, 0)] }
+            else if abs(view.x) > 0.45 { hands = [(mirror, 0)] }
+            else { hands = [(mirror, 0), (mirror, 0.5), (!mirror, 0.5), (!mirror, 1)] }
+            guard let fore = atlas.geometry(id, facing, mirror: mirror, foot: .zero, height: actorHeight, phase: contactPose)?.racket,
+                  let back = atlas.geometry(id, facing, mirror: !mirror, foot: .zero, height: actorHeight, phase: contactPose)?.racket else { continue }
+            let atHome = homeFrame && !local && wholeRange
+            var poses: [(art: String, pose: Int)] = [(id, 0), (id, contactPose)]
+            if wholeRange { poses = []; for pose in 0...3 { poses.append((id, pose)); poses.append((id + "-walk", pose)) } }
+            // [5]: the lowest drawn point (the user's legs may leave the screen at the bottom, never go under the strip).
+            let kind: Double = local ? 1 : (view.y < -0.45 ? 5 : (view.x > 0.5 ? 3 : 2))
+            var body = [big, -big, big, -big, kind, -big]
+            var paddle = [big, -big, big, -big, 4]
+            // A side player's sideways range runs up and down the screen: their head (and a name tag above it) over the whole range
+            // stays clear of the strip, so a sender is never hidden at the hit (v36 owner's rule).
+            let side = atHome && abs(view.x) > 0.45
+            var reachTop = big
+            for u in range {
+                guard let home = playerFoot(id, facing, mirror: mirror, seat: seat, u: u, unitScale: 1, project: unit) else { continue }
+                for hand in hands {
+                    // Landscape: the user's backhand only where it can meet a ball (CrossStance.backhandLeft), so the picture keeps no
+                    // empty floor for a swing that can only miss (v36: the duel's table off centre).
+                    var from = home
+                    if local && wide && hand.mirror != mirror && u < CrossStance.backhandLeft,
+                       let reachable = playerFoot(id, facing, mirror: mirror, seat: seat, u: CrossStance.backhandLeft, unitScale: 1, project: unit) {
+                        from = reachable
+                    }
+                    let foot = CGPoint(x: Double(from.x) + Double(fore.x - back.x) * hand.blend, y: Double(from.y) + Double(fore.y - back.y) * hand.blend)
+                    if atHome {
+                        if let r = atlas.geometry(id, facing, mirror: hand.mirror, foot: foot, height: actorHeight, phase: contactPose) {
+                            paddle[0] = min(paddle[0], Double(r.racket.x) - r.radius); paddle[1] = max(paddle[1], Double(r.racket.x) + r.radius)
+                            paddle[2] = min(paddle[2], Double(r.racket.y) - r.radius); paddle[3] = max(paddle[3], Double(r.racket.y) + r.radius)
+                            minX = min(minX, paddle[0]); maxX = max(maxX, paddle[1]); minY = min(minY, paddle[2]); maxY = max(maxY, paddle[3])
+                        }
+                        if side {
+                            for pose in 0...3 {
+                                for art in [id, id + "-walk"] {
+                                    guard let b = atlas.geometry(art, facing, mirror: hand.mirror, foot: foot, height: actorHeight, phase: pose)?.bounds else { continue }
+                                    reachTop = min(reachTop, Double(b.minY))
+                                    // v36 final QA (7" tablet, 3 players): a side player's whole body stays on screen over the range,
+                                    // across and below (above: `reachTop`, clear of the strip), so a sender is always seen whole.
+                                    minX = min(minX, Double(b.minX)); maxX = max(maxX, Double(b.maxX)); maxY = max(maxY, Double(b.maxY))
+                                    body[0] = min(body[0], Double(b.minX)); body[1] = max(body[1], Double(b.maxX))
+                                    body[3] = max(body[3], Double(b.maxY)); body[5] = max(body[5], Double(b.maxY))
+                                }
+                            }
+                        }
+                        if u != 0 { continue }
+                    }
+                    for item in poses {
+                        guard let shape = atlas.geometry(item.art, facing, mirror: hand.mirror, foot: foot, height: actorHeight, phase: item.pose) else { continue }
+                        let bounds = shape.bounds
+                        let bottomLimit = wide && seat == me
+                            ? max(Double(bounds.minY) + Double(bounds.height) * nearShown, Double(shape.racket.y) + shape.radius)
+                            : Double(bounds.maxY)
+                        minX = min(minX, Double(bounds.minX)); maxX = max(maxX, Double(bounds.maxX))
+                        minY = min(minY, Double(bounds.minY)); maxY = max(maxY, bottomLimit)
+                        body[0] = min(body[0], Double(bounds.minX)); body[1] = max(body[1], Double(bounds.maxX))
+                        body[2] = min(body[2], Double(bounds.minY)); body[3] = max(body[3], bottomLimit); body[5] = max(body[5], Double(bounds.maxY))
+                    }
+                }
+            }
+            if collect {
+                parts.append(body)
+                if atHome { parts.append(paddle) }
+            }
+            // [4] 6: the side player's highest head over the range (no room for a tag), 7: with the name tag above it.
+            if side && reachTop < big {
+                minY = min(minY, reachTop)
+                if collect { parts.append([paddle[0], paddle[1], reachTop, reachTop, body[4] == 2 ? 7 : 6]) }
             }
         }
-        let margin = 8.0, board = scoreboardHeight + 16
-        scale = max(1, min((w - 2 * margin) / max(0.01, maxX - minX), (h - board - 2 * margin) / max(0.01, maxY - minY)) * 0.99)
-        pan = 0; panY = 0
-        cx = w / 2 - (minX + maxX) * scale / 2
-        cy = board + (h - board - (maxY - minY) * scale) * 0.5 - minY * scale
-        buildPaths()
-        render()
+        return (bounds: [minX, maxX, minY, maxY], parts: parts)
+    }
+    /// Android `cornerFit` (0a88c47, 5d4719b): the largest scale, and the centre, at which the table arms and every player (the
+    /// others with their name tags) stay inside `stage` and clear of the strip (`keep`). The picture stays centred across; up and
+    /// down it takes the free place nearest the middle. Nil = no room.
+    private func cornerFit(_ fov: Double, _ stage: CrossBox, _ keep: [CrossBox], home: Bool = CrossScene.homeFraming) -> (scale: Double, x: Double, y: Double)? {
+        let (parts, u) = cornerParts(fov, home: home)
+        let m = 8.0, tagUp = 27.0, tagDown = 30.0, clear = 4.0
+        let avoid = keep.map { CrossBox($0.left - clear, $0.top - clear, $0.right + clear, $0.bottom + clear) }
+        func up(_ p: [Double]) -> Double { p[4] == 2 || p[4] == 7 ? tagUp : 0 }
+        func down(_ p: [Double]) -> Double { p[4] == 3 ? tagDown : 0 }
+        func place(_ sc: Double) -> (x: Double, y: Double)? {
+            let x0 = stage.centerX - sc * (u[0] + u[1]) / 2
+            var lo = -Double.greatestFiniteMagnitude, hi = Double.greatestFiniteMagnitude
+            for p in parts {
+                if x0 + sc * p[0] < stage.left + m - 1e-6 || x0 + sc * p[1] > stage.right - m + 1e-6 { return nil }
+                lo = max(lo, stage.top + m - sc * p[2] + up(p)); hi = min(hi, stage.bottom - m - sc * p[3] - down(p))
+            }
+            if lo > hi { return nil }
+            var banned: [(low: Double, high: Double)] = []
+            for p in parts {
+                let l = x0 + sc * p[0], r = x0 + sc * p[1]
+                let low = p.count > 5 ? p[5] : p[3]
+                for k in avoid where r > k.left && l < k.right { banned.append((low: k.top - sc * low - down(p), high: k.bottom - sc * p[2] + up(p))) }
+            }
+            let want = (stage.centerY - sc * (u[2] + u[3]) / 2).mpClamp(lo, hi)
+            var candidates = [want, lo, hi]
+            for b in banned { candidates.append(b.low); candidates.append(b.high) }
+            let free = candidates.filter { c in c >= lo && c <= hi && !banned.contains { c > $0.low + 1e-6 && c < $0.high - 1e-6 } }
+            guard let y = free.min(by: { abs($0 - want) < abs($1 - want) }) else { return nil }
+            return (x: x0, y: y)
+        }
+        let most = min((stage.width - 2 * m) / (u[1] - u[0]), (stage.height - 2 * m) / (u[3] - u[2]))
+        var sc = most, failed = most
+        while place(sc) == nil {
+            failed = sc; sc *= 0.97
+            if sc < most * 0.2 { return nil }
+        }
+        if sc < most {
+            for _ in 0..<10 {
+                let mid = (sc + failed) / 2
+                if place(mid) != nil { sc = mid } else { failed = mid }
+            }
+        }
+        guard let at = place(sc) else { return nil }
+        return (scale: sc, x: at.x, y: at.y)
+    }
+    /// Android `cornerParts`: the corner-fit parts for one sideways stretch, kept while the projection and the players stay the
+    /// same (the layout tries several stretches).
+    private func cornerParts(_ fov: Double, home: Bool = CrossScene.homeFraming) -> (parts: [[Double]], unit: [Double]) {
+        let key = "\(tilt)/\(depth)/\(fov)/\(home)/\(ObjectIdentifier(engine).hashValue)/\(engine.localFootworkRight)"
+        if partsCache.count > 64 { partsCache = [:] }
+        if let known = partsCache[key] { return known }
+        let made = extentParts(fov, collect: true, wide: true, homeFrame: home)
+        let value = (parts: made.parts, unit: made.bounds)
+        partsCache[key] = value
+        return value
     }
     /// Android a9140c3 `playerFoot`: the authored contact pose's racket defines where the feet stand at the rest depth; the paddle
     /// depth never moves a body onto the table. A side player stands on the floor just beyond its arm's edge (reach + 0.05) with
     /// BOTH shoes outside the enlarged arm (the innermost floor support of every standing and walking pose), not one shoe at its
-    /// edge while the other leg and hip stay inside the table. `project` is `unpanned` (or the layout's unit projection).
+    /// edge while the other leg and hip stay inside the table. Android 0a88c47 (draw-only stand-back): the player facing the user is
+    /// drawn far enough back that the table's far edge cuts the legs, not the waist, and the paddle at contact is above the edge; the
+    /// engine's contact point is unchanged and the ball eases onto the drawn paddle (`ballOffset`). `project` is `unpanned` (or the
+    /// layout's unit projection).
     private func playerFoot(_ id: String, _ facing: MPXPoseAtlas.Facing, mirror: Bool, seat: Int, u: Double, unitScale: Double,
                             project: (MPPoint, Double) -> CGPoint) -> CGPoint? {
         let atlas = MPXPoseAtlas.shared
@@ -595,6 +960,11 @@ final class CrossScene: SKScene {
             let inward = (view.x > 0 ? xs.min() : xs.max()) ?? 0
             foot.x = CGFloat(Double(floor.x) - inward * actorHeight)
             foot.y = CGFloat(Double(floor.y) + unitScale * k(view.y) * 0.32)
+        } else if seat != viewSeat && facing == .front, let body = atlas.geometry(id, facing, mirror: mirror, foot: .zero, height: actorHeight, phase: 0)?.bounds {
+            let edge = Double(project(g.fromLocal(seat, u, CrossGeometry.reach), 0).y)
+            let legs = Double(foot.y) + Double(body.maxY) - Double(body.height) * (id == "minik" ? CrossScene.farLegsMinik : CrossScene.farLegs)
+            let paddle = Double(rest.y) + contact.radius * 1.2
+            foot.y -= CGFloat(max(0, max(legs, paddle) - edge + actorHeight * CrossScene.farClear))
         }
         return foot
     }
@@ -616,7 +986,7 @@ final class CrossScene: SKScene {
         layoutCourt()
     }
     private func buildPaths() {
-        // Paths are built camera-free inside the canvas, which the pan and the reception zoom move.
+        // Paths are built camera-free inside the canvas, which the camera moves.
         var table: CGPath?
         for s in g.seats {
             let corners = g.armCorners(s).map { sk(unpanned($0)) }
@@ -636,6 +1006,22 @@ final class CrossScene: SKScene {
         }
         let shape: CGPath = table ?? CGMutablePath()
         tablePath = shape
+        // Android 7a00c49: the same table as convex pieces (view coordinates), and with the 2.5 pt rim around them.
+        var pieces: [[Double]] = []
+        for s in g.seats { pieces.append(g.armCorners(s).flatMap { p -> [Double] in let q = unpanned(p); return [Double(q.x), Double(q.y)] }) }
+        if g.hub > 0 {
+            var ring: [Double] = []
+            for i in 0..<72 {
+                let a = Double(i) * 2 * Double.pi / 72
+                let q = unpanned(MPPoint(sin(a) * g.hub, cos(a) * g.hub))
+                ring.append(Double(q.x)); ring.append(Double(q.y))
+            }
+            pieces.append(ring)
+        }
+        armPieces = pieces
+        rimPieces = pieces.map { TableOcclusion.outset($0, 2.5) }
+        armPiecePaths = armPieces.map { piecePath($0) }
+        rimPiecePaths = rimPieces.map { piecePath($0) }
         // Android 80fc74e: the visible rim (the 5 pt round-joined stroke) extends outside the playing surface. Bodies behind it are
         // hidden there too; their hands are restored separately.
         tableBodyMask = shape.union(shape.copy(strokingWithWidth: 5, lineCap: .butt, lineJoin: .round, miterLimit: 4))
@@ -698,39 +1084,63 @@ final class CrossScene: SKScene {
         }
         buildNets()
     }
+    /// Android e7fb968 `drawNets`: real nets: a see-through dark fabric with a visible knotted mesh (threads at a fixed table
+    /// spacing, `netCell`, so the mesh scales with the camera), a white top tape, a cord along the table, a soft shadow line and a
+    /// post. Seen from high above (portrait), a net along the view direction projects to a hairline, so its fabric is kept at least
+    /// `netMin` points thick on screen, opened toward the top of the screen.
     private func buildNets() {
         netsNode.removeAllChildren()
         let netHeight = engine.physics.netHeight
-        let meshColor = UIColor(red: 117 / 255, green: 205 / 255, blue: 217 / 255, alpha: 210 / 255)
+        func color(_ a: Double, _ r: Double, _ g: Double, _ b: Double) -> UIColor {
+            UIColor(red: CGFloat(r / 255), green: CGFloat(g / 255), blue: CGFloat(b / 255), alpha: CGFloat(a / 255))
+        }
+        func line(_ from: CGPoint, _ to: CGPoint, _ width: Double, _ stroke: UIColor, round: Bool, z: Double) {
+            let path = CGMutablePath()
+            path.move(to: from); path.addLine(to: to)
+            let node = SKShapeNode(path: path)
+            node.strokeColor = stroke; node.lineWidth = CGFloat(width); node.lineCap = round ? .round : .butt; node.zPosition = CGFloat(z)
+            netsNode.addChild(node)
+        }
         for net in g.nets {
-            let steps = 20
-            let base = (0...steps).map { sk(unpanned(net.end * (Double($0) / Double(steps)))) }
-            let top = (0...steps).map { sk(unpanned(net.end * (Double($0) / Double(steps)), netHeight)) }
+            let steps = max(12, Int(net.end.length / CrossScene.netCell))
+            let base = (0...steps).map { unpanned(net.end * (Double($0) / Double(steps))) }
+            let raw = (0...steps).map { unpanned(net.end * (Double($0) / Double(steps)), netHeight) }
+            let dx = Double(base[steps].x - base[0].x), dy = Double(base[steps].y - base[0].y), length = max(1, hypot(dx, dy))
+            var nx = -dy / length, ny = dx / length
+            if ny > 0 { nx = -nx; ny = -ny }
+            let rise = Double(raw[0].x - base[0].x) * nx + Double(raw[0].y - base[0].y) * ny
+            let extra = max(0, CrossScene.netMin - rise)
+            let top = raw.map { CGPoint(x: Double($0.x) + nx * extra, y: Double($0.y) + ny * extra) }
+            let bottomLine = base.map { sk($0) }, topLine = top.map { sk($0) }
             let band = CGMutablePath()
-            band.addLines(between: base + top.reversed()); band.closeSubpath()
+            band.addLines(between: bottomLine + topLine.reversed()); band.closeSubpath()
+            // A soft shadow line on the tabletop gives the net its standing depth.
+            line(sk(CGPoint(x: base[0].x + 1.5, y: base[0].y + 2)), sk(CGPoint(x: base[steps].x + 1.5, y: base[steps].y + 2)), 3.2,
+                 color(70, 6, 20, 30), round: true, z: 0)
             let fill = SKShapeNode(path: band)
-            fill.fillColor = UIColor(red: 13 / 255, green: 43 / 255, blue: 64 / 255, alpha: 185 / 255); fill.strokeColor = .clear; fill.zPosition = 0
+            fill.fillColor = color(118, 8, 26, 40); fill.strokeColor = .clear; fill.zPosition = 0.05
             netsNode.addChild(fill)
+            // Mesh: vertical threads every cell and horizontal threads in rows, drawn inside the fabric only (the stroked threads
+            // intersected with the band).
             let mesh = CGMutablePath()
-            for i in 1..<steps { mesh.move(to: base[i]); mesh.addLine(to: top[i]) }
-            for row in 1...4 {
-                let line = (0...steps).map { sk(unpanned(net.end * (Double($0) / Double(steps)), netHeight * Double(row) / 5)) }
-                mesh.addLines(between: line)
+            for i in 1..<steps { mesh.move(to: bottomLine[i]); mesh.addLine(to: topLine[i]) }
+            let rows = 4
+            for row in 1..<rows {
+                let f = CGFloat(row) / CGFloat(rows)
+                for i in 0...steps {
+                    let q = CGPoint(x: bottomLine[i].x + (topLine[i].x - bottomLine[i].x) * f, y: bottomLine[i].y + (topLine[i].y - bottomLine[i].y) * f)
+                    if i == 0 { mesh.move(to: q) } else { mesh.addLine(to: q) }
+                }
             }
-            let meshNode = SKShapeNode(path: mesh)
-            meshNode.strokeColor = meshColor; meshNode.lineWidth = 0.65; meshNode.zPosition = 0.1
-            netsNode.addChild(meshNode)
-            let tape = CGMutablePath()
-            tape.move(to: top[0]); tape.addLine(to: top[steps])
-            let tapeNode = SKShapeNode(path: tape)
-            tapeNode.strokeColor = .white; tapeNode.lineWidth = 2.4; tapeNode.zPosition = 0.2
-            netsNode.addChild(tapeNode)
-            // Posts at the table edge.
-            let post = CGMutablePath()
-            post.move(to: base[steps]); post.addLine(to: CGPoint(x: top[steps].x, y: top[steps].y + 2))
-            let postNode = SKShapeNode(path: post)
-            postNode.strokeColor = UIColor(red: 30 / 255, green: 80 / 255, blue: 150 / 255, alpha: 1); postNode.lineWidth = 3.2; postNode.zPosition = 0.3
-            netsNode.addChild(postNode)
+            let threads = SKShapeNode(path: mesh.copy(strokingWithWidth: 0.8, lineCap: .butt, lineJoin: .miter, miterLimit: 10).intersection(band))
+            threads.fillColor = color(215, 226, 241, 246); threads.strokeColor = .clear; threads.lineWidth = 0; threads.zPosition = 0.1
+            netsNode.addChild(threads)
+            // Cord along the tabletop and the white top tape.
+            line(bottomLine[0], bottomLine[steps], 1.1, color(200, 20, 48, 66), round: false, z: 0.15)
+            line(topLine[0], topLine[steps], 2.6, .white, round: true, z: 0.2)
+            // Post at the table edge.
+            line(sk(CGPoint(x: base[steps].x, y: base[steps].y + 1.5)), sk(CGPoint(x: top[steps].x, y: top[steps].y - 2)), 3.4,
+                 color(255, 30, 80, 150), round: true, z: 0.3)
         }
         if g.players == 2 { return }
         let c0 = sk(unpanned(MPPoint(0, 0))), c1 = sk(unpanned(MPPoint(0, 0), netHeight))
@@ -767,40 +1177,103 @@ final class CrossScene: SKScene {
             if let step { step(slice) } else { engine.advance(slice) }
             remaining -= slice
         }
+        // Android 7a00c49 (`lastCameraFrame`): the camera moves only on frames that are drawn, by the time since the last drawn
+        // frame. SpriteKit calls `update` once for every frame it renders, so `cameraElapsed` is already that time.
         updateCamera(cameraElapsed)
         onFrame?()
         render()
     }
-    /// Android a9140c3/5375378 `updateCamera`: the close camera keeps the ball and the relevant players in view — every player
-    /// while a point starts, a hitter prepares or for 0.42 s after a strike, then the predicted receiver (and the hitter until
-    /// 0.70 s) — inside the court area below the scoreboard. Bodies count down to 79 % of their height. Frozen while a finger is
-    /// down so a drag keeps its coordinates. Uses the previous frame's bodies and rackets, as Android does.
-    private func updateCamera(_ dt: Double) {
-        guard width > 1, height > 1 else { return }
-        let key = engine.lastCommittedStrike.map { "\($0.rallyId)/\($0.hitIndex)/\($0.seat)" } ?? ""
-        if key != shotKey { shotKey = key; shotAge = 0 } else { shotAge += dt }
-        let ball = renderedBallPoint()
-        var required = CGRect(x: Double(ball.x) - 16, y: Double(ball.y) - 16, width: 32, height: 32)
-        let starting = engine.referee.phase == .awaitingServe || engine.referee.phase == .resolved
-        // See the hitter prepare and release before following the reception.
-        let preparing = g.seats.contains { let s = engine.stroke($0); return s.active && !s.contacted }
-        let visible: [Int]
-        if starting || preparing || shotAge < 0.42 { visible = Array(g.seats) }
-        else { visible = [engine.predictedReceiver, shotAge < 0.70 ? engine.lastCommittedStrike?.seat : nil].compactMap { $0 } }
-        for seat in visible {
-            if let r = bodyBounds[seat] {
-                required = CrossScene.union(required, CGRect(x: Double(r.minX) - 8, y: Double(r.minY) - 10, width: Double(r.width) + 16, height: Double(r.height) * 0.79 + 10))
+    /// Android `ballBox`: the drawn ball with room around it (base view coordinates).
+    private func ballBox() -> CrossBox { let b = renderedBallPoint(); return CrossBox.around(Double(b.x), Double(b.y), 22) }
+    /// Android `seatBox`: a seat's drawn body, racket and name tag (base view coordinates). A user shown as a paddle only (no
+    /// character): the paddle and the near half of their court. Landscape: the user's legs may stay below the screen edge, as in
+    /// the whole-table fit (`nearBodyShown`).
+    private func seatBox(_ seat: Int) -> CrossBox? {
+        guard let r = bodyBounds[seat] else {
+            guard seat == engine.localSeat else { return nil }
+            let p = screen(engine.paddle ?? engine.restingPaddle)
+            var b = CrossBox.around(Double(p.x), Double(p.y), 48)
+            for v in [0.45, CrossGeometry.reach] {
+                for u in [-0.5, 0.5] { let q = screen(g.fromLocal(seat, u, v)); b = b.union(CrossBox.around(Double(q.x), Double(q.y), 8)) }
             }
-            if let c = contactRackets[seat] { required = CrossScene.union(required, CGRect(x: Double(c.x) - 16, y: Double(c.y) - 16, width: 32, height: 32)) }
+            return b
         }
-        let viewport = CGRect(x: 8, y: scoreboardHeight + 8, width: max(0, width - 16), height: max(0, height - scoreboardHeight - 16))
-        courtCamera.update(dt, close: fullScreen, viewport: viewport, required: required, holding: activeTouch != nil)
+        let bottom = seat == viewSeat && landscapeLayout ? Double(r.minY) + Double(r.height) * nearShown : Double(r.maxY)
+        var b = CrossBox(Double(r.minX) - 6, Double(r.minY) - 36, Double(r.maxX) + 6, bottom + 4)
+        if let c = contactRackets[seat] { b = b.union(CrossBox.around(Double(c.x), Double(c.y), 16)) }
+        return b
     }
-    /// Android RectF.union: an empty rectangle adds nothing.
-    private static func union(_ a: CGRect, _ b: CGRect) -> CGRect {
-        if b.width <= 0 || b.height <= 0 { return a }
-        if a.width <= 0 || a.height <= 0 { return b }
-        return a.union(b)
+    /// Android `contentBox`: the table and every player, with 12 points around them.
+    private func contentBox() -> CrossBox {
+        var b = CrossBox(tablePath.boundingBoxOfPath)
+        // The table path is built in SpriteKit coordinates (y up): turn its box back into view coordinates.
+        b = CrossBox(b.left, height - b.bottom, b.right, height - b.top)
+        for seat in g.seats { b = b.union(seatBox(seat)) }
+        return b.grow(12)
+    }
+    /// Android e7fb968/2039041/0a88c47 `updateCamera`. The whole table by default; the follow view (`fullScreen`) and the ball
+    /// assistance zoom frame the seats CrossFraming.seats asks for, with the ball, never cutting a player at the frame's edge
+    /// between two others, while the ball and a player sending it toward the user always stay in the picture. The assistance
+    /// eases in over `assistIn` seconds once the ball is on its way to its receiver and stays until that player has played it
+    /// (out over `assistOut`). While a finger is down the picture holds still under it. Uses the previous frame's bodies and
+    /// rackets, as Android does.
+    private func updateCamera(_ dt: Double) {
+        guard width > 1, height > 1, !stage.empty else { return }
+        let strike = engine.lastCommittedStrike
+        let key = strike.map { "\($0.rallyId)/\($0.hitIndex)/\($0.seat)" } ?? ""
+        if key != shotKey { shotKey = key; shotAge = 0 } else { shotAge += dt }
+        let local = engine.localSeat
+        let receiver = engine.predictedReceiver
+        // Ball assistance zoom: the engine's reception strength (the ball's time to the receiver) drives it.
+        let reception = engine.reception
+        let assisted: Int? = reception.receiver >= 0 && reception.strength > 0 ? reception.receiver : nil
+        var wantsAssist = false
+        if let assisted, !UIAccessibility.isReduceMotionEnabled {
+            let wanted = assisted == local ? preferences.receptionZoom : preferences.receptionFollow
+            wantsAssist = wanted && (assisted == local || engine.kind(assisted) == .remote)
+        }
+        if wantsAssist { assistSeat = assisted }
+        else if let seat = assistSeat, !(seat == local && receiver == local && strike?.seat != local && engine.ballVisible && !engine.postPointBall) {
+            assistSeat = nil
+        }
+        let ball = engine.renderBallPosition
+        let onSide = assistSeat.map { g.toLocal($0, ball).v > 0.08 } ?? false
+        assistRamp = (assistRamp + min(0.1, max(0, dt)) / (assistSeat != nil && onSide ? CrossScene.assistIn : -CrossScene.assistOut)).mpClamp(0, 1)
+        assistZoom = assistRamp * assistRamp * (3 - 2 * assistRamp)
+        let phase = engine.referee.phase
+        let live = engine.ballVisible && !engine.postPointBall && (phase == .serveOwn || phase == .toReceiver || phase == .receivable)
+        let input = CrossFramingInput(follow: fullScreen, local: local, live: live, receiver: receiver, hitter: strike?.seat, shotAge: shotAge,
+                                      localStroke: local.map { engine.stroke($0).active } ?? false, touching: activeTouch != nil,
+                                      ballOnSide: onSide, assist: assistZoom, assisted: assistSeat, alwaysLocal: landscapeLayout)
+        let view = viewport()
+        let holding = activeTouch != nil
+        guard let plan = CrossFraming.seats(input) else {
+            courtCamera.update(dt, view: view, target: nil, must: nil, margin: 0, holding: holding)
+            return
+        }
+        // A small margin: bodies move after the camera step, so the hard rule keeps a few points of slack.
+        var wanted = ballBox(), must = ballBox()
+        for seat in plan.wanted {
+            guard let box = seatBox(seat) else { continue }
+            wanted = wanted.union(box)
+            if plan.must.contains(seat) { must = must.union(box) }
+        }
+        let content = contentBox()
+        // Between two other players, a player the frame would cut at its edge is framed whole instead. The hard rule (must) is
+        // unchanged, so shots toward the user keep their sender whatever this adds.
+        let others: [CrossBox] = receiver != nil && receiver != local ? g.seats.filter { !plan.wanted.contains($0) }.compactMap { seatBox($0) } : []
+        let target = CrossFraming.framedWhole(wanted, others, view, content, plan.maxZoom)
+        // Landscape strip (Android 0a88c47 `guard` / `cornerBoxes`, 5d4719b): the sender (must) and the user are never framed under
+        // the strip.
+        var guarded: [CrossBox] = []
+        if corners && landscapeLayout {
+            var seats: [Int] = []
+            for seat in plan.must where !seats.contains(seat) { seats.append(seat) }
+            if let local, !seats.contains(local) { seats.append(local) }
+            guarded = seats.compactMap { seatBox($0) }
+        }
+        courtCamera.update(dt, view: view, target: target, must: must, margin: 10, holding: holding, quick: plan.quick,
+                           guarded: guarded, keepOut: corners && landscapeLayout ? keepOuts : [])
     }
 
     // ---- sounds -------------------------------------------------------------------------------------
@@ -825,12 +1298,15 @@ final class CrossScene: SKScene {
     private func render() {
         guard size.width > 1, size.height > 1 else { return }
         hasRendered = true
-        // The pan (always 0), then the close camera's zoom about its fixed pivot (Android CrossCamera.begin): a base view point p is
-        // painted at p × zoom + shift.
-        let z = courtCamera.zoom, shift = courtCamera.shift
+        if sceneShownAt == 0 { sceneShownAt = CACurrentMediaTime() }
+        if laidOutScores != showsScores { layoutCourt(); return }
+        // The camera (Android CrossCamera.begin): a base view point p is painted at (p - focus) × zoom + the viewport's centre. In
+        // SpriteKit (y up) the canvas is scaled by the zoom and moved so that sk(p) lands on sk(painted(p)).
+        let shot = courtCamera.shot, view = courtCamera.viewport, z = shot.zoom
         canvas.setScale(CGFloat(z))
-        canvas.position = CGPoint(x: Double(shift.x) - pan * z, y: height * (1 - z) - Double(shift.y) + panY * z)
+        canvas.position = CGPoint(x: view.centerX - shot.focusX * z, y: height - view.centerY - z * (height - shot.focusY))
         bodyBounds = [:]; contactRackets = [:]
+        if engine.networked { updateNetworkBall() }
         let receiver = tutorialTarget ?? engine.predictedReceiver
         if let receiver, receiver >= 0, receiver < territoryPaths.count {
             highlightNode.isHidden = false; highlightNode.path = territoryPaths[receiver]
@@ -869,9 +1345,10 @@ final class CrossScene: SKScene {
         renderBall(depth: ballDepth)
         renderPaddle()
         renderForeground()
+        renderBallArrow()
         renderTags()
         if showsScores {
-            if let last = engine.referee.lastOutcome { scoreFeedback.record(last, now: CACurrentMediaTime()) }
+            if let last = engine.referee.lastOutcome { scoreFeedback.record(last, now: CACurrentMediaTime(), teams: engine.teams != nil) }
             renderScoreboard()
         } else { boards.values.forEach { $0.hide() } }
     }
@@ -883,7 +1360,7 @@ final class CrossScene: SKScene {
             return
         }
         // Rebuilt only when something drawn changes (the canvas transform moves it otherwise).
-        let signature = "\(p.stage.id)|\(scale)|\(cx)|\(cy)|\(tilt)|\(p.paint.owners.hashValue)|\(p.marks.count)|\(p.painted.count)|\(p.attempts)|\(viewSeat)"
+        let signature = "\(p.stage.id)|\(scale)|\(cx)|\(cy)|\(tilt)|\(depth)|\(horizontalFov)|\(p.paint.owners.hashValue)|\(p.marks.count)|\(p.painted.count)|\(p.attempts)|\(viewSeat)"
         if signature == practiceSignature { return }
         practiceSignature = signature
         practiceNode.removeAllChildren()
@@ -960,18 +1437,29 @@ final class CrossScene: SKScene {
         let atlas = MPXPoseAtlas.shared
         guard !id.isEmpty, atlas.has(id) else { return }
         let local = g.toLocal(seat, engine.racket(seat))
-        // Android 6fcb446/971e958: on a learning court the local player walks as far as its footwork reach.
-        let u = engine.tapTargets && seat == viewSeat ? local.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight) : local.u.mpClamp(-0.48, 0.48)
+        // Android 2039041 (v36 report item 6.1): the local player's drawn racket follows the engine's whole footwork range on
+        // every court, so the body reaches right of centre as far as left of it; the others keep their drawn range.
+        // Android df0d02f: a network player's drawn walk is smoothed (`shownLateral`, drawing only).
+        let u = seat == viewSeat ? local.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight) : (shownLateral[seat] ?? local.u).mpClamp(-CrossScene.playerLateral, CrossScene.playerLateral)
         let view = g.toView(viewSeat, g.home(seat))
         let facing: MPXPoseAtlas.Facing = view.y > 0.45 ? .rear : (view.y < -0.45 ? .front : .side)
-        let mirror = view.x > 0.45
+        // Android 0b03418 (item 7): the backhand is the same art mirrored, which puts the racket on the body's other side.
+        // Side-facing art has no backhand (mirroring would turn the player away from the table).
+        // Android 5d4719b: landscape, a swing left of where a backhand can meet the ball is drawn with the forehand (the camera keeps
+        // the user's racket in view over the reachable backhands only; see `extentParts`).
+        let blend = backhandBlend(seat, facing)
+        let backhand = seat == viewSeat && landscapeLayout && !CrossStance.backhandMeetsBall(u) ? 0 : blend
+        let forehandMirror = view.x > 0.45
+        let mirror = forehandMirror != (backhand >= 0.5)
         let actorHeight = scale * (id == "minik" ? 0.76 : 0.84)
         let stroke = engine.stroke(seat)
         let now = CACurrentMediaTime()
         let previous = lastLateral[seat] ?? u
         lastLateral[seat] = u
         if abs(u - previous) > 0.0015 { walkDistance[seat] = (walkDistance[seat] ?? 0) + abs(u - previous); lastStep[seat] = now }
-        let walking = !stroke.active && now - (lastStep[seat] ?? 0) < 0.240
+        // Android df0d02f `waitingPose`: a network receiver is drawn swinging back, then in its contact pose, until its hit arrives.
+        let waiting = stroke.active ? 0 : waitingPose(seat)
+        let walking = waiting == 0 && !stroke.active && now - (lastStep[seat] ?? 0) < 0.240
         let desired = Int((walkDistance[seat] ?? 0) / 0.11) % 4
         if now - (walkFrameAt[seat] ?? 0) >= 0.110 && walkFrame[seat] != desired { walkFrame[seat] = desired; walkFrameAt[seat] = now }
         let artId = walking && atlas.has(id + "-walk") ? id + "-walk" : id
@@ -979,54 +1467,105 @@ final class CrossScene: SKScene {
         let contactPose = 2
         let phase: Int
         if walking { phase = walkFrame[seat] ?? 0 }
+        else if waiting == 1 { phase = id == "minik" && facing == .rear ? 0 : 1 }
+        else if waiting == 2 { phase = contactPose }
         else if !stroke.active { phase = 0 }
         // Android 47ad0c9: around the actual impact time, not the earliest allowed contact time.
         else if stroke.age < stroke.impactAt - 0.04 { phase = id == "minik" && facing == .rear ? 0 : 1 }
         else if stroke.age <= stroke.impactAt + 0.075 { phase = contactPose }
         else if stroke.age < stroke.followEnd { phase = 3 }
         else { phase = 0 }
-        guard let foot = playerFoot(id, facing, mirror: mirror, seat: seat, u: u, unitScale: scale, project: { self.unpanned($0, $1) }) else { return }
-        if let racket = atlas.geometry(id, facing, mirror: mirror, foot: foot, height: actorHeight, phase: contactPose)?.racket { contactRackets[seat] = racket }
+        // The authored contact pose defines the racket offset from the feet; the stance stays outside the table.
+        guard var foot = playerFoot(id, facing, mirror: forehandMirror, seat: seat, u: u, unitScale: scale, project: { self.unpanned($0, $1) }) else { return }
+        // House and remote players walk to the backhand side of the ball (their racket point is the ball); the local player's body
+        // is the player's own footwork, so only its racket side changes.
+        if backhand > 0 && seat != viewSeat && abs(view.x) <= 0.45,
+           let fore = atlas.geometry(id, facing, mirror: forehandMirror, foot: .zero, height: actorHeight, phase: contactPose)?.racket,
+           let back = atlas.geometry(id, facing, mirror: !forehandMirror, foot: .zero, height: actorHeight, phase: contactPose)?.racket {
+            foot.x += (fore.x - back.x) * CGFloat(backhand); foot.y += (fore.y - back.y) * CGFloat(backhand)
+        }
+        if let racket = atlas.geometry(id, facing, mirror: mirror, foot: foot, height: actorHeight, phase: contactPose)?.racket {
+            contactRackets[seat] = racket; shownRackets[seat] = racket
+        }
         let shadow = CGRect(x: Double(foot.x) - actorHeight * 0.21, y: Double(foot.y) - actorHeight * 0.025, width: actorHeight * 0.42, height: actorHeight * 0.06)
         nodes.showShadow(CGPath(ellipseIn: CGRect(x: shadow.minX, y: height - shadow.maxY, width: shadow.width, height: shadow.height), transform: nil))
         let skPoint: (CGPoint) -> CGPoint = { [unowned self] p in self.sk(p) }
-        let rendered = atlas.place(facing == .rear ? nodes.free : nodes.body, artId, facing, mirror: mirror, foot: foot, height: actorHeight, phase: phase, sk: skPoint)
-        if let rendered { bodyBounds[seat] = rendered.bounds }
-        // The body was clipped out of this mask (CrossActorNodes.setMasks); what crosses it is drawn inside it.
-        let bodyMask = facing == .front ? tableBodyMask : tablePath
-        if facing == .front && ["mia", "minik", "flare", "kyra"].contains(id) {
+        let placed = atlas.place(facing == .rear ? nodes.free : nodes.body, artId, facing, mirror: mirror, foot: foot, height: actorHeight, phase: phase, sk: skPoint)
+        if let placed { bodyBounds[seat] = placed.bounds }
+        // The body was clipped out of this mask (CrossActorNodes.setMasks); what crosses it is drawn inside it. Android 7a00c49 (v36
+        // final QA, landscape frame pacing): the table hides a body through its convex pieces (TableOcclusion), never through a mask
+        // made on the CPU per player per frame. Here what crosses the table is drawn through two nested crops (both on the GPU):
+        // the one table piece the body reaches (the whole table, kept per layout, when it reaches more than one), then the hands or
+        // the upper body; a body no piece reaches is not cut by the table and needs no second drawing.
+        let front = facing == .front
+        let bodyMask = front ? tableBodyMask : tablePath
+        guard facing != .rear, let rendered = placed else { return }
+        let pieces = front ? rimPieces : armPieces, piecePaths = front ? rimPiecePaths : armPiecePaths
+        let b = rendered.bounds
+        let near = pieces.indices.filter { TableOcclusion.reaches(pieces[$0], Double(b.minX), Double(b.minY), Double(b.maxX), Double(b.maxY)) }
+        guard !near.isEmpty else { return }
+        let table = near.count == 1 && near[0] < piecePaths.count ? piecePaths[near[0]] : bodyMask
+        if front && ["mia", "minik", "flare", "kyra"].contains(id) {
             // The tabletop occludes the whole body; restore only the traced hands and paddle. A low racket never extends a torso
             // mask into the shorts. Nothing crosses the table while walking.
             if !walking, let hands = atlas.frontHands(id, mirror: mirror, foot: foot, height: actorHeight, phase: phase) {
                 let skHands = CGMutablePath()
                 skHands.addPath(hands, transform: CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: size.height))
-                nodes.showUpper(bodyMask.intersection(skHands))
+                nodes.showUpper(table, skHands)
                 atlas.place(nodes.upper, id, facing, mirror: mirror, foot: foot, height: actorHeight, phase: phase, sk: skPoint)
             }
-        } else if facing != .rear, let rendered {
+        } else {
             // The paddle is in front of the table even when its authored pose is lower than the torso cutoff: reveal one connected
             // upper body down to the waist (Android 0285385, 3b52d51), not a round paddle patch that could sever the wrist.
             let waist = max(Double(foot.y) - actorHeight * 0.48, Double(rendered.racket.y) + rendered.radius * 1.45)
-            let above = CGPath(rect: CGRect(x: Double(rendered.bounds.minX), y: height - waist, width: Double(rendered.bounds.width),
-                                            height: max(0, waist - Double(rendered.bounds.minY))), transform: nil)
-            nodes.showUpper(bodyMask.intersection(above))
+            let above = CGPath(rect: CGRect(x: Double(b.minX), y: height - waist, width: Double(b.width),
+                                            height: max(0, waist - Double(b.minY))), transform: nil)
+            nodes.showUpper(table, above)
             atlas.place(nodes.upper, artId, facing, mirror: mirror, foot: foot, height: actorHeight, phase: phase, sk: skPoint)
         }
     }
-    /// Android 3b52d51/1fc4bc2 `ballPresentationOffset` (drawing and touch only, never game time, ownership, score or network
-    /// state). A committed strike's first flight starts at the drawn contact paddle and joins the simulated path linearly by its
-    /// first real bounce (the offset fades with the flight time, no extra acceleration). Otherwise only an incoming anticipation:
-    /// the responsible receiver's swing meets the ball at its paddle within 0.16 s of the impact, while the swing's point is within
-    /// 0.20 of the ball; an old follow-through never pulls a returned ball back. The loose ball after a point has no offset
-    /// (Android 5375378).
+    /// A table piece (view coordinates) as a SpriteKit path (camera-free, inside the canvas).
+    private func piecePath(_ q: [Double]) -> CGPath {
+        let path = CGMutablePath()
+        for i in 0..<(q.count / 2) {
+            let p = sk(CGPoint(x: q[2 * i], y: q[2 * i + 1]))
+            if i == 0 { path.move(to: p) } else { path.addLine(to: p) }
+        }
+        path.closeSubpath()
+        return path
+    }
+    /// Android 0b03418 `backhandBlend`: 0 = forehand, 1 = backhand. The local player's swing shows its hand at once (the body does
+    /// not move); the others ease across over `handSwitch` seconds, so their body walks instead of jumping.
+    private func backhandBlend(_ seat: Int, _ facing: MPXPoseAtlas.Facing) -> Double {
+        if facing == .side { return 0 }
+        let stroke = engine.stroke(seat)
+        if seat == viewSeat { return stroke.active && stroke.left ? 1 : 0 }
+        let target: Double = (stroke.active ? stroke.left : (shownLeftHand[seat] ?? engine.motion(seat).left)) ? 1 : 0
+        let now = CACurrentMediaTime()
+        let dt = min(0.1, max(0, now - (handAt[seat] ?? now)))
+        handAt[seat] = now
+        let from = handBlend[seat] ?? target
+        let step = dt / CrossScene.handSwitch
+        let next = abs(target - from) <= step ? target : from + step * (target > from ? 1 : -1)
+        handBlend[seat] = next
+        return next
+    }
+    /// Android 3b52d51/1fc4bc2/91541e1 `ballPresentationOffset` (drawing and touch only, never game time, ownership, score or
+    /// network state). A committed strike's first flight starts at the drawn contact paddle and joins the simulated path linearly
+    /// by its first real bounce (the offset fades with the flight time, no extra acceleration). It leaves from the racket only when
+    /// the ball was already drawn there (within `continuity` points of the incoming offset); otherwise from where it was last drawn,
+    /// so the ball never vanishes and reappears beside the paddle (v36 report items 6.2 and 18.5). Otherwise only an incoming
+    /// anticipation (`incomingOffset`). The loose ball after a point has no offset (Android 5375378).
     private func ballOffset() -> CGPoint {
+        if engine.networked, let network = networkBallOffset() { return network }
         if engine.postPointBall { return .zero }
         if let hit = engine.lastCommittedStrike {
             let key = "\(hit.rallyId)/\(hit.hitIndex)/\(hit.seat)"
             if key != contactFlightKey, let racket = contactRackets[hit.seat] {
                 contactFlightKey = key
                 let p = unpanned(hit.point, hit.height)
-                contactFlightOffset = CGPoint(x: racket.x - p.x, y: racket.y - p.y)
+                let full = CGPoint(x: racket.x - p.x, y: racket.y - p.y)
+                contactFlightOffset = hypot(Double(full.x - lastIncoming.x), Double(full.y - lastIncoming.y)) <= CrossScene.continuity ? full : lastIncoming
             }
             let firstFlight = hit.serve ? engine.referee.phase == .serveOwn : engine.referee.phase == .toReceiver
             if firstFlight && key == contactFlightKey && !engine.ballState.stopped {
@@ -1037,8 +1576,27 @@ final class CrossScene: SKScene {
                 return CGPoint(x: Double(contactFlightOffset.x) * weight, y: Double(contactFlightOffset.y) * weight)
             }
         }
+        // Incoming anticipation only; an old follow-through must not pull a newly returned ball back toward the previous player's
+        // hand.
+        lastIncoming = incomingOffset()
+        return lastIncoming
+    }
+    /// Android `incomingOffset`: the responsible receiver's swing meets the ball at its paddle within 0.16 s of the impact, while
+    /// the swing's point is within 0.20 of the ball (zero when none). Android 5d4719b (v36 QA: the drawn ball 36-162 px from the
+    /// server's drawn racket at contact): the ball waiting at the serve spot eases onto the server's drawn racket over the last
+    /// moments of the swing, as a return does, so the serve leaves from the racket (drawing only: the serve's point, time and
+    /// flight are unchanged). The serve leaves at the swing's contact time, a queued serve of this device's own seat at the
+    /// stroke's earliest contact (CrossEngine.serving); a serve waiting past it stays on the racket.
+    private func incomingOffset() -> CGPoint {
         var best: (seat: Int, distance: Double)?
-        for seat in g.seats where seat == engine.referee.receiver && engine.referee.phase == .receivable && contactRackets[seat] != nil {
+        let server = engine.referee.server, serverStroke = engine.stroke(server)
+        let serving = engine.referee.phase == .awaitingServe && contactRackets[server] != nil && serverStroke.active && !serverStroke.contacted
+            && serverStroke.point.distance(engine.ballPosition) < 0.20
+        if serving {
+            let s = serverStroke
+            best = (server, max(0, (server == engine.localSeat ? min(s.impactAt, s.contactAt) : s.impactAt) - s.age))
+        }
+        for seat in g.seats where !serving && seat == engine.referee.receiver && engine.referee.phase == .receivable && contactRackets[seat] != nil {
             let s = engine.stroke(seat)
             guard s.active && !s.contacted && s.point.distance(engine.ballPosition) < 0.20 else { continue }
             let d = abs(s.age - s.impactAt)
@@ -1050,23 +1608,195 @@ final class CrossScene: SKScene {
         let physics = unpanned(stroke.point, stroke.height)
         return CGPoint(x: Double(racket.x - physics.x) * weight, y: Double(racket.y - physics.y) * weight)
     }
+    // ---- another phone's hit, drawing only (Android df0d02f, v36 round online remote hits; RemoteHitEase) ----------------------
+    // That hit reaches this phone 0.1-0.4 s late. The ball going to that player eases onto the player's drawn racket and waits
+    // there; the hit's ball then leaves that racket and rejoins its true flight by the first bounce. A REMOTE player's drawn body
+    // walks to where the ball will be met. Engines, wire and scores are untouched.
+    /// Android `networkSeat`: this phone learns `seat`'s hits over the network: another human's anywhere, every player's but its own
+    /// on a follower.
+    private func networkSeat(_ seat: Int) -> Bool {
+        engine.networked && seat != engine.localSeat && (engine.kind(seat) == .remote || !engine.authoritative)
+    }
+    private func strikeKey(_ hit: CrossStrike) -> String { "\(hit.rallyId)/\(hit.hitIndex)/\(hit.seat)" }
+    private func flightElapsed(_ hit: CrossStrike) -> Double { (hit.ball.lift - engine.ballState.lift) / engine.physics.gravity }
+    private func firstFlightOf(_ hit: CrossStrike) -> Bool { hit.serve ? engine.referee.phase == .serveOwn : engine.referee.phase == .toReceiver }
+    private func flightDuration(_ hit: CrossStrike) -> Double {
+        let g0 = engine.physics.gravity
+        return (hit.ball.lift + sqrt(hit.ball.lift * hit.ball.lift + 2 * g0 * max(0, hit.ball.height))) / g0
+    }
+    /// Android `approach`: the ball's local depth, depth speed (per real second) and lateral speed toward `seat`, at `p` (the
+    /// drawn ball for the ease, which a follower's checkpoint never moves at once).
+    private func approach(_ seat: Int, _ p: MPPoint) -> (local: CrossLocal, speed: Double, lateral: Double) {
+        let v = engine.ballState.velocity
+        let a = g.toLocal(seat, p), b = g.toLocal(seat, p + v * 0.01), rate = engine.reception.scale
+        return (local: a, speed: (b.v - a.v) / 0.01 * rate, lateral: (b.u - a.u) / 0.01 * rate)
+    }
+    /// Android `updateNetworkBall`: once per drawn frame, before drawing.
+    private func updateNetworkBall() {
+        let now = CACurrentMediaTime()
+        let dt = netNow == 0 ? 0 : min(0.1, max(0, now - netNow))
+        netNow = now
+        let previous = netDrawn
+        if engine.ballVisible {
+            let p = engine.renderBallPosition
+            netTrail.add(now, p.x, p.y, engine.renderHeight)
+        } else { netTrail.clear() }
+        let hit = engine.lastCommittedStrike
+        let key = hit.map { strikeKey($0) } ?? ""
+        if key != netHitKey {
+            netHitKey = key; departKey = ""
+            if let hit, networkSeat(hit.seat), engine.ballVisible, !engine.postPointBall {
+                if hit.seat == holdSeat && !holdWaitKey.isEmpty && !holdLeft.isNaN {
+                    netWaits[holdWaitKey] = RemoteHitEase.learn(netWaits[holdWaitKey] ?? RemoteHitEase.firstWait, holdLine.isNaN ? 0 : now - holdLine)
+                }
+                let r = shownRackets[hit.seat]
+                // From the racket when the ball waited there or was hidden (a serve); else from where it was drawn.
+                let start: CGPoint?
+                if let r, let previous { start = hypot(Double(previous.x - r.x), Double(previous.y - r.y)) <= CrossScene.continuity ? r : previous }
+                else { start = r ?? previous }
+                if let start {
+                    let truth = screen(engine.ballPosition, engine.renderHeight)
+                    departKey = key; departOffset = CGPoint(x: start.x - truth.x, y: start.y - truth.y); departFresh = true
+                    departK = firstFlightOf(hit) && flightDuration(hit) - flightElapsed(hit) > 1e-6 ? 1 : 0
+                    departRecon = engine.renderBallPosition - engine.ballPosition; departHr = departRecon; departFrozenAt = .nan
+                }
+            }
+            holdSeat = -1; holdLeft = .nan; releaseAt = .nan
+        }
+        if !departKey.isEmpty, let hit {
+            if engine.postPointBall || !engine.ballVisible {
+                // The point ended in this flight (a net or an out ball): what is still drawn off its path fades out.
+                let o = departureOffset()
+                departKey = ""
+                if let o, engine.ballVisible { releaseOffset = o; releaseAt = now }
+            } else {
+                // The engine's blend of this hit's correction is drawn out; a later correction stays (its blend is smooth), and this
+                // hit's part then fades as the engine would have faded it.
+                let rc = engine.renderBallPosition - engine.ballPosition
+                if departFrozenAt.isNaN {
+                    let l0 = departRecon.length, l1 = rc.length
+                    let s = l0 > 1e-9 ? l1 / l0 : 0
+                    if l1 <= l0 + 1e-6 && (rc - departRecon * s).length <= 1e-4 { departRecon = rc; departHr = rc }
+                    else { departFrozenAt = now; departHr = departRecon }
+                } else { departHr = departRecon * max(0, 1 - (now - departFrozenAt) * engine.reception.scale / CrossEngine.blend) }
+                // The offset shrinks by frame time toward the first bounce: a follower's checkpoint that moves the flight's clock
+                // changes only the rate, never the drawn ball.
+                if !firstFlightOf(hit) || engine.ballState.stopped { departK = 0 }
+                else if !departFresh { departK = RemoteHitEase.departStep(departK, dt * engine.reception.scale, flightDuration(hit) - flightElapsed(hit)) }
+                departFresh = false
+                if !firstFlightOf(hit) && departHr.length < 1e-6 { departKey = "" }
+            }
+        }
+        // The ball going to a network receiver, after its receiving bounce.
+        var receiver: Int?
+        if let r = engine.referee.receiver, engine.referee.phase == .receivable, engine.ballVisible, !engine.postPointBall, networkSeat(r) { receiver = r }
+        if let receiver, receiver != holdSeat || holdKey != key {
+            holdSeat = receiver; holdKey = key; holdLine = .nan; releaseAt = .nan
+            let launchedHere = hit.map { $0.seat == engine.localSeat || (engine.authoritative && engine.kind($0.seat) == .house) } ?? false
+            holdWaitKey = "\(engine.kind(receiver))/\(launchedHere)"
+            holdSoft = RemoteHitEase.soft(netWaits[holdWaitKey] ?? RemoteHitEase.firstWait)
+            let a = approach(receiver, engine.renderBallPosition)
+            let left = RemoteHitEase.timeToLine(a.local.v, a.speed, CrossScene.contactLine)
+            // A bounce at or past the line: a short ease from here instead of a jump onto the racket.
+            if let left, left >= CrossScene.minEase { holdWindow = min(RemoteHitEase.approach, left) }
+            else { holdLine = now + CrossScene.minEase; holdWindow = CrossScene.minEase }
+            holdLeft = .nan
+        }
+        if let receiver, receiver == holdSeat {
+            let left: Double?
+            if !holdLine.isNaN { left = holdLine - now }
+            else { let a = approach(receiver, engine.renderBallPosition); left = RemoteHitEase.timeToLine(a.local.v, a.speed, CrossScene.contactLine) }
+            if let left {
+                if left <= 0 && holdLine.isNaN { holdLine = now + left }
+                holdLeft = left
+            }
+            if !holdLeft.isNaN && holdLeft < -RemoteHitEase.holdLimit { releaseHold(now) }
+        } else if holdSeat >= 0 { releaseHold(now) }
+        if !releaseAt.isNaN && (now - releaseAt >= RemoteHitEase.release || !engine.ballVisible) { releaseAt = .nan }
+        // REMOTE players walk to where the ball coming to them will be met (the ball's lateral at their contact line). Every network
+        // player's drawn walk is smoothed: a follower's checkpoint may place a house player at once, which would carry a ball
+        // waiting on its racket with it.
+        for seat in g.seats {
+            guard networkSeat(seat) else { shownLateral[seat] = nil; shownLeftHand[seat] = nil; continue }
+            let m = engine.motion(seat), remote = engine.kind(seat) == .remote
+            let phase = engine.referee.phase
+            let coming = remote && hit?.seat != seat && engine.ballVisible && !engine.postPointBall && !engine.stroke(seat).active &&
+                ((phase == .receivable && engine.referee.receiver == seat) || (phase == .toReceiver && engine.predictedReceiver == seat))
+            var target = remote && m.moving ? m.destination.u : m.racket.u
+            if coming {
+                let a = approach(seat, engine.ballPosition)
+                if let t = RemoteHitEase.timeToLine(a.local.v, a.speed, CrossScene.contactLine) {
+                    target = (a.local.u + a.lateral * max(0, t)).mpClamp(-CrossScene.playerLateral, CrossScene.playerLateral)
+                }
+                shownLeftHand[seat] = target < 0
+            } else { shownLeftHand[seat] = nil }
+            let from = shownLateral[seat] ?? target
+            let step = ((target - from) * (1 - exp(-dt / CrossScene.lateralEase))).mpClamp(-CrossScene.lateralSpeed * dt, CrossScene.lateralSpeed * dt)
+            shownLateral[seat] = from + step
+        }
+        if engine.ballVisible {
+            let p = screen(engine.renderBallPosition, engine.renderHeight), o = networkBallOffset() ?? .zero
+            netDrawn = CGPoint(x: p.x + o.x, y: p.y + o.y)
+        } else { netDrawn = nil }
+    }
+    private func releaseHold(_ now: Double) {
+        let shown = holdOffset()
+        holdSeat = -1; holdLeft = .nan; holdLine = .nan
+        if let shown, engine.ballVisible { releaseOffset = shown; releaseAt = now }
+    }
+    /// Android `holdOffset`: the waiting ball's offset from its drawn flight: on its way onto the receiver's racket, or resting there.
+    private func holdOffset() -> CGPoint? {
+        guard holdSeat >= 0, !holdLeft.isNaN, let r = shownRackets[holdSeat] else { return nil }
+        let shownLeft = RemoteHitEase.shownLeft(holdLeft, holdSoft)
+        let w = RemoteHitEase.approachWeight(shownLeft, holdWindow)
+        if w <= 0 { return nil }
+        let render = screen(engine.renderBallPosition, engine.renderHeight)
+        // Slowed into the racket: the flight as it was drawn a moment ago.
+        var path = render
+        if shownLeft > holdLeft + 1e-9, let past = netTrail.at(netNow + holdLeft - shownLeft) { path = screen(MPPoint(past[0], past[1]), past[2]) }
+        return CGPoint(x: Double(path.x) + Double(r.x - path.x) * w - Double(render.x), y: Double(path.y) + Double(r.y - path.y) * w - Double(render.y))
+    }
+    /// Android `departureOffset`: a network hit's ball leaving the hitter's racket.
+    private func departureOffset() -> CGPoint? {
+        if departKey.isEmpty { return nil }
+        let render = screen(engine.renderBallPosition, engine.renderHeight)
+        let base = screen(engine.renderBallPosition - departHr, engine.renderHeight)
+        return CGPoint(x: Double(base.x) + Double(departOffset.x) * departK - Double(render.x), y: Double(base.y) + Double(departOffset.y) * departK - Double(render.y))
+    }
+    /// Android `networkBallOffset`: the drawn ball's offset around a network hit, or nil when the court's own presentation applies.
+    private func networkBallOffset() -> CGPoint? {
+        if !departKey.isEmpty, engine.lastCommittedStrike != nil, let o = departureOffset() { return o }
+        if let o = holdOffset() { return o }
+        if !releaseAt.isNaN {
+            let w = RemoteHitEase.releaseWeight(netNow - releaseAt)
+            return CGPoint(x: Double(releaseOffset.x) * w, y: Double(releaseOffset.y) * w)
+        }
+        return nil
+    }
+    /// Android `waitingPose`: the pose a network receiver is drawn in while the ball comes to it: back swing (1), then the contact
+    /// pose (2) until its hit arrives (0: none).
+    private func waitingPose(_ seat: Int) -> Int {
+        if seat != holdSeat || holdLeft.isNaN { return 0 }
+        let left = RemoteHitEase.shownLeft(holdLeft, holdSoft)
+        return left <= 0.04 ? 2 : (left < holdWindow ? 1 : 0)
+    }
     /// Android `renderedBallPoint`: where the ball is drawn (base view coordinates, the contact offset included).
     func renderedBallPoint() -> CGPoint {
         let b = screen(engine.renderBallPosition, engine.renderHeight), o = ballOffset()
         return CGPoint(x: b.x + o.x, y: b.y + o.y)
     }
-    /// Android drawBall at `depth` (its shadow, the net flash, the ball and the edge arrow in Android's order). Android 5375378: no
-    /// ball before a serve swing (`ballVisible`), none under the tabletop, and the loose ball's height below the table plane uses
-    /// the linear branch of `lift`.
+    /// Android drawBall at `depth` (its shadow, the net flash and the ball in Android's order). Android 5375378: no ball before a
+    /// serve swing (`ballVisible`), none under the tabletop, and the loose ball's height below the table plane uses the linear
+    /// branch of `lift`.
     private func renderBall(depth: Double) {
         let ground = engine.renderBallPosition
         let h = engine.renderHeight
         guard engine.ballVisible, !(h < 0 && g.onTable(ground)) else {
-            for node in [ballShadow, ballNode, ballShine, netFlash, arrowNode] { node.isHidden = true }
+            for node in [ballShadow, ballNode, ballShine, netFlash] { node.isHidden = true }
             return
         }
         ballShadow.zPosition = CGFloat(depth); netFlash.zPosition = CGFloat(depth + 0.01)
-        ballNode.zPosition = CGFloat(depth + 0.02); ballShine.zPosition = CGFloat(depth + 0.025); arrowNode.zPosition = CGFloat(depth + 0.03)
+        ballNode.zPosition = CGFloat(depth + 0.02); ballShine.zPosition = CGFloat(depth + 0.025)
         ballNode.isHidden = false; ballShine.isHidden = false
         let unit = sizeAt(ground)
         let radius = unit * CrossScene.ballSize * (1 + h.mpClamp(0, 0.4) * 0.35)
@@ -1090,16 +1820,19 @@ final class CrossScene: SKScene {
         ballNode.position = b; ballNode.setScale(CGFloat(max(0.5, radius)))
         ballNode.lineWidth = CGFloat(0.8 / max(0.5, radius))
         ballShine.position = CGPoint(x: b.x - CGFloat(radius * 0.3), y: b.y + CGFloat(radius * 0.35)); ballShine.setScale(CGFloat(max(0.2, radius * 0.35)))
-        // A ball outside the visible area gets a small edge arrow pointing to it (Android: from the drawn ball, inside the camera).
-        let inset = 14.0
-        let bx = Double(lifted.x + offset.x) - pan, by = Double(lifted.y + offset.y) - panY
-        if bx < 0 || bx > width || by < 0 || by > height {
-            let ex = bx.mpClamp(inset, width - inset), ey = by.mpClamp(inset, height - inset)
-            let angle = atan2(by - ey, bx - ex)
-            arrowNode.isHidden = false
-            arrowNode.position = sk(CGPoint(x: ex, y: ey))
-            arrowNode.zRotation = CGFloat(-angle)
-        } else { arrowNode.isHidden = true }
+    }
+    /// Android e7fb968 `drawBallArrow`: a ball outside the visible stage gets a small edge arrow pointing to it (screen
+    /// coordinates, 14 points inside the stage).
+    private func renderBallArrow() {
+        guard engine.ballVisible, !stage.empty else { arrowNode.isHidden = true; return }
+        let b = painted(renderedBallPoint())
+        let bx = Double(b.x), by = Double(b.y), inset = 14.0
+        guard bx < stage.left || bx > stage.right || by < stage.top || by > stage.bottom else { arrowNode.isHidden = true; return }
+        let ex = bx.mpClamp(stage.left + inset, stage.right - inset), ey = by.mpClamp(stage.top + inset, stage.bottom - inset)
+        let angle = atan2(by - ey, bx - ex)
+        arrowNode.isHidden = false
+        arrowNode.position = sk(CGPoint(x: ex, y: ey))
+        arrowNode.zRotation = CGFloat(-angle)
     }
     /// Android drawRacket: handle, dark rim and red face, drawn at the engine's contact centre.
     private func buildPaddle() {
@@ -1163,53 +1896,116 @@ final class CrossScene: SKScene {
         let c = CrossScene.seatColors[colorIndex(seat) % CrossScene.seatColors.count]
         return UIColor(red: CGFloat(c.0 / 255), green: CGFloat(c.1 / 255), blue: CGFloat(c.2 / 255), alpha: CGFloat(alpha / 255))
     }
-    /// Base view point (pan included) → painted view point (the close camera's zoom).
-    private func painted(_ unpannedPoint: CGPoint) -> CGPoint {
-        courtCamera.painted(CGPoint(x: Double(unpannedPoint.x) - pan, y: Double(unpannedPoint.y) - panY))
+    /// Base view point → painted view point (the camera).
+    private func painted(_ base: CGPoint) -> CGPoint { courtCamera.painted(base) }
+    /// The first-strong isolates and their end (U+2066 to U+2069) removed: a name may arrive already isolated (online play).
+    private static func withoutIsolates(_ text: String) -> String {
+        var kept = String.UnicodeScalarView()
+        kept.append(contentsOf: text.unicodeScalars.filter { !(0x2066...0x2069).contains($0.value) })
+        return String(kept)
+    }
+    /// The width of `text` in the court's bold font at `size` points (Android Paint.measureText).
+    private static func textWidth(_ text: String, _ size: Double) -> Double {
+        let font = UIFont(name: CrossScene.font, size: CGFloat(size)) ?? UIFont.boldSystemFont(ofSize: CGFloat(size))
+        return Double((text as NSString).size(withAttributes: [.font: font]).width)
     }
     /// Name (and, individually, score) next to every player, with a server marker and floating +1/−1 notes. The badges sit above
-    /// the drawn heads; a side player on the right has it below, a far head near the score strip has it beside.
+    /// the drawn heads; a side player on the right has it below, a far head near the top of the stage has it beside. Android
+    /// e7fb968/84008a8/f1ec8ee: a tag fades while the ball passes behind it, the follow camera hides the user's own tag while their
+    /// character is mostly out of the picture, and the name is a first-strong isolate inside a tag laid out in the reader's
+    /// direction, so a mixed nickname reads the same everywhere and a score never lands inside it.
     private func renderTags() {
         let now = CACurrentMediaTime()
         let ref = engine.referee
-        let minimumY = scoreboardHeight + 26
+        let ballOnScreen: CGPoint? = engine.ballVisible ? painted(renderedBallPoint()) : nil
+        let ballRadius = engine.ballVisible ? sizeAt(engine.renderBallPosition) * CrossScene.ballSize * 1.2 * courtCamera.zoom : 0
         for s in g.seats {
             guard let tag = tags[s] else { continue }
-            var at: CGPoint
+            // Follow camera: while the user's own character is mostly out of the picture (others are playing), their name tag is
+            // not left alone at the screen edge; it returns with the character.
+            if s == viewSeat && fullScreen, let b = bodyBounds[s] {
+                let p = courtCamera.painted(b)
+                let w = max(0, min(Double(p.maxX), stage.right) - max(Double(p.minX), stage.left))
+                let h = max(0, min(Double(p.maxY), stage.bottom) - max(Double(p.minY), stage.top))
+                if p.width > 0 && p.height > 0 && w * h / (Double(p.width) * Double(p.height)) < 0.5 { tag.setHidden(true); continue }
+            }
+            tag.setHidden(false)
             let homeView = g.toView(viewSeat, g.home(s))
+            let at: CGPoint
             if s == viewSeat {
-                if let box = bodyBounds[s] { at = painted(CGPoint(x: box.midX, y: box.minY - 12)) } else { at = CGPoint(x: width / 2, y: height - 9) }
+                if let box = bodyBounds[s] { at = painted(CGPoint(x: box.midX, y: box.minY - 12)) } else { at = CGPoint(x: stage.centerX, y: stage.bottom - 9) }
             } else if let box = bodyBounds[s] {
                 at = painted(CGPoint(x: box.midX, y: homeView.x > 0.5 ? box.maxY + 24 : box.minY - 12))
             } else {
+                // The sprite's stand-line projection: a separate world-height projection can put the badge over a face.
                 let lateral = g.toLocal(s, engine.racket(s)).u.mpClamp(-0.75, 0.75)
                 at = painted(unpanned(g.fromLocal(s, lateral, CrossGeometry.reach + CrossScene.stand)))
             }
             let serving = ref.server == s && ref.phase == .awaitingServe
-            let label = (serving ? "🏓 " : "") + (s < names.count ? names[s] : "") + (showsScores && engine.teams == nil ? "  " + String(ref.score(s)) : "")
+            let label = (MPText.rtl ? "\u{200F}" : "\u{200E}") + (serving ? "🏓 " : "") + "\u{2068}" + CrossScene.withoutIsolates(s < names.count ? names[s] : "")
+                + "\u{2069}" + (showsScores && engine.teams == nil ? "  " + String(ref.score(s)) : "")
             tag.label.text = label
             tag.label.fontSize = 13.5
-            let boxWidth = Double(tag.label.frame.width) + 16
+            let boxWidth = CrossScene.textWidth(label, 13.5) + 16
+            // On wide screens the far player's head can approach the top of the stage: the name goes beside that head rather than
+            // onto the face.
+            let minimumY = stage.top + 18
             var badge = at
-            if homeView.y < -0.45, Double(at.y) < minimumY, let box = bodyBounds[s] {
+            // Android 5d4719b (landscape strip, v36 owner: big table and players): the far player's tag never takes room above the
+            // head; where it would meet the strip it goes beside the head (the whole-table fit keeps no room above them).
+            let underStrip = landscapeLayout && keepOuts.contains { k in
+                Double(at.y) - 15 < k.bottom + 4 && Double(at.x) + boxWidth / 2 > k.left && Double(at.x) - boxWidth / 2 < k.right
+            }
+            if homeView.y < -0.45, Double(at.y) < minimumY || underStrip, let box = bodyBounds[s] {
                 // Android 9862dc6: the central far badge shares the left neighbour's head row, so it goes to the right of its head;
                 // genuinely left-hand seats keep their outside-left badge.
                 let left = homeView.x < -0.05
                 badge = painted(CGPoint(x: left ? Double(box.minX) - boxWidth / 2 - 10 : Double(box.maxX) + boxWidth / 2 + 10, y: Double(box.minY) + 22))
             }
-            let x = Double(badge.x).mpClamp(boxWidth / 2 + 2, max(boxWidth / 2 + 2, width - boxWidth / 2 - 2))
-            let y = Double(badge.y).mpClamp(minimumY, max(minimumY, height - 12))
+            let x = Double(badge.x).mpClamp(stage.left + boxWidth / 2 + 2, max(stage.left + boxWidth / 2 + 2, stage.right - boxWidth / 2 - 2))
+            var y = Double(badge.y).mpClamp(minimumY, max(minimumY, stage.bottom - 12))
+            // Android 5d4719b (v36 final QA: with the follow camera's zoom a tag sat under the status box): a tag never goes under the
+            // strip. It moves to just below the strip while its player is seen below it, and is left out while the strip cuts the
+            // player (it returns with them).
+            if corners && landscapeLayout {
+                let strip = (keepOuts.map { $0.bottom }.max() ?? 0) + 3
+                if y - 15 < strip && keepOuts.contains(where: { x + boxWidth / 2 > $0.left && x - boxWidth / 2 < $0.right }) {
+                    if let body = bodyBounds[s], Double(courtCamera.painted(body).minY) < strip { tag.setHidden(true); continue }
+                    y = strip + 15
+                }
+            }
+            // A name tag never hides the ball: it fades while the ball passes behind it.
+            var clear = Double.greatestFiniteMagnitude
+            if let b = ballOnScreen {
+                let bx = Double(b.x), by = Double(b.y)
+                clear = hypot(max(0, max(x - boxWidth / 2 - bx, bx - x - boxWidth / 2)), max(0, max(y - 15 - by, by - y - 6))) - ballRadius
+            }
+            let fade = CGFloat(0.18 + 0.82 * (clear / 18).mpClamp(0, 1))
             let box = CGRect(x: x - boxWidth / 2, y: height - (y + 6), width: boxWidth, height: 21)
             tag.box.path = CrossScene.rounded(box, 10)
             tag.box.fillColor = tagColor(s)
+            tag.box.alpha = fade
             let highlight = (tutorialTarget ?? engine.predictedReceiver) == s
             tag.outline.isHidden = !highlight
             tag.outline.path = tag.box.path
+            tag.outline.alpha = fade
             tag.label.position = CGPoint(x: x, y: height - y)
-            // Beginner/Standard: who a return would go to now, following the latest sideways swipe.
+            tag.label.alpha = fade
+            // Beginner/Standard: who a return would go to now, following the latest sideways swipe. Above a tag that is under its
+            // player; beside a tag above its player (toward the middle of the screen), so it stays in the tag's own row.
             if engine.aimTarget == s {
                 tag.aim.isHidden = false
-                tag.aim.position = CGPoint(x: x, y: height - (y - 20))
+                let tagAbove = s != viewSeat && homeView.x <= 0.5
+                let half = CrossScene.textWidth("🎯", 20) / 2 + 4
+                let mx = !tagAbove ? x : (x <= stage.centerX ? x + boxWidth / 2 + half : x - boxWidth / 2 - half)
+                if tagAbove {
+                    // Centred on the tag's row (Android: the baseline at the row's centre less half the glyph's ascent and descent).
+                    tag.aim.verticalAlignmentMode = .center
+                    tag.aim.position = CGPoint(x: mx, y: height - (y - 4.5))
+                } else {
+                    tag.aim.verticalAlignmentMode = .baseline
+                    tag.aim.position = CGPoint(x: mx, y: height - (y - 20))
+                }
                 tag.aim.alpha = CGFloat((170 + 85 * sin(now * 1000 / 160)).mpClamp(0, 255) / 255)
             } else { tag.aim.isHidden = true }
             if showsScores, let note = notes[s] {
@@ -1221,70 +2017,191 @@ final class CrossScene: SKScene {
                     tag.note.fontColor = note.text.hasPrefix("+") ? UIColor(red: 140 / 255, green: 1, blue: 160 / 255, alpha: 1)
                         : (note.text.hasPrefix("−") ? UIColor(red: 1, green: 140 / 255, blue: 140 / 255, alpha: 1) : .white)
                     tag.note.alpha = CGFloat(1 - age)
-                    tag.note.position = CGPoint(x: x, y: height - (y - 22 - age * 26))
+                    var nx = x, ny = y - 22 - age * 26
+                    // Android 5d4719b (landscape strip): a note never rises into the strip; there it floats beside its tag (toward the
+                    // middle of the screen) instead, on the tag's own line.
+                    let half = CrossScene.textWidth(note.text, 22) / 2
+                    let font = UIFont(name: CrossScene.font, size: 22) ?? UIFont.boldSystemFont(ofSize: 22)
+                    if corners && landscapeLayout && keepOuts.contains(where: { ny - Double(font.ascender) < $0.bottom + 2 && nx + half > $0.left && nx - half < $0.right }) {
+                        nx = x <= stage.centerX ? x + boxWidth / 2 + half + 6 : x - boxWidth / 2 - half - 6
+                        ny = y - 4.5 + Double(font.ascender + font.descender) / 2
+                    }
+                    tag.note.position = CGPoint(x: nx, y: height - ny)
                 }
             } else { tag.note.isHidden = true }
         }
     }
-    /// Every participant's score in one readable row above the table, the server marked; teams share one box per team.
+    /// Every participant's score: one card per player in a row above the table (portrait) or stacked in the side column
+    /// (landscape), the server marked; teams share one card per team.
     private func renderScoreboard() {
+        if boardInStrip { renderStripScores(); return }
+        // The strip's serve mark is drawn only in the strip (the cards show "🏓" in the name line).
+        for card in boards.values { card.serve.isHidden = true }
         if let teams = engine.teams { renderTeamScoreboard(teams); return }
         let ref = engine.referee
         let order = g.seats.map { g.wrap(viewSeat + $0) }
-        let gap = 6.0, top = 6.0, h = scoreboardHeight - 12
-        let w = (width - gap * Double(order.count + 1)) / Double(max(1, order.count))
+        let gap = 6.0, n = Double(max(1, order.count))
+        let h = landscapeLayout ? min(66, (board.height - gap * (n + 1)) / n) : board.height - 12
+        let w = landscapeLayout ? board.width - 2 * gap : (board.width - gap * (n + 1)) / n
+        let firstY = landscapeLayout ? board.top + (board.height - n * h - (n - 1) * gap) / 2 : board.top + 6
+        let now = CACurrentMediaTime()
         for (i, s) in order.enumerated() {
-            guard let board = boards[s] else { continue }
-            board.box.isHidden = false; board.name.isHidden = false; board.score.isHidden = false
-            let x = gap + Double(i) * (w + gap)
-            let rect = CGRect(x: x, y: height - (top + h), width: max(1, w), height: h)
-            board.box.path = CrossScene.rounded(rect, 14)
+            guard let card = boards[s] else { continue }
+            card.box.isHidden = false; card.name.isHidden = false; card.score.isHidden = false
+            let x = landscapeLayout ? board.left + gap : board.left + gap + Double(i) * (w + gap)
+            let top = landscapeLayout ? firstY + Double(i) * (h + gap) : firstY
+            let rect = CGRect(x: x, y: height - (top + h), width: max(1, w), height: max(1, h))
+            card.box.path = CrossScene.rounded(rect, 14)
             let c = CrossScene.seatColors[colorIndex(s) % CrossScene.seatColors.count]
-            board.box.fillColor = UIColor(red: CGFloat((c.0 / 2 + 15) / 255), green: CGFloat((c.1 / 2 + 15) / 255), blue: CGFloat((c.2 / 2 + 25) / 255), alpha: 225 / 255)
-            board.outline.isHidden = !(ref.winner == s || (tutorialTarget ?? engine.predictedReceiver) == s)
-            board.outline.path = board.box.path
-            board.showFlash(scoreFeedback.color(s, now: CACurrentMediaTime()))
-            let name = s < names.count ? names[s] : ""
-            let shown = name.count > 10 ? String(name.prefix(9)) + "…" : name
-            board.name.text = (ref.server == s ? "🏓 " : "") + shown
-            board.name.fontSize = 13
-            board.name.position = CGPoint(x: x + w / 2, y: height - (top + h * 0.36))
-            board.score.text = String(ref.score(s))
-            board.score.fontSize = width > height ? 19 : 25
-            board.score.position = CGPoint(x: x + w / 2, y: height - (top + h * 0.86))
+            card.box.fillColor = UIColor(red: CGFloat((c.0 / 2 + 15) / 255), green: CGFloat((c.1 / 2 + 15) / 255), blue: CGFloat((c.2 / 2 + 25) / 255), alpha: 225 / 255)
+            card.outline.isHidden = !(ref.winner == s || (tutorialTarget ?? engine.predictedReceiver) == s)
+            card.outline.path = card.box.path
+            card.showFlash(scoreFeedback.color(s, now: now))
+            // Lead QA 1206: the whole name ("Flare בנצנוץ", not "Flare בנצ…"): 13 pt, smaller down to 10 pt, then "…".
+            let line = cardName(ref.server == s ? "🏓 " : "", s < names.count ? names[s] : "", w - 12)
+            card.name.text = line.text
+            card.name.fontSize = CGFloat(line.size)
+            card.name.position = CGPoint(x: x + w / 2, y: height - (top + h * 0.36))
+            card.score.text = String(ref.score(s))
+            card.score.fontSize = landscapeLayout ? 21 : 25
+            card.score.position = CGPoint(x: x + w / 2, y: height - (top + h * 0.86))
         }
+    }
+    /// Android 5d4719b `drawDockScores`: the landscape strip's cells, one per player or team in one row (the first at the reading
+    /// start), the name over the score, the serve mark beside the score, the receiver (or the winner) outlined; both lines' ink is
+    /// centred as a block in the cell (rule 1): the name's capital height, 4 pt, the digits' height. The name is 11 pt, smaller
+    /// down to 9 pt, then ends with "…" (the name tags on the court show the whole name).
+    private func renderStripScores() {
+        let ref = engine.referee, teams = engine.teams
+        let rows = scoreRows()
+        let gap = CrossScene.stripCellGap, rtl = MPText.rtl
+        let n = Double(max(1, rows.count))
+        let cell = min(stripCellWidth(rows.map { $0.title }, maxWidth: board.width), (board.width - (n - 1) * gap) / n)
+        let now = CACurrentMediaTime()
+        let nameFont = UIFont(name: CrossScene.font, size: CGFloat(CrossScene.stripNameSize)) ?? UIFont.boldSystemFont(ofSize: CGFloat(CrossScene.stripNameSize))
+        let scoreFont = UIFont(name: CrossScene.font, size: CGFloat(CrossScene.stripScoreSize)) ?? UIFont.boldSystemFont(ofSize: CGFloat(CrossScene.stripScoreSize))
+        let cap = CrossScene.inkHeight("H", nameFont), digits = CrossScene.inkHeight("8", scoreFont)
+        // Every cell is drawn by the first seat of its row; the other seats' boxes are hidden.
+        var drawn = Set<Int>()
+        for (i, row) in rows.enumerated() {
+            guard let first = row.seats.first, let card = boards[first] else { continue }
+            drawn.insert(first)
+            card.box.isHidden = false; card.name.isHidden = false; card.score.isHidden = false
+            let col = Double(rtl ? rows.count - 1 - i : i)
+            let left = board.left + col * (cell + gap)
+            let top = board.top + 2, bottom = board.bottom - 2
+            let rect = CGRect(x: left, y: height - bottom, width: max(1, cell), height: max(1, bottom - top))
+            card.box.path = CrossScene.rounded(rect, 12)
+            card.box.fillColor = row.color
+            let mark = row.seats.lazy.compactMap { self.scoreFeedback.color($0, now: now) }.first
+            let receiving = teams == nil && (ref.winner == first || (tutorialTarget ?? engine.predictedReceiver) == first)
+            card.outline.isHidden = mark != nil || !receiving
+            card.outline.path = card.box.path
+            card.showFlash(mark)
+            // The block: the name's capital height, a gap, the digits' height; centred up and down in the cell.
+            let between = 4.0, block = cap + between + digits
+            let blockTop = (top + bottom) / 2 - block / 2
+            let nameBase = blockTop + cap, scoreBase = blockTop + cap + between + digits
+            let score = String(ref.score(first))
+            let serving = teams == nil && ref.server == first
+            let scoreWidth = CrossScene.textWidth(score, CrossScene.stripScoreSize)
+            let serveWidth = serving ? CrossScene.textWidth("🏓", CrossScene.stripNameSize) + 3 : 0
+            // The score (with the serve mark at its reading-start side) centred across the cell.
+            let lineWidth = scoreWidth + serveWidth, lineLeft = left + cell / 2 - lineWidth / 2
+            card.serve.isHidden = !serving
+            if serving {
+                card.serve.text = "🏓"; card.serve.fontSize = CGFloat(CrossScene.stripNameSize)
+                let markX = rtl ? lineLeft + lineWidth - serveWidth / 2 + 1.5 : lineLeft + serveWidth / 2 - 1.5
+                card.serve.position = CGPoint(x: markX, y: height - (scoreBase - digits / 2))
+            }
+            card.score.text = score
+            card.score.fontSize = CGFloat(CrossScene.stripScoreSize)
+            card.score.position = CGPoint(x: rtl ? lineLeft + scoreWidth / 2 : lineLeft + serveWidth + scoreWidth / 2, y: height - scoreBase)
+            card.name.text = stripName(row.title, cell - 10)
+            card.name.fontSize = CGFloat(stripNameSize(row.title, cell - 10))
+            card.name.position = CGPoint(x: left + cell / 2, y: height - nameBase)
+        }
+        for (s, card) in boards where !drawn.contains(s) { card.hide() }
+    }
+    /// The strip cell's name size: 11 pt, smaller down to 9 pt while it does not fit `room`.
+    private func stripNameSize(_ title: String, _ room: Double) -> Double {
+        var size = CrossScene.stripNameSize
+        while CrossScene.textWidth(title, size) > room && size > 9 { size -= 0.5 }
+        return size
+    }
+    /// The strip cell's name: whole when it fits at its size, else its longest start with "…", isolated in the reader's direction.
+    private func stripName(_ title: String, _ room: Double) -> String {
+        let size = stripNameSize(title, room)
+        var shown = title
+        if CrossScene.textWidth(title, size) > room {
+            var characters = Array(CrossScene.withoutIsolates(title))
+            while !characters.isEmpty && CrossScene.textWidth(String(characters) + "…", size) > room { characters.removeLast() }
+            shown = String(characters) + "…"
+        }
+        return MPMatchText.inText(shown)
+    }
+    /// The height of `text`'s ink in `font` (CoreText glyph path bounds; Android Paint.getTextBounds).
+    private static func inkHeight(_ text: String, _ font: UIFont) -> Double {
+        let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: font]))
+        let ink = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        return ink.isNull || ink.isEmpty ? Double(font.capHeight) : Double(ink.height)
+    }
+    /// Android 84008a8/0a88c47 `cardName`: `prefix` and the name as one score-card line no wider than `room`: the size goes from
+    /// 13 pt down to 10 pt (CrossScoreCardNames) before the name ends with "…"; the name is first-strong (as on the name tag and in
+    /// the team names) and the line isolated in the reader's direction. Kept per name, prefix and room.
+    private var cardNames: [String: (text: String, size: Double)] = [:]
+    private func cardName(_ prefix: String, _ isolated: String, _ room: Double) -> (text: String, size: Double) {
+        let key = prefix + "|" + isolated + "|" + String(room)
+        if let known = cardNames[key] { return known }
+        // Names may arrive already isolated; drop those marks so the ellipsis can't cut a pair, then isolate the whole line.
+        let name = CrossScene.withoutIsolates(isolated)
+        let size = CrossScoreCardNames.size(13, 10) { CrossScene.textWidth(prefix + name, $0) <= room }
+        var shown = name
+        if CrossScene.textWidth(prefix + name, size) > room {
+            // Android TextUtils.ellipsize(END): the longest start of the name that fits with "…", or nothing.
+            let left = room - CrossScene.textWidth(prefix, size)
+            var characters = Array(name)
+            while !characters.isEmpty && CrossScene.textWidth(String(characters) + "…", size) > left { characters.removeLast() }
+            shown = characters.isEmpty ? (CrossScene.textWidth("…", size) <= left ? "…" : "") : String(characters) + "…"
+        }
+        let result = (text: MPMatchText.inText(prefix + "\u{2068}" + shown + "\u{2069}"), size: size)
+        if cardNames.count > 64 { cardNames = [:] }
+        cardNames[key] = result
+        return result
     }
     private func renderTeamScoreboard(_ teams: CrossTeams) {
         let mine = teams.seats[min(viewSeat, teams.seats.count - 1)]
         var ids = [mine]
         for id in teams.seats where !ids.contains(id) { ids.append(id) }
-        let gap = 6.0, h = scoreboardHeight - 12
-        let w = (width - gap * Double(ids.count + 1)) / Double(ids.count)
+        // Android dd94c09: each team box (and its highlight) reaches 4 pt further down; the texts keep their places.
+        let bottomPadding = 4.0, gap = 6.0, n = Double(ids.count)
+        let h = landscapeLayout ? min(78, (board.height - gap * (n + 1)) / n - bottomPadding) : board.height - 12
+        let w = landscapeLayout ? board.width - 2 * gap : (board.width - gap * (n + 1)) / n
+        let firstY = landscapeLayout ? board.top + (board.height - n * (h + bottomPadding) - (n - 1) * gap) / 2 : board.top + 6
         let hebrew = MPText.language == "he"
-        for (s, board) in boards {
+        let now = CACurrentMediaTime()
+        for (s, card) in boards {
             let index = ids.firstIndex(of: teams.seats[min(s, teams.seats.count - 1)]) ?? 0
             let members = g.seats.filter { teams.seats[$0] == ids[index] }
             // One box per team, drawn by its first seat.
-            guard members.first == s else { board.hide(); continue }
-            board.box.isHidden = false; board.name.isHidden = false; board.score.isHidden = false; board.outline.isHidden = true
-            let x = gap + Double(index) * (w + gap), y = 6.0
-            // Android dd94c09: each team box (and its highlight) reaches 4 pt further down; the texts keep their places.
-            let bottomPadding = 4.0
-            board.box.path = CrossScene.rounded(CGRect(x: x, y: height - (y + h + bottomPadding), width: max(1, w), height: h + bottomPadding), 12)
-            let now = CACurrentMediaTime()
-            board.showFlash(members.lazy.compactMap { self.scoreFeedback.color($0, now: now) }.first)
+            guard members.first == s else { card.hide(); continue }
+            card.box.isHidden = false; card.name.isHidden = false; card.score.isHidden = false; card.outline.isHidden = true
+            let x = landscapeLayout ? board.left + gap : board.left + gap + Double(index) * (w + gap)
+            let y = landscapeLayout ? firstY + Double(index) * (h + bottomPadding + gap) : firstY
+            card.box.path = CrossScene.rounded(CGRect(x: x, y: height - (y + h + bottomPadding), width: max(1, w), height: h + bottomPadding), 12)
+            card.showFlash(members.lazy.compactMap { self.scoreFeedback.color($0, now: now) }.first)
             let c = CrossScene.seatColors[ids[index] % CrossScene.seatColors.count]
-            board.box.fillColor = UIColor(red: CGFloat(c.0 / 255), green: CGFloat(c.1 / 255), blue: CGFloat(c.2 / 255), alpha: 1)
-            // iOS (2026-11-10, owner decision): the joining word in every app language (MPTextIOS; Android: English or Hebrew).
-            let title = members.map { $0 < names.count ? names[$0] : engine.seats[$0].name }.joined(separator: MPText.t(" and ", " ו־", hebrew))
-            board.name.text = title
+            card.box.fillColor = UIColor(red: CGFloat(c.0 / 255), green: CGFloat(c.1 / 255), blue: CGFloat(c.2 / 255), alpha: 1)
+            // Android ef36941/f1ec8ee: the team's names joined in the app language (CrossText.teamName), each first-strong.
+            let title = CrossText.teamName(members.map { $0 < names.count ? names[$0] : engine.seats[$0].name }, hebrew: hebrew)
+            card.name.text = title
             var font = 13.0
-            board.name.fontSize = CGFloat(font)
-            while Double(board.name.frame.width) > w - 12 && font > 10 { font -= 0.5; board.name.fontSize = CGFloat(font) }
-            board.name.position = CGPoint(x: x + w / 2, y: height - (y + h * 0.34))
-            board.score.text = String(engine.referee.score(members[0]))
-            board.score.fontSize = width > height ? 19 : 25
-            board.score.position = CGPoint(x: x + w / 2, y: height - (y + h * 0.88))
+            while CrossScene.textWidth(title, font) > w - 12 && font > 10 { font -= 0.5 }
+            card.name.fontSize = CGFloat(font)
+            card.name.position = CGPoint(x: x + w / 2, y: height - (y + h * 0.34))
+            card.score.text = String(engine.referee.score(members[0]))
+            card.score.fontSize = landscapeLayout ? 21 : 25
+            card.score.position = CGPoint(x: x + w / 2, y: height - (y + h * 0.88))
         }
     }
     /// A rounded rectangle whose corner radius always fits (CGPath requires it).
@@ -1314,28 +2231,26 @@ final class CrossScene: SKScene {
         }
         return SKTexture(image: image)
     }
-    /// Show the score change of a resolved rally next to every affected player (individual play only).
+    /// Show the score change of a resolved rally next to every affected player (individual play only). Android aefb7b4: team
+    /// tables mark only the scoring team, and the two-player game never shows a "0" (CrossScoreFeedback.notes).
     func showOutcome(_ outcome: CrossRallyOutcome) {
-        scoreFeedback.record(outcome, now: CACurrentMediaTime())
+        scoreFeedback.record(outcome, now: CACurrentMediaTime(), teams: engine.teams != nil)
         if engine.teams != nil { return }
         let now = CACurrentMediaTime()
-        for s in g.seats {
-            let d = s < outcome.deltas.count ? outcome.deltas[s] : 0
-            if d > 0 { notes[s] = ("+\(d)", now) }
-            else if d < 0 { notes[s] = ("−\(-d)", now) }
-            else if outcome.faultOwner == s || (outcome.kind == .missed && outcome.receiver == s) { notes[s] = ("0", now) }
-        }
+        for (s, note) in CrossScoreFeedback.notes(outcome, classic: engine.scoring == .classic) { notes[s] = (note, now) }
     }
 
     // ---- input --------------------------------------------------------------------------------------
-    /// The touch in base view coordinates: the close camera's zoom is undone, as Android transforms the MotionEvent.
+    /// The touch in base view coordinates: the camera is undone, as Android transforms the MotionEvent. One gesture keeps the
+    /// transform of its first touch (`beginGesture`), so a drag keeps its meaning while the picture follows the rally.
     private func viewPoint(_ touch: UITouch) -> CGPoint {
         let p = touch.location(in: self)
-        return courtCamera.base(CGPoint(x: p.x, y: size.height - p.y))
+        return courtCamera.touch(CGPoint(x: p.x, y: size.height - p.y))
     }
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard acceptsInput, activeTouch == nil, let touch = touches.first else { return }
         activeTouch = touch
+        courtCamera.beginGesture()
         let p = viewPoint(touch)
         downPoint = p
         samples = [(touch.timestamp, p)]
@@ -1346,10 +2261,17 @@ final class CrossScene: SKScene {
         // area; on a raised ball it is the smash.
         let visibleBall = renderedBallPoint()
         let startsOnBall = hypot(Double(p.x - visibleBall.x), Double(p.y - visibleBall.y)) < max(44, scale * 0.16)
-        practiceDrag = engine.tapTargets && !(engine.receivingSet && startsOnBall) && !serving && bodyBounds[viewSeat]?.contains(p) == true
+        // Android 0b03418 (v36 report item 10): the daily challenge at Starter and Standard drags the player from anywhere on
+        // their own side (a tap there returns, never moving the player to the tapped point); Beginner in every game: a drag that
+        // starts on the drawn player (below the table) moves the player too. Pro swipes its paddle through the ball as in a match.
+        let ownSide = engine.localSeat.map { seat in g.owner(world(Double(p.x), Double(p.y))).map { $0 == seat } ?? true } ?? false
+        let starterOrStandard = engine.control == .starter || engine.control == .standard
+        practiceDrag = (engine.tapTargets || engine.control == .beginner) && engine.control != .pro && !(engine.receivingSet && startsOnBall) && !serving
+            && (bodyBounds[viewSeat]?.contains(p) == true || (starterOrStandard && ownSide))
         standardAnchor = engine.restingPaddle; aimStartX = Double(p.x)
         let anchor = g.toView(viewSeat, standardAnchor)
         standardWidth = max(1, abs(Double(screen(g.fromView(viewSeat, MPPoint(anchor.x + 1, anchor.y))).x - screen(standardAnchor).x)))
+        startDrag(Double(p.x))
         // Team play: a second quick tap near the first arms one raised pass to the teammate.
         raisedTap = false
         if engine.teams != nil {
@@ -1377,11 +2299,13 @@ final class CrossScene: SKScene {
             engine.endTouch(cancelled: false)
         }
         activeTouch = nil; samples = []
+        courtCamera.endGesture()
     }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { cancelTouch() }
     func cancelTouch() {
         if activeTouch != nil { engine.release() }
         activeTouch = nil; samples = []; practiceDrag = false
+        courtCamera.endGesture()
     }
     /// Android VelocityTracker: the finger's speed over the last few samples, in points per second.
     private func fingerVelocity() -> CGVector {
@@ -1411,8 +2335,7 @@ final class CrossScene: SKScene {
         let serving = engine.localSeat.map { engine.referee.mayServe($0) } ?? true
         let point: MPPoint
         if practiceDrag {
-            let at = g.toLocal(viewSeat, standardAnchor)
-            point = g.fromLocal(viewSeat, (at.u + Double(p.x - downPoint.x) / standardWidth).mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight), at.v)
+            point = g.fromLocal(viewSeat, footwork.at(Double(p.x)), g.toLocal(viewSeat, standardAnchor).v)
         } else if engine.tapTargets && !serving {
             let at = g.toLocal(viewSeat, projected)
             point = at.v >= CrossGeometry.strikeNear ? g.fromLocal(viewSeat, at.u.mpClamp(-CrossGeometry.strikeHalf, engine.localFootworkRight),
@@ -1432,6 +2355,12 @@ final class CrossScene: SKScene {
         standardDragged = standardDragged || hypot(p.x - downPoint.x, p.y - downPoint.y) > 12
         let finger = fingerVelocity()
         if standardDragged {
+            // The aim lasts while this ball is the player's to return, through the swing and its follow-through. Once the ball has
+            // gone (returned, missed or the point over), the same drag moves the player again from where the finger is now, so a
+            // finger kept down never leaves the player stuck (Android 2039041, v36 report item 6.1).
+            if standardAiming && engine.aimOver {
+                standardAiming = false; standardStarted = false; downPoint.x = p.x; standardAnchor = engine.restingPaddle; startDrag(Double(p.x))
+            }
             if !standardAiming && engine.canAimReturn() { standardAiming = true; aimStartX = Double(p.x) }
             if standardAiming {
                 let speed = hypot(Double(finger.dx), Double(finger.dy)) / standardWidth
@@ -1440,13 +2369,19 @@ final class CrossScene: SKScene {
                 else { engine.aimReturn(drag: Double(p.x) - aimStartX, speed: speed, start: false) }
             } else {
                 let anchor = g.toView(viewSeat, standardAnchor)
-                let u = (anchor.x + Double(p.x - downPoint.x) / standardWidth).mpClamp(-CrossGeometry.strikeHalf, CrossGeometry.strikeHalf)
-                engine.moveOnly(g.fromView(viewSeat, MPPoint(u, anchor.y.mpClamp(CrossGeometry.strikeNear, CrossGeometry.strikeFar))))
+                engine.moveOnly(g.fromView(viewSeat, MPPoint(footwork.at(Double(p.x)), anchor.y.mpClamp(CrossGeometry.strikeNear, CrossGeometry.strikeFar))))
             }
         } else if up {
             // A single tap returns from the current stance; no teleport to the tapped pixel. The court it lifted on is its target.
             engine.aimReturn(drag: 0, speed: 0, start: true, target: world(Double(p.x), Double(p.y)))
         }
+    }
+    /// Android 0a88c47 `startDrag`: footwork from the finger at `x` (base points), 1:1 with the drawn player while the screen has
+    /// room, so one drag reaches the whole range (MPFootworkDrag); the screen edges are inset `edgeInset` points.
+    private func startDrag(_ x: Double) {
+        let edge = MPFootworkDrag.edgeInset
+        footwork.start(g.toLocal(viewSeat, standardAnchor).u, x, standardWidth, Double(courtCamera.base(CGPoint(x: edge, y: 0)).x),
+                       Double(courtCamera.base(CGPoint(x: width - edge, y: 0)).x), -CrossGeometry.strikeHalf, engine.localFootworkRight)
     }
 }
 
@@ -1458,12 +2393,16 @@ private final class CrossActorNodes {
     let shadowCrop = SKCropNode(), shadowMask = SKShapeNode(), shadow = SKShapeNode()
     let body = SKSpriteNode(), free = SKSpriteNode()
     let upperCrop = SKCropNode(), upperMask = SKShapeNode(), upper = SKSpriteNode()
+    /// Android 7a00c49: the part that crosses the table is drawn through two nested crops: the table (`upperMask`: one table piece
+    /// or the whole table) and the hands or the upper body (`innerMask`).
+    let innerCrop = SKCropNode(), innerMask = SKShapeNode()
     init(parent: SKNode) {
-        for m in [mask, shadowMask, upperMask] { m.fillColor = .white; m.strokeColor = .clear; m.lineWidth = 0 }
+        for m in [mask, shadowMask, upperMask, innerMask] { m.fillColor = .white; m.strokeColor = .clear; m.lineWidth = 0 }
         crop.maskNode = mask; crop.addChild(body)
         shadowCrop.maskNode = shadowMask; shadowCrop.addChild(shadow)
         shadow.fillColor = UIColor(red: 13 / 255, green: 29 / 255, blue: 38 / 255, alpha: 65 / 255); shadow.strokeColor = .clear
-        upperCrop.maskNode = upperMask; upperCrop.addChild(upper)
+        upperCrop.maskNode = upperMask; upperCrop.addChild(innerCrop)
+        innerCrop.maskNode = innerMask; innerCrop.addChild(upper)
         parent.addChild(shadowCrop); parent.addChild(crop); parent.addChild(upperCrop); parent.addChild(free)
     }
     func setMasks(body: CGPath, shadow: CGPath) { mask.path = body; shadowMask.path = shadow }
@@ -1472,7 +2411,13 @@ private final class CrossActorNodes {
     }
     func hideAll() { shadow.isHidden = true; body.isHidden = true; free.isHidden = true; upperCrop.isHidden = true }
     func showShadow(_ path: CGPath) { shadow.isHidden = false; shadow.path = path }
-    func showUpper(_ path: CGPath) { upperCrop.isHidden = false; upperMask.path = path }
+    /// `table`: the table piece (or table) it crosses, the same path object while it stays the same, so it is not built again;
+    /// `part`: the hands or the upper body.
+    func showUpper(_ table: CGPath, _ part: CGPath) {
+        upperCrop.isHidden = false
+        if upperMask.path !== table { upperMask.path = table }
+        innerMask.path = part
+    }
     func remove() { [shadowCrop, crop, upperCrop, free].forEach { $0.removeFromParent() } }
 }
 
@@ -1491,14 +2436,24 @@ private final class CrossTagNodes {
         for node in [label, aim, note] { parent.addChild(node) }
     }
     func remove() { [box, outline].forEach { $0.removeFromParent() }; [label, aim, note].forEach { $0.removeFromParent() } }
+    /// Android `continue` in drawTags: the whole tag (its box, highlight, name, aim marker and note) is not drawn this frame.
+    func setHidden(_ hidden: Bool) {
+        box.isHidden = hidden; label.isHidden = hidden
+        if hidden { outline.isHidden = true; aim.isHidden = true; note.isHidden = true }
+    }
 }
 
 /// One scoreboard box: background, highlight outline, name and score.
 private final class CrossBoardNodes {
     let box = SKShapeNode(), outline = SKShapeNode()
     let name: SKLabelNode, score: SKLabelNode
+    /// The landscape strip's serve mark beside the score (Android 5d4719b drawDockScores).
+    let serve: SKLabelNode
     init(parent: SKNode, font: String) {
         name = SKLabelNode(fontNamed: font); score = SKLabelNode(fontNamed: font)
+        serve = SKLabelNode(fontNamed: font)
+        serve.horizontalAlignmentMode = .center; serve.verticalAlignmentMode = .center; serve.zPosition = 0.2; serve.isHidden = true
+        parent.addChild(serve)
         box.strokeColor = .clear; box.zPosition = 0
         outline.fillColor = .clear; outline.strokeColor = UIColor(red: 1, green: 221 / 255, blue: 87 / 255, alpha: 1); outline.lineWidth = 2.5; outline.zPosition = 0.1
         for label in [name, score] {
@@ -1508,7 +2463,7 @@ private final class CrossBoardNodes {
         for node in [name, score] { parent.addChild(node) }
     }
     let flash = SKShapeNode()
-    func hide() { box.isHidden = true; outline.isHidden = true; flash.isHidden = true; name.isHidden = true; score.isHidden = true }
+    func hide() { box.isHidden = true; outline.isHidden = true; flash.isHidden = true; name.isHidden = true; score.isHidden = true; serve.isHidden = true }
     /// The timed gain/loss outline over the box (Android CrossScoreFeedback), drawn above the highlight outline.
     func showFlash(_ color: UIColor?) {
         guard let color else { flash.isHidden = true; return }
@@ -1517,5 +2472,5 @@ private final class CrossBoardNodes {
         }
         flash.isHidden = false; flash.strokeColor = color; flash.path = box.path
     }
-    func remove() { [box, outline, flash].forEach { $0.removeFromParent() }; [name, score].forEach { $0.removeFromParent() } }
+    func remove() { [box, outline, flash].forEach { $0.removeFromParent() }; [name, score, serve].forEach { $0.removeFromParent() } }
 }

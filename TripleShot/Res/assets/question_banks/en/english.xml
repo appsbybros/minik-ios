@@ -1,163 +1,1603 @@
 <?xml version='1.0' encoding='utf-8'?>
 <question-bank version="1" mode="ENGLISH" language="en">
-  <question id="english_en_000" level="1">
+  <question id="english_en_001" level="1">
     <prompt lang="en">Which word names a fruit?</prompt>
-    <answer correct="true">Apple</answer>
     <answer correct="false">Chair</answer>
+    <answer correct="true">Apple</answer>
     <answer correct="false">Shoe</answer>
     <answer correct="false">Cloud</answer>
-    <explanation lang="en">The correct answer is: Apple</explanation>
+    <explanation lang="en">An apple is a fruit; a chair, a shoe and a cloud are not things you eat.</explanation>
   </question>
-  <question id="english_en_001" level="1">
+  <question id="english_en_002" level="1">
     <prompt lang="en">Which word means the opposite of hot?</prompt>
     <answer correct="false">Tall</answer>
     <answer correct="false">Happy</answer>
     <answer correct="false">Fast</answer>
     <answer correct="true">Cold</answer>
-    <explanation lang="en">The correct answer is: Cold</explanation>
+    <explanation lang="en">Hot and cold are opposites: cold means having a low temperature.</explanation>
   </question>
-  <question id="english_en_002" level="1">
+  <question id="english_en_003" level="1">
     <prompt lang="en">Which animal says meow?</prompt>
     <answer correct="false">Cow</answer>
     <answer correct="false">Duck</answer>
-    <answer correct="true">Cat</answer>
     <answer correct="false">Dog</answer>
-    <explanation lang="en">The correct answer is: Cat</explanation>
+    <answer correct="true">Cat</answer>
+    <explanation lang="en">"Meow" is the sound a cat makes; a dog barks, a cow moos and a duck quacks.</explanation>
   </question>
-  <question id="english_en_003" level="1">
+  <question id="english_en_004" level="1">
     <prompt lang="en">Which word names a color?</prompt>
-    <answer correct="false">Sleep</answer>
     <answer correct="true">Blue</answer>
+    <answer correct="false">Sleep</answer>
     <answer correct="false">Run</answer>
     <answer correct="false">Book</answer>
-    <explanation lang="en">The correct answer is: Blue</explanation>
+    <explanation lang="en">Blue is a color; "sleep" and "run" are actions, and a book is a thing.</explanation>
   </question>
-  <question id="english_en_004" level="2">
-    <prompt lang="en">Which word means more than one child?</prompt>
-    <answer correct="true">Children</answer>
-    <answer correct="false">Childs</answer>
-    <answer correct="false">Childes</answer>
-    <answer correct="false">Childrens</answer>
-    <explanation lang="en">The correct answer is: Children</explanation>
-  </question>
-  <question id="english_en_005" level="2">
-    <prompt lang="en">Choose the past tense of go.</prompt>
-    <answer correct="false">Goed</answer>
-    <answer correct="false">Going</answer>
-    <answer correct="false">Goes</answer>
-    <answer correct="true">Went</answer>
-    <explanation lang="en">The correct answer is: Went</explanation>
-  </question>
-  <question id="english_en_006" level="2">
-    <prompt lang="en">Choose the word: She ___ happy.</prompt>
-    <answer correct="false">am</answer>
-    <answer correct="false">be</answer>
-    <answer correct="true">is</answer>
-    <answer correct="false">are</answer>
-    <explanation lang="en">The correct answer is: is</explanation>
-  </question>
-  <question id="english_en_007" level="2">
-    <prompt lang="en">Which word means the opposite of empty?</prompt>
-    <answer correct="false">Soft</answer>
-    <answer correct="true">Full</answer>
-    <answer correct="false">Wide</answer>
-    <answer correct="false">Quiet</answer>
-    <explanation lang="en">The correct answer is: Full</explanation>
-  </question>
-  <question id="english_en_008" level="3">
-    <prompt lang="en">Which word means almost the same as quick?</prompt>
-    <answer correct="true">Fast</answer>
-    <answer correct="false">Slow</answer>
-    <answer correct="false">Heavy</answer>
-    <answer correct="false">Late</answer>
-    <explanation lang="en">The correct answer is: Fast</explanation>
-  </question>
-  <question id="english_en_009" level="3">
+  <question id="english_en_005" level="1">
     <prompt lang="en">Choose the word: I have ___ apple.</prompt>
     <answer correct="false">a</answer>
     <answer correct="false">two</answer>
     <answer correct="false">many</answer>
     <answer correct="true">an</answer>
-    <explanation lang="en">The correct answer is: an</explanation>
+    <explanation lang="en">Use "an" before a vowel sound, as in "an apple"; use "a" before a consonant sound.</explanation>
   </question>
-  <question id="english_en_010" level="3">
+  <question id="english_en_006" level="1">
+    <prompt lang="en">Which word means almost the same as quick?</prompt>
+    <answer correct="false">Slow</answer>
+    <answer correct="true">Fast</answer>
+    <answer correct="false">Heavy</answer>
+    <answer correct="false">Late</answer>
+    <explanation lang="en">"Quick" and "fast" both mean moving or happening at high speed.</explanation>
+  </question>
+  <question id="english_en_007" level="1">
     <prompt lang="en">Which word describes something you can hear?</prompt>
+    <answer correct="true">Loud</answer>
     <answer correct="false">Sweet</answer>
     <answer correct="false">Round</answer>
-    <answer correct="true">Loud</answer>
     <answer correct="false">Smooth</answer>
-    <explanation lang="en">The correct answer is: Loud</explanation>
+    <explanation lang="en">You hear sounds, and "loud" describes a strong sound; the others describe taste, shape or touch.</explanation>
   </question>
-  <question id="english_en_011" level="3">
+  <question id="english_en_008" level="1">
+    <prompt lang="en">Choose the word: She ___ happy.</prompt>
+    <answer correct="false">am</answer>
+    <answer correct="false">be</answer>
+    <answer correct="false">are</answer>
+    <answer correct="true">is</answer>
+    <explanation lang="en">With he, she or it, the verb "be" is "is": "She is happy."</explanation>
+  </question>
+  <question id="english_en_009" level="1">
+    <prompt lang="en">Which day comes after Monday?</prompt>
+    <answer correct="false">Sunday</answer>
+    <answer correct="false">Thursday</answer>
+    <answer correct="true">Tuesday</answer>
+    <answer correct="false">Friday</answer>
+    <explanation lang="en">The days go Monday, Tuesday, Wednesday, so Tuesday comes after Monday.</explanation>
+  </question>
+  <question id="english_en_010" level="1">
+    <prompt lang="en">How do you write the number 12 in words?</prompt>
+    <answer correct="false">Twenty</answer>
+    <answer correct="true">Twelve</answer>
+    <answer correct="false">Two</answer>
+    <answer correct="false">Eleven</answer>
+    <explanation lang="en">12 is "twelve"; 2 is "two," 11 is "eleven" and 20 is "twenty."</explanation>
+  </question>
+  <question id="english_en_011" level="1">
+    <prompt lang="en">Which word names a part of the body?</prompt>
+    <answer correct="false">Table</answer>
+    <answer correct="false">River</answer>
+    <answer correct="true">Hand</answer>
+    <answer correct="false">Spoon</answer>
+    <explanation lang="en">A hand is part of your body; a table, a river and a spoon are not.</explanation>
+  </question>
+  <question id="english_en_012" level="1">
+    <prompt lang="en">Your mother's mother is your ___.</prompt>
+    <answer correct="false">Aunt</answer>
+    <answer correct="false">Sister</answer>
+    <answer correct="true">Grandmother</answer>
+    <answer correct="false">Cousin</answer>
+    <explanation lang="en">Your mother's mother (and your father's mother) is your grandmother.</explanation>
+  </question>
+  <question id="english_en_013" level="1">
+    <prompt lang="en">Which word means the opposite of big?</prompt>
+    <answer correct="true">Small</answer>
+    <answer correct="false">Tall</answer>
+    <answer correct="false">Long</answer>
+    <answer correct="false">Heavy</answer>
+    <explanation lang="en">Big and small are opposites: a small thing is not big.</explanation>
+  </question>
+  <question id="english_en_014" level="1">
+    <prompt lang="en">Choose the word: The book is ___ the table.</prompt>
+    <answer correct="true">on</answer>
+    <answer correct="false">of</answer>
+    <answer correct="false">to</answer>
+    <answer correct="false">from</answer>
+    <explanation lang="en">We use "on" for something resting on top of a surface: on the table.</explanation>
+  </question>
+  <question id="english_en_015" level="1">
+    <prompt lang="en">Choose the word: They ___ my friends.</prompt>
+    <answer correct="false">is</answer>
+    <answer correct="false">am</answer>
+    <answer correct="false">be</answer>
+    <answer correct="true">are</answer>
+    <explanation lang="en">With "they," the verb "be" is "are": "They are my friends."</explanation>
+  </question>
+  <question id="english_en_016" level="1">
+    <prompt lang="en">Which is the correct spelling of the word for a person you like and trust?</prompt>
+    <answer correct="false">Freind</answer>
+    <answer correct="false">Frend</answer>
+    <answer correct="true">Friend</answer>
+    <answer correct="false">Frient</answer>
+    <explanation lang="en">The correct spelling is f-r-i-e-n-d: "friend."</explanation>
+  </question>
+  <question id="english_en_017" level="1">
+    <prompt lang="en">What do you say when you meet someone in the morning?</prompt>
+    <answer correct="false">Good night</answer>
+    <answer correct="false">Goodbye</answer>
+    <answer correct="true">Good morning</answer>
+    <answer correct="false">See you</answer>
+    <explanation lang="en">"Good morning" is a morning greeting; "good night" and "goodbye" are said when leaving.</explanation>
+  </question>
+  <question id="english_en_018" level="1">
+    <prompt lang="en">Which word names a drink?</prompt>
+    <answer correct="true">Water</answer>
+    <answer correct="false">Bread</answer>
+    <answer correct="false">Rice</answer>
+    <answer correct="false">Cheese</answer>
+    <explanation lang="en">Water is a drink; bread, rice and cheese are foods.</explanation>
+  </question>
+  <question id="english_en_019" level="1">
+    <prompt lang="en">What is the plural of book?</prompt>
+    <answer correct="false">Bookes</answer>
+    <answer correct="true">Books</answer>
+    <answer correct="false">Booken</answer>
+    <answer correct="false">Book's</answer>
+    <explanation lang="en">Most nouns form the plural by adding -s: one book, two books.</explanation>
+  </question>
+  <question id="english_en_020" level="1">
+    <prompt lang="en">Choose the word: ___ is my brother. His name is Dan.</prompt>
+    <answer correct="false">She</answer>
+    <answer correct="true">He</answer>
+    <answer correct="false">It</answer>
+    <answer correct="false">They</answer>
+    <explanation lang="en">"He" is used for a boy or a man, like a brother.</explanation>
+  </question>
+  <question id="english_en_021" level="1">
+    <prompt lang="en">Which word means the opposite of up?</prompt>
+    <answer correct="false">Out</answer>
+    <answer correct="false">Over</answer>
+    <answer correct="true">Down</answer>
+    <answer correct="false">Near</answer>
+    <explanation lang="en">Up and down are opposites.</explanation>
+  </question>
+  <question id="english_en_022" level="1">
+    <prompt lang="en">Which animal can fly?</prompt>
+    <answer correct="true">Bird</answer>
+    <answer correct="false">Fish</answer>
+    <answer correct="false">Horse</answer>
+    <answer correct="false">Snake</answer>
+    <explanation lang="en">Birds have wings and can fly; fish swim, and horses and snakes move on land.</explanation>
+  </question>
+  <question id="english_en_023" level="1">
+    <prompt lang="en">In which room do people usually sleep?</prompt>
+    <answer correct="true">Bedroom</answer>
+    <answer correct="false">Kitchen</answer>
+    <answer correct="false">Bathroom</answer>
+    <answer correct="false">Garage</answer>
+    <explanation lang="en">A bedroom is the room with a bed, where people sleep.</explanation>
+  </question>
+  <question id="english_en_024" level="1">
+    <prompt lang="en">Which word names a shape?</prompt>
+    <answer correct="false">Cloud</answer>
+    <answer correct="false">Candle</answer>
+    <answer correct="true">Circle</answer>
+    <answer correct="false">Cookie</answer>
+    <explanation lang="en">A circle is a round shape; a cloud, a candle and a cookie are things.</explanation>
+  </question>
+  <question id="english_en_025" level="1">
+    <prompt lang="en">Which word is a number?</prompt>
+    <answer correct="false">Nice</answer>
+    <answer correct="false">Nose</answer>
+    <answer correct="true">Nine</answer>
+    <answer correct="false">Near</answer>
+    <explanation lang="en">"Nine" is the number 9; "nice," "nose" and "near" only look similar.</explanation>
+  </question>
+  <question id="english_en_026" level="1">
+    <prompt lang="en">Choose the word: It is cold outside. Put on your ___.</prompt>
+    <answer correct="false">shorts</answer>
+    <answer correct="true">coat</answer>
+    <answer correct="false">sunglasses</answer>
+    <answer correct="false">sandals</answer>
+    <explanation lang="en">A coat keeps you warm when it is cold; shorts and sandals are for hot weather.</explanation>
+  </question>
+  <question id="english_en_027" level="1">
+    <prompt lang="en">Which month comes after January?</prompt>
+    <answer correct="false">March</answer>
+    <answer correct="false">December</answer>
+    <answer correct="false">June</answer>
+    <answer correct="true">February</answer>
+    <explanation lang="en">The year starts January, February, March, so February comes after January.</explanation>
+  </question>
+  <question id="english_en_028" level="1">
+    <prompt lang="en">What do you call a person who teaches?</prompt>
+    <answer correct="false">Doctor</answer>
+    <answer correct="false">Driver</answer>
+    <answer correct="true">Teacher</answer>
+    <answer correct="false">Farmer</answer>
+    <explanation lang="en">Adding -er to "teach" gives "teacher," a person who teaches.</explanation>
+  </question>
+  <question id="english_en_029" level="1">
+    <prompt lang="en">Choose the question word: ___ old are you?</prompt>
+    <answer correct="false">What</answer>
+    <answer correct="false">Who</answer>
+    <answer correct="false">Where</answer>
+    <answer correct="true">How</answer>
+    <explanation lang="en">"How old are you?" is the way to ask about someone's age.</explanation>
+  </question>
+  <question id="english_en_030" level="1">
+    <prompt lang="en">Which word means the opposite of happy?</prompt>
+    <answer correct="true">Sad</answer>
+    <answer correct="false">Glad</answer>
+    <answer correct="false">Kind</answer>
+    <answer correct="false">Funny</answer>
+    <explanation lang="en">Happy and sad are opposites; "glad" means almost the same as happy.</explanation>
+  </question>
+  <question id="english_en_031" level="1">
+    <prompt lang="en">What do you wear on your feet?</prompt>
+    <answer correct="false">Gloves</answer>
+    <answer correct="true">Shoes</answer>
+    <answer correct="false">A hat</answer>
+    <answer correct="false">A scarf</answer>
+    <explanation lang="en">Shoes go on your feet; gloves go on your hands and a hat goes on your head.</explanation>
+  </question>
+  <question id="english_en_032" level="1">
+    <prompt lang="en">Choose the word: There are three ___ in the garden.</prompt>
+    <answer correct="false">tree</answer>
+    <answer correct="false">treees</answer>
+    <answer correct="true">trees</answer>
+    <answer correct="false">a tree</answer>
+    <explanation lang="en">After "three," the noun is plural: "three trees."</explanation>
+  </question>
+  <question id="english_en_033" level="1">
+    <prompt lang="en">Which word means the opposite of open?</prompt>
+    <answer correct="false">Empty</answer>
+    <answer correct="false">Late</answer>
+    <answer correct="false">Soft</answer>
+    <answer correct="true">Closed</answer>
+    <explanation lang="en">Open and closed are opposites: a closed door is not open.</explanation>
+  </question>
+  <question id="english_en_034" level="1">
+    <prompt lang="en">Which word names a vegetable?</prompt>
+    <answer correct="true">Carrot</answer>
+    <answer correct="false">Banana</answer>
+    <answer correct="false">Cake</answer>
+    <answer correct="false">Milk</answer>
+    <explanation lang="en">A carrot is a vegetable; a banana is a fruit, and cake and milk are not vegetables.</explanation>
+  </question>
+  <question id="english_en_035" level="1">
+    <prompt lang="en">Choose the word: My sister ___ two cats.</prompt>
+    <answer correct="false">have</answer>
+    <answer correct="false">is</answer>
+    <answer correct="false">are</answer>
+    <answer correct="true">has</answer>
+    <explanation lang="en">With he, she or it (my sister), "have" becomes "has."</explanation>
+  </question>
+  <question id="english_en_036" level="1">
+    <prompt lang="en">Which word names a young dog?</prompt>
+    <answer correct="false">Kitten</answer>
+    <answer correct="false">Calf</answer>
+    <answer correct="false">Chick</answer>
+    <answer correct="true">Puppy</answer>
+    <explanation lang="en">A young dog is a puppy; a kitten is a young cat, a calf a young cow and a chick a young bird.</explanation>
+  </question>
+  <question id="english_en_037" level="1">
+    <prompt lang="en">What do you say when someone gives you a gift?</prompt>
+    <answer correct="false">Excuse me</answer>
+    <answer correct="true">Thank you</answer>
+    <answer correct="false">Sorry</answer>
+    <answer correct="false">Hello</answer>
+    <explanation lang="en">We say "Thank you" to show we are grateful for a gift.</explanation>
+  </question>
+  <question id="english_en_038" level="1">
+    <prompt lang="en">Choose the word: We usually eat soup with a ___.</prompt>
+    <answer correct="false">fork</answer>
+    <answer correct="true">spoon</answer>
+    <answer correct="false">knife</answer>
+    <answer correct="false">plate</answer>
+    <explanation lang="en">Soup is a liquid, so we eat it with a spoon.</explanation>
+  </question>
+  <question id="english_en_039" level="1">
+    <prompt lang="en">Choose the word: Please ___ the door; it is cold.</prompt>
+    <answer correct="false">closes</answer>
+    <answer correct="true">close</answer>
+    <answer correct="false">closing</answer>
+    <answer correct="false">closed</answer>
+    <explanation lang="en">After "Please," we use the base form of the verb: "Please close the door."</explanation>
+  </question>
+  <question id="english_en_040" level="1">
+    <prompt lang="en">Which is the correct spelling of the place where children learn?</prompt>
+    <answer correct="true">School</answer>
+    <answer correct="false">Skool</answer>
+    <answer correct="false">Scool</answer>
+    <answer correct="false">Shcool</answer>
+    <explanation lang="en">The correct spelling is s-c-h-o-o-l: "school."</explanation>
+  </question>
+  <question id="english_en_041" level="2">
+    <prompt lang="en">Which word means more than one child?</prompt>
+    <answer correct="true">Children</answer>
+    <answer correct="false">Childs</answer>
+    <answer correct="false">Childes</answer>
+    <answer correct="false">Childrens</answer>
+    <explanation lang="en">"Child" has an irregular plural: one child, two children.</explanation>
+  </question>
+  <question id="english_en_042" level="2">
+    <prompt lang="en">Choose the past tense of go.</prompt>
+    <answer correct="false">Goed</answer>
+    <answer correct="false">Going</answer>
+    <answer correct="false">Goes</answer>
+    <answer correct="true">Went</answer>
+    <explanation lang="en">"Go" is irregular: its past tense is "went."</explanation>
+  </question>
+  <question id="english_en_043" level="2">
+    <prompt lang="en">Which word means the opposite of empty?</prompt>
+    <answer correct="false">Soft</answer>
+    <answer correct="true">Full</answer>
+    <answer correct="false">Wide</answer>
+    <answer correct="false">Quiet</answer>
+    <explanation lang="en">Empty and full are opposites: a full glass has no room left.</explanation>
+  </question>
+  <question id="english_en_044" level="2">
     <prompt lang="en">Choose the word: Yesterday, we ___ football.</prompt>
     <answer correct="false">plays</answer>
-    <answer correct="true">played</answer>
     <answer correct="false">play</answer>
     <answer correct="false">playing</answer>
-    <explanation lang="en">The correct answer is: played</explanation>
+    <answer correct="true">played</answer>
+    <explanation lang="en">"Yesterday" puts the action in the past, so we use "played."</explanation>
   </question>
-  <question id="english_en_012" level="4">
+  <question id="english_en_045" level="2">
+    <prompt lang="en">Which sentence uses their correctly?</prompt>
+    <answer correct="false">Their is a cat.</answer>
+    <answer correct="false">Their going home.</answer>
+    <answer correct="true">Their dog is asleep.</answer>
+    <answer correct="false">Look over their.</answer>
+    <explanation lang="en">"Their" means belonging to them; "there" is a place and "they're" means "they are."</explanation>
+  </question>
+  <question id="english_en_046" level="2">
+    <prompt lang="en">What is the plural of mouse (the animal)?</prompt>
+    <answer correct="false">Mouses</answer>
+    <answer correct="true">Mice</answer>
+    <answer correct="false">Mices</answer>
+    <answer correct="false">Meese</answer>
+    <explanation lang="en">"Mouse" has an irregular plural: one mouse, two mice.</explanation>
+  </question>
+  <question id="english_en_047" level="2">
+    <prompt lang="en">Choose the word: She is ___ than her brother.</prompt>
+    <answer correct="false">tallest</answer>
+    <answer correct="false">more tall</answer>
+    <answer correct="true">taller</answer>
+    <answer correct="false">tall</answer>
+    <explanation lang="en">To compare two people, add -er to a short adjective: "taller than."</explanation>
+  </question>
+  <question id="english_en_048" level="2">
+    <prompt lang="en">Choose the word: How ___ water do you drink each day?</prompt>
+    <answer correct="false">many</answer>
+    <answer correct="false">lot</answer>
+    <answer correct="false">few</answer>
+    <answer correct="true">much</answer>
+    <explanation lang="en">Water cannot be counted, so we ask "how much"; "how many" is for things we count.</explanation>
+  </question>
+  <question id="english_en_049" level="2">
+    <prompt lang="en">Choose the word: There ___ some apples on the table.</prompt>
+    <answer correct="false">is</answer>
+    <answer correct="false">be</answer>
+    <answer correct="false">am</answer>
+    <answer correct="true">are</answer>
+    <explanation lang="en">"Apples" is plural, so we say "there are."</explanation>
+  </question>
+  <question id="english_en_050" level="2">
+    <prompt lang="en">Choose the word: I usually wake ___ at seven o'clock.</prompt>
+    <answer correct="false">on</answer>
+    <answer correct="false">off</answer>
+    <answer correct="false">in</answer>
+    <answer correct="true">up</answer>
+    <explanation lang="en">"Wake up" means to stop sleeping.</explanation>
+  </question>
+  <question id="english_en_051" level="2">
+    <prompt lang="en">Choose the word: Please turn ___ the light; I want to sleep.</prompt>
+    <answer correct="false">up</answer>
+    <answer correct="true">off</answer>
+    <answer correct="false">in</answer>
+    <answer correct="false">over</answer>
+    <explanation lang="en">"Turn off" means to stop a light or a machine from working.</explanation>
+  </question>
+  <question id="english_en_052" level="2">
+    <prompt lang="en">Which is the correct spelling of the word that gives a reason?</prompt>
+    <answer correct="false">Becuase</answer>
+    <answer correct="true">Because</answer>
+    <answer correct="false">Becaus</answer>
+    <answer correct="false">Beacause</answer>
+    <explanation lang="en">The correct spelling is b-e-c-a-u-s-e: "because."</explanation>
+  </question>
+  <question id="english_en_053" level="2">
+    <prompt lang="en">Which day comes between Tuesday and Thursday?</prompt>
+    <answer correct="false">Monday</answer>
+    <answer correct="false">Friday</answer>
+    <answer correct="false">Saturday</answer>
+    <answer correct="true">Wednesday</answer>
+    <explanation lang="en">The order is Tuesday, Wednesday, Thursday. Note the silent d in "Wednesday."</explanation>
+  </question>
+  <question id="english_en_054" level="2">
+    <prompt lang="en">Choose the word: My birthday is ___ May.</prompt>
+    <answer correct="false">on</answer>
+    <answer correct="false">at</answer>
+    <answer correct="false">to</answer>
+    <answer correct="true">in</answer>
+    <explanation lang="en">Use "in" with months and years: "in May," "in 2030."</explanation>
+  </question>
+  <question id="english_en_055" level="2">
+    <prompt lang="en">Choose the word: The party is ___ Friday.</prompt>
+    <answer correct="true">on</answer>
+    <answer correct="false">in</answer>
+    <answer correct="false">at</answer>
+    <answer correct="false">by</answer>
+    <explanation lang="en">Use "on" with days and dates: "on Friday."</explanation>
+  </question>
+  <question id="english_en_056" level="2">
+    <prompt lang="en">Choose the word: The movie starts ___ eight o'clock.</prompt>
+    <answer correct="false">on</answer>
+    <answer correct="true">at</answer>
+    <answer correct="false">in</answer>
+    <answer correct="false">to</answer>
+    <explanation lang="en">Use "at" with clock times: "at eight o'clock."</explanation>
+  </question>
+  <question id="english_en_057" level="2">
+    <prompt lang="en">What is the past tense of buy?</prompt>
+    <answer correct="false">buyed</answer>
+    <answer correct="true">bought</answer>
+    <answer correct="false">brought</answer>
+    <answer correct="false">buys</answer>
+    <explanation lang="en">"Buy" is irregular: buy, bought. "Brought" is the past of "bring."</explanation>
+  </question>
+  <question id="english_en_058" level="2">
+    <prompt lang="en">Choose the word: ___ you like pizza?</prompt>
+    <answer correct="false">Does</answer>
+    <answer correct="false">Are</answer>
+    <answer correct="true">Do</answer>
+    <answer correct="false">Is</answer>
+    <explanation lang="en">Simple present questions with "you" start with "Do": "Do you like pizza?"</explanation>
+  </question>
+  <question id="english_en_059" level="2">
+    <prompt lang="en">Choose the word: This is ___ bag. It belongs to me.</prompt>
+    <answer correct="false">me</answer>
+    <answer correct="false">mine</answer>
+    <answer correct="true">my</answer>
+    <answer correct="false">I</answer>
+    <explanation lang="en">"My" goes before a noun to show it is yours; "mine" stands alone: "It is mine."</explanation>
+  </question>
+  <question id="english_en_060" level="2">
+    <prompt lang="en">Where do you usually buy medicine?</prompt>
+    <answer correct="false">At a bakery</answer>
+    <answer correct="false">At a library</answer>
+    <answer correct="false">At a garage</answer>
+    <answer correct="true">At a pharmacy</answer>
+    <explanation lang="en">A pharmacy sells medicine; a bakery sells bread, and a library lends books.</explanation>
+  </question>
+  <question id="english_en_061" level="2">
+    <prompt lang="en">What does hungry mean?</prompt>
+    <answer correct="false">Wanting to sleep</answer>
+    <answer correct="true">Wanting to eat</answer>
+    <answer correct="false">Feeling cold</answer>
+    <answer correct="false">Feeling bored</answer>
+    <explanation lang="en">When you are hungry, you want to eat.</explanation>
+  </question>
+  <question id="english_en_062" level="2">
+    <prompt lang="en">Choose the word: Can you ___ me the salt, please?</prompt>
+    <answer correct="false">pick</answer>
+    <answer correct="false">push</answer>
+    <answer correct="true">pass</answer>
+    <answer correct="false">put</answer>
+    <explanation lang="en">"Pass" means to hand something to someone, often at the table.</explanation>
+  </question>
+  <question id="english_en_063" level="2">
+    <prompt lang="en">Which word means the opposite of early?</prompt>
+    <answer correct="true">Late</answer>
+    <answer correct="false">Fast</answer>
+    <answer correct="false">Soon</answer>
+    <answer correct="false">Slow</answer>
+    <explanation lang="en">Early and late are opposites: late means after the expected time.</explanation>
+  </question>
+  <question id="english_en_064" level="2">
+    <prompt lang="en">Which word means the opposite of buy?</prompt>
+    <answer correct="false">Pay</answer>
+    <answer correct="false">Spend</answer>
+    <answer correct="true">Sell</answer>
+    <answer correct="false">Shop</answer>
+    <explanation lang="en">To buy is to get something for money; to sell is to give it to someone for money.</explanation>
+  </question>
+  <question id="english_en_065" level="2">
+    <prompt lang="en">Choose the words: Listen! Someone ___ at the door.</prompt>
+    <answer correct="true">is knocking</answer>
+    <answer correct="false">knock</answer>
+    <answer correct="false">are knocking</answer>
+    <answer correct="false">knocked</answer>
+    <explanation lang="en">"Listen!" shows it is happening now, so we use the present continuous: "is knocking."</explanation>
+  </question>
+  <question id="english_en_066" level="2">
+    <prompt lang="en">What is the plural of tooth?</prompt>
+    <answer correct="false">tooths</answer>
+    <answer correct="true">teeth</answer>
+    <answer correct="false">teeths</answer>
+    <answer correct="false">toothes</answer>
+    <explanation lang="en">"Tooth" has an irregular plural: one tooth, two teeth.</explanation>
+  </question>
+  <question id="english_en_067" level="2">
+    <prompt lang="en">Choose the word: I don't have ___ money with me.</prompt>
+    <answer correct="true">any</answer>
+    <answer correct="false">some</answer>
+    <answer correct="false">no</answer>
+    <answer correct="false">many</answer>
+    <explanation lang="en">In negative sentences we usually use "any": "I don't have any money."</explanation>
+  </question>
+  <question id="english_en_068" level="2">
+    <prompt lang="en">Which word names a place where planes take off and land?</prompt>
+    <answer correct="true">Airport</answer>
+    <answer correct="false">Harbor</answer>
+    <answer correct="false">Station</answer>
+    <answer correct="false">Garage</answer>
+    <explanation lang="en">Planes use an airport; ships use a harbor, and trains stop at a station.</explanation>
+  </question>
+  <question id="english_en_069" level="2">
+    <prompt lang="en">Choose the word: She speaks English very ___.</prompt>
+    <answer correct="false">good</answer>
+    <answer correct="false">nice</answer>
+    <answer correct="true">well</answer>
+    <answer correct="false">better</answer>
+    <explanation lang="en">"Well" is the adverb that says how she speaks; "good" is an adjective.</explanation>
+  </question>
+  <question id="english_en_070" level="2">
+    <prompt lang="en">Which question asks about a place?</prompt>
+    <answer correct="true">Where is the bank?</answer>
+    <answer correct="false">When does the bank open?</answer>
+    <answer correct="false">Who works at the bank?</answer>
+    <answer correct="false">Why is the bank closed?</answer>
+    <explanation lang="en">"Where" asks about a place; "when" asks about time, "who" about a person and "why" about a reason.</explanation>
+  </question>
+  <question id="english_en_071" level="2">
+    <prompt lang="en">Choose the word: My father ___ coffee every morning.</prompt>
+    <answer correct="false">drink</answer>
+    <answer correct="true">drinks</answer>
+    <answer correct="false">drinking</answer>
+    <answer correct="false">is drink</answer>
+    <explanation lang="en">With he, she or it in the simple present, add -s: "My father drinks."</explanation>
+  </question>
+  <question id="english_en_072" level="2">
+    <prompt lang="en">What do we call the main meal we eat in the evening?</prompt>
+    <answer correct="false">Breakfast</answer>
+    <answer correct="false">Lunch</answer>
+    <answer correct="true">Dinner</answer>
+    <answer correct="false">Brunch</answer>
+    <explanation lang="en">Dinner is the evening meal; breakfast is in the morning and lunch is at midday.</explanation>
+  </question>
+  <question id="english_en_073" level="2">
+    <prompt lang="en">Choose the word: It's raining. Take an ___ with you.</prompt>
+    <answer correct="false">ice cream</answer>
+    <answer correct="false">orange</answer>
+    <answer correct="true">umbrella</answer>
+    <answer correct="false">apple</answer>
+    <explanation lang="en">An umbrella keeps you dry in the rain.</explanation>
+  </question>
+  <question id="english_en_074" level="2">
+    <prompt lang="en">What does tired mean?</prompt>
+    <answer correct="false">Very angry</answer>
+    <answer correct="false">Very cold</answer>
+    <answer correct="false">Full of food</answer>
+    <answer correct="true">Needing rest</answer>
+    <explanation lang="en">When you are tired, you need rest or sleep.</explanation>
+  </question>
+  <question id="english_en_075" level="2">
+    <prompt lang="en">Choose the correct question.</prompt>
+    <answer correct="true">Where do you live?</answer>
+    <answer correct="false">Where you live?</answer>
+    <answer correct="false">Where does you live?</answer>
+    <answer correct="false">Where are you live?</answer>
+    <explanation lang="en">Simple present questions use "do" with "you": "Where do you live?"</explanation>
+  </question>
+  <question id="english_en_076" level="2">
+    <prompt lang="en">Choose the word: Tom is very good ___ math.</prompt>
+    <answer correct="true">at</answer>
+    <answer correct="false">in</answer>
+    <answer correct="false">on</answer>
+    <answer correct="false">for</answer>
+    <explanation lang="en">We say "good at" a skill or a subject: "good at math."</explanation>
+  </question>
+  <question id="english_en_077" level="2">
+    <prompt lang="en">Which word names a person who fixes cars?</prompt>
+    <answer correct="false">Plumber</answer>
+    <answer correct="true">Mechanic</answer>
+    <answer correct="false">Pilot</answer>
+    <answer correct="false">Baker</answer>
+    <explanation lang="en">A mechanic repairs cars; a plumber fixes pipes, and a pilot flies planes.</explanation>
+  </question>
+  <question id="english_en_078" level="2">
+    <prompt lang="en">Which word means the opposite of cheap?</prompt>
+    <answer correct="false">Poor</answer>
+    <answer correct="false">Free</answer>
+    <answer correct="false">Rich</answer>
+    <answer correct="true">Expensive</answer>
+    <explanation lang="en">Cheap means low in price; expensive means high in price.</explanation>
+  </question>
+  <question id="english_en_079" level="2">
+    <prompt lang="en">Choose the word: I have two ___: a brother and a sister.</prompt>
+    <answer correct="true">siblings</answer>
+    <answer correct="false">cousins</answer>
+    <answer correct="false">parents</answer>
+    <answer correct="false">uncles</answer>
+    <explanation lang="en">Your brothers and sisters are your siblings.</explanation>
+  </question>
+  <question id="english_en_080" level="2">
+    <prompt lang="en">Choose the word: I'm hungry. Let's ___ lunch.</prompt>
+    <answer correct="false">do</answer>
+    <answer correct="false">play</answer>
+    <answer correct="true">have</answer>
+    <answer correct="false">sleep</answer>
+    <explanation lang="en">In English we "have" a meal: have breakfast, have lunch, have dinner.</explanation>
+  </question>
+  <question id="english_en_081" level="3">
     <prompt lang="en">Which word means to look at something carefully?</prompt>
-    <answer correct="true">Examine</answer>
     <answer correct="false">Forget</answer>
     <answer correct="false">Hide</answer>
     <answer correct="false">Drop</answer>
-    <explanation lang="en">The correct answer is: Examine</explanation>
+    <answer correct="true">Examine</answer>
+    <explanation lang="en">To examine something is to look at it closely and carefully.</explanation>
   </question>
-  <question id="english_en_013" level="4">
+  <question id="english_en_082" level="3">
     <prompt lang="en">Which word means the opposite of generous?</prompt>
     <answer correct="false">Helpful</answer>
     <answer correct="false">Patient</answer>
     <answer correct="false">Honest</answer>
     <answer correct="true">Selfish</answer>
-    <explanation lang="en">The correct answer is: Selfish</explanation>
+    <explanation lang="en">A generous person shares freely; a selfish person thinks only of themselves.</explanation>
   </question>
-  <question id="english_en_014" level="4">
+  <question id="english_en_083" level="3">
     <prompt lang="en">Choose the word: If it rains, we ___ stay inside.</prompt>
     <answer correct="false">has</answer>
     <answer correct="false">did</answer>
     <answer correct="true">will</answer>
     <answer correct="false">was</answer>
-    <explanation lang="en">The correct answer is: will</explanation>
+    <explanation lang="en">In the first conditional, "if" + present is followed by "will": "If it rains, we will stay."</explanation>
   </question>
-  <question id="english_en_015" level="4">
-    <prompt lang="en">Which sentence uses their correctly?</prompt>
-    <answer correct="false">Their is a cat.</answer>
-    <answer correct="true">Their dog is asleep.</answer>
-    <answer correct="false">Their going home.</answer>
-    <answer correct="false">Look over their.</answer>
-    <explanation lang="en">The correct answer is: Their dog is asleep.</explanation>
+  <question id="english_en_084" level="3">
+    <prompt lang="en">Choose the words: I ___ TV when you called.</prompt>
+    <answer correct="true">was watching</answer>
+    <answer correct="false">am watching</answer>
+    <answer correct="false">watch</answer>
+    <answer correct="false">have watched</answer>
+    <explanation lang="en">The past continuous ("was watching") shows an action in progress when another past action happened.</explanation>
   </question>
-  <question id="english_en_016" level="5">
-    <prompt lang="en">Which word means able to recover after difficulty?</prompt>
+  <question id="english_en_085" level="3">
+    <prompt lang="en">Choose the word: I have ___ this movie twice.</prompt>
+    <answer correct="false">saw</answer>
+    <answer correct="true">seen</answer>
+    <answer correct="false">see</answer>
+    <answer correct="false">seeing</answer>
+    <explanation lang="en">After "have," use the past participle: see, saw, seen.</explanation>
+  </question>
+  <question id="english_en_086" level="3">
+    <prompt lang="en">Choose the word: She has lived here ___ 2019.</prompt>
+    <answer correct="true">since</answer>
+    <answer correct="false">for</answer>
+    <answer correct="false">from</answer>
+    <answer correct="false">ago</answer>
+    <explanation lang="en">Use "since" with a starting point in time; use "for" with a length of time.</explanation>
+  </question>
+  <question id="english_en_087" level="3">
+    <prompt lang="en">Choose the word: I met him three years ___.</prompt>
+    <answer correct="false">since</answer>
+    <answer correct="true">ago</answer>
+    <answer correct="false">for</answer>
+    <answer correct="false">during</answer>
+    <explanation lang="en">"Ago" comes after a length of time to point back from now: "three years ago."</explanation>
+  </question>
+  <question id="english_en_088" level="3">
+    <prompt lang="en">Choose the word: I really enjoy ___ in the sea.</prompt>
+    <answer correct="false">to swim</answer>
+    <answer correct="false">swim</answer>
+    <answer correct="false">swam</answer>
+    <answer correct="true">swimming</answer>
+    <explanation lang="en">"Enjoy" is followed by the -ing form: "enjoy swimming."</explanation>
+  </question>
+  <question id="english_en_089" level="3">
+    <prompt lang="en">Choose the words: She decided ___ a new job.</prompt>
+    <answer correct="true">to find</answer>
+    <answer correct="false">finding</answer>
+    <answer correct="false">find</answer>
+    <answer correct="false">found</answer>
+    <explanation lang="en">"Decide" is followed by "to" + verb: "decided to find."</explanation>
+  </question>
+  <question id="english_en_090" level="3">
+    <prompt lang="en">Choose the words: This bridge ___ in 1990.</prompt>
+    <answer correct="false">built</answer>
+    <answer correct="false">was build</answer>
+    <answer correct="true">was built</answer>
+    <answer correct="false">is building</answer>
+    <explanation lang="en">A bridge does not build itself, so use the passive: "was built" (was + past participle).</explanation>
+  </question>
+  <question id="english_en_091" level="3">
+    <prompt lang="en">Choose the words: I ___ play the piano, but I stopped years ago.</prompt>
+    <answer correct="false">use to</answer>
+    <answer correct="true">used to</answer>
+    <answer correct="false">am used to</answer>
+    <answer correct="false">using to</answer>
+    <explanation lang="en">"Used to" + verb describes a past habit that is no longer true.</explanation>
+  </question>
+  <question id="english_en_092" level="3">
+    <prompt lang="en">Choose the word: If I ___ rich, I would travel the world.</prompt>
+    <answer correct="false">am</answer>
+    <answer correct="true">were</answer>
+    <answer correct="false">will be</answer>
+    <answer correct="false">be</answer>
+    <explanation lang="en">An unreal present condition uses the past form: "If I were rich, I would travel."</explanation>
+  </question>
+  <question id="english_en_093" level="3">
+    <prompt lang="en">What does give up mean in "Don't give up!"?</prompt>
+    <answer correct="false">Give a present</answer>
+    <answer correct="false">Stand up</answer>
+    <answer correct="true">Stop trying</answer>
+    <answer correct="false">Go upstairs</answer>
+    <explanation lang="en">To give up is to stop trying, or to quit.</explanation>
+  </question>
+  <question id="english_en_094" level="3">
+    <prompt lang="en">What does look after mean?</prompt>
+    <answer correct="false">Search for</answer>
+    <answer correct="true">Take care of</answer>
+    <answer correct="false">Look behind you</answer>
+    <answer correct="false">Follow someone</answer>
+    <explanation lang="en">To look after someone or something is to take care of them.</explanation>
+  </question>
+  <question id="english_en_095" level="3">
+    <prompt lang="en">What does find out mean?</prompt>
+    <answer correct="false">Lose</answer>
+    <answer correct="false">Go outside</answer>
+    <answer correct="false">Hide</answer>
+    <answer correct="true">Discover</answer>
+    <explanation lang="en">To find out is to discover or learn a fact.</explanation>
+  </question>
+  <question id="english_en_096" level="3">
+    <prompt lang="en">What does the idiom "a piece of cake" mean?</prompt>
+    <answer correct="true">Very easy</answer>
+    <answer correct="false">Very tasty</answer>
+    <answer correct="false">A small gift</answer>
+    <answer correct="false">A short break</answer>
+    <explanation lang="en">"A piece of cake" means something very easy to do.</explanation>
+  </question>
+  <question id="english_en_097" level="3">
+    <prompt lang="en">What does the idiom "break the ice" mean?</prompt>
+    <answer correct="false">Ruin a party</answer>
+    <answer correct="false">Cool a drink</answer>
+    <answer correct="true">Start a friendly talk</answer>
+    <answer correct="false">End a friendship</answer>
+    <explanation lang="en">To break the ice is to help people relax, often by starting a conversation.</explanation>
+  </question>
+  <question id="english_en_098" level="3">
+    <prompt lang="en">Choose the word: Did you ___ your homework?</prompt>
+    <answer correct="false">make</answer>
+    <answer correct="false">take</answer>
+    <answer correct="false">have</answer>
+    <answer correct="true">do</answer>
+    <explanation lang="en">We "do" homework, tasks and jobs; we "make" things like cakes and plans.</explanation>
+  </question>
+  <question id="english_en_099" level="3">
+    <prompt lang="en">Choose the word: Can you ___ me some money until Friday?</prompt>
+    <answer correct="true">lend</answer>
+    <answer correct="false">borrow</answer>
+    <answer correct="false">owe</answer>
+    <answer correct="false">earn</answer>
+    <explanation lang="en">To lend is to give something for a while; to borrow is to take it. So: "lend me."</explanation>
+  </question>
+  <question id="english_en_100" level="3">
+    <prompt lang="en">Which is the correct spelling of the word meaning needed?</prompt>
+    <answer correct="false">Neccessary</answer>
+    <answer correct="false">Necesary</answer>
+    <answer correct="true">Necessary</answer>
+    <answer correct="false">Neccesary</answer>
+    <explanation lang="en">"Necessary" has one c and a double s.</explanation>
+  </question>
+  <question id="english_en_101" level="3">
+    <prompt lang="en">Which is the correct spelling of the word meaning to get?</prompt>
+    <answer correct="false">Recieve</answer>
+    <answer correct="false">Receeve</answer>
+    <answer correct="false">Riceive</answer>
+    <answer correct="true">Receive</answer>
+    <explanation lang="en">Remember "i before e, except after c": receive.</explanation>
+  </question>
+  <question id="english_en_102" level="3">
+    <prompt lang="en">Choose the word: The book ___ I bought yesterday is great.</prompt>
+    <answer correct="true">that</answer>
+    <answer correct="false">who</answer>
+    <answer correct="false">whose</answer>
+    <answer correct="false">what</answer>
+    <explanation lang="en">Use "that" (or "which") for things; "who" is for people.</explanation>
+  </question>
+  <question id="english_en_103" level="3">
+    <prompt lang="en">Choose the word: This is the ___ day of my life!</prompt>
+    <answer correct="false">goodest</answer>
+    <answer correct="false">most good</answer>
+    <answer correct="false">better</answer>
+    <answer correct="true">best</answer>
+    <explanation lang="en">"Good" is irregular: good, better, best. "The best" is the superlative.</explanation>
+  </question>
+  <question id="english_en_104" level="3">
+    <prompt lang="en">Choose the word: She is very interested ___ history.</prompt>
+    <answer correct="false">on</answer>
+    <answer correct="false">at</answer>
+    <answer correct="false">about</answer>
+    <answer correct="true">in</answer>
+    <explanation lang="en">We say "interested in" something.</explanation>
+  </question>
+  <question id="english_en_105" level="3">
+    <prompt lang="en">Choose the word: Our plan depends ___ the weather.</prompt>
+    <answer correct="false">of</answer>
+    <answer correct="false">from</answer>
+    <answer correct="true">on</answer>
+    <answer correct="false">at</answer>
+    <explanation lang="en">The verb "depend" is followed by "on": "It depends on the weather."</explanation>
+  </question>
+  <question id="english_en_106" level="3">
+    <prompt lang="en">Which word means very big?</prompt>
+    <answer correct="false">Tiny</answer>
+    <answer correct="true">Enormous</answer>
+    <answer correct="false">Narrow</answer>
+    <answer correct="false">Shallow</answer>
+    <explanation lang="en">"Enormous" means extremely large; "tiny" is its opposite.</explanation>
+  </question>
+  <question id="english_en_107" level="3">
+    <prompt lang="en">Which word means to say you are sorry?</prompt>
+    <answer correct="false">Complain</answer>
+    <answer correct="true">Apologize</answer>
+    <answer correct="false">Celebrate</answer>
+    <answer correct="false">Whisper</answer>
+    <explanation lang="en">To apologize is to say sorry for something you did.</explanation>
+  </question>
+  <question id="english_en_108" level="3">
+    <prompt lang="en">What is a colleague?</prompt>
+    <answer correct="false">A family member</answer>
+    <answer correct="false">A school subject</answer>
+    <answer correct="false">A kind of meal</answer>
+    <answer correct="true">A person you work with</answer>
+    <explanation lang="en">A colleague is someone who works with you in the same job or place.</explanation>
+  </question>
+  <question id="english_en_109" level="3">
+    <prompt lang="en">Choose the word: Turn left ___ the traffic lights.</prompt>
+    <answer correct="false">on</answer>
+    <answer correct="false">in</answer>
+    <answer correct="false">of</answer>
+    <answer correct="true">at</answer>
+    <explanation lang="en">We use "at" for a point along a route: "at the traffic lights."</explanation>
+  </question>
+  <question id="english_en_110" level="3">
+    <prompt lang="en">Choose the word: I can't ___ you; the music is too loud.</prompt>
+    <answer correct="false">listen</answer>
+    <answer correct="true">hear</answer>
+    <answer correct="false">sound</answer>
+    <answer correct="false">noise</answer>
+    <explanation lang="en">"Hear" means to notice a sound; "listen" means to pay attention and needs "to."</explanation>
+  </question>
+  <question id="english_en_111" level="3">
+    <prompt lang="en">Choose the word: The film was so ___ that I almost fell asleep.</prompt>
+    <answer correct="true">boring</answer>
+    <answer correct="false">bored</answer>
+    <answer correct="false">bore</answer>
+    <answer correct="false">boredom</answer>
+    <explanation lang="en">Words in -ing describe what causes a feeling (a boring film); words in -ed describe how people feel.</explanation>
+  </question>
+  <question id="english_en_112" level="3">
+    <prompt lang="en">Choose the tag: You're coming to the party, ___?</prompt>
+    <answer correct="false">don't you</answer>
+    <answer correct="true">aren't you</answer>
+    <answer correct="false">isn't it</answer>
+    <answer correct="false">aren't they</answer>
+    <explanation lang="en">A question tag repeats the helping verb in the opposite form: "You are..., aren't you?"</explanation>
+  </question>
+  <question id="english_en_113" level="3">
+    <prompt lang="en">Choose the word: This tea is too hot ___ drink.</prompt>
+    <answer correct="false">for</answer>
+    <answer correct="true">to</answer>
+    <answer correct="false">that</answer>
+    <answer correct="false">of</answer>
+    <explanation lang="en">"Too" + adjective is followed by "to" + verb: "too hot to drink."</explanation>
+  </question>
+  <question id="english_en_114" level="3">
+    <prompt lang="en">Which sentence has the words in the correct order?</prompt>
+    <answer correct="false">She always is late.</answer>
+    <answer correct="false">Always she is late.</answer>
+    <answer correct="true">She is always late.</answer>
+    <answer correct="false">She late is always.</answer>
+    <explanation lang="en">Words like "always" go after the verb "be": "She is always late."</explanation>
+  </question>
+  <question id="english_en_115" level="3">
+    <prompt lang="en">Which is the correct spelling of the word meaning very pretty?</prompt>
+    <answer correct="false">Beatiful</answer>
+    <answer correct="false">Beautifull</answer>
+    <answer correct="true">Beautiful</answer>
+    <answer correct="false">Beutiful</answer>
+    <explanation lang="en">"Beautiful" is spelled b-e-a-u-t-i-f-u-l, with one l at the end.</explanation>
+  </question>
+  <question id="english_en_116" level="3">
+    <prompt lang="en">Which word means a feeling of worry about what might happen?</prompt>
+    <answer correct="true">Anxiety</answer>
+    <answer correct="false">Delight</answer>
+    <answer correct="false">Pride</answer>
+    <answer correct="false">Relief</answer>
+    <explanation lang="en">Anxiety is a feeling of worry or nervousness about the future.</explanation>
+  </question>
+  <question id="english_en_117" level="3">
+    <prompt lang="en">What does it mean to be "all ears"?</prompt>
+    <answer correct="true">Ready to listen closely</answer>
+    <answer correct="false">Unable to hear well</answer>
+    <answer correct="false">Having big ears</answer>
+    <answer correct="false">Talking too much</answer>
+    <explanation lang="en">"I'm all ears" means you are listening carefully and with interest.</explanation>
+  </question>
+  <question id="english_en_118" level="3">
+    <prompt lang="en">Choose the word: The plane took ___ at noon.</prompt>
+    <answer correct="false">up</answer>
+    <answer correct="false">out</answer>
+    <answer correct="true">off</answer>
+    <answer correct="false">on</answer>
+    <explanation lang="en">When a plane "takes off," it leaves the ground.</explanation>
+  </question>
+  <question id="english_en_119" level="3">
+    <prompt lang="en">Which word is the noun form of decide?</prompt>
+    <answer correct="true">Decision</answer>
+    <answer correct="false">Decisive</answer>
+    <answer correct="false">Decided</answer>
+    <answer correct="false">Decidedly</answer>
+    <explanation lang="en">"Decision" is the noun; "decisive" is an adjective and "decidedly" an adverb.</explanation>
+  </question>
+  <question id="english_en_120" level="3">
+    <prompt lang="en">Choose the word: I'm looking forward to ___ you.</prompt>
+    <answer correct="false">see</answer>
+    <answer correct="false">saw</answer>
+    <answer correct="true">seeing</answer>
+    <answer correct="false">be seeing</answer>
+    <explanation lang="en">In "look forward to," "to" is a preposition, so the verb takes -ing: "seeing."</explanation>
+  </question>
+  <question id="english_en_121" level="4">
+    <prompt lang="en">Which word means able to recover quickly after difficulty?</prompt>
     <answer correct="true">Resilient</answer>
     <answer correct="false">Fragile</answer>
     <answer correct="false">Careless</answer>
     <answer correct="false">Rigid</answer>
-    <explanation lang="en">The correct answer is: Resilient</explanation>
+    <explanation lang="en">A resilient person or thing recovers quickly after problems or shocks.</explanation>
   </question>
-  <question id="english_en_017" level="5">
-    <prompt lang="en">Which word means uncertain or open to more than one interpretation?</prompt>
+  <question id="english_en_122" level="4">
+    <prompt lang="en">Which word means open to more than one interpretation?</prompt>
     <answer correct="false">Obvious</answer>
     <answer correct="false">Exact</answer>
-    <answer correct="false">Definite</answer>
     <answer correct="true">Ambiguous</answer>
-    <explanation lang="en">The correct answer is: Ambiguous</explanation>
+    <answer correct="false">Definite</answer>
+    <explanation lang="en">Something ambiguous can be understood in more than one way.</explanation>
   </question>
-  <question id="english_en_018" level="5">
-    <prompt lang="en">Choose the correct sentence.</prompt>
+  <question id="english_en_123" level="4">
+    <prompt lang="en">Choose the correct sentence with neither.</prompt>
     <answer correct="false">Neither answers is correct.</answer>
-    <answer correct="false">Neither answer be correct.</answer>
     <answer correct="true">Neither answer is correct.</answer>
+    <answer correct="false">Neither answer be correct.</answer>
     <answer correct="false">Neither answer are correct.</answer>
-    <explanation lang="en">The correct answer is: Neither answer is correct.</explanation>
+    <explanation lang="en">"Neither" is followed by a singular noun and a singular verb: "Neither answer is correct."</explanation>
   </question>
-  <question id="english_en_019" level="5">
+  <question id="english_en_124" level="4">
     <prompt lang="en">Which word means brief and clearly expressed?</prompt>
     <answer correct="false">Repetitive</answer>
-    <answer correct="true">Concise</answer>
     <answer correct="false">Lengthy</answer>
     <answer correct="false">Confusing</answer>
-    <explanation lang="en">The correct answer is: Concise</explanation>
+    <answer correct="true">Concise</answer>
+    <explanation lang="en">Concise writing or speech says a lot in few words.</explanation>
+  </question>
+  <question id="english_en_125" level="4">
+    <prompt lang="en">Choose the word: Lack of sleep can ___ your memory.</prompt>
+    <answer correct="true">affect</answer>
+    <answer correct="false">effect</answer>
+    <answer correct="false">infect</answer>
+    <answer correct="false">afford</answer>
+    <explanation lang="en">"Affect" is usually the verb (to influence); "effect" is usually the noun (a result).</explanation>
+  </question>
+  <question id="english_en_126" level="4">
+    <prompt lang="en">Choose the word: From her smile, I ___ that she had passed the exam.</prompt>
+    <answer correct="false">implied</answer>
+    <answer correct="false">referred</answer>
+    <answer correct="false">deferred</answer>
+    <answer correct="true">inferred</answer>
+    <explanation lang="en">A listener infers (draws a conclusion); a speaker implies (hints).</explanation>
+  </question>
+  <question id="english_en_127" level="4">
+    <prompt lang="en">Choose the word: Please ___ your hand if you have a question.</prompt>
+    <answer correct="false">rise</answer>
+    <answer correct="false">arise</answer>
+    <answer correct="false">rose</answer>
+    <answer correct="true">raise</answer>
+    <explanation lang="en">"Raise" takes an object (raise your hand); "rise" does not (the sun rises).</explanation>
+  </question>
+  <question id="english_en_128" level="4">
+    <prompt lang="en">Choose the word: He paid me a nice ___ on my haircut.</prompt>
+    <answer correct="true">compliment</answer>
+    <answer correct="false">complement</answer>
+    <answer correct="false">supplement</answer>
+    <answer correct="false">implement</answer>
+    <explanation lang="en">A compliment is praise; a complement is something that completes or goes well with another thing.</explanation>
+  </question>
+  <question id="english_en_129" level="4">
+    <prompt lang="en">Choose the word: Honesty is an important ___ for me.</prompt>
+    <answer correct="false">principal</answer>
+    <answer correct="false">principally</answer>
+    <answer correct="true">principle</answer>
+    <answer correct="false">principled</answer>
+    <explanation lang="en">A principle is a basic rule or belief; a principal is the head of a school, or the main thing.</explanation>
+  </question>
+  <question id="english_en_130" level="4">
+    <prompt lang="en">Choose the word: The car was ___ at the red light.</prompt>
+    <answer correct="true">stationary</answer>
+    <answer correct="false">stationery</answer>
+    <answer correct="false">station</answer>
+    <answer correct="false">stationed</answer>
+    <explanation lang="en">"Stationary" means not moving; "stationery" means paper, pens and envelopes.</explanation>
+  </question>
+  <question id="english_en_131" level="4">
+    <prompt lang="en">What does "under the weather" mean?</prompt>
+    <answer correct="false">Caught in the rain</answer>
+    <answer correct="false">Very happy</answer>
+    <answer correct="false">Outdoors all day</answer>
+    <answer correct="true">Feeling a little ill</answer>
+    <explanation lang="en">"Under the weather" means feeling slightly sick.</explanation>
+  </question>
+  <question id="english_en_132" level="4">
+    <prompt lang="en">What does "once in a blue moon" mean?</prompt>
+    <answer correct="false">Every month</answer>
+    <answer correct="true">Very rarely</answer>
+    <answer correct="false">Only at night</answer>
+    <answer correct="false">Very quickly</answer>
+    <explanation lang="en">"Once in a blue moon" means very rarely.</explanation>
+  </question>
+  <question id="english_en_133" level="4">
+    <prompt lang="en">What does "hit the nail on the head" mean?</prompt>
+    <answer correct="false">Make a big mistake</answer>
+    <answer correct="true">Be exactly right</answer>
+    <answer correct="false">Work with tools</answer>
+    <answer correct="false">Get hurt by accident</answer>
+    <explanation lang="en">To hit the nail on the head is to say or describe something exactly right.</explanation>
+  </question>
+  <question id="english_en_134" level="4">
+    <prompt lang="en">What does "bite the bullet" mean?</prompt>
+    <answer correct="false">Eat very fast</answer>
+    <answer correct="false">Get hurt in a fight</answer>
+    <answer correct="false">Refuse to talk</answer>
+    <answer correct="true">Face something hard bravely</answer>
+    <explanation lang="en">To bite the bullet is to make yourself do something difficult or unpleasant.</explanation>
+  </question>
+  <question id="english_en_135" level="4">
+    <prompt lang="en">If something "costs an arm and a leg," it is ___.</prompt>
+    <answer correct="false">dangerous</answer>
+    <answer correct="true">very expensive</answer>
+    <answer correct="false">very cheap</answer>
+    <answer correct="false">painful</answer>
+    <explanation lang="en">"Cost an arm and a leg" means to be very expensive.</explanation>
+  </question>
+  <question id="english_en_136" level="4">
+    <prompt lang="en">What does "put up with" mean?</prompt>
+    <answer correct="false">Build</answer>
+    <answer correct="false">Hang on a wall</answer>
+    <answer correct="true">Tolerate</answer>
+    <answer correct="false">Lift high</answer>
+    <explanation lang="en">To put up with something is to accept or tolerate it, even though it is unpleasant.</explanation>
+  </question>
+  <question id="english_en_137" level="4">
+    <prompt lang="en">In "I came across an old photo," what does "came across" mean?</prompt>
+    <answer correct="true">Found by chance</answer>
+    <answer correct="false">Walked over</answer>
+    <answer correct="false">Lost</answer>
+    <answer correct="false">Repaired</answer>
+    <explanation lang="en">To come across something is to find it by chance.</explanation>
+  </question>
+  <question id="english_en_138" level="4">
+    <prompt lang="en">What does "run out of" mean, as in "We ran out of milk"?</prompt>
+    <answer correct="false">Ran to buy</answer>
+    <answer correct="false">Spilled</answer>
+    <answer correct="true">Had none left</answer>
+    <answer correct="false">Got too much</answer>
+    <explanation lang="en">To run out of something is to use it all, so none is left.</explanation>
+  </question>
+  <question id="english_en_139" level="4">
+    <prompt lang="en">Choose the words: The meeting was ___ because the boss was sick.</prompt>
+    <answer correct="true">called off</answer>
+    <answer correct="false">called up</answer>
+    <answer correct="false">called in</answer>
+    <answer correct="false">called back</answer>
+    <explanation lang="en">To call off an event is to cancel it.</explanation>
+  </question>
+  <question id="english_en_140" level="4">
+    <prompt lang="en">Choose the words: She ___ the job offer because the pay was low.</prompt>
+    <answer correct="false">turned up</answer>
+    <answer correct="true">turned down</answer>
+    <answer correct="false">turned on</answer>
+    <answer correct="false">turned over</answer>
+    <explanation lang="en">To turn down an offer is to refuse it.</explanation>
+  </question>
+  <question id="english_en_141" level="4">
+    <prompt lang="en">Choose the words: If I had known, I ___ you.</prompt>
+    <answer correct="true">would have told</answer>
+    <answer correct="false">would tell</answer>
+    <answer correct="false">will tell</answer>
+    <answer correct="false">had told</answer>
+    <explanation lang="en">An unreal past condition takes "if" + had + past participle, then "would have" + past participle.</explanation>
+  </question>
+  <question id="english_en_142" level="4">
+    <prompt lang="en">Choose the words: I wish I ___ harder for yesterday's test.</prompt>
+    <answer correct="false">studied</answer>
+    <answer correct="true">had studied</answer>
+    <answer correct="false">have studied</answer>
+    <answer correct="false">would study</answer>
+    <explanation lang="en">A wish about the past uses the past perfect: "I wish I had studied."</explanation>
+  </question>
+  <question id="english_en_143" level="4">
+    <prompt lang="en">With the usual tense change: "I am tired," she said. → She said she ___ tired.</prompt>
+    <answer correct="false">is</answer>
+    <answer correct="false">has been</answer>
+    <answer correct="true">was</answer>
+    <answer correct="false">were</answer>
+    <explanation lang="en">In reported speech after a past verb like "said," the present "am" usually shifts back to "was."</explanation>
+  </question>
+  <question id="english_en_144" level="4">
+    <prompt lang="en">Which is the correct spelling of the word meaning to provide a room for?</prompt>
+    <answer correct="true">Accommodate</answer>
+    <answer correct="false">Acommodate</answer>
+    <answer correct="false">Accomodate</answer>
+    <answer correct="false">Acomodate</answer>
+    <explanation lang="en">"Accommodate" has a double c and a double m.</explanation>
+  </question>
+  <question id="english_en_145" level="4">
+    <prompt lang="en">Which is the correct spelling of the word meaning without doubt?</prompt>
+    <answer correct="false">Definately</answer>
+    <answer correct="false">Definitly</answer>
+    <answer correct="true">Definitely</answer>
+    <answer correct="false">Defenitely</answer>
+    <explanation lang="en">"Definitely" is built on "finite": de-fin-ite-ly.</explanation>
+  </question>
+  <question id="english_en_146" level="4">
+    <prompt lang="en">Which is the correct spelling of the word meaning apart?</prompt>
+    <answer correct="false">Seperate</answer>
+    <answer correct="true">Separate</answer>
+    <answer correct="false">Separete</answer>
+    <answer correct="false">Seprate</answer>
+    <explanation lang="en">"Separate" has "a rat" in the middle: sep-a-rat-e.</explanation>
+  </question>
+  <question id="english_en_147" level="4">
+    <prompt lang="en">What does reluctant mean?</prompt>
+    <answer correct="false">Eager</answer>
+    <answer correct="false">Careless</answer>
+    <answer correct="true">Unwilling</answer>
+    <answer correct="false">Curious</answer>
+    <explanation lang="en">A reluctant person does not want to do something.</explanation>
+  </question>
+  <question id="english_en_148" level="4">
+    <prompt lang="en">What does thrifty mean?</prompt>
+    <answer correct="true">Careful with money</answer>
+    <answer correct="false">Very generous</answer>
+    <answer correct="false">Always late</answer>
+    <answer correct="false">Easily scared</answer>
+    <explanation lang="en">A thrifty person spends money carefully and avoids waste.</explanation>
+  </question>
+  <question id="english_en_149" level="4">
+    <prompt lang="en">Which word means to make pain or a problem less severe?</prompt>
+    <answer correct="false">Aggravate</answer>
+    <answer correct="false">Accelerate</answer>
+    <answer correct="true">Alleviate</answer>
+    <answer correct="false">Abbreviate</answer>
+    <explanation lang="en">To alleviate is to ease or reduce something unpleasant, such as pain.</explanation>
+  </question>
+  <question id="english_en_150" level="4">
+    <prompt lang="en">Which word means to keep delaying something you should do?</prompt>
+    <answer correct="false">Accelerate</answer>
+    <answer correct="false">Anticipate</answer>
+    <answer correct="false">Participate</answer>
+    <answer correct="true">Procrastinate</answer>
+    <explanation lang="en">To procrastinate is to put off a task again and again.</explanation>
+  </question>
+  <question id="english_en_151" level="4">
+    <prompt lang="en">Choose the word: You ___ wear a seatbelt in a car; it's the law.</prompt>
+    <answer correct="false">might</answer>
+    <answer correct="false">could</answer>
+    <answer correct="false">may</answer>
+    <answer correct="true">must</answer>
+    <explanation lang="en">"Must" expresses a strong obligation, such as a law.</explanation>
+  </question>
+  <question id="english_en_152" level="4">
+    <prompt lang="en">Choose the word: You ___ have told me earlier! Now it's too late.</prompt>
+    <answer correct="false">will</answer>
+    <answer correct="true">should</answer>
+    <answer correct="false">can</answer>
+    <answer correct="false">do</answer>
+    <explanation lang="en">"Should have" + past participle criticizes something that did not happen in the past.</explanation>
+  </question>
+  <question id="english_en_153" level="4">
+    <prompt lang="en">Choose the word: She's used to ___ up early for work.</prompt>
+    <answer correct="false">get</answer>
+    <answer correct="false">got</answer>
+    <answer correct="false">gets</answer>
+    <answer correct="true">getting</answer>
+    <explanation lang="en">In "be used to" (be accustomed to), "to" is a preposition, so the verb takes -ing.</explanation>
+  </question>
+  <question id="english_en_154" level="4">
+    <prompt lang="en">Choose the word: Can you ___ me how to get to the station?</prompt>
+    <answer correct="false">say</answer>
+    <answer correct="true">tell</answer>
+    <answer correct="false">speak</answer>
+    <answer correct="false">talk</answer>
+    <explanation lang="en">"Tell" takes a person as its object (tell me); "say" does not (say something to me).</explanation>
+  </question>
+  <question id="english_en_155" level="4">
+    <prompt lang="en">Choose the word: I feel dizzy; I need to ___ down for a while.</prompt>
+    <answer correct="false">lay</answer>
+    <answer correct="true">lie</answer>
+    <answer correct="false">laid</answer>
+    <answer correct="false">lain</answer>
+    <explanation lang="en">"Lie" means to rest your body; "lay" means to put something down and needs an object.</explanation>
+  </question>
+  <question id="english_en_156" level="4">
+    <prompt lang="en">Choose the word: ___ the rain, the match went on as planned.</prompt>
+    <answer correct="false">Although</answer>
+    <answer correct="false">However</answer>
+    <answer correct="true">Despite</answer>
+    <answer correct="false">Even</answer>
+    <explanation lang="en">"Despite" is followed by a noun (the rain); "although" needs a full clause.</explanation>
+  </question>
+  <question id="english_en_157" level="4">
+    <prompt lang="en">What does reliable mean?</prompt>
+    <answer correct="false">Easy to break</answer>
+    <answer correct="false">Hard to find</answer>
+    <answer correct="false">Very old</answer>
+    <answer correct="true">Able to be trusted</answer>
+    <explanation lang="en">Something reliable can be trusted to work or behave well every time.</explanation>
+  </question>
+  <question id="english_en_158" level="4">
+    <prompt lang="en">Which phrase is natural English?</prompt>
+    <answer correct="false">do a mistake</answer>
+    <answer correct="false">have a mistake</answer>
+    <answer correct="true">make a mistake</answer>
+    <answer correct="false">take a mistake</answer>
+    <explanation lang="en">We "make" a mistake; "do a mistake" is a common learner error.</explanation>
+  </question>
+  <question id="english_en_159" level="4">
+    <prompt lang="en">What does it mean to be "on the fence" about something?</prompt>
+    <answer correct="true">Undecided</answer>
+    <answer correct="false">Very angry</answer>
+    <answer correct="false">In trouble</answer>
+    <answer correct="false">Outside</answer>
+    <explanation lang="en">Being on the fence means not having decided between two choices.</explanation>
+  </question>
+  <question id="english_en_160" level="4">
+    <prompt lang="en">What does "figure out" mean?</prompt>
+    <answer correct="false">Draw a picture</answer>
+    <answer correct="false">Count money</answer>
+    <answer correct="false">Lose weight</answer>
+    <answer correct="true">Understand or solve</answer>
+    <explanation lang="en">To figure something out is to understand it or find the answer.</explanation>
+  </question>
+  <question id="english_en_161" level="5">
+    <prompt lang="en">What does ubiquitous mean?</prompt>
+    <answer correct="false">Extremely rare</answer>
+    <answer correct="true">Found everywhere</answer>
+    <answer correct="false">Very old</answer>
+    <answer correct="false">Hard to see</answer>
+    <explanation lang="en">Something ubiquitous seems to be everywhere, like smartphones today.</explanation>
+  </question>
+  <question id="english_en_162" level="5">
+    <prompt lang="en">What does ephemeral mean?</prompt>
+    <answer correct="true">Lasting a very short time</answer>
+    <answer correct="false">Lasting forever</answer>
+    <answer correct="false">Very heavy</answer>
+    <answer correct="false">Easy to understand</answer>
+    <explanation lang="en">Ephemeral things last only a short time, like a soap bubble.</explanation>
+  </question>
+  <question id="english_en_163" level="5">
+    <prompt lang="en">What does pragmatic mean?</prompt>
+    <answer correct="true">Practical and realistic</answer>
+    <answer correct="false">Dreamy and idealistic</answer>
+    <answer correct="false">Rude and loud</answer>
+    <answer correct="false">Shy and quiet</answer>
+    <explanation lang="en">A pragmatic person deals with problems in a practical, realistic way.</explanation>
+  </question>
+  <question id="english_en_164" level="5">
+    <prompt lang="en">What does candid mean?</prompt>
+    <answer correct="false">Sweet-tasting</answer>
+    <answer correct="true">Honest and direct</answer>
+    <answer correct="false">Hidden from view</answer>
+    <answer correct="false">Polite but false</answer>
+    <explanation lang="en">A candid person speaks honestly and openly.</explanation>
+  </question>
+  <question id="english_en_165" level="5">
+    <prompt lang="en">What does gregarious mean?</prompt>
+    <answer correct="false">Greedy</answer>
+    <answer correct="true">Sociable</answer>
+    <answer correct="false">Angry</answer>
+    <answer correct="false">Lonely</answer>
+    <explanation lang="en">A gregarious person enjoys being with other people.</explanation>
+  </question>
+  <question id="english_en_166" level="5">
+    <prompt lang="en">Which word means using very few words?</prompt>
+    <answer correct="true">Laconic</answer>
+    <answer correct="false">Verbose</answer>
+    <answer correct="false">Eloquent</answer>
+    <answer correct="false">Garrulous</answer>
+    <explanation lang="en">A laconic speaker uses few words; "verbose" and "garrulous" mean using too many.</explanation>
+  </question>
+  <question id="english_en_167" level="5">
+    <prompt lang="en">What does ostentatious mean?</prompt>
+    <answer correct="false">Simple and plain</answer>
+    <answer correct="true">Showy, meant to impress</answer>
+    <answer correct="false">Shy and modest</answer>
+    <answer correct="false">Very ancient</answer>
+    <explanation lang="en">Something ostentatious is designed to impress others, like a flashy car.</explanation>
+  </question>
+  <question id="english_en_168" level="5">
+    <prompt lang="en">What does mundane mean?</prompt>
+    <answer correct="false">Exciting</answer>
+    <answer correct="false">Heavenly</answer>
+    <answer correct="true">Ordinary and dull</answer>
+    <answer correct="false">Dangerous</answer>
+    <explanation lang="en">Mundane things are ordinary and everyday, often a little boring.</explanation>
+  </question>
+  <question id="english_en_169" level="5">
+    <prompt lang="en">What does obfuscate mean?</prompt>
+    <answer correct="false">Explain</answer>
+    <answer correct="false">Delete</answer>
+    <answer correct="false">Repeat</answer>
+    <answer correct="true">Make unclear</answer>
+    <explanation lang="en">To obfuscate is to make something confusing or hard to understand, often on purpose.</explanation>
+  </question>
+  <question id="english_en_170" level="5">
+    <prompt lang="en">What does esoteric mean?</prompt>
+    <answer correct="true">Understood by only a few</answer>
+    <answer correct="false">Known by everyone</answer>
+    <answer correct="false">Out of date</answer>
+    <answer correct="false">Easy to read</answer>
+    <explanation lang="en">Esoteric knowledge is meant for, or understood by, only a small group.</explanation>
+  </question>
+  <question id="english_en_171" level="5">
+    <prompt lang="en">Which word means to make a bad situation better?</prompt>
+    <answer correct="false">Deteriorate</answer>
+    <answer correct="false">Exacerbate</answer>
+    <answer correct="true">Ameliorate</answer>
+    <answer correct="false">Undermine</answer>
+    <explanation lang="en">To ameliorate is to improve something bad; to exacerbate is to make it worse.</explanation>
+  </question>
+  <question id="english_en_172" level="5">
+    <prompt lang="en">What does cogent mean, as in "a cogent argument"?</prompt>
+    <answer correct="false">Weak and confused</answer>
+    <answer correct="false">Very long</answer>
+    <answer correct="true">Clear and convincing</answer>
+    <answer correct="false">Rude</answer>
+    <explanation lang="en">A cogent argument is clear, logical and convincing.</explanation>
+  </question>
+  <question id="english_en_173" level="5">
+    <prompt lang="en">In careful usage, a "disinterested" judge is one who is ___.</prompt>
+    <answer correct="true">impartial</answer>
+    <answer correct="false">bored</answer>
+    <answer correct="false">unfair</answer>
+    <answer correct="false">absent</answer>
+    <explanation lang="en">"Disinterested" means having nothing to gain, so impartial; "uninterested" means bored.</explanation>
+  </question>
+  <question id="english_en_174" level="5">
+    <prompt lang="en">Choose the word: He loved to ___ his new car in front of the neighbors.</prompt>
+    <answer correct="false">flout</answer>
+    <answer correct="false">float</answer>
+    <answer correct="false">flatter</answer>
+    <answer correct="true">flaunt</answer>
+    <explanation lang="en">To flaunt is to show off; to flout is to openly break a rule.</explanation>
+  </question>
+  <question id="english_en_175" level="5">
+    <prompt lang="en">Choose the word: Dark clouds warned that a storm was ___.</prompt>
+    <answer correct="false">eminent</answer>
+    <answer correct="false">prominent</answer>
+    <answer correct="false">dominant</answer>
+    <answer correct="true">imminent</answer>
+    <explanation lang="en">"Imminent" means about to happen; "eminent" means famous and respected.</explanation>
+  </question>
+  <question id="english_en_176" level="5">
+    <prompt lang="en">Choose the word: The teacher tried to ___ answers from the class.</prompt>
+    <answer correct="true">elicit</answer>
+    <answer correct="false">illicit</answer>
+    <answer correct="false">elude</answer>
+    <answer correct="false">allude</answer>
+    <explanation lang="en">To elicit is to draw out a response; "illicit" means illegal.</explanation>
+  </question>
+  <question id="english_en_177" level="5">
+    <prompt lang="en">Choose the word: Hardly ___ I sat down when the phone rang.</prompt>
+    <answer correct="false">did</answer>
+    <answer correct="false">was</answer>
+    <answer correct="true">had</answer>
+    <answer correct="false">have</answer>
+    <explanation lang="en">With "Hardly" at the start, the helping verb comes before the subject: "Hardly had I sat down."</explanation>
+  </question>
+  <question id="english_en_178" level="5">
+    <prompt lang="en">Choose the word: No sooner had we arrived ___ it started to rain.</prompt>
+    <answer correct="false">then</answer>
+    <answer correct="true">than</answer>
+    <answer correct="false">when</answer>
+    <answer correct="false">that</answer>
+    <explanation lang="en">"No sooner" is always paired with "than."</explanation>
+  </question>
+  <question id="english_en_179" level="5">
+    <prompt lang="en">Choose the words: If I had taken that job, I ___ rich now.</prompt>
+    <answer correct="false">would have been</answer>
+    <answer correct="false">will be</answer>
+    <answer correct="true">would be</answer>
+    <answer correct="false">am</answer>
+    <explanation lang="en">A past condition with a present result uses "would" + base verb: "I would be rich now."</explanation>
+  </question>
+  <question id="english_en_180" level="5">
+    <prompt lang="en">Choose the word: It's high time we ___ home.</prompt>
+    <answer correct="false">go</answer>
+    <answer correct="false">will go</answer>
+    <answer correct="false">going</answer>
+    <answer correct="true">went</answer>
+    <explanation lang="en">"It's high time" is followed by the past tense, even though it is about now.</explanation>
+  </question>
+  <question id="english_en_181" level="5">
+    <prompt lang="en">Choose the words: You had better ___ now, or you'll miss the bus.</prompt>
+    <answer correct="false">to leave</answer>
+    <answer correct="false">leaving</answer>
+    <answer correct="false">left</answer>
+    <answer correct="true">leave</answer>
+    <explanation lang="en">"Had better" is followed by the base form of the verb, without "to."</explanation>
+  </question>
+  <question id="english_en_182" level="5">
+    <prompt lang="en">Choose the words: Not only ___ late, but he also forgot the tickets.</prompt>
+    <answer correct="true">was he</answer>
+    <answer correct="false">he was</answer>
+    <answer correct="false">he had</answer>
+    <answer correct="false">did he be</answer>
+    <explanation lang="en">When "Not only" starts a sentence, the verb comes before the subject: "Not only was he late."</explanation>
+  </question>
+  <question id="english_en_183" level="5">
+    <prompt lang="en">Choose the word: To ___ it may concern</prompt>
+    <answer correct="false">who</answer>
+    <answer correct="false">whose</answer>
+    <answer correct="true">whom</answer>
+    <answer correct="false">which</answer>
+    <explanation lang="en">After the preposition "to," the object form "whom" is used.</explanation>
+  </question>
+  <question id="english_en_184" level="5">
+    <prompt lang="en">What is a "red herring"?</prompt>
+    <answer correct="false">A rare fish</answer>
+    <answer correct="false">A rude remark</answer>
+    <answer correct="false">A lucky charm</answer>
+    <answer correct="true">A misleading clue</answer>
+    <explanation lang="en">A red herring distracts from the real issue, like a false clue in a mystery.</explanation>
+  </question>
+  <question id="english_en_185" level="5">
+    <prompt lang="en">What does "the elephant in the room" mean?</prompt>
+    <answer correct="true">An obvious problem no one mentions</answer>
+    <answer correct="false">A very large guest</answer>
+    <answer correct="false">A noisy party</answer>
+    <answer correct="false">A surprise gift</answer>
+    <explanation lang="en">It is a big, obvious issue that everyone avoids talking about.</explanation>
+  </question>
+  <question id="english_en_186" level="5">
+    <prompt lang="en">What does it mean to "cut corners"?</prompt>
+    <answer correct="true">To skip steps to save time or money</answer>
+    <answer correct="false">To drive around a corner fast</answer>
+    <answer correct="false">To cut paper into shapes</answer>
+    <answer correct="false">To end a friendship</answer>
+    <explanation lang="en">To cut corners is to do something cheaply or carelessly to save time, effort or money.</explanation>
+  </question>
+  <question id="english_en_187" level="5">
+    <prompt lang="en">What does it mean to "play devil's advocate"?</prompt>
+    <answer correct="false">To act in a play</answer>
+    <answer correct="true">To argue the other side to test ideas</answer>
+    <answer correct="false">To behave badly</answer>
+    <answer correct="false">To defend a close friend</answer>
+    <explanation lang="en">You argue the opposite view, not always your own, to test an argument.</explanation>
+  </question>
+  <question id="english_en_188" level="5">
+    <prompt lang="en">What does "let the cat out of the bag" mean?</prompt>
+    <answer correct="true">Reveal a secret</answer>
+    <answer correct="false">Free an animal</answer>
+    <answer correct="false">Start a fight</answer>
+    <answer correct="false">Go shopping</answer>
+    <explanation lang="en">To let the cat out of the bag is to reveal a secret, often by accident.</explanation>
+  </question>
+  <question id="english_en_189" level="5">
+    <prompt lang="en">In "We need to iron out a few problems," what does "iron out" mean?</prompt>
+    <answer correct="false">Create</answer>
+    <answer correct="false">Ignore</answer>
+    <answer correct="true">Solve</answer>
+    <answer correct="false">List</answer>
+    <explanation lang="en">To iron out problems is to solve them so that things run smoothly.</explanation>
+  </question>
+  <question id="english_en_190" level="5">
+    <prompt lang="en">What does "bring about" mean, as in "bring about change"?</prompt>
+    <answer correct="false">Carry</answer>
+    <answer correct="false">Remember</answer>
+    <answer correct="false">Stop</answer>
+    <answer correct="true">Cause</answer>
+    <explanation lang="en">To bring about something is to cause it to happen.</explanation>
+  </question>
+  <question id="english_en_191" level="5">
+    <prompt lang="en">What does "come up with" mean?</prompt>
+    <answer correct="false">Climb a hill</answer>
+    <answer correct="false">Arrive late</answer>
+    <answer correct="false">Agree with</answer>
+    <answer correct="true">Think of an idea</answer>
+    <explanation lang="en">To come up with something is to think of or produce an idea or a plan.</explanation>
+  </question>
+  <question id="english_en_192" level="5">
+    <prompt lang="en">Which is the correct spelling of the word for a period of 1,000 years?</prompt>
+    <answer correct="false">Millenium</answer>
+    <answer correct="false">Milennium</answer>
+    <answer correct="true">Millennium</answer>
+    <answer correct="false">Milenium</answer>
+    <explanation lang="en">"Millennium" has a double l and a double n.</explanation>
+  </question>
+  <question id="english_en_193" level="5">
+    <prompt lang="en">Which is the correct spelling of the word meaning careful and hard-working?</prompt>
+    <answer correct="false">Consciencious</answer>
+    <answer correct="false">Conscientous</answer>
+    <answer correct="true">Conscientious</answer>
+    <answer correct="false">Concientious</answer>
+    <explanation lang="en">"Conscientious" is spelled like "conscience" plus -tious: con-sci-en-tious.</explanation>
+  </question>
+  <question id="english_en_194" level="5">
+    <prompt lang="en">Which is the correct spelling of the word meaning to make someone feel ashamed?</prompt>
+    <answer correct="false">Embarass</answer>
+    <answer correct="false">Embaras</answer>
+    <answer correct="false">Emberrass</answer>
+    <answer correct="true">Embarrass</answer>
+    <explanation lang="en">"Embarrass" has a double r and a double s.</explanation>
+  </question>
+  <question id="english_en_195" level="5">
+    <prompt lang="en">Which word is closest in meaning to benevolent?</prompt>
+    <answer correct="false">Cruel</answer>
+    <answer correct="true">Kind</answer>
+    <answer correct="false">Lazy</answer>
+    <answer correct="false">Clever</answer>
+    <explanation lang="en">A benevolent person is kind and wants to help others.</explanation>
+  </question>
+  <question id="english_en_196" level="5">
+    <prompt lang="en">What does serendipity mean?</prompt>
+    <answer correct="false">Deep sadness</answer>
+    <answer correct="true">A lucky chance discovery</answer>
+    <answer correct="false">A calm mood</answer>
+    <answer correct="false">A careful plan</answer>
+    <explanation lang="en">Serendipity is finding something good by chance, without looking for it.</explanation>
+  </question>
+  <question id="english_en_197" level="5">
+    <prompt lang="en">Choose the word: The ___ of the story is that honesty pays.</prompt>
+    <answer correct="false">morale</answer>
+    <answer correct="true">moral</answer>
+    <answer correct="false">mortal</answer>
+    <answer correct="false">motto</answer>
+    <explanation lang="en">A story's moral is its lesson; "morale" is the confidence and spirit of a group.</explanation>
+  </question>
+  <question id="english_en_198" level="5">
+    <prompt lang="en">Choose the word: She ___ to the problem but never named it.</prompt>
+    <answer correct="false">eluded</answer>
+    <answer correct="true">alluded</answer>
+    <answer correct="false">elided</answer>
+    <answer correct="false">deluded</answer>
+    <explanation lang="en">To allude to something is to mention it indirectly; to elude is to escape.</explanation>
+  </question>
+  <question id="english_en_199" level="5">
+    <prompt lang="en">Which sentence is correct?</prompt>
+    <answer correct="false">Between you and I, it's a secret.</answer>
+    <answer correct="false">Between yourself and I, it's secret.</answer>
+    <answer correct="true">Between you and me, it's a secret.</answer>
+    <answer correct="false">Between you and myself, it's secret.</answer>
+    <explanation lang="en">"Between" is a preposition, so it takes object pronouns: "between you and me."</explanation>
+  </question>
+  <question id="english_en_200" level="5">
+    <prompt lang="en">Choose the word: Were I in your position, I ___ accept the offer.</prompt>
+    <answer correct="false">will</answer>
+    <answer correct="false">did</answer>
+    <answer correct="false">am</answer>
+    <answer correct="true">would</answer>
+    <explanation lang="en">"Were I" is a formal way to say "If I were," which pairs with "would."</explanation>
   </question>
 </question-bank>

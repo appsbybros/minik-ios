@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="psy_verbal_001" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג צייר : מכחול</prompt>
+    <answer correct="true">נגר : פטיש</answer>
+    <answer correct="false">מורה : תלמיד</answer>
+    <answer correct="false">רופא : חולה</answer>
+    <answer correct="false">שחקן : במה</answer>
+    <explanation lang="he">צייר עובד בעזרת מכחול, כמו שנגר עובד בעזרת פטיש: בעל מקצוע וכלי העבודה שלו.</explanation>
+  </question>
+  <question id="psy_verbal_002" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג גור : כלב</prompt>
+    <answer correct="false">חתול : עכבר</answer>
+    <answer correct="true">עגל : פרה</answer>
+    <answer correct="false">ביצה : תרנגולת</answer>
+    <answer correct="false">סוס : אורווה</answer>
+    <explanation lang="he">גור הוא הצאצא הצעיר של הכלב, כמו שעגל הוא הצאצא הצעיר של הפרה. ביצה אינה בעל חיים צעיר.</explanation>
+  </question>
+  <question id="psy_verbal_003" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג חם : קר</prompt>
+    <answer correct="false">גדול : ענק</answer>
+    <answer correct="false">מהיר : זריז</answer>
+    <answer correct="true">גבוה : נמוך</answer>
+    <answer correct="false">יפה : נאה</answer>
+    <explanation lang="he">חם וקר הם הפכים, כמו גבוה ונמוך. גדול–ענק נבדלים בעוצמה, ומהיר–זריז הן מילים נרדפות.</explanation>
+  </question>
+  <question id="psy_verbal_004" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג אצבע : יד</prompt>
+    <answer correct="false">כפפה : יד</answer>
+    <answer correct="true">עלה : עץ</answer>
+    <answer correct="false">נעל : רגל</answer>
+    <answer correct="false">שעון : זמן</answer>
+    <explanation lang="he">האצבע היא חלק מהיד, כמו שהעלה הוא חלק מהעץ. כפפה ונעל רק לובשים על איבר.</explanation>
+  </question>
+  <question id="psy_verbal_005" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג דבורה : כוורת</prompt>
+    <answer correct="false">חתול : חלב</answer>
+    <answer correct="false">כלב : עצם</answer>
+    <answer correct="true">ציפור : קן</answer>
+    <answer correct="false">דג : סנפיר</answer>
+    <explanation lang="he">הכוורת היא ביתה של הדבורה, כמו שהקן הוא ביתה של הציפור.</explanation>
+  </question>
+  <question id="psy_verbal_006" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג עט : לכתוב</prompt>
+    <answer correct="false">ספר : ספרייה</answer>
+    <answer correct="false">כיסא : שולחן</answer>
+    <answer correct="false">מחברת : דף</answer>
+    <answer correct="true">סכין : לחתוך</answer>
+    <explanation lang="he">בעט משתמשים כדי לכתוב, כמו שבסכין משתמשים כדי לחתוך: כלי והפעולה שהוא נועד לה.</explanation>
+  </question>
+  <question id="psy_verbal_007" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג תפוח : פרי</prompt>
+    <answer correct="false">גזר : מרק</answer>
+    <answer correct="false">עץ : יער</answer>
+    <answer correct="true">ורד : פרח</answer>
+    <answer correct="false">לחם : קמח</answer>
+    <explanation lang="he">תפוח הוא סוג של פרי, כמו שוורד הוא סוג של פרח.</explanation>
+  </question>
+  <question id="psy_verbal_008" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג רופא : בית חולים</prompt>
+    <answer correct="false">חולה : תרופה</answer>
+    <answer correct="true">טבח : מסעדה</answer>
+    <answer correct="false">שופט : חוק</answer>
+    <answer correct="false">תלמיד : מבחן</answer>
+    <explanation lang="he">רופא עובד בבית חולים, כמו שטבח עובד במסעדה: בעל מקצוע ומקום עבודתו.</explanation>
+  </question>
+  <question id="psy_verbal_009" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג רעב : אוכל</prompt>
+    <answer correct="true">צמא : מים</answer>
+    <answer correct="false">שמחה : חיוך</answer>
+    <answer correct="false">קור : חורף</answer>
+    <answer correct="false">כעס : צעקה</answer>
+    <explanation lang="he">אוכל משביע את הרעב, כמו שמים מרווים את הצמא: צורך ומה שממלא אותו.</explanation>
+  </question>
+  <question id="psy_verbal_010" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג ספר : דף</prompt>
+    <answer correct="false">מכונית : כביש</answer>
+    <answer correct="false">מטוס : טייס</answer>
+    <answer correct="true">רכבת : קרון</answer>
+    <answer correct="false">אונייה : נמל</answer>
+    <explanation lang="he">ספר בנוי מדפים רבים, כמו שרכבת בנויה מקרונות רבים.</explanation>
+  </question>
+  <question id="psy_verbal_011" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג קטן : זעיר</prompt>
+    <answer correct="false">חזק : חלש</answer>
+    <answer correct="false">ארוך : רחב</answer>
+    <answer correct="true">גדול : ענק</answer>
+    <answer correct="false">רטוב : מים</answer>
+    <explanation lang="he">זעיר הוא קטן מאוד, כמו שענק הוא גדול מאוד: אותה תכונה בדרגה קיצונית.</explanation>
+  </question>
+  <question id="psy_verbal_012" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג עיתונאי : כתבה</prompt>
+    <answer correct="true">משורר : שיר</answer>
+    <answer correct="false">קורא : ספר</answer>
+    <answer correct="false">זמר : מיקרופון</answer>
+    <answer correct="false">מורה : כיתה</answer>
+    <explanation lang="he">עיתונאי כותב כתבה, כמו שמשורר כותב שיר: היוצר והיצירה שלו.</explanation>
+  </question>
+  <question id="psy_verbal_013" level="1">
+    <prompt lang="he">מה פירוש המילה 'נבון'?</prompt>
+    <answer correct="false">עצלן</answer>
+    <answer correct="true">חכם</answer>
+    <answer correct="false">עצוב</answer>
+    <answer correct="false">רועש</answer>
+    <explanation lang="he">'נבון' פירושו חכם ובעל הבנה, מאותו שורש כמו 'הבין' ו'תבונה'.</explanation>
+  </question>
+  <question id="psy_verbal_014" level="1">
+    <prompt lang="he">מה פירוש המילה 'עצום'?</prompt>
+    <answer correct="false">קטן מאוד</answer>
+    <answer correct="false">מהיר מאוד</answer>
+    <answer correct="true">גדול מאוד</answer>
+    <answer correct="false">רחוק מאוד</answer>
+    <explanation lang="he">'עצום' פירושו גדול מאוד: 'הישג עצום', 'קהל עצום'.</explanation>
+  </question>
+  <question id="psy_verbal_015" level="1">
+    <prompt lang="he">מה פירוש המילה 'אמיץ'?</prompt>
+    <answer correct="false">מי שאינו מדבר</answer>
+    <answer correct="false">מי שאינו ישן</answer>
+    <answer correct="false">מי שאינו זז</answer>
+    <answer correct="true">מי שאינו פוחד מסכנה</answer>
+    <explanation lang="he">אמיץ הוא מי שאינו נרתע מסכנה ופועל למרות הפחד.</explanation>
+  </question>
+  <question id="psy_verbal_016" level="1">
+    <prompt lang="he">מהו ההפך של המילה 'חרוץ'?</prompt>
+    <answer correct="true">עצלן</answer>
+    <answer correct="false">שקדן</answer>
+    <answer correct="false">מתמיד</answer>
+    <answer correct="false">זריז</answer>
+    <explanation lang="he">חרוץ הוא מי שעובד בשקידה, וההפך שלו עצלן. שקדן ומתמיד הן מילים נרדפות לחרוץ.</explanation>
+  </question>
+  <question id="psy_verbal_017" level="1">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה ל'דיבר'?</prompt>
+    <answer correct="true">שוחח</answer>
+    <answer correct="false">שתק</answer>
+    <answer correct="false">הקשיב</answer>
+    <answer correct="false">כתב</answer>
+    <explanation lang="he">'שוחח' פירושו דיבר עם מישהו, ניהל שיחה. שתק והקשיב הם כמעט ההפך.</explanation>
+  </question>
+  <question id="psy_verbal_018" level="1">
+    <prompt lang="he">מה פירוש הביטוי 'לעיתים רחוקות'?</prompt>
+    <answer correct="false">כל יום</answer>
+    <answer correct="false">תמיד</answer>
+    <answer correct="false">לעיתים קרובות</answer>
+    <answer correct="true">מעט מאוד פעמים</answer>
+    <explanation lang="he">'לעיתים רחוקות' פירושו מעט פעמים, לא הרבה: 'הוא מבקר כאן לעיתים רחוקות'.</explanation>
+  </question>
+  <question id="psy_verbal_019" level="1">
+    <prompt lang="he">השלימו: 'דני היה רעב מאוד, ולכן ___.'</prompt>
+    <answer correct="true">אכל ארוחה גדולה</answer>
+    <answer correct="false">הלך לישון מוקדם</answer>
+    <answer correct="false">שתה כוס מים</answer>
+    <answer correct="false">קרא ספר</answer>
+    <explanation lang="he">'ולכן' מציינת תוצאה: מי שרעב אוכל. שאר האפשרויות אינן תוצאה של רעב.</explanation>
+  </question>
+  <question id="psy_verbal_020" level="1">
+    <prompt lang="he">השלימו: 'בחוץ ירד גשם חזק, ולכן לקחנו ___.'</prompt>
+    <answer correct="false">משקפי שמש</answer>
+    <answer correct="false">כובע קש</answer>
+    <answer correct="false">כדור</answer>
+    <answer correct="true">מטרייה</answer>
+    <explanation lang="he">מטרייה מגינה מפני גשם, ולכן היא התוצאה המתבקשת.</explanation>
+  </question>
+  <question id="psy_verbal_021" level="1">
+    <prompt lang="he">השלימו: 'אף שהיה עייף מאוד, הוא ___.'</prompt>
+    <answer correct="false">הלך לישון</answer>
+    <answer correct="false">נח על הספה</answer>
+    <answer correct="false">פיהק בלי הפסקה</answer>
+    <answer correct="true">המשיך לעבוד</answer>
+    <explanation lang="he">'אף ש' מציין ניגוד: למרות העייפות הוא עשה דבר שאינו מתאים לה – המשיך לעבוד.</explanation>
+  </question>
+  <question id="psy_verbal_022" level="1">
+    <prompt lang="he">השלימו: 'המבחן היה קל במיוחד, ולכן רוב התלמידים ___.'</prompt>
+    <answer correct="false">נכשלו בו</answer>
+    <answer correct="false">לא הגיעו אליו</answer>
+    <answer correct="true">הצליחו בו</answer>
+    <answer correct="false">התלוננו עליו</answer>
+    <explanation lang="he">מבחן קל מוביל להצלחה, ו'ולכן' דורשת תוצאה מתאימה.</explanation>
+  </question>
+  <question id="psy_verbal_023" level="1">
+    <prompt lang="he">השלימו: 'הוא דיבר בשקט רב, כדי ___ את התינוק.'</prompt>
+    <answer correct="false">להעיר</answer>
+    <answer correct="false">לרחוץ</answer>
+    <answer correct="false">להצחיק</answer>
+    <answer correct="true">שלא להעיר</answer>
+    <explanation lang="he">דיבור שקט נועד שלא להפריע לתינוק הישן; 'כדי' מציינת מטרה.</explanation>
+  </question>
+  <question id="psy_verbal_024" level="1">
+    <prompt lang="he">השלימו: 'בקיץ חם מאוד, ואילו בחורף ___.'</prompt>
+    <answer correct="false">חם עוד יותר</answer>
+    <answer correct="false">יבש</answer>
+    <answer correct="true">קר</answer>
+    <answer correct="false">ארוך</answer>
+    <explanation lang="he">'ואילו' מציינת ניגוד: לחום הקיץ מנוגד הקור של החורף.</explanation>
+  </question>
+  <question id="psy_verbal_025" level="1">
+    <prompt lang="he">דני גבוה מרון, ורון גבוה מגיל. מי הנמוך מכולם?</prompt>
+    <answer correct="false">דני</answer>
+    <answer correct="false">רון</answer>
+    <answer correct="false">אי אפשר לדעת</answer>
+    <answer correct="true">גיל</answer>
+    <explanation lang="he">דני גבוה מרון ורון גבוה מגיל, ולכן גיל נמוך משניהם.</explanation>
+  </question>
+  <question id="psy_verbal_026" level="1">
+    <prompt lang="he">כל הכלבים נובחים. רקס הוא כלב. מה נובע מכך?</prompt>
+    <answer correct="false">רקס הוא חתול</answer>
+    <answer correct="false">כל מי שנובח הוא רקס</answer>
+    <answer correct="false">רקס אינו נובח</answer>
+    <answer correct="true">רקס נובח</answer>
+    <explanation lang="he">אם כל הכלבים נובחים ורקס הוא כלב, גם רקס נובח. אין מכאן שכל מי שנובח הוא רקס.</explanation>
+  </question>
+  <question id="psy_verbal_027" level="1">
+    <prompt lang="he">היום יום שלישי. איזה יום יהיה מחרתיים?</prompt>
+    <answer correct="true">חמישי</answer>
+    <answer correct="false">רביעי</answer>
+    <answer correct="false">שישי</answer>
+    <answer correct="false">שני</answer>
+    <explanation lang="he">מחר יהיה יום רביעי, ומחרתיים – יומיים אחרי היום – יהיה יום חמישי.</explanation>
+  </question>
+  <question id="psy_verbal_028" level="1">
+    <prompt lang="he">'מי שיגיע בזמן יקבל מתנה.' רונית הגיעה בזמן. מה נובע?</prompt>
+    <answer correct="false">רונית לא תקבל מתנה</answer>
+    <answer correct="true">רונית תקבל מתנה</answer>
+    <answer correct="false">כולם יקבלו מתנה</answer>
+    <answer correct="false">רונית איחרה</answer>
+    <explanation lang="he">הכלל אומר שכל מי שמגיע בזמן מקבל מתנה, ורונית הגיעה בזמן – לכן היא תקבל מתנה.</explanation>
+  </question>
+  <question id="psy_verbal_029" level="1">
+    <prompt lang="he">'הקיץ היה חם במיוחד, ולכן נמכרו בו יותר גלידות.' מה גרם למכירות הרבות?</prompt>
+    <answer correct="false">המחיר הנמוך</answer>
+    <answer correct="true">החום</answer>
+    <answer correct="false">הטעמים החדשים</answer>
+    <answer correct="false">הפרסומות</answer>
+    <explanation lang="he">המילה 'ולכן' מציגה את החום כסיבה ואת המכירות כתוצאה.</explanation>
+  </question>
+  <question id="psy_verbal_030" level="1">
+    <prompt lang="he">'מחר יהיה טיול, אלא אם כן ירד גשם.' מה יקרה אם ירד גשם?</prompt>
+    <answer correct="false">הטיול יתקיים</answer>
+    <answer correct="false">הטיול יוקדם</answer>
+    <answer correct="false">הטיול יתארך</answer>
+    <answer correct="true">הטיול לא יתקיים</answer>
+    <explanation lang="he">'אלא אם כן' פירושו 'רק אם לא': הגשם הוא המצב שבו הטיול לא יתקיים.</explanation>
+  </question>
+  <question id="psy_verbal_031" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג ציפור : לעוף</prompt>
+    <answer correct="false">חתול : חלב</answer>
+    <answer correct="false">סוס : אורווה</answer>
+    <answer correct="true">דג : לשחות</answer>
+    <answer correct="false">פרה : עשב</answer>
+    <explanation lang="he">ציפור נעה באוויר בעפיפה, כמו שדג נע במים בשחייה: בעל חיים ודרך התנועה שלו.</explanation>
+  </question>
+  <question id="psy_verbal_032" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג מורה : תלמיד</prompt>
+    <answer correct="false">רופא : מחלה</answer>
+    <answer correct="true">מאמן : שחקן</answer>
+    <answer correct="false">טבח : מרק</answer>
+    <answer correct="false">נהג : כביש</answer>
+    <explanation lang="he">מורה מלמד ומדריך אדם, כמו שמאמן מדריך שחקן; בשאר הזוגות אין יחס של מדריך ומודרך.</explanation>
+  </question>
+  <question id="psy_verbal_033" level="1">
+    <prompt lang="he">מה פירוש המילה 'לפתע'?</prompt>
+    <answer correct="false">לאט</answer>
+    <answer correct="false">תמיד</answer>
+    <answer correct="true">פתאום</answer>
+    <answer correct="false">בסוף</answer>
+    <explanation lang="he">'לפתע' פירושו פתאום, בלי הכנה מוקדמת: 'לפתע נשמע רעם'.</explanation>
+  </question>
+  <question id="psy_verbal_034" level="1">
+    <prompt lang="he">השלימו: 'הוא שכח את המפתח בבית, ולכן לא הצליח ___ את המכונית.'</prompt>
+    <answer correct="false">לשטוף</answer>
+    <answer correct="true">להתניע</answer>
+    <answer correct="false">לצבוע</answer>
+    <answer correct="false">לראות</answer>
+    <explanation lang="he">בלי מפתח אי אפשר להתניע את המכונית; לשטוף אותה או לראות אותה אפשר גם בלי מפתח.</explanation>
+  </question>
+  <question id="psy_verbal_035" level="1">
+    <prompt lang="he">בסל יש רק תפוחים ובננות. שלפתי ממנו פרי שאינו תפוח. מה שלפתי?</prompt>
+    <answer correct="false">תפוח</answer>
+    <answer correct="false">תפוז</answer>
+    <answer correct="true">בננה</answer>
+    <answer correct="false">אי אפשר לדעת</answer>
+    <explanation lang="he">בסל יש רק שני סוגי פירות; אם הפרי אינו תפוח, הוא חייב להיות בננה.</explanation>
+  </question>
+  <question id="psy_verbal_036" level="1">
+    <prompt lang="he">'אף ילד בכיתה אינו אוהב מרק.' דנה ילדה בכיתה. מה נובע?</prompt>
+    <answer correct="false">דנה אוהבת מרק</answer>
+    <answer correct="false">כולם אוהבים מרק</answer>
+    <answer correct="true">דנה אינה אוהבת מרק</answer>
+    <answer correct="false">דנה עזבה את הכיתה</answer>
+    <explanation lang="he">'אף ילד' כולל את כל ילדי הכיתה, ולכן גם את דנה: היא אינה אוהבת מרק.</explanation>
+  </question>
+  <question id="psy_verbal_037" level="1">
+    <prompt lang="he">'הספרייה סגורה בכל שבת.' היום שבת. מה נכון?</prompt>
+    <answer correct="true">הספרייה סגורה היום</answer>
+    <answer correct="false">הספרייה פתוחה היום</answer>
+    <answer correct="false">היא סגורה מחר</answer>
+    <answer correct="false">היא נסגרה לתמיד</answer>
+    <explanation lang="he">הכלל חל על כל שבת, והיום שבת – לכן הספרייה סגורה היום. על מחר אין מידע.</explanation>
+  </question>
+  <question id="psy_verbal_038" level="1">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג מפתח : מנעול</prompt>
+    <answer correct="false">כובע : ראש</answer>
+    <answer correct="false">חלון : קיר</answer>
+    <answer correct="true">פותחן : קופסה</answer>
+    <answer correct="false">ספר : מדף</answer>
+    <explanation lang="he">מפתח פותח מנעול, כמו שפותחן פותח קופסה: כלי והדבר שהוא פותח.</explanation>
+  </question>
+  <question id="psy_verbal_039" level="1">
+    <prompt lang="he">מה פירוש המילה 'מבולבל'?</prompt>
+    <answer correct="false">שמח מאוד</answer>
+    <answer correct="false">עייף מאוד</answer>
+    <answer correct="true">שאינו מבין מה קורה</answer>
+    <answer correct="false">שאינו רעב</answer>
+    <explanation lang="he">מבולבל הוא מי שמחשבותיו מעורבבות ואינו מבין מה קורה סביבו.</explanation>
+  </question>
+  <question id="psy_verbal_040" level="1">
+    <prompt lang="he">'הערכה מתאימה לילדים מגיל שש ומעלה.' למי היא אינה מתאימה?</prompt>
+    <answer correct="true">לילד בן ארבע</answer>
+    <answer correct="false">לילדה בת שבע</answer>
+    <answer correct="false">לילד בן תשע</answer>
+    <answer correct="false">לנערה בת שתים־עשרה</answer>
+    <explanation lang="he">'מגיל שש ומעלה' כולל רק ילדים בני שש ויותר; ילד בן ארבע צעיר מדי.</explanation>
+  </question>
+  <question id="psy_verbal_041" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג נגר : עץ</prompt>
+    <answer correct="false">נהג : דרך</answer>
+    <answer correct="false">שוטר : חוק</answer>
+    <answer correct="true">חייט : בד</answer>
+    <answer correct="false">מורה : לוח</answer>
+    <explanation lang="he">נגר עובד בעץ, כמו שחייט עובד בבד: בעל מקצוע והחומר שהוא מעבד.</explanation>
+  </question>
+  <question id="psy_verbal_042" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג עדר : כבשה</prompt>
+    <answer correct="false">יער : צל</answer>
+    <answer correct="true">להקה : זאב</answer>
+    <answer correct="false">מדף : ספר</answer>
+    <answer correct="false">כיתה : מורה</answer>
+    <explanation lang="he">עדר הוא קבוצה של כבשים, כמו שלהקה היא קבוצה של זאבים. כיתה היא קבוצה של תלמידים, לא של מורים.</explanation>
+  </question>
+  <question id="psy_verbal_043" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג בצורת : גשם</prompt>
+    <answer correct="true">רעב : מזון</answer>
+    <answer correct="false">שיטפון : מים</answer>
+    <answer correct="false">חורף : קור</answer>
+    <answer correct="false">ענן : צל</answer>
+    <explanation lang="he">בצורת היא מחסור חמור בגשם, כמו שרעב (מכת רעב) הוא מחסור חמור במזון. שיטפון הוא עודף מים.</explanation>
+  </question>
+  <question id="psy_verbal_044" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג לחש : צעקה</prompt>
+    <answer correct="false">שיחה : דיבור</answer>
+    <answer correct="false">בכי : דמעה</answer>
+    <answer correct="true">טפטוף : מבול</answer>
+    <answer correct="false">צחוק : בדיחה</answer>
+    <explanation lang="he">לחש וצעקה הם שני קצוות של עוצמת הקול, כמו טפטוף ומבול בעוצמת הגשם.</explanation>
+  </question>
+  <question id="psy_verbal_045" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג מדחום : טמפרטורה</prompt>
+    <answer correct="false">מצלמה : תמונה</answer>
+    <answer correct="true">שעון : זמן</answer>
+    <answer correct="false">תנור : לחם</answer>
+    <answer correct="false">מפה : דרך</answer>
+    <explanation lang="he">מדחום מודד טמפרטורה, כמו ששעון מודד זמן: מכשיר והגודל שהוא מודד.</explanation>
+  </question>
+  <question id="psy_verbal_046" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג עיוור : ראייה</prompt>
+    <answer correct="true">חירש : שמיעה</answer>
+    <answer correct="false">חולה : רופא</answer>
+    <answer correct="false">זקן : מקל</answer>
+    <answer correct="false">שמח : חיוך</answer>
+    <explanation lang="he">עיוור הוא מי שאין לו ראייה, כמו שחירש הוא מי שאין לו שמיעה.</explanation>
+  </question>
+  <question id="psy_verbal_047" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג חיטה : לחם</prompt>
+    <answer correct="false">פרה : רפת</answer>
+    <answer correct="false">עץ : יער</answer>
+    <answer correct="false">מים : ים</answer>
+    <answer correct="true">ענבים : יין</answer>
+    <explanation lang="he">מחיטה מכינים לחם, כמו שמענבים מכינים יין: חומר גלם והמוצר שעושים ממנו.</explanation>
+  </question>
+  <question id="psy_verbal_048" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג שופט : פסק דין</prompt>
+    <answer correct="true">רופא : אבחנה</answer>
+    <answer correct="false">עורך דין : לקוח</answer>
+    <answer correct="false">שחקן : קהל</answer>
+    <answer correct="false">מורה : כיתה</answer>
+    <explanation lang="he">שופט קובע פסק דין, כמו שרופא קובע אבחנה: איש מקצוע וההכרעה שהוא נותן.</explanation>
+  </question>
+  <question id="psy_verbal_049" level="2">
+    <prompt lang="he">מה פירוש המילה 'עקשן'?</prompt>
+    <answer correct="false">מי שמוותר בקלות</answer>
+    <answer correct="false">מי שמדבר הרבה</answer>
+    <answer correct="true">מי שאינו מוותר על דעתו</answer>
+    <answer correct="false">מי שאוהב לעזור</answer>
+    <explanation lang="he">עקשן הוא מי שדבק בדעתו ואינו מוכן לוותר עליה, גם מול טיעונים טובים.</explanation>
+  </question>
+  <question id="psy_verbal_050" level="2">
+    <prompt lang="he">מה פירוש המילה 'פזרן'?</prompt>
+    <answer correct="false">מי שחוסך כל שקל</answer>
+    <answer correct="true">מי שמבזבז כסף בקלות</answer>
+    <answer correct="false">מי שמרוויח הרבה</answer>
+    <answer correct="false">מי שאינו קונה דבר</answer>
+    <explanation lang="he">פזרן הוא מי שמוציא כסף ביד רחבה ובלי חשבון; ההפך שלו – חסכן.</explanation>
+  </question>
+  <question id="psy_verbal_051" level="2">
+    <prompt lang="he">מה פירוש המילה 'דברן'?</prompt>
+    <answer correct="false">מי ששותק רוב הזמן</answer>
+    <answer correct="false">מי שמקשיב לאחרים</answer>
+    <answer correct="true">מי שמרבה לדבר</answer>
+    <answer correct="false">מי שכותב היטב</answer>
+    <explanation lang="he">דברן (וגם פטפטן) הוא מי שמרבה לדבר. ההפך שלו – שתקן.</explanation>
+  </question>
+  <question id="psy_verbal_052" level="2">
+    <prompt lang="he">מה פירוש המילה 'אדיש'?</prompt>
+    <answer correct="true">מי שלא אכפת לו</answer>
+    <answer correct="false">מי שמתרגש בקלות</answer>
+    <answer correct="false">מי שכועס מהר</answer>
+    <answer correct="false">מי שמפחד משינוי</answer>
+    <explanation lang="he">אדיש הוא מי שאינו מגלה עניין או רגש כלפי דבר: 'הוא נשאר אדיש לבקשות'.</explanation>
+  </question>
+  <question id="psy_verbal_053" level="2">
+    <prompt lang="he">מה פירוש המילה 'נדיר'?</prompt>
+    <answer correct="false">נפוץ מאוד</answer>
+    <answer correct="true">מצוי לעיתים רחוקות</answer>
+    <answer correct="false">יקר מאוד</answer>
+    <answer correct="false">ישן מאוד</answer>
+    <explanation lang="he">נדיר הוא דבר שמוצאים לעיתים רחוקות: 'בול נדיר', 'מחלה נדירה'. ההפך – נפוץ.</explanation>
+  </question>
+  <question id="psy_verbal_054" level="2">
+    <prompt lang="he">מה פירוש המילה 'מופנם'?</prompt>
+    <answer correct="true">שומר את רגשותיו לעצמו</answer>
+    <answer correct="false">אוהב להיות במרכז</answer>
+    <answer correct="false">מדבר בקול רם</answer>
+    <answer correct="false">כועס על כולם</answer>
+    <explanation lang="he">מופנם הוא מי שמכונס בעצמו ואינו מרבה לשתף אחרים. ההפך – מוחצן.</explanation>
+  </question>
+  <question id="psy_verbal_055" level="2">
+    <prompt lang="he">מה פירוש המילה 'התמהמה'?</prompt>
+    <answer correct="false">מיהר</answer>
+    <answer correct="false">ברח</answer>
+    <answer correct="true">התעכב</answer>
+    <answer correct="false">נעלם</answer>
+    <explanation lang="he">'התמהמה' פירושו התעכב, השתהה ולא מיהר: 'הוא התמהמה ביציאה מהבית'.</explanation>
+  </question>
+  <question id="psy_verbal_056" level="2">
+    <prompt lang="he">מהו ההפך של המילה 'זמני'?</prompt>
+    <answer correct="false">חולף</answer>
+    <answer correct="true">קבוע</answer>
+    <answer correct="false">קצר</answer>
+    <answer correct="false">מהיר</answer>
+    <explanation lang="he">זמני הוא מה שנמשך זמן מוגבל; ההפך הוא קבוע. 'חולף' קרוב דווקא במשמעותו לזמני.</explanation>
+  </question>
+  <question id="psy_verbal_057" level="2">
+    <prompt lang="he">השלימו: 'הסרט היה ___ כל כך, שנרדמתי באמצעו.'</prompt>
+    <answer correct="true">משעמם</answer>
+    <answer correct="false">מרגש</answer>
+    <answer correct="false">מצחיק</answer>
+    <answer correct="false">מפחיד</answer>
+    <explanation lang="he">נרדמים באמצע סרט משעמם; סרט מרגש, מצחיק או מפחיד דווקא שומר על ערנות.</explanation>
+  </question>
+  <question id="psy_verbal_058" level="2">
+    <prompt lang="he">השלימו: 'השחקן נפצע ברגלו, ___ המשיך לשחק עד הסוף.'</prompt>
+    <answer correct="false">ולכן</answer>
+    <answer correct="false">כי</answer>
+    <answer correct="false">כלומר</answer>
+    <answer correct="true">ובכל זאת</answer>
+    <explanation lang="he">המשך המשחק למרות הפציעה הוא ניגוד למצופה, ולכן מתאים 'ובכל זאת'.</explanation>
+  </question>
+  <question id="psy_verbal_059" level="2">
+    <prompt lang="he">השלימו: 'מחיר המוצר עלה, ___ הביקוש לו ירד.'</prompt>
+    <answer correct="false">אף על פי כן</answer>
+    <answer correct="false">למרות זאת</answer>
+    <answer correct="true">ולכן</answer>
+    <answer correct="false">אלא אם כן</answer>
+    <explanation lang="he">עליית מחיר גורמת בדרך כלל לירידה בביקוש – יחס של סיבה ותוצאה, ולכן 'ולכן'.</explanation>
+  </question>
+  <question id="psy_verbal_060" level="2">
+    <prompt lang="he">השלימו: 'החדר היה ___: לא היה בו אפילו כיסא אחד.'</prompt>
+    <answer correct="false">מלא</answer>
+    <answer correct="false">מסודר</answer>
+    <answer correct="true">ריק</answer>
+    <answer correct="false">מואר</answer>
+    <explanation lang="he">אם אין בחדר אפילו כיסא אחד, החדר ריק. הנקודתיים מציגות הסבר למילה החסרה.</explanation>
+  </question>
+  <question id="psy_verbal_061" level="2">
+    <prompt lang="he">השלימו: 'רינה ___ מאוד; היא תמיד מגיעה בזמן לכל פגישה.'</prompt>
+    <answer correct="false">עצלנית</answer>
+    <answer correct="true">דייקנית</answer>
+    <answer correct="false">מבולגנת</answer>
+    <answer correct="false">דברנית</answer>
+    <explanation lang="he">מי שתמיד מגיעה בזמן היא דייקנית; החלק השני של המשפט מסביר את התכונה.</explanation>
+  </question>
+  <question id="psy_verbal_062" level="2">
+    <prompt lang="he">'כל התפוחים בסל אדומים.' שלפתי מהסל פרי ירוק. מה נובע?</prompt>
+    <answer correct="false">הפרי הוא תפוח</answer>
+    <answer correct="true">הפרי אינו תפוח</answer>
+    <answer correct="false">כל הפירות בסל ירוקים</answer>
+    <answer correct="false">בסל אין תפוחים</answer>
+    <explanation lang="he">אילו היה הפרי תפוח, הוא היה אדום. הוא ירוק, ולכן אינו תפוח.</explanation>
+  </question>
+  <question id="psy_verbal_063" level="2">
+    <prompt lang="he">'אם יורד גשם, הכביש רטוב.' הכביש יבש. מה נובע?</prompt>
+    <answer correct="false">יורד גשם</answer>
+    <answer correct="false">הכביש רטוב</answer>
+    <answer correct="true">לא יורד גשם</answer>
+    <answer correct="false">אי אפשר לדעת</answer>
+    <explanation lang="he">אילו ירד גשם, הכביש היה רטוב. הכביש יבש, ולכן לא יורד גשם.</explanation>
+  </question>
+  <question id="psy_verbal_064" level="2">
+    <prompt lang="he">'לא כל התלמידים עברו את המבחן.' מה בהכרח נכון?</prompt>
+    <answer correct="false">כל התלמידים נכשלו</answer>
+    <answer correct="true">לפחות תלמיד אחד נכשל</answer>
+    <answer correct="false">רוב התלמידים נכשלו</answer>
+    <answer correct="false">אף תלמיד לא עבר</answer>
+    <explanation lang="he">'לא כל' פירושו שיש לפחות אחד שלא עבר. אין מכאן שרובם או כולם נכשלו.</explanation>
+  </question>
+  <question id="psy_verbal_065" level="2">
+    <prompt lang="he">'חלק מהציורים בתערוכה הם של דני.' מה בהכרח נכון?</prompt>
+    <answer correct="false">כל הציורים בתערוכה של דני</answer>
+    <answer correct="true">בתערוכה יש לפחות ציור אחד של דני</answer>
+    <answer correct="false">רוב הציורים בתערוכה של דני</answer>
+    <answer correct="false">כל ציורי דני בתערוכה</answer>
+    <explanation lang="he">'חלק' פירושו לפחות אחד; אי אפשר לדעת אם רוב הציורים שלו או אם כל ציוריו מוצגים.</explanation>
+  </question>
+  <question id="psy_verbal_066" level="2">
+    <prompt lang="he">'כל הכרטיסים להופעה אזלו בתוך שעה.' מה סביר להסיק?</prompt>
+    <answer correct="false">ההופעה בוטלה</answer>
+    <answer correct="false">הכרטיסים חולקו חינם</answer>
+    <answer correct="true">היה ביקוש רב לכרטיסים</answer>
+    <answer correct="false">ההופעה תידחה</answer>
+    <explanation lang="he">מכירה מהירה של כל הכרטיסים מעידה על ביקוש רב. שאר האפשרויות אינן נובעות מהמשפט.</explanation>
+  </question>
+  <question id="psy_verbal_067" level="2">
+    <prompt lang="he">'בית הספר ביטל את הטיול בגלל תחזית לסערה.' מדוע בוטל הטיול?</prompt>
+    <answer correct="true">כי צפוי מזג אוויר סוער</answer>
+    <answer correct="false">כי חסרו מדריכים</answer>
+    <answer correct="false">כי העלות גבוהה</answer>
+    <answer correct="false">כי נרשמו מעטים</answer>
+    <explanation lang="he">'בגלל' מציגה את הסיבה: תחזית לסערה, כלומר צפוי מזג אוויר סוער.</explanation>
+  </question>
+  <question id="psy_verbal_068" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג מטרייה : גשם</prompt>
+    <answer correct="false">כובע : ראש</answer>
+    <answer correct="true">קרם הגנה : שמש</answer>
+    <answer correct="false">מעיל : כפתור</answer>
+    <answer correct="false">כוס : מים</answer>
+    <explanation lang="he">מטרייה מגינה מפני הגשם, כמו שקרם הגנה מגן מפני השמש.</explanation>
+  </question>
+  <question id="psy_verbal_069" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג ספרייה : ספרים</prompt>
+    <answer correct="false">מטבח : טבח</answer>
+    <answer correct="false">בית ספר : מורה</answer>
+    <answer correct="true">ארכיון : מסמכים</answer>
+    <answer correct="false">גן : שער</answer>
+    <explanation lang="he">בספרייה שמורים ספרים, כמו שבארכיון שמורים מסמכים: מקום ואוסף הפריטים שבו.</explanation>
+  </question>
+  <question id="psy_verbal_070" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג זחל : פרפר</prompt>
+    <answer correct="false">גוזל : קן</answer>
+    <answer correct="false">ביצה : קליפה</answer>
+    <answer correct="false">פרח : דבורה</answer>
+    <answer correct="true">ראשן : צפרדע</answer>
+    <explanation lang="he">זחל מתפתח לפרפר, כמו שראשן מתפתח לצפרדע: שלב מוקדם ובעל החיים הבוגר.</explanation>
+  </question>
+  <question id="psy_verbal_071" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג ציוץ : ציפור</prompt>
+    <answer correct="false">נוצה : תרנגול</answer>
+    <answer correct="false">קן : דרור</answer>
+    <answer correct="true">נביחה : כלב</answer>
+    <answer correct="false">חלב : פרה</answer>
+    <explanation lang="he">ציוץ הוא הקול של הציפור, כמו שנביחה היא הקול של הכלב.</explanation>
+  </question>
+  <question id="psy_verbal_072" level="2">
+    <prompt lang="he">מה פירוש המילה 'תמים'?</prompt>
+    <answer correct="false">מי שמחפש תמיד רווח</answer>
+    <answer correct="false">מי שחושד בכולם</answer>
+    <answer correct="false">מי שפוגע באחרים</answer>
+    <answer correct="true">מי שמאמין לכולם בקלות</answer>
+    <explanation lang="he">תמים הוא מי שאין בו ערמה ונוטה להאמין לכל דבר; ההפך – ערמומי או חשדן.</explanation>
+  </question>
+  <question id="psy_verbal_073" level="2">
+    <prompt lang="he">'כל השחקנים בקבוצה מעל גיל 18.' יוסי בן 16. מה נובע?</prompt>
+    <answer correct="true">יוסי אינו שחקן בקבוצה</answer>
+    <answer correct="false">יוסי שחקן בקבוצה</answer>
+    <answer correct="false">יוסי מאמן הקבוצה</answer>
+    <answer correct="false">בקבוצה אין שחקנים</answer>
+    <explanation lang="he">אילו היה יוסי שחקן בקבוצה, הוא היה מעל גיל 18. הוא בן 16, ולכן אינו שחקן בה.</explanation>
+  </question>
+  <question id="psy_verbal_074" level="2">
+    <prompt lang="he">'רק בעלי כרטיס נכנסו לאולם.' לנועה לא היה כרטיס. מה נובע?</prompt>
+    <answer correct="false">נועה נכנסה לאולם</answer>
+    <answer correct="false">כולם נכנסו לאולם</answer>
+    <answer correct="false">האולם היה ריק</answer>
+    <answer correct="true">נועה לא נכנסה לאולם</answer>
+    <explanation lang="he">'רק בעלי כרטיס' פירושו שכרטיס היה תנאי הכרחי לכניסה; בלי כרטיס נועה לא נכנסה.</explanation>
+  </question>
+  <question id="psy_verbal_075" level="2">
+    <prompt lang="he">השלימו: '___ שהוא התאמן כל יום, הוא לא הצליח לנצח.'</prompt>
+    <answer correct="true">אף</answer>
+    <answer correct="false">מפני</answer>
+    <answer correct="false">כיוון</answer>
+    <answer correct="false">מאחר</answer>
+    <explanation lang="he">אימון יומי צפוי להוביל לניצחון, והוא לא ניצח – ניגוד למצופה, ולכן 'אף ש' (ויתור).</explanation>
+  </question>
+  <question id="psy_verbal_076" level="2">
+    <prompt lang="he">איזו מילה קרובה ביותר במשמעותה ל'מוכשר'?</prompt>
+    <answer correct="false">חרוץ</answer>
+    <answer correct="true">כישרוני</answer>
+    <answer correct="false">מנומס</answer>
+    <answer correct="false">בעל ניסיון</answer>
+    <explanation lang="he">'מוכשר' ו'כישרוני' פירושם בעל כישרון. חרוץ פירושו עובד קשה – תכונה אחרת.</explanation>
+  </question>
+  <question id="psy_verbal_077" level="2">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג מסמר : פטיש</prompt>
+    <answer correct="true">בורג : מברג</answer>
+    <answer correct="false">מסור : עץ</answer>
+    <answer correct="false">מחט : חוט</answer>
+    <answer correct="false">מכחול : קנבס</answer>
+    <explanation lang="he">פטיש תוקע מסמר, כמו שמברג מבריג בורג: הדבר המוחדר והכלי שמחדיר אותו.</explanation>
+  </question>
+  <question id="psy_verbal_078" level="2">
+    <prompt lang="he">השלימו: 'הוא היה ___ כל כך, שנתן את כל כספו לעניים.'</prompt>
+    <answer correct="true">נדיב</answer>
+    <answer correct="false">קמצן</answer>
+    <answer correct="false">עצלן</answer>
+    <answer correct="false">עצוב</answer>
+    <explanation lang="he">נתינת כל הכסף לעניים היא תוצאה של נדיבות; קמצן היה עושה את ההפך.</explanation>
+  </question>
+  <question id="psy_verbal_079" level="2">
+    <prompt lang="he">ארבעה רצים התחרו. דני לא סיים ראשון וגם לא אחרון. באיזה מקום ייתכן שסיים?</prompt>
+    <answer correct="false">ראשון</answer>
+    <answer correct="true">שני או שלישי</answer>
+    <answer correct="false">רביעי</answer>
+    <answer correct="false">ראשון או רביעי</answer>
+    <explanation lang="he">מתוך ארבעה מקומות נשללו הראשון והאחרון (הרביעי), ולכן נשארו השני או השלישי.</explanation>
+  </question>
+  <question id="psy_verbal_080" level="2">
+    <prompt lang="he">'הכניסה חינם לילדים עד גיל 5 ולמבוגרים מעל גיל 65.' מי ישלם על הכניסה?</prompt>
+    <answer correct="true">אישה בת 40</answer>
+    <answer correct="false">ילד בן 3</answer>
+    <answer correct="false">גבר בן 70</answer>
+    <answer correct="false">תינוקת בת שנה</answer>
+    <explanation lang="he">רק ילדים עד גיל 5 ומבוגרים מעל 65 נכנסים חינם; אישה בת 40 אינה באף אחת מהקבוצות.</explanation>
+  </question>
+  <question id="psy_verbal_081" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג חרב : נדן</prompt>
+    <answer correct="false">מצלמה : תצלום</answer>
+    <answer correct="false">מפתח : דלת</answer>
+    <answer correct="false">עט : דיו</answer>
+    <answer correct="true">מכתב : מעטפה</answer>
+    <explanation lang="he">את החרב מכניסים לנדן כדי לשמור עליה, כמו שאת המכתב מכניסים למעטפה: חפץ והעטיפה שלו.</explanation>
+  </question>
+  <question id="psy_verbal_082" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג אוטובוס : נוסעים</prompt>
+    <answer correct="false">כביש : מכוניות</answer>
+    <answer correct="false">תחנה : רכבות</answer>
+    <answer correct="false">נהג : הגה</answer>
+    <answer correct="true">מכלית : דלק</answer>
+    <explanation lang="he">אוטובוס מוביל נוסעים, כמו שמכלית מובילה דלק: כלי תחבורה והמטען שהוא נושא.</explanation>
+  </question>
+  <question id="psy_verbal_083" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג שעון מעורר : השכמה</prompt>
+    <answer correct="false">שולחן מטבח : רגל</answer>
+    <answer correct="false">ספר : עמוד</answer>
+    <answer correct="true">פנס : תאורה</answer>
+    <answer correct="false">מיטה : סדין</answer>
+    <explanation lang="he">שעון מעורר נועד להשכמה, כמו שפנס נועד לתאורה: מכשיר והתפקיד שלשמו נוצר.</explanation>
+  </question>
+  <question id="psy_verbal_084" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג פצע : תחבושת</prompt>
+    <answer correct="false">מחלה : חום</answer>
+    <answer correct="false">רופא : תרופה</answer>
+    <answer correct="true">שבר : גבס</answer>
+    <answer correct="false">כאב : דמעה</answer>
+    <explanation lang="he">על פצע שמים תחבושת ועל שבר שמים גבס: פגיעה ומה שמכסה ומגן עליה בזמן ההחלמה.</explanation>
+  </question>
+  <question id="psy_verbal_085" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג אטלס : מפות</prompt>
+    <answer correct="true">אלבום : תמונות</answer>
+    <answer correct="false">עיפרון : רישום</answer>
+    <answer correct="false">תנור : עוגה</answer>
+    <answer correct="false">מדף : קיר</answer>
+    <explanation lang="he">אטלס הוא ספר שמכנס מפות, כמו שאלבום מכנס תמונות: אוסף והפריטים שבו.</explanation>
+  </question>
+  <question id="psy_verbal_086" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג פחד : אימה</prompt>
+    <answer correct="false">אהבה : שנאה</answer>
+    <answer correct="false">עצב : דמעה</answer>
+    <answer correct="true">כעס : זעם</answer>
+    <answer correct="false">שמחה : צחוק</answer>
+    <explanation lang="he">אימה היא פחד עז מאוד, כמו שזעם הוא כעס עז מאוד: אותו רגש בעוצמה גבוהה יותר.</explanation>
+  </question>
+  <question id="psy_verbal_087" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג נמלה : חרוצה</prompt>
+    <answer correct="false">פיל : חדק</answer>
+    <answer correct="false">כלב : רצועה</answer>
+    <answer correct="false">דג : מים</answer>
+    <answer correct="true">שועל : ערמומי</answer>
+    <explanation lang="he">במשלים הנמלה מסמלת חריצות והשועל מסמל ערמומיות: בעל חיים ותכונת אופי המיוחסת לו.</explanation>
+  </question>
+  <question id="psy_verbal_088" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג שוטר : פושע</prompt>
+    <answer correct="false">רועה : כבשה</answer>
+    <answer correct="true">חתול : עכבר</answer>
+    <answer correct="false">מורה : תלמיד</answer>
+    <answer correct="false">שופט : חוק</answer>
+    <explanation lang="he">השוטר רודף אחרי הפושע כדי לתפוס אותו, כמו שהחתול רודף אחרי העכבר.</explanation>
+  </question>
+  <question id="psy_verbal_089" level="3">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג כלא : אסיר</prompt>
+    <answer correct="false">בית : משפחה</answer>
+    <answer correct="false">חנות : מוכר</answer>
+    <answer correct="false">ספרייה : קורא</answer>
+    <answer correct="true">כלוב : ציפור</answer>
+    <explanation lang="he">בכלא מוחזק אסיר בניגוד לרצונו, כמו שבכלוב מוחזקת ציפור.</explanation>
+  </question>
+  <question id="psy_verbal_090" level="3">
+    <prompt lang="he">מה פירוש המילה 'שאנן'?</prompt>
+    <answer correct="false">חושש מכל דבר שעלול לקרות</answer>
+    <answer correct="true">רגוע ובטוח מדי בעצמו</answer>
+    <answer correct="false">כועס ונרגז</answer>
+    <answer correct="false">עצוב ומדוכא</answer>
+    <explanation lang="he">שאנן הוא מי שרגוע ובטוח במצבו, לעיתים יותר מדי ובלי לחשוש מסכנה.</explanation>
+  </question>
+  <question id="psy_verbal_091" level="3">
+    <prompt lang="he">מה פירוש המילה 'זחוח'?</prompt>
+    <answer correct="false">ביישן ונבוך</answer>
+    <answer correct="false">עני וחסר כול</answer>
+    <answer correct="false">עייף ומותש</answer>
+    <answer correct="true">מרוצה מעצמו ויהיר</answer>
+    <explanation lang="he">זחוח הוא מי שמפגין שביעות רצון עצמית וגאווה: 'חיוך זחוח'.</explanation>
+  </question>
+  <question id="psy_verbal_092" level="3">
+    <prompt lang="he">מה פירוש המילה 'חנפן'?</prompt>
+    <answer correct="false">מי שאומר תמיד את האמת בפנים</answer>
+    <answer correct="true">מי שמחמיא כדי לזכות בטובה</answer>
+    <answer correct="false">מי שמתלונן על הכול</answer>
+    <answer correct="false">מי שמתבודד</answer>
+    <explanation lang="he">חנפן מחמיא מחמאות מוגזמות ולא כנות, כדי לזכות ביחס טוב או בטובה.</explanation>
+  </question>
+  <question id="psy_verbal_093" level="3">
+    <prompt lang="he">מה פירוש המילה 'צייקן'?</prompt>
+    <answer correct="false">נדיב</answer>
+    <answer correct="true">קמצן</answer>
+    <answer correct="false">עשיר</answer>
+    <answer correct="false">עצלן</answer>
+    <explanation lang="he">צייקן הוא קמצן, מי שמתקשה להוציא כסף ולתת לאחרים.</explanation>
+  </question>
+  <question id="psy_verbal_094" level="3">
+    <prompt lang="he">מה פירוש המילה 'נמהר'?</prompt>
+    <answer correct="true">פועל בחיפזון ובלי מחשבה</answer>
+    <answer correct="false">פועל לאט ובזהירות</answer>
+    <answer correct="false">אינו פועל כלל</answer>
+    <answer correct="false">פועל רק לפי הוראות מפורטות</answer>
+    <explanation lang="he">נמהר הוא מי שממהר לפעול לפני שחשב היטב: 'החלטה נמהרת'.</explanation>
+  </question>
+  <question id="psy_verbal_095" level="3">
+    <prompt lang="he">מה פירוש המילה 'סלחן'?</prompt>
+    <answer correct="false">מי שנוטר טינה</answer>
+    <answer correct="false">מי שמעניש בחומרה</answer>
+    <answer correct="false">מי שמתנקם</answer>
+    <answer correct="true">מי שסולח בקלות</answer>
+    <explanation lang="he">סלחן הוא מי שנוטה לסלוח ולוותר ואינו מחמיר עם אחרים.</explanation>
+  </question>
+  <question id="psy_verbal_096" level="3">
+    <prompt lang="he">מה פירוש המילה 'הפציר'?</prompt>
+    <answer correct="false">סירב בתוקף</answer>
+    <answer correct="false">שאל שאלה אחת בנימוס</answer>
+    <answer correct="true">ביקש שוב ושוב בתחינה</answer>
+    <answer correct="false">דרש באיום</answer>
+    <explanation lang="he">'הפציר' פירושו ביקש בתחינה ובעקשנות, שוב ושוב: 'הוא הפציר בה להישאר'.</explanation>
+  </question>
+  <question id="psy_verbal_097" level="3">
+    <prompt lang="he">מה פירוש 'התנער' במשפט 'השר התנער מאחריות'?</prompt>
+    <answer correct="false">קיבל אותה על עצמו</answer>
+    <answer correct="false">חלק אותה עם כל האחרים</answer>
+    <answer correct="true">דחה אותה מעליו</answer>
+    <answer correct="false">הגדיל אותה</answer>
+    <explanation lang="he">'התנער מ־' פירושו דחה מעליו, סירב להכיר בקשר שלו לדבר.</explanation>
+  </question>
+  <question id="psy_verbal_098" level="3">
+    <prompt lang="he">מה פירוש הצירוף 'מורת רוח'?</prompt>
+    <answer correct="true">אי שביעות רצון</answer>
+    <answer correct="false">שמחה גדולה ומתפרצת</answer>
+    <answer correct="false">עייפות</answer>
+    <answer correct="false">סקרנות</answer>
+    <explanation lang="he">'מורת רוח' היא אי שביעות רצון, כעס שקט: 'הוא הביע מורת רוח מההחלטה'. ההפך – קורת רוח.</explanation>
+  </question>
+  <question id="psy_verbal_099" level="3">
+    <prompt lang="he">מהו ההפך של המילה 'ענוותן'?</prompt>
+    <answer correct="false">צנוע</answer>
+    <answer correct="false">ביישן</answer>
+    <answer correct="false">שקט</answer>
+    <answer correct="true">יהיר</answer>
+    <explanation lang="he">ענוותן הוא צנוע ואינו מתגאה; ההפך – יהיר. 'צנוע' היא מילה נרדפת לענוותן.</explanation>
+  </question>
+  <question id="psy_verbal_100" level="3">
+    <prompt lang="he">מהו ההפך של המילה 'קפדן'?</prompt>
+    <answer correct="false">דייקן</answer>
+    <answer correct="false">מסודר</answer>
+    <answer correct="false">זהיר</answer>
+    <answer correct="true">רשלן</answer>
+    <explanation lang="he">קפדן מקפיד על כל פרט; ההפך – רשלן, מי שעושה דברים ברישול ובלי תשומת לב.</explanation>
+  </question>
+  <question id="psy_verbal_101" level="3">
+    <prompt lang="he">מה פירוש המילה 'פולמוס'?</prompt>
+    <answer correct="true">ויכוח ציבורי חריף</answer>
+    <answer correct="false">הסכמה כללית</answer>
+    <answer correct="false">טקס חגיגי</answer>
+    <answer correct="false">הרצאה ארוכה ומשעממת</answer>
+    <explanation lang="he">פולמוס הוא ויכוח חריף, בדרך כלל ציבורי ובכתב: 'פולמוס סוער התנהל בעיתונות'.</explanation>
+  </question>
+  <question id="psy_verbal_102" level="3">
+    <prompt lang="he">השלימו: 'הנאשם ___ את כל ההאשמות וטען שהוא חף מפשע.'</prompt>
+    <answer correct="false">אישר</answer>
+    <answer correct="true">הכחיש</answer>
+    <answer correct="false">קיבל</answer>
+    <answer correct="false">פרסם</answer>
+    <explanation lang="he">מי שטוען שהוא חף מפשע מכחיש את ההאשמות, כלומר טוען שאינן נכונות.</explanation>
+  </question>
+  <question id="psy_verbal_103" level="3">
+    <prompt lang="he">השלימו: 'הוויכוח היה ___ כל כך, ששני הצדדים יצאו מהחדר בכעס.'</prompt>
+    <answer correct="false">רגוע</answer>
+    <answer correct="false">קצר</answer>
+    <answer correct="false">משעשע</answer>
+    <answer correct="true">סוער</answer>
+    <explanation lang="he">יציאה בכעס היא תוצאה של ויכוח סוער; ויכוח רגוע או משעשע לא היה מוביל לכך.</explanation>
+  </question>
+  <question id="psy_verbal_104" level="3">
+    <prompt lang="he">השלימו: 'החוקר הציג ממצאים ___, ולכן איש לא ערער על מסקנותיו.'</prompt>
+    <answer correct="false">מפוקפקים</answer>
+    <answer correct="true">חד־משמעיים</answer>
+    <answer correct="false">חלקיים בלבד</answer>
+    <answer correct="false">סותרים</answer>
+    <explanation lang="he">רק ממצאים ברורים וחד־משמעיים מונעים ערעור על המסקנות; 'ולכן' מחייבת סיבה מתאימה.</explanation>
+  </question>
+  <question id="psy_verbal_105" level="3">
+    <prompt lang="he">השלימו: 'בניגוד לאחיו ה___, יואב שקט ומעדיף להיות לבד.'</prompt>
+    <answer correct="false">ביישן</answer>
+    <answer correct="false">מופנם</answer>
+    <answer correct="true">חברותי</answer>
+    <answer correct="false">שתקן</answer>
+    <explanation lang="he">'בניגוד ל־' דורש תכונה הפוכה לשקט ולבדידות של יואב – חברותי. השאר דומות ליואב.</explanation>
+  </question>
+  <question id="psy_verbal_106" level="3">
+    <prompt lang="he">השלימו: 'למרות ___ של המאמן, הקבוצה המשיכה להפסיד.'</prompt>
+    <answer correct="false">עצלותו</answer>
+    <answer correct="true">מאמציו</answer>
+    <answer correct="false">היעדרותו</answer>
+    <answer correct="false">כישלונותיו</answer>
+    <explanation lang="he">'למרות' מציינת ניגוד: המאמן התאמץ, ובכל זאת הקבוצה הפסידה. עצלות או היעדרות היו מסבירות את ההפסד.</explanation>
+  </question>
+  <question id="psy_verbal_107" level="3">
+    <prompt lang="he">השלימו: 'הנאום היה ___: הוא נמשך שלוש שעות ואיש לא זכר ממנו דבר.'</prompt>
+    <answer correct="false">קצר וקולע</answer>
+    <answer correct="true">ארכני ומשמים</answer>
+    <answer correct="false">מרגש ומעורר השראה</answer>
+    <answer correct="false">תמציתי וברור</answer>
+    <explanation lang="he">נאום של שלוש שעות שאיש אינו זוכר הוא ארכני (ארוך מדי) ומשמים (משעמם).</explanation>
+  </question>
+  <question id="psy_verbal_108" level="3">
+    <prompt lang="he">השלימו: 'הממשלה ___ את הגבלות התנועה, ולכן הכבישים התמלאו שוב.'</prompt>
+    <answer correct="false">החמירה</answer>
+    <answer correct="false">הטילה</answer>
+    <answer correct="false">הרחיבה</answer>
+    <answer correct="true">הסירה</answer>
+    <explanation lang="he">הכבישים התמלאו כי אפשר היה שוב לנסוע – ההגבלות הוסרו. החמרה או הרחבה היו מרוקנות אותם.</explanation>
+  </question>
+  <question id="psy_verbal_109" level="3">
+    <prompt lang="he">השלימו: 'הוא נוהג לאחר, אך הפעם, ___, הגיע ראשון.'</prompt>
+    <answer correct="true">באופן חריג</answer>
+    <answer correct="false">כרגיל</answer>
+    <answer correct="false">כצפוי</answer>
+    <answer correct="false">כמנהגו הקבוע</answer>
+    <explanation lang="he">המילה 'אך' מציגה ניגוד להרגלו לאחר, ולכן ההגעה המוקדמת הייתה חריגה.</explanation>
+  </question>
+  <question id="psy_verbal_110" level="3">
+    <prompt lang="he">'כל מי שמתאמן מתחזק.' רון התחזק. מה נכון?</prompt>
+    <answer correct="false">רון בהכרח התאמן</answer>
+    <answer correct="false">רון לא התאמן</answer>
+    <answer correct="false">רון יפסיק להתאמן</answer>
+    <answer correct="true">ייתכן שרון התאמן</answer>
+    <explanation lang="he">הכלל אומר שאימון מביא להתחזקות, אך לא שזו הדרך היחידה. לכן ייתכן שרון התאמן, אך לא בהכרח.</explanation>
+  </question>
+  <question id="psy_verbal_111" level="3">
+    <prompt lang="he">'כל הסטודנטים בקורס קראו את הספר, וחלקם אהבו אותו.' מה בהכרח נכון?</prompt>
+    <answer correct="true">יש מי שקרא את הספר ואהב אותו</answer>
+    <answer correct="false">כל הסטודנטים אהבו את הספר</answer>
+    <answer correct="false">איש לא אהב את הספר</answer>
+    <answer correct="false">רק סטודנטים בקורס קראו את הספר</answer>
+    <explanation lang="he">הסטודנטים שאהבו את הספר גם קראו אותו, ולכן יש לפחות אדם אחד שקרא את הספר ואהב אותו.</explanation>
+  </question>
+  <question id="psy_verbal_112" level="3">
+    <prompt lang="he">'אף משורר אינו עשיר. חלק מהמורים הם משוררים.' מה בהכרח נכון?</prompt>
+    <answer correct="false">אף מורה אינו עשיר</answer>
+    <answer correct="true">חלק מהמורים אינם עשירים</answer>
+    <answer correct="false">כל המורים הם משוררים עניים</answer>
+    <answer correct="false">חלק מהעשירים הם מורים</answer>
+    <explanation lang="he">המורים שהם משוררים אינם עשירים, ולכן לפחות חלק מהמורים אינם עשירים. על שאר המורים אין מידע.</explanation>
+  </question>
+  <question id="psy_verbal_113" level="3">
+    <prompt lang="he">דני, רון וגיל הם רופא, טבח ונהג. דני אינו הרופא; רון אינו הרופא ואינו הטבח. מה דני?</prompt>
+    <answer correct="true">טבח</answer>
+    <answer correct="false">רופא</answer>
+    <answer correct="false">נהג</answer>
+    <answer correct="false">אי אפשר לדעת</answer>
+    <explanation lang="he">רון אינו רופא ואינו טבח, ולכן הוא הנהג. דני אינו הרופא, ולכן הוא הטבח, וגיל הוא הרופא.</explanation>
+  </question>
+  <question id="psy_verbal_114" level="3">
+    <prompt lang="he">מהי השלילה של הטענה 'כל הציפורים עפות'?</prompt>
+    <answer correct="false">אף ציפור אינה עפה</answer>
+    <answer correct="true">יש ציפור שאינה עפה</answer>
+    <answer correct="false">רק ציפורים עפות</answer>
+    <answer correct="false">רוב הציפורים אינן יכולות לעוף</answer>
+    <explanation lang="he">כדי לשלול 'כל X הם Y' די בדוגמה נגדית אחת: יש לפחות ציפור אחת שאינה עפה.</explanation>
+  </question>
+  <question id="psy_verbal_115" level="3">
+    <prompt lang="he">חמישה בתים עומדים בשורה. הבית של דנה הוא השני משמאל. מה מקומו מימין?</prompt>
+    <answer correct="false">השני</answer>
+    <answer correct="false">השלישי</answer>
+    <answer correct="true">הרביעי</answer>
+    <answer correct="false">החמישי</answer>
+    <explanation lang="he">בשורה של חמישה בתים, השני משמאל הוא הרביעי מימין (5 פחות 2, ועוד 1).</explanation>
+  </question>
+  <question id="psy_verbal_116" level="3">
+    <prompt lang="he">'רוב התושבים תמכו בתוכנית, אך היא נדחתה.' מה אפשר להסיק?</prompt>
+    <answer correct="false">רוב התושבים התנגדו לה</answer>
+    <answer correct="false">איש לא תמך בתוכנית</answer>
+    <answer correct="false">בסוף התוכנית אושרה פה אחד</answer>
+    <answer correct="true">תמיכת הרוב לא הכריעה</answer>
+    <explanation lang="he">התוכנית נדחתה למרות תמיכת הרוב, ולכן תמיכה זו לא היא שהכריעה את ההחלטה.</explanation>
+  </question>
+  <question id="psy_verbal_117" level="3">
+    <prompt lang="he">'הרופא המליץ להפחית מלח, כי לחץ הדם של המטופל גבוה.' על מה מבוססת ההמלצה?</prompt>
+    <answer correct="true">הפחתת מלח עשויה להוריד לחץ דם</answer>
+    <answer correct="false">מלח משפר את טעם האוכל</answer>
+    <answer correct="false">לחץ דם גבוה אינו מסוכן כלל לבריאות</answer>
+    <answer correct="false">המטופל אוהב אוכל מלוח</answer>
+    <explanation lang="he">ההמלצה הגיונית רק אם מניחים שהפחתת מלח עשויה להוריד את לחץ הדם הגבוה.</explanation>
+  </question>
+  <question id="psy_verbal_118" level="3">
+    <prompt lang="he">'הסופר כתב בשפה פשוטה, כדי שגם ילדים יבינו את הספר.' מה מטרת הפשטות?</prompt>
+    <answer correct="false">לקצר את הספר</answer>
+    <answer correct="false">לחסוך בהוצאות</answer>
+    <answer correct="false">להרשים את המבקרים</answer>
+    <answer correct="true">שגם ילדים יבינו</answer>
+    <explanation lang="he">'כדי ש־' מציגה את המטרה: שגם ילדים יוכלו להבין את הספר.</explanation>
+  </question>
+  <question id="psy_verbal_119" level="3">
+    <prompt lang="he">'הסופר מרבה לתאר את הטבע, אך כמעט אינו מתאר את דמויותיו.' מה נכון?</prompt>
+    <answer correct="true">תיאורי הטבע תופסים מקום רב יותר</answer>
+    <answer correct="false">הסופר אינו אוהב טבע</answer>
+    <answer correct="false">הדמויות מתוארות בפירוט רב ובהרחבה</answer>
+    <answer correct="false">בספר אין דמויות</answer>
+    <explanation lang="he">הסופר מרבה בתיאורי טבע ומעט בתיאורי דמויות, ולכן לטבע ניתן מקום רב יותר. יש בספר דמויות, אך הן מתוארות מעט.</explanation>
+  </question>
+  <question id="psy_verbal_120" level="3">
+    <prompt lang="he">'החנות פתוחה כל היום מראשון עד חמישי, ובשישי רק בבוקר.' מתי אי אפשר לקנות בה?</prompt>
+    <answer correct="false">ביום שני בצהריים</answer>
+    <answer correct="false">ביום שישי בבוקר</answer>
+    <answer correct="true">ביום שישי בערב</answer>
+    <answer correct="false">ביום שלישי בבוקר</answer>
+    <explanation lang="he">בשישי החנות פתוחה רק בבוקר, ולכן בערב היא סגורה. בשאר המועדים המוצעים היא פתוחה.</explanation>
+  </question>
+  <question id="psy_verbal_121" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג שכנוע : הסכמה</prompt>
+    <answer correct="false">ריצה : תשישות</answer>
+    <answer correct="false">שינה : חלום</answer>
+    <answer correct="false">אכילה : צלחת</answer>
+    <answer correct="true">חיפוש : מציאה</answer>
+    <explanation lang="he">שכנוע נועד להשיג הסכמה, כמו שחיפוש נועד להביא למציאה: מאמץ והתוצאה שאליה הוא מכוון. תשישות היא תוצאת לוואי.</explanation>
+  </question>
+  <question id="psy_verbal_122" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג תרופה : מחלה</prompt>
+    <answer correct="false">אש : עשן</answer>
+    <answer correct="false">גשם : ענן סערה</answer>
+    <answer correct="false">שמש : חום</answer>
+    <answer correct="true">מים : צמא</answer>
+    <explanation lang="he">תרופה מרפאת מחלה, כמו שמים מרווים צמא: דבר שמבטל מצב לא רצוי שכבר קיים.</explanation>
+  </question>
+  <question id="psy_verbal_123" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג חיסון : מחלה</prompt>
+    <answer correct="false">תרופה : כאב</answer>
+    <answer correct="true">מעקה : נפילה</answer>
+    <answer correct="false">מפתח : דלת</answer>
+    <answer correct="false">אזעקה : רעש</answer>
+    <explanation lang="he">חיסון מונע מחלה מראש, כמו שמעקה מונע נפילה. תרופה נגד כאב פועלת רק אחרי שהכאב כבר הופיע.</explanation>
+  </question>
+  <question id="psy_verbal_124" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג פחדן : אומץ</prompt>
+    <answer correct="false">גיבור : מלחמה</answer>
+    <answer correct="true">קמצן : נדיבות</answer>
+    <answer correct="false">גננת : סבלנות</answer>
+    <answer correct="false">עשיר : כסף</answer>
+    <explanation lang="he">לפחדן חסר אומץ, כמו שלקמצן חסרה נדיבות: אדם ותכונה שאין בו. לעשיר דווקא יש כסף רב.</explanation>
+  </question>
+  <question id="psy_verbal_125" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג סנגור : קטגור</prompt>
+    <answer correct="false">מורה : מנהל</answer>
+    <answer correct="false">רופא : אח</answer>
+    <answer correct="false">טייס : דייל</answer>
+    <answer correct="true">תוקף : מגן</answer>
+    <explanation lang="he">במשפט הסנגור מגן על הנאשם והקטגור תוקף אותו – שני צדדים יריבים, כמו תוקף ומגן במשחק.</explanation>
+  </question>
+  <question id="psy_verbal_126" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג מגדלור : ספינה</prompt>
+    <answer correct="false">גשר : נהר</answer>
+    <answer correct="false">מפרש : רוח</answer>
+    <answer correct="false">עוגן : קרקעית הים</answer>
+    <answer correct="true">תמרור : נהג</answer>
+    <explanation lang="he">מגדלור מכוון ספינות בדרכן, כמו שתמרור מכוון נהגים: אמצעי הכוונה ומי שנעזר בו.</explanation>
+  </question>
+  <question id="psy_verbal_127" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג מומחה : בקיאות</prompt>
+    <answer correct="true">טירון : חוסר ניסיון</answer>
+    <answer correct="false">מנהל : משרד</answer>
+    <answer correct="false">סטודנט : מבחן</answer>
+    <answer correct="false">אמן : מכחול</answer>
+    <explanation lang="he">מומחה מאופיין בבקיאות, כמו שטירון מאופיין בחוסר ניסיון: אדם והתכונה שמגדירה אותו.</explanation>
+  </question>
+  <question id="psy_verbal_128" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג שיר : בית</prompt>
+    <answer correct="false">תמונה : מסגרת</answer>
+    <answer correct="false">סיפור : סופר</answer>
+    <answer correct="false">אוכל : מתכון</answer>
+    <answer correct="true">מחזה : מערכה</answer>
+    <explanation lang="he">שיר מחולק לבתים, כמו שמחזה מחולק למערכות: יצירה והיחידות שמהן היא בנויה.</explanation>
+  </question>
+  <question id="psy_verbal_129" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג דיפלומט : טקט</prompt>
+    <answer correct="false">שחקן : במה</answer>
+    <answer correct="false">טייס : מטוס קרב</answer>
+    <answer correct="true">מנתח : יד יציבה</answer>
+    <answer correct="false">מורה : לוח</answer>
+    <explanation lang="he">דיפלומט זקוק לטקט כדי לעבוד היטב, כמו שמנתח זקוק ליד יציבה: מקצוע ותכונה שהוא דורש.</explanation>
+  </question>
+  <question id="psy_verbal_130" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג ארכיאולוג : חפירה</prompt>
+    <answer correct="false">שוטר : תא מעצר</answer>
+    <answer correct="false">גנן : פרח</answer>
+    <answer correct="false">צלם : תמונה</answer>
+    <answer correct="true">בלש : חקירה</answer>
+    <explanation lang="he">ארכיאולוג מגלה ממצאים בעזרת חפירה, כמו שבלש מגלה ממצאים בעזרת חקירה: בעל מקצוע ושיטת העבודה שלו.</explanation>
+  </question>
+  <question id="psy_verbal_131" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג גרגר : חול</prompt>
+    <answer correct="false">ענף : עץ</answer>
+    <answer correct="false">ענן : גשם</answer>
+    <answer correct="true">טיפה : מים</answer>
+    <answer correct="false">קרח : קור</answer>
+    <explanation lang="he">גרגר הוא יחידה קטנה של חול, כמו שטיפה היא יחידה קטנה של מים. ענף הוא חלק של עץ, לא יחידה של חומר.</explanation>
+  </question>
+  <question id="psy_verbal_132" level="4">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג נוכל : פתי</prompt>
+    <answer correct="true">טורף : טרף</answer>
+    <answer correct="false">רופא : חולה</answer>
+    <answer correct="false">מורה : תלמיד</answer>
+    <answer correct="false">מוכר : קונה</answer>
+    <explanation lang="he">הנוכל מנצל את הפתי, כמו שהטורף ניזון מהטרף: מי שמנצל ומי שנופל לו קורבן.</explanation>
+  </question>
+  <question id="psy_verbal_133" level="4">
+    <prompt lang="he">מה פירוש המילה 'מתרפס'?</prompt>
+    <answer correct="false">מתנהג בגאווה ובזלזול באחרים</answer>
+    <answer correct="false">מתנהג בכנות ובפשטות</answer>
+    <answer correct="false">מתנהג בכעס ובאלימות</answer>
+    <answer correct="true">מתבטל ומחניף כדי לרצות</answer>
+    <explanation lang="he">מתרפס הוא מי שמשפיל את עצמו לפני בעל כוח ומחניף לו כדי לרצותו.</explanation>
+  </question>
+  <question id="psy_verbal_134" level="4">
+    <prompt lang="he">מה פירוש המילה 'נלוז'?</prompt>
+    <answer correct="false">נדיב ואציל נפש</answer>
+    <answer correct="false">שקט וביישן</answer>
+    <answer correct="false">עייף וחלש</answer>
+    <answer correct="true">שפל ומעורר בוז</answer>
+    <explanation lang="he">נלוז פירושו שפל ובזוי: 'מעשה נלוז', 'מזימה נלוזה'.</explanation>
+  </question>
+  <question id="psy_verbal_135" level="4">
+    <prompt lang="he">מה פירוש המילה 'נרפה'?</prompt>
+    <answer correct="true">חלש וחסר מרץ</answer>
+    <answer correct="false">חזק ונמרץ</answer>
+    <answer correct="false">כועס וחסר סבלנות</answer>
+    <answer correct="false">שמח ומלא חיים</answer>
+    <explanation lang="he">נרפה הוא מי שחסר מרץ ונחישות: 'תגובה נרפית', 'יד נרפית'.</explanation>
+  </question>
+  <question id="psy_verbal_136" level="4">
+    <prompt lang="he">מה פירוש המילה 'שרירותי'?</prompt>
+    <answer correct="false">מבוסס על חוק ברור וידוע</answer>
+    <answer correct="true">נעשה בלי סיבה או כלל</answer>
+    <answer correct="false">נעשה בהסכמה</answer>
+    <answer correct="false">נעשה בזהירות רבה</answer>
+    <explanation lang="he">שרירותי הוא מה שנקבע לפי גחמה, בלי נימוק או כלל: 'החלטה שרירותית'.</explanation>
+  </question>
+  <question id="psy_verbal_137" level="4">
+    <prompt lang="he">מה פירוש המילה 'תושייה'?</prompt>
+    <answer correct="true">יכולת למצוא פתרון במצוקה</answer>
+    <answer correct="false">נטייה להיבהל בכל מצב קשה</answer>
+    <answer correct="false">פחד גדול</answer>
+    <answer correct="false">גאווה מופרזת</answer>
+    <explanation lang="he">תושייה היא היכולת למצוא פתרון מהיר ויצירתי במצב קשה: 'הוא גילה תושייה'.</explanation>
+  </question>
+  <question id="psy_verbal_138" level="4">
+    <prompt lang="he">מה פירוש הצירוף 'שאט נפש'?</prompt>
+    <answer correct="false">הנאה וקורת רוח</answer>
+    <answer correct="true">גועל ותיעוב</answer>
+    <answer correct="false">הפתעה</answer>
+    <answer correct="false">עייפות</answer>
+    <explanation lang="he">'שאט נפש' הוא תחושת גועל ותיעוב: 'הוא הביט במעשה בשאט נפש'.</explanation>
+  </question>
+  <question id="psy_verbal_139" level="4">
+    <prompt lang="he">מה פירוש הצירוף 'עזות מצח'?</prompt>
+    <answer correct="false">ענווה</answer>
+    <answer correct="false">פחדנות</answer>
+    <answer correct="true">חוצפה</answer>
+    <answer correct="false">טיפשות</answer>
+    <explanation lang="he">'עזות מצח' פירושה חוצפה, התנהגות גסה ונטולת בושה.</explanation>
+  </question>
+  <question id="psy_verbal_140" level="4">
+    <prompt lang="he">מה פירוש 'התלהם' במשפט 'הנואם התלהם מול הקהל'?</prompt>
+    <answer correct="false">דיבר בשקט, בנחת ובאיפוק</answer>
+    <answer correct="true">דיבר בלהט ובחריפות</answer>
+    <answer correct="false">שתק</answer>
+    <answer correct="false">דיבר בהומור</answer>
+    <explanation lang="he">'התלהם' פירושו דיבר בלהט ובחריפות, ולעיתים בדרך מסיתה: 'נאום מתלהם'.</explanation>
+  </question>
+  <question id="psy_verbal_141" level="4">
+    <prompt lang="he">מה פירוש 'נאות' במשפט 'המנהל נאות לבקשה'?</prompt>
+    <answer correct="false">סירב</answer>
+    <answer correct="false">התעלם</answer>
+    <answer correct="false">כעס</answer>
+    <answer correct="true">הסכים</answer>
+    <explanation lang="he">'נאות ל־' פירושו הסכים להיענות: 'הוא נאות לבקשתנו'.</explanation>
+  </question>
+  <question id="psy_verbal_142" level="4">
+    <prompt lang="he">מה פירוש 'ביכר' במשפט 'הוא ביכר את האפשרות השנייה'?</prompt>
+    <answer correct="true">העדיף</answer>
+    <answer correct="false">שכח</answer>
+    <answer correct="false">הפסיד</answer>
+    <answer correct="false">הזמין</answer>
+    <explanation lang="he">'ביכר' פירושו העדיף: 'הוא ביכר את השקט על פני הרעש'.</explanation>
+  </question>
+  <question id="psy_verbal_143" level="4">
+    <prompt lang="he">מהו ההפך של המילה 'מתון'?</prompt>
+    <answer correct="false">שקול</answer>
+    <answer correct="false">רגוע</answer>
+    <answer correct="true">קיצוני</answer>
+    <answer correct="false">זהיר</answer>
+    <explanation lang="he">מתון הוא מי שנמנע מהקצוות; ההפך – קיצוני. שקול, רגוע וזהיר קרובים דווקא למתון.</explanation>
+  </question>
+  <question id="psy_verbal_144" level="4">
+    <prompt lang="he">מהו ההפך של המילה 'גלוי'?</prompt>
+    <answer correct="true">חשאי</answer>
+    <answer correct="false">ברור</answer>
+    <answer correct="false">פומבי</answer>
+    <answer correct="false">ידוע</answer>
+    <explanation lang="he">גלוי הוא מה שנעשה לעיני כול; ההפך – חשאי, מה שנעשה בסתר.</explanation>
+  </question>
+  <question id="psy_verbal_145" level="4">
+    <prompt lang="he">השלימו: 'דבריו היו ___: אפשר היה להבין אותם בשתי דרכים הפוכות.'</prompt>
+    <answer correct="false">חד־משמעיים</answer>
+    <answer correct="false">קולעים</answer>
+    <answer correct="false">שקריים</answer>
+    <answer correct="true">דו־משמעיים</answer>
+    <explanation lang="he">מה שאפשר להבין בשתי דרכים הוא דו־משמעי; הנקודתיים מסבירות את המילה החסרה.</explanation>
+  </question>
+  <question id="psy_verbal_146" level="4">
+    <prompt lang="he">השלימו: 'המנהל ___ את ההחלטה, אף שבתחילה התנגד לה בתוקף.'</prompt>
+    <answer correct="false">דחה</answer>
+    <answer correct="true">אימץ</answer>
+    <answer correct="false">פסל</answer>
+    <answer correct="false">ביטל</answer>
+    <explanation lang="he">'אף ש' מציין ניגוד: בתחילה התנגד ובסוף קיבל – אימץ את ההחלטה.</explanation>
+  </question>
+  <question id="psy_verbal_147" level="4">
+    <prompt lang="he">השלימו: 'המחקר מצא קשר בין שני הגורמים, אך לא הוכיח ___ ביניהם.'</prompt>
+    <answer correct="true">קשר סיבתי</answer>
+    <answer correct="false">מתאם</answer>
+    <answer correct="false">דמיון</answer>
+    <answer correct="false">הבדל מובהק</answer>
+    <explanation lang="he">המחקר כבר מצא קשר (מתאם), ו'אך' מציינת שלא הוכח הדבר החזק יותר – שאחד הגורמים גורם לשני.</explanation>
+  </question>
+  <question id="psy_verbal_148" level="4">
+    <prompt lang="he">השלימו: 'הביקורת הייתה ___: היא שיבחה את הסרט אך גם הצביעה על פגמיו.'</prompt>
+    <answer correct="false">קטלנית</answer>
+    <answer correct="true">מאוזנת</answer>
+    <answer correct="false">נלהבת</answer>
+    <answer correct="false">שטחית</answer>
+    <explanation lang="he">ביקורת שיש בה גם שבחים וגם הערות על פגמים היא ביקורת מאוזנת.</explanation>
+  </question>
+  <question id="psy_verbal_149" level="4">
+    <prompt lang="he">השלימו: 'בשל ___ בחומרי גלם, נאלץ המפעל לצמצם את הייצור.'</prompt>
+    <answer correct="false">השפע</answer>
+    <answer correct="true">המחסור</answer>
+    <answer correct="false">הזמינות</answer>
+    <answer correct="false">העודף</answer>
+    <explanation lang="he">צמצום ייצור נובע מחוסר בחומרי גלם; שפע או עודף היו מאפשרים דווקא להגדיל את הייצור.</explanation>
+  </question>
+  <question id="psy_verbal_150" level="4">
+    <prompt lang="he">השלימו: 'השר ___ מן ההחלטה ואמר שאינה מקובלת עליו.'</prompt>
+    <answer correct="true">הסתייג</answer>
+    <answer correct="false">התלהב</answer>
+    <answer correct="false">נהנה</answer>
+    <answer correct="false">התרשם לטובה</answer>
+    <explanation lang="he">'אמר שאינה מקובלת עליו' מתאים להסתייגות – הבעת התנגדות וריחוק מההחלטה.</explanation>
+  </question>
+  <question id="psy_verbal_151" level="4">
+    <prompt lang="he">השלימו: 'הסופר נודע בסגנונו ה___: הוא אומר הרבה במילים מעטות.'</prompt>
+    <answer correct="false">מליצי</answer>
+    <answer correct="true">תמציתי</answer>
+    <answer correct="false">ארכני</answer>
+    <answer correct="false">מסורבל</answer>
+    <explanation lang="he">מי שאומר הרבה במילים מעטות כותב בסגנון תמציתי; מליצי וארכני הם כמעט ההפך.</explanation>
+  </question>
+  <question id="psy_verbal_152" level="4">
+    <prompt lang="he">השלימו: 'אף שהסיכויים היו ___, הצוות לא ויתר – והצליח.'</prompt>
+    <answer correct="false">טובים</answer>
+    <answer correct="false">ודאיים</answer>
+    <answer correct="true">קלושים</answer>
+    <answer correct="false">מבטיחים</answer>
+    <explanation lang="he">'אף ש' מציין ניגוד: הצוות לא ויתר למרות סיכויים קלושים, כלומר קטנים מאוד.</explanation>
+  </question>
+  <question id="psy_verbal_153" level="4">
+    <prompt lang="he">'אם תלמד, תעבור את המבחן.' איזו טענה שקולה לה?</prompt>
+    <answer correct="false">אם עברת, למדת</answer>
+    <answer correct="true">אם לא עברת, לא למדת</answer>
+    <answer correct="false">אם לא תלמד, לא תעבור</answer>
+    <answer correct="false">רק מי שעבר למד</answer>
+    <explanation lang="he">'אם א אז ב' שקולה ל'אם לא ב אז לא א'. שאר הטענות הופכות את הכיוון ואינן נובעות ממנה.</explanation>
+  </question>
+  <question id="psy_verbal_154" level="4">
+    <prompt lang="he">'רק חברי המועדון רשאים להיכנס, והכלל נשמר.' יוסי נכנס. מה נובע?</prompt>
+    <answer correct="true">יוסי חבר במועדון</answer>
+    <answer correct="false">כל חברי המועדון נכנסו</answer>
+    <answer correct="false">יוסי אינו חבר במועדון</answer>
+    <answer correct="false">אי אפשר לדעת דבר</answer>
+    <explanation lang="he">'רק חברים נכנסים' פירושו שכל מי שנכנס הוא חבר. יוסי נכנס, ולכן הוא חבר במועדון.</explanation>
+  </question>
+  <question id="psy_verbal_155" level="4">
+    <prompt lang="he">אבי עומד מימין לבני, וגיל עומד משמאל לבני. מה בהכרח נכון?</prompt>
+    <answer correct="false">אבי משמאל לגיל</answer>
+    <answer correct="false">בני בקצה השורה</answer>
+    <answer correct="false">גיל צמוד לבני</answer>
+    <answer correct="true">גיל משמאל לאבי</answer>
+    <explanation lang="he">גיל משמאל לבני ובני משמאל לאבי, ולכן גיל משמאל לאבי. על המרחקים ועל קצות השורה אין מידע.</explanation>
+  </question>
+  <question id="psy_verbal_156" level="4">
+    <prompt lang="he">'רוב עובדי החברה מהנדסים, ורוב עובדי החברה גרים בחיפה.' מה בהכרח נכון?</prompt>
+    <answer correct="false">רוב המהנדסים בחברה גרים בחיפה</answer>
+    <answer correct="false">כל הגרים בחיפה מהנדסים</answer>
+    <answer correct="true">יש מהנדס בחברה שגר בחיפה</answer>
+    <answer correct="false">אף מהנדס אינו גר בחיפה</answer>
+    <explanation lang="he">שתי קבוצות שכל אחת מהן גדולה ממחצית העובדים חייבות לחפוף, ולכן יש מהנדס שגר בחיפה.</explanation>
+  </question>
+  <question id="psy_verbal_157" level="4">
+    <prompt lang="he">מהי השלילה של הטענה 'אף משתתף לא קיבל את כל הנקודות'?</prompt>
+    <answer correct="false">כל משתתף ומשתתף קיבל את כל הנקודות</answer>
+    <answer correct="true">משתתף אחד לפחות קיבל את כל הנקודות</answer>
+    <answer correct="false">אף משתתף לא קיבל נקודות</answer>
+    <answer correct="false">רוב המשתתפים קיבלו נקודות</answer>
+    <explanation lang="he">השלילה של 'אף אחד לא' היא 'לפחות אחד כן'. 'כל משתתף קיבל' היא טענה חזקה מדי.</explanation>
+  </question>
+  <question id="psy_verbal_158" level="4">
+    <prompt lang="he">'אחרי שהותקנו פנסים ברחובות העיר, ירדה בה הפשיעה. לכן הפנסים מנעו פשיעה.' מה יחליש זאת?</prompt>
+    <answer correct="false">הפנסים יקרים מאוד</answer>
+    <answer correct="true">הפשיעה ירדה גם בערים בלי פנסים</answer>
+    <answer correct="false">התושבים מרוצים מאוד מהפנסים החדשים</answer>
+    <answer correct="false">הפנסים חוסכים בחשמל</answer>
+    <explanation lang="he">אם הפשיעה ירדה גם בלי פנסים, ייתכן שגורם אחר הוריד אותה, והקשר לפנסים נחלש.</explanation>
+  </question>
+  <question id="psy_verbal_159" level="4">
+    <prompt lang="he">'תלמידים שאוכלים ארוחת בוקר מצליחים יותר, ולכן ארוחת בוקר משפרת ציונים.' מה מחליש זאת?</prompt>
+    <answer correct="false">ארוחת בוקר בריאה</answer>
+    <answer correct="false">רוב התלמידים בבית הספר אוכלים ארוחת בוקר</answer>
+    <answer correct="true">תלמידים אלה גם ישנים יותר בלילה</answer>
+    <answer correct="false">הציונים נבדקו בכל המקצועות</answer>
+    <explanation lang="he">אם האוכלים ארוחת בוקר גם ישנים יותר, ייתכן שהשינה היא שמשפרת את הציונים – גורם שלישי.</explanation>
+  </question>
+  <question id="psy_verbal_160" level="4">
+    <prompt lang="he">'הכותב מציג שתי עמדות בוויכוח ואינו מכריע ביניהן.' מהי כנראה מטרת הקטע?</prompt>
+    <answer correct="false">לשכנע את הקוראים בעמדה הראשונה</answer>
+    <answer correct="false">ללעוג לשני הצדדים</answer>
+    <answer correct="false">להוכיח שהשנייה שגויה</answer>
+    <answer correct="true">להציג את הוויכוח בהוגנות</answer>
+    <explanation lang="he">מי שמציג שתי עמדות בלי להכריע ביניהן מבקש לתאר את הוויכוח, לא לשכנע בצד אחד.</explanation>
+  </question>
+  <question id="psy_verbal_161" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג פטפטן : דיבור</prompt>
+    <answer correct="false">רץ : ריצה</answer>
+    <answer correct="false">קורא : ספר</answer>
+    <answer correct="false">רעב : מזון</answer>
+    <answer correct="true">זללן : אכילה</answer>
+    <explanation lang="he">פטפטן מרבה לדבר יותר מהרגיל, כמו שזללן מרבה לאכול יותר מהרגיל. רץ פשוט רץ – בלי הפרזה.</explanation>
+  </question>
+  <question id="psy_verbal_162" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג צנזור : מחיקה</prompt>
+    <answer correct="false">קורא : ספר</answer>
+    <answer correct="false">סופר : הוצאה לאור</answer>
+    <answer correct="true">עורך : תיקון</answer>
+    <answer correct="false">מבקר : הצגה</answer>
+    <explanation lang="he">הפעולה האופיינית לצנזור היא מחיקה, ולעורך – תיקון: בעל תפקיד והפעולה שהוא עושה בטקסט.</explanation>
+  </question>
+  <question id="psy_verbal_163" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג קמצנות : חסכנות</prompt>
+    <answer correct="false">זהירות : פחדנות</answer>
+    <answer correct="false">נדיבות : צרות עין</answer>
+    <answer correct="false">שמחה : עצב</answer>
+    <answer correct="true">עקשנות : התמדה</answer>
+    <explanation lang="he">קמצנות היא חסכנות מופרזת, ועקשנות היא התמדה מופרזת: הקצנה פסולה של תכונה טובה. ב'זהירות : פחדנות' הסדר הפוך.</explanation>
+  </question>
+  <question id="psy_verbal_164" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג רעידת אדמה : סייסמוגרף</prompt>
+    <answer correct="false">מהירות : מכונית מירוץ</answer>
+    <answer correct="false">גובה : פסגת הר</answer>
+    <answer correct="false">מרחק : דרך</answer>
+    <answer correct="true">לחץ אוויר : ברומטר</answer>
+    <explanation lang="he">סייסמוגרף מודד רעידות אדמה, כמו שברומטר מודד לחץ אוויר: תופעה והמכשיר שמודד אותה, בסדר הזה.</explanation>
+  </question>
+  <question id="psy_verbal_165" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג העתק : מקור</prompt>
+    <answer correct="false">קול : הד</answer>
+    <answer correct="true">בבואה : דמות</answer>
+    <answer correct="false">צל : שמש</answer>
+    <answer correct="false">תמונה : מסגרת עץ</answer>
+    <explanation lang="he">העתק משחזר את המקור, כמו שבבואה (השתקפות) משחזרת דמות. ב'קול : הד' הסדר הפוך – המקור בא קודם.</explanation>
+  </question>
+  <question id="psy_verbal_166" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג מעצור : רכב</prompt>
+    <answer correct="true">סכר : נהר</answer>
+    <answer correct="false">מנוע : מטוס</answer>
+    <answer correct="false">הגה : ספינה</answer>
+    <answer correct="false">דלק : מכונית</answer>
+    <explanation lang="he">מעצור עוצר את תנועת הרכב, כמו שסכר עוצר את זרימת הנהר. מנוע ודלק מניעים, והגה מכוון.</explanation>
+  </question>
+  <question id="psy_verbal_167" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג תחזית : עתיד</prompt>
+    <answer correct="false">שעון : הווה</answer>
+    <answer correct="false">זיכרון : שכחה</answer>
+    <answer correct="false">תוכנית : ביצוע</answer>
+    <answer correct="true">היסטוריה : עבר</answer>
+    <explanation lang="he">תחזית עוסקת בעתיד, כמו שהיסטוריה עוסקת בעבר: תיאור ותקופת הזמן שבה הוא עוסק.</explanation>
+  </question>
+  <question id="psy_verbal_168" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג אבל : מוות</prompt>
+    <answer correct="false">כעס : צעקה</answer>
+    <answer correct="false">פחד : אומץ</answer>
+    <answer correct="false">עייפות : שינה</answer>
+    <answer correct="true">שמחה : הצלחה</answer>
+    <explanation lang="he">אבל הוא התגובה הרגשית למוות, כמו ששמחה היא התגובה הרגשית להצלחה. צעקה מבטאת כעס ואינה גורמת לו.</explanation>
+  </question>
+  <question id="psy_verbal_169" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג בורר : סכסוך</prompt>
+    <answer correct="false">צופה : משחק כדורגל</answer>
+    <answer correct="true">מכבאי : שריפה</answer>
+    <answer correct="false">שחקן : תפקיד</answer>
+    <answer correct="false">תייר : מפה</answer>
+    <explanation lang="he">בורר שם קץ לסכסוך, כמו שמכבאי שם קץ לשריפה: מי שתפקידו לסיים בעיה.</explanation>
+  </question>
+  <question id="psy_verbal_170" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג חשד : הוכחה</prompt>
+    <answer correct="false">שאלה : תשובה</answer>
+    <answer correct="false">ראיה : שופט מחוזי</answer>
+    <answer correct="true">השערה : עובדה</answer>
+    <answer correct="false">ספק : שאלה</answer>
+    <explanation lang="he">חשד הוא ודאות חלקית והוכחה היא ודאות מלאה, כמו השערה לעומת עובדה: מידה חלקית ומלאה של ודאות.</explanation>
+  </question>
+  <question id="psy_verbal_171" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג שיעול : הצטננות</prompt>
+    <answer correct="false">תרופה : מחלה</answer>
+    <answer correct="false">רופא : חולה</answer>
+    <answer correct="true">חום : דלקת</answer>
+    <answer correct="false">בריאות : ספורט</answer>
+    <explanation lang="he">שיעול הוא תסמין של הצטננות, כמו שחום הוא תסמין של דלקת: סימן והמחלה שהוא מעיד עליה.</explanation>
+  </question>
+  <question id="psy_verbal_172" level="5">
+    <prompt lang="he">בחרו זוג שהיחס בו דומה ליחס בזוג ספרן : ספרייה</prompt>
+    <answer correct="false">קורא : ספר</answer>
+    <answer correct="true">אוצר : מוזיאון</answer>
+    <answer correct="false">מבקר : תערוכה</answer>
+    <answer correct="false">תייר : מלון</answer>
+    <explanation lang="he">ספרן אחראי על אוסף הספרייה, כמו שאוצר אחראי על אוסף המוזיאון. מבקר ותייר רק באים לבקר.</explanation>
+  </question>
+  <question id="psy_verbal_173" level="5">
+    <prompt lang="he">מה פירוש המילה 'אמביוולנטי'?</prompt>
+    <answer correct="false">אדיש לחלוטין</answer>
+    <answer correct="false">בטוח לגמרי בדעתו ובעמדתו</answer>
+    <answer correct="true">בעל רגשות סותרים</answer>
+    <answer correct="false">כועס מאוד</answer>
+    <explanation lang="he">אמביוולנטי הוא מי שיש לו רגשות או עמדות סותרים כלפי אותו דבר, למשל משיכה ודחייה יחד.</explanation>
+  </question>
+  <question id="psy_verbal_174" level="5">
+    <prompt lang="he">מה פירוש המילה 'פדנטי'?</prompt>
+    <answer correct="true">מקפיד יתר על המידה על פרטים</answer>
+    <answer correct="false">מזלזל בכללים</answer>
+    <answer correct="false">יצירתי, מקורי וחושב מחוץ לקופסה</answer>
+    <answer correct="false">ממהר ושטחי</answer>
+    <explanation lang="he">פדנטי הוא מי שמקפיד יותר מדי על פרטים קטנים ועל כללים, עד כדי קטנוניות.</explanation>
+  </question>
+  <question id="psy_verbal_175" level="5">
+    <prompt lang="he">מה פירוש המילה 'אנכרוניסטי'?</prompt>
+    <answer correct="false">חדשני ומתקדם</answer>
+    <answer correct="true">שאינו מתאים לזמנו</answer>
+    <answer correct="false">נצחי ונכון בכל תקופה ותקופה</answer>
+    <answer correct="false">מהיר מאוד</answer>
+    <explanation lang="he">אנכרוניסטי הוא דבר שאינו מתאים לתקופה שבה הוא נמצא – מיושן, או שייך לזמן אחר.</explanation>
+  </question>
+  <question id="psy_verbal_176" level="5">
+    <prompt lang="he">מה פירוש המילה 'מתחסד'?</prompt>
+    <answer correct="true">מעמיד פנים של צדיק</answer>
+    <answer correct="false">מאמין באמת ובכל ליבו</answer>
+    <answer correct="false">אינו מאמין בדבר</answer>
+    <answer correct="false">מתנהג בצניעות</answer>
+    <explanation lang="he">מתחסד הוא מי שמציג את עצמו כצדיק וכמוסרי יותר מאחרים, בלי שזה באמת כך.</explanation>
+  </question>
+  <question id="psy_verbal_177" level="5">
+    <prompt lang="he">מה פירוש הצירוף 'עגמת נפש'?</prompt>
+    <answer correct="false">שמחה גדולה</answer>
+    <answer correct="false">כעס עצור</answer>
+    <answer correct="true">צער ואכזבה</answer>
+    <answer correct="false">הקלה</answer>
+    <explanation lang="he">'עגמת נפש' היא צער ואכזבה: 'הביטול גרם לנו עגמת נפש'.</explanation>
+  </question>
+  <question id="psy_verbal_178" level="5">
+    <prompt lang="he">מה פירוש 'תוחלת' במשפט 'המאמץ היה ללא תוחלת'?</prompt>
+    <answer correct="false">תשלום</answer>
+    <answer correct="false">זמן</answer>
+    <answer correct="true">תקווה או סיכוי</answer>
+    <answer correct="false">הסבר הגיוני ומספק</answer>
+    <explanation lang="he">'תוחלת' פירושה תקווה, ציפייה; 'ללא תוחלת' – בלי סיכוי להצליח.</explanation>
+  </question>
+  <question id="psy_verbal_179" level="5">
+    <prompt lang="he">מה פירוש 'מליצי' בצירוף 'סגנון מליצי'?</prompt>
+    <answer correct="false">פשוט וברור</answer>
+    <answer correct="false">קצר ותכליתי</answer>
+    <answer correct="false">מצחיק וקליל</answer>
+    <answer correct="true">מקושט ונמלץ</answer>
+    <explanation lang="he">סגנון מליצי מלא מליצות וקישוטים לשוניים, לעיתים עד כדי נפיחות.</explanation>
+  </question>
+  <question id="psy_verbal_180" level="5">
+    <prompt lang="he">מה פירוש 'חף' בצירוף 'חף מפשע'?</prompt>
+    <answer correct="false">אשם</answer>
+    <answer correct="false">חשוד</answer>
+    <answer correct="false">נאשם</answer>
+    <answer correct="true">נקי</answer>
+    <explanation lang="he">'חף' פירושו נקי; 'חף מפשע' – נקי מאשמה. אשם, חשוד ונאשם מציינים את ההפך או ספק.</explanation>
+  </question>
+  <question id="psy_verbal_181" level="5">
+    <prompt lang="he">מה פירוש 'שגור' בצירוף 'ביטוי שגור'?</prompt>
+    <answer correct="true">רגיל ונפוץ בפי כולם</answer>
+    <answer correct="false">נדיר ומיוחד</answer>
+    <answer correct="false">שגוי ומבולבל</answer>
+    <answer correct="false">חדש לגמרי ומפתיע את כולם</answer>
+    <explanation lang="he">'שגור' פירושו רגיל ומצוי בפי הכול: 'ביטוי שגור'. אין לו קשר לשגיאה.</explanation>
+  </question>
+  <question id="psy_verbal_182" level="5">
+    <prompt lang="he">מה פירוש הביטוי 'הוויכוחים הם לחם חוקו'?</prompt>
+    <answer correct="true">דבר שהוא רגיל בו ועושה תמיד</answer>
+    <answer correct="false">דבר שהוא שונא</answer>
+    <answer correct="false">דבר שהוא אוסר</answer>
+    <answer correct="false">דבר שהוא מרוויח ממנו את כל כספו</answer>
+    <explanation lang="he">'לחם חוקו' – דבר שאדם רגיל בו ועושה כל הזמן, כמו הלחם שאוכלים בכל יום.</explanation>
+  </question>
+  <question id="psy_verbal_183" level="5">
+    <prompt lang="he">מה פירוש הביטוי 'קוץ באליה'?</prompt>
+    <answer correct="false">הצלחה מלאה</answer>
+    <answer correct="false">בעיה קשה שאין לה פתרון</answer>
+    <answer correct="true">פגם קטן בדבר טוב</answer>
+    <answer correct="false">מתנה לא צפויה</answer>
+    <explanation lang="he">'קוץ באליה' הוא פגם קטן שמקלקל דבר טוב (אליה – זנב שמן של כבש, שנחשב למעדן).</explanation>
+  </question>
+  <question id="psy_verbal_184" level="5">
+    <prompt lang="he">מה פירוש הביטוי 'המאמצים עלו בתוהו'?</prompt>
+    <answer correct="false">הצליחו מעל המצופה</answer>
+    <answer correct="false">נמשכו זמן רב</answer>
+    <answer correct="false">הועילו מעט</answer>
+    <answer correct="true">נכשלו לגמרי</answer>
+    <explanation lang="he">'עלה בתוהו' פירושו לא הניב דבר ונכשל לגמרי (תוהו – ריקנות).</explanation>
+  </question>
+  <question id="psy_verbal_185" level="5">
+    <prompt lang="he">השלימו: 'הנאום, שנועד לפייס, השיג את ההפך: הוא רק ___ את המחלוקת.'</prompt>
+    <answer correct="true">החריף</answer>
+    <answer correct="false">יישב</answer>
+    <answer correct="false">ריכך</answer>
+    <answer correct="false">סיים</answer>
+    <explanation lang="he">'השיג את ההפך' מלמד שבמקום לפייס, הנאום החריף את המחלוקת.</explanation>
+  </question>
+  <question id="psy_verbal_186" level="5">
+    <prompt lang="he">השלימו: 'המבקר, הידוע בביקורותיו ה___, הפתיע כשהרעיף שבחים על ההצגה.'</prompt>
+    <answer correct="false">מחמיאות</answer>
+    <answer correct="false">אוהדות</answer>
+    <answer correct="true">קטלניות</answer>
+    <answer correct="false">מתונות</answer>
+    <explanation lang="he">ההפתעה מעידה שהשבחים חרגו מהרגלו, ולכן ביקורותיו היו בדרך כלל קטלניות – חריפות ושליליות.</explanation>
+  </question>
+  <question id="psy_verbal_187" level="5">
+    <prompt lang="he">השלימו: 'הממצאים לא ___ את ההשערה, אך גם לא הפריכו אותה; נדרש מחקר נוסף.'</prompt>
+    <answer correct="true">אישרו</answer>
+    <answer correct="false">הפריכו</answer>
+    <answer correct="false">סתרו</answer>
+    <answer correct="false">ביטלו</answer>
+    <explanation lang="he">'אך גם לא הפריכו' מחייב שהחלק הראשון יעסוק בהפך – באישור. ההשערה לא אושרה וגם לא הופרכה.</explanation>
+  </question>
+  <question id="psy_verbal_188" level="5">
+    <prompt lang="he">השלימו: 'דווקא משום שהיה ___, הקפיד לבדוק כל פרט פעמיים.'</prompt>
+    <answer correct="false">חסר דאגות</answer>
+    <answer correct="true">חשדן</answer>
+    <answer correct="false">רשלן</answer>
+    <answer correct="false">נמהר</answer>
+    <explanation lang="he">בדיקה כפולה של כל פרט נובעת מחוסר אמון – מחשדנות. רשלנות או נמהרות היו מובילות להפך.</explanation>
+  </question>
+  <question id="psy_verbal_189" level="5">
+    <prompt lang="he">השלימו: 'התוכנית נראתה ___ על הנייר, אך בפועל התגלתה כבלתי ישימה.'</prompt>
+    <answer correct="false">כושלת</answer>
+    <answer correct="false">מסובכת</answer>
+    <answer correct="true">מבטיחה</answer>
+    <answer correct="false">בלתי מעשית</answer>
+    <explanation lang="he">'אך' מציינת ניגוד בין המראה על הנייר למציאות, ולכן על הנייר היא נראתה מבטיחה.</explanation>
+  </question>
+  <question id="psy_verbal_190" level="5">
+    <prompt lang="he">השלימו: 'הוא ___ את השקפותיו, ולכן קשה לדעת מה הוא חושב באמת.'</prompt>
+    <answer correct="false">מפגין</answer>
+    <answer correct="true">מצניע</answer>
+    <answer correct="false">מפרסם</answer>
+    <answer correct="false">מדגיש</answer>
+    <explanation lang="he">קשה לדעת מה חושב מי שמצניע את דעותיו, כלומר אינו מבליט אותן ושומר אותן לעצמו.</explanation>
+  </question>
+  <question id="psy_verbal_191" level="5">
+    <prompt lang="he">'אם הגשם יפסיק, נצא לטייל או נלך לים.' לא יצאנו לטייל ולא הלכנו לים. מה נובע?</prompt>
+    <answer correct="false">הגשם פסק</answer>
+    <answer correct="false">הלכנו לקולנוע במקום</answer>
+    <answer correct="true">הגשם לא פסק</answer>
+    <answer correct="false">אי אפשר לדעת דבר</answer>
+    <explanation lang="he">אילו פסק הגשם, היינו עושים אחד משני הדברים. לא עשינו אף אחד מהם, ולכן הגשם לא פסק.</explanation>
+  </question>
+  <question id="psy_verbal_192" level="5">
+    <prompt lang="he">'כל מי שנרשם עד מאי קיבל הנחה.' דן קיבל הנחה. מה נכון?</prompt>
+    <answer correct="false">דן בהכרח נרשם עד מאי</answer>
+    <answer correct="true">ייתכן שדן נרשם אחרי מאי</answer>
+    <answer correct="false">דן בהכרח נרשם אחרי מאי</answer>
+    <answer correct="false">דן לא נרשם כלל</answer>
+    <explanation lang="he">הכלל אינו אומר שרק מי שנרשם עד מאי קיבל הנחה; ייתכן שדן קיבל אותה מסיבה אחרת.</explanation>
+  </question>
+  <question id="psy_verbal_193" level="5">
+    <prompt lang="he">רון: 'דנה משקרת.' דנה: 'שנינו דוברי אמת.' כל אחד תמיד דובר אמת או תמיד משקר. מה נכון?</prompt>
+    <answer correct="true">רון דובר אמת ודנה משקרת</answer>
+    <answer correct="false">שניהם דוברי אמת</answer>
+    <answer correct="false">שניהם משקרים</answer>
+    <answer correct="false">רון משקר ודנה דוברת אמת</answer>
+    <explanation lang="he">אם דנה דוברת אמת, גם רון כזה – אך הוא אומר שהיא משקרת. לכן דנה משקרת, ורון, שאמר זאת, דובר אמת.</explanation>
+  </question>
+  <question id="psy_verbal_194" level="5">
+    <prompt lang="he">'לפחות אחד מהשניים, דני או רון, יבוא. אם דני יבוא, רון לא יבוא.' רון לא בא. מה נובע?</prompt>
+    <answer correct="true">דני בא</answer>
+    <answer correct="false">דני לא בא</answer>
+    <answer correct="false">שניהם באו</answer>
+    <answer correct="false">אי אפשר לדעת</answer>
+    <explanation lang="he">לפחות אחד מהשניים בא, ורון לא בא – לכן דני בא. הכלל השני אינו סותר זאת.</explanation>
+  </question>
+  <question id="psy_verbal_195" level="5">
+    <prompt lang="he">'אין תלמיד בכיתה שלא קרא לפחות ספר אחד.' מה פירוש הדבר?</prompt>
+    <answer correct="false">אף תלמיד לא קרא ספר</answer>
+    <answer correct="false">חלק מהתלמידים לא קראו</answer>
+    <answer correct="false">כל תלמיד קרא ספר אחד ויחיד בדיוק</answer>
+    <answer correct="true">כל תלמיד קרא ספר אחד לפחות</answer>
+    <explanation lang="he">'אין מי שלא קרא' פירושו שכולם קראו. 'לפחות ספר אחד' – ייתכן שקראו יותר, ולא בדיוק אחד.</explanation>
+  </question>
+  <question id="psy_verbal_196" level="5">
+    <prompt lang="he">'בבתי חולים גדולים שיעור התמותה גבוה יותר, ולכן עדיף בית חולים קטן.' מה מחליש זאת?</prompt>
+    <answer correct="false">בבתי חולים גדולים מועסקים יותר רופאים</answer>
+    <answer correct="true">לגדולים מגיעים החולים הקשים ביותר</answer>
+    <answer correct="false">בתי חולים קטנים זולים יותר</answer>
+    <answer correct="false">החולים מעדיפים בית חולים קרוב</answer>
+    <explanation lang="he">אם החולים הקשים מגיעים לבתי החולים הגדולים, התמותה בהם נובעת ממצב החולים ולא מאיכות הטיפול.</explanation>
+  </question>
+  <question id="psy_verbal_197" level="5">
+    <prompt lang="he">'סקר באתר של חובבי ריצה מצא ש־90% מהישראלים רצים כל שבוע.' מה הבעיה בטענה?</prompt>
+    <answer correct="false">השאלה הייתה ארוכה</answer>
+    <answer correct="false">אחוז העונים היה נמוך</answer>
+    <answer correct="false">הסקר נערך באינטרנט</answer>
+    <answer correct="true">המדגם אינו מייצג</answer>
+    <explanation lang="he">מי שגולשים באתר לחובבי ריצה רצים יותר מהממוצע, ולכן אי אפשר להכליל מהם על כל הישראלים.</explanation>
+  </question>
+  <question id="psy_verbal_198" level="5">
+    <prompt lang="he">'כל המצליחים בעסקים שראיינו קמים מוקדם, ולכן קימה מוקדמת מביאה הצלחה.' מה הכשל?</prompt>
+    <answer correct="true">לא נבדקו קמים מוקדם שנכשלו</answer>
+    <answer correct="false">המרואיינים היו מעטים מדי</answer>
+    <answer correct="false">הצלחה היא מושג סובייקטיבי</answer>
+    <answer correct="false">קימה מוקדמת בריאה</answer>
+    <explanation lang="he">רואיינו רק המצליחים. כדי לטעון לקשר צריך לבדוק גם קמים מוקדם שלא הצליחו.</explanation>
+  </question>
+  <question id="psy_verbal_199" level="5">
+    <prompt lang="he">'הוא אינו מהנדס, ולכן טענתו על הגשר שגויה.' מה הכשל בטיעון?</prompt>
+    <answer correct="true">תוקף את האומר ולא את הטענה</answer>
+    <answer correct="false">מכליל מדוגמה אחת</answer>
+    <answer correct="false">מניח מראש בדיוק את מה שעליו להוכיח</answer>
+    <answer correct="false">מבלבל בין סיבה לתוצאה</answer>
+    <explanation lang="he">נכונות הטענה תלויה בראיות ולא בזהות האומר; דחייתה בגלל מי שאמר אותה היא כשל.</explanation>
+  </question>
+  <question id="psy_verbal_200" level="5">
+    <prompt lang="he">'אם נתיר לתלמידים לאחר פעם אחת, בקרוב הם יאחרו כל יום.' איזה כשל יש בטיעון?</prompt>
+    <answer correct="false">הכללה נחפזת</answer>
+    <answer correct="false">טיעון מעגלי</answer>
+    <answer correct="false">פנייה לסמכות</answer>
+    <answer correct="true">מדרון חלקלק</answer>
+    <explanation lang="he">הטיעון מניח בלי הוכחה שצעד קטן יוביל בהכרח לשרשרת של תוצאות קיצוניות – מדרון חלקלק.</explanation>
+  </question>
+</question-bank>

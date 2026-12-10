@@ -6,15 +6,21 @@ import XCTest
 // (spec 19 §4.3, §4.6.3, §7) and ui/TripleShotLeaderboardFragment.kt + ui/TripleShotLeaderboardAdapter.kt with
 // res/layout/fragment_triple_shot_leaderboard.xml and item_triple_shot_leaderboard.xml (spec 25 §4.2, §7.2).
 //
-// - OVR golden values: spec 19 §7 (Maya 74, Rooza 75, Mia Essence Skies 85, Uni 32 73, Coach 67 74, Comet 81,
-//   Gaya 81, Kyra 81, FLARE 82, Ace 23 78, Buddy 23 70; BOB 59), recomputed from the Kotlin ratings of
-//   model/TripleShotCharacters.kt.
+// - OVR golden values: Android 6b21d6b (d01feaf) counts Jumping where spec 19 §7 counted Height, over the owner's new
+//   ratings (Maya 77, Rooza 78, Mia 85, Dunkicorn 70, Coach 67 73, Comet 85, Gaya 86, Kyra 84, FLARE 84,
+//   Ace 23 81, Buddy 23 73; BOB 59), recomputed from the Kotlin ratings of model/TripleShotCharacters.kt (6b21d6b).
+// - The selected character's line (6b21d6b): the isolated name (PlayerNameText), the four ratings and the height
+//   (CharacterHeightText), `statsLine`.
 // - Leaderboard rows: the Kotlin string templates of TripleShotLeaderboardAdapter.onBindViewHolder.
 // - Layouts: the XML ids, texts and the attributes the code relies on, read like the Android inflater reads them.
 // - Hosted Live setup (no Firebase call happens before Create): the SETUP state of spec 19 §4.3.2 after
 //   onViewCreated, the mode / character taps and their styles (TripleShotLiveSetupFragment 155-253), the persisted
 //   character, and Back without a room (leaveSetup -> popBackStack), on AndroidKit's fake main thread.
-// - iOS-only safe area (spec 19 §4.6.3, spec 25 §8.4): the insets added to the XML padding / margins.
+// - System bars (Android b0a04a9, ui/SystemBarRoom; spec 25 §8.4): the insets added to the XML padding / margins.
+// - Android 35474fa (d1323d4 / fee4748): the stats line keeps the name and the height together (NoBreakText), each
+//   card shows the character's own picture, whole (`characterPicture`, FIT_CENTER; the live_character_* placeholder
+//   portraits and `placeholderDrawable` are gone, see LiveSetupCharacterPictureTests), a one-point leaderboard row
+//   says "pt", and a one-topic rules summary has its own text (CountTextTests).
 
 /// An activity whose content view is one FrameLayout with id "container" (TripleShotDemoActivity's layout shape).
 private final class LiveTestActivity: AActivity {
@@ -86,30 +92,25 @@ final class LiveTests: XCTestCase {
             "woman_dark", "rooza", "nova", "unicorn_32", "coach_67", "zephyr", "kyra", "kyra_original", "flare",
             "ace_23", "buddy_23",
         ])
-        XCTAssertEqual(profiles.map { fragment.overall(profile: $0) }, [74, 75, 85, 73, 74, 81, 81, 81, 82, 78, 70])
+        XCTAssertEqual(profiles.map { fragment.overall(profile: $0) }, [77, 78, 85, 70, 73, 85, 86, 84, 84, 81, 73])
         XCTAssertEqual(fragment.overall(profile: TripleShotCharacterRoster.find(id: "bob")!), 59)
     }
 
-    func testPlaceholderDrawablesFollowTheKotlinWhen() {
-        let fragment = TripleShotLiveSetupFragment()
-        let expected: [(String, ADrawableRes)] = [
-            ("woman_dark", R.drawable.live_character_maya),
-            ("rooza", R.drawable.live_character_rooza),
-            ("nova", R.drawable.live_character_nova),
-            ("unicorn_32", R.drawable.live_character_unicorn32),
-            ("coach_67", R.drawable.live_character_coach67),
-            ("zephyr", R.drawable.live_character_zephyr),
-            ("kyra", R.drawable.live_character_kyra),
-            // `else` branch: the original Kyra, FLARE and BOB show Maya's placeholder (spec 19 §4.6.3).
-            ("kyra_original", R.drawable.live_character_maya),
-            ("flare", R.drawable.live_character_maya),
-            ("ace_23", R.drawable.live_character_ace23),
-            ("buddy_23", R.drawable.live_character_buddy23),
-            ("bob", R.drawable.live_character_maya),
-            ("", R.drawable.live_character_maya),
-        ]
-        for (id, drawable) in expected {
-            XCTAssertEqual(fragment.placeholderDrawable(characterId: id), drawable, id)
+    /// renderSelectedCharacterInfo's text for `profile` (Android 6b21d6b: `%1$s · %6$s · Inside %2$d · ...`; 35474fa:
+    /// the name and the height with no-break spaces, NoBreakText).
+    private func statsLine(_ profile: TripleShotCharacterProfile) -> String {
+        return AFormat.format(
+            ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
+            [PlayerNameText.isolate(name: NoBreakText.keepTogether(text: profile.displayName)), profile.ratings.inside,
+             profile.ratings.midRange, profile.ratings.threePoint, profile.ratings.speed,
+             NoBreakText.keepTogether(text: CharacterHeightText.label(context: AApplication.shared, heightM: profile.ratings.heightM))])
+    }
+
+    /// Android 35474fa (d1323d4): the card picture is the character's preview, the one the other character lists show.
+    func testCardPicturesAreTheCharacterPreviews() {
+        for id in TripleShotCharacterRoster.humanSelectable().map({ $0.id }) + ["bob"] {
+            XCTAssertEqual(TripleShotLiveSetupFragment.characterPicture(characterId: id),
+                           TripleShotCharacterVisualCatalog.previewResId(characterId: id), id)
         }
     }
 
@@ -119,15 +120,21 @@ final class LiveTests: XCTestCase {
         let fragment = TripleShotLiveSetupFragment.newInstance(
             playerName: "Gaya",
             selectedCategories: [QuestionCategory.MATH, QuestionCategory.AI, QuestionCategory.MATH],
+            selectedTopicKeys: KLinkedSet(["math", "prog_java", "ai"]),
             playerCharacterId: "rooza"
         )
         let arguments = fragment.requireArguments()
         XCTAssertEqual(arguments.getString("player_name"), "Gaya")
         // putStringArrayList(ArrayList(selectedCategories.map { it.name })): a Set, in its iteration order.
         XCTAssertEqual(arguments.getStringArrayList("categories"), ["MATH", "AI"])
+        // putStringArrayList(ARG_TOPICS, ArrayList(selectedTopicKeys.sorted())).
+        XCTAssertEqual(arguments.getStringArrayList("topics"), ["ai", "math", "prog_java"])
         XCTAssertEqual(arguments.getString("character_id"), "rooza")
         XCTAssertEqual(fragment.playerName, "Gaya")
-        XCTAssertEqual(fragment.selectedCategories.elements, [QuestionCategory.MATH, QuestionCategory.AI])
+        // selection: the known topic keys in catalog order, and their subjects in subject order.
+        XCTAssertEqual(fragment.selection.keys.elements, ["prog_java", "ai", "math"])
+        XCTAssertEqual(fragment.selection.categories.elements,
+                       [QuestionCategory.PROGRAMMING, QuestionCategory.AI, QuestionCategory.MATH])
         XCTAssertEqual(fragment.contentLayoutId, R.layout.fragment_triple_shot_live_setup)
         XCTAssertTrue(ALayoutInflater.isRegistered(R.layout.fragment_triple_shot_live_setup))
     }
@@ -137,18 +144,22 @@ final class LiveTests: XCTestCase {
         let fragment = TripleShotLiveSetupFragment.newInstance(
             playerName: " \t ",
             selectedCategories: [QuestionCategory](),
+            selectedTopicKeys: KLinkedSet<String>(),
             playerCharacterId: "nobody"
         )
         fragment.mHost = AActivity()
         XCTAssertEqual(fragment.playerName, AResources.getString(R.string.triple_shot_live_setup_player_fallback))
-        XCTAssertEqual(fragment.selectedCategories.elements, QuestionCategory.allCases)
+        // No topics and no subjects: every topic, and the subjects of the picker (Astronomy and Paradox are topics).
+        XCTAssertEqual(fragment.selection.keys, QuestionTopicCatalog.allKeys)
+        XCTAssertEqual(fragment.selection.categories.elements, QuestionTopicCatalog.pickerSubjects)
 
         let invalid = TripleShotLiveSetupFragment()
         let arguments = ABundle()
         arguments.putStringArrayList("categories", ["NOT_A_TOPIC", "HISTORY", "math"])
         invalid.arguments = arguments
-        // valueOf is case-sensitive: only HISTORY survives.
-        XCTAssertEqual(invalid.selectedCategories.elements, [QuestionCategory.HISTORY])
+        // Arguments from before topics existed: valueOf is case-sensitive, so only HISTORY survives, as its topic.
+        XCTAssertEqual(invalid.selection.categories.elements, [QuestionCategory.HISTORY])
+        XCTAssertEqual(invalid.selection.keys.elements, ["history"])
     }
 
     // MARK: - Live setup: layout (fragment_triple_shot_live_setup.xml)
@@ -184,29 +195,50 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(find(root, R.id.liveRoomCodeText, ATextView.self)?.letterSpacing, Float(0.12))
     }
 
-    func testLiveSetupScrollAddsTheSafeAreaToTheXmlPadding() {
+    func testLiveSetupScrollKeepsInsideTheSystemBarsBelowItsXmlTop() {
+        // Android b0a04a9 (0b49e58): onViewCreated runs keepInsideSystemBars(liveSetupScroll, top = false); the layout
+        // itself keeps the XML padding.
         let root = TripleShotLiveSetupLayout.build()
         let scroll = (root as! AViewGroup).getChildAt(2) as! AScrollView
+        XCTAssertEqual(scroll.viewId, R.id.liveSetupScroll)
         XCTAssertEqual(scroll.paddingStart, px(14))
         XCTAssertEqual(scroll.paddingTop, px(18))
         XCTAssertEqual(scroll.paddingEnd, px(14))
         XCTAssertEqual(scroll.paddingBottom, px(20))
+        root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
+            left: 0, top: 177, right: 0, bottom: 102, statusBarVisible: true, imeBottom: 0))
+        XCTAssertEqual(scroll.paddingTop, px(18))
+        XCTAssertEqual(scroll.paddingBottom, px(20))
 
-        // Portrait: status bar on top, home indicator at the bottom.
+        keepInsideSystemBars(scroll, top: false)
+        // Portrait: status bar on top (the X row keeps itself below it), home indicator at the bottom.
         root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
             left: 0, top: 177, right: 0, bottom: 102, statusBarVisible: true, imeBottom: 0))
         XCTAssertEqual(scroll.paddingLeft, px(14))
-        XCTAssertEqual(scroll.paddingTop, px(18) + 177)
+        XCTAssertEqual(scroll.paddingTop, px(18))
         XCTAssertEqual(scroll.paddingRight, px(14))
         XCTAssertEqual(scroll.paddingBottom, px(20) + 102)
 
-        // A landscape notch: the cutout sides are added to the XML padding, never accumulated.
+        // A landscape notch: the cutout sides are added to the XML padding, never accumulated; the keyboard is not.
         root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
-            left: 141, top: 0, right: 141, bottom: 63, statusBarVisible: false, imeBottom: 0))
+            left: 141, top: 0, right: 141, bottom: 63, statusBarVisible: false, imeBottom: 300))
         XCTAssertEqual(scroll.paddingLeft, px(14) + 141)
         XCTAssertEqual(scroll.paddingTop, px(18))
         XCTAssertEqual(scroll.paddingRight, px(14) + 141)
         XCTAssertEqual(scroll.paddingBottom, px(20) + 63)
+    }
+
+    func testAPageKeptInsideTheSystemBarsGetsTheStatusBarOnTopOfItsOwnPadding() {
+        // ui/SystemBarRoom with top = true (Cloud practice's column): SafeTop.page on top, SafeBottom.decorations below.
+        let page = ALinearLayout()
+        page.setPadding(10, 20, 30, 40)
+        keepInsideSystemBars(page)
+        _ = page.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
+            left: 0, top: 177, right: 0, bottom: 102, statusBarVisible: true, imeBottom: 0))
+        XCTAssertEqual(page.paddingLeft, 10)
+        XCTAssertEqual(page.paddingTop, 20 + 177)
+        XCTAssertEqual(page.paddingRight, 30)
+        XCTAssertEqual(page.paddingBottom, 40 + 102)
     }
 
     // MARK: - Live setup: hosted fragment (SETUP state, taps, Back without a room)
@@ -218,6 +250,7 @@ final class LiveTests: XCTestCase {
             let fragment = TripleShotLiveSetupFragment.newInstance(
                 playerName: "Gaya",
                 selectedCategories: [QuestionCategory.MATH, QuestionCategory.AI],
+                selectedTopicKeys: KLinkedSet<String>(),
                 playerCharacterId: "rooza"
             )
             a.supportFragmentManager.beginTransaction().replace("container", fragment).commitNow()
@@ -242,7 +275,7 @@ final class LiveTests: XCTestCase {
             XCTAssertEqual(horse.cardBackgroundColor.defaultColor, AColor.parseColor("#F8FFFFFF"))
             XCTAssertEqual(horse.cardElevation, Float(0))
 
-            // renderRulesSummary: "<mode>  •  <n> topics" with the two argument topics.
+            // renderRulesSummary: "<mode>  •  <n> topics": the topics of the two argument subjects (ai, math).
             let rules = find(root, R.id.liveRulesSummary, ATextView.self)!
             XCTAssertEqual(rules.text, AFormat.format(
                 ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_rules),
@@ -275,7 +308,8 @@ final class LiveTests: XCTestCase {
                 XCTAssertEqual(params?.height, liveDp(154), profile.id)
                 XCTAssertEqual(params?.marginEnd, liveDp(9), profile.id)
 
-                // content: image 82 x 82 centre-crop, name (fake bold 12.5 sp), "OVR n" / "Coming soon".
+                // content: image 82 x 82, the whole figure (35474fa: FIT_CENTER), name (fake bold 12.5 sp), "OVR n" /
+                // "Coming soon".
                 guard let content = card.getChildAt(0) as? ALinearLayout, content.childCount == 3 else {
                     XCTFail("card \(index) content")
                     continue
@@ -283,7 +317,8 @@ final class LiveTests: XCTestCase {
                 XCTAssertEqual(content.orientation, ALinearLayout.VERTICAL)
                 XCTAssertEqual(content.paddingTop, liveDp(7))
                 let image = content.getChildAt(0) as? AImageView
-                XCTAssertEqual(image?.scaleType, AImageView.ScaleType.CENTER_CROP)
+                XCTAssertEqual(image?.scaleType, AImageView.ScaleType.FIT_CENTER)
+                XCTAssertEqual(image?.contentDescription, profile.displayName, profile.id)
                 XCTAssertEqual(image?.layoutParams?.width, liveDp(82))
                 let name = content.getChildAt(1) as? ATextView
                 XCTAssertEqual(name?.text, profile.displayName)
@@ -297,12 +332,12 @@ final class LiveTests: XCTestCase {
                     : AResources.getString(R.string.triple_shot_live_setup_coming_soon))
             }
 
-            // renderSelectedCharacterInfo: name, inside, mid-range, three-point, speed.
+            // renderSelectedCharacterInfo: isolated name, inside, mid-range, three-point, speed, height.
             let selectedProfile = TripleShotCharacterRoster.find(id: selectedId)!
-            XCTAssertEqual(find(root, R.id.selectedCharacterInfo, ATextView.self)?.text, AFormat.format(
-                ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
-                [selectedProfile.displayName, selectedProfile.ratings.inside, selectedProfile.ratings.midRange,
-                 selectedProfile.ratings.threePoint, selectedProfile.ratings.speed]))
+            XCTAssertEqual(find(root, R.id.selectedCharacterInfo, ATextView.self)?.text, statsLine(selectedProfile))
+            // Android 35474fa (d1323d4): the height is kept on one line with no-break spaces (NoBreakText).
+            XCTAssertTrue(find(root, R.id.selectedCharacterInfo, ATextView.self)!.text.contains(NoBreakText.keepTogether(
+                text: CharacterHeightText.label(context: AApplication.shared, heightM: selectedProfile.ratings.heightM))))
         }
     }
 
@@ -313,6 +348,7 @@ final class LiveTests: XCTestCase {
             let fragment = TripleShotLiveSetupFragment.newInstance(
                 playerName: "Gaya",
                 selectedCategories: QuestionCategory.allCases,
+                selectedTopicKeys: KLinkedSet<String>(),
                 playerCharacterId: "bob"
             )
             a.supportFragmentManager.beginTransaction().replace("container", fragment).commitNow()
@@ -329,7 +365,7 @@ final class LiveTests: XCTestCase {
             XCTAssertEqual(shooting.strokeColor, AColor.parseColor("#66778B93"))
             XCTAssertEqual(rules.text, AFormat.format(
                 ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_rules),
-                [AResources.getString(R.string.triple_shot_live_setup_horse_title), QuestionCategory.allCases.count]))
+                [AResources.getString(R.string.triple_shot_live_setup_horse_title), QuestionTopicCatalog.all.count]))
             shooting.performClick()
             XCTAssertEqual(shooting.strokeWidth, liveDp(3))
             XCTAssertEqual(horse.strokeWidth, liveDp(1))
@@ -343,10 +379,7 @@ final class LiveTests: XCTestCase {
                     XCTAssertEqual((row.getChildAt(index) as? ACardView)?.strokeWidth, liveDp(1), profiles[index].id)
                 }
                 let bob = TripleShotCharacterRoster.find(id: "bob")!
-                XCTAssertEqual(info.text, AFormat.format(
-                    ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
-                    [bob.displayName, bob.ratings.inside, bob.ratings.midRange, bob.ratings.threePoint,
-                     bob.ratings.speed]))
+                XCTAssertEqual(info.text, statsLine(bob))
             }
 
             // A tap on a ready card selects and persists it, and rebuilds the whole row.
@@ -362,10 +395,7 @@ final class LiveTests: XCTestCase {
             XCTAssertEqual(newCard.strokeWidth, liveDp(3))
             XCTAssertEqual(newCard.cardBackgroundColor.defaultColor, AColor.parseColor("#F2FFFC"))
             let nova = profiles[index]
-            XCTAssertEqual(info.text, AFormat.format(
-                ALocale.getDefault(), AResources.getString(R.string.triple_shot_live_setup_character_stats),
-                [nova.displayName, nova.ratings.inside, nova.ratings.midRange, nova.ratings.threePoint,
-                 nova.ratings.speed]))
+            XCTAssertEqual(info.text, statsLine(nova))
         }
     }
 
@@ -378,7 +408,8 @@ final class LiveTests: XCTestCase {
 
             // The screen's own back button (the X after TripleShotControls): leaveSetup -> popBackStack().
             let first = TripleShotLiveSetupFragment.newInstance(
-                playerName: "Gaya", selectedCategories: [QuestionCategory.MATH], playerCharacterId: "rooza")
+                playerName: "Gaya", selectedCategories: [QuestionCategory.MATH], selectedTopicKeys: KLinkedSet<String>(),
+                playerCharacterId: "rooza")
             fm.beginTransaction().replace("container", first).addToBackStack("live_setup").commit()
             _ = fm.executePendingTransactions()
             XCTAssertEqual(fm.backStackEntryCount, 1)
@@ -389,7 +420,8 @@ final class LiveTests: XCTestCase {
 
             // The kept OnBackPressedCallback (view lifecycle) runs the same leaveSetup.
             let second = TripleShotLiveSetupFragment.newInstance(
-                playerName: "Gaya", selectedCategories: [QuestionCategory.MATH], playerCharacterId: "rooza")
+                playerName: "Gaya", selectedCategories: [QuestionCategory.MATH], selectedTopicKeys: KLinkedSet<String>(),
+                playerCharacterId: "rooza")
             fm.beginTransaction().replace("container", second).addToBackStack("live_setup").commit()
             _ = fm.executePendingTransactions()
             XCTAssertEqual(fm.backStackEntryCount, 1)
@@ -415,11 +447,15 @@ final class LiveTests: XCTestCase {
     }
 
     func testLeaderboardRowsUseTheKotlinTemplates() {
-        withDeviceLanguage("he") { leaderboardRows(player: "\u{05E9}\u{05D7}\u{05E7}\u{05DF}", points: "\u{05E0}\u{05E7}\u{05F3}") }
-        withDeviceLanguage("en") { leaderboardRows(player: "Player", points: "pts") }
+        withDeviceLanguage("he") {
+            leaderboardRows(player: "\u{05E9}\u{05D7}\u{05E7}\u{05DF}", points: "\u{05E0}\u{05E7}\u{05F3}",
+                            onePoint: "\u{05E0}\u{05E7}\u{05F3}")
+        }
+        // Android 35474fa (fee4748): exactly one point is "1 pt" in English (model/CountText).
+        withDeviceLanguage("en") { leaderboardRows(player: "Player", points: "pts", onePoint: "pt") }
     }
 
-    private func leaderboardRows(player: String, points: String) {
+    private func leaderboardRows(player: String, points: String, onePoint: String) {
         let adapter = TripleShotLeaderboardAdapter()
         XCTAssertTrue(ALayoutInflater.isRegistered(R.layout.item_triple_shot_leaderboard))
         let parent = AFrameLayout()
@@ -452,6 +488,15 @@ final class LiveTests: XCTestCase {
         adapter.submit(newItems: [first, second], mode: TripleShotLeaderboardAdapter.SortMode.SHOOTING_STREAK)
         adapter.onBindViewHolder(holder, 1)
         XCTAssertEqual(holder.stats.text, "\u{1F3C0} 12\n7 \(points)")
+
+        var third = LeaderboardEntry()
+        third.name = "Kyra"
+        third.bestScore = 1
+        third.bestShootingStreak = 1
+        third.bestKnowledgeStreak = 0
+        adapter.submit(newItems: [third], mode: TripleShotLeaderboardAdapter.SortMode.SCORE)
+        adapter.onBindViewHolder(holder, 0)
+        XCTAssertEqual(holder.stats.text, "1 \(onePoint)\n\u{1F3C0} 1  \u{2022}  \u{1F9E0} 0")
     }
 
     func testLeaderboardItemLayoutHasTheXmlTree() {
@@ -464,8 +509,12 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(params?.bottomMargin, px(5))
         XCTAssertEqual((card as? ACardView)?.strokeWidth, px(1))
         XCTAssertEqual(find(card, R.id.rankText, ATextView.self)?.layoutParams?.width, px(38))
+        // Android aada212 (owner 2026-12-09, item 5.3): the ranks in Exit game's pink.
+        XCTAssertEqual(find(card, R.id.rankText, ATextView.self)?.currentTextColor, R.color.triple_shot_pink)
         XCTAssertEqual(find(card, R.id.nameText, ATextView.self)?.maxLines, 1)
-        XCTAssertEqual(find(card, R.id.statsText, ATextView.self)?.gravity, AGravity.END)
+        // android:gravity="end": TextView.setGravity adds TOP when no vertical gravity is given (getGravity() is
+        // END | TOP on Android too).
+        XCTAssertEqual(find(card, R.id.statsText, ATextView.self)?.gravity, AGravity.END | AGravity.TOP)
     }
 
     func testRecyclerViewBindsEverySubmittedRow() {
@@ -502,17 +551,68 @@ final class LiveTests: XCTestCase {
         XCTAssertTrue(root is AConstraintLayout)
         XCTAssertEqual(find(root, R.id.leaderboardTitle, ATextView.self)?.text,
                        AResources.getString(R.string.triple_shot_leaderboard))
+        // Android aada212 (owner 2026-12-09, item 5): a blue title.
+        XCTAssertEqual(find(root, R.id.leaderboardTitle, ATextView.self)?.currentTextColor, R.color.triple_shot_blue)
+        // Android dc8aec4 (owner 2026-12-10): the title is as wide as its text, centred with 72 dp kept on both sides,
+        // and the (i) (52 x 52 dp, 2 dp after the title's end, centred on it) opens the numbers window at any time.
+        let titleParams = find(root, R.id.leaderboardTitle, ATextView.self)?.layoutParams as? AConstraintLayout.LayoutParams
+        XCTAssertEqual(titleParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
+        XCTAssertEqual(titleParams?.constrainedWidth, true)
+        XCTAssertEqual(titleParams?.marginStart, px(72))
+        XCTAssertEqual(titleParams?.marginEnd, px(72))
+        XCTAssertEqual(titleParams?.startToStart, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(titleParams?.endToEnd, AConstraintLayout.LayoutParams.PARENT_ID)
+        XCTAssertEqual(titleParams?.topToBottom, R.id.leaderboardBackButton)
+        let info = find(root, R.id.leaderboardInfoButton, AButton.self)
+        XCTAssertNotNil(info as? TripleShotButton)
+        XCTAssertEqual(info?.contentDescription, AResources.getString(R.string.minik_swish_leaderboard_info_button))
+        let infoParams = info?.layoutParams as? AConstraintLayout.LayoutParams
+        XCTAssertEqual(infoParams?.width, px(52))
+        XCTAssertEqual(infoParams?.height, px(52))
+        XCTAssertEqual(infoParams?.marginStart, px(2))
+        XCTAssertEqual(infoParams?.startToEnd, R.id.leaderboardTitle)
+        XCTAssertEqual(infoParams?.topToTop, R.id.leaderboardTitle)
+        XCTAssertEqual(infoParams?.bottomToBottom, R.id.leaderboardTitle)
+        // XML order: the background, the title, the (i), the tabs, the list, the progress, the empty text, the X.
+        let group = root as! AViewGroup
+        XCTAssertEqual(kuntil(0, group.childCount).map { group.getChildAt($0)?.viewId ?? "" },
+                       ["", R.id.leaderboardTitle, R.id.leaderboardInfoButton, R.id.leaderboardTabs, R.id.leaderboardList,
+                        R.id.leaderboardProgress, R.id.leaderboardEmpty, R.id.leaderboardBackButton])
         XCTAssertNotNil(find(root, R.id.leaderboardTabs, ATabLayout.self))
         XCTAssertNotNil(find(root, R.id.leaderboardList, ARecyclerView.self))
         XCTAssertEqual(find(root, R.id.leaderboardProgress, AProgressBar.self)?.visibility, AView.VISIBLE)
         let empty = find(root, R.id.leaderboardEmpty, ATextView.self)
-        XCTAssertEqual(empty?.text, "\u{05D0}\u{05D9}\u{05DF} \u{05E2}\u{05D3}\u{05D9}\u{05D9}\u{05DF} \u{05EA}\u{05D5}\u{05E6}\u{05D0}\u{05D5}\u{05EA}")
+        // Android f5bc7f9: @string/minik_swish_leaderboard_empty and @string/minik_swish_progress_back.
+        XCTAssertEqual(empty?.text, AResources.getString(R.string.minik_swish_leaderboard_empty))
         XCTAssertEqual(empty?.visibility, AView.GONE)
         let back = find(root, R.id.leaderboardBackButton, AButton.self)
-        XCTAssertEqual(back?.text, "\u{05D7}\u{05D6}\u{05E8}\u{05D4}")
+        XCTAssertEqual(back?.text, AResources.getString(R.string.minik_swish_progress_back))
         XCTAssertEqual(back?.layoutParams?.width, px(52))
         XCTAssertEqual((back?.layoutParams as? AConstraintLayout.LayoutParams)?.topMargin, px(19))
         XCTAssertEqual(find(root, R.id.leaderboardList, ARecyclerView.self)?.paddingBottom, px(12))
+    }
+
+    /// Android dc8aec4: TripleShotControls.icon's kind "info" is the round (i) (R.drawable.triple_info, a dot over a bar),
+    /// not the "?" of every other kind it does not name; the button keeps its label for VoiceOver and shows no text.
+    func testInfoIconKindDrawsTheTripleInfoDrawable() {
+        let label = AResources.getString(R.string.minik_swish_leaderboard_info_button)
+        let info = TripleShotButton(style: .OUTLINED)
+        TripleShotControls.icon(button: info, kind: "info", label: label)
+        let help = TripleShotButton(style: .OUTLINED)
+        TripleShotControls.icon(button: help, kind: "help", label: label)
+        XCTAssertEqual(info.contentDescription, label)
+        XCTAssertEqual(info.text, "")
+        func pixels(_ drawable: ADrawable?) -> [Int] {
+            let bitmap = ABitmap.createBitmap(28, 28, .ARGB_8888)
+            drawable?.setBounds(0, 0, 28, 28) // 1 px per viewport unit
+            drawable?.draw(ACanvas(bitmap))
+            var out = [Int](repeating: 0, count: 28 * 28)
+            bitmap.getPixels(&out, 0, 28, 0, 0, 28, 28)
+            return out
+        }
+        XCTAssertNotNil(info.icon)
+        XCTAssertEqual(pixels(info.icon), pixels(ContextCompat_getDrawable(R.drawable.triple_info)))
+        XCTAssertNotEqual(pixels(info.icon), pixels(help.icon))
     }
 
     /// Android 6c38131: TripleShotLeaderboardFragment calls `applyGameplayInsets(view, window)`, which pads the whole

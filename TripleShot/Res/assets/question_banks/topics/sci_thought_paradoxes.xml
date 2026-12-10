@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="he">
+  <question id="sci_thought_paradoxes_001" level="1">
+    <prompt lang="he">בלוגיקה ובפילוסופיה, מהו פרדוקס?</prompt>
+    <answer correct="false">סיפור קצר שמלמד מוסר השכל</answer>
+    <answer correct="false">השערה שעוד לא נבדקה בניסוי</answer>
+    <answer correct="false">כלל ליישוב סכסוכים משפטיים</answer>
+    <answer correct="true">צעדים סבירים שמובילים למסקנה אבסורדית</answer>
+    <explanation lang="he">פרדוקס יוצא מהנחות ומצעדים שכל אחד מהם נראה תקין, ובכל זאת מגיע לסתירה או למסקנה שנראית שגויה בעליל.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_002" level="1">
+    <prompt lang="he">מהו ניסוי מחשבתי?</prompt>
+    <answer correct="false">ניסוי מעבדה שנערך על מוחם של מתנדבים</answer>
+    <answer correct="true">תרחיש שנבחן בדמיון בעזרת היגיון</answer>
+    <answer correct="false">סקר שבודק במה אנשים מאמינים</answer>
+    <answer correct="false">מודל ממוחשב של מזג האוויר</answer>
+    <explanation lang="he">ניסוי מחשבתי מדמיין מצב, כמו החדר של מרי או בעיית הקרונית, ובוחן בעזרתו רעיון בהיגיון, בלי מעבדה אמיתית.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_003" level="1">
+    <prompt lang="he">מהי דילמה?</prompt>
+    <answer correct="false">שאלה שהתשובה עליה ברורה מאליה</answer>
+    <answer correct="true">בחירה כפויה בין שתי אפשרויות קשות</answer>
+    <answer correct="false">הוכחה שטענה מסוימת שקרית</answer>
+    <answer correct="false">מילה אחת שיש לה שתי משמעויות הפוכות</answer>
+    <explanation lang="he">בדילמה לכל אפשרות יש מחיר כבד, ולכן קשה לבחור. דילמת האסיר ובעיית הקרונית הן דוגמאות מפורסמות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_004" level="1">
+    <prompt lang="he">איזה משפט הוא הצורה הקלאסית של פרדוקס השקרן?</prompt>
+    <answer correct="false">"תמיד אמרתי רק אמת."</answer>
+    <answer correct="true">"המשפט הזה שקרי."</answer>
+    <answer correct="false">"יש משפטים שקריים."</answer>
+    <answer correct="false">"לכל כלל יש יוצא מן הכלל."</answer>
+    <explanation lang="he">אם "המשפט הזה שקרי" אמיתי, אז הוא שקרי, ואם הוא שקרי, אז הוא אמיתי. אף ערך פשוט של אמת או שקר לא מתאים לו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_005" level="1">
+    <prompt lang="he">אפימנידס היה בן כרתים. איזו טענה מפורסמת קשורה בשמו?</prompt>
+    <answer correct="false">"אי אפשר לדעת דבר."</answer>
+    <answer correct="false">"הכול זורם."</answer>
+    <answer correct="false">"האדם הוא מידת כל הדברים."</answer>
+    <answer correct="true">"כל בני כרתים שקרנים."</answer>
+    <explanation lang="he">בן כרתים שאומר שכל בני כרתים שקרנים כאילו מפריך את עצמו, ולכן המשפט נחשב קרוב מוקדם של פרדוקס השקרן.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_006" level="1">
+    <prompt lang="he">פרדוקס הסוריטס קרוי על שם המילה היוונית שפירושה...</prompt>
+    <answer correct="false">חול</answer>
+    <answer correct="false">גרגר</answer>
+    <answer correct="true">ערימה</answer>
+    <answer correct="false">מספר</answer>
+    <explanation lang="he">סורוס פירושה ערימה. גרגר אחד אינו ערימה, ותוספת של גרגר אחד אף פעם לא נראית כהופכת משהו לערימה, ובכל זאת יש ערימות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_007" level="1">
+    <prompt lang="he">בסיפור ספינת תזאוס, מה מוחלף בה חלק אחר חלק?</prompt>
+    <answer correct="false">אנשי הצוות שלה</answer>
+    <answer correct="false">המפרשים והחבלים</answer>
+    <answer correct="false">השם והדגל שלה</answer>
+    <answer correct="true">קרשי העץ שלה</answer>
+    <explanation lang="he">כשקרשים רקובים מוחלפים בחדשים עד שלא נשאר עץ מקורי, נשאלת השאלה אם זו עדיין אותה ספינה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_008" level="1">
+    <prompt lang="he">תזאוס, שעל שם ספינתו נקראת החידה, הוא גיבור של איזו מיתולוגיה?</prompt>
+    <answer correct="false">הנורדית</answer>
+    <answer correct="true">היוונית</answer>
+    <answer correct="false">המצרית</answer>
+    <answer correct="false">הרומית</answer>
+    <explanation lang="he">תזאוס היה מלך אתונה האגדי שהרג את המינוטאור. לפי המסורת, האתונאים שמרו את ספינתו כשריד במשך מאות שנים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_009" level="1">
+    <prompt lang="he">"זה הגרזן של סבא שלי. אבא החליף את הראש, ואני את הידית." מה החידה?</prompt>
+    <answer correct="true">אם זה עדיין אותו גרזן</answer>
+    <answer correct="false">מי צריך לרשת את הגרזן</answer>
+    <answer correct="false">אם הגרזן עדיין חד</answer>
+    <answer correct="false">אם גרזן נחשב לכלי עבודה</answer>
+    <explanation lang="he">זו גרסה ביתית של ספינת תזאוס: כל חלקי הגרזן הוחלפו, ובכל זאת המשפחה עדיין קוראת לו אותו גרזן.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_010" level="1">
+    <prompt lang="he">ספר מגלח בדיוק את הגברים שאינם מגלחים את עצמם. איזו שאלה שוברת את הכלל?</prompt>
+    <answer correct="false">מי מספר את הספר?</answer>
+    <answer correct="true">מי מגלח את הספר?</answer>
+    <answer correct="false">כמה עולה גילוח?</answer>
+    <answer correct="false">כמה גברים גרים בכפר?</answer>
+    <explanation lang="he">אם הספר מגלח את עצמו, לפי הכלל אסור לו; ואם לא, לפי הכלל הוא חייב. שתי התשובות מפרות את הכלל.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_011" level="1">
+    <prompt lang="he">בדילמת האסיר, מה כל אסיר יכול לבחור?</prompt>
+    <answer correct="false">לשכור עורך דין או להודות</answer>
+    <answer correct="false">לברוח או להישאר בתא</answer>
+    <answer correct="true">לשתוק או להלשין על השני</answer>
+    <answer correct="false">לדבר ראשון או לדבר שני</answer>
+    <explanation lang="he">כל אסיר נחקר לבד ויכול לשתוק, כלומר לשתף פעולה עם השותף, או להעיד נגדו, כלומר לבגוד בו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_012" level="1">
+    <prompt lang="he">למה החמור של בורידן מת מרעב בחידה המפורסמת?</prompt>
+    <answer correct="true">אין לו סיבה להעדיף אף אחת מהחבילות</answer>
+    <answer correct="false">בעליו שוכח לחזור לשם ולהאכיל אותו בזמן</answer>
+    <answer correct="false">השחת מונחת הרחק מהישג ידו</answer>
+    <answer correct="false">הוא מסרב לאכול שחת יבשה</answer>
+    <explanation lang="he">הוא עומד בדיוק באמצע בין שתי חבילות שחת זהות. אין לו סיבה להעדיף אחת מהן, ולכן בחירה רציונלית טהורה לא מגיעה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_013" level="1">
+    <prompt lang="he">בבעיית הקרונית הקלאסית, מה קורה כשמושכים בידית?</prompt>
+    <answer correct="true">הקרונית פונה למסילה שעליה אדם אחד</answer>
+    <answer correct="false">הקרונית נעצרת לגמרי</answer>
+    <answer correct="false">חמשת האנשים מקבלים אזהרה וקופצים הצידה</answer>
+    <answer correct="false">הקרונית מאיצה</answer>
+    <explanation lang="he">קרונית דוהרת תהרוג חמישה אנשים. משיכה בידית מסיטה אותה למסילה צדדית, שבה היא תהרוג אדם אחד במקומם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_014" level="1">
+    <prompt lang="he">בחדר הסיני של סרל, איך האדם שבפנים עונה על שאלות בסינית?</prompt>
+    <answer correct="false">הוא לומד סינית לאט</answer>
+    <answer correct="false">בעזרת מתרגם שמחכה לו מחוץ לחדר</answer>
+    <answer correct="true">לפי ספר כללים לסידור סימנים</answer>
+    <answer correct="false">בניחושים אקראיים</answer>
+    <explanation lang="he">האדם מתאים סימנים נכנסים לסימנים יוצאים לפי כללים, בלי לדעת מה פירושם, ובכל זאת מבחוץ נראות תשובות שוטפות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_015" level="1">
+    <prompt lang="he">בניסוי המחשבתי של החדר של מרי, מה מיוחד בחדר שבו מרי גדלה?</prompt>
+    <answer correct="true">יש בו רק שחור ולבן</answer>
+    <answer correct="false">אין בו חלונות ודלתות</answer>
+    <answer correct="false">שורר בו שקט מוחלט</answer>
+    <answer correct="false">אין בו ספרים בכלל</answer>
+    <explanation lang="he">מרי לומדת כל עובדה פיזיקלית על ראיית צבעים מספרים ומסכים בשחור-לבן, אבל היא עצמה מעולם לא ראתה צבע.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_016" level="1">
+    <prompt lang="he">בבעיית ניוקום, איזו בחירה עומדת בפניכם?</prompt>
+    <answer correct="false">לפתוח קופסה עכשיו או לחכות יום</answer>
+    <answer correct="false">לשמור את הכסף או לתרום את כולו לצדקה</answer>
+    <answer correct="true">לקחת רק את הסגורה, או את שתיהן</answer>
+    <answer correct="false">לבחור קופסה בהטלת מטבע</answer>
+    <explanation lang="he">בקופסה שקופה יש 1,000 דולר, ובקופסה סגורה יש מיליון דולר או כלום. אפשר לקחת רק את הסגורה, או את שתיהן.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_017" level="1">
+    <prompt lang="he">בסיפור הקלאסי של טרגדיית נחלת הכלל, מה קורה לשטח המרעה המשותף?</prompt>
+    <answer correct="false">הוא נמכר לבעל אדמות עשיר</answer>
+    <answer correct="false">הוא מוצף מדי אביב</answer>
+    <answer correct="false">המלך מגדר אותו לעצמו</answer>
+    <answer correct="true">הוא נהרס מרעייה מופרזת</answer>
+    <explanation lang="he">כל רועה מרוויח מעוד בהמה, והנזק מתחלק בין כולם. לכן כולם מוסיפים בהמות עד שהמרעה נהרס.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_018" level="1">
+    <prompt lang="he">איזו שאלה מכונה פרדוקס האבן?</prompt>
+    <answer correct="false">האם אבן יכולה לחשוב על עצמה?</answer>
+    <answer correct="false">בת כמה האבן העתיקה ביותר בעולם?</answer>
+    <answer correct="false">למה אבנים כבדות נופלות כל כך מהר?</answer>
+    <answer correct="true">האם אלוהים יכול לברוא אבן שלא יוכל להרים?</answer>
+    <explanation lang="he">אם כן, יש אבן שאלוהים לא יכול להרים; אם לא, יש דבר שאינו יכול לברוא. בשני המקרים נראה שיש גבול לכוחו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_019" level="1">
+    <prompt lang="he">בפרדוקס התלייה המפתיעה, מה נאמר לאסיר?</prompt>
+    <answer correct="true">שייתלה בשבוע הבא, ביום שיפתיע אותו</answer>
+    <answer correct="false">שישוחרר אם יצליח לנחש מראש את היום הנכון</answer>
+    <answer correct="false">שייתלה מחר עם שחר</answer>
+    <answer correct="false">שיוכל לבחור את היום בעצמו</answer>
+    <explanation lang="he">השופט אומר שהתלייה תהיה באחד מימי העבודה בשבוע הבא, ושבבוקר של אותו יום האסיר לא יידע שזה היום.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_020" level="1">
+    <prompt lang="he">פרדוקס הערך משווה בין המחירים של אילו שני דברים?</prompt>
+    <answer correct="false">לחם וזהב</answer>
+    <answer correct="false">מלח וכסף</answer>
+    <answer correct="false">אוויר ואדמה</answer>
+    <answer correct="true">מים ויהלומים</answer>
+    <explanation lang="he">מים חיוניים לחיים ובכל זאת זולים, ויהלומים כמעט לא נחוצים ובכל זאת יקרים. אדם סמית ניסח את החידה בצורתה המוכרת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_021" level="1">
+    <prompt lang="he">מה קורה בפרדוקס אבילין?</prompt>
+    <answer correct="false">קבוצה מתפצלת לשני מחנות יריבים וכועסים</answer>
+    <answer correct="false">מנהיג מכריע נגד דעת כולם</answer>
+    <answer correct="true">קבוצה עושה משהו שאף אחד בה לא רצה</answer>
+    <answer correct="false">קבוצה מצביעה אבל אף אחד לא מגיע</answer>
+    <explanation lang="he">חברי הקבוצה הולכים עם הרעיון כי הם סבורים בטעות שהאחרים רוצים בו. בסיפור, משפחה נוסעת נסיעה ארוכה וחמה לאבילין שאיש לא רצה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_022" level="1">
+    <prompt lang="he">לפי פרדוקס ההדוניזם, מה קורה בדרך כלל כשרודפים אחרי הנאה באופן ישיר?</prompt>
+    <answer correct="false">מוצאים אותה מהר יותר מאחרים</answer>
+    <answer correct="true">קשה יותר למצוא אותה</answer>
+    <answer correct="false">מפסיקים להזדקק לאנשים אחרים</answer>
+    <answer correct="false">היא נמשכת הרבה יותר זמן</answer>
+    <explanation lang="he">הנאה מגיעה לרוב כתוצר לוואי של מטרות אחרות, כמו חברים או עבודה, ונוטה להתפוגג כשהיא עצמה הופכת למטרה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_023" level="1">
+    <prompt lang="he">מה מתאר אפקט דנינג–קרוגר?</prompt>
+    <answer correct="false">מומחים מסרבים לשתף את הידע שלהם</answer>
+    <answer correct="false">הביטחון העצמי תמיד תואם בדיוק את היכולת</answer>
+    <answer correct="false">תרגול גורם ליכולת לרדת עם הזמן</answer>
+    <answer correct="true">בעלי ביצועים חלשים נוטים להפריז ביכולתם</answer>
+    <explanation lang="he">במחקר מ-1999 בעלי הציונים הנמוכים העריכו את עצמם מעל הממוצע. עד כמה האפקט אמיתי ועד כמה הוא תוצר סטטיסטי, שנוי במחלוקת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_024" level="1">
+    <prompt lang="he">ב"שוד של פסקל", מה מציע השודד הלא חמוש תמורת הארנק?</prompt>
+    <answer correct="false">ליווי בטוח הביתה הלילה</answer>
+    <answer correct="false">הגנה מפני גנבים אחרים</answer>
+    <answer correct="true">פרס בגודל אסטרונומי</answer>
+    <answer correct="false">כרטיס בהגרלה הוגנת</answer>
+    <explanation lang="he">גם אם ההבטחה כמעט בוודאות שקרית, סיכוי זעיר כפול פרס עצום מספיק יכול לגרום לתשלום להיראות משתלם על הנייר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_025" level="1">
+    <prompt lang="he">בדילמת התנין, תנין חוטף ילד. באיזה תנאי הוא מבטיח להחזיר אותו?</prompt>
+    <answer correct="false">אם ההורה ישלם לו כופר גדול בזהב</answer>
+    <answer correct="false">אחרי שיעברו שלושה ימים</answer>
+    <answer correct="true">אם ההורה ינבא נכון מה הוא יעשה</answer>
+    <answer correct="false">אם הילד יצליח לשחות לחוף</answer>
+    <explanation lang="he">התנין מבטיח להחזיר את הילד אם ההורה ינבא נכון מה התנין יעשה. הצרות מתחילות כשההורה בוחר תשובה מסוימת אחת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_026" level="1">
+    <prompt lang="he">בפרדוקס העורבים של המפל, איזו תצפית מפתיעה נראית כתומכת ב"כל העורבים שחורים"?</prompt>
+    <answer correct="false">עורב לבן</answer>
+    <answer correct="true">תפוח ירוק</answer>
+    <answer correct="false">עורב אפור</answer>
+    <answer correct="false">חתול שחור</answer>
+    <explanation lang="he">"כל העורבים שחורים" שקולה ל"כל מה שאינו שחור אינו עורב", ותפוח ירוק הוא דבר לא שחור שאינו עורב, ולכן הוא נראה כמאשש.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_027" level="1">
+    <prompt lang="he">פרדוקס החיסכון: מה עלול לקרות אם כולם חוסכים יותר בזמן מיתון?</prompt>
+    <answer correct="false">המחירים עולים במהירות רבה</answer>
+    <answer correct="false">לבנקים נגמר הכסף להלוואות</answer>
+    <answer correct="false">כולם מתעשרים בבת אחת</answer>
+    <answer correct="true">ההוצאות וההכנסות יורדות</answer>
+    <explanation lang="he">ההוצאה של אחד היא ההכנסה של אחר. אם כולם מקצצים בבת אחת, הביקוש וההכנסות יורדים, וייתכן שהחיסכון הכולל כלל לא יגדל.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_028" level="1">
+    <prompt lang="he">פרדוקס ג'בונס: כשמשתמשים במשאב ביעילות רבה יותר, הצריכה הכוללת שלו עשויה...</prompt>
+    <answer correct="false">להיפסק לגמרי</answer>
+    <answer correct="false">לרדת בדיוק בחצי</answer>
+    <answer correct="true">לעלות במקום לרדת</answer>
+    <answer correct="false">להישאר בדיוק אותו דבר</answer>
+    <explanation lang="he">יעילות מוזילה כל שימוש, ולכן משתמשים במשאב ליותר דברים. ג'בונס הבחין בכך בפחם ובמנועי קיטור ב-1865.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_029" level="1">
+    <prompt lang="he">בעיית מולינו: אדם עיוור מלידה לומד צורות במגע ואז מתחיל לראות. מה שואלים?</prompt>
+    <answer correct="false">אם הצבעים ייראו לו מוזרים מאוד בימים הראשונים</answer>
+    <answer correct="false">אם חוש המישוש שלו ייחלש</answer>
+    <answer correct="true">אם יבחין בין קובייה לכדור בראייה בלבד</answer>
+    <answer correct="false">אם יזדקק למשקפיים</answer>
+    <explanation lang="he">האם יוכל להבחין בין הקובייה לכדור רק במבט, לפני שייגע בהם? ויליאם מולינו שלח את השאלה לג'ון לוק.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_030" level="1">
+    <prompt lang="he">פרדוקס החקירה של מנון שואל איך אפשר לחפש משהו כאשר...</prompt>
+    <answer correct="false">כבר יש לכם יותר מדי ממנו</answer>
+    <answer correct="false">גם אחרים מחפשים אותו בדיוק באותו זמן</answer>
+    <answer correct="false">הוא מוסתר במקום רחוק</answer>
+    <answer correct="true">אינכם יודעים מה אתם מחפשים</answer>
+    <explanation lang="he">אם אתם יודעים, אין צורך לחפש; ואם לא, לא תזהו את מה שמצאתם. אפלטון הציג את הקושי בדיאלוג מנון.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_031" level="1">
+    <prompt lang="he">טלפורטר סורק אתכם, משמיד את הגוף ובונה עותק מדויק על מאדים. מה החידה?</prompt>
+    <answer correct="false">אם יש אוויר לנשימה על מאדים</answer>
+    <answer correct="true">אם העותק על מאדים הוא באמת אתם</answer>
+    <answer correct="false">כמה זמן תימשך בדיוק הנסיעה למאדים</answer>
+    <answer correct="false">כמה תעלה המכונה</answer>
+    <explanation lang="he">לעותק יש הגוף והזיכרונות שלכם, אבל האם זה אתם, או אדם חדש בזמן שאתם מתתם? דרק פרפיט הפך את המקרה למפורסם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_032" level="1">
+    <prompt lang="he">פרדוקס הסובלנות מזהיר שסובלנות בלי גבול, גם כלפי חסרי סובלנות, עלולה להוביל...</prompt>
+    <answer correct="false">ליותר ויותר סובלנות עם הזמן</answer>
+    <answer correct="true">להיעלמות הסובלנות עצמה</answer>
+    <answer correct="false">לעלייה בסחר החופשי</answer>
+    <answer correct="false">לבתי משפט חזקים יותר</answer>
+    <explanation lang="he">אם הסובלניים לעולם אינם עומדים בפני חסרי הסובלנות, אלה עלולים לנצח ואז להרוס את הסובלנות לכולם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_033" level="1">
+    <prompt lang="he">בפילוסופיה של הנפש, מהו "זומבי פילוסופי"?</prompt>
+    <answer correct="true">תאום פיזי שלנו בלי שום חוויה פנימית</answer>
+    <answer correct="false">גוויה שהוחזרה לחיים בכישוף</answer>
+    <answer correct="false">רובוט שנבנה כדי לרמות בני אדם ולזכות באמונם</answer>
+    <answer correct="false">אדם שמהלך מתוך שינה בכל לילה</answer>
+    <explanation lang="he">זומבי מתנהג ומדבר בדיוק כמו אדם, אטום אחר אטום, אבל אין לו שום חוויה: אין "איך זה מרגיש" להיות הוא.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_034" level="1">
+    <prompt lang="he">בפרדוקס הבוטסטרפ במסע בזמן, מה מוזר בחפץ או ברעיון?</prompt>
+    <answer correct="true">אין לו מקור: הוא רק נע בלולאה</answer>
+    <answer correct="false">הוא מזדקן אחורה בזמן</answer>
+    <answer correct="false">הוא נמצא בשני מקומות בבת אחת</answer>
+    <answer correct="false">הוא נעשה כבד יותר בכל מסע ומסע</answer>
+    <explanation lang="he">נוסע בזמן נותן לשייקספיר הצעיר את המחזות שלו, שהנוסע העתיק מספרים מאוחרים. מי כתב אותם לראשונה?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_035" level="1">
+    <prompt lang="he">איזה משפט הוא דוגמה לפרדוקס מור?</prompt>
+    <answer correct="true">"יורד גשם, אבל לדעתי לא יורד גשם."</answer>
+    <answer correct="false">"יורד גשם, ולכן ניקח מטריות."</answer>
+    <answer correct="false">"אולי ירד גשם ואולי לא."</answer>
+    <answer correct="false">"בעיר הזאת אף פעם לא יורד גשם."</answer>
+    <explanation lang="he">המשפט יכול להיות אמיתי, כי אפשר לטעות לגבי מזג האוויר, ובכל זאת לומר אותו נשמע אבסורדי. ג'ורג' אדוארד מור הצביע על החידה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_036" level="1">
+    <prompt lang="he">בפרדוקס הערימה, מה משתנה בכל צעד?</prompt>
+    <answer correct="false">סוג החול שבערימה</answer>
+    <answer correct="true">מוסיפים או מורידים גרגר אחד</answer>
+    <answer correct="false">חוצים את הערימה בדיוק לשניים</answer>
+    <answer correct="false">מתחילים ערימה חדשה</answer>
+    <explanation lang="he">כל צעד משנה את הערימה בגרגר אחד בלבד, שינוי זעיר מכדי להשפיע, ובכל זאת די צעדים הופכים ערימה לכמה גרגרים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_037" level="1">
+    <prompt lang="he">אם אלוהים כבר יודע כל מה שתעשו, איזו חידה נראית מתעוררת?</prompt>
+    <answer correct="true">אם הבחירות שלכם באמת חופשיות</answer>
+    <answer correct="false">אם אלוהים יכול לטעות</answer>
+    <answer correct="false">אם הזמן יכול לזרום אחורה</answer>
+    <answer correct="false">אם בני אדם יכולים ללמוד לקרוא מחשבות</answer>
+    <explanation lang="he">אם הידיעה אינה יכולה לטעות, נראה שאי אפשר לנהוג אחרת. הוגים מבואתיוס ואילך הציעו תשובות, והוויכוח נמשך.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_038" level="1">
+    <prompt lang="he">בדילמת הקיפודים, קיפודים קפואים מתקרבים זה לזה. מה משתבש?</prompt>
+    <answer correct="false">הם נרדמים ושוכחים לאכול</answer>
+    <answer correct="true">מקרוב הקוצים שלהם דוקרים זה את זה</answer>
+    <answer correct="false">הם רבים על השאלה מי יקבל את המקום החם</answer>
+    <answer correct="false">הם קופאים מקור בכל מקרה</answer>
+    <explanation lang="he">קרוב הם מתחממים אבל נפגעים; רחוק הם מוגנים אבל קפואים. שופנהאואר השתמש בזה לתאר קרבה בין בני אדם, ופרויד ציטט אותו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_039" level="1">
+    <prompt lang="he">מה קורה בדרך כלל כשמנסים בכל הכוח לא לחשוב על דוב לבן?</prompt>
+    <answer correct="false">שוכחים מה זה דוב</answer>
+    <answer correct="false">מתחילים לחשוב בצבעים</answer>
+    <answer correct="true">הדוב חוזר שוב ושוב למחשבות</answer>
+    <answer correct="false">נרדמים הרבה יותר מהר מהרגיל</answer>
+    <explanation lang="he">ניסיון להדחיק מחשבה נוטה להחזיר אותה. דניאל וגנר בדק זאת ב-1987, בהשראת שורה של דוסטויבסקי.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_040" level="1">
+    <prompt lang="he">מה מציעה מכונת החוויות של נוזיק למי שמתחבר אליה?</prompt>
+    <answer correct="false">תיעוד מלא של כל החלומות שחלמו אי פעם</answer>
+    <answer correct="false">דרך לקרוא מחשבות של אנשים אחרים</answer>
+    <answer correct="true">כל חוויה שירצו, בהדמיה</answer>
+    <answer correct="false">בריאות מושלמת לשארית החיים</answer>
+    <explanation lang="he">המכונה ממלאת את החיים בחוויות נעימות לבחירה, שמרגישות אמיתיות לגמרי. נוזיק שאל אם הייתם מתחברים אליה לשארית חייכם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_041" level="2">
+    <prompt lang="he">בגרסת המבחן המפתיע, התלמידים מסיקים לאחור מהיום האחרון בשבוע. לאיזו מסקנה הם מגיעים?</prompt>
+    <answer correct="false">שהמבחן חייב להיות ביום הראשון</answer>
+    <answer correct="false">שהמבחן יהיה ביום האחרון</answer>
+    <answer correct="true">שמבחן מפתיע אינו אפשרי כלל</answer>
+    <answer correct="false">שהמורה תבטל את המבחן</answer>
+    <explanation lang="he">היום האחרון נפסל כי אז יצפו לו, ואחריו היום שלפניו, וכן הלאה. ובכל זאת מבחן ביום רביעי, למשל, עדיין מפתיע אותם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_042" level="2">
+    <prompt lang="he">בפרדוקס גרלינג–נלסון, מהי מילה "הטרולוגית"?</prompt>
+    <answer correct="false">מילה ששאולה משפה אחרת</answer>
+    <answer correct="false">מילה שיש לה כמה וכמה משמעויות</answer>
+    <answer correct="false">מילה שמתחרזת עם עצמה</answer>
+    <answer correct="true">מילה שאינה מתארת את עצמה</answer>
+    <explanation lang="he">"ארוך" הטרולוגית כי היא מילה קצרה. המלכודת: האם "הטרולוגית" עצמה הטרולוגית? כל תשובה מתהפכת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_043" level="2">
+    <prompt lang="he">מי כתב את הספר "פרדוקס הבחירה: למה יותר זה פחות" מ-2004?</prompt>
+    <answer correct="false">דניאל כהנמן</answer>
+    <answer correct="false">מלקולם גלדוול</answer>
+    <answer correct="false">דן אריאלי</answer>
+    <answer correct="true">בארי שוורץ</answer>
+    <explanation lang="he">הפסיכולוג בארי שוורץ טען שעודף אפשרויות עלול לגרום ללחץ ולחרטה, ולהשאיר אנשים פחות מרוצים ממה שבחרו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_044" level="2">
+    <prompt lang="he">מה אומר פרדוקס איסטרלין על מדינות לאורך זמן רב?</prompt>
+    <answer correct="true">מתעשרות, אך כמעט לא מאושרות יותר</answer>
+    <answer correct="false">האושר עולה מהר יותר מההכנסה</answer>
+    <answer correct="false">המדינות העניות הן תמיד המאושרות ביותר</answer>
+    <answer correct="false">ההכנסה והאושר יורדים יחד</answer>
+    <explanation lang="he">ריצ'רד איסטרלין מצא ב-1974 שבתוך מדינה העשירים מאושרים יותר, אבל צמיחה לאומית לא העלתה הרבה את האושר הממוצע.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_045" level="2">
+    <prompt lang="he">איזו הנחה בפרדוקס הערימה נראית נכונה מאליה?</prompt>
+    <answer correct="false">לכל ערימה יש מספר מדויק וידוע של גרגרים</answer>
+    <answer correct="false">ערימה אף פעם לא מאבדת גרגרים</answer>
+    <answer correct="true">הורדת גרגר אחד לעולם לא מבטלת ערימה</answer>
+    <answer correct="false">אי אפשר לספור חול גרגר אחר גרגר</answer>
+    <explanation lang="he">הצעד נראה בלתי ניתן להכחשה, אך חזרה עליו מראה שגרגר אחד, או אפס, הם ערימה. רוב הפתרונות דוחים או מחלישים הנחה זו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_046" level="2">
+    <prompt lang="he">איזו חידה היא גרסה של פרדוקס הסוריטס?</prompt>
+    <answer correct="false">הספר שמגלח את גברי הכפר</answer>
+    <answer correct="false">החמור שבין שתי חבילות שחת</answer>
+    <answer correct="false">האסיר שנאמר לו על תלייה מפתיעה</answer>
+    <answer correct="true">האיש הקירח שמאבד שערה אחר שערה</answer>
+    <explanation lang="he">שערה אחת אף פעם לא הופכת אדם לקירח, אבל איבוד שערות אחת אחת כן. לאובולידס מיוחסים גם הערימה וגם הקירח.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_047" level="2">
+    <prompt lang="he">פרדוקס ההגרלה: בהגרלה הוגנת נראה רציונלי להאמין שכל כרטיס יפסיד. אבל...</prompt>
+    <answer correct="false">הכרטיסים יקרים מדי לקנייה</answer>
+    <answer correct="false">אף אחד לא בודק את התוצאות</answer>
+    <answer correct="false">ההגרלה לא באמת אקראית</answer>
+    <answer correct="true">ידוע שכרטיס אחד ינצח</answer>
+    <explanation lang="he">אמונה שכל כרטיס מפסיד, יחד עם צירוף האמונות, נותנת "אף כרטיס לא ינצח", ואת זה ידוע שאינו נכון.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_048" level="2">
+    <prompt lang="he">מה הופך את דילמת האסיר לדילמה?</prompt>
+    <answer correct="false">שני האסירים בעצם חפים מפשע לגמרי</answer>
+    <answer correct="false">השומרים אינם ראויים לאמון</answer>
+    <answer correct="true">בגידה עדיפה לכל אחד, אך גרועה לשניהם</answer>
+    <answer correct="false">השופט מחליט באקראי</answer>
+    <explanation lang="he">מה שהשני יעשה, כל אחד יקבל עונש קל יותר אם יבגוד. אבל אם שניהם בוגדים, מצבם גרוע יותר מאשר אילו שניהם שתקו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_049" level="2">
+    <prompt lang="he">מי ניסח את פרדוקס הסובלנות?</prompt>
+    <answer correct="false">ג'ון סטיוארט מיל</answer>
+    <answer correct="false">ז'אן-פול סארטר</answer>
+    <answer correct="false">חנה ארנדט</answer>
+    <answer correct="true">קרל פופר</answer>
+    <explanation lang="he">קרל פופר ניסח אותו בהערה בספר "החברה הפתוחה ואויביה" (1945): סובלנות בלי גבול מביאה להיעלמות הסובלנות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_050" level="2">
+    <prompt lang="he">בדילמת התנין, איזה ניבוי של ההורה יוצר את הפרדוקס?</prompt>
+    <answer correct="false">"תחזיר את הילד שלי מחר."</answer>
+    <answer correct="true">"לא תחזיר את הילד שלי."</answer>
+    <answer correct="false">"תאכל את הילד שלי."</answer>
+    <answer correct="false">"תשחה הרחק מכאן."</answer>
+    <explanation lang="he">ההחזרה מותנית בניבוי נכון: אם התנין מחזיר את הילד, הניבוי שגוי; ואם הוא שומר אותו, הניבוי נכון.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_051" level="2">
+    <prompt lang="he">בבעיית ניוקום, מה קובע אם בקופסה הסגורה יש מיליון דולר?</prompt>
+    <answer correct="false">מטבע שמוטל אחרי שבוחרים</answer>
+    <answer correct="false">כמה זמן לוקח לכם לבחור</answer>
+    <answer correct="true">תחזית של הבחירה שלכם שנעשתה מראש</answer>
+    <answer correct="false">הסכום שבקופסה השקופה</answer>
+    <explanation lang="he">מנבא כמעט מושלם מילא את הקופסה מראש: מיליון דולר אם צפה שתיקחו רק אותה, וכלום אם צפה שתיקחו את שתיהן.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_052" level="2">
+    <prompt lang="he">בגרסת הגשר של בעיית הקרונית, איך אפשר לעצור את הקרונית?</prompt>
+    <answer correct="true">לדחוף אדם כבד מהגשר אל המסילה</answer>
+    <answer correct="false">לקפוץ בעצמכם אל המסילה</answer>
+    <answer correct="false">להסיט ידית שליד הגשר</answer>
+    <answer correct="false">לצעוק כדי להזהיר את החמישה</answer>
+    <explanation lang="he">גופו של זר כבד יעצור את הקרונית ויציל חמישה. רבים שהיו מושכים בידית מסרבים לדחוף, והמקרה נועד לבחון מדוע.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_053" level="2">
+    <prompt lang="he">מה בא טיעון החדר הסיני של סרל להראות?</prompt>
+    <answer correct="false">שסינית קשה יותר ללמידה מאנגלית</answer>
+    <answer correct="false">שמחשבים לעולם לא יוכלו לתרגם</answer>
+    <answer correct="false">שאנשים חושבים הכי טוב בשפת האם</answer>
+    <answer correct="true">שציות לכללי סימנים אינו הבנה</answer>
+    <explanation lang="he">החדר נראה כדובר סינית רק בזכות ציות לכללים, ולכן טען סרל שהרצת תוכנה כשלעצמה אינה יכולה ליצור הבנה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_054" level="2">
+    <prompt lang="he">כשמרי יוצאת מהחדר בשחור-לבן ורואה אדום, מהי שאלת המפתח?</prompt>
+    <answer correct="true">האם היא לומדת משהו חדש?</answer>
+    <answer correct="false">האם העיניים שלה ייפגעו?</answer>
+    <answer correct="false">האם תוכל עוד לקרוא את ספריה?</answer>
+    <answer correct="false">האם תעדיף שחור-לבן?</answer>
+    <explanation lang="he">היא כבר ידעה כל עובדה פיזיקלית על צבע. אם היא בכל זאת לומדת איך אדום נראה, נראה שיש עובדות שאינן פיזיקליות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_055" level="2">
+    <prompt lang="he">איזו אמרה עתיקה מעוררת חידת זהות דומה לספינת תזאוס?</prompt>
+    <answer correct="true">"אי אפשר להיכנס לאותו נהר פעמיים."</answer>
+    <answer correct="false">"אין כל חדש תחת השמש."</answer>
+    <answer correct="false">"חיים ללא בחינה אינם ראויים לחיות."</answer>
+    <answer correct="false">"מאין לא נוצר דבר."</answer>
+    <explanation lang="he">הרקליטוס טען שמים חדשים זורמים בנהר כל הזמן, ולכן הוא משתנה תמיד. האם זה עדיין אותו נהר מרגע לרגע?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_056" level="2">
+    <prompt lang="he">"השוד של פסקל" נקרא כך כגרסה מעוותת של איזה טיעון מפורסם?</prompt>
+    <answer correct="false">השד המטעה של דקארט</answer>
+    <answer correct="true">ההימור של פסקל</answer>
+    <answer correct="false">הטיעון האונטולוגי של אנסלם</answer>
+    <answer correct="false">השען של פיילי</answer>
+    <explanation lang="he">ההימור של פסקל טוען שכדאי להאמין כי הפרס האפשרי אינסופי. השוד מראה איך סיכויים זעירים לרווח עצום עלולים להטעות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_057" level="2">
+    <prompt lang="he">בפרדוקס בית המשפט, מתי היה אואתלוס אמור לשלם לפרוטגורס על שיעורי המשפטים?</prompt>
+    <answer correct="false">לפני השיעור הראשון</answer>
+    <answer correct="false">בסוף כל שנה</answer>
+    <answer correct="true">אחרי שינצח במשפט הראשון שלו</answer>
+    <answer correct="false">כשימלאו לו שלושים</answer>
+    <explanation lang="he">אואתלוס לא לקח אף תיק, ולכן פרוטגורס תבע אותו על שכר הלימוד. כל צד טען שינצח, יהיה פסק הדין אשר יהיה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_058" level="2">
+    <prompt lang="he">בפרדוקס ההקדמה, כותבי ספר מאמינים בכל טענה שבו. במה ההקדמה מודה?</prompt>
+    <answer correct="false">שהספר נכתב בחיפזון</answer>
+    <answer correct="false">שאחרים עזרו בכתיבה</answer>
+    <answer correct="true">שבספר יש בוודאי כמה טעויות</answer>
+    <answer correct="false">שחלק מהטענות הומצאו</answer>
+    <explanation lang="he">נראה רציונלי להאמין בכל טענה וגם בכך שלפחות אחת שגויה, אף שאמונות אלה אינן יכולות להיות כולן נכונות יחד.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_059" level="2">
+    <prompt lang="he">טלפורטר בונה עותק שלכם על מאדים, אבל לא משמיד אתכם על כדור הארץ. איזו חידה נוצרת?</prompt>
+    <answer correct="false">על מאדים ייגמר המקום</answer>
+    <answer correct="false">העותק ייעלם בקרוב</answer>
+    <answer correct="true">לשני אנשים יש טענה שווה להיות אתם</answer>
+    <answer correct="false">תשכחו את הנסיעה</answer>
+    <explanation lang="he">לשניהם יש הזיכרונות והאופי שלכם, אבל הם שני אנשים שונים. מי מהם, אם בכלל, הוא אתם?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_060" level="2">
+    <prompt lang="he">איזו דוגמה מודרנית ניתנת לעתים קרובות לטרגדיית נחלת הכלל?</prompt>
+    <answer correct="false">משפחה שחולקת מכונית אחת</answer>
+    <answer correct="true">דיג יתר בים הפתוח</answer>
+    <answer correct="false">חברה שרושמת פטנט על תרופה</answer>
+    <answer correct="false">שיעורי מס שעולים מדי שנה</answer>
+    <explanation lang="he">הים הפתוח אינו שייך לאיש, ולכן כל צי מרוויח מדיג נוסף והפגיעה בדגה מתחלקת בין כולם, עד שהאוכלוסיות עלולות לקרוס.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_061" level="2">
+    <prompt lang="he">פרדוקסי סוריטס מתעוררים במילים כמו...</prompt>
+    <answer correct="false">"שבע" ו"שמונה"</answer>
+    <answer correct="false">"זוגי" ו"ראשוני"</answer>
+    <answer correct="true">"גבוה" ו"קירח"</answer>
+    <answer correct="false">"משולש" ו"מעגל"</answer>
+    <explanation lang="he">למילים עמומות יש מקרי גבול ואין להן קו חד: אין גובה אחד שהופך אדם לגבוה. למילים מדויקות כמו "שבע" אין פער כזה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_062" level="2">
+    <prompt lang="he">ז'אן בורידן, שעל שמו נקראת חידת החמור, באיזו תקופה חי?</prompt>
+    <answer correct="false">ביוון העתיקה</answer>
+    <answer correct="false">במאה ה-18</answer>
+    <answer correct="true">במאה ה-14</answer>
+    <answer correct="false">במאה ה-20</answer>
+    <explanation lang="he">בורידן היה פילוסוף צרפתי מהמאה ה-14. החמור אינו מופיע בכתביו ששרדו; ככל הנראה המשל נועד ללגלג על השקפתו על הרצון.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_063" level="2">
+    <prompt lang="he">כשמשחקים בדילמת האסיר פעמים רבות עם אותו שותף, מה יכול לקרות?</prompt>
+    <answer correct="true">שיתוף פעולה יכול להשתלם ולהימשך</answer>
+    <answer correct="false">בגידה הופכת לבלתי אפשרית</answer>
+    <answer correct="false">הכללים מחייבים את שניהם לשתוק</answer>
+    <answer correct="false">אף שחקן לא יכול לנצח לעולם</answer>
+    <explanation lang="he">כשיש סיבובים נוספים, אפשר להעניש בגידה בהמשך, ולכן שיתוף פעולה עקבי יכול להשתלם, כפי שהראו הטורנירים של רוברט אקסלרוד.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_064" level="2">
+    <prompt lang="he">על מה מצביע טיעון הכוונון העדין לגבי היקום שלנו?</prompt>
+    <answer correct="false">שהוא מתכווץ לאט חזרה לנקודה</answer>
+    <answer correct="true">שהקבועים שלו מתאימים לחיים בטווח צר</answer>
+    <answer correct="false">שגילו זהה בדיוק לגיל כדור הארץ</answer>
+    <answer correct="false">שהחוקים שלו משתנים מגלקסיה לגלקסיה</answer>
+    <explanation lang="he">שינוי קטן בקבועים מסוימים היה מונע כנראה כוכבים או כימיה. תכנון, רב-יקום ומקריות גרידא מוצעים כהסברים, וכולם שנויים במחלוקת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_065" level="2">
+    <prompt lang="he">איזו שאלה מכונה דילמת אותיפרון?</prompt>
+    <answer correct="false">האם האלים יכולים לשנות את דעתם?</answer>
+    <answer correct="true">חסוד כי האלים אוהבים אותו, או להפך?</answer>
+    <answer correct="false">כמה אלים יש בסך הכול?</answer>
+    <answer correct="false">האם האלים יודעים את העתיד?</answer>
+    <explanation lang="he">בדיאלוג אותיפרון של אפלטון שואל סוקרטס אם האלים אוהבים את החסוד כי הוא חסוד, או שהוא חסוד כי הם אוהבים אותו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_066" level="2">
+    <prompt lang="he">מה שואלת חידת הספקטרום ההפוך?</prompt>
+    <answer correct="true">האם האדום שלכם נראה כמו הירוק שלי?</answer>
+    <answer correct="false">למה השמיים כחולים ביום?</answer>
+    <answer correct="false">למה קשת בענן מכופפת אור?</answer>
+    <answer correct="false">האם יש צבעים כבדים מאחרים?</answer>
+    <explanation lang="he">אם שנינו קוראים לעגבנייה בשלה "אדומה" ומתנהגים אותו דבר, שום דבר לא יגלה שהחוויות שלנו הפוכות. ג'ון לוק העלה את הרעיון.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_067" level="2">
+    <prompt lang="he">מה שואל פרדוקס הבדיון?</prompt>
+    <answer correct="false">למה רומנים ארוכים בדרך כלל ממחזות</answer>
+    <answer correct="true">איך נרגשים מדמויות שידוע שאינן אמיתיות</answer>
+    <answer correct="false">אם צריך ללמד ספרות בבית הספר</answer>
+    <answer correct="false">למי שייך סיפור אחרי שפורסם</answer>
+    <explanation lang="he">אנחנו בוכים על אנה קרנינה אף שידוע שמעולם לא חיה, ונראה שרגש דורש אמונה. קולין רדפורד העלה זאת ב-1975.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_068" level="2">
+    <prompt lang="he">איזו חידה שואלת למה אנשים נהנים ממחזות וסרטים שגורמים להם לעצב או לפחד?</prompt>
+    <answer correct="false">פרדוקס הבדיון</answer>
+    <answer correct="false">פרדוקס הבחירה</answer>
+    <answer correct="false">פרדוקס ההדוניזם</answer>
+    <answer correct="true">פרדוקס הטרגדיה</answer>
+    <explanation lang="he">בדרך כלל אנחנו נמנעים מכאב, ובכל זאת מחפשים טרגדיות. דייוויד יום עסק בשאלה במסה "על הטרגדיה" מ-1757.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_069" level="2">
+    <prompt lang="he">מדינות עשירות בנפט או במחצבים צומחות לעתים קרובות לאט יותר מאחרות. איך קוראים לזה?</prompt>
+    <answer correct="false">פרדוקס ג'בונס</answer>
+    <answer correct="false">פרדוקס החיסכון</answer>
+    <answer correct="false">פרדוקס איסטרלין</answer>
+    <answer correct="true">קללת המשאבים</answer>
+    <explanation lang="he">מכונה גם פרדוקס השפע: עושר במשאבים עלול להזין שחיתות, סכסוכים והזנחה של ענפים אחרים. זו נטייה, לא חוק.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_070" level="2">
+    <prompt lang="he">איזה מהמשפטים הבאים יוצר את אותה בעיה כמו פרדוקס השקרן?</prompt>
+    <answer correct="false">"שיקרתי לכם אתמול."</answer>
+    <answer correct="false">"אתם משקרים לי."</answer>
+    <answer correct="false">"כולם משקרים לפעמים."</answer>
+    <answer correct="true">"הדברים שבפי עכשיו הם שקר."</answer>
+    <explanation lang="he">אם זה שקר, הטענה נכונה ולכן זה לא שקר; ואם זה לא שקר, הטענה שקרית ולכן זה כן שקר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_071" level="2">
+    <prompt lang="he">איזו דוגמה יומיומית מתאימה לאפקט ג'בונס?</prompt>
+    <answer correct="false">מחירי דלק עולים ואנשים נוסעים פחות</answer>
+    <answer correct="true">מנועים יעילים יותר מגדילים את צריכת הדלק</answer>
+    <answer correct="false">חורף קר מייקר את חשבון החימום</answer>
+    <answer correct="false">כביש חדש נסגר לתיקונים</answer>
+    <explanation lang="he">עלות הפעלה נמוכה מביאה יותר נסיעות, מכוניות גדולות ושימושים חדשים, ואם אפקט ההחזר גדול מספיק, צריכת הדלק הכוללת עולה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_072" level="2">
+    <prompt lang="he">לאיזו השקפה בא בעיקר ניסוי מכונת החוויות של נוזיק לקרוא תיגר?</prompt>
+    <answer correct="false">שהרצון החופשי הוא אשליה</answer>
+    <answer correct="false">שמכונות יכולות לחשוב</answer>
+    <answer correct="false">שהנפש היא המוח</answer>
+    <answer correct="true">שהנאה היא כל מה שחשוב</answer>
+    <explanation lang="he">אילו הנאה הייתה כל מה שחשוב, חיבור לכל החיים היה אידיאלי. נוזיק העריך שרוב האנשים יסרבו, כי חשובים להם חיים ומעשים אמיתיים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_073" level="2">
+    <prompt lang="he">איזה לקח על קבוצות מלמד פרדוקס אבילין?</prompt>
+    <answer correct="false">קבוצות גדולות מחליטות מהר יותר מקטנות</answer>
+    <answer correct="false">מנהיגים צריכים להצביע תמיד אחרונים</answer>
+    <answer correct="true">ספקות שלא נאמרים מובילים לבחירה גרועה</answer>
+    <answer correct="false">משפחות לא צריכות לטייל יחד</answer>
+    <explanation lang="he">הבעיה היא ניהול כושל של הסכמה: כולם מסכימים בלב אבל לא אומרים, ולכן הקבוצה פועלת נגד רצונו של כל אחד מחבריה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_074" level="2">
+    <prompt lang="he">"המשפט הזה שקרי" מדבר על עצמו. איך נקראת התכונה הזאת?</prompt>
+    <answer correct="false">דו-משמעות</answer>
+    <answer correct="true">הפניה עצמית</answer>
+    <answer correct="false">יתירות</answer>
+    <answer correct="false">טאוטולוגיה</answer>
+    <explanation lang="he">משפט בעל הפניה עצמית מדבר על עצמו. פרדוקסים רבים נשענים על כך, אף שיבלו בנה מאוחר יותר שרשרת דמוית שקרן שנראית נטולת הפניה כזו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_075" level="2">
+    <prompt lang="he">פרדוקס בראס: הוספת כביש חדש לרשת כבישים עמוסה עלולה...</prompt>
+    <answer correct="true">להאט את הנסיעה של כולם</answer>
+    <answer correct="false">לעזור רק לנהגי לילה</answer>
+    <answer correct="false">לעצור את כל הפקקים לתמיד</answer>
+    <answer correct="false">להוזיל את הדלק באזור</answer>
+    <explanation lang="he">כשכל הנהגים בוחרים במסלול המהיר ביותר עבורם, קיצור דרך עלול למשוך רבים כל כך שכולם מתעכבים. דיטריך בראס הראה זאת ב-1968.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_076" level="2">
+    <prompt lang="he">איך מסתיים בדרך כלל סיפור התלייה המפתיעה?</prompt>
+    <answer correct="false">השופט מעניק לאסיר חנינה</answer>
+    <answer correct="true">הוא נתלה באמצע השבוע, ומופתע</answer>
+    <answer correct="false">הוא בורח בלילה האחרון</answer>
+    <answer correct="false">התלייה נדחית בשנה</answer>
+    <explanation lang="he">אחרי ש"הוכיח" שתלייה מפתיעה אינה אפשרית, האסיר מופתע לגמרי כשהתליין מגיע, למשל, ביום רביעי.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_077" level="2">
+    <prompt lang="he">טיעון ההדמיה של ניק בוסטרום עוסק בסיכוי ש...</prompt>
+    <answer correct="false">מחשבים יחליפו בקרוב את כל המשרות</answer>
+    <answer correct="true">אנחנו חיים בתוך הדמיה ממוחשבת</answer>
+    <answer correct="false">רובוטים ישלטו בכדור הארץ</answer>
+    <answer correct="false">המוח יוצר חלומות באקראי</answer>
+    <explanation lang="he">בוסטרום טען ב-2003 שאחת משלוש נכונה: מעט תרבויות מגיעות לרמה כזו, מעט מריצות הדמיות כאלה, או שאנחנו כנראה בתוך אחת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_078" level="2">
+    <prompt lang="he">מה אומר פרדוקס מורבק על בינה מלאכותית?</prompt>
+    <answer correct="false">בינה מלאכותית לא תנצח בני אדם בשחמט</answer>
+    <answer correct="true">מה שקל לפעוטות קשה למכונות</answer>
+    <answer correct="false">בינה מלאכותית לומדת הכי מהר ממעט נתונים</answer>
+    <answer correct="false">אי אפשר לבנות רובוט שהולך</answer>
+    <explanation lang="he">הנס מורבק ציין ששחמט ואלגברה היו קלים למכונות, ואילו ראייה, אחיזה והליכה, שפעוטות שולטים בהן, התבררו כקשות מאוד.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_079" level="2">
+    <prompt lang="he">ברומן "מלכוד 22" של ג'וזף הלר, למה אי אפשר לקרקע טייס בגלל אי-שפיות?</prompt>
+    <answer correct="true">עצם הבקשה לקרקוע מוכיחה שהוא שפוי</answer>
+    <answer correct="false">רק גנרלים רשאים לקרקע טייסים</answer>
+    <answer correct="false">טייסים לא שפויים מקבלים תוספת שכר</answer>
+    <answer correct="false">הרופא אף פעם לא נמצא</answer>
+    <explanation lang="he">רק משוגע ימשיך לטוס, אבל בקשה להפסיק מוכיחה שפיות, ולכן חייבים להמשיך לטוס. שם הספר הפך לכינוי למלכודות כאלה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_080" level="2">
+    <prompt lang="he">במחקר של דנינג וקרוגר מ-1999, איך נטו בעלי הציונים הגבוהים להעריך את עצמם?</prompt>
+    <answer correct="false">הרבה מעל הדירוג האמיתי שלהם</answer>
+    <answer correct="false">בדיוק בדירוג האמיתי שלהם</answer>
+    <answer correct="true">מעט מתחת לדירוג האמיתי שלהם</answer>
+    <answer correct="false">הם סירבו להעריך את עצמם</answer>
+    <explanation lang="he">בעלי הביצועים הטובים ביותר העריכו את מקומם מעט בחסר, אולי כי הניחו שמה שקל להם קל גם לאחרים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_081" level="3">
+    <prompt lang="he">לאיזה הוגה יווני עתיק מייחסים בדרך כלל את המצאת פרדוקס השקרן?</prompt>
+    <answer correct="false">זנון מאליאה</answer>
+    <answer correct="false">הרקליטוס מאפסוס</answer>
+    <answer correct="true">אובולידס ממילטוס</answer>
+    <answer correct="false">פיתגורס מסאמוס</answer>
+    <explanation lang="he">לאובולידס, מהאסכולה המגארית במאה ה-4 לפנה"ס, מיוחסים השקרן וגם הערימה, הקירח והאיש המכוסה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_082" level="3">
+    <prompt lang="he">בפרדוקס גרלינג–נלסון, איזו מילה אוטולוגית, כלומר מתארת את עצמה?</prompt>
+    <answer correct="false">"חד-הברתי"</answer>
+    <answer correct="true">"רב-הברתי"</answer>
+    <answer correct="false">"ארוך"</answer>
+    <answer correct="false">"גרמני"</answer>
+    <explanation lang="he">"רב-הברתי" בעצמה רבת הברות, ולכן מתארת את עצמה. "חד-הברתי" אינה חד-הברתית, "ארוך" קצרה ו"גרמני" אינה גרמנית.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_083" level="3">
+    <prompt lang="he">מהו הפתרון המקובל לפרדוקס הספר?</prompt>
+    <answer correct="false">הספר חייב לגדל זקן</answer>
+    <answer correct="false">הספר מתגלח כל יומיים</answer>
+    <answer correct="false">מישהו מעיר אחרת מגלח אותו</answer>
+    <answer correct="true">ספר כזה לא יכול להתקיים</answer>
+    <explanation lang="he">הכלל מתאר אדם בלתי אפשרי, ולכן ספר כזה אינו קיים. ראסל השתמש בסיפור כהמחשה קלילה לפרדוקס הקבוצות שלו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_084" level="3">
+    <prompt lang="he">בפרדוקס הכרטיס, בצד אחד כתוב "מה שבצד השני נכון". מה כתוב בצד השני?</prompt>
+    <answer correct="false">"גם מה שבצד השני נכון"</answer>
+    <answer correct="false">"לכרטיס הזה יש שני צדדים"</answer>
+    <answer correct="false">"שום דבר בכרטיס אינו חשוב"</answer>
+    <answer correct="true">"מה שבצד השני שקרי"</answer>
+    <explanation lang="he">אם צד א' נכון, צד ב' נכון ולכן א' שקרי; ואם א' שקרי, ב' שקרי ולכן א' נכון. אף משפט לא מדבר על עצמו, ובכל זאת נוצרת לולאה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_085" level="3">
+    <prompt lang="he">תומס הובס הוסיף לספינת תזאוס תפנית. מה היא?</prompt>
+    <answer correct="false">הספינה טבעה והועלתה שוב מהמצולות</answer>
+    <answer correct="true">מהקרשים הישנים נבנית ספינה שנייה</answer>
+    <answer correct="false">הספינה נצבעה בצבע חדש מדי שנה</answer>
+    <answer correct="false">גם הצוות הוחלף בהדרגה</answer>
+    <explanation lang="he">אם מישהו אוסף את הקרשים שהוצאו ובונה מהם ספינה, איזו משתי הספינות היא ספינת תזאוס המקורית?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_086" level="3">
+    <prompt lang="he">לפי ג'ון לוק, מה הופך אתכם לאותו אדם לאורך זמן?</prompt>
+    <answer correct="true">רצף של תודעה וזיכרון</answer>
+    <answer correct="false">אותו גוף</answer>
+    <answer correct="false">אותו שם</answer>
+    <answer correct="false">אותו חומר נפשי</answer>
+    <explanation lang="he">לוק קשר את הזהות האישית לתודעה שמגיעה לאחור בזיכרון, לא לגוף או לנפש, כמו בסיפורו על הנסיך והסנדלר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_087" level="3">
+    <prompt lang="he">באיזה סוג הסקה משתמש האסיר בפרדוקס התלייה המפתיעה?</prompt>
+    <answer correct="false">היקש מאנלוגיה</answer>
+    <answer correct="true">אינדוקציה לאחור</answer>
+    <answer correct="false">ניסוי וטעייה</answer>
+    <answer correct="false">דגימה סטטיסטית</answer>
+    <explanation lang="he">הוא פוסל קודם את היום האחרון, אחר כך את זה שלפניו, וכן הלאה עד הראשון, כמו הדפוס המוכר מתורת המשחקים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_088" level="3">
+    <prompt lang="he">בבעיית ניוקום, איזה עיקרון תומך בלקיחת שתי הקופסאות?</prompt>
+    <answer correct="false">אמון ברקורד של המנבא</answer>
+    <answer correct="false">בחירה אקראית כדי להישאר בלתי צפויים</answer>
+    <answer correct="true">דומיננטיות: הכסף כבר נקבע</answer>
+    <answer correct="false">הימנעות מכל סיכון כספי</answer>
+    <explanation lang="he">מה שיש בקופסה הסגורה כבר נמצא שם, ולכן לקיחת 1,000 הדולר הנוספים נראית עדיפה בכל מקרה. מי שלוקחים קופסה אחת חולקים על כך.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_089" level="3">
+    <prompt lang="he">איזו אסטרטגיה פשוטה ניצחה בטורנירים של רוברט אקסלרוד בדילמת האסיר ב-1980?</prompt>
+    <answer correct="false">תמיד לבגוד</answer>
+    <answer correct="false">תמיד לשתף פעולה</answer>
+    <answer correct="false">בחירה אקראית</answer>
+    <answer correct="true">מידה כנגד מידה</answer>
+    <explanation lang="he">האסטרטגיה, שהגיש אנטול רפופורט, משתפת פעולה בהתחלה ואז מחקה את המהלך הקודם של היריב: נחמדה, מענישה מהר וסולחת מהר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_090" level="3">
+    <prompt lang="he">מהו שיווי משקל נאש?</prompt>
+    <answer correct="false">התוצאה הטובה ביותר לכולם יחד</answer>
+    <answer correct="false">משחק שבו כל השחקנים בתיקו</answer>
+    <answer correct="true">מצב שבו איש אינו מרוויח משינוי לבדו</answer>
+    <answer correct="false">הנקודה שבה המשחק נגמר</answer>
+    <explanation lang="he">הבחירה של כל שחקן היא התגובה הטובה ביותר לבחירות האחרים. בדילמת האסיר, בגידה הדדית היא שיווי המשקל, אף ששניהם מפסידים ממנה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_091" level="3">
+    <prompt lang="he">מי הפך את הביטוי "טרגדיית נחלת הכלל" למפורסם במאמר מ-1968?</prompt>
+    <answer correct="false">אלינור אוסטרום</answer>
+    <answer correct="false">אדם סמית</answer>
+    <answer correct="true">גארט הרדין</answer>
+    <answer correct="false">ג'ון נאש</answer>
+    <explanation lang="he">האקולוג גארט הרדין כתב בכתב העת Science ב-1968, בהסתמך על דוגמת רעיית יתר של ויליאם פורסטר לויד מ-1833.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_092" level="3">
+    <prompt lang="he">מהי תשובה נפוצה לפרדוקס האבן?</prompt>
+    <answer correct="true">כל-יכולת אינה כוללת סתירות לוגיות</answer>
+    <answer correct="false">אבנים קטנות מכדי שיהיה לזה משמעות</answer>
+    <answer correct="false">כל-יכולת חלה רק על מעשים פיזיים</answer>
+    <answer correct="false">אי אפשר לברוא אבנים כבדות בכלל</answer>
+    <explanation lang="he">אקווינס ואחרים טענו שכל-יכולת היא היכולת לעשות כל מה שאפשרי לוגית, ואבן כזו היא סתירה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_093" level="3">
+    <prompt lang="he">בניסוי הריבות המפורסם הוצגו לקונים 24 או 6 סוגי ריבה. מה קרה עם 24?</prompt>
+    <answer correct="true">יותר עצרו, אך הרבה פחות קנו</answer>
+    <answer correct="false">פחות עצרו, אך יותר קנו</answer>
+    <answer correct="false">כל קונה קנה כמה צנצנות</answer>
+    <answer correct="false">המכירות היו זהות בשני המקרים</answer>
+    <explanation lang="he">איינגר ולפר (2000) מצאו ש-3% קנו מהתצוגה הגדולה לעומת 30% מהקטנה. מטה-אנליזות מאוחרות יותר מצאו תוצאות מעורבות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_094" level="3">
+    <prompt lang="he">מי הפך את פרדוקס החיסכון למפורסם בשנות ה-30 של המאה ה-20?</prompt>
+    <answer correct="false">אדם סמית</answer>
+    <answer correct="false">מילטון פרידמן</answer>
+    <answer correct="true">ג'ון מיינרד קיינס</answer>
+    <answer correct="false">קרל מרקס</answer>
+    <explanation lang="he">קיינס הדגיש אותו ב"התאוריה הכללית" מ-1936, אף שהרעיון ותיק יותר ומופיע כבר ב"משל הדבורים" של מנדוויל (1714).</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_095" level="3">
+    <prompt lang="he">באיזה רעיון משתמשים בדרך כלל כדי ליישב את פרדוקס הערך?</prompt>
+    <answer correct="true">תועלת שולית</answer>
+    <answer correct="false">יתרון יחסי</answer>
+    <answer correct="false">יתרונות לגודל</answer>
+    <answer correct="false">תורת הערך של העבודה</answer>
+    <explanation lang="he">המחיר משקף את ערכה של יחידה נוספת. מים יש בשפע, ולכן ליטר נוסף שווה מעט; יהלומים נדירים, ולכן כל אחד נוסף שווה הרבה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_096" level="3">
+    <prompt lang="he">מי המציא את הפרדיקט "grue" כדי להציג חידה חדשה של אינדוקציה?</prompt>
+    <answer correct="false">קרל המפל</answer>
+    <answer correct="true">נלסון גודמן</answer>
+    <answer correct="false">קרל פופר</answer>
+    <answer correct="false">דייוויד יום</answer>
+    <explanation lang="he">בספר "Fact, Fiction, and Forecast" (1955) הראה נלסון גודמן שאותן ראיות נראות תומכות באותה מידה ב"ירוק" וב-"grue".</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_097" level="3">
+    <prompt lang="he">בפרדוקס בית המשפט, איך טען פרוטגורס שיקבל את שכרו בכל מקרה?</prompt>
+    <answer correct="false">למורים תמיד מגיע שכר</answer>
+    <answer correct="true">לפי פסק הדין אם אנצח, ולפי ההסכם אם הוא ינצח</answer>
+    <answer correct="false">בית המשפט תמיד מצדד בצד המבוגר</answer>
+    <answer correct="false">תלמידים אינם רשאים לתבוע את מוריהם</answer>
+    <explanation lang="he">אואתלוס השיב בתמונת ראי: אם ינצח, פסק הדין פוטר אותו; ואם יפסיד, עוד לא ניצח במשפט, ולכן ההסכם פוטר אותו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_098" level="3">
+    <prompt lang="he">של מי המאמר מ-1967 שבו תואר לראשונה מקרה הקרונית?</prompt>
+    <answer correct="false">ג'ודית ג'רוויס תומסון</answer>
+    <answer correct="true">פיליפה פוט</answer>
+    <answer correct="false">פיטר סינגר</answer>
+    <answer correct="false">ברנרד ויליאמס</answer>
+    <explanation lang="he">פיליפה פוט העלתה אותו ב-1967 במאמר על הפלות, כשדמיינה נהג של חשמלית דוהרת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_099" level="3">
+    <prompt lang="he">במקרה ההשתלה, מנתחים יכולים להרוג מטופל בריא אחד כדי להציל חמישה. מה המקרה בוחן?</prompt>
+    <answer correct="false">אם מנתחים צריכים להרוויח יותר</answer>
+    <answer correct="false">כמה איברים אפשר לקחת מגוף אחד</answer>
+    <answer correct="false">אם מטופלים רשאים לסרב לניתוח</answer>
+    <answer correct="true">אם הצלת יותר חיים מצדיקה הריגה</answer>
+    <explanation lang="he">רוב האנשים פוסלים הריגה כזו אף שהמספרים זהים למקרה הידית, ולכן המקרה בוחן אם המספרים לבדם מכריעים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_100" level="3">
+    <prompt lang="he">החדר הסיני של סרל (1980) מכוון נגד הטענה שהוא כינה...</prompt>
+    <answer correct="true">בינה מלאכותית חזקה</answer>
+    <answer correct="false">בינה מלאכותית חלשה</answer>
+    <answer correct="false">ביהביוריזם</answer>
+    <answer correct="false">דואליזם</answer>
+    <explanation lang="he">בינה מלאכותית חזקה טוענת שהתוכנה הנכונה ממש מעניקה למחשב נפש. סרל קיבל בינה מלאכותית חלשה: מחשב ככלי לחקר הנפש.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_101" level="3">
+    <prompt lang="he">מי הגה את הניסוי המחשבתי של החדר של מרי, המכונה גם טיעון הידיעה?</prompt>
+    <answer correct="false">תומס נייגל</answer>
+    <answer correct="true">פרנק ג'קסון</answer>
+    <answer correct="false">דניאל דנט</answer>
+    <answer correct="false">דייוויד צ'למרס</answer>
+    <explanation lang="he">פרנק ג'קסון הציג את מרי במאמר "Epiphenomenal Qualia" (1982) כדי לטעון שהעובדות הפיזיקליות משמיטות את איכות החוויה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_102" level="3">
+    <prompt lang="he">מי הפך את טיעון הזומבים למפורסם בספר "The Conscious Mind" (1996)?</prompt>
+    <answer correct="false">ג'ון סרל</answer>
+    <answer correct="false">דניאל דנט</answer>
+    <answer correct="false">פרנק ג'קסון</answer>
+    <answer correct="true">דייוויד צ'למרס</answer>
+    <explanation lang="he">דייוויד צ'למרס טען שאם אפשר להעלות זומבים על הדעת, ולכן הם אפשריים, התודעה היא משהו מעבר לעובדות הפיזיקליות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_103" level="3">
+    <prompt lang="he">מה ענו מולינו ולוק על שאלתו של מולינו בעניין הקובייה והכדור?</prompt>
+    <answer correct="true">לא, לא במבט הראשון</answer>
+    <answer correct="false">כן, מיד ובקלות</answer>
+    <answer correct="false">רק את הכדור</answer>
+    <answer correct="false">רק באור חזק</answer>
+    <explanation lang="he">שניהם סברו שהקשר בין תחושת הקובייה במגע לבין מראה הקובייה נלמד מניסיון. לוק הוסיף את החידה לחיבורו ב-1694.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_104" level="3">
+    <prompt lang="he">איך עונה סוקרטס על פרדוקס מנון בדיאלוג של אפלטון?</prompt>
+    <answer correct="false">חקירה היא חסרת טעם ולכן יש להפסיק אותה מיד</answer>
+    <answer correct="true">למידה היא היזכרות במה שהנפש כבר ידעה</answer>
+    <answer correct="false">רק האלים יכולים ללמוד דבר</answer>
+    <answer correct="false">ידיעה באה רק דרך חמשת החושים</answer>
+    <explanation lang="he">סוקרטס מציע את תורת ההיזכרות (אנמנזיס) ומדגים אותה כשהוא מוביל נער עבד שלא למד גאומטריה לפתור בעיה בעזרת שאלות בלבד.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_105" level="3">
+    <prompt lang="he">דאגלס אדמס סיפר על שלולית שמתפעלת מכך שהבור מתאים לה בדיוק. במה הוא מתלוצץ?</prompt>
+    <answer correct="false">בפחד משינוי</answer>
+    <answer correct="false">בכשל המהמר</answer>
+    <answer correct="false">באמון בדעת מומחים</answer>
+    <answer correct="true">ברעיון שהעולם נוצר בדיוק בשבילנו</answer>
+    <explanation lang="he">השלולית מתאימה לבור כי קיבלה את צורתו. מבקרי טיעוני הכוונון משתמשים בזה כדי לרמוז שהחיים הם שהתאימו את עצמם ליקום.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_106" level="3">
+    <prompt lang="he">מה אומר העיקרון האנתרופי החלש?</prompt>
+    <answer correct="false">היקום תוכנן בשביל בני האדם</answer>
+    <answer correct="false">יש חיים בכוכבי לכת רבים אחרים</answer>
+    <answer correct="false">הקבועים הפיזיקליים משתנים לאט לאורך הזמן</answer>
+    <answer correct="true">אפשר לצפות רק ביקום שמאפשר את קיומנו</answer>
+    <explanation lang="he">העיקרון החלש הוא אפקט ברירה: כל מה שאנחנו צופים בו חייב להתיישב עם קיומם של צופים כמונו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_107" level="3">
+    <prompt lang="he">משחק סנט פטרבורג: הפרס מוכפל בכל הטלה עד שיוצא "עץ". מהי התוחלת שלו?</prompt>
+    <answer correct="true">אינסופית</answer>
+    <answer correct="false">בדיוק 2 דולר</answer>
+    <answer correct="false">בדיוק 100 דולר</answer>
+    <answer correct="false">אפס</answer>
+    <explanation lang="he">כל סיבוב אפשרי מוסיף לתוחלת אותו סכום, בלי סוף, ובכל זאת מעטים ישלמו הרבה כדי לשחק.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_108" level="3">
+    <prompt lang="he">שלושה מצביעים יכולים לגרום לרוב להעדיף א' על ב', ב' על ג' וג' על א'. איך קוראים לזה?</prompt>
+    <answer correct="false">חוק דיברז'ה</answer>
+    <answer correct="false">כלל המצביע החציוני</answer>
+    <answer correct="true">פרדוקס קונדורסה</answer>
+    <answer correct="false">אפקט העגלה</answer>
+    <explanation lang="he">בדירוגים אבג, בגא וגאב כל אפשרות מפסידה לאחרת 2 מול 1, כך שהעדפת הרוב סובבת במעגל. קונדורסה הצביע על כך ב-1785.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_109" level="3">
+    <prompt lang="he">על מה מצביע פרדוקס ההצבעה (פרדוקס דאונס)?</prompt>
+    <answer correct="false">קולות נספרים לעתים קרובות בטעות</answer>
+    <answer correct="true">קול אחד כמעט אף פעם לא מכריע</answer>
+    <answer correct="false">מצביעים מעדיפים את המפלגה השנייה בטיבה</answer>
+    <answer correct="false">סקרים משנים את דפוסי ההצבעה</answer>
+    <explanation lang="he">אם להצבעה יש מחיר והסיכוי שקול אחד יכריע זעיר, למצביע אנוכי לגמרי אין כאילו סיבה להצביע, ובכל זאת מיליונים מצביעים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_110" level="3">
+    <prompt lang="he">איזה סופר עתיק תיעד שהאתונאים שמרו את ספינת תזאוס ושפילוסופים התווכחו עליה?</prompt>
+    <answer correct="false">הרודוטוס</answer>
+    <answer correct="false">הומרוס</answer>
+    <answer correct="false">תוקידידס</answer>
+    <answer correct="true">פלוטרכוס</answer>
+    <explanation lang="he">בביוגרפיה של תזאוס כתב פלוטרכוס שהספינה נשמרה מאות שנים והפכה לדוגמה קבועה בוויכוחי הפילוסופים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_111" level="3">
+    <prompt lang="he">מי כתב: "שאלו את עצמכם אם אתם מאושרים, ותחדלו להיות מאושרים"?</prompt>
+    <answer correct="false">עמנואל קאנט</answer>
+    <answer correct="true">ג'ון סטיוארט מיל</answer>
+    <answer correct="false">פרידריך ניטשה</answer>
+    <answer correct="false">אפיקורוס</answer>
+    <explanation lang="he">באוטוביוגרפיה שלו (1873) כתב מיל שאושר נמצא כשמכוונים למטרות אחרות, רעיון שנקרא אחר כך פרדוקס ההדוניזם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_112" level="3">
+    <prompt lang="he">בחקר העמימות, מהו מקרה גבול?</prompt>
+    <answer correct="false">מקרה שמפר חוק כתוב</answer>
+    <answer correct="false">מקרה שנכון מעצם ההגדרה</answer>
+    <answer correct="true">מקרה שבו לא ברור אם המילה חלה</answer>
+    <answer correct="false">מקרה שמוכרע בהצבעת רוב</answer>
+    <explanation lang="he">אדם בגובה בינוני הוא מקרה גבול של "גבוה": אי אפשר לומר בבירור שהוא גבוה, וגם לא שאינו גבוה. טיעוני סוריטס ניזונים ממקרים כאלה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_113" level="3">
+    <prompt lang="he">איזו תשובה לפרדוקס הסוריטס נותנת לטענות דרגות אמת בין 0 ל-1?</prompt>
+    <answer correct="false">אפיסטמיציזם</answer>
+    <answer correct="false">סופרוולואציוניזם</answer>
+    <answer correct="true">לוגיקה עמומה</answer>
+    <answer correct="false">דיאלתאיזם</answer>
+    <explanation lang="he">לפי תורת הדרגות, "זו ערימה" נעשית מעט פחות נכונה עם כל גרגר שמוסר, ולכן אף צעד יחיד אינו קופץ מאמת לשקר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_114" level="3">
+    <prompt lang="he">איזו השקפה על הנפש בא טיעון החדר של מרי לערער?</prompt>
+    <answer correct="false">דואליזם</answer>
+    <answer correct="false">אידאליזם</answer>
+    <answer correct="true">פיזיקליזם</answer>
+    <answer correct="false">פאנפסיכיזם</answer>
+    <explanation lang="he">פיזיקליזם אומר שכל העובדות פיזיקליות. אם מרי ידעה את כולן ובכל זאת למדה איך נראה אדום, נראה שעובדה כלשהי חסרה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_115" level="3">
+    <prompt lang="he">על מה ערער המאמר של אדמונד גטייר מ-1963?</prompt>
+    <answer correct="false">שהזיכרון אמין</answer>
+    <answer correct="false">שאפשר תמיד לסמוך על חמשת החושים שלנו</answer>
+    <answer correct="false">שאפשר ללמוד לוגיקה</answer>
+    <answer correct="true">שאמונה אמיתית מוצדקת היא ידיעה</answer>
+    <explanation lang="he">בפחות משלושה עמודים הציג גטייר מקרים שבהם יש אמונה מוצדקת שנכונה רק במזל, ולכן נראה שאין בהם ידיעה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_116" level="3">
+    <prompt lang="he">גודמן כינה את grue "החידה החדשה" של האינדוקציה. לבעיה ה"ישנה" של מי הוא התכוון?</prompt>
+    <answer correct="false">של אריסטו</answer>
+    <answer correct="false">של קאנט</answer>
+    <answer correct="true">של דייוויד יום</answer>
+    <answer correct="false">של פרנסיס בייקון</answer>
+    <explanation lang="he">יום שאל מדוע סדירויות בעבר מצדיקות תחזית כלשהי. גודמן שאל אילו פרדיקטים, כמו ירוק ולא grue, מותר להשליך לעתיד.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_117" level="3">
+    <prompt lang="he">מהי "הבעיה הקשה של התודעה"?</prompt>
+    <answer correct="false">איך מודדים גלי מוח</answer>
+    <answer correct="true">למה תהליכים פיזיים מלווים בחוויה</answer>
+    <answer correct="false">איך זיכרונות ארוכי טווח נשמרים במוח</answer>
+    <answer correct="false">למה אנחנו ישנים וחולמים</answer>
+    <explanation lang="he">צ'למרס טבע את המונח ב-1995: להסביר תפקודים כמו קשב זה "קל"; להסביר למה יש בכלל חוויה מורגשת, זה הקשה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_118" level="3">
+    <prompt lang="he">"השוד של פסקל" משמש בעיקר כדי לערער על איזה סוג חשיבה?</prompt>
+    <answer correct="false">אמון בזרים שמבטיחים הבטחות גדולות</answer>
+    <answer correct="false">היקש מאנלוגיה</answer>
+    <answer correct="false">הסתמכות על מזל</answer>
+    <answer correct="true">מקסום פשוט של תוחלת</answer>
+    <explanation lang="he">אם אפשר להגדיל כל תמורה, גם בלתי סבירה, די כדי לשנות את החשבון, מקסום תוחלת נאיבי אומר לשלם. רבים רואים בכך פגם שיש לתקן.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_119" level="3">
+    <prompt lang="he">חיסכון נבון למשפחה אחת, אבל עלול להזיק אם כולם חוסכים. מפני איזו טעות זה מזהיר?</prompt>
+    <answer correct="false">הנחת המבוקש</answer>
+    <answer correct="false">כשל המהמר</answer>
+    <answer correct="false">הסתמכות על סמכות</answer>
+    <answer correct="true">כשל ההרכבה</answer>
+    <explanation lang="he">מה שנכון לכל חלק אינו בהכרח נכון לשלם. פרדוקס החיסכון הוא דוגמה קלאסית לטעות הזו בכלכלה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_120" level="3">
+    <prompt lang="he">איזה משפט מסכם את פרדוקס פולני?</prompt>
+    <answer correct="false">"ידע הוא כוח."</answer>
+    <answer correct="false">"אני חושב, משמע אני קיים."</answer>
+    <answer correct="false">"ככל שיודעים יותר, יודעים פחות."</answer>
+    <answer correct="true">"אנחנו יודעים יותר ממה שאנחנו יכולים לומר."</answer>
+    <explanation lang="he">מייקל פולני (1966) ציין שמיומנויות כמו רכיבה על אופניים או זיהוי פנים נשענות על ידע סמוי שאי אפשר לנסח במילים עד הסוף.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_121" level="4">
+    <prompt lang="he">איזה משפט הוא "השקרן המחוזק"?</prompt>
+    <answer correct="false">"המשפט הזה אמיתי."</answer>
+    <answer correct="false">"במשפט הזה יש חמש מילים."</answer>
+    <answer correct="false">"המשפט הבא שקרי."</answer>
+    <answer correct="true">"המשפט הזה אינו אמיתי."</answer>
+    <explanation lang="he">הוא מכשיל את הפתרון "השקרן אינו אמיתי ואינו שקרי": אם הוא אף אחד מהם, אז הוא אינו אמיתי, וזה בדיוק מה שהוא אומר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_122" level="4">
+    <prompt lang="he">למה "כל בני כרתים שקרנים", מפי בן כרתים, אינו פרדוקס אמיתי?</prompt>
+    <answer correct="false">לכרתים לא היו אז חוקים כתובים</answer>
+    <answer correct="false">זה רק תרגום יווני לא מדויק</answer>
+    <answer correct="false">בני כרתים נודעו דווקא ביושרם</answer>
+    <answer correct="true">הוא יכול להיות שקרי בלי סתירה</answer>
+    <explanation lang="he">אם הוא שקרי, לא כל בני כרתים שקרנים, וזה תקין כל עוד בן כרתים אחר כלשהו דובר אמת. רק ההנחה שהוא אמיתי מובילה לסתירה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_123" level="4">
+    <prompt lang="he">איך נמנע אלפרד טרסקי מפרדוקס השקרן בשפות פורמליות?</prompt>
+    <answer correct="false">איסור מוחלט על המילה "לא"</answer>
+    <answer correct="true">הגדרת האמת רק במטא-שפה</answer>
+    <answer correct="false">מתן היתר למשפט להיות אמיתי ושקרי גם יחד</answer>
+    <answer correct="false">קביעה שכל משפט על עצמו שקרי</answer>
+    <explanation lang="he">טרסקי חילק שפות לרמות: שפה אינה יכולה להכיל את פרדיקט האמת של עצמה, והוא נמצא במטא-שפה עשירה יותר, רמה אחת מעליה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_124" level="4">
+    <prompt lang="he">שני מטבעות חדשים נראים זהים לגמרי, אבל הם שני מטבעות. איזה סוג זהות משותף להם?</prompt>
+    <answer correct="false">זהות מספרית</answer>
+    <answer correct="true">זהות איכותית</answer>
+    <answer correct="false">זהות אישית</answer>
+    <answer correct="false">זהות לוגית</answer>
+    <explanation lang="he">הם דומים בכל תכונה (זהות איכותית) אבל הם שני דברים ולא אחד (אין זהות מספרית). ספינת תזאוס שואלת על הסוג השני.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_125" level="4">
+    <prompt lang="he">באיזה ספר מ-1984 דן דרק פרפיט בטלפורטציה ובעצמי?</prompt>
+    <answer correct="false">The Self and Its Brain</answer>
+    <answer correct="true">Reasons and Persons</answer>
+    <answer correct="false">Personal Identity</answer>
+    <answer correct="false">Mind and Cosmos</answer>
+    <explanation lang="he">מקרי הטלפורטר של פרפיט מופיעים בספר "Reasons and Persons", יצירת מופת על זהות אישית, מוסר ורציונליות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_126" level="4">
+    <prompt lang="he">בפיצול, כל חצי של המוח שלכם מושתל בגוף חדש. על מה ערער פרפיט בעזרת המקרה?</prompt>
+    <answer correct="true">שזהות היא מה שחשוב באמת</answer>
+    <answer correct="false">שאפשר להשתיל מוחות</answer>
+    <answer correct="false">שזיכרון נשמר במוח</answer>
+    <answer correct="false">ששני גופים יכולים לחלוק נפש</answer>
+    <explanation lang="he">שני היורשים אינם יכולים להיות אתם, ולאף אחד אין טענה עדיפה, ובכל זאת פיצול נראה טוב כמעט כמו הישרדות. אז אולי הזהות אינה העיקר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_127" level="4">
+    <prompt lang="he">מי הפך את פרדוקס התלייה המפתיעה למוכר ברבים במדור ב-Scientific American ב-1963?</prompt>
+    <answer correct="false">אייזק אסימוב</answer>
+    <answer correct="false">דאגלס הופשטטר</answer>
+    <answer correct="false">ריימונד סמוליאן</answer>
+    <answer correct="true">מרטין גרדנר</answer>
+    <explanation lang="he">המדור "Mathematical Games" של מרטין גרדנר הפיץ את החידה, שהופיעה לראשונה בדפוס במאמר של די. ג'יי. או'קונור מ-1948.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_128" level="4">
+    <prompt lang="he">מי פרסם לראשונה את בעיית ניוקום, במאמר מ-1969?</prompt>
+    <answer correct="false">ג'ון רולס</answer>
+    <answer correct="false">דייוויד לואיס</answer>
+    <answer correct="false">תומס שלינג</answer>
+    <answer correct="true">רוברט נוזיק</answer>
+    <explanation lang="he">רוברט נוזיק פרסם אותה וייחס אותה לפיזיקאי ויליאם ניוקום. לדבריו אנשים מתחלקים כמעט שווה בשווה, וכל צד בטוח שתשובתו מובנת מאליה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_129" level="4">
+    <prompt lang="he">מי נתן לדילמת האסיר את שמה ואת סיפור הכלא שלה, בסביבות 1950?</prompt>
+    <answer correct="true">אלברט טאקר</answer>
+    <answer correct="false">ג'ון פון נוימן</answer>
+    <answer correct="false">ג'ון נאש</answer>
+    <answer correct="false">אוסקר מורגנשטרן</answer>
+    <explanation lang="he">מריל פלוד ומלווין דרשר פיתחו את המשחק ב-RAND ב-1950; המתמטיקאי אלברט טאקר עטף אותו בסיפור על שני אסירים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_130" level="4">
+    <prompt lang="he">על מחקר שהראה שקהילות מקומיות יכולות לנהל נחלת כלל היטב, הוענק פרס נובל ל...</prompt>
+    <answer correct="false">גארט הרדין</answer>
+    <answer correct="false">אמרטיה סן</answer>
+    <answer correct="true">אלינור אוסטרום</answer>
+    <answer correct="false">אסתר דופלו</answer>
+    <explanation lang="he">אלינור אוסטרום, האישה הראשונה שזכתה בנובל לכלכלה (2009), מצאה שכללים מקומיים, פיקוח וסנקציות מגינים לעתים קרובות על נחלת הכלל.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_131" level="4">
+    <prompt lang="he">איך השיב בואתיוס לחידת הידיעה המוקדמת של אלוהים והבחירה החופשית?</prompt>
+    <answer correct="false">לבני אדם אין בחירה חופשית כלל</answer>
+    <answer correct="true">אלוהים מחוץ לזמן ורואה הכול בבת אחת</answer>
+    <answer correct="false">אלוהים בוחר שלא לדעת את העתיד</answer>
+    <answer correct="false">העתיד נקבע בידי הכוכבים</answer>
+    <explanation lang="he">ב"נחמת הפילוסופיה" טוען בואתיוס שאלוהים רואה את כל הזמנים בהווה נצחי אחד, ולכן ידיעתו אינה גורמת מראש למעשים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_132" level="4">
+    <prompt lang="he">מי טבע את המונח "satisficing", בחירה באפשרות הראשונה שטובה מספיק?</prompt>
+    <answer correct="false">דניאל כהנמן</answer>
+    <answer correct="false">בארי שוורץ</answer>
+    <answer correct="false">עמוס טברסקי</answer>
+    <answer correct="true">הרברט סיימון</answer>
+    <explanation lang="he">הרברט סיימון טבע את המונח ב-1956. שוורץ מצא בהמשך שמי שמסתפקים בטוב-דיו נוטים להיות מרוצים יותר מבחירותיהם מאשר ממקסמים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_133" level="4">
+    <prompt lang="he">מה אמר פופר על דיכוי דעות לא סובלניות, בהערה שלו על הסובלנות?</prompt>
+    <answer correct="false">יש לאסור אותן תמיד ומיד</answer>
+    <answer correct="false">רק בתי משפט רשאים להחליט עליהן</answer>
+    <answer correct="true">לא כל עוד אפשר לרסן אותן בוויכוח</answer>
+    <answer correct="false">רק אם רוב האזרחים מצביעים בעד זה</answer>
+    <explanation lang="he">פופר כתב שדיכוי יהיה לא נבון כל עוד אפשר לרסן אותן בטיעון רציונלי ובדעת הקהל; הזכות לדכא היא מוצא אחרון.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_134" level="4">
+    <prompt lang="he">כלכלני אנרגיה מכנים את השימוש הנוסף שבא אחרי שיפור ביעילות...</prompt>
+    <answer correct="true">אפקט ההחזר</answer>
+    <answer correct="false">אפקט העגלה</answer>
+    <answer correct="false">אפקט ההילה</answer>
+    <answer correct="false">אפקט הפלצבו</answer>
+    <explanation lang="he">אפקט ההחזר אוכל חלק מהחיסכון הצפוי. כשהוא עולה על 100%, הצריכה הכוללת גדלה; ה"ירי לאחור" הזה הוא פרדוקס ג'בונס.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_135" level="4">
+    <prompt lang="he">אילו כלכלנים קראו תיגר על פרדוקס איסטרלין ב-2008 בנתונים שקושרים עושר לאושר?</prompt>
+    <answer correct="false">דניאל כהנמן ואנגוס דיטון</answer>
+    <answer correct="false">אסתר דופלו ואבהיג'יט בנרג'י</answer>
+    <answer correct="true">בטסי סטיבנסון וג'סטין וולפרס</answer>
+    <answer correct="false">ריצ'רד תאלר וקאס סנסטיין</answer>
+    <explanation lang="he">בטסי סטיבנסון וג'סטין וולפרס מצאו ששביעות הרצון עולה עם ההכנסה בין מדינות ובתוכן. איסטרלין חלק על כך, והוויכוח נמשך.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_136" level="4">
+    <prompt lang="he">ב"עושר העמים", אילו שני סוגי ערך העמיד סמית זה מול זה בעזרת מים ויהלומים?</prompt>
+    <answer correct="false">ערך ריאלי וערך כספי</answer>
+    <answer correct="false">ערך לטווח קצר ולטווח ארוך</answer>
+    <answer correct="true">ערך שימוש וערך חליפין</answer>
+    <answer correct="false">ערך עבודה וערך קרקע</answer>
+    <explanation lang="he">למים ערך שימוש גבוה וערך חליפין נמוך, וליהלומים להפך. סמית פרסם זאת ב-1776, לפני שתורת התועלת השולית הסבירה את הפער.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_137" level="4">
+    <prompt lang="he">מי, בהשראת החידה, נתן ל"פרדוקס מור" את שמו?</prompt>
+    <answer correct="false">ברטרנד ראסל</answer>
+    <answer correct="false">איי. ג'יי. איר</answer>
+    <answer correct="false">אלפרד נורת' וייטהד</answer>
+    <answer correct="true">לודוויג ויטגנשטיין</answer>
+    <explanation lang="he">ויטגנשטיין התרשם מהטענה של מור שמשפטים כאלה נשמעים אבסורדיים אף שהם יכולים להיות נכונים, והוא נתן לפרדוקס את שמו ודן בו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_138" level="4">
+    <prompt lang="he">מי הציג את פרדוקס ההקדמה במאמר מ-1965?</prompt>
+    <answer correct="false">הנרי קיברג</answer>
+    <answer correct="true">דייוויד מקינסון</answer>
+    <answer correct="false">בס ואן פראסן</answer>
+    <answer correct="false">קרל המפל</answer>
+    <explanation lang="he">המאמר הקצר של דייוויד מקינסון מ-1965 בכתב העת Analysis הציג את פרדוקס ההקדמה, קרוב לפרדוקס ההגרלה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_139" level="4">
+    <prompt lang="he">מי הציג את פרדוקס ההגרלה ב-1961?</prompt>
+    <answer correct="false">דייוויד מקינסון</answer>
+    <answer correct="false">רודולף קרנפ</answer>
+    <answer correct="false">פרנק רמזי</answer>
+    <answer correct="true">הנרי קיברג</answer>
+    <explanation lang="he">הנרי קיברג השתמש בו כדי להראות התנגשות בין קבלת טענות סבירות מאוד לבין צירוף טענות מקובלות לטענה אחת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_140" level="4">
+    <prompt lang="he">איך הגיב המפל עצמו לפרדוקס העורבים?</prompt>
+    <answer correct="false">הוא נטש את לוגיקת האישוש</answer>
+    <answer correct="true">הוא קיבל שתפוח ירוק אכן מאשש</answer>
+    <answer correct="false">הוא טען שרק עורבים יכולים לשמש ראיה</answer>
+    <answer correct="false">הוא תלה את האשמה בפגם בלוגיקה הדדוקטיבית</answer>
+    <explanation lang="he">המפל טען שהמסקנה נכונה, והיא נראית מוזרה רק משום שאנחנו מכניסים בלי משים ידע רקע על העולם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_141" level="4">
+    <prompt lang="he">"grue" של גודמן חל על דבר אם הוא ירוק ונבדק לפני זמן t, או אם הוא...</prompt>
+    <answer correct="true">כחול ולא נבדק לפני t</answer>
+    <answer correct="false">ירוק ונבדק אחרי t</answer>
+    <answer correct="false">אדום ולא נבדק מעולם על ידי איש</answer>
+    <answer correct="false">כחול ונבדק לפני t</answer>
+    <explanation lang="he">לכן כל אזמרגד שנבדק עד היום הוא גם ירוק וגם grue, והראיות נראות תומכות ב"כל האזמרגדים grue" כמו ב"ירוקים".</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_142" level="4">
+    <prompt lang="he">איזה פתרון מוצע למקרה פרוטגורס ואואתלוס מוזכר לעתים קרובות?</prompt>
+    <answer correct="false">פרוטגורס צריך לוותר על השכר</answer>
+    <answer correct="false">יש לסגור את התיק לתמיד</answer>
+    <answer correct="false">חבר מושבעים של תלמידי משפטים יכריע</answer>
+    <answer correct="true">לפסוק לטובת אואתלוס, ואז לתבוע שוב</answer>
+    <explanation lang="he">אואתלוס עוד לא ניצח במשפט, ולכן עדיין אין חוב. אבל זה הניצחון הראשון שלו, ולכן תביעה שנייה של פרוטגורס אמורה להצליח.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_143" level="4">
+    <prompt lang="he">מי תיאר לראשונה את "השוד של פסקל", לפני שניק בוסטרום כתב עליו מאמר ב-2009?</prompt>
+    <answer correct="false">דרק פרפיט</answer>
+    <answer correct="true">אליעזר יודקובסקי</answer>
+    <answer correct="false">פיטר סינגר</answer>
+    <answer correct="false">ויליאם מקאסקיל</answer>
+    <explanation lang="he">אליעזר יודקובסקי העלה אותו ב-2007 ברשומת בלוג על הסתברויות זעירות לתמורות עצומות; המאמר של בוסטרום הפך אותו לדיאלוג.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_144" level="4">
+    <prompt lang="he">מי טבע את השם "בעיית הקרונית" והוסיף את מקרה הגשר?</prompt>
+    <answer correct="true">ג'ודית ג'רוויס תומסון</answer>
+    <answer correct="false">פיליפה פוט</answer>
+    <answer correct="false">פרנסס קאם</answer>
+    <answer correct="false">ג'ושוע גרין</answer>
+    <explanation lang="he">ג'ודית ג'רוויס תומסון נתנה לבעיה את שמה ב-1976 ופיתחה גרסאות כמו העובר ושב ליד המסוט ומקרה הגשר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_145" level="4">
+    <prompt lang="he">באיזה עיקרון מוסרי עסקה פוט לראשונה בעזרת מקרה הקרונית?</prompt>
+    <answer correct="true">דוקטרינת התוצאה הכפולה</answer>
+    <answer correct="false">כלל הזהב</answer>
+    <answer correct="false">הציווי הקטגורי של קאנט</answer>
+    <answer correct="false">עקרון הנזק</answer>
+    <explanation lang="he">הדוקטרינה גורסת שנזק צפוי כתוצאת לוואי עשוי להיות מותר, גם כשאותו נזק כאמצעי מכוון היה אסור.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_146" level="4">
+    <prompt lang="he">"המכונה המוסרית" של MIT (2018) אספה מיליוני בחירות בסגנון הקרונית בנושא...</prompt>
+    <answer correct="true">תאונות של מכוניות אוטונומיות</answer>
+    <answer correct="false">כללי מיון בבתי חולים</answer>
+    <answer correct="false">לוחות זמנים של רכבות</answer>
+    <answer correct="false">תקיפות של רחפנים צבאיים חמושים</answer>
+    <explanation lang="he">הסקר המקוון שאל את מי מכונית אוטונומית צריכה לחסוך בתאונה בלתי נמנעת, ומצא שההעדפות משתנות בין תרבויות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_147" level="4">
+    <prompt lang="he">מה טוענת "תשובת המערכת" לחדר הסיני?</prompt>
+    <answer correct="false">קירות החדר מונעים למידה אמיתית</answer>
+    <answer correct="true">המערכת כולה מבינה, לא האדם שבתוכה</answer>
+    <answer correct="false">מחשבים צריכים גוף ותנועה כדי להבין באמת</answer>
+    <answer correct="false">סינית קשה מדי לכל מערכת</answer>
+    <explanation lang="he">האדם הוא רק רכיב אחד, כמו מעבד; האדם, ספר הכללים והחדר יחד הם אולי מה שמבין סינית.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_148" level="4">
+    <prompt lang="he">מה מציעה "תשובת הרובוט" לחדר הסיני?</prompt>
+    <answer correct="false">להחליף את האדם בפקיד רובוטי מהיר</answer>
+    <answer correct="false">לתת לרובוט לשפוט את תשובות החדר</answer>
+    <answer correct="true">לתת לתוכנה גוף שחש ופועל בעולם</answer>
+    <answer correct="false">לאסור על רובוטים לגשת למבחן טיורינג</answer>
+    <explanation lang="he">חיבור התוכנה למצלמות ולמנועים אולי יקשר את הסימנים לעולם. סרל השיב שקלט מחיישנים הוא בשבילו רק עוד סימנים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_149" level="4">
+    <prompt lang="he">טיעון הזומבים עובר מכך שזומבים ניתנים להעלאה על הדעת לאיזה צעד הבא?</prompt>
+    <answer correct="false">זומבים חייבים להתקיים באמת</answer>
+    <answer correct="false">מוחות דומים למחשבים</answer>
+    <answer correct="true">לכן זומבים אפשריים</answer>
+    <answer correct="false">התודעה היא אשליה</answer>
+    <explanation lang="he">אם זומבים אפשריים, העובדות הפיזיקליות אינן קובעות את התודעה והפיזיקליזם נכשל. מבקרים מפקפקים במעבר מהעלאה על הדעת לאפשרות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_150" level="4">
+    <prompt lang="he">בדיאלוג מנון, באיזו משימה גאומטרית מוביל סוקרטס את נער העבד?</prompt>
+    <answer correct="false">להוכיח שסכום הזוויות במשולש 180 מעלות</answer>
+    <answer correct="false">למצוא שטח של עיגול</answer>
+    <answer correct="false">לבנות מחומש משוכלל</answer>
+    <answer correct="true">להכפיל את שטחו של ריבוע</answer>
+    <explanation lang="he">הנער מנחש תחילה שיש להכפיל את הצלע, ואז רואה בעזרת שאלות שהריבוע הבנוי על האלכסון כפול בשטחו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_151" level="4">
+    <prompt lang="he">פרדוקס הבוטסטרפ קרוי על שם סיפור מסע בזמן מ-1941. מי כתב אותו?</prompt>
+    <answer correct="false">אייזק אסימוב</answer>
+    <answer correct="false">ה"ג ולס</answer>
+    <answer correct="true">רוברט היינליין</answer>
+    <answer correct="false">ארתור קונן דויל</answer>
+    <explanation lang="he">בסיפור "By His Bootstraps" של היינליין אדם פוגש שוב ושוב גרסאות עתידיות של עצמו, ולמחברת אחת נראה שאין מקור.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_152" level="4">
+    <prompt lang="he">מי תיאר את פרדוקס אבילין ב-1974 וכינה אותו "ניהול ההסכמה"?</prompt>
+    <answer correct="false">אירווינג ג'אניס</answer>
+    <answer correct="false">סולומון אש</answer>
+    <answer correct="true">ג'רי הארווי</answer>
+    <answer correct="false">סטנלי מילגרם</answer>
+    <explanation lang="he">מומחה הניהול ג'רי הארווי נשען על טיול משפחתי אמיתי מקולמן לאבילין שבטקסס, באחר צהריים לוהט.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_153" level="4">
+    <prompt lang="he">אדם שדד בנקים בטוח שמיץ לימון מסתיר את פניו מהמצלמות. לאיזה מחקר זה נתן השראה?</prompt>
+    <answer correct="false">ניסוי המרשמלו</answer>
+    <answer correct="false">ניסוי הכלא של סטנפורד</answer>
+    <answer correct="false">מחקרי אפקט הצופה מן הצד</answer>
+    <answer correct="true">המחקר של דנינג וקרוגר</answer>
+    <explanation lang="he">השודים של מקארתור וילר בפיטסבורג ב-1995, ללא תחפושת מלבד מיץ לימון, הובילו את דייוויד דנינג לחקור ביטחון שעולה על היכולת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_154" level="4">
+    <prompt lang="he">מי כינה בספר The Methods of Ethics את "הפרדוקס היסודי של ההדוניזם"?</prompt>
+    <answer correct="false">ג'רמי בנת'ם</answer>
+    <answer correct="false">ג'ון סטיוארט מיל</answer>
+    <answer correct="false">הרברט ספנסר</answer>
+    <answer correct="true">הנרי סידג'וויק</answer>
+    <explanation lang="he">הנרי סידג'וויק (1874) ציין שהדחף להנאה, אם הוא שולט מדי, מסכל את מטרתו שלו. מיל העלה נקודה דומה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_155" level="4">
+    <prompt lang="he">מי טבע את המונח "העיקרון האנתרופי" בכנס ב-1973 לציון 500 שנה להולדת קופרניקוס?</prompt>
+    <answer correct="false">סטיבן הוקינג</answer>
+    <answer correct="false">ג'ון בארו</answer>
+    <answer correct="false">פרד הויל</answer>
+    <answer correct="true">ברנדון קרטר</answer>
+    <explanation lang="he">הפיזיקאי ברנדון קרטר הציע אותו כאיזון לרעיון הקופרניקני: מקומנו אינו מרכזי, אבל הוא חייב לאפשר קיום של צופים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_156" level="4">
+    <prompt lang="he">באיזה ספר ניסח ויטגנשטיין את פרדוקס הציות לכלל?</prompt>
+    <answer correct="true">חקירות פילוסופיות</answer>
+    <answer correct="false">מאמר לוגי-פילוסופי</answer>
+    <answer correct="false">על הוודאות</answer>
+    <answer correct="false">הספר הכחול</answer>
+    <explanation lang="he">ב"חקירות פילוסופיות" (1953, סעיף 201) כתב שאף דרך פעולה אינה נקבעת על ידי כלל, כי אפשר להתאים כל פעולה לכלל.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_157" level="4">
+    <prompt lang="he">איך יישב דניאל ברנולי את פרדוקס סנט פטרבורג ב-1738?</prompt>
+    <answer correct="false">הגבלת מספר הפעמים שהמטבע מוטל</answer>
+    <answer correct="true">הנחה שהתועלת מכסף גדלה לאט יותר ויותר</answer>
+    <answer correct="false">איסור על משחקים אינסופיים</answer>
+    <answer correct="false">שימוש במטבע לא הוגן</answer>
+    <explanation lang="he">בתועלת שולית פוחתת, למשל תועלת שגדלה כמו הלוגריתם של העושר, התוחלת של התועלת במשחק סופית וקטנה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_158" level="4">
+    <prompt lang="he">בלוגיקה הקלאסית, מה נובע מסתירה?</prompt>
+    <answer correct="false">שום דבר</answer>
+    <answer correct="true">כל טענה שהיא</answer>
+    <answer correct="false">רק טענות אמיתיות</answer>
+    <answer correct="false">רק הסתירה עצמה</answer>
+    <explanation lang="he">לפי עקרון הפיצוץ (ex falso quodlibet), מסתירה נובע כל דבר. לוגיקות פרה-קונסיסטנטיות דוחות את הכלל הזה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_159" level="4">
+    <prompt lang="he">בארץ התאומה של פטנאם, "מים" הם XYZ ולא H2O. מה הסיק פטנאם על משמעות?</prompt>
+    <answer correct="true">משמעויות אינן נמצאות בראש</answer>
+    <answer correct="false">משמעות נקבעת רק על ידי שימוש</answer>
+    <answer correct="false">למילים אף פעם אין משמעות קבועה בכלל</answer>
+    <answer correct="false">משמעות תלויה רק בצליל</answer>
+    <explanation lang="he">לתאומים בעלי מוח זהה יש משמעות שונה למילה "מים" כי העולמות שלהם שונים, ולכן המשמעות תלויה בחלקה בסביבה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_160" level="4">
+    <prompt lang="he">"אפשר לראות את עידן המחשב בכל מקום חוץ מבנתוני הפריון." מי אמר זאת?</prompt>
+    <answer correct="false">פול קרוגמן</answer>
+    <answer correct="true">רוברט סולו</answer>
+    <answer correct="false">מילטון פרידמן</answer>
+    <answer correct="false">אלן גרינספן</answer>
+    <explanation lang="he">חתן פרס נובל בכלכלה רוברט סולו התבדח כך ב-1987, וכך נולד מה שמכונה פרדוקס הפריון של טכנולוגיית המידע.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_161" level="5">
+    <prompt lang="he">בתורת האמת שלו מ-1975, איך סיווג שאול קריפקי את משפט השקרן?</prompt>
+    <answer correct="true">לא מבוסס, ללא ערך אמת</answer>
+    <answer correct="false">אמיתי ושקרי גם יחד</answer>
+    <answer correct="false">אמיתי, אבל רק בשפה גבוהה יותר</answer>
+    <answer correct="false">פשוט שקרי</answer>
+    <explanation lang="he">קריפקי בנה את האמת בשלבים מתוך עובדות. השקרן לעולם אינו מקבל ערך בנקודת השבת: הוא לא מבוסס ונופל לפער.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_162" level="5">
+    <prompt lang="he">מה אומר הדיאלתאיזם של גרהם פריסט על משפט השקרן?</prompt>
+    <answer correct="false">הוא חסר משמעות</answer>
+    <answer correct="true">הוא אמיתי ושקרי גם יחד</answer>
+    <answer correct="false">הוא לא אמיתי ולא שקרי</answer>
+    <answer correct="false">הוא אמיתי במטא-שפה</answer>
+    <explanation lang="he">דיאלתאיסטים מקבלים כמה סתירות אמיתיות ומשתמשים בלוגיקה פרה-קונסיסטנטית, כך שהן אינן גוררות הכול. רוב הלוגיקנים חולקים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_163" level="5">
+    <prompt lang="he">הפרדוקס של יבלו משתמש ברשימה אינסופית של משפטים. מה אומר כל משפט על אלה שאחריו?</prompt>
+    <answer correct="true">כולם אינם אמיתיים</answer>
+    <answer correct="false">כולם אמיתיים</answer>
+    <answer correct="false">המשפט הבא אמיתי</answer>
+    <answer correct="false">לפחות אחד מהם אמיתי</answer>
+    <explanation lang="he">אם משפט כלשהו אמיתי, כל שאחריו אינם אמיתיים, ואז הבא אחריו דווקא אמיתי: סתירה. לכן אף אחד אינו אמיתי, אבל אז הראשון אמיתי.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_164" level="5">
+    <prompt lang="he">פרדוקס קרי משתמש במשפט כמו איזה מאלה?</prompt>
+    <answer correct="true">"אם המשפט הזה אמיתי, אז חזירים עפים."</answer>
+    <answer correct="false">"המשפט הזה לא אמיתי ולא שקרי."</answer>
+    <answer correct="false">"המשפט הבא שקרי."</answer>
+    <answer correct="false">"חזירים לא עפים, וזה נכון."</answer>
+    <explanation lang="he">נניח שהוא אמיתי: אז חזירים עפים. לכן משפט ה"אם" מתקיים, ולכן הוא אמיתי, ולכן חזירים עפים. כך "מוכיחים" כל טענה, בלי שלילה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_165" level="5">
+    <prompt lang="he">הפרדוקס של קוויין משיג הפניה עצמית בלי לומר "המשפט הזה". באיזה תעלול הוא משתמש?</prompt>
+    <answer correct="false">משפט שמודפס בשתי שפות בבת אחת</answer>
+    <answer correct="false">רשימת משפטים בלי סוף</answer>
+    <answer correct="true">ביטוי שבא אחרי הציטוט של עצמו</answer>
+    <answer correct="false">משפט שמתחרז עם עצמו</answer>
+    <explanation lang="he">"yields falsehood when preceded by its quotation" yields falsehood when preceded by its quotation. המשפט אומר על עצמו שהוא שקרי.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_166" level="5">
+    <prompt lang="he">באיזה ספר בכתבי הקודש הנוצריים מצוטטת השורה "בני כרתים תמיד שקרנים"?</prompt>
+    <answer correct="true">האיגרת אל טיטוס</answer>
+    <answer correct="false">ספר בראשית</answer>
+    <answer correct="false">הבשורה על פי מתי</answer>
+    <answer correct="false">מעשי השליחים</answer>
+    <explanation lang="he">בטיטוס 1:12 מצוטט "אחד מהם, נביא משלהם", שמזוהה במסורת עם אפימנידס, ונאמר שם שעדותו נכונה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_167" level="5">
+    <prompt lang="he">איזו השקפה, שטימותי ויליאמסון מגן עליה, גורסת שלמילים עמומות יש גבול חד אך בלתי ניתן לידיעה?</prompt>
+    <answer correct="true">אפיסטמיציזם</answer>
+    <answer correct="false">סופרוולואציוניזם</answer>
+    <answer correct="false">קונטקסטואליזם</answer>
+    <answer correct="false">ניהיליזם</answer>
+    <explanation lang="he">לפי האפיסטמיציזם גרגר אחד אכן מכריע איפשהו, אבל הידיעה שלנו לא יכולה לאתר אותו. ויליאמסון הגן על כך בספר Vagueness (1994).</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_168" level="5">
+    <prompt lang="he">הסופרוולואציוניזם, שפיתח קיט פיין, מחשיב משפט עמום כאמיתי כאשר...</prompt>
+    <answer correct="true">הוא אמיתי בכל חידוד קביל</answer>
+    <answer correct="false">רוב הדוברים מסכימים שהוא אמיתי</answer>
+    <answer correct="false">הוא אמיתי לפחות בדרגה 0.5</answer>
+    <answer correct="false">אף אחד לא יכול להראות שהוא שקרי</answer>
+    <explanation lang="he">משפטי גבול אמיתיים בחלק מהחידודים ושקריים באחרים, ולכן אין להם ערך, ואילו "גבוה או לא גבוה" נשאר אמיתי בכולם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_169" level="5">
+    <prompt lang="he">מהי "עמימות מסדר גבוה"?</prompt>
+    <answer correct="true">מקרי גבול של היות מקרה גבול</answer>
+    <answer correct="false">עמימות במספרים גדולים מאוד</answer>
+    <answer correct="false">מילים שעמומות בכל השפות</answer>
+    <answer correct="false">עמימות שרק מומחים מבחינים בה</answer>
+    <explanation lang="he">הקו בין מקרים ברורים למקרי גבול הוא עצמו מטושטש, ולכן הוספת קטגוריה של "מקרה גבול" אינה מבטלת גבולות חדים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_170" level="5">
+    <prompt lang="he">איך מתמודדת הארבע-ממדיות (פרדורנטיזם) עם שינוי, כמו בספינת תזאוס?</prompt>
+    <answer correct="false">עצמים אף פעם לא משתנים באמת לאורך זמן</answer>
+    <answer correct="false">קיימים רק קרשים, לא ספינות</answer>
+    <answer correct="true">לעצמים יש חלקים בזמן, כמו שלבים</answer>
+    <answer correct="false">זהות נקבעת בהצבעת רוב</answer>
+    <explanation lang="he">עצם הוא "תולעת" במרחב-זמן שבנויה מחלקים זמניים. שתי ספינות יכולות לחלוק שלבים מוקדמים, ולכן הסיפורים החופפים אינם מתנגשים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_171" level="5">
+    <prompt lang="he">איך כינה פרפיט את הקשר והרציפות הפסיכולוגיים, שלדבריו הם מה שחשוב?</prompt>
+    <answer correct="true">יחס R</answer>
+    <answer correct="false">הנפש</answer>
+    <answer correct="false">רציפות גופנית</answer>
+    <answer correct="false">מהות אישית</answer>
+    <explanation lang="he">יחס R מתקיים דרך זיכרונות, כוונות ואופי חופפים. לדברי פרפיט, הוא ולא הזהות הוא מה שחשוב בהישרדות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_172" level="5">
+    <prompt lang="he">התנגדות "הקצין האמיץ" של תומס ריד לתורת הזיכרון של לוק נשענת על איזו נקודה לוגית?</prompt>
+    <answer correct="true">זהות טרנזיטיבית, אבל זיכרון לא</answer>
+    <answer correct="false">אנשים אחרים יכולים לזייף זיכרון בקלות</answer>
+    <answer correct="false">קצינים שוכחים קרבות בקלות</answer>
+    <answer correct="false">ילדים לא זוכרים היטב</answer>
+    <explanation lang="he">הגנרל זוכר את הקצין, הקצין זוכר את הנער שהולקה, אבל הגנרל שכח את הנער, ולכן לוק נאלץ לומר שהוא גם הנער וגם לא.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_173" level="5">
+    <prompt lang="he">ב-1953, מהי לדברי קוויין הטעות של האסיר בפרדוקס התלייה המפתיעה?</prompt>
+    <answer correct="false">הוא טועה בספירת ימי השבוע</answer>
+    <answer correct="false">הוא סומך על השופט פחות מדי</answer>
+    <answer correct="false">הוא שוכח שהתליין עלול לחלות</answer>
+    <answer correct="true">הוא מניח שהוא יודע שהגזרה תתקיים</answer>
+    <explanation lang="he">קוויין טען שלאסיר לא הייתה זכות להניח שהוא יודע שהגזרה תתקיים; כשמוותרים על ההנחה, הטיעון לאחור קורס.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_174" level="5">
+    <prompt lang="he">בבעיית ניוקום, תורת ההחלטות הראייתית נוטה להעדיף קופסה אחת. איזו תורה מעדיפה שתיים?</prompt>
+    <answer correct="true">תורת ההחלטות הסיבתית</answer>
+    <answer correct="false">תאוריית הפרוספקט</answer>
+    <answer correct="false">עדכון בייסיאני</answer>
+    <answer correct="false">תורת הבחירה החברתית</answer>
+    <explanation lang="he">התורה הסיבתית שוקלת את מה שהמעשה גורם; הבחירה אינה משנה את מה שכבר בקופסה, ולכן לוקחים את שתיהן. הוויכוח לא הוכרע.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_175" level="5">
+    <prompt lang="he">מקרי פרנקפורט (1969) נועדו להראות שאחריות מוסרית אינה דורשת מה?</prompt>
+    <answer correct="true">יכולת לפעול אחרת</answer>
+    <answer correct="false">ידיעה של מה שעושים</answer>
+    <answer correct="false">פעולה מתוך סיבות שלכם</answer>
+    <answer correct="false">גיל בוגר</answer>
+    <explanation lang="he">מנגנון נסתר היה כופה את המעשה אילו האדם היסס, אבל הוא אינו מופעל. האדם נראה אחראי, אף שלא יכול היה לפעול אחרת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_176" level="5">
+    <prompt lang="he">הרבה לפני בורידן, מי תיאר אדם שגווע בין מזון למשקה שקולים?</prompt>
+    <answer correct="true">אריסטו</answer>
+    <answer correct="false">אפלטון</answer>
+    <answer correct="false">אפיקורוס</answer>
+    <answer correct="false">פיתגורס</answer>
+    <explanation lang="he">בחיבור "על השמיים" מזכיר אריסטו אדם רעב וצמא באותה מידה, שעומד באמצע בין מזון למשקה, ולכן נשאר במקומו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_177" level="5">
+    <prompt lang="he">"עקרון בורידן" של לסלי למפורט מחיל את חידת החמור על מה?</prompt>
+    <answer correct="false">שבירת שוויון במערכות הצבעה גדולות</answer>
+    <answer correct="false">מחקרי האכלה של בעלי חיים</answer>
+    <answer correct="true">מעגלים שמכריעים בזמן מוגבל</answer>
+    <answer correct="false">קריסות בשוק המניות</answer>
+    <explanation lang="he">למפורט טען שהחלטה בדידה על סמך קלט רציף לא תמיד יכולה להתקבל בזמן מוגבל, כמו במעגלים דיגיטליים במצב מטא-יציב.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_178" level="5">
+    <prompt lang="he">מטה-אנליזה מ-2010 של מחקרי עומס בחירה מצאה איזו השפעה ממוצעת לעודף אפשרויות?</prompt>
+    <answer correct="true">קרובה לאפס, עם שונות רבה</answer>
+    <answer correct="false">ירידה גדולה ויציבה בקנייה</answer>
+    <answer correct="false">עלייה חזקה ויציבה באושר</answer>
+    <answer correct="false">בדיוק ההשפעה של ניסוי הריבות</answer>
+    <explanation lang="he">שייבהנה ועמיתיו מצאו השפעה ממוצעת קרובה לאפס במחקרים רבים, אף שעומס בחירה הופיע בתנאים מסוימים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_179" level="5">
+    <prompt lang="he">על איזה עיקרון של אמונה רציונלית מפעילים לחץ פרדוקס ההקדמה ופרדוקס ההגרלה?</prompt>
+    <answer correct="true">סגירות תחת צירוף</answer>
+    <answer correct="false">חוק הזהות</answer>
+    <answer correct="false">אמונה בעדות</answer>
+    <answer correct="false">עקרון הנדיבות בפרשנות</answer>
+    <explanation lang="he">אם מותר להאמין בכל טענה בנפרד, האם מותר להאמין בכולן יחד? קבלת כל אחת ודחיית הצירוף שוברות את כלל הסגירות הזה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_180" level="5">
+    <prompt lang="he">איך הבחין גודמן בין פרדיקטים שניתן להשליך, כמו "ירוק", לבין פרדיקטים כמו "grue"?</prompt>
+    <answer correct="false">לפי מספר האותיות</answer>
+    <answer correct="false">לפי מידת ההתאמה שלהם לטבע עצמו</answer>
+    <answer correct="true">לפי השתרשות: היסטוריית השימוש בהם</answer>
+    <answer correct="false">לפי הצבעה של מדענים</answer>
+    <explanation lang="he">גודמן טען ש"ירוק" ניתן להשלכה כי הוא משתרש: השתמשו בו בתחזיות מוצלחות רבות בעבר, ואילו ב-"grue" לא.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_181" level="5">
+    <prompt lang="he">בחיבורו של איזה סופר רומי, "לילות אטיים", מסופר הסיפור על פרוטגורס ואואתלוס?</prompt>
+    <answer correct="true">אאולוס גליוס</answer>
+    <answer correct="false">קיקרו</answer>
+    <answer correct="false">סנקה</answer>
+    <answer correct="false">פליניוס הזקן</answer>
+    <explanation lang="he">אאולוס גליוס, שכתב במאה ה-2 לספירה, מספר שהשופטים, שהתקשו בשני הטיעונים, דחו את הכרעתם.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_182" level="5">
+    <prompt lang="he">בגרסת הלולאה של תומסון לבעיית הקרונית, למה הסטת הקרונית מצילה את החמישה?</prompt>
+    <answer correct="true">גופו של האדם האחד עוצר את הקרונית</answer>
+    <answer correct="false">הלולאה ארוכה יותר ולכן היא מאטה</answer>
+    <answer correct="false">לחמישה יש מספיק זמן נוסף לברוח בבטחה</answer>
+    <answer correct="false">במסילה הצדדית יש בלם תקין</answer>
+    <explanation lang="he">המסילה הצדדית חוזרת אל החמישה, ולכן רק הפגיעה באדם האחד עוצרת את הקרונית. המקרה בוחן אם שימוש במוות כאמצעי משנה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_183" level="5">
+    <prompt lang="he">מה דיווחו מחקרי סריקת המוח של ג'ושוע גרין מ-2001 על דילמות הקרונית?</prompt>
+    <answer correct="false">פעילות המוח הייתה זהה בכל המקרים כולם</answer>
+    <answer correct="false">רק קליפת הראייה הגיבה</answer>
+    <answer correct="true">מקרים כמו הגשר עוררו יותר רגש</answer>
+    <answer correct="false">אנשים החליטו באקראי</answer>
+    <explanation lang="he">פגיעה אישית וקרובה, כמו דחיפה, הפעילה יותר אזורים הקשורים לרגש מאשר פגיעה לא אישית, כמו הסטה. משמעות הממצא שנויה במחלוקת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_184" level="5">
+    <prompt lang="he">איך השיב סרל לתשובת המערכת לחדר הסיני?</prompt>
+    <answer correct="false">הוא הודה שהחדר אולי מבין</answer>
+    <answer correct="false">הוא טען שחדרים לעולם לא חושבים</answer>
+    <answer correct="false">הוא הוסיף לחדר גוף של רובוט</answer>
+    <answer correct="true">הוא טען ששינון הכללים אינו משנה דבר</answer>
+    <explanation lang="he">שהאדם ישנן את ספר הכללים ויעבוד בראש: עכשיו הוא המערכת כולה, אמר סרל, ועדיין אינו מבין סינית.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_185" level="5">
+    <prompt lang="he">לפי "השערת היכולת" של לואיס ונמירוב, מה מרי רוכשת כשהיא רואה אדום?</prompt>
+    <answer correct="false">עובדה פיזיקלית חדשה על האור</answer>
+    <answer correct="false">נפש חדשה</answer>
+    <answer correct="false">שום דבר</answer>
+    <answer correct="true">יכולות חדשות, לא עובדות חדשות</answer>
+    <explanation lang="he">היא רוכשת יכולת: לדמיין, לזהות ולזכור אדום. ידיעת "איך" אינה ידיעת עובדה חדשה, ולכן לטענתם הפיזיקליזם שורד.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_186" level="5">
+    <prompt lang="he">מה קרה בהמשך לעמדתו של פרנק ג'קסון עצמו על טיעון הידיעה?</prompt>
+    <answer correct="false">הוא חיזק אותו עוד במקרים חדשים</answer>
+    <answer correct="false">הוא הפך אותו לתורת אמנות</answer>
+    <answer correct="false">הוא טען שהוא מוכיח שיש נפש</answer>
+    <answer correct="true">הוא דחה אותו ועבר לפיזיקליזם</answer>
+    <explanation lang="he">בסוף שנות ה-90 הפך ג'קסון לפיזיקליסט וטען שטיעון הידיעה נכשל, אף שרבים אחרים עדיין מגינים עליו.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_187" level="5">
+    <prompt lang="he">במחקר מ-2011 ניסו עיוורים מלידה שהחלו לראות להתאים צורות שראו לצורות שמיששו. מה התוצאה?</prompt>
+    <answer correct="true">נכשלו בהתחלה, ואז השתפרו מהר</answer>
+    <answer correct="false">התאימו אותן מיד בלי טעות</answer>
+    <answer correct="false">מעולם לא למדו להתאים אותן</answer>
+    <answer correct="false">התאימו רק את הצבעים</answer>
+    <explanation lang="he">הלד ועמיתיו בדקו צעירים בהודו שטופלו בפרויקט פרקש: מיד אחרי הניתוח ההתאמה הייתה קרובה למקרית, אך השתפרה תוך ימים.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_188" level="5">
+    <prompt lang="he">מה אומר פרדוקס הניתוח על ניתוח נכון, כמו "רווק הוא גבר לא נשוי"?</prompt>
+    <answer correct="false">אפשר לבדוק אותו רק בסקרים</answer>
+    <answer correct="true">הוא נראה טריוויאלי: שני הצדדים זהים במובנם</answer>
+    <answer correct="false">הוא תקף רק במונחים מדעיים</answer>
+    <answer correct="false">הוא שקרי בחלק מהשפות</answer>
+    <explanation lang="he">אם לשני הצדדים אותה משמעות, הניתוח אינו מלמד דבר חדש; ואם לא, הוא שגוי. סי. אייץ' לנגפורד כינה כך את החידה ב-1942, בדיון על מור.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_189" level="5">
+    <prompt lang="he">משל כיתת היורים של ג'ון לסלי משמש בוויכוחים על מה?</prompt>
+    <answer correct="false">עונש מוות</answer>
+    <answer correct="false">אתיקה צבאית ודיני מלחמה</answer>
+    <answer correct="false">רצון חופשי</answer>
+    <answer correct="true">הכוונון העדין של היקום</answer>
+    <explanation lang="he">אם חמישים צלפים מחטיאים, "אחרת לא הייתי כאן" אינה תשובה. לסלי טען שגם יקום שמאפשר חיים מצריך הסבר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_190" level="5">
+    <prompt lang="he">בחידת הציות לכלל של קריפקי, "quus" נותן x + y במספרים קטנים. מה הוא נותן אחרת?</prompt>
+    <answer correct="false">את המכפלה x כפול y</answer>
+    <answer correct="true">תמיד 5</answer>
+    <answer correct="false">תמיד אפס</answer>
+    <answer correct="false">את ההפרש x פחות y</answer>
+    <explanation lang="he">quus של קריפקי שווה לחיבור כששני המספרים קטנים מ-57, ואחרת התוצאה 5. שום דבר בשימוש שלכם בעבר אינו מראה שהתכוונתם לחיבור ולא ל-quus.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_191" level="5">
+    <prompt lang="he">למה פנה "הפתרון הספקני" של קריפקי לפרדוקס הציות לכלל?</prompt>
+    <answer correct="false">לעובדות נסתרות שאגורות במוחו של כל אחד</answer>
+    <answer correct="true">להסכמה בקהילה של דוברים</answer>
+    <answer correct="false">לאידאות אפלטוניות של מספרים</answer>
+    <answer correct="false">לידיעה האלוהית של מחשבותינו</answer>
+    <explanation lang="he">לפי הוויטגנשטיין של קריפקי, אין עובדה שקובעת שהתכוונתם לחיבור, אבל דיבור על משמעות מוצדק בזכות הבקרה ההדדית בקהילה.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_192" level="5">
+    <prompt lang="he">הפרדוקס של מוריס אלה מ-1953 מראה שבחירות של אנשים מפרות לעתים קרובות איזו אקסיומה של תועלת צפויה?</prompt>
+    <answer correct="false">שלמות</answer>
+    <answer correct="false">טרנזיטיביות</answer>
+    <answer correct="true">אי-תלות</answer>
+    <answer correct="false">רציפות</answer>
+    <explanation lang="he">רבים מעדיפים מיליון בוודאות על פני הימור עם סיכון של 1% לקבל כלום, אך הופכים את העדפתם כשמסירים משתי האפשרויות סיכוי משותף.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_193" level="5">
+    <prompt lang="he">פרדוקס אלסברג (1961) מראה שאנשים נוטים להימנע ממה?</prompt>
+    <answer correct="false">מסיכון להפסיד כסף</answer>
+    <answer correct="true">מהסתברויות לא ידועות</answer>
+    <answer correct="false">מרווחים קטנים</answer>
+    <answer correct="false">מעיכובים ארוכים</answer>
+    <explanation lang="he">אנשים מעדיפים להמר על כד שבו הסיכויים ידועים מאשר על כד שבו אינם ידועים, גם כשזה מוביל לבחירות לא עקביות. זו שנאת עמימות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_194" level="5">
+    <prompt lang="he">בחידת הרעלן של קבקה, תקבלו מיליון דולר אם בחצות תתכוונו לעשות מה מחר?</prompt>
+    <answer correct="false">להישאר ערים כל היום</answer>
+    <answer correct="false">לתרום חצי מהכסף לצדקה</answer>
+    <answer correct="true">לשתות רעלן שיגרום לכם לחלות</answer>
+    <answer correct="false">לא לספר לאיש על העסקה</answer>
+    <explanation lang="he">התשלום הוא על הכוונה בלבד, ולכן אחרי התשלום אין סיבה לשתות. כשיודעים זאת, האם אפשר בכלל לגבש כוונה כנה?</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_195" level="5">
+    <prompt lang="he">"מה אמר הצב לאכילס" של לואיס קרול (1895) מראה נסיגה אינסופית במה?</prompt>
+    <answer correct="false">מדידת מרחקים</answer>
+    <answer correct="false">ספירת כל המספרים עד אינסוף</answer>
+    <answer correct="true">הצדקה של כלל היסק</answer>
+    <answer correct="false">ניצחון במרוץ</answer>
+    <explanation lang="he">הצב מקבל את ההנחות, אבל דורש להוסיף כל כלל כהנחה חדשה, בלי סוף. כללי היסק אינם יכולים להיות כולם הנחות.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_196" level="5">
+    <prompt lang="he">הפרדוקס של פיץ' מראה שאם כל אמת ניתנת לידיעה, אז מה נובע?</prompt>
+    <answer correct="false">אף אמת אינה ידועה אי פעם</answer>
+    <answer correct="true">כל אמת ידועה בפועל</answer>
+    <answer correct="false">רק אמיתות של לוגיקה ניתנות לידיעה</answer>
+    <answer correct="false">ידיעה דורשת גוף</answer>
+    <explanation lang="he">קחו את "p נכון אך אינו ידוע": ידיעה שלו הייתה הופכת אותו לשקרי. לכן אם כל אמת ניתנת לידיעה, אין אמת לא ידועה, וזה נראה אבסורדי.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_197" level="5">
+    <prompt lang="he">מי הציע לראשונה את טיעון יום הדין, שמעריך את עתיד האנושות לפי מקומנו בסדר הלידות?</prompt>
+    <answer correct="false">ניק בוסטרום</answer>
+    <answer correct="false">סטיבן הוקינג</answer>
+    <answer correct="false">קרל סייגן</answer>
+    <answer correct="true">ברנדון קרטר</answer>
+    <explanation lang="he">ברנדון קרטר העלה אותו ב-1983 וג'ון לסלי הפיץ אותו: מקום טיפוסי בסדר הלידות רומז שאיננו בתחילת הדרך. הטיעון שנוי במחלוקת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_198" level="5">
+    <prompt lang="he">"איש הביצה" של דייווידסון, עותק מדויק שלו שנוצר מברק, שימש לטעון מה על מחשבה?</prompt>
+    <answer correct="false">לעותקים אין כאב</answer>
+    <answer correct="false">ברק יכול ליצור יצורים חיים מבוץ</answer>
+    <answer correct="true">משמעות תלויה בהיסטוריה הסיבתית</answer>
+    <answer correct="false">בביצות מסתתרות נפשות</answer>
+    <explanation lang="he">איש הביצה מתנהג בדיוק כמו דייווידסון, אבל בלי עבר סיבתי, אמר דייווידסון, מילותיו בהתחלה לא היו אומרות דבר ולא מתייחסות לדבר.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_199" level="5">
+    <prompt lang="he">מבקרי אפקט דנינג–קרוגר טוענים שחלק גדול מהדפוס הקלאסי יכול לנבוע ממה?</prompt>
+    <answer correct="false">משתתפים ששיקרו כדי להיראות חכמים</answer>
+    <answer correct="false">מעט מדי משתתפים בכל ניסוי</answer>
+    <answer correct="false">באגים בתוכנת הסקר</answer>
+    <answer correct="true">תוצרי לוואי סטטיסטיים</answer>
+    <explanation lang="he">רגרסיה לממוצע ונטייה כללית לראות את עצמנו מעל הממוצע יכולות ליצור גרף דומה גם מנתונים אקראיים. גודל האפקט האמיתי שנוי במחלוקת.</explanation>
+  </question>
+  <question id="sci_thought_paradoxes_200" level="5">
+    <prompt lang="he">מהי התשובה הבייסיאנית המקובלת לפרדוקס העורבים?</prompt>
+    <answer correct="false">תפוחים ירוקים מפריכים את הטענה</answer>
+    <answer correct="false">רק עורבים שנצפו יכולים לשמש ראיה</answer>
+    <answer correct="true">תפוח מאשש, אבל רק במידה זעירה</answer>
+    <answer correct="false">הלוגיקה צריכה לפנות מקום לאינטואיציה</answer>
+    <explanation lang="he">דברים שאינם שחורים רבים לאין שיעור מעורבים, ולכן מציאת עוד דבר לא שחור שאינו עורב מעלה את הסבירות של הטענה במידה זניחה.</explanation>
+  </question>
+</question-bank>

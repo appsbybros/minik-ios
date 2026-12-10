@@ -3,9 +3,16 @@ import Metal
 import QuartzCore
 import UIKit
 
-// Port of view/TripleShotGpuWorldView.kt (TripleShotGame 6c38131), statement by statement (spec 06 sections 3.5, 4.1-4.4,
-// 4.11, 8 and 9.3): TripleShotSpriteRegion, TripleShotPreparedTexture, TripleShotGpuWorldView and
+// Port of view/TripleShotGpuWorldView.kt (Android 890dd28; 890dd28: `actorSocket(actor, inFront)` is only where the ball
+// is drawn again, the `blockDecision` of 521cb6c is gone (game/BlockHand decides a 1-on-1 block); 65d8661: the answer
+// letters drawn with game/AnswerLetterLook (drawAnswerLetter: a thin dark
+// outline with a soft shadow, then the white letter); 5964af7: `cameraEye()` and the host's `worldFramed()`; 58296b9: the name labels sit PlayerSize.scaledM(2.65) above
+// the feet; d01feaf: that height follows the character's real height, PlayerSize.characterScale), statement by statement (spec 06 sections 3.5, 4.1-4.4, 4.11, 8 and 9.3): TripleShotSpriteRegion, TripleShotPreparedTexture, TripleShotGpuWorldView and
 // TripleShotWorldHostView. The texture work of `decode` / `prepareActor` lives in TripleShotTextureFactory.swift.
+// Matches Android 69f01a4: bd01803 added the host view's read-only `gameplayScreenBounds()` (TripleShotGameplayBounds
+// of the last framed scene, in px), which the tutorial panel placement reads; a3f8ec2 added the ball sounds of the host
+// view (`ballSound`, `playBallSwish`, `playBallContact`: net, rim, glass and floor through BasketballAudio.contact).
+// Kotlin `protected` members are internal here (the court views in other files call them).
 //
 // GLSurfaceView -> an AView whose layer is a CAMetalLayer (no backing store: SurfaceView sets willNotDraw). Android's
 // GL thread (RENDERMODE_CONTINUOUSLY) becomes an AChoreographer post-traversal handler: it runs on every 60 Hz vsync
@@ -149,6 +156,7 @@ final class TripleShotGpuWorldView: AView, TripleShotWorldSink {
         latest = snapshot; premiumRenderer.submit(scene: snapshot); prepare(scene: snapshot)
     }
     func project(p: CourtPoint) -> (first: Float, second: Float)? { return premiumRenderer.project(point: p) }
+    func cameraEye() -> CourtPoint { return premiumRenderer.cameraEye() }
     func actorSocket(actor: TripleShotWorldActor, inFront: Bool = true) -> CourtPoint { return premiumRenderer.socket(actor: actor, inFront: inFront) }
     func screenGround(x: Float, y: Float) -> CourtPoint? { return premiumRenderer.screenGround(x: x, y: y) }
     func actorBounds(actor: TripleShotWorldActor) -> ARectF? { return premiumRenderer.actorBounds(actor: actor) }
@@ -292,14 +300,20 @@ private final class TripleShotWorldOverlayView: AView {
         host.textPaint.textSize = AResources.density * 9
         for a in scene.actors where !a.label.isEmpty {
             host.textPaint.color = a.labelColor
-            if let p = host.gpuWorld.project(p: CourtPoint(x: a.position.x, y: a.position.y + 2.65, z: a.position.z)) {
+            if let p = host.gpuWorld.project(p: CourtPoint(x: a.position.x, y: a.position.y + PlayerSize.scaledM(authoredM: 2.65, characterScale: PlayerSize.characterScale(characterId: a.state.characterId)), z: a.position.z)) {
                 canvas.drawText(a.label, p.first, p.second, host.textPaint)
             }
         }
         host.textPaint.color = AColor.WHITE
         host.textPaint.textSize = AResources.density * 14
         for marker in scene.markers {
-            if let p = host.gpuWorld.project(p: marker.position) { canvas.drawText(marker.text, p.first, p.second, host.textPaint) }
+            if let p = host.gpuWorld.project(p: marker.position) {
+                if marker.answerLetter {
+                    host.drawAnswerLetter(canvas: canvas, text: marker.text, x: p.first, y: p.second)
+                } else {
+                    canvas.drawText(marker.text, p.first, p.second, host.textPaint)
+                }
+            }
         }
     }
 }
@@ -318,6 +332,29 @@ class TripleShotWorldHostView: AFrameLayout {
     }()
     private let loading = AProgressBar()
     func whenWorldReady(action: @escaping () -> Void) { if gpuWorld.isWorldReady() { post(action) } else { readyCallbacks.append(action) } }
+    /** True once the 3D court has drawn a framed picture (its camera then stands where it will look from). */
+    func worldFramed() -> Bool { return worldFramedForTests || gpuWorld.isWorldReady() }
+    /// iOS parity tests only (never set by the app): a court view that is never attached draws no frame, so its world
+    /// is never framed; the tests of the answer-spot choice (prepareAnswerSpots) set this to run it like a shown court.
+    var worldFramedForTests = false
+    /**
+     * Where the last frame drew the players, the basket, the ball, the guides and the answer spots (plus room for
+     * the ball's arc above the board), in this view's pixels. Null until the world has been framed. Read-only.
+     */
+    func gameplayScreenBounds() -> ARectF? {
+        guard let scene = worldScene else { return nil }
+        if !gpuWorld.isWorldReady() { return nil }
+        let density = resources.displayMetrics.density
+        let world = gpuWorld
+        let box = TripleShotGameplayBounds.of(
+            scene: scene,
+            project: { p in world.project(p: p) },
+            actorBox: { actor in
+                world.actorBounds(actor: actor).map { ScreenBox($0.left, $0.top, $0.right, $0.bottom) }
+            },
+            markerPadPx: 22 * density, ballPadPx: 12 * density)
+        return box.map { ARectF($0.left, $0.top, $0.right, $0.bottom) }
+    }
     fileprivate let textPaint: APaint = {
         let paint = APaint(APaint.ANTI_ALIAS_FLAG)
         paint.color = AColor.WHITE; paint.textAlign = APaint.Align.CENTER; paint.typeface = ATypeface.DEFAULT_BOLD
@@ -325,6 +362,27 @@ class TripleShotWorldHostView: AFrameLayout {
         return paint
     }()
     private let overlay = TripleShotWorldOverlayView()
+    // Answer letters (game/AnswerLetterLook): a thin dark outline with a soft shadow under it, then the white letter.
+    private let letterOutlinePaint: APaint = {
+        let paint = APaint(APaint.ANTI_ALIAS_FLAG)
+        paint.textAlign = APaint.Align.CENTER; paint.typeface = ATypeface.DEFAULT_BOLD
+        paint.style = APaint.Style.STROKE; paint.strokeJoin = APaint.Join.ROUND; paint.color = AnswerLetterLook.OUTLINE_ARGB
+        paint.setShadowLayer(3, 0, 2, AColor.BLACK)
+        return paint
+    }()
+    private let letterFillPaint: APaint = {
+        let paint = APaint(APaint.ANTI_ALIAS_FLAG)
+        paint.textAlign = APaint.Align.CENTER; paint.typeface = ATypeface.DEFAULT_BOLD
+        paint.color = AnswerLetterLook.FILL_ARGB
+        return paint
+    }()
+    fileprivate func drawAnswerLetter(canvas: ACanvas, text: String, x: Float, y: Float) {
+        let density = resources.displayMetrics.density
+        let size = AnswerLetterLook.textSizePx(density: density)
+        letterOutlinePaint.textSize = size; letterOutlinePaint.strokeWidth = AnswerLetterLook.outlineWidthPx(density: density)
+        letterFillPaint.textSize = size
+        canvas.drawText(text, x, y, letterOutlinePaint); canvas.drawText(text, x, y, letterFillPaint)
+    }
 
     override init() {
         super.init()
@@ -357,6 +415,39 @@ class TripleShotWorldHostView: AFrameLayout {
     func present(_ scene: TripleShotWorldSnapshot) { present(scene: scene) }
 
     override func onDetachedFromWindow() { courtAudio?.close(); courtAudio = nil; super.onDetachedFromWindow() }
+    /** A ball sound at the moment it happens (net, rim, glass, floor), [strength01] = how hard. */
+    func ballSound(kind: BasketballAudio.Contact, strength01: Float) {
+        if !isShown { return }
+        if courtAudio == nil { courtAudio = BasketballAudio() }
+        courtAudio?.contact(kind: kind, strength01: strength01)
+    }
+    /** The net of a basket. */
+    func playBallSwish() { ballSound(kind: BasketballAudio.Contact.SWISH, strength01: 1) }
+    /** A rebound physics contact (game/ReboundPhysics) moving into the surface at [speedMps]; light touches are silent. */
+    func playBallContact(surface: ReboundPhysics.Surface, speedMps: Float) {
+        let floor = surface == ReboundPhysics.Surface.FLOOR
+        if speedMps < (floor ? TripleShotWorldHostView.FLOOR_SOUND_MIN_MPS : TripleShotWorldHostView.BASKET_SOUND_MIN_MPS) {
+            return
+        }
+        let kind: BasketballAudio.Contact
+        switch surface {
+        case .RIM: kind = BasketballAudio.Contact.RIM
+        case .FLOOR: kind = BasketballAudio.Contact.FLOOR
+        default: kind = BasketballAudio.Contact.BOARD
+        }
+        ballSound(kind: kind, strength01: speedMps / (floor ? TripleShotWorldHostView.FLOOR_FULL_SOUND_MPS
+                                                            : TripleShotWorldHostView.BASKET_FULL_SOUND_MPS))
+    }
+    /// Kotlin positional call forms `ballSound(kind, strength01)` / `playBallContact(surface, speedMps)`.
+    func ballSound(_ kind: BasketballAudio.Contact, _ strength01: Float) { ballSound(kind: kind, strength01: strength01) }
+    func playBallContact(_ surface: ReboundPhysics.Surface, _ speedMps: Float) {
+        playBallContact(surface: surface, speedMps: speedMps)
+    }
+    // Kotlin `private companion object`.
+    private static let FLOOR_SOUND_MIN_MPS: Float = 0.8
+    private static let BASKET_SOUND_MIN_MPS: Float = 0.6
+    private static let FLOOR_FULL_SOUND_MPS: Float = 8
+    private static let BASKET_FULL_SOUND_MPS: Float = 6
     override func onInterceptTouchEvent(_ ev: AMotionEvent) -> Bool { return true }
     override func dispatchTouchEvent(_ ev: AMotionEvent) -> Bool {
         return !gpuWorld.isWorldReady() ? true : super.dispatchTouchEvent(ev)

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_basics_001" level="1">
+    <prompt lang="en">What is a computer program?</prompt>
+    <answer correct="false">A hardware part that stores all your files</answer>
+    <answer correct="false">A special kind of computer screen</answer>
+    <answer correct="true">A set of instructions a computer runs</answer>
+    <answer correct="false">A list of website addresses</answer>
+    <explanation lang="en">A program is a sequence of instructions, written in a programming language, that the computer carries out.</explanation>
+  </question>
+  <question id="prog_basics_002" level="1">
+    <prompt lang="en">What does a compiler do?</prompt>
+    <answer correct="true">Translates the whole program before it runs</answer>
+    <answer correct="false">Runs the code line by line while reading it</answer>
+    <answer correct="false">Fixes the bugs in the code automatically</answer>
+    <answer correct="false">Uploads the program to the internet</answer>
+    <explanation lang="en">A compiler translates the program ahead of time, usually into machine code or bytecode, and the result runs later.</explanation>
+  </question>
+  <question id="prog_basics_003" level="1">
+    <prompt lang="en">What does an interpreter do?</prompt>
+    <answer correct="true">Reads the source code and runs it directly</answer>
+    <answer correct="false">Creates an executable file to run later</answer>
+    <answer correct="false">Translates code comments into other languages</answer>
+    <answer correct="false">Draws the program's user interface</answer>
+    <explanation lang="en">An interpreter executes the program as it reads it, without first producing a separate executable file.</explanation>
+  </question>
+  <question id="prog_basics_004" level="1">
+    <prompt lang="en">What is a variable?</prompt>
+    <answer correct="false">A function that runs at startup</answer>
+    <answer correct="false">A value that can never change</answer>
+    <answer correct="false">An error that happens while running</answer>
+    <answer correct="true">A named place that holds a value</answer>
+    <explanation lang="en">A variable gives a name to a stored value, so the program can read it and usually change it later.</explanation>
+  </question>
+  <question id="prog_basics_005" level="1">
+    <prompt lang="en">In most languages, what does x == 5 do?</prompt>
+    <answer correct="false">Sets x to 5</answer>
+    <answer correct="false">Adds 5 to x</answer>
+    <answer correct="true">Checks whether x equals 5</answer>
+    <answer correct="false">Creates a new variable x</answer>
+    <explanation lang="en">== compares two values and gives true or false, while a single = assigns a value to a variable.</explanation>
+  </question>
+  <question id="prog_basics_006" level="1">
+    <prompt lang="en">What is a loop used for?</prompt>
+    <answer correct="true">Repeating a block of code</answer>
+    <answer correct="false">Saving text to a file</answer>
+    <answer correct="false">Connecting to a server</answer>
+    <answer correct="false">Giving a new variable its name</answer>
+    <explanation lang="en">A loop runs the same block of code again and again, a set number of times or while a condition holds.</explanation>
+  </question>
+  <question id="prog_basics_007" level="1">
+    <prompt lang="en">What is a function?</prompt>
+    <answer correct="true">A named block of code you can call</answer>
+    <answer correct="false">A file that holds all the program's settings</answer>
+    <answer correct="false">A number with a decimal point</answer>
+    <answer correct="false">A comment written above the code</answer>
+    <explanation lang="en">A function groups code under one name, so it can be called many times, often with different inputs.</explanation>
+  </question>
+  <question id="prog_basics_008" level="1">
+    <prompt lang="en">Which data type holds only true or false?</prompt>
+    <answer correct="false">Integer</answer>
+    <answer correct="false">String</answer>
+    <answer correct="true">Boolean</answer>
+    <answer correct="false">Float</answer>
+    <explanation lang="en">A Boolean has exactly two possible values, true and false, and it is the result of comparisons.</explanation>
+  </question>
+  <question id="prog_basics_009" level="1">
+    <prompt lang="en">What is a bug in software?</prompt>
+    <answer correct="false">A virus that came from the internet</answer>
+    <answer correct="false">A request for a new feature</answer>
+    <answer correct="false">A slow internet connection</answer>
+    <answer correct="true">A mistake that makes software misbehave</answer>
+    <explanation lang="en">A bug is an error in the code or the design that makes the software give wrong results or crash.</explanation>
+  </question>
+  <question id="prog_basics_010" level="1">
+    <prompt lang="en">In most languages, what is the index of an array's first element?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">The array's length</answer>
+    <explanation lang="en">Most languages count array positions from 0, so the first element is at index 0 and the last at length minus 1.</explanation>
+  </question>
+  <question id="prog_basics_011" level="1">
+    <prompt lang="en">How many bits are in a byte?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">16</answer>
+    <answer correct="true">8</answer>
+    <explanation lang="en">A byte is 8 bits, so it can hold 2 to the power of 8, which is 256, different values.</explanation>
+  </question>
+  <question id="prog_basics_012" level="1">
+    <prompt lang="en">How is the number 5 written in binary?</prompt>
+    <answer correct="false">110</answer>
+    <answer correct="true">101</answer>
+    <answer correct="false">111</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="en">Each binary digit is a power of 2. Here there is a 1 in the fours place and a 1 in the ones place: 4 + 1 = 5.</explanation>
+  </question>
+  <question id="prog_basics_013" level="1">
+    <prompt lang="en">What is an algorithm?</prompt>
+    <answer correct="true">A step-by-step method to solve a problem</answer>
+    <answer correct="false">A programming language made for math</answer>
+    <answer correct="false">The main chip inside a computer</answer>
+    <answer correct="false">A special file format for saving programs</answer>
+    <explanation lang="en">An algorithm is a precise sequence of steps that solves a problem; a program is one way to write it down.</explanation>
+  </question>
+  <question id="prog_basics_014" level="1">
+    <prompt lang="en">What is a syntax error?</prompt>
+    <answer correct="true">Code that breaks the language's grammar</answer>
+    <answer correct="false">A program that gives a wrong answer</answer>
+    <answer correct="false">A crash caused by too little memory</answer>
+    <answer correct="false">A slow loop that wastes time</answer>
+    <explanation lang="en">A syntax error, like a missing bracket, breaks the language's rules, so the code cannot even be parsed and run.</explanation>
+  </question>
+  <question id="prog_basics_015" level="1">
+    <prompt lang="en">What is a string in programming?</prompt>
+    <answer correct="true">A sequence of characters, like text</answer>
+    <answer correct="false">A whole number with no fraction</answer>
+    <answer correct="false">A link between two computers</answer>
+    <answer correct="false">A list of true and false values only</answer>
+    <explanation lang="en">A string holds text: a sequence of characters such as letters, digits, spaces and symbols.</explanation>
+  </question>
+  <question id="prog_basics_016" level="1">
+    <prompt lang="en">What happens to a comment in the code when the program runs?</prompt>
+    <answer correct="true">It is ignored</answer>
+    <answer correct="false">It is printed on the screen</answer>
+    <answer correct="false">It runs as a command</answer>
+    <answer correct="false">It causes a warning</answer>
+    <explanation lang="en">Comments are notes for people who read the code; the compiler or interpreter skips them.</explanation>
+  </question>
+  <question id="prog_basics_017" level="1">
+    <prompt lang="en">What does return do inside a function?</prompt>
+    <answer correct="true">Sends a value back and ends the function</answer>
+    <answer correct="false">Starts the whole function again from the top</answer>
+    <answer correct="false">Prints a value on the screen</answer>
+    <answer correct="false">Deletes the function's variables</answer>
+    <explanation lang="en">return ends the function call and hands a value back to the code that called it.</explanation>
+  </question>
+  <question id="prog_basics_018" level="1">
+    <prompt lang="en">What is the value of true AND false?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">AND is true only when both sides are true, so true AND false is false.</explanation>
+  </question>
+  <question id="prog_basics_019" level="1">
+    <prompt lang="en">When is A OR B true?</prompt>
+    <answer correct="true">When at least one of them is true</answer>
+    <answer correct="false">Only when both are true</answer>
+    <answer correct="false">Only when exactly one of them is true</answer>
+    <answer correct="false">Only when both are false</answer>
+    <explanation lang="en">OR is true if A is true, B is true, or both; it is false only when both are false.</explanation>
+  </question>
+  <question id="prog_basics_020" level="1">
+    <prompt lang="en">What is an infinite loop?</prompt>
+    <answer correct="false">A loop that runs exactly once</answer>
+    <answer correct="false">A loop over a very large list</answer>
+    <answer correct="false">A loop inside another loop</answer>
+    <answer correct="true">A loop whose stop condition is never met</answer>
+    <explanation lang="en">If the loop's condition never becomes false, for example because a counter is never updated, the loop runs forever.</explanation>
+  </question>
+  <question id="prog_basics_021" level="1">
+    <prompt lang="en">How many times does print run? for i = 1 to 5: print(i)</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">i takes the values 1, 2, 3, 4 and 5 in turn, so print runs five times.</explanation>
+  </question>
+  <question id="prog_basics_022" level="1">
+    <prompt lang="en">What is x after x = 2 + 3 * 4?</prompt>
+    <answer correct="false">20</answer>
+    <answer correct="true">14</answer>
+    <answer correct="false">24</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="en">Multiplication comes before addition: 3 * 4 = 12, and then 2 + 12 = 14.</explanation>
+  </question>
+  <question id="prog_basics_023" level="1">
+    <prompt lang="en">In most languages, what is x after x = 10 % 3?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">3.33</answer>
+    <explanation lang="en">% gives the remainder of a division: 3 goes into 10 three times with 1 left over.</explanation>
+  </question>
+  <question id="prog_basics_024" level="1">
+    <prompt lang="en">In Git, what is a commit?</prompt>
+    <answer correct="false">A copy of the project kept on a server</answer>
+    <answer correct="true">A saved snapshot of changes with a message</answer>
+    <answer correct="false">A request to merge one branch into another</answer>
+    <answer correct="false">A list of the files Git should ignore</answer>
+    <explanation lang="en">Git is a version control system; each commit records a snapshot of the files, with an author, a message and a unique ID.</explanation>
+  </question>
+  <question id="prog_basics_025" level="1">
+    <prompt lang="en">What does the HTTP status code 404 mean?</prompt>
+    <answer correct="false">The server crashed</answer>
+    <answer correct="false">Access is forbidden</answer>
+    <answer correct="true">The page was not found</answer>
+    <answer correct="false">The request succeeded</answer>
+    <explanation lang="en">404 Not Found means the server is working but has nothing at the requested address.</explanation>
+  </question>
+  <question id="prog_basics_026" level="1">
+    <prompt lang="en">What is JSON?</prompt>
+    <answer correct="false">A programming language for servers</answer>
+    <answer correct="false">A database engine</answer>
+    <answer correct="true">A text format for structured data</answer>
+    <answer correct="false">A kind of image file</answer>
+    <explanation lang="en">JSON writes data as text using objects of key-value pairs and arrays, and almost every language can read it.</explanation>
+  </question>
+  <question id="prog_basics_027" level="1">
+    <prompt lang="en">What is an API?</prompt>
+    <answer correct="false">A kind of fast memory chip</answer>
+    <answer correct="false">A file format for images</answer>
+    <answer correct="false">A specific algorithm used to encrypt data</answer>
+    <answer correct="true">A defined way for programs to talk</answer>
+    <explanation lang="en">An API defines the operations a piece of software offers, how other programs call them and what they get back.</explanation>
+  </question>
+  <question id="prog_basics_028" level="1">
+    <prompt lang="en">What is a database?</prompt>
+    <answer correct="false">A program for editing photos</answer>
+    <answer correct="true">An organized store of data</answer>
+    <answer correct="false">A list of a program's bugs</answer>
+    <answer correct="false">The screen of a server</answer>
+    <explanation lang="en">A database keeps data in an organized way, so programs can save, find, update and delete it efficiently.</explanation>
+  </question>
+  <question id="prog_basics_029" level="1">
+    <prompt lang="en">What does an if statement do?</prompt>
+    <answer correct="false">Repeats code for as long as a condition holds</answer>
+    <answer correct="false">Defines a new function</answer>
+    <answer correct="true">Runs code only when a condition is true</answer>
+    <answer correct="false">Stops the whole program</answer>
+    <explanation lang="en">if checks a condition once; its block runs when the condition is true, and an else block can run otherwise.</explanation>
+  </question>
+  <question id="prog_basics_030" level="1">
+    <prompt lang="en">Which of these values is an integer?</prompt>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">"42"</answer>
+    <answer correct="true">42</answer>
+    <answer correct="false">true</answer>
+    <explanation lang="en">An integer is a whole number. 3.5 has a fraction, "42" in quotes is text, and true is a Boolean.</explanation>
+  </question>
+  <question id="prog_basics_031" level="1">
+    <prompt lang="en">What is debugging?</prompt>
+    <answer correct="false">Writing the user manual</answer>
+    <answer correct="true">Finding and fixing errors in code</answer>
+    <answer correct="false">Deleting old, unused files from the disk</answer>
+    <answer correct="false">Making the program run faster</answer>
+    <explanation lang="en">Debugging means finding the cause of a bug, for example with logs or a debugger, and then correcting it.</explanation>
+  </question>
+  <question id="prog_basics_032" level="1">
+    <prompt lang="en">What is source code?</prompt>
+    <answer correct="false">The binary file the CPU runs</answer>
+    <answer correct="true">The human-readable text of a program</answer>
+    <answer correct="false">The password of the server</answer>
+    <answer correct="false">The serial number of the software</answer>
+    <explanation lang="en">Source code is what programmers write and read; a compiler or interpreter turns it into something the machine runs.</explanation>
+  </question>
+  <question id="prog_basics_033" level="1">
+    <prompt lang="en">In function greet(name), what is name?</prompt>
+    <answer correct="false">The function's return value</answer>
+    <answer correct="false">A global constant</answer>
+    <answer correct="false">The function's file name</answer>
+    <answer correct="true">A parameter that receives a value</answer>
+    <explanation lang="en">A parameter is a variable in the function's definition; it gets the value passed in each call, as in greet("Dana").</explanation>
+  </question>
+  <question id="prog_basics_034" level="1">
+    <prompt lang="en">What do you get by concatenating the strings "ab" and "cd"?</prompt>
+    <answer correct="false">"cdab"</answer>
+    <answer correct="false">"ab cd"</answer>
+    <answer correct="true">"abcd"</answer>
+    <answer correct="false">"acbd"</answer>
+    <explanation lang="en">Concatenation joins strings end to end, in order, without adding anything between them.</explanation>
+  </question>
+  <question id="prog_basics_035" level="1">
+    <prompt lang="en">What is an IDE?</prompt>
+    <answer correct="false">A protocol for sending files over networks</answer>
+    <answer correct="false">A database that stores source code</answer>
+    <answer correct="true">An app to write, run and debug code</answer>
+    <answer correct="false">A special version of an operating system</answer>
+    <explanation lang="en">An integrated development environment combines a code editor with tools such as a build system, a debugger and code hints.</explanation>
+  </question>
+  <question id="prog_basics_036" level="1">
+    <prompt lang="en">A loop runs 3 times, and a loop inside it runs 4 times. How often does the inner body run?</prompt>
+    <answer correct="true">12</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">34</answer>
+    <explanation lang="en">For each of the 3 outer passes the inner loop runs 4 times, so the inner body runs 3 × 4 = 12 times.</explanation>
+  </question>
+  <question id="prog_basics_037" level="1">
+    <prompt lang="en">What is pseudocode?</prompt>
+    <answer correct="false">Code that hides a virus</answer>
+    <answer correct="false">Code that was written by an AI</answer>
+    <answer correct="false">The compiled form of a program</answer>
+    <answer correct="true">Informal, code-like steps for people</answer>
+    <explanation lang="en">Pseudocode sketches an algorithm in a code-like style for people to read; it is not meant to run on a computer.</explanation>
+  </question>
+  <question id="prog_basics_038" level="1">
+    <prompt lang="en">In a web app, what does the front end usually do?</prompt>
+    <answer correct="false">Stores data on the server's disk</answer>
+    <answer correct="false">Backs up the entire database every night</answer>
+    <answer correct="false">Routes packets between networks</answer>
+    <answer correct="true">Shows the interface that users work with</answer>
+    <explanation lang="en">The front end is the part that runs in the browser or app and shows the screens; the back end runs on servers.</explanation>
+  </question>
+  <question id="prog_basics_039" level="1">
+    <prompt lang="en">What is a constant in programming?</prompt>
+    <answer correct="false">A variable that changes every second</answer>
+    <answer correct="false">A function with no parameters</answer>
+    <answer correct="true">A named value that is not reassigned</answer>
+    <answer correct="false">A number that is always zero</answer>
+    <explanation lang="en">A constant gets its value once and keeps it, which makes the intent clear and prevents accidental changes.</explanation>
+  </question>
+  <question id="prog_basics_040" level="1">
+    <prompt lang="en">What does open source mean for software?</prompt>
+    <answer correct="false">It never has any bugs</answer>
+    <answer correct="false">It runs only in a web browser</answer>
+    <answer correct="false">It was written by one person</answer>
+    <answer correct="true">Its source code is public under a license</answer>
+    <explanation lang="en">Open-source code is published under a license that lets anyone read, use, change and share it, on its terms.</explanation>
+  </question>
+  <question id="prog_basics_041" level="2">
+    <prompt lang="en">Which data structure removes the most recently added item first?</prompt>
+    <answer correct="true">Stack</answer>
+    <answer correct="false">Queue</answer>
+    <answer correct="false">Array</answer>
+    <answer correct="false">Hash table</answer>
+    <explanation lang="en">A stack is last in, first out (LIFO): push adds on top and pop removes from the top, like a pile of plates.</explanation>
+  </question>
+  <question id="prog_basics_042" level="2">
+    <prompt lang="en">Which data structure fits print jobs that must run in arrival order?</prompt>
+    <answer correct="false">Stack</answer>
+    <answer correct="false">Binary tree</answer>
+    <answer correct="false">Set</answer>
+    <answer correct="true">Queue</answer>
+    <explanation lang="en">A queue is first in, first out (FIFO): items leave in the same order in which they arrived.</explanation>
+  </question>
+  <question id="prog_basics_043" level="2">
+    <prompt lang="en">What is recursion?</prompt>
+    <answer correct="false">A loop that never ends</answer>
+    <answer correct="true">A function that calls itself</answer>
+    <answer correct="false">Running two functions at once</answer>
+    <answer correct="false">Calling a function from another file</answer>
+    <explanation lang="en">A recursive function solves a problem by calling itself on a smaller version of the same problem.</explanation>
+  </question>
+  <question id="prog_basics_044" level="2">
+    <prompt lang="en">What is the base case of a recursive function?</prompt>
+    <answer correct="false">The first line of the function</answer>
+    <answer correct="false">The call with the largest input</answer>
+    <answer correct="false">The case that calls itself twice</answer>
+    <answer correct="true">The case solved without recursing</answer>
+    <explanation lang="en">The base case returns an answer directly, without another recursive call, so the chain of calls can stop.</explanation>
+  </question>
+  <question id="prog_basics_045" level="2">
+    <prompt lang="en">A recursive function has no base case. What usually happens when it is called?</prompt>
+    <answer correct="false">It returns 0</answer>
+    <answer correct="false">The compiler fixes it</answer>
+    <answer correct="false">It runs once and stops</answer>
+    <answer correct="true">A stack overflow error</answer>
+    <explanation lang="en">Each call adds a frame to the call stack; with no stopping point the stack fills up and the program fails.</explanation>
+  </question>
+  <question id="prog_basics_046" level="2">
+    <prompt lang="en">What must be true of a list before you can use binary search on it?</prompt>
+    <answer correct="false">It has no duplicates</answer>
+    <answer correct="true">It is sorted</answer>
+    <answer correct="false">Its length is even</answer>
+    <answer correct="false">It holds only numbers</answer>
+    <explanation lang="en">Binary search halves the range by comparing with the middle item, which only works when the items are in order.</explanation>
+  </question>
+  <question id="prog_basics_047" level="2">
+    <prompt lang="en">Linear search on n items: how many comparisons are there in the worst case?</prompt>
+    <answer correct="true">n</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">log₂ n</answer>
+    <answer correct="false">n²</answer>
+    <explanation lang="en">Linear search checks the items one by one, so when the target is last or missing it compares all n items.</explanation>
+  </question>
+  <question id="prog_basics_048" level="2">
+    <prompt lang="en">What is the time complexity of reading an array element by its index?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="false">O(log n)</answer>
+    <answer correct="true">O(1)</answer>
+    <answer correct="false">O(n²)</answer>
+    <explanation lang="en">The address of element i is computed directly from the start address and i, so the time does not depend on n.</explanation>
+  </question>
+  <question id="prog_basics_049" level="2">
+    <prompt lang="en">What is the time complexity of one loop that visits each of n items once?</prompt>
+    <answer correct="false">O(1)</answer>
+    <answer correct="true">O(n)</answer>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="false">O(log n)</answer>
+    <explanation lang="en">The work grows in direct proportion to the number of items, which is linear time, O(n).</explanation>
+  </question>
+  <question id="prog_basics_050" level="2">
+    <prompt lang="en">Two nested loops each run n times. What is the time complexity?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="true">O(n²)</answer>
+    <answer correct="false">O(2n)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <explanation lang="en">The inner loop runs n times for each of the n outer passes, which is n × n steps, O(n²).</explanation>
+  </question>
+  <question id="prog_basics_051" level="2">
+    <prompt lang="en">What is a runtime environment?</prompt>
+    <answer correct="true">Software that supports code as it runs</answer>
+    <answer correct="false">The time it takes to compile a program</answer>
+    <answer correct="false">A folder that holds all the source files</answer>
+    <answer correct="false">A test that measures running speed</answer>
+    <explanation lang="en">A runtime provides services while the code runs, such as memory management, standard libraries and system access.</explanation>
+  </question>
+  <question id="prog_basics_052" level="2">
+    <prompt lang="en">What is a hash table especially good at?</prompt>
+    <answer correct="false">Keeping all of its items always sorted</answer>
+    <answer correct="false">Storing numbers only</answer>
+    <answer correct="true">Fast lookup of a value by its key</answer>
+    <answer correct="false">Using less memory than an array</answer>
+    <explanation lang="en">A hash function turns the key into a bucket position, so lookup, insert and delete take O(1) time on average.</explanation>
+  </question>
+  <question id="prog_basics_053" level="2">
+    <prompt lang="en">You add the values 3, 5, 3, 7, 5 to an empty set. How many items does it hold?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="true">3</answer>
+    <explanation lang="en">A set keeps only unique values, so the repeated 3 and 5 are not added again; it holds 3, 5 and 7.</explanation>
+  </question>
+  <question id="prog_basics_054" level="2">
+    <prompt lang="en">What is the hexadecimal number 0xFF in decimal?</prompt>
+    <answer correct="false">15</answer>
+    <answer correct="true">255</answer>
+    <answer correct="false">256</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="en">F is 15, so 0xFF is 15 × 16 + 15 = 255, the largest value one byte can hold.</explanation>
+  </question>
+  <question id="prog_basics_055" level="2">
+    <prompt lang="en">Which HTTP method is normally used to fetch a resource without changing it?</prompt>
+    <answer correct="false">POST</answer>
+    <answer correct="false">DELETE</answer>
+    <answer correct="false">PATCH</answer>
+    <answer correct="true">GET</answer>
+    <explanation lang="en">GET asks the server for a resource and should have no side effects, while POST, PATCH and DELETE change data.</explanation>
+  </question>
+  <question id="prog_basics_056" level="2">
+    <prompt lang="en">Which group of HTTP status codes means the server failed to handle a valid request?</prompt>
+    <answer correct="false">2xx</answer>
+    <answer correct="false">3xx</answer>
+    <answer correct="true">5xx</answer>
+    <answer correct="false">4xx</answer>
+    <explanation lang="en">5xx codes, such as 500 Internal Server Error, report a problem on the server side; 4xx codes point to the request.</explanation>
+  </question>
+  <question id="prog_basics_057" level="2">
+    <prompt lang="en">What does DNS do?</prompt>
+    <answer correct="false">Encrypts all traffic between two websites</answer>
+    <answer correct="false">Stores the files of a website</answer>
+    <answer correct="true">Turns domain names into IP addresses</answer>
+    <answer correct="false">Blocks spam emails</answer>
+    <explanation lang="en">DNS works like a phone book: it looks up a name such as example.com and returns the IP address to connect to.</explanation>
+  </question>
+  <question id="prog_basics_058" level="2">
+    <prompt lang="en">What is a branch in Git?</prompt>
+    <answer correct="true">A separate line of development</answer>
+    <answer correct="false">A backup copy on another disk</answer>
+    <answer correct="false">A deleted commit</answer>
+    <answer correct="false">A list of the project's users</answer>
+    <explanation lang="en">A branch is a movable pointer to commits, so work can go on in parallel and be merged back later.</explanation>
+  </question>
+  <question id="prog_basics_059" level="2">
+    <prompt lang="en">What is the .gitignore file for?</prompt>
+    <answer correct="false">Listing commits to undo</answer>
+    <answer correct="false">Hiding the repository from others</answer>
+    <answer correct="true">Listing files Git should not track</answer>
+    <answer correct="false">Storing the Git password</answer>
+    <explanation lang="en">Patterns in .gitignore, such as build outputs or secret config files, keep untracked files out of commits.</explanation>
+  </question>
+  <question id="prog_basics_060" level="2">
+    <prompt lang="en">When does a merge conflict happen in Git?</prompt>
+    <answer correct="false">When two branches have the same name</answer>
+    <answer correct="false">When the network drops during a push</answer>
+    <answer correct="false">When a commit has no message</answer>
+    <answer correct="true">When both sides changed the same lines</answer>
+    <explanation lang="en">If two branches change the same part of a file in different ways, Git cannot choose, so a person must decide.</explanation>
+  </question>
+  <question id="prog_basics_061" level="2">
+    <prompt lang="en">What is a pull request?</prompt>
+    <answer correct="true">A request to review and merge a branch</answer>
+    <answer correct="false">A command that downloads all branches</answer>
+    <answer correct="false">A bug report sent by a user</answer>
+    <answer correct="false">A request for more server memory</answer>
+    <explanation lang="en">A pull request proposes merging a branch's changes and lets teammates discuss, review and approve them first.</explanation>
+  </question>
+  <question id="prog_basics_062" level="2">
+    <prompt lang="en">What does a unit test check?</prompt>
+    <answer correct="true">One small piece of code on its own</answer>
+    <answer correct="false">The whole app as a user would use it</answer>
+    <answer correct="false">How many users the server can handle</answer>
+    <answer correct="false">How the app looks on many screens</answer>
+    <explanation lang="en">A unit test runs one function or class in isolation with known input and checks the result, so it is fast and focused.</explanation>
+  </question>
+  <question id="prog_basics_063" level="2">
+    <prompt lang="en">What does an integration test check?</prompt>
+    <answer correct="false">That the code follows style rules</answer>
+    <answer correct="true">That several parts work together</answer>
+    <answer correct="false">That one function returns the right value</answer>
+    <answer correct="false">That the code compiles without errors</answer>
+    <explanation lang="en">Integration tests connect real components, such as code and a database, to find problems in how they work together.</explanation>
+  </question>
+  <question id="prog_basics_064" level="2">
+    <prompt lang="en">In test-driven development (TDD), what do you write first?</prompt>
+    <answer correct="false">The whole feature</answer>
+    <answer correct="true">A failing test</answer>
+    <answer correct="false">The user manual</answer>
+    <answer correct="false">The database schema</answer>
+    <explanation lang="en">TDD repeats a short cycle: write a failing test, write just enough code to pass it, then refactor.</explanation>
+  </question>
+  <question id="prog_basics_065" level="2">
+    <prompt lang="en">What is the relationship between a class and an object?</prompt>
+    <answer correct="false">They are two names for the same thing</answer>
+    <answer correct="false">A class is an instance of an object</answer>
+    <answer correct="false">An object can hold only methods</answer>
+    <answer correct="true">An object is an instance of a class</answer>
+    <explanation lang="en">A class is a blueprint that defines data and methods; each object made from it is an instance with its own data.</explanation>
+  </question>
+  <question id="prog_basics_066" level="2">
+    <prompt lang="en">What is encapsulation in object-oriented programming?</prompt>
+    <answer correct="false">Copying one class into another</answer>
+    <answer correct="false">Running several methods in parallel</answer>
+    <answer correct="false">Saving objects to a file on disk</answer>
+    <answer correct="true">Hiding an object's data behind methods</answer>
+    <explanation lang="en">Encapsulation keeps internal state private and exposes a small public interface, so the inside can change safely.</explanation>
+  </question>
+  <question id="prog_basics_067" level="2">
+    <prompt lang="en">In OOP, what does inheritance let a class do?</prompt>
+    <answer correct="false">Run faster than its parent class</answer>
+    <answer correct="false">Hide all of its methods from everyone</answer>
+    <answer correct="true">Reuse the members of a parent class</answer>
+    <answer correct="false">Exist without any objects</answer>
+    <explanation lang="en">A subclass inherits what its parent class defines, and it can add to it or override parts of it.</explanation>
+  </question>
+  <question id="prog_basics_068" level="2">
+    <prompt lang="en">What is typical of a relational (SQL) database?</prompt>
+    <answer correct="false">It stores only images and videos</answer>
+    <answer correct="true">Tables with rows, columns and relations</answer>
+    <answer correct="false">It has no query language at all</answer>
+    <answer correct="false">Its data lives only in memory</answer>
+    <explanation lang="en">Relational databases keep data in tables with a defined schema, linked by keys and queried with SQL.</explanation>
+  </question>
+  <question id="prog_basics_069" level="2">
+    <prompt lang="en">What does adding an index to a database column mainly do?</prompt>
+    <answer correct="false">Encrypts the column</answer>
+    <answer correct="true">Speeds up searches on that column</answer>
+    <answer correct="false">Deletes duplicate rows</answer>
+    <answer correct="false">Makes inserting new rows much faster</answer>
+    <explanation lang="en">An index is an extra sorted structure that finds rows fast, at the cost of more storage and slower writes.</explanation>
+  </question>
+  <question id="prog_basics_070" level="2">
+    <prompt lang="en">With 64-bit floating-point numbers, what does print(0.1 + 0.2 == 0.3) show?</prompt>
+    <answer correct="true">false</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">0.3</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">0.1 and 0.2 have no exact binary form, so their sum is 0.30000000000000004, not exactly 0.3.</explanation>
+  </question>
+  <question id="prog_basics_071" level="2">
+    <prompt lang="en">What is the main purpose of a code review?</prompt>
+    <answer correct="false">To measure how fast the team types</answer>
+    <answer correct="false">To replace all automated tests in the project</answer>
+    <answer correct="true">To have others check changes before merge</answer>
+    <answer correct="false">To compile the code on another machine</answer>
+    <explanation lang="en">Reviewers read a change to catch bugs, unclear code and design problems early, and to share knowledge in the team.</explanation>
+  </question>
+  <question id="prog_basics_072" level="2">
+    <prompt lang="en">Which variable name is clearest for a timeout measured in seconds?</prompt>
+    <answer correct="false">t</answer>
+    <answer correct="false">x2</answer>
+    <answer correct="true">timeoutSeconds</answer>
+    <answer correct="false">data</answer>
+    <explanation lang="en">A good name says what the value is and its unit, so readers need no comments or guesses.</explanation>
+  </question>
+  <question id="prog_basics_073" level="2">
+    <prompt lang="en">In Scrum, what is a sprint?</prompt>
+    <answer correct="false">A meeting to fix urgent bugs</answer>
+    <answer correct="false">The last week before a release</answer>
+    <answer correct="true">A fixed time box for delivering work</answer>
+    <answer correct="false">A race to write the most code</answer>
+    <explanation lang="en">A sprint is a fixed period, at most one month and often two weeks, in which the team builds a usable increment.</explanation>
+  </question>
+  <question id="prog_basics_074" level="2">
+    <prompt lang="en">What is continuous integration (CI)?</prompt>
+    <answer correct="true">Frequent merges, each built and tested</answer>
+    <answer correct="false">Writing code without any breaks</answer>
+    <answer correct="false">Running the app on one server forever</answer>
+    <answer correct="false">Connecting the app to many social networks</answer>
+    <explanation lang="en">With CI, every change pushed to the shared repository is built and tested automatically, so problems show up early.</explanation>
+  </question>
+  <question id="prog_basics_075" level="2">
+    <prompt lang="en">What is the key difference between hashing and encryption?</prompt>
+    <answer correct="false">Hashing always needs a secret key</answer>
+    <answer correct="false">Encryption can never be undone</answer>
+    <answer correct="false">There is no difference at all</answer>
+    <answer correct="true">Hashing is one-way; encryption is not</answer>
+    <explanation lang="en">A hash cannot be turned back into its input, while encrypted data can be decrypted with the right key.</explanation>
+  </question>
+  <question id="prog_basics_076" level="2">
+    <prompt lang="en">What is the worst-case time complexity of bubble sort?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="true">O(n²)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <answer correct="false">O(log n)</answer>
+    <explanation lang="en">Bubble sort compares neighbors in repeated passes; in the worst case that is about n²/2 comparisons.</explanation>
+  </question>
+  <question id="prog_basics_077" level="2">
+    <prompt lang="en">What is the time complexity of binary search on a sorted array?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="false">O(1)</answer>
+    <answer correct="true">O(log n)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <explanation lang="en">Each comparison halves the remaining range, so about log₂ n steps are enough.</explanation>
+  </question>
+  <question id="prog_basics_078" level="2">
+    <prompt lang="en">In a tree data structure, what is a leaf?</prompt>
+    <answer correct="false">The top node of the tree</answer>
+    <answer correct="false">A node with exactly two children</answer>
+    <answer correct="false">The link between two nodes</answer>
+    <answer correct="true">A node with no children</answer>
+    <explanation lang="en">Leaves sit at the ends of the branches; the single node at the top of the tree is called the root.</explanation>
+  </question>
+  <question id="prog_basics_079" level="2">
+    <prompt lang="en">In a singly linked list, what does each node hold?</prompt>
+    <answer correct="true">A value and a link to the next node</answer>
+    <answer correct="false">A value and the index number of the node</answer>
+    <answer correct="false">Only a value</answer>
+    <answer correct="false">Links to all the other nodes</answer>
+    <explanation lang="en">Nodes can be anywhere in memory; each one stores its data and a pointer to the node after it.</explanation>
+  </question>
+  <question id="prog_basics_080" level="2">
+    <prompt lang="en">What is a try/catch block used for?</prompt>
+    <answer correct="false">Repeating a block of code until it succeeds</answer>
+    <answer correct="false">Testing code before it is released</answer>
+    <answer correct="false">Making the code run faster</answer>
+    <answer correct="true">Handling errors raised while code runs</answer>
+    <explanation lang="en">Code that might fail goes in try; if it throws an exception, control jumps to catch, where the error is handled.</explanation>
+  </question>
+  <question id="prog_basics_081" level="3">
+    <prompt lang="en">What is the worst-case time complexity of merge sort?</prompt>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="true">O(n log n)</answer>
+    <answer correct="false">O(n)</answer>
+    <answer correct="false">O(log n)</answer>
+    <explanation lang="en">Merge sort halves the list about log n times and merges each level in O(n), whatever the input.</explanation>
+  </question>
+  <question id="prog_basics_082" level="3">
+    <prompt lang="en">What does it mean that a sorting algorithm is stable?</prompt>
+    <answer correct="false">It never crashes on large inputs</answer>
+    <answer correct="true">Equal items keep their original order</answer>
+    <answer correct="false">It always runs in O(n log n) time</answer>
+    <answer correct="false">It sorts in place without extra memory</answer>
+    <explanation lang="en">Stability matters when sorting by one field and then another: rows with equal keys stay in their earlier order.</explanation>
+  </question>
+  <question id="prog_basics_083" level="3">
+    <prompt lang="en">Which of these sorting algorithms is stable in its standard form?</prompt>
+    <answer correct="false">Quicksort</answer>
+    <answer correct="false">Heap sort</answer>
+    <answer correct="false">Selection sort</answer>
+    <answer correct="true">Merge sort</answer>
+    <explanation lang="en">Merge sort takes from the left half first when items are equal, so they stay in order; the others may swap them.</explanation>
+  </question>
+  <question id="prog_basics_084" level="3">
+    <prompt lang="en">What is insertion sort's time complexity on a list that is already sorted?</prompt>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="false">O(log n)</answer>
+    <answer correct="true">O(n)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <explanation lang="en">Each new item is compared once with the item before it and stays in place, so the pass is linear.</explanation>
+  </question>
+  <question id="prog_basics_085" level="3">
+    <prompt lang="en">What is the worst-case time complexity of quicksort?</prompt>
+    <answer correct="false">O(n log n)</answer>
+    <answer correct="false">O(n)</answer>
+    <answer correct="true">O(n²)</answer>
+    <answer correct="false">O(log n)</answer>
+    <explanation lang="en">If the pivot is always the smallest or largest item, each split removes only one item, giving about n²/2 steps.</explanation>
+  </question>
+  <question id="prog_basics_086" level="3">
+    <prompt lang="en">Which data structure does breadth-first search (BFS) use for the nodes waiting to be visited?</prompt>
+    <answer correct="false">A stack</answer>
+    <answer correct="false">A heap</answer>
+    <answer correct="true">A queue</answer>
+    <answer correct="false">A hash set only</answer>
+    <explanation lang="en">BFS takes nodes from a FIFO queue, so it finishes each distance level before it moves one step farther.</explanation>
+  </question>
+  <question id="prog_basics_087" level="3">
+    <prompt lang="en">Depth-first search (DFS) is usually implemented with what?</prompt>
+    <answer correct="false">A queue</answer>
+    <answer correct="true">A stack or recursion</answer>
+    <answer correct="false">A sorted array</answer>
+    <answer correct="false">A priority queue</answer>
+    <explanation lang="en">DFS goes as deep as it can before backtracking, which a LIFO stack, or the call stack in recursion, gives.</explanation>
+  </question>
+  <question id="prog_basics_088" level="3">
+    <prompt lang="en">Which algorithm finds the path with the fewest edges in an unweighted graph?</prompt>
+    <answer correct="false">DFS</answer>
+    <answer correct="false">Binary search</answer>
+    <answer correct="false">Merge sort</answer>
+    <answer correct="true">BFS</answer>
+    <explanation lang="en">BFS reaches nodes in order of distance, so the first time it reaches the target it has used the fewest edges.</explanation>
+  </question>
+  <question id="prog_basics_089" level="3">
+    <prompt lang="en">How much memory does an adjacency matrix use for a graph with V vertices?</prompt>
+    <answer correct="false">O(V)</answer>
+    <answer correct="false">O(E)</answer>
+    <answer correct="false">O(V + E)</answer>
+    <answer correct="true">O(V²)</answer>
+    <explanation lang="en">The matrix has a cell for every pair of vertices, V × V, while an adjacency list needs only O(V + E).</explanation>
+  </question>
+  <question id="prog_basics_090" level="3">
+    <prompt lang="en">What is a collision in a hash table?</prompt>
+    <answer correct="false">Two threads write to the same key at once</answer>
+    <answer correct="false">The table runs out of memory</answer>
+    <answer correct="true">Two keys map to the same bucket</answer>
+    <answer correct="false">A key is deleted twice</answer>
+    <explanation lang="en">Collisions are normal; tables handle them, for example with a list per bucket or by probing for another free slot.</explanation>
+  </question>
+  <question id="prog_basics_091" level="3">
+    <prompt lang="en">In a binary search tree, what is true of the keys in a node's left subtree?</prompt>
+    <answer correct="false">All are larger than the node's key</answer>
+    <answer correct="true">All are smaller than the node's key</answer>
+    <answer correct="false">All are equal to the node's key</answer>
+    <answer correct="false">They are kept in random order</answer>
+    <explanation lang="en">For every node, the keys in its left subtree are smaller and the keys in its right subtree are larger.</explanation>
+  </question>
+  <question id="prog_basics_092" level="3">
+    <prompt lang="en">In what order does an in-order traversal visit the keys of a binary search tree?</prompt>
+    <answer correct="false">In random order</answer>
+    <answer correct="true">In sorted ascending order</answer>
+    <answer correct="false">Level by level from the root</answer>
+    <answer correct="false">In sorted descending order</answer>
+    <explanation lang="en">In-order visits the left subtree, the node, then the right subtree, which in a BST gives keys from smallest to largest.</explanation>
+  </question>
+  <question id="prog_basics_093" level="3">
+    <prompt lang="en">What is always at the root of a min-heap?</prompt>
+    <answer correct="true">The smallest element</answer>
+    <answer correct="false">The largest element</answer>
+    <answer correct="false">The newest element</answer>
+    <answer correct="false">The median element</answer>
+    <explanation lang="en">Every parent is smaller than or equal to its children, so the minimum sits at the top and can be read in O(1).</explanation>
+  </question>
+  <question id="prog_basics_094" level="3">
+    <prompt lang="en">Which structure is the usual choice for implementing a priority queue?</prompt>
+    <answer correct="false">A sorted linked list</answer>
+    <answer correct="false">A stack</answer>
+    <answer correct="false">A hash table</answer>
+    <answer correct="true">A binary heap</answer>
+    <explanation lang="en">A binary heap gives O(log n) insert and remove-top, and O(1) access to the highest-priority item.</explanation>
+  </question>
+  <question id="prog_basics_095" level="3">
+    <prompt lang="en">What can a deque (double-ended queue) do that a plain queue cannot?</prompt>
+    <answer correct="false">Sort its items automatically on insert</answer>
+    <answer correct="false">Look up items by key</answer>
+    <answer correct="true">Add and remove items at both ends</answer>
+    <answer correct="false">Store items of different types</answer>
+    <explanation lang="en">A deque supports push and pop at both the front and the back, so it can work as a stack and as a queue.</explanation>
+  </question>
+  <question id="prog_basics_096" level="3">
+    <prompt lang="en">Why is inserting at the front cheaper in a linked list than in an array?</prompt>
+    <answer correct="true">An array must shift every element</answer>
+    <answer correct="false">Linked lists use less memory</answer>
+    <answer correct="false">An array can never grow at all</answer>
+    <answer correct="false">Linked lists are always sorted</answer>
+    <explanation lang="en">A list just links a new head node in O(1), while an array moves all n elements one place to make room.</explanation>
+  </question>
+  <question id="prog_basics_097" level="3">
+    <prompt lang="en">What is the time complexity of reaching the k-th element of a linked list?</prompt>
+    <answer correct="false">O(1)</answer>
+    <answer correct="false">O(log k)</answer>
+    <answer correct="false">O(k²)</answer>
+    <answer correct="true">O(k)</answer>
+    <explanation lang="en">There are no indexes to jump to, so you must follow k links from the head, one at a time.</explanation>
+  </question>
+  <question id="prog_basics_098" level="3">
+    <prompt lang="en">In 8-bit two's complement, how is -1 written?</prompt>
+    <answer correct="true">11111111</answer>
+    <answer correct="false">10000001</answer>
+    <answer correct="false">00000001</answer>
+    <answer correct="false">10000000</answer>
+    <explanation lang="en">Flip the bits of 00000001 to get 11111110, then add 1 to get 11111111. The pattern 10000000 is -128.</explanation>
+  </question>
+  <question id="prog_basics_099" level="3">
+    <prompt lang="en">What is 5 XOR 3?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">7</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">In binary this is 101 XOR 011; a result bit is 1 only where the numbers differ, giving 110, which is 6.</explanation>
+  </question>
+  <question id="prog_basics_100" level="3">
+    <prompt lang="en">What is x after x = 3 &lt;&lt; 2 (a left shift by 2 bits)?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="true">12</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">32</answer>
+    <explanation lang="en">Shifting left by k bits multiplies by 2 to the k: 11 becomes 1100, which is 3 × 4 = 12.</explanation>
+  </question>
+  <question id="prog_basics_101" level="3">
+    <prompt lang="en">What is polymorphism in OOP?</prompt>
+    <answer correct="false">A class that has several constructors</answer>
+    <answer correct="false">Copying an object with all of its fields</answer>
+    <answer correct="false">Changing a variable's type while it runs</answer>
+    <answer correct="true">Same call, behavior set by the object's type</answer>
+    <explanation lang="en">With polymorphism, shape.area() runs the circle or the square version, depending on the actual object.</explanation>
+  </question>
+  <question id="prog_basics_102" level="3">
+    <prompt lang="en">What does abstraction mean in software design?</prompt>
+    <answer correct="true">Showing what something does, hiding how</answer>
+    <answer correct="false">Writing all code without any data types</answer>
+    <answer correct="false">Removing every unused path from the code</answer>
+    <answer correct="false">Making all fields of a class public</answer>
+    <explanation lang="en">An abstraction exposes the essential operations, such as save(), and hides the details of how they work inside.</explanation>
+  </question>
+  <question id="prog_basics_103" level="3">
+    <prompt lang="en">In OOP, what is an interface?</prompt>
+    <answer correct="false">The graphical screen that users click on</answer>
+    <answer correct="true">A contract of methods a class must provide</answer>
+    <answer correct="false">A class that cannot have any methods at all</answer>
+    <answer correct="false">A connection to the database</answer>
+    <explanation lang="en">An interface lists method signatures; every class that implements it promises to provide them, so callers can rely on them.</explanation>
+  </question>
+  <question id="prog_basics_104" level="3">
+    <prompt lang="en">What does the Singleton design pattern guarantee?</prompt>
+    <answer correct="false">A class can have only one method</answer>
+    <answer correct="false">Each object lives on its own thread</answer>
+    <answer correct="true">A class has just one instance</answer>
+    <answer correct="false">Objects are always copied, never shared</answer>
+    <explanation lang="en">A singleton keeps one shared instance and a global way to reach it; overusing it makes code harder to test.</explanation>
+  </question>
+  <question id="prog_basics_105" level="3">
+    <prompt lang="en">What does the Factory design pattern do?</prompt>
+    <answer correct="false">Makes object creation faster by caching</answer>
+    <answer correct="true">Hides which concrete class gets created</answer>
+    <answer correct="false">Removes objects that are no longer used</answer>
+    <answer correct="false">Copies an existing object field by field</answer>
+    <explanation lang="en">A factory method or class decides which concrete type to build, so callers depend only on an interface.</explanation>
+  </question>
+  <question id="prog_basics_106" level="3">
+    <prompt lang="en">What does the Observer design pattern provide?</prompt>
+    <answer correct="false">One object that controls all the others</answer>
+    <answer correct="false">A full copy of each object for every thread</answer>
+    <answer correct="false">A log of every method call</answer>
+    <answer correct="true">Notifying subscribers when state changes</answer>
+    <explanation lang="en">Observers register with a subject, which calls them back on each change; UI event listeners work this way.</explanation>
+  </question>
+  <question id="prog_basics_107" level="3">
+    <prompt lang="en">What makes a function pure?</prompt>
+    <answer correct="true">Same output for same input, no side effects</answer>
+    <answer correct="false">It has no parameters and no return value</answer>
+    <answer correct="false">It is short enough to fit on a single line</answer>
+    <answer correct="false">It runs faster than any other function</answer>
+    <explanation lang="en">A pure function depends only on its arguments and changes nothing outside, so it is easy to test and to cache.</explanation>
+  </question>
+  <question id="prog_basics_108" level="3">
+    <prompt lang="en">What is a higher-order function?</prompt>
+    <answer correct="true">One that takes or returns a function</answer>
+    <answer correct="false">One that runs at a higher priority</answer>
+    <answer correct="false">One that is defined at the top of a file</answer>
+    <answer correct="false">One that calls itself many times</answer>
+    <explanation lang="en">map and filter are higher-order functions: they take another function and apply it to every item.</explanation>
+  </question>
+  <question id="prog_basics_109" level="3">
+    <prompt lang="en">Where are a function's local variables usually stored?</prompt>
+    <answer correct="false">On the heap, freed by the garbage collector</answer>
+    <answer correct="false">In the CPU cache only</answer>
+    <answer correct="true">In a frame on the call stack</answer>
+    <answer correct="false">On the disk, in a swap file</answer>
+    <explanation lang="en">Each call pushes a frame with its locals, which is freed on return; objects that must outlive the call go on the heap.</explanation>
+  </question>
+  <question id="prog_basics_110" level="3">
+    <prompt lang="en">What does a garbage collector do?</prompt>
+    <answer correct="false">Deletes temporary files from the disk</answer>
+    <answer correct="false">Removes unused variables from source code</answer>
+    <answer correct="false">Compresses memory to save power</answer>
+    <answer correct="true">Frees objects the program can no longer reach</answer>
+    <explanation lang="en">The GC finds objects that no chain of references from the program can reach and reclaims their memory automatically.</explanation>
+  </question>
+  <question id="prog_basics_111" level="3">
+    <prompt lang="en">What is a key difference between threads and processes?</prompt>
+    <answer correct="false">Processes can never run at once</answer>
+    <answer correct="true">Threads of a process share its memory</answer>
+    <answer correct="false">Threads always run on other machines</answer>
+    <answer correct="false">A process can have only one thread</answer>
+    <explanation lang="en">Threads in one process share its address space, so they communicate cheaply but need care; processes are isolated.</explanation>
+  </question>
+  <question id="prog_basics_112" level="3">
+    <prompt lang="en">Two threads run count = count + 1 at the same time, with no lock. What can happen?</prompt>
+    <answer correct="false">The program will not compile</answer>
+    <answer correct="false">count always grows by exactly 2</answer>
+    <answer correct="false">count resets to 0</answer>
+    <answer correct="true">One update can be lost</answer>
+    <explanation lang="en">Both threads may read the same old value and write back old + 1, so one increment is lost: a race condition.</explanation>
+  </question>
+  <question id="prog_basics_113" level="3">
+    <prompt lang="en">What does a mutex (lock) do?</prompt>
+    <answer correct="false">Speeds a thread up with more CPU time</answer>
+    <answer correct="false">Copies the shared data for each thread</answer>
+    <answer correct="true">Lets one thread at a time into a section</answer>
+    <answer correct="false">Stops all other threads permanently</answer>
+    <explanation lang="en">A thread locks the mutex before the critical section and unlocks it after, so the guarded code never runs twice at once.</explanation>
+  </question>
+  <question id="prog_basics_114" level="3">
+    <prompt lang="en">In a REST API, what is usually identified by a URL such as /users/42?</prompt>
+    <answer correct="false">A database server</answer>
+    <answer correct="false">A function in the code</answer>
+    <answer correct="true">A resource</answer>
+    <answer correct="false">A user's session</answer>
+    <explanation lang="en">REST models data as resources at URLs and acts on them with HTTP methods such as GET, PUT and DELETE.</explanation>
+  </question>
+  <question id="prog_basics_115" level="3">
+    <prompt lang="en">What does TCP guarantee that UDP does not?</prompt>
+    <answer correct="false">Lower latency for every packet</answer>
+    <answer correct="true">Reliable, in-order delivery</answer>
+    <answer correct="false">Encryption of all the data</answer>
+    <answer correct="false">Sending to many receivers at once</answer>
+    <explanation lang="en">TCP resends lost packets and puts data back in order; UDP just sends datagrams, which is faster but may lose some.</explanation>
+  </question>
+  <question id="prog_basics_116" level="3">
+    <prompt lang="en">What is the standard defense against SQL injection?</prompt>
+    <answer correct="true">Parameterized queries</answer>
+    <answer correct="false">Longer table names</answer>
+    <answer correct="false">Hiding the database port</answer>
+    <answer correct="false">Encrypting the whole disk</answer>
+    <explanation lang="en">Placeholders send user input as data, never as SQL code, so input like ' OR 1=1 -- cannot change the query.</explanation>
+  </question>
+  <question id="prog_basics_117" level="3">
+    <prompt lang="en">Why add a random salt to each password before hashing it?</prompt>
+    <answer correct="false">To make the hash shorter</answer>
+    <answer correct="false">So the server can decrypt the password later</answer>
+    <answer correct="false">To make the hash faster to compute</answer>
+    <answer correct="true">So equal passwords get different hashes</answer>
+    <explanation lang="en">A unique salt per user gives equal passwords different hashes and makes precomputed rainbow tables useless.</explanation>
+  </question>
+  <question id="prog_basics_118" level="3">
+    <prompt lang="en">In a unit test, why replace a real payment service with a mock?</prompt>
+    <answer correct="false">To make the production code run much faster</answer>
+    <answer correct="false">To test the real network link end to end</answer>
+    <answer correct="true">To isolate the code and control its replies</answer>
+    <answer correct="false">To avoid writing assertions</answer>
+    <explanation lang="en">A mock stands in for a dependency, returns planned answers and can record calls, so the test is fast and repeatable.</explanation>
+  </question>
+  <question id="prog_basics_119" level="3">
+    <prompt lang="en">What is memoization?</prompt>
+    <answer correct="false">Writing comments to help remember the code</answer>
+    <answer correct="false">Saving variables to disk on exit</answer>
+    <answer correct="true">Caching a function's results by input</answer>
+    <answer correct="false">Storing passwords in memory</answer>
+    <explanation lang="en">A memoized function stores the result for each input it has seen and returns it at once when called again.</explanation>
+  </question>
+  <question id="prog_basics_120" level="3">
+    <prompt lang="en">f(n) = 0 if n == 0, else n + f(n - 1). What is f(4)?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">24</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">Each call adds n and recurses until the base case returns 0, so f(4) = 4 + 3 + 2 + 1 + 0 = 10.</explanation>
+  </question>
+  <question id="prog_basics_121" level="4">
+    <prompt lang="en">What is the difference between HTTP 401 and 403?</prompt>
+    <answer correct="false">401 means the server is down for repairs</answer>
+    <answer correct="false">403 means the page has moved</answer>
+    <answer correct="false">They mean exactly the same thing</answer>
+    <answer correct="true">401: not logged in; 403: no permission</answer>
+    <explanation lang="en">401 Unauthorized asks for valid credentials; 403 Forbidden means the server knows who you are but refuses access.</explanation>
+  </question>
+  <question id="prog_basics_122" level="4">
+    <prompt lang="en">In database transactions, what does atomicity (the A in ACID) mean?</prompt>
+    <answer correct="false">Each row is stored in a separate file</answer>
+    <answer correct="true">All steps take effect, or none of them do</answer>
+    <answer correct="false">Many users can read at the same time</answer>
+    <answer correct="false">Data is kept in memory for speed</answer>
+    <explanation lang="en">If any step of a transfer fails, the whole transaction rolls back, so money never leaves one account without reaching the other.</explanation>
+  </question>
+  <question id="prog_basics_123" level="4">
+    <prompt lang="en">How does git rebase differ from git merge?</prompt>
+    <answer correct="false">Rebase deletes the other branch</answer>
+    <answer correct="false">Merge rewrites old commits</answer>
+    <answer correct="false">Rebase works only on remote branches</answer>
+    <answer correct="true">Rebase replays commits for a linear history</answer>
+    <explanation lang="en">Rebase re-creates your commits on top of another branch for a straight history; merge keeps both lines and joins them.</explanation>
+  </question>
+  <question id="prog_basics_124" level="4">
+    <prompt lang="en">What is the time complexity of: i = 1; while i &lt; n: i = i * 2</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <answer correct="true">O(log n)</answer>
+    <answer correct="false">O(√n)</answer>
+    <explanation lang="en">i doubles on each pass, so it reaches n after about log₂ n passes.</explanation>
+  </question>
+  <question id="prog_basics_125" level="4">
+    <prompt lang="en">Coins are 1, 3 and 4. Greedy change for 6 always takes the largest coin. How many coins does it use?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="en">Greedy takes 4, then 1 and 1, which is 3 coins, while 3 + 3 needs only 2: greedy is not always optimal.</explanation>
+  </question>
+  <question id="prog_basics_126" level="4">
+    <prompt lang="en">When can Dijkstra's algorithm give wrong shortest paths?</prompt>
+    <answer correct="false">When the graph has cycles</answer>
+    <answer correct="true">When some edges have negative weights</answer>
+    <answer correct="false">When the graph is undirected</answer>
+    <answer correct="false">When all edge weights are equal</answer>
+    <explanation lang="en">Dijkstra finalizes the closest unsettled node, assuming no later path can be cheaper; a negative edge breaks that.</explanation>
+  </question>
+  <question id="prog_basics_127" level="4">
+    <prompt lang="en">What does "composition over inheritance" recommend?</prompt>
+    <answer correct="false">Never using interfaces in a design</answer>
+    <answer correct="false">Putting all code in one large class</answer>
+    <answer correct="true">Building objects from parts they hold</answer>
+    <answer correct="false">Inheriting from many classes</answer>
+    <explanation lang="en">Holding other objects (a car has an engine) is often more flexible than deep subclass trees that tie classes together.</explanation>
+  </question>
+  <question id="prog_basics_128" level="4">
+    <prompt lang="en">What is dependency injection?</prompt>
+    <answer correct="true">Giving a class its dependencies from outside</answer>
+    <answer correct="false">Injecting code into a running process</answer>
+    <answer correct="false">Adding packages to the project automatically</answer>
+    <answer correct="false">Letting a class create all it needs itself</answer>
+    <explanation lang="en">Instead of calling new Database() inside, the class receives one from outside, so tests can pass in a fake.</explanation>
+  </question>
+  <question id="prog_basics_129" level="4">
+    <prompt lang="en">Which design pattern lets you swap one algorithm for another behind a common interface?</prompt>
+    <answer correct="false">Singleton</answer>
+    <answer correct="false">Observer</answer>
+    <answer correct="false">Adapter</answer>
+    <answer correct="true">Strategy</answer>
+    <explanation lang="en">With Strategy, a sorting or payment method is chosen at runtime from interchangeable classes with the same interface.</explanation>
+  </question>
+  <question id="prog_basics_130" level="4">
+    <prompt lang="en">A library expects a Logger interface, but your class has a different API. Which pattern fits?</prompt>
+    <answer correct="false">Singleton</answer>
+    <answer correct="false">Factory</answer>
+    <answer correct="true">Adapter</answer>
+    <answer correct="false">Observer</answer>
+    <explanation lang="en">An adapter wraps the existing class and translates the calls into the interface the client expects.</explanation>
+  </question>
+  <question id="prog_basics_131" level="4">
+    <prompt lang="en">What does the Decorator design pattern do?</prompt>
+    <answer correct="true">Wraps an object to add behavior to it</answer>
+    <answer correct="false">Styles the user interface with themes</answer>
+    <answer correct="false">Converts one interface into another</answer>
+    <answer correct="false">Ensures a class has one instance</answer>
+    <explanation lang="en">A decorator has the same interface as the object it wraps and adds work, such as logging, before or after each call.</explanation>
+  </question>
+  <question id="prog_basics_132" level="4">
+    <prompt lang="en">How can a program with a garbage collector still leak memory?</prompt>
+    <answer correct="false">The collector frees objects too early</answer>
+    <answer correct="true">References to unneeded objects are kept</answer>
+    <answer correct="false">It has too many local variables</answer>
+    <answer correct="false">Its strings are stored in Unicode</answer>
+    <explanation lang="en">The GC frees only unreachable objects; a cache that keeps growing or listeners never removed keep old objects alive.</explanation>
+  </question>
+  <question id="prog_basics_133" level="4">
+    <prompt lang="en">Which HTTP method is not idempotent by definition?</prompt>
+    <answer correct="true">POST</answer>
+    <answer correct="false">PUT</answer>
+    <answer correct="false">DELETE</answer>
+    <answer correct="false">GET</answer>
+    <explanation lang="en">Repeating the same PUT, DELETE or GET leaves the same state, but sending a POST twice can create two records.</explanation>
+  </question>
+  <question id="prog_basics_134" level="4">
+    <prompt lang="en">What is cross-site scripting (XSS)?</prompt>
+    <answer correct="false">Sharing login cookies between two websites</answer>
+    <answer correct="false">Loading many scripts from a CDN on each page</answer>
+    <answer correct="false">Running two separate scripts on a single page</answer>
+    <answer correct="true">Injected script running in victims' browsers</answer>
+    <explanation lang="en">If a site shows user input without escaping it, an attacker's script runs in visitors' browsers and can steal data.</explanation>
+  </question>
+  <question id="prog_basics_135" level="4">
+    <prompt lang="en">In the test pyramid, which kind of test should you have the fewest of?</prompt>
+    <answer correct="false">Unit tests</answer>
+    <answer correct="false">Integration tests</answer>
+    <answer correct="true">End-to-end tests</answer>
+    <answer correct="false">Static type checks</answer>
+    <explanation lang="en">End-to-end tests are slow and fragile, so the pyramid has many unit tests, fewer integration tests and few E2E tests.</explanation>
+  </question>
+  <question id="prog_basics_136" level="4">
+    <prompt lang="en">What does a TTL (time to live) on a cache entry do?</prompt>
+    <answer correct="true">Makes the entry expire after a set time</answer>
+    <answer correct="false">Limits how many users may read it</answer>
+    <answer correct="false">Encrypts the entry while it is stored</answer>
+    <answer correct="false">Copies the entry to every server</answer>
+    <explanation lang="en">Once the TTL passes, the entry is dropped and the next read fetches fresh data, which limits how stale it can get.</explanation>
+  </question>
+  <question id="prog_basics_137" level="4">
+    <prompt lang="en">What does a load balancer do?</prompt>
+    <answer correct="false">Backs up the database every hour</answer>
+    <answer correct="false">Compresses responses to save bandwidth</answer>
+    <answer correct="false">Balances the speed of the CPU fan</answer>
+    <answer correct="true">Spreads incoming requests across servers</answer>
+    <explanation lang="en">It sends each request to one of several healthy servers, which spreads the load and removes a single point of failure.</explanation>
+  </question>
+  <question id="prog_basics_138" level="4">
+    <prompt lang="en">What is horizontal scaling?</prompt>
+    <answer correct="false">A faster CPU and more RAM for one server</answer>
+    <answer correct="true">Adding more machines that share the work</answer>
+    <answer correct="false">Making the screen layout wider</answer>
+    <answer correct="false">Moving the database onto a single disk</answer>
+    <explanation lang="en">Horizontal scaling adds machines behind a load balancer; vertical scaling makes one machine bigger, up to a limit.</explanation>
+  </question>
+  <question id="prog_basics_139" level="4">
+    <prompt lang="en">In a sorted array, how fast can two pointers find a pair with a given sum?</prompt>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <answer correct="false">O(log n)</answer>
+    <answer correct="true">O(n)</answer>
+    <explanation lang="en">Start at both ends; if the sum is too small move the left pointer right, and if it is too big move the right one left.</explanation>
+  </question>
+  <question id="prog_basics_140" level="4">
+    <prompt lang="en">Which technique finds the longest substring without repeated characters in O(n)?</prompt>
+    <answer correct="false">Binary search</answer>
+    <answer correct="true">Sliding window</answer>
+    <answer correct="false">Backtracking</answer>
+    <answer correct="false">Divide and conquer</answer>
+    <explanation lang="en">The window grows on the right and shrinks from the left when a repeat appears, so each character enters and leaves once.</explanation>
+  </question>
+  <question id="prog_basics_141" level="4">
+    <prompt lang="en">A dynamic array doubles its capacity when full. What is the amortized cost of an append?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="false">O(log n)</answer>
+    <answer correct="true">O(1)</answer>
+    <answer correct="false">O(n²)</answer>
+    <explanation lang="en">Copying happens only after 1, 2, 4, 8... items, so n appends cost O(n) in total, which is O(1) each on average.</explanation>
+  </question>
+  <question id="prog_basics_142" level="4">
+    <prompt lang="en">Which two properties make a problem a good fit for dynamic programming?</prompt>
+    <answer correct="false">Sorted input and keys that are all unique</answer>
+    <answer correct="false">Random input whose size is fixed in advance</answer>
+    <answer correct="true">Overlapping subproblems, optimal substructure</answer>
+    <answer correct="false">A single loop and no recursion at all</answer>
+    <explanation lang="en">Optimal solutions build on optimal sub-solutions, and the same subproblems repeat, so storing their answers saves work.</explanation>
+  </question>
+  <question id="prog_basics_143" level="4">
+    <prompt lang="en">What is the time complexity of the naive recursive fib(n) = fib(n - 1) + fib(n - 2)?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="true">O(2ⁿ)</answer>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <explanation lang="en">Each call makes two more calls and the same values are computed again and again, so the call tree grows exponentially.</explanation>
+  </question>
+  <question id="prog_basics_144" level="4">
+    <prompt lang="en">Which technique fits solving a Sudoku by trying values and undoing bad choices?</prompt>
+    <answer correct="false">Binary search</answer>
+    <answer correct="false">Greedy algorithm</answer>
+    <answer correct="false">Hashing</answer>
+    <answer correct="true">Backtracking</answer>
+    <explanation lang="en">Backtracking extends a partial solution step by step and steps back as soon as a choice breaks a rule.</explanation>
+  </question>
+  <question id="prog_basics_145" level="4">
+    <prompt lang="en">Which data structure is built for fast prefix search, such as autocomplete?</prompt>
+    <answer correct="false">Heap</answer>
+    <answer correct="true">Trie</answer>
+    <answer correct="false">Queue</answer>
+    <answer correct="false">Stack</answer>
+    <explanation lang="en">A trie stores words letter by letter along paths from the root, so all words with a prefix sit under one node.</explanation>
+  </question>
+  <question id="prog_basics_146" level="4">
+    <prompt lang="en">Which sorting algorithm is a classic divide-and-conquer example?</prompt>
+    <answer correct="true">Merge sort</answer>
+    <answer correct="false">Bubble sort</answer>
+    <answer correct="false">Insertion sort</answer>
+    <answer correct="false">Selection sort</answer>
+    <explanation lang="en">Merge sort splits the list in two, sorts each half recursively and then combines the halves by merging.</explanation>
+  </question>
+  <question id="prog_basics_147" level="4">
+    <prompt lang="en">Which of these is one of the four necessary conditions for a deadlock?</prompt>
+    <answer correct="false">High CPU usage</answer>
+    <answer correct="false">Too many threads</answer>
+    <answer correct="false">A slow network</answer>
+    <answer correct="true">Circular wait</answer>
+    <explanation lang="en">Deadlock needs mutual exclusion, hold and wait, no preemption and circular wait; breaking any one of them prevents it.</explanation>
+  </question>
+  <question id="prog_basics_148" level="4">
+    <prompt lang="en">What is the difference between asynchronous and parallel execution?</prompt>
+    <answer correct="false">They are the same thing</answer>
+    <answer correct="true">Async overlaps waiting; parallel runs at once</answer>
+    <answer correct="false">Async code always needs several CPU cores</answer>
+    <answer correct="false">Parallel code can never share any of its data</answer>
+    <explanation lang="en">Async lets one thread do other work while I/O is pending; parallel runs tasks truly at the same time on several cores.</explanation>
+  </question>
+  <question id="prog_basics_149" level="4">
+    <prompt lang="en">What does the Single Responsibility Principle (the S in SOLID) say?</prompt>
+    <answer correct="true">A class should have one reason to change</answer>
+    <answer correct="false">A class should have only one method</answer>
+    <answer correct="false">A program should have only one class</answer>
+    <answer correct="false">Each team should own one file</answer>
+    <explanation lang="en">A class that both builds reports and sends emails changes for two reasons; splitting it keeps each part focused.</explanation>
+  </question>
+  <question id="prog_basics_150" level="4">
+    <prompt lang="en">Lists are reference types. a = [1, 2]; b = a; b.add(3). What is a now?</prompt>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[3]</answer>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">[1, 2, [3]]</answer>
+    <explanation lang="en">b = a copies the reference, not the list, so a and b point to the same list and both see the added 3.</explanation>
+  </question>
+  <question id="prog_basics_151" level="4">
+    <prompt lang="en">What does the Open/Closed Principle (the O in SOLID) say?</prompt>
+    <answer correct="false">Close every file right after you open it</answer>
+    <answer correct="true">Open to extension, closed to modification</answer>
+    <answer correct="false">Keep all of a class's fields public and open</answer>
+    <answer correct="false">Open a new branch for every bug fix</answer>
+    <explanation lang="en">New behavior should come from new code, such as a new class behind an interface, instead of editing working code.</explanation>
+  </question>
+  <question id="prog_basics_152" level="4">
+    <prompt lang="en">By the CAP theorem, what must a distributed system choose between during a network partition?</prompt>
+    <answer correct="false">Speed and cost</answer>
+    <answer correct="false">Encryption and detailed logging</answer>
+    <answer correct="false">SQL and NoSQL</answer>
+    <answer correct="true">Consistency and availability</answer>
+    <explanation lang="en">When nodes cannot talk, each must either refuse some requests to stay consistent or answer with possibly stale data.</explanation>
+  </question>
+  <question id="prog_basics_153" level="4">
+    <prompt lang="en">Why put a message queue between a web server and a slow worker service?</prompt>
+    <answer correct="true">To decouple them and absorb load spikes</answer>
+    <answer correct="false">To make each request wait for the worker</answer>
+    <answer correct="false">To encrypt every message from end to end</answer>
+    <answer correct="false">To store the users' passwords</answer>
+    <explanation lang="en">The server adds jobs and replies at once; workers process them at their own pace, and jobs wait safely if workers fail.</explanation>
+  </question>
+  <question id="prog_basics_154" level="4">
+    <prompt lang="en">You open https://example.com for the first time. Which of these happens first?</prompt>
+    <answer correct="false">The TLS handshake</answer>
+    <answer correct="true">The DNS lookup</answer>
+    <answer correct="false">The HTTP GET request</answer>
+    <answer correct="false">Rendering the HTML</answer>
+    <explanation lang="en">The browser needs the server's IP address before it can open a TCP connection, run TLS and send the HTTP request.</explanation>
+  </question>
+  <question id="prog_basics_155" level="4">
+    <prompt lang="en">How does a TLS connection usually protect the data it sends?</prompt>
+    <answer correct="false">It hashes the data so it cannot be read</answer>
+    <answer correct="false">It sends all data as plain text</answer>
+    <answer correct="true">It agrees on a session key, then encrypts</answer>
+    <answer correct="false">It splits the data across several servers</answer>
+    <explanation lang="en">The handshake uses public-key cryptography and the certificate to agree on session keys; fast symmetric encryption follows.</explanation>
+  </question>
+  <question id="prog_basics_156" level="4">
+    <prompt lang="en">What does the HttpOnly flag on a cookie do?</prompt>
+    <answer correct="true">Hides it from page JavaScript</answer>
+    <answer correct="false">Sends it only over plain HTTP</answer>
+    <answer correct="false">Deletes it when the tab closes</answer>
+    <answer correct="false">Lets any site read it</answer>
+    <explanation lang="en">Scripts cannot read an HttpOnly cookie, so an XSS attack cannot steal the session token from it; the Secure flag forces HTTPS.</explanation>
+  </question>
+  <question id="prog_basics_157" level="4">
+    <prompt lang="en">An 8-bit signed integer holds 127. What does it become after adding 1, if it wraps around?</prompt>
+    <answer correct="false">128</answer>
+    <answer correct="true">-128</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">-127</answer>
+    <explanation lang="en">127 is 01111111; adding 1 gives 10000000, which two's complement reads as -128, the smallest 8-bit value.</explanation>
+  </question>
+  <question id="prog_basics_158" level="4">
+    <prompt lang="en">How much extra space does a recursive sum of n items use if it recurses n levels deep?</prompt>
+    <answer correct="true">O(n)</answer>
+    <answer correct="false">O(1)</answer>
+    <answer correct="false">O(log n)</answer>
+    <answer correct="false">O(n²)</answer>
+    <explanation lang="en">Each pending call keeps a stack frame until the deepest call returns, so n levels need O(n) stack space.</explanation>
+  </question>
+  <question id="prog_basics_159" level="4">
+    <prompt lang="en">In what form does a document database, a common kind of NoSQL store, keep records?</prompt>
+    <answer correct="true">JSON-like documents with flexible fields</answer>
+    <answer correct="false">Rows in tables with a fixed schema</answer>
+    <answer correct="false">Plain text files with one value per line</answer>
+    <answer correct="false">Images of scanned paper documents</answer>
+    <explanation lang="en">Document stores such as MongoDB keep nested, JSON-like records whose fields can vary from one record to the next.</explanation>
+  </question>
+  <question id="prog_basics_160" level="4">
+    <prompt lang="en">In Scrum, who is accountable for ordering the Product Backlog?</prompt>
+    <answer correct="false">The Scrum Master</answer>
+    <answer correct="false">The most senior developer</answer>
+    <answer correct="false">The whole team by vote</answer>
+    <answer correct="true">The Product Owner</answer>
+    <explanation lang="en">The Product Owner orders the backlog to maximize value; the Scrum Master coaches the process and removes blockers.</explanation>
+  </question>
+  <question id="prog_basics_161" level="5">
+    <prompt lang="en">Which algorithm finds shortest paths with negative edge weights and detects negative cycles?</prompt>
+    <answer correct="false">Dijkstra's algorithm</answer>
+    <answer correct="true">Bellman-Ford</answer>
+    <answer correct="false">Prim's algorithm</answer>
+    <answer correct="false">Breadth-first search</answer>
+    <explanation lang="en">Bellman-Ford relaxes every edge V - 1 times in O(V·E); if one more pass still improves a distance, there is a negative cycle.</explanation>
+  </question>
+  <question id="prog_basics_162" level="5">
+    <prompt lang="en">What is the average time to find the k-th smallest of n items with quickselect?</prompt>
+    <answer correct="false">O(n log n)</answer>
+    <answer correct="false">O(k log n)</answer>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="true">O(n)</answer>
+    <explanation lang="en">Like quicksort it partitions around a pivot, but it recurses into one side only, so the work is n + n/2 + n/4 + ... = O(n).</explanation>
+  </question>
+  <question id="prog_basics_163" level="5">
+    <prompt lang="en">You need the k largest of n numbers, using a min-heap of size k. What is the time complexity?</prompt>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="false">O(k log n)</answer>
+    <answer correct="true">O(n log k)</answer>
+    <answer correct="false">O(n + k²)</answer>
+    <explanation lang="en">Each of the n numbers may be pushed into the k-sized heap in place of its smallest, at O(log k) per operation.</explanation>
+  </question>
+  <question id="prog_basics_164" level="5">
+    <prompt lang="en">Edit distance of strings of lengths m and n: what is the classic DP's time complexity?</prompt>
+    <answer correct="true">O(m·n)</answer>
+    <answer correct="false">O(m + n)</answer>
+    <answer correct="false">O(m log n)</answer>
+    <answer correct="false">O(max(m, n))</answer>
+    <explanation lang="en">The table has a cell for each pair of prefixes, and each cell is filled in O(1) from three neighbors.</explanation>
+  </question>
+  <question id="prog_basics_165" level="5">
+    <prompt lang="en">Why is the O(n·W) dynamic-programming solution to 0/1 knapsack called pseudo-polynomial?</prompt>
+    <answer correct="false">It only works when there are few items</answer>
+    <answer correct="true">W's value can be exponential in its bit count</answer>
+    <answer correct="false">It returns an approximate, not exact, answer</answer>
+    <answer correct="false">It relies on a greedy step for each item</answer>
+    <explanation lang="en">Adding one bit to W can double it, so O(n·W) is exponential in the length of W's input, not polynomial.</explanation>
+  </question>
+  <question id="prog_basics_166" level="5">
+    <prompt lang="en">With path compression and union by rank, what is the tight amortized cost of a union-find operation?</prompt>
+    <answer correct="true">O(α(n))</answer>
+    <answer correct="false">O(log n)</answer>
+    <answer correct="false">O(√n)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <explanation lang="en">α is the inverse Ackermann function, which stays below 5 for any input size used in practice.</explanation>
+  </question>
+  <question id="prog_basics_167" level="5">
+    <prompt lang="en">For a signed integer in two's complement, what is x after x = ~5?</prompt>
+    <answer correct="false">-5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">-6</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">In two's complement -x = ~x + 1, so flipping all bits gives -x - 1, and ~5 is -6.</explanation>
+  </question>
+  <question id="prog_basics_168" level="5">
+    <prompt lang="en">Under IEEE 754, what is the result of NaN == NaN?</prompt>
+    <answer correct="true">false</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">NaN</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">NaN is unequal to everything, itself included, so code uses an isNaN-style check instead of ==.</explanation>
+  </question>
+  <question id="prog_basics_169" level="5">
+    <prompt lang="en">Above which value can a 64-bit double no longer represent every integer exactly?</prompt>
+    <answer correct="false">2³¹</answer>
+    <answer correct="false">2³²</answer>
+    <answer correct="false">2⁶⁴</answer>
+    <answer correct="true">2⁵³</answer>
+    <explanation lang="en">A double has a 53-bit significand, so 2⁵³ + 1 is the first integer that cannot be stored exactly.</explanation>
+  </question>
+  <question id="prog_basics_170" level="5">
+    <prompt lang="en">Which simple rule prevents deadlock when threads need several locks?</prompt>
+    <answer correct="false">Use more threads</answer>
+    <answer correct="false">Lock in random order</answer>
+    <answer correct="true">Always take locks in one global order</answer>
+    <answer correct="false">Hold locks as long as possible</answer>
+    <explanation lang="en">If every thread takes lock A before lock B, no cycle of threads waiting on each other can form.</explanation>
+  </question>
+  <question id="prog_basics_171" level="5">
+    <prompt lang="en">Two threads keep backing off to let each other go first, so neither gets anywhere. What is this?</prompt>
+    <answer correct="false">Deadlock</answer>
+    <answer correct="false">Starvation</answer>
+    <answer correct="false">A race condition</answer>
+    <answer correct="true">Livelock</answer>
+    <explanation lang="en">In a livelock the threads stay active and keep changing state in reply to each other, but no progress is made.</explanation>
+  </question>
+  <question id="prog_basics_172" level="5">
+    <prompt lang="en">What does an atomic compare-and-swap (CAS) do?</prompt>
+    <answer correct="false">Swaps two variables without a temp</answer>
+    <answer correct="false">Compares two strings and swaps their order</answer>
+    <answer correct="true">Sets a new value only if old equals expected</answer>
+    <answer correct="false">Locks the whole memory bus for a second</answer>
+    <explanation lang="en">CAS checks and writes in one atomic step; lock-free code reads a value, computes, and retries the CAS if another thread won.</explanation>
+  </question>
+  <question id="prog_basics_173" level="5">
+    <prompt lang="en">With consistent hashing over N servers, about what share of keys moves when one server is added?</prompt>
+    <answer correct="true">About 1/N of the keys</answer>
+    <answer correct="false">About half of the keys</answer>
+    <answer correct="false">Almost all of the keys</answer>
+    <answer correct="false">None of the keys</answer>
+    <explanation lang="en">Keys and servers sit on one hash ring, so a new server takes over only the keys next to it; plain hash mod N moves most keys.</explanation>
+  </question>
+  <question id="prog_basics_174" level="5">
+    <prompt lang="en">For an integer x &gt; 0, what does (x &amp; (x - 1)) == 0 test?</prompt>
+    <answer correct="false">Whether x is odd</answer>
+    <answer correct="false">Whether x is prime</answer>
+    <answer correct="false">Whether x is a multiple of 10</answer>
+    <answer correct="true">Whether x is a power of 2</answer>
+    <explanation lang="en">x - 1 flips the lowest 1 bit and the zeros after it, so the AND clears that bit; zero remains only if it was the only 1.</explanation>
+  </question>
+  <question id="prog_basics_175" level="5">
+    <prompt lang="en">How can you detect a cycle in a linked list using O(1) extra memory?</prompt>
+    <answer correct="false">Store each visited node in a hash set</answer>
+    <answer correct="true">A slow and a fast pointer that may meet</answer>
+    <answer correct="false">Copy the list to an array and sort it</answer>
+    <answer correct="false">Count the nodes until reaching null</answer>
+    <explanation lang="en">Floyd's method moves one pointer by 1 and one by 2; in a cycle the fast one laps the slow one, otherwise it hits null.</explanation>
+  </question>
+  <question id="prog_basics_176" level="5">
+    <prompt lang="en">A client retries a payment request after a timeout. What stops the customer being charged twice?</prompt>
+    <answer correct="false">A longer HTTP timeout</answer>
+    <answer correct="true">An idempotency key the server checks</answer>
+    <answer correct="false">Sending the request over UDP</answer>
+    <answer correct="false">More database connections</answer>
+    <explanation lang="en">The client sends the same unique key with each retry; the server stores the first result and returns it for repeats.</explanation>
+  </question>
+  <question id="prog_basics_177" level="5">
+    <prompt lang="en">A hot cache key expires and thousands of requests hit the database at once. What is this?</prompt>
+    <answer correct="false">Cache warming</answer>
+    <answer correct="false">Write-through</answer>
+    <answer correct="true">Cache stampede</answer>
+    <answer correct="false">Replica lag</answer>
+    <explanation lang="en">Fixes include letting one request rebuild the entry while the others wait, or refreshing it a little before it expires.</explanation>
+  </question>
+  <question id="prog_basics_178" level="5">
+    <prompt lang="en">Code loads 50 orders in one query, then runs one query per order to get its customer. What is this?</prompt>
+    <answer correct="true">The N+1 query problem</answer>
+    <answer correct="false">A deadlock</answer>
+    <answer correct="false">A cartesian product join</answer>
+    <answer correct="false">A dirty read</answer>
+    <explanation lang="en">51 round trips replace what one join or one batched IN query could do; ORMs with lazy loading often cause it.</explanation>
+  </question>
+  <question id="prog_basics_179" level="5">
+    <prompt lang="en">Under the SQL standard, which anomaly can still happen at the Repeatable Read isolation level?</prompt>
+    <answer correct="false">Dirty reads</answer>
+    <answer correct="false">Non-repeatable reads</answer>
+    <answer correct="true">Phantom reads</answer>
+    <answer correct="false">Double commits</answer>
+    <explanation lang="en">Repeatable Read keeps rows already read unchanged, but a repeated range query may see new rows another transaction added.</explanation>
+  </question>
+  <question id="prog_basics_180" level="5">
+    <prompt lang="en">Which Git command finds the commit that introduced a bug by binary search through history?</prompt>
+    <answer correct="false">git blame</answer>
+    <answer correct="false">git log</answer>
+    <answer correct="false">git reflog</answer>
+    <answer correct="true">git bisect</answer>
+    <explanation lang="en">You mark one good and one bad commit; bisect checks out the middle each time, so about log₂ n tests find the culprit.</explanation>
+  </question>
+  <question id="prog_basics_181" level="5">
+    <prompt lang="en">In Git, what does a "detached HEAD" state mean?</prompt>
+    <answer correct="false">The repository lost its remote</answer>
+    <answer correct="false">The current branch was deleted</answer>
+    <answer correct="false">Git's history is corrupted</answer>
+    <answer correct="true">HEAD points to a commit, not a branch</answer>
+    <explanation lang="en">New commits made there belong to no branch and can be lost after switching away, unless a branch is created for them.</explanation>
+  </question>
+  <question id="prog_basics_182" level="5">
+    <prompt lang="en">Square extends Rectangle, and setWidth on a Square also changes its height. Which principle breaks?</prompt>
+    <answer correct="true">Liskov substitution</answer>
+    <answer correct="false">Single responsibility</answer>
+    <answer correct="false">Interface segregation</answer>
+    <answer correct="false">Open/closed</answer>
+    <explanation lang="en">Code that sets a rectangle's width and expects the height to stay fails with a Square, so it cannot replace its base.</explanation>
+  </question>
+  <question id="prog_basics_183" level="5">
+    <prompt lang="en">In the worst case, how few comparisons can find both the minimum and maximum of 100 numbers?</prompt>
+    <answer correct="false">198</answer>
+    <answer correct="true">148</answer>
+    <answer correct="false">100</answer>
+    <answer correct="false">99</answer>
+    <explanation lang="en">Compare in pairs, then the smaller with the min and the larger with the max: 3 per pair, only 1 for the first pair, 148 total.</explanation>
+  </question>
+  <question id="prog_basics_184" level="5">
+    <prompt lang="en">With 2 eggs and 100 floors, what is the fewest drops that always finds the highest safe floor?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="true">14</answer>
+    <answer correct="false">50</answer>
+    <answer correct="false">7</answer>
+    <explanation lang="en">Drop the first egg from floors 14, 27, 39..., shrinking the gap by 1 each time; 14 + 13 + ... + 1 = 105 covers 100 floors.</explanation>
+  </question>
+  <question id="prog_basics_185" level="5">
+    <prompt lang="en">25 horses, races of 5 at a time, no timer. What is the fewest races to find the 3 fastest?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="en">5 heats, then a race of the 5 winners finds the fastest; only 5 horses can still be 2nd or 3rd, so one more race makes 7.</explanation>
+  </question>
+  <question id="prog_basics_186" level="5">
+    <prompt lang="en">8 balls look alike, but one is heavier. What is the fewest balance weighings that always finds it?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">Weigh 3 against 3: the heavy ball is in the heavier group, or among the 2 left out; one more weighing settles it.</explanation>
+  </question>
+  <question id="prog_basics_187" level="5">
+    <prompt lang="en">How many trailing zeros does 100! (100 factorial) have?</prompt>
+    <answer correct="true">24</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">25</answer>
+    <explanation lang="en">Each zero needs a factor 5 paired with a 2: 20 multiples of 5 up to 100, plus 4 multiples of 25 with an extra 5, give 24.</explanation>
+  </question>
+  <question id="prog_basics_188" level="5">
+    <prompt lang="en">Kadane's algorithm finds the maximum-sum contiguous subarray. What is its time complexity?</prompt>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <answer correct="true">O(n)</answer>
+    <answer correct="false">O(log n)</answer>
+    <explanation lang="en">One pass keeps the best sum that ends at each index, max(x, best + x), and the best sum seen so far.</explanation>
+  </question>
+  <question id="prog_basics_189" level="5">
+    <prompt lang="en">What does the recurrence T(n) = 2T(n/2) + O(1) solve to?</prompt>
+    <answer correct="true">O(n)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <answer correct="false">O(log n)</answer>
+    <answer correct="false">O(n²)</answer>
+    <explanation lang="en">The recursion tree has about 2n nodes, each doing constant work, as when finding an array's max by halves.</explanation>
+  </question>
+  <question id="prog_basics_190" level="5">
+    <prompt lang="en">A queue is built from two stacks. What is the amortized cost per enqueue or dequeue?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="true">O(1)</answer>
+    <answer correct="false">O(log n)</answer>
+    <answer correct="false">O(n²)</answer>
+    <explanation lang="en">Push onto the in-stack; when the out-stack is empty, move everything over at once. Each item is moved at most once.</explanation>
+  </question>
+  <question id="prog_basics_191" level="5">
+    <prompt lang="en">for i = 1 to n: for j = i to n step i: work(). What is the total running time?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="false">O(n²)</answer>
+    <answer correct="false">O(n² log n)</answer>
+    <answer correct="true">O(n log n)</answer>
+    <explanation lang="en">The inner loop runs about n/i times, and n/1 + n/2 + ... + n/n = n × H(n), the harmonic sum, which is O(n log n).</explanation>
+  </question>
+  <question id="prog_basics_192" level="5">
+    <prompt lang="en">Why compare secret tokens with a constant-time function instead of a normal string ==?</prompt>
+    <answer correct="true">== may leak, by timing, how much matched</answer>
+    <answer correct="false">Constant-time code is always faster</answer>
+    <answer correct="false">A normal == ignores letter case</answer>
+    <answer correct="false">Constant-time compare also encrypts</answer>
+    <explanation lang="en">A normal compare stops at the first mismatch, so response times reveal how much of a guess is right, byte by byte.</explanation>
+  </question>
+  <question id="prog_basics_193" level="5">
+    <prompt lang="en">What is true about the payload of a standard signed JWT?</prompt>
+    <answer correct="false">It is encrypted so only the server reads it</answer>
+    <answer correct="false">It cannot be decoded without the secret key</answer>
+    <answer correct="true">Anyone can decode and read it</answer>
+    <answer correct="false">It is erased after the first request</answer>
+    <explanation lang="en">A signed JWT is only Base64URL-encoded: the signature stops tampering, but secrets must never go in the payload.</explanation>
+  </question>
+  <question id="prog_basics_194" level="5">
+    <prompt lang="en">In token-bucket rate limiting, what does the bucket's size control?</prompt>
+    <answer correct="false">The average request rate</answer>
+    <answer correct="true">The largest burst allowed at once</answer>
+    <answer correct="false">The number of users</answer>
+    <answer correct="false">How long tokens stay valid</answer>
+    <explanation lang="en">Tokens refill at a steady rate that sets the average; a full bucket lets a burst up to its size through at once.</explanation>
+  </question>
+  <question id="prog_basics_195" level="5">
+    <prompt lang="en">By Amdahl's law, if 90% of a program can run in parallel, what is the best possible speedup?</prompt>
+    <answer correct="false">90×</answer>
+    <answer correct="false">Unlimited</answer>
+    <answer correct="false">9×</answer>
+    <answer correct="true">10×</answer>
+    <explanation lang="en">The serial 10% always takes its full time, so even with infinite cores the run time cannot drop below one tenth.</explanation>
+  </question>
+  <question id="prog_basics_196" level="5">
+    <prompt lang="en">Why store passwords with bcrypt or Argon2 rather than a fast hash like SHA-256?</prompt>
+    <answer correct="true">They are slow on purpose to resist guessing</answer>
+    <answer correct="false">They let the server decrypt them later</answer>
+    <answer correct="false">They make shorter hashes</answer>
+    <answer correct="false">They need no salt at all</answer>
+    <explanation lang="en">A tunable work factor, plus memory cost in Argon2, makes each guess expensive, while SHA-256 allows billions per second.</explanation>
+  </question>
+  <question id="prog_basics_197" level="5">
+    <prompt lang="en">What does continuous deployment add on top of continuous delivery?</prompt>
+    <answer correct="false">Running the unit tests on every single commit</answer>
+    <answer correct="false">Building the app on each merge</answer>
+    <answer correct="false">Keeping the code always releasable</answer>
+    <answer correct="true">Releasing every passing change automatically</answer>
+    <explanation lang="en">With delivery, every change is ready to release and a person presses the button; with deployment, passing changes ship on their own.</explanation>
+  </question>
+  <question id="prog_basics_198" level="5">
+    <prompt lang="en">A reporting service only reads one table. Under least privilege, what database access should it get?</prompt>
+    <answer correct="true">Read-only access to that table</answer>
+    <answer correct="false">Full admin rights, to be safe</answer>
+    <answer correct="false">Write access to every table</answer>
+    <answer correct="false">The same account as the main app</answer>
+    <explanation lang="en">Granting only what the job really needs limits the damage if the service is hacked or has a bug.</explanation>
+  </question>
+  <question id="prog_basics_199" level="5">
+    <prompt lang="en">An interface forces basic printers to implement fax() and scan(). Which principle breaks?</prompt>
+    <answer correct="true">Interface segregation</answer>
+    <answer correct="false">Liskov substitution</answer>
+    <answer correct="false">Dependency inversion</answer>
+    <answer correct="false">Single responsibility</answer>
+    <explanation lang="en">Clients should not depend on methods they do not use; small, focused interfaces fix the problem.</explanation>
+  </question>
+  <question id="prog_basics_200" level="5">
+    <prompt lang="en">Strings are immutable. A loop appends one character n times with s = s + c. What is the total time?</prompt>
+    <answer correct="false">O(n)</answer>
+    <answer correct="true">O(n²)</answer>
+    <answer correct="false">O(n log n)</answer>
+    <answer correct="false">O(1)</answer>
+    <explanation lang="en">Each + copies the whole string so far, so the work is 1 + 2 + ... + n = O(n²); a string builder makes it O(n).</explanation>
+  </question>
+</question-bank>

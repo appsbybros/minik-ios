@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="en">
+  <question id="sat_math_001" level="1">
+    <prompt lang="en">If 3x + 5 = 20, what is the value of x?</prompt>
+    <answer correct="false">25/3</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">15</answer>
+    <explanation lang="en">Subtract 5 from both sides to get 3x = 15, then divide by 3: x = 5.</explanation>
+  </question>
+  <question id="sat_math_002" level="1">
+    <prompt lang="en">If x/4 = 7, what is the value of x?</prompt>
+    <answer correct="false">11</answer>
+    <answer correct="true">28</answer>
+    <answer correct="false">7/4</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">Multiply both sides by 4: x = 7 × 4 = 28.</explanation>
+  </question>
+  <question id="sat_math_003" level="1">
+    <prompt lang="en">What is the value of 2x² when x = 3?</prompt>
+    <answer correct="true">18</answer>
+    <answer correct="false">81</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">36</answer>
+    <explanation lang="en">First square x: 3² = 9. Then 2 × 9 = 18. Squaring 2x instead would give 36.</explanation>
+  </question>
+  <question id="sat_math_004" level="1">
+    <prompt lang="en">What is 25% of 80?</prompt>
+    <answer correct="false">16</answer>
+    <answer correct="false">25</answer>
+    <answer correct="true">20</answer>
+    <answer correct="false">40</answer>
+    <explanation lang="en">25% is one quarter, and 80 ÷ 4 = 20.</explanation>
+  </question>
+  <question id="sat_math_005" level="1">
+    <prompt lang="en">What is the slope of the line y = 4x - 7?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="false">-7</answer>
+    <explanation lang="en">In y = mx + b the slope is m, the number that multiplies x. Here m = 4, and -7 is the y-intercept.</explanation>
+  </question>
+  <question id="sat_math_006" level="1">
+    <prompt lang="en">At which point does the line y = 2x + 9 cross the y-axis?</prompt>
+    <answer correct="false">(9, 0)</answer>
+    <answer correct="false">(0, 2)</answer>
+    <answer correct="true">(0, 9)</answer>
+    <answer correct="false">(2, 9)</answer>
+    <explanation lang="en">On the y-axis x = 0, so y = 2(0) + 9 = 9. The point is (0, 9).</explanation>
+  </question>
+  <question id="sat_math_007" level="1">
+    <prompt lang="en">A rectangle is 8 cm long and 5 cm wide. What is its area in cm²?</prompt>
+    <answer correct="false">26</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">40</answer>
+    <answer correct="false">45</answer>
+    <explanation lang="en">Area = length × width = 8 × 5 = 40 cm². The number 26 is the perimeter.</explanation>
+  </question>
+  <question id="sat_math_008" level="1">
+    <prompt lang="en">Two angles of a triangle measure 50° and 60°. What is the third angle?</prompt>
+    <answer correct="false">90°</answer>
+    <answer correct="false">110°</answer>
+    <answer correct="false">80°</answer>
+    <answer correct="true">70°</answer>
+    <explanation lang="en">The angles of a triangle add up to 180°: 180 - 50 - 60 = 70.</explanation>
+  </question>
+  <question id="sat_math_009" level="1">
+    <prompt lang="en">What is the mean (average) of 3, 8, 10 and 17?</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">9</answer>
+    <answer correct="true">9.5</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="en">The sum is 3 + 8 + 10 + 17 = 38, and 38 ÷ 4 = 9.5. (The median is 9.)</explanation>
+  </question>
+  <question id="sat_math_010" level="1">
+    <prompt lang="en">What is the median of 2, 9, 4, 6 and 14?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">9</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="en">Put the values in order: 2, 4, 6, 9, 14. The middle value is 6. (The mean is 7.)</explanation>
+  </question>
+  <question id="sat_math_011" level="1">
+    <prompt lang="en">Which expression is equivalent to 3(x + 4)?</prompt>
+    <answer correct="false">3x + 4</answer>
+    <answer correct="false">x + 12</answer>
+    <answer correct="false">3x + 7</answer>
+    <answer correct="true">3x + 12</answer>
+    <explanation lang="en">Multiply each term in the parentheses by 3: 3·x + 3·4 = 3x + 12.</explanation>
+  </question>
+  <question id="sat_math_012" level="1">
+    <prompt lang="en">Which expression is equivalent to 5x + 2 - 3x + 6?</prompt>
+    <answer correct="false">8x + 4</answer>
+    <answer correct="false">8x + 8</answer>
+    <answer correct="false">2x - 4</answer>
+    <answer correct="true">2x + 8</answer>
+    <explanation lang="en">Combine like terms: 5x - 3x = 2x and 2 + 6 = 8.</explanation>
+  </question>
+  <question id="sat_math_013" level="1">
+    <prompt lang="en">A right triangle has legs of length 3 and 4. How long is the hypotenuse?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">√7</answer>
+    <explanation lang="en">By the Pythagorean theorem, c² = 3² + 4² = 25, so c = 5.</explanation>
+  </question>
+  <question id="sat_math_014" level="1">
+    <prompt lang="en">What is the area of a circle with radius 3?</prompt>
+    <answer correct="false">6π</answer>
+    <answer correct="false">3π</answer>
+    <answer correct="false">18π</answer>
+    <answer correct="true">9π</answer>
+    <explanation lang="en">Area = πr² = π · 3² = 9π. The circumference, 2πr, is 6π.</explanation>
+  </question>
+  <question id="sat_math_015" level="1">
+    <prompt lang="en">If x + 7 = 3, what is the value of x?</prompt>
+    <answer correct="false">-10</answer>
+    <answer correct="false">4</answer>
+    <answer correct="true">-4</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="en">Subtract 7 from both sides: x = 3 - 7 = -4.</explanation>
+  </question>
+  <question id="sat_math_016" level="1">
+    <prompt lang="en">One foot is 12 inches. How many inches are in 3.5 feet?</prompt>
+    <answer correct="true">42</answer>
+    <answer correct="false">48</answer>
+    <answer correct="false">15.5</answer>
+    <answer correct="false">36</answer>
+    <explanation lang="en">Multiply the number of feet by 12: 3.5 × 12 = 42 inches.</explanation>
+  </question>
+  <question id="sat_math_017" level="1">
+    <prompt lang="en">A bag has 3 red and 5 blue marbles. One is picked at random. What is P(red)?</prompt>
+    <answer correct="false">5/8</answer>
+    <answer correct="true">3/8</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">3/5</answer>
+    <explanation lang="en">There are 3 + 5 = 8 marbles and 3 of them are red, so the probability is 3/8.</explanation>
+  </question>
+  <question id="sat_math_018" level="1">
+    <prompt lang="en">Which expression is equivalent to x³ · x⁴?</prompt>
+    <answer correct="false">x¹²</answer>
+    <answer correct="false">2x⁷</answer>
+    <answer correct="true">x⁷</answer>
+    <answer correct="false">2x¹²</answer>
+    <explanation lang="en">When you multiply powers of the same base, add the exponents: 3 + 4 = 7.</explanation>
+  </question>
+  <question id="sat_math_019" level="1">
+    <prompt lang="en">If f(x) = 2x + 1, what is f(5)?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">Replace x with 5: f(5) = 2(5) + 1 = 11.</explanation>
+  </question>
+  <question id="sat_math_020" level="1">
+    <prompt lang="en">What is the perimeter of a square with side length 6?</prompt>
+    <answer correct="true">24</answer>
+    <answer correct="false">30</answer>
+    <answer correct="false">36</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">A square has 4 equal sides: 4 × 6 = 24. Its area would be 36.</explanation>
+  </question>
+  <question id="sat_math_021" level="1">
+    <prompt lang="en">A car travels 150 miles in 3 hours. What is its average speed?</prompt>
+    <answer correct="false">45 miles per hour</answer>
+    <answer correct="true">50 miles per hour</answer>
+    <answer correct="false">60 miles per hour</answer>
+    <answer correct="false">450 miles per hour</answer>
+    <explanation lang="en">Speed = distance ÷ time = 150 ÷ 3 = 50 miles per hour.</explanation>
+  </question>
+  <question id="sat_math_022" level="1">
+    <prompt lang="en">Which point lies on the line y = 3x - 2?</prompt>
+    <answer correct="false">(1, 2)</answer>
+    <answer correct="false">(4, 2)</answer>
+    <answer correct="false">(0, 2)</answer>
+    <answer correct="true">(2, 4)</answer>
+    <explanation lang="en">For x = 2: y = 3(2) - 2 = 4, so (2, 4) is on the line. The other points fail the equation.</explanation>
+  </question>
+  <question id="sat_math_023" level="1">
+    <prompt lang="en">Which inequality is equivalent to 4x &gt; 12?</prompt>
+    <answer correct="false">x &gt; 48</answer>
+    <answer correct="true">x &gt; 3</answer>
+    <answer correct="false">x &lt; 3</answer>
+    <answer correct="false">x &gt; 8</answer>
+    <explanation lang="en">Divide both sides by 4. Dividing by a positive number keeps the direction: x &gt; 3.</explanation>
+  </question>
+  <question id="sat_math_024" level="1">
+    <prompt lang="en">A class has boys and girls in the ratio 2:3 and 30 students in all. How many are girls?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="false">15</answer>
+    <answer correct="false">20</answer>
+    <answer correct="true">18</answer>
+    <explanation lang="en">There are 2 + 3 = 5 parts, so each part is 30 ÷ 5 = 6 students. Girls: 3 × 6 = 18.</explanation>
+  </question>
+  <question id="sat_math_025" level="1">
+    <prompt lang="en">A triangle has base 9 and height 5. What is its area?</prompt>
+    <answer correct="true">22.5</answer>
+    <answer correct="false">28</answer>
+    <answer correct="false">14</answer>
+    <answer correct="false">45</answer>
+    <explanation lang="en">Area of a triangle = (1/2) × base × height = (1/2)(9)(5) = 22.5. Forgetting the 1/2 gives 45.</explanation>
+  </question>
+  <question id="sat_math_026" level="1">
+    <prompt lang="en">Two angles together form a straight line. One is 115°. What is the other?</prompt>
+    <answer correct="false">55°</answer>
+    <answer correct="false">245°</answer>
+    <answer correct="false">75°</answer>
+    <answer correct="true">65°</answer>
+    <explanation lang="en">Angles that form a straight line add up to 180°: 180 - 115 = 65.</explanation>
+  </question>
+  <question id="sat_math_027" level="1">
+    <prompt lang="en">What is the value of √49 + √16?</prompt>
+    <answer correct="false">65</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">√65</answer>
+    <explanation lang="en">√49 = 7 and √16 = 4, so the sum is 11. You cannot add the numbers under one root sign.</explanation>
+  </question>
+  <question id="sat_math_028" level="1">
+    <prompt lang="en">A shirt costs $45 and is on sale for 10% off. What is the sale price?</prompt>
+    <answer correct="false">$41</answer>
+    <answer correct="true">$40.50</answer>
+    <answer correct="false">$35</answer>
+    <answer correct="false">$4.50</answer>
+    <explanation lang="en">10% of $45 is $4.50, so the sale price is $45 - $4.50 = $40.50.</explanation>
+  </question>
+  <question id="sat_math_029" level="1">
+    <prompt lang="en">What is the positive solution of x² = 64?</prompt>
+    <answer correct="true">8</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">32</answer>
+    <explanation lang="en">8 × 8 = 64, so x = 8. The other solution, -8, is negative.</explanation>
+  </question>
+  <question id="sat_math_030" level="1">
+    <prompt lang="en">On the digital SAT, what is the score range of the Math section?</prompt>
+    <answer correct="false">0 to 100</answer>
+    <answer correct="false">1 to 36</answer>
+    <answer correct="true">200 to 800</answer>
+    <answer correct="false">0 to 800</answer>
+    <explanation lang="en">Each of the two SAT sections, Math and Reading and Writing, is scored from 200 to 800. The total is 400 to 1600.</explanation>
+  </question>
+  <question id="sat_math_031" level="1">
+    <prompt lang="en">On the digital SAT, when may you use a calculator in the Math section?</prompt>
+    <answer correct="false">Never</answer>
+    <answer correct="true">On every question in both modules</answer>
+    <answer correct="false">Only in the second module</answer>
+    <answer correct="false">Only on answer-entry items</answer>
+    <explanation lang="en">A calculator is allowed on the whole Math section, and the test app has a built-in Desmos graphing calculator.</explanation>
+  </question>
+  <question id="sat_math_032" level="1">
+    <prompt lang="en">How many minutes are in 2.5 hours?</prompt>
+    <answer correct="true">150</answer>
+    <answer correct="false">125</answer>
+    <answer correct="false">250</answer>
+    <answer correct="false">120</answer>
+    <explanation lang="en">Each hour has 60 minutes: 2.5 × 60 = 150.</explanation>
+  </question>
+  <question id="sat_math_033" level="1">
+    <prompt lang="en">If 5 - x = 2, what is the value of x?</prompt>
+    <answer correct="false">-3</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">7</answer>
+    <explanation lang="en">Add x to both sides and subtract 2: x = 5 - 2 = 3. Check: 5 - 3 = 2.</explanation>
+  </question>
+  <question id="sat_math_034" level="1">
+    <prompt lang="en">What is the volume of a cube whose edges are 4 units long?</prompt>
+    <answer correct="true">64</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">48</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">The volume of a cube is edge³ = 4³ = 64 cubic units.</explanation>
+  </question>
+  <question id="sat_math_035" level="1">
+    <prompt lang="en">Which word names the middle value of a data set listed in order?</prompt>
+    <answer correct="false">Mean</answer>
+    <answer correct="false">Mode</answer>
+    <answer correct="true">Median</answer>
+    <answer correct="false">Range</answer>
+    <explanation lang="en">The median is the middle value. The mean is the average, the mode is the most common value, the range is max - min.</explanation>
+  </question>
+  <question id="sat_math_036" level="1">
+    <prompt lang="en">What is the slope of the line through (0, 0) and (2, 6)?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="en">Slope = change in y ÷ change in x = (6 - 0) ÷ (2 - 0) = 3.</explanation>
+  </question>
+  <question id="sat_math_037" level="1">
+    <prompt lang="en">What does the graph of y = 3 look like in the xy-plane?</prompt>
+    <answer correct="false">A single point</answer>
+    <answer correct="false">A vertical line</answer>
+    <answer correct="true">A horizontal line</answer>
+    <answer correct="false">A parabola</answer>
+    <explanation lang="en">y equals 3 for every x, so the graph is a horizontal line through (0, 3) with slope 0.</explanation>
+  </question>
+  <question id="sat_math_038" level="1">
+    <prompt lang="en">What is the mode of 2, 5, 5, 7, 9, 9, 9?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">9</answer>
+    <explanation lang="en">The mode is the value that appears most often: 9 appears three times.</explanation>
+  </question>
+  <question id="sat_math_039" level="1">
+    <prompt lang="en">Two angles are complementary (they add up to 90°). One is 35°. What is the other?</prompt>
+    <answer correct="false">45°</answer>
+    <answer correct="false">65°</answer>
+    <answer correct="false">145°</answer>
+    <answer correct="true">55°</answer>
+    <explanation lang="en">Complementary angles add up to 90°: 90 - 35 = 55. 145° would make 180° with 35°.</explanation>
+  </question>
+  <question id="sat_math_040" level="1">
+    <prompt lang="en">15 is what percent of 60?</prompt>
+    <answer correct="false">4%</answer>
+    <answer correct="true">25%</answer>
+    <answer correct="false">15%</answer>
+    <answer correct="false">40%</answer>
+    <explanation lang="en">15 ÷ 60 = 0.25, which is 25%.</explanation>
+  </question>
+  <question id="sat_math_041" level="2">
+    <prompt lang="en">If 5x - 3 = 2x + 9, what is the value of x?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">12/7</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">4</answer>
+    <explanation lang="en">Subtract 2x and add 3 on both sides: 3x = 12, so x = 4.</explanation>
+  </question>
+  <question id="sat_math_042" level="2">
+    <prompt lang="en">What is the slope of the line through (1, 2) and (4, 11)?</prompt>
+    <answer correct="false">13/5</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="en">Slope = (11 - 2) ÷ (4 - 1) = 9 ÷ 3 = 3.</explanation>
+  </question>
+  <question id="sat_math_043" level="2">
+    <prompt lang="en">Which line has slope 2 and y-intercept -3?</prompt>
+    <answer correct="true">y = 2x - 3</answer>
+    <answer correct="false">y = 2x + 3</answer>
+    <answer correct="false">y = 3x - 2</answer>
+    <answer correct="false">y = -3x + 2</answer>
+    <explanation lang="en">In y = mx + b, m is the slope and b is the y-intercept, so m = 2 and b = -3.</explanation>
+  </question>
+  <question id="sat_math_044" level="2">
+    <prompt lang="en">A line is parallel to y = -2x + 5. What is its slope?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">-2</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">Parallel lines have equal slopes, so the slope is -2. A slope of 1/2 would be perpendicular.</explanation>
+  </question>
+  <question id="sat_math_045" level="2">
+    <prompt lang="en">If x + y = 10 and x - y = 4, what is the value of x?</prompt>
+    <answer correct="false">14</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">Add the two equations: 2x = 14, so x = 7 (and y = 3).</explanation>
+  </question>
+  <question id="sat_math_046" level="2">
+    <prompt lang="en">Which inequality is equivalent to 3 - 2x &lt; 9?</prompt>
+    <answer correct="false">x &lt; -3</answer>
+    <answer correct="false">x &gt; 3</answer>
+    <answer correct="false">x &lt; 3</answer>
+    <answer correct="true">x &gt; -3</answer>
+    <explanation lang="en">3 - 2x &lt; 9 gives -2x &lt; 6. Dividing by a negative number flips the sign: x &gt; -3.</explanation>
+  </question>
+  <question id="sat_math_047" level="2">
+    <prompt lang="en">A price rises from $50 to $65. What is the percent increase?</prompt>
+    <answer correct="false">15%</answer>
+    <answer correct="false">65%</answer>
+    <answer correct="false">23%</answer>
+    <answer correct="true">30%</answer>
+    <explanation lang="en">The increase is $15, and 15 ÷ 50 = 0.3 = 30%. Always divide by the starting value.</explanation>
+  </question>
+  <question id="sat_math_048" level="2">
+    <prompt lang="en">Which is the factored form of x² + 5x + 6?</prompt>
+    <answer correct="false">(x + 1)(x + 6)</answer>
+    <answer correct="false">(x - 2)(x - 3)</answer>
+    <answer correct="false">(x + 5)(x + 1)</answer>
+    <answer correct="true">(x + 2)(x + 3)</answer>
+    <explanation lang="en">Look for two numbers with product 6 and sum 5: 2 and 3.</explanation>
+  </question>
+  <question id="sat_math_049" level="2">
+    <prompt lang="en">If f(x) = x² - 3x, what is f(-2)?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">-2</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">-10</answer>
+    <explanation lang="en">f(-2) = (-2)² - 3(-2) = 4 + 6 = 10.</explanation>
+  </question>
+  <question id="sat_math_050" level="2">
+    <prompt lang="en">Which expression is equivalent to (2x³)²?</prompt>
+    <answer correct="false">2x⁶</answer>
+    <answer correct="true">4x⁶</answer>
+    <answer correct="false">2x⁹</answer>
+    <answer correct="false">4x⁵</answer>
+    <explanation lang="en">Square each factor: 2² = 4 and (x³)² = x⁶. A power of a power multiplies the exponents.</explanation>
+  </question>
+  <question id="sat_math_051" level="2">
+    <prompt lang="en">Which is equal to √50?</prompt>
+    <answer correct="false">25√2</answer>
+    <answer correct="false">2√5</answer>
+    <answer correct="true">5√2</answer>
+    <answer correct="false">10√5</answer>
+    <explanation lang="en">√50 = √(25 · 2) = √25 · √2 = 5√2.</explanation>
+  </question>
+  <question id="sat_math_052" level="2">
+    <prompt lang="en">An isosceles right triangle has legs of length 6. How long is the hypotenuse?</prompt>
+    <answer correct="true">6√2</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">3√2</answer>
+    <answer correct="false">6√3</answer>
+    <explanation lang="en">In a 45°-45°-90° triangle the hypotenuse is a leg times √2, so it is 6√2.</explanation>
+  </question>
+  <question id="sat_math_053" level="2">
+    <prompt lang="en">What is the circumference of a circle with diameter 10?</prompt>
+    <answer correct="false">20π</answer>
+    <answer correct="true">10π</answer>
+    <answer correct="false">5π</answer>
+    <answer correct="false">25π</answer>
+    <explanation lang="en">Circumference = π × diameter = 10π. The area would be 25π.</explanation>
+  </question>
+  <question id="sat_math_054" level="2">
+    <prompt lang="en">A cylinder has radius 2 and height 5. What is its volume?</prompt>
+    <answer correct="false">40π</answer>
+    <answer correct="true">20π</answer>
+    <answer correct="false">4π</answer>
+    <answer correct="false">10π</answer>
+    <explanation lang="en">Volume = πr²h = π · 2² · 5 = 20π.</explanation>
+  </question>
+  <question id="sat_math_055" level="2">
+    <prompt lang="en">Three pounds of apples cost $4.50. At this rate, what do 7 pounds cost?</prompt>
+    <answer correct="false">$8.40</answer>
+    <answer correct="false">$7.50</answer>
+    <answer correct="false">$9.50</answer>
+    <answer correct="true">$10.50</answer>
+    <explanation lang="en">One pound costs $4.50 ÷ 3 = $1.50, so 7 pounds cost 7 × $1.50 = $10.50.</explanation>
+  </question>
+  <question id="sat_math_056" level="2">
+    <prompt lang="en">Renting a car for m miles costs C = 25 + 0.15m dollars. What does 0.15 represent?</prompt>
+    <answer correct="false">The fixed fee for the rental</answer>
+    <answer correct="false">The total cost of the rental</answer>
+    <answer correct="false">The number of miles driven</answer>
+    <answer correct="true">The cost for each mile driven</answer>
+    <explanation lang="en">0.15 multiplies m, so each extra mile adds $0.15 to the cost. The fixed fee is the 25.</explanation>
+  </question>
+  <question id="sat_math_057" level="2">
+    <prompt lang="en">What are all the solutions of |x - 3| = 5?</prompt>
+    <answer correct="false">8 only</answer>
+    <answer correct="true">8 and -2</answer>
+    <answer correct="false">-2 only</answer>
+    <answer correct="false">2 and 8</answer>
+    <explanation lang="en">x - 3 = 5 gives x = 8, and x - 3 = -5 gives x = -2. Both values work.</explanation>
+  </question>
+  <question id="sat_math_058" level="2">
+    <prompt lang="en">What is the range of the data 4, 11, 7, 15, 9?</prompt>
+    <answer correct="false">9.2</answer>
+    <answer correct="false">9</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">15</answer>
+    <explanation lang="en">Range = largest value - smallest value = 15 - 4 = 11.</explanation>
+  </question>
+  <question id="sat_math_059" level="2">
+    <prompt lang="en">In a survey of 80 people, 32 prefer tea. If one is picked at random, what is P(tea)?</prompt>
+    <answer correct="true">2/5</answer>
+    <answer correct="false">3/5</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">1/4</answer>
+    <explanation lang="en">P = 32/80 = 2/5. The ratio 32/48 = 2/3 compares tea to non-tea and is not a probability.</explanation>
+  </question>
+  <question id="sat_math_060" level="2">
+    <prompt lang="en">Dana types 240 words in 4 minutes. At this rate, how many words does she type in 15 minutes?</prompt>
+    <answer correct="false">960</answer>
+    <answer correct="false">600</answer>
+    <answer correct="true">900</answer>
+    <answer correct="false">1,000</answer>
+    <explanation lang="en">Her rate is 240 ÷ 4 = 60 words per minute, and 60 × 15 = 900.</explanation>
+  </question>
+  <question id="sat_math_061" level="2">
+    <prompt lang="en">If 2(x + 3) = 4x - 8, what is the value of x?</prompt>
+    <answer correct="true">7</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">-1</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">Expand: 2x + 6 = 4x - 8, so 14 = 2x and x = 7.</explanation>
+  </question>
+  <question id="sat_math_062" level="2">
+    <prompt lang="en">A plant is 4 cm tall and grows 1.5 cm a week. Which gives its height h after w weeks?</prompt>
+    <answer correct="false">h = 1.5 + 4w</answer>
+    <answer correct="false">h = 5.5w</answer>
+    <answer correct="true">h = 4 + 1.5w</answer>
+    <answer correct="false">h = 4w - 1.5</answer>
+    <explanation lang="en">Start at 4 and add 1.5 for each week: h = 4 + 1.5w.</explanation>
+  </question>
+  <question id="sat_math_063" level="2">
+    <prompt lang="en">If √x = 7, what is the value of x?</prompt>
+    <answer correct="false">3.5</answer>
+    <answer correct="false">√7</answer>
+    <answer correct="false">14</answer>
+    <answer correct="true">49</answer>
+    <explanation lang="en">Square both sides: x = 7² = 49.</explanation>
+  </question>
+  <question id="sat_math_064" level="2">
+    <prompt lang="en">What are all the solutions of x² - 9 = 0?</prompt>
+    <answer correct="false">3 only</answer>
+    <answer correct="true">3 and -3</answer>
+    <answer correct="false">9 only</answer>
+    <answer correct="false">-3 only</answer>
+    <explanation lang="en">x² = 9 holds for both 3 and -3, because each of them squared is 9.</explanation>
+  </question>
+  <question id="sat_math_065" level="2">
+    <prompt lang="en">What is the value of 7⁰?</prompt>
+    <answer correct="true">1</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">1/7</answer>
+    <answer correct="false">0</answer>
+    <explanation lang="en">Any nonzero number raised to the power 0 equals 1.</explanation>
+  </question>
+  <question id="sat_math_066" level="2">
+    <prompt lang="en">What is the value of 2⁻³?</prompt>
+    <answer correct="true">1/8</answer>
+    <answer correct="false">1/6</answer>
+    <answer correct="false">-6</answer>
+    <answer correct="false">-8</answer>
+    <explanation lang="en">A negative exponent means a reciprocal: 2⁻³ = 1/2³ = 1/8.</explanation>
+  </question>
+  <question id="sat_math_067" level="2">
+    <prompt lang="en">Two similar triangles have a scale factor of 3. A side of the small one is 4. What is its match?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">4/3</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="en">Matching sides of similar figures are in proportion: 4 × 3 = 12.</explanation>
+  </question>
+  <question id="sat_math_068" level="2">
+    <prompt lang="en">A right triangle has legs 5 and 12. How long is the hypotenuse?</prompt>
+    <answer correct="false">17</answer>
+    <answer correct="false">11</answer>
+    <answer correct="false">15</answer>
+    <answer correct="true">13</answer>
+    <explanation lang="en">5² + 12² = 25 + 144 = 169, and √169 = 13.</explanation>
+  </question>
+  <question id="sat_math_069" level="2">
+    <prompt lang="en">At which point does the line y = 2x - 8 cross the x-axis?</prompt>
+    <answer correct="true">(4, 0)</answer>
+    <answer correct="false">(-4, 0)</answer>
+    <answer correct="false">(0, -8)</answer>
+    <answer correct="false">(8, 0)</answer>
+    <explanation lang="en">On the x-axis y = 0: 2x - 8 = 0, so x = 4.</explanation>
+  </question>
+  <question id="sat_math_070" level="2">
+    <prompt lang="en">If y = 2x and x + y = 12, what is the value of y?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">Substitute 2x for y: x + 2x = 12, so x = 4 and y = 8.</explanation>
+  </question>
+  <question id="sat_math_071" level="2">
+    <prompt lang="en">What is 0.5% of 400?</prompt>
+    <answer correct="false">0.2</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">200</answer>
+    <answer correct="false">20</answer>
+    <explanation lang="en">0.5% = 0.005, and 0.005 × 400 = 2.</explanation>
+  </question>
+  <question id="sat_math_072" level="2">
+    <prompt lang="en">The mean of 5 numbers is 12. What is their sum?</prompt>
+    <answer correct="false">17</answer>
+    <answer correct="false">2.4</answer>
+    <answer correct="true">60</answer>
+    <answer correct="false">7</answer>
+    <explanation lang="en">Sum = mean × number of values = 12 × 5 = 60.</explanation>
+  </question>
+  <question id="sat_math_073" level="2">
+    <prompt lang="en">What is the area of a circle with diameter 8?</prompt>
+    <answer correct="false">64π</answer>
+    <answer correct="false">4π</answer>
+    <answer correct="true">16π</answer>
+    <answer correct="false">8π</answer>
+    <explanation lang="en">The radius is half the diameter, 4, so the area is π · 4² = 16π.</explanation>
+  </question>
+  <question id="sat_math_074" level="2">
+    <prompt lang="en">What is the sum of the interior angles of a pentagon?</prompt>
+    <answer correct="false">720°</answer>
+    <answer correct="true">540°</answer>
+    <answer correct="false">360°</answer>
+    <answer correct="false">900°</answer>
+    <explanation lang="en">The sum is (n - 2) × 180°. For a pentagon: 3 × 180° = 540°.</explanation>
+  </question>
+  <question id="sat_math_075" level="2">
+    <prompt lang="en">A rectangle has perimeter 30 and length 9. What is its width?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">21</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">2(9 + w) = 30, so 9 + w = 15 and w = 6.</explanation>
+  </question>
+  <question id="sat_math_076" level="2">
+    <prompt lang="en">A linear function has f(1) = 5, f(2) = 8 and f(3) = 11. Which is f(x)?</prompt>
+    <answer correct="true">3x + 2</answer>
+    <answer correct="false">5x</answer>
+    <answer correct="false">x + 4</answer>
+    <answer correct="false">3x</answer>
+    <explanation lang="en">f rises by 3 at each step, so the slope is 3, and 3(1) + 2 = 5 gives the constant 2.</explanation>
+  </question>
+  <question id="sat_math_077" level="2">
+    <prompt lang="en">Which is equivalent to (x² + 3x) - (2x² - x)?</prompt>
+    <answer correct="false">3x² + 4x</answer>
+    <answer correct="false">-x² - 4x</answer>
+    <answer correct="true">-x² + 4x</answer>
+    <answer correct="false">-x² + 2x</answer>
+    <explanation lang="en">Distribute the minus sign: x² + 3x - 2x² + x = -x² + 4x.</explanation>
+  </question>
+  <question id="sat_math_078" level="2">
+    <prompt lang="en">On a map, 1 cm stands for 5 km. Two towns are 7.5 cm apart on the map. How far apart are they?</prompt>
+    <answer correct="true">37.5 km</answer>
+    <answer correct="false">75 km</answer>
+    <answer correct="false">1.5 km</answer>
+    <answer correct="false">35 km</answer>
+    <explanation lang="en">Multiply by the scale: 7.5 × 5 = 37.5 km.</explanation>
+  </question>
+  <question id="sat_math_079" level="2">
+    <prompt lang="en">If 5 is added to every value in a data set, what happens to the mean?</prompt>
+    <answer correct="false">It doubles</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="true">It also increases by 5</answer>
+    <answer correct="false">It increases by 5%</answer>
+    <explanation lang="en">Every value moves up by 5, so their average moves up by exactly 5 too.</explanation>
+  </question>
+  <question id="sat_math_080" level="2">
+    <prompt lang="en">Movie tickets cost $12 each. What is the greatest number of tickets $100 can buy?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">9</answer>
+    <answer correct="true">8</answer>
+    <explanation lang="en">100 ÷ 12 ≈ 8.33. Nine tickets would cost $108, so the most is 8.</explanation>
+  </question>
+  <question id="sat_math_081" level="3">
+    <prompt lang="en">If 2x + 3y = 12 and 4x - 3y = 6, what is the value of x?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4.5</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">Add the equations to cancel y: 6x = 18, so x = 3 (and y = 2).</explanation>
+  </question>
+  <question id="sat_math_082" level="3">
+    <prompt lang="en">How many solutions does the system 2x + 4y = 8 and x + 2y = 4 have?</prompt>
+    <answer correct="false">Exactly one</answer>
+    <answer correct="false">Exactly two</answer>
+    <answer correct="false">None</answer>
+    <answer correct="true">Infinitely many</answer>
+    <explanation lang="en">The first equation is exactly 2 times the second, so both describe the same line.</explanation>
+  </question>
+  <question id="sat_math_083" level="3">
+    <prompt lang="en">How many real solutions does x² - 4x + 7 = 0 have?</prompt>
+    <answer correct="false">Exactly two</answer>
+    <answer correct="false">Exactly one</answer>
+    <answer correct="true">None</answer>
+    <answer correct="false">Infinitely many</answer>
+    <explanation lang="en">The discriminant is b² - 4ac = 16 - 28 = -12. It is negative, so there is no real solution.</explanation>
+  </question>
+  <question id="sat_math_084" level="3">
+    <prompt lang="en">What is the vertex of the parabola y = (x - 3)² + 5?</prompt>
+    <answer correct="true">(3, 5)</answer>
+    <answer correct="false">(-3, 5)</answer>
+    <answer correct="false">(3, -5)</answer>
+    <answer correct="false">(5, 3)</answer>
+    <explanation lang="en">In vertex form y = a(x - h)² + k, the vertex is (h, k) = (3, 5).</explanation>
+  </question>
+  <question id="sat_math_085" level="3">
+    <prompt lang="en">A town of 2,000 people grows 5% per year. Which models its population P after t years?</prompt>
+    <answer correct="false">P = 2,000(1.5)^t</answer>
+    <answer correct="false">P = 2,000(5)^t</answer>
+    <answer correct="false">P = 2,000 + 5t</answer>
+    <answer correct="true">P = 2,000(1.05)^t</answer>
+    <explanation lang="en">Growing by 5% means multiplying by 1 + 0.05 = 1.05 every year.</explanation>
+  </question>
+  <question id="sat_math_086" level="3">
+    <prompt lang="en">A $20,000 car loses 15% of its value each year. What is it worth after 2 years?</prompt>
+    <answer correct="true">$14,450</answer>
+    <answer correct="false">$13,000</answer>
+    <answer correct="false">$17,000</answer>
+    <answer correct="false">$14,000</answer>
+    <explanation lang="en">Each year it keeps 85%: 20,000 × 0.85² = 14,450. Taking off $3,000 twice is the linear mistake.</explanation>
+  </question>
+  <question id="sat_math_087" level="3">
+    <prompt lang="en">A price rises 20% and then falls 20%. What is the overall change?</prompt>
+    <answer correct="false">No change</answer>
+    <answer correct="true">A net 4% decrease</answer>
+    <answer correct="false">A 4% increase</answer>
+    <answer correct="false">A 2% decrease</answer>
+    <explanation lang="en">1.2 × 0.8 = 0.96, so the final price is 96% of the original: a 4% decrease.</explanation>
+  </question>
+  <question id="sat_math_088" level="3">
+    <prompt lang="en">If f(x) = 2x + 1 and g(x) = x², what is f(g(3))?</prompt>
+    <answer correct="false">49</answer>
+    <answer correct="false">36</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">19</answer>
+    <explanation lang="en">First g(3) = 9, then f(9) = 2(9) + 1 = 19. Working the other way, g(f(3)) = 49.</explanation>
+  </question>
+  <question id="sat_math_089" level="3">
+    <prompt lang="en">What is the solution of √(x + 5) = x - 1?</prompt>
+    <answer correct="false">-1</answer>
+    <answer correct="false">4 and -1</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">4</answer>
+    <explanation lang="en">Squaring gives x² - 3x - 4 = 0, so x = 4 or -1. But -1 gives √4 = -2, which is false.</explanation>
+  </question>
+  <question id="sat_math_090" level="3">
+    <prompt lang="en">After a 25% discount, a jacket costs $30. What was the original price?</prompt>
+    <answer correct="false">$37.50</answer>
+    <answer correct="false">$45</answer>
+    <answer correct="true">$40</answer>
+    <answer correct="false">$22.50</answer>
+    <explanation lang="en">$30 is 75% of the original price, so the original is 30 ÷ 0.75 = $40.</explanation>
+  </question>
+  <question id="sat_math_091" level="3">
+    <prompt lang="en">In triangle ABC, DE ∥ BC with D on AB and E on AC. AD = 4, DB = 6, DE = 5. What is BC?</prompt>
+    <answer correct="false">15</answer>
+    <answer correct="false">7.5</answer>
+    <answer correct="true">12.5</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="en">Triangles ADE and ABC are similar with ratio AD/AB = 4/10, so BC = 5 × 10/4 = 12.5.</explanation>
+  </question>
+  <question id="sat_math_092" level="3">
+    <prompt lang="en">A circle has radius 6. How long is the arc of a 60° central angle?</prompt>
+    <answer correct="false">π</answer>
+    <answer correct="true">2π</answer>
+    <answer correct="false">3π</answer>
+    <answer correct="false">6π</answer>
+    <explanation lang="en">The arc is 60/360 of the circumference: (1/6) × 12π = 2π.</explanation>
+  </question>
+  <question id="sat_math_093" level="3">
+    <prompt lang="en">What is the area of a sector with radius 4 and central angle 90°?</prompt>
+    <answer correct="true">4π</answer>
+    <answer correct="false">2π</answer>
+    <answer correct="false">16π</answer>
+    <answer correct="false">8π</answer>
+    <explanation lang="en">90° is a quarter of the circle: (1/4) × π · 4² = 4π.</explanation>
+  </question>
+  <question id="sat_math_094" level="3">
+    <prompt lang="en">What are the center and radius of the circle (x - 2)² + (y + 1)² = 9?</prompt>
+    <answer correct="true">Center (2, -1), radius 3</answer>
+    <answer correct="false">Center (-2, 1), radius 3</answer>
+    <answer correct="false">Center (2, -1), radius 9</answer>
+    <answer correct="false">Center (-2, 1), radius 9</answer>
+    <explanation lang="en">The form (x - h)² + (y - k)² = r² has center (h, k) and radius r: here (2, -1) and √9 = 3.</explanation>
+  </question>
+  <question id="sat_math_095" level="3">
+    <prompt lang="en">In right triangle ABC the hypotenuse is 10 and the side opposite angle A is 6. What is sin A?</prompt>
+    <answer correct="false">3/4</answer>
+    <answer correct="false">5/3</answer>
+    <answer correct="true">3/5</answer>
+    <answer correct="false">4/5</answer>
+    <explanation lang="en">sin A = opposite ÷ hypotenuse = 6/10 = 3/5.</explanation>
+  </question>
+  <question id="sat_math_096" level="3">
+    <prompt lang="en">If sin 40° = cos k° and 0 &lt; k &lt; 90, what is k?</prompt>
+    <answer correct="true">50</answer>
+    <answer correct="false">45</answer>
+    <answer correct="false">40</answer>
+    <answer correct="false">140</answer>
+    <explanation lang="en">sin x° = cos(90 - x)°, so k = 90 - 40 = 50.</explanation>
+  </question>
+  <question id="sat_math_097" level="3">
+    <prompt lang="en">What is 135° in radians?</prompt>
+    <answer correct="true">3π/4</answer>
+    <answer correct="false">2π/3</answer>
+    <answer correct="false">5π/6</answer>
+    <answer correct="false">3π/5</answer>
+    <explanation lang="en">Multiply by π/180: 135π/180 = 3π/4.</explanation>
+  </question>
+  <question id="sat_math_098" level="3">
+    <prompt lang="en">Which data set has the greatest standard deviation?</prompt>
+    <answer correct="false">5, 5, 5</answer>
+    <answer correct="false">4, 5, 6</answer>
+    <answer correct="false">3, 5, 7</answer>
+    <answer correct="true">1, 5, 9</answer>
+    <explanation lang="en">All four sets have mean 5. The values 1, 5, 9 lie farthest from it, so they spread the most.</explanation>
+  </question>
+  <question id="sat_math_099" level="3">
+    <prompt lang="en">A poll finds 54% support with a margin of error of 3 percentage points. Which range is plausible?</prompt>
+    <answer correct="false">48% to 60%</answer>
+    <answer correct="true">51% to 57%</answer>
+    <answer correct="false">54% to 57%</answer>
+    <answer correct="false">50% to 58%</answer>
+    <explanation lang="en">The plausible range is the estimate minus and plus the margin of error: from 51% to 57%.</explanation>
+  </question>
+  <question id="sat_math_100" level="3">
+    <prompt lang="en">A random sample of 200 of a school's 1,500 students finds 40 who bike to school. Estimate the total.</prompt>
+    <answer correct="false">40</answer>
+    <answer correct="false">20</answer>
+    <answer correct="false">75</answer>
+    <answer correct="true">300</answer>
+    <explanation lang="en">40/200 = 20% of the sample bike, and 20% of 1,500 is 300.</explanation>
+  </question>
+  <question id="sat_math_101" level="3">
+    <prompt lang="en">24 of 60 juniors and 20 of 40 seniors take Spanish. A random Spanish student is picked. P(senior)?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">5/11</answer>
+    <answer correct="false">2/5</answer>
+    <answer correct="false">1/5</answer>
+    <explanation lang="en">There are 24 + 20 = 44 Spanish students, and 20 of them are seniors: 20/44 = 5/11.</explanation>
+  </question>
+  <question id="sat_math_102" level="3">
+    <prompt lang="en">Class A: 20 students, mean score 81. Class B: 30 students, mean 70. What is the combined mean?</prompt>
+    <answer correct="true">74.4</answer>
+    <answer correct="false">76</answer>
+    <answer correct="false">72</answer>
+    <answer correct="false">75</answer>
+    <explanation lang="en">Total = 20(81) + 30(70) = 3,720 points for 50 students, and 3,720 ÷ 50 = 74.4.</explanation>
+  </question>
+  <question id="sat_math_103" level="3">
+    <prompt lang="en">What is the slope of a line perpendicular to y = (2/3)x + 1?</prompt>
+    <answer correct="true">-3/2</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="false">3/2</answer>
+    <answer correct="false">-2/3</answer>
+    <explanation lang="en">Perpendicular slopes are negative reciprocals: flip 2/3 to 3/2 and change the sign.</explanation>
+  </question>
+  <question id="sat_math_104" level="3">
+    <prompt lang="en">What are the solutions of x² - 2x - 4 = 0?</prompt>
+    <answer correct="false">1 ± √3</answer>
+    <answer correct="false">-1 ± √5</answer>
+    <answer correct="true">1 ± √5</answer>
+    <answer correct="false">2 ± √5</answer>
+    <explanation lang="en">x = (2 ± √(4 + 16))/2 = (2 ± √20)/2 = 1 ± √5.</explanation>
+  </question>
+  <question id="sat_math_105" level="3">
+    <prompt lang="en">What is the sum of the solutions of 2x² - 7x + 3 = 0?</prompt>
+    <answer correct="true">7/2</answer>
+    <answer correct="false">3/2</answer>
+    <answer correct="false">-7/2</answer>
+    <answer correct="false">7</answer>
+    <explanation lang="en">The sum of the roots is -b/a = 7/2. (The roots are 3 and 1/2.)</explanation>
+  </question>
+  <question id="sat_math_106" level="3">
+    <prompt lang="en">For x ≠ 3, which is equivalent to (x² - 9)/(x - 3)?</prompt>
+    <answer correct="false">x - 3</answer>
+    <answer correct="true">x + 3</answer>
+    <answer correct="false">x² + 3</answer>
+    <answer correct="false">x + 9</answer>
+    <explanation lang="en">x² - 9 = (x - 3)(x + 3), and the factor (x - 3) cancels.</explanation>
+  </question>
+  <question id="sat_math_107" level="3">
+    <prompt lang="en">If f(x) = 3x - 4, for what value of x is f(x) = 11?</prompt>
+    <answer correct="false">29</answer>
+    <answer correct="false">7/3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="true">5</answer>
+    <explanation lang="en">Solve 3x - 4 = 11: 3x = 15, so x = 5. The number 29 is f(11), a different question.</explanation>
+  </question>
+  <question id="sat_math_108" level="3">
+    <prompt lang="en">If 2^(x + 1) = 32, what is x?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">16</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">32 = 2⁵, so x + 1 = 5 and x = 4.</explanation>
+  </question>
+  <question id="sat_math_109" level="3">
+    <prompt lang="en">Which is equivalent to (x + 3)(2x - 5)?</prompt>
+    <answer correct="false">2x² - x - 15</answer>
+    <answer correct="false">2x² - 15</answer>
+    <answer correct="true">2x² + x - 15</answer>
+    <answer correct="false">2x² + 11x - 15</answer>
+    <explanation lang="en">Multiply out: 2x² - 5x + 6x - 15 = 2x² + x - 15.</explanation>
+  </question>
+  <question id="sat_math_110" level="3">
+    <prompt lang="en">Adult tickets cost $8 and child tickets $5. 20 tickets sold for $130. How many were adult?</prompt>
+    <answer correct="false">14</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">With a adult tickets: 8a + 5(20 - a) = 130, so 3a = 30 and a = 10.</explanation>
+  </question>
+  <question id="sat_math_111" level="3">
+    <prompt lang="en">An isosceles triangle has a vertex angle of 40°. What is each base angle?</prompt>
+    <answer correct="false">140°</answer>
+    <answer correct="true">70°</answer>
+    <answer correct="false">40°</answer>
+    <answer correct="false">50°</answer>
+    <explanation lang="en">The two base angles are equal: (180 - 40) ÷ 2 = 70.</explanation>
+  </question>
+  <question id="sat_math_112" level="3">
+    <prompt lang="en">What is the volume of a cone with radius 3 and height 4?</prompt>
+    <answer correct="true">12π</answer>
+    <answer correct="false">4π</answer>
+    <answer correct="false">36π</answer>
+    <answer correct="false">48π</answer>
+    <explanation lang="en">V = (1/3)πr²h = (1/3)π · 9 · 4 = 12π. Without the 1/3 you get the cylinder, 36π.</explanation>
+  </question>
+  <question id="sat_math_113" level="3">
+    <prompt lang="en">A machine is worth V = 500(0.9)^t dollars after t years. What does 0.9 tell you?</prompt>
+    <answer correct="false">It loses $0.90 of value each year</answer>
+    <answer correct="false">It gains 9% in value each year</answer>
+    <answer correct="true">It loses 10% of its value every year</answer>
+    <answer correct="false">It loses 90% of its value each year</answer>
+    <explanation lang="en">Each year the value is multiplied by 0.9: it keeps 90% and loses 10%.</explanation>
+  </question>
+  <question id="sat_math_114" level="3">
+    <prompt lang="en">A value drops from 80 to 60. What is the percent change?</prompt>
+    <answer correct="false">A 20% decrease</answer>
+    <answer correct="false">A 75% decrease</answer>
+    <answer correct="true">A 25% decrease</answer>
+    <answer correct="false">A 33% decrease</answer>
+    <explanation lang="en">The drop is 20, and 20 ÷ 80 = 0.25, a 25% decrease. Divide by the starting value, 80.</explanation>
+  </question>
+  <question id="sat_math_115" level="3">
+    <prompt lang="en">On a quiz, 3 students scored 70, 4 scored 80 and 2 scored 90. What is the median score?</prompt>
+    <answer correct="false">75</answer>
+    <answer correct="false">70</answer>
+    <answer correct="true">80</answer>
+    <answer correct="false">90</answer>
+    <explanation lang="en">There are 9 scores, so the median is the 5th in order: 70, 70, 70, 80, 80, ... It is 80.</explanation>
+  </question>
+  <question id="sat_math_116" level="3">
+    <prompt lang="en">What is the distance between the points (1, 2) and (4, 6)?</prompt>
+    <answer correct="false">25</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">√7</answer>
+    <answer correct="false">7</answer>
+    <explanation lang="en">d = √((4 - 1)² + (6 - 2)²) = √(9 + 16) = √25 = 5.</explanation>
+  </question>
+  <question id="sat_math_117" level="3">
+    <prompt lang="en">What is the midpoint of the segment from (2, 8) to (6, -2)?</prompt>
+    <answer correct="false">(8, 6)</answer>
+    <answer correct="true">(4, 3)</answer>
+    <answer correct="false">(4, 5)</answer>
+    <answer correct="false">(2, 3)</answer>
+    <explanation lang="en">Average the coordinates: ((2 + 6)/2, (8 + (-2))/2) = (4, 3).</explanation>
+  </question>
+  <question id="sat_math_118" level="3">
+    <prompt lang="en">For x &gt; 0, which is equivalent to √(x³)?</prompt>
+    <answer correct="false">x^(1/6)</answer>
+    <answer correct="false">x⁶</answer>
+    <answer correct="false">x^(2/3)</answer>
+    <answer correct="true">x^(3/2)</answer>
+    <explanation lang="en">A square root is the power 1/2, so √(x³) = (x³)^(1/2) = x^(3/2).</explanation>
+  </question>
+  <question id="sat_math_119" level="3">
+    <prompt lang="en">h hours after sunset the temperature is T = 70 - 3h degrees. What does 70 represent?</prompt>
+    <answer correct="false">The hourly drop</answer>
+    <answer correct="false">The number of hours</answer>
+    <answer correct="false">The final temperature</answer>
+    <answer correct="true">The temperature at sunset</answer>
+    <explanation lang="en">At sunset h = 0, so T = 70. The 3 is the drop per hour.</explanation>
+  </question>
+  <question id="sat_math_120" level="3">
+    <prompt lang="en">If A = (1/2)bh, which gives h in terms of A and b?</prompt>
+    <answer correct="false">h = 2b/A</answer>
+    <answer correct="false">h = Ab/2</answer>
+    <answer correct="false">h = A/(2b)</answer>
+    <answer correct="true">h = 2A/b</answer>
+    <explanation lang="en">Multiply both sides by 2 to get 2A = bh, then divide by b: h = 2A/b.</explanation>
+  </question>
+  <question id="sat_math_121" level="4">
+    <prompt lang="en">The system 3x + ky = 7 and 6x + 8y = 5 has no solution. What is the value of k?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="en">Parallel lines need 3/6 = k/8, so k = 4. Then twice the first equation is 6x + 8y = 14, not 5.</explanation>
+  </question>
+  <question id="sat_math_122" level="4">
+    <prompt lang="en">If r and s are the solutions of x² - 7x + 10 = 0, what is r² + s²?</prompt>
+    <answer correct="false">69</answer>
+    <answer correct="false">49</answer>
+    <answer correct="true">29</answer>
+    <answer correct="false">39</answer>
+    <explanation lang="en">r + s = 7 and rs = 10, so r² + s² = (r + s)² - 2rs = 49 - 20 = 29. (The roots are 2 and 5.)</explanation>
+  </question>
+  <question id="sat_math_123" level="4">
+    <prompt lang="en">What is the remainder when p(x) = x³ - 2x² + 3x - 5 is divided by x - 2?</prompt>
+    <answer correct="false">-27</answer>
+    <answer correct="false">-1</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="en">By the remainder theorem, the remainder is p(2) = 8 - 8 + 6 - 5 = 1.</explanation>
+  </question>
+  <question id="sat_math_124" level="4">
+    <prompt lang="en">For a polynomial p, p(3) = 0. Which must be a factor of p(x)?</prompt>
+    <answer correct="false">3x</answer>
+    <answer correct="false">x</answer>
+    <answer correct="true">x - 3</answer>
+    <answer correct="false">x + 3</answer>
+    <explanation lang="en">By the factor theorem, p(a) = 0 means x - a is a factor, so x - 3 is a factor.</explanation>
+  </question>
+  <question id="sat_math_125" level="4">
+    <prompt lang="en">How is the graph of y = f(x - 2) + 3 related to the graph of y = f(x)?</prompt>
+    <answer correct="false">Right 2 and down 3</answer>
+    <answer correct="false">Left 2 and up 3</answer>
+    <answer correct="true">Right 2 and up 3</answer>
+    <answer correct="false">Left 2 and down 3</answer>
+    <explanation lang="en">Replacing x with x - 2 shifts the graph right 2, and adding 3 shifts it up 3.</explanation>
+  </question>
+  <question id="sat_math_126" level="4">
+    <prompt lang="en">y = x² and y = 2x + 3 meet at two points. What is the sum of their x-coordinates?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">-2</answer>
+    <explanation lang="en">x² = 2x + 3 gives x² - 2x - 3 = 0, so x = 3 or x = -1, and 3 + (-1) = 2.</explanation>
+  </question>
+  <question id="sat_math_127" level="4">
+    <prompt lang="en">An inscribed angle intercepts an arc of 110°. What is the measure of the angle?</prompt>
+    <answer correct="false">110°</answer>
+    <answer correct="false">70°</answer>
+    <answer correct="true">55°</answer>
+    <answer correct="false">220°</answer>
+    <explanation lang="en">An inscribed angle is half of the arc it intercepts: 110 ÷ 2 = 55.</explanation>
+  </question>
+  <question id="sat_math_128" level="4">
+    <prompt lang="en">What is the volume of a sphere with radius 3?</prompt>
+    <answer correct="false">27π</answer>
+    <answer correct="false">12π</answer>
+    <answer correct="false">108π</answer>
+    <answer correct="true">36π</answer>
+    <explanation lang="en">V = (4/3)πr³ = (4/3)π · 27 = 36π.</explanation>
+  </question>
+  <question id="sat_math_129" level="4">
+    <prompt lang="en">If cos x = 0.6 and x is an acute angle, what is sin x?</prompt>
+    <answer correct="false">0.36</answer>
+    <answer correct="true">0.8</answer>
+    <answer correct="false">0.64</answer>
+    <answer correct="false">0.4</answer>
+    <explanation lang="en">sin²x + cos²x = 1, so sin²x = 1 - 0.36 = 0.64 and sin x = 0.8.</explanation>
+  </question>
+  <question id="sat_math_130" level="4">
+    <prompt lang="en">What is the value of sin(5π/6)?</prompt>
+    <answer correct="false">-√3/2</answer>
+    <answer correct="false">-1/2</answer>
+    <answer correct="true">1/2</answer>
+    <answer correct="false">√3/2</answer>
+    <explanation lang="en">5π/6 is 150°, in the second quadrant, where sine is positive: sin 150° = sin 30° = 1/2.</explanation>
+  </question>
+  <question id="sat_math_131" level="4">
+    <prompt lang="en">A new value, 30, is added to the data 4, 6, 8, 10, 12. Which increases more?</prompt>
+    <answer correct="false">Neither changes</answer>
+    <answer correct="false">Both by the same amount</answer>
+    <answer correct="true">The mean</answer>
+    <answer correct="false">The median</answer>
+    <explanation lang="en">The mean goes from 8 to 70/6 ≈ 11.7, but the median only from 8 to 9. An outlier pulls the mean more.</explanation>
+  </question>
+  <question id="sat_math_132" level="4">
+    <prompt lang="en">Every value in a data set is multiplied by 2. What happens to the standard deviation?</prompt>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It increases by 2</answer>
+    <answer correct="true">It doubles</answer>
+    <answer correct="false">It is multiplied by 4</answer>
+    <explanation lang="en">Multiplying every value by 2 doubles each distance from the mean, so the standard deviation doubles.</explanation>
+  </question>
+  <question id="sat_math_133" level="4">
+    <prompt lang="en">What is the solution of x/(x - 2) = 2/(x - 2) + 3?</prompt>
+    <answer correct="false">x = 2</answer>
+    <answer correct="true">No solution</answer>
+    <answer correct="false">x = 3</answer>
+    <answer correct="false">x = -2</answer>
+    <explanation lang="en">Multiplying by x - 2 gives x = 2 + 3(x - 2), so x = 2. But x = 2 makes the denominators zero.</explanation>
+  </question>
+  <question id="sat_math_134" level="4">
+    <prompt lang="en">A population is P = 100(1.21)^t after t years. Which gives P after h half-years?</prompt>
+    <answer correct="false">100(0.605)^h</answer>
+    <answer correct="false">100(1.105)^h</answer>
+    <answer correct="true">100(1.1)^h</answer>
+    <answer correct="false">100(1.21)^(2h)</answer>
+    <explanation lang="en">t = h/2, so 1.21^(h/2) = (√1.21)^h = 1.1^h.</explanation>
+  </question>
+  <question id="sat_math_135" level="4">
+    <prompt lang="en">What is the vertex of the parabola y = 2x² - 8x + 3?</prompt>
+    <answer correct="false">(4, 3)</answer>
+    <answer correct="true">(2, -5)</answer>
+    <answer correct="false">(2, 3)</answer>
+    <answer correct="false">(-2, 27)</answer>
+    <explanation lang="en">x = -b/(2a) = 8/4 = 2, and y = 2(4) - 16 + 3 = -5.</explanation>
+  </question>
+  <question id="sat_math_136" level="4">
+    <prompt lang="en">What is the radius of the circle x² + y² - 6x + 4y = 12?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">25</answer>
+    <answer correct="false">√12</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">Complete the squares: (x - 3)² + (y + 2)² = 12 + 9 + 4 = 25, so r = 5.</explanation>
+  </question>
+  <question id="sat_math_137" level="4">
+    <prompt lang="en">How many distinct real zeros does p(x) = (x - 1)(x + 4)² have?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">The zeros are 1 and -4. The factor (x + 4)² gives -4 twice, but it is one distinct zero.</explanation>
+  </question>
+  <question id="sat_math_138" level="4">
+    <prompt lang="en">After a 25% increase, a price is $60. What was the price before the increase?</prompt>
+    <answer correct="false">$75</answer>
+    <answer correct="true">$48</answer>
+    <answer correct="false">$45</answer>
+    <answer correct="false">$35</answer>
+    <explanation lang="en">$60 is 125% of the old price, so it was 60 ÷ 1.25 = $48. Taking 25% off $60 gives $45, a trap.</explanation>
+  </question>
+  <question id="sat_math_139" level="4">
+    <prompt lang="en">A quantity starts at 50 and doubles every 3 years. Which gives the amount after t years?</prompt>
+    <answer correct="true">50(2)^(t/3)</answer>
+    <answer correct="false">50(3)^(t/2)</answer>
+    <answer correct="false">50 + 2(t/3)</answer>
+    <answer correct="false">50(2)^(3t)</answer>
+    <explanation lang="en">After t years there have been t/3 doublings, so the amount is 50 · 2^(t/3).</explanation>
+  </question>
+  <question id="sat_math_140" level="4">
+    <prompt lang="en">In right triangle ABC, tan A = 5/12. What is cos A?</prompt>
+    <answer correct="true">12/13</answer>
+    <answer correct="false">5/13</answer>
+    <answer correct="false">5/12</answer>
+    <answer correct="false">12/5</answer>
+    <explanation lang="en">Take opposite side 5 and adjacent side 12. The hypotenuse is 13, so cos A = 12/13.</explanation>
+  </question>
+  <question id="sat_math_141" level="4">
+    <prompt lang="en">Two similar triangles have sides in the ratio 2:5. The smaller has area 12. What is the larger area?</prompt>
+    <answer correct="true">75</answer>
+    <answer correct="false">150</answer>
+    <answer correct="false">30</answer>
+    <answer correct="false">48</answer>
+    <explanation lang="en">Areas scale by the square of the ratio: 12 × (5/2)² = 12 × 6.25 = 75.</explanation>
+  </question>
+  <question id="sat_math_142" level="4">
+    <prompt lang="en">A 30°-60°-90° triangle has hypotenuse 10. How long is the side opposite the 60° angle?</prompt>
+    <answer correct="false">15</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">5√3</answer>
+    <explanation lang="en">The sides are x, x√3 and 2x. Here 2x = 10, so x = 5 and the longer leg is 5√3.</explanation>
+  </question>
+  <question id="sat_math_143" level="4">
+    <prompt lang="en">The mean of 8 values is 20. If the value 6 is removed, what is the mean of the other 7?</prompt>
+    <answer correct="false">26</answer>
+    <answer correct="true">22</answer>
+    <answer correct="false">19</answer>
+    <answer correct="false">20</answer>
+    <explanation lang="en">The sum is 8 × 20 = 160. Without 6 it is 154, and 154 ÷ 7 = 22.</explanation>
+  </question>
+  <question id="sat_math_144" level="4">
+    <prompt lang="en">$1,000 earns 4% interest compounded yearly. To the nearest dollar, what is it after 3 years?</prompt>
+    <answer correct="false">$1,120</answer>
+    <answer correct="true">$1,125</answer>
+    <answer correct="false">$1,160</answer>
+    <answer correct="false">$1,064</answer>
+    <explanation lang="en">1,000 × 1.04³ = 1,124.86, about $1,125. Simple interest would give only $1,120.</explanation>
+  </question>
+  <question id="sat_math_145" level="4">
+    <prompt lang="en">If 9^x = 27, what is the value of x?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">1/3</answer>
+    <answer correct="false">2/3</answer>
+    <answer correct="true">3/2</answer>
+    <explanation lang="en">Write both as powers of 3: 3^(2x) = 3³, so 2x = 3 and x = 3/2.</explanation>
+  </question>
+  <question id="sat_math_146" level="4">
+    <prompt lang="en">Which is equivalent to (x² + 5x + 7)/(x + 2)?</prompt>
+    <answer correct="true">x + 3 + 1/(x + 2)</answer>
+    <answer correct="false">x + 3</answer>
+    <answer correct="false">x + 5 + 7/(x + 2)</answer>
+    <answer correct="false">x + 3 - 1/(x + 2)</answer>
+    <explanation lang="en">(x + 2)(x + 3) = x² + 5x + 6, which is 1 less than the numerator, so the remainder is 1.</explanation>
+  </question>
+  <question id="sat_math_147" level="4">
+    <prompt lang="en">Which inequality is equivalent to |2x - 1| &lt; 5?</prompt>
+    <answer correct="true">-2 &lt; x &lt; 3</answer>
+    <answer correct="false">-2 &lt; x &lt; 2</answer>
+    <answer correct="false">-3 &lt; x &lt; 2</answer>
+    <answer correct="false">x &lt; 3</answer>
+    <explanation lang="en">-5 &lt; 2x - 1 &lt; 5 gives -4 &lt; 2x &lt; 6, so -2 &lt; x &lt; 3.</explanation>
+  </question>
+  <question id="sat_math_148" level="4">
+    <prompt lang="en">A ball's height is h(t) = -16t² + 64t + 5 feet after t seconds. What is its greatest height?</prompt>
+    <answer correct="true">69</answer>
+    <answer correct="false">37</answer>
+    <answer correct="false">74</answer>
+    <answer correct="false">64</answer>
+    <explanation lang="en">The top is at the vertex, t = -b/(2a) = 64/32 = 2, and h(2) = -64 + 128 + 5 = 69 feet.</explanation>
+  </question>
+  <question id="sat_math_149" level="4">
+    <prompt lang="en">A line cuts two parallel lines. Same-side interior angles are (3x + 10)° and (2x + 20)°. Find x.</prompt>
+    <answer correct="false">10</answer>
+    <answer correct="false">40</answer>
+    <answer correct="false">34</answer>
+    <answer correct="true">30</answer>
+    <explanation lang="en">Same-side interior angles add up to 180°: 5x + 30 = 180, so x = 30. Setting them equal gives 10.</explanation>
+  </question>
+  <question id="sat_math_150" level="4">
+    <prompt lang="en">Point P is 13 from the center of a circle with radius 5. How long is a tangent segment from P?</prompt>
+    <answer correct="false">13</answer>
+    <answer correct="true">12</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">18</answer>
+    <explanation lang="en">The radius meets the tangent at 90°, so the tangent is √(13² - 5²) = √144 = 12.</explanation>
+  </question>
+  <question id="sat_math_151" level="4">
+    <prompt lang="en">A line of best fit is y = 2.5x + 40. At x = 8 the actual value is 58. What is the residual?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">60</answer>
+    <answer correct="false">58</answer>
+    <answer correct="true">-2</answer>
+    <explanation lang="en">Predicted: 2.5(8) + 40 = 60. Residual = actual - predicted = 58 - 60 = -2.</explanation>
+  </question>
+  <question id="sat_math_152" level="4">
+    <prompt lang="en">For x ≠ -2, which is equivalent to (x² - 4)/(x² + 4x + 4)?</prompt>
+    <answer correct="false">1/(x + 2)</answer>
+    <answer correct="true">(x - 2)/(x + 2)</answer>
+    <answer correct="false">-1/(4x)</answer>
+    <answer correct="false">x - 2</answer>
+    <explanation lang="en">Factor: (x - 2)(x + 2) over (x + 2)², then cancel one factor of (x + 2).</explanation>
+  </question>
+  <question id="sat_math_153" level="4">
+    <prompt lang="en">For f(x) = a · b^x with b &gt; 0, f(0) = 3 and f(2) = 48. What is f(1)?</prompt>
+    <answer correct="false">24</answer>
+    <answer correct="false">16</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">12</answer>
+    <explanation lang="en">f(0) = a = 3, and 3b² = 48 gives b = 4, so f(1) = 3 · 4 = 12.</explanation>
+  </question>
+  <question id="sat_math_154" level="4">
+    <prompt lang="en">Solution A is 10% salt and B is 30% salt. How many liters of B make 15 liters of 24% salt?</prompt>
+    <answer correct="false">7.5</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">4.5</answer>
+    <answer correct="true">10.5</answer>
+    <explanation lang="en">0.1(15 - b) + 0.3b = 0.24(15) = 3.6, so 1.5 + 0.2b = 3.6 and b = 10.5.</explanation>
+  </question>
+  <question id="sat_math_155" level="4">
+    <prompt lang="en">In a group, 40% own a cat, 30% own a dog and 10% own both. What percent own a cat or a dog?</prompt>
+    <answer correct="true">60%</answer>
+    <answer correct="false">70%</answer>
+    <answer correct="false">80%</answer>
+    <answer correct="false">50%</answer>
+    <explanation lang="en">P(cat or dog) = P(cat) + P(dog) - P(both) = 40% + 30% - 10% = 60%.</explanation>
+  </question>
+  <question id="sat_math_156" level="4">
+    <prompt lang="en">In a random sample of a city's adults, those who walk more sleep better. What can be concluded?</prompt>
+    <answer correct="false">Walking improves sleep everywhere</answer>
+    <answer correct="false">Walking causes better sleep</answer>
+    <answer correct="false">There is no link between them</answer>
+    <answer correct="true">Walking and sleep are linked in this city</answer>
+    <explanation lang="en">A random sample lets you extend the link to the whole city, but without random assignment you cannot claim cause.</explanation>
+  </question>
+  <question id="sat_math_157" level="4">
+    <prompt lang="en">How can the margin of error of a survey usually be made smaller?</prompt>
+    <answer correct="false">Use a smaller sample</answer>
+    <answer correct="false">Ask only volunteers</answer>
+    <answer correct="false">Round the results</answer>
+    <answer correct="true">Use a larger random sample</answer>
+    <explanation lang="en">The margin of error shrinks as a random sample grows, because larger samples vary less from the true value.</explanation>
+  </question>
+  <question id="sat_math_158" level="4">
+    <prompt lang="en">Which situation is best modeled by an exponential function?</prompt>
+    <answer correct="false">A taxi charging $3 per kilometer</answer>
+    <answer correct="true">A bank balance growing 3% each year</answer>
+    <answer correct="false">A salary rising $500 each year</answer>
+    <answer correct="false">A tank losing 2 liters each hour</answer>
+    <explanation lang="en">Growth by a fixed percent multiplies by the same factor each year, which is exponential. Fixed amounts are linear.</explanation>
+  </question>
+  <question id="sat_math_159" level="4">
+    <prompt lang="en">What is a speed of 30 meters per second in kilometers per hour?</prompt>
+    <answer correct="false">18</answer>
+    <answer correct="true">108</answer>
+    <answer correct="false">50</answer>
+    <answer correct="false">36</answer>
+    <explanation lang="en">An hour has 3,600 seconds and 1 km is 1,000 m: 30 × 3,600 ÷ 1,000 = 108.</explanation>
+  </question>
+  <question id="sat_math_160" level="4">
+    <prompt lang="en">In a circle of radius 4, a central angle of 2.5 radians cuts off an arc. How long is the arc?</prompt>
+    <answer correct="true">10</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">10π</answer>
+    <answer correct="false">20</answer>
+    <explanation lang="en">With the angle in radians, arc length = radius × angle = 4 × 2.5 = 10.</explanation>
+  </question>
+  <question id="sat_math_161" level="5">
+    <prompt lang="en">ax + 3y = 12 and 4x + by = 6 have infinitely many solutions. What is a + b?</prompt>
+    <answer correct="false">14</answer>
+    <answer correct="false">11</answer>
+    <answer correct="true">9.5</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="en">The first equation must be 2 times the second (12 = 2 × 6): a = 2 × 4 = 8 and 3 = 2b, so b = 1.5. a + b = 9.5.</explanation>
+  </question>
+  <question id="sat_math_162" level="5">
+    <prompt lang="en">For which value of c does x² - 8x + c = 0 have no real solutions?</prompt>
+    <answer correct="false">-20</answer>
+    <answer correct="false">0</answer>
+    <answer correct="false">16</answer>
+    <answer correct="true">17</answer>
+    <explanation lang="en">No real solutions needs b² - 4ac &lt; 0: 64 - 4c &lt; 0, so c &gt; 16. Only 17 works.</explanation>
+  </question>
+  <question id="sat_math_163" level="5">
+    <prompt lang="en">x² + bx + 25 = 0 has exactly one solution, and b &gt; 0. What is that solution?</prompt>
+    <answer correct="false">-10</answer>
+    <answer correct="true">-5</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="en">One solution means b² = 4 · 25 = 100, so b = 10. Then x² + 10x + 25 = (x + 5)² = 0 and x = -5.</explanation>
+  </question>
+  <question id="sat_math_164" level="5">
+    <prompt lang="en">For which positive k does the line y = kx - 1 meet the parabola y = x² at exactly one point?</prompt>
+    <answer correct="false">1/2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">x² = kx - 1 gives x² - kx + 1 = 0. One point means k² - 4 = 0, so k = 2.</explanation>
+  </question>
+  <question id="sat_math_165" level="5">
+    <prompt lang="en">The vertex of y = x² - 6x + k lies on the x-axis. What is the value of k?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">9</answer>
+    <answer correct="false">36</answer>
+    <explanation lang="en">The vertex is at x = 3, where y = 9 - 18 + k. On the x-axis y = 0, so k = 9.</explanation>
+  </question>
+  <question id="sat_math_166" level="5">
+    <prompt lang="en">The graph of f(x) = a(x - 3)² + 7 passes through (5, 19). What is the value of a?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">19 = a(5 - 3)² + 7 = 4a + 7, so 4a = 12 and a = 3.</explanation>
+  </question>
+  <question id="sat_math_167" level="5">
+    <prompt lang="en">An account grows as A = 800(1.44)^(t/2), with t in years. By what percent does it grow each year?</prompt>
+    <answer correct="true">20%</answer>
+    <answer correct="false">22%</answer>
+    <answer correct="false">44%</answer>
+    <answer correct="false">72%</answer>
+    <explanation lang="en">(1.44)^(t/2) = (√1.44)^t = 1.2^t, so it grows 20% a year. 44% is the growth every 2 years.</explanation>
+  </question>
+  <question id="sat_math_168" level="5">
+    <prompt lang="en">Which is equivalent to 2^(3x) · 4^x?</prompt>
+    <answer correct="false">8^(4x)</answer>
+    <answer correct="true">32^x</answer>
+    <answer correct="false">6^(4x)</answer>
+    <answer correct="false">2^(6x)</answer>
+    <explanation lang="en">4^x = 2^(2x), so the product is 2^(3x + 2x) = 2^(5x) = (2⁵)^x = 32^x.</explanation>
+  </question>
+  <question id="sat_math_169" level="5">
+    <prompt lang="en">x³ + kx² - 4x + 12 is divisible by x - 2. What is the value of k?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">1</answer>
+    <answer correct="true">-3</answer>
+    <explanation lang="en">Divisible by x - 2 means the value at x = 2 is 0: 8 + 4k - 8 + 12 = 0, so k = -3.</explanation>
+  </question>
+  <question id="sat_math_170" level="5">
+    <prompt lang="en">(ax + b)(2x + 3) = 6x² + 13x + 6 for all x. What is a + b?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">13</answer>
+    <answer correct="true">5</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="en">2a = 6 gives a = 3, and 3b = 6 gives b = 2. Check: 3a + 2b = 9 + 4 = 13. So a + b = 5.</explanation>
+  </question>
+  <question id="sat_math_171" level="5">
+    <prompt lang="en">The circle x² + y² + 8x - 6y + c = 0 has radius 6. What is the value of c?</prompt>
+    <answer correct="false">-36</answer>
+    <answer correct="true">-11</answer>
+    <answer correct="false">11</answer>
+    <answer correct="false">61</answer>
+    <explanation lang="en">Completing squares: (x + 4)² + (y - 3)² = 25 - c. So 25 - c = 36 and c = -11.</explanation>
+  </question>
+  <question id="sat_math_172" level="5">
+    <prompt lang="en">A circle has center (2, k), radius 3 and k &lt; 5. The line y = 5 is tangent to it. What is k?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">A tangent line is one radius away from the center: |5 - k| = 3. Since k &lt; 5, k = 2.</explanation>
+  </question>
+  <question id="sat_math_173" level="5">
+    <prompt lang="en">In right triangle ABC, the right angle is at C and sin A = 0.6. What is cos B?</prompt>
+    <answer correct="false">1.25</answer>
+    <answer correct="false">0.8</answer>
+    <answer correct="true">0.6</answer>
+    <answer correct="false">0.75</answer>
+    <explanation lang="en">A and B add up to 90°, so cos B = sin A = 0.6. Both equal BC/AB.</explanation>
+  </question>
+  <question id="sat_math_174" level="5">
+    <prompt lang="en">If sin θ = 3/5 and π/2 &lt; θ &lt; π, what is cos θ?</prompt>
+    <answer correct="true">-4/5</answer>
+    <answer correct="false">4/5</answer>
+    <answer correct="false">-3/4</answer>
+    <answer correct="false">3/4</answer>
+    <explanation lang="en">cos²θ = 1 - 9/25 = 16/25, so |cos θ| = 4/5. In the second quadrant cosine is negative.</explanation>
+  </question>
+  <question id="sat_math_175" level="5">
+    <prompt lang="en">What is the area of a regular hexagon with side length 4?</prompt>
+    <answer correct="false">48</answer>
+    <answer correct="false">6√3</answer>
+    <answer correct="false">96</answer>
+    <answer correct="true">24√3</answer>
+    <explanation lang="en">A regular hexagon is 6 equilateral triangles: 6 × (√3/4) × 4² = 24√3.</explanation>
+  </question>
+  <question id="sat_math_176" level="5">
+    <prompt lang="en">An equilateral triangle is inscribed in a circle of radius 6. What is its side length?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="true">6√3</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="en">For an equilateral triangle in a circle, side = r√3 = 6√3. (Each side is a chord of 120°.)</explanation>
+  </question>
+  <question id="sat_math_177" level="5">
+    <prompt lang="en">Two similar cylinders have radii 2 and 6. The smaller has volume 10π. What is the larger volume?</prompt>
+    <answer correct="true">270π</answer>
+    <answer correct="false">30π</answer>
+    <answer correct="false">60π</answer>
+    <answer correct="false">90π</answer>
+    <explanation lang="en">The scale factor is 3, so volumes scale by 3³ = 27: 10π × 27 = 270π.</explanation>
+  </question>
+  <question id="sat_math_178" level="5">
+    <prompt lang="en">The mean of 6 numbers is 10. A 7th number is added and the mean becomes 12. What is it?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="false">22</answer>
+    <answer correct="false">14</answer>
+    <answer correct="true">24</answer>
+    <explanation lang="en">The sum goes from 6 × 10 = 60 to 7 × 12 = 84, so the new number is 84 - 60 = 24.</explanation>
+  </question>
+  <question id="sat_math_179" level="5">
+    <prompt lang="en">A box has 4 red and 6 blue balls. Two are drawn without replacement. What is P(both red)?</prompt>
+    <answer correct="false">1/6</answer>
+    <answer correct="false">2/5</answer>
+    <answer correct="false">4/25</answer>
+    <answer correct="true">2/15</answer>
+    <explanation lang="en">P = (4/10) × (3/9) = 12/90 = 2/15. The answer 4/25 would fit drawing with replacement.</explanation>
+  </question>
+  <question id="sat_math_180" level="5">
+    <prompt lang="en">A is 25% more than B. By what percent is B less than A?</prompt>
+    <answer correct="false">80%</answer>
+    <answer correct="false">75%</answer>
+    <answer correct="false">25%</answer>
+    <answer correct="true">20%</answer>
+    <explanation lang="en">A = 1.25B, so B = A/1.25 = 0.8A. B is 20% less than A, not 25%.</explanation>
+  </question>
+  <question id="sat_math_181" level="5">
+    <prompt lang="en">x is 150% of y, and y is 40% of z. What percent of z is x?</prompt>
+    <answer correct="true">60%</answer>
+    <answer correct="false">6%</answer>
+    <answer correct="false">110%</answer>
+    <answer correct="false">190%</answer>
+    <explanation lang="en">x = 1.5y = 1.5(0.4z) = 0.6z, so x is 60% of z.</explanation>
+  </question>
+  <question id="sat_math_182" level="5">
+    <prompt lang="en">Machine A makes 120 parts in 3 hours; B makes 120 in 2 hours. Together, how long for 250 parts?</prompt>
+    <answer correct="false">2 hours</answer>
+    <answer correct="false">5 hours</answer>
+    <answer correct="false">3 hours</answer>
+    <answer correct="true">2.5 hours</answer>
+    <explanation lang="en">A makes 40 parts an hour and B makes 60, so together they make 100 an hour: 250 ÷ 100 = 2.5 hours.</explanation>
+  </question>
+  <question id="sat_math_183" level="5">
+    <prompt lang="en">For how many integers x is x² - 4x &lt; 0?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">x² - 4x = x(x - 4) &lt; 0 when 0 &lt; x &lt; 4, so x = 1, 2 or 3.</explanation>
+  </question>
+  <question id="sat_math_184" level="5">
+    <prompt lang="en">If x - 1/x = 3, what is the value of x² + 1/x²?</prompt>
+    <answer correct="false">7</answer>
+    <answer correct="false">9</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">Square both sides: x² - 2 + 1/x² = 9, so x² + 1/x² = 11.</explanation>
+  </question>
+  <question id="sat_math_185" level="5">
+    <prompt lang="en">The system y = x² + 2 and y = mx has no real solutions. Which could be the value of m?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">-3</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">x² - mx + 2 = 0 has no real roots when m² - 8 &lt; 0, that is |m| &lt; 2√2 ≈ 2.83. Only 2 qualifies.</explanation>
+  </question>
+  <question id="sat_math_186" level="5">
+    <prompt lang="en">How many solutions does |x - 4| = 2x + 1 have?</prompt>
+    <answer correct="false">Exactly two</answer>
+    <answer correct="false">Infinitely many</answer>
+    <answer correct="true">Exactly one</answer>
+    <answer correct="false">None</answer>
+    <explanation lang="en">x - 4 = 2x + 1 gives x = -5, but then 2x + 1 &lt; 0. 4 - x = 2x + 1 gives x = 1, which works.</explanation>
+  </question>
+  <question id="sat_math_187" level="5">
+    <prompt lang="en">A quadratic f has zeros 2 and 8, and f(0) = 32. What is f(5)?</prompt>
+    <answer correct="false">-9</answer>
+    <answer correct="false">18</answer>
+    <answer correct="true">-18</answer>
+    <answer correct="false">32</answer>
+    <explanation lang="en">f(x) = a(x - 2)(x - 8) and f(0) = 16a = 32, so a = 2. Then f(5) = 2(3)(-3) = -18.</explanation>
+  </question>
+  <question id="sat_math_188" level="5">
+    <prompt lang="en">Volunteers got a vitamin or placebo at random. The vitamin group had fewer colds. What is supported?</prompt>
+    <answer correct="true">The vitamin likely caused fewer colds</answer>
+    <answer correct="false">No causal conclusion is possible</answer>
+    <answer correct="false">Colds cause low vitamin levels</answer>
+    <answer correct="false">It works for every adult</answer>
+    <explanation lang="en">Random assignment supports cause and effect, but only for people like these volunteers, who were not a random sample.</explanation>
+  </question>
+  <question id="sat_math_189" level="5">
+    <prompt lang="en">A sector has radius 5 and a central angle of 2.4 radians. What is its area?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="false">15</answer>
+    <answer correct="true">30</answer>
+    <answer correct="false">60</answer>
+    <explanation lang="en">With the angle in radians, sector area = (1/2)r²θ = (1/2)(25)(2.4) = 30.</explanation>
+  </question>
+  <question id="sat_math_190" level="5">
+    <prompt lang="en">A triangle has sides 7, 24 and 25. What is the sine of its smallest angle?</prompt>
+    <answer correct="false">24/7</answer>
+    <answer correct="false">7/24</answer>
+    <answer correct="true">7/25</answer>
+    <answer correct="false">24/25</answer>
+    <explanation lang="en">7² + 24² = 25², so it is a right triangle. The smallest angle faces the side 7: sin = 7/25.</explanation>
+  </question>
+  <question id="sat_math_191" level="5">
+    <prompt lang="en">A line through (2, 5) is perpendicular to y = -(1/3)x + 4. What is its y-intercept?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="true">-1</answer>
+    <answer correct="false">5</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">The perpendicular slope is 3. y - 5 = 3(x - 2) gives y = 3x - 1, so the y-intercept is -1.</explanation>
+  </question>
+  <question id="sat_math_192" level="5">
+    <prompt lang="en">If 2a/b = 1/3, what is the value of 6b/a?</prompt>
+    <answer correct="true">36</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="en">2a/b = 1/3 gives a/b = 1/6, so b/a = 6 and 6b/a = 36.</explanation>
+  </question>
+  <question id="sat_math_193" level="5">
+    <prompt lang="en">What is the solution of √(2x + 7) + 4 = x?</prompt>
+    <answer correct="false">No solution</answer>
+    <answer correct="false">1 and 9</answer>
+    <answer correct="true">9</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">√(2x + 7) = x - 4. Squaring: x² - 10x + 9 = 0, so x = 1 or 9. x = 1 gives 3 = -3, false; x = 9 works.</explanation>
+  </question>
+  <question id="sat_math_194" level="5">
+    <prompt lang="en">A chord of length 24 is in a circle of radius 13. How far is the chord from the center?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">11</answer>
+    <explanation lang="en">The perpendicular from the center bisects the chord: √(13² - 12²) = √25 = 5.</explanation>
+  </question>
+  <question id="sat_math_195" level="5">
+    <prompt lang="en">An arc of length 3π is in a circle of radius 9. What is its central angle in degrees?</prompt>
+    <answer correct="true">60°</answer>
+    <answer correct="false">120°</answer>
+    <answer correct="false">3°</answer>
+    <answer correct="false">30°</answer>
+    <explanation lang="en">θ = arc ÷ radius = 3π/9 = π/3 radians, which is 60°.</explanation>
+  </question>
+  <question id="sat_math_196" level="5">
+    <prompt lang="en">A tank is 40% full. After 30 liters are added it is 70% full. What is its capacity?</prompt>
+    <answer correct="false">75 liters</answer>
+    <answer correct="true">100 liters</answer>
+    <answer correct="false">30 liters</answer>
+    <answer correct="false">43 liters</answer>
+    <explanation lang="en">The 30 liters fill 70% - 40% = 30% of the tank, so the capacity is 30 ÷ 0.3 = 100 liters.</explanation>
+  </question>
+  <question id="sat_math_197" level="5">
+    <prompt lang="en">A substance loses half its mass every 5 days. What fraction of it is left after 20 days?</prompt>
+    <answer correct="false">1/8</answer>
+    <answer correct="false">1/4</answer>
+    <answer correct="false">1/2</answer>
+    <answer correct="true">1/16</answer>
+    <explanation lang="en">20 days are 4 half-lives, so the fraction left is (1/2)⁴ = 1/16.</explanation>
+  </question>
+  <question id="sat_math_198" level="5">
+    <prompt lang="en">If 3x - y = 12, what is the value of 8^x / 2^y?</prompt>
+    <answer correct="false">16</answer>
+    <answer correct="true">4,096</answer>
+    <answer correct="false">64</answer>
+    <answer correct="false">512</answer>
+    <explanation lang="en">8^x = 2^(3x), so 8^x / 2^y = 2^(3x - y) = 2¹² = 4,096.</explanation>
+  </question>
+  <question id="sat_math_199" level="5">
+    <prompt lang="en">The parabola y = x² - 4x + k crosses the x-axis at two points 6 units apart. What is k?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="true">-5</answer>
+    <answer correct="false">-12</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">The roots are symmetric about x = 2 and 6 apart: -1 and 5. Their product is k = -5.</explanation>
+  </question>
+  <question id="sat_math_200" level="5">
+    <prompt lang="en">If cos x° = sin(2x - 30)° and both angles are acute, what is x?</prompt>
+    <answer correct="false">20</answer>
+    <answer correct="false">60</answer>
+    <answer correct="false">30</answer>
+    <answer correct="true">40</answer>
+    <explanation lang="en">cos A = sin B when A + B = 90: x + (2x - 30) = 90, so 3x = 120 and x = 40.</explanation>
+  </question>
+</question-bank>

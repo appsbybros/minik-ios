@@ -1,6 +1,25 @@
 import Foundation
 
-// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 6c38131), part 2 of 2: lines 1795-3467 (spec 16-one2).
+// Port of `ui/TripleShotOneOnOneFragment.kt` (Android 01d5c69; unchanged since 828407f), part 2 of 2: lines 1677-3455
+// (1672-3450 at 26e145b, 1665-3443 at 828407f, 1664-3441 at 35474fa, 1662-3419 at 111205e, 1658-3416 at b0a04a9, 1636-3383 at 6b21d6b, 1634-3389 at fea74ed, 1634-3359 at 8720cf8, 1634-3358
+// at 2ba5512) (spec 16-one2). Android 828407f: the phone's Back (on iOS the exit control) opens `confirmLeaveGame` too,
+// during play and while the question box is open; after the game it goes home. Android 35474fa (0497a72): "Exit game"
+// in the possession question box asks first (`confirmLeaveGame`: the
+// team pause window's kind, staying is the default; Back and a tap beside it keep playing), and `leaveToHome` closes
+// that window. Android 111205e (9b10934): the bot's score line (`formatBotScoreText`) is ui/ScoreCell: "name \u{00B7} score" on one line
+// when it fits the cell (in a right-to-left screen still isolated as a whole), otherwise the isolated name and the
+// score on a line of its own. Android b0a04a9 (7bcead3): the
+// first two times the computer has the ball in a match, the status line says how to defend
+// (minik_swish_one_on_one_defense_hint, DEFENSE_HINT_TIMES; the counter `defenseHintsShown` is a stored property of
+// part 1). Android 6b21d6b (d01feaf, cbbbcf9): a name in a sentence
+// is isolated in both languages (`bidiSafeName` = model/PlayerNameText.isolate, also inside the bot's score line); the
+// dunk ability counts the size score (`ratings.sizeRating`) where it counted the old height rating; the block rating
+// is the Blocking rating alone (height and jumping count as reach in the court, BlockRules); the court also gets the
+// real heights. Android fea74ed (524804f, 780d8e7): a ball knocked out of a dribble is a steal,
+// not a rebound (TripleShotCourtView.oneOnOneLastLooseBallStealerHuman picks the steal / ball-back messages);
+// fa940d5: after a basket the possession question card opens once the net has finished moving
+// (TripleShotCourtView.netSettleRemainingMs). Android 8720cf8 (36bb507): a pull-back that is not a finite number is no pull-back
+// (DeviceTilt.finiteOr in onPullBackChanged), and onMovementChanged ignores a tilt that is not a finite number.
 //
 // An extension of the class declared in TripleShotOneOnOneFragment.swift (DESIGN 2.9 / 2.10): methods, the static
 // companion constants and newInstance only; every stored property and every `override` lives in part 1. Kotlin
@@ -10,16 +29,16 @@ import Foundation
 // search, shot), the possession-question race, bidi and gendered-string helpers, HUD and score flashes, the end of
 // the match (winner, rematch, exit), the rating helpers and the companion object.
 //
-// Not ported: `applyHumanShootingRating` (L3271-3301, no caller: spec 16 sections 1.1 / 9.4).
-// iOS-only helper (area s-one2): `One2Regex`, the Kotlin `Regex(pattern)` + `replace(input) { }` pair used by
-// bidiSafeQuestionPrompt, over NSRegularExpression. Android's java.util.regex is ICU4C-backed (Android SDK
-// java/util/regex/Pattern.java: "Starting from Android 2.3 Gingerbread, ICU4C becomes the backend"; `\d` =
-// \p{IsDigit}, `\s` = \p{IsWhite_Space}) and NSRegularExpression is ICU too, so the Kotlin pattern is used unchanged
-// and matches exactly what the device matches.
+// Not ported: `applyHumanShootingRating` (L3180-3210 at fea74ed, no caller: spec 16 sections 1.1 / 9.4).
+// Android 2ba5512: player names in status, feedback and result lines go through bidiSafeName; the possession question
+// and its answers are whole (WholeText at questionPromptSp / questionAnswerSp), each new question starts the card's
+// oneOnOneQuestionScroll at the top (QuestionScroll), and QaTapLog logs answer taps in DEBUG builds.
+// Since Android bd01803 bidiSafeQuestionPrompt delegates to model/QuestionBidi, so the former iOS-only regex helper
+// (`One2Regex`, the Kotlin `Regex` arithmetic pattern) is gone with the Kotlin Regex.
 
 extension TripleShotOneOnOneFragment {
 
-    // MARK: - Automatic ball state (L1795-1904)
+    // MARK: - Automatic ball state (L1628-1738)
 
     func handleAutomaticBallState(state: TripleShotCourtView.OneOnOneBallState) {
         hideShotMeter()
@@ -56,7 +75,18 @@ extension TripleShotOneOnOneFragment {
             aiming = false
             shotInProgress = false
             sensor.prepareForMovement()
-            statusText.setText(res: R.string.minik_swish_one_on_one_rebound_you)
+            // A ball knocked out of a dribble is a steal, not a rebound.
+            switch courtView.oneOnOneLastLooseBallStealerHuman() {
+            case nil:
+                ALog.i("TRIPLE_PLAY", "humanPossession rebound")
+                statusText.setText(res: R.string.minik_swish_one_on_one_rebound_you)
+            case .some(true):
+                ALog.i("TRIPLE_PLAY", "humanPossession steal")
+                statusText.setText(res: R.string.minik_swish_one_on_one_steal_success)
+            case .some(false):
+                ALog.i("TRIPLE_PLAY", "humanPossession recovered")
+                statusText.setText(res: R.string.minik_swish_one_on_one_ball_back_you)
+            }
 
         case .BOT:
             humanDribblePickedUp = false
@@ -71,14 +101,26 @@ extension TripleShotOneOnOneFragment {
             aiming = false
             shotInProgress = false
             sensor.prepareForMovement()
-            statusText.text = getString(
-                genderedBotString(
+            let botStatus: AStringRes
+            switch courtView.oneOnOneLastLooseBallStealerHuman() {
+            case nil:
+                botStatus = genderedBotString(
                     maleRes: R.string.minik_swish_one_on_one_rebound_bot_male,
                     femaleRes: R.string.minik_swish_one_on_one_rebound_bot_female,
                     neutralRes: R.string.minik_swish_one_on_one_rebound_bot_neutral
-                ),
-                botProfile.displayName
-            )
+                )
+            case .some(false):
+                botStatus = genderedBotString(
+                    maleRes: R.string.minik_swish_one_on_one_stolen_by_bot_male,
+                    femaleRes: R.string.minik_swish_one_on_one_stolen_by_bot_female,
+                    neutralRes: R.string.minik_swish_one_on_one_stolen_by_bot_neutral
+                )
+            case .some(true):
+                botStatus = R.string.minik_swish_one_on_one_ball_back_bot
+            }
+            // Kotlin prints a Boolean? as true / false / null.
+            ALog.i("TRIPLE_PLAY", "botPossession loose stealerHuman=\(courtView.oneOnOneLastLooseBallStealerHuman().map { String($0) } ?? "null")")
+            statusText.text = getString(botStatus, bidiSafeName(raw: botProfile.displayName))
             // A real rebound continues from the place where it was caught; do not reset.
             scheduleBotPossession(alreadyHasBall: true, resetCheck: false)
 
@@ -127,7 +169,7 @@ extension TripleShotOneOnOneFragment {
         updateHud()
     }
 
-    // MARK: - TripleShotSensorController.Listener (L1906-1945)
+    // MARK: - TripleShotSensorController.Listener (L1740-1779)
 
     func onAimChanged(normalizedAim: Float) {
         if !aiming || shotInProgress || ended { return }
@@ -136,7 +178,7 @@ extension TripleShotOneOnOneFragment {
 
     func onPullBackChanged(normalizedPullBack: Float, armed: Bool) {
         if !aiming || shotInProgress || ended { return }
-        let pull = normalizedPullBack.coerceIn(0, 1.20)
+        let pull = DeviceTilt.finiteOr(normalizedPullBack, 0).coerceIn(0, 1.20)
         peakPullBackDuringAim = kmax(peakPullBackDuringAim, pull)
         courtView.setPullBack(normalized: pull)
 
@@ -168,22 +210,26 @@ extension TripleShotOneOnOneFragment {
         )
     }
 
-    // MARK: - Human release (L1947-2052)
+    // MARK: - Human release (L1781-1888)
 
     /// `releaseMs` and `movingEscape` are unused, as in Kotlin (they fed the dead applyHumanShootingRating).
+    /// `zone`: the Kotlin default `courtView.currentHumanShotZone()` is evaluated at the call; a Swift default cannot
+    /// read the view, so nil stands for "not passed" and is resolved first thing, exactly where Kotlin evaluates it.
     func releaseHumanShot(
         skill: ShotSkill,
         pullBack01: Float,
         releaseMs: Int64,
         movingEscape: Bool,
         shotChancePercent: Int? = nil,
-        finish: TripleShotCourtView.OneOnOneDriveFinish = TripleShotCourtView.OneOnOneDriveFinish.JUMPER
+        finish: TripleShotCourtView.OneOnOneDriveFinish = TripleShotCourtView.OneOnOneDriveFinish.JUMPER,
+        zone: ShotZone? = nil
     ) {
+        let zone = zone ?? courtView.currentHumanShotZone()
         if !aiming || shotInProgress || ended || !humanHasBall { return }
 
-        let zone = courtView.currentHumanShotZone()
+        // The number on the screen is exactly the number rolled.
         let chance =
-            (shotChancePercent ?? calculateHumanShotChance())
+            (shotChancePercent ?? humanBaseChance(finish: finish).toInt())
                 .coerceIn(Self.MIN_SHOT_CHANCE_PERCENT, Self.MAX_SHOT_CHANCE_PERCENT)
         shotSequence += 1
         let sequence = shotSequence
@@ -237,7 +283,7 @@ extension TripleShotOneOnOneFragment {
                         femaleRes: R.string.minik_swish_one_on_one_made_female,
                         neutralRes: R.string.minik_swish_one_on_one_made_neutral
                     ),
-                    self.playerName.kotlinIsBlank ? self.humanProfile.displayName : self.playerName,
+                    self.bidiSafeName(raw: self.playerName.kotlinIsBlank ? self.humanProfile.displayName : self.playerName),
                     self.pointsFor(zone: zone)
                 )
                 self.updateHud()
@@ -263,7 +309,7 @@ extension TripleShotOneOnOneFragment {
                             femaleRes: R.string.minik_swish_one_on_one_blocked_by_bot_female,
                             neutralRes: R.string.minik_swish_one_on_one_blocked_by_bot_neutral
                         ),
-                        self.botProfile.displayName
+                        self.bidiSafeName(raw: self.botProfile.displayName)
                     )
                 } else {
                     self.statusText.text = self.getString(
@@ -273,7 +319,7 @@ extension TripleShotOneOnOneFragment {
                             femaleRes: R.string.minik_swish_one_on_one_missed_rebound_female,
                             neutralRes: R.string.minik_swish_one_on_one_missed_rebound_neutral
                         ),
-                        self.playerName.kotlinIsBlank ? self.humanProfile.displayName : self.playerName
+                        self.bidiSafeName(raw: self.playerName.kotlinIsBlank ? self.humanProfile.displayName : self.playerName)
                     )
                 }
                 self.updateHud()
@@ -281,10 +327,11 @@ extension TripleShotOneOnOneFragment {
         }
     }
 
-    // MARK: - ROTATE movement (L2054-2083) and control mode (L2085-2116)
+    // MARK: - ROTATE movement (L1890-1919) and control mode (L1921-1952)
 
     func onMovementChanged(horizontal: Float, vertical: Float) {
         if controlMode != ControlMode.ROTATE || !isAdded || ended { return }
+        if !horizontal.isFinite || !vertical.isFinite { return }
         if possessionQuestionActive || checkTransitionActive || aiming || shotInProgress { return }
 
         let now = ASystem.nanoTime()
@@ -348,7 +395,7 @@ extension TripleShotOneOnOneFragment {
         // on devices without the full sensor set.
     }
 
-    // MARK: - Bot possession (L2118-2397)
+    // MARK: - Bot possession (L1954-2234)
 
     func scheduleBotPossession(
         alreadyHasBall: Bool,
@@ -360,6 +407,7 @@ extension TripleShotOneOnOneFragment {
         botPossessionSerial += 1
         let serial = botPossessionSerial
         botShotSearchAttempts = 0
+        botPossessionStartedAtMs = ASystemClock.elapsedRealtime()
         humanHasBall = false
         reboundActive = false
         aiming = false
@@ -377,9 +425,18 @@ extension TripleShotOneOnOneFragment {
         handler.postDelayed({ [weak self] in
             guard let self = self else { return }
             if !self.isAdded || self.ended || serial != self.botPossessionSerial || self.humanHasBall { return }
+            // The first two times the computer has the ball, say how to defend (owner 2026-12-04: "I couldn't steal.
+            // Not sure maybe how to do it.").
+            if self.defenseHintsShown < TripleShotOneOnOneFragment.DEFENSE_HINT_TIMES {
+                self.defenseHintsShown += 1
+                self.statusText.text = self.getString(R.string.minik_swish_one_on_one_defense_hint,
+                                                      self.bidiSafeName(raw: self.botProfile.displayName))
+            }
             self.startBotAttack(serial: serial)
         }, Self.BOT_POSSESSION_SETTLE_MS)
     }
+
+    // Kotlin L2042-2043 `private var defenseHintsShown = 0`: a stored property, declared in part 1.
 
     func startBotAttack(serial: Int64) {
         if ended || serial != botPossessionSerial || humanHasBall || reboundActive { return }
@@ -554,7 +611,7 @@ extension TripleShotOneOnOneFragment {
 
         statusText.text = getString(
             R.string.minik_swish_one_on_one_bot_searching_better_shot,
-            botProfile.displayName
+            bidiSafeName(raw: botProfile.displayName)
         )
 
         // `lateinit var improve: Runnable; improve = object : Runnable { ... }`
@@ -613,52 +670,57 @@ extension TripleShotOneOnOneFragment {
         botAttackRunnable = nil
     }
 
-    // MARK: - Bot shot (L2399-2567)
+    // MARK: - Bot shot (L2236-2411)
 
+    /** Seconds left of the computer's invisible attack budget for this possession. */
+    func botClockSecondsLeft() -> Float {
+        return ((Self.BOT_POSSESSION_BUDGET_MS - (ASystemClock.elapsedRealtime() - botPossessionStartedAtMs)).toFloat() / Float(1000))
+            .coerceAtLeast(0)
+    }
+
+    /**
+     * Owner item 3 (2026-11-30): "Unless there's a timer that is about to be over, they should try to get as
+     * close to the basket as they can. A free shot up to 1-1.5 m outside the 3-point line is OK for someone
+     * with a reasonable percentage from there, but not more." Distances are floor metres to the painted line
+     * (OneOnOneCourtLines); AiShotPolicy makes the call. Otherwise the computer keeps driving.
+     */
     func botShoot(serial: Int64) {
         if ended || serial != botPossessionSerial || humanHasBall { return }
 
-        var zone = courtView.currentBotShotZone()
         let botFinish = courtView.chooseOneOnOneBotDriveFinish(
             movementIntensity01: 0.82,
             dunkAbility: effectiveDunkAbility(profile: botProfile)
         )
-
-        // Do not repeat the same bad pull-up forever. A low-quality jumper gets one or more live
-        // attempts to improve position, and after a miss Maya becomes more willing to attack the
-        // rim if the defender is not immediately stopping the lane.
-        let previewChance = calculateBotShotChance(zone: zone, finish: botFinish)
-        let openLane = courtView.oneOnOneBotHasOpenRimLane()
-        let shouldSearchBetter =
-            botFinish == TripleShotCourtView.OneOnOneDriveFinish.JUMPER &&
-                !courtView.oneOnOneBotIsAtFinishRange() &&
-                (
-                    openLane ||
-                        (
-                            botShotSearchAttempts < Self.BOT_MAX_BETTER_SHOT_SEARCHES &&
-                                (previewChance < Self.BOT_MIN_ACCEPTABLE_JUMPER_CHANCE || botConsecutiveMisses >= 2)
-                        )
-                )
-
-        if shouldSearchBetter {
-            searchForBetterBotShot(serial: serial)
-            return
+        let clockLeft = botClockSecondsLeft()
+        let distanceM = courtView.oneOnOneDistanceToBasketM(human: false)
+        let lineM = courtView.oneOnOneThreeLineM(human: false)
+        if botFinish == TripleShotCourtView.OneOnOneDriveFinish.JUMPER {
+            let previewChance = calculateBotShotChance(zone: courtView.currentBotShotZone(), finish: botFinish)
+            let maySettle = AiShotPolicy.maySettleForJumper(
+                distanceM: distanceM,
+                threeLineM: lineM,
+                threePointRating: botProfile.ratings.threePoint,
+                midRangeRating: botProfile.ratings.midRange,
+                open01: 1 - courtView.oneOnOneBotShotContest01(),
+                clockSecondsLeft: clockLeft
+            )
+            let lastSeconds = clockLeft <= AiShotPolicy.LAST_SECONDS
+            let keepDriving =
+                !lastSeconds &&
+                    !courtView.oneOnOneBotIsAtFinishRange() &&
+                    (!maySettle || courtView.oneOnOneBotHasOpenRimLane() ||
+                        previewChance < Self.BOT_MIN_ACCEPTABLE_JUMPER_CHANCE)
+            if keepDriving {
+                searchForBetterBotShot(serial: serial)
+                return
+            }
         }
-
-        let finishSide: Float
-        if botFinish != TripleShotCourtView.OneOnOneDriveFinish.JUMPER &&
-            botConsecutiveMisses > 0 &&
-            botConsecutiveMisses % 2 == 1 {
-            finishSide = -botPreferredFinishSideSign
-        } else {
-            finishSide = botPreferredFinishSideSign
-        }
-        botPreferredFinishSideSign = finishSide
-        courtView.beginOneOnOneBotDriveFinish(
-            finish: botFinish,
-            preferredSideSign: finishSide
+        ALog.i(
+            "TRIPLE_PLAY",
+            "botShot finish=\(botFinish.name) distM=\(javaString(distanceM)) lineM=\(javaString(lineM)) " +
+                "clockLeft=\(javaString(clockLeft)) zone=\(courtView.currentBotShotZone().name)"
         )
-        zone = courtView.currentBotShotZone()
+
         shotInProgress = true
         phase = Phase.BALL_IN_FLIGHT
         switch botFinish {
@@ -669,7 +731,7 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_bot_aiming_female,
                     neutralRes: R.string.minik_swish_one_on_one_bot_aiming_neutral
                 ),
-                botProfile.displayName
+                bidiSafeName(raw: botProfile.displayName)
             )
         case .LAYUP:
             statusText.text = getString(
@@ -678,32 +740,38 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_bot_layup_female,
                     neutralRes: R.string.minik_swish_one_on_one_bot_layup_neutral
                 ),
-                botProfile.displayName
+                bidiSafeName(raw: botProfile.displayName)
             )
         case .DUNK:
-            statusText.text = getString(R.string.minik_swish_one_on_one_bot_dunk, botProfile.displayName)
+            statusText.text = getString(R.string.minik_swish_one_on_one_bot_dunk, bidiSafeName(raw: botProfile.displayName))
         }
         updateControls()
 
-        /*
-         * DUNK is not a jump-shot with a different label. It has its own close-finish animation:
-         * the ball stays with Maya's hand on the rise and is placed down through the rim. The only
-         * way an open dunk fails is a real timed human block before the ball reaches the cylinder.
-         *
-         * Until dedicated dunk art lands, CourtView deliberately reuses Maya's directional BLOCK
-         * sprite as the temporary high-arm dunk pose.
-         */
-        if botFinish == TripleShotCourtView.OneOnOneDriveFinish.DUNK {
+        switch botFinish {
+        // Owner item 10: one jump, the body flies to the rim with the ball in the hand (CourtView).
+        case .DUNK:
+            let zone = courtView.currentBotShotZone()
             courtView.animateOneOnOneBotDunk { [weak self] result in
                 self?.handleBotAttemptFinished(serial: serial, zone: zone, result: result)
             }
-            return
-        }
 
-        if botFinish == TripleShotCourtView.OneOnOneDriveFinish.JUMPER {
-            courtView.beginOneOnOneBotContestedJumperIfNeeded()
-        }
+        // Two quick steps to the rim, a jump toward it, the ball out of the hand at the top.
+        case .LAYUP:
+            let releaseInMs = courtView.beginOneOnOneBotLayupMotion()
+            handler.postDelayed({ [weak self] in
+                guard let self = self else { return }
+                if !self.isAdded || self.ended || serial != self.botPossessionSerial || self.humanHasBall ||
+                    self.reboundActive { return }
+                self.launchBotShot(serial: serial, botFinish: TripleShotCourtView.OneOnOneDriveFinish.LAYUP)
+            }, releaseInMs)
 
+        case .JUMPER:
+            launchBotShot(serial: serial, botFinish: TripleShotCourtView.OneOnOneDriveFinish.JUMPER)
+        }
+    }
+
+    func launchBotShot(serial: Int64, botFinish: TripleShotCourtView.OneOnOneDriveFinish) {
+        let zone = courtView.currentBotShotZone()
         let plan = botBrain.prepareTurn(
             question: Self.BOT_DUMMY_QUESTION,
             shotZone: zone,
@@ -747,7 +815,7 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_made_female,
                     neutralRes: R.string.minik_swish_one_on_one_made_neutral
                 ),
-                botProfile.displayName,
+                bidiSafeName(raw: botProfile.displayName),
                 pointsFor(zone: zone)
             )
             updateHud()
@@ -775,13 +843,13 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_missed_rebound_female,
                     neutralRes: R.string.minik_swish_one_on_one_missed_rebound_neutral
                 ),
-                botProfile.displayName
+                bidiSafeName(raw: botProfile.displayName)
             )
         }
         updateHud()
     }
 
-    // MARK: - Human possession (L2569-2602)
+    // MARK: - Human possession (L2413-2447)
 
     func takeHumanPossession(
         showMessage: Bool,
@@ -814,11 +882,12 @@ extension TripleShotOneOnOneFragment {
         phase = Phase.LIVE_OFFENSE
         sensor.prepareForMovement()
         courtView.oneOnOneGiveBallToHuman()
+        ALog.i("TRIPLE_PLAY", "humanPossession check")
         if showMessage { statusText.setText(res: R.string.minik_swish_one_on_one_your_ball) }
         updateHud()
     }
 
-    // MARK: - Possession-question race (L2604-3027)
+    // MARK: - Possession-question race (L2449-2876)
 
     func beginPossessionQuestion(
         fallbackHumanGetsBall: Bool,
@@ -826,6 +895,7 @@ extension TripleShotOneOnOneFragment {
     ) {
         resetTouchPointerState()
         hideShotMeter()
+        hideShotResult()
         stopBotAttack()
         if let r = botQuestionRunnable { handler.removeCallbacks(r) }
         botQuestionRunnable = nil
@@ -852,9 +922,20 @@ extension TripleShotOneOnOneFragment {
         possessionQuestionActive = true
         possessionQuestionRound += 1
         questionTitle.text = reasonText
-        questionCard.visibility = AView.VISIBLE
-        showNextPossessionQuestion()
         updateHud()
+        // After a basket the card waits until the net has finished moving (owner, 2026-12-03: it opened 0.4 s after
+        // the score and hid the net); play is already stopped and the score message shows meanwhile.
+        let round = possessionQuestionRound
+        // Kotlin `val open = Runnable { ... }` (`open` is a Swift keyword, so the local is named openCard).
+        let openCard = ARunnable { [weak self] in
+            guard let self else { return }
+            if !isAdded || ended || !possessionQuestionActive || round != possessionQuestionRound { return }
+            questionCard.visibility = AView.VISIBLE
+            showNextPossessionQuestion()
+            updateHud()
+        }
+        let netWaitMs = courtView.netSettleRemainingMs()
+        if netWaitMs > 0 { handler.postDelayed(openCard, netWaitMs) } else { openCard.run() }
     }
 
     func currentPossessionQuestion() -> TripleShotQuestion? {
@@ -876,9 +957,11 @@ extension TripleShotOneOnOneFragment {
         pendingQuestionWinnerHuman = nil
         pendingQuestionNeedsAnother = false
         questionContinueButton.visibility = AView.GONE
-        questionPrompt.text = bidiSafeQuestionPrompt(raw: question.prompt)
+        WholeText.question(questionPrompt, bidiSafeQuestionPrompt(raw: question.prompt), questionPromptSp())
         questionFeedback.setText(res: R.string.minik_swish_one_on_one_question_first_correct)
         resetQuestionAnswerStyles(question: question)
+        if let questionScroll: AScrollView = view?.findViewById(R.id.oneOnOneQuestionScroll) { QuestionScroll.newQuestion(questionScroll) }
+        QaTapLog.questionShown("1v1", questionButtons)
 
         if let r = botQuestionRunnable { handler.removeCallbacks(r) }
         botQuestionRunnable = nil
@@ -1000,6 +1083,7 @@ extension TripleShotOneOnOneFragment {
     }
 
     func submitHumanPossessionAnswer(index: Int) {
+        QaTapLog.log("1v1 answer \(index) click active=\(possessionQuestionActive) answered=\(humanAnsweredCurrentQuestion)")
         if !possessionQuestionActive || possessionQuestions.isEmpty || humanAnsweredCurrentQuestion { return }
         guard let question = currentPossessionQuestion() else { return }
         // If the app was backgrounded/suspended, delayed Handler callbacks may not have had a
@@ -1085,8 +1169,21 @@ extension TripleShotOneOnOneFragment {
             button.backgroundTintList = AColorStateList.valueOf(AColor.argb(238, 255, 255, 255))
             button.strokeColor = AColorStateList.valueOf(AColor.rgb(104, 178, 170))
             button.setTextColor(AColor.rgb(26, 45, 49))
-            if let answer = answer { button.text = answer.text }
+            if let answer = answer { WholeText.question(button, answer.text, questionAnswerSp()) }
         }
+    }
+
+    func isLandscapeLayout() -> Bool {
+        return resources.configuration.orientation == AConfiguration.ORIENTATION_LANDSCAPE
+    }
+
+    /** The question card's sizes in fragment_triple_shot_one_on_one.xml (layout and layout-land). */
+    func questionPromptSp() -> Float {
+        return isLandscapeLayout() ? 15 : 17
+    }
+
+    func questionAnswerSp() -> Float {
+        return isLandscapeLayout() ? 12 : 14
     }
 
     func revealQuestionAnswer(question: TripleShotQuestion, selectedIndex: Int? = nil) {
@@ -1102,7 +1199,7 @@ extension TripleShotOneOnOneFragment {
                 button.setTextColor(AColor.rgb(20, 92, 48))
                 // Kotlin `startsWith("✓ ")` compares UTF-16 units.
                 if !button.text.utf16.starts(with: Self.ONE2_CHECK_MARK_PREFIX.utf16) {
-                    button.text = Self.ONE2_CHECK_MARK_PREFIX + button.text
+                    WholeText.show(button, Self.ONE2_CHECK_MARK_PREFIX + button.text, questionAnswerSp())
                 }
             } else if selectedIndex == index {
                 button.backgroundTintList = AColorStateList.valueOf(AColor.rgb(255, 145, 159))
@@ -1248,7 +1345,7 @@ extension TripleShotOneOnOneFragment {
         }
     }
 
-    // MARK: - Bidi and gendered strings (L3029-3078)
+    // MARK: - Bidi and gendered strings (L2963-3000 at 111205e)
 
     func isRtlUi() -> Bool {
         // `(ConfigurationCompat.getLocales(resources.configuration)[0] ?: Locale.getDefault()).language.orEmpty()`
@@ -1257,35 +1354,24 @@ extension TripleShotOneOnOneFragment {
         return language == "he" || language == "iw" || language == "ar"
     }
 
-    /**
-     * Keep an English/Latin character name stable inside an RTL sentence without renaming the
-     * actual roster identity. LRI/PDI are invisible Unicode direction isolates.
-     */
+    /** A name inside a sentence, in both languages ([PlayerNameText]). */
     func bidiSafeName(raw: String) -> String {
-        // `raw.any { it in 'A'..'Z' || it in 'a'..'z' }` over UTF-16 units.
-        if isRtlUi() && raw.utf16.contains(where: { ($0 >= 0x41 && $0 <= 0x5A) || ($0 >= 0x61 && $0 <= 0x7A) }) {
-            return Self.ONE2_LRI + raw + Self.ONE2_PDI
-        } else {
-            return raw
-        }
+        return PlayerNameText.isolate(name: raw)
     }
 
     /**
-     * Android's bidi algorithm can visually reverse "15 - 8" inside a Hebrew sentence even when
-     * the repository string is correct. Isolate arithmetic runs as LTR while leaving Hebrew RTL.
+     * Android's bidi algorithm can visually reverse "15 - 8" or "p.getX()" inside a Hebrew sentence. The
+     * repository already isolates arithmetic, code and Latin runs as LTR; repeating it here is harmless.
      */
     func bidiSafeQuestionPrompt(raw: String) -> String {
-        if !isRtlUi() { return raw }
-        let arithmetic = One2Regex(Self.ONE2_ARITHMETIC_PATTERN)
-        return arithmetic.replace(raw) { match in Self.ONE2_LRI + match + Self.ONE2_PDI }
+        return QuestionBidi.forDisplay(text: raw, rtl: isRtlUi())
     }
 
+    /** "name \u{00B7} score", or the name with the score on its own line when that does not fit ([ScoreCell]). */
     func formatBotScoreText(name: String, score: Int) -> String {
-        if isRtlUi() {
-            return Self.ONE2_LRI + name + " \u{00B7} " + String(score) + Self.ONE2_PDI
-        } else {
-            return name + " \u{00B7} " + String(score)
-        }
+        let text = ScoreCell.text(botScoreText, name, "\(score)", " \u{00B7} ")
+        // Kotlin `'\n' !in text`.
+        return isRtlUi() && !text.utf16.contains(0x0A) ? Self.ONE2_LRI + text + Self.ONE2_PDI : text
     }
 
     /// Kotlin `neutralRes: Int = maleRes`: nil stands for "not passed" (a Swift default cannot read another parameter).
@@ -1315,7 +1401,7 @@ extension TripleShotOneOnOneFragment {
         )
     }
 
-    // MARK: - HUD (L3080-3152)
+    // MARK: - HUD (L3002-3074 at 111205e)
 
     func updateHud() {
         humanScoreText.text = getString(
@@ -1405,7 +1491,7 @@ extension TripleShotOneOnOneFragment {
         return text
     }
 
-    // MARK: - Match end (L3154-3248)
+    // MARK: - Match end (L3000-3109)
 
     func checkWinner() -> Bool {
         let winnerOrNull: TripleShotCharacterProfile?
@@ -1419,6 +1505,7 @@ extension TripleShotOneOnOneFragment {
         guard let winner = winnerOrNull else { return false }
 
         hideShotMeter()
+        hideShotResult()
         BasketballSoundscape.result(activity: requireActivity(), won: humanScore >= Self.SCORE_TO_WIN, gap: abs(humanScore - botScore))
         ended = true
         phase = Phase.GAME_OVER
@@ -1437,7 +1524,7 @@ extension TripleShotOneOnOneFragment {
                     femaleRes: R.string.minik_swish_one_on_one_bot_wins_female,
                     neutralRes: R.string.minik_swish_one_on_one_bot_wins_neutral
                 ),
-                winner.displayName
+                bidiSafeName(raw: winner.displayName)
             )
         }
         resultScore.text = getString(
@@ -1456,10 +1543,9 @@ extension TripleShotOneOnOneFragment {
                 card.layoutParams = lp
             }
         }
-        // Kotlin `findViewById<TripleShotButton>(...)?.apply { ... }`: the landscape layout's home button is a plain
-        // MaterialButton, where Android's implied cast throws ClassCastException; here the typed lookup yields nil
-        // and the button keeps its layout style.
-        if let home: TripleShotButton = view?.findViewById(R.id.oneOnOneHomeButton) {
+        // Landscape uses a plain MaterialButton here: casting to TripleShotButton crashed every landscape game end
+        // (Android 2150c8c). Both layouts' Home buttons are MaterialButtons, so the lookup is typed as one.
+        if let home: AButton = view?.findViewById(R.id.oneOnOneHomeButton) {
             home.backgroundTintList = AColorStateList.valueOf(AColor.parseColor("#E91E63")); home.setTextColor(AColor.WHITE)
         }
         resultOverlay.visibility = AView.VISIBLE
@@ -1470,6 +1556,7 @@ extension TripleShotOneOnOneFragment {
         BasketballSoundscape.scene(activity: requireActivity(), value: BasketballSoundscape.Scene.COURT)
         BasketballSoundscape.effect(context: requireContext(), kind: BasketballSoundscape.Effect.WHISTLE)
         hideShotMeter()
+        hideShotResult()
         humanScore = 0
         botScore = 0
         botShotSearchAttempts = 0
@@ -1499,8 +1586,8 @@ extension TripleShotOneOnOneFragment {
             humanStrengthRating: humanProfile.ratings.strength,
             botSpeedRating: botProfile.ratings.speed,
             humanSpeedRating: humanProfile.ratings.speed,
-            botHeightRating: botProfile.ratings.height,
-            humanHeightRating: humanProfile.ratings.height,
+            botHeightRating: botProfile.ratings.sizeRating,
+            humanHeightRating: humanProfile.ratings.sizeRating,
             botBallHandlingRating: botProfile.ratings.ballHandling,
             humanBallHandlingRating: humanProfile.ratings.ballHandling,
             botDefenseRating: botProfile.ratings.defense,
@@ -1512,13 +1599,35 @@ extension TripleShotOneOnOneFragment {
             botWeightRating: botProfile.ratings.weight,
             humanWeightRating: humanProfile.ratings.weight,
             botJumpRating: botProfile.ratings.jumping,
-            humanJumpRating: humanProfile.ratings.jumping
+            humanJumpRating: humanProfile.ratings.jumping,
+            defenseLevel: defenseLevel,
+            botHeightM: botProfile.ratings.heightM,
+            humanHeightM: humanProfile.ratings.heightM
         )
         syncSensorForControlMode()
         takeHumanPossession(showMessage: true)
     }
 
+    /**
+     * Exit game in the question box asks first, and staying is the default (lead 2026-12-06): once you answer, "Got it \u{2014}
+     * continue game" appears where Exit game was, so a quick second tap left the game at once. The same kind of window as
+     * the team game's pause (keep playing, or Exit game); Back and tapping beside it keep playing too. The phone's Back
+     * opens it as well, during play and while the question box is open (owner 2026-12-06); after the game it goes home.
+     */
+    func confirmLeaveGame() {
+        if ended { leaveToHome(); return }
+        if leaveDialog?.isShowing == true { return }
+        leaveDialog = AAppCompatAlertDialog.Builder(requireContext())
+            .setTitle(res: R.string.minik_swish_one_on_one_leave_title)
+            .setMessage(res: R.string.minik_swish_one_on_one_leave_message)
+            .setPositiveButton(res: R.string.minik_swish_one_on_one_leave_stay, nil)
+            .setNegativeButton(res: R.string.minik_swish_one_on_one_exit_game) { [weak self] _, _ in self?.leaveToHome() }
+            .show()
+    }
+
     func leaveToHome() {
+        leaveDialog?.dismiss()
+        leaveDialog = nil
         ended = true
         phase = Phase.GAME_OVER
         stopBotAttack()
@@ -1526,39 +1635,37 @@ extension TripleShotOneOnOneFragment {
         (parentFragment as? TripleShotHostFragment)?.backToHome()
     }
 
-    // MARK: - Rating helpers (L3250-3303)
+    // MARK: - Rating helpers (L3111-3164)
 
     func pointsFor(zone: ShotZone) -> Int {
         return zone == ShotZone.THREE_POINT ? 3 : 2
     }
 
     func effectiveDunkAbility(profile: TripleShotCharacterProfile) -> Int {
-        // `(dunking * 0.70f + jumping * 0.20f + height * 0.10f).toInt().coerceIn(0, 100)`, Float, left to right.
+        // `(dunking * 0.70f + jumping * 0.20f + sizeRating * 0.10f).toInt().coerceIn(0, 100)`, Float, left to right.
         var ability = profile.ratings.dunking.toFloat() * Float(0.70)
         ability = ability + profile.ratings.jumping.toFloat() * Float(0.20)
-        ability = ability + profile.ratings.height.toFloat() * Float(0.10)
+        ability = ability + profile.ratings.sizeRating.toFloat() * Float(0.10)
         return ability
             .toInt()
             .coerceIn(0, 100)
     }
 
+    /**
+     * The Blocking rating. Height and Jumping are no longer mixed in: they count as real reach in the court
+     * (BlockRules, owner 2026-12-03), so they would count twice.
+     */
     func effectiveBlock(profile: TripleShotCharacterProfile) -> Int {
-        // `(blocking * 0.60f + height * 0.22f + jumping * 0.18f).toInt().coerceIn(0, 100)`, Float, left to right.
-        var block = profile.ratings.blocking.toFloat() * Float(0.60)
-        block = block + profile.ratings.height.toFloat() * Float(0.22)
-        block = block + profile.ratings.jumping.toFloat() * Float(0.18)
-        return block
-            .toInt()
-            .coerceIn(0, 100)
+        return profile.ratings.blocking.coerceIn(0, 100)
     }
 
-    // L3271-3301 applyHumanShootingRating: no caller (the old rating-scaled error model), not ported.
+    // L3132-3162 applyHumanShootingRating: no caller (the old rating-scaled error model), not ported.
 
     func dp(value: Float) -> Float {
         return value * resources.displayMetrics.density
     }
 
-    // MARK: - Companion object (L3305-3466)
+    // MARK: - Companion object (L3166-3340)
 
     static let ARG_PLAYER_NAME = "one_on_one_player_name"
     static let ARG_HUMAN_CHARACTER_ID = "one_on_one_human_character"
@@ -1567,6 +1674,8 @@ extension TripleShotOneOnOneFragment {
     static let ARG_COURT_ID = "one_on_one_court_id"
     static let ARG_SEED = "one_on_one_seed"
     static let ARG_CATEGORIES = "one_on_one_categories"
+    static let ARG_TOPICS = "one_on_one_topics"
+    static let ARG_DEFENSE_LEVEL = "one_on_one_defense_level"
 
     static let SCORE_TO_WIN = 11
     static let POSSESSION_HANDOFF_MS: Int64 = 560
@@ -1610,7 +1719,8 @@ extension TripleShotOneOnOneFragment {
     static let SHOT_METER_FINISH_SETTLE_MS: Int64 = 330
     static let SHOT_METER_POSE_TO_SET_MS: Int64 = 520
     static let SHOT_METER_FINISH_POSE_TO_SET_MS: Int64 = 360
-    static let MIN_SHOT_CHANCE_PERCENT = 8
+    // Same limits as ShotRelease.chance: the shown % is the rolled %.
+    static let MIN_SHOT_CHANCE_PERCENT = 5
     static let MAX_SHOT_CHANCE_PERCENT = 95
     // The visible human meter still caps at 95. An uncontested AI layup/dunk can be closer
     // to automatic so abandoning the rim is punished like real basketball.
@@ -1622,6 +1732,14 @@ extension TripleShotOneOnOneFragment {
     static let BOT_BETTER_SHOT_HARD_MAX_STEPS = 54
     static let BOT_BETTER_SHOT_SEARCH_TICK_MS: Int64 = 46
     static let SHOT_ESCAPE_DRAG_DP: Float = 30
+    static let RELEASE_METER_TICK_MS: Int64 = 16
+    /** The big % stays up while the ball flies (about 1-1.35 s). */
+    static let SHOT_RESULT_VISIBLE_MS: Int64 = 1800
+    /** A fadeaway's drift away from the defender takes 40% off the contest, but it is 4 points harder. */
+    static let FADEAWAY_CONTEST_SCALE: Float = 0.6
+    static let FADEAWAY_DIFFICULTY_PENALTY: Float = 4
+    /** The computer's invisible attack budget per possession; a long shot is allowed only near its end. */
+    static let BOT_POSSESSION_BUDGET_MS: Int64 = 12_000
     static let SHOT_FADE_DRAG_DP: Float = 34
     static let HUMAN_SHOT_ROLL_SALT: Int64 = 0x53484F5448554D41
     static let BOT_SHOT_ROLL_SALT: Int64 = 0x53484F54424F5453
@@ -1664,6 +1782,8 @@ extension TripleShotOneOnOneFragment {
 
     static let TAP_MAX_DURATION_MS: Int64 = 190
     static let TAP_MOVE_SLOP_DP: Float = 9
+    /** The defence hint shows on the computer's first possessions of a match only. */
+    static let DEFENSE_HINT_TIMES = 2
     static let PRESS_TO_AIM_CANCEL_SLOP_DP: Float = 13
     static let PRESS_TO_AIM_START_MS: Int64 = 210
     static let DOUBLE_TAP_MAX_GAP_MS: Int64 = 285
@@ -1715,10 +1835,16 @@ extension TripleShotOneOnOneFragment {
         arguments.putString(ARG_GAME_ORIENTATION, config.gameOrientation.name)
         arguments.putString(ARG_COURT_ID, config.courtId)
         arguments.putLong(ARG_SEED, config.seed)
+        arguments.putString(ARG_DEFENSE_LEVEL, config.defenseLevel.name)
         // `ArrayList(config.selectedCategories.map { it.name })`: the set's own iteration order.
         arguments.putStringArrayList(
             ARG_CATEGORIES,
-            config.selectedCategories.elements.map { $0.name }
+            config.selectedCategories.map { $0.name }
+        )
+        // `ArrayList(config.selectedTopicKeys.sorted())`: Kotlin String order (UTF-16 code units).
+        arguments.putStringArrayList(
+            ARG_TOPICS,
+            config.selectedTopicKeys.sorted { $0.utf16.lexicographicallyPrecedes($1.utf16) }
         )
         fragment.arguments = arguments
         return fragment
@@ -1731,34 +1857,4 @@ extension TripleShotOneOnOneFragment {
     static let ONE2_PDI = "\u{2069}"
     /// The "✓ " prefix of revealQuestionAnswer (U+2713 CHECK MARK + space).
     static let ONE2_CHECK_MARK_PREFIX = "\u{2713} "
-    /// The Kotlin pattern of bidiSafeQuestionPrompt, unchanged (`\d`, `\s` as ICU defines them, like Android);
-    /// `\x{00D7}` / `\x{00F7}` are the source's literal multiplication and division signs.
-    static let ONE2_ARITHMETIC_PATTERN = #"\d+(?:[.,]\d+)?\s*[-+\x{00D7}\x{00F7}*/]\s*\d+(?:[.,]\d+)?"#
-
-    /// Kotlin `Regex(pattern)` (java.util.regex, ICU4C-backed on Android) as NSRegularExpression (ICU), with
-    /// `replace(input) { match -> ... }`: every non-overlapping match, left to right, replaced by the transform of its
-    /// value; UTF-16 offsets like java.lang.String.
-    struct One2Regex {
-        let regex: NSRegularExpression
-
-        init(_ pattern: String) {
-            // Kotlin's Regex(pattern) throws PatternSyntaxException on a bad pattern; the pattern here is constant.
-            regex = try! NSRegularExpression(pattern: pattern, options: [])
-        }
-
-        func replace(_ input: String, _ transform: (String) -> String) -> String {
-            let text = input as NSString
-            let matches = regex.matches(in: input, options: [], range: NSRange(location: 0, length: text.length))
-            if matches.isEmpty { return input }
-            var out = ""
-            var lastStart = 0
-            for match in matches {
-                out += text.substring(with: NSRange(location: lastStart, length: match.range.location - lastStart))
-                out += transform(text.substring(with: match.range))
-                lastStart = match.range.location + match.range.length
-            }
-            if lastStart < text.length { out += text.substring(from: lastStart) }
-            return out
-        }
-    }
 }

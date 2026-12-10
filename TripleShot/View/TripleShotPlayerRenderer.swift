@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of view/TripleShotPlayerRenderer.kt (Android 6c38131), statement by statement (spec 07 §3.5, §4.2-§4.8).
+// Port of view/TripleShotPlayerRenderer.kt (Android 6b21d6b; unchanged from 6c38131 to fea74ed), statement by statement
+// (spec 07 §3.5, §4.2-§4.8). 6b21d6b: State.dribbleSpeedMps (30884dd) and State.diagonal with `enum Diagonal` (7a66b3d,
+// a three-quarter picture from view/BasketballDiagonalArt), and every sprite scaled by its character's real height
+// (game/PlayerSize.characterScale, d01feaf).
 // Units are Android pixels: `dp(v) = v * density` with the density captured at construction (AResources.density,
 // the UIScreen scale), like `context.resources.displayMetrics.density`.
 //
@@ -115,6 +118,14 @@ final class TripleShotPlayerRenderer {
         /** Extra camera-only scale. Defaults to 1 so 1v1 and existing call-sites are unchanged. */
         var visualScale: Float
         var playfulHold: Bool
+        /** The dribbler's running speed (m/s): a faster run pushes the bounce further ahead (game/DribbleRhythm). */
+        var dribbleSpeedMps: Float
+        /**
+         * A three-quarter picture (owner 2026-12-03, view/BasketballDiagonalArt): FRONT or BACK three-quarter facing
+         * right (left when [mirrorX]), or the separately drawn left pictures of characters with writing on the shirt.
+         * Set only through BasketballDiagonalArt.withView; [facing] stays the four-view picture.
+         */
+        var diagonal: Diagonal
 
         init(
             x: Float,
@@ -141,7 +152,9 @@ final class TripleShotPlayerRenderer {
             mirrorX: Bool = false,
             actionFrameIndex: Int = -1,
             visualScale: Float = 1,
-            playfulHold: Bool = false
+            playfulHold: Bool = false,
+            dribbleSpeedMps: Float = 0,
+            diagonal: Diagonal = Diagonal.NONE
         ) {
             self.x = x
             self.footY = footY
@@ -168,6 +181,8 @@ final class TripleShotPlayerRenderer {
             self.actionFrameIndex = actionFrameIndex
             self.visualScale = visualScale
             self.playfulHold = playfulHold
+            self.dribbleSpeedMps = dribbleSpeedMps
+            self.diagonal = diagonal
         }
 
         /// Kotlin call form with the first six arguments positional (`State(x, footY, 0f, 0f, 0f, false, characterId = id)`).
@@ -196,7 +211,9 @@ final class TripleShotPlayerRenderer {
             mirrorX: Bool = false,
             actionFrameIndex: Int = -1,
             visualScale: Float = 1,
-            playfulHold: Bool = false
+            playfulHold: Bool = false,
+            dribbleSpeedMps: Float = 0,
+            diagonal: Diagonal = Diagonal.NONE
         ) {
             self.init(x: x, footY: footY, fineAim: fineAim, pullBack: pullBack, dribbleBouncePx: dribbleBouncePx,
                       hotHand: hotHand, style: style, pose: pose, celebrationProgress: celebrationProgress,
@@ -205,7 +222,7 @@ final class TripleShotPlayerRenderer {
                       crossoverFrom: crossoverFrom, crossoverBehind: crossoverBehind, moving: moving,
                       movingFast: movingFast, locomotionFrameIndex: locomotionFrameIndex, characterId: characterId,
                       mirrorX: mirrorX, actionFrameIndex: actionFrameIndex, visualScale: visualScale,
-                      playfulHold: playfulHold)
+                      playfulHold: playfulHold, dribbleSpeedMps: dribbleSpeedMps, diagonal: diagonal)
         }
 
         static func == (a: State, b: State) -> Bool {
@@ -233,7 +250,9 @@ final class TripleShotPlayerRenderer {
                 a.mirrorX == b.mirrorX &&
                 a.actionFrameIndex == b.actionFrameIndex &&
                 a.visualScale.toBits() == b.visualScale.toBits() &&
-                a.playfulHold == b.playfulHold
+                a.playfulHold == b.playfulHold &&
+                a.dribbleSpeedMps.toBits() == b.dribbleSpeedMps.toBits() &&
+                a.diagonal == b.diagonal
         }
 
         func hash(into hasher: inout Hasher) {
@@ -262,7 +281,17 @@ final class TripleShotPlayerRenderer {
             hasher.combine(actionFrameIndex)
             hasher.combine(visualScale.toBits())
             hasher.combine(playfulHold)
+            hasher.combine(dribbleSpeedMps.toBits())
+            hasher.combine(diagonal)
         }
+    }
+
+    enum Diagonal: String, KotlinEnum {
+        case NONE
+        case FRONT
+        case BACK
+        case FRONT_LEFT
+        case BACK_LEFT
     }
 
     private struct Palette {
@@ -559,6 +588,9 @@ final class TripleShotPlayerRenderer {
         if state.style == Style.BOT && state.playfulHold, let playfulHold = set.playfulHold {
             return ResolvedSpriteFrame(set: set, frame: playfulHold)
         }
+        if state.diagonal != Diagonal.NONE, let it = BasketballDiagonalArt.frame(set: set, state: state) {
+            return ResolvedSpriteFrame(set: set, frame: it)
+        }
         let frame: CharacterSpriteFrame
         switch state.motion {
         case .IDLE, .WAITING, .WALK, .DRIBBLE:
@@ -735,7 +767,9 @@ final class TripleShotPlayerRenderer {
             authoredScale = dp(resolved.set.referenceHeightDp) /
                 resolved.set.referenceHeightPx.coerceAtLeast(1)
         }
-        return authoredScale * visualScale.coerceIn(0.85, 1.25)
+        // Each character at its real height (game/PlayerSize), as in the 3D court.
+        return authoredScale * visualScale.coerceIn(0.85, 1.25) *
+            PlayerSize.characterScale(characterId: resolved.set.characterId)
     }
 
     /// Kotlin `spriteCache.getOrPut(resId) { ContextCompat.getDrawable(appContext, resId)?.mutate() }`

@@ -1,6 +1,10 @@
 import Foundation
 
-// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame dd722e5), statement by statement.
+// Port of view/TripleShotWorldSnapshot.kt (TripleShotGame 35474fa; 65d8661 added TripleShotWorldMarker.answerLetter (the
+// answer letters drawn bigger and outlined, game/AnswerLetterLook); a3f8ec2 added teamSourceX / teamSourceY, the
+// inverse of `team`, for the rebound physics; 33e7e87 replaced `netSway` with `nets`, each basket's NetReaction pose;
+// 6aeefb4 / bc12c16 added the ball's `alpha` (game/ShotAftermath); f7aaf84 added `framed` / `framedTop` /
+// `framedBottom`, the answer spots the camera keeps on screen (game/FrameFit)), statement by statement.
 // Spec 06 sections 3.1 and 7. Units are presentation metres (X right, Y up, Z toward the camera).
 // Kotlin data classes become structs with `var` properties (so `copy(x = ...)` can be written as a mutated copy).
 // Only `CourtPoint` is compared by value on Android (`hoopKey != scene.hoops` in the renderer), so it alone gets
@@ -84,31 +88,38 @@ struct TripleShotWorldBall {
     var owner: String?
     var rotation: Float
     var inFront: Bool
+    /** 1 = drawn fully; less while a shot's ball fades out after it has settled (game/ShotAftermath). */
+    var alpha: Float
 
     init(
         position: CourtPoint,
         resource: ADrawableRes,
         owner: String? = nil,
         rotation: Float = 0,
-        inFront: Bool = true
+        inFront: Bool = true,
+        alpha: Float = 1
     ) {
         self.position = position
         self.resource = resource
         self.owner = owner
         self.rotation = rotation
         self.inFront = inFront
+        self.alpha = alpha
     }
 }
 
+/** [answerLetter]: a shooting game's answer letter (A-D / א-ד), drawn bigger and outlined (game/AnswerLetterLook). */
 struct TripleShotWorldMarker {
     var position: CourtPoint
     var text: String
     var selected: Bool
+    var answerLetter: Bool
 
-    init(position: CourtPoint, text: String, selected: Bool) {
+    init(position: CourtPoint, text: String, selected: Bool, answerLetter: Bool = false) {
         self.position = position
         self.text = text
         self.selected = selected
+        self.answerLetter = answerLetter
     }
 }
 
@@ -123,8 +134,16 @@ struct TripleShotWorldSnapshot {
     var markers: [TripleShotWorldMarker]
     var guides: [CourtPoint]
     var rimShake: Float
-    var netSway: Float
+    /** Each basket's net shape (game/NetReaction), in the order of [hoops]; a missing entry is a net at rest. */
+    var nets: [NetReaction.Pose]
     var activeHoopIndex: Int
+    /**
+     * Points the camera keeps inside the screen band [framedTop]..[framedBottom] (fractions of the height from the top):
+     * the shooting games' answer spots while they can be chosen (game/FrameFit). Empty in every other view.
+     */
+    var framed: [CourtPoint]
+    var framedTop: Float
+    var framedBottom: Float
 
     init(
         timeNanos: Int64,
@@ -137,8 +156,11 @@ struct TripleShotWorldSnapshot {
         markers: [TripleShotWorldMarker] = [],
         guides: [CourtPoint] = [],
         rimShake: Float = 0,
-        netSway: Float = 0,
-        activeHoopIndex: Int = 0
+        nets: [NetReaction.Pose] = [],
+        activeHoopIndex: Int = 0,
+        framed: [CourtPoint] = [],
+        framedTop: Float = 0,
+        framedBottom: Float = 1
     ) {
         self.timeNanos = timeNanos
         self.courtId = courtId
@@ -150,8 +172,11 @@ struct TripleShotWorldSnapshot {
         self.markers = markers
         self.guides = guides
         self.rimShake = rimShake
-        self.netSway = netSway
+        self.nets = nets
         self.activeHoopIndex = activeHoopIndex
+        self.framed = framed
+        self.framedTop = framedTop
+        self.framedBottom = framedBottom
     }
 }
 
@@ -168,4 +193,12 @@ enum TripleShotWorldCoordinates {
     static func team(sourceX: Float, sourceY: Float, lift: Float = 0) -> CourtPoint {
         return CourtPoint(x: (sourceX - 834) * 0.014, y: lift, z: (sourceY - 531) * 0.034)
     }
+
+    /** The team court's source point under world point (x, z): the inverse of [team]. */
+    static func teamSourceX(x: Float) -> Float { return 834 + x / 0.014 }
+    static func teamSourceY(z: Float) -> Float { return 531 + z / 0.034 }
+
+    /// Kotlin positional call forms `teamSourceX(x)` / `teamSourceY(z)`.
+    static func teamSourceX(_ x: Float) -> Float { return teamSourceX(x: x) }
+    static func teamSourceY(_ z: Float) -> Float { return teamSourceY(z: z) }
 }

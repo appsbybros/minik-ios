@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="en">
+  <question id="sci_physics_paradoxes_001" level="1">
+    <prompt lang="en">In science, what is a paradox?</prompt>
+    <answer correct="false">A law that has been proven false</answer>
+    <answer correct="true">A result that seems to defy logic</answer>
+    <answer correct="false">A measurement with a large error</answer>
+    <answer correct="false">A theory that nobody has tested yet</answer>
+    <explanation lang="en">A paradox seems contradictory or absurd. Solving one often exposes a hidden assumption, which is why physicists love them.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_002" level="1">
+    <prompt lang="en">What is a thought experiment?</prompt>
+    <answer correct="true">A scenario reasoned through in the mind</answer>
+    <answer correct="false">A lab test of how the human brain thinks</answer>
+    <answer correct="false">An experiment run on a supercomputer</answer>
+    <answer correct="false">A guess made before any experiment</answer>
+    <explanation lang="en">It works out what the laws of physics predict, in the imagination, with no apparatus. Galileo and Einstein made major discoveries this way.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_003" level="1">
+    <prompt lang="en">Olbers' paradox is about which everyday observation?</prompt>
+    <answer correct="false">The Moon looks bigger near the horizon</answer>
+    <answer correct="true">The night sky is dark</answer>
+    <answer correct="false">Stars twinkle</answer>
+    <answer correct="false">The daytime sky is blue</answer>
+    <explanation lang="en">If space were endless, eternal and full of stars, every line of sight would end on a star, and the whole night sky would blaze.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_004" level="1">
+    <prompt lang="en">Before the box is opened, how does quantum theory describe Schrödinger's cat?</prompt>
+    <answer correct="false">Surely alive</answer>
+    <answer correct="false">Surely dead</answer>
+    <answer correct="true">Alive and dead at once</answer>
+    <answer correct="false">Asleep until someone looks</answer>
+    <explanation lang="en">In the thought experiment the cat's fate is tied to a quantum event, so the theory puts it in a superposition of both states.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_005" level="1">
+    <prompt lang="en">A full glass of water is covered with a card and turned upside down. Why does the water stay in?</prompt>
+    <answer correct="false">Water sticks to glass like glue</answer>
+    <answer correct="false">The card is magnetic</answer>
+    <answer correct="false">Gravity is weaker upside down</answer>
+    <answer correct="true">Air pressure pushes up on the card</answer>
+    <explanation lang="en">Air presses on the card with about 1 kg per square centimeter, far more than the water's weight. Surface tension helps seal the edges.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_006" level="1">
+    <prompt lang="en">Which ancient Greek thinker posed the paradox of Achilles and the tortoise?</prompt>
+    <answer correct="false">Archimedes</answer>
+    <answer correct="true">Zeno of Elea</answer>
+    <answer correct="false">Pythagoras</answer>
+    <answer correct="false">Parmenides of Elea</answer>
+    <explanation lang="en">Zeno of Elea, in the 5th century BC, devised several paradoxes meant to show that motion is impossible.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_007" level="1">
+    <prompt lang="en">Newton imagined firing a cannon from a very high mountain. What happens if the ball is fast enough?</prompt>
+    <answer correct="true">It keeps falling around Earth in orbit</answer>
+    <answer correct="false">It flies straight up and out into space</answer>
+    <answer correct="false">It stops in midair and floats</answer>
+    <answer correct="false">It falls straight down at once</answer>
+    <explanation lang="en">The ground curves away as fast as the ball falls toward it, so it circles Earth forever. That is what an orbit is.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_008" level="1">
+    <prompt lang="en">In Maxwell's thought experiment, what does the tiny 'demon' do?</prompt>
+    <answer correct="false">It heats the gas by rubbing it</answer>
+    <answer correct="false">It splits every molecule into atoms</answer>
+    <answer correct="false">It counts every atom in a box</answer>
+    <answer correct="true">It sorts fast and slow molecules</answer>
+    <explanation lang="en">The demon opens a small door only for fast molecules one way and slow ones the other, so one side gets hot and the other cold.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_009" level="1">
+    <prompt lang="en">After stirring a cup of loose-leaf tea, where do the leaves gather?</prompt>
+    <answer correct="false">Around the outer edge of the bottom</answer>
+    <answer correct="false">Floating on the surface</answer>
+    <answer correct="false">Spread evenly over the bottom</answer>
+    <answer correct="true">In the middle of the bottom</answer>
+    <explanation lang="en">Surprisingly, they collect in the center rather than being flung to the rim. This puzzle is known as the tea leaf paradox.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_010" level="1">
+    <prompt lang="en">Hawking threw a party for time travelers in 2009, sending invitations only afterward. Who came?</prompt>
+    <answer correct="true">Nobody</answer>
+    <answer correct="false">Three guests</answer>
+    <answer correct="false">Only Hawking's students</answer>
+    <answer correct="false">About a hundred people</answer>
+    <explanation lang="en">No one showed up. Hawking joked it was a hint that travel to the past may be impossible, though of course it proves nothing.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_011" level="1">
+    <prompt lang="en">Which thought experiment did Einstein, as a teenager, say set him on the path to relativity?</prompt>
+    <answer correct="false">Falling off a roof</answer>
+    <answer correct="false">Watching an apple drop</answer>
+    <answer correct="true">Chasing a beam of light</answer>
+    <answer correct="false">Spinning a bucket of water</answer>
+    <explanation lang="en">At about 16 he wondered what a light wave would look like to someone racing alongside it. Ten years later came special relativity.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_012" level="1">
+    <prompt lang="en">A bucket of water spins steadily on a rope. What shape does the water's surface take?</prompt>
+    <answer correct="false">Flat and level</answer>
+    <answer correct="false">Higher in the middle, shaped like a dome</answer>
+    <answer correct="false">Tilted to one side</answer>
+    <answer correct="true">Lower in the middle, higher at the rim</answer>
+    <explanation lang="en">Spinning water presses outward and climbs the walls, forming a dip in the middle. In cross-section the surface is a parabola.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_013" level="1">
+    <prompt lang="en">What can escape from inside a black hole's event horizon?</prompt>
+    <answer correct="false">Only light</answer>
+    <answer correct="false">Only radio waves</answer>
+    <answer correct="true">Nothing, not even light</answer>
+    <answer correct="false">Anything moving fast enough</answer>
+    <explanation lang="en">Inside the horizon, escaping would need a speed above that of light, which nothing can reach. That is why the hole looks black.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_014" level="1">
+    <prompt lang="en">Why is dark matter called 'dark'?</prompt>
+    <answer correct="false">It is made of black dust</answer>
+    <answer correct="true">It gives off no light we can detect</answer>
+    <answer correct="false">It exists only at night</answer>
+    <answer correct="false">It absorbs all sound</answer>
+    <explanation lang="en">Dark matter neither shines nor absorbs light in any way we can see. We know of it only from the pull of its gravity.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_015" level="1">
+    <prompt lang="en">Light passes through two narrow, close slits onto a screen. What appears?</prompt>
+    <answer correct="true">A row of bright and dark stripes</answer>
+    <answer correct="false">Two bright lines and nothing else</answer>
+    <answer correct="false">One even patch of light</answer>
+    <answer correct="false">A single bright dot</answer>
+    <explanation lang="en">Waves from the two slits add up in some places and cancel in others. Thomas Young's experiment showed that light behaves like a wave.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_016" level="1">
+    <prompt lang="en">An ice cube floats in a glass filled to the brim with water. When it melts, what happens?</prompt>
+    <answer correct="false">The glass overflows</answer>
+    <answer correct="false">The level drops a little</answer>
+    <answer correct="false">The level drops a lot</answer>
+    <answer correct="true">The level stays the same</answer>
+    <explanation lang="en">Floating ice displaces exactly its own weight of water. When it melts it becomes that same amount of water, so the level does not change.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_017" level="1">
+    <prompt lang="en">What does the Mpemba effect claim?</prompt>
+    <answer correct="false">Cold water always boils faster than hot</answer>
+    <answer correct="true">Hot water may freeze faster than cold</answer>
+    <answer correct="false">Ice melts faster in salty water</answer>
+    <answer correct="false">Water shrinks when it freezes</answer>
+    <explanation lang="en">The claim is that, in some conditions, hot water freezes first. It shows up in some tests but not others, and is still debated.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_018" level="1">
+    <prompt lang="en">According to Braess's paradox, what can adding a new road to a busy network do?</prompt>
+    <answer correct="false">Always make every trip faster</answer>
+    <answer correct="false">Only change trucks' routes</answer>
+    <answer correct="true">Make trips slower for everyone</answer>
+    <answer correct="false">Have no effect at all</answer>
+    <explanation lang="en">A new shortcut can leave everyone slower, and closing roads has sometimes sped traffic up. Dietrich Braess described it in 1968.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_019" level="1">
+    <prompt lang="en">The full Moon looks huge when it is near the horizon. Why?</prompt>
+    <answer correct="false">It is closer to us then</answer>
+    <answer correct="false">Air magnifies it like a lens</answer>
+    <answer correct="false">It swells when it is cold</answer>
+    <answer correct="true">Our brain misjudges its size</answer>
+    <explanation lang="en">Measured with a camera, it is the same size, or even slightly smaller, near the horizon. The 'Moon illusion' happens in our perception.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_020" level="1">
+    <prompt lang="en">Is the 'dark side' of the Moon always dark?</prompt>
+    <answer correct="true">No, it is just the side we never see</answer>
+    <answer correct="false">Yes, sunlight never reaches it</answer>
+    <answer correct="false">Yes, Earth always blocks the Sun</answer>
+    <answer correct="false">No, it glows from its own heat</answer>
+    <explanation lang="en">The far side has day and night like the near side. It is 'dark' only in the sense of unknown, since it always faces away from Earth.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_021" level="1">
+    <prompt lang="en">Can you ever walk to the place where a rainbow touches the ground?</prompt>
+    <answer correct="true">No, it moves as you move</answer>
+    <answer correct="false">Yes, if you walk fast enough</answer>
+    <answer correct="false">Yes, but only after rain stops</answer>
+    <answer correct="false">No, it is too far for any road</answer>
+    <explanation lang="en">A rainbow is not an object at a place. It appears at a fixed angle, about 42°, from the point opposite the Sun, so it shifts with you.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_022" level="1">
+    <prompt lang="en">Do toilets flush the other way in the Southern Hemisphere because of Earth's spin?</prompt>
+    <answer correct="false">Yes, always the opposite way</answer>
+    <answer correct="false">Yes, but only at the equator</answer>
+    <answer correct="true">No, the spin effect is far too weak</answer>
+    <answer correct="false">No, they never swirl at all</answer>
+    <explanation lang="en">The Coriolis effect matters for huge storms, but in a bowl it is swamped by the bowl's shape and the way the water enters.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_023" level="1">
+    <prompt lang="en">What does the 'butterfly effect' describe?</prompt>
+    <answer correct="false">Insects can slowly steer the weather</answer>
+    <answer correct="true">Tiny changes can grow into big ones</answer>
+    <answer correct="false">Wing colors come from light waves</answer>
+    <answer correct="false">Flapping wings warm the air</answer>
+    <explanation lang="en">In chaotic systems like weather, a tiny change at the start can lead to a totally different outcome. Edward Lorenz made the image famous.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_024" level="1">
+    <prompt lang="en">Can lightning strike the same place twice?</prompt>
+    <answer correct="false">No, the charge there is all used up</answer>
+    <answer correct="false">Only if the first strike missed</answer>
+    <answer correct="true">Yes, tall buildings are hit often</answer>
+    <answer correct="false">No, the spot is protected after</answer>
+    <explanation lang="en">The saying is a myth. Tall, pointed objects are hit again and again: the Empire State Building takes about 20 strikes a year.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_025" level="1">
+    <prompt lang="en">Who said, in effect, that 'God does not play dice' with the universe?</prompt>
+    <answer correct="false">Erwin Schrödinger</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <answer correct="false">Stephen Hawking</answer>
+    <answer correct="true">Albert Einstein</answer>
+    <explanation lang="en">Einstein wrote it in a 1926 letter to Max Born, objecting to the idea that quantum events are truly random.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_026" level="1">
+    <prompt lang="en">What does a light-year measure?</prompt>
+    <answer correct="false">A length of time</answer>
+    <answer correct="true">A distance</answer>
+    <answer correct="false">A speed</answer>
+    <answer correct="false">A brightness</answer>
+    <explanation lang="en">It is the distance light travels in one year, about 9.5 trillion km. The name sounds like time, but it is a length.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_027" level="1">
+    <prompt lang="en">We look at a star 1,000 light-years away. When did the light we see leave it?</prompt>
+    <answer correct="false">Just now</answer>
+    <answer correct="false">About 1,000 days ago</answer>
+    <answer correct="true">About 1,000 years ago</answer>
+    <answer correct="false">About a million years ago</answer>
+    <explanation lang="en">Light needs 1,000 years to cover that distance, so we see the star as it was then. Looking far away means looking back in time.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_028" level="1">
+    <prompt lang="en">About how old is the universe, according to current measurements?</prompt>
+    <answer correct="false">About 13.8 million years</answer>
+    <answer correct="false">About 4.6 billion years</answer>
+    <answer correct="false">It has existed forever</answer>
+    <answer correct="true">About 13.8 billion years</answer>
+    <explanation lang="en">The Big Bang was about 13.8 billion years ago; 4.6 billion years is the age of the Sun and Earth.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_029" level="1">
+    <prompt lang="en">The Fermi paradox asks 'Where is everybody?' Who is 'everybody'?</prompt>
+    <answer correct="false">Lost space probes</answer>
+    <answer correct="false">Astronauts lost in space</answer>
+    <answer correct="true">Alien civilizations</answer>
+    <answer correct="false">Ancient humans</answer>
+    <explanation lang="en">Our galaxy has billions of stars and is very old, so advanced aliens could have spread widely. Yet we see no sign of them.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_030" level="1">
+    <prompt lang="en">Schrödinger's cat is a famous thought experiment from which field?</prompt>
+    <answer correct="false">Genetics</answer>
+    <answer correct="true">Quantum mechanics</answer>
+    <answer correct="false">Animal behavior science</answer>
+    <answer correct="false">Classical optics</answer>
+    <explanation lang="en">Erwin Schrödinger described it in 1935, in the debate over what quantum theory says about reality.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_031" level="1">
+    <prompt lang="en">What is the sum 1/2 + 1/4 + 1/8 + 1/16 + … continued forever?</prompt>
+    <answer correct="false">Infinity</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">It has no value</answer>
+    <explanation lang="en">Each term closes half the remaining gap to 1, so the infinite sum is exactly 1. This idea answers Zeno's paradoxes of motion.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_032" level="1">
+    <prompt lang="en">Which ancient thinker taught that heavier objects fall faster than lighter ones?</prompt>
+    <answer correct="true">Aristotle</answer>
+    <answer correct="false">Archimedes</answer>
+    <answer correct="false">Zeno</answer>
+    <answer correct="false">Ptolemy</answer>
+    <explanation lang="en">Aristotle's view was accepted for almost 2,000 years, until Galileo showed that, without air, all bodies fall alike.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_033" level="1">
+    <prompt lang="en">From which building is Galileo said to have dropped balls to test falling?</prompt>
+    <answer correct="false">The Eiffel Tower</answer>
+    <answer correct="true">The Leaning Tower of Pisa</answer>
+    <answer correct="false">The dome of St. Peter's Basilica</answer>
+    <answer correct="false">The Colosseum</answer>
+    <explanation lang="en">The story comes from his student Viviani, and historians doubt it ever happened. Galileo's real tests used balls rolling down ramps.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_034" level="1">
+    <prompt lang="en">In physics, what is a wormhole?</prompt>
+    <answer correct="false">A crack in a planet's crust</answer>
+    <answer correct="false">A tunnel dug by a meteorite</answer>
+    <answer correct="true">A possible spacetime shortcut</answer>
+    <answer correct="false">A dark gap between a galaxy's arms</answer>
+    <explanation lang="en">General relativity allows such tunnels on paper, but none has been found, and keeping one open would need exotic matter.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_035" level="1">
+    <prompt lang="en">Which planet has an average density lower than that of water?</prompt>
+    <answer correct="false">Jupiter</answer>
+    <answer correct="true">Saturn</answer>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Mercury</answer>
+    <explanation lang="en">Saturn averages about 0.7 g/cm³, less than water's 1 g/cm³, because it is made mostly of hydrogen and helium.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_036" level="1">
+    <prompt lang="en">Which color of star has the hottest surface?</prompt>
+    <answer correct="true">Blue</answer>
+    <answer correct="false">Red</answer>
+    <answer correct="false">Orange</answer>
+    <answer correct="false">Yellow</answer>
+    <explanation lang="en">Hotter bodies glow at shorter wavelengths. Blue stars can pass 30,000 K, while red stars are about 3,000 K. 'Red hot' is the cool end.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_037" level="1">
+    <prompt lang="en">A ball is dropped from the top of the mast of a ship sailing smoothly. Where does it land?</prompt>
+    <answer correct="true">At the foot of the mast</answer>
+    <answer correct="false">Behind the mast, toward the stern</answer>
+    <answer correct="false">In the sea behind the ship</answer>
+    <answer correct="false">Ahead of the mast</answer>
+    <explanation lang="en">The ball already moves forward with the ship and keeps that speed as it falls. Galileo used this to argue we cannot feel Earth's motion.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_038" level="1">
+    <prompt lang="en">We always see the same face of the Moon. Does the Moon spin on its axis?</prompt>
+    <answer correct="false">No, it does not spin at all</answer>
+    <answer correct="false">Yes, once a day</answer>
+    <answer correct="false">Yes, once a year</answer>
+    <answer correct="true">Yes, once for each orbit</answer>
+    <explanation lang="en">It turns once per trip around Earth, so the same side keeps facing us. This tidal locking was caused by Earth's tides on the Moon.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_039" level="1">
+    <prompt lang="en">How does a wool sweater keep you warm?</prompt>
+    <answer correct="false">It produces heat of its own</answer>
+    <answer correct="false">It soaks up heat from the air</answer>
+    <answer correct="true">It slows the loss of body heat</answer>
+    <answer correct="false">It reflects sunlight onto the skin</answer>
+    <explanation lang="en">Wool makes no heat. It traps still air, a poor conductor, so the heat your body makes leaves more slowly. A sweater on a statue stays cold.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_040" level="1">
+    <prompt lang="en">Seen from space, above the air, what color is the Sun?</prompt>
+    <answer correct="true">White</answer>
+    <answer correct="false">Yellow</answer>
+    <answer correct="false">Orange</answer>
+    <answer correct="false">Red</answer>
+    <explanation lang="en">The Sun emits all visible colors, which mix to white. It looks yellowish from the ground partly because air scatters away some blue.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_041" level="2">
+    <prompt lang="en">What is the main answer to Olbers' paradox of the dark night sky?</prompt>
+    <answer correct="false">Dust blocks the light of far stars</answer>
+    <answer correct="false">Stars are spread out too thinly</answer>
+    <answer correct="false">The Moon's glare hides the stars</answer>
+    <answer correct="true">The universe has a finite age</answer>
+    <explanation lang="en">Light from very distant stars has not had time to reach us, and stars do not shine forever. Cosmic expansion dims far light a bit more.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_042" level="2">
+    <prompt lang="en">Which physicist asked 'Where is everybody?' over lunch at Los Alamos in 1950?</prompt>
+    <answer correct="false">Albert Einstein</answer>
+    <answer correct="true">Enrico Fermi</answer>
+    <answer correct="false">Carl Sagan</answer>
+    <answer correct="false">Richard Feynman</answer>
+    <explanation lang="en">Enrico Fermi raised it while chatting with colleagues about UFO reports: if aliens are common, why haven't we seen them?</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_043" level="2">
+    <prompt lang="en">What did Schrödinger mean his cat thought experiment to show?</prompt>
+    <answer correct="true">How absurd quantum rules look for big things</answer>
+    <answer correct="false">That animals can sense radioactivity directly</answer>
+    <answer correct="false">That watching an atom changes its weight</answer>
+    <answer correct="false">That living things obey no physics laws</answer>
+    <explanation lang="en">He found it absurd that a cat could be both alive and dead, and used the image to criticize the usual reading of quantum theory.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_044" level="2">
+    <prompt lang="en">Maxwell's demon seems to break which law of physics?</prompt>
+    <answer correct="false">Newton's first law</answer>
+    <answer correct="true">The second law of thermodynamics</answer>
+    <answer correct="false">The law of conservation of charge</answer>
+    <answer correct="false">Ohm's law</answer>
+    <explanation lang="en">Sorting molecules would make a hot side and a cold side with no work, lowering entropy. The second law says that can't happen on its own.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_045" level="2">
+    <prompt lang="en">What does Zeno's dichotomy paradox claim about walking to a door?</prompt>
+    <answer correct="true">Endless halfway points mean you never arrive</answer>
+    <answer correct="false">The door moves away a little with every step</answer>
+    <answer correct="false">Each step must take longer than the last</answer>
+    <answer correct="false">Moving faster makes the distance grow</answer>
+    <explanation lang="en">Zeno argued that infinitely many tasks can't be finished. Today we know infinitely many ever-shorter steps can add up to a finite time.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_046" level="2">
+    <prompt lang="en">Galileo imagined tying a heavy stone to a light one. What did this argument show?</prompt>
+    <answer correct="false">Heavy things always fall faster</answer>
+    <answer correct="false">The pair falls slower than either</answer>
+    <answer correct="true">Without air, all fall at the same rate</answer>
+    <answer correct="false">A rope changes how objects fall</answer>
+    <explanation lang="en">If heavier fell faster, the light stone would slow the pair, yet the pair is heavier and should be faster. Only equal rates avoid the clash.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_047" level="2">
+    <prompt lang="en">Why did Newton put his imaginary cannon on a mountain above the air?</prompt>
+    <answer correct="false">So gravity would be weaker there</answer>
+    <answer correct="false">So the ball could be seen from afar</answer>
+    <answer correct="false">So the cannon would fire harder</answer>
+    <answer correct="true">So air drag would not slow the ball</answer>
+    <explanation lang="en">Without air resistance, a ball fired fast enough could keep circling Earth. Real satellites fly above most of the air for the same reason.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_048" level="2">
+    <prompt lang="en">Vessels of different shapes are filled with water to the same depth. Where is base pressure highest?</prompt>
+    <answer correct="false">The widest vessel</answer>
+    <answer correct="false">The one holding the most water</answer>
+    <answer correct="true">It is the same in all of them</answer>
+    <answer correct="false">The narrowest vessel</answer>
+    <explanation lang="en">Pressure in a liquid depends only on depth and density, not on the vessel's shape or the amount of water. This is the hydrostatic paradox.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_049" level="2">
+    <prompt lang="en">When in the year is Earth closest to the Sun?</prompt>
+    <answer correct="false">In late June</answer>
+    <answer correct="false">In late March</answer>
+    <answer correct="false">In late September</answer>
+    <answer correct="true">In early January</answer>
+    <explanation lang="en">Earth is nearest the Sun in early January, during northern winter. Seasons come from the tilt of Earth's axis, not from distance.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_050" level="2">
+    <prompt lang="en">What would happen to an astronaut falling feet-first toward a small black hole?</prompt>
+    <answer correct="false">They would be squeezed into a tight ball</answer>
+    <answer correct="false">They would freeze solid at once</answer>
+    <answer correct="false">They would bounce off the horizon</answer>
+    <answer correct="true">They would be stretched long and thin</answer>
+    <explanation lang="en">Gravity pulls much harder on the feet than on the head, stretching the body. Physicists really call this 'spaghettification'.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_051" level="2">
+    <prompt lang="en">What does the Drake equation try to estimate?</prompt>
+    <answer correct="false">The age of the oldest stars in the galaxy</answer>
+    <answer correct="false">The number of planets around the Sun</answer>
+    <answer correct="false">How quickly radio signals fade in space</answer>
+    <answer correct="true">The number of signaling alien civilizations</answer>
+    <explanation lang="en">Frank Drake wrote it in 1961 as a product of factors, like the star formation rate and the share of planets with life. Most are unknown.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_052" level="2">
+    <prompt lang="en">What does SETI, the search for extraterrestrial intelligence, mainly look for?</prompt>
+    <answer correct="false">Fossils on Mars</answer>
+    <answer correct="true">Signals made by alien technology</answer>
+    <answer correct="false">Planets the size of Earth</answer>
+    <answer correct="false">Comets carrying water</answer>
+    <explanation lang="en">SETI mostly scans radio waves and laser light for signals no natural source would make. No confirmed alien signal has been found so far.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_053" level="2">
+    <prompt lang="en">In Schrödinger's cat setup, what may or may not release the poison?</prompt>
+    <answer correct="false">A clock set to go off at a random time</answer>
+    <answer correct="true">A single radioactive atom decaying</answer>
+    <answer correct="false">The cat stepping on a switch</answer>
+    <answer correct="false">Someone opening the box</answer>
+    <explanation lang="en">A Geiger counter detects whether the atom decays. Since decay is a quantum event, the theory leaves the poison, and the cat, undecided.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_054" level="2">
+    <prompt lang="en">In the many-worlds interpretation, what happens when a quantum measurement is made?</prompt>
+    <answer correct="false">The wave collapses to one random result</answer>
+    <answer correct="false">The measuring device always fails</answer>
+    <answer correct="false">Nothing happens until a human looks</answer>
+    <answer correct="true">Each outcome occurs in its own branch</answer>
+    <explanation lang="en">Hugh Everett proposed it in 1957: the wave function never collapses, and the world splits into branches. It is one of several rival views.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_055" level="2">
+    <prompt lang="en">Who called quantum entanglement 'spooky action at a distance'?</prompt>
+    <answer correct="true">Albert Einstein</answer>
+    <answer correct="false">Niels Bohr</answer>
+    <answer correct="false">Max Planck</answer>
+    <answer correct="false">Erwin Schrödinger</answer>
+    <explanation lang="en">Einstein used the phrase in a 1947 letter to Max Born. He suspected quantum theory was missing something.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_056" level="2">
+    <prompt lang="en">Two particles are entangled. What is true about measuring them, even far apart?</prompt>
+    <answer correct="false">Measuring one destroys the other</answer>
+    <answer correct="false">Their results are unrelated</answer>
+    <answer correct="true">Their results are correlated</answer>
+    <answer correct="false">Only the closer one can be measured</answer>
+    <explanation lang="en">Each result alone looks random, yet the pair's results are linked however far apart they are. This still can't carry a message.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_057" level="2">
+    <prompt lang="en">What do physicists mean by the 'arrow of time'?</prompt>
+    <answer correct="false">Time slowing down near mass</answer>
+    <answer correct="false">A clock built inside an arrow</answer>
+    <answer correct="true">The one-way flow from past to future</answer>
+    <answer correct="false">The speed at which time passes</answer>
+    <explanation lang="en">Most basic laws work the same backward, yet eggs break and never unbreak. The arrow is tied to entropy, which grows over time.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_058" level="2">
+    <prompt lang="en">A time traveler gives Shakespeare a copy of his own plays, which he then copies. What's strange?</prompt>
+    <answer correct="false">The plays would change each time</answer>
+    <answer correct="true">No one ever wrote the plays</answer>
+    <answer correct="false">Shakespeare would vanish</answer>
+    <answer correct="false">The book would age backward</answer>
+    <explanation lang="en">This 'bootstrap paradox' is a loop with no contradiction but with no origin: the plays exist only because they already existed.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_059" level="2">
+    <prompt lang="en">A bullet is fired level as another is dropped at the same instant. Ignoring air, which lands first?</prompt>
+    <answer correct="true">They land at the same time</answer>
+    <answer correct="false">The dropped bullet</answer>
+    <answer correct="false">The fired bullet</answer>
+    <answer correct="false">It depends on the gun used</answer>
+    <explanation lang="en">Horizontal speed doesn't change how fast a bullet falls. Both drop the same height with the same acceleration, so they land together.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_060" level="2">
+    <prompt lang="en">Why is a moving bicycle much easier to balance than one standing still?</prompt>
+    <answer correct="false">Spinning pedals push it upright</answer>
+    <answer correct="false">Moving air holds it up</answer>
+    <answer correct="true">Steering can bring the wheels back under it</answer>
+    <answer correct="false">It weighs less while moving</answer>
+    <explanation lang="en">When a moving bike leans, it steers into the lean and the wheels roll back under its center of mass. A stopped bike can't do this.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_061" level="2">
+    <prompt lang="en">Who first did the double-slit experiment with light, around 1801?</prompt>
+    <answer correct="true">Thomas Young</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <answer correct="false">Michael Faraday</answer>
+    <answer correct="false">Christiaan Huygens</answer>
+    <explanation lang="en">Thomas Young's stripes showed that light behaves as a wave, against Newton's particle view. Over a century later, electrons did the same.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_062" level="2">
+    <prompt lang="en">Light from distant galaxies arrives redder than it left. What mainly causes this?</prompt>
+    <answer correct="false">Dust paints the light red</answer>
+    <answer correct="true">The expansion of space stretches it</answer>
+    <answer correct="false">The galaxies are cooling down</answer>
+    <answer correct="false">Our own atmosphere filters out the blue</answer>
+    <explanation lang="en">As space expands during the light's trip, its waves stretch to longer, redder wavelengths. This cosmological redshift grows with distance.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_063" level="2">
+    <prompt lang="en">Mountain tops are closer to the Sun. Why are they usually colder?</prompt>
+    <answer correct="true">Air cools as it rises and expands</answer>
+    <answer correct="false">Clouds always block the Sun up there</answer>
+    <answer correct="false">Winds blow the Sun's heat away</answer>
+    <answer correct="false">The Sun's rays are weaker up there</answer>
+    <explanation lang="en">Being 3 km nearer a Sun 150 million km away changes nothing. Air at height is thinner, and rising air expands and cools.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_064" level="2">
+    <prompt lang="en">What does a candle flame look like on the International Space Station?</prompt>
+    <answer correct="false">A tall, pointed teardrop</answer>
+    <answer correct="true">A dim, round ball</answer>
+    <answer correct="false">A thin vertical line</answer>
+    <answer correct="false">It cannot be lit at all</answer>
+    <explanation lang="en">On Earth hot gas rises, pulling the flame upward. In free fall there is no 'up' for hot air, so the flame becomes a faint blue sphere.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_065" level="2">
+    <prompt lang="en">A stretched Slinky hangs from a hand and is let go. What does its bottom end do at first?</prompt>
+    <answer correct="true">It stays still in midair</answer>
+    <answer correct="false">It falls faster than the top</answer>
+    <answer correct="false">It springs upward</answer>
+    <answer correct="false">It falls with the top</answer>
+    <explanation lang="en">The bottom 'doesn't know' it was released until the collapse wave reaches it. Until then, gravity and spring tension still balance there.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_066" level="2">
+    <prompt lang="en">A deep lake is frozen over in winter. About what temperature is the water at the bottom?</prompt>
+    <answer correct="false">−10 °C</answer>
+    <answer correct="false">0 °C</answer>
+    <answer correct="false">10 °C</answer>
+    <answer correct="true">About 4 °C</answer>
+    <explanation lang="en">Water is densest at about 4 °C, so that water sinks and stays at the bottom while colder water and ice float above. Fish survive there.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_067" level="2">
+    <prompt lang="en">Two people pull on a rope's two ends with 100 N each, and nothing moves. What is the rope's tension?</prompt>
+    <answer correct="true">100 N</answer>
+    <answer correct="false">200 N</answer>
+    <answer correct="false">0 N</answer>
+    <answer correct="false">50 N</answer>
+    <explanation lang="en">Tension is the force each end pulls with. Tying one end to a wall and pulling with 100 N gives the same 100 N, since the wall pulls back.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_068" level="2">
+    <prompt lang="en">Old church windows are often thicker at the bottom. Why?</prompt>
+    <answer correct="false">Glass slowly flows down over centuries</answer>
+    <answer correct="false">Rain wore away the top part</answer>
+    <answer correct="false">Heat from candles melted the glass</answer>
+    <answer correct="true">Old glassmaking made uneven panes</answer>
+    <explanation lang="en">At room temperature glass would need longer than the universe's age to flow visibly. Panes were uneven, and some were fitted thick side up.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_069" level="2">
+    <prompt lang="en">Why does pasta take longer to cook high in the mountains?</prompt>
+    <answer correct="false">Water there contains less oxygen</answer>
+    <answer correct="false">The pot loses heat to the wind</answer>
+    <answer correct="true">Water boils at a lower temperature</answer>
+    <answer correct="false">Gravity is weaker up there</answer>
+    <explanation lang="en">Lower air pressure lets water boil below 100 °C, around 90 °C at 3,000 m. The water is boiling, but it is cooler, so food cooks slower.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_070" level="2">
+    <prompt lang="en">What did the first image of a black hole, released in 2019, actually show?</prompt>
+    <answer correct="false">A black sphere in front of stars</answer>
+    <answer correct="false">A bright spot of light at the center</answer>
+    <answer correct="false">A spiral of stars falling in</answer>
+    <answer correct="true">A dark shadow ringed by glowing gas</answer>
+    <explanation lang="en">The Event Horizon Telescope imaged M87*, a giant black hole. It shows a dark central shadow framed by hot gas glowing around it.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_071" level="2">
+    <prompt lang="en">Roughly speaking, what does entropy measure?</prompt>
+    <answer correct="true">How many ways the parts can be arranged</answer>
+    <answer correct="false">How fast a system is moving</answer>
+    <answer correct="false">How much mass a system contains</answer>
+    <answer correct="false">How hot a system feels to the touch</answer>
+    <explanation lang="en">Entropy counts the microscopic arrangements that look the same from outside, so it is often called disorder. Left alone, it tends to grow.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_072" level="2">
+    <prompt lang="en">Which takes Venus longer: one spin on its axis or one trip around the Sun?</prompt>
+    <answer correct="false">One trip around the Sun</answer>
+    <answer correct="true">One spin on its axis</answer>
+    <answer correct="false">They take exactly the same time</answer>
+    <answer correct="false">Venus does not spin at all</answer>
+    <explanation lang="en">Venus spins once in about 243 Earth days, slower than its 225-day orbit, and it spins backward compared with most planets.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_073" level="2">
+    <prompt lang="en">Space is very cold, so why do spacecraft like the ISS need big radiators?</prompt>
+    <answer correct="false">To warm the crew at night</answer>
+    <answer correct="false">To make electricity from heat</answer>
+    <answer correct="true">To get rid of excess heat</answer>
+    <answer correct="false">To shield against meteors</answer>
+    <explanation lang="en">Vacuum doesn't carry heat away by conduction or convection, so heat from people and electronics can only leave as radiation.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_074" level="2">
+    <prompt lang="en">Newton's spinning-bucket argument was meant to settle which question?</prompt>
+    <answer correct="false">Whether water can be compressed</answer>
+    <answer correct="false">Why spun buckets leak at the rim</answer>
+    <answer correct="true">Whether spinning is absolute or relative</answer>
+    <answer correct="false">What limits how fast water can spin</answer>
+    <explanation lang="en">The curved surface shows rotation even with nothing nearby to compare with. Newton concluded rotation is absolute, relative to space itself.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_075" level="2">
+    <prompt lang="en">About what share of the universe's energy content is ordinary matter, the stuff of stars and us?</prompt>
+    <answer correct="false">About 50%</answer>
+    <answer correct="false">About 95%</answer>
+    <answer correct="false">About 25%</answer>
+    <answer correct="true">About 5%</answer>
+    <explanation lang="en">Ordinary matter is about 5%. Dark matter makes up about 27% and dark energy about 68%. Both are still unexplained.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_076" level="2">
+    <prompt lang="en">What is dark energy thought to cause?</prompt>
+    <answer correct="false">The glow of the night sky</answer>
+    <answer correct="false">The pull that holds galaxies together</answer>
+    <answer correct="true">The speeding up of cosmic expansion</answer>
+    <answer correct="false">The heat inside black holes</answer>
+    <explanation lang="en">Since 1998, observations show the expansion of the universe is accelerating. 'Dark energy' is the name for the unknown cause.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_077" level="2">
+    <prompt lang="en">Why can't a perpetual motion machine run forever while also doing useful work?</prompt>
+    <answer correct="false">Its parts would wear out too fast</answer>
+    <answer correct="false">No one has found the right material</answer>
+    <answer correct="false">It would need to spin faster than light</answer>
+    <answer correct="true">It would break the laws of thermodynamics</answer>
+    <explanation lang="en">It would make energy from nothing, against energy conservation, or turn heat fully into work, against the second law.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_078" level="2">
+    <prompt lang="en">Mixing salt with ice makes a mix colder than 0 °C. How can melting ice get colder?</prompt>
+    <answer correct="false">Salt reacts and gives off cold</answer>
+    <answer correct="true">Salt lets ice melt below 0 °C, taking heat</answer>
+    <answer correct="false">Salt reflects heat away from ice</answer>
+    <answer correct="false">Salt makes ice denser and colder</answer>
+    <explanation lang="en">Salt water freezes below 0 °C, so the ice keeps melting, and melting draws heat from the mix. Old ice cream makers used this trick.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_079" level="2">
+    <prompt lang="en">During the 1919 solar eclipse, what did Arthur Eddington's expeditions measure?</prompt>
+    <answer correct="false">The Sun's exact temperature</answer>
+    <answer correct="false">The precise speed of the Moon's shadow</answer>
+    <answer correct="false">The weight of the Sun's corona</answer>
+    <answer correct="true">Starlight bending as it passed the Sun</answer>
+    <explanation lang="en">Stars near the darkened Sun appeared shifted, by about the amount Einstein's general relativity predicted. It made Einstein world-famous.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_080" level="2">
+    <prompt lang="en">A mirror seems to swap left and right but not up and down. What does it really reverse?</prompt>
+    <answer correct="true">Front and back</answer>
+    <answer correct="false">Left and right only</answer>
+    <answer correct="false">Up and down too</answer>
+    <answer correct="false">Nothing at all</answer>
+    <explanation lang="en">A mirror flips depth: the reflection's front faces you. It reads as a left-right swap because we imagine turning around to stand there.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_081" level="3">
+    <prompt lang="en">Why can't dust clouds that block starlight solve Olbers' paradox?</prompt>
+    <answer correct="false">There is far too little dust in space</answer>
+    <answer correct="false">Dust bounces the light back at us</answer>
+    <answer correct="true">The dust would heat up and glow too</answer>
+    <answer correct="false">Dust blocks only red starlight</answer>
+    <explanation lang="en">In an eternal universe, dust absorbing starlight would heat up until it glowed like the stars. Blocking light doesn't erase its energy.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_082" level="3">
+    <prompt lang="en">Which French physicist first described the twin version of the clock paradox, in 1911?</prompt>
+    <answer correct="false">Henri Poincaré</answer>
+    <answer correct="false">Louis de Broglie</answer>
+    <answer correct="true">Paul Langevin</answer>
+    <answer correct="false">Pierre Curie</answer>
+    <explanation lang="en">Paul Langevin told of a traveler in a fast projectile who returns to a far older Earth. Einstein had noted the moving-clock effect in 1905.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_083" level="3">
+    <prompt lang="en">In the ladder paradox, what does length contraction seem to allow in the barn's frame?</prompt>
+    <answer correct="false">The ladder grows longer as it speeds up</answer>
+    <answer correct="false">The barn's doors can never be closed</answer>
+    <answer correct="false">The ladder passes right through a wall</answer>
+    <answer correct="true">A too-long ladder fits inside the barn</answer>
+    <explanation lang="en">Moving fast, the ladder is contracted and fits between the doors. But in the ladder's frame the barn is the shorter one, hence the paradox.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_084" level="3">
+    <prompt lang="en">What does Novikov's self-consistency principle say about time travel to the past?</prompt>
+    <answer correct="true">Events on a time loop must fit together</answer>
+    <answer correct="false">Each trip creates a separate universe</answer>
+    <answer correct="false">Travelers always forget what they saw</answer>
+    <answer correct="false">Any trip needs infinite energy</answer>
+    <explanation lang="en">Igor Novikov proposed in the 1980s that the past can't be changed: a traveler's acts were always part of history, so no paradox arises.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_085" level="3">
+    <prompt lang="en">Who coined the phrase 'arrow of time' in the 1920s?</prompt>
+    <answer correct="false">Ludwig Boltzmann</answer>
+    <answer correct="false">Albert Einstein</answer>
+    <answer correct="true">Arthur Eddington</answer>
+    <answer correct="false">Erwin Schrödinger</answer>
+    <explanation lang="en">Arthur Eddington introduced it in 1927 lectures, published in 'The Nature of the Physical World', linking time's direction to entropy.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_086" level="3">
+    <prompt lang="en">Which interpretation of quantum mechanics has experiment shown to be the right one?</prompt>
+    <answer correct="false">Copenhagen</answer>
+    <answer correct="false">Many-worlds</answer>
+    <answer correct="true">None so far; the debate goes on</answer>
+    <answer correct="false">Pilot-wave theory</answer>
+    <explanation lang="en">The main interpretations predict the same results in today's experiments, so data can't pick a winner yet. Physicists still disagree.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_087" level="3">
+    <prompt lang="en">Electrons pass a double slit, and a detector records which slit each one used. What happens?</prompt>
+    <answer correct="false">The stripes get sharper</answer>
+    <answer correct="false">The electrons all stop at the slits</answer>
+    <answer correct="false">Twice as many stripes appear</answer>
+    <answer correct="true">The interference stripes disappear</answer>
+    <explanation lang="en">Gaining which-path information destroys the interference. The screen then shows two plain bands, as if the electrons were simple particles.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_088" level="3">
+    <prompt lang="en">What is the black hole information paradox about?</prompt>
+    <answer correct="false">Black holes change the color of all light</answer>
+    <answer correct="true">Evaporation seems to erase information</answer>
+    <answer correct="false">No probe can report from inside one</answer>
+    <answer correct="false">Black holes seem to hide their mass</answer>
+    <explanation lang="en">Hawking radiation looks random, so once a black hole evaporates, what fell in seems lost. Quantum theory says information can't vanish.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_089" level="3">
+    <prompt lang="en">What is the 'Great Filter' idea offered as an answer to the Fermi paradox?</prompt>
+    <answer correct="false">A dust cloud hides alien radio</answer>
+    <answer correct="false">Aliens filter out all our signals</answer>
+    <answer correct="false">Earth's air blocks alien light</answer>
+    <answer correct="true">Some step on the way is extremely rare</answer>
+    <explanation lang="en">Somewhere between dead chemistry and galaxy-spanning civilizations lies a very hard step. Whether it is behind us or ahead is unknown.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_090" level="3">
+    <prompt lang="en">What is the faint young Sun paradox?</prompt>
+    <answer correct="false">Young stars are too dim to be seen</answer>
+    <answer correct="false">The Sun used to be brighter than now</answer>
+    <answer correct="false">The early Moon blocked the sunlight</answer>
+    <answer correct="true">A dimmer early Sun, yet liquid water</answer>
+    <explanation lang="en">About 4 billion years ago the Sun gave roughly 25–30% less light. Earth should have frozen, but rocks show liquid water existed.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_091" level="3">
+    <prompt lang="en">Achilles runs 10 m/s, a tortoise 1 m/s with a 90 m head start. When does Achilles catch up?</prompt>
+    <answer correct="true">After 10 s</answer>
+    <answer correct="false">After 9 s</answer>
+    <answer correct="false">Never</answer>
+    <answer correct="false">After 90 s</answer>
+    <explanation lang="en">He gains 9 m every second, so 90 m takes 10 s. Zeno's endless steps (90 m, 9 m, 0.9 m…) add up to 100 m, reached at 10 s.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_092" level="3">
+    <prompt lang="en">What did d'Alembert's 1752 paradox find for an ideal fluid with no viscosity?</prompt>
+    <answer correct="false">Infinite drag at any speed</answer>
+    <answer correct="true">Zero drag on a steadily moving body</answer>
+    <answer correct="false">A drag that grows with distance</answer>
+    <answer correct="false">Drag acting only on the rear of the body</answer>
+    <explanation lang="en">The math of perfect, frictionless flow gives no drag at all on an object moving at constant speed, which clearly clashes with experience.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_093" level="3">
+    <prompt lang="en">Whom is the Mpemba effect named after?</prompt>
+    <answer correct="true">A Tanzanian student, in the 1960s</answer>
+    <answer correct="false">A Kenyan chemist of the 1980s</answer>
+    <answer correct="false">A South African ice-cream maker</answer>
+    <answer correct="false">A scholar from ancient Greek times</answer>
+    <explanation lang="en">Erasto Mpemba saw hot ice-cream mix freeze first at school in 1963, and later published it with physicist Denis Osborne in 1969.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_094" level="3">
+    <prompt lang="en">What does Feynman's sprinkler puzzle ask?</prompt>
+    <answer correct="false">Why sprinkler jets spray in arcs</answer>
+    <answer correct="true">Which way it turns when sucking water in</answer>
+    <answer correct="false">How fast it spins under high pressure</answer>
+    <answer correct="false">Why it spins faster in cold water</answer>
+    <explanation lang="en">Pushing water out spins a sprinkler. If it sucks water in instead, which way does it turn, if at all? It was argued for decades.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_095" level="3">
+    <prompt lang="en">What is the horizon problem in cosmology?</prompt>
+    <answer correct="true">Unlinked regions share the same temperature</answer>
+    <answer correct="false">Galaxies hide one another near the horizon</answer>
+    <answer correct="false">Light bends at the edge of the universe</answer>
+    <answer correct="false">The CMB is too faint to measure well</answer>
+    <explanation lang="en">Opposite sides of the sky show the same microwave temperature to 1 part in 100,000, yet in the plain Big Bang they never shared light.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_096" level="3">
+    <prompt lang="en">Who first argued in 1933 that a galaxy cluster holds far more mass than its visible stars?</prompt>
+    <answer correct="false">Edwin Hubble</answer>
+    <answer correct="false">Vera Rubin</answer>
+    <answer correct="true">Fritz Zwicky</answer>
+    <answer correct="false">Albert Einstein</answer>
+    <explanation lang="en">Fritz Zwicky found galaxies in the Coma Cluster moving too fast for visible matter to hold them. He called the missing mass 'dark matter'.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_097" level="3">
+    <prompt lang="en">Einstein pictured riding beside a light beam. What troubled him about what he'd see?</prompt>
+    <answer correct="false">A wave too bright for any human eye to bear</answer>
+    <answer correct="true">A frozen wave, which Maxwell's laws forbid</answer>
+    <answer correct="false">Light that turns into a sound wave</answer>
+    <answer correct="false">A beam that bends away around him</answer>
+    <explanation lang="en">At light speed the wave would look frozen in place. Maxwell's equations allow no such static wave, a clue that led Einstein to relativity.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_098" level="3">
+    <prompt lang="en">A lead ball and a wooden ball of the same size drop from a high tower, in air. What happens?</prompt>
+    <answer correct="true">The lead ball lands first</answer>
+    <answer correct="false">They land at exactly the same time</answer>
+    <answer correct="false">The wooden ball lands first</answer>
+    <answer correct="false">The wooden ball stops and floats</answer>
+    <explanation lang="en">Both feel similar air drag, but it is a smaller share of the lead ball's weight. In air the denser ball falls faster; in vacuum they tie.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_099" level="3">
+    <prompt lang="en">Why is 'skate pressure melts the ice' not a good full explanation of slippery ice?</prompt>
+    <answer correct="false">Skate blades are too sharp to press</answer>
+    <answer correct="true">It lowers the melting point too little</answer>
+    <answer correct="false">Pressure makes the ice refreeze even harder</answer>
+    <answer correct="false">Ice is always harder than steel</answer>
+    <explanation lang="en">Skate pressure lowers the melting point by a few degrees at most, yet ice stays slippery in deep cold and under ordinary shoes too.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_100" level="3">
+    <prompt lang="en">A helium balloon floats inside a closed car. The car brakes hard. Which way does the balloon move?</prompt>
+    <answer correct="false">Forward, like the passengers</answer>
+    <answer correct="false">Straight up</answer>
+    <answer correct="true">Backward</answer>
+    <answer correct="false">It stays exactly still</answer>
+    <explanation lang="en">Braking throws the denser air forward, so air pressure becomes higher at the front. The light balloon is pushed toward the back.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_101" level="3">
+    <prompt lang="en">Compared with people on the ground, how do astronauts on the ISS age?</prompt>
+    <answer correct="false">Slightly faster: gravity is weaker there</answer>
+    <answer correct="false">Exactly the same as on the ground</answer>
+    <answer correct="false">Much slower, by days every year</answer>
+    <answer correct="true">Slightly slower: speed wins over height</answer>
+    <explanation lang="en">Moving at 7.7 km/s slows their clocks more than weaker gravity speeds them up. They gain only milliseconds over months, but it is real.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_102" level="3">
+    <prompt lang="en">Lightning hits both ends of a moving train at once in the platform frame. And in the train frame?</prompt>
+    <answer correct="true">The front strike came first</answer>
+    <answer correct="false">The rear strike came first</answer>
+    <answer correct="false">Both came at once there too</answer>
+    <answer correct="false">Neither strike happened</answer>
+    <explanation lang="en">In the train's frame the front strike comes first. Einstein's example shows events simultaneous for one observer may not be for another.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_103" level="3">
+    <prompt lang="en">How does the bootstrap paradox differ from the grandfather paradox?</prompt>
+    <answer correct="true">Its loop is consistent but has no origin</answer>
+    <answer correct="false">It is only about travel to the future</answer>
+    <answer correct="false">It can happen only with machines</answer>
+    <answer correct="false">It needs at least two time travelers</answer>
+    <explanation lang="en">In the grandfather paradox the past contradicts itself. In the bootstrap paradox nothing clashes, but an object or idea has no beginning.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_104" level="3">
+    <prompt lang="en">What did 'Laplace's demon', described in 1814, illustrate?</prompt>
+    <answer correct="false">Heat must always flow from hot to cold</answer>
+    <answer correct="true">Full knowledge now would fix the whole future</answer>
+    <answer correct="false">Space must be infinite and have no edge</answer>
+    <answer correct="false">Light must be made of tiny particles</answer>
+    <explanation lang="en">Laplace pictured a mind knowing every particle's position and force: for it, the future would be certain. Quantum physics undercut this.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_105" level="3">
+    <prompt lang="en">In their 1935 paper, what did Einstein, Podolsky and Rosen argue about quantum mechanics?</prompt>
+    <answer correct="false">It is simply wrong about atoms</answer>
+    <answer correct="false">It allows signals to travel faster than light</answer>
+    <answer correct="false">It works for light but not matter</answer>
+    <answer correct="true">It gives an incomplete picture of reality</answer>
+    <explanation lang="en">Using two entangled particles, they argued each has definite properties the theory leaves out, so quantum mechanics is incomplete.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_106" level="3">
+    <prompt lang="en">Watched from far away, what seems to happen to a probe falling into a black hole?</prompt>
+    <answer correct="false">It speeds up and vanishes in a flash</answer>
+    <answer correct="false">It bounces back off the horizon</answer>
+    <answer correct="false">It glows ever brighter and bluer</answer>
+    <answer correct="true">It slows, reddens and fades at the edge</answer>
+    <explanation lang="en">Gravitational time dilation slows and reddens its signals. Far observers never see it cross, though the probe itself falls in quickly.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_107" level="3">
+    <prompt lang="en">What does the 'zoo hypothesis' propose about aliens?</prompt>
+    <answer correct="true">They avoid contact on purpose</answer>
+    <answer correct="false">They keep Earth's animals in space zoos</answer>
+    <answer correct="false">They are animals with no technology</answer>
+    <answer correct="false">They all died out long before us</answer>
+    <explanation lang="en">Proposed by John Ball in 1973, it says advanced civilizations leave us alone, as in a nature reserve. It is speculation, with no evidence.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_108" level="3">
+    <prompt lang="en">Which answer to the Fermi paradox has been confirmed?</prompt>
+    <answer correct="false">The Great Filter</answer>
+    <answer correct="false">The zoo hypothesis</answer>
+    <answer correct="true">None; it remains open</answer>
+    <answer correct="false">The Rare Earth hypothesis</answer>
+    <explanation lang="en">All proposed answers, from rare life to hidden aliens, are still speculation. With no data on alien life, there is no consensus.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_109" level="3">
+    <prompt lang="en">Zeno's arrow paradox says a flying arrow is still at every instant. What answers it?</prompt>
+    <answer correct="false">Arrows are never truly solid objects</answer>
+    <answer correct="true">Speed is a limit over ever-shorter times</answer>
+    <answer correct="false">Time is made of separate still frames</answer>
+    <answer correct="false">Moving air carries the arrow along</answer>
+    <explanation lang="en">Calculus defines speed at an instant as the limit of distance over time as the interval shrinks. So an arrow does have speed at an instant.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_110" level="3">
+    <prompt lang="en">Why does Braess's paradox happen?</prompt>
+    <answer correct="true">Each driver's best route can hurt all</answer>
+    <answer correct="false">New roads are usually built too narrow</answer>
+    <answer correct="false">Traffic lights can't handle new junctions</answer>
+    <answer correct="false">Extra roads draw in far more trucks</answer>
+    <explanation lang="en">Traffic settles where no one gains by switching alone, a Nash equilibrium, which can be worse for all. Dietrich Braess showed it in 1968.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_111" level="3">
+    <prompt lang="en">In 'Pascal's barrel', a tall thin tube of water bursts a barrel. How can so little water do it?</prompt>
+    <answer correct="false">Narrow tubes make water flow faster</answer>
+    <answer correct="false">Air trapped in the tube expands</answer>
+    <answer correct="true">Pressure depends on height, not amount</answer>
+    <answer correct="false">The tube's own heavy weight crushes the lid</answer>
+    <explanation lang="en">A 10 m column adds about 1 atmosphere of pressure on all the barrel's walls, whatever the tube's width. The story is attributed to Pascal.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_112" level="3">
+    <prompt lang="en">Which famous physicist published an explanation of the tea leaf paradox in 1926?</prompt>
+    <answer correct="false">Niels Bohr</answer>
+    <answer correct="false">Erwin Schrödinger</answer>
+    <answer correct="false">Max Planck</answer>
+    <answer correct="true">Albert Einstein</answer>
+    <explanation lang="en">Einstein's short 1926 paper explained the effect and used the same idea to explain why rivers meander.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_113" level="3">
+    <prompt lang="en">What is the flatness problem in cosmology?</prompt>
+    <answer correct="false">Most galaxies look flat from the side</answer>
+    <answer correct="false">Space is too empty to be curved</answer>
+    <answer correct="false">The Big Bang's light looks too smooth</answer>
+    <answer correct="true">Density had to be near-perfectly critical</answer>
+    <explanation lang="en">Any small departure from critical density grows with time, so a universe this flat today needed amazingly exact tuning at the start.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_114" level="3">
+    <prompt lang="en">Who proposed cosmic inflation in 1980 to solve the horizon and flatness problems?</prompt>
+    <answer correct="false">Stephen Hawking</answer>
+    <answer correct="true">Alan Guth</answer>
+    <answer correct="false">George Gamow</answer>
+    <answer correct="false">Edwin Hubble</answer>
+    <explanation lang="en">Alan Guth suggested a brief burst of exponential expansion just after the Big Bang. Andrei Linde and others soon improved the idea.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_115" level="3">
+    <prompt lang="en">Where in space did the Big Bang happen?</prompt>
+    <answer correct="false">Near the center of the Milky Way</answer>
+    <answer correct="false">At a point now marked by a black hole</answer>
+    <answer correct="true">Everywhere at once; there is no center</answer>
+    <answer correct="false">At the edge of the observable universe</answer>
+    <explanation lang="en">The Big Bang was not an explosion into empty space. All of space expanded from a hot, dense state, so every place was part of it.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_116" level="3">
+    <prompt lang="en">Why did Einstein add a cosmological constant to his equations in 1917?</prompt>
+    <answer correct="true">To keep the universe static</answer>
+    <answer correct="false">To explain black holes</answer>
+    <answer correct="false">To make light bend more</answer>
+    <answer correct="false">To predict the Big Bang</answer>
+    <explanation lang="en">His equations wanted the universe to grow or shrink, but a static cosmos was the belief then. Once Hubble found expansion, he dropped it.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_117" level="3">
+    <prompt lang="en">A light beam crosses Einstein's accelerating elevator sideways. What did this suggest about gravity?</prompt>
+    <answer correct="false">Gravity can bring light to a stop</answer>
+    <answer correct="false">Light is not affected by gravity</answer>
+    <answer correct="false">Gravity turns light into heat</answer>
+    <answer correct="true">Gravity must bend light too</answer>
+    <explanation lang="en">If the elevator speeds up, the beam hits the far wall lower, so its path curves. By the equivalence principle, gravity must bend light too.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_118" level="3">
+    <prompt lang="en">To start a quick left turn on a fast-moving bicycle, which way do riders first briefly steer?</prompt>
+    <answer correct="true">To the right</answer>
+    <answer correct="false">To the left</answer>
+    <answer correct="false">They don't steer, only lean</answer>
+    <answer correct="false">Straight, then brake</answer>
+    <explanation lang="en">A brief steer right makes the bike lean left, and then it turns left. Riders do this 'countersteering' mostly without noticing.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_119" level="3">
+    <prompt lang="en">In a boat on a pool, a heavy rock is thrown overboard and sinks. What happens to the pool's level?</prompt>
+    <answer correct="false">It rises</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="true">It falls</answer>
+    <answer correct="false">It rises, then falls back</answer>
+    <explanation lang="en">In the boat the rock displaced its weight in water, more than its volume. On the bottom it displaces only its volume, so the level drops.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_120" level="3">
+    <prompt lang="en">In Newton's bucket, when is the water's surface most curved?</prompt>
+    <answer correct="false">Just as the bucket starts to spin</answer>
+    <answer correct="false">Long after the bucket has stopped</answer>
+    <answer correct="true">When water and bucket spin together</answer>
+    <answer correct="false">Before anything starts to spin</answer>
+    <explanation lang="en">At first the bucket turns but the water stays flat. Later the water turns with the bucket, with no motion relative to it, and curves most.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_121" level="4">
+    <prompt lang="en">A trip at 0.8c lasts 10 years of Earth time. How much time passes for those aboard?</prompt>
+    <answer correct="false">10 years</answer>
+    <answer correct="true">6 years</answer>
+    <answer correct="false">8 years</answer>
+    <answer correct="false">About 4 years</answer>
+    <explanation lang="en">At 0.8c the time dilation factor is γ = 1/√(1 − 0.64) = 5/3, so 10 × 0.6 = 6 years pass aboard, ignoring the brief turnaround.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_122" level="4">
+    <prompt lang="en">Who first pointed out the faint young Sun paradox, in 1972?</prompt>
+    <answer correct="false">Stephen Hawking and Roger Penrose</answer>
+    <answer correct="false">Edwin Hubble and Milton Humason</answer>
+    <answer correct="true">Carl Sagan and George Mullen</answer>
+    <answer correct="false">Fred Hoyle and Thomas Gold</answer>
+    <explanation lang="en">Carl Sagan and George Mullen noted that a dimmer early Sun should have left Earth frozen, and proposed a stronger early greenhouse effect.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_123" level="4">
+    <prompt lang="en">Two rockets joined by a thread speed up identically in the launch frame. What happens to the thread?</prompt>
+    <answer correct="false">It goes slack</answer>
+    <answer correct="true">It breaks</answer>
+    <answer correct="false">It stays exactly as it was</answer>
+    <answer correct="false">It pulls the rockets closer</answer>
+    <explanation lang="en">This is Bell's spaceship paradox. Many physicists first say nothing happens, but the thread stretches and snaps, as John Bell explained.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_124" level="4">
+    <prompt lang="en">How does a black hole's Hawking temperature change as its mass grows?</prompt>
+    <answer correct="false">It rises</answer>
+    <answer correct="true">It falls</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It first rises, then falls</answer>
+    <explanation lang="en">Hawking temperature is inversely proportional to mass. A Sun-mass black hole is far colder than the 2.7 K cosmic background.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_125" level="4">
+    <prompt lang="en">A laser swept across the Moon makes its spot move faster than light. Does this break relativity?</prompt>
+    <answer correct="false">Yes, so it can't really happen</answer>
+    <answer correct="false">Yes, but only far from Earth</answer>
+    <answer correct="false">No, light slows down near the Moon</answer>
+    <answer correct="true">No, nothing travels along the spot</answer>
+    <explanation lang="en">Each point of the spot is lit by different photons from Earth. No matter or message travels from one point to the next, so no law is broken.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_126" level="4">
+    <prompt lang="en">Far stars look dimmer. Why doesn't that alone solve Olbers' paradox in an endless, uniform universe?</prompt>
+    <answer correct="true">Their number grows as fast as light fades</answer>
+    <answer correct="false">Distant stars are much larger than near ones</answer>
+    <answer correct="false">Light doesn't really fade with distance</answer>
+    <answer correct="false">Distant stars burn hotter than near ones</answer>
+    <explanation lang="en">A shell of stars at distance r holds a number growing like r², while each star's light falls like 1/r², so every shell adds equal light.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_127" level="4">
+    <prompt lang="en">In one sense, the whole sky does glow evenly in every direction. With what?</prompt>
+    <answer correct="false">Light from the Andromeda galaxy</answer>
+    <answer correct="false">Reflected sunlight from dust</answer>
+    <answer correct="true">The cosmic microwave background</answer>
+    <answer correct="false">Radio waves from the Moon</answer>
+    <explanation lang="en">It is light from when the young universe was as hot as a star's surface, now stretched by expansion into microwaves at about 2.7 K.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_128" level="4">
+    <prompt lang="en">In 1971, Hafele and Keating tested time dilation in a direct way. How?</prompt>
+    <answer correct="false">Timing muons in a particle ring</answer>
+    <answer correct="true">Atomic clocks flown around the world</answer>
+    <answer correct="false">A clock sent up on a moon rocket</answer>
+    <answer correct="false">Clocks spun fast in a big centrifuge</answer>
+    <explanation lang="en">Clocks flown east lost time and those flown west gained it, compared with ground clocks, just as relativity predicted.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_129" level="4">
+    <prompt lang="en">What resolves the ladder (pole-in-barn) paradox?</prompt>
+    <answer correct="true">The relativity of simultaneity</answer>
+    <answer correct="false">The ladder's mass increases</answer>
+    <answer correct="false">Doors move at light speed</answer>
+    <answer correct="false">Length contraction is only an illusion</answer>
+    <explanation lang="en">Doors that close at the same moment in the barn's frame don't close together in the ladder's frame, so both views agree on events.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_130" level="4">
+    <prompt lang="en">What does Stephen Hawking's chronology protection conjecture propose?</prompt>
+    <answer correct="false">Black holes carry matter back in time</answer>
+    <answer correct="true">Physics forbids building time machines</answer>
+    <answer correct="false">Travelers in time can't be harmed</answer>
+    <answer correct="false">Time runs backward near a wormhole</answer>
+    <explanation lang="en">Proposed in 1992, it suggests quantum effects would wreck any time machine as it forms, keeping history safe. It is unproven.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_131" level="4">
+    <prompt lang="en">In Polchinski's version of the time-travel paradox, what is sent through a wormhole into the past?</prompt>
+    <answer correct="false">A letter for the sender's grandparent</answer>
+    <answer correct="false">A clock set to the wrong hour</answer>
+    <answer correct="true">A billiard ball that hits its younger self</answer>
+    <answer correct="false">A beam of light from the future</answer>
+    <explanation lang="en">The ball exits earlier and knocks itself off course, so it never enters. Consistent paths, like a glancing hit, were also found.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_132" level="4">
+    <prompt lang="en">What does Landauer's principle (1961) say?</prompt>
+    <answer correct="false">Measuring any object always heats it</answer>
+    <answer correct="false">Information can't outrun light</answer>
+    <answer correct="true">Erasing a bit gives off at least kT ln 2</answer>
+    <answer correct="false">Each logic step needs at least 1 joule</answer>
+    <explanation lang="en">Rolf Landauer showed that wiping memory has a minimum heat cost: about 3 × 10⁻²¹ J per bit at room temperature.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_133" level="4">
+    <prompt lang="en">Why can't Feynman's tiny ratchet, jostled by gas molecules, do work at one uniform temperature?</prompt>
+    <answer correct="true">Its pawl jiggles too, letting it slip</answer>
+    <answer correct="false">Gas molecules move far too slowly to push</answer>
+    <answer correct="false">Friction would stop it at once</answer>
+    <answer correct="false">The wheel heats up until it melts</answer>
+    <explanation lang="en">At one temperature the pawl jiggles as much as the vane, so the wheel slips back as often as it advances. No net work results.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_134" level="4">
+    <prompt lang="en">What was Loschmidt's 1876 objection to Boltzmann's theory of rising entropy?</prompt>
+    <answer correct="false">Atoms are not real physical things</answer>
+    <answer correct="false">Entropy can never be measured directly</answer>
+    <answer correct="false">Gas molecules don't obey Newton's laws</answer>
+    <answer correct="true">Reversible laws can't yield one-way change</answer>
+    <explanation lang="en">Reverse every molecule's velocity and the laws run backward, lowering entropy. So entropy growth can't follow from the laws alone.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_135" level="4">
+    <prompt lang="en">Most physicists trace the arrow of time back to what?</prompt>
+    <answer correct="false">The direction in which the Milky Way spins</answer>
+    <answer correct="true">The early universe's very low entropy</answer>
+    <answer correct="false">How the first clocks were designed</answer>
+    <answer correct="false">The steady push of dark energy</answer>
+    <explanation lang="en">Entropy rises because it started extremely low near the Big Bang. Why the universe began so ordered is still an open question.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_136" level="4">
+    <prompt lang="en">What puzzle does the Gibbs paradox raise?</prompt>
+    <answer correct="false">Why gases cool when they expand fast</answer>
+    <answer correct="true">Whether mixing a gas with itself adds entropy</answer>
+    <answer correct="false">Why some heat engines waste energy</answer>
+    <answer correct="false">Why the entropy of ice can be negative</answer>
+    <explanation lang="en">Classical counting says removing a wall between two samples of the same gas raises entropy, though nothing really changes.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_137" level="4">
+    <prompt lang="en">What is the measurement problem in quantum mechanics?</prompt>
+    <answer correct="true">Why we see one result, not a superposition</answer>
+    <answer correct="false">Why detectors are never quite precise enough</answer>
+    <answer correct="false">Why atoms are too small to be seen</answer>
+    <answer correct="false">Why measuring takes so much time</answer>
+    <explanation lang="en">The equations evolve smoothly into superpositions, yet each measurement gives one definite result. How that happens is unsettled.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_138" level="4">
+    <prompt lang="en">What does Bell's theorem (1964) say about quantum theory?</prompt>
+    <answer correct="false">It allows messages faster than light</answer>
+    <answer correct="false">It must be incomplete and replaced</answer>
+    <answer correct="true">Local hidden variables can't reproduce it</answer>
+    <answer correct="false">It holds only for single particles</answer>
+    <explanation lang="en">Any theory with preset local values must obey Bell inequalities. Quantum theory predicts violations, and experiments confirm them.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_139" level="4">
+    <prompt lang="en">Who shared the 2022 Physics Nobel for Bell-test experiments with entangled photons?</prompt>
+    <answer correct="false">Dirac, Heisenberg and Schrödinger</answer>
+    <answer correct="true">Aspect, Clauser and Zeilinger</answer>
+    <answer correct="false">Penrose, Genzel and Ghez</answer>
+    <answer correct="false">Higgs, Englert and Brout</answer>
+    <explanation lang="en">Alain Aspect, John Clauser and Anton Zeilinger showed that nature breaks Bell inequalities, ruling out local hidden variables.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_140" level="4">
+    <prompt lang="en">What does the Wigner's friend thought experiment (1961) call into question?</prompt>
+    <answer correct="false">Whether light leaves a sealed lab</answer>
+    <answer correct="false">Whether two friends can share data</answer>
+    <answer correct="false">Whether atoms can be aware of us</answer>
+    <answer correct="true">Who is right when an observer is observed</answer>
+    <explanation lang="en">A friend in a sealed lab measures a system and sees a result. Wigner, outside, treats lab and friend as a superposition. The accounts clash.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_141" level="4">
+    <prompt lang="en">What is the quantum Zeno effect?</prompt>
+    <answer correct="false">Particles move in ever smaller steps</answer>
+    <answer correct="true">Frequent checks can freeze a change</answer>
+    <answer correct="false">Atoms decay faster at low temperature</answer>
+    <answer correct="false">Light stops at every halfway point</answer>
+    <explanation lang="en">Measuring an unstable system often enough keeps resetting it, slowing or halting its change. It was seen with trapped ions in 1990.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_142" level="4">
+    <prompt lang="en">What is the status of the black hole information paradox today?</prompt>
+    <answer correct="false">Settled: information is truly lost</answer>
+    <answer correct="true">Unsettled, though many think it escapes</answer>
+    <answer correct="false">Proven to have no possible answer</answer>
+    <answer correct="false">Settled by watching a black hole evaporate</answer>
+    <explanation lang="en">Many calculations suggest information gets out, but exactly how, and what an infalling observer sees, is still argued.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_143" level="4">
+    <prompt lang="en">Why does the Fermi paradox have such force, given the galaxy's age?</prompt>
+    <answer correct="false">Radio signals fade within a few light-years</answer>
+    <answer correct="false">Stars burn out too fast for life to begin</answer>
+    <answer correct="true">Even slow ships could spread across it fast</answer>
+    <answer correct="false">Travel would need faster-than-light ships</answer>
+    <explanation lang="en">At 1% of light speed, crossing 100,000 light-years takes about 10 million years, a blink next to the galaxy's 13-billion-year age.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_144" level="4">
+    <prompt lang="en">What is the leading proposed answer to the faint young Sun paradox?</prompt>
+    <answer correct="false">Earth orbited far closer to the Sun</answer>
+    <answer correct="false">Tides from the Moon heated the oceans</answer>
+    <answer correct="true">More greenhouse gas, still debated</answer>
+    <answer correct="false">Huge volcanoes warmed the whole sky</answer>
+    <explanation lang="en">More carbon dioxide and methane would have trapped extra heat. How much there was, and what else helped, is still argued.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_145" level="4">
+    <prompt lang="en">What resolves d'Alembert's zero-drag paradox?</prompt>
+    <answer correct="true">Viscosity in a thin boundary layer</answer>
+    <answer correct="false">Fluids are not truly continuous</answer>
+    <answer correct="false">Gravity adds the missing drag force</answer>
+    <answer correct="false">Real objects are never fully smooth</answer>
+    <explanation lang="en">Near the surface, viscosity slows the flow in a thin layer that can separate and leave a wake. That wake causes drag.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_146" level="4">
+    <prompt lang="en">What is the scientific status of the Mpemba effect in water today?</prompt>
+    <answer correct="false">Proven in all conditions</answer>
+    <answer correct="false">Disproved and abandoned</answer>
+    <answer correct="false">Explained by one known cause</answer>
+    <answer correct="true">Disputed; results depend on setup</answer>
+    <explanation lang="en">Some careful tests see it and others don't, depending on containers, supercooling and air flow. There is no agreed explanation.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_147" level="4">
+    <prompt lang="en">In the spring-and-string version of Braess's paradox, what can cutting one string do?</prompt>
+    <answer correct="false">Make the weight swing sideways</answer>
+    <answer correct="false">Drop the weight to the floor</answer>
+    <answer correct="false">Stretch every spring further</answer>
+    <answer correct="true">Make the weight rise</answer>
+    <explanation lang="en">Cutting the link switches the springs from series to parallel, so they stretch less and the weight goes up, like removing a road.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_148" level="4">
+    <prompt lang="en">What do careful experiments show about a sprinkler that sucks water in?</prompt>
+    <answer correct="true">It turns far more slowly than usual</answer>
+    <answer correct="false">It spins just as fast, but backward</answer>
+    <answer correct="false">It spins faster than in normal use</answer>
+    <answer correct="false">It flips over and spins on its side</answer>
+    <explanation lang="en">A 2024 NYU study found it turns the opposite way, about 50 times slower than normal. Earlier tests disagreed, some seeing no turning.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_149" level="4">
+    <prompt lang="en">How did Ernst Mach answer Newton's bucket argument?</prompt>
+    <answer correct="false">The water has a hidden inner spin</answer>
+    <answer correct="false">Friction with the walls bends the water</answer>
+    <answer correct="false">Air pressure above curves the surface</answer>
+    <answer correct="true">It spins relative to distant matter</answer>
+    <explanation lang="en">Mach argued motion means something only relative to other matter, such as the distant stars. Einstein later named this Mach's principle.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_150" level="4">
+    <prompt lang="en">What is the Ehrenfest paradox (1909) about?</prompt>
+    <answer correct="false">A clock that ticks backward whenever it moves</answer>
+    <answer correct="false">Light trapped forever between mirrors</answer>
+    <answer correct="false">A wheel that cannot stop on ice</answer>
+    <answer correct="true">A spinning disk: rim shrinks, radius doesn't</answer>
+    <explanation lang="en">Seen from outside, the moving rim contracts but the radius, moving sideways to its length, doesn't. So a rigid disk's rim ≠ 2π × radius.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_151" level="4">
+    <prompt lang="en">What makes stirred tea leaves collect at the center of the cup's bottom?</prompt>
+    <answer correct="false">Leaves are drawn to the warmer middle</answer>
+    <answer correct="false">Rising bubbles push them to the center</answer>
+    <answer correct="true">Inward flow along the slowed bottom layer</answer>
+    <answer correct="false">The cup's shape funnels them inward</answer>
+    <explanation lang="en">Bottom friction slows the water there, so the inward pressure push wins and drives a current that sweeps the leaves to the center.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_152" level="4">
+    <prompt lang="en">What is a 'Boltzmann brain' in cosmology?</prompt>
+    <answer correct="true">A mind formed by a random fluctuation</answer>
+    <answer correct="false">A computer that simulates the universe</answer>
+    <answer correct="false">A dense, brain-shaped dark matter clump</answer>
+    <answer correct="false">Boltzmann's model of a thinking gas</answer>
+    <explanation lang="en">In a vast universe at equilibrium, a fluke making one brain with false memories is far likelier than one making an ordered cosmos.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_153" level="4">
+    <prompt lang="en">How does cosmic inflation solve the horizon problem?</prompt>
+    <answer correct="false">Light moved faster in the early universe</answer>
+    <answer correct="false">Dark energy spread the heat evenly</answer>
+    <answer correct="true">Our sky grew from one tiny, linked patch</answer>
+    <answer correct="false">The sky looks uniform only by chance</answer>
+    <explanation lang="en">Before inflation, the patch that became our observable universe was small enough to even out its temperature. Inflation then blew it up.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_154" level="4">
+    <prompt lang="en">What is the scientific status of cosmic inflation today?</prompt>
+    <answer correct="false">Confirmed by its gravitational waves</answer>
+    <answer correct="false">Ruled out by the Planck satellite</answer>
+    <answer correct="true">Widely favored but not yet confirmed</answer>
+    <answer correct="false">Abandoned in favor of a steady state</answer>
+    <explanation lang="en">Inflation fits CMB data well, but its telltale primordial gravitational waves remain undetected, and some physicists doubt it.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_155" level="4">
+    <prompt lang="en">What did Vera Rubin find about stars in the outer parts of spiral galaxies?</prompt>
+    <answer correct="false">They orbit slower, as Kepler's laws say</answer>
+    <answer correct="true">They orbit about as fast as inner stars</answer>
+    <answer correct="false">They hardly orbit the center at all</answer>
+    <answer correct="false">They orbit in the opposite direction</answer>
+    <explanation lang="en">With most visible mass near the center, outer stars should slow with distance. Flat rotation curves point to unseen mass, dark matter.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_156" level="4">
+    <prompt lang="en">Why is the Bullet Cluster seen as strong evidence for dark matter?</prompt>
+    <answer correct="false">It glows only in X-ray light</answer>
+    <answer correct="false">It holds almost no stars at all</answer>
+    <answer correct="true">Most mass sits apart from its hot gas</answer>
+    <answer correct="false">Its galaxies all spin the same way</answer>
+    <explanation lang="en">In a cluster collision the hot gas, most normal matter, was slowed, yet lensing shows most mass passed on, as dark matter would.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_157" level="4">
+    <prompt lang="en">What is the cosmological constant problem?</prompt>
+    <answer correct="true">Theory's vacuum energy is far too large</answer>
+    <answer correct="false">The constant keeps changing over time</answer>
+    <answer correct="false">Einstein made an error in his math</answer>
+    <answer correct="false">The speed of light varies in space</answer>
+    <explanation lang="en">Quantum field theory's naive estimate of empty space's energy is vastly larger than the dark energy we measure. No one knows why.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_158" level="4">
+    <prompt lang="en">At the 1930 Solvay meeting, how did Bohr answer Einstein's photon-box challenge?</prompt>
+    <answer correct="true">With Einstein's own general relativity</answer>
+    <answer correct="false">By finding a flaw in the clock's gears</answer>
+    <answer correct="false">By showing photons carry no energy</answer>
+    <answer correct="false">By proving the box would be too heavy</answer>
+    <explanation lang="en">Weighing the box moves it in gravity, shifting its clock's rate. The added time uncertainty rescues the energy-time uncertainty relation.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_159" level="4">
+    <prompt lang="en">A 2011 test bike had its gyroscopic and caster (trail) effects removed. What did it show?</prompt>
+    <answer correct="false">It fell over at once</answer>
+    <answer correct="false">It could only go in circles</answer>
+    <answer correct="false">It needed a rider's hands to steer</answer>
+    <answer correct="true">It could still balance itself</answer>
+    <explanation lang="en">Pushed off, the test bike stayed upright on its own, so neither gyroscopes nor trail is essential. Mass layout matters too.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_160" level="4">
+    <prompt lang="en">Why is ice slippery, according to current science?</prompt>
+    <answer correct="false">Ice surfaces are perfectly smooth</answer>
+    <answer correct="true">Still debated; several causes are studied</answer>
+    <answer correct="false">Pressure melting alone explains it</answer>
+    <answer correct="false">Ice repels rubber like a magnet</answer>
+    <explanation lang="en">Leading ideas are a thin liquid-like surface layer and melting by friction heat. Their roles at different temperatures are still argued.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_161" level="5">
+    <prompt lang="en">Which writer suggested in 1848 that the sky is dark because far starlight hasn't reached us yet?</prompt>
+    <answer correct="false">Jules Verne</answer>
+    <answer correct="false">H. G. Wells</answer>
+    <answer correct="false">Nathaniel Hawthorne</answer>
+    <answer correct="true">Edgar Allan Poe</answer>
+    <explanation lang="en">In 'Eureka', Poe argued the sky has dark gaps because light from beyond hasn't had time to reach us, close to the modern answer.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_162" level="5">
+    <prompt lang="en">Is the turnaround acceleration what makes the traveling twin younger?</prompt>
+    <answer correct="false">Yes, acceleration itself slows clocks</answer>
+    <answer correct="false">Yes, the gap equals the time spent turning</answer>
+    <answer correct="false">No, both twins end up the same age</answer>
+    <answer correct="true">No, it's their different spacetime paths</answer>
+    <explanation lang="en">In a version where clocks hand readings between ships, nobody accelerates, yet the gap remains. Ageing depends on path length in spacetime.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_163" level="5">
+    <prompt lang="en">In Bell's spaceship paradox, why does the thread break?</prompt>
+    <answer correct="true">Gap fixed, but the moving thread must shrink</answer>
+    <answer correct="false">Engine heat weakens the thread over time</answer>
+    <answer correct="false">Acceleration makes the thread too heavy</answer>
+    <answer correct="false">Light can't catch up with the front ship</answer>
+    <explanation lang="en">In the launch frame the gap stays the same, but a moving thread's natural length contracts. In the ships' frames, they drift apart.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_164" level="5">
+    <prompt lang="en">What did Kurt Gödel find in Einstein's equations in 1949?</prompt>
+    <answer correct="false">A proof that black holes can't exist</answer>
+    <answer correct="false">A universe that must soon collapse</answer>
+    <answer correct="false">A hidden error in Einstein's field equations</answer>
+    <answer correct="true">A rotating universe with loops in time</answer>
+    <explanation lang="en">Gödel found a rotating-universe solution whose paths loop back in time. Our real universe shows no sign of rotating that way.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_165" level="5">
+    <prompt lang="en">According to Charles Bennett (1982), which step must cost Maxwell's demon entropy?</prompt>
+    <answer correct="false">Opening and closing the door</answer>
+    <answer correct="true">Erasing its memory to start over</answer>
+    <answer correct="false">Measuring each molecule's speed</answer>
+    <answer correct="false">Seeing the molecules with light</answer>
+    <explanation lang="en">Bennett showed measuring can in principle be reversible. But the demon's memory fills up, and wiping it costs heat (Landauer's principle).</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_166" level="5">
+    <prompt lang="en">Leo Szilard's 1929 engine linked information to work. How many gas molecules did its box hold?</prompt>
+    <answer correct="false">Two</answer>
+    <answer correct="true">One</answer>
+    <answer correct="false">A billion</answer>
+    <answer correct="false">Avogadro's number</answer>
+    <explanation lang="en">Knowing which half of the box the single molecule is in lets it push a piston for at most kT ln 2 of work: one bit's worth.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_167" level="5">
+    <prompt lang="en">Zermelo's 1896 objection to Boltzmann used which mathematical result?</prompt>
+    <answer correct="true">Poincaré's recurrence theorem</answer>
+    <answer correct="false">Gödel's incompleteness theorem</answer>
+    <answer correct="false">Noether's theorem</answer>
+    <answer correct="false">Fermat's last theorem</answer>
+    <explanation lang="en">A closed system must eventually come back close to its starting state, so entropy can't rise forever, though the wait is astronomical.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_168" level="5">
+    <prompt lang="en">What is the standard fix for the Gibbs paradox in statistical mechanics?</prompt>
+    <answer correct="true">Divide the state count by N!</answer>
+    <answer correct="false">Ignore any entropy of mixing</answer>
+    <answer correct="false">Add a hidden heat term to the gas</answer>
+    <answer correct="false">Treat every gas as non-ideal</answer>
+    <explanation lang="en">Swapping identical particles gives no new state, so the count is divided by N!. Entropy becomes extensive and the paradox disappears.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_169" level="5">
+    <prompt lang="en">What does quantum decoherence explain, and what doesn't it?</prompt>
+    <answer correct="false">It fully explains wave function collapse</answer>
+    <answer correct="false">It proves the many-worlds view</answer>
+    <answer correct="false">It only applies to light, not matter</answer>
+    <answer correct="true">It explains fading interference, not outcomes</answer>
+    <explanation lang="en">Contact with the surroundings quickly wipes out interference between big alternatives. Why one particular outcome appears is still debated.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_170" level="5">
+    <prompt lang="en">In a CHSH Bell test, local hidden variables cap the score S at 2. What can quantum mechanics reach?</prompt>
+    <answer correct="true">2√2, about 2.83</answer>
+    <answer correct="false">Exactly 2</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">Infinity</answer>
+    <explanation lang="en">Quantum theory allows up to 2√2, Tsirelson's bound. Experiments find values clearly above 2, ruling out local hidden variables.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_171" level="5">
+    <prompt lang="en">Why do frequent measurements slow change in the quantum Zeno effect?</prompt>
+    <answer correct="false">Each measurement adds energy to it</answer>
+    <answer correct="true">Early change grows like t², not like t</answer>
+    <answer correct="false">Detectors cool the system right down</answer>
+    <answer correct="false">Light pressure pins the atoms in place</answer>
+    <explanation lang="en">For short times the chance of a jump grows with the square of time. Split time into many short checks and the total chance stays tiny.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_172" level="5">
+    <prompt lang="en">In a quantum eraser experiment, where does interference reappear once which-path data is erased?</prompt>
+    <answer correct="false">Right on the screen, for anyone to see</answer>
+    <answer correct="true">Only in subsets sorted by partner photons</answer>
+    <answer correct="false">Nowhere; it is lost for good</answer>
+    <answer correct="false">Only in photons sent backward in time</answer>
+    <explanation lang="en">The total pattern on the screen never changes. Fringes show up only when hits are sorted by partner data, so nothing is sent back in time.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_173" level="5">
+    <prompt lang="en">When Hawking conceded his black hole information bet in 2004, what did he give John Preskill?</prompt>
+    <answer correct="false">A bottle of fine wine</answer>
+    <answer correct="false">A signed copy of his book</answer>
+    <answer correct="true">A baseball encyclopedia</answer>
+    <answer correct="false">A small telescope</answer>
+    <explanation lang="en">The 1997 bet promised an encyclopedia 'from which information can be recovered at will'. It was on baseball. Kip Thorne did not concede.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_174" level="5">
+    <prompt lang="en">An ant crawls 1 cm/s on a 1 km rubber rope stretching 1 km per second. Does it ever reach the end?</prompt>
+    <answer correct="false">No, the end runs away too fast</answer>
+    <answer correct="false">Only if the rope stops stretching</answer>
+    <answer correct="true">Yes, after an immense time</answer>
+    <answer correct="false">Yes, after about 1,000 seconds</answer>
+    <explanation lang="en">Each second it covers a shrinking but nonzero share of the rope. The shares add up like the harmonic series, which diverges, so it arrives.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_175" level="5">
+    <prompt lang="en">Which Israeli physicist proposed MOND in 1983, modifying gravity instead of adding dark matter?</prompt>
+    <answer correct="false">Jacob Bekenstein</answer>
+    <answer correct="false">Yakir Aharonov</answer>
+    <answer correct="false">Avi Loeb</answer>
+    <answer correct="true">Mordehai Milgrom</answer>
+    <explanation lang="en">Mordehai Milgrom of the Weizmann Institute proposed gravity changes at tiny accelerations. It fits galaxies but struggles with clusters.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_176" level="5">
+    <prompt lang="en">Which assumption in Boltzmann's H-theorem quietly brings in the arrow of time?</prompt>
+    <answer correct="false">Energy is conserved in each collision</answer>
+    <answer correct="true">Molecular chaos before each collision</answer>
+    <answer correct="false">Molecules are perfectly round points</answer>
+    <answer correct="false">Gravity between molecules is negligible</answer>
+    <explanation lang="en">The 'Stosszahlansatz' assumes molecules are uncorrelated before colliding but not after. That asymmetry yields the rise of entropy.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_177" level="5">
+    <prompt lang="en">What do objective-collapse theories such as GRW (1986) propose?</prompt>
+    <answer correct="true">Random collapses, far quicker for big things</answer>
+    <answer correct="false">Collapse happens only in a human mind</answer>
+    <answer correct="false">There is never any collapse at all</answer>
+    <answer correct="false">Gravitational waves trigger collapse</answer>
+    <explanation lang="en">GRW adds rare random collapses for each particle. A cat has so many particles that it collapses almost at once. Tests of the idea go on.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_178" level="5">
+    <prompt lang="en">Do Bell-test results rule out every hidden-variable theory?</prompt>
+    <answer correct="false">Yes, every one of them is now ruled out</answer>
+    <answer correct="true">No, nonlocal ones like Bohm's survive</answer>
+    <answer correct="false">No, they rule out quantum theory</answer>
+    <answer correct="false">Yes, except Einstein's own theory</answer>
+    <explanation lang="en">Bell tests exclude local hidden variables. Bohmian mechanics, with hidden positions guided nonlocally, matches all quantum predictions.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_179" level="5">
+    <prompt lang="en">What conclusion did Eugene Wigner first draw from his 'friend' thought experiment?</prompt>
+    <answer correct="false">Every lab must be fully shielded</answer>
+    <answer correct="false">Quantum theory must simply be wrong</answer>
+    <answer correct="false">Each friend lives in a separate world</answer>
+    <answer correct="true">Consciousness may trigger collapse</answer>
+    <explanation lang="en">In 1961 Wigner suggested the friend's mind ends the superposition. He later dropped the idea, and few physicists hold it today.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_180" level="5">
+    <prompt lang="en">In Wheeler's delayed-choice test, the setup is chosen after the photon passes. What is found?</prompt>
+    <answer correct="false">The photon rewrites its own past</answer>
+    <answer correct="false">Messages can be sent back in time</answer>
+    <answer correct="false">The photon splits into two photons</answer>
+    <answer correct="true">Quantum predictions hold; no signal goes back</answer>
+    <explanation lang="en">Experiments since 2007 match quantum predictions exactly. Nothing travels back in time; the puzzle comes from picturing a definite path.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_181" level="5">
+    <prompt lang="en">What does the Elitzur–Vaidman bomb tester (1993) show?</prompt>
+    <answer correct="false">Light can defuse a bomb safely</answer>
+    <answer correct="true">A live bomb can be found untouched</answer>
+    <answer correct="false">Any single photon will set off the bomb</answer>
+    <answer correct="false">Mirrors can block every photon</answer>
+    <explanation lang="en">A live bomb blocking one arm of an interferometer changes where photons land, so it can be found untouched. Both authors are Israeli.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_182" level="5">
+    <prompt lang="en">If information survives, what does the Page curve say a black hole's radiation entropy does?</prompt>
+    <answer correct="false">It rises forever</answer>
+    <answer correct="true">It rises, then falls back toward zero</answer>
+    <answer correct="false">It stays at zero</answer>
+    <answer correct="false">It falls, then rises</answer>
+    <explanation lang="en">Don Page showed in 1993 that it must turn over roughly halfway through evaporation. Hawking's original math gave one that only rises.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_183" level="5">
+    <prompt lang="en">What did the 2012 'firewall' argument (AMPS) suggest about black holes?</prompt>
+    <answer correct="true">Infallers may meet high energy at the horizon</answer>
+    <answer correct="false">Black holes are wrapped in hot plasma</answer>
+    <answer correct="false">Hawking radiation does not exist</answer>
+    <answer correct="false">Information hides at the very center</answer>
+    <explanation lang="en">Almheiri, Marolf, Polchinski and Sully argued that saving information may require a blazing horizon, not the smooth one relativity predicts.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_184" level="5">
+    <prompt lang="en">Why has the Sun grown brighter over its lifetime?</prompt>
+    <answer correct="false">It keeps gaining mass from passing comets</answer>
+    <answer correct="false">It is slowly drifting toward Earth</answer>
+    <answer correct="true">Helium builds up, so the core heats</answer>
+    <answer correct="false">Its sunspots fade away over time</answer>
+    <explanation lang="en">As fusion turns hydrogen into helium, the core contracts and heats, so fusion runs faster. The Sun brightens about 10% per billion years.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_185" level="5">
+    <prompt lang="en">Who introduced boundary layer theory in 1904, explaining how drag arises in nearly ideal flow?</prompt>
+    <answer correct="false">Osborne Reynolds</answer>
+    <answer correct="false">George Stokes</answer>
+    <answer correct="true">Ludwig Prandtl</answer>
+    <answer correct="false">Daniel Bernoulli</answer>
+    <explanation lang="en">Ludwig Prandtl showed viscosity acts in a thin layer at the surface, explaining drag and flow separation. It shaped modern aerodynamics.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_186" level="5">
+    <prompt lang="en">Long before Mpemba, which ancient author wrote that warmed water freezes faster?</prompt>
+    <answer correct="false">Plato</answer>
+    <answer correct="false">Pythagoras</answer>
+    <answer correct="false">Ptolemy</answer>
+    <answer correct="true">Aristotle</answer>
+    <explanation lang="en">Aristotle mentions it in his 'Meteorology', and Francis Bacon and Descartes noted it later. The modern name dates from 1969.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_187" level="5">
+    <prompt lang="en">If road delays grow linearly with traffic, how much worse can selfish routing be than the best plan?</prompt>
+    <answer correct="false">Twice as bad</answer>
+    <answer correct="false">Never any worse at all</answer>
+    <answer correct="true">At most 4/3 as bad</answer>
+    <answer correct="false">Without limit</answer>
+    <explanation lang="en">Roughgarden and Tardos proved in 2002 that for linear delays the 'price of anarchy' is at most 4/3. Braess's example hits it exactly.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_188" level="5">
+    <prompt lang="en">Who discussed the reverse sprinkler puzzle in print long before Feynman made it famous?</prompt>
+    <answer correct="true">Ernst Mach</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <answer correct="false">Lord Kelvin</answer>
+    <answer correct="false">Daniel Bernoulli</answer>
+    <explanation lang="en">Ernst Mach described it in his 1883 book 'The Science of Mechanics'. Feynman later made it famous with tales of his Princeton experiment.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_189" level="5">
+    <prompt lang="en">Which effect, often linked to Mach's ideas, did Gravity Probe B measure around Earth?</prompt>
+    <answer correct="false">Gravitational waves from Earth</answer>
+    <answer correct="false">Drag from dark matter clumps</answer>
+    <answer correct="true">Frame dragging by Earth's spin</answer>
+    <answer correct="false">Tidal pull from the Moon</answer>
+    <explanation lang="en">A spinning mass drags spacetime slightly around with it. Gravity Probe B confirmed this with orbiting gyroscopes, reporting in 2011.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_190" level="5">
+    <prompt lang="en">What did the rotating-disk puzzle suggest to Einstein on the road to general relativity?</prompt>
+    <answer correct="false">Rotation must be absolute after all</answer>
+    <answer correct="false">Light can never travel in a circle</answer>
+    <answer correct="true">Accelerated frames have curved geometry</answer>
+    <answer correct="false">A fast disk loses all its mass</answer>
+    <explanation lang="en">On a spinning disk, measured rim over radius isn't 2π. Einstein took this as a clue that gravity, like acceleration, warps geometry.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_191" level="5">
+    <prompt lang="en">Why do cosmologists treat Boltzmann brains as a warning sign for a theory?</prompt>
+    <answer correct="false">They would overheat the whole universe</answer>
+    <answer correct="false">Telescopes keep spotting them</answer>
+    <answer correct="false">They would prove the multiverse</answer>
+    <answer correct="true">We then couldn't trust our own data</answer>
+    <explanation lang="en">A model where most observers are random brains predicts our memories are likely false, which undercuts the evidence for that very model.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_192" level="5">
+    <prompt lang="en">In 2014, BICEP2 claimed signs of inflation's gravitational waves. What happened next?</prompt>
+    <answer correct="false">The Planck satellite confirmed it</answer>
+    <answer correct="true">Galactic dust explained most of it</answer>
+    <answer correct="false">It won the 2017 Nobel Prize</answer>
+    <answer correct="false">It came from Earth's magnetic field</answer>
+    <explanation lang="en">A joint analysis with Planck in 2015 found the swirl pattern could come from dust in our galaxy. Primordial waves remain undetected.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_193" level="5">
+    <prompt lang="en">Roughly how far off is the naive quantum estimate of vacuum energy from the measured dark energy?</prompt>
+    <answer correct="false">About 2 times</answer>
+    <answer correct="false">About 10 times</answer>
+    <answer correct="false">About a million times</answer>
+    <answer correct="true">About 120 orders of magnitude</answer>
+    <explanation lang="en">Summing quantum zero-point energy up to the Planck scale gives about 10¹²⁰ times the observed value, called the worst prediction in physics.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_194" level="5">
+    <prompt lang="en">What is the 'Hubble tension'?</prompt>
+    <answer correct="true">Methods disagree on the expansion rate</answer>
+    <answer correct="false">The Hubble telescope's mirror is warped</answer>
+    <answer correct="false">Galaxy clusters pull together too hard</answer>
+    <answer correct="false">Expansion stopped a billion years ago</answer>
+    <explanation lang="en">Early-universe data give about 67 km/s per megaparsec; local distance ladders give about 73. As of 2026 the gap is unexplained and debated.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_195" level="5">
+    <prompt lang="en">Einstein's 1906 box thought experiment, with light emitted inside a closed box, showed what?</prompt>
+    <answer correct="false">Light can carry no momentum of any kind</answer>
+    <answer correct="false">A closed box cannot hold light</answer>
+    <answer correct="true">Light must carry mass equal to E/c²</answer>
+    <answer correct="false">Light makes mass vanish on contact</answer>
+    <explanation lang="en">The box recoils as light crosses it. For the center of mass to stay put, the light must carry mass E/c² from one end to the other.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_196" level="5">
+    <prompt lang="en">Who reported dropping two lead balls, one ten times heavier, from a church tower in Delft in 1586?</prompt>
+    <answer correct="false">Galileo Galilei</answer>
+    <answer correct="false">Johannes Kepler</answer>
+    <answer correct="true">Simon Stevin</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <explanation lang="en">Simon Stevin and Jan Cornets de Groot saw both balls land together, years before Galileo's own work on falling bodies.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_197" level="5">
+    <prompt lang="en">Which scientist proposed in 1850 that ice has a thin liquid-like layer on its surface?</prompt>
+    <answer correct="false">James Joule</answer>
+    <answer correct="true">Michael Faraday</answer>
+    <answer correct="false">Lord Kelvin</answer>
+    <answer correct="false">James Clerk Maxwell</answer>
+    <explanation lang="en">Faraday saw pressed ice pieces freeze into one and proposed a wet film on ice. Such 'premelting' layers were later confirmed.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_198" level="5">
+    <prompt lang="en">A charged capacitor is wired to an identical empty one. What share of the stored energy is lost?</prompt>
+    <answer correct="true">Half</answer>
+    <answer correct="false">None</answer>
+    <answer correct="false">A quarter</answer>
+    <answer correct="false">All of it</answer>
+    <explanation lang="en">Charge is shared, so each ends at V/2. Energy falls from ½CV² to ¼CV². Half goes to heat and radiation, whatever the wire resistance.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_199" level="5">
+    <prompt lang="en">Very distant galaxies recede from us faster than light. Why doesn't this break relativity?</prompt>
+    <answer correct="false">Their light gets slowed on the way</answer>
+    <answer correct="false">Their speed is only a measuring error</answer>
+    <answer correct="false">Relativity fails at great distances</answer>
+    <answer correct="true">Space expands; nothing outruns light locally</answer>
+    <explanation lang="en">Relativity limits motion through local space. The space between far galaxies can grow faster than c, while nothing outruns light locally.</explanation>
+  </question>
+  <question id="sci_physics_paradoxes_200" level="5">
+    <prompt lang="en">A vessel widens toward the top. How does the water's force on the base compare with its weight?</prompt>
+    <answer correct="true">Less; the sloping walls carry the rest</answer>
+    <answer correct="false">Exactly equal, as for any shape</answer>
+    <answer correct="false">Greater, because the top is wider</answer>
+    <answer correct="false">Zero, since the walls hold it all</answer>
+    <explanation lang="en">Base force is pressure ρgh times base area, whatever the shape. A widening vessel holds extra water above its walls, which bear that weight.</explanation>
+  </question>
+</question-bank>

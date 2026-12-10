@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_svelte_001" level="1">
+    <prompt lang="en">What is Svelte?</prompt>
+    <answer correct="false">A CSS library for styling pages</answer>
+    <answer correct="true">A compiler-based framework for building UIs</answer>
+    <answer correct="false">A database for web apps</answer>
+    <answer correct="false">A browser extension to debug JavaScript apps</answer>
+    <explanation lang="en">Svelte is a framework for building user interfaces. Its compiler turns components into efficient JavaScript at build time.</explanation>
+  </question>
+  <question id="prog_svelte_002" level="1">
+    <prompt lang="en">Does Svelte use a virtual DOM?</prompt>
+    <answer correct="false">Yes, like React</answer>
+    <answer correct="false">Yes, but only when the app runs in dev mode</answer>
+    <answer correct="true">No, compiled code updates the DOM directly</answer>
+    <answer correct="false">No, it only renders on the server</answer>
+    <explanation lang="en">Svelte compiles components into code that changes exactly the DOM nodes that need updating, with no virtual DOM diffing.</explanation>
+  </question>
+  <question id="prog_svelte_003" level="1">
+    <prompt lang="en">Which file extension do Svelte components use?</prompt>
+    <answer correct="false">.svx</answer>
+    <answer correct="false">.sv</answer>
+    <answer correct="true">.svelte</answer>
+    <answer correct="false">.jsx</answer>
+    <explanation lang="en">Each component lives in its own .svelte file, which holds its script, markup and styles.</explanation>
+  </question>
+  <question id="prog_svelte_004" level="1">
+    <prompt lang="en">Which command creates a new project with Svelte's official CLI?</prompt>
+    <answer correct="false">npm install svelte-app</answer>
+    <answer correct="true">npx sv create my-app</answer>
+    <answer correct="false">svelte init my-app</answer>
+    <answer correct="false">npx svelte-start my-app</answer>
+    <explanation lang="en">sv is Svelte's official CLI. sv create sets up a new SvelteKit project and can add tools like TypeScript or Vitest.</explanation>
+  </question>
+  <question id="prog_svelte_005" level="1">
+    <prompt lang="en">Which build tool do new Svelte and SvelteKit projects use?</prompt>
+    <answer correct="true">Vite</answer>
+    <answer correct="false">Webpack</answer>
+    <answer correct="false">Gulp</answer>
+    <answer correct="false">Grunt</answer>
+    <explanation lang="en">Svelte projects are built with Vite, which gives a fast dev server with hot module replacement.</explanation>
+  </question>
+  <question id="prog_svelte_006" level="1">
+    <prompt lang="en">What three sections can a .svelte file contain?</prompt>
+    <answer correct="false">head, body and footer</answer>
+    <answer correct="false">imports, exports and unit tests</answer>
+    <answer correct="true">&lt;script&gt;, markup and &lt;style&gt;</answer>
+    <answer correct="false">HTML, JSON and XML</answer>
+    <explanation lang="en">A .svelte file can hold a &lt;script&gt; for logic, markup for the UI and a &lt;style&gt; block. Each part is optional.</explanation>
+  </question>
+  <question id="prog_svelte_007" level="1">
+    <prompt lang="en">How do you show the value of the variable name in markup?</prompt>
+    <answer correct="true">{name}</answer>
+    <answer correct="false">{{name}}</answer>
+    <answer correct="false">${name}</answer>
+    <answer correct="false">&lt;%= name %&gt;</answer>
+    <explanation lang="en">Curly braces put a JavaScript expression into markup, for example &lt;h1&gt;Hello {name}!&lt;/h1&gt;.</explanation>
+  </question>
+  <question id="prog_svelte_008" level="1">
+    <prompt lang="en">By default, which elements does CSS in a component's &lt;style&gt; block affect?</prompt>
+    <answer correct="false">Every element on the page</answer>
+    <answer correct="false">Only elements in child components</answer>
+    <answer correct="true">Only that component's own markup</answer>
+    <answer correct="false">Only elements with an id</answer>
+    <explanation lang="en">Svelte scopes component styles by adding a unique class, so the rules don't leak into other components.</explanation>
+  </question>
+  <question id="prog_svelte_009" level="1">
+    <prompt lang="en">What is a rune in Svelte 5?</prompt>
+    <answer correct="false">A plugin for Vite</answer>
+    <answer correct="false">A kind of CSS selector</answer>
+    <answer correct="false">A file in the routes folder</answer>
+    <answer correct="true">A $-prefixed keyword the compiler understands</answer>
+    <explanation lang="en">Runes like $state and $derived look like functions, but they are keywords that tell the compiler how to handle reactivity.</explanation>
+  </question>
+  <question id="prog_svelte_010" level="1">
+    <prompt lang="en">Which rune declares reactive state?</prompt>
+    <answer correct="false">$props</answer>
+    <answer correct="true">$state</answer>
+    <answer correct="false">$effect</answer>
+    <answer correct="false">$inspect</answer>
+    <explanation lang="en">let count = $state(0) creates state. When count changes, the parts of the UI that use it update.</explanation>
+  </question>
+  <question id="prog_svelte_011" level="1">
+    <prompt lang="en">With let count = $state(0), how do you add 1 to count in a click handler?</prompt>
+    <answer correct="true">count++</answer>
+    <answer correct="false">setCount(count + 1)</answer>
+    <answer correct="false">count.set(count + 1)</answer>
+    <answer correct="false">this.setState({ count: count + 1 })</answer>
+    <explanation lang="en">State in Svelte is a plain variable. An assignment such as count++ is enough to update the UI.</explanation>
+  </question>
+  <question id="prog_svelte_012" level="1">
+    <prompt lang="en">How do you listen for clicks on a button in Svelte 5?</prompt>
+    <answer correct="false">&lt;button @click={handle}&gt;</answer>
+    <answer correct="false">&lt;button (click)={handle}&gt;</answer>
+    <answer correct="false">&lt;button v-on:click={handle}&gt;</answer>
+    <answer correct="true">&lt;button onclick={handle}&gt;</answer>
+    <explanation lang="en">In Svelte 5, event handlers are ordinary attributes such as onclick. The older on:click directive is deprecated.</explanation>
+  </question>
+  <question id="prog_svelte_013" level="1">
+    <prompt lang="en">Which rune computes a value from other state and keeps it up to date?</prompt>
+    <answer correct="false">$state</answer>
+    <answer correct="true">$derived</answer>
+    <answer correct="false">$props</answer>
+    <answer correct="false">$bindable</answer>
+    <explanation lang="en">let double = $derived(count * 2) is recalculated whenever count changes.</explanation>
+  </question>
+  <question id="prog_svelte_014" level="1">
+    <prompt lang="en">How does a Svelte 5 component read the props it receives?</prompt>
+    <answer correct="false">props.name</answer>
+    <answer correct="false">this.props.name</answer>
+    <answer correct="false">const name = useProps()</answer>
+    <answer correct="true">let { name } = $props();</answer>
+    <explanation lang="en">$props() returns the props object. Destructuring it gives each prop its own variable.</explanation>
+  </question>
+  <question id="prog_svelte_015" level="1">
+    <prompt lang="en">How does a parent pass the prop name with the value "Ada" to Greeting?</prompt>
+    <answer correct="true">&lt;Greeting name="Ada" /&gt;</answer>
+    <answer correct="false">&lt;Greeting props.name="Ada" /&gt;</answer>
+    <answer correct="false">&lt;Greeting :name="Ada" /&gt;</answer>
+    <answer correct="false">&lt;Greeting&gt;{name: "Ada"}&lt;/Greeting&gt;</answer>
+    <explanation lang="en">Props are written like HTML attributes on the component's tag.</explanation>
+  </question>
+  <question id="prog_svelte_016" level="1">
+    <prompt lang="en">Which block shows markup only when a condition is true?</prompt>
+    <answer correct="false">{#each}</answer>
+    <answer correct="false">{#await}</answer>
+    <answer correct="false">{#key}</answer>
+    <answer correct="true">{#if}</answer>
+    <explanation lang="en">{#if loggedIn}...{/if} renders its content only while the condition is truthy.</explanation>
+  </question>
+  <question id="prog_svelte_017" level="1">
+    <prompt lang="en">Which block renders markup once for each item in an array?</prompt>
+    <answer correct="false">{#if}</answer>
+    <answer correct="false">{#for}</answer>
+    <answer correct="true">{#each}</answer>
+    <answer correct="false">{#map}</answer>
+    <explanation lang="en">{#each items as item}...{/each} repeats its content for every item in the list.</explanation>
+  </question>
+  <question id="prog_svelte_018" level="1">
+    <prompt lang="en">How do you close an {#if} block?</prompt>
+    <answer correct="false">{#endif}</answer>
+    <answer correct="false">{end}</answer>
+    <answer correct="true">{/if}</answer>
+    <answer correct="false">&lt;/if&gt;</answer>
+    <explanation lang="en">Blocks open with # and close with /, so {#if x} ends with {/if}.</explanation>
+  </question>
+  <question id="prog_svelte_019" level="1">
+    <prompt lang="en">Inside an {#if} block, how do you add a branch for when the condition is false?</prompt>
+    <answer correct="true">{:else}</answer>
+    <answer correct="false">{#else}</answer>
+    <answer correct="false">{else}</answer>
+    <answer correct="false">{/else}</answer>
+    <explanation lang="en">Branches that continue a block start with a colon, like {:else} and {:else if other}.</explanation>
+  </question>
+  <question id="prog_svelte_020" level="1">
+    <prompt lang="en">How do you use a Button component inside another component?</prompt>
+    <answer correct="false">Write &lt;button&gt; and Svelte finds it</answer>
+    <answer correct="false">Register it in svelte.config.js</answer>
+    <answer correct="false">Call Button() inside &lt;style&gt;</answer>
+    <answer correct="true">Import it in &lt;script&gt;, then write &lt;Button /&gt;</answer>
+    <explanation lang="en">Components are imported like modules, for example import Button from './Button.svelte', and used as tags.</explanation>
+  </question>
+  <question id="prog_svelte_021" level="1">
+    <prompt lang="en">In markup, how does Svelte tell &lt;Button&gt; (a component) apart from &lt;button&gt;?</prompt>
+    <answer correct="false">By the file they are in</answer>
+    <answer correct="true">A capitalized tag is a component</answer>
+    <answer correct="false">Components need a $ prefix</answer>
+    <answer correct="false">Components must always self-close with /&gt;</answer>
+    <explanation lang="en">Lowercase tags are HTML elements. A capitalized tag like &lt;Button&gt; refers to a component that is in scope.</explanation>
+  </question>
+  <question id="prog_svelte_022" level="1">
+    <prompt lang="en">In a new SvelteKit project, which command starts the development server?</prompt>
+    <answer correct="false">npm start svelte</answer>
+    <answer correct="false">npx sv serve</answer>
+    <answer correct="true">npm run dev</answer>
+    <answer correct="false">node index.js</answer>
+    <explanation lang="en">npm run dev runs Vite's dev server, which updates the page as files change.</explanation>
+  </question>
+  <question id="prog_svelte_023" level="1">
+    <prompt lang="en">What is SvelteKit?</prompt>
+    <answer correct="true">A framework for full apps built on Svelte</answer>
+    <answer correct="false">A set of ready-made UI widgets for Svelte</answer>
+    <answer correct="false">A browser plugin that runs Svelte</answer>
+    <answer correct="false">A Svelte version for mobile apps</answer>
+    <explanation lang="en">SvelteKit adds routing, server rendering, data loading and deployment adapters on top of Svelte.</explanation>
+  </question>
+  <question id="prog_svelte_024" level="1">
+    <prompt lang="en">In SvelteKit, which file defines the page shown at /about?</prompt>
+    <answer correct="false">src/pages/about.svelte</answer>
+    <answer correct="false">src/about/index.html</answer>
+    <answer correct="false">src/routes/about.svelte</answer>
+    <answer correct="true">src/routes/about/+page.svelte</answer>
+    <explanation lang="en">Routes come from the folders in src/routes. The +page.svelte file in a folder is the page for that path.</explanation>
+  </question>
+  <question id="prog_svelte_025" level="1">
+    <prompt lang="en">Which binding keeps a text input and a variable in sync both ways?</prompt>
+    <answer correct="false">value={text}</answer>
+    <answer correct="true">bind:value={text}</answer>
+    <answer correct="false">sync:value={text}</answer>
+    <answer correct="false">model={text}</answer>
+    <explanation lang="en">bind:value updates text as the user types and updates the input when text changes.</explanation>
+  </question>
+  <question id="prog_svelte_026" level="1">
+    <prompt lang="en">Which binding connects a checkbox to a true/false variable?</prompt>
+    <answer correct="false">bind:value={done}</answer>
+    <answer correct="false">bind:selected={done}</answer>
+    <answer correct="true">bind:checked={done}</answer>
+    <answer correct="false">bind:on={done}</answer>
+    <explanation lang="en">bind:checked keeps a boolean in sync with whether the checkbox is ticked.</explanation>
+  </question>
+  <question id="prog_svelte_027" level="1">
+    <prompt lang="en">In Svelte, what does &lt;img {src} alt="" /&gt; mean?</prompt>
+    <answer correct="false">The src attribute is left empty</answer>
+    <answer correct="false">src is read from the page URL</answer>
+    <answer correct="true">It is shorthand for src={src}</answer>
+    <answer correct="false">It is a syntax error</answer>
+    <explanation lang="en">When an attribute and a variable have the same name, {src} is short for src={src}.</explanation>
+  </question>
+  <question id="prog_svelte_028" level="1">
+    <prompt lang="en">Do you need to import $state before using it in a component?</prompt>
+    <answer correct="false">Yes, with import { $state } from 'svelte'</answer>
+    <answer correct="true">No, runes are built into the language</answer>
+    <answer correct="false">Yes, from 'svelte/store'</answer>
+    <answer correct="false">Only in TypeScript files</answer>
+    <explanation lang="en">Runes are part of Svelte's syntax. The compiler recognizes them, so there is nothing to import.</explanation>
+  </question>
+  <question id="prog_svelte_029" level="1">
+    <prompt lang="en">What is $effect mainly used for?</prompt>
+    <answer correct="false">Declaring props</answer>
+    <answer correct="false">Styling elements when their classes change</answer>
+    <answer correct="false">Defining routes</answer>
+    <answer correct="true">Running side effects when state changes</answer>
+    <explanation lang="en">$effect runs code after the DOM updates, and again when the state it reads changes, for example to draw on a canvas.</explanation>
+  </question>
+  <question id="prog_svelte_030" level="1">
+    <prompt lang="en">After import { fade } from 'svelte/transition', how do you fade a &lt;p&gt; in and out?</prompt>
+    <answer correct="false">&lt;p class="fade"&gt;</answer>
+    <answer correct="true">&lt;p transition:fade&gt;</answer>
+    <answer correct="false">&lt;p animate={fade}&gt;</answer>
+    <answer correct="false">&lt;p style:fade&gt;</answer>
+    <explanation lang="en">transition:fade plays the effect when the element is added to or removed from the DOM, for example inside {#if}.</explanation>
+  </question>
+  <question id="prog_svelte_031" level="1">
+    <prompt lang="en">What does {#each [1, 2, 3] as n}{n}{/each} render?</prompt>
+    <answer correct="false">n n n</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">1,2,3</answer>
+    <answer correct="true">123</answer>
+    <explanation lang="en">The block repeats {n} once per item with nothing in between, so the text is 123.</explanation>
+  </question>
+  <question id="prog_svelte_032" level="1">
+    <prompt lang="en">Which special element lets a component set the page's &lt;title&gt;?</prompt>
+    <answer correct="true">&lt;svelte:head&gt;</answer>
+    <answer correct="false">&lt;svelte:title&gt;</answer>
+    <answer correct="false">&lt;svelte:document&gt;</answer>
+    <answer correct="false">&lt;svelte:meta&gt;</answer>
+    <explanation lang="en">Content inside &lt;svelte:head&gt; goes into document.head, also during server rendering.</explanation>
+  </question>
+  <question id="prog_svelte_033" level="1">
+    <prompt lang="en">Which function from 'svelte' runs code once the component is first added to the DOM?</prompt>
+    <answer correct="true">onMount</answer>
+    <answer correct="false">onCreate</answer>
+    <answer correct="false">onReady</answer>
+    <answer correct="false">onLoad</answer>
+    <explanation lang="en">onMount runs after the component is mounted in the browser. It does not run during server rendering.</explanation>
+  </question>
+  <question id="prog_svelte_034" level="1">
+    <prompt lang="en">In a SvelteKit project, what does npm run build do?</prompt>
+    <answer correct="false">Starts the dev server</answer>
+    <answer correct="false">Runs the unit tests</answer>
+    <answer correct="true">Creates an optimized production build</answer>
+    <answer correct="false">Publishes the app as a new package on npm</answer>
+    <explanation lang="en">npm run build runs vite build, and the adapter turns the result into output for your hosting platform.</explanation>
+  </question>
+  <question id="prog_svelte_035" level="1">
+    <prompt lang="en">What does the Svelte compiler turn a .svelte file into?</prompt>
+    <answer correct="false">A Java class</answer>
+    <answer correct="false">An HTML template the browser reads at runtime</answer>
+    <answer correct="true">JavaScript, plus CSS for its styles</answer>
+    <answer correct="false">A WebAssembly binary</answer>
+    <explanation lang="en">The compiler outputs a JavaScript module for the component and CSS for its scoped styles.</explanation>
+  </question>
+  <question id="prog_svelte_036" level="1">
+    <prompt lang="en">Is a .svelte file that contains only &lt;h1&gt;Hello&lt;/h1&gt; a valid component?</prompt>
+    <answer correct="false">No, it needs a &lt;script&gt; block</answer>
+    <answer correct="false">No, it must export a component function</answer>
+    <answer correct="false">No, it needs a &lt;style&gt; block</answer>
+    <answer correct="true">Yes, script and style are optional</answer>
+    <explanation lang="en">Every part of a .svelte file is optional, so plain markup alone is already a working component.</explanation>
+  </question>
+  <question id="prog_svelte_037" level="1">
+    <prompt lang="en">How do you write a comment in a component's markup?</prompt>
+    <answer correct="true">&lt;!-- note --&gt;</answer>
+    <answer correct="false">// note</answer>
+    <answer correct="false">{# note #}</answer>
+    <answer correct="false">-- note</answer>
+    <explanation lang="en">Markup comments use the usual HTML syntax. Inside &lt;script&gt;, you use JavaScript comments.</explanation>
+  </question>
+  <question id="prog_svelte_038" level="1">
+    <prompt lang="en">In SvelteKit, which file is the page for the site's root URL /?</prompt>
+    <answer correct="false">src/index.svelte</answer>
+    <answer correct="true">src/routes/+page.svelte</answer>
+    <answer correct="false">src/routes/index/+page.svelte</answer>
+    <answer correct="false">src/app.html</answer>
+    <explanation lang="en">The +page.svelte directly inside src/routes is the home page. src/app.html is the HTML shell around every page.</explanation>
+  </question>
+  <question id="prog_svelte_039" level="1">
+    <prompt lang="en">Where do you put a component's JavaScript, such as its state and functions?</prompt>
+    <answer correct="false">In a &lt;code&gt; tag</answer>
+    <answer correct="false">In an attribute named js</answer>
+    <answer correct="false">In a separate file named logic.json</answer>
+    <answer correct="true">In the &lt;script&gt; block</answer>
+    <explanation lang="en">The &lt;script&gt; block runs when the component is created and holds its imports, state and functions.</explanation>
+  </question>
+  <question id="prog_svelte_040" level="1">
+    <prompt lang="en">In {#each items as item, i}, what is i?</prompt>
+    <answer correct="false">The item's id</answer>
+    <answer correct="true">The index of the current item</answer>
+    <answer correct="false">The total number of items in the array</answer>
+    <answer correct="false">The previous item</answer>
+    <explanation lang="en">The optional second name gets the item's position, starting from 0.</explanation>
+  </question>
+  <question id="prog_svelte_041" level="2">
+    <prompt lang="en">What is (item.id) in {#each items as item (item.id)}?</prompt>
+    <answer correct="false">A filter that skips items without an id</answer>
+    <answer correct="false">The sort order of the list</answer>
+    <answer correct="false">A CSS id given to each element</answer>
+    <answer correct="true">A key that ties each element to its item</answer>
+    <explanation lang="en">With a key, Svelte moves, adds or removes the right elements when the list changes, instead of updating by position.</explanation>
+  </question>
+  <question id="prog_svelte_042" level="2">
+    <prompt lang="en">When is the {:else} part of an {#each} block shown?</prompt>
+    <answer correct="true">When the list is empty</answer>
+    <answer correct="false">After the last item</answer>
+    <answer correct="false">When an item is null</answer>
+    <answer correct="false">When the list fails to load</answer>
+    <explanation lang="en">{#each todos as todo}...{:else}&lt;p&gt;Nothing to do&lt;/p&gt;{/each} shows the fallback only for an empty list.</explanation>
+  </question>
+  <question id="prog_svelte_043" level="2">
+    <prompt lang="en">Which block shows different markup while a promise is pending, resolved or rejected?</prompt>
+    <answer correct="false">{#if}</answer>
+    <answer correct="false">{#key}</answer>
+    <answer correct="false">{#try}</answer>
+    <answer correct="true">{#await}</answer>
+    <explanation lang="en">{#await p}loading{:then value}{value}{:catch error}{error.message}{/await} covers all three states.</explanation>
+  </question>
+  <question id="prog_svelte_044" level="2">
+    <prompt lang="en">What happens to a function returned from $effect?</prompt>
+    <answer correct="false">It becomes the effect's new body next time</answer>
+    <answer correct="false">It is ignored</answer>
+    <answer correct="true">It runs before each re-run and on destroy</answer>
+    <answer correct="false">It runs only once, on mount</answer>
+    <explanation lang="en">The returned teardown is where you clear timers or remove listeners before the effect re-runs or the component goes away.</explanation>
+  </question>
+  <question id="prog_svelte_045" level="2">
+    <prompt lang="en">How do you give the prop size a default value of 'md'?</prompt>
+    <answer correct="false">let { size } = $props('md');</answer>
+    <answer correct="true">let { size = 'md' } = $props();</answer>
+    <answer correct="false">$props.default({ size: 'md' });</answer>
+    <answer correct="false">export default size = 'md';</answer>
+    <explanation lang="en">The destructuring default is used when the parent doesn't pass the prop or passes undefined.</explanation>
+  </question>
+  <question id="prog_svelte_046" level="2">
+    <prompt lang="en">In Svelte 5, how does a child component usually tell its parent that something happened?</prompt>
+    <answer correct="true">It calls a callback prop like onsave</answer>
+    <answer correct="false">It returns a value from its &lt;script&gt;</answer>
+    <answer correct="false">It writes to a global variable</answer>
+    <answer correct="false">It changes the parent's state directly</answer>
+    <explanation lang="en">The parent passes a function, as in &lt;Form onsave={save} /&gt;, and the child calls it. createEventDispatcher is deprecated.</explanation>
+  </question>
+  <question id="prog_svelte_047" level="2">
+    <prompt lang="en">Several radio buttons share bind:group={size}. What does size hold?</prompt>
+    <answer correct="false">An array of all radio options in the group</answer>
+    <answer correct="false">The number of buttons</answer>
+    <answer correct="true">The value of the selected radio</answer>
+    <answer correct="false">true or false</answer>
+    <explanation lang="en">bind:group on radio buttons sets size to the value attribute of the one that is checked.</explanation>
+  </question>
+  <question id="prog_svelte_048" level="2">
+    <prompt lang="en">What does bind:this={canvas} on a &lt;canvas&gt; element give you?</prompt>
+    <answer correct="false">The canvas's width</answer>
+    <answer correct="false">A copy of the image drawn on the canvas</answer>
+    <answer correct="false">The 2D drawing context</answer>
+    <answer correct="true">A reference to the DOM element itself</answer>
+    <explanation lang="en">bind:this stores the element itself in canvas once it is mounted, so you can call its DOM methods.</explanation>
+  </question>
+  <question id="prog_svelte_049" level="2">
+    <prompt lang="en">What does class:active={isActive} do on an element?</prompt>
+    <answer correct="false">Sets the class name to the text of isActive</answer>
+    <answer correct="true">Adds class active when isActive is truthy</answer>
+    <answer correct="false">Makes the element focusable</answer>
+    <answer correct="false">Removes all other classes</answer>
+    <explanation lang="en">The class: directive toggles one class. class:active on its own is short for class:active={active}.</explanation>
+  </question>
+  <question id="prog_svelte_050" level="2">
+    <prompt lang="en">What does style:color={color} do?</prompt>
+    <answer correct="true">Sets the element's inline color style</answer>
+    <answer correct="false">Imports a color from a CSS file</answer>
+    <answer correct="false">Adds a class named color</answer>
+    <answer correct="false">Changes the text color of the whole page</answer>
+    <explanation lang="en">The style: directive sets one inline CSS property, and it also works with custom properties like style:--size.</explanation>
+  </question>
+  <question id="prog_svelte_051" level="2">
+    <prompt lang="en">What is the main risk of {@html userComment}?</prompt>
+    <answer correct="false">It is slower than plain text</answer>
+    <answer correct="false">It only works on the server</answer>
+    <answer correct="true">Unsanitized HTML can enable XSS attacks</answer>
+    <answer correct="false">It removes all the component's style rules</answer>
+    <explanation lang="en">{@html} inserts the string as raw HTML without escaping, so untrusted input must be sanitized first.</explanation>
+  </question>
+  <question id="prog_svelte_052" level="2">
+    <prompt lang="en">Which pair defines a reusable chunk of markup and then renders it?</prompt>
+    <answer correct="true">{#snippet} and {@render}</answer>
+    <answer correct="false">{#block} and {@use}</answer>
+    <answer correct="false">&lt;template&gt; and {@show}</answer>
+    <answer correct="false">{#slot} and {@insert}</answer>
+    <explanation lang="en">{#snippet row(item)}...{/snippet} defines markup, and {@render row(item)} shows it wherever it is needed.</explanation>
+  </question>
+  <question id="prog_svelte_053" level="2">
+    <prompt lang="en">A parent writes &lt;Card&gt;Hello&lt;/Card&gt;. How does Card show that content in Svelte 5?</prompt>
+    <answer correct="false">&lt;Content /&gt;</answer>
+    <answer correct="true">{@render children()}</answer>
+    <answer correct="false">{children}</answer>
+    <answer correct="false">{@html children}</answer>
+    <explanation lang="en">Content between a component's tags arrives as the children snippet: let { children } = $props(), then {@render children()}.</explanation>
+  </question>
+  <question id="prog_svelte_054" level="2">
+    <prompt lang="en">Svelte 5 has no |preventDefault modifier. How do you stop a form's default submit?</prompt>
+    <answer correct="false">Add the attribute nosubmit</answer>
+    <answer correct="true">Call event.preventDefault() in the handler</answer>
+    <answer correct="false">Set form.disabled = true inside the handler</answer>
+    <answer correct="false">Use onsubmit:prevent</answer>
+    <explanation lang="en">Event handlers are plain functions, so you call event.preventDefault() yourself inside the handler.</explanation>
+  </question>
+  <question id="prog_svelte_055" level="2">
+    <prompt lang="en">A component has const count = writable(0). How do you show its value in markup and keep it updated?</prompt>
+    <answer correct="false">{count.value}</answer>
+    <answer correct="false">{count()}</answer>
+    <answer correct="false">{count.get()}</answer>
+    <answer correct="true">{$count}</answer>
+    <explanation lang="en">Prefixing a store with $ subscribes to it, keeps the value updated and unsubscribes when the component is destroyed.</explanation>
+  </question>
+  <question id="prog_svelte_056" level="2">
+    <prompt lang="en">Which call adds 1 to a writable store named count?</prompt>
+    <answer correct="true">count.update(n =&gt; n + 1)</answer>
+    <answer correct="false">count.value++</answer>
+    <answer correct="false">count.add(1)</answer>
+    <answer correct="false">count.push(1)</answer>
+    <explanation lang="en">update receives the current value and stores what the callback returns. set replaces the value directly.</explanation>
+  </question>
+  <question id="prog_svelte_057" level="2">
+    <prompt lang="en">In SvelteKit, what is +layout.svelte for?</prompt>
+    <answer correct="false">Defining the app's CSS variables</answer>
+    <answer correct="false">Listing all the routes that the app has</answer>
+    <answer correct="false">Configuring the build</answer>
+    <answer correct="true">UI shared by the pages in its folder</answer>
+    <explanation lang="en">A layout wraps every page in its folder and subfolders, for example with a nav bar, and renders the page with {@render children()}.</explanation>
+  </question>
+  <question id="prog_svelte_058" level="2">
+    <prompt lang="en">Which folder name creates a route like /blog/hello-world with a dynamic part?</prompt>
+    <answer correct="false">src/routes/blog/:slug</answer>
+    <answer correct="true">src/routes/blog/[slug]</answer>
+    <answer correct="false">src/routes/blog/{slug}</answer>
+    <answer correct="false">src/routes/blog/$slug</answer>
+    <explanation lang="en">Square brackets mark a parameter. The value from the URL is available as params.slug in load functions.</explanation>
+  </question>
+  <question id="prog_svelte_059" level="2">
+    <prompt lang="en">A +page.js load function returns { posts }. How does +page.svelte get posts?</prompt>
+    <answer correct="true">let { data } = $props(), then data.posts</answer>
+    <answer correct="false">import { posts } from './+page.js'</answer>
+    <answer correct="false">It reads window.posts</answer>
+    <answer correct="false">getContext('posts')</answer>
+    <explanation lang="en">Whatever load returns is passed to the page as the data prop.</explanation>
+  </question>
+  <question id="prog_svelte_060" level="2">
+    <prompt lang="en">Why put a load function in +page.server.js instead of +page.js?</prompt>
+    <answer correct="true">Only runs on the server, so secrets stay safe</answer>
+    <answer correct="false">It runs faster in the browser</answer>
+    <answer correct="false">It is the only file that can fetch data</answer>
+    <answer correct="false">It makes the page prerendered</answer>
+    <explanation lang="en">A server load never runs in the browser, so it can query a database or read private environment variables.</explanation>
+  </question>
+  <question id="prog_svelte_061" level="2">
+    <prompt lang="en">With let user = $state({ name: 'Ada' }), does user.name = 'Bo' update the UI?</prompt>
+    <answer correct="false">No, objects are not reactive</answer>
+    <answer correct="false">No, you must reassign user</answer>
+    <answer correct="false">Only if user is declared with const, not let</answer>
+    <answer correct="true">Yes, $state makes objects deeply reactive</answer>
+    <explanation lang="en">$state wraps plain objects and arrays in a proxy, so changing a property updates whatever reads it.</explanation>
+  </question>
+  <question id="prog_svelte_062" level="2">
+    <prompt lang="en">With let items = $state([]), what does items.push('a') do?</prompt>
+    <answer correct="false">Nothing until you write items = items</answer>
+    <answer correct="false">Throws, because $state arrays are frozen</answer>
+    <answer correct="true">Updates everything that reads items</answer>
+    <answer correct="false">Replaces items with a new array</answer>
+    <explanation lang="en">In Svelte 5 the array is a deep proxy, so methods like push trigger updates. Svelte 4 needed items = items.</explanation>
+  </question>
+  <question id="prog_svelte_063" level="2">
+    <prompt lang="en">Where can you use runes outside of .svelte components?</prompt>
+    <answer correct="true">In .svelte.js and .svelte.ts files</answer>
+    <answer correct="false">In any .js file</answer>
+    <answer correct="false">Only in svelte.config.js</answer>
+    <answer correct="false">Nowhere, only inside .svelte components</answer>
+    <explanation lang="en">Files named like counter.svelte.js go through the compiler, so they can create shared reactive state.</explanation>
+  </question>
+  <question id="prog_svelte_064" level="2">
+    <prompt lang="en">What does $inspect(count) do?</prompt>
+    <answer correct="false">Pauses in the debugger on every render</answer>
+    <answer correct="false">Checks the type of count</answer>
+    <answer correct="true">Logs count whenever it changes, in dev only</answer>
+    <answer correct="false">Sends count to a local Svelte devtools server</answer>
+    <explanation lang="en">$inspect logs the value each time it changes during development and is removed from production builds.</explanation>
+  </question>
+  <question id="prog_svelte_065" level="2">
+    <prompt lang="en">Which function from 'svelte' runs code just before a component is removed?</prompt>
+    <answer correct="true">onDestroy</answer>
+    <answer correct="false">onUnload</answer>
+    <answer correct="false">onExit</answer>
+    <answer correct="false">onRemove</answer>
+    <explanation lang="en">onDestroy is useful for cleanup such as clearing an interval. Returning a cleanup function from onMount also works.</explanation>
+  </question>
+  <question id="prog_svelte_066" level="2">
+    <prompt lang="en">How do you listen for keydown on the whole window from a component?</prompt>
+    <answer correct="false">&lt;window onkeydown={handle}&gt;</answer>
+    <answer correct="true">&lt;svelte:window onkeydown={handle} /&gt;</answer>
+    <answer correct="false">&lt;body onkeydown={handle}&gt;</answer>
+    <answer correct="false">onMount(handle, 'keydown')</answer>
+    <explanation lang="en">&lt;svelte:window&gt; adds the listener when the component mounts and removes it when the component is destroyed.</explanation>
+  </question>
+  <question id="prog_svelte_067" level="2">
+    <prompt lang="en">What does {#key userId}...{/key} do when userId changes?</prompt>
+    <answer correct="false">Saves userId to the browser's local storage</answer>
+    <answer correct="true">Destroys and recreates its content</answer>
+    <answer correct="false">Sorts the content by userId</answer>
+    <answer correct="false">Hides the content</answer>
+    <explanation lang="en">A key block rebuilds everything inside it, which resets child state and replays transitions.</explanation>
+  </question>
+  <question id="prog_svelte_068" level="2">
+    <prompt lang="en">How do you use a different effect for an element's entrance and exit?</prompt>
+    <answer correct="false">transition:fly|fade</answer>
+    <answer correct="false">animate:fly and animate:fade</answer>
+    <answer correct="false">transition:enter and transition:leave</answer>
+    <answer correct="true">in:fly and out:fade</answer>
+    <explanation lang="en">in: runs only when the element is added and out: only when it is removed, so each can have its own effect.</explanation>
+  </question>
+  <question id="prog_svelte_069" level="2">
+    <prompt lang="en">What is an action, as in &lt;div use:tooltip&gt;?</prompt>
+    <answer correct="false">A form submit handler provided by SvelteKit</answer>
+    <answer correct="false">A ready-made CSS animation</answer>
+    <answer correct="false">A store that tracks clicks</answer>
+    <answer correct="true">A function that gets the element on mount</answer>
+    <explanation lang="en">tooltip(node, param) runs when the element is created, so it can attach listeners or libraries to that DOM node.</explanation>
+  </question>
+  <question id="prog_svelte_070" level="2">
+    <prompt lang="en">What problem do setContext and getContext solve?</prompt>
+    <answer correct="false">Saving data between page reloads</answer>
+    <answer correct="false">Sharing data between all open browser tabs</answer>
+    <answer correct="true">Passing data to descendants without props</answer>
+    <answer correct="false">Fetching data from an API</answer>
+    <explanation lang="en">A component calls setContext(key, value), and any component below it can read the value with getContext(key).</explanation>
+  </question>
+  <question id="prog_svelte_071" level="2">
+    <prompt lang="en">Migrating to Svelte 5, what replaces $: doubled = count * 2?</prompt>
+    <answer correct="false">$effect(() =&gt; count * 2)</answer>
+    <answer correct="true">let doubled = $derived(count * 2);</answer>
+    <answer correct="false">let doubled = $state(count * 2);</answer>
+    <answer correct="false">export let doubled = count * 2;</answer>
+    <explanation lang="en">A $: statement that computes a value becomes $derived. $: blocks with side effects usually become $effect.</explanation>
+  </question>
+  <question id="prog_svelte_072" level="2">
+    <prompt lang="en">Migrating to Svelte 5, what replaces the Svelte 4 line export let title;?</prompt>
+    <answer correct="false">let title = $state();</answer>
+    <answer correct="false">export const title = $props;</answer>
+    <answer correct="true">let { title } = $props();</answer>
+    <answer correct="false">import { title } from 'props';</answer>
+    <explanation lang="en">In runes mode all props come from one $props() call, and export let is a compile error there.</explanation>
+  </question>
+  <question id="prog_svelte_073" level="2">
+    <prompt lang="en">In SvelteKit, how does a &lt;form method="POST"&gt; send data to the server without an API route?</prompt>
+    <answer correct="false">Through a load function in +page.js</answer>
+    <answer correct="false">Through a hook in app.html</answer>
+    <answer correct="true">Through actions exported from +page.server.js</answer>
+    <answer correct="false">Through a $state variable</answer>
+    <explanation lang="en">Form actions in +page.server.js handle POST requests from forms, and they work even without JavaScript in the browser.</explanation>
+  </question>
+  <question id="prog_svelte_074" level="2">
+    <prompt lang="en">Which test runner does the Svelte CLI set up for unit tests?</prompt>
+    <answer correct="false">Jasmine</answer>
+    <answer correct="false">Mocha</answer>
+    <answer correct="false">Karma</answer>
+    <answer correct="true">Vitest</answer>
+    <explanation lang="en">Vitest is built on Vite, so it reuses the project's Svelte setup. npx sv add vitest installs it.</explanation>
+  </question>
+  <question id="prog_svelte_075" level="2">
+    <prompt lang="en">What does let { value = $bindable() } = $props() allow?</prompt>
+    <answer correct="false">value can only be read once</answer>
+    <answer correct="false">value is stored in local storage</answer>
+    <answer correct="true">The parent can use bind:value on it</answer>
+    <answer correct="false">value becomes a global shared by all pages</answer>
+    <explanation lang="en">Props flow down by default. $bindable marks a prop the parent may bind to, so changes in the child flow back up.</explanation>
+  </question>
+  <question id="prog_svelte_076" level="2">
+    <prompt lang="en">After count = 5, why would you write await tick() before reading the DOM?</prompt>
+    <answer correct="false">To slow down the animation</answer>
+    <answer correct="false">To wait for the next request to the server</answer>
+    <answer correct="false">To restart the component</answer>
+    <answer correct="true">To wait until the DOM shows the change</answer>
+    <explanation lang="en">State changes are applied to the DOM in a batch. tick() returns a promise that resolves once pending updates are done.</explanation>
+  </question>
+  <question id="prog_svelte_077" level="2">
+    <prompt lang="en">In SvelteKit, what is shown when a load function calls error(404, 'Not found')?</prompt>
+    <answer correct="false">A blank page</answer>
+    <answer correct="false">The browser's default 404 page</answer>
+    <answer correct="true">The nearest +error.svelte page</answer>
+    <answer correct="false">The home page</answer>
+    <explanation lang="en">SvelteKit renders the closest +error.svelte above the route, and it can read the status and message from page.</explanation>
+  </question>
+  <question id="prog_svelte_078" level="2">
+    <prompt lang="en">What does a SvelteKit adapter do?</prompt>
+    <answer correct="false">Converts Svelte 4 code to Svelte 5</answer>
+    <answer correct="false">Connects the app to a database</answer>
+    <answer correct="false">Translates all app text into other languages</answer>
+    <answer correct="true">Prepares the build for a deployment target</answer>
+    <explanation lang="en">Adapters such as adapter-node, adapter-static or adapter-vercel turn the build into what each platform expects.</explanation>
+  </question>
+  <question id="prog_svelte_079" level="2">
+    <prompt lang="en">With let s = '&lt;b&gt;hi&lt;/b&gt;', what does {s} show on the page?</prompt>
+    <answer correct="true">The text &lt;b&gt;hi&lt;/b&gt;, tags included</answer>
+    <answer correct="false">hi in bold</answer>
+    <answer correct="false">Nothing, since Svelte strips all the tags</answer>
+    <answer correct="false">An error</answer>
+    <explanation lang="en">Text expressions are escaped, so the tags appear as text. Only {@html s} would render them as HTML.</explanation>
+  </question>
+  <question id="prog_svelte_080" level="2">
+    <prompt lang="en">A runes-mode component has let count = 0 and a button doing count++. Why doesn't the UI update?</prompt>
+    <answer correct="false">Buttons cannot change variables</answer>
+    <answer correct="false">count++ must be written count += 1</answer>
+    <answer correct="false">The button element is missing bind:count</answer>
+    <answer correct="true">count must be declared with $state(0)</answer>
+    <explanation lang="en">In runes mode only $state is reactive. Plain let variables were implicitly reactive in Svelte 4, but not anymore.</explanation>
+  </question>
+  <question id="prog_svelte_081" level="3">
+    <prompt lang="en">How does $state.raw(list) differ from $state(list)?</prompt>
+    <answer correct="false">It is read-only</answer>
+    <answer correct="true">It isn't proxied; you reassign it to update</answer>
+    <answer correct="false">It skips server rendering</answer>
+    <answer correct="false">It stores the value in local storage</answer>
+    <explanation lang="en">Mutations like list.push() don't trigger updates on raw state. It suits large data you replace, since it avoids proxy overhead.</explanation>
+  </question>
+  <question id="prog_svelte_082" level="3">
+    <prompt lang="en">When do you use $derived.by instead of $derived?</prompt>
+    <answer correct="true">When the value needs several statements</answer>
+    <answer correct="false">When the value is async</answer>
+    <answer correct="false">When the value is a string</answer>
+    <answer correct="false">When the value must be global across the app</answer>
+    <explanation lang="en">$derived.by(() =&gt; { ...; return total; }) takes a function, for logic that doesn't fit in a single expression.</explanation>
+  </question>
+  <question id="prog_svelte_083" level="3">
+    <prompt lang="en">Does $effect run when SvelteKit renders a page on the server?</prompt>
+    <answer correct="false">Yes, before the HTML is sent to the browser</answer>
+    <answer correct="false">Yes, but only once</answer>
+    <answer correct="true">No, effects run only in the browser</answer>
+    <answer correct="false">Only $effect.pre runs there</answer>
+    <explanation lang="en">Effects run after mounting in the browser, so it is safe to use window or document inside them.</explanation>
+  </question>
+  <question id="prog_svelte_084" level="3">
+    <prompt lang="en">What is $effect.pre for?</prompt>
+    <answer correct="false">Running code before the component is created</answer>
+    <answer correct="true">Running code before the DOM is updated</answer>
+    <answer correct="false">Preloading images</answer>
+    <answer correct="false">Running code only on the server</answer>
+    <explanation lang="en">$effect.pre runs before DOM updates, for example to measure the scroll position before new chat messages are added.</explanation>
+  </question>
+  <question id="prog_svelte_085" level="3">
+    <prompt lang="en">class is a reserved word. How do you read a prop named class into a variable?</prompt>
+    <answer correct="false">let { class } = $props();</answer>
+    <answer correct="false">let klass = $props.class;</answer>
+    <answer correct="false">let { 'class' } = $props();</answer>
+    <answer correct="true">let { class: klass } = $props();</answer>
+    <explanation lang="en">Destructuring can rename a prop, so let { class: klass } = $props() stores the class prop in klass.</explanation>
+  </question>
+  <question id="prog_svelte_086" level="3">
+    <prompt lang="en">let a = $state({ n: 1 }); let b = a; b.n = 2; What is a.n?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">It throws an error</answer>
+    <explanation lang="en">b points to the same state proxy as a, so changing b.n changes a.n too.</explanation>
+  </question>
+  <question id="prog_svelte_087" level="3">
+    <prompt lang="en">let s = $state({ count: 1 }); let { count } = s; s.count = 5; What is count now?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">A proxy</answer>
+    <answer correct="true">1</answer>
+    <explanation lang="en">Destructuring copies the value at that moment. To stay reactive, read s.count where you need it.</explanation>
+  </question>
+  <question id="prog_svelte_088" level="3">
+    <prompt lang="en">Why might changes to a Map inside $state(new Map()) not update the UI?</prompt>
+    <answer correct="false">Maps are not allowed inside Svelte components</answer>
+    <answer correct="true">$state only proxies plain objects and arrays</answer>
+    <answer correct="false">Maps need the bind: directive</answer>
+    <answer correct="false">Maps update only after a reload</answer>
+    <explanation lang="en">Class instances like Map are left as they are. Use SvelteMap from svelte/reactivity for a reactive Map.</explanation>
+  </question>
+  <question id="prog_svelte_089" level="3">
+    <prompt lang="en">How do you make a class field reactive in Svelte 5?</prompt>
+    <answer correct="false">Mark the class with a @reactive decorator</answer>
+    <answer correct="true">Declare it as count = $state(0)</answer>
+    <answer correct="false">Wrap the instance in $state()</answer>
+    <answer correct="false">Extend SvelteComponent</answer>
+    <explanation lang="en">$state works on class fields, as in class Todo { done = $state(false) }. The compiler turns the field into a getter and setter.</explanation>
+  </question>
+  <question id="prog_svelte_090" level="3">
+    <prompt lang="en">Why doesn't onclick={counter.inc} update anything when inc uses this.count++?</prompt>
+    <answer correct="false">Methods cannot change $state</answer>
+    <answer correct="false">Svelte calls handlers twice</answer>
+    <answer correct="true">this is the button, not counter</answer>
+    <answer correct="false">inc must be async</answer>
+    <explanation lang="en">Passing the method detaches it from its object, so this becomes the element. Write onclick={() =&gt; counter.inc()}.</explanation>
+  </question>
+  <question id="prog_svelte_091" level="3">
+    <prompt lang="en">Why pass $state.snapshot(form), not form, to structuredClone or an outside library?</prompt>
+    <answer correct="true">It gives a plain copy instead of a proxy</answer>
+    <answer correct="false">It makes the copy reactive</answer>
+    <answer correct="false">It saves the value to the server</answer>
+    <answer correct="false">It deep-freezes the original state object</answer>
+    <explanation lang="en">Some APIs can't handle proxies, and structuredClone throws on them. snapshot returns a plain, non-reactive copy.</explanation>
+  </question>
+  <question id="prog_svelte_092" level="3">
+    <prompt lang="en">An unkeyed {#each} of text inputs loses track of typed text when an item is removed. Why?</prompt>
+    <answer correct="true">DOM nodes are reused by position, not by item</answer>
+    <answer correct="false">Inputs are recreated on every change</answer>
+    <answer correct="false">Svelte sorts the array automatically</answer>
+    <answer correct="false">Typed text is stored in the array</answer>
+    <explanation lang="en">Without a key, Svelte updates the elements at each index and removes the last one. A key like (item.id) keeps each element with its item.</explanation>
+  </question>
+  <question id="prog_svelte_093" level="3">
+    <prompt lang="en">What happens to {#snippet header()}...{/snippet} written directly inside &lt;Table&gt;...&lt;/Table&gt;?</prompt>
+    <answer correct="false">It is rendered at that spot right away</answer>
+    <answer correct="false">It is ignored</answer>
+    <answer correct="false">It causes a compile error</answer>
+    <answer correct="true">It is passed to Table as a prop named header</answer>
+    <explanation lang="en">Snippets declared directly inside a component's tags become its props, and it renders them with {@render header()}.</explanation>
+  </question>
+  <question id="prog_svelte_094" level="3">
+    <prompt lang="en">Card may be used with or without content. How should it render children safely?</prompt>
+    <answer correct="false">{@render children}</answer>
+    <answer correct="false">{#if children}{children}{/if}</answer>
+    <answer correct="true">{@render children?.()}</answer>
+    <answer correct="false">{@html children()}</answer>
+    <explanation lang="en">children is undefined when no content is passed, so optional chaining skips the call. {#if children} with {@render children()} also works.</explanation>
+  </question>
+  <question id="prog_svelte_095" level="3">
+    <prompt lang="en">In Svelte 5, what replaces Svelte 4 named slots like &lt;slot name="footer" /&gt;?</prompt>
+    <answer correct="true">Snippet props, like {@render footer()}</answer>
+    <answer correct="false">Components named Footer.slot.svelte</answer>
+    <answer correct="false">The footer:slot directive</answer>
+    <answer correct="false">Context values set with setContext('footer')</answer>
+    <explanation lang="en">The parent passes a footer snippet as a prop, and the child renders it with {@render footer?.()}.</explanation>
+  </question>
+  <question id="prog_svelte_096" level="3">
+    <prompt lang="en">In Svelte 5, how do you handle a click in the capture phase?</prompt>
+    <answer correct="false">onclick|capture={handle}</answer>
+    <answer correct="true">onclickcapture={handle}</answer>
+    <answer correct="false">oncapture:click={handle}</answer>
+    <answer correct="false">capture:onclick={handle}</answer>
+    <explanation lang="en">Adding capture to the end of the event attribute's name registers the listener for the capture phase.</explanation>
+  </question>
+  <question id="prog_svelte_097" level="3">
+    <prompt lang="en">Why does &lt;button onClick={save}&gt; not run save when clicked?</prompt>
+    <answer correct="true">Event attributes are case sensitive</answer>
+    <answer correct="false">Buttons need type="button"</answer>
+    <answer correct="false">save must be an arrow function</answer>
+    <answer correct="false">Svelte only supports on:click</answer>
+    <explanation lang="en">onclick listens for click, while onClick listens for an event named Click, which the browser never fires.</explanation>
+  </question>
+  <question id="prog_svelte_098" level="3">
+    <prompt lang="en">What type does age get from &lt;input type="number" bind:value={age}&gt; after typing 42?</prompt>
+    <answer correct="false">The string "42"</answer>
+    <answer correct="false">An array</answer>
+    <answer correct="true">The number 42</answer>
+    <answer correct="false">A BigInt</answer>
+    <explanation lang="en">For number and range inputs, bind:value converts the text to a number for you.</explanation>
+  </question>
+  <question id="prog_svelte_099" level="3">
+    <prompt lang="en">Several checkboxes share bind:group={toppings}. What is toppings?</prompt>
+    <answer correct="false">The last checked value</answer>
+    <answer correct="false">The number of boxes that are checked</answer>
+    <answer correct="true">An array of the checked values</answer>
+    <answer correct="false">An object of booleans</answer>
+    <explanation lang="en">With checkboxes, bind:group collects the value of every checked box into an array.</explanation>
+  </question>
+  <question id="prog_svelte_100" level="3">
+    <prompt lang="en">When does the start function of readable(0, start) run?</prompt>
+    <answer correct="true">When the store gets its first subscriber</answer>
+    <answer correct="false">Right away, when readable() creates the store</answer>
+    <answer correct="false">On every read of the value</answer>
+    <answer correct="false">When the page loads</answer>
+    <explanation lang="en">start runs when the first subscriber arrives, and the function it returns runs when the last one unsubscribes.</explanation>
+  </question>
+  <question id="prog_svelte_101" level="3">
+    <prompt lang="en">What does derived(price, $p =&gt; $p * 1.17) create?</prompt>
+    <answer correct="false">A writable copy of price that can be set</answer>
+    <answer correct="true">A store whose value follows price</answer>
+    <answer correct="false">A one-time snapshot of price</answer>
+    <answer correct="false">A $derived rune</answer>
+    <explanation lang="en">derived builds a read-only store from other stores and recomputes it whenever they change.</explanation>
+  </question>
+  <question id="prog_svelte_102" level="3">
+    <prompt lang="en">In a plain .js file, how do you read a store's current value once?</prompt>
+    <answer correct="false">$store</answer>
+    <answer correct="false">store.value</answer>
+    <answer correct="true">get(store) from 'svelte/store'</answer>
+    <answer correct="false">store.current()</answer>
+    <explanation lang="en">get subscribes, reads the value and unsubscribes right away. The $store syntax only works in components.</explanation>
+  </question>
+  <question id="prog_svelte_103" level="3">
+    <prompt lang="en">In let { label, ...rest } = $props(), what is rest?</prompt>
+    <answer correct="true">All the other props passed in</answer>
+    <answer correct="false">The props the parent did not set</answer>
+    <answer correct="false">A copy of label</answer>
+    <answer correct="false">The props of child components</answer>
+    <explanation lang="en">rest gathers every prop except label, so &lt;button {...rest}&gt; can forward attributes like disabled or onclick.</explanation>
+  </question>
+  <question id="prog_svelte_104" level="3">
+    <prompt lang="en">In Svelte 5, what commonly replaces a writable store shared by many components?</prompt>
+    <answer correct="true">A $state object in a .svelte.js module</answer>
+    <answer correct="false">A global variable on window</answer>
+    <answer correct="false">A $derived in each component</answer>
+    <answer correct="false">A browser cookie read again on every render</answer>
+    <explanation lang="en">For example, export const cart = $state({ items: [] }) in cart.svelte.js. Every importer reads the same reactive object.</explanation>
+  </question>
+  <question id="prog_svelte_105" level="3">
+    <prompt lang="en">Why does calling setContext inside a click handler throw an error?</prompt>
+    <answer correct="false">Context only works in SvelteKit</answer>
+    <answer correct="true">It must run during component initialization</answer>
+    <answer correct="false">Context keys must be symbols</answer>
+    <answer correct="false">Event handlers cannot call imported functions</answer>
+    <explanation lang="en">setContext and getContext must run synchronously at the top level of the component's script, when it is created.</explanation>
+  </question>
+  <question id="prog_svelte_106" level="3">
+    <prompt lang="en">setContext('theme', theme) passes a $state string. When theme changes, what do children see?</prompt>
+    <answer correct="false">The new value right away</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="true">The old value, since primitives are copied</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="en">The context holds the value from that moment. To share live updates, pass a $state object or a getter function.</explanation>
+  </question>
+  <question id="prog_svelte_107" level="3">
+    <prompt lang="en">onMount(async () =&gt; { ...; return () =&gt; stop(); }). Does stop run when the component is destroyed?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="true">No, an async function returns a promise</answer>
+    <answer correct="false">Only on the server</answer>
+    <answer correct="false">Yes, right after the async function resolves</answer>
+    <explanation lang="en">onMount uses the returned function as cleanup only if it is returned synchronously. An async function returns a promise.</explanation>
+  </question>
+  <question id="prog_svelte_108" level="3">
+    <prompt lang="en">let el; with &lt;div bind:this={el}&gt;. What is el when the &lt;script&gt; first runs?</prompt>
+    <answer correct="false">The &lt;div&gt; element</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">An empty object</answer>
+    <answer correct="true">undefined</answer>
+    <explanation lang="en">The element doesn't exist yet. el is set after mounting, so use it in onMount, $effect or event handlers.</explanation>
+  </question>
+  <question id="prog_svelte_109" level="3">
+    <prompt lang="en">What does &lt;svelte:boundary&gt; with a failed snippet do?</prompt>
+    <answer correct="false">Retries failed fetch requests until they work</answer>
+    <answer correct="false">Validates form inputs</answer>
+    <answer correct="true">Shows fallback UI when its content throws</answer>
+    <answer correct="false">Limits CSS to its children</answer>
+    <explanation lang="en">It catches errors thrown while rendering or running effects inside it, and the failed snippet receives error and reset.</explanation>
+  </question>
+  <question id="prog_svelte_110" level="3">
+    <prompt lang="en">How do you render a tag whose name is in a variable, like h1 or h2?</prompt>
+    <answer correct="true">&lt;svelte:element this={tag}&gt;</answer>
+    <answer correct="false">&lt;{tag}&gt;</answer>
+    <answer correct="false">&lt;tag is={tag}&gt;</answer>
+    <answer correct="false">{@html `&lt;${tag}&gt;`}</answer>
+    <explanation lang="en">&lt;svelte:element this={tag}&gt; creates the element named by tag and replaces it when tag changes.</explanation>
+  </question>
+  <question id="prog_svelte_111" level="3">
+    <prompt lang="en">How do you keep a variable y equal to the page's vertical scroll position?</prompt>
+    <answer correct="false">$effect(() =&gt; y = scrollY)</answer>
+    <answer correct="false">onMount(() =&gt; y = window.scrollY)</answer>
+    <answer correct="true">&lt;svelte:window bind:scrollY={y} /&gt;</answer>
+    <answer correct="false">let y = $state(window.scrollY)</answer>
+    <explanation lang="en">&lt;svelte:window&gt; supports bindings such as scrollY, innerWidth and online, which update as the window changes.</explanation>
+  </question>
+  <question id="prog_svelte_112" level="3">
+    <prompt lang="en">How does transition:fly differ from using in:fly and out:fly?</prompt>
+    <answer correct="true">It can reverse smoothly if interrupted</answer>
+    <answer correct="false">It only runs once, on the page's first render</answer>
+    <answer correct="false">It also runs on the server</answer>
+    <answer correct="false">It needs a keyed {#each}</answer>
+    <explanation lang="en">transition: is bidirectional: if the element is toggled midway, the same transition reverses. in: and out: run separately.</explanation>
+  </question>
+  <question id="prog_svelte_113" level="3">
+    <prompt lang="en">use:tooltip={text} uses an action that returns { update, destroy }. What runs when text changes?</prompt>
+    <answer correct="true">update(newText)</answer>
+    <answer correct="false">The action again from scratch</answer>
+    <answer correct="false">destroy, and then nothing</answer>
+    <answer correct="false">Nothing, actions ignore changes</answer>
+    <explanation lang="en">An action runs once. If it returned an object with update, Svelte calls update with the new parameter, and destroy on removal.</explanation>
+  </question>
+  <question id="prog_svelte_114" level="3">
+    <prompt lang="en">Where does a load function in +page.js run?</prompt>
+    <answer correct="false">Only in the browser</answer>
+    <answer correct="true">On the server first, then in the browser too</answer>
+    <answer correct="false">Only on the server</answer>
+    <answer correct="false">Only at build time</answer>
+    <explanation lang="en">A universal load runs during SSR, again during hydration, and in the browser on later navigations.</explanation>
+  </question>
+  <question id="prog_svelte_115" level="3">
+    <prompt lang="en">In SvelteKit 2, what does an import from '$lib/utils' point to?</prompt>
+    <answer correct="true">src/lib/utils</answer>
+    <answer correct="false">node_modules/lib/utils</answer>
+    <answer correct="false">static/lib/utils</answer>
+    <answer correct="false">The SvelteKit runtime</answer>
+    <explanation lang="en">$lib is a built-in alias for src/lib, so shared code can be imported without long relative paths.</explanation>
+  </question>
+  <question id="prog_svelte_116" level="3">
+    <prompt lang="en">In SvelteKit 2, how do you send users from a load function to /login?</prompt>
+    <answer correct="false">return { redirect: '/login' }</answer>
+    <answer correct="true">redirect(303, '/login')</answer>
+    <answer correct="false">window.location = '/login'</answer>
+    <answer correct="false">goto('/login') on the server</answer>
+    <explanation lang="en">redirect from @sveltejs/kit throws a special object, so the line after it never runs. No throw keyword is needed.</explanation>
+  </question>
+  <question id="prog_svelte_117" level="3">
+    <prompt lang="en">In a form action, what does return fail(400, { email, missing: true }) do?</prompt>
+    <answer correct="false">Redirects to an error page</answer>
+    <answer correct="false">Throws an unexpected error</answer>
+    <answer correct="true">Sends 400 and gives the data to the form prop</answer>
+    <answer correct="false">Logs the error on the server only</answer>
+    <explanation lang="en">fail returns a status with data. The page receives it as form, so it can show errors and keep what was typed.</explanation>
+  </question>
+  <question id="prog_svelte_118" level="3">
+    <prompt lang="en">Which SvelteKit file creates an API endpoint that answers GET requests with JSON?</prompt>
+    <answer correct="false">+page.svelte exporting a get function</answer>
+    <answer correct="false">+layout.js with an api option</answer>
+    <answer correct="false">api.json in the static folder</answer>
+    <answer correct="true">+server.js exporting a GET function</answer>
+    <explanation lang="en">+server.js exports functions named after HTTP methods, such as GET or POST, that return a Response.</explanation>
+  </question>
+  <question id="prog_svelte_119" level="3">
+    <prompt lang="en">What does a route folder named (admin) do in SvelteKit?</prompt>
+    <answer correct="false">Makes the route require a login</answer>
+    <answer correct="false">Adds /admin to the URL</answer>
+    <answer correct="true">Groups routes without adding to the URL</answer>
+    <answer correct="false">Hides the folder from the production build</answer>
+    <explanation lang="en">Parentheses create a layout group: routes inside can share a +layout.svelte while the folder name stays out of the URL.</explanation>
+  </question>
+  <question id="prog_svelte_120" level="3">
+    <prompt lang="en">Which route folder matches /docs/a, /docs/a/b and /docs/a/b/c?</prompt>
+    <answer correct="false">src/routes/docs/[slug]</answer>
+    <answer correct="false">src/routes/docs/*</answer>
+    <answer correct="false">src/routes/docs/[[slug]]</answer>
+    <answer correct="true">src/routes/docs/[...path]</answer>
+    <explanation lang="en">A rest parameter like [...path] matches any number of segments, and params.path holds them, for example 'a/b/c'.</explanation>
+  </question>
+  <question id="prog_svelte_121" level="4">
+    <prompt lang="en">What does adding use:enhance from $app/forms to a form-action &lt;form&gt; do?</prompt>
+    <answer correct="false">First validates all the inputs in the browser</answer>
+    <answer correct="false">Encrypts the form data</answer>
+    <answer correct="false">Makes the form work without a server</answer>
+    <answer correct="true">Submits with fetch, no full page reload</answer>
+    <explanation lang="en">enhance is progressive: without JavaScript the form still posts normally, and with it the page updates in place.</explanation>
+  </question>
+  <question id="prog_svelte_122" level="4">
+    <prompt lang="en">+page.server.js exports actions = { login, register }. How does a form call register?</prompt>
+    <answer correct="false">&lt;form method="POST" name="register"&gt;</answer>
+    <answer correct="true">&lt;form method="POST" action="?/register"&gt;</answer>
+    <answer correct="false">&lt;form method="GET" action="/register"&gt;</answer>
+    <answer correct="false">&lt;form use:register&gt;</answer>
+    <explanation lang="en">Named actions are picked with a query string that starts with /, like ?/register. A button can also pick one with formaction.</explanation>
+  </question>
+  <question id="prog_svelte_123" level="4">
+    <prompt lang="en">In hooks.server.js, what is the handle function commonly used for?</prompt>
+    <answer correct="false">Defining all the page routes and navigation</answer>
+    <answer correct="false">Styling error pages</answer>
+    <answer correct="false">Compiling components</answer>
+    <answer correct="true">Running code on every request, like auth</answer>
+    <explanation lang="en">handle({ event, resolve }) wraps every request. It can read a session cookie, set event.locals.user and call resolve(event).</explanation>
+  </question>
+  <question id="prog_svelte_124" level="4">
+    <prompt lang="en">What does export const prerender = true in a +page.js do?</prompt>
+    <answer correct="false">Loads the page before a link to it is clicked</answer>
+    <answer correct="false">Renders the page only in the browser</answer>
+    <answer correct="false">Caches the page in local storage</answer>
+    <answer correct="true">Builds the page to static HTML at build time</answer>
+    <explanation lang="en">Prerendered pages are generated once during the build and served as files, which suits content that is the same for all users.</explanation>
+  </question>
+  <question id="prog_svelte_125" level="4">
+    <prompt lang="en">What happens when a page has export const ssr = false?</prompt>
+    <answer correct="true">It renders only in the browser</answer>
+    <answer correct="false">It is sent no JavaScript</answer>
+    <answer correct="false">It is built as static HTML at build time</answer>
+    <answer correct="false">It is cached by the CDN</answer>
+    <explanation lang="en">With SSR off, the server sends an empty shell and the page renders on the client, which helps code that needs browser APIs.</explanation>
+  </question>
+  <question id="prog_svelte_126" level="4">
+    <prompt lang="en">$effect(async () =&gt; { await load(); console.log(count); }). Does a change to count re-run it?</prompt>
+    <answer correct="false">Yes, every read in the effect is tracked</answer>
+    <answer correct="false">Yes, but only once</answer>
+    <answer correct="true">No, reads after await are not tracked</answer>
+    <answer correct="false">No, async effects never run</answer>
+    <explanation lang="en">Only values read synchronously become dependencies. Read count before the await if the effect should depend on it.</explanation>
+  </question>
+  <question id="prog_svelte_127" level="4">
+    <prompt lang="en">What happens with $effect(() =&gt; { count = count + 1; })?</prompt>
+    <answer correct="false">count goes up by 1 once</answer>
+    <answer correct="true">Svelte stops it with an update-depth error</answer>
+    <answer correct="false">Nothing, since effects can't write to state</answer>
+    <answer correct="false">count is reset to 0</answer>
+    <explanation lang="en">The effect reads and writes count, so every run schedules another. Svelte aborts the loop with effect_update_depth_exceeded.</explanation>
+  </question>
+  <question id="prog_svelte_128" level="4">
+    <prompt lang="en">Inside an effect, how do you read b without making it a dependency?</prompt>
+    <answer correct="false">$state.raw(b)</answer>
+    <answer correct="true">untrack(() =&gt; b)</answer>
+    <answer correct="false">$derived(b)</answer>
+    <answer correct="false">b.peek()</answer>
+    <explanation lang="en">untrack from 'svelte' runs its callback without recording dependencies, so changes to b won't re-run the effect.</explanation>
+  </question>
+  <question id="prog_svelte_129" level="4">
+    <prompt lang="en">Why use $effect.root outside of component initialization?</prompt>
+    <answer correct="false">To run effects on the server</answer>
+    <answer correct="false">To run an effect just before the DOM updates</answer>
+    <answer correct="true">To create effects that you clean up by hand</answer>
+    <answer correct="false">To share one effect across components</answer>
+    <explanation lang="en">$effect.root creates a scope that isn't tied to a component and returns a function that destroys its effects.</explanation>
+  </question>
+  <question id="prog_svelte_130" level="4">
+    <prompt lang="en">count changes three times, but nothing reads a $derived based on it. How often is it recomputed?</prompt>
+    <answer correct="true">Not at all until something reads it</answer>
+    <answer correct="false">Three times</answer>
+    <answer correct="false">Once, at the end of each update batch</answer>
+    <answer correct="false">Once per animation frame</answer>
+    <explanation lang="en">Svelte uses push-pull reactivity: dependents are marked stale, but a derived is only recalculated when it is read.</explanation>
+  </question>
+  <question id="prog_svelte_131" level="4">
+    <prompt lang="en">let odd = $derived(n % 2). n changes from 1 to 3. Do effects that read only odd re-run?</prompt>
+    <answer correct="false">Yes, n changed</answer>
+    <answer correct="false">Yes, deriveds always notify on recompute</answer>
+    <answer correct="false">Only in dev mode</answer>
+    <answer correct="true">No, odd is still 1, so nothing changed</answer>
+    <explanation lang="en">When a derived's new value is identical to the old one, Svelte skips the updates downstream.</explanation>
+  </question>
+  <question id="prog_svelte_132" level="4">
+    <prompt lang="en">Since Svelte 5.25, what happens when you assign to let total = $derived(a + b)?</prompt>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">a and b are updated to match</answer>
+    <answer correct="false">The value is ignored</answer>
+    <answer correct="true">It holds the new value until a or b changes</answer>
+    <explanation lang="en">Deriveds can be overridden, for example for optimistic UI. The next change to a dependency recomputes the value.</explanation>
+  </question>
+  <question id="prog_svelte_133" level="4">
+    <prompt lang="en">What does bind:value={() =&gt; text, (v) =&gt; text = v.trim()} do?</prompt>
+    <answer correct="false">Binds two inputs to one variable</answer>
+    <answer correct="true">Uses a getter and setter for the binding</answer>
+    <answer correct="false">Creates a read-only binding</answer>
+    <answer correct="false">Throws, because bind: needs a plain variable</answer>
+    <explanation lang="en">Since Svelte 5.9, bind: accepts a get/set pair, so you can transform or validate a value as it is written.</explanation>
+  </question>
+  <question id="prog_svelte_134" level="4">
+    <prompt lang="en">What is $props.id() for?</prompt>
+    <answer correct="true">An ID that matches on server and client</answer>
+    <answer correct="false">The id attribute passed by the parent</answer>
+    <answer correct="false">A random ID that changes every render</answer>
+    <answer correct="false">The component's file name</answer>
+    <explanation lang="en">It returns an ID unique to the component instance that survives hydration, handy for linking label for= to an id.</explanation>
+  </question>
+  <question id="prog_svelte_135" level="4">
+    <prompt lang="en">An effect re-runs too often. What does putting $inspect.trace() at its top show?</prompt>
+    <answer correct="false">The component tree</answer>
+    <answer correct="false">How many milliseconds each effect run took</answer>
+    <answer correct="true">Which state change caused each re-run</answer>
+    <answer correct="false">The compiled JavaScript</answer>
+    <explanation lang="en">In development, $inspect.trace() logs which reactive values caused the effect or derived to run again.</explanation>
+  </question>
+  <question id="prog_svelte_136" level="4">
+    <prompt lang="en">Where can you use the $host() rune?</prompt>
+    <answer correct="false">In any .svelte.js file a component imports</answer>
+    <answer correct="false">In SvelteKit hooks</answer>
+    <answer correct="false">In +layout.svelte files only</answer>
+    <answer correct="true">In components compiled as custom elements</answer>
+    <explanation lang="en">$host() returns the custom element itself, for example to dispatch a DOM event from it. Anywhere else it is a compile error.</explanation>
+  </question>
+  <question id="prog_svelte_137" level="4">
+    <prompt lang="en">btn.dispatchEvent(new MouseEvent('click')) doesn't trigger the button's onclick. Why?</prompt>
+    <answer correct="false">Svelte ignores synthetic events</answer>
+    <answer correct="false">onclick needs a capture flag</answer>
+    <answer correct="true">Delegated handlers need the event to bubble</answer>
+    <answer correct="false">The MouseEvent must be awaited</answer>
+    <explanation lang="en">Svelte 5 delegates click to one listener at the app root, so a manually dispatched event needs { bubbles: true }.</explanation>
+  </question>
+  <question id="prog_svelte_138" level="4">
+    <prompt lang="en">What happens if one component uses both &lt;slot /&gt; and {@render children()}?</prompt>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">&lt;slot /&gt; wins</answer>
+    <answer correct="false">Both show the same content</answer>
+    <answer correct="false">children renders twice</answer>
+    <explanation lang="en">Mixing the two is not allowed. Svelte reports slot_snippet_conflict and asks you to move fully to {@render}.</explanation>
+  </question>
+  <question id="prog_svelte_139" level="4">
+    <prompt lang="en">Why does a .svelte.js file with export let count = $state(0) and count++ fail to compile?</prompt>
+    <answer correct="false">Modules are not able to hold reactive state</answer>
+    <answer correct="false">count must be a string</answer>
+    <answer correct="true">Reassigned state can't be exported</answer>
+    <answer correct="false">export let is Svelte 4 syntax</answer>
+    <explanation lang="en">Importers would only get a plain value. Export an object and mutate its properties, or export getter functions.</explanation>
+  </question>
+  <question id="prog_svelte_140" level="4">
+    <prompt lang="en">In TypeScript, how do you type a prop row that is a snippet taking one string?</prompt>
+    <answer correct="true">Snippet&lt;[string]&gt;</answer>
+    <answer correct="false">Snippet&lt;string&gt;</answer>
+    <answer correct="false">Component&lt;string&gt;</answer>
+    <answer correct="false">(s: string) =&gt; HTMLElement</answer>
+    <explanation lang="en">Snippet from 'svelte' takes a tuple of parameter types, so Snippet&lt;[string]&gt; is a snippet with one string argument.</explanation>
+  </question>
+  <question id="prog_svelte_141" level="4">
+    <prompt lang="en">A component's &lt;style&gt; has .note { color: red }. Why doesn't it apply to .note inside {@html}?</prompt>
+    <answer correct="false">{@html} strips class names</answer>
+    <answer correct="false">{@html} content loads after the styles apply</answer>
+    <answer correct="true">Scoped styles skip HTML added by {@html}</answer>
+    <answer correct="false">Inline HTML cannot use classes</answer>
+    <explanation lang="en">Svelte adds its scoping class only to elements in the template. Use :global(.note) to style injected HTML.</explanation>
+  </question>
+  <question id="prog_svelte_142" level="4">
+    <prompt lang="en">What does :global(body.dark) do inside a component's &lt;style&gt;?</prompt>
+    <answer correct="false">Applies only to child components</answer>
+    <answer correct="true">Applies the rule without component scoping</answer>
+    <answer correct="false">Moves the rule to the app's global CSS file</answer>
+    <answer correct="false">Turns on dark mode</answer>
+    <explanation lang="en">Selectors inside :global(...) are left unscoped, so they match elements anywhere on the page.</explanation>
+  </question>
+  <question id="prog_svelte_143" level="4">
+    <prompt lang="en">A component's &lt;style&gt; has a rule for .old that matches nothing in its markup. What does Svelte do?</prompt>
+    <answer correct="true">Warns and leaves the rule out</answer>
+    <answer correct="false">Applies it to the whole page</answer>
+    <answer correct="false">Throws a compile error</answer>
+    <answer correct="false">Keeps it in the output as is, silently</answer>
+    <explanation lang="en">The compiler reports css_unused_selector and comments the unused rule out of the CSS it generates.</explanation>
+  </question>
+  <question id="prog_svelte_144" level="4">
+    <prompt lang="en">Where can animate:flip be used?</prompt>
+    <answer correct="false">On any element inside an {#if} block only</answer>
+    <answer correct="true">On the direct child of a keyed {#each}</answer>
+    <answer correct="false">Only on components</answer>
+    <answer correct="false">Only on &lt;svelte:window&gt;</answer>
+    <explanation lang="en">animate: runs when items in a keyed each block are reordered, so the element must be the block's only direct child.</explanation>
+  </question>
+  <question id="prog_svelte_145" level="4">
+    <prompt lang="en">A custom transition can return css or tick. Why prefer css when possible?</prompt>
+    <answer correct="false">tick doesn't work with in:</answer>
+    <answer correct="false">css transitions run on the server</answer>
+    <answer correct="false">tick is deprecated</answer>
+    <answer correct="true">CSS animations can run off the main thread</answer>
+    <explanation lang="en">Svelte turns css(t) into a web animation, which stays smooth even when JavaScript is busy. tick runs on every frame.</explanation>
+  </question>
+  <question id="prog_svelte_146" level="4">
+    <prompt lang="en">Which svelte/motion class moves a value to a new target over a set duration?</prompt>
+    <answer correct="false">Spring</answer>
+    <answer correct="false">Interval</answer>
+    <answer correct="false">Easing</answer>
+    <answer correct="true">Tween</answer>
+    <explanation lang="en">new Tween(0, { duration: 400 }) eases current toward each new target. Spring uses stiffness and damping instead.</explanation>
+  </question>
+  <question id="prog_svelte_147" level="4">
+    <prompt lang="en">What must an object have for $obj auto-subscription to work in a component?</prompt>
+    <answer correct="true">A subscribe method returning an unsubscriber</answer>
+    <answer correct="false">A value property and a set method</answer>
+    <answer correct="false">A $state field</answer>
+    <answer correct="false">An onChange callback</answer>
+    <explanation lang="en">Any object that follows the store contract works with $, even if it doesn't come from svelte/store.</explanation>
+  </question>
+  <question id="prog_svelte_148" level="4">
+    <prompt lang="en">Which of these also runs during server-side rendering?</prompt>
+    <answer correct="false">onMount</answer>
+    <answer correct="false">$effect</answer>
+    <answer correct="false">$effect.pre</answer>
+    <answer correct="true">onDestroy</answer>
+    <explanation lang="en">onMount and effects run only in the browser. onDestroy also runs on the server, once rendering is done.</explanation>
+  </question>
+  <question id="prog_svelte_149" level="4">
+    <prompt lang="en">Importing beforeUpdate in a runes-mode component is a compile error. What replaces it?</prompt>
+    <answer correct="false">onMount</answer>
+    <answer correct="false">tick</answer>
+    <answer correct="false">$derived</answer>
+    <answer correct="true">$effect.pre</answer>
+    <explanation lang="en">beforeUpdate and afterUpdate can't be used in runes mode. $effect.pre and $effect replace them and track dependencies precisely.</explanation>
+  </question>
+  <question id="prog_svelte_150" level="4">
+    <prompt lang="en">Why is &lt;svelte:component this={View} /&gt; deprecated in runes mode?</prompt>
+    <answer correct="false">It only worked with classes</answer>
+    <answer correct="true">&lt;View /&gt; already updates when View changes</answer>
+    <answer correct="false">Components now must be shown with {@render}</answer>
+    <answer correct="false">It breaks server rendering</answer>
+    <explanation lang="en">In runes mode components are dynamic: if the variable View points to another component, &lt;View /&gt; re-renders with it.</explanation>
+  </question>
+  <question id="prog_svelte_151" level="4">
+    <prompt lang="en">In Svelte 5, how do you start an app on a page without SvelteKit?</prompt>
+    <answer correct="false">new App({ target })</answer>
+    <answer correct="false">App.render(target)</answer>
+    <answer correct="true">mount(App, { target })</answer>
+    <answer correct="false">createApp(App).mount(target)</answer>
+    <explanation lang="en">Components are functions in Svelte 5, so mount from 'svelte' creates the instance. hydrate is used for server-rendered HTML.</explanation>
+  </question>
+  <question id="prog_svelte_152" level="4">
+    <prompt lang="en">&lt;p transition:fade&gt; is in {#if a}, inside {#if b}. If b becomes false, does it fade?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Only if a is also false</answer>
+    <answer correct="true">No, transitions are local unless |global</answer>
+    <answer correct="false">Only on the first render</answer>
+    <explanation lang="en">Transitions play only when their own block is created or destroyed. Add |global to also play when parent blocks change.</explanation>
+  </question>
+  <question id="prog_svelte_153" level="4">
+    <prompt lang="en">In Svelte 4, $: total = sum() ignored changes to state read inside sum. Why do runes fix this?</prompt>
+    <answer correct="false">Runes re-run code on a timer</answer>
+    <answer correct="true">Runes track dependencies at runtime</answer>
+    <answer correct="false">Runes compare whole objects deeply each time</answer>
+    <answer correct="false">Runes run only in the browser</answer>
+    <explanation lang="en">$: only saw the variables written in the statement. $derived records every signal read while it runs, even inside called functions.</explanation>
+  </question>
+  <question id="prog_svelte_154" level="4">
+    <prompt lang="en">Which value can a +page.server.js load function not return?</prompt>
+    <answer correct="false">A Date</answer>
+    <answer correct="false">A Map</answer>
+    <answer correct="true">A Svelte component</answer>
+    <answer correct="false">A BigInt</answer>
+    <explanation lang="en">Server load data is serialized with devalue, which handles JSON plus Date, Map, Set, BigInt and RegExp, but not components.</explanation>
+  </question>
+  <question id="prog_svelte_155" level="4">
+    <prompt lang="en">A route has loads in both +page.server.js and +page.js. How does the page get the server data?</prompt>
+    <answer correct="true">Via the data argument of the +page.js load</answer>
+    <answer correct="false">Merged automatically into the +page.js output</answer>
+    <answer correct="false">Through an extra prop named serverData</answer>
+    <answer correct="false">It can't, only one load may exist</answer>
+    <explanation lang="en">The server result is passed to the universal load as data, and the page receives only what +page.js returns.</explanation>
+  </question>
+  <question id="prog_svelte_156" level="4">
+    <prompt lang="en">Why call await parent() only after starting your own fetch in a load function?</prompt>
+    <answer correct="false">parent() only works at the end</answer>
+    <answer correct="true">To avoid a waterfall of sequential requests</answer>
+    <answer correct="false">To skip the parent's load</answer>
+    <answer correct="false">To make the data reactive</answer>
+    <explanation lang="en">Awaiting parent first delays your request until the parent finishes. Start independent work first, then await parent().</explanation>
+  </question>
+  <question id="prog_svelte_157" level="4">
+    <prompt lang="en">What does export const csr = false do to a page?</prompt>
+    <answer correct="false">It renders only on the client, with no SSR</answer>
+    <answer correct="false">It is prerendered</answer>
+    <answer correct="false">It disables CSS</answer>
+    <answer correct="true">It ships no JavaScript to the browser</answer>
+    <explanation lang="en">Without CSR the page is plain server-rendered HTML: no hydration, no client-side router, and forms can't use use:enhance.</explanation>
+  </question>
+  <question id="prog_svelte_158" level="4">
+    <prompt lang="en">Why can't a page with form actions be prerendered?</prompt>
+    <answer correct="false">Prerendered pages can't contain any forms</answer>
+    <answer correct="false">Actions only run in the browser</answer>
+    <answer correct="true">A server must handle the POST requests</answer>
+    <answer correct="false">Actions need SSR turned off</answer>
+    <explanation lang="en">A prerendered page is a static file, but form actions need a running server to receive the POST requests.</explanation>
+  </question>
+  <question id="prog_svelte_159" level="4">
+    <prompt lang="en">In SvelteKit 2.12+, what replaces the $page store from $app/stores?</prompt>
+    <answer correct="false">$app/router</answer>
+    <answer correct="false">getContext('page')</answer>
+    <answer correct="false">$props().page</answer>
+    <answer correct="true">page from $app/state</answer>
+    <explanation lang="en">page from $app/state is a reactive object built on runes, so you read page.url directly without the $ prefix.</explanation>
+  </question>
+  <question id="prog_svelte_160" level="4">
+    <prompt lang="en">What happens if browser code imports a SvelteKit module named db.server.js?</prompt>
+    <answer correct="false">It works, but runs slower</answer>
+    <answer correct="false">The import becomes an empty object</answer>
+    <answer correct="false">It is downloaded only on demand</answer>
+    <answer correct="true">SvelteKit stops it with an error</answer>
+    <explanation lang="en">Files ending in .server.js, and $lib/server in SvelteKit 2, are server-only, which keeps secrets from leaking to the client.</explanation>
+  </question>
+  <question id="prog_svelte_161" level="5">
+    <prompt lang="en">const obj = {}; let list = $state([]); list.push(obj); What is list[0] === obj?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">It throws</answer>
+    <explanation lang="en">$state wraps the pushed object in its own proxy, so list[0] is a new reactive proxy, not the original object.</explanation>
+  </question>
+  <question id="prog_svelte_162" level="5">
+    <prompt lang="en">const orig = { v: 1 }; let s = $state(orig); s.v = 2; What is orig.v?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">It throws</answer>
+    <explanation lang="en">$state creates a new proxy with its own state, so later changes to s do not reach the orig object.</explanation>
+  </question>
+  <question id="prog_svelte_163" level="5">
+    <prompt lang="en">An effect reads a $state object variable but none of its properties. A property changes. Re-run?</prompt>
+    <answer correct="false">Yes, $state tracks every nested property</answer>
+    <answer correct="false">Yes, but after a delay</answer>
+    <answer correct="false">Only in development</answer>
+    <answer correct="true">No, only the reference was read</answer>
+    <explanation lang="en">Effects track what they actually read. Reading only the object tracks the reference, so a property change doesn't re-run it.</explanation>
+  </question>
+  <question id="prog_svelte_164" level="5">
+    <prompt lang="en">let copy = $derived({ ...user }). What does copy.name = 'X' do to the UI?</prompt>
+    <answer correct="false">It updates everything that reads copy.name</answer>
+    <answer correct="true">Nothing visible, the object isn't a proxy</answer>
+    <answer correct="false">Updates user.name too</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Unlike $state, $derived leaves its value as is, so mutating the derived object isn't tracked. Change user instead.</explanation>
+  </question>
+  <question id="prog_svelte_165" level="5">
+    <prompt lang="en">function f(x, y) { return () =&gt; x + y; } let a = $state(1); const t = f(a, 2); a = 10; t()?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">12</answer>
+    <answer correct="false">NaN</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="en">a is passed by value when f is called, so the closure keeps 1. Pass a getter like () =&gt; a to keep it live.</explanation>
+  </question>
+  <question id="prog_svelte_166" level="5">
+    <prompt lang="en">An $effect creates another $effect inside it. What happens to the inner one when the outer re-runs?</prompt>
+    <answer correct="false">It keeps running beside a new copy</answer>
+    <answer correct="false">It moves to the parent component</answer>
+    <answer correct="false">It is paused until unmount</answer>
+    <answer correct="true">It is destroyed, then created again</answer>
+    <explanation lang="en">Effects nest: when the outer effect re-runs, its child effects are torn down first and then created anew.</explanation>
+  </question>
+  <question id="prog_svelte_167" level="5">
+    <prompt lang="en">let flags = $derived([n &gt; 0]). n goes from 1 to 2. Do effects that read flags re-run?</prompt>
+    <answer correct="false">No, the array content is still the same</answer>
+    <answer correct="true">Yes, a new array is a new reference</answer>
+    <answer correct="false">Only if flags is a $state.raw</answer>
+    <answer correct="false">No, deriveds can't hold arrays</answer>
+    <explanation lang="en">Deriveds compare by identity. Returning a fresh array each time counts as a change even when its content is equal.</explanation>
+  </question>
+  <question id="prog_svelte_168" level="5">
+    <prompt lang="en">const s = writable({ a: 1 }); s.update(x =&gt; x); Do subscribers run again?</prompt>
+    <answer correct="false">No, the value is still the same object</answer>
+    <answer correct="true">Yes, objects always count as changed</answer>
+    <answer correct="false">Only if a changed</answer>
+    <answer correct="false">No, update needs a new value</answer>
+    <explanation lang="en">Stores skip notifying for an unchanged primitive, but an object or function value is treated as possibly mutated.</explanation>
+  </question>
+  <question id="prog_svelte_169" level="5">
+    <prompt lang="en">Why use on() from svelte/events instead of addEventListener on a parent element?</prompt>
+    <answer correct="true">It runs in order with delegated handlers</answer>
+    <answer correct="false">It only works on the server</answer>
+    <answer correct="false">It makes events bubble faster</answer>
+    <answer correct="false">It removes the need for event objects</answer>
+    <explanation lang="en">Svelte handles events like click at the root. A raw listener higher up runs first and can stopPropagation before them.</explanation>
+  </question>
+  <question id="prog_svelte_170" level="5">
+    <prompt lang="en">A $derived.by callback also does other++ on another $state. What happens at runtime?</prompt>
+    <answer correct="true">Svelte throws state_unsafe_mutation</answer>
+    <answer correct="false">other updates after the derived</answer>
+    <answer correct="false">The derived becomes an effect</answer>
+    <answer correct="false">Nothing, a derived may have side effects</answer>
+    <explanation lang="en">Deriveds must be pure. Writing to state while computing one is blocked, so move that logic to an event handler or effect.</explanation>
+  </question>
+  <question id="prog_svelte_171" level="5">
+    <prompt lang="en">Why is module-level state like export const user = $state({}) risky with SSR?</prompt>
+    <answer correct="false">$state cannot be imported</answer>
+    <answer correct="false">It is reset to its initial value each render</answer>
+    <answer correct="true">The server shares it between all requests</answer>
+    <answer correct="false">It only exists in the browser</answer>
+    <explanation lang="en">A server module is loaded once for all users, so one request's data can leak into another's. Use context or event.locals.</explanation>
+  </question>
+  <question id="prog_svelte_172" level="5">
+    <prompt lang="en">A load function reads only url.pathname, and only the ?sort= query changes. Does it re-run?</prompt>
+    <answer correct="false">Yes, the URL changed</answer>
+    <answer correct="false">Yes, every client navigation re-runs load</answer>
+    <answer correct="false">Only for server load functions</answer>
+    <answer correct="true">No, search params are tracked separately</answer>
+    <explanation lang="en">SvelteKit tracks which parts of url a load reads. Search params are tracked apart from the path, so the load is skipped.</explanation>
+  </question>
+  <question id="prog_svelte_173" level="5">
+    <prompt lang="en">In SvelteKit 2, a server load returns { comments: getComments() } without await. What happens?</prompt>
+    <answer correct="true">The promise is streamed to the browser</answer>
+    <answer correct="false">SvelteKit waits for it before rendering</answer>
+    <answer correct="false">The page gets undefined</answer>
+    <answer correct="false">It throws a serialization error</answer>
+    <explanation lang="en">Unlike SvelteKit 1, promises aren't awaited automatically. The page can show them with {#await data.comments}.</explanation>
+  </question>
+  <question id="prog_svelte_174" level="5">
+    <prompt lang="en">In SvelteKit 2, what must you pass when calling cookies.set(name, value, options)?</prompt>
+    <answer correct="false">An expires date</answer>
+    <answer correct="true">A path option</answer>
+    <answer correct="false">httpOnly: true</answer>
+    <answer correct="false">The domain</answer>
+    <explanation lang="en">SvelteKit 2 made path required so the cookie applies where you expect. path: '/' makes it valid for the whole site.</explanation>
+  </question>
+  <question id="prog_svelte_175" level="5">
+    <prompt lang="en">In SvelteKit 2, when is the handleError hook called?</prompt>
+    <answer correct="true">For unexpected errors, not error(404)</answer>
+    <answer correct="false">For every error(...) call, 404s included</answer>
+    <answer correct="false">Only for errors in the browser</answer>
+    <answer correct="false">Only during the build</answer>
+    <explanation lang="en">Expected errors from error() go straight to +error.svelte. Unexpected ones go through handleError, and users see a generic message.</explanation>
+  </question>
+  <question id="prog_svelte_176" level="5">
+    <prompt lang="en">Why use the fetch passed to a universal load instead of the global fetch?</prompt>
+    <answer correct="false">It caches responses forever</answer>
+    <answer correct="false">It bypasses CORS in the browser</answer>
+    <answer correct="true">SSR responses are inlined, avoiding a refetch</answer>
+    <answer correct="false">It retries failed requests</answer>
+    <explanation lang="en">During SSR the response is saved in the HTML, and the browser reuses it on hydration. It also forwards cookies and allows relative URLs.</explanation>
+  </question>
+  <question id="prog_svelte_177" level="5">
+    <prompt lang="en">Inside a load function, why does setHeaders({ 'set-cookie': '...' }) fail?</prompt>
+    <answer correct="false">Headers can only be set in hooks</answer>
+    <answer correct="false">load cannot change responses</answer>
+    <answer correct="false">Headers must be set before any await</answer>
+    <answer correct="true">Cookies must be set with cookies.set</answer>
+    <explanation lang="en">SvelteKit forbids set-cookie in setHeaders and asks you to use cookies.set(name, value, options) instead.</explanation>
+  </question>
+  <question id="prog_svelte_178" level="5">
+    <prompt lang="en">What does Svelte 5 render for &lt;Slider --track="red" /&gt; to pass the CSS variable?</prompt>
+    <answer correct="false">A style attribute on Slider's root</answer>
+    <answer correct="true">A &lt;svelte-css-wrapper&gt; with display: contents</answer>
+    <answer correct="false">A :root rule in the page CSS</answer>
+    <answer correct="false">A &lt;div&gt; with display: block</answer>
+    <explanation lang="en">Svelte wraps the component in an element with display: contents that carries the custom property, so layout isn't affected.</explanation>
+  </question>
+  <question id="prog_svelte_179" level="5">
+    <prompt lang="en">&lt;script lang="ts"&gt; declares an enum. Why does Svelte 5 fail to compile it without a preprocessor?</prompt>
+    <answer correct="false">Svelte 5 doesn't support TypeScript</answer>
+    <answer correct="true">It only strips types; enums emit code</answer>
+    <answer correct="false">Enums must be declared in .d.ts files only</answer>
+    <answer correct="false">lang="ts" is Svelte 4 syntax</answer>
+    <explanation lang="en">Svelte 5 handles type annotations natively, but features that generate JavaScript, like enums, need vitePreprocess.</explanation>
+  </question>
+  <question id="prog_svelte_180" level="5">
+    <prompt lang="en">In development, a plain utils.js (not .svelte.js) uses $state. What happens when it runs?</prompt>
+    <answer correct="false">It works exactly like inside components</answer>
+    <answer correct="false">It becomes a store</answer>
+    <answer correct="true">It throws rune_outside_svelte</answer>
+    <answer correct="false">$state returns undefined</answer>
+    <explanation lang="en">Runes only work in files the compiler processes. Rename the file to utils.svelte.js.</explanation>
+  </question>
+  <question id="prog_svelte_181" level="5">
+    <prompt lang="en">Why does $s fail to compile when s = writable(0) is created inside a function?</prompt>
+    <answer correct="false">Stores can never be created inside functions</answer>
+    <answer correct="false">$s needs an import</answer>
+    <answer correct="false">Only readable stores support $</answer>
+    <answer correct="true">$store needs a top-level store variable</answer>
+    <explanation lang="en">Auto-subscription only works for stores declared at the top level of a component, so Svelte can unsubscribe on destroy.</explanation>
+  </question>
+  <question id="prog_svelte_182" level="5">
+    <prompt lang="en">&lt;Card onclick={open} /&gt; does nothing when Card is clicked. Why?</prompt>
+    <answer correct="true">Card must pass onclick to an element</answer>
+    <answer correct="false">onclick only works on &lt;button&gt;</answer>
+    <answer correct="false">Components need on:click instead of onclick</answer>
+    <answer correct="false">open must return true</answer>
+    <explanation lang="en">On a component, onclick is just a prop. Card has to pass it to an element, as in &lt;div {...rest}&gt; or &lt;div {onclick}&gt;.</explanation>
+  </question>
+  <question id="prog_svelte_183" level="5">
+    <prompt lang="en">In SvelteKit, what does submitting &lt;form method="GET" action="/search"&gt; do?</prompt>
+    <answer correct="true">Navigates to /search?... and runs its load</answer>
+    <answer correct="false">Calls the default action defined in /search</answer>
+    <answer correct="false">Sends a POST to /search</answer>
+    <answer correct="false">Nothing without use:enhance</answer>
+    <explanation lang="en">GET forms behave like links: the client router navigates with the fields as query parameters, and no action runs.</explanation>
+  </question>
+  <question id="prog_svelte_184" level="5">
+    <prompt lang="en">Why can't +page.server.js export both a default action and named actions?</prompt>
+    <answer correct="false">Actions must all be async</answer>
+    <answer correct="false">Named actions only work with GET requests</answer>
+    <answer correct="false">The default action always wins</answer>
+    <answer correct="true">The ?/name query would stay in the URL</answer>
+    <explanation lang="en">After a POST to a named action without a redirect, ?/name stays in the URL, so a later default POST would be ambiguous.</explanation>
+  </question>
+  <question id="prog_svelte_185" level="5">
+    <prompt lang="en">let { w, h } = $derived(getSize(box)). Are w and h reactive?</prompt>
+    <answer correct="false">No, destructuring breaks reactivity</answer>
+    <answer correct="false">Only w</answer>
+    <answer correct="true">Yes, both update with the derived</answer>
+    <answer correct="false">Only inside $effect</answer>
+    <explanation lang="en">Unlike destructuring a $state object, every variable from a destructured $derived declaration stays reactive.</explanation>
+  </question>
+  <question id="prog_svelte_186" level="5">
+    <prompt lang="en">A Vitest file uses $state and $derived. What must its name include?</prompt>
+    <answer correct="true">.svelte, as in counter.svelte.test.js</answer>
+    <answer correct="false">spec, as in counter.spec.js</answer>
+    <answer correct="false">.runes, as in counter.runes.js</answer>
+    <answer correct="false">Nothing special</answer>
+    <explanation lang="en">Only files with .svelte in the name go through the Svelte compiler, so runes in other files aren't transformed.</explanation>
+  </question>
+  <question id="prog_svelte_187" level="5">
+    <prompt lang="en">A unit test checks code that creates $effects outside a component. What should the test use?</prompt>
+    <answer correct="false">onMount and tick</answer>
+    <answer correct="false">setTimeout around expect, to wait for effects</answer>
+    <answer correct="false">A real browser only</answer>
+    <answer correct="true">$effect.root, plus flushSync to run effects</answer>
+    <explanation lang="en">Effects need a root scope outside components, and they normally run after a microtask. flushSync runs pending ones at once.</explanation>
+  </question>
+  <question id="prog_svelte_188" level="5">
+    <prompt lang="en">Child.svelte has export function reset() {...}. How can a parent call it?</prompt>
+    <answer correct="false">Call Child.reset() as a static class method</answer>
+    <answer correct="true">Use bind:this={child}, then child.reset()</answer>
+    <answer correct="false">getContext('reset')()</answer>
+    <answer correct="false">Dispatch a reset event to Child</answer>
+    <explanation lang="en">Functions exported from a component's instance script are available on the instance that bind:this gives the parent.</explanation>
+  </question>
+  <question id="prog_svelte_189" level="5">
+    <prompt lang="en">class Todo { done = $state(false); title = 'a'; } What does JSON.stringify(new Todo()) give?</prompt>
+    <answer correct="true">{"title":"a"}</answer>
+    <answer correct="false">{"done":false,"title":"a"}</answer>
+    <answer correct="false">{}</answer>
+    <answer correct="false">It throws</answer>
+    <explanation lang="en">$state fields compile to private storage with accessors on the prototype, so they aren't own properties. Add a toJSON method.</explanation>
+  </question>
+  <question id="prog_svelte_190" level="5">
+    <prompt lang="en">A button's onclick inside &lt;svelte:boundary&gt; throws. Does the boundary's failed snippet show?</prompt>
+    <answer correct="false">Yes, always</answer>
+    <answer correct="false">Only in production</answer>
+    <answer correct="true">No, event handler errors aren't caught</answer>
+    <answer correct="false">Only if an onerror handler is set on it</answer>
+    <explanation lang="en">Boundaries catch errors during rendering and in effects. Errors in event handlers, timers or other async code are not caught.</explanation>
+  </question>
+  <question id="prog_svelte_191" level="5">
+    <prompt lang="en">Why does exporting a snippet from &lt;script module&gt; that reads instance $state fail to compile?</prompt>
+    <answer correct="true">It can only use module-level declarations</answer>
+    <answer correct="false">Snippets can never be exported</answer>
+    <answer correct="false">Snippets cannot read $state</answer>
+    <answer correct="false">Exports require TypeScript</answer>
+    <explanation lang="en">An exported snippet lives outside any instance, so it can't touch instance state or props, which differ per instance.</explanation>
+  </question>
+  <question id="prog_svelte_192" level="5">
+    <prompt lang="en">A load calls depends('app:cart'). How do you make it run again after adding an item?</prompt>
+    <answer correct="false">location.reload()</answer>
+    <answer correct="false">invalidate('/cart')</answer>
+    <answer correct="true">invalidate('app:cart')</answer>
+    <answer correct="false">depends('app:cart', true)</answer>
+    <explanation lang="en">depends registers a custom key, and invalidate with the same key re-runs every load that depends on it.</explanation>
+  </question>
+  <question id="prog_svelte_193" level="5">
+    <prompt lang="en">src/routes/blog/[slug] is prerendered, but no page links to some posts. How do you include them?</prompt>
+    <answer correct="false">Set ssr = false</answer>
+    <answer correct="false">Add them to static/</answer>
+    <answer correct="false">Use a [...slug] folder</answer>
+    <answer correct="true">Export an entries function listing the slugs</answer>
+    <explanation lang="en">The crawler only finds linked pages. entries() returns the params, like [{ slug: 'a' }], for SvelteKit to prerender.</explanation>
+  </question>
+  <question id="prog_svelte_194" level="5">
+    <prompt lang="en">In SvelteKit 2, what is the handleFetch server hook for?</prompt>
+    <answer correct="false">Caching pages in the browser</answer>
+    <answer correct="true">Changing fetch requests made by server loads</answer>
+    <answer correct="false">Blocking fetch in components</answer>
+    <answer correct="false">Replacing fetch with axios</answer>
+    <explanation lang="en">handleFetch can rewrite requests from event.fetch on the server or add headers, for example to call an internal API URL.</explanation>
+  </question>
+  <question id="prog_svelte_195" level="5">
+    <prompt lang="en">What does render(App, { props }) from svelte/server return?</prompt>
+    <answer correct="false">A DOM tree</answer>
+    <answer correct="true">An object with body and head HTML strings</answer>
+    <answer correct="false">Only a readable stream</answer>
+    <answer correct="false">A compiled JavaScript module for the browser</answer>
+    <explanation lang="en">Server rendering produces HTML strings: body for the markup and head for anything added with &lt;svelte:head&gt;.</explanation>
+  </question>
+  <question id="prog_svelte_196" level="5">
+    <prompt lang="en">Why prefer let full = $derived(first + ' ' + last) over an $effect that sets full?</prompt>
+    <answer correct="true">It is never stale and avoids an extra update</answer>
+    <answer correct="false">Effects cannot read strings</answer>
+    <answer correct="false">$derived runs on the server only</answer>
+    <answer correct="false">Effects only run once</answer>
+    <explanation lang="en">An effect runs after rendering, so full is briefly out of date and causes a second update. $derived computes it when read.</explanation>
+  </question>
+  <question id="prog_svelte_197" level="5">
+    <prompt lang="en">What does data-sveltekit-preload-data="hover" on a link (or &lt;body&gt;) do?</prompt>
+    <answer correct="false">Shows a tooltip with the URL</answer>
+    <answer correct="false">Prefetches only images</answer>
+    <answer correct="true">Starts loading code and data on hover</answer>
+    <answer correct="false">Disables client-side navigation for that link</answer>
+    <explanation lang="en">SvelteKit starts the next page's load when the pointer rests on the link, so the click feels instant.</explanation>
+  </question>
+  <question id="prog_svelte_198" level="5">
+    <prompt lang="en">$inspect(form) is set up, and code runs form.address.city = 'Haifa'. Is a new log printed?</prompt>
+    <answer correct="false">No, only reassigning form counts</answer>
+    <answer correct="false">No, $inspect logs only once, on setup</answer>
+    <answer correct="false">Only if city is read in markup</answer>
+    <answer correct="true">Yes, $inspect tracks changes deeply</answer>
+    <explanation lang="en">Unlike an effect that reads only form, $inspect watches nested properties and logs again during development.</explanation>
+  </question>
+  <question id="prog_svelte_199" level="5">
+    <prompt lang="en">In SvelteKit 2, how do you combine several handle functions in hooks.server.js?</prompt>
+    <answer correct="false">export const handle = [auth, logger]</answer>
+    <answer correct="true">export const handle = sequence(auth, logger)</answer>
+    <answer correct="false">Export each one as handle1, handle2</answer>
+    <answer correct="false">Call both inside +layout.server.js</answer>
+    <explanation lang="en">sequence from @sveltejs/kit/hooks chains handle functions, so each one wraps the next one's resolve.</explanation>
+  </question>
+  <question id="prog_svelte_200" level="5">
+    <prompt lang="en">In Svelte 5, what does $effect.tracking() return at the top level of a component's &lt;script&gt;?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">false</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">It throws an error</answer>
+    <explanation lang="en">Component setup is not a tracking context, so it returns false; inside an $effect or the template it returns true.</explanation>
+  </question>
+</question-bank>

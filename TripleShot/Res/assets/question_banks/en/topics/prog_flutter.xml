@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="en">
+  <question id="prog_flutter_001" level="1">
+    <prompt lang="en">Which top-level function is the entry point of every Dart program?</prompt>
+    <answer correct="false">start()</answer>
+    <answer correct="false">run()</answer>
+    <answer correct="true">main()</answer>
+    <answer correct="false">init()</answer>
+    <explanation lang="en">Every Dart program starts in main. A Flutter app starts there too, and main usually calls runApp.</explanation>
+  </question>
+  <question id="prog_flutter_002" level="1">
+    <prompt lang="en">Which keyword declares a variable that gets one value at runtime and is never reassigned?</prompt>
+    <answer correct="true">final</answer>
+    <answer correct="false">var</answer>
+    <answer correct="false">dynamic</answer>
+    <answer correct="false">let</answer>
+    <explanation lang="en">A final variable is assigned once, e.g. final now = DateTime.now(). A var can be reassigned, and let is not a Dart keyword.</explanation>
+  </question>
+  <question id="prog_flutter_003" level="1">
+    <prompt lang="en">What does print('3' + '4') output in Dart?</prompt>
+    <answer correct="true">34</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">3 4</answer>
+    <explanation lang="en">The + operator on two strings joins them, so the result is the string '34', not the number 7.</explanation>
+  </question>
+  <question id="prog_flutter_004" level="1">
+    <prompt lang="en">Which symbol after a type name, as in String?, lets the value be null?</prompt>
+    <answer correct="false">!</answer>
+    <answer correct="false">*</answer>
+    <answer correct="false">&amp;</answer>
+    <answer correct="true">?</answer>
+    <explanation lang="en">With null safety a String can never be null, but a String? can. The ! operator does the opposite: it asserts a value is not null.</explanation>
+  </question>
+  <question id="prog_flutter_005" level="1">
+    <prompt lang="en">var name = 'Ann'; What does print('Hi $name') show?</prompt>
+    <answer correct="false">Hi $name</answer>
+    <answer correct="false">Hi name</answer>
+    <answer correct="true">Hi Ann</answer>
+    <answer correct="false">Hi 'Ann'</answer>
+    <explanation lang="en">$name inside a string inserts the variable's value. For a longer expression use braces, e.g. ${a + b}.</explanation>
+  </question>
+  <question id="prog_flutter_006" level="1">
+    <prompt lang="en">Which literal creates a List in Dart?</prompt>
+    <answer correct="true">[1, 2, 3]</answer>
+    <answer correct="false">{1, 2, 3}</answer>
+    <answer correct="false">(1, 2, 3)</answer>
+    <answer correct="false">&lt;1, 2, 3&gt;</answer>
+    <explanation lang="en">Square brackets make a List. {1, 2, 3} makes a Set, and (1, 2, 3) makes a record.</explanation>
+  </question>
+  <question id="prog_flutter_007" level="1">
+    <prompt lang="en">Which Dart type holds the values true and false?</prompt>
+    <answer correct="true">bool</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">Bit</answer>
+    <answer correct="false">Truth</answer>
+    <explanation lang="en">Dart's type for true and false is bool. boolean is the Java name; Dart has no type by that name.</explanation>
+  </question>
+  <question id="prog_flutter_008" level="1">
+    <prompt lang="en">int twice(int x) =&gt; x * 2; What does =&gt; mean here?</prompt>
+    <answer correct="false">x is compared to 2 first</answer>
+    <answer correct="false">It marks the function as async</answer>
+    <answer correct="true">It returns the expression</answer>
+    <answer correct="false">x is passed by reference</answer>
+    <explanation lang="en">=&gt; expr is short for { return expr; }. It fits a function whose whole body is a single expression.</explanation>
+  </question>
+  <question id="prog_flutter_009" level="1">
+    <prompt lang="en">var count = 5; Which type does Dart infer for count?</prompt>
+    <answer correct="false">num</answer>
+    <answer correct="false">dynamic</answer>
+    <answer correct="false">Object</answer>
+    <answer correct="true">int</answer>
+    <explanation lang="en">With var the compiler infers the type from the value. 5 is an int, so count is an int and cannot later hold a String.</explanation>
+  </question>
+  <question id="prog_flutter_010" level="1">
+    <prompt lang="en">Which programming language are Flutter apps written in?</prompt>
+    <answer correct="false">Kotlin</answer>
+    <answer correct="true">Dart</answer>
+    <answer correct="false">Swift</answer>
+    <answer correct="false">JavaScript</answer>
+    <explanation lang="en">Flutter apps are written in Dart. The same Dart code builds the app for Android, iOS, web and desktop.</explanation>
+  </question>
+  <question id="prog_flutter_011" level="1">
+    <prompt lang="en">What is Flutter?</prompt>
+    <answer correct="false">A database for mobile apps</answer>
+    <answer correct="false">A cloud hosting service</answer>
+    <answer correct="false">A language that runs on the JVM</answer>
+    <answer correct="true">A UI toolkit from Google</answer>
+    <explanation lang="en">Flutter is Google's open-source UI toolkit. One Dart codebase builds apps for mobile, web and desktop.</explanation>
+  </question>
+  <question id="prog_flutter_012" level="1">
+    <prompt lang="en">In Flutter, what are the buttons, texts and layouts on the screen built from?</prompt>
+    <answer correct="false">Activities</answer>
+    <answer correct="true">Widgets</answer>
+    <answer correct="false">XML views</answer>
+    <answer correct="false">Storyboards</answer>
+    <explanation lang="en">In Flutter everything on screen is a widget, even layout helpers like Row and Padding. There are no XML layouts or storyboards.</explanation>
+  </question>
+  <question id="prog_flutter_013" level="1">
+    <prompt lang="en">Which widget shows a short piece of text on the screen?</prompt>
+    <answer correct="true">Text</answer>
+    <answer correct="false">Label</answer>
+    <answer correct="false">TextView</answer>
+    <answer correct="false">Paragraph</answer>
+    <explanation lang="en">Text('Hello') shows a string in one style. Label is not a Flutter widget, and TextView belongs to Android.</explanation>
+  </question>
+  <question id="prog_flutter_014" level="1">
+    <prompt lang="en">Which widget places its children side by side, horizontally?</prompt>
+    <answer correct="true">Row</answer>
+    <answer correct="false">Column</answer>
+    <answer correct="false">Stack</answer>
+    <answer correct="false">Center</answer>
+    <explanation lang="en">Row lays its children out along the horizontal axis. Column does the same vertically, and Stack layers them.</explanation>
+  </question>
+  <question id="prog_flutter_015" level="1">
+    <prompt lang="en">Which widget draws its children on top of each other, like layers?</prompt>
+    <answer correct="true">Stack</answer>
+    <answer correct="false">Column</answer>
+    <answer correct="false">Wrap</answer>
+    <answer correct="false">Table</answer>
+    <explanation lang="en">Stack paints its children in order, so later children cover earlier ones. Positioned places each child inside it.</explanation>
+  </question>
+  <question id="prog_flutter_016" level="1">
+    <prompt lang="en">Which file lists a Flutter project's dependencies and assets?</prompt>
+    <answer correct="true">pubspec.yaml</answer>
+    <answer correct="false">Gemfile</answer>
+    <answer correct="false">pom.xml</answer>
+    <answer correct="false">Podfile</answer>
+    <explanation lang="en">pubspec.yaml holds the app's name, version, dependencies and assets. Gemfile is for Ruby and pom.xml for Maven.</explanation>
+  </question>
+  <question id="prog_flutter_017" level="1">
+    <prompt lang="en">Which site is the official home of Dart and Flutter packages?</prompt>
+    <answer correct="true">pub.dev</answer>
+    <answer correct="false">npmjs.com</answer>
+    <answer correct="false">maven.org</answer>
+    <answer correct="false">nuget.org</answer>
+    <explanation lang="en">pub.dev hosts packages for Dart and Flutter, with docs and scores. The command flutter pub add adds one to a project.</explanation>
+  </question>
+  <question id="prog_flutter_018" level="1">
+    <prompt lang="en">Which function starts a Flutter app by making a widget the root of the tree?</prompt>
+    <answer correct="false">startApp()</answer>
+    <answer correct="true">runApp()</answer>
+    <answer correct="false">setContent()</answer>
+    <answer correct="false">launch()</answer>
+    <explanation lang="en">main() usually calls runApp(const MyApp()). runApp attaches that widget to the screen as the root of the tree.</explanation>
+  </question>
+  <question id="prog_flutter_019" level="1">
+    <prompt lang="en">Which command creates a new Flutter project?</prompt>
+    <answer correct="true">flutter create</answer>
+    <answer correct="false">flutter new</answer>
+    <answer correct="false">flutter init</answer>
+    <answer correct="false">flutter start</answer>
+    <explanation lang="en">flutter create my_app makes a folder with a sample app, a pubspec.yaml file and the platform folders.</explanation>
+  </question>
+  <question id="prog_flutter_020" level="1">
+    <prompt lang="en">Which command checks the Flutter setup and reports missing tools?</prompt>
+    <answer correct="false">flutter check</answer>
+    <answer correct="false">flutter test</answer>
+    <answer correct="false">flutter scan</answer>
+    <answer correct="true">flutter doctor</answer>
+    <explanation lang="en">flutter doctor checks the SDK, Android tools, Xcode, IDE plugins and devices, and says what is missing.</explanation>
+  </question>
+  <question id="prog_flutter_021" level="1">
+    <prompt lang="en">Which widget gives a Material screen its basic structure: app bar, body and more?</prompt>
+    <answer correct="false">Container</answer>
+    <answer correct="true">Scaffold</answer>
+    <answer correct="false">Frame</answer>
+    <answer correct="false">Screen</answer>
+    <explanation lang="en">Scaffold has slots such as appBar, body, floatingActionButton and drawer for a standard Material page.</explanation>
+  </question>
+  <question id="prog_flutter_022" level="1">
+    <prompt lang="en">Which ElevatedButton parameter holds the code that runs when it is tapped?</prompt>
+    <answer correct="true">onPressed</answer>
+    <answer correct="false">onClick</answer>
+    <answer correct="false">onTouch</answer>
+    <answer correct="false">action</answer>
+    <explanation lang="en">onPressed takes a callback. When onPressed is null, the button is shown as disabled.</explanation>
+  </question>
+  <question id="prog_flutter_023" level="1">
+    <prompt lang="en">A StatelessWidget describes its UI in one method. Which one?</prompt>
+    <answer correct="false">render()</answer>
+    <answer correct="false">draw()</answer>
+    <answer correct="true">build()</answer>
+    <answer correct="false">paint()</answer>
+    <explanation lang="en">build(BuildContext context) returns the widgets for this part of the UI. Flutter calls it whenever it is needed.</explanation>
+  </question>
+  <question id="prog_flutter_024" level="1">
+    <prompt lang="en">What does hot reload do while the app is running?</prompt>
+    <answer correct="false">Reinstalls the app and clears its state</answer>
+    <answer correct="true">Loads code changes and keeps the state</answer>
+    <answer correct="false">Restarts the phone or emulator</answer>
+    <answer correct="false">Deletes the app's saved files</answer>
+    <explanation lang="en">Hot reload injects the changed code into the running app and rebuilds the widgets, so the current screen and state stay.</explanation>
+  </question>
+  <question id="prog_flutter_025" level="1">
+    <prompt lang="en">Which widget adds empty space around its child?</prompt>
+    <answer correct="false">Margin</answer>
+    <answer correct="false">Spacer</answer>
+    <answer correct="true">Padding</answer>
+    <answer correct="false">Border</answer>
+    <explanation lang="en">Padding(padding: EdgeInsets.all(8), child: ...) adds space around the child. Spacer fills free space in a Row or Column.</explanation>
+  </question>
+  <question id="prog_flutter_026" level="1">
+    <prompt lang="en">How do you write a single-line comment in Dart?</prompt>
+    <answer correct="false"># note</answer>
+    <answer correct="false">-- note</answer>
+    <answer correct="true">// note</answer>
+    <answer correct="false">' note</answer>
+    <explanation lang="en">// starts a comment that runs to the end of the line. /* */ can span lines, and /// writes doc comments.</explanation>
+  </question>
+  <question id="prog_flutter_027" level="1">
+    <prompt lang="en">Which Dart type stores a whole number such as 42?</prompt>
+    <answer correct="false">Integer</answer>
+    <answer correct="false">Long</answer>
+    <answer correct="false">Whole</answer>
+    <answer correct="true">int</answer>
+    <explanation lang="en">int holds whole numbers and double holds numbers with a fraction. Both are subtypes of num.</explanation>
+  </question>
+  <question id="prog_flutter_028" level="1">
+    <prompt lang="en">Which keyword makes a class inherit from another class?</prompt>
+    <answer correct="false">inherits</answer>
+    <answer correct="true">extends</answer>
+    <answer correct="false">with</answer>
+    <answer correct="false">super</answer>
+    <explanation lang="en">class Dog extends Animal inherits Animal's members. with adds mixins, and super refers to the parent class.</explanation>
+  </question>
+  <question id="prog_flutter_029" level="1">
+    <prompt lang="en">Which type does an async function return when it produces an int later?</prompt>
+    <answer correct="false">Stream&lt;int&gt;</answer>
+    <answer correct="false">int</answer>
+    <answer correct="true">Future&lt;int&gt;</answer>
+    <answer correct="false">Later&lt;int&gt;</answer>
+    <explanation lang="en">An async function returns a Future, e.g. Future&lt;int&gt; load() async { ... }. await waits for the value.</explanation>
+  </question>
+  <question id="prog_flutter_030" level="1">
+    <prompt lang="en">Which widget makes a list that the user can scroll?</prompt>
+    <answer correct="false">Column</answer>
+    <answer correct="false">Wrap</answer>
+    <answer correct="true">ListView</answer>
+    <answer correct="false">Table</answer>
+    <explanation lang="en">ListView scrolls its children. A plain Column does not scroll, and with too many children it overflows.</explanation>
+  </question>
+  <question id="prog_flutter_031" level="1">
+    <prompt lang="en">Which widget detects taps, drags and long presses on its child?</prompt>
+    <answer correct="false">TapView</answer>
+    <answer correct="true">GestureDetector</answer>
+    <answer correct="false">TouchArea</answer>
+    <answer correct="false">Clickable</answer>
+    <explanation lang="en">GestureDetector has callbacks such as onTap, onLongPress and onPanUpdate for gestures on its child.</explanation>
+  </question>
+  <question id="prog_flutter_032" level="1">
+    <prompt lang="en">Which widget lets the user type text?</prompt>
+    <answer correct="false">Text</answer>
+    <answer correct="true">TextField</answer>
+    <answer correct="false">Input</answer>
+    <answer correct="false">EditText</answer>
+    <explanation lang="en">TextField shows an editable text box. Text only displays text, and EditText is the Android view.</explanation>
+  </question>
+  <question id="prog_flutter_033" level="1">
+    <prompt lang="en">Which call opens a new screen on top of the current one?</prompt>
+    <answer correct="false">Navigator.pop</answer>
+    <answer correct="false">Navigator.go</answer>
+    <answer correct="false">Navigator.add</answer>
+    <answer correct="true">Navigator.push</answer>
+    <explanation lang="en">Navigator.push(context, MaterialPageRoute(builder: ...)) adds a route on top. Navigator.pop removes it.</explanation>
+  </question>
+  <question id="prog_flutter_034" level="1">
+    <prompt lang="en">Which call closes the current screen and goes back to the previous one?</prompt>
+    <answer correct="false">Navigator.back</answer>
+    <answer correct="false">Navigator.close</answer>
+    <answer correct="true">Navigator.pop</answer>
+    <answer correct="false">Navigator.exit</answer>
+    <explanation lang="en">Navigator.pop(context) removes the top route. The system back button does the same thing.</explanation>
+  </question>
+  <question id="prog_flutter_035" level="1">
+    <prompt lang="en">Which widget places its child in the middle of the space it gets?</prompt>
+    <answer correct="false">Middle</answer>
+    <answer correct="false">Expanded</answer>
+    <answer correct="true">Center</answer>
+    <answer correct="false">Spacer</answer>
+    <explanation lang="en">Center puts its child in the middle of the space it receives. It is really an Align set to center.</explanation>
+  </question>
+  <question id="prog_flutter_036" level="1">
+    <prompt lang="en">Which widget is usually the root of an app that uses Material Design?</prompt>
+    <answer correct="true">MaterialApp</answer>
+    <answer correct="false">MaterialRoot</answer>
+    <answer correct="false">AppWidget</answer>
+    <answer correct="false">Window</answer>
+    <explanation lang="en">MaterialApp sets up the theme, navigation and localization for Material widgets. CupertinoApp is the iOS-style version.</explanation>
+  </question>
+  <question id="prog_flutter_037" level="1">
+    <prompt lang="en">Which widget shows an image that is bundled with the app?</prompt>
+    <answer correct="false">Image.file</answer>
+    <answer correct="false">Picture.local</answer>
+    <answer correct="false">Asset.image</answer>
+    <answer correct="true">Image.asset</answer>
+    <explanation lang="en">Image.asset('images/logo.png') loads an image listed under assets in pubspec.yaml. Image.network loads one from a URL.</explanation>
+  </question>
+  <question id="prog_flutter_038" level="1">
+    <prompt lang="en">Which platforms can a Flutter app target from the same code?</prompt>
+    <answer correct="false">Android phones only</answer>
+    <answer correct="false">iOS and Android only</answer>
+    <answer correct="false">Web browsers only</answer>
+    <answer correct="true">Mobile, web, desktop</answer>
+    <explanation lang="en">Flutter builds for Android, iOS, web, Windows, macOS and Linux from one codebase, though some plugins are platform specific.</explanation>
+  </question>
+  <question id="prog_flutter_039" level="1">
+    <prompt lang="en">Which command downloads the packages listed in pubspec.yaml?</prompt>
+    <answer correct="false">flutter install</answer>
+    <answer correct="false">flutter download</answer>
+    <answer correct="true">flutter pub get</answer>
+    <answer correct="false">flutter fetch</answer>
+    <explanation lang="en">flutter pub get resolves and downloads the dependencies and writes pubspec.lock. IDEs often run it after pubspec.yaml changes.</explanation>
+  </question>
+  <question id="prog_flutter_040" level="1">
+    <prompt lang="en">Which widget shows a spinning circle while something loads?</prompt>
+    <answer correct="false">RotatingLoadIndicator</answer>
+    <answer correct="false">SpinnerProgressIndicator</answer>
+    <answer correct="false">CircularLoadingAnimation</answer>
+    <answer correct="true">CircularProgressIndicator</answer>
+    <explanation lang="en">CircularProgressIndicator spins while waiting. Given a value between 0 and 1, it shows progress instead.</explanation>
+  </question>
+  <question id="prog_flutter_041" level="2">
+    <prompt lang="en">final now = DateTime.now(); Why can't const be used here instead of final?</prompt>
+    <answer correct="true">const needs a compile-time value</answer>
+    <answer correct="false">const works only in classes</answer>
+    <answer correct="false">const is only for numbers</answer>
+    <answer correct="false">DateTime can never be final</answer>
+    <explanation lang="en">const requires a value known at compile time. DateTime.now() is known only at runtime, so only final fits here.</explanation>
+  </question>
+  <question id="prog_flutter_042" level="2">
+    <prompt lang="en">String? a; What does print(a ?? 'none') output?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">An error</answer>
+    <answer correct="false">a</answer>
+    <answer correct="true">none</answer>
+    <explanation lang="en">?? returns its left side unless that is null, otherwise its right side. a is null, so none is printed.</explanation>
+  </question>
+  <question id="prog_flutter_043" level="2">
+    <prompt lang="en">String? s; What does print(s?.length) output?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">A runtime exception</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">?. calls the member only when the receiver is not null. Otherwise the whole expression is null, with no exception.</explanation>
+  </question>
+  <question id="prog_flutter_044" level="2">
+    <prompt lang="en">void greet({required String name}). Which call is valid?</prompt>
+    <answer correct="false">greet('Ann')</answer>
+    <answer correct="false">greet()</answer>
+    <answer correct="false">greet(name = 'Ann')</answer>
+    <answer correct="true">greet(name: 'Ann')</answer>
+    <explanation lang="en">Named parameters are passed as name: value. required means the call must include it, so greet() does not compile.</explanation>
+  </question>
+  <question id="prog_flutter_045" level="2">
+    <prompt lang="en">What does calling setState in a State object do?</prompt>
+    <answer correct="false">Saves the state to disk</answer>
+    <answer correct="false">Restarts the whole app</answer>
+    <answer correct="false">Resets all its fields</answer>
+    <answer correct="true">Marks it for a rebuild</answer>
+    <explanation lang="en">setState runs the callback, then marks the State dirty so build runs again in the next frame with the new values.</explanation>
+  </question>
+  <question id="prog_flutter_046" level="2">
+    <prompt lang="en">Where does a StatefulWidget keep the data that changes?</prompt>
+    <answer correct="false">In the widget itself</answer>
+    <answer correct="true">In its State object</answer>
+    <answer correct="false">In its BuildContext</answer>
+    <answer correct="false">In the parent widget</answer>
+    <explanation lang="en">The widget itself is immutable. createState makes a State object that keeps the data and survives rebuilds.</explanation>
+  </question>
+  <question id="prog_flutter_047" level="2">
+    <prompt lang="en">Inside a Row, what does wrapping a child in Expanded do?</prompt>
+    <answer correct="true">It fills the leftover width</answer>
+    <answer correct="false">It makes the child scrollable</answer>
+    <answer correct="false">It doubles the child's size</answer>
+    <answer correct="false">It hides the child on overflow</answer>
+    <explanation lang="en">Expanded makes the child take the free space left in the Row after the other children. Several Expanded share it by flex.</explanation>
+  </question>
+  <question id="prog_flutter_048" level="2">
+    <prompt lang="en">In a Column, which axis does mainAxisAlignment control?</prompt>
+    <answer correct="false">The horizontal axis</answer>
+    <answer correct="false">Both axes</answer>
+    <answer correct="true">The vertical axis</answer>
+    <answer correct="false">The text direction</answer>
+    <explanation lang="en">A Column's main axis is vertical, so mainAxisAlignment spaces children up and down. crossAxisAlignment works across.</explanation>
+  </question>
+  <question id="prog_flutter_049" level="2">
+    <prompt lang="en">Why is ListView.builder preferred for a list of 10,000 items?</prompt>
+    <answer correct="false">It sorts the items for you</answer>
+    <answer correct="true">It builds items only when needed</answer>
+    <answer correct="false">It caches every item in memory</answer>
+    <answer correct="false">It removes the need for keys</answer>
+    <explanation lang="en">ListView.builder calls itemBuilder lazily for items near the screen, so a long list never builds 10,000 widgets at once.</explanation>
+  </question>
+  <question id="prog_flutter_050" level="2">
+    <prompt lang="en">How does hot restart differ from hot reload?</prompt>
+    <answer correct="false">It keeps the state, unlike reload</answer>
+    <answer correct="true">It resets the app's state</answer>
+    <answer correct="false">It works only on iOS</answer>
+    <answer correct="false">It rebuilds the native code</answer>
+    <explanation lang="en">Hot restart reruns main() and builds the app from scratch, so the state is lost. It is still faster than a full rebuild.</explanation>
+  </question>
+  <question id="prog_flutter_051" level="2">
+    <prompt lang="en">What does print([1, if (false) 2, 3]) output?</prompt>
+    <answer correct="true">[1, 3]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">[1, null, 3]</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A collection if adds an element only when its condition is true. Here it is false, so 2 is left out.</explanation>
+  </question>
+  <question id="prog_flutter_052" level="2">
+    <prompt lang="en">What does print([for (var i in [1, 2]) i * 10]) output?</prompt>
+    <answer correct="false">[1, 2]</answer>
+    <answer correct="false">[10]</answer>
+    <answer correct="true">[10, 20]</answer>
+    <answer correct="false">[[10], [20]]</answer>
+    <explanation lang="en">A collection for adds one element per loop pass inside the list literal, which gives [10, 20].</explanation>
+  </question>
+  <question id="prog_flutter_053" level="2">
+    <prompt lang="en">var a = [1, 2]; What is the value of [0, ...a, 3]?</prompt>
+    <answer correct="false">[0, [1, 2], 3]</answer>
+    <answer correct="false">[0, 3]</answer>
+    <answer correct="false">[0, 1, 2]</answer>
+    <answer correct="true">[0, 1, 2, 3]</answer>
+    <explanation lang="en">The spread operator ... inserts every element of a in its place. ...? does the same and skips a list that is null.</explanation>
+  </question>
+  <question id="prog_flutter_054" level="2">
+    <prompt lang="en">int add(int a, [int b = 10]) =&gt; a + b; What does add(1) return?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Square brackets make b an optional positional parameter. When it is left out, its default value 10 is used.</explanation>
+  </question>
+  <question id="prog_flutter_055" level="2">
+    <prompt lang="en">var m = {'a': 1}; What does print(m['b']) output?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">A runtime exception</answer>
+    <answer correct="false">An empty string</answer>
+    <answer correct="true">null</answer>
+    <explanation lang="en">Reading a missing key from a Map returns null. That is why m['b'] has the type int? rather than int.</explanation>
+  </question>
+  <question id="prog_flutter_056" level="2">
+    <prompt lang="en">enum Color { red, green, blue } What is Color.green.index?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">'green'</answer>
+    <explanation lang="en">Enum values are numbered from 0 in declaration order, so green is 1. Color.green.name returns 'green'.</explanation>
+  </question>
+  <question id="prog_flutter_057" level="2">
+    <prompt lang="en">What does a leading underscore, as in _secret, mean in Dart?</prompt>
+    <answer correct="false">The field is constant</answer>
+    <answer correct="false">It is private to its class only</answer>
+    <answer correct="true">It is private to its library</answer>
+    <answer correct="false">The field may be null</answer>
+    <explanation lang="en">Dart has no private keyword. A leading _ hides the name outside its library, usually the file, not just the class.</explanation>
+  </question>
+  <question id="prog_flutter_058" level="2">
+    <prompt lang="en">String? name; print(name!.length); What happens when this runs?</prompt>
+    <answer correct="true">It throws a null check error</answer>
+    <answer correct="false">It prints 0, no error</answer>
+    <answer correct="false">It prints null, no error</answer>
+    <answer correct="false">It fails to compile</answer>
+    <explanation lang="en">! tells the compiler the value is not null. If it is null anyway, it throws: Null check operator used on a null value.</explanation>
+  </question>
+  <question id="prog_flutter_059" level="2">
+    <prompt lang="en">class Point { final int x; Point.origin() : x = 0; } Which call uses this constructor?</prompt>
+    <answer correct="false">Point()</answer>
+    <answer correct="false">Point(origin)</answer>
+    <answer correct="true">Point.origin()</answer>
+    <answer correct="false">Point::origin</answer>
+    <explanation lang="en">Point.origin is a named constructor. A class can have several, each called as ClassName.name(...), like DateTime.utc(...).</explanation>
+  </question>
+  <question id="prog_flutter_060" level="2">
+    <prompt lang="en">Which widget is lighter than Container when only a fixed width and height are needed?</prompt>
+    <answer correct="false">Padding</answer>
+    <answer correct="false">Align</answer>
+    <answer correct="false">Spacer</answer>
+    <answer correct="true">SizedBox</answer>
+    <explanation lang="en">SizedBox only sets a size and has a const constructor. Container combines several widgets, such as padding and decoration.</explanation>
+  </question>
+  <question id="prog_flutter_061" level="2">
+    <prompt lang="en">Which ScaffoldMessenger method shows a short message at the bottom of the screen?</prompt>
+    <answer correct="true">showSnackBar</answer>
+    <answer correct="false">showToast</answer>
+    <answer correct="false">showFooter</answer>
+    <answer correct="false">showNotice</answer>
+    <explanation lang="en">ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saved'))) shows a brief message that hides itself.</explanation>
+  </question>
+  <question id="prog_flutter_062" level="2">
+    <prompt lang="en">Which function opens a Material dialog box?</prompt>
+    <answer correct="true">showDialog</answer>
+    <answer correct="false">openPopup</answer>
+    <answer correct="false">Dialog.open</answer>
+    <answer correct="false">alert</answer>
+    <explanation lang="en">showDialog(context: context, builder: (_) =&gt; AlertDialog(...)) shows a dialog and returns a Future with its result.</explanation>
+  </question>
+  <question id="prog_flutter_063" level="2">
+    <prompt lang="en">How does a State object read a field of its own StatefulWidget?</prompt>
+    <answer correct="false">this.parent.field</answer>
+    <answer correct="true">widget.field</answer>
+    <answer correct="false">context.field</answer>
+    <answer correct="false">state.field</answer>
+    <explanation lang="en">A State has a widget property that points to the current widget, so widget.title reads the title passed in.</explanation>
+  </question>
+  <question id="prog_flutter_064" level="2">
+    <prompt lang="en">Which widget keeps content away from notches and system bars?</prompt>
+    <answer correct="false">SafeZone</answer>
+    <answer correct="true">SafeArea</answer>
+    <answer correct="false">ScreenInset</answer>
+    <answer correct="false">NotchPadding</answer>
+    <explanation lang="en">SafeArea adds padding for the status bar, the notch and the gesture area, using the insets from MediaQuery.</explanation>
+  </question>
+  <question id="prog_flutter_065" level="2">
+    <prompt lang="en">Which call gives the screen width inside a widget's build method?</prompt>
+    <answer correct="false">Screen.of(context).width</answer>
+    <answer correct="false">PlatformScreen.sizeOf(context).width</answer>
+    <answer correct="false">Window.of(context).size.width</answer>
+    <answer correct="true">MediaQuery.sizeOf(context).width</answer>
+    <explanation lang="en">MediaQuery.sizeOf(context) returns the logical size of the window or screen, and the widget rebuilds when it changes.</explanation>
+  </question>
+  <question id="prog_flutter_066" level="2">
+    <prompt lang="en">Where must images be declared so that Image.asset can load them?</prompt>
+    <answer correct="false">In AndroidManifest.xml</answer>
+    <answer correct="false">In the main.dart file</answer>
+    <answer correct="false">In the Info.plist file</answer>
+    <answer correct="true">In pubspec.yaml</answer>
+    <explanation lang="en">Assets are listed under the flutter: assets: section of pubspec.yaml. Listing a folder includes the files in it.</explanation>
+  </question>
+  <question id="prog_flutter_067" level="2">
+    <prompt lang="en">Text(s, maxLines: 1, overflow: X). Which X ends long text with three dots?</prompt>
+    <answer correct="false">TextOverflow.clip</answer>
+    <answer correct="false">TextOverflow.fade</answer>
+    <answer correct="true">TextOverflow.ellipsis</answer>
+    <answer correct="false">TextOverflow.visible</answer>
+    <explanation lang="en">TextOverflow.ellipsis replaces the cut part with an ellipsis. clip just cuts the text, and fade fades the end out.</explanation>
+  </question>
+  <question id="prog_flutter_068" level="2">
+    <prompt lang="en">Which widget moves children to a new line when a Row would run out of room?</prompt>
+    <answer correct="false">Column</answer>
+    <answer correct="true">Wrap</answer>
+    <answer correct="false">Expanded</answer>
+    <answer correct="false">Spacer</answer>
+    <explanation lang="en">Wrap lays children out in a run and starts a new run when there is no more space, like words in a paragraph.</explanation>
+  </question>
+  <question id="prog_flutter_069" level="2">
+    <prompt lang="en">A TextFormField has validator: (v) =&gt; .... What should it return when the value is valid?</prompt>
+    <answer correct="false">true</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">An empty string</answer>
+    <answer correct="false">The value itself</answer>
+    <explanation lang="en">A validator returns an error message to show, or null when there is no error. Form.validate() runs all of them.</explanation>
+  </question>
+  <question id="prog_flutter_070" level="2">
+    <prompt lang="en">Where should a TextEditingController created in a State be disposed?</prompt>
+    <answer correct="true">In dispose()</answer>
+    <answer correct="false">In build()</answer>
+    <answer correct="false">In initState()</answer>
+    <answer correct="false">In setState()</answer>
+    <explanation lang="en">A controller holds listeners and resources. Create it in initState or as a field, and call controller.dispose() in dispose().</explanation>
+  </question>
+  <question id="prog_flutter_071" level="2">
+    <prompt lang="en">Navigator.push returns a Future. When does it complete?</prompt>
+    <answer correct="false">As soon as the push starts</answer>
+    <answer correct="false">When the new screen is built</answer>
+    <answer correct="true">When that route is popped</answer>
+    <answer correct="false">After the first frame is drawn</answer>
+    <explanation lang="en">await Navigator.push(...) waits until the new route is popped and returns the value that was passed to Navigator.pop.</explanation>
+  </question>
+  <question id="prog_flutter_072" level="2">
+    <prompt lang="en">Which constructor builds a whole Material 3 color scheme from a single color?</prompt>
+    <answer correct="false">ColorScheme.light</answer>
+    <answer correct="false">ColorScheme.of</answer>
+    <answer correct="true">ColorScheme.fromSeed</answer>
+    <answer correct="false">ColorScheme.single</answer>
+    <explanation lang="en">ColorScheme.fromSeed(seedColor: Colors.teal) derives matching primary, surface and other colors from one seed color.</explanation>
+  </question>
+  <question id="prog_flutter_073" level="2">
+    <prompt lang="en">Which widget shows the Material ink ripple when it is tapped?</prompt>
+    <answer correct="false">GestureDetector</answer>
+    <answer correct="false">Listener</answer>
+    <answer correct="true">InkWell</answer>
+    <answer correct="false">MouseRegion</answer>
+    <explanation lang="en">InkWell draws the ripple on the nearest Material ancestor. GestureDetector detects taps but draws no feedback.</explanation>
+  </question>
+  <question id="prog_flutter_074" level="2">
+    <prompt lang="en">In a FutureBuilder, which snapshot property says that a value has arrived?</prompt>
+    <answer correct="true">hasData</answer>
+    <answer correct="false">isLoaded</answer>
+    <answer correct="false">isReady</answer>
+    <answer correct="false">hasValue</answer>
+    <explanation lang="en">snapshot.hasData is true when data is not null. While waiting, connectionState is ConnectionState.waiting.</explanation>
+  </question>
+  <question id="prog_flutter_075" level="2">
+    <prompt lang="en">Which command builds an Android App Bundle for Google Play?</prompt>
+    <answer correct="false">flutter build apk</answer>
+    <answer correct="false">flutter build ipa</answer>
+    <answer correct="false">flutter release aab</answer>
+    <answer correct="true">flutter build appbundle</answer>
+    <explanation lang="en">flutter build appbundle makes an .aab file for Play. flutter build apk makes an APK, and ipa is for iOS.</explanation>
+  </question>
+  <question id="prog_flutter_076" level="2">
+    <prompt lang="en">Which widget makes its child partly see-through?</prompt>
+    <answer correct="false">Visibility</answer>
+    <answer correct="true">Opacity</answer>
+    <answer correct="false">Offstage</answer>
+    <answer correct="false">ClipRect</answer>
+    <explanation lang="en">Opacity(opacity: 0.5, child: ...) paints the child at half opacity. Visibility and Offstage hide it completely.</explanation>
+  </question>
+  <question id="prog_flutter_077" level="2">
+    <prompt lang="en">Which build mode does flutter run use by default?</prompt>
+    <answer correct="false">Release</answer>
+    <answer correct="false">Profile</answer>
+    <answer correct="true">Debug</answer>
+    <answer correct="false">Test</answer>
+    <explanation lang="en">flutter run builds in debug mode, with hot reload and asserts. Add --profile or --release for the other modes.</explanation>
+  </question>
+  <question id="prog_flutter_078" level="2">
+    <prompt lang="en">MaterialApp(theme: ..., darkTheme: ..., themeMode: X). Which X follows the device setting?</prompt>
+    <answer correct="false">ThemeMode.auto</answer>
+    <answer correct="false">ThemeMode.os</answer>
+    <answer correct="false">ThemeMode.dark</answer>
+    <answer correct="true">ThemeMode.system</answer>
+    <explanation lang="en">ThemeMode.system uses darkTheme when the device is in dark mode and theme otherwise. It is also the default.</explanation>
+  </question>
+  <question id="prog_flutter_079" level="2">
+    <prompt lang="en">In a Dart unit test, which package provides test(), group() and expect()?</prompt>
+    <answer correct="true">package:test</answer>
+    <answer correct="false">package:mockito</answer>
+    <answer correct="false">package:unit</answer>
+    <answer correct="false">package:assert</answer>
+    <explanation lang="en">package:test defines test, group and expect, and flutter_test re-exports them. A unit test checks logic without building widgets.</explanation>
+  </question>
+  <question id="prog_flutter_080" level="2">
+    <prompt lang="en">Which widget makes a single long child, such as a Column, scrollable?</prompt>
+    <answer correct="false">ScrollableColumnView</answer>
+    <answer correct="false">ScrollingContainer</answer>
+    <answer correct="false">OverflowScrollWidget</answer>
+    <answer correct="true">SingleChildScrollView</answer>
+    <explanation lang="en">SingleChildScrollView lets one child that may be taller than the screen scroll. For long lists, ListView is cheaper.</explanation>
+  </question>
+  <question id="prog_flutter_081" level="3">
+    <prompt lang="en">What is special about a factory constructor?</prompt>
+    <answer correct="false">It always makes a new object</answer>
+    <answer correct="true">It can return a cached object</answer>
+    <answer correct="false">It runs only at compile time</answer>
+    <answer correct="false">It must be declared const</answer>
+    <explanation lang="en">A factory constructor can return a cached instance or a subtype, as in a singleton. It has no access to this.</explanation>
+  </question>
+  <question id="prog_flutter_082" level="3">
+    <prompt lang="en">class P { final int x; const P(this.x); } What is identical(const P(1), const P(1))?</prompt>
+    <answer correct="false">false</answer>
+    <answer correct="true">true</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It depends on the platform</answer>
+    <explanation lang="en">Equal const expressions are canonicalized: Dart creates one shared instance, so both refer to the same object.</explanation>
+  </question>
+  <question id="prog_flutter_083" level="3">
+    <prompt lang="en">In Point(this.x, this.y) : sum = x + y { ... }, what is the part after the colon?</prompt>
+    <answer correct="false">A super call</answer>
+    <answer correct="false">A redirecting constructor</answer>
+    <answer correct="false">A default value list</answer>
+    <answer correct="true">An initializer list</answer>
+    <explanation lang="en">An initializer list sets fields before the constructor body runs. It is the place to compute final fields from parameters.</explanation>
+  </question>
+  <question id="prog_flutter_084" level="3">
+    <prompt lang="en">Which keyword applies a mixin to a class?</prompt>
+    <answer correct="false">extends</answer>
+    <answer correct="false">implements</answer>
+    <answer correct="true">with</answer>
+    <answer correct="false">mixin</answer>
+    <explanation lang="en">class C extends A with M copies M's members into C. The mixin itself is declared with the mixin keyword.</explanation>
+  </question>
+  <question id="prog_flutter_085" level="3">
+    <prompt lang="en">extension on String { bool get isBlank =&gt; trim().isEmpty; } What does this code do?</prompt>
+    <answer correct="false">Makes a subclass of String</answer>
+    <answer correct="false">Changes String for all apps</answer>
+    <answer correct="true">Adds isBlank to every String</answer>
+    <answer correct="false">Wraps strings in a new type</answer>
+    <explanation lang="en">Extension methods add members to an existing type without subclassing it. ' '.isBlank is true wherever the extension is imported.</explanation>
+  </question>
+  <question id="prog_flutter_086" level="3">
+    <prompt lang="en">var r = (1, 'a'); How do you read the 'a'?</prompt>
+    <answer correct="false">r[1]</answer>
+    <answer correct="false">r.second</answer>
+    <answer correct="true">r.$2</answer>
+    <answer correct="false">r.get(1)</answer>
+    <explanation lang="en">Positional record fields are read as $1, $2 and so on, starting at 1. Named fields are read by their names.</explanation>
+  </question>
+  <question id="prog_flutter_087" level="3">
+    <prompt lang="en">var (a, b) = (1, 2); (a, b) = (b, a); What is a now?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">null</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">A record pattern assigns both variables from the new record (2, 1), so the values swap without a temp variable.</explanation>
+  </question>
+  <question id="prog_flutter_088" level="3">
+    <prompt lang="en">In Dart 3, what happens at the end of a non-empty case in a switch statement?</prompt>
+    <answer correct="false">It falls into the next case</answer>
+    <answer correct="false">It needs break or it fails</answer>
+    <answer correct="false">It throws at runtime</answer>
+    <answer correct="true">It jumps out of the switch</answer>
+    <explanation lang="en">Since Dart 3 a non-empty case ends the switch by itself, so break is optional. An empty case still shares the next body.</explanation>
+  </question>
+  <question id="prog_flutter_089" level="3">
+    <prompt lang="en">Which three trees does Flutter keep while an app is running?</prompt>
+    <answer correct="false">DOM, CSSOM and layout</answer>
+    <answer correct="false">View, layer and shader</answer>
+    <answer correct="false">Model, view, controller</answer>
+    <answer correct="true">Widget, element and render</answer>
+    <explanation lang="en">Widgets are cheap descriptions, elements keep their place in the tree and their State, and render objects lay out and paint.</explanation>
+  </question>
+  <question id="prog_flutter_090" level="3">
+    <prompt lang="en">What is a BuildContext really?</prompt>
+    <answer correct="false">A copy of the theme</answer>
+    <answer correct="false">The global app object</answer>
+    <answer correct="true">The widget's Element</answer>
+    <answer correct="false">The current screen</answer>
+    <explanation lang="en">A BuildContext is the widget's Element, its place in the tree. Lookups such as Theme.of(context) walk up from there.</explanation>
+  </question>
+  <question id="prog_flutter_091" level="3">
+    <prompt lang="en">Why add const before widgets such as const Text('Hi') when possible?</prompt>
+    <answer correct="false">It makes the widget mutable later</answer>
+    <answer correct="true">Flutter can skip rebuilding it</answer>
+    <answer correct="false">It saves the widget to disk cache</answer>
+    <answer correct="false">Hot reload needs it to work</answer>
+    <explanation lang="en">A const widget is created once at compile time. When the parent rebuilds, Flutter sees the same instance and skips that subtree.</explanation>
+  </question>
+  <question id="prog_flutter_092" level="3">
+    <prompt lang="en">When is initState called?</prompt>
+    <answer correct="false">Before every build</answer>
+    <answer correct="true">Once, when the State is created</answer>
+    <answer correct="false">Every time setState runs</answer>
+    <answer correct="false">When the app goes to background</answer>
+    <explanation lang="en">initState runs once after the State is created and inserted into the tree. It is the place to create controllers and listeners.</explanation>
+  </question>
+  <question id="prog_flutter_093" level="3">
+    <prompt lang="en">Which State method runs when the parent rebuilds with a new widget of the same type?</prompt>
+    <answer correct="true">didUpdateWidget</answer>
+    <answer correct="false">initState</answer>
+    <answer correct="false">createState</answer>
+    <answer correct="false">reassemble</answer>
+    <explanation lang="en">didUpdateWidget(oldWidget) lets the State compare old and new settings, e.g. restart an animation when a value changes.</explanation>
+  </question>
+  <question id="prog_flutter_094" level="3">
+    <prompt lang="en">What does the RenderFlex overflowed error with yellow and black stripes mean?</prompt>
+    <answer correct="false">An image could not be loaded or decoded</answer>
+    <answer correct="false">The app ran out of memory on the device</answer>
+    <answer correct="false">A widget was used outside a Scaffold</answer>
+    <answer correct="true">Children need more room than it has</answer>
+    <explanation lang="en">A Row or Column got children larger than its constraints. Fix it with Expanded or Flexible, wrapping, or scrolling.</explanation>
+  </question>
+  <question id="prog_flutter_095" level="3">
+    <prompt lang="en">What is the difference between Expanded and Flexible in a Row?</prompt>
+    <answer correct="false">Flexible works only in a Column</answer>
+    <answer correct="false">Expanded allows a scrolling child</answer>
+    <answer correct="true">Expanded forces the child to fill</answer>
+    <answer correct="false">They are exactly the same widget</answer>
+    <explanation lang="en">Expanded is Flexible with fit: FlexFit.tight, so the child must fill its share. Flexible's default lets it be smaller.</explanation>
+  </question>
+  <question id="prog_flutter_096" level="3">
+    <prompt lang="en">A Row has Expanded(flex: 2, ...) and Expanded(flex: 1, ...). How is the width split?</prompt>
+    <answer correct="true">Two thirds and one third</answer>
+    <answer correct="false">Half and half</answer>
+    <answer correct="false">2 px and 1 px</answer>
+    <answer correct="false">One third, two thirds</answer>
+    <explanation lang="en">Free space is shared in proportion to flex: the first child gets 2 of 3 parts and the second gets 1 part.</explanation>
+  </question>
+  <question id="prog_flutter_097" level="3">
+    <prompt lang="en">Inside a Stack, how is a child placed 10 pixels from the top right corner?</prompt>
+    <answer correct="false">Padding(top: 10, right: 10)</answer>
+    <answer correct="false">Align(top: 10, right: 10)</answer>
+    <answer correct="false">Corner(top: 10, right: 10)</answer>
+    <answer correct="true">Positioned(top: 10, right: 10)</answer>
+    <explanation lang="en">Positioned must be a direct child of a Stack. top and right set the distance from those edges of the Stack.</explanation>
+  </question>
+  <question id="prog_flutter_098" level="3">
+    <prompt lang="en">What does LayoutBuilder give its builder that MediaQuery does not?</prompt>
+    <answer correct="true">The parent's constraints</answer>
+    <answer correct="false">The device pixel ratio</answer>
+    <answer correct="false">The theme's colors</answer>
+    <answer correct="false">The system text scale</answer>
+    <explanation lang="en">LayoutBuilder passes the BoxConstraints from the parent, so a widget can adapt to its own space, not just the screen size.</explanation>
+  </question>
+  <question id="prog_flutter_099" level="3">
+    <prompt lang="en">Which widget animates by itself when one of its properties, such as width, changes?</prompt>
+    <answer correct="false">AnimationController</answer>
+    <answer correct="false">Tween</answer>
+    <answer correct="true">AnimatedContainer</answer>
+    <answer correct="false">Hero</answer>
+    <explanation lang="en">AnimatedContainer is an implicit animation: give it a new width or color and a duration, and it animates the change.</explanation>
+  </question>
+  <question id="prog_flutter_100" level="3">
+    <prompt lang="en">Provider: which call reads a value in an onPressed callback without listening for changes?</prompt>
+    <answer correct="false">context.watch&lt;T&gt;()</answer>
+    <answer correct="true">context.read&lt;T&gt;()</answer>
+    <answer correct="false">context.listen&lt;T&gt;()</answer>
+    <answer correct="false">Provider.watch&lt;T&gt;()</answer>
+    <explanation lang="en">context.read gets the value once and does not rebuild. context.watch is for build, where a change should cause a rebuild.</explanation>
+  </question>
+  <question id="prog_flutter_101" level="3">
+    <prompt lang="en">A class has late final int v = compute(); When does compute() run?</prompt>
+    <answer correct="false">When the object is created</answer>
+    <answer correct="false">At compile time</answer>
+    <answer correct="false">Every time v is read</answer>
+    <answer correct="true">The first time v is read</answer>
+    <explanation lang="en">A late field with an initializer is lazy: it runs on first access, and the result is kept for later reads.</explanation>
+  </question>
+  <question id="prog_flutter_102" level="3">
+    <prompt lang="en">What does a function marked async* return?</prompt>
+    <answer correct="true">A Stream</answer>
+    <answer correct="false">A Future</answer>
+    <answer correct="false">An Iterable</answer>
+    <answer correct="false">A List</answer>
+    <explanation lang="en">async* creates a Stream, and each yield sends one value to listeners. sync* with yield creates a lazy Iterable instead.</explanation>
+  </question>
+  <question id="prog_flutter_103" level="3">
+    <prompt lang="en">Future.wait([a, b]): a returns 1 and finishes last, b returns 2. What is the result?</prompt>
+    <answer correct="false">[2, 1]</answer>
+    <answer correct="true">[1, 2]</answer>
+    <answer correct="false">[2]</answer>
+    <answer correct="false">[1]</answer>
+    <explanation lang="en">Future.wait keeps the order of the futures it was given, not the order they finish in, so the result is [1, 2].</explanation>
+  </question>
+  <question id="prog_flutter_104" level="3">
+    <prompt lang="en">What does a sealed class add to a switch over its subtypes?</prompt>
+    <answer correct="false">Faster matching at runtime</answer>
+    <answer correct="false">An automatic default case</answer>
+    <answer correct="true">Checks that all cases are handled</answer>
+    <answer correct="false">Automatic null handling</answer>
+    <explanation lang="en">All subtypes of a sealed class are known in its library, so the compiler reports a switch that misses one of them.</explanation>
+  </question>
+  <question id="prog_flutter_105" level="3">
+    <prompt lang="en">enum Planet { earth(9.8), mars(3.7); const Planet(this.g); final double g; } What is Planet.mars.g?</prompt>
+    <answer correct="false">9.8</answer>
+    <answer correct="true">3.7</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">A compile error</answer>
+    <explanation lang="en">Enhanced enums can have fields, a const constructor and methods. Each value passes its own arguments, so mars.g is 3.7.</explanation>
+  </question>
+  <question id="prog_flutter_106" level="3">
+    <prompt lang="en">What is the difference between a Future and a Stream?</prompt>
+    <answer correct="false">A Stream can only hold numbers</answer>
+    <answer correct="false">A Future runs on another thread</answer>
+    <answer correct="false">A Future can return many values</answer>
+    <answer correct="true">A Stream can deliver many values</answer>
+    <explanation lang="en">A Future completes once with a value or an error. A Stream delivers a sequence of events over time, read with listen or await for.</explanation>
+  </question>
+  <question id="prog_flutter_107" level="3">
+    <prompt lang="en">Why does a ListView placed directly inside a Column fail with an unbounded height error?</prompt>
+    <answer correct="true">Column gives it no height limit</answer>
+    <answer correct="false">ListView needs a Scaffold parent</answer>
+    <answer correct="false">Column cannot hold scrolling widgets</answer>
+    <answer correct="false">ListView needs a fixed itemCount</answer>
+    <explanation lang="en">A Column gives children unbounded height, and a scrolling list cannot size itself that way. Wrap it in Expanded or give it a height.</explanation>
+  </question>
+  <question id="prog_flutter_108" level="3">
+    <prompt lang="en">Which widget test call builds a widget so that it can be tested?</prompt>
+    <answer correct="true">tester.pumpWidget</answer>
+    <answer correct="false">tester.renderWidget</answer>
+    <answer correct="false">tester.mountWidget</answer>
+    <answer correct="false">tester.createWidget</answer>
+    <explanation lang="en">testWidgets provides a WidgetTester. await tester.pumpWidget(MyApp()) builds the widget, then finders like find.text check it.</explanation>
+  </question>
+  <question id="prog_flutter_109" level="3">
+    <prompt lang="en">In a widget test, what does expect(find.text('Hi'), findsOneWidget) check?</prompt>
+    <answer correct="false">Hi was printed to the console</answer>
+    <answer correct="false">Hi appears in the app title</answer>
+    <answer correct="true">Exactly one widget shows Hi</answer>
+    <answer correct="false">Hi appears at least once</answer>
+    <explanation lang="en">find.text finds widgets that show the text, and findsOneWidget passes only if exactly one matches. findsNothing checks the opposite.</explanation>
+  </question>
+  <question id="prog_flutter_110" level="3">
+    <prompt lang="en">After tester.tap(find.byIcon(Icons.add)), what must be called so the UI shows the change?</prompt>
+    <answer correct="false">tester.refresh()</answer>
+    <answer correct="false">tester.update()</answer>
+    <answer correct="false">tester.redraw()</answer>
+    <answer correct="true">tester.pump()</answer>
+    <explanation lang="en">Tests do not draw frames on their own. await tester.pump() runs a frame so the rebuilt widgets can be checked.</explanation>
+  </question>
+  <question id="prog_flutter_111" level="3">
+    <prompt lang="en">Which State method runs right after initState and again when an InheritedWidget it uses changes?</prompt>
+    <answer correct="false">didUpdateWidget</answer>
+    <answer correct="true">didChangeDependencies</answer>
+    <answer correct="false">reassemble</answer>
+    <answer correct="false">deactivate</answer>
+    <explanation lang="en">didChangeDependencies is the safe place for lookups such as Theme.of(context), which must not run inside initState itself.</explanation>
+  </question>
+  <question id="prog_flutter_112" level="3">
+    <prompt lang="en">What must be passed to the vsync parameter of an AnimationController?</prompt>
+    <answer correct="false">A BuildContext</answer>
+    <answer correct="false">A Scheduler</answer>
+    <answer correct="false">A Clock</answer>
+    <answer correct="true">A TickerProvider</answer>
+    <explanation lang="en">vsync takes a TickerProvider, usually the State with SingleTickerProviderStateMixin. Its Ticker fires once per frame.</explanation>
+  </question>
+  <question id="prog_flutter_113" level="3">
+    <prompt lang="en">Which widget makes an image fly from a list screen to a details screen?</prompt>
+    <answer correct="false">AnimatedSwitcher</answer>
+    <answer correct="false">PageView</answer>
+    <answer correct="true">Hero</answer>
+    <answer correct="false">FadeTransition</answer>
+    <explanation lang="en">Wrap the image in a Hero with the same tag on both routes. During navigation Flutter animates it from one place to the other.</explanation>
+  </question>
+  <question id="prog_flutter_114" level="3">
+    <prompt lang="en">In go_router, what is the difference between context.go('/a') and context.push('/a')?</prompt>
+    <answer correct="false">go always puts a new page on the top</answer>
+    <answer correct="false">They are two names for one call</answer>
+    <answer correct="true">push keeps the current page below</answer>
+    <answer correct="false">push works only for web apps</answer>
+    <explanation lang="en">context.go builds the stack for that URL from the route tree. context.push puts a new page on top, so going back returns here.</explanation>
+  </question>
+  <question id="prog_flutter_115" level="3">
+    <prompt lang="en">What does jsonDecode('{"a": 1}') return?</prompt>
+    <answer correct="false">A JsonObject instance</answer>
+    <answer correct="true">A Map&lt;String, dynamic&gt;</answer>
+    <answer correct="false">A Map&lt;String, String&gt;</answer>
+    <answer correct="false">A List of key-value pairs</answer>
+    <explanation lang="en">jsonDecode from dart:convert turns a JSON object into a Map&lt;String, dynamic&gt;. Models usually copy it in a fromJson factory.</explanation>
+  </question>
+  <question id="prog_flutter_116" level="3">
+    <prompt lang="en">Which widget rebuilds every time a Stream emits a new value?</prompt>
+    <answer correct="true">StreamBuilder</answer>
+    <answer correct="false">FutureBuilder</answer>
+    <answer correct="false">ValueListenableBuilder</answer>
+    <answer correct="false">LayoutBuilder</answer>
+    <explanation lang="en">StreamBuilder listens to the stream and calls builder with the newest AsyncSnapshot, so the UI follows the stream.</explanation>
+  </question>
+  <question id="prog_flutter_117" level="3">
+    <prompt lang="en">Why should a FutureBuilder's future not be created inside build?</prompt>
+    <answer correct="false">Futures cannot be made in build</answer>
+    <answer correct="false">build cannot return a Future</answer>
+    <answer correct="false">The result is never shown</answer>
+    <answer correct="true">Every rebuild starts it again</answer>
+    <explanation lang="en">build can run many times. Create the Future once, e.g. in initState, and pass that same Future to the FutureBuilder.</explanation>
+  </question>
+  <question id="prog_flutter_118" level="3">
+    <prompt lang="en">Which package provides the call http.get(Uri.parse(url))?</prompt>
+    <answer correct="false">dio</answer>
+    <answer correct="false">retrofit</answer>
+    <answer correct="true">http</answer>
+    <answer correct="false">fetch</answer>
+    <explanation lang="en">The http package offers simple calls such as http.get. The response has a statusCode and a body, which is often JSON.</explanation>
+  </question>
+  <question id="prog_flutter_119" level="3">
+    <prompt lang="en">Which class sends a call from Dart to Kotlin or Swift code and waits for the reply?</prompt>
+    <answer correct="false">EventChannel</answer>
+    <answer correct="false">SendPort</answer>
+    <answer correct="true">MethodChannel</answer>
+    <answer correct="false">NativePort</answer>
+    <explanation lang="en">MethodChannel.invokeMethod sends a named call to the host platform and returns a Future with the native reply.</explanation>
+  </question>
+  <question id="prog_flutter_120" level="3">
+    <prompt lang="en">What does an InheritedWidget let its descendants do?</prompt>
+    <answer correct="false">Inherit the parent's build</answer>
+    <answer correct="false">Run code on a separate thread</answer>
+    <answer correct="true">Read shared data from an ancestor</answer>
+    <answer correct="false">Skip the layout phase</answer>
+    <explanation lang="en">An InheritedWidget shares data down the tree. Widgets that read it with dependOnInheritedWidgetOfExactType rebuild when it changes.</explanation>
+  </question>
+  <question id="prog_flutter_121" level="4">
+    <prompt lang="en">What does 'sound' mean in Dart's sound null safety?</prompt>
+    <answer correct="false">Null checks are only warnings</answer>
+    <answer correct="false">The compiler adds ! everywhere</answer>
+    <answer correct="false">Nullable types are banned</answer>
+    <answer correct="true">A non-null type is never null</answer>
+    <explanation lang="en">Sound means the guarantee holds at runtime: a value of type String can never be null, so the compiler can rely on it.</explanation>
+  </question>
+  <question id="prog_flutter_122" level="4">
+    <prompt lang="en">class H { String? name; } Why doesn't if (name != null) print(name.length) compile inside H?</prompt>
+    <answer correct="false">name needs the late keyword</answer>
+    <answer correct="true">Public fields are not promoted</answer>
+    <answer correct="false">!= cannot compare with null</answer>
+    <answer correct="false">length is not defined on String</answer>
+    <explanation lang="en">A public field could be overridden by a getter that returns a new value on each read, so the check does not promote it.</explanation>
+  </question>
+  <question id="prog_flutter_123" level="4">
+    <prompt lang="en">What is true about Dart isolates?</prompt>
+    <answer correct="false">They share all global variables</answer>
+    <answer correct="false">They are OS threads with locks</answer>
+    <answer correct="false">They exist only in Flutter web</answer>
+    <answer correct="true">They have their own memory</answer>
+    <explanation lang="en">Each isolate has its own heap and event loop, so no locks are needed. Isolates talk by sending messages through ports.</explanation>
+  </question>
+  <question id="prog_flutter_124" level="4">
+    <prompt lang="en">Which call runs a function in a new isolate and returns its result as a Future?</prompt>
+    <answer correct="false">Future.microtask(fn)</answer>
+    <answer correct="false">Timer.run(fn)</answer>
+    <answer correct="true">Isolate.run(fn)</answer>
+    <answer correct="false">scheduleMicrotask(fn)</answer>
+    <explanation lang="en">Isolate.run(fn) spawns an isolate, runs fn there and returns its result. Flutter's compute() function does the same job.</explanation>
+  </question>
+  <question id="prog_flutter_125" level="4">
+    <prompt lang="en">What does print(-7 % 3) output in Dart?</prompt>
+    <answer correct="false">-1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">-2</answer>
+    <explanation lang="en">Dart's % returns a non-negative result for a positive divisor, so the result is 2. The remainder method returns -1.</explanation>
+  </question>
+  <question id="prog_flutter_126" level="4">
+    <prompt lang="en">f() async { print('A'); await null; print('B'); } Then f(); print('C'); What is printed?</prompt>
+    <answer correct="false">A B C</answer>
+    <answer correct="true">A C B</answer>
+    <answer correct="false">C A B</answer>
+    <answer correct="false">C B A</answer>
+    <explanation lang="en">An async function runs synchronously until its first await. There it pauses, main prints C, and B runs later.</explanation>
+  </question>
+  <question id="prog_flutter_127" level="4">
+    <prompt lang="en">var it = [1, 2, 3].map((x) { print(x); return x; }); print('done'); What is printed?</prompt>
+    <answer correct="false">1 2 3 then done</answer>
+    <answer correct="false">done then 1 2 3</answer>
+    <answer correct="true">Only done</answer>
+    <answer correct="false">1 then done</answer>
+    <explanation lang="en">map is lazy: it returns an Iterable that calls the function only when iterated. Nothing reads it, so only done prints.</explanation>
+  </question>
+  <question id="prog_flutter_128" level="4">
+    <prompt lang="en">A plain StreamController's stream (not broadcast) gets a second listen() call. What happens?</prompt>
+    <answer correct="true">A StateError is thrown</answer>
+    <answer correct="false">Both listeners get events</answer>
+    <answer correct="false">The first listener stops</answer>
+    <answer correct="false">The second call is ignored</answer>
+    <explanation lang="en">A single-subscription stream allows one listener. For several, use StreamController.broadcast() or asBroadcastStream.</explanation>
+  </question>
+  <question id="prog_flutter_129" level="4">
+    <prompt lang="en">When does the body of an async* function start running?</prompt>
+    <answer correct="false">Immediately, when it is called</answer>
+    <answer correct="false">After the next frame</answer>
+    <answer correct="false">When the loop is idle</answer>
+    <answer correct="true">When the stream gets a listener</answer>
+    <explanation lang="en">An async* body is lazy: calling the function only creates the Stream, and the code runs once a listener subscribes.</explanation>
+  </question>
+  <question id="prog_flutter_130" level="4">
+    <prompt lang="en">What does if (json case {'name': String n}) do?</prompt>
+    <answer correct="false">Copies json into a new map</answer>
+    <answer correct="false">Throws if name is missing</answer>
+    <answer correct="true">Binds n if name is a String</answer>
+    <answer correct="false">Casts name to String or fails</answer>
+    <explanation lang="en">if-case tests a pattern: if json is a map whose 'name' key holds a String, n is bound to it and the block runs.</explanation>
+  </question>
+  <question id="prog_flutter_131" level="4">
+    <prompt lang="en">switch (x) { case int n when n &gt; 3: ... } What is the when part called?</prompt>
+    <answer correct="true">A guard clause</answer>
+    <answer correct="false">A type cast</answer>
+    <answer correct="false">A default case</answer>
+    <answer correct="false">A where filter</answer>
+    <explanation lang="en">when adds a guard: the case matches only if the pattern matches and the condition is true. Otherwise the next case is tried.</explanation>
+  </question>
+  <question id="prog_flutter_132" level="4">
+    <prompt lang="en">Library A has interface class Engine {}. What may code in library B do with it?</prompt>
+    <answer correct="false">Extend it, not implement it</answer>
+    <answer correct="true">Implement it, but not extend it</answer>
+    <answer correct="false">Neither extend nor implement</answer>
+    <answer correct="false">Only mix it in with with</answer>
+    <explanation lang="en">interface allows implementing the class elsewhere but not inheriting from it. final would forbid both outside the library.</explanation>
+  </question>
+  <question id="prog_flutter_133" level="4">
+    <prompt lang="en">Object o = &lt;int&gt;[]; What does print(o is List&lt;String&gt;) output?</prompt>
+    <answer correct="true">false</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">A runtime error</answer>
+    <explanation lang="en">Dart generics are reified: a List&lt;int&gt; knows its type argument at runtime, so the check against List&lt;String&gt; is false.</explanation>
+  </question>
+  <question id="prog_flutter_134" level="4">
+    <prompt lang="en">List&lt;num&gt; nums = &lt;int&gt;[1]; nums.add(2.5); What happens?</prompt>
+    <answer correct="false">2.5 is added</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">2.5 becomes 2</answer>
+    <answer correct="true">A runtime TypeError</answer>
+    <explanation lang="en">Generic types are covariant, so the assignment compiles. But the real list holds only int, and add fails at runtime.</explanation>
+  </question>
+  <question id="prog_flutter_135" level="4">
+    <prompt lang="en">When does Flutter keep an Element and its State instead of creating new ones?</prompt>
+    <answer correct="false">When the new widget is const</answer>
+    <answer correct="false">When build returns very quickly</answer>
+    <answer correct="true">When runtimeType and key match</answer>
+    <answer correct="false">When the parent widget is stateless</answer>
+    <explanation lang="en">Widget.canUpdate compares runtimeType and key. If both match, the element is updated with the new widget and keeps its State.</explanation>
+  </question>
+  <question id="prog_flutter_136" level="4">
+    <prompt lang="en">Stateful list items without keys are reordered. What can go wrong?</prompt>
+    <answer correct="true">State stays in the old slots</answer>
+    <answer correct="false">The list can no longer scroll</answer>
+    <answer correct="false">Every item is built twice</answer>
+    <answer correct="false">The app fails to compile</answer>
+    <explanation lang="en">Without keys, elements are matched by position, so each State stays in its slot. A ValueKey(item.id) moves State with its item.</explanation>
+  </question>
+  <question id="prog_flutter_137" level="4">
+    <prompt lang="en">Why is a UniqueKey() created inside build usually a bug?</prompt>
+    <answer correct="false">It is much slower than a ValueKey</answer>
+    <answer correct="false">It works only inside a ListView</answer>
+    <answer correct="false">Keys may not be created in build</answer>
+    <answer correct="true">The State resets on every build</answer>
+    <explanation lang="en">A new UniqueKey never equals the old one, so Flutter throws away the element and its State on every rebuild.</explanation>
+  </question>
+  <question id="prog_flutter_138" level="4">
+    <prompt lang="en">Which of these is a valid use of a GlobalKey?</prompt>
+    <answer correct="false">Sorting items in a ListView</answer>
+    <answer correct="true">Calling validate() on a FormState</answer>
+    <answer correct="false">Caching images between screens</answer>
+    <answer correct="false">Sharing one key by two widgets</answer>
+    <explanation lang="en">A GlobalKey&lt;FormState&gt; gives access to the Form's State, e.g. key.currentState!.validate(). Each GlobalKey must be unique.</explanation>
+  </question>
+  <question id="prog_flutter_139" level="4">
+    <prompt lang="en">Container(width: 100, height: 100) is passed directly to runApp. How big is it?</prompt>
+    <answer correct="false">100 by 100</answer>
+    <answer correct="false">As small as its child</answer>
+    <answer correct="false">Zero size</answer>
+    <answer correct="true">It fills the screen</answer>
+    <explanation lang="en">The root gets tight constraints equal to the screen size, so the Container must fill it. Wrapping it in Center gives 100 by 100.</explanation>
+  </question>
+  <question id="prog_flutter_140" level="4">
+    <prompt lang="en">What kind of constraints does Center pass to its child?</prompt>
+    <answer correct="false">Tight, equal to its size</answer>
+    <answer correct="true">Loose: zero up to its own size</answer>
+    <answer correct="false">Unbounded in both directions</answer>
+    <answer correct="false">Exactly zero width and height</answer>
+    <explanation lang="en">Center loosens the constraints, so the child can pick any size up to Center's own, and Center then places it in the middle.</explanation>
+  </question>
+  <question id="prog_flutter_141" level="4">
+    <prompt lang="en">During layout in Flutter, who sets a widget's position?</prompt>
+    <answer correct="false">The widget itself</answer>
+    <answer correct="false">The screen</answer>
+    <answer correct="true">Its parent</answer>
+    <answer correct="false">The raster thread</answer>
+    <explanation lang="en">Constraints go down, sizes go up, and the parent sets the position. A child picks its size but never knows where it is.</explanation>
+  </question>
+  <question id="prog_flutter_142" level="4">
+    <prompt lang="en">Why do ListView's itemExtent or prototypeItem help long lists?</prompt>
+    <answer correct="false">They cache images for items</answer>
+    <answer correct="false">They enable item animations</answer>
+    <answer correct="true">Sizes are known without layout</answer>
+    <answer correct="false">They allow reordering</answer>
+    <explanation lang="en">With a fixed extent the list can compute scroll offsets and jump far without laying out every child to measure it.</explanation>
+  </question>
+  <question id="prog_flutter_143" level="4">
+    <prompt lang="en">Why is shrinkWrap: true costly on a long ListView?</prompt>
+    <answer correct="false">It turns off scrolling</answer>
+    <answer correct="true">It lays out all children</answer>
+    <answer correct="false">It copies the item list</answer>
+    <answer correct="false">It forces a rebuild each frame</answer>
+    <explanation lang="en">shrinkWrap sizes the list to its content, so it must build and lay out every child instead of only the visible ones.</explanation>
+  </question>
+  <question id="prog_flutter_144" level="4">
+    <prompt lang="en">What does a RepaintBoundary do?</prompt>
+    <answer correct="false">Clips its child</answer>
+    <answer correct="false">Prevents rebuilds</answer>
+    <answer correct="false">Blocks taps outside its area</answer>
+    <answer correct="true">Gives its child its own layer</answer>
+    <explanation lang="en">A RepaintBoundary paints its subtree into a separate layer, so a changing child, like an animation, does not repaint the rest.</explanation>
+  </question>
+  <question id="prog_flutter_145" level="4">
+    <prompt lang="en">Which mixin does a State need for two AnimationControllers?</prompt>
+    <answer correct="false">SingleTickerProviderStateMixin</answer>
+    <answer correct="true">TickerProviderStateMixin</answer>
+    <answer correct="false">AnimationMixin</answer>
+    <answer correct="false">AutomaticKeepAliveClientMixin</answer>
+    <explanation lang="en">SingleTickerProviderStateMixin allows only one Ticker. TickerProviderStateMixin can create a Ticker for each controller.</explanation>
+  </question>
+  <question id="prog_flutter_146" level="4">
+    <prompt lang="en">Why must an AnimationController be disposed?</prompt>
+    <answer correct="true">Its Ticker keeps running</answer>
+    <answer correct="false">It holds the BuildContext</answer>
+    <answer correct="false">It is needed for hot reload</answer>
+    <answer correct="false">Animations leak GPU memory</answer>
+    <explanation lang="en">The controller owns a Ticker. Without controller.dispose() in dispose(), an active Ticker is left behind and debug mode reports it.</explanation>
+  </question>
+  <question id="prog_flutter_147" level="4">
+    <prompt lang="en">In Riverpod, what must wrap the app so that providers can be read?</prompt>
+    <answer correct="false">MultiProvider</answer>
+    <answer correct="false">BlocProvider</answer>
+    <answer correct="false">InheritedModel</answer>
+    <answer correct="true">ProviderScope</answer>
+    <explanation lang="en">runApp(ProviderScope(child: MyApp())) creates the container that stores provider state. Widgets then use ref.watch.</explanation>
+  </question>
+  <question id="prog_flutter_148" level="4">
+    <prompt lang="en">In flutter_bloc, how does a Cubit differ from a Bloc?</prompt>
+    <answer correct="false">Cubit cannot emit new states</answer>
+    <answer correct="true">Cubit uses methods, no events</answer>
+    <answer correct="false">Bloc keeps no state at all</answer>
+    <answer correct="false">Bloc runs on its own isolate</answer>
+    <explanation lang="en">A Cubit exposes methods that call emit(newState). A Bloc receives event objects and maps them to states in handlers.</explanation>
+  </question>
+  <question id="prog_flutter_149" level="4">
+    <prompt lang="en">After await http.get(...), why check if (!context.mounted) return; before using context?</prompt>
+    <answer correct="true">The widget may be gone by then</answer>
+    <answer correct="false">await resets the BuildContext</answer>
+    <answer correct="false">The request may still be running</answer>
+    <answer correct="false">context is null after any await</answer>
+    <explanation lang="en">During the await the user may leave the screen. Using a context whose widget was unmounted, e.g. for Navigator, is unsafe.</explanation>
+  </question>
+  <question id="prog_flutter_150" level="4">
+    <prompt lang="en">An Android app fetches data in debug but fails in release. What is a common cause?</prompt>
+    <answer correct="false">Release builds block HTTPS</answer>
+    <answer correct="false">Debug uses a different URL</answer>
+    <answer correct="true">Missing INTERNET permission</answer>
+    <answer correct="false">AOT code cannot open sockets</answer>
+    <explanation lang="en">Flutter's debug and profile manifests add INTERNET for the tooling. A release build needs it in the main AndroidManifest.xml.</explanation>
+  </question>
+  <question id="prog_flutter_151" level="4">
+    <prompt lang="en">Why don't changes made inside initState show up after a hot reload?</prompt>
+    <answer correct="false">initState is cached on disk</answer>
+    <answer correct="true">The State already exists</answer>
+    <answer correct="false">initState runs only in release</answer>
+    <answer correct="false">Hot reload skips all build methods</answer>
+    <explanation lang="en">Hot reload rebuilds widgets but keeps existing State objects, so initState does not run again. A hot restart runs it.</explanation>
+  </question>
+  <question id="prog_flutter_152" level="4">
+    <prompt lang="en">Which problem was the Impeller renderer mainly built to fix?</prompt>
+    <answer correct="false">Large app sizes</answer>
+    <answer correct="false">Slow hot reload times</answer>
+    <answer correct="false">No desktop support</answer>
+    <answer correct="true">Shader compilation jank</answer>
+    <explanation lang="en">Skia often compiled shaders on first use, which caused stutter. Impeller prepares its shaders at build time to avoid that.</explanation>
+  </question>
+  <question id="prog_flutter_153" level="4">
+    <prompt lang="en">Which build mode should be used to measure an app's performance?</prompt>
+    <answer correct="true">Profile mode</answer>
+    <answer correct="false">Debug mode</answer>
+    <answer correct="false">Test mode</answer>
+    <answer correct="false">Hot reload mode</answer>
+    <explanation lang="en">Profile mode is compiled like release but keeps tracing for DevTools. Debug mode is much slower and gives a misleading picture.</explanation>
+  </question>
+  <question id="prog_flutter_154" level="4">
+    <prompt lang="en">How is Dart code compiled in a Flutter release build for Android or iOS?</prompt>
+    <answer correct="false">JIT inside the Dart VM</answer>
+    <answer correct="true">AOT to native code</answer>
+    <answer correct="false">Into JavaScript</answer>
+    <answer correct="false">Interpreted from source</answer>
+    <explanation lang="en">Release builds are compiled ahead of time to ARM or x64 code for fast startup. Debug builds use JIT to allow hot reload.</explanation>
+  </question>
+  <question id="prog_flutter_155" level="4">
+    <prompt lang="en">main() uses a plugin before runApp and crashes. What should run first?</prompt>
+    <answer correct="false">WidgetsBinding.instance.scheduleFrame()</answer>
+    <answer correct="false">PlatformDispatcher.instance.initializeAll()</answer>
+    <answer correct="true">WidgetsFlutterBinding.ensureInitialized()</answer>
+    <answer correct="false">ServicesBinding.instance.initPlugins()</answer>
+    <explanation lang="en">Plugins talk over platform channels, which need the binding. ensureInitialized() sets it up before runApp would.</explanation>
+  </question>
+  <question id="prog_flutter_156" level="4">
+    <prompt lang="en">Which kind of test runs the whole app on a real device or emulator?</prompt>
+    <answer correct="true">An integration test</answer>
+    <answer correct="false">A unit test with mocks</answer>
+    <answer correct="false">A widget test with pump</answer>
+    <answer correct="false">A golden image test</answer>
+    <explanation lang="en">Integration tests use the integration_test package and drive the real app. Unit and widget tests run on the host machine.</explanation>
+  </question>
+  <question id="prog_flutter_157" level="4">
+    <prompt lang="en">Scaffold.of(context) fails even though build returns a Scaffold. Why?</prompt>
+    <answer correct="false">Scaffold needs a GlobalKey</answer>
+    <answer correct="true">context is above the Scaffold</answer>
+    <answer correct="false">Scaffold.of works only in tests</answer>
+    <answer correct="false">The Scaffold has no appBar</answer>
+    <explanation lang="en">of() searches up from the given context, and build's context belongs to the widget that creates the Scaffold. A Builder fixes it.</explanation>
+  </question>
+  <question id="prog_flutter_158" level="4">
+    <prompt lang="en">Why does Positioned inside a Column throw Incorrect use of ParentDataWidget?</prompt>
+    <answer correct="true">It works only directly in a Stack</answer>
+    <answer correct="false">Column children need keys</answer>
+    <answer correct="false">Positioned needs a width</answer>
+    <answer correct="false">Column cannot hold text</answer>
+    <explanation lang="en">Positioned sets parent data that only a Stack reads. Likewise, Expanded and Flexible work only directly inside a Row, Column or Flex.</explanation>
+  </question>
+  <question id="prog_flutter_159" level="4">
+    <prompt lang="en">A test shows a CircularProgressIndicator. Why does pumpAndSettle() time out?</prompt>
+    <answer correct="true">The animation never ends</answer>
+    <answer correct="false">Tests cannot show indicators</answer>
+    <answer correct="false">pump must be called first</answer>
+    <answer correct="false">It needs a Duration argument</answer>
+    <explanation lang="en">pumpAndSettle pumps until no frames are scheduled. An endless animation always schedules one more, so use pump(duration).</explanation>
+  </question>
+  <question id="prog_flutter_160" level="4">
+    <prompt lang="en">In the DevTools performance view, what do slow frames on the raster thread usually mean?</prompt>
+    <answer correct="false">Too much work inside build methods</answer>
+    <answer correct="false">Slow network requests</answer>
+    <answer correct="false">Too many setState calls</answer>
+    <answer correct="true">Costly painting, e.g. saveLayer</answer>
+    <explanation lang="en">The UI thread runs Dart: build, layout and setState. The raster thread draws the layer tree, so costly effects slow it down.</explanation>
+  </question>
+  <question id="prog_flutter_161" level="5">
+    <prompt lang="en">print('a'); Future(() =&gt; print('b')); scheduleMicrotask(() =&gt; print('c')); print('d'); Order?</prompt>
+    <answer correct="false">a b c d</answer>
+    <answer correct="true">a d c b</answer>
+    <answer correct="false">a d b c</answer>
+    <answer correct="false">a c d b</answer>
+    <explanation lang="en">Sync code runs first (a, d). Then the microtask queue empties (c) before the next event-queue task, the Future (b).</explanation>
+  </question>
+  <question id="prog_flutter_162" level="5">
+    <prompt lang="en">var fns = []; for (var i = 0; i &lt; 3; i++) fns.add(() =&gt; i); What do the calls return?</prompt>
+    <answer correct="false">[3, 3, 3]</answer>
+    <answer correct="false">[2, 2, 2]</answer>
+    <answer correct="false">[0, 0, 0]</answer>
+    <answer correct="true">[0, 1, 2]</answer>
+    <explanation lang="en">Dart's for loop creates a fresh i for each pass, so each closure captures its own value, not the final 3.</explanation>
+  </question>
+  <question id="prog_flutter_163" level="5">
+    <prompt lang="en">var g = List.filled(2, &lt;int&gt;[]); g[0].add(1); What is g?</prompt>
+    <answer correct="false">[[1], []]</answer>
+    <answer correct="false">[[], []]</answer>
+    <answer correct="true">[[1], [1]]</answer>
+    <answer correct="false">A runtime error</answer>
+    <explanation lang="en">List.filled puts the same object in every slot, so both entries are one list. List.generate(2, (_) =&gt; []) avoids this.</explanation>
+  </question>
+  <question id="prog_flutter_164" level="5">
+    <prompt lang="en">var nums = [1, 2, 3]; var d = nums.map((n) =&gt; n * 2); nums.add(4); What does print(d) show?</prompt>
+    <answer correct="true">(2, 4, 6, 8)</answer>
+    <answer correct="false">(2, 4, 6)</answer>
+    <answer correct="false">[2, 4, 6]</answer>
+    <answer correct="false">[2, 4, 6, 8]</answer>
+    <explanation lang="en">map returns a lazy view that reads the list on each pass, so the later add is included. An Iterable prints in parentheses.</explanation>
+  </question>
+  <question id="prog_flutter_165" level="5">
+    <prompt lang="en">extension E on String { String get shout =&gt; toUpperCase(); } dynamic d = 'hi'; What is d.shout?</prompt>
+    <answer correct="false">'HI', as usual</answer>
+    <answer correct="true">NoSuchMethodError</answer>
+    <answer correct="false">A compile-time error</answer>
+    <answer correct="false">null, silently</answer>
+    <explanation lang="en">Extensions are resolved statically from the declared type. dynamic has no such extension, so the lookup fails at runtime.</explanation>
+  </question>
+  <question id="prog_flutter_166" level="5">
+    <prompt lang="en">class C extends A with M1, M2 {}. Each hi() returns its name + super.hi(). What is C().hi()?</prompt>
+    <answer correct="true">M2M1A</answer>
+    <answer correct="false">M1M2A</answer>
+    <answer correct="false">AM1M2</answer>
+    <answer correct="false">M2A</answer>
+    <explanation lang="en">Mixins are applied left to right, each on top of the last, so M2 is closest to C. Its super is M1, and M1's super is A.</explanation>
+  </question>
+  <question id="prog_flutter_167" level="5">
+    <prompt lang="en">extension type Meters(double v) {} What does print(Meters(2.0).runtimeType) show?</prompt>
+    <answer correct="false">Meters</answer>
+    <answer correct="false">ExtensionType</answer>
+    <answer correct="true">double</answer>
+    <answer correct="false">Object</answer>
+    <explanation lang="en">An extension type is a compile-time wrapper with no runtime cost. At runtime the value is just its representation, a double.</explanation>
+  </question>
+  <question id="prog_flutter_168" level="5">
+    <prompt lang="en">setState(() async { ... }) is called. What happens in debug mode?</prompt>
+    <answer correct="true">It fails with an assertion</answer>
+    <answer correct="false">The UI waits for the Future</answer>
+    <answer correct="false">It runs as normal</answer>
+    <answer correct="false">The build is skipped</answer>
+    <explanation lang="en">setState's callback must be synchronous, and one that returns a Future fails an assert. Await first, then call setState.</explanation>
+  </question>
+  <question id="prog_flutter_169" level="5">
+    <prompt lang="en">A State calls setState after an await, but the user already left the screen. What happens in debug?</prompt>
+    <answer correct="false">The previous screen reopens</answer>
+    <answer correct="false">The value waits for the next build</answer>
+    <answer correct="false">A new State object is created</answer>
+    <answer correct="true">An error: called after dispose</answer>
+    <explanation lang="en">After dispose the State is unmounted, so debug mode reports setState() called after dispose(). Check if (!mounted) return; first.</explanation>
+  </question>
+  <question id="prog_flutter_170" level="5">
+    <prompt lang="en">Why is MediaQuery.sizeOf(context) preferred over MediaQuery.of(context).size?</prompt>
+    <answer correct="false">It works without a MaterialApp</answer>
+    <answer correct="false">It returns physical pixels</answer>
+    <answer correct="true">It rebuilds only on size changes</answer>
+    <answer correct="false">It is computed at compile time</answer>
+    <explanation lang="en">MediaQuery.of depends on all of MediaQueryData, so any change, such as insets, rebuilds. sizeOf depends only on the size.</explanation>
+  </question>
+  <question id="prog_flutter_171" level="5">
+    <prompt lang="en">In Provider, what does context.select((Cart c) =&gt; c.count) do?</prompt>
+    <answer correct="false">Picks one Cart among several</answer>
+    <answer correct="false">Reads it without listening</answer>
+    <answer correct="false">Sorts the cart items by count</answer>
+    <answer correct="true">Rebuilds only when count changes</answer>
+    <explanation lang="en">select listens to one derived value. The widget rebuilds when that value changes, not on every notifyListeners call.</explanation>
+  </question>
+  <question id="prog_flutter_172" level="5">
+    <prompt lang="en">Which kind of channel streams events, such as sensor readings, from native code to Dart?</prompt>
+    <answer correct="false">MethodChannel</answer>
+    <answer correct="false">BasicMessageChannel</answer>
+    <answer correct="true">EventChannel</answer>
+    <answer correct="false">IsolateChannel</answer>
+    <explanation lang="en">EventChannel exposes a native event source as a Dart Stream through receiveBroadcastStream(). MethodChannel is one call, one reply.</explanation>
+  </question>
+  <question id="prog_flutter_173" level="5">
+    <prompt lang="en">What does the Pigeon package do for platform channels?</prompt>
+    <answer correct="true">Generates type-safe channel code</answer>
+    <answer correct="false">Sends messages over HTTP</answer>
+    <answer correct="false">Replaces Dart with Kotlin</answer>
+    <answer correct="false">Runs native code inside Dart</answer>
+    <explanation lang="en">Pigeon reads an API defined in Dart and generates matching Dart, Kotlin, Swift and other code, so no strings are matched by hand.</explanation>
+  </question>
+  <question id="prog_flutter_174" level="5">
+    <prompt lang="en">A stateful widget moves to a different parent in the tree. What keeps its State?</prompt>
+    <answer correct="false">A ValueKey on the widget</answer>
+    <answer correct="false">A const constructor</answer>
+    <answer correct="false">An AutomaticKeepAlive mixin</answer>
+    <answer correct="true">A GlobalKey on the widget</answer>
+    <explanation lang="en">Local keys match only among siblings. A GlobalKey lets Flutter find the element anywhere in the tree and move it with its State.</explanation>
+  </question>
+  <question id="prog_flutter_175" level="5">
+    <prompt lang="en">Which WidgetsBinding.instance method runs a callback once, right after the current frame?</prompt>
+    <answer correct="false">scheduleFrame</answer>
+    <answer correct="true">addPostFrameCallback</answer>
+    <answer correct="false">addPersistentFrameCallback</answer>
+    <answer correct="false">scheduleWarmUpFrame</answer>
+    <explanation lang="en">addPostFrameCallback runs once after layout and paint, e.g. to measure a widget. Persistent callbacks run on every frame.</explanation>
+  </question>
+  <question id="prog_flutter_176" level="5">
+    <prompt lang="en">class K { late final int v; } Then k.v = 1; k.v = 2; What happens?</prompt>
+    <answer correct="false">v becomes 2</answer>
+    <answer correct="true">LateInitializationError</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">It is ignored</answer>
+    <explanation lang="en">For a late final field the compiler cannot track assignments, so the check happens at runtime: a second write throws.</explanation>
+  </question>
+  <question id="prog_flutter_177" level="5">
+    <prompt lang="en">Top-level var c = init(); where init prints 'init'. main prints 'main', then reads c. Order?</prompt>
+    <answer correct="false">init, main</answer>
+    <answer correct="false">Only main</answer>
+    <answer correct="true">main, init</answer>
+    <answer correct="false">init, main, init</answer>
+    <explanation lang="en">Top-level and static variables are initialized lazily, on first access, so init runs only when main reads c.</explanation>
+  </question>
+  <question id="prog_flutter_178" level="5">
+    <prompt lang="en">What is the value of (x: 1, y: 2) == (y: 2, x: 1)?</prompt>
+    <answer correct="true">true</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">A compile error</answer>
+    <answer correct="false">A runtime error</answer>
+    <explanation lang="en">Records compare by shape and field values. Named fields have no order, so both records have the same shape and values.</explanation>
+  </question>
+  <question id="prog_flutter_179" level="5">
+    <prompt lang="en">sealed class Shape {} is in shape.dart. Another file declares class Tri extends Shape {}. Result?</prompt>
+    <answer correct="false">It works if Tri is final</answer>
+    <answer correct="false">Tri is added to all switches</answer>
+    <answer correct="true">A compile error</answer>
+    <answer correct="false">A runtime error on use</answer>
+    <explanation lang="en">A sealed class can be extended only in its own library. That is what lets the compiler know every subtype for exhaustiveness.</explanation>
+  </question>
+  <question id="prog_flutter_180" level="5">
+    <prompt lang="en">int x = 3; var s = switch (x) { 1 =&gt; 'one', 2 =&gt; 'two' }; What happens?</prompt>
+    <answer correct="false">s is null</answer>
+    <answer correct="false">A runtime StateError</answer>
+    <answer correct="false">s is 'two'</answer>
+    <answer correct="true">A compile error</answer>
+    <explanation lang="en">A switch expression must be exhaustive. An int has endless values, so without _ or another catch-all case it does not compile.</explanation>
+  </question>
+  <question id="prog_flutter_181" level="5">
+    <prompt lang="en">A mutable object is sent to another isolate with SendPort.send. What does the receiver get?</prompt>
+    <answer correct="false">A shared reference to it</answer>
+    <answer correct="false">An object frozen on both sides</answer>
+    <answer correct="false">Nothing; only primitives go</answer>
+    <answer correct="true">A copy of the object</answer>
+    <explanation lang="en">Isolates share no mutable memory, so the receiver gets a copy. Changing it in one isolate never affects the other.</explanation>
+  </question>
+  <question id="prog_flutter_182" level="5">
+    <prompt lang="en">var e = {}; What is the type of e?</prompt>
+    <answer correct="true">Map&lt;dynamic, dynamic&gt;</answer>
+    <answer correct="false">Set&lt;dynamic&gt;, an empty set</answer>
+    <answer correct="false">A record with no fields</answer>
+    <answer correct="false">An Object with no fields</answer>
+    <explanation lang="en">{} is a Map literal for historical reasons. For an empty Set, write &lt;int&gt;{} or give the variable a Set type.</explanation>
+  </question>
+  <question id="prog_flutter_183" level="5">
+    <prompt lang="en">Why is IntrinsicHeight considered expensive?</prompt>
+    <answer correct="false">It repaints on every frame</answer>
+    <answer correct="true">It adds an extra layout pass</answer>
+    <answer correct="false">It disables const widget reuse</answer>
+    <answer correct="false">It runs layout in a new isolate</answer>
+    <explanation lang="en">IntrinsicHeight asks children for their intrinsic size before the real layout. This extra pass can grow to O(N²) when nested.</explanation>
+  </question>
+  <question id="prog_flutter_184" level="5">
+    <prompt lang="en">A Column with an Expanded child sits inside a SingleChildScrollView. What happens?</prompt>
+    <answer correct="false">The Expanded child fills the screen</answer>
+    <answer correct="true">An error about unbounded height</answer>
+    <answer correct="false">The Column stops scrolling</answer>
+    <answer correct="false">Expanded is silently ignored</answer>
+    <explanation lang="en">The scroll view gives unbounded height, so there is no free space to share. A flex child throws that the height is unbounded.</explanation>
+  </question>
+  <question id="prog_flutter_185" level="5">
+    <prompt lang="en">What separates dependOnInheritedWidgetOfExactType from getInheritedWidgetOfExactType?</prompt>
+    <answer correct="false">get also subscribes to changes</answer>
+    <answer correct="true">Only dependOn subscribes to changes</answer>
+    <answer correct="false">get works only in initState</answer>
+    <answer correct="false">dependOn is deprecated</answer>
+    <explanation lang="en">dependOn finds the widget and registers the element, so it rebuilds on updates. get only looks it up, with no dependency.</explanation>
+  </question>
+  <question id="prog_flutter_186" level="5">
+    <prompt lang="en">What does InheritedWidget.updateShouldNotify(oldWidget) decide?</prompt>
+    <answer correct="false">Whether the widget can be const</answer>
+    <answer correct="false">Whether the subtree is disposed</answer>
+    <answer correct="false">Whether hot reload keeps it</answer>
+    <answer correct="true">Whether dependents rebuild</answer>
+    <explanation lang="en">When the InheritedWidget is rebuilt, Flutter calls updateShouldNotify. Only if it returns true do dependent widgets rebuild.</explanation>
+  </question>
+  <question id="prog_flutter_187" level="5">
+    <prompt lang="en">In Riverpod, what happens when a provider is marked autoDispose?</prompt>
+    <answer correct="true">Its state is freed when unused</answer>
+    <answer correct="false">The app is disposed on exit</answer>
+    <answer correct="false">It resets on every rebuild</answer>
+    <answer correct="false">Its widgets are disposed</answer>
+    <explanation lang="en">An autoDispose provider destroys its state once nothing listens to it, e.g. after leaving a screen, and recreates it when needed.</explanation>
+  </question>
+  <question id="prog_flutter_188" level="5">
+    <prompt lang="en">In BlocBuilder, what does buildWhen: (prev, next) =&gt; prev.count != next.count do?</prompt>
+    <answer correct="false">Filters events before the Bloc</answer>
+    <answer correct="false">Waits until count is set</answer>
+    <answer correct="true">Skips builds if count is the same</answer>
+    <answer correct="false">Emits a new state for each count</answer>
+    <explanation lang="en">buildWhen gets the previous and the new state. When it returns false, builder is not called for that state.</explanation>
+  </question>
+  <question id="prog_flutter_189" level="5">
+    <prompt lang="en">Why does an AnimationController need vsync instead of a plain Timer?</prompt>
+    <answer correct="true">It ticks per frame, paused offscreen</answer>
+    <answer correct="false">Timers cannot run inside Flutter</answer>
+    <answer correct="false">vsync runs the animation in an isolate</answer>
+    <answer correct="false">Timers do not support animation curves</answer>
+    <explanation lang="en">A Ticker fires once per frame in sync with the display, and TickerMode mutes it when the widget is hidden, saving battery.</explanation>
+  </question>
+  <question id="prog_flutter_190" level="5">
+    <prompt lang="en">On a 120 Hz display, about how long does Flutter have to build and draw one frame?</prompt>
+    <answer correct="false">16 ms</answer>
+    <answer correct="true">8 ms</answer>
+    <answer correct="false">33 ms</answer>
+    <answer correct="false">1 ms</answer>
+    <explanation lang="en">1000 ms / 120 frames is about 8.3 ms per frame. At 60 Hz the budget is about 16 ms. Missing it shows up as jank.</explanation>
+  </question>
+  <question id="prog_flutter_191" level="5">
+    <prompt lang="en">On which thread are MethodChannel handlers called on the native side by default?</prompt>
+    <answer correct="false">A new background thread each call</answer>
+    <answer correct="false">The raster thread</answer>
+    <answer correct="false">The Dart UI thread</answer>
+    <answer correct="true">The platform main thread</answer>
+    <explanation lang="en">Channel handlers run on the platform's main thread by default, so slow native work there should move to a background thread.</explanation>
+  </question>
+  <question id="prog_flutter_192" level="5">
+    <prompt lang="en">Which flag must go together with --obfuscate in a flutter build command?</prompt>
+    <answer correct="true">--split-debug-info</answer>
+    <answer correct="false">--strip-debug-symbols</answer>
+    <answer correct="false">--symbol-map-out</answer>
+    <answer correct="false">--tree-shake-all</answer>
+    <explanation lang="en">Obfuscation needs a folder for the symbol files: --split-debug-info=dir. Keep them to decode obfuscated stack traces later.</explanation>
+  </question>
+  <question id="prog_flutter_193" level="5">
+    <prompt lang="en">In go_router, what is redirect typically used for?</prompt>
+    <answer correct="false">Animating page transitions</answer>
+    <answer correct="false">Caching visited pages</answer>
+    <answer correct="true">Sending signed-out users to login</answer>
+    <answer correct="false">Opening links in a browser</answer>
+    <explanation lang="en">redirect runs before a route is shown and can return another location, e.g. '/login' for a guest, or null to go on as usual.</explanation>
+  </question>
+  <question id="prog_flutter_194" level="5">
+    <prompt lang="en">After login, which call opens Home and clears all previous routes from the stack?</prompt>
+    <answer correct="false">Navigator.pushReplacementNamed</answer>
+    <answer correct="true">Navigator.pushAndRemoveUntil</answer>
+    <answer correct="false">Navigator.popUntil</answer>
+    <answer correct="false">Navigator.restorablePush</answer>
+    <explanation lang="en">pushAndRemoveUntil(route, (r) =&gt; false) pushes Home and removes every route below it, so back cannot return to login.</explanation>
+  </question>
+  <question id="prog_flutter_195" level="5">
+    <prompt lang="en">Which key helps a ListView inside a tab restore its scroll position?</prompt>
+    <answer correct="false">UniqueKey</answer>
+    <answer correct="false">GlobalObjectKey</answer>
+    <answer correct="false">ObjectKey</answer>
+    <answer correct="true">PageStorageKey</answer>
+    <explanation lang="en">A PageStorageKey stores state such as the scroll offset in the nearest PageStorage, so a rebuilt list returns to where it was.</explanation>
+  </question>
+  <question id="prog_flutter_196" level="5">
+    <prompt lang="en">Which object computes the size and actually paints for a widget such as Padding?</prompt>
+    <answer correct="true">Its RenderPadding object</answer>
+    <answer correct="false">The Padding widget</answer>
+    <answer correct="false">Its StatelessElement</answer>
+    <answer correct="false">Its BuildContext</answer>
+    <explanation lang="en">Padding is a RenderObjectWidget: it creates a RenderPadding, which does layout and paint. Widgets and elements do not draw.</explanation>
+  </question>
+  <question id="prog_flutter_197" level="5">
+    <prompt lang="en">What happens when setState is called directly inside build?</prompt>
+    <answer correct="false">build simply runs twice in a row</answer>
+    <answer correct="false">Nothing happens; it is ignored</answer>
+    <answer correct="false">The State is disposed and rebuilt</answer>
+    <answer correct="true">It throws: called during build</answer>
+    <explanation lang="en">A widget may not be marked dirty while the tree is being built, so Flutter throws setState() or markNeedsBuild() called during build.</explanation>
+  </question>
+  <question id="prog_flutter_198" level="5">
+    <prompt lang="en">Which change is not applied by hot reload and needs a hot restart?</prompt>
+    <answer correct="true">A changed global variable initializer</answer>
+    <answer correct="false">A new color in a build method</answer>
+    <answer correct="false">A new widget added to a build method</answer>
+    <answer correct="false">A changed string in a Text widget</answer>
+    <explanation lang="en">Hot reload does not rerun initializers of global and static variables that already ran. A hot restart runs them again.</explanation>
+  </question>
+  <question id="prog_flutter_199" level="5">
+    <prompt lang="en">Which constant lets code check at compile time whether it runs in release mode?</prompt>
+    <answer correct="true">kReleaseMode</answer>
+    <answer correct="false">isRelease</answer>
+    <answer correct="false">Platform.release</answer>
+    <answer correct="false">BuildMode.current</answer>
+    <explanation lang="en">kReleaseMode from foundation.dart is a const, so code inside if (!kReleaseMode) is tree-shaken out of release builds.</explanation>
+  </question>
+  <question id="prog_flutter_200" level="5">
+    <prompt lang="en">pubspec.yaml says http: ^0.13.4. Which versions are allowed?</prompt>
+    <answer correct="false">Exactly 0.13.4</answer>
+    <answer correct="true">&gt;=0.13.4 &lt;0.14.0</answer>
+    <answer correct="false">&gt;=0.13.4 &lt;1.0.0</answer>
+    <answer correct="false">0.13.4 or any newer</answer>
+    <explanation lang="en">Below 1.0.0 the caret treats the middle number as breaking, so ^0.13.4 means &gt;=0.13.4 &lt;0.14.0.</explanation>
+  </question>
+</question-bank>

@@ -64,6 +64,9 @@ final class ModelsTests: XCTestCase {
         }
         // Room meta/categories are sorted by name (String.compareTo).
         XCTAssertEqual(QuestionCategory.allCases.map { $0.name }.sorted(), TSModelsGolden.categoryNamesSorted)
+        // Android f5bc7f9: Astronomy and Paradox stay for saved data but are not in the picker (their questions are
+        // Science topics now).
+        XCTAssertEqual(QuestionCategory.allCases.filter { !$0.inPicker }, [QuestionCategory.ASTRONOMY, .PARADOX])
     }
 
     func testEnumCaseOrderMatchesKotlinOrdinals() {
@@ -76,6 +79,8 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(TripleShotCourtAtmosphere.allCases.map { $0.name }, TSModelsGolden.atmosphereNames)
         XCTAssertEqual(GameType.allCases.map { $0.ordinal }, [0, 1, 2, 3, 4])
         XCTAssertEqual(QuestionCategory.MATRICULATION_MATH.ordinal, 10)
+        XCTAssertEqual(QuestionCategory.PSYCHOMETRIC.ordinal, 11)
+        XCTAssertEqual(QuestionCategory.SAT.ordinal, 12)
     }
 
     // MARK: - TripleShotGameConfig
@@ -106,6 +111,10 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(c.opponentTeamName, "")
         XCTAssertEqual(c.teamColor, -8988417)          // 0xff76d8ff.toInt()
         XCTAssertEqual(c.opponentTeamColor, -18567)    // 0xffffb779.toInt()
+        // Android f5bc7f9: no topic keys (every topic of the subjects) and the default defender level.
+        XCTAssertTrue(c.selectedTopicKeys.isEmpty)
+        XCTAssertEqual(c.defenseLevel, DefenseLevel.NORMAL)
+        XCTAssertEqual(c.selectedTopics, QuestionTopicCatalog.all)
     }
 
     func testGameConfigSeedDefaultsToTheClockAtConstruction() {
@@ -174,16 +183,16 @@ final class ModelsTests: XCTestCase {
             let r = p.ratings
             let t = p.tendencies
             let q = p.quiz
-            let ovr = (r.inside + r.midRange + r.threePoint + r.speed + r.strength + r.height + r.blocking
+            let ovr = (r.inside + r.midRange + r.threePoint + r.speed + r.strength + r.jumping + r.blocking
                 + r.stealing + r.ballHandling) / 9
             let league = (r.inside + r.midRange + r.defense + r.speed) / 4
-            let ratings = [r.inside, r.midRange, r.threePoint, r.speed, r.strength, r.height, r.blocking, r.stealing,
+            let ratings = [r.inside, r.midRange, r.threePoint, r.speed, r.strength, r.sizeRating, r.blocking, r.stealing,
                            r.ballHandling, r.dunking, r.defense, r.agility, r.offense, r.weight, r.jumping]
             let tendencies = [t.attackAggression, t.stealAggression, t.blockAggression, t.riskTaking]
             let shooting = [r.shootingFor(.INSIDE), r.shootingFor(.MID_RANGE), r.shootingFor(.THREE_POINT)]
             func join(_ values: [Int]) -> String { return values.map { String($0) }.joined(separator: ",") }
             return "\(p.id)|\(p.displayName)|\(p.gender.name)|\(p.archetype.name)|adaptive=\(p.adaptiveBot)"
-                + "|human=\(p.selectableByHuman)|bot=\(p.selectableAsBot)|R=\(join(ratings))"
+                + "|human=\(p.selectableByHuman)|bot=\(p.selectableAsBot)|R=\(join(ratings))|h=\(r.heightM)"
                 + "|T=\(t.preferredZone?.name ?? "null"),\(join(tendencies))"
                 + "|Q=\(join([q.knowledge, q.responseSpeed, q.guessiness]))|shoot=\(join(shooting))"
                 + "|ovr=\(ovr)|league=\(league)"
@@ -201,17 +210,20 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(
             [TripleShotCharacterRoster.ID_BOB, TripleShotCharacterRoster.ID_MINIK, TripleShotCharacterRoster.ID_WOMAN_DARK,
              TripleShotCharacterRoster.ID_ROOZA, TripleShotCharacterRoster.ID_NOVA, TripleShotCharacterRoster.ID_UNICORN_32,
-             TripleShotCharacterRoster.ID_COACH_67, TripleShotCharacterRoster.ID_KYRA, TripleShotCharacterRoster.ID_ZEPHYR,
+             TripleShotCharacterRoster.ID_COACH_67, TripleShotCharacterRoster.ID_KYRA,
+             TripleShotCharacterRoster.ID_KYRA_ORIGINAL, TripleShotCharacterRoster.ID_ZEPHYR,
              TripleShotCharacterRoster.ID_FLARE, TripleShotCharacterRoster.ID_ACE_23, TripleShotCharacterRoster.ID_BUDDY_23],
-            ["bob", "bob", "woman_dark", "rooza", "nova", "unicorn_32", "coach_67", "kyra", "zephyr", "flare", "ace_23",
-             "buddy_23"]
+            ["bob", "bob", "woman_dark", "rooza", "nova", "unicorn_32", "coach_67", "kyra", "kyra_original", "zephyr",
+             "flare", "ace_23", "buddy_23"]
         )
         XCTAssertEqual(TripleShotCharacterRoster.minik, TripleShotCharacterRoster.bob)
-        // originalKyra = kyra.copy(id = "kyra_original", displayName = "Kyra")
-        var kyraCopy = TripleShotCharacterRoster.kyra
-        kyraCopy.id = "kyra_original"
-        kyraCopy.displayName = "Kyra"
-        XCTAssertEqual(TripleShotCharacterRoster.originalKyra, kyraCopy)
+        // Android 6b21d6b (d01feaf): Kyra has her own ratings; she is no longer kyra.copy(id = "kyra_original", ...).
+        let kyra = TripleShotCharacterRoster.originalKyra
+        XCTAssertEqual(kyra.id, TripleShotCharacterRoster.ID_KYRA_ORIGINAL)
+        XCTAssertEqual(kyra.displayName, "Kyra")
+        XCTAssertNotEqual(kyra.ratings, TripleShotCharacterRoster.kyra.ratings)
+        XCTAssertEqual(kyra.tendencies, TripleShotCharacterRoster.kyra.tendencies)
+        XCTAssertEqual(kyra.quiz, TripleShotCharacterRoster.kyra.quiz)
         XCTAssertEqual(TripleShotCharacterRoster.all.count, 12)
     }
 
@@ -222,16 +234,23 @@ final class ModelsTests: XCTestCase {
         let q = BotQuizProfile()
         XCTAssertEqual([q.knowledge, q.responseSpeed, q.guessiness], [60, 60, 25])
         let r = BasketballRatings(
-            inside: 1, midRange: 2, threePoint: 3, speed: 4, strength: 5, height: 6, blocking: 7, stealing: 8,
+            inside: 1, midRange: 2, threePoint: 3, speed: 4, strength: 5, blocking: 7, stealing: 8,
             ballHandling: 9
         )
         XCTAssertEqual([r.dunking, r.defense, r.agility, r.offense, r.weight, r.jumping], [50, 50, 50, 50, 50, 50])
-        // 0 and 100 are inside `0..100`; -1 and 101 trap (Kotlin require -> precondition, not testable here).
+        // Android 6b21d6b (d01feaf): a real height in metres, 1.73 m (the old roster's middle) when none is given.
+        XCTAssertEqual(r.heightM, BasketballRatings.REFERENCE_HEIGHT_M)
+        XCTAssertEqual(r.heightM.bitPattern, Float(1.73).bitPattern)
+        // 0 and 100 are inside `0..100`, 0.8 and 2.6 m inside the heights; -1, 101 and heights outside trap (Kotlin
+        // require -> precondition, not testable here).
         let bounds = BasketballRatings(
-            inside: 0, midRange: 100, threePoint: 0, speed: 100, strength: 0, height: 100, blocking: 0, stealing: 100,
+            inside: 0, midRange: 100, threePoint: 0, speed: 100, strength: 0, heightM: 2.6, blocking: 0, stealing: 100,
             ballHandling: 0, dunking: 100, defense: 0, agility: 100, offense: 0, weight: 100, jumping: 0
         )
         XCTAssertEqual(bounds.shootingFor(.MID_RANGE), 100)
+        XCTAssertEqual(bounds.sizeRating, 100)
+        XCTAssertEqual(BasketballRatings(inside: 0, midRange: 0, threePoint: 0, speed: 0, strength: 0, heightM: 0.8,
+                                         blocking: 0, stealing: 0, ballHandling: 0).sizeRating, 0)
         let profile = TripleShotCharacterProfile(id: "x", displayName: "X", ratings: r, archetype: .DEFENDER)
         XCTAssertEqual(profile.gender, .NEUTRAL)
         XCTAssertEqual(profile.tendencies, BotTendencies())
@@ -265,7 +284,7 @@ final class ModelsTests: XCTestCase {
         )
         XCTAssertEqual(
             TripleShotCourtCatalog.find(id: "skyforge_peaks").resolveBackgroundResId(context: nil, orientation: .PORTRAIT),
-            R.drawable.triple_shot_court_background
+            R.drawable.triple_shot_court_skyforge_peaks_landscape
         )
     }
 
@@ -891,10 +910,11 @@ private enum TSModelsGolden {
         ("\u{1E9E}", true),
     ]
 
-    /// (ordinal, name, Hebrew label, English label) from QuestionCategory.values().
+    /// (ordinal, name, Hebrew label, English label) from QuestionCategory.values() (Android 69f01a4: Bagrut, then the
+    /// new Psychometric and SAT subjects at the end).
     static let categoryRows: [(Int, String, String, String)] = [
         (0, "GENERAL_KNOWLEDGE", "\u{5D9}\u{5D3}\u{5E2} \u{5DB}\u{5DC}\u{5DC}\u{5D9}", "General knowledge"),
-        (1, "PROGRAMMING", "\u{5E8}\u{5D0}\u{5D9}\u{5D5}\u{5DF} \u{5EA}\u{5DB}\u{5E0}\u{5D5}\u{5EA}", "Programming interview"),
+        (1, "PROGRAMMING", "\u{5EA}\u{5DB}\u{5E0}\u{5D5}\u{5EA}", "Programming"),
         (2, "SCIENCE", "\u{5DE}\u{5D3}\u{5E2}", "Science"),
         (3, "ASTRONOMY", "\u{5D0}\u{5E1}\u{5D8}\u{5E8}\u{5D5}\u{5E0}\u{5D5}\u{5DE}\u{5D9}\u{5D4}", "Astronomy"),
         (4, "PARADOX", "\u{5E4}\u{5E8}\u{5D3}\u{5D5}\u{5E7}\u{5E1}\u{5D9}\u{5DD} \u{5D1}\u{5DE}\u{5D3}\u{5E2} \u{5D5}\u{5DE}\u{5D7}\u{5E9}\u{5D1}\u{5D4}", "Science & thought paradoxes"),
@@ -903,10 +923,12 @@ private enum TSModelsGolden {
         (7, "ENGLISH", "\u{5DC}\u{5D9}\u{5DE}\u{5D5}\u{5D3} \u{5D0}\u{5E0}\u{5D2}\u{5DC}\u{5D9}\u{5EA}", "Learn English"),
         (8, "KIDS_ARITHMETIC", "\u{5D7}\u{5E9}\u{5D1}\u{5D5}\u{5DF} \u{5DC}\u{5D9}\u{5DC}\u{5D3}\u{5D9}\u{5DD}", "Kids arithmetic"),
         (9, "MATH", "\u{5DE}\u{5EA}\u{5DE}\u{5D8}\u{5D9}\u{5E7}\u{5D4}", "Mathematics"),
-        (10, "MATRICULATION_MATH", "\u{5DE}\u{5EA}\u{5DE}\u{5D8}\u{5D9}\u{5E7}\u{5D4} \u{5DC}\u{5D1}\u{5D2}\u{5E8}\u{5D5}\u{5EA} - \u{5EA}\u{5E8}\u{5D2}\u{5D5}\u{5DC}", "Matriculation math practice"),
+        (10, "MATRICULATION_MATH", "\u{5D1}\u{5D2}\u{5E8}\u{5D5}\u{5D9}\u{5D5}\u{5EA}", "Bagrut (Israeli matriculation)"),
+        (11, "PSYCHOMETRIC", "\u{5E4}\u{5E1}\u{5D9}\u{5DB}\u{5D5}\u{5DE}\u{5D8}\u{5E8}\u{5D9}", "Psychometric exam"),
+        (12, "SAT", "SAT", "SAT"),
     ]
 
-    static let categoryNamesSorted = ["AI", "ASTRONOMY", "ENGLISH", "GENERAL_KNOWLEDGE", "HISTORY", "KIDS_ARITHMETIC", "MATH", "MATRICULATION_MATH", "PARADOX", "PROGRAMMING", "SCIENCE"]
+    static let categoryNamesSorted = ["AI", "ASTRONOMY", "ENGLISH", "GENERAL_KNOWLEDGE", "HISTORY", "KIDS_ARITHMETIC", "MATH", "MATRICULATION_MATH", "PARADOX", "PROGRAMMING", "PSYCHOMETRIC", "SAT", "SCIENCE"]
 
     static let orientationNames = ["PORTRAIT", "LANDSCAPE"]
     static let gameTypeNames = ["PRACTICE", "SHOOTING_CHALLENGE", "HORSE", "ONE_ON_ONE", "TEAM_MATCH"]
@@ -1080,20 +1102,23 @@ private enum TSModelsGolden {
         TEAM_MATCH|'R'|1|4 -> M1 P0 B0 O0 T0 R0
         """
 
-    /// One row per TripleShotCharacterRoster.all entry, in order (with the OVR and league-strength formulas).
+    /// One row per TripleShotCharacterRoster.all entry, in order (with the OVR and league-strength formulas). Android
+    /// 6b21d6b (d01feaf): the owner's ratings of 2026-12-03, the size score (sizeRating) where the 0..100 height was,
+    /// the real height in metres (h=) and the OVR with Jumping in Height's place (TripleShotLiveSetupFragment.overall);
+    /// Kyra (kyra_original) is no longer a copy of Gaya.
     static let rosterRows: [String] = [
-        "bob|BOB|MALE|ADAPTIVE_TRAINER|adaptive=true|human=false|bot=true|R=60,60,60,68,55,55,52,58,64,45,58,66,60,55,62|T=null,50,45,48,45|Q=68,58,18|shoot=60,60,60|ovr=59|league=61",
-        "woman_dark|Maya|FEMALE|SHARPSHOOTER|adaptive=false|human=true|bot=true|R=78,83,86,84,62,70,48,74,88,72,66,87,88,60,78|T=THREE_POINT,62,68,38,58|Q=74,63,14|shoot=78,83,86|ovr=74|league=77",
-        "rooza|Rooza|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=76,82,79,95,58,60,43,88,94,78,68,97,91,52,96|T=MID_RANGE,88,84,35,78|Q=52,94,58|shoot=76,82,79|ovr=75|league=80",
-        "nova|Mia Essence Skies|FEMALE|BALANCED|adaptive=false|human=true|bot=true|R=86,88,84,91,82,88,79,82,88,88,86,91,89,82,92|T=MID_RANGE,74,74,72,66|Q=91,88,6|shoot=86,88,84|ovr=85|league=87",
-        "unicorn_32|Sonic|MALE|BIG|adaptive=false|human=true|bot=true|R=92,72,58,62,94,89,92,45,58,86,91,57,74,96,78|T=INSIDE,84,32,96,48|Q=84,34,8|shoot=92,72,58|ovr=73|league=79",
-        "coach_67|Coach 67|MALE|BIG|adaptive=false|human=true|bot=true|R=90,75,64,55,97,85,86,52,64,80,93,50,72,98,72|T=INSIDE,79,38,88,42|Q=78,47,10|shoot=90,75,64|ovr=74|league=78",
-        "zephyr|Comet|MALE|SLASHER|adaptive=false|human=true|bot=true|R=84,81,78,89,76,75,76,86,85,91,85,90,84,72,96|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=84,81,78|ovr=81|league=84",
-        "kyra|Gaya|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=84,81,78,89,76,75,76,86,85,91,85,90,84,72,96|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=84,81,78|ovr=81|league=84",
-        "kyra_original|Kyra|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=84,81,78,89,76,75,76,86,85,91,85,90,84,72,96|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=84,81,78|ovr=81|league=84",
-        "flare|FLARE|MALE|SLASHER|adaptive=false|human=true|bot=true|R=88,82,80,87,91,82,74,75,86,94,79,84,90,88,93|T=INSIDE,88,66,64,72|Q=64,82,25|shoot=88,82,80|ovr=82|league=84",
-        "ace_23|Ace 23|MALE|SHARPSHOOTER|adaptive=false|human=true|bot=true|R=82,86,88,90,66,72,50,82,92,82,65,93,93,64,90|T=THREE_POINT,72,78,42,70|Q=36,97,86|shoot=82,86,88|ovr=78|league=80",
-        "buddy_23|Buddy 23|MALE|SLASHER|adaptive=false|human=true|bot=true|R=76,79,74,96,48,38,35,92,94,60,62,99,89,38,98|T=INSIDE,91,93,25,82|Q=24,72,96|shoot=76,79,74|ovr=70|league=78",
+        "bob|BOB|MALE|ADAPTIVE_TRAINER|adaptive=true|human=false|bot=true|R=60,60,60,68,55,45,52,58,64,45,58,66,60,55,62|h=1.56|T=null,50,45,48,45|Q=68,58,18|shoot=60,60,60|ovr=59|league=61",
+        "woman_dark|Maya|FEMALE|SHARPSHOOTER|adaptive=false|human=true|bot=true|R=78,85,86,84,62,68,48,74,92,72,66,87,88,60,85|h=1.74|T=THREE_POINT,62,68,38,58|Q=74,63,14|shoot=78,85,86|ovr=77|league=78",
+        "rooza|Rooza|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=76,82,79,95,58,18,43,88,94,78,68,97,91,52,95|h=1.34|T=MID_RANGE,88,84,35,78|Q=52,94,58|shoot=76,82,79|ovr=78|league=80",
+        "nova|Mia|FEMALE|BALANCED|adaptive=false|human=true|bot=true|R=86,93,88,91,82,73,79,82,88,88,86,91,89,82,80|h=1.78|T=MID_RANGE,74,74,72,66|Q=91,88,6|shoot=86,93,88|ovr=85|league=89",
+        "unicorn_32|Dunkicorn|MALE|BIG|adaptive=false|human=true|bot=true|R=92,72,58,62,94,57,92,45,58,86,91,57,74,96,65|h=1.66|T=INSIDE,84,32,96,48|Q=84,34,8|shoot=92,72,58|ovr=70|league=79",
+        "coach_67|Coach 67|MALE|BIG|adaptive=false|human=true|bot=true|R=90,75,64,55,97,78,86,52,64,80,93,50,72,98,75|h=1.82|T=INSIDE,79,38,88,42|Q=78,47,10|shoot=90,75,64|ovr=73|league=78",
+        "zephyr|Comet|MALE|SLASHER|adaptive=false|human=true|bot=true|R=84,86,85,92,76,80,76,86,85,91,85,90,84,72,95|h=1.84|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=84,86,85|ovr=85|league=86",
+        "kyra|Gaya|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=86,86,78,89,84,71,85,86,85,91,85,90,84,72,95|h=1.77|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=86,86,78|ovr=86|league=86",
+        "kyra_original|Kyra|FEMALE|SLASHER|adaptive=false|human=true|bot=true|R=82,85,83,92,76,60,76,88,88,91,85,90,84,72,90|h=1.68|T=INSIDE,82,82,69,68|Q=70,86,18|shoot=82,85,83|ovr=84|league=86",
+        "flare|FLARE|MALE|SLASHER|adaptive=false|human=true|bot=true|R=88,82,80,87,91,87,88,75,82,94,79,84,90,88,90|h=1.9|T=INSIDE,88,66,64,72|Q=64,82,25|shoot=88,82,80|ovr=84|league=84",
+        "ace_23|Ace 23|MALE|SHARPSHOOTER|adaptive=false|human=true|bot=true|R=85,86,88,90,66,65,50,82,92,82,65,93,93,64,95|h=1.72|T=THREE_POINT,72,78,42,70|Q=36,97,86|shoot=85,86,88|ovr=81|league=81",
+        "buddy_23|Buddy 23|MALE|SLASHER|adaptive=false|human=true|bot=true|R=76,79,74,96,48,10,35,92,94,60,62,99,89,38,70|h=1.28|T=INSIDE,91,93,25,82|Q=24,72,96|shoot=76,79,74|ovr=73|league=78",
     ]
 
     static let humanSelectableIds = ["woman_dark", "rooza", "nova", "unicorn_32", "coach_67", "zephyr", "kyra", "kyra_original", "flare", "ace_23", "buddy_23"]
@@ -1121,10 +1146,10 @@ private enum TSModelsGolden {
         "sunset_cove|minik_swish_court_sunset_cove|minik_swish_court_sunset_cove_desc|triple_shot_court_sunset_cove_landscape|null|COLORED_LIGHTS|P=triple_shot_court_sunset_cove_landscape|L=triple_shot_court_sunset_cove_landscape",
         "neon_tide|minik_swish_court_neon_tide|minik_swish_court_neon_tide_desc|triple_shot_court_neon_tide_landscape|null|COLORED_LIGHTS|P=triple_shot_court_neon_tide_landscape|L=triple_shot_court_neon_tide_landscape",
         "neon_falls|minik_swish_court_neon_falls|minik_swish_court_neon_falls_desc|triple_shot_court_neon_falls_landscape|null|COLORED_LIGHTS|P=triple_shot_court_neon_falls_landscape|L=triple_shot_court_neon_falls_landscape",
-        "skyforge_peaks|minik_swish_court_skyforge_peaks|minik_swish_court_skyforge_peaks_desc|triple_shot_court_skyforge_peaks_landscape|triple_shot_court_skyforge_peaks_portrait|NONE|P=triple_shot_court_background|L=triple_shot_court_background",
-        "frostline|minik_swish_court_frostline|minik_swish_court_frostline_desc|triple_shot_court_frostline_landscape|triple_shot_court_frostline_portrait|LIGHT_SNOW|P=triple_shot_court_background|L=triple_shot_court_background",
-        "rain_break|minik_swish_court_rain_break|minik_swish_court_rain_break_desc|triple_shot_court_rain_break_landscape|triple_shot_court_rain_break_portrait|LIGHT_RAIN|P=triple_shot_court_background|L=triple_shot_court_background",
-        "midnight_arena|minik_swish_court_midnight_arena|minik_swish_court_midnight_arena_desc|triple_shot_court_midnight_arena_landscape|triple_shot_court_midnight_arena_portrait|NONE|P=triple_shot_court_background|L=triple_shot_court_background",
+        "skyforge_peaks|minik_swish_court_skyforge_peaks|minik_swish_court_skyforge_peaks_desc|triple_shot_court_skyforge_peaks_landscape|null|NONE|P=triple_shot_court_skyforge_peaks_landscape|L=triple_shot_court_skyforge_peaks_landscape",
+        "frostline|minik_swish_court_frostline|minik_swish_court_frostline_desc|triple_shot_court_frostline_landscape|null|LIGHT_SNOW|P=triple_shot_court_frostline_landscape|L=triple_shot_court_frostline_landscape",
+        "rain_break|minik_swish_court_rain_break|minik_swish_court_rain_break_desc|triple_shot_court_rain_break_landscape|null|LIGHT_RAIN|P=triple_shot_court_rain_break_landscape|L=triple_shot_court_rain_break_landscape",
+        "midnight_arena|minik_swish_court_midnight_arena|minik_swish_court_midnight_arena_desc|triple_shot_court_midnight_arena_landscape|null|NONE|P=triple_shot_court_midnight_arena_landscape|L=triple_shot_court_midnight_arena_landscape",
     ]
 
     static let courtFindRows: [(String?, String)] = [
@@ -1153,8 +1178,8 @@ private enum TSModelsGolden {
         "shot": "{aimError=D:0xbfd0000000000000, arcError=D:0xbffb333340000000, hotHand=B:true, id=S:\"-Nabc\", made=B:false, playerName=S:\"Gaya\", playerUid=S:\"u2\", powerError=D:0x3fb99999a0000000, pullBack=D:0x3fe8000000000000, rawPeakGyro=D:0x400dccccc0000000, rawReleasePitchDeg=L:15, releasedAt=L:1760000031234, samples=[{depth=L:0, tms=L:0, x=L:410, y=L:1100}, {depth=L:0, tms=L:55, x=D:0x407ae80000000000, y=D:0x408f920000000000}], shotSpotX=L:512, shotSpotY=D:0x4092720000000000}",
         "boardDefault": "{bestCorrectAnswers=L:0, bestKnowledgeStreak=L:0, bestRunCategories=[], bestRunCorrectAnswers=L:0, bestRunKnowledgeAccuracyPercent=L:0, bestRunMadeShots=L:0, bestRunShootingPercent=L:0, bestRunShots=L:0, bestScore=L:0, bestShootingStreak=L:0, name=S:\"\", uid=S:\"\", updatedAt=L:0}",
         "board": "{bestCorrectAnswers=L:14, bestKnowledgeStreak=L:9, bestRunCategories=[S:\"AI\", S:\"MATH\"], bestRunCorrectAnswers=L:12, bestRunKnowledgeAccuracyPercent=L:75, bestRunMadeShots=L:11, bestRunShootingPercent=L:68, bestRunShots=L:16, bestScore=L:57, bestShootingStreak=L:6, name=S:\"Comet\", uid=S:\"u9\", updatedAt=L:1760000040000}",
-        "metaDefault": "{categories=[], createdAt=L:0, gameType=S:\"SHOOTING_CHALLENGE\", hostUid=S:\"\", maxPlayers=L:4, seed=L:0, startedAt=L:0, status=S:\"WAITING\", timeLimitSeconds=L:60}",
-        "meta": "{categories=[S:\"AI\", S:\"ASTRONOMY\"], createdAt=L:1760000000000, gameType=S:\"HORSE\", hostUid=S:\"u1\", maxPlayers=L:4, seed=L:-4611686018427387904, startedAt=L:1760000010000, status=S:\"PLAYING\", timeLimitSeconds=L:60}",
+        "metaDefault": "{categories=[], createdAt=L:0, gameType=S:\"SHOOTING_CHALLENGE\", hostUid=S:\"\", maxPlayers=L:4, seed=L:0, startedAt=L:0, status=S:\"WAITING\", timeLimitSeconds=L:60, topics=[]}",
+        "meta": "{categories=[S:\"AI\", S:\"ASTRONOMY\"], createdAt=L:1760000000000, gameType=S:\"HORSE\", hostUid=S:\"u1\", maxPlayers=L:4, seed=L:-4611686018427387904, startedAt=L:1760000010000, status=S:\"PLAYING\", timeLimitSeconds=L:60, topics=[]}",
         "playerDefault": "{bestKnowledgeStreak=L:0, bestShootingStreak=L:0, correctAnswers=L:0, finished=B:false, knowledgeStreak=L:0, lastEvent=S:\"\", madeShots=L:0, name=S:\"\", score=L:0, shootingStreak=L:0, shots=L:0, uid=S:\"\", updatedAt=L:0}",
         "player": "{bestKnowledgeStreak=L:3, bestShootingStreak=L:2, correctAnswers=L:5, finished=B:true, knowledgeStreak=L:2, lastEvent=S:\"\u{5E1}\u{5D9}\u{5D9}\u{5DD}\", madeShots=L:4, name=S:\"Gaya\", score=L:12, shootingStreak=L:1, shots=L:6, uid=S:\"u2\", updatedAt=L:1760000050000}",
     ]

@@ -5,10 +5,13 @@ import XCTest
 // ui/TripleShotHomeFragment.kt and the layouts activity_triple_shot_demo.xml, fragment_triple_shot_host.xml,
 // fragment_triple_shot_home.xml.
 //
+// - Android b0a04a9: the header and the menu keep out of the system bars and above the keyboard
+//   (keepHomeAboveSystemBars), the players and the ball stand above the navigation (homeBottomInset).
 // - Ball and characters: golden vectors from a JVM oracle that runs the Kotlin statements of installAndStartHomeBall
 //   (L393-480, the frame body verbatim, the clock replaced by a fixed 60 Hz schedule: frame k at
-//   180 ms + k * 16 666 667 ns, install at 0) and placeCharacters (L337-379) in Kotlin Float maths
-//   (scratch work/s-home/harness/src/harness/HomeGolden.kt). Values are Float bit patterns (exact parity).
+//   180 ms + k * 16 666 667 ns, install at 0; for Android f5bc7f9's played-time clock the ball vectors were
+//   recomputed with a float32 emulation of the same statements that reproduces every earlier JVM vector bit for bit)
+//   and placeCharacters (L337-379) in Kotlin Float maths (scratch work/s-home/harness/src/harness/HomeGolden.kt). Values are Float bit patterns (exact parity).
 //   Pixel 6 = 1080 x 1920 px at 2.625; iPhone 15 = 1179 x 2556 px at 3; iPad 13" = 2048 x 2732 px at 2.
 // - The topic button text follows the app's string tables (both languages pass).
 // - The layout tests check the XML ids, child order, params and the attributes the code relies on, read the way the
@@ -50,56 +53,64 @@ final class HomeTests: XCTestCase {
         BallCase(label: "pixel6", width: 1080, height: 1920, density: 2.625, size: 142,
                  floorY: 0x44DE4000, maxX: 0x446A8000, x0: 0x443B7333, y0: 0xC3234CCD, vx0: 0xC3574000, frames: [
                     BallFrame(k: 0, x: 0x4439BA5E, y: 0xC31CFBB3, vx: 0xC3574000, vy: 0x43456667, rotation: 0xC188BEF4,
-                              bounces: 0, maya: 0x3F791687, again: true),
+                              bounces: 0, maya: 0x3F7EC56D, again: true),
                     BallFrame(k: 15, x: 0x442C4658, y: 0x42C3FBD1, vx: 0xC3574000, vy: 0x44D972CD, rotation: 0xC2638965,
-                              bounces: 0, maya: 0x3F6F7CEE, again: true),
+                              bounces: 0, maya: 0x3F752BD4, again: true),
                     BallFrame(k: 46, x: 0x441078B2, y: 0x44DE4000, vx: 0xC34607AE, vy: 0xC54B3AC0, rotation: 0xC30AE80D,
-                              bounces: 1, maya: 0x3F5BA5E3, again: true),
+                              bounces: 1, maya: 0x3F6154CA, again: true),
                     BallFrame(k: 109, x: 0x43B8FA2E, y: 0x44DE4000, vx: 0xC3363007, vy: 0xC4F3EDFD, rotation: 0xC3923B4E,
-                              bounces: 2, maya: 0x3F3353F8, again: true),
+                              bounces: 2, maya: 0x3F3902E0, again: true),
                     BallFrame(k: 146, x: 0x4380CD77, y: 0x44DE4000, vx: 0xC3279CD3, vy: 0xC47EBC6B, rotation: 0xC3BBADE9,
-                              bounces: 3, maya: 0x3F1BA5E3, again: true),
+                              bounces: 3, maya: 0x3F2154CD, again: true),
                     BallFrame(k: 165, x: 0x434C871C, y: 0x44DE4000, vx: 0xC31A341E, vy: 0xC3E74984, rotation: 0xC3CF3867,
-                              bounces: 4, maya: 0x3F0F7CED, again: true),
+                              bounces: 4, maya: 0x3F152BD8, again: true),
                     BallFrame(k: 180, x: 0x432F2D8D, y: 0x44DE4000, vx: 0xC1FC2BCB, vy: 0x00000000, rotation: 0xC3D950C7,
-                              bounces: 4, maya: 0x3F05E354, again: true),
+                              bounces: 4, maya: 0x3F0B923F, again: true),
                     BallFrame(k: 290, x: 0x432C4266, y: 0x44DE4000, vx: 0xB2331F33, vy: 0x00000000, rotation: 0xC3DA334C,
+                              bounces: 4, maya: 0x3E8A577C, again: true),
+                    BallFrame(k: 299, x: 0x432C4266, y: 0x44DE4000, vx: 0xB0F031D2, vy: 0x00000000, rotation: 0xC3DA334C,
                               bounces: 4, maya: 0x3E800000, again: false),
                  ]),
         BallCase(label: "iphone15", width: 1179, height: 2556, density: 3, size: 162,
                  floorY: 0x4515A000, maxX: 0x447E4000, x0: 0x444BC28F, y0: 0xC33A4CCD, vx0: 0xC3760000, frames: [
                     BallFrame(k: 0, x: 0x4449CAC0, y: 0xC33314AF, vx: 0xC3760000, vy: 0x4361999A, rotation: 0xC188D15A,
-                              bounces: 0, maya: 0x3F791687, again: true),
+                              bounces: 0, maya: 0x3F7EC56D, again: true),
                     BallFrame(k: 49, x: 0x4417913A, y: 0x4515A000, vx: 0xC36251EC, vy: 0xC576CD8A, rotation: 0xC3131A49,
-                              bounces: 1, maya: 0x3F59BA5E, again: true),
+                              bounces: 1, maya: 0x3F5F6944, again: true),
                     BallFrame(k: 116, x: 0x43B0C5D9, y: 0x4515A000, vx: 0xC35036E4, vy: 0xC5145CF9, rotation: 0xC39B5AD5,
-                              bounces: 2, maya: 0x3F2ED916, again: true),
+                              bounces: 2, maya: 0x3F348800, again: true),
                     BallFrame(k: 187, x: 0x42ECA320, y: 0x4515A000, vx: 0xC3222252, vy: 0xC3811DCA, rotation: 0xC3E7564C,
-                              bounces: 5, maya: 0x3F016872, again: true),
+                              bounces: 5, maya: 0x3F07175E, again: true),
                     BallFrame(k: 195, x: 0x42C987C6, y: 0x4515A000, vx: 0xC270702F, vy: 0x00000000, rotation: 0xC3EC7981,
-                              bounces: 5, maya: 0x3EF89374, again: true),
+                              bounces: 5, maya: 0x3F01F8A6, again: true),
                     BallFrame(k: 290, x: 0x42BE6626, y: 0x4515A000, vx: 0xB4D17932, vy: 0x00000000, rotation: 0xC3EDF41C,
+                              bounces: 5, maya: 0x3E8A577C, again: true),
+                    BallFrame(k: 299, x: 0x42BE6626, y: 0x4515A000, vx: 0xB38C7286, vy: 0x00000000, rotation: 0xC3EDF41C,
                               bounces: 5, maya: 0x3E800000, again: false),
                  ]),
         BallCase(label: "ipad13", width: 2048, height: 2732, density: 2, size: 108,
                  floorY: 0x45240000, maxX: 0x44F28000, x0: 0x44BBCF5C, y0: 0xC2F86666, vx0: 0xC3240000, frames: [
                     BallFrame(k: 0, x: 0x44BB276C, y: 0xC2EEC63F, vx: 0xC3240000, vy: 0x43166667, rotation: 0xC188D15A,
-                              bounces: 0, maya: 0x3F791687, again: true),
+                              bounces: 0, maya: 0x3F7EC56D, again: true),
                     BallFrame(k: 63, x: 0x44A5A123, y: 0x45240000, vx: 0xC316E148, vy: 0xC551C5D5, rotation: 0xC3384E71,
-                              bounces: 1, maya: 0x3F50C49C, again: true),
+                              bounces: 1, maya: 0x3F567382, again: true),
                     BallFrame(k: 240, x: 0x4463101C, y: 0x45240000, vx: 0xC2D82DC3, vy: 0xC3519DDA, rotation: 0xC41334A0,
-                              bounces: 5, maya: 0x3EBEF9DC, again: true),
+                              bounces: 5, maya: 0x3ECA57B4, again: true),
                     BallFrame(k: 290, x: 0x445EC274, y: 0x45240000, vx: 0xBC40265D, vy: 0x00000000, rotation: 0xC416F398,
+                              bounces: 5, maya: 0x3E8A577C, again: true),
+                    BallFrame(k: 299, x: 0x445EC265, y: 0x45240000, vx: 0xBB00D510, vy: 0x00000000, rotation: 0xC416F3A5,
                               bounces: 5, maya: 0x3E800000, again: false),
                  ]),
         // A root smaller than the ball: floorY and maxX clamp to 0 (wall bounce on the first frame).
         BallCase(label: "tiny", width: 40, height: 30, density: 1, size: 54,
                  floorY: 0x00000000, maxX: 0x00000000, x0: 0x00000000, y0: 0xC2786666, vx0: 0xC2A40000, frames: [
                     BallFrame(k: 0, x: 0x00000000, y: 0xC26EC63F, vx: 0x426C28F6, vy: 0x42966667, rotation: 0xC10538EF,
-                              bounces: 0, maya: 0x3F791687, again: true),
+                              bounces: 0, maya: 0x3F7EC56D, again: true),
                     BallFrame(k: 12, x: 0x00000000, y: 0x00000000, vx: 0x3F86F022, vy: 0xC3B3EA7E, rotation: 0xC111D60A,
-                              bounces: 1, maya: 0x3F716873, again: true),
+                              bounces: 1, maya: 0x3F771759, again: true),
                     BallFrame(k: 290, x: 0x00000000, y: 0x00000000, vx: 0x00000002, vy: 0x00000000, rotation: 0xC11210A5,
+                              bounces: 3, maya: 0x3E8A577C, again: true),
+                    BallFrame(k: 299, x: 0x00000000, y: 0x00000000, vx: 0x00000002, vy: 0x00000000, rotation: 0xC11210A5,
                               bounces: 3, maya: 0x3E800000, again: false),
                  ]),
     ]
@@ -145,21 +156,31 @@ final class HomeTests: XCTestCase {
                 k += 1
             }
             XCTAssertNil(next, "\(c.label): every golden frame was reached")
-            XCTAssertEqual(frames, 291, "\(c.label): the loop ends at 5 s (frame 290 of the 60 Hz schedule)")
+            // Android f5bc7f9: the loop ends at 5 s of played (summed, clamped) frame time: frame 299 of the 60 Hz
+            // schedule (the first step is clamped from 0.18 s to 0.032 s).
+            XCTAssertEqual(frames, 300, "\(c.label): the loop ends at 5 s of played time (frame 299)")
         }
     }
 
     func testBallFirstStepIsClampedAndMayaFadesLinearly() {
-        // The first frame comes 180 ms after the install: dt clamps to 0.032 s and elapsed includes the delay.
+        // The first frame comes 180 ms after the install: dt clamps to 0.032 s, and Maya fades by the played time
+        // (the sum of the clamped steps, Android f5bc7f9), not the wall clock.
         var motion = TripleShotHomeBallMotion(rootWidth: 1080, rootHeight: 1920, size: 142, density: 2.625, nowNs: 0)
         let first = motion.frame(now: 180_000_000)
         XCTAssertEqual(motion.vy, Float(2350) * Float(2.625) * Float(0.032))
         XCTAssertEqual(motion.lastNs, 180_000_000)
-        XCTAssertEqual(first.mayaAlpha.bitPattern, 0x3F791687)   // 1 - 0.75 * (0.18 / 5)
-        // A frame later than 7 s ends the loop whatever the ball does.
+        XCTAssertEqual(motion.playedSec, Float(0.032))
+        XCTAssertEqual(first.mayaAlpha.bitPattern, 0x3F7EC56D)   // 1 - 0.75 * (0.032 / 5)
+        // A late frame (a slow phone) adds one clamped step only: the bounce goes on, only slower.
         let late = motion.frame(now: 7_500_000_000)
-        XCTAssertFalse(late.postAgain)
-        XCTAssertEqual(late.mayaAlpha, 0.25)
+        XCTAssertTrue(late.postAgain)
+        XCTAssertEqual(motion.playedSec, Float(0.032) + Float(0.032))
+        // After 20 s of wall time the loop ends; the ball, still in the air, is put on the floor and Maya at 0.25.
+        let end = motion.frame(now: 20_000_000_000)
+        XCTAssertFalse(end.postAgain)
+        XCTAssertEqual(end.y, motion.floorY)
+        XCTAssertEqual(motion.y, motion.floorY)
+        XCTAssertEqual(end.mayaAlpha, 0.25)
         // A ball of size 0 has no spin (Kotlin `if (size > 0)`).
         var flat = TripleShotHomeBallMotion(rootWidth: 100, rootHeight: 100, size: 0, density: 1, nowNs: 0)
         XCTAssertNil(flat.frame(now: 180_000_000).rotationDelta)
@@ -241,41 +262,35 @@ final class HomeTests: XCTestCase {
         }
     }
 
-    // MARK: - Topic button text (Kotlin L932-964)
+    // MARK: - Topic button text (Kotlin f5bc7f9 L938-957)
 
+    /// Android f5bc7f9: the button names the chosen topics (QuestionTopicCatalog.summaryNames) and picks the first text
+    /// that fits TOPIC_BUTTON_MAX_CHARS (34) UTF-16 units. The cases are chosen so both string tables (Hebrew and
+    /// English) take the same branch.
     func testTopicButtonText() {
-        for language in ["en", "he"] {
-            let all = KLinkedSet(QuestionCategory.allCases)
-            XCTAssertEqual(TripleShotHomeFragment.topicButtonText(selectedCategories: all, language: language),
-                           AResources.getString(R.string.minik_swish_topics_all))
-            // All topics in another order are still "all" (set equality).
-            XCTAssertEqual(TripleShotHomeFragment.topicButtonText(selectedCategories: KLinkedSet(QuestionCategory.allCases.reversed()),
-                                                                  language: language),
-                           AResources.getString(R.string.minik_swish_topics_all))
+        XCTAssertEqual(TripleShotHomeFragment.TOPIC_BUTTON_MAX_CHARS, 34)
+        // Every available topic: "Topics: all".
+        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(names: nil, playableCount: 30),
+                       AResources.getString(R.string.minik_swish_topics_all))
 
-            let prefix = AResources.getString(R.string.minik_swish_topics_prefix)
-            let one: KLinkedSet<QuestionCategory> = [.HISTORY]
-            XCTAssertEqual(TripleShotHomeFragment.topicButtonText(selectedCategories: one, language: language),
-                           prefix + " " + QuestionCategory.HISTORY.labelFor(languageCode: language))
-            // Two topics: labels in ordinal order (SCIENCE before HISTORY), joined by " • " (U+2022).
-            let two: KLinkedSet<QuestionCategory> = [.HISTORY, .SCIENCE]
-            XCTAssertEqual(TripleShotHomeFragment.topicButtonText(selectedCategories: two, language: language),
-                           prefix + " " + QuestionCategory.SCIENCE.labelFor(languageCode: language) + " \u{2022} "
-                               + QuestionCategory.HISTORY.labelFor(languageCode: language))
-
-            let three: KLinkedSet<QuestionCategory> = [.MATH, .AI, .ENGLISH]
-            XCTAssertEqual(TripleShotHomeFragment.topicButtonText(selectedCategories: three, language: language),
-                           AContextResources.shared.getQuantityString(R.plurals.minik_swish_topics_count, 3, 3))
-            let ten = KLinkedSet(QuestionCategory.allCases.dropLast())
-            XCTAssertEqual(TripleShotHomeFragment.topicButtonText(selectedCategories: ten, language: language),
-                           AContextResources.shared.getQuantityString(R.plurals.minik_swish_topics_count, 10, 10))
-        }
-        // The label language: English only for "en" (any case), Hebrew otherwise.
-        let two: KLinkedSet<QuestionCategory> = [.SCIENCE]
-        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(selectedCategories: two, language: "fr"),
-                       TripleShotHomeFragment.topicButtonText(selectedCategories: two, language: "he"))
-        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(selectedCategories: two, language: "EN"),
-                       TripleShotHomeFragment.topicButtonText(selectedCategories: two, language: "en"))
+        let prefix = AResources.getString(R.string.minik_swish_topics_prefix)
+        // One or two names: the prefix, a space and the names joined by " \u{2022} ".
+        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(names: ["Java"], playableCount: 1), prefix + " Java")
+        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(names: ["Java", "Python"], playableCount: 2),
+                       prefix + " Java \u{2022} Python")
+        // More than two names: "<a>, <b> +<n>".
+        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(names: ["Java", "Python", "Kotlin", "Swift"], playableCount: 4),
+                       AResources.getString(R.string.minik_swish_topics_two_more, "Java", "Python", 2))
+        // Two names do not fit: "<a> +<n>".
+        let longFirst = ["Programming basics 123456", "Thought paradoxes", "History"]
+        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(names: longFirst, playableCount: 3),
+                       AResources.getString(R.string.minik_swish_topics_one_more, longFirst[0], 2))
+        // Nothing fits: the plural count of the played topics.
+        let tooLong = "A topic name that is far too long"
+        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(names: [tooLong + "!!"], playableCount: 1),
+                       AContextResources.shared.getQuantityString(R.plurals.minik_swish_topics_count, 1, 1))
+        XCTAssertEqual(TripleShotHomeFragment.topicButtonText(names: [tooLong + "!", tooLong, tooLong], playableCount: 7),
+                       AContextResources.shared.getQuantityString(R.plurals.minik_swish_topics_count, 7, 7))
     }
 
     // MARK: - Fragments and layouts
@@ -340,7 +355,11 @@ final class HomeTests: XCTestCase {
         XCTAssertEqual(header.children.map { $0.viewId ?? "" }, [R.id.homeTitle, R.id.homeSubtitle])
         let title = try XCTUnwrap(root.findViewById(R.id.homeTitle) as OutlinedTitleView?)
         XCTAssertEqual(title.text, AResources.getString(R.string.triple_shot_title))
-        XCTAssertEqual(title.textSize, spPx(32))
+        // Android a4b022c: the two-line name, centred (TextView.setGravity adds nothing to CENTER), 30sp, 0.92 spacing.
+        XCTAssertEqual(title.gravity, AGravity.CENTER)
+        XCTAssertEqual(title.lineSpacingMultiplier, Float(0.92))
+        XCTAssertEqual(title.lineSpacingExtra, 0)
+        XCTAssertEqual(title.textSize, spPx(30))
         XCTAssertEqual(title.currentTextColor, R.color.triple_shot_ink)
         let subtitle: ATextView = try XCTUnwrap(root.findViewById(R.id.homeSubtitle))
         XCTAssertEqual(subtitle.textSize, spPx(17))
@@ -382,6 +401,11 @@ final class HomeTests: XCTestCase {
         let nameInput: AEditText = try XCTUnwrap(root.findViewById(R.id.playerNameInput))
         XCTAssertTrue(nameInput is ATextInputEditText)
         XCTAssertTrue(nameInput.parentGroup?.parentGroup is ATextInputLayout)
+        // Android b0a04a9 (f971eaa): the field draws its own hint (no floating label, no box of the layout's own).
+        let nameLayout = try XCTUnwrap(nameInput.parentGroup?.parentGroup as? ATextInputLayout)
+        XCTAssertFalse(nameLayout.isHintEnabled)
+        XCTAssertEqual(nameLayout.boxBackgroundMode, ATextInputLayout.BOX_BACKGROUND_NONE)
+        XCTAssertEqual(nameInput.hint, AResources.getString(R.string.triple_shot_name_hint))
         XCTAssertEqual(nameInput.imeOptions, AEditorInfo.IME_ACTION_DONE)
         XCTAssertTrue(nameInput.isSingleLine)
         XCTAssertEqual((nameInput.filters.first as? ALengthFilter)?.max, 18)
@@ -411,6 +435,10 @@ final class HomeTests: XCTestCase {
         let codeInput: AEditText = try XCTUnwrap(root.findViewById(R.id.roomCodeInput))
         XCTAssertEqual(codeInput.inputType & AInputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, AInputType.TYPE_TEXT_FLAG_CAP_CHARACTERS)
         XCTAssertEqual((codeInput.filters.first as? ALengthFilter)?.max, 6)
+        let codeLayout = try XCTUnwrap(codeInput.parentGroup?.parentGroup as? ATextInputLayout)
+        XCTAssertFalse(codeLayout.isHintEnabled)
+        XCTAssertEqual(codeLayout.boxBackgroundMode, ATextInputLayout.BOX_BACKGROUND_NONE)
+        XCTAssertEqual(codeInput.hint, AResources.getString(R.string.triple_shot_room_code_hint))
         let join: AButton = try XCTUnwrap(root.findViewById(R.id.joinRoomButton))
         XCTAssertEqual(join.layoutParams?.height, px(52))
         XCTAssertEqual(join.layoutParams?.width, AViewGroup.LayoutParams.WRAP_CONTENT)
@@ -455,38 +483,64 @@ final class HomeTests: XCTestCase {
         XCTAssertEqual(icon.intrinsicHeight, side)
     }
 
-    // MARK: - iOS-only safe area (spec 18 §4.4.3 / §10.4, §4.4.9)
+    // MARK: - System bars and keyboard (Android b0a04a9: keepHomeAboveSystemBars, SafeTop, SafeBottom)
 
-    func testHomeKeepsItsHeaderAndColumnOutOfTheIosSystemBars() throws {
+    func testHomeKeepsItsHeaderAndMenuOutOfTheSystemBarsAndAboveTheKeyboard() throws {
         let px = { (dp: Float) -> Int in ATypedValue.toDimensionPixelSize(ATypedValue.COMPLEX_UNIT_DIP, dp) }
         let pt = { (points: Float) -> Int in (points * AResources.displayMetrics.density).roundToInt() }
+        let density = AResources.displayMetrics.density
+        // The fragment's own dp(): (value * density + 0.5).toInt().
+        let dp = { (value: Int) -> Int in (Float(value) * density + Float(0.5)).toInt() }
         let root = try XCTUnwrap(TripleShotHomeLayout.build() as? AConstraintLayout)
         let header: ALinearLayout = try XCTUnwrap(root.findViewById(R.id.homeFixedHeader))
         let scroll: AScrollView = try XCTUnwrap(root.findViewById(R.id.homeScroll))
         let scrollParams = try XCTUnwrap(scroll.layoutParams as? AConstraintLayout.LayoutParams)
+        // The layout alone keeps the XML: no insets listener of its own since Android b0a04a9.
         XCTAssertEqual(header.paddingTop, px(34))
         XCTAssertEqual(scrollParams.bottomMargin, 0)
+
+        var decorations: [Int] = []
+        TripleShotHomeFragment.keepAboveSystemBars(root: root, density: density) { decorations.append($0) }
 
         // A Dynamic Island iPhone in portrait: a 59 pt status bar and a 34 pt home indicator.
         _ = root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
             left: 0, top: pt(59), right: 0, bottom: pt(34), statusBarVisible: true, imeBottom: 0))
-        XCTAssertEqual(header.paddingTop, pt(59) + px(8))
+        XCTAssertEqual(header.paddingTop, max(dp(34), pt(59) + dp(10)))
         XCTAssertEqual(header.paddingBottom, px(8))
         XCTAssertEqual(header.paddingStart, px(20))
         XCTAssertEqual(header.paddingEnd, px(20))
         XCTAssertEqual(scrollParams.bottomMargin, pt(34))
-        XCTAssertEqual(scrollParams.leftMargin, 0)
-        XCTAssertEqual(scrollParams.rightMargin, 0)
+        XCTAssertEqual(decorations.last, pt(34))
 
-        // The keyboard is not avoided (Android 15+ edge-to-edge does not resize the Home for the IME either).
+        // The open keyboard: the menu ends above it (the keyboard's height already counts the home indicator); the
+        // players and the ball stay above the home indicator only.
         _ = root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
             left: 0, top: pt(59), right: 0, bottom: pt(34), statusBarVisible: true, imeBottom: pt(300)))
-        XCTAssertEqual(scrollParams.bottomMargin, pt(34))
+        XCTAssertEqual(scrollParams.bottomMargin, pt(300))
+        XCTAssertEqual(decorations.last, pt(34))
 
-        // A 20 pt status bar without a home indicator (iPhone SE) keeps Android's 34 dp and the full-height column.
+        // A 20 pt status bar without a home indicator (iPhone SE) keeps the designed 34 dp and the full-height menu.
         _ = root.dispatchApplyWindowInsets(AWindowInsetsCompat.fromSafeArea(
             left: 0, top: pt(20), right: 0, bottom: 0, statusBarVisible: true, imeBottom: 0))
-        XCTAssertEqual(header.paddingTop, px(34))
+        XCTAssertEqual(header.paddingTop, max(dp(34), pt(20) + dp(10)))
         XCTAssertEqual(scrollParams.bottomMargin, 0)
+        XCTAssertEqual(decorations.last, 0)
+    }
+
+    func testThePlayersAndTheBallStandAboveTheNavigation() {
+        // Android b0a04a9 (2951792): placeCharacters and the ball's floor take homeBottomInset off the root's height.
+        let maya = TripleShotHomeFragment.mayaFrame(rootWidth: 1080, rootHeight: 1920, drawable: nil, density: 2.625)
+        let mayaRaised = TripleShotHomeFragment.mayaFrame(rootWidth: 1080, rootHeight: 1920, drawable: nil, density: 2.625,
+                                                          bottomInset: 126)
+        XCTAssertEqual(mayaRaised.height, maya.height)
+        XCTAssertEqual(mayaRaised.y, maya.y - 126, accuracy: 0.01)
+        let guest = TripleShotHomeFragment.guestFrame(rootWidth: 1080, rootHeight: 1920, drawable: nil, density: 2.625)
+        let guestRaised = TripleShotHomeFragment.guestFrame(rootWidth: 1080, rootHeight: 1920, drawable: nil, density: 2.625,
+                                                            bottomInset: 126)
+        XCTAssertEqual(guestRaised.y, guest.y - 126, accuracy: 0.01)
+        var motion = TripleShotHomeBallMotion(rootWidth: 1080, rootHeight: 1920, size: 142, density: 2.625, nowNs: 0)
+        XCTAssertEqual(motion.floorY, Float(1920 - 142))
+        motion.bottomInset = 126
+        XCTAssertEqual(motion.floorY, Float(1920 - 126 - 142))
     }
 }

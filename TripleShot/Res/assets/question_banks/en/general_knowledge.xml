@@ -54,7 +54,7 @@
     <answer correct="false">Egypt</answer>
     <answer correct="true">Japan</answer>
     <answer correct="false">Mexico</answer>
-    <explanation lang="en">The name relates to Japan's location east of mainland Asia.</explanation>
+    <explanation lang="en">The name comes from Japan's position east of mainland Asia, toward the sunrise.</explanation>
   </question>
   <question id="general_knowledge_008" level="2">
     <prompt lang="en">What is the capital of Canada?</prompt>
@@ -99,10 +99,10 @@
   <question id="general_knowledge_013" level="3">
     <prompt lang="en">Who wrote The Little Prince?</prompt>
     <answer correct="false">Victor Hugo</answer>
-    <answer correct="true">Antoine de Saint-Exupery</answer>
+    <answer correct="true">Antoine de Saint-Exupéry</answer>
     <answer correct="false">Albert Camus</answer>
     <answer correct="false">Jules Verne</answer>
-    <explanation lang="en">Saint-Exupery published the book in 1943.</explanation>
+    <explanation lang="en">Antoine de Saint-Exupéry, a French pilot and writer, published it in 1943.</explanation>
   </question>
   <question id="general_knowledge_014" level="2">
     <prompt lang="en">Which natural material is hardest on the Mohs scale?</prompt>
@@ -113,12 +113,12 @@
     <explanation lang="en">Diamond ranks 10 on the Mohs scale.</explanation>
   </question>
   <question id="general_knowledge_015" level="1">
-    <prompt lang="en">On which side of the road do people drive in Britain?</prompt>
-    <answer correct="false">Only in the city center</answer>
-    <answer correct="false">It varies by county</answer>
-    <answer correct="false">Right</answer>
-    <answer correct="true">Left</answer>
-    <explanation lang="en">Traffic drives on the left in Britain.</explanation>
+    <prompt lang="en">In which of these countries do cars drive on the left?</prompt>
+    <answer correct="false">France</answer>
+    <answer correct="false">Germany</answer>
+    <answer correct="false">United States</answer>
+    <answer correct="true">United Kingdom</answer>
+    <explanation lang="en">The United Kingdom drives on the left, as do Ireland, Japan, India and Australia.</explanation>
   </question>
   <question id="general_knowledge_016" level="1">
     <prompt lang="en">Which sea separates Europe and Africa?</prompt>
@@ -150,7 +150,7 @@
     <answer correct="false">50</answer>
     <answer correct="false">100</answer>
     <answer correct="true">10</answer>
-    <explanation lang="en">X represents ten in Roman numerals.</explanation>
+    <explanation lang="en">In Roman numerals, X stands for ten and V for five.</explanation>
   </question>
   <question id="general_knowledge_020" level="1">
     <prompt lang="en">Which board game has kings, queens, bishops and knights?</prompt>
@@ -158,6 +158,1446 @@
     <answer correct="false">Checkers</answer>
     <answer correct="false">Go</answer>
     <answer correct="false">Backgammon</answer>
-    <explanation lang="en">These are names of chess pieces.</explanation>
+    <explanation lang="en">Chess pieces are the king, queen, rooks, bishops, knights and pawns.</explanation>
+  </question>
+  <question id="general_knowledge_021" level="1">
+    <prompt lang="en">Which is the largest planet in the Solar System?</prompt>
+    <answer correct="true">Jupiter</answer>
+    <answer correct="false">Earth</answer>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Saturn</answer>
+    <explanation lang="en">Jupiter is so big that more than 1,300 Earths could fit inside it.</explanation>
+  </question>
+  <question id="general_knowledge_022" level="1">
+    <prompt lang="en">What is the fastest land animal?</prompt>
+    <answer correct="true">Cheetah</answer>
+    <answer correct="false">Lion</answer>
+    <answer correct="false">Zebra</answer>
+    <answer correct="false">Horse</answer>
+    <explanation lang="en">A cheetah can sprint at more than 90 km/h in short bursts.</explanation>
+  </question>
+  <question id="general_knowledge_023" level="1">
+    <prompt lang="en">Who painted the Mona Lisa?</prompt>
+    <answer correct="true">Leonardo da Vinci</answer>
+    <answer correct="false">Raphael</answer>
+    <answer correct="false">Michelangelo</answer>
+    <answer correct="false">Rembrandt</answer>
+    <explanation lang="en">Leonardo da Vinci painted it in the early 1500s; it hangs in the Louvre in Paris.</explanation>
+  </question>
+  <question id="general_knowledge_024" level="1">
+    <prompt lang="en">How many legs does a spider have?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">10</answer>
+    <explanation lang="en">Spiders are arachnids, which have eight legs; insects have six.</explanation>
+  </question>
+  <question id="general_knowledge_025" level="1">
+    <prompt lang="en">What is the largest animal alive today?</prompt>
+    <answer correct="false">African elephant</answer>
+    <answer correct="false">Whale shark</answer>
+    <answer correct="false">Giraffe</answer>
+    <answer correct="true">Blue whale</answer>
+    <explanation lang="en">The blue whale grows to about 30 meters long and is the largest animal known to have lived.</explanation>
+  </question>
+  <question id="general_knowledge_026" level="1">
+    <prompt lang="en">Which organ pumps blood around the body?</prompt>
+    <answer correct="true">Heart</answer>
+    <answer correct="false">Kidneys</answer>
+    <answer correct="false">Lungs</answer>
+    <answer correct="false">Liver</answer>
+    <explanation lang="en">The heart is a muscle that pumps blood through the arteries to the whole body.</explanation>
+  </question>
+  <question id="general_knowledge_027" level="1">
+    <prompt lang="en">How many days are in a leap year?</prompt>
+    <answer correct="false">367</answer>
+    <answer correct="false">364</answer>
+    <answer correct="true">366</answer>
+    <answer correct="false">365</answer>
+    <explanation lang="en">A leap year adds February 29, giving 366 days instead of 365.</explanation>
+  </question>
+  <question id="general_knowledge_028" level="1">
+    <prompt lang="en">In basketball, how many points is a made shot from beyond the arc worth?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="en">A made shot from behind the three-point line scores 3 points; one from inside it scores 2.</explanation>
+  </question>
+  <question id="general_knowledge_029" level="1">
+    <prompt lang="en">How many players does each basketball team have on the court?</prompt>
+    <answer correct="true">5</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="en">Each team has five players on the court at a time; the rest wait on the bench.</explanation>
+  </question>
+  <question id="general_knowledge_030" level="1">
+    <prompt lang="en">How many players does a soccer team have on the field?</prompt>
+    <answer correct="false">12</answer>
+    <answer correct="true">11</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">9</answer>
+    <explanation lang="en">A soccer team fields 11 players, including the goalkeeper.</explanation>
+  </question>
+  <question id="general_knowledge_031" level="1">
+    <prompt lang="en">Who wrote Romeo and Juliet?</prompt>
+    <answer correct="false">Charles Dickens</answer>
+    <answer correct="true">William Shakespeare</answer>
+    <answer correct="false">Ben Jonson</answer>
+    <answer correct="false">Mark Twain</answer>
+    <explanation lang="en">Shakespeare wrote the tragedy in the 1590s.</explanation>
+  </question>
+  <question id="general_knowledge_032" level="1">
+    <prompt lang="en">Who was the first person to walk on the Moon?</prompt>
+    <answer correct="false">Yuri Gagarin</answer>
+    <answer correct="true">Neil Armstrong</answer>
+    <answer correct="false">Buzz Aldrin</answer>
+    <answer correct="false">Michael Collins</answer>
+    <explanation lang="en">Neil Armstrong stepped onto the Moon in July 1969, during the Apollo 11 mission.</explanation>
+  </question>
+  <question id="general_knowledge_033" level="1">
+    <prompt lang="en">In which city is the Eiffel Tower?</prompt>
+    <answer correct="false">London</answer>
+    <answer correct="false">Rome</answer>
+    <answer correct="false">Madrid</answer>
+    <answer correct="true">Paris</answer>
+    <explanation lang="en">The Eiffel Tower was built in Paris for the 1889 World's Fair.</explanation>
+  </question>
+  <question id="general_knowledge_034" level="1">
+    <prompt lang="en">What do giant pandas mainly eat?</prompt>
+    <answer correct="false">Eucalyptus leaves</answer>
+    <answer correct="true">Bamboo</answer>
+    <answer correct="false">Fish</answer>
+    <answer correct="false">Berries</answer>
+    <explanation lang="en">Bamboo makes up about 99% of a giant panda's diet.</explanation>
+  </question>
+  <question id="general_knowledge_035" level="1">
+    <prompt lang="en">What is the main ingredient of guacamole?</prompt>
+    <answer correct="false">Tomato</answer>
+    <answer correct="true">Avocado</answer>
+    <answer correct="false">Eggplant</answer>
+    <answer correct="false">Chickpeas</answer>
+    <explanation lang="en">Guacamole is a Mexican dip made from mashed avocado.</explanation>
+  </question>
+  <question id="general_knowledge_036" level="1">
+    <prompt lang="en">Paella is a traditional dish from which country?</prompt>
+    <answer correct="false">Greece</answer>
+    <answer correct="true">Spain</answer>
+    <answer correct="false">Portugal</answer>
+    <answer correct="false">Italy</answer>
+    <explanation lang="en">Paella is a rice dish from Valencia, on Spain's east coast.</explanation>
+  </question>
+  <question id="general_knowledge_037" level="1">
+    <prompt lang="en">How many degrees are in a right angle?</prompt>
+    <answer correct="false">45</answer>
+    <answer correct="false">100</answer>
+    <answer correct="false">180</answer>
+    <answer correct="true">90</answer>
+    <explanation lang="en">A right angle is a quarter turn, 90 degrees. A straight line makes 180 degrees.</explanation>
+  </question>
+  <question id="general_knowledge_038" level="1">
+    <prompt lang="en">How many letters are in the Hebrew alphabet?</prompt>
+    <answer correct="false">20</answer>
+    <answer correct="false">24</answer>
+    <answer correct="true">22</answer>
+    <answer correct="false">26</answer>
+    <explanation lang="en">The Hebrew alphabet has 22 letters, from Aleph to Tav; five of them also have a final form.</explanation>
+  </question>
+  <question id="general_knowledge_039" level="1">
+    <prompt lang="en">What was the main language of ancient Rome?</prompt>
+    <answer correct="false">Italian</answer>
+    <answer correct="false">Greek</answer>
+    <answer correct="false">Hebrew</answer>
+    <answer correct="true">Latin</answer>
+    <explanation lang="en">Latin was the language of ancient Rome; Italian, Spanish and French grew out of it.</explanation>
+  </question>
+  <question id="general_knowledge_040" level="1">
+    <prompt lang="en">Which reptile is famous for changing its skin color?</prompt>
+    <answer correct="false">Tortoise</answer>
+    <answer correct="false">Cobra</answer>
+    <answer correct="true">Chameleon</answer>
+    <answer correct="false">Crocodile</answer>
+    <explanation lang="en">Chameleons change color to signal to each other and to control their body temperature.</explanation>
+  </question>
+  <question id="general_knowledge_041" level="1">
+    <prompt lang="en">To which instrument family does the trumpet belong?</prompt>
+    <answer correct="false">Percussion</answer>
+    <answer correct="true">Brass</answer>
+    <answer correct="false">Woodwind</answer>
+    <answer correct="false">Strings</answer>
+    <explanation lang="en">The trumpet is a brass instrument: the player buzzes the lips into a metal mouthpiece.</explanation>
+  </question>
+  <question id="general_knowledge_042" level="1">
+    <prompt lang="en">What is the Japanese art of paper folding called?</prompt>
+    <answer correct="true">Origami</answer>
+    <answer correct="false">Bonsai</answer>
+    <answer correct="false">Manga</answer>
+    <answer correct="false">Kabuki</answer>
+    <explanation lang="en">Origami comes from the Japanese words for folding (ori) and paper (kami).</explanation>
+  </question>
+  <question id="general_knowledge_043" level="1">
+    <prompt lang="en">What is the normal human body temperature, roughly?</prompt>
+    <answer correct="false">35°C</answer>
+    <answer correct="false">34°C</answer>
+    <answer correct="true">37°C</answer>
+    <answer correct="false">40°C</answer>
+    <explanation lang="en">A healthy body stays at about 37°C; 38°C or more counts as a fever.</explanation>
+  </question>
+  <question id="general_knowledge_044" level="1">
+    <prompt lang="en">In which city is the Statue of Liberty?</prompt>
+    <answer correct="false">Boston</answer>
+    <answer correct="false">Chicago</answer>
+    <answer correct="true">New York</answer>
+    <answer correct="false">Washington, D.C.</answer>
+    <explanation lang="en">The statue stands on Liberty Island in New York Harbor; France gave it to the US in 1886.</explanation>
+  </question>
+  <question id="general_knowledge_045" level="1">
+    <prompt lang="en">Which ocean do you cross when flying from London to New York?</prompt>
+    <answer correct="false">Indian</answer>
+    <answer correct="false">Pacific</answer>
+    <answer correct="true">Atlantic</answer>
+    <answer correct="false">Arctic</answer>
+    <explanation lang="en">The Atlantic Ocean separates the Americas from Europe and Africa.</explanation>
+  </question>
+  <question id="general_knowledge_046" level="1">
+    <prompt lang="en">Which scientist is famous for the equation E = mc²?</prompt>
+    <answer correct="true">Albert Einstein</answer>
+    <answer correct="false">Nikola Tesla</answer>
+    <answer correct="false">Niels Bohr</answer>
+    <answer correct="false">Isaac Newton</answer>
+    <explanation lang="en">Einstein's equation from 1905 shows that mass and energy are equivalent.</explanation>
+  </question>
+  <question id="general_knowledge_047" level="1">
+    <prompt lang="en">Which is the largest country in South America?</prompt>
+    <answer correct="true">Brazil</answer>
+    <answer correct="false">Peru</answer>
+    <answer correct="false">Colombia</answer>
+    <answer correct="false">Argentina</answer>
+    <explanation lang="en">Brazil covers almost half of South America's land area.</explanation>
+  </question>
+  <question id="general_knowledge_048" level="1">
+    <prompt lang="en">Which holiday is celebrated with costumes on October 31?</prompt>
+    <answer correct="false">Easter</answer>
+    <answer correct="false">Valentine's Day</answer>
+    <answer correct="true">Halloween</answer>
+    <answer correct="false">Thanksgiving</answer>
+    <explanation lang="en">On Halloween, children dress up and go from door to door collecting candy.</explanation>
+  </question>
+  <question id="general_knowledge_049" level="1">
+    <prompt lang="en">Which of these sea animals is a mammal?</prompt>
+    <answer correct="false">Shark</answer>
+    <answer correct="true">Dolphin</answer>
+    <answer correct="false">Squid</answer>
+    <answer correct="false">Tuna</answer>
+    <explanation lang="en">Dolphins breathe air, are warm-blooded and feed their young with milk.</explanation>
+  </question>
+  <question id="general_knowledge_050" level="2">
+    <prompt lang="en">Hieroglyphs were the writing system of which ancient civilization?</prompt>
+    <answer correct="false">Viking</answer>
+    <answer correct="true">Egyptian</answer>
+    <answer correct="false">Roman</answer>
+    <answer correct="false">Greek</answer>
+    <explanation lang="en">Ancient Egyptians wrote in hieroglyphs, picture signs carved on temples and tombs.</explanation>
+  </question>
+  <question id="general_knowledge_051" level="2">
+    <prompt lang="en">How many states make up the United States?</prompt>
+    <answer correct="false">52</answer>
+    <answer correct="false">51</answer>
+    <answer correct="true">50</answer>
+    <answer correct="false">48</answer>
+    <explanation lang="en">The US has 50 states; Alaska and Hawaii were the last two to join, in 1959.</explanation>
+  </question>
+  <question id="general_knowledge_052" level="2">
+    <prompt lang="en">Which body of water separates England from France?</prompt>
+    <answer correct="true">English Channel</answer>
+    <answer correct="false">Bay of Biscay</answer>
+    <answer correct="false">North Sea</answer>
+    <answer correct="false">Irish Sea</answer>
+    <explanation lang="en">The English Channel is about 33 km wide at its narrowest point, the Strait of Dover.</explanation>
+  </question>
+  <question id="general_knowledge_053" level="2">
+    <prompt lang="en">Which of these languages is written from right to left?</prompt>
+    <answer correct="false">Greek</answer>
+    <answer correct="false">Russian</answer>
+    <answer correct="false">Hindi</answer>
+    <answer correct="true">Arabic</answer>
+    <explanation lang="en">Arabic, like Hebrew, is written from right to left.</explanation>
+  </question>
+  <question id="general_knowledge_054" level="2">
+    <prompt lang="en">The kilt is a traditional garment from which country?</prompt>
+    <answer correct="false">Norway</answer>
+    <answer correct="false">Ireland</answer>
+    <answer correct="false">Netherlands</answer>
+    <answer correct="true">Scotland</answer>
+    <explanation lang="en">The kilt, a knee-length tartan skirt, is part of traditional Highland dress in Scotland.</explanation>
+  </question>
+  <question id="general_knowledge_055" level="2">
+    <prompt lang="en">How often are the Summer Olympic Games held?</prompt>
+    <answer correct="true">Every 4 years</answer>
+    <answer correct="false">Every 5 years</answer>
+    <answer correct="false">Every year</answer>
+    <answer correct="false">Every 2 years</answer>
+    <explanation lang="en">The Summer Olympics take place every four years; the Tokyo 2020 Games were delayed to 2021.</explanation>
+  </question>
+  <question id="general_knowledge_056" level="2">
+    <prompt lang="en">Which bird is a common symbol of peace?</prompt>
+    <answer correct="true">Dove</answer>
+    <answer correct="false">Crow</answer>
+    <answer correct="false">Owl</answer>
+    <answer correct="false">Eagle</answer>
+    <explanation lang="en">A white dove, often with an olive branch in its beak, symbolizes peace.</explanation>
+  </question>
+  <question id="general_knowledge_057" level="2">
+    <prompt lang="en">Which sport is played with a puck?</prompt>
+    <answer correct="false">Lacrosse</answer>
+    <answer correct="true">Ice hockey</answer>
+    <answer correct="false">Curling</answer>
+    <answer correct="false">Polo</answer>
+    <explanation lang="en">Ice hockey players use sticks to shoot a hard rubber puck into the goal.</explanation>
+  </question>
+  <question id="general_knowledge_058" level="2">
+    <prompt lang="en">The Tour de France is a famous race in which sport?</prompt>
+    <answer correct="true">Cycling</answer>
+    <answer correct="false">Car racing</answer>
+    <answer correct="false">Sailing</answer>
+    <answer correct="false">Running</answer>
+    <explanation lang="en">The Tour de France is a three-week cycling race, first held in 1903.</explanation>
+  </question>
+  <question id="general_knowledge_059" level="2">
+    <prompt lang="en">In which sport can you score a hole in one?</prompt>
+    <answer correct="false">Cricket</answer>
+    <answer correct="false">Bowling</answer>
+    <answer correct="true">Golf</answer>
+    <answer correct="false">Tennis</answer>
+    <explanation lang="en">A hole in one means the ball goes from the tee into the hole with a single stroke.</explanation>
+  </question>
+  <question id="general_knowledge_060" level="2">
+    <prompt lang="en">What is the largest organ of the human body?</prompt>
+    <answer correct="true">Skin</answer>
+    <answer correct="false">Lungs</answer>
+    <answer correct="false">Liver</answer>
+    <answer correct="false">Brain</answer>
+    <explanation lang="en">The skin covers the whole body and weighs several kilograms in an adult.</explanation>
+  </question>
+  <question id="general_knowledge_061" level="2">
+    <prompt lang="en">How many bones are in the adult human body?</prompt>
+    <answer correct="false">306</answer>
+    <answer correct="true">206</answer>
+    <answer correct="false">226</answer>
+    <answer correct="false">186</answer>
+    <explanation lang="en">Babies are born with about 300 bones; many fuse together, leaving 206 in adults.</explanation>
+  </question>
+  <question id="general_knowledge_062" level="2">
+    <prompt lang="en">Who painted The Starry Night?</prompt>
+    <answer correct="false">Claude Monet</answer>
+    <answer correct="false">Pablo Picasso</answer>
+    <answer correct="false">Paul Cézanne</answer>
+    <answer correct="true">Vincent van Gogh</answer>
+    <explanation lang="en">Van Gogh painted The Starry Night in 1889, while staying at a hospital in southern France.</explanation>
+  </question>
+  <question id="general_knowledge_063" level="2">
+    <prompt lang="en">Who wrote the novel 1984?</prompt>
+    <answer correct="false">Jules Verne</answer>
+    <answer correct="false">H. G. Wells</answer>
+    <answer correct="true">George Orwell</answer>
+    <answer correct="false">Ray Bradbury</answer>
+    <explanation lang="en">George Orwell's 1949 novel introduced Big Brother and the Thought Police.</explanation>
+  </question>
+  <question id="general_knowledge_064" level="2">
+    <prompt lang="en">Who wrote the Harry Potter books?</prompt>
+    <answer correct="false">J. R. R. Tolkien</answer>
+    <answer correct="true">J. K. Rowling</answer>
+    <answer correct="false">C. S. Lewis</answer>
+    <answer correct="false">Roald Dahl</answer>
+    <explanation lang="en">J. K. Rowling published the first Harry Potter book in 1997.</explanation>
+  </question>
+  <question id="general_knowledge_065" level="2">
+    <prompt lang="en">Which author created the detective Sherlock Holmes?</prompt>
+    <answer correct="true">Arthur Conan Doyle</answer>
+    <answer correct="false">Agatha Christie</answer>
+    <answer correct="false">Edgar Allan Poe</answer>
+    <answer correct="false">Charles Dickens</answer>
+    <explanation lang="en">Arthur Conan Doyle published the first Sherlock Holmes story in 1887.</explanation>
+  </question>
+  <question id="general_knowledge_066" level="2">
+    <prompt lang="en">Who was the first human in space?</prompt>
+    <answer correct="false">Alan Shepard</answer>
+    <answer correct="true">Yuri Gagarin</answer>
+    <answer correct="false">John Glenn</answer>
+    <answer correct="false">Neil Armstrong</answer>
+    <explanation lang="en">Soviet cosmonaut Yuri Gagarin orbited Earth on April 12, 1961.</explanation>
+  </question>
+  <question id="general_knowledge_067" level="2">
+    <prompt lang="en">Which former planet was reclassified as a dwarf planet in 2006?</prompt>
+    <answer correct="true">Pluto</answer>
+    <answer correct="false">Neptune</answer>
+    <answer correct="false">Uranus</answer>
+    <answer correct="false">Mercury</answer>
+    <explanation lang="en">In 2006 the International Astronomical Union defined planets in a way that made Pluto a dwarf planet.</explanation>
+  </question>
+  <question id="general_knowledge_068" level="2">
+    <prompt lang="en">Who made the first powered, controlled airplane flight in 1903?</prompt>
+    <answer correct="false">Charles Lindbergh</answer>
+    <answer correct="false">The Montgolfier brothers</answer>
+    <answer correct="true">The Wright brothers</answer>
+    <answer correct="false">Amelia Earhart</answer>
+    <explanation lang="en">Orville and Wilbur Wright flew at Kitty Hawk, North Carolina, on December 17, 1903.</explanation>
+  </question>
+  <question id="general_knowledge_069" level="2">
+    <prompt lang="en">Which is the only mammal capable of true flight?</prompt>
+    <answer correct="false">Flying squirrel</answer>
+    <answer correct="false">Flying lemur</answer>
+    <answer correct="false">Flying fish</answer>
+    <answer correct="true">Bat</answer>
+    <explanation lang="en">Bats fly by flapping their wings; flying squirrels and flying lemurs can only glide.</explanation>
+  </question>
+  <question id="general_knowledge_070" level="2">
+    <prompt lang="en">Which organs filter the blood and make urine?</prompt>
+    <answer correct="false">Lungs</answer>
+    <answer correct="false">Liver</answer>
+    <answer correct="false">Spleen</answer>
+    <answer correct="true">Kidneys</answer>
+    <explanation lang="en">The kidneys remove waste and extra water from the blood and turn them into urine.</explanation>
+  </question>
+  <question id="general_knowledge_071" level="2">
+    <prompt lang="en">How many chambers does the human heart have?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">6</answer>
+    <explanation lang="en">The heart has two atria on top and two ventricles below.</explanation>
+  </question>
+  <question id="general_knowledge_072" level="2">
+    <prompt lang="en">What is the largest hot desert in the world?</prompt>
+    <answer correct="false">Kalahari</answer>
+    <answer correct="true">Sahara</answer>
+    <answer correct="false">Gobi</answer>
+    <answer correct="false">Arabian Desert</answer>
+    <explanation lang="en">The Sahara covers about 9 million square kilometers of North Africa; only polar deserts are bigger.</explanation>
+  </question>
+  <question id="general_knowledge_073" level="2">
+    <prompt lang="en">Where is the lowest point on dry land on Earth?</prompt>
+    <answer correct="false">Death Valley</answer>
+    <answer correct="false">Lake Assal</answer>
+    <answer correct="false">Lake Eyre</answer>
+    <answer correct="true">Dead Sea shore</answer>
+    <explanation lang="en">The Dead Sea shore lies more than 430 meters below sea level, and it keeps dropping.</explanation>
+  </question>
+  <question id="general_knowledge_074" level="2">
+    <prompt lang="en">What is the largest island in the world, not counting continents?</prompt>
+    <answer correct="true">Greenland</answer>
+    <answer correct="false">Borneo</answer>
+    <answer correct="false">Madagascar</answer>
+    <answer correct="false">New Guinea</answer>
+    <explanation lang="en">Greenland covers about 2.1 million square kilometers; Australia counts as a continent.</explanation>
+  </question>
+  <question id="general_knowledge_075" level="2">
+    <prompt lang="en">What is the smallest country in the world by area?</prompt>
+    <answer correct="false">San Marino</answer>
+    <answer correct="false">Monaco</answer>
+    <answer correct="true">Vatican City</answer>
+    <answer correct="false">Liechtenstein</answer>
+    <explanation lang="en">Vatican City, inside Rome, covers less than half a square kilometer.</explanation>
+  </question>
+  <question id="general_knowledge_076" level="2">
+    <prompt lang="en">Which is the largest US state by area?</prompt>
+    <answer correct="false">Texas</answer>
+    <answer correct="false">California</answer>
+    <answer correct="true">Alaska</answer>
+    <answer correct="false">Montana</answer>
+    <explanation lang="en">Alaska is more than twice the size of Texas, the second-largest state.</explanation>
+  </question>
+  <question id="general_knowledge_077" level="2">
+    <prompt lang="en">In which country is the Taj Mahal?</prompt>
+    <answer correct="false">Bangladesh</answer>
+    <answer correct="false">Pakistan</answer>
+    <answer correct="false">Iran</answer>
+    <answer correct="true">India</answer>
+    <explanation lang="en">The Taj Mahal in Agra, India, is a marble tomb that Shah Jahan built for his wife.</explanation>
+  </question>
+  <question id="general_knowledge_078" level="2">
+    <prompt lang="en">Which city is overlooked by the Christ the Redeemer statue?</prompt>
+    <answer correct="false">Lima</answer>
+    <answer correct="true">Rio de Janeiro</answer>
+    <answer correct="false">Buenos Aires</answer>
+    <answer correct="false">São Paulo</answer>
+    <explanation lang="en">The statue stands on Corcovado mountain above Rio de Janeiro, Brazil.</explanation>
+  </question>
+  <question id="general_knowledge_079" level="2">
+    <prompt lang="en">Chocolate is made from the beans of which plant?</prompt>
+    <answer correct="false">Carob</answer>
+    <answer correct="false">Vanilla</answer>
+    <answer correct="true">Cacao</answer>
+    <answer correct="false">Coffee</answer>
+    <explanation lang="en">Cacao beans are fermented, roasted and ground to make chocolate.</explanation>
+  </question>
+  <question id="general_knowledge_080" level="2">
+    <prompt lang="en">How many squares are on a chessboard?</prompt>
+    <answer correct="true">64</answer>
+    <answer correct="false">81</answer>
+    <answer correct="false">48</answer>
+    <answer correct="false">100</answer>
+    <explanation lang="en">A chessboard has 8 rows of 8 squares, alternating light and dark.</explanation>
+  </question>
+  <question id="general_knowledge_081" level="2">
+    <prompt lang="en">In basketball, how many points is a made free throw worth?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">Each successful free throw, taken from the foul line, scores one point.</explanation>
+  </question>
+  <question id="general_knowledge_082" level="2">
+    <prompt lang="en">In soccer, what is a hat-trick?</prompt>
+    <answer correct="true">Three goals by one player</answer>
+    <answer correct="false">A goal straight from a corner</answer>
+    <answer correct="false">Three wins in a row</answer>
+    <answer correct="false">A goal scored with the head</answer>
+    <explanation lang="en">A hat-trick is when one player scores three goals in a single match.</explanation>
+  </question>
+  <question id="general_knowledge_083" level="3">
+    <prompt lang="en">Who painted the ceiling of the Sistine Chapel?</prompt>
+    <answer correct="false">Donatello</answer>
+    <answer correct="true">Michelangelo</answer>
+    <answer correct="false">Leonardo da Vinci</answer>
+    <answer correct="false">Raphael</answer>
+    <explanation lang="en">Michelangelo painted the ceiling between 1508 and 1512, including The Creation of Adam.</explanation>
+  </question>
+  <question id="general_knowledge_084" level="3">
+    <prompt lang="en">Which ancient Greek poet is credited with the Odyssey?</prompt>
+    <answer correct="false">Sophocles</answer>
+    <answer correct="false">Sappho</answer>
+    <answer correct="true">Homer</answer>
+    <answer correct="false">Aesop</answer>
+    <explanation lang="en">Tradition credits the Iliad and the Odyssey to Homer, around the 8th century BCE.</explanation>
+  </question>
+  <question id="general_knowledge_085" level="3">
+    <prompt lang="en">Which alphabet is used to write Russian?</prompt>
+    <answer correct="false">Greek</answer>
+    <answer correct="false">Armenian</answer>
+    <answer correct="true">Cyrillic</answer>
+    <answer correct="false">Latin</answer>
+    <explanation lang="en">Russian is written in the Cyrillic alphabet, which was based largely on Greek letters.</explanation>
+  </question>
+  <question id="general_knowledge_086" level="3">
+    <prompt lang="en">Which composer kept composing after losing his hearing?</prompt>
+    <answer correct="true">Ludwig van Beethoven</answer>
+    <answer correct="false">Wolfgang Amadeus Mozart</answer>
+    <answer correct="false">Johann Sebastian Bach</answer>
+    <answer correct="false">Frédéric Chopin</answer>
+    <explanation lang="en">Beethoven was almost completely deaf when he wrote his Ninth Symphony.</explanation>
+  </question>
+  <question id="general_knowledge_087" level="3">
+    <prompt lang="en">From which English city did the Beatles come?</prompt>
+    <answer correct="false">London</answer>
+    <answer correct="false">Manchester</answer>
+    <answer correct="false">Birmingham</answer>
+    <answer correct="true">Liverpool</answer>
+    <explanation lang="en">John, Paul, George and Ringo formed the band in Liverpool in the early 1960s.</explanation>
+  </question>
+  <question id="general_knowledge_088" level="3">
+    <prompt lang="en">Which vitamin does the skin make when exposed to sunlight?</prompt>
+    <answer correct="false">Vitamin B12</answer>
+    <answer correct="true">Vitamin D</answer>
+    <answer correct="false">Vitamin A</answer>
+    <answer correct="false">Vitamin C</answer>
+    <explanation lang="en">The Sun's UVB rays let the skin make vitamin D, which is needed for strong bones.</explanation>
+  </question>
+  <question id="general_knowledge_089" level="3">
+    <prompt lang="en">What is the deepest known part of the world's oceans?</prompt>
+    <answer correct="false">Java Trench</answer>
+    <answer correct="false">Tonga Trench</answer>
+    <answer correct="true">Mariana Trench</answer>
+    <answer correct="false">Puerto Rico Trench</answer>
+    <explanation lang="en">The Challenger Deep in the Mariana Trench is nearly 11 km deep.</explanation>
+  </question>
+  <question id="general_knowledge_090" level="3">
+    <prompt lang="en">What does the Latin phrase carpe diem mean?</prompt>
+    <answer correct="false">Know yourself</answer>
+    <answer correct="true">Seize the day</answer>
+    <answer correct="false">Time flies</answer>
+    <answer correct="false">Love conquers all</answer>
+    <explanation lang="en">The Roman poet Horace coined carpe diem: seize the day and make the most of the present.</explanation>
+  </question>
+  <question id="general_knowledge_091" level="3">
+    <prompt lang="en">Which country is named after the equator?</prompt>
+    <answer correct="false">Gabon</answer>
+    <answer correct="false">Kenya</answer>
+    <answer correct="false">Colombia</answer>
+    <answer correct="true">Ecuador</answer>
+    <explanation lang="en">Ecuador is Spanish for equator; the line crosses the country just north of Quito, the capital.</explanation>
+  </question>
+  <question id="general_knowledge_092" level="3">
+    <prompt lang="en">In which country is the ancient city of Petra?</prompt>
+    <answer correct="true">Jordan</answer>
+    <answer correct="false">Lebanon</answer>
+    <answer correct="false">Egypt</answer>
+    <answer correct="false">Syria</answer>
+    <explanation lang="en">Petra, carved into rose-red sandstone cliffs, lies in southern Jordan.</explanation>
+  </question>
+  <question id="general_knowledge_093" level="3">
+    <prompt lang="en">Which major city lies in both Europe and Asia?</prompt>
+    <answer correct="false">Moscow</answer>
+    <answer correct="false">Athens</answer>
+    <answer correct="true">Istanbul</answer>
+    <answer correct="false">Cairo</answer>
+    <explanation lang="en">Istanbul spreads over both sides of the Bosphorus Strait, which divides Europe from Asia.</explanation>
+  </question>
+  <question id="general_knowledge_094" level="3">
+    <prompt lang="en">Kimchi, spicy fermented cabbage, is a staple of which cuisine?</prompt>
+    <answer correct="false">Thai</answer>
+    <answer correct="false">Japanese</answer>
+    <answer correct="true">Korean</answer>
+    <answer correct="false">Vietnamese</answer>
+    <explanation lang="en">In Korea, kimchi is served as a side dish with almost every meal.</explanation>
+  </question>
+  <question id="general_knowledge_095" level="3">
+    <prompt lang="en">In basketball, what is traveling?</prompt>
+    <answer correct="false">Touching the ball on its way down</answer>
+    <answer correct="false">Holding the ball over 5 seconds</answer>
+    <answer correct="true">Taking steps holding the ball, no dribble</answer>
+    <answer correct="false">Stepping out of bounds</answer>
+    <explanation lang="en">Taking too many steps while holding the ball, without dribbling, is traveling; the other team gets the ball.</explanation>
+  </question>
+  <question id="general_knowledge_096" level="3">
+    <prompt lang="en">What is the capital of Turkey?</prompt>
+    <answer correct="true">Ankara</answer>
+    <answer correct="false">Istanbul</answer>
+    <answer correct="false">Izmir</answer>
+    <answer correct="false">Antalya</answer>
+    <explanation lang="en">Ankara became the capital in 1923; Istanbul is larger but is not the capital.</explanation>
+  </question>
+  <question id="general_knowledge_097" level="3">
+    <prompt lang="en">What is the capital of Brazil?</prompt>
+    <answer correct="false">Salvador</answer>
+    <answer correct="true">Brasília</answer>
+    <answer correct="false">São Paulo</answer>
+    <answer correct="false">Rio de Janeiro</answer>
+    <explanation lang="en">Brasília was built from scratch and replaced Rio de Janeiro as the capital in 1960.</explanation>
+  </question>
+  <question id="general_knowledge_098" level="3">
+    <prompt lang="en">In which region of Africa is Swahili widely spoken?</prompt>
+    <answer correct="true">East Africa</answer>
+    <answer correct="false">West Africa</answer>
+    <answer correct="false">The central Sahara</answer>
+    <answer correct="false">North Africa</answer>
+    <explanation lang="en">Swahili is an official language of Tanzania and Kenya and a common language across East Africa.</explanation>
+  </question>
+  <question id="general_knowledge_099" level="3">
+    <prompt lang="en">What is the capital of Kenya?</prompt>
+    <answer correct="false">Kampala</answer>
+    <answer correct="false">Mombasa</answer>
+    <answer correct="false">Addis Ababa</answer>
+    <answer correct="true">Nairobi</answer>
+    <explanation lang="en">Nairobi is Kenya's capital and largest city; Kampala and Addis Ababa are the capitals of Uganda and Ethiopia.</explanation>
+  </question>
+  <question id="general_knowledge_100" level="3">
+    <prompt lang="en">What is the largest lake in the world by area?</prompt>
+    <answer correct="false">Lake Baikal</answer>
+    <answer correct="true">Caspian Sea</answer>
+    <answer correct="false">Lake Superior</answer>
+    <answer correct="false">Lake Victoria</answer>
+    <explanation lang="en">Despite its name, the salty Caspian Sea is a lake, bordered by five countries.</explanation>
+  </question>
+  <question id="general_knowledge_101" level="3">
+    <prompt lang="en">The Ring of Fire, a belt of volcanoes and earthquakes, surrounds which ocean?</prompt>
+    <answer correct="false">Indian</answer>
+    <answer correct="false">Arctic</answer>
+    <answer correct="true">Pacific</answer>
+    <answer correct="false">Atlantic</answer>
+    <explanation lang="en">Most of the world's active volcanoes lie around the rim of the Pacific Ocean.</explanation>
+  </question>
+  <question id="general_knowledge_102" level="3">
+    <prompt lang="en">In which country is Mount Kilimanjaro?</prompt>
+    <answer correct="true">Tanzania</answer>
+    <answer correct="false">Uganda</answer>
+    <answer correct="false">Ethiopia</answer>
+    <answer correct="false">Kenya</answer>
+    <explanation lang="en">Kilimanjaro, Africa's highest mountain, stands in northern Tanzania near the Kenyan border.</explanation>
+  </question>
+  <question id="general_knowledge_103" level="3">
+    <prompt lang="en">Mount Everest sits on the border of which two countries?</prompt>
+    <answer correct="false">India and Nepal</answer>
+    <answer correct="false">Nepal and Pakistan</answer>
+    <answer correct="false">Bhutan and China</answer>
+    <answer correct="true">Nepal and China</answer>
+    <explanation lang="en">The summit lies on the border between Nepal and the Tibet region of China.</explanation>
+  </question>
+  <question id="general_knowledge_104" level="3">
+    <prompt lang="en">In The Lord of the Rings, where must the One Ring be destroyed?</prompt>
+    <answer correct="false">Rivendell</answer>
+    <answer correct="false">The Shire</answer>
+    <answer correct="true">Mount Doom</answer>
+    <answer correct="false">Minas Tirith</answer>
+    <explanation lang="en">Frodo carries the Ring to Mount Doom in Mordor, the only fire that can destroy it.</explanation>
+  </question>
+  <question id="general_knowledge_105" level="3">
+    <prompt lang="en">Who wrote Pride and Prejudice?</prompt>
+    <answer correct="false">Virginia Woolf</answer>
+    <answer correct="true">Jane Austen</answer>
+    <answer correct="false">Emily Brontë</answer>
+    <answer correct="false">Charlotte Brontë</answer>
+    <explanation lang="en">Jane Austen published Pride and Prejudice in 1813.</explanation>
+  </question>
+  <question id="general_knowledge_106" level="3">
+    <prompt lang="en">Who wrote the novel Frankenstein?</prompt>
+    <answer correct="false">H. G. Wells</answer>
+    <answer correct="true">Mary Shelley</answer>
+    <answer correct="false">Lord Byron</answer>
+    <answer correct="false">Bram Stoker</answer>
+    <explanation lang="en">Mary Shelley published Frankenstein in 1818, when she was 20.</explanation>
+  </question>
+  <question id="general_knowledge_107" level="3">
+    <prompt lang="en">Hamlet is the prince of which kingdom?</prompt>
+    <answer correct="false">Sweden</answer>
+    <answer correct="false">Norway</answer>
+    <answer correct="false">England</answer>
+    <answer correct="true">Denmark</answer>
+    <explanation lang="en">Shakespeare set Hamlet at Elsinore Castle in Denmark.</explanation>
+  </question>
+  <question id="general_knowledge_108" level="3">
+    <prompt lang="en">Who painted Guernica, a protest against the bombing of a Spanish town?</prompt>
+    <answer correct="false">Joan Miró</answer>
+    <answer correct="false">El Greco</answer>
+    <answer correct="false">Juan Gris</answer>
+    <answer correct="true">Pablo Picasso</answer>
+    <explanation lang="en">Picasso painted Guernica in 1937, after the town was bombed in the Spanish Civil War.</explanation>
+  </question>
+  <question id="general_knowledge_109" level="3">
+    <prompt lang="en">Which art movement is Claude Monet best known for?</prompt>
+    <answer correct="false">Baroque</answer>
+    <answer correct="false">Surrealism</answer>
+    <answer correct="false">Cubism</answer>
+    <answer correct="true">Impressionism</answer>
+    <explanation lang="en">The movement takes its name from Monet's 1872 painting Impression, Sunrise.</explanation>
+  </question>
+  <question id="general_knowledge_110" level="3">
+    <prompt lang="en">Which Japanese poem form has three lines of 5, 7 and 5 syllables?</prompt>
+    <answer correct="false">Tanka</answer>
+    <answer correct="true">Haiku</answer>
+    <answer correct="false">Limerick</answer>
+    <answer correct="false">Sonnet</answer>
+    <explanation lang="en">A traditional haiku has 17 syllables in a 5-7-5 pattern and often hints at a season.</explanation>
+  </question>
+  <question id="general_knowledge_111" level="3">
+    <prompt lang="en">Where were the first modern Olympic Games held, in 1896?</prompt>
+    <answer correct="false">Rome</answer>
+    <answer correct="false">Paris</answer>
+    <answer correct="false">London</answer>
+    <answer correct="true">Athens</answer>
+    <explanation lang="en">The modern Games began in Athens in 1896, honoring the Olympics of ancient Greece.</explanation>
+  </question>
+  <question id="general_knowledge_112" level="3">
+    <prompt lang="en">How many players per team are on an indoor volleyball court?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">7</answer>
+    <answer correct="true">6</answer>
+    <explanation lang="en">Indoor volleyball has six players a side; beach volleyball has two.</explanation>
+  </question>
+  <question id="general_knowledge_113" level="3">
+    <prompt lang="en">How long is a regulation NBA game, without overtime?</prompt>
+    <answer correct="false">45 minutes</answer>
+    <answer correct="false">40 minutes</answer>
+    <answer correct="true">48 minutes</answer>
+    <answer correct="false">60 minutes</answer>
+    <explanation lang="en">An NBA game has four 12-minute quarters; FIBA games have four 10-minute quarters.</explanation>
+  </question>
+  <question id="general_knowledge_114" level="3">
+    <prompt lang="en">Which gas makes up most of Earth's atmosphere?</prompt>
+    <answer correct="true">Nitrogen</answer>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="false">Argon</answer>
+    <answer correct="false">Carbon dioxide</answer>
+    <explanation lang="en">Air is about 78% nitrogen and 21% oxygen.</explanation>
+  </question>
+  <question id="general_knowledge_115" level="3">
+    <prompt lang="en">About how long does sunlight take to reach Earth?</prompt>
+    <answer correct="true">8 minutes</answer>
+    <answer correct="false">8 hours</answer>
+    <answer correct="false">8 seconds</answer>
+    <answer correct="false">1 minute</answer>
+    <explanation lang="en">Light crosses the 150 million km from the Sun in about 8 minutes and 20 seconds.</explanation>
+  </question>
+  <question id="general_knowledge_116" level="3">
+    <prompt lang="en">Which planet has the hottest surface?</prompt>
+    <answer correct="true">Venus</answer>
+    <answer correct="false">Mercury</answer>
+    <answer correct="false">Mars</answer>
+    <answer correct="false">Jupiter</answer>
+    <explanation lang="en">Venus's thick atmosphere traps heat, making it even hotter than Mercury, which is closer to the Sun.</explanation>
+  </question>
+  <question id="general_knowledge_117" level="3">
+    <prompt lang="en">Who discovered penicillin in 1928?</prompt>
+    <answer correct="false">Jonas Salk</answer>
+    <answer correct="true">Alexander Fleming</answer>
+    <answer correct="false">Robert Koch</answer>
+    <answer correct="false">Louis Pasteur</answer>
+    <explanation lang="en">Fleming noticed that a mold killed the bacteria around it, which led to the first antibiotic.</explanation>
+  </question>
+  <question id="general_knowledge_118" level="3">
+    <prompt lang="en">Who invented the World Wide Web?</prompt>
+    <answer correct="false">Bill Gates</answer>
+    <answer correct="false">Steve Jobs</answer>
+    <answer correct="true">Tim Berners-Lee</answer>
+    <answer correct="false">Vint Cerf</answer>
+    <explanation lang="en">Tim Berners-Lee proposed the World Wide Web in 1989 while working at CERN.</explanation>
+  </question>
+  <question id="general_knowledge_119" level="3">
+    <prompt lang="en">What is the longest bone in the human body?</prompt>
+    <answer correct="true">Femur</answer>
+    <answer correct="false">Humerus</answer>
+    <answer correct="false">Fibula</answer>
+    <answer correct="false">Tibia</answer>
+    <explanation lang="en">The femur, or thigh bone, is about a quarter of a person's height.</explanation>
+  </question>
+  <question id="general_knowledge_120" level="3">
+    <prompt lang="en">How many hearts does an octopus have?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">Two hearts pump blood through the gills, and a third pumps it to the rest of the body.</explanation>
+  </question>
+  <question id="general_knowledge_121" level="4">
+    <prompt lang="en">What is the capital of Morocco?</prompt>
+    <answer correct="false">Marrakesh</answer>
+    <answer correct="false">Casablanca</answer>
+    <answer correct="false">Fez</answer>
+    <answer correct="true">Rabat</answer>
+    <explanation lang="en">Rabat is the capital; Casablanca is Morocco's largest city.</explanation>
+  </question>
+  <question id="general_knowledge_122" level="4">
+    <prompt lang="en">What is the capital of Nigeria?</prompt>
+    <answer correct="true">Abuja</answer>
+    <answer correct="false">Ibadan</answer>
+    <answer correct="false">Lagos</answer>
+    <answer correct="false">Kano</answer>
+    <explanation lang="en">Abuja, a planned city in the middle of the country, replaced Lagos as the capital in 1991.</explanation>
+  </question>
+  <question id="general_knowledge_123" level="4">
+    <prompt lang="en">Which country is completely surrounded by South Africa?</prompt>
+    <answer correct="true">Lesotho</answer>
+    <answer correct="false">Eswatini</answer>
+    <answer correct="false">Namibia</answer>
+    <answer correct="false">Botswana</answer>
+    <explanation lang="en">Lesotho is a mountain kingdom entirely enclosed by South Africa; Eswatini also borders Mozambique.</explanation>
+  </question>
+  <question id="general_knowledge_124" level="4">
+    <prompt lang="en">How many capital cities does South Africa have?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">3</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">Pretoria is the executive capital, Cape Town the legislative one and Bloemfontein the judicial one.</explanation>
+  </question>
+  <question id="general_knowledge_125" level="4">
+    <prompt lang="en">Which is the northernmost capital of a sovereign country?</prompt>
+    <answer correct="true">Reykjavík</answer>
+    <answer correct="false">Helsinki</answer>
+    <answer correct="false">Oslo</answer>
+    <answer correct="false">Stockholm</answer>
+    <explanation lang="en">Reykjavík, Iceland's capital, lies at about 64° north, a little south of the Arctic Circle.</explanation>
+  </question>
+  <question id="general_knowledge_126" level="4">
+    <prompt lang="en">Which is the deepest lake in the world?</prompt>
+    <answer correct="false">Lake Tanganyika</answer>
+    <answer correct="false">Caspian Sea</answer>
+    <answer correct="false">Lake Superior</answer>
+    <answer correct="true">Lake Baikal</answer>
+    <explanation lang="en">Lake Baikal in Siberia is over 1,600 meters deep and holds about a fifth of Earth's unfrozen surface fresh water.</explanation>
+  </question>
+  <question id="general_knowledge_127" level="4">
+    <prompt lang="en">What is the world's second-highest mountain?</prompt>
+    <answer correct="true">K2</answer>
+    <answer correct="false">Lhotse</answer>
+    <answer correct="false">Makalu</answer>
+    <answer correct="false">Kangchenjunga</answer>
+    <explanation lang="en">K2, on the Pakistan-China border, rises to about 8,611 meters, second only to Everest.</explanation>
+  </question>
+  <question id="general_knowledge_128" level="4">
+    <prompt lang="en">Strictly speaking, what is Big Ben in London?</prompt>
+    <answer correct="false">The clock's minute hand</answer>
+    <answer correct="false">The clock tower itself</answer>
+    <answer correct="false">The Parliament building</answer>
+    <answer correct="true">The great bell in the clock tower</answer>
+    <explanation lang="en">Big Ben is the nickname of the great bell; the tower has been called Elizabeth Tower since 2012.</explanation>
+  </question>
+  <question id="general_knowledge_129" level="4">
+    <prompt lang="en">Near which Chinese city was the Terracotta Army found?</prompt>
+    <answer correct="false">Shanghai</answer>
+    <answer correct="false">Nanjing</answer>
+    <answer correct="false">Beijing</answer>
+    <answer correct="true">Xi'an</answer>
+    <explanation lang="en">Farmers found the clay soldiers in 1974 near Xi'an; they guard the tomb of China's first emperor.</explanation>
+  </question>
+  <question id="general_knowledge_130" level="4">
+    <prompt lang="en">Easter Island, home of the moai statues, belongs to which country?</prompt>
+    <answer correct="false">Ecuador</answer>
+    <answer correct="false">Peru</answer>
+    <answer correct="true">Chile</answer>
+    <answer correct="false">New Zealand</answer>
+    <explanation lang="en">Easter Island (Rapa Nui) in the Pacific Ocean has been part of Chile since 1888.</explanation>
+  </question>
+  <question id="general_knowledge_131" level="4">
+    <prompt lang="en">Who painted Girl with a Pearl Earring?</prompt>
+    <answer correct="false">Rembrandt</answer>
+    <answer correct="false">Frans Hals</answer>
+    <answer correct="false">Jan Steen</answer>
+    <answer correct="true">Johannes Vermeer</answer>
+    <explanation lang="en">The Dutch painter Johannes Vermeer painted it around 1665.</explanation>
+  </question>
+  <question id="general_knowledge_132" level="4">
+    <prompt lang="en">Who painted The Birth of Venus?</prompt>
+    <answer correct="false">Caravaggio</answer>
+    <answer correct="false">Titian</answer>
+    <answer correct="false">Raphael</answer>
+    <answer correct="true">Sandro Botticelli</answer>
+    <explanation lang="en">Botticelli painted it in the 1480s; it hangs in the Uffizi Gallery in Florence.</explanation>
+  </question>
+  <question id="general_knowledge_133" level="4">
+    <prompt lang="en">Which sculptor created The Thinker?</prompt>
+    <answer correct="false">Donatello</answer>
+    <answer correct="false">Bernini</answer>
+    <answer correct="false">Michelangelo</answer>
+    <answer correct="true">Auguste Rodin</answer>
+    <explanation lang="en">French sculptor Auguste Rodin first made The Thinker around 1880, as part of his Gates of Hell.</explanation>
+  </question>
+  <question id="general_knowledge_134" level="4">
+    <prompt lang="en">Who composed The Four Seasons?</prompt>
+    <answer correct="true">Antonio Vivaldi</answer>
+    <answer correct="false">Joseph Haydn</answer>
+    <answer correct="false">George Frideric Handel</answer>
+    <answer correct="false">Johann Sebastian Bach</answer>
+    <explanation lang="en">Vivaldi's four violin concertos, published in 1725, each portray a season of the year.</explanation>
+  </question>
+  <question id="general_knowledge_135" level="4">
+    <prompt lang="en">Who composed the ballet Swan Lake?</prompt>
+    <answer correct="false">Frédéric Chopin</answer>
+    <answer correct="true">Pyotr Ilyich Tchaikovsky</answer>
+    <answer correct="false">Sergei Prokofiev</answer>
+    <answer correct="false">Igor Stravinsky</answer>
+    <explanation lang="en">Tchaikovsky's Swan Lake premiered at the Bolshoi Theatre in Moscow in 1877.</explanation>
+  </question>
+  <question id="general_knowledge_136" level="4">
+    <prompt lang="en">In music, what does the tempo marking allegro mean?</prompt>
+    <answer correct="false">Very softly</answer>
+    <answer correct="true">Fast and lively</answer>
+    <answer correct="false">Getting louder</answer>
+    <answer correct="false">Slow and calm</answer>
+    <explanation lang="en">Allegro is Italian for cheerful; in music it means a brisk, lively tempo.</explanation>
+  </question>
+  <question id="general_knowledge_137" level="4">
+    <prompt lang="en">Who wrote Crime and Punishment?</prompt>
+    <answer correct="false">Nikolai Gogol</answer>
+    <answer correct="false">Ivan Turgenev</answer>
+    <answer correct="true">Fyodor Dostoevsky</answer>
+    <answer correct="false">Leo Tolstoy</answer>
+    <explanation lang="en">Dostoevsky's 1866 novel follows Raskolnikov, a student who commits a murder.</explanation>
+  </question>
+  <question id="general_knowledge_138" level="4">
+    <prompt lang="en">In Kafka's The Metamorphosis, what does Gregor Samsa turn into?</prompt>
+    <answer correct="false">A small child</answer>
+    <answer correct="false">A wolf</answer>
+    <answer correct="false">A stone statue</answer>
+    <answer correct="true">A giant insect</answer>
+    <explanation lang="en">Gregor Samsa wakes up to find he has become a huge insect, and his family turns away from him.</explanation>
+  </question>
+  <question id="general_knowledge_139" level="4">
+    <prompt lang="en">Who wrote One Hundred Years of Solitude?</prompt>
+    <answer correct="false">Julio Cortázar</answer>
+    <answer correct="false">Jorge Luis Borges</answer>
+    <answer correct="true">Gabriel García Márquez</answer>
+    <answer correct="false">Mario Vargas Llosa</answer>
+    <explanation lang="en">García Márquez's 1967 novel tells the story of the Buendía family in the town of Macondo.</explanation>
+  </question>
+  <question id="general_knowledge_140" level="4">
+    <prompt lang="en">Which Hebrew writer won the Nobel Prize in Literature in 1966?</prompt>
+    <answer correct="false">Hayim Nahman Bialik</answer>
+    <answer correct="false">Yehuda Amichai</answer>
+    <answer correct="false">Amos Oz</answer>
+    <answer correct="true">S. Y. Agnon</answer>
+    <explanation lang="en">Agnon shared the 1966 Nobel Prize in Literature with the poet Nelly Sachs.</explanation>
+  </question>
+  <question id="general_knowledge_141" level="4">
+    <prompt lang="en">Who wrote the Divine Comedy?</prompt>
+    <answer correct="false">Niccolò Machiavelli</answer>
+    <answer correct="false">Giovanni Boccaccio</answer>
+    <answer correct="false">Petrarch</answer>
+    <answer correct="true">Dante Alighieri</answer>
+    <explanation lang="en">Dante's poem, finished around 1320, journeys through Hell, Purgatory and Paradise.</explanation>
+  </question>
+  <question id="general_knowledge_142" level="4">
+    <prompt lang="en">In the NBA, how many personal fouls disqualify a player?</prompt>
+    <answer correct="true">6</answer>
+    <answer correct="false">7</answer>
+    <answer correct="false">4</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">An NBA player fouls out with six personal fouls; under FIBA rules the limit is five.</explanation>
+  </question>
+  <question id="general_knowledge_143" level="4">
+    <prompt lang="en">Who invented basketball in 1891?</prompt>
+    <answer correct="false">William G. Morgan</answer>
+    <answer correct="false">Abner Doubleday</answer>
+    <answer correct="true">James Naismith</answer>
+    <answer correct="false">Walter Camp</answer>
+    <explanation lang="en">Naismith, a teacher in Springfield, Massachusetts, invented the game to keep students active in winter.</explanation>
+  </question>
+  <question id="general_knowledge_144" level="4">
+    <prompt lang="en">Which country hosted the first FIFA World Cup, in 1930?</prompt>
+    <answer correct="false">Italy</answer>
+    <answer correct="true">Uruguay</answer>
+    <answer correct="false">Brazil</answer>
+    <answer correct="false">Spain</answer>
+    <explanation lang="en">Uruguay hosted the first World Cup in 1930 and also won it.</explanation>
+  </question>
+  <question id="general_knowledge_145" level="4">
+    <prompt lang="en">Where is the Olympic flame lit before each Olympic Games?</prompt>
+    <answer correct="true">Olympia, Greece</answer>
+    <answer correct="false">Rome, Italy</answer>
+    <answer correct="false">Lausanne, Switzerland</answer>
+    <answer correct="false">Athens, Greece</answer>
+    <explanation lang="en">The flame is lit at ancient Olympia with the Sun's rays and a curved mirror, then carried by relay.</explanation>
+  </question>
+  <question id="general_knowledge_146" level="4">
+    <prompt lang="en">Which martial art's name means the gentle way?</prompt>
+    <answer correct="false">Aikido</answer>
+    <answer correct="false">Kendo</answer>
+    <answer correct="true">Judo</answer>
+    <answer correct="false">Karate</answer>
+    <explanation lang="en">In Japanese, ju means gentle and do means way; judo turns an opponent's force against them.</explanation>
+  </question>
+  <question id="general_knowledge_147" level="4">
+    <prompt lang="en">In basketball, how long may an attacking player stay in the lane?</prompt>
+    <answer correct="false">8 seconds</answer>
+    <answer correct="false">10 seconds</answer>
+    <answer correct="false">5 seconds</answer>
+    <answer correct="true">3 seconds</answer>
+    <explanation lang="en">An attacking player may stay in the painted lane near the basket for at most three seconds in a row.</explanation>
+  </question>
+  <question id="general_knowledge_148" level="4">
+    <prompt lang="en">What is the smallest bone in the human body?</prompt>
+    <answer correct="false">A toe bone</answer>
+    <answer correct="true">The stapes, in the ear</answer>
+    <answer correct="false">The kneecap</answer>
+    <answer correct="false">The tailbone</answer>
+    <explanation lang="en">The stapes, or stirrup, in the middle ear is only about 3 millimeters long.</explanation>
+  </question>
+  <question id="general_knowledge_149" level="4">
+    <prompt lang="en">Which part of the brain mainly controls balance and coordination?</prompt>
+    <answer correct="false">Brainstem</answer>
+    <answer correct="false">Hippocampus</answer>
+    <answer correct="false">Frontal lobe</answer>
+    <answer correct="true">Cerebellum</answer>
+    <explanation lang="en">The cerebellum, at the back of the brain, fine-tunes movement, posture and balance.</explanation>
+  </question>
+  <question id="general_knowledge_150" level="4">
+    <prompt lang="en">Which blood type is the universal donor for red blood cells?</prompt>
+    <answer correct="false">AB positive</answer>
+    <answer correct="false">A negative</answer>
+    <answer correct="false">B positive</answer>
+    <answer correct="true">O negative</answer>
+    <explanation lang="en">O negative red cells lack the A, B and Rh markers, so almost anyone can receive them.</explanation>
+  </question>
+  <question id="general_knowledge_151" level="4">
+    <prompt lang="en">Which planet spins on its side, with its axis tilted about 98°?</prompt>
+    <answer correct="false">Saturn</answer>
+    <answer correct="false">Venus</answer>
+    <answer correct="true">Uranus</answer>
+    <answer correct="false">Neptune</answer>
+    <explanation lang="en">Uranus is tipped so far over that it seems to roll along its orbit, probably after an ancient collision.</explanation>
+  </question>
+  <question id="general_knowledge_152" level="4">
+    <prompt lang="en">Which star is nearest to the Sun?</prompt>
+    <answer correct="false">Betelgeuse</answer>
+    <answer correct="false">Sirius</answer>
+    <answer correct="true">Proxima Centauri</answer>
+    <answer correct="false">Barnard's Star</answer>
+    <explanation lang="en">Proxima Centauri is about 4.2 light-years away and is part of the Alpha Centauri system.</explanation>
+  </question>
+  <question id="general_knowledge_153" level="4">
+    <prompt lang="en">Who created the first vaccine, against smallpox, in 1796?</prompt>
+    <answer correct="false">Jonas Salk</answer>
+    <answer correct="false">Paul Ehrlich</answer>
+    <answer correct="false">Robert Koch</answer>
+    <answer correct="true">Edward Jenner</answer>
+    <explanation lang="en">Jenner showed that material from cowpox sores protected people against smallpox.</explanation>
+  </question>
+  <question id="general_knowledge_154" level="4">
+    <prompt lang="en">Who discovered X-rays in 1895?</prompt>
+    <answer correct="false">Nikola Tesla</answer>
+    <answer correct="false">Marie Curie</answer>
+    <answer correct="true">Wilhelm Röntgen</answer>
+    <answer correct="false">Thomas Edison</answer>
+    <explanation lang="en">The discovery won Röntgen the first Nobel Prize in Physics, in 1901.</explanation>
+  </question>
+  <question id="general_knowledge_155" level="4">
+    <prompt lang="en">Who was the first person to win two Nobel Prizes?</prompt>
+    <answer correct="false">Linus Pauling</answer>
+    <answer correct="false">Albert Einstein</answer>
+    <answer correct="false">Niels Bohr</answer>
+    <answer correct="true">Marie Curie</answer>
+    <explanation lang="en">Marie Curie won the physics prize in 1903 and the chemistry prize in 1911.</explanation>
+  </question>
+  <question id="general_knowledge_156" level="4">
+    <prompt lang="en">Which of these mammals lays eggs?</prompt>
+    <answer correct="true">Platypus</answer>
+    <answer correct="false">Armadillo</answer>
+    <answer correct="false">Koala</answer>
+    <answer correct="false">Kangaroo</answer>
+    <explanation lang="en">The platypus and the echidnas are monotremes, the only mammals that lay eggs.</explanation>
+  </question>
+  <question id="general_knowledge_157" level="4">
+    <prompt lang="en">What is the fifth basic taste, besides sweet, sour, salty and bitter?</prompt>
+    <answer correct="false">Metallic</answer>
+    <answer correct="true">Umami</answer>
+    <answer correct="false">Spicy</answer>
+    <answer correct="false">Astringent</answer>
+    <explanation lang="en">Umami, a savory taste from glutamate, was named by the Japanese chemist Kikunae Ikeda in 1908.</explanation>
+  </question>
+  <question id="general_knowledge_158" level="4">
+    <prompt lang="en">What is the name of the Korean alphabet?</prompt>
+    <answer correct="false">Kanji</answer>
+    <answer correct="false">Hiragana</answer>
+    <answer correct="true">Hangul</answer>
+    <answer correct="false">Katakana</answer>
+    <explanation lang="en">Hangul was created in the 15th century under King Sejong so that everyone could learn to read easily.</explanation>
+  </question>
+  <question id="general_knowledge_159" level="4">
+    <prompt lang="en">How many national languages does Switzerland have?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">5</answer>
+    <explanation lang="en">Switzerland's national languages are German, French, Italian and Romansh.</explanation>
+  </question>
+  <question id="general_knowledge_160" level="4">
+    <prompt lang="en">Who introduced movable-type printing to Europe around 1450?</prompt>
+    <answer correct="false">William Caxton</answer>
+    <answer correct="true">Johannes Gutenberg</answer>
+    <answer correct="false">Leonardo da Vinci</answer>
+    <answer correct="false">Martin Luther</answer>
+    <explanation lang="en">Gutenberg's press in Mainz made books far cheaper and spread reading across Europe.</explanation>
+  </question>
+  <question id="general_knowledge_161" level="5">
+    <prompt lang="en">What is the capital of Myanmar?</prompt>
+    <answer correct="false">Bago</answer>
+    <answer correct="true">Naypyidaw</answer>
+    <answer correct="false">Mandalay</answer>
+    <answer correct="false">Yangon</answer>
+    <explanation lang="en">In 2005 the government moved the capital from Yangon to Naypyidaw, a new city built for the purpose.</explanation>
+  </question>
+  <question id="general_knowledge_162" level="5">
+    <prompt lang="en">What is Bolivia's constitutional capital?</prompt>
+    <answer correct="false">La Paz</answer>
+    <answer correct="true">Sucre</answer>
+    <answer correct="false">Santa Cruz</answer>
+    <answer correct="false">Cochabamba</answer>
+    <explanation lang="en">Sucre is the capital under the constitution and the seat of the judiciary; the government sits in La Paz.</explanation>
+  </question>
+  <question id="general_knowledge_163" level="5">
+    <prompt lang="en">Which two countries are doubly landlocked, surrounded only by landlocked states?</prompt>
+    <answer correct="false">Austria and Turkmenistan</answer>
+    <answer correct="true">Liechtenstein and Uzbekistan</answer>
+    <answer correct="false">Luxembourg and Kyrgyzstan</answer>
+    <answer correct="false">Andorra and Afghanistan</answer>
+    <explanation lang="en">These are the only two countries whose neighbors are all landlocked as well.</explanation>
+  </question>
+  <question id="general_knowledge_164" level="5">
+    <prompt lang="en">Which is the southernmost capital city of a sovereign country?</prompt>
+    <answer correct="false">Montevideo</answer>
+    <answer correct="true">Wellington</answer>
+    <answer correct="false">Canberra</answer>
+    <answer correct="false">Buenos Aires</answer>
+    <explanation lang="en">Wellington, New Zealand, lies at about 41° south, farther south than any other national capital.</explanation>
+  </question>
+  <question id="general_knowledge_165" level="5">
+    <prompt lang="en">Counting overseas territories, which country spans the most time zones?</prompt>
+    <answer correct="false">United Kingdom</answer>
+    <answer correct="false">Russia</answer>
+    <answer correct="true">France</answer>
+    <answer correct="false">United States</answer>
+    <explanation lang="en">With territories from the Pacific to the Indian Ocean, France uses 12 time zones, more than any other country.</explanation>
+  </question>
+  <question id="general_knowledge_166" level="5">
+    <prompt lang="en">Which sea is the only one with no land coastline?</prompt>
+    <answer correct="false">Coral Sea</answer>
+    <answer correct="false">Tasman Sea</answer>
+    <answer correct="true">Sargasso Sea</answer>
+    <answer correct="false">Arabian Sea</answer>
+    <explanation lang="en">The Sargasso Sea in the North Atlantic is bounded only by ocean currents.</explanation>
+  </question>
+  <question id="general_knowledge_167" level="5">
+    <prompt lang="en">How many South American countries are landlocked?</prompt>
+    <answer correct="false">4</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">In South America, only Bolivia and Paraguay have no coastline.</explanation>
+  </question>
+  <question id="general_knowledge_168" level="5">
+    <prompt lang="en">Which is the highest capital city in Europe?</prompt>
+    <answer correct="false">Vaduz</answer>
+    <answer correct="false">Madrid</answer>
+    <answer correct="true">Andorra la Vella</answer>
+    <answer correct="false">Bern</answer>
+    <explanation lang="en">Andorra la Vella, in the Pyrenees, sits about 1,023 meters above sea level.</explanation>
+  </question>
+  <question id="general_knowledge_169" level="5">
+    <prompt lang="en">Which European language is not related to any other known language?</prompt>
+    <answer correct="false">Hungarian</answer>
+    <answer correct="false">Maltese</answer>
+    <answer correct="false">Finnish</answer>
+    <answer correct="true">Basque</answer>
+    <explanation lang="en">Basque, spoken in Spain and France, is a language isolate older than the Indo-European languages around it.</explanation>
+  </question>
+  <question id="general_knowledge_170" level="5">
+    <prompt lang="en">Who created the constructed language Esperanto in 1887?</prompt>
+    <answer correct="false">Noam Chomsky</answer>
+    <answer correct="true">L. L. Zamenhof</answer>
+    <answer correct="false">Eliezer Ben-Yehuda</answer>
+    <answer correct="false">J. R. R. Tolkien</answer>
+    <explanation lang="en">Ludwik Lejzer Zamenhof, an eye doctor from Białystok, hoped Esperanto would bring people together.</explanation>
+  </question>
+  <question id="general_knowledge_171" level="5">
+    <prompt lang="en">Which script is used to write Hindi?</prompt>
+    <answer correct="true">Devanagari</answer>
+    <answer correct="false">Tamil script</answer>
+    <answer correct="false">Gurmukhi</answer>
+    <answer correct="false">Nastaliq</answer>
+    <explanation lang="en">Hindi is written left to right in Devanagari, the script also used for Sanskrit, Marathi and Nepali.</explanation>
+  </question>
+  <question id="general_knowledge_172" level="5">
+    <prompt lang="en">The Epic of Gilgamesh comes from which ancient region?</prompt>
+    <answer correct="true">Mesopotamia</answer>
+    <answer correct="false">Greece</answer>
+    <answer correct="false">India</answer>
+    <answer correct="false">Egypt</answer>
+    <explanation lang="en">This poem from Mesopotamia, written on clay tablets, is among the oldest surviving works of literature.</explanation>
+  </question>
+  <question id="general_knowledge_173" level="5">
+    <prompt lang="en">Which novel opens with the line Call me Ishmael?</prompt>
+    <answer correct="true">Moby-Dick</answer>
+    <answer correct="false">The Old Man and the Sea</answer>
+    <answer correct="false">Treasure Island</answer>
+    <answer correct="false">Robinson Crusoe</answer>
+    <explanation lang="en">Herman Melville's Moby-Dick (1851) begins with these three words.</explanation>
+  </question>
+  <question id="general_knowledge_174" level="5">
+    <prompt lang="en">Who wrote The Canterbury Tales?</prompt>
+    <answer correct="false">Thomas Malory</answer>
+    <answer correct="true">Geoffrey Chaucer</answer>
+    <answer correct="false">John Milton</answer>
+    <answer correct="false">Thomas More</answer>
+    <explanation lang="en">In the late 1300s Chaucer wrote, in Middle English, the tales of pilgrims on their way to Canterbury.</explanation>
+  </question>
+  <question id="general_knowledge_175" level="5">
+    <prompt lang="en">Who wrote In Search of Lost Time?</prompt>
+    <answer correct="false">Albert Camus</answer>
+    <answer correct="false">Émile Zola</answer>
+    <answer correct="true">Marcel Proust</answer>
+    <answer correct="false">Victor Hugo</answer>
+    <explanation lang="en">Proust's seven-volume novel, famous for its madeleine scene, appeared from 1913 to 1927.</explanation>
+  </question>
+  <question id="general_knowledge_176" level="5">
+    <prompt lang="en">In which city does James Joyce's Ulysses take place?</prompt>
+    <answer correct="false">Paris</answer>
+    <answer correct="false">London</answer>
+    <answer correct="true">Dublin</answer>
+    <answer correct="false">Trieste</answer>
+    <explanation lang="en">Ulysses follows Leopold Bloom through Dublin on June 16, 1904, a date now celebrated as Bloomsday.</explanation>
+  </question>
+  <question id="general_knowledge_177" level="5">
+    <prompt lang="en">Who composed the four-opera cycle The Ring of the Nibelung?</prompt>
+    <answer correct="false">Gustav Mahler</answer>
+    <answer correct="true">Richard Wagner</answer>
+    <answer correct="false">Franz Liszt</answer>
+    <answer correct="false">Carl Orff</answer>
+    <explanation lang="en">Wagner's Ring cycle lasts about 15 hours and was first staged in full at Bayreuth in 1876.</explanation>
+  </question>
+  <question id="general_knowledge_178" level="5">
+    <prompt lang="en">Who composed Boléro, built on one melody that grows steadily louder?</prompt>
+    <answer correct="false">Claude Debussy</answer>
+    <answer correct="false">Camille Saint-Saëns</answer>
+    <answer correct="false">Erik Satie</answer>
+    <answer correct="true">Maurice Ravel</answer>
+    <explanation lang="en">Ravel wrote Boléro in 1928 as a ballet piece; a single snare-drum rhythm runs through all of it.</explanation>
+  </question>
+  <question id="general_knowledge_179" level="5">
+    <prompt lang="en">Which painter is the leading figure of Pointillism, painting in tiny dots?</prompt>
+    <answer correct="true">Georges Seurat</answer>
+    <answer correct="false">Paul Gauguin</answer>
+    <answer correct="false">Henri Matisse</answer>
+    <answer correct="false">Edgar Degas</answer>
+    <explanation lang="en">Seurat's A Sunday on La Grande Jatte is built from countless small dots of pure color.</explanation>
+  </question>
+  <question id="general_knowledge_180" level="5">
+    <prompt lang="en">What is unusual about the hyoid bone in the neck?</prompt>
+    <answer correct="true">It touches no other bone</answer>
+    <answer correct="false">It is made only of cartilage</answer>
+    <answer correct="false">It is the hardest bone</answer>
+    <answer correct="false">It forms only after age 30</answer>
+    <explanation lang="en">The hyoid supports the tongue and is held only by muscles and ligaments, not joined to any other bone.</explanation>
+  </question>
+  <question id="general_knowledge_181" level="5">
+    <prompt lang="en">What is the longest nerve in the human body?</prompt>
+    <answer correct="false">Optic nerve</answer>
+    <answer correct="false">Vagus nerve</answer>
+    <answer correct="false">Facial nerve</answer>
+    <answer correct="true">Sciatic nerve</answer>
+    <explanation lang="en">The sciatic nerve runs from the lower back down each leg to the foot.</explanation>
+  </question>
+  <question id="general_knowledge_182" level="5">
+    <prompt lang="en">Which ancient people carved the city of Petra?</prompt>
+    <answer correct="true">The Nabataeans</answer>
+    <answer correct="false">The Hittites</answer>
+    <answer correct="false">The Assyrians</answer>
+    <answer correct="false">The Phoenicians</answer>
+    <explanation lang="en">The Nabataeans, Arab traders, made Petra their capital and grew rich on the incense routes.</explanation>
+  </question>
+  <question id="general_knowledge_183" level="5">
+    <prompt lang="en">In which country is the Buddhist temple of Borobudur?</prompt>
+    <answer correct="false">Thailand</answer>
+    <answer correct="true">Indonesia</answer>
+    <answer correct="false">Myanmar</answer>
+    <answer correct="false">Cambodia</answer>
+    <explanation lang="en">Borobudur, on the island of Java, was built in the 9th century and has over 2,600 relief panels.</explanation>
+  </question>
+  <question id="general_knowledge_184" level="5">
+    <prompt lang="en">Prague's Charles Bridge crosses which river?</prompt>
+    <answer correct="false">Danube</answer>
+    <answer correct="false">Oder</answer>
+    <answer correct="false">Elbe</answer>
+    <answer correct="true">Vltava</answer>
+    <explanation lang="en">The Vltava flows through Prague and later joins the Elbe; work on the bridge began in 1357.</explanation>
+  </question>
+  <question id="general_knowledge_185" level="5">
+    <prompt lang="en">Which people developed cuneiform, one of the first writing systems?</prompt>
+    <answer correct="true">The Sumerians</answer>
+    <answer correct="false">The Minoans</answer>
+    <answer correct="false">The Greeks</answer>
+    <answer correct="false">The Persians</answer>
+    <explanation lang="en">The Sumerians of Mesopotamia pressed wedge-shaped marks into clay tablets more than 5,000 years ago.</explanation>
+  </question>
+  <question id="general_knowledge_186" level="5">
+    <prompt lang="en">Which Byzantine emperor built the Hagia Sophia that stands today?</prompt>
+    <answer correct="false">Theodosius II</answer>
+    <answer correct="false">Basil II</answer>
+    <answer correct="true">Justinian I</answer>
+    <answer correct="false">Constantine the Great</answer>
+    <explanation lang="en">Justinian I had the great church built in Constantinople; it was finished in 537.</explanation>
+  </question>
+  <question id="general_knowledge_187" level="5">
+    <prompt lang="en">Which mathematician's 1202 book helped spread Hindu-Arabic numerals in Europe?</prompt>
+    <answer correct="false">Al-Khwarizmi</answer>
+    <answer correct="false">René Descartes</answer>
+    <answer correct="false">Euclid</answer>
+    <answer correct="true">Fibonacci</answer>
+    <explanation lang="en">In Liber Abaci, Fibonacci showed European merchants the digits 0 to 9, and the sequence named after him.</explanation>
+  </question>
+  <question id="general_knowledge_188" level="5">
+    <prompt lang="en">In which Italian city did Antonio Stradivari make his famous violins?</prompt>
+    <answer correct="false">Venice</answer>
+    <answer correct="false">Naples</answer>
+    <answer correct="true">Cremona</answer>
+    <answer correct="false">Milan</answer>
+    <explanation lang="en">Stradivari worked in Cremona, also home to the Amati and Guarneri violin makers.</explanation>
+  </question>
+  <question id="general_knowledge_189" level="5">
+    <prompt lang="en">In golf, what is an albatross?</prompt>
+    <answer correct="true">Three under par on a hole</answer>
+    <answer correct="false">A hole in one on a par 3</answer>
+    <answer correct="false">Two under par on a hole</answer>
+    <answer correct="false">One over par on a hole</answer>
+    <explanation lang="en">A birdie is one under par, an eagle two under, and an albatross, or double eagle, three under.</explanation>
+  </question>
+  <question id="general_knowledge_190" level="5">
+    <prompt lang="en">Which chess move lets a pawn capture an enemy pawn that just moved two squares past it?</prompt>
+    <answer correct="false">Castling</answer>
+    <answer correct="true">En passant</answer>
+    <answer correct="false">Zugzwang</answer>
+    <answer correct="false">Promotion</answer>
+    <explanation lang="en">En passant is allowed only on the move right after the enemy pawn's advance; otherwise the chance is lost.</explanation>
+  </question>
+  <question id="general_knowledge_191" level="5">
+    <prompt lang="en">Under FIBA rules, how far is the three-point line from the basket?</prompt>
+    <answer correct="false">7.00 m</answer>
+    <answer correct="false">6.25 m</answer>
+    <answer correct="false">7.24 m</answer>
+    <answer correct="true">6.75 m</answer>
+    <explanation lang="en">Since 2010 the FIBA line has been 6.75 m away; the NBA line is 7.24 m at the top of the arc.</explanation>
+  </question>
+  <question id="general_knowledge_192" level="5">
+    <prompt lang="en">Which Greek god did the Colossus of Rhodes depict?</prompt>
+    <answer correct="false">Poseidon</answer>
+    <answer correct="false">Apollo</answer>
+    <answer correct="true">Helios</answer>
+    <answer correct="false">Zeus</answer>
+    <explanation lang="en">The bronze statue of the sun god Helios, about 33 meters tall, was one of the Seven Wonders of the World.</explanation>
+  </question>
+  <question id="general_knowledge_193" level="5">
+    <prompt lang="en">What is absolute zero on the Celsius scale?</prompt>
+    <answer correct="false">-100°C</answer>
+    <answer correct="false">-373.15°C</answer>
+    <answer correct="false">-459.67°C</answer>
+    <answer correct="true">-273.15°C</answer>
+    <explanation lang="en">Absolute zero, 0 kelvin, is the lowest possible temperature; -459.67 is its value in Fahrenheit.</explanation>
+  </question>
+  <question id="general_knowledge_194" level="5">
+    <prompt lang="en">How many strings does a standard concert pedal harp have?</prompt>
+    <answer correct="false">36</answer>
+    <answer correct="false">40</answer>
+    <answer correct="false">52</answer>
+    <answer correct="true">47</answer>
+    <explanation lang="en">A concert pedal harp has 47 strings; seven pedals let the player change their pitch.</explanation>
+  </question>
+  <question id="general_knowledge_195" level="5">
+    <prompt lang="en">Why was the Mona Lisa missing from the Louvre from 1911 to 1913?</prompt>
+    <answer correct="false">It was being restored</answer>
+    <answer correct="false">It was on a world tour</answer>
+    <answer correct="true">It had been stolen</answer>
+    <answer correct="false">It was hidden during a war</answer>
+    <explanation lang="en">An Italian handyman, Vincenzo Peruggia, stole it in 1911; it was recovered in Florence in 1913.</explanation>
+  </question>
+  <question id="general_knowledge_196" level="5">
+    <prompt lang="en">Which letter of the English alphabet appears in no US state's name?</prompt>
+    <answer correct="false">Z</answer>
+    <answer correct="false">J</answer>
+    <answer correct="false">X</answer>
+    <answer correct="true">Q</answer>
+    <explanation lang="en">J is in New Jersey, Z in Arizona and X in Texas, but no state name contains a Q.</explanation>
+  </question>
+  <question id="general_knowledge_197" level="5">
+    <prompt lang="en">How many official languages does the United Nations have?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">6</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">They are Arabic, Chinese, English, French, Russian and Spanish.</explanation>
+  </question>
+  <question id="general_knowledge_198" level="5">
+    <prompt lang="en">About how long is an African elephant's pregnancy?</prompt>
+    <answer correct="false">9 months</answer>
+    <answer correct="true">22 months</answer>
+    <answer correct="false">15 months</answer>
+    <answer correct="false">30 months</answer>
+    <explanation lang="en">At about 22 months, it is the longest pregnancy of any living land mammal.</explanation>
+  </question>
+  <question id="general_knowledge_199" level="5">
+    <prompt lang="en">In which country is the historic city of Timbuktu?</prompt>
+    <answer correct="true">Mali</answer>
+    <answer correct="false">Chad</answer>
+    <answer correct="false">Niger</answer>
+    <answer correct="false">Mauritania</answer>
+    <explanation lang="en">Timbuktu, on the edge of the Sahara in Mali, was a great center of Islamic learning in the 1400s and 1500s.</explanation>
+  </question>
+  <question id="general_knowledge_200" level="5">
+    <prompt lang="en">The Golden Temple in Amritsar is the holiest site of which religion?</prompt>
+    <answer correct="false">Jainism</answer>
+    <answer correct="true">Sikhism</answer>
+    <answer correct="false">Hinduism</answer>
+    <answer correct="false">Buddhism</answer>
+    <explanation lang="en">The Harmandir Sahib, or Golden Temple, in Punjab, India, is the central shrine of Sikhism.</explanation>
   </question>
 </question-bank>

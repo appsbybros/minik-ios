@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="he">
+  <question id="bagrut_geography_001" level="1">
+    <prompt lang="he">כמה יבשות יש על פני כדור הארץ?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">8</answer>
+    <explanation lang="he">לפי החלוקה המקובלת יש שבע יבשות: אסיה, אפריקה, צפון אמריקה, דרום אמריקה, אנטארקטיקה, אירופה ואוסטרליה.</explanation>
+  </question>
+  <question id="bagrut_geography_002" level="1">
+    <prompt lang="he">מהו האוקיינוס הגדול ביותר?</prompt>
+    <answer correct="false">האוקיינוס האטלנטי</answer>
+    <answer correct="false">האוקיינוס ההודי</answer>
+    <answer correct="false">האוקיינוס הארקטי</answer>
+    <answer correct="true">האוקיינוס השקט</answer>
+    <explanation lang="he">האוקיינוס השקט מכסה כשליש משטח כדור הארץ, יותר מכל היבשות יחד.</explanation>
+  </question>
+  <question id="bagrut_geography_003" level="1">
+    <prompt lang="he">מהי היבשת הגדולה ביותר בשטחה?</prompt>
+    <answer correct="true">אסיה</answer>
+    <answer correct="false">אפריקה</answer>
+    <answer correct="false">אירופה</answer>
+    <answer correct="false">צפון אמריקה</answer>
+    <explanation lang="he">אסיה היא היבשת הגדולה ביותר גם בשטח וגם במספר התושבים.</explanation>
+  </question>
+  <question id="bagrut_geography_004" level="1">
+    <prompt lang="he">איזה ים נמצא ממערב לישראל?</prompt>
+    <answer correct="false">ים סוף</answer>
+    <answer correct="false">ים המלח</answer>
+    <answer correct="true">הים התיכון</answer>
+    <answer correct="false">הים השחור</answer>
+    <explanation lang="he">חוף הים התיכון הוא הגבול המערבי של ישראל; בדרום, אילת יושבת לחוף מפרץ אילת שבים סוף.</explanation>
+  </question>
+  <question id="bagrut_geography_005" level="1">
+    <prompt lang="he">היכן נמצא המקום הנמוך ביותר על היבשה בכדור הארץ?</prompt>
+    <answer correct="false">בעמק המוות</answer>
+    <answer correct="true">בחופי ים המלח</answer>
+    <answer correct="false">בחופי הים הכספי</answer>
+    <answer correct="false">בחופי הכנרת</answer>
+    <explanation lang="he">חופי ים המלח נמצאים יותר מ-400 מטר מתחת לפני הים, והם הנקודה היבשתית הנמוכה בעולם.</explanation>
+  </question>
+  <question id="bagrut_geography_006" level="1">
+    <prompt lang="he">איזה מדבר משתרע על רוב דרום ישראל?</prompt>
+    <answer correct="true">הנגב</answer>
+    <answer correct="false">סיני</answer>
+    <answer correct="false">סהרה</answer>
+    <answer correct="false">מדבר ערב</answer>
+    <explanation lang="he">הנגב הוא האזור המדברי של דרום ישראל, ובו ערים כמו באר שבע, דימונה ואילת.</explanation>
+  </question>
+  <question id="bagrut_geography_007" level="1">
+    <prompt lang="he">איזה נהר זורם אל ים המלח?</prompt>
+    <answer correct="false">הירקון</answer>
+    <answer correct="false">הקישון</answer>
+    <answer correct="true">הירדן</answer>
+    <answer correct="false">הנילוס</answer>
+    <explanation lang="he">הירדן זורם מצפון לדרום, עובר בכנרת ונשפך לים המלח, שאין לו מוצא לים.</explanation>
+  </question>
+  <question id="bagrut_geography_008" level="1">
+    <prompt lang="he">איזו עיר ישראלית שוכנת לחוף ים סוף?</prompt>
+    <answer correct="false">חיפה</answer>
+    <answer correct="true">אילת</answer>
+    <answer correct="false">אשדוד</answer>
+    <answer correct="false">טבריה</answer>
+    <explanation lang="he">אילת שוכנת בקצה הדרומי של ישראל, לחוף מפרץ אילת, שהוא זרוע של ים סוף.</explanation>
+  </question>
+  <question id="bagrut_geography_009" level="1">
+    <prompt lang="he">מהו ההר הגבוה בעולם?</prompt>
+    <answer correct="false">אקונקגואה</answer>
+    <answer correct="false">קילימנג'רו</answer>
+    <answer correct="false">מון בלאן</answer>
+    <answer correct="true">האוורסט</answer>
+    <explanation lang="he">האוורסט ברכס ההימלאיה, על גבול נפאל וסין, מתנשא לגובה של כ-8,850 מטר.</explanation>
+  </question>
+  <question id="bagrut_geography_010" level="1">
+    <prompt lang="he">מהו קו המשווה?</prompt>
+    <answer correct="false">קו שמחלק את העולם למזרח ולמערב</answer>
+    <answer correct="true">קו שמחלק את העולם לצפון ולדרום</answer>
+    <answer correct="false">הקו שבין היבשה לים</answer>
+    <answer correct="false">הקו שבין היום ללילה</answer>
+    <explanation lang="he">קו המשווה הוא קו רוחב 0°, באמצע הדרך בין הקוטב הצפוני לקוטב הדרומי.</explanation>
+  </question>
+  <question id="bagrut_geography_011" level="1">
+    <prompt lang="he">מהי היבשת הקרה ביותר?</prompt>
+    <answer correct="false">אירופה</answer>
+    <answer correct="false">אסיה</answer>
+    <answer correct="false">צפון אמריקה</answer>
+    <answer correct="true">אנטארקטיקה</answer>
+    <explanation lang="he">אנטארקטיקה מכוסה ברובה בקרח, ובה נמדדו הטמפרטורות הנמוכות ביותר על פני כדור הארץ.</explanation>
+  </question>
+  <question id="bagrut_geography_012" level="1">
+    <prompt lang="he">באיזה מכשיר מודדים רעידות אדמה?</prompt>
+    <answer correct="false">ברומטר</answer>
+    <answer correct="false">מדחום</answer>
+    <answer correct="true">סייסמוגרף</answer>
+    <answer correct="false">מד-רוח</answer>
+    <explanation lang="he">הסייסמוגרף רושם את הגלים שעוברים בקרקע, ומהם מחשבים את עוצמת הרעידה ואת מיקומה.</explanation>
+  </question>
+  <question id="bagrut_geography_013" level="1">
+    <prompt lang="he">איך נקרא סלע מותך שפורץ מהר געש אל פני השטח?</prompt>
+    <answer correct="false">מאגמה</answer>
+    <answer correct="true">לבה</answer>
+    <answer correct="false">בזלת</answer>
+    <answer correct="false">אפר</answer>
+    <explanation lang="he">סלע מותך מתחת לפני השטח נקרא מאגמה; כשהוא פורץ החוצה הוא נקרא לבה.</explanation>
+  </question>
+  <question id="bagrut_geography_014" level="1">
+    <prompt lang="he">באיזה תהליך הופכים מים לאדים?</prompt>
+    <answer correct="false">עיבוי</answer>
+    <answer correct="true">התאדות</answer>
+    <answer correct="false">משקעים</answer>
+    <answer correct="false">חלחול</answer>
+    <explanation lang="he">בהתאדות מים מהים, מהאגמים ומהקרקע הופכים לאדים בעזרת חום השמש.</explanation>
+  </question>
+  <question id="bagrut_geography_015" level="1">
+    <prompt lang="he">איזה תהליך יוצר עננים מאדי מים?</prompt>
+    <answer correct="false">התאדות</answer>
+    <answer correct="false">הפשרה</answer>
+    <answer correct="false">קפיאה</answer>
+    <answer correct="true">עיבוי</answer>
+    <explanation lang="he">כשאוויר לח מתקרר, אדי המים מתעבים לטיפות זעירות, ואלה יוצרות עננים.</explanation>
+  </question>
+  <question id="bagrut_geography_016" level="1">
+    <prompt lang="he">מהו המדבר החם הגדול בעולם?</prompt>
+    <answer correct="false">מדבר גובי</answer>
+    <answer correct="false">מדבר קלהארי</answer>
+    <answer correct="true">מדבר סהרה</answer>
+    <answer correct="false">מדבר אטקמה</answer>
+    <explanation lang="he">הסהרה בצפון אפריקה הוא המדבר החם הגדול בעולם, בשטח הדומה לזה של ארצות הברית.</explanation>
+  </question>
+  <question id="bagrut_geography_017" level="1">
+    <prompt lang="he">איזה נהר זורם במצרים?</prompt>
+    <answer correct="true">הנילוס</answer>
+    <answer correct="false">האמזונס</answer>
+    <answer correct="false">הדנובה</answer>
+    <answer correct="false">הגנגס</answer>
+    <explanation lang="he">הנילוס זורם צפונה דרך מצרים ונשפך לים התיכון, ולאורכו חיים רוב תושבי מצרים.</explanation>
+  </question>
+  <question id="bagrut_geography_018" level="1">
+    <prompt lang="he">באיזו יבשת זורם נהר האמזונס?</prompt>
+    <answer correct="false">אפריקה</answer>
+    <answer correct="false">אסיה</answer>
+    <answer correct="true">דרום אמריקה</answer>
+    <answer correct="false">צפון אמריקה</answer>
+    <explanation lang="he">האמזונס זורם בעיקר בברזיל ונשפך לאוקיינוס האטלנטי; לאורכו משתרע יער הגשם הגדול בעולם.</explanation>
+  </question>
+  <question id="bagrut_geography_019" level="1">
+    <prompt lang="he">מהי הכנרת?</prompt>
+    <answer correct="true">אגם של מים מתוקים</answer>
+    <answer correct="false">אגם של מים מלוחים</answer>
+    <answer correct="false">מפרץ של הים התיכון</answer>
+    <answer correct="false">מאגר מים מלאכותי</answer>
+    <explanation lang="he">הכנרת היא אגם המים המתוקים הגדול בישראל, והיא שוכנת בבקע הירדן מתחת לפני הים.</explanation>
+  </question>
+  <question id="bagrut_geography_020" level="1">
+    <prompt lang="he">מהו אי?</prompt>
+    <answer correct="false">שטח יבשה בין שני נהרות</answer>
+    <answer correct="false">מפרץ שנכנס אל תוך היבשה</answer>
+    <answer correct="false">יבשה המוקפת ים משלושה צדדים</answer>
+    <answer correct="true">יבשה המוקפת מים מכל צדדיה</answer>
+    <explanation lang="he">אי מוקף מים מכל צדדיו, כמו קפריסין, כרתים או גרינלנד.</explanation>
+  </question>
+  <question id="bagrut_geography_021" level="1">
+    <prompt lang="he">מהו חצי אי?</prompt>
+    <answer correct="false">יבשה המוקפת מים מכל צדדיה</answer>
+    <answer correct="true">יבשה המוקפת מים משלושה צדדים</answer>
+    <answer correct="false">הר שבולט מתוך הים</answer>
+    <answer correct="false">שטח ים בין שני איים</answer>
+    <explanation lang="he">חצי אי מוקף מים משלושה צדדים ומחובר ליבשה בצד אחד, כמו חצי האי סיני או איטליה.</explanation>
+  </question>
+  <question id="bagrut_geography_022" level="1">
+    <prompt lang="he">איזה כיוון מופיע בדרך כלל בחלק העליון של מפה?</prompt>
+    <answer correct="true">צפון</answer>
+    <answer correct="false">דרום</answer>
+    <answer correct="false">מזרח</answer>
+    <answer correct="false">מערב</answer>
+    <explanation lang="he">ברוב המפות הצפון למעלה, ולכן המזרח מימין, המערב משמאל והדרום למטה.</explanation>
+  </question>
+  <question id="bagrut_geography_023" level="1">
+    <prompt lang="he">באיזה כיוון השמש זורחת?</prompt>
+    <answer correct="false">מערב</answer>
+    <answer correct="false">צפון</answer>
+    <answer correct="true">מזרח</answer>
+    <answer correct="false">דרום</answer>
+    <explanation lang="he">כדור הארץ מסתובב ממערב למזרח, ולכן השמש נראית זורחת במזרח ושוקעת במערב.</explanation>
+  </question>
+  <question id="bagrut_geography_024" level="1">
+    <prompt lang="he">מה מציג המקרא של מפה?</prompt>
+    <answer correct="true">את פירוש הסמלים במפה</answer>
+    <answer correct="false">את שמו של מי ששרטט אותה</answer>
+    <answer correct="false">את תאריך הדפסת המפה</answer>
+    <answer correct="false">את המחיר של המפה</answer>
+    <explanation lang="he">המקרא מסביר מה מייצג כל סמל, צבע או קו במפה, למשל כביש, נחל או עיר.</explanation>
+  </question>
+  <question id="bagrut_geography_025" level="1">
+    <prompt lang="he">מה ההבדל בין מזג אוויר לאקלים?</prompt>
+    <answer correct="false">אין ביניהם שום הבדל של ממש</answer>
+    <answer correct="false">אקלים מתאר רק את עונת הקיץ</answer>
+    <answer correct="false">מזג אוויר מתאר רק את החורף</answer>
+    <answer correct="true">אקלים הוא ממוצע מזג האוויר לאורך שנים</answer>
+    <explanation lang="he">מזג אוויר הוא מצב האטמוספרה ברגע נתון; אקלים הוא הדפוס הממוצע באזור לאורך עשרות שנים.</explanation>
+  </question>
+  <question id="bagrut_geography_026" level="1">
+    <prompt lang="he">איזו מדינה היא הגדולה בעולם בשטחה?</prompt>
+    <answer correct="false">קנדה</answer>
+    <answer correct="false">סין</answer>
+    <answer correct="false">ארצות הברית</answer>
+    <answer correct="true">רוסיה</answer>
+    <explanation lang="he">רוסיה משתרעת על פני אירופה ואסיה, ושטחה גדול בהרבה משל קנדה, השנייה בגודלה.</explanation>
+  </question>
+  <question id="bagrut_geography_027" level="1">
+    <prompt lang="he">לאיזו מדינה יש מאז 2023 האוכלוסייה הגדולה בעולם?</prompt>
+    <answer correct="false">סין</answer>
+    <answer correct="false">ארצות הברית</answer>
+    <answer correct="false">אינדונזיה</answer>
+    <answer correct="true">הודו</answer>
+    <explanation lang="he">לפי הערכות האו"ם, הודו עקפה את סין ב-2023; בכל אחת מהן חיים יותר ממיליארד איש.</explanation>
+  </question>
+  <question id="bagrut_geography_028" level="1">
+    <prompt lang="he">מה גורם להתחלפות היום והלילה?</prompt>
+    <answer correct="false">הקפת כדור הארץ את השמש</answer>
+    <answer correct="true">סיבוב כדור הארץ סביב צירו</answer>
+    <answer correct="false">הקפת הירח את כדור הארץ</answer>
+    <answer correct="false">הנטייה של ציר כדור הארץ</answer>
+    <explanation lang="he">כדור הארץ מסתובב סביב צירו פעם ביממה, ולכן כל מקום פונה לשמש ביום ומוסתר ממנה בלילה.</explanation>
+  </question>
+  <question id="bagrut_geography_029" level="1">
+    <prompt lang="he">כמה זמן נמשכת הקפה אחת של כדור הארץ סביב השמש?</prompt>
+    <answer correct="false">יממה</answer>
+    <answer correct="false">חודש</answer>
+    <answer correct="true">כשנה</answer>
+    <answer correct="false">עשר שנים</answer>
+    <explanation lang="he">הקפה מלאה נמשכת כ-365 ימים ורבע, ולכן מוסיפים יום לפברואר אחת לארבע שנים.</explanation>
+  </question>
+  <question id="bagrut_geography_030" level="1">
+    <prompt lang="he">מהו קרחון (גלטשר)?</prompt>
+    <answer correct="true">גוש קרח גדול שנע באיטיות</answer>
+    <answer correct="false">ענן שמכיל גבישי קרח</answer>
+    <answer correct="false">אגם שקופא בחורף</answer>
+    <answer correct="false">שלג שנמס באביב</answer>
+    <explanation lang="he">קרחון נוצר משלג שמצטבר ונדחס לקרח במשך שנים, והוא זורם באיטיות במורד ההר או על פני היבשה.</explanation>
+  </question>
+  <question id="bagrut_geography_031" level="1">
+    <prompt lang="he">מהו עיור?</prompt>
+    <answer correct="false">מעבר מהעיר אל הכפר</answer>
+    <answer correct="false">סלילת כבישים בין ערים</answer>
+    <answer correct="true">גידול בחלק האוכלוסייה שגר בערים</answer>
+    <answer correct="false">הקמת פארקים בעיר</answer>
+    <explanation lang="he">עיור הוא תהליך שבו חלק גדל והולך מהאוכלוסייה גר בערים; כיום רוב בני האדם גרים בערים.</explanation>
+  </question>
+  <question id="bagrut_geography_032" level="1">
+    <prompt lang="he">מהי הגירה?</prompt>
+    <answer correct="false">גידול טבעי של האוכלוסייה</answer>
+    <answer correct="true">מעבר של אנשים למקום מגורים אחר</answer>
+    <answer correct="false">טיול קצר לחו"ל</answer>
+    <answer correct="false">לידה במדינה זרה</answer>
+    <explanation lang="he">הגירה היא מעבר של אנשים ממקום מגורים אחד לאחר, בתוך המדינה או בין מדינות.</explanation>
+  </question>
+  <question id="bagrut_geography_033" level="1">
+    <prompt lang="he">איזה קו מסומן כקו אורך 0°?</prompt>
+    <answer correct="false">קו המשווה</answer>
+    <answer correct="false">חוג הסרטן</answer>
+    <answer correct="true">קו האורך הראשי (גריניץ')</answer>
+    <answer correct="false">החוג הארקטי</answer>
+    <explanation lang="he">קו האורך הראשי עובר בגריניץ' שבלונדון, וממנו מודדים את קווי האורך מזרחה ומערבה.</explanation>
+  </question>
+  <question id="bagrut_geography_034" level="1">
+    <prompt lang="he">איזו מדינה גובלת בישראל מצפון?</prompt>
+    <answer correct="true">לבנון</answer>
+    <answer correct="false">ירדן</answer>
+    <answer correct="false">מצרים</answer>
+    <answer correct="false">קפריסין</answer>
+    <explanation lang="he">לבנון גובלת בישראל מצפון, סוריה מצפון-מזרח, ירדן ממזרח ומצרים מדרום-מערב.</explanation>
+  </question>
+  <question id="bagrut_geography_035" level="1">
+    <prompt lang="he">איך נקרא שטח נרחב ושטוח יחסית בגובה רב?</prompt>
+    <answer correct="true">רמה</answer>
+    <answer correct="false">עמק</answer>
+    <answer correct="false">מישור חוף</answer>
+    <answer correct="false">קניון</answer>
+    <explanation lang="he">רמה היא שטח גבוה ושטוח יחסית; דוגמה בישראל היא רמת הגולן.</explanation>
+  </question>
+  <question id="bagrut_geography_036" level="1">
+    <prompt lang="he">מהו צונאמי?</prompt>
+    <answer correct="false">סופה חזקה שנוצרת מעל היבשה</answer>
+    <answer correct="false">רוח חמה ויבשה מהמדבר</answer>
+    <answer correct="false">עליית מי הים הרגילה בגאות</answer>
+    <answer correct="true">גל ענק, לרוב בעקבות רעידת אדמה בים</answer>
+    <explanation lang="he">רעידת אדמה מתחת לקרקעית הים מזיזה כמות עצומה של מים ויוצרת גלים שעלולים להציף חופים.</explanation>
+  </question>
+  <question id="bagrut_geography_037" level="1">
+    <prompt lang="he">מהי דלתא של נהר?</prompt>
+    <answer correct="false">המקום שבו הנהר מתחיל</answer>
+    <answer correct="true">יבשה שנבנית מסחף בשפך הנהר</answer>
+    <answer correct="false">מפל מים גבוה</answer>
+    <answer correct="false">עמק צר ועמוק</answer>
+    <explanation lang="he">בשפך הנהר הזרם מאט ומשקיע סחף, ונוצרת יבשה, לעיתים בצורת משולש, כמו דלתת הנילוס.</explanation>
+  </question>
+  <question id="bagrut_geography_038" level="1">
+    <prompt lang="he">מהו נווה מדבר (נאת מדבר)?</prompt>
+    <answer correct="true">מקום במדבר שיש בו מים וצמחייה</answer>
+    <answer correct="false">הר גבוה שמתנשא באמצע המדבר</answer>
+    <answer correct="false">סופת חול שנמשכת כמה ימים</answer>
+    <answer correct="false">שביל עתיק של שיירות גמלים</answer>
+    <explanation lang="he">בנווה מדבר מי תהום או מעיין מגיעים אל פני השטח ומאפשרים צמחייה ויישוב, כמו בעין גדי.</explanation>
+  </question>
+  <question id="bagrut_geography_039" level="1">
+    <prompt lang="he">איזה דגם מציג את כדור הארץ בצורתו הכדורית?</prompt>
+    <answer correct="false">אטלס</answer>
+    <answer correct="true">גלובוס</answer>
+    <answer correct="false">מצפן</answer>
+    <answer correct="false">מפה</answer>
+    <explanation lang="he">גלובוס מציג נכון את הצורות, השטחים והמרחקים; מפה שטוחה תמיד מעוותת חלק מהם.</explanation>
+  </question>
+  <question id="bagrut_geography_040" level="1">
+    <prompt lang="he">באיזו עונה יורד רוב הגשם בישראל?</prompt>
+    <answer correct="false">בקיץ</answer>
+    <answer correct="false">באביב</answer>
+    <answer correct="false">בסתיו</answer>
+    <answer correct="true">בחורף</answer>
+    <explanation lang="he">רוב הגשם בישראל יורד בחודשים דצמבר עד פברואר, ובקיץ כמעט אין גשם.</explanation>
+  </question>
+  <question id="bagrut_geography_041" level="2">
+    <prompt lang="he">מה מודד קו רוחב?</prompt>
+    <answer correct="false">מרחק ממזרח או ממערב לגריניץ'</answer>
+    <answer correct="true">מרחק מצפון או מדרום לקו המשווה</answer>
+    <answer correct="false">גובה מעל פני הים</answer>
+    <answer correct="false">מרחק מהים הקרוב</answer>
+    <explanation lang="he">קווי רוחב (מקבילים) נמדדים במעלות, מ-0° בקו המשווה ועד 90° בקטבים.</explanation>
+  </question>
+  <question id="bagrut_geography_042" level="2">
+    <prompt lang="he">מה מודד קו אורך?</prompt>
+    <answer correct="false">מרחק מצפון או מדרום לקו המשווה</answer>
+    <answer correct="false">גובה מעל פני הים</answer>
+    <answer correct="false">עומק מתחת לפני הים</answer>
+    <answer correct="true">מרחק ממזרח או ממערב לגריניץ'</answer>
+    <explanation lang="he">קווי אורך (מרידיאנים) עוברים מקוטב לקוטב ונמדדים מ-0° בגריניץ' ועד 180° מזרח או מערב.</explanation>
+  </question>
+  <question id="bagrut_geography_043" level="2">
+    <prompt lang="he">במפה בקנה מידה 1:100,000, מה מייצג סנטימטר אחד?</prompt>
+    <answer correct="true">קילומטר אחד</answer>
+    <answer correct="false">100 מטר</answer>
+    <answer correct="false">10 קילומטרים</answer>
+    <answer correct="false">מטר אחד</answer>
+    <explanation lang="he">100,000 סנטימטרים הם 1,000 מטר, כלומר סנטימטר במפה מייצג קילומטר אחד בשטח.</explanation>
+  </question>
+  <question id="bagrut_geography_044" level="2">
+    <prompt lang="he">מה מחברים קווי הגובה במפה טופוגרפית?</prompt>
+    <answer correct="false">נקודות בעלות אותה טמפרטורה</answer>
+    <answer correct="false">נקודות בעלות אותה כמות גשם</answer>
+    <answer correct="true">נקודות בעלות אותו גובה</answer>
+    <answer correct="false">נקודות בעלות אותו לחץ אוויר</answer>
+    <explanation lang="he">קו גובה מחבר נקודות שגובהן מעל פני הים זהה, וכך מתאר את צורת פני השטח.</explanation>
+  </question>
+  <question id="bagrut_geography_045" level="2">
+    <prompt lang="he">על מה מעידים קווי גובה צפופים מאוד במפה?</prompt>
+    <answer correct="false">על שטח מישורי</answer>
+    <answer correct="true">על מדרון תלול</answer>
+    <answer correct="false">על אגם</answer>
+    <answer correct="false">על אזור בנוי</answer>
+    <explanation lang="he">כשקווי הגובה קרובים זה לזה, הגובה משתנה מהר במרחק קצר, כלומר המדרון תלול.</explanation>
+  </question>
+  <question id="bagrut_geography_046" level="2">
+    <prompt lang="he">מהו יובל?</prompt>
+    <answer correct="false">המקום שבו הנהר נשפך לים</answer>
+    <answer correct="false">מפל בנהר</answer>
+    <answer correct="false">אגם בתוך נהר</answer>
+    <answer correct="true">נחל שנשפך לנהר גדול ממנו</answer>
+    <explanation lang="he">יובל הוא נחל או נהר שמימיו נשפכים לנהר גדול יותר, למשל הירמוך, שנשפך לירדן.</explanation>
+  </question>
+  <question id="bagrut_geography_047" level="2">
+    <prompt lang="he">מהו שפך הנהר?</prompt>
+    <answer correct="true">המקום שבו הנהר נשפך לים או לאגם</answer>
+    <answer correct="false">המקום שבו הנהר מתחיל</answer>
+    <answer correct="false">האזור שממנו מתנקזים מי הנהר</answer>
+    <answer correct="false">הקטע התלול ביותר בנהר</answer>
+    <explanation lang="he">שפך הנהר הוא קצה הנהר, שבו הוא נשפך לים, לאגם או לנהר אחר; מקום תחילתו נקרא מקור.</explanation>
+  </question>
+  <question id="bagrut_geography_048" level="2">
+    <prompt lang="he">מהו אקוויפר?</prompt>
+    <answer correct="false">סכר שעוצר מי נהר</answer>
+    <answer correct="false">מאגר מים פתוח</answer>
+    <answer correct="true">שכבת סלע שאוגרת מי תהום</answer>
+    <answer correct="false">מתקן להתפלת מי ים</answer>
+    <explanation lang="he">אקוויפר הוא שכבת סלע נקבובית או סדוקה שאוגרת מי תהום, ושואבים ממנה מים בקידוחים.</explanation>
+  </question>
+  <question id="bagrut_geography_049" level="2">
+    <prompt lang="he">מה ההבדל בין בלייה לסחיפה (ארוזיה)?</prompt>
+    <answer correct="false">אין ביניהן שום הבדל</answer>
+    <answer correct="false">בלייה קורית רק במדבר</answer>
+    <answer correct="false">סחיפה קורית רק בים</answer>
+    <answer correct="true">בלייה מפוררת סלע, סחיפה מסיעה אותו</answer>
+    <explanation lang="he">בלייה מפוררת ומפרקת סלעים במקומם; בסחיפה מים, רוח או קרח מסיעים את החומר למקום אחר.</explanation>
+  </question>
+  <question id="bagrut_geography_050" level="2">
+    <prompt lang="he">איזה סוג סלע נוצר מהתקררות של מאגמה או לבה?</prompt>
+    <answer correct="true">סלע יסוד (מאגמתי)</answer>
+    <answer correct="false">סלע משקע</answer>
+    <answer correct="false">סלע מותמר</answer>
+    <answer correct="false">סלע גיר</answer>
+    <explanation lang="he">סלעי יסוד, כמו בזלת וגרניט, נוצרים כשסלע מותך מתקרר ומתמצק.</explanation>
+  </question>
+  <question id="bagrut_geography_051" level="2">
+    <prompt lang="he">לאיזה סוג סלע שייכת אבן הגיר?</prompt>
+    <answer correct="false">סלע יסוד</answer>
+    <answer correct="true">סלע משקע</answer>
+    <answer correct="false">סלע מותמר</answer>
+    <answer correct="false">סלע געשי</answer>
+    <explanation lang="he">אבן גיר נוצרת מהצטברות של שלדים וקונכיות של יצורים ימיים, והיא נפוצה מאוד בהרי ישראל.</explanation>
+  </question>
+  <question id="bagrut_geography_052" level="2">
+    <prompt lang="he">היכן נמצאת "טבעת האש", שבה רבים מהרי הגעש ומרעידות האדמה?</prompt>
+    <answer correct="false">סביב הים התיכון</answer>
+    <answer correct="false">במרכז אפריקה</answer>
+    <answer correct="true">סביב האוקיינוס השקט</answer>
+    <answer correct="false">לאורך האוקיינוס הארקטי</answer>
+    <explanation lang="he">סביב האוקיינוס השקט יש גבולות לוחות רבים, ולכן שם נמצאים רוב הרי הגעש הפעילים בעולם.</explanation>
+  </question>
+  <question id="bagrut_geography_053" level="2">
+    <prompt lang="he">מהו מוקד-העל (אפיצנטר) של רעידת אדמה?</prompt>
+    <answer correct="true">הנקודה על פני השטח שמעל מוקד הרעידה</answer>
+    <answer correct="false">הנקודה העמוקה ביותר בלוח</answer>
+    <answer correct="false">המקום שבו נמדדה הרעידה</answer>
+    <answer correct="false">העיר שנפגעה יותר מכול</answer>
+    <explanation lang="he">מוקד הרעידה (היפוצנטר) נמצא בעומק האדמה; האפיצנטר הוא הנקודה שמעליו על פני השטח.</explanation>
+  </question>
+  <question id="bagrut_geography_054" level="2">
+    <prompt lang="he">איזה תנאי מגדיר בדרך כלל אזור כמדבר?</prompt>
+    <answer correct="false">טמפרטורה גבוהה לאורך כל השנה</answer>
+    <answer correct="false">שטח מכוסה כולו בדיונות חול</answer>
+    <answer correct="false">גובה רב מעל פני הים</answer>
+    <answer correct="true">מעט משקעים, לרוב פחות מ-250 מ"מ בשנה</answer>
+    <explanation lang="he">מדבר מוגדר לפי מיעוט המשקעים ולא לפי החום, ולכן יש גם מדבריות קרים.</explanation>
+  </question>
+  <question id="bagrut_geography_055" level="2">
+    <prompt lang="he">מה מאפיין אקלים ים-תיכוני?</prompt>
+    <answer correct="false">גשם רב בכל עונות השנה</answer>
+    <answer correct="true">קיץ חם ויבש וחורף גשום ונוח</answer>
+    <answer correct="false">קור עז ושלג רוב השנה</answer>
+    <answer correct="false">עונת מונסון גשומה בקיץ</answer>
+    <explanation lang="he">אקלים ים-תיכוני קיים סביב הים התיכון וגם בקליפורניה, במרכז צ'ילה, בכף שבדרום אפריקה ובדרום-מערב אוסטרליה.</explanation>
+  </question>
+  <question id="bagrut_geography_056" level="2">
+    <prompt lang="he">היכן נמצאים רוב יערות הגשם הטרופיים?</prompt>
+    <answer correct="false">סמוך לקטבים</answer>
+    <answer correct="false">במרכזי היבשות</answer>
+    <answer correct="true">סמוך לקו המשווה</answer>
+    <answer correct="false">בראשי הרים גבוהים</answer>
+    <explanation lang="he">ליד קו המשווה חם ולח כל השנה ויורד גשם כמעט כל יום, ולכן מתפתחים שם יערות גשם, כמו באמזונס ובקונגו.</explanation>
+  </question>
+  <question id="bagrut_geography_057" level="2">
+    <prompt lang="he">מהו מקור המים העיקרי של הכנרת?</prompt>
+    <answer correct="true">נהר הירדן</answer>
+    <answer correct="false">הים התיכון</answer>
+    <answer correct="false">נהר הירקון</answer>
+    <answer correct="false">מי התפלה בלבד</answer>
+    <explanation lang="he">הירדן העליון, שנחלים מהצפון מזינים אותו, מספק את רוב המים שזורמים לכנרת.</explanation>
+  </question>
+  <question id="bagrut_geography_058" level="2">
+    <prompt lang="he">מדוע מי ים המלח מלוחים כל כך?</prompt>
+    <answer correct="false">כי הוא מחובר לים התיכון</answer>
+    <answer correct="false">כי יורד עליו גשם מלוח</answer>
+    <answer correct="false">כי מעיינות מתוקים נובעים בו</answer>
+    <answer correct="true">כי אין לו מוצא, והמים מתאדים</answer>
+    <explanation lang="he">מים זורמים אליו ויוצאים ממנו רק בהתאדות, ולכן המלחים נשארים ומצטברים.</explanation>
+  </question>
+  <question id="bagrut_geography_059" level="2">
+    <prompt lang="he">באיזה חלק של ישראל נמצא הגליל?</prompt>
+    <answer correct="false">בדרום</answer>
+    <answer correct="true">בצפון</answer>
+    <answer correct="false">במרכז</answer>
+    <answer correct="false">במזרח, ליד ים המלח</answer>
+    <explanation lang="he">הגליל הוא אזור הררי בצפון ישראל, ומחולק לגליל העליון ולגליל התחתון.</explanation>
+  </question>
+  <question id="bagrut_geography_060" level="2">
+    <prompt lang="he">איזו עיר בנויה על הר הכרמל ולמרגלותיו?</prompt>
+    <answer correct="false">תל אביב</answer>
+    <answer correct="false">באר שבע</answer>
+    <answer correct="true">חיפה</answer>
+    <answer correct="false">טבריה</answer>
+    <explanation lang="he">חיפה בנויה על מורדות הכרמל ולחוף מפרץ חיפה, ובה נמל מרכזי של ישראל.</explanation>
+  </question>
+  <question id="bagrut_geography_061" level="2">
+    <prompt lang="he">איך משתנה כמות הגשם בישראל מצפון לדרום?</prompt>
+    <answer correct="true">היא פוחתת</answer>
+    <answer correct="false">היא גדלה</answer>
+    <answer correct="false">היא נשארת קבועה</answer>
+    <answer correct="false">היא גבוהה רק במרכז</answer>
+    <explanation lang="he">בגליל יורדים מאות רבות של מ"מ גשם בשנה, ואילו באילת יורדות רק עשרות בודדות.</explanation>
+  </question>
+  <question id="bagrut_geography_062" level="2">
+    <prompt lang="he">איזה מהבאים הוא גורם משיכה בהגירה?</prompt>
+    <answer correct="false">מלחמה בארץ המוצא</answer>
+    <answer correct="false">אבטלה גבוהה בארץ המוצא</answer>
+    <answer correct="false">בצורת ממושכת</answer>
+    <answer correct="true">הזדמנויות תעסוקה ביעד</answer>
+    <explanation lang="he">גורמי דחייה מרחיקים אנשים מארצם, כמו מלחמה ועוני; גורמי משיכה מושכים אותם ליעד, כמו עבודה וביטחון.</explanation>
+  </question>
+  <question id="bagrut_geography_063" level="2">
+    <prompt lang="he">מיהו פליט?</prompt>
+    <answer correct="false">מי שעובר לעיר אחרת בשביל מקום עבודה</answer>
+    <answer correct="true">מי שנמלט מארצו מפחד מלחמה או רדיפה</answer>
+    <answer correct="false">תייר ששוהה בחו"ל זמן רב</answer>
+    <answer correct="false">סטודנט שלומד בחו"ל</answer>
+    <explanation lang="he">פליט חוצה גבול בינלאומי כי חייו או חירותו בסכנה בגלל מלחמה או רדיפה.</explanation>
+  </question>
+  <question id="bagrut_geography_064" level="2">
+    <prompt lang="he">איך מחשבים את הריבוי הטבעי של אוכלוסייה?</prompt>
+    <answer correct="false">ילודה ועוד הגירה</answer>
+    <answer correct="false">תמותה פחות הגירה</answer>
+    <answer correct="true">ילודה פחות תמותה</answer>
+    <answer correct="false">מספר התושבים חלקי השטח</answer>
+    <explanation lang="he">ריבוי טבעי הוא ההפרש בין מספר הלידות למספר הפטירות, בלי להביא בחשבון הגירה.</explanation>
+  </question>
+  <question id="bagrut_geography_065" level="2">
+    <prompt lang="he">לפי ההגדרה המקובלת, מהי מגה-עיר?</prompt>
+    <answer correct="false">עיר שיש בה רכבת תחתית</answer>
+    <answer correct="false">עיר הבירה של מדינה גדולה</answer>
+    <answer correct="false">עיר שבה יותר ממיליון תושבים</answer>
+    <answer correct="true">אזור עירוני שבו יותר מ-10 מיליון תושבים</answer>
+    <explanation lang="he">מגה-ערים, כמו טוקיו, דלהי ושנחאי, הן אזורים עירוניים שבהם חיים יותר מעשרה מיליון בני אדם.</explanation>
+  </question>
+  <question id="bagrut_geography_066" level="2">
+    <prompt lang="he">מהי גלובליזציה?</prompt>
+    <answer correct="true">התחזקות הקשרים בין מדינות העולם</answer>
+    <answer correct="false">סגירת הגבולות בין המדינות</answer>
+    <answer correct="false">מעבר של אנשים מהעיר אל הכפר</answer>
+    <answer correct="false">הטלת מכסים גבוהים מאוד על כל סחר</answer>
+    <explanation lang="he">בגלובליזציה סחורות, כסף, מידע, אנשים ותרבות עוברים בקלות רבה יותר בין מדינות.</explanation>
+  </question>
+  <question id="bagrut_geography_067" level="2">
+    <prompt lang="he">מהו תאגיד רב-לאומי?</prompt>
+    <answer correct="false">חברה ממשלתית מקומית</answer>
+    <answer correct="true">חברה שפועלת בכמה מדינות</answer>
+    <answer correct="false">ארגון בינלאומי של מדינות</answer>
+    <answer correct="false">עמותה שמסייעת לפליטים</answer>
+    <explanation lang="he">תאגידים רב-לאומיים מייצרים ומוכרים בכמה מדינות, ומפזרים את שלבי הייצור לפי עלויות ושווקים.</explanation>
+  </question>
+  <question id="bagrut_geography_068" level="2">
+    <prompt lang="he">איזה ענף שייך למגזר הראשוני של הכלכלה?</prompt>
+    <answer correct="false">בנקאות</answer>
+    <answer correct="false">ייצור מכוניות</answer>
+    <answer correct="true">חקלאות</answer>
+    <answer correct="false">תיירות</answer>
+    <explanation lang="he">המגזר הראשוני מפיק משאבים מהטבע: חקלאות, דיג, כרייה וייעור.</explanation>
+  </question>
+  <question id="bagrut_geography_069" level="2">
+    <prompt lang="he">אילו ימים מחברת תעלת סואץ?</prompt>
+    <answer correct="false">האוקיינוס האטלנטי והשקט</answer>
+    <answer correct="false">הים השחור והים הכספי</answer>
+    <answer correct="false">הים הצפוני והים הבלטי</answer>
+    <answer correct="true">הים התיכון וים סוף</answer>
+    <explanation lang="he">תעלת סואץ שבמצרים נפתחה ב-1869 וקיצרה מאוד את דרך הים בין אירופה לאסיה.</explanation>
+  </question>
+  <question id="bagrut_geography_070" level="2">
+    <prompt lang="he">אילו אוקיינוסים מחברת תעלת פנמה?</prompt>
+    <answer correct="false">ההודי והשקט</answer>
+    <answer correct="true">האטלנטי והשקט</answer>
+    <answer correct="false">האטלנטי וההודי</answer>
+    <answer correct="false">הארקטי והאטלנטי</answer>
+    <explanation lang="he">תעלת פנמה, שנפתחה ב-1914, חוסכת לאוניות את ההפלגה הארוכה סביב דרום אמריקה.</explanation>
+  </question>
+  <question id="bagrut_geography_071" level="2">
+    <prompt lang="he">באיזה אוקיינוס נמצא שקע מריאנה, המקום העמוק ביותר בים?</prompt>
+    <answer correct="true">האוקיינוס השקט</answer>
+    <answer correct="false">האוקיינוס האטלנטי</answer>
+    <answer correct="false">האוקיינוס ההודי</answer>
+    <answer correct="false">האוקיינוס הארקטי</answer>
+    <explanation lang="he">בשקע מריאנה, ממזרח לפיליפינים, העומק מגיע לכ-11 קילומטרים מתחת לפני הים.</explanation>
+  </question>
+  <question id="bagrut_geography_072" level="2">
+    <prompt lang="he">מהו ההר הגבוה ביותר באפריקה?</prompt>
+    <answer correct="false">הר קניה</answer>
+    <answer correct="false">רכס האטלס</answer>
+    <answer correct="true">קילימנג'רו</answer>
+    <answer correct="false">הר אררט</answer>
+    <explanation lang="he">הקילימנג'רו שבטנזניה הוא הר געש רדום, ופסגתו המושלגת מתנשאת לכ-5,900 מטר.</explanation>
+  </question>
+  <question id="bagrut_geography_073" level="2">
+    <prompt lang="he">מהו האי הגדול בעולם?</prompt>
+    <answer correct="false">מדגסקר</answer>
+    <answer correct="true">גרינלנד</answer>
+    <answer correct="false">בורנאו</answer>
+    <answer correct="false">בריטניה הגדולה</answer>
+    <explanation lang="he">גרינלנד, שרובה מכוסה קרח, היא האי הגדול בעולם; אוסטרליה נחשבת ליבשת ולא לאי.</explanation>
+  </question>
+  <question id="bagrut_geography_074" level="2">
+    <prompt lang="he">מה הסיבה העיקרית לעונות השנה?</prompt>
+    <answer correct="false">השינוי במרחק מהשמש</answer>
+    <answer correct="false">סיבוב כדור הארץ סביב צירו</answer>
+    <answer correct="false">תנועת הירח סביב כדור הארץ</answer>
+    <answer correct="true">הנטייה של ציר כדור הארץ</answer>
+    <explanation lang="he">בגלל נטיית הציר, כל חצי כדור מקבל קרינה ישירה יותר בחלק מהשנה; כשבצפון קיץ, בדרום חורף.</explanation>
+  </question>
+  <question id="bagrut_geography_075" level="2">
+    <prompt lang="he">על מה נשענת מערכת ה-GPS כדי לקבוע מיקום?</prompt>
+    <answer correct="true">על אותות מלוויינים</answer>
+    <answer correct="false">על מגדלי סלולר בלבד</answer>
+    <answer correct="false">על מצפן מגנטי</answer>
+    <answer correct="false">על מפות נייר</answer>
+    <explanation lang="he">מקלט GPS מחשב את מיקומו לפי הזמן שלוקח לאותות מכמה לוויינים להגיע אליו.</explanation>
+  </question>
+  <question id="bagrut_geography_076" level="2">
+    <prompt lang="he">מה מודד ברומטר?</prompt>
+    <answer correct="false">מהירות רוח</answer>
+    <answer correct="false">כמות גשם</answer>
+    <answer correct="true">לחץ אוויר</answer>
+    <answer correct="false">לחות באוויר</answer>
+    <explanation lang="he">ברומטר מודד לחץ אוויר; ירידה בלחץ מבשרת לעיתים קרובות על עננים וגשם.</explanation>
+  </question>
+  <question id="bagrut_geography_077" level="2">
+    <prompt lang="he">מהו ואדי (נחל אכזב)?</prompt>
+    <answer correct="false">נהר שזורם כל השנה</answer>
+    <answer correct="false">אגם מלוח במדבר</answer>
+    <answer correct="true">ערוץ שזורמים בו מים רק אחרי גשם</answer>
+    <answer correct="false">מעיין של מים חמים שנובע לאורך כל השנה</answer>
+    <explanation lang="he">נחלי אכזב במדבר יבשים רוב השנה, אך גשם עז עלול ליצור בהם שיטפון פתאומי ומסוכן.</explanation>
+  </question>
+  <question id="bagrut_geography_078" level="2">
+    <prompt lang="he">איזה גז שנפלט משריפת דלקים הוא הגורם העיקרי להתחממות הגלובלית?</prompt>
+    <answer correct="true">פחמן דו-חמצני</answer>
+    <answer correct="false">חמצן</answer>
+    <answer correct="false">חנקן</answer>
+    <answer correct="false">הליום</answer>
+    <explanation lang="he">שריפת פחם, נפט וגז מוסיפה לאוויר פחמן דו-חמצני, שלוכד חום ומגביר את אפקט החממה.</explanation>
+  </question>
+  <question id="bagrut_geography_079" level="2">
+    <prompt lang="he">מהי העיר המאוכלסת ביותר בישראל?</prompt>
+    <answer correct="false">תל אביב-יפו</answer>
+    <answer correct="true">ירושלים</answer>
+    <answer correct="false">חיפה</answer>
+    <answer correct="false">ראשון לציון</answer>
+    <explanation lang="he">בירושלים גרים יותר תושבים מבכל עיר אחרת בישראל, אף שגוש דן הוא המטרופולין הגדול.</explanation>
+  </question>
+  <question id="bagrut_geography_080" level="2">
+    <prompt lang="he">איזה נחל זורם דרך תל אביב אל הים התיכון?</prompt>
+    <answer correct="false">הקישון</answer>
+    <answer correct="false">נחל שורק</answer>
+    <answer correct="false">נחל אלכסנדר</answer>
+    <answer correct="true">הירקון</answer>
+    <explanation lang="he">הירקון נובע במעיינות ראש העין וזורם מערבה דרך תל אביב אל הים התיכון.</explanation>
+  </question>
+  <question id="bagrut_geography_081" level="3">
+    <prompt lang="he">אילו נחלים הם מקורות הירדן העיקריים?</prompt>
+    <answer correct="false">הירקון, הקישון ונחל אלכסנדר</answer>
+    <answer correct="true">הדן, החרמון (בניאס) והשניר</answer>
+    <answer correct="false">הארנון, הזרד והיבוק</answer>
+    <answer correct="false">החרוד, התבור והכזיב</answer>
+    <explanation lang="he">שלושת המקורות נובעים למרגלות החרמון ומתאחדים בעמק החולה לירדן העליון.</explanation>
+  </question>
+  <question id="bagrut_geography_082" level="3">
+    <prompt lang="he">איזה חלק משטחה של ישראל תופס הנגב?</prompt>
+    <answer correct="false">כעשירית</answer>
+    <answer correct="false">כרבע</answer>
+    <answer correct="false">כשליש</answer>
+    <answer correct="true">יותר ממחצית</answer>
+    <explanation lang="he">הנגב משתרע מאזור באר שבע ועד אילת ותופס כ-60% משטח המדינה, אך גרים בו מעט מתושביה.</explanation>
+  </question>
+  <question id="bagrut_geography_083" level="3">
+    <prompt lang="he">איך נוצר מכתש רמון?</prompt>
+    <answer correct="true">בסחיפה של שכבות סלע רכות</answer>
+    <answer correct="false">בפגיעה של מטאוריט</answer>
+    <answer correct="false">בהתפרצות אדירה של הר געש קדום</answer>
+    <answer correct="false">בחפירה של מחצבה</answer>
+    <explanation lang="he">מכתש נוצר כשנחל אחד מנקז את השטח וסוחף את השכבות הרכות שמתחת לסלע קשה; מכתש רמון הוא הגדול שבהם.</explanation>
+  </question>
+  <question id="bagrut_geography_084" level="3">
+    <prompt lang="he">מאיזה סלע בנויה בעיקר רמת הגולן?</prompt>
+    <answer correct="false">גיר</answer>
+    <answer correct="false">חול</answer>
+    <answer correct="true">בזלת</answer>
+    <answer correct="false">גרניט</answer>
+    <explanation lang="he">רמת הגולן נוצרה מזרמי לבה, ועל פניה פזורים חרוטים געשיים כמו הר בנטל והר אביטל.</explanation>
+  </question>
+  <question id="bagrut_geography_085" level="3">
+    <prompt lang="he">מהו ההר הגבוה ביותר בגליל העליון?</prompt>
+    <answer correct="false">הר תבור</answer>
+    <answer correct="true">הר מירון</answer>
+    <answer correct="false">הר הכרמל</answer>
+    <answer correct="false">הר גלבוע</answer>
+    <explanation lang="he">הר מירון מתנשא לכ-1,200 מטר, והוא ההר הגבוה ביותר בתחומי הקו הירוק.</explanation>
+  </question>
+  <question id="bagrut_geography_086" level="3">
+    <prompt lang="he">מהו שרב (חמסין)?</prompt>
+    <answer correct="true">מזג אוויר חם ויבש עם רוח מהמדבר</answer>
+    <answer correct="false">סערת גשמים שמגיעה מהים</answer>
+    <answer correct="false">רוח קרה שמגיעה מאירופה</answer>
+    <answer correct="false">ערפל בוקר כבד וסמיך במישור החוף</answer>
+    <explanation lang="he">שרב מופיע בעיקר באביב ובסתיו: הטמפרטורה עולה, הלחות יורדת ולעיתים האוויר מאובק.</explanation>
+  </question>
+  <question id="bagrut_geography_087" level="3">
+    <prompt lang="he">מה היה התפקיד המקורי של המוביל הארצי?</prompt>
+    <answer correct="false">להעביר מים מהים התיכון לים המלח</answer>
+    <answer correct="false">להוביל נפט מאילת לאשקלון</answer>
+    <answer correct="false">לנקז את ביצות החולה</answer>
+    <answer correct="true">להעביר מים מהכנרת למרכז ולדרום</answer>
+    <explanation lang="he">המוביל הארצי, שהושלם ב-1964, הוביל מים מהכנרת למרכז הארץ ולנגב, שבהם המים מעטים.</explanation>
+  </question>
+  <question id="bagrut_geography_088" level="3">
+    <prompt lang="he">מהו כיום המקור העיקרי של המים לשימוש ביתי בישראל?</prompt>
+    <answer correct="false">מי הכנרת</answer>
+    <answer correct="false">מי גשמים שנאספים בגגות</answer>
+    <answer correct="true">מי ים מותפלים</answer>
+    <answer correct="false">מי נהר הירדן</answer>
+    <explanation lang="he">מתקני התפלה גדולים לאורך חוף הים התיכון מספקים כיום את רוב המים לשימוש ביתי בישראל.</explanation>
+  </question>
+  <question id="bagrut_geography_089" level="3">
+    <prompt lang="he">פירמידת גילים בעלת בסיס רחב מאוד מעידה בדרך כלל על:</prompt>
+    <answer correct="false">תוחלת חיים גבוהה</answer>
+    <answer correct="true">ילודה גבוהה</answer>
+    <answer correct="false">הגירה רבה החוצה</answer>
+    <answer correct="false">אוכלוסייה מזדקנת</answer>
+    <explanation lang="he">בסיס רחב פירושו שיש הרבה ילדים צעירים, כפי שנפוץ במדינות מתפתחות עם ילודה גבוהה.</explanation>
+  </question>
+  <question id="bagrut_geography_090" level="3">
+    <prompt lang="he">מהו המע"ר (מרכז העסקים הראשי) בעיר?</prompt>
+    <answer correct="false">אזור התעשייה הכבדה</answer>
+    <answer correct="false">שכונת המגורים בפרברים</answer>
+    <answer correct="false">השטח החקלאי הפתוח שמסביב לעיר</answer>
+    <answer correct="true">אזור המשרדים, המסחר והשירותים</answer>
+    <explanation lang="he">המע"ר נמצא לרוב במרכז העיר ונגיש מאוד; מחירי הקרקע בו גבוהים, ולכן הבנייה בו גבוהה.</explanation>
+  </question>
+  <question id="bagrut_geography_091" level="3">
+    <prompt lang="he">לאיזה מגזר כלכלי שייכים בנקאות, חינוך ותיירות?</prompt>
+    <answer correct="true">המגזר השלישוני (שירותים)</answer>
+    <answer correct="false">המגזר הראשוני</answer>
+    <answer correct="false">המגזר השניוני (תעשייה וייצור)</answer>
+    <answer correct="false">המגזר החקלאי</answer>
+    <explanation lang="he">המגזר השלישוני מספק שירותים; במדינות מפותחות, כמו ישראל, רוב העובדים מועסקים בו.</explanation>
+  </question>
+  <question id="bagrut_geography_092" level="3">
+    <prompt lang="he">אילו תחומים משקלל מדד הפיתוח האנושי של האו"ם?</prompt>
+    <answer correct="false">צבא, שטח ואוכלוסייה</answer>
+    <answer correct="false">יצוא, יבוא ומטבע</answer>
+    <answer correct="true">בריאות, השכלה והכנסה</answer>
+    <answer correct="false">אקלים, מים ומזון</answer>
+    <explanation lang="he">מדד הפיתוח האנושי משלב תוחלת חיים, שנות לימוד והכנסה לנפש.</explanation>
+  </question>
+  <question id="bagrut_geography_093" level="3">
+    <prompt lang="he">מהו רכס ההרים הארוך ביותר על היבשה?</prompt>
+    <answer correct="false">ההימלאיה</answer>
+    <answer correct="true">האנדים</answer>
+    <answer correct="false">הרי הרוקי</answer>
+    <answer correct="false">האלפים</answer>
+    <explanation lang="he">האנדים משתרעים לאורך כ-7,000 ק"מ בצד המערבי של דרום אמריקה.</explanation>
+  </question>
+  <question id="bagrut_geography_094" level="3">
+    <prompt lang="he">איך נוצרו הרי ההימלאיה?</prompt>
+    <answer correct="true">בהתנגשות הלוח ההודי בלוח האירו-אסייתי</answer>
+    <answer correct="false">בהתפרצויות רבות של הרי געש פעילים</answer>
+    <answer correct="false">בסחיפה של קרחונים ענקיים לאורך מיליוני שנים</answer>
+    <answer correct="false">בהתרחקות של שני לוחות זה מזה</answer>
+    <explanation lang="he">הלוח ההודי נע צפונה ונדחק לתוך אסיה; ההתנגשות קימטה את הקרום, וההימלאיה ממשיכה להתרומם.</explanation>
+  </question>
+  <question id="bagrut_geography_095" level="3">
+    <prompt lang="he">אילו הרים נחשבים לגבול המקובל בין אירופה לאסיה?</prompt>
+    <answer correct="false">האלפים</answer>
+    <answer correct="false">הפירנאים</answer>
+    <answer correct="false">הקרפטים</answer>
+    <answer correct="true">הרי אורל</answer>
+    <explanation lang="he">הרי אורל ברוסיה, יחד עם נהר אורל, משמשים גבול מקובל בין אירופה לאסיה.</explanation>
+  </question>
+  <question id="bagrut_geography_096" level="3">
+    <prompt lang="he">מהו האגם הגדול בעולם בשטחו?</prompt>
+    <answer correct="false">אגם סופיריור</answer>
+    <answer correct="false">אגם ויקטוריה</answer>
+    <answer correct="true">הים הכספי</answer>
+    <answer correct="false">אגם באיקל</answer>
+    <explanation lang="he">הים הכספי, בין אירופה לאסיה, הוא אגם מלוח, ולמרות שמו אינו מחובר לאוקיינוס.</explanation>
+  </question>
+  <question id="bagrut_geography_097" level="3">
+    <prompt lang="he">מהו האגם העמוק בעולם?</prompt>
+    <answer correct="true">אגם באיקל</answer>
+    <answer correct="false">הים הכספי</answer>
+    <answer correct="false">אגם טנגניקה</answer>
+    <answer correct="false">אגם סופיריור</answer>
+    <explanation lang="he">אגם באיקל שבסיביר עמוק מ-1,600 מטר, והוא מכיל כחמישית ממי האגמים המתוקים שעל פני כדור הארץ.</explanation>
+  </question>
+  <question id="bagrut_geography_098" level="3">
+    <prompt lang="he">לאיזה ים נשפך נהר הדנובה?</prompt>
+    <answer correct="false">לים הצפוני</answer>
+    <answer correct="false">לים הבלטי</answer>
+    <answer correct="false">לים התיכון</answer>
+    <answer correct="true">לים השחור</answer>
+    <explanation lang="he">הדנובה זורם מגרמניה מזרחה דרך מרכז אירופה ונשפך לים השחור בדלתה רחבה.</explanation>
+  </question>
+  <question id="bagrut_geography_099" level="3">
+    <prompt lang="he">לאיזה נהר יש ספיקת המים הגדולה בעולם?</prompt>
+    <answer correct="false">הנילוס</answer>
+    <answer correct="true">האמזונס</answer>
+    <answer correct="false">היאנגצה</answer>
+    <answer correct="false">המיסיסיפי</answer>
+    <explanation lang="he">האמזונס מזרים לאוקיינוס יותר מים מכל נהר אחר, יותר מכמה מהנהרות הבאים אחריו יחד.</explanation>
+  </question>
+  <question id="bagrut_geography_100" level="3">
+    <prompt lang="he">מהו "צל גשם"?</prompt>
+    <answer correct="false">אזור גשום במיוחד בפסגת ההר הגבוה</answer>
+    <answer correct="false">ענן גשם נמוך</answer>
+    <answer correct="true">אזור יבש בצד ההר שמוגן מהרוח הלחה</answer>
+    <answer correct="false">צל שמטילים ענני גשם</answer>
+    <explanation lang="he">אוויר לח מוריד גשם במעלה ההר ויורד יבש בצד השני; כך נוצר מדבר יהודה ממזרח להרי יהודה.</explanation>
+  </question>
+  <question id="bagrut_geography_101" level="3">
+    <prompt lang="he">באיזה קו רוחב בערך עובר חוג הסרטן?</prompt>
+    <answer correct="true">23.4° צפון</answer>
+    <answer correct="false">0°</answer>
+    <answer correct="false">66.6° צפון</answer>
+    <answer correct="false">23.4° דרום</answer>
+    <explanation lang="he">חוג הסרטן הוא הקו הצפוני ביותר שבו השמש יכולה לעמוד בדיוק מעל הראש בצהריים, ביום ההיפוך הקיצי.</explanation>
+  </question>
+  <question id="bagrut_geography_102" level="3">
+    <prompt lang="he">מה מאפיין את יום השוויון (אקווינוקס)?</prompt>
+    <answer correct="false">היום הארוך ביותר בשנה בצפון</answer>
+    <answer correct="true">יום ולילה שווים בערך בכל העולם</answer>
+    <answer correct="false">הלילה הארוך ביותר בשנה בחצי הכדור הצפוני</answer>
+    <answer correct="false">ליקוי חמה מלא בקו המשווה</answer>
+    <explanation lang="he">בימי השוויון, בסביבות 20 במרץ ו-22 בספטמבר, השמש עומדת מעל קו המשווה.</explanation>
+  </question>
+  <question id="bagrut_geography_103" level="3">
+    <prompt lang="he">כמה מעלות אורך מתאימות להפרש של שעה אחת בזמן השמש?</prompt>
+    <answer correct="false">1°</answer>
+    <answer correct="false">10°</answer>
+    <answer correct="true">15°</answer>
+    <answer correct="false">30°</answer>
+    <explanation lang="he">כדור הארץ מסתובב 360° ב-24 שעות, כלומר 15° בכל שעה; זה הבסיס לאזורי הזמן.</explanation>
+  </question>
+  <question id="bagrut_geography_104" level="3">
+    <prompt lang="he">סמוך לאיזה קו אורך עובר קו התאריך הבינלאומי?</prompt>
+    <answer correct="false">0°</answer>
+    <answer correct="false">90° מזרח</answer>
+    <answer correct="false">90° מערב</answer>
+    <answer correct="true">180°</answer>
+    <explanation lang="he">קו התאריך עובר בעיקר לאורך קו 180° באוקיינוס השקט; מי שחוצה אותו מערבה מוסיף יום ללוח.</explanation>
+  </question>
+  <question id="bagrut_geography_105" level="3">
+    <prompt lang="he">במפה בקנה מידה 1:50,000, מהו המרחק בשטח שמייצגים 4 ס"מ במפה?</prompt>
+    <answer correct="true">2 קילומטרים</answer>
+    <answer correct="false">200 מטר</answer>
+    <answer correct="false">20 קילומטרים</answer>
+    <answer correct="false">500 מטר</answer>
+    <explanation lang="he">כל סנטימטר מייצג 50,000 ס"מ, כלומר 500 מטר; ארבעה סנטימטרים הם 2,000 מטר.</explanation>
+  </question>
+  <question id="bagrut_geography_106" level="3">
+    <prompt lang="he">מהו האזימוט (כיוון במעלות מהצפון) של המזרח?</prompt>
+    <answer correct="false">0°</answer>
+    <answer correct="true">90°</answer>
+    <answer correct="false">180°</answer>
+    <answer correct="false">270°</answer>
+    <explanation lang="he">אזימוט נמדד בכיוון השעון מהצפון: צפון 0°, מזרח 90°, דרום 180° ומערב 270°.</explanation>
+  </question>
+  <question id="bagrut_geography_107" level="3">
+    <prompt lang="he">איזה מזג אוויר קשור בדרך כלל לאזור של לחץ אוויר נמוך?</prompt>
+    <answer correct="false">שמיים בהירים ויציבים</answer>
+    <answer correct="false">קור יבש וצלול</answer>
+    <answer correct="true">עננים ומשקעים</answer>
+    <answer correct="false">שרב חם ויבש</answer>
+    <explanation lang="he">בשקע ברומטרי האוויר עולה ומתקרר, אדי המים מתעבים, ונוצרים עננים וגשם.</explanation>
+  </question>
+  <question id="bagrut_geography_108" level="3">
+    <prompt lang="he">לאיזה כיוון נושבת הרוח, ככלל?</prompt>
+    <answer correct="false">מלחץ נמוך ללחץ גבוה</answer>
+    <answer correct="false">תמיד מהים אל היבשה</answer>
+    <answer correct="false">תמיד ממערב למזרח</answer>
+    <answer correct="true">מלחץ גבוה ללחץ נמוך</answer>
+    <explanation lang="he">הפרשי לחץ מניעים את האוויר מאזור הלחץ הגבוה לאזור הלחץ הנמוך; ככל שההפרש גדול, הרוח חזקה.</explanation>
+  </question>
+  <question id="bagrut_geography_109" level="3">
+    <prompt lang="he">מה ההבדל בין הוריקן לטייפון?</prompt>
+    <answer correct="true">רק השם, לפי האזור שבו הם נוצרים</answer>
+    <answer correct="false">הוריקן נוצר תמיד מעל היבשה</answer>
+    <answer correct="false">טייפון הוא סוג של סופת שלגים קשה</answer>
+    <answer correct="false">הוריקן תמיד חלש מטייפון</answer>
+    <explanation lang="he">שניהם ציקלונים טרופיים: באטלנטי ובצפון-מזרח השקט קוראים להם הוריקן, ובצפון-מערב השקט טייפון.</explanation>
+  </question>
+  <question id="bagrut_geography_110" level="3">
+    <prompt lang="he">מה קורה בבלייה של קפיאה והפשרה?</prompt>
+    <answer correct="false">חומצה בגשם ממיסה את הסלע לאט</answer>
+    <answer correct="true">מים בסדקים קופאים, מתרחבים ומבקיעים סלע</answer>
+    <answer correct="false">שורשי צמחים מפרקים את הקרקע</answer>
+    <answer correct="false">רוח חזקה שוחקת את הסלע בעזרת גרגרי חול דקים</answer>
+    <explanation lang="he">זו בלייה מכנית: המים מתרחבים בכ-9% כשהם קופאים, ובכל מחזור הסדק מתרחב.</explanation>
+  </question>
+  <question id="bagrut_geography_111" level="3">
+    <prompt lang="he">מה יוצר עמק בצורת U?</prompt>
+    <answer correct="false">נהר</answer>
+    <answer correct="false">רוח</answer>
+    <answer correct="true">קרחון</answer>
+    <answer correct="false">גלי ים</answer>
+    <explanation lang="he">קרחון כבד גורף את קרקעית העמק ואת דפנותיו ויוצר עמק רחב בצורת U; נהר חוצב לרוב עמק בצורת V.</explanation>
+  </question>
+  <question id="bagrut_geography_112" level="3">
+    <prompt lang="he">מה יוצר דיונות חול?</prompt>
+    <answer correct="false">זרמי ים חזקים לאורך החוף</answer>
+    <answer correct="false">קרחונים שנעים במורד העמק</answer>
+    <answer correct="false">התפרצויות של הרי געש</answer>
+    <answer correct="true">שקיעה של חול שהרוח נושאת</answer>
+    <explanation lang="he">הרוח מסיעה גרגרי חול ומשקיעה אותם כשהיא נחלשת, וכך נערמות דיונות, כמו בחולות ניצנה ובחולות החוף.</explanation>
+  </question>
+  <question id="bagrut_geography_113" level="3">
+    <prompt lang="he">מי הציע לראשונה את תאוריית נדידת היבשות ואת יבשת-העל פנגיאה?</prompt>
+    <answer correct="true">אלפרד וגנר</answer>
+    <answer correct="false">צ'רלס דרווין</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <answer correct="false">אלכסנדר פון הומבולדט</answer>
+    <explanation lang="he">וגנר הציע ב-1912 שהיבשות היו פעם יבשה אחת, פנגיאה, ונדדו לאט; תורת הלוחות הסבירה זאת מאוחר יותר.</explanation>
+  </question>
+  <question id="bagrut_geography_114" level="3">
+    <prompt lang="he">עד היכן משתרע השבר הסורי-אפריקני דרומה?</prompt>
+    <answer correct="false">עד חצי האי ערב</answer>
+    <answer correct="true">עד מזרח אפריקה</answer>
+    <answer correct="false">עד מרוקו</answer>
+    <answer correct="false">עד הים התיכון</answer>
+    <explanation lang="he">השבר משתרע מדרום טורקיה, דרך בקע הירדן, ים המלח והערבה וים סוף, ועד עמקי השבר של מזרח אפריקה.</explanation>
+  </question>
+  <question id="bagrut_geography_115" level="3">
+    <prompt lang="he">מהו הגורם העיקרי לירידת מפלס ים המלח?</prompt>
+    <answer correct="false">רעידות אדמה תכופות</answer>
+    <answer correct="false">התחממות האקלים בלבד</answer>
+    <answer correct="true">הטיית מי הירדן ותעשיית המינרלים</answer>
+    <answer correct="false">זרימה של מימיו אל ים סוף דרך הערבה</answer>
+    <explanation lang="he">רוב מי הירדן נלקחים לשימוש לפני שהם מגיעים לים, ומפעלי המינרלים מאדים מים בבריכות האידוי.</explanation>
+  </question>
+  <question id="bagrut_geography_116" level="3">
+    <prompt lang="he">בין אילו אזורים שוכן עמק יזרעאל?</prompt>
+    <answer correct="false">בין הנגב לערבה</answer>
+    <answer correct="false">בין השפלה להרי יהודה</answer>
+    <answer correct="false">בין מישור החוף המרכזי להרי השומרון</answer>
+    <answer correct="true">בין הגליל התחתון לשומרון ולגלבוע</answer>
+    <explanation lang="he">עמק יזרעאל הוא עמק פורה שמפריד בין הגליל התחתון בצפון לבין הכרמל, הרי השומרון והגלבוע בדרום.</explanation>
+  </question>
+  <question id="bagrut_geography_117" level="3">
+    <prompt lang="he">מהי השפלה?</prompt>
+    <answer correct="true">גבעות נמוכות בין מישור החוף להרי יהודה</answer>
+    <answer correct="false">החלק הנמוך ביותר בבקע ים המלח ובערבה כולה</answer>
+    <answer correct="false">עמק פורה בלב הגליל העליון</answer>
+    <answer correct="false">מישור חולי רחב סמוך לאילת</answer>
+    <explanation lang="he">השפלה היא חגורה של גבעות נמוכות, ובה ערים כמו בית שמש וקריית גת.</explanation>
+  </question>
+  <question id="bagrut_geography_118" level="3">
+    <prompt lang="he">מדוע ישראל היא נתיב חשוב לנדידת ציפורים?</prompt>
+    <answer correct="false">כי רוב שטחה מכוסה ביערות עבותים ועתיקים מאוד</answer>
+    <answer correct="true">כי היא גשר יבשתי בין אפריקה לאירופה ואסיה</answer>
+    <answer correct="false">כי היא מבודדת מכל צדדיה בים</answer>
+    <answer correct="false">כי אין בה טורפים כלל</answer>
+    <explanation lang="he">ציפורים דואות נמנעות מלחצות ים פתוח, ולכן מאות מיליוני ציפורים עוברות מעל ישראל באביב ובסתיו.</explanation>
+  </question>
+  <question id="bagrut_geography_119" level="3">
+    <prompt lang="he">מה הייתה מטרה מרכזית של הקמת עיירות הפיתוח בשנות ה-50?</prompt>
+    <answer correct="false">הרחבת תל אביב לכל הכיוונים</answer>
+    <answer correct="false">פיתוח החקלאות במרכז הארץ</answer>
+    <answer correct="true">פיזור האוכלוסייה לאזורי הספר</answer>
+    <answer correct="false">הקמת נמלים חדשים לאורך כל החוף</answer>
+    <explanation lang="he">עיירות כמו דימונה, ירוחם וקריית שמונה הוקמו כדי ליישב את הפריפריה ולקלוט עולים.</explanation>
+  </question>
+  <question id="bagrut_geography_120" level="3">
+    <prompt lang="he">מהו הקיבוץ הראשון, שנוסד ב-1910?</prompt>
+    <answer correct="false">נהלל</answer>
+    <answer correct="false">עין חרוד</answer>
+    <answer correct="false">מרחביה</answer>
+    <answer correct="true">דגניה</answer>
+    <explanation lang="he">דגניה הוקמה ב-1910 לחוף הכנרת ונחשבת ל"אם הקבוצות".</explanation>
+  </question>
+  <question id="bagrut_geography_121" level="4">
+    <prompt lang="he">מה נעשה בעמק החולה בשנות ה-50?</prompt>
+    <answer correct="true">ייבוש האגם והביצות לטובת חקלאות</answer>
+    <answer correct="false">הקמת סכר ענק על נהר הירדן העליון</answer>
+    <answer correct="false">הקמת עיר גדולה במרכז העמק</answer>
+    <answer correct="false">פתיחת מכרות של מינרלים</answer>
+    <explanation lang="he">הייבוש פגע במערכת האקולוגית, ובשנות ה-90 הוצף מחדש חלק מהשטח באגמון החולה.</explanation>
+  </question>
+  <question id="bagrut_geography_122" level="4">
+    <prompt lang="he">בערך באיזה גובה נמצאים פני הכנרת?</prompt>
+    <answer correct="false">כ-210 מטר מעל פני הים</answer>
+    <answer correct="true">כ-210 מטר מתחת לפני הים</answer>
+    <answer correct="false">כ-430 מטר מתחת לפני הים</answer>
+    <answer correct="false">בגובה פני הים</answer>
+    <explanation lang="he">פני הכנרת נמצאים כ-210 מטר מתחת לפני הים, והמפלס משתנה לפי כמות הגשמים והשאיבה.</explanation>
+  </question>
+  <question id="bagrut_geography_123" level="4">
+    <prompt lang="he">למה משמשים רוב מי הקולחין (שפכים מטוהרים) בישראל?</prompt>
+    <answer correct="false">לשתייה</answer>
+    <answer correct="false">לקירור תחנות כוח</answer>
+    <answer correct="true">להשקיה בחקלאות</answer>
+    <answer correct="false">להזרמה לים המלח</answer>
+    <explanation lang="he">ישראל מטהרת וממחזרת את רוב השפכים שלה, בשיעור מהגבוהים בעולם, ומשתמשת בהם בעיקר להשקיה חקלאית.</explanation>
+  </question>
+  <question id="bagrut_geography_124" level="4">
+    <prompt lang="he">בין אילו לוחות עובר העתק ים המלח?</prompt>
+    <answer correct="false">הלוח האירו-אסייתי והלוח ההודי</answer>
+    <answer correct="false">הלוח הצפון אמריקני והלוח של האוקיינוס השקט</answer>
+    <answer correct="false">הלוח האפריקני והלוח האנטארקטי</answer>
+    <answer correct="true">הלוח האפריקני (תת-לוח סיני) והלוח הערבי</answer>
+    <explanation lang="he">העתק ים המלח הוא גבול טרנספורם: הלוחות גולשים זה לצד זה, ולכן יש לאורכו רעידות אדמה.</explanation>
+  </question>
+  <question id="bagrut_geography_125" level="4">
+    <prompt lang="he">מה גורם להיווצרות בולענים לחופי ים המלח?</prompt>
+    <answer correct="false">פגיעת מטאוריטים</answer>
+    <answer correct="false">פעילות געשית</answer>
+    <answer correct="false">בורות עמוקים שחפרו בני אדם במשך שנים</answer>
+    <answer correct="true">המסת שכבות מלח קבורות במי תהום</answer>
+    <explanation lang="he">כשהים נסוג, מי תהום מתוקים מגיעים לשכבות מלח קבורות וממיסים אותן, והקרקע שמעליהן קורסת.</explanation>
+  </question>
+  <question id="bagrut_geography_126" level="4">
+    <prompt lang="he">בין אילו קווי רוחב בערך שוכנת ישראל?</prompt>
+    <answer correct="false">בין 10° ל-15° צפון</answer>
+    <answer correct="false">בין 40° ל-45° צפון</answer>
+    <answer correct="true">בין 29.5° ל-33.3° צפון</answer>
+    <answer correct="false">בין 29.5° ל-33.3° דרום</answer>
+    <explanation lang="he">מאילת ועד מטולה ישראל משתרעת על כ-4 מעלות רוחב, באזור המעבר בין האקלים הים-תיכוני לאקלים המדברי.</explanation>
+  </question>
+  <question id="bagrut_geography_127" level="4">
+    <prompt lang="he">איזו קרקע אופיינית לצפון הנגב, באזור באר שבע?</prompt>
+    <answer correct="true">לס</answer>
+    <answer correct="false">טרה רוסה</answer>
+    <answer correct="false">קרקע בזלתית</answer>
+    <answer correct="false">חרסית ביצתית</answer>
+    <explanation lang="he">לס הוא קרקע דקת גרגר שהרוח הביאה מהמדבריות; כשהוא רטוב נוצר עליו קרום שמגביר נגר ושיטפונות.</explanation>
+  </question>
+  <question id="bagrut_geography_128" level="4">
+    <prompt lang="he">איזה מאגר מי תהום מתמלא בעיקר מגשם שיורד על הרי יהודה ושומרון?</prompt>
+    <answer correct="false">אקוויפר החוף</answer>
+    <answer correct="true">אקוויפר ההר</answer>
+    <answer correct="false">אקוויפר הערבה</answer>
+    <answer correct="false">אקוויפר הגליל המערבי</answer>
+    <explanation lang="he">אקוויפר ההר נמצא בסלעי גיר ודולומיט סדוקים; הגשם מחלחל אליו בגב ההר, והמים זורמים מערבה ומזרחה.</explanation>
+  </question>
+  <question id="bagrut_geography_129" level="4">
+    <prompt lang="he">מהו המושב הראשון, שנוסד ב-1921 בעמק יזרעאל?</prompt>
+    <answer correct="false">דגניה</answer>
+    <answer correct="false">עין חרוד</answer>
+    <answer correct="false">כנרת</answer>
+    <answer correct="true">נהלל</answer>
+    <explanation lang="he">בנהלל, שתוכנן בצורה מעגלית, כל משפחה עיבדה משק משלה, והקנייה והשיווק נעשו במשותף.</explanation>
+  </question>
+  <question id="bagrut_geography_130" level="4">
+    <prompt lang="he">מאיזה אזור הגיע גל העלייה הגדול של שנות ה-90?</prompt>
+    <answer correct="false">צפון אפריקה</answer>
+    <answer correct="true">ברית המועצות לשעבר</answer>
+    <answer correct="false">צפון אמריקה</answer>
+    <answer correct="false">תימן</answer>
+    <explanation lang="he">בשנות ה-90 עלו מברית המועצות לשעבר כמיליון איש, והם הגדילו את אוכלוסיית ישראל בכחמישית.</explanation>
+  </question>
+  <question id="bagrut_geography_131" level="4">
+    <prompt lang="he">מה מאפיין את השלב השני במודל המעבר הדמוגרפי?</prompt>
+    <answer correct="true">התמותה יורדת והילודה נשארת גבוהה</answer>
+    <answer correct="false">ילודה ותמותה נמוכות</answer>
+    <answer correct="false">הילודה יורדת אל מתחת לתמותה</answer>
+    <answer correct="false">ילודה ותמותה גבוהות ויציבות לאורך זמן</answer>
+    <explanation lang="he">בשלב השני שיפור ברפואה, בתזונה ובתברואה מוריד את התמותה, ולכן האוכלוסייה גדלה מהר.</explanation>
+  </question>
+  <question id="bagrut_geography_132" level="4">
+    <prompt lang="he">מהו בערך שיעור הפריון הדרוש כדי שאוכלוסייה תשמור על גודלה בלי הגירה?</prompt>
+    <answer correct="false">1.2 ילדים לאישה</answer>
+    <answer correct="false">1.6 ילדים לאישה</answer>
+    <answer correct="true">2.1 ילדים לאישה</answer>
+    <answer correct="false">3.5 ילדים לאישה</answer>
+    <explanation lang="he">שיעור של כ-2.1 מחליף את שני ההורים, וה-0.1 הנוסף מפצה על ילדים שאינם מגיעים לבגרות.</explanation>
+  </question>
+  <question id="bagrut_geography_133" level="4">
+    <prompt lang="he">מה הייתה "המהפכה הירוקה" של שנות ה-60?</prompt>
+    <answer correct="false">מעבר לאנרגיה סולארית</answer>
+    <answer correct="false">מחאה נגד כריתת יערות</answer>
+    <answer correct="false">מעבר מלא לחקלאות אורגנית ללא דשנים</answer>
+    <answer correct="true">זנים עתירי יבול, דשנים והשקיה</answer>
+    <explanation lang="he">זנים חדשים של חיטה ואורז, יחד עם דשנים והשקיה, הגדילו מאוד את היבולים, בעיקר בהודו ובמקסיקו.</explanation>
+  </question>
+  <question id="bagrut_geography_134" level="4">
+    <prompt lang="he">מהי ג'נטריפיקציה?</prompt>
+    <answer correct="false">הריסת שכונה ותיקה כדי לסלול כביש מהיר</answer>
+    <answer correct="true">כניסת אוכלוסייה מבוססת לשכונה ותיקה</answer>
+    <answer correct="false">בנייה של עיר חדשה במדבר</answer>
+    <answer correct="false">פיזור האוכלוסייה לאזורי הספר</answer>
+    <explanation lang="he">בג'נטריפיקציה השכונה משתפרת, אבל המחירים עולים, ותושבים ותיקים עלולים להידחק החוצה.</explanation>
+  </question>
+  <question id="bagrut_geography_135" level="4">
+    <prompt lang="he">מהו "אי חום עירוני"?</prompt>
+    <answer correct="true">עיר חמה יותר מהשטח הכפרי שסביבה</answer>
+    <answer correct="false">אי חם באזור הטרופי</answer>
+    <answer correct="false">אזור תעשייה שנמצא לחוף הים התיכון</answer>
+    <answer correct="false">שטח מדברי שנמצא בתוך עיר</answer>
+    <explanation lang="he">אספלט, בטון, מזגנים ומיעוט צמחייה גורמים לעיר לאגור חום, בעיקר בלילה.</explanation>
+  </question>
+  <question id="bagrut_geography_136" level="4">
+    <prompt lang="he">מהו פרבור?</prompt>
+    <answer correct="false">מעבר של משפחות מהפרברים אל מרכז העיר</answer>
+    <answer correct="false">הקמת חוות חקלאיות בתוך העיר</answer>
+    <answer correct="true">מעבר של אוכלוסייה ממרכז העיר לשוליה</answer>
+    <answer correct="false">הריסת בתים ישנים בשכונה</answer>
+    <explanation lang="he">רכב פרטי ותחבורה טובה מאפשרים לגור בפרברים שקטים ומרווחים ולעבוד במרכז העיר.</explanation>
+  </question>
+  <question id="bagrut_geography_137" level="4">
+    <prompt lang="he">מדוע תאגידים רבים מעבירים ייצור למדינות מתפתחות?</prompt>
+    <answer correct="false">כדי לשלם מסים גבוהים יותר</answer>
+    <answer correct="false">כי יש שם פחות קונים</answer>
+    <answer correct="false">כדי להרחיק את הייצור מחומרי הגלם</answer>
+    <answer correct="true">בגלל עלות עבודה נמוכה יותר</answer>
+    <explanation lang="he">העברת ייצור לחו"ל (אאוטסורסינג ואופשורינג) חוסכת עלויות עבודה, והיא חלק מרכזי בגלובליזציה.</explanation>
+  </question>
+  <question id="bagrut_geography_138" level="4">
+    <prompt lang="he">איזו פעילות משויכת למגזר הרבעוני?</prompt>
+    <answer correct="false">כריית פחם</answer>
+    <answer correct="true">מחקר ופיתוח טכנולוגי</answer>
+    <answer correct="false">ייצור של טקסטיל במפעלים</answer>
+    <answer correct="false">דיג בים הפתוח</answer>
+    <explanation lang="he">המגזר הרבעוני מבוסס על ידע ומידע, כמו מחקר, פיתוח תוכנה וייעוץ, והוא חזק במיוחד בישראל.</explanation>
+  </question>
+  <question id="bagrut_geography_139" level="4">
+    <prompt lang="he">מהו המדבר הגדול בעולם, כשמביאים בחשבון גם מדבריות קרים?</prompt>
+    <answer correct="true">אנטארקטיקה</answer>
+    <answer correct="false">הסהרה</answer>
+    <answer correct="false">מדבר גובי</answer>
+    <answer correct="false">המדבר הערבי</answer>
+    <explanation lang="he">באנטארקטיקה יורדים מעט מאוד משקעים בשנה, ולכן היא מדבר, הגדול בעולם.</explanation>
+  </question>
+  <question id="bagrut_geography_140" level="4">
+    <prompt lang="he">מהו המדבר היבש ביותר בעולם שאינו קוטבי?</prompt>
+    <answer correct="false">הסהרה</answer>
+    <answer correct="false">מדבר הנגב</answer>
+    <answer correct="true">מדבר אטקמה</answer>
+    <answer correct="false">מדבר קלהארי</answer>
+    <explanation lang="he">במדבר אטקמה שבצ'ילה יש תחנות מדידה שבהן כמעט לא נמדד גשם במשך שנים.</explanation>
+  </question>
+  <question id="bagrut_geography_141" level="4">
+    <prompt lang="he">איך נקרא גשם שנוצר כשרוח לחה נאלצת לטפס במעלה הר?</prompt>
+    <answer correct="false">גשם הסעה</answer>
+    <answer correct="false">גשם חזיתי</answer>
+    <answer correct="false">גשם מלאכותי</answer>
+    <answer correct="true">גשם תבליטי (אורוגרפי)</answer>
+    <explanation lang="he">האוויר מתקרר בעלייה, האדים מתעבים, והמדרון הפונה לרוח מקבל גשם רב, כמו בגליל המערבי ובכרמל.</explanation>
+  </question>
+  <question id="bagrut_geography_142" level="4">
+    <prompt lang="he">איזה סוג גשם נפוץ אחר הצהריים באזורים טרופיים?</prompt>
+    <answer correct="false">גשם תבליטי</answer>
+    <answer correct="true">גשם הסעה</answer>
+    <answer correct="false">גשם חזיתי</answer>
+    <answer correct="false">גשם קפוא</answer>
+    <explanation lang="he">השמש מחממת את הקרקע בבוקר, אוויר חם ולח עולה במהירות, ואחר הצהריים נוצרים ענני סערה וממטרים.</explanation>
+  </question>
+  <question id="bagrut_geography_143" level="4">
+    <prompt lang="he">מה קורה מצפון לחוג הארקטי ביום ההיפוך הקיצי?</prompt>
+    <answer correct="true">השמש אינה שוקעת כל היממה</answer>
+    <answer correct="false">השמש אינה זורחת כלל</answer>
+    <answer correct="false">היום והלילה שווים</answer>
+    <answer correct="false">השמש עומדת מעל הראש בצהריים</answer>
+    <explanation lang="he">מצפון לחוג הארקטי (כ-66.6° צפון) יש בקיץ "שמש של חצות", ובחורף ימים שבהם השמש אינה זורחת.</explanation>
+  </question>
+  <question id="bagrut_geography_144" level="4">
+    <prompt lang="he">כשבגריניץ' השעה 12:00 בצהריים (זמן שמש), מה השעה בקו אורך 30° מזרח?</prompt>
+    <answer correct="false">10:00</answer>
+    <answer correct="false">12:30</answer>
+    <answer correct="true">14:00</answer>
+    <answer correct="false">18:00</answer>
+    <explanation lang="he">כל 15° מזרחה מוסיפים שעה, כי השמש מגיעה לשם מוקדם יותר; 30° הם שעתיים, ולכן 14:00.</explanation>
+  </question>
+  <question id="bagrut_geography_145" level="4">
+    <prompt lang="he">בערך כמה קילומטרים יש במעלת רוחב אחת?</prompt>
+    <answer correct="false">11 ק"מ</answer>
+    <answer correct="false">50 ק"מ</answer>
+    <answer correct="false">1,000 ק"מ</answer>
+    <answer correct="true">111 ק"מ</answer>
+    <explanation lang="he">היקף כדור הארץ כ-40,000 ק"מ; חלוקה ב-360 מעלות נותנת כ-111 ק"מ למעלה.</explanation>
+  </question>
+  <question id="bagrut_geography_146" level="4">
+    <prompt lang="he">מה מציגה מפה בקנה מידה גדול, כמו 1:10,000?</prompt>
+    <answer correct="false">שטח גדול מאוד בפירוט מועט</answer>
+    <answer correct="true">שטח קטן יחסית בפירוט רב</answer>
+    <answer correct="false">את כל כדור הארץ במפה אחת</answer>
+    <answer correct="false">רק קווי גובה בלי סמלים אחרים</answer>
+    <explanation lang="he">ככל שהמכנה קטן יותר, קנה המידה גדול יותר: כל ס"מ מייצג מרחק קצר, ולכן רואים פרטים רבים.</explanation>
+  </question>
+  <question id="bagrut_geography_147" level="4">
+    <prompt lang="he">מה מעוות היטל מרקטור באופן הבולט ביותר?</prompt>
+    <answer correct="true">את גודל השטחים הקרובים לקטבים</answer>
+    <answer correct="false">את הצורה ואת האורך של קו המשווה</answer>
+    <answer correct="false">את כיווני המצפן</answer>
+    <answer correct="false">את גובה ההרים</answer>
+    <explanation lang="he">במפת מרקטור גרינלנד נראית כמעט בגודל אפריקה, אף שאפריקה גדולה ממנה פי 14 בערך.</explanation>
+  </question>
+  <question id="bagrut_geography_148" level="4">
+    <prompt lang="he">מהי מערכת מידע גאוגרפי (GIS)?</prompt>
+    <answer correct="false">מצלמה שמותקנת על לוויין</answer>
+    <answer correct="true">מערכת ממוחשבת לניתוח מידע מרחבי</answer>
+    <answer correct="false">מכשיר ידני שמודד גובה</answer>
+    <answer correct="false">תוכנה שמשמשת רק לניווט ברכבים פרטיים</answer>
+    <explanation lang="he">ב-GIS מניחים שכבות מידע זו על זו, כמו כבישים, אוכלוסייה וקרקעות, ומנתחים את הקשרים ביניהן.</explanation>
+  </question>
+  <question id="bagrut_geography_149" level="4">
+    <prompt lang="he">לאן מסיט אפקט קוריוליס רוחות בחצי הכדור הצפוני?</prompt>
+    <answer correct="false">שמאלה</answer>
+    <answer correct="false">כלפי מעלה</answer>
+    <answer correct="true">ימינה</answer>
+    <answer correct="false">הוא אינו מסיט אותן</answer>
+    <explanation lang="he">סיבוב כדור הארץ מסיט אוויר נע ימינה בחצי הכדור הצפוני ושמאלה בדרומי, ולכן סופות מסתחררות.</explanation>
+  </question>
+  <question id="bagrut_geography_150" level="4">
+    <prompt lang="he">בערך בכמה מעלות יורדת הטמפרטורה בכל עלייה של 1,000 מטר?</prompt>
+    <answer correct="false">כ-1°</answer>
+    <answer correct="false">כ-15°</answer>
+    <answer correct="false">כ-30°</answer>
+    <answer correct="true">כ-6.5°</answer>
+    <explanation lang="he">בממוצע האוויר מתקרר בכ-6.5° לכל קילומטר, ולכן בירושלים קר יותר מבתל אביב, ובחרמון יורד שלג.</explanation>
+  </question>
+  <question id="bagrut_geography_151" level="4">
+    <prompt lang="he">איזה תהליך יוצר מערות נטיפים בסלעי גיר, כמו מערת שורק?</prompt>
+    <answer correct="true">המסה של הגיר במים חומציים מעט</answer>
+    <answer correct="false">קפיאה והפשרה של מים בתוך סדקים</answer>
+    <answer correct="false">פעילות געשית מתחת לפני השטח</answer>
+    <answer correct="false">שחיקה של הסלע בידי הרוח</answer>
+    <explanation lang="he">מי גשם שספגו פחמן דו-חמצני ממיסים גיר ויוצרים תופעות קארסט: מערות, נטיפים וזקיפים.</explanation>
+  </question>
+  <question id="bagrut_geography_152" level="4">
+    <prompt lang="he">איך נוצר אגם פרסה?</prompt>
+    <answer correct="false">הר געש קורס ולועו מתמלא במי גשם</answer>
+    <answer correct="true">נהר מתפתל מנתק את אחד מפיתוליו</answer>
+    <answer correct="false">גוש קרח גדול נמס בעמק</answer>
+    <answer correct="false">בונים בונים סכר על הנחל</answer>
+    <explanation lang="he">בפיתול הנהר הזרם סוחף בגדה החיצונית ומשקיע בפנימית, עד שצוואר הפיתול נפרץ והלולאה מנותקת.</explanation>
+  </question>
+  <question id="bagrut_geography_153" level="4">
+    <prompt lang="he">מהו פיורד, כמו אלה שבנורווגיה?</prompt>
+    <answer correct="false">דלתא רחבה של נהר</answer>
+    <answer correct="false">מפרץ רדוד וחולי</answer>
+    <answer correct="true">עמק קרחוני עמוק שהוצף בים</answer>
+    <answer correct="false">שונית אלמוגים</answer>
+    <explanation lang="he">קרחונים חצבו עמקים עמוקים; כשהקרח נסוג ופני הים עלו, הים חדר לתוכם.</explanation>
+  </question>
+  <question id="bagrut_geography_154" level="4">
+    <prompt lang="he">איזה סוג גבול לוחות הוא הרכס המרכז-אטלנטי?</prompt>
+    <answer correct="false">גבול מתכנס</answer>
+    <answer correct="false">גבול טרנספורם</answer>
+    <answer correct="false">אזור הפחתה</answer>
+    <answer correct="true">גבול מתרחק</answer>
+    <explanation lang="he">ברכס המרכז-אטלנטי הלוחות מתרחקים, מאגמה עולה ונוצרת קרקעית ים חדשה, והאוקיינוס מתרחב לאט.</explanation>
+  </question>
+  <question id="bagrut_geography_155" level="4">
+    <prompt lang="he">מהו מונסון?</prompt>
+    <answer correct="true">רוח עונתית שמביאה גשמי קיץ לדרום אסיה</answer>
+    <answer correct="false">סופה טרופית אחת בלב הים</answer>
+    <answer correct="false">רוח קרה שנושבת מהקוטב</answer>
+    <answer correct="false">ערפל סמיך ועבה שנוצר בבקרים לאורך החוף</answer>
+    <explanation lang="he">בקיץ היבשה מתחממת והרוח נושבת מהים הלח אל היבשה; בחורף כיוון הרוח מתהפך והאוויר יבש.</explanation>
+  </question>
+  <question id="bagrut_geography_156" level="4">
+    <prompt lang="he">מה קורה באזור הפחתה (סובדוקציה)?</prompt>
+    <answer correct="false">שני לוחות מתרחקים זה מזה</answer>
+    <answer correct="true">לוח אוקייני שוקע מתחת ללוח אחר</answer>
+    <answer correct="false">לוחות גולשים זה לצד זה</answer>
+    <answer correct="false">לוח אחד נעצר לגמרי ואינו זז יותר כלל</answer>
+    <explanation lang="he">הלוח האוקייני הכבד שוקע ונמס בחלקו; כך נוצרים תעלות ים עמוקות והרי געש, כמו לאורך האנדים.</explanation>
+  </question>
+  <question id="bagrut_geography_157" level="4">
+    <prompt lang="he">איך נוצרו איי הוואי?</prompt>
+    <answer correct="false">בהתנגשות של שני לוחות</answer>
+    <answer correct="false">מהצטברות סחף של נהרות</answer>
+    <answer correct="true">מעל נקודה חמה בתוך לוח</answer>
+    <answer correct="false">משוניות אלמוגים בלבד</answer>
+    <explanation lang="he">הלוח השקט נע מעל נקודה חמה קבועה במעטפת, וכך נוצרה שרשרת איים געשיים שגילם עולה ככל שמתרחקים ממנה.</explanation>
+  </question>
+  <question id="bagrut_geography_158" level="4">
+    <prompt lang="he">מה תורם לחורף מתון יחסית במערב אירופה?</prompt>
+    <answer correct="false">הרי האלפים</answer>
+    <answer correct="false">הים התיכון</answer>
+    <answer correct="false">רוחות מסיביר</answer>
+    <answer correct="true">זרם הגולף</answer>
+    <explanation lang="he">זרם הגולף והמשכו, הזרם הצפון-אטלנטי, מביאים מים חמים מהאזור הטרופי אל חופי אירופה.</explanation>
+  </question>
+  <question id="bagrut_geography_159" level="4">
+    <prompt lang="he">מהו היעד המרכזי של הסכם פריז (2015)?</prompt>
+    <answer correct="false">לאסור כל שימוש בפחם עד 2020</answer>
+    <answer correct="false">להכפיל את ייצור הנפט</answer>
+    <answer correct="true">להגביל את ההתחממות לפחות מ-2°</answer>
+    <answer correct="false">לבטל את כל מכסי הסחר</answer>
+    <explanation lang="he">המדינות שאפו להגביל את עליית הטמפרטורה לפחות מ-2° ביחס לתקופה שלפני התיעוש, ואם אפשר ל-1.5°.</explanation>
+  </question>
+  <question id="bagrut_geography_160" level="4">
+    <prompt lang="he">מהי "בריחת מוחות"?</prompt>
+    <answer correct="true">הגירה של אנשים משכילים ומיומנים לחו"ל</answer>
+    <answer correct="false">ירידה ברמת החינוך בבתי הספר</answer>
+    <answer correct="false">מעבר של משפחות מהעיר אל הכפר</answer>
+    <answer correct="false">מגפה שפוגעת בעיקר בצעירים</answer>
+    <explanation lang="he">כשרופאים, מהנדסים ומדענים מהגרים, ארץ המוצא מאבדת את ההשקעה בהשכלתם ואת תרומתם לכלכלה.</explanation>
+  </question>
+  <question id="bagrut_geography_161" level="5">
+    <prompt lang="he">בערך כמה קילומטרים זזו זה מזה שני צידי העתק ים המלח עד היום?</prompt>
+    <answer correct="false">כ-5 ק"מ</answer>
+    <answer correct="true">כ-105 ק"מ</answer>
+    <answer correct="false">כ-1,000 ק"מ</answer>
+    <answer correct="false">כ-3,000 ק"מ</answer>
+    <explanation lang="he">סלעים ותצורות זהים נמצאים משני צידי הבקע במרחק של כ-105 ק"מ זה מזה, עדות לתזוזה אופקית ארוכת שנים.</explanation>
+  </question>
+  <question id="bagrut_geography_162" level="5">
+    <prompt lang="he">איך נוצר אגן ים המלח לאורך ההעתק?</prompt>
+    <answer correct="false">כלוע ענק של הר געש קדום שקרס פנימה</answer>
+    <answer correct="false">מפגיעה של מטאוריט</answer>
+    <answer correct="true">כאגן פתיחה בין קטעי העתק מוסטים</answer>
+    <answer correct="false">מסחיפה של קרחונים</answer>
+    <explanation lang="he">במקום שבו קטעי ההעתק מוסטים זה מזה, התנועה האופקית מותחת את הקרום, והוא שוקע ויוצר אגן עמוק.</explanation>
+  </question>
+  <question id="bagrut_geography_163" level="5">
+    <prompt lang="he">בקצב ממוצע של כמה יורד מפלס ים המלח בעשורים האחרונים?</prompt>
+    <answer correct="false">כ-1 ס"מ בשנה</answer>
+    <answer correct="false">כ-10 ס"מ בשנה</answer>
+    <answer correct="false">כ-10 מטר בשנה</answer>
+    <answer correct="true">כמטר בשנה</answer>
+    <explanation lang="he">המפלס יורד בכמטר בשנה, ולכן החוף מתרחק, נוצרים בולענים, והאגן הצפוני הולך וקטן.</explanation>
+  </question>
+  <question id="bagrut_geography_164" level="5">
+    <prompt lang="he">איזו קרקע אדמדמה מתפתחת על גיר ודולומיט קשים בהרים הים-תיכוניים?</prompt>
+    <answer correct="true">טרה רוסה</answer>
+    <answer correct="false">לס</answer>
+    <answer correct="false">רנדזינה</answer>
+    <answer correct="false">חמרה</answer>
+    <explanation lang="he">טרה רוסה היא שארית הבלייה של הגיר הקשה, אדומה מתחמוצות ברזל; על קירטון רך מתפתחת רנדזינה בהירה.</explanation>
+  </question>
+  <question id="bagrut_geography_165" level="5">
+    <prompt lang="he">מהי מורנה?</prompt>
+    <answer correct="false">אגם קטן שנוצר בפיתול של נהר מתפתל</answer>
+    <answer correct="true">רכס של סלעים וחצץ שהשאיר קרחון</answer>
+    <answer correct="false">שקע שנוצר בהמסת מלח</answer>
+    <answer correct="false">דיונה של חול ים</answer>
+    <explanation lang="he">קרחון סוחף סלעים וחצץ ומשקיע אותם בצדדיו ובחזיתו, ונוצרים רכסים של חומר לא ממוין.</explanation>
+  </question>
+  <question id="bagrut_geography_166" level="5">
+    <prompt lang="he">מהי מניפת סחף?</prompt>
+    <answer correct="false">דלתא שנוצרת בים הפתוח</answer>
+    <answer correct="false">גבעה שנבנתה משכבות רבות של לבה מתקררת</answer>
+    <answer correct="true">משקעים בצורת מניפה ביציאת נחל מההר</answer>
+    <answer correct="false">שונית אלמוגים לחוף חם</answer>
+    <explanation lang="he">כשנחל יוצא מערוץ צר אל מישור, הזרם מאט ומשקיע חצץ וחול בצורת מניפה, כמו לאורך הערבה.</explanation>
+  </question>
+  <question id="bagrut_geography_167" level="5">
+    <prompt lang="he">מה מאפיין הר געש מגן, כמו בהוואי?</prompt>
+    <answer correct="false">התפרצויות נפיצות של אפר</answer>
+    <answer correct="false">מדרונות תלולים מאוד</answer>
+    <answer correct="false">לוע צר אחד בלי זרמי לבה כלל לצדדיו</answer>
+    <answer correct="true">מדרונות מתונים מלבה בזלתית נוזלית</answer>
+    <explanation lang="he">לבה בזלתית דלילה זורמת למרחק רב ובונה הר רחב ומתון; הרי געש מרובדים, כמו פוג'י, תלולים ונפיצים יותר.</explanation>
+  </question>
+  <question id="bagrut_geography_168" level="5">
+    <prompt lang="he">פי כמה בערך גדלה האנרגיה של רעידת אדמה כשהמגניטודה עולה ביחידה אחת?</prompt>
+    <answer correct="true">פי 32 בערך</answer>
+    <answer correct="false">פי 2</answer>
+    <answer correct="false">פי 10</answer>
+    <answer correct="false">פי 100</answer>
+    <explanation lang="he">כל יחידה במגניטודה מגדילה פי 10 את משרעת הגלים ופי 32 בערך את האנרגיה המשתחררת.</explanation>
+  </question>
+  <question id="bagrut_geography_169" level="5">
+    <prompt lang="he">מה מודד סולם מרקלי?</prompt>
+    <answer correct="false">את כמות האנרגיה שהשתחררה במוקד הרעידה</answer>
+    <answer correct="true">את עוצמת הרעד והנזק במקום מסוים</answer>
+    <answer correct="false">את עומק המוקד</answer>
+    <answer correct="false">את מהירות תנועת הלוחות</answer>
+    <explanation lang="he">סולם מרקלי מדרג את מה שהרגישו וראו בכל מקום; לכן לרעידה אחת יש עוצמות שונות במקומות שונים.</explanation>
+  </question>
+  <question id="bagrut_geography_170" level="5">
+    <prompt lang="he">לאן מצביע קודקוד ה-V שקווי הגובה יוצרים כשהם חוצים ערוץ נחל?</prompt>
+    <answer correct="false">במורד הנחל</answer>
+    <answer correct="false">תמיד לכיוון הים</answer>
+    <answer correct="true">במעלה הנחל</answer>
+    <answer correct="false">תמיד לכיוון צפון</answer>
+    <explanation lang="he">קווי הגובה נכנסים לתוך הערוץ ויוצרים צורת V שקודקודה מצביע במעלה הזרם, אל השטח הגבוה.</explanation>
+  </question>
+  <question id="bagrut_geography_171" level="5">
+    <prompt lang="he">במרווח קווי גובה של 20 מטר, כמה קווים יש בין 100 ל-200 מטר, לא כולל אותם?</prompt>
+    <answer correct="false">5</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">4</answer>
+    <explanation lang="he">הקווים הם 120, 140, 160 ו-180 מטר, כלומר ארבעה קווים בין שני הקווים הנתונים.</explanation>
+  </question>
+  <question id="bagrut_geography_172" level="5">
+    <prompt lang="he">בכמה דקות מקדים זמן השמש על כל מעלת אורך מזרחה?</prompt>
+    <answer correct="true">4 דקות</answer>
+    <answer correct="false">דקה אחת</answer>
+    <answer correct="false">15 דקות</answer>
+    <answer correct="false">60 דקות</answer>
+    <explanation lang="he">60 דקות לחלק ל-15 מעלות הן 4 דקות למעלה; זמן השמש בירושלים מקדים את זה של תל אביב בכ-2 דקות.</explanation>
+  </question>
+  <question id="bagrut_geography_173" level="5">
+    <prompt lang="he">מה נכון לגבי כל היטל של כדור הארץ על מפה שטוחה?</prompt>
+    <answer correct="false">שומר יחד על שטח, צורה, מרחק וכיוון</answer>
+    <answer correct="true">מעוות שטח, צורה, מרחק או כיוון</answer>
+    <answer correct="false">מדויק רק באזורים שסביב הקטבים</answer>
+    <answer correct="false">מתאים רק לניווט בים</answer>
+    <explanation lang="he">אי-אפשר לפרוש כדור על דף בלי לעוות אותו, ולכן כל היטל בוחר מה לשמר ומה לעוות.</explanation>
+  </question>
+  <question id="bagrut_geography_174" level="5">
+    <prompt lang="he">מדוע שימש היטל מרקטור במשך דורות לניווט ימי?</prompt>
+    <answer correct="false">כי הוא שומר על גודל השטחים</answer>
+    <answer correct="false">כי הוא מראה את כדור הארץ עגול כמו גלובוס</answer>
+    <answer correct="true">כי כיוון מצפן קבוע נראה בו כקו ישר</answer>
+    <answer correct="false">כי הוא מדויק מאוד בקטבים</answer>
+    <explanation lang="he">מרקטור שומר על זוויות, ולכן נווט יכול לשרטט קו ישר בין שני נמלים ולהפליג בכיוון קבוע.</explanation>
+  </question>
+  <question id="bagrut_geography_175" level="5">
+    <prompt lang="he">מה מודד יחס התלות באוכלוסייה?</prompt>
+    <answer correct="false">את מספר העולים ביחס לוותיקים</answer>
+    <answer correct="false">את מספר הערים ביחס לכפרים</answer>
+    <answer correct="false">את היחס בין הכנסות המדינה להוצאותיה</answer>
+    <answer correct="true">ילדים וקשישים ביחס לבני גיל העבודה</answer>
+    <explanation lang="he">יחס תלות גבוה פירושו שכל עובד "נושא" יותר תלויים, כמו בארצות עם ילודה גבוהה או אוכלוסייה מזדקנת.</explanation>
+  </question>
+  <question id="bagrut_geography_176" level="5">
+    <prompt lang="he">מה טען תומס מלתוס (1798) על האוכלוסייה והמזון?</prompt>
+    <answer correct="true">האוכלוסייה גדלה מהר יותר מהמזון</answer>
+    <answer correct="false">המזון תמיד יגדל מהר יותר מהאוכלוסייה</answer>
+    <answer correct="false">האוכלוסייה תפסיק לגדול מעצמה בקרוב</answer>
+    <answer correct="false">הטכנולוגיה תפתור כל מחסור במזון</answer>
+    <explanation lang="he">מלתוס טען שהאוכלוסייה גדלה בטור הנדסי והמזון בטור חשבוני, ולכן רעב ומגפות יגבילו אותה.</explanation>
+  </question>
+  <question id="bagrut_geography_177" level="5">
+    <prompt lang="he">מה טענה אסתר בוזרופ, בניגוד למלתוס?</prompt>
+    <answer correct="false">רעב הוא בלתי נמנע בסופו של דבר בכל מקום</answer>
+    <answer correct="true">לחץ אוכלוסין דוחף חידושים בחקלאות</answer>
+    <answer correct="false">יש להגביל את הילודה בחוק</answer>
+    <answer correct="false">הערים תמיד מורידות את הילודה</answer>
+    <explanation lang="he">לפי בוזרופ, כשהאוכלוסייה גדלה, אנשים מוצאים דרכים לעבד את הקרקע ביתר יעילות ולהגדיל את היבול.</explanation>
+  </question>
+  <question id="bagrut_geography_178" level="5">
+    <prompt lang="he">איך הגדיר דוח ברונטלנד (1987) "פיתוח בר-קיימא"?</prompt>
+    <answer correct="false">הגדלת הייצור בכל מחיר</answer>
+    <answer correct="false">עצירה מוחלטת של כל צמיחה</answer>
+    <answer correct="true">מענה לצורכי ההווה בלי לפגוע בעתיד</answer>
+    <answer correct="false">הסתמכות על תעשייה כבדה ועל כרייה בלבד</answer>
+    <explanation lang="he">הדוח הגדיר פיתוח בר-קיימא כפיתוח שעונה על צורכי ההווה בלי לפגוע ביכולת הדורות הבאים לענות על צורכיהם.</explanation>
+  </question>
+  <question id="bagrut_geography_179" level="5">
+    <prompt lang="he">מהו תהליך "נגד-עיור"?</prompt>
+    <answer correct="false">מעבר מהכפר אל העיר הגדולה</answer>
+    <answer correct="false">בנייה לגובה במרכז העיר</answer>
+    <answer correct="false">הקמת ערים חדשות בפריפריה בידי המדינה</answer>
+    <answer correct="true">מעבר מהערים הגדולות ליישובים כפריים</answer>
+    <explanation lang="he">נגד-עיור מתרחש בעיקר במדינות מפותחות, כשתחבורה ועבודה מרחוק מאפשרות לגור הרחק מהעיר.</explanation>
+  </question>
+  <question id="bagrut_geography_180" level="5">
+    <prompt lang="he">מהי "עיר ראשה"?</prompt>
+    <answer correct="true">עיר גדולה בהרבה מכל ערי המדינה האחרות</answer>
+    <answer correct="false">העיר העתיקה ביותר במדינה</answer>
+    <answer correct="false">עיר שבה יושבים כל משרדי הממשלה והכנסת</answer>
+    <answer correct="false">עיר הבירה של מחוז מנהלי</answer>
+    <explanation lang="he">בעיר ראשה, כמו פריז או בנגקוק, מרוכזים חלק גדול מהאוכלוסייה, מהכלכלה ומהשלטון של המדינה.</explanation>
+  </question>
+  <question id="bagrut_geography_181" level="5">
+    <prompt lang="he">מה מודד מדד ג'יני?</prompt>
+    <answer correct="false">את קצב גידול האוכלוסייה</answer>
+    <answer correct="true">את אי-השוויון בחלוקת ההכנסות</answer>
+    <answer correct="false">את רמת זיהום האוויר</answer>
+    <answer correct="false">את תוחלת החיים</answer>
+    <explanation lang="he">מדד ג'יני נע בין 0, שוויון מלא, ל-1, שבו אדם אחד מחזיק את כל ההכנסה; ככל שהוא גבוה יותר, הפערים גדולים יותר.</explanation>
+  </question>
+  <question id="bagrut_geography_182" level="5">
+    <prompt lang="he">איזה חידוש בתובלה הוזיל מאוד את הסחר העולמי מאז שנות ה-60?</prompt>
+    <answer correct="false">ספינות מפרש</answer>
+    <answer correct="false">רכבות קיטור</answer>
+    <answer correct="true">מכולות בגודל אחיד</answer>
+    <answer correct="false">צינורות נפט</answer>
+    <explanation lang="he">מכולות בגודל אחיד עוברות ישירות מאונייה למשאית ולרכבת, וכך קיצרו את זמני הטעינה והוזילו את ההובלה.</explanation>
+  </question>
+  <question id="bagrut_geography_183" level="5">
+    <prompt lang="he">לפי תורת המערכת העולמית של עמנואל וולרשטיין, לאילו אזורים מתחלק העולם?</prompt>
+    <answer correct="false">צפון ודרום בלבד</answer>
+    <answer correct="false">יבשות, אוקיינוסים ומדבריות גדולים</answer>
+    <answer correct="false">ערים וכפרים</answer>
+    <answer correct="true">ליבה, חצי-פריפריה ופריפריה</answer>
+    <explanation lang="he">לפי וולרשטיין, מדינות הליבה העשירות נהנות מסחר לא שוויוני עם הפריפריה, שמספקת חומרי גלם ועבודה זולה.</explanation>
+  </question>
+  <question id="bagrut_geography_184" level="5">
+    <prompt lang="he">מה תיאר וולט רוסטו בשלבי הצמיחה הכלכלית שלו?</prompt>
+    <answer correct="true">חברה מסורתית, "המראה", צריכה המונית</answer>
+    <answer correct="false">מחזור קבוע וחוזר של מיתון ושל צמיחה</answer>
+    <answer correct="false">מעבר משירותים בחזרה לחקלאות</answer>
+    <answer correct="false">תנודות קבועות במחירי הנפט</answer>
+    <explanation lang="he">רוסטו תיאר חמישה שלבים שכל מדינה עוברת בדרך לפיתוח; מבקרים טענו שהמודל מתעלם מתלות ומהבדלים בין מדינות.</explanation>
+  </question>
+  <question id="bagrut_geography_185" level="5">
+    <prompt lang="he">מה קורה בתופעת אל ניניו?</prompt>
+    <answer correct="false">התקררות חריגה של האוקיינוס ההודי כולו</answer>
+    <answer correct="true">התחממות של מי השטח במזרח השקט הטרופי</answer>
+    <answer correct="false">הפשרה מהירה של קרחוני גרינלנד</answer>
+    <answer correct="false">התפרצות של הר געש תת-ימי</answer>
+    <explanation lang="he">באל ניניו מי השטח במזרח השקט מתחממים, ודפוסי הגשם משתנים: שיטפונות בפרו ובצורת באוסטרליה ובאינדונזיה.</explanation>
+  </question>
+  <question id="bagrut_geography_186" level="5">
+    <prompt lang="he">מדוע רבים מהמדבריות החמים נמצאים סביב קווי רוחב 30° צפון ודרום?</prompt>
+    <answer correct="false">כי הקרקע שם חולית מטבעה ואינה סופגת מים</answer>
+    <answer correct="false">כי שם אין רוחות כלל</answer>
+    <answer correct="true">כי אוויר יבש שוקע שם ויוצר לחץ גבוה</answer>
+    <answer correct="false">כי השמש חלשה שם במיוחד</answer>
+    <explanation lang="he">אוויר שעולה בקו המשווה מאבד את לחותו בגשם, נע לעבר הקטבים ושוקע סביב 30°, מתחמם ומונע עננים.</explanation>
+  </question>
+  <question id="bagrut_geography_187" level="5">
+    <prompt lang="he">על מה מבוסס בעיקר מיון האקלים של קפן?</prompt>
+    <answer correct="false">על גובה ההרים</answer>
+    <answer correct="false">על סוגי הסלעים</answer>
+    <answer correct="false">על צפיפות האוכלוסייה בכל אזור</answer>
+    <answer correct="true">על טמפרטורה, משקעים וצמחייה</answer>
+    <explanation lang="he">קפן חילק את העולם לאזורי אקלים לפי ממוצעי טמפרטורה ומשקעים, בהתאמה לחגורות הצמחייה הטבעית.</explanation>
+  </question>
+  <question id="bagrut_geography_188" level="5">
+    <prompt lang="he">איזה גורם תורם במיוחד ליובש של מדבר נמיב שלחוף דרום-מערב אפריקה?</prompt>
+    <answer correct="true">זרם ים קר (זרם בנגואלה)</answer>
+    <answer correct="false">רכס הרים גבוה במזרח</answer>
+    <answer correct="false">יערות עבותים</answer>
+    <answer correct="false">זרם ים חם לאורך החוף</answer>
+    <explanation lang="he">זרם קר מקרר את האוויר שמעליו ומייצב אותו, ולכן נוצר ערפל אך כמעט אין גשם; כך גם במדבר אטקמה.</explanation>
+  </question>
+  <question id="bagrut_geography_189" level="5">
+    <prompt lang="he">מה מחברים קווי שווה-גשם (איזוהייטות) במפה?</prompt>
+    <answer correct="false">נקודות בעלות אותו גובה</answer>
+    <answer correct="true">נקודות בעלות אותה כמות משקעים</answer>
+    <answer correct="false">נקודות בעלות אותו לחץ אוויר ממוצע</answer>
+    <answer correct="false">נקודות בעלות אותה טמפרטורה</answer>
+    <explanation lang="he">במפות הגשם של ישראל האיזוהייטות מראות ירידה בכמות הגשם מצפון לדרום וממערב למזרח.</explanation>
+  </question>
+  <question id="bagrut_geography_190" level="5">
+    <prompt lang="he">מהי "נקודת הטל"?</prompt>
+    <answer correct="false">הטמפרטורה הגבוהה ביותר ביממה</answer>
+    <answer correct="false">הנקודה שבה הרוח משנה את כיוונה בפתאומיות</answer>
+    <answer correct="true">הטמפרטורה שבה אדי המים מתחילים להתעבות</answer>
+    <answer correct="false">השעה שבה יורד הכי הרבה טל</answer>
+    <explanation lang="he">כשהאוויר מתקרר עד נקודת הטל הוא רווי, והאדים מתעבים לטל, לערפל או לעננים.</explanation>
+  </question>
+  <question id="bagrut_geography_191" level="5">
+    <prompt lang="he">איזה מצר מחבר בין ים סוף למפרץ עדן?</prompt>
+    <answer correct="false">מצר הורמוז</answer>
+    <answer correct="false">מצר גיברלטר</answer>
+    <answer correct="false">הבוספורוס</answer>
+    <answer correct="true">באב אל-מנדב</answer>
+    <explanation lang="he">מצר באב אל-מנדב, בין תימן לג'יבוטי ואריתריאה, הוא נתיב חיוני לאוניות שנעות בין תעלת סואץ לאוקיינוס ההודי.</explanation>
+  </question>
+  <question id="bagrut_geography_192" level="5">
+    <prompt lang="he">איזה נהר זורם בשטחן או לאורך גבולותיהן של יותר מדינות מכל נהר אחר?</prompt>
+    <answer correct="true">הדנובה</answer>
+    <answer correct="false">הנילוס</answer>
+    <answer correct="false">הריין</answer>
+    <answer correct="false">האמזונס</answer>
+    <explanation lang="he">הדנובה עובר ב-10 מדינות, מגרמניה ועד רומניה ואוקראינה, ובארבע ערי בירה: וינה, ברטיסלבה, בודפשט ובלגרד.</explanation>
+  </question>
+  <question id="bagrut_geography_193" level="5">
+    <prompt lang="he">מאיזה אגם יוצא הנילוס הלבן?</prompt>
+    <answer correct="false">אגם טנגניקה</answer>
+    <answer correct="true">אגם ויקטוריה</answer>
+    <answer correct="false">אגם צ'אד</answer>
+    <answer correct="false">אגם מלאווי</answer>
+    <explanation lang="he">הנילוס הלבן יוצא מאגם ויקטוריה, הגדול באגמי אפריקה, ומתאחד בחרטום עם הנילוס הכחול שמקורו באתיופיה.</explanation>
+  </question>
+  <question id="bagrut_geography_194" level="5">
+    <prompt lang="he">איזה אגם נוצר בעקבות בניית סכר אסואן הגבוה במצרים?</prompt>
+    <answer correct="false">אגם ויקטוריה</answer>
+    <answer correct="false">אגם טנה</answer>
+    <answer correct="true">אגם נאצר</answer>
+    <answer correct="false">אגם קארון</answer>
+    <explanation lang="he">הסכר, שהושלם ב-1970, מונע שיטפונות ומייצר חשמל, אך עוצר סחף פורה שהגיע בעבר לדלתא.</explanation>
+  </question>
+  <question id="bagrut_geography_195" level="5">
+    <prompt lang="he">בערך איזה חלק מכלל המים בכדור הארץ הם מים מתוקים?</prompt>
+    <answer correct="false">כמחצית</answer>
+    <answer correct="false">כרבע</answer>
+    <answer correct="false">כעשירית</answer>
+    <answer correct="true">כ-2.5%</answer>
+    <explanation lang="he">כ-97% מהמים הם מים מלוחים באוקיינוסים, ורק כ-2.5% הם מים מתוקים.</explanation>
+  </question>
+  <question id="bagrut_geography_196" level="5">
+    <prompt lang="he">היכן נמצאים רוב המים המתוקים של כדור הארץ?</prompt>
+    <answer correct="true">בכיפות הקרח ובקרחונים</answer>
+    <answer correct="false">באגמים ובנהרות</answer>
+    <answer correct="false">באטמוספרה</answer>
+    <answer correct="false">בגופם של יצורים חיים</answer>
+    <explanation lang="he">כשני שלישים מהמים המתוקים קפואים בקרח, ורוב השאר הם מי תהום; באגמים ובנהרות יש רק חלק קטן.</explanation>
+  </question>
+  <question id="bagrut_geography_197" level="5">
+    <prompt lang="he">מהו שפך-ים (אסטואר)?</prompt>
+    <answer correct="false">מפל גבוה בראש הנהר</answer>
+    <answer correct="true">שפך שבו מי נהר מתערבבים במי ים</answer>
+    <answer correct="false">אגם מלוח בלב המדבר</answer>
+    <answer correct="false">מעיין מים מתוקים שנובע מקרקעית הים</answer>
+    <explanation lang="he">באסטואר, כמו שפך התמזה, הגאות והשפל מכניסים מי ים לתוך הנהר, והמים שם מליחים.</explanation>
+  </question>
+  <question id="bagrut_geography_198" level="5">
+    <prompt lang="he">מדוע יש באיסלנד פעילות געשית רבה?</prompt>
+    <answer correct="false">כי היא נמצאת באזור הפחתה</answer>
+    <answer correct="false">כי האקלים הקר מבקיע את הקרום שלה</answer>
+    <answer correct="true">כי היא על רכס מתרחק ומעל נקודה חמה</answer>
+    <answer correct="false">כי קרחונים רבים לוחצים על הקרום</answer>
+    <explanation lang="he">באיסלנד הלוחות הצפון-אמריקני והאירו-אסייתי מתרחקים, ונקודה חמה מוסיפה מאגמה; לכן יש בה הרי געש וגייזרים.</explanation>
+  </question>
+  <question id="bagrut_geography_199" level="5">
+    <prompt lang="he">מה מפריד בישראל בין נחלים שזורמים לים התיכון לנחלים שזורמים לבקע?</prompt>
+    <answer correct="false">נהר הירדן</answer>
+    <answer correct="false">הכביש החוצה את ישראל</answer>
+    <answer correct="false">קו החוף הארוך של הים התיכון</answer>
+    <answer correct="true">קו פרשת המים לאורך גב ההר</answer>
+    <explanation lang="he">קו פרשת המים עובר לאורך גב ההר, למשל בירושלים: גשם שיורד ממערב לו זורם לים התיכון, וממזרח לו לים המלח.</explanation>
+  </question>
+  <question id="bagrut_geography_200" level="5">
+    <prompt lang="he">מהו המקור העיקרי של החול בחופי הים התיכון של ישראל?</prompt>
+    <answer correct="true">סחף הנילוס שזרמי החוף נושאים צפונה</answer>
+    <answer correct="false">בלייה של סלעי הגיר הקשים בהרי יהודה</answer>
+    <answer correct="false">חול מהמדבר הערבי שהרוח מביאה</answer>
+    <answer correct="false">שברי אלמוגים שמגיעים מים סוף</answer>
+    <explanation lang="he">זרם החוף נושא חול קוורץ מדלתת הנילוס לאורך חופי סיני וישראל; לכן חופי הדרום חוליים יותר מחופי הצפון.</explanation>
+  </question>
+</question-bank>

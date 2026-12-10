@@ -4,7 +4,7 @@ import Foundation
 // android.graphics.drawable.* (VIEW-API "Graphics"): Drawable, ColorDrawable, BitmapDrawable, GradientDrawable
 // (ported from GradientDrawable.draw / ensureValidRect / buildRing), InsetDrawable, VectorDrawable, and
 // ContextCompat.getDrawable over the app's resources: bitmaps by name and the Swift ports of
-// res/drawable/*.xml (shape drawables and the triple_help / triple_pause / triple_play vector icons).
+// res/drawable/*.xml (shape drawables and the triple_help / triple_info / triple_pause / triple_play vector icons).
 // Bounds, sizes, radii and strokes are Android pixels. Drawables are drawn with the ACanvas/APaint pipeline,
 // so they render exactly like the equivalent Canvas calls.
 
@@ -1257,6 +1257,8 @@ enum KGXmlDrawables {
         "triple_shot_panel": { shape(0xEFFFFFFF, 20, 2, 0x3232BFA8) },
         // <vector 36dp x 36dp, viewport 28 x 28>: a #D1EDFF disc with a #174575 glyph.
         "triple_help": { icon("M12,20 L16,20 L16,24 L12,24 Z M8,10 C8,2 22,2 22,10 C22,14 16,14 16,18 L12,18 C12,12 18,12 18,10 C18,6 12,6 12,10 Z") },
+        // Android dc8aec4: the leaderboard's (i) button (a dot over a bar).
+        "triple_info": { icon("M14,4.5 A2.5,2.5 0,1 0,14 9.5 A2.5,2.5 0,1 0,14 4.5 Z M12,12 L16,12 L16,23 L12,23 Z") },
         "triple_pause": { icon("M8,6 L11,6 L11,22 L8,22 Z M17,6 L20,6 L20,22 L17,22 Z") },
         "triple_play": { icon("M10,6 L22,14 L10,22 Z") },
     ]

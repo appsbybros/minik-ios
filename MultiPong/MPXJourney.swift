@@ -20,9 +20,11 @@ struct MPXJourneyResult: Equatable {
     var musicChanged: (() -> Void)?
     @Published private(set) var court: CrossScene?
     @Published private(set) var hud = ""
-    /// The HUD's parts (Android 1fc4bc2 / dd94c09 CrossJourneyActivity.refresh): the title and (practice) the controls and score
-    /// lines are centred; the tip below them follows the reading direction's start edge.
+    /// The HUD's parts (Android cd336d3 / 0a88c47 CrossJourneyActivity.refresh, owner's reports 11 and 21.2): the title as a
+    /// slightly larger heading, the explanation right below it and (practice) the controls / progress / lives line last with a
+    /// small gap (`hudControls` and `hudScore`, joined by `MPHudLines.progressLine` for the panel's width); every line centred.
     @Published private(set) var hudTitle = ""
+    @Published private(set) var hudControls: String?
     @Published private(set) var hudScore: String?
     @Published private(set) var hudTip = ""
     @Published private(set) var paused = false
@@ -53,7 +55,8 @@ struct MPXJourneyResult: Equatable {
 
     init(page: Page, players: Int, preferences: MPPreferences, hebrew: Bool, audio: MPAudio, onClose: @escaping () -> Void, onOnlineTeams: @escaping (Int) -> Void) {
         self.preferences = preferences; self.hebrew = hebrew; self.audio = audio; self.onClose = onClose; self.onOnlineTeams = onOnlineTeams
-        let avatar = MPRoster.find(preferences.identity?.characterId ?? "")?.id ?? "miniko"
+        // Android cd336d3 ProfileAvatar (owner's report 16.1): Flare until the player chooses a character.
+        let avatar = MPProfileAvatar.character(preferences.identity?.characterId)
         ids = Array(([avatar] + MPRoster.all.map { $0.id }.filter { $0 != avatar }).prefix(4))
         twoOpponents = players != 3
         actionCamera = preferences.crossCloseCamera
@@ -81,20 +84,26 @@ struct MPXJourneyResult: Equatable {
 
     /// Android 7254ab2: a serving stage is titled by its task, "Serve to the marked court".
     func stageTitle(_ s: CrossStage) -> String { s.skill == .serve ? MPText.issue("Serve to the marked court") : tr(s.en, s.he) }
-    /// Android c93e760 `controls()`: the journey always plays at Beginner ("Controls: Beginner"), on the brief, the HUD and Help.
-    func controls() -> String { tr("Controls: ", "רמת השליטה: ") + MPControlChoice.title(CrossControl.beginner.choice, hebrew: hebrew) }
-    /// Android c93e760: the instructions describe the assisted practice gestures (CrossPracticeGuide); the partner/opponent
-    /// line of the brief (`role`) is gone.
-    func instruction(_ s: CrossStage) -> String { CrossPracticeGuide.instruction(s, hebrew) }
+    /// Android 0b03418 `level()`: the one app-wide control difficulty (`ControlSetting`, v36 report items 5 and 10), team stages
+    /// and team matches included.
+    var level: CrossControl { CrossControl.fromChoice(preferences.control.rawValue) }
+    /// Android 0b03418 `playing()`: the level the current practice or team match really plays; the app-wide one otherwise.
+    var playing: CrossControl { practice?.control ?? match?.control ?? level }
+    /// Android 0b03418 `controlsLine` / `controls()`: "Controls: Starter" for the level being played (Help and the HUD).
+    func controlsLine(_ c: CrossControl) -> String { tr("Controls: ", "רמת השליטה: ") + MPControlChoice.title(c.choice, hebrew: hebrew) }
+    func controls() -> String { controlsLine(playing) }
+    /// Android 0b03418 `instruction(s, c)`: the stage's gestures at that control level (CrossPracticeGuide).
+    func instruction(_ s: CrossStage, _ c: CrossControl? = nil) -> String { CrossPracticeGuide.instruction(s, hebrew, c ?? playing) }
     /// Android d376d64 MatchSceneLayout(fixedPortraitStatusLines): in portrait the HUD keeps three lines (team match) or four
     /// (practice), so a changing hint never resizes and shifts the table.
     var hudLines: Int { practice == nil ? 3 : 4 }
 
     // ---- practice and team match -----------------------------------------------------------------------------------------
-    func startJourney(_ step: Int) { play(CrossPractice(step: step, avatar: ids[0])) }
+    /// Android 0b03418: every practice plays the app-wide level (`chosen`).
+    func startJourney(_ step: Int) { play(CrossPractice(step: step, avatar: ids[0], control: level)) }
     func startChallenge() { lesson = false; startJourney(step) }
     /// Android 7254ab2: one endless playground, for the current stage (serving, paint, or practice without a limit).
-    func endless() { play(CrossPractice(step: step, avatar: ids[0], open: true)) }
+    func endless() { play(CrossPractice(step: step, avatar: ids[0], open: true, control: level)) }
     var endlessTitle: String {
         switch stage.skill {
         case .serve: return tr("Endless serving playground", "מגרש הגשות בלי הגבלה")
@@ -105,7 +114,8 @@ struct MPXJourneyResult: Equatable {
     func learnTeams() { lesson = true; startJourney(7) }
     func onlineTeams() { onOnlineTeams(twoOpponents ? 4 : 3) }
     func resumePractice() {
-        guard let raw = preferences.savedPractice, let w = CrossJSON.decode(raw), let p = try? CrossPractice.restore(w) else { return }
+        // Android 0b03418: a saved practice resumes at the level chosen now (the setting is app-wide, not part of the save).
+        guard let raw = preferences.savedPractice, let w = CrossJSON.decode(raw), let p = try? CrossPractice.restore(w, control: level) else { return }
         play(p)
     }
     func resumeMatch() { if let raw = preferences.savedTeamMatch { _ = restoreMatch(raw) } }
@@ -148,7 +158,8 @@ struct MPXJourneyResult: Equatable {
                              bot: item.offset == 0 ? nil : c.profile, characterId: item.element)
         }
         practice = nil
-        match = CrossEngine(seats: seats, control: .beginner, target: 7, seed: seed ?? MPClock.now, firstServer: firstServer,
+        // Android 0b03418: team matches play the app-wide control difficulty.
+        match = CrossEngine(seats: seats, control: level, target: 7, seed: seed ?? MPClock.now, firstServer: firstServer,
                             teams: CrossTeams(order.indices.map { $0 == 0 || $0 == 2 ? 0 : 1 }), tapTargets: true)
         gamePage()
     }
@@ -199,8 +210,10 @@ struct MPXJourneyResult: Equatable {
         help = controls() + "\n\n" + instruction(stage)
     }
     func closeHelp() { help = nil; pause(false) }
-    /// Android 47ad0c9 CrossCourt.toggleCamera: no toast any more.
-    func toggleCamera() { actionCamera.toggle() }
+    /// Android 0b03418 ControlSelector `changed`: the brief's instruction follows the newly chosen level.
+    func controlChanged() { objectWillChange.send() }
+    /// Android e7fb968 CrossCourt.toggleCamera: the other camera, remembered, with a short notice of what it does.
+    func toggleCamera() { actionCamera.toggle(); MPCameraChoice.announce(actionCamera) }
     private func refresh() {
         guard page == .game, let e = current else { return }
         let p = practice
@@ -213,24 +226,34 @@ struct MPXJourneyResult: Equatable {
             else { score = "\u{2066}\(p.successes)\u{00a0}/\u{00a0}\(p.goal)\u{2069} · ♥ \(3 - p.mistakes)" }
         } else { score = "\(e.referee.score(0)) : \(e.referee.score(1))" }
         let tip: String
-        if p == nil, let outcome = CrossText.teamOutcome(e, local: 0, hebrew) { tip = outcome }
+        // Android aefb7b4 / cd336d3: the team outcome names the players as the court does.
+        if p == nil, let outcome = CrossText.teamOutcome(e, local: 0, names: court?.names, hebrew) { tip = outcome }
         else if isPaused { tip = tr("Paused", "מושהה") }
-        // Serving practice keeps serving guidance after the serve (Android 7254ab2; d376d64 "the highlighted side").
-        else if p?.stage.skill == .serve { tip = MPText.issue(e.referee.mayServe(0) ? "Tap the highlighted side to serve" : "Watch where your serve lands") }
+        // Serving practice keeps serving guidance after the serve (Android 7254ab2; d376d64 "the highlighted side"). Android 0b03418
+        // `CrossPracticeGuide.serveTip`: Pro swipes through the ball instead of tapping.
+        else if p?.stage.skill == .serve {
+            if e.referee.mayServe(0) {
+                tip = CrossPracticeGuide.serveTip(hebrew, e.control, tap: MPText.issue("Tap the highlighted side to serve"))
+            } else { tip = MPText.issue("Watch where your serve lands") }
+        }
         // Android 971e958: wait for the teammate's high pass to bounce, then swipe up through it.
         else if e.receivingSet { tip = CrossText.receivingSetTip(e, hebrew) }
-        // Android d376d64: R.string.tap_opponent_side_to_serve.
-        else if e.referee.mayServe(0) { tip = MPText.issue("Tap an opponent’s side to serve") }
+        // Android 57c52af / 0b03418: the team serve hint at the app-wide level, in every language (catalog row).
+        else if e.referee.mayServe(0) { tip = CrossText.teamServeTip(e, hebrew, tap: tr("Tap an opponent’s side to serve", "הקישו על צד של יריב כדי להגיש")) }
         // Android c93e760: a practice explains its own gesture (tap the gold target first in an aiming lesson).
         else if let p { tip = CrossPracticeGuide.tip(p, hebrew) }
-        else { tip = CrossText.setTip(e, hebrew) ?? tr("Choose your target. Move your paddle to the ball.", "בחרו יעד. הזיזו את המחבט לכדור.") }
-        // Android c93e760: a practice's second line names its controls before the score.
-        let middle: String? = p == nil ? nil : controls() + " · \u{2066}" + score + "\u{2069}"
-        let line = middle.map { title + "\n" + $0 + "\n" + tip } ?? title + "\n" + tip
-        if hud != line {
-            hud = line
+        else { tip = CrossText.setTip(e, hebrew) ?? CrossText.teamPlayTip(e, hebrew, beginner: tr("Choose your target. Move your paddle to the ball.", "בחרו יעד. הזיזו את המחבט לכדור.")) }
+        // Owner's reports 11 and 21.2 (Android cd336d3): the title, the explanation right below it, the practice's controls /
+        // progress / lives line last (`MPHudLines.progressLine` in the view).
+        let controlsText: String? = p == nil ? nil : controls()
+        let progress: String? = p == nil ? nil : score
+        let line = [title, tip] + (controlsText.map { [MPHudLines.together($0, score)] } ?? [])
+        let joined = line.joined(separator: "\n")
+        if hud != joined {
+            hud = joined
             if hudTitle != title { hudTitle = title }
-            if hudScore != middle { hudScore = middle }
+            if hudControls != controlsText { hudControls = controlsText }
+            if hudScore != progress { hudScore = progress }
             if hudTip != tip { hudTip = tip }
         }
         if paused != isPaused { paused = isPaused }
@@ -286,7 +309,7 @@ struct MPXJourneyResult: Equatable {
         guard let r = result else { return }
         result = nil
         guard let p = practice else { teams(); return }
-        if !r.win { play(CrossPractice(step: p.step, avatar: ids[0])) }
+        if !r.win { play(CrossPractice(step: p.step, avatar: ids[0], control: level)) }
         else if lesson && p.step < 9 { startJourney(p.step + 1) }
         else if lesson { lesson = false; teams() }
         else { brief() }
@@ -371,21 +394,19 @@ struct MPXJourneyResult: Equatable {
 @MainActor struct MPXJourneyView: View {
     @ObservedObject var model: CrossJourneyModel
     @State private var pickerPlace: Int?
-    @State private var hint: String?
     private func tr(_ en: String, _ he: String) -> String { model.tr(en, he) }
     var body: some View {
         ZStack {
             MPXSunsetBackground().ignoresSafeArea()
             if model.page == .game { game } else { page }
             if let result = model.result { resultCard(result) }
-            if let text = model.notice ?? hint {
+            if let text = model.notice {
                 VStack { Spacer(); Text(text).font(.callout.bold()).foregroundStyle(.white).multilineTextAlignment(.center).padding(12)
                     .background(Color.black.opacity(0.75), in: Capsule()).padding(.bottom, 36) }
                     .allowsHitTesting(false)
                     .task(id: text) {
                         try? await Task.sleep(nanoseconds: 2_200_000_000)
                         if model.notice == text { model.notice = nil }
-                        if hint == text { hint = nil }
                     }
             }
         }
@@ -412,7 +433,8 @@ struct MPXJourneyResult: Equatable {
     private var page: some View {
         VStack(spacing: 0) {
             ZStack {
-                Text(title).font(.system(size: 21, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center).padding(.horizontal, 58)
+                // Android cd336d3: the page title 21 → 23.
+                Text(title).font(.system(size: 23, weight: .bold)).foregroundStyle(.white).multilineTextAlignment(.center).padding(.horizontal, 58)
                 HStack {
                     Button { model.back() } label: {
                         Image(systemName: MPText.rtl ? "arrow.right" : "arrow.left").font(.system(size: 27, weight: .heavy)).frame(width: 48, height: 48)
@@ -433,6 +455,7 @@ struct MPXJourneyResult: Equatable {
                 .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 24)
                 .background(MPXMenu.panel, in: RoundedRectangle(cornerRadius: 28))
                 .frame(maxWidth: 620).padding(12).frame(maxWidth: .infinity)
+                if model.page == .teams { teamLinks.padding(.bottom, 16) }
             }
         }
     }
@@ -446,11 +469,13 @@ struct MPXJourneyResult: Equatable {
         return Text(value).font(.system(size: size, weight: bold ? .bold : .regular)).multilineTextAlignment(centred ? .center : .leading)
             .frame(maxWidth: .infinity, alignment: centred ? .center : .leading).padding(.vertical, 8).padding(.horizontal, 4)
     }
-    private func button(_ title: String, primary: Bool = false, fill: Color? = nil, ink: Color = MPXMenu.deepInk, _ action: @escaping () -> Void) -> some View {
+    private func button(_ title: String, primary: Bool = false, fill: Color? = nil, ink: Color = MPXMenu.deepInk, dialog: Bool = false,
+                        _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            // Android 6fcb446 PongButton: word labels one size larger (17 → 18).
-            Text(title).font(.system(size: 18, weight: .semibold)).foregroundStyle(ink).multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity, minHeight: 52).padding(.horizontal, 12)
+            // Android 6fcb446 PongButton: word labels one size larger (17 → 18). Android 84008a8: `fitsOneLine` and (dialog actions)
+            // PongSpacing.DIALOG_BUTTON_DP 56; cd336d3: the letters' ink on the middle (MPButtonLabel).
+            MPButtonLabel(title, size: 18, weight: .semibold).foregroundStyle(ink)
+                .frame(maxWidth: .infinity, minHeight: dialog ? MPSpacing.dialogButton : 52)
                 // Android 47ad0c9 PongButton: green and mint actions have the #58BD8C face.
                 .background(fill.map { $0 == MPXJourneyView.green || $0 == MPXMenu.mint ? MPStyle.green : $0 } ?? MPStyle.green, in: RoundedRectangle(cornerRadius: 20))
         // Android e7f3f27: PongSpacing.ACTION_TOP_DP (16) above every action, on every screen size (was 9).
@@ -464,9 +489,10 @@ struct MPXJourneyResult: Equatable {
         text(model.stageTitle(s), 24, bold: true)
         MPXPortrait(character: bot.id).frame(height: 130)
         text(bot.name(hebrew: model.hebrew), 20, bold: true)
-        // Android c93e760: the controls line replaces the partner/opponent line.
-        text(model.controls(), 16, bold: true)
-        text(model.instruction(s), 17)
+        // Android 0b03418: the one app-wide control difficulty, chosen here as in Settings (v36 report items 5 and 10), every level
+        // explained; the stage's instruction below follows the chosen level.
+        MPXControlSelector(preferences: model.preferences, hebrew: model.hebrew, ink: MPXMenu.deepInk, explainAll: true) { _ in model.controlChanged() }
+        text(model.instruction(s, model.level), 17)
         text(s.skill == .paint ? tr("90 seconds · Capture more area to win", "90 שניות · כובשים יותר שטח כדי לנצח")
              : tr("Goal: \(s.goal(n / 30)) · Three misses before a retry", "מטרה: \(s.goal(n / 30)) · אחרי שלוש החטאות מנסים שוב"), 18, bold: true)
         if s.streak { text(tr("Keep a streak: a miss resets the counter.", "שומרים על רצף: החטאה מאפסת את המונה.")) }
@@ -490,20 +516,57 @@ struct MPXJourneyResult: Equatable {
     @ViewBuilder private var teams: some View {
         text(tr("You and a chosen house teammate against one or two house opponents.", "אתם וחבר קבוצה לבחירתכם מול יריב בית אחד או שניים."))
         Toggle(isOn: $model.twoOpponents) { Text(tr("Two opponents", "שני יריבים")).font(.system(size: 18)) }.frame(minHeight: 56)
-        ForEach(1...3, id: \.self) { place in
-            if place < 3 || model.twoOpponents {
-                let role = place == 1 ? tr("Your teammate", "חבר הקבוצה שלכם") : tr("Opponent", "יריב") + " \(place - 1)"
-                let c = CrossScene.seatColors[place == 1 ? 0 : 1]
-                button(role + ": " + (MPRoster.find(model.ids[place]) ?? MPRoster.all[0]).name(hebrew: model.hebrew),
-                       fill: Color(red: c.0 / 255, green: c.1 / 255, blue: c.2 / 255), ink: .white) { pickerPlace = place }
-            }
+        let mate = CrossScene.seatColors[0], rival = CrossScene.seatColors[1]
+        button(tr("Your teammate", "חבר הקבוצה שלכם") + ": " + (MPRoster.find(model.ids[1]) ?? MPRoster.all[0]).name(hebrew: model.hebrew),
+               fill: Color(red: mate.0 / 255, green: mate.1 / 255, blue: mate.2 / 255), ink: .white) { pickerPlace = 1 }
+        // Android cd336d3 (owner's report 20.2): under an "Opponents" heading, each opponent's picture, name and a "Change" button.
+        text(model.twoOpponents ? tr("Opponents", "יריבים") : tr("Opponent", "יריב"), 19, bold: true)
+        ForEach(2...3, id: \.self) { place in
+            if place < 3 || model.twoOpponents { opponentRow(place, color: Color(red: rival.0 / 255, green: rival.1 / 255, blue: rival.2 / 255)) }
         }
         text(tr("One friendly pass, then send to the other team. Double-tap to set. Swipe a raised ball to smash. First team to seven points wins.",
                 "מסירה קבוצתית אחת, ואז מחזירים לקבוצה השנייה. מקישים פעמיים להרמה. מחליקים דרך כדור מורם להנחתה. הקבוצה הראשונה עם שבע נקודות מנצחת."))
+        // Android 0b03418: team matches play the one app-wide control difficulty, shown and changeable here too.
+        MPXControlSelector(preferences: model.preferences, hebrew: model.hebrew, ink: MPXMenu.deepInk) { _ in model.controlChanged() }
         button(tr("Start team match", "מתחילים במשחק קבוצתי"), primary: true) { model.startTeamMatch() }
         if model.savedMatch { button(tr("Resume team match", "המשך משחק קבוצתי")) { model.resumeMatch() } }
-        MPXLink(title: tr("How teams work", "איך משחקים בקבוצה")) { model.learnTeams() }.padding(.top, 12)
-        MPXLink(title: tr("Online team game", "משחק קבוצתי ברשת")) { model.onlineTeams() }.padding(.top, 12)
+    }
+    /// Android cd336d3 team page opponent row: a white card with a 2 pt edge in the opponents' seat colour (corner 18), the
+    /// character's picture (60 × 68), the name (19 bold, at most two lines) and "Change" (16, white on the seat colour, at least
+    /// 96 × 52).
+    private func opponentRow(_ place: Int, color: Color) -> some View {
+        let name = (MPRoster.find(model.ids[place]) ?? MPRoster.all[0]).name(hebrew: model.hebrew)
+        let opponent = tr("Opponent", "יריב") + " \(place - 1)"
+        return HStack(spacing: 0) {
+            MPXPortrait(character: model.ids[place]).frame(width: 60, height: 68)
+            Text(name).font(.system(size: 19, weight: .bold)).foregroundStyle(MPXMenu.deepInk).lineLimit(2).multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 10).padding(.trailing, 8)
+            Button { pickerPlace = place } label: {
+                MPInkText(tr("Change", "החלפה"), size: 17, weight: .bold).foregroundStyle(.white).lineLimit(1)
+                    .padding(.horizontal, 14).padding(.vertical, 8).frame(minWidth: 96, minHeight: 52)
+                    .background(color, in: RoundedRectangle(cornerRadius: 18))
+            }.buttonStyle(.plain).accessibilityLabel(tr("Change", "החלפה") + " · " + opponent + ": " + name)
+        }
+        .padding(.horizontal, 8).padding(.vertical, 6)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 18))
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(color, lineWidth: 2))
+        .padding(.top, 8)
+    }
+    /// Android 95fd3e6 `teamLink`: "How teams work" and "Online team game" sit on the terrace photo under the card, each blue
+    /// (TEAM_LINK), underlined and bold 17 on a pale flat chip in the card's colour (TEAM_LINK_CHIP, corner 24, padding 20 / 12,
+    /// at least 48 tall), as wide as its text and centred, 12 pt apart.
+    private var teamLinks: some View {
+        VStack(spacing: 0) {
+            teamLink(tr("How teams work", "איך משחקים בקבוצה")) { model.learnTeams() }
+            teamLink(tr("Online team game", "משחק קבוצתי ברשת")) { model.onlineTeams() }
+        }.frame(maxWidth: .infinity)
+    }
+    private func teamLink(_ title: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            MPInkText(title, size: 17, weight: .bold, underline: true).foregroundStyle(FamilyKit.color(MPContrast.teamLink)).multilineTextAlignment(.center)
+                .padding(.horizontal, 20).padding(.vertical, 12).frame(minHeight: 48)
+                .background(FamilyKit.color(MPContrast.teamLinkChip), in: RoundedRectangle(cornerRadius: 24))
+        }.buttonStyle(.plain).padding(.top, 12).padding(.horizontal, 12)
     }
     private var characterPicker: some View {
         NavigationStack {
@@ -532,49 +595,65 @@ struct MPXJourneyResult: Equatable {
         }.frame(minHeight: 56)
         text(tr("Paddle swings, ball contacts and celebrations in team games and daily practice.", "הנפות מחבט, פגיעות בכדור וחגיגות במשחקי קבוצה ובאימון היומי."), 14)
         Toggle(isOn: Binding(get: { model.preferences.menuMusic }, set: { model.setMenuMusic($0) })) {
-            Text(tr("Menu music", "מוזיקה בתפריט")).font(.system(size: 17))
+            // Android cd336d3: 18 like "Game sounds".
+            Text(tr("Menu music", "מוזיקה בתפריט")).font(.system(size: 18))
         }.frame(minHeight: 56)
+        // Android 0b03418 (v36 report item 10): the control difficulty the tutorial points to; one app-wide value.
+        MPXControlSelector(preferences: model.preferences, hebrew: model.hebrew, ink: MPXMenu.deepInk)
         MPXReceptionSettings(preferences: model.preferences, hebrew: model.hebrew)
         // Android 7254ab2: pink, yellow and orange actions.
         button(tr("Rate this app", "דירוג האפליקציה"), fill: Color(red: 1, green: 0x5b / 255, blue: 0xa6 / 255)) { model.grownUp { model.rate() } }
         button(tr("Share this app", "שיתוף האפליקציה"), fill: MPXJourneyView.yellow) { model.grownUp { model.share() } }
         button(tr("Send feedback", "שליחת משוב"), fill: Color(red: 1, green: 0xb9 / 255, blue: 0x6e / 255)) { model.grownUp { model.feedback() } }
     }
+    /// Android e7fb968 CrossJourneyActivity toolbar: Back, Pause, Help, the camera (CameraChoice) and, on a phone, rotate.
     private var game: some View {
-        MPXMatchLayout(tools: 4) {
+        // Android 5d4719b: in the landscape strip the hud is one paragraph (title · tip · controls and progress), 16 pt bold down to
+        // what fits, centred, on its own dark panel.
+        MPXMatchLayout(tools: MPOrientationChoice.honoured ? 5 : 4,
+                       strip: MPXStripSpec(status: MPXStripStatus(text: model.hud, size: 16, fill: MPXMenu.hud, corner: 14, alignment: .center), court: model.court)) {
             MPXTool(symbol: MPText.rtl ? "arrow.right" : "arrow.left", label: tr("Back", "חזרה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.back() }
             MPXTool(symbol: model.paused ? "play.fill" : "pause.fill", label: model.paused ? tr("Continue", "המשך") : tr("Pause", "השהיה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.togglePause() }
             MPXTool(symbol: "questionmark", label: tr("Help", "עזרה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.showHelp() }
-            MPXTool(symbol: "camera.viewfinder", label: tr("Switch camera view", "החלפת תצוגת מצלמה"), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.toggleCamera() }
+            MPXTool(symbol: MPCameraChoice.symbol(model.actionCamera), label: MPCameraChoice.action(model.actionCamera), fill: MPXMenu.mint, tint: MPXMenu.deepInk) { model.toggleCamera() }
+            if MPOrientationChoice.honoured { MPXRotateTool(fill: MPXMenu.mint, tint: MPXMenu.deepInk) }
         } status: { wide in
             hudView(wide: wide)
         } court: {
             if let court = model.court {
                 MPXCourt(scene: court, label: tr("Three or four player table tennis court. Your arm of the table is at the bottom. Send the ball to any other player.", "מגרש טניס שולחן לשלושה או ארבעה שחקנים. הזרוע שלכם בשולחן נמצאת למטה. שלחו את הכדור לכל שחקן אחר."))
-                    // Android PongOrientationHint (7254ab2).
-                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { true }) { hint = $0 })
+                    // Android PongOrientationHint (e7fb968): one in-game tip when the game opens.
+                    .background(MPXLandscapeTipProbe(id: ObjectIdentifier(court), active: { !model.paused }))
             }
         }
+        .mpGameOrientation()
     }
-    /// Android CrossJourneyActivity hud (1fc4bc2, d376d64, dd94c09): white 16 pt bold text on its dark rounded panel. The title and
-    /// the controls/score line are centred, the tip follows the start edge; in portrait the panel is exactly `hudLines` lines tall
-    /// (Android fixedPortraitStatusLines: min = max lines), in landscape at most 12 lines. A team match draws its title 4 pt higher
-    /// (a draw-only shift: the line metrics, the hint's wrapping and the court do not move).
+    /// Android CrossJourneyActivity hud (cd336d3, owner's reports 11 and 21.2, PongHudLines): white 16 pt bold lines on the dark
+    /// rounded panel, every line centred: the title 1.15 times larger, the explanation right below it and (practice) the controls /
+    /// progress / lives line last, 5 pt lower (`MPHudLines.progressLine`: one line when it fits, else broken before the progress).
+    /// In portrait the panel keeps a fixed slot of three lines (team match) or four (practice) plus the larger title and the gap,
+    /// so a changing hint never resizes it and never moves the table. Landscape: the strip shows `model.hud` (MPXStrip).
     private func hudView(wide: Bool) -> some View {
-        let lineHeight = UIFont.systemFont(ofSize: 16, weight: .bold).lineHeight
-        let fixed = CGFloat(model.hudLines) * lineHeight
-        let head = model.hudScore == nil ? 1 : 2
+        let font = UIFont.systemFont(ofSize: 16, weight: .bold)
+        let practice = model.hudControls != nil
+        let fixed = MPHudLines.slotHeight(lineHeight: font.lineHeight, lines: model.hudLines, gap: practice ? MPHudLines.practiceGap : 0)
+        let used = practice ? 2 : 1
         return VStack(spacing: 0) {
-            Text(model.hudTitle).multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                .offset(y: model.hudScore == nil ? -4 : 0)
-            if let score = model.hudScore { Text(score).multilineTextAlignment(.center).frame(maxWidth: .infinity) }
-            Text(model.hudTip).multilineTextAlignment(.leading).lineLimit(max(1, (wide ? 12 : model.hudLines) - head))
-                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(model.hudTitle).font(.system(size: 16 * MPHudLines.titleScale, weight: .bold)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            Text(model.hudTip).multilineTextAlignment(.center).lineLimit(max(1, (wide ? 3 : model.hudLines) - used)).minimumScaleFactor(wide ? 0.8 : 1)
+                .frame(maxWidth: .infinity)
+            if let controls = model.hudControls, let score = model.hudScore {
+                ViewThatFits(in: .horizontal) {
+                    Text(MPHudLines.together(controls, score)).lineLimit(1)
+                    Text(MPHudLines.broken(controls, score)).multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity).padding(.top, MPHudLines.practiceGap)
+            }
         }
         .font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
         .frame(maxWidth: .infinity, minHeight: wide ? nil : fixed, maxHeight: wide ? nil : fixed)
-        // Like Android's TextView, the lines may draw into the panel's padding (the raised title) but not beyond it.
-        .padding(.horizontal, 8).padding(.vertical, 6).clipped().background(MPXMenu.hud, in: RoundedRectangle(cornerRadius: 14))
+        // Android cd336d3: 3 pt above and below (was 6).
+        .padding(.horizontal, 8).padding(.vertical, 3).clipped().background(MPXMenu.hud, in: RoundedRectangle(cornerRadius: 14))
         .padding(.horizontal, 4)
         .accessibilityElement(children: .combine).accessibilityAddTraits(.updatesFrequently)
     }
@@ -584,8 +663,8 @@ struct MPXJourneyResult: Equatable {
             if !result.celebrate.isEmpty { MPXTeamVictory(characters: result.celebrate).frame(height: 210) }
             Text(result.title).font(.system(size: 24, weight: .bold)).multilineTextAlignment(.center)
             Text(result.score).font(.system(size: 22, weight: .bold)).environment(\.layoutDirection, .leftToRight)
-            button(result.win ? tr("Continue", "המשך") : tr("Try again", "מנסים שוב"), primary: true) { model.resultContinue() }
-            button(tr("Back to menu", "חזרה לתפריט"), fill: MPXMenu.pink, ink: .white) { model.resultMenu() }
+            button(result.win ? tr("Continue", "המשך") : tr("Try again", "מנסים שוב"), primary: true, dialog: true) { model.resultContinue() }
+            button(tr("Back to menu", "חזרה לתפריט"), fill: MPXMenu.pink, ink: .white, dialog: true) { model.resultMenu() }
         }
         .padding(.horizontal, 22).padding(.vertical, 16)
         return ZStack {

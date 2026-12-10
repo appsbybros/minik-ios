@@ -1,83 +1,1603 @@
 <?xml version='1.0' encoding='utf-8'?>
 <question-bank version="1" mode="HISTORY" language="en">
-  <question id="history_001" level="2">
+  <question id="history_001" level="1">
     <prompt lang="en">In what year did the Berlin Wall fall?</prompt>
-    <answer correct="false">1991</answer>
     <answer correct="false">1979</answer>
+    <answer correct="false">1991</answer>
     <answer correct="true">1989</answer>
     <answer correct="false">1961</answer>
-    <explanation lang="en">The Wall was opened in November 1989.</explanation>
+    <explanation lang="en">The Wall was opened on November 9, 1989, and Germany reunified less than a year later.</explanation>
   </question>
   <question id="history_002" level="2">
     <prompt lang="en">Which ancient civilization built Machu Picchu?</prompt>
-    <answer correct="true">The Inca</answer>
     <answer correct="false">The Maya</answer>
+    <answer correct="true">The Inca</answer>
     <answer correct="false">The Aztecs</answer>
     <answer correct="false">The Romans</answer>
-    <explanation lang="en">The Inca built Machu Picchu in the 15th century.</explanation>
+    <explanation lang="en">Machu Picchu was built in the 15th century in the Andes of Peru, probably as an estate of the Inca ruler Pachacuti.</explanation>
   </question>
-  <question id="history_003" level="3">
+  <question id="history_003" level="2">
     <prompt lang="en">Who was the first Roman emperor?</prompt>
+    <answer correct="false">Julius Caesar</answer>
     <answer correct="false">Constantine</answer>
     <answer correct="false">Nero</answer>
-    <answer correct="false">Julius Caesar</answer>
     <answer correct="true">Augustus</answer>
-    <explanation lang="en">Augustus is considered the first emperor of the Roman Empire.</explanation>
+    <explanation lang="en">Octavian, Julius Caesar's adopted heir, took the title Augustus in 27 BCE and is counted as the first Roman emperor.</explanation>
   </question>
   <question id="history_004" level="1">
     <prompt lang="en">Which event began in Europe in 1914?</prompt>
+    <answer correct="true">World War I</answer>
     <answer correct="false">The Crimean War</answer>
     <answer correct="false">World War II</answer>
     <answer correct="false">The French Revolution</answer>
-    <answer correct="true">World War I</answer>
-    <explanation lang="en">World War I began in the summer of 1914.</explanation>
+    <explanation lang="en">World War I broke out in the summer of 1914 and lasted until November 1918. Millions of soldiers were killed.</explanation>
   </question>
   <question id="history_005" level="2">
     <prompt lang="en">Which invention is associated with Johannes Gutenberg in 15th-century Europe?</prompt>
-    <answer correct="false">The telephone</answer>
     <answer correct="true">Printing with movable metal type</answer>
-    <answer correct="false">The steam engine</answer>
-    <answer correct="false">The telegraph</answer>
-    <explanation lang="en">Gutenberg developed an effective movable-type printing system.</explanation>
+    <answer correct="false">The magnetic compass for sea navigation</answer>
+    <answer correct="false">The first mechanical clock</answer>
+    <answer correct="false">Lenses for reading glasses</answer>
+    <explanation lang="en">Around 1450 in Mainz, Gutenberg developed printing with movable type. His printed Bible became a symbol of the printing revolution.</explanation>
   </question>
-  <question id="history_006" level="3">
+  <question id="history_006" level="2">
     <prompt lang="en">What was the Silk Road?</prompt>
-    <answer correct="false">Only a sea route around Africa</answer>
-    <answer correct="false">A single Roman road</answer>
-    <answer correct="true">A network of trade routes linking parts of Asia, Europe and North Africa</answer>
-    <answer correct="false">A river in China</answer>
-    <explanation lang="en">The Silk Road was a network of routes, not one road.</explanation>
+    <answer correct="false">A river trade route inside China</answer>
+    <answer correct="false">A sea route around Africa to India's ports</answer>
+    <answer correct="false">A Roman road from Rome to Persia</answer>
+    <answer correct="true">Trade routes linking China and the West</answer>
+    <explanation lang="en">The Silk Road was a network of land and sea routes that carried silk, spices, ideas and religions between China, India and the West.</explanation>
   </question>
   <question id="history_007" level="1">
     <prompt lang="en">Which revolution began in France in 1789?</prompt>
+    <answer correct="false">The Prague Spring</answer>
     <answer correct="false">The Industrial Revolution</answer>
     <answer correct="false">The Russian Revolution</answer>
-    <answer correct="false">The Prague Spring</answer>
     <answer correct="true">The French Revolution</answer>
-    <explanation lang="en">The French Revolution began in 1789.</explanation>
+    <explanation lang="en">The French Revolution, which began in 1789, toppled absolute monarchy and spread ideas of liberty and equality across Europe.</explanation>
   </question>
   <question id="history_008" level="3">
-    <prompt lang="en">Who was the principal author of the first draft of the American Declaration of Independence?</prompt>
+    <prompt lang="en">Who was the main author of the American Declaration of Independence?</prompt>
     <answer correct="false">George Washington</answer>
     <answer correct="true">Thomas Jefferson</answer>
-    <answer correct="false">Benjamin Franklin alone</answer>
+    <answer correct="false">Alexander Hamilton</answer>
     <answer correct="false">Abraham Lincoln</answer>
-    <explanation lang="en">Jefferson was the main author of the draft adopted in 1776.</explanation>
+    <explanation lang="en">Jefferson drafted it for a committee of five, and the Continental Congress approved it after edits.</explanation>
   </question>
   <question id="history_009" level="3">
     <prompt lang="en">Which empire ruled Constantinople until 1453?</prompt>
     <answer correct="true">The Byzantine Empire</answer>
-    <answer correct="false">The British Empire</answer>
+    <answer correct="false">The Holy Roman Empire</answer>
     <answer correct="false">The Mongol Empire</answer>
-    <answer correct="false">The Aztec Empire</answer>
-    <explanation lang="en">Constantinople was the Byzantine capital until the Ottoman conquest.</explanation>
+    <answer correct="false">The Abbasid Caliphate</answer>
+    <explanation lang="en">Constantinople was the Byzantine capital until the Ottomans under Mehmed II captured it in 1453.</explanation>
   </question>
-  <question id="history_010" level="2">
+  <question id="history_010" level="1">
     <prompt lang="en">What was the Industrial Revolution?</prompt>
-    <answer correct="false">A calendar reform</answer>
-    <answer correct="true">A major shift to mechanized production, factories and social and economic change</answer>
+    <answer correct="false">A reform of the calendar used across Europe</answer>
+    <answer correct="true">A shift to machines and factory production</answer>
     <answer correct="false">A war between Britain and France</answer>
-    <answer correct="false">Only an artistic movement</answer>
-    <explanation lang="en">The Industrial Revolution transformed production, transport, cities and society.</explanation>
+    <answer correct="false">An art movement in Europe</answer>
+    <explanation lang="en">From the late 18th century, steam power and factories transformed production, transport, cities and society.</explanation>
+  </question>
+  <question id="history_011" level="1">
+    <prompt lang="en">In which country are the Great Pyramids of Giza?</prompt>
+    <answer correct="false">Mexico</answer>
+    <answer correct="true">Egypt</answer>
+    <answer correct="false">Iraq</answer>
+    <answer correct="false">Greece</answer>
+    <explanation lang="en">The Giza pyramids were built about 4,500 years ago as tombs for pharaohs. The largest was built for King Khufu.</explanation>
+  </question>
+  <question id="history_012" level="1">
+    <prompt lang="en">What were the kings of ancient Egypt called?</prompt>
+    <answer correct="false">Caesars</answer>
+    <answer correct="true">Pharaohs</answer>
+    <answer correct="false">Sultans</answer>
+    <answer correct="false">Caliphs</answer>
+    <explanation lang="en">Pharaohs were seen as divine and ruled Egypt for about three thousand years.</explanation>
+  </question>
+  <question id="history_013" level="1">
+    <prompt lang="en">Who founded Buddhism?</prompt>
+    <answer correct="true">Siddhartha Gautama (the Buddha)</answer>
+    <answer correct="false">Confucius</answer>
+    <answer correct="false">Zoroaster</answer>
+    <answer correct="false">Laozi</answer>
+    <explanation lang="en">Siddhartha Gautama, a prince from northern India who lived around the 5th century BCE, became known as the Buddha, "the awakened one".</explanation>
+  </question>
+  <question id="history_014" level="2">
+    <prompt lang="en">Which writing system did ancient Egyptians use for temple inscriptions?</prompt>
+    <answer correct="true">Hieroglyphs</answer>
+    <answer correct="false">Cuneiform</answer>
+    <answer correct="false">The Latin alphabet</answer>
+    <answer correct="false">Runes</answer>
+    <explanation lang="en">Hieroglyphs combined signs for sounds and for words and were used mainly on temples and tombs.</explanation>
+  </question>
+  <question id="history_015" level="2">
+    <prompt lang="en">Between which two rivers was Mesopotamia?</prompt>
+    <answer correct="false">The Indus and Ganges</answer>
+    <answer correct="false">The Nile and Jordan</answer>
+    <answer correct="true">The Tigris and Euphrates</answer>
+    <answer correct="false">The Danube and Rhine</answer>
+    <explanation lang="en">Mesopotamia means "land between the rivers". There, in today's Iraq, early cities such as Ur and Babylon arose.</explanation>
+  </question>
+  <question id="history_016" level="2">
+    <prompt lang="en">Whose nearly intact tomb did Howard Carter find in 1922?</prompt>
+    <answer correct="false">Khufu</answer>
+    <answer correct="false">Ramses II</answer>
+    <answer correct="true">Tutankhamun</answer>
+    <answer correct="false">Cleopatra</answer>
+    <explanation lang="en">Tutankhamun's tomb in the Valley of the Kings was barely robbed and held thousands of objects and a famous gold mask.</explanation>
+  </question>
+  <question id="history_017" level="3">
+    <prompt lang="en">Which civilization developed cuneiform writing?</prompt>
+    <answer correct="false">The Egyptians</answer>
+    <answer correct="true">The Sumerians</answer>
+    <answer correct="false">The Greeks</answer>
+    <answer correct="false">The Chinese</answer>
+    <explanation lang="en">The Sumerians of southern Mesopotamia developed cuneiform about 5,000 years ago, pressing it into soft clay tablets with a reed.</explanation>
+  </question>
+  <question id="history_018" level="3">
+    <prompt lang="en">Which Babylonian king issued one of the earliest written law codes?</prompt>
+    <answer correct="false">Ashurbanipal</answer>
+    <answer correct="false">Nebuchadnezzar</answer>
+    <answer correct="false">Sargon</answer>
+    <answer correct="true">Hammurabi</answer>
+    <explanation lang="en">Hammurabi's code (about 1750 BCE) was carved on a stele and includes the principle of "an eye for an eye".</explanation>
+  </question>
+  <question id="history_019" level="3">
+    <prompt lang="en">Which stone helped scholars decipher Egyptian hieroglyphs?</prompt>
+    <answer correct="true">The Rosetta Stone</answer>
+    <answer correct="false">The Mesha Stele</answer>
+    <answer correct="false">The Behistun Inscription</answer>
+    <answer correct="false">The Black Stone</answer>
+    <explanation lang="en">The Rosetta Stone has the same text in Greek, Demotic and hieroglyphs. Champollion used it to crack the script in 1822.</explanation>
+  </question>
+  <question id="history_020" level="3">
+    <prompt lang="en">Which ruler unified China in 221 BCE and became its first emperor?</prompt>
+    <answer correct="true">Qin Shi Huang</answer>
+    <answer correct="false">Kublai Khan</answer>
+    <answer correct="false">Confucius</answer>
+    <answer correct="false">Sun Yat-sen</answer>
+    <explanation lang="en">Qin Shi Huang united the warring states, standardized writing and measures and linked border walls. His tomb holds the Terracotta Army.</explanation>
+  </question>
+  <question id="history_021" level="3">
+    <prompt lang="en">Which civilization built Tikal and Palenque and developed writing and a precise calendar?</prompt>
+    <answer correct="true">The Maya</answer>
+    <answer correct="false">The Inca</answer>
+    <answer correct="false">The Aztecs</answer>
+    <answer correct="false">The Mapuche</answer>
+    <explanation lang="en">The Maya, in today's southern Mexico and Guatemala, developed writing, astronomy and math that included a zero.</explanation>
+  </question>
+  <question id="history_022" level="4">
+    <prompt lang="en">Which pharaoh tried to make the sun disk Aten the center of worship in Egypt?</prompt>
+    <answer correct="false">Tutankhamun</answer>
+    <answer correct="false">Ramses II</answer>
+    <answer correct="true">Akhenaten</answer>
+    <answer correct="false">Khufu</answer>
+    <explanation lang="en">Akhenaten (14th century BCE) moved the capital to Amarna. After his death Egypt returned to the old gods.</explanation>
+  </question>
+  <question id="history_023" level="5">
+    <prompt lang="en">Which Indus Valley city is known for its planned streets and drainage system?</prompt>
+    <answer correct="false">Ur</answer>
+    <answer correct="true">Mohenjo-daro</answer>
+    <answer correct="false">Memphis</answer>
+    <answer correct="false">Babylon</answer>
+    <explanation lang="en">Mohenjo-daro, in today's Pakistan, thrived about 4,500 years ago, with straight streets, brick houses and covered drains.</explanation>
+  </question>
+  <question id="history_024" level="5">
+    <prompt lang="en">What was the great road the Persians built from Sardis to Susa called?</prompt>
+    <answer correct="false">The Appian Way</answer>
+    <answer correct="false">The Silk Road</answer>
+    <answer correct="false">The Way of the Sea</answer>
+    <answer correct="true">The Royal Road</answer>
+    <explanation lang="en">The Royal Road, about 2,500 km long, tied the Persian Empire together, with mounted couriers changing horses at stations along it.</explanation>
+  </question>
+  <question id="history_025" level="5">
+    <prompt lang="en">Which empire did Ashoka rule as he spread Buddhism in the 3rd century BCE?</prompt>
+    <answer correct="false">The Kushan Empire</answer>
+    <answer correct="false">The Gupta Empire</answer>
+    <answer correct="false">The Mughal Empire</answer>
+    <answer correct="true">The Maurya Empire</answer>
+    <explanation lang="en">Ashoka, Maurya emperor of India, regretted the slaughter of the Kalinga war, embraced Buddhism and spread its ideas in pillar inscriptions.</explanation>
+  </question>
+  <question id="history_026" level="5">
+    <prompt lang="en">Which battle between Egypt and the Hittites, about 1274 BCE, led to an early peace treaty?</prompt>
+    <answer correct="false">Gaugamela</answer>
+    <answer correct="false">Megiddo</answer>
+    <answer correct="true">Kadesh</answer>
+    <answer correct="false">Marathon</answer>
+    <explanation lang="en">At Kadesh in Syria, Ramses II fought the Hittites to a draw. About 15 years later the two sides signed a written peace treaty.</explanation>
+  </question>
+  <question id="history_027" level="5">
+    <prompt lang="en">In which Assyrian capital was the great library of Ashurbanipal?</prompt>
+    <answer correct="true">Nineveh</answer>
+    <answer correct="false">Babylon</answer>
+    <answer correct="false">Ur</answer>
+    <answer correct="false">Persepolis</answer>
+    <explanation lang="en">Tens of thousands of clay tablets, including the Epic of Gilgamesh, were found in Ashurbanipal's library at Nineveh.</explanation>
+  </question>
+  <question id="history_028" level="1">
+    <prompt lang="en">In which Greek city-state did democracy develop in the 5th century BCE?</prompt>
+    <answer correct="true">Athens</answer>
+    <answer correct="false">Sparta</answer>
+    <answer correct="false">Corinth</answer>
+    <answer correct="false">Thebes</answer>
+    <explanation lang="en">In Athens, citizens, meaning free adult men, decided city affairs in the assembly. Women, slaves and foreigners could not vote.</explanation>
+  </question>
+  <question id="history_029" level="1">
+    <prompt lang="en">Which Greek city-state was known for its military society and harsh training of boys?</prompt>
+    <answer correct="false">Miletus</answer>
+    <answer correct="false">Athens</answer>
+    <answer correct="true">Sparta</answer>
+    <answer correct="false">Delphi</answer>
+    <explanation lang="en">In Sparta boys began military training at age 7, and citizens lived as soldiers all their lives.</explanation>
+  </question>
+  <question id="history_030" level="2">
+    <prompt lang="en">Who was the teacher of Alexander the Great?</prompt>
+    <answer correct="false">Pythagoras</answer>
+    <answer correct="false">Plato</answer>
+    <answer correct="false">Socrates</answer>
+    <answer correct="true">Aristotle</answer>
+    <explanation lang="en">Philip II, Alexander's father, invited the philosopher Aristotle to teach his son as a teenager.</explanation>
+  </question>
+  <question id="history_031" level="2">
+    <prompt lang="en">Which philosopher was sentenced to death in Athens in 399 BCE?</prompt>
+    <answer correct="false">Diogenes</answer>
+    <answer correct="false">Plato</answer>
+    <answer correct="false">Aristotle</answer>
+    <answer correct="true">Socrates</answer>
+    <explanation lang="en">Socrates was charged with impiety and corrupting the young and drank hemlock. His ideas are known mainly through his student Plato.</explanation>
+  </question>
+  <question id="history_032" level="3">
+    <prompt lang="en">At which battle in 490 BCE did the Athenians defeat the Persians?</prompt>
+    <answer correct="false">Salamis</answer>
+    <answer correct="false">Thermopylae</answer>
+    <answer correct="true">Marathon</answer>
+    <answer correct="false">Plataea</answer>
+    <explanation lang="en">The Athenians defeated Darius I's army at Marathon. Legend says a runner carried the news to Athens, giving the marathon its name.</explanation>
+  </question>
+  <question id="history_033" level="3">
+    <prompt lang="en">Which war (431-404 BCE) was fought between Athens and Sparta?</prompt>
+    <answer correct="true">The Peloponnesian War</answer>
+    <answer correct="false">The Persian Wars</answer>
+    <answer correct="false">The Punic Wars</answer>
+    <answer correct="false">The Trojan War</answer>
+    <explanation lang="en">The war ended with Sparta's victory and Athens' surrender, closing Athens' golden age.</explanation>
+  </question>
+  <question id="history_034" level="3">
+    <prompt lang="en">Which statesman led Athens in its golden age and launched the building of the Parthenon?</prompt>
+    <answer correct="false">Solon</answer>
+    <answer correct="true">Pericles</answer>
+    <answer correct="false">Draco</answer>
+    <answer correct="false">Themistocles</answer>
+    <explanation lang="en">Pericles led Athens from about 461 to 429 BCE, strengthened democracy and launched the temples on the Acropolis.</explanation>
+  </question>
+  <question id="history_035" level="4">
+    <prompt lang="en">What was ostracism in ancient Athens?</prompt>
+    <answer correct="false">A tax on foreign merchants</answer>
+    <answer correct="false">A coming-of-age ceremony for Athenian boys</answer>
+    <answer correct="true">A vote to exile a citizen for ten years</answer>
+    <answer correct="false">Choosing generals by lot</answer>
+    <explanation lang="en">Citizens wrote a name on a pottery shard (ostrakon). If enough voted, the person named most often was exiled for ten years.</explanation>
+  </question>
+  <question id="history_036" level="4">
+    <prompt lang="en">Which 480 BCE naval battle was the turning point of Xerxes' invasion of Greece?</prompt>
+    <answer correct="false">Lepanto</answer>
+    <answer correct="false">Marathon</answer>
+    <answer correct="false">Actium</answer>
+    <answer correct="true">Salamis</answer>
+    <explanation lang="en">At Salamis, Themistocles lured the Persian fleet into narrow straits, where the Greek ships won. Xerxes withdrew to Asia.</explanation>
+  </question>
+  <question id="history_037" level="5">
+    <prompt lang="en">Which Athenian is called the father of democracy for his reforms of 508 BCE?</prompt>
+    <answer correct="false">Pericles</answer>
+    <answer correct="true">Cleisthenes</answer>
+    <answer correct="false">Solon</answer>
+    <answer correct="false">Peisistratus</answer>
+    <explanation lang="en">Cleisthenes divided citizens into ten new tribes by where they lived, not by family, and strengthened the people's assembly.</explanation>
+  </question>
+  <question id="history_038" level="5">
+    <prompt lang="en">Which Athenian historian wrote the history of the Peloponnesian War?</prompt>
+    <answer correct="true">Thucydides</answer>
+    <answer correct="false">Herodotus</answer>
+    <answer correct="false">Homer</answer>
+    <answer correct="false">Plutarch</answer>
+    <explanation lang="en">Thucydides, himself a general in the war, wrote its history and looked for human causes rather than the will of the gods.</explanation>
+  </question>
+  <question id="history_039" level="1">
+    <prompt lang="en">Which Roman leader was murdered on the Ides of March, 44 BCE?</prompt>
+    <answer correct="false">Augustus</answer>
+    <answer correct="true">Julius Caesar</answer>
+    <answer correct="false">Nero</answer>
+    <answer correct="false">Constantine</answer>
+    <explanation lang="en">Julius Caesar was stabbed to death at a Senate meeting by senators, including Brutus, who feared he would make himself king.</explanation>
+  </question>
+  <question id="history_040" level="1">
+    <prompt lang="en">What was the Colosseum in Rome mainly used for?</prompt>
+    <answer correct="false">Chariot races</answer>
+    <answer correct="false">Senate meetings</answer>
+    <answer correct="true">Gladiator shows</answer>
+    <answer correct="false">Temple worship</answer>
+    <explanation lang="en">Opened in 80 CE, the Colosseum held crowds watching gladiator fights and animal hunts. Chariot races were held at the Circus Maximus.</explanation>
+  </question>
+  <question id="history_041" level="2">
+    <prompt lang="en">Which Carthaginian general crossed the Alps with elephants to attack Rome?</prompt>
+    <answer correct="false">Pyrrhus</answer>
+    <answer correct="false">Scipio</answer>
+    <answer correct="false">Hamilcar</answer>
+    <answer correct="true">Hannibal</answer>
+    <explanation lang="en">In 218 BCE Hannibal crossed the Alps and crushed the Romans at Cannae, but he was finally defeated at Zama.</explanation>
+  </question>
+  <question id="history_042" level="3">
+    <prompt lang="en">What were the wars between Rome and Carthage called?</prompt>
+    <answer correct="false">The Civil Wars</answer>
+    <answer correct="false">The Gallic Wars</answer>
+    <answer correct="false">The Peloponnesian War</answer>
+    <answer correct="true">The Punic Wars</answer>
+    <explanation lang="en">In the three Punic Wars (264-146 BCE) Rome became the Mediterranean power, and at the end it destroyed Carthage.</explanation>
+  </question>
+  <question id="history_043" level="3">
+    <prompt lang="en">In what year did the Western Roman Empire traditionally fall?</prompt>
+    <answer correct="false">1453 CE</answer>
+    <answer correct="false">410 CE</answer>
+    <answer correct="false">330 CE</answer>
+    <answer correct="true">476 CE</answer>
+    <explanation lang="en">In 476 the Germanic general Odoacer deposed the last western emperor, Romulus Augustulus. The eastern empire lived on.</explanation>
+  </question>
+  <question id="history_044" level="3">
+    <prompt lang="en">Which emperor legalized Christianity with the Edict of Milan (313)?</prompt>
+    <answer correct="false">Titus</answer>
+    <answer correct="false">Nero</answer>
+    <answer correct="false">Diocletian</answer>
+    <answer correct="true">Constantine</answer>
+    <explanation lang="en">Constantine the Great allowed Christian worship, supported the Church, founded Constantinople and was baptized before his death.</explanation>
+  </question>
+  <question id="history_045" level="4">
+    <prompt lang="en">What was the Pax Romana?</prompt>
+    <answer correct="false">A temple to the goddess of peace</answer>
+    <answer correct="false">A peace treaty between Rome and Carthage</answer>
+    <answer correct="false">A law banning civil wars</answer>
+    <answer correct="true">Two centuries of relative peace</answer>
+    <explanation lang="en">From Augustus to the late 2nd century CE the empire enjoyed relative peace that allowed trade, building and safe roads.</explanation>
+  </question>
+  <question id="history_046" level="5">
+    <prompt lang="en">Which emperor split rule of the empire among four rulers (the Tetrarchy)?</prompt>
+    <answer correct="true">Diocletian</answer>
+    <answer correct="false">Hadrian</answer>
+    <answer correct="false">Marcus Aurelius</answer>
+    <answer correct="false">Caligula</answer>
+    <explanation lang="en">Diocletian (284-305) set up two senior and two junior emperors to run and defend the huge empire.</explanation>
+  </question>
+  <question id="history_047" level="5">
+    <prompt lang="en">Which brothers sought land reform for Rome's poor in the 2nd century BCE and were killed?</prompt>
+    <answer correct="false">The Borgia brothers</answer>
+    <answer correct="false">Romulus and Remus</answer>
+    <answer correct="false">The Scipio brothers</answer>
+    <answer correct="true">The Gracchi</answer>
+    <explanation lang="en">Tiberius and Gaius Gracchus pushed land reform for poor farmers. Both died in violence led by their opponents in the Senate.</explanation>
+  </question>
+  <question id="history_048" level="5">
+    <prompt lang="en">Which Roman Republic official represented the plebeians and could use a veto?</prompt>
+    <answer correct="false">The dictator</answer>
+    <answer correct="false">The consul</answer>
+    <answer correct="false">The censor</answer>
+    <answer correct="true">The tribune of the plebs</answer>
+    <explanation lang="en">Tribunes were elected by the plebeians, were sacrosanct, and could veto acts of magistrates and the Senate.</explanation>
+  </question>
+  <question id="history_049" level="1">
+    <prompt lang="en">Who were the Vikings?</prompt>
+    <answer correct="false">French knights who fought in the Crusades</answer>
+    <answer correct="true">Seafarers and raiders from Scandinavia</answer>
+    <answer correct="false">Nomads from the Asian steppe</answer>
+    <answer correct="false">Monks from Irish monasteries</answer>
+    <explanation lang="en">From the 8th to the 11th century Vikings raided Europe's coasts, traded and settled in England, Iceland and even North America.</explanation>
+  </question>
+  <question id="history_050" level="1">
+    <prompt lang="en">Which plague swept Europe in the mid-14th century, killing a third or more of its people?</prompt>
+    <answer correct="false">The Spanish flu</answer>
+    <answer correct="true">The Black Death</answer>
+    <answer correct="false">Smallpox</answer>
+    <answer correct="false">Cholera</answer>
+    <explanation lang="en">The Black Death, a plague that arrived in 1347, killed between a third and a half of Europe's people within a few years.</explanation>
+  </question>
+  <question id="history_051" level="1">
+    <prompt lang="en">Who founded the Mongol Empire?</prompt>
+    <answer correct="true">Genghis Khan</answer>
+    <answer correct="false">Kublai Khan</answer>
+    <answer correct="false">Attila</answer>
+    <answer correct="false">Tamerlane</answer>
+    <explanation lang="en">Genghis Khan united the Mongol tribes in 1206 and began his conquests. His heirs built the largest contiguous empire in history.</explanation>
+  </question>
+  <question id="history_052" level="2">
+    <prompt lang="en">Who was crowned emperor by the pope in the year 800?</prompt>
+    <answer correct="true">Charlemagne</answer>
+    <answer correct="false">William the Conqueror</answer>
+    <answer correct="false">Otto I</answer>
+    <answer correct="false">Justinian</answer>
+    <explanation lang="en">Charlemagne, king of the Franks, united much of Western Europe, and Pope Leo III crowned him in Rome on Christmas Day.</explanation>
+  </question>
+  <question id="history_053" level="2">
+    <prompt lang="en">What was feudalism?</prompt>
+    <answer correct="false">An economy of sea trade</answer>
+    <answer correct="false">Government by an elected assembly of citizens</answer>
+    <answer correct="true">Land in return for service and loyalty</answer>
+    <answer correct="false">A system of free cities</answer>
+    <explanation lang="en">Under feudalism a lord granted land (a fief) to a vassal for military service and loyalty, while peasants worked the land.</explanation>
+  </question>
+  <question id="history_054" level="2">
+    <prompt lang="en">Which 1215 charter limited the power of the king of England?</prompt>
+    <answer correct="true">Magna Carta</answer>
+    <answer correct="false">The Bill of Rights</answer>
+    <answer correct="false">The Edict of Nantes</answer>
+    <answer correct="false">The Declaration of Independence</answer>
+    <explanation lang="en">The barons forced King John to seal Magna Carta, which put the king under the law and barred jailing free men without trial.</explanation>
+  </question>
+  <question id="history_055" level="2">
+    <prompt lang="en">Which Venetian merchant described China under Kublai Khan?</prompt>
+    <answer correct="false">Christopher Columbus</answer>
+    <answer correct="true">Marco Polo</answer>
+    <answer correct="false">Ibn Battuta</answer>
+    <answer correct="false">Vasco da Gama</answer>
+    <explanation lang="en">Marco Polo spent about 17 years in China in the late 13th century, and his travel book stirred European curiosity about the East.</explanation>
+  </question>
+  <question id="history_056" level="2">
+    <prompt lang="en">Which young French woman led troops against the English and was burned at the stake in 1431?</prompt>
+    <answer correct="false">Catherine de' Medici</answer>
+    <answer correct="false">Marie Antoinette</answer>
+    <answer correct="false">Eleanor of Aquitaine</answer>
+    <answer correct="true">Joan of Arc</answer>
+    <explanation lang="en">Joan of Arc helped lift the siege of Orléans in 1429. She was captured, tried by the English and their allies, and burned at Rouen.</explanation>
+  </question>
+  <question id="history_057" level="3">
+    <prompt lang="en">Which battle in 1066 opened the Norman conquest of England?</prompt>
+    <answer correct="false">Crécy</answer>
+    <answer correct="false">Agincourt</answer>
+    <answer correct="false">Bannockburn</answer>
+    <answer correct="true">Hastings</answer>
+    <explanation lang="en">William, Duke of Normandy, defeated King Harold at Hastings, was crowned king of England and became known as William the Conqueror.</explanation>
+  </question>
+  <question id="history_058" level="3">
+    <prompt lang="en">What was the Hijra of 622?</prompt>
+    <answer correct="false">The Sunni-Shia split</answer>
+    <answer correct="false">The Muslim conquest of Jerusalem</answer>
+    <answer correct="false">The yearly pilgrimage to Mecca</answer>
+    <answer correct="true">Muhammad's move from Mecca to Medina</answer>
+    <explanation lang="en">The Hijra was the migration of Muhammad and his followers from Mecca to Yathrib, later called Medina. It begins the Muslim calendar.</explanation>
+  </question>
+  <question id="history_059" level="3">
+    <prompt lang="en">Which Muslim leader took Jerusalem from the Crusaders in 1187?</prompt>
+    <answer correct="false">Harun al-Rashid</answer>
+    <answer correct="false">Suleiman the Magnificent</answer>
+    <answer correct="true">Saladin</answer>
+    <answer correct="false">Baybars</answer>
+    <explanation lang="en">Saladin defeated the Crusaders at the Horns of Hattin in 1187, and Jerusalem surrendered to him the same year.</explanation>
+  </question>
+  <question id="history_060" level="3">
+    <prompt lang="en">What was the war between England and France from 1337 to 1453 called?</prompt>
+    <answer correct="false">The Seven Years' War</answer>
+    <answer correct="false">The Thirty Years' War</answer>
+    <answer correct="false">The Wars of the Roses</answer>
+    <answer correct="true">The Hundred Years' War</answer>
+    <explanation lang="en">Despite its name, the war lasted 116 years, with pauses. In the end England lost almost all its lands in France.</explanation>
+  </question>
+  <question id="history_061" level="3">
+    <prompt lang="en">What were the military rulers who held real power in Japan for centuries called?</prompt>
+    <answer correct="false">Emperors</answer>
+    <answer correct="false">Samurai</answer>
+    <answer correct="false">Daimyo</answer>
+    <answer correct="true">Shoguns</answer>
+    <explanation lang="en">The shogun, the top military commander, ruled Japan in practice from the late 12th century to 1867, while the emperor was mostly symbolic.</explanation>
+  </question>
+  <question id="history_062" level="4">
+    <prompt lang="en">In what year did the Great Schism between the Catholic and Orthodox churches take place?</prompt>
+    <answer correct="false">1517</answer>
+    <answer correct="true">1054</answer>
+    <answer correct="false">800</answer>
+    <answer correct="false">1204</answer>
+    <explanation lang="en">In 1054 the pope's envoy and the Patriarch of Constantinople excommunicated each other, splitting Christianity into West and East.</explanation>
+  </question>
+  <question id="history_063" level="4">
+    <prompt lang="en">Which Byzantine emperor collected Roman law into one code in the 6th century?</prompt>
+    <answer correct="false">Basil II</answer>
+    <answer correct="false">Constantine</answer>
+    <answer correct="false">Heraclius</answer>
+    <answer correct="true">Justinian</answer>
+    <explanation lang="en">Justinian's code gathered Roman law and shaped European legal systems to this day. He also built the Hagia Sophia.</explanation>
+  </question>
+  <question id="history_064" level="4">
+    <prompt lang="en">Mansa Musa, famous for his vast wealth, ruled which West African empire?</prompt>
+    <answer correct="false">The Songhai Empire</answer>
+    <answer correct="true">The Mali Empire</answer>
+    <answer correct="false">The Kingdom of Aksum</answer>
+    <answer correct="false">The Kingdom of Benin</answer>
+    <explanation lang="en">Mansa Musa ruled Mali in the 14th century. On his 1324 pilgrimage to Mecca he gave away so much gold that its price fell in Egypt.</explanation>
+  </question>
+  <question id="history_065" level="4">
+    <prompt lang="en">Which battle in 732 halted the Muslim advance into France?</prompt>
+    <answer correct="false">Manzikert</answer>
+    <answer correct="false">Hastings</answer>
+    <answer correct="true">Tours (Poitiers)</answer>
+    <answer correct="false">Hattin</answer>
+    <explanation lang="en">Charles Martel, leader of the Franks, defeated a Muslim army from Spain near Tours and Poitiers and stopped its push north.</explanation>
+  </question>
+  <question id="history_066" level="4">
+    <prompt lang="en">Which pope called for the First Crusade in 1095?</prompt>
+    <answer correct="false">Gregory VII</answer>
+    <answer correct="true">Urban II</answer>
+    <answer correct="false">Innocent III</answer>
+    <answer correct="false">Leo III</answer>
+    <explanation lang="en">In a speech at the Council of Clermont, Urban II urged Europe's knights to take Jerusalem, opening the age of the Crusades.</explanation>
+  </question>
+  <question id="history_067" level="5">
+    <prompt lang="en">Which dynasty made Baghdad its capital and was known for the House of Wisdom?</prompt>
+    <answer correct="false">The Umayyads</answer>
+    <answer correct="true">The Abbasids</answer>
+    <answer correct="false">The Fatimids</answer>
+    <answer correct="false">The Seljuks</answer>
+    <explanation lang="en">The Abbasid caliphs founded Baghdad in 762. At the House of Wisdom, Greek science and philosophy were translated into Arabic.</explanation>
+  </question>
+  <question id="history_068" level="5">
+    <prompt lang="en">Which Muslim dynasty founded a caliphate with its capital at Córdoba in Spain?</prompt>
+    <answer correct="false">The Abbasids</answer>
+    <answer correct="true">The Umayyads</answer>
+    <answer correct="false">The Fatimids</answer>
+    <answer correct="false">The Mamluks</answer>
+    <explanation lang="en">After the Abbasids overthrew the Umayyads in 750, Abd al-Rahman fled to Spain. His descendant declared the Córdoba caliphate in 929.</explanation>
+  </question>
+  <question id="history_069" level="5">
+    <prompt lang="en">What was the Hanseatic League?</prompt>
+    <answer correct="true">A trade league of northern European towns</answer>
+    <answer correct="false">A crusader knights' order in the Holy Land</answer>
+    <answer correct="false">A union of universities</answer>
+    <answer correct="false">A military alliance against the Mongols</answer>
+    <explanation lang="en">Towns such as Lübeck, Hamburg and Bremen banded together from the 13th century to control Baltic and North Sea trade.</explanation>
+  </question>
+  <question id="history_070" level="5">
+    <prompt lang="en">What did the Japanese call the storms that wrecked the Mongol invasion fleets in 1274 and 1281?</prompt>
+    <answer correct="false">Bushido</answer>
+    <answer correct="false">Tsunami</answer>
+    <answer correct="false">Typhoon</answer>
+    <answer correct="true">Kamikaze ("divine wind")</answer>
+    <explanation lang="en">The Japanese saw the storms that sank many of Kublai Khan's ships as divine protection. In WWII the name went to suicide pilots.</explanation>
+  </question>
+  <question id="history_071" level="5">
+    <prompt lang="en">Which 1122 agreement ended the Investiture Controversy between pope and emperor?</prompt>
+    <answer correct="true">The Concordat of Worms</answer>
+    <answer correct="false">The Peace of Augsburg</answer>
+    <answer correct="false">The Treaty of Verdun</answer>
+    <answer correct="false">The Edict of Milan</answer>
+    <explanation lang="en">It let the Church choose bishops and give them their religious symbols, while the emperor granted their worldly powers.</explanation>
+  </question>
+  <question id="history_072" level="5">
+    <prompt lang="en">Which 1381 English uprising was led by Wat Tyler?</prompt>
+    <answer correct="false">The Wars of the Roses</answer>
+    <answer correct="false">Jack Cade's Rebellion</answer>
+    <answer correct="true">The Peasants' Revolt</answer>
+    <answer correct="false">The Glorious Revolution</answer>
+    <explanation lang="en">Peasants rose up over a poll tax and against serfdom. They marched on London, but the revolt was crushed and Tyler was killed.</explanation>
+  </question>
+  <question id="history_073" level="1">
+    <prompt lang="en">Who reached the Americas in 1492, sailing for Spain?</prompt>
+    <answer correct="false">Ferdinand Magellan</answer>
+    <answer correct="false">Vasco da Gama</answer>
+    <answer correct="true">Christopher Columbus</answer>
+    <answer correct="false">James Cook</answer>
+    <explanation lang="en">Columbus sought a western route to India and landed in the Bahamas. He believed until his death that he had reached Asia.</explanation>
+  </question>
+  <question id="history_074" level="1">
+    <prompt lang="en">Who painted the Mona Lisa?</prompt>
+    <answer correct="false">Vincent van Gogh</answer>
+    <answer correct="false">Michelangelo</answer>
+    <answer correct="false">Raphael</answer>
+    <answer correct="true">Leonardo da Vinci</answer>
+    <explanation lang="en">Leonardo, painter, inventor and scientist, painted the Mona Lisa in the early 16th century. It hangs in the Louvre in Paris.</explanation>
+  </question>
+  <question id="history_075" level="2">
+    <prompt lang="en">Who painted the ceiling of the Sistine Chapel in Rome?</prompt>
+    <answer correct="false">Titian</answer>
+    <answer correct="false">Leonardo da Vinci</answer>
+    <answer correct="false">Botticelli</answer>
+    <answer correct="true">Michelangelo</answer>
+    <explanation lang="en">Michelangelo painted the ceiling in 1508-1512, including The Creation of Adam. He also sculpted the statue of David.</explanation>
+  </question>
+  <question id="history_076" level="2">
+    <prompt lang="en">Who published the 95 Theses against the sale of indulgences in 1517?</prompt>
+    <answer correct="false">John Calvin</answer>
+    <answer correct="true">Martin Luther</answer>
+    <answer correct="false">John Wycliffe</answer>
+    <answer correct="false">Henry VIII</answer>
+    <explanation lang="en">Luther's theses in Wittenberg launched the Protestant Reformation, which split Western Christianity.</explanation>
+  </question>
+  <question id="history_077" level="2">
+    <prompt lang="en">Whose expedition was the first to sail around the world (1519-1522)?</prompt>
+    <answer correct="true">Ferdinand Magellan's</answer>
+    <answer correct="false">Christopher Columbus's</answer>
+    <answer correct="false">James Cook's</answer>
+    <answer correct="false">Francis Drake's</answer>
+    <explanation lang="en">Magellan was killed in the Philippines in 1521. Juan Sebastián Elcano finished the voyage with one ship and only 18 sailors.</explanation>
+  </question>
+  <question id="history_078" level="2">
+    <prompt lang="en">Who proposed in 1543 that the Earth orbits the Sun?</prompt>
+    <answer correct="false">Galileo Galilei</answer>
+    <answer correct="true">Nicolaus Copernicus</answer>
+    <answer correct="false">Johannes Kepler</answer>
+    <answer correct="false">Ptolemy</answer>
+    <explanation lang="en">Copernicus published his Sun-centered model in the year he died. Galileo and Kepler later backed it with observations and math.</explanation>
+  </question>
+  <question id="history_079" level="2">
+    <prompt lang="en">Which Italian scientist who discovered Jupiter's moons was tried by the Inquisition in 1633?</prompt>
+    <answer correct="false">Giordano Bruno</answer>
+    <answer correct="true">Galileo Galilei</answer>
+    <answer correct="false">Leonardo da Vinci</answer>
+    <answer correct="false">Evangelista Torricelli</answer>
+    <explanation lang="en">Galileo backed the view that the Earth moves around the Sun. He was forced to recant and spent the rest of his life under house arrest.</explanation>
+  </question>
+  <question id="history_080" level="3">
+    <prompt lang="en">Who was the first European to reach India by sea around Africa, in 1498?</prompt>
+    <answer correct="false">Christopher Columbus</answer>
+    <answer correct="false">Bartolomeu Dias</answer>
+    <answer correct="true">Vasco da Gama</answer>
+    <answer correct="false">Amerigo Vespucci</answer>
+    <explanation lang="en">Vasco da Gama sailed from Portugal around Africa and reached Calicut, opening a direct sea route for the spice trade.</explanation>
+  </question>
+  <question id="history_081" level="3">
+    <prompt lang="en">Which Spanish conquistador brought down the Aztec Empire?</prompt>
+    <answer correct="false">Francisco Pizarro</answer>
+    <answer correct="true">Hernán Cortés</answer>
+    <answer correct="false">Vasco Núñez de Balboa</answer>
+    <answer correct="false">Juan Ponce de León</answer>
+    <explanation lang="en">Cortés landed in Mexico in 1519 and, helped by local allies and a smallpox epidemic, took Tenochtitlan in 1521.</explanation>
+  </question>
+  <question id="history_082" level="3">
+    <prompt lang="en">Which English king broke with the Catholic Church after the pope refused to annul his marriage?</prompt>
+    <answer correct="false">James I</answer>
+    <answer correct="false">Edward VI</answer>
+    <answer correct="true">Henry VIII</answer>
+    <answer correct="false">Richard III</answer>
+    <explanation lang="en">In 1534 Henry VIII made himself head of the Church of England. He married six times in all.</explanation>
+  </question>
+  <question id="history_083" level="3">
+    <prompt lang="en">Which Florentine thinker wrote The Prince (1513)?</prompt>
+    <answer correct="false">Dante Alighieri</answer>
+    <answer correct="true">Niccolò Machiavelli</answer>
+    <answer correct="false">Thomas More</answer>
+    <answer correct="false">Erasmus of Rotterdam</answer>
+    <explanation lang="en">In The Prince, Machiavelli argued that a ruler should do what keeps power, even against morality. Hence the term Machiavellian.</explanation>
+  </question>
+  <question id="history_084" level="4">
+    <prompt lang="en">Which 1494 treaty divided newly found lands between Spain and Portugal?</prompt>
+    <answer correct="false">The Concordat of Worms</answer>
+    <answer correct="false">The Peace of Westphalia</answer>
+    <answer correct="false">The Treaty of Utrecht</answer>
+    <answer correct="true">The Treaty of Tordesillas</answer>
+    <explanation lang="en">It drew a north-south line in the Atlantic: lands west went to Spain and east to Portugal, which is why Brazil speaks Portuguese.</explanation>
+  </question>
+  <question id="history_085" level="4">
+    <prompt lang="en">Which Catholic order did Ignatius of Loyola found?</prompt>
+    <answer correct="false">The Franciscans</answer>
+    <answer correct="true">The Jesuits</answer>
+    <answer correct="false">The Dominicans</answer>
+    <answer correct="false">The Benedictines</answer>
+    <explanation lang="en">Approved in 1540, the Jesuit order led the Counter-Reformation, opened many schools and sent missionaries to Asia and the Americas.</explanation>
+  </question>
+  <question id="history_086" level="4">
+    <prompt lang="en">Which Church council (1545-1563) was the heart of the Counter-Reformation?</prompt>
+    <answer correct="true">The Council of Trent</answer>
+    <answer correct="false">The Council of Nicaea</answer>
+    <answer correct="false">The Council of Constance</answer>
+    <answer correct="false">The Fourth Lateran Council</answer>
+    <explanation lang="en">Trent restated Catholic doctrine against the Protestants and fixed abuses in the Church, such as the sale of indulgences.</explanation>
+  </question>
+  <question id="history_087" level="4">
+    <prompt lang="en">Which 1648 settlement ended the Thirty Years' War?</prompt>
+    <answer correct="true">The Peace of Westphalia</answer>
+    <answer correct="false">The Peace of Augsburg</answer>
+    <answer correct="false">The Treaty of Utrecht</answer>
+    <answer correct="false">The Congress of Vienna</answer>
+    <explanation lang="en">Westphalia set the principle of state sovereignty and recognized the independence of the Dutch Republic and Switzerland.</explanation>
+  </question>
+  <question id="history_088" level="4">
+    <prompt lang="en">What was the Columbian Exchange?</prompt>
+    <answer correct="true">The transfer of crops, animals and germs</answer>
+    <answer correct="false">A trade pact signed by Spain and Portugal</answer>
+    <answer correct="false">An exchange of prisoners after a war</answer>
+    <answer correct="false">A change in Europe's calendar</answer>
+    <explanation lang="en">After 1492 potatoes, maize and tomatoes went to Europe, while horses, wheat and diseases such as smallpox went to the Americas.</explanation>
+  </question>
+  <question id="history_089" level="5">
+    <prompt lang="en">Which Portuguese prince backed 15th-century sea voyages along the coast of Africa?</prompt>
+    <answer correct="false">Manuel I</answer>
+    <answer correct="true">Henry the Navigator</answer>
+    <answer correct="false">John II</answer>
+    <answer correct="false">Philip II</answer>
+    <explanation lang="en">Prince Henry funded voyages that settled Madeira and the Azores and pushed south along West Africa, opening the Age of Discovery.</explanation>
+  </question>
+  <question id="history_090" level="5">
+    <prompt lang="en">Who was the first European to round the Cape of Good Hope, in 1488?</prompt>
+    <answer correct="false">Vasco da Gama</answer>
+    <answer correct="true">Bartolomeu Dias</answer>
+    <answer correct="false">Pedro Cabral</answer>
+    <answer correct="false">Ferdinand Magellan</answer>
+    <explanation lang="en">The Portuguese Bartolomeu Dias rounded the tip of Africa and returned. About ten years later Vasco da Gama used this route to reach India.</explanation>
+  </question>
+  <question id="history_091" level="5">
+    <prompt lang="en">Which 1555 settlement let German princes choose the religion of their lands?</prompt>
+    <answer correct="false">The Peace of Westphalia</answer>
+    <answer correct="true">The Peace of Augsburg</answer>
+    <answer correct="false">The Edict of Nantes</answer>
+    <answer correct="false">The Concordat of Worms</answer>
+    <explanation lang="en">Augsburg set the rule "whose realm, his religion" and recognized Lutheranism beside Catholicism in the Empire.</explanation>
+  </question>
+  <question id="history_092" level="1">
+    <prompt lang="en">Who formulated the laws of motion and universal gravitation?</prompt>
+    <answer correct="true">Isaac Newton</answer>
+    <answer correct="false">Albert Einstein</answer>
+    <answer correct="false">Galileo Galilei</answer>
+    <answer correct="false">Charles Darwin</answer>
+    <explanation lang="en">In his 1687 Principia, Newton used the same laws to explain a falling apple and the motion of the Moon and planets.</explanation>
+  </question>
+  <question id="history_093" level="2">
+    <prompt lang="en">Which French king was called the Sun King and moved his court to Versailles?</prompt>
+    <answer correct="false">Napoleon I</answer>
+    <answer correct="false">Louis XVI</answer>
+    <answer correct="true">Louis XIV</answer>
+    <answer correct="false">Henry IV</answer>
+    <explanation lang="en">Louis XIV reigned 72 years (1643-1715) and became the symbol of absolute monarchy.</explanation>
+  </question>
+  <question id="history_094" level="4">
+    <prompt lang="en">Who wrote The Social Contract (1762)?</prompt>
+    <answer correct="true">Jean-Jacques Rousseau</answer>
+    <answer correct="false">Voltaire</answer>
+    <answer correct="false">Montesquieu</answer>
+    <answer correct="false">Denis Diderot</answer>
+    <explanation lang="en">Rousseau argued that sovereignty belongs to the people and that law should express the "general will". He influenced the French Revolution.</explanation>
+  </question>
+  <question id="history_095" level="4">
+    <prompt lang="en">Which French thinker proposed the separation of powers in The Spirit of the Laws?</prompt>
+    <answer correct="true">Montesquieu</answer>
+    <answer correct="false">Voltaire</answer>
+    <answer correct="false">Rousseau</answer>
+    <answer correct="false">Descartes</answer>
+    <explanation lang="en">Montesquieu argued that legislative, executive and judicial powers must be separate to prevent tyranny. The US Constitution used the idea.</explanation>
+  </question>
+  <question id="history_096" level="4">
+    <prompt lang="en">Which English philosopher held that all people have natural rights to life, liberty and property?</prompt>
+    <answer correct="false">Thomas Hobbes</answer>
+    <answer correct="true">John Locke</answer>
+    <answer correct="false">David Hume</answer>
+    <answer correct="false">John Stuart Mill</answer>
+    <explanation lang="en">Locke argued that government rests on the consent of the governed to protect their rights. He influenced the US Declaration of Independence.</explanation>
+  </question>
+  <question id="history_097" level="4">
+    <prompt lang="en">Which 1688 event replaced James II with William and Mary and limited royal power in England?</prompt>
+    <answer correct="false">The English Civil War</answer>
+    <answer correct="true">The Glorious Revolution</answer>
+    <answer correct="false">The Peasants' Revolt</answer>
+    <answer correct="false">The Wars of the Roses</answer>
+    <explanation lang="en">The Glorious Revolution was nearly bloodless in England. In 1689 the Bill of Rights strengthened Parliament.</explanation>
+  </question>
+  <question id="history_098" level="1">
+    <prompt lang="en">In what year was the US Declaration of Independence adopted?</prompt>
+    <answer correct="true">1776</answer>
+    <answer correct="false">1789</answer>
+    <answer correct="false">1812</answer>
+    <answer correct="false">1865</answer>
+    <explanation lang="en">The Continental Congress adopted it on July 4, 1776, which has been US Independence Day ever since.</explanation>
+  </question>
+  <question id="history_099" level="1">
+    <prompt lang="en">Who was the first President of the United States?</prompt>
+    <answer correct="false">Thomas Jefferson</answer>
+    <answer correct="true">George Washington</answer>
+    <answer correct="false">Abraham Lincoln</answer>
+    <answer correct="false">John Adams</answer>
+    <explanation lang="en">Washington, commander of the army in the War of Independence, was elected president in 1789 and served two terms.</explanation>
+  </question>
+  <question id="history_100" level="1">
+    <prompt lang="en">Which Paris prison was stormed by crowds on July 14, 1789?</prompt>
+    <answer correct="false">The Conciergerie</answer>
+    <answer correct="false">The Louvre</answer>
+    <answer correct="false">Versailles</answer>
+    <answer correct="true">The Bastille</answer>
+    <explanation lang="en">The fall of the Bastille, a symbol of royal power, became the symbol of the Revolution. July 14 is France's national day.</explanation>
+  </question>
+  <question id="history_101" level="1">
+    <prompt lang="en">What was the motto of the French Revolution?</prompt>
+    <answer correct="false">Peace, Land, Bread</answer>
+    <answer correct="false">God, Homeland, Family</answer>
+    <answer correct="true">Liberty, Equality, Fraternity</answer>
+    <answer correct="false">Unity, Discipline, Work</answer>
+    <explanation lang="en">The motto was born in the Revolution and is still the official motto of the French Republic.</explanation>
+  </question>
+  <question id="history_102" level="1">
+    <prompt lang="en">In which country did the Industrial Revolution begin?</prompt>
+    <answer correct="false">The United States</answer>
+    <answer correct="false">France</answer>
+    <answer correct="false">Germany</answer>
+    <answer correct="true">Britain</answer>
+    <explanation lang="en">18th-century Britain had coal, iron, capital, colonial markets and inventors, and the first factories rose there.</explanation>
+  </question>
+  <question id="history_103" level="2">
+    <prompt lang="en">What was the Boston Tea Party of 1773?</prompt>
+    <answer correct="false">A celebration of the war's end</answer>
+    <answer correct="false">A welcome party for the British governor</answer>
+    <answer correct="true">A protest dumping tea into the harbor</answer>
+    <answer correct="false">A trade deal among the colonies</answer>
+    <explanation lang="en">Colonists in disguise threw chests of British tea into Boston Harbor to protest taxes imposed without representation.</explanation>
+  </question>
+  <question id="history_104" level="2">
+    <prompt lang="en">Which French king was guillotined in 1793?</prompt>
+    <answer correct="false">Louis Philippe</answer>
+    <answer correct="false">Louis XIV</answer>
+    <answer correct="false">Charles X</answer>
+    <answer correct="true">Louis XVI</answer>
+    <explanation lang="en">Louis XVI was convicted of treason and beheaded in January 1793. His wife Marie Antoinette was executed months later.</explanation>
+  </question>
+  <question id="history_105" level="2">
+    <prompt lang="en">At which battle was Napoleon finally defeated in 1815?</prompt>
+    <answer correct="false">Trafalgar</answer>
+    <answer correct="false">Austerlitz</answer>
+    <answer correct="true">Waterloo</answer>
+    <answer correct="false">Borodino</answer>
+    <explanation lang="en">At Waterloo in Belgium, British and Prussian forces defeated Napoleon. He was exiled to Saint Helena and died there in 1821.</explanation>
+  </question>
+  <question id="history_106" level="2">
+    <prompt lang="en">Whose improvements made the steam engine efficient and practical?</prompt>
+    <answer correct="false">George Stephenson</answer>
+    <answer correct="false">Thomas Edison</answer>
+    <answer correct="true">James Watt</answer>
+    <answer correct="false">Eli Whitney</answer>
+    <explanation lang="en">James Watt added a separate condenser (1769) and other improvements, and his engines drove mines, mills and later trains.</explanation>
+  </question>
+  <question id="history_107" level="2">
+    <prompt lang="en">Who wrote The Communist Manifesto (1848) with Friedrich Engels?</prompt>
+    <answer correct="true">Karl Marx</answer>
+    <answer correct="false">Vladimir Lenin</answer>
+    <answer correct="false">Adam Smith</answer>
+    <answer correct="false">Robert Owen</answer>
+    <explanation lang="en">Marx and Engels argued that history is class struggle and called on the workers of the world to unite.</explanation>
+  </question>
+  <question id="history_108" level="2">
+    <prompt lang="en">Who led the Bolsheviks in Russia's October Revolution of 1917?</prompt>
+    <answer correct="false">Joseph Stalin</answer>
+    <answer correct="true">Vladimir Lenin</answer>
+    <answer correct="false">Nicholas II</answer>
+    <answer correct="false">Alexander Kerensky</answer>
+    <explanation lang="en">Lenin and the Bolsheviks seized power in Petrograd, overthrew Kerensky's Provisional Government and in 1922 founded the USSR.</explanation>
+  </question>
+  <question id="history_109" level="3">
+    <prompt lang="en">What was the Reign of Terror (1793-1794) in France?</prompt>
+    <answer correct="false">Napoleon's rule as emperor</answer>
+    <answer correct="false">A French war against Britain</answer>
+    <answer correct="true">A period of mass executions</answer>
+    <answer correct="false">A peasant revolt in the south</answer>
+    <explanation lang="en">During the Terror thousands suspected of opposing the Revolution were executed, many by guillotine, under the Committee of Public Safety.</explanation>
+  </question>
+  <question id="history_110" level="3">
+    <prompt lang="en">Which 1789 document proclaimed natural rights for all people in France?</prompt>
+    <answer correct="false">The Napoleonic Code</answer>
+    <answer correct="false">The Civil Constitution of the Clergy</answer>
+    <answer correct="true">The Declaration of the Rights of Man</answer>
+    <answer correct="false">The Bill of Rights</answer>
+    <explanation lang="en">It said that men are born free and equal in rights and that sovereignty rests with the nation. It shaped many constitutions.</explanation>
+  </question>
+  <question id="history_111" level="3">
+    <prompt lang="en">Which gathering of European powers (1814-1815) redrew Europe's map after Napoleon?</prompt>
+    <answer correct="false">The Versailles Conference</answer>
+    <answer correct="false">The Berlin Conference</answer>
+    <answer correct="false">The Peace of Westphalia</answer>
+    <answer correct="true">The Congress of Vienna</answer>
+    <explanation lang="en">At Vienna, led by Metternich, the powers restored royal dynasties and set a balance of power that kept relative peace for decades.</explanation>
+  </question>
+  <question id="history_112" level="3">
+    <prompt lang="en">Which leader, called "the Liberator", led Venezuela, Colombia and others to independence from Spain?</prompt>
+    <answer correct="false">José de San Martín</answer>
+    <answer correct="true">Simón Bolívar</answer>
+    <answer correct="false">Miguel Hidalgo</answer>
+    <answer correct="false">Francisco de Miranda</answer>
+    <explanation lang="en">Bolívar led the early 19th-century independence wars in northern South America, and Bolivia is named after him.</explanation>
+  </question>
+  <question id="history_113" level="4">
+    <prompt lang="en">At which 1781 battle did the British surrender, effectively ending the American Revolutionary War?</prompt>
+    <answer correct="false">Bunker Hill</answer>
+    <answer correct="false">Saratoga</answer>
+    <answer correct="false">Lexington</answer>
+    <answer correct="true">Yorktown</answer>
+    <explanation lang="en">At Yorktown, American and French forces trapped Cornwallis's army, and he surrendered. The peace treaty was signed in Paris in 1783.</explanation>
+  </question>
+  <question id="history_114" level="4">
+    <prompt lang="en">To which island was Napoleon first exiled, in 1814?</prompt>
+    <answer correct="false">Corsica</answer>
+    <answer correct="false">Saint Helena</answer>
+    <answer correct="true">Elba</answer>
+    <answer correct="false">Sardinia</answer>
+    <explanation lang="en">Napoleon escaped Elba in 1815 and ruled France again for about 100 days. After his final defeat he was exiled to Saint Helena.</explanation>
+  </question>
+  <question id="history_115" level="4">
+    <prompt lang="en">Which 1804 French law code shaped civil law in many countries?</prompt>
+    <answer correct="false">Magna Carta</answer>
+    <answer correct="false">The Nuremberg Laws</answer>
+    <answer correct="false">The Code of Justinian</answer>
+    <answer correct="true">The Napoleonic Code</answer>
+    <explanation lang="en">The Napoleonic Code set equality before the law, property rights and freedom of religion, and became a model for civil law worldwide.</explanation>
+  </question>
+  <question id="history_116" level="4">
+    <prompt lang="en">Who were the Luddites in early 19th-century England?</prompt>
+    <answer correct="false">Liberal members of Parliament</answer>
+    <answer correct="false">Inventors of textile machines</answer>
+    <answer correct="false">Wealthy factory owners</answer>
+    <answer correct="true">Workers who smashed machines</answer>
+    <explanation lang="en">Textile workers who feared for their jobs smashed machines in 1811-1816. Today a Luddite is someone who opposes new technology.</explanation>
+  </question>
+  <question id="history_117" level="4">
+    <prompt lang="en">Who invented the cotton gin (1793), which boosted cotton growing in the US South?</prompt>
+    <answer correct="false">Robert Fulton</answer>
+    <answer correct="false">James Watt</answer>
+    <answer correct="true">Eli Whitney</answer>
+    <answer correct="false">Samuel Morse</answer>
+    <explanation lang="en">The gin quickly separated seeds from cotton fiber. Cotton became very profitable, and slavery on plantations expanded.</explanation>
+  </question>
+  <question id="history_118" level="4">
+    <prompt lang="en">Which Caribbean colony won independence in 1804 after a slave revolt?</prompt>
+    <answer correct="false">Cuba</answer>
+    <answer correct="true">Haiti</answer>
+    <answer correct="false">Jamaica</answer>
+    <answer correct="false">Puerto Rico</answer>
+    <explanation lang="en">The revolt in French Saint-Domingue, led by Toussaint Louverture and later Dessalines, created Haiti, the first state founded by ex-slaves.</explanation>
+  </question>
+  <question id="history_119" level="4">
+    <prompt lang="en">Who led the movement that toppled China's Qing dynasty in 1911?</prompt>
+    <answer correct="false">Mao Zedong</answer>
+    <answer correct="true">Sun Yat-sen</answer>
+    <answer correct="false">Chiang Kai-shek</answer>
+    <answer correct="false">Deng Xiaoping</answer>
+    <explanation lang="en">Sun Yat-sen, "father of modern China", became provisional president of the Republic of China declared in 1912.</explanation>
+  </question>
+  <question id="history_120" level="5">
+    <prompt lang="en">Which first US governing document (1781) was replaced by the Constitution of 1787?</prompt>
+    <answer correct="false">The Mayflower Compact</answer>
+    <answer correct="false">The Bill of Rights</answer>
+    <answer correct="false">The Declaration of Independence</answer>
+    <answer correct="true">The Articles of Confederation</answer>
+    <explanation lang="en">The Articles gave the central government very little power, not even to tax, so a new constitution was written.</explanation>
+  </question>
+  <question id="history_121" level="5">
+    <prompt lang="en">Where did Third Estate deputies swear in June 1789 not to disband until France had a constitution?</prompt>
+    <answer correct="false">In the Bastille prison</answer>
+    <answer correct="false">In Notre-Dame Cathedral</answer>
+    <answer correct="true">In an indoor tennis court</answer>
+    <answer correct="false">In the Louvre Palace</answer>
+    <explanation lang="en">Locked out of their hall, the deputies met in an indoor tennis court at Versailles. The oath was a key early step of the Revolution.</explanation>
+  </question>
+  <question id="history_122" level="5">
+    <prompt lang="en">What was the Thermidorian coup of July 1794?</prompt>
+    <answer correct="true">Robespierre's fall, ending the Terror</answer>
+    <answer correct="false">Napoleon's coronation as Emperor of France</answer>
+    <answer correct="false">The execution of the king</answer>
+    <answer correct="false">The storming of the Bastille</answer>
+    <explanation lang="en">Fearing for their lives, Convention members toppled Robespierre, who was executed the next day. Thermidor was a revolutionary month.</explanation>
+  </question>
+  <question id="history_123" level="5">
+    <prompt lang="en">What was the spinning jenny invented by James Hargreaves?</prompt>
+    <answer correct="true">A multi-thread spinning machine</answer>
+    <answer correct="false">The first steam locomotive</answer>
+    <answer correct="false">A water-powered weaving loom</answer>
+    <answer correct="false">A machine that removed seeds from cotton</answer>
+    <explanation lang="en">The jenny, from about 1765, let one worker spin eight or more threads at once and sped up textile production.</explanation>
+  </question>
+  <question id="history_124" level="5">
+    <prompt lang="en">Which line, opened in 1830, was the first intercity railway run only by steam locomotives?</prompt>
+    <answer correct="false">Stockton-Darlington</answer>
+    <answer correct="false">London-Brighton</answer>
+    <answer correct="true">Liverpool-Manchester</answer>
+    <answer correct="false">Paris-Lyon</answer>
+    <explanation lang="en">The Liverpool and Manchester line, using Stephenson's engines, ran timetabled passenger and freight trains and became a model worldwide.</explanation>
+  </question>
+  <question id="history_125" level="1">
+    <prompt lang="en">Who was President of the United States during the Civil War?</prompt>
+    <answer correct="false">Theodore Roosevelt</answer>
+    <answer correct="false">George Washington</answer>
+    <answer correct="true">Abraham Lincoln</answer>
+    <answer correct="false">Thomas Jefferson</answer>
+    <explanation lang="en">Lincoln led the North in the war (1861-1865), worked to abolish slavery and was assassinated days after it ended.</explanation>
+  </question>
+  <question id="history_126" level="1">
+    <prompt lang="en">Which queen ruled Britain from 1837 to 1901?</prompt>
+    <answer correct="false">Anne</answer>
+    <answer correct="false">Elizabeth I</answer>
+    <answer correct="false">Mary II</answer>
+    <answer correct="true">Victoria</answer>
+    <explanation lang="en">Victoria reigned 63 years, when the British Empire was at its peak, and the Victorian era is named after her.</explanation>
+  </question>
+  <question id="history_127" level="2">
+    <prompt lang="en">Which Prussian statesman led the unification of Germany in 1871?</prompt>
+    <answer correct="true">Otto von Bismarck</answer>
+    <answer correct="false">Klemens von Metternich</answer>
+    <answer correct="false">Wilhelm II</answer>
+    <answer correct="false">Frederick the Great</answer>
+    <explanation lang="en">Bismarck united Germany through three wars, including the Franco-Prussian War, and became the first chancellor of the German Empire.</explanation>
+  </question>
+  <question id="history_128" level="3">
+    <prompt lang="en">Which 1863 order declared the slaves in the Confederate states free?</prompt>
+    <answer correct="true">The Emancipation Proclamation</answer>
+    <answer correct="false">The Bill of Rights</answer>
+    <answer correct="false">The Gettysburg Address</answer>
+    <answer correct="false">The Articles of Confederation</answer>
+    <explanation lang="en">Lincoln issued it during the Civil War. Slavery was finally abolished across the US by the 13th Amendment (1865).</explanation>
+  </question>
+  <question id="history_129" level="3">
+    <prompt lang="en">What was the era of rapid modernization in Japan that began in 1868 called?</prompt>
+    <answer correct="true">The Meiji Restoration</answer>
+    <answer correct="false">The Tokugawa Shogunate</answer>
+    <answer correct="false">The Cultural Revolution</answer>
+    <answer correct="false">The Xinhai Revolution</answer>
+    <explanation lang="en">Under Meiji, power returned to the emperor, the samurai class was abolished, and Japan adopted Western-style industry and army.</explanation>
+  </question>
+  <question id="history_130" level="3">
+    <prompt lang="en">What were the 19th-century Opium Wars between Britain and China about?</prompt>
+    <answer correct="false">Control over the trade routes to India</answer>
+    <answer correct="true">The opium trade and access to China</answer>
+    <answer correct="false">The islands of Japan</answer>
+    <answer correct="false">The overland Silk Road</answer>
+    <explanation lang="en">China tried to stop opium smuggled from British India. It lost, had to open ports and gave Hong Kong to Britain.</explanation>
+  </question>
+  <question id="history_131" level="4">
+    <prompt lang="en">Which 1884-1885 conference set rules for European powers carving up Africa?</prompt>
+    <answer correct="true">The Berlin Conference</answer>
+    <answer correct="false">The Congress of Vienna</answer>
+    <answer correct="false">The Munich Conference</answer>
+    <answer correct="false">The Yalta Conference</answer>
+    <explanation lang="en">At the Berlin Conference, hosted by Bismarck with no Africans present, the powers set rules that sped up the Scramble for Africa.</explanation>
+  </question>
+  <question id="history_132" level="5">
+    <prompt lang="en">Which revolt in China (1850-1864) was one of the deadliest civil wars in history?</prompt>
+    <answer correct="true">The Taiping Rebellion</answer>
+    <answer correct="false">The Boxer Rebellion</answer>
+    <answer correct="false">The Cultural Revolution</answer>
+    <answer correct="false">The Yellow Turban Rebellion</answer>
+    <explanation lang="en">Its leader, Hong Xiuquan, claimed to be Jesus's brother. Estimates put the dead at 20 million or more.</explanation>
+  </question>
+  <question id="history_133" level="5">
+    <prompt lang="en">Which tsar freed the serfs of Russia in 1861?</prompt>
+    <answer correct="false">Peter the Great</answer>
+    <answer correct="false">Nicholas I</answer>
+    <answer correct="true">Alexander II</answer>
+    <answer correct="false">Nicholas II</answer>
+    <explanation lang="en">Alexander II abolished serfdom and launched other reforms, but revolutionaries assassinated him in 1881.</explanation>
+  </question>
+  <question id="history_134" level="5">
+    <prompt lang="en">Which American naval officer forced Japan to open its ports to trade in 1853-1854?</prompt>
+    <answer correct="true">Matthew Perry</answer>
+    <answer correct="false">Douglas MacArthur</answer>
+    <answer correct="false">George Dewey</answer>
+    <answer correct="false">William Seward</answer>
+    <explanation lang="en">Commodore Perry arrived with the "Black Ships" in Edo Bay, and the 1854 Treaty of Kanagawa ended Japan's isolation since the 1600s.</explanation>
+  </question>
+  <question id="history_135" level="5">
+    <prompt lang="en">What was the main result of the Indian Rebellion of 1857?</prompt>
+    <answer correct="true">Direct British Crown rule over India</answer>
+    <answer correct="false">Independence for India</answer>
+    <answer correct="false">French control of India</answer>
+    <answer correct="false">More power for the East India Company</answer>
+    <explanation lang="en">After the revolt was crushed, the East India Company lost its power, and from 1858 the British Crown ruled India directly (the Raj).</explanation>
+  </question>
+  <question id="history_136" level="1">
+    <prompt lang="en">Who is credited with inventing the telephone in 1876?</prompt>
+    <answer correct="true">Alexander Graham Bell</answer>
+    <answer correct="false">Thomas Edison</answer>
+    <answer correct="false">Samuel Morse</answer>
+    <answer correct="false">Nikola Tesla</answer>
+    <explanation lang="en">Bell received the telephone patent in 1876. Other inventors, such as Elisha Gray and Antonio Meucci, worked on similar ideas.</explanation>
+  </question>
+  <question id="history_137" level="1">
+    <prompt lang="en">Which brothers made the first powered airplane flight in 1903?</prompt>
+    <answer correct="false">The Grimm brothers</answer>
+    <answer correct="false">The Montgolfier brothers</answer>
+    <answer correct="false">The Lumière brothers</answer>
+    <answer correct="true">The Wright brothers</answer>
+    <explanation lang="en">On December 17, 1903, in North Carolina, Orville and Wilbur Wright flew a powered plane. The first flight lasted 12 seconds.</explanation>
+  </question>
+  <question id="history_138" level="1">
+    <prompt lang="en">Who developed a practical, commercial light bulb in 1879?</prompt>
+    <answer correct="true">Thomas Edison</answer>
+    <answer correct="false">Alexander Graham Bell</answer>
+    <answer correct="false">Benjamin Franklin</answer>
+    <answer correct="false">Michael Faraday</answer>
+    <explanation lang="en">Edison's lab made a long-lasting carbon-filament bulb and also built systems to generate and distribute electricity.</explanation>
+  </question>
+  <question id="history_139" level="2">
+    <prompt lang="en">Who discovered penicillin in 1928?</prompt>
+    <answer correct="false">Louis Pasteur</answer>
+    <answer correct="true">Alexander Fleming</answer>
+    <answer correct="false">Robert Koch</answer>
+    <answer correct="false">Edward Jenner</answer>
+    <explanation lang="en">Fleming noticed a mold killing bacteria in a lab dish. In the 1940s penicillin became the first widely used antibiotic.</explanation>
+  </question>
+  <question id="history_140" level="2">
+    <prompt lang="en">Who introduced a moving assembly line for making cars in 1913?</prompt>
+    <answer correct="false">Karl Benz</answer>
+    <answer correct="true">Henry Ford</answer>
+    <answer correct="false">Gottlieb Daimler</answer>
+    <answer correct="false">Enzo Ferrari</answer>
+    <explanation lang="en">Ford's assembly line cut the time to build a Model T and made it cheap enough for workers to buy.</explanation>
+  </question>
+  <question id="history_141" level="3">
+    <prompt lang="en">Who invented the World Wide Web in 1989?</prompt>
+    <answer correct="true">Tim Berners-Lee</answer>
+    <answer correct="false">Bill Gates</answer>
+    <answer correct="false">Steve Jobs</answer>
+    <answer correct="false">Vint Cerf</answer>
+    <explanation lang="en">Berners-Lee, a British scientist at CERN, devised the Web as a way to share linked documents. It opened to the public in the early 1990s.</explanation>
+  </question>
+  <question id="history_142" level="4">
+    <prompt lang="en">Which component, invented in 1947 at Bell Labs, replaced vacuum tubes in electronics?</prompt>
+    <answer correct="true">The transistor</answer>
+    <answer correct="false">The microphone</answer>
+    <answer correct="false">The laser</answer>
+    <answer correct="false">The battery</answer>
+    <explanation lang="en">The transistor, by Bardeen, Brattain and Shockley, made small, cheap devices possible and later led to chips and computers.</explanation>
+  </question>
+  <question id="history_143" level="4">
+    <prompt lang="en">Who developed the first vaccine, against smallpox, in 1796?</prompt>
+    <answer correct="false">Jonas Salk</answer>
+    <answer correct="false">Louis Pasteur</answer>
+    <answer correct="true">Edward Jenner</answer>
+    <answer correct="false">Alexander Fleming</answer>
+    <explanation lang="en">Jenner saw that milkmaids who caught cowpox did not get smallpox and used it to vaccinate. Smallpox was declared eradicated in 1980.</explanation>
+  </question>
+  <question id="history_144" level="4">
+    <prompt lang="en">Who built the first practical car with an internal combustion engine in 1885-1886?</prompt>
+    <answer correct="true">Karl Benz</answer>
+    <answer correct="false">Henry Ford</answer>
+    <answer correct="false">Rudolf Diesel</answer>
+    <answer correct="false">James Watt</answer>
+    <explanation lang="en">Karl Benz patented his three-wheeled Motorwagen in 1886. His wife Bertha Benz made the first long-distance drive in it.</explanation>
+  </question>
+  <question id="history_145" level="2">
+    <prompt lang="en">Whose assassination sparked World War I in 1914?</prompt>
+    <answer correct="false">Kaiser Wilhelm II</answer>
+    <answer correct="true">Archduke Franz Ferdinand</answer>
+    <answer correct="false">Tsar Nicholas II</answer>
+    <answer correct="false">Emperor Franz Joseph</answer>
+    <explanation lang="en">On June 28, 1914, a Bosnian Serb student shot the Austrian heir in Sarajevo. Alliances dragged Europe into war within weeks.</explanation>
+  </question>
+  <question id="history_146" level="2">
+    <prompt lang="en">Which 1919 treaty set the peace terms for Germany?</prompt>
+    <answer correct="false">The Congress of Vienna</answer>
+    <answer correct="false">The Treaty of Brest-Litovsk</answer>
+    <answer correct="false">The Munich Agreement</answer>
+    <answer correct="true">The Treaty of Versailles</answer>
+    <explanation lang="en">It made Germany accept blame for the war, pay heavy reparations and lose territory. Many Germans saw it as a humiliation.</explanation>
+  </question>
+  <question id="history_147" level="3">
+    <prompt lang="en">What was the WWI alliance of Germany, Austria-Hungary, the Ottomans and Bulgaria called?</prompt>
+    <answer correct="false">The Triple Entente</answer>
+    <answer correct="true">The Central Powers</answer>
+    <answer correct="false">The Axis Powers</answer>
+    <answer correct="false">The Warsaw Pact</answer>
+    <explanation lang="en">The Central Powers fought the Allies: France, Britain, Russia and later Italy and the United States.</explanation>
+  </question>
+  <question id="history_148" level="3">
+    <prompt lang="en">Which Allied campaign at the Dardanelles (1915-1916) failed against the Ottomans?</prompt>
+    <answer correct="false">Verdun</answer>
+    <answer correct="false">The Somme</answer>
+    <answer correct="true">Gallipoli</answer>
+    <answer correct="false">Tannenberg</answer>
+    <explanation lang="en">At Gallipoli, British, French, Australian and New Zealand troops tried to push toward Istanbul and withdrew after heavy losses.</explanation>
+  </question>
+  <question id="history_149" level="3">
+    <prompt lang="en">Which international body was set up after World War I to prevent wars?</prompt>
+    <answer correct="true">The League of Nations</answer>
+    <answer correct="false">The United Nations</answer>
+    <answer correct="false">NATO</answer>
+    <answer correct="false">The European Union</answer>
+    <explanation lang="en">The League of Nations was founded in 1920 on President Wilson's initiative, but the US never joined and it failed to prevent WWII.</explanation>
+  </question>
+  <question id="history_150" level="4">
+    <prompt lang="en">Which 1916 battle around a French fortress city lasted about ten months?</prompt>
+    <answer correct="true">Verdun</answer>
+    <answer correct="false">The Somme</answer>
+    <answer correct="false">The Marne</answer>
+    <answer correct="false">Ypres</answer>
+    <explanation lang="en">Hundreds of thousands of French and German soldiers were killed or wounded at Verdun, a symbol of the war of attrition in the West.</explanation>
+  </question>
+  <question id="history_151" level="4">
+    <prompt lang="en">Which passenger liner, sunk by a German U-boat in 1915, turned US opinion against Germany?</prompt>
+    <answer correct="false">Titanic</answer>
+    <answer correct="true">Lusitania</answer>
+    <answer correct="false">Britannic</answer>
+    <answer correct="false">Queen Mary</answer>
+    <explanation lang="en">About 1,200 people died on the Lusitania, including 128 Americans. The US entered the war only in 1917.</explanation>
+  </question>
+  <question id="history_152" level="5">
+    <prompt lang="en">Which 1917 German telegram proposed an alliance with Mexico against the US?</prompt>
+    <answer correct="false">The Kruger Telegram</answer>
+    <answer correct="false">The Ems Dispatch</answer>
+    <answer correct="true">The Zimmermann Telegram</answer>
+    <answer correct="false">The Balfour Telegram</answer>
+    <explanation lang="en">British codebreakers intercepted German Foreign Secretary Zimmermann's telegram. Its release helped bring the US into the war in April 1917.</explanation>
+  </question>
+  <question id="history_153" level="5">
+    <prompt lang="en">Which 1918 treaty took Russia out of World War I?</prompt>
+    <answer correct="false">The Treaty of Trianon</answer>
+    <answer correct="false">The Treaty of Versailles</answer>
+    <answer correct="true">The Treaty of Brest-Litovsk</answer>
+    <answer correct="false">The Treaty of Rapallo</answer>
+    <explanation lang="en">The Bolsheviks signed it in March 1918, giving up vast lands such as Ukraine and the Baltic region.</explanation>
+  </question>
+  <question id="history_154" level="1">
+    <prompt lang="en">Which country attacked Pearl Harbor in December 1941?</prompt>
+    <answer correct="false">Italy</answer>
+    <answer correct="false">Germany</answer>
+    <answer correct="true">Japan</answer>
+    <answer correct="false">The Soviet Union</answer>
+    <explanation lang="en">Japan's attack on the US naval base in Hawaii on December 7, 1941 brought the United States into World War II.</explanation>
+  </question>
+  <question id="history_155" level="1">
+    <prompt lang="en">In what year did World War II end?</prompt>
+    <answer correct="false">1939</answer>
+    <answer correct="false">1944</answer>
+    <answer correct="false">1946</answer>
+    <answer correct="true">1945</answer>
+    <explanation lang="en">Germany surrendered in May 1945, and Japan surrendered in September 1945, after the atomic bombings.</explanation>
+  </question>
+  <question id="history_156" level="1">
+    <prompt lang="en">On which two cities were atomic bombs dropped in August 1945?</prompt>
+    <answer correct="false">Kyoto and Kobe</answer>
+    <answer correct="false">Tokyo and Osaka</answer>
+    <answer correct="true">Hiroshima and Nagasaki</answer>
+    <answer correct="false">Berlin and Dresden</answer>
+    <explanation lang="en">The US dropped atomic bombs on Hiroshima on August 6, 1945 and on Nagasaki on August 9. Tens of thousands died at once.</explanation>
+  </question>
+  <question id="history_157" level="1">
+    <prompt lang="en">Who was Britain's prime minister for most of World War II?</prompt>
+    <answer correct="false">Margaret Thatcher</answer>
+    <answer correct="false">Neville Chamberlain</answer>
+    <answer correct="false">Clement Attlee</answer>
+    <answer correct="true">Winston Churchill</answer>
+    <explanation lang="en">Churchill took office in May 1940 as Germany attacked in the West, and his speeches lifted British spirits through the war.</explanation>
+  </question>
+  <question id="history_158" level="1">
+    <prompt lang="en">What was the Holocaust?</prompt>
+    <answer correct="true">The Nazi murder of six million Jews</answer>
+    <answer correct="false">A civil war in Russia</answer>
+    <answer correct="false">A worldwide economic crisis</answer>
+    <answer correct="false">The expulsion of the Jews from Spain in 1492</answer>
+    <explanation lang="en">During World War II the Nazis and their helpers systematically murdered about six million Jews and persecuted and killed other groups too.</explanation>
+  </question>
+  <question id="history_159" level="2">
+    <prompt lang="en">What was D-Day (June 6, 1944)?</prompt>
+    <answer correct="false">Germany's surrender</answer>
+    <answer correct="false">The bombing of Pearl Harbor</answer>
+    <answer correct="true">The Allied landings in Normandy</answer>
+    <answer correct="false">Germany's invasion of Poland in 1939</answer>
+    <explanation lang="en">On D-Day more than 150,000 Allied troops landed on the beaches of Normandy, France, opening a second front in Western Europe.</explanation>
+  </question>
+  <question id="history_160" level="2">
+    <prompt lang="en">Which event in October 1929 began the Great Depression?</prompt>
+    <answer correct="true">The Wall Street Crash</answer>
+    <answer correct="false">The end of World War I</answer>
+    <answer correct="false">Russia's October Revolution</answer>
+    <answer correct="false">Hitler's rise to power</answer>
+    <explanation lang="en">The stock market crash in New York set off a worldwide economic crisis: banks failed and millions lost their jobs.</explanation>
+  </question>
+  <question id="history_161" level="3">
+    <prompt lang="en">Which battle (1942-1943) was the turning point on the Eastern Front?</prompt>
+    <answer correct="false">Warsaw</answer>
+    <answer correct="false">Berlin</answer>
+    <answer correct="true">Stalingrad</answer>
+    <answer correct="false">Kyiv</answer>
+    <explanation lang="en">The Red Army encircled the German Sixth Army at Stalingrad, and it surrendered in February 1943. Germany then fell back in the East.</explanation>
+  </question>
+  <question id="history_162" level="3">
+    <prompt lang="en">Which 1940 air campaign stopped a German invasion of Britain?</prompt>
+    <answer correct="true">The Battle of Britain</answer>
+    <answer correct="false">El Alamein</answer>
+    <answer correct="false">Operation Barbarossa</answer>
+    <answer correct="false">The Battle of the Atlantic</answer>
+    <explanation lang="en">The Royal Air Force held off the Luftwaffe in summer and autumn 1940, and Hitler shelved his plan to invade Britain.</explanation>
+  </question>
+  <question id="history_163" level="4">
+    <prompt lang="en">Which 1942 naval battle was a turning point in the Pacific War?</prompt>
+    <answer correct="false">Iwo Jima</answer>
+    <answer correct="false">Pearl Harbor</answer>
+    <answer correct="true">Midway</answer>
+    <answer correct="false">Okinawa</answer>
+    <explanation lang="en">At Midway in June 1942, the US sank four Japanese aircraft carriers, and Japan lost the initiative at sea.</explanation>
+  </question>
+  <question id="history_164" level="4">
+    <prompt lang="en">Which leaders met at the Yalta Conference in February 1945?</prompt>
+    <answer correct="false">De Gaulle, Churchill and Roosevelt</answer>
+    <answer correct="false">Truman, Attlee and Stalin</answer>
+    <answer correct="false">Hitler, Mussolini and Tojo</answer>
+    <answer correct="true">Roosevelt, Churchill and Stalin</answer>
+    <explanation lang="en">At Yalta in Crimea the three agreed on dividing Germany into occupation zones, founding the UN and the future of Eastern Europe.</explanation>
+  </question>
+  <question id="history_165" level="4">
+    <prompt lang="en">Which 1942 battle in Egypt was a turning point in the North African campaign?</prompt>
+    <answer correct="true">El Alamein</answer>
+    <answer correct="false">Tobruk</answer>
+    <answer correct="false">Kasserine</answer>
+    <answer correct="false">Stalingrad</answer>
+    <explanation lang="en">At El Alamein, Montgomery beat Rommel's army in November 1942, and German and Italian forces were pushed back to Tunisia.</explanation>
+  </question>
+  <question id="history_166" level="5">
+    <prompt lang="en">Which region of northeast China did Japan seize in 1931?</prompt>
+    <answer correct="false">Taiwan</answer>
+    <answer correct="true">Manchuria</answer>
+    <answer correct="false">Korea</answer>
+    <answer correct="false">Shanghai</answer>
+    <explanation lang="en">After the Mukden Incident, Japan took Manchuria and set up the puppet state Manchukuo. Condemned by the League of Nations, Japan quit it.</explanation>
+  </question>
+  <question id="history_167" level="5">
+    <prompt lang="en">Who headed the Vichy regime in France, which collaborated with Nazi Germany?</prompt>
+    <answer correct="false">Georges Clemenceau</answer>
+    <answer correct="false">Charles de Gaulle</answer>
+    <answer correct="true">Philippe Pétain</answer>
+    <answer correct="false">Léon Blum</answer>
+    <explanation lang="en">Marshal Pétain, a WWI hero of Verdun, led Vichy France in 1940-1944. After the war his death sentence was commuted to life in prison.</explanation>
+  </question>
+  <question id="history_168" level="1">
+    <prompt lang="en">Which two superpowers stood at the center of the Cold War?</prompt>
+    <answer correct="false">China and Japan</answer>
+    <answer correct="false">Britain and France</answer>
+    <answer correct="true">The USA and the USSR</answer>
+    <answer correct="false">Germany and Italy</answer>
+    <explanation lang="en">The Cold War (1947-1991) was a rivalry of two blocs led by the US and the USSR, without direct war between them.</explanation>
+  </question>
+  <question id="history_169" level="1">
+    <prompt lang="en">Who was the first person in space (1961)?</prompt>
+    <answer correct="false">Neil Armstrong</answer>
+    <answer correct="true">Yuri Gagarin</answer>
+    <answer correct="false">Valentina Tereshkova</answer>
+    <answer correct="false">Buzz Aldrin</answer>
+    <explanation lang="en">Soviet cosmonaut Yuri Gagarin orbited the Earth in Vostok 1 on April 12, 1961.</explanation>
+  </question>
+  <question id="history_170" level="1">
+    <prompt lang="en">Who was the first person to walk on the Moon (1969)?</prompt>
+    <answer correct="true">Neil Armstrong</answer>
+    <answer correct="false">Yuri Gagarin</answer>
+    <answer correct="false">Buzz Aldrin</answer>
+    <answer correct="false">John Glenn</answer>
+    <explanation lang="en">Neil Armstrong stepped out of Apollo 11's lander on July 20, 1969 (US time), and Buzz Aldrin joined him about 20 minutes later.</explanation>
+  </question>
+  <question id="history_171" level="2">
+    <prompt lang="en">Which country launched Sputnik, the first artificial satellite, in 1957?</prompt>
+    <answer correct="false">Britain</answer>
+    <answer correct="false">The United States</answer>
+    <answer correct="true">The Soviet Union</answer>
+    <answer correct="false">China</answer>
+    <explanation lang="en">The launch of Sputnik in October 1957 stunned the West and started the space race between the USSR and the US.</explanation>
+  </question>
+  <question id="history_172" level="2">
+    <prompt lang="en">Which military alliance did the US and Western European states found in 1949?</prompt>
+    <answer correct="false">The European Union</answer>
+    <answer correct="false">The Warsaw Pact</answer>
+    <answer correct="false">The League of Nations</answer>
+    <answer correct="true">NATO</answer>
+    <explanation lang="en">NATO members agreed that an attack on one of them would count as an attack on all.</explanation>
+  </question>
+  <question id="history_173" level="2">
+    <prompt lang="en">Which 1962 crisis brought the superpowers closest to nuclear war?</prompt>
+    <answer correct="false">The Korean War</answer>
+    <answer correct="false">The Berlin Blockade</answer>
+    <answer correct="true">The Cuban Missile Crisis</answer>
+    <answer correct="false">The Suez Crisis</answer>
+    <explanation lang="en">The US found Soviet nuclear missiles in Cuba and set up a naval blockade. After 13 days a deal was reached to remove them.</explanation>
+  </question>
+  <question id="history_174" level="2">
+    <prompt lang="en">In what year did the Soviet Union break up?</prompt>
+    <answer correct="false">1989</answer>
+    <answer correct="true">1991</answer>
+    <answer correct="false">1985</answer>
+    <answer correct="false">1995</answer>
+    <explanation lang="en">In December 1991 the USSR broke up into 15 independent states, including Russia, Ukraine and Kazakhstan.</explanation>
+  </question>
+  <question id="history_175" level="3">
+    <prompt lang="en">What was the Marshall Plan?</prompt>
+    <answer correct="false">A nuclear disarmament treaty</answer>
+    <answer correct="false">A Soviet plan for collective farms</answer>
+    <answer correct="true">US aid to rebuild Western Europe</answer>
+    <answer correct="false">Dividing Germany into zones</answer>
+    <explanation lang="en">In 1948-1952 the US gave Western Europe about $13 billion to rebuild its economies and hold back communism.</explanation>
+  </question>
+  <question id="history_176" level="3">
+    <prompt lang="en">Which war (1950-1953) ended with a dividing line near the 38th parallel?</prompt>
+    <answer correct="false">The Vietnam War</answer>
+    <answer correct="true">The Korean War</answer>
+    <answer correct="false">The Sino-Japanese War</answer>
+    <answer correct="false">The Chinese Civil War</answer>
+    <explanation lang="en">North Korea invaded the South in 1950. US-led UN forces and Chinese troops fought, and it ended in an armistice, not a peace treaty.</explanation>
+  </question>
+  <question id="history_177" level="3">
+    <prompt lang="en">Which Soviet leader launched the policies of glasnost and perestroika?</prompt>
+    <answer correct="false">Leonid Brezhnev</answer>
+    <answer correct="false">Nikita Khrushchev</answer>
+    <answer correct="true">Mikhail Gorbachev</answer>
+    <answer correct="false">Boris Yeltsin</answer>
+    <explanation lang="en">Gorbachev, in power from 1985, brought openness and reform, which helped end the Cold War and led to the USSR's breakup.</explanation>
+  </question>
+  <question id="history_178" level="4">
+    <prompt lang="en">Which 1956 uprising was crushed by the Soviet army?</prompt>
+    <answer correct="false">The Solidarity strikes</answer>
+    <answer correct="false">The Prague Spring</answer>
+    <answer correct="false">The Warsaw Uprising</answer>
+    <answer correct="true">The Hungarian Revolution</answer>
+    <explanation lang="en">In Budapest, protesters demanded leaving the Warsaw Pact and free elections. Soviet tanks crushed the revolt, and thousands died.</explanation>
+  </question>
+  <question id="history_179" level="4">
+    <prompt lang="en">What was the 1968 reform period in Czechoslovakia, crushed by a Warsaw Pact invasion, called?</prompt>
+    <answer correct="false">The Hungarian Revolution</answer>
+    <answer correct="false">The Velvet Revolution</answer>
+    <answer correct="true">The Prague Spring</answer>
+    <answer correct="false">The Autumn of Nations</answer>
+    <explanation lang="en">Alexander Dubček sought "socialism with a human face". In August 1968 Warsaw Pact forces invaded and ended the reforms.</explanation>
+  </question>
+  <question id="history_180" level="4">
+    <prompt lang="en">In which year did Saigon fall, ending the Vietnam War?</prompt>
+    <answer correct="false">1973</answer>
+    <answer correct="false">1968</answer>
+    <answer correct="true">1975</answer>
+    <answer correct="false">1979</answer>
+    <explanation lang="en">In April 1975 the North Vietnamese army entered Saigon, and a year later Vietnam was united under communist rule.</explanation>
+  </question>
+  <question id="history_181" level="5">
+    <prompt lang="en">What was the Truman Doctrine (1947)?</prompt>
+    <answer correct="false">A plan to dissolve the British Empire</answer>
+    <answer correct="false">A plan to divide Germany</answer>
+    <answer correct="false">A ban on nuclear tests</answer>
+    <answer correct="true">Aiding nations to contain communism</answer>
+    <explanation lang="en">Truman pledged US support to peoples resisting communist takeover, starting with Greece and Turkey. It began the policy of containment.</explanation>
+  </question>
+  <question id="history_182" level="5">
+    <prompt lang="en">Which Polish workers' movement, led by Lech Wałęsa, challenged communist rule?</prompt>
+    <answer correct="false">The Prague Spring</answer>
+    <answer correct="false">Charter 77</answer>
+    <answer correct="false">The Bund</answer>
+    <answer correct="true">Solidarity</answer>
+    <explanation lang="en">Founded in 1980 at the Gdańsk shipyard, Solidarity won partly free elections in 1989, and Poland led the way out of communism.</explanation>
+  </question>
+  <question id="history_183" level="1">
+    <prompt lang="en">Who led India's nonviolent struggle for independence?</prompt>
+    <answer correct="false">Indira Gandhi</answer>
+    <answer correct="false">Jawaharlal Nehru</answer>
+    <answer correct="false">Muhammad Ali Jinnah</answer>
+    <answer correct="true">Mahatma Gandhi</answer>
+    <explanation lang="en">Gandhi led boycotts, marches and hunger strikes against British rule. He was assassinated in January 1948.</explanation>
+  </question>
+  <question id="history_184" level="1">
+    <prompt lang="en">Who became South Africa's first Black president in 1994?</prompt>
+    <answer correct="false">Steve Biko</answer>
+    <answer correct="false">Desmond Tutu</answer>
+    <answer correct="false">Thabo Mbeki</answer>
+    <answer correct="true">Nelson Mandela</answer>
+    <explanation lang="en">Mandela spent 27 years in prison for fighting apartheid. He was freed in 1990 and elected president in the first free elections.</explanation>
+  </question>
+  <question id="history_185" level="2">
+    <prompt lang="en">In what year did India gain independence from Britain?</prompt>
+    <answer correct="true">1947</answer>
+    <answer correct="false">1945</answer>
+    <answer correct="false">1950</answer>
+    <answer correct="false">1962</answer>
+    <explanation lang="en">India became independent on August 15, 1947, with Jawaharlal Nehru as its first prime minister.</explanation>
+  </question>
+  <question id="history_186" level="2">
+    <prompt lang="en">What was apartheid?</prompt>
+    <answer correct="true">Racial segregation rule in South Africa</answer>
+    <answer correct="false">An independence movement in British India</answer>
+    <answer correct="false">A civil war in the Congo</answer>
+    <answer correct="false">An alliance of African states</answer>
+    <explanation lang="en">Apartheid (1948-1994) separated white and Black people by law and denied the Black majority political rights.</explanation>
+  </question>
+  <question id="history_187" level="3">
+    <prompt lang="en">Into which two states was British India partitioned in 1947?</prompt>
+    <answer correct="false">India and Bangladesh</answer>
+    <answer correct="true">India and Pakistan</answer>
+    <answer correct="false">India and Sri Lanka</answer>
+    <answer correct="false">India and Nepal</answer>
+    <explanation lang="en">Partition along religious lines led to the migration of millions and terrible violence. East Pakistan became Bangladesh in 1971.</explanation>
+  </question>
+  <question id="history_188" level="4">
+    <prompt lang="en">Which British colony, known as the Gold Coast, won independence in 1957?</prompt>
+    <answer correct="false">Kenya</answer>
+    <answer correct="true">Ghana</answer>
+    <answer correct="false">Nigeria</answer>
+    <answer correct="false">Uganda</answer>
+    <explanation lang="en">Ghana's independence opened a wave across the continent: in 1960 alone, 17 African countries became independent.</explanation>
+  </question>
+  <question id="history_189" level="5">
+    <prompt lang="en">Who led Ghana to independence and became its first leader?</prompt>
+    <answer correct="false">Julius Nyerere</answer>
+    <answer correct="false">Jomo Kenyatta</answer>
+    <answer correct="true">Kwame Nkrumah</answer>
+    <answer correct="false">Patrice Lumumba</answer>
+    <explanation lang="en">Nkrumah, a leading voice of Pan-Africanism, was Ghana's prime minister and then president until a 1966 coup removed him.</explanation>
+  </question>
+  <question id="history_190" level="5">
+    <prompt lang="en">Which 1954 battle ended French rule in Indochina?</prompt>
+    <answer correct="false">Ia Drang</answer>
+    <answer correct="false">Khe Sanh</answer>
+    <answer correct="false">Hue</answer>
+    <answer correct="true">Dien Bien Phu</answer>
+    <explanation lang="en">Viet Minh forces under Vo Nguyen Giap besieged the French base. The defeat led to the Geneva Accords and the division of Vietnam.</explanation>
+  </question>
+  <question id="history_191" level="5">
+    <prompt lang="en">In which city did Asian and African states meet in 1955, a step toward the Non-Aligned Movement?</prompt>
+    <answer correct="false">Belgrade</answer>
+    <answer correct="true">Bandung</answer>
+    <answer correct="false">New Delhi</answer>
+    <answer correct="false">Cairo</answer>
+    <explanation lang="en">At Bandung in Indonesia, 29 mostly newly independent countries met and called for an end to colonialism.</explanation>
+  </question>
+  <question id="history_192" level="5">
+    <prompt lang="en">Who led Kenya to independence and became its first president?</prompt>
+    <answer correct="false">Kwame Nkrumah</answer>
+    <answer correct="true">Jomo Kenyatta</answer>
+    <answer correct="false">Nelson Mandela</answer>
+    <answer correct="false">Julius Nyerere</answer>
+    <explanation lang="en">Kenyatta was jailed by the British during the Mau Mau uprising. Kenya became independent in 1963, and he led it until his death in 1978.</explanation>
+  </question>
+  <question id="history_193" level="1">
+    <prompt lang="en">Who gave the "I Have a Dream" speech in 1963?</prompt>
+    <answer correct="false">Malcolm X</answer>
+    <answer correct="true">Martin Luther King Jr.</answer>
+    <answer correct="false">John F. Kennedy</answer>
+    <answer correct="false">Barack Obama</answer>
+    <explanation lang="en">Martin Luther King Jr., a civil rights leader, spoke at the March on Washington. He won the 1964 Nobel Peace Prize and was killed in 1968.</explanation>
+  </question>
+  <question id="history_194" level="1">
+    <prompt lang="en">Which US president was assassinated in Dallas in 1963?</prompt>
+    <answer correct="false">Abraham Lincoln</answer>
+    <answer correct="true">John F. Kennedy</answer>
+    <answer correct="false">Richard Nixon</answer>
+    <answer correct="false">Ronald Reagan</answer>
+    <explanation lang="en">Kennedy was shot during a motorcade in Dallas on November 22, 1963. Vice President Lyndon Johnson was sworn in that day.</explanation>
+  </question>
+  <question id="history_195" level="1">
+    <prompt lang="en">Which international organization was founded in 1945 to keep world peace?</prompt>
+    <answer correct="false">NATO</answer>
+    <answer correct="false">The League of Nations</answer>
+    <answer correct="true">The United Nations</answer>
+    <answer correct="false">The European Union</answer>
+    <explanation lang="en">The UN was founded in October 1945. Its headquarters are in New York, and its Security Council is charged with peace and security.</explanation>
+  </question>
+  <question id="history_196" level="3">
+    <prompt lang="en">Which US president resigned in 1974 over the Watergate scandal?</prompt>
+    <answer correct="false">Jimmy Carter</answer>
+    <answer correct="false">Gerald Ford</answer>
+    <answer correct="false">Lyndon Johnson</answer>
+    <answer correct="true">Richard Nixon</answer>
+    <explanation lang="en">Nixon resigned when it emerged he had helped cover up a break-in at Democratic headquarters. He is the only US president to resign.</explanation>
+  </question>
+  <question id="history_197" level="4">
+    <prompt lang="en">What happened in the 1973 oil crisis?</prompt>
+    <answer correct="false">Venezuela nationalized oil companies</answer>
+    <answer correct="false">A huge tanker oil spill in the Gulf of Mexico</answer>
+    <answer correct="false">Oil was found under the North Sea</answer>
+    <answer correct="true">Arab producers embargoed oil to the West</answer>
+    <explanation lang="en">During the Yom Kippur War, Arab oil producers embargoed countries that backed Israel, and oil prices roughly quadrupled.</explanation>
+  </question>
+  <question id="history_198" level="4">
+    <prompt lang="en">In what year did the US pass the Civil Rights Act banning segregation in public places?</prompt>
+    <answer correct="false">1972</answer>
+    <answer correct="false">1954</answer>
+    <answer correct="true">1964</answer>
+    <answer correct="false">1945</answer>
+    <explanation lang="en">Signed by President Johnson in 1964, the act banned discrimination in jobs and public places based on race, religion, sex or origin.</explanation>
+  </question>
+  <question id="history_199" level="5">
+    <prompt lang="en">Which 1992 treaty founded the European Union?</prompt>
+    <answer correct="false">The Schengen Agreement</answer>
+    <answer correct="false">The Treaty of Rome</answer>
+    <answer correct="true">The Maastricht Treaty</answer>
+    <answer correct="false">The Treaty of Lisbon</answer>
+    <explanation lang="en">The Maastricht Treaty, in force from 1993, created the European Union and paved the way for the euro.</explanation>
+  </question>
+  <question id="history_200" level="5">
+    <prompt lang="en">Which 1957 treaty created the European Economic Community (Common Market)?</prompt>
+    <answer correct="false">The Treaty of Versailles</answer>
+    <answer correct="false">The Maastricht Treaty</answer>
+    <answer correct="false">The Treaty of Paris</answer>
+    <answer correct="true">The Treaty of Rome</answer>
+    <explanation lang="en">Six states, including France, West Germany and Italy, signed the Treaty of Rome, creating a common market that grew into the EU.</explanation>
   </question>
 </question-bank>

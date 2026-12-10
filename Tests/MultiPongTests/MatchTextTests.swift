@@ -3,8 +3,8 @@ import XCTest
 import CoreGraphics
 import CoreText
 
-// Android app/src/test/.../multiplayer/MatchTextTest.kt (MinikCrossPong 828c6fc): MPMatchText keeps the canonical player and
-// score order even when a nickname has the opposite direction.
+// Android app/src/test/.../multiplayer/MatchTextTest.kt (MinikCrossPong 828c6fc, 0a88c47): MPMatchText keeps the canonical player
+// and score order even when a nickname has the opposite direction, and a wrapped status never starts a line with its separator.
 final class MatchTextTests: XCTestCase {
     private struct VisualGlyph {
         let x: Double
@@ -98,5 +98,13 @@ final class MatchTextTests: XCTestCase {
             // Not ported: the MatchText.standing(1, "שחקן", "1 / 1 / 0 / 3 / 3:2") assertions (startsWith "1.", endsWith the
             // values) — MPMatchText has no standing(rank:player:values:) builder.
         }
+    }
+
+    // Kotlin: separatorsStayAtTheEndOfTheirLine (0a88c47, v36 QA): a wrapped classic status never starts a line with the separator.
+    func testSeparatorsStayAtTheEndOfTheirLine() {
+        let text = MPMatchText.separated("Starter · Your serve · playing Kyra")
+        XCTAssertEqual("Starter\u{00A0}· Your serve\u{00A0}· playing Kyra", text)
+        XCTAssertFalse(text.contains(" ·"))  // no ordinary space before a separator: no break can put it first on a line
+        XCTAssertEqual("Return the ball", MPMatchText.separated("Return the ball"))
     }
 }

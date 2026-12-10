@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="en">
+  <question id="sci_chemistry_001" level="1">
+    <prompt lang="en">Which state of matter takes the shape of its container but keeps its volume?</prompt>
+    <answer correct="false">Solid</answer>
+    <answer correct="true">Liquid</answer>
+    <answer correct="false">Gas</answer>
+    <answer correct="false">Plasma</answer>
+    <explanation lang="en">Liquid particles stay close together but can slide past each other, so a liquid flows into any shape without changing volume.</explanation>
+  </question>
+  <question id="sci_chemistry_002" level="1">
+    <prompt lang="en">In which state of matter are the particles farthest apart?</prompt>
+    <answer correct="false">Solid</answer>
+    <answer correct="false">Liquid</answer>
+    <answer correct="true">Gas</answer>
+    <answer correct="false">The same in every state</answer>
+    <explanation lang="en">Gas particles move freely and are far apart, which is why a gas fills any container and can be compressed.</explanation>
+  </question>
+  <question id="sci_chemistry_003" level="1">
+    <prompt lang="en">What is the change from a solid to a liquid called?</prompt>
+    <answer correct="true">Melting</answer>
+    <answer correct="false">Freezing</answer>
+    <answer correct="false">Condensation</answer>
+    <answer correct="false">Evaporation</answer>
+    <explanation lang="en">When melting, particles gain enough energy to leave their fixed places, as when ice turns into water.</explanation>
+  </question>
+  <question id="sci_chemistry_004" level="1">
+    <prompt lang="en">After a hot shower, water drops form on a cold mirror. What is this process?</prompt>
+    <answer correct="true">Condensation</answer>
+    <answer correct="false">Melting</answer>
+    <answer correct="false">Sublimation</answer>
+    <answer correct="false">Boiling</answer>
+    <explanation lang="en">Warm water vapor cools on the cold mirror and turns back into liquid. That change from gas to liquid is condensation.</explanation>
+  </question>
+  <question id="sci_chemistry_005" level="1">
+    <prompt lang="en">At what temperature does pure water freeze at normal air pressure?</prompt>
+    <answer correct="false">10 °C</answer>
+    <answer correct="false">32 °C</answer>
+    <answer correct="false">100 °C</answer>
+    <answer correct="true">0 °C</answer>
+    <explanation lang="en">Pure water freezes at 0 °C at 1 atmosphere. The number 32 is its freezing point on the Fahrenheit scale.</explanation>
+  </question>
+  <question id="sci_chemistry_006" level="1">
+    <prompt lang="en">What is the chemical formula of water?</prompt>
+    <answer correct="false">HO2</answer>
+    <answer correct="false">H2O2</answer>
+    <answer correct="true">H2O</answer>
+    <answer correct="false">OH</answer>
+    <explanation lang="en">A water molecule has two hydrogen atoms and one oxygen atom. H2O2 is hydrogen peroxide, a different compound.</explanation>
+  </question>
+  <question id="sci_chemistry_007" level="1">
+    <prompt lang="en">What is the name of the compound CO2?</prompt>
+    <answer correct="true">Carbon dioxide</answer>
+    <answer correct="false">Carbon monoxide</answer>
+    <answer correct="false">Calcium oxide</answer>
+    <answer correct="false">Cobalt dioxide</answer>
+    <explanation lang="en">C is carbon and O2 means two oxygen atoms, so it is carbon dioxide. Carbon monoxide is CO.</explanation>
+  </question>
+  <question id="sci_chemistry_008" level="1">
+    <prompt lang="en">Which element has the chemical symbol Na?</prompt>
+    <answer correct="false">Nitrogen</answer>
+    <answer correct="false">Nickel</answer>
+    <answer correct="false">Neon</answer>
+    <answer correct="true">Sodium</answer>
+    <explanation lang="en">Na comes from the Latin name natrium. Nitrogen is N, nickel is Ni and neon is Ne.</explanation>
+  </question>
+  <question id="sci_chemistry_009" level="1">
+    <prompt lang="en">Which element has the chemical symbol Fe?</prompt>
+    <answer correct="false">Fluorine</answer>
+    <answer correct="false">Lead</answer>
+    <answer correct="true">Iron</answer>
+    <answer correct="false">Francium</answer>
+    <explanation lang="en">Fe comes from ferrum, the Latin word for iron. Fluorine is F and lead is Pb.</explanation>
+  </question>
+  <question id="sci_chemistry_010" level="1">
+    <prompt lang="en">Which element has the chemical symbol Au?</prompt>
+    <answer correct="false">Silver</answer>
+    <answer correct="false">Aluminum</answer>
+    <answer correct="true">Gold</answer>
+    <answer correct="false">Argon</answer>
+    <explanation lang="en">Au comes from aurum, the Latin word for gold. Silver is Ag and aluminum is Al.</explanation>
+  </question>
+  <question id="sci_chemistry_011" level="1">
+    <prompt lang="en">Which element is the lightest of all?</prompt>
+    <answer correct="false">Helium</answer>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="false">Carbon</answer>
+    <answer correct="true">Hydrogen</answer>
+    <explanation lang="en">Hydrogen has atomic number 1: its atom has just one proton, so it is the lightest element.</explanation>
+  </question>
+  <question id="sci_chemistry_012" level="1">
+    <prompt lang="en">Which particle in an atom has no electric charge?</prompt>
+    <answer correct="false">Proton</answer>
+    <answer correct="false">Electron</answer>
+    <answer correct="true">Neutron</answer>
+    <answer correct="false">Nucleus</answer>
+    <explanation lang="en">Protons are positive and electrons are negative. The neutron is neutral, as its name suggests.</explanation>
+  </question>
+  <question id="sci_chemistry_013" level="1">
+    <prompt lang="en">Which particles are found in the nucleus of an atom?</prompt>
+    <answer correct="false">Electrons only</answer>
+    <answer correct="true">Protons and neutrons</answer>
+    <answer correct="false">Electrons and protons</answer>
+    <answer correct="false">Neutrons and electrons</answer>
+    <explanation lang="en">The tiny nucleus at the center of the atom holds the protons and neutrons, and the electrons are around it.</explanation>
+  </question>
+  <question id="sci_chemistry_014" level="1">
+    <prompt lang="en">What does an element's atomic number tell?</prompt>
+    <answer correct="false">Its number of neutrons</answer>
+    <answer correct="false">Its mass in grams</answer>
+    <answer correct="true">Its number of protons</answer>
+    <answer correct="false">Its number of molecules</answer>
+    <explanation lang="en">The atomic number is the number of protons in the nucleus, and it decides which element it is. Every carbon atom has 6.</explanation>
+  </question>
+  <question id="sci_chemistry_015" level="1">
+    <prompt lang="en">Which of these is a mixture?</prompt>
+    <answer correct="true">Salt water</answer>
+    <answer correct="false">Pure water</answer>
+    <answer correct="false">Oxygen gas</answer>
+    <answer correct="false">Table salt</answer>
+    <explanation lang="en">Salt water holds two substances, water and salt, mixed together without forming a new substance.</explanation>
+  </question>
+  <question id="sci_chemistry_016" level="1">
+    <prompt lang="en">Which of these is a chemical element?</prompt>
+    <answer correct="false">Water</answer>
+    <answer correct="true">Copper</answer>
+    <answer correct="false">Salt</answer>
+    <answer correct="false">Sugar</answer>
+    <explanation lang="en">Copper is made of only one kind of atom. Water, salt and sugar are compounds of several elements.</explanation>
+  </question>
+  <question id="sci_chemistry_017" level="1">
+    <prompt lang="en">Which of these is a compound?</prompt>
+    <answer correct="true">Water</answer>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="false">Iron</answer>
+    <answer correct="false">Air</answer>
+    <explanation lang="en">Water is a compound: hydrogen and oxygen are chemically bonded in a fixed ratio. Air is a mixture of gases.</explanation>
+  </question>
+  <question id="sci_chemistry_018" level="1">
+    <prompt lang="en">What is the simplest way to separate sand from water?</prompt>
+    <answer correct="false">Magnetism</answer>
+    <answer correct="false">Distillation</answer>
+    <answer correct="true">Filtration</answer>
+    <answer correct="false">Chromatography</answer>
+    <explanation lang="en">Sand does not dissolve in water, so filter paper holds back the sand grains and lets the water pass.</explanation>
+  </question>
+  <question id="sci_chemistry_019" level="1">
+    <prompt lang="en">How can the salt be recovered from salt water?</prompt>
+    <answer correct="false">By filtering it</answer>
+    <answer correct="true">By evaporating the water</answer>
+    <answer correct="false">By freezing the solution</answer>
+    <answer correct="false">By shaking it hard</answer>
+    <explanation lang="en">Dissolved salt passes through a filter. When the water evaporates, the salt is left behind as crystals.</explanation>
+  </question>
+  <question id="sci_chemistry_020" level="1">
+    <prompt lang="en">Which household liquid is an acid?</prompt>
+    <answer correct="false">Soapy water</answer>
+    <answer correct="false">Drain cleaner</answer>
+    <answer correct="false">Distilled water</answer>
+    <answer correct="true">Vinegar</answer>
+    <explanation lang="en">Vinegar contains acetic acid, which gives its sour taste. Soapy water and drain cleaner are basic.</explanation>
+  </question>
+  <question id="sci_chemistry_021" level="1">
+    <prompt lang="en">Mixing baking soda with vinegar makes bubbles. Which gas is in them?</prompt>
+    <answer correct="true">Carbon dioxide</answer>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="false">Hydrogen</answer>
+    <answer correct="false">Nitrogen</answer>
+    <explanation lang="en">Baking soda reacts with the acid in vinegar and releases carbon dioxide, the gas that forms the bubbles.</explanation>
+  </question>
+  <question id="sci_chemistry_022" level="1">
+    <prompt lang="en">Which metal forms rust when left in damp air?</prompt>
+    <answer correct="true">Iron</answer>
+    <answer correct="false">Gold</answer>
+    <answer correct="false">Platinum</answer>
+    <answer correct="false">Silver</answer>
+    <explanation lang="en">Rust is iron oxide, which forms when iron reacts with oxygen and water. Gold and platinum hardly react at all.</explanation>
+  </question>
+  <question id="sci_chemistry_023" level="1">
+    <prompt lang="en">Helium, neon and argon belong to which group of elements?</prompt>
+    <answer correct="false">Halogens</answer>
+    <answer correct="false">Alkali metals</answer>
+    <answer correct="false">Metalloids</answer>
+    <answer correct="true">Noble gases</answer>
+    <explanation lang="en">The noble gases sit in the last column of the periodic table and hardly react with other substances.</explanation>
+  </question>
+  <question id="sci_chemistry_024" level="1">
+    <prompt lang="en">Diamond and graphite are both made of which element?</prompt>
+    <answer correct="false">Silicon</answer>
+    <answer correct="true">Carbon</answer>
+    <answer correct="false">Sulfur</answer>
+    <answer correct="false">Boron</answer>
+    <explanation lang="en">Diamond and graphite are two forms of pure carbon. They differ only in how the carbon atoms are arranged.</explanation>
+  </question>
+  <question id="sci_chemistry_025" level="1">
+    <prompt lang="en">Which metal is a liquid at room temperature?</prompt>
+    <answer correct="true">Mercury</answer>
+    <answer correct="false">Iron</answer>
+    <answer correct="false">Copper</answer>
+    <answer correct="false">Aluminum</answer>
+    <explanation lang="en">Mercury is the only common metal that is liquid at room temperature. It melts at about -39 °C.</explanation>
+  </question>
+  <question id="sci_chemistry_026" level="1">
+    <prompt lang="en">What is a molecule?</prompt>
+    <answer correct="false">The center of an atom</answer>
+    <answer correct="false">An atom that lost an electron</answer>
+    <answer correct="true">Two or more atoms bonded together</answer>
+    <answer correct="false">A mixture of two different liquids</answer>
+    <explanation lang="en">A molecule is a group of atoms held by chemical bonds, such as two hydrogen atoms and one oxygen atom in water.</explanation>
+  </question>
+  <question id="sci_chemistry_027" level="1">
+    <prompt lang="en">What protects the eyes when working with chemicals in a lab?</prompt>
+    <answer correct="true">Safety goggles</answer>
+    <answer correct="false">Sunglasses</answer>
+    <answer correct="false">Reading glasses</answer>
+    <answer correct="false">A paper mask</answer>
+    <explanation lang="en">Safety goggles seal around the eyes and stop splashes, also from the sides. Ordinary glasses leave the sides open.</explanation>
+  </question>
+  <question id="sci_chemistry_028" level="1">
+    <prompt lang="en">Which of these is a chemical change?</prompt>
+    <answer correct="false">Melting butter</answer>
+    <answer correct="true">Burning paper</answer>
+    <answer correct="false">Tearing paper</answer>
+    <answer correct="false">Dissolving sugar</answer>
+    <explanation lang="en">Burning makes paper react with oxygen and form new substances such as carbon dioxide and ash. The others are physical changes.</explanation>
+  </question>
+  <question id="sci_chemistry_029" level="1">
+    <prompt lang="en">What is the chemical name of table salt?</prompt>
+    <answer correct="false">Calcium carbonate</answer>
+    <answer correct="false">Potassium iodide</answer>
+    <answer correct="true">Sodium chloride</answer>
+    <answer correct="false">Sodium nitrate</answer>
+    <explanation lang="en">Table salt is sodium chloride, NaCl: sodium and chloride ions packed together in a crystal.</explanation>
+  </question>
+  <question id="sci_chemistry_030" level="1">
+    <prompt lang="en">Which gas makes party balloons float in the air?</prompt>
+    <answer correct="true">Helium</answer>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="false">Carbon dioxide</answer>
+    <answer correct="false">Chlorine</answer>
+    <explanation lang="en">Helium is much lighter than air and does not burn, so it is used to fill balloons.</explanation>
+  </question>
+  <question id="sci_chemistry_031" level="1">
+    <prompt lang="en">What is the smallest particle of an element that is still that element?</prompt>
+    <answer correct="false">A molecule</answer>
+    <answer correct="false">A crystal</answer>
+    <answer correct="true">An atom</answer>
+    <answer correct="false">A grain</answer>
+    <explanation lang="en">Each element is made of one kind of atom. A single gold atom is still gold, but its protons alone are not.</explanation>
+  </question>
+  <question id="sci_chemistry_032" level="1">
+    <prompt lang="en">A solution has a pH of 3. What is it?</prompt>
+    <answer correct="true">Acidic</answer>
+    <answer correct="false">Neutral</answer>
+    <answer correct="false">Basic</answer>
+    <answer correct="false">It cannot be told from pH</answer>
+    <explanation lang="en">A pH below 7 means the solution is acidic. The lower the pH, the more acidic it is.</explanation>
+  </question>
+  <question id="sci_chemistry_033" level="1">
+    <prompt lang="en">Which property is typical of metals?</prompt>
+    <answer correct="false">They break easily like glass</answer>
+    <answer correct="false">They block heat and electricity</answer>
+    <answer correct="true">They conduct electricity well</answer>
+    <answer correct="false">Most are gases at room temperature</answer>
+    <explanation lang="en">Metals have electrons that move freely between the atoms, so they conduct electricity and heat well.</explanation>
+  </question>
+  <question id="sci_chemistry_034" level="1">
+    <prompt lang="en">Who published a famous early periodic table in 1869?</prompt>
+    <answer correct="false">Marie Curie</answer>
+    <answer correct="true">Dmitri Mendeleev</answer>
+    <answer correct="false">Antoine Lavoisier</answer>
+    <answer correct="false">John Dalton</answer>
+    <explanation lang="en">Mendeleev arranged the elements by mass and properties, and left gaps for elements not yet discovered.</explanation>
+  </question>
+  <question id="sci_chemistry_035" level="1">
+    <prompt lang="en">Which gas from the air does a fire need to keep burning?</prompt>
+    <answer correct="true">Oxygen</answer>
+    <answer correct="false">Nitrogen</answer>
+    <answer correct="false">Argon</answer>
+    <answer correct="false">Helium</answer>
+    <explanation lang="en">Burning is a fast reaction with oxygen. Covering a flame cuts off its oxygen, and it goes out.</explanation>
+  </question>
+  <question id="sci_chemistry_036" level="1">
+    <prompt lang="en">Sugar fully dissolved in water forms what?</prompt>
+    <answer correct="false">A new element</answer>
+    <answer correct="false">A pure compound</answer>
+    <answer correct="false">A metal alloy</answer>
+    <answer correct="true">A solution</answer>
+    <explanation lang="en">A solution is an even mixture: the sugar molecules spread out among the water molecules and can no longer be seen.</explanation>
+  </question>
+  <question id="sci_chemistry_037" level="1">
+    <prompt lang="en">How many atoms are in one molecule of H2O?</prompt>
+    <answer correct="true">3</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">Two hydrogen atoms (H2) and one oxygen atom (O), so three atoms in total.</explanation>
+  </question>
+  <question id="sci_chemistry_038" level="1">
+    <prompt lang="en">Which of these elements is a metal?</prompt>
+    <answer correct="false">Sulfur</answer>
+    <answer correct="true">Aluminum</answer>
+    <answer correct="false">Phosphorus</answer>
+    <answer correct="false">Carbon</answer>
+    <explanation lang="en">Aluminum is a metal: shiny, conductive and easy to shape. Sulfur, phosphorus and carbon are nonmetals.</explanation>
+  </question>
+  <question id="sci_chemistry_039" level="1">
+    <prompt lang="en">What usually happens to the air in a balloon when it is heated?</prompt>
+    <answer correct="true">It expands</answer>
+    <answer correct="false">It shrinks</answer>
+    <answer correct="false">It turns liquid</answer>
+    <answer correct="false">It loses mass</answer>
+    <explanation lang="en">When heated, the particles move faster and push harder on the balloon wall, so the gas takes up more space.</explanation>
+  </question>
+  <question id="sci_chemistry_040" level="1">
+    <prompt lang="en">What are the starting substances in a chemical reaction called?</prompt>
+    <answer correct="false">Products</answer>
+    <answer correct="false">Catalysts</answer>
+    <answer correct="false">Solvents</answer>
+    <answer correct="true">Reactants</answer>
+    <explanation lang="en">Reactants are written left of the arrow in an equation and products to the right. Their atoms are rearranged.</explanation>
+  </question>
+  <question id="sci_chemistry_041" level="2">
+    <prompt lang="en">Dry ice turns straight from a solid into a gas. What is this called?</prompt>
+    <answer correct="false">Evaporation</answer>
+    <answer correct="false">Condensation</answer>
+    <answer correct="true">Sublimation</answer>
+    <answer correct="false">Melting</answer>
+    <explanation lang="en">Sublimation is a direct change from solid to gas with no liquid stage. Dry ice is solid carbon dioxide.</explanation>
+  </question>
+  <question id="sci_chemistry_042" level="2">
+    <prompt lang="en">What is the chemical symbol of potassium?</prompt>
+    <answer correct="false">P</answer>
+    <answer correct="true">K</answer>
+    <answer correct="false">Po</answer>
+    <answer correct="false">Pt</answer>
+    <explanation lang="en">K comes from the Latin name kalium. P is phosphorus, Po is polonium and Pt is platinum.</explanation>
+  </question>
+  <question id="sci_chemistry_043" level="2">
+    <prompt lang="en">Which element has the symbol Pb?</prompt>
+    <answer correct="false">Platinum</answer>
+    <answer correct="true">Lead</answer>
+    <answer correct="false">Palladium</answer>
+    <answer correct="false">Phosphorus</answer>
+    <explanation lang="en">Pb comes from plumbum, Latin for lead. The word plumber comes from it, since pipes were once made of lead.</explanation>
+  </question>
+  <question id="sci_chemistry_044" level="2">
+    <prompt lang="en">What is an atom's mass number?</prompt>
+    <answer correct="false">Its number of electrons</answer>
+    <answer correct="false">Protons minus neutrons</answer>
+    <answer correct="true">Protons plus neutrons</answer>
+    <answer correct="false">Its number of protons</answer>
+    <explanation lang="en">The mass number counts all the particles in the nucleus. Carbon-12 has 6 protons and 6 neutrons.</explanation>
+  </question>
+  <question id="sci_chemistry_045" level="2">
+    <prompt lang="en">How do two isotopes of the same element differ?</prompt>
+    <answer correct="false">Number of protons</answer>
+    <answer correct="true">Number of neutrons</answer>
+    <answer correct="false">Their chemical symbol</answer>
+    <answer correct="false">Their atomic number</answer>
+    <explanation lang="en">Isotopes have the same number of protons, so they are the same element, but different neutrons and mass numbers.</explanation>
+  </question>
+  <question id="sci_chemistry_046" level="2">
+    <prompt lang="en">In a neutral atom, the number of electrons equals the number of what?</prompt>
+    <answer correct="true">Protons</answer>
+    <answer correct="false">Neutrons</answer>
+    <answer correct="false">Nucleons</answer>
+    <answer correct="false">Isotopes</answer>
+    <explanation lang="en">The negative charge of the electrons exactly balances the positive charge of the protons, so the atom has no charge.</explanation>
+  </question>
+  <question id="sci_chemistry_047" level="2">
+    <prompt lang="en">Lithium, sodium and potassium belong to which family?</prompt>
+    <answer correct="false">Halogens</answer>
+    <answer correct="false">Noble gases</answer>
+    <answer correct="true">Alkali metals</answer>
+    <answer correct="false">Transition metals</answer>
+    <explanation lang="en">The alkali metals in group 1 are soft and very reactive, and they react with water to form a basic solution.</explanation>
+  </question>
+  <question id="sci_chemistry_048" level="2">
+    <prompt lang="en">Fluorine, chlorine, bromine and iodine are called what?</prompt>
+    <answer correct="false">Noble gases</answer>
+    <answer correct="true">Halogens</answer>
+    <answer correct="false">Alkaline earth metals</answer>
+    <answer correct="false">Metalloids</answer>
+    <explanation lang="en">The halogens are in group 17. They have seven valence electrons and are very reactive nonmetals.</explanation>
+  </question>
+  <question id="sci_chemistry_049" level="2">
+    <prompt lang="en">What are the horizontal rows of the periodic table called?</prompt>
+    <answer correct="true">Periods</answer>
+    <answer correct="false">Groups</answer>
+    <answer correct="false">Families</answer>
+    <answer correct="false">Blocks</answer>
+    <explanation lang="en">The rows are periods. An element's period number equals the number of electron shells its atoms use.</explanation>
+  </question>
+  <question id="sci_chemistry_050" level="2">
+    <prompt lang="en">Why do elements in the same group react in similar ways?</prompt>
+    <answer correct="false">Same atomic mass</answer>
+    <answer correct="false">Same number of electron shells</answer>
+    <answer correct="false">Same melting point</answer>
+    <answer correct="true">Same number of outer electrons</answer>
+    <explanation lang="en">Chemical behavior depends mostly on the valence electrons, and elements in one group have the same number of them.</explanation>
+  </question>
+  <question id="sci_chemistry_051" level="2">
+    <prompt lang="en">What is an ion?</prompt>
+    <answer correct="false">An atom with no neutrons</answer>
+    <answer correct="true">An atom that gained or lost electrons</answer>
+    <answer correct="false">A molecule of two identical atoms</answer>
+    <answer correct="false">A particle found only in metals</answer>
+    <explanation lang="en">An atom that loses electrons becomes a positive ion, and one that gains electrons becomes a negative ion.</explanation>
+  </question>
+  <question id="sci_chemistry_052" level="2">
+    <prompt lang="en">What holds two atoms together in a covalent bond?</prompt>
+    <answer correct="false">Attraction of opposite ions</answer>
+    <answer correct="false">A sea of free electrons</answer>
+    <answer correct="false">Magnetic force</answer>
+    <answer correct="true">A shared pair of electrons</answer>
+    <explanation lang="en">In a covalent bond, two atoms, usually nonmetals, share a pair of electrons that both nuclei attract.</explanation>
+  </question>
+  <question id="sci_chemistry_053" level="2">
+    <prompt lang="en">How does an ionic bond form between a metal and a nonmetal?</prompt>
+    <answer correct="true">The metal gives electrons to the nonmetal</answer>
+    <answer correct="false">The two atoms share electrons equally</answer>
+    <answer correct="false">The nonmetal gives protons to the metal</answer>
+    <answer correct="false">Both atoms lose their neutrons</answer>
+    <explanation lang="en">The metal loses electrons and becomes a positive ion, the nonmetal gains them and becomes negative, and the ions attract.</explanation>
+  </question>
+  <question id="sci_chemistry_054" level="2">
+    <prompt lang="en">Which method separates the different colored dyes in an ink?</prompt>
+    <answer correct="false">Filtration</answer>
+    <answer correct="true">Chromatography</answer>
+    <answer correct="false">Distillation</answer>
+    <answer correct="false">Decanting</answer>
+    <explanation lang="en">In chromatography each dye travels with the solvent along the paper at a different speed, so the colors split into bands.</explanation>
+  </question>
+  <question id="sci_chemistry_055" level="2">
+    <prompt lang="en">Which separation method relies on different boiling points?</prompt>
+    <answer correct="false">Filtration</answer>
+    <answer correct="false">Chromatography</answer>
+    <answer correct="false">Sieving</answer>
+    <answer correct="true">Distillation</answer>
+    <explanation lang="en">Distillation heats the mixture so the part with the lower boiling point evaporates first, then cools its vapor into another flask.</explanation>
+  </question>
+  <question id="sci_chemistry_056" level="2">
+    <prompt lang="en">Which household product is basic (alkaline)?</prompt>
+    <answer correct="true">Bleach</answer>
+    <answer correct="false">Lemon juice</answer>
+    <answer correct="false">Vinegar</answer>
+    <answer correct="false">Cola</answer>
+    <explanation lang="en">Household bleach has a pH above 11, so it is basic. Lemon juice, vinegar and cola are all acidic.</explanation>
+  </question>
+  <question id="sci_chemistry_057" level="2">
+    <prompt lang="en">An acid reacts with a base. What are the usual products?</prompt>
+    <answer correct="false">Hydrogen and oxygen</answer>
+    <answer correct="false">A metal and a gas</answer>
+    <answer correct="true">A salt and water</answer>
+    <answer correct="false">Only carbon dioxide</answer>
+    <explanation lang="en">In neutralization, the acid's hydrogen ions and the base's hydroxide ions form water, and a salt remains.</explanation>
+  </question>
+  <question id="sci_chemistry_058" level="2">
+    <prompt lang="en">What happens to blue litmus paper in an acid?</prompt>
+    <answer correct="false">It stays blue</answer>
+    <answer correct="false">It turns green</answer>
+    <answer correct="false">It turns colorless</answer>
+    <answer correct="true">It turns red</answer>
+    <explanation lang="en">Litmus is an indicator that is red in acid and blue in base, so blue paper turning red shows an acid.</explanation>
+  </question>
+  <question id="sci_chemistry_059" level="2">
+    <prompt lang="en">An instant cold pack gets cold when activated. What kind of process is this?</prompt>
+    <answer correct="false">Exothermic</answer>
+    <answer correct="false">Combustion</answer>
+    <answer correct="true">Endothermic</answer>
+    <answer correct="false">Radioactive</answer>
+    <explanation lang="en">An endothermic process takes in heat from its surroundings, so the pack and the skin touching it get colder.</explanation>
+  </question>
+  <question id="sci_chemistry_060" level="2">
+    <prompt lang="en">Methane burns completely in oxygen. What are the products?</prompt>
+    <answer correct="true">Carbon dioxide and water</answer>
+    <answer correct="false">Carbon and hydrogen</answer>
+    <answer correct="false">Oxygen and hydrogen</answer>
+    <answer correct="false">Methanol and water</answer>
+    <explanation lang="en">In complete combustion of a hydrocarbon, the carbon becomes carbon dioxide and the hydrogen becomes water.</explanation>
+  </question>
+  <question id="sci_chemistry_061" level="2">
+    <prompt lang="en">What does a catalyst do in a chemical reaction?</prompt>
+    <answer correct="false">It is used up as fuel</answer>
+    <answer correct="false">It stops the reaction</answer>
+    <answer correct="false">It changes the products</answer>
+    <answer correct="true">It speeds it up without being used up</answer>
+    <explanation lang="en">A catalyst speeds up a reaction and is left unchanged at the end, so a small amount can be used again and again.</explanation>
+  </question>
+  <question id="sci_chemistry_062" level="2">
+    <prompt lang="en">Why does food spoil more slowly in a refrigerator?</prompt>
+    <answer correct="false">Cold air contains no oxygen at all</answer>
+    <answer correct="false">The dark inside stops all decay</answer>
+    <answer correct="false">The cold kills every bacterium</answer>
+    <answer correct="true">Lower temperature slows reactions</answer>
+    <explanation lang="en">At low temperature particles move slower and collide less, so the reactions that spoil food run more slowly.</explanation>
+  </question>
+  <question id="sci_chemistry_063" level="2">
+    <prompt lang="en">Which gas is the main component of natural gas?</prompt>
+    <answer correct="false">Propane</answer>
+    <answer correct="false">Butane</answer>
+    <answer correct="true">Methane</answer>
+    <answer correct="false">Hydrogen</answer>
+    <explanation lang="en">Natural gas is mostly methane, CH4, the simplest hydrocarbon. Bottled cooking gas is mostly propane and butane.</explanation>
+  </question>
+  <question id="sci_chemistry_064" level="2">
+    <prompt lang="en">Organic chemistry is mainly the study of compounds of which element?</prompt>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="true">Carbon</answer>
+    <answer correct="false">Nitrogen</answer>
+    <answer correct="false">Silicon</answer>
+    <explanation lang="en">Carbon forms four bonds and long chains, so there are millions of carbon compounds, including most molecules of life.</explanation>
+  </question>
+  <question id="sci_chemistry_065" level="2">
+    <prompt lang="en">What is a polymer?</prompt>
+    <answer correct="true">A long chain of repeating units</answer>
+    <answer correct="false">A single very heavy atom</answer>
+    <answer correct="false">A mixture of two metals</answer>
+    <answer correct="false">A gas made of small molecules</answer>
+    <explanation lang="en">A polymer is made of thousands of monomers linked in a chain. Plastics, nylon and proteins are polymers.</explanation>
+  </question>
+  <question id="sci_chemistry_066" level="2">
+    <prompt lang="en">Which two things must be present for iron to rust?</prompt>
+    <answer correct="false">Salt and sunlight</answer>
+    <answer correct="true">Oxygen and water</answer>
+    <answer correct="false">Heat and nitrogen</answer>
+    <answer correct="false">Carbon and light</answer>
+    <explanation lang="en">Rusting is a reaction of iron with oxygen and water. Salt only speeds it up, which is why cars by the sea rust faster.</explanation>
+  </question>
+  <question id="sci_chemistry_067" level="2">
+    <prompt lang="en">Avogadro's number is the number of particles in what?</prompt>
+    <answer correct="false">One gram of a substance</answer>
+    <answer correct="false">One liter of a substance</answer>
+    <answer correct="false">One kilogram of a substance</answer>
+    <answer correct="true">One mole of a substance</answer>
+    <explanation lang="en">A mole is about 6.02 × 10^23 particles. This is Avogadro's number, and it is the same for every substance.</explanation>
+  </question>
+  <question id="sci_chemistry_068" level="2">
+    <prompt lang="en">What is the molar mass of water, H2O? (H = 1, O = 16)</prompt>
+    <answer correct="false">16 g/mol</answer>
+    <answer correct="true">18 g/mol</answer>
+    <answer correct="false">17 g/mol</answer>
+    <answer correct="false">34 g/mol</answer>
+    <explanation lang="en">Two hydrogen atoms and one oxygen atom: 1 + 1 + 16 = 18 g/mol.</explanation>
+  </question>
+  <question id="sci_chemistry_069" level="2">
+    <prompt lang="en">Balance the equation _H2 + O2 → 2H2O. What number goes in the blank?</prompt>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">4</answer>
+    <explanation lang="en">The products, 2H2O, have 4 hydrogen atoms, so the reactants need 2 molecules of H2.</explanation>
+  </question>
+  <question id="sci_chemistry_070" level="2">
+    <prompt lang="en">Which two elements did Marie and Pierre Curie discover?</prompt>
+    <answer correct="false">Uranium and thorium</answer>
+    <answer correct="true">Polonium and radium</answer>
+    <answer correct="false">Helium and neon</answer>
+    <answer correct="false">Francium and astatine</answer>
+    <explanation lang="en">In 1898 the Curies discovered polonium, named after Poland, and radium.</explanation>
+  </question>
+  <question id="sci_chemistry_071" level="2">
+    <prompt lang="en">In a closed container, how does the total mass change during a reaction?</prompt>
+    <answer correct="false">It increases</answer>
+    <answer correct="false">It decreases</answer>
+    <answer correct="false">It doubles</answer>
+    <answer correct="true">It stays the same</answer>
+    <explanation lang="en">By the law of conservation of mass, stated by Lavoisier, atoms are not created or destroyed in a reaction, only rearranged.</explanation>
+  </question>
+  <question id="sci_chemistry_072" level="2">
+    <prompt lang="en">Why do noble gases rarely react?</prompt>
+    <answer correct="false">They are very heavy</answer>
+    <answer correct="false">They have no electrons</answer>
+    <answer correct="false">They are always liquid</answer>
+    <answer correct="true">Their outer shell is full</answer>
+    <explanation lang="en">Noble gases have a full outer shell, usually eight electrons, so they have little tendency to gain, lose or share electrons.</explanation>
+  </question>
+  <question id="sci_chemistry_073" level="2">
+    <prompt lang="en">Electricity is passed through water to split it. Which gases form?</prompt>
+    <answer correct="false">Oxygen and nitrogen</answer>
+    <answer correct="true">Hydrogen and oxygen</answer>
+    <answer correct="false">Carbon dioxide and hydrogen</answer>
+    <answer correct="false">Chlorine and oxygen</answer>
+    <explanation lang="en">Electrolysis of water gives hydrogen and oxygen in a 2 to 1 volume ratio, matching the formula H2O.</explanation>
+  </question>
+  <question id="sci_chemistry_074" level="2">
+    <prompt lang="en">What is the safe way to smell a chemical in the lab?</prompt>
+    <answer correct="false">Sniff it directly from the bottle</answer>
+    <answer correct="false">Taste a tiny drop first</answer>
+    <answer correct="true">Waft the vapor toward the nose with a hand</answer>
+    <answer correct="false">Heat it to make the smell stronger</answer>
+    <explanation lang="en">Waving a hand over the container brings only a little vapor to the nose. Sniffing directly can mean inhaling a harmful dose.</explanation>
+  </question>
+  <question id="sci_chemistry_075" level="2">
+    <prompt lang="en">Steel is mostly iron mixed with a small amount of which element?</prompt>
+    <answer correct="false">Copper</answer>
+    <answer correct="true">Carbon</answer>
+    <answer correct="false">Tin</answer>
+    <answer correct="false">Gold</answer>
+    <explanation lang="en">Steel is an alloy of iron with up to about 2% carbon, which makes it stronger and harder than pure iron.</explanation>
+  </question>
+  <question id="sci_chemistry_076" level="2">
+    <prompt lang="en">Hydrocarbons are compounds made of which elements only?</prompt>
+    <answer correct="false">Carbon and oxygen</answer>
+    <answer correct="true">Carbon and hydrogen</answer>
+    <answer correct="false">Hydrogen and oxygen</answer>
+    <answer correct="false">Carbon and nitrogen</answer>
+    <explanation lang="en">Hydrocarbons contain only carbon and hydrogen, like methane and propane. Most fuels from crude oil are hydrocarbons.</explanation>
+  </question>
+  <question id="sci_chemistry_077" level="2">
+    <prompt lang="en">Proteins are built from long chains of what?</prompt>
+    <answer correct="false">Fatty acids</answer>
+    <answer correct="false">Simple sugars</answer>
+    <answer correct="false">Nucleotides</answer>
+    <answer correct="true">Amino acids</answer>
+    <explanation lang="en">A protein is a chain of amino acids joined by peptide bonds. Living things use 20 main kinds of them.</explanation>
+  </question>
+  <question id="sci_chemistry_078" level="2">
+    <prompt lang="en">In salt water, which substance is the solvent?</prompt>
+    <answer correct="false">The salt</answer>
+    <answer correct="false">The sodium ions</answer>
+    <answer correct="false">The chloride ions</answer>
+    <answer correct="true">The water</answer>
+    <explanation lang="en">The solvent is the substance that does the dissolving, usually the larger part. The salt is the solute.</explanation>
+  </question>
+  <question id="sci_chemistry_079" level="2">
+    <prompt lang="en">Which element is a metalloid used in computer chips?</prompt>
+    <answer correct="false">Sodium</answer>
+    <answer correct="true">Silicon</answer>
+    <answer correct="false">Sulfur</answer>
+    <answer correct="false">Iron</answer>
+    <explanation lang="en">Silicon is a metalloid with properties of both metals and nonmetals, and it is a semiconductor.</explanation>
+  </question>
+  <question id="sci_chemistry_080" level="2">
+    <prompt lang="en">How many electrons can the first electron shell hold?</prompt>
+    <answer correct="false">8</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">18</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">The first shell has only one s orbital, so it is full with 2 electrons. The second shell holds up to 8.</explanation>
+  </question>
+  <question id="sci_chemistry_081" level="3">
+    <prompt lang="en">An atom has the electron arrangement 2,8,7. Which element is it?</prompt>
+    <answer correct="false">Fluorine</answer>
+    <answer correct="true">Chlorine</answer>
+    <answer correct="false">Argon</answer>
+    <answer correct="false">Sulfur</answer>
+    <explanation lang="en">2 + 8 + 7 = 17 electrons, so the atomic number is 17: chlorine. Seven outer electrons fit a halogen.</explanation>
+  </question>
+  <question id="sci_chemistry_082" level="3">
+    <prompt lang="en">How does atomic radius change going down a group?</prompt>
+    <answer correct="true">It increases</answer>
+    <answer correct="false">It decreases</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It first drops, then rises</answer>
+    <explanation lang="en">Each step down adds an electron shell, so the outer electrons are farther from the nucleus and the atom is larger.</explanation>
+  </question>
+  <question id="sci_chemistry_083" level="3">
+    <prompt lang="en">Which element has the highest electronegativity?</prompt>
+    <answer correct="true">Fluorine</answer>
+    <answer correct="false">Oxygen</answer>
+    <answer correct="false">Chlorine</answer>
+    <answer correct="false">Cesium</answer>
+    <explanation lang="en">Fluorine is the most electronegative element: its small atom has a strong effective nuclear charge that pulls electrons hard.</explanation>
+  </question>
+  <question id="sci_chemistry_084" level="3">
+    <prompt lang="en">Across a period from left to right, first ionization energy generally does what?</prompt>
+    <answer correct="false">Decreases</answer>
+    <answer correct="true">Increases</answer>
+    <answer correct="false">Stays the same</answer>
+    <answer correct="false">Drops to zero</answer>
+    <explanation lang="en">Nuclear charge grows across a period while the shell stays the same, so removing an electron gets harder.</explanation>
+  </question>
+  <question id="sci_chemistry_085" level="3">
+    <prompt lang="en">How many neutrons are in a carbon-14 atom?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="false">14</answer>
+    <answer correct="true">8</answer>
+    <answer correct="false">7</answer>
+    <explanation lang="en">The mass number is 14 and carbon has 6 protons, so it has 14 - 6 = 8 neutrons.</explanation>
+  </question>
+  <question id="sci_chemistry_086" level="3">
+    <prompt lang="en">How many electrons does a magnesium atom lose to form its usual ion?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">3</answer>
+    <answer correct="false">6</answer>
+    <answer correct="true">2</answer>
+    <explanation lang="en">Magnesium has two valence electrons (2,8,2). It loses both and becomes the ion Mg2+.</explanation>
+  </question>
+  <question id="sci_chemistry_087" level="3">
+    <prompt lang="en">How should a concentrated acid be diluted?</prompt>
+    <answer correct="false">Pour water quickly into the acid</answer>
+    <answer correct="true">Add the acid slowly to plenty of water</answer>
+    <answer correct="false">Mix both at once in a closed bottle</answer>
+    <answer correct="false">Heat the acid first, then add water</answer>
+    <explanation lang="en">Dilution releases a lot of heat. Adding acid slowly to plenty of water spreads that heat so the liquid does not spatter.</explanation>
+  </question>
+  <question id="sci_chemistry_088" level="3">
+    <prompt lang="en">What is the formula of aluminum oxide?</prompt>
+    <answer correct="false">AlO</answer>
+    <answer correct="true">Al2O3</answer>
+    <answer correct="false">Al3O2</answer>
+    <answer correct="false">AlO2</answer>
+    <explanation lang="en">Aluminum ions carry 3+ and oxide ions 2-. Two aluminum ions (6+) balance three oxide ions (6-).</explanation>
+  </question>
+  <question id="sci_chemistry_089" level="3">
+    <prompt lang="en">What is the name of Fe2O3?</prompt>
+    <answer correct="false">Iron(II) oxide</answer>
+    <answer correct="false">Iron trioxide</answer>
+    <answer correct="true">Iron(III) oxide</answer>
+    <answer correct="false">Diiron oxide</answer>
+    <explanation lang="en">Three oxide ions give 6-, so each of the two iron ions is 3+. The Roman numeral shows that charge.</explanation>
+  </question>
+  <question id="sci_chemistry_090" level="3">
+    <prompt lang="en">What is the name of H2SO4?</prompt>
+    <answer correct="false">Hydrochloric acid</answer>
+    <answer correct="false">Nitric acid</answer>
+    <answer correct="true">Sulfuric acid</answer>
+    <answer correct="false">Phosphoric acid</answer>
+    <explanation lang="en">H2SO4 is sulfuric acid, a strong acid and one of the most produced industrial chemicals. HCl is hydrochloric acid.</explanation>
+  </question>
+  <question id="sci_chemistry_091" level="3">
+    <prompt lang="en">What is the chemical formula of ammonia?</prompt>
+    <answer correct="true">NH3</answer>
+    <answer correct="false">NH4</answer>
+    <answer correct="false">N2H</answer>
+    <answer correct="false">HNO3</answer>
+    <explanation lang="en">Ammonia has one nitrogen atom bonded to three hydrogen atoms. HNO3 is nitric acid.</explanation>
+  </question>
+  <question id="sci_chemistry_092" level="3">
+    <prompt lang="en">What is the shape of a water molecule?</prompt>
+    <answer correct="false">Linear</answer>
+    <answer correct="true">Bent</answer>
+    <answer correct="false">Square</answer>
+    <answer correct="false">Tetrahedral</answer>
+    <explanation lang="en">Two lone pairs on the oxygen push the O-H bonds together, so the molecule is bent, at about 104.5 degrees.</explanation>
+  </question>
+  <question id="sci_chemistry_093" level="3">
+    <prompt lang="en">Why does water boil at a much higher temperature than H2S?</prompt>
+    <answer correct="false">Its molecules are heavier</answer>
+    <answer correct="false">It contains ionic bonds</answer>
+    <answer correct="false">Its molecules are nonpolar</answer>
+    <answer correct="true">Hydrogen bonds between them</answer>
+    <explanation lang="en">Water molecules form strong hydrogen bonds with each other, which take much energy to break. H2S molecules barely form them.</explanation>
+  </question>
+  <question id="sci_chemistry_094" level="3">
+    <prompt lang="en">Which description fits metallic bonding?</prompt>
+    <answer correct="true">Positive ions in a sea of free electrons</answer>
+    <answer correct="false">Pairs of electrons shared by two atoms</answer>
+    <answer correct="false">Ions of opposite charge in a crystal</answer>
+    <answer correct="false">Weak pull between neutral molecules</answer>
+    <explanation lang="en">In metallic bonding, outer electrons move freely among positive ions. This explains why metals conduct and bend without breaking.</explanation>
+  </question>
+  <question id="sci_chemistry_095" level="3">
+    <prompt lang="en">What is the chemical formula of baking soda (sodium bicarbonate)?</prompt>
+    <answer correct="true">NaHCO3</answer>
+    <answer correct="false">Na2CO3</answer>
+    <answer correct="false">NaOH</answer>
+    <answer correct="false">CaCO3</answer>
+    <explanation lang="en">Baking soda is NaHCO3. Na2CO3 is washing soda, and CaCO3 is limestone or chalk.</explanation>
+  </question>
+  <question id="sci_chemistry_096" level="3">
+    <prompt lang="en">How many moles are in 36 g of water? (H2O = 18 g/mol)</prompt>
+    <answer correct="false">0.5 mol</answer>
+    <answer correct="false">1 mol</answer>
+    <answer correct="false">18 mol</answer>
+    <answer correct="true">2 mol</answer>
+    <explanation lang="en">Moles equal mass divided by molar mass: 36 / 18 = 2 mol.</explanation>
+  </question>
+  <question id="sci_chemistry_097" level="3">
+    <prompt lang="en">What is the mass of 0.5 mol of NaCl? (Na = 23, Cl = 35.5)</prompt>
+    <answer correct="false">58.5 g</answer>
+    <answer correct="false">117 g</answer>
+    <answer correct="true">29.25 g</answer>
+    <answer correct="false">17.75 g</answer>
+    <explanation lang="en">NaCl's molar mass is 23 + 35.5 = 58.5 g/mol, so 0.5 mol weighs 0.5 × 58.5 = 29.25 g.</explanation>
+  </question>
+  <question id="sci_chemistry_098" level="3">
+    <prompt lang="en">0.1 mol of sugar is dissolved to make 250 mL of solution. What is its concentration?</prompt>
+    <answer correct="true">0.4 M</answer>
+    <answer correct="false">0.025 M</answer>
+    <answer correct="false">2.5 M</answer>
+    <answer correct="false">0.1 M</answer>
+    <explanation lang="en">Molarity is moles per liter: 0.1 mol / 0.25 L = 0.4 mol/L, written 0.4 M.</explanation>
+  </question>
+  <question id="sci_chemistry_099" level="3">
+    <prompt lang="en">What type of reaction is 2H2O2 → 2H2O + O2?</prompt>
+    <answer correct="false">Synthesis</answer>
+    <answer correct="false">Combustion</answer>
+    <answer correct="true">Decomposition</answer>
+    <answer correct="false">Displacement</answer>
+    <explanation lang="en">One substance breaks into two simpler ones, so it is a decomposition. This is how hydrogen peroxide breaks into water and oxygen.</explanation>
+  </question>
+  <question id="sci_chemistry_100" level="3">
+    <prompt lang="en">What type of reaction is Zn + CuSO4 → ZnSO4 + Cu?</prompt>
+    <answer correct="false">Decomposition</answer>
+    <answer correct="false">Synthesis</answer>
+    <answer correct="false">Combustion</answer>
+    <answer correct="true">Single displacement</answer>
+    <explanation lang="en">Zinc is more reactive than copper, so it takes copper's place in the compound and copper metal is set free.</explanation>
+  </question>
+  <question id="sci_chemistry_101" level="3">
+    <prompt lang="en">In chemistry, what is oxidation?</prompt>
+    <answer correct="false">Gain of electrons</answer>
+    <answer correct="false">Gain of protons</answer>
+    <answer correct="true">Loss of electrons</answer>
+    <answer correct="false">Loss of neutrons</answer>
+    <explanation lang="en">Oxidation is loss of electrons and reduction is gain. The two always happen together, in redox reactions.</explanation>
+  </question>
+  <question id="sci_chemistry_102" level="3">
+    <prompt lang="en">In Mg + 2HCl → MgCl2 + H2, which substance is oxidized?</prompt>
+    <answer correct="true">Mg</answer>
+    <answer correct="false">HCl</answer>
+    <answer correct="false">MgCl2</answer>
+    <answer correct="false">H2</answer>
+    <explanation lang="en">Magnesium loses two electrons and becomes a positive ion, so it is oxidized. The hydrogen ions gain electrons and are reduced.</explanation>
+  </question>
+  <question id="sci_chemistry_103" level="3">
+    <prompt lang="en">Which of these is a weak acid?</prompt>
+    <answer correct="false">Hydrochloric acid</answer>
+    <answer correct="true">Acetic acid</answer>
+    <answer correct="false">Nitric acid</answer>
+    <answer correct="false">Sulfuric acid</answer>
+    <explanation lang="en">Acetic acid, found in vinegar, only partly ionizes in water. The other three are strong acids that ionize almost fully.</explanation>
+  </question>
+  <question id="sci_chemistry_104" level="3">
+    <prompt lang="en">How many times higher is the hydrogen ion concentration at pH 3 than at pH 5?</prompt>
+    <answer correct="true">100</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">10</answer>
+    <answer correct="false">1000</answer>
+    <explanation lang="en">Each pH unit is a factor of 10 in hydrogen ion concentration, so 2 units mean 10 × 10 = 100 times.</explanation>
+  </question>
+  <question id="sci_chemistry_105" level="3">
+    <prompt lang="en">What color is phenolphthalein in a basic solution?</prompt>
+    <answer correct="false">Colorless</answer>
+    <answer correct="false">Yellow</answer>
+    <answer correct="false">Blue</answer>
+    <answer correct="true">Pink</answer>
+    <explanation lang="en">Phenolphthalein is colorless in acidic and neutral solutions and turns pink when the pH rises above about 8.2.</explanation>
+  </question>
+  <question id="sci_chemistry_106" level="3">
+    <prompt lang="en">Which salt forms when nitric acid, HNO3, reacts with KOH?</prompt>
+    <answer correct="false">KCl</answer>
+    <answer correct="false">K2SO4</answer>
+    <answer correct="true">KNO3</answer>
+    <answer correct="false">NH4NO3</answer>
+    <explanation lang="en">In neutralization, the potassium from the base and the nitrate from the acid form the salt KNO3, along with water.</explanation>
+  </question>
+  <question id="sci_chemistry_107" level="3">
+    <prompt lang="en">Why does an opened soda go flat faster when warm?</prompt>
+    <answer correct="false">Heat turns CO2 into sugar</answer>
+    <answer correct="false">Warm water holds more gas</answer>
+    <answer correct="false">Heat makes the gas heavier</answer>
+    <answer correct="true">Gases dissolve less when warm</answer>
+    <explanation lang="en">The solubility of gases in liquids falls as temperature rises, so CO2 escapes from a warm drink faster.</explanation>
+  </question>
+  <question id="sci_chemistry_108" level="3">
+    <prompt lang="en">How does a catalyst speed up a reaction?</prompt>
+    <answer correct="false">It raises the temperature</answer>
+    <answer correct="false">It adds energy to the products</answer>
+    <answer correct="true">It lowers the activation energy</answer>
+    <answer correct="false">It adds more reactant</answer>
+    <explanation lang="en">A catalyst offers a different reaction path with lower activation energy, so more collisions succeed each second.</explanation>
+  </question>
+  <question id="sci_chemistry_109" level="3">
+    <prompt lang="en">What is the minimum energy colliding particles need in order to react?</prompt>
+    <answer correct="true">Activation energy</answer>
+    <answer correct="false">Bond energy</answer>
+    <answer correct="false">Kinetic energy</answer>
+    <answer correct="false">Ionization energy</answer>
+    <explanation lang="en">Only collisions with at least the activation energy lead to a reaction, which is why heating speeds reactions up.</explanation>
+  </question>
+  <question id="sci_chemistry_110" level="3">
+    <prompt lang="en">At constant temperature, the pressure on a gas is doubled. What happens to its volume?</prompt>
+    <answer correct="false">It doubles</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="true">It halves</answer>
+    <answer correct="false">It quadruples</answer>
+    <explanation lang="en">By Boyle's law, pressure times volume stays constant at fixed temperature, so doubling the pressure halves the volume.</explanation>
+  </question>
+  <question id="sci_chemistry_111" level="3">
+    <prompt lang="en">By Charles's law, at constant pressure a gas's volume is proportional to what?</prompt>
+    <answer correct="true">Its absolute temperature</answer>
+    <answer correct="false">Its mass only</answer>
+    <answer correct="false">Its temperature in °C</answer>
+    <answer correct="false">Its density</answer>
+    <explanation lang="en">Volume is proportional to temperature in kelvin. At 0 °C the volume is not zero, so the Celsius scale does not work here.</explanation>
+  </question>
+  <question id="sci_chemistry_112" level="3">
+    <prompt lang="en">What is 25 °C on the Kelvin scale (rounded)?</prompt>
+    <answer correct="false">248 K</answer>
+    <answer correct="true">298 K</answer>
+    <answer correct="false">273 K</answer>
+    <answer correct="false">325 K</answer>
+    <explanation lang="en">Add 273.15 to the Celsius value: 25 + 273.15 = 298.15, which rounds to 298 K.</explanation>
+  </question>
+  <question id="sci_chemistry_113" level="3">
+    <prompt lang="en">What do all alkenes, such as ethene, contain?</prompt>
+    <answer correct="false">Only single C-C bonds</answer>
+    <answer correct="false">At least one oxygen atom</answer>
+    <answer correct="true">At least one C=C double bond</answer>
+    <answer correct="false">A ring of six carbon atoms</answer>
+    <explanation lang="en">Alkenes are hydrocarbons with a carbon-carbon double bond, general formula CnH2n. Alkanes have only single bonds.</explanation>
+  </question>
+  <question id="sci_chemistry_114" level="3">
+    <prompt lang="en">Which functional group makes a compound an alcohol?</prompt>
+    <answer correct="false">Carboxyl group, COOH</answer>
+    <answer correct="true">Hydroxyl group, OH</answer>
+    <answer correct="false">Aldehyde group, CHO</answer>
+    <answer correct="false">Amino group, NH2</answer>
+    <explanation lang="en">An alcohol has an OH group bonded to a carbon atom, as in ethanol, C2H5OH, the alcohol in drinks.</explanation>
+  </question>
+  <question id="sci_chemistry_115" level="3">
+    <prompt lang="en">Which two kinds of compounds react to form an ester?</prompt>
+    <answer correct="false">An alkane and water</answer>
+    <answer correct="false">Two alkenes</answer>
+    <answer correct="false">A metal and an acid</answer>
+    <answer correct="true">An alcohol and a carboxylic acid</answer>
+    <explanation lang="en">An alcohol and a carboxylic acid combine to give an ester and water. Many esters smell like fruit.</explanation>
+  </question>
+  <question id="sci_chemistry_116" level="3">
+    <prompt lang="en">What is the general formula of the alkanes?</prompt>
+    <answer correct="false">CnH2n</answer>
+    <answer correct="true">CnH2n+2</answer>
+    <answer correct="false">CnH2n-2</answer>
+    <answer correct="false">CnHn</answer>
+    <explanation lang="en">Alkanes have only single bonds, with 2n+2 hydrogens for n carbons, for example CH4 and C2H6.</explanation>
+  </question>
+  <question id="sci_chemistry_117" level="3">
+    <prompt lang="en">Polyethylene, a common plastic, is made from which monomer?</prompt>
+    <answer correct="false">Methane</answer>
+    <answer correct="true">Ethene</answer>
+    <answer correct="false">Propane</answer>
+    <answer correct="false">Ethanol</answer>
+    <explanation lang="en">In polymerization, the double bonds of ethene molecules open and thousands of them join into one long chain.</explanation>
+  </question>
+  <question id="sci_chemistry_118" level="3">
+    <prompt lang="en">During electrolysis, toward which electrode do positive ions move?</prompt>
+    <answer correct="false">The anode</answer>
+    <answer correct="false">The positive electrode</answer>
+    <answer correct="true">The cathode</answer>
+    <answer correct="false">The electrode with more metal</answer>
+    <explanation lang="en">Positive ions (cations) are drawn to the negative cathode, where they gain electrons and are reduced.</explanation>
+  </question>
+  <question id="sci_chemistry_119" level="3">
+    <prompt lang="en">What fraction of a radioactive sample is left after two half-lives?</prompt>
+    <answer correct="true">25%</answer>
+    <answer correct="false">50%</answer>
+    <answer correct="false">0%</answer>
+    <answer correct="false">75%</answer>
+    <explanation lang="en">After one half-life 50% is left, and after the second, half of that, which is 25%.</explanation>
+  </question>
+  <question id="sci_chemistry_120" level="3">
+    <prompt lang="en">What is an alpha particle?</prompt>
+    <answer correct="false">An electron</answer>
+    <answer correct="true">A helium nucleus</answer>
+    <answer correct="false">A high-energy photon</answer>
+    <answer correct="false">A single neutron</answer>
+    <explanation lang="en">An alpha particle is two protons and two neutrons, a helium nucleus. A sheet of paper can stop it.</explanation>
+  </question>
+  <question id="sci_chemistry_121" level="4">
+    <prompt lang="en">What is the maximum number of electrons in a d subshell?</prompt>
+    <answer correct="false">6</answer>
+    <answer correct="true">10</answer>
+    <answer correct="false">14</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="en">A d subshell has five orbitals, each holding up to two electrons, so it holds at most 10.</explanation>
+  </question>
+  <question id="sci_chemistry_122" level="4">
+    <prompt lang="en">By the usual filling order, which subshell fills right after 4s?</prompt>
+    <answer correct="false">4p</answer>
+    <answer correct="false">4d</answer>
+    <answer correct="false">3p</answer>
+    <answer correct="true">3d</answer>
+    <explanation lang="en">3d lies just above 4s in energy, so it fills right after 4s. This is where the transition metals begin.</explanation>
+  </question>
+  <question id="sci_chemistry_123" level="4">
+    <prompt lang="en">Which element shows a huge jump between its 1st and 2nd ionization energies?</prompt>
+    <answer correct="false">Magnesium</answer>
+    <answer correct="false">Aluminum</answer>
+    <answer correct="false">Carbon</answer>
+    <answer correct="true">Sodium</answer>
+    <explanation lang="en">Sodium has one valence electron. The second comes from a full inner shell close to the nucleus, which takes far more energy.</explanation>
+  </question>
+  <question id="sci_chemistry_124" level="4">
+    <prompt lang="en">What is the H-C-H bond angle in methane, CH4?</prompt>
+    <answer correct="false">90°</answer>
+    <answer correct="false">104.5°</answer>
+    <answer correct="true">109.5°</answer>
+    <answer correct="false">180°</answer>
+    <explanation lang="en">The four bonding pairs spread as far apart as possible, forming a tetrahedron with 109.5° angles.</explanation>
+  </question>
+  <question id="sci_chemistry_125" level="4">
+    <prompt lang="en">What is the shape of an ammonia molecule, NH3?</prompt>
+    <answer correct="false">Trigonal planar</answer>
+    <answer correct="false">Linear</answer>
+    <answer correct="true">Trigonal pyramidal</answer>
+    <answer correct="false">Bent</answer>
+    <explanation lang="en">Nitrogen has three bonds and one lone pair. The lone pair pushes the bonds down, giving a pyramid.</explanation>
+  </question>
+  <question id="sci_chemistry_126" level="4">
+    <prompt lang="en">Why is CO2 nonpolar even though its C=O bonds are polar?</prompt>
+    <answer correct="true">Its linear shape cancels the bond dipoles</answer>
+    <answer correct="false">C and O have equal electronegativity</answer>
+    <answer correct="false">Its bonds are ionic, not covalent</answer>
+    <answer correct="false">The molecule has a bent shape</answer>
+    <explanation lang="en">The two C=O bonds point in exactly opposite directions, so their dipoles cancel out.</explanation>
+  </question>
+  <question id="sci_chemistry_127" level="4">
+    <prompt lang="en">A triple bond consists of which bonds?</prompt>
+    <answer correct="true">One sigma and two pi</answer>
+    <answer correct="false">Three sigma bonds</answer>
+    <answer correct="false">Two sigma and one pi</answer>
+    <answer correct="false">Three pi bonds</answer>
+    <explanation lang="en">The first bond between two atoms is always sigma. The other two come from side-on overlap and are pi bonds, as in N2.</explanation>
+  </question>
+  <question id="sci_chemistry_128" level="4">
+    <prompt lang="en">What is the oxidation number of manganese in KMnO4?</prompt>
+    <answer correct="false">+2</answer>
+    <answer correct="false">+4</answer>
+    <answer correct="false">+5</answer>
+    <answer correct="true">+7</answer>
+    <explanation lang="en">K is +1 and each O is -2. For the total to be zero, 1 + Mn - 8 = 0, so Mn is +7.</explanation>
+  </question>
+  <question id="sci_chemistry_129" level="4">
+    <prompt lang="en">In 2Na + Cl2 → 2NaCl, what is the oxidizing agent?</prompt>
+    <answer correct="false">Sodium, because it loses electrons</answer>
+    <answer correct="true">Chlorine, because it gains electrons</answer>
+    <answer correct="false">Sodium, because it gains electrons</answer>
+    <answer correct="false">Chlorine, because it loses electrons</answer>
+    <explanation lang="en">The oxidizing agent gains electrons and is reduced. Chlorine takes electrons from sodium and so oxidizes it.</explanation>
+  </question>
+  <question id="sci_chemistry_130" level="4">
+    <prompt lang="en">4 g of H2 burns in excess O2 (2H2 + O2 → 2H2O). What mass of water forms?</prompt>
+    <answer correct="false">18 g</answer>
+    <answer correct="false">4 g</answer>
+    <answer correct="true">36 g</answer>
+    <answer correct="false">72 g</answer>
+    <explanation lang="en">4 g of H2 is 2 mol. The equation gives 2 mol of water, and at 18 g/mol that is 36 g.</explanation>
+  </question>
+  <question id="sci_chemistry_131" level="4">
+    <prompt lang="en">What is the mass percentage of carbon in CO2? (C = 12, O = 16)</prompt>
+    <answer correct="true">27.3%</answer>
+    <answer correct="false">33.3%</answer>
+    <answer correct="false">50.0%</answer>
+    <answer correct="false">42.9%</answer>
+    <explanation lang="en">The molar mass is 12 + 32 = 44 g/mol, and carbon is 12 of it: 12 / 44 = 27.3%.</explanation>
+  </question>
+  <question id="sci_chemistry_132" level="4">
+    <prompt lang="en">What is the empirical formula of glucose, C6H12O6?</prompt>
+    <answer correct="false">C6H12O6</answer>
+    <answer correct="false">C2H4O2</answer>
+    <answer correct="true">CH2O</answer>
+    <answer correct="false">CHO</answer>
+    <explanation lang="en">The empirical formula is the simplest whole-number ratio. Dividing 6:12:6 by 6 gives 1:2:1, so CH2O.</explanation>
+  </question>
+  <question id="sci_chemistry_133" level="4">
+    <prompt lang="en">What volume do 2 mol of an ideal gas take up at 0 °C and 1 atm?</prompt>
+    <answer correct="false">22.4 L</answer>
+    <answer correct="false">11.2 L</answer>
+    <answer correct="false">24.0 L</answer>
+    <answer correct="true">44.8 L</answer>
+    <explanation lang="en">Under these conditions one mole of ideal gas takes up 22.4 L, so 2 mol take up 44.8 L.</explanation>
+  </question>
+  <question id="sci_chemistry_134" level="4">
+    <prompt lang="en">A sealed rigid tank of gas is heated from 300 K to 600 K. What happens to the pressure?</prompt>
+    <answer correct="false">It halves</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It quadruples</answer>
+    <answer correct="true">It doubles</answer>
+    <explanation lang="en">At constant volume, pressure is proportional to absolute temperature. The kelvin temperature doubled, so the pressure doubles.</explanation>
+  </question>
+  <question id="sci_chemistry_135" level="4">
+    <prompt lang="en">What is the pH of a 0.01 M HCl solution?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">0.01</answer>
+    <answer correct="false">12</answer>
+    <explanation lang="en">HCl is a strong acid that fully ionizes, so the hydrogen ion concentration is 0.01 = 10^-2 M and the pH is 2.</explanation>
+  </question>
+  <question id="sci_chemistry_136" level="4">
+    <prompt lang="en">In the Brønsted-Lowry theory, what is an acid?</prompt>
+    <answer correct="false">An electron-pair donor</answer>
+    <answer correct="true">A proton donor</answer>
+    <answer correct="false">A hydroxide donor</answer>
+    <answer correct="false">A proton acceptor</answer>
+    <explanation lang="en">A Brønsted-Lowry acid gives a proton, a hydrogen ion, to another substance. The base is what accepts it.</explanation>
+  </question>
+  <question id="sci_chemistry_137" level="4">
+    <prompt lang="en">For N2 + 3H2 ⇌ 2NH3, how does raising the pressure affect the equilibrium?</prompt>
+    <answer correct="false">Shifts it toward N2</answer>
+    <answer correct="false">Has no effect</answer>
+    <answer correct="true">Shifts it toward NH3</answer>
+    <answer correct="false">Stops the reaction</answer>
+    <explanation lang="en">By Le Chatelier's principle, high pressure favors the side with fewer gas moles: 2 mol of NH3 versus 4 mol of reactants.</explanation>
+  </question>
+  <question id="sci_chemistry_138" level="4">
+    <prompt lang="en">The forward reaction at equilibrium is exothermic. What does heating the mixture do?</prompt>
+    <answer correct="false">Shifts the equilibrium to products</answer>
+    <answer correct="true">Shifts the equilibrium to reactants</answer>
+    <answer correct="false">Has no effect on the mixture</answer>
+    <answer correct="false">Makes the forward reaction stop</answer>
+    <explanation lang="en">Heating favors the direction that absorbs heat. The reverse reaction is endothermic, so the equilibrium shifts toward reactants.</explanation>
+  </question>
+  <question id="sci_chemistry_139" level="4">
+    <prompt lang="en">What does adding a catalyst do to a system at equilibrium?</prompt>
+    <answer correct="false">Shifts it toward products</answer>
+    <answer correct="false">Shifts it toward reactants</answer>
+    <answer correct="false">Raises the equilibrium constant</answer>
+    <answer correct="true">Leaves its position unchanged</answer>
+    <explanation lang="en">A catalyst speeds up the forward and reverse reactions equally. It shortens the time to reach equilibrium but does not move it.</explanation>
+  </question>
+  <question id="sci_chemistry_140" level="4">
+    <prompt lang="en">Which statement is true at chemical equilibrium?</prompt>
+    <answer correct="true">Forward and reverse rates are equal</answer>
+    <answer correct="false">All reactions have stopped</answer>
+    <answer correct="false">Reactant and product amounts match</answer>
+    <answer correct="false">Only the forward reaction goes on</answer>
+    <explanation lang="en">Equilibrium is dynamic: both reactions continue at the same rate, so concentrations stay constant but are not necessarily equal.</explanation>
+  </question>
+  <question id="sci_chemistry_141" level="4">
+    <prompt lang="en">In a hydrogen fuel cell, what is the only chemical product?</prompt>
+    <answer correct="false">Carbon dioxide</answer>
+    <answer correct="false">Hydrogen peroxide</answer>
+    <answer correct="false">Ozone</answer>
+    <answer correct="true">Water</answer>
+    <explanation lang="en">A fuel cell combines hydrogen with oxygen to make electricity, with water as the only product and no CO2.</explanation>
+  </question>
+  <question id="sci_chemistry_142" level="4">
+    <prompt lang="en">What does Hess's law state about a reaction's enthalpy change?</prompt>
+    <answer correct="false">It depends on the catalyst used</answer>
+    <answer correct="false">It is always negative</answer>
+    <answer correct="true">It does not depend on the path taken</answer>
+    <answer correct="false">It equals the activation energy</answer>
+    <explanation lang="en">Enthalpy is a state function, so the total ΔH is the same whether the reaction happens in one step or several.</explanation>
+  </question>
+  <question id="sci_chemistry_143" level="4">
+    <prompt lang="en">Which compound is a structural isomer of butane, C4H10?</prompt>
+    <answer correct="false">Propane</answer>
+    <answer correct="true">2-methylpropane</answer>
+    <answer correct="false">Pentane</answer>
+    <answer correct="false">Cyclobutane</answer>
+    <explanation lang="en">2-methylpropane has the same formula, C4H10, but a branched skeleton. Same formula with a different structure means isomers.</explanation>
+  </question>
+  <question id="sci_chemistry_144" level="4">
+    <prompt lang="en">Which simple test tells an alkene from an alkane?</prompt>
+    <answer correct="false">Litmus paper turns red</answer>
+    <answer correct="false">It dissolves in water</answer>
+    <answer correct="true">Bromine water loses its color</answer>
+    <answer correct="false">A glowing splint relights</answer>
+    <explanation lang="en">The alkene's double bond adds bromine, so the orange bromine water turns colorless. An alkane does not react this way in the dark.</explanation>
+  </question>
+  <question id="sci_chemistry_145" level="4">
+    <prompt lang="en">Ethanol is fully oxidized by acidified dichromate. What is the product?</prompt>
+    <answer correct="false">Ethane</answer>
+    <answer correct="true">Acetic acid</answer>
+    <answer correct="false">Acetaldehyde</answer>
+    <answer correct="false">Ethene</answer>
+    <explanation lang="en">A primary alcohol oxidizes first to an aldehyde and, when fully oxidized, to a carboxylic acid: ethanol gives acetic acid.</explanation>
+  </question>
+  <question id="sci_chemistry_146" level="4">
+    <prompt lang="en">When two amino acids join by a peptide bond, which small molecule is released?</prompt>
+    <answer correct="true">Water</answer>
+    <answer correct="false">Carbon dioxide</answer>
+    <answer correct="false">Ammonia</answer>
+    <answer correct="false">Oxygen</answer>
+    <explanation lang="en">It is a condensation reaction: OH from the acid group and H from the amine group leave together as water.</explanation>
+  </question>
+  <question id="sci_chemistry_147" level="4">
+    <prompt lang="en">A typical fat molecule (triglyceride) is made of what?</prompt>
+    <answer correct="false">Glucose and fructose</answer>
+    <answer correct="false">Amino acids and water</answer>
+    <answer correct="true">Glycerol and three fatty acids</answer>
+    <answer correct="false">Nucleotides and phosphate</answer>
+    <explanation lang="en">A triglyceride forms when three fatty acids attach by ester bonds to the three OH groups of glycerol.</explanation>
+  </question>
+  <question id="sci_chemistry_148" level="4">
+    <prompt lang="en">In DNA, which bases pair with each other?</prompt>
+    <answer correct="false">A with G, and C with T</answer>
+    <answer correct="false">A with C, and G with T</answer>
+    <answer correct="false">A with U, and C with G</answer>
+    <answer correct="true">A with T, and C with G</answer>
+    <explanation lang="en">Adenine (A) pairs with thymine (T) by two hydrogen bonds, and guanine (G) pairs with cytosine (C) by three.</explanation>
+  </question>
+  <question id="sci_chemistry_149" level="4">
+    <prompt lang="en">Heating a fat with sodium hydroxide makes which two products?</prompt>
+    <answer correct="false">Sugar and salt</answer>
+    <answer correct="true">Soap and glycerol</answer>
+    <answer correct="false">Protein and water</answer>
+    <answer correct="false">Ester and alcohol</answer>
+    <explanation lang="en">This is saponification: the fat's ester bonds break, giving sodium salts of fatty acids, which are soap, and glycerol.</explanation>
+  </question>
+  <question id="sci_chemistry_150" level="4">
+    <prompt lang="en">In a galvanic cell, such as a battery, where does oxidation take place?</prompt>
+    <answer correct="false">At the cathode</answer>
+    <answer correct="false">In the salt bridge</answer>
+    <answer correct="false">In the external wire</answer>
+    <answer correct="true">At the anode</answer>
+    <explanation lang="en">Oxidation happens at the anode, which releases electrons into the wire. Reduction happens at the cathode, in every electrochemical cell.</explanation>
+  </question>
+  <question id="sci_chemistry_151" level="4">
+    <prompt lang="en">In electrolysis of molten NaCl, what forms at the cathode?</prompt>
+    <answer correct="true">Sodium metal</answer>
+    <answer correct="false">Chlorine gas</answer>
+    <answer correct="false">Hydrogen gas</answer>
+    <answer correct="false">Oxygen gas</answer>
+    <explanation lang="en">With no water present, sodium ions gain electrons at the cathode and become metal, while chloride ions form chlorine at the anode.</explanation>
+  </question>
+  <question id="sci_chemistry_152" level="4">
+    <prompt lang="en">Why does a zinc coating protect iron from rusting even when scratched?</prompt>
+    <answer correct="false">Zinc is less reactive than iron</answer>
+    <answer correct="true">Zinc is oxidized instead of the iron</answer>
+    <answer correct="false">Zinc makes the iron magnetic</answer>
+    <answer correct="false">Zinc absorbs all the water</answer>
+    <explanation lang="en">Zinc is more reactive than iron, so it gives up electrons and corrodes first. This is called sacrificial protection.</explanation>
+  </question>
+  <question id="sci_chemistry_153" level="4">
+    <prompt lang="en">In beta-minus decay, what happens to the atomic number?</prompt>
+    <answer correct="true">It rises by 1</answer>
+    <answer correct="false">It falls by 1</answer>
+    <answer correct="false">It falls by 2</answer>
+    <answer correct="false">It stays the same</answer>
+    <explanation lang="en">A neutron in the nucleus turns into a proton and emits an electron, so there is one more proton and the mass number is unchanged.</explanation>
+  </question>
+  <question id="sci_chemistry_154" level="4">
+    <prompt lang="en">Which reaction browns toast and seared meat?</prompt>
+    <answer correct="false">Saponification</answer>
+    <answer correct="false">Fermentation</answer>
+    <answer correct="false">Electrolysis</answer>
+    <answer correct="true">The Maillard reaction</answer>
+    <explanation lang="en">In the Maillard reaction, amino acids react with sugars at high heat, forming brown compounds with roasted flavors.</explanation>
+  </question>
+  <question id="sci_chemistry_155" level="4">
+    <prompt lang="en">Antoine Lavoisier disproved which old theory of burning?</prompt>
+    <answer correct="false">Atomic theory</answer>
+    <answer correct="false">Vital force theory</answer>
+    <answer correct="true">Phlogiston theory</answer>
+    <answer correct="false">Caloric theory</answer>
+    <explanation lang="en">Phlogiston theory said burning releases a substance called phlogiston. Lavoisier showed that burning combines matter with oxygen.</explanation>
+  </question>
+  <question id="sci_chemistry_156" level="4">
+    <prompt lang="en">Marie Curie won Nobel Prizes in which two fields?</prompt>
+    <answer correct="true">Physics and chemistry</answer>
+    <answer correct="false">Chemistry and medicine</answer>
+    <answer correct="false">Physics and peace</answer>
+    <answer correct="false">Chemistry and peace</answer>
+    <explanation lang="en">Curie won the 1903 Nobel Prize in Physics and the 1911 Prize in Chemistry, the only person to win in two different sciences.</explanation>
+  </question>
+  <question id="sci_chemistry_157" level="4">
+    <prompt lang="en">Chlorine is 75% Cl-35 and 25% Cl-37. What is its average atomic mass?</prompt>
+    <answer correct="false">36.0</answer>
+    <answer correct="false">35.0</answer>
+    <answer correct="true">35.5</answer>
+    <answer correct="false">36.5</answer>
+    <explanation lang="en">Weighted average: 0.75 × 35 + 0.25 × 37 = 26.25 + 9.25 = 35.5.</explanation>
+  </question>
+  <question id="sci_chemistry_158" level="4">
+    <prompt lang="en">Why does graphite conduct electricity while diamond does not?</prompt>
+    <answer correct="false">Graphite contains metal atoms</answer>
+    <answer correct="false">Diamond has no electrons</answer>
+    <answer correct="false">Graphite is a liquid crystal</answer>
+    <answer correct="true">Graphite has delocalized electrons</answer>
+    <explanation lang="en">Each carbon in graphite bonds to only three others, and the fourth electron moves freely along the layers. Diamond uses all four.</explanation>
+  </question>
+  <question id="sci_chemistry_159" level="4">
+    <prompt lang="en">How do CFCs damage the ozone layer?</prompt>
+    <answer correct="false">They absorb all UV light</answer>
+    <answer correct="false">They cool the stratosphere</answer>
+    <answer correct="false">They react with nitrogen</answer>
+    <answer correct="true">They release chlorine atoms</answer>
+    <explanation lang="en">UV light breaks CFCs apart in the stratosphere, freeing chlorine atoms. Each one catalyzes the breakdown of thousands of ozone molecules.</explanation>
+  </question>
+  <question id="sci_chemistry_160" level="4">
+    <prompt lang="en">Why do noble gas boiling points rise from helium down to radon?</prompt>
+    <answer correct="true">Stronger London dispersion forces</answer>
+    <answer correct="false">Stronger hydrogen bonds</answer>
+    <answer correct="false">More covalent bonds per atom</answer>
+    <answer correct="false">Higher electronegativity</answer>
+    <explanation lang="en">Bigger atoms have more electrons in a cloud that distorts easily, so the London forces between them are stronger.</explanation>
+  </question>
+  <question id="sci_chemistry_161" level="5">
+    <prompt lang="en">What is the ground-state electron configuration of copper's outer subshells?</prompt>
+    <answer correct="false">3d9 4s2</answer>
+    <answer correct="false">3d10 4s2</answer>
+    <answer correct="false">3d8 4s2 4p1</answer>
+    <answer correct="true">3d10 4s1</answer>
+    <explanation lang="en">A completely filled 3d subshell is extra stable, so one electron moves from 4s to 3d, giving 3d10 4s1 instead of 3d9 4s2.</explanation>
+  </question>
+  <question id="sci_chemistry_162" level="5">
+    <prompt lang="en">How many unpaired electrons does a ground-state iron atom have?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">6</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">4</answer>
+    <explanation lang="en">Iron is 3d6: by Hund's rule five electrons fill the five orbitals singly and the sixth pairs up, leaving 4 unpaired.</explanation>
+  </question>
+  <question id="sci_chemistry_163" level="5">
+    <prompt lang="en">How many orbitals does an f subshell contain?</prompt>
+    <answer correct="false">3</answer>
+    <answer correct="false">5</answer>
+    <answer correct="true">7</answer>
+    <answer correct="false">14</answer>
+    <explanation lang="en">For f, l = 3, so there are 2l + 1 = 7 orbitals, holding up to 14 electrons in total.</explanation>
+  </question>
+  <question id="sci_chemistry_164" level="5">
+    <prompt lang="en">What is the bond order of each O-O bond in ozone, O3?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="true">1.5</answer>
+    <answer correct="false">3</answer>
+    <explanation lang="en">Ozone has two resonance structures, each with one single and one double bond. On average each bond is 1.5, and both are equal in length.</explanation>
+  </question>
+  <question id="sci_chemistry_165" level="5">
+    <prompt lang="en">Which property of O2 does molecular orbital theory explain but a simple Lewis structure does not?</prompt>
+    <answer correct="false">Its high boiling point</answer>
+    <answer correct="false">Its triple bond</answer>
+    <answer correct="false">Its ionic character</answer>
+    <answer correct="true">Its paramagnetism</answer>
+    <explanation lang="en">MO theory puts two unpaired electrons in O2's π* orbitals, which is why liquid oxygen is attracted to a magnet.</explanation>
+  </question>
+  <question id="sci_chemistry_166" level="5">
+    <prompt lang="en">What is the molecular shape of XeF4?</prompt>
+    <answer correct="false">Tetrahedral</answer>
+    <answer correct="true">Square planar</answer>
+    <answer correct="false">Seesaw</answer>
+    <answer correct="false">Square pyramidal</answer>
+    <explanation lang="en">Xenon has four bonds and two lone pairs. The lone pairs sit on opposite sides of an octahedron, leaving the F atoms in a square.</explanation>
+  </question>
+  <question id="sci_chemistry_167" level="5">
+    <prompt lang="en">What is the molecular shape of SF4?</prompt>
+    <answer correct="true">Seesaw</answer>
+    <answer correct="false">Tetrahedral</answer>
+    <answer correct="false">Square planar</answer>
+    <answer correct="false">Trigonal pyramidal</answer>
+    <explanation lang="en">Sulfur has four bonds and one lone pair. The lone pair takes an equatorial spot of a trigonal bipyramid, giving a seesaw.</explanation>
+  </question>
+  <question id="sci_chemistry_168" level="5">
+    <prompt lang="en">Why does MgO have a much higher lattice energy than NaCl?</prompt>
+    <answer correct="false">Na ions are smaller than Mg ions</answer>
+    <answer correct="false">MgO is held by covalent bonds</answer>
+    <answer correct="false">MgO is a metal, not a salt</answer>
+    <answer correct="true">Its ions carry double the charge of NaCl's</answer>
+    <explanation lang="en">Ionic attraction grows with the product of the charges: 2 × 2 in MgO versus 1 × 1 in NaCl, and its ions are also smaller.</explanation>
+  </question>
+  <question id="sci_chemistry_169" level="5">
+    <prompt lang="en">CaF2 has molar solubility s. What is its Ksp in terms of s?</prompt>
+    <answer correct="false">s²</answer>
+    <answer correct="false">2s³</answer>
+    <answer correct="true">4s³</answer>
+    <answer correct="false">27s⁴</answer>
+    <explanation lang="en">CaF2 gives one Ca ion and two F ions: Ksp = [Ca][F]² = s × (2s)² = 4s³.</explanation>
+  </question>
+  <question id="sci_chemistry_170" level="5">
+    <prompt lang="en">A buffer has equal concentrations of a weak acid and its conjugate base. What is its pH?</prompt>
+    <answer correct="true">Equal to the acid's pKa</answer>
+    <answer correct="false">Exactly 7</answer>
+    <answer correct="false">14 minus pKa</answer>
+    <answer correct="false">Half of the pKa</answer>
+    <explanation lang="en">By the Henderson-Hasselbalch equation, pH = pKa + log(base/acid). With equal amounts the log is zero, so pH = pKa.</explanation>
+  </question>
+  <question id="sci_chemistry_171" level="5">
+    <prompt lang="en">What is the approximate pH of 0.1 M acetic acid (pKa = 4.74)?</prompt>
+    <answer correct="false">1.0</answer>
+    <answer correct="false">4.7</answer>
+    <answer correct="false">3.7</answer>
+    <answer correct="true">2.9</answer>
+    <explanation lang="en">For a weak acid, pH ≈ ½(pKa − log C) = ½(4.74 + 1) ≈ 2.87, which is about 2.9.</explanation>
+  </question>
+  <question id="sci_chemistry_172" level="5">
+    <prompt lang="en">A reaction is second order in A. Doubling [A] multiplies the rate by what?</prompt>
+    <answer correct="false">2</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">4</answer>
+    <answer correct="false">16</answer>
+    <explanation lang="en">For second order, rate = k[A]², so doubling [A] multiplies the rate by 2² = 4.</explanation>
+  </question>
+  <question id="sci_chemistry_173" level="5">
+    <prompt lang="en">What is special about the half-life of a first-order reaction?</prompt>
+    <answer correct="true">It does not depend on the starting amount</answer>
+    <answer correct="false">It doubles each half-life</answer>
+    <answer correct="false">It is the same for every reaction</answer>
+    <answer correct="false">It grows with concentration</answer>
+    <explanation lang="en">For first order, t½ = ln 2 / k. It depends only on the rate constant, so it is the same at any starting amount, as in radioactive decay.</explanation>
+  </question>
+  <question id="sci_chemistry_174" level="5">
+    <prompt lang="en">In the Arrhenius equation k = A·e^(-Ea/RT), what is A?</prompt>
+    <answer correct="false">The activation energy</answer>
+    <answer correct="true">The pre-exponential factor</answer>
+    <answer correct="false">The absolute temperature</answer>
+    <answer correct="false">The gas constant</answer>
+    <explanation lang="en">A is the pre-exponential or frequency factor. It reflects how often molecules collide with the right orientation.</explanation>
+  </question>
+  <question id="sci_chemistry_175" level="5">
+    <prompt lang="en">A reaction has ΔH &gt; 0 and ΔS &gt; 0. When is it spontaneous?</prompt>
+    <answer correct="false">At all temperatures</answer>
+    <answer correct="true">Only at high temperatures</answer>
+    <answer correct="false">Only at low temperatures</answer>
+    <answer correct="false">Never</answer>
+    <explanation lang="en">ΔG = ΔH − TΔS. With positive ΔS, a high enough T makes TΔS outweigh ΔH, so ΔG turns negative.</explanation>
+  </question>
+  <question id="sci_chemistry_176" level="5">
+    <prompt lang="en">If a reaction's equilibrium constant K is greater than 1, what is the sign of ΔG°?</prompt>
+    <answer correct="true">Negative</answer>
+    <answer correct="false">Positive</answer>
+    <answer correct="false">Zero</answer>
+    <answer correct="false">It cannot be known</answer>
+    <explanation lang="en">ΔG° = −RT ln K. When K &gt; 1, ln K is positive, so ΔG° is negative and products are favored.</explanation>
+  </question>
+  <question id="sci_chemistry_177" level="5">
+    <prompt lang="en">E° is +0.34 V for Cu2+/Cu and -0.76 V for Zn2+/Zn. What is E° of a Zn-Cu cell?</prompt>
+    <answer correct="false">0.42 V</answer>
+    <answer correct="true">1.10 V</answer>
+    <answer correct="false">-1.10 V</answer>
+    <answer correct="false">0.76 V</answer>
+    <explanation lang="en">E°cell = E°cathode − E°anode = 0.34 − (−0.76) = 1.10 V. Copper is reduced and zinc is oxidized.</explanation>
+  </question>
+  <question id="sci_chemistry_178" level="5">
+    <prompt lang="en">A 9.65 A current runs for 1000 s through CuSO4 solution. How much copper is deposited?</prompt>
+    <answer correct="false">0.1 mol</answer>
+    <answer correct="false">0.2 mol</answer>
+    <answer correct="true">0.05 mol</answer>
+    <answer correct="false">0.025 mol</answer>
+    <explanation lang="en">Charge = 9650 C = 0.1 mol of electrons (F ≈ 96,500 C/mol). Each Cu2+ needs 2 electrons, giving 0.05 mol of Cu.</explanation>
+  </question>
+  <question id="sci_chemistry_179" level="5">
+    <prompt lang="en">What makes a carbon atom a stereocenter (chiral center)?</prompt>
+    <answer correct="false">It has a double bond</answer>
+    <answer correct="false">It is in a ring</answer>
+    <answer correct="false">It has a lone pair</answer>
+    <answer correct="true">It has four different groups attached</answer>
+    <explanation lang="en">A carbon with four different groups is not identical to its mirror image, so it has two enantiomers, like left and right hands.</explanation>
+  </question>
+  <question id="sci_chemistry_180" level="5">
+    <prompt lang="en">What happens to the configuration at a chiral carbon in an SN2 reaction?</prompt>
+    <answer correct="false">It is kept</answer>
+    <answer correct="true">It is inverted</answer>
+    <answer correct="false">It becomes a racemic mix</answer>
+    <answer correct="false">It becomes planar for good</answer>
+    <explanation lang="en">The nucleophile attacks from the side opposite the leaving group, flipping the carbon like an umbrella in the wind (Walden inversion).</explanation>
+  </question>
+  <question id="sci_chemistry_181" level="5">
+    <prompt lang="en">HBr adds to propene with no peroxides present. What is the main product?</prompt>
+    <answer correct="false">1-bromopropane</answer>
+    <answer correct="false">Propane</answer>
+    <answer correct="true">2-bromopropane</answer>
+    <answer correct="false">1,2-dibromopropane</answer>
+    <explanation lang="en">By Markovnikov's rule, H adds to the carbon with more hydrogens and Br to the middle carbon, via the more stable secondary carbocation.</explanation>
+  </question>
+  <question id="sci_chemistry_182" level="5">
+    <prompt lang="en">By Hückel's rule, how many π electrons does a planar ring need to be aromatic?</prompt>
+    <answer correct="false">4n</answer>
+    <answer correct="false">2n</answer>
+    <answer correct="false">4n + 1</answer>
+    <answer correct="true">4n + 2</answer>
+    <explanation lang="en">A planar, fully conjugated ring with 4n + 2 π electrons is aromatic. Benzene has 6, so n = 1.</explanation>
+  </question>
+  <question id="sci_chemistry_183" level="5">
+    <prompt lang="en">Why does benzene usually undergo substitution rather than addition?</prompt>
+    <answer correct="false">It has no pi electrons</answer>
+    <answer correct="false">Addition is too fast</answer>
+    <answer correct="true">Substitution keeps the ring aromatic</answer>
+    <answer correct="false">It cannot react with bromine</answer>
+    <explanation lang="en">Substitution replaces a hydrogen and keeps the stable aromatic system. Addition would destroy aromaticity, which costs a lot of energy.</explanation>
+  </question>
+  <question id="sci_chemistry_184" level="5">
+    <prompt lang="en">A Grignard reagent reacts with a ketone, followed by acid workup. What forms?</prompt>
+    <answer correct="false">A primary alcohol</answer>
+    <answer correct="false">A carboxylic acid</answer>
+    <answer correct="false">An aldehyde</answer>
+    <answer correct="true">A tertiary alcohol</answer>
+    <explanation lang="en">The Grignard's R group bonds to the carbonyl carbon. A ketone already has two R groups there, so a tertiary alcohol forms.</explanation>
+  </question>
+  <question id="sci_chemistry_185" level="5">
+    <prompt lang="en">Which type of alcohol is not oxidized by acidified dichromate?</prompt>
+    <answer correct="false">A primary alcohol</answer>
+    <answer correct="false">A secondary alcohol</answer>
+    <answer correct="false">Methanol</answer>
+    <answer correct="true">A tertiary alcohol</answer>
+    <explanation lang="en">A tertiary alcohol has no hydrogen on the carbon holding the OH, so it cannot form C=O without breaking a C-C bond.</explanation>
+  </question>
+  <question id="sci_chemistry_186" level="5">
+    <prompt lang="en">Which bonds hold a protein's alpha helix in shape?</prompt>
+    <answer correct="false">Disulfide bridges</answer>
+    <answer correct="true">Hydrogen bonds along the backbone</answer>
+    <answer correct="false">Ionic bonds between side chains</answer>
+    <answer correct="false">Peptide bonds</answer>
+    <explanation lang="en">In an alpha helix, the C=O of each amino acid hydrogen-bonds to the N-H four residues further along the chain.</explanation>
+  </question>
+  <question id="sci_chemistry_187" level="5">
+    <prompt lang="en">In Michaelis-Menten kinetics, what does Km equal?</prompt>
+    <answer correct="false">The maximum reaction rate</answer>
+    <answer correct="false">The enzyme concentration</answer>
+    <answer correct="true">Substrate level giving half of Vmax</answer>
+    <answer correct="false">The rate at zero substrate</answer>
+    <explanation lang="en">Km is the substrate concentration at which the rate reaches half of Vmax. A low Km usually means the substrate binds strongly.</explanation>
+  </question>
+  <question id="sci_chemistry_188" level="5">
+    <prompt lang="en">What happens to the atomic number in positron emission (beta-plus decay)?</prompt>
+    <answer correct="false">It rises by 1</answer>
+    <answer correct="false">It falls by 2</answer>
+    <answer correct="true">It falls by 1</answer>
+    <answer correct="false">It stays the same</answer>
+    <explanation lang="en">A proton in the nucleus becomes a neutron and emits a positron, so the atomic number drops by 1 and the mass number stays.</explanation>
+  </question>
+  <question id="sci_chemistry_189" level="5">
+    <prompt lang="en">Which element filled the gap Mendeleev called eka-silicon?</prompt>
+    <answer correct="false">Gallium</answer>
+    <answer correct="false">Scandium</answer>
+    <answer correct="false">Tin</answer>
+    <answer correct="true">Germanium</answer>
+    <explanation lang="en">Mendeleev predicted eka-silicon's properties in 1871. Germanium, found in 1886, matched them almost exactly.</explanation>
+  </question>
+  <question id="sci_chemistry_190" level="5">
+    <prompt lang="en">Which of these isoelectronic ions is the smallest?</prompt>
+    <answer correct="true">Magnesium ion</answer>
+    <answer correct="false">Sodium ion</answer>
+    <answer correct="false">Fluoride ion</answer>
+    <answer correct="false">Oxide ion</answer>
+    <explanation lang="en">All four ions have 10 electrons. Magnesium has the most protons, 12, so it pulls the electron cloud in the tightest.</explanation>
+  </question>
+  <question id="sci_chemistry_191" level="5">
+    <prompt lang="en">What is a Lewis acid?</prompt>
+    <answer correct="false">A proton donor</answer>
+    <answer correct="false">A substance that raises pH</answer>
+    <answer correct="false">An electron-pair donor</answer>
+    <answer correct="true">An electron-pair acceptor</answer>
+    <explanation lang="en">A Lewis acid accepts an electron pair, like BF3 taking the lone pair of NH3. A Lewis base donates the pair.</explanation>
+  </question>
+  <question id="sci_chemistry_192" level="5">
+    <prompt lang="en">Which 1 mol/kg aqueous solution has the highest boiling point?</prompt>
+    <answer correct="false">Glucose</answer>
+    <answer correct="false">Sucrose</answer>
+    <answer correct="false">NaCl</answer>
+    <answer correct="true">CaCl2</answer>
+    <explanation lang="en">Boiling point elevation depends on the number of dissolved particles. CaCl2 gives three ions, NaCl two, and the sugars one.</explanation>
+  </question>
+  <question id="sci_chemistry_193" level="5">
+    <prompt lang="en">Under which conditions does a real gas differ most from ideal behavior?</prompt>
+    <answer correct="true">High pressure, low temperature</answer>
+    <answer correct="false">Low pressure, high temperature</answer>
+    <answer correct="false">Low pressure, low temperature</answer>
+    <answer correct="false">High pressure, high temperature</answer>
+    <explanation lang="en">At high pressure the molecules' own volume matters, and at low temperature their attractions matter. The ideal model ignores both.</explanation>
+  </question>
+  <question id="sci_chemistry_194" level="5">
+    <prompt lang="en">Argon is added to a gas equilibrium at constant volume. What happens?</prompt>
+    <answer correct="true">The equilibrium does not shift</answer>
+    <answer correct="false">It shifts toward fewer gas moles</answer>
+    <answer correct="false">It shifts toward more gas moles</answer>
+    <answer correct="false">The equilibrium constant rises</answer>
+    <explanation lang="en">Total pressure rises, but the concentrations and partial pressures of the reacting gases stay the same, so nothing shifts.</explanation>
+  </question>
+  <question id="sci_chemistry_195" level="5">
+    <prompt lang="en">NaCl is added to a saturated AgCl solution. What happens to AgCl's solubility?</prompt>
+    <answer correct="false">It increases</answer>
+    <answer correct="true">It decreases</answer>
+    <answer correct="false">It stays the same</answer>
+    <answer correct="false">It first rises, then falls</answer>
+    <explanation lang="en">This is the common ion effect: the extra chloride ions push the AgCl equilibrium toward the solid, so less AgCl dissolves.</explanation>
+  </question>
+  <question id="sci_chemistry_196" level="5">
+    <prompt lang="en">Why is oxygen's first ionization energy lower than nitrogen's?</prompt>
+    <answer correct="false">Oxygen has fewer protons</answer>
+    <answer correct="true">Paired 2p electrons repel each other</answer>
+    <answer correct="false">Oxygen is a larger atom</answer>
+    <answer correct="false">Its outer electron sits in a 3s orbital</answer>
+    <explanation lang="en">Nitrogen has one electron in each 2p orbital. Oxygen has one paired orbital, and repulsion there makes an electron easier to remove.</explanation>
+  </question>
+  <question id="sci_chemistry_197" level="5">
+    <prompt lang="en">In electrolysis of concentrated NaCl solution (brine), what forms at the cathode?</prompt>
+    <answer correct="false">Sodium metal</answer>
+    <answer correct="false">Chlorine gas</answer>
+    <answer correct="true">Hydrogen gas</answer>
+    <answer correct="false">Oxygen gas</answer>
+    <explanation lang="en">In water it is easier to reduce water than sodium ions, so hydrogen gas and hydroxide ions form at the cathode.</explanation>
+  </question>
+  <question id="sci_chemistry_198" level="5">
+    <prompt lang="en">What volume of 0.05 M H2SO4 neutralizes 25 mL of 0.1 M NaOH?</prompt>
+    <answer correct="true">25 mL</answer>
+    <answer correct="false">50 mL</answer>
+    <answer correct="false">12.5 mL</answer>
+    <answer correct="false">100 mL</answer>
+    <explanation lang="en">The NaOH is 2.5 mmol. Each H2SO4 gives two protons, so 1.25 mmol is needed: 1.25 / 0.05 = 25 mL.</explanation>
+  </question>
+  <question id="sci_chemistry_199" level="5">
+    <prompt lang="en">What is the hybridization of each carbon atom in ethene, C2H4?</prompt>
+    <answer correct="true">sp2</answer>
+    <answer correct="false">sp</answer>
+    <answer correct="false">sp3</answer>
+    <answer correct="false">sp3d</answer>
+    <explanation lang="en">Each carbon bonds to three atoms with no lone pairs, so it is sp2 with about 120° angles. Its leftover p orbital forms the pi bond.</explanation>
+  </question>
+  <question id="sci_chemistry_200" level="5">
+    <prompt lang="en">Which principle says no two electrons in an atom have the same four quantum numbers?</prompt>
+    <answer correct="false">Hund's rule</answer>
+    <answer correct="false">The aufbau principle</answer>
+    <answer correct="true">The Pauli exclusion principle</answer>
+    <answer correct="false">Heisenberg's uncertainty principle</answer>
+    <explanation lang="en">By the Pauli exclusion principle, one orbital holds at most two electrons, and they must have opposite spins.</explanation>
+  </question>
+</question-bank>

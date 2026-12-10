@@ -1,14 +1,16 @@
 import Foundation
 
-/// Port of `ui/TripleShotLeaderboardAdapter.kt` (Android 6c38131), statement by statement (spec 25 §4.2.2),
+/// Port of `ui/TripleShotLeaderboardAdapter.kt` (Android 35474fa), statement by statement (spec 25 §4.2.2),
 /// on AndroidKit's RecyclerView-lite (`ARecyclerView.Adapter` / `ViewHolder`), plus
 /// `res/layout/item_triple_shot_leaderboard.xml` built in code (`TripleShotLeaderboardItemLayout`, registered for
-/// `R.layout.item_triple_shot_leaderboard` when the adapter is created).
+/// `R.layout.item_triple_shot_leaderboard` when the adapter is created). The item layout is at Android 26e145b
+/// (aada212: the rank is @color/triple_shot_pink); the adapter's code is unchanged since 35474fa.
 ///
 /// Row texts are the Kotlin string templates: `"#N"`, the name or "Player" / Hebrew "שחקן" for a blank name, and the
 /// two-line stats with the points suffix "pts" / Hebrew "נק׳" (U+05E0 U+05E7 U+05F3) by the device language, the
 /// basketball U+1F3C0, the brain U+1F9E0 and U+2022 bullets with two spaces on each side. Kotlin string templates print Ints with ASCII digits, like
-/// Swift interpolation.
+/// Swift interpolation. Android fee4748: an English best score of exactly 1 says "pt" (model/CountText); the Hebrew
+/// short form fits one point and many.
 final class TripleShotLeaderboardAdapter: ARecyclerView.Adapter<TripleShotLeaderboardAdapter.Holder> {
 
     enum SortMode: String, KotlinEnum {
@@ -55,7 +57,8 @@ final class TripleShotLeaderboardAdapter: ARecyclerView.Adapter<TripleShotLeader
         holder.name.textAlignment = AView.TEXT_ALIGNMENT_VIEW_START
         holder.name.textDirection = AView.TEXT_DIRECTION_LOCALE
         holder.name.text = item.name.kotlinIsBlank ? (he ? "שחקן" : "Player") : item.name
-        let points = he ? "נק׳" : "pts"
+        // "1 pt", never "1 pts" (CountText); the Hebrew short form "נק׳" fits one point and many.
+        let points = he ? "נק׳" : (CountText.form(item.bestScore) == CountText.Form.ONE ? "pt" : "pts")
         switch sortMode {
         case SortMode.SCORE:
             holder.stats.text =
@@ -129,11 +132,12 @@ enum TripleShotLeaderboardItemLayout {
         row.orientation = ALinearLayout.HORIZONTAL
         row.setPadding(px(12), px(12), px(12), px(12))
 
-        //     <TextView @+id/rankText 38dp x wrap gravity center @color/triple_shot_purple 20sp bold>
+        //     <TextView @+id/rankText 38dp x wrap gravity center @color/triple_shot_pink 20sp bold> (Android aada212: the
+        //      ranks in Exit game's pink, owner 2026-12-09, item 5.3)
         let rank = ATextView()
         rank.viewId = R.id.rankText
         rank.gravity = AGravity.CENTER
-        rank.setTextColor(R.color.triple_shot_purple)
+        rank.setTextColor(R.color.triple_shot_pink)
         rank.applyXmlTextSize(20)
         bold(rank)
         row.addView(rank, ALinearLayout.LayoutParams(px(38), WRAP))

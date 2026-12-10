@@ -96,6 +96,10 @@ PHRASE_KEYS = {
     'soccer': ['Goal', 'Minik won!'],
     # MemoryView.swift: languageFlipTwoCardsText's fallback
     'memory': ['Turn over two cards to find a match.'],
+    # LetterBridgeGame.swift: the instruction, and the finished bridge before Minik's video
+    'letter bridge': [
+        'Drag the last letter to the right place on the bridge', 'Well done! You helped Minik finish the bridge!',
+    ],
 }
 
 # LanguageSoccerView.soccerIntroductionText: these lines, then the closing line, one per line.
