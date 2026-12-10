@@ -1,8 +1,8 @@
 import XCTest
 @testable import MinikPlus
 
-/// Android BridgeRulesTest (letterbridge, commit 6052005), on the words the iOS game plays (Android's list
-/// without the words whose pictures iOS does not have yet) and, where it matters, on Android's whole list.
+/// Android BridgeRulesTest (letterbridge, commit 6052005), on the words the iOS game plays (Android's whole
+/// list, every word with its picture).
 final class LetterBridgeRulesTests: XCTestCase {
     private func rounds(
         _ language: LetterBridgeLanguage,

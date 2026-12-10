@@ -51,6 +51,7 @@ school_board	board	existing:school_a	Board	לוח	A	school_supplies	existing_ios
 home_boat	boat	existing:home_a	Boat	סירה	A	transport	existing_ios	existing_android	reuse_ios
 school_book	book	existing:school_a	Book	ספר	A	school_supplies	existing_ios	existing_android	reuse_ios
 home_bookshelf	bookshelf	existing:home_c	Bookshelf	כוננית ספרים	C	household	existing_ios	existing_android	reuse_ios
+expressions_bottle	bottle	existing:expressions_b	Bottle	בקבוק	B	household	existing_ios	existing_android	reuse_ios
 people_boy	boy	existing:people_a	Boy	ילד	A	family_people	existing_ios	existing_android	reuse_ios
 people_bride	bride	existing:people_c	Bride	כלה	C	family_people	existing_ios	existing_android	reuse_ios
 vegetables_broccolini	broccolini	existing:vegetables_d	Broccolini	ברוקוליני	D	vegetables	existing_ios	existing_android	reuse_ios
@@ -200,6 +201,7 @@ food_juice	juice	existing:food_a	Juice	מיץ	A	food	existing_ios	existing_andro
 verbs_jump	jump	existing:verbs_b	Jump	לקפוץ	B	actions	existing_ios	existing_android	reuse_ios
 vegetables_kale	kale	existing:vegetables_c	Kale	קייל	C	vegetables	existing_ios	existing_android	reuse_ios
 animals_kangaroo	kangaroo	existing:animals_c	Kangaroo	קנגורו	B	animals	existing_ios	existing_android	reuse_ios
+expressions_key	key	existing:expressions_a	Key	מפתח	A	household	existing_ios	existing_android	reuse_ios
 tech_keyboard	keyboard	existing:tech_b	Keyboard	מקלדת	B	technology	existing_ios	existing_android	reuse_ios
 other_knight	knight	existing:other_b	Knight	אביר	B	fantasy_adventure	existing_ios	existing_android	reuse_ios
 vegetables_kohlrabi	kohlrabi	existing:vegetables_d	Kohlrabi	קולרבי	D	vegetables	existing_ios	existing_android	reuse_ios
@@ -216,6 +218,7 @@ colors_lilac	lilac	existing:colors_c	Lilac	לילך	C	colors	existing_ios	existi
 shapes_line	line	existing:shapes_a	Line	קו	A	shapes	existing_ios	existing_android	reuse_ios
 animals_lion	lion	existing:animals_b	Lion	אריה	B	animals	existing_ios	existing_android	reuse_ios
 verbs_listen	listen	existing:verbs_b	Listen	להקשיב	B	actions	existing_ios	existing_android	reuse_ios
+expressions_lock	lock	existing:expressions_b	Lock	מנעול	B	household	existing_ios	existing_android	reuse_ios
 transport_locomotive	locomotive	existing:transport_b	Locomotive	קטר	C	transport	existing_ios	existing_android	reuse_ios
 food_lollipop	lollipop	existing:food_b	Lollipop	סוכרייה על מקל	B	food	existing_ios	existing_android	reuse_ios
 verbs_look	look	existing:verbs_b	Look	להסתכל	B	actions	existing_ios	existing_android	reuse_ios
@@ -233,6 +236,7 @@ home_microwave	microwave	existing:home_c	Microwave	מיקרוגל	C	household	ex
 food_milk	milk	existing:food_a	Milk	חלב	A	food	existing_ios	existing_android	reuse_ios
 people_mom	mom	existing:people_a	Mom	אמא	A	family_people	existing_ios	existing_android	reuse_ios
 animals_monkey	monkey	existing:animals_b	Monkey	קוף	B	animals	existing_ios	existing_android	reuse_ios
+time_moon	moon	existing:time_a	Moon	ירח	A	time	existing_ios	existing_android	reuse_ios
 home_motorcycle	motorcycle	existing:home_b	Motorcycle	אופנוע	B	transport	existing_ios	existing_android	reuse_ios
 animals_mouse	mouse	existing:animals_b	Mouse	עכבר	B	animals	existing_ios	existing_android	reuse_ios
 vegetables_mushroom	mushroom	existing:vegetables_c	Mushroom	פטרייה	C	vegetables	existing_ios	existing_android	reuse_ios
@@ -354,6 +358,7 @@ home_stove	stove	existing:home_c	Stove	כיריים	C	household	existing_ios	exi
 people_stranger	stranger	existing:people_c	Stranger	זר	C	family_people	existing_ios	existing_android	reuse_ios
 fruits_strawberry	strawberry	existing:fruits_b	Strawberry	תות	B	fruits	existing_ios	existing_android	reuse_ios
 people_student	student	existing:people_b	Student	תלמיד	B	family_people	existing_ios	existing_android	reuse_ios
+time_sun	sun	existing:time_a	Sun	שמש	A	time	existing_ios	existing_android	reuse_ios
 vegetables_sweet_potato	sweet_potato	existing:vegetables_b	Sweet potato	בטטה	B	vegetables	existing_ios	existing_android	reuse_ios
 home_table	table	existing:home_a	Table	שולחן	A	household	existing_ios	existing_android	reuse_ios
 school_tablet	tablet	existing:school_b	Tablet	טאבלט	B	school_supplies	existing_ios	existing_android	reuse_ios
@@ -377,6 +382,7 @@ transport_toy	toy	existing:transport_a	Toy	צעצוע	A	toys_games	existing_ios	
 transport_traffic_light	traffic_light	existing:transport_b	Traffic light	רמזור	B	transport	existing_ios	existing_android	reuse_ios
 transport_train	train	existing:transport_a	Train	רכבת	A	transport	existing_ios	existing_android	reuse_ios
 shapes_trapezoid	trapezoid	existing:shapes_d	Trapezoid	טרפז	D	shapes	existing_ios	existing_android	reuse_ios
+expressions_tree	tree	existing:expressions_a	Tree	עץ	A	environment	existing_ios	existing_android	reuse_ios
 shapes_triangle	triangle	existing:shapes_b	Triangle	משולש	B	shapes	existing_ios	existing_android	reuse_ios
 other_trophy	trophy	existing:other_c	Trophy	גביע	C	sports	existing_ios	existing_android	reuse_ios
 home_truck	truck	existing:home_a	Truck	משאית	A	transport	existing_ios	existing_android	reuse_ios

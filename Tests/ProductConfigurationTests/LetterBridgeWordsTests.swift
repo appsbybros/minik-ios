@@ -7,25 +7,21 @@ final class LetterBridgeWordsTests: XCTestCase {
     private let hebrew = LetterBridgeWords.all(for: .hebrew)
     private let english = LetterBridgeWords.all(for: .english)
 
-    func testEveryWordWithAnIOSPictureIsPlayedAndTheOthersAreListed() {
+    /// The game plays Android's whole list: every word has its picture on iOS, the six that the port first
+    /// left out (lock, bottle, sun, moon, key and tree) included, since Android's pictures were added.
+    func testEveryWordHasItsIOSPictureAndIsPlayed() {
         for word in hebrew + english {
-            let missing = LetterBridgeWords.picturesMissingOnIOS.contains(word.picture)
-            XCTAssertEqual(LetterBridgeWords.hasIOSPicture(word.picture), !missing, "\(word.text) / \(word.picture)")
-            if !missing {
-                XCTAssertNotNil(UIImage(named: word.picture), "No picture \(word.picture) for \(word.text)")
-            }
+            XCTAssertTrue(LetterBridgeWords.hasIOSPicture(word.picture), "\(word.text) / \(word.picture)")
+            XCTAssertNotNil(UIImage(named: word.picture), "No picture \(word.picture) for \(word.text)")
         }
         for language in LetterBridgeLanguage.allCases {
-            let playable = LetterBridgeWords.playable(for: language)
-            XCTAssertTrue(playable.allSatisfy { !LetterBridgeWords.picturesMissingOnIOS.contains($0.picture) })
-            XCTAssertEqual(
-                playable.count + LetterBridgeWords.all(for: language)
-                    .filter { LetterBridgeWords.picturesMissingOnIOS.contains($0.picture) }.count,
-                LetterBridgeWords.all(for: language).count
-            )
+            XCTAssertEqual(LetterBridgeWords.playable(for: language), LetterBridgeWords.all(for: language))
         }
-        XCTAssertEqual(LetterBridgeWords.playable(for: .hebrew).count, 72)
-        XCTAssertEqual(LetterBridgeWords.playable(for: .english).count, 46)
+        XCTAssertEqual(LetterBridgeWords.playable(for: .hebrew).count, 78)
+        XCTAssertEqual(LetterBridgeWords.playable(for: .english).count, 49)
+        let added: Set<String> = ["lock", "bottle", "sun", "moon", "key", "tree"]
+        XCTAssertEqual(Set(hebrew.map(\.picture)).intersection(added), added)
+        XCTAssertEqual(Set(english.map(\.picture)).intersection(added), ["sun", "moon", "key"])
     }
 
     func testEveryHebrewWordIsTheCatalogueWordOfItsPicture() {

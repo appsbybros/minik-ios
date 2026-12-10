@@ -96,7 +96,7 @@ enum LetterBridgeWords {
         "Monkey", "Key", "Baby", "Window", "Arrow", "Cow", "Kiwi", "Mango", "Zebra", "Pizza"
     ]
 
-    /// Android's whole list for the language, pictures or not.
+    /// Android's whole list for the language.
     static func all(for language: LetterBridgeLanguage) -> [LetterBridgeWord] {
         switch language {
         case .hebrew:
@@ -108,7 +108,9 @@ enum LetterBridgeWords {
         }
     }
 
-    /// The words the game plays: Android's list without the words that have no picture on iOS yet.
+    /// The words the game plays: Android's whole list, as every word has its picture in the iOS catalogue
+    /// (LetterBridgeWordsTests). A word whose picture went missing from the catalogue would be left out
+    /// rather than shown without a picture.
     static func playable(
         for language: LetterBridgeLanguage,
         hasPicture: (String) -> Bool = LetterBridgeWords.hasIOSPicture
@@ -121,11 +123,6 @@ enum LetterBridgeWords {
         guard !picture.isEmpty else { return false }
         return LanguageWordCatalog.currentIOSReadyImageAssets.contains(AssetReference(rawValue: picture))
     }
-
-    /// Android words whose picture is not in the iOS catalogue yet (checked on 2026-12-11, catalogue of
-    /// ios-qa ae40239a). The game leaves them out until the pictures are added; LetterBridgeWordsTests
-    /// fails if another word loses its picture.
-    static let picturesMissingOnIOS: Set<String> = ["lock", "bottle", "sun", "moon", "key", "tree"]
 }
 
 /// What a level asks for. Levels 1-5 follow the owner's spec (section 8).
