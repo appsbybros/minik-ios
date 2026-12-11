@@ -180,21 +180,19 @@ $trustedRows = @(Import-Csv -Delimiter "`t" -LiteralPath $trustedReportPath)
 $knownFixRows = @(Import-Csv -Delimiter "`t" -LiteralPath $knownFixReportPath)
 $generatedRows = @(Import-Csv -Delimiter "`t" -LiteralPath $generatedReportPath)
 
-# 397 Android pictures migrated in 2026-09, and six more on 2026-12-11 (bottle, key, lock, moon, sun and
-# tree, which Letter Bridge needs).
-if ($manifestRows.Count -ne 549) {
-    Add-AuditError "Expected 549 manifest rows; found $($manifestRows.Count)."
+if ($manifestRows.Count -ne 543) {
+    Add-AuditError "Expected 543 manifest rows; found $($manifestRows.Count)."
 }
-if ($reportRows.Count -ne 403) {
-    Add-AuditError "Expected 403 Android migration report rows; found $($reportRows.Count)."
+if ($reportRows.Count -ne 397) {
+    Add-AuditError "Expected 397 Android migration report rows; found $($reportRows.Count)."
 }
 
 $actionCounts = @{}
 foreach ($action in @('reuse_ios', 'migrate_android', 'trusted_acquire', 'create_new')) {
     $actionCounts[$action] = @($manifestRows | Where-Object imageAction -eq $action).Count
 }
-if ($actionCounts['reuse_ios'] -ne 549) {
-    Add-AuditError "Expected 549 reuse_ios rows; found $($actionCounts['reuse_ios'])."
+if ($actionCounts['reuse_ios'] -ne 543) {
+    Add-AuditError "Expected 543 reuse_ios rows; found $($actionCounts['reuse_ios'])."
 }
 if ($actionCounts['migrate_android'] -ne 0) {
     Add-AuditError "Expected zero migrate_android rows; found $($actionCounts['migrate_android'])."

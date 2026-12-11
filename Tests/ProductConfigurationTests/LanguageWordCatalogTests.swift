@@ -187,12 +187,12 @@ final class LanguageWordCatalogTests: XCTestCase {
         }
     }
 
-    func testApprovedManifestContains549UniqueStableKeysAllPresentInXML() {
+    func testApprovedManifestContains543UniqueStableKeysAllPresentInXML() {
         let stableKeys = LanguageWordCatalog.imageManifestEntries.map(\.stableKey)
         let xmlStableKeys = Set(LanguageWordCatalog.allItems.map(\.stableKey))
 
-        XCTAssertEqual(stableKeys.count, 549)
-        XCTAssertEqual(Set(stableKeys).count, 549)
+        XCTAssertEqual(stableKeys.count, 543)
+        XCTAssertEqual(Set(stableKeys).count, 543)
         XCTAssertTrue(stableKeys.allSatisfy { xmlStableKeys.contains($0) })
     }
 
@@ -433,7 +433,7 @@ final class LanguageWordCatalogTests: XCTestCase {
         )
 
         XCTAssertEqual(catalog.allItems.count, 1269)
-        XCTAssertEqual(catalog.imageManifestEntries.count, 549)
+        XCTAssertEqual(catalog.imageManifestEntries.count, 543)
     }
 
     func testReorderingTwoKeyedRowsDoesNotChangeTheirIDs() throws {
@@ -548,28 +548,24 @@ final class LanguageWordCatalogTests: XCTestCase {
 
         XCTAssertEqual(runtimeReadyAssets, manifestReadyAssets)
         XCTAssertEqual(LanguageWordCatalog.currentIOSReadyImageAssets, runtimeReadyAssets)
-        // Every manifest row is a ready picture (Scripts/audit-vocabulary-image-assets.ps1): the 397 Android
-        // pictures, the six more Letter Bridge needs (2026-12-11), and the trusted and generated ones.
-        XCTAssertEqual(runtimeReadyAssets.count, 549)
+        XCTAssertEqual(runtimeReadyAssets.count, 409)
         XCTAssertEqual(
             LanguageWordCatalog.imageManifestEntries.filter { $0.imageAction == .migrateAndroid }.count,
             0
         )
         XCTAssertEqual(
             LanguageWordCatalog.imageManifestEntries.filter { $0.imageAction == .trustedAcquire }.count,
-            0
+            33
         )
         XCTAssertEqual(
             LanguageWordCatalog.imageManifestEntries.filter { $0.imageAction == .createNew }.count,
-            0
+            101
         )
 
         let migratedExamples = [
             (stableKey: "transport_traffic_light", assetKey: "traffic_light"),
             (stableKey: "verbs_catch", assetKey: "catch_img"),
-            (stableKey: "verbs_throw", assetKey: "throw_img"),
-            (stableKey: "time_sun", assetKey: "sun"),
-            (stableKey: "expressions_lock", assetKey: "lock")
+            (stableKey: "verbs_throw", assetKey: "throw_img")
         ]
         for example in migratedExamples {
             let item = LanguageWordCatalog.item(stableKey: example.stableKey)

@@ -25,87 +25,8 @@ enum HebrewRecordedSpeech {
               let files = clipFiles(for: text, in: manifest.clips) else {
             return nil
         }
-        return bundledURLs(files)
-    }
-
-    /// The clips filed under `keys`, one clip each, in order: a sentence said from parts cut out of
-    /// whole recordings, which the game names itself (the Toy Store's order list, "toystore list end
-    /// ושלוש מכוניות"; tools/hebrew-speech toy_store_part_keys). Nil unless every key has its clip.
-    static func clipURLs(forKeys keys: [String], languageTag: String) -> [URL]? {
-        guard MinikSpeechVoice.languageCode(languageTag) == "he",
-              let manifest = bundledManifest,
-              let files = clipFiles(forKeys: keys, in: manifest.clips) else {
-            return nil
-        }
-        return bundledURLs(files)
-    }
-
-    /// The clip of each key (each goes through `key`), or nil when one is missing or there are none.
-    static func clipFiles(forKeys keys: [String], in manifest: [String: String]) -> [String]? {
-        guard !keys.isEmpty else { return nil }
-        var files: [String] = []
-        for name in keys {
-            guard let file = manifest[key(name)] else { return nil }
-            files.append(file)
-        }
-        return files
-    }
-
-    private static func bundledURLs(_ files: [String]) -> [URL]? {
         let urls = files.compactMap { Bundle.main.url(forResource: $0, withExtension: nil, subdirectory: folder) }
         return urls.count == files.count ? urls : nil
-    }
-
-    /// One WAV sound made of the WAV clips `urls` (16-bit PCM of one format), so parts of one sentence
-    /// play with no gap between them: two players, one after the other, leave tens of milliseconds of
-    /// quiet, and an MP3 adds its encoder's own quiet at both ends. Nil if a clip is not such a WAV.
-    static func joinedWAV(_ urls: [URL]) -> Data? {
-        var format: [UInt8]?
-        var samples: [UInt8] = []
-        for url in urls {
-            guard url.pathExtension.lowercased() == "wav",
-                  let data = try? Data(contentsOf: url),
-                  let chunks = wavChunks([UInt8](data)),
-                  format == nil || format == chunks.format else {
-                return nil
-            }
-            format = chunks.format
-            samples += chunks.samples
-        }
-        guard let format else { return nil }
-        func littleEndian(_ value: Int) -> [UInt8] {
-            (0..<4).map { UInt8(truncatingIfNeeded: value >> (8 * $0)) }
-        }
-        var wav: [UInt8] = Array("RIFF".utf8)
-        wav += littleEndian(4 + 8 + format.count + 8 + samples.count)
-        wav += Array("WAVEfmt ".utf8)
-        wav += littleEndian(format.count)
-        wav += format
-        wav += Array("data".utf8)
-        wav += littleEndian(samples.count)
-        wav += samples
-        return Data(wav)
-    }
-
-    /// A WAV file's "fmt " chunk and the samples of its "data" chunk.
-    static func wavChunks(_ bytes: [UInt8]) -> (format: [UInt8], samples: [UInt8])? {
-        func name(_ at: Int) -> String { String(decoding: bytes[at..<at + 4], as: UTF8.self) }
-        func size(_ at: Int) -> Int { (0..<4).reduce(0) { $0 | Int(bytes[at + $1]) << (8 * $1) } }
-        guard bytes.count >= 12, name(0) == "RIFF", name(8) == "WAVE" else { return nil }
-        var format: [UInt8]?
-        var at = 12
-        while at + 8 <= bytes.count {
-            let body = at + 8
-            let length = size(at + 4)
-            guard body + length <= bytes.count else { return nil }
-            if name(at) == "fmt " {
-                format = Array(bytes[body..<body + length])
-            } else if name(at) == "data", let format {
-                return (format, Array(bytes[body..<body + length]))
-            }
-            at = body + length + length % 2
-        }
-        return nil
     }
 
     /// The text's own clip, or else clips for runs of its words, the longest run first
@@ -188,8 +109,7 @@ final class MinikSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
     var onUtteranceEnd: (@MainActor (ObjectIdentifier) -> Void)?
 
     private let synthesizer = AVSpeechSynthesizer()
-    /// `joined`: the clips as one sound (`HebrewRecordedSpeech.joinedWAV`), played instead of them.
-    private var waiting: [(utterance: AVSpeechUtterance, clips: [URL], joined: Data?)] = []
+    private var waiting: [(utterance: AVSpeechUtterance, clips: [URL])] = []
     private var current: AVSpeechUtterance?
     private var clipPlayer: AVAudioPlayer?
     /// The current utterance's clips still to play after `clipPlayer`'s.
@@ -205,19 +125,7 @@ final class MinikSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
 
     func speak(_ utterance: AVSpeechUtterance, languageTag: String) {
         let clips = HebrewRecordedSpeech.clipURLs(for: utterance.speechString, languageTag: languageTag) ?? []
-        enqueue(utterance, clips: clips, joined: nil)
-    }
-
-    /// Says `utterance` from the clips filed under `clipKeys` (parts cut out of whole recordings,
-    /// `HebrewRecordedSpeech.clipURLs(forKeys:languageTag:)`), or with the device voice when one is
-    /// missing. WAV parts are joined into one sound first, so no gap opens inside the sentence.
-    func speak(_ utterance: AVSpeechUtterance, languageTag: String, clipKeys: [String]) {
-        let clips = HebrewRecordedSpeech.clipURLs(forKeys: clipKeys, languageTag: languageTag) ?? []
-        enqueue(utterance, clips: clips, joined: clips.count > 1 ? HebrewRecordedSpeech.joinedWAV(clips) : nil)
-    }
-
-    private func enqueue(_ utterance: AVSpeechUtterance, clips: [URL], joined: Data?) {
-        waiting.append((utterance, clips, joined))
+        waiting.append((utterance, clips))
         playNext()
     }
 
@@ -241,14 +149,7 @@ final class MinikSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         guard current == nil, !waiting.isEmpty else { return }
         let next = waiting.removeFirst()
         current = next.utterance
-        // A recorded utterance keeps its preUtteranceDelay, as the synthesizer does.
-        let delay = next.utterance.preUtteranceDelay
-        if let joined = next.joined,
-           start(try? AVAudioPlayer(data: joined, fileTypeHint: AVFileType.wav.rawValue), rate: next.utterance.rate, after: delay) {
-            nextClips = []
-            return
-        }
-        if let first = next.clips.first, start(try? AVAudioPlayer(contentsOf: first), rate: next.utterance.rate, after: delay) {
+        if let first = next.clips.first, play(first, rate: next.utterance.rate) {
             nextClips = Array(next.clips.dropFirst())
             return
         }
@@ -256,18 +157,12 @@ final class MinikSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
     }
 
     private func play(_ clip: URL, rate: Float) -> Bool {
-        start(try? AVAudioPlayer(contentsOf: clip), rate: rate, after: 0)
-    }
-
-    /// Starts `player` now, or `delay` seconds from now.
-    private func start(_ player: AVAudioPlayer?, rate: Float, after delay: TimeInterval) -> Bool {
-        guard let player else { return false }
+        guard let player = try? AVAudioPlayer(contentsOf: clip) else { return false }
         player.delegate = self
         player.enableRate = true
         player.rate = rate / AVSpeechUtteranceDefaultSpeechRate
         clipPlayer = player
-        let started = delay > 0 ? player.play(atTime: player.deviceCurrentTime + delay) : player.play()
-        if started { return true }
+        if player.play() { return true }
         clipPlayer = nil
         return false
     }

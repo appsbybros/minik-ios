@@ -108,11 +108,7 @@ final class RewardCoverageTests: XCTestCase {
             .mixed,
             .soccer,
             .tower,
-            .ticTacToe,
-            // LetterBridgeRewardMapper (each brick dropped on a slot) and ToyStoreRewardMapper
-            // (each Done and Pay), Android scoreCorrect and scoreWrong.
-            .letterBridge,
-            .toyStore
+            .ticTacToe
         ]
         let intentionallyUnrewarded: Set<LanguageActivityKind> = [.learn, .wordCards]
 

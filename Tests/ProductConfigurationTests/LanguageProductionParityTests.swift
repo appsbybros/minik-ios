@@ -5,19 +5,15 @@ final class LanguageProductionParityTests: XCTestCase {
     private let expectedSections: [(id: String, activities: [LanguageActivityKind])] = [
         ("letters", [.learn, .letterPairs, .firstLetterChoices, .firstLetterPictures]),
         ("words", [.mixed, .wordBuild, .imageToWord, .wordToImage, .wordCards]),
-        // Android 81f1b67: Letter Bridge and the Toy Store are the first games of the Plus apps.
-        ("games", [.letterBridge, .toyStore, .soccer, .tower, .wordMemory, .ticTacToe])
+        ("games", [.soccer, .tower, .wordMemory, .ticTacToe])
     ]
 
-    /// The drawn-art games: their menu cards are drawn in code, as Android draws them.
-    private let drawnCardGames: Set<LanguageActivityKind> = [.letterBridge, .toyStore]
-
-    func testProductionCatalogExposesExactlyTheFifteenAndroidActivities() {
+    func testProductionCatalogExposesExactlyTheThirteenAndroidActivities() {
         let expectedKinds = expectedSections.flatMap(\.activities)
 
-        XCTAssertEqual(expectedKinds.count, 15)
+        XCTAssertEqual(expectedKinds.count, 13)
         XCTAssertEqual(LanguageActivityKind.productionKinds, expectedKinds)
-        XCTAssertEqual(Set(expectedKinds).count, 15)
+        XCTAssertEqual(Set(expectedKinds).count, 13)
 
         for product in [ProductVariant.minikPlus, .minikPlusEnglish] {
             let sections = ActivityCatalog.languageSections(
@@ -54,7 +50,7 @@ final class LanguageProductionParityTests: XCTestCase {
 
         XCTAssertFalse(words.activities.contains(.wordMemory))
         XCTAssertTrue(games.activities.contains(.wordMemory))
-        XCTAssertEqual(sections.flatMap(\.activities).count, 15)
+        XCTAssertEqual(sections.flatMap(\.activities).count, 13)
     }
 
     func testEveryLearnedLanguageProductionActivityHasItsIntendedSession() {
@@ -127,10 +123,8 @@ final class LanguageProductionParityTests: XCTestCase {
         hebrew[.wordBuild] = "minik_activity_build_hebrew"
         hebrew[.wordCards] = "minik_activity_cards_hebrew"
 
-        // Thirteen cards show artwork; Letter Bridge and the Toy Store have none (drawnCardGames).
         XCTAssertEqual(english.count, 13)
         XCTAssertEqual(hebrew.count, 13)
-        XCTAssertTrue(drawnCardGames.isDisjoint(with: Set(english.keys)))
         for activity in LanguageActivityKind.productionKinds {
             XCTAssertEqual(
                 MinikVisualAsset.activityArtwork(for: activity, language: .english),
@@ -152,7 +146,7 @@ final class LanguageProductionParityTests: XCTestCase {
         XCTAssertNotEqual(english[.imageToWord], english[.wordToImage])
     }
 
-    func testEnglishOnlyLocksTheSameFifteenRoutesToEnglishPolicy() {
+    func testEnglishOnlyLocksTheSameThirteenRoutesToEnglishPolicy() {
         let full = ProductConfiguration.configuration(for: .minikPlus)
         let englishOnly = ProductConfiguration.configuration(for: .minikPlusEnglish)
 
@@ -164,19 +158,13 @@ final class LanguageProductionParityTests: XCTestCase {
             ActivityCatalog.languageSections(for: englishOnly).flatMap(\.activities),
             LanguageActivityKind.productionKinds
         )
-        XCTAssertEqual(LanguageActivityKind.productionKinds.count, 15)
+        XCTAssertEqual(LanguageActivityKind.productionKinds.count, 13)
         XCTAssertTrue(ActivityCatalog.mathSections(for: englishOnly, levelID: .m1).isEmpty)
         XCTAssertTrue(ActivityCatalog.productGameSections(for: englishOnly).isEmpty)
     }
 
     func testEnglishOnlyProductionArtworkNeverSelectsHebrewVariants() throws {
         for activity in LanguageActivityKind.productionKinds {
-            if drawnCardGames.contains(activity) {
-                // Drawn in code; Letter Bridge's card shows English letters in English Only
-                // (LetterBridgeCardArt.menuLetters).
-                XCTAssertNil(MinikVisualAsset.activityArtwork(for: activity, language: .english))
-                continue
-            }
             let artwork = try XCTUnwrap(
                 MinikVisualAsset.activityArtwork(for: activity, language: .english)
             )

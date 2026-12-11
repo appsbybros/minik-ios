@@ -25,14 +25,7 @@ $expectedRows = [ordered]@{
     tower = @{ Section = 'games'; Artwork = 'minik_activity_tower' }
     wordMemory = @{ Section = 'games'; Artwork = 'minik_activity_memory' }
     ticTacToe = @{ Section = 'games'; Artwork = 'minik_activity_tic_tac_toe' }
-    # Android 81f1b67: the first games of the Plus apps. Their menu cards are drawn in code, as
-    # Android's are, so the artwork is the SwiftUI view and the provenance is Android's drawable class.
-    letterBridge = @{ Section = 'games'; Artwork = 'drawn:LetterBridgeCardArt'; ArtFile = 'Sources/LetterBridge/LetterBridgeCardArt.swift' }
-    toyStore = @{ Section = 'games'; Artwork = 'drawn:ToyStoreCardArt'; ArtFile = 'Sources/ToyStore/ToyStoreCardArt.swift' }
 }
-# Android files after the workspace's ../android copy: pinned to the Android commit they were read at
-# (android@<commit>:<path in the Android repository>) instead of being looked up on disk.
-$pinnedAndroidPattern = '^android@[0-9a-f]{7,40}:app/src/main/[A-Za-z0-9_/.-]+$'
 
 if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf)) {
     Write-Error "Missing C14 record: $recordPath"
@@ -47,8 +40,8 @@ foreach ($column in $requiredColumns) {
     }
 }
 
-if ($rows.Count -ne 15) {
-    $errors.Add("Expected 15 production records; found $($rows.Count).")
+if ($rows.Count -ne 13) {
+    $errors.Add("Expected 13 production records; found $($rows.Count).")
 }
 $duplicates = @($rows | Group-Object activity_id | Where-Object Count -ne 1)
 foreach ($duplicate in $duplicates) {
@@ -74,27 +67,9 @@ foreach ($expected in $expectedRows.GetEnumerator()) {
         }
     }
     foreach ($relativePath in @($row.android_behavior_source -split ';') + @($row.android_visual_reference -split ';')) {
-        if ($relativePath -match $pinnedAndroidPattern) {
-            continue
-        }
         if (-not (Test-Path -LiteralPath (Join-Path $repoRoot $relativePath) -PathType Leaf)) {
             $errors.Add("Missing source/reference for $($expected.Key): $relativePath")
         }
-    }
-    if ($expected.Value.ContainsKey('ArtFile')) {
-        $artView = $row.menu_artwork -replace '^drawn:', ''
-        $artSource = Join-Path $repoRoot $expected.Value.ArtFile
-        if (-not (Test-Path -LiteralPath $artSource -PathType Leaf) -or
-            (Get-Content -LiteralPath $artSource -Raw -Encoding utf8) -notmatch ('struct ' + [regex]::Escape($artView) + ': View')) {
-            $errors.Add("Missing drawn card art for $($expected.Key): $($expected.Value.ArtFile)")
-        }
-        if ($row.menu_provenance -notmatch $pinnedAndroidPattern) {
-            $errors.Add("Drawn card art of $($expected.Key) has no pinned Android source: $($row.menu_provenance)")
-        }
-        if ($row.runtime_gate -notmatch '^pending:') {
-            $errors.Add("Runtime gate for $($expected.Key) is not explicitly pending: $($row.runtime_gate)")
-        }
-        continue
     }
     $artworkIDs = @($row.menu_artwork -split '\|')
     $sourceNames = @($row.menu_provenance -split '\|')
@@ -117,13 +92,13 @@ foreach ($expected in $expectedRows.GetEnumerator()) {
 }
 
 $catalog = Get-Content -LiteralPath (Join-Path $repoRoot 'Sources/ActivityCatalog.swift') -Raw -Encoding utf8
-if ($catalog -notmatch 'id: "letters"[\s\S]*activities: \[\.learn, \.letterPairs, \.firstLetterChoices, \.firstLetterPictures\][\s\S]*id: "words"[\s\S]*\.mixed,[\s\S]*\.wordBuild,[\s\S]*\.imageToWord,[\s\S]*\.wordToImage,[\s\S]*\.wordCards[\s\S]*id: "games"[\s\S]*activities: \[\.letterBridge, \.toyStore, \.soccer, \.tower, \.wordMemory, \.ticTacToe\]') {
-    $errors.Add('Production section/order contract no longer matches the 15-row C14 record.')
+if ($catalog -notmatch 'id: "letters"[\s\S]*activities: \[\.learn, \.letterPairs, \.firstLetterChoices, \.firstLetterPictures\][\s\S]*id: "words"[\s\S]*\.mixed,[\s\S]*\.wordBuild,[\s\S]*\.imageToWord,[\s\S]*\.wordToImage,[\s\S]*\.wordCards[\s\S]*id: "games"[\s\S]*activities: \[\.soccer, \.tower, \.wordMemory, \.ticTacToe\]') {
+    $errors.Add('Production section/order contract no longer matches the 13-row C14 record.')
 }
 
 $tests = Get-Content -LiteralPath (Join-Path $repoRoot 'Tests/ProductConfigurationTests/LanguageProductionParityTests.swift') -Raw -Encoding utf8
 foreach ($testName in @(
-    'testProductionCatalogExposesExactlyTheFifteenAndroidActivities',
+    'testProductionCatalogExposesExactlyTheThirteenAndroidActivities',
     'testGenericEnginesAreNotSeparateProductionMenuActivities',
     'testPictureMemoryIsGroupedAsAGameWithoutChangingProductionCount',
     'testEveryLearnedLanguageProductionActivityHasItsIntendedSession',

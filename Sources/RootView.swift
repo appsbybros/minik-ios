@@ -62,9 +62,6 @@ struct RootView: View {
         Group {
             if configuration.launchExperience == .pingPong {
                 PingPongOnlyRootView(commerce: commerceController)
-            } else if configuration.contentDomain == .language, let letterBridgeQA = LetterBridgeQAScene.current {
-                // QA only (-MinikScreenshotScene minikqa.letterbridge.*): the Letter Bridge game in a set state.
-                LetterBridgeQAScreen(scene: letterBridgeQA, configuration: configuration)
             } else {
                 MinikActivityHubView(
                     configuration: configuration,
@@ -85,12 +82,6 @@ struct RootView: View {
                     variant: configuration.variant
                 )
                 .transition(.opacity)
-            }
-        }
-        // QA captures of the Toy Store (minikqa.toystore.*, Sources/ToyStore/ToyStoreQAScenes.swift).
-        .overlay {
-            if let scene = ToyStoreQAScene.current {
-                ToyStoreQAScreen(scene: scene)
             }
         }
         .overlay(alignment: .top) {

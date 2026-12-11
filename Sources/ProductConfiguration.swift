@@ -48,12 +48,6 @@ struct ProductConfiguration: Equatable, Sendable {
     let allowedLearnedLanguages: Set<LanguageIdentifier>
     let fixedLearnedLanguage: LanguageIdentifier?
     let isLearningLanguageSelectionAvailable: Bool
-    /// The new Plus games, each behind its own flag, as Android's PLUS_GAME_FLAGS in app/build.gradle.kts
-    /// (BuildConfig.GAME_LETTER_BRIDGE and GAME_TOY_STORE: on in the Plus apps, off in the others). With a
-    /// flag off, the game's menu card is gone and nothing of the game can be reached
-    /// (ActivityCatalog.languageSections, ButtonsMenuFragment.setupNewGames).
-    let showsLetterBridge: Bool
-    let showsToyStore: Bool
 
     private init(
         variant: ProductVariant,
@@ -61,9 +55,7 @@ struct ProductConfiguration: Equatable, Sendable {
         contentDomain: ContentDomain,
         allowedLearnedLanguages: Set<LanguageIdentifier>,
         fixedLearnedLanguage: LanguageIdentifier?,
-        isLearningLanguageSelectionAvailable: Bool,
-        showsLetterBridge: Bool = false,
-        showsToyStore: Bool = false
+        isLearningLanguageSelectionAvailable: Bool
     ) {
         precondition(
             fixedLearnedLanguage.map(allowedLearnedLanguages.contains) ?? true,
@@ -76,27 +68,10 @@ struct ProductConfiguration: Equatable, Sendable {
         self.allowedLearnedLanguages = allowedLearnedLanguages
         self.fixedLearnedLanguage = fixedLearnedLanguage
         self.isLearningLanguageSelectionAvailable = isLearningLanguageSelectionAvailable
-        self.showsLetterBridge = showsLetterBridge
-        self.showsToyStore = showsToyStore
     }
 
     func allowsLearnedLanguage(_ language: LanguageIdentifier) -> Bool {
         allowedLearnedLanguages.contains(language)
-    }
-
-    /// The same product with the new games' flags set: how a test turns a game off, as Android's
-    /// `-Pminik.letterBridge=false` does for a build.
-    func settingNewGames(letterBridge: Bool, toyStore: Bool) -> ProductConfiguration {
-        ProductConfiguration(
-            variant: variant,
-            displayName: displayName,
-            contentDomain: contentDomain,
-            allowedLearnedLanguages: allowedLearnedLanguages,
-            fixedLearnedLanguage: fixedLearnedLanguage,
-            isLearningLanguageSelectionAvailable: isLearningLanguageSelectionAvailable,
-            showsLetterBridge: letterBridge,
-            showsToyStore: toyStore
-        )
     }
 
     var launchExperience: ProductLaunchExperience {
@@ -127,9 +102,7 @@ struct ProductConfiguration: Equatable, Sendable {
                 contentDomain: .language,
                 allowedLearnedLanguages: [.english, .hebrew],
                 fixedLearnedLanguage: nil,
-                isLearningLanguageSelectionAvailable: true,
-                showsLetterBridge: true,
-                showsToyStore: true
+                isLearningLanguageSelectionAvailable: true
             )
         case .minikPlusEnglish:
             return ProductConfiguration(
@@ -138,9 +111,7 @@ struct ProductConfiguration: Equatable, Sendable {
                 contentDomain: .language,
                 allowedLearnedLanguages: [.english],
                 fixedLearnedLanguage: .english,
-                isLearningLanguageSelectionAvailable: false,
-                showsLetterBridge: true,
-                showsToyStore: true
+                isLearningLanguageSelectionAvailable: false
             )
         case .minikMath:
             return ProductConfiguration(

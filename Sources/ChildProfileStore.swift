@@ -111,17 +111,12 @@ struct ChildProfileStoredKey: Hashable, Sendable {
             ChildProfileStoredKey(name: "minik.language-levels.v1.\(productID).soccer", kind: .string),
             // LanguageAutoProgressRepository (Android userLevelRamp and the word counters).
             ChildProfileStoredKey(name: "minik.language-auto-progress.v1.\(productID).local-default", kind: .data),
-            // ToyStoreProgressRepository (Android toyStore_<slot>): the Toy Store's level and stars.
-            ChildProfileStoredKey(name: "minik.toy-store.progress.v1", kind: .string),
             // TicTacToePreferences (Android userLevel_TTT_, ttt_auto and alreadySaidHowToPlay).
             ChildProfileStoredKey(name: "minik.tic-tac-toe.selected-level", kind: .string),
             ChildProfileStoredKey(name: "minik.tic-tac-toe.adaptive-state", kind: .data),
             ChildProfileStoredKey(name: "minik.tic-tac-toe.first-instruction-spoken", kind: .bool),
             // SoccerIntroductionRepository (Android numOfTimesShownSoccerIntro).
-            ChildProfileStoredKey(name: "minik.languageSoccer.introductionPresentationCount.v1", kind: .integer),
-            // LetterBridgeUserDefaultsStore (Android letterBridge_<slot> and its recent pictures).
-            ChildProfileStoredKey(name: LetterBridgeStoredKeys.progress, kind: .string),
-            ChildProfileStoredKey(name: LetterBridgeStoredKeys.recent, kind: .string)
+            ChildProfileStoredKey(name: "minik.languageSoccer.introductionPresentationCount.v1", kind: .integer)
         ]
     }
 
