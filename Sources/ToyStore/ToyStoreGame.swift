@@ -501,7 +501,7 @@ final class ToyStoreGame: ObservableObject {
         mistakes += 1
         onAnswer(.incorrect)
         wobble(.equation)
-        speak(speech.wrongPayment(round, given: paid.reduce(0, +)))
+        speak([speech.spokenWrongPayment(round, given: paid.reduce(0, +))])
     }
 
     private func celebrate() {
@@ -605,7 +605,7 @@ final class ToyStoreGame: ObservableObject {
 
     func speakInstruction() {
         guard let round, !introShowing else { return }
-        speak(speech.instruction(for: round, stage: stage))
+        speak(speech.spokenInstruction(for: round, stage: stage))
     }
 
     func speakOrderLine(_ index: Int) {
@@ -618,6 +618,14 @@ final class ToyStoreGame: ObservableObject {
         guard speaks, !text.isEmpty else { return }
         let spoken = speech.spoken
         speechPlayer.speak(spoken.spokenText(for: text), interfaceLocale: spoken)
+    }
+
+    /// Sentences said one after another (ToyStoreSpeech.spokenInstruction).
+    private func speak(_ sentences: [InterfaceSpeechSentence]) {
+        guard speaks, !sentences.isEmpty else { return }
+        let spoken = speech.spoken
+        let said = sentences.map { InterfaceSpeechSentence(text: spoken.spokenText(for: $0.text), clipKeys: $0.clipKeys) }
+        speechPlayer.speak(sentences: said, interfaceLocale: spoken)
     }
 
     // MARK: QA screens (ToyStoreQAScene)

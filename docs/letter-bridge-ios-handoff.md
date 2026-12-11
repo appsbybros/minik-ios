@@ -108,13 +108,10 @@ Interface sentences (they pass `InterfaceLocaleID.hebrew.spokenText(for:)`, as a
 1. `גררו את האות הסוגרת למקום הנכון בגשר` (the instruction)
 2. `כל הכבוד! עזרתם למיניק להשלים את הגשר!` (the finished bridge)
 
-**Neither sentence has a recorded clip yet.** Until one exists, the device's Hebrew voice says them. Both are now in `PHRASE_KEYS`. Recording them is the owner's step and was not done here:
+**Both sentences are recorded** (2026-12-11), one clip each, which `LetterBridgeSpeechTests` checks. The owner has not listened yet: the check page is `C:\Users\User\Downloads\minik-hebrew-ios-new-games.html`.
 
-```
-python tools/hebrew-speech/hebrew_speech.py record --voice he-IL-HilaNeural
-```
-
-The tool already respells גררו and למיניק for Hila. `tools/hebrew-speech/texts.tsv` on main is stale, missing the 2026-11-07 letter-name changes, so it was left alone.
+- The instruction has an override in `tools/hebrew-speech/overrides.tsv`: `{gʁe.ˈʁu|גררו} את האות הסוגרת לַמָּקוֹם הנכון בַּגשר`. This is la-ma-KOM, as approved on the website. Only the ב of בגשר is pointed, so Hila keeps her own stress on GE-sher.
+- The second sentence uses the approved `{le.ˈmi.nɪk|למיניק}`.
 
 The picture words. Every word has its recorded clip, which `LetterBridgeWordsTests` checks:
 
@@ -205,7 +202,7 @@ Check them on real pixels with the app-qa and ui-rules skills. Rule 1 matters mo
   - `StateObject(wrappedValue: LetterBridgeGame(...))` in nonisolated View inits.
   - `String.LocalizationValue` interpolation for the `%lld` and `%@` keys.
 - **The hub wiring** (all of "What the hub must do" above).
-- **Recording the two Hebrew sentences** with `hebrew_speech.py record`, and the owner's listening check.
+- **The owner's listening check** of the two recorded Hebrew sentences.
 - **The six missing pictures**, which the catalogue needs.
 - **Analytics** (iOS has none).
 

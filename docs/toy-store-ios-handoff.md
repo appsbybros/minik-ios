@@ -154,7 +154,58 @@ its English version), behind `BuildConfig.GAME_TOY_STORE`, which is on in every 
 
 All spoken text goes through `ToyStoreGame.speak` and then
 `InterfaceSpeechPlayer.speak(spoken.spokenText(for:), …)`. Each new line stops the one before, as
-Android's `stopSpeaking` does.
+Android's `stopSpeaking` does. The instruction and a wrong Pay go through
+`InterfaceSpeechPlayer.speak(sentences:…)` instead (see "Recorded Hebrew" below).
+
+### Recorded Hebrew (Hila)
+
+Every Hebrew sentence the store says has a recorded clip in `Resources/HebrewSpeech`
+(`tools/hebrew-speech/hebrew_speech.py`, its Toy Store section). `ToyStoreSpeechTests` fails when
+one is missing. The owner has not listened to them yet: the check page is
+`C:\Users\User\Downloads\minik-hebrew-ios-new-games.html`.
+
+- **A clause is one recording.** Each sentence with a small set of values is recorded whole:
+  the 7 fixed sentences, "החבילה עולה X." (2 to 20), "מיניק שילם P. החבילה עולה X." (11), every
+  "צריך …" (50), every order phrase alone (50), every wrong change sentence (55) and every
+  "P פחות X שווה C. כל הכבוד!" (11).
+- **One utterance per sentence.** `ToyStoreSpeech.spokenInstruction` returns the Hebrew instruction
+  as sentences: help, list, place; or costs, tap the coins; or paid with, tap the change coin.
+  `InterfaceSpeechPlayer.speak(sentences:interfaceLocale:)` queues one utterance per sentence on
+  the same `MinikSpeaker`, with `InterfaceSpeechPlayer.sentencePause` before each later sentence
+  (`preUtteranceDelay`, which `MinikSpeaker` now keeps for clips too). Other languages still get
+  the whole instruction as one utterance.
+- **The order list is said from parts** cut out of whole sentences, as on the website bus
+  (the minik-hebrew-speech skill, rules.md section 8). The parts are filed under keys of their own,
+  so a part is never used for the same words said alone, and the game names them
+  (`ToyStoreSpeech.listClipKeys`):
+
+  | key | cut out of | where |
+  |---|---|---|
+  | `toystore list before and <A>` | `<A> ושלושה כדורים.` | from the start to just before the ו |
+  | `toystore list before comma <A>` | `<A>, <B> ושלושה כדורים.` | from the start to 10 ms before B, in the comma's pause |
+  | `toystore list middle <B>` | the same sentence | from 10 ms before B to just before the ו |
+  | `toystore list end ו<C>` | `שתי סירות ו<C>.` (u-: ושתי, ושני, ושלושה, ובובה, ומכונית, וברווז) or `קובייה גדולה ו<C>.` (ve-/va-) | from where ו<C> starts to the end |
+
+  (`דובים` or `רובוטים` replaces `כדורים` when the list already has balls, and `שתי בובות` /
+  `בובה גדולה` replace the lead for boats and blocks.) The cut points come from Azure's word
+  timings, refined on the sound by the website's rules. They are kept in
+  `tools/hebrew-speech/toy-store-parts.tsv`, made by
+  `C:\Projects\Minik-to-IOS\_work\ios-speech-20261211\toy_store_parts.py` (outside the repo).
+  The tool records each sentence again and keeps only the part. The parts are 16-bit PCM `.wav`
+  files. `MinikSpeaker.speak(_:languageTag:clipKeys:)` joins them into one sound
+  (`HebrewRecordedSpeech.joinedWAV`), so nothing opens between two parts of the sentence: two
+  players one after the other would leave tens of milliseconds, and an MP3 adds its encoder's
+  quiet at both ends. The 200 parts take 10.7 MB (16-bit PCM, 24 kHz); the store's 250 MP3 clips
+  take 3.2 MB more. Encoding the parts as ALAC (.caf, on a Mac) and joining them with AVAudioFile
+  would about halve the 10.7 MB.
+- **A wrong Pay** ("בחרתם X, החבילה עולה Y.") is said from two MP3 halves cut at the comma's pause
+  (`toystore wrong pay chose בחרתם X`, `toystore wrong pay costs החבילה עולה Y`; 26 + 19 parts):
+  all the pairs would be some 350 recordings, and the join falls in Hila's own pause.
+- **How Hila is told to say the store's words** (`TOY_STORE_SAID` in the tool; trying, not yet in
+  `respellings.tsv`): עזרו `{ʔiz.ˈʁu}`, הַכְנִיסוּ and לַסַּל with vowel marks, ספרתם `{sfaʁ.ˈtem}`,
+  עולה `{ʔo.ˈla}`, מיניק צריך in one tag, דובי `{ˈdu.bi}`, וכדור `{ve.ka.ˈduʁ}`, תופים `{tu.ˈpim}`,
+  feminine 10 `{ˈʔe.seʁ}`, 8 `{ʃmo.ˈne}`, and the feminine teens as one word each, X-es-RE.
+- Counting into the basket and the coins ("אחת" … "שש", "עשר") use the app's existing clips.
 
 ### Number words
 
@@ -318,8 +369,9 @@ never changes.
   Hebrew font, as elsewhere in the app. Check on a screenshot that it comes out bold like Android's.
   If it is regular weight, give `ToyStoreFonts.bold` a cascade list with a bold Hebrew font such as
   `ArialHebrew-Bold`.
-- **Hebrew pronunciation.** No Hila clips are recorded for the new sentences; the owner records
-  them. Until then the system Hebrew voice reads them through `HebrewSpeechPronunciation`.
+- **Hebrew recordings not yet heard.** Hila's clips are recorded (see "Recorded Hebrew"), but the
+  owner has not listened yet. On an iPhone, also check that the pause between two sentences
+  (`InterfaceSpeechPlayer.sentencePause`) sounds like Hila's own, and that the joined list has no click.
 - **Geometry tests.** `ToyStoreGeometryTests` lays out 7,056 screens: 18 screens × 49 rounds × 2
   directions × 2 font sizes × 2 stages. If it is slow in a Debug test run, cut the rounds per level.
 

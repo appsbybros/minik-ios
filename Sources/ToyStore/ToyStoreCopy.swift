@@ -136,6 +136,55 @@ struct ToyStoreSpeech {
         return copy.costs(numberWord(round.price)) + " " + copy.tapCoins
     }
 
+    /// The instruction as it is said: in Hebrew one sentence at a time, each from its own recording
+    /// (a clause is one recording), the order list from parts of recordings (`listClipKeys`);
+    /// in other languages the whole instruction at once.
+    func spokenInstruction(for round: ToyStoreRound, stage: ToyStoreStage) -> [InterfaceSpeechSentence] {
+        guard spoken == .hebrew else { return [InterfaceSpeechSentence(text: instruction(for: round, stage: stage))] }
+        let copy = spokenCopy
+        if stage == .count {
+            let items = round.order.map { orderPhrase($0.toy, count: $0.count, forSpeech: true) }
+            return [
+                InterfaceSpeechSentence(text: copy.help),
+                InterfaceSpeechSentence(text: ToyStoreHebrewNumbers.list(items) + ".", clipKeys: Self.listClipKeys(items)),
+                InterfaceSpeechSentence(text: copy.place)
+            ]
+        }
+        if let paidWith = round.paidWith {
+            return [
+                InterfaceSpeechSentence(text: copy.paidWith(numberWord(paidWith), numberWord(round.price))),
+                InterfaceSpeechSentence(text: copy.tapChange)
+            ]
+        }
+        return [InterfaceSpeechSentence(text: copy.costs(numberWord(round.price))), InterfaceSpeechSentence(text: copy.tapCoins)]
+    }
+
+    /// The recorded parts a Hebrew order list of two or three kinds is said from (tools/hebrew-speech,
+    /// toy_store_part_keys): "A ו-B." is A cut before the ו of a sentence that goes on, then "וB."
+    /// cut from inside a sentence; "A, B ו-C." is A up to the comma's pause, B from after it, then "וC.".
+    /// Nil for one kind: "שתי בובות." has a recording of its own.
+    static func listClipKeys(_ items: [String]) -> [String]? {
+        switch items.count {
+        case 2:
+            return ["toystore list before and " + items[0], "toystore list end ו" + items[1]]
+        case 3:
+            return ["toystore list before comma " + items[0], "toystore list middle " + items[1], "toystore list end ו" + items[2]]
+        default:
+            return nil
+        }
+    }
+
+    /// A wrong Pay as it is said: in Hebrew "בחרתם X, החבילה עולה Y." from its two halves, each cut out
+    /// of a whole sentence at the comma's pause (all of them would be some 350 recordings).
+    func spokenWrongPayment(_ round: ToyStoreRound, given: Int) -> InterfaceSpeechSentence {
+        let text = wrongPayment(round, given: given)
+        guard spoken == .hebrew, round.paidWith == nil else { return InterfaceSpeechSentence(text: text) }
+        return InterfaceSpeechSentence(text: text, clipKeys: [
+            "toystore wrong pay chose בחרתם " + numberWord(given),
+            "toystore wrong pay costs החבילה עולה " + numberWord(round.price)
+        ])
+    }
+
     /// A wrong Done: the first order line that is off, or the toys that are not in the order.
     func wrongCount(_ round: ToyStoreRound, check: ToyStoreCountCheck) -> String {
         if let index = check.wrongLines.first {
