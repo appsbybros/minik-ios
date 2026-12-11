@@ -1,0 +1,248 @@
+# Toy Store parts (hebrew_speech.py TOY_STORE_PARTS): key<TAB>how it is recorded. Made by
+# _work/ios-speech-20261211/toy_store_parts.py cut from Azure's word timings and the sound (website rules, rules.md 8).
+# "✂a-b/0,0/wav✂sentence": the sentence recorded whole, a to b ms kept, no quiet added, kept as PCM (.wav).
+toystore list before and ארבע בובות	✂0-995/0,0/wav✂ארבע בובות ושלושה כדורים.
+toystore list before and ארבע מכוניות	✂0-1135/0,0/wav✂ארבע מכוניות ושלושה כדורים.
+toystore list before and ארבע סירות	✂0-935/0,0/wav✂ארבע סירות ושלושה כדורים.
+toystore list before and ארבע קוביות	✂0-1045/0,0/wav✂ארבע קוביות ושלושה כדורים.
+toystore list before and ארבע רכבות	✂0-1095/0,0/wav✂ארבע רכבות ושלושה כדורים.
+toystore list before and ארבעה ברווזים	✂0-1260/0,0/wav✂ארבעה ברווזים ושלושה כדורים.
+toystore list before and ארבעה דובים	✂0-1090/0,0/wav✂ארבעה דובים ושלושה כדורים.
+toystore list before and ארבעה כדורים	✂0-1195/0,0/wav✂ארבעה כדורים ושלושה דובים.
+toystore list before and ארבעה רובוטים	✂0-1240/0,0/wav✂ארבעה רובוטים ושלושה כדורים.
+toystore list before and ארבעה תופים	✂0-1055/0,0/wav✂ארבעה {tu.ˈpim|תופים} ושלושה כדורים.
+toystore list before and בובה אחת	✂0-950/0,0/wav✂בובה אחת ושלושה כדורים.
+toystore list before and ברווז אחד	✂0-1045/0,0/wav✂ברווז אחד ושלושה כדורים.
+toystore list before and דובי אחד	✂0-870/0,0/wav✂{ˈdu.bi|דובי} אחד ושלושה כדורים.
+toystore list before and חמישה ברווזים	✂0-1315/0,0/wav✂חמישה ברווזים ושלושה כדורים.
+toystore list before and חמישה דובים	✂0-1130/0,0/wav✂חמישה דובים ושלושה כדורים.
+toystore list before and חמישה כדורים	✂0-1255/0,0/wav✂חמישה כדורים ושלושה דובים.
+toystore list before and חמישה רובוטים	✂0-1265/0,0/wav✂חמישה רובוטים ושלושה כדורים.
+toystore list before and חמישה תופים	✂0-1105/0,0/wav✂חמישה {tu.ˈpim|תופים} ושלושה כדורים.
+toystore list before and חמש בובות	✂0-1035/0,0/wav✂חמש בובות ושלושה כדורים.
+toystore list before and חמש מכוניות	✂0-1160/0,0/wav✂חמש מכוניות ושלושה כדורים.
+toystore list before and חמש סירות	✂0-980/0,0/wav✂חמש סירות ושלושה כדורים.
+toystore list before and חמש קוביות	✂0-1070/0,0/wav✂חמש קוביות ושלושה כדורים.
+toystore list before and חמש רכבות	✂0-1075/0,0/wav✂חמש רכבות ושלושה כדורים.
+toystore list before and כדור אחד	✂0-845/0,0/wav✂כדור אחד ושלושה דובים.
+toystore list before and מכונית אחת	✂0-950/0,0/wav✂מכונית אחת ושלושה כדורים.
+toystore list before and סירה אחת	✂0-930/0,0/wav✂סירה אחת ושלושה כדורים.
+toystore list before and קובייה אחת	✂0-920/0,0/wav✂קובייה אחת ושלושה כדורים.
+toystore list before and רובוט אחד	✂0-855/0,0/wav✂רובוט אחד ושלושה כדורים.
+toystore list before and רכבת אחת	✂0-975/0,0/wav✂רכבת אחת ושלושה כדורים.
+toystore list before and שלוש בובות	✂0-1015/0,0/wav✂שלוש בובות ושלושה כדורים.
+toystore list before and שלוש מכוניות	✂0-1160/0,0/wav✂שלוש מכוניות ושלושה כדורים.
+toystore list before and שלוש סירות	✂0-980/0,0/wav✂שלוש סירות ושלושה כדורים.
+toystore list before and שלוש קוביות	✂0-1060/0,0/wav✂שלוש קוביות ושלושה כדורים.
+toystore list before and שלוש רכבות	✂0-1055/0,0/wav✂שלוש רכבות ושלושה כדורים.
+toystore list before and שלושה ברווזים	✂0-1270/0,0/wav✂שלושה ברווזים ושלושה כדורים.
+toystore list before and שלושה דובים	✂0-1070/0,0/wav✂שלושה דובים ושלושה כדורים.
+toystore list before and שלושה כדורים	✂0-1145/0,0/wav✂שלושה כדורים ושלושה דובים.
+toystore list before and שלושה רובוטים	✂0-1175/0,0/wav✂שלושה רובוטים ושלושה כדורים.
+toystore list before and שלושה תופים	✂0-1020/0,0/wav✂שלושה {tu.ˈpim|תופים} ושלושה כדורים.
+toystore list before and שני ברווזים	✂0-1210/0,0/wav✂שני ברווזים ושלושה כדורים.
+toystore list before and שני דובים	✂0-975/0,0/wav✂שני דובים ושלושה כדורים.
+toystore list before and שני כדורים	✂0-1040/0,0/wav✂שני כדורים ושלושה דובים.
+toystore list before and שני רובוטים	✂0-1090/0,0/wav✂שני רובוטים ושלושה כדורים.
+toystore list before and שני תופים	✂0-940/0,0/wav✂שני {tu.ˈpim|תופים} ושלושה כדורים.
+toystore list before and שתי בובות	✂0-970/0,0/wav✂שתי בובות ושלושה כדורים.
+toystore list before and שתי מכוניות	✂0-1095/0,0/wav✂שתי מכוניות ושלושה כדורים.
+toystore list before and שתי סירות	✂0-970/0,0/wav✂שתי סירות ושלושה כדורים.
+toystore list before and שתי קוביות	✂0-985/0,0/wav✂שתי קוביות ושלושה כדורים.
+toystore list before and שתי רכבות	✂0-1035/0,0/wav✂שתי רכבות ושלושה כדורים.
+toystore list before and תוף אחד	✂0-710/0,0/wav✂תוף אחד ושלושה כדורים.
+toystore list before comma ארבע בובות	✂0-1348/0,0/wav✂ארבע בובות, שתי קוביות ושלושה כדורים.
+toystore list before comma ארבע מכוניות	✂0-1552/0,0/wav✂ארבע מכוניות, שני רובוטים ושלושה כדורים.
+toystore list before comma ארבע סירות	✂0-1342/0,0/wav✂ארבע סירות, שתי רכבות ושלושה כדורים.
+toystore list before comma ארבע קוביות	✂0-1442/0,0/wav✂ארבע קוביות, שתי בובות ושלושה כדורים.
+toystore list before comma ארבע רכבות	✂0-1492/0,0/wav✂ארבע רכבות, שתי סירות ושלושה כדורים.
+toystore list before comma ארבעה ברווזים	✂0-1668/0,0/wav✂ארבעה ברווזים, שני דובים ושלושה כדורים.
+toystore list before comma ארבעה דובים	✂0-1508/0,0/wav✂ארבעה דובים, שני ברווזים ושלושה כדורים.
+toystore list before comma ארבעה כדורים	✂0-1552/0,0/wav✂ארבעה כדורים, שני {tu.ˈpim|תופים} ושלושה דובים.
+toystore list before comma ארבעה רובוטים	✂0-1628/0,0/wav✂ארבעה רובוטים, שתי מכוניות ושלושה כדורים.
+toystore list before comma ארבעה תופים	✂0-1462/0,0/wav✂ארבעה {tu.ˈpim|תופים}, שני כדורים ושלושה דובים.
+toystore list before comma בובה אחת	✂0-1382/0,0/wav✂בובה אחת, ארבע רכבות ושלושה כדורים.
+toystore list before comma ברווז אחד	✂0-1432/0,0/wav✂ברווז אחד, ארבע מכוניות ושלושה כדורים.
+toystore list before comma דובי אחד	✂0-1348/0,0/wav✂{ˈdu.bi|דובי} אחד, ארבעה רובוטים ושלושה כדורים.
+toystore list before comma חמישה ברווזים	✂0-1672/0,0/wav✂חמישה ברווזים, שלושה דובים ושלושה כדורים.
+toystore list before comma חמישה דובים	✂0-1482/0,0/wav✂חמישה דובים, שלושה ברווזים ושלושה כדורים.
+toystore list before comma חמישה כדורים	✂0-1542/0,0/wav✂חמישה כדורים, שלושה {tu.ˈpim|תופים} ושלושה דובים.
+toystore list before comma חמישה רובוטים	✂0-1638/0,0/wav✂חמישה רובוטים, שלוש מכוניות ושלושה כדורים.
+toystore list before comma חמישה תופים	✂0-1468/0,0/wav✂חמישה {tu.ˈpim|תופים}, שלושה כדורים ושלושה דובים.
+toystore list before comma חמש בובות	✂0-1382/0,0/wav✂חמש בובות, שלוש קוביות ושלושה כדורים.
+toystore list before comma חמש מכוניות	✂0-1562/0,0/wav✂חמש מכוניות, שלושה רובוטים ושלושה כדורים.
+toystore list before comma חמש סירות	✂0-1338/0,0/wav✂חמש סירות, שלוש רכבות ושלושה כדורים.
+toystore list before comma חמש קוביות	✂0-1432/0,0/wav✂חמש קוביות, שלוש בובות ושלושה כדורים.
+toystore list before comma חמש רכבות	✂0-1492/0,0/wav✂חמש רכבות, שלוש סירות ושלושה כדורים.
+toystore list before comma כדור אחד	✂0-1348/0,0/wav✂כדור אחד, ארבעה ברווזים ושלושה דובים.
+toystore list before comma מכונית אחת	✂0-1382/0,0/wav✂מכונית אחת, ארבע קוביות ושלושה כדורים.
+toystore list before comma סירה אחת	✂0-1418/0,0/wav✂סירה אחת, ארבעה כדורים ושלושה דובים.
+toystore list before comma קובייה אחת	✂0-1392/0,0/wav✂קובייה אחת, ארבע סירות ושלושה כדורים.
+toystore list before comma רובוט אחד	✂0-1318/0,0/wav✂רובוט אחד, ארבע בובות ושלושה כדורים.
+toystore list before comma רכבת אחת	✂0-1418/0,0/wav✂רכבת אחת, ארבעה {tu.ˈpim|תופים} ושלושה כדורים.
+toystore list before comma שלוש בובות	✂0-1402/0,0/wav✂שלוש בובות, קובייה אחת ושלושה כדורים.
+toystore list before comma שלוש מכוניות	✂0-1572/0,0/wav✂שלוש מכוניות, רובוט אחד ושלושה כדורים.
+toystore list before comma שלוש סירות	✂0-1392/0,0/wav✂שלוש סירות, רכבת אחת ושלושה כדורים.
+toystore list before comma שלוש קוביות	✂0-1468/0,0/wav✂שלוש קוביות, בובה אחת ושלושה כדורים.
+toystore list before comma שלוש רכבות	✂0-1438/0,0/wav✂שלוש רכבות, סירה אחת ושלושה כדורים.
+toystore list before comma שלושה ברווזים	✂0-1638/0,0/wav✂שלושה ברווזים, {ˈdu.bi|דובי} אחד ושלושה כדורים.
+toystore list before comma שלושה דובים	✂0-1432/0,0/wav✂שלושה דובים, ברווז אחד ושלושה כדורים.
+toystore list before comma שלושה כדורים	✂0-1518/0,0/wav✂שלושה כדורים, תוף אחד ושלושה דובים.
+toystore list before comma שלושה רובוטים	✂0-1518/0,0/wav✂שלושה רובוטים, מכונית אחת ושלושה כדורים.
+toystore list before comma שלושה תופים	✂0-1412/0,0/wav✂שלושה {tu.ˈpim|תופים}, כדור אחד ושלושה דובים.
+toystore list before comma שני ברווזים	✂0-1548/0,0/wav✂שני ברווזים, חמש מכוניות ושלושה כדורים.
+toystore list before comma שני דובים	✂0-1388/0,0/wav✂שני דובים, חמישה רובוטים ושלושה כדורים.
+toystore list before comma שני כדורים	✂0-1418/0,0/wav✂שני כדורים, חמישה ברווזים ושלושה דובים.
+toystore list before comma שני רובוטים	✂0-1452/0,0/wav✂שני רובוטים, חמש בובות ושלושה כדורים.
+toystore list before comma שני תופים	✂0-1378/0,0/wav✂שני {tu.ˈpim|תופים}, חמישה דובים ושלושה כדורים.
+toystore list before comma שתי בובות	✂0-1428/0,0/wav✂שתי בובות, חמש רכבות ושלושה כדורים.
+toystore list before comma שתי מכוניות	✂0-1538/0,0/wav✂שתי מכוניות, חמש קוביות ושלושה כדורים.
+toystore list before comma שתי סירות	✂0-1408/0,0/wav✂שתי סירות, חמישה כדורים ושלושה דובים.
+toystore list before comma שתי קוביות	✂0-1428/0,0/wav✂שתי קוביות, חמש סירות ושלושה כדורים.
+toystore list before comma שתי רכבות	✂0-1402/0,0/wav✂שתי רכבות, חמישה {tu.ˈpim|תופים} ושלושה כדורים.
+toystore list before comma תוף אחד	✂0-1232/0,0/wav✂תוף אחד, ארבעה דובים ושלושה כדורים.
+toystore list end וארבע בובות	✂940-2021/0,0/wav✂קובייה גדולה וארבע בובות.
+toystore list end וארבע מכוניות	✂945-2184/0,0/wav✂קובייה גדולה וארבע מכוניות.
+toystore list end וארבע סירות	✂935-2034/0,0/wav✂קובייה גדולה וארבע סירות.
+toystore list end וארבע קוביות	✂905-2085/0,0/wav✂בובה גדולה וארבע קוביות.
+toystore list end וארבע רכבות	✂940-2117/0,0/wav✂קובייה גדולה וארבע רכבות.
+toystore list end וארבעה ברווזים	✂940-2219/0,0/wav✂קובייה גדולה וארבעה ברווזים.
+toystore list end וארבעה דובים	✂930-2062/0,0/wav✂קובייה גדולה וארבעה דובים.
+toystore list end וארבעה כדורים	✂940-2141/0,0/wav✂קובייה גדולה וארבעה כדורים.
+toystore list end וארבעה רובוטים	✂940-2187/0,0/wav✂קובייה גדולה וארבעה רובוטים.
+toystore list end וארבעה תופים	✂930-2056/0,0/wav✂קובייה גדולה וארבעה {tu.ˈpim|תופים}.
+toystore list end ובובה אחת	✂970-1968/0,0/wav✂שתי סירות ובובה אחת.
+toystore list end וברווז אחד	✂965-1988/0,0/wav✂שתי סירות וברווז אחד.
+toystore list end ודובי אחד	✂960-2015/0,0/wav✂קובייה גדולה {ve.ˈdu.bi|ודובי} אחד.
+toystore list end וחמישה ברווזים	✂920-2168/0,0/wav✂קובייה גדולה וחמישה ברווזים.
+toystore list end וחמישה דובים	✂920-2024/0,0/wav✂קובייה גדולה וחמישה דובים.
+toystore list end וחמישה כדורים	✂930-2118/0,0/wav✂קובייה גדולה וחמישה כדורים.
+toystore list end וחמישה רובוטים	✂930-2159/0,0/wav✂קובייה גדולה וחמישה רובוטים.
+toystore list end וחמישה תופים	✂930-2065/0,0/wav✂קובייה גדולה וחמישה {tu.ˈpim|תופים}.
+toystore list end וחמש בובות	✂915-2046/0,0/wav✂קובייה גדולה וחמש בובות.
+toystore list end וחמש מכוניות	✂955-2202/0,0/wav✂קובייה גדולה וחמש מכוניות.
+toystore list end וחמש סירות	✂935-2046/0,0/wav✂קובייה גדולה וחמש סירות.
+toystore list end וחמש קוביות	✂890-2084/0,0/wav✂בובה גדולה וחמש קוביות.
+toystore list end וחמש רכבות	✂950-2143/0,0/wav✂קובייה גדולה וחמש רכבות.
+toystore list end וכדור אחד	✂950-1953/0,0/wav✂קובייה גדולה {ve.ka.ˈduʁ|וכדור} אחד.
+toystore list end ומכונית אחת	✂965-1965/0,0/wav✂שתי סירות ומכונית אחת.
+toystore list end וסירה אחת	✂905-1990/0,0/wav✂קובייה גדולה וסירה אחת.
+toystore list end וקובייה אחת	✂880-2090/0,0/wav✂בובה גדולה וקובייה אחת.
+toystore list end ורובוט אחד	✂910-1903/0,0/wav✂קובייה גדולה ורובוט אחד.
+toystore list end ורכבת אחת	✂1005-2154/0,0/wav✂קובייה גדולה ורכבת אחת.
+toystore list end ושלוש בובות	✂945-2072/0,0/wav✂קובייה גדולה ושלוש בובות.
+toystore list end ושלוש מכוניות	✂940-2209/0,0/wav✂קובייה גדולה ושלוש מכוניות.
+toystore list end ושלוש סירות	✂935-2046/0,0/wav✂קובייה גדולה ושלוש סירות.
+toystore list end ושלוש קוביות	✂885-2097/0,0/wav✂בובה גדולה ושלוש קוביות.
+toystore list end ושלוש רכבות	✂945-2143/0,0/wav✂קובייה גדולה ושלוש רכבות.
+toystore list end ושלושה ברווזים	✂935-2154/0,0/wav✂שתי סירות ושלושה ברווזים.
+toystore list end ושלושה דובים	✂930-1960/0,0/wav✂שתי סירות ושלושה דובים.
+toystore list end ושלושה כדורים	✂965-2061/0,0/wav✂שתי סירות ושלושה כדורים.
+toystore list end ושלושה רובוטים	✂915-2067/0,0/wav✂שתי סירות ושלושה רובוטים.
+toystore list end ושלושה תופים	✂910-1968/0,0/wav✂שתי סירות ושלושה {tu.ˈpim|תופים}.
+toystore list end ושני ברווזים	✂965-2004/0,0/wav✂שתי סירות ושני ברווזים.
+toystore list end ושני דובים	✂915-1810/0,0/wav✂שתי סירות ושני דובים.
+toystore list end ושני כדורים	✂950-1929/0,0/wav✂שתי סירות ושני כדורים.
+toystore list end ושני רובוטים	✂920-1960/0,0/wav✂שתי סירות ושני רובוטים.
+toystore list end ושני תופים	✂915-1838/0,0/wav✂שתי סירות ושני {tu.ˈpim|תופים}.
+toystore list end ושתי בובות	✂910-1904/0,0/wav✂שתי סירות ושתי בובות.
+toystore list end ושתי מכוניות	✂910-1993/0,0/wav✂שתי סירות ושתי מכוניות.
+toystore list end ושתי סירות	✂920-1934/0,0/wav✂שתי בובות ושתי סירות.
+toystore list end ושתי קוביות	✂925-1966/0,0/wav✂שתי סירות ושתי קוביות.
+toystore list end ושתי רכבות	✂945-1996/0,0/wav✂שתי סירות ושתי רכבות.
+toystore list end ותוף אחד	✂960-1884/0,0/wav✂קובייה גדולה ותוף אחד.
+toystore list middle ארבע בובות	✂1318-2045/0,0/wav✂רובוט אחד, ארבע בובות ושלושה כדורים.
+toystore list middle ארבע מכוניות	✂1432-2270/0,0/wav✂ברווז אחד, ארבע מכוניות ושלושה כדורים.
+toystore list middle ארבע סירות	✂1392-2090/0,0/wav✂קובייה אחת, ארבע סירות ושלושה כדורים.
+toystore list middle ארבע קוביות	✂1382-2155/0,0/wav✂מכונית אחת, ארבע קוביות ושלושה כדורים.
+toystore list middle ארבע רכבות	✂1382-2165/0,0/wav✂בובה אחת, ארבע רכבות ושלושה כדורים.
+toystore list middle ארבעה ברווזים	✂1348-2345/0,0/wav✂כדור אחד, ארבעה ברווזים ושלושה דובים.
+toystore list middle ארבעה דובים	✂1232-2050/0,0/wav✂תוף אחד, ארבעה דובים ושלושה כדורים.
+toystore list middle ארבעה כדורים	✂1418-2340/0,0/wav✂סירה אחת, ארבעה כדורים ושלושה דובים.
+toystore list middle ארבעה רובוטים	✂1348-2255/0,0/wav✂{ˈdu.bi|דובי} אחד, ארבעה רובוטים ושלושה כדורים.
+toystore list middle ארבעה תופים	✂1418-2255/0,0/wav✂רכבת אחת, ארבעה {tu.ˈpim|תופים} ושלושה כדורים.
+toystore list middle בובה אחת	✂1468-2200/0,0/wav✂שלוש קוביות, בובה אחת ושלושה כדורים.
+toystore list middle ברווז אחד	✂1432-2225/0,0/wav✂שלושה דובים, ברווז אחד ושלושה כדורים.
+toystore list middle דובי אחד	✂1638-2380/0,0/wav✂שלושה ברווזים, {ˈdu.bi|דובי} אחד ושלושה כדורים.
+toystore list middle חמישה ברווזים	✂1418-2495/0,0/wav✂שני כדורים, חמישה ברווזים ושלושה דובים.
+toystore list middle חמישה דובים	✂1378-2260/0,0/wav✂שני {tu.ˈpim|תופים}, חמישה דובים ושלושה כדורים.
+toystore list middle חמישה כדורים	✂1408-2380/0,0/wav✂שתי סירות, חמישה כדורים ושלושה דובים.
+toystore list middle חמישה רובוטים	✂1388-2400/0,0/wav✂שני דובים, חמישה רובוטים ושלושה כדורים.
+toystore list middle חמישה תופים	✂1402-2315/0,0/wav✂שתי רכבות, חמישה {tu.ˈpim|תופים} ושלושה כדורים.
+toystore list middle חמש בובות	✂1452-2250/0,0/wav✂שני רובוטים, חמש בובות ושלושה כדורים.
+toystore list middle חמש מכוניות	✂1548-2465/0,0/wav✂שני ברווזים, חמש מכוניות ושלושה כדורים.
+toystore list middle חמש סירות	✂1428-2190/0,0/wav✂שתי קוביות, חמש סירות ושלושה כדורים.
+toystore list middle חמש קוביות	✂1538-2395/0,0/wav✂שתי מכוניות, חמש קוביות ושלושה כדורים.
+toystore list middle חמש רכבות	✂1428-2285/0,0/wav✂שתי בובות, חמש רכבות ושלושה כדורים.
+toystore list middle כדור אחד	✂1412-2055/0,0/wav✂שלושה {tu.ˈpim|תופים}, כדור אחד ושלושה דובים.
+toystore list middle מכונית אחת	✂1518-2265/0,0/wav✂שלושה רובוטים, מכונית אחת ושלושה כדורים.
+toystore list middle סירה אחת	✂1438-2150/0,0/wav✂שלוש רכבות, סירה אחת ושלושה כדורים.
+toystore list middle קובייה אחת	✂1402-2140/0,0/wav✂שלוש בובות, קובייה אחת ושלושה כדורים.
+toystore list middle רובוט אחד	✂1572-2295/0,0/wav✂שלוש מכוניות, רובוט אחד ושלושה כדורים.
+toystore list middle רכבת אחת	✂1392-2150/0,0/wav✂שלוש סירות, רכבת אחת ושלושה כדורים.
+toystore list middle שלוש בובות	✂1432-2270/0,0/wav✂חמש קוביות, שלוש בובות ושלושה כדורים.
+toystore list middle שלוש מכוניות	✂1638-2580/0,0/wav✂חמישה רובוטים, שלוש מכוניות ושלושה כדורים.
+toystore list middle שלוש סירות	✂1492-2290/0,0/wav✂חמש רכבות, שלוש סירות ושלושה כדורים.
+toystore list middle שלוש קוביות	✂1382-2255/0,0/wav✂חמש בובות, שלוש קוביות ושלושה כדורים.
+toystore list middle שלוש רכבות	✂1338-2220/0,0/wav✂חמש סירות, שלוש רכבות ושלושה כדורים.
+toystore list middle שלושה ברווזים	✂1482-2505/0,0/wav✂חמישה דובים, שלושה ברווזים ושלושה כדורים.
+toystore list middle שלושה דובים	✂1672-2515/0,0/wav✂חמישה ברווזים, שלושה דובים ושלושה כדורים.
+toystore list middle שלושה כדורים	✂1468-2410/0,0/wav✂חמישה {tu.ˈpim|תופים}, שלושה כדורים ושלושה דובים.
+toystore list middle שלושה רובוטים	✂1562-2530/0,0/wav✂חמש מכוניות, שלושה רובוטים ושלושה כדורים.
+toystore list middle שלושה תופים	✂1542-2405/0,0/wav✂חמישה כדורים, שלושה {tu.ˈpim|תופים} ושלושה דובים.
+toystore list middle שני ברווזים	✂1508-2390/0,0/wav✂ארבעה דובים, שני ברווזים ושלושה כדורים.
+toystore list middle שני דובים	✂1668-2405/0,0/wav✂ארבעה ברווזים, שני דובים ושלושה כדורים.
+toystore list middle שני כדורים	✂1462-2265/0,0/wav✂ארבעה {tu.ˈpim|תופים}, שני כדורים ושלושה דובים.
+toystore list middle שני רובוטים	✂1552-2365/0,0/wav✂ארבע מכוניות, שני רובוטים ושלושה כדורים.
+toystore list middle שני תופים	✂1552-2310/0,0/wav✂ארבעה כדורים, שני {tu.ˈpim|תופים} ושלושה דובים.
+toystore list middle שתי בובות	✂1442-2155/0,0/wav✂ארבע קוביות, שתי בובות ושלושה כדורים.
+toystore list middle שתי מכוניות	✂1628-2465/0,0/wav✂ארבעה רובוטים, שתי מכוניות ושלושה כדורים.
+toystore list middle שתי סירות	✂1492-2190/0,0/wav✂ארבע רכבות, שתי סירות ושלושה כדורים.
+toystore list middle שתי קוביות	✂1348-2100/0,0/wav✂ארבע בובות, שתי קוביות ושלושה כדורים.
+toystore list middle שתי רכבות	✂1342-2130/0,0/wav✂ארבע סירות, שתי רכבות ושלושה כדורים.
+toystore list middle תוף אחד	✂1518-2030/0,0/wav✂שלושה כדורים, תוף אחד ושלושה דובים.
+toystore wrong pay chose בחרתם אחת	✂0-1362/0,0✂בחרתם אחת, החבילה {ʔo.ˈla|עולה} שתיים.
+toystore wrong pay chose בחרתם אחת עשרה	✂0-1508/0,0✂בחרתם {ʔa.χat.es.ˈʁe|אחת עשרה}, החבילה {ʔo.ˈla|עולה} {ʃtejm.es.ˈʁe|שתים עשרה}.
+toystore wrong pay chose בחרתם ארבע	✂0-1318/0,0✂בחרתם ארבע, החבילה {ʔo.ˈla|עולה} חמש.
+toystore wrong pay chose בחרתם ארבע עשרה	✂0-1552/0,0✂בחרתם {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.
+toystore wrong pay chose בחרתם חמש	✂0-1428/0,0✂בחרתם חמש, החבילה {ʔo.ˈla|עולה} שש.
+toystore wrong pay chose בחרתם חמש עשרה	✂0-1598/0,0✂בחרתם {χa.meʃ.es.ˈʁe|חמש עשרה}, החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.
+toystore wrong pay chose בחרתם עשר	✂0-1398/0,0✂בחרתם {ˈʔe.seʁ|עשר}, החבילה {ʔo.ˈla|עולה} {ʔa.χat.es.ˈʁe|אחת עשרה}.
+toystore wrong pay chose בחרתם עשרים	✂0-1392/0,0✂בחרתם עשרים, החבילה {ʔo.ˈla|עולה} שתיים.
+toystore wrong pay chose בחרתם עשרים ואחת	✂0-1818/0,0✂בחרתם עשרים ואחת, החבילה {ʔo.ˈla|עולה} שלוש.
+toystore wrong pay chose בחרתם עשרים וארבע	✂0-1738/0,0✂בחרתם עשרים וארבע, החבילה {ʔo.ˈla|עולה} שש.
+toystore wrong pay chose בחרתם עשרים וחמש	✂0-1818/0,0✂בחרתם עשרים וחמש, החבילה {ʔo.ˈla|עולה} שבע.
+toystore wrong pay chose בחרתם עשרים ושלוש	✂0-1862/0,0✂בחרתם עשרים ושלוש, החבילה {ʔo.ˈla|עולה} חמש.
+toystore wrong pay chose בחרתם עשרים ושתיים	✂0-1818/0,0✂בחרתם עשרים ושתיים, החבילה {ʔo.ˈla|עולה} ארבע.
+toystore wrong pay chose בחרתם שבע	✂0-1342/0,0✂בחרתם שבע, החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.
+toystore wrong pay chose בחרתם שבע עשרה	✂0-1518/0,0✂בחרתם {ʃva.es.ˈʁe|שבע עשרה}, החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.
+toystore wrong pay chose בחרתם שלוש	✂0-1428/0,0✂בחרתם שלוש, החבילה {ʔo.ˈla|עולה} ארבע.
+toystore wrong pay chose בחרתם שלוש עשרה	✂0-1592/0,0✂בחרתם {ʃloʃ.es.ˈʁe|שלוש עשרה}, החבילה {ʔo.ˈla|עולה} {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}.
+toystore wrong pay chose בחרתם שלושים	✂0-1478/0,0✂בחרתם שלושים, החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.
+toystore wrong pay chose בחרתם שמונה	✂0-1362/0,0✂בחרתם {ʃmo.ˈne|שמונה}, החבילה {ʔo.ˈla|עולה} תשע.
+toystore wrong pay chose בחרתם שמונה עשרה	✂0-1632/0,0✂בחרתם {ʃmo.ne.es.ˈʁe|שמונה עשרה}, החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.
+toystore wrong pay chose בחרתם שש	✂0-1332/0,0✂בחרתם שש, החבילה {ʔo.ˈla|עולה} שבע.
+toystore wrong pay chose בחרתם שש עשרה	✂0-1518/0,0✂בחרתם {ʃeʃ.es.ˈʁe|שש עשרה}, החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.
+toystore wrong pay chose בחרתם שתיים	✂0-1442/0,0✂בחרתם שתיים, החבילה {ʔo.ˈla|עולה} שלוש.
+toystore wrong pay chose בחרתם שתים עשרה	✂0-1558/0,0✂בחרתם {ʃtejm.es.ˈʁe|שתים עשרה}, החבילה {ʔo.ˈla|עולה} {ʃloʃ.es.ˈʁe|שלוש עשרה}.
+toystore wrong pay chose בחרתם תשע	✂0-1362/0,0✂בחרתם תשע, החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.
+toystore wrong pay chose בחרתם תשע עשרה	✂0-1428/0,0✂בחרתם {tʃa.es.ˈʁe|תשע עשרה}, החבילה {ʔo.ˈla|עולה} עשרים.
+toystore wrong pay costs החבילה עולה אחת עשרה	✂1578-3096/0,0✂בחרתם {ʃva.es.ˈʁe|שבע עשרה}, החבילה {ʔo.ˈla|עולה} {ʔa.χat.es.ˈʁe|אחת עשרה}.
+toystore wrong pay costs החבילה עולה ארבע	✂1412-2759/0,0✂בחרתם {ˈʔe.seʁ|עשר}, החבילה {ʔo.ˈla|עולה} ארבע.
+toystore wrong pay costs החבילה עולה ארבע עשרה	✂1492-3071/0,0✂בחרתם עשרים, החבילה {ʔo.ˈla|עולה} {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}.
+toystore wrong pay costs החבילה עולה חמש	✂1562-3061/0,0✂בחרתם {ʔa.χat.es.ˈʁe|אחת עשרה}, החבילה {ʔo.ˈla|עולה} חמש.
+toystore wrong pay costs החבילה עולה חמש עשרה	✂1888-3422/0,0✂בחרתם עשרים ואחת, החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.
+toystore wrong pay costs החבילה עולה עשר	✂1578-2980/0,0✂בחרתם {ʃeʃ.es.ˈʁe|שש עשרה}, החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.
+toystore wrong pay costs החבילה עולה עשרים	✂1538-2993/0,0✂בחרתם שלושים, החבילה {ʔo.ˈla|עולה} עשרים.
+toystore wrong pay costs החבילה עולה שבע	✂1588-2903/0,0✂בחרתם {ʃloʃ.es.ˈʁe|שלוש עשרה}, החבילה {ʔo.ˈla|עולה} שבע.
+toystore wrong pay costs החבילה עולה שבע עשרה	✂1912-3409/0,0✂בחרתם עשרים ושלוש, החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.
+toystore wrong pay costs החבילה עולה שלוש	✂1422-2955/0,0✂בחרתם תשע, החבילה {ʔo.ˈla|עולה} שלוש.
+toystore wrong pay costs החבילה עולה שלוש עשרה	✂1488-3053/0,0✂בחרתם {tʃa.es.ˈʁe|תשע עשרה}, החבילה {ʔo.ˈla|עולה} {ʃloʃ.es.ˈʁe|שלוש עשרה}.
+toystore wrong pay costs החבילה עולה שמונה	✂1562-2915/0,0✂בחרתם {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.
+toystore wrong pay costs החבילה עולה שמונה עשרה	✂1828-3409/0,0✂בחרתם עשרים וארבע, החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.
+toystore wrong pay costs החבילה עולה שש	✂1618-3005/0,0✂בחרתם {ʃtejm.es.ˈʁe|שתים עשרה}, החבילה {ʔo.ˈla|עולה} שש.
+toystore wrong pay costs החבילה עולה שש עשרה	✂1888-3334/0,0✂בחרתם עשרים ושתיים, החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.
+toystore wrong pay costs החבילה עולה שתיים	✂1402-2830/0,0✂בחרתם {ʃmo.ˈne|שמונה}, החבילה {ʔo.ˈla|עולה} שתיים.
+toystore wrong pay costs החבילה עולה שתים עשרה	✂1678-3209/0,0✂בחרתם {ʃmo.ne.es.ˈʁe|שמונה עשרה}, החבילה {ʔo.ˈla|עולה} {ʃtejm.es.ˈʁe|שתים עשרה}.
+toystore wrong pay costs החבילה עולה תשע	✂1632-3009/0,0✂בחרתם {χa.meʃ.es.ˈʁe|חמש עשרה}, החבילה {ʔo.ˈla|עולה} תשע.
+toystore wrong pay costs החבילה עולה תשע עשרה	✂1918-3415/0,0✂בחרתם עשרים וחמש, החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.

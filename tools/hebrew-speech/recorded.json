@@ -39,6 +39,10 @@
   "text": "חרב",
   "voice": "he-IL-HilaNeural"
  },
+ "he-03e1cadddead.mp3": {
+  "text": "שלוש רכבות",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-03fdffb57de5.mp3": {
   "text": "לשתות",
   "voice": "he-IL-HilaNeural"
@@ -59,8 +63,16 @@
   "text": "וילון",
   "voice": "he-IL-HilaNeural"
  },
+ "he-049d703b428b.mp3": {
+  "text": "שש ועוד אחת זה שבע, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-04ccbfb47943.mp3": {
   "text": "ארבע",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-04d3f86edb32.mp3": {
+  "text": "{liχ.ˈtsu|לחצו} על המטבעות המתאימים כדי לשלם.",
   "voice": "he-IL-HilaNeural"
  },
  "he-04d865c2f755.mp3": {
@@ -69,6 +81,10 @@
  },
  "he-051191a20eb4.mp3": {
   "text": "לשמוע",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-05212c5f0dd0.mp3": {
+  "text": "שני דובים",
   "voice": "he-IL-HilaNeural"
  },
  "he-05241b728209.mp3": {
@@ -83,8 +99,16 @@
   "text": "ארטישוק ירושלמי",
   "voice": "he-IL-HilaNeural"
  },
+ "he-05afcda83092.wav": {
+  "text": "✂1348-2255/0,0/wav✂{ˈdu.bi|דובי} אחד, ארבעה רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-05e665fe11ef.mp3": {
   "text": "מונית",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-065d0d2d4c1d.wav": {
+  "text": "✂0-920/0,0/wav✂קובייה אחת ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-0679b95a1de6.mp3": {
@@ -105,6 +129,10 @@
  },
  "he-069ebe662dd9.mp3": {
   "text": "גלידה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-06a407a3a90b.mp3": {
+  "text": "✂1578-2980/0,0✂בחרתם {ʃeʃ.es.ˈʁe|שש עשרה}, החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-06bc99c37200.mp3": {
@@ -135,6 +163,10 @@
   "text": "תשעים",
   "voice": "he-IL-HilaNeural"
  },
+ "he-077a2c2daa48.wav": {
+  "text": "✂0-1145/0,0/wav✂שלושה כדורים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-07813c93a536.mp3": {
   "text": "שמיר",
   "voice": "he-IL-HilaNeural"
@@ -149,6 +181,10 @@
  },
  "he-083792c4f32e.mp3": {
   "text": "חֵית",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-083a4846906c.mp3": {
+  "text": "צריך חמש קוביות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-084d2b835c30.mp3": {
@@ -187,6 +223,10 @@
   "text": "לילך",
   "voice": "he-IL-HilaNeural"
  },
+ "he-09e51e812e89.wav": {
+  "text": "✂0-1055/0,0/wav✂ארבעה {tu.ˈpim|תופים} ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-09f29ca6cdcd.mp3": {
   "text": "29 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
@@ -195,12 +235,20 @@
   "text": "חוקר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-0a36e9c66234.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-0a60c4d45bf7.mp3": {
   "text": "שבע",
   "voice": "he-IL-HilaNeural"
  },
  "he-0aca74456d05.mp3": {
   "text": "מחשב נייד",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-0b37bd2e6776.wav": {
+  "text": "✂960-2015/0,0/wav✂קובייה גדולה {ve.ˈdu.bi|ודובי} אחד.",
   "voice": "he-IL-HilaNeural"
  },
  "he-0b490b5e6e4a.mp3": {
@@ -271,6 +319,14 @@
   "text": "קיווי",
   "voice": "he-IL-HilaNeural"
  },
+ "he-0dc5f91ad708.wav": {
+  "text": "✂915-1810/0,0/wav✂שתי סירות ושני דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-0df1b532420f.mp3": {
+  "text": "צריך ארבע מכוניות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-0e06816e6e47.mp3": {
   "text": "{biχ.ˈʁu|בחרו} תרגול כדי להתחיל",
   "voice": "he-IL-HilaNeural"
@@ -291,6 +347,10 @@
   "text": "הסוואה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-0f586acd7177.mp3": {
+  "text": "שלוש קוביות",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-0f5d3d241877.mp3": {
   "text": "39 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
@@ -303,8 +363,20 @@
   "text": "מדף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-0f764df662c5.mp3": {
+  "text": "תשע ועוד ארבע זה {ʃloʃ.es.ˈʁe|שלוש עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-0f8b43be14ae.mp3": {
   "text": "אלפיים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-107ca26fe81d.wav": {
+  "text": "✂1348-2100/0,0/wav✂ארבע בובות, שתי קוביות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-10819f5446ef.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-1096cec3625e.mp3": {
@@ -315,8 +387,20 @@
   "text": "ספרדית",
   "voice": "he-IL-HilaNeural"
  },
+ "he-10da466491e8.mp3": {
+  "text": "✂1538-2993/0,0✂בחרתם שלושים, החבילה {ʔo.ˈla|עולה} עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-10dbd5953258.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ʃloʃ.es.ˈʁe|שלוש עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-10df4a306a24.mp3": {
   "text": "אקלים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-110c04ebbb11.mp3": {
+  "text": "שתי סירות",
   "voice": "he-IL-HilaNeural"
  },
  "he-115135a9e691.mp3": {
@@ -335,8 +419,20 @@
   "text": "טבע",
   "voice": "he-IL-HilaNeural"
  },
+ "he-11ad55a07328.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} שתיים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-11c47fbf32a1.mp3": {
+  "text": "ארבעה דובים",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-11fd3f531027.mp3": {
   "text": "32 ת'שובות נכונות ברצף",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1242716230e4.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-12c8a66e7cdf.mp3": {
@@ -367,12 +463,28 @@
   "text": "שְׂרֵפַת יַעַר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1438e4607f65.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} פחות חמש שווה חמש. כל הכבוד!",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-14696c819640.mp3": {
   "text": "שחקן",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1469ceb54488.wav": {
+  "text": "✂0-1095/0,0/wav✂שתי מכוניות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-147fcf251d7d.mp3": {
+  "text": "שני כדורים",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-14bd30b4406f.mp3": {
   "text": "יפנית",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-151264dcae02.wav": {
+  "text": "✂0-1270/0,0/wav✂שלושה ברווזים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-1515d54a9135.mp3": {
@@ -399,12 +511,32 @@
   "text": "תשע",
   "voice": "he-IL-HilaNeural"
  },
+ "he-164c0e1ce593.wav": {
+  "text": "✂0-1518/0,0/wav✂שלושה כדורים, תוף אחד ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-16887219d072.mp3": {
+  "text": "✂1912-3409/0,0✂בחרתם עשרים ושלוש, החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-16e6e02cf980.mp3": {
   "text": "מצגת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-175f11d85bb9.mp3": {
+  "text": "{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד ארבע זה עשרים ושתיים, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1774bb5f6e70.mp3": {
   "text": "דצמבר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-179d3458014e.mp3": {
+  "text": "שני {tu.ˈpim|תופים}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-17a646cbbefb.mp3": {
+  "text": "צריך חמישה {tu.ˈpim|תופים}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-17b878f4e124.mp3": {
@@ -435,6 +567,10 @@
   "text": "להחליט",
   "voice": "he-IL-HilaNeural"
  },
+ "he-18ad756a38a6.mp3": {
+  "text": "צריך ארבעה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1916466515c3.mp3": {
   "text": "לעצור",
   "voice": "he-IL-HilaNeural"
@@ -447,6 +583,14 @@
   "text": "נאגטס עוף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-198b381b6c89.wav": {
+  "text": "✂0-985/0,0/wav✂שתי קוביות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-19afd8cff338.mp3": {
+  "text": "צריך ארבעה רובוטים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-19ec8d1b8533.mp3": {
   "text": "{miχˈse|מכסה}",
   "voice": "he-IL-HilaNeural"
@@ -455,12 +599,20 @@
   "text": "כסף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1a42b6766f91.wav": {
+  "text": "✂0-1382/0,0/wav✂מכונית אחת, ארבע קוביות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1a5f30405a3a.mp3": {
   "text": "{ˈsabʁes|סברס}",
   "voice": "he-IL-HilaNeural"
  },
  "he-1a6f61907252.mp3": {
   "text": "{gʁe.ˈʁu|גררו} את האותיות לפי הסדר הנכון כדי להרכיב את המילה שמופיעה.\n{na.ˈsu|נסו} להבקיע גול {ne.ˈged ˈmi.nɪk|נגד מיניק} עם {kol|כל} {ʔot|אות}.\nאות נכונה וגם גול תעניק נקודה אחת לכם!\nאות לא נכונה, וללא גול, תעניק נקודה אחת {le.ˈmi.nɪk|למיניק}!\n{liχ.ˈtsu|לחצו} על הכפתור להתחיל על מנת להתחיל את המשחק. בהצלחה!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1a7220008c0b.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} שלוש.",
   "voice": "he-IL-HilaNeural"
  },
  "he-1a75494cb7bf.mp3": {
@@ -475,6 +627,18 @@
   "text": "צהוב",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1acd51935004.wav": {
+  "text": "✂910-1904/0,0/wav✂שתי סירות ושתי בובות.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1afae7b8d5bd.wav": {
+  "text": "✂0-1260/0,0/wav✂ארבעה ברווזים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1b0773dd81b1.wav": {
+  "text": "✂0-1348/0,0/wav✂כדור אחד, ארבעה ברווזים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1b1a3e72179f.mp3": {
   "text": "מחומש",
   "voice": "he-IL-HilaNeural"
@@ -487,8 +651,16 @@
   "text": "הופעה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1b3bd7a609d6.wav": {
+  "text": "✂0-870/0,0/wav✂{ˈdu.bi|דובי} אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1b5ed7b60b89.mp3": {
   "text": "כוננית ספרים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1b657aec038c.mp3": {
+  "text": "חמש רכבות",
   "voice": "he-IL-HilaNeural"
  },
  "he-1bb60018b830.mp3": {
@@ -507,12 +679,24 @@
   "text": "אקורדיון",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1c40f98877cb.wav": {
+  "text": "✂1428-2190/0,0/wav✂שתי קוביות, חמש סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1c77cbdb9453.wav": {
+  "text": "✂0-1468/0,0/wav✂חמישה {tu.ˈpim|תופים}, שלושה כדורים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1c96b9bd9d3e.mp3": {
   "text": "שיחה",
   "voice": "he-IL-HilaNeural"
  },
  "he-1cb2bffb036c.mp3": {
   "text": "מנעול",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1cb5db17bf37.mp3": {
+  "text": "צריך שלושה רובוטים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-1cce5f98e0ac.mp3": {
@@ -547,24 +731,52 @@
   "text": "מְרַכֵּךְ שֵׂעָר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1e1bf104af37.wav": {
+  "text": "✂0-1412/0,0/wav✂שלושה {tu.ˈpim|תופים}, כדור אחד ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1e982179993c.mp3": {
   "text": "איזון",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1ebfc863d3af.mp3": {
+  "text": "שש ועוד {ˈʔe.seʁ|עשר} זה {ʃeʃ.es.ˈʁe|שש עשרה}, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-1ec70fbff7a1.mp3": {
   "text": "לגלות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1ecb39b3ce60.wav": {
+  "text": "✂0-1382/0,0/wav✂חמש בובות, שלוש קוביות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1ecb4a8f945d.mp3": {
   "text": "עין",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1ef713160fca.wav": {
+  "text": "✂0-1160/0,0/wav✂חמש מכוניות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-1efd846a06b7.mp3": {
   "text": "פריסקופ",
   "voice": "he-IL-HilaNeural"
  },
+ "he-1f11db8f6be5.wav": {
+  "text": "✂0-1392/0,0/wav✂קובייה אחת, ארבע סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1f1622c33549.wav": {
+  "text": "✂940-2209/0,0/wav✂קובייה גדולה ושלוש מכוניות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-1f246e686f61.mp3": {
   "text": "{ˈpodkast|פודקאסט}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-1f6630ef337d.wav": {
+  "text": "✂1418-2255/0,0/wav✂רכבת אחת, ארבעה {tu.ˈpim|תופים} ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-1f703ea74cf5.mp3": {
@@ -593,6 +805,10 @@
  },
  "he-207d9f17b0f9.mp3": {
   "text": "לב",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-20c3f74953fe.wav": {
+  "text": "✂1382-2155/0,0/wav✂מכונית אחת, ארבע קוביות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-20c87c43ed87.mp3": {
@@ -631,6 +847,10 @@
   "text": "לא",
   "voice": "he-IL-HilaNeural"
  },
+ "he-21c99e1663a9.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} שבע.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-221855bc8b56.mp3": {
   "text": "צומת",
   "voice": "he-IL-HilaNeural"
@@ -651,8 +871,16 @@
   "text": "לשבת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-22fd3225b034.wav": {
+  "text": "✂1552-2365/0,0/wav✂ארבע מכוניות, שני רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-235f1632f745.mp3": {
   "text": "גליל",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-23b2c5e30013.wav": {
+  "text": "✂0-1388/0,0/wav✂שני דובים, חמישה רובוטים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-23c1e0bab8a1.mp3": {
@@ -661,6 +889,14 @@
  },
  "he-23e255b354ea.mp3": {
   "text": "אוטובוס",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-23eb66ee31ed.mp3": {
+  "text": "עשרים פחות {ˈʔe.seʁ|עשר} שווה {ˈʔe.seʁ|עשר}. כל הכבוד!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-23f0619c14aa.wav": {
+  "text": "✂1338-2220/0,0/wav✂חמש סירות, שלוש רכבות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-23fe354a83e2.mp3": {
@@ -673,6 +909,10 @@
  },
  "he-243141d7ed3e.mp3": {
   "text": "כיסא",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2469a9fc858b.mp3": {
+  "text": "שש ועוד שתיים זה {ʃmo.ˈne|שמונה}, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-24dd7488fe6c.mp3": {
@@ -695,8 +935,16 @@
   "text": "משמרת התנדבות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-25be428203b8.mp3": {
+  "text": "בובה אחת",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-25c8450b9c93.mp3": {
   "text": "לחוץ",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-25d4bf60135f.mp3": {
+  "text": "צריך ארבע בובות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-25fd43cdc67c.mp3": {
@@ -707,6 +955,10 @@
   "text": "בטטה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-262f634386f3.mp3": {
+  "text": "שלושה ברווזים",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-263a5cdc9f59.mp3": {
   "text": "בורדו",
   "voice": "he-IL-HilaNeural"
@@ -715,12 +967,24 @@
   "text": "אנדיב",
   "voice": "he-IL-HilaNeural"
  },
+ "he-26739e2e5976.mp3": {
+  "text": "צריך מכונית אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-267c44171e52.wav": {
+  "text": "✂0-1492/0,0/wav✂חמש רכבות, שלוש סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-26814fff7c68.mp3": {
   "text": "כוס",
   "voice": "he-IL-HilaNeural"
  },
  "he-26fbb23f206e.mp3": {
   "text": "טֵת",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2709d12c8314.mp3": {
+  "text": "ארבעה {tu.ˈpim|תופים}",
   "voice": "he-IL-HilaNeural"
  },
  "he-275f0882cdf4.mp3": {
@@ -735,12 +999,32 @@
   "text": "קומקוואט (תפוז סיני)",
   "voice": "he-IL-HilaNeural"
  },
+ "he-27d1184130de.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} פחות תשע שווה אחת. כל הכבוד!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-27eb41fc5e79.mp3": {
+  "text": "✂0-1508/0,0✂בחרתם {ʔa.χat.es.ˈʁe|אחת עשרה}, החבילה {ʔo.ˈla|עולה} {ʃtejm.es.ˈʁe|שתים עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-27ffec8165fa.mp3": {
   "text": "כלל",
   "voice": "he-IL-HilaNeural"
  },
  "he-280245d33ff4.mp3": {
   "text": "שומר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-284f42f3fffc.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-289b674cabfb.mp3": {
+  "text": "{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד שלוש זה עשרים ואחת, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-28e166b8f583.wav": {
+  "text": "✂0-980/0,0/wav✂חמש סירות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-29053d742cca.mp3": {
@@ -755,6 +1039,10 @@
   "text": "נורווגיה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-29782b1d0862.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} חמש.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-2a064daea9ee.mp3": {
   "text": "טייס",
   "voice": "he-IL-HilaNeural"
@@ -767,6 +1055,26 @@
   "text": "מרק עוף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-2ad53711ae92.wav": {
+  "text": "✂965-2061/0,0/wav✂שתי סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2b1d0ad0bd88.mp3": {
+  "text": "צריך שלוש מכוניות.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2bc5aced3c76.mp3": {
+  "text": "צריך ברווז אחד.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2bd1e2f87ff1.wav": {
+  "text": "✂1432-2225/0,0/wav✂שלושה דובים, ברווז אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2c20f39da641.mp3": {
+  "text": "✂1632-3009/0,0✂בחרתם {χa.meʃ.es.ˈʁe|חמש עשרה}, החבילה {ʔo.ˈla|עולה} תשע.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-2c21cb6b07c0.mp3": {
   "text": "מוזיקאי",
   "voice": "he-IL-HilaNeural"
@@ -777,6 +1085,10 @@
  },
  "he-2c4929204e65.mp3": {
   "text": "נחש",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2c5b4b7f3e4b.mp3": {
+  "text": "תוף אחד",
   "voice": "he-IL-HilaNeural"
  },
  "he-2c81e8d1ab13.mp3": {
@@ -795,12 +1107,20 @@
   "text": "צִיאָן",
   "voice": "he-IL-HilaNeural"
  },
+ "he-2dbb9ec0e789.mp3": {
+  "text": "צריך סירה אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-2ddc2588f790.mp3": {
   "text": "זיהום",
   "voice": "he-IL-HilaNeural"
  },
  "he-2e12de063a85.mp3": {
   "text": "לבחור",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2e2382e9925b.mp3": {
+  "text": "ארבע קוביות",
   "voice": "he-IL-HilaNeural"
  },
  "he-2e257602b091.mp3": {
@@ -819,12 +1139,40 @@
   "text": "31 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-2efe62aefb43.mp3": {
+  "text": "✂1562-3061/0,0✂בחרתם {ʔa.χat.es.ˈʁe|אחת עשרה}, החבילה {ʔo.ˈla|עולה} חמש.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-2f190b97c053.mp3": {
+  "text": "כל הכבוד! עזרתם {le.ˈmi.nɪk|למיניק} להשלים את הגשר!",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-2f509ffd731f.mp3": {
   "text": "קשר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-2fd888c9e114.wav": {
+  "text": "✂0-1045/0,0/wav✂ארבע קוביות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-3006e5a6417c.wav": {
+  "text": "✂0-1075/0,0/wav✂חמש רכבות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-300ea5305e29.mp3": {
   "text": "צהריים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-3075450b96b8.mp3": {
+  "text": "{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים וחמש, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-30bc85220e3d.wav": {
+  "text": "✂930-2065/0,0/wav✂קובייה גדולה וחמישה {tu.ˈpim|תופים}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-31489c74b4f6.wav": {
+  "text": "✂1408-2380/0,0/wav✂שתי סירות, חמישה כדורים ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-3149c4efc408.mp3": {
@@ -835,6 +1183,10 @@
   "text": "להתראות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-317e9259044c.mp3": {
+  "text": "צריך שני {tu.ˈpim|תופים}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-3192f46302e3.mp3": {
   "text": "עשרים",
   "voice": "he-IL-HilaNeural"
@@ -843,8 +1195,20 @@
   "text": "סהר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-32615674f133.mp3": {
+  "text": "תשע ועוד חמש זה {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-3266ebdb4f7a.mp3": {
+  "text": "✂0-1362/0,0✂בחרתם {ʃmo.ˈne|שמונה}, החבילה {ʔo.ˈla|עולה} תשע.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-326c8cab2207.mp3": {
   "text": "שעה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-327f1b01d201.wav": {
+  "text": "✂0-1428/0,0/wav✂שתי בובות, חמש רכבות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-32f313830a19.mp3": {
@@ -927,8 +1291,20 @@
   "text": "לוח",
   "voice": "he-IL-HilaNeural"
  },
+ "he-360425787805.wav": {
+  "text": "✂935-2046/0,0/wav✂קובייה גדולה וחמש סירות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-3640a6f4549d.mp3": {
   "text": "קרוב",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-36a306b2c65a.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-36d6ef3e55e1.wav": {
+  "text": "✂1542-2405/0,0/wav✂חמישה כדורים, שלושה {tu.ˈpim|תופים} ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-3711b2fc8ed1.mp3": {
@@ -939,8 +1315,20 @@
   "text": "חייט",
   "voice": "he-IL-HilaNeural"
  },
+ "he-37484e4b12d3.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} שש.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-37585851ebbe.mp3": {
   "text": "בז'",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-3766c60dac46.mp3": {
+  "text": "✂0-1362/0,0✂בחרתם תשע, החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-37848318ce0a.mp3": {
+  "text": "✂1492-3071/0,0✂בחרתם עשרים, החבילה {ʔo.ˈla|עולה} {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-37adf077158c.mp3": {
@@ -957,6 +1345,14 @@
  },
  "he-38a4f63046ce.mp3": {
   "text": "כָּרִישׁ",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-38ae2f8f255b.wav": {
+  "text": "✂1538-2395/0,0/wav✂שתי מכוניות, חמש קוביות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-390c0ebda7be.mp3": {
+  "text": "תשע ועוד שתיים זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-3916f2b8bc1b.mp3": {
@@ -983,6 +1379,10 @@
   "text": "בתוך",
   "voice": "he-IL-HilaNeural"
  },
+ "he-39fa6db6629e.wav": {
+  "text": "✂950-2143/0,0/wav✂קובייה גדולה וחמש רכבות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-3a45fb123780.mp3": {
   "text": "ברוקוליני",
   "voice": "he-IL-HilaNeural"
@@ -1003,6 +1403,10 @@
   "text": "תקציב",
   "voice": "he-IL-HilaNeural"
  },
+ "he-3be95a54ac76.wav": {
+  "text": "✂0-1402/0,0/wav✂שלוש בובות, קובייה אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-3c25db819a84.mp3": {
   "text": "חמש מאות",
   "voice": "he-IL-HilaNeural"
@@ -1013,6 +1417,10 @@
  },
  "he-3cbd9a420511.mp3": {
   "text": "אוצר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-3d049223a83f.mp3": {
+  "text": "ארבע סירות",
   "voice": "he-IL-HilaNeural"
  },
  "he-3d35beccc74f.mp3": {
@@ -1029,6 +1437,10 @@
  },
  "he-3d6d271c5f44.mp3": {
   "text": "העלאה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-3da1898c36af.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} ועוד אחת זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-3daa8e12f247.mp3": {
@@ -1071,6 +1483,10 @@
   "text": "אוסטרליה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-4071335cfe06.mp3": {
+  "text": "{ʃeʃ.es.ˈʁe|שש עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים ושש, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-407d77fb48d3.mp3": {
   "text": "אופנוע",
   "voice": "he-IL-HilaNeural"
@@ -1087,6 +1503,10 @@
   "text": "גורם",
   "voice": "he-IL-HilaNeural"
  },
+ "he-4122041e3a9a.wav": {
+  "text": "✂0-1040/0,0/wav✂שני כדורים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-4124bd4ecf46.mp3": {
   "text": "פירמידה",
   "voice": "he-IL-HilaNeural"
@@ -1097,6 +1517,10 @@
  },
  "he-4175f994b606.mp3": {
   "text": "כן",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4188f01778b5.wav": {
+  "text": "✂0-1432/0,0/wav✂ברווז אחד, ארבע מכוניות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-41910945ec3f.mp3": {
@@ -1123,12 +1547,24 @@
   "text": "כתר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-429abc07f673.wav": {
+  "text": "✂0-1628/0,0/wav✂ארבעה רובוטים, שתי מכוניות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-42b60a4a95d7.mp3": {
   "text": "42 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
  "he-430647b02b55.mp3": {
   "text": "כדור כדורגל",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-431499d5a0c2.wav": {
+  "text": "✂0-1408/0,0/wav✂שתי סירות, חמישה כדורים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-43297959a605.wav": {
+  "text": "✂0-1442/0,0/wav✂ארבע קוביות, שתי בובות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-43419073247c.mp3": {
@@ -1147,6 +1583,10 @@
   "text": "יער",
   "voice": "he-IL-HilaNeural"
  },
+ "he-43cee138de21.wav": {
+  "text": "✂0-1090/0,0/wav✂שני רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-44577adffac7.mp3": {
   "text": "ארצות הברית",
   "voice": "he-IL-HilaNeural"
@@ -1163,8 +1603,16 @@
   "text": "יום",
   "voice": "he-IL-HilaNeural"
  },
+ "he-45a0cc138403.wav": {
+  "text": "✂950-1953/0,0/wav✂קובייה גדולה {ve.ka.ˈduʁ|וכדור} אחד.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-45bd94e2ebd7.mp3": {
   "text": "תוצאה שווה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-45c85d9ff3ce.wav": {
+  "text": "✂0-1418/0,0/wav✂סירה אחת, ארבעה כדורים ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-45ded9982af5.mp3": {
@@ -1231,8 +1679,20 @@
   "text": "הגדרות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-47e3e780ac2b.mp3": {
+  "text": "עשרים פחות {ʃva.es.ˈʁe|שבע עשרה} שווה שלוש. כל הכבוד!",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-47e46d896d88.mp3": {
   "text": "הצלחה!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-484eb211f4c1.wav": {
+  "text": "✂1428-2285/0,0/wav✂שתי בובות, חמש רכבות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4869ea0ea025.wav": {
+  "text": "✂0-1175/0,0/wav✂שלושה רובוטים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-48a30d0b9bdd.mp3": {
@@ -1247,8 +1707,24 @@
   "text": "בעל",
   "voice": "he-IL-HilaNeural"
  },
+ "he-4949ee8f528a.mp3": {
+  "text": "שלוש מכוניות",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-496313bf09c5.mp3": {
+  "text": "{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד חמש זה עשרים ושלוש, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-49ddd4448b3b.mp3": {
   "text": "מרק",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-49fefd9940d3.wav": {
+  "text": "✂0-1095/0,0/wav✂ארבע רכבות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4a2b0d94ab9c.wav": {
+  "text": "✂0-1338/0,0/wav✂חמש סירות, שלוש רכבות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-4a5318ba850e.mp3": {
@@ -1259,8 +1735,24 @@
   "text": "מאה שנה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-4a893483a289.wav": {
+  "text": "✂0-1392/0,0/wav✂שלוש סירות, רכבת אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4a8b35a2ce70.mp3": {
+  "text": "✂0-1598/0,0✂בחרתם {χa.meʃ.es.ˈʁe|חמש עשרה}, החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-4b51f0acef0f.mp3": {
   "text": "במורד",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4b9ec9c4d46b.wav": {
+  "text": "✂0-1428/0,0/wav✂שתי קוביות, חמש סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4ba73245ecdf.mp3": {
+  "text": "שתי קוביות",
   "voice": "he-IL-HilaNeural"
  },
  "he-4bb3f1a9b006.mp3": {
@@ -1269,6 +1761,14 @@
  },
  "he-4c0a7f0d11f6.mp3": {
   "text": "אחים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4c2e305ffbcc.mp3": {
+  "text": "✂0-1442/0,0✂בחרתם שתיים, החבילה {ʔo.ˈla|עולה} שלוש.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4c6bd707af1f.wav": {
+  "text": "✂1432-2270/0,0/wav✂ברווז אחד, ארבע מכוניות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-4c6f65a6d606.mp3": {
@@ -1319,6 +1819,14 @@
   "text": "אחריות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-4f703a4728a1.wav": {
+  "text": "✂1442-2155/0,0/wav✂ארבע קוביות, שתי בובות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-4fe10f30be07.mp3": {
+  "text": "צריך שלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-4fed52396bad.mp3": {
   "text": "כחול כהה",
   "voice": "he-IL-HilaNeural"
@@ -1335,12 +1843,20 @@
   "text": "רשימת בדיקה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-513ebe007569.wav": {
+  "text": "✂0-1255/0,0/wav✂חמישה כדורים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-513fca188caf.mp3": {
   "text": "יוֹד",
   "voice": "he-IL-HilaNeural"
  },
  "he-5156cb6b26be.mp3": {
   "text": "חציל",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-515766ca2446.mp3": {
+  "text": "צריך ארבעה {tu.ˈpim|תופים}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-517ddcc75f8b.mp3": {
@@ -1371,12 +1887,24 @@
   "text": "פסולת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-5241f3d47490.wav": {
+  "text": "✂920-2168/0,0/wav✂קובייה גדולה וחמישה ברווזים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-52b0a52d2336.mp3": {
   "text": "אורז",
   "voice": "he-IL-HilaNeural"
  },
  "he-536610218ee3.mp3": {
   "text": "אוזן",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-537a64b6483e.wav": {
+  "text": "✂0-710/0,0/wav✂תוף אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-539c231f414c.mp3": {
+  "text": "✂1678-3209/0,0✂בחרתם {ʃmo.ne.es.ˈʁe|שמונה עשרה}, החבילה {ʔo.ˈla|עולה} {ʃtejm.es.ˈʁe|שתים עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-53b4e5eab088.mp3": {
@@ -1391,20 +1919,44 @@
   "text": "חברים",
   "voice": "he-IL-HilaNeural"
  },
+ "he-54a1b34626d3.wav": {
+  "text": "✂0-1518/0,0/wav✂שלושה רובוטים, מכונית אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-54d18e8765b6.mp3": {
   "text": "כבוד",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-54d82ee5362c.wav": {
+  "text": "✂0-980/0,0/wav✂שלוש סירות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-54de76e31cbc.mp3": {
   "text": "אוֹפֶה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-54e6bcec312d.mp3": {
+  "text": "{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד שלוש זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-55112e86f63a.mp3": {
   "text": "כרוּב",
   "voice": "he-IL-HilaNeural"
  },
+ "he-55513fc7ae79.mp3": {
+  "text": "שתי רכבות",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-555718afd1b8.wav": {
+  "text": "✂0-1195/0,0/wav✂ארבעה כדורים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-558842c78485.mp3": {
   "text": "ירוק כהה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-560cb2e44b80.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} ועוד שתיים זה {ʃtejm.es.ˈʁe|שתים עשרה}, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-562b7d18ec1b.mp3": {
@@ -1415,6 +1967,10 @@
   "text": "שיחה מעמיקה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-5695d9b4680e.mp3": {
+  "text": "צריך חמש סירות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-569e7c0b8566.mp3": {
   "text": "זמן מסך",
   "voice": "he-IL-HilaNeural"
@@ -1423,12 +1979,20 @@
   "text": "ברומטר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-56c957b28520.mp3": {
+  "text": "שבע ועוד חמש זה {ʃtejm.es.ˈʁe|שתים עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-571dd4173f10.mp3": {
   "text": "רֶשׁוּת",
   "voice": "he-IL-HilaNeural"
  },
  "he-572c44919ce6.mp3": {
   "text": "טבח",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-5738be9f2467.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-5753f8a062ad.mp3": {
@@ -1447,12 +2011,24 @@
   "text": "צאצא",
   "voice": "he-IL-HilaNeural"
  },
+ "he-57e6a0ce36c9.mp3": {
+  "text": "{ʃva.es.ˈʁe|שבע עשרה} ועוד ארבע זה עשרים ואחת, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-5845ba28e399.wav": {
+  "text": "✂0-975/0,0/wav✂רכבת אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-584d707b58e0.mp3": {
   "text": "קהילה",
   "voice": "he-IL-HilaNeural"
  },
  "he-5895c82ddf4b.mp3": {
   "text": "נהג",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-58981af0745a.mp3": {
+  "text": "{ʃmo.ˈne|שמונה} ועוד {ˈʔe.seʁ|עשר} זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-589d616f0e3f.mp3": {
@@ -1467,8 +2043,20 @@
   "text": "בית גידול",
   "voice": "he-IL-HilaNeural"
  },
+ "he-59251f269e7a.mp3": {
+  "text": "רובוט אחד",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-59396e3729be.mp3": {
   "text": "בפנים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-5970b65a0950.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ʃtejm.es.ˈʁe|שתים עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-597df07b181a.mp3": {
+  "text": "צריך חמש בובות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-59c1d0bafb69.mp3": {
@@ -1487,16 +2075,32 @@
   "text": "38 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-5a0605ac66d6.mp3": {
+  "text": "צריך חמישה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-5a0e67198078.mp3": {
   "text": "עיתונאית",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-5a14293df6f3.wav": {
+  "text": "✂1348-2345/0,0/wav✂כדור אחד, ארבעה ברווזים ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-5a15099cb651.mp3": {
   "text": "פרויקט",
   "voice": "he-IL-HilaNeural"
  },
+ "he-5a46e054f11a.mp3": {
+  "text": "✂0-1342/0,0✂בחרתם שבע, החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-5a569168c3b5.mp3": {
   "text": "עשר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-5a8c66074281.wav": {
+  "text": "✂1392-2090/0,0/wav✂קובייה אחת, ארבע סירות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-5abe395b56ea.mp3": {
@@ -1509,6 +2113,10 @@
  },
  "he-5b681dee8b28.mp3": {
   "text": "חמישים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-5b906e8f4996.mp3": {
+  "text": "צריך שלושה ברווזים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-5bb29cea0ee6.mp3": {
@@ -1531,6 +2139,10 @@
   "text": "אזהרה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-5cd3ae050dc8.wav": {
+  "text": "✂0-1265/0,0/wav✂חמישה רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-5cd902b712e1.mp3": {
   "text": "עכבר",
   "voice": "he-IL-HilaNeural"
@@ -1545,6 +2157,10 @@
  },
  "he-5ddfdcc3e8ad.mp3": {
   "text": "בצורת",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-5e37c5b7b88e.mp3": {
+  "text": "עשרים פחות {tʃa.es.ˈʁe|תשע עשרה} שווה אחת. כל הכבוד!",
   "voice": "he-IL-HilaNeural"
  },
  "he-5e718e2ce52d.mp3": {
@@ -1573,6 +2189,10 @@
  },
  "he-5f21b41be50d.mp3": {
   "text": "7 ת'שובות נכונות ברצף",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-5f255bdacf2e.mp3": {
+  "text": "{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים ושמונה, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-5f349f904c35.mp3": {
@@ -1607,6 +2227,10 @@
   "text": "לא מסכים",
   "voice": "he-IL-HilaNeural"
  },
+ "he-61194cd286d9.wav": {
+  "text": "✂1548-2465/0,0/wav✂שני ברווזים, חמש מכוניות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6161cd7a4559.mp3": {
   "text": "בחוץ",
   "voice": "he-IL-HilaNeural"
@@ -1615,12 +2239,32 @@
   "text": "למטה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-6191c722974c.wav": {
+  "text": "✂0-1015/0,0/wav✂שלוש בובות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-619c41474e4d.mp3": {
+  "text": "✂0-1552/0,0✂בחרתם {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-61ba2d8e7b91.mp3": {
   "text": "נכון!",
   "voice": "he-IL-HilaNeural"
  },
+ "he-620f0ae62831.mp3": {
+  "text": "כדור אחד",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-62266b824a9b.mp3": {
   "text": "ענבר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-62657c3872b5.wav": {
+  "text": "✂1508-2390/0,0/wav✂ארבעה דובים, שני ברווזים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-626934cb5485.wav": {
+  "text": "✂965-1988/0,0/wav✂שתי סירות וברווז אחד.",
   "voice": "he-IL-HilaNeural"
  },
  "he-62b73a6002f0.mp3": {
@@ -1635,8 +2279,20 @@
   "text": "פרפר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-63a67fc6505a.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} ארבע.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-63f4ea917890.wav": {
+  "text": "✂0-1672/0,0/wav✂חמישה ברווזים, שלושה דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-645609fdad4c.mp3": {
   "text": "לתאר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-64614eabf4c9.wav": {
+  "text": "✂0-1378/0,0/wav✂שני {tu.ˈpim|תופים}, חמישה דובים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-64723db47f3f.mp3": {
@@ -1651,6 +2307,10 @@
   "text": "לרקוד",
   "voice": "he-IL-HilaNeural"
  },
+ "he-65df4a8da431.wav": {
+  "text": "✂915-1838/0,0/wav✂שתי סירות ושני {tu.ˈpim|תופים}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-66b2fa1a9c76.mp3": {
   "text": "חמישה עשר",
   "voice": "he-IL-HilaNeural"
@@ -1663,12 +2323,24 @@
   "text": "אפרסק",
   "voice": "he-IL-HilaNeural"
  },
+ "he-670320be031a.mp3": {
+  "text": "{ʃmo.ˈne|שמונה} ועוד שלוש זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6727cbf02219.mp3": {
   "text": "עדיפות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-673f8cf9e583.mp3": {
+  "text": "צריך שני רובוטים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6744d4e4ef4c.mp3": {
   "text": "רגל",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-674bf94750f4.mp3": {
+  "text": "{sfaʁ.ˈtem|ספרתם} נכון!",
   "voice": "he-IL-HilaNeural"
  },
  "he-677d85a9f701.mp3": {
@@ -1681,6 +2353,10 @@
  },
  "he-67ba0e7e49b0.mp3": {
   "text": "קישוא",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-67db759fe481.mp3": {
+  "text": "{tʃa.es.ˈʁe|תשע עשרה} ועוד שלוש זה עשרים ושתיים, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-67f631edaa83.mp3": {
@@ -1715,6 +2391,10 @@
   "text": "עולם",
   "voice": "he-IL-HilaNeural"
  },
+ "he-69166f0b5f04.wav": {
+  "text": "✂0-1638/0,0/wav✂שלושה ברווזים, {ˈdu.bi|דובי} אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-692158c4a855.mp3": {
   "text": "מד זווית",
   "voice": "he-IL-HilaNeural"
@@ -1735,6 +2415,10 @@
   "text": "מלפפון",
   "voice": "he-IL-HilaNeural"
  },
+ "he-6a312d69168b.wav": {
+  "text": "✂945-2072/0,0/wav✂קובייה גדולה ושלוש בובות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6aaa1fdcb1f8.mp3": {
   "text": "חרדל",
   "voice": "he-IL-HilaNeural"
@@ -1743,12 +2427,24 @@
   "text": "לסיים",
   "voice": "he-IL-HilaNeural"
  },
+ "he-6ba7c616649b.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6baa7c31263a.mp3": {
   "text": "{afaʁseˈmon|אפרסמון}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-6bbc96af3d50.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} תשע.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6bde0b9c2f6a.mp3": {
   "text": "מושלם",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-6bf89cd56cef.wav": {
+  "text": "✂1638-2380/0,0/wav✂שלושה ברווזים, {ˈdu.bi|דובי} אחד ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-6c179872e3d6.mp3": {
@@ -1763,6 +2459,10 @@
   "text": "קסם",
   "voice": "he-IL-HilaNeural"
  },
+ "he-6c8c4ea5aa4d.mp3": {
+  "text": "צריך שתי רכבות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6c9e59140456.mp3": {
   "text": "שוויון",
   "voice": "he-IL-HilaNeural"
@@ -1771,8 +2471,20 @@
   "text": "מנה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-6cb083b9e1e7.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6d6d796498ea.mp3": {
   "text": "חיפוש",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-6da04959951c.wav": {
+  "text": "✂0-935/0,0/wav✂ארבע סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-6df500f59f87.wav": {
+  "text": "✂0-1070/0,0/wav✂חמש קוביות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-6e1533041517.mp3": {
@@ -1795,8 +2507,28 @@
   "text": "לשכוח",
   "voice": "he-IL-HilaNeural"
  },
+ "he-6f10c678e72b.wav": {
+  "text": "✂930-2159/0,0/wav✂קובייה גדולה וחמישה רובוטים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-6f17160ce49f.wav": {
+  "text": "✂970-1968/0,0/wav✂שתי סירות ובובה אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-6f20e4eefef0.wav": {
+  "text": "✂0-970/0,0/wav✂שתי בובות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-6f41aca6de2f.wav": {
+  "text": "✂915-2067/0,0/wav✂שתי סירות ושלושה רובוטים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-6f5d6230153b.mp3": {
   "text": "מַלְבֵּן",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-6feed8085c6e.mp3": {
+  "text": "✂1562-2915/0,0✂בחרתם {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-712a2e4fd506.mp3": {
@@ -1807,6 +2539,14 @@
   "text": "שועל",
   "voice": "he-IL-HilaNeural"
  },
+ "he-715fac49f2a9.mp3": {
+  "text": "שתי בובות",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-71ccc9199cab.wav": {
+  "text": "✂0-1668/0,0/wav✂ארבעה ברווזים, שני דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-71cf8357b181.mp3": {
   "text": "שְׁמוֹנָה עָשָׂר",
   "voice": "he-IL-HilaNeural"
@@ -1815,8 +2555,16 @@
   "text": "אתמול בבוקר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-7218cf3a4e3b.mp3": {
+  "text": "סירה אחת",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-7221012477d2.mp3": {
   "text": "רוסיה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-724d87674398.mp3": {
+  "text": "צריך שתי סירות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-7257d7d47471.mp3": {
@@ -1863,12 +2611,20 @@
   "text": "תכלת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-7505889973c7.mp3": {
+  "text": "שני ברווזים",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-752bcf37d624.mp3": {
   "text": "ראיון",
   "voice": "he-IL-HilaNeural"
  },
  "he-7570aebd6fa5.mp3": {
   "text": "יום שישי",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-759bdf6207fc.mp3": {
+  "text": "✂0-1632/0,0✂בחרתם {ʃmo.ne.es.ˈʁe|שמונה עשרה}, החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-75b496cdbcef.mp3": {
@@ -1879,12 +2635,24 @@
   "text": "{oz.ni.ˈjot|אוזניות}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-75dd5ea5acac.wav": {
+  "text": "✂0-1492/0,0/wav✂ארבע רכבות, שתי סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-75fa1f017f0c.mp3": {
   "text": "פורטוגזית",
   "voice": "he-IL-HilaNeural"
  },
+ "he-7608c297afcc.wav": {
+  "text": "✂1668-2405/0,0/wav✂ארבעה ברווזים, שני דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-76838dada656.mp3": {
   "text": "אחר הצהריים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-769037e11233.wav": {
+  "text": "✂1232-2050/0,0/wav✂תוף אחד, ארבעה דובים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-769eda65c7fd.mp3": {
@@ -1897,6 +2665,10 @@
  },
  "he-77098eb277fe.mp3": {
   "text": "לוח זמנים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-77448abaf145.mp3": {
+  "text": "צריך שלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-7767264b50e2.mp3": {
@@ -1919,12 +2691,20 @@
   "text": "חמש",
   "voice": "he-IL-HilaNeural"
  },
+ "he-77bbdca76cec.mp3": {
+  "text": "צריך שני ברווזים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-77bc24a64050.mp3": {
   "text": "כדור",
   "voice": "he-IL-HilaNeural"
  },
  "he-7810f5bcd243.mp3": {
   "text": "ישראל",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-7816f4987979.wav": {
+  "text": "✂0-1452/0,0/wav✂שני רובוטים, חמש בובות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-782fddcd03a2.mp3": {
@@ -1935,8 +2715,16 @@
   "text": "46 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-7867096d0876.wav": {
+  "text": "✂0-1418/0,0/wav✂שני כדורים, חמישה ברווזים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-787bdcc7f603.mp3": {
   "text": "אבקת כביסה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-78826b1ed151.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-78bbe1343bb8.mp3": {
@@ -1945,6 +2733,10 @@
  },
  "he-78e7e183f8b9.mp3": {
   "text": "שעת השינה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-78ecf25512c2.mp3": {
+  "text": "חמש ועוד ארבע זה תשע, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-78f0050d6149.mp3": {
@@ -1979,12 +2771,20 @@
   "text": "לרוץ",
   "voice": "he-IL-HilaNeural"
  },
+ "he-7acc9491ea48.wav": {
+  "text": "✂0-1432/0,0/wav✂חמש קוביות, שלוש בובות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-7aeb4ce30877.mp3": {
   "text": "דוח",
   "voice": "he-IL-HilaNeural"
  },
  "he-7b017e0aac64.mp3": {
   "text": "אם חורגת",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-7b377eb1b23c.wav": {
+  "text": "✂0-1035/0,0/wav✂חמש בובות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-7b3e13f6488f.mp3": {
@@ -2019,8 +2819,28 @@
   "text": "מולקולה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-7d6b9edc601b.wav": {
+  "text": "✂1438-2150/0,0/wav✂שלוש רכבות, סירה אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-7d6ddaf3eb7b.wav": {
+  "text": "✂0-1035/0,0/wav✂שתי רכבות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-7d77f7cad593.mp3": {
   "text": "מסלול טיול",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-7d954ca4319b.wav": {
+  "text": "✂920-1934/0,0/wav✂שתי בובות ושתי סירות.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-7ddb86aeaba1.mp3": {
+  "text": "כל הכבוד! עזרתם {le.ˈmi.nɪk|למיניק} לשלם על החבילה!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-7de9d852561a.wav": {
+  "text": "✂0-1135/0,0/wav✂ארבע מכוניות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-7e250b50be23.mp3": {
@@ -2029,6 +2849,10 @@
  },
  "he-7e55eb05dc00.mp3": {
   "text": "סנדק",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-7eab92354712.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-7ee45fa3eca4.mp3": {
@@ -2063,12 +2887,20 @@
   "text": "סיכום",
   "voice": "he-IL-HilaNeural"
  },
+ "he-802daa5d69bd.mp3": {
+  "text": "צריך שלושה {tu.ˈpim|תופים}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-804ab2f235cb.mp3": {
   "text": "מסקנה",
   "voice": "he-IL-HilaNeural"
  },
  "he-8077c6ab45c8.mp3": {
   "text": "סגול בהיר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-807a37f203ab.mp3": {
+  "text": "צריך חמישה רובוטים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-80ec52ec0e88.mp3": {
@@ -2095,6 +2927,14 @@
   "text": "חג",
   "voice": "he-IL-HilaNeural"
  },
+ "he-8189a15acd6a.wav": {
+  "text": "✂0-1315/0,0/wav✂חמישה ברווזים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-81d1b5f5a208.wav": {
+  "text": "✂0-1418/0,0/wav✂רכבת אחת, ארבעה {tu.ˈpim|תופים} ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-81e024662b8c.mp3": {
   "text": "שופט",
   "voice": "he-IL-HilaNeural"
@@ -2119,6 +2959,10 @@
   "text": "43 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-82d96aa5e8a8.mp3": {
+  "text": "צריך חמישה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-82fe9e10435e.mp3": {
   "text": "בייגלה",
   "voice": "he-IL-HilaNeural"
@@ -2129,6 +2973,22 @@
  },
  "he-830daccc9756.mp3": {
   "text": "חכם",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8344226689e8.mp3": {
+  "text": "{ʔiz.ˈʁu|עזרו} {le.ˈmi.nɪk|למיניק} להכין הזמנה!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-834993cd99cd.wav": {
+  "text": "✂0-1240/0,0/wav✂ארבעה רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-83735eb924d7.mp3": {
+  "text": "שבע ועוד שתיים זה תשע, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-83ad11e6680f.wav": {
+  "text": "✂1638-2580/0,0/wav✂חמישה רובוטים, שלוש מכוניות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-83d0460f6713.mp3": {
@@ -2143,12 +3003,20 @@
   "text": "מחר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-844563c5ad4e.mp3": {
+  "text": "{ʃeʃ.es.ˈʁe|שש עשרה} ועוד חמש זה עשרים ואחת, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-847d9416f07b.mp3": {
   "text": "{haʃʔaˈʁa|השערה}",
   "voice": "he-IL-HilaNeural"
  },
  "he-84a478d16ceb.mp3": {
   "text": "צפון-מזרח",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8511e79d0fba.wav": {
+  "text": "✂945-2143/0,0/wav✂קובייה גדולה ושלוש רכבות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-857fac13916f.mp3": {
@@ -2163,16 +3031,48 @@
   "text": "ילד",
   "voice": "he-IL-HilaNeural"
  },
+ "he-85b98fada128.wav": {
+  "text": "✂910-1993/0,0/wav✂שתי סירות ושתי מכוניות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-85c40b563fce.mp3": {
   "text": "ללכת",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-85d3093f2cd3.mp3": {
+  "text": "✂0-1318/0,0✂בחרתם ארבע, החבילה {ʔo.ˈla|עולה} חמש.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-85db0095d09a.mp3": {
+  "text": "צריך {ˈdu.bi|דובי} אחד.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8608f090b0d8.wav": {
+  "text": "✂965-2004/0,0/wav✂שתי סירות ושני ברווזים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8615578063eb.mp3": {
+  "text": "שלושה {tu.ˈpim|תופים}",
   "voice": "he-IL-HilaNeural"
  },
  "he-86425fcfb4f2.mp3": {
   "text": "מרפסת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-8659311d65e8.mp3": {
+  "text": "צריך קובייה אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-86a1618be0dd.wav": {
+  "text": "✂0-1045/0,0/wav✂ברווז אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-86f83d66aba0.mp3": {
   "text": "{ti.ˈʁa|טירה}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-86fb30b58bed.mp3": {
+  "text": "{ʃva.es.ˈʁe|שבע עשרה} ועוד שתיים זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-8722c62a73be.mp3": {
@@ -2185,6 +3085,10 @@
  },
  "he-879c8e13bc99.mp3": {
   "text": "לוח לבן",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-88021db859b8.wav": {
+  "text": "✂1452-2250/0,0/wav✂שני רובוטים, חמש בובות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-885180bed004.mp3": {
@@ -2203,8 +3107,24 @@
   "text": "13 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-88f9bd8e20a1.wav": {
+  "text": "✂0-1055/0,0/wav✂שלוש רכבות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-89242fc5dd95.mp3": {
   "text": "אנגלית",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8926448bf72c.wav": {
+  "text": "✂1392-2150/0,0/wav✂שלוש סירות, רכבת אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-89378b2a1e74.wav": {
+  "text": "✂0-1090/0,0/wav✂ארבעה דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-897c88505f19.wav": {
+  "text": "✂0-1318/0,0/wav✂רובוט אחד, ארבע בובות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-8997ca5f64a8.mp3": {
@@ -2213,6 +3133,10 @@
  },
  "he-89bd55de5aa0.mp3": {
   "text": "ורוד",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-89c53c8a3f2a.mp3": {
+  "text": "{ʃmo.ˈne|שמונה} ועוד חמש זה {ʃloʃ.es.ˈʁe|שלוש עשרה}, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-89d6e05065ca.mp3": {
@@ -2247,8 +3171,16 @@
   "text": "{ˈda.let|דלת}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-8aeac5316a16.wav": {
+  "text": "✂0-1348/0,0/wav✂ארבע בובות, שתי קוביות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-8af058d401c1.mp3": {
   "text": "11 ת'שובות נכונות ברצף",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8afde52e633e.wav": {
+  "text": "✂1468-2200/0,0/wav✂שלוש קוביות, בובה אחת ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-8b13e12a46a8.mp3": {
@@ -2267,8 +3199,20 @@
   "text": "שמח",
   "voice": "he-IL-HilaNeural"
  },
+ "he-8b40b0811756.wav": {
+  "text": "✂0-940/0,0/wav✂שני {tu.ˈpim|תופים} ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8b9450688ece.mp3": {
+  "text": "ארבעה כדורים",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-8bcb9732c8c7.mp3": {
   "text": "{tʁa.ˈpez|טרפז}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8c0d130741a5.mp3": {
+  "text": "תשע ועוד שלוש זה {ʃtejm.es.ˈʁe|שתים עשרה}, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-8c1ccf318648.mp3": {
@@ -2279,12 +3223,20 @@
   "text": "אסטרונומית",
   "voice": "he-IL-HilaNeural"
  },
+ "he-8c7c8526788c.wav": {
+  "text": "✂1562-2530/0,0/wav✂חמש מכוניות, שלושה רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-8c83dd06a072.mp3": {
   "text": "לוקסמבורג",
   "voice": "he-IL-HilaNeural"
  },
  "he-8c93819a464e.mp3": {
   "text": "מתרגם",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8ca2ebbace8c.wav": {
+  "text": "✂0-1020/0,0/wav✂שלושה {tu.ˈpim|תופים} ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-8ccf3c9fb630.mp3": {
@@ -2295,8 +3247,16 @@
   "text": "גרפיקה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-8d49068ae59a.mp3": {
+  "text": "חמישה כדורים",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-8d4aff368f2c.mp3": {
   "text": "תסמינים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-8d4cba5c93fd.mp3": {
+  "text": "{ʃmo.ne.es.ˈʁe|שמונה עשרה} ועוד אחת זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-8d570585fae1.mp3": {
@@ -2323,6 +3283,10 @@
   "text": "{toχˈnit|תוכנית}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-8e5a107111a8.mp3": {
+  "text": "{ʃva.es.ˈʁe|שבע עשרה} ועוד אחת זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-8edb2d99921b.mp3": {
   "text": "משחק מהנה",
   "voice": "he-IL-HilaNeural"
@@ -2343,6 +3307,10 @@
   "text": "עבר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-900c75d50e57.mp3": {
+  "text": "ברווז אחד",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-902123c96466.mp3": {
   "text": "לישון",
   "voice": "he-IL-HilaNeural"
@@ -2353,6 +3321,10 @@
  },
  "he-905350aa3145.mp3": {
   "text": "קומפוסט",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-90794e3bdd14.wav": {
+  "text": "✂940-2219/0,0/wav✂קובייה גדולה וארבעה ברווזים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-907a78dd7146.mp3": {
@@ -2371,6 +3343,10 @@
   "text": "ארנב",
   "voice": "he-IL-HilaNeural"
  },
+ "he-90e930a12f75.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-9159cbbc60e3.mp3": {
   "text": "מכונאי",
   "voice": "he-IL-HilaNeural"
@@ -2383,6 +3359,10 @@
   "text": "מיקרוסקופ",
   "voice": "he-IL-HilaNeural"
  },
+ "he-91a319d760ef.mp3": {
+  "text": "צריך בובה אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-91b7a7033ff0.mp3": {
   "text": "קונסולת משחקים",
   "voice": "he-IL-HilaNeural"
@@ -2393,6 +3373,10 @@
  },
  "he-922b64c0070d.mp3": {
   "text": "ענבים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-9244d4ac0a18.wav": {
+  "text": "✂0-1538/0,0/wav✂שתי מכוניות, חמש קוביות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-926c043fcfdc.mp3": {
@@ -2411,12 +3395,24 @@
   "text": "צרפתית",
   "voice": "he-IL-HilaNeural"
  },
+ "he-931cbc043278.wav": {
+  "text": "✂935-2154/0,0/wav✂שתי סירות ושלושה ברווזים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-9331e809cf1e.mp3": {
   "text": "ניצחתם",
   "voice": "he-IL-HilaNeural"
  },
  "he-9340af77ce32.mp3": {
   "text": "רקדנית",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-93b3df28420f.mp3": {
+  "text": "צריך שלוש בובות.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-93bc37585f3c.mp3": {
+  "text": "{gʁe.ˈʁu|גררו} את האות הסוגרת לַמָּקוֹם הנכון בַּגשר",
   "voice": "he-IL-HilaNeural"
  },
  "he-93cc75cdcce5.mp3": {
@@ -2431,16 +3427,36 @@
   "text": "חבוש",
   "voice": "he-IL-HilaNeural"
  },
+ "he-949f82a4af35.wav": {
+  "text": "✂0-1468/0,0/wav✂שלוש קוביות, בובה אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-94c9ad22806e.mp3": {
   "text": "חביתה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-94d71dd99fca.wav": {
+  "text": "✂1672-2515/0,0/wav✂חמישה ברווזים, שלושה דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-94f1560109cc.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-950eca92907c.mp3": {
   "text": "כוס קפה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-954a6850b938.wav": {
+  "text": "✂955-2202/0,0/wav✂קובייה גדולה וחמש מכוניות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-956b3bbd0b2d.mp3": {
   "text": "מגן דוד",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-95bc1f7b5494.mp3": {
+  "text": "צריך שני דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-95d86d7f5f6b.mp3": {
@@ -2459,8 +3475,20 @@
   "text": "מזרן",
   "voice": "he-IL-HilaNeural"
  },
+ "he-9628def89fac.mp3": {
+  "text": "צריך כדור אחד.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-963674111580.wav": {
+  "text": "✂940-2117/0,0/wav✂קובייה גדולה וארבע רכבות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-9637c43726f0.mp3": {
   "text": "מפתח",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-966edf24ae70.mp3": {
+  "text": "שלושה דובים",
   "voice": "he-IL-HilaNeural"
  },
  "he-967b9727d7cb.mp3": {
@@ -2483,6 +3511,14 @@
   "text": "איטלקית",
   "voice": "he-IL-HilaNeural"
  },
+ "he-97108aea0026.wav": {
+  "text": "✂905-1990/0,0/wav✂קובייה גדולה וסירה אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-971873dcae6d.mp3": {
+  "text": "מכונית אחת",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-9787b562bcbd.mp3": {
   "text": "שישים",
   "voice": "he-IL-HilaNeural"
@@ -2499,12 +3535,28 @@
   "text": "ארוגולה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-982ea24e1ead.wav": {
+  "text": "✂0-1348/0,0/wav✂{ˈdu.bi|דובי} אחד, ארבעה רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-984f70a758f2.wav": {
+  "text": "✂1572-2295/0,0/wav✂שלוש מכוניות, רובוט אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-98a4e621e52f.mp3": {
   "text": "שעועית",
   "voice": "he-IL-HilaNeural"
  },
  "he-98dc69306770.mp3": {
   "text": "שחור",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-98e7e8dc4895.wav": {
+  "text": "✂930-2118/0,0/wav✂קובייה גדולה וחמישה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-99c122a6ec47.wav": {
+  "text": "✂1382-2165/0,0/wav✂בובה אחת, ארבע רכבות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-9a215501516a.mp3": {
@@ -2519,6 +3571,10 @@
   "text": "במעלה הזרם",
   "voice": "he-IL-HilaNeural"
  },
+ "he-9a665d8f3b70.wav": {
+  "text": "✂905-2085/0,0/wav✂בובה גדולה וארבע קוביות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-9a6d63ce5364.mp3": {
   "text": "דפדפן",
   "voice": "he-IL-HilaNeural"
@@ -2529,6 +3585,10 @@
  },
  "he-9abda08bf9c9.mp3": {
   "text": "יעד",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-9ae4ff25f6d9.mp3": {
+  "text": "ארבעה רובוטים",
   "voice": "he-IL-HilaNeural"
  },
  "he-9af67ee66670.mp3": {
@@ -2547,6 +3607,10 @@
   "text": "הודעה רשמית",
   "voice": "he-IL-HilaNeural"
  },
+ "he-9ba0e3922e76.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} תשע.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-9bd8d9fc0792.mp3": {
   "text": "רכבת",
   "voice": "he-IL-HilaNeural"
@@ -2557,6 +3621,10 @@
  },
  "he-9c3757e07f3d.mp3": {
   "text": "שעון",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-9c69dde0fb9c.mp3": {
+  "text": "שש ועוד שלוש זה תשע, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-9c973eb004f8.mp3": {
@@ -2571,8 +3639,20 @@
   "text": "מקלחת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-9cd8e4af44c1.mp3": {
+  "text": "חמישה רובוטים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-9d506b4c20ba.wav": {
+  "text": "✂950-1929/0,0/wav✂שתי סירות ושני כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-9d67b22feb53.mp3": {
   "text": "חמאת בוטנים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-9dff6876081d.wav": {
+  "text": "✂1482-2505/0,0/wav✂חמישה דובים, שלושה ברווזים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-9e4a90a09b7b.mp3": {
@@ -2585,6 +3665,10 @@
  },
  "he-9e757ef8c72c.mp3": {
   "text": "לימון",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-9e774baeaf03.mp3": {
+  "text": "{ʃmo.ˈne|שמונה} ועוד ארבע זה {ʃtejm.es.ˈʁe|שתים עשרה}, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-9e93cd75c30e.mp3": {
@@ -2635,6 +3719,14 @@
   "text": "תוצאת חיפוש",
   "voice": "he-IL-HilaNeural"
  },
+ "he-a00daa9655b4.mp3": {
+  "text": "צריך שלוש סירות.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-a031a2b2f8cf.wav": {
+  "text": "✂1492-2290/0,0/wav✂חמש רכבות, שלוש סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-a050653d0cb9.mp3": {
   "text": "משאב",
   "voice": "he-IL-HilaNeural"
@@ -2663,6 +3755,10 @@
   "text": "8 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-a1366453c7e5.mp3": {
+  "text": "חמש קוביות",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-a182a01010c8.mp3": {
   "text": "כועס",
   "voice": "he-IL-HilaNeural"
@@ -2683,6 +3779,10 @@
   "text": "שֶׁלֶט",
   "voice": "he-IL-HilaNeural"
  },
+ "he-a2a6df0167fa.wav": {
+  "text": "✂1518-2265/0,0/wav✂שלושה רובוטים, מכונית אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-a2aee63d4cdc.mp3": {
   "text": "אתר אינטרנט",
   "voice": "he-IL-HilaNeural"
@@ -2693,6 +3793,10 @@
  },
  "he-a2e1f888753f.mp3": {
   "text": "נהדר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-a34f0c932cf5.wav": {
+  "text": "✂0-1542/0,0/wav✂חמישה כדורים, שלושה {tu.ˈpim|תופים} ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-a3d5ec189c5b.mp3": {
@@ -2747,16 +3851,32 @@
   "text": "יופי של משחק!",
   "voice": "he-IL-HilaNeural"
  },
+ "he-a5f43054f0a4.mp3": {
+  "text": "חמש סירות",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-a604395c5f86.mp3": {
   "text": "פֵּי",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-a666c96131d7.wav": {
+  "text": "✂930-2062/0,0/wav✂קובייה גדולה וארבעה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-a694607df0f4.mp3": {
   "text": "רציף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-a6d68cf9cf6f.wav": {
+  "text": "✂890-2084/0,0/wav✂בובה גדולה וחמש קוביות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-a6d788d6ddbf.mp3": {
   "text": "עיצוב",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-a6ef36eaad55.mp3": {
+  "text": "✂1588-2903/0,0✂בחרתם {ʃloʃ.es.ˈʁe|שלוש עשרה}, החבילה {ʔo.ˈla|עולה} שבע.",
   "voice": "he-IL-HilaNeural"
  },
  "he-a70026d0d9f1.mp3": {
@@ -2795,8 +3915,16 @@
   "text": "נַקְטָרִינָה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-a88d0294f176.mp3": {
+  "text": "צריך ארבעה ברווזים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-a8e4fa60f6b9.mp3": {
   "text": "{ˈʁaʊ.təʁ|ראוטר}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-a8f3c2d0fff9.wav": {
+  "text": "✂960-1884/0,0/wav✂קובייה גדולה ותוף אחד.",
   "voice": "he-IL-HilaNeural"
  },
  "he-a8fc2ac0f5ce.mp3": {
@@ -2815,6 +3943,14 @@
   "text": "שוטר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-a9cfd4f759e2.wav": {
+  "text": "✂0-1438/0,0/wav✂שלוש רכבות, סירה אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-a9d5182ed677.wav": {
+  "text": "✂0-1402/0,0/wav✂שתי רכבות, חמישה {tu.ˈpim|תופים} ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-aa2c29141c67.mp3": {
   "text": "יום שלישי",
   "voice": "he-IL-HilaNeural"
@@ -2831,6 +3967,14 @@
   "text": "גרגר הנחלים",
   "voice": "he-IL-HilaNeural"
  },
+ "he-aaa3f1cb654d.mp3": {
+  "text": "שש ועוד חמש זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ab25947aa540.wav": {
+  "text": "✂0-975/0,0/wav✂שני דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ab2eab6ab394.mp3": {
   "text": "{ˈdʒekfʁut|ג'קפרוט}",
   "voice": "he-IL-HilaNeural"
@@ -2841,6 +3985,10 @@
  },
  "he-ab70a61c953e.mp3": {
   "text": "סתיו",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-aba45f37bf09.wav": {
+  "text": "✂940-2021/0,0/wav✂קובייה גדולה וארבע בובות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-abac0aa5943f.mp3": {
@@ -2855,8 +4003,16 @@
   "text": "מקרר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ac7034a4ec62.wav": {
+  "text": "✂0-1342/0,0/wav✂ארבע סירות, שתי רכבות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ac7584752f4d.mp3": {
   "text": "שימור",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ac78316c6a44.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} חמש.",
   "voice": "he-IL-HilaNeural"
  },
  "he-ace7833e784b.mp3": {
@@ -2867,8 +4023,16 @@
   "text": "אפריקה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ad1c44d93e4c.mp3": {
+  "text": "חמש ועוד {ˈʔe.seʁ|עשר} זה {χa.meʃ.es.ˈʁe|חמש עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ad2098dfb122.mp3": {
   "text": "סן מרינו",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ad2be1988bb1.wav": {
+  "text": "✂0-845/0,0/wav✂כדור אחד ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-ad97b2b09e02.mp3": {
@@ -2899,8 +4063,20 @@
   "text": "קישור",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ae6514cb8f28.mp3": {
+  "text": "✂0-1428/0,0✂בחרתם שלוש, החבילה {ʔo.ˈla|עולה} ארבע.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-aea717c6063d.mp3": {
   "text": "פארק",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-aeae165acaec.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-aee97bfcd9f7.mp3": {
+  "text": "חמש ועוד שתיים זה שבע, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-aeedb419e59b.mp3": {
@@ -2915,8 +4091,28 @@
   "text": "שנה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-af67d72ce897.wav": {
+  "text": "✂1318-2045/0,0/wav✂רובוט אחד, ארבע בובות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-af69bb6dab84.mp3": {
+  "text": "רכבת אחת",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-af74fd59b54c.mp3": {
   "text": "מצנח",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-af9ac5892c31.mp3": {
+  "text": "רק הצעצועים שבהזמנה נכנסים לַסַּל.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-af9e6bff1e30.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} פחות {ʃmo.ˈne|שמונה} שווה שתיים. כל הכבוד!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-afb75a14a80c.wav": {
+  "text": "✂915-2046/0,0/wav✂קובייה גדולה וחמש בובות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-afc322d5217e.mp3": {
@@ -2927,8 +4123,20 @@
   "text": "הפכו שתי משבצות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b09ab694917e.mp3": {
+  "text": "✂0-1862/0,0✂בחרתם עשרים ושלוש, החבילה {ʔo.ˈla|עולה} חמש.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b09c6027b308.wav": {
+  "text": "✂0-1572/0,0/wav✂שלוש מכוניות, רובוט אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b0cfefd4f14a.mp3": {
   "text": "הווה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b0d9c1b12a72.mp3": {
+  "text": "{ʃva.es.ˈʁe|שבע עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים ושבע, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-b13f7b1d696a.mp3": {
@@ -2963,6 +4171,10 @@
   "text": "עיר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b215b271932b.mp3": {
+  "text": "צריך ארבע קוביות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b291277a0458.mp3": {
   "text": "סיבוב חדש מתחיל",
   "voice": "he-IL-HilaNeural"
@@ -2971,8 +4183,20 @@
   "text": "וְיֶטְנָאמִית",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b29e0f5b68a4.mp3": {
+  "text": "{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד אחת זה {ʃeʃ.es.ˈʁe|שש עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b2cc01d397d5.mp3": {
   "text": "גיס",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b2eab2ae4632.mp3": {
+  "text": "{ʃva.es.ˈʁe|שבע עשרה} ועוד חמש זה עשרים ושתיים, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b329b41670c3.wav": {
+  "text": "✂1388-2400/0,0/wav✂שני דובים, חמישה רובוטים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-b359557e717c.mp3": {
@@ -2983,12 +4207,24 @@
   "text": "{so.le.ˈla|סוללה}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b3f01ad33963.mp3": {
+  "text": "שלוש בובות",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b402c4c6aa2b.mp3": {
   "text": "ראש",
   "voice": "he-IL-HilaNeural"
  },
  "he-b40c7877acc7.mp3": {
   "text": "לעבר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b4bc232cc5a4.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b4c5051fa1e2.mp3": {
+  "text": "צריך שתי קוביות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-b4ccef67c135.mp3": {
@@ -2999,6 +4235,10 @@
   "text": "דרום-מזרח",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b4dab0452ffe.wav": {
+  "text": "✂0-1070/0,0/wav✂שלושה דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b4ee457f3fcf.mp3": {
   "text": "מועד אחרון",
   "voice": "he-IL-HilaNeural"
@@ -3007,8 +4247,20 @@
   "text": "דולפין",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b525513906d2.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ʔa.χat.es.ˈʁe|אחת עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b52dabdbac31.mp3": {
   "text": "{slil|סליל}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b5a78efb67ac.wav": {
+  "text": "✂1378-2260/0,0/wav✂שני {tu.ˈpim|תופים}, חמישה דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b5d028c054db.mp3": {
+  "text": "✂0-1518/0,0✂בחרתם {ʃva.es.ˈʁe|שבע עשרה}, החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-b64911469c73.mp3": {
@@ -3019,12 +4271,20 @@
   "text": "אחת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b67dc662de49.wav": {
+  "text": "✂945-2184/0,0/wav✂קובייה גדולה וארבע מכוניות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b6911de56b9c.mp3": {
   "text": "{digˈnej ˈbokeʁ|דגני בוקר}",
   "voice": "he-IL-HilaNeural"
  },
  "he-b691468d0da1.mp3": {
   "text": "מקור",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b7428b620bab.wav": {
+  "text": "✂1628-2465/0,0/wav✂ארבעה רובוטים, שתי מכוניות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-b7f24995e028.mp3": {
@@ -3035,8 +4295,16 @@
   "text": "שלוש",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b8174dedf7fa.mp3": {
+  "text": "✂1402-2830/0,0✂בחרתם {ʃmo.ˈne|שמונה}, החבילה {ʔo.ˈla|עולה} שתיים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b84e36c9134c.mp3": {
   "text": "אגס",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b85f241c802e.wav": {
+  "text": "✂0-1210/0,0/wav✂שני ברווזים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-b860c2feb5ce.mp3": {
@@ -3055,8 +4323,28 @@
   "text": "{tʃu.ˈvaː|תשובה} נְכוֹנָה!",
   "voice": "he-IL-HilaNeural"
  },
+ "he-b95332a50dd1.mp3": {
+  "text": "✂1888-3334/0,0✂בחרתם עשרים ושתיים, החבילה {ʔo.ˈla|עולה} {ʃeʃ.es.ˈʁe|שש עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b97593180140.mp3": {
+  "text": "{ˈdu.bi|דובי} אחד",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-b97ab1f1fa25.mp3": {
   "text": "מירוץ",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b99283629004.mp3": {
+  "text": "ארבע מכוניות",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b9cafbb48da8.mp3": {
+  "text": "שבע ועוד {ˈʔe.seʁ|עשר} זה {ʃva.es.ˈʁe|שבע עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b9e3e7688f60.wav": {
+  "text": "✂1462-2265/0,0/wav✂ארבעה {tu.ˈpim|תופים}, שני כדורים ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-b9e997d13a5f.mp3": {
@@ -3065,6 +4353,14 @@
  },
  "he-b9ee89dfaa2d.mp3": {
   "text": "עיכוב",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-b9fe5101862a.wav": {
+  "text": "✂910-1903/0,0/wav✂קובייה גדולה ורובוט אחד.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ba252418fe86.mp3": {
+  "text": "✂0-1478/0,0✂בחרתם שלושים, החבילה {ʔo.ˈla|עולה} {ʃmo.ˈne|שמונה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-ba4444274653.mp3": {
@@ -3095,6 +4391,10 @@
   "text": "15 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-bb7106acce26.wav": {
+  "text": "✂0-855/0,0/wav✂רובוט אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-bb8c50e0d8a8.mp3": {
   "text": "אחיות",
   "voice": "he-IL-HilaNeural"
@@ -3103,12 +4403,36 @@
   "text": "רבע",
   "voice": "he-IL-HilaNeural"
  },
+ "he-bbc198ebae74.mp3": {
+  "text": "✂0-1818/0,0✂בחרתם עשרים וחמש, החבילה {ʔo.ˈla|עולה} שבע.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-bbe1affd58e2.wav": {
+  "text": "✂0-950/0,0/wav✂מכונית אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-bc39b29850c2.mp3": {
+  "text": "{ʃeʃ.es.ˈʁe|שש עשרה} ועוד שלוש זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-bc4c7b24111b.mp3": {
+  "text": "✂0-1518/0,0✂בחרתם {ʃeʃ.es.ˈʁe|שש עשרה}, החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-bc5821336003.mp3": {
+  "text": "✂0-1428/0,0✂בחרתם {tʃa.es.ˈʁe|תשע עשרה}, החבילה {ʔo.ˈla|עולה} עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-bc8d20d5e191.mp3": {
   "text": "תפוח אדמה",
   "voice": "he-IL-HilaNeural"
  },
  "he-bca57c126148.mp3": {
   "text": "אנרגיה מתחדשת",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-bce6c2adb744.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם עשרים. החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-bce98879b449.mp3": {
@@ -3133,6 +4457,10 @@
  },
  "he-bd48427feda7.mp3": {
   "text": "מעולה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-bd829dae4d35.mp3": {
+  "text": "{ˈmi.nɪk|מיניק} שילם {ˈʔe.seʁ|עשר}. החבילה {ʔo.ˈla|עולה} שש.",
   "voice": "he-IL-HilaNeural"
  },
  "he-bdc455f84945.mp3": {
@@ -3171,6 +4499,10 @@
   "text": "לצייר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-bf2ddb1a7a1e.wav": {
+  "text": "✂0-1508/0,0/wav✂ארבעה דובים, שני ברווזים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-bfce551a7a2d.mp3": {
   "text": "דנמרק",
   "voice": "he-IL-HilaNeural"
@@ -3189,6 +4521,10 @@
  },
  "he-c0394ea3d914.mp3": {
   "text": "{meʁts|מרץ}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-c041b7a55a03.mp3": {
+  "text": "{ʃmo.ˈne|שמונה} ועוד אחת זה תשע, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-c05e5e2b8d6f.mp3": {
@@ -3219,6 +4555,10 @@
   "text": "מֵם סוֹפִית",
   "voice": "he-IL-HilaNeural"
  },
+ "he-c1680fcacdbf.wav": {
+  "text": "✂0-995/0,0/wav✂ארבע בובות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-c1a204764c97.mp3": {
   "text": "אלף שנה",
   "voice": "he-IL-HilaNeural"
@@ -3247,8 +4587,16 @@
   "text": "בננה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-c23611a98190.mp3": {
+  "text": "✂1918-3415/0,0✂בחרתם עשרים וחמש, החבילה {ʔo.ˈla|עולה} {tʃa.es.ˈʁe|תשע עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-c276e294d022.mp3": {
   "text": "מסביב",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-c344d4e853ff.mp3": {
+  "text": "צריך תוף אחד.",
   "voice": "he-IL-HilaNeural"
  },
  "he-c35ac8927485.mp3": {
@@ -3311,6 +4659,18 @@
   "text": "{ʃivˈʔa ʔaˈsaʁ|שבעה עשר}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-c62fe4a926e8.wav": {
+  "text": "✂0-1638/0,0/wav✂חמישה רובוטים, שלוש מכוניות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-c65caafd2f90.wav": {
+  "text": "✂0-1432/0,0/wav✂שלושה דובים, ברווז אחד ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-c6a28a2028e3.mp3": {
+  "text": "✂1578-3096/0,0✂בחרתם {ʃva.es.ˈʁe|שבע עשרה}, החבילה {ʔo.ˈla|עולה} {ʔa.χat.es.ˈʁe|אחת עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-c6c48a2f50a6.mp3": {
   "text": "טיל",
   "voice": "he-IL-HilaNeural"
@@ -3319,8 +4679,20 @@
   "text": "מקלדת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-c763f0520434.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} פחות שבע שווה שלוש. כל הכבוד!",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-c779003e5d2d.mp3": {
   "text": "מכונית",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-c79140557165.wav": {
+  "text": "✂920-1960/0,0/wav✂שתי סירות ושני רובוטים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-c79d04158adb.mp3": {
+  "text": "עשרים פחות {ʃmo.ne.es.ˈʁe|שמונה עשרה} שווה שתיים. כל הכבוד!",
   "voice": "he-IL-HilaNeural"
  },
  "he-c7dfb2d028f1.mp3": {
@@ -3329,6 +4701,10 @@
  },
  "he-c7fec4cec121.mp3": {
   "text": "טורקיז",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-c8097ff99658.wav": {
+  "text": "✂940-2187/0,0/wav✂קובייה גדולה וארבעה רובוטים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-c87214b89b36.mp3": {
@@ -3347,8 +4723,16 @@
   "text": "פיקסל",
   "voice": "he-IL-HilaNeural"
  },
+ "he-c8bcf0bba07f.mp3": {
+  "text": "שבע ועוד אחת זה {ʃmo.ˈne|שמונה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-c8f6db6aae9d.mp3": {
   "text": "תזונה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-c911b36ddee9.mp3": {
+  "text": "✂0-1428/0,0✂בחרתם חמש, החבילה {ʔo.ˈla|עולה} שש.",
   "voice": "he-IL-HilaNeural"
  },
  "he-c93a0343328b.mp3": {
@@ -3371,8 +4755,28 @@
   "text": "בן",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ca386f03559d.mp3": {
+  "text": "שלוש סירות",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ca435deaca09.mp3": {
   "text": "מנטה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ca4383b662f4.wav": {
+  "text": "✂0-1060/0,0/wav✂שלוש קוביות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ca73db401937.mp3": {
+  "text": "✂0-1362/0,0✂בחרתם אחת, החבילה {ʔo.ˈla|עולה} שתיים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ca89a06cc8f0.wav": {
+  "text": "✂0-950/0,0/wav✂בובה אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-caa0aa13c794.mp3": {
+  "text": "חמש ועוד אחת זה שש, לא {ˈʔe.seʁ|עשר}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-cae97da9bb1d.mp3": {
@@ -3381,6 +4785,10 @@
  },
  "he-cb59d00e4fba.mp3": {
   "text": "אביב",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-cb60cd36a0a4.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} שבע.",
   "voice": "he-IL-HilaNeural"
  },
  "he-cb7704aa67e1.mp3": {
@@ -3407,12 +4815,24 @@
   "text": "רדיו",
   "voice": "he-IL-HilaNeural"
  },
+ "he-cc8d9ff40b05.wav": {
+  "text": "✂0-1552/0,0/wav✂ארבע מכוניות, שני רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ccb6f9440d40.mp3": {
+  "text": "צריך חמש מכוניות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ccc8b07bd639.mp3": {
   "text": "חודש",
   "voice": "he-IL-HilaNeural"
  },
  "he-ccd99f1cf8cf.mp3": {
   "text": "שעון חכם",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ccf727ba39f4.mp3": {
+  "text": "✂0-1592/0,0✂בחרתם {ʃloʃ.es.ˈʁe|שלוש עשרה}, החבילה {ʔo.ˈla|עולה} {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-ccfa582c214f.mp3": {
@@ -3427,6 +4847,14 @@
   "text": "{be.va.ka.ˈʃa|בבקשה}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-cd49368d8c66.mp3": {
+  "text": "חמש מכוניות",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-cd5544027a40.mp3": {
+  "text": "✂1828-3409/0,0✂בחרתם עשרים וארבע, החבילה {ʔo.ˈla|עולה} {ʃmo.ne.es.ˈʁe|שמונה עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-cdc25fbb1c29.mp3": {
   "text": "ניגוד",
   "voice": "he-IL-HilaNeural"
@@ -3437,6 +4865,14 @@
  },
  "he-ce1f6e8c8ae8.mp3": {
   "text": "קֵייל",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ce27b987e902.wav": {
+  "text": "✂940-2141/0,0/wav✂קובייה גדולה וארבעה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ce4ba4cd94b0.wav": {
+  "text": "✂1382-2255/0,0/wav✂חמש בובות, שלוש קוביות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-ce8139a3a25a.mp3": {
@@ -3459,12 +4895,24 @@
   "text": "לבקש עזרה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-cf0fe5e62275.wav": {
+  "text": "✂1468-2410/0,0/wav✂חמישה {tu.ˈpim|תופים}, שלושה כדורים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-cf3fdd9b7e73.mp3": {
   "text": "הֵי",
   "voice": "he-IL-HilaNeural"
  },
  "he-cf58b8a7d3a0.mp3": {
   "text": "יולי",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-cf8194f7e1e7.wav": {
+  "text": "✂945-1996/0,0/wav✂שתי סירות ושתי רכבות.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-cf90aa09f826.mp3": {
+  "text": "✂0-1738/0,0✂בחרתם עשרים וארבע, החבילה {ʔo.ˈla|עולה} שש.",
   "voice": "he-IL-HilaNeural"
  },
  "he-cfe77d88ac99.mp3": {
@@ -3475,12 +4923,20 @@
   "text": "{ˈlefet|לפת}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-d0629a90f7ce.wav": {
+  "text": "✂0-1482/0,0/wav✂חמישה דובים, שלושה ברווזים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-d0c3068194d5.mp3": {
   "text": "לתת",
   "voice": "he-IL-HilaNeural"
  },
  "he-d0ceb2203b8b.mp3": {
   "text": "לווייתן",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d14445a2493e.mp3": {
+  "text": "ארבע בובות",
   "voice": "he-IL-HilaNeural"
  },
  "he-d150f74566bb.mp3": {
@@ -3493,6 +4949,10 @@
  },
  "he-d1ad958f9bf6.mp3": {
   "text": "{ʔez|עז}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d1c7e0fc41bd.mp3": {
+  "text": "✂0-1332/0,0✂בחרתם שש, החבילה {ʔo.ˈla|עולה} שבע.",
   "voice": "he-IL-HilaNeural"
  },
  "he-d1cca09567d5.mp3": {
@@ -3515,6 +4975,10 @@
   "text": "{ʃadˈχan|שדכן}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-d257105530c5.mp3": {
+  "text": "שלושה כדורים",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-d26fd4fa2a02.mp3": {
   "text": "ליצן",
   "voice": "he-IL-HilaNeural"
@@ -3529,6 +4993,14 @@
  },
  "he-d2909c4bb3a5.mp3": {
   "text": "ציפור",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d2b5b27419f9.mp3": {
+  "text": "✂1888-3422/0,0✂בחרתם עשרים ואחת, החבילה {ʔo.ˈla|עולה} {χa.meʃ.es.ˈʁe|חמש עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d2d95b5b4770.mp3": {
+  "text": "שתי מכוניות",
   "voice": "he-IL-HilaNeural"
  },
  "he-d3409f46a1c5.mp3": {
@@ -3559,6 +5031,10 @@
   "text": "הורדה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-d4b170a18a8b.wav": {
+  "text": "✂935-2046/0,0/wav✂קובייה גדולה ושלוש סירות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-d4b5736ae709.mp3": {
   "text": "{liχ.ˈtsu|לחצו} על משבצת כדי להפוך אותה",
   "voice": "he-IL-HilaNeural"
@@ -3575,8 +5051,16 @@
   "text": "דרך",
   "voice": "he-IL-HilaNeural"
  },
+ "he-d5342c30cd1b.wav": {
+  "text": "✂0-1160/0,0/wav✂שלוש מכוניות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-d561fef68424.mp3": {
   "text": "אפונה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d563dc9899aa.mp3": {
+  "text": "{tʃa.es.ˈʁe|תשע עשרה} ועוד חמש זה עשרים וארבע, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-d5d5d01d1a81.mp3": {
@@ -3595,12 +5079,20 @@
   "text": "אזרחות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-d6590197f8bd.mp3": {
+  "text": "חמש בובות",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-d67cdc0f401f.mp3": {
   "text": "{ˈlamed|לָמֵד}",
   "voice": "he-IL-HilaNeural"
  },
  "he-d6baa040e5ca.mp3": {
   "text": "{pi.ˈta.ja|פיטאיה}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d6f21ffa9d8c.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} פחות שש שווה ארבע. כל הכבוד!",
   "voice": "he-IL-HilaNeural"
  },
  "he-d6fe945f26dd.mp3": {
@@ -3619,6 +5111,18 @@
   "text": "{ˈbokeʁ|בוקר}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-d75c73698f31.mp3": {
+  "text": "כמה עודף {ˈmi.nɪk tsa.ˈʁiχ|מיניק צריך} לקבל? {liχ.ˈtsu|לחצו} על המטבע המתאים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d778cc5dcf72.mp3": {
+  "text": "{ʃeʃ.es.ˈʁe|שש עשרה} ועוד שתיים זה {ʃmo.ne.es.ˈʁe|שמונה עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d7b28bc1cace.mp3": {
+  "text": "צריך שתי מכוניות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-d7d74739f977.mp3": {
   "text": "קופסת אוכל",
   "voice": "he-IL-HilaNeural"
@@ -3635,8 +5139,24 @@
   "text": "לפתוח",
   "voice": "he-IL-HilaNeural"
  },
+ "he-d82c9a72afdd.wav": {
+  "text": "✂1342-2130/0,0/wav✂ארבע סירות, שתי רכבות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-d89491d05b5c.mp3": {
   "text": "✂478-905✂{biχ.ˈʁu|בחרו} משחק {ve.tej.he.ˈnu|ותיהנו}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d8e3c94c6c26.wav": {
+  "text": "✂1518-2030/0,0/wav✂שלושה כדורים, תוף אחד ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d8f0258c0007.wav": {
+  "text": "✂0-1548/0,0/wav✂שני ברווזים, חמש מכוניות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-d902d42cdb90.mp3": {
+  "text": "קובייה אחת",
   "voice": "he-IL-HilaNeural"
  },
  "he-d9691db7725f.mp3": {
@@ -3667,6 +5187,10 @@
   "text": "שורש פטרוזיליה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-dab35aa87bf8.wav": {
+  "text": "✂920-2024/0,0/wav✂קובייה גדולה וחמישה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-dae2ec3b8cee.mp3": {
   "text": "פנקייק",
   "voice": "he-IL-HilaNeural"
@@ -3679,6 +5203,10 @@
   "text": "שושנת רוחות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-db3540f9a399.wav": {
+  "text": "✂1552-2310/0,0/wav✂ארבעה כדורים, שני {tu.ˈpim|תופים} ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-db3d5efabef9.mp3": {
   "text": "תרופה",
   "voice": "he-IL-HilaNeural"
@@ -3687,12 +5215,28 @@
   "text": "שָׁכֵן",
   "voice": "he-IL-HilaNeural"
  },
+ "he-db9bd7fe6a13.wav": {
+  "text": "✂0-1382/0,0/wav✂בובה אחת, ארבע רכבות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-dbd2c8c67da0.mp3": {
+  "text": "✂1488-3053/0,0✂בחרתם {tʃa.es.ˈʁe|תשע עשרה}, החבילה {ʔo.ˈla|עולה} {ʃloʃ.es.ˈʁe|שלוש עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-dbfda859e2c8.mp3": {
   "text": "מסגרת",
   "voice": "he-IL-HilaNeural"
  },
+ "he-dc00e66cb88f.wav": {
+  "text": "✂1492-2190/0,0/wav✂ארבע רכבות, שתי סירות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-dc2389e9db8d.mp3": {
   "text": "לספור",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-dc9c75f33ab2.wav": {
+  "text": "✂1412-2055/0,0/wav✂שלושה {tu.ˈpim|תופים}, כדור אחד ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-dce878356974.mp3": {
@@ -3703,12 +5247,32 @@
   "text": "יפה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-dd0d3ab285ae.mp3": {
+  "text": "עשרים פחות {χa.meʃ.es.ˈʁe|חמש עשרה} שווה חמש. כל הכבוד!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-dd18cae98505.mp3": {
+  "text": "צריך ארבע סירות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-dd751c1e1080.mp3": {
   "text": "בולגריה",
   "voice": "he-IL-HilaNeural"
  },
  "he-dd935ba2efbf.mp3": {
   "text": "מעצב",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-dd9a9dc948f7.mp3": {
+  "text": "צריך שלוש קוביות.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-dda48089fb0d.mp3": {
+  "text": "עשרים פחות {ʃeʃ.es.ˈʁe|שש עשרה} שווה ארבע. כל הכבוד!",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-dda4e42b6320.mp3": {
+  "text": "צריך חמישה ברווזים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-dda9882b2517.mp3": {
@@ -3727,8 +5291,20 @@
   "text": "41 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-de6ff4de7ac2.mp3": {
+  "text": "✂0-1392/0,0✂בחרתם עשרים, החבילה {ʔo.ˈla|עולה} שתיים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ded5ebf0a447.mp3": {
   "text": "מַכָּר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-dfaf95c2d859.wav": {
+  "text": "✂1418-2495/0,0/wav✂שני כדורים, חמישה ברווזים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e0216fc8bc6c.wav": {
+  "text": "✂1402-2315/0,0/wav✂שתי רכבות, חמישה {tu.ˈpim|תופים} ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e02a0e44e503.mp3": {
@@ -3737,6 +5313,10 @@
  },
  "he-e0646eaec354.mp3": {
   "text": "{kesaˈdija|קסדייה}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e0a1e7fd7a13.mp3": {
+  "text": "צריך ארבע רכבות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e0a7e65b3637.mp3": {
@@ -3753,6 +5333,10 @@
  },
  "he-e13ff9255830.mp3": {
   "text": "לנקות",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e1512f33fe14.wav": {
+  "text": "✂930-2056/0,0/wav✂קובייה גדולה וארבעה {tu.ˈpim|תופים}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e15aed9c8d30.mp3": {
@@ -3807,6 +5391,10 @@
   "text": "פרה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-e2d0d019df38.mp3": {
+  "text": "צריך שלוש רכבות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-e2e6367e1c16.mp3": {
   "text": "חגורת בטיחות",
   "voice": "he-IL-HilaNeural"
@@ -3821,6 +5409,14 @@
  },
  "he-e34be2596525.mp3": {
   "text": "רַחְפָן",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e396d2442200.mp3": {
+  "text": "הַכְנִיסוּ לַסַּל את הכמות המתאימה.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e3b810eda8d5.mp3": {
+  "text": "✂0-1398/0,0✂בחרתם {ˈʔe.seʁ|עשר}, החבילה {ʔo.ˈla|עולה} {ʔa.χat.es.ˈʁe|אחת עשרה}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e3b9a23b045a.mp3": {
@@ -3839,16 +5435,32 @@
   "text": "שירות",
   "voice": "he-IL-HilaNeural"
  },
+ "he-e46bc12306f0.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} ועוד ארבע זה {ʔaʁ.ba.es.ˈʁe|ארבע עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-e4cc4ab6885c.mp3": {
   "text": "{ksi.lo.ˈfon|קסילופון}",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e4d3a0495f95.wav": {
+  "text": "✂0-1130/0,0/wav✂חמישה דובים ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e4fc1c39f809.mp3": {
   "text": "קיץ",
   "voice": "he-IL-HilaNeural"
  },
+ "he-e5566d1f3865.mp3": {
+  "text": "צריך רכבת אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-e573b7b63967.mp3": {
   "text": "גיר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e57fd9c68309.mp3": {
+  "text": "חמישה {tu.ˈpim|תופים}",
   "voice": "he-IL-HilaNeural"
  },
  "he-e5fa54314293.mp3": {
@@ -3859,12 +5471,28 @@
   "text": "{ken.gu.ˈʁuː|קנגורו}",
   "voice": "he-IL-HilaNeural"
  },
+ "he-e68764c163e7.mp3": {
+  "text": "✂1412-2759/0,0✂בחרתם {ˈʔe.seʁ|עשר}, החבילה {ʔo.ˈla|עולה} ארבע.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e6a8297b19b1.wav": {
+  "text": "✂925-1966/0,0/wav✂שתי סירות ושתי קוביות.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e751a629aef9.wav": {
+  "text": "✂0-1462/0,0/wav✂ארבעה {tu.ˈpim|תופים}, שני כדורים ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-e7b43190df95.mp3": {
   "text": "לזרוק",
   "voice": "he-IL-HilaNeural"
  },
  "he-e7d51b4018f0.mp3": {
   "text": "מעדיף",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e7f5caf44bd2.wav": {
+  "text": "✂0-970/0,0/wav✂שתי סירות ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e8058ca125d5.mp3": {
@@ -3877,6 +5505,22 @@
  },
  "he-e82d1ce13b33.mp3": {
   "text": "הַזְמָנַת מָקוֹם",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e8457d4ee90e.mp3": {
+  "text": "חמישה ברווזים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e852c41cad30.wav": {
+  "text": "✂0-1562/0,0/wav✂חמש מכוניות, שלושה רובוטים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e878be43d969.mp3": {
+  "text": "{tʃa.es.ˈʁe|תשע עשרה} ועוד {ˈʔe.seʁ|עשר} זה עשרים ותשע, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e87d9d5dca8c.mp3": {
+  "text": "צריך ארבעה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e89d5099163d.mp3": {
@@ -3899,12 +5543,24 @@
   "text": "זֶבְּרָה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-e952b5cff68a.wav": {
+  "text": "✂1402-2140/0,0/wav✂שלוש בובות, קובייה אחת ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e96741507324.wav": {
+  "text": "✂1005-2154/0,0/wav✂קובייה גדולה ורכבת אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-e96a77e07aa3.mp3": {
   "text": "להתכונן",
   "voice": "he-IL-HilaNeural"
  },
  "he-e974ea8b90e5.mp3": {
   "text": "פברואר",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-e98a52e1b0ac.mp3": {
+  "text": "✂1618-3005/0,0✂בחרתם {ʃtejm.es.ˈʁe|שתים עשרה}, החבילה {ʔo.ˈla|עולה} שש.",
   "voice": "he-IL-HilaNeural"
  },
  "he-e99288f8af99.mp3": {
@@ -3915,12 +5571,28 @@
   "text": "בייגל",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ea29c0e392b9.mp3": {
+  "text": "צריך שתי בובות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ea541bb2af99.mp3": {
   "text": "אצבעות דג",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ea68081f91ab.mp3": {
+  "text": "שלושה רובוטים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ea6ff85ccd5b.wav": {
+  "text": "✂880-2090/0,0/wav✂בובה גדולה וקובייה אחת.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-eaba8106a769.mp3": {
   "text": "מתחת",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-eb099a955a92.mp3": {
+  "text": "✂0-1818/0,0✂בחרתם עשרים ואחת, החבילה {ʔo.ˈla|עולה} שלוש.",
   "voice": "he-IL-HilaNeural"
  },
  "he-eba92aef6290.mp3": {
@@ -3933,6 +5605,10 @@
  },
  "he-ec013b34afa3.mp3": {
   "text": "מכונת כביסה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ec1d74944d92.mp3": {
+  "text": "✂0-1818/0,0✂בחרתם עשרים ושתיים, החבילה {ʔo.ˈla|עולה} ארבע.",
   "voice": "he-IL-HilaNeural"
  },
  "he-ec2dbdc9ea9b.mp3": {
@@ -3963,8 +5639,16 @@
   "text": "נתונים",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ed4c4220c121.mp3": {
+  "text": "צריך חמש רכבות.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ed971782da28.mp3": {
   "text": "גבינה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-eda4e019786c.wav": {
+  "text": "✂1418-2340/0,0/wav✂סירה אחת, ארבעה כדורים ושלושה דובים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-edb839933ae0.mp3": {
@@ -3977,6 +5661,10 @@
  },
  "he-edbec70450ee.mp3": {
   "text": "עתיד",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-edd5ad82ffcd.mp3": {
+  "text": "צריך רובוט אחד.",
   "voice": "he-IL-HilaNeural"
  },
  "he-ee5106acb3e4.mp3": {
@@ -4003,6 +5691,10 @@
   "text": "כפר",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ef6d0e2ea5ae.mp3": {
+  "text": "שני רובוטים",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ef79336ea9ac.mp3": {
   "text": "חתול",
   "voice": "he-IL-HilaNeural"
@@ -4019,8 +5711,16 @@
   "text": "מאה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-efdce4270119.mp3": {
+  "text": "{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד ארבע זה {tʃa.es.ˈʁe|תשע עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-efee6a854796.mp3": {
   "text": "ארוס",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-effeff24160b.wav": {
+  "text": "✂885-2097/0,0/wav✂בובה גדולה ושלוש קוביות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-f04307f95d0f.mp3": {
@@ -4035,6 +5735,14 @@
   "text": "בריטניה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-f0dde864d122.mp3": {
+  "text": "ארבע רכבות",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-f0f4c7ddab19.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} ועוד חמש זה {χa.meʃ.es.ˈʁe|חמש עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-f0fd8524211d.mp3": {
   "text": "מדחום",
   "voice": "he-IL-HilaNeural"
@@ -4043,12 +5751,24 @@
   "text": "24 ת'שובות נכונות ברצף",
   "voice": "he-IL-HilaNeural"
  },
+ "he-f11bfe8aa14c.mp3": {
+  "text": "{χa.meʃ.es.ˈʁe|חמש עשרה} ועוד שתיים זה {ʃva.es.ˈʁe|שבע עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-f137ed4e7733.mp3": {
   "text": "כלה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-f154251cecb2.wav": {
+  "text": "✂1432-2270/0,0/wav✂חמש קוביות, שלוש בובות ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-f1566d941cad.mp3": {
   "text": "אבחנה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-f1855f77e296.wav": {
+  "text": "✂910-1968/0,0/wav✂שתי סירות ושלושה {tu.ˈpim|תופים}.",
   "voice": "he-IL-HilaNeural"
  },
  "he-f1e70de88503.mp3": {
@@ -4083,6 +5803,14 @@
   "text": "פִּסְקָה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-f37ecea80d08.mp3": {
+  "text": "שבע ועוד ארבע זה {ʔa.χat.es.ˈʁe|אחת עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-f3d8e2ea7723.mp3": {
+  "text": "{ˈʔe.seʁ|עשר} ועוד שלוש זה {ʃloʃ.es.ˈʁe|שלוש עשרה}, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-f45c28cd3214.mp3": {
   "text": "{miʃˈmeʃ|משמש}",
   "voice": "he-IL-HilaNeural"
@@ -4099,8 +5827,16 @@
   "text": "סגול",
   "voice": "he-IL-HilaNeural"
  },
+ "he-f50e5a3085a6.mp3": {
+  "text": "{tʃa.es.ˈʁe|תשע עשרה} ועוד ארבע זה עשרים ושלוש, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-f51041ab5b66.mp3": {
   "text": "עוגה",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-f53f6fbac877.wav": {
+  "text": "✂0-930/0,0/wav✂סירה אחת ושלושה כדורים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-f57477f8ddba.mp3": {
@@ -4139,6 +5875,10 @@
   "text": "שמאלה",
   "voice": "he-IL-HilaNeural"
  },
+ "he-f6b7800f3ecc.mp3": {
+  "text": "✂0-1558/0,0✂בחרתם {ʃtejm.es.ˈʁe|שתים עשרה}, החבילה {ʔo.ˈla|עולה} {ʃloʃ.es.ˈʁe|שלוש עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-f6d2e2c9579f.mp3": {
   "text": "מתכנת",
   "voice": "he-IL-HilaNeural"
@@ -4167,6 +5907,18 @@
   "text": "חשמלאי",
   "voice": "he-IL-HilaNeural"
  },
+ "he-f88e1006a3b5.mp3": {
+  "text": "✂1422-2955/0,0✂בחרתם תשע, החבילה {ʔo.ˈla|עולה} שלוש.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-f918e6287539.mp3": {
+  "text": "צריך שני כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-f93061d712af.mp3": {
+  "text": "תשע ועוד {ˈʔe.seʁ|עשר} זה {tʃa.es.ˈʁe|תשע עשרה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-f943eb5b7f79.mp3": {
   "text": "סנדקית",
   "voice": "he-IL-HilaNeural"
@@ -4191,8 +5943,16 @@
   "text": "ירח",
   "voice": "he-IL-HilaNeural"
  },
+ "he-fb3083d4f54f.wav": {
+  "text": "✂930-1960/0,0/wav✂שתי סירות ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-fb357a08dc2a.mp3": {
   "text": "{biχ.ˈʁu|בחרו} איקס או עיגול או {liχ.ˈtsu|לחצו} על משבצת כדי להתחיל",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-fb6d9806fc10.mp3": {
+  "text": "ארבעה ברווזים",
   "voice": "he-IL-HilaNeural"
  },
  "he-fb7aa84bd9dc.mp3": {
@@ -4201,6 +5961,18 @@
  },
  "he-fb7c02943ac9.mp3": {
   "text": "ארון",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-fb8a5d3b73cb.mp3": {
+  "text": "החבילה {ʔo.ˈla|עולה} {ʃva.es.ˈʁe|שבע עשרה}.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-fb922a051260.mp3": {
+  "text": "חמישה דובים",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-fbb3fdea2b51.wav": {
+  "text": "✂965-1965/0,0/wav✂שתי סירות ומכונית אחת.",
   "voice": "he-IL-HilaNeural"
  },
  "he-fbcd169a2020.mp3": {
@@ -4215,6 +5987,10 @@
   "text": "שוקולד",
   "voice": "he-IL-HilaNeural"
  },
+ "he-fc20d8d02f5c.mp3": {
+  "text": "חמש ועוד שלוש זה {ʃmo.ˈne|שמונה}, לא {ˈʔe.seʁ|עשר}.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-fc8931a65b94.mp3": {
   "text": "כיתה",
   "voice": "he-IL-HilaNeural"
@@ -4223,12 +5999,20 @@
   "text": "מתכון",
   "voice": "he-IL-HilaNeural"
  },
+ "he-fd56cc0ed7c4.wav": {
+  "text": "✂0-1232/0,0/wav✂תוף אחד, ארבעה דובים ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-fd6f77fd5909.mp3": {
   "text": "מיטה",
   "voice": "he-IL-HilaNeural"
  },
  "he-fdc2786489c5.mp3": {
   "text": "יום הולדת",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-fe079d9cb486.wav": {
+  "text": "✂935-2034/0,0/wav✂קובייה גדולה וארבע סירות.",
   "voice": "he-IL-HilaNeural"
  },
  "he-fe09325da289.mp3": {
@@ -4267,6 +6051,10 @@
   "text": "רגוע",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ff0426ca59b6.mp3": {
+  "text": "{tʃa.es.ˈʁe|תשע עשרה} ועוד שתיים זה עשרים ואחת, לא עשרים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ff676ba256d1.mp3": {
   "text": "כוח",
   "voice": "he-IL-HilaNeural"
@@ -4275,8 +6063,20 @@
   "text": "קרפ",
   "voice": "he-IL-HilaNeural"
  },
+ "he-ff877121c696.wav": {
+  "text": "✂0-1105/0,0/wav✂חמישה {tu.ˈpim|תופים} ושלושה כדורים.",
+  "voice": "he-IL-HilaNeural"
+ },
  "he-ff89c713d9da.mp3": {
   "text": "אחות",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ffa190a1ec3d.wav": {
+  "text": "✂0-1552/0,0/wav✂ארבעה כדורים, שני {tu.ˈpim|תופים} ושלושה דובים.",
+  "voice": "he-IL-HilaNeural"
+ },
+ "he-ffd49913d57a.mp3": {
+  "text": "{ʃeʃ.es.ˈʁe|שש עשרה} ועוד אחת זה {ʃva.es.ˈʁe|שבע עשרה}, לא עשרים.",
   "voice": "he-IL-HilaNeural"
  },
  "he-fffe4d1ec1d5.mp3": {

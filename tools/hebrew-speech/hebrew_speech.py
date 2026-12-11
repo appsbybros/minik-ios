@@ -5,11 +5,13 @@
         --app picks the app: plus (Minik Plus, the default) or mathplus (Minik Math Plus,
         Resources/HebrewSpeechMath/HebrewSpeech, texts-mathplus.tsv, recorded-mathplus.json).
         Every command takes it.
-    python tools/hebrew-speech/hebrew_speech.py record --voice he-IL-HilaNeural
+    python tools/hebrew-speech/hebrew_speech.py record --voice he-IL-HilaNeural [--dry-run]
         Records the texts that have no clip yet, or whose text or voice changed, into
-        Resources/HebrewSpeech, and writes its manifest.json. Needs the user environment
-        variables AZURE_SPEECH_KEY and AZURE_SPEECH_REGION (an Azure Speech resource).
-        Run it with a Python that has miniaudio (pip install miniaudio).
+        Resources/HebrewSpeech, deletes the clips whose text is gone, and writes its
+        manifest.json. --dry-run only lists those clips (run it first: an approved clip must
+        never be recorded again or deleted). Needs the user environment variables
+        AZURE_SPEECH_KEY and AZURE_SPEECH_REGION (an Azure Speech resource), and lameenc.
+        `trim` needs miniaudio.
     python tools/hebrew-speech/hebrew_speech.py trim
         Cuts the silent tail off the clips already recorded (record does it for new ones).
     python tools/hebrew-speech/hebrew_speech.py review
@@ -50,14 +52,18 @@ RECORDED = HERE / 'recorded.json'
 
 SEPARATORS = set('.,!?…:;"״“”„()[]-–—־/')
 APOSTROPHES = set('׳‘’`´')
+# Direction marks: String(localized:) wraps filled-in values in U+2068/U+2069; they are never said.
+BIDI_CONTROLS = set('‎‏؜‪‫‬‭‮⁦⁧⁨⁩')
 
 
 def key(text):
-    """HebrewRecordedSpeech.key: no points, punctuation or case; one space between words."""
+    """HebrewRecordedSpeech.key: no points, punctuation, direction marks or case; one space between words."""
     out, pending_space = [], False
     chars = unicodedata.normalize('NFC', text.lower())
     for index, ch in enumerate(chars):
         if 0x0591 <= ord(ch) <= 0x05C7 and unicodedata.category(ch) == 'Mn':
+            continue
+        if ch in BIDI_CONTROLS:
             continue
         inside_number = (ch in '.,' and not pending_space and out and '0' <= out[-1] <= '9'
                          and index + 1 < len(chars) and '0' <= chars[index + 1] <= '9')
@@ -96,6 +102,10 @@ PHRASE_KEYS = {
     'soccer': ['Goal', 'Minik won!'],
     # MemoryView.swift: languageFlipTwoCardsText's fallback
     'memory': ['Turn over two cards to find a match.'],
+    # LetterBridgeGame.swift: the instruction, and the finished bridge before Minik's video
+    'letter bridge': [
+        'Drag the last letter to the right place on the bridge', 'Well done! You helped Minik finish the bridge!',
+    ],
 }
 
 # LanguageSoccerView.soccerIntroductionText: these lines, then the closing line, one per line.
@@ -130,6 +140,161 @@ FINAL_LETTERS = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'}
 
 # LanguageVocabularyCatalogLoader.legacyHebrewSpeechText: said instead of the Hebrew word.
 LEGACY_SPEECH = {'fruits_kiwi': 'Kiwi'}
+
+# ---- Toy Store (Sources/ToyStore): every Hebrew sentence it can say ------------------------------------------------------
+# ToyStoreSpeech (ToyStoreCopy.swift) says each sentence as its own utterance. A sentence that has a finite, small set of
+# texts is recorded whole (a clause is one recording). The order list ("שתי בובות ושלוש מכוניות.", "A, B וC.") and the
+# wrong payment ("בחרתם X, החבילה עולה Y.") have too many combinations: they are said from parts cut out of whole
+# sentences (TOY_STORE_PARTS_FILE, made by _work/ios-speech-20261211/toy_store_parts.py), filed under keys of their own
+# ("toystore list end ושלוש מכוניות"), so a part never stands in for the same words said alone; the game asks for them
+# by key (ToyStoreSpeech.listClipKeys). ToyStoreSpeechTests checks that every sentence finds its clips.
+# Mirrors ToyStoreToys.all, ToyStoreHebrewNumbers and ToyStoreRules.level (ToyStoreRules.swift).
+TOY_STORE_TOYS = [  # (id, one, many, masculine)
+    ('doll', 'בובה', 'בובות', False), ('car', 'מכונית', 'מכוניות', False), ('teddy', 'דובי', 'דובים', True),
+    ('ball', 'כדור', 'כדורים', True), ('train', 'רכבת', 'רכבות', False), ('block', 'קובייה', 'קוביות', False),
+    ('robot', 'רובוט', 'רובוטים', True), ('duck', 'ברווז', 'ברווזים', True), ('drum', 'תוף', 'תופים', True),
+    ('boat', 'סירה', 'סירות', False),
+]
+TOY_STORE_FEMININE = ['', 'אחת', 'שתיים', 'שלוש', 'ארבע', 'חמש', 'שש', 'שבע', 'שמונה', 'תשע', 'עשר', 'אחת עשרה',
+                      'שתים עשרה', 'שלוש עשרה', 'ארבע עשרה', 'חמש עשרה', 'שש עשרה', 'שבע עשרה', 'שמונה עשרה', 'תשע עשרה']
+TOY_STORE_MASCULINE = ['', 'אחד', 'שניים', 'שלושה', 'ארבעה', 'חמישה']
+TOY_STORE_TENS = ['', '', 'עשרים', 'שלושים']
+TOY_STORE_SMALL, TOY_STORE_TEN = (1, 2, 3, 4, 5), (1, 2, 3, 4, 5, 10)
+# level -> (kinds in the order, most of one toy, lowest price, highest price, coin slots, coins). Level 7 is change:
+# a price of 5 to 19, Minik pays 10 or 20, and the child gives one coin of TOY_STORE_TEN.
+TOY_STORE_LEVELS = {1: (1, 3, 2, 5, 2, TOY_STORE_SMALL), 2: (2, 3, 2, 10, 2, TOY_STORE_SMALL),
+                    3: (2, 5, 3, 10, 3, TOY_STORE_SMALL), 4: (3, 5, 5, 15, 3, TOY_STORE_SMALL),
+                    5: (3, 5, 5, 15, 3, TOY_STORE_SMALL), 6: (3, 5, 11, 20, 3, TOY_STORE_TEN)}
+TOY_STORE_CHANGE_PRICES, TOY_STORE_PAID_WITH = (5, 19), (10, 20)
+
+# How Hila is told to say the store's words (rules.md; trying: not on a check page yet, so not in respellings.tsv).
+TOY_STORE_SAID = {
+    'עזרו': '{ʔiz.ˈʁu|עזרו}',                  # the imperative iz-RU ("help!"), not az-RU ("they helped")
+    'הכניסו': 'הַכְנִיסוּ',                     # hif'il imperative: vowel marks (Hach-ni-SU), as הַקְשִׁיבוּ / הַחְלִיקוּ
+    'לסל': 'לַסַּל',                            # into the basket: la-SAL, like the approved לַמָּקוֹם (website)
+    'ספרתם': '{sfaʁ.ˈtem|ספרתם}',              # you counted (sfar-TEM), not סיפרתם (you told)
+    'עולה': '{ʔo.ˈla|עולה}',                   # the package (feminine) costs: o-LA, not o-LE
+    'מיניק צריך': '{ˈmi.nɪk tsa.ˈʁiχ|מיניק צריך}',  # the name inside a sentence, like the approved {ˈmi.nɪk ʔo.ˈtseʁ}
+    'דובי': '{ˈdu.bi|דובי}', 'ודובי': '{ve.ˈdu.bi|ודובי}',  # DU-bi (rules.md 6b)
+    'וכדור': '{ve.ka.ˈduʁ|וכדור}',             # ve-ka-DUR as said every day (Hila said the formal ve-cha-DUR)
+    'תופים': '{tu.ˈpim|תופים}',                # drums: tu-PIM (תֻּפִּים)
+    'עשר': '{ˈʔe.seʁ|עשר}',                    # feminine 10, E-ser, as approved on the website's bus
+    'שמונה': '{ʃmo.ˈne|שמונה}',                # feminine 8, shmo-NE
+    # The feminine teens: one word, one stress, X-esRE (website page 4, approved).
+    'אחת עשרה': '{ʔa.χat.es.ˈʁe|אחת עשרה}', 'שתים עשרה': '{ʃtejm.es.ˈʁe|שתים עשרה}',
+    'שלוש עשרה': '{ʃloʃ.es.ˈʁe|שלוש עשרה}', 'ארבע עשרה': '{ʔaʁ.ba.es.ˈʁe|ארבע עשרה}',
+    'חמש עשרה': '{χa.meʃ.es.ˈʁe|חמש עשרה}', 'שש עשרה': '{ʃeʃ.es.ˈʁe|שש עשרה}', 'שבע עשרה': '{ʃva.es.ˈʁe|שבע עשרה}',
+    'שמונה עשרה': '{ʃmo.ne.es.ˈʁe|שמונה עשרה}', 'תשע עשרה': '{tʃa.es.ˈʁe|תשע עשרה}',
+}
+# The store's sentences with no placeholder (catalog keys), recorded whole.
+TOY_STORE_FIXED = ['toyStore.help', 'toyStore.place', 'toyStore.tapCoins', 'toyStore.onlyOrder', 'toyStore.rightCount',
+                   'toyStore.wellDone', 'toyStore.tapChange']
+TOY_STORE_ENGLISH = {
+    'toyStore.help': 'Help Minik prepare an order!', 'toyStore.place': 'Put the right amount in the basket.',
+    'toyStore.tapCoins': 'Tap the right coins to pay.', 'toyStore.onlyOrder': 'Only the toys in the order go in the basket.',
+    'toyStore.rightCount': 'You counted right!', 'toyStore.wellDone': 'Well done! You helped Minik pay for the package!',
+    'toyStore.tapChange': 'How much change should Minik get? Tap the right coin.',
+}
+# Parts: key -> how it is recorded ("✂start-end/lead,tail/wav✂<whole sentence>"), from toy-store-parts.tsv.
+TOY_STORE_PARTS_FILE = 'toy-store-parts.tsv'
+
+
+def toy_store_number(n):
+    """ToyStoreHebrewNumbers.counting: the feminine counting form (prices, coins, sums)."""
+    if 1 <= n <= 19:
+        return TOY_STORE_FEMININE[n]
+    return TOY_STORE_TENS[n // 10] + ('' if n % 10 == 0 else ' ו' + TOY_STORE_FEMININE[n % 10])
+
+
+def toy_store_phrase(n, toy):
+    """ToyStoreHebrewNumbers.withNoun: "מכונית אחת", "שתי בובות", "שלושה דובים"."""
+    _, one, many, masculine = toy
+    if n == 1:
+        return one + ' ' + ('אחד' if masculine else 'אחת')
+    if n == 2:
+        return ('שני' if masculine else 'שתי') + ' ' + many
+    return (TOY_STORE_MASCULINE[n] if masculine else TOY_STORE_FEMININE[n]) + ' ' + many
+
+
+def toy_store_phrases():
+    """Every order phrase (1 to 5 of each toy) with its English."""
+    return [(toy_store_phrase(n, toy), f'{n} {toy[0]}') for toy in TOY_STORE_TOYS for n in range(1, 6)]
+
+
+def toy_store_sums(slots, coins):
+    sums = {0}
+    for _ in range(slots):
+        sums |= {s + c for s in sums for c in coins}
+    return sums - {0}
+
+
+def toy_store_wrong_payments():
+    """(given, price) of every wrong Pay at levels 1-6: "בחרתם {given}, החבילה עולה {price}."."""
+    pairs = set()
+    for kinds, most, low, high, slots, coins in TOY_STORE_LEVELS.values():
+        sums = toy_store_sums(slots, coins)
+        for price in range(low, high + 1):
+            if price in sums:
+                pairs |= {(given, price) for given in sums if given != price}
+    return sorted(pairs)
+
+
+def toy_store_change_rounds():
+    """(price, paid) of every change round: the change is one coin (ToyStoreRules.changeOptions)."""
+    low, high = TOY_STORE_CHANGE_PRICES
+    return [(paid - coin, paid) for paid in TOY_STORE_PAID_WITH for coin in TOY_STORE_TEN
+            if coin < paid and low <= paid - coin <= high]
+
+
+def toy_store_said(text):
+    return respell(text, TOY_STORE_SAID)
+
+
+def toy_store_part_keys():
+    """key -> English of every part the store asks for (ToyStoreSpeech.listClipKeys, spokenWrongPayment)."""
+    keys = {}
+    for phrase, english in toy_store_phrases():
+        keys[f'toystore list before and {phrase}'] = f'"{english}" first of two kinds (before "and")'
+        keys[f'toystore list before comma {phrase}'] = f'"{english}" first of three kinds (up to the comma)'
+        keys[f'toystore list middle {phrase}'] = f'"{english}" second of three kinds'
+        keys[f'toystore list end ו{phrase}'] = f'"and {english}." last kind of the order'
+    givens = sorted({given for given, _ in toy_store_wrong_payments()})
+    prices = sorted({price for _, price in toy_store_wrong_payments()})
+    for given in givens:
+        keys[f'toystore wrong pay chose בחרתם {toy_store_number(given)}'] = f'You chose {given}, (first half)'
+    for price in prices:
+        keys[f'toystore wrong pay costs החבילה עולה {toy_store_number(price)}'] = f'the package costs {price}. (after the comma)'
+    return keys
+
+
+def toy_store_texts(hebrew):
+    """[(text, record, english)]: every whole sentence the store says, as recorded."""
+    out = [(hebrew(k), toy_store_said(hebrew(k)), TOY_STORE_ENGLISH[k]) for k in TOY_STORE_FIXED]
+    n = toy_store_number
+
+    def fill(catalog_key, *values):
+        text = hebrew(catalog_key)
+        for i, value in enumerate(values, 1):
+            text = text.replace(f'%{i}$@', value)
+        return text
+
+    for price in range(2, 21):  # ToyStoreSpeech.instruction, paying (levels 1-6: prices 2 to 20)
+        text = fill('toyStore.costs %@', n(price))
+        out.append((text, toy_store_said(text), f'The package costs {price}.'))
+    for price, paid in toy_store_change_rounds():  # level 7's instruction, before toyStore.tapChange
+        text = fill('toyStore.paidWith %@ %@', n(paid), n(price))
+        out.append((text, toy_store_said(text), f'Minik paid {paid}. The package costs {price}.'))
+        for coin in TOY_STORE_TEN:  # a wrong change coin: counted up from the price
+            if price + coin != paid:
+                text = fill('toyStore.wrongChange %@ %@ %@ %@', n(price), n(coin), n(price + coin), n(paid))
+                out.append((text, toy_store_said(text), f'{price} and {coin} make {price + coin}, not {paid}.'))
+        text = fill('toyStore.changeRight %@ %@ %@', n(paid), n(price), n(paid - price))
+        out.append((text, toy_store_said(text), f'{paid} minus {price} equals {paid - price}. Well done!'))
+    for phrase, english in toy_store_phrases():  # an order line tapped (and a one-kind order), and a wrong Done
+        out.append((phrase, toy_store_said(phrase), english))
+        text = fill('toyStore.need %@', phrase)
+        out.append((text, toy_store_said(text), f'You need {english}.'))
+    return out
 
 
 def catalog_hebrew():
@@ -220,6 +385,12 @@ def collect():
         add(text, source, english=FIXED_ENGLISH[source])
     for run in STREAK_RUNS:
         add(f'{run} {hebrew("correct answers in a row")}', 'streak', english=f'{run} correct answers in a row')
+    for text, record, english in toy_store_texts(hebrew):
+        add(text, 'toy store', record=record, english=english)
+    parts = read_table(TOY_STORE_PARTS_FILE)
+    for part_key, english in toy_store_part_keys().items():
+        if part_key in parts:
+            add(part_key, 'toy store part', record=parts[part_key], english=english)
 
     for entry in texts.values():
         record = entry['record'] or entry['text']
@@ -368,8 +539,29 @@ def synthesize_close(text, voice, region, secret):
 
 # "✂468-905✂{biχ.ˈʁu|בחרו} משחק …": the text is recorded whole and only 468 ms to 905 ms of it is
 # kept, for a word Hila says right only inside a sentence (Azure records a text the same way
-# every time, so the times stay right).
-CUT = re.compile(r'^✂(\d+)-(\d+)✂')
+# every time, so the times stay right). It gets LEAD_SECONDS of quiet before and
+# CLOSE_TAIL_SECONDS after; "✂468-905/0,10✂" gives 0 ms before and 10 ms after instead.
+# "✂…/0,0/wav✂" keeps the piece as 16-bit PCM (a .wav clip): an MP3 starts and ends with the
+# encoder's own quiet (tens of ms), which would open a gap where the app plays two parts of one
+# sentence back to back (the Toy Store's order list).
+CUT = re.compile(r'^✂(\d+)-(\d+)(?:/(\d+),(\d+))?(/wav)?✂')
+_CUT_SENTENCES = {}  # the whole recordings of this run: several parts are cut out of one sentence
+
+
+def is_wav(record):
+    cut = CUT.match(record)
+    return bool(cut and cut.group(5))
+
+
+def clip_file(text_key, record):
+    """The clip's file name: clip_name, or .wav for a part kept as PCM."""
+    name = clip_name(text_key)
+    return name[:-4] + '.wav' if is_wav(record) else name
+
+
+def cut_is_recorded(text, voice):
+    """True when the whole sentence of a cut was already recorded in this run (no Azure request)."""
+    return (text[CUT.match(text).end():], voice) in _CUT_SENTENCES
 
 
 def synthesize_cut(text, voice, region, secret):
@@ -377,16 +569,45 @@ def synthesize_cut(text, voice, region, secret):
     import io
     import wave
     cut = CUT.match(text)
-    with wave.open(io.BytesIO(synthesize(text[cut.end():], voice, region, secret, 'riff-24khz-16bit-mono-pcm'))) as audio:
-        rate = audio.getframerate()
-        samples = array.array('h', audio.readframes(audio.getnframes()))
+    sentence = text[cut.end():]
+    if (sentence, voice) not in _CUT_SENTENCES:
+        with wave.open(io.BytesIO(synthesize(sentence, voice, region, secret, 'riff-24khz-16bit-mono-pcm'))) as audio:
+            _CUT_SENTENCES[(sentence, voice)] = (audio.getframerate(), array.array('h', audio.readframes(audio.getnframes())))
+    rate, samples = _CUT_SENTENCES[(sentence, voice)]
     piece = samples[int(cut.group(1)) * rate // 1000:int(cut.group(2)) * rate // 1000]
     fade = min(int(0.005 * rate), len(piece) // 2)
     for i in range(fade):
         piece[i] = int(piece[i] * i / fade)
         piece[-1 - i] = int(piece[-1 - i] * i / fade)
     quiet = array.array('h', [0])
-    return encode(quiet * int(LEAD_SECONDS * rate) + piece + quiet * int(CLOSE_TAIL_SECONDS * rate), rate)
+    lead = int(cut.group(3)) / 1000 if cut.group(3) else LEAD_SECONDS
+    tail = int(cut.group(4)) / 1000 if cut.group(4) else CLOSE_TAIL_SECONDS
+    samples = quiet * int(lead * rate) + piece + quiet * int(tail * rate)
+    if cut.group(5):
+        out = io.BytesIO()
+        with wave.open(out, 'wb') as audio:
+            audio.setnchannels(1)
+            audio.setsampwidth(2)
+            audio.setframerate(rate)
+            audio.writeframes(samples.tobytes())
+        return out.getvalue()
+    return encode(samples, rate)
+
+
+def synthesize_tail(text, voice, region, secret):
+    """A Minik Plus clip: Azure's PCM from its start to TAIL_SECONDS after the voice, encoded here (lameenc).
+    It replaces trim(synthesize(...)), which decodes Azure's MP3 with miniaudio: Windows Application Control
+    blocks miniaudio's DLL on this PC since 2026-12."""
+    import array
+    import io
+    import wave
+    with wave.open(io.BytesIO(synthesize(text, voice, region, secret, 'riff-24khz-16bit-mono-pcm'))) as audio:
+        rate = audio.getframerate()
+        samples = array.array('h', audio.readframes(audio.getnframes()))
+    loud = [i for i, sample in enumerate(samples) if abs(sample) > 500]
+    if loud:
+        samples = samples[:loud[-1] + int(TAIL_SECONDS * rate)]
+    return encode(samples, rate)
 
 
 # "…בסוף ‖{ha.ki.ˈʃu|הקישו} על בדיקת התשובה.": the text is recorded whole, and from the mark on it is
@@ -493,21 +714,34 @@ def synthesize_joined(text, voice, region, secret, pause=0.0):
     return encode(out, rate)
 
 
-def record(texts, voice, per_minute):
+def record(texts, voice, per_minute, dry_run=False):
+    recorded = json.loads(RECORDED.read_text(encoding='utf-8')) if RECORDED.exists() else {}
+    wanted = {clip_file(k, entry['record']): entry for k, entry in texts.items()}
+    todo = [(name, entry) for name, entry in sorted(wanted.items())
+            if recorded.get(name) != {'voice': voice, 'text': entry['record']} or not (CLIPS / name).exists()]
+    stale = sorted(p for p in CLIPS.glob('he-*.*') if p.suffix in ('.mp3', '.wav') and p.name not in wanted)
+    print(f'{len(wanted)} texts, {len(todo)} to record with {voice}, {len(stale)} clips to delete')
+    if dry_run:
+        # What a record run would do, without Azure: every clip it records (new, or recorded again because its
+        # text or voice changed) and every clip it deletes. Owner-approved clips must never be in either list.
+        for name, entry in todo:
+            was = recorded.get(name, {}).get('text')
+            state = 'new' if not (CLIPS / name).exists() else f'AGAIN (was {was!r})'
+            print(f'  record {name} {state}: {entry["text"][:70]!r} as {entry["record"][:90]!r}')
+        for path in stale:
+            print(f'  DELETE {path.name}: {recorded.get(path.name, {}).get("text", "?")[:80]!r}')
+        return
     secret = user_variable('AZURE_SPEECH_KEY')
     region = user_variable('AZURE_SPEECH_REGION')
     if not secret or not region:
         sys.exit("Set the user environment variables AZURE_SPEECH_KEY and AZURE_SPEECH_REGION first.")
     CLIPS.mkdir(parents=True, exist_ok=True)
-    recorded = json.loads(RECORDED.read_text(encoding='utf-8')) if RECORDED.exists() else {}
-    wanted = {clip_name(k): entry for k, entry in texts.items()}
-    todo = [(name, entry) for name, entry in sorted(wanted.items())
-            if recorded.get(name) != {'voice': voice, 'text': entry['record']} or not (CLIPS / name).exists()]
-    print(f'{len(wanted)} texts, {len(todo)} to record with {voice}')
     pause = 60.0 / per_minute
     for index, (name, entry) in enumerate(todo, 1):
         started = time.monotonic()
+        asks = True
         if CUT.match(entry['record']):
+            asks = not cut_is_recorded(entry['record'], voice)
             clip = synthesize_cut(entry['record'], voice, region, secret)
         elif SPLIT in entry['record']:
             clip = synthesize_split(entry['record'], voice, region, secret, pause)
@@ -516,21 +750,22 @@ def record(texts, voice, per_minute):
         elif APP['close']:
             clip = synthesize_close(entry['record'], voice, region, secret)
         else:
-            clip = trim(synthesize(entry['record'], voice, region, secret))
+            clip = synthesize_tail(entry['record'], voice, region, secret)
         (CLIPS / name).write_bytes(clip)
         recorded[name] = {'voice': voice, 'text': entry['record']}
         RECORDED.write_text(json.dumps(recorded, ensure_ascii=False, indent=1, sort_keys=True), encoding='utf-8')
         if index % 20 == 0 or index == len(todo):
             print(f'  {index}/{len(todo)}')
-        time.sleep(max(0.0, pause - (time.monotonic() - started)))
-    for stale in CLIPS.glob('he-*.mp3'):
-        if stale.name not in wanted:
-            stale.unlink()
-            recorded.pop(stale.name, None)
+        if asks:
+            time.sleep(max(0.0, pause - (time.monotonic() - started)))
+    for path in stale:
+        path.unlink()
+        recorded.pop(path.name, None)
     RECORDED.write_text(json.dumps(recorded, ensure_ascii=False, indent=1, sort_keys=True), encoding='utf-8')
-    manifest = {'voice': voice_display_name(voice), 'clips': {k: clip_name(k) for k in sorted(texts)}}
+    manifest = {'voice': voice_display_name(voice),
+                'clips': {k: clip_file(k, texts[k]['record']) for k in sorted(texts)}}
     (CLIPS / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    size = sum(p.stat().st_size for p in CLIPS.glob('he-*.mp3'))
+    size = sum(p.stat().st_size for p in CLIPS.glob('he-*.*'))
     print(f'Done: {len(wanted)} clips, {size / 1024 / 1024:.1f} MB in {CLIPS.relative_to(REPO)}')
 
 
@@ -584,6 +819,7 @@ def use_app(name):
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')  # Hebrew in the listings (a Windows console is cp1252)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--app', choices=sorted(APPS), default='plus')
     commands = parser.add_subparsers(dest='command', required=True)
@@ -591,19 +827,26 @@ def main():
     recording = commands.add_parser('record')
     recording.add_argument('--voice', required=True, help='he-IL-HilaNeural or he-IL-AvriNeural')
     recording.add_argument('--per-minute', type=float, default=18, help='requests per minute (free tier allows 20)')
+    recording.add_argument('--dry-run', action='store_true',
+                           help='list the clips it would record and delete, without Azure')
     commands.add_parser('trim')
     commands.add_parser('review')
     args = parser.parse_args()
     use_app(args.app)
     texts = APP['collect']()
-    write_texts(texts)
+    if not (args.command == 'record' and args.dry_run):
+        write_texts(texts)
+    if APP is APPS['plus']:
+        missing = [k for k in toy_store_part_keys() if k not in read_table(TOY_STORE_PARTS_FILE)]
+        if missing:
+            print(f'{len(missing)} Toy Store parts have no cut in {TOY_STORE_PARTS_FILE}, e.g. {missing[0]!r}')
     if args.command == 'texts':
         counts = {}
         for entry in texts.values():
             counts[entry['sources'][0]] = counts.get(entry['sources'][0], 0) + 1
         print(f'{len(texts)} texts: ' + ', '.join(f'{n} {s}' for s, n in sorted(counts.items())))
     elif args.command == 'record':
-        record(texts, args.voice, args.per_minute)
+        record(texts, args.voice, args.per_minute, args.dry_run)
     elif args.command == 'trim' and not APP['close']:
         before = sum(p.stat().st_size for p in CLIPS.glob('he-*.mp3'))
         for clip in CLIPS.glob('he-*.mp3'):
