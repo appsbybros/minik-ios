@@ -529,10 +529,13 @@ final class CinemaGame: ObservableObject {
 
     func isPlaced(_ picture: Int) -> Bool { session?.order.isPlaced(picture) ?? false }
 
+    /// Placed and laid out in its place (on its way there it is still drawn from its tray home, as on Android).
+    func standsInPlace(_ picture: Int) -> Bool { isPlaced(picture) && snapping != picture }
+
     /// The box a story picture stands in: its place once placed, otherwise its tray home.
     func box(of picture: Int) -> CinemaBox? {
         guard let l = layout else { return nil }
-        if isPlaced(picture), picture < l.places.count { return l.places[picture] }
+        if standsInPlace(picture), picture < l.places.count { return l.places[picture] }
         guard let index = trayIndex(of: picture), index < l.tray.count else { return nil }
         return l.tray[index]
     }
@@ -585,7 +588,12 @@ final class CinemaGame: ObservableObject {
         guard dragging == picture else { return }
         dragging = nil
         highlighted = []
-        if !moved {
+        if busy || stage != .order {
+            // Android bug: its touch listener ignores the touch's end while the game is busy (a second finger put the
+            // chosen picture in a place), so the picture stayed where the finger left it and `dragging` was never
+            // cleared: every later drag was refused until a new film. Here the picture goes home.
+            returnHome(picture, animate: moved)
+        } else if !moved {
             // A tap chooses the picture (again: lets it go); then a tap on a place puts it there.
             returnHome(picture, animate: false)
             choose(chosen == picture ? nil : picture)
@@ -958,6 +966,8 @@ final class CinemaGame: ObservableObject {
     func qaOrder(placed: Int) {
         guard let game = session else { return }
         stopFilm()
+        // The screen stays still even if the app was away for a moment while the film played (it would play again).
+        resumeFilm = false
         showPlay = true
         game.viewingFinished()
         for picture in 0..<min(placed, game.film.pictureCount) { _ = try? game.drop(picture: picture, place: picture) }

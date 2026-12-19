@@ -548,7 +548,7 @@ private struct CinemaStoryCard: View {
 
     var body: some View {
         let pose = game.pose(picture)
-        let placed = game.isPlaced(picture)
+        let placed = game.standsInPlace(picture)
         let chosen = game.chosen == picture
         let image = CinemaImages.image(entry.file(entry.film.pictures[picture]), maxPixels: 480)
         Canvas { context, size in

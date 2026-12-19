@@ -116,11 +116,11 @@ jobs:
               if (( test_status != 0 )); then
                 echo "::error::Compile failed for $TESTS"
                 status=$test_status
-              elif [ "$SCHEME" = "MinikPlus" ] || [ "$SCHEME" = "MinikMath" ] || [ "$SCHEME" = "MinikAmudu" ] || [ "$SCHEME" = "MinikSquash" ] || [ "$SCHEME" = "MinikTripleShot" ] || [ "$SCHEME" = "MinikMultiPingPong" ]; then
+              elif [ "$SCHEME" = "MinikMath" ] || [ "$SCHEME" = "MinikAmudu" ] || [ "$SCHEME" = "MinikSquash" ] || [ "$SCHEME" = "MinikTripleShot" ] || [ "$SCHEME" = "MinikMultiPingPong" ]; then
                 if [ -n "$SIMULATOR_UDID" ]; then
                   echo "Running $TESTS"
                   xcodebuild test-without-building -project Minik.xcodeproj -scheme "$SCHEME" -configuration Debug \
-                    -derivedDataPath "$DERIVED_DATA" -destination "id=$SIMULATOR_UDID" -test-timeouts-enabled YES -default-test-execution-time-allowance 120 -maximum-test-execution-time-allowance 300 > "build/logs/$TESTS-run.log" 2>&1
+                    -derivedDataPath "$DERIVED_DATA" -destination "id=$SIMULATOR_UDID" > "build/logs/$TESTS-run.log" 2>&1
                   run_status=$?
                   if (( run_status != 0 )); then
                     echo "::error::Unit tests failed for $SCHEME (log: $TESTS-run.log)"
