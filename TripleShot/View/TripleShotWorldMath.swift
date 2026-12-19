@@ -1,6 +1,8 @@
 import Foundation
 
-// Port of view/TripleShotWorldMath.kt (TripleShotGame 6c38131), statement by statement.
+// Port of view/TripleShotWorldMath.kt (TripleShotGame b0a04a9), statement by statement. fea74ed: the camera's `eye`
+// (6a25958) and the actors' framed head height PlayerSize.scaledM(2.5) (58296b9). b0a04a9 (f7aaf84): the snapshot's
+// `framed` answer spots join the frame's middle and are kept inside the free screen band (game/FrameFit).
 // Spec 06 sections 3.2, 4.6, 4.10 and 7; golden values 9.6 (Tests/TripleShotTests/WorldMathTests.swift).
 // The Kotlin matrices are hand-written (no android.opengl.Matrix): column-major FloatArray(16) in the GL convention
 // (clip z in [-w, w]), kept on the CPU exactly as Kotlin computes them; the Metal vertex shader remaps clip z
@@ -73,6 +75,10 @@ struct TripleShotCameraSpec {
 
 /** Fixed lens, damped dolly and focus. Wider framing responds sooner than tighter framing. */
 final class TripleShotWorldCamera {
+    /** Room around a framed point for its letter (about 0.3 m wide) and a margin. */
+    private static let FRAMED_PADDING_M: Float = 0.45
+    /** Framed points keep this share of the half-width free at the screen's sides. */
+    private static let FRAMED_SIDE_SHARE: Float = 0.88
     private let spec: TripleShotCameraSpec
     private(set) var focusX: Float = 0
     private(set) var focusZ: Float = 0
@@ -84,6 +90,11 @@ final class TripleShotWorldCamera {
     private(set) var view = [Float](repeating: 0, count: 16)
     private(set) var projection = [Float](repeating: 0, count: 16)
     private(set) var viewProjection = [Float](repeating: 0, count: 16)
+    /** Where the lens is (the eye of [view]). */
+    var eye: CourtPoint {
+        return CourtPoint(x: focusX - distance * TripleShotWorldMath.RIGHT_Z, y: focusY + distance * spec.elevation,
+                          z: focusZ + distance * TripleShotWorldMath.RIGHT_X)
+    }
 
     init(spec: TripleShotCameraSpec = TripleShotCameraSpec()) {
         self.spec = spec
@@ -108,6 +119,11 @@ final class TripleShotWorldCamera {
             minX = kmin(minX, hoop.x - 1.2); maxX = kmax(maxX, hoop.x + 1.2)
             minZ = kmin(minZ, hoop.z); maxZ = kmax(maxZ, hoop.z)
         }
+        // The shooting games' answer spots while they can be chosen: in the middle of the frame too (owner 2026-12-04).
+        for p in scene.framed {
+            minX = kmin(minX, p.x - 0.5); maxX = kmax(maxX, p.x + 0.5)
+            minZ = kmin(minZ, p.z); maxZ = kmax(maxZ, p.z)
+        }
         var targetX: Float = (minX + maxX) * 0.5
         let targetZ: Float = (minZ + maxZ) * 0.5
         if scene.teamSize == 1 { targetX += 0.25 }
@@ -131,7 +147,7 @@ final class TripleShotWorldCamera {
         }
         for a in scene.actors {
             include(x: a.position.x, y: a.position.y, z: a.position.z, padding: 0.45)
-            include(x: a.position.x, y: a.position.y + 2.5, z: a.position.z, padding: 0.45)
+            include(x: a.position.x, y: a.position.y + PlayerSize.scaledM(authoredM: 2.5), z: a.position.z, padding: 0.45)
         }
         if let it = hoop {
             include(x: it.x - 1.3, y: 4.65, z: it.z)
@@ -139,6 +155,20 @@ final class TripleShotWorldCamera {
         }
         if let ball = ball, ball.owner == nil {
             include(x: ball.position.x, y: ball.position.y, z: ball.position.z, padding: 0.4)
+        }
+        // ...and inside the free band of the screen, between the question card and the exit button (game/FrameFit).
+        let upShare: Float = FrameFit.upShare(top: scene.framedTop)
+        let downShare: Float = FrameFit.downShare(bottom: scene.framedBottom)
+        for p in scene.framed {
+            let dx = p.x - targetX; let dy = p.y - targetY; let dz = p.z - targetZ
+            let forward: Float = -dx * TripleShotWorldMath.RIGHT_Z + dz * TripleShotWorldMath.RIGHT_X
+            let lateral: Float = dx * TripleShotWorldMath.RIGHT_X + dz * TripleShotWorldMath.RIGHT_Z
+            let up: Float = dy * cp - forward * sp
+            let toward: Float = forward * cp + dy * sp
+            targetDistance = kmax(targetDistance, FrameFit.distance(
+                lateral: lateral, up: up, toward: toward,
+                padding: TripleShotWorldCamera.FRAMED_PADDING_M, tangent: tangent, aspect: aspect.coerceAtLeast(0.45),
+                sideShare: TripleShotWorldCamera.FRAMED_SIDE_SHARE, upShare: upShare, downShare: downShare, length: length))
         }
         let wanted = targetDistance.coerceIn(spec.minimumDistance, spec.maximumDistance)
         if !initialized { focusX = targetX; focusZ = targetZ; focusY = targetY; distance = wanted; initialized = true }

@@ -82,6 +82,8 @@ struct SkySurface: View {
     var strokeColor: UInt32 = 0
     var pressed = false
     var wideShine = false
+    /// Android `setFaceGradient(colors)` (the Ready button, 5925fa6): the face top to bottom in these colours.
+    var faceGradient: [UInt32]? = nil
     @Environment(\.displayScale) private var displayScale
 
     var body: some View {
@@ -92,11 +94,12 @@ struct SkySurface: View {
         let lineColor = strokeColor
         let down = pressed
         let wide = wideShine
+        let gradient = faceGradient
         let px = 1 / max(displayScale, 1)
         let opacity = Double(SkyPalette.alpha(SkyPalette.palette(fill))) / 255
         return Canvas { context, size in
             SkyPainter.draw(&context, size, color: fill, radius: corner, panel: isPanel, strokeWidth: lineWidth,
-                            strokeColor: lineColor, pressed: down, px: px, wideShine: wide)
+                            strokeColor: lineColor, pressed: down, px: px, wideShine: wide, faceGradient: gradient)
         }
         // Android draws the whole surface in one layer at the colour's alpha.
         .opacity(opacity)
@@ -117,7 +120,8 @@ enum SkyPainter {
     }
 
     static func draw(_ context: inout GraphicsContext, _ size: CGSize, color: UInt32, radius: CGFloat, panel: Bool,
-                     strokeWidth: CGFloat, strokeColor: UInt32, pressed: Bool, px: CGFloat, wideShine: Bool = false) {
+                     strokeWidth: CGFloat, strokeColor: UInt32, pressed: Bool, px: CGFloat, wideShine: Bool = false,
+                     faceGradient: [UInt32]? = nil) {
         let box = CGRect(origin: .zero, size: size)
         guard usable(box) else { return }
         let base = SkyPalette.palette(color)
@@ -145,7 +149,10 @@ enum SkyPainter {
 
         // The face.
         let shading: GraphicsContext.Shading
-        if panel || (r > 238 && g > 238 && b > 238) {
+        if let custom = faceGradient, !custom.isEmpty {
+            shading = .linearGradient(Gradient(colors: custom.map { Color(argb: $0) }),
+                                      startPoint: CGPoint(x: 0, y: face.minY), endPoint: CGPoint(x: 0, y: face.maxY))
+        } else if panel || (r > 238 && g > 238 && b > 238) {
             let colors = [SkyPalette.blend(0xffdff5ff, base, 0.1), 0xfffffef2, 0xfff4fbff, SkyPalette.blend(0xffffdeeb, base, 0.08)]
             shading = .linearGradient(Gradient(colors: colors.map { Color(argb: $0) }),
                                       startPoint: CGPoint(x: face.minX, y: face.minY), endPoint: CGPoint(x: face.maxX, y: face.maxY))
@@ -199,12 +206,15 @@ struct SkyButtonStyle: ButtonStyle {
     var raisedLettering = true
     /// The shine spans the face (the picture cards); otherwise it keeps Android's inset from the corners.
     var wideShine = false
+    /// Android `setFaceGradient` (the Ready button).
+    var faceGradient: [UInt32]? = nil
 
     func makeBody(configuration: Configuration) -> some View {
         let surface = configuration.label
             .modifier(SkyLettering(active: raisedLettering && !panel, radius: radius, pressed: configuration.isPressed))
             .background(SkySurface(color: color, radius: radius, panel: panel, strokeWidth: strokeWidth,
-                                   strokeColor: strokeColor, pressed: configuration.isPressed, wideShine: wideShine))
+                                   strokeColor: strokeColor, pressed: configuration.isPressed, wideShine: wideShine,
+                                   faceGradient: faceGradient))
         return surface.clipShape(RoundedRectangle(cornerRadius: clips ? radius : 0))
     }
 }

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="SCIENCE" language="he">
+  <question id="sci_physics_001" level="1">
+    <prompt lang="he">מהי יחידת היסוד של מסה במערכת SI?</prompt>
+    <answer correct="false">גרם</answer>
+    <answer correct="true">קילוגרם</answer>
+    <answer correct="false">ניוטון</answer>
+    <answer correct="false">ליברה</answer>
+    <explanation lang="he">הקילוגרם (kg) הוא יחידת היסוד של מסה ב-SI. הניוטון הוא יחידה של כוח, לא של מסה.</explanation>
+  </question>
+  <question id="sci_physics_002" level="1">
+    <prompt lang="he">כמה מטרים יש בקילומטר אחד?</prompt>
+    <answer correct="false">100</answer>
+    <answer correct="false">10,000</answer>
+    <answer correct="false">10</answer>
+    <answer correct="true">1,000</answer>
+    <explanation lang="he">התחילית קילו פירושה אלף, ולכן בקילומטר אחד יש 1,000 מטרים.</explanation>
+  </question>
+  <question id="sci_physics_003" level="1">
+    <prompt lang="he">מה פירוש התחילית מילי, כמו במילימטר?</prompt>
+    <answer correct="false">פי מיליון</answer>
+    <answer correct="false">חלק המאה</answer>
+    <answer correct="true">חלק האלף</answer>
+    <answer correct="false">פי אלף</answer>
+    <explanation lang="he">מילי פירושה חלק האלף: מילימטר הוא 0.001 מטר. מגה פירושה מיליון, וקילו פירושה אלף.</explanation>
+  </question>
+  <question id="sci_physics_004" level="1">
+    <prompt lang="he">מהי יחידת ה-SI של אנרגיה?</prompt>
+    <answer correct="false">ואט</answer>
+    <answer correct="false">ניוטון</answer>
+    <answer correct="true">ג'אול</answer>
+    <answer correct="false">פסקל</answer>
+    <explanation lang="he">הג'אול (J) מודד אנרגיה ועבודה. הוואט מודד הספק, כלומר ג'אול אחד בשנייה.</explanation>
+  </question>
+  <question id="sci_physics_005" level="1">
+    <prompt lang="he">אסטרונאוטים טסים מכדור הארץ אל הירח. מה קורה למסה שלהם?</prompt>
+    <answer correct="false">קטנה פי שישה בערך</answer>
+    <answer correct="false">יורדת לאפס</answer>
+    <answer correct="false">גדלה פי שניים</answer>
+    <answer correct="true">נשארת אותו דבר</answer>
+    <explanation lang="he">מסה היא כמות החומר ואינה תלויה במקום. המשקל, כלומר כוח המשיכה, קטן על הירח פי שישה בערך.</explanation>
+  </question>
+  <question id="sci_physics_006" level="1">
+    <prompt lang="he">ספר מחליק על שולחן ומאט. איזה כוח מאט אותו?</prompt>
+    <answer correct="false">כוח הכבידה</answer>
+    <answer correct="false">כוח מגנטי</answer>
+    <answer correct="false">כוח העילוי</answer>
+    <answer correct="true">כוח החיכוך</answer>
+    <explanation lang="he">החיכוך בין הספר לשולחן פועל נגד כיוון התנועה והופך את האנרגיה הקינטית שלו לחום.</explanation>
+  </question>
+  <question id="sci_physics_007" level="1">
+    <prompt lang="he">באיזו יחידה מודדים זרם חשמלי?</prompt>
+    <answer correct="true">אמפר</answer>
+    <answer correct="false">וולט</answer>
+    <answer correct="false">אוהם</answer>
+    <answer correct="false">ואט</answer>
+    <explanation lang="he">זרם נמדד באמפר (A): אמפר אחד הוא קולון אחד של מטען שעובר בנקודה בכל שנייה.</explanation>
+  </question>
+  <question id="sci_physics_008" level="1">
+    <prompt lang="he">באיזו יחידה מודדים התנגדות חשמלית?</prompt>
+    <answer correct="true">אוהם</answer>
+    <answer correct="false">אמפר</answer>
+    <answer correct="false">טסלה</answer>
+    <answer correct="false">ג'אול</answer>
+    <explanation lang="he">התנגדות נמדדת באוהם (Ω). דרך התנגדות של 1 Ω עובר זרם של 1 A כשמפעילים עליה מתח של 1 V.</explanation>
+  </question>
+  <question id="sci_physics_009" level="1">
+    <prompt lang="he">האם קול יכול לעבור בחלל ריק?</prompt>
+    <answer correct="false">כן, ואפילו מהר יותר מבאוויר</answer>
+    <answer correct="true">לא, הוא צריך חומר כדי להתפשט</answer>
+    <answer correct="false">כן, אבל רק צלילים גבוהים</answer>
+    <answer correct="false">רק כשהקול חזק מאוד</answer>
+    <explanation lang="he">קול הוא רטט של חומר, ולכן אינו עובר בריק. בחלל מעבירים דיבור בגלי רדיו.</explanation>
+  </question>
+  <question id="sci_physics_010" level="1">
+    <prompt lang="he">באיזו טמפרטורה קופאים מים טהורים בלחץ אוויר רגיל?</prompt>
+    <answer correct="true">0 °C</answer>
+    <answer correct="false">4 °C</answer>
+    <answer correct="false">100 °C</answer>
+    <answer correct="false">32 °C</answer>
+    <explanation lang="he">מים טהורים קופאים ב-0 °C ורותחים ב-100 °C בלחץ האוויר שבגובה פני הים.</explanation>
+  </question>
+  <question id="sci_physics_011" level="1">
+    <prompt lang="he">מה עושה מנסרת זכוכית לאור לבן?</prompt>
+    <answer correct="true">מפצלת אותו לצבעים</answer>
+    <answer correct="false">הופכת אותו לחום</answer>
+    <answer correct="false">מגבירה את עוצמתו</answer>
+    <answer correct="false">בולעת את כולו</answer>
+    <explanation lang="he">כל צבע נשבר בזווית שונה מעט בזכוכית, ולכן האור הלבן נפרש לספקטרום, כמו בקשת בענן.</explanation>
+  </question>
+  <question id="sci_physics_012" level="1">
+    <prompt lang="he">אילו שני קטבים של מגנטים נמשכים זה לזה?</prompt>
+    <answer correct="false">צפון וצפון</answer>
+    <answer correct="false">דרום ודרום</answer>
+    <answer correct="false">כל שני קטבים</answer>
+    <answer correct="true">צפון ודרום</answer>
+    <explanation lang="he">קטבים שונים נמשכים זה לזה, וקטבים זהים דוחים זה את זה.</explanation>
+  </question>
+  <question id="sci_physics_013" level="1">
+    <prompt lang="he">איזה חומר מוליך חשמל הכי טוב?</prompt>
+    <answer correct="false">גומי</answer>
+    <answer correct="true">נחושת</answer>
+    <answer correct="false">זכוכית</answer>
+    <answer correct="false">עץ יבש</answer>
+    <explanation lang="he">במתכות כמו נחושת יש אלקטרונים חופשיים שנעים בקלות, ולכן חוטי חשמל עשויים נחושת.</explanation>
+  </question>
+  <question id="sci_physics_014" level="1">
+    <prompt lang="he">איך נקרא המרכז הזעיר והכבד של האטום?</prompt>
+    <answer correct="false">ענן האלקטרונים</answer>
+    <answer correct="false">מולקולה</answer>
+    <answer correct="true">גרעין</answer>
+    <answer correct="false">יון</answer>
+    <explanation lang="he">בגרעין נמצאים הפרוטונים והנייטרונים, ובו מרוכזת כמעט כל המסה של האטום.</explanation>
+  </question>
+  <question id="sci_physics_015" level="1">
+    <prompt lang="he">לאיזה חלקיק בגרעין האטום אין מטען חשמלי?</prompt>
+    <answer correct="false">פרוטון</answer>
+    <answer correct="false">אלקטרון</answer>
+    <answer correct="false">פוזיטרון</answer>
+    <answer correct="true">נייטרון</answer>
+    <explanation lang="he">הפרוטון חיובי, האלקטרון שלילי, והנייטרון ניטרלי.</explanation>
+  </question>
+  <question id="sci_physics_016" level="1">
+    <prompt lang="he">למה אפשר לראות את הירח בלילה?</prompt>
+    <answer correct="false">הוא מפיק אור משלו</answer>
+    <answer correct="true">הוא מחזיר אור של השמש</answer>
+    <answer correct="false">הוא זוהר כי הוא חם</answer>
+    <answer correct="false">הוא מחזיר את אורות הערים</answer>
+    <explanation lang="he">הירח לא מפיק אור נראה משלו. אנחנו רואים אור שמש שמוחזר מפני השטח שלו.</explanation>
+  </question>
+  <question id="sci_physics_017" level="1">
+    <prompt lang="he">איזה גודל מתאר גם כמה מהר גוף נע וגם לאיזה כיוון?</prompt>
+    <answer correct="false">דרך</answer>
+    <answer correct="false">מסה</answer>
+    <answer correct="true">מהירות</answer>
+    <answer correct="false">זמן</answer>
+    <explanation lang="he">מהירות היא וקטור: יש לה גודל וכיוון. גודל המהירות לבדו הוא סקלר.</explanation>
+  </question>
+  <question id="sci_physics_018" level="1">
+    <prompt lang="he">מכונית עוברת 100 קילומטרים בשעתיים. מה גודל המהירות הממוצעת שלה?</prompt>
+    <answer correct="true">50 km/h</answer>
+    <answer correct="false">200 km/h</answer>
+    <answer correct="false">100 km/h</answer>
+    <answer correct="false">25 km/h</answer>
+    <explanation lang="he">גודל המהירות הממוצעת הוא הדרך חלקי הזמן: 100 km חלקי 2 h שווה 50 km/h.</explanation>
+  </question>
+  <question id="sci_physics_019" level="1">
+    <prompt lang="he">באיזו יחידה מודדים הספק?</prompt>
+    <answer correct="false">ג'אול</answer>
+    <answer correct="true">ואט</answer>
+    <answer correct="false">ניוטון</answer>
+    <answer correct="false">וולט</answer>
+    <explanation lang="he">ואט אחד הוא ג'אול לשנייה. נורה של 60 W צורכת 60 ג'אול של אנרגיה בכל שנייה.</explanation>
+  </question>
+  <question id="sci_physics_020" level="1">
+    <prompt lang="he">איזו יחידה מודדת תדירות, כלומר מספר מחזורים בשנייה?</prompt>
+    <answer correct="false">דציבל</answer>
+    <answer correct="false">מטר</answer>
+    <answer correct="true">הרץ</answer>
+    <answer correct="false">ניוטון</answer>
+    <explanation lang="he">הרץ אחד (Hz) הוא מחזור אחד בשנייה. היחידה נקראת על שם היינריך הרץ, שיצר לראשונה גלי רדיו במעבדה.</explanation>
+  </question>
+  <question id="sci_physics_021" level="1">
+    <prompt lang="he">איזה כוח שומר על הירח במסלול סביב כדור הארץ?</prompt>
+    <answer correct="false">כוח מגנטי</answer>
+    <answer correct="false">חיכוך עם האוויר</answer>
+    <answer correct="true">כוח הכבידה</answer>
+    <answer correct="false">לחץ אור השמש</answer>
+    <explanation lang="he">כוח הכבידה של כדור הארץ מושך את הירח כל הזמן ומעקם את מסלולו, במקום שינוע בקו ישר.</explanation>
+  </question>
+  <question id="sci_physics_022" level="1">
+    <prompt lang="he">איך מגיע החום מהשמש אל כדור הארץ דרך החלל?</prompt>
+    <answer correct="false">בהולכה</answer>
+    <answer correct="true">בקרינה</answer>
+    <answer correct="false">בהסעה</answer>
+    <answer correct="false">בגלי קול</answer>
+    <explanation lang="he">החלל כמעט ריק, ולכן החום לא מגיע בהולכה או בהסעה. הוא מגיע כקרינה אלקטרומגנטית.</explanation>
+  </question>
+  <question id="sci_physics_023" level="1">
+    <prompt lang="he">באיזה מצב צבירה החומר שומר על צורה משלו?</prompt>
+    <answer correct="true">מוצק</answer>
+    <answer correct="false">נוזל</answer>
+    <answer correct="false">גז</answer>
+    <answer correct="false">פלזמה</answer>
+    <explanation lang="he">במוצק החלקיקים קבועים במקומם. נוזל מקבל את צורת הכלי, וגז ממלא את כולו.</explanation>
+  </question>
+  <question id="sci_physics_024" level="1">
+    <prompt lang="he">מה קורה לרוב החומרים כשמחממים אותם?</prompt>
+    <answer correct="true">מתפשטים</answer>
+    <answer correct="false">מתכווצים</answer>
+    <answer correct="false">נעשים כבדים יותר</answer>
+    <answer correct="false">מאבדים מסה</answer>
+    <explanation lang="he">חימום מגביר את תנועת החלקיקים ומרחיק אותם זה מזה, ולכן רוב החומרים מתפשטים. לכן משאירים בגשרים מרווחים.</explanation>
+  </question>
+  <question id="sci_physics_025" level="1">
+    <prompt lang="he">איזו אנרגיה יש לגוף בגלל שהוא נמצא בתנועה?</prompt>
+    <answer correct="false">אנרגיה פוטנציאלית</answer>
+    <answer correct="false">אנרגיה גרעינית</answer>
+    <answer correct="false">אנרגיה כימית</answer>
+    <answer correct="true">אנרגיה קינטית</answer>
+    <explanation lang="he">אנרגיה קינטית היא אנרגיית התנועה. היא גדלה עם המסה ועם ריבוע המהירות.</explanation>
+  </question>
+  <question id="sci_physics_026" level="1">
+    <prompt lang="he">איזו אנרגיה יש לספר שמונח על מדף גבוה בגלל הגובה שלו?</prompt>
+    <answer correct="true">אנרגיה פוטנציאלית כובדית</answer>
+    <answer correct="false">אנרגיה קינטית</answer>
+    <answer correct="false">אנרגיה תרמית</answer>
+    <answer correct="false">אנרגיית קול</answer>
+    <explanation lang="he">אנרגיה פוטנציאלית כובדית שווה mgh: היא גדלה עם המסה והגובה, והופכת לאנרגיה קינטית אם הספר נופל.</explanation>
+  </question>
+  <question id="sci_physics_027" level="1">
+    <prompt lang="he">מי פרסם ב-1687 את שלושת חוקי התנועה ואת חוק הכבידה העולמי?</prompt>
+    <answer correct="false">גלילאו גליליי</answer>
+    <answer correct="true">אייזק ניוטון</answer>
+    <answer correct="false">אלברט איינשטיין</answer>
+    <answer correct="false">יוהנס קפלר</answer>
+    <explanation lang="he">ניוטון הציג אותם בספרו Principia משנת 1687. יחידת הכוח ב-SI, הניוטון, נקראת על שמו.</explanation>
+  </question>
+  <question id="sci_physics_028" level="1">
+    <prompt lang="he">מהו הד?</prompt>
+    <answer correct="false">קול שמתחזק ככל שמתרחקים</answer>
+    <answer correct="false">קול שהופך לאור</answer>
+    <answer correct="true">קול שמוחזר ממשטח</answer>
+    <answer correct="false">קול שנבלע בקיר רך</answer>
+    <explanation lang="he">הד הוא קול מוחזר. עטלפים וסונאר של ספינות משתמשים בהדים כדי למדוד מרחק.</explanation>
+  </question>
+  <question id="sci_physics_029" level="1">
+    <prompt lang="he">באיזו יחידה מודדים עד כמה קול חזק?</prompt>
+    <answer correct="false">הרץ</answer>
+    <answer correct="false">ואט</answer>
+    <answer correct="true">דציבל</answer>
+    <answer correct="false">קלווין</answer>
+    <explanation lang="he">עוצמת קול נמדדת בדציבלים (dB). זו סקאלה לוגריתמית: כל 10 dB הם פי עשרה בעוצמת הקול.</explanation>
+  </question>
+  <question id="sci_physics_030" level="1">
+    <prompt lang="he">בלי אוויר משחררים יחד כדור כבד וכדור קל. איזה מהם נוחת ראשון?</prompt>
+    <answer correct="false">הכדור הכבד</answer>
+    <answer correct="true">שניהם נוחתים יחד</answer>
+    <answer correct="false">הכדור הקל</answer>
+    <answer correct="false">תלוי בגודל שלהם</answer>
+    <explanation lang="he">בלי התנגדות אוויר כל הגופים נופלים באותה תאוצה g. אסטרונאוט הדגים זאת על הירח עם פטיש ונוצה.</explanation>
+  </question>
+  <question id="sci_physics_031" level="1">
+    <prompt lang="he">איך נקרא חומר שכמעט אינו מעביר זרם חשמלי?</prompt>
+    <answer correct="false">מוליך</answer>
+    <answer correct="false">מגנט</answer>
+    <answer correct="true">מבודד</answer>
+    <answer correct="false">סוללה</answer>
+    <explanation lang="he">במבודדים כמו גומי ופלסטיק כמעט אין מטענים חופשיים. מצפים בהם חוטי חשמל כדי להגן עלינו.</explanation>
+  </question>
+  <question id="sci_physics_032" level="1">
+    <prompt lang="he">איזו מכונה פשוטה היא קרש נדנדה עם ציר באמצע?</prompt>
+    <answer correct="false">גלגלת</answer>
+    <answer correct="true">מנוף</answer>
+    <answer correct="false">טריז</answer>
+    <answer correct="false">בורג</answer>
+    <explanation lang="he">מנוף הוא מוט קשיח שמסתובב סביב ציר. אדם קל שיושב רחוק יותר מהציר יכול לאזן אדם כבד יותר.</explanation>
+  </question>
+  <question id="sci_physics_033" level="1">
+    <prompt lang="he">כמה שניות יש בשעה אחת?</prompt>
+    <answer correct="false">60</answer>
+    <answer correct="false">360</answer>
+    <answer correct="false">600</answer>
+    <answer correct="true">3,600</answer>
+    <explanation lang="he">בשעה יש 60 דקות, ובכל דקה 60 שניות: 60 × 60 = 3,600 שניות.</explanation>
+  </question>
+  <question id="sci_physics_034" level="1">
+    <prompt lang="he">לאן מצביע הקצה הצפוני של מחט מצפן?</prompt>
+    <answer correct="false">לכיוון שבו נמצאת השמש</answer>
+    <answer correct="false">ישר למטה אל הקרקע</answer>
+    <answer correct="true">בערך לכיוון הקוטב הצפוני</answer>
+    <answer correct="false">תמיד לכיוון מזרח</answer>
+    <explanation lang="he">כדור הארץ מתנהג כמגנט ענק. המחט מתיישרת לפי השדה שלו ומצביעה לאזור הקוטב הצפוני הגאוגרפי.</explanation>
+  </question>
+  <question id="sci_physics_035" level="1">
+    <prompt lang="he">תפוח אדום נראה אדום באור לבן. למה?</prompt>
+    <answer correct="false">הוא בולע רק אור אדום</answer>
+    <answer correct="true">הוא מחזיר בעיקר אור אדום</answer>
+    <answer correct="false">הוא מפיק אור אדום בעצמו</answer>
+    <answer correct="false">הוא הופך כל אור לאדום</answer>
+    <explanation lang="he">התפוח בולע את רוב הצבעים האחרים ומחזיר בעיקר אור אדום, שמגיע לעינינו.</explanation>
+  </question>
+  <question id="sci_physics_036" level="1">
+    <prompt lang="he">על סוללה כתוב 1.5 V. מה המספר הזה מודד?</prompt>
+    <answer correct="true">מתח</answer>
+    <answer correct="false">זרם</answer>
+    <answer correct="false">התנגדות</answer>
+    <answer correct="false">הספק</answer>
+    <explanation lang="he">V הוא וולט, יחידת המתח: האנרגיה שהסוללה נותנת לכל קולון של מטען, כאן 1.5 ג'אול לקולון.</explanation>
+  </question>
+  <question id="sci_physics_037" level="1">
+    <prompt lang="he">למה גוף שעומד באור השמש מטיל צל?</prompt>
+    <answer correct="false">האור מתעקם סביב קצות הגופים</answer>
+    <answer correct="false">הגוף מושך את האור לתוכו</answer>
+    <answer correct="true">האור מתקדם בקווים ישרים</answer>
+    <answer correct="false">האוויר שמאחורי הגוף מחשיך</answer>
+    <explanation lang="he">האור מתקדם בקווים ישרים, ולכן גוף אטום חוסם אותו ומשאיר מאחוריו אזור חשוך.</explanation>
+  </question>
+  <question id="sci_physics_038" level="1">
+    <prompt lang="he">למה רואים ברק לפני ששומעים את הרעם שלו?</prompt>
+    <answer correct="false">הרעם נוצר כמה שניות אחרי הברק</answer>
+    <answer correct="false">הקול מאט מאוד בגשם</answer>
+    <answer correct="false">העיניים מגיבות מהר יותר מהאוזניים</answer>
+    <answer correct="true">האור מהיר הרבה יותר מהקול</answer>
+    <explanation lang="he">שניהם נוצרים באותו רגע, אבל האור מגיע כמעט מיד, והקול עובר באוויר רק כ-343 מטרים בשנייה.</explanation>
+  </question>
+  <question id="sci_physics_039" level="1">
+    <prompt lang="he">איך נקראת הטמפרטורה הנמוכה ביותר האפשרית?</prompt>
+    <answer correct="false">נקודת הקיפאון</answer>
+    <answer correct="true">האפס המוחלט</answer>
+    <answer correct="false">נקודת הטל</answer>
+    <answer correct="false">הנקודה המשולשת</answer>
+    <explanation lang="he">האפס המוחלט הוא 0 K, בערך מינוס 273 °C. בטמפרטורה זו לחלקיקים יש את האנרגיה הנמוכה ביותר האפשרית.</explanation>
+  </question>
+  <question id="sci_physics_040" level="1">
+    <prompt lang="he">לאיזו אנרגיה הופך לוח סולארי פוטו-וולטאי את אור השמש?</prompt>
+    <answer correct="false">אנרגיית קול</answer>
+    <answer correct="false">אנרגיה מגנטית</answer>
+    <answer correct="false">דלק נוזלי</answer>
+    <answer correct="true">אנרגיה חשמלית</answer>
+    <explanation lang="he">האור משחרר אלקטרונים בתאי הסיליקון של הלוח, וכך נוצר זרם חשמלי.</explanation>
+  </question>
+  <question id="sci_physics_041" level="2">
+    <prompt lang="he">כמה זה 27 °C בקלווין?</prompt>
+    <answer correct="false">27 K</answer>
+    <answer correct="true">300 K</answer>
+    <answer correct="false">246 K</answer>
+    <answer correct="false">327 K</answer>
+    <explanation lang="he">כדי לעבור מצלזיוס לקלווין מוסיפים בערך 273, ולכן 27 ועוד 273 הם 300 K.</explanation>
+  </question>
+  <question id="sci_physics_042" level="2">
+    <prompt lang="he">מהי התאוצה של גוף בנפילה חופשית ליד פני כדור הארץ?</prompt>
+    <answer correct="false">בערך 1 m/s²</answer>
+    <answer correct="false">בערך 98 m/s²</answer>
+    <answer correct="false">בערך 3 m/s²</answer>
+    <answer correct="true">בערך 9.8 m/s²</answer>
+    <explanation lang="he">בלי התנגדות אוויר, גוף נופל מוסיף כ-9.8 m/s למהירותו בכל שנייה. ערך זה מסומן באות g.</explanation>
+  </question>
+  <question id="sci_physics_043" level="2">
+    <prompt lang="he">איזה מהגדלים הבאים הוא וקטור?</prompt>
+    <answer correct="false">מסה</answer>
+    <answer correct="true">כוח</answer>
+    <answer correct="false">טמפרטורה</answer>
+    <answer correct="false">אנרגיה</answer>
+    <explanation lang="he">לכוח יש גודל וגם כיוון. למסה, לטמפרטורה ולאנרגיה יש רק גודל, ולכן הם סקלרים.</explanation>
+  </question>
+  <question id="sci_physics_044" level="2">
+    <prompt lang="he">בהנחה ש-g = 9.8 m/s², מהו המשקל של אדם שמסתו 60 kg?</prompt>
+    <answer correct="false">60 N</answer>
+    <answer correct="false">6 N</answer>
+    <answer correct="true">588 N</answer>
+    <answer correct="false">5,880 N</answer>
+    <explanation lang="he">משקל הוא מסה כפול g. כאן 60 kg כפול 9.8 m/s² שווה 588 N. הקילוגרם מודד מסה, לא משקל.</explanation>
+  </question>
+  <question id="sci_physics_045" level="2">
+    <prompt lang="he">דיסקית מחליקה על קרח בלי חיכוך ובלי כוח שקול. מה קורה לה?</prompt>
+    <answer correct="false">מאטה בהדרגה ועוצרת</answer>
+    <answer correct="true">ממשיכה לנוע במהירות קבועה</answer>
+    <answer correct="false">מאיצה קצת בכל שנייה</answer>
+    <answer correct="false">מתחילה לנוע במעגל</answer>
+    <explanation lang="he">החוק הראשון של ניוטון: כשהכוח השקול אפס, הגוף שומר על מהירותו, באותו גודל ובקו ישר.</explanation>
+  </question>
+  <question id="sci_physics_046" level="2">
+    <prompt lang="he">דוחפים קיר בכוח של 50 N. מה עושה הקיר?</prompt>
+    <answer correct="false">דוחף בחזרה בכוח קטן יותר</answer>
+    <answer correct="false">לא מפעיל כוח, כי הוא לא זז</answer>
+    <answer correct="false">מושך אותנו אליו</answer>
+    <answer correct="true">דוחף אותנו בחזרה בכוח של 50 N</answer>
+    <explanation lang="he">החוק השלישי של ניוטון: כוחות באים בזוגות, שווים בגודלם והפוכים בכיוונם, ופועלים על גופים שונים.</explanation>
+  </question>
+  <question id="sci_physics_047" level="2">
+    <prompt lang="he">איזה כוח שקול נותן לעגלה של 2 kg תאוצה של 3 m/s²?</prompt>
+    <answer correct="true">6 N</answer>
+    <answer correct="false">1.5 N</answer>
+    <answer correct="false">5 N</answer>
+    <answer correct="false">0.67 N</answer>
+    <explanation lang="he">החוק השני של ניוטון: F = ma, כלומר 2 kg כפול 3 m/s² שווה 6 N.</explanation>
+  </question>
+  <question id="sci_physics_048" level="2">
+    <prompt lang="he">מהי בקירוב הצפיפות של מים נוזליים?</prompt>
+    <answer correct="false">1 kg/m³</answer>
+    <answer correct="false">100 kg/m³</answer>
+    <answer correct="false">10,000 kg/m³</answer>
+    <answer correct="true">1,000 kg/m³</answer>
+    <explanation lang="he">צפיפות המים היא כ-1,000 kg/m³, כלומר 1 g/cm³: לליטר מים יש מסה של כקילוגרם אחד.</explanation>
+  </question>
+  <question id="sci_physics_049" level="2">
+    <prompt lang="he">למה ספינת פלדה ענקית צפה?</prompt>
+    <answer correct="false">פלדה פחות צפופה ממי ים</answer>
+    <answer correct="false">המנועים שלה דוחפים אותה למעלה</answer>
+    <answer correct="true">הגוף שלה דוחק מים במשקל שלה</answer>
+    <answer correct="false">האוויר שמעל הים מחזיק אותה</answer>
+    <explanation lang="he">הגוף החלול דוחק נפח מים גדול, וכוח העילוי שווה למשקל המים שנדחקו (עקרון ארכימדס).</explanation>
+  </question>
+  <question id="sci_physics_050" level="2">
+    <prompt lang="he">למה השמיים הבהירים ביום כחולים?</prompt>
+    <answer correct="true">האוויר מפזר אור כחול יותר מאדום</answer>
+    <answer correct="false">השמיים משקפים את צבע האוקיינוסים</answer>
+    <answer correct="false">מולקולות האוויר צבועות בכחול</answer>
+    <answer correct="false">השמש מפיקה בעיקר אור כחול</answer>
+    <explanation lang="he">מולקולות האוויר מפזרות אורכי גל קצרים, כמו כחול, הרבה יותר מאורכי גל ארוכים כמו אדום (פיזור ריילי).</explanation>
+  </question>
+  <question id="sci_physics_051" level="2">
+    <prompt lang="he">בערך כמה זמן לוקח לאור השמש להגיע לכדור הארץ?</prompt>
+    <answer correct="false">כ-8 שניות</answer>
+    <answer correct="true">כ-8 דקות</answer>
+    <answer correct="false">כ-8 שעות</answer>
+    <answer correct="false">כ-8 ימים</answer>
+    <explanation lang="he">השמש רחוקה כ-150 מיליון קילומטרים. במהירות של כ-300,000 קילומטרים בשנייה, האור צריך כ-500 שניות, קצת יותר מ-8 דקות.</explanation>
+  </question>
+  <question id="sci_physics_052" level="2">
+    <prompt lang="he">למה קרח צף על מים נוזליים?</prompt>
+    <answer correct="false">למים קפואים אין משקל</answer>
+    <answer correct="true">הקרח פחות צפוף ממים נוזליים</answer>
+    <answer correct="false">גופים קרים תמיד צפים</answer>
+    <answer correct="false">מים דוחפים למעלה רק גופים מוצקים</answer>
+    <explanation lang="he">כשמים קופאים המולקולות יוצרות סריג פתוח, ולכן הקרח תופס כ-9% יותר נפח והוא פחות צפוף.</explanation>
+  </question>
+  <question id="sci_physics_053" level="2">
+    <prompt lang="he">שתי נורות מחוברות בטור. אחת מהן נשרפת. מה קורה לשנייה?</prompt>
+    <answer correct="true">גם היא כבתה</answer>
+    <answer correct="false">היא מאירה חזק יותר</answer>
+    <answer correct="false">היא ממשיכה להאיר כרגיל</answer>
+    <answer correct="false">היא מתחילה להבהב</answer>
+    <explanation lang="he">בחיבור טורי יש לזרם מסלול אחד בלבד. נורה שרופה פותחת את המעגל, ולכן זרם לא עובר בכלל.</explanation>
+  </question>
+  <question id="sci_physics_054" level="2">
+    <prompt lang="he">איזה סוג זרם מספקים שקעי החשמל הרגילים בבית?</prompt>
+    <answer correct="false">זרם ישר (DC)</answer>
+    <answer correct="false">חשמל סטטי</answer>
+    <answer correct="false">זרם ישר מסוללה פנימית</answer>
+    <answer correct="true">זרם חילופין (AC)</answer>
+    <explanation lang="he">החשמל ברשת מחליף כיוון פעמים רבות בשנייה: 50 Hz בישראל ובאירופה, ו-60 Hz בארצות הברית.</explanation>
+  </question>
+  <question id="sci_physics_055" level="2">
+    <prompt lang="he">סוללה של 12 V מחוברת לנגד של 4 Ω. איזה זרם עובר בו?</prompt>
+    <answer correct="false">48 A</answer>
+    <answer correct="true">3 A</answer>
+    <answer correct="false">0.33 A</answer>
+    <answer correct="false">16 A</answer>
+    <explanation lang="he">חוק אוהם: I = V / R, כלומר 12 V חלקי 4 Ω שווה 3 A.</explanation>
+  </question>
+  <question id="sci_physics_056" level="2">
+    <prompt lang="he">מכשיר שמחובר ל-230 V צורך זרם של 2 A. מה ההספק שלו?</prompt>
+    <answer correct="true">460 W</answer>
+    <answer correct="false">115 W</answer>
+    <answer correct="false">232 W</answer>
+    <answer correct="false">920 W</answer>
+    <explanation lang="he">הספק חשמלי הוא מתח כפול זרם: P = VI, כלומר 230 V כפול 2 A שווה 460 W.</explanation>
+  </question>
+  <question id="sci_physics_057" level="2">
+    <prompt lang="he">כפית מתכת בכוס תה חם מתחממת גם בידית. איך עובר החום?</prompt>
+    <answer correct="false">בהסעה</answer>
+    <answer correct="false">בקרינה</answer>
+    <answer correct="false">באידוי</answer>
+    <answer correct="true">בהולכה</answer>
+    <explanation lang="he">בהולכה החום עובר בתוך המוצק כשחלקיקים מהירים ואלקטרונים חופשיים מתנגשים בשכניהם.</explanation>
+  </question>
+  <question id="sci_physics_058" level="2">
+    <prompt lang="he">איזו תכונה של גל קול קובעת בעיקר את גובה הצליל?</prompt>
+    <answer correct="false">המשרעת</answer>
+    <answer correct="true">התדירות</answer>
+    <answer correct="false">המהירות</answer>
+    <answer correct="false">משך הצליל</answer>
+    <explanation lang="he">תדירות גבוהה יותר פירושה צליל גבוה יותר. המשרעת קובעת את עוצמת הקול, לא את גובהו.</explanation>
+  </question>
+  <question id="sci_physics_059" level="2">
+    <prompt lang="he">לגל יש תדירות של 2 Hz ואורך גל של 3 m. מהי מהירות ההתפשטות שלו?</prompt>
+    <answer correct="false">1.5 m/s</answer>
+    <answer correct="false">5 m/s</answer>
+    <answer correct="true">6 m/s</answer>
+    <answer correct="false">0.67 m/s</answer>
+    <explanation lang="he">מהירות הגל היא תדירות כפול אורך גל: v = fλ, כלומר 2 Hz כפול 3 m שווה 6 m/s.</explanation>
+  </question>
+  <question id="sci_physics_060" level="2">
+    <prompt lang="he">לאיזה צבע של אור נראה יש את אורך הגל הארוך ביותר?</prompt>
+    <answer correct="true">אדום</answer>
+    <answer correct="false">ירוק</answer>
+    <answer correct="false">כחול</answer>
+    <answer correct="false">סגול</answer>
+    <explanation lang="he">האור הנראה נפרש מסגול, כ-400 ננומטר, ועד אדום, כ-700 ננומטר. לאדום אורך הגל הארוך ביותר והתדירות הנמוכה ביותר.</explanation>
+  </question>
+  <question id="sci_physics_061" level="2">
+    <prompt lang="he">מה עושה זכוכית מגדלת (עדשה קמורה) לקרני אור מקבילות?</prompt>
+    <answer correct="false">מפזרת אותן זו מזו</answer>
+    <answer correct="true">מרכזת אותן במוקד</answer>
+    <answer correct="false">מחזירה אותן לאחור</answer>
+    <answer correct="false">לא משנה אותן</answer>
+    <explanation lang="he">עדשה קמורה שוברת קרניים מקבילות זו לעבר זו, והן נפגשות במוקד. כך אפשר לרכז בה את אור השמש.</explanation>
+  </question>
+  <question id="sci_physics_062" level="2">
+    <prompt lang="he">קרן אור פוגעת במראה מישורית בזווית של 30° מהאנך. באיזו זווית היא מוחזרת?</prompt>
+    <answer correct="false">60° מהאנך</answer>
+    <answer correct="false">15° מהאנך</answer>
+    <answer correct="true">30° מהאנך</answer>
+    <answer correct="false">90° מהאנך</answer>
+    <explanation lang="he">חוק ההחזרה: זווית ההחזרה שווה לזווית הפגיעה, ושתיהן נמדדות מהאנך למשטח.</explanation>
+  </question>
+  <question id="sci_physics_063" level="2">
+    <prompt lang="he">איזה גוף אחראי בעיקר לגאות ולשפל באוקיינוסים?</prompt>
+    <answer correct="false">השמש</answer>
+    <answer correct="false">כוכב הלכת צדק</answer>
+    <answer correct="true">הירח</answer>
+    <answer correct="false">ליבת כדור הארץ</answer>
+    <explanation lang="he">הכבידה של הירח חזקה יותר בצד הקרוב של כדור הארץ מאשר בצד הרחוק, וכך נוצרות שתי בליטות מים. השפעת השמש קטנה יותר.</explanation>
+  </question>
+  <question id="sci_physics_064" level="2">
+    <prompt lang="he">כוח של 100 N לוחץ באופן אחיד על שטח של 2 m². מהו הלחץ?</prompt>
+    <answer correct="false">200 Pa</answer>
+    <answer correct="false">102 Pa</answer>
+    <answer correct="false">0.02 Pa</answer>
+    <answer correct="true">50 Pa</answer>
+    <explanation lang="he">לחץ הוא כוח חלקי שטח: P = F / A, כלומר 100 N חלקי 2 m² שווה 50 Pa.</explanation>
+  </question>
+  <question id="sci_physics_065" level="2">
+    <prompt lang="he">למה סכין חדה חותכת טוב יותר מסכין קהה?</prompt>
+    <answer correct="false">היא עשויה ממתכת קשה יותר</answer>
+    <answer correct="true">הלהב הדק יוצר לחץ גבוה יותר</answer>
+    <answer correct="false">היא כבדה יותר בקצה</answer>
+    <answer correct="false">הלהב מחליק עם הרבה פחות חיכוך</answer>
+    <explanation lang="he">אותו כוח על שטח קטן בהרבה יוצר לחץ גבוה בהרבה, כי P = F / A.</explanation>
+  </question>
+  <question id="sci_physics_066" level="2">
+    <prompt lang="he">אם המהירות של מכונית גדלה פי שניים, מה קורה לאנרגיה הקינטית שלה?</prompt>
+    <answer correct="true">גדלה פי ארבעה</answer>
+    <answer correct="false">גדלה פי שניים</answer>
+    <answer correct="false">לא משתנה</answer>
+    <answer correct="false">גדלה פי שמונה</answer>
+    <explanation lang="he">האנרגיה הקינטית היא ½mv², ולכן היא גדלה עם ריבוע המהירות: 2² = 4. לכן דרך הבלימה גדלה כל כך מהר.</explanation>
+  </question>
+  <question id="sci_physics_067" level="2">
+    <prompt lang="he">כוח של 10 N דוחף ארגז למרחק 5 m בכיוון הכוח. כמה עבודה נעשית?</prompt>
+    <answer correct="false">2 J</answer>
+    <answer correct="false">15 J</answer>
+    <answer correct="false">0.5 J</answer>
+    <answer correct="true">50 J</answer>
+    <explanation lang="he">עבודה היא כוח כפול הדרך בכיוון הכוח: W = Fd, כלומר 10 N כפול 5 m שווה 50 J.</explanation>
+  </question>
+  <question id="sci_physics_068" level="2">
+    <prompt lang="he">שני בלונים טעונים שניהם במטען שלילי. מה קורה כשמקרבים אותם?</prompt>
+    <answer correct="false">הם נמשכים זה לזה</answer>
+    <answer correct="true">הם דוחים זה את זה</answer>
+    <answer correct="false">לא קורה כלום</answer>
+    <answer correct="false">הם מאבדים את המטען</answer>
+    <explanation lang="he">מטענים זהים דוחים זה את זה, ומטענים מנוגדים נמשכים. הכוח גדל מהר ככל שהבלונים מתקרבים.</explanation>
+  </question>
+  <question id="sci_physics_069" level="2">
+    <prompt lang="he">אילו חלקיקים נעים בפועל בתוך חוט נחושת ונושאים את הזרם החשמלי?</prompt>
+    <answer correct="false">פרוטונים</answer>
+    <answer correct="false">נייטרונים</answer>
+    <answer correct="false">אטומי נחושת</answer>
+    <answer correct="true">אלקטרונים</answer>
+    <explanation lang="he">במתכות האלקטרונים החיצוניים חופשיים לנוע. הפרוטונים נשארים בגרעינים של האטומים, שקבועים במקומם.</explanation>
+  </question>
+  <question id="sci_physics_070" level="2">
+    <prompt lang="he">סביב מסמר ברזל מלפפים סליל של חוט. מה יהפוך אותו למגנט?</prompt>
+    <answer correct="true">העברת זרם חשמלי בסליל</answer>
+    <answer correct="false">חימום המסמר בלהבה</answer>
+    <answer correct="false">טבילת כל החוט במי מלח</answer>
+    <answer correct="false">צביעת המסמר בשחור</answer>
+    <explanation lang="he">זרם בסליל יוצר שדה מגנטי, וליבת הברזל מחזקת אותו מאוד. כשמפסיקים את הזרם, המגנטיות כמעט נעלמת.</explanation>
+  </question>
+  <question id="sci_physics_071" level="2">
+    <prompt lang="he">רואים ברק ושומעים את הרעם 3 שניות אחר כך. בערך כמה רחוק הוא היה?</prompt>
+    <answer correct="false">כ-100 מטרים</answer>
+    <answer correct="false">כ-3 קילומטרים</answer>
+    <answer correct="false">כ-10 קילומטרים</answer>
+    <answer correct="true">כקילומטר אחד</answer>
+    <explanation lang="he">הקול עובר באוויר כ-343 מטרים בשנייה, ולכן ב-3 שניות הוא עובר כ-1,030 מטרים, כקילומטר. האור מגיע כמעט מיד.</explanation>
+  </question>
+  <question id="sci_physics_072" level="2">
+    <prompt lang="he">לאיזה מהגלים האלקטרומגנטיים האלה יש את התדירות הגבוהה ביותר?</prompt>
+    <answer correct="false">גלי רדיו</answer>
+    <answer correct="false">אור נראה</answer>
+    <answer correct="false">מיקרוגלים</answer>
+    <answer correct="true">קרני גמא</answer>
+    <explanation lang="he">מהתדירות הנמוכה לגבוהה: רדיו, מיקרוגלים, תת-אדום, אור נראה, על-סגול, קרני רנטגן וקרני גמא.</explanation>
+  </question>
+  <question id="sci_physics_073" level="2">
+    <prompt lang="he">מה קובע בעיקר את זמן המחזור של מטוטלת פשוטה?</prompt>
+    <answer correct="false">המסה של המשקולת</answer>
+    <answer correct="true">אורך החוט</answer>
+    <answer correct="false">כמה חזק דוחפים אותה</answer>
+    <answer correct="false">החומר שממנו עשוי החוט</answer>
+    <explanation lang="he">בתנודות קטנות T = 2π√(L/g): זמן המחזור תלוי באורך ובתאוצת הכובד, לא במסה ולא בגודל התנודה.</explanation>
+  </question>
+  <question id="sci_physics_074" level="2">
+    <prompt lang="he">איך נקרא מעבר ישיר ממוצק לגז, כמו אצל קרח יבש?</prompt>
+    <answer correct="true">המראה (סובלימציה)</answer>
+    <answer correct="false">התאדות</answer>
+    <answer correct="false">עיבוי</answer>
+    <answer correct="false">התכה</answer>
+    <explanation lang="he">בהמראה החומר מדלג על שלב הנוזל. קרח יבש, פחמן דו-חמצני מוצק, עובר המראה בערך במינוס 78 °C.</explanation>
+  </question>
+  <question id="sci_physics_075" level="2">
+    <prompt lang="he">מי גילה ב-1610, בעזרת טלסקופ, ארבעה ירחים גדולים של צדק?</prompt>
+    <answer correct="true">גלילאו גליליי</answer>
+    <answer correct="false">אייזק ניוטון</answer>
+    <answer correct="false">ניקולאוס קופרניקוס</answer>
+    <answer correct="false">טיכו ברהה</answer>
+    <explanation lang="he">התגלית של גלילאו הראתה שלא הכול מקיף את כדור הארץ, וחיזקה את המודל שבו השמש במרכז.</explanation>
+  </question>
+  <question id="sci_physics_076" level="2">
+    <prompt lang="he">למה קש נראה שבור במקום שבו הוא נכנס לכוס מים?</prompt>
+    <answer correct="false">המים מכופפים את הקש</answer>
+    <answer correct="false">האור מוחזר מדופן הכוס</answer>
+    <answer correct="false">העין מאבדת מיקוד ליד מים</answer>
+    <answer correct="true">האור משנה כיוון כשהוא יוצא מהמים</answer>
+    <explanation lang="he">זו שבירת אור: האור משנה מהירות וכיוון כשהוא עובר ממים לאוויר, ולכן החלק של הקש שבתוך המים נראה מוזז.</explanation>
+  </question>
+  <question id="sci_physics_077" level="2">
+    <prompt lang="he">מהו התנע של כדור שמסתו 2 kg ונע במהירות של 3 m/s?</prompt>
+    <answer correct="true">6 kg·m/s</answer>
+    <answer correct="false">1.5 kg·m/s</answer>
+    <answer correct="false">9 kg·m/s</answer>
+    <answer correct="false">5 kg·m/s</answer>
+    <explanation lang="he">תנע הוא מסה כפול מהירות: p = mv, כלומר 2 kg כפול 3 m/s שווה 6 kg·m/s. התנע הוא וקטור, כמו המהירות.</explanation>
+  </question>
+  <question id="sci_physics_078" level="2">
+    <prompt lang="he">במה שונים זה מזה שני איזוטופים של אותו יסוד?</prompt>
+    <answer correct="false">במספר הפרוטונים</answer>
+    <answer correct="false">במספר האלקטרונים</answer>
+    <answer correct="false">בסמל הכימי</answer>
+    <answer correct="true">במספר הנייטרונים</answer>
+    <explanation lang="he">לאיזוטופים אותו מספר פרוטונים, ולכן הם אותו יסוד, אבל מספר נייטרונים שונה, כמו פחמן-12 ופחמן-14.</explanation>
+  </question>
+  <question id="sci_physics_079" level="2">
+    <prompt lang="he">מי גילתה את הפולוניום ואת הרדיום וזכתה בפרס נובל גם בפיזיקה וגם בכימיה?</prompt>
+    <answer correct="false">ליזה מייטנר</answer>
+    <answer correct="true">מארי קירי</answer>
+    <answer correct="false">רוזלינד פרנקלין</answer>
+    <answer correct="false">צ'יין-שיונג וו</answer>
+    <explanation lang="he">מארי קירי חלקה את פרס נובל לפיזיקה ב-1903 על חקר הקרינה הרדיואקטיבית, וזכתה לבדה בפרס לכימיה ב-1911.</explanation>
+  </question>
+  <question id="sci_physics_080" level="2">
+    <prompt lang="he">למה תנור חימום שמוצב ליד הרצפה מחמם את כל החדר?</prompt>
+    <answer correct="false">החום שוקע כלפי הרצפה</answer>
+    <answer correct="false">אוויר קר עולה אל התקרה</answer>
+    <answer correct="true">אוויר חם עולה ואוויר קר יורד</answer>
+    <answer correct="false">הקירות מחזירים את כל החום</answer>
+    <explanation lang="he">זו הסעה: אוויר חם פחות צפוף ולכן עולה, אוויר קר יורד במקומו, ונוצר זרם שמסתובב בחדר.</explanation>
+  </question>
+  <question id="sci_physics_081" level="3">
+    <prompt lang="he">כדור מתגלגל מקצה שולחן ונופל. בלי התנגדות אוויר, מה קורה לרכיב האופקי של מהירותו?</prompt>
+    <answer correct="false">קטן בהדרגה</answer>
+    <answer correct="true">נשאר קבוע לאורך כל הנפילה</answer>
+    <answer correct="false">גדל ב-9.8 m/s בכל שנייה</answer>
+    <answer correct="false">יורד מיד לאפס</answer>
+    <explanation lang="he">כוח הכבידה פועל רק בכיוון האנכי, ולכן אין כוח אופקי. הרכיב האופקי נשאר קבוע, והרכיב האנכי גדל.</explanation>
+  </question>
+  <question id="sci_physics_082" level="3">
+    <prompt lang="he">כדור נזרק ישר למעלה. מה המהירות והתאוצה שלו בנקודה הגבוהה ביותר?</prompt>
+    <answer correct="false">שתיהן אפס</answer>
+    <answer correct="false">מהירות g ותאוצה אפס</answer>
+    <answer correct="true">מהירות אפס ותאוצה g כלפי מטה</answer>
+    <answer correct="false">מהירות אפס ותאוצה g כלפי מעלה</answer>
+    <explanation lang="he">לרגע הכדור נעצר, אבל הכבידה עדיין מושכת אותו, ולכן התאוצה שלו היא g, כ-9.8 m/s² כלפי מטה.</explanation>
+  </question>
+  <question id="sci_physics_083" level="3">
+    <prompt lang="he">אבן משוחררת ממנוחה. בהנחה ש-g = 9.8 m/s² ובלי אוויר, כמה היא נופלת ב-2 שניות?</prompt>
+    <answer correct="false">9.8 m</answer>
+    <answer correct="true">19.6 m</answer>
+    <answer correct="false">39.2 m</answer>
+    <answer correct="false">4.9 m</answer>
+    <explanation lang="he">הדרך שגוף עובר ממנוחה היא d = ½gt², כלומר ½ כפול 9.8 כפול 2² שווה 19.6 m.</explanation>
+  </question>
+  <question id="sci_physics_084" level="3">
+    <prompt lang="he">איך כרית אוויר מקטינה את הכוח שפועל על נוסעים בתאונה?</prompt>
+    <answer correct="false">מקטינה את שינוי התנע שלהם</answer>
+    <answer correct="false">מוסיפה להם מסה</answer>
+    <answer correct="true">מאריכה את זמן העצירה</answer>
+    <answer correct="false">מקפיצה אותם לאחור</answer>
+    <explanation lang="he">שינוי התנע קבוע, והמתקף הוא F·Δt. כשזמן העצירה מתארך, הכוח הממוצע קטן בהרבה.</explanation>
+  </question>
+  <question id="sci_physics_085" level="3">
+    <prompt lang="he">כוח של 10 N פועל על עגלה במשך 0.5 שניות. בכמה משתנה התנע שלה?</prompt>
+    <answer correct="true">5 kg·m/s</answer>
+    <answer correct="false">20 kg·m/s</answer>
+    <answer correct="false">10.5 kg·m/s</answer>
+    <answer correct="false">0.05 kg·m/s</answer>
+    <explanation lang="he">המתקף שווה לשינוי בתנע: J = FΔt, כלומר 10 N כפול 0.5 s שווה 5 N·s, שהם 5 kg·m/s.</explanation>
+  </question>
+  <question id="sci_physics_086" level="3">
+    <prompt lang="he">מה נשמר בהתנגשות אלסטית לחלוטין?</prompt>
+    <answer correct="false">רק התנע</answer>
+    <answer correct="true">גם התנע וגם האנרגיה הקינטית</answer>
+    <answer correct="false">רק האנרגיה הקינטית</answer>
+    <answer correct="false">אף אחד מהם</answer>
+    <explanation lang="he">התנע נשמר בכל התנגשות. בהתנגשות אלסטית גם סך האנרגיה הקינטית זהה לפני ההתנגשות ואחריה.</explanation>
+  </question>
+  <question id="sci_physics_087" level="3">
+    <prompt lang="he">עגלה של 2 kg במהירות 3 m/s פוגעת בעגלה של 1 kg שעומדת, והן נצמדות. מה מהירותן?</prompt>
+    <answer correct="false">3 m/s</answer>
+    <answer correct="false">1 m/s</answer>
+    <answer correct="true">2 m/s</answer>
+    <answer correct="false">1.5 m/s</answer>
+    <explanation lang="he">התנע נשמר: 2 כפול 3 שווה 6 kg·m/s, שמתחלקים על 3 kg, ולכן v = 2 m/s. חלק מהאנרגיה הקינטית אובד.</explanation>
+  </question>
+  <question id="sci_physics_088" level="3">
+    <prompt lang="he">עגורן מרים 50 kg לגובה 2 m ב-2 שניות במהירות קבועה. בהנחה ש-g = 9.8 m/s², מה ההספק?</prompt>
+    <answer correct="false">50 W</answer>
+    <answer correct="true">490 W</answer>
+    <answer correct="false">980 W</answer>
+    <answer correct="false">200 W</answer>
+    <explanation lang="he">העבודה היא mgh, כלומר 50 כפול 9.8 כפול 2 שווה 980 J. ההספק הוא עבודה חלקי זמן: 980 J חלקי 2 s שווה 490 W.</explanation>
+  </question>
+  <question id="sci_physics_089" level="3">
+    <prompt lang="he">תנור של 2 kW פועל 3 שעות. כמה אנרגיה הוא צורך?</prompt>
+    <answer correct="false">0.67 kWh</answer>
+    <answer correct="false">5 kWh</answer>
+    <answer correct="true">6 kWh</answer>
+    <answer correct="false">1.5 kWh</answer>
+    <explanation lang="he">אנרגיה היא הספק כפול זמן: 2 kW כפול 3 h שווה 6 kWh. קילוואט-שעה אחד הוא 3.6 מיליון ג'אול.</explanation>
+  </question>
+  <question id="sci_physics_090" level="3">
+    <prompt lang="he">כדור שמסובבים במעגל על חוט עף כשהחוט נקרע. איך ייראה מסלולו במבט מלמעלה?</prompt>
+    <answer correct="true">קו ישר, משיק למעגל</answer>
+    <answer correct="false">ישר החוצה, הרחק מהמרכז</answer>
+    <answer correct="false">ישר פנימה, לכיוון המרכז</answer>
+    <answer correct="false">עוד זמן מה באותו מעגל</answer>
+    <explanation lang="he">כשהחוט מפסיק למשוך, אין כוח צנטריפטלי, ולכן בגלל ההתמדה הכדור ממשיך בקו ישר לאורך המשיק.</explanation>
+  </question>
+  <question id="sci_physics_091" level="3">
+    <prompt lang="he">מכונית עוברת פנייה ברדיוס 50 m במהירות 10 m/s. מה התאוצה הצנטריפטלית שלה?</prompt>
+    <answer correct="false">0.2 m/s²</answer>
+    <answer correct="true">2 m/s²</answer>
+    <answer correct="false">5 m/s²</answer>
+    <answer correct="false">500 m/s²</answer>
+    <explanation lang="he">התאוצה הצנטריפטלית היא a = v² / r, כלומר 10² חלקי 50 שווה 2 m/s², בכיוון מרכז הסיבוב.</explanation>
+  </question>
+  <question id="sci_physics_092" level="3">
+    <prompt lang="he">לפי החוק השני של קפלר, היכן כוכב לכת נע הכי מהר במסלולו?</prompt>
+    <answer correct="false">כשהוא הכי רחוק מהשמש</answer>
+    <answer correct="false">באמצע הדרך במסלול</answer>
+    <answer correct="true">כשהוא הכי קרוב לשמש</answer>
+    <answer correct="false">הוא נע תמיד באותה מהירות</answer>
+    <explanation lang="he">הקו בין השמש לכוכב הלכת מכסה שטחים שווים בזמנים שווים, ולכן הכוכב נע מהר יותר כשהוא קרוב לשמש.</explanation>
+  </question>
+  <question id="sci_physics_093" level="3">
+    <prompt lang="he">מה קורה לכוח הכבידה בין שתי מסות כשהמרחק ביניהן גדל פי שניים?</prompt>
+    <answer correct="true">קטן פי ארבעה</answer>
+    <answer correct="false">קטן פי שניים</answer>
+    <answer correct="false">לא משתנה</answer>
+    <answer correct="false">גדל פי שניים</answer>
+    <explanation lang="he">חוק הכבידה של ניוטון הוא חוק של ריבוע הפוך, F = Gm₁m₂/r². הכפלת r מחלקת את הכוח ב-2² = 4.</explanation>
+  </question>
+  <question id="sci_physics_094" level="3">
+    <prompt lang="he">במכבש הידראולי פועל כוח של 10 N על בוכנה של 1 cm². איזה כוח מפעילה הבוכנה של 100 cm²?</prompt>
+    <answer correct="false">10 N</answer>
+    <answer correct="true">1,000 N</answer>
+    <answer correct="false">100 N</answer>
+    <answer correct="false">0.1 N</answer>
+    <explanation lang="he">עקרון פסקל: הלחץ זהה בכל הנוזל, ולכן שטח גדול פי 100 נותן כוח גדול פי 100.</explanation>
+  </question>
+  <question id="sci_physics_095" level="3">
+    <prompt lang="he">נושפים אוויר בין שני דפים תלויים. מה הם עושים?</prompt>
+    <answer correct="true">מתקרבים זה לזה</answer>
+    <answer correct="false">מתרחקים זה מזה</answer>
+    <answer correct="false">נשארים במקומם</answer>
+    <answer correct="false">מתחילים להסתובב</answer>
+    <explanation lang="he">עקרון ברנולי: לאוויר המהיר שביניהם יש לחץ נמוך יותר, ולכן האוויר שבחוץ דוחף את הדפים זה לעבר זה.</explanation>
+  </question>
+  <question id="sci_physics_096" level="3">
+    <prompt lang="he">בערך בכמה עולה לחץ המים על כל 10 מטרים של עומק?</prompt>
+    <answer correct="false">בכעשירית אטמוספרה</answer>
+    <answer correct="false">בכ-10 אטמוספרות</answer>
+    <answer correct="true">בכאטמוספרה אחת</answer>
+    <answer correct="false">בכ-100 אטמוספרות</answer>
+    <explanation lang="he">הלחץ גדל ב-ρgh, כלומר 1,000 כפול 9.8 כפול 10, כ-98,000 Pa. זה קרוב לאטמוספרה אחת, כ-101,000 Pa.</explanation>
+  </question>
+  <question id="sci_physics_097" level="3">
+    <prompt lang="he">כוח של 20 N פועל בניצב על מפתח ברגים, במרחק 0.5 m מהבורג. מהו מומנט הכוח?</prompt>
+    <answer correct="true">10 N·m</answer>
+    <answer correct="false">40 N·m</answer>
+    <answer correct="false">20.5 N·m</answer>
+    <answer correct="false">0.025 N·m</answer>
+    <explanation lang="he">מומנט הכוח הוא הכוח כפול המרחק הניצב מציר הסיבוב: 20 N כפול 0.5 m שווה 10 N·m.</explanation>
+  </question>
+  <question id="sci_physics_098" level="3">
+    <prompt lang="he">מישור משופע מאפשר לדחוף ארגז כבד למעלה בכוח קטן יותר. מה המחיר, בלי חיכוך?</prompt>
+    <answer correct="false">עושים יותר עבודה בסך הכול</answer>
+    <answer correct="true">דוחפים אותו לאורך דרך ארוכה יותר</answer>
+    <answer correct="false">הארגז מקבל פחות אנרגיה</answer>
+    <answer correct="false">הארגז חייב לנוע לאט יותר</answer>
+    <explanation lang="he">מכונות פשוטות מחליפות כוח בדרך. העבודה, כוח כפול דרך, נשארת זהה: mgh עבור הגובה שהארגז עלה.</explanation>
+  </question>
+  <question id="sci_physics_099" level="3">
+    <prompt lang="he">מאריכים מטוטלת פשוטה פי ארבעה. מה קורה לזמן המחזור שלה?</prompt>
+    <answer correct="false">גדל פי ארבעה</answer>
+    <answer correct="true">גדל פי שניים</answer>
+    <answer correct="false">קטן פי שניים</answer>
+    <answer correct="false">לא משתנה</answer>
+    <explanation lang="he">זמן המחזור הוא T = 2π√(L/g). הוא גדל לפי השורש של האורך, ו-√4 = 2.</explanation>
+  </question>
+  <question id="sci_physics_100" level="3">
+    <prompt lang="he">אמבולנס עם סירנה מתקרב אלינו ואז מתרחק. איך נשמע גובה הצליל?</prompt>
+    <answer correct="false">נמוך יותר, ואז גבוה יותר</answer>
+    <answer correct="false">זהה כל הזמן</answer>
+    <answer correct="true">גבוה יותר, ואז נמוך יותר</answer>
+    <answer correct="false">חזק יותר אבל באותו גובה</answer>
+    <explanation lang="he">אפקט דופלר: הגלים נדחסים לפני מקור מתקרב, ונמתחים מאחוריו כשהוא מתרחק.</explanation>
+  </question>
+  <question id="sci_physics_101" level="3">
+    <prompt lang="he">שני גלים זהים נפגשים באותה פאזה, שיא על שיא. מה מתקבל?</prompt>
+    <answer correct="false">הם מבטלים זה את זה</answer>
+    <answer correct="true">גל אחד עם משרעת כפולה</answer>
+    <answer correct="false">גל עם חצי מהמשרעת</answer>
+    <answer correct="false">גל עם תדירות כפולה</answer>
+    <explanation lang="he">זו התאבכות בונה: ההעתקים מתחברים. שיא על שפל היה גורם לביטול, כלומר להתאבכות הורסת.</explanation>
+  </question>
+  <question id="sci_physics_102" level="3">
+    <prompt lang="he">איזו תופעה שומרת את האור כלוא בתוך סיב אופטי?</prompt>
+    <answer correct="false">עקיפה בשולי הסיב</answer>
+    <answer correct="false">קיטוב של האור</answer>
+    <answer correct="true">החזרה פנימית גמורה</answer>
+    <answer correct="false">בליעה בזכוכית</answer>
+    <explanation lang="he">אור שפוגע בדופן הסיב בזווית גדולה מהזווית הקריטית מוחזר כולו פנימה, וכך הוא מתקדם לאורך הסיב.</explanation>
+  </question>
+  <question id="sci_physics_103" level="3">
+    <prompt lang="he">מקדם השבירה של זכוכית הוא כ-1.5. בערך באיזו מהירות נע בה האור?</prompt>
+    <answer correct="false">450,000 km/s</answer>
+    <answer correct="false">300,000 km/s</answer>
+    <answer correct="true">200,000 km/s</answer>
+    <answer correct="false">150,000 km/s</answer>
+    <explanation lang="he">המהירות בחומר היא c חלקי n, כלומר 300,000 km/s חלקי 1.5, שהם 200,000 km/s.</explanation>
+  </question>
+  <question id="sci_physics_104" level="3">
+    <prompt lang="he">למה בערי חוף הטמפרטורות מתונות יותר מאשר בפנים הארץ?</prompt>
+    <answer correct="false">באוויר הים יש פחות חמצן</answer>
+    <answer correct="false">המלח מחזיר את אור השמש</answer>
+    <answer correct="false">הגלים מייצרים חום בחיכוך</answer>
+    <answer correct="true">למים קיבול חום סגולי גבוה</answer>
+    <explanation lang="he">המים צריכים הרבה אנרגיה כדי לשנות טמפרטורה, ולכן הים מתחמם ומתקרר לאט וממתן את האוויר שלידו.</explanation>
+  </question>
+  <question id="sci_physics_105" level="3">
+    <prompt lang="he">מה קורה לטמפרטורה של מים בזמן שהם רותחים בגובה פני הים?</prompt>
+    <answer correct="false">ממשיכה לעלות</answer>
+    <answer correct="false">יורדת לאט</answer>
+    <answer correct="false">קופצת למעלה ולמטה</answer>
+    <answer correct="true">נשארת בערך 100 °C</answer>
+    <explanation lang="he">החום שמוסיפים, שנקרא חום כמוס, משמש להפיכת הנוזל לאדים ולא להעלאת הטמפרטורה.</explanation>
+  </question>
+  <question id="sci_physics_106" level="3">
+    <prompt lang="he">מהי ההתנגדות השקולה של נגד של 6 Ω ונגד של 3 Ω המחוברים במקביל?</prompt>
+    <answer correct="true">2 Ω</answer>
+    <answer correct="false">9 Ω</answer>
+    <answer correct="false">4.5 Ω</answer>
+    <answer correct="false">3 Ω</answer>
+    <explanation lang="he">במקביל 1/R = 1/6 + 1/3 = 1/2, ולכן R = 2 Ω. ההתנגדות השקולה תמיד קטנה מהנגד הקטן ביותר.</explanation>
+  </question>
+  <question id="sci_physics_107" level="3">
+    <prompt lang="he">למה מכשירי החשמל בבית מחוברים במקביל ולא בטור?</prompt>
+    <answer correct="false">כך משתמשים בפחות חוטי נחושת</answer>
+    <answer correct="false">כך הזרם הכולל קטן יותר</answer>
+    <answer correct="false">כך מתבטלים השדות המגנטיים</answer>
+    <answer correct="true">כל מכשיר מקבל את מלוא מתח הרשת</answer>
+    <explanation lang="he">במקביל לכל מכשיר יש מסלול משלו עם מלוא המתח, ולכן כיבוי של מכשיר אחד לא משפיע על האחרים.</explanation>
+  </question>
+  <question id="sci_physics_108" level="3">
+    <prompt lang="he">למה שנאי עובד רק עם זרם חילופין?</prompt>
+    <answer correct="true">רק שדה מגנטי משתנה משרה מתח</answer>
+    <answer correct="false">ליבת הברזל חוסמת זרם ישר</answer>
+    <answer correct="false">זרם ישר חלש מדי בשביל סלילים</answer>
+    <answer correct="false">האלקטרונים נעים מהר יותר ב-AC</answer>
+    <explanation lang="he">השראה דורשת שטף מגנטי משתנה. זרם חילופין משנה כל הזמן את השדה בליבה, וזרם ישר קבוע לא משרה מתח בסליל המשני.</explanation>
+  </question>
+  <question id="sci_physics_109" level="3">
+    <prompt lang="he">על איזו תופעה מבוסס הגנרטור (המחולל) בתחנת כוח?</prompt>
+    <answer correct="false">האפקט הפוטואלקטרי</answer>
+    <answer correct="false">חשמל סטטי מחיכוך</answer>
+    <answer correct="false">תגובות כימיות בסליל</answer>
+    <answer correct="true">השראה אלקטרומגנטית</answer>
+    <explanation lang="he">סיבוב של סלילים ומגנטים זה ליד זה משנה את השטף המגנטי ומשרה מתח, כפי שגילה פאראדיי ב-1831.</explanation>
+  </question>
+  <question id="sci_physics_110" level="3">
+    <prompt lang="he">בדגימה יש 80 גרם של איזוטופ שזמן מחצית החיים שלו 5 שנים. כמה יישאר ממנו אחרי 15 שנים?</prompt>
+    <answer correct="true">10 g</answer>
+    <answer correct="false">20 g</answer>
+    <answer correct="false">26.7 g</answer>
+    <answer correct="false">5 g</answer>
+    <explanation lang="he">אחרי 15 שנים עברו שלושה זמני מחצית חיים: מ-80 ל-40, ל-20 ולבסוף ל-10 גרם.</explanation>
+  </question>
+  <question id="sci_physics_111" level="3">
+    <prompt lang="he">מהו חלקיק אלפא?</prompt>
+    <answer correct="true">גרעין הליום: 2 פרוטונים ו-2 נייטרונים</answer>
+    <answer correct="false">אלקטרון מהיר שנפלט מהגרעין</answer>
+    <answer correct="false">פוטון בעל אנרגיה גבוהה</answer>
+    <answer correct="false">נייטרון חופשי מביקוע</answer>
+    <explanation lang="he">בדעיכת אלפא נפלט גרעין הליום-4. הוא כבד וטעון חיובית, ולכן הוא גורם ליינון חזק אבל עובר באוויר רק כמה סנטימטרים.</explanation>
+  </question>
+  <question id="sci_physics_112" level="3">
+    <prompt lang="he">איזו מבין קרינות אלפא, בטא וגמא חודרת הכי עמוק לתוך חומר?</prompt>
+    <answer correct="false">אלפא</answer>
+    <answer correct="false">בטא</answer>
+    <answer correct="true">גמא</answer>
+    <answer correct="false">שלושתן באותה מידה</answer>
+    <explanation lang="he">דף נייר עוצר קרינת אלפא, וכמה מילימטרים של אלומיניום עוצרים בטא, אבל קרינת גמא נחלשת רק בעופרת עבה או בבטון.</explanation>
+  </question>
+  <question id="sci_physics_113" level="3">
+    <prompt lang="he">איזה תהליך מפיק את האנרגיה של השמש?</prompt>
+    <answer correct="true">היתוך של מימן להליום</answer>
+    <answer correct="false">ביקוע של אטומי אורניום</answer>
+    <answer correct="false">בעירה של דלק כמו פחם</answer>
+    <answer correct="false">התכווצות של ליבת ברזל</answer>
+    <explanation lang="he">בליבה, בטמפרטורה של כ-15 מיליון מעלות, גרעיני מימן מתמזגים להליום, והמסה שאבדה הופכת לאנרגיה.</explanation>
+  </question>
+  <question id="sci_physics_114" level="3">
+    <prompt lang="he">מה אומר החוק השני של התרמודינמיקה על זרימת חום מעצמה?</prompt>
+    <answer correct="false">קור זורם אל גופים חמים</answer>
+    <answer correct="false">חום זורם לשני הכיוונים באותה מידה</answer>
+    <answer correct="true">חום זורם מגוף חם לגוף קר</answer>
+    <answer correct="false">חום נשאר במקומו</answer>
+    <explanation lang="he">חום זורם מעצמו רק מגוף חם לגוף קר. כדי להעביר אותו בכיוון ההפוך, כמו במקרר, צריך להשקיע עבודה.</explanation>
+  </question>
+  <question id="sci_physics_115" level="3">
+    <prompt lang="he">על הסבר של איזו תופעה זכה אלברט איינשטיין בפרס נובל לשנת 1921?</prompt>
+    <answer correct="false">התנועה הבראונית</answer>
+    <answer correct="false">התארכות הזמן</answer>
+    <answer correct="true">האפקט הפוטואלקטרי</answer>
+    <answer correct="false">עדשות כבידתיות</answer>
+    <explanation lang="he">הוא הציע שהאור מגיע במנות, פוטונים, שלכל אחת מהן אנרגיה hf. תורת היחסות לא הוזכרה בנימוקי הפרס.</explanation>
+  </question>
+  <question id="sci_physics_116" level="3">
+    <prompt lang="he">למה קשה יותר להתחיל להזיז ארגז כבד מאשר להמשיך לגרור אותו?</prompt>
+    <answer correct="false">הארגז נעשה קל יותר כשהוא זז</answer>
+    <answer correct="true">חיכוך סטטי יכול לעלות על החיכוך הקינטי</answer>
+    <answer correct="false">התנגדות האוויר דוחפת אותו קדימה</answer>
+    <answer correct="false">הכבידה נחלשת כשהוא בתנועה</answer>
+    <explanation lang="he">כוח החיכוך הסטטי המרבי בדרך כלל גדול מהחיכוך הקינטי, ולכן כדי להתחיל את ההחלקה צריך כוח גדול יותר.</explanation>
+  </question>
+  <question id="sci_physics_117" level="3">
+    <prompt lang="he">צנחנים נופלים במהירות הסופית שלהם. מה נכון ברגע זה?</prompt>
+    <answer correct="false">כוח הכבידה הפסיק לפעול</answer>
+    <answer correct="true">התנגדות האוויר שווה למשקל</answer>
+    <answer correct="false">המסה של הצנחנים קטנה</answer>
+    <answer correct="false">התאוצה שווה בדיוק ל-g</answer>
+    <explanation lang="he">התנגדות האוויר גדלה עם המהירות עד שהיא מאזנת את המשקל. אז הכוח השקול אפס, והמהירות מפסיקה לגדול.</explanation>
+  </question>
+  <question id="sci_physics_118" level="3">
+    <prompt lang="he">ארגז של 10 kg מחליק על רצפה עם מקדם חיכוך קינטי 0.3. בהנחה ש-g = 9.8 m/s², מה כוח החיכוך?</prompt>
+    <answer correct="false">3 N</answer>
+    <answer correct="false">33.3 N</answer>
+    <answer correct="true">29.4 N</answer>
+    <answer correct="false">98 N</answer>
+    <explanation lang="he">חיכוך קינטי שווה μN. על רצפה אופקית N = mg = 98 N, ולכן f = 0.3 כפול 98, שהם 29.4 N.</explanation>
+  </question>
+  <question id="sci_physics_119" level="3">
+    <prompt lang="he">למה אסטרונאוטים מרחפים בתוך תחנת החלל הבין-לאומית?</prompt>
+    <answer correct="false">אין כבידה בחלל</answer>
+    <answer correct="true">הם והתחנה נמצאים יחד בנפילה חופשית</answer>
+    <answer correct="false">המנועים של התחנה מבטלים את הכבידה</answer>
+    <answer correct="false">השמש מושכת אותם למעלה</answer>
+    <explanation lang="he">בגובה התחנה הכבידה היא עדיין כ-90% מערכה על הקרקע, אבל הכול נופל סביב כדור הארץ באותו קצב.</explanation>
+  </question>
+  <question id="sci_physics_120" level="3">
+    <prompt lang="he">ספסל מתכת וספסל עץ עומדים באותו אוויר קר. למה המתכת מרגישה קרה יותר?</prompt>
+    <answer correct="true">היא מוליכה חום מהיד מהר יותר</answer>
+    <answer correct="false">הטמפרטורה שלה באמת נמוכה יותר</answer>
+    <answer correct="false">יש בה יותר קור</answer>
+    <answer correct="false">היא מחזירה את חום הגוף</answer>
+    <explanation lang="he">לשניהם אותה טמפרטורה, אבל מתכת מוליכה חום טוב, ולכן היא מושכת חום מהעור מהר הרבה יותר.</explanation>
+  </question>
+  <question id="sci_physics_121" level="4">
+    <prompt lang="he">על קרקע מישורית ובלי התנגדות אוויר, איזו זווית שיגור נותנת לגוף את הטווח הארוך ביותר?</prompt>
+    <answer correct="false">30°</answer>
+    <answer correct="true">45°</answer>
+    <answer correct="false">60°</answer>
+    <answer correct="false">90°</answer>
+    <explanation lang="he">הטווח הוא R = v² sin(2θ) / g, והוא מרבי כש-sin(2θ) = 1, כלומר θ = 45°. לזוויות 30° ו-60° יש אותו טווח.</explanation>
+  </question>
+  <question id="sci_physics_122" level="4">
+    <prompt lang="he">כדור נזרק ישר למעלה במהירות 20 m/s. בהנחה ש-g = 9.8 m/s² ובלי אוויר, לאיזה גובה בערך יגיע?</prompt>
+    <answer correct="false">כ-2 m</answer>
+    <answer correct="false">כ-40 m</answer>
+    <answer correct="true">כ-20 m</answer>
+    <answer correct="false">כ-10 m</answer>
+    <explanation lang="he">בשיא כל האנרגיה הקינטית הפכה לפוטנציאלית: h = v² / 2g, כלומר 400 חלקי 19.6, בערך 20.4 m.</explanation>
+  </question>
+  <question id="sci_physics_123" level="4">
+    <prompt lang="he">כוכב לכת מקיף את השמש במרחק ממוצע גדול פי 4 מזה של כדור הארץ. כמה זמן נמשכת שנה בו?</prompt>
+    <answer correct="false">4 שנות כדור הארץ</answer>
+    <answer correct="true">8 שנות כדור הארץ</answer>
+    <answer correct="false">16 שנות כדור הארץ</answer>
+    <answer correct="false">2 שנות כדור הארץ</answer>
+    <explanation lang="he">החוק השלישי של קפלר: T² פרופורציוני ל-a³. כאשר a = 4 מתקבל T² = 64, ולכן T = 8 שנים.</explanation>
+  </question>
+  <question id="sci_physics_124" level="4">
+    <prompt lang="he">בערך באיזו מהירות נעה תחנת החלל הבין-לאומית במסלולה?</prompt>
+    <answer correct="true">כ-7.7 km/s</answer>
+    <answer correct="false">כ-0.3 km/s</answer>
+    <answer correct="false">כ-30 km/s</answer>
+    <answer correct="false">כ-300 km/s</answer>
+    <explanation lang="he">כ-7.7 km/s, כלומר כ-28,000 km/h, היא המהירות למסלול נמוך בגובה כ-400 קילומטרים. התחנה מקיפה את כדור הארץ בערך כל 90 דקות.</explanation>
+  </question>
+  <question id="sci_physics_125" level="4">
+    <prompt lang="he">מהי מהירות המילוט מפני השטח של כדור הארץ, בלי התנגדות אוויר?</prompt>
+    <answer correct="false">כ-7.9 km/s</answer>
+    <answer correct="true">כ-11.2 km/s</answer>
+    <answer correct="false">כ-3.0 km/s</answer>
+    <answer correct="false">כ-42 km/s</answer>
+    <explanation lang="he">מהירות המילוט היא √(2GM/R), כ-11.2 km/s. זו מהירות גדולה פי √2 ממהירות מסלול מעגלי נמוך, כ-7.9 km/s.</explanation>
+  </question>
+  <question id="sci_physics_126" level="4">
+    <prompt lang="he">מהו זמן המחזור של לוויין גאוסטציונרי?</prompt>
+    <answer correct="true">כיממה אחת</answer>
+    <answer correct="false">כ-90 דקות</answer>
+    <answer correct="false">כ-12 שעות</answer>
+    <answer correct="false">כ-27 ימים</answer>
+    <explanation lang="he">הוא שווה לזמן הסיבוב של כדור הארץ, יממה כוכבית של כ-23 שעות ו-56 דקות, ולכן הלוויין נשאר מעל אותה נקודה בקו המשווה.</explanation>
+  </question>
+  <question id="sci_physics_127" level="4">
+    <prompt lang="he">כדור פוגע חזיתית בכדור זהה שעומד, בהתנגשות אלסטית לחלוטין. מה קורה?</prompt>
+    <answer correct="false">שניהם ממשיכים יחד בחצי מהמהירות</answer>
+    <answer correct="false">הראשון ניתז לאחור במלוא המהירות</answer>
+    <answer correct="true">הראשון נעצר והשני ממשיך במהירותו</answer>
+    <answer correct="false">שניהם נעצרים במקום המפגש</answer>
+    <explanation lang="he">רק התוצאה הזאת משמרת גם את התנע וגם את האנרגיה הקינטית, כמו בעריסת ניוטון ובמכות בביליארד.</explanation>
+  </question>
+  <question id="sci_physics_128" level="4">
+    <prompt lang="he">כדור משוחרר מגובה 5 m. בהנחה ש-g = 9.8 m/s² ובלי אוויר, באיזו מהירות בערך הוא פוגע בקרקע?</prompt>
+    <answer correct="false">כ-49 m/s</answer>
+    <answer correct="true">כ-9.9 m/s</answer>
+    <answer correct="false">כ-5 m/s</answer>
+    <answer correct="false">כ-98 m/s</answer>
+    <explanation lang="he">האנרגיה נשמרת: mgh = ½mv², ולכן v = √(2gh) = √98, כ-9.9 m/s. המסה מצטמצמת.</explanation>
+  </question>
+  <question id="sci_physics_129" level="4">
+    <prompt lang="he">איזה שעון יפעל על הירח באותו קצב כמו על כדור הארץ?</prompt>
+    <answer correct="false">שעון מטוטלת</answer>
+    <answer correct="false">שעון חול</answer>
+    <answer correct="true">שעון של מסה על קפיץ</answer>
+    <answer correct="false">שעון מים</answer>
+    <explanation lang="he">זמן המחזור של קפיץ, T = 2π√(m/k), אינו תלוי ב-g. מטוטלת, שעון חול ושעון מים מאטים כשהכבידה חלשה יותר.</explanation>
+  </question>
+  <question id="sci_physics_130" level="4">
+    <prompt lang="he">בתנועה הרמונית פשוטה, היכן גודל המהירות הוא הגדול ביותר?</prompt>
+    <answer correct="true">במרכז התנועה</answer>
+    <answer correct="false">בשני הקצוות</answer>
+    <answer correct="false">ברבע הדרך מהמרכז</answer>
+    <answer correct="false">הוא זהה בכל מקום</answer>
+    <explanation lang="he">במרכז הכוח המחזיר אפס וכל האנרגיה קינטית. בקצוות הגוף נעצר לרגע, והתאוצה שלו הכי גדולה.</explanation>
+  </question>
+  <question id="sci_physics_131" level="4">
+    <prompt lang="he">מיתר גיטרה באורך 0.65 m רוטט בתדירות היסודית שלו. מהו אורך הגל?</prompt>
+    <answer correct="false">0.65 m</answer>
+    <answer correct="false">0.325 m</answer>
+    <answer correct="false">2.6 m</answer>
+    <answer correct="true">1.3 m</answer>
+    <explanation lang="he">בתדירות היסודית יש צמתים רק בשני הקצוות הקבועים, ולכן על המיתר יש חצי אורך גל: λ = 2L = 1.3 m.</explanation>
+  </question>
+  <question id="sci_physics_132" level="4">
+    <prompt lang="he">שני מזלגות קול, של 440 Hz ושל 444 Hz, נשמעים יחד. כמה פעימות בשנייה שומעים?</prompt>
+    <answer correct="true">4</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">8</answer>
+    <answer correct="false">442</answer>
+    <explanation lang="he">תדירות הפעימות היא ההפרש בין שתי התדירויות: 444 פחות 440 שווה 4 Hz. מוזיקאים משתמשים בפעימות לכיוון כלים.</explanation>
+  </question>
+  <question id="sci_physics_133" level="4">
+    <prompt lang="he">מהי הזווית הקריטית לאור שעובר מזכוכית (n = 1.5) לאוויר?</prompt>
+    <answer correct="false">כ-30°</answer>
+    <answer correct="false">כ-48.6°</answer>
+    <answer correct="false">כ-56.3°</answer>
+    <answer correct="true">כ-41.8°</answer>
+    <explanation lang="he">בזווית הקריטית הקרן הנשברת צמודה לגבול: sin θc = 1/n = 1/1.5, ולכן θc הוא כ-41.8°.</explanation>
+  </question>
+  <question id="sci_physics_134" level="4">
+    <prompt lang="he">גוף נמצא 20 cm מעדשה מרכזת שמרחק המוקד שלה 10 cm. היכן נוצרת הדמות?</prompt>
+    <answer correct="false">10 cm מהעדשה</answer>
+    <answer correct="false">40 cm מהעדשה</answer>
+    <answer correct="false">באינסוף</answer>
+    <answer correct="true">20 cm מהעדשה</answer>
+    <explanation lang="he">לפי 1/f = 1/u + 1/v מתקבל 1/10 = 1/20 + 1/v, ולכן v = 20 cm. גוף ב-2f יוצר דמות ממשית, הפוכה ובאותו גודל.</explanation>
+  </question>
+  <question id="sci_physics_135" level="4">
+    <prompt lang="he">מתי גל מתפזר הכי הרבה אחרי שהוא עובר דרך פתח?</prompt>
+    <answer correct="true">כשרוחב הפתח קרוב לאורך הגל</answer>
+    <answer correct="false">כשהפתח רחב הרבה יותר מאורך הגל</answer>
+    <answer correct="false">כשמשרעת הגל גדולה</answer>
+    <answer correct="false">כששולי הפתח עשויים מתכת</answer>
+    <explanation lang="he">העקיפה חזקה ביותר כשהפתח בסדר גודל של אורך הגל. לכן קול מתעקם סביב דלתות, ואור כמעט לא.</explanation>
+  </question>
+  <question id="sci_physics_136" level="4">
+    <prompt lang="he">למה משקפי שמש מקטבים מפחיתים סנוור ממים ומכבישים?</prompt>
+    <answer correct="false">הם חוסמים את כל האור העל-סגול</answer>
+    <answer correct="false">הם מאטים אור שמגיע מאזורים בהירים</answer>
+    <answer correct="true">הסנוור מקוטב בעיקר אופקית</answer>
+    <answer correct="false">הם בולעים בעיקר את החלק האדום של האור</answer>
+    <explanation lang="he">אור שמוחזר ממשטחים שטוחים מקוטב בחלקו אופקית. העדשות מעבירות רק אור שמקוטב אנכית, ולכן הן חוסמות אותו.</explanation>
+  </question>
+  <question id="sci_physics_137" level="4">
+    <prompt lang="he">מהי הנצילות המרבית האפשרית של מנוע חום שפועל בין 600 K לבין 300 K?</prompt>
+    <answer correct="false">100%</answer>
+    <answer correct="false">75%</answer>
+    <answer correct="true">50%</answer>
+    <answer correct="false">25%</answer>
+    <explanation lang="he">גבול קרנו הוא 1 פחות T_cold / T_hot, כלומר 1 פחות 300/600, שהם 50%. מנועים אמיתיים מגיעים לפחות מזה.</explanation>
+  </question>
+  <question id="sci_physics_138" level="4">
+    <prompt lang="he">גז קולט 500 J של חום ומבצע 200 J של עבודה. מהו השינוי באנרגיה הפנימית שלו?</prompt>
+    <answer correct="true">עולה ב-300 J</answer>
+    <answer correct="false">עולה ב-700 J</answer>
+    <answer correct="false">יורדת ב-300 J</answer>
+    <answer correct="false">עולה ב-500 J</answer>
+    <explanation lang="he">החוק הראשון של התרמודינמיקה: ΔU = Q − W, כלומר 500 J פחות 200 J, שהם 300 J. זהו שימור האנרגיה.</explanation>
+  </question>
+  <question id="sci_physics_139" level="4">
+    <prompt lang="he">בערך כמה חום נדרש כדי לחמם 2 kg מים ב-10 °C, אם קיבול החום הסגולי שלהם 4,200 J/kg·°C?</prompt>
+    <answer correct="false">כ-8.4 kJ</answer>
+    <answer correct="false">כ-21 kJ</answer>
+    <answer correct="false">כ-840 kJ</answer>
+    <answer correct="true">כ-84 kJ</answer>
+    <explanation lang="he">Q = mcΔT, כלומר 2 כפול 4,200 כפול 10, שהם 84,000 J, או 84 kJ.</explanation>
+  </question>
+  <question id="sci_physics_140" level="4">
+    <prompt lang="he">דוחפים מגנט לתוך סליל. מה אומר חוק לנץ על הזרם המושרה?</prompt>
+    <answer correct="false">הוא זורם כך שימשוך את המגנט פנימה</answer>
+    <answer correct="false">הוא תמיד אפס</answer>
+    <answer correct="true">השדה שלו מתנגד לשינוי שיצר אותו</answer>
+    <answer correct="false">הוא זורם רק אחרי שהמגנט נעצר</answer>
+    <explanation lang="he">הזרם המושרה יוצר שדה שדוחה את המגנט הנכנס. אחרת הייתה נוצרת אנרגיה יש מאין.</explanation>
+  </question>
+  <question id="sci_physics_141" level="4">
+    <prompt lang="he">לשנאי יש 100 כריכות בסליל הראשוני ו-1,000 בסליל המשני. אם בכניסה 230 V, מה המתח ביציאה?</prompt>
+    <answer correct="false">23 V</answer>
+    <answer correct="false">230 V</answer>
+    <answer correct="true">2,300 V</answer>
+    <answer correct="false">23,000 V</answer>
+    <explanation lang="he">יחס המתחים שווה ליחס הכריכות: 230 V כפול 1,000/100 שווה 2,300 V. הזרם קטן באותו יחס.</explanation>
+  </question>
+  <question id="sci_physics_142" level="4">
+    <prompt lang="he">למה מעבירים חשמל בקווי מתח ארוכים במתח גבוה מאוד?</prompt>
+    <answer correct="false">מתח גבוה מתקדם מהר יותר</answer>
+    <answer correct="false">כך החוטים קלים יותר</answer>
+    <answer correct="false">בבתים צריך מתח גבוה מאוד</answer>
+    <answer correct="true">זרם קטן יותר פירושו פחות איבוד חום</answer>
+    <explanation lang="he">לאותו הספק P = VI, מתח גבוה יותר פירושו זרם קטן יותר, ואיבוד החום בחוטים הוא I²R.</explanation>
+  </question>
+  <question id="sci_physics_143" level="4">
+    <prompt lang="he">אלקטרון נע במקביל לשדה מגנטי אחיד. איזה כוח מגנטי פועל עליו?</prompt>
+    <answer correct="false">כוח בכיוון התנועה</answer>
+    <answer correct="false">כוח בניצב לתנועה</answer>
+    <answer correct="false">כוח שמאט אותו עד לעצירה</answer>
+    <answer correct="true">שום כוח מגנטי</answer>
+    <explanation lang="he">הכוח המגנטי הוא F = qvB sin θ. כש-θ = 0 גם sin θ = 0, ולכן אין כוח, והאלקטרון ממשיך בקו ישר.</explanation>
+  </question>
+  <question id="sci_physics_144" level="4">
+    <prompt lang="he">מה קורה לגרעין בדעיכת בטא מינוס?</prompt>
+    <answer correct="false">מספר המסה שלו קטן ב-4</answer>
+    <answer correct="false">הוא מאבד פרוטון</answer>
+    <answer correct="true">נייטרון הופך לפרוטון</answer>
+    <answer correct="false">הוא פולט רק פוטון</answer>
+    <explanation lang="he">נייטרון הופך לפרוטון, ונפלטים אלקטרון ואנטי-נייטרינו. המספר האטומי עולה ב-1, ומספר המסה לא משתנה.</explanation>
+  </question>
+  <question id="sci_physics_145" level="4">
+    <prompt lang="he">למה ביקוע של גרעין אורניום-235 משחרר אנרגיה?</prompt>
+    <answer correct="false">אורניום הוא יסוד רדיואקטיבי</answer>
+    <answer correct="false">הנייטרונים נושאים חום אגור</answer>
+    <answer correct="false">הגרעין הסתובב מהר מאוד</answer>
+    <answer correct="true">התוצרים קשורים בחוזקה רבה יותר</answer>
+    <explanation lang="he">לתוצרים אנרגיית קשר לנוקליאון גבוהה יותר, ולכן המסה הכוללת שלהם קטנה מעט. המסה החסרה משתחררת כאנרגיה.</explanation>
+  </question>
+  <question id="sci_physics_146" level="4">
+    <prompt lang="he">אם גרם אחד של מסה היה הופך כולו לאנרגיה, בערך כמה אנרגיה הייתה מתקבלת?</prompt>
+    <answer correct="true">כ-9 × 10¹³ J</answer>
+    <answer correct="false">כ-3 × 10⁸ J</answer>
+    <answer correct="false">כ-9 × 10¹⁶ J</answer>
+    <answer correct="false">כ-3 × 10⁵ J</answer>
+    <explanation lang="he">E = mc², כלומר 0.001 kg כפול (3 × 10⁸ m/s)², שהם 9 × 10¹³ J, בערך האנרגיה של פצצה של 20 קילוטון.</explanation>
+  </question>
+  <question id="sci_physics_147" level="4">
+    <prompt lang="he">אור בתדירות נמוכה מתדירות הסף של מתכת מאיר עליה. מה קורה אם מגבירים את עוצמת האור?</prompt>
+    <answer correct="false">נפלטים יותר אלקטרונים</answer>
+    <answer correct="true">עדיין לא נפלטים אלקטרונים</answer>
+    <answer correct="false">האלקטרונים יוצאים מהר יותר</answer>
+    <answer correct="false">האלקטרונים נפלטים אחרי השהיה</answer>
+    <explanation lang="he">לכל פוטון אנרגיה hf. אם hf קטנה מפונקציית העבודה, אף פוטון לא יכול לשחרר אלקטרון, לא משנה כמה פוטונים מגיעים.</explanation>
+  </question>
+  <question id="sci_physics_148" level="4">
+    <prompt lang="he">מאיצים אלקטרון כך שהתנע שלו גדל פי שניים. מה קורה לאורך הגל של דה-ברויי שלו?</prompt>
+    <answer correct="false">גדל פי שניים</answer>
+    <answer correct="true">קטן פי שניים</answer>
+    <answer correct="false">לא משתנה</answer>
+    <answer correct="false">גדל פי ארבעה</answer>
+    <explanation lang="he">אורך הגל של דה-ברויי הוא λ = h/p, ולכן הכפלת התנע מקטינה את אורך הגל פי שניים. על כך מבוססים מיקרוסקופי אלקטרונים.</explanation>
+  </question>
+  <question id="sci_physics_149" level="4">
+    <prompt lang="he">מיואונים שנוצרים גבוה באטמוספרה חיים כ-2.2 μs, ובכל זאת רבים מגיעים לקרקע. למה?</prompt>
+    <answer correct="false">הם נעים מהר יותר מהאור</answer>
+    <answer correct="false">האוויר מאריך את חייהם</answer>
+    <answer correct="false">הכבידה מושכת אותם מהר למטה</answer>
+    <answer correct="true">הזמן שלהם מואט במהירות גבוהה</answer>
+    <explanation lang="he">קרוב למהירות האור, התארכות הזמן מאריכה את חייהם כפי שהם נמדדים מהקרקע, ולכן הם עוברים הרבה יותר מ-660 מטרים.</explanation>
+  </question>
+  <question id="sci_physics_150" level="4">
+    <prompt lang="he">לפי תורת היחסות הפרטית, מה מודדים כל הצופים האינרציאליים באותו ערך?</prompt>
+    <answer correct="false">את האורך של מוט נע</answer>
+    <answer correct="false">את הזמן בין שני אירועים</answer>
+    <answer correct="true">את מהירות האור בריק</answer>
+    <answer correct="false">את האנרגיה של גוף נע</answer>
+    <explanation lang="he">ההנחה השנייה של איינשטיין: מהירות האור בריק היא c לכל צופה אינרציאלי. במקום זאת, אורכים וזמנים משתנים.</explanation>
+  </question>
+  <question id="sci_physics_151" level="4">
+    <prompt lang="he">ילדה של 30 kg יושבת 2 m מציר הנדנדה. היכן צריך לשבת ילד של 40 kg כדי לאזן אותה?</prompt>
+    <answer correct="false">1 m מהציר</answer>
+    <answer correct="false">2 m מהציר</answer>
+    <answer correct="true">1.5 m מהציר</answer>
+    <answer correct="false">2.67 m מהציר</answer>
+    <explanation lang="he">המומנטים צריכים להתאזן: 30 כפול 2 שווה 40 כפול d, ולכן d = 60 חלקי 40, שהם 1.5 m. הכבד יותר יושב קרוב יותר.</explanation>
+  </question>
+  <question id="sci_physics_152" level="4">
+    <prompt lang="he">מחליפים חוט בחוט מאותה מתכת ובאותו אורך, אבל בקוטר כפול. מה קורה להתנגדות?</prompt>
+    <answer correct="false">קטנה פי שניים</answer>
+    <answer correct="true">קטנה פי ארבעה</answer>
+    <answer correct="false">גדלה פי שניים</answer>
+    <answer correct="false">לא משתנה</answer>
+    <explanation lang="he">R = ρL/A. הכפלת הקוטר מגדילה את שטח החתך פי 2² = 4, ולכן ההתנגדות קטנה פי ארבעה.</explanation>
+  </question>
+  <question id="sci_physics_153" level="4">
+    <prompt lang="he">למה נוסעים בתוך מכונית מתכת מוגנים יחסית אם ברק פוגע בה?</prompt>
+    <answer correct="true">המטען נשאר על מעטפת המתכת החיצונית</answer>
+    <answer correct="false">צמיגי הגומי מבודדים את המכונית</answer>
+    <answer correct="false">ברק לא פוגע במכוניות בתנועה</answer>
+    <answer correct="false">החלונות בולעים את הזרם</answer>
+    <explanation lang="he">גוף המתכת פועל ככלוב פאראדיי: הזרם עובר במעטפת החיצונית אל הקרקע. כמה סנטימטרים של גומי לא יעצרו ברק.</explanation>
+  </question>
+  <question id="sci_physics_154" level="4">
+    <prompt lang="he">מתח הרשת הוא 230 V RMS. בערך מהו ערך השיא שלו?</prompt>
+    <answer correct="false">כ-230 V</answer>
+    <answer correct="false">כ-163 V</answer>
+    <answer correct="false">כ-460 V</answer>
+    <answer correct="true">כ-325 V</answer>
+    <explanation lang="he">בגל סינוס, ערך השיא הוא √2 כפול ערך ה-RMS, כלומר 230 כפול 1.414, כ-325 V. ערך RMS מחמם כמו מתח ישר באותו ערך.</explanation>
+  </question>
+  <question id="sci_physics_155" level="4">
+    <prompt lang="he">גוף שנפחו 2 ליטרים שקוע כולו במים. בהנחה ש-g = 9.8 m/s², מהו כוח העילוי עליו?</prompt>
+    <answer correct="true">19.6 N</answer>
+    <answer correct="false">2 N</answer>
+    <answer correct="false">9.8 N</answer>
+    <answer correct="false">196 N</answer>
+    <explanation lang="he">לפי ארכימדס, הכוח שווה למשקל המים שנדחקו: מסת 2 ליטרים מים היא 2 kg, ו-2 kg כפול 9.8 m/s² שווה 19.6 N.</explanation>
+  </question>
+  <question id="sci_physics_156" level="4">
+    <prompt lang="he">גוף מחליק במורד מדרון חלק בשיפוע 30°. בהנחה ש-g = 9.8 m/s², מה התאוצה שלו?</prompt>
+    <answer correct="true">4.9 m/s²</answer>
+    <answer correct="false">9.8 m/s²</answer>
+    <answer correct="false">8.5 m/s²</answer>
+    <answer correct="false">2.45 m/s²</answer>
+    <explanation lang="he">לאורך המדרון פועל רק הרכיב g sin θ, כלומר 9.8 כפול sin 30°, שהוא 0.5, ולכן 4.9 m/s².</explanation>
+  </question>
+  <question id="sci_physics_157" level="4">
+    <prompt lang="he">מה ערכו של g בגובה של רדיוס כדור הארץ מעל פני השטח, אם על פני השטח הוא 9.8 m/s²?</prompt>
+    <answer correct="false">4.9 m/s²</answer>
+    <answer correct="false">9.8 m/s²</answer>
+    <answer correct="false">1.09 m/s²</answer>
+    <answer correct="true">2.45 m/s²</answer>
+    <explanation lang="he">המרחק ממרכז כדור הארץ גדל פי שניים, והכבידה קטנה לפי 1/r², ולכן g = 9.8 חלקי 4, שהם 2.45 m/s².</explanation>
+  </question>
+  <question id="sci_physics_158" level="4">
+    <prompt lang="he">תיארוך פחמן-14 מבוסס על האיזוטופ פחמן-14. מהו בערך זמן מחצית החיים שלו?</prompt>
+    <answer correct="false">כ-57 שנים</answer>
+    <answer correct="false">כ-570 שנים</answer>
+    <answer correct="true">כ-5,700 שנים</answer>
+    <answer correct="false">כ-5.7 מיליון שנים</answer>
+    <explanation lang="he">זמן מחצית החיים של פחמן-14 הוא כ-5,730 שנים, ולכן הוא מתאים לתיארוך שרידים בני עד כ-50,000 שנה.</explanation>
+  </question>
+  <question id="sci_physics_159" level="4">
+    <prompt lang="he">המשוואות של מי חזו שהאור הוא גל אלקטרומגנטי שנע בכ-300,000 קילומטרים בשנייה?</prompt>
+    <answer correct="true">ג'יימס קלרק מקסוול</answer>
+    <answer correct="false">מייקל פאראדיי</answer>
+    <answer correct="false">היינריך הרץ</answer>
+    <answer correct="false">אנדרה-מארי אמפר</answer>
+    <explanation lang="he">בשנות ה-60 של המאה ה-19 איחד מקסוול את החשמל והמגנטיות. הרץ יצר את הגלים שהוא חזה בסוף שנות ה-80 של אותה מאה.</explanation>
+  </question>
+  <question id="sci_physics_160" level="4">
+    <prompt lang="he">מה גילה אדווין האבל ב-1929 על גלקסיות רחוקות?</prompt>
+    <answer correct="false">כולן נעות לעברנו</answer>
+    <answer correct="false">הן מקיפות את שביל החלב</answer>
+    <answer correct="true">רחוקות יותר מתרחקות מהר יותר</answer>
+    <answer correct="false">הן לא זזות בכלל</answer>
+    <explanation lang="he">האור שלהן מוסט לאדום ביחס ישר למרחק, וזה הראה שהיקום מתפשט.</explanation>
+  </question>
+  <question id="sci_physics_161" level="5">
+    <prompt lang="he">עקרון אי-הוודאות של הייזנברג קובע גבול תחתון של ħ/2 לאיזו מכפלה?</prompt>
+    <answer correct="false">Δm · Δv</answer>
+    <answer correct="false">ΔQ · ΔV</answer>
+    <answer correct="false">Δλ · Δf</answer>
+    <answer correct="true">Δx · Δp</answer>
+    <explanation lang="he">אי אפשר לדעת במדויק גם מיקום וגם תנע: Δx · Δp ≥ ħ/2. זה נובע מהטבע הגלי של החומר, לא ממדידה לא מדויקת.</explanation>
+  </question>
+  <question id="sci_physics_162" level="5">
+    <prompt lang="he">איזה עיקרון קובע ששני אלקטרונים באטום לא יכולים להיות באותו מצב קוונטי?</prompt>
+    <answer correct="false">עקרון אי-הוודאות של הייזנברג</answer>
+    <answer correct="false">עקרון ההתאמה של בוהר</answer>
+    <answer correct="true">עקרון האיסור של פאולי</answer>
+    <answer correct="false">עקרון השקילות של איינשטיין</answer>
+    <explanation lang="he">עקרון האיסור של פאולי חל על כל הפרמיונים. הוא מסביר את קליפות האלקטרונים, את הטבלה המחזורית ואת יציבות החומר.</explanation>
+  </question>
+  <question id="sci_physics_163" level="5">
+    <prompt lang="he">מאיזה צירוף קווארקים בנוי פרוטון (u הוא קווארק אפ ו-d הוא קווארק דאון)?</prompt>
+    <answer correct="false">udd</answer>
+    <answer correct="false">uuu</answer>
+    <answer correct="false">uū</answer>
+    <answer correct="true">uud</answer>
+    <explanation lang="he">המטען של u הוא 2/3 ושל d מינוס 1/3, ולכן uud נותן מטען 1. הנייטרון הוא udd, עם מטען 0.</explanation>
+  </question>
+  <question id="sci_physics_164" level="5">
+    <prompt lang="he">איזה מארבעת הכוחות היסודיים הוא החלש ביותר בהרבה בין שני פרוטונים?</prompt>
+    <answer correct="false">הכוח החזק</answer>
+    <answer correct="false">הכוח החלש</answer>
+    <answer correct="true">כוח הכבידה</answer>
+    <answer correct="false">הכוח האלקטרומגנטי</answer>
+    <explanation lang="he">בין שני פרוטונים הכבידה חלשה פי כ-10³⁶ מהדחייה החשמלית. היא שולטת רק בקנה מידה גדול מאוד.</explanation>
+  </question>
+  <question id="sci_physics_165" level="5">
+    <prompt lang="he">לפי משפט נתר, שימור האנרגיה נובע מאיזו סימטריה?</prompt>
+    <answer correct="false">סימטריה לסיבובים</answer>
+    <answer correct="false">סימטריה לשיקוף במראה</answer>
+    <answer correct="true">סימטריה להזזה בזמן</answer>
+    <answer correct="false">סימטריה להזזה במרחב</answer>
+    <explanation lang="he">אמי נתר קשרה סימטריות לחוקי שימור: הזזה בזמן נותנת אנרגיה, הזזה במרחב נותנת תנע, וסיבוב נותן תנע זוויתי.</explanation>
+  </question>
+  <question id="sci_physics_166" level="5">
+    <prompt lang="he">אם טמפרטורת פני השטח של כוכב גדלה פי שניים, פי כמה גדל ההספק שכל מטר רבוע מקרין?</prompt>
+    <answer correct="false">פי 2</answer>
+    <answer correct="false">פי 4</answer>
+    <answer correct="false">פי 8</answer>
+    <answer correct="true">פי 16</answer>
+    <explanation lang="he">לפי חוק סטפן-בולצמן ההספק ליחידת שטח הוא σT⁴, ולכן הכפלת T מגדילה אותו פי 2⁴ = 16.</explanation>
+  </question>
+  <question id="sci_physics_167" level="5">
+    <prompt lang="he">איזו בעיה פתר מקס פלאנק ב-1900, כשהניח שאנרגיה מגיעה במנות?</prompt>
+    <answer correct="false">המסלול של כוכב חמה</answer>
+    <answer correct="true">קרינת הגוף השחור</answer>
+    <answer correct="false">האפקט הפוטואלקטרי</answer>
+    <answer correct="false">מהירות האור</answer>
+    <explanation lang="he">הפיזיקה הקלאסית חזתה קרינה על-סגולה אינסופית מגופים חמים. ההנחה E = hf של פלאנק תיקנה את הספקטרום ופתחה את תורת הקוונטים.</explanation>
+  </question>
+  <question id="sci_physics_168" level="5">
+    <prompt lang="he">בערך עד כמה צריך לדחוס את השמש כדי שתהפוך לחור שחור?</prompt>
+    <answer correct="false">לרדיוס של כ-3,000 קילומטרים</answer>
+    <answer correct="false">לרדיוס של כ-30 קילומטרים</answer>
+    <answer correct="false">לרדיוס של כ-3 מטרים</answer>
+    <answer correct="true">לרדיוס של כ-3 קילומטרים</answer>
+    <explanation lang="he">רדיוס שוורצשילד הוא r = 2GM/c². עבור מסה של שמש אחת הוא כ-2.95 קילומטרים.</explanation>
+  </question>
+  <question id="sci_physics_169" level="5">
+    <prompt lang="he">מאז 2019 הקילוגרם מוגדר על ידי קביעת ערך מדויק לאיזה קבוע?</prompt>
+    <answer correct="true">קבוע פלאנק</answer>
+    <answer correct="false">קבוע הכבידה</answer>
+    <answer correct="false">מספר אבוגדרו</answer>
+    <answer correct="false">מהירות הקול</answer>
+    <explanation lang="he">הקילוגרם קשור כיום לקבוע פלאנק h, ונמדד במאזני קיבל. גליל הפלטינה-אירידיום הישן כבר אינו ההגדרה.</explanation>
+  </question>
+  <question id="sci_physics_170" level="5">
+    <prompt lang="he">מה מצא ניסוי מייקלסון-מורלי ב-1887?</prompt>
+    <answer correct="true">שום סימן לתנועה ביחס לאתר</answer>
+    <answer correct="false">שהאור מאט בריק</answer>
+    <answer correct="false">שלאור יש מסת מנוחה קטנה</answer>
+    <answer correct="false">רוח אתר חזקה בגלל מסלול כדור הארץ</answer>
+    <explanation lang="he">מהירות האור הייתה זהה בכל הכיוונים למרות תנועת כדור הארץ. תורת היחסות של איינשטיין הסבירה זאת מאוחר יותר.</explanation>
+  </question>
+  <question id="sci_physics_171" level="5">
+    <prompt lang="he">כמה חלקיקי אלפא ניתזו לאחור מרדיד זהב דק. מה הסיק מכך רתרפורד?</prompt>
+    <answer correct="false">האטום מלא חומר לכל עומקו</answer>
+    <answer correct="false">אלקטרונים כבדים מפרוטונים</answer>
+    <answer correct="true">לאטום יש גרעין זעיר, צפוף וחיובי</answer>
+    <answer correct="false">אטומי זהב בולעים חלקיקי אלפא</answer>
+    <explanation lang="he">רוב החלקיקים עברו ישר, ולכן האטום ריק ברובו. ההחזרות הנדירות דרשו גרעין קטן, כבד וטעון.</explanation>
+  </question>
+  <question id="sci_physics_172" level="5">
+    <prompt lang="he">באטום מימן, בערך איזו אנרגיה יש לפוטון שנפלט כשאלקטרון יורד מ-n = 2 ל-n = 1?</prompt>
+    <answer correct="false">3.4 eV</answer>
+    <answer correct="true">10.2 eV</answer>
+    <answer correct="false">13.6 eV</answer>
+    <answer correct="false">1.9 eV</answer>
+    <explanation lang="he">רמות האנרגיה הן מינוס 13.6 eV חלקי n². המעבר נותן 13.6 כפול (1 פחות 1/4), שהם 10.2 eV, פוטון על-סגול.</explanation>
+  </question>
+  <question id="sci_physics_173" level="5">
+    <prompt lang="he">בערך כמה אנרגיה נושא פוטון יחיד של אור ירוק באורך גל 500 nm?</prompt>
+    <answer correct="false">כ-0.25 eV</answer>
+    <answer correct="false">כ-25 eV</answer>
+    <answer correct="false">כ-250 eV</answer>
+    <answer correct="true">כ-2.5 eV</answer>
+    <explanation lang="he">E = hc/λ, ו-hc שווה בערך 1,240 eV·nm, ולכן E הוא כ-1,240 חלקי 500, כלומר כ-2.5 eV.</explanation>
+  </question>
+  <question id="sci_physics_174" level="5">
+    <prompt lang="he">יורים אלקטרונים אחד-אחד אל סדק כפול. מה מצטבר על המסך לאורך זמן?</prompt>
+    <answer correct="true">תבנית התאבכות של פסים</answer>
+    <answer correct="false">שני פסים בהירים בלבד</answer>
+    <answer correct="false">כתם בהיר אחד באמצע</answer>
+    <answer correct="false">פיזור אקראי ואחיד</answer>
+    <explanation lang="he">כל אלקטרון פוגע בנקודה אחת, אבל יחד הם יוצרים פסי התאבכות. כל אחד מתנהג כגל שעובר דרך שני הסדקים.</explanation>
+  </question>
+  <question id="sci_physics_175" level="5">
+    <prompt lang="he">איזו תופעה קוונטית מאפשרת לפרוטונים בליבת השמש להתמזג, אף שלפי הפיזיקה הקלאסית אין להם די אנרגיה?</prompt>
+    <answer correct="false">יצירת זוגות</answer>
+    <answer correct="true">מנהור קוונטי</answer>
+    <answer correct="false">פליטה ספונטנית</answer>
+    <answer correct="false">מוליכות-על</answer>
+    <explanation lang="he">פרוטונים יכולים לעבור במנהור דרך מחסום הדחייה החשמלית. אותה תופעה מאפשרת דעיכת אלפא ומשמשת בדיודות מנהור.</explanation>
+  </question>
+  <question id="sci_physics_176" level="5">
+    <prompt lang="he">מי הציע ב-1930 את קיומו של הנייטרינו כדי להציל את שימור האנרגיה בדעיכת בטא?</prompt>
+    <answer correct="false">אנריקו פרמי</answer>
+    <answer correct="true">וולפגנג פאולי</answer>
+    <answer correct="false">פול דיראק</answer>
+    <answer correct="false">נילס בוהר</answer>
+    <explanation lang="he">לאלקטרונים מדעיכת בטא היה טווח של אנרגיות, ולכן פאולי הציע חלקיק ניטרלי שלא נראה. פרמי קרא לו אחר כך נייטרינו.</explanation>
+  </question>
+  <question id="sci_physics_177" level="5">
+    <prompt lang="he">משחררים יחד גופים שמתגלגלים בלי החלקה במורד אותו מדרון. איזה מהם יגיע ראשון?</prompt>
+    <answer correct="false">חישוק</answer>
+    <answer correct="false">גליל מלא</answer>
+    <answer correct="false">כדור חלול</answer>
+    <answer correct="true">כדור מלא</answer>
+    <explanation lang="he">לכדור המלא היחס I/mr² הקטן ביותר (2/5), ולכן פחות אנרגיה הולכת לסיבוב ויותר לתנועה קדימה. המסה והגודל לא משנים.</explanation>
+  </question>
+  <question id="sci_physics_178" level="5">
+    <prompt lang="he">מחליקה על קרח מקרבת את ידיה לגוף ומסתובבת מהר יותר. מה קורה לאנרגיה הקינטית הסיבובית שלה?</prompt>
+    <answer correct="false">נשארת זהה</answer>
+    <answer correct="false">קטנה</answer>
+    <answer correct="true">גדלה</answer>
+    <answer correct="false">יורדת לאפס</answer>
+    <explanation lang="he">התנע הזוויתי L = Iω נשמר, ולכן האנרגיה L²/2I גדלה כש-I קטן. האנרגיה הנוספת באה מהעבודה שהידיים עושות.</explanation>
+  </question>
+  <question id="sci_physics_179" level="5">
+    <prompt lang="he">מתי ועל ידי איזה מצפה זוהו לראשונה באופן ישיר גלי כבידה?</prompt>
+    <answer correct="true">ב-2015, על ידי LIGO</answer>
+    <answer correct="false">ב-1974, על ידי ארסיבו</answer>
+    <answer correct="false">ב-1998, על ידי האבל</answer>
+    <answer correct="false">ב-2012, על ידי ה-LHC</answer>
+    <explanation lang="he">ב-14 בספטמבר 2015 קלט LIGO גלים ממיזוג של שני חורים שחורים. על כך הוענק פרס נובל לפיזיקה לשנת 2017.</explanation>
+  </question>
+  <question id="sci_physics_180" level="5">
+    <prompt lang="he">מהי היום הטמפרטורה של קרינת הרקע הקוסמית בתחום המיקרוגל?</prompt>
+    <answer correct="true">כ-2.7 K</answer>
+    <answer correct="false">כ-27 K</answer>
+    <answer correct="false">כ-0.27 K</answer>
+    <answer correct="false">כ-270 K</answer>
+    <explanation lang="he">זהו אור מכ-380,000 שנה אחרי המפץ הגדול, שהתקרר עם התפשטות היקום לכ-2.725 K, ושיאו בתחום המיקרוגל.</explanation>
+  </question>
+  <question id="sci_physics_181" level="5">
+    <prompt lang="he">בפרדוקס התאומים, למה דווקא מי שנסע לחלל וחזר צעיר יותר?</prompt>
+    <answer correct="false">מי שנסע נע מהר יותר מהאור</answer>
+    <answer correct="true">מי שנסע החליף מערכת ייחוס בדרך חזרה</answer>
+    <answer correct="false">כבידת כדור הארץ זירזה את הזדקנות מי שנשאר</answer>
+    <answer correct="false">ההזדקנות מאטה בחושך של החלל</answer>
+    <explanation lang="he">מי שנסע לא נשאר במערכת אינרציאלית אחת: הסיבוב לאחור שובר את הסימטריה, ושני הצדדים מסכימים שמי שנסע הזדקן פחות.</explanation>
+  </question>
+  <question id="sci_physics_182" level="5">
+    <prompt lang="he">מהי אנרגיית המנוחה של אלקטרון?</prompt>
+    <answer correct="false">כ-938 MeV</answer>
+    <answer correct="false">כ-13.6 eV</answer>
+    <answer correct="true">כ-0.511 MeV</answer>
+    <answer correct="false">כ-1.02 MeV</answer>
+    <explanation lang="he">לפי E = mc², מסת האלקטרון נותנת כ-0.511 MeV. אנרגיית המנוחה של פרוטון היא כ-938 MeV, בערך פי 1,836.</explanation>
+  </question>
+  <question id="sci_physics_183" level="5">
+    <prompt lang="he">חללית באורך 100 m חולפת על פני כדור הארץ במהירות 0.8c. מה אורכה כפי שנמדד מכדור הארץ?</prompt>
+    <answer correct="false">100 m</answer>
+    <answer correct="true">60 m</answer>
+    <answer correct="false">80 m</answer>
+    <answer correct="false">167 m</answer>
+    <explanation lang="he">התקצרות האורך: L = L₀√(1 − v²/c²), כלומר 100 כפול √0.36, שהם 100 כפול 0.6, כלומר 60 m.</explanation>
+  </question>
+  <question id="sci_physics_184" level="5">
+    <prompt lang="he">מה קובע עקרון השקילות של איינשטיין?</prompt>
+    <answer correct="false">מסה ואנרגיה הן אותו דבר</answer>
+    <answer correct="false">כל תנועה היא יחסית לאתר</answer>
+    <answer correct="false">לאור יש אותה מהירות בכל תווך</answer>
+    <answer correct="true">נפילה חופשית שקולה מקומית להיעדר כבידה</answer>
+    <explanation lang="he">במעבדה קטנה בנפילה חופשית אף ניסוי לא יגלה כבידה. מכאן גם שהמסה הכבידתית והמסה ההתמדית שוות.</explanation>
+  </question>
+  <question id="sci_physics_185" level="5">
+    <prompt lang="he">בהשוואה לשעונים על הקרקע, איך פועלים שעוני לווייני GPS כשמביאים בחשבון את שני אפקטי היחסות?</prompt>
+    <answer correct="false">לאט יותר, בכ-7 μs ביממה</answer>
+    <answer correct="false">בדיוק באותו קצב</answer>
+    <answer correct="true">מהר יותר, בכ-38 μs ביממה</answer>
+    <answer correct="false">מהר יותר, בכ-38 ms ביממה</answer>
+    <explanation lang="he">הכבידה החלשה יותר גורמת להם להקדים בכ-45 μs ביממה, והמהירות גורמת לפיגור של כ-7 μs, ובסך הכול הם מקדימים בכ-38 μs.</explanation>
+  </question>
+  <question id="sci_physics_186" level="5">
+    <prompt lang="he">איזו נוסחה, שחקוקה על מצבתו של בולצמן, קושרת אנטרופיה למספר המיקרו-מצבים W?</prompt>
+    <answer correct="false">S = Q/T</answer>
+    <answer correct="false">S = kT</answer>
+    <answer correct="false">S = W/k</answer>
+    <answer correct="true">S = k log W</answer>
+    <explanation lang="he">האנטרופיה גדלה עם הלוגריתם של מספר הסידורים המיקרוסקופיים האפשריים. k הוא קבוע בולצמן.</explanation>
+  </question>
+  <question id="sci_physics_187" level="5">
+    <prompt lang="he">בחוט נחושת ביתי שעובר בו זרם של כמה אמפרים, בערך באיזו מהירות נסחפים האלקטרונים?</prompt>
+    <answer correct="false">קרוב למהירות האור</answer>
+    <answer correct="false">כקילומטר בשנייה</answer>
+    <answer correct="false">כמטר בשנייה</answer>
+    <answer correct="true">הרבה פחות ממילימטר בשנייה</answer>
+    <explanation lang="he">v = I/(nAe), ובנחושת יש כל כך הרבה אלקטרונים חופשיים ש-v הוא שבר קטן של מילימטר בשנייה. האות עצמו נע קרוב למהירות האור.</explanation>
+  </question>
+  <question id="sci_physics_188" level="5">
+    <prompt lang="he">מה מאפשר אפקט הול למדוד ישירות במוליך?</prompt>
+    <answer correct="true">את סימן המטען של נושאי המטען</answer>
+    <answer correct="false">את נקודת ההיתוך שלו</answer>
+    <answer correct="false">את מהירות האור בתוכו</answer>
+    <answer correct="false">את קיבול החום שלו</answer>
+    <explanation lang="he">בשדה מגנטי נושאי המטען הנעים מצטברים בצד אחד, ונוצר מתח רוחבי שסימנו מראה אם הם חיוביים או שליליים.</explanation>
+  </question>
+  <question id="sci_physics_189" level="5">
+    <prompt lang="he">מהו אפקט מייסנר במוליך-על?</prompt>
+    <answer correct="false">ההתנגדות שלו עולה לאט</answer>
+    <answer correct="false">הוא זוהר כשמקררים אותו</answer>
+    <answer correct="false">הוא הופך למבודד מושלם</answer>
+    <answer correct="true">הוא דוחה שדות מגנטיים מתוכו</answer>
+    <explanation lang="he">מתחת לטמפרטורה הקריטית מוליך-על דוחף החוצה את קווי השדה המגנטי, ולכן מגנט יכול לרחף מעליו.</explanation>
+  </question>
+  <question id="sci_physics_190" level="5">
+    <prompt lang="he">מה גורם לזוהר הכחול במים שסביב ליבת כור גרעיני?</prompt>
+    <answer correct="true">חלקיקים שנעים מהר מהאור במים</answer>
+    <answer correct="false">אורניום שבוער בתוך המים</answer>
+    <answer correct="false">מים חמים שזוהרים בכחול</answer>
+    <answer correct="false">פירוק המים למימן ולחמצן</answer>
+    <explanation lang="he">זוהי קרינת צ'רנקוב: חלקיקים טעונים שנעים מהר ממהירות האור במים (כ-0.75c) פולטים חרוט של אור, כמו בום על-קולי.</explanation>
+  </question>
+  <question id="sci_physics_191" level="5">
+    <prompt lang="he">אור מוחזר מזכוכית (n = 1.5) בזווית ברוסטר. מה מיוחד באור המוחזר?</prompt>
+    <answer correct="false">הוא בהיר פי שניים</answer>
+    <answer correct="false">הצבע שלו הופך לכחול</answer>
+    <answer correct="false">הוא נבלע כולו</answer>
+    <answer correct="true">הוא מקוטב לגמרי</answer>
+    <explanation lang="he">בזווית שבה tan θ = n, כ-56° בזכוכית, האור המוחזר מקוטב לגמרי במקביל למשטח.</explanation>
+  </question>
+  <question id="sci_physics_192" level="5">
+    <prompt lang="he">בפיזור ריילי, איך עוצמת הפיזור תלויה באורך הגל λ?</prompt>
+    <answer correct="false">לפי 1/λ</answer>
+    <answer correct="true">לפי 1/λ⁴</answer>
+    <answer correct="false">לפי λ²</answer>
+    <answer correct="false">היא לא תלויה ב-λ</answer>
+    <explanation lang="he">הפיזור תלוי ב-1/λ⁴, ולכן אור כחול של 450 nm מתפזר בערך פי 4 יותר מאור אדום של 650 nm.</explanation>
+  </question>
+  <question id="sci_physics_193" level="5">
+    <prompt lang="he">מהו כוח הכבידה השקול על מסה בכל נקודה בתוך קליפה כדורית חלולה ואחידה?</prompt>
+    <answer correct="false">מכוון למרכז</answer>
+    <answer correct="false">גדל ככל שמתקרבים לדופן</answer>
+    <answer correct="false">שווה לכוח שעל פני השטח</answer>
+    <answer correct="true">אפס</answer>
+    <explanation lang="he">משפט הקליפה של ניוטון: המשיכות של החלקים הקרובים והרחוקים של הקליפה מתבטלות בדיוק, כי חוק הריבוע ההפוך מאזן את שטחיהם.</explanation>
+  </question>
+  <question id="sci_physics_194" level="5">
+    <prompt lang="he">בערך מהי המסה הגדולה ביותר שיכולה להיות לננס לבן לפני שהוא קורס?</prompt>
+    <answer correct="false">כ-0.5 מסות שמש</answer>
+    <answer correct="false">כ-3 מסות שמש</answer>
+    <answer correct="false">כ-10 מסות שמש</answer>
+    <answer correct="true">כ-1.4 מסות שמש</answer>
+    <explanation lang="he">מעל גבול צ'נדראסקאר, כ-1.4 מסות שמש, לחץ הניוון של האלקטרונים כבר לא יכול להחזיק את הכוכב.</explanation>
+  </question>
+  <question id="sci_physics_195" level="5">
+    <prompt lang="he">האם אפשר להשתמש בשזירה קוונטית כדי לשלוח הודעה מהר יותר מהאור?</prompt>
+    <answer correct="true">לא, כל תוצאה לבדה נראית אקראית</answer>
+    <answer correct="false">כן, מיד ולכל מרחק</answer>
+    <answer correct="false">כן, אבל רק עד מרחק של קילומטר</answer>
+    <answer correct="false">רק עם פוטונים, לא עם אלקטרונים</answer>
+    <explanation lang="he">המתאמים מתגלים רק כשמשווים את התוצאות דרך ערוץ רגיל. זהו משפט האי-איתות.</explanation>
+  </question>
+  <question id="sci_physics_196" level="5">
+    <prompt lang="he">קבוע המבנה הדק α קובע את עוצמת האלקטרומגנטיות. בערך מהו ערכו?</prompt>
+    <answer correct="false">1/37</answer>
+    <answer correct="true">1/137</answer>
+    <answer correct="false">1/1,836</answer>
+    <answer correct="false">1/273</answer>
+    <explanation lang="he">α = e²/(4πε₀ħc), בערך 1/137.036. זהו מספר טהור ללא יחידות, ולכן ערכו זהה בכל מערכת יחידות.</explanation>
+  </question>
+  <question id="sci_physics_197" level="5">
+    <prompt lang="he">המשוואה של מי חזתה את הפוזיטרון, שקרל אנדרסון גילה ב-1932?</prompt>
+    <answer correct="false">ארווין שרדינגר</answer>
+    <answer correct="false">ורנר הייזנברג</answer>
+    <answer correct="false">מקס בורן</answer>
+    <answer correct="true">פול דיראק</answer>
+    <explanation lang="he">למשוואה היחסותית של דיראק לאלקטרון היו פתרונות של אנרגיה שלילית, והוא פירש אותם כאנטי-חלקיק בעל מטען חיובי.</explanation>
+  </question>
+  <question id="sci_physics_198" level="5">
+    <prompt lang="he">מי גילה את הנייטרון ב-1932?</prompt>
+    <answer correct="false">ארנסט רתרפורד</answer>
+    <answer correct="false">אנריקו פרמי</answer>
+    <answer correct="false">נילס בוהר</answer>
+    <answer correct="true">ג'יימס צ'דוויק</answer>
+    <explanation lang="he">צ'דוויק הראה שהקרינה מבריליום שהופגז בחלקיקי אלפא מורכבת מחלקיקים ניטרליים במסה קרובה לזו של פרוטון.</explanation>
+  </question>
+  <question id="sci_physics_199" level="5">
+    <prompt lang="he">מה חזה סטיבן הוקינג ב-1974 על חורים שחורים?</prompt>
+    <answer correct="true">הם פולטים לאט קרינה תרמית</answer>
+    <answer correct="false">הם גדלים לעד בלי גבול</answer>
+    <answer correct="false">הם מחזירים את כל האור שפוגע בהם</answer>
+    <answer correct="false">הם מסתובבים במהירות האור</answer>
+    <explanation lang="he">תופעות קוונטיות ליד אופק האירועים גורמות לחור השחור להקרין כמו גוף חם, וכך הוא מאבד מסה לאט ועשוי להתאדות.</explanation>
+  </question>
+  <question id="sci_physics_200" level="5">
+    <prompt lang="he">איך מנוע דיזל מצית את הדלק בלי מצת?</prompt>
+    <answer correct="false">הדלק נדלק במגע עם המתכת</answer>
+    <answer correct="false">סוללה מחממת את הדלק ישירות</answer>
+    <answer correct="true">דחיסה מהירה מחממת את האוויר</answer>
+    <answer correct="false">גזי הפליטה מציתים את המנה הבאה</answer>
+    <explanation lang="he">דחיסה מהירה, שבה החום לא מספיק לברוח, היא אדיאבטית, ולכן העבודה מעלה את טמפרטורת האוויר מעל נקודת ההצתה של הדלק.</explanation>
+  </question>
+</question-bank>

@@ -13,6 +13,12 @@ import XCTest
 // IEEE-754 bit patterns; text after " #" is a readable comment. In a script, "> " lines are inputs, "-- " lines are
 // notes and every other line is an expected listener callback (or the Boolean that handleTouchEvent returned).
 // Harness: scratchpad/swish/work/kit-sensors/harness (kt/Golden.kt, Frame.java).
+// Android 8720cf8 (36bb507, 7f44fd6): the rotation event's angles come from game/DeviceTilt.kt, so the QUAT script
+// (the quaternion path) was run again, and the TILT script (the phone held upright, in movement and in aiming) added,
+// on the UNMODIFIED 8720cf8 sources TripleShotSensorController.kt + DeviceTilt.kt + BasketballTouchShot.kt with the same
+// kind of stubs (scratchpad ts-port/fixes/jvm, kt/Golden.kt; it reproduces the old QUAT block exactly from the 2ba5512
+// sources). The "rot" scripts feed angles after that step; DeviceTilt.differenceDeg / movementAxis give the old
+// results for every finite angle, so they are unchanged.
 
 final class SensorTests: XCTestCase {
 
@@ -105,9 +111,15 @@ final class SensorTests: XCTestCase {
     /// touchActive; zero-size views refuse; the touch aim offset accumulates across drags and clamps at ±1.30.
     func testGoldenTouchFreezesSensorAndOtherActions() { replay("FREEZE") }
 
-    /// The real rotation-vector path: AOSP getRotationMatrixFromVector + getOrientation + Math.toDegrees. libm's
-    /// atan2/asin may differ from the JVM's StrictMath by an ulp, so floats compare within 8 ulps here.
+    /// The real rotation-vector path: DeviceTilt.fromRotationVector (Android 8720cf8; it was AOSP
+    /// getRotationMatrixFromVector + getOrientation + Math.toDegrees). libm's atan2 may differ from the JVM's StrictMath
+    /// by an ulp, so floats compare within 8 ulps here.
     func testGoldenQuaternionPath() { replay("QUAT", ulps: 8) }
+
+    /// Android 36bb507: the phone held exactly upright (the emulator's quaternion, a little longer than 1, gave NaN
+    /// before) moves the HORSE player only forward and back for a lean and only sideways for a steering turn, skips
+    /// events that are not a rotation, and aims with finite numbers.
+    func testGoldenUprightTiltTILT() { replay("TILT", ulps: 8) }
 
     // MARK: - AVelocityTracker (native LSQ2)
 
@@ -1308,31 +1320,98 @@ move 00000000 00000000 # 0.0 0.0
 phase AIMING
 aim 00000000 # 0.0
 pull 00000000 false # 0.0
-> quat 3ec3ef15 00000000 00000000 3f6c835e
+> quat 3ec3ef15 00000000 00000000 3f6c835e # 0.38268343 0.0 0.0 0.9238795
 aim 00000000 # 0.0
-> quat 3ec13b46 3d81568e bcd64a64 3f6c6d8b
-aim 3f730604 # 0.94931054
-pull 3d5ad033 false # 0.05342121
-> quat 3edc652a bd917f92 3cf11206 3f663391
-aim bf9a8e86 # -1.2074745
-pull 3e890220 false # 0.26759434
+> quat 3ec13b46 3d81568e bcd64a64 3f6c6d8b # 0.37740535 0.06315337 -0.02615852 0.9235465
+aim 3f73021d # 0.949251
+pull 3d5b5433 false # 0.053547096
+> quat 3edc652a bd917f92 3cf11206 3f663391 # 0.43045932 -0.0710441 0.02942754 0.89922434
+aim bf9a9a05 # -1.2078253
+pull 3e8956ed false # 0.26824132
 phase ARMED
-pull 3e890220 true # 0.26759434
-> quat 3e8483ee 00000000 00000000 3f7746ea
+pull 3e8956ed true # 0.26824132
+> quat 3e8483ee 00000000 00000000 3f7746ea # 0.25881904 0.0 0.0 0.9659258
 aim 00000000 # 0.0
 pull 00000000 true # 0.0
 phase AIMING
 pull 00000000 false # 0.0
-> quat 00000000 00000000 00000000 3f800000
+> quat 00000000 00000000 00000000 3f800000 # 0.0 0.0 0.0 1.0
 aim 00000000 # 0.0
 pull 3f99999a false # 1.2
 phase ARMED
 pull 3f99999a true # 1.2
-> quat 3f000000 3f000000 3f000000 3f000000
+> quat 3f000000 3f000000 3f000000 3f000000 # 0.5 0.5 0.5 0.5
 aim 00000000 # 0.0
 pull 00000000 true # 0.0
 phase AIMING
 pull 00000000 false # 0.0
+== TILT
+-- Android 36bb507 / 7f44fd6: HORSE movement with the phone held upright. The base is the emulator's upright
+-- quaternion (length squared 1.0004), which gave NaN through SensorManager.getOrientation.
+> call prepareForMovement
+phase WAITING_FOR_ANSWER
+aim 00000000 # 0.0
+pull 00000000 false # 0.0
+move 00000000 00000000 # 0.0 0.0
+> quat 3f028f5c befae148 befae148 3f028f5c # 0.51 -0.49 -0.49 0.51
+move 00000000 00000000 # 0.0 0.0
+-- upright, leaning -1.5 degrees around the screen's left-right edge
+> quat 3f32a265 00000000 00000000 3f375f90 # 0.69779044 0.0 0.0 0.7163019
+move 00000000 00000000 # 0.0 0.0
+-- upright, leaning 3 degrees around the screen's left-right edge
+> quat 3f39b223 00000000 00000000 3f303801 # 0.7253744 0.0 0.0 0.68835455
+move 00000000 bdd828a7 # 0.0 -0.10554629
+-- upright, leaning -3 degrees around the screen's left-right edge
+> quat 3f303801 00000000 00000000 3f39b223 # 0.68835455 0.0 0.0 0.7253744
+move 00000000 3dd828a7 # 0.0 0.10554629
+-- upright, leaning 10 degrees around the screen's left-right edge
+> quat 3f441b7d 00000000 00000000 3f248dbb # 0.76604444 0.0 0.0 0.64278764
+move 00000000 bf3b4e50 # 0.0 -0.7316637
+-- upright, leaning -20 degrees around the screen's left-right edge
+> quat 3f12d5e8 00000000 00000000 3f51b3f3 # 0.57357645 0.0 0.0 0.81915206
+move 00000000 3f800000 # 0.0 1.0
+-- upright, turned 4 degrees like a steering wheel
+> quat 3f34e8b8 bcca28d4 3cca28d4 3f34e8b8 # 0.706676 -0.024677671 0.024677671 0.706676
+move bf0ca02a 00000000 # -0.5493189 0.0
+-- upright, turned -4 degrees like a steering wheel
+> quat 3f34e8b8 3cca28d4 bcca28d4 3f34e8b8 # 0.706676 0.024677671 -0.024677671 0.706676
+move 3f0ca02a 00000000 # 0.5493189 0.0
+-- upright, turned 9 degrees like a steering wheel
+> quat 3f347619 bd633de8 3d633de8 3f347619 # 0.704927 -0.05547896 0.05547896 0.704927
+move bf800000 00000000 # -1.0 0.0
+-- leaning back past upright, then not a rotation at all (both skipped events keep the last angles)
+> quat 3f43ebb5 3ce5aff4 3d08dd87 3f2465a2 # 0.76531535 0.028038003 0.03341439 0.6421758
+move 00000000 bf3a73c1 # 0.0 -0.72832876
+> quat 00000000 00000000 00000000 00000000 # 0.0 0.0 0.0 0.0
+> quat 7fc00000 00000000 00000000 3f800000 # NaN 0.0 0.0 1.0
+> quat 3f3826a7 00000000 00000000 3f31d522 # 0.7193398 0.0 0.0 0.6946584
+move 00000000 bc83e489 # 0.0 -0.016100185
+-- aiming held upright: the shot path gets finite aim and pull-back
+> call prepareForShot
+move 00000000 00000000 # 0.0 0.0
+phase AIMING
+aim 00000000 # 0.0
+pull 00000000 false # 0.0
+> quat 3f028f5c befae148 befae148 3f028f5c # 0.51 -0.49 -0.49 0.51
+aim 00000000 # 0.0
+> quat 3f34e8b8 bcca28d4 3cca28d4 3f34e8b8 # 0.706676 -0.024677671 0.024677671 0.706676
+aim bf313a34 # -0.69229436
+pull 00000000 false # 0.0
+> quat 3f3e3ebd 00000000 00000000 3f2b4c25 # 0.7431448 0.0 0.0 0.6691306
+aim 00000000 # 0.0
+pull 3e99999a false # 0.3
+phase ARMED
+pull 3e99999a true # 0.3
+> quat 3f2b4c25 00000000 00000000 3f3e3ebd # 0.6691306 0.0 0.0 0.7431448
+aim 00000000 # 0.0
+pull 00000000 true # 0.0
+phase AIMING
+pull 00000000 false # 0.0
+> quat 3e84314b 3d89fe4e 3c93e69f 3f76acb6 # 0.25818858 0.06737958 0.018054305 0.96357286
+aim 3f321643 # 0.6956522
+pull 3f99999a false # 1.2
+phase ARMED
+pull 3f99999a true # 1.2
 == VT
 one 00000000 00000000 00000000 00000000 # 0.0 0.0 0.0 0.0
 two 43960000 c42f0001 43960000 c3fa0000 # 300.0 -700.00006 300.0 -500.0

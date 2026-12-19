@@ -2,17 +2,33 @@ import Foundation
 
 /// Android `world/SpudReceptionZoom`: presentation only. Never advances, slows or writes authoritative gameplay state.
 final class SpudReceptionZoom {
+    /// `lead`: seconds before the catch when zooming starts; `span`: how long it takes. `landing`: where the ball comes
+    /// down, framed too, so the player can run there (Android 3ef1ec6).
     struct Focus {
         let receiver: String
         let position: V
         let ball: Ball
         let seconds: Double
+        var lead = 1.4
+        var span = 1.1
+        var landing: V? = nil
+
+        func desired() -> Double {
+            let p = Kotlin.clamp((lead - seconds) / span, 0.0, 1.0)
+            return p * p * (3 - 2 * p)
+        }
     }
+
+    /// Landscape, the called player: zooming starts this long before the ball is at catching height (owner,
+    /// 2026-12-18: the camera stayed far out while the ball came down) and is complete EARLY_LEAD-EARLY_SPAN before.
+    static let EARLY_LEAD = 2.8
+    static let EARLY_SPAN = 1.9
+    private static let CATCH_HEIGHT = 1.5
 
     private(set) var amount = 0.0
     private var retained: Focus?
 
-    func incoming(_ e: AmuduEngine, _ ownId: String, _ own: Bool, _ others: Bool) -> Focus? {
+    func incoming(_ e: AmuduEngine, _ ownId: String, _ own: Bool, _ others: Bool, early: Bool = false) -> Focus? {
         if e.paused || e.sharedPause || e.result != nil || (e.phase != .air && e.phase != .flight) { return nil }
         let balls: [Ball]
         if let practice = e.practice {
@@ -42,20 +58,35 @@ final class SpudReceptionZoom {
                 }
             }
         }
+        if early && own, let f = earlyFocus(e, ownId) { choices.append(f) }
         return choices.min { l, r in
             let lo = l.receiver == ownId ? 0 : 1
             let ro = r.receiver == ownId ? 0 : 1
             if lo != ro { return lo < ro }
+            let ld = l.desired()
+            let rd = r.desired()
+            if ld != rd { return ld > rd }
             return l.seconds < r.seconds
         }
     }
 
+    /// The called player's name-call ball on its way down, from well before it is close to the player.
+    private func earlyFocus(_ e: AmuduEngine, _ ownId: String) -> Focus? {
+        if e.practice != nil || e.phase != .air || e.called != ownId { return nil }
+        guard let a = e.actor(ownId) else { return nil }
+        let b = e.ball
+        if a.member.bot || !a.active || b.holder != nil || b.vz >= 0 || b.height <= SpudReceptionZoom.CATCH_HEIGHT { return nil }
+        let g = e.config.scene.gravity
+        let t = (b.vz + (b.vz * b.vz + 2 * g * (b.height - SpudReceptionZoom.CATCH_HEIGHT)).squareRoot()) / g
+        if t > SpudReceptionZoom.EARLY_LEAD { return nil }
+        let down = (b.vz + (b.vz * b.vz + 2 * g * b.height).squareRoot()) / g
+        let landing = b.position + b.velocity * down + e.windVector * (0.5 * down * down)
+        return Focus(receiver: ownId, position: a.position, ball: b, seconds: t, lead: SpudReceptionZoom.EARLY_LEAD,
+                     span: SpudReceptionZoom.EARLY_SPAN, landing: landing)
+    }
+
     func step(_ focus: Focus?, _ dt: Double) -> Focus? {
-        var desired = 0.0
-        if let focus {
-            let p = Kotlin.clamp((1.4 - focus.seconds) / 1.1, 0.0, 1.0)
-            desired = p * p * (3 - 2 * p)
-        }
+        let desired = focus?.desired() ?? 0.0
         if focus != nil { retained = focus }
         amount += (desired - amount) * (1 - exp(-Kotlin.clamp(dt, 0.0, 0.05) * (desired > amount ? 8.0 : 4.5)))
         if focus == nil && amount < 0.001 {

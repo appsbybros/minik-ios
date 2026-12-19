@@ -1,6 +1,9 @@
 import Foundation
 
-// Port of view/TripleShotCourtCatalog.kt (TripleShotGame dd722e5). Spec 01 sections 6.2 and 7.4.
+// Port of view/TripleShotCourtCatalog.kt (TripleShotGame fea74ed). Spec 01 sections 6.2 and 7.4.
+// 2ba5512 (1954eb9): the four magical courts have their own landscape pictures and no portrait picture.
+// fea74ed (77106e2): `teamCourtIds` (Kotlin `linkedSetOf`, an insertion-ordered KLinkedSet) lists the eight courts a
+// 2x2 / 3x3 game can be played on, and `TEAM_DEFAULT_ID` is the team court used for any other court.
 
 /** Visual-only atmosphere. It must never alter gameplay physics or AI. */
 enum TripleShotCourtAtmosphere: String, KotlinEnum {
@@ -101,14 +104,14 @@ enum TripleShotCourtCatalog {
             titleRes: R.string.minik_swish_court_skyforge_peaks,
             subtitleRes: R.string.minik_swish_court_skyforge_peaks_desc,
             landscapeDrawableName: "triple_shot_court_skyforge_peaks_landscape",
-            portraitDrawableName: "triple_shot_court_skyforge_peaks_portrait"
+            portraitDrawableName: nil
         ),
         TripleShotCourtStyle(
             id: "frostline",
             titleRes: R.string.minik_swish_court_frostline,
             subtitleRes: R.string.minik_swish_court_frostline_desc,
             landscapeDrawableName: "triple_shot_court_frostline_landscape",
-            portraitDrawableName: "triple_shot_court_frostline_portrait",
+            portraitDrawableName: nil,
             atmosphere: .LIGHT_SNOW
         ),
         TripleShotCourtStyle(
@@ -116,7 +119,7 @@ enum TripleShotCourtCatalog {
             titleRes: R.string.minik_swish_court_rain_break,
             subtitleRes: R.string.minik_swish_court_rain_break_desc,
             landscapeDrawableName: "triple_shot_court_rain_break_landscape",
-            portraitDrawableName: "triple_shot_court_rain_break_portrait",
+            portraitDrawableName: nil,
             atmosphere: .LIGHT_RAIN
         ),
         TripleShotCourtStyle(
@@ -124,9 +127,22 @@ enum TripleShotCourtCatalog {
             titleRes: R.string.minik_swish_court_midnight_arena,
             subtitleRes: R.string.minik_swish_court_midnight_arena_desc,
             landscapeDrawableName: "triple_shot_court_midnight_arena_landscape",
-            portraitDrawableName: "triple_shot_court_midnight_arena_portrait"
+            portraitDrawableName: nil
         )
     ]
+
+    /**
+     * The courts a 2x2 / 3x3 game can be played on: two-basket 1672 x 941 pictures whose painted court the team
+     * floor mirrors around the half-court line (TripleShotCourtFloorCalibration, TeamCourtMetres). The setup
+     * window's court buttons and TripleShotTeamCourtView both use this list.
+     */
+    static let teamCourtIds: KLinkedSet<String> = [
+        "sunset_pulse", "sunset_cove", "neon_tide", "neon_falls",
+        "skyforge_peaks", "frostline", "rain_break", "midnight_arena"
+    ]
+
+    /** The team court used when a game asks for a court that cannot be played as a team game. */
+    static let TEAM_DEFAULT_ID = "sunset_pulse"
 
     static func find(id: String?) -> TripleShotCourtStyle {
         return all.first { $0.id == id } ?? all.first { $0.id == DEFAULT_ID }!

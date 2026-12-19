@@ -1,6 +1,7 @@
 import Foundation
 
-// Port of view/TripleShotShotPresentation.kt (Android 6c38131), statement by statement (spec 07 §3.6, §4.9).
+// Port of view/TripleShotShotPresentation.kt (Android 35474fa; 0497a72 added `peek`, where a look-ahead copy of the shot
+// would be drawn), statement by statement (spec 07 §3.6, §4.9).
 // Float maths keeps the Kotlin operand order; `Float.pow(3)` and `sqrt` compute in Double like kotlin.math on the JVM
 // (AndroidKit `kpow`, `ksqrt`). A new shot is detected by reference identity of the ShotState instance (`!==`).
 // Kotlin `sampleRecorded` declares a local `startY` that shadows its parameter of the same name; the local is
@@ -78,6 +79,14 @@ final class TripleShotShotPresentation {
                           z: baseZ + (release.z - startZ) * anchorCorrection)
     }
 
+    /** Where [state] (a look-ahead copy of this shot) would be, without making it this presentation's shot. */
+    func peek(state: TripleShotPhysics.ShotState, geometry: TripleShotPhysics.Geometry, hoop: CourtPoint,
+              verticalScale: Float) -> CourtPoint {
+        let shown = shot; shot = state
+        let point = sample(state: state, geometry: geometry, hoop: hoop, verticalScale: verticalScale)
+        shot = shown
+        return point
+    }
     func planePoint(point: CourtPoint, geometry: TripleShotPhysics.Geometry, hoop: CourtPoint, scale: Float) -> (Float, Float) {
         let (dx, dz) = radialDirection(hoop: hoop)
         return (geometry.hoopCenterX - ((point.x - hoop.x) * dx + (point.z - hoop.z) * dz) / radialScale,
@@ -110,5 +119,9 @@ final class TripleShotShotPresentation {
 
     func sample(_ state: TripleShotPhysics.ShotState, _ geometry: TripleShotPhysics.Geometry, _ hoop: CourtPoint, _ verticalScale: Float) -> CourtPoint {
         return sample(state: state, geometry: geometry, hoop: hoop, verticalScale: verticalScale)
+    }
+
+    func peek(_ state: TripleShotPhysics.ShotState, _ geometry: TripleShotPhysics.Geometry, _ hoop: CourtPoint, _ verticalScale: Float) -> CourtPoint {
+        return peek(state: state, geometry: geometry, hoop: hoop, verticalScale: verticalScale)
     }
 }

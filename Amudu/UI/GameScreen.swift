@@ -41,40 +41,55 @@ struct GameScreen: View {
             if let vote = model.returnVote {
                 ReturnVoteCard(model: model, vote: vote)
             }
+            if let ready = model.readyOverlay {
+                ReadyOverlayView(overlay: ready, art: model.art, hebrew: model.hebrew)
+                    .id(ObjectIdentifier(ready))
+            }
         }
     }
 }
 
 /// Android `showScores()`: what happened (the arena's outcome explanation), then the players and scores; it closes
-/// itself when the next turn starts.
+/// itself when the next turn starts, but not before it has been open 3.6 s (Android 3ef1ec6). In landscape the dialog
+/// uses the width (up to 820 points): the players in two or three columns, so more of them show at once.
 struct StatusCard: View {
     @ObservedObject var model: AppModel
     let rows: [StatusRow]
 
     var body: some View {
-        DialogCard(RuleText["status"], onClose: { model.closeScores() }) {
-            ScrollView {
-                VStack(spacing: 0) {
-                    if !model.statusExplanation.isEmpty {
-                        AmuduParagraph(model.statusExplanation, size: 18, color: 0xff173047)
-                    }
-                    ForEach(rows) { row in
-                        HStack(spacing: 0) {
-                            Image(uiImage: model.art.portrait(row.character))
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 45, height: 54)
-                            AmuduLabel(row.name, size: 17, color: 0xff173047)
-                            AmuduLabel(row.score, size: 20, color: 0xff173047)
-                                .fixedSize()
+        GeometryReader { geo in
+            let landscape = geo.size.width > geo.size.height
+            let width = landscape ? min(geo.size.width - 32, 820) : 0
+            let columns = landscape ? min(max(Int(width / 250), 2), 3) : 1
+            SpudDialogPanel(title: RuleText["status"], allowClose: true, maxWidth: landscape ? width : 460,
+                            onClose: { model.closeScores() }) {
+                ScrollView {
+                    VStack(spacing: 0) {
+                        if !model.statusExplanation.isEmpty {
+                            AmuduParagraph(model.statusExplanation, size: landscape ? 16 : 18, color: 0xff173047)
+                        }
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: columns), spacing: 0) {
+                            ForEach(rows) { row in
+                                HStack(spacing: 0) {
+                                    Image(uiImage: model.art.portrait(row.character))
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: landscape ? 38 : 45, height: landscape ? 46 : 54)
+                                    AmuduLabel(row.name, size: 17, color: 0xff173047)
+                                    AmuduLabel(row.score, size: 20, color: 0xff173047)
+                                        .fixedSize()
+                                }
+                            }
                         }
                     }
+                    .padding(.horizontal, 12)
+                    .padding(.top, 4)
+                    .padding(.bottom, 8)
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .frame(maxHeight: landscape ? max(geo.size.height - 230, 120) : 360)
+                DialogTextButton(title: model.tr("Continue", "המשך")) { model.closeScores() }
             }
-            .frame(maxHeight: 360)
-            DialogTextButton(title: model.tr("Continue", "המשך")) { model.closeScores() }
+            .frame(width: geo.size.width, height: geo.size.height)
         }
     }
 }

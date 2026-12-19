@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of game/TripleShotPhysics.kt (Android 6c38131), statement by statement.
+// Port of game/TripleShotPhysics.kt (Android f5bc7f9), statement by statement.
 // Bit-exact Float parity: every expression keeps the Kotlin operand order and Float types,
 // kotlin.math goes through the AndroidKit k-functions (computed in Double like the JVM), and
 // min/max/coerceIn/sign keep Kotlin/Java semantics (kmin/kmax, coerceIn, ksign).
@@ -305,7 +305,14 @@ enum TripleShotPhysics {
         distanceDifficulty: Float,
         neutralPowerHitsTarget: Bool = false,
         compactOneOnOneArc: Bool = false,
-        rejectUpwardBasketEntry: Bool = false
+        rejectUpwardBasketEntry: Bool = false,
+        /**
+         * 1-on-1 only (owner 2026-11-30: "after the ball leaves the hand it moves too fast"): the wanted
+         * flight time in seconds, chosen by the caller from the real shot distance (about 1.0 s close in
+         * to 1.35 s from three; 0.6-0.8 s for a layup). Null keeps the compact arc that HORSE jump shots use.
+         * Gravity is unchanged, so a longer flight is a higher, slower, more natural arc.
+         */
+        oneOnOneFlightSeconds: Float? = nil
     ) -> ShotState {
         let pull = pullBack01.coerceIn(0.22, 1.20)
         let g = geometry.gravityPxPerSec2
@@ -347,6 +354,11 @@ enum TripleShotPhysics {
                 abs(skill.aimError) < 0.0005 &&
                 abs(skill.powerError) < 0.0005 &&
                 abs(skill.arcError) < 0.0005
+        let realisticBaseFlightSeconds: Float? =
+            oneOnOneFlightSeconds.map { wanted in
+                kmax(wanted, minimumDescendingSeconds + 0.06)
+                    .coerceIn(0.45, ONE_ON_ONE_MAX_REALISTIC_FLIGHT_SECONDS)
+            }
         let compactFlightSeconds: Float
         if cleanOneOnOneMake {
             compactFlightSeconds = chooseOneOnOneMakeFlightTime(
@@ -354,11 +366,14 @@ enum TripleShotPhysics {
                 startY: startY,
                 targetX: targetX,
                 targetY: targetY,
-                baseFlightSeconds: compactBaseFlightSeconds,
-                geometry: geometry
+                baseFlightSeconds: realisticBaseFlightSeconds ?? compactBaseFlightSeconds,
+                geometry: geometry,
+                maxFlightSeconds:
+                    realisticBaseFlightSeconds != nil ? ONE_ON_ONE_MAX_REALISTIC_FLIGHT_SECONDS
+                        : ONE_ON_ONE_MAX_COMPACT_MAKE_FLIGHT_SECONDS
             )
         } else {
-            compactFlightSeconds = compactBaseFlightSeconds
+            compactFlightSeconds = realisticBaseFlightSeconds ?? compactBaseFlightSeconds
         }
         let baseFlightSeconds =
             compactOneOnOneArc ? compactFlightSeconds : expressiveFlightSeconds
@@ -502,7 +517,8 @@ enum TripleShotPhysics {
         _ distanceDifficulty: Float,
         _ neutralPowerHitsTarget: Bool = false,
         _ compactOneOnOneArc: Bool = false,
-        _ rejectUpwardBasketEntry: Bool = false
+        _ rejectUpwardBasketEntry: Bool = false,
+        _ oneOnOneFlightSeconds: Float? = nil
     ) -> ShotState {
         return createLaunch(
             skill: skill,
@@ -515,7 +531,8 @@ enum TripleShotPhysics {
             distanceDifficulty: distanceDifficulty,
             neutralPowerHitsTarget: neutralPowerHitsTarget,
             compactOneOnOneArc: compactOneOnOneArc,
-            rejectUpwardBasketEntry: rejectUpwardBasketEntry
+            rejectUpwardBasketEntry: rejectUpwardBasketEntry,
+            oneOnOneFlightSeconds: oneOnOneFlightSeconds
         )
     }
 
@@ -531,7 +548,8 @@ enum TripleShotPhysics {
         targetX: Float,
         targetY: Float,
         baseFlightSeconds: Float,
-        geometry: Geometry
+        geometry: Geometry,
+        maxFlightSeconds: Float = TripleShotPhysics.ONE_ON_ONE_MAX_COMPACT_MAKE_FLIGHT_SECONDS
     ) -> Float {
         let dx = targetX - startX
         let verticalRise = startY - targetY
@@ -556,7 +574,7 @@ enum TripleShotPhysics {
                 : geometry.rightRimX - openingPadding
 
         var candidate = baseFlightSeconds
-        while candidate <= ONE_ON_ONE_MAX_COMPACT_MAKE_FLIGHT_SECONDS + 0.0001 {
+        while candidate <= kmax(maxFlightSeconds, baseFlightSeconds) + 0.0001 {
             let requiredVx = dx / candidate
             let gravityTravel: Float = 0.5 * g * candidate * candidate
             let requiredVy =
@@ -605,7 +623,7 @@ enum TripleShotPhysics {
             candidate += ONE_ON_ONE_MAKE_FLIGHT_SEARCH_STEP_SECONDS
         }
 
-        return ONE_ON_ONE_MAX_COMPACT_MAKE_FLIGHT_SECONDS
+        return kmax(maxFlightSeconds, baseFlightSeconds)
     }
 
     /**
@@ -1225,6 +1243,7 @@ enum TripleShotPhysics {
 
     private static let ONE_ON_ONE_MAKE_RIM_CLEARANCE_SCALE: Float = 1.02
     private static let ONE_ON_ONE_MAX_COMPACT_MAKE_FLIGHT_SECONDS: Float = 1.34
+    private static let ONE_ON_ONE_MAX_REALISTIC_FLIGHT_SECONDS: Float = 1.7
     private static let ONE_ON_ONE_MAKE_FLIGHT_SEARCH_STEP_SECONDS: Float = 0.012
     private static let ONE_ON_ONE_MAKE_RIM_CLEARANCE_SAMPLES = 18
     private static let ONE_ON_ONE_MIN_DESCENDING_TARGET_SPEED: Float = 70

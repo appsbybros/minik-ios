@@ -1,10 +1,40 @@
 import Foundation
 
-// Port of view/TripleShotCourtView.kt (Android 6c38131; split at the dd722e5 lines), lines 5353-7945: part 3 of the split class
+// Port of view/TripleShotCourtView.kt (Android 26e145b), lines 6645-9423 (6488-9221 at 890dd28 and 4ca74e4, 6457-9188 at 35474fa, 6365-9091 at b0a04a9 and 111205e, 5928-8593 at 6b21d6b, 5807-8431 at fea74ed, 5771-8390 at 8720cf8,
+// 5767-8386 at 2ba5512, 5741-8351 at 69f01a4, 5726-8317 at 8cbb29e;
+// the MARK line numbers below are f5bc7f9 numbers, 3 lower than 8cbb29e's).
+// 26e145b (0a6af6d, game/OneOnOneTakeBack): the 1-on-1 snapshot draws the dead ball (oneOnOneDeadBall) and debug builds
+// log the balls drawn (logOneOnOneDrawnBalls); setPlayerPosition / setBotPosition take an optional walk length
+// (durationMs, the take-back's legs); a 1-on-1 basket's ball drops on through the net as the dead ball (finishPhysicsShot /
+// finishBotPhysicsShot, leavingNet); leaving the window clears it.
+// 890dd28: the person's 1-on-1 release is logged (part 2's logOneOnOneRelease, debug builds), and ONE_ON_ONE_JUMP_MS is
+// BlockHand.JUMP_MS, the block jump that decides 1-on-1 blocks.
+// 35474fa: the 1-on-1 balls of the snapshot are drawn through blockDrawn (game/BlockBallDrawing, 0497a72), a new shot
+// resets its block drawing, and the answer letters are markers with answerLetter (game/AnswerLetterLook, 65d8661).
+// b0a04a9: the snapshot carries the balls
+// still settling after their shot (with their alpha, game/ShotAftermath) and the answer spots the camera frames between
+// the question card and the exit button (framed / framedTop / framedBottom, game/FrameFit), plus the players while the
+// guide's panel stands at the bottom; a finished solo shot hands its ball to the settling balls; getting the shared ball
+// collects them; a chosen bot spot is clear of the person's player as the lens sees them (AnswerSpotClearance.overlaps). 2ba5512 (856864a): getting the shared ball
+// starts that player's bounce in the hand (humanBallSinceMs / botBallSinceMs), the 1-on-1 idle dribble keeps its hand
+// and a person standing with a live 1-on-1 dribble shows a stationary dribble. 69f01a4 (a3f8ec2) adds playShotContactSounds (Kotlin 7448-7465,
+// before triggerRimShake): the rim, glass and net sounds of a shot simulated in screen pixels. fea74ed (33e7e87): the
+// net kick (triggerNetKick / currentNetKickOffset, NET_KICK_SECONDS) is replaced by game/NetReaction
+// (triggerNetReaction, triggerMadeNetReaction, triggerNetBrush, NET_FORWARD_MPS) and the world snapshot carries the
+// net's pose; 58296b9: the standing reach is PlayerSize.WORLD_SCALE bigger; 6a25958: the dunk's ball tops out
+// DunkPath.HAND_ABOVE_RIM_M over the rim; 524804f: ONE_ON_ONE_STEAL_LOOSE_CLAIM_DELAY_SECONDS is gone (StealKnock).
+// 6b21d6b (30884dd, 2720e9a, 7a66b3d, 527f7de): a 1-on-1 defender faces his man, the basket while the shot is up or the
+// loose ball at the real angle with all four pictures (oneOnOneDefenseView / oneOnOneDefenseTarget / oneOnOneDefenseAimDeg
+// with game/DefenderFacing, cameraDeltaM, facingOfView; oneOnOneDefenderFacing, oneOnOneHoopFacingFor and
+// ONE_ON_ONE_HOOP_FACING_TOLERANCE_DP are gone); the person's steal faces and mirrors toward the drawn ball
+// (humanStealView, humanStealBallDelta, StealReach.mirrorToward); a follow-through whose arm would point away from the
+// shot shows the set picture (releaseOrSet, game/ShotForm); a three-quarter shooting picture decides the ball's side
+// (humanShownDiagonal); the steal lunge moves the feet on the floor (humanStealDepthPx); screenDirectionDeg is new.
+// Part 3 of the split class
 // (DESIGN 2.9/2.10; spec 10-court3). Statement by statement, Kotlin names and member order kept.
 //
 // - Only methods, computed members and the companion object live here; every stored property (including
-//   `premiumGuides` / `premiumGuidesAt`, declared at Kotlin 5578-5579) is declared by part 1.
+//   `premiumGuides` / `premiumGuidesAt`, declared at Kotlin 5962-5963) is declared by part 1.
 // - The three overrides whose bodies are in this range are `onSizeChanged_impl`, `onDraw_impl` and
 //   `onDetachedFromWindow_impl`; part 1 declares the `override` stubs that forward to them (DESIGN 2.10).
 // - Kotlin `private` members are internal (split class). Companion constants are `static let` members and are
@@ -89,6 +119,7 @@ extension TripleShotCourtView {
         shotMadeAtSeconds = nil
 
         let socket: CourtPoint? = oneOnOneEnabled ? releaseSocket(human: true, motion: releaseMotion) : nil
+        if let socket = socket { logOneOnOneRelease(human: true, socket: socket) }
         let base = buildPhysicsGeometry()
         let geometry = socket != nil
             ? TripleShotRadialShot.geometry(base: base, release: socket!, hoop: worldHoop(), scale: worldVerticalScale())
@@ -117,14 +148,25 @@ extension TripleShotCourtView {
             neutralPowerHitsTarget: oneOnOneEnabled,
             compactOneOnOneArc: oneOnOneEnabled || horseJumpShot,
             rejectUpwardBasketEntry:
-                oneOnOneEnabled && oneOnOneFinish != OneOnOneDriveFinish.JUMPER
+                oneOnOneEnabled && oneOnOneFinish != OneOnOneDriveFinish.JUMPER,
+            oneOnOneFlightSeconds: socket.map { oneOnOneFlightSecondsFrom(release: $0, finish: oneOnOneFinish) }
         )
+        if let socket = socket {
+            ALog.i(
+                "TRIPLE_PLAY",
+                "humanLaunch finish=\(oneOnOneFinish.name) releaseY=\(javaString(socket.y)) " +
+                    "distanceM=\(javaString(khypot(socket.x - worldHoop().x, socket.z - worldHoop().z))) " +
+                    "flight=\(javaString(state.expectedFlightSeconds))"
+            )
+        }
 
         physicsState = state
+        humanShotBlockDrawing.reset(); humanShotBlockClockNanos = ASystem.nanoTime()
         physicsGeometry = geometry
         ballX = state.x
         ballY = state.y
         shotLastFrameNanos = 0
+        settlingBalls.remove("human")
         shotFrameRunning = true
 
         removeCallbacks(physicsFrameRunnable)
@@ -201,7 +243,7 @@ extension TripleShotCourtView {
         let humanState = humanRendererState()
         let human = TripleShotWorldActor(
             id: "human",
-            position: ground(humanState.x, playerFootY, (playerFootY - humanState.footY) / density * 0.012),
+            position: ground(humanState.x, playerFootY + humanStealDepthPx, (playerFootY - humanState.footY) / density * 0.012),
             state: humanState,
             controlled: true,
             team: 1
@@ -216,21 +258,28 @@ extension TripleShotCourtView {
             humanShotPresentation.held = gpuWorld.actorSocket(actor: human, inFront: shouldDrawHumanProBallInFrontOfBody())
         }
         if ballVisible && humanEndPose == TripleShotPlayerRenderer.Pose.NORMAL &&
-            (humanOwnsVisibleBall() || shotFrameRunning || oneOnOneLooseBallActive) {
+            (humanOwnsVisibleBall() || shotFrameRunning || oneOnOneLooseBallActive) &&
+            (oneOnOneLooseBallActive || !settlingBallOf("human")) {
             let state = physicsState; let geometry = physicsGeometry
+            let dunkBall: CourtPoint? = oneOnOneHumanDunkActive && !oneOnOneLooseBallActive ? oneOnOneHumanDunkBallWorld : nil
             let position: CourtPoint
             if shotFrameRunning, let state = state, let geometry = geometry {
-                position = humanShotPresentation.sample(
-                    state: state, geometry: geometry, hoop: hoop, verticalScale: Float(3.35) / (608 * t.scaleY))
+                // A blocked shot meets the drawn raised hand, and the ball it becomes eases back onto its real path (drawing only).
+                position = blockDrawn(humanShotPresentation.sample(
+                    state: state, geometry: geometry, hoop: hoop, verticalScale: Float(3.35) / (608 * t.scaleY)),
+                    (first: humanShotBlockDrawing, second: false))
             } else if oneOnOneLooseBallActive {
-                position = worldLooseBall?.position ?? humanShotPresentation.held
+                position = blockDrawn(worldLooseBall?.position ?? humanShotPresentation.held,
+                                      (first: humanShotBlockDrawing, second: false), (first: botShotBlockDrawing, second: true))
+            } else if let dunkBall = dunkBall {
+                position = dunkBall
             } else {
                 position = humanShotPresentation.held
             }
             worldBalls.append(TripleShotWorldBall(
                 position: position,
                 resource: currentBallResId,
-                owner: !shotFrameRunning && !oneOnOneLooseBallActive ? "human" : nil,
+                owner: !shotFrameRunning && !oneOnOneLooseBallActive && dunkBall == nil ? "human" : nil,
                 rotation: ballRotationDeg,
                 inFront: shouldDrawHumanProBallInFrontOfBody()
             ))
@@ -251,32 +300,30 @@ extension TripleShotCourtView {
                 team: 2
             )
             worldActors.append(bot)
-            if !botShotFrameRunning && !oneOnOneBotDunkActive {
+            if !botShotFrameRunning {
                 let held = heldBotBallPosition(); botBallX = held.x; botBallY = held.y
                 botShotPresentation.held = gpuWorld.actorSocket(
                     actor: bot, inFront: bs.facing != TripleShotPlayerRenderer.Facing.BACK)
             }
-            if botBallVisible {
+            if botBallVisible && !settlingBallOf("bot") {
                 let state = botPhysicsState; let geometry = botPhysicsGeometry
+                // Owner item 10: during a dunk the ball stays in the dunking hand (owner set) until the hand
+                // pushes it through the hoop; only then does it have its own position.
+                let dunkBall: CourtPoint? = oneOnOneBotDunkActive ? oneOnOneBotDunkBallWorld : nil
                 let position: CourtPoint
                 if botShotFrameRunning, let state = state, let geometry = geometry {
-                    position = botShotPresentation.sample(
-                        state: state, geometry: geometry, hoop: hoop, verticalScale: Float(3.35) / (608 * t.scaleY))
-                } else if oneOnOneBotDunkActive {
-                    position = CourtPoint(
-                        x: hoop.x + (botBallX - sourcePointToView(sourceX: Self.SRC_HOOP_CENTER_X, sourceY: Self.SRC_HOOP_PLANE_Y).x)
-                            * 1.1 / (190 * t.scaleX),
-                        y: (hoop.y + (sourcePointToView(sourceX: Self.SRC_HOOP_CENTER_X, sourceY: Self.SRC_HOOP_PLANE_Y).y - botBallY)
-                            * 3.35 / (608 * t.scaleY)).coerceAtLeast(0.16),
-                        z: hoop.z
-                    )
+                    position = blockDrawn(botShotPresentation.sample(
+                        state: state, geometry: geometry, hoop: hoop, verticalScale: Float(3.35) / (608 * t.scaleY)),
+                        (first: botShotBlockDrawing, second: true))
+                } else if let dunkBall = dunkBall {
+                    position = dunkBall
                 } else {
                     position = botShotPresentation.held
                 }
                 worldBalls.append(TripleShotWorldBall(
                     position: position,
                     resource: currentBallResId,
-                    owner: !botShotFrameRunning && !oneOnOneBotDunkActive ? "bot" : nil,
+                    owner: !botShotFrameRunning && dunkBall == nil ? "bot" : nil,
                     rotation: botBallRotationDeg,
                     inFront: bs.facing != TripleShotPlayerRenderer.Facing.BACK
                 ))
@@ -300,7 +347,7 @@ extension TripleShotCourtView {
                 bridge = created
             }
             if remote.physicsState == nil && !remote.replayActive { bridge.held = gpuWorld.actorSocket(actor: actor) }
-            if remote.ballVisible {
+            if remote.ballVisible && (remote.replayActive || !settlingBallOf(remote.uid)) {
                 let physics = remote.physicsState; let geometry = remote.physicsGeometry
                 let point: CourtPoint
                 if let physics = physics, let geometry = geometry {
@@ -314,6 +361,14 @@ extension TripleShotCourtView {
                 } else {
                     point = bridge.held
                 }
+                if remote.replayActive {
+                    let now = ASystem.nanoTime(); let last = remote.replayWorldBall
+                    let dt: Float = Float(now &- remote.replayWorldNanos) / 1_000_000_000
+                    if let last = last, dt >= 0.005 && dt <= 0.2 {
+                        remote.replayWorldVelocity = CourtPoint(x: (point.x - last.x) / dt, y: (point.y - last.y) / dt, z: (point.z - last.z) / dt)
+                    }
+                    remote.replayWorldBall = point; remote.replayWorldNanos = now
+                }
                 worldBalls.append(TripleShotWorldBall(
                     position: point,
                     resource: currentBallResId,
@@ -321,6 +376,20 @@ extension TripleShotCourtView {
                 ))
             }
         }
+        // The balls of finished shots still bouncing or rolling, after the shot balls (game/ShotAftermath).
+        for s in settlingBalls.values {
+            worldBalls.append(TripleShotWorldBall(position: s.ball.position, resource: s.resource, owner: nil, rotation: s.rotation,
+                                                  alpha: s.clock.alpha))
+        }
+        // 1-on-1: the dead ball on the floor until it is taken back (game/OneOnOneTakeBack).
+        let deadBall = oneOnOneDeadBall?.position
+        if let deadBall = deadBall {
+            worldBalls.append(TripleShotWorldBall(position: deadBall, resource: currentBallResId, owner: nil,
+                                                  rotation: oneOnOneDeadBallRotation))
+        }
+        #if DEBUG
+        if oneOnOneEnabled { logOneOnOneDrawnBalls(worldBalls, deadBall) }
+        #endif
         var markers: [TripleShotWorldMarker] = []
         if answerMarkersVisible {
             for index in kuntil(0, answerCount) {
@@ -328,7 +397,22 @@ extension TripleShotCourtView {
                 // Hebrew letters from U+05D0 (alef), A B C D otherwise; the device locale decides, as on Android.
                 let base = ["he", "iw"].contains(resources.configuration.locales[0].language) ? 0x05D0 : 0x41
                 let letter = String(Character(UnicodeScalar(UInt32(base + index))!))
-                markers.append(TripleShotWorldMarker(position: ground(p.x, p.y, 0.03), text: letter, selected: index == selectedStation))
+                markers.append(TripleShotWorldMarker(position: ground(p.x, p.y, 0.03), text: letter, selected: index == selectedStation,
+                                                     answerLetter: true))
+            }
+        }
+        // Answer spots that can still be chosen stay on screen, between the question card and the exit button.
+        var framed: [CourtPoint] = []
+        framed.reserveCapacity(6)
+        // (With the guide's panel at the bottom, every step: the letters must not slip under it while aiming either.)
+        if answerMarkersVisible && !oneOnOneEnabled && (selectedStation < 0 && !humanWaitingForTurn || answerSpotBandFramesPlayers) {
+            for it in markers { framed.append(CourtPoint(x: it.position.x, y: 0, z: it.position.z)) }
+        }
+        // The step-by-step guide's panel stands below the band: the players stay above it too (owner 2026-12-04).
+        if answerSpotBandFramesPlayers && !oneOnOneEnabled {
+            framed.append(CourtPoint(x: human.position.x, y: 0, z: human.position.z))
+            if botEnabled, let it = worldActors.first(where: { $0.id == "bot" }) {
+                framed.append(CourtPoint(x: it.position.x, y: 0, z: it.position.z))
             }
         }
         if horseSpotPickerVisible {
@@ -355,8 +439,33 @@ extension TripleShotCourtView {
             markers: markers,
             guides: guides,
             rimShake: currentRimShakeOffset() / density * 0.012,
-            netSway: currentNetKickOffset().x / density * 0.012
+            nets: [netReaction.pose(nowNanos: ASystem.nanoTime())],
+            framed: framed,
+            framedTop: (answerSpotBandTopPx ?? 0) / height.toFloat(),
+            framedBottom: (answerSpotBandBottomPx ?? height.toFloat()) / height.toFloat()
         ))
+    }
+
+    /**
+     * Debug log (TRIPLE_BALL): which balls 1-on-1 draws and where, each time that changes; "none" = no ball at all.
+     * Kotlin tells the dead ball by reference (`b.position === deadBall`); CourtPoint is a value here, so it is told by
+     * its value (the dead ball is the only ball drawn at that very point).
+     */
+    func logOneOnOneDrawnBalls(_ balls: [TripleShotWorldBall], _ deadBall: CourtPoint?) {
+        let what: String
+        if balls.isEmpty {
+            what = "none"
+        } else {
+            what = balls.map { b -> String in
+                if let owner = b.owner { return "hand:\(owner)" }
+                if let deadBall = deadBall, b.position == deadBall { return "deadBall" }
+                if oneOnOneLooseBallActive { return "loose" }
+                return "flight"
+            }.joined(separator: "+")
+        }
+        if what == oneOnOneDrawnLog { return }
+        oneOnOneDrawnLog = what
+        ALog.i("TRIPLE_BALL", "oneOnOne drawn=\(what) at=\(balls.map { fmtWorld($0.position) }.joined(separator: "+"))")
     }
 
     func premiumGuidePoints(human: TripleShotWorldActor, hoop: CourtPoint) -> [CourtPoint] {
@@ -497,6 +606,8 @@ extension TripleShotCourtView {
     }
 
     func giveSharedHorseBallToHuman() {
+        collectSettlingBalls()
+        if sharedHorseBallOwner != SharedBallOwner.HUMAN { humanBallSinceMs = ASystem.nanoTime() / 1_000_000 }
         sharedHorseBallOwner = SharedBallOwner.HUMAN
         ballVisible = true
         botBallVisible = false
@@ -510,6 +621,8 @@ extension TripleShotCourtView {
     }
 
     func giveSharedHorseBallToBot() {
+        collectSettlingBalls()
+        if sharedHorseBallOwner != SharedBallOwner.BOT { botBallSinceMs = ASystem.nanoTime() / 1_000_000 }
         sharedHorseBallOwner = SharedBallOwner.BOT
         cancelHumanIdleDribble()
         ballVisible = false
@@ -573,7 +686,8 @@ extension TripleShotCourtView {
                 self.humanIdleDribbling = false
                 self.humanIdleDribbleBouncePx = 0
                 self.humanDribblePhase01 = 0
-                self.humanDribbleHandSign *= -1
+                // 1-on-1 keeps a one-hand stationary dribble (crossovers are the person's own moves).
+                if !self.oneOnOneEnabled { self.humanDribbleHandSign *= -1 }
                 self.invalidate()
                 self.scheduleHumanIdleDribble()
             },
@@ -614,6 +728,11 @@ extension TripleShotCourtView {
         // enough that the separate dynamic ball must be drawn above the body. BACK preparation
         // keeps the ball physically in front of the player, therefore behind the rear-view body.
         if isHumanShotMotion(motion: motion) {
+            // A three-quarter shooting picture: in front when it shows the front, behind when it shows the back.
+            if humanShownDiagonal != TripleShotPlayerRenderer.Diagonal.NONE {
+                return humanShownDiagonal == TripleShotPlayerRenderer.Diagonal.FRONT ||
+                    humanShownDiagonal == TripleShotPlayerRenderer.Diagonal.FRONT_LEFT
+            }
             return currentHumanFacing(motion: motion) != TripleShotPlayerRenderer.Facing.BACK
         }
 
@@ -649,7 +768,9 @@ extension TripleShotCourtView {
         // Blocking success is already tuned well. Raise only the VISUAL block jump here so the
         // action reads like a real high contest without silently making every block easier.
         let jumpOffset: Float
-        if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.BLOCK {
+        if oneOnOneEnabled && oneOnOneHumanDunkActive {
+            jumpOffset = oneOnOneHumanDunkLiftPx
+        } else if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.BLOCK {
             jumpOffset = physicalJumpOffset * Self.ONE_ON_ONE_BLOCK_RENDER_EXTRA_MULTIPLIER
         } else if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.REBOUND {
             jumpOffset = physicalJumpOffset * Self.ONE_ON_ONE_REBOUND_RENDER_EXTRA_MULTIPLIER
@@ -657,6 +778,8 @@ extension TripleShotCourtView {
             jumpOffset = physicalJumpOffset
         }
         let stealOffset = oneOnOneEnabled ? oneOnOneHumanStealVisualOffset() : APointF(0, 0)
+        // The lunge's depth moves the feet on the floor (onDraw), not up into the air.
+        humanStealDepthPx = stealOffset.y
         // Arguments with side effects are evaluated in the Kotlin argument order (facing, then mirrorX, then the
         // dunk frame lookup, which calls currentHumanFacing again); `visualScale` is pure and passed last.
         let facing = currentHumanFacing(motion: motion)
@@ -664,14 +787,18 @@ extension TripleShotCourtView {
         let mirrorX = currentHumanMirrorX(motion: motion)
         let actionFrameIndex: Int
         if motion == TripleShotPlayerRenderer.Motion.DUNK {
-            actionFrameIndex = TripleShotCharacterVisualCatalog.find(characterId: humanCharacterId)?.dunks
-                .firstIndex { $0.facing == currentHumanFacing(motion: motion) } ?? -1
+            if oneOnOneHumanDunkActive && oneOnOneHumanDunkFrameIndex >= 0 {
+                actionFrameIndex = oneOnOneHumanDunkFrameIndex
+            } else {
+                actionFrameIndex = TripleShotCharacterVisualCatalog.find(characterId: humanCharacterId)?.dunks
+                    .firstIndex { $0.facing == currentHumanFacing(motion: motion) } ?? -1
+            }
         } else {
             actionFrameIndex = -1
         }
         return stableSoloState(raw: TripleShotPlayerRenderer.State(
             x: playerX + stealOffset.x,
-            footY: playerFootY - jumpOffset + stealOffset.y,
+            footY: playerFootY - jumpOffset,
             fineAim: fineAim,
             pullBack: pullBack,
             dribbleBouncePx:
@@ -699,6 +826,9 @@ extension TripleShotCourtView {
         motion: TripleShotPlayerRenderer.Motion
     ) -> TripleShotPlayerRenderer.Facing {
         if !oneOnOneEnabled { return currentHumanShotFacing() }
+        // One pose direction for the whole dunk / jump shot (no mid-air flips while the body travels).
+        if oneOnOneHumanDunkActive { return oneOnOneHumanDunkFacing }
+        if oneOnOneHumanShotLockActive(motion: motion), let locked = oneOnOneHumanShotFacingLock { return locked }
         let spinAge = ASystem.nanoTime() &- humanSpinAt
         if oneOnOneEnabled && humanOwnsVisibleBall() && spinAge >= 0 && spinAge <= 360_000_000 {
             let phase = ((ASystem.nanoTime() &- humanSpinAt) / 90_000_000).toInt()
@@ -708,39 +838,18 @@ extension TripleShotCourtView {
             default: return TripleShotPlayerRenderer.Facing.BACK
             }
         }
+        // A steal reaches for the ball itself (in the dribbling hand), at its real angle as the camera sees it.
+        if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.STEAL && !oneOnOneLooseBallActive {
+            return facingOfView(view: humanStealView())
+        }
         if oneOnOneEnabled && isOneOnOneActionMotion(motion: motion) {
             let targetX = oneOnOneLooseBallActive ? ballX : botX
             let targetY = oneOnOneLooseBallActive ? ballY : botFootY
             return oneOnOneActionFacing(actorX: playerX, actorFootY: playerFootY, targetX: targetX, targetY: targetY)
         }
 
-        if oneOnOneEnabled && sharedHorseBallOwner == SharedBallOwner.BOT {
-            // While Maya has the ball, the defender faces MAYA. The instant the shot is truly
-            // released, attention switches to the hoop/rebound instead of continuing to stare at
-            // the shooter. This intentionally ignores small lane/Y jitter.
-            if botShotFrameRunning {
-                let now = ASystem.nanoTime()
-                if now < oneOnOneHumanBlockUntilNanos {
-                    return oneOnOneDefenderFacing(
-                        defenderX: playerX,
-                        defenderFootY: playerFootY,
-                        ballHandlerX: botX,
-                        ballHandlerFootY: botFootY
-                    )
-                }
-                return oneOnOneHoopFacingFor(footY: playerFootY)
-            }
-            return oneOnOneDefenderFacing(
-                defenderX: playerX,
-                defenderFootY: playerFootY,
-                ballHandlerX: botX,
-                ballHandlerFootY: botFootY
-            )
-        }
-
-        if oneOnOneEnabled && oneOnOneLooseBallActive {
-            return oneOnOneHoopFacingFor(footY: playerFootY)
-        }
+        // Defending, a shot in the air or a loose ball: face the man, the basket or the ball (game/DefenderFacing).
+        if let view = oneOnOneDefenseView(human: true) { return facingOfView(view: view) }
 
         if isHumanShotMotion(motion: motion) {
             return currentHumanShotFacing()
@@ -825,6 +934,16 @@ extension TripleShotCourtView {
     func oneOnOneShotFacingFor(actorX: Float, actorFootY: Float, fallback: TripleShotPlayerRenderer.Facing) -> TripleShotPlayerRenderer.Facing {
         return shotFacingFor(actorX: actorX, actorFootY: actorFootY, fallback: fallback)
     }
+    /** The camera direction (game/SpriteFacing angle) from one player's feet to another's, NaN when they stand together. */
+    func screenDirectionDeg(fromX: Float, fromFootY: Float, toX: Float, toFootY: Float) -> Float {
+        let t = backgroundTransform()
+        let dx = (toX - fromX) / t.scaleX.coerceAtLeast(0.001) * Float(0.014)
+        let dz = (toFootY - fromFootY) / t.scaleY.coerceAtLeast(0.001) * Float(0.017)
+        let right = dx * TripleShotWorldMath.RIGHT_X + dz * TripleShotWorldMath.RIGHT_Z
+        let toward = -dx * TripleShotWorldMath.RIGHT_Z + dz * TripleShotWorldMath.RIGHT_X
+        if khypot(right, toward) < 0.3 { return Float.nan }
+        return SpriteFacing.angleDeg(right: right, toward: toward)
+    }
 
     func shotFacingFor(actorX: Float, actorFootY: Float, fallback: TripleShotPlayerRenderer.Facing) -> TripleShotPlayerRenderer.Facing {
         if width <= 0 || height <= 0 { return fallback }
@@ -850,18 +969,25 @@ extension TripleShotCourtView {
             return currentHumanShotFacing() == TripleShotPlayerRenderer.Facing.SIDE &&
                 hoopScreenDirection(actorX: playerX, actorFootY: playerFootY).x < 0
         }
-
-        if currentHumanFacing(motion: motion) != TripleShotPlayerRenderer.Facing.SIDE { return false }
-        if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.STEAL {
-            let facing = currentHumanFacing(motion: motion)
-            if facing != TripleShotPlayerRenderer.Facing.SIDE {
-                // STEAL FRONT/BACK art reaches to screen-left by default. Mirror it only when the
-                // live dribble is actually on the defender's screen-right side. This makes the
-                // visible hand agree with which hand the ball-handler is using.
-                let liveBall = oneOnOneLooseBallActive ? APointF(ballX, ballY) : heldBotBallPosition()
-                return liveBall.x > playerX
-            }
+        if oneOnOneHumanDunkActive { return oneOnOneHumanDunkMirrorX }
+        if oneOnOneHumanShotLockActive(motion: motion) { return oneOnOneHumanShotMirrorLock }
+        // Defending: the side picture is mirrored when the man (or the basket / the loose ball) is on the left.
+        if !isOneOnOneActionMotion(motion: motion), let view = oneOnOneDefenseView(human: true) {
+            return view == SpriteFacing.View.LEFT
         }
+
+        if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.STEAL && !oneOnOneLooseBallActive {
+            // The reaching arm points at the ball's side as the camera sees it (owner 2026-12-03). This check used to
+            // sit after the "not a side picture" return, so a front or back reach could never turn toward the ball,
+            // and it compared court x, which is not the screen's right on the angled 1-on-1 camera.
+            let view = humanStealView()
+            if view == SpriteFacing.View.LEFT { return true }
+            if view == SpriteFacing.View.RIGHT { return false }
+            return StealReach.mirrorToward(
+                pictureSide: TripleShotHandSockets.stealReachSide(characterId: humanCharacterId, facing: facingOfView(view: view)),
+                ballDx: humanStealBallDelta().first)
+        }
+        if currentHumanFacing(motion: motion) != TripleShotPlayerRenderer.Facing.SIDE { return false }
 
         if oneOnOneEnabled &&
             isOneOnOneActionMotion(motion: motion) &&
@@ -953,7 +1079,9 @@ extension TripleShotCourtView {
             return TripleShotPlayerRenderer.Motion.IDLE
         }
 
-        if oneOnOneEnabled && ASystem.nanoTime() < oneOnOneHumanStealUntilNanos {
+        if oneOnOneEnabled && oneOnOneHumanDunkActive { return TripleShotPlayerRenderer.Motion.DUNK }
+
+        if oneOnOneEnabled && ASystem.nanoTime() < oneOnOneHumanStealPoseUntilNanos {
             return TripleShotPlayerRenderer.Motion.STEAL
         }
 
@@ -977,7 +1105,7 @@ extension TripleShotCourtView {
                 humanReleaseStartedAtNanos == 0 ? Int64.max
                     : (ASystem.nanoTime() &- humanReleaseStartedAtNanos) / 1_000_000
             return elapsedMs <= Self.PRO_RELEASE_POSE_MS
-                ? TripleShotPlayerRenderer.Motion.RELEASE
+                ? releaseOrSet(human: true)
                 : TripleShotPlayerRenderer.Motion.IDLE
         }
 
@@ -1004,6 +1132,12 @@ extension TripleShotCourtView {
         }
 
         if humanIdleDribbling && humanOwnsVisibleBall() {
+            return TripleShotPlayerRenderer.Motion.DRIBBLE
+        }
+
+        // 1-on-1: standing with a live dribble is a stationary dribble, also in the short pause between the idle
+        // bounces (it used to show the holding picture for a moment, so the ball jumped to its holding spot).
+        if oneOnOneEnabled && canHumanIdleDribble() {
             return TripleShotPlayerRenderer.Motion.DRIBBLE
         }
 
@@ -1043,7 +1177,7 @@ extension TripleShotCourtView {
         let physicalJumpOffset: Float = oneOnOneEnabled ? oneOnOneBotJumpOffsetPx() : 0
         let jumpOffset: Float
         if oneOnOneEnabled && oneOnOneBotDunkActive {
-            jumpOffset = physicalJumpOffset * Self.ONE_ON_ONE_DUNK_RENDER_EXTRA_MULTIPLIER
+            jumpOffset = oneOnOneBotDunkLiftPx
         } else if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.BLOCK {
             jumpOffset = physicalJumpOffset * Self.ONE_ON_ONE_BLOCK_RENDER_EXTRA_MULTIPLIER
         } else if oneOnOneEnabled && motion == TripleShotPlayerRenderer.Motion.REBOUND {
@@ -1052,8 +1186,6 @@ extension TripleShotCourtView {
             jumpOffset = physicalJumpOffset
         }
         let stealOffset = oneOnOneEnabled ? oneOnOneBotStealVisualOffset() : APointF(0, 0)
-        let dunkShiftX: Float = oneOnOneBotDunkActive ? oneOnOneBotDunkRenderShiftX : 0
-        let dunkLift: Float = oneOnOneBotDunkActive ? oneOnOneBotDunkRenderLiftPx : 0
         // Kotlin argument order for the members with side effects or clock reads.
         let facing = currentBotFacing(motion: motion)
         let moving = botMoveAnimator?.isRunning == true || ASystem.nanoTime() < oneOnOneBotDrivingUntilNanos
@@ -1064,8 +1196,8 @@ extension TripleShotCourtView {
         let mirrorX = currentBotMirrorX(motion: motion)
         // `dribblePhase01` is deliberately not set (stays 0), as on Android: the bot ball does not bounce in 3D.
         return stableSoloState(raw: TripleShotPlayerRenderer.State(
-            x: botX + dunkShiftX + stealOffset.x,
-            footY: botFootY - jumpOffset - dunkLift + stealOffset.y,
+            x: botX + stealOffset.x,
+            footY: botFootY - jumpOffset + stealOffset.y,
             fineAim: botFineAim,
             pullBack: botPullBack,
             dribbleBouncePx: botDribbleBouncePx,
@@ -1107,11 +1239,8 @@ extension TripleShotCourtView {
             return TripleShotPlayerRenderer.Motion.STEAL
         }
 
-        if oneOnOneEnabled && oneOnOneBotDunkActive {
-            return oneOnOneBotDunkReleasedPose
-                ? TripleShotPlayerRenderer.Motion.BLOCK
-                : TripleShotPlayerRenderer.Motion.DUNK
-        }
+        // One dunk pose for the whole jump (owner item 10: the old mid-air swap to BLOCK looked wrong).
+        if oneOnOneEnabled && oneOnOneBotDunkActive { return TripleShotPlayerRenderer.Motion.DUNK }
 
         if oneOnOneEnabled &&
             sharedHorseBallOwner != SharedBallOwner.BOT &&
@@ -1122,7 +1251,7 @@ extension TripleShotCourtView {
         }
 
         if botShotFrameRunning {
-            return TripleShotPlayerRenderer.Motion.RELEASE
+            return releaseOrSet(human: false)
         }
 
         if botPullBack > 0.015 {
@@ -1134,6 +1263,27 @@ extension TripleShotCourtView {
         }
 
         return TripleShotPlayerRenderer.Motion.IDLE
+    }
+
+    /**
+     * The follow-through picture, or the set picture when a back or front follow-through's arm would point away from
+     * where the ball really flies (game/ShotForm, owner 2026-12-03).
+     */
+    func releaseOrSet(human: Bool) -> TripleShotPlayerRenderer.Motion {
+        let release = TripleShotPlayerRenderer.Motion.RELEASE
+        if !oneOnOneEnabled || width <= 0 || height <= 0 { return release }
+        let facing = human ? currentHumanFacing(motion: release) : currentBotFacing(motion: release)
+        let arm: Int
+        switch facing {
+        case TripleShotPlayerRenderer.Facing.BACK: arm = ShotForm.BACK_RELEASE_ARM
+        case TripleShotPlayerRenderer.Facing.FRONT: arm = ShotForm.FRONT_RELEASE_ARM
+        case TripleShotPlayerRenderer.Facing.SIDE: arm = 0
+        }
+        let shot = hoopScreenDirection(actorX: human ? playerX : botX, actorFootY: human ? playerFootY : botFootY)
+        let diagonal = BasketballDiagonalArt.hasDiagonals(characterId: human ? humanCharacterId : botCharacterId) &&
+            SpriteSet.NEW_SHOT_FORM
+        return ShotForm.releasePictureFits(armSide: arm, rightM: shot.x, towardM: shot.y, diagonalPictures: diagonal) ? release
+            : TripleShotPlayerRenderer.Motion.SHOT_SET
     }
 
     func isBotShotMotion(motion: TripleShotPlayerRenderer.Motion) -> Bool {
@@ -1167,34 +1317,8 @@ extension TripleShotCourtView {
             return oneOnOneActionFacing(actorX: botX, actorFootY: botFootY, targetX: targetX, targetY: targetY)
         }
 
-        if oneOnOneEnabled && sharedHorseBallOwner == SharedBallOwner.HUMAN {
-            if shotFrameRunning {
-                let elapsed = physicsState?.elapsedSeconds ?? 0
-                let stillBlocking =
-                    oneOnOneBotContestActive &&
-                        (ASystem.nanoTime() < oneOnOneBotJumpUntilNanos ||
-                            elapsed <= Self.ONE_ON_ONE_DEFENSE_BLOCK_EARLY_FLIGHT_SECONDS)
-                if stillBlocking {
-                    return oneOnOneDefenderFacing(
-                        defenderX: botX,
-                        defenderFootY: botFootY,
-                        ballHandlerX: playerX,
-                        ballHandlerFootY: playerFootY
-                    )
-                }
-                return oneOnOneHoopFacingFor(footY: botFootY)
-            }
-            return oneOnOneDefenderFacing(
-                defenderX: botX,
-                defenderFootY: botFootY,
-                ballHandlerX: playerX,
-                ballHandlerFootY: playerFootY
-            )
-        }
-
-        if oneOnOneEnabled && oneOnOneLooseBallActive {
-            return oneOnOneHoopFacingFor(footY: botFootY)
-        }
+        // Defending, a shot in the air or a loose ball: face the man, the basket or the ball (game/DefenderFacing).
+        if let view = oneOnOneDefenseView(human: false) { return facingOfView(view: view) }
 
         if isBotShotMotion(motion: motion) {
             return currentBotShotFacing()
@@ -1261,35 +1385,95 @@ extension TripleShotCourtView {
             : TripleShotPlayerRenderer.Facing.BACK
     }
 
-    /**
-     * With the current art pack defenders only have FRONT/BACK idle families. When the ball handler
-     * is roughly level with the defender, FRONT is the least surprising defensive stance; BACK is
-     * reserved for the clear case where the handler is farther up-court. This prevents a defender
-     * standing beside the attacker from inexplicably turning toward the scenery.
-     */
-    func oneOnOneDefenderFacing(
-        defenderX: Float,
-        defenderFootY: Float,
-        ballHandlerX: Float,
-        ballHandlerFootY: Float
-    ) -> TripleShotPlayerRenderer.Facing {
-        if width <= 0 || height <= 0 { return TripleShotPlayerRenderer.Facing.FRONT }
+    // (The view each 1-on-1 player last showed by the defending rule, humanDefenseView / botDefenseView, is stored in
+    // part 1.)
 
-        // With only FRONT/BACK defensive artwork, the reliable question is not where the hoop is;
-        // it is where the ball-handler is relative to the defender on the screen. While the
-        // opponent owns the ball the defender must visually face THEM, even when standing between
-        // them and the basket. Horizontal position never flips FRONT/BACK here.
-        return ballHandlerFootY >= defenderFootY
-            ? TripleShotPlayerRenderer.Facing.FRONT
-            : TripleShotPlayerRenderer.Facing.BACK
+    /**
+     * Owner 2026-12-03 (video bb_1_on_1, "she's facing backwards towards the camera"): a defender faces the player he
+     * guards at the real angle, all four pictures (the side picture when he is beside him), the basket while the shot
+     * is in the air (the block jump keeps facing the shooter), and the ball while it is loose (game/DefenderFacing).
+     * Null when [human]'s player is the one with the ball and no shot or loose ball is under way.
+     */
+    func oneOnOneDefenseView(human: Bool) -> SpriteFacing.View? {
+        guard let defense = oneOnOneDefenseTarget(human: human) else { return nil }
+        let phase = defense.first
+        let (right, toward) = defense.second
+        let view = DefenderFacing.view(rightM: right, towardM: toward, current: human ? humanDefenseView : botDefenseView)
+        if view != (human ? humanDefenseView : botDefenseView) {
+            ALog.i("TRIPLE_PLAY", "defenseView human=\(human) phase=\(phase) view=\(view) right=\(AFormat.format("%.2f", right)) toward=\(AFormat.format("%.2f", toward))")
+        }
+        if human { humanDefenseView = view } else { botDefenseView = view }
+        return view
     }
 
-    func oneOnOneHoopFacingFor(footY: Float) -> TripleShotPlayerRenderer.Facing {
-        if width <= 0 || height <= 0 { return TripleShotPlayerRenderer.Facing.BACK }
-        let hoop = sourcePointToView(sourceX: Self.SRC_HOOP_CENTER_X, sourceY: Self.SRC_HOOP_DEPTH_FOOT_Y)
-        return footY > hoop.y + dp(Self.ONE_ON_ONE_HOOP_FACING_TOLERANCE_DP)
-            ? TripleShotPlayerRenderer.Facing.BACK
-            : TripleShotPlayerRenderer.Facing.FRONT
+    /**
+     * What a 1-on-1 defender faces (game/DefenderFacing): the phase and the target as the camera sees it (right, toward,
+     * metres), or null when the defending rule does not apply.
+     */
+    func oneOnOneDefenseTarget(human: Bool) -> (first: DefenderFacing.Phase, second: (first: Float, second: Float))? {
+        if !oneOnOneEnabled || width <= 0 || height <= 0 { return nil }
+        let defending = sharedHorseBallOwner == (human ? SharedBallOwner.BOT : SharedBallOwner.HUMAN)
+        let shotUp = human ? botShotFrameRunning : shotFrameRunning
+        let blocking: Bool
+        if human {
+            blocking = ASystem.nanoTime() < oneOnOneHumanBlockUntilNanos
+        } else {
+            blocking = oneOnOneBotContestActive && (ASystem.nanoTime() < oneOnOneBotJumpUntilNanos ||
+                (physicsState?.elapsedSeconds ?? 0) <= Self.ONE_ON_ONE_DEFENSE_BLOCK_EARLY_FLIGHT_SECONDS)
+        }
+        let phase: DefenderFacing.Phase
+        if oneOnOneLooseBallActive {
+            phase = DefenderFacing.Phase.LOOSE_BALL
+        } else if !defending {
+            return nil
+        } else if shotUp && !blocking {
+            phase = DefenderFacing.Phase.SHOT_UP
+        } else {
+            phase = DefenderFacing.Phase.GUARDING
+        }
+        let feet = worldGround(x: human ? playerX : botX, y: human ? playerFootY : botFootY)
+        let man = worldGround(x: human ? botX : playerX, y: human ? botFootY : playerFootY)
+        let ball = worldLooseBall?.position ?? worldHoop()
+        let (right, toward) = DefenderFacing.target(phase: phase, man: cameraDeltaM(from: feet, to: man),
+                                                    basket: cameraDeltaM(from: feet, to: worldHoop()),
+                                                    ball: cameraDeltaM(from: feet, to: ball))
+        return (first: phase, second: (first: right, second: toward))
+    }
+
+    /** The angle (game/SpriteFacing) a 1-on-1 defender faces, for the eight-view turn; null when the rule does not apply. */
+    func oneOnOneDefenseAimDeg(human: Bool) -> Float? {
+        guard let target = oneOnOneDefenseTarget(human: human)?.second else { return nil }
+        let (right, toward) = target
+        if khypot(right, toward) < DefenderFacing.MIN_DISTANCE_M { return nil }
+        return SpriteFacing.angleDeg(right: right, toward: toward)
+    }
+
+    /** The person's reaching defender to the bot's ball on the floor, as the camera sees it (right, toward), metres. */
+    func humanStealBallDelta() -> (first: Float, second: Float) {
+        return cameraDeltaM(from: worldGround(x: playerX, y: playerFootY), to: botShotPresentation.held)
+    }
+
+    /** The picture a steal reach shows: the nearest view toward the ball (game/SpriteFacing). */
+    func humanStealView() -> SpriteFacing.View {
+        let (right, toward) = humanStealBallDelta()
+        return SpriteFacing.nearest(angleDeg: SpriteFacing.angleDeg(right: right, toward: toward))
+    }
+
+    /** A floor offset from [from] to [to] as the camera sees it: (to the screen's right, toward the camera), metres. */
+    func cameraDeltaM(from: CourtPoint, to: CourtPoint) -> (first: Float, second: Float) {
+        let dx = to.x - from.x
+        let dz = to.z - from.z
+        return (first: dx * TripleShotWorldMath.RIGHT_X + dz * TripleShotWorldMath.RIGHT_Z,
+                second: -dx * TripleShotWorldMath.RIGHT_Z + dz * TripleShotWorldMath.RIGHT_X)
+    }
+
+    // Every view is listed (no default), so new views (diagonal pictures) must be mapped here when they are added.
+    func facingOfView(view: SpriteFacing.View) -> TripleShotPlayerRenderer.Facing {
+        switch view {
+        case SpriteFacing.View.AWAY: return TripleShotPlayerRenderer.Facing.BACK
+        case SpriteFacing.View.TOWARD: return TripleShotPlayerRenderer.Facing.FRONT
+        case SpriteFacing.View.RIGHT, SpriteFacing.View.LEFT: return TripleShotPlayerRenderer.Facing.SIDE
+        }
     }
 
     func currentBotMirrorX(
@@ -1302,6 +1486,10 @@ extension TripleShotCourtView {
 
         if oneOnOneEnabled && oneOnOneBotDunkActive {
             return oneOnOneBotDunkMirrorX
+        }
+        // Defending: the side picture is mirrored when the man (or the basket / the loose ball) is on the left.
+        if !isOneOnOneActionMotion(motion: motion), let view = oneOnOneDefenseView(human: false) {
+            return view == SpriteFacing.View.LEFT
         }
 
         if currentBotFacing(motion: motion) != TripleShotPlayerRenderer.Facing.SIDE { return false }
@@ -1344,11 +1532,17 @@ extension TripleShotCourtView {
         return normal
     }
 
+    func setPlayerPosition(x: Float, y: Float, animate: Bool, onEnd: (() -> Void)? = nil) {
+        setPlayerPosition(x: x, y: y, animate: animate, durationMs: nil, onEnd: onEnd)
+    }
+
+    /** [durationMs]: the walk's length, or null for the usual pace (walkingDuration). */
     func setPlayerPosition(
         x: Float,
         y: Float,
         animate: Bool,
-        onEnd: (() -> Void)? = nil
+        durationMs: Int64?,
+        onEnd: (() -> Void)?
     ) {
         playerMoveAnimator?.cancel()
         cancelHumanIdleDribble()
@@ -1370,7 +1564,7 @@ extension TripleShotCourtView {
         let animator = AValueAnimator.ofFloat(0, 1)
         // V9: slowed a little further so the move and dribble are readable,
         // while remaining short enough for a timed shooting challenge.
-        animator.duration = walkingDuration(x: startX, y: startY, tx: x, ty: y)
+        animator.duration = durationMs ?? walkingDuration(x: startX, y: startY, tx: x, ty: y)
         animator.interpolator = ALinearInterpolator()
 
         animator.addUpdateListener { [weak self] it in
@@ -1437,11 +1631,17 @@ extension TripleShotCourtView {
         playerMoveAnimator = animator
     }
 
+    func setBotPosition(x: Float, y: Float, animate: Bool, onEnd: (() -> Void)? = nil) {
+        setBotPosition(x: x, y: y, animate: animate, durationMs: nil, onEnd: onEnd)
+    }
+
+    /** [durationMs]: the walk's length, or null for the usual pace (walkingDuration). */
     func setBotPosition(
         x: Float,
         y: Float,
         animate: Bool,
-        onEnd: (() -> Void)? = nil
+        durationMs: Int64?,
+        onEnd: (() -> Void)?
     ) {
         botMoveAnimator?.cancel()
 
@@ -1458,7 +1658,7 @@ extension TripleShotCourtView {
         let startY = botFootY
 
         let animator = AValueAnimator.ofFloat(0, 1)
-        animator.duration = walkingDuration(x: startX, y: startY, tx: x, ty: y)
+        animator.duration = durationMs ?? walkingDuration(x: startX, y: startY, tx: x, ty: y)
         animator.interpolator = ALinearInterpolator()
 
         animator.addUpdateListener { [weak self] it in
@@ -1564,10 +1764,16 @@ extension TripleShotCourtView {
 
             // The human snaps back to this neutral reading position when the next question
             // appears, so keep the bot away from it as well to prevent character overlap.
-            let defaultPoint = defaultPlayerScreenPoint()
+            let defaultPoint = readingPoint()
             let defaultDx = p.x - defaultPoint.x
             let defaultDy = p.y - defaultPoint.y
-            return defaultDx * defaultDx + defaultDy * defaultDy >= minDistanceSq
+            if defaultDx * defaultDx + defaultDy * defaultDy < minDistanceSq { return false }
+            // Nor in front of or behind the person's player as the lens sees them (game/AnswerSpotClearance.overlaps).
+            let bot = AnswerSpotClearance.Person(feet: clearanceGround(p), body: clearanceBody(botCharacterId))
+            return ![defaultPoint, APointF(playerX, playerFootY)].contains(where: {
+                AnswerSpotClearance.overlaps(a: bot, b: AnswerSpotClearance.Person(feet: clearanceGround($0), body: clearanceBody(humanCharacterId)),
+                                             view: clearanceView)
+            })
         }
 
         return candidates.first {
@@ -1813,6 +2019,25 @@ extension TripleShotCourtView {
         return transform.offsetY + y * transform.scaleY
     }
 
+    /**
+     * Sounds of a shot simulated in screen pixels: the rim, the glass, and the net when it goes in (a bank shot that
+     * goes in: the glass, then the net). [geometry]'s gravity is 9.8 m/s², which turns its pixel speeds into m/s.
+     */
+    func playShotContactSounds(
+        result: TripleShotPhysics.StepResult,
+        geometry: TripleShotPhysics.Geometry,
+        relaxedMadeNow: Bool
+    ) {
+        let metresPerPx = TeamShotPlanner.GRAVITY / geometry.gravityPxPerSec2.coerceAtLeast(1)
+        if result.rimImpactSpeed >= Self.MIN_VISIBLE_RIM_IMPACT {
+            playBallContact(surface: ReboundPhysics.Surface.RIM, speedMps: result.rimImpactSpeed * metresPerPx)
+        }
+        if result.backboardImpactSpeed > 0 {
+            playBallContact(surface: ReboundPhysics.Surface.BOARD, speedMps: result.backboardImpactSpeed * metresPerPx)
+        }
+        if result.madeNow || relaxedMadeNow { playBallSwish() }
+    }
+
     /// `impactSpeed` is a physics impact speed in view px/s (the callers' thresholds are px/s too).
     func triggerRimShake(impactSpeed: Float) {
         rimShakeStartedAtNanos = ASystem.nanoTime()
@@ -1836,36 +2061,39 @@ extension TripleShotCourtView {
         )
     }
 
-    func triggerNetKick(
-        impactSpeed: Float,
-        directionHint: Float
+    /**
+     * Starts the net's reaction. [ballSpeedMps]: the ball's speed (m/s) when it dropped in or touched the net.
+     * [sidewaysMps]: its sideways speed on the screen (positive = right). The shot travels away from the camera,
+     * so the net swings back toward the board first, and to the side the ball was moving.
+     */
+    func triggerNetReaction(
+        kind: NetReaction.Kind,
+        ballSpeedMps: Float,
+        sidewaysMps: Float
     ) {
-        netKickStartedAtNanos = ASystem.nanoTime()
-        netKickAmplitudePx =
-            (impactSpeed / 420 * dp(8))
-                .coerceIn(dp(2.2), dp(12))
-        if directionHint > 0.5 {
-            netKickDirection = 1
-        } else if directionHint < -0.5 {
-            netKickDirection = -1
-        } else {
-            netKickDirection = 1
-        }
+        let strength: Float =
+            kind == NetReaction.Kind.DUNK ? 1
+            : NetReaction.strength01(ballSpeedMps: ballSpeedMps)
+        netReaction.trigger(kind: kind, nowNanos: ASystem.nanoTime(), strength01: strength, dirX: sidewaysMps,
+                            dirZ: -Self.NET_FORWARD_MPS)
     }
 
-    /// Damped sway in px; only `.x` is exported to the snapshot.
-    func currentNetKickOffset() -> APointF {
-        if netKickStartedAtNanos == 0 { return APointF(0, 0) }
+    /** A made shot's net reaction: off the rim or the board it also shakes; clean, it is a swish. */
+    func triggerMadeNetReaction(state: TripleShotPhysics.ShotState, geometry: TripleShotPhysics.Geometry) {
+        let metresPerPx = TeamShotPlanner.GRAVITY / geometry.gravityPxPerSec2.coerceAtLeast(1)
+        let kind: NetReaction.Kind =
+            state.rimHits > 0 || state.backboardHits > 0 ? NetReaction.Kind.RIM_IN
+            : NetReaction.Kind.SWISH
+        triggerNetReaction(kind: kind, ballSpeedMps: khypot(state.vx, state.vy) * metresPerPx, sidewaysMps: state.vx * metresPerPx)
+    }
 
-        let age =
-            ((ASystem.nanoTime() &- netKickStartedAtNanos).toDouble() / 1_000_000_000.0).toFloat()
-
-        if age >= Self.NET_KICK_SECONDS { return APointF(0, 0) }
-
-        let decay = kexp(-age * 5.3)
-        return APointF(
-            ksin(age * 24) * netKickAmplitudePx * 0.80 * decay * netKickDirection,
-            ksin(age * 15).coerceAtLeast(0) * netKickAmplitudePx * decay
+    /** A ball that touches the net without scoring makes it twitch, in the direction it hit. */
+    func triggerNetBrush(impactSpeedPx: Float, directionHint: Float, geometry: TripleShotPhysics.Geometry) {
+        let metresPerPx = TeamShotPlanner.GRAVITY / geometry.gravityPxPerSec2.coerceAtLeast(1)
+        triggerNetReaction(
+            kind: NetReaction.Kind.BRUSH,
+            ballSpeedMps: impactSpeedPx * metresPerPx,
+            sidewaysMps: directionHint >= 0 ? 1 : -1
         )
     }
 
@@ -1939,6 +2167,23 @@ extension TripleShotCourtView {
             state.vx *= xDamping
             state.vy *= yDamping
         }
+    }
+
+    /**
+     * A 1v1 shot flies in the vertical plane from the hand to the basket, in px of worldVerticalScale()
+     * metres. Its x runs from about -(distance) to the hoop, so the old phone-width test ended every shot from
+     * further than about 4.5 m on its first frame (the "ball flies to the side" the owner saw). Here the ball is
+     * out only when it is under the floor or far past the basket.
+     */
+    func oneOnOneRadialShotOutside(
+        state: TripleShotPhysics.ShotState,
+        geometry: TripleShotPhysics.Geometry
+    ) -> Bool {
+        let metresPerPx = worldVerticalScale()
+        let belowRimM = (state.y - geometry.hoopY) * metresPerPx
+        let pastBasketM = (state.x - geometry.hoopCenterX) * metresPerPx
+        let behindStartM = (state.startX - state.x) * metresPerPx
+        return belowRimM > TripleShotWorldCoordinates.RIM_HEIGHT + 0.3 || pastBasketM > 9 || behindStartM > 9
     }
 
     /**
@@ -2098,6 +2343,13 @@ extension TripleShotCourtView {
             kind = ShotKind.AIRBALL
         }
 
+        if !oneOnOneEnabled && !settlingBallOf("human") {
+            startSettlingBall(owner: "human",
+                              start: humanShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale()),
+                              velocity: humanShotPresentation.velocity(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale()),
+                              made: outcome.made)
+        }
+
         physicsState = nil
         physicsGeometry = nil
         shotOnEnd = nil
@@ -2137,6 +2389,15 @@ extension TripleShotCourtView {
             ballY = held.y
             ballRotationDeg = 0
         }
+        if oneOnOneEnabled && outcome.made {
+            // 1-on-1: the basket's ball drops on through the net and stays on the floor until it is taken back.
+            ballVisible = false
+            startOneOnOneDeadBall(
+                start: humanShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale()),
+                velocity: leavingNet(humanShotPresentation.velocity(state: state, geometry: geometry, hoop: worldHoop(),
+                                                                    verticalScale: worldVerticalScale())),
+                reason: "basket")
+        }
 
         invalidate()
 
@@ -2149,6 +2410,11 @@ extension TripleShotCourtView {
                 replaySamples: replaySamples
             )
         )
+    }
+
+    func leavingNet(_ v: CourtPoint) -> CourtPoint {
+        let it = ShotAftermath.leavingNet(vx: v.x, vy: v.y, vz: v.z)
+        return CourtPoint(x: it[0], y: it[1], z: it[2])
     }
 
     func finishBotPhysicsShot() {
@@ -2178,6 +2444,13 @@ extension TripleShotCourtView {
             kind = ShotKind.BACKBOARD_OUT
         } else {
             kind = ShotKind.AIRBALL
+        }
+
+        if !oneOnOneEnabled && !settlingBallOf("bot") {
+            startSettlingBall(owner: "bot",
+                              start: botShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale()),
+                              velocity: botShotPresentation.velocity(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale()),
+                              made: outcome.made)
         }
 
         botPhysicsState = nil
@@ -2219,6 +2492,15 @@ extension TripleShotCourtView {
                 botBallX = held.x
                 botBallY = held.y
             }
+        }
+        if oneOnOneEnabled && outcome.made {
+            // 1-on-1: the basket's ball drops on through the net and stays on the floor until it is taken back.
+            botBallVisible = false
+            startOneOnOneDeadBall(
+                start: botShotPresentation.sample(state: state, geometry: geometry, hoop: worldHoop(), verticalScale: worldVerticalScale()),
+                velocity: leavingNet(botShotPresentation.velocity(state: state, geometry: geometry, hoop: worldHoop(),
+                                                                  verticalScale: worldVerticalScale())),
+                reason: "basket")
         }
 
         invalidate()
@@ -2292,8 +2574,13 @@ extension TripleShotCourtView {
         cancelShotSimulation(callEnd: false)
         cancelBotShotSimulation(callEnd: false)
         stopOneOnOneLooseBall()
+        clearOneOnOneDeadBall()
         oneOnOneAutomaticBallStateListener = nil
         clearLiveOpponents()
+        removeCallbacks(settlingFrameRunnable)
+        settlingBalls.clear()
+        settlingLastNanos = 0
+        removeCallbacks(botClearanceRecheck)
         super.onDetachedFromWindow()
     }
 
@@ -2315,7 +2602,7 @@ extension TripleShotCourtView {
         return lerp(a, b, t)
     }
 
-    // MARK: - companion object (Kotlin 7573-7944). Units: `_DP` x density, `_SRC`/`SRC_*` source-art px
+    // MARK: - companion object (Kotlin 7907-8313). Units: `_DP` x density, `_SRC`/`SRC_*` source-art px
     // (1024x1536), `_MS` milliseconds (Kotlin Long -> Int64), `_SECONDS` seconds. "(unused)" = no Kotlin reference;
     // "(dead-only)" = only referenced by skipped dead code.
 
@@ -2382,6 +2669,8 @@ extension TripleShotCourtView {
     static let ONE_ON_ONE_CONTEST_FAKE_HOLD_MS: Int64 = 240
     static let ONE_ON_ONE_CONTEST_RECOVERY_MS: Int64 = 680
     static let ONE_ON_ONE_HUMAN_BLOCK_WINDOW_MS: Int64 = 280
+    // Human steal cooldown and the bot's own protection windows. The bot's steal cooldown and
+    // the human's protection windows come from game/DefenseTuning.kt (TOUGH = these values).
     static let ONE_ON_ONE_STEAL_COOLDOWN_MS: Int64 = 820
     static let ONE_ON_ONE_POSSESSION_PROTECTION_MS: Int64 = 360
     static let ONE_ON_ONE_STEAL_AFTER_PICKUP_PROTECTION_MS: Int64 = 620
@@ -2391,7 +2680,8 @@ extension TripleShotCourtView {
     static let ONE_ON_ONE_DEFENSE_HEARTBEAT_MS: Int64 = 82
     static let ONE_ON_ONE_IDLE_DEFENSE_WAIT_MS: Int64 = 560
     static let ONE_ON_ONE_IDLE_DEFENSE_CLOSE_MS: Int64 = 900
-    static let ONE_ON_ONE_IDLE_DEFENSE_EXTRA_CLOSE_DP: Float = 34
+    // The cushion itself (82 - defense*17 - idle*34, min 39 dp on TOUGH) lives in
+    // game/DefenseTuning.kt together with the easier defender levels.
 
     static let ONE_ON_ONE_PUMP_FAKE_STUN_MS: Int64 = 620
     static let ONE_ON_ONE_CROSSOVER_WINDOW_MS: Int64 = 430                    // (unused)
@@ -2410,13 +2700,60 @@ extension TripleShotCourtView {
     static let ONE_ON_ONE_STEAL_REACH_MS: Int64 = 310
     static let ONE_ON_ONE_STEAL_CONTACT_DELAY_MS: Int64 = 150
 
-    static let ONE_ON_ONE_JUMP_MS: Int64 = 470
+    /** Also the block jump that decides 1-on-1 blocks (game/BlockHand). */
+    static let ONE_ON_ONE_JUMP_MS: Int64 = BlockHand.JUMP_MS
     static let ONE_ON_ONE_ESCAPE_JUMP_MS: Int64 = 430
     static let ONE_ON_ONE_JUMP_HEIGHT_DP: Float = 27
     // Rebound jumps are deliberately theatrical in 1v1: the race for a high ball should read
     // instantly. This is both physical reach and visual lift; a dedicated Jump/Vertical rating
     // can scale this baseline per character once that rating is added to the roster model.
-    static let ONE_ON_ONE_REBOUND_JUMP_MULTIPLIER: Float = 5.20
+    // Owner item 10 (2026-11-30): 5.2 x 27 dp was a 1.7 m hop, repeated every 470 ms. 2.6 is about
+    // 0.85 m at Jumping 50: still enough to take a ball coming off the rim (reach about 2.9 m).
+    static let ONE_ON_ONE_REBOUND_JUMP_MULTIPLIER: Float = 2.6
+    static let ONE_ON_ONE_REBOUND_JUMP_COOLDOWN_MS: Int64 = 450
+    static let ONE_ON_ONE_REBOUND_JUMP_RANGE_M: Float = 1.1
+    static let ONE_ON_ONE_GROUND_REACH_M: Float = 1.45
+    static let ONE_ON_ONE_STANDING_GRAB_M: Float = 2.1
+
+    // 1-on-1 shots in floor metres (owner items 3, 5, 6, 7, 10; 2026-11-30).
+    static let ONE_ON_ONE_RUN_SAMPLE_MIN_MPS: Float = 0.5
+    static let ONE_ON_ONE_RUN_KEEP_MS: Int64 = 350
+    static let ONE_ON_ONE_RUN_FADE_END_MS: Int64 = 700
+    static let ONE_ON_ONE_LANE_HALF_WIDTH_M: Float = 0.75
+    /** Jump shot about 0.5 m and layup about 0.55 m high at Jumping 50 (x 27 dp x 0.012 m/dp). */
+    static let ONE_ON_ONE_JUMPER_LIFT_MULTIPLIER: Float = 1.6
+    static let ONE_ON_ONE_LAYUP_LIFT_MULTIPLIER: Float = 1.7
+    static let ONE_ON_ONE_STANDING_REACH_M: Float = 2.75 * PlayerSize.WORLD_SCALE
+    static let ONE_ON_ONE_DUNK_BLOCK_REACH_M: Float = 0.75
+    /** The bot tries for the ball this much beyond its hand's reach (some tries visibly fall short), metres. */
+    static let ONE_ON_ONE_BOT_TRY_MARGIN_M: Float = 0.3
+    /** ...and up to this much further when the person stands still with the ball. */
+    static let ONE_ON_ONE_BOT_IDLE_TRY_M: Float = 0.35
+    /** The most the computer's defender steps in toward a ball just beyond its hand before it reaches, metres. */
+    static let ONE_ON_ONE_BOT_STEP_IN_M: Float = 0.4
+    /** ...to this far inside its hand's reach. */
+    static let ONE_ON_ONE_BOT_STEP_INSIDE_M: Float = 0.2
+    /** A run to the ball that has not got this much closer in [ONE_ON_ONE_STEAL_RUN_STUCK_MS] reaches anyway. */
+    static let ONE_ON_ONE_STEAL_RUN_PROGRESS_M: Float = 0.05
+    static let ONE_ON_ONE_STEAL_RUN_STUCK_MS: Int64 = 350
+    /** ...when it is held up this close to the ball (the dribbler's body); a dribbler running away is chased on. */
+    static let ONE_ON_ONE_STEAL_RUN_BLOCKED_M: Float = 0.4
+    static let ONE_ON_ONE_DUNK_MAX_BEHIND_RIM_M: Float = 0.45
+    static let ONE_ON_ONE_DUNK_MAX_AIR_TRAVEL_M: Float = 2.6
+    static let ONE_ON_ONE_DUNK_CARRY_M: Float = 0.25
+    /** The ball's centre above the rim at the top of a dunk: the whole ball over the rim (game/DunkPath). */
+    static let ONE_ON_ONE_DUNK_HAND_OVER_RIM_M: Float = DunkPath.HAND_ABOVE_RIM_M
+    static let ONE_ON_ONE_DUNK_MIN_LIFT_M: Float = 0.55
+    static let ONE_ON_ONE_DUNK_MAX_LIFT_M: Float = 1.25
+    /** Share of the dunk's air time the pushed ball takes to drop through the net. */
+    static let ONE_ON_ONE_DUNK_PUSH_SECONDS: Float = 0.08
+    static let ONE_ON_ONE_DUNK_PUSH_SPEED: Float = 2.2
+    /** The computer's dribble stops this far from the basket; the take-off steps start from there. */
+    static let ONE_ON_ONE_BOT_RIM_STOP_M: Float = 1.45
+    static let ONE_ON_ONE_BOT_FINISH_RANGE_M: Float = 2.3
+    static let ONE_ON_ONE_BOT_CONTESTED_LAYUP_M: Float = 2.6
+    static let ONE_ON_ONE_BOT_FULL_EFFORT_DP_PER_TICK: Float = 3.85
+    static let ONE_ON_ONE_BOT_ATTACK_TICK_SECONDS: Float = 0.048
     static let ONE_ON_ONE_REBOUND_RENDER_EXTRA_MULTIPLIER: Float = 1.08
     static let ONE_ON_ONE_BLOCK_JUMP_MULTIPLIER: Float = 1.48
     static let ONE_ON_ONE_BOT_BLOCK_JUMP_MULTIPLIER: Float = 1.42
@@ -2492,13 +2829,11 @@ extension TripleShotCourtView {
     static let ONE_ON_ONE_GROUND_PICKUP_CENTER_ABOVE_FEET_DP: Float = 12
     static let ONE_ON_ONE_GROUND_PICKUP_MIN_AGE_SECONDS: Float = 0.12
     static let ONE_ON_ONE_REBOUND_CLAIM_MIN_AGE_SECONDS: Float = 0.18
-    static let ONE_ON_ONE_STEAL_LOOSE_CLAIM_DELAY_SECONDS: Float = 0.28
     static let ONE_ON_ONE_BOT_REBOUND_REACTION_SECONDS: Float = 0.16          // (unused)
     static let ONE_ON_ONE_REBOUND_HAND_HEIGHT_DP: Float = 86
     static let ONE_ON_ONE_REBOUND_JUMP_REACH_DP: Float = 58
     static let ONE_ON_ONE_REBOUND_JUMP_SCORE_BONUS: Float = 0.18
     static let ONE_ON_ONE_DEFENDER_FACE_TOLERANCE_DP: Float = 9               // (unused)
-    static let ONE_ON_ONE_HOOP_FACING_TOLERANCE_DP: Float = 18
 
     static let ONE_ON_ONE_FRONT_HALF_WIDTH_SRC: Float = 350
     static let ONE_ON_ONE_SIDE_MIN_DX_SRC: Float = 108
@@ -2669,6 +3004,11 @@ extension TripleShotCourtView {
     static let RECENT_SPOT_MEMORY: Int = 10
 
     static let BOT_ANSWER_AVOID_DISTANCE_SQ: Float = 105 * 105
+    /** The bot's picture for game/AnswerSpotClearance, before its character's own scale (PlayerSize). */
+    static let BOT_CLEARANCE_HALF_WIDTH_M: Float = 0.45
+    static let BOT_CLEARANCE_HEIGHT_M: Float = 2.5
+    static let BOT_CLEARANCE_RECHECK_MS: Int64 = 250
+    static let BOT_CLEARANCE_MAX_TRIES: Int = 24
     static let BOT_HUMAN_MIN_DISTANCE_DP: Float = 82
     static let BOT_RECENT_SPOT_MEMORY: Int = 5
     static let BOT_SPOT_SEED_SALT: Int64 = 0x424F5453504F54                    // "BOTSPOT"
@@ -2687,9 +3027,12 @@ extension TripleShotCourtView {
     static let MAX_POST_MAKE_SECONDS: Float = 0.95
     static let MIN_VISIBLE_RIM_IMPACT: Float = 45                               // view px/s
     static let MIN_VISIBLE_NET_IMPACT: Float = 32                               // view px/s
+    /** An air ball in the shooting games goes on with the floor physics this far below the net (ShotAftermath). */
+    static let SOLO_AIR_BALL_BELOW_NET_DP: Float = 48
 
     static let RIM_SHAKE_SECONDS: Float = 0.48
-    static let NET_KICK_SECONDS: Float = 0.62
+    /** A shot drops into the basket moving away from the camera at about this speed (m/s), for the net's swing. */
+    static let NET_FORWARD_MPS: Float = 1.5
 }
 
 // MARK: - Kotlin positional call forms
@@ -2732,8 +3075,16 @@ extension TripleShotCourtView {
         setPlayerPosition(x: x, y: y, animate: animate, onEnd: onEnd)
     }
 
+    func setPlayerPosition(_ x: Float, _ y: Float, _ animate: Bool, _ durationMs: Int64?, _ onEnd: (() -> Void)?) {
+        setPlayerPosition(x: x, y: y, animate: animate, durationMs: durationMs, onEnd: onEnd)
+    }
+
     func setBotPosition(_ x: Float, _ y: Float, _ animate: Bool, _ onEnd: (() -> Void)? = nil) {
         setBotPosition(x: x, y: y, animate: animate, onEnd: onEnd)
+    }
+
+    func setBotPosition(_ x: Float, _ y: Float, _ animate: Bool, _ durationMs: Int64?, _ onEnd: (() -> Void)?) {
+        setBotPosition(x: x, y: y, animate: animate, durationMs: durationMs, onEnd: onEnd)
     }
 
     func horseStationById(_ id: String) -> Station? {
@@ -2788,8 +3139,16 @@ extension TripleShotCourtView {
         triggerRimShake(impactSpeed: impactSpeed)
     }
 
-    func triggerNetKick(_ impactSpeed: Float, _ directionHint: Float) {
-        triggerNetKick(impactSpeed: impactSpeed, directionHint: directionHint)
+    func triggerNetReaction(_ kind: NetReaction.Kind, _ ballSpeedMps: Float, _ sidewaysMps: Float) {
+        triggerNetReaction(kind: kind, ballSpeedMps: ballSpeedMps, sidewaysMps: sidewaysMps)
+    }
+
+    func triggerMadeNetReaction(_ state: TripleShotPhysics.ShotState, _ geometry: TripleShotPhysics.Geometry) {
+        triggerMadeNetReaction(state: state, geometry: geometry)
+    }
+
+    func triggerNetBrush(_ impactSpeedPx: Float, _ directionHint: Float, _ geometry: TripleShotPhysics.Geometry) {
+        triggerNetBrush(impactSpeedPx: impactSpeedPx, directionHint: directionHint, geometry: geometry)
     }
 
     func dampOneOnOneShotImpact(_ state: TripleShotPhysics.ShotState, _ result: TripleShotPhysics.StepResult,

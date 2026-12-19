@@ -11,6 +11,11 @@ rules are merged and deployed only with the owner's separate authorization.
 | `rules-test.cjs` | `867ebd57d4ee444a84d56b764d7861ead885b74483135b5a334e86aae0e7553d` |
 | `firebase.json` | `8980a41bdbd7e364174987800b571acfefb536320293a4bc2fdae3d7c1510e75` |
 | `start-emulators.ps1` | `28c3a00402243f93613c6d97a5eded2a27cb62ea3d243678bbc607c34c5d71f2` |
+| `ready-rules-test.cjs` | `9346b9c3678d959f523ce958acc4196bdf8055047a3cc760a859b4eeb9b6cd3b` (repository bytes, LF) |
+
+`ready-rules-test.cjs` (Android 5925fa6) checks that the Ready step (`Amudu/Online/ReadyGate.swift`) only uses writes the
+current rules already allow: no rules change to deploy. iOS writes the same fields (`readyStep`, `playReady`, `joinedAt`,
+`meta/readyGate`). Run it like `rules-test.cjs` (`AMUDU_DATABASE_PORT=19006 node Tests/AmuduFirebase/ready-rules-test.cjs`).
 
 ## Run offline (local database emulator only)
 

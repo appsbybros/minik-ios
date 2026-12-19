@@ -705,7 +705,8 @@ final class GroupMatchAdversarialTests: XCTestCase {
         XCTAssertEqual(MPRules.startReady(s, match: id), s)
         s = try MPRules.ready(s, match: id, uid: "b", value: true)          // a Ready saved while away does not start the table
         XCTAssertEqual(MPRules.startReady(s, match: id), s)
-        XCTAssertTrue(MPRules.canFinishFriendly(s, actor: "b"))
+        XCTAssertTrue(MPRules.canFinishFriendly(s, actor: "host"))
+        XCTAssertFalse(MPRules.canFinishFriendly(s, actor: "b"))
         XCTAssertFalse(MPRules.canFinishFriendly(s, actor: "e"))
         var back = s
         back.connections["b"] = ["1": true]

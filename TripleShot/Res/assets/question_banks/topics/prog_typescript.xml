@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="PROGRAMMING" language="he">
+  <question id="prog_typescript_001" level="1">
+    <prompt lang="he">מה זה TypeScript?</prompt>
+    <answer correct="false">ספרייה של רכיבי ממשק מוכנים</answer>
+    <answer correct="true">JavaScript עם טיפוסים סטטיים</answer>
+    <answer correct="false">מנוע מהיר יותר להרצת JavaScript</answer>
+    <answer correct="false">שפה שדפדפנים מריצים במקום JS</answer>
+    <explanation lang="he">TypeScript היא הרחבה של JavaScript שמוסיפה טיפוסים סטטיים. הם נבדקים לפני ההרצה, והקוד מתורגם ל-JavaScript רגיל.</explanation>
+  </question>
+  <question id="prog_typescript_002" level="1">
+    <prompt lang="he">איזו סיומת יש בדרך כלל לקובצי קוד של TypeScript?</prompt>
+    <answer correct="false">.tsc</answer>
+    <answer correct="false">.ty</answer>
+    <answer correct="false">.jst</answer>
+    <answer correct="true">.ts</answer>
+    <explanation lang="he">קובצי TypeScript נשמרים בסיומת .ts, וכך העורך והמהדר יודעים שצריך לבדוק בהם טיפוסים.</explanation>
+  </question>
+  <question id="prog_typescript_003" level="1">
+    <prompt lang="he">מה עושה הפקודה tsc?</prompt>
+    <answer correct="false">מריצה את בדיקות היחידה</answer>
+    <answer correct="false">מעצבת את סגנון הקוד</answer>
+    <answer correct="true">מהדרת TypeScript ל-JavaScript</answer>
+    <answer correct="false">מתקינה את חבילות ה-npm של הפרויקט</answer>
+    <explanation lang="he">tsc הוא המהדר של TypeScript: הוא בודק את הטיפוסים וכותב קובצי JavaScript שדפדפנים ו-Node.js יכולים להריץ.</explanation>
+  </question>
+  <question id="prog_typescript_004" level="1">
+    <prompt lang="he">מתי TypeScript מדווחת על שגיאת טיפוס?</prompt>
+    <answer correct="false">רק כשהשורה הזאת רצה</answer>
+    <answer correct="false">רק אחרי שהאפליקציה עולה לאוויר</answer>
+    <answer correct="true">בזמן ההידור, לפני שהקוד רץ</answer>
+    <answer correct="false">אף פעם, יש רק אזהרות בזמן ריצה</answer>
+    <explanation lang="he">בדיקת הטיפוסים מתבצעת בזמן ההידור (וגם בעורך תוך כדי כתיבה), ולכן טעויות מתגלות עוד לפני שהתוכנית רצה.</explanation>
+  </question>
+  <question id="prog_typescript_005" level="1">
+    <prompt lang="he">מה קורה לסימוני הטיפוס (type annotations) כש-tsc מהדר קובץ?</prompt>
+    <answer correct="false">הם הופכים לבדיקות בזמן ריצה</answer>
+    <answer correct="false">הם נשמרים כהערות בקוד</answer>
+    <answer correct="false">הם נשלחים לדפדפן כמידע נלווה</answer>
+    <answer correct="true">הם נמחקים מקוד ה-JS שנוצר</answer>
+    <explanation lang="he">הטיפוסים נמחקים: הפלט הוא JavaScript רגיל, ולכן אי אפשר לבדוק או לקרוא אותם בזמן שהתוכנית רצה.</explanation>
+  </question>
+  <question id="prog_typescript_006" level="1">
+    <prompt lang="he">איזו שורה מגדירה משתנה מספרי עם סימון טיפוס?</prompt>
+    <answer correct="false">let age = number 30;</answer>
+    <answer correct="false">let number age = 30;</answer>
+    <answer correct="false">let age&lt;number&gt; = 30;</answer>
+    <answer correct="true">let age: number = 30;</answer>
+    <explanation lang="he">הטיפוס נכתב אחרי השם ואחרי נקודתיים: name: type. כך כותבים גם משתנים, גם פרמטרים וגם מאפיינים.</explanation>
+  </question>
+  <question id="prog_typescript_007" level="1">
+    <prompt lang="he">איזה טיפוס מתאר ערכי טקסט כמו "hello"?</prompt>
+    <answer correct="true">string</answer>
+    <answer correct="false">text</answer>
+    <answer correct="false">char</answer>
+    <answer correct="false">chars</answer>
+    <explanation lang="he">string הוא הטיפוס של כל ערך טקסט. אין ב-TypeScript טיפוס char נפרד: גם אות אחת היא string.</explanation>
+  </question>
+  <question id="prog_typescript_008" level="1">
+    <prompt lang="he">איזה טיפוס מקבל רק את הערכים true ו-false?</prompt>
+    <answer correct="true">boolean</answer>
+    <answer correct="false">bool</answer>
+    <answer correct="false">bit</answer>
+    <answer correct="false">truthy</answer>
+    <explanation lang="he">ל-boolean יש בדיוק שני ערכים, true ו-false. השם bool לא קיים ב-TypeScript.</explanation>
+  </question>
+  <question id="prog_typescript_009" level="1">
+    <prompt lang="he">איזה טיפוס מתאים גם ל-42 וגם ל-3.14?</prompt>
+    <answer correct="false">int</answer>
+    <answer correct="true">number</answer>
+    <answer correct="false">float</answer>
+    <answer correct="false">decimal</answer>
+    <explanation lang="he">כמו ב-JavaScript, יש טיפוס number אחד לשלמים ולשברים. למספרים שלמים גדולים מאוד יש bigint.</explanation>
+  </question>
+  <question id="prog_typescript_010" level="1">
+    <prompt lang="he">איך כותבים את הטיפוס "מערך של מספרים"?</prompt>
+    <answer correct="true">number[]</answer>
+    <answer correct="false">{number}</answer>
+    <answer correct="false">number()</answer>
+    <answer correct="false">array number</answer>
+    <explanation lang="he">הוספת [] אחרי טיפוס הופכת אותו למערך של אותו טיפוס, ולכן number[] מכיל רק מספרים.</explanation>
+  </question>
+  <question id="prog_typescript_011" level="1">
+    <prompt lang="he">איזה טיפוס זהה ל-string[]?</prompt>
+    <answer correct="true">Array&lt;string&gt;</answer>
+    <answer correct="false">Array(string)</answer>
+    <answer correct="false">string&lt;Array&gt;</answer>
+    <answer correct="false">[...string]</answer>
+    <explanation lang="he">Array&lt;string&gt; היא הצורה הגנרית של string[]. שתיהן מתארות מערך שכל האיברים בו מחרוזות.</explanation>
+  </question>
+  <question id="prog_typescript_012" level="1">
+    <prompt lang="he">let x = 5; x = "hi"; מה אומר tsc?</prompt>
+    <answer correct="false">כלום, עכשיו x הוא "hi"</answer>
+    <answer correct="false">כלום, x הופך ל-NaN</answer>
+    <answer correct="false">רק אזהרה, ו-x נשאר 5</answer>
+    <answer correct="true">שגיאה: אי אפשר להציב string ב-number</answer>
+    <explanation lang="he">הטיפוס של x הוסק כ-number מהערך הראשון שלו, ולכן הצבת מחרוזת בהמשך היא שגיאת טיפוס.</explanation>
+  </question>
+  <question id="prog_typescript_013" level="1">
+    <prompt lang="he">מהי הסקת טיפוסים (type inference)?</prompt>
+    <answer correct="false">כתיבת טיפוס מפורש לכל משתנה</answer>
+    <answer correct="true">קביעת הטיפוס אוטומטית לפי הקוד</answer>
+    <answer correct="false">בדיקת טיפוסים בזמן ריצה</answer>
+    <answer correct="false">המרת ערכים מטיפוס לטיפוס</answer>
+    <explanation lang="he">בשורה let n = 1 הטיפוס number מוסק מהערך, ולכן אפשר לוותר על הרבה סימוני טיפוס.</explanation>
+  </question>
+  <question id="prog_typescript_014" level="1">
+    <prompt lang="he">איזו כותרת פונקציה מגדירה את name כפרמטר מסוג string?</prompt>
+    <answer correct="false">function greet(string name)</answer>
+    <answer correct="false">function greet(name = string)</answer>
+    <answer correct="true">function greet(name: string)</answer>
+    <answer correct="false">function greet(name is string)</answer>
+    <explanation lang="he">פרמטרים מקבלים טיפוס כמו משתנים: נקודתיים והטיפוס אחרי השם.</explanation>
+  </question>
+  <question id="prog_typescript_015" level="1">
+    <prompt lang="he">ב-function add(a: number, b: number): number, מה מציין ה-number האחרון?</prompt>
+    <answer correct="false">את הטיפוס של פרמטר שלישי</answer>
+    <answer correct="false">ערך ברירת מחדל ל-b</answer>
+    <answer correct="false">את מספר הפרמטרים</answer>
+    <answer correct="true">את טיפוס הערך המוחזר</answer>
+    <explanation lang="he">טיפוס שנכתב אחרי הסוגריים של הפרמטרים הוא טיפוס ההחזרה, ו-TypeScript בודקת שכל return מתאים לו.</explanation>
+  </question>
+  <question id="prog_typescript_016" level="1">
+    <prompt lang="he">מה עושה הטיפוס any?</prompt>
+    <answer correct="false">מאפשר רק מספרים ומחרוזות</answer>
+    <answer correct="true">מבטל את בדיקת הטיפוסים לאותו ערך</answer>
+    <answer correct="false">הופך את הערך לקבוע</answer>
+    <answer correct="false">מוחק את הערך מקוד ה-JavaScript שנוצר</answer>
+    <explanation lang="he">עם ערך מסוג any אפשר לעשות הכול בלי שגיאות, ולכן טעויות עוברות בלי שיתגלו. עדיף להשתמש בו כמה שפחות.</explanation>
+  </question>
+  <question id="prog_typescript_017" level="1">
+    <prompt lang="he">איזה טיפוס החזרה מתאים לפונקציה שלא מחזירה כלום?</prompt>
+    <answer correct="false">null</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="true">void</answer>
+    <answer correct="false">none</answer>
+    <explanation lang="he">void מסמן פונקציה שאין כוונה להשתמש בתוצאה שלה, למשל פונקציה שרק מדפיסה או משנה מצב.</explanation>
+  </question>
+  <question id="prog_typescript_018" level="1">
+    <prompt lang="he">מה מציין ה-? ב-function f(x?: number)?</prompt>
+    <answer correct="true">אפשר לקרוא לפונקציה בלי x</answer>
+    <answer correct="false">x יכול להיות רק null</answer>
+    <answer correct="false">x הוא מספר או מחרוזת</answer>
+    <answer correct="false">חובה תמיד להעביר את x</answer>
+    <explanation lang="he">פרמטר אופציונלי אפשר להשמיט. בתוך הפונקציה הטיפוס שלו הוא number | undefined.</explanation>
+  </question>
+  <question id="prog_typescript_019" level="1">
+    <prompt lang="he">בטיפוס { name?: string }, מה מציין ה-?</prompt>
+    <answer correct="false">חובה שתמיד יהיה name</answer>
+    <answer correct="true">ייתכן שלאובייקט לא יהיה name</answer>
+    <answer correct="false">name תמיד null</answer>
+    <answer correct="false">אי אפשר לשנות את name אחרי שהוגדר</answer>
+    <explanation lang="he">מאפיין אופציונלי יכול להיעדר, ולכן גם {} וגם { name: "Dana" } מתאימים לטיפוס.</explanation>
+  </question>
+  <question id="prog_typescript_020" level="1">
+    <prompt lang="he">מה מתאר interface User { name: string }?</prompt>
+    <answer correct="false">מחלקה עם קוד שרץ</answer>
+    <answer correct="false">טבלה במסד נתונים</answer>
+    <answer correct="true">את המבנה שחייב להיות לאובייקט User</answer>
+    <answer correct="false">בדיקה שרצה על כל אובייקט User בזמן ריצה</answer>
+    <explanation lang="he">interface נותן שם למבנה של אובייקט: כאן כל User חייב לכלול name מסוג string. הוא לא מייצר קוד JavaScript.</explanation>
+  </question>
+  <question id="prog_typescript_021" level="1">
+    <prompt lang="he">איזו מילת מפתח חסרה? ___ ID = string | number;</prompt>
+    <answer correct="false">interface</answer>
+    <answer correct="false">let</answer>
+    <answer correct="true">type</answer>
+    <answer correct="false">enum</answer>
+    <explanation lang="he">type יוצר כינוי טיפוס (type alias), כלומר שם לכל טיפוס, כולל איחוד. interface לא יכול להיות איחוד.</explanation>
+  </question>
+  <question id="prog_typescript_022" level="1">
+    <prompt lang="he">מה המשמעות של הטיפוס string | number?</prompt>
+    <answer correct="false">ערך שהוא שניהם בבת אחת</answer>
+    <answer correct="true">ערך שהוא מחרוזת או מספר</answer>
+    <answer correct="false">מחרוזת שמכילה מספר</answer>
+    <answer correct="false">מערך של מחרוזות ומספרים</answer>
+    <explanation lang="he">הסימן | יוצר טיפוס איחוד (union): הערך יכול להיות כל אחד מהטיפוסים שברשימה.</explanation>
+  </question>
+  <question id="prog_typescript_023" level="1">
+    <prompt lang="he">מה השם המקובל של קובץ ההגדרות בפרויקט TypeScript?</prompt>
+    <answer correct="true">tsconfig.json</answer>
+    <answer correct="false">typescript.config</answer>
+    <answer correct="false">package.ts</answer>
+    <answer correct="false">ts.json</answer>
+    <explanation lang="he">tsc מחפש את tsconfig.json, שבו מוגדרים הקבצים להידור והאפשרויות של המהדר.</explanation>
+  </question>
+  <question id="prog_typescript_024" level="1">
+    <prompt lang="he">איזו פקודה יוצרת קובץ tsconfig.json התחלתי?</prompt>
+    <answer correct="true">tsc --init</answer>
+    <answer correct="false">tsc --new</answer>
+    <answer correct="false">npm init ts</answer>
+    <answer correct="false">tsc config</answer>
+    <explanation lang="he">tsc --init כותב קובץ tsconfig.json עם אפשרויות נפוצות, מוכן לעריכה.</explanation>
+  </question>
+  <question id="prog_typescript_025" level="1">
+    <prompt lang="he">איזו חבילת npm מתקינה את המהדר הרשמי tsc?</prompt>
+    <answer correct="false">ts-compiler</answer>
+    <answer correct="false">@types/tsc</answer>
+    <answer correct="false">typescript-cli</answer>
+    <answer correct="true">typescript</answer>
+    <explanation lang="he">התקנת החבילה typescript (לרוב עם npm install -D typescript) מוסיפה את הפקודה tsc.</explanation>
+  </question>
+  <question id="prog_typescript_026" level="1">
+    <prompt lang="he">איזו חברה יצרה את TypeScript וממשיכה לתחזק אותה?</prompt>
+    <answer correct="true">Microsoft</answer>
+    <answer correct="false">Google</answer>
+    <answer correct="false">Meta</answer>
+    <answer correct="false">Mozilla</answer>
+    <explanation lang="he">Microsoft פרסמה את TypeScript ב-2012 וממשיכה לפתח אותה כפרויקט קוד פתוח.</explanation>
+  </question>
+  <question id="prog_typescript_027" level="1">
+    <prompt lang="he">איזה טיפוס מתאר אובייקט עם name מסוג string ו-age מסוג number?</prompt>
+    <answer correct="false">{ name = string, age = number }</answer>
+    <answer correct="true">{ name: string; age: number }</answer>
+    <answer correct="false">(name: string, age: number)</answer>
+    <answer correct="false">[name: string, age: number]</answer>
+    <explanation lang="he">טיפוס אובייקט מפרט מאפיינים בצורה name: type, מופרדים ב-; או ב-,. סוגריים מרובעים היו יוצרים tuple.</explanation>
+  </question>
+  <question id="prog_typescript_028" level="1">
+    <prompt lang="he">מה המשמעות של readonly id: number בטיפוס אובייקט?</prompt>
+    <answer correct="false">id מוסתר מכל קוד שנמצא מחוץ למחלקה</answer>
+    <answer correct="false">ייתכן ש-id חסר</answer>
+    <answer correct="true">אי אפשר לשנות את id אחרי היצירה</answer>
+    <answer correct="false">id תמיד 0</answer>
+    <explanation lang="he">readonly גורם ל-TypeScript לדחות הצבות מאוחרות כמו obj.id = 2. זו בדיקה בזמן הידור בלבד.</explanation>
+  </question>
+  <question id="prog_typescript_029" level="1">
+    <prompt lang="he">מה מתאר הטיפוס [string, number] (tuple)?</prompt>
+    <answer correct="false">כל שילוב של מחרוזות ומספרים, בכל סדר</answer>
+    <answer correct="false">אובייקט עם שני מאפיינים</answer>
+    <answer correct="true">בדיוק שני איברים: מחרוזת ואחריה מספר</answer>
+    <answer correct="false">פונקציה עם שני פרמטרים</answer>
+    <explanation lang="he">tuple הוא מערך באורך קבוע עם טיפוס ידוע בכל מקום, למשל ["age", 30].</explanation>
+  </question>
+  <question id="prog_typescript_030" level="1">
+    <prompt lang="he">let dir: "left" | "right"; איזו הצבה עוברת הידור?</prompt>
+    <answer correct="false">dir = "up";</answer>
+    <answer correct="true">dir = "left";</answer>
+    <answer correct="false">dir = "Left";</answer>
+    <answer correct="false">dir = 1;</answer>
+    <explanation lang="he">איחוד של מחרוזות מילוליות מתיר רק את המחרוזות האלה בדיוק. יש הבדל בין אותיות גדולות לקטנות, ולכן "Left" נדחה.</explanation>
+  </question>
+  <question id="prog_typescript_031" level="1">
+    <prompt lang="he">enum Color { Red, Green, Blue } מה הערך של Color.Green?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">"Green"</answer>
+    <answer correct="true">1</answer>
+    <answer correct="false">2</answer>
+    <explanation lang="he">איברים של enum מספרי מקבלים כברירת מחדל ערכים עולים החל מ-0, כך ש-Red הוא 0, Green הוא 1 ו-Blue הוא 2.</explanation>
+  </question>
+  <question id="prog_typescript_032" level="1">
+    <prompt lang="he">מה מדווח tsc על הקוד const names: string[] = []; names.push(5);?</prompt>
+    <answer correct="false">כלום, 5 נוסף למערך</answer>
+    <answer correct="true">שגיאה: 5 הוא לא string</answer>
+    <answer correct="false">כלום, "5" נוסף כמחרוזת</answer>
+    <answer correct="false">רק אזהרה בזמן ריצה</answer>
+    <explanation lang="he">push של string[] מקבל רק מחרוזות, ולכן העברת המספר 5 היא שגיאת טיפוס.</explanation>
+  </question>
+  <question id="prog_typescript_033" level="1">
+    <prompt lang="he">ב-let x: number, איך נקרא החלק : number?</prompt>
+    <answer correct="false">type assertion</answer>
+    <answer correct="false">decorator</answer>
+    <answer correct="false">המרת טיפוס (cast)</answer>
+    <answer correct="true">סימון טיפוס (type annotation)</answer>
+    <explanation lang="he">סימון טיפוס קובע את הטיפוס במפורש. type assertion, כמו value as T, הוא דבר אחר: הוא דורס את מה שהמהדר מסיק.</explanation>
+  </question>
+  <question id="prog_typescript_034" level="1">
+    <prompt lang="he">איזה טיפוס פירושו "מקבל מספר ומחזיר מחרוזת"?</prompt>
+    <answer correct="false">number -&gt; string</answer>
+    <answer correct="false">function&lt;number, string&gt;</answer>
+    <answer correct="true">(n: number) =&gt; string</answer>
+    <answer correct="false">(n: string) =&gt; number</answer>
+    <explanation lang="he">טיפוס פונקציה מפרט את הפרמטרים בסוגריים, ואחריהם =&gt; וטיפוס ההחזרה.</explanation>
+  </question>
+  <question id="prog_typescript_035" level="1">
+    <prompt lang="he">מהו יתרון מרכזי של TypeScript?</prompt>
+    <answer correct="false">הקוד המהודר רץ מהר יותר בדפדפנים</answer>
+    <answer correct="true">טעויות טיפוס נתפסות לפני ההרצה</answer>
+    <answer correct="false">אין יותר צורך בבדיקות</answer>
+    <answer correct="false">ל-JavaScript נוספים threads אמיתיים</answer>
+    <explanation lang="he">הטיפוסים תופסים באגים רבים מוקדם ומאפשרים לעורך השלמה אוטומטית ושינוי שמות בטוח. הקוד שנוצר רץ באותה מהירות.</explanation>
+  </question>
+  <question id="prog_typescript_036" level="1">
+    <prompt lang="he">let flag = true; איזה טיפוס מוסק ל-flag?</prompt>
+    <answer correct="true">boolean</answer>
+    <answer correct="false">true</answer>
+    <answer correct="false">any</answer>
+    <answer correct="false">unknown</answer>
+    <explanation lang="he">משתנה let יכול להשתנות בהמשך, ולכן הטיפוס true מורחב ל-boolean. עם const הטיפוס היה נשאר true.</explanation>
+  </question>
+  <question id="prog_typescript_037" level="1">
+    <prompt lang="he">מה עושה tsc --watch?</prompt>
+    <answer correct="false">מציג את גרסת המהדר</answer>
+    <answer correct="false">מהדר פעם אחת ויוצא</answer>
+    <answer correct="true">מהדר מחדש בכל פעם שקובץ משתנה</answer>
+    <answer correct="false">מריץ את הקוד שהודר אחרי כל בנייה</answer>
+    <explanation lang="he">במצב watch המהדר ממשיך לרוץ ומהדר מחדש קבצים שהשתנו, כך ששגיאות מופיעות מיד כששומרים קובץ.</explanation>
+  </question>
+  <question id="prog_typescript_038" level="1">
+    <prompt lang="he">מה יש בקובץ .tsx?</prompt>
+    <answer correct="false">רק הצהרות טיפוסים</answer>
+    <answer correct="false">הגדרות של המהדר</answer>
+    <answer correct="false">בדיקות יחידה ב-TypeScript</answer>
+    <answer correct="true">קוד TypeScript עם JSX</answer>
+    <explanation lang="he">הסיומת .tsx מאפשרת תחביר JSX, כמו ברכיבי React, יחד עם טיפוסים של TypeScript.</explanation>
+  </question>
+  <question id="prog_typescript_039" level="1">
+    <prompt lang="he">איזה קובץ tsc יוצר מ-app.ts כברירת מחדל?</prompt>
+    <answer correct="false">app.exe</answer>
+    <answer correct="true">app.js</answer>
+    <answer correct="false">app.min.js</answer>
+    <answer correct="false">app.class</answer>
+    <explanation lang="he">tsc כותב את app.js ליד קובץ המקור, אלא אם outDir מגדיר תיקייה אחרת לפלט.</explanation>
+  </question>
+  <question id="prog_typescript_040" level="1">
+    <prompt lang="he">איזה טיפוס מאפשר למשתנה להכיל מספר או null?</prompt>
+    <answer correct="false">number?</answer>
+    <answer correct="false">nullable&lt;number&gt;</answer>
+    <answer correct="false">number &amp; null</answer>
+    <answer correct="true">number | null</answer>
+    <explanation lang="he">איחוד עם null מתיר במפורש ערך חסר. &amp; היה דורש את שניהם בבת אחת, וזה בלתי אפשרי.</explanation>
+  </question>
+  <question id="prog_typescript_041" level="2">
+    <prompt lang="he">מה ההבדל העיקרי בין unknown ל-any?</prompt>
+    <answer correct="false">unknown יכול להכיל רק אובייקטים</answer>
+    <answer correct="true">את unknown חובה לצמצם לפני שימוש</answer>
+    <answer correct="false">any נבדק בזמן ריצה</answer>
+    <answer correct="false">unknown נמחק בזמן ההידור, ו-any לא נמחק</answer>
+    <explanation lang="he">שניהם מקבלים כל ערך, אבל unknown לא מתיר שום פעולה עד שבדיקה כמו typeof מוכיחה את הטיפוס. any מתיר הכול.</explanation>
+  </question>
+  <question id="prog_typescript_042" level="2">
+    <prompt lang="he">let v: unknown = "hi"; v.toUpperCase(); מה מדווח tsc?</prompt>
+    <answer correct="false">כלום, מוחזר "HI"</answer>
+    <answer correct="false">כלום, מוחזר undefined</answer>
+    <answer correct="false">רק אזהרה על שימוש בערך מסוג unknown</answer>
+    <answer correct="true">שגיאה: הטיפוס של v הוא unknown</answer>
+    <explanation lang="he">v הוגדר כ-unknown, ולכן הערך שהוצב בו לא משנה את הטיפוס. כדי לקרוא למתודה צריך קודם בדיקת typeof.</explanation>
+  </question>
+  <question id="prog_typescript_043" level="2">
+    <prompt lang="he">איזה טיפוס החזרה מתאים לפונקציה שתמיד זורקת שגיאה ואף פעם לא חוזרת?</prompt>
+    <answer correct="false">void</answer>
+    <answer correct="true">never</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">null</answer>
+    <explanation lang="he">never אומר שהפונקציה אף פעם לא מסתיימת כרגיל. void אומר שהיא מסתיימת, אבל לא משתמשים בתוצאה.</explanation>
+  </question>
+  <question id="prog_typescript_044" level="2">
+    <prompt lang="he">const greeting = "hi"; איזה טיפוס מוסק ל-greeting?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">String</answer>
+    <answer correct="true">"hi"</answer>
+    <answer correct="false">any</answer>
+    <explanation lang="he">ערך של const לא יכול להשתנות, ולכן נשמר הטיפוס המילולי "hi". עם let הטיפוס היה מורחב ל-string.</explanation>
+  </question>
+  <question id="prog_typescript_045" level="2">
+    <prompt lang="he">כש-strictNullChecks פעיל, מה קורה ב-let s: string = null;?</prompt>
+    <answer correct="false">s מקבל ""</answer>
+    <answer correct="true">שגיאה: אי אפשר להציב null ב-string</answer>
+    <answer correct="false">s מקבל "null"</answer>
+    <answer correct="false">זה עובר, כי הערך null מתאים לכל טיפוס</answer>
+    <explanation lang="he">עם strictNullChecks הטיפוסים null ו-undefined נפרדים, ולכן משתנה צריך את הטיפוס string | null כדי לקבל null.</explanation>
+  </question>
+  <question id="prog_typescript_046" level="2">
+    <prompt lang="he">interface User { name?: string } מה הטיפוס של user.name?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">string | null</answer>
+    <answer correct="false">any</answer>
+    <answer correct="true">string | undefined</answer>
+    <explanation lang="he">קריאה של מאפיין אופציונלי עלולה להחזיר undefined, ולכן הטיפוס שלו הוא string | undefined.</explanation>
+  </question>
+  <question id="prog_typescript_047" level="2">
+    <prompt lang="he">למה function f(x) { return x; } נכשלת כש-noImplicitAny פעיל?</prompt>
+    <answer correct="true">ל-x יש באופן מרומז הטיפוס any</answer>
+    <answer correct="false">ל-f חסר סימון מפורש של טיפוס ההחזרה</answer>
+    <answer correct="false">הפונקציה לא משתמשת ב-x</answer>
+    <answer correct="false">חובה לייצא את f</answer>
+    <explanation lang="he">אין מאיפה להסיק את הטיפוס של x, ולכן הוא היה הופך בשקט ל-any. noImplicitAny מדווח על כך ודורש לכתוב טיפוס.</explanation>
+  </question>
+  <question id="prog_typescript_048" level="2">
+    <prompt lang="he">ב-f(x: string | number), מה הטיפוס של x בתוך if (typeof x === "string") { }?</prompt>
+    <answer correct="false">string | number</answer>
+    <answer correct="false">number</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="true">string</answer>
+    <explanation lang="he">בדיקת typeof מצמצמת את הטיפוס (narrowing), ולכן בתוך הבלוק x נחשב למחרוזת ומותר להשתמש במתודות של מחרוזת.</explanation>
+  </question>
+  <question id="prog_typescript_049" level="2">
+    <prompt lang="he">function f(x = 10) { } מה נכון לגבי x?</prompt>
+    <answer correct="false">x מסוג any, וחובה להעביר אותו תמיד</answer>
+    <answer correct="false">הטיפוס של x הוא 10</answer>
+    <answer correct="true">x מסוג number ואפשר להשמיט אותו</answer>
+    <answer correct="false">x מסוג number | string</answer>
+    <explanation lang="he">ערך ברירת מחדל הופך את הפרמטר לאופציונלי, והטיפוס שלו, number, מוסק מהערך הזה.</explanation>
+  </question>
+  <question id="prog_typescript_050" level="2">
+    <prompt lang="he">איך interface Admin מרחיב את interface User?</prompt>
+    <answer correct="true">interface Admin extends User { }</answer>
+    <answer correct="false">interface Admin implements User { }</answer>
+    <answer correct="false">interface Admin : User { }</answer>
+    <answer correct="false">interface Admin = User &amp; { }</answer>
+    <explanation lang="he">extends מעביר ל-Admin את כל המאפיינים של User, ו-Admin יכול להוסיף מאפיינים משלו.</explanation>
+  </question>
+  <question id="prog_typescript_051" level="2">
+    <prompt lang="he">type A = { a: string } &amp; { b: number }; מה חייב להיות לערך מטיפוס A?</prompt>
+    <answer correct="false">a או b</answer>
+    <answer correct="true">גם a וגם b</answer>
+    <answer correct="false">רק a</answer>
+    <answer correct="false">כלום, &amp; יוצר טיפוס ריק</answer>
+    <explanation lang="he">&amp; יוצר טיפוס חיתוך (intersection): הערך חייב להתאים לשני הטיפוסים, ולכן צריכים להיות לו גם a וגם b.</explanation>
+  </question>
+  <question id="prog_typescript_052" level="2">
+    <prompt lang="he">למה x.toUpperCase() נכשל כש-x: string | number?</prompt>
+    <answer correct="false">אי אפשר להשתמש באיחוד בפרמטרים</answer>
+    <answer correct="true">ל-number אין מתודה toUpperCase</answer>
+    <answer correct="false">toUpperCase דורשת ערך מסוג any</answer>
+    <answer correct="false">למחרוזות אין מתודות ב-TypeScript</answer>
+    <explanation lang="he">על איחוד מותר להשתמש רק במה שקיים בכל הטיפוסים שבו. צריך קודם לצמצם, למשל עם typeof x === "string".</explanation>
+  </question>
+  <question id="prog_typescript_053" level="2">
+    <prompt lang="he">const names: readonly string[] = ["a"]; איזו שורה היא שגיאת הידור?</prompt>
+    <answer correct="true">names.push("b");</answer>
+    <answer correct="false">names.map(n =&gt; n);</answer>
+    <answer correct="false">names.length;</answer>
+    <answer correct="false">names[0];</answer>
+    <explanation lang="he">למערך readonly אין מתודות שמשנות אותו, כמו push, אבל קריאה ו-map עדיין עובדות.</explanation>
+  </question>
+  <question id="prog_typescript_054" level="2">
+    <prompt lang="he">מה המשמעות של הטיפוס string | number[]?</prompt>
+    <answer correct="false">מערך של מחרוזות או מספרים</answer>
+    <answer correct="false">מערך שמתחיל במחרוזת</answer>
+    <answer correct="false">מחרוזת שמפרטת מספרים</answer>
+    <answer correct="true">מחרוזת, או מערך של מספרים</answer>
+    <explanation lang="he">[] נקשר חזק יותר מ-|, ולכן זה string או number[]. מערך שמכיל את שניהם נכתב (string | number)[].</explanation>
+  </question>
+  <question id="prog_typescript_055" level="2">
+    <prompt lang="he">איזה טיפוס החזרה מוסק ל-async function f() { return 1; }?</prompt>
+    <answer correct="false">number</answer>
+    <answer correct="true">Promise&lt;number&gt;</answer>
+    <answer correct="false">Promise&lt;any&gt;</answer>
+    <answer correct="false">void</answer>
+    <explanation lang="he">פונקציית async תמיד מחזירה Promise, ולכן החזרת 1 נותנת את הטיפוס Promise&lt;number&gt;.</explanation>
+  </question>
+  <question id="prog_typescript_056" level="2">
+    <prompt lang="he">ב-function identity&lt;T&gt;(x: T): T, מה זה T?</prompt>
+    <answer correct="true">פרמטר טיפוס שנקבע בכל קריאה</answer>
+    <answer correct="false">משתנה שמחזיק טיפוס בזמן ריצה</answer>
+    <answer correct="false">כינוי קבוע ל-any</answer>
+    <answer correct="false">שם של מחלקה</answer>
+    <explanation lang="he">T הוא פרמטר טיפוס גנרי: כל קריאה ממלאת אותו לפי הארגומנט, וטיפוס ההחזרה תואם לו.</explanation>
+  </question>
+  <question id="prog_typescript_057" level="2">
+    <prompt lang="he">מה אפשר להצהיר פעמיים עם אותו שם, כך ששתי ההצהרות מתמזגות לאחת?</prompt>
+    <answer correct="false">type alias</answer>
+    <answer correct="false">משתנה const</answer>
+    <answer correct="false">משתנה let</answer>
+    <answer correct="true">interface</answer>
+    <explanation lang="he">interface תומך במיזוג הצהרות (declaration merging): המאפיינים מתאחדים. הצהרה שנייה של type באותו שם היא שגיאה.</explanation>
+  </question>
+  <question id="prog_typescript_058" level="2">
+    <prompt lang="he">מה עושה ה-! ב-el!.focus()?</prompt>
+    <answer correct="false">ממיר את el לבוליאני</answer>
+    <answer correct="true">אומר ל-TypeScript ש-el אינו null או undefined</answer>
+    <answer correct="false">בודק את el בזמן ריצה</answer>
+    <answer correct="false">הופך את focus() לאופציונלית</answer>
+    <explanation lang="he">ה-non-null assertion מסיר את null ו-undefined מהטיפוס. הוא לא מוסיף בדיקה, ולכן אם ההנחה שגויה הקוד עדיין יקרוס.</explanation>
+  </question>
+  <question id="prog_typescript_059" level="2">
+    <prompt lang="he">מה עושה value as string?</prompt>
+    <answer correct="false">ממיר את value למחרוזת בזמן ריצה</answer>
+    <answer correct="false">זורק שגיאה בזמן ריצה אם value אינו מחרוזת</answer>
+    <answer correct="true">אומר למהדר להתייחס ל-value כמחרוזת</answer>
+    <answer correct="false">יוצר עותק של value</answer>
+    <explanation lang="he">type assertion משנה רק את מה שהמהדר מניח. הוא נמחק בהידור, ולכן שום דבר לא מומר או נבדק בזמן ריצה.</explanation>
+  </question>
+  <question id="prog_typescript_060" level="2">
+    <prompt lang="he">מה מתקבל מ-Partial&lt;User&gt;?</prompt>
+    <answer correct="true">User שכל המאפיינים בו אופציונליים</answer>
+    <answer correct="false">User שכל המאפיינים בו readonly</answer>
+    <answer correct="false">User בלי המתודות שלו</answer>
+    <answer correct="false">חצי מהמאפיינים של User</answer>
+    <explanation lang="he">Partial מוסיף ? לכל מאפיין, וזה מתאים לפונקציות עדכון שמקבלות רק את השדות שהשתנו.</explanation>
+  </question>
+  <question id="prog_typescript_061" level="2">
+    <prompt lang="he">מה מתאר Record&lt;string, number&gt;?</prompt>
+    <answer correct="false">מערך של מספרים</answer>
+    <answer correct="true">אובייקט עם מפתחות string וערכים number</answer>
+    <answer correct="false">אובייקט Map</answer>
+    <answer correct="false">tuple מסוג [string, number]</answer>
+    <explanation lang="he">Record&lt;K, V&gt; הוא טיפוס אובייקט שהמפתחות שלו מסוג K וכל הערכים מסוג V, למשל { apples: 3, pears: 5 }.</explanation>
+  </question>
+  <question id="prog_typescript_062" level="2">
+    <prompt lang="he">מה מתקבל מ-Pick&lt;User, "name" | "email"&gt;?</prompt>
+    <answer correct="false">User בלי name ו-email</answer>
+    <answer correct="false">איחוד של שני טיפוסי המאפיינים</answer>
+    <answer correct="true">טיפוס עם name ו-email בלבד</answer>
+    <answer correct="false">User שבו name ו-email אופציונליים</answer>
+    <explanation lang="he">Pick משאיר רק את המפתחות שברשימה, עם הטיפוסים המקוריים שלהם.</explanation>
+  </question>
+  <question id="prog_typescript_063" level="2">
+    <prompt lang="he">מה מתקבל מ-Omit&lt;User, "password"&gt;?</prompt>
+    <answer correct="false">רק המאפיין password</answer>
+    <answer correct="false">User שבו password אופציונלי</answer>
+    <answer correct="true">כל המאפיינים של User חוץ מ-password</answer>
+    <answer correct="false">User שבו הטיפוס של password הוא never</answer>
+    <explanation lang="he">Omit בונה טיפוס חדש מכל המאפיינים חוץ מהמפתחות שברשימה, למשל גרסה ציבורית ובטוחה של טיפוס.</explanation>
+  </question>
+  <question id="prog_typescript_064" level="2">
+    <prompt lang="he">מה עושה Readonly&lt;User&gt;?</prompt>
+    <answer correct="false">מקפיא את האובייקט בזמן ריצה</answer>
+    <answer correct="false">הופך את המתודות של User לפרטיות</answer>
+    <answer correct="false">מסיר את המאפיינים האופציונליים</answer>
+    <answer correct="true">מסמן את כל המאפיינים כ-readonly</answer>
+    <explanation lang="he">Readonly חוסם הצבה במאפיינים רק בזמן הידור. המקבילה בזמן ריצה היא Object.freeze.</explanation>
+  </question>
+  <question id="prog_typescript_065" level="2">
+    <prompt lang="he">enum Dir { Up = "UP", Down = "DOWN" } מה הערך של Dir.Up בזמן ריצה?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="true">"UP"</answer>
+    <answer correct="false">"Up"</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">ב-enum של מחרוזות כל איבר מקבל את המחרוזת שהוגדרה לו, וזה גם הופך לוגים וערכים שמורים לקריאים.</explanation>
+  </question>
+  <question id="prog_typescript_066" level="2">
+    <prompt lang="he">מה עושה private על מאפיין של מחלקה ב-TypeScript?</prompt>
+    <answer correct="true">חוסם גישה אליו מחוץ למחלקה</answer>
+    <answer correct="false">מצפין את הערך השמור</answer>
+    <answer correct="false">הופך את המאפיין ל-static</answer>
+    <answer correct="false">מסתיר את המאפיין מ-JSON.stringify</answer>
+    <explanation lang="he">private הופך גישה מבחוץ לשגיאת הידור. הבדיקה נמחקת, ולכן בזמן ריצה המאפיין עדיין קיים.</explanation>
+  </question>
+  <question id="prog_typescript_067" level="2">
+    <prompt lang="he">מה עושה class Dog implements Animal?</prompt>
+    <answer correct="false">מעתיק את הקוד של Animal ל-Dog</answer>
+    <answer correct="false">יוצר אובייקט Animal בתוך כל מופע של Dog</answer>
+    <answer correct="false">הופך את Dog למחלקה מופשטת</answer>
+    <answer correct="true">בודק ש-Dog תואם למבנה של Animal</answer>
+    <explanation lang="he">implements רק בודק שיש במחלקה כל מה שה-interface דורש. בניגוד ל-extends, הוא לא מוריש קוד.</explanation>
+  </question>
+  <question id="prog_typescript_068" level="2">
+    <prompt lang="he">מה מתאר { [key: string]: number }?</prompt>
+    <answer correct="false">מערך שהאינדקסים שלו מחרוזות</answer>
+    <answer correct="true">אובייקט שבו כל מפתח מחרוזת מחזיק מספר</answer>
+    <answer correct="false">אובייקט עם מפתח אחד בשם key</answer>
+    <answer correct="false">tuple של מחרוזת ומספר</answer>
+    <explanation lang="he">זו index signature: היא מתירה כל כמות של מפתחות מחרוזת, וכל אחד מחזיק מספר. השם key הוא רק תווית.</explanation>
+  </question>
+  <question id="prog_typescript_069" level="2">
+    <prompt lang="he">מה קובעת האפשרות target ב-tsconfig.json?</prompt>
+    <answer correct="false">אילו קבצים מהודרים</answer>
+    <answer correct="false">לאיזו תיקייה נכתבים כל קובצי הפלט</answer>
+    <answer correct="false">באיזה דפדפן רצות הבדיקות</answer>
+    <answer correct="true">באיזו גרסת JavaScript נכתב הפלט</answer>
+    <explanation lang="he">target, למשל ES2022, קובע איזה תחביר נשאר כמו שהוא ואיזה תחביר חדש נכתב מחדש בצורה ישנה יותר.</explanation>
+  </question>
+  <question id="prog_typescript_070" level="2">
+    <prompt lang="he">מה קובעת האפשרות outDir ב-tsconfig.json?</prompt>
+    <answer correct="true">את התיקייה לקובצי ה-.js שהודרו</answer>
+    <answer correct="false">את התיקייה של קובצי המקור</answer>
+    <answer correct="false">את התיקייה של חבילות ה-npm המותקנות</answer>
+    <answer correct="false">את התיקייה לדוחות בדיקה</answer>
+    <explanation lang="he">outDir שומר את הפלט שהודר, לרוב בתיקייה dist או build, בנפרד מקובצי ה-.ts.</explanation>
+  </question>
+  <question id="prog_typescript_071" level="2">
+    <prompt lang="he">מה עושה noEmit: true?</prompt>
+    <answer correct="false">מסתיר את כל הודעות השגיאה</answer>
+    <answer correct="false">מדלג על בדיקת הטיפוסים</answer>
+    <answer correct="false">מוחק קובצי פלט ישנים לפני כל בנייה</answer>
+    <answer correct="true">בודק טיפוסים בלי לכתוב קובצי פלט</answer>
+    <explanation lang="he">noEmit נפוץ כשכלי כמו Vite או esbuild מייצר את ה-JavaScript, ו-tsc רק בודק טיפוסים.</explanation>
+  </question>
+  <question id="prog_typescript_072" level="2">
+    <prompt lang="he">מה עושה strict: true ב-tsconfig.json?</prompt>
+    <answer correct="false">מהדר רק קבצים בשם *.strict.ts</answer>
+    <answer correct="false">הופך כל שגיאה לקריסה</answer>
+    <answer correct="false">אוסר לגמרי על הטיפוס any</answer>
+    <answer correct="true">מפעיל קבוצה של בדיקות מחמירות</answer>
+    <explanation lang="he">strict מפעיל יחד אפשרויות כמו strictNullChecks ו-noImplicitAny. עדיין אפשר לכבות כל אחת מהן בנפרד.</explanation>
+  </question>
+  <question id="prog_typescript_073" level="2">
+    <prompt lang="he">const arr = [1, "a"]; איזה טיפוס מוסק ל-arr?</prompt>
+    <answer correct="false">[number, string]</answer>
+    <answer correct="true">(string | number)[]</answer>
+    <answer correct="false">any[]</answer>
+    <answer correct="false">number[]</answer>
+    <explanation lang="he">ממערך מילולי מוסק מערך של איחוד הטיפוסים של האיברים, ולא tuple. as const היה יוצר tuple לקריאה בלבד.</explanation>
+  </question>
+  <question id="prog_typescript_074" level="2">
+    <prompt lang="he">type Fn = (x: number) =&gt; string; איזו פונקציה אפשר להציב במשתנה מסוג Fn?</prompt>
+    <answer correct="true">(x) =&gt; String(x)</answer>
+    <answer correct="false">(x: string) =&gt; x</answer>
+    <answer correct="false">() =&gt; 5</answer>
+    <answer correct="false">(x: number) =&gt; x * 2</answer>
+    <explanation lang="he">כאן x מקבל את הטיפוס number מ-Fn, ו-String(x) מחזיר מחרוזת. האחרות מקבלות מחרוזת או מחזירות מספר.</explanation>
+  </question>
+  <question id="prog_typescript_075" level="2">
+    <prompt lang="he">איזו כותרת פונקציה היא שגיאת הידור?</prompt>
+    <answer correct="true">function f(a?: number, b: number)</answer>
+    <answer correct="false">function f(a: number, b?: number)</answer>
+    <answer correct="false">function f(a: number, b = 1)</answer>
+    <answer correct="false">function f(a = 1, b?: number)</answer>
+    <explanation lang="he">פרמטר חובה לא יכול לבוא אחרי פרמטר אופציונלי, כי הארגומנטים מותאמים לפרמטרים לפי המיקום.</explanation>
+  </question>
+  <question id="prog_typescript_076" level="2">
+    <prompt lang="he">איך מגדירים טיפוס לפרמטר rest שמקבל כל כמות של מספרים?</prompt>
+    <answer correct="false">...nums: number</answer>
+    <answer correct="false">nums...: number[]</answer>
+    <answer correct="false">*nums: number</answer>
+    <answer correct="true">...nums: number[]</answer>
+    <explanation lang="he">פרמטר rest אוסף את שאר הארגומנטים למערך, ולכן הטיפוס שלו הוא טיפוס מערך כמו number[].</explanation>
+  </question>
+  <question id="prog_typescript_077" level="2">
+    <prompt lang="he">באיזה טיפוס כדאי בדרך כלל להשתמש לפרמטר מספרי?</prompt>
+    <answer correct="true">number</answer>
+    <answer correct="false">Number</answer>
+    <answer correct="false">Numeric</answer>
+    <answer correct="false">Object</answer>
+    <explanation lang="he">number באותיות קטנות הוא הטיפוס הפרימיטיבי. Number הוא הטיפוס של אובייקט העטיפה, וכמעט אף פעם לא בו צריך להשתמש.</explanation>
+  </question>
+  <question id="prog_typescript_078" level="2">
+    <prompt lang="he">איך מגדירים טיפוס לפרמטר callback שמקבל מחרוזת ולא מחזיר כלום?</prompt>
+    <answer correct="false">cb: function(string)</answer>
+    <answer correct="false">cb: Function&lt;string&gt;</answer>
+    <answer correct="false">cb: (void) =&gt; string</answer>
+    <answer correct="true">cb: (s: string) =&gt; void</answer>
+    <explanation lang="he">טיפוס פונקציה מגדיר פרמטרים וטיפוס החזרה, ולכן ה-callback מקבל מחרוזת, ולא משתמשים בתוצאה שלו.</explanation>
+  </question>
+  <question id="prog_typescript_079" level="2">
+    <prompt lang="he">const n = [1, 2, 3].find(x =&gt; x &gt; 1); מה הטיפוס של n?</prompt>
+    <answer correct="false">number</answer>
+    <answer correct="true">number | undefined</answer>
+    <answer correct="false">number[]</answer>
+    <answer correct="false">boolean</answer>
+    <explanation lang="he">find מחזירה undefined כשאף איבר לא מתאים, ולכן צריך לבדוק את התוצאה לפני שמשתמשים בה כמספר.</explanation>
+  </question>
+  <question id="prog_typescript_080" level="2">
+    <prompt lang="he">למה document.getElementById("app").innerHTML = "" נכשל במצב strict?</prompt>
+    <answer correct="false">innerHTML הוא לקריאה בלבד</answer>
+    <answer correct="false">מזהה חייב להתחיל ב-#</answer>
+    <answer correct="true">ייתכן שהאלמנט הוא null</answer>
+    <answer correct="false">ה-DOM לא מוגדר בטיפוסים</answer>
+    <explanation lang="he">getElementById מחזירה HTMLElement | null, כי ייתכן שהאלמנט לא קיים. צריך קודם לבדוק שהוא לא null.</explanation>
+  </question>
+  <question id="prog_typescript_081" level="3">
+    <prompt lang="he">type S = {k: "a"; x: number} | {k: "b"; y: string}; מה מותר בתוך if (s.k === "a") { }?</prompt>
+    <answer correct="false">רק s.y</answer>
+    <answer correct="true">לקרוא את s.x</answer>
+    <answer correct="false">גם s.x וגם s.y</answer>
+    <answer correct="false">כלום, s הוא never</answer>
+    <explanation lang="he">k הוא מאפיין מבחין (discriminant): הבדיקה מצמצמת את s לחבר באיחוד שבו k הוא "a", ולו יש x ואין y.</explanation>
+  </question>
+  <question id="prog_typescript_082" level="3">
+    <prompt lang="he">מה מוסיף טיפוס ההחזרה x is string ל-function isStr(x: unknown)?</prompt>
+    <answer correct="false">ממיר את x למחרוזת</answer>
+    <answer correct="false">גורם לפונקציה להחזיר תמיד מחרוזת</answer>
+    <answer correct="true">תוצאה true מצמצמת את x ל-string</answer>
+    <answer correct="false">זורק שגיאה כש-x אינו מחרוזת</answer>
+    <explanation lang="he">type predicate הופך את הפונקציה ל-type guard: אחרי if (isStr(v)) הטיפוס של v הוא string.</explanation>
+  </question>
+  <question id="prog_typescript_083" level="3">
+    <prompt lang="he">pet: Fish | Bird, ורק ל-Fish יש swim. מה הטיפוס של pet בתוך if ("swim" in pet)?</prompt>
+    <answer correct="false">Bird</answer>
+    <answer correct="true">Fish</answer>
+    <answer correct="false">Fish | Bird</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">האופרטור in מצמצם איחוד לחברים שיש להם את המאפיין הזה, כאן Fish.</explanation>
+  </question>
+  <question id="prog_typescript_084" level="3">
+    <prompt lang="he">ב-catch (e), איזו בדיקה מאפשרת לקרוא את e.message בבטחה?</prompt>
+    <answer correct="false">typeof e === "error"</answer>
+    <answer correct="false">e !== undefined</answer>
+    <answer correct="true">e instanceof Error</answer>
+    <answer correct="false">e is Error</answer>
+    <explanation lang="he">instanceof מצמצם לטיפוס של המחלקה, ולכן בתוך הבדיקה e הוא Error ויש לו message. הערך "error" אף פעם לא מוחזר מ-typeof.</explanation>
+  </question>
+  <question id="prog_typescript_085" level="3">
+    <prompt lang="he">למה כותבים const check: never = shape; ב-default של switch?</prompt>
+    <answer correct="true">כדי שחבר שלא טופל יהיה שגיאת הידור</answer>
+    <answer correct="false">כדי שה-switch ירוץ מהר יותר</answer>
+    <answer correct="false">כדי לפנות את shape מהזיכרון</answer>
+    <answer correct="false">כדי להמיר את shape ל-never בזמן ריצה</answer>
+    <explanation lang="he">כשכל המקרים מטופלים, ב-default הטיפוס של shape הוא never. חבר חדש שלא טופל לא ניתן להצבה ב-never, ו-tsc מדווח.</explanation>
+  </question>
+  <question id="prog_typescript_086" level="3">
+    <prompt lang="he">ל-f יש שתי חתימות overload, f(x: string) ו-f(x: number), ומימוש f(x: any). מה קורה ב-f(true)?</prompt>
+    <answer correct="false">מותר, כי זה מתאים למימוש f(x: any)</answer>
+    <answer correct="true">שגיאת הידור: אף overload לא מתאים</answer>
+    <answer correct="false">מותר, true הופך ל-1</answer>
+    <answer correct="false">מותר, אבל טיפוס ההחזרה הוא never</answer>
+    <explanation lang="he">מי שקורא לפונקציה רואה רק את חתימות ה-overload. חתימת המימוש מוסתרת, ולכן boolean לא מתאים לאף אחת.</explanation>
+  </question>
+  <question id="prog_typescript_087" level="3">
+    <prompt lang="he">function len&lt;T extends { length: number }&gt;(x: T) איזו קריאה נכשלת?</prompt>
+    <answer correct="false">len("abc")</answer>
+    <answer correct="false">len([1, 2])</answer>
+    <answer correct="true">len(10)</answer>
+    <answer correct="false">len({ length: 3 })</answer>
+    <explanation lang="he">extends מגדיר אילוץ: ל-T חייב להיות length מספרי. למחרוזות, למערכים ולאובייקט הזה יש, ולמספר אין.</explanation>
+  </question>
+  <question id="prog_typescript_088" level="3">
+    <prompt lang="he">type Box&lt;T = string&gt; = { value: T }; מה הטיפוס Box בלי ארגומנט?</prompt>
+    <answer correct="true">{ value: string }</answer>
+    <answer correct="false">{ value: unknown }</answer>
+    <answer correct="false">{ value: any }</answer>
+    <answer correct="false">שגיאה: חסר T</answer>
+    <explanation lang="he">= string נותן לפרמטר הטיפוס ערך ברירת מחדל, שמשמש כשלא כותבים ארגומנט טיפוס.</explanation>
+  </question>
+  <question id="prog_typescript_089" level="3">
+    <prompt lang="he">get&lt;T, K extends keyof T&gt;(o: T, k: K): T[K]. מה נותן get({ a: 1 }, "b")?</prompt>
+    <answer correct="false">undefined, בלי שגיאה</answer>
+    <answer correct="true">שגיאת הידור: "b" אינו מפתח</answer>
+    <answer correct="false">1</answer>
+    <answer correct="false">את הטיפוס never</answer>
+    <explanation lang="he">K extends keyof T מגביל את k למפתחות של האובייקט, כאן רק "a", ו-T[K] נותן את טיפוס הערך המתאים.</explanation>
+  </question>
+  <question id="prog_typescript_090" level="3">
+    <prompt lang="he">type User = { name: string; age: number }; מה הטיפוס User["age"]?</prompt>
+    <answer correct="true">number</answer>
+    <answer correct="false">"age"</answer>
+    <answer correct="false">string | number</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">indexed access type מחזיר את הטיפוס של מאפיין, בדיוק כמו קריאת מאפיין מתוך ערך.</explanation>
+  </question>
+  <question id="prog_typescript_091" level="3">
+    <prompt lang="he">const config = { port: 80 }; type C = typeof config; מה זה C?</prompt>
+    <answer correct="false">"object"</answer>
+    <answer correct="false">{ port: 80 }</answer>
+    <answer correct="true">{ port: number }</answer>
+    <answer correct="false">any</answer>
+    <explanation lang="he">typeof במקום של טיפוס קורא את הטיפוס של ערך. המאפיין ניתן לשינוי, ולכן 80 מורחב ל-number.</explanation>
+  </question>
+  <question id="prog_typescript_092" level="3">
+    <prompt lang="he">const dirs = ["up", "down"] as const; מה הטיפוס של dirs?</prompt>
+    <answer correct="true">readonly ["up", "down"]</answer>
+    <answer correct="false">string[]</answer>
+    <answer correct="false">("up" | "down")[]</answer>
+    <answer correct="false">[string, string]</answer>
+    <explanation lang="he">as const הופך את המערך ל-tuple לקריאה בלבד ושומר את הטיפוס המילולי של כל איבר במקום להרחיב ל-string.</explanation>
+  </question>
+  <question id="prog_typescript_093" level="3">
+    <prompt lang="he">במה שונה const c = {...} satisfies T מ-const c: T = {...}?</prompt>
+    <answer correct="false">הוא מדלג על הבדיקה מול T</answer>
+    <answer correct="true">הוא בודק מול T אבל שומר את הטיפוס שהוסק</answer>
+    <answer correct="false">הוא ממיר את הערך לטיפוס T בזמן ריצה</answer>
+    <answer correct="false">הוא עובד רק על מערכים</answer>
+    <explanation lang="he">satisfies מדווח על ערכים שלא מתאימים ל-T, אבל c שומר את הטיפוס המדויק יותר שהוסק לו, למשל את המפתחות המדויקים.</explanation>
+  </question>
+  <question id="prog_typescript_094" level="3">
+    <prompt lang="he">interface P { x: number } const p: P = { x: 1, y: 2 }; מה קורה?</prompt>
+    <answer correct="false">זה עובר, ו-y נמחק</answer>
+    <answer correct="true">שגיאה: y אינו מאפיין מוכר</answer>
+    <answer correct="false">זה עובר, ול-p יש x ו-y</answer>
+    <answer correct="false">שגיאה: x חייב להיות מחרוזת</answer>
+    <explanation lang="he">אובייקט מילולי שמוצב ישירות בטיפוס עובר בדיקת מאפיינים עודפים (excess property check), שתופסת מפתחות מיותרים, לרוב שגיאות הקלדה.</explanation>
+  </question>
+  <question id="prog_typescript_095" level="3">
+    <prompt lang="he">interface A { name: string } class B { name = "b" } למה const a: A = new B(); עובר הידור?</prompt>
+    <answer correct="false">B מממש את A בלי שזה כתוב</answer>
+    <answer correct="false">אפשר להציב מופע של כל מחלקה בכל interface</answer>
+    <answer correct="true">TypeScript משווה מבנים ולא שמות</answer>
+    <answer correct="false">new הופך את B ל-any</answer>
+    <explanation lang="he">TypeScript משתמשת בטיפוסיות מבנית (structural typing): ל-B יש כל מה ש-A דורש, ולכן הוא תואם גם בלי implements.</explanation>
+  </question>
+  <question id="prog_typescript_096" level="3">
+    <prompt lang="he">interface A { x: string } interface B extends A { x: number } מה קורה?</prompt>
+    <answer correct="false">x הופך לאיחוד string | number</answer>
+    <answer correct="false">x הופך ל-never</answer>
+    <answer correct="false">ה-x של B מחליף בשקט את ה-x של A</answer>
+    <answer correct="true">שגיאה: B מרחיב את A באופן שגוי</answer>
+    <explanation lang="he">interface מרחיב יכול לצמצם טיפוס של מאפיין, אבל לא להחליף אותו בטיפוס שלא קשור אליו. עם &amp; המאפיין היה הופך ל-never.</explanation>
+  </question>
+  <question id="prog_typescript_097" level="3">
+    <prompt lang="he">abstract class Shape { abstract area(): number } מה עושה new Shape()?</prompt>
+    <answer correct="true">שגיאת הידור: Shape היא מופשטת</answer>
+    <answer correct="false">יוצר Shape שבו area הוא undefined</answer>
+    <answer correct="false">יוצר Shape שזורק שגיאה ב-area()</answer>
+    <answer correct="false">מחזיר null</answer>
+    <explanation lang="he">מחלקה מופשטת היא רק בסיס: מחלקות יורשות חייבות לממש את area, ורק מהן אפשר ליצור מופעים.</explanation>
+  </question>
+  <question id="prog_typescript_098" level="3">
+    <prompt lang="he">איפה אפשר להשתמש באיבר protected של מחלקה?</prompt>
+    <answer correct="false">רק בתוך הקובץ שבו המחלקה מוגדרת</answer>
+    <answer correct="true">במחלקה ובמחלקות שיורשות ממנה</answer>
+    <answer correct="false">בכל מקום, אבל רק לקריאה</answer>
+    <answer correct="false">רק במתודות static</answer>
+    <explanation lang="he">protected דומה ל-private, אבל גם מחלקות יורשות יכולות לגשת אליו. קוד מבחוץ עדיין לא יכול.</explanation>
+  </question>
+  <question id="prog_typescript_099" level="3">
+    <prompt lang="he">מה עושה constructor(private name: string) {}?</prompt>
+    <answer correct="false">רק מגדיר טיפוס לפרמטר</answer>
+    <answer correct="true">מגדיר את this.name ומציב בו את הערך</answer>
+    <answer correct="false">הופך את הבנאי לפרטי</answer>
+    <answer correct="false">יוצר במחלקה עצמה מאפיין static בשם name</answer>
+    <explanation lang="he">modifier על פרמטר של בנאי הופך אותו ל-parameter property: השדה מוגדר והערך מוצב בו באופן אוטומטי.</explanation>
+  </question>
+  <question id="prog_typescript_100" level="3">
+    <prompt lang="he">enum E { A } מה הערך של E[0] בזמן ריצה?</prompt>
+    <answer correct="false">0</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="true">"A"</answer>
+    <answer correct="false">"E"</answer>
+    <explanation lang="he">enum מספרי מקבל מיפוי הפוך, מהערך בחזרה לשם, ולכן E[0] הוא "A". ל-enum של מחרוזות אין מיפוי כזה.</explanation>
+  </question>
+  <question id="prog_typescript_101" level="3">
+    <prompt lang="he">איזו מההגדרות האלה מייצרת קוד JavaScript בפלט?</prompt>
+    <answer correct="false">type Color = "red" | "green"</answer>
+    <answer correct="true">enum Color { Red, Green }</answer>
+    <answer correct="false">interface Color { name: string }</answer>
+    <answer correct="false">import type { Color } from "./c"</answer>
+    <explanation lang="he">enum מהודר לאובייקט אמיתי. איחוד של מחרוזות מילוליות נותן את אותן בדיקות ונמחק לגמרי.</explanation>
+  </question>
+  <question id="prog_typescript_102" level="3">
+    <prompt lang="he">מה מיוחד ב-import type { User } from "./user"?</prompt>
+    <answer correct="false">הוא טוען את user.ts פעמיים</answer>
+    <answer correct="true">הוא תמיד נמחק מהפלט</answer>
+    <answer correct="false">הוא הופך את User לערך בזמן ריצה</answer>
+    <answer correct="false">הוא עובד רק בקובצי .d.ts</answer>
+    <explanation lang="he">בייבוא של טיפוס בלבד אפשר להשתמש רק כטיפוס, והוא תמיד נמחק, ולכן הוא אף פעם לא טוען את המודול בזמן ריצה.</explanation>
+  </question>
+  <question id="prog_typescript_103" level="3">
+    <prompt lang="he">function f() { return { id: 1 }; } מה זה ReturnType&lt;typeof f&gt;?</prompt>
+    <answer correct="true">{ id: number }</answer>
+    <answer correct="false">() =&gt; { id: number }</answer>
+    <answer correct="false">{ id: 1 }</answer>
+    <answer correct="false">Promise&lt;{ id: number }&gt;</answer>
+    <explanation lang="he">ReturnType מקבל טיפוס של פונקציה, כאן typeof f, ונותן את טיפוס ההחזרה שלה. המאפיין ניתן לשינוי, ולכן 1 מורחב ל-number.</explanation>
+  </question>
+  <question id="prog_typescript_104" level="3">
+    <prompt lang="he">function f(a: string, b: number) {} מה זה Parameters&lt;typeof f&gt;?</prompt>
+    <answer correct="false">{ a: string; b: number }</answer>
+    <answer correct="false">string | number</answer>
+    <answer correct="false">(string | number)[]</answer>
+    <answer correct="true">[a: string, b: number]</answer>
+    <explanation lang="he">Parameters נותן tuple של טיפוסי הפרמטרים לפי הסדר. זה שימושי לפונקציות עוטפות שמעבירות את הארגומנטים הלאה.</explanation>
+  </question>
+  <question id="prog_typescript_105" level="3">
+    <prompt lang="he">מה זה NonNullable&lt;string | null | undefined&gt;?</prompt>
+    <answer correct="false">string | null</answer>
+    <answer correct="true">string</answer>
+    <answer correct="false">never</answer>
+    <answer correct="false">string | undefined</answer>
+    <explanation lang="he">NonNullable מסיר מטיפוס את null ואת undefined ומשאיר את שאר האיחוד.</explanation>
+  </question>
+  <question id="prog_typescript_106" level="3">
+    <prompt lang="he">מה זה Required&lt;{ a?: number }&gt;?</prompt>
+    <answer correct="true">{ a: number }</answer>
+    <answer correct="false">{ a: number | undefined }</answer>
+    <answer correct="false">{ a?: number }</answer>
+    <answer correct="false">{ readonly a: number }</answer>
+    <explanation lang="he">Required מסיר את ה-? מכל מאפיין, ולכן כל אחד מהם חייב להופיע. זה ההפך של Partial.</explanation>
+  </question>
+  <question id="prog_typescript_107" level="3">
+    <prompt lang="he">איזה ערך מתאים לטיפוס [string, number?]?</prompt>
+    <answer correct="false">[1]</answer>
+    <answer correct="false">["a", "b"]</answer>
+    <answer correct="false">["a", 1, 2]</answer>
+    <answer correct="true">["a"]</answer>
+    <explanation lang="he">ה-? מסמן איבר אופציונלי ב-tuple, ולכן יש בו איבר אחד או שניים: מחרוזת, ואחריה אולי מספר.</explanation>
+  </question>
+  <question id="prog_typescript_108" level="3">
+    <prompt lang="he">איזה ערך מתאים לטיפוס [string, ...number[]]?</prompt>
+    <answer correct="true">["a", 1, 2, 3]</answer>
+    <answer correct="false">[1, 2, 3]</answer>
+    <answer correct="false">["a", "b"]</answer>
+    <answer correct="false">[]</answer>
+    <explanation lang="he">איבר rest מתיר כל כמות של מספרים אחרי המחרוזת הראשונה שהיא חובה, כולל אף מספר.</explanation>
+  </question>
+  <question id="prog_typescript_109" level="3">
+    <prompt lang="he">s: string | undefined. מלבד undefined, איזה ערך של s מדלג על הבלוק if (s) { }?</prompt>
+    <answer correct="false">" " (רווח אחד)</answer>
+    <answer correct="false">"0"</answer>
+    <answer correct="false">"false"</answer>
+    <answer correct="true">"" (מחרוזת ריקה)</answer>
+    <explanation lang="he">צמצום לפי אמיתות (truthiness) מסיר את undefined, אבל גם מחרוזת ריקה היא falsy, ולכן גם היא מדלגת על הבלוק.</explanation>
+  </question>
+  <question id="prog_typescript_110" level="3">
+    <prompt lang="he">למה "hello" as number היא שגיאת הידור?</prompt>
+    <answer correct="true">אין חפיפה בין string ל-number</answer>
+    <answer correct="false">as עובד רק על אובייקטים</answer>
+    <answer correct="false">מחרוזת לא יכולה להיות מספר בזמן ריצה</answer>
+    <answer correct="false">assertion מחייב את האופרטור !</answer>
+    <explanation lang="he">TypeScript דוחה assertion בין טיפוסים שלא קשורים זה לזה כטעות סבירה. מעבר דרך unknown קודם כופה אותו.</explanation>
+  </question>
+  <question id="prog_typescript_111" level="3">
+    <prompt lang="he">מה קובעת האפשרות module ב-tsconfig.json?</prompt>
+    <answer correct="false">אילו חבילות npm מותקנות</answer>
+    <answer correct="true">באיזה פורמט מודולים נכתב ה-JS בפלט</answer>
+    <answer correct="false">כמה קבצים מהודרים יחד</answer>
+    <answer correct="false">באיזו תיקייה נמצאים המודולים של הפרויקט</answer>
+    <explanation lang="he">module קובע איך import ו-export ייכתבו בפלט, למשל כ-ES modules או כקריאות require של CommonJS.</explanation>
+  </question>
+  <question id="prog_typescript_112" level="3">
+    <prompt lang="he">מה עושה declare const VERSION: string;?</prompt>
+    <answer correct="false">יוצר את VERSION עם הערך ""</answer>
+    <answer correct="true">אומר למהדר ש-VERSION מוגדר במקום אחר</answer>
+    <answer correct="false">הופך את VERSION לגלובלי לקריאה בלבד</answer>
+    <answer correct="false">מייבא את VERSION מתוך הקובץ package.json</answer>
+    <explanation lang="he">declare מתאר משהו שקיים בזמן ריצה, למשל ערך שכלי build מזריק. הוא לא מייצר קוד.</explanation>
+  </question>
+  <question id="prog_typescript_113" level="3">
+    <prompt lang="he">מה יש בקובץ .d.ts?</prompt>
+    <answer correct="false">JavaScript מהודר</answer>
+    <answer correct="false">בדיקות יחידה לטיפוסים</answer>
+    <answer correct="false">הגדרות של המהדר</answer>
+    <answer correct="true">הצהרות טיפוסים בלי מימוש</answer>
+    <explanation lang="he">קובץ הצהרות מתאר את הטיפוסים של קוד JavaScript, כדי שהעורך ו-tsc יוכלו לבדוק את השימוש בו. הוא לא מייצר פלט.</explanation>
+  </question>
+  <question id="prog_typescript_114" level="3">
+    <prompt lang="he">מה מוסיפה לפרויקט התקנה של @types/lodash?</prompt>
+    <answer correct="false">גרסה מהירה יותר של lodash</answer>
+    <answer correct="false">lodash שנכתבה מחדש ב-TypeScript</answer>
+    <answer correct="false">כללי lint ל-lodash</answer>
+    <answer correct="true">הצהרות טיפוסים ל-lodash</answer>
+    <explanation lang="he">חבילות @types מגיעות מ-DefinitelyTyped ומכילות קובצי .d.ts לספריות JavaScript שאין בהן טיפוסים.</explanation>
+  </question>
+  <question id="prog_typescript_115" level="3">
+    <prompt lang="he">type Ev = `on${"Click" | "Hover"}`; מה זה Ev?</prompt>
+    <answer correct="true">"onClick" | "onHover"</answer>
+    <answer correct="false">"onClick | Hover"</answer>
+    <answer correct="false">string</answer>
+    <answer correct="false">"on"</answer>
+    <explanation lang="he">template literal type מציב כל חבר של האיחוד בתבנית, ומתקבל איחוד של המחרוזות שנוצרו.</explanation>
+  </question>
+  <question id="prog_typescript_116" level="3">
+    <prompt lang="he">type Flags&lt;T&gt; = { [K in keyof T]: boolean }; מה זה Flags&lt;{ a: string; b: number }&gt;?</prompt>
+    <answer correct="false">{ a: string; b: number }</answer>
+    <answer correct="false">boolean[]</answer>
+    <answer correct="false">{ [key: string]: boolean }</answer>
+    <answer correct="true">{ a: boolean; b: boolean }</answer>
+    <explanation lang="he">mapped type עובר על keyof T ובונה מאפיין לכל מפתח, כאן כולם מסוג boolean.</explanation>
+  </question>
+  <question id="prog_typescript_117" level="3">
+    <prompt lang="he">type IsStr&lt;T&gt; = T extends string ? "yes" : "no"; מה זה IsStr&lt;"hi"&gt;?</prompt>
+    <answer correct="true">"yes"</answer>
+    <answer correct="false">"no"</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">"yes" | "no"</answer>
+    <explanation lang="he">conditional type בוחר ענף לפי יכולת הצבה: "hi" ניתן להצבה ב-string, ולכן התוצאה "yes".</explanation>
+  </question>
+  <question id="prog_typescript_118" level="3">
+    <prompt lang="he">מה זה keyof { a: number; b: string }?</prompt>
+    <answer correct="false">number | string</answer>
+    <answer correct="false">["a", "b"]</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">"a" | "b"</answer>
+    <explanation lang="he">keyof נותן איחוד של המפתחות של טיפוס אובייקט כטיפוסים מילוליים, וזה שימושי להגדרת שמות של מאפיינים.</explanation>
+  </question>
+  <question id="prog_typescript_119" level="3">
+    <prompt lang="he">כברירת מחדל, האם tsc כותב קובצי .js כשיש שגיאות טיפוס?</prompt>
+    <answer correct="false">רק כשמריצים עם --watch</answer>
+    <answer correct="false">רק לקבצים שאין בהם שגיאות</answer>
+    <answer correct="false">לא, הוא אף פעם לא כותב כשיש שגיאות</answer>
+    <answer correct="true">כן, אלא אם מוגדר noEmitOnError</answer>
+    <explanation lang="he">שגיאות טיפוס לא חוסמות את הפלט כברירת מחדל, כי הטיפוסים לא משנים את ה-JavaScript. האפשרות noEmitOnError גורמת להן לחסום אותו.</explanation>
+  </question>
+  <question id="prog_typescript_120" level="3">
+    <prompt lang="he">a: { b: string } | undefined. מה הטיפוס של a?.b?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="true">string | undefined</answer>
+    <answer correct="false">string | null</answer>
+    <answer correct="false">undefined</answer>
+    <explanation lang="he">optional chaining מחזיר undefined כש-a חסר, ולכן undefined מתווסף לטיפוס של המאפיין.</explanation>
+  </question>
+  <question id="prog_typescript_121" level="4">
+    <prompt lang="he">type Elem&lt;T&gt; = T extends (infer U)[] ? U : never; מה זה Elem&lt;string[]&gt;?</prompt>
+    <answer correct="false">string[]</answer>
+    <answer correct="true">string</answer>
+    <answer correct="false">never</answer>
+    <answer correct="false">unknown</answer>
+    <explanation lang="he">infer U מגדיר משתנה טיפוס בתוך בדיקת extends. ההתאמה של string[] ל-U[] לוכדת את U כ-string.</explanation>
+  </question>
+  <question id="prog_typescript_122" level="4">
+    <prompt lang="he">type ToArr&lt;T&gt; = T extends any ? T[] : never; מה זה ToArr&lt;string | number&gt;?</prompt>
+    <answer correct="true">string[] | number[]</answer>
+    <answer correct="false">(string | number)[]</answer>
+    <answer correct="false">never</answer>
+    <answer correct="false">any[]</answer>
+    <explanation lang="he">conditional type על פרמטר טיפוס חשוף מתפזר על איחודים (distributive): כל חבר באיחוד מטופל בנפרד.</explanation>
+  </question>
+  <question id="prog_typescript_123" level="4">
+    <prompt lang="he">איך מונעים מ-conditional type להתפזר על איחוד?</prompt>
+    <answer correct="true">עוטפים את שני הצדדים: [T] extends [U]</answer>
+    <answer correct="false">מוסיפים readonly לפני T</answer>
+    <answer correct="false">נותנים ל-T ערך ברירת מחדל</answer>
+    <answer correct="false">כותבים את האיחוד בתוך מירכאות</answer>
+    <explanation lang="he">ההתפזרות קורית רק כשהטיפוס הנבדק הוא פרמטר טיפוס חשוף. עטיפה ב-tuple של איבר אחד מבטלת אותה.</explanation>
+  </question>
+  <question id="prog_typescript_124" level="4">
+    <prompt lang="he">type Mutable&lt;T&gt; = { -readonly [K in keyof T]: T[K] }; מה הוא עושה?</prompt>
+    <answer correct="false">הופך כל מאפיין ל-readonly</answer>
+    <answer correct="true">מסיר את readonly מכל מאפיין</answer>
+    <answer correct="false">מוחק את כל המאפיינים</answer>
+    <answer correct="false">מסיר את ה-? מכל מאפיין אופציונלי</answer>
+    <explanation lang="he">מינוס לפני modifier ב-mapped type מסיר אותו. כך אפשר להסיר גם את ה-?, וכך בנוי Required.</explanation>
+  </question>
+  <question id="prog_typescript_125" level="4">
+    <prompt lang="he">T = { name: string }. מה זה { [K in keyof T as `get${Capitalize&lt;K &amp; string&gt;}`]: () =&gt; T[K] }?</prompt>
+    <answer correct="true">{ getName: () =&gt; string }</answer>
+    <answer correct="false">{ name: () =&gt; string }</answer>
+    <answer correct="false">{ getname: string }</answer>
+    <answer correct="false">{ get: string }</answer>
+    <explanation lang="he">as ב-mapped type משנה את שם המפתח. Capitalize הופך את name ל-Name, ולכן המפתח החדש הוא getName.</explanation>
+  </question>
+  <question id="prog_typescript_126" level="4">
+    <prompt lang="he">מה זה Uppercase&lt;"hi"&gt;?</prompt>
+    <answer correct="true">"HI"</answer>
+    <answer correct="false">"Hi"</answer>
+    <answer correct="false">string</answer>
+    <answer correct="false">"hi"</answer>
+    <explanation lang="he">Uppercase הוא טיפוס מובנה לעיבוד מחרוזות. גם Lowercase, Capitalize ו-Uncapitalize עובדים כך.</explanation>
+  </question>
+  <question id="prog_typescript_127" level="4">
+    <prompt lang="he">כמה חברים יש בטיפוס `${"a" | "b"}-${"x" | "y"}`?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">2</answer>
+    <answer correct="false">8</answer>
+    <answer correct="true">4</answer>
+    <explanation lang="he">איחודים ב-template literal type מתחברים בכל הצירופים האפשריים: a-x, a-y, b-x ו-b-y.</explanation>
+  </question>
+  <question id="prog_typescript_128" level="4">
+    <prompt lang="he">מה זה keyof any?</prompt>
+    <answer correct="false">never</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">string | number | symbol</answer>
+    <answer correct="false">unknown</answer>
+    <explanation lang="he">מפתחות של אובייקט יכולים להיות מחרוזות, מספרים או symbol, ולכן keyof any הוא האיחוד שלהם, כמו הטיפוס המובנה PropertyKey.</explanation>
+  </question>
+  <question id="prog_typescript_129" level="4">
+    <prompt lang="he">מה זה keyof { [k: string]: boolean }?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="true">string | number</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">כשיש index signature של מחרוזות מותרים גם מפתחות מספריים, כי JavaScript הופכת את obj[1] ל-obj["1"].</explanation>
+  </question>
+  <question id="prog_typescript_130" level="4">
+    <prompt lang="he">function check(v: unknown): asserts v is string. מה הטיפוס של v אחרי השורה check(v);?</prompt>
+    <answer correct="true">string</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="false">boolean</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">פונקציית assertion זורקת שגיאה אם התנאי לא מתקיים, ולכן הקוד שאחרי הקריאה יכול להתייחס ל-v כמחרוזת.</explanation>
+  </question>
+  <question id="prog_typescript_131" level="4">
+    <prompt lang="he">function assert(c: unknown): asserts c. מה נותנת הקריאה assert(x !== null) לקוד שאחריה?</prompt>
+    <answer correct="false">x הופך ל-unknown</answer>
+    <answer correct="false">x הופך ל-boolean</answer>
+    <answer correct="false">כלום, היא פועלת רק בזמן ריצה</answer>
+    <answer correct="true">null מוסר מהטיפוס של x</answer>
+    <explanation lang="he">asserts c אומר ל-TypeScript שהתנאי שהועבר נכון אחרי הקריאה, ולכן הטיפוס מצטמצם כמו אחרי if.</explanation>
+  </question>
+  <question id="prog_typescript_132" level="4">
+    <prompt lang="he">למה מתודה בסגנון fluent מחזירה את הטיפוס this, כמו ב-set(): this?</prompt>
+    <answer correct="false">כדי להפוך את המתודה ל-static</answer>
+    <answer correct="true">כדי שבשרשור יישמר טיפוס המחלקה היורשת</answer>
+    <answer correct="false">כדי למנוע ממחלקות יורשות לדרוס את המתודה</answer>
+    <answer correct="false">כדי להחזיר עותק של האובייקט</answer>
+    <explanation lang="he">הטיפוס this הוא הטיפוס של האובייקט שעליו קוראים למתודה, ולכן המתודות של מחלקה יורשת נשארות זמינות לאורך השרשור.</explanation>
+  </question>
+  <question id="prog_typescript_133" level="4">
+    <prompt lang="he">const r: readonly string[] = ["a"]; const m: string[] = r; מה קורה?</prompt>
+    <answer correct="false">זה עובר, ו-m ו-r חולקים מערך</answer>
+    <answer correct="false">זה עובר, אבל m הוא עותק</answer>
+    <answer correct="true">שגיאה: אי אפשר להציב readonly במערך רגיל</answer>
+    <answer correct="false">שגיאה: string[] לא יכול להכיל "a"</answer>
+    <explanation lang="he">אחרת היה אפשר לשנות דרך m.push מערך שהוא readonly. הכיוון ההפוך, מ-string[] ל-readonly string[], מותר.</explanation>
+  </question>
+  <question id="prog_typescript_134" level="4">
+    <prompt lang="he">type T = [string, number]; מה זה T["length"]?</prompt>
+    <answer correct="false">number</answer>
+    <answer correct="false">string | number</answer>
+    <answer correct="true">2</answer>
+    <answer correct="false">1</answer>
+    <explanation lang="he">ה-length של tuple הוא טיפוס מילולי, כי מספר האיברים בו קבוע. ה-length של מערך רגיל הוא number.</explanation>
+  </question>
+  <question id="prog_typescript_135" level="4">
+    <prompt lang="he">const o = { a: 1 } as const; מה הטיפוס של o?</prompt>
+    <answer correct="false">{ a: number }</answer>
+    <answer correct="false">{ a: 1 }</answer>
+    <answer correct="false">readonly [1]</answer>
+    <answer correct="true">{ readonly a: 1 }</answer>
+    <explanation lang="he">על אובייקט, as const הופך כל מאפיין ל-readonly ושומר על טיפוסים מילוליים, גם באובייקטים מקוננים.</explanation>
+  </question>
+  <question id="prog_typescript_136" level="4">
+    <prompt lang="he">const roles = ["admin", "user"] as const; מה זה typeof roles[number]?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="true">"admin" | "user"</answer>
+    <answer correct="false">readonly string[]</answer>
+    <answer correct="false">number</answer>
+    <explanation lang="he">גישה ל-tuple עם number נותנת את האיחוד של טיפוסי האיברים, דרך נפוצה לגזור איחוד מרשימה.</explanation>
+  </question>
+  <question id="prog_typescript_137" level="4">
+    <prompt lang="he">const routes = { home: "/" } satisfies Record&lt;string, string&gt;; מה זה routes.blog?</prompt>
+    <answer correct="true">שגיאת הידור: אין מאפיין blog</answer>
+    <answer correct="false">string</answer>
+    <answer correct="false">string | undefined</answer>
+    <answer correct="false">any</answer>
+    <explanation lang="he">satisfies שומר את הטיפוס שהוסק, { home: string }, ולכן מפתח לא מוכר הוא שגיאה. עם סימון טיפוס כל מפתח היה מותר.</explanation>
+  </question>
+  <question id="prog_typescript_138" level="4">
+    <prompt lang="he">מה עושה declare global { interface Window { app: App } }?</prompt>
+    <answer correct="false">יוצר את האובייקט window.app כשהדף נטען</answer>
+    <answer correct="true">מוסיף את app לטיפוס הגלובלי Window</answer>
+    <answer correct="false">מחליף את כל הטיפוס Window</answer>
+    <answer correct="false">מגדיר מחלקה גלובלית חדשה</answer>
+    <explanation lang="he">בתוך מודול, declare global מגיע לטווח הגלובלי, ומיזוג interfaces מוסיף את app ל-Window הקיים.</explanation>
+  </question>
+  <question id="prog_typescript_139" level="4">
+    <prompt lang="he">ב-class C { @logged greet() {} }, מה זה @logged?</prompt>
+    <answer correct="false">הערה לכלי תיעוד</answer>
+    <answer correct="false">סימון טיפוס של greet</answer>
+    <answer correct="true">decorator שיכול לעטוף או לשנות את greet</answer>
+    <answer correct="false">access modifier כמו private</answer>
+    <explanation lang="he">decorator הוא פונקציה שמוחלת עם @ על מחלקה או על איבר שלה. מגרסה 5.0 TypeScript תומכת ב-decorators הסטנדרטיים.</explanation>
+  </question>
+  <question id="prog_typescript_140" level="4">
+    <prompt lang="he">במה שונה private x של TypeScript מ-#x של JavaScript?</prompt>
+    <answer correct="false">private מהיר יותר בזמן ריצה</answer>
+    <answer correct="false">#x עובד רק בקובצי .d.ts</answer>
+    <answer correct="true">private נבדק רק בזמן הידור</answer>
+    <answer correct="false">אפשר לקרוא את #x מחוץ למחלקה</answer>
+    <explanation lang="he">private נמחק בהידור, ולכן obj["x"] עדיין עובד בזמן ריצה. לעומת זאת, #x הוא שדה פרטי אמיתי שהמנוע אוכף.</explanation>
+  </question>
+  <question id="prog_typescript_141" level="4">
+    <prompt lang="he">כש-noImplicitOverride פעיל, מה קורה כשמתודה במחלקה יורשת מחליפה מתודה של הבסיס בלי override?</prompt>
+    <answer correct="true">שגיאת הידור</answer>
+    <answer correct="false">המתודה של הבסיס רצה במקומה</answer>
+    <answer correct="false">שתי המתודות רצות</answer>
+    <answer correct="false">המתודה הופכת ל-static</answer>
+    <explanation lang="he">חייבים לסמן כל דריסה ב-override, והמילה הזאת גם גורמת לשגיאה כשהמתודה כבר לא קיימת במחלקת הבסיס.</explanation>
+  </question>
+  <question id="prog_typescript_142" level="4">
+    <prompt lang="he">type Cb = (a: number, b: number) =&gt; void; למה const f: Cb = (a) =&gt; {}; עובר הידור?</prompt>
+    <answer correct="false">b מקבל undefined כברירת מחדל</answer>
+    <answer correct="false">void מקבל כל פונקציה</answer>
+    <answer correct="false">הפרמטר השני של Cb אופציונלי</answer>
+    <answer correct="true">פונקציה רשאית להתעלם מארגומנטים נוספים</answer>
+    <explanation lang="he">פונקציה עם פחות פרמטרים בטוחה לשימוש, כי JavaScript מתעלמת מארגומנטים נוספים. לכן arr.forEach(x =&gt; ...) עובד.</explanation>
+  </question>
+  <question id="prog_typescript_143" level="4">
+    <prompt lang="he">interface P { x: number } const e = { x: 1, y: 2 }; const p: P = e; מה קורה?</prompt>
+    <answer correct="false">שגיאה: y לא קיים ב-P</answer>
+    <answer correct="false">שגיאה: חובה להגדיר את e עם הטיפוס P</answer>
+    <answer correct="true">זה עובר, כאן מפתחות נוספים מותרים</answer>
+    <answer correct="false">זה עובר, ו-y נמחק</answer>
+    <explanation lang="he">בדיקת מאפיינים עודפים חלה רק על אובייקט מילולי חדש. משתנה נבדק לפי המבנה, ומפתחות נוספים מותרים.</explanation>
+  </question>
+  <question id="prog_typescript_144" level="4">
+    <prompt lang="he">כש-strictNullChecks פעיל, איזה ערך אי אפשר להציב בטיפוס {}?</prompt>
+    <answer correct="false">""</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">null</answer>
+    <answer correct="false">[]</answer>
+    <explanation lang="he">{} פירושו כל ערך שאינו null או undefined, כולל ערכים פרימיטיביים. רק null ו-undefined לא נכללים.</explanation>
+  </question>
+  <question id="prog_typescript_145" level="4">
+    <prompt lang="he">מה הטיפוס string &amp; number?</prompt>
+    <answer correct="true">never</answer>
+    <answer correct="false">string | number</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="false">any</answer>
+    <explanation lang="he">אין ערך שהוא גם מחרוזת וגם מספר, ולכן החיתוך ריק: never.</explanation>
+  </question>
+  <question id="prog_typescript_146" level="4">
+    <prompt lang="he">מה זה Awaited&lt;Promise&lt;Promise&lt;string&gt;&gt;&gt;?</prompt>
+    <answer correct="false">Promise&lt;string&gt;</answer>
+    <answer correct="false">Promise&lt;Promise&lt;string&gt;&gt;</answer>
+    <answer correct="true">string</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">Awaited פותח Promises באופן רקורסיבי, בדיוק כמו ש-await משטח Promises מקוננים בזמן ריצה.</explanation>
+  </question>
+  <question id="prog_typescript_147" level="4">
+    <prompt lang="he">מה זה InstanceType&lt;typeof Date&gt;?</prompt>
+    <answer correct="false">typeof Date</answer>
+    <answer correct="false">() =&gt; Date</answer>
+    <answer correct="false">number</answer>
+    <answer correct="true">Date</answer>
+    <explanation lang="he">typeof Date הוא הטיפוס של הבנאי, ו-InstanceType נותן את הטיפוס של האובייקטים שהוא יוצר עם new.</explanation>
+  </question>
+  <question id="prog_typescript_148" level="4">
+    <prompt lang="he">מה זה Extract&lt;"a" | "b" | 1, string&gt;?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">"a" | "b"</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">Extract משאיר רק את חברי האיחוד שניתנים להצבה ב-string, ולכן 1 יוצא.</explanation>
+  </question>
+  <question id="prog_typescript_149" level="4">
+    <prompt lang="he">מה ההבדל בין Exclude&lt;T, U&gt; ל-Omit&lt;T, K&gt;?</prompt>
+    <answer correct="true">Exclude מסנן איחוד, Omit מסיר מפתחות</answer>
+    <answer correct="false">זה אותו כלי בשני שמות</answer>
+    <answer correct="false">Exclude עובד רק על מספרים</answer>
+    <answer correct="false">Omit מסנן איחוד, Exclude מסיר מפתחות</answer>
+    <explanation lang="he">Exclude&lt;"a" | "b", "a"&gt; נותן "b". לעומתו, Omit בונה טיפוס אובייקט בלי חלק מהמאפיינים, ובפנים משתמש ב-Exclude על keyof T.</explanation>
+  </question>
+  <question id="prog_typescript_150" level="4">
+    <prompt lang="he">type First&lt;S&gt; = S extends `${infer F}-${string}` ? F : never; מה זה First&lt;"ab-cd-ef"&gt;?</prompt>
+    <answer correct="false">"ab-cd"</answer>
+    <answer correct="false">"ef"</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">"ab"</answer>
+    <explanation lang="he">infer F לוכד את הטקסט הקצר ביותר שלפני המקף הראשון, ולכן F הוא "ab" ושאר הטקסט מתאים ל-string.</explanation>
+  </question>
+  <question id="prog_typescript_151" level="4">
+    <prompt lang="he">למה משתמשים בטיפוס ממותג כמו type UserId = string &amp; { __brand: "UserId" }?</prompt>
+    <answer correct="false">כדי להאיץ השוואת מחרוזות</answer>
+    <answer correct="false">כדי לשמור את המותג על המחרוזת בזמן ריצה</answer>
+    <answer correct="false">כדי להפוך את המחרוזת לקריאה בלבד</answer>
+    <answer correct="true">כדי שמחרוזת רגילה לא תעבור כ-UserId</answer>
+    <explanation lang="he">טיפוסיות מבנית מתייחסת לכל המחרוזות אותו דבר. מאפיין המותג המדומה מבדיל את UserId, ולכן מתאימים רק ערכים שעברו בדיקה או המרה.</explanation>
+  </question>
+  <question id="prog_typescript_152" level="4">
+    <prompt lang="he">כש-noUncheckedIndexedAccess פעיל, מה הטיפוס של arr[0] עבור arr: string[]?</prompt>
+    <answer correct="false">string</answer>
+    <answer correct="false">any</answer>
+    <answer correct="true">string | undefined</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">האפשרות מוסיפה undefined לקריאות לפי אינדקס, כי ייתכן שהאינדקס מחוץ לטווח. צריך לבדוק את הערך לפני השימוש.</explanation>
+  </question>
+  <question id="prog_typescript_153" level="4">
+    <prompt lang="he">במצב strict, מה הטיפוס של e ב-try { } catch (e) { }?</prompt>
+    <answer correct="true">unknown</answer>
+    <answer correct="false">Error</answer>
+    <answer correct="false">any</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">useUnknownInCatchVariables, שהיא חלק מ-strict, נותנת ל-e את הטיפוס unknown, כי אפשר לזרוק כל ערך ולא רק Error.</explanation>
+  </question>
+  <question id="prog_typescript_154" level="4">
+    <prompt lang="he">למה class A { name: string; } נכשל במצב strict?</prompt>
+    <answer correct="true">name לא מקבל ערך בבנאי</answer>
+    <answer correct="false">למחלקה חייב להיות בנאי מפורש</answer>
+    <answer correct="false">שדות string חייבים להיות readonly</answer>
+    <answer correct="false">name היא מילה שמורה</answer>
+    <explanation lang="he">strictPropertyInitialization דורשת שכל שדה יקבל ערך בהגדרה או בבנאי, או שיסומן ב-! או ב-?.</explanation>
+  </question>
+  <question id="prog_typescript_155" level="4">
+    <prompt lang="he">כש-isolatedModules פעיל, למה ייצוא חוזר של טיפוס חייב להיות export type?</prompt>
+    <answer correct="false">ייצוא טיפוסים איטי יותר</answer>
+    <answer correct="false">export type מייצא גם את הערך עצמו בזמן ריצה</answer>
+    <answer correct="true">מהדר שרואה קובץ אחד לא יודע שזה טיפוס</answer>
+    <answer correct="false">אי אפשר לייצא interfaces</answer>
+    <explanation lang="he">כלים כמו esbuild מהדרים כל קובץ לבד. בלי type הם היו משאירים את הייצוא, והוא היה נכשל בזמן ריצה כי אין ערך בשם הזה.</explanation>
+  </question>
+  <question id="prog_typescript_156" level="4">
+    <prompt lang="he">מה קובעת האפשרות lib ב-tsconfig.json?</prompt>
+    <answer correct="false">אילו ספריות npm נארזות יחד עם האפליקציה</answer>
+    <answer correct="true">אילו טיפוסי API מובנים מוכרים, כמו DOM</answer>
+    <answer correct="false">לאן נכתב קוד הספריות</answer>
+    <answer correct="false">מאילו ספריות מסירים קוד מת</answer>
+    <explanation lang="he">lib בוחרת את קובצי ההצהרות המובנים, כמו ES2022 או DOM. בלי DOM שמות כמו document לא מוכרים.</explanation>
+  </question>
+  <question id="prog_typescript_157" level="4">
+    <prompt lang="he">האם tsc מוסיף polyfills, למשל ל-Array.prototype.at, כשה-target ישן יותר?</prompt>
+    <answer correct="false">כן, לכל מתודה חסרה</answer>
+    <answer correct="false">כן, אם ה-API כלול ב-lib</answer>
+    <answer correct="false">רק לדפדפנים, לא ל-Node.js</answer>
+    <answer correct="true">לא, הוא רק כותב מחדש תחביר</answer>
+    <explanation lang="he">target משנה תחביר כמו מחלקות או ?. אבל לא מוסיף APIs לזמן ריצה. למתודות חסרות צריך ספריית polyfills.</explanation>
+  </question>
+  <question id="prog_typescript_158" level="4">
+    <prompt lang="he">מה מוסיפה declaration: true ב-tsconfig.json לפלט?</prompt>
+    <answer correct="false">קובצי source map</answer>
+    <answer correct="false">רשימה של המשתנים שהוגדרו</answer>
+    <answer correct="true">קובצי .d.ts לצד קובצי ה-.js</answer>
+    <answer correct="false">הערות לכל הצהרה</answer>
+    <explanation lang="he">ספריות מפרסמות את קובצי ההצהרות האלה, כדי שמשתמשי TypeScript יקבלו טיפוסים ל-JavaScript שהודר.</explanation>
+  </question>
+  <question id="prog_typescript_159" level="4">
+    <prompt lang="he">למה x instanceof User נכשל עם השגיאה "'User' only refers to a type"?</prompt>
+    <answer correct="false">המשתנה x חייב להיות מוגדר עם let ולא const</answer>
+    <answer correct="false">instanceof דורש מחרוזת</answer>
+    <answer correct="false">חובה לייצא את User</answer>
+    <answer correct="true">User הוא interface, שלא קיים בזמן ריצה</answer>
+    <explanation lang="he">instanceof צריך בנאי שקיים בזמן ריצה. אפשר להשתמש במחלקה, או לבדוק את המבנה עם type guard.</explanation>
+  </question>
+  <question id="prog_typescript_160" level="4">
+    <prompt lang="he">למה const name = "x"; בקובץ .ts בלי import או export עלול לתת "Cannot redeclare"?</prompt>
+    <answer correct="true">זה סקריפט גלובלי, וב-DOM כבר יש name</answer>
+    <answer correct="false">const לא יכול להכיל מחרוזות</answer>
+    <answer correct="false">name היא מילה שמורה</answer>
+    <answer correct="false">בכל קובץ מותר const אחד בלבד</answer>
+    <explanation lang="he">קובץ בלי import או export הוא סקריפט, והשמות ברמה העליונה שלו גלובליים. הוספת export {} הופכת אותו למודול.</explanation>
+  </question>
+  <question id="prog_typescript_161" level="5">
+    <prompt lang="he">למה Object.keys(obj) מחזיר string[] ולא (keyof typeof obj)[]?</prompt>
+    <answer correct="false">המפתחות מומרים למספרים</answer>
+    <answer correct="true">לאובייקט עשויים להיות מפתחות שאינם בטיפוס</answer>
+    <answer correct="false">keyof עובד רק על interfaces</answer>
+    <answer correct="false">ל-Object.keys אין טיפוסים</answer>
+    <explanation lang="he">טיפוסיות מבנית מאפשרת לאובייקט עם מאפיינים נוספים להתאים לטיפוס, ולכן הבטחה שיש רק את המפתחות המוכרים לא הייתה בטוחה.</explanation>
+  </question>
+  <question id="prog_typescript_162" level="5">
+    <prompt lang="he">איזה טיפוס החזרה מוסק ל-function fail() { throw new Error("x"); }?</prompt>
+    <answer correct="false">never</answer>
+    <answer correct="false">undefined</answer>
+    <answer correct="false">Error</answer>
+    <answer correct="true">void</answer>
+    <explanation lang="he">בהצהרת פונקציה מוסק כאן void, משיקולי תאימות לאחור. פונקציית חץ שרק זורקת מקבלת never.</explanation>
+  </question>
+  <question id="prog_typescript_163" level="5">
+    <prompt lang="he">אפשר להציב any כמעט בכל טיפוס. איזה טיפוס הוא היוצא מן הכלל?</prompt>
+    <answer correct="true">never</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="false">object</answer>
+    <answer correct="false">string</answer>
+    <explanation lang="he">אין ערך ששייך ל-never, ולכן אפילו any לא ניתן להצבה בו. כך בדיקות שלמות (exhaustiveness) נשארות אמינות.</explanation>
+  </question>
+  <question id="prog_typescript_164" level="5">
+    <prompt lang="he">כש-strictFunctionTypes פעיל, אילו פרמטרים עדיין נבדקים באופן bivariant?</prompt>
+    <answer correct="false">פרמטרים של פונקציות חץ</answer>
+    <answer correct="true">פרמטרים בתחביר מתודה, כמו m(x)</answer>
+    <answer correct="false">פרמטרים של מאפיינים מטיפוס פונקציה</answer>
+    <answer correct="false">פרמטרים של הצהרות function</answer>
+    <explanation lang="he">מתודות נשארות bivariant כדי שמקרים נפוצים כמו מערכים יעבדו. כתיבה בצורה m: (x: T) =&gt; void מקבלת את הבדיקה המחמירה.</explanation>
+  </question>
+  <question id="prog_typescript_165" level="5">
+    <prompt lang="he">const s: string[] = []; const u: (string | number)[] = s; u.push(1); למה זה עובר?</prompt>
+    <answer correct="true">מערכים נבדקים כ-covariant, באופן לא בטוח</answer>
+    <answer correct="false">push מקבל כל ארגומנט</answer>
+    <answer correct="false">u הוא עותק של s</answer>
+    <answer correct="false">המספר מומר למחרוזת</answer>
+    <explanation lang="he">TypeScript מתירה להשתמש ב-string[] כ-(string | number)[] מטעמי נוחות, ולכן עכשיו יש ב-s מספר. החור הזה מכוון.</explanation>
+  </question>
+  <question id="prog_typescript_166" level="5">
+    <prompt lang="he">type A = { a: 1; b: 2 }; type B = { b: 3; c: 4 }; מה זה keyof (A | B)?</prompt>
+    <answer correct="false">"a" | "b" | "c"</answer>
+    <answer correct="false">never</answer>
+    <answer correct="false">"a" | "c"</answer>
+    <answer correct="true">"b"</answer>
+    <explanation lang="he">לערך מסוג A | B מובטחים רק המפתחות שקיימים בשני הטיפוסים, ולכן keyof של איחוד נותן את המפתחות המשותפים.</explanation>
+  </question>
+  <question id="prog_typescript_167" level="5">
+    <prompt lang="he">type F&lt;T&gt; = T extends string ? 1 : 0; מה זה F&lt;never&gt;?</prompt>
+    <answer correct="false">1</answer>
+    <answer correct="false">0</answer>
+    <answer correct="true">never</answer>
+    <answer correct="false">1 | 0</answer>
+    <explanation lang="he">never הוא איחוד ריק. conditional type מתפזר עובר על אפס חברים, ולכן התוצאה never.</explanation>
+  </question>
+  <question id="prog_typescript_168" level="5">
+    <prompt lang="he">מאז TypeScript 5.5, מה הטיפוס של [1, null, 2].filter(x =&gt; x !== null)?</prompt>
+    <answer correct="false">(number | null)[]</answer>
+    <answer correct="false">any[]</answer>
+    <answer correct="true">number[]</answer>
+    <answer correct="false">null[]</answer>
+    <explanation lang="he">TypeScript 5.5 מסיקה שפונקציית החץ היא type predicate, ולכן filter מצמצם את התוצאה ל-number[].</explanation>
+  </question>
+  <question id="prog_typescript_169" level="5">
+    <prompt lang="he">f&lt;T extends string&gt;(vals: T[], def: NoInfer&lt;T&gt;). מה נותן f(["a", "b"], "c")?</prompt>
+    <answer correct="true">שגיאה: "c" אינו "a" | "b"</answer>
+    <answer correct="false">T הוא "a" | "b" | "c"</answer>
+    <answer correct="false">T הוא string</answer>
+    <answer correct="false">def הופך ל-never</answer>
+    <explanation lang="he">NoInfer, שנוסף ב-TypeScript 5.4, מונע מ-def להשפיע על T. לכן T נקבע רק מ-vals ו-"c" נדחה.</explanation>
+  </question>
+  <question id="prog_typescript_170" level="5">
+    <prompt lang="he">function f&lt;const T&gt;(x: T): T; מה הטיפוס של f(["a", "b"])?</prompt>
+    <answer correct="false">string[]</answer>
+    <answer correct="false">[string, string]</answer>
+    <answer correct="false">("a" | "b")[]</answer>
+    <answer correct="true">readonly ["a", "b"]</answer>
+    <explanation lang="he">const type parameter, שנוסף ב-TypeScript 5.0, מסיק את הטיפוס כאילו נכתב as const אחרי הארגומנט.</explanation>
+  </question>
+  <question id="prog_typescript_171" level="5">
+    <prompt lang="he">מה עושה using res = getRes(); כשהבלוק שלו מסתיים?</prompt>
+    <answer correct="false">מוחק את res מהזיכרון</answer>
+    <answer correct="false">קורא ל-res.close() אם היא קיימת</answer>
+    <answer correct="true">קורא ל-res[Symbol.dispose]()</answer>
+    <answer correct="false">ממתין ל-res עם await</answer>
+    <explanation lang="he">using, שנתמך מאז TypeScript 5.2, משחרר את המשאב אוטומטית ביציאה מהבלוק, גם אחרי חריגה.</explanation>
+  </question>
+  <question id="prog_typescript_172" level="5">
+    <prompt lang="he">כש-verbatimModuleSyntax פעיל, למה import { User } from "./types" הוא שגיאה כש-User הוא טיפוס?</prompt>
+    <answer correct="false">אי אפשר לייבא טיפוסים מתוך קובצי .ts</answer>
+    <answer correct="false">ייבוא עם שם אסור</answer>
+    <answer correct="true">ייבוא בלי type נשאר בפלט כמו שהוא</answer>
+    <answer correct="false">User חייב להיות default export</answer>
+    <explanation lang="he">האפשרות משאירה כל import בלי type בדיוק כפי שנכתב, ולכן טיפוסים חייבים import type כדי שיימחקו.</explanation>
+  </question>
+  <question id="prog_typescript_173" level="5">
+    <prompt lang="he">איזו שורה היא שגיאה כש-erasableSyntaxOnly פעיל (TypeScript 5.8)?</prompt>
+    <answer correct="false">type Id = string;</answer>
+    <answer correct="true">enum Color { Red }</answer>
+    <answer correct="false">interface P { x: number }</answer>
+    <answer correct="false">let n: number = 1;</answer>
+    <explanation lang="he">האפשרות מתירה רק תחביר שאפשר פשוט למחוק, כמו בהסרת הטיפוסים של Node.js. לעומת זאת, enum מייצר קוד לזמן ריצה.</explanation>
+  </question>
+  <question id="prog_typescript_174" level="5">
+    <prompt lang="he">מה משנה const enum לעומת enum רגיל?</prompt>
+    <answer correct="false">אי אפשר לקרוא את האיברים שלו</answer>
+    <answer correct="false">הוא הופך את האיברים ל-readonly</answer>
+    <answer correct="false">הוא מתיר רק ערכי מחרוזת</answer>
+    <answer correct="true">השימושים בו מוחלפים בערכים עצמם</answer>
+    <explanation lang="he">tsc מחליף כל שימוש, כמו E.B, בערך שלו. זה דורש מידע על כל התוכנית, ולכן כלים שעובדים קובץ-קובץ מתקשים איתו.</explanation>
+  </question>
+  <question id="prog_typescript_175" level="5">
+    <prompt lang="he">למה קובץ שמרחיב מודול עם declare module "lib" { } חייב לכלול import או export?</prompt>
+    <answer correct="false">אחרת tsc מדלג על הקובץ</answer>
+    <answer correct="false">אחרת הספרייה נטענת פעמיים</answer>
+    <answer correct="false">אחרת הקובץ חייב להיקרא בשם index.d.ts</answer>
+    <answer correct="true">אחרת הוא מחליף את הטיפוסים של המודול</answer>
+    <explanation lang="he">בקובץ סקריפט, declare module "lib" מצהיר על מודול חדש שלם שמסתיר את המודול האמיתי, ולכן הייצואים שלו נעלמים.</explanation>
+  </question>
+  <question id="prog_typescript_176" level="5">
+    <prompt lang="he">מה גורם בדרך כלל לשגיאה "Type instantiation is excessively deep and possibly infinite"?</prompt>
+    <answer correct="false">קובץ ארוך מדי</answer>
+    <answer correct="false">יותר מדי חבילות npm</answer>
+    <answer correct="true">טיפוס רקורסיבי שמקונן לעומק רב מדי</answer>
+    <answer correct="false">לולאה שרצה לנצח</answer>
+    <explanation lang="he">המהדר מגביל את העומק שאליו הוא פותח טיפוסים. טיפוסים רקורסיביים, conditional או mapped, נתקלים בזה ודורשים מבנה פשוט יותר.</explanation>
+  </question>
+  <question id="prog_typescript_177" level="5">
+    <prompt lang="he">למה function f&lt;T extends string&gt;(): T { return "a"; } היא שגיאה?</prompt>
+    <answer correct="false">פונקציה גנרית לא יכולה להחזיר מחרוזת</answer>
+    <answer correct="false">ל-T חייב להיות ערך ברירת מחדל</answer>
+    <answer correct="true">T יכול להיות מחרוזת אחרת, כמו "b"</answer>
+    <answer correct="false">טיפוס ההחזרה לא יכול להיות T</answer>
+    <explanation lang="he">מי שקורא לפונקציה בוחר את T, ולכן f&lt;"b"&gt;() היה מבטיח "b" ומקבל "a". על זה tsc מתריע: T יכול להיות תת-טיפוס אחר של string.</explanation>
+  </question>
+  <question id="prog_typescript_178" level="5">
+    <prompt lang="he">כש-exactOptionalPropertyTypes פעיל, אפשר להציב { a: undefined } ב-{ a?: number }?</prompt>
+    <answer correct="true">לא, a יכול לחסור אבל לא להיות undefined</answer>
+    <answer correct="false">כן, ? תמיד מתיר undefined</answer>
+    <answer correct="false">כן, אבל רק במצב strict</answer>
+    <answer correct="false">לא, אי אפשר לתת ערך למאפיין אופציונלי</answer>
+    <explanation lang="he">האפשרות מבדילה בין מפתח חסר למפתח שערכו undefined. כדי להתיר את שניהם כותבים a?: number | undefined.</explanation>
+  </question>
+  <question id="prog_typescript_179" level="5">
+    <prompt lang="he">const x: { a: number | undefined } = {}; מה קורה?</prompt>
+    <answer correct="false">זה עובר, a הוא undefined</answer>
+    <answer correct="true">שגיאה: המאפיין a חסר</answer>
+    <answer correct="false">זה עובר, a נמחק</answer>
+    <answer correct="false">שגיאה: undefined אינו מספר</answer>
+    <explanation lang="he">מאפיין עם | undefined עדיין חובה: צריך לכתוב את המפתח, גם אם a: undefined. רק ? הופך אותו לאופציונלי.</explanation>
+  </question>
+  <question id="prog_typescript_180" level="5">
+    <prompt lang="he">x: string[] | null. מה הטיפוס של x בתוך if (typeof x === "object") { }?</prompt>
+    <answer correct="false">string[]</answer>
+    <answer correct="true">string[] | null</answer>
+    <answer correct="false">object</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">typeof null מחזיר "object" ב-JavaScript, ולכן הבדיקה הזאת לא מסירה את null. צריך לבדוק x !== null.</explanation>
+  </question>
+  <question id="prog_typescript_181" level="5">
+    <prompt lang="he">const s = { kind: "circle", r: 1 }; למה draw(s) נכשל אם draw מקבלת איחוד שמובחן לפי kind?</prompt>
+    <answer correct="false">r היה צריך להיות מחרוזת</answer>
+    <answer correct="false">אובייקט לא יכול להיות חבר באיחוד</answer>
+    <answer correct="true">s.kind הורחב ל-string</answer>
+    <answer correct="false">draw דורשת ארגומנט טיפוס</answer>
+    <explanation lang="he">מאפיינים של אובייקט ניתנים לשינוי, ולכן "circle" מורחב ל-string ולא מתאים יותר ל-kind מילולי. הפתרון: as const או סימון טיפוס.</explanation>
+  </question>
+  <question id="prog_typescript_182" level="5">
+    <prompt lang="he">למה const f: () =&gt; void = () =&gt; 42; עובר הידור?</prompt>
+    <answer correct="false">42 מומר ל-undefined</answer>
+    <answer correct="true">טיפוס פונקציה void מתעלם מהתוצאה</answer>
+    <answer correct="false">void הוא כינוי ל-any</answer>
+    <answer correct="false">פונקציות חץ מדלגות על בדיקת טיפוס ההחזרה</answer>
+    <explanation lang="he">טיפוס פונקציה void פירושו שמתעלמים מהתוצאה, ולכן forEach(x =&gt; list.push(x)) עובד אף ש-push מחזירה מספר.</explanation>
+  </question>
+  <question id="prog_typescript_183" level="5">
+    <prompt lang="he">interface D { [k: string]: number; name: string } מה קורה?</prompt>
+    <answer correct="false">name הופך למספר</answer>
+    <answer correct="false">ה-index signature נזנח</answer>
+    <answer correct="true">שגיאה: name חייב להתאים לאינדקס number</answer>
+    <answer correct="false">name הופך לאופציונלי</answer>
+    <explanation lang="he">כל מאפיין עם שם חייב להתאים לטיפוס של index signature מחרוזות. טיפוס אינדקס number | string פותר זאת.</explanation>
+  </question>
+  <question id="prog_typescript_184" level="5">
+    <prompt lang="he">באיזה סדר כדאי בדרך כלל לכתוב חתימות overload?</prompt>
+    <answer correct="false">לפי סדר האלף-בית של שמות הפרמטרים</answer>
+    <answer correct="false">הסדר לא משנה</answer>
+    <answer correct="false">הכללית ביותר ראשונה</answer>
+    <answer correct="true">הספציפית ביותר ראשונה</answer>
+    <explanation lang="he">TypeScript בוחרת את חתימת ה-overload הראשונה שמתאימה לקריאה, ולכן חתימה כללית שנכתבה ראשונה תסתיר את הספציפיות.</explanation>
+  </question>
+  <question id="prog_typescript_185" level="5">
+    <prompt lang="he">מה אומר ה-! ב-let count!: number; ל-TypeScript?</prompt>
+    <answer correct="false">count לעולם לא יהיה אפס</answer>
+    <answer correct="true">count יקבל ערך לפני שיקראו אותו</answer>
+    <answer correct="false">count הוא קבוע</answer>
+    <answer correct="false">count יכול להכיל null עד שיקבל ערך</answer>
+    <explanation lang="he">definite assignment assertion מבטל את הבדיקה של שימוש לפני הצבה, לערכים שמוצבים בדרך ש-tsc לא יכול לעקוב אחריה.</explanation>
+  </question>
+  <question id="prog_typescript_186" level="5">
+    <prompt lang="he">function f(this: HTMLElement, e: Event) {} כמה ארגומנטים מעבירים בקריאה?</prompt>
+    <answer correct="false">שניים: האלמנט והאירוע</answer>
+    <answer correct="false">אפס, שניהם מוזרקים</answer>
+    <answer correct="false">תלוי ב-target</answer>
+    <answer correct="true">אחד, האירוע</answer>
+    <explanation lang="he">פרמטר this רק מגדיר את הטיפוס של this בתוך הפונקציה. הוא נמחק, ולכן מעבירים רק את e.</explanation>
+  </question>
+  <question id="prog_typescript_187" level="5">
+    <prompt lang="he">ב-f(x: string | number), האם const ok = typeof x === "string"; if (ok) x.trim(); עובר?</prompt>
+    <answer correct="false">לא, הבדיקה חייבת להיכתב ישירות בתוך ה-if</answer>
+    <answer correct="false">רק אם ל-ok יש סימון boolean</answer>
+    <answer correct="false">לא, trim דורשת any</answer>
+    <answer correct="true">כן, TypeScript עוקבת אחרי הבדיקה השמורה</answer>
+    <explanation lang="he">מאז TypeScript 4.4, בדיקה שנשמרה ב-const מצמצמת את הטיפוס כשבודקים את ה-const, כל עוד לא מציבים ב-x ערך חדש.</explanation>
+  </question>
+  <question id="prog_typescript_188" level="5">
+    <prompt lang="he">f: ((a: string) =&gt; void) | ((a: number) =&gt; void). מה נותן f("x")?</prompt>
+    <answer correct="false">קריאה לגרסת המחרוזת</answer>
+    <answer correct="false">זה עובר, a הוא string | number</answer>
+    <answer correct="true">שגיאה: הפרמטר הוא never</answer>
+    <answer correct="false">קריאה לשתי הפונקציות</answer>
+    <explanation lang="he">TypeScript לא יודעת איזו פונקציה נמצאת ב-f, ולכן הארגומנט חייב להתאים לשתיהן: string &amp; number, כלומר never.</explanation>
+  </question>
+  <question id="prog_typescript_189" level="5">
+    <prompt lang="he">מה עושה { [K in keyof T]: T[K] } ל-modifiers של optional ו-readonly ב-T?</prompt>
+    <answer correct="false">מסיר את שניהם</answer>
+    <answer correct="false">מסיר רק את readonly</answer>
+    <answer correct="true">שומר את שניהם</answer>
+    <answer correct="false">הופך הכול לאופציונלי</answer>
+    <explanation lang="he">mapped type על keyof T הוא הומומורפי: הוא מעתיק את ה-modifiers של כל מאפיין, אלא אם משנים אותם במפורש.</explanation>
+  </question>
+  <question id="prog_typescript_190" level="5">
+    <prompt lang="he">interface I { m(x: number): void } class C implements I { m(x) {} } מה הטיפוס של x?</prompt>
+    <answer correct="false">number, מתוך I</answer>
+    <answer correct="false">unknown</answer>
+    <answer correct="false">never</answer>
+    <answer correct="true">any מרומז, שגיאה במצב strict</answer>
+    <explanation lang="he">implements רק בודק את המחלקה בדיעבד. הוא לא נותן טיפוסים לפרמטרים של המחלקה, ולכן ל-x צריך טיפוס משלו.</explanation>
+  </question>
+  <question id="prog_typescript_191" level="5">
+    <prompt lang="he">class A { private x = 1 } class B { private x = 1 } אפשר להציב B במשתנה מסוג A?</prompt>
+    <answer correct="false">כן, כי המבנים של שתי המחלקות זהים</answer>
+    <answer correct="false">כן, אם שתיהן מיוצאות</answer>
+    <answer correct="false">רק אם x ציבורי ב-B</answer>
+    <answer correct="true">לא, האיברים הפרטיים שלהן שונים</answer>
+    <explanation lang="he">איברים private ו-protected תואמים רק אם הם מגיעים מאותה הצהרה, וזה הופך מחלקות כאלה לנומינליות.</explanation>
+  </question>
+  <question id="prog_typescript_192" level="5">
+    <prompt lang="he">type N&lt;S&gt; = S extends `${infer X extends number}` ? X : never; מה זה N&lt;"42"&gt;?</prompt>
+    <answer correct="false">"42"</answer>
+    <answer correct="false">number</answer>
+    <answer correct="true">42</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">infer X extends number (מ-TypeScript 4.7) מפרש את הטקסט שהותאם כטיפוס מספרי מילולי, ולכן "42" הופך ל-42.</explanation>
+  </question>
+  <question id="prog_typescript_193" level="5">
+    <prompt lang="he">interface O { a?: number; b?: string } const v = { c: 1 }; const o: O = v; מה התוצאה?</prompt>
+    <answer correct="true">שגיאה: אין מאפיינים משותפים עם O</answer>
+    <answer correct="false">זה עובר, כי כל המאפיינים של O אופציונליים</answer>
+    <answer correct="false">זה עובר, c נמחק</answer>
+    <answer correct="false">שגיאה: a חסר</answer>
+    <explanation lang="he">טיפוס שכל המאפיינים שלו אופציונליים הוא weak type, ו-TypeScript דוחה ערך שאין לו אף אחד מהם.</explanation>
+  </question>
+  <question id="prog_typescript_194" level="5">
+    <prompt lang="he">איזה ערך אפשר להציב ב-{} אבל לא ב-object?</prompt>
+    <answer correct="false">[]</answer>
+    <answer correct="false">{ a: 1 }</answer>
+    <answer correct="true">"text"</answer>
+    <answer correct="false">() =&gt; 1</answer>
+    <explanation lang="he">object פירושו כל ערך שאינו פרימיטיבי. {} מקבל גם ערכים פרימיטיביים כמו מחרוזות ומספרים.</explanation>
+  </question>
+  <question id="prog_typescript_195" level="5">
+    <prompt lang="he">עם module: nodenext, איך קובץ ES module מייבא את ./util.ts בהגדרות ברירת המחדל?</prompt>
+    <answer correct="true">import { f } from "./util.js";</answer>
+    <answer correct="false">import { f } from "./util";</answer>
+    <answer correct="false">import { f } from "./util.ts";</answer>
+    <answer correct="false">import { f } from "util";</answer>
+    <explanation lang="he">Node.js דורש נתיב קובץ מלא ב-ES modules, וקובץ הפלט הוא util.js, ולכן כותבים .js. ייבוא של ./util.ts דורש אפשרויות נוספות.</explanation>
+  </question>
+  <question id="prog_typescript_196" level="5">
+    <prompt lang="he">האם האפשרות paths ב-tsconfig.json משנה את נתיבי ה-import ב-JavaScript שנוצר?</prompt>
+    <answer correct="false">כן, תמיד</answer>
+    <answer correct="false">כן, כש-outDir מוגדר</answer>
+    <answer correct="false">רק בקובצי .d.ts</answer>
+    <answer correct="true">לא, היא משפיעה רק על איתור המודולים</answer>
+    <explanation lang="he">paths אומר ל-tsc איפה למצוא מודולים לצורך הבדיקה. ה-bundler או סביבת הריצה צריכים להיות מוגדרים לפענח את אותם כינויים.</explanation>
+  </question>
+  <question id="prog_typescript_197" level="5">
+    <prompt lang="he">o: object. מה הטיפוס של o.name בתוך if ("name" in o) { }?</prompt>
+    <answer correct="false">any</answer>
+    <answer correct="false">string</answer>
+    <answer correct="true">unknown</answer>
+    <answer correct="false">never</answer>
+    <explanation lang="he">מאז TypeScript 4.9 האופרטור in מצמצם את o ל-object &amp; Record&lt;"name", unknown&gt;, ולכן המאפיין קיים אבל הטיפוס שלו unknown.</explanation>
+  </question>
+  <question id="prog_typescript_198" level="5">
+    <prompt lang="he">איזה סוג decorator עדיין דורש experimentalDecorators, כי אין לו מקבילה סטנדרטית?</prompt>
+    <answer correct="false">decorator של מחלקה</answer>
+    <answer correct="false">decorator של מתודה</answer>
+    <answer correct="true">decorator של פרמטר</answer>
+    <answer correct="false">decorator של getter</answer>
+    <explanation lang="he">ה-decorators של TypeScript 5.0 פועלים לפי תקן TC39, שאין בו decorators לפרמטרים. מסגרות שמשתמשות בהם צריכות את האפשרות הישנה.</explanation>
+  </question>
+  <question id="prog_typescript_199" level="5">
+    <prompt lang="he">ב-decorators הסטנדרטיים של TypeScript 5, מה הארגומנט השני של decorator למתודה?</prompt>
+    <answer correct="true">אובייקט context עם kind ו-name</answer>
+    <answer correct="false">ה-property descriptor</answer>
+    <answer correct="false">ה-prototype של המחלקה</answer>
+    <answer correct="false">טיפוסי הפרמטרים של המתודה</answer>
+    <explanation lang="he">decorators סטנדרטיים מקבלים (value, context). הסגנון הישן של experimentalDecorators קיבל (target, key, descriptor).</explanation>
+  </question>
+  <question id="prog_typescript_200" level="5">
+    <prompt lang="he">מה מאפשר declare module "*.svg" { const url: string; export default url; }?</prompt>
+    <answer correct="true">ייבוא קובצי .svg עם טיפוס string</answer>
+    <answer correct="false">הידור קובצי SVG ל-JavaScript</answer>
+    <answer correct="false">בדיקת שגיאות בקוד ה-SVG</answer>
+    <answer correct="false">הטמעה של כל SVG בחבילה</answer>
+    <explanation lang="he">הצהרת מודול עם תו כללי נותנת טיפוס לכל ייבוא שמתאים לתבנית, כאן ל-bundler שהופך ייבוא של קבצים לכתובות URL.</explanation>
+  </question>
+</question-bank>

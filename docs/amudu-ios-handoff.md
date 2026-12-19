@@ -44,6 +44,69 @@ product ID, the texts, and fails if anything under `Amudu/` mentions the Google 
 
 When Android changes monetization (`monetization/*`, AdMob, Remove ads, access codes), do not port it; note it here.
 
+## 2026-12-19 sync: Android 5925fa6 (Ready screen, Spud 0.32) and 3ef1ec6 (Spud 0.33)
+
+iOS now matches Android `C:/Projects/MinikAmudu` commit **3ef1ec6** ("Spud 0.33 (33): the owner's playtest report of
+2026-12-18 (Spud-bugs.pdf)"), which includes **5925fa6** ("Ready screen: everyone taps Ready in the game before it
+starts", released as 0.32). This is the new baseline for the next sync. The iOS payment model (`Amudu/Store/`,
+`SpudAccessTests`) is unchanged; neither commit touches Android monetization.
+
+**Ready screen (5925fa6).** The lobby has no Ready button any more: a guest sees "The host will start when everyone has
+joined." Every game (local and online, not practice, not a house player's) opens held still (`AmuduEngine.readyHold`)
+under the Ready screen (`Amudu/UI/ReadyOverlay.swift`, Android `ReadyOverlay.kt`): own portrait (local), each player's
+chip with a tick, the loading line, the yellow Ready button (pop, then pulse), the green "Ready ✓" chip and the waiting
+line. Online, the rules of `Amudu/Online/ReadyGate.swift` (Android `ReadyGate.kt`, `ReadyNames`) decide who is waited
+for; after 60 s the host is asked (Keep waiting / Start now); a host who does not answer in 60 s hands the host role to
+the next ready player; players left out are sent home with "The host started without you...". `OnlineRoom` writes the
+same fields as Android (`readyStep`, `joinedAt`, `playReady`, `meta/readyGate`), checked by
+`Tests/AmuduFirebase/ready-rules-test.cjs` (Android's file, byte-identical): no rules change to deploy. New texts:
+`Amudu/Text/SpudReadyText.swift` (six languages).
+
+**Playtest report of 2026-12-18 (3ef1ec6), item by item:**
+1. Nicknames: never the same word twice in a match, in either gender form (`Words.taken`, `assigned`,
+   `uniqueSuggestion(female:)`, `choicesFor`, `fallback`; the engine's `propose` and `OnlineRoom`'s huddle reject a
+   taken word); house players get their own gender's form about 85% of the time (`AmuduCharacters.isFemale`).
+2. Nicknames are shown by default; a saved "choose from a list" moves to "shown" once (`amudu.nicknameShown_<rules>`).
+   Guessing has the title "Guess the nickname!" (above the list) and a countdown. For the first 3 games
+   (`amudu.setupHintGames`) the setup shows blue pointers to Environment and Advanced rules and a green one to Throw
+   mode, which now sits right after the ball (`Amudu/UI/SetupHint.swift`).
+3. Start button: "Start with house players only".
+4. Every Spud dialog: the title on the X's row; the pause dialog's End game is red and Return to game blue
+   (`dangerPositive`); two side-by-side buttons shrink together (`SpudDialog.sideBySideSize`, at least 14 pt); labels are
+   centred on their letters' bodies (`FamilyKit.Lettering`: Latin languages on the capital height, others on the rows
+   holding at least 35% of the fullest row's ink). Spud opts in with `Lettering.latinLabels`; the other apps sharing
+   `Family/` keep the old centring.
+5. "Tap a player to choose them."
+6. Mia is said מיה from the recording `Amudu/Audio/spud_name_mia_he.mp3` (`SpokenNames.split`, `HebrewStopCalls.playName`;
+   only Gaya still uses the English voice for the Hebrew call); the thrower gets no catch prompt and no buttons.
+7. The pick-up prompt names the button; the called player has one button (Catch, then Pick up).
+8. Landscape zooms in on your own catch sooner (`SpudReceptionZoom`); the name-call catch reach is 0.88
+   (`CALL_CATCH_EXTRA`).
+9. Andromeda: a failed catch says why (`pickup_early`, `pickup_late`, `pickup_far`, `pickup_slipped`) with a tip; the
+   high arc runs faster above 5 m on the same path (`CallLob.timeWarp`, also on guests); steps left without ".0"
+   (`Amudu/Core/StepCount.swift`); clearer catch wording.
+10. Players & scores: title and X, two or three columns in landscape, on screen at least 3.6 s before the vote.
+11. "Sahar needs to pick up the ball." (no word about contact).
+12. A ball that touched the ground is never caught; online, a guest never shows a bounce the host has not reported, never
+    steps the ball back, and rejoins the clock smoothly (`SnapshotPlayback`, `MotionState`).
+Also: the funny-word list has its title. New texts: `Amudu/Text/SpudPlaytestText.swift` (six languages).
+
+Tests: `PlaytestDecemberTests` (Android `PlaytestDecemberTest`, 11), `ReadyGateTests` (Android `ReadyGateTest`, 10), the
+Andromeda warp in `OnlineNovemberTests` (Android `MotionStateTest`) and reach 0.88 in `RevisionTests`. QA scenes for the
+iOS Run Check (`MinikScreenshotScene` = `spudqa.<scene>`): `game.ready`, `game.readyhost`, `game.pause`, `game.scores`,
+`game.guess`, `game.steps`, `game.pickup`, `game.miss`, `game.thrower`, `lobby.guest`, `setup.scroll<percent>`. Store
+and QA captures skip the Ready screen unless the scene name contains ".ready".
+
+### Deliberate differences 2026-12-19
+
+- The dialog close button stays the Minik red X picture (`minik_close`, bug report 2026-11-22); Android draws an X.
+- iOS has no ads, so `ArenaView.readyWaiting` (Android: no ad break while the Ready screen is up) is kept but unused.
+- Latin labels are detected from the app language (SwiftUI's text layout does not expose the string); Android checks
+  each label's letters.
+- The adult gate's title also shares the X row (one dialog panel on iOS); Android's adult gate keeps its own close row.
+- Not ported: the device tests (`ReadyDeviceTest`, `ReadyOnlineDeviceTest`, `PlaytestDecemberDeviceTest`) and the debug
+  intents (`qaReadySeconds` and the other QA extras); the QA scenes above replace them for screenshots.
+
 ## 2026-11-19 sync
 
 iOS now matches Android `C:/Projects/MinikAmudu` commit **372c448** ("Refresh SPUD 0.29 store media and verify environment
@@ -309,8 +372,8 @@ Source: Android project `C:/Projects/MinikAmudu` (read-only; state of 2026-10-12
 - **Touch**: Android pointer semantics mapped to UIKit — first finger = `ACTION_DOWN`; the primary finger lifting while
   another stays down = `ACTION_POINTER_UP` (cancels); last finger up = `ACTION_UP`. `postDelayed` → main-queue work items.
 - **Sounds and speech**: AVAudioPlayer pools (3 per sound, volume 0.7, `.ambient` session so the silent switch is
-  honored); AVSpeechSynthesizer with the phone-language voice, US English for Hindi "STOP!" and for Hebrew Mia/Gaya before
-  renaming (Android's rules). Android has no haptics, so none were added.
+  honored); AVSpeechSynthesizer with the phone-language voice, US English for Hindi "STOP!" and for Hebrew Gaya before
+  renaming (Android's rules; Mia and Minik are played from their Hebrew recordings since 3ef1ec6). Android has no haptics, so none were added.
 - **Screen**: kept awake like Android `FLAG_KEEP_SCREEN_ON`. Pages are portrait; a game uses the saved battle
   orientation (any orientation until ↻ is tapped, then portrait or landscape, remembered), and the result page keeps the
   game's orientation — Android's `requestedOrientation` rules, done with `requestGeometryUpdate` and an app delegate

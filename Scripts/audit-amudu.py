@@ -78,6 +78,14 @@ KOTLIN_SOURCES = [
     "app/src/main/java/com/appsbybros/minik/ui/SpudSpinnerAlignment.kt",
     "app/src/main/java/com/appsbybros/minik/world/AirborneFraming.kt",
     "app/src/main/java/com/appsbybros/minik/world/TightFraming.kt",
+    # 2026-12-19: the Ready step (5925fa6) and the playtest report of 2026-12-18 (3ef1ec6).
+    "app/src/main/java/com/appsbybros/minik/amudu/ReadyGate.kt",
+    "app/src/main/java/com/appsbybros/minik/amudu/ReadyOverlay.kt",
+    "app/src/main/java/com/appsbybros/minik/amudu/SpudReadyText.kt",
+    "app/src/main/java/com/appsbybros/minik/amudu/SpudPlaytestText.kt",
+    "app/src/main/java/com/appsbybros/minik/amudu/SetupHint.kt",
+    "app/src/main/java/com/appsbybros/minik/amudu/SpokenNames.kt",
+    "app/src/main/java/com/appsbybros/minik/amudu/core/StepCount.kt",
 ]
 
 # Android-only literals: debug QA intents/files, ads/billing/parent gate, Android framework identifiers.
@@ -230,6 +238,13 @@ ANDROID_ONLY_2026_11 = {
     "android",
     "alertTitle",
     "Deprecated in Java",
+}
+
+# 2026-12-19 sync (Android 5925fa6 + 3ef1ec6): preference names (iOS adds "amudu."), test tags of the device tests, the
+# miss reason code built by concatenation ("pickup_" + reason) and a logcat line.
+ANDROID_ONLY_2026_12 = {
+    "nicknameShown_", "setupHintGames", "setup-hint-title", "guess-countdown", "score-grid", "score-row", "pickup_{}",
+    "name from the recording", "dialog-close", "dialog-title", "setup-hint",
 }
 
 
@@ -404,7 +419,7 @@ def check_strings(android):
     for rel in KOTLIN_SOURCES:
         path = os.path.join(android, rel)
         for text in literals(path, decode_kotlin):
-            if text in EXCLUDED_EXACT or text in EQUIVALENT or text in ANDROID_ONLY_2026_11 or text in IOS_REWORDED_2026_11_22 or any(x in text for x in EXCLUDED_SUBSTRINGS):
+            if text in EXCLUDED_EXACT or text in EQUIVALENT or text in ANDROID_ONLY_2026_11 or text in ANDROID_ONLY_2026_12 or text in IOS_REWORDED_2026_11_22 or any(x in text for x in EXCLUDED_SUBSTRINGS):
                 continue
             if len(text) <= 1:
                 continue

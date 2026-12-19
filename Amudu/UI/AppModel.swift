@@ -3,7 +3,7 @@ import UIKit
 import StoreKit
 
 /// One player line of the private-room lobby (Android `lobby()` since 2026-11: a portrait, the name, and either the
-/// house player's quality stars or the human's shared points and readiness).
+/// house player's quality stars or the human's shared points; no readiness since 5925fa6).
 struct LobbyPlayer: Identifiable {
     let id: String
     let character: String
@@ -13,25 +13,18 @@ struct LobbyPlayer: Identifiable {
     let qualities: [Int]
     /// Humans: "Points: N · colour" or "Progress not shared".
     let progress: String
-    /// Other humans: "Ready ✓" or "Waiting for Ready"; empty for the player and house players.
-    let readiness: String
 }
 
 struct LobbyState {
     let code: String
     let players: [LobbyPlayer]
     let host: Bool
-    /// Android `uid in ready`.
-    let ready: Bool
     /// Android `players.size >= 2`: the host's Start is enabled.
     let canStart: Bool
-    /// The humans who have not confirmed (the host's Start asks before starting without them).
-    let unready: [String]
     /// Android "{0} players here · {1} free places. At least 2 players are required to start a game."
     let capacityNote: String
     /// Android `lobby(..., gameConfig)`: the room's rule set is shown under the code.
     let mode: String?
-    let onReady: @MainActor () -> Void
     let onStart: @MainActor () -> Void
 }
 
@@ -164,6 +157,10 @@ struct ShareText: Identifiable {
 
         static func ruleConfig(_ r: RuleSet) -> String { return "amudu.ruleConfig_" + r.rawValue }
         static func ruleHouse(_ r: RuleSet) -> String { return "amudu.ruleHouse_" + r.rawValue }
+        /// Android `nicknameShown_<rules>` (3ef1ec6): the one-time move of saved settings to showing nicknames.
+        static func nicknameShown(_ r: RuleSet) -> String { return "amudu.nicknameShown_" + r.rawValue }
+        /// Android `setupHintGames` (3ef1ec6): games started from the setup page, for its pointers.
+        static let setupHintGames = "amudu.setupHintGames"
     }
 
     static let turnChoices = [10, 20, 35, 50, 0]
@@ -204,7 +201,6 @@ struct ShareText: Identifiable {
     @Published private(set) var connectingLeague = false
     @Published private(set) var lobbyState: LobbyState?
     /// Android `button(Ready).setOnClickListener { isEnabled = false; onReady() }` until the lobby is rebuilt.
-    @Published var lobbyReadyPressed = false
     @Published private(set) var results: [ResultRow] = []
     @Published private(set) var resultHeading = ""
     @Published private(set) var resultTitle = ""
@@ -220,6 +216,8 @@ struct ShareText: Identifiable {
     @Published private(set) var hasPracticeSaved = false
     @Published private(set) var gameView: ArenaView?
     @Published private(set) var sceneLoading = false
+    /// Android `readyOverlay` (5925fa6): the Ready screen over a game that has just opened.
+    @Published private(set) var readyOverlay: ReadyOverlay?
     @Published private(set) var rankPoints = 0
     @Published private(set) var journeyStep = 0
     @Published private(set) var journeyOutcome: JourneyOutcome?
@@ -288,6 +286,9 @@ struct ShareText: Identifiable {
         // Bug report 2026-11-22 (1.1, 2.1, 9.3, 10.1, 13): the letters sat low in every button. They are centred on
         // the bright face itself, without the extra 3-point drop.
         FamilyKit.Lettering.opticalOffset = 0
+        // Android 3ef1ec6 (owner, 2026-12-18): labels centre on their letters' bodies; Latin labels between the capital
+        // height and the baseline.
+        FamilyKit.Lettering.latinLabels = { ["en", "es", "nl"].contains(AppText.language) }
         let storedAvatar = d.string(forKey: Keys.avatar) ?? "miniko"
         avatar = AmuduCharacters.exists(storedAvatar) ? storedAvatar : "miniko"
         playerName = d.string(forKey: Keys.name) ?? ""
@@ -366,7 +367,21 @@ struct ShareText: Identifiable {
 
     /// Android `speak(s, english, queued)`: nothing is spoken without a voice for the app language.
     private func speak(_ s: String, english: Bool = false, queued: Bool = false) {
-        if speechReady { audio.speak(s, english: english, queued: queued) }
+        guard speechReady else { return }
+        // Android 3ef1ec6: a recorded name (Minik, Mia) is played, and a nickname after it is said right after the
+        // recording.
+        if !english && hebrew, let (name, rest) = SpokenNames.split(s) {
+            audio.stopSpeech()
+            stopCalls.playName(name)
+            if !rest.isEmpty {
+                _ = afterDelay(Double(SpokenNames.recorded[name] ?? 0) / 1000) { [weak self] in
+                    guard let self, self.speechReady else { return }
+                    self.audio.speak(rest, english: false, queued: false)
+                }
+            }
+            return
+        }
+        audio.speak(s, english: english, queued: queued)
     }
 
     // MARK: Dialogs (Android `GameDialogBuilder` + `SpudDialogStyle`)
@@ -426,6 +441,7 @@ struct ShareText: Identifiable {
         pauseVisible = false
         pauseDialogID = nil
         sceneLoading = false
+        readyOverlay = nil
         hideHuddle()
         dismissRulesDialog()
         dialogs.removeAll()
@@ -918,7 +934,12 @@ struct ShareText: Identifiable {
         requireCall = c?.requireCall ?? (value == .spud)
         stepsAfterCall = c?.stepsAfterCall ?? (value == .spud ? 4 : 0)
         actionSeconds = c?.actionSeconds ?? 30
-        nicknameAnswer = c?.nicknameAnswer ?? .choices
+        // Nicknames are shown by default; guessing is a choice (owner, 2026-12-18, Android 3ef1ec6). Saved settings made
+        // before then hold the old default, so they move to showing once; a later choice to guess is kept.
+        let shownByDefault = Keys.nicknameShown(value)
+        let answer = c?.nicknameAnswer ?? .automatic
+        nicknameAnswer = answer == .choices && !defaults.bool(forKey: shownByDefault) ? .automatic : answer
+        if !defaults.bool(forKey: shownByDefault) { defaults.set(true, forKey: shownByDefault) }
         if let c {
             scene = c.scene
             ball = c.ball
@@ -983,13 +1004,25 @@ struct ShareText: Identifiable {
         persist()
     }
 
-    /// Android "Start": at least one house player is needed.
+    /// Android "Start with house players only" (3ef1ec6; friends join through a private room): at least one house player
+    /// is needed.
     func startFromSetup() {
         if house.isEmpty {
             status(tr("Choose at least one house player.", "בחרו לפחות שחקן בית אחד."))
         } else {
+            countSetupGame()
             startLocal()
         }
+    }
+
+    /// Android `SetupHint` (3ef1ec6): the setup page's pointers show in a player's first `SetupHint.GAMES` games.
+    var setupHintsShown: Bool {
+        return defaults.integer(forKey: Keys.setupHintGames) < SetupHint.GAMES
+    }
+
+    /// Android `countSetupGame()`: one more game started from the setup page; the pointers stop after `SetupHint.GAMES`.
+    private func countSetupGame() {
+        defaults.set(defaults.integer(forKey: Keys.setupHintGames) + 1, forKey: Keys.setupHintGames)
     }
 
     /// Android `startLocal()`: the player and exactly the chosen house players.
@@ -1020,6 +1053,7 @@ struct ShareText: Identifiable {
             if spudHouse.count >= spudPlayers - 1 {
                 status(StoreText.get(.roomFull))
             } else if spudMayStart(spudBall) {
+                countSetupGame()
                 openRoom(nil)
             }
             return
@@ -1028,6 +1062,7 @@ struct ShareText: Identifiable {
             status(tr("Leave at least one place for a friend: remove a house player or increase room capacity (maximum 10).",
                       "השאירו לפחות מקום אחד לחבר: הסירו שחקן בית או הגדילו את מספר המקומות (עד 10)."))
         } else {
+            countSetupGame()
             openRoom(nil)
         }
     }
@@ -1114,6 +1149,29 @@ struct ShareText: Identifiable {
                 self.status(FamilyMessages.text("For a wider view, play in landscape.", "לתצוגה רחבה יותר, שחקו במצב אופקי."))
             }
         }
+        // Android (5925fa6) the Ready screen: the game may still be loading or turning, so nothing moves until the player
+        // taps Ready (online: until every player has, see ReadyGate). Practice has its own loading; QA and App Store
+        // pictures skip it unless the scene asks for it.
+        readyOverlay = nil
+        if e.practice == nil, let me = e.actor(uid)?.member, !me.bot, !SpudScreenshot.skipsReady,
+           network?.readyGateOpen() ?? true {
+            if network == nil { e.readyHold = true }
+            let overlay = ReadyOverlay(online: network != nil, ownCharacter: me.character)
+            readyOverlay = overlay
+            view.readyWaiting = true
+            view.onFirstFrame = { [weak self, weak view, weak overlay] in
+                guard let self, let view, self.gameView === view else { return }
+                overlay?.sceneLoaded()
+            }
+            if let network {
+                network.attachReady(overlay)
+            } else {
+                overlay.onReady = { [weak self, weak e] in
+                    e?.readyHold = false
+                    self?.readyDone()
+                }
+            }
+        }
         if e.practice != nil {
             // Android shows a spinner until the world's first frame, then starts the practice.
             sceneLoading = true
@@ -1127,6 +1185,33 @@ struct ShareText: Identifiable {
             sceneLoading = false
             view.start()
         }
+    }
+
+    /// Android `readyDone()` (5925fa6): everyone is ready (or the host started without the rest): the Ready screen fades
+    /// and the game runs.
+    func readyDone() {
+        guard let overlay = readyOverlay else {
+            gameView?.readyWaiting = false
+            return
+        }
+        overlay.close()
+        gameView?.readyWaiting = false
+        _ = afterDelay(0.24) { [weak self, weak overlay] in
+            guard let self, let overlay, self.readyOverlay === overlay else { return }
+            self.readyOverlay = nil
+        }
+    }
+
+    /// Android `leftOutOfGame(code)` (5925fa6): the host started the game without this player.
+    func leftOutOfGame(_ code: String) {
+        forgetRoom(code)
+        online?.close()
+        online = nil
+        readyOverlay = nil
+        gameView?.stop()
+        gameView = nil
+        home()
+        status(tr("The host started without you. Join the next game when you are ready.", "המארח התחיל בלעדיכם. אפשר להצטרף למשחק הבא כשתהיו מוכנים."))
     }
 
     /// Android `view.onChoose`: SPUD and players without a nickname are called directly; otherwise the room's
@@ -1150,32 +1235,47 @@ struct ShareText: Identifiable {
             }
             names = Kotlin.stableSorted(names) { Kotlin.less($0, $1) }
             let target = a.member.id
-            let request = SpudDialogStyle.make(title: tr("Choose the nickname", "בחירת הכינוי"), items: names,
+            // Android 3ef1ec6: "Guess the nickname!" with the time left above the list.
+            let request = SpudDialogStyle.make(title: tr("Guess the nickname!", "נחשו את הכינוי!"), items: names,
                                                onItem: { [weak view] i in
                                                    guard let view, i < names.count else { return }
                                                    view.command(.select(target: target, typedName: names[i]))
-                                               })
-            showDialog(request)
+                                               }, bodyFirst: true)
+            guessCountdown(showDialog(request), e)
         case .typed:
             let target = a.member.id
             let field = SpudDialogField(placeholder: tr("Type the nickname", "כתבו את הכינוי"), capitalization: .never)
-            let request = SpudDialogStyle.make(title: tr("Type the nickname", "כתבו את הכינוי"),
+            let request = SpudDialogStyle.make(title: tr("Guess the nickname!", "נחשו את הכינוי!"),
                                                message: tr("An incorrect nickname adds one penalty.", "כינוי שגוי מוסיף נקודת חובה אחת."),
                                                field: field,
                                                positive: (tr("Call", "קריאה"), { [weak self, weak view] in
                                                    guard let self, let view else { return }
                                                    view.command(.select(target: target, typedName: self.dialogInput))
                                                }))
-            showDialog(request)
+            guessCountdown(showDialog(request), e)
         }
+    }
+
+    /// Android `guessCountdown` (3ef1ec6): the time left to guess, while the thrower has a timer (owner, 2026-12-18); the
+    /// dialog closes when the turn moves on.
+    private func guessCountdown(_ id: UUID, _ e: AmuduEngine) {
+        guessTick(id, e, thrower: e.thrower, turn: e.turn)
+    }
+
+    private func guessTick(_ id: UUID, _ e: AmuduEngine, thrower: String, turn: Int) {
+        guard let index = dialogs.firstIndex(where: { $0.id == id }) else { return }
+        if gameView?.engine !== e || e.phase != .circle || e.thrower != thrower || e.turn != turn {
+            dismissDialog(id)
+            return
+        }
+        let seconds = e.countdownSeconds()
+        let text: String? = seconds < 0 ? nil : tr("\(seconds) seconds left", "נותרו \(seconds) שניות")
+        if dialogs[index].countdown != text { dialogs[index].countdown = text }
+        _ = afterDelay(0.2) { [weak self] in self?.guessTick(id, e, thrower: thrower, turn: turn) }
     }
 
     var sayPhrases: [String] {
         return hebrew ? Words.phrasesHe : Words.phrasesEn.map { AppText.t($0) }
-    }
-
-    var funnyWords: [String] {
-        return hebrew ? Words.he : Words.en
     }
 
     private func event(_ e: GameEvent) {
@@ -1191,7 +1291,8 @@ struct ShareText: Identifiable {
         switch e.kind {
         case "call":
             guard let engine = gameView?.engine, let a = engine.actor(engine.called) else { return }
-            let english = hebrew && a.member.bot && a.suffixes.isEmpty && (a.member.character == "mia" || a.member.character == "gaya")
+            // Gaya's name is said in English; Mia's is a Hebrew recording (SpokenNames, owner 2026-12-18, Android 3ef1ec6).
+            let english = hebrew && a.member.bot && a.suffixes.isEmpty && a.member.character == "gaya"
             speak(english ? AmuduCharacters.get(a.member.character).en : a.fullName(hebrew: hebrew), english: english)
         case "renamed":
             if e.actor != localId {
@@ -1295,7 +1396,7 @@ struct ShareText: Identifiable {
         let resume: @MainActor () -> Void = { [weak self] in self?.resumeFromPause() }
         let request = SpudDialogStyle.make(title: tr("Take a break", "זמן להפסקה"), message: message, positive: positive,
                                            negative: (practice ? tr("Return to practice", "חזרה לאימון") : tr("Return to game", "חזרה למשחק"), resume),
-                                           keepBack: true, onCancel: resume)
+                                           keepBack: true, onCancel: resume, dangerPositive: true)
         dismissDialog(pauseDialogID)
         pauseDialogID = showDialog(request)
         pauseVisible = true
@@ -1383,11 +1484,28 @@ struct ShareText: Identifiable {
                       name: RuleText.name(a, localId) + (!a.active ? " · " + RuleText["watching"] : ""),
                       score: RuleText.score(a, e.config.rules))
         }
+        // Android 3ef1ec6: it stays at least `scoresMinimum` once open, even when play moves on first (owner, 2026-12-18:
+        // about one second in portrait); Continue still closes it at once.
+        scoresUntil = uptimeSeconds() + AppModel.scoresMinimum
         startDialogTimer(0.15)
     }
 
     func closeScores() {
         statusRows = nil
+    }
+
+    /// Android `SCORES_MINIMUM_MS`: Players & Points stays open this long (a 0.3 s opening, then at least three seconds
+    /// to read).
+    static let scoresMinimum = 3.6
+    private var scoresUntil = 0.0
+
+    private func uptimeSeconds() -> Double {
+        return ProcessInfo.processInfo.systemUptime
+    }
+
+    /// Android `scoresHeld()`.
+    private func scoresHeld() -> Bool {
+        return statusRows != nil && uptimeSeconds() < scoresUntil
     }
 
     /// Android `showReturnVote()`: a spectator asked to return; active humans vote while play is paused.
@@ -1425,7 +1543,7 @@ struct ShareText: Identifiable {
             dismissRulesDialog()
             return
         }
-        if statusRows != nil && e.phase != .resolve { statusRows = nil }
+        if statusRows != nil && (e.phase == .finished || (e.phase != .resolve && !scoresHeld())) { statusRows = nil }
         if var vote = returnVote {
             if e.phase != .returnVote {
                 returnVote = nil
@@ -1454,6 +1572,11 @@ struct ShareText: Identifiable {
     /// their vote). The dialog can be closed; that huddle then stays closed.
     func showHuddle() {
         guard let e = gameView?.engine, e.phase == .huddle, huddle == nil, dismissedHuddle != e.huddleSerial else { return }
+        // Android 3ef1ec6: Players & Points is still being read; the nickname vote opens right after it.
+        if scoresHeld() {
+            _ = afterDelay(0.2) { [weak self] in self?.showHuddle() }
+            return
+        }
         dismissDialog(nicknameWordsID)
         nicknameWordsID = nil
         // The nickname target and anyone watching see only the neutral pause in the arena.
@@ -1523,12 +1646,14 @@ struct ShareText: Identifiable {
         if value.utf16.count > 24 { huddleInput = String(decoding: Array(value.utf16.prefix(24)), as: UTF16.self) }
     }
 
-    /// Android: Suggest is enabled for one valid word that nobody has proposed yet.
+    /// Android: Suggest is enabled for one valid word that nobody has proposed yet and no player has in this match
+    /// (3ef1ec6).
     var canSuggestNickname: Bool {
         let word = Kotlin.trim(huddleInput)
         guard Words.validSuggestion(word) else { return false }
         let key = Words.normalize(word)
-        return !(huddle?.proposals ?? []).contains { Words.normalize($0.name) == key }
+        if (huddle?.proposals ?? []).contains(where: { Words.normalize($0.name) == key }) { return false }
+        return !Words.taken(word, Words.assigned(gameView?.engine.actors ?? []))
     }
 
     /// Android "New nickname: " + (suffixes + word).
@@ -1551,11 +1676,14 @@ struct ShareText: Identifiable {
     }
 
     /// Android "Funny-word list": the words nobody has proposed yet.
+    /// Android 3ef1ec6: only words nobody has in this match, in the named player's gender (owner, 2026-12-18).
     func showFunnyWords() {
-        let used = Set((huddle?.proposals ?? []).map { Words.normalize($0.name) })
-        let words = funnyWords.filter { !used.contains(Words.normalize($0)) }
+        let e = gameView?.engine
+        let used = (huddle?.proposals ?? []).map { $0.name } + Words.assigned(e?.actors ?? [])
+        let female = e?.actor(e?.huddleTarget ?? "").map { AmuduCharacters.isFemale($0.member.character) } ?? false
+        let words = Words.choicesFor(hebrew: hebrew, female: female, used: used)
         dismissDialog(nicknameWordsID)
-        let request = SpudDialogStyle.make(title: "", items: words, onItem: { [weak self] i in
+        let request = SpudDialogStyle.make(title: tr("Funny-word list", "רשימת מילים מצחיקות"), items: words, onItem: { [weak self] i in
             guard let self, i < words.count else { return }
             self.huddleInput = words[i]
         })
@@ -1606,11 +1734,11 @@ struct ShareText: Identifiable {
         }
     }
 
-    /// Android `lobby()` (2026-11): one line per player with a portrait, the house players' quality stars or the
-    /// humans' shared progress and readiness; Ready for guests; the host's Start asks before leaving out unready players.
-    func lobby(code: String, players: [Member], ready: Set<String>, uid: String, host: Bool,
-               onReady: @escaping @MainActor () -> Void, onStart: @escaping @MainActor () -> Void, gameConfig: GameConfig? = nil) {
-        // A changed roster/readiness invalidates the old confirmation and its captured players.
+    /// Android `lobby()` (5925fa6): the private room before the game, one line per player with a portrait and the house
+    /// players' quality stars or the humans' shared progress. The host's Start opens the game for everyone; each player
+    /// then taps Ready in the game itself (`ReadyGate`), so there is no Ready here.
+    func lobby(code: String, players: [Member], uid: String, host: Bool, onStart: @escaping @MainActor () -> Void,
+               gameConfig: GameConfig? = nil) {
         dismissDialog(lobbyWaitDialogID)
         lobbyWaitDialogID = nil
         defaults.set(code, forKey: Keys.room)
@@ -1619,10 +1747,8 @@ struct ShareText: Identifiable {
         for m in players {
             var title = m.displayName(hebrew: hebrew)
             if m.id == uid { title += tr(" · You", " · אתם") }
-            if !m.bot && ready.contains(m.id) { title += " ✓" }
             var qualities: [Int] = []
             var progress = ""
-            var readiness = ""
             if m.bot {
                 let q = AmuduCharacters.get(m.character).qualities
                 qualities = [q.accuracy, q.power, q.speed, q.catching, q.jumping]
@@ -1634,46 +1760,24 @@ struct ShareText: Identifiable {
                 } else {
                     progress = tr("Progress not shared", "ההתקדמות לא שותפה")
                 }
-                if m.id != uid {
-                    readiness = ready.contains(m.id) ? tr("Ready ✓", "מוכנים ✓") : tr("Waiting for Ready", "ממתינים לאישור מוכנות")
-                }
             }
             lines.append(LobbyPlayer(id: m.id, character: m.character, title: title, bot: m.bot, qualities: qualities,
-                                     progress: progress, readiness: readiness))
+                                     progress: progress))
         }
-        let unready = players.filter { !$0.bot && $0.id != uid && !ready.contains($0.id) }.map { $0.displayName(hebrew: hebrew) }
         let capacity = gameConfig?.participants ?? count
         let note = tr("{0} players here · {1} free places. At least 2 players are required to start a game.",
                       "{0} שחקנים כאן · {1} מקומות פנויים. צריך לפחות 2 שחקנים כדי להתחיל משחק.")
             .replacingOccurrences(of: "{0}", with: String(players.count))
             .replacingOccurrences(of: "{1}", with: String(max(capacity - players.count, 0)))
-        lobbyReadyPressed = false
-        lobbyState = LobbyState(code: code, players: lines, host: host, ready: ready.contains(uid), canStart: players.count >= 2,
-                                unready: unready, capacityNote: note, mode: gameConfig.map { RuleText.mode($0.rules) },
-                                onReady: onReady, onStart: onStart)
+        lobbyState = LobbyState(code: code, players: lines, host: host, canStart: players.count >= 2, capacityNote: note,
+                                mode: gameConfig.map { RuleText.mode($0.rules) }, onStart: onStart)
         if screen != .lobby { screen = .lobby }
     }
 
-    func lobbyReady() {
-        guard let state = lobbyState, !lobbyReadyPressed else { return }
-        lobbyReadyPressed = true
-        state.onReady()
-    }
-
-    /// Android host Start: with unready players, "Waiting for players" asks whether to start without them.
+    /// Android host Start (5925fa6): opens the game for everyone; the Ready screen there waits for the others.
     func lobbyStart() {
         guard let state = lobbyState, state.canStart else { return }
-        if state.unready.isEmpty {
-            state.onStart()
-            return
-        }
-        if lobbyWaitDialogID != nil, dialogs.contains(where: { $0.id == lobbyWaitDialogID }) { return }
-        let request = SpudDialogStyle.make(title: tr("Waiting for players", "ממתינים לשחקנים"),
-                                           message: state.unready.joined(separator: ", ") + "\n" +
-                                               tr("These players have not confirmed. Start without them?", "השחקנים האלה עדיין לא אישרו מוכנות. להתחיל בלעדיהם?"),
-                                           positive: (tr("Start anyway", "להתחיל בלעדיהם"), { [weak self] in self?.online?.startWithoutUnready() }),
-                                           negative: (tr("Wait", "נחכה"), {}))
-        lobbyWaitDialogID = showDialog(request)
+        state.onStart()
     }
 
     /// Android lobby back: leave the lobby and return to the setup page.
@@ -1873,18 +1977,136 @@ extension AppModel {
         case "game.paint": playStoreMatch(.park, .paint, .noon, mode: .easy, toss: false)
         case "play.park": playStoreMatch(.park, .beach, .noon)
         case "play.paint": playStoreMatch(.park, .paint, .noon)
-        default: break
+        // The screens of Android 5925fa6 and 3ef1ec6 (the Ready screen and the playtest report of 2026-12-18).
+        case "game.ready": playStoreMatch(.park, .beach, .noon, mode: .easy, toss: false)
+        case "game.readyhost": qaReadyHost()
+        case "game.pause": qaMatch { [weak self] _, _ in self?.back() }
+        case "game.scores": qaMatch { [weak self] e, _ in self?.qaScores(e) }
+        case "game.guess": qaGuess()
+        case "game.steps": qaMatch { e, _ in
+            e.phase = .aim
+            e.thrower = "p0"
+            e.ball = Ball(e.actor("p0")!.position, 1.1, V.zero, 0, "p0")
+            e.stepRemaining = 1.5 * min(e.config.width, e.config.depth) * e.config.stepLengthFraction
         }
+        case "game.pickup": qaMatch { [weak self] e, _ in self?.qaPickup(e, reason: "") }
+        case "game.miss": qaMatch { [weak self] e, _ in self?.qaPickup(e, reason: "pickup_early") }
+        case "game.thrower": qaMatch { e, _ in
+            guard let target = e.actor("house0") else { return }
+            e.phase = .flight
+            e.thrower = "p0"
+            e.called = ""
+            e.frozen = true
+            let from = e.actor("p0")!.position
+            e.ball = Ball(from + (target.position - from) * 0.45, 1.6, (target.position - from) * 0.6, 0.5, nil, flightId: "qa")
+        }
+        case "lobby.guest": qaLobbyGuest()
+        default:
+            if scene.hasPrefix("setup.scroll"), let percent = Int(scene.dropFirst("setup.scroll".count)) {
+                openSetup()
+                _ = afterDelay(1.5) { [weak self] in self?.qaScroll(CGFloat(percent) / 100) }
+            }
+        }
+    }
+
+    /// QA only: a SPUD match held still (`readyHold`) in the state `configure` sets up 1.2 s after it opens.
+    private func qaMatch(rules: RuleSet = .spud, _ configure: @escaping @MainActor (AmuduEngine, ArenaView) -> Void) {
+        playStoreMatch(.park, .beach, .noon, mode: .easy, toss: false, rules: rules)
+        _ = afterDelay(1.2) { [weak self] in
+            guard let self, let view = self.gameView else { return }
+            view.engine.readyHold = true
+            configure(view.engine, view)
+        }
+    }
+
+    private func qaScores(_ e: AmuduEngine) {
+        for (i, a) in e.actors.enumerated() { a.penalties = i % 3 }
+        e.phase = .resolve
+        e.phaseAt = e.time
+        e.statusSerial += 1
+        e.infoActor = "house0"
+        e.infoCode = "tagged"
+        e.infoUntil = e.time + 60
+        showScores()
+    }
+
+    private func qaPickup(_ e: AmuduEngine, reason: String) {
+        guard let me = e.actor("p0") else { return }
+        e.phase = .retrieve
+        e.called = "p0"
+        e.thrower = "house0"
+        e.ball = Ball(me.position + V(1.6, 0.8), 0.23, V.zero, 0, nil, bounces: 2, flightId: "qa")
+        if !reason.isEmpty {
+            e.infoActor = "p0"
+            e.infoCode = reason
+            e.infoUntil = e.time + 60
+        }
+    }
+
+    /// QA only: "Guess the nickname!" with its countdown (nicknames, guessing from a list).
+    private func qaGuess() {
+        nicknameAnswer = .choices
+        actionSeconds = 30
+        qaMatch(rules: .nicknames) { [weak self] e, view in
+            guard let self else { return }
+            let words = self.hebrew ? Words.he : Words.en
+            for (i, a) in e.actors.enumerated() where a.member.id != "p0" { a.suffixes = [words[(i * 7) % words.count]] }
+            e.phase = .circle
+            e.thrower = "p0"
+            e.phaseAt = e.time
+            // The thrower's timer runs only with two people in the game; this match has one, so it is set here.
+            e.actionStage = "toss"
+            e.actionActor = "p0"
+            e.actionDeadline = e.time + 23
+            if let target = e.actor("house1") { view.onChoose?(target) }
+        }
+    }
+
+    /// QA only: the online Ready screen as the host sees it when asked (the room is not real).
+    private func qaReadyHost() {
+        playStoreMatch(.park, .beach, .noon, mode: .easy, toss: false)
+        guard let view = gameView, let me = view.engine.actor("p0") else { return }
+        let overlay = ReadyOverlay(online: true, ownCharacter: me.member.character)
+        readyOverlay = overlay
+        view.engine.readyHold = true
+        let names = ["Noa", "Dan"].map { hebrew ? ($0 == "Noa" ? "נועה" : "דן") : $0 }
+        var players = [ReadyOverlay.Player(id: "p0", name: me.member.name, character: me.member.character, ready: true, you: true)]
+        players.append(ReadyOverlay.Player(id: "f1", name: names[0], character: "kyra", ready: false, you: false))
+        players.append(ReadyOverlay.Player(id: "f2", name: names[1], character: "flare", ready: false, you: false))
+        players.append(ReadyOverlay.Player(id: "f3", name: "Mia", character: "mia", ready: true, you: false))
+        overlay.show(ReadyOverlay.State(meReady: true, players: players, waiting: names, asking: true, canStart: true, hostNow: false))
+        overlay.sceneLoaded()
+    }
+
+    /// QA only: the private-room lobby as a guest sees it (no Ready there since 5925fa6).
+    private func qaLobbyGuest() {
+        let me = Member("p1", playAvatar, AmuduCharacters.get(playAvatar).name(hebrew: hebrew), hebrew: hebrew, points: 120)
+        let host = Member("p0", "kyra", hebrew ? "נועה" : "Noa", hebrew: hebrew, points: 340)
+        let bot = Member("house0", "minik", AmuduCharacters.get("minik").name(hebrew: hebrew), bot: true, hebrew: hebrew)
+        lobby(code: "QA4SPD", players: [host, me, bot], uid: "p1", host: false, onStart: {}, gameConfig: config(6))
+    }
+
+    /// QA only: scrolls the page to `fraction` of its height (the setup page's pointers sit below the pictures).
+    private func qaScroll(_ fraction: CGFloat) {
+        let windows = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
+        func find(_ v: UIView) -> UIScrollView? {
+            if let s = v as? UIScrollView, s.contentSize.height > s.bounds.height + 1 { return s }
+            for child in v.subviews { if let s = find(child) { return s } }
+            return nil
+        }
+        guard let window = windows.first, let s = find(window) else { return }
+        let maxY = max(0, s.contentSize.height + s.adjustedContentInset.bottom - s.bounds.height)
+        s.setContentOffset(CGPoint(x: 0, y: min(maxY, s.contentSize.height * fraction)), animated: false)
     }
 
     /// A six-player SPUD match against the house players. The player throws the ball up and calls Minik's name, so
     /// the capture shows the others running while Minik goes for the catch.
     private func playStoreMatch(_ arena: ArenaScene, _ kind: BallKind, _ light: Daylight, mode: ThrowMode = .standard,
-                                toss: Bool = true) {
+                                toss: Bool = true, rules qaRules: RuleSet = .spud) {
         scene = arena
         ball = kind
         daylight = light
-        rules = .spud
+        rules = qaRules
         requireCall = true
         stepsAfterCall = 4
         freeze = .freeze

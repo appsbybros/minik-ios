@@ -318,7 +318,8 @@ final class RevisionTests: XCTestCase {
         tick(e, 0.1)
         e.command("b", "catch", .catchBall)
         XCTAssertEqual(e.time, e.actor("b")!.catchReadyAt, accuracy: 0.0001)
-        XCTAssertEqual(0.82, e.actor("b")!.catchReach)
+        // .82 until the owner's 2026-12-18 report (a little more reach, Android 3ef1ec6).
+        XCTAssertEqual(0.88, e.actor("b")!.catchReach)
     }
 
     func testSettledBallDoesNotCreateRepeatedGroundContacts() throws {

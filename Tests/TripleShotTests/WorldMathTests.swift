@@ -8,7 +8,12 @@ import XCTest
 //    snapshot's own Kotlin (TripleShotWorldSnapshot.kt, TripleShotWorldMath.kt, TripleShotCourtMeshBuilder.kt,
 //    dd722e5) with the harness work/t-world/harness/WorldGolden.kt; this file is generated from its output by
 //    work/t-world/gen_tests.py. Regenerated for Android 6c38131 (the camera's maximumDistance 26 -> 42 changes the
-//    camera script vectors); the spec-defaults literal below is patched by hand. Hashes use floatToIntBits (`toBits()`), so the NaN sign (x86 0xFFC00000 vs arm64
+//    camera script vectors); the spec-defaults literal below is patched by hand. Regenerated for Android fea74ed by a JVM
+//    harness that compiles the fea74ed Kotlin of these files (with game/NetReaction, PlayerSize, ReboundPhysics) and
+//    prints the values in the order asserted here; the same harness over the 8720cf8 Kotlin printed every previous
+//    value. 58296b9 frames the actors' heads at PlayerSize.scaledM(2.5) = 2.75 m (the solo framing and the camera
+//    script change; the spec 9.6 solo numbers below are the fea74ed results), 1dd9986 moves the pole to
+//    ReboundPhysics.POLE_BEHIND_RIM = 2.6 m (structure, trim and rims) and 33e7e87 builds one net mesh per hoop. Hashes use floatToIntBits (`toBits()`), so the NaN sign (x86 0xFFC00000 vs arm64
 //    0x7FC00000) does not matter.
 
 private func worldState() -> TripleShotPlayerRenderer.State {
@@ -152,7 +157,7 @@ final class TripleShotWorldGoldenTest: XCTestCase {
         XCTAssertNil(ball.owner); XCTAssertEqual(ball.rotation, 0); XCTAssertTrue(ball.inFront)
         let s = TripleShotWorldSnapshot(timeNanos: 0, courtId: "x", teamSize: 1, actors: [], balls: [], hoops: [], atmosphere: .NONE)
         XCTAssertTrue(s.markers.isEmpty); XCTAssertTrue(s.guides.isEmpty)
-        XCTAssertEqual(s.rimShake, 0); XCTAssertEqual(s.netSway, 0); XCTAssertEqual(s.activeHoopIndex, 0)
+        XCTAssertEqual(s.rimShake, 0); XCTAssertTrue(s.nets.isEmpty); XCTAssertEqual(s.activeHoopIndex, 0)
         let spec = TripleShotCameraSpec()
         XCTAssertEqual([spec.fovY, spec.minimumDistance, spec.maximumDistance, spec.elevation], [44, 10.3, 42, 0.43])   // 6c38131 (1ddda77): maximumDistance 26 -> 42
         let camera = TripleShotWorldCamera()
@@ -493,12 +498,12 @@ final class TripleShotWorldGoldenTest: XCTestCase {
                                                    balls: [], hoops: [soloHoop], atmosphere: .NONE),
                     aspect: Float(1080) / 2340, dt: Float(1) / 60)
         XCTAssertEqual([solo.focusX, solo.focusY, solo.focusZ, solo.distance].map { $0.bitPattern },
-                       [0x400C3958, 0x40000000, 0x402449BB, 0x41A9746C])
+                       [0x400C3958, 0x40000000, 0x402449BB, 0x41AA2E3A])
         XCTAssertEqual(solo.view.map { $0.bitPattern }, [
-            0x3F55CD59, 0xBE5E7AC8, 0x3F01593F, 0x00000000,
-            0x00000000, 0x3F6B2DE6, 0x3ECA4114, 0x00000000,
-            0xBF0CCCCC, 0xBEA8EA62, 0x3F4469D8, 0x00000000,
-            0xBED603A0, 0xBF03B138, 0xC1D763BE, 0x3F800000
+            0x3F55CD59, 0xBE5E7AC7, 0x3F01593F, 0x00000000,
+            0x00000000, 0x3F6B2DE6, 0x3ECA4113, 0x00000000,
+            0xBF0CCCCC, 0xBEA8EA61, 0x3F4469D8, 0x00000000,
+            0xBED60380, 0xBF03B138, 0xC1D82E00, 0x3F800000
         ])
         XCTAssertEqual(solo.projection.map { $0.bitPattern }, [
             0x40AB9B23, 0x00000000, 0x00000000, 0x00000000,
@@ -508,18 +513,18 @@ final class TripleShotWorldGoldenTest: XCTestCase {
         ])
         XCTAssertEqual(solo.viewProjection.map { $0.bitPattern }, [
             0x408F51BB, 0xBF09AA01, 0xBF01DDF7, 0xBF01593F,
-            0x00000000, 0x401185B4, 0xBECB109A, 0xBECA4114,
-            0xC03CC43F, 0xBF510A53, 0xBF453360, 0xBF4469D8,
-            0xC00F761D, 0xBFA2F992, 0x41D50BE8, 0x41D763BE
+            0x00000000, 0x401185B4, 0xBECB1099, 0xBECA4113,
+            0xC03CC43F, 0xBF510A51, 0xBF453360, 0xBF4469D8,
+            0xC00F7608, 0xBFA2F992, 0x41D5D6F9, 0x41D82E00
         ])
-        assertProjected(TripleShotWorldMath.project(m: solo.viewProjection, p: soloHoop, width: 1080, height: 2340), 0x444E94EE, 0x446CD3DE)
-        assertProjected(TripleShotWorldMath.project(m: solo.viewProjection, p: soloFoot, width: 1080, height: 2340), 0x430393C7, 0x44B506C7)
+        assertProjected(TripleShotWorldMath.project(m: solo.viewProjection, p: soloHoop, width: 1080, height: 2340), 0x444E4994, 0x446D0E7A)
+        assertProjected(TripleShotWorldMath.project(m: solo.viewProjection, p: soloFoot, width: 1080, height: 2340), 0x43055323, 0x44B4E0B0)
         XCTAssertEqual(solo.focusX, 2.1910, accuracy: 0.001); XCTAssertEqual(solo.focusY, 2, accuracy: 0.001)
-        XCTAssertEqual(solo.focusZ, 2.5670, accuracy: 0.001); XCTAssertEqual(solo.distance, 21.1819, accuracy: 0.001)
+        XCTAssertEqual(solo.focusZ, 2.5670, accuracy: 0.001); XCTAssertEqual(solo.distance, 21.2726, accuracy: 0.001)
         let hoopOnScreen = TripleShotWorldMath.project(m: solo.viewProjection, p: soloHoop, width: 1080, height: 2340)!
-        XCTAssertEqual(hoopOnScreen.first, 826.33, accuracy: 0.01); XCTAssertEqual(hoopOnScreen.second, 947.31, accuracy: 0.01)
+        XCTAssertEqual(hoopOnScreen.first, 825.15, accuracy: 0.01); XCTAssertEqual(hoopOnScreen.second, 948.23, accuracy: 0.01)
         let feetOnScreen = TripleShotWorldMath.project(m: solo.viewProjection, p: soloFoot, width: 1080, height: 2340)!
-        XCTAssertEqual(feetOnScreen.first, 131.58, accuracy: 0.01); XCTAssertEqual(feetOnScreen.second, 1448.21, accuracy: 0.01)
+        XCTAssertEqual(feetOnScreen.first, 133.32, accuracy: 0.01); XCTAssertEqual(feetOnScreen.second, 1447.02, accuracy: 0.01)
 
         // Spec 06 9.6: team landscape 2340x1080, sunset hoops (0, 3.35, -/+7.718), six actors team(700 + 60i, 450 + 80(i%2)).
         let top = TripleShotWorldCoordinates.team(sourceX: 834, sourceY: 304, lift: TripleShotWorldCoordinates.RIM_HEIGHT)
@@ -656,15 +661,15 @@ final class TripleShotWorldGoldenTest: XCTestCase {
             (49, 882397963, [0xBE283843, 0x401F8D03, 0x3F82F4A0], 0x414E0288),
             (99, 1145646796, [0xBE4887CE, 0x402615B4, 0xC00D700F], 0x4169840B),
             (149, -1626513136, [0xBE55570B, 0x4033DA78, 0x3F933720], 0x4185535D),
-            (199, 234380599, [0xBDCAF5EA, 0x4027CACD, 0xC00856B4], 0x41F3A583),
-            (249, 542685856, [0xBE273CB8, 0x4024ED00, 0xBE8F9B58], 0x42054E34),
-            (299, 106071993, [0xBD89B3C9, 0x40283264, 0xBFFF68FF], 0x420E538E),
-            (349, -259722443, [0x3FD52791, 0x402B9FF1, 0xBE44A537], 0x41F1E5FF),
-            (399, -1131341582, [0x3F996913, 0x40221281, 0xBEA2D489], 0x4190CF4E),
-            (449, -1443204488, [0x3EE30AB2, 0x40220D7D, 0xBE70A8BA], 0x417B5C6F),
-            (499, 801464452, [0x3F103905, 0x4034EF26, 0xBEAC2408], 0x41DBB01E),
-            (549, 505241992, [0x3ED5AD45, 0x402C3D1C, 0xBEC01CC2], 0x41F3D309),
-            (599, -1122657524, [0x3ED8B0B4, 0x40263544, 0xBE8077B8], 0x4201AD18),
+            (199, -772350575, [0xBDCAF5EA, 0x4027CACD, 0xC00856B4], 0x41F40B7C),
+            (249, 1986339280, [0xBE273CB8, 0x4024ED00, 0xBE8F9B58], 0x4205883F),
+            (299, 531395012, [0xBD89B3C9, 0x40283264, 0xBFFF68FF], 0x420EA0CB),
+            (349, 1848274043, [0x3FD52791, 0x402B9FF1, 0xBE44A537], 0x41F25E4F),
+            (399, -258468397, [0x3F996913, 0x40221281, 0xBEA2D489], 0x4190F9C3),
+            (449, 60285257, [0x3EE30AB2, 0x40220D7D, 0xBE70A8BA], 0x417B8853),
+            (499, -1107618797, [0x3F103905, 0x4034EF26, 0xBEAC2408], 0x41DC218A),
+            (549, 1869920620, [0x3ED5AD45, 0x402C3D1C, 0xBEC01CC2], 0x41F46E42),
+            (599, -599154034, [0x3ED8B0B4, 0x40263544, 0xBE8077B8], 0x4201F0F3),
         ]
         let camera = TripleShotWorldCamera()
         var hash: Int32 = 1
@@ -682,14 +687,14 @@ final class TripleShotWorldGoldenTest: XCTestCase {
             }
         }
         XCTAssertEqual(next, checkpoints.count)
-        XCTAssertEqual(hash, -1122657524)
+        XCTAssertEqual(hash, -599154034)
         XCTAssertEqual([camera.focusX, camera.focusY, camera.focusZ, camera.distance].map { $0.bitPattern },
-                       [0x3ED8B0B4, 0x40263544, 0xBE8077B8, 0x4201AD18])
+                       [0x3ED8B0B4, 0x40263544, 0xBE8077B8, 0x4201F0F3])
         XCTAssertEqual(camera.view.map { $0.bitPattern }, [
-            0x3F55CD59, 0xBE5E7AC8, 0x3F01593F, 0x00000000,
-            0x00000000, 0x3F6B2DE6, 0x3ECA4114, 0x00000000,
-            0xBF0CCCCC, 0xBEA8EA62, 0x3F4469D8, 0x00000000,
-            0xBEFBA120, 0xC0181A68, 0xC211586C, 0x3F800000
+            0x3F55CD5B, 0xBE5E7AC8, 0x3F01593F, 0x00000000,
+            0x00000000, 0x3F6B2DE8, 0x3ECA4114, 0x00000000,
+            0xBF0CCCCC, 0xBEA8EA64, 0x3F4469D9, 0x00000000,
+            0xBEFBA160, 0xC0181A68, 0xC211A24A, 0x3F800000
         ])
         XCTAssertEqual(camera.projection.map { $0.bitPattern }, [
             0x40AB9B23, 0x00000000, 0x00000000, 0x00000000,
@@ -698,16 +703,17 @@ final class TripleShotWorldGoldenTest: XCTestCase {
             0x00000000, 0x00000000, 0xBECD35DE, 0x00000000
         ])
         XCTAssertEqual(camera.viewProjection.map { $0.bitPattern }, [
-            0x408F51BB, 0xBF09AA01, 0xBF01DDF7, 0xBF01593F,
-            0x00000000, 0x401185B4, 0xBECB109A, 0xBECA4114,
-            0xC03CC43F, 0xBF510A53, 0xBF453360, 0xBF4469D8,
-            0xC028AD1D, 0xC0BC3BF7, 0x42105322, 0x4211586C
+            0x408F51BC, 0xBF09AA01, 0xBF01DDF7, 0xBF01593F,
+            0x00000000, 0x401185B6, 0xBECB109A, 0xBECA4114,
+            0xC03CC43F, 0xBF510A55, 0xBF453361, 0xBF4469D9,
+            0xC028AD48, 0xC0BC3BF7, 0x42109D4C, 0x4211A24A
         ])
     }
 
     func testMeshesMatchKotlinVertexForVertex() {
         // Spec 06 4.9 vertex counts: deck/metal/cyan/pink/foliage 390/1194/300/270/4704; baskets solo
-        // 168/270/1788/4032/6 and team 336/540/3576/8064/12; floor/ground 6. Hashes cover every float.
+        // 168/270/1788/4032/6 and team 336/540/3576/2 x 4032/12 (one net per hoop since Android fea74ed); floor/ground 6.
+        // Hashes cover every float.
         let soloHoop = TripleShotWorldCoordinates.solo(sourceX: 750, sourceY: 948, lift: 3.35)
         let teamTop = TripleShotWorldCoordinates.team(sourceX: 834, sourceY: 304, lift: TripleShotWorldCoordinates.RIM_HEIGHT)
         let teamBottom = TripleShotWorldCoordinates.team(sourceX: 834, sourceY: 758, lift: TripleShotWorldCoordinates.RIM_HEIGHT)
@@ -777,38 +783,44 @@ final class TripleShotWorldGoldenTest: XCTestCase {
         assertMesh(dupSurround.pink, count: 210, floats: 1680, hash: 681374855,
                    first8: [0x4100F5C3, 0x3E170A3D, 0x41400000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
                    last8: [0x410928F6, 0x3EB33333, 0x41240000, 0x3F800000, 0x00000000, 0x00000000, 0x3F800000, 0x00000000], "dupPink")
-        assertMesh(soloBaskets.structure, count: 168, floats: 1344, hash: -997275559,
-                   first8: [0x4036D917, 0x3EB851EC, 0xBF866666, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
-                   last8: [0x404ED917, 0x40666666, 0xBFD33333, 0x3F800000, 0x00000000, 0xBF000000, 0x3F5B2678, 0xBE062C79], "soloStructure")
-        assertMesh(soloBaskets.trim, count: 270, floats: 2160, hash: 18512155,
-                   first8: [0x404A5E35, 0x3EDAE148, 0xBFB9EB84, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
+        assertMesh(soloBaskets.structure, count: 168, floats: 1344, hash: -1186992026,
+                   first8: [0x4036D917, 0x3EB851EC, 0xBFFFFFFF, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
+                   last8: [0x404ED917, 0x40666666, 0xC0266666, 0x3F800000, 0x00000000, 0xBF000000, 0x3F5D0932, 0xBD896E88], "soloStructure")
+        assertMesh(soloBaskets.trim, count: 270, floats: 2160, hash: -730285225,
+                   first8: [0x404A5E35, 0x3EDAE148, 0xC019C28F, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
                    last8: [0x40709BA6, 0x40800000, 0xBF1F5C29, 0x3F800000, 0x00000000, 0x00000000, 0x3F800000, 0x00000000], "soloTrim")
-        assertMesh(soloBaskets.rims, count: 1788, floats: 14304, hash: 8171366,
-                   first8: [0x404ED917, 0x3FAA3D71, 0xBFB9EB84, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
+        assertMesh(soloBaskets.rims, count: 1788, floats: 14304, hash: -659117662,
+                   first8: [0x404ED917, 0x3FAA3D71, 0xC019C28F, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
                    last8: [0x405BA5E3, 0x405947AE, 0xBF31EB85, 0x3F800000, 0x00000000, 0x00000000, 0x3F800000, 0x00000000], "soloRims")
-        assertMesh(soloBaskets.nets, count: 4032, floats: 32256, hash: -1106454299,
+        XCTAssertEqual(soloBaskets.nets.count, 1)
+        assertMesh(soloBaskets.nets[0], count: 4032, floats: 32256, hash: -1106454299,
                    first8: [0x40770B2E, 0x40566666, 0xBB83665B, 0x00000000, 0x00000000, 0x3F652F5F, 0x00000000, 0xBEE41FEC],
                    last8: [0x4067003D, 0x40266666, 0xBD66E9EB, 0x3F800000, 0x00000000, 0xBEFEC46C, 0x3F5DB3D7, 0x3D48BDBF], "soloNets")
         assertMesh(soloBaskets.glass, count: 6, floats: 48, hash: 1485825907,
                    first8: [0x4005E354, 0x4090A3D7, 0xBF2B851F, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
                    last8: [0x40924DD3, 0x4090A3D7, 0xBF2B851F, 0x3F800000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000], "soloGlass")
-        assertMesh(teamBaskets.structure, count: 336, floats: 2688, hash: 379779801,
-                   first8: [0xBEF33333, 0x3EB851EC, 0xC10C49BA, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
-                   last8: [0x3DCCCCCD, 0x40666666, 0x4115E354, 0x3F800000, 0x00000000, 0x3F000000, 0x3F5B2677, 0x3E062C7C], "teamStructure")
-        assertMesh(teamBaskets.trim, count: 540, floats: 4320, hash: 1934841205,
-                   first8: [0xBE2E147B, 0x3EDAE148, 0xC112BA5E, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
+        assertMesh(teamBaskets.structure, count: 336, floats: 2688, hash: 1692162153,
+                   first8: [0xBEF33333, 0x3EB851EC, 0xC11B7CEE, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
+                   last8: [0x3DCCCCCD, 0x40666666, 0x41251688, 0x3F800000, 0x00000000, 0x3F000000, 0x3F5D0932, 0x3D896E86], "teamStructure")
+        assertMesh(teamBaskets.trim, count: 540, floats: 4320, hash: -1749255355,
+                   first8: [0xBE2E147B, 0x3EDAE148, 0xC121ED92, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
                    last8: [0x3EDAE148, 0x40800000, 0x41050C4A, 0x3F800000, 0x00000000, 0x00000000, 0x3F800000, 0x00000000], "teamTrim")
-        assertMesh(teamBaskets.rims, count: 3576, floats: 28608, hash: -2143717643,
-                   first8: [0xBDCCCCCD, 0x3FAA3D71, 0xC112BA5E, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
+        assertMesh(teamBaskets.rims, count: 3576, floats: 28608, hash: -113341243,
+                   first8: [0xBDCCCCCD, 0x3FAA3D71, 0xC121ED92, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
                    last8: [0x3DCCCCCD, 0x405947AE, 0x41029BA6, 0x3F800000, 0x00000000, 0x00000000, 0x3F800000, 0x00000000], "teamRims")
-        assertMesh(teamBaskets.nets, count: 8064, floats: 64512, hash: -1413125627,
+        XCTAssertEqual(teamBaskets.nets.count, 2)
+        assertMesh(teamBaskets.nets[0], count: 4032, floats: 32256, hash: -2022877949,
                    first8: [0x3F072EC3, 0x40566666, 0xC0F71AB6, 0x00000000, 0x00000000, 0x3F652F5B, 0x00000000, 0xBEE41FFD],
-                   last8: [0x3E8E05FD, 0x40266666, 0x40F52C08, 0x3F800000, 0x00000000, 0xBEFEC46E, 0x3F5DB3D7, 0x3D48BD05], "teamNets")
+                   last8: [0x3E8E05FD, 0x40266666, 0xC0F8C7B0, 0x3F800000, 0x00000000, 0xBEFEC46E, 0x3F5DB3D7, 0x3D48BD05], "teamNetsTop")
+        assertMesh(teamBaskets.nets[1], count: 4032, floats: 32256, hash: -684747517,
+                   first8: [0x3F072EC3, 0x40566666, 0x40F6D902, 0x00000000, 0x00000000, 0x3F652F5B, 0x00000000, 0xBEE41FFD],
+                   last8: [0x3E8E05FD, 0x40266666, 0x40F52C08, 0x3F800000, 0x00000000, 0xBEFEC46E, 0x3F5DB3D7, 0x3D48BD05], "teamNetsBottom")
         assertMesh(teamBaskets.glass, count: 12, floats: 96, hash: 737872939,
                    first8: [0xBF9EB852, 0x4090A3D7, 0xC1063540, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000],
                    last8: [0x3F9EB852, 0x4090A3D7, 0x41063540, 0x3F800000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000], "teamGlass")
         assertMesh(emptyBaskets.structure, count: 0, floats: 0, hash: 1,
                    first8: nil, last8: nil, "emptyStructure")
+        XCTAssertEqual(emptyBaskets.nets.count, 0)
         assertMesh(emptyBaskets.glass, count: 0, floats: 0, hash: 1,
                    first8: nil, last8: nil, "emptyGlass")
         assertMesh(TripleShotCourtMeshBuilder().box(x: 1.5, y: 0.25, z: -2, w: 0.7, h: 0.5, d: 1.3).build(), count: 30, floats: 240, hash: 232092312,

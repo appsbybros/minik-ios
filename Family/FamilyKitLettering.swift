@@ -54,6 +54,30 @@ extension FamilyKit {
         /// choice, set once before the first screen: Spud uses 0 (its reviewer saw every label sitting low).
         static var opticalOffset: CGFloat = 3
 
+        /// Android Spud's own `FamilyButtonAlignment` (3ef1ec6, owner 2026-12-18: the pause dialog's labels looked
+        /// uneven): an app-level choice, nil in every app but Spud. When set, a label is centred on its letters' bodies:
+        /// Latin labels between the capital height and the baseline, other scripts on the rows holding at least
+        /// `bodyShare` of the fullest row's ink (not one tall or hanging stroke). A text layout does not carry its
+        /// string, so the closure says whether the app's labels are in Latin letters (its language).
+        static var latinLabels: (@MainActor () -> Bool)?
+        /// Android `BODY_SHARE`.
+        static let bodyShare: CGFloat = 0.35
+
+        /// The system font's capital height as a share of its ascent (Android measures "H" with the label's paint).
+        private static let capitalShare: CGFloat = {
+            let font = UIFont.systemFont(ofSize: 100, weight: .bold)
+            return font.ascender > 0 ? font.capHeight / font.ascender : 0.72
+        }()
+
+        /// Android `latinOnly` → `(baseline + capital.top + lastBaseline) / 2`: from the first line's capital height to
+        /// the last line's baseline.
+        static func capitalRows(_ layout: Text.Layout) -> ClosedRange<CGFloat>? {
+            guard let first = layout.first, let last = layout.last else { return nil }
+            let top = first.typographicBounds.origin.y - first.typographicBounds.ascent * capitalShare
+            let bottom = last.typographicBounds.origin.y
+            return top <= bottom ? top...bottom : nil
+        }
+
         /// Where the middle of the ink belongs in a raised button of this size (not a panel).
         static func target(size: CGSize, cornerRadius: CGFloat, pressed: Bool, pixel: CGFloat) -> CGFloat? {
             let face = fullRaisedFace
@@ -66,6 +90,8 @@ extension FamilyKit {
         /// Android `measureInkMiddle`: draws the layout's lines into a mask and returns the first and last
         /// rows holding ink (alpha at least 16 of 255), in the layout's coordinates; nil without ink.
         static func inkRows(_ layout: Text.Layout, scale: CGFloat) -> ClosedRange<CGFloat>? {
+            let bodies = latinLabels != nil
+            if latinLabels?() == true { return capitalRows(layout) }
             var bounds = CGRect.null
             for line in layout {
                 bounds = bounds.union(line.typographicBounds.rect)
@@ -101,16 +127,38 @@ extension FamilyKit {
             }
             if !drawn { return nil }
             var first = -1, last = -1
-            for y in 0..<height {
-                let row = y * bytesPerRow
-                var x = 3
-                while x < bytesPerRow {
-                    if pixels[row + x] >= 16 {
-                        if first < 0 { first = y }
-                        last = y
-                        break
+            if bodies {
+                // The letters' bodies: rows with at least `bodyShare` of the fullest row's ink.
+                var counts = [Int](repeating: 0, count: height)
+                var most = 0
+                for y in 0..<height {
+                    let row = y * bytesPerRow
+                    var n = 0
+                    var x = 3
+                    while x < bytesPerRow {
+                        if pixels[row + x] >= 16 { n += 1 }
+                        x += 4
                     }
-                    x += 4
+                    counts[y] = n
+                    most = max(most, n)
+                }
+                if most == 0 { return nil }
+                for y in 0..<height where CGFloat(counts[y]) >= CGFloat(most) * bodyShare {
+                    if first < 0 { first = y }
+                    last = y
+                }
+            } else {
+                for y in 0..<height {
+                    let row = y * bytesPerRow
+                    var x = 3
+                    while x < bytesPerRow {
+                        if pixels[row + x] >= 16 {
+                            if first < 0 { first = y }
+                            last = y
+                            break
+                        }
+                        x += 4
+                    }
                 }
             }
             if first < 0 { return nil }

@@ -1,0 +1,1603 @@
+<?xml version='1.0' encoding='utf-8'?>
+<question-bank version="1" mode="GENERAL_KNOWLEDGE" language="en">
+  <question id="sat_reading_writing_001" level="1">
+    <prompt lang="en">How many modules are in the digital SAT Reading and Writing section?</prompt>
+    <answer correct="false">One</answer>
+    <answer correct="true">Two</answer>
+    <answer correct="false">Three</answer>
+    <answer correct="false">Four</answer>
+    <explanation lang="en">The section has two modules of 27 questions each; the second module adapts to how you did on the first.</explanation>
+  </question>
+  <question id="sat_reading_writing_002" level="1">
+    <prompt lang="en">How many questions are in the digital SAT Reading and Writing section?</prompt>
+    <answer correct="false">44</answer>
+    <answer correct="false">52</answer>
+    <answer correct="true">54</answer>
+    <answer correct="false">60</answer>
+    <explanation lang="en">Two modules of 27 questions make 54 questions, with 64 minutes in total.</explanation>
+  </question>
+  <question id="sat_reading_writing_003" level="1">
+    <prompt lang="en">What is the score range of the SAT Reading and Writing section?</prompt>
+    <answer correct="false">0 to 100</answer>
+    <answer correct="true">200 to 800</answer>
+    <answer correct="false">400 to 1600</answer>
+    <answer correct="false">1 to 36</answer>
+    <explanation lang="en">Each SAT section is scored from 200 to 800; the two sections add up to a total of 400 to 1600.</explanation>
+  </question>
+  <question id="sat_reading_writing_004" level="1">
+    <prompt lang="en">Choose the best word: The bridge was so ___ that two trucks could pass side by side.</prompt>
+    <answer correct="true">wide</answer>
+    <answer correct="false">tall</answer>
+    <answer correct="false">quiet</answer>
+    <answer correct="false">early</answer>
+    <explanation lang="en">Two trucks passing side by side need width, so "wide" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_005" level="1">
+    <prompt lang="en">Choose the correct verb: My sister ___ to school by bus every day.</prompt>
+    <answer correct="true">goes</answer>
+    <answer correct="false">go</answer>
+    <answer correct="false">going</answer>
+    <answer correct="false">gone</answer>
+    <explanation lang="en">A singular third-person subject ("My sister") takes "goes" in the simple present.</explanation>
+  </question>
+  <question id="sat_reading_writing_006" level="1">
+    <prompt lang="en">Complete correctly: The cat licked ___ paw after dinner.</prompt>
+    <answer correct="false">it's</answer>
+    <answer correct="false">its'</answer>
+    <answer correct="true">its</answer>
+    <answer correct="false">it is</answer>
+    <explanation lang="en">"Its" shows possession; "it's" means "it is."</explanation>
+  </question>
+  <question id="sat_reading_writing_007" level="1">
+    <prompt lang="en">Best transition: Ana studied hard. ___, she did not pass the quiz.</prompt>
+    <answer correct="false">For example</answer>
+    <answer correct="false">Therefore</answer>
+    <answer correct="false">Also</answer>
+    <answer correct="true">However</answer>
+    <explanation lang="en">Failing is the opposite of what hard study leads us to expect, so a contrast word fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_008" level="1">
+    <prompt lang="en">Choose the best word: The soup was too ___ to eat, so we waited for it to cool.</prompt>
+    <answer correct="false">sweet</answer>
+    <answer correct="false">small</answer>
+    <answer correct="true">hot</answer>
+    <answer correct="false">old</answer>
+    <explanation lang="en">Waiting for the soup to cool shows it was too hot.</explanation>
+  </question>
+  <question id="sat_reading_writing_009" level="1">
+    <prompt lang="en">Complete correctly: The students left ___ bags in the hall.</prompt>
+    <answer correct="false">there</answer>
+    <answer correct="false">they're</answer>
+    <answer correct="false">theirs</answer>
+    <answer correct="true">their</answer>
+    <explanation lang="en">"Their" shows ownership; "there" is a place, and "they're" means "they are."</explanation>
+  </question>
+  <question id="sat_reading_writing_010" level="1">
+    <prompt lang="en">Best transition: Many birds migrate. ___, swallows fly to Africa each fall.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="false">Instead</answer>
+    <answer correct="true">For example</answer>
+    <answer correct="false">In contrast</answer>
+    <explanation lang="en">Swallows are one case of birds that migrate, so the sentence gives an example.</explanation>
+  </question>
+  <question id="sat_reading_writing_011" level="1">
+    <prompt lang="en">Complete correctly: Both ___ arrived late because of the storm.</prompt>
+    <answer correct="false">train's</answer>
+    <answer correct="true">trains</answer>
+    <answer correct="false">trains'</answer>
+    <answer correct="false">train</answer>
+    <explanation lang="en">Nothing belongs to the trains, so the plain plural "trains" is right, with no apostrophe.</explanation>
+  </question>
+  <question id="sat_reading_writing_012" level="1">
+    <prompt lang="en">Choose the best word: After the long hike, the children were ___ and went to bed early.</prompt>
+    <answer correct="false">noisy</answer>
+    <answer correct="false">awake</answer>
+    <answer correct="false">angry</answer>
+    <answer correct="true">tired</answer>
+    <explanation lang="en">A long hike and an early bedtime point to being tired.</explanation>
+  </question>
+  <question id="sat_reading_writing_013" level="1">
+    <prompt lang="en">Text: Bees carry pollen from flower to flower, which helps plants make seeds. Main idea?</prompt>
+    <answer correct="false">Bees make honey from pollen</answer>
+    <answer correct="false">Flowers need sunlight to grow</answer>
+    <answer correct="true">Bees help plants reproduce</answer>
+    <answer correct="false">Seeds can harm bees</answer>
+    <explanation lang="en">Moving pollen so plants can make seeds means bees help plants reproduce.</explanation>
+  </question>
+  <question id="sat_reading_writing_014" level="1">
+    <prompt lang="en">Which sentence is punctuated correctly?</prompt>
+    <answer correct="true">It rained, so we stayed in.</answer>
+    <answer correct="false">It rained, we stayed in.</answer>
+    <answer correct="false">It rained we stayed in.</answer>
+    <answer correct="false">It rained we, stayed in.</answer>
+    <explanation lang="en">Two full sentences need a comma plus a joining word like "so"; a comma alone, or nothing, is an error.</explanation>
+  </question>
+  <question id="sat_reading_writing_015" level="1">
+    <prompt lang="en">Best transition: The road was icy. ___, the school opened two hours late.</prompt>
+    <answer correct="true">As a result</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="false">However</answer>
+    <answer correct="false">Instead</answer>
+    <explanation lang="en">The ice caused the late opening, so a cause-and-effect transition fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_016" level="1">
+    <prompt lang="en">Choose the best word: The library is ___ on Sundays, so you cannot borrow books then.</prompt>
+    <answer correct="true">closed</answer>
+    <answer correct="false">open</answer>
+    <answer correct="false">new</answer>
+    <answer correct="false">busy</answer>
+    <explanation lang="en">If you cannot borrow books, the library must be closed.</explanation>
+  </question>
+  <question id="sat_reading_writing_017" level="1">
+    <prompt lang="en">Complete correctly: Tom and Lia ___ best friends.</prompt>
+    <answer correct="false">is</answer>
+    <answer correct="false">was</answer>
+    <answer correct="true">are</answer>
+    <answer correct="false">be</answer>
+    <explanation lang="en">Two people joined by "and" form a plural subject, which takes "are."</explanation>
+  </question>
+  <question id="sat_reading_writing_018" level="1">
+    <prompt lang="en">Best transition: The park has a pool. ___, it offers free tennis lessons.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="true">In addition</answer>
+    <answer correct="false">For instance</answer>
+    <answer correct="false">Otherwise</answer>
+    <explanation lang="en">The second sentence adds another thing the park offers, so an addition word fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_019" level="1">
+    <prompt lang="en">Choose the best word: Mia was ___ to win the prize and smiled for the whole day.</prompt>
+    <answer correct="false">afraid</answer>
+    <answer correct="true">thrilled</answer>
+    <answer correct="false">bored</answer>
+    <answer correct="false">sorry</answer>
+    <explanation lang="en">Smiling all day shows great joy, which "thrilled" expresses.</explanation>
+  </question>
+  <question id="sat_reading_writing_020" level="1">
+    <prompt lang="en">Complete correctly: Sam and ___ went to the game.</prompt>
+    <answer correct="false">me</answer>
+    <answer correct="false">myself</answer>
+    <answer correct="true">I</answer>
+    <answer correct="false">mine</answer>
+    <explanation lang="en">The pronoun is part of the subject, so the subject form "I" is right, not "me."</explanation>
+  </question>
+  <question id="sat_reading_writing_021" level="1">
+    <prompt lang="en">Complete correctly: Last summer, we ___ to the beach every weekend.</prompt>
+    <answer correct="false">go</answer>
+    <answer correct="false">goes</answer>
+    <answer correct="false">will go</answer>
+    <answer correct="true">went</answer>
+    <explanation lang="en">"Last summer" sets the time in the past, so the past tense "went" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_022" level="1">
+    <prompt lang="en">Text: Lena packed an umbrella and boots before leaving. What did she most likely expect?</prompt>
+    <answer correct="true">Rain</answer>
+    <answer correct="false">A heat wave</answer>
+    <answer correct="false">A long flight</answer>
+    <answer correct="false">A quiet day</answer>
+    <explanation lang="en">People pack an umbrella and boots when they expect wet weather.</explanation>
+  </question>
+  <question id="sat_reading_writing_023" level="1">
+    <prompt lang="en">Choose the best word: The test was so ___ that almost everyone finished early.</prompt>
+    <answer correct="false">hard</answer>
+    <answer correct="false">long</answer>
+    <answer correct="true">easy</answer>
+    <answer correct="false">loud</answer>
+    <explanation lang="en">Almost everyone finishing early points to an easy test; a hard or long one would take more time.</explanation>
+  </question>
+  <question id="sat_reading_writing_024" level="1">
+    <prompt lang="en">Best transition: First, mix the flour and eggs. ___, bake the dough for 20 minutes.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="true">Then</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="false">In contrast</answer>
+    <explanation lang="en">The steps come in order, so a sequence word like "Then" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_025" level="1">
+    <prompt lang="en">Complete correctly: This book is ___ than the one I read last week.</prompt>
+    <answer correct="false">more long</answer>
+    <answer correct="false">longest</answer>
+    <answer correct="false">most long</answer>
+    <answer correct="true">longer</answer>
+    <explanation lang="en">A short adjective forms its comparative with -er: "longer than."</explanation>
+  </question>
+  <question id="sat_reading_writing_026" level="1">
+    <prompt lang="en">Choose the best word: The baby was ___, so everyone spoke in whispers.</prompt>
+    <answer correct="false">crying</answer>
+    <answer correct="false">eating</answer>
+    <answer correct="false">playing</answer>
+    <answer correct="true">sleeping</answer>
+    <explanation lang="en">People whisper so they do not wake a sleeping baby.</explanation>
+  </question>
+  <question id="sat_reading_writing_027" level="1">
+    <prompt lang="en">Complete correctly: ___ bike has a flat tire.</prompt>
+    <answer correct="false">Mayas</answer>
+    <answer correct="false">Mayas'</answer>
+    <answer correct="true">Maya's</answer>
+    <answer correct="false">Maya</answer>
+    <explanation lang="en">One person owns the bike, so add an apostrophe and s: "Maya's."</explanation>
+  </question>
+  <question id="sat_reading_writing_028" level="1">
+    <prompt lang="en">Best transition: The bus never came. ___, we walked to school.</prompt>
+    <answer correct="true">Instead</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">In addition</answer>
+    <explanation lang="en">Walking took the place of the bus ride, so "Instead" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_029" level="1">
+    <prompt lang="en">Notes: The Nile is about 6,650 km long. It flows north. Goal: state its length. Best choice?</prompt>
+    <answer correct="false">The Nile flows north.</answer>
+    <answer correct="false">The Nile is in Africa.</answer>
+    <answer correct="true">The Nile is about 6,650 km long.</answer>
+    <answer correct="false">Many rivers flow north.</answer>
+    <explanation lang="en">Only this sentence gives the river's length, which is the goal.</explanation>
+  </question>
+  <question id="sat_reading_writing_030" level="1">
+    <prompt lang="en">Text: Exercise strengthens the heart and also improves mood and sleep. Main idea?</prompt>
+    <answer correct="false">Only athletes need to exercise</answer>
+    <answer correct="false">The heart is a kind of muscle</answer>
+    <answer correct="false">Sleep matters more than exercise</answer>
+    <answer correct="true">Exercise has several health benefits</answer>
+    <explanation lang="en">The text lists benefits for the heart, mood and sleep, so exercise helps health in several ways.</explanation>
+  </question>
+  <question id="sat_reading_writing_031" level="1">
+    <prompt lang="en">Complete correctly: He ___ like cold weather.</prompt>
+    <answer correct="false">don't</answer>
+    <answer correct="false">not</answer>
+    <answer correct="false">isn't</answer>
+    <answer correct="true">doesn't</answer>
+    <explanation lang="en">With he, she or it, the simple present negative is "doesn't."</explanation>
+  </question>
+  <question id="sat_reading_writing_032" level="1">
+    <prompt lang="en">Choose the best word: The museum is ___ to visitors, so tickets cost nothing.</prompt>
+    <answer correct="false">closed</answer>
+    <answer correct="false">far</answer>
+    <answer correct="false">rude</answer>
+    <answer correct="true">free</answer>
+    <explanation lang="en">If tickets cost nothing, entry is free.</explanation>
+  </question>
+  <question id="sat_reading_writing_033" level="1">
+    <prompt lang="en">Best transition: Wolves live in packs. ___, lions live in groups called prides.</prompt>
+    <answer correct="true">Similarly</answer>
+    <answer correct="false">However</answer>
+    <answer correct="false">Instead</answer>
+    <answer correct="false">Therefore</answer>
+    <explanation lang="en">Both animals live in groups, so the sentences show a similarity.</explanation>
+  </question>
+  <question id="sat_reading_writing_034" level="1">
+    <prompt lang="en">Complete correctly: The children ___ playing in the yard right now.</prompt>
+    <answer correct="true">are</answer>
+    <answer correct="false">is</answer>
+    <answer correct="false">was</answer>
+    <answer correct="false">be</answer>
+    <explanation lang="en">"Children" is plural, and "right now" calls for the present: "are playing."</explanation>
+  </question>
+  <question id="sat_reading_writing_035" level="1">
+    <prompt lang="en">Text: The plants on the windowsill grew fast, but those in the dark closet died. Conclusion?</prompt>
+    <answer correct="false">Plants grow best in closets</answer>
+    <answer correct="true">Plants need light to grow</answer>
+    <answer correct="false">Windowsills are cold places</answer>
+    <answer correct="false">All plants die quickly</answer>
+    <explanation lang="en">Plants with light grew and plants kept in the dark died, so light matters for growth.</explanation>
+  </question>
+  <question id="sat_reading_writing_036" level="1">
+    <prompt lang="en">Choose the best word: The puppy was ___ and chewed every shoe in the house.</prompt>
+    <answer correct="false">calm</answer>
+    <answer correct="true">naughty</answer>
+    <answer correct="false">sleepy</answer>
+    <answer correct="false">shy</answer>
+    <explanation lang="en">Chewing every shoe is bad behavior, which "naughty" describes.</explanation>
+  </question>
+  <question id="sat_reading_writing_037" level="1">
+    <prompt lang="en">Complete correctly: The girl ___ won the race is my cousin.</prompt>
+    <answer correct="false">which</answer>
+    <answer correct="true">who</answer>
+    <answer correct="false">what</answer>
+    <answer correct="false">whom</answer>
+    <explanation lang="en">"Who" refers to people and is the subject of "won"; "which" is for things, "whom" for objects.</explanation>
+  </question>
+  <question id="sat_reading_writing_038" level="1">
+    <prompt lang="en">Best transition: Ben moved to Paris in 2015. ___, he opened a small bakery there.</prompt>
+    <answer correct="false">For example</answer>
+    <answer correct="false">However</answer>
+    <answer correct="false">Similarly</answer>
+    <answer correct="true">Later</answer>
+    <explanation lang="en">The bakery came after the move, so a time word like "Later" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_039" level="1">
+    <prompt lang="en">Goal: give an example of a mammal. Notes: Mammals feed their young milk. Whales are mammals.</prompt>
+    <answer correct="false">Mammals feed their young milk.</answer>
+    <answer correct="true">Whales, for example, are mammals.</answer>
+    <answer correct="false">Many animals live in the sea.</answer>
+    <answer correct="false">Milk is a healthy drink.</answer>
+    <explanation lang="en">Only this sentence presents whales as an example of a mammal.</explanation>
+  </question>
+  <question id="sat_reading_writing_040" level="1">
+    <prompt lang="en">Choose the best word: The road was ___, so the drive took twice as long as usual.</prompt>
+    <answer correct="true">crowded</answer>
+    <answer correct="false">empty</answer>
+    <answer correct="false">smooth</answer>
+    <answer correct="false">short</answer>
+    <explanation lang="en">A crowded road slows traffic; an empty, smooth or short road would not.</explanation>
+  </question>
+  <question id="sat_reading_writing_041" level="2">
+    <prompt lang="en">Most precise word: The new law was ___: it applied to every company, large or small.</prompt>
+    <answer correct="false">narrow</answer>
+    <answer correct="true">broad</answer>
+    <answer correct="false">brief</answer>
+    <answer correct="false">secret</answer>
+    <explanation lang="en">A law that covers every company has a wide reach, which "broad" expresses.</explanation>
+  </question>
+  <question id="sat_reading_writing_042" level="2">
+    <prompt lang="en">Most precise word: Because the instructions were ___, many players misunderstood the rules.</prompt>
+    <answer correct="false">simple</answer>
+    <answer correct="false">short</answer>
+    <answer correct="false">printed</answer>
+    <answer correct="true">confusing</answer>
+    <explanation lang="en">Many players misunderstanding the rules shows the instructions were confusing.</explanation>
+  </question>
+  <question id="sat_reading_writing_043" level="2">
+    <prompt lang="en">Most precise word: The ice on the lake was too ___ to hold anyone's weight.</prompt>
+    <answer correct="false">thick</answer>
+    <answer correct="false">cold</answer>
+    <answer correct="false">white</answer>
+    <answer correct="true">thin</answer>
+    <explanation lang="en">Ice that cannot hold a person's weight is too thin.</explanation>
+  </question>
+  <question id="sat_reading_writing_044" level="2">
+    <prompt lang="en">Most precise word: Her speech was ___: it lasted only two minutes but covered every point.</prompt>
+    <answer correct="false">lengthy</answer>
+    <answer correct="false">boring</answer>
+    <answer correct="false">loud</answer>
+    <answer correct="true">concise</answer>
+    <explanation lang="en">A short speech that still covers every point is concise.</explanation>
+  </question>
+  <question id="sat_reading_writing_045" level="2">
+    <prompt lang="en">Most precise word: Sales ___ after the price rose, so the shop lowered it back.</prompt>
+    <answer correct="false">rose</answer>
+    <answer correct="false">doubled</answer>
+    <answer correct="true">fell</answer>
+    <answer correct="false">held</answer>
+    <explanation lang="en">The shop lowered the price because sales went down, so "fell" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_046" level="2">
+    <prompt lang="en">Most precise word: The witness gave a ___ account, describing every detail of the event.</prompt>
+    <answer correct="false">vague</answer>
+    <answer correct="false">false</answer>
+    <answer correct="false">short</answer>
+    <answer correct="true">thorough</answer>
+    <explanation lang="en">An account that describes every detail is thorough.</explanation>
+  </question>
+  <question id="sat_reading_writing_047" level="2">
+    <prompt lang="en">Most precise word: Doctors ___ eating vegetables daily because they are good for health.</prompt>
+    <answer correct="false">forbid</answer>
+    <answer correct="true">recommend</answer>
+    <answer correct="false">ignore</answer>
+    <answer correct="false">doubt</answer>
+    <explanation lang="en">Doctors advise people to do what is good for health, so "recommend" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_048" level="2">
+    <prompt lang="en">Most precise word: The river ___ the town in two, with a bridge joining the halves.</prompt>
+    <answer correct="false">floods</answer>
+    <answer correct="true">divides</answer>
+    <answer correct="false">feeds</answer>
+    <answer correct="false">follows</answer>
+    <explanation lang="en">A river with a bridge joining two halves of a town divides it in two.</explanation>
+  </question>
+  <question id="sat_reading_writing_049" level="2">
+    <prompt lang="en">Most precise word: The rules are ___: every player must wear a helmet, no exceptions.</prompt>
+    <answer correct="true">strict</answer>
+    <answer correct="false">loose</answer>
+    <answer correct="false">unclear</answer>
+    <answer correct="false">new</answer>
+    <explanation lang="en">Rules with no exceptions are strict.</explanation>
+  </question>
+  <question id="sat_reading_writing_050" level="2">
+    <prompt lang="en">Complete correctly: After the game ___ fans left quietly.</prompt>
+    <answer correct="false">ended; the</answer>
+    <answer correct="false">ended. The</answer>
+    <answer correct="true">ended, the</answer>
+    <answer correct="false">ended: the</answer>
+    <explanation lang="en">An introductory clause is followed by a comma; a period, semicolon or colon would leave a fragment.</explanation>
+  </question>
+  <question id="sat_reading_writing_051" level="2">
+    <prompt lang="en">Complete correctly: Mars looks ___ soil is rich in iron oxide.</prompt>
+    <answer correct="true">red; its</answer>
+    <answer correct="false">red, its</answer>
+    <answer correct="false">red its</answer>
+    <answer correct="false">red, it's</answer>
+    <explanation lang="en">Two complete sentences can be joined with a semicolon; a comma alone or no mark is an error.</explanation>
+  </question>
+  <question id="sat_reading_writing_052" level="2">
+    <prompt lang="en">Complete correctly: Every morning, Leo walks his dog and then ___ breakfast.</prompt>
+    <answer correct="true">eats</answer>
+    <answer correct="false">ate</answer>
+    <answer correct="false">had eaten</answer>
+    <answer correct="false">eating</answer>
+    <explanation lang="en">The first verb, "walks," is in the simple present, so the second matches it: "eats."</explanation>
+  </question>
+  <question id="sat_reading_writing_053" level="2">
+    <prompt lang="en">Complete correctly: The company changed ___ logo last year.</prompt>
+    <answer correct="false">their</answer>
+    <answer correct="false">it's</answer>
+    <answer correct="false">theirs</answer>
+    <answer correct="true">its</answer>
+    <explanation lang="en">"Company" is a singular noun, so its possessive pronoun is "its."</explanation>
+  </question>
+  <question id="sat_reading_writing_054" level="2">
+    <prompt lang="en">Complete correctly: All the ___ coats were piled on the bed.</prompt>
+    <answer correct="false">guest's</answer>
+    <answer correct="true">guests'</answer>
+    <answer correct="false">guests</answer>
+    <answer correct="false">guestes'</answer>
+    <explanation lang="en">The coats belong to many guests; a plural ending in s takes only an apostrophe: "guests'."</explanation>
+  </question>
+  <question id="sat_reading_writing_055" level="2">
+    <prompt lang="en">Complete correctly: The box of old letters ___ in the attic.</prompt>
+    <answer correct="false">are</answer>
+    <answer correct="false">were</answer>
+    <answer correct="false">have been</answer>
+    <answer correct="true">is</answer>
+    <explanation lang="en">The subject is "box" (singular); "of old letters" only describes it, so "is" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_056" level="2">
+    <prompt lang="en">Complete correctly: The team has ___ every game this season.</prompt>
+    <answer correct="true">won</answer>
+    <answer correct="false">win</answer>
+    <answer correct="false">wins</answer>
+    <answer correct="false">winning</answer>
+    <explanation lang="en">After "has," the verb takes its past participle: "has won."</explanation>
+  </question>
+  <question id="sat_reading_writing_057" level="2">
+    <prompt lang="en">Complete correctly: The museum, which opened in ___ attracts many visitors.</prompt>
+    <answer correct="false">1990</answer>
+    <answer correct="false">1990;</answer>
+    <answer correct="false">1990:</answer>
+    <answer correct="true">1990,</answer>
+    <explanation lang="en">The clause "which opened in 1990" opens with a comma, so it must close with one too.</explanation>
+  </question>
+  <question id="sat_reading_writing_058" level="2">
+    <prompt lang="en">Complete correctly: The coach gave Ana and ___ new shirts.</prompt>
+    <answer correct="false">I</answer>
+    <answer correct="true">me</answer>
+    <answer correct="false">myself</answer>
+    <answer correct="false">mine</answer>
+    <explanation lang="en">The pronoun is an object of "gave," so use "me": test it as "gave me," not "gave I."</explanation>
+  </question>
+  <question id="sat_reading_writing_059" level="2">
+    <prompt lang="en">Complete correctly: The tall man in the blue ___ is my teacher.</prompt>
+    <answer correct="false">coat,</answer>
+    <answer correct="false">coat;</answer>
+    <answer correct="true">coat</answer>
+    <answer correct="false">coat:</answer>
+    <explanation lang="en">No punctuation goes between a subject ("The tall man in the blue coat") and its verb, "is."</explanation>
+  </question>
+  <question id="sat_reading_writing_060" level="2">
+    <prompt lang="en">Complete correctly: The artist ___ painting won first prize is from Peru.</prompt>
+    <answer correct="true">whose</answer>
+    <answer correct="false">who's</answer>
+    <answer correct="false">who</answer>
+    <answer correct="false">whom</answer>
+    <explanation lang="en">"Whose" shows possession (the artist's painting); "who's" means "who is."</explanation>
+  </question>
+  <question id="sat_reading_writing_061" level="2">
+    <prompt lang="en">Complete correctly: Everyone in the class ___ the answer.</prompt>
+    <answer correct="false">know</answer>
+    <answer correct="false">are knowing</answer>
+    <answer correct="true">knows</answer>
+    <answer correct="false">have known</answer>
+    <explanation lang="en">"Everyone" is grammatically singular, so it takes "knows."</explanation>
+  </question>
+  <question id="sat_reading_writing_062" level="2">
+    <prompt lang="en">Complete correctly: Noa ___ chemist at the lab, won a prize.</prompt>
+    <answer correct="false">Levi a</answer>
+    <answer correct="false">Levi; a</answer>
+    <answer correct="false">Levi: a</answer>
+    <answer correct="true">Levi, a</answer>
+    <explanation lang="en">"A chemist at the lab" describes Noa Levi; it closes with a comma, so it must open with one.</explanation>
+  </question>
+  <question id="sat_reading_writing_063" level="2">
+    <prompt lang="en">Complete correctly: The storm ___ sky turned clear and blue.</prompt>
+    <answer correct="true">passed. The</answer>
+    <answer correct="false">passed, the</answer>
+    <answer correct="false">passed the</answer>
+    <answer correct="false">passed, then the</answer>
+    <explanation lang="en">These are two full sentences, so a period separates them; a comma, even with "then," is a comma splice.</explanation>
+  </question>
+  <question id="sat_reading_writing_064" level="2">
+    <prompt lang="en">Best transition: City air is often polluted. ___, mountain air is usually clean.</prompt>
+    <answer correct="true">In contrast</answer>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="false">As a result</answer>
+    <explanation lang="en">Clean mountain air is the opposite of polluted city air, so a contrast word fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_065" level="2">
+    <prompt lang="en">Best transition: Some metals are very light. ___, aluminum weighs about a third as much as steel.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="false">Instead</answer>
+    <answer correct="true">For instance</answer>
+    <answer correct="false">Finally</answer>
+    <explanation lang="en">Aluminum is one example of a light metal, so "For instance" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_066" level="2">
+    <prompt lang="en">Best transition: The battery was dead. ___, the phone would not turn on.</prompt>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="true">Therefore</answer>
+    <answer correct="false">In contrast</answer>
+    <explanation lang="en">The dead battery caused the phone to stay off, so a result word fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_067" level="2">
+    <prompt lang="en">Best transition: Dad cooked dinner. ___, the kids set the table.</prompt>
+    <answer correct="false">Therefore</answer>
+    <answer correct="false">For instance</answer>
+    <answer correct="false">In contrast</answer>
+    <answer correct="true">Meanwhile</answer>
+    <explanation lang="en">The two actions happen at the same time, which "Meanwhile" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_068" level="2">
+    <prompt lang="en">Best transition: First, the seeds sprout. Next, leaves grow. ___, the plant flowers.</prompt>
+    <answer correct="false">For example</answer>
+    <answer correct="true">Finally</answer>
+    <answer correct="false">However</answer>
+    <answer correct="false">Instead</answer>
+    <explanation lang="en">After "First" and "Next," the last step is introduced by "Finally."</explanation>
+  </question>
+  <question id="sat_reading_writing_069" level="2">
+    <prompt lang="en">Best transition: The desert is dry. ___, some years it gets no rain at all.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="false">Instead</answer>
+    <answer correct="true">In fact</answer>
+    <answer correct="false">Similarly</answer>
+    <explanation lang="en">The second sentence makes the first point stronger, which "In fact" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_070" level="2">
+    <prompt lang="en">Best transition: Trains are fast. ___, buses are cheaper.</prompt>
+    <answer correct="false">For example</answer>
+    <answer correct="true">On the other hand</answer>
+    <answer correct="false">As a result</answer>
+    <answer correct="false">Likewise</answer>
+    <explanation lang="en">The sentences weigh two different strengths, speed and price, so "On the other hand" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_071" level="2">
+    <prompt lang="en">Best transition: Cats groom themselves often. ___, rabbits spend hours cleaning their fur.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="true">Likewise</answer>
+    <answer correct="false">Instead</answer>
+    <answer correct="false">As a result</answer>
+    <explanation lang="en">Both animals clean themselves, so the second sentence shows a similarity.</explanation>
+  </question>
+  <question id="sat_reading_writing_072" level="2">
+    <prompt lang="en">Text: Date palm seeds about 2,000 years old were planted in 2005 and sprouted. Best inference?</prompt>
+    <answer correct="true">Some seeds can survive for centuries</answer>
+    <answer correct="false">Date palms grow only in deserts</answer>
+    <answer correct="false">All old seeds will sprout</answer>
+    <answer correct="false">Palm trees live for 2,000 years</answer>
+    <explanation lang="en">Seeds that sprouted after about 2,000 years show that some seeds can stay alive for centuries.</explanation>
+  </question>
+  <question id="sat_reading_writing_073" level="2">
+    <prompt lang="en">Text: The town planted 500 trees, and its streets grew cooler in summer. Main point?</prompt>
+    <answer correct="true">The trees helped cool the town</answer>
+    <answer correct="false">The town has 500 streets</answer>
+    <answer correct="false">Summers are getting hotter</answer>
+    <answer correct="false">Trees grow fast in towns</answer>
+    <explanation lang="en">The text links planting trees to cooler streets, so its point is that the trees cooled the town.</explanation>
+  </question>
+  <question id="sat_reading_writing_074" level="2">
+    <prompt lang="en">Text: Unlike most frogs, the glass frog has see-through skin on its belly. Main purpose?</prompt>
+    <answer correct="false">To explain how frogs eat</answer>
+    <answer correct="false">To compare frogs and toads</answer>
+    <answer correct="false">To warn about dangerous frogs</answer>
+    <answer correct="true">To describe an unusual frog trait</answer>
+    <explanation lang="en">The text points out one unusual feature of one kind of frog: its see-through belly skin.</explanation>
+  </question>
+  <question id="sat_reading_writing_075" level="2">
+    <prompt lang="en">Text: The bakery doubled its bread output, yet it still sold out by 9 a.m. each day. Inference?</prompt>
+    <answer correct="false">The bakery bakes too much</answer>
+    <answer correct="true">Demand for its bread is high</answer>
+    <answer correct="false">Its bread is unpopular</answer>
+    <answer correct="false">The bakery opens at noon</answer>
+    <explanation lang="en">Even double the bread sells out early, so many people want it.</explanation>
+  </question>
+  <question id="sat_reading_writing_076" level="2">
+    <prompt lang="en">Text: Sleep helps the brain store memories, so rested students often learn better. Main idea?</prompt>
+    <answer correct="false">Students sleep too much</answer>
+    <answer correct="true">Good sleep supports learning</answer>
+    <answer correct="false">Memory does not need sleep</answer>
+    <answer correct="false">Brains rest only at night</answer>
+    <explanation lang="en">The text says sleep helps memory and therefore learning, so good sleep supports learning.</explanation>
+  </question>
+  <question id="sat_reading_writing_077" level="2">
+    <prompt lang="en">Goal: stress a contrast. Notes: Cheetah: up to 110 km/h. Tortoise: under 1 km/h. Best choice?</prompt>
+    <answer correct="false">Cheetahs can run up to 110 km/h.</answer>
+    <answer correct="false">Tortoises move under 1 km/h.</answer>
+    <answer correct="true">A cheetah runs far faster than a tortoise.</answer>
+    <answer correct="false">Both animals live in Africa.</answer>
+    <explanation lang="en">Only this sentence sets the two speeds against each other, which stresses the contrast.</explanation>
+  </question>
+  <question id="sat_reading_writing_078" level="2">
+    <prompt lang="en">Goal: give the year. Notes: The Eiffel Tower opened in 1889. It is made of iron. Best choice?</prompt>
+    <answer correct="false">The Eiffel Tower is in Paris.</answer>
+    <answer correct="false">The Eiffel Tower is made of iron.</answer>
+    <answer correct="true">The Eiffel Tower opened in 1889.</answer>
+    <answer correct="false">Paris has many famous towers.</answer>
+    <explanation lang="en">The goal asks for the year, and only this sentence gives it: 1889.</explanation>
+  </question>
+  <question id="sat_reading_writing_079" level="2">
+    <prompt lang="en">Goal: show cause and effect. Notes: Heavy rain fell all week. The river flooded the farms.</prompt>
+    <answer correct="true">The week of rain made the river flood.</answer>
+    <answer correct="false">Heavy rain fell all week.</answer>
+    <answer correct="false">The river flooded the farms.</answer>
+    <answer correct="false">Farms are often near rivers.</answer>
+    <explanation lang="en">Only this sentence links the rain (the cause) to the flood (the effect).</explanation>
+  </question>
+  <question id="sat_reading_writing_080" level="2">
+    <prompt lang="en">Goal: introduce her to new readers. Notes: Marie Curie was a scientist. She won two Nobel Prizes.</prompt>
+    <answer correct="false">She won two Nobel Prizes.</answer>
+    <answer correct="false">Curie won the prizes twice.</answer>
+    <answer correct="true">Scientist Marie Curie won two Nobel Prizes.</answer>
+    <answer correct="false">Two Nobel Prizes were won.</answer>
+    <explanation lang="en">New readers need her full name and who she was; only this choice gives both.</explanation>
+  </question>
+  <question id="sat_reading_writing_081" level="3">
+    <prompt lang="en">Most precise word: The results were ___: other labs repeated the study and got the same outcome.</prompt>
+    <answer correct="false">surprising</answer>
+    <answer correct="false">flawed</answer>
+    <answer correct="false">secret</answer>
+    <answer correct="true">reliable</answer>
+    <explanation lang="en">Results that other labs can repeat are reliable; nothing suggests they were flawed or secret.</explanation>
+  </question>
+  <question id="sat_reading_writing_082" level="3">
+    <prompt lang="en">Most precise word: Her ___ style, full of short, plain sentences, made the book easy to read.</prompt>
+    <answer correct="false">ornate</answer>
+    <answer correct="false">obscure</answer>
+    <answer correct="false">dense</answer>
+    <answer correct="true">accessible</answer>
+    <explanation lang="en">Short, plain sentences make writing easy to understand, which is what "accessible" means.</explanation>
+  </question>
+  <question id="sat_reading_writing_083" level="3">
+    <prompt lang="en">Most precise word: The engineers proposed a ___ approach that no one had tried before.</prompt>
+    <answer correct="false">familiar</answer>
+    <answer correct="true">novel</answer>
+    <answer correct="false">tired</answer>
+    <answer correct="false">standard</answer>
+    <explanation lang="en">As an adjective, "novel" means new and original, like an approach no one has tried.</explanation>
+  </question>
+  <question id="sat_reading_writing_084" level="3">
+    <prompt lang="en">Most precise word: The mayor promised to ___ the housing shortage with new building projects.</prompt>
+    <answer correct="false">ignore</answer>
+    <answer correct="true">address</answer>
+    <answer correct="false">praise</answer>
+    <answer correct="false">cause</answer>
+    <explanation lang="en">Here "address" means to deal with a problem, which new building projects would do.</explanation>
+  </question>
+  <question id="sat_reading_writing_085" level="3">
+    <prompt lang="en">Most precise word: The new wheat variety can ___ twice as much grain per acre.</prompt>
+    <answer correct="true">yield</answer>
+    <answer correct="false">consume</answer>
+    <answer correct="false">waste</answer>
+    <answer correct="false">lose</answer>
+    <explanation lang="en">"Yield" means to produce, as a crop produces grain.</explanation>
+  </question>
+  <question id="sat_reading_writing_086" level="3">
+    <prompt lang="en">Most precise word: Many scientists were ___ of the claim because it lacked evidence.</prompt>
+    <answer correct="false">fond</answer>
+    <answer correct="true">skeptical</answer>
+    <answer correct="false">certain</answer>
+    <answer correct="false">proud</answer>
+    <explanation lang="en">A claim without evidence makes scientists doubtful, which is what "skeptical" means.</explanation>
+  </question>
+  <question id="sat_reading_writing_087" level="3">
+    <prompt lang="en">Most precise word: During the drought, water became ___, so people had to ration it.</prompt>
+    <answer correct="false">plentiful</answer>
+    <answer correct="false">cheap</answer>
+    <answer correct="true">scarce</answer>
+    <answer correct="false">clean</answer>
+    <explanation lang="en">A drought leaves little water, and people ration what is scarce.</explanation>
+  </question>
+  <question id="sat_reading_writing_088" level="3">
+    <prompt lang="en">Most precise word: The poem's ending is ___: readers still argue over what it means.</prompt>
+    <answer correct="false">obvious</answer>
+    <answer correct="false">brief</answer>
+    <answer correct="true">ambiguous</answer>
+    <answer correct="false">rhymed</answer>
+    <explanation lang="en">If readers argue over the meaning, it is open to more than one reading: "ambiguous."</explanation>
+  </question>
+  <question id="sat_reading_writing_089" level="3">
+    <prompt lang="en">Most precise word: Sea walls can ___ flood damage, though they cannot prevent it fully.</prompt>
+    <answer correct="false">worsen</answer>
+    <answer correct="false">predict</answer>
+    <answer correct="false">ignore</answer>
+    <answer correct="true">mitigate</answer>
+    <explanation lang="en">"Mitigate" means to make less severe, which fits reducing damage without stopping it.</explanation>
+  </question>
+  <question id="sat_reading_writing_090" level="3">
+    <prompt lang="en">Complete correctly: The kit includes three ___ hammer, a saw, and a drill.</prompt>
+    <answer correct="false">tools; a</answer>
+    <answer correct="false">tools a</answer>
+    <answer correct="true">tools: a</answer>
+    <answer correct="false">tools. A</answer>
+    <explanation lang="en">A colon can introduce a list after a complete sentence; a semicolon needs a full sentence after it.</explanation>
+  </question>
+  <question id="sat_reading_writing_091" level="3">
+    <prompt lang="en">Only some students finish early. Which sentence is punctuated correctly?</prompt>
+    <answer correct="false">Students, who finish early, may leave.</answer>
+    <answer correct="true">Students who finish early may leave.</answer>
+    <answer correct="false">Students who finish early, may leave.</answer>
+    <answer correct="false">Students, who finish early may leave.</answer>
+    <explanation lang="en">The clause tells which students may leave, so it is essential and takes no commas.</explanation>
+  </question>
+  <question id="sat_reading_writing_092" level="3">
+    <prompt lang="en">Complete correctly: Walking to school, ___</prompt>
+    <answer correct="false">the rain soaked my shoes.</answer>
+    <answer correct="false">my shoes got soaked by rain.</answer>
+    <answer correct="true">I got caught in the rain.</answer>
+    <answer correct="false">the rain began to fall hard.</answer>
+    <explanation lang="en">The one walking must come right after the comma; rain and shoes cannot walk to school.</explanation>
+  </question>
+  <question id="sat_reading_writing_093" level="3">
+    <prompt lang="en">Complete correctly: One of my friends ___ a red car.</prompt>
+    <answer correct="true">has</answer>
+    <answer correct="false">have</answer>
+    <answer correct="false">are having</answer>
+    <answer correct="false">were having</answer>
+    <explanation lang="en">The subject is "One," which is singular, so the verb is "has."</explanation>
+  </question>
+  <question id="sat_reading_writing_094" level="3">
+    <prompt lang="en">Complete correctly: By the time we arrived, the movie ___.</prompt>
+    <answer correct="true">had already started</answer>
+    <answer correct="false">has already started</answer>
+    <answer correct="false">already starts</answer>
+    <answer correct="false">will already start</answer>
+    <explanation lang="en">An action finished before another past action takes the past perfect: "had started."</explanation>
+  </question>
+  <question id="sat_reading_writing_095" level="3">
+    <prompt lang="en">Complete correctly: The Amazon—the largest river by ___ flows through Brazil.</prompt>
+    <answer correct="false">volume,</answer>
+    <answer correct="true">volume—</answer>
+    <answer correct="false">volume;</answer>
+    <answer correct="false">volume</answer>
+    <explanation lang="en">The phrase opens with a dash, so it must close with a dash too.</explanation>
+  </question>
+  <question id="sat_reading_writing_096" level="3">
+    <prompt lang="en">Complete correctly: Each of the players ___ a different number.</prompt>
+    <answer correct="true">wears</answer>
+    <answer correct="false">wear</answer>
+    <answer correct="false">are wearing</answer>
+    <answer correct="false">have worn</answer>
+    <explanation lang="en">"Each" is singular, so the verb is "wears"; "of the players" does not change that.</explanation>
+  </question>
+  <question id="sat_reading_writing_097" level="3">
+    <prompt lang="en">Complete correctly: She likes hiking, swimming, and ___.</prompt>
+    <answer correct="false">to ride bikes</answer>
+    <answer correct="true">riding bikes</answer>
+    <answer correct="false">rides bikes</answer>
+    <answer correct="false">she rides bikes</answer>
+    <explanation lang="en">Items in a list share one form: hiking, swimming, and riding.</explanation>
+  </question>
+  <question id="sat_reading_writing_098" level="3">
+    <prompt lang="en">Complete correctly: All the ___ toys were put away after the party.</prompt>
+    <answer correct="false">childrens'</answer>
+    <answer correct="false">childrens</answer>
+    <answer correct="false">childs'</answer>
+    <answer correct="true">children's</answer>
+    <explanation lang="en">"Children" is already plural, so its possessive adds 's: "children's."</explanation>
+  </question>
+  <question id="sat_reading_writing_099" level="3">
+    <prompt lang="en">Which choice is a complete sentence?</prompt>
+    <answer correct="true">The bus was late, so we ran.</answer>
+    <answer correct="false">Because the bus was late.</answer>
+    <answer correct="false">Although we ran to the stop.</answer>
+    <answer correct="false">Running to the stop in the rain.</answer>
+    <explanation lang="en">It has two full clauses joined by "so"; the others are a dependent clause or a phrase that cannot stand alone.</explanation>
+  </question>
+  <question id="sat_reading_writing_100" level="3">
+    <prompt lang="en">Complete correctly: She ___ in Tel Aviv since 2020.</prompt>
+    <answer correct="false">lives</answer>
+    <answer correct="false">lived</answer>
+    <answer correct="false">is living</answer>
+    <answer correct="true">has lived</answer>
+    <explanation lang="en">"Since 2020" links the past to now, which calls for the present perfect: "has lived."</explanation>
+  </question>
+  <question id="sat_reading_writing_101" level="3">
+    <prompt lang="en">The dog is the one covered in mud. Which sentence says this correctly?</prompt>
+    <answer correct="false">Covered in mud, I let the dog in.</answer>
+    <answer correct="false">Covered in mud, the door let him in.</answer>
+    <answer correct="true">Covered in mud, the dog ran inside.</answer>
+    <answer correct="false">Covered in mud, we watched the dog.</answer>
+    <explanation lang="en">An opening modifier describes the noun right after the comma, so "the dog" must come next.</explanation>
+  </question>
+  <question id="sat_reading_writing_102" level="3">
+    <prompt lang="en">Complete correctly: There ___ two reasons for the delay.</prompt>
+    <answer correct="false">is</answer>
+    <answer correct="false">was</answer>
+    <answer correct="false">has been</answer>
+    <answer correct="true">are</answer>
+    <explanation lang="en">In "there is/are," the verb agrees with the noun after it; "two reasons" is plural.</explanation>
+  </question>
+  <question id="sat_reading_writing_103" level="3">
+    <prompt lang="en">Complete correctly: I wanted to ___ it was too late.</prompt>
+    <answer correct="false">go but,</answer>
+    <answer correct="true">go, but</answer>
+    <answer correct="false">go, but,</answer>
+    <answer correct="false">go; but,</answer>
+    <explanation lang="en">A comma goes before "but" when it joins two full sentences, and no comma follows it.</explanation>
+  </question>
+  <question id="sat_reading_writing_104" level="3">
+    <prompt lang="en">Complete correctly: The news from the game ___ good today.</prompt>
+    <answer correct="true">is</answer>
+    <answer correct="false">are</answer>
+    <answer correct="false">were</answer>
+    <answer correct="false">have been</answer>
+    <explanation lang="en">"News" looks plural but is an uncountable singular noun, so it takes "is."</explanation>
+  </question>
+  <question id="sat_reading_writing_105" level="3">
+    <prompt lang="en">Best transition: The hike was long and steep. ___, the whole group reached the top.</prompt>
+    <answer correct="true">Nevertheless</answer>
+    <answer correct="false">Therefore</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="false">Similarly</answer>
+    <explanation lang="en">Reaching the top happened despite the hard hike, so a contrast word like "Nevertheless" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_106" level="3">
+    <prompt lang="en">Best transition: The factory closed in 2010. ___, many workers moved away.</prompt>
+    <answer correct="true">Consequently</answer>
+    <answer correct="false">Nevertheless</answer>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">For instance</answer>
+    <explanation lang="en">Workers moving away was a result of the closing, so "Consequently" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_107" level="3">
+    <prompt lang="en">Best transition: Bats are nocturnal. ___, they are active at night.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="false">As a result</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="true">In other words</answer>
+    <explanation lang="en">The second sentence restates what "nocturnal" means, so "In other words" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_108" level="3">
+    <prompt lang="en">Best transition: The class studied an ancient empire. ___, it focused on the Roman Empire.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="true">Specifically</answer>
+    <answer correct="false">Instead</answer>
+    <answer correct="false">Likewise</answer>
+    <explanation lang="en">The second sentence narrows "an ancient empire" to one exact empire, which "Specifically" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_109" level="3">
+    <prompt lang="en">Best transition: The new phone is lighter than the old one. ___, its battery lasts longer.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="false">Instead</answer>
+    <answer correct="true">Moreover</answer>
+    <answer correct="false">In contrast</answer>
+    <explanation lang="en">The second sentence adds another advantage, so "Moreover" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_110" level="3">
+    <prompt lang="en">Best transition: The plan did not save money. ___, it raised costs by 10%.</prompt>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="true">Rather</answer>
+    <answer correct="false">Therefore</answer>
+    <explanation lang="en">The second sentence corrects the first with the opposite result, which "Rather" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_111" level="3">
+    <prompt lang="en">Best transition: The team tested many designs. ___, they chose the simplest one.</prompt>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="false">Meanwhile</answer>
+    <answer correct="true">Ultimately</answer>
+    <explanation lang="en">The choice came at the end of a long process, which "Ultimately" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_112" level="3">
+    <prompt lang="en">Text: Octopuses can open jars and escape tanks, tasks that take problem-solving. Which claim fits?</prompt>
+    <answer correct="false">Octopuses dislike living in tanks</answer>
+    <answer correct="false">Jars are hard for animals to open</answer>
+    <answer correct="false">Octopuses often live inside jars</answer>
+    <answer correct="true">Octopuses can solve problems</answer>
+    <explanation lang="en">Tasks that take problem-solving show that octopuses can solve problems.</explanation>
+  </question>
+  <question id="sat_reading_writing_113" level="3">
+    <prompt lang="en">Text: Older trees with thick bark survived the fire, but young thin-barked ones did not. Inference?</prompt>
+    <answer correct="false">Young trees cause forest fires</answer>
+    <answer correct="true">Thick bark may protect trees from fire</answer>
+    <answer correct="false">Fires burn only old trees</answer>
+    <answer correct="false">Bark grows faster after fires</answer>
+    <explanation lang="en">Trees with thick bark survived and thin-barked ones did not, so thick bark may protect them.</explanation>
+  </question>
+  <question id="sat_reading_writing_114" level="3">
+    <prompt lang="en">Text: Many people think bats are blind. In fact, most bats can see well. Purpose?</prompt>
+    <answer correct="false">To describe how bats hunt</answer>
+    <answer correct="true">To correct a common belief</answer>
+    <answer correct="false">To compare bats and birds</answer>
+    <answer correct="false">To explain why bats sleep</answer>
+    <explanation lang="en">The text states a common belief and then shows that it is wrong.</explanation>
+  </question>
+  <question id="sat_reading_writing_115" level="3">
+    <prompt lang="en">Text: Though costly to build, solar farms cut power bills for decades. Main idea?</prompt>
+    <answer correct="false">Solar farms are too costly</answer>
+    <answer correct="false">Power bills keep rising</answer>
+    <answer correct="true">Solar farms save money over time</answer>
+    <answer correct="false">Solar farms last only a few years</answer>
+    <explanation lang="en">Despite the cost, the farms lower bills for decades, so they save money over time.</explanation>
+  </question>
+  <question id="sat_reading_writing_116" level="3">
+    <prompt lang="en">Text: In 2020, 30% of residents biked to work; in 2024, 45% did. Which claim fits the data?</prompt>
+    <answer correct="true">Biking became more common</answer>
+    <answer correct="false">Fewer people biked in 2024</answer>
+    <answer correct="false">Half the residents biked in 2020</answer>
+    <answer correct="false">Biking stayed about the same</answer>
+    <explanation lang="en">The share rose from 30% to 45%, so biking to work became more common.</explanation>
+  </question>
+  <question id="sat_reading_writing_117" level="3">
+    <prompt lang="en">Goal: stress a similarity. Notes: Venus is about 12,100 km wide. Earth is about 12,700 km wide.</prompt>
+    <answer correct="false">Earth is larger than Venus.</answer>
+    <answer correct="false">Venus is about 12,100 km wide.</answer>
+    <answer correct="false">Venus is hotter than Earth.</answer>
+    <answer correct="true">Venus and Earth are nearly the same size.</answer>
+    <explanation lang="en">Widths of 12,100 and 12,700 km are close, and only this choice stresses that likeness.</explanation>
+  </question>
+  <question id="sat_reading_writing_118" level="3">
+    <prompt lang="en">Goal: define the term. Notes: Herbivores: animals that eat only plants. Deer are herbivores.</prompt>
+    <answer correct="false">Deer are herbivores.</answer>
+    <answer correct="false">Many animals eat meat.</answer>
+    <answer correct="true">Herbivores are animals that eat only plants.</answer>
+    <answer correct="false">Deer eat grass and leaves.</answer>
+    <explanation lang="en">Only this sentence explains what the word "herbivores" means.</explanation>
+  </question>
+  <question id="sat_reading_writing_119" level="3">
+    <prompt lang="en">Goal: compare the heights. Notes: Everest is 8,849 m tall. K2 is 8,611 m tall. Best choice?</prompt>
+    <answer correct="true">Everest is about 240 m taller than K2.</answer>
+    <answer correct="false">K2 is 8,611 m tall.</answer>
+    <answer correct="false">Everest is 8,849 m tall.</answer>
+    <answer correct="false">K2 is harder to climb than Everest.</answer>
+    <explanation lang="en">Only this choice compares the two peaks: 8,849 minus 8,611 is about 240 m.</explanation>
+  </question>
+  <question id="sat_reading_writing_120" level="3">
+    <prompt lang="en">Goal: give the location. Notes: Machu Picchu is a 15th-century Inca site in Peru's Andes.</prompt>
+    <answer correct="false">Machu Picchu was built in the 1400s.</answer>
+    <answer correct="false">The Inca built Machu Picchu.</answer>
+    <answer correct="true">Machu Picchu is in Peru's Andes.</answer>
+    <answer correct="false">Machu Picchu is a famous site.</answer>
+    <explanation lang="en">The goal is the location, and only this sentence says where the site is.</explanation>
+  </question>
+  <question id="sat_reading_writing_121" level="4">
+    <prompt lang="en">Most precise word: Her excitement was ___ by news that the trip might be canceled.</prompt>
+    <answer correct="false">inflamed</answer>
+    <answer correct="false">doubled</answer>
+    <answer correct="false">echoed</answer>
+    <answer correct="true">tempered</answer>
+    <explanation lang="en">"Tempered" means moderated or softened, which is what bad news does to excitement.</explanation>
+  </question>
+  <question id="sat_reading_writing_122" level="4">
+    <prompt lang="en">Most precise word: Predators help ___ the growth of deer populations.</prompt>
+    <answer correct="false">spur</answer>
+    <answer correct="false">record</answer>
+    <answer correct="true">check</answer>
+    <answer correct="false">mirror</answer>
+    <explanation lang="en">Here "check" means to hold back or limit, which is what predators do to deer numbers.</explanation>
+  </question>
+  <question id="sat_reading_writing_123" level="4">
+    <prompt lang="en">Most precise word: The rule seemed ___: no one could explain why it existed.</prompt>
+    <answer correct="true">arbitrary</answer>
+    <answer correct="false">logical</answer>
+    <answer correct="false">ancient</answer>
+    <answer correct="false">popular</answer>
+    <explanation lang="en">A rule with no reason behind it is arbitrary.</explanation>
+  </question>
+  <question id="sat_reading_writing_124" level="4">
+    <prompt lang="en">Most precise word: A second witness ___ the first one's account, adding weight to it.</prompt>
+    <answer correct="false">contradicted</answer>
+    <answer correct="false">invented</answer>
+    <answer correct="true">corroborated</answer>
+    <answer correct="false">ignored</answer>
+    <explanation lang="en">"Corroborated" means confirmed; a confirming account adds weight to the first one.</explanation>
+  </question>
+  <question id="sat_reading_writing_125" level="4">
+    <prompt lang="en">Most precise word: Repeated errors in the data ___ the study's main conclusion.</prompt>
+    <answer correct="false">strengthen</answer>
+    <answer correct="false">confirm</answer>
+    <answer correct="true">undermine</answer>
+    <answer correct="false">predict</answer>
+    <explanation lang="en">Errors in the data weaken a conclusion, which is what "undermine" means.</explanation>
+  </question>
+  <question id="sat_reading_writing_126" level="4">
+    <prompt lang="en">Most precise word: The critic gave the film ___ praise, liking the acting but not the plot.</prompt>
+    <answer correct="false">unreserved</answer>
+    <answer correct="false">lavish</answer>
+    <answer correct="false">hostile</answer>
+    <answer correct="true">qualified</answer>
+    <explanation lang="en">"Qualified" praise is limited by reservations, like liking the acting but not the plot.</explanation>
+  </question>
+  <question id="sat_reading_writing_127" level="4">
+    <prompt lang="en">Most precise word: Plastic waste is ___: it is found from the deep sea to mountaintops.</prompt>
+    <answer correct="false">rare</answer>
+    <answer correct="false">harmless</answer>
+    <answer correct="false">recent</answer>
+    <answer correct="true">pervasive</answer>
+    <explanation lang="en">Something found nearly everywhere has spread throughout, which is what "pervasive" means.</explanation>
+  </question>
+  <question id="sat_reading_writing_128" level="4">
+    <prompt lang="en">Most precise word: A ___ writer, she published more than 60 novels in her lifetime.</prompt>
+    <answer correct="true">prolific</answer>
+    <answer correct="false">reluctant</answer>
+    <answer correct="false">obscure</answer>
+    <answer correct="false">careless</answer>
+    <explanation lang="en">Publishing over 60 novels shows a writer who produces a lot: "prolific."</explanation>
+  </question>
+  <question id="sat_reading_writing_129" level="4">
+    <prompt lang="en">Most precise word: The red door was ___ among the gray houses; everyone noticed it.</prompt>
+    <answer correct="false">hidden</answer>
+    <answer correct="false">ordinary</answer>
+    <answer correct="false">faded</answer>
+    <answer correct="true">conspicuous</answer>
+    <explanation lang="en">Something everyone notices stands out, which is what "conspicuous" means.</explanation>
+  </question>
+  <question id="sat_reading_writing_130" level="4">
+    <prompt lang="en">Most precise word: The ___ editor checked every comma and every date twice.</prompt>
+    <answer correct="false">careless</answer>
+    <answer correct="true">meticulous</answer>
+    <answer correct="false">hasty</answer>
+    <answer correct="false">lenient</answer>
+    <explanation lang="en">Checking every comma twice shows great care for detail: "meticulous."</explanation>
+  </question>
+  <question id="sat_reading_writing_131" level="4">
+    <prompt lang="en">Complete correctly: The test was ___ most students passed.</prompt>
+    <answer correct="true">hard; however,</answer>
+    <answer correct="false">hard, however,</answer>
+    <answer correct="false">hard however,</answer>
+    <answer correct="false">hard: however</answer>
+    <explanation lang="en">"However" between two full sentences needs a semicolon (or period) before it and a comma after it.</explanation>
+  </question>
+  <question id="sat_reading_writing_132" level="4">
+    <prompt lang="en">Which of these sentences is punctuated correctly?</prompt>
+    <answer correct="false">We need: eggs, milk, and flour.</answer>
+    <answer correct="false">We need three things; eggs, milk, and flour.</answer>
+    <answer correct="false">We need, three things: eggs, milk, and flour.</answer>
+    <answer correct="true">We need three things: eggs, milk, and flour.</answer>
+    <explanation lang="en">A colon must follow a complete sentence ("We need three things"), and no comma goes between a verb and its object.</explanation>
+  </question>
+  <question id="sat_reading_writing_133" level="4">
+    <prompt lang="en">Complete correctly: On the hill ___ two old oak trees.</prompt>
+    <answer correct="true">stand</answer>
+    <answer correct="false">stands</answer>
+    <answer correct="false">is standing</answer>
+    <answer correct="false">has stood</answer>
+    <explanation lang="en">The subject, "two old oak trees," comes after the verb and is plural, so the verb is "stand."</explanation>
+  </question>
+  <question id="sat_reading_writing_134" level="4">
+    <prompt lang="en">Complete correctly: The jury ___ reached its verdict.</prompt>
+    <answer correct="false">have</answer>
+    <answer correct="false">are</answer>
+    <answer correct="true">has</answer>
+    <answer correct="false">were</answer>
+    <explanation lang="en">The jury acts as one unit here (note "its verdict"), so it takes the singular "has."</explanation>
+  </question>
+  <question id="sat_reading_writing_135" level="4">
+    <prompt lang="en">Complete correctly: Neither the coach nor the players ___ happy with the call.</prompt>
+    <answer correct="false">was</answer>
+    <answer correct="false">is</answer>
+    <answer correct="false">has been</answer>
+    <answer correct="true">were</answer>
+    <explanation lang="en">With "neither...nor," the verb agrees with the nearer subject, "players," which is plural.</explanation>
+  </question>
+  <question id="sat_reading_writing_136" level="4">
+    <prompt lang="en">Complete correctly: The number of students in the club ___ grown this year.</prompt>
+    <answer correct="false">have</answer>
+    <answer correct="false">were</answer>
+    <answer correct="true">has</answer>
+    <answer correct="false">are</answer>
+    <explanation lang="en">"The number of" is singular, so it takes "has"; "a number of" would be plural.</explanation>
+  </question>
+  <question id="sat_reading_writing_137" level="4">
+    <prompt lang="en">Complete correctly: She is the friend with ___ I traveled to Peru.</prompt>
+    <answer correct="false">who</answer>
+    <answer correct="false">whose</answer>
+    <answer correct="false">who's</answer>
+    <answer correct="true">whom</answer>
+    <explanation lang="en">After a preposition ("with"), use the object form "whom."</explanation>
+  </question>
+  <question id="sat_reading_writing_138" level="4">
+    <prompt lang="en">Complete correctly: Having finished the report, ___</prompt>
+    <answer correct="false">the printer was switched on.</answer>
+    <answer correct="true">she sent it to her boss.</answer>
+    <answer correct="false">it was sent to her boss.</answer>
+    <answer correct="false">the boss received it at once.</answer>
+    <explanation lang="en">The person who finished the report must come right after the comma: "she."</explanation>
+  </question>
+  <question id="sat_reading_writing_139" level="4">
+    <prompt lang="en">Complete correctly: The tour visits Rome, ___ France; and Berlin, Germany.</prompt>
+    <answer correct="false">Italy, Paris</answer>
+    <answer correct="false">Italy Paris</answer>
+    <answer correct="true">Italy; Paris</answer>
+    <answer correct="false">Italy: Paris</answer>
+    <explanation lang="en">When list items already contain commas, semicolons separate the items.</explanation>
+  </question>
+  <question id="sat_reading_writing_140" level="4">
+    <prompt lang="en">Complete correctly: Yesterday, the dog ___ in the sun for hours.</prompt>
+    <answer correct="false">laid</answer>
+    <answer correct="false">lied</answer>
+    <answer correct="true">lay</answer>
+    <answer correct="false">lain</answer>
+    <explanation lang="en">The past of "lie" (to rest) is "lay"; "laid" is the past of "lay" (to put).</explanation>
+  </question>
+  <question id="sat_reading_writing_141" level="4">
+    <prompt lang="en">Complete correctly: Of the two plans, the second one is ___.</prompt>
+    <answer correct="false">best</answer>
+    <answer correct="true">better</answer>
+    <answer correct="false">more better</answer>
+    <answer correct="false">most good</answer>
+    <explanation lang="en">Comparing two things takes the comparative form "better," not the superlative "best."</explanation>
+  </question>
+  <question id="sat_reading_writing_142" level="4">
+    <prompt lang="en">Complete correctly: The climate of Spain is warmer than ___.</prompt>
+    <answer correct="false">Norway</answer>
+    <answer correct="true">that of Norway</answer>
+    <answer correct="false">Norway does</answer>
+    <answer correct="false">in Norway it is</answer>
+    <explanation lang="en">The comparison must be climate to climate: "that of Norway" means "the climate of Norway."</explanation>
+  </question>
+  <question id="sat_reading_writing_143" level="4">
+    <prompt lang="en">Complete correctly: She had one ___ finish the marathon.</prompt>
+    <answer correct="false">goal; to</answer>
+    <answer correct="false">goal. To</answer>
+    <answer correct="true">goal: to</answer>
+    <answer correct="false">goal, and to</answer>
+    <explanation lang="en">A colon after a complete sentence can introduce an explanation; a semicolon needs a full sentence after it.</explanation>
+  </question>
+  <question id="sat_reading_writing_144" level="4">
+    <prompt lang="en">Complete correctly: The two ___ findings agreed with each other.</prompt>
+    <answer correct="true">studies'</answer>
+    <answer correct="false">study's</answer>
+    <answer correct="false">studies</answer>
+    <answer correct="false">studys'</answer>
+    <explanation lang="en">The findings belong to two studies, so use the plural possessive "studies'."</explanation>
+  </question>
+  <question id="sat_reading_writing_145" level="4">
+    <prompt lang="en">Best transition: The plan was risky. ___, three earlier attempts had failed.</prompt>
+    <answer correct="false">However</answer>
+    <answer correct="false">Instead</answer>
+    <answer correct="true">Indeed</answer>
+    <answer correct="false">In contrast</answer>
+    <explanation lang="en">The failed attempts confirm and strengthen the claim of risk, which "Indeed" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_146" level="4">
+    <prompt lang="en">Best transition: Many deserts are hot all year. ___, the Gobi is bitterly cold in winter.</prompt>
+    <answer correct="true">By contrast</answer>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="false">Therefore</answer>
+    <explanation lang="en">A desert that freezes in winter differs from deserts that are hot all year, so a contrast fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_147" level="4">
+    <prompt lang="en">Best transition: The forecast called for storms. ___, the race went ahead as planned.</prompt>
+    <answer correct="false">Therefore</answer>
+    <answer correct="true">Regardless</answer>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">Specifically</answer>
+    <explanation lang="en">The race went on without regard to the forecast, which "Regardless" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_148" level="4">
+    <prompt lang="en">Best transition: Engineers found the bridge unsafe. ___, the city closed it to traffic.</prompt>
+    <answer correct="true">Accordingly</answer>
+    <answer correct="false">Nonetheless</answer>
+    <answer correct="false">Likewise</answer>
+    <answer correct="false">For instance</answer>
+    <explanation lang="en">Closing the bridge is the fitting response to the finding, which "Accordingly" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_149" level="4">
+    <prompt lang="en">Best transition: The museum is small. ___, it holds some of the finest art in the region.</prompt>
+    <answer correct="false">Thus</answer>
+    <answer correct="true">Still</answer>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">For example</answer>
+    <explanation lang="en">A fine collection is surprising given the small size, so a contrast word like "Still" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_150" level="4">
+    <prompt lang="en">Best transition: Warmer air melts glaciers. ___, the meltwater raises sea levels.</prompt>
+    <answer correct="false">In contrast</answer>
+    <answer correct="true">In turn</answer>
+    <answer correct="false">Nevertheless</answer>
+    <answer correct="false">For instance</answer>
+    <explanation lang="en">Each effect causes the next one in a chain, which "In turn" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_151" level="4">
+    <prompt lang="en">Best transition: Heat makes most metals expand. ___, cold makes them contract.</prompt>
+    <answer correct="false">Similarly</answer>
+    <answer correct="true">Conversely</answer>
+    <answer correct="false">For example</answer>
+    <answer correct="false">Consequently</answer>
+    <explanation lang="en">The second sentence states the reverse of the first, which "Conversely" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_152" level="4">
+    <prompt lang="en">Text: Every lake studied with fish had low acidity. Lake X has fish, so it likely ___</prompt>
+    <answer correct="false">has high acidity</answer>
+    <answer correct="false">has no plants</answer>
+    <answer correct="false">is the largest lake</answer>
+    <answer correct="true">has low acidity</answer>
+    <explanation lang="en">If every lake with fish had low acidity, another lake with fish most likely has low acidity too.</explanation>
+  </question>
+  <question id="sat_reading_writing_153" level="4">
+    <prompt lang="en">Text: The fossils lay in rock below the layer with dinosaur bones, so they are likely ___</prompt>
+    <answer correct="false">younger than the dinosaurs</answer>
+    <answer correct="false">from the same time as them</answer>
+    <answer correct="true">older than the dinosaurs</answer>
+    <answer correct="false">from a later ice age</answer>
+    <explanation lang="en">Lower rock layers usually formed earlier, so fossils beneath dinosaur bones are likely older.</explanation>
+  </question>
+  <question id="sat_reading_writing_154" level="4">
+    <prompt lang="en">Claim: The new drug lowers blood pressure. Which finding best supports it?</prompt>
+    <answer correct="true">Users had lower pressure than a placebo group</answer>
+    <answer correct="false">The drug costs less than older drugs</answer>
+    <answer correct="false">Many patients like the drug's taste</answer>
+    <answer correct="false">Doctors have prescribed it since 2020</answer>
+    <explanation lang="en">Only a comparison with a placebo group shows that the drug itself lowers blood pressure.</explanation>
+  </question>
+  <question id="sat_reading_writing_155" level="4">
+    <prompt lang="en">Text: Some say games waste time. Yet studies tie some games to faster decisions. Role of sentence 2?</prompt>
+    <answer correct="false">It gives an example of the first</answer>
+    <answer correct="true">It challenges the first view</answer>
+    <answer correct="false">It repeats the first claim</answer>
+    <answer correct="false">It describes how games are made</answer>
+    <explanation lang="en">"Yet" introduces evidence against the view that games only waste time.</explanation>
+  </question>
+  <question id="sat_reading_writing_156" level="4">
+    <prompt lang="en">Text: Library visits rose from 2 million in 2020 to 3 million in 2024. Which claim fits?</prompt>
+    <answer correct="false">Visits doubled</answer>
+    <answer correct="false">Visits fell by 1 million</answer>
+    <answer correct="false">Visits rose by 1.5 million</answer>
+    <answer correct="true">Visits rose by 50%</answer>
+    <explanation lang="en">The rise is 1 million on a base of 2 million, which is 50%.</explanation>
+  </question>
+  <question id="sat_reading_writing_157" level="4">
+    <prompt lang="en">Goal: stress the site's age. Notes: Göbekli Tepe, in Turkey, was built over 11,000 years ago.</prompt>
+    <answer correct="false">Göbekli Tepe is in Turkey.</answer>
+    <answer correct="false">Göbekli Tepe is a stone site.</answer>
+    <answer correct="false">Turkey has many old sites.</answer>
+    <answer correct="true">Göbekli Tepe is over 11,000 years old.</answer>
+    <explanation lang="en">Only this choice focuses on the site's great age, which is the goal.</explanation>
+  </question>
+  <question id="sat_reading_writing_158" level="4">
+    <prompt lang="en">Goal: contrast the two findings. Notes: Study A: coffee helped memory. Study B: no effect.</prompt>
+    <answer correct="true">Study A found a memory boost; B found none.</answer>
+    <answer correct="false">Study A found coffee helped memory.</answer>
+    <answer correct="false">Both studies tested coffee and memory.</answer>
+    <answer correct="false">Coffee is popular around the world.</answer>
+    <explanation lang="en">Only this choice sets the two opposite findings side by side.</explanation>
+  </question>
+  <question id="sat_reading_writing_159" level="4">
+    <prompt lang="en">Goal: state her achievement. Notes: Rosalind Franklin, chemist; her X-rays revealed DNA's helix.</prompt>
+    <answer correct="false">DNA has the shape of a double helix.</answer>
+    <answer correct="true">Franklin's X-rays revealed DNA's helix.</answer>
+    <answer correct="false">X-ray images use a type of radiation.</answer>
+    <answer correct="false">Rosalind Franklin was a chemist.</answer>
+    <explanation lang="en">Only this choice names her and what she achieved.</explanation>
+  </question>
+  <question id="sat_reading_writing_160" level="4">
+    <prompt lang="en">Goal: link cause and result. Notes: In 1928, Fleming saw mold kill bacteria; it led to penicillin.</prompt>
+    <answer correct="true">Fleming's mold finding led to penicillin.</answer>
+    <answer correct="false">Fleming worked in a lab in 1928.</answer>
+    <answer correct="false">Penicillin is a kind of antibiotic.</answer>
+    <answer correct="false">Mold grows best in damp places.</answer>
+    <explanation lang="en">Only this choice joins the cause (the mold finding) to its effect (penicillin).</explanation>
+  </question>
+  <question id="sat_reading_writing_161" level="5">
+    <prompt lang="en">Most precise word: Homes near the new park ___ quickly, nearly doubling in price.</prompt>
+    <answer correct="false">depreciated</answer>
+    <answer correct="false">deteriorated</answer>
+    <answer correct="true">appreciated</answer>
+    <answer correct="false">stagnated</answer>
+    <explanation lang="en">Here "appreciated" means rose in value, as prices that nearly double do.</explanation>
+  </question>
+  <question id="sat_reading_writing_162" level="5">
+    <prompt lang="en">Most precise word: The board refused to ___ the plan, so the project never began.</prompt>
+    <answer correct="false">oppose</answer>
+    <answer correct="false">criticize</answer>
+    <answer correct="false">abandon</answer>
+    <answer correct="true">sanction</answer>
+    <explanation lang="en">Here "sanction" means to approve; without approval, the project never began.</explanation>
+  </question>
+  <question id="sat_reading_writing_163" level="5">
+    <prompt lang="en">Most precise word: Critics found the plot ___: they had seen the same story many times.</prompt>
+    <answer correct="true">pedestrian</answer>
+    <answer correct="false">innovative</answer>
+    <answer correct="false">bewildering</answer>
+    <answer correct="false">harrowing</answer>
+    <explanation lang="en">As an adjective, "pedestrian" means dull and ordinary, like a story seen many times.</explanation>
+  </question>
+  <question id="sat_reading_writing_164" level="5">
+    <prompt lang="en">Most precise word: Her calm voice ___ her nerves; inside, she was shaking.</prompt>
+    <answer correct="true">belied</answer>
+    <answer correct="false">revealed</answer>
+    <answer correct="false">heightened</answer>
+    <answer correct="false">explained</answer>
+    <explanation lang="en">"Belied" means gave a false impression of: her calm voice hid how nervous she was.</explanation>
+  </question>
+  <question id="sat_reading_writing_165" level="5">
+    <prompt lang="en">Most precise word: The dispute proved ___; decades of talks failed to resolve it.</prompt>
+    <answer correct="false">trivial</answer>
+    <answer correct="false">amicable</answer>
+    <answer correct="false">transient</answer>
+    <answer correct="true">intractable</answer>
+    <explanation lang="en">A dispute that decades of talks cannot solve is intractable: very hard to resolve.</explanation>
+  </question>
+  <question id="sat_reading_writing_166" level="5">
+    <prompt lang="en">Most precise word: Pay should be ___ with experience: more years, higher pay.</prompt>
+    <answer correct="false">incompatible</answer>
+    <answer correct="false">unrelated</answer>
+    <answer correct="false">contemporary</answer>
+    <answer correct="true">commensurate</answer>
+    <explanation lang="en">"Commensurate with" means in proportion to, so pay grows with experience.</explanation>
+  </question>
+  <question id="sat_reading_writing_167" level="5">
+    <prompt lang="en">Most precise word: The trip was ___ for research, though the team spent most days at the beach.</prompt>
+    <answer correct="false">genuinely</answer>
+    <answer correct="false">solely</answer>
+    <answer correct="true">ostensibly</answer>
+    <answer correct="false">reluctantly</answer>
+    <explanation lang="en">"Ostensibly" means apparently or on the surface, which fits a stated purpose that was not the real one.</explanation>
+  </question>
+  <question id="sat_reading_writing_168" level="5">
+    <prompt lang="en">Most precise word: Despite her ___ job as a clerk, she wrote vivid fantasy novels at night.</prompt>
+    <answer correct="false">glamorous</answer>
+    <answer correct="true">prosaic</answer>
+    <answer correct="false">perilous</answer>
+    <answer correct="false">lucrative</answer>
+    <explanation lang="en">"Prosaic" means ordinary and dull, which contrasts with vivid fantasy, as "Despite" requires.</explanation>
+  </question>
+  <question id="sat_reading_writing_169" level="5">
+    <prompt lang="en">Most precise word: The results were ___, supporting neither theory clearly.</prompt>
+    <answer correct="false">decisive</answer>
+    <answer correct="false">fabricated</answer>
+    <answer correct="true">equivocal</answer>
+    <answer correct="false">unanimous</answer>
+    <explanation lang="en">"Equivocal" means unclear or open to more than one reading, like results that settle nothing.</explanation>
+  </question>
+  <question id="sat_reading_writing_170" level="5">
+    <prompt lang="en">Most precise word: The process has five ___ stages, each with a clear start and end.</prompt>
+    <answer correct="false">discreet</answer>
+    <answer correct="false">blurred</answer>
+    <answer correct="false">endless</answer>
+    <answer correct="true">discrete</answer>
+    <explanation lang="en">"Discrete" means separate and distinct; "discreet" means careful not to draw attention.</explanation>
+  </question>
+  <question id="sat_reading_writing_171" level="5">
+    <prompt lang="en">Most precise word: Cutting the budget further would only ___ the school's staff shortage.</prompt>
+    <answer correct="true">exacerbate</answer>
+    <answer correct="false">alleviate</answer>
+    <answer correct="false">resolve</answer>
+    <answer correct="false">postpone</answer>
+    <explanation lang="en">"Exacerbate" means to make worse, which further cuts would do to a shortage.</explanation>
+  </question>
+  <question id="sat_reading_writing_172" level="5">
+    <prompt lang="en">Most precise word: The ___ industry, barely five years old, already employs thousands.</prompt>
+    <answer correct="true">nascent</answer>
+    <answer correct="false">moribund</answer>
+    <answer correct="false">venerable</answer>
+    <answer correct="false">obsolete</answer>
+    <explanation lang="en">"Nascent" means just coming into being, like an industry only five years old.</explanation>
+  </question>
+  <question id="sat_reading_writing_173" level="5">
+    <prompt lang="en">Complete correctly: The coach insisted that every player ___ on time.</prompt>
+    <answer correct="true">arrive</answer>
+    <answer correct="false">arrives</answer>
+    <answer correct="false">arrived</answer>
+    <answer correct="false">will arrive</answer>
+    <explanation lang="en">After "insisted that," formal English uses the base form (the subjunctive): "arrive."</explanation>
+  </question>
+  <question id="sat_reading_writing_174" level="5">
+    <prompt lang="en">Complete correctly: If I ___ you, I would accept the offer.</prompt>
+    <answer correct="true">were</answer>
+    <answer correct="false">was</answer>
+    <answer correct="false">am</answer>
+    <answer correct="false">had been</answer>
+    <explanation lang="en">An unreal present condition uses "were" for every subject: "If I were you."</explanation>
+  </question>
+  <question id="sat_reading_writing_175" level="5">
+    <prompt lang="en">Complete correctly: The ___ Toni Morrison won the Nobel Prize in 1993.</prompt>
+    <answer correct="false">novelist,</answer>
+    <answer correct="true">novelist</answer>
+    <answer correct="false">novelist—</answer>
+    <answer correct="false">novelist:</answer>
+    <explanation lang="en">The name tells which novelist is meant, so it is essential and takes no commas.</explanation>
+  </question>
+  <question id="sat_reading_writing_176" level="5">
+    <prompt lang="en">Complete correctly: The new model uses ___ parts than the old one.</prompt>
+    <answer correct="false">less</answer>
+    <answer correct="false">lesser</answer>
+    <answer correct="true">fewer</answer>
+    <answer correct="false">little</answer>
+    <explanation lang="en">"Parts" can be counted, so use "fewer"; "less" is for amounts such as water or time.</explanation>
+  </question>
+  <question id="sat_reading_writing_177" level="5">
+    <prompt lang="en">Complete correctly: By next June, she ___ here for ten years.</prompt>
+    <answer correct="false">works</answer>
+    <answer correct="false">worked</answer>
+    <answer correct="false">has worked</answer>
+    <answer correct="true">will have worked</answer>
+    <explanation lang="en">An action completed by a point in the future takes the future perfect: "will have worked."</explanation>
+  </question>
+  <question id="sat_reading_writing_178" level="5">
+    <prompt lang="en">Complete correctly: The answer was ___ key had been in her pocket all along.</prompt>
+    <answer correct="false">obvious, the</answer>
+    <answer correct="false">obvious the</answer>
+    <answer correct="true">obvious: the</answer>
+    <answer correct="false">obvious; and the</answer>
+    <explanation lang="en">A colon can join two full sentences when the second explains the first.</explanation>
+  </question>
+  <question id="sat_reading_writing_179" level="5">
+    <prompt lang="en">Complete correctly: A number of studies ___ shown similar results.</prompt>
+    <answer correct="true">have</answer>
+    <answer correct="false">has</answer>
+    <answer correct="false">is</answer>
+    <answer correct="false">was</answer>
+    <explanation lang="en">"A number of" means "many," so it takes a plural verb: "have."</explanation>
+  </question>
+  <question id="sat_reading_writing_180" level="5">
+    <prompt lang="en">Complete correctly: The plan is not only cheap but also ___.</prompt>
+    <answer correct="false">it is fast</answer>
+    <answer correct="false">to be fast</answer>
+    <answer correct="true">fast</answer>
+    <answer correct="false">faster</answer>
+    <explanation lang="en">"Not only cheap" must be matched by another adjective: "but also fast."</explanation>
+  </question>
+  <question id="sat_reading_writing_181" level="5">
+    <prompt lang="en">Complete correctly: These ___ have puzzled scientists for years.</prompt>
+    <answer correct="false">phenomenon</answer>
+    <answer correct="true">phenomena</answer>
+    <answer correct="false">phenomenons</answer>
+    <answer correct="false">phenomena's</answer>
+    <explanation lang="en">"These" and "have" need a plural, and the plural of "phenomenon" is "phenomena."</explanation>
+  </question>
+  <question id="sat_reading_writing_182" level="5">
+    <prompt lang="en">Complete correctly: ___ house has a red roof; they bought it together.</prompt>
+    <answer correct="true">Ana and Ben's</answer>
+    <answer correct="false">Ana's and Ben</answer>
+    <answer correct="false">Ana and Bens'</answer>
+    <answer correct="false">Anas and Bens</answer>
+    <explanation lang="en">For one thing owned jointly, only the last name takes 's: "Ana and Ben's house."</explanation>
+  </question>
+  <question id="sat_reading_writing_183" level="5">
+    <prompt lang="en">Complete correctly: If they had left earlier, they ___ the train.</prompt>
+    <answer correct="true">would have caught</answer>
+    <answer correct="false">would catch</answer>
+    <answer correct="false">will catch</answer>
+    <answer correct="false">had caught</answer>
+    <explanation lang="en">A past unreal condition ("had left") pairs with "would have" plus the past participle.</explanation>
+  </question>
+  <question id="sat_reading_writing_184" level="5">
+    <prompt lang="en">Complete correctly: The scientist ___ the committee chose has studied ice for decades.</prompt>
+    <answer correct="false">who</answer>
+    <answer correct="false">whose</answer>
+    <answer correct="false">which</answer>
+    <answer correct="true">whom</answer>
+    <explanation lang="en">The pronoun is the object of "chose" (the committee chose her), so formal English uses "whom."</explanation>
+  </question>
+  <question id="sat_reading_writing_185" level="5">
+    <prompt lang="en">Complete correctly: The teacher, as well as her students, ___ excited about the trip.</prompt>
+    <answer correct="false">are</answer>
+    <answer correct="true">is</answer>
+    <answer correct="false">were</answer>
+    <answer correct="false">have been</answer>
+    <explanation lang="en">Phrases like "as well as" do not make a subject plural, so "The teacher" takes "is."</explanation>
+  </question>
+  <question id="sat_reading_writing_186" level="5">
+    <prompt lang="en">In which sentence is it clear who "she" refers to?</prompt>
+    <answer correct="false">When Ana met Lia, she smiled.</answer>
+    <answer correct="true">Ana smiled when she met Lia.</answer>
+    <answer correct="false">Ana told Lia that she had won.</answer>
+    <answer correct="false">Ana and Lia met, and she smiled.</answer>
+    <explanation lang="en">Only Ana can be "she" here, since Lia cannot meet herself; in the others "she" could be either.</explanation>
+  </question>
+  <question id="sat_reading_writing_187" level="5">
+    <prompt lang="en">Best transition: ___, the new method is slow, but its results are far more accurate.</prompt>
+    <answer correct="false">Therefore</answer>
+    <answer correct="true">Granted</answer>
+    <answer correct="false">Similarly</answer>
+    <answer correct="false">For instance</answer>
+    <explanation lang="en">"Granted" admits a weakness before the stronger point that follows.</explanation>
+  </question>
+  <question id="sat_reading_writing_188" level="5">
+    <prompt lang="en">Best transition: The city wants fewer cars downtown. ___, it is adding bike lanes.</prompt>
+    <answer correct="false">Nonetheless</answer>
+    <answer correct="true">To that end</answer>
+    <answer correct="false">By contrast</answer>
+    <answer correct="false">Admittedly</answer>
+    <explanation lang="en">Bike lanes are a step toward the stated goal, which "To that end" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_189" level="5">
+    <prompt lang="en">Best transition: Sound needs a medium to travel. ___, there is no sound in the vacuum of space.</prompt>
+    <answer correct="false">Nonetheless</answer>
+    <answer correct="false">Likewise</answer>
+    <answer correct="true">Thus</answer>
+    <answer correct="false">Meanwhile</answer>
+    <explanation lang="en">No sound in a vacuum follows logically from sound needing a medium, so "Thus" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_190" level="5">
+    <prompt lang="en">Best transition: The data set was small. ___, its findings matched those of larger studies.</prompt>
+    <answer correct="false">Hence</answer>
+    <answer correct="true">Even so</answer>
+    <answer correct="false">Likewise</answer>
+    <answer correct="false">In other words</answer>
+    <explanation lang="en">The findings held up despite the small sample, so a concession like "Even so" fits.</explanation>
+  </question>
+  <question id="sat_reading_writing_191" level="5">
+    <prompt lang="en">Best transition: You can take the train downtown. ___, a ferry runs every hour.</prompt>
+    <answer correct="false">Consequently</answer>
+    <answer correct="false">Nonetheless</answer>
+    <answer correct="false">In summary</answer>
+    <answer correct="true">Alternatively</answer>
+    <explanation lang="en">The ferry is another option instead of the train, which "Alternatively" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_192" level="5">
+    <prompt lang="en">Best transition: Costs fell, sales rose, and staff stayed. ___, it was the firm's best year.</prompt>
+    <answer correct="false">By contrast</answer>
+    <answer correct="false">Even so</answer>
+    <answer correct="false">Otherwise</answer>
+    <answer correct="true">In short</answer>
+    <explanation lang="en">The last sentence sums up the facts before it, which "In short" signals.</explanation>
+  </question>
+  <question id="sat_reading_writing_193" level="5">
+    <prompt lang="en">Text: All five tested bridges had cracks, yet only the oldest one failed. Conclusion?</prompt>
+    <answer correct="false">All cracked bridges will fail</answer>
+    <answer correct="false">Only new bridges have cracks</answer>
+    <answer correct="true">Cracks alone may not cause failure</answer>
+    <answer correct="false">Old bridges are always safe</answer>
+    <explanation lang="en">Four cracked bridges did not fail, so cracks by themselves may not lead to failure.</explanation>
+  </question>
+  <question id="sat_reading_writing_194" level="5">
+    <prompt lang="en">Text: Rats on the drug ran mazes faster, but so did rats on a sugar pill, so the drug ___</prompt>
+    <answer correct="true">may not be what sped them up</answer>
+    <answer correct="false">clearly boosts maze speed</answer>
+    <answer correct="false">slows rats down in mazes</answer>
+    <answer correct="false">works only with sugar</answer>
+    <explanation lang="en">Rats on a sugar pill improved too, so the drug may not be the cause of the speedup.</explanation>
+  </question>
+  <question id="sat_reading_writing_195" level="5">
+    <prompt lang="en">Text 1: Remote work boosts output. Text 2: The gains fade within a year. What does Text 1 miss?</prompt>
+    <answer correct="false">Evidence from office workers</answer>
+    <answer correct="false">Effects that appear right away</answer>
+    <answer correct="false">The cost of home internet</answer>
+    <answer correct="true">How the effect changes over time</answer>
+    <explanation lang="en">Text 2 says the gains fade, so Text 1 misses how the effect changes over time.</explanation>
+  </question>
+  <question id="sat_reading_writing_196" level="5">
+    <prompt lang="en">Claim: Students at School A read more because of its new library. What most weakens it?</prompt>
+    <answer correct="false">School A's library has 10,000 books</answer>
+    <answer correct="false">Students say they like the library</answer>
+    <answer correct="false">Reading rose most among library users</answer>
+    <answer correct="true">Reading rose as much at schools without one</answer>
+    <explanation lang="en">If reading rose just as much without a new library, the library is unlikely to be the cause.</explanation>
+  </question>
+  <question id="sat_reading_writing_197" level="5">
+    <prompt lang="en">Text: Pluto was called a planet until 2006, when it was reclassified as a dwarf planet. Structure?</prompt>
+    <answer correct="false">A problem, then its solution</answer>
+    <answer correct="false">A claim, then examples of it</answer>
+    <answer correct="true">An old view, then a change to it</answer>
+    <answer correct="false">Two equal theories compared</answer>
+    <explanation lang="en">The text gives an earlier classification and then the 2006 change to it.</explanation>
+  </question>
+  <question id="sat_reading_writing_198" level="5">
+    <prompt lang="en">Goal: stress the gap in age. Notes: Great Pyramid: c. 2560 BCE. Machu Picchu: c. 1450 CE.</prompt>
+    <answer correct="true">The pyramid is about 4,000 years older.</answer>
+    <answer correct="false">Machu Picchu dates to about 1450 CE.</answer>
+    <answer correct="false">The Great Pyramid is in Egypt.</answer>
+    <answer correct="false">Both sites were built of stone.</answer>
+    <explanation lang="en">From about 2560 BCE to 1450 CE is roughly 4,000 years, and only this choice states the gap.</explanation>
+  </question>
+  <question id="sat_reading_writing_199" level="5">
+    <prompt lang="en">Goal: explain the term to lay readers. Notes: Echolocation: finding things by echoes; bats use it.</prompt>
+    <answer correct="false">Bats use echolocation.</answer>
+    <answer correct="false">Bats are mammals that fly at night.</answer>
+    <answer correct="true">Bats find things by echoes: echolocation.</answer>
+    <answer correct="false">Echoes are sounds that bounce back.</answer>
+    <explanation lang="en">Only this choice both names the term and says in plain words what it means.</explanation>
+  </question>
+  <question id="sat_reading_writing_200" level="5">
+    <prompt lang="en">Goal: generalize. Notes: Oaks, maples and birches shed leaves in fall; they are deciduous.</prompt>
+    <answer correct="false">Oaks shed their leaves in fall.</answer>
+    <answer correct="true">Deciduous trees shed leaves in fall.</answer>
+    <answer correct="false">Maples are a common type of tree.</answer>
+    <answer correct="false">Birches grow well in cold places.</answer>
+    <explanation lang="en">A generalization covers the whole group, deciduous trees, rather than one example.</explanation>
+  </question>
+</question-bank>

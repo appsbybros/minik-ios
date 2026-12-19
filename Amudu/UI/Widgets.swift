@@ -482,6 +482,8 @@ struct GroupToggle: View {
     let title: String
     let expanded: Bool
     var first = true
+    /// Android sets 4 dp above the first group when a setup pointer sits right over it (3ef1ec6).
+    var top: CGFloat? = nil
     let action: () -> Void
 
     var body: some View {
@@ -499,7 +501,7 @@ struct GroupToggle: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(SkyButtonStyle(color: 0xffdfcfff))
-        .padding(.top, first ? 24 : 16)
+        .padding(.top, top ?? (first ? 24 : 16))
         .accessibilityLabel((expanded ? "−  " : "+  ") + title)
     }
 }
