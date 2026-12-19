@@ -87,6 +87,17 @@ enum LabTextStyle {
         let bottom = max(0, ink.maxY + font.descender)
         return (ceil(top + margin), ceil(bottom + margin))
     }
+
+    /// Android breakStrategy="balanced" (the title, the instruction, the target and the unit's texts): the box
+    /// narrowed about its middle to the narrowest width that keeps the text's number of lines, so the lines come out
+    /// about as long as each other (no word left alone on the last line).
+    @MainActor
+    static func balanced(_ text: ToyStoreStyledText, _ box: LabBox) -> LabBox {
+        let width = ToyStoreTextMeasure.balancedWidth(text, width: box.width)
+        guard width < box.width - 0.5 else { return box }
+        let inset = (box.width - width) / 2
+        return LabBox(left: box.left + inset, top: box.top, right: box.right - inset, bottom: box.bottom)
+    }
 }
 
 @MainActor
@@ -445,9 +456,7 @@ final class MagicLabGame: ObservableObject {
         }
         let s = l.scale
         let title = titleStyled(titleString, s)
-        var result = LabScreenTexts(title: LabLabel(
-            text: title, box: l.title, offset: ToyStoreTextMeasure.bodyOffset(title, width: l.title.width, height: l.title.height)
-        ))
+        var result = LabScreenTexts(title: label(title, l.title))
         var p = LabPanels()
         switch mode {
         case .entry:
@@ -464,7 +473,7 @@ final class MagicLabGame: ObservableObject {
         case .task:
             result.instruction = label(instructionStyled(instructionString, s), l.instruction)
             let stageBox = LabBox(left: l.stagePill.left + 14 * s, top: l.stagePill.top, right: l.stagePill.right - 14 * s, bottom: l.stagePill.bottom)
-            result.stage = label(stageStyled(stageString, s), stageBox)
+            result.stage = label(stageStyled(stageString, s), stageBox, balanced: false)
             if kind != .none && kind != .picture {
                 result.target = targetLabel(target, wrong: false, box: l.target, scale: s)
             }
@@ -474,8 +483,9 @@ final class MagicLabGame: ObservableObject {
         texts = result
     }
 
-    private func label(_ text: ToyStoreStyledText, _ box: LabBox) -> LabLabel {
-        LabLabel(text: text, box: box, offset: ToyStoreTextMeasure.bodyOffset(text, width: box.width, height: box.height))
+    private func label(_ text: ToyStoreStyledText, _ full: LabBox, balanced: Bool = true) -> LabLabel {
+        let box = balanced ? LabTextStyle.balanced(text, full) : full
+        return LabLabel(text: text, box: box, offset: ToyStoreTextMeasure.bodyOffset(text, width: box.width, height: box.height))
     }
 
     private func measure(_ text: ToyStoreStyledText, _ width: CGFloat) -> CGFloat {
@@ -513,10 +523,11 @@ final class MagicLabGame: ObservableObject {
     }
 
     /// The big text, its ink centred in its box when it is one line (Android centreInk).
-    private func targetLabel(_ string: String, wrong: Bool, box: LabBox, scale s: CGFloat) -> LabLabel {
+    private func targetLabel(_ string: String, wrong: Bool, box full: LabBox, scale s: CGFloat) -> LabLabel {
         let kind = task?.targetKind ?? .syllable
         let ltr = task?.targetLTR ?? false
         let text = targetStyled(string, kind: kind, scale: s, wrong: wrong, ltr: ltr)
+        let box = LabTextStyle.balanced(text, full)
         var offset: CGFloat = 0
         let font = targetFont(kind, s)
         if !string.isEmpty, ToyStoreTextMeasure.isOneLine(text, width: box.width) {

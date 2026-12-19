@@ -340,4 +340,19 @@ final class MagicLabScreenTests: XCTestCase {
         entry.update(size: size, fontScale: 1, locale: .english)
         XCTAssertEqual(entry.mode, .entry)
     }
+
+    /// Android breakStrategy="balanced": two lines about as long as each other, not one word alone on the second
+    /// (iPhone, English: "Find the big letter that matches the small / letter:").
+    @MainActor
+    func testTwoLineTextsAreBalancedAsOnAndroid() {
+        let text = LabTextStyle.styled("Find the big letter that matches the small letter:", size: 16, bold: false,
+                                       color: LabTextStyle.instruction, rtl: false)
+        let box = LabBox.of(10, 0, 300, 60)
+        let balanced = LabTextStyle.balanced(text, box)
+        XCTAssertLessThan(balanced.width, box.width)
+        XCTAssertEqual(ToyStoreTextMeasure.height(text, width: balanced.width), ToyStoreTextMeasure.height(text, width: box.width))
+        XCTAssertEqual(balanced.centerX, box.centerX, accuracy: 0.01)
+        let short = LabTextStyle.styled("Listen and choose", size: 16, bold: false, color: LabTextStyle.instruction, rtl: false)
+        XCTAssertEqual(LabTextStyle.balanced(short, box), box)
+    }
 }
